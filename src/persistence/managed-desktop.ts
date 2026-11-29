@@ -1,4 +1,4 @@
-import { slotEdge } from '../features/liminal/model';
+import { slotEdge } from '../features/liminal/model.js';
 import { validateLayout, type LayoutNode } from "../runtime/window-layout.js";
 /** Shared client/server D0 wire contract. No editor, DOM, runtime identities or I/O. */
 export interface RestoreView {

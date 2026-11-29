@@ -17,7 +17,7 @@ if [[ -z "$pids" ]]; then
 fi
 
 for pid in $pids; do
-  echo "Stopping PID $pid…"
+  echo "Stopping PID ${pid}..."
   kill -TERM "$pid" || true
 done
 
