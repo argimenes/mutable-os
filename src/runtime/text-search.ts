@@ -1,3 +1,4 @@
+import { slotEdge } from '../features/liminal/model';
 import { sourceTextTypes } from '../knowledge/policy';
 import { canonicalSearchSource } from "./canonical-search-source";
 import type { ReactiveEditor } from "../reactive-editor/editor";
@@ -43,7 +44,7 @@ export function scopeNodes(editor: ReactiveEditor, scope: SearchScope, extraType
     if (["standoff-editor-block", "standoff-code-mirror-block", "text-block", "plain-text-block", ...sourceTextTypes,...extraTypes].includes(node.viewType)) found.push({ node, path: route, breadcrumb: names.join(" / ") });
     else if (typeof node.payload.text === "string" && node.payload.text) unsupported.add(node.viewType);
     for (const child of node.children) visit(child, route, names, next);
-    for (const [, child] of Object.entries(node.ownedRelations).sort(([a], [b]) => a.localeCompare(b))) visit(child, route, names, next);
+    for (const [name, child] of Object.entries(node.ownedRelations).sort(([a], [b]) => a.localeCompare(b))) if (scope.region !== "main" || !slotEdge(name)) visit(child, route, names, next);
   };
   const ancestors = ancestorPath(editor, scope.rootKey).slice(0, -1);
   visit(scope.rootKey, ancestors.map(n => n.key), ancestors.map(nodeLabel), new Set());

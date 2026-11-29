@@ -3,6 +3,7 @@
 // native resource; BENCHMARK_VAULT_SIZE adds unopened entries to an in-memory
 // vault (e.g. 1000). BENCHMARK_OUTPUT selects the artifact directory.
 // BENCHMARK_GLOSS_RELATIONSHIPS=false disables the relationship index for paired checks.
+// BENCHMARK_LIMINAL=1 also qualifies note creation, panel operations and real input.
 // BENCHMARK_PIVOT=false disables the semantic instrument for paired checks.
 // BENCHMARK_GLOSS=false disables Gloss presentation for paired typing checks.
 // BENCHMARK_CARET_MODE=normal|block-focus|sentence-focus|reading-spotlight selects session focus.
@@ -329,6 +330,45 @@ try{
  await evaluate(`for(let i=0;i<${[...burst].length};i++)proof.editor.repository.undo()`);
  assert.equal(await evaluate('proof.mount.captureText()'),before);
  console.log('Real Chrome character input and undo: passed');
+ if(process.env.BENCHMARK_LIMINAL==='1'){
+   const notes = await evaluate(`(async()=>{
+     const {editor,mount,text}=proof, timings={};
+     const measure=(name,fn)=>{const start=performance.now();fn();timings[name]=performance.now()-start;};
+     editor.focus.request(text.key);mount.restoreInlineSelection({anchor:91,head:100});
+     const menu=mount.contextActions().find(action=>action.label==='Add note to document');
+     if(!menu)throw Error('No Document note action in Flint');
+     measure('createMs',()=>menu.children.find(a=>a.label==='Right notes').run());
+     await new Promise(requestAnimationFrame);
+     const panel=proof.root.querySelector('.liminal-east'), flow=panel?.querySelector('.reactive-standoff-flow');
+     if(!flow||document.activeElement!==flow)throw Error('Note did not acquire editing focus');
+     const resize=panel.querySelector('input[type=range]'), width=panel.getBoundingClientRect().width;
+     const revision=editor.repository.state.revision;
+     const layout=panel.querySelector('[aria-label="Layout of Right notes"]');
+     layout.value='anchored';layout.dispatchEvent(new Event('change',{bubbles:true}));
+     await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+     if(panel.querySelector('.reactive-standoff-flow')!==flow)throw Error('Marginal layout remounted the active note');
+     measure('resizeMs',()=>{resize.value='160';resize.dispatchEvent(new Event('input',{bubbles:true}));});
+     if(width===panel.getBoundingClientRect().width)throw Error('Panel resizing did not change its width');
+     measure('foldMs',()=>panel.querySelector('[aria-label="Collapse Right notes"]').click());
+     await Promise.all(panel.getAnimations().map(a=>a.finished.catch(()=>{})));
+     await new Promise(requestAnimationFrame);
+     const marker=mount.root.querySelector('.liminal-marker');
+     if(!marker||panel.isConnected)throw Error('Fold or marker failed');
+     measure('unfoldMs',()=>marker.click());
+     await new Promise(requestAnimationFrame);
+     if(editor.repository.state.revision!==revision||editor.mounts.get(text.key)!==mount)throw Error('Presentation changed canonical content or the principal mount');
+     proof.noteMount=editor.mounts.get(editor.focus.state.focusedKey);
+     if(!proof.noteMount?.focusElement.closest('.liminal-east'))throw Error('Marker failed to focus the note');
+     return timings;
+   })()`);
+   const start=performance.now();
+   await send('Input.insertText',{text:'Evidence'},sessionId);
+   notes.inputRoundTripMs=performance.now()-start;
+   assert.equal(await evaluate('proof.noteMount.captureText()'),'Evidence');
+   assert.equal(await evaluate('proof.mount.captureText()'),before);
+   await writeFile(path.join(artifacts,'liminal.json'),JSON.stringify(notes,null,2));
+   console.log('Flint note workspace:',JSON.stringify(notes));
+ }
  if(presentation.mode==='reading-spotlight'){
    await evaluate(`proof.mount.restoreInlineSelection({anchor:100,head:100});proof.scrollPanel=proof.flow.closest('.reactive-tabs__panel');proof.scrollPanel.style.maxHeight='210px';proof.scrollPanel.style.overflow='auto';proof.scrollPanel.scrollTop=80;new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))`);
    const scrolled=await evaluate('proof.spotlightGeometry()');

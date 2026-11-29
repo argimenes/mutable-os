@@ -1,3 +1,4 @@
+import { slotEdge } from '../features/liminal/model';
 import {preferencesMetadataOwner} from './dialectic-preferences-plan';
 import {sequenceMetadataOwner} from './dialectic-sequence-plan';
 import { isReadingRelation } from './inline-alternative';
@@ -19,6 +20,24 @@ const edges = (c: ContentRecord, visit: (key: string, location: Location) => boo
   c.inlineContent.every((key, index) => visit(key, { ownerContentKey: c.key, slot: { kind: 'inline-content' }, index })) &&
   Object.entries(c.ownedRelations).every(([name, key]) => visit(key, { ownerContentKey: c.key, slot: { kind: 'relation', name } }));
 
+/** A Document or Page may acquire or release an owned container at a cardinal
+ * edge. The ordinary placement, cycle and resource proofs below still apply. */
+function liminalRelationChange(before: ContentRecord, after: ContentRecord, state: RepositoryState, ops: RepositoryOperation[]) {
+  if (!['document-block', 'page-block', 'fixed-size-page-block'].includes(before.viewType)) return false;
+  const names = new Set([...Object.keys(before.ownedRelations), ...Object.keys(after.ownedRelations)]);
+  for (const name of names) {
+    const a = before.ownedRelations[name], b = after.ownedRelations[name];
+    if (a === b) continue;
+    if (!slotEdge(name) || a && b || b && after.wireRelation !== 'present' || Object.hasOwn(before.opaqueRelations, name) || Object.hasOwn(after.opaqueRelations, name)) return false;
+    const key = a || b;
+    const placement = state.placements[key] ?? ops.find((op): op is Extract<RepositoryOperation, {kind: 'put-placement'}> => op.kind === 'put-placement' && op.record.key === key)?.record;
+    if (!placement || placement.kind !== 'owned') return false;
+    const target = state.contents[placement.contentKey] ?? ops.find((op): op is Extract<RepositoryOperation, {kind: 'put-content'}> => op.kind === 'put-content' && op.record.key === placement.contentKey)?.record;
+    if (target?.viewType !== 'container-block') return false;
+  }
+  return true;
+}
+
 /** Conservative proof of a local, same-resource record batch. Unclassified edits
  * retain full validation. Nothing trusts the command name or a caller's hint.
  * Unique incoming ownership + indexed locations let us check changed edges and
@@ -39,14 +58,17 @@ export function structuralChangeFor(state: RepositoryState, operations: Reposito
       if (contents.has(key)) return;
       const old = state.contents[key], next = op.kind === 'put-content' ? op.record : undefined;
       if (!old && !next) return;
-      if (old && next && (old.viewType !== next.viewType || old.inlineKind !== next.inlineKind || old.definitionOwnerKey !== next.definitionOwnerKey || old.payload.id !== next.payload.id || !same(old.ownedRelations, next.ownedRelations))) return;
+      const changedRelations = old && next && !same(old.ownedRelations, next.ownedRelations);
+      if (changedRelations && !liminalRelationChange(old, next, state, operations)) return;
+      if (old && next && (old.viewType !== next.viewType || old.inlineKind !== next.inlineKind || old.definitionOwnerKey !== next.definitionOwnerKey || old.payload.id !== next.payload.id)) return;
       if (['document-block', 'workspace-block'].includes((old ?? next)!.viewType)) {
         if (!old || !next) return;
         const rest = ({ children, wireChildren, revision, ...c }: ContentRecord) => c;
         const candidate=rangeRoot?.key===next.key?rangeRoot:next;
         // Absent fields must remain absent for the pre-existing structural proof.
         if(rangeRoot?.key===next.key&&old.payload.linkedAnnotations===undefined)delete candidate.payload.linkedAnnotations;
-        if (!same(rest(old), rest(candidate))) return;
+        const compared = changedRelations ? { ...candidate, ownedRelations: old.ownedRelations, wireRelation: old.wireRelation } : candidate;
+        if (!same(rest(old), rest(compared))) return;
       }
       if (next?.definitionOwnerKey && ['text-cell', 'image-cell'].includes(next.viewType)) return;
       if (old && next && (next.children.length || Object.keys(next.opaqueRelations).length)) {
@@ -164,7 +186,7 @@ export function structuralChangeFor(state: RepositoryState, operations: Reposito
     tabOrientationOwner: operations.length === 1 && operations[0].kind === 'put-content' &&
       tabOrientationRecordChange(state.contents[operations[0].record.key], operations[0].record) ? operations[0].record.key : undefined,
     contents: [...contents.keys()],
-    childrenOwners: [...contents].filter(([key, next]) => !same(state.contents[key]?.children ?? [], next?.children ?? [])).map(([key]) => key),
+    childrenOwners: [...contents].filter(([key, next]) => (!same(state.contents[key]?.children ?? [], next?.children ?? []) || !same(state.contents[key]?.ownedRelations ?? {}, next?.ownedRelations ?? {}))).map(([key]) => key),
     inlineOwners: [...contents].filter(([key, next]) => !same(state.contents[key]?.inlineContent ?? [], next?.inlineContent ?? [])).map(([key]) => key),
   };
 }

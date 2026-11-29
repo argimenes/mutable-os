@@ -1,3 +1,4 @@
+import { LiminalFrame } from '../features/liminal/view';
 import { Show, createMemo, onCleanup, onMount } from "solid-js";
 import type { BlockViewProps } from "../block-tree/types";
 import { useReactiveView } from "../reactive-editor/context";
@@ -32,8 +33,10 @@ export function ContainerBlockView(props: BlockViewProps & { class?: string; con
       data-runtime-key={props.nodeKey}
       data-block-type={(node()?.payload.type as string | undefined) ?? node()?.viewType}
     >
+      <LiminalFrame ownerKey={props.nodeKey}>
       <RelationBlocks parentKey={props.nodeKey} />
       <Show when={props.contentClass} fallback={<ChildBlocks parentKey={props.nodeKey} />}><div class={props.contentClass}><ChildBlocks parentKey={props.nodeKey} /></div></Show>
+      </LiminalFrame>
     </section>
   );
 }

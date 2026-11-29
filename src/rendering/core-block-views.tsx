@@ -1,3 +1,4 @@
+import { LiminalFrame } from '../features/liminal/view';
 import { activeViewChild } from '../runtime/presentation-eligibility';
 import {observeContributionImage} from '../features/dialectic/image-load';
 import {ImageSizeGate} from '../features/dialectic/image-size-gate';
@@ -88,8 +89,10 @@ export function GenericContainerView(props: BlockViewProps) {
       {...data(props.nodeKey, node)}
     >
       <Show when={editor.features.taskLists && taskState(node()) !== undefined}><StandaloneTaskDisclosure nodeKey={props.nodeKey} /><TaskControl nodeKey={props.nodeKey} /></Show>
-      <RelationBlocks parentKey={props.nodeKey} />
-      <ChildBlocks parentKey={props.nodeKey} />
+      <LiminalFrame ownerKey={props.nodeKey}>
+        <RelationBlocks parentKey={props.nodeKey} />
+        <ChildBlocks parentKey={props.nodeKey} />
+      </LiminalFrame>
     </div>
   );
 }
@@ -108,10 +111,12 @@ export function PageView(props: BlockViewProps) {
   useContainerMount(props.nodeKey, () => root);
   return (
     <article ref={root} class={`abstract-block reactive-page ${appearance().classes.join(" ")}`} classList={{ [`reactive-page--minimap-${editor.minimap.state.options.side}`]: showMinimap() }} style={appearance().style} tabIndex={-1} {...data(props.nodeKey, node)}>
+      <LiminalFrame ownerKey={props.nodeKey}>
       <RelationBlocks parentKey={props.nodeKey} />
       <div ref={main} class="reactive-page__main"><ChildBlocks parentKey={props.nodeKey} /></div>
       <DocumentMarginIndicators page={() => root} main={() => main} />
       <Show when={showMinimap()}><PageMinimap pageKey={props.nodeKey} page={() => root} main={() => main} /></Show>
+      </LiminalFrame>
     </article>
   );
 }

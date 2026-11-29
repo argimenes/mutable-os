@@ -3,7 +3,7 @@ import type {NativeLocation} from './contracts';
 import type {ReaderOptions,ResearchSource} from '../publication/reader';
 import type {ResearchPlan,ResearchSources} from '../publication/research';
 /** Publication DTOs are independent of transport, host implementation and editor state. */
-export interface PublicationProfile {title:string;route:string;images:boolean;outboundLinks:boolean;includeMargins:boolean;reader?:ReaderOptions}
+export interface PublicationProfile {title:string;route:string;images:boolean;outboundLinks:boolean;includeMargins:boolean;includeNoteSpaces?:boolean;reader?:ReaderOptions}
 export type PublicationSite = {version:1;id:string;revision:number;profile:PublicationProfile;active?:string;releases:string[];committedJobs?:Record<string,string>} & (
  | {kind?:'document';resourceId:string;location:NativeLocation;directory?:never}
  | {kind:'directory';directory:{scope:DirectoryScope;pages:RouteEntry[]};resourceId?:never;location?:never}

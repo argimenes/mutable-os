@@ -858,7 +858,7 @@ export class TreeCommands {
     name: string,
     dto: ExistingBlockDto,
   ): PlacementKey {
-    const state = this.state();
+    const state = this.current(true);
     const ownerPlacement = state.placements[this.placementKey(ownerKey, state)];
     const owner = state.contents[ownerPlacement.contentKey];
     if (owner.ownedRelations[name]) {

@@ -337,6 +337,7 @@ export class ReactiveEditor {
       rootPlacementKey,
       this.features.reversibleBlocks,
       this.features.identityDomCharacterAddressing,
+      this.features.liminalSpaces,
     );
     this.projections.set(viewId, projection);
     return projection;

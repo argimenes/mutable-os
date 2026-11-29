@@ -1,3 +1,4 @@
+import { revealSpaceChild } from '../features/liminal/presentation';
 import { codeSurface } from '../features/standoff-code-mirror/mounts';
 import { EditorView } from '@codemirror/view';
 import {revealInlineReading} from './inline-alternatives';
@@ -11,7 +12,7 @@ export async function revealMatch(editor: ReactiveEditor, match: SearchMatch, cu
   if (!current()) return false;
   for (let i = 0; i + 1 < match.path.length; i++) {
     const node = editor.node(match.path[i]);
-    if(node)revealInlineReading(editor,node,match.path[i+1]);
+    if(node) { revealInlineReading(editor,node,match.path[i+1]); revealSpaceChild(editor,node,match.path[i+1]); }
     if (node && ["tab-row-block", "document-tab-row-block", "sticky-tab-row-block", "surface-block"].includes(node.viewType)) editor.setViewChild(node.key, match.path[i + 1]);
   }
   await new Promise(resolve => setTimeout(resolve, 0));
@@ -32,7 +33,7 @@ export async function revealPositionMarker(editor: ReactiveEditor, marker: Docum
   if (!path.length || !current()) return false;
   for (let index = 0; index + 1 < path.length; index++) {
     const node = editor.node(path[index]);
-    if(node)revealInlineReading(editor,node,path[index+1]);
+    if(node) { revealInlineReading(editor,node,path[index+1]); revealSpaceChild(editor,node,path[index+1]); }
     if (node && ["tab-row-block", "document-tab-row-block", "sticky-tab-row-block", "surface-block"].includes(node.viewType)) editor.setViewChild(node.key, path[index + 1]);
   }
   await new Promise(resolve => setTimeout(resolve, 0));

@@ -1,3 +1,4 @@
+import { slotEdge, edgeTitles } from '../features/liminal/model';
 import {navigation,type DirectoryProjectionContext} from './directory';
 import {relativeLink} from '../interchange/collection/plan';
 /** Pure publication projection. All source/retained metadata is discarded before HTML export. */
@@ -117,7 +118,26 @@ export function publicProjection(native:Uint8Array,profile:PublicationProfile,ca
   }
   const next=new Set(stack).add(original.localId);original.children.forEach(c=>append(input,c,b,depth+1,next));
   const relations=Object.entries(original.relations);
-  for(const [name,relation] of relations)if(profile.includeMargins&&/^(left|right)[-_/ ]?margin$/i.test(name))append(input,relation,b,depth+1,next);else {omittedBlocks++;notes.add('Non-reading owned relations and unapproved margins are omitted.');}
+  for (const [name, relation] of relations) {
+    const edge = slotEdge(name);
+    if (edge && !profile.includeNoteSpaces) {
+      omittedBlocks++; notes.add('Note spaces are excluded by the note space publication setting.'); continue;
+    }
+    if (edge || profile.includeMargins && /^(left|right)[-_/ ]?margin$/i.test(name)) {
+      if (edge) {
+        const target = input.placements.find(p => p.localId === relation)?.target;
+        const space = target?.kind === 'local' && input.blocks.find(block => block.localId === target.id);
+        const label = space && (space.data.metadata as any)?.title;
+        const heading: FragmentBlock = {localId:id(), type:'standoff-editor-block', data:{metadata:{htmlHeadingLevel:3}},
+          inline:{atoms:[{kind:'text', text:typeof label === 'string' ? label : edgeTitles[edge]}],properties:[]},
+          blockProperties:[], children:[], relations:{}};
+        const placement = id();
+        f.blocks.push(heading); f.placements.push({localId:placement,kind:'owned',target:{kind:'local',object:'block',id:heading.localId}});
+        b.children.push(placement);
+      }
+      append(input, relation, b, depth+1, next);
+    } else { omittedBlocks++; notes.add('Non-reading owned relations and unapproved margins are omitted.'); }
+  }
  };
  append(source,source.roots[0].placement);
  if(!f.roots.length)throw Error('No supported public reading content');

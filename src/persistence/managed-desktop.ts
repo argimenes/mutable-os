@@ -1,3 +1,4 @@
+import { slotEdge } from '../features/liminal/model';
 import { validateLayout, type LayoutNode } from "../runtime/window-layout.js";
 /** Shared client/server D0 wire contract. No editor, DOM, runtime identities or I/O. */
 export interface RestoreView {
@@ -193,7 +194,7 @@ export function shellWindows(root: any): any[] {
         if (b.children !== undefined && b.children !== null)
             list(b.children).forEach(walk);
         for (const [name, child] of Object.entries(b.relation ?? {}))
-            if (name === 'leftMargin' || name === 'rightMargin' || name.startsWith('superposition:'))
+            if (slotEdge(name) || name === 'leftMargin' || name === 'rightMargin' || name.startsWith('superposition:'))
                 walk(child);
     };
     walk(root);
@@ -242,7 +243,7 @@ export function validateManagedContainer(value: unknown): Record<string, any> {
         if (b.children)
             list(b.children).forEach(inspect);
         for (const [name, child] of Object.entries(b.relation ?? {}))
-            if (['leftMargin', 'rightMargin'].includes(name) || name.startsWith('superposition:'))
+            if (slotEdge(name) || ['leftMargin', 'rightMargin'].includes(name) || name.startsWith('superposition:'))
                 inspect(child);
     };
     inspect(root);

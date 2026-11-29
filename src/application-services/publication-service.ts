@@ -12,9 +12,10 @@ import {READER_CSS,PUBLICATION_VERSION} from '../publication/policy';
 import type {Projection} from '../publication/projection';
 const bytes=(v:string)=>new TextEncoder().encode(v);
 export function publicationProfile(v:unknown):asserts v is PublicationProfile {
- object(v,['title','route','images','outboundLinks','includeMargins','reader']);
+ object(v,['title','route','images','outboundLinks','includeMargins','includeNoteSpaces','reader']);
  if(typeof v.title!=='string'||!v.title.trim()||v.title.length>200||typeof v.route!=='string'||!/^[a-z0-9][a-z0-9_-]{0,79}\.html$/.test(v.route)||/^(con|prn|aux|nul|com[0-9]|lpt[0-9])\.html$/.test(v.route))throw Error('Invalid public title or route');
  if(v.reader!==undefined){validateReader(v.reader);if(['search.html','research.html'].includes(v.route))throw Error('Route reserved for reader tools');}
+ if(v.includeNoteSpaces!==undefined && typeof v.includeNoteSpaces!=='boolean')throw Error('Invalid note space disclosure policy');
  if(['images','outboundLinks','includeMargins'].some(k=>typeof v[k]!=='boolean'))throw Error('Invalid publication disclosure policy');
 }
 /** Host-owned jobs. Request abort only bounds admission; it never owns an admitted build. */
@@ -47,7 +48,7 @@ export class PublicationService {
     if(inventory.documents.length!==v.pages.length||inventory.documents.some(d=>!v.pages.some((p:any)=>p.resourceId===d.resourceId)))throw Error('Directory membership changed; review required');
     let old;try{old=await this.p.storage.site(v.id);}catch(e){if(v.expectedRevision!==-1||(e as any).code!=='ENOENT')throw e;}
     if(old&&!old.directory)throw Error('Create another site for a directory scope');
-    const directory={scope:{folder:v.scope.folder,recursive:v.scope.recursive,excluded:v.scope.excluded},pages:v.pages.map((p:any)=>({resourceId:p.resourceId,route:p.route,title:p.title}))},profile={title:v.profile.title,route:v.profile.route,images:v.profile.images,outboundLinks:v.profile.outboundLinks,includeMargins:v.profile.includeMargins,...v.profile.reader?{reader:structuredClone(v.profile.reader)}:{}};
+    const directory={scope:{folder:v.scope.folder,recursive:v.scope.recursive,excluded:v.scope.excluded},pages:v.pages.map((p:any)=>({resourceId:p.resourceId,route:p.route,title:p.title}))},profile={title:v.profile.title,route:v.profile.route,images:v.profile.images,outboundLinks:v.profile.outboundLinks,includeMargins:v.profile.includeMargins,...v.profile.includeNoteSpaces?{includeNoteSpaces:true}:{},...v.profile.reader?{reader:structuredClone(v.profile.reader)}:{}};
     if(old&&old.revision===v.expectedRevision+1&&JSON.stringify(old.directory)===JSON.stringify(directory)&&JSON.stringify(old.profile)===JSON.stringify(profile)){out=old;break;}
     out=await this.p.storage.writeSite({version:1,kind:'directory',id:v.id,revision:0,profile,directory,releases:old?.releases??[],committedJobs:old?.committedJobs??{},...(old?.active?{active:old.active}:{})},v.expectedRevision);break;
    }
@@ -62,7 +63,7 @@ export class PublicationService {
     object(v,['id','expectedRevision','location','profile','reviewedRoute']);jobId(v.id);nativeRead({location:v.location});publicationProfile(v.profile);
     if(!Number.isInteger(v.expectedRevision)||v.expectedRevision< -1||v.reviewedRoute!==v.profile.route)throw Error('Explicit route review and expected revision required');
     const doc=await this.p.native({location:v.location},signal);let old;try{old=await this.p.storage.site(v.id);}catch(e){if(v.expectedRevision!==-1||(e as any).code!=='ENOENT')throw e;}
-    const normalized={title:v.profile.title,route:v.profile.route,images:v.profile.images,outboundLinks:v.profile.outboundLinks,includeMargins:v.profile.includeMargins,...v.profile.reader?{reader:structuredClone(v.profile.reader)}:{}};
+    const normalized={title:v.profile.title,route:v.profile.route,images:v.profile.images,outboundLinks:v.profile.outboundLinks,includeMargins:v.profile.includeMargins,...v.profile.includeNoteSpaces?{includeNoteSpaces:true}:{},...v.profile.reader?{reader:structuredClone(v.profile.reader)}:{}};
     if(old&&old.revision===v.expectedRevision+1&&old.resourceId===doc.resourceId&&JSON.stringify(old.profile)===JSON.stringify(normalized)&&old.location.folder===v.location.folder&&old.location.filename===v.location.filename){out=old;break;}
     if(old?.directory)throw Error('Create another site for a single document');
     if(old&&old.resourceId!==doc.resourceId)throw Error('A site scope cannot silently switch document identity; create another site');

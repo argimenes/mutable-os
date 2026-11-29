@@ -1,3 +1,4 @@
+import { anchorType } from '../features/liminal/model';
 import {assertScopedSemanticCopy} from '../block-tree/scoped-semantic-copy';
 import {contentLength,contentSlice} from "../block-tree/inline-sequence";
 import { isReadingRelation, type InlineAlternativeProperties } from '../block-tree/inline-alternative';
@@ -43,7 +44,7 @@ export function serializeSelection(state: RepositoryState, slices: Slice[], scop
   };
   const target = (p: JsonObject): Reference | undefined => typeof p.value === 'string'
     ? p.type === 'codex/entity-reference' ? external('entity', p.value)
-      : p.type === 'codex/block-reference' ? external('block', p.value)
+      : (p.type === 'codex/block-reference' || p.type === anchorType) ? external('block', p.value)
         : p.type === 'reference/url' ? { kind: 'url', url: p.value } : undefined : undefined;
   const property = (p: JsonObject, contentKey: string) => {
     let reference = target(p);

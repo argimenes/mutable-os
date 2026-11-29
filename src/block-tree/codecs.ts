@@ -1,3 +1,4 @@
+import { edges, spaceSlot } from '../features/liminal/model';
 import {migrateSpreadDto} from './spread';
 import {logicalInline} from "./inline-sequence";
 import { clone } from "./clone";
@@ -11,7 +12,7 @@ import type {
   WireCollectionState,
 } from "./types";
 
-const ownedRelationNames = new Set(["leftMargin", "rightMargin"]);
+const ownedRelationNames = new Set(["leftMargin", "rightMargin", ...edges.map(spaceSlot)]);
 const isOwnedRelationName = (name: string) => ownedRelationNames.has(name) || name.startsWith("superposition:") || name.startsWith("inline-reading:");
 
 function collectionState(value: unknown, present: boolean): WireCollectionState {

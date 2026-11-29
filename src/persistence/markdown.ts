@@ -1,3 +1,4 @@
+import { slotEdge, edgeTitles } from '../features/liminal/model';
 import {inlineUnits} from "../block-tree/inline-sequence";
 /** Bounded Markdown projection/import, qualified in B2. Native state is always authoritative. */
 import type { ExistingBlockDto, JsonObject } from "../block-tree/types";
@@ -161,7 +162,13 @@ export function exportMarkdown(resource: DeepReadonly<ResourceSnapshot>, targets
       if (typeof c.payload.text === "string") text += "\n\n" + escapeText(c.payload.text);
       if (c.children.length) text += "\n\n" + children();
     }
-    for (const [name, pk] of Object.entries(c.ownedRelations)) { warn(c.payload.id, "relation-layout", name); text += `\n\n[${escapeText(name)}]\n\n${visit(pk)}`; }
+    for (const [name, pk] of Object.entries(c.ownedRelations)) {
+      const edge = slotEdge(name), target = resource.placements[pk].target;
+      const metadata = target.kind === 'local' ? resource.contents[target.contentKey].payload.metadata as {title?: string} : undefined;
+      const title = edge ? metadata?.title || edgeTitles[edge] : name;
+      warn(c.payload.id, 'relation-layout', name);
+      text += `\n\n[${escapeText(String(title))}]\n\n${visit(pk)}`;
+    }
     if (Object.keys(c.opaqueRelations).length) warn(c.payload.id, "opaque-relations", "Opaque authored relations remain native-only");
     if (c.payload.metadata && Object.keys(c.payload.metadata as object).some(k => !["documentId", "headerRows"].includes(k))) warn(c.payload.id, "native-metadata", "Metadata is not fully represented by this Markdown profile");
     const known = new Set(["id", "type", "metadata", "standoffProperties", "blockProperties", "linkedAnnotations", "text"]);

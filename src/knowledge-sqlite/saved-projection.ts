@@ -1,3 +1,4 @@
+import { slotEdge } from '../features/liminal/model';
 import { inlineUnits } from '../block-tree/inline-sequence';
 /** Read-only SQL projection of validated saved state. Never an admission or authoring DTO. */
 import { createHash } from 'node:crypto';
@@ -35,7 +36,7 @@ function legacy(dto:any):RepositoryState {
     requireValue(b&&typeof b==='object'&&!Array.isArray(b)&&id(b.type),'invalid legacy Block');
     requireValue(++count<=100000,'Block budget exceeded');
     if(b.children!=null){requireValue(Array.isArray(b.children),'invalid legacy children');b.children.forEach(check);}
-    if(b.relation!=null){requireValue(typeof b.relation==='object'&&!Array.isArray(b.relation),'invalid legacy relations');for(const [name,v]of Object.entries(b.relation))if(['leftMargin','rightMargin'].includes(name)||name.startsWith('superposition:'))if(v&&typeof v==='object'&&!Array.isArray(v))check(v);}
+    if(b.relation!=null){requireValue(typeof b.relation==='object'&&!Array.isArray(b.relation),'invalid legacy relations');for(const [name,v]of Object.entries(b.relation))if(slotEdge(name)||['leftMargin','rightMargin'].includes(name)||name.startsWith('superposition:'))if(v&&typeof v==='object'&&!Array.isArray(v))check(v);}
   };check(dto);return decodeBlockTree(dto).state;
 }
 

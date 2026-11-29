@@ -1,5 +1,6 @@
 import { createVirtualizer, defaultRangeExtractor, measureElement, type Range } from '@tanstack/solid-virtual';
-import { createMemo, createSignal, createEffect, For, Show, onCleanup, onMount, untrack } from 'solid-js';
+import { createMemo, createSignal, createEffect, For, Show, onCleanup, onMount, untrack, useContext } from 'solid-js';
+import { PrincipalScrollport } from '../features/liminal/viewport';
 import { useReactiveView } from '../reactive-editor/context';
 import { BlockOutlet } from './block-outlet';
 import { presentationEligible } from '../runtime/presentation-eligibility';
@@ -70,9 +71,10 @@ export function VirtualTextFlow(props: { parentKey: string; keys: readonly strin
   const keys = createMemo(() => props.keys.filter(key => presentationEligible(editor, key)));
   const indices = createMemo(() => new Map(keys().map((key, index) => [key, index])));
   const session = () => editor.documentSessions?.forNode(props.parentKey);
+  const panelPort = useContext(PrincipalScrollport);
   const port = () => {
     if (!ready()) return null;
-    const candidate = session()?.host.port?.scrollport ?? localPort();
+    const candidate = panelPort?.() ?? session()?.host.port?.scrollport ?? localPort();
     // Cell zoom and transformed workspace surfaces have not been qualified in
     // this increment. Their native outlets remain on the existing renderer.
     return candidate?.closest('.textual-workspace, .workspace-spatial') ? null : candidate ?? null;

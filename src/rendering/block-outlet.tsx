@@ -1,3 +1,4 @@
+import { isSpaceOwner, slotEdge } from '../features/liminal/model';
 import { passiveLimitation } from '../runtime/passive-presentation';
 import { Dynamic } from "solid-js/web";
 import { For, Show, onCleanup, onMount, getOwner, createMemo, mapArray } from "solid-js";
@@ -50,10 +51,10 @@ export function ChildBlocks(props: { parentKey: NodeKey }) {
 }
 
 export function RelationBlocks(props: { parentKey: NodeKey }) {
-  const { projection } = useReactiveView();
+  const { editor, projection, passive } = useReactiveView();
   const relations = () =>
     Object.entries(projection.state.nodes[props.parentKey]?.ownedRelations ?? {})
-      .filter(([name]) => !name.startsWith("superposition:") && !name.startsWith("inline-reading:"));
+      .filter(([name]) => !(editor.features.liminalSpaces && !passive && slotEdge(name) && isSpaceOwner(projection.node(props.parentKey)?.viewType)) && !name.startsWith("superposition:") && !name.startsWith("inline-reading:"));
   return (
     <For each={relations()}>
       {([name, key]) => <RelationBlock ownerKey={props.parentKey} name={name} nodeKey={key} />}

@@ -1,3 +1,5 @@
+import { noteActions } from '../features/liminal/presentation';
+import { NoteMarkers } from '../features/liminal/markers';
 import {anchorAt,sessionFor} from '../features/pivot/model';
 import { unwrap } from 'solid-js/store';
 import { cellWork } from '../block-tree/cell-diagnostics';
@@ -711,16 +713,19 @@ function NativeStandoffEditorView(props: BlockViewProps & {inline?:boolean}) {
     disposeMount = editor.mounts.register(props.nodeKey, {
       contextActions: origin => {
         const pivot=sessionFor(editor);
-        if(!pivot || passive)return [];
+        if(passive)return [];
+        const selection = captureSelection() ?? editor.mounts.inlineSelection(props.nodeKey);
+        const actions = noteActions(editor, props.nodeKey, selection);
+        if (!pivot) return actions;
         const hit=origin&&characterIndex(origin.target.closest(characterSelector));
         const caret=hit!==undefined?logical(hit):captureSelection()?.head??editor.mounts.inlineSelection(props.nodeKey)?.head;
         const anchor=typeof caret==='number'&&anchorAt(editor,props.nodeKey,caret,origin?.point);
-        return anchor?[{label:'Unfold Pivot',restoreFocus:false,run:()=>{
+        return anchor?[...actions, {label:'Unfold Pivot',restoreFocus:false,run:()=>{
           pivot.open(anchor);
           if(pivot.visible()&&pivot.anchor()?.nodeKey===props.nodeKey&&pivot.anchor()?.propertyId===anchor.propertyId&&typeof caret==='number'){
             flow.focus({preventScroll:true});restoreSelection({anchor:caret,head:caret});
           }
-        }}]:[];
+        }}]:actions;
       },
       compactComposition:composition?.phase,
       root,
@@ -1078,6 +1083,9 @@ function NativeStandoffEditorView(props: BlockViewProps & {inline?:boolean}) {
         <NoiseLayer regions={noiseRegions().filter(region=>activeVisualKeys().has(region.annotationKey))} />
         <DecorationLayer class="reactive-annotation-layer reactive-annotation-layer--foreground" shapes={foregroundShapes().filter(shape=>!shape.annotationKey||legacySvgKeys().has(shape.annotationKey))} active={key => editor.annotationEvents.isActive(props.nodeKey,key)} />
       </Dynamic>
+      <Show when={editor.features.liminalSpaces && !passive && projection.noteSources?.hasAnchors(node()?.contentKey ?? '')}>
+        <NoteMarkers editor={editor} source={node()!} annotations={annotationSource()} />
+      </Show>
       <RelationBlocks parentKey={props.nodeKey} />
       <ChildBlocks parentKey={props.nodeKey} />
     </Dynamic>

@@ -1,3 +1,5 @@
+import { spaceEdgeForChild } from '../features/liminal/presentation';
+import { slotEdge } from '../features/liminal/model';
 import { batch, createSignal } from "solid-js";
 import { createStore } from "solid-js/store";
 import type { ReactiveEditor } from "../reactive-editor/editor";
@@ -79,14 +81,19 @@ export class CrossBlockSelection {
   selectDocument(key: string): boolean {
     const origin = this.editor.node(key), projection = origin && this.editor.projections.get(origin.viewId);
     let scope = origin;
-    while (scope && scope.viewType !== 'document-block') scope = projection?.parentOf(scope.key);
+    while (scope && scope.viewType !== 'document-block') {
+      const parent = projection?.parentOf(scope.key);
+      if (parent && this.editor.features.liminalSpaces && spaceEdgeForChild(parent, scope.key)) break;
+      scope = parent;
+    }
     if (!scope) return false;
     const segments: TextSegment[] = [], seen = new Set<string>();
     const visit = (key: string) => {
       if (seen.has(key)) return; seen.add(key);
       const node = this.editor.node(key); if (!node || node.viewType === 'document-block' && node.key !== scope!.key) return;
       if (node.viewType === 'standoff-editor-block' && this.visible(key)) segments.push({nodeKey:key,contentKey:node.contentKey,start:0,end:node.inlineContent.length});
-      for (const child of [...node.children, ...Object.values(node.ownedRelations)]) visit(child);
+      for (const child of node.children) visit(child);
+      for (const [name, child] of Object.entries(node.ownedRelations)) if (!this.editor.features.liminalSpaces || !slotEdge(name)) visit(child);
     };
     visit(scope.key);
     if (!segments.length) return false;
