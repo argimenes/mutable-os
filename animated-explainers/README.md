@@ -189,3 +189,9 @@ npm run render -- 014-mutability renders/014-mutability.mp4 --audio-bitrate=192k
 ```
 
 [Narrated film](renders/014-mutability.mp4) · [Review package](renders/014-mutability.zip) · [Scene sheet](renders/014-stages.png) · [Timed storyboard](episodes/014-mutability/storyboard.md) · [Production and verification](episodes/014-mutability/production.md)
+
+### Concept 015 · The Shape of Thought
+
+One drawing notebook moves from a vertical sequence into facing pages. Follow the teacher’s question into the margin and turn the student’s claim over to compare two dated drawings. Select `015-the-shape-of-thought` in Studio.
+
+[Narrated film](renders/015-the-shape-of-thought.mp4) · [Review package](renders/015-the-shape-of-thought.zip) · [Timed storyboard](episodes/015-the-shape-of-thought/script.md) · [Production notes](episodes/015-the-shape-of-thought/production.md)

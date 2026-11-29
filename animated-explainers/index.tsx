@@ -26,6 +26,8 @@ import {WhatsInAName} from './episodes/012-whats-in-a-name/scene';
 import names from './episodes/012-whats-in-a-name/metadata.json';
 import {ADocumentInConcert} from './episodes/013-a-document-in-concert/scene';
 import concert from './episodes/013-a-document-in-concert/metadata.json';
+import {ShapeOfThought} from './episodes/015-the-shape-of-thought/scene';
+import shape from './episodes/015-the-shape-of-thought/metadata.json';
 import './theme/fonts.css';
 
 import {Mutability} from './episodes/014-mutability/scene';
@@ -74,6 +76,8 @@ function MutableConcepts() {
       durationInFrames={concert.durationSeconds * concert.fps} />
     <Composition id={mutability.id} component={Mutability} width={mutability.width} height={mutability.height} fps={mutability.fps}
       durationInFrames={mutability.durationSeconds * mutability.fps} />
+    <Composition id={shape.id} component={ShapeOfThought} width={shape.width} height={shape.height} fps={shape.fps}
+      durationInFrames={shape.durationSeconds * shape.fps} />
   </>;
 }
 
