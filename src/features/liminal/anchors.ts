@@ -14,9 +14,13 @@ export function noteRange(editor: ReactiveEditor, source: string, segment: strin
   const record = node && editor.repository.readState().contents[node.contentKey];
   if (!record) return;
   const p = properties(editor, node).find(p => p.id === segment && p.value === note && p.type === anchorType && !p.isDeleted);
+  return checkedRange(p, contentLength(record));
+}
+
+export function checkedRange(p: JsonObject | undefined, length: number) {
   if (!p || typeof p.start !== 'number' || typeof p.end !== 'number') return;
   const start = p.start, end = p.isZeroWidth ? start : p.end + 1;
-  if (Number.isInteger(start) && Number.isInteger(end) && start >= 0 && end >= start && end <= contentLength(record)) return {start, end};
+  if (Number.isInteger(start) && Number.isInteger(end) && start >= 0 && end >= start && end <= length) return {start, end};
 }
 
 /** Compare occurrence paths only for paragraphs that actually anchor these notes.

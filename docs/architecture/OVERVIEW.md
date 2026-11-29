@@ -82,6 +82,14 @@ Owned placements determine lifetime and must form a valid acyclic ownership grap
 
 Children, inline content, and named owned relations are distinct slots. Do not put `children` or `relation` into payload with `setPayloadField`; that method rejects them. Margin Blocks use `ownedRelations`; Standoff Cells use `inlineContent`.
 
+### Liminal Spaces
+
+A Document or Page owns its supplementary spaces through named relations. Each note has an authored Block ID. A principal paragraph’s `liminal/note-anchor` standoff segment has its own ID and points to the note ID. This lets several passages refer to one editable note. Association edits and direct note deletion use canonical transactions. Saved semantic extraction and retrieval follow eligible owned content, including folded spaces, and retrieval records the owner, space and note on each supplementary span.
+
+Each mounted occurrence owns its fold state, dimensions, scroll position and selected referent. The principal editor keeps its mount. Passage previews reuse the existing temporary SVG range decorations. Some panel preferences can seed a later session, while native Document saving remains manual.
+
+Liminal Spaces own authored content. Future PortalBlocks will project existing content and Semantic Drawers will present derived or queried information. Let a second implementation establish which presentation contracts they can share. [Milestone 2 close-out](../development/LIMINAL_SPACES_MILESTONE_2_CLOSEOUT.md)
+
 ## Current boundaries and transitional areas
 
 - Legacy `src/blocks` code coexists as reference and for unmigrated context. Do not infer the reactive extension path from it.

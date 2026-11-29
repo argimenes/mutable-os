@@ -32,9 +32,12 @@ import {tmpdir} from 'node:os';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import {createServer} from 'vite';
+import {trackObservers} from './qualify-liminal-flint.mjs';
 const fixture=await readFile(process.env.BENCHMARK_DOCUMENT_PATH??'vaults/imported/documents/michelangelo-letters/1507-02-13-[a7a41cd3].ink');
 const artifacts=process.env.BENCHMARK_OUTPUT??'/tmp/flint-typing';await mkdir(artifacts,{recursive:true});
 const profile=await mkdtemp(path.join(tmpdir(),'flint-integration-'));
+const qualifyNoteInput = process.env.BENCHMARK_LIMINAL === '1' && process.env.LIMINAL_INPUT === '1';
+const measureObservers = process.env.LIMINAL_MATRIX !== undefined || qualifyNoteInput;
 const proofPlugin={
  name:'flint-integration-proof',
  resolveId(id){if(id==='/__flint-proof.js')return '\0flint-proof';},
@@ -46,6 +49,7 @@ const proofPlugin={
  import {materializeLocalWorkspace} from '/src/reactive-editor/workspace-manifest.ts';
  import '/src/index.css';
  import '/src/demo/workspace-demo.css';
+ ${measureObservers ? '(' + trackObservers.toString() + ')();' : ''}
  const openSession=async()=>{
  const session=new WorkspaceSession(materializeLocalWorkspace({type:'workspace-block',children:[]}),{features:{semanticPivot:${process.env.BENCHMARK_PIVOT!=='false'},identityDomCharacterAddressing:${process.env.BENCHMARK_DOM_PRODUCTION==='1'?'window.__identityDom':process.env.BENCHMARK_IDENTITY_DOM!=='false'},residentCellBoundaries:${process.env.BENCHMARK_RESIDENT_CELLS!=='false'},compactCanonicalText:${process.env.BENCHMARK_COMPACT==='1'},glossGraphNavigation:${process.env.BENCHMARK_GLOSS_NAVIGATION!=='false'},glossArgumentExplorer:${process.env.BENCHMARK_GLOSS_ARGUMENT!=='false'},glossMermaidGraph:${process.env.BENCHMARK_GLOSS_MERMAID!=='false'},glossRelationshipAuthoring:${process.env.BENCHMARK_GLOSS_RELATIONSHIP_AUTHORING!=='false'},glossRelationships:${process.env.BENCHMARK_GLOSS_RELATIONSHIPS!=='false'},glossMode:${process.env.BENCHMARK_GLOSS!=='false'},scryProvisionalCells:${process.env.BENCHMARK_PROVISIONAL_SCRY!=='false'},autocompleteWorkstation:${process.env.BENCHMARK_AUTOCOMPLETE!=='false'},everydayWebResources:${process.env.BENCHMARK_EVERYDAY_WEB!=='false'},webResourceViewers:${process.env.BENCHMARK_WEB_RESOURCES!=='false'},deterministicAcademicResources:${process.env.BENCHMARK_DETERMINISTIC_ACADEMIC!=='false'},flintRecentDocuments:${process.env.BENCHMARK_FLINT_RECENTS!=='false'},webPublishing:${process.env.BENCHMARK_WEB_PUBLISHING!=='false'},applicationServices:${process.env.BENCHMARK_APPLICATION_SERVICES!=='false'},documentInterchange:${process.env.BENCHMARK_DOCUMENT_INTERCHANGE!=='false'},mutableClipboard:${process.env.BENCHMARK_MUTABLE_CLIPBOARD!=='false'},nativeDocumentPersistence:${!!process.env.BENCHMARK_VAULT_SIZE},nativeKnowledge:false,sqliteKnowledge:false,flintProbe:false,flintSceneChrome:true,annotationRangeEvents:${process.env.BENCHMARK_ANNOTATION_RANGE_EVENTS!=='false'},caretModes:${process.env.BENCHMARK_CARET_MODES!=='false'},standoffPropertyRendering:${process.env.BENCHMARK_STANDOFF_RENDERING!=='false'}}});
  const editor=session.editor;
@@ -172,7 +176,7 @@ try{
  const longProbe=process.env.BENCHMARK_CELL_LONG==='1';
  const samplesPerTrial=longProbe?8:40;
  const sampleTyping=()=>evaluate(`(async()=>{
-   const {editor,flow,mount}=proof;const before=mount.captureText();
+   const {editor,flow,mount}=proof.sampleTarget??proof;const before=mount.captureText();
    let statusReads=0;const status=proof.native.status;proof.native.status=(...args)=>{statusReads++;return status.apply(proof.native,args)};
    let snapshots=0;const snapshot=editor.repository.snapshot;editor.repository.snapshot=()=>{snapshots++;return snapshot.call(editor.repository)};
    let workerStarts=0;const OriginalWorker=window.Worker;window.Worker=new Proxy(OriginalWorker,{construct(target,args){workerStarts++;return Reflect.construct(target,args)}});
@@ -180,19 +184,22 @@ try{
    const graph=[...document.querySelectorAll('.gloss-presenting')].map(e=>e.glossIndex?.relationships).find(Boolean),graphBefore=graph?{...graph.diagnostics}:undefined;
    const graphUI=document.querySelector('.gloss-presenting')?.glossGraphDiagnostics,uiBefore=graphUI?{generations:graphUI.generations,renders:graphUI.renders}:undefined;
    const argUI=document.querySelector('.gloss-presenting')?.glossArgumentDiagnostics,argBefore=argUI?{branchReads:argUI.branchReads,edgesInspected:argUI.edgesInspected,rowMounts:argUI.rowMounts,rankPasses:argUI.rankPasses}:undefined;
-   const sync=[],settled=[],frames=[];
+   const sync=[],settled=[],frames=[],queued=[];
    for(let i=0;i<${samplesPerTrial};i++){
      const start=performance.now();
      ${process.env.BENCHMARK_CELL_TRACE==='1'?"performance.mark('qualification-dispatch-start');":''}
      flow.dispatchEvent(new InputEvent('beforeinput',{bubbles:true,cancelable:true,inputType:i%2?'deleteContentBackward':'insertText',data:i%2?null:'a'}));sync.push(performance.now()-start);
      ${process.env.BENCHMARK_CELL_TRACE==='1'?"performance.mark('qualification-dispatch-end');":''}
-     await Promise.resolve();settled.push(performance.now()-start);
+     await Promise.resolve();settled.push(performance.now()-start);queued.push(settled.at(-1)-sync.at(-1));
      await new Promise(r=>requestAnimationFrame(r));frames.push(performance.now()-start);
    }
    const stats=values=>{const xs=[...values];xs.sort((a,b)=>a-b);return {median:xs[Math.floor(xs.length/2)],p95:xs[Math.floor(xs.length*.95)],max:xs.at(-1)}};
    window.fetch=request;window.Worker=OriginalWorker;proof.native.status=status;editor.repository.snapshot=snapshot;
-   return {rawSamples:${process.env.BENCHMARK_CELL_QUALIFICATION==='1'}?{sync,settled,frames}:undefined,argumentWork:argUI?Object.fromEntries(Object.keys(argBefore).map(k=>[k,argUI[k]-argBefore[k]])):null,diagramWork:graphUI?{generations:graphUI.generations-uiBefore.generations,renders:graphUI.renders-uiBefore.renders}:null,graphWork:graph?Object.fromEntries(Object.entries(graph.diagnostics).map(([k,v])=>[k,v-graphBefore[k]])):null,lerOpen:!!document.querySelector('.ler-instrument'),lerReads:proof.lerReads??0,lerSearches:proof.lerSearches??0,webViews:document.querySelectorAll('.web-resource-card').length,workerStarts,academicViews:document.querySelectorAll('.mutable-academic-resource').length,serviceRequests,pointerSpotlight:editor.pointerSpotlight.active(),caretMode:editor.caretModes.active(),characters:before.length,paragraphs:proof.root.querySelectorAll('.reactive-standoff-flow').length,sync:stats(sync),settled:stats(settled),frame:stats(frames),snapshots,statusReads,vaultRows:proof.root.querySelectorAll('.flint-tree-document').length,restored:mount.captureText()===before};
+   return {rawSamples:${process.env.BENCHMARK_CELL_QUALIFICATION==='1'}?{sync,settled,frames}:undefined,argumentWork:argUI?Object.fromEntries(Object.keys(argBefore).map(k=>[k,argUI[k]-argBefore[k]])):null,diagramWork:graphUI?{generations:graphUI.generations-uiBefore.generations,renders:graphUI.renders-uiBefore.renders}:null,graphWork:graph?Object.fromEntries(Object.entries(graph.diagnostics).map(([k,v])=>[k,v-graphBefore[k]])):null,lerOpen:!!document.querySelector('.ler-instrument'),lerReads:proof.lerReads??0,lerSearches:proof.lerSearches??0,webViews:document.querySelectorAll('.web-resource-card').length,workerStarts,academicViews:document.querySelectorAll('.mutable-academic-resource').length,serviceRequests,pointerSpotlight:editor.pointerSpotlight.active(),caretMode:editor.caretModes.active(),characters:before.length,paragraphs:proof.root.querySelectorAll('.reactive-standoff-flow').length,sync:stats(sync),settled:stats(settled),queuedCaret:stats(queued),frame:stats(frames),snapshots,statusReads,vaultRows:proof.root.querySelectorAll('.flint-tree-document').length,restored:mount.captureText()===before};
  })()`);
+ if(process.env.LIMINAL_MATRIX!==undefined)await (await import('./qualify-liminal-flint.mjs')).qualifyLiminal({
+   evaluate,sampleTyping,send,sessionId,artifacts,count:Number(process.env.LIMINAL_MATRIX)
+ });
  const cellMeasurements = process.env.BENCHMARK_CELL_MEASUREMENTS === '1';
  const collectedHeap = async () => {
    await send('HeapProfiler.collectGarbage',{},sessionId);
@@ -368,6 +375,7 @@ try{
    assert.equal(await evaluate('proof.mount.captureText()'),before);
    await writeFile(path.join(artifacts,'liminal.json'),JSON.stringify(notes,null,2));
    console.log('Flint note workspace:',JSON.stringify(notes));
+   if(qualifyNoteInput)await (await import('./qualify-liminal-input.mjs')).qualifyInput({evaluate,send,sessionId,artifacts});
  }
  if(presentation.mode==='reading-spotlight'){
    await evaluate(`proof.mount.restoreInlineSelection({anchor:100,head:100});proof.scrollPanel=proof.flow.closest('.reactive-tabs__panel');proof.scrollPanel.style.maxHeight='210px';proof.scrollPanel.style.overflow='auto';proof.scrollPanel.scrollTop=80;new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))`);

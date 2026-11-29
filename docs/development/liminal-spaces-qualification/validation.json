@@ -1,0 +1,842 @@
+{
+  "date": "2026-11-29",
+  "typecheck": {
+    "status": "passed",
+    "projects": [
+      "tsconfig.reactive.json",
+      "tsconfig.server.json"
+    ]
+  },
+  "vitest": {
+    "total": 127,
+    "passed": 124,
+    "knownBaselineFailures": [
+      {
+        "file": "src/rendering/minimal-type-extensibility.test.tsx",
+        "test": "leaves normal application assembly empty and historical types working without definitions"
+      },
+      {
+        "file": "src/rendering/page-creation.test.tsx",
+        "test": "wraps every document child when invoked inside a nested block, preserving order, annotations and margins"
+      },
+      {
+        "file": "src/rendering/page-creation.test.tsx",
+        "test": "offers document-wide Page conversion on the document itself"
+      }
+    ],
+    "featureAndSupportingSuitesPassed": 113,
+    "suites": [
+      {
+        "file": "src/block-tree/structural-performance.test.ts",
+        "passed": 12,
+        "tests": [
+          {
+            "name": "admits mixed prepared image leaves with bounded canonical work beside 0 unrelated paragraphs",
+            "status": "passed"
+          },
+          {
+            "name": "admits mixed prepared image leaves with bounded canonical work beside 300 unrelated paragraphs",
+            "status": "passed"
+          },
+          {
+            "name": "matches full validation, fresh projections and durable replay through composed moves, removals and history",
+            "status": "passed"
+          },
+          {
+            "name": "avoids snapshots, global indexing and unrelated record reads with 0 unrelated paragraphs",
+            "status": "passed"
+          },
+          {
+            "name": "avoids snapshots, global indexing and unrelated record reads with 300 unrelated paragraphs",
+            "status": "passed"
+          },
+          {
+            "name": "rolls back failed assembly and invalid final topology without publishing",
+            "status": "passed"
+          },
+          {
+            "name": "materializes unsupported commands once without losing borrowed records or earlier staged edits",
+            "status": "passed"
+          },
+          {
+            "name": "rejects local classification of root cycles, resource moves and detached children",
+            "status": "passed"
+          },
+          {
+            "name": "leaves unrelated Document projections and payloads untouched",
+            "status": "passed"
+          },
+          {
+            "name": "keeps shared occurrence disambiguation and generic fallback correct",
+            "status": "passed"
+          },
+          {
+            "name": "does not admit a stranded legacy subtree when only its incoming placement is removed",
+            "status": "passed"
+          },
+          {
+            "name": "keeps Document root placement lifetime changes on full admission and catalogue notification",
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "file": "src/knowledge-sqlite/liminal-spaces.test.ts",
+        "passed": 1,
+        "tests": [
+          {
+            "name": "extracts and retrieves owned notes through saved SQLite, preserves semantic identity after moving and enforces exclusion",
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "file": "src/knowledge-sqlite/saved-projection.test.tsx",
+        "passed": 15,
+        "tests": [
+          {
+            "name": "keeps mode in existing saved SQL attributes and Cell coordinates without a mode table",
+            "status": "passed"
+          },
+          {
+            "name": "indexes full entity mentions from ranges despite truncated legacy excerpt caches",
+            "status": "passed"
+          },
+          {
+            "name": "indexes full entity mentions from ranges despite truncated native excerpt caches",
+            "status": "passed"
+          },
+          {
+            "name": "actual rich producers retain every persistent definition, raw payload, properties, margins, anchors, references and Cell runs",
+            "status": "passed"
+          },
+          {
+            "name": "full and incremental reconciliation agree through edits, Undo branches, title/tags and shared-definition edits",
+            "status": "passed"
+          },
+          {
+            "name": "owned-external resources retain an owned edge without flattening the child; foreign definitions remain unresolved",
+            "status": "passed"
+          },
+          {
+            "name": "actual legacy and History codecs preserve IDs and current state; Workspace manifest does not load referenced Documents",
+            "status": "passed"
+          },
+          {
+            "name": "retained unplaced definitions and reference cycles are persisted once without becoming ownership",
+            "status": "passed"
+          },
+          {
+            "name": "opaque application internals retain saved structural rows without entering text FTS",
+            "status": "passed"
+          },
+          {
+            "name": "missing legacy Block IDs get repeatable resource-local GUIDs without rewriting source bytes or existing IDs",
+            "status": "passed"
+          },
+          {
+            "name": "an ID-less workspace reference is indexed without loading or inventing its target Document",
+            "status": "passed"
+          },
+          {
+            "name": "missing Resource identity, duplicate Block IDs, malformed ranges and unsupported formats fail validation",
+            "status": "passed"
+          },
+          {
+            "name": "scoped authored property IDs survive reorder while repeated ID-less properties remain distinct",
+            "status": "passed"
+          },
+          {
+            "name": "SQL reconciliation rollback keeps rows, FTS and Resource evidence together; cross-resource ID collisions cannot adopt Blocks",
+            "status": "passed"
+          },
+          {
+            "name": "cancellation at the last transactional checkpoint rolls back Resource rows and FTS together",
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "file": "src/rendering/minimal-type-extensibility.test.tsx",
+        "passed": 8,
+        "tests": [
+          {
+            "name": "uses the existing container and mounted text input, preserving caret and native identity on reload without the feature",
+            "status": "passed"
+          },
+          {
+            "name": "uses ordinary insertion, move, removal and Undo/Redo without changing the semantic container's identity",
+            "status": "passed"
+          },
+          {
+            "name": "preserves repeated alignment properties and the historical interpreter independently of membership",
+            "status": "passed"
+          },
+          {
+            "name": "inspects nonvisual annotations without changing overlapping styles or VE precedence (rendering=false)",
+            "status": "passed"
+          },
+          {
+            "name": "inspects nonvisual annotations without changing overlapping styles or VE precedence (rendering=true)",
+            "status": "passed"
+          },
+          {
+            "name": "keeps definition discovery and validators outside the typing/annotation hot path",
+            "status": "passed"
+          },
+          {
+            "name": "keeps registration/read/release/disposal out of document changes and persistence",
+            "status": "passed"
+          },
+          {
+            "name": "rolls back failed activation, isolates editors and disposes features before closing indexes",
+            "status": "passed"
+          },
+          {
+            "name": "leaves normal application assembly empty and historical types working without definitions",
+            "status": "failed"
+          }
+        ]
+      },
+      {
+        "file": "src/rendering/mutable-clipboard.test.tsx",
+        "passed": 73,
+        "tests": [
+          {
+            "name": "converts only the URI with exact Undo/Redo (direct cells true)",
+            "status": "passed"
+          },
+          {
+            "name": "converts only the URI with exact Undo/Redo (direct cells false)",
+            "status": "passed"
+          },
+          {
+            "name": "uses PDF acquisition and preserves the URI until success: success",
+            "status": "passed"
+          },
+          {
+            "name": "uses PDF acquisition and preserves the URI until success: failure",
+            "status": "passed"
+          },
+          {
+            "name": "uses PDF acquisition and preserves the URI until success: cancel",
+            "status": "passed"
+          },
+          {
+            "name": "uses PDF acquisition and preserves the URI until success: stale",
+            "status": "passed"
+          },
+          {
+            "name": "uses PDF acquisition and preserves the URI until success: caret",
+            "status": "passed"
+          },
+          {
+            "name": "rejects no-URI, selection, repeated keys and IME without edits or snapshots",
+            "status": "passed"
+          },
+          {
+            "name": "leaves dialog fields and ordinary keypresses alone",
+            "status": "passed"
+          },
+          {
+            "name": "uses the existing web confirmation flow without changing the URI on cancellation",
+            "status": "passed"
+          },
+          {
+            "name": "respects disabled resource handlers and restores the caret",
+            "status": "passed"
+          },
+          {
+            "name": "creates a resource Block with metaKey, preserves surrounding text and restores exact Undo",
+            "status": "passed"
+          },
+          {
+            "name": "creates a resource Block with ctrlKey, preserves surrounding text and restores exact Undo",
+            "status": "passed"
+          },
+          {
+            "name": "creates a resource Block with metaKey, preserves surrounding text and restores exact Undo",
+            "status": "passed"
+          },
+          {
+            "name": "retains ordinary and disabled-feature URL paste as text, with no acquisition",
+            "status": "passed"
+          },
+          {
+            "name": "downloads an ImageBlock for resource paste: success",
+            "status": "passed"
+          },
+          {
+            "name": "downloads an ImageBlock for resource paste: failure",
+            "status": "passed"
+          },
+          {
+            "name": "downloads an ImageBlock for resource paste: stale",
+            "status": "passed"
+          },
+          {
+            "name": "downloads an ImageBlock for resource paste: cancel",
+            "status": "passed"
+          },
+          {
+            "name": "exposes explicit Markdown in the existing menu, restores its selection, and commits once",
+            "status": "passed"
+          },
+          {
+            "name": "keeps Markdown-only and plain MIME literal on ordinary paste",
+            "status": "passed"
+          },
+          {
+            "name": "keeps Markdown behind both the shared flag and its importer preference",
+            "status": "passed"
+          },
+          {
+            "name": "requests the explicit chord after clipboard read denial, leaving ordinary paste literal",
+            "status": "passed"
+          },
+          {
+            "name": "rejects asynchronous Markdown completion after typing changes",
+            "status": "passed"
+          },
+          {
+            "name": "rejects asynchronous Markdown completion after selection changes",
+            "status": "passed"
+          },
+          {
+            "name": "rejects asynchronous Markdown completion after cavern changes",
+            "status": "passed"
+          },
+          {
+            "name": "rejects asynchronous Markdown completion after cancel changes",
+            "status": "passed"
+          },
+          {
+            "name": "rejects asynchronous Markdown completion after dispose changes",
+            "status": "passed"
+          },
+          {
+            "name": "offers explicit remote consent with no automatic fetch (direct=true)",
+            "status": "passed"
+          },
+          {
+            "name": "offers explicit remote consent with no automatic fetch (direct=false)",
+            "status": "passed"
+          },
+          {
+            "name": "cancels consent without changing the document",
+            "status": "passed"
+          },
+          {
+            "name": "automatically acquires pasted remote images and handles success",
+            "status": "passed"
+          },
+          {
+            "name": "automatically acquires pasted remote images and handles failure",
+            "status": "passed"
+          },
+          {
+            "name": "automatically acquires pasted remote images and handles stale",
+            "status": "passed"
+          },
+          {
+            "name": "automatically acquires pasted remote images and handles cancel",
+            "status": "passed"
+          },
+          {
+            "name": "does not acquire HTML images for explicit Markdown or ordinary URL text",
+            "status": "passed"
+          },
+          {
+            "name": "explains paste with document whitespace focus without guessing a destination or touching field paste",
+            "status": "passed"
+          },
+          {
+            "name": "pastes beside an inert image-only paragraph and preserves its descriptor and Undo (direct=true)",
+            "status": "passed"
+          },
+          {
+            "name": "pastes beside an inert image-only paragraph and preserves its descriptor and Undo (direct=false)",
+            "status": "passed"
+          },
+          {
+            "name": "establishes an empty focused paragraph caret for image keyboard without a prior browser selection",
+            "status": "passed"
+          },
+          {
+            "name": "establishes an empty focused paragraph caret for image paste without a prior browser selection",
+            "status": "passed"
+          },
+          {
+            "name": "does not invent a caret in populated or composing blocks or replace another block selection",
+            "status": "passed"
+          },
+          {
+            "name": "admits carrier-only managed images through the same verified import path",
+            "status": "passed"
+          },
+          {
+            "name": "handles consented remote acquisition and success completion",
+            "status": "passed"
+          },
+          {
+            "name": "handles consented remote acquisition and failure completion",
+            "status": "passed"
+          },
+          {
+            "name": "handles consented remote acquisition and stale completion",
+            "status": "passed"
+          },
+          {
+            "name": "copies and pastes native annotations, with exactly one new handler and one undo entry",
+            "status": "passed"
+          },
+          {
+            "name": "restores the legacy route coherently when disabled",
+            "status": "passed"
+          },
+          {
+            "name": "replicates one inline slice at multiple carets with fresh properties and restored selections",
+            "status": "passed"
+          },
+          {
+            "name": "does not delete on failed event write and retains an explicit recovery copy on successful cut",
+            "status": "passed"
+          },
+          {
+            "name": "rejects identity-bearing roots at multiple carets without partial edits",
+            "status": "passed"
+          },
+          {
+            "name": "preserves the selected text for empty, unsupported and invalid clipboard payloads",
+            "status": "passed"
+          },
+          {
+            "name": "uses Shift-V as one-use Markdown intent without suppressing the paste event",
+            "status": "passed"
+          },
+          {
+            "name": "uses system-event Blocks and fresh IDs even after cut; true move behavior is untouched",
+            "status": "passed"
+          },
+          {
+            "name": "waits for acknowledged async cut and never deletes on rejected or stale writes",
+            "status": "passed"
+          },
+          {
+            "name": "disposes pending operations without deleting data or displaying a stale result",
+            "status": "passed"
+          },
+          {
+            "name": "retains unknown type data through native persistence and recopy without activation",
+            "status": "passed"
+          },
+          {
+            "name": "ordinary typing does no clipboard serialization, repository snapshot or layout measurement",
+            "status": "passed"
+          },
+          {
+            "name": "pastes external semantic HTML through the shared gateway, with a separate rich-off preference",
+            "status": "passed"
+          },
+          {
+            "name": "renders native list markers and table headers, restores an editable caret, and undoes the whole import",
+            "status": "passed"
+          },
+          {
+            "name": "does not rebuild list markers or capture repository snapshots while typing inside an imported item",
+            "status": "passed"
+          },
+          {
+            "name": "keeps inert images out of network and history in the direct renderer=true",
+            "status": "passed"
+          },
+          {
+            "name": "keeps inert images out of network and history in the direct renderer=false",
+            "status": "passed"
+          },
+          {
+            "name": "inserts once with metaKey and restores Undo/Redo without requests",
+            "status": "passed"
+          },
+          {
+            "name": "inserts once with ctrlKey and restores Undo/Redo without requests",
+            "status": "passed"
+          },
+          {
+            "name": "leaves plain paste and disabled academic paste network-free",
+            "status": "passed"
+          },
+          {
+            "name": "does not insert after stale while acquisition is pending",
+            "status": "passed"
+          },
+          {
+            "name": "does not insert after cancel while acquisition is pending",
+            "status": "passed"
+          },
+          {
+            "name": "does not insert after typing while acquisition is pending",
+            "status": "passed"
+          },
+          {
+            "name": "inserts one independent native article with provenance and exact Undo/Redo",
+            "status": "passed"
+          },
+          {
+            "name": "prevents late article insertion after cancel",
+            "status": "passed"
+          },
+          {
+            "name": "prevents late article insertion after typing",
+            "status": "passed"
+          },
+          {
+            "name": "keeps plain Wikipedia URL paste network-free",
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "file": "src/rendering/page-creation.test.tsx",
+        "passed": 3,
+        "tests": [
+          {
+            "name": "adds a real PageBlock with editable main text, supports both margins, saves and undoes atomically",
+            "status": "passed"
+          },
+          {
+            "name": "converts existing text into a page without changing its content or identity",
+            "status": "passed"
+          },
+          {
+            "name": "wraps every document child when invoked inside a nested block, preserving order, annotations and margins",
+            "status": "failed"
+          },
+          {
+            "name": "offers document-wide Page conversion on the document itself",
+            "status": "failed"
+          },
+          {
+            "name": "hides Page conversion both within a PageBlock and for a document nested inside one",
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "file": "src/features/liminal/liminal.test.tsx",
+        "passed": 12,
+        "tests": [
+          {
+            "name": "creates an anchored page note atomically, navigates, edits and reopens it (compact=false)",
+            "status": "passed"
+          },
+          {
+            "name": "creates an anchored page note atomically, navigates, edits and reopens it (compact=true)",
+            "status": "passed"
+          },
+          {
+            "name": "opens four independent empty surfaces with zero commits and preserves the principal mount",
+            "status": "passed"
+          },
+          {
+            "name": "renumbers by passage order, moves the same note and restores its placement on undo",
+            "status": "passed"
+          },
+          {
+            "name": "exposes every segment of a cross-block note and leaves its rich content after deleting both referents",
+            "status": "passed"
+          },
+          {
+            "name": "offers only the shared Document for a selection across two Pages",
+            "status": "passed"
+          },
+          {
+            "name": "does no full planning, snapshots, principal remounts or unrelated annotation reads while editing a note",
+            "status": "passed"
+          },
+          {
+            "name": "reopens a folded Find result, exports a renamed appendix and remaps copied note targets",
+            "status": "passed"
+          },
+          {
+            "name": "restores independent dimensions, fold and scroll state across native document sessions",
+            "status": "passed"
+          },
+          {
+            "name": "associates an independent note, rejects stale picker coordinates, removes individual links and undoes deletion",
+            "status": "passed"
+          },
+          {
+            "name": "shares note edits and preserves independent navigation, dimensions, scrolling and fold state in two occurrences",
+            "status": "passed"
+          },
+          {
+            "name": "keeps unknown relations, empty principal Pages and shared anchor targets through duplication and partial clipboard import",
+            "status": "passed"
+          }
+        ]
+      }
+    ]
+  },
+  "retrievalService": {
+    "total": 13,
+    "passed": 13,
+    "tests": [
+      "incremental saved indexing, metadata reuse, exact source references, edits, deletion and restoration",
+      "hosted consent is exact, durable, separate for queries, and never inferred from Document approval",
+      "superseded jobs and queries cannot publish; termination recovers without automatic paid replay",
+      "independent worker does not hold the canonical writer, disabled/profile/Vault restrictions and fixed-window rebuild",
+      "unknown external outcomes retain their reservation across worker interruption and cannot spend the cap again",
+      "native Unicode mappings survive indexing; forged derived ranges are not returned as evidence",
+      "interruption during actual passage/vector publication rolls the sidecar transaction back",
+      "native FTS is immediate without embedding consent, with exact Unicode source and current-Symposium filtering",
+      "explicit persistent scope authorises future saved revisions but never queries or foreign Vaults",
+      "bounded maintenance yields between Documents and reports progress without resetting receipts",
+      "foreground pause defers maintenance without blocking lexical queries or initiating uploads",
+      "maintenance stops on worker loss and subsequent requests retain the terminal failure",
+      "indexes one supplementary passage for two anchors and labels verified lexical and vector results"
+    ]
+  },
+  "browser": [
+    {
+      "representation": "compact",
+      "operationsMs": {
+        "createMs": 87.79999995231628,
+        "resizeMs": 1.699999988079071,
+        "foldMs": 15.399999976158142,
+        "unfoldMs": 18.80000001192093,
+        "inputRoundTripMs": 9.969458999999915
+      },
+      "keyboardDisclosure": true,
+      "headerFormattingShortcutPreservedRevision": true,
+      "browser": "Chrome/158.0.8127.37",
+      "composition": {
+        "before": true,
+        "retained": true
+      },
+      "committed": "Evidence漢",
+      "undoAcrossFocus": true,
+      "redo": true,
+      "nativeHeader": true,
+      "keyboardResize": {
+        "from": "100",
+        "to": "110"
+      },
+      "clipboard": {
+        "copied": "Evidence",
+        "note": "Inserted Evidence漢",
+        "principalUnchanged": true
+      },
+      "keyboardNavigation": {
+        "indicator": "Referent 1 of 2",
+        "sourceFocus": true,
+        "selection": {
+          "anchor": 2,
+          "head": 6
+        }
+      },
+      "foldCycles": [
+        {
+          "documents": 3,
+          "nodes": 3266,
+          "jsEventListeners": 313,
+          "editors": 8,
+          "observers": {
+            "ResizeObserver": 14,
+            "IntersectionObserver": 8,
+            "MutationObserver": 2
+          }
+        },
+        {
+          "documents": 3,
+          "nodes": 3266,
+          "jsEventListeners": 313,
+          "editors": 8,
+          "observers": {
+            "ResizeObserver": 14,
+            "IntersectionObserver": 8,
+            "MutationObserver": 2
+          }
+        },
+        {
+          "documents": 3,
+          "nodes": 3266,
+          "jsEventListeners": 313,
+          "editors": 8,
+          "observers": {
+            "ResizeObserver": 14,
+            "IntersectionObserver": 8,
+            "MutationObserver": 2
+          }
+        },
+        {
+          "documents": 3,
+          "nodes": 3266,
+          "jsEventListeners": 313,
+          "editors": 8,
+          "observers": {
+            "ResizeObserver": 14,
+            "IntersectionObserver": 8,
+            "MutationObserver": 2
+          }
+        },
+        {
+          "documents": 3,
+          "nodes": 3266,
+          "jsEventListeners": 313,
+          "editors": 8,
+          "observers": {
+            "ResizeObserver": 14,
+            "IntersectionObserver": 8,
+            "MutationObserver": 2
+          }
+        },
+        {
+          "documents": 3,
+          "nodes": 3266,
+          "jsEventListeners": 313,
+          "editors": 8,
+          "observers": {
+            "ResizeObserver": 14,
+            "IntersectionObserver": 8,
+            "MutationObserver": 2
+          }
+        }
+      ],
+      "simulatedTouch": {
+        "from": "160",
+        "to": "100",
+        "pointerCapture": true
+      },
+      "markerPrototype": {
+        "tested": 21,
+        "overlaps": 21,
+        "markerWidth": 19
+      }
+    },
+    {
+      "representation": "expanded",
+      "operationsMs": {
+        "createMs": 32.69999998807907,
+        "resizeMs": 0.699999988079071,
+        "foldMs": 7.5,
+        "unfoldMs": 18.80000001192093,
+        "inputRoundTripMs": 8.934166999999434
+      },
+      "keyboardDisclosure": true,
+      "headerFormattingShortcutPreservedRevision": true,
+      "browser": "Chrome/158.0.8127.37",
+      "composition": {
+        "before": true,
+        "retained": true
+      },
+      "committed": "Evidence漢",
+      "undoAcrossFocus": true,
+      "redo": true,
+      "nativeHeader": true,
+      "keyboardResize": {
+        "from": "100",
+        "to": "110"
+      },
+      "clipboard": {
+        "copied": "Evidence",
+        "note": "Inserted Evidence漢",
+        "principalUnchanged": true
+      },
+      "keyboardNavigation": {
+        "indicator": "Referent 1 of 2",
+        "sourceFocus": true,
+        "selection": {
+          "anchor": 2,
+          "head": 6
+        }
+      },
+      "foldCycles": [
+        {
+          "documents": 3,
+          "nodes": 3266,
+          "jsEventListeners": 313,
+          "editors": 8,
+          "observers": {
+            "ResizeObserver": 14,
+            "IntersectionObserver": 8,
+            "MutationObserver": 2
+          }
+        },
+        {
+          "documents": 3,
+          "nodes": 3266,
+          "jsEventListeners": 313,
+          "editors": 8,
+          "observers": {
+            "ResizeObserver": 14,
+            "IntersectionObserver": 8,
+            "MutationObserver": 2
+          }
+        },
+        {
+          "documents": 3,
+          "nodes": 3266,
+          "jsEventListeners": 313,
+          "editors": 8,
+          "observers": {
+            "ResizeObserver": 14,
+            "IntersectionObserver": 8,
+            "MutationObserver": 2
+          }
+        },
+        {
+          "documents": 3,
+          "nodes": 3266,
+          "jsEventListeners": 313,
+          "editors": 8,
+          "observers": {
+            "ResizeObserver": 14,
+            "IntersectionObserver": 8,
+            "MutationObserver": 2
+          }
+        },
+        {
+          "documents": 3,
+          "nodes": 3266,
+          "jsEventListeners": 313,
+          "editors": 8,
+          "observers": {
+            "ResizeObserver": 14,
+            "IntersectionObserver": 8,
+            "MutationObserver": 2
+          }
+        },
+        {
+          "documents": 3,
+          "nodes": 3266,
+          "jsEventListeners": 313,
+          "editors": 8,
+          "observers": {
+            "ResizeObserver": 14,
+            "IntersectionObserver": 8,
+            "MutationObserver": 2
+          }
+        }
+      ],
+      "simulatedTouch": {
+        "from": "160",
+        "to": "100",
+        "pointerCapture": true
+      },
+      "markerPrototype": {
+        "tested": 21,
+        "overlaps": 21,
+        "markerWidth": 19
+      }
+    }
+  ],
+  "qualifications": {
+    "physicalTouch": "unmeasured",
+    "nativeOSClipboard": "synthetic ClipboardEvent with real DataTransfer in Chrome",
+    "candidateWindow": "CDP composition exercised the browser event path",
+    "frame": "headless animation callback, physical display unmeasured",
+    "marker": "mid-text overlay prototype only",
+    "contextExpansion": "offline single-resource demonstrator only"
+  }
+}

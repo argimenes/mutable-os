@@ -1,14 +1,19 @@
 import type { BlockNode } from '../../block-tree/types';
 import type { ReactiveEditor } from '../../reactive-editor/editor';
 import { edges, isSpaceOwner, spaceSlot, type LiminalEdge } from './model';
+import type { NoteChoice } from './navigator';
+import type { NoteOccurrence } from './anchors';
 import type { NoteSelection } from './commands';
 
 export interface LiminalHost {
   owner: BlockNode;
   title(edge: LiminalEdge): string;
   isOpen(edge: LiminalEdge): boolean;
-  reveal(edge: LiminalEdge, noteId?: string): void;
+  reveal(edge: LiminalEdge, noteId?: string, referent?: NoteOccurrence): void;
   ordinal(id: string): { edge: LiminalEdge; number: number; label: string } | undefined;
+  choices(): NoteChoice[];
+  associate(choice: NoteChoice, selection: readonly NoteSelection[]): void;
+  pick(selection: readonly NoteSelection[], owners: LiminalHost[]): void;
   add(edge: LiminalEdge, selection: readonly NoteSelection[]): void;
 }
 
@@ -51,10 +56,11 @@ export function noteActions(editor: ReactiveEditor, key: string, selection?: {an
   const owners = sourceHosts(editor, key);
   const others = [...new Set(segments.map(segment => segment.key))].filter(source => source !== key)
     .map(source => sourceHosts(editor, source));
-  return owners.filter(host => others.every(available => available.includes(host))).map(host => ({
+  const eligible = owners.filter(host => others.every(available => available.includes(host)));
+  return eligible.map(host => ({
     label: 'Add note to ' + (host.owner.viewType === 'document-block' ? 'document' : 'page'),
-    children: edges.map(edge => ({ label: host.title(edge),
-      restoreFocus: false, run: () => host.add(edge, captured) })),
+    children: [...edges.map(edge => ({ label: host.title(edge),
+      restoreFocus: false, run: () => host.add(edge, captured) })), {label: 'Associate with existing note…', restoreFocus:false, run: () => host.pick(captured,eligible)}],
   }));
 }
 

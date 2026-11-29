@@ -1,4 +1,5 @@
 /** Shared annotation eligibility/grouping only; no repository, SQL or navigation authority. */
+import {anchorType} from '../features/liminal/model';
 import type {Facts,Mention,AnnotationFact} from './facts';
 import type {ObservationPolicy} from './collect-facts';
 export function annotationCollector(facts:Facts,signal?:AbortSignal,policy?:ObservationPolicy){
@@ -15,13 +16,14 @@ export function annotationCollector(facts:Facts,signal?:AbortSignal,policy?:Obse
    const documentIssue=!a.type||a.type==='codex/block-reference';
    if(raw.annotationId&&(!owner||!owner.root)){warn('Foreign/unresolved linked definition',documentIssue);return;}
    const zeroWidth=raw.isZeroWidth===true;
+   const equalPointEnd=pointEndSame || a.type === anchorType;
    if(pointEndSame&&zeroWidth){warn('Point annotation retained but omitted from range-only Facts',documentIssue);return;}
-   if(!standoff||typeof raw.id!=='string'||!raw.id||typeof a.type!=='string'||!a.type||typeof a.start!=='number'||typeof a.end!=='number'||!Number.isInteger(a.start)||!Number.isInteger(a.end)||a.start<0||(zeroWidth?(a.end!==a.start-1&&(!pointEndSame||a.end!==a.start))||a.start>length:a.end<a.start||a.end>=length)){warn('Unsupported annotation identity/range',documentIssue);return;}
+   if(!standoff||typeof raw.id!=='string'||!raw.id||typeof a.type!=='string'||!a.type||typeof a.start!=='number'||typeof a.end!=='number'||!Number.isInteger(a.start)||!Number.isInteger(a.end)||a.start<0||(zeroWidth?(a.end!==a.start-1&&(!equalPointEnd||a.end!==a.start))||a.start>length:a.end<a.start||a.end>=length)){warn('Unsupported annotation identity/range',documentIssue);return;}
    const segmentId=JSON.stringify([resourceId,blockId,raw.id]);
    const logicalId=JSON.stringify([resourceId,raw.annotationId?'linked':blockId,raw.annotationId??raw.id]);
    if(localIds.has(segmentId)){bad.add(logicalId);groups.delete(logicalId);warn('Duplicate segment identity',documentIssue);return;}localIds.add(segmentId);
    const definition=raw.annotationId?{resourceId:resourceId,blockId:owner!.blockId,annotationId:String(raw.annotationId)}:undefined;
-   const annotation:AnnotationFact={id:segmentId,logicalId,blockId,type:a.type,start:a.start,end:zeroWidth&&pointEndSame?a.start:a.end+1,value:policy?.cloneValue?await policy.cloneValue(a.value):structuredClone(a.value),definition};
+   const annotation:AnnotationFact={id:segmentId,logicalId,blockId,type:a.type,start:a.start,end:zeroWidth?a.start:a.end+1,value:policy?.cloneValue?await policy.cloneValue(a.value):structuredClone(a.value),definition};
    facts.annotations.push(annotation);
    if(!['codex/block-reference','codex/entity-reference'].includes(a.type))return;
    if(typeof a.value!=='string'||!a.value){warn('Unsupported reference value',documentIssue);return;}

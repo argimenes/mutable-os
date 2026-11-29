@@ -27,6 +27,6 @@ export function NoteMarkers(props: { editor: ReactiveEditor; source: BlockNode; 
     return <Show when={target()}>{t => <button class="liminal-marker" type="button"
       aria-label={t().host.title(t().edge) + ' ' + t().label}
       onFocus={() => preview(entry.id, entry.note)} onBlur={clear} onPointerEnter={() => preview(entry.id, entry.note)} onPointerLeave={clear}
-      onClick={() => t().host.reveal(t().edge, entry.note)}>{t().label}</button>}</Show>;
+      onClick={() => t().host.reveal(t().edge, entry.note, {source:source.key, segment:entry.id, note:entry.note})}>{t().label}</button>}</Show>;
   }}</For>;
 }

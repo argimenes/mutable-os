@@ -1,7 +1,9 @@
 import { createEffect, onCleanup, type Accessor } from 'solid-js';
 import type { ReactiveEditor } from '../../reactive-editor/editor';
+import { anchorType } from './model';
+import { contentLength } from '../../block-tree/inline-sequence';
 import { observeFontLayout } from '../../rendering/font-layout';
-import { noteRange, type NoteOccurrence } from './anchors';
+import { checkedRange, properties, type NoteOccurrence } from './anchors';
 
 /** Apply spacing to the existing editable rows. Normal flow resolves collisions
  * and retains the same editor mounts, native selections and keyboard order. */
@@ -55,6 +57,25 @@ export function marginalLayout(editor: ReactiveEditor, body: HTMLElement, scale:
   const stopChanges = editor.repository.subscribeChanges(change => {
     if (change.inlineOwner ? contents.has(change.inlineOwner) : [...change.previousContents.keys()].some(key => contents.has(key))) schedule();
   });
+  const ranges = new WeakMap<Element, { revision: number; segments: Map<string, {note: string; start: number; end: number}> }>();
+  function rangeFor(el: Element, p: NoteOccurrence) {
+    const node = editor.node(p.source);
+    if (!node) return;
+    const record = editor.repository.readState().contents[node.contentKey];
+    let cached = ranges.get(el);
+    if (!cached || cached.revision !== record.revision) {
+      cached = {revision: record.revision, segments: new Map()};
+      const length = contentLength(record);
+      for (const prop of properties(editor, node)) {
+        if (prop.type !== anchorType || prop.isDeleted || typeof prop.id !== 'string' || typeof prop.value !== 'string') continue;
+        const range = checkedRange(prop, length);
+        if (range) cached.segments.set(prop.id, {...range, note:prop.value});
+      }
+      ranges.set(el,cached);
+    }
+    const found = cached.segments.get(p.segment);
+    return found?.note === p.note ? found : undefined;
+  }
   function layout(stamp: number) {
     frame = 0;
     for (const [el, key] of boxes) if (!el.isConnected) { intersection?.unobserve(el); resize?.unobserve(el); visible.delete(el); boxes.delete(el); editor.measurements.invalidateRanges(key); }
@@ -66,7 +87,7 @@ export function marginalLayout(editor: ReactiveEditor, body: HTMLElement, scale:
       const mount = editor.mounts.get(p.source), old = parseFloat(row.style.marginBlockStart) || 0;
       let margin = 0;
       if (mount && visible.has(mount.focusElement)) {
-        const a = noteRange(editor, p.source, p.segment, p.note);
+        const a = rangeFor(mount.focusElement, p);
         if (a) {
           let origin = origins.get(mount.focusElement);
           if (!origin) origins.set(mount.focusElement, origin = mount.focusElement.getBoundingClientRect());

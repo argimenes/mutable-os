@@ -165,6 +165,14 @@ For production, run `npm run build` followed by `npm start`, then open
 alone when a Node server is already running. Restart `npm run dev` after changing
 server TypeScript; frontend changes reload automatically.
 
+## Using Liminal Spaces in Flint
+
+Open **Document notes** or **Page notes** and choose an edge. Use the panel’s **+** to write an independent note. To attach a note to text, place the caret or select a passage, open its context menu and choose **Add note to page** or **Add note to document**. Choose a named space to create a note, or **Associate with existing note…** to search for one.
+
+Click a numbered marker at the end of a paragraph to open its note. **Go to passage** returns to the selected referent. For a note with several referents, use the arrows to cycle through them or open **Referent … of …** to choose by Page and excerpt. Side panels offer **Near passages** to align notes with their sources.
+
+**Remove referent** detaches one passage and keeps the note. **Delete note…** removes the note and its associations together after confirmation. Both actions support Undo. Save authored changes with **Command-S** or **Control-S** in the active Document. Folding a panel or choosing another referent changes only the current view.
+
 ## Backgrounds and Block menus
 
 Control-click or right-click the desktop, or use **Background…**, to select an

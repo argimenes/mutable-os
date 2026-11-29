@@ -22,7 +22,7 @@ function setup(compact: boolean) {
   const editor = new ReactiveEditor({id: 'doc', type: 'document-block', children: [{id: 'page', type: 'page-block', children: [
     {id: 'p', type: 'standoff-editor-block', text: 'a😀bc'},
     {id: 'other', type: 'standoff-editor-block', text: 'Other'},
-  ]}]}, { features: { compactCanonicalText: compact, liminalSpaces: true } });
+  ]}]}, { features: { compactCanonicalText: compact } });
   registerCoreViews(editor);
   const projection = editor.createView('liminal-test');
   const root = document.body.appendChild(document.createElement('div'));
@@ -88,12 +88,19 @@ it('renumbers by passage order, moves the same note and restores its placement o
   const row = root.querySelector<HTMLElement>('[data-liminal-note="' + saved[0].value + '"]')!;
   expect(row.querySelector('header span')!.textContent).toBe('Note 2');
   const initial = node(saved[0].value);
+  const nested = initial.children[0];
+  editor.commands.replaceInlineRange(nested,0,0,'Moved');
+  editor.focus.request(nested);
+  editor.mounts.get(nested)!.restoreInlineSelection!({anchor:1,head:4});
   const move = row.querySelector('select')!;
   move.value = 'east'; move.dispatchEvent(new Event('change', {bubbles:true}));
   await Promise.resolve();
   const moved = root.querySelector<HTMLElement>('.liminal-east [data-liminal-note]')!;
   expect(moved.dataset.liminalNote).toBe(saved[0].value);
   expect(node(saved[0].value).placementKey).toBe(initial.placementKey);
+  const movedText = node(saved[0].value).children[0];
+  expect(editor.focus.state.focusedKey).toBe(movedText);
+  expect(editor.mounts.get(movedText)!.captureInlineSelection!()).toEqual({anchor:1,head:4});
   expect(source.payload.standoffProperties).toEqual(saved);
   const layout = root.querySelector<HTMLSelectElement>('[aria-label="Layout of Right notes"]')!;
   const paragraph = moved.querySelector<HTMLElement>('[data-block-type="standoff-editor-block"]')!;
@@ -110,14 +117,15 @@ it('exposes every segment of a cross-block note and leaves its rich content afte
   editor.crossText.set(editor.crossText.position(a.key, 2), editor.crossText.position(b.key, 3));
   noteActions(editor, a.key)[0].children[2].run(); await Promise.resolve();
   const note = root.querySelector<HTMLElement>('.liminal-east [data-liminal-note]')!;
-  expect(note.querySelectorAll('header button')).toHaveLength(2);
+  expect(note.textContent).toContain('Referent 1 of 2');
   expect(root.querySelectorAll('.liminal-marker')).toHaveLength(2);
   expect(editor.crossText.range()).toBeUndefined();
   editor.commands.replaceInlineRange(a.key, 0, 4, '');
   editor.commands.replaceInlineRange(b.key, 0, 5, '');
   expect(note.isConnected).toBe(true);
   expect(root.querySelectorAll('.liminal-marker')).toHaveLength(0);
-  expect(note.querySelector('header button')).toBeNull();
+  expect(note.textContent).toContain('Detached note');
+  expect(note.querySelector('[aria-label="Remove selected referent"]')).toBeNull();
 });
 
 it('offers only the shared Document for a selection across two Pages', () => {
@@ -192,7 +200,10 @@ it('reopens a folded Find result, exports a renamed appendix and remaps copied n
   const view = disabled.createView(), host = document.body.appendChild(document.createElement('div'));
   const dispose = render(() => <ReactiveTreeView editor={disabled} projection={view}/>, host);
   disposers.push(() => {dispose(); disabled.dispose();});
-  expect(host.querySelector('.liminal-controls')).toBeNull();
+  expect(view.noteSources).toBeUndefined();
+  const disabledSource = Object.values(view.state.nodes).find(n => n.payload.id === 'p')!;
+  expect(noteActions(disabled, disabledSource.key, {anchor: 0, head: 1})).toEqual([]);
+  expect(host.querySelector('.liminal-controls, .liminal-marker')).toBeNull();
   expect(host.textContent).toContain('Supplementary evidence');
   expect(disabled.encodeDocument().relation?.[spaceSlot('south')]).toMatchObject({metadata:{title:'Evidence & sources'}});
 });
@@ -207,4 +218,144 @@ it('restores independent dimensions, fold and scroll state across native documen
     expect(workingState(fresh.projection, fresh.node('page').key, 'persistence-test').initial.east)
       .toEqual({open:true,extent:345,scroll:72,anchored:true});
   } finally { localStorage.removeItem('mutable.liminal.v1.' + JSON.stringify(['persistence-test','page'])); }
+});
+
+it('associates an independent note, rejects stale picker coordinates, removes individual links and undoes deletion', async () => {
+  const {editor, node, root} = setup(true);
+  const page=node('page'), source=node('p'), other=node('other');
+  const pageFrame=root.querySelector('.reactive-page .liminal-frame')!;
+  pageFrame.querySelectorAll<HTMLButtonElement>('details button')[2].click();
+  pageFrame.querySelector<HTMLButtonElement>('[aria-label="Add note to Right notes"]')!.click();
+  await Promise.resolve();
+  const noteElement=pageFrame.querySelector<HTMLElement>('[data-liminal-note]')!;
+  const note=node(noteElement.dataset.liminalNote!), text=note.children[0];
+  editor.commands.replaceInlineRange(text,0,0,'Evidence in Florence');
+  const choose=(source:typeof page, anchor:number, head:number) => {
+    noteActions(editor,source.key,{anchor,head})[0].children.at(-1)!.run();
+    const dialog=root.querySelector<HTMLDialogElement>('dialog')!;
+    const input=dialog.querySelector<HTMLInputElement>('input')!;
+    input.value='Florence'; input.dispatchEvent(new Event('input',{bubbles:true}));
+    expect(dialog.querySelector('li')!.textContent).toContain('Right notes');
+    dialog.querySelector<HTMLButtonElement>('li button')!.click();
+  };
+  choose(source,1,3); choose(other,0,0);
+  expect(noteElement.textContent).toContain('Referent 1 of 2');
+  const snapshots=vi.spyOn(editor.repository,'snapshot');
+  root.querySelectorAll<HTMLButtonElement>('.liminal-marker')[1].click(); await Promise.resolve();
+  expect(noteElement.textContent).toContain('Referent 2 of 2');
+  noteElement.querySelector<HTMLButtonElement>('[aria-expanded]')!.click();
+  const options=noteElement.querySelector<HTMLSelectElement>('[aria-label="Select referent"]')!;
+  expect(options.options[1].textContent).toContain('Page 1 · Other');
+  options.selectedIndex=0; options.dispatchEvent(new Event('change',{bubbles:true}));
+  await new Promise(r=>setTimeout(r,10));
+  expect(editor.focus.state.focusedKey).toBe(source.key);
+  noteElement.querySelector<HTMLButtonElement>('[aria-label="Next referent"]')!.click();
+  noteElement.querySelector<HTMLButtonElement>('[aria-label="Previous referent"]')!.click();
+  noteElement.querySelector<HTMLButtonElement>('[aria-label="Next referent"]')!.click();
+  await new Promise(r=>setTimeout(r,10));
+  expect(editor.focus.state.focusedKey).toBe(other.key);
+  noteElement.querySelector<HTMLButtonElement>('[aria-label="Remove selected referent"]')!.click();
+  expect(other.payload.standoffProperties).toHaveLength(0);
+  expect(source.payload.standoffProperties).toHaveLength(1);
+  editor.repository.undo(); expect(other.payload.standoffProperties).toHaveLength(1);
+  const actions=noteActions(editor,source.key,{anchor:1,head:1});
+  actions[0].children.at(-1)!.run();
+  editor.commands.replaceInlineRange(source.key,0,0,'!');
+  root.querySelector<HTMLButtonElement>('dialog li button')!.click();
+  expect(root.querySelector('dialog [role="alert"]')?.textContent).toContain('changed');
+  root.querySelector<HTMLButtonElement>('dialog header button')!.click();
+  const click=(name:string)=>[...noteElement.querySelectorAll('button')].find(b=>b.textContent===name)!.click();
+  click('Delete note…'); click('Delete note');
+  expect(node(noteElement.dataset.liminalNote!)).toBeUndefined();
+  expect(other.payload.standoffProperties).toHaveLength(0);
+  expect(source.payload.standoffProperties).toHaveLength(0);
+  editor.repository.undo();
+  expect(editor.mounts.get(text)?.captureText?.()).toBe('Evidence in Florence');
+  expect(other.payload.standoffProperties).toHaveLength(1);
+  editor.repository.redo(); expect(node(noteElement.dataset.liminalNote!)).toBeUndefined();
+  expect(snapshots).not.toHaveBeenCalled();
+});
+
+it('shares note edits and preserves independent navigation, dimensions, scrolling and fold state in two occurrences', async () => {
+  const {editor,root,node}=setup(false), second=editor.createView('second-occurrence');
+  const host=document.body.appendChild(document.createElement('div'));
+  const dispose=render(()=><ReactiveTreeView editor={editor} projection={second}/>,host);
+  disposers.push(dispose);
+  editor.crossText.enable(true);
+  editor.crossText.set(editor.crossText.position(node('p').key,1),editor.crossText.position(node('other').key,1));
+  noteActions(editor,node('p').key)[0].children[2].run(); await Promise.resolve();
+  expect(host.querySelector('.liminal-east')).toBeNull();
+  host.querySelectorAll<HTMLButtonElement>('.liminal-marker')[1].click(); await Promise.resolve();
+  expect(root.querySelector('.liminal-item')!.textContent).toContain('Referent 1 of 2');
+  expect(host.querySelector('.liminal-item')!.textContent).toContain('Referent 2 of 2');
+  const pane=host.querySelector<HTMLElement>('.liminal-east')!;
+  const flow=pane.querySelector<HTMLElement>('[data-block-type="standoff-editor-block"]')!;
+  expect(editor.focus.state.focusedKey).toBe(flow.dataset.runtimeKey);
+  editor.commands.replaceInlineRange(flow.dataset.runtimeKey!,0,0,'Shared edit');
+  expect(root.querySelector('.liminal-item')!.textContent).toContain('Shared edit');
+  const slider=pane.querySelector<HTMLInputElement>('input[type=range]')!;
+  slider.value='370';slider.dispatchEvent(new Event('input',{bubbles:true}));
+  expect(root.querySelector<HTMLInputElement>('.liminal-east input[type=range]')!.value).not.toBe('370');
+  const body=pane.querySelector<HTMLElement>('.liminal-body')!;
+  body.scrollTop=11;body.dispatchEvent(new Event('scroll'));
+  expect(root.querySelector<HTMLElement>('.liminal-east .liminal-body')!.scrollTop).toBe(0);
+  pane.querySelector<HTMLButtonElement>('[aria-label^="Collapse"]')!.click();
+  expect(host.querySelector('.liminal-east')).toBeNull();expect(root.querySelector('.liminal-east')).toBeTruthy();
+});
+
+it('keeps unknown relations, empty principal Pages and shared anchor targets through duplication and partial clipboard import', async () => {
+  const {serializeSelection}=await import('../../interchange/serializer');
+  const {addNote,associateNote}=await import('./commands');
+  const {editor,node}=setup(false),p=node('p'), page=node('page');
+  const selection=()=>({key:p.key,revision:editor.repository.readState().contents[p.contentKey].revision,anchor:1,head:3});
+  const id=addNote(editor,page,'south',[selection()]);
+  associateNote(editor,page,'south',node(id).key,[{...selection(),anchor:0,head:0}]);
+  const state=editor.repository.readState(), pkg=packageFragment(captureNative(state,'doc'),'vault');
+  const duplicate=Object.values(materializeFragment(pkg).state.contents);
+  const newNote=duplicate.find(c=>(c.payload.metadata as any)?.liminalNote)!;
+  const points=duplicate.flatMap(c=>c.payload.standoffProperties as any[]??[]).filter(p=>p.type==='liminal/note-anchor');
+  expect(points.map(p=>p.value)).toEqual([newNote.payload.id,newNote.payload.id]);
+  expect(newNote.payload.id).not.toBe(id);
+  const fragment=serializeSelection(state,[{placementKey:p.placementKey}],{cavernId:'vault',resourceId:'doc'});
+  const partial=Object.values(materializeFragment(fragment,{cavernId:'elsewhere'}).state.contents)
+    .flatMap(c=>c.payload.standoffProperties as any[]??[]);
+  expect(partial).toHaveLength(2);expect(partial.every(a=>a.type==='mutable/opaque-property')).toBe(true);
+  const dto=editor.encodeDocument();
+  const original=dto.children![0];original.children=[];original.relation!['custom:opaque']={data:[7,'older']};
+  const disabled=new ReactiveEditor(dto,{features:{liminalSpaces:false}});
+  try {
+    const bytes=new TextEncoder().encode(nativeText(captureNative(disabled.repository.readState(),'doc')));
+    const restored=encodeDocument(resourceToRepository(decodeNative(bytes)));
+    expect(restored.children![0]).toMatchObject({children:[],relation:{'custom:opaque':{data:[7,'older']},'liminal:south':{children:[{id}]}}});
+  } finally {disabled.dispose();}
+});
+
+it.each(['Page', 'Document'])('removes incoming anchors with a subtree-only %s note deletion and restores both on Undo', owner => {
+  const {editor: author, node} = setup(false);
+  const actions = noteActions(author, node('p').key, {anchor: 0, head: 1});
+  actions.find(a => a.label === 'Add note to ' + owner.toLowerCase())!.children[3].run();
+  const dto = author.encodeDocument();
+  dto.children!.push({id:'another-page', type:'page-block', children:[{id:'unrelated-paragraph', type:'standoff-editor-block', text:'Unrelated'}]});
+  const editor = new ReactiveEditor(dto);
+  disposers.push(() => editor.dispose());
+  const full = editor.createView();
+  const note = Object.values(full.state.nodes).find(n => (n.payload.metadata as {liminalNote?: boolean})?.liminalNote)!;
+  const source = Object.values(full.state.nodes).find(n => n.payload.id === 'p')!;
+  const peer = Object.values(full.state.nodes).find(n => n.payload.id === 'unrelated-paragraph')!;
+  const placement = note.placementKey, sourceKey = source.contentKey;
+  editor.disposeView(full);
+  const subtree = editor.createView('note-only', placement);
+  const peerRecord = editor.repository.readState().contents[peer.contentKey];
+  const originalPayload = peerRecord.payload;
+  const peerPayload = vi.spyOn(peerRecord, 'payload', 'get').mockReturnValue(originalPayload);
+  const snapshot = vi.spyOn(editor.repository, 'snapshot');
+  editor.commands.remove(subtree.state.rootKey);
+  if (owner === 'Page') expect(peerPayload).not.toHaveBeenCalled();
+  expect(snapshot).not.toHaveBeenCalled();
+  peerPayload.mockRestore();
+  expect(editor.repository.readState().placements[placement]).toBeUndefined();
+  expect(editor.repository.readState().contents[sourceKey].payload.standoffProperties).toHaveLength(0);
+  editor.repository.undo();
+  expect(editor.repository.readState().placements[placement]).toBeDefined();
+  expect(editor.repository.readState().contents[sourceKey].payload.standoffProperties).toHaveLength(1);
 });

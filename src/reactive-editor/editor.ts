@@ -1,3 +1,4 @@
+import {noteSourcePlacements} from '../features/liminal/commands';
 import {inlineLength} from '../block-tree/inline-sequence';
 import { characterIndex, characterSelector } from '../rendering/character-address';
 import { editorInputBoundary } from '../runtime/editor-input';
@@ -249,7 +250,8 @@ export class ReactiveEditor {
     }, key=>{
       const contentKey=this.node(key)?.contentKey??this.repository.readState().placements[key]?.contentKey;
       if(contentKey&&this.textProtection.isProtected(contentKey))throw Error('Base content is protected; annotations remain available.');
-    }, key => {const cell=this.node(key),owner=cell?.editingInlineOwner&&this.node(cell.editingInlineOwner);if(!owner)return;const index=owner.inlineContent.indexOf(key);return index<0?undefined:{placementKey:owner.placementKey,index};}, () => this.features.inlineAlternativeInteroperability);
+    }, key => {const cell=this.node(key),owner=cell?.editingInlineOwner&&this.node(cell.editingInlineOwner);if(!owner)return;const index=owner.inlineContent.indexOf(key);return index<0?undefined:{placementKey:owner.placementKey,index};}, () => this.features.inlineAlternativeInteroperability,
+    this.features.liminalSpaces ? placement=>noteSourcePlacements(this,placement) : undefined);
     this.commandRegistry.authoringAllowed = (key,id) => ['workspace.presentation.desktop','workspace.presentation.textual'].includes(id) || !this.isPassiveOccurrence(key) && !passiveFocus();
     this.textRanges = new TextRanges(key => {
       const node = this.node(key), content = node && this.repository.readState().contents[node.contentKey];

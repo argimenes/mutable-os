@@ -1,0 +1,6129 @@
+{
+  "fixture": "vaults/imported/documents/michelangelo-letters/1507-02-13-[a7a41cd3].ink",
+  "fixtureSha256": "d4d3546c61429a6ddef068a551670a65b1a0d73fb2592dee42a7711aede6ade8",
+  "originalCommit": "012ea0e64d98a3b7774a4bde45ccc4a487f777c0",
+  "featureBase": "c18b2e67973cc1067f1164f6d77b56831beee5d9",
+  "environment": {
+    "browser": "Chrome/158.0.8127.37",
+    "os": "macOS 27.2.1 arm64",
+    "node": "v22.12.0",
+    "viewport": [
+      1500,
+      990
+    ],
+    "gpu": "SwiftShader",
+    "mode": "headless Vite dev server, no HMR"
+  },
+  "editsPerRow": 40,
+  "timings": "milliseconds; two independent runs with opposite fixture orders; final B is a return to folded",
+  "runs": {
+    "compact": [
+      {
+        "repeat": 1,
+        "notes": 0,
+        "rows": [
+          {
+            "scenario": "A",
+            "count": 0,
+            "presentation": {},
+            "sync": {
+              "median": 2.099999964237213,
+              "p95": 4,
+              "max": 9
+            },
+            "settled": {
+              "median": 2.199999988079071,
+              "p95": 4.100000023841858,
+              "max": 9.099999964237213
+            },
+            "frame": {
+              "median": 16.899999976158142,
+              "p95": 203.19999998807907,
+              "max": 416.5999999642372
+            },
+            "queuedCaret": {
+              "median": 0.09999996423721313,
+              "p95": 0.19999998807907104,
+              "max": 0.19999998807907104
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 40,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 41,
+            "heapBytes": 18613316,
+            "mountedTextEditors": 8,
+            "observers": {
+              "ResizeObserver": 14,
+              "IntersectionObserver": 8,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 2809,
+            "jsEventListeners": 297
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "notes": 10,
+        "rows": [
+          {
+            "scenario": "B",
+            "count": 10,
+            "presentation": {
+              "timings": [],
+              "elapsed": 1.800000011920929,
+              "panels": 0,
+              "noteEditors": 0
+            },
+            "sync": {
+              "median": 1.800000011920929,
+              "p95": 4.300000011920929,
+              "max": 7.100000023841858
+            },
+            "settled": {
+              "median": 1.899999976158142,
+              "p95": 4.399999976158142,
+              "max": 7.199999988079071
+            },
+            "frame": {
+              "median": 24,
+              "p95": 215.5,
+              "max": 941.3000000119209
+            },
+            "queuedCaret": {
+              "median": 0,
+              "p95": 0.10000002384185791,
+              "max": 0.19999998807907104
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 40,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 41,
+            "heapBytes": 21337708,
+            "mountedTextEditors": 8,
+            "observers": {
+              "ResizeObserver": 14,
+              "IntersectionObserver": 8,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 2878,
+            "jsEventListeners": 338
+          },
+          {
+            "scenario": "C",
+            "count": 10,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "unfold",
+                  "handler": 35.40000003576279,
+                  "completion": 389.60000002384186
+                },
+                {
+                  "name": "resize",
+                  "handler": 1.5,
+                  "completion": 550.6999999880791
+                }
+              ],
+              "elapsed": 945.1999999880791,
+              "panels": 1,
+              "noteEditors": 3
+            },
+            "sync": {
+              "median": 2.699999988079071,
+              "p95": 5.199999988079071,
+              "max": 6.600000023841858
+            },
+            "settled": {
+              "median": 2.800000011920929,
+              "p95": 5.299999952316284,
+              "max": 6.800000011920929
+            },
+            "frame": {
+              "median": 26.899999976158142,
+              "p95": 267.7999999523163,
+              "max": 734.0999999642372
+            },
+            "queuedCaret": {
+              "median": 0.10000002384185791,
+              "p95": 0.19999998807907104,
+              "max": 0.20000004768371582
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 40,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 41,
+            "heapBytes": 15959524,
+            "mountedTextEditors": 11,
+            "observers": {
+              "ResizeObserver": 17,
+              "IntersectionObserver": 11,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 3333,
+            "jsEventListeners": 432
+          },
+          {
+            "scenario": "D",
+            "count": 10,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "unfold",
+                  "handler": 16.899999976158142,
+                  "completion": 1128.6000000238419
+                },
+                {
+                  "name": "unfold",
+                  "handler": 16.899999976158142,
+                  "completion": 187.0999999642372
+                },
+                {
+                  "name": "unfold",
+                  "handler": 15.199999988079071,
+                  "completion": 730.6999999880791
+                },
+                {
+                  "name": "resize",
+                  "handler": 0.5,
+                  "completion": 654.1999999880791
+                }
+              ],
+              "elapsed": 2703.7000000476837,
+              "panels": 4,
+              "noteEditors": 10
+            },
+            "sync": {
+              "median": 3.5,
+              "p95": 5,
+              "max": 5.799999952316284
+            },
+            "settled": {
+              "median": 3.599999964237213,
+              "p95": 5.100000023841858,
+              "max": 5.899999976158142
+            },
+            "frame": {
+              "median": 18.30000001192093,
+              "p95": 26.69999998807907,
+              "max": 227.60000002384186
+            },
+            "queuedCaret": {
+              "median": 0.10000002384185791,
+              "p95": 0.19999998807907104,
+              "max": 1.4000000357627869
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 40,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 40,
+            "heapBytes": 18533604,
+            "mountedTextEditors": 18,
+            "observers": {
+              "ResizeObserver": 24,
+              "IntersectionObserver": 18,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 4156,
+            "jsEventListeners": 652
+          },
+          {
+            "scenario": "E",
+            "count": 10,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "fold",
+                  "handler": 19.80000001192093,
+                  "completion": 931
+                },
+                {
+                  "name": "layout",
+                  "handler": 1.600000023841858,
+                  "completion": 185.9000000357628
+                },
+                {
+                  "name": "fold",
+                  "handler": 0.3999999761581421,
+                  "completion": 147.39999997615814
+                },
+                {
+                  "name": "fold",
+                  "handler": 0.19999998807907104,
+                  "completion": 302.4000000357628
+                },
+                {
+                  "name": "resize",
+                  "handler": 0.3999999761581421,
+                  "completion": 78.89999997615814
+                }
+              ],
+              "elapsed": 1648.5,
+              "panels": 1,
+              "noteEditors": 3
+            },
+            "sync": {
+              "median": 2.200000047683716,
+              "p95": 3.699999988079071,
+              "max": 3.699999988079071
+            },
+            "settled": {
+              "median": 2.300000011920929,
+              "p95": 3.800000011920929,
+              "max": 4.100000023841858
+            },
+            "frame": {
+              "median": 24.099999964237213,
+              "p95": 158.69999998807907,
+              "max": 167.9000000357628
+            },
+            "queuedCaret": {
+              "median": 0.09999996423721313,
+              "p95": 0.19999998807907104,
+              "max": 0.40000003576278687
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 40,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 41,
+            "heapBytes": 17183616,
+            "mountedTextEditors": 11,
+            "observers": {
+              "ResizeObserver": 18,
+              "IntersectionObserver": 12,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 3333,
+            "jsEventListeners": 435
+          },
+          {
+            "scenario": "F",
+            "count": 10,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "unfold",
+                  "handler": 14,
+                  "completion": 205.69999998807907
+                },
+                {
+                  "name": "layout",
+                  "handler": 0.699999988079071,
+                  "completion": 135.89999997615814
+                },
+                {
+                  "name": "resize",
+                  "handler": 0.3999999761581421,
+                  "completion": 81.10000002384186
+                }
+              ],
+              "elapsed": 424.19999998807907,
+              "panels": 2,
+              "noteEditors": 6
+            },
+            "sync": {
+              "median": 2.099999964237213,
+              "p95": 2.699999988079071,
+              "max": 3.100000023841858
+            },
+            "settled": {
+              "median": 2.199999988079071,
+              "p95": 2.699999988079071,
+              "max": 3.199999988079071
+            },
+            "frame": {
+              "median": 21.299999952316284,
+              "p95": 82.79999995231628,
+              "max": 92.30000001192093
+            },
+            "queuedCaret": {
+              "median": 0.09999996423721313,
+              "p95": 0.20000004768371582,
+              "max": 0.20000004768371582
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 40,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 40,
+            "heapBytes": 17954840,
+            "mountedTextEditors": 14,
+            "observers": {
+              "ResizeObserver": 22,
+              "IntersectionObserver": 16,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 3686,
+            "jsEventListeners": 532
+          },
+          {
+            "scenario": "G",
+            "count": 10,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "fold",
+                  "handler": 4.699999988079071,
+                  "completion": 192.80000001192093
+                },
+                {
+                  "name": "layout",
+                  "handler": 0.5999999642372131,
+                  "completion": 91.39999997615814
+                },
+                {
+                  "name": "resize",
+                  "handler": 0.5999999642372131,
+                  "completion": 75.69999998807907
+                }
+              ],
+              "elapsed": 365.30000001192093,
+              "panels": 1,
+              "noteEditors": 3
+            },
+            "sync": {
+              "median": 1.600000023841858,
+              "p95": 4.599999964237213,
+              "max": 5.099999964237213
+            },
+            "settled": {
+              "median": 2.800000011920929,
+              "p95": 6.299999952316284,
+              "max": 8.099999964237213
+            },
+            "frame": {
+              "median": 16.69999998807907,
+              "p95": 57.80000001192093,
+              "max": 65
+            },
+            "queuedCaret": {
+              "median": 1.699999988079071,
+              "p95": 3.5,
+              "max": 3.5
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 0,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 40,
+            "heapBytes": 16585304,
+            "mountedTextEditors": 11,
+            "observers": {
+              "ResizeObserver": 17,
+              "IntersectionObserver": 11,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 3333,
+            "jsEventListeners": 432
+          },
+          {
+            "scenario": "B",
+            "count": 10,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "fold",
+                  "handler": 4.299999952316284,
+                  "completion": 140.5999999642372
+                }
+              ],
+              "elapsed": 144.69999998807907,
+              "panels": 0,
+              "noteEditors": 0
+            },
+            "sync": {
+              "median": 2.200000047683716,
+              "p95": 3.100000023841858,
+              "max": 3.300000011920929
+            },
+            "settled": {
+              "median": 2.299999952316284,
+              "p95": 3.100000023841858,
+              "max": 3.399999976158142
+            },
+            "frame": {
+              "median": 30.69999998807907,
+              "p95": 214.60000002384186,
+              "max": 225
+            },
+            "queuedCaret": {
+              "median": 0.09999996423721313,
+              "p95": 0.19999998807907104,
+              "max": 0.19999998807907104
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 40,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 41,
+            "heapBytes": 17981452,
+            "mountedTextEditors": 8,
+            "observers": {
+              "ResizeObserver": 14,
+              "IntersectionObserver": 8,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 3183,
+            "jsEventListeners": 345
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "notes": 50,
+        "rows": [
+          {
+            "scenario": "B",
+            "count": 50,
+            "presentation": {
+              "timings": [],
+              "elapsed": 1.300000011920929,
+              "panels": 0,
+              "noteEditors": 0
+            },
+            "sync": {
+              "median": 2.200000047683716,
+              "p95": 3.900000035762787,
+              "max": 8.600000023841858
+            },
+            "settled": {
+              "median": 2.300000011920929,
+              "p95": 4.100000023841858,
+              "max": 8.699999988079071
+            },
+            "frame": {
+              "median": 24.100000023841858,
+              "p95": 138.9000000357628,
+              "max": 854
+            },
+            "queuedCaret": {
+              "median": 0.09999996423721313,
+              "p95": 0.19999998807907104,
+              "max": 0.19999998807907104
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 40,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 41,
+            "heapBytes": 23098508,
+            "mountedTextEditors": 8,
+            "observers": {
+              "ResizeObserver": 14,
+              "IntersectionObserver": 8,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 2958,
+            "jsEventListeners": 498
+          },
+          {
+            "scenario": "C",
+            "count": 50,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "unfold",
+                  "handler": 45.60000002384186,
+                  "completion": 247.5
+                },
+                {
+                  "name": "resize",
+                  "handler": 0.5,
+                  "completion": 33.10000002384186
+                }
+              ],
+              "elapsed": 282.30000001192093,
+              "panels": 1,
+              "noteEditors": 13
+            },
+            "sync": {
+              "median": 2.300000011920929,
+              "p95": 3.599999964237213,
+              "max": 3.600000023841858
+            },
+            "settled": {
+              "median": 2.399999976158142,
+              "p95": 3.699999988079071,
+              "max": 3.699999988079071
+            },
+            "frame": {
+              "median": 26.30000001192093,
+              "p95": 139.70000004768372,
+              "max": 225.5
+            },
+            "queuedCaret": {
+              "median": 0.09999996423721313,
+              "p95": 0.10000002384185791,
+              "max": 0.10000002384185791
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 40,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 41,
+            "heapBytes": 20915824,
+            "mountedTextEditors": 21,
+            "observers": {
+              "ResizeObserver": 27,
+              "IntersectionObserver": 21,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 4423,
+            "jsEventListeners": 892
+          },
+          {
+            "scenario": "D",
+            "count": 50,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "unfold",
+                  "handler": 40.59999996423721,
+                  "completion": 422.2999999523163
+                },
+                {
+                  "name": "unfold",
+                  "handler": 22.100000023841858,
+                  "completion": 182.89999997615814
+                },
+                {
+                  "name": "unfold",
+                  "handler": 31.100000023841858,
+                  "completion": 579.8999999761581
+                },
+                {
+                  "name": "resize",
+                  "handler": 0.5,
+                  "completion": 119.19999998807907
+                }
+              ],
+              "elapsed": 1306.300000011921,
+              "panels": 4,
+              "noteEditors": 50
+            },
+            "sync": {
+              "median": 2.699999988079071,
+              "p95": 3.300000011920929,
+              "max": 15.899999976158142
+            },
+            "settled": {
+              "median": 2.799999952316284,
+              "p95": 3.400000035762787,
+              "max": 15.899999976158142
+            },
+            "frame": {
+              "median": 28.69999998807907,
+              "p95": 43.60000002384186,
+              "max": 284.10000002384186
+            },
+            "queuedCaret": {
+              "median": 0.09999996423721313,
+              "p95": 0.19999998807907104,
+              "max": 0.20000004768371582
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 40,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 40,
+            "heapBytes": 31298648,
+            "mountedTextEditors": 58,
+            "observers": {
+              "ResizeObserver": 64,
+              "IntersectionObserver": 58,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 8260,
+            "jsEventListeners": 2012
+          },
+          {
+            "scenario": "E",
+            "count": 50,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "fold",
+                  "handler": 29.5,
+                  "completion": 631.5999999642372
+                },
+                {
+                  "name": "layout",
+                  "handler": 1.5,
+                  "completion": 60.5
+                },
+                {
+                  "name": "fold",
+                  "handler": 0.3999999761581421,
+                  "completion": 165.30000001192093
+                },
+                {
+                  "name": "fold",
+                  "handler": 0.30000001192092896,
+                  "completion": 660
+                },
+                {
+                  "name": "resize",
+                  "handler": 0.3999999761581421,
+                  "completion": 141.89999997615814
+                }
+              ],
+              "elapsed": 1663.5,
+              "panels": 1,
+              "noteEditors": 13
+            },
+            "sync": {
+              "median": 2.200000047683716,
+              "p95": 2.699999988079071,
+              "max": 3
+            },
+            "settled": {
+              "median": 2.200000047683716,
+              "p95": 2.799999952316284,
+              "max": 3.199999988079071
+            },
+            "frame": {
+              "median": 24.299999952316284,
+              "p95": 103.09999996423721,
+              "max": 121.30000001192093
+            },
+            "queuedCaret": {
+              "median": 0.09999996423721313,
+              "p95": 0.19999998807907104,
+              "max": 0.19999998807907104
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 40,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 80
+            },
+            "layoutCount": 41,
+            "heapBytes": 23857884,
+            "mountedTextEditors": 21,
+            "observers": {
+              "ResizeObserver": 28,
+              "IntersectionObserver": 22,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 4423,
+            "jsEventListeners": 895
+          },
+          {
+            "scenario": "F",
+            "count": 50,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "unfold",
+                  "handler": 35.5,
+                  "completion": 258.5
+                },
+                {
+                  "name": "layout",
+                  "handler": 1.5999999642372131,
+                  "completion": 165.5
+                },
+                {
+                  "name": "resize",
+                  "handler": 0.5,
+                  "completion": 250.10000002384186
+                }
+              ],
+              "elapsed": 675.8999999761581,
+              "panels": 2,
+              "noteEditors": 26
+            },
+            "sync": {
+              "median": 2.099999964237213,
+              "p95": 2.400000035762787,
+              "max": 2.599999964237213
+            },
+            "settled": {
+              "median": 2.100000023841858,
+              "p95": 2.599999964237213,
+              "max": 2.599999964237213
+            },
+            "frame": {
+              "median": 21.399999976158142,
+              "p95": 100.59999996423721,
+              "max": 148.60000002384186
+            },
+            "queuedCaret": {
+              "median": 0.09999996423721313,
+              "p95": 0.19999998807907104,
+              "max": 0.19999998807907104
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 40,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 160
+            },
+            "layoutCount": 40,
+            "heapBytes": 25015348,
+            "mountedTextEditors": 34,
+            "observers": {
+              "ResizeObserver": 42,
+              "IntersectionObserver": 36,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 5782,
+            "jsEventListeners": 1292
+          },
+          {
+            "scenario": "G",
+            "count": 50,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "fold",
+                  "handler": 7.800000011920929,
+                  "completion": 194.80000001192093
+                },
+                {
+                  "name": "layout",
+                  "handler": 0.800000011920929,
+                  "completion": 64.90000003576279
+                },
+                {
+                  "name": "resize",
+                  "handler": 0.40000003576278687,
+                  "completion": 64.69999998807907
+                }
+              ],
+              "elapsed": 327.69999998807907,
+              "panels": 1,
+              "noteEditors": 13
+            },
+            "sync": {
+              "median": 1.300000011920929,
+              "p95": 2.599999964237213,
+              "max": 3.200000047683716
+            },
+            "settled": {
+              "median": 3.800000011920929,
+              "p95": 6.799999952316284,
+              "max": 7
+            },
+            "frame": {
+              "median": 16.600000023841858,
+              "p95": 53.299999952316284,
+              "max": 58.700000047683716
+            },
+            "queuedCaret": {
+              "median": 2.899999976158142,
+              "p95": 4.400000035762787,
+              "max": 5.399999976158142
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 0,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 40,
+            "heapBytes": 22842528,
+            "mountedTextEditors": 21,
+            "observers": {
+              "ResizeObserver": 27,
+              "IntersectionObserver": 21,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 4423,
+            "jsEventListeners": 892
+          },
+          {
+            "scenario": "B",
+            "count": 50,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "fold",
+                  "handler": 5.399999976158142,
+                  "completion": 151
+                }
+              ],
+              "elapsed": 153.9000000357628,
+              "panels": 0,
+              "noteEditors": 0
+            },
+            "sync": {
+              "median": 2,
+              "p95": 2.599999964237213,
+              "max": 2.699999988079071
+            },
+            "settled": {
+              "median": 2,
+              "p95": 2.699999988079071,
+              "max": 2.699999988079071
+            },
+            "frame": {
+              "median": 21,
+              "p95": 195.5,
+              "max": 214
+            },
+            "queuedCaret": {
+              "median": 0.09999996423721313,
+              "p95": 0.19999998807907104,
+              "max": 0.20000004768371582
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 40,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 41,
+            "heapBytes": 21816196,
+            "mountedTextEditors": 8,
+            "observers": {
+              "ResizeObserver": 14,
+              "IntersectionObserver": 8,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 3753,
+            "jsEventListeners": 515
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "notes": 200,
+        "rows": [
+          {
+            "scenario": "B",
+            "count": 200,
+            "presentation": {
+              "timings": [],
+              "elapsed": 1.7000000476837158,
+              "panels": 0,
+              "noteEditors": 0
+            },
+            "sync": {
+              "median": 2.5,
+              "p95": 3.700000047683716,
+              "max": 11.300000011920929
+            },
+            "settled": {
+              "median": 2.5,
+              "p95": 3.800000011920929,
+              "max": 11.5
+            },
+            "frame": {
+              "median": 22.5,
+              "p95": 339.4000000357628,
+              "max": 342.5
+            },
+            "queuedCaret": {
+              "median": 0.10000002384185791,
+              "p95": 0.19999998807907104,
+              "max": 0.30000001192092896
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 40,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 45,
+            "heapBytes": 43799524,
+            "mountedTextEditors": 8,
+            "observers": {
+              "ResizeObserver": 14,
+              "IntersectionObserver": 8,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 3258,
+            "jsEventListeners": 1098
+          },
+          {
+            "scenario": "C",
+            "count": 200,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "unfold",
+                  "handler": 120.89999997615814,
+                  "completion": 363.69999998807907
+                },
+                {
+                  "name": "resize",
+                  "handler": 1,
+                  "completion": 186.5
+                }
+              ],
+              "elapsed": 552.1000000238419,
+              "panels": 1,
+              "noteEditors": 50
+            },
+            "sync": {
+              "median": 2.600000023841858,
+              "p95": 3.300000011920929,
+              "max": 3.699999988079071
+            },
+            "settled": {
+              "median": 2.699999988079071,
+              "p95": 3.300000011920929,
+              "max": 3.800000011920929
+            },
+            "frame": {
+              "median": 27.600000023841858,
+              "p95": 155.5,
+              "max": 214.79999995231628
+            },
+            "queuedCaret": {
+              "median": 0.09999996423721313,
+              "p95": 0.10000002384185791,
+              "max": 0.19999998807907104
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 40,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 41,
+            "heapBytes": 41024088,
+            "mountedTextEditors": 58,
+            "observers": {
+              "ResizeObserver": 64,
+              "IntersectionObserver": 58,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 8473,
+            "jsEventListeners": 2602
+          },
+          {
+            "scenario": "D",
+            "count": 200,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "unfold",
+                  "handler": 122.80000001192093,
+                  "completion": 557.9000000357628
+                },
+                {
+                  "name": "unfold",
+                  "handler": 94.69999998807907,
+                  "completion": 477.19999998807907
+                },
+                {
+                  "name": "unfold",
+                  "handler": 143.30000001192093,
+                  "completion": 540.3000000119209
+                },
+                {
+                  "name": "resize",
+                  "handler": 0.5999999642372131,
+                  "completion": 103.59999996423721
+                }
+              ],
+              "elapsed": 1681.699999988079,
+              "panels": 4,
+              "noteEditors": 200
+            },
+            "sync": {
+              "median": 1.800000011920929,
+              "p95": 3,
+              "max": 3.100000023841858
+            },
+            "settled": {
+              "median": 1.800000011920929,
+              "p95": 3.099999964237213,
+              "max": 3.199999988079071
+            },
+            "frame": {
+              "median": 47.30000001192093,
+              "p95": 229.5,
+              "max": 401.4000000357628
+            },
+            "queuedCaret": {
+              "median": 0,
+              "p95": 0.10000002384185791,
+              "max": 0.19999998807907104
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 40,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 40,
+            "heapBytes": 71542204,
+            "mountedTextEditors": 208,
+            "observers": {
+              "ResizeObserver": 214,
+              "IntersectionObserver": 208,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 23762,
+            "jsEventListeners": 7112
+          },
+          {
+            "scenario": "E",
+            "count": 200,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "fold",
+                  "handler": 22.900000035762787,
+                  "completion": 370.80000001192093
+                },
+                {
+                  "name": "layout",
+                  "handler": 3.199999988079071,
+                  "completion": 111
+                },
+                {
+                  "name": "fold",
+                  "handler": 0.5,
+                  "completion": 222
+                },
+                {
+                  "name": "fold",
+                  "handler": 0.3999999761581421,
+                  "completion": 630.1999999880791
+                },
+                {
+                  "name": "resize",
+                  "handler": 0.30000001192092896,
+                  "completion": 156.5
+                }
+              ],
+              "elapsed": 1494.699999988079,
+              "panels": 1,
+              "noteEditors": 50
+            },
+            "sync": {
+              "median": 2.099999964237213,
+              "p95": 2.800000011920929,
+              "max": 2.899999976158142
+            },
+            "settled": {
+              "median": 2.100000023841858,
+              "p95": 2.800000011920929,
+              "max": 3
+            },
+            "frame": {
+              "median": 22.80000001192093,
+              "p95": 119.39999997615814,
+              "max": 138.9000000357628
+            },
+            "queuedCaret": {
+              "median": 0,
+              "p95": 0.10000002384185791,
+              "max": 0.10000002384185791
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 40,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 400
+            },
+            "layoutCount": 41,
+            "heapBytes": 57888972,
+            "mountedTextEditors": 58,
+            "observers": {
+              "ResizeObserver": 65,
+              "IntersectionObserver": 59,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 8473,
+            "jsEventListeners": 2605
+          },
+          {
+            "scenario": "F",
+            "count": 200,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "unfold",
+                  "handler": 87.5,
+                  "completion": 432.9000000357628
+                },
+                {
+                  "name": "layout",
+                  "handler": 5.400000035762787,
+                  "completion": 99.60000002384186
+                },
+                {
+                  "name": "resize",
+                  "handler": 0.5,
+                  "completion": 934.6999999880791
+                }
+              ],
+              "elapsed": 1469.4000000357628,
+              "panels": 2,
+              "noteEditors": 100
+            },
+            "sync": {
+              "median": 2.899999976158142,
+              "p95": 3.900000035762787,
+              "max": 5.100000023841858
+            },
+            "settled": {
+              "median": 3,
+              "p95": 3.900000035762787,
+              "max": 5.200000047683716
+            },
+            "frame": {
+              "median": 47.5,
+              "p95": 131.4000000357628,
+              "max": 215.5
+            },
+            "queuedCaret": {
+              "median": 0.09999996423721313,
+              "p95": 0.19999998807907104,
+              "max": 0.20000004768371582
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 40,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 800
+            },
+            "layoutCount": 40,
+            "heapBytes": 49545992,
+            "mountedTextEditors": 108,
+            "observers": {
+              "ResizeObserver": 116,
+              "IntersectionObserver": 110,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 13582,
+            "jsEventListeners": 4112
+          },
+          {
+            "scenario": "G",
+            "count": 200,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "fold",
+                  "handler": 26.399999976158142,
+                  "completion": 322.69999998807907
+                },
+                {
+                  "name": "layout",
+                  "handler": 2.899999976158142,
+                  "completion": 104.80000001192093
+                },
+                {
+                  "name": "resize",
+                  "handler": 0.5,
+                  "completion": 446.7000000476837
+                }
+              ],
+              "elapsed": 886.3000000119209,
+              "panels": 1,
+              "noteEditors": 50
+            },
+            "sync": {
+              "median": 1.300000011920929,
+              "p95": 3.600000023841858,
+              "max": 4.599999964237213
+            },
+            "settled": {
+              "median": 9.599999964237213,
+              "p95": 16.80000001192093,
+              "max": 20.69999998807907
+            },
+            "frame": {
+              "median": 17.5,
+              "p95": 23.600000023841858,
+              "max": 102.69999998807907
+            },
+            "queuedCaret": {
+              "median": 8.5,
+              "p95": 15.400000035762787,
+              "max": 16.100000023841858
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 0,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 40,
+            "heapBytes": 43435148,
+            "mountedTextEditors": 58,
+            "observers": {
+              "ResizeObserver": 64,
+              "IntersectionObserver": 58,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 8473,
+            "jsEventListeners": 2602
+          },
+          {
+            "scenario": "B",
+            "count": 200,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "fold",
+                  "handler": 16.799999952316284,
+                  "completion": 206.19999998807907
+                }
+              ],
+              "elapsed": 212.30000001192093,
+              "panels": 0,
+              "noteEditors": 0
+            },
+            "sync": {
+              "median": 2.199999988079071,
+              "p95": 3.799999952316284,
+              "max": 4.200000047683716
+            },
+            "settled": {
+              "median": 2.300000011920929,
+              "p95": 3.899999976158142,
+              "max": 4.400000035762787
+            },
+            "frame": {
+              "median": 21.5,
+              "p95": 268.30000001192093,
+              "max": 466.2999999523163
+            },
+            "queuedCaret": {
+              "median": 0.09999996423721313,
+              "p95": 0.19999998807907104,
+              "max": 0.20000004768371582
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 40,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 41,
+            "heapBytes": 37787180,
+            "mountedTextEditors": 8,
+            "observers": {
+              "ResizeObserver": 14,
+              "IntersectionObserver": 8,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 5829,
+            "jsEventListeners": 1152
+          }
+        ]
+      },
+      {
+        "repeat": 2,
+        "notes": 0,
+        "rows": [
+          {
+            "scenario": "A",
+            "count": 0,
+            "presentation": {},
+            "sync": {
+              "median": 1.600000023841858,
+              "p95": 3.400000035762787,
+              "max": 7.699999988079071
+            },
+            "settled": {
+              "median": 1.699999988079071,
+              "p95": 3.5,
+              "max": 7.800000011920929
+            },
+            "frame": {
+              "median": 16.600000023841858,
+              "p95": 391.19999998807907,
+              "max": 436
+            },
+            "queuedCaret": {
+              "median": 0.09999996423721313,
+              "p95": 0.10000002384185791,
+              "max": 0.10000002384185791
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 40,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 41,
+            "heapBytes": 18977768,
+            "mountedTextEditors": 8,
+            "observers": {
+              "ResizeObserver": 14,
+              "IntersectionObserver": 8,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 2809,
+            "jsEventListeners": 297
+          }
+        ]
+      },
+      {
+        "repeat": 2,
+        "notes": 10,
+        "rows": [
+          {
+            "scenario": "B",
+            "count": 10,
+            "presentation": {
+              "timings": [],
+              "elapsed": 1.2999999523162842,
+              "panels": 0,
+              "noteEditors": 0
+            },
+            "sync": {
+              "median": 2.800000011920929,
+              "p95": 4.400000035762787,
+              "max": 7.5
+            },
+            "settled": {
+              "median": 2.900000035762787,
+              "p95": 4.5,
+              "max": 7.599999964237213
+            },
+            "frame": {
+              "median": 34.80000001192093,
+              "p95": 421.5,
+              "max": 565.2999999523163
+            },
+            "queuedCaret": {
+              "median": 0.10000002384185791,
+              "p95": 0.19999998807907104,
+              "max": 0.2999999523162842
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 40,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 41,
+            "heapBytes": 17045016,
+            "mountedTextEditors": 8,
+            "observers": {
+              "ResizeObserver": 14,
+              "IntersectionObserver": 8,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 2878,
+            "jsEventListeners": 338
+          },
+          {
+            "scenario": "C",
+            "count": 10,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "unfold",
+                  "handler": 58.19999998807907,
+                  "completion": 242.39999997615814
+                },
+                {
+                  "name": "resize",
+                  "handler": 0.9000000357627869,
+                  "completion": 146.30000001192093
+                }
+              ],
+              "elapsed": 390.60000002384186,
+              "panels": 1,
+              "noteEditors": 3
+            },
+            "sync": {
+              "median": 2.5,
+              "p95": 3,
+              "max": 3
+            },
+            "settled": {
+              "median": 2.5,
+              "p95": 3.199999988079071,
+              "max": 3.199999988079071
+            },
+            "frame": {
+              "median": 28.30000001192093,
+              "p95": 144.19999998807907,
+              "max": 150.80000001192093
+            },
+            "queuedCaret": {
+              "median": 0.10000002384185791,
+              "p95": 0.30000001192092896,
+              "max": 0.5
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 40,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 41,
+            "heapBytes": 15980296,
+            "mountedTextEditors": 11,
+            "observers": {
+              "ResizeObserver": 17,
+              "IntersectionObserver": 11,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 3343,
+            "jsEventListeners": 432
+          },
+          {
+            "scenario": "D",
+            "count": 10,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "unfold",
+                  "handler": 18.30000001192093,
+                  "completion": 451.80000001192093
+                },
+                {
+                  "name": "unfold",
+                  "handler": 10.800000011920929,
+                  "completion": 156.5999999642372
+                },
+                {
+                  "name": "unfold",
+                  "handler": 9.699999988079071,
+                  "completion": 806.3999999761581
+                },
+                {
+                  "name": "resize",
+                  "handler": 0.8999999761581421,
+                  "completion": 46.30000001192093
+                }
+              ],
+              "elapsed": 1463.199999988079,
+              "panels": 4,
+              "noteEditors": 10
+            },
+            "sync": {
+              "median": 2.600000023841858,
+              "p95": 3.300000011920929,
+              "max": 9.199999988079071
+            },
+            "settled": {
+              "median": 2.699999988079071,
+              "p95": 3.400000035762787,
+              "max": 9.300000011920929
+            },
+            "frame": {
+              "median": 16.599999964237213,
+              "p95": 21.80000001192093,
+              "max": 208.80000001192093
+            },
+            "queuedCaret": {
+              "median": 0.09999996423721313,
+              "p95": 0.19999998807907104,
+              "max": 0.20000004768371582
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 40,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 40,
+            "heapBytes": 17361100,
+            "mountedTextEditors": 18,
+            "observers": {
+              "ResizeObserver": 24,
+              "IntersectionObserver": 18,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 4180,
+            "jsEventListeners": 652
+          },
+          {
+            "scenario": "E",
+            "count": 10,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "fold",
+                  "handler": 14.100000023841858,
+                  "completion": 507.7000000476837
+                },
+                {
+                  "name": "layout",
+                  "handler": 2,
+                  "completion": 736.2999999523163
+                },
+                {
+                  "name": "fold",
+                  "handler": 4.199999988079071,
+                  "completion": 202.19999998807907
+                },
+                {
+                  "name": "fold",
+                  "handler": 0.5999999642372131,
+                  "completion": 511.89999997615814
+                },
+                {
+                  "name": "resize",
+                  "handler": 0.5,
+                  "completion": 129.29999995231628
+                }
+              ],
+              "elapsed": 2094.699999988079,
+              "panels": 1,
+              "noteEditors": 3
+            },
+            "sync": {
+              "median": 2.399999976158142,
+              "p95": 3.699999988079071,
+              "max": 4.700000047683716
+            },
+            "settled": {
+              "median": 2.399999976158142,
+              "p95": 3.899999976158142,
+              "max": 4.900000035762787
+            },
+            "frame": {
+              "median": 23.700000047683716,
+              "p95": 166.4000000357628,
+              "max": 209.0999999642372
+            },
+            "queuedCaret": {
+              "median": 0,
+              "p95": 0.20000004768371582,
+              "max": 0.20000004768371582
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 40,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 41,
+            "heapBytes": 16688992,
+            "mountedTextEditors": 11,
+            "observers": {
+              "ResizeObserver": 18,
+              "IntersectionObserver": 12,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 3343,
+            "jsEventListeners": 435
+          },
+          {
+            "scenario": "F",
+            "count": 10,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "unfold",
+                  "handler": 21.899999976158142,
+                  "completion": 209.5999999642372
+                },
+                {
+                  "name": "layout",
+                  "handler": 0.800000011920929,
+                  "completion": 136.89999997615814
+                },
+                {
+                  "name": "resize",
+                  "handler": 0.3999999761581421,
+                  "completion": 79.80000001192093
+                }
+              ],
+              "elapsed": 428.2999999523163,
+              "panels": 2,
+              "noteEditors": 6
+            },
+            "sync": {
+              "median": 2.099999964237213,
+              "p95": 3,
+              "max": 3.099999964237213
+            },
+            "settled": {
+              "median": 2.100000023841858,
+              "p95": 3,
+              "max": 3.099999964237213
+            },
+            "frame": {
+              "median": 19.5,
+              "p95": 116.40000003576279,
+              "max": 127.80000001192093
+            },
+            "queuedCaret": {
+              "median": 0,
+              "p95": 0.10000002384185791,
+              "max": 0.19999998807907104
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 40,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 40,
+            "heapBytes": 17730736,
+            "mountedTextEditors": 14,
+            "observers": {
+              "ResizeObserver": 22,
+              "IntersectionObserver": 16,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 3702,
+            "jsEventListeners": 532
+          },
+          {
+            "scenario": "G",
+            "count": 10,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "fold",
+                  "handler": 4.100000023841858,
+                  "completion": 159.20000004768372
+                },
+                {
+                  "name": "layout",
+                  "handler": 0.5,
+                  "completion": 37
+                },
+                {
+                  "name": "resize",
+                  "handler": 0.40000003576278687,
+                  "completion": 43.10000002384186
+                }
+              ],
+              "elapsed": 245,
+              "panels": 1,
+              "noteEditors": 3
+            },
+            "sync": {
+              "median": 1.300000011920929,
+              "p95": 3.400000035762787,
+              "max": 6.399999976158142
+            },
+            "settled": {
+              "median": 2.699999988079071,
+              "p95": 5.900000035762787,
+              "max": 6.599999964237213
+            },
+            "frame": {
+              "median": 16.700000047683716,
+              "p95": 40.700000047683716,
+              "max": 67.19999998807907
+            },
+            "queuedCaret": {
+              "median": 1.5,
+              "p95": 2.600000023841858,
+              "max": 2.900000035762787
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 0,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 40,
+            "heapBytes": 16595020,
+            "mountedTextEditors": 11,
+            "observers": {
+              "ResizeObserver": 17,
+              "IntersectionObserver": 11,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 3343,
+            "jsEventListeners": 432
+          },
+          {
+            "scenario": "B",
+            "count": 10,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "fold",
+                  "handler": 3.5,
+                  "completion": 151.39999997615814
+                }
+              ],
+              "elapsed": 154.19999998807907,
+              "panels": 0,
+              "noteEditors": 0
+            },
+            "sync": {
+              "median": 2,
+              "p95": 2.599999964237213,
+              "max": 2.699999988079071
+            },
+            "settled": {
+              "median": 2,
+              "p95": 2.699999988079071,
+              "max": 2.699999988079071
+            },
+            "frame": {
+              "median": 31.600000023841858,
+              "p95": 146.69999998807907,
+              "max": 219.5999999642372
+            },
+            "queuedCaret": {
+              "median": 0.09999996423721313,
+              "p95": 0.19999998807907104,
+              "max": 0.19999998807907104
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 40,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 41,
+            "heapBytes": 17750716,
+            "mountedTextEditors": 8,
+            "observers": {
+              "ResizeObserver": 14,
+              "IntersectionObserver": 8,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 3193,
+            "jsEventListeners": 345
+          }
+        ]
+      },
+      {
+        "repeat": 2,
+        "notes": 50,
+        "rows": [
+          {
+            "scenario": "B",
+            "count": 50,
+            "presentation": {
+              "timings": [],
+              "elapsed": 1.300000011920929,
+              "panels": 0,
+              "noteEditors": 0
+            },
+            "sync": {
+              "median": 2.400000035762787,
+              "p95": 4.300000011920929,
+              "max": 7
+            },
+            "settled": {
+              "median": 2.5,
+              "p95": 4.399999976158142,
+              "max": 7.100000023841858
+            },
+            "frame": {
+              "median": 24.80000001192093,
+              "p95": 434.10000002384186,
+              "max": 444.19999998807907
+            },
+            "queuedCaret": {
+              "median": 0.09999996423721313,
+              "p95": 0.10000002384185791,
+              "max": 0.19999998807907104
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 40,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 44,
+            "heapBytes": 32423696,
+            "mountedTextEditors": 8,
+            "observers": {
+              "ResizeObserver": 14,
+              "IntersectionObserver": 8,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 2958,
+            "jsEventListeners": 498
+          },
+          {
+            "scenario": "C",
+            "count": 50,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "unfold",
+                  "handler": 61.80000001192093,
+                  "completion": 377.89999997615814
+                },
+                {
+                  "name": "resize",
+                  "handler": 0.5999999642372131,
+                  "completion": 35
+                }
+              ],
+              "elapsed": 414.69999998807907,
+              "panels": 1,
+              "noteEditors": 13
+            },
+            "sync": {
+              "median": 2.399999976158142,
+              "p95": 2.900000035762787,
+              "max": 3
+            },
+            "settled": {
+              "median": 2.5,
+              "p95": 3,
+              "max": 3.099999964237213
+            },
+            "frame": {
+              "median": 28.600000023841858,
+              "p95": 138.60000002384186,
+              "max": 157.89999997615814
+            },
+            "queuedCaret": {
+              "median": 0.09999996423721313,
+              "p95": 0.10000002384185791,
+              "max": 0.20000004768371582
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 40,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 41,
+            "heapBytes": 20856392,
+            "mountedTextEditors": 21,
+            "observers": {
+              "ResizeObserver": 27,
+              "IntersectionObserver": 21,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 4423,
+            "jsEventListeners": 892
+          },
+          {
+            "scenario": "D",
+            "count": 50,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "unfold",
+                  "handler": 42.10000002384186,
+                  "completion": 440.10000002384186
+                },
+                {
+                  "name": "unfold",
+                  "handler": 24.899999976158142,
+                  "completion": 183.30000001192093
+                },
+                {
+                  "name": "unfold",
+                  "handler": 32.89999997615814,
+                  "completion": 815.5
+                },
+                {
+                  "name": "resize",
+                  "handler": 0.6000000238418579,
+                  "completion": 130.39999997615814
+                }
+              ],
+              "elapsed": 1571.8999999761581,
+              "panels": 4,
+              "noteEditors": 50
+            },
+            "sync": {
+              "median": 2.5,
+              "p95": 3.300000011920929,
+              "max": 5.400000035762787
+            },
+            "settled": {
+              "median": 2.5,
+              "p95": 3.399999976158142,
+              "max": 5.5
+            },
+            "frame": {
+              "median": 26.200000047683716,
+              "p95": 33.40000003576279,
+              "max": 207.9000000357628
+            },
+            "queuedCaret": {
+              "median": 0.09999996423721313,
+              "p95": 0.19999998807907104,
+              "max": 0.19999998807907104
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 40,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 40,
+            "heapBytes": 31064572,
+            "mountedTextEditors": 58,
+            "observers": {
+              "ResizeObserver": 64,
+              "IntersectionObserver": 58,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 8260,
+            "jsEventListeners": 2012
+          },
+          {
+            "scenario": "E",
+            "count": 50,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "fold",
+                  "handler": 11.300000011920929,
+                  "completion": 267.5
+                },
+                {
+                  "name": "layout",
+                  "handler": 1.800000011920929,
+                  "completion": 253.60000002384186
+                },
+                {
+                  "name": "fold",
+                  "handler": 0.3999999761581421,
+                  "completion": 183.30000001192093
+                },
+                {
+                  "name": "fold",
+                  "handler": 0.30000001192092896,
+                  "completion": 727.5999999642372
+                },
+                {
+                  "name": "resize",
+                  "handler": 0.800000011920929,
+                  "completion": 195.80000001192093
+                }
+              ],
+              "elapsed": 1632.699999988079,
+              "panels": 1,
+              "noteEditors": 13
+            },
+            "sync": {
+              "median": 2.200000047683716,
+              "p95": 3.100000023841858,
+              "max": 3.699999988079071
+            },
+            "settled": {
+              "median": 2.299999952316284,
+              "p95": 3.100000023841858,
+              "max": 3.899999976158142
+            },
+            "frame": {
+              "median": 24.19999998807907,
+              "p95": 124.20000004768372,
+              "max": 138.89999997615814
+            },
+            "queuedCaret": {
+              "median": 0,
+              "p95": 0.10000002384185791,
+              "max": 0.19999998807907104
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 40,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 80
+            },
+            "layoutCount": 41,
+            "heapBytes": 23545692,
+            "mountedTextEditors": 21,
+            "observers": {
+              "ResizeObserver": 28,
+              "IntersectionObserver": 22,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 4423,
+            "jsEventListeners": 895
+          },
+          {
+            "scenario": "F",
+            "count": 50,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "unfold",
+                  "handler": 34.40000003576279,
+                  "completion": 370.4000000357628
+                },
+                {
+                  "name": "layout",
+                  "handler": 1.5999999642372131,
+                  "completion": 53.59999996423721
+                },
+                {
+                  "name": "resize",
+                  "handler": 0.5,
+                  "completion": 197.5
+                }
+              ],
+              "elapsed": 623.1999999880791,
+              "panels": 2,
+              "noteEditors": 26
+            },
+            "sync": {
+              "median": 2,
+              "p95": 2.599999964237213,
+              "max": 2.899999976158142
+            },
+            "settled": {
+              "median": 2,
+              "p95": 2.699999988079071,
+              "max": 3
+            },
+            "frame": {
+              "median": 18.600000023841858,
+              "p95": 99.39999997615814,
+              "max": 143.69999998807907
+            },
+            "queuedCaret": {
+              "median": 0.09999996423721313,
+              "p95": 0.10000002384185791,
+              "max": 0.10000002384185791
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 40,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 160
+            },
+            "layoutCount": 40,
+            "heapBytes": 26297640,
+            "mountedTextEditors": 34,
+            "observers": {
+              "ResizeObserver": 42,
+              "IntersectionObserver": 36,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 5782,
+            "jsEventListeners": 1292
+          },
+          {
+            "scenario": "G",
+            "count": 50,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "fold",
+                  "handler": 7.5,
+                  "completion": 177.5
+                },
+                {
+                  "name": "layout",
+                  "handler": 0.8999999761581421,
+                  "completion": 62.09999996423721
+                },
+                {
+                  "name": "resize",
+                  "handler": 0.3999999761581421,
+                  "completion": 62.39999997615814
+                }
+              ],
+              "elapsed": 305.4000000357628,
+              "panels": 1,
+              "noteEditors": 13
+            },
+            "sync": {
+              "median": 1.399999976158142,
+              "p95": 3.100000023841858,
+              "max": 3.200000047683716
+            },
+            "settled": {
+              "median": 3.899999976158142,
+              "p95": 6.399999976158142,
+              "max": 7.800000011920929
+            },
+            "frame": {
+              "median": 16.69999998807907,
+              "p95": 58.60000002384186,
+              "max": 67.5
+            },
+            "queuedCaret": {
+              "median": 3,
+              "p95": 4.599999964237213,
+              "max": 4.699999988079071
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 0,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 40,
+            "heapBytes": 22841932,
+            "mountedTextEditors": 21,
+            "observers": {
+              "ResizeObserver": 27,
+              "IntersectionObserver": 21,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 4423,
+            "jsEventListeners": 892
+          },
+          {
+            "scenario": "B",
+            "count": 50,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "fold",
+                  "handler": 6.800000011920929,
+                  "completion": 153.4000000357628
+                }
+              ],
+              "elapsed": 156.39999997615814,
+              "panels": 0,
+              "noteEditors": 0
+            },
+            "sync": {
+              "median": 2,
+              "p95": 2.400000035762787,
+              "max": 2.699999988079071
+            },
+            "settled": {
+              "median": 2.099999964237213,
+              "p95": 2.5,
+              "max": 2.899999976158142
+            },
+            "frame": {
+              "median": 21.099999964237213,
+              "p95": 309.9000000357628,
+              "max": 317.19999998807907
+            },
+            "queuedCaret": {
+              "median": 0.09999996423721313,
+              "p95": 0.10000002384185791,
+              "max": 0.19999998807907104
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 40,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 41,
+            "heapBytes": 21834308,
+            "mountedTextEditors": 8,
+            "observers": {
+              "ResizeObserver": 14,
+              "IntersectionObserver": 8,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 3753,
+            "jsEventListeners": 515
+          }
+        ]
+      },
+      {
+        "repeat": 2,
+        "notes": 200,
+        "rows": [
+          {
+            "scenario": "B",
+            "count": 200,
+            "presentation": {
+              "timings": [],
+              "elapsed": 2.099999964237213,
+              "panels": 0,
+              "noteEditors": 0
+            },
+            "sync": {
+              "median": 2.800000011920929,
+              "p95": 5.400000035762787,
+              "max": 11.899999976158142
+            },
+            "settled": {
+              "median": 2.800000011920929,
+              "p95": 5.600000023841858,
+              "max": 12.099999964237213
+            },
+            "frame": {
+              "median": 20.399999976158142,
+              "p95": 196.60000002384186,
+              "max": 303.5
+            },
+            "queuedCaret": {
+              "median": 0.09999996423721313,
+              "p95": 0.19999998807907104,
+              "max": 0.20000004768371582
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 40,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 41,
+            "heapBytes": 45138080,
+            "mountedTextEditors": 8,
+            "observers": {
+              "ResizeObserver": 14,
+              "IntersectionObserver": 8,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 3258,
+            "jsEventListeners": 1098
+          },
+          {
+            "scenario": "C",
+            "count": 200,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "unfold",
+                  "handler": 106.79999995231628,
+                  "completion": 366.5999999642372
+                },
+                {
+                  "name": "resize",
+                  "handler": 3,
+                  "completion": 205.4000000357628
+                }
+              ],
+              "elapsed": 574.3000000119209,
+              "panels": 1,
+              "noteEditors": 50
+            },
+            "sync": {
+              "median": 2.800000011920929,
+              "p95": 3.600000023841858,
+              "max": 3.699999988079071
+            },
+            "settled": {
+              "median": 2.899999976158142,
+              "p95": 3.699999988079071,
+              "max": 3.800000011920929
+            },
+            "frame": {
+              "median": 33.59999996423721,
+              "p95": 176.10000002384186,
+              "max": 198.69999998807907
+            },
+            "queuedCaret": {
+              "median": 0.09999996423721313,
+              "p95": 0.19999998807907104,
+              "max": 0.19999998807907104
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 40,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 41,
+            "heapBytes": 41638688,
+            "mountedTextEditors": 58,
+            "observers": {
+              "ResizeObserver": 64,
+              "IntersectionObserver": 58,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 8473,
+            "jsEventListeners": 2602
+          },
+          {
+            "scenario": "D",
+            "count": 200,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "unfold",
+                  "handler": 145,
+                  "completion": 606.2999999523163
+                },
+                {
+                  "name": "unfold",
+                  "handler": 84.39999997615814,
+                  "completion": 504.19999998807907
+                },
+                {
+                  "name": "unfold",
+                  "handler": 146.30000001192093,
+                  "completion": 531.5
+                },
+                {
+                  "name": "resize",
+                  "handler": 0.5,
+                  "completion": 148.5
+                }
+              ],
+              "elapsed": 1793.7000000476837,
+              "panels": 4,
+              "noteEditors": 200
+            },
+            "sync": {
+              "median": 1.899999976158142,
+              "p95": 4.599999964237213,
+              "max": 8.600000023841858
+            },
+            "settled": {
+              "median": 2,
+              "p95": 4.799999952316284,
+              "max": 8.700000047683716
+            },
+            "frame": {
+              "median": 47.89999997615814,
+              "p95": 70.60000002384186,
+              "max": 258.0999999642372
+            },
+            "queuedCaret": {
+              "median": 0.09999996423721313,
+              "p95": 0.19999998807907104,
+              "max": 0.19999998807907104
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 40,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 40,
+            "heapBytes": 68134520,
+            "mountedTextEditors": 208,
+            "observers": {
+              "ResizeObserver": 214,
+              "IntersectionObserver": 208,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 23762,
+            "jsEventListeners": 7112
+          },
+          {
+            "scenario": "E",
+            "count": 200,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "fold",
+                  "handler": 25.099999964237213,
+                  "completion": 572.1999999880791
+                },
+                {
+                  "name": "layout",
+                  "handler": 4.400000035762787,
+                  "completion": 190.80000001192093
+                },
+                {
+                  "name": "fold",
+                  "handler": 0.5,
+                  "completion": 229.5
+                },
+                {
+                  "name": "fold",
+                  "handler": 0.30000001192092896,
+                  "completion": 1072.300000011921
+                },
+                {
+                  "name": "resize",
+                  "handler": 0.40000003576278687,
+                  "completion": 167.60000002384186
+                }
+              ],
+              "elapsed": 2237.600000023842,
+              "panels": 1,
+              "noteEditors": 50
+            },
+            "sync": {
+              "median": 2.599999964237213,
+              "p95": 3.900000035762787,
+              "max": 4.300000011920929
+            },
+            "settled": {
+              "median": 2.699999988079071,
+              "p95": 4,
+              "max": 4.399999976158142
+            },
+            "frame": {
+              "median": 27.900000035762787,
+              "p95": 145.69999998807907,
+              "max": 157.60000002384186
+            },
+            "queuedCaret": {
+              "median": 0.09999996423721313,
+              "p95": 0.19999998807907104,
+              "max": 0.19999998807907104
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 40,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 400
+            },
+            "layoutCount": 41,
+            "heapBytes": 57663084,
+            "mountedTextEditors": 58,
+            "observers": {
+              "ResizeObserver": 65,
+              "IntersectionObserver": 59,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 8473,
+            "jsEventListeners": 2605
+          },
+          {
+            "scenario": "F",
+            "count": 200,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "unfold",
+                  "handler": 96,
+                  "completion": 368.89999997615814
+                },
+                {
+                  "name": "layout",
+                  "handler": 4,
+                  "completion": 64.30000001192093
+                },
+                {
+                  "name": "resize",
+                  "handler": 0.5,
+                  "completion": 303.80000001192093
+                }
+              ],
+              "elapsed": 739,
+              "panels": 2,
+              "noteEditors": 100
+            },
+            "sync": {
+              "median": 2.199999988079071,
+              "p95": 3.599999964237213,
+              "max": 4.300000011920929
+            },
+            "settled": {
+              "median": 2.200000047683716,
+              "p95": 3.699999988079071,
+              "max": 4.400000035762787
+            },
+            "frame": {
+              "median": 37.80000001192093,
+              "p95": 117,
+              "max": 146.5
+            },
+            "queuedCaret": {
+              "median": 0.09999996423721313,
+              "p95": 0.10000002384185791,
+              "max": 0.10000002384185791
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 40,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 800
+            },
+            "layoutCount": 40,
+            "heapBytes": 49438060,
+            "mountedTextEditors": 108,
+            "observers": {
+              "ResizeObserver": 116,
+              "IntersectionObserver": 110,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 13582,
+            "jsEventListeners": 4112
+          },
+          {
+            "scenario": "G",
+            "count": 200,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "fold",
+                  "handler": 24.899999976158142,
+                  "completion": 267.30000001192093
+                },
+                {
+                  "name": "layout",
+                  "handler": 3.5,
+                  "completion": 88.40000003576279
+                },
+                {
+                  "name": "resize",
+                  "handler": 0.5,
+                  "completion": 185.5999999642372
+                }
+              ],
+              "elapsed": 549.7999999523163,
+              "panels": 1,
+              "noteEditors": 50
+            },
+            "sync": {
+              "median": 1.0999999642372131,
+              "p95": 3.799999952316284,
+              "max": 3.899999976158142
+            },
+            "settled": {
+              "median": 9,
+              "p95": 17.399999976158142,
+              "max": 19.80000001192093
+            },
+            "frame": {
+              "median": 16.80000001192093,
+              "p95": 22.399999976158142,
+              "max": 189.10000002384186
+            },
+            "queuedCaret": {
+              "median": 8.100000023841858,
+              "p95": 15.899999976158142,
+              "max": 15.900000035762787
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 0,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 40,
+            "heapBytes": 43579456,
+            "mountedTextEditors": 58,
+            "observers": {
+              "ResizeObserver": 64,
+              "IntersectionObserver": 58,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 8473,
+            "jsEventListeners": 2602
+          },
+          {
+            "scenario": "B",
+            "count": 200,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "fold",
+                  "handler": 13.699999988079071,
+                  "completion": 162.69999998807907
+                }
+              ],
+              "elapsed": 166,
+              "panels": 0,
+              "noteEditors": 0
+            },
+            "sync": {
+              "median": 2,
+              "p95": 2.600000023841858,
+              "max": 3.300000011920929
+            },
+            "settled": {
+              "median": 2,
+              "p95": 2.800000011920929,
+              "max": 3.400000035762787
+            },
+            "frame": {
+              "median": 18.399999976158142,
+              "p95": 281.4000000357628,
+              "max": 448.2999999523163
+            },
+            "queuedCaret": {
+              "median": 0.09999996423721313,
+              "p95": 0.19999998807907104,
+              "max": 0.19999998807907104
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 40,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 41,
+            "heapBytes": 37944124,
+            "mountedTextEditors": 8,
+            "observers": {
+              "ResizeObserver": 14,
+              "IntersectionObserver": 8,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 5829,
+            "jsEventListeners": 1152
+          }
+        ]
+      }
+    ],
+    "expanded": [
+      {
+        "repeat": 1,
+        "notes": 0,
+        "rows": [
+          {
+            "scenario": "A",
+            "count": 0,
+            "presentation": {},
+            "sync": {
+              "median": 8.599999964237213,
+              "p95": 12.300000011920929,
+              "max": 12.300000011920929
+            },
+            "settled": {
+              "median": 8.600000023841858,
+              "p95": 12.300000011920929,
+              "max": 12.300000011920929
+            },
+            "frame": {
+              "median": 17.69999998807907,
+              "p95": 102.59999996423721,
+              "max": 405.60000002384186
+            },
+            "queuedCaret": {
+              "median": 0,
+              "p95": 0.10000002384185791,
+              "max": 0.10000002384185791
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 0,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 41,
+            "heapBytes": 31864860,
+            "mountedTextEditors": 8,
+            "observers": {
+              "ResizeObserver": 14,
+              "IntersectionObserver": 8,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 2809,
+            "jsEventListeners": 297
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "notes": 10,
+        "rows": [
+          {
+            "scenario": "B",
+            "count": 10,
+            "presentation": {
+              "timings": [],
+              "elapsed": 1.399999976158142,
+              "panels": 0,
+              "noteEditors": 0
+            },
+            "sync": {
+              "median": 6,
+              "p95": 9.100000023841858,
+              "max": 11.5
+            },
+            "settled": {
+              "median": 6.100000023841858,
+              "p95": 9.100000023841858,
+              "max": 11.599999964237213
+            },
+            "frame": {
+              "median": 26.5,
+              "p95": 92.40000003576279,
+              "max": 312.89999997615814
+            },
+            "queuedCaret": {
+              "median": 0,
+              "p95": 0.10000002384185791,
+              "max": 0.10000002384185791
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 0,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 41,
+            "heapBytes": 33420296,
+            "mountedTextEditors": 8,
+            "observers": {
+              "ResizeObserver": 14,
+              "IntersectionObserver": 8,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 2878,
+            "jsEventListeners": 338
+          },
+          {
+            "scenario": "C",
+            "count": 10,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "unfold",
+                  "handler": 20.19999998807907,
+                  "completion": 193.39999997615814
+                },
+                {
+                  "name": "resize",
+                  "handler": 0.8999999761581421,
+                  "completion": 105.59999996423721
+                }
+              ],
+              "elapsed": 300.5,
+              "panels": 1,
+              "noteEditors": 3
+            },
+            "sync": {
+              "median": 7.800000011920929,
+              "p95": 10.600000023841858,
+              "max": 10.600000023841858
+            },
+            "settled": {
+              "median": 7.800000011920929,
+              "p95": 10.600000023841858,
+              "max": 10.699999988079071
+            },
+            "frame": {
+              "median": 24.5,
+              "p95": 96.10000002384186,
+              "max": 109.5
+            },
+            "queuedCaret": {
+              "median": 0,
+              "p95": 0.10000002384185791,
+              "max": 0.19999998807907104
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 0,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 41,
+            "heapBytes": 24377296,
+            "mountedTextEditors": 11,
+            "observers": {
+              "ResizeObserver": 17,
+              "IntersectionObserver": 11,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 3333,
+            "jsEventListeners": 432
+          },
+          {
+            "scenario": "D",
+            "count": 10,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "unfold",
+                  "handler": 16,
+                  "completion": 327.80000001192093
+                },
+                {
+                  "name": "unfold",
+                  "handler": 9,
+                  "completion": 156.69999998807907
+                },
+                {
+                  "name": "unfold",
+                  "handler": 8.800000011920929,
+                  "completion": 322.4000000357628
+                },
+                {
+                  "name": "resize",
+                  "handler": 0.5,
+                  "completion": 27.5
+                }
+              ],
+              "elapsed": 836.0999999642372,
+              "panels": 4,
+              "noteEditors": 10
+            },
+            "sync": {
+              "median": 9.199999988079071,
+              "p95": 16,
+              "max": 16.599999964237213
+            },
+            "settled": {
+              "median": 9.199999988079071,
+              "p95": 16,
+              "max": 16.599999964237213
+            },
+            "frame": {
+              "median": 20,
+              "p95": 44.80000001192093,
+              "max": 183
+            },
+            "queuedCaret": {
+              "median": 0,
+              "p95": 0.19999998807907104,
+              "max": 0.19999998807907104
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 0,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 40,
+            "heapBytes": 25558220,
+            "mountedTextEditors": 18,
+            "observers": {
+              "ResizeObserver": 24,
+              "IntersectionObserver": 18,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 4156,
+            "jsEventListeners": 652
+          },
+          {
+            "scenario": "E",
+            "count": 10,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "fold",
+                  "handler": 10.699999988079071,
+                  "completion": 635.3999999761581
+                },
+                {
+                  "name": "layout",
+                  "handler": 1,
+                  "completion": 37.19999998807907
+                },
+                {
+                  "name": "fold",
+                  "handler": 0.40000003576278687,
+                  "completion": 142.80000001192093
+                },
+                {
+                  "name": "fold",
+                  "handler": 0.30000001192092896,
+                  "completion": 304.5
+                },
+                {
+                  "name": "resize",
+                  "handler": 0.30000001192092896,
+                  "completion": 68.30000001192093
+                }
+              ],
+              "elapsed": 1190.5999999642372,
+              "panels": 1,
+              "noteEditors": 3
+            },
+            "sync": {
+              "median": 8,
+              "p95": 11.699999988079071,
+              "max": 13.5
+            },
+            "settled": {
+              "median": 8,
+              "p95": 11.800000011920929,
+              "max": 13.599999964237213
+            },
+            "frame": {
+              "median": 22.100000023841858,
+              "p95": 95.90000003576279,
+              "max": 145.80000001192093
+            },
+            "queuedCaret": {
+              "median": 0,
+              "p95": 0.10000002384185791,
+              "max": 0.10000002384185791
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 0,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 41,
+            "heapBytes": 24217936,
+            "mountedTextEditors": 11,
+            "observers": {
+              "ResizeObserver": 18,
+              "IntersectionObserver": 12,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 3333,
+            "jsEventListeners": 435
+          },
+          {
+            "scenario": "F",
+            "count": 10,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "unfold",
+                  "handler": 13.899999976158142,
+                  "completion": 199
+                },
+                {
+                  "name": "layout",
+                  "handler": 0.5999999642372131,
+                  "completion": 131.79999995231628
+                },
+                {
+                  "name": "resize",
+                  "handler": 0.3999999761581421,
+                  "completion": 65.29999995231628
+                }
+              ],
+              "elapsed": 397.80000001192093,
+              "panels": 2,
+              "noteEditors": 6
+            },
+            "sync": {
+              "median": 7.300000011920929,
+              "p95": 9.100000023841858,
+              "max": 9.199999988079071
+            },
+            "settled": {
+              "median": 7.400000035762787,
+              "p95": 9.100000023841858,
+              "max": 9.199999988079071
+            },
+            "frame": {
+              "median": 20,
+              "p95": 88.30000001192093,
+              "max": 92.5
+            },
+            "queuedCaret": {
+              "median": 0,
+              "p95": 0.10000002384185791,
+              "max": 0.19999998807907104
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 0,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 40,
+            "heapBytes": 25747308,
+            "mountedTextEditors": 14,
+            "observers": {
+              "ResizeObserver": 22,
+              "IntersectionObserver": 16,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 3686,
+            "jsEventListeners": 532
+          },
+          {
+            "scenario": "G",
+            "count": 10,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "fold",
+                  "handler": 3.899999976158142,
+                  "completion": 169.30000001192093
+                },
+                {
+                  "name": "layout",
+                  "handler": 0.3999999761581421,
+                  "completion": 33
+                },
+                {
+                  "name": "resize",
+                  "handler": 0.30000001192092896,
+                  "completion": 79.5
+                }
+              ],
+              "elapsed": 284.30000001192093,
+              "panels": 1,
+              "noteEditors": 3
+            },
+            "sync": {
+              "median": 1.2999999523162842,
+              "p95": 2.100000023841858,
+              "max": 2.100000023841858
+            },
+            "settled": {
+              "median": 2.399999976158142,
+              "p95": 3.699999988079071,
+              "max": 4.399999976158142
+            },
+            "frame": {
+              "median": 16.600000023841858,
+              "p95": 17.200000047683716,
+              "max": 29.599999964237213
+            },
+            "queuedCaret": {
+              "median": 1.5,
+              "p95": 2.199999988079071,
+              "max": 3
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 0,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 40,
+            "heapBytes": 21783284,
+            "mountedTextEditors": 11,
+            "observers": {
+              "ResizeObserver": 17,
+              "IntersectionObserver": 11,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 3333,
+            "jsEventListeners": 432
+          },
+          {
+            "scenario": "B",
+            "count": 10,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "fold",
+                  "handler": 3.100000023841858,
+                  "completion": 154.10000002384186
+                }
+              ],
+              "elapsed": 156.89999997615814,
+              "panels": 0,
+              "noteEditors": 0
+            },
+            "sync": {
+              "median": 7.300000011920929,
+              "p95": 9.5,
+              "max": 9.5
+            },
+            "settled": {
+              "median": 7.300000011920929,
+              "p95": 9.5,
+              "max": 9.599999964237213
+            },
+            "frame": {
+              "median": 37.89999997615814,
+              "p95": 161.9000000357628,
+              "max": 180.79999995231628
+            },
+            "queuedCaret": {
+              "median": 0,
+              "p95": 0.10000002384185791,
+              "max": 0.10000002384185791
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 0,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 41,
+            "heapBytes": 22926604,
+            "mountedTextEditors": 8,
+            "observers": {
+              "ResizeObserver": 14,
+              "IntersectionObserver": 8,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 3183,
+            "jsEventListeners": 345
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "notes": 50,
+        "rows": [
+          {
+            "scenario": "B",
+            "count": 50,
+            "presentation": {
+              "timings": [],
+              "elapsed": 1.300000011920929,
+              "panels": 0,
+              "noteEditors": 0
+            },
+            "sync": {
+              "median": 7.900000035762787,
+              "p95": 13.300000011920929,
+              "max": 14.100000023841858
+            },
+            "settled": {
+              "median": 8,
+              "p95": 13.399999976158142,
+              "max": 14.100000023841858
+            },
+            "frame": {
+              "median": 23.099999964237213,
+              "p95": 215.30000001192093,
+              "max": 313.30000001192093
+            },
+            "queuedCaret": {
+              "median": 0,
+              "p95": 0.10000002384185791,
+              "max": 0.20000004768371582
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 0,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 44,
+            "heapBytes": 33453756,
+            "mountedTextEditors": 8,
+            "observers": {
+              "ResizeObserver": 14,
+              "IntersectionObserver": 8,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 2958,
+            "jsEventListeners": 498
+          },
+          {
+            "scenario": "C",
+            "count": 50,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "unfold",
+                  "handler": 47.69999998807907,
+                  "completion": 244.29999995231628
+                },
+                {
+                  "name": "resize",
+                  "handler": 1.2000000476837158,
+                  "completion": 30.80000001192093
+                }
+              ],
+              "elapsed": 278.69999998807907,
+              "panels": 1,
+              "noteEditors": 13
+            },
+            "sync": {
+              "median": 8.600000023841858,
+              "p95": 11.100000023841858,
+              "max": 11.300000011920929
+            },
+            "settled": {
+              "median": 8.600000023841858,
+              "p95": 11.100000023841858,
+              "max": 11.300000011920929
+            },
+            "frame": {
+              "median": 26.5,
+              "p95": 138.5,
+              "max": 142.20000004768372
+            },
+            "queuedCaret": {
+              "median": 0.09999996423721313,
+              "p95": 0.10000002384185791,
+              "max": 0.10000002384185791
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 0,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 41,
+            "heapBytes": 27382040,
+            "mountedTextEditors": 21,
+            "observers": {
+              "ResizeObserver": 27,
+              "IntersectionObserver": 21,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 4393,
+            "jsEventListeners": 892
+          },
+          {
+            "scenario": "D",
+            "count": 50,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "unfold",
+                  "handler": 38,
+                  "completion": 396.5
+                },
+                {
+                  "name": "unfold",
+                  "handler": 24.19999998807907,
+                  "completion": 342
+                },
+                {
+                  "name": "unfold",
+                  "handler": 40,
+                  "completion": 470.39999997615814
+                },
+                {
+                  "name": "resize",
+                  "handler": 0.3999999761581421,
+                  "completion": 84
+                }
+              ],
+              "elapsed": 1294.9000000357628,
+              "panels": 4,
+              "noteEditors": 50
+            },
+            "sync": {
+              "median": 10.400000035762787,
+              "p95": 13.399999976158142,
+              "max": 14.5
+            },
+            "settled": {
+              "median": 10.5,
+              "p95": 13.399999976158142,
+              "max": 14.5
+            },
+            "frame": {
+              "median": 36.19999998807907,
+              "p95": 47.69999998807907,
+              "max": 158.5
+            },
+            "queuedCaret": {
+              "median": 0,
+              "p95": 0.10000002384185791,
+              "max": 0.10000002384185791
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 0,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 40,
+            "heapBytes": 36549764,
+            "mountedTextEditors": 58,
+            "observers": {
+              "ResizeObserver": 64,
+              "IntersectionObserver": 58,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 8156,
+            "jsEventListeners": 2012
+          },
+          {
+            "scenario": "E",
+            "count": 50,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "fold",
+                  "handler": 15.200000047683716,
+                  "completion": 468.2000000476837
+                },
+                {
+                  "name": "layout",
+                  "handler": 1.399999976158142,
+                  "completion": 62.30000001192093
+                },
+                {
+                  "name": "fold",
+                  "handler": 0.30000001192092896,
+                  "completion": 169.69999998807907
+                },
+                {
+                  "name": "fold",
+                  "handler": 0.19999998807907104,
+                  "completion": 518.1000000238419
+                },
+                {
+                  "name": "resize",
+                  "handler": 0.30000001192092896,
+                  "completion": 91.19999998807907
+                }
+              ],
+              "elapsed": 1312.800000011921,
+              "panels": 1,
+              "noteEditors": 13
+            },
+            "sync": {
+              "median": 7.599999964237213,
+              "p95": 10.399999976158142,
+              "max": 11.800000011920929
+            },
+            "settled": {
+              "median": 7.699999988079071,
+              "p95": 10.399999976158142,
+              "max": 11.800000011920929
+            },
+            "frame": {
+              "median": 22.19999998807907,
+              "p95": 143.69999998807907,
+              "max": 162.9000000357628
+            },
+            "queuedCaret": {
+              "median": 0,
+              "p95": 0.19999998807907104,
+              "max": 0.20000004768371582
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 0,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 80
+            },
+            "layoutCount": 41,
+            "heapBytes": 27953248,
+            "mountedTextEditors": 21,
+            "observers": {
+              "ResizeObserver": 28,
+              "IntersectionObserver": 22,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 4393,
+            "jsEventListeners": 895
+          },
+          {
+            "scenario": "F",
+            "count": 50,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "unfold",
+                  "handler": 31.69999998807907,
+                  "completion": 231.80000001192093
+                },
+                {
+                  "name": "layout",
+                  "handler": 1.199999988079071,
+                  "completion": 37.69999998807907
+                },
+                {
+                  "name": "resize",
+                  "handler": 0.30000001192092896,
+                  "completion": 278.89999997615814
+                }
+              ],
+              "elapsed": 550.2999999523163,
+              "panels": 2,
+              "noteEditors": 26
+            },
+            "sync": {
+              "median": 8.099999964237213,
+              "p95": 9.5,
+              "max": 9.899999976158142
+            },
+            "settled": {
+              "median": 8.199999988079071,
+              "p95": 9.599999964237213,
+              "max": 9.899999976158142
+            },
+            "frame": {
+              "median": 30.299999952316284,
+              "p95": 92.80000001192093,
+              "max": 129.5
+            },
+            "queuedCaret": {
+              "median": 0,
+              "p95": 0.10000002384185791,
+              "max": 0.19999998807907104
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 0,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 160
+            },
+            "layoutCount": 40,
+            "heapBytes": 32565160,
+            "mountedTextEditors": 34,
+            "observers": {
+              "ResizeObserver": 42,
+              "IntersectionObserver": 36,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 5726,
+            "jsEventListeners": 1292
+          },
+          {
+            "scenario": "G",
+            "count": 50,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "fold",
+                  "handler": 7.5,
+                  "completion": 169.19999998807907
+                },
+                {
+                  "name": "layout",
+                  "handler": 0.7999999523162842,
+                  "completion": 57.799999952316284
+                },
+                {
+                  "name": "resize",
+                  "handler": 0.30000001192092896,
+                  "completion": 58.5
+                }
+              ],
+              "elapsed": 289.9000000357628,
+              "panels": 1,
+              "noteEditors": 13
+            },
+            "sync": {
+              "median": 0.9000000357627869,
+              "p95": 1.4000000357627869,
+              "max": 1.5
+            },
+            "settled": {
+              "median": 3.600000023841858,
+              "p95": 5.600000023841858,
+              "max": 5.800000011920929
+            },
+            "frame": {
+              "median": 16.69999998807907,
+              "p95": 45.60000002384186,
+              "max": 54.80000001192093
+            },
+            "queuedCaret": {
+              "median": 2.699999988079071,
+              "p95": 4.400000035762787,
+              "max": 4.5
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 0,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 40,
+            "heapBytes": 29280268,
+            "mountedTextEditors": 21,
+            "observers": {
+              "ResizeObserver": 27,
+              "IntersectionObserver": 21,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 4393,
+            "jsEventListeners": 892
+          },
+          {
+            "scenario": "B",
+            "count": 50,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "fold",
+                  "handler": 5.400000035762787,
+                  "completion": 161.5
+                }
+              ],
+              "elapsed": 164.29999995231628,
+              "panels": 0,
+              "noteEditors": 0
+            },
+            "sync": {
+              "median": 7.200000047683716,
+              "p95": 10.099999964237213,
+              "max": 10.199999988079071
+            },
+            "settled": {
+              "median": 7.200000047683716,
+              "p95": 10.099999964237213,
+              "max": 10.300000011920929
+            },
+            "frame": {
+              "median": 20.19999998807907,
+              "p95": 157.0999999642372,
+              "max": 165
+            },
+            "queuedCaret": {
+              "median": 0,
+              "p95": 0.10000002384185791,
+              "max": 0.10000002384185791
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 0,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 41,
+            "heapBytes": 31165336,
+            "mountedTextEditors": 8,
+            "observers": {
+              "ResizeObserver": 14,
+              "IntersectionObserver": 8,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 3723,
+            "jsEventListeners": 515
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "notes": 200,
+        "rows": [
+          {
+            "scenario": "B",
+            "count": 200,
+            "presentation": {
+              "timings": [],
+              "elapsed": 2.699999988079071,
+              "panels": 0,
+              "noteEditors": 0
+            },
+            "sync": {
+              "median": 9.299999952316284,
+              "p95": 13.5,
+              "max": 14
+            },
+            "settled": {
+              "median": 9.399999976158142,
+              "p95": 13.599999964237213,
+              "max": 14.099999964237213
+            },
+            "frame": {
+              "median": 22.30000001192093,
+              "p95": 280.5,
+              "max": 364.19999998807907
+            },
+            "queuedCaret": {
+              "median": 0,
+              "p95": 0.10000002384185791,
+              "max": 0.20000004768371582
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 0,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 45,
+            "heapBytes": 56247916,
+            "mountedTextEditors": 8,
+            "observers": {
+              "ResizeObserver": 14,
+              "IntersectionObserver": 8,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 3258,
+            "jsEventListeners": 1098
+          },
+          {
+            "scenario": "C",
+            "count": 200,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "unfold",
+                  "handler": 114.40000003576279,
+                  "completion": 341.19999998807907
+                },
+                {
+                  "name": "resize",
+                  "handler": 0.9000000357627869,
+                  "completion": 151.5
+                }
+              ],
+              "elapsed": 494.69999998807907,
+              "panels": 1,
+              "noteEditors": 50
+            },
+            "sync": {
+              "median": 9.899999976158142,
+              "p95": 12.900000035762787,
+              "max": 13.700000047683716
+            },
+            "settled": {
+              "median": 9.899999976158142,
+              "p95": 12.900000035762787,
+              "max": 13.800000011920929
+            },
+            "frame": {
+              "median": 31.900000035762787,
+              "p95": 120.69999998807907,
+              "max": 136.4000000357628
+            },
+            "queuedCaret": {
+              "median": 0.09999996423721313,
+              "p95": 0.10000002384185791,
+              "max": 0.19999998807907104
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 0,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 41,
+            "heapBytes": 46076728,
+            "mountedTextEditors": 58,
+            "observers": {
+              "ResizeObserver": 64,
+              "IntersectionObserver": 58,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 8369,
+            "jsEventListeners": 2602
+          },
+          {
+            "scenario": "D",
+            "count": 200,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "unfold",
+                  "handler": 189.10000002384186,
+                  "completion": 827.3000000119209
+                },
+                {
+                  "name": "unfold",
+                  "handler": 93.10000002384186,
+                  "completion": 451.9000000357628
+                },
+                {
+                  "name": "unfold",
+                  "handler": 149.10000002384186,
+                  "completion": 681.1999999880791
+                },
+                {
+                  "name": "resize",
+                  "handler": 0.7999999523162842,
+                  "completion": 119
+                }
+              ],
+              "elapsed": 2082.5,
+              "panels": 4,
+              "noteEditors": 200
+            },
+            "sync": {
+              "median": 7.200000047683716,
+              "p95": 11,
+              "max": 14
+            },
+            "settled": {
+              "median": 7.300000011920929,
+              "p95": 11.100000023841858,
+              "max": 14.100000023841858
+            },
+            "frame": {
+              "median": 51.90000003576279,
+              "p95": 85.89999997615814,
+              "max": 165.60000002384186
+            },
+            "queuedCaret": {
+              "median": 0,
+              "p95": 0.10000002384185791,
+              "max": 0.20000004768371582
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 0,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 40,
+            "heapBytes": 68680276,
+            "mountedTextEditors": 208,
+            "observers": {
+              "ResizeObserver": 214,
+              "IntersectionObserver": 208,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 23358,
+            "jsEventListeners": 7112
+          },
+          {
+            "scenario": "E",
+            "count": 200,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "fold",
+                  "handler": 22.80000001192093,
+                  "completion": 332.19999998807907
+                },
+                {
+                  "name": "layout",
+                  "handler": 3,
+                  "completion": 98.39999997615814
+                },
+                {
+                  "name": "fold",
+                  "handler": 0.3999999761581421,
+                  "completion": 181.80000001192093
+                },
+                {
+                  "name": "fold",
+                  "handler": 0.30000001192092896,
+                  "completion": 646.5
+                },
+                {
+                  "name": "resize",
+                  "handler": 0.30000001192092896,
+                  "completion": 154.80000001192093
+                }
+              ],
+              "elapsed": 1419.7999999523163,
+              "panels": 1,
+              "noteEditors": 50
+            },
+            "sync": {
+              "median": 8.5,
+              "p95": 14.600000023841858,
+              "max": 17.5
+            },
+            "settled": {
+              "median": 8.5,
+              "p95": 14.600000023841858,
+              "max": 17.600000023841858
+            },
+            "frame": {
+              "median": 27.69999998807907,
+              "p95": 143.89999997615814,
+              "max": 153.5
+            },
+            "queuedCaret": {
+              "median": 0,
+              "p95": 0.10000002384185791,
+              "max": 0.10000002384185791
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 0,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 400
+            },
+            "layoutCount": 41,
+            "heapBytes": 66682428,
+            "mountedTextEditors": 58,
+            "observers": {
+              "ResizeObserver": 65,
+              "IntersectionObserver": 59,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 8369,
+            "jsEventListeners": 2605
+          },
+          {
+            "scenario": "F",
+            "count": 200,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "unfold",
+                  "handler": 92.19999998807907,
+                  "completion": 389.80000001192093
+                },
+                {
+                  "name": "layout",
+                  "handler": 4.5,
+                  "completion": 62
+                },
+                {
+                  "name": "resize",
+                  "handler": 0.3999999761581421,
+                  "completion": 368.5
+                }
+              ],
+              "elapsed": 822.5,
+              "panels": 2,
+              "noteEditors": 100
+            },
+            "sync": {
+              "median": 9.699999988079071,
+              "p95": 16.900000035762787,
+              "max": 17
+            },
+            "settled": {
+              "median": 9.800000011920929,
+              "p95": 16.900000035762787,
+              "max": 17
+            },
+            "frame": {
+              "median": 44.10000002384186,
+              "p95": 165.80000001192093,
+              "max": 317.5999999642372
+            },
+            "queuedCaret": {
+              "median": 0,
+              "p95": 0.10000002384185791,
+              "max": 0.10000002384185791
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 0,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 800
+            },
+            "layoutCount": 40,
+            "heapBytes": 62607388,
+            "mountedTextEditors": 108,
+            "observers": {
+              "ResizeObserver": 116,
+              "IntersectionObserver": 110,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 13378,
+            "jsEventListeners": 4112
+          },
+          {
+            "scenario": "G",
+            "count": 200,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "fold",
+                  "handler": 27.399999976158142,
+                  "completion": 254
+                },
+                {
+                  "name": "layout",
+                  "handler": 2.600000023841858,
+                  "completion": 104.19999998807907
+                },
+                {
+                  "name": "resize",
+                  "handler": 0.3999999761581421,
+                  "completion": 262.5999999642372
+                }
+              ],
+              "elapsed": 630.5999999642372,
+              "panels": 1,
+              "noteEditors": 50
+            },
+            "sync": {
+              "median": 1,
+              "p95": 1.800000011920929,
+              "max": 1.899999976158142
+            },
+            "settled": {
+              "median": 9.199999988079071,
+              "p95": 16.600000023841858,
+              "max": 17.299999952316284
+            },
+            "frame": {
+              "median": 16.69999998807907,
+              "p95": 21.799999952316284,
+              "max": 69.60000002384186
+            },
+            "queuedCaret": {
+              "median": 8.199999988079071,
+              "p95": 14.800000011920929,
+              "max": 15.699999988079071
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 0,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 40,
+            "heapBytes": 50629696,
+            "mountedTextEditors": 58,
+            "observers": {
+              "ResizeObserver": 64,
+              "IntersectionObserver": 58,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 8369,
+            "jsEventListeners": 2602
+          },
+          {
+            "scenario": "B",
+            "count": 200,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "fold",
+                  "handler": 13.799999952316284,
+                  "completion": 176.89999997615814
+                }
+              ],
+              "elapsed": 180.10000002384186,
+              "panels": 0,
+              "noteEditors": 0
+            },
+            "sync": {
+              "median": 10.399999976158142,
+              "p95": 13.300000011920929,
+              "max": 15.100000023841858
+            },
+            "settled": {
+              "median": 10.399999976158142,
+              "p95": 13.5,
+              "max": 15.100000023841858
+            },
+            "frame": {
+              "median": 23.600000023841858,
+              "p95": 266.80000001192093,
+              "max": 577.8000000119209
+            },
+            "queuedCaret": {
+              "median": 0,
+              "p95": 0.19999998807907104,
+              "max": 0.20000004768371582
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 0,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 41,
+            "heapBytes": 47216612,
+            "mountedTextEditors": 8,
+            "observers": {
+              "ResizeObserver": 14,
+              "IntersectionObserver": 8,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 5725,
+            "jsEventListeners": 1152
+          }
+        ]
+      },
+      {
+        "repeat": 2,
+        "notes": 0,
+        "rows": [
+          {
+            "scenario": "A",
+            "count": 0,
+            "presentation": {},
+            "sync": {
+              "median": 10.400000035762787,
+              "p95": 14.300000011920929,
+              "max": 23.100000023841858
+            },
+            "settled": {
+              "median": 10.5,
+              "p95": 14.399999976158142,
+              "max": 23.400000035762787
+            },
+            "frame": {
+              "median": 21.899999976158142,
+              "p95": 193.69999998807907,
+              "max": 419
+            },
+            "queuedCaret": {
+              "median": 0.09999996423721313,
+              "p95": 0.19999998807907104,
+              "max": 0.30000001192092896
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 0,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 41,
+            "heapBytes": 23866660,
+            "mountedTextEditors": 8,
+            "observers": {
+              "ResizeObserver": 14,
+              "IntersectionObserver": 8,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 2809,
+            "jsEventListeners": 297
+          }
+        ]
+      },
+      {
+        "repeat": 2,
+        "notes": 10,
+        "rows": [
+          {
+            "scenario": "B",
+            "count": 10,
+            "presentation": {
+              "timings": [],
+              "elapsed": 1.300000011920929,
+              "panels": 0,
+              "noteEditors": 0
+            },
+            "sync": {
+              "median": 6.399999976158142,
+              "p95": 10.399999976158142,
+              "max": 11.199999988079071
+            },
+            "settled": {
+              "median": 6.399999976158142,
+              "p95": 10.399999976158142,
+              "max": 11.199999988079071
+            },
+            "frame": {
+              "median": 31.100000023841858,
+              "p95": 215.89999997615814,
+              "max": 329.10000002384186
+            },
+            "queuedCaret": {
+              "median": 0,
+              "p95": 0.10000002384185791,
+              "max": 0.19999998807907104
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 0,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 41,
+            "heapBytes": 31157460,
+            "mountedTextEditors": 8,
+            "observers": {
+              "ResizeObserver": 14,
+              "IntersectionObserver": 8,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 2878,
+            "jsEventListeners": 338
+          },
+          {
+            "scenario": "C",
+            "count": 10,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "unfold",
+                  "handler": 35.09999996423721,
+                  "completion": 486
+                },
+                {
+                  "name": "resize",
+                  "handler": 0.5,
+                  "completion": 148.89999997615814
+                }
+              ],
+              "elapsed": 636.6999999880791,
+              "panels": 1,
+              "noteEditors": 3
+            },
+            "sync": {
+              "median": 7.600000023841858,
+              "p95": 9.199999988079071,
+              "max": 10.100000023841858
+            },
+            "settled": {
+              "median": 7.600000023841858,
+              "p95": 9.199999988079071,
+              "max": 10.100000023841858
+            },
+            "frame": {
+              "median": 23,
+              "p95": 90.69999998807907,
+              "max": 106.20000004768372
+            },
+            "queuedCaret": {
+              "median": 0,
+              "p95": 0.10000002384185791,
+              "max": 0.10000002384185791
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 0,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 41,
+            "heapBytes": 22955236,
+            "mountedTextEditors": 11,
+            "observers": {
+              "ResizeObserver": 17,
+              "IntersectionObserver": 11,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 3333,
+            "jsEventListeners": 432
+          },
+          {
+            "scenario": "D",
+            "count": 10,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "unfold",
+                  "handler": 14.299999952316284,
+                  "completion": 329.39999997615814
+                },
+                {
+                  "name": "unfold",
+                  "handler": 8.5,
+                  "completion": 161.5
+                },
+                {
+                  "name": "unfold",
+                  "handler": 9,
+                  "completion": 357.4000000357628
+                },
+                {
+                  "name": "resize",
+                  "handler": 0.8999999761581421,
+                  "completion": 46.30000001192093
+                }
+              ],
+              "elapsed": 897.3000000119209,
+              "panels": 4,
+              "noteEditors": 10
+            },
+            "sync": {
+              "median": 8,
+              "p95": 14.200000047683716,
+              "max": 14.5
+            },
+            "settled": {
+              "median": 8,
+              "p95": 14.200000047683716,
+              "max": 14.5
+            },
+            "frame": {
+              "median": 17.900000035762787,
+              "p95": 24.80000001192093,
+              "max": 215.69999998807907
+            },
+            "queuedCaret": {
+              "median": 0,
+              "p95": 0.10000002384185791,
+              "max": 0.10000002384185791
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 0,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 40,
+            "heapBytes": 25007752,
+            "mountedTextEditors": 18,
+            "observers": {
+              "ResizeObserver": 24,
+              "IntersectionObserver": 18,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 4156,
+            "jsEventListeners": 652
+          },
+          {
+            "scenario": "E",
+            "count": 10,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "fold",
+                  "handler": 10.399999976158142,
+                  "completion": 341.69999998807907
+                },
+                {
+                  "name": "layout",
+                  "handler": 1,
+                  "completion": 33.59999996423721
+                },
+                {
+                  "name": "fold",
+                  "handler": 0.30000001192092896,
+                  "completion": 138.80000001192093
+                },
+                {
+                  "name": "fold",
+                  "handler": 0.2999999523162842,
+                  "completion": 343.7999999523163
+                },
+                {
+                  "name": "resize",
+                  "handler": 0.30000001192092896,
+                  "completion": 61.80000001192093
+                }
+              ],
+              "elapsed": 922.3000000119209,
+              "panels": 1,
+              "noteEditors": 3
+            },
+            "sync": {
+              "median": 7.199999988079071,
+              "p95": 11.600000023841858,
+              "max": 11.699999988079071
+            },
+            "settled": {
+              "median": 7.199999988079071,
+              "p95": 11.699999988079071,
+              "max": 11.799999952316284
+            },
+            "frame": {
+              "median": 22,
+              "p95": 147.89999997615814,
+              "max": 158.5
+            },
+            "queuedCaret": {
+              "median": 0,
+              "p95": 0.10000002384185791,
+              "max": 0.10000002384185791
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 0,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 41,
+            "heapBytes": 23535520,
+            "mountedTextEditors": 11,
+            "observers": {
+              "ResizeObserver": 18,
+              "IntersectionObserver": 12,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 3333,
+            "jsEventListeners": 435
+          },
+          {
+            "scenario": "F",
+            "count": 10,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "unfold",
+                  "handler": 14.300000011920929,
+                  "completion": 271.80000001192093
+                },
+                {
+                  "name": "layout",
+                  "handler": 0.8999999761581421,
+                  "completion": 56.80000001192093
+                },
+                {
+                  "name": "resize",
+                  "handler": 0.3999999761581421,
+                  "completion": 224.5
+                }
+              ],
+              "elapsed": 554.5999999642372,
+              "panels": 2,
+              "noteEditors": 6
+            },
+            "sync": {
+              "median": 8.100000023841858,
+              "p95": 9.599999964237213,
+              "max": 10.400000035762787
+            },
+            "settled": {
+              "median": 8.100000023841858,
+              "p95": 9.699999988079071,
+              "max": 10.400000035762787
+            },
+            "frame": {
+              "median": 20.80000001192093,
+              "p95": 109.80000001192093,
+              "max": 124.19999998807907
+            },
+            "queuedCaret": {
+              "median": 0,
+              "p95": 0.10000002384185791,
+              "max": 0.10000002384185791
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 0,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 40,
+            "heapBytes": 24314532,
+            "mountedTextEditors": 14,
+            "observers": {
+              "ResizeObserver": 22,
+              "IntersectionObserver": 16,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 3686,
+            "jsEventListeners": 532
+          },
+          {
+            "scenario": "G",
+            "count": 10,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "fold",
+                  "handler": 4.100000023841858,
+                  "completion": 172.69999998807907
+                },
+                {
+                  "name": "layout",
+                  "handler": 0.5999999642372131,
+                  "completion": 31.399999976158142
+                },
+                {
+                  "name": "resize",
+                  "handler": 0.30000001192092896,
+                  "completion": 48.19999998807907
+                }
+              ],
+              "elapsed": 256.10000002384186,
+              "panels": 1,
+              "noteEditors": 3
+            },
+            "sync": {
+              "median": 1.399999976158142,
+              "p95": 2.399999976158142,
+              "max": 2.399999976158142
+            },
+            "settled": {
+              "median": 2.5,
+              "p95": 3.900000035762787,
+              "max": 4.200000047683716
+            },
+            "frame": {
+              "median": 16.69999998807907,
+              "p95": 34.700000047683716,
+              "max": 44.799999952316284
+            },
+            "queuedCaret": {
+              "median": 1.600000023841858,
+              "p95": 2.400000035762787,
+              "max": 2.5
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 0,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 40,
+            "heapBytes": 21611556,
+            "mountedTextEditors": 11,
+            "observers": {
+              "ResizeObserver": 17,
+              "IntersectionObserver": 11,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 3333,
+            "jsEventListeners": 432
+          },
+          {
+            "scenario": "B",
+            "count": 10,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "fold",
+                  "handler": 3.100000023841858,
+                  "completion": 166
+                }
+              ],
+              "elapsed": 168.80000001192093,
+              "panels": 0,
+              "noteEditors": 0
+            },
+            "sync": {
+              "median": 7.300000011920929,
+              "p95": 9.599999964237213,
+              "max": 10.199999988079071
+            },
+            "settled": {
+              "median": 7.300000011920929,
+              "p95": 9.599999964237213,
+              "max": 10.300000011920929
+            },
+            "frame": {
+              "median": 29.19999998807907,
+              "p95": 158.60000002384186,
+              "max": 178.30000001192093
+            },
+            "queuedCaret": {
+              "median": 0.09999996423721313,
+              "p95": 0.10000002384185791,
+              "max": 0.10000002384185791
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 0,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 41,
+            "heapBytes": 23632428,
+            "mountedTextEditors": 8,
+            "observers": {
+              "ResizeObserver": 14,
+              "IntersectionObserver": 8,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 3183,
+            "jsEventListeners": 345
+          }
+        ]
+      },
+      {
+        "repeat": 2,
+        "notes": 50,
+        "rows": [
+          {
+            "scenario": "B",
+            "count": 50,
+            "presentation": {
+              "timings": [],
+              "elapsed": 1.399999976158142,
+              "panels": 0,
+              "noteEditors": 0
+            },
+            "sync": {
+              "median": 8.300000011920929,
+              "p95": 13.199999988079071,
+              "max": 13.199999988079071
+            },
+            "settled": {
+              "median": 8.300000011920929,
+              "p95": 13.300000011920929,
+              "max": 13.300000011920929
+            },
+            "frame": {
+              "median": 22.5,
+              "p95": 214.0999999642372,
+              "max": 349.10000002384186
+            },
+            "queuedCaret": {
+              "median": 0,
+              "p95": 0.10000002384185791,
+              "max": 0.20000004768371582
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 0,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 44,
+            "heapBytes": 33743644,
+            "mountedTextEditors": 8,
+            "observers": {
+              "ResizeObserver": 14,
+              "IntersectionObserver": 8,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 2958,
+            "jsEventListeners": 498
+          },
+          {
+            "scenario": "C",
+            "count": 50,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "unfold",
+                  "handler": 48.5,
+                  "completion": 247.4000000357628
+                },
+                {
+                  "name": "resize",
+                  "handler": 1,
+                  "completion": 33
+                }
+              ],
+              "elapsed": 282.5999999642372,
+              "panels": 1,
+              "noteEditors": 13
+            },
+            "sync": {
+              "median": 8.800000011920929,
+              "p95": 10.5,
+              "max": 11.099999964237213
+            },
+            "settled": {
+              "median": 8.899999976158142,
+              "p95": 10.600000023841858,
+              "max": 11.300000011920929
+            },
+            "frame": {
+              "median": 28.19999998807907,
+              "p95": 137.4000000357628,
+              "max": 146.10000002384186
+            },
+            "queuedCaret": {
+              "median": 0,
+              "p95": 0.10000002384185791,
+              "max": 0.20000004768371582
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 0,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 41,
+            "heapBytes": 29037220,
+            "mountedTextEditors": 21,
+            "observers": {
+              "ResizeObserver": 27,
+              "IntersectionObserver": 21,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 4393,
+            "jsEventListeners": 892
+          },
+          {
+            "scenario": "D",
+            "count": 50,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "unfold",
+                  "handler": 65.10000002384186,
+                  "completion": 601.3000000119209
+                },
+                {
+                  "name": "unfold",
+                  "handler": 28,
+                  "completion": 195.39999997615814
+                },
+                {
+                  "name": "unfold",
+                  "handler": 26.69999998807907,
+                  "completion": 589.5
+                },
+                {
+                  "name": "resize",
+                  "handler": 0.5,
+                  "completion": 105
+                }
+              ],
+              "elapsed": 1493.2000000476837,
+              "panels": 4,
+              "noteEditors": 50
+            },
+            "sync": {
+              "median": 9.300000011920929,
+              "p95": 11.899999976158142,
+              "max": 13.099999964237213
+            },
+            "settled": {
+              "median": 9.399999976158142,
+              "p95": 11.899999976158142,
+              "max": 13.099999964237213
+            },
+            "frame": {
+              "median": 31.69999998807907,
+              "p95": 39.80000001192093,
+              "max": 210.30000001192093
+            },
+            "queuedCaret": {
+              "median": 0,
+              "p95": 0.19999998807907104,
+              "max": 0.20000004768371582
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 0,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 40,
+            "heapBytes": 36735048,
+            "mountedTextEditors": 58,
+            "observers": {
+              "ResizeObserver": 64,
+              "IntersectionObserver": 58,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 8156,
+            "jsEventListeners": 2012
+          },
+          {
+            "scenario": "E",
+            "count": 50,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "fold",
+                  "handler": 12.800000011920929,
+                  "completion": 436.80000001192093
+                },
+                {
+                  "name": "layout",
+                  "handler": 1.600000023841858,
+                  "completion": 62.10000002384186
+                },
+                {
+                  "name": "fold",
+                  "handler": 0.3999999761581421,
+                  "completion": 187
+                },
+                {
+                  "name": "fold",
+                  "handler": 0.30000001192092896,
+                  "completion": 859.1000000238419
+                },
+                {
+                  "name": "resize",
+                  "handler": 0.3999999761581421,
+                  "completion": 120.89999997615814
+                }
+              ],
+              "elapsed": 1670.800000011921,
+              "panels": 1,
+              "noteEditors": 13
+            },
+            "sync": {
+              "median": 8.300000011920929,
+              "p95": 10.799999952316284,
+              "max": 10.800000011920929
+            },
+            "settled": {
+              "median": 8.300000011920929,
+              "p95": 10.899999976158142,
+              "max": 10.899999976158142
+            },
+            "frame": {
+              "median": 24.5,
+              "p95": 118.80000001192093,
+              "max": 126
+            },
+            "queuedCaret": {
+              "median": 0,
+              "p95": 0.10000002384185791,
+              "max": 0.10000002384185791
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 0,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 80
+            },
+            "layoutCount": 41,
+            "heapBytes": 31695324,
+            "mountedTextEditors": 21,
+            "observers": {
+              "ResizeObserver": 28,
+              "IntersectionObserver": 22,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 4393,
+            "jsEventListeners": 895
+          },
+          {
+            "scenario": "F",
+            "count": 50,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "unfold",
+                  "handler": 32.89999997615814,
+                  "completion": 218.0999999642372
+                },
+                {
+                  "name": "layout",
+                  "handler": 1.4000000357627869,
+                  "completion": 62.10000002384186
+                },
+                {
+                  "name": "resize",
+                  "handler": 0.40000003576278687,
+                  "completion": 182.60000002384186
+                }
+              ],
+              "elapsed": 464.39999997615814,
+              "panels": 2,
+              "noteEditors": 26
+            },
+            "sync": {
+              "median": 7.899999976158142,
+              "p95": 9.300000011920929,
+              "max": 9.300000011920929
+            },
+            "settled": {
+              "median": 7.899999976158142,
+              "p95": 9.300000011920929,
+              "max": 9.300000011920929
+            },
+            "frame": {
+              "median": 22,
+              "p95": 97,
+              "max": 155.69999998807907
+            },
+            "queuedCaret": {
+              "median": 0,
+              "p95": 0.10000002384185791,
+              "max": 0.10000002384185791
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 0,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 160
+            },
+            "layoutCount": 40,
+            "heapBytes": 33237144,
+            "mountedTextEditors": 34,
+            "observers": {
+              "ResizeObserver": 42,
+              "IntersectionObserver": 36,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 5726,
+            "jsEventListeners": 1292
+          },
+          {
+            "scenario": "G",
+            "count": 50,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "fold",
+                  "handler": 7.599999964237213,
+                  "completion": 238.69999998807907
+                },
+                {
+                  "name": "layout",
+                  "handler": 1.100000023841858,
+                  "completion": 95.69999998807907
+                },
+                {
+                  "name": "resize",
+                  "handler": 0.3999999761581421,
+                  "completion": 67.89999997615814
+                }
+              ],
+              "elapsed": 407.80000001192093,
+              "panels": 1,
+              "noteEditors": 13
+            },
+            "sync": {
+              "median": 1,
+              "p95": 1.9000000357627869,
+              "max": 2.200000047683716
+            },
+            "settled": {
+              "median": 3.599999964237213,
+              "p95": 5.5,
+              "max": 6.200000047683716
+            },
+            "frame": {
+              "median": 16.69999998807907,
+              "p95": 50,
+              "max": 56.30000001192093
+            },
+            "queuedCaret": {
+              "median": 2.799999952316284,
+              "p95": 4.300000011920929,
+              "max": 4.300000011920929
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 0,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 40,
+            "heapBytes": 29209268,
+            "mountedTextEditors": 21,
+            "observers": {
+              "ResizeObserver": 27,
+              "IntersectionObserver": 21,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 4393,
+            "jsEventListeners": 892
+          },
+          {
+            "scenario": "B",
+            "count": 50,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "fold",
+                  "handler": 5.299999952316284,
+                  "completion": 162.29999995231628
+                }
+              ],
+              "elapsed": 165.39999997615814,
+              "panels": 0,
+              "noteEditors": 0
+            },
+            "sync": {
+              "median": 8.399999976158142,
+              "p95": 11.199999988079071,
+              "max": 11.399999976158142
+            },
+            "settled": {
+              "median": 8.5,
+              "p95": 11.199999988079071,
+              "max": 11.5
+            },
+            "frame": {
+              "median": 22.399999976158142,
+              "p95": 172.4000000357628,
+              "max": 180.69999998807907
+            },
+            "queuedCaret": {
+              "median": 0.09999996423721313,
+              "p95": 0.10000002384185791,
+              "max": 0.10000002384185791
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 0,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 41,
+            "heapBytes": 31872032,
+            "mountedTextEditors": 8,
+            "observers": {
+              "ResizeObserver": 14,
+              "IntersectionObserver": 8,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 3723,
+            "jsEventListeners": 515
+          }
+        ]
+      },
+      {
+        "repeat": 2,
+        "notes": 200,
+        "rows": [
+          {
+            "scenario": "B",
+            "count": 200,
+            "presentation": {
+              "timings": [],
+              "elapsed": 2.300000011920929,
+              "panels": 0,
+              "noteEditors": 0
+            },
+            "sync": {
+              "median": 14.900000035762787,
+              "p95": 28.600000023841858,
+              "max": 31.400000035762787
+            },
+            "settled": {
+              "median": 15.100000023841858,
+              "p95": 28.700000047683716,
+              "max": 31.900000035762787
+            },
+            "frame": {
+              "median": 38.10000002384186,
+              "p95": 675.6999999880791,
+              "max": 2410.699999988079
+            },
+            "queuedCaret": {
+              "median": 0.09999996423721313,
+              "p95": 0.20000004768371582,
+              "max": 0.5
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 0,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 45,
+            "heapBytes": 35847932,
+            "mountedTextEditors": 8,
+            "observers": {
+              "ResizeObserver": 14,
+              "IntersectionObserver": 8,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 3258,
+            "jsEventListeners": 1098
+          },
+          {
+            "scenario": "C",
+            "count": 200,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "unfold",
+                  "handler": 192.39999997615814,
+                  "completion": 573.8000000119209
+                },
+                {
+                  "name": "resize",
+                  "handler": 3.199999988079071,
+                  "completion": 253.39999997615814
+                }
+              ],
+              "elapsed": 830.6999999880791,
+              "panels": 1,
+              "noteEditors": 50
+            },
+            "sync": {
+              "median": 11.099999964237213,
+              "p95": 14.900000035762787,
+              "max": 16.30000001192093
+            },
+            "settled": {
+              "median": 11.100000023841858,
+              "p95": 14.900000035762787,
+              "max": 16.5
+            },
+            "frame": {
+              "median": 35,
+              "p95": 300.60000002384186,
+              "max": 404.5
+            },
+            "queuedCaret": {
+              "median": 0,
+              "p95": 0.19999998807907104,
+              "max": 0.19999998807907104
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 0,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 41,
+            "heapBytes": 44711908,
+            "mountedTextEditors": 58,
+            "observers": {
+              "ResizeObserver": 64,
+              "IntersectionObserver": 58,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 8369,
+            "jsEventListeners": 2602
+          },
+          {
+            "scenario": "D",
+            "count": 200,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "unfold",
+                  "handler": 119.29999995231628,
+                  "completion": 526.6999999880791
+                },
+                {
+                  "name": "unfold",
+                  "handler": 88.89999997615814,
+                  "completion": 634.6000000238419
+                },
+                {
+                  "name": "unfold",
+                  "handler": 140.19999998807907,
+                  "completion": 674.6000000238419
+                },
+                {
+                  "name": "resize",
+                  "handler": 0.699999988079071,
+                  "completion": 149.5
+                }
+              ],
+              "elapsed": 1988.7000000476837,
+              "panels": 4,
+              "noteEditors": 200
+            },
+            "sync": {
+              "median": 10.600000023841858,
+              "p95": 17.80000001192093,
+              "max": 19.30000001192093
+            },
+            "settled": {
+              "median": 10.700000047683716,
+              "p95": 17.80000001192093,
+              "max": 19.400000035762787
+            },
+            "frame": {
+              "median": 77.30000001192093,
+              "p95": 148.60000002384186,
+              "max": 278.5999999642372
+            },
+            "queuedCaret": {
+              "median": 0.09999996423721313,
+              "p95": 0.10000002384185791,
+              "max": 0.19999998807907104
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 0,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 40,
+            "heapBytes": 81492428,
+            "mountedTextEditors": 208,
+            "observers": {
+              "ResizeObserver": 214,
+              "IntersectionObserver": 208,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 23358,
+            "jsEventListeners": 7112
+          },
+          {
+            "scenario": "E",
+            "count": 200,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "fold",
+                  "handler": 43.90000003576279,
+                  "completion": 497.4000000357628
+                },
+                {
+                  "name": "layout",
+                  "handler": 8,
+                  "completion": 521.8999999761581
+                },
+                {
+                  "name": "fold",
+                  "handler": 0.5,
+                  "completion": 207.39999997615814
+                },
+                {
+                  "name": "fold",
+                  "handler": 0.5,
+                  "completion": 958.6999999880791
+                },
+                {
+                  "name": "resize",
+                  "handler": 0.699999988079071,
+                  "completion": 353.0999999642372
+                }
+              ],
+              "elapsed": 2549,
+              "panels": 1,
+              "noteEditors": 50
+            },
+            "sync": {
+              "median": 9.300000011920929,
+              "p95": 15.700000047683716,
+              "max": 18.5
+            },
+            "settled": {
+              "median": 9.399999976158142,
+              "p95": 15.800000011920929,
+              "max": 18.5
+            },
+            "frame": {
+              "median": 29.80000001192093,
+              "p95": 138.5,
+              "max": 153.89999997615814
+            },
+            "queuedCaret": {
+              "median": 0,
+              "p95": 0.10000002384185791,
+              "max": 0.19999998807907104
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 0,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 400
+            },
+            "layoutCount": 41,
+            "heapBytes": 68242404,
+            "mountedTextEditors": 58,
+            "observers": {
+              "ResizeObserver": 65,
+              "IntersectionObserver": 59,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 8369,
+            "jsEventListeners": 2605
+          },
+          {
+            "scenario": "F",
+            "count": 200,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "unfold",
+                  "handler": 92.69999998807907,
+                  "completion": 366.80000001192093
+                },
+                {
+                  "name": "layout",
+                  "handler": 4.199999988079071,
+                  "completion": 72.80000001192093
+                },
+                {
+                  "name": "resize",
+                  "handler": 0.40000003576278687,
+                  "completion": 252.30000001192093
+                }
+              ],
+              "elapsed": 694.3999999761581,
+              "panels": 2,
+              "noteEditors": 100
+            },
+            "sync": {
+              "median": 9,
+              "p95": 14.700000047683716,
+              "max": 15.100000023841858
+            },
+            "settled": {
+              "median": 9.099999964237213,
+              "p95": 14.800000011920929,
+              "max": 15.100000023841858
+            },
+            "frame": {
+              "median": 41.90000003576279,
+              "p95": 128.29999995231628,
+              "max": 192.10000002384186
+            },
+            "queuedCaret": {
+              "median": 0,
+              "p95": 0.10000002384185791,
+              "max": 0.10000002384185791
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 0,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 800
+            },
+            "layoutCount": 40,
+            "heapBytes": 62893544,
+            "mountedTextEditors": 108,
+            "observers": {
+              "ResizeObserver": 116,
+              "IntersectionObserver": 110,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 13378,
+            "jsEventListeners": 4112
+          },
+          {
+            "scenario": "G",
+            "count": 200,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "fold",
+                  "handler": 16.30000001192093,
+                  "completion": 190.39999997615814
+                },
+                {
+                  "name": "layout",
+                  "handler": 3.100000023841858,
+                  "completion": 163.10000002384186
+                },
+                {
+                  "name": "resize",
+                  "handler": 0.5999999642372131,
+                  "completion": 387.19999998807907
+                }
+              ],
+              "elapsed": 749.8000000119209,
+              "panels": 1,
+              "noteEditors": 50
+            },
+            "sync": {
+              "median": 1,
+              "p95": 1.699999988079071,
+              "max": 1.800000011920929
+            },
+            "settled": {
+              "median": 8.899999976158142,
+              "p95": 14.099999964237213,
+              "max": 14.700000047683716
+            },
+            "frame": {
+              "median": 16.69999998807907,
+              "p95": 18.80000001192093,
+              "max": 53.60000002384186
+            },
+            "queuedCaret": {
+              "median": 8.099999964237213,
+              "p95": 12.899999976158142,
+              "max": 12.900000035762787
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 0,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 40,
+            "heapBytes": 50479196,
+            "mountedTextEditors": 58,
+            "observers": {
+              "ResizeObserver": 64,
+              "IntersectionObserver": 58,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 8369,
+            "jsEventListeners": 2602
+          },
+          {
+            "scenario": "B",
+            "count": 200,
+            "presentation": {
+              "timings": [
+                {
+                  "name": "fold",
+                  "handler": 13.699999988079071,
+                  "completion": 168.0999999642372
+                }
+              ],
+              "elapsed": 171.30000001192093,
+              "panels": 0,
+              "noteEditors": 0
+            },
+            "sync": {
+              "median": 10.100000023841858,
+              "p95": 11.899999976158142,
+              "max": 12.600000023841858
+            },
+            "settled": {
+              "median": 10.199999988079071,
+              "p95": 11.899999976158142,
+              "max": 12.700000047683716
+            },
+            "frame": {
+              "median": 22.400000035762787,
+              "p95": 330.10000002384186,
+              "max": 335.39999997615814
+            },
+            "queuedCaret": {
+              "median": 0,
+              "p95": 0.10000002384185791,
+              "max": 0.10000002384185791
+            },
+            "snapshots": 0,
+            "serviceRequests": 0,
+            "workers": 0,
+            "work": {
+              "commits": 40,
+              "residentInlineCommits": 0,
+              "referenceRebuilds": 0,
+              "projectionRebuilds": 0,
+              "unrelatedAnnotationReads": 0,
+              "unrelatedPayloadReads": 0,
+              "geometryReads": 0
+            },
+            "layoutCount": 41,
+            "heapBytes": 50582288,
+            "mountedTextEditors": 8,
+            "observers": {
+              "ResizeObserver": 14,
+              "IntersectionObserver": 8,
+              "MutationObserver": 2
+            },
+            "documents": 3,
+            "nodes": 5725,
+            "jsEventListeners": 1152
+          }
+        ]
+      }
+    ]
+  },
+  "expandedSourceOnlyControls": [
+    {
+      "scenario": "A",
+      "count": 0,
+      "sourceOnlyCount": 200,
+      "presentation": {},
+      "sync": {
+        "median": 6.799999952316284,
+        "p95": 10.899999976158142,
+        "max": 11.099999964237213
+      },
+      "settled": {
+        "median": 6.799999952316284,
+        "p95": 11,
+        "max": 11.299999952316284
+      },
+      "frame": {
+        "median": 16.69999998807907,
+        "p95": 104.69999998807907,
+        "max": 403.39999997615814
+      },
+      "queuedCaret": {
+        "median": 0,
+        "p95": 0.10000002384185791,
+        "max": 0.19999998807907104
+      },
+      "snapshots": 0,
+      "serviceRequests": 0,
+      "workers": 0,
+      "work": {
+        "commits": 40,
+        "residentInlineCommits": 0,
+        "referenceRebuilds": 0,
+        "projectionRebuilds": 0,
+        "unrelatedAnnotationReads": 0,
+        "unrelatedPayloadReads": 0,
+        "geometryReads": 0
+      },
+      "layoutCount": 41,
+      "heapBytes": 24963696,
+      "mountedTextEditors": 8,
+      "observers": {
+        "ResizeObserver": 14,
+        "IntersectionObserver": 8,
+        "MutationObserver": 2
+      },
+      "documents": 3,
+      "nodes": 2809,
+      "jsEventListeners": 297
+    },
+    {
+      "scenario": "A",
+      "count": 0,
+      "sourceOnlyCount": 200,
+      "presentation": {},
+      "sync": {
+        "median": 10.699999988079071,
+        "p95": 17.19999998807907,
+        "max": 17.899999976158142
+      },
+      "settled": {
+        "median": 10.699999988079071,
+        "p95": 17.30000001192093,
+        "max": 17.899999976158142
+      },
+      "frame": {
+        "median": 19.599999964237213,
+        "p95": 179.19999998807907,
+        "max": 587.8000000119209
+      },
+      "queuedCaret": {
+        "median": 0.09999996423721313,
+        "p95": 0.10000002384185791,
+        "max": 0.20000004768371582
+      },
+      "snapshots": 0,
+      "serviceRequests": 0,
+      "workers": 0,
+      "work": {
+        "commits": 40,
+        "residentInlineCommits": 0,
+        "referenceRebuilds": 0,
+        "projectionRebuilds": 0,
+        "unrelatedAnnotationReads": 0,
+        "unrelatedPayloadReads": 0,
+        "geometryReads": 0
+      },
+      "layoutCount": 41,
+      "heapBytes": 30190476,
+      "mountedTextEditors": 8,
+      "observers": {
+        "ResizeObserver": 14,
+        "IntersectionObserver": 8,
+        "MutationObserver": 2
+      },
+      "documents": 3,
+      "nodes": 2809,
+      "jsEventListeners": 297
+    }
+  ],
+  "expandedFoldedCpuProfileDiagnostic": [
+    {
+      "scenario": "B",
+      "count": 200,
+      "presentation": {
+        "timings": [],
+        "elapsed": 1.5,
+        "panels": 0,
+        "noteEditors": 0
+      },
+      "sync": {
+        "median": 9.100000023841858,
+        "p95": 15.699999988079071,
+        "max": 23.099999964237213
+      },
+      "settled": {
+        "median": 9.199999988079071,
+        "p95": 15.899999976158142,
+        "max": 23.30000001192093
+      },
+      "frame": {
+        "median": 20,
+        "p95": 158.69999998807907,
+        "max": 230.89999997615814
+      },
+      "queuedCaret": {
+        "median": 0.09999996423721313,
+        "p95": 0.19999998807907104,
+        "max": 0.20000004768371582
+      },
+      "snapshots": 0,
+      "serviceRequests": 0,
+      "workers": 0,
+      "work": {
+        "commits": 40,
+        "residentInlineCommits": 0,
+        "referenceRebuilds": 0,
+        "projectionRebuilds": 0,
+        "unrelatedAnnotationReads": 0,
+        "unrelatedPayloadReads": 0,
+        "geometryReads": 0
+      },
+      "layoutCount": 46,
+      "heapBytes": 51688108,
+      "mountedTextEditors": 8,
+      "observers": {
+        "ResizeObserver": 14,
+        "IntersectionObserver": 8,
+        "MutationObserver": 2
+      },
+      "documents": 3,
+      "nodes": 3258,
+      "jsEventListeners": 1098
+    },
+    {
+      "scenario": "B",
+      "count": 200,
+      "presentation": {
+        "timings": [],
+        "elapsed": 1.7000000476837158,
+        "panels": 0,
+        "noteEditors": 0
+      },
+      "sync": {
+        "median": 9,
+        "p95": 11.699999988079071,
+        "max": 12.899999976158142
+      },
+      "settled": {
+        "median": 9,
+        "p95": 11.800000011920929,
+        "max": 12.899999976158142
+      },
+      "frame": {
+        "median": 20.5,
+        "p95": 26.80000001192093,
+        "max": 27.30000001192093
+      },
+      "queuedCaret": {
+        "median": 0,
+        "p95": 0.10000002384185791,
+        "max": 0.10000002384185791
+      },
+      "snapshots": 0,
+      "serviceRequests": 0,
+      "workers": 0,
+      "work": {
+        "commits": 40,
+        "residentInlineCommits": 0,
+        "referenceRebuilds": 0,
+        "projectionRebuilds": 0,
+        "unrelatedAnnotationReads": 0,
+        "unrelatedPayloadReads": 0,
+        "geometryReads": 0
+      },
+      "layoutCount": 41,
+      "heapBytes": 39118516,
+      "mountedTextEditors": 8,
+      "observers": {
+        "ResizeObserver": 14,
+        "IntersectionObserver": 8,
+        "MutationObserver": 2
+      },
+      "documents": 3,
+      "nodes": 3258,
+      "jsEventListeners": 1098
+    }
+  ],
+  "pilotUnrelatedAnnotationReadsAt200": {
+    "E": 400,
+    "F": 800
+  }
+}

@@ -33,3 +33,9 @@
   @keyframes liminal-width { from { transform: scaleX(.9); opacity: .5 } }
   @keyframes liminal-height { from { transform: scaleY(.9); opacity: .5 } }
 }
+.liminal-item > header { flex-wrap: wrap }
+.liminal-item > header select { max-inline-size: 100% }
+.liminal-picker { max-inline-size: min(32rem,90vw); max-block-size: 70vh; overflow: auto }
+.liminal-picker header { display: flex; justify-content: space-between; gap: 1rem }
+.liminal-picker ul { list-style: none; padding: 0 }
+.liminal-picker li button { width: 100%; text-align: start }

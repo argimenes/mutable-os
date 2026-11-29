@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import {prepareHome,regularFile} from '../knowledge-sqlite/paths.mjs';
 import {readProjection} from '../knowledge-sqlite/reconcile.mjs';
 import {randomUUID} from 'node:crypto';
-import {hash,verifyPassage} from './passages.mjs';
+import {hash,passageProvenance,verifyPassage} from './passages.mjs';
 import {defaultProfile} from './profile.mjs';
 export const stamp=r=>r?hash(JSON.stringify([r.guid,r.path,r.contentHash,r.saveGeneration,r.extractionProfile,r.indexStatus])):null;
 export function openRetrievalStore({vault,vaultGuid,profile=defaultProfile,rebuild=false}){
@@ -84,16 +84,18 @@ export function openRetrievalStore({vault,vaultGuid,profile=defaultProfile,rebui
    const results=[];let omitted=0;
    for(const run of candidates){check();try{
     const r=resource(run.resourceGuid);assert(r?.indexStatus==='complete');assert(run.text.length<=8000);
-    const expected=stamp(r),route=[],seen=new Set();let id=run.blockGuid,contribution=null;
+    const expected=stamp(r),route=[],ancestry=[],seen=new Set();let id=run.blockGuid,contribution=null;
     while(true){check();assert(!seen.has(id)&&seen.size<128);seen.add(id);
      const b=source.prepare('SELECT * FROM Block WHERE guid=? AND resourceGuid=?').get(id,r.guid);assert(b);
-     const d=decodeAuthoredValue(JSON.parse(b.attributes)).payload?.metadata?.dialectic;
+     const metadata=decodeAuthoredValue(JSON.parse(b.attributes)).payload?.metadata ?? {},d=metadata.dialectic;
+     const item={block:b,metadata,incoming:null};ancestry.unshift(item);
      if(d?.kind==='contribution'){assert.equal(d.state,'committed');contribution={blockGuid:id,ordinal:d.ordinal,author:d.author,participant:d.participant};}
      if(id===r.rootBlockGuid){route.unshift(r.rootPlacementId??id);break;}
-     const parents=source.prepare("SELECT * FROM BlockRelation WHERE targetBlockGuid=? AND resourceGuid=? AND kind='owned' AND targetScope='local' LIMIT 2").all(id,r.guid);assert.equal(parents.length,1,'Ambiguous occurrence');route.unshift(parents[0].authoredId??parents[0].guid);id=parents[0].sourceBlockGuid;
+     const parents=source.prepare("SELECT * FROM BlockRelation WHERE targetBlockGuid=? AND resourceGuid=? AND kind='owned' AND targetScope='local' LIMIT 2").all(id,r.guid);assert.equal(parents.length,1,'Ambiguous occurrence');item.incoming=parents[0];route.unshift(parents[0].authoredId??parents[0].guid);id=parents[0].sourceBlockGuid;
     }
+    const provenance=ancestry.reduce((parent,item)=>passageProvenance(parent,item.block,item.metadata,item.incoming),{});
     const bounds=run.boundaries?JSON.parse(run.boundaries):null;
-    const spans=[{runOrdinal:run.ordinal,blockGuid:run.blockGuid,resourceId:r.guid,coordinate:run.coordinate,occurrence:route,contribution,start:bounds?bounds[0]:0,end:bounds?bounds.at(-1):run.text.length,runStart:0,runEnd:run.text.length,chunkStart:0,chunkEnd:run.text.length,textHash:hash(run.text)}];
+    const spans=[{runOrdinal:run.ordinal,blockGuid:run.blockGuid,resourceId:r.guid,coordinate:run.coordinate,occurrence:route,contribution,provenance,start:bounds?bounds[0]:0,end:bounds?bounds.at(-1):run.text.length,runStart:0,runEnd:run.text.length,chunkStart:0,chunkEnd:run.text.length,textHash:hash(run.text)}];
     assert(current(r.guid,expected));results.push({text:run.text,signals:{bm25:run.score},stamp:expected,source:{vaultGuid,resourceId:r.guid,path:r.path,format:r.format,rootBlockId:r.rootBlockGuid,sourceHash:r.contentHash,saveGeneration:r.saveGeneration,extractionProfile:r.extractionProfile,currency:'verified-saved-projection',liveCurrency:'unknown',spans}});if(results.length>=limit)break;
    }catch{omitted++;}}
    return {results,evidence:results.length?'retrieved-evidence':'no-established-evidence',answerability:'not-assessed',coverage:{complete:false,candidateLimitReached:candidates.length===100,omitted,contextSufficiency:'not-assessed'}};
@@ -115,7 +117,7 @@ export function openRetrievalStore({vault,vaultGuid,profile=defaultProfile,rebui
     sourceBytes+=Buffer.byteLength(row.spans)+Buffer.byteLength(row.text);if(sourceBytes>2*1024*1024){saturated=true;break;}
     const spans=JSON.parse(row.spans),r=resource(row.resourceId),blocks=new Map();
     const getBlock=id=>{if(!blocks.has(id)){const block=source.prepare('SELECT * FROM Block WHERE guid=? AND resourceGuid=?').get(id,r.guid);assert(block,'Missing source Block');blocks.set(id,{block,runs:source.prepare('SELECT * FROM BlockTextRun WHERE blockGuid=? ORDER BY ordinal').all(id),relations:source.prepare('SELECT * FROM BlockRelation WHERE sourceBlockGuid=? AND resourceGuid=?').all(id,r.guid)});}return blocks.get(id);};
-    try{for(const s of spans){let id=r.rootBlockGuid;getBlock(id);for(const pk of s.occurrence.slice(1)){const edge=getBlock(id).relations.find(e=>(e.authoredId??e.guid)===pk);assert(edge,'Missing occurrence');id=edge.targetBlockGuid;getBlock(id);}getBlock(s.blockGuid);}verifyPassage({resource:r,blocks:[...blocks.values()]},{...row,sourceHash:row.sourceHash,spans});}catch{stale++;continue;}
+    try{for(const s of spans){let id=r.rootBlockGuid;getBlock(id);for(const pk of s.occurrence.slice(1)){const edge=getBlock(id).relations.find(e=>(e.authoredId??e.guid)===pk);assert(edge,'Missing occurrence');id=edge.targetBlockGuid;getBlock(id);}getBlock(s.blockGuid);}verifyPassage({resource:r,blocks:[...blocks.values()]},{...row,sourceHash:row.sourceHash,spans},(span,provenance)=>{span.provenance=provenance;});}catch{stale++;continue;}
     proofs.set(r.guid,row.stamp);rows.push({text:row.text,signals:{rrf:ranked.score,cosineDistance:ranked.cosineDistance,bm25:ranked.bm25},source:{vaultGuid,resourceId:r.guid,path:r.path,format:r.format,rootBlockId:r.rootBlockGuid,sourceHash:r.contentHash,saveGeneration:r.saveGeneration,extractionProfile:r.extractionProfile,currency:'verified-saved-projection',liveCurrency:'unknown',spans},stamp:row.stamp});if(rows.length===limit)break;
    }
    for(const [id,s]of proofs)assert(current(id,s),'Query source superseded');

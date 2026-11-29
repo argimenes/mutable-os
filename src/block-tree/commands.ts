@@ -1,3 +1,4 @@
+import {anchorType as noteAnchorType} from '../features/liminal/model';
 import {prepareMargin,marginText} from './compound-authoring';
 import {INLINE_READING, isReadingRelation} from './inline-alternative';
 import { replaceCompact, contentLength, inlineSlice, normalizeInline, logicalInline, inlineText } from "./inline-sequence";
@@ -202,6 +203,7 @@ export class TreeCommands {
     private readonly assertContentEdit?: (key: NodeKey | PlacementKey) => void,
     private readonly resolveEditingAtom?: (key:NodeKey)=>{placementKey:string;index:number}|undefined,
     private readonly inlineInteroperability:()=>boolean=()=>true,
+    private readonly noteSourcePlacements?: (placement: PlacementKey) => PlacementKey[],
   ) {}
 
   private current(local = false): RepositoryState {
@@ -698,6 +700,30 @@ export class TreeCommands {
   }
   remove(key: NodeKey | PlacementKey): void {
     this.assertContentEdit?.(key);
+    if (this.noteSourcePlacements) {
+      const state = this.current(true), pk = this.resolveOccurrence(key);
+      const placement = pk && state.placements[pk];
+      const note = placement && placement.kind === 'owned' && state.contents[placement.contentKey];
+      if (note && (note.payload.metadata as JsonObject)?.liminalNote === true) {
+        const sources = this.noteSourcePlacements(placement.key);
+        const remove = () => {
+          for (const source of sources) {
+            const draft = this.current(true), record = draft.contents[draft.placements[source]?.contentKey];
+            if (!record) continue;
+            const props = (record.payload.standoffProperties ?? []) as JsonObject[];
+            const keep = props.map((_, i)=>i).filter(i=>props[i].type !== noteAnchorType || props[i].value !== note.payload.id);
+            if (keep.length !== props.length) this.setPayloadField(source,'standoffProperties',keep.map(i=>props[i]),'Remove note referents',keep);
+          }
+          this.removePlacement(key);
+        };
+        if (this.pending) remove(); else this.structuralTransaction('Delete note and its referents', remove);
+        return;
+      }
+    }
+    this.removePlacement(key);
+  }
+
+  private removePlacement(key: NodeKey | PlacementKey): void {
     if (this.removeLocal(key)) return;
     if (this.removeEmptyParagraph(key)) return;
     const state = this.state();

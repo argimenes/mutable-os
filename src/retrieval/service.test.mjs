@@ -95,3 +95,19 @@ test('maintenance stops on worker loss and subsequent requests retain the termin
  const failed=assert.rejects(job,/worker stopped|cancelled|superseded/i);await started;await new Promise(r=>setTimeout(r,30));await s.terminate();await failed;
  assert.equal(s.isClosed(),true);await assert.rejects(s.status(),/worker stopped/i);
 });
+
+test('indexes one supplementary passage for two anchors and labels verified lexical and vector results',async t=>{
+ const f=await fixture(t),id='note',properties=[0,2].map((pos,i)=>({id:'a'+i,type:'liminal/note-anchor',value:id,start:pos,end:pos}));
+ const dto={id:'resource',type:'document-block',children:[{id:'page',type:'page-block',children:[
+  {id:'passage',type:'standoff-editor-block',text:'Marble and stone',standoffProperties:properties}],
+  relation:{'liminal:east':{id:'right',type:'container-block',metadata:{title:'Letters'},children:[
+   {id,type:'container-block',metadata:{liminalNote:true},children:[{id:'note-text',type:'standoff-editor-block',text:'Carrara quarry correspondence'}]}]}}}]};
+ const bytes=Buffer.from(JSON.stringify(dto)),saved=await f.writer.stageSaved({bytes,vaultGuid:f.vaultGuid,evidence:{path:'letter.json',contentHash:hash(bytes)}});
+ await f.writer.commitSaved(saved.token); const s=await f.open(); await s.index('resource');
+ for(const strategy of ['lexical','hybrid','vector']){
+  const response=await s.query('quarry',{strategy});
+  const rows=response.results.filter(r=>r.text.includes('Carrara'));
+  assert.equal(rows.length,1);
+  assert.deepEqual(rows[0].source.spans[0].provenance,{pageId:'page',supplement:{ownerId:'page',spaceId:'right',edge:'east',spaceTitle:'Letters',noteId:id}});
+ }
+});
