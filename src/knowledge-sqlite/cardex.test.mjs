@@ -86,3 +86,56 @@ test('canonical Entity and authority lookups expose the saved Cardex image witho
  assert.deepEqual(entities({op:'authority-lookup',record:{provider:'wikidata',id:'Q762'}}).entity.imageRef,imageRef);
  assert.equal(db.prepare('SELECT count(*) AS n FROM PendingAuditMutation').get().n,before);
 });
+
+test('an exact Pivot synopsis shares CARDex counts, including a self-link only once',t=>{
+ const {call}=fixture(t),a=call(blank('Ada')).entity;
+ const write=command=>call({op:'semantic',command:{...command,operationId:uuid()}});
+ write({op:'relationship-create',recordType:'Relationship',id:uuid(),source:a.id,target:a.id,type:'reflects'});
+ write({op:'create',recordType:'Claim',guid:uuid(),expression:'An observation',participants:[{guid:uuid(),entityGuid:a.id,role:'subject',ordinal:0}]});
+ const row=call({op:'synopsis',id:a.id});
+ assert.equal(row.claims,1);assert.equal(row.relationships,1);assert.equal(row.mentions,0);
+ assert.equal(row.claims,call({op:'claims',id:a.id}).rows.length);
+ assert.equal(row.relationships,call({op:'search',query:'Ada'}).rows[0].relationships);
+ assert.equal(call({op:'synopsis',id:uuid()}),null);
+});
+
+test('unlink requires an exact revision, preserves endpoints and respects dependent records and retry receipts',t=>{
+ const {call,db}=fixture(t),a=call(blank('Reader')).entity,b=call(blank('Author')).entity,id=uuid();
+ const write=command=>call({op:'semantic',command});
+ write({op:'relationship-create',recordType:'Relationship',operationId:uuid(),id,source:a.id,target:b.id,type:'reads'});
+ const unlink={op:'relationship-unlink',recordType:'Relationship',operationId:uuid(),id,source:a.id,target:b.id,expected:0,confirmation:id};
+ assert.throws(()=>write({...unlink,expected:1}),/current relationship/);
+ db.exec('CREATE TABLE EdgeEvidence(edge TEXT REFERENCES Relationship(guid) ON DELETE CASCADE)');
+ db.prepare('INSERT INTO EdgeEvidence VALUES(?)').run(id);
+ assert.throws(()=>write(unlink),/depends/);
+ db.prepare('DELETE FROM EdgeEvidence WHERE edge=?').run(id);
+ assert.equal(write(unlink).unlinked,true);assert.equal(write(unlink).unlinked,true);
+ assert.equal(call({op:'synopsis',id:a.id}).relationships,0);assert.ok(call({op:'get',id:b.id}).entity);
+});
+
+test('Traits count only authored Trait claims and unlinking a participant retains claim and qualifiers',t=>{
+ const {call}=fixture(t),anchor=call(blank('Subject')).entity,claim=uuid(),participant=uuid(),qualifier=uuid();
+ const semantic=command=>call({op:'semantic',command:{...command,operationId:uuid()}});
+ semantic({op:'create',recordType:'Claim',guid:claim,typename:'Trait',expression:'patient',participants:[{guid:participant,entityGuid:anchor.id,role:'subject',ordinal:0}],qualifiers:[{guid:qualifier,entityGuid:anchor.id,role:'context',ordinal:0}]});
+ const get=()=>call({op:'semantic',command:{op:'get',recordType:'Claim',guid:claim}}).record;
+ const before=get();assert.equal(call({op:'synopsis',id:anchor.id}).traits,1);
+ semantic({op:'remove',recordType:'ClaimParticipant',guid:participant,expectedRevision:before.participants[0].revision,expectedParentRevision:before.revision});
+ const after=get();assert.equal(after.guid,claim);assert.equal(after.expression,'patient');assert.deepEqual(after.qualifiers,before.qualifiers);assert.deepEqual(after.participants,[]);
+ assert.equal(call({op:'synopsis',id:anchor.id}).traits,0);
+});
+
+test('a highly connected Pivot anchor returns one synopsis and bounded disjoint relationship pages', t => {
+ const {db,call}=fixture(t);
+ const anchor=call(blank('Subject')).entity.id, other=call(blank('Counterpart')).entity.id;
+ const add=db.prepare('INSERT INTO Relationship(guid,sourceEntityGuid,typename,targetEntityGuid) VALUES(?,?,?,?)');
+ db.transaction(()=>{for(let i=0;i<3000;i++)add.run(uuid(),i%2?anchor:other,'citation',i%2?other:anchor);})();
+ const start=performance.now();
+ const summary=call({op:'synopsis',id:anchor});
+ assert.equal(summary.relationships,3000);
+ const summaryMs=performance.now()-start;
+ const request={op:'relationships',id:anchor};
+ const first=call(request), second=call({...request,after:first.next});
+ assert.equal(first.rows.length,30);assert.equal(second.rows.length,30);
+ assert.equal(new Set([...first.rows,...second.rows].map(r=>r.id)).size,60);
+ console.log('Pivot dense fixture',JSON.stringify({edges:summary.relationships,summaryMs,firstTwoPagesMs:performance.now()-start-summaryMs}));
+});

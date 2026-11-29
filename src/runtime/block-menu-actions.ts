@@ -23,7 +23,7 @@ const text = (): ExistingBlockDto => ({ id: crypto.randomUUID(), type: "standoff
 const dto = (type: string, children: ExistingBlockDto[] = [], metadata: Record<string, unknown> = {}): ExistingBlockDto => ({ id: crypto.randomUUID(), type, metadata, children });
 const metadata = (node?: BlockNode) => unwrapStore((node?.payload.metadata ?? {}) as Record<string, unknown>);
 
-export function blockMenuItems(editor: ReactiveEditor, key: NodeKey): BlockMenuItem[] {
+export function blockMenuItems(editor: ReactiveEditor, key: NodeKey,capturedActions?:BlockMenuItem[]): BlockMenuItem[] {
   const node = editor.node(key);
   if (!node) return [];
   const ancestors = editor.blockQueries.ancestors(key);
@@ -107,7 +107,7 @@ export function blockMenuItems(editor: ReactiveEditor, key: NodeKey): BlockMenuI
     return [historyEntry, command("sticky.createFloating", "New Sticky Note"), { label: "Background", children: backgrounds }, { label: "Document", children: files }, ...history];
   }
 
-  const items: BlockMenuItem[] = [...(editor.mounts.get(key)?.contextActions?.() ?? []), historyEntry];
+  const items: BlockMenuItem[] = [...(capturedActions ?? editor.mounts.get(key)?.contextActions?.() ?? []), historyEntry];
   if (editor.features.quill && editor.commandRegistry.owner("quill.edit")) {
     const composition=ancestors.some(n=>n.viewType==='mutable/svg-text-composition-block');
     if(composition){items.push(command('quill.edit','Edit in Quill'));items.push({...command('quill.toText','Convert to Standoff Text'),reason:'Removes SVG presentation and preserves native text and annotations. Undo restores the composition.'});}

@@ -1,16 +1,21 @@
+import {watchSemanticChanges} from '../../feature-api/semantic-changes';
 import {For,Show,createEffect,createSignal,onCleanup,untrack} from 'solid-js';
 import type {ReactiveEditor} from '../../reactive-editor/editor';
 import {bindCardThumbnail} from './service';
 function SmallImage(props:{host:ReactiveEditor;asset:any}){let image!:HTMLImageElement;createEffect(()=>{if(image)onCleanup(bindCardThumbnail(props.host,image,props.asset));});return <img ref={image} hidden={!props.asset} alt="" width="32" height="32"/>;}
-export function CardexSearch(props:{host:ReactiveEditor;visible:boolean;call:(r:any,s?:AbortSignal)=>Promise<any>;open:(id:string)=>void;notice:(s:string)=>void;mutationState?:(writing:boolean,pending:boolean)=>void}){
+export function CardexSearch(props:{host:ReactiveEditor;vault?:string;visible:boolean;call:(r:any,s?:AbortSignal)=>Promise<any>;open:(id:string)=>void;notice:(s:string)=>void;mutationState?:(writing:boolean,pending:boolean)=>void}){
  const [query,setQuery]=createSignal(''),[status,setStatus]=createSignal('active'),[sort,setSort]=createSignal('name'),[direction,setDirection]=createSignal('asc'),[filters,setFilters]=createSignal<Record<string,string>>({}),[advanced,setAdvanced]=createSignal(false),[result,setResult]=createSignal<any>({rows:[]}),[busy,setBusy]=createSignal(false),[selected,setSelected]=createSignal(new Map<string,any>()),[columns,setColumns]=createSignal(['created','mentions','documents','claims','relationships']);
  const [pending,setPending]=createSignal<any>(),[writing,setWriting]=createSignal(false);
  createEffect(()=>props.mutationState?.(writing(),!!pending()));
- let initialized=false,alive=true,controller:AbortController|undefined,serial=0,submitted:any;
- const run=async(after?:string)=>{if(pending()){props.notice('Retry the unresolved operation or discard its receipt before refreshing.');return;}controller?.abort();controller=new AbortController();const token=++serial;setBusy(true);props.notice('');if(!after){submitted={op:'search',query:query(),status:status(),sort:sort(),direction:direction(),filters:{...filters()}};setSelected(new Map());setPending(undefined);}
+ let initialized=false,alive=true,controller:AbortController|undefined,serial=0,submitted:any,currentPage:string|undefined;
+ const run=async(after?:string,refresh=false)=>{if(pending()){props.notice('Retry the unresolved operation or discard its receipt before refreshing.');return;}controller?.abort();controller=new AbortController();currentPage=after;const token=++serial;setBusy(true);props.notice('');if(!after&&!refresh||!submitted){submitted={op:'search',query:query(),status:status(),sort:sort(),direction:direction(),filters:{...filters()}};setSelected(new Map());setPending(undefined);}
   try{const value=await props.call({...submitted,after},controller.signal);if(alive&&token===serial)setResult(value);}catch(e){if(alive&&token===serial&&!controller.signal.aborted)props.notice(String(e));}finally{if(alive&&token===serial)setBusy(false);}
  };
- createEffect(()=>{if(props.visible&&!initialized){initialized=true;untrack(()=>void run());}});onCleanup(()=>{alive=false;controller?.abort();});
+ onCleanup(watchSemanticChanges((vault)=>{
+   if(vault!==props.vault||pending()||writing())return;
+   if(props.visible)void run(currentPage,true);else initialized=false;
+ }));
+ createEffect(()=>{if(props.visible&&!initialized){initialized=true;untrack(()=>void run(currentPage,true));}});onCleanup(()=>{alive=false;controller?.abort();});
  const change=(key:string,value:string)=>setFilters(f=>({...f,[key]:value}));
  const toggle=(row:any,checked:boolean)=>setSelected(old=>{if(checked&&!old.has(row.id)&&old.size>=100){props.notice('Select at most 100 Entities per batch.');return old;}const next=new Map(old);checked?next.set(row.id,row):next.delete(row.id);return next;});
  const mutate=async(rows:any[],state:'delete'|'restore')=>{

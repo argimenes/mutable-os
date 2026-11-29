@@ -1,3 +1,4 @@
+import {publishSemanticChange} from '../feature-api/semantic-changes';
 import type {ReactiveEditor} from '../reactive-editor/editor';
 import type {DocumentVaultLease} from './document-vault';
 import {waitForQuery,type FactsQueryProvider} from './facts-query-provider';
@@ -110,6 +111,7 @@ export function entityService(editor:ReactiveEditor,owner:string):EntityService 
   signal?.throwIfAborted();onDispatch?.();
   const result=await request('entity-mutate',{vault:root,policy:policy(),request:wireInput},signal);
   if(result.entity?.attributes!==undefined)result.entity.attributes=decodeAuthoredValue(result.entity.attributes);
+  if(result.entity?.id)publishSemanticChange(root,'identity',[result.entity.id]);
   return result.entity;
  };
  return {

@@ -30,6 +30,22 @@ export function pageOffset(request,configuration){
 }
 export const queryKey=r=>createHash('sha256').update(JSON.stringify([r.op,r.id??null,r.query??'',r.status??'active',r.sort??'name',r.direction??'asc',r.filters??{}])).digest('hex').slice(0,24);
 export const pageCursor=(key,offset)=>Buffer.from(JSON.stringify({key,offset})).toString('base64url');
+function populateEntityCounts(db,page,allCounts=false){
+ const ids=JSON.stringify(page.map(r=>r.id)),map=new Map(page.map(r=>[r.id,r]));
+ if(page.length){
+  if(!allCounts)for(const row of db.prepare(`SELECT s.targetEntityGuid AS id,COUNT(DISTINCT s.logicalGuid) AS mentions,COUNT(DISTINCT s.resourceGuid) AS documents FROM StandoffProperty s JOIN Resource r ON r.guid=s.resourceGuid WHERE ${eligible} AND s.targetEntityGuid IN (SELECT value FROM json_each(?)) GROUP BY s.targetEntityGuid`).all(ids))Object.assign(map.get(row.id),row);
+  for(const row of db.prepare('SELECT entityGuid AS id,COUNT(DISTINCT claimGuid) AS claims FROM ClaimParticipant WHERE entityGuid IN (SELECT value FROM json_each(?)) GROUP BY entityGuid').all(ids))Object.assign(map.get(row.id),row);
+  for(const row of db.prepare('SELECT id,COUNT(DISTINCT guid) AS relationships FROM (SELECT sourceEntityGuid AS id,guid FROM Relationship WHERE sourceEntityGuid IN (SELECT value FROM json_each(?)) UNION ALL SELECT targetEntityGuid AS id,guid FROM Relationship WHERE targetEntityGuid IN (SELECT value FROM json_each(?))) GROUP BY id').all(ids,ids))Object.assign(map.get(row.id),row);
+ }
+}
+// Exact-ID synopsis shares the same indexed counts and eligibility rules as CARDex.
+export function entitySynopsis(db,id){
+ const row=db.prepare('SELECT guid AS id,name,typename,deletedUtc FROM Entity WHERE guid=?').get(id);
+ if(!row)return null;
+ populateEntityCounts(db,[row]);
+ const traits=db.prepare("SELECT COUNT(DISTINCT p.claimGuid) AS n FROM ClaimParticipant p JOIN Claim c ON c.guid=p.claimGuid WHERE p.entityGuid=? AND c.typename='Trait'").get(id).n;
+ return {mentions:0,documents:0,claims:0,relationships:0,traits,...row,displayName:displayEntityName(row.name,row.deletedUtc)};
+}
 export function entitySearch(db,request,check=()=>{},regexIds){
  const started=performance.now(),sort=request.sort??'name',direction=request.direction??'asc';if(!['name','created','mentions','documents'].includes(sort)||!['asc','desc'].includes(direction))throw Error('Invalid Entity order');
  if(request.filters?.mode==='regex'&&!regexIds)throw Error('Regex requires the isolated search reader');
@@ -38,12 +54,8 @@ export function entitySearch(db,request,check=()=>{},regexIds){
  const allCounts=['mentions','documents'].includes(sort),cte=allCounts?`WITH counts AS (SELECT s.targetEntityGuid AS id,COUNT(DISTINCT s.logicalGuid) AS mentions,COUNT(DISTINCT s.resourceGuid) AS documents FROM StandoffProperty s INDEXED BY IX_Standoff_Entity_Document_Logical JOIN Resource r ON r.guid=s.resourceGuid JOIN Entity e ON e.guid=s.targetEntityGuid WHERE ${eligible} AND ${filter} GROUP BY s.targetEntityGuid) `:'';
  const order=sort==='name'?'e.nameKey':sort==='created'?'e.createdUtc':`coalesce(c.${sort},0)`;
  const sql=cte+`SELECT e.guid AS id,e.name,e.revision,e.deletedUtc,e.createdUtc,e.typename,e.imageRef${allCounts?',coalesce(c.mentions,0) AS mentions,coalesce(c.documents,0) AS documents':''} FROM Entity e ${allCounts?'LEFT JOIN counts c ON c.id=e.guid':''} WHERE ${filter} ORDER BY ${sort==='created'?'e.createdUtc IS NULL,':''}${order} ${direction},e.guid LIMIT 31 OFFSET ?`;
- const rows=db.prepare(sql).all(...(allCounts?[...args,...args]:args),offset),page=rows.slice(0,30),ids=JSON.stringify(page.map(r=>r.id)),map=new Map(page.map(r=>[r.id,r]));check();
- if(page.length){
-  if(!allCounts)for(const row of db.prepare(`SELECT s.targetEntityGuid AS id,COUNT(DISTINCT s.logicalGuid) AS mentions,COUNT(DISTINCT s.resourceGuid) AS documents FROM StandoffProperty s JOIN Resource r ON r.guid=s.resourceGuid WHERE ${eligible} AND s.targetEntityGuid IN (SELECT value FROM json_each(?)) GROUP BY s.targetEntityGuid`).all(ids))Object.assign(map.get(row.id),row);
-  for(const row of db.prepare('SELECT entityGuid AS id,COUNT(DISTINCT claimGuid) AS claims FROM ClaimParticipant WHERE entityGuid IN (SELECT value FROM json_each(?)) GROUP BY entityGuid').all(ids))Object.assign(map.get(row.id),row);
-  for(const row of db.prepare('SELECT id,COUNT(DISTINCT guid) AS relationships FROM (SELECT sourceEntityGuid AS id,guid FROM Relationship WHERE sourceEntityGuid IN (SELECT value FROM json_each(?)) UNION ALL SELECT targetEntityGuid AS id,guid FROM Relationship WHERE targetEntityGuid IN (SELECT value FROM json_each(?))) GROUP BY id').all(ids,ids))Object.assign(map.get(row.id),row);
- }
+ const rows=db.prepare(sql).all(...(allCounts?[...args,...args]:args),offset),page=rows.slice(0,30);check();
+ populateEntityCounts(db,page,allCounts);
  const total=db.prepare(`SELECT COUNT(*) AS n FROM Entity e WHERE ${filter}`).get(...args).n;check();
  return {rows:page.map(r=>({mentions:0,documents:0,claims:0,relationships:0,...r,displayName:displayEntityName(r.name,r.deletedUtc),imageRef:r.imageRef?JSON.parse(r.imageRef):null})),total,offset,next:rows.length>30?pageCursor(key,offset+30):null,previous:offset?pageCursor(key,Math.max(0,offset-30)):null,sqlMs:performance.now()-started,notice:'Saved indexed Documents only; unsaved, stale and unavailable sources are excluded. Incomplete indexes may undercount.'};
 }

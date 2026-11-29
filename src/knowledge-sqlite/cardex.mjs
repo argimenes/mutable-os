@@ -1,4 +1,4 @@
-import {entitySearch,cardexDetails} from './cardex-query.mjs';
+import {entitySearch,cardexDetails,entitySynopsis} from './cardex-query.mjs';
 import {displayEntityName} from './entity-display.mjs';
 import {canonicalSemantics} from './semantics.mjs';
 import {canonicalEntities} from './entities.mjs';
@@ -32,12 +32,13 @@ export function canonicalCardex(db,ledger,request,check=()=>{}){
 
  if(op==='semantic'){
   const c=request.command;
-  if(!c||!(['Claim','ClaimParticipant'].includes(c.recordType)&&['get','create','add','update'].includes(c.op)||c.recordType==='Relationship'&&['relationship-create','relationship-update'].includes(c.op)))throw Error('Unsupported Cardex semantic operation');
+  if(!c||!(['Claim','ClaimParticipant'].includes(c.recordType)&&['get','create','add','update'].includes(c.op)||c.recordType==='ClaimParticipant'&&c.op==='remove'||c.recordType==='Relationship'&&['relationship-create','relationship-update','relationship-unlink'].includes(c.op)))throw Error('Unsupported Cardex semantic operation');
   return c.recordType==='Relationship'?canonicalEntities(db,c,check,ledger):canonicalSemantics(db,ledger,c,check);
  }
 
  if(!['save','delete','restore'].includes(op))return db.transaction(()=>{
   if(op==='context')return {vaultGuid:db.prepare("SELECT value FROM SchemaInfo WHERE key='vaultGuid'").get().value};
+  if(op==='synopsis'){recordId(request.id);return entitySynopsis(db,request.id);}
   if(op==='get'){recordId(request.id);return {entity:get(db,request.id)};}
   if(op==='impact'){recordId(request.id);if(!get(db,request.id))throw Error('Entity missing');return cardexImpact(db,request.id);}
   if(['documents','mentions','claims','relationships'].includes(op))return cardexDetails(db,request,check);

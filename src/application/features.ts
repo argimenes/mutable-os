@@ -1,3 +1,4 @@
+import {createPivotFeature} from '../features/pivot';
 import { createQuillFeature, type QuillPresentationHost } from './quill';
 import { createTeiImportFeature } from '../features/tei-import';
 import {createTextualPresentationFeature} from './textual-presentation-contributions';
@@ -45,6 +46,7 @@ export function registerApplicationViews(editor: ReactiveEditor, presentation?: 
   if (editor.features.canvasWorkspace) editor.featureHost.activate(createCanvasCounterFeature(scope => blockFeatureCapabilities(editor, scope)));
   if (editor.features.compactDocumentMode) editor.featureHost.activate(createCompactDocumentFeature(scope => presentationCapabilities(editor, scope)));
   if (editor.features.entityReferences) editor.featureHost.activate(createEntityReferencesFeature(scope => annotationCapabilities(editor, scope)));
+  if (editor.features.semanticPivot && editor.features.entityReferences) editor.featureHost.activate(createPivotFeature(editor));
   if (editor.features.autocompleteWorkstation && editor.features.entityReferences) editor.featureHost.activate(createAutocompleteFeature(editor));
   if (editor.features.grouping) editor.featureHost.activate(createGroupingFeature(scope => textOperationCapabilities(editor, scope)));
   if (editor.features.timer) editor.featureHost.activate(createTimerFeature(scope => blockFeatureCapabilities(editor, scope)));

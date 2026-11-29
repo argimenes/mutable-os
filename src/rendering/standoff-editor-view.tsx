@@ -1,3 +1,4 @@
+import {anchorAt,sessionFor} from '../features/pivot/model';
 import { unwrap } from 'solid-js/store';
 import { cellWork } from '../block-tree/cell-diagnostics';
 import { addressesFor, characterIndex, characterSelector, bindCharacterIndex } from './character-address';
@@ -708,6 +709,19 @@ function NativeStandoffEditorView(props: BlockViewProps & {inline?:boolean}) {
     const composition=projection.isCompact(props.nodeKey)?compactComposition(editor,props.nodeKey,flow,captureSelection,restoreSelection):undefined;
     onCleanup(()=>composition?.dispose());
     disposeMount = editor.mounts.register(props.nodeKey, {
+      contextActions: origin => {
+        const pivot=sessionFor(editor);
+        if(!pivot || passive)return [];
+        const hit=origin&&characterIndex(origin.target.closest(characterSelector));
+        const caret=hit!==undefined?logical(hit):captureSelection()?.head??editor.mounts.inlineSelection(props.nodeKey)?.head;
+        const anchor=typeof caret==='number'&&anchorAt(editor,props.nodeKey,caret,origin?.point);
+        return anchor?[{label:'Unfold Pivot',restoreFocus:false,run:()=>{
+          pivot.open(anchor);
+          if(pivot.visible()&&pivot.anchor()?.nodeKey===props.nodeKey&&pivot.anchor()?.propertyId===anchor.propertyId&&typeof caret==='number'){
+            flow.focus({preventScroll:true});restoreSelection({anchor:caret,head:caret});
+          }
+        }}]:[];
+      },
       compactComposition:composition?.phase,
       root,
       focusElement: flow,
@@ -1035,6 +1049,13 @@ function NativeStandoffEditorView(props: BlockViewProps & {inline?:boolean}) {
       <Show when={editor.features.taskLists && taskState(node()) !== undefined}><StandaloneTaskDisclosure nodeKey={props.nodeKey} /><TaskControl nodeKey={props.nodeKey} /></Show>
       <Dynamic component={props.inline?'span':'div'} ref={surface} class="reactive-standoff-surface" onClick={(event:MouseEvent) => {
         if(editor.mounts.resolveEvent(event)?.nodeKey!==props.nodeKey)return;
+        const pivot=sessionFor(editor);
+        if(pivot&&!passive&&(event.altKey||pivot.picking())){
+          const hit=characterIndex((event.target as Element).closest(characterSelector));
+          const at=hit===undefined?captureSelection()?.head:logical(hit);
+          const anchor=at!==undefined&&anchorAt(editor,props.nodeKey,at,{x:event.clientX,y:event.clientY});
+          if(anchor){event.preventDefault();event.stopPropagation();pivot.open(anchor);return;}
+        }
         if(!passive){editor.gloss.click(props.nodeKey,event);return;}
         const index=characterIndex((event.target as Element).closest(characterSelector));
         if (index === undefined) return;

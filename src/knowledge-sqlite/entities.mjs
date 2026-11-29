@@ -13,12 +13,12 @@ const string = (v, max = 1000) => { if (typeof v !== 'string' || !v.trim() || v.
 const guid = v => { string(v, 512); if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(v)) throw Error('Supply a stable UUID'); return v; };
 const expected = v => { if (!Number.isSafeInteger(v) || v < 0) throw Error('Expected revision required'); return v; };
 const entity = (db, id) => { const row = db.prepare('SELECT guid AS id,name,revision,deletedUtc,description,typename,attributes,imageRef FROM Entity WHERE guid=?').get(string(id,512)); if (!row) return; return {...row,imageRef:row.imageRef===null?null:JSON.parse(row.imageRef),displayName:displayEntityName(row.name,row.deletedUtc),attributes:row.attributes===null?null:JSON.parse(row.attributes), aliases: db.prepare("SELECT guid AS id,alias AS name,origin,revision FROM EntityAlias WHERE entityGuid=? AND origin IN ('curated','imported') ORDER BY aliasKey,guid LIMIT 201").all(id)}; };
-export const entityMutation = op => ['authority-import','deterministic-review','pdf-commit','resource-review','iiif-commit','wiki-commit','wiki-review','scholarly-commit','create','rename','update','alias-add','alias-update','alias-remove','relationship-create','relationship-update'].includes(op);
+export const entityMutation = op => ['authority-import','deterministic-review','pdf-commit','resource-review','iiif-commit','wiki-commit','wiki-review','scholarly-commit','create','rename','update','alias-add','alias-update','alias-remove','relationship-create','relationship-update','relationship-unlink'].includes(op);
 /** Typed semantic dispatch keeps the existing Entity/Relationship operation names. */
 export function entityCommand(request){
  const {recordType,...input}=request;
  if(input.op?.startsWith('deterministic-')||input.op?.startsWith('pdf-')||input.op?.startsWith('resource-')||input.op?.startsWith('iiif-')||input.op?.startsWith('wiki-')||input.op?.startsWith('scholarly-'))throw Error('Use the scoped academic application service');
- const relationship=['relationship-create','relationship-update','relationships'].includes(input.op);
+ const relationship=['relationship-create','relationship-update','relationship-unlink','relationships'].includes(input.op);
  if(!['Entity','Relationship'].includes(recordType)||relationship!==(recordType==='Relationship'))throw Error('Canonical record type and operation differ');
  return input;
 }
@@ -102,6 +102,18 @@ export function canonicalEntities(db, request, check = () => {}, ledger = canoni
         const args=[id,string(request.entityId,512),expected(request.expected)];
         const changed=op==='alias-remove'?db.prepare("DELETE FROM EntityAlias WHERE guid=? AND entityGuid=? AND revision=? AND origin IN ('curated','imported')").run(...args):db.prepare("UPDATE EntityAlias SET alias=?,aliasKey=?,modifiedUtc=?,lastUpdatedByActorGuid=?,revision=revision+1 WHERE guid=? AND entityGuid=? AND revision=? AND origin IN ('curated','imported')").run(string(request.name),key(request.name),now,actorGuid,...args);
         if(!changed.changes)throw Error('Alias revision changed or missing');result={entity:entity(db,request.entityId)};
+      }else if(op==='relationship-unlink'){
+        const old=db.prepare('SELECT sourceEntityGuid,targetEntityGuid,revision FROM Relationship WHERE guid=?').get(id);
+        if(request.confirmation!==id||!old||old.revision!==expected(request.expected)||old.sourceEntityGuid!==request.source||old.targetEntityGuid!==request.target)throw Error('Confirm the current relationship and both endpoints before unlinking.');
+        // Unlink only the selected edge. Protect referencing rows even if a later migration adds a cascading FK.
+        const quote=name=>'"'+name.replaceAll('"','""')+'"';
+        for(const {name} of db.prepare("SELECT name FROM sqlite_schema WHERE type='table' AND name NOT LIKE 'sqlite_%'").all()){
+          for(const fk of db.prepare('PRAGMA foreign_key_list('+quote(name)+')').all()){
+            if(fk.table==='Relationship'&&db.prepare('SELECT 1 FROM '+quote(name)+' child JOIN Relationship edge ON child.'+quote(fk.from)+'=edge.'+quote(fk.to)+' WHERE edge.guid=? LIMIT 1').get(id))throw Error('Another canonical record depends on this relationship.');
+          }
+        }
+        db.prepare('DELETE FROM Relationship WHERE guid=? AND revision=?').run(id,old.revision);
+        result={id,unlinked:true};
       }else{
         if(!entity(db,request.source)||!entity(db,request.target))throw Error('Relationship endpoint missing');
         const old=db.prepare('SELECT * FROM Relationship WHERE guid=?').get(id),attrs=request.attributes===undefined?(old?.attributes??null):attributes(request.attributes);

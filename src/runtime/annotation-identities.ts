@@ -34,6 +34,7 @@ export class AnnotationIdentities {
       }
     });
   }
+  mountedKeys(content:string){return this.entries.get(content)?.keys();}
   acquire(content:string){
     let entry=this.entries.get(content);
     if(!entry){const [keys,set]=createSignal<readonly string[]>(properties(this.repository.readState().contents[content]?.payload.standoffProperties).map(this.key));entry={keys,set,users:0};this.entries.set(content,entry);}

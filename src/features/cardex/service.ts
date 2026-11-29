@@ -1,3 +1,4 @@
+import {publishSemanticChange,type SemanticChangeKind} from '../../feature-api/semantic-changes';
 import type {ManagedAssetReference} from '../../interchange/managed-asset';
 import type {ReactiveEditor} from '../../reactive-editor/editor';
 import type {AssetLease} from '../../runtime/managed-assets';
@@ -5,7 +6,12 @@ export interface CardAlias {id:string;name:string;origin:'curated'|'imported';re
 export interface EntityCardRecord {id:string;name:string;revision:number;deletedUtc?:string|null;displayName?:string;description?:string|null;nameStrata:any;descriptionDocument:any;imageRef:ManagedAssetReference|null;aliases:CardAlias[]}
 export async function cardexRequest(vault:string,request:unknown,signal?:AbortSignal):Promise<any>{
  const body=JSON.stringify({vault,request});if(new TextEncoder().encode(body).length>32000)throw Object.assign(Error('Card exceeds the 32 KiB save budget. Shorten the Description or aliases.'),{notDispatched:true});
- const response=await fetch('/api/sqlite/knowledge/cardex',{method:'POST',headers:{'Content-Type':'application/json'},body,signal});const data=await response.json();if(!response.ok||!data.Success)throw Error(data.Error??'Cardex request failed');return data.Data;
+ const response=await fetch('/api/sqlite/knowledge/cardex',{method:'POST',headers:{'Content-Type':'application/json'},body,signal});const data=await response.json();if(!response.ok||!data.Success)throw Error(data.Error??'Cardex request failed');const operation=request as {op:string;id?:string;command?:{op:string;recordType:string}};
+ const kind:SemanticChangeKind|undefined=operation.op==='semantic'&&operation.command&&operation.command.op!=='get'
+   ? operation.command.recordType==='Relationship'?'relationships':'claims'
+   : ['save','delete','restore','bulk-state'].includes(operation.op)?'identity':undefined;
+ if(kind)publishSemanticChange(vault,kind,kind==='identity'&&operation.id?[operation.id]:undefined);
+ return data.Data;
 }
 /** Picker, drop and clipboard all enter this same managed-asset admission path. */
 export async function ingestCardImage(host:ReactiveEditor,file:Blob,signal:AbortSignal):Promise<ManagedAssetReference>{

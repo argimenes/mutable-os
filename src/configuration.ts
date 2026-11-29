@@ -204,6 +204,7 @@ export type FeatureFlags = Readonly<{
   nativeTextProtection: boolean;
   scopedSemantics: boolean;
   /** Cardex shell and local Entity Card authoring. */
+  semanticPivot: boolean;
   cardex: boolean;
   cardexIncrement2: boolean;
   /** Source-preserving Codex migration into explicitly selected disposable vaults. */
@@ -369,6 +370,7 @@ export const featureFlags: FeatureFlags = Object.freeze({
   dcpTestPhaseLogging: false,
   nativeTextProtection: true,
   scopedSemantics: true,
+  semanticPivot: true,
   cardex: true,
   cardexIncrement2: true,
   legacyCodexImport: true,

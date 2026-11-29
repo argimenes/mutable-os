@@ -168,7 +168,7 @@ export class SqliteKnowledgeHost {
     else await verifyDocumentSource(this.store,e.vault,source,signal);
     if(await new RecognizedDocumentStore(this.store).pending(e.vault,source.resourceId))throw Error('Document Save recovery is pending');
     signal?.throwIfAborted();
-    const mutation=['create','rename','update','alias-add','alias-update','alias-remove','relationship-create','relationship-update'].includes(body.request?.op);
+    const mutation=['create','rename','update','alias-add','alias-update','alias-remove','relationship-create','relationship-update','relationship-unlink'].includes(body.request?.op);
     if(mutation&&this.options.readOnly)throw Error('Canonical Entity storage is read-only');
     try{dispatched=true;return await e.client.entities(body.request,signal);}
     finally {if(mutation)this.enqueue(e,false);}
@@ -302,7 +302,7 @@ export class SqliteKnowledgeHost {
     const e=this.semanticEntry(body),request=body.request;
     if(String(request?.op).startsWith('identity-')&&(!featureFlags.pipelineManager||this.options.pipelineManagerEnabled===false))throw Error('Pipeline Manager is disabled');
     if(request?.op==='resolve-evidence')return this.resolveEvidence(body,signal);
-    const mutation=['identity-commit','create','add','update','remove','batch','rename','alias-add','alias-update','alias-remove','relationship-create','relationship-update'].includes(request?.op);
+    const mutation=['identity-commit','create','add','update','remove','batch','rename','alias-add','alias-update','alias-remove','relationship-create','relationship-update','relationship-unlink'].includes(request?.op);
     if(mutation&&this.options.readOnly)throw Error('Canonical semantic storage is read-only');
     signal?.throwIfAborted();
     try{

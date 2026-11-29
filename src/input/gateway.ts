@@ -137,7 +137,10 @@ export class InputGateway {
     const key = explicit && this.node(explicit)?.viewId === this.node(resolved.nodeKey)?.viewId ? explicit : resolved.nodeKey;
     if (!this.node(key)) return;
     event.preventDefault(); event.stopPropagation();
-    openBlockContextMenu(this.overlays, key, resolved.handle.root, event instanceof MouseEvent ? { x: event.clientX, y: event.clientY } : undefined);
+    const point=event instanceof MouseEvent ? {x:event.clientX,y:event.clientY} : undefined;
+    const actions=key===resolved.nodeKey && point && target && resolved.handle.inputPolicy==='standoff'
+      ? resolved.handle.contextActions?.({target,point}) : undefined;
+    openBlockContextMenu(this.overlays,key,resolved.handle.root,point,actions);
   }
 
   private scopes(event: Event) {

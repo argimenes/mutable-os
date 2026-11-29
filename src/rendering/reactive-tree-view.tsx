@@ -1,3 +1,4 @@
+import {PivotLayer} from '../features/pivot/view';
 import { onCleanup, Show } from 'solid-js';
 import type { BlockTreeProjection } from "../block-tree/projection";
 import type { ReactiveEditor } from "../reactive-editor/editor";
@@ -21,6 +22,7 @@ export function ReactiveViewLayers(props: { editor: ReactiveEditor; projection: 
   onCleanup(() => {props.editor.tables.releaseView(props.projection.viewId);props.editor.gloss.releaseView(props.projection.viewId);});
   return <>
     <Show when={props.editor.features.tableLayouts}><span class="table-operation-status" role="status" aria-live="polite">{props.editor.tables.notice(props.projection.viewId)}</span></Show>
+    <Show when={props.editor.features.semanticPivot}><PivotLayer host={props.editor} viewId={props.projection.viewId}/></Show>
     <BlockContextMenuLayer editor={props.editor} viewId={props.projection.viewId} />
     <BlockHistoryLayer editor={props.editor} viewId={props.projection.viewId} />
     <AnnotationMonitorLayer editor={props.editor} viewId={props.projection.viewId} />

@@ -14,7 +14,7 @@ function Menu(props: { editor: ReactiveEditor; overlay: OverlayDescriptor }) {
   const [error, setError] = createSignal("");
   const [busy, setBusy] = createSignal(false);
   const [position, setPosition] = createSignal(props.overlay.anchor);
-  const items = () => path().at(-1)?.children ?? (props.overlay.data as { items?: BlockMenuItem[] } | undefined)?.items ?? blockMenuItems(props.editor, props.overlay.ownerKey);
+  const items = () => path().at(-1)?.children ?? (props.overlay.data as { items?: BlockMenuItem[] } | undefined)?.items ?? blockMenuItems(props.editor, props.overlay.ownerKey,(props.overlay.data as {capturedActions?:BlockMenuItem[]}|undefined)?.capturedActions);
   const focusFirst = () => queueMicrotask(() => (root.querySelector<HTMLElement>("input") ?? root.querySelector<HTMLElement>("[role=menuitem]:not(:disabled)"))?.focus());
   const clamp = () => {
     const rect = root.getBoundingClientRect();
