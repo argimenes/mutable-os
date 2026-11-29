@@ -195,3 +195,9 @@ npm run render -- 014-mutability renders/014-mutability.mp4 --audio-bitrate=192k
 One drawing notebook moves from a vertical sequence into facing pages. Follow the teacher’s question into the margin and turn the student’s claim over to compare two dated drawings. Select `015-the-shape-of-thought` in Studio.
 
 [Narrated film](renders/015-the-shape-of-thought.mp4) · [Review package](renders/015-the-shape-of-thought.zip) · [Timed storyboard](episodes/015-the-shape-of-thought/script.md) · [Production notes](episodes/015-the-shape-of-thought/production.md)
+
+### Concept 016 · Speculative Instruments
+
+A reader folds two passages together, opens the evidence around Aristotle, and brings five live sources alongside an essay. At 02:38 three reading notes come into alignment. Select `016-speculative-instruments` in Studio for the 3:30 narrated film.
+
+[Narrated film](renders/016-speculative-instruments.mp4) · [Review package](renders/016-speculative-instruments.zip) · [Scene sheet](renders/016-stages.png) · [Timed script](episodes/016-speculative-instruments/script.md) · [Production notes](episodes/016-speculative-instruments/production.md)

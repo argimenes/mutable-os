@@ -33,6 +33,9 @@ import './theme/fonts.css';
 import {Mutability} from './episodes/014-mutability/scene';
 import mutability from './episodes/014-mutability/metadata.json';
 
+import {SpeculativeInstruments} from './episodes/016-speculative-instruments/scene';
+import instruments from './episodes/016-speculative-instruments/metadata.json';
+
 function MutableConcepts() {
   return <>
     <Composition id={episode.id} component={StandoffProperties}
@@ -78,6 +81,8 @@ function MutableConcepts() {
       durationInFrames={mutability.durationSeconds * mutability.fps} />
     <Composition id={shape.id} component={ShapeOfThought} width={shape.width} height={shape.height} fps={shape.fps}
       durationInFrames={shape.durationSeconds * shape.fps} />
+    <Composition id={instruments.id} component={SpeculativeInstruments} width={instruments.width} height={instruments.height} fps={instruments.fps}
+      durationInFrames={instruments.durationSeconds * instruments.fps} />
   </>;
 }
 
