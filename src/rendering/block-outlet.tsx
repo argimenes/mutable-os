@@ -1,5 +1,4 @@
-import { GhostDrawer } from '../features/ghosts/view';
-import { ghostSlot } from '../features/ghosts/model';
+import { GhostDrawer } from '../features/ghosts/drawer';
 import { isSpaceOwner, slotEdge } from '../features/liminal/model';
 import { passiveLimitation } from '../runtime/passive-presentation';
 import { Dynamic } from "solid-js/web";
@@ -58,7 +57,7 @@ export function RelationBlocks(props: { parentKey: NodeKey }) {
     Object.entries(projection.state.nodes[props.parentKey]?.ownedRelations ?? {})
       .filter(([name]) => name !== "mutable:ghosts" && !(editor.features.liminalSpaces && !passive && slotEdge(name) && isSpaceOwner(projection.node(props.parentKey)?.viewType)) && !name.startsWith("superposition:") && !name.startsWith("inline-reading:"));
   return (
-    <><Show when={editor.features.ghostBlocks && !passive && projection.node(props.parentKey)?.viewType === 'document-block' && projection.node(props.parentKey)?.ownedRelations[ghostSlot]}>
+    <><Show when={editor.features.ghostBlocks && !passive && projection.node(props.parentKey)?.viewType === 'document-block'}>
       <GhostDrawer doc={projection.node(props.parentKey)!}/>
     </Show><For each={relations()}>
       {([name, key]) => <RelationBlock ownerKey={props.parentKey} name={name} nodeKey={key} />}

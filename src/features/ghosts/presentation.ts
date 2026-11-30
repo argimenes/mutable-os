@@ -6,12 +6,16 @@ import { attach, documentOf, restore } from './commands';
 import { ghostMetadata } from './model';
 
 const visibility = new WeakMap<ReactiveEditor, Map<string, Signal<boolean>>>();
+export type GhostStatus = 'Anchored' | 'Detached' | 'Nested';
 
 function session(visible: Signal<boolean>) {
   return {
     visible,
     open: createSignal(false),
-    selected: createSignal<string>(),
+    query: createSignal(''),
+    filter: createSignal<'All' | GhostStatus>('All'),
+    selected: createSignal<string | undefined>(undefined, { equals: false }),
+    caret: undefined as { key: string; index: number; revision: number } | undefined,
     insertion: createSignal<{ key: string; action: 'attach' | 'restore' }>(),
   };
 }
@@ -27,11 +31,33 @@ export function ghostSession(editor: ReactiveEditor, doc: BlockNode) {
   }
   return state;
 }
+export function rememberGhostCaret(editor: ReactiveEditor, doc: BlockNode, key = editor.focus.state.focusedKey) {
+  const state = ghostSession(editor, doc);
+  const node = key && editor.node(key);
+  if (!node || node.viewType !== 'standoff-editor-block' || ghostMetadata(node.payload)
+      || documentOf(editor, node)?.key !== doc.key) return;
+  const primarySet = editor.selections.sets[node.key];
+  const primary = primarySet?.items.find(item => item.id === primarySet.primaryId);
+  const selection = editor.mounts.get(node.key)?.captureInlineSelection?.() ??
+    (primary && { anchor: primary.anchor.boundary.index, head: primary.head.boundary.index }) ??
+    editor.mounts.inlineSelection(node.key);
+  const record = editor.repository.readState().contents[node.contentKey];
+  if (!selection && state.caret?.key === node.key && state.caret.revision === record.inlineRevision) return;
+  state.caret = selection && selection.anchor === selection.head && !editor.crossText.range() && editor.canEditText(node.key)
+    ? { key: node.key, index: selection.head, revision: record.inlineRevision } : undefined;
+}
 export function viewGhost(editor: ReactiveEditor, doc: BlockNode, key: string) {
   const state = ghostSession(editor, doc);
+  rememberGhostCaret(editor, doc);
+  state.query[1]('');
+  state.filter[1]('All');
   state.selected[1](key);
   state.open[1](true);
   editor.focus.request(key, {reveal:true, reason:'view-ghost'});
+  queueMicrotask(() => {
+    if (editor.focus.state.focusedKey === key)
+      editor.mounts.get(key)?.root.closest('.ghost-card')?.scrollIntoView?.({block: 'nearest'});
+  });
 }
 
 export function ghostActions(
