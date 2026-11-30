@@ -307,3 +307,42 @@ export function deleteGhost(editor: ReactiveEditor, key: string, confirm: (messa
     });
   });
 }
+
+// A live anchor determines the page, including when its containing Ghost has moved.
+// Detached legacy records can still be located through the original paragraph.
+export function pageGhostEntries(editor: ReactiveEditor, doc: BlockNode, page?: BlockNode) {
+  const entries = ghostEntries(editor, doc);
+  if (!page || page === doc) return entries;
+  const included = new Set<BlockNode>();
+  const nested = new Map<string, BlockNode[]>();
+  let legacySources: Set<unknown> | undefined;
+  const sources = () => {
+    if (legacySources) return legacySources;
+    legacySources = new Set();
+    const pending = [page];
+    while (pending.length) {
+      const node = pending.pop()!;
+      legacySources.add(node.payload.id);
+      for (const key of [...node.children, ...Object.values(node.ownedRelations)]) {
+        const child = editor.node(key);
+        if (child && child.viewType !== 'document-block' && child.viewType !== 'page-block' && child.viewType !== 'fixed-size-page-block') pending.push(child);
+      }
+    }
+    return legacySources;
+  };
+  for (const node of entries) {
+    const anchors = ghostAnchors(editor, doc, String(node.payload.id));
+    if (!anchors.length) {
+      const meta = ghostMetadata(node.payload)!;
+      if (meta.sourcePageId ? meta.sourcePageId === page.payload.id : sources().has(meta.sourceBlockId)) included.add(node);
+    }
+    for (const ref of anchors) {
+      if (ghostMetadata(ref.node.payload)) {
+        const children = nested.get(ref.node.key) ?? [];
+        children.push(node); nested.set(ref.node.key, children);
+      } else if (pageForNode(editor, ref.node.key) === page.key) included.add(node);
+    }
+  }
+  for (const parent of included) for (const child of nested.get(parent.key) ?? []) included.add(child);
+  return entries.filter(node => included.has(node));
+}

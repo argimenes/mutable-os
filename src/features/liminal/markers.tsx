@@ -4,10 +4,9 @@ import type { BlockNode, JsonObject } from '../../block-tree/types';
 import type { ReactiveEditor } from '../../reactive-editor/editor';
 import { flowCellAt, retainInlineMarkers } from '../../rendering/character-address';
 import { checkedRange, noteRange } from './anchors';
-import { anchorType, type LiminalEdge } from './model';
+import { anchorType, notePrefix, type LiminalEdge } from './model';
 import { sourceHosts } from './presentation';
 
-const prefix: Record<LiminalEdge, string> = {south:'F', north:'H', west:'L', east:'R'};
 const name: Record<LiminalEdge, string> = {south:'Footnote', north:'Headnote', west:'Left note', east:'Right note'};
 
 export function NoteMarkers(props: {editor: ReactiveEditor; source: BlockNode; annotations: readonly JsonObject[];
@@ -55,13 +54,13 @@ export function NoteMarkers(props: {editor: ReactiveEditor; source: BlockNode; a
         button.onblur = button.onpointerleave = clear;
         buttons.set(id, button);
       }
-      const semantic = editor.features.semanticDrawers && ordinal.edge === 'south' ? drawerInteraction(host.owner,'footnotes') : undefined;
+      const semantic = editor.features.semanticDrawers ? drawerInteraction(host.owner,ordinal.edge) : undefined;
       if (scopes.get(id) !== semantic) {
         scopes.get(id)?.remove(button); scopes.delete(id);
         if (semantic) scopes.set(id, semantic);
       }
       semantic?.register(button,'anchor',[{resource:note,relationship:id}]);
-      const label = prefix[ordinal.edge] + ordinal.label;
+      const label = notePrefix[ordinal.edge] + ordinal.label;
       if (button.dataset.label !== label) {
         button.dataset.label = label;
         button.setAttribute('aria-label', name[ordinal.edge] + ' ' + ordinal.label);

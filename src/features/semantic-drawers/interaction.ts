@@ -1,3 +1,4 @@
+import type { LiminalEdge } from '../liminal/model';
 import { createSignal, untrack } from 'solid-js';
 import type { BlockNode } from '../../block-tree/types';
 
@@ -43,19 +44,22 @@ export class DrawerInteraction {
     const layer = shell?.closest<HTMLElement>('.page-drawer-layer');
     if (!shell || !layer || shell.contains(origin.element)) return;
     const symbol = origin.element.querySelector('.ghost-marker-glyph') ?? origin.element;
-    const drawerTop = shell.getBoundingClientRect().top;
-    const windowTop = layer.getBoundingClientRect().top;
-    if (drawerTop <= windowTop) return;
-    let gap = symbol.getBoundingClientRect().bottom - drawerTop + 8;
-    if (gap <= 0) return;
+    const edge = shell.dataset.edge ?? 'south';
+    const box = shell.getBoundingClientRect(), mark = symbol.getBoundingClientRect();
+    if (!box.width || !box.height || mark.right <= box.left || mark.left >= box.right ||
+      mark.bottom <= box.top || mark.top >= box.bottom) return;
+    const side = edge === 'west' || edge === 'east';
+    let gap = edge === 'south' ? mark.bottom-box.top+8 : edge === 'north' ? mark.top-box.bottom-8
+      : edge === 'east' ? mark.right-box.left+8 : mark.left-box.right-8;
     for (let port = origin.element.parentElement; port && port !== document.body; port = port.parentElement) {
-      const remaining = port.scrollHeight - port.clientHeight - port.scrollTop;
-      if (remaining <= 0 || !/auto|scroll/.test(getComputedStyle(port).overflowY)) continue;
-      const scale = port.getBoundingClientRect().height / port.offsetHeight || 1;
-      const advance = Math.min(remaining, gap / scale);
-      port.scrollTop += advance;
-      gap -= advance * scale;
-      if (gap < 1) return;
+      const position = side ? 'scrollLeft' : 'scrollTop';
+      const remaining = side ? port.scrollWidth-port.clientWidth : port.scrollHeight-port.clientHeight;
+      if (remaining <= 0 || !/auto|scroll/.test(getComputedStyle(port)[side?'overflowX':'overflowY'])) continue;
+      const scale = side ? port.getBoundingClientRect().width/port.offsetWidth || 1 : port.getBoundingClientRect().height/port.offsetHeight || 1;
+      const advance = Math.max(-port[position], Math.min(remaining-port[position], gap/scale));
+      port[position] += advance;
+      gap -= advance*scale;
+      if (Math.abs(gap)<1) return;
     }
     this.expanded[1](false);
   }
@@ -130,7 +134,7 @@ export class DrawerInteraction {
 }
 
 const scopes = new WeakMap<BlockNode, Map<string, DrawerInteraction>>();
-export function drawerInteraction(owner: BlockNode, kind: 'footnotes' | 'ghosts') {
+export function drawerInteraction(owner: BlockNode, kind: LiminalEdge | 'ghosts') {
   let kinds = scopes.get(owner);
   if (!kinds) scopes.set(owner, kinds = new Map());
   let scope = kinds.get(kind);

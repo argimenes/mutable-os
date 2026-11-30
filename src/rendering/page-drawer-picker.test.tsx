@@ -22,28 +22,30 @@ function fixture(tabs = false) {
   const dispose = render(() => <ReactiveTreeView editor={editor} projection={projection}/>, host);
   cleanups.push(() => { dispose(); editor.dispose(); });
   const node = (id: string) => Object.values(projection.state.nodes).find(n => n.payload.id === id)!;
-  const picker = host.querySelector<HTMLSelectElement>('select[aria-label=Drawers]')!;
-  const choose = (kind: string) => { picker.value = kind; picker.dispatchEvent(new Event('change', {bubbles:true})); };
-  const layer = () => host.querySelector<HTMLElement>('.page-drawer-layer');
+  const picker = host.querySelector<HTMLButtonElement>('button[aria-label=Drawers]')!;
+  const choose = (kind: string) => { picker.click(); host.querySelector<HTMLButtonElement>(kind ? '[data-kind="'+kind+'"]' : '.drawer-close-all')!.click(); };
+  const layer = () => host.querySelector<HTMLElement>('.liminal-frame.liminal-open,.page-drawer-layer:has(.page-drawer-panel)');
   return {editor,host,node,picker,choose,layer};
 }
 
-it('opens one page-owned overlay at the chosen edge without a content edit or a second note mount', async () => {
+it('docks one page-owned drawer at the chosen edge without a content edit or a second note mount', async () => {
   const {editor,host,node,picker,choose,layer} = fixture();
-  expect([...picker.options].map(o=>o.text)).toEqual(['','Ghosts','Footnotes','Header','Left','Right']);
-  expect(picker.value).toBe('');
+  picker.click();
+  expect([...host.querySelectorAll('[role=menuitemcheckbox]')].map(o=>o.getAttribute('data-kind'))).toEqual([...edges,'ghosts']);
+  picker.click();
+  expect(picker.dataset.drawer).toBe('');
   editor.focus.request(node('b-text').key);
   const principal = editor.mounts.get(node('b-text').key);
   const revision = editor.repository.state.revision;
   const snapshot = vi.spyOn(editor.repository,'snapshot');
   for (const edge of edges) {
     choose(edge);
-    expect(layer()?.dataset.edge).toBe(edge);
+    expect(layer()?.querySelector<HTMLElement>('.semantic-drawer')?.dataset.edge).toBe(edge);
     expect(layer()?.querySelector('.liminal-panel')?.textContent).toContain('b ' + edge);
     expect(layer()?.querySelector('.liminal-panel')?.textContent).not.toContain('a ' + edge);
-    expect(host.querySelectorAll('.page-drawer-panel')).toHaveLength(1);
+    expect(host.querySelectorAll('.semantic-drawer')).toHaveLength(1);
     expect(host.querySelectorAll('[data-block-id="b'+edge+'"]')).toHaveLength(1);
-    expect(host.querySelector('.liminal-frame.liminal-open')).toBeNull();
+    expect(host.querySelector('.liminal-frame.liminal-open > .liminal-principal')).toBeTruthy();
     expect(editor.mounts.get(node('b-text').key)).toBe(principal);
   }
   expect(editor.repository.state.revision).toBe(revision);
@@ -60,7 +62,7 @@ it('switches to the visible page tab even when its editor has not been focused',
   editor.focus.request(node('a-text').key); choose('west');
   const tab = [...host.querySelectorAll<HTMLButtonElement>('[role=tab]')].find(t=>t.textContent?.trim()==='b')!;
   tab.click();
-  expect(picker.value).toBe('');
+  expect(picker.dataset.drawer).toBe('');
   choose('west'); expect(layer()?.textContent).toContain('b west');
 });
 
@@ -111,7 +113,7 @@ it('opens the clicked anchor’s page directly and highlights only the hovered p
   editor.focus.request(a.key);
   expect(host.querySelector('.ghost-drawer')).toBeNull();
   markers[1].click();
-  expect(picker.value).toBe('ghosts');
+  expect(picker.dataset.drawer).toBe('ghosts');
   expect(layer()?.querySelectorAll('.ghost-card')).toHaveLength(2);
   expect(editor.focus.state.focusedKey).toBe(node(second).key);
   layer()!.querySelector<HTMLInputElement>('input[type="search"]')!.focus();
@@ -127,7 +129,7 @@ it('opens the clicked anchor’s page directly and highlights only the hovered p
   choose('north');
   expect(host.querySelector('.ghost-marker[data-semantic-highlight]')).toBeNull();
   markers[0].dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
-  expect(picker.value).toBe('ghosts');
+  expect(picker.dataset.drawer).toBe('ghosts');
   expect(editor.focus.state.focusedKey).toBe(node(first).key);
   expect(snapshot).not.toHaveBeenCalled();
   expect(editor.repository.state.revision).toBe(revision);
@@ -142,7 +144,7 @@ it('retains the native footnote editor on collapse, restores preferred height, a
   const marker = editor.mounts.get(source.key)!.root.querySelector<HTMLButtonElement>('.liminal-marker')!;
   const revision = editor.repository.state.revision;
   marker.click(); await Promise.resolve();
-  expect(picker.value).toBe('south');
+  expect(picker.dataset.drawer).toBe('south');
   const panel = layer()!.querySelector<HTMLElement>('.semantic-drawer')!;
   const row = panel.querySelector<HTMLElement>('[data-liminal-note]')!;
   expect(row.dataset.liminalNote).toBe(note);

@@ -6,10 +6,6 @@
   min-width: 0; align-items: stretch;
 }
 .liminal-open > .liminal-principal { display: block; grid-area: 3 / 2; min-width: 0; min-height: 0; overflow: auto }
-.liminal-controls { grid-area: 1 / 1 / 2 / 4; font: 12px/1.5 system-ui; margin-block: .2em; color: inherit }
-.liminal-controls > summary { cursor: pointer; width: fit-content }
-.liminal-controls > div { display: flex; flex-wrap: wrap; gap: .35em; padding-block: .25em }
-.liminal-controls button[aria-expanded=true] { font-weight: bold }
 .liminal-north { grid-area: 2 / 1 / 3 / 4; transform-origin: top }
 .liminal-west { grid-area: 3 / 1; transform-origin: left }
 .liminal-east { grid-area: 3 / 3; transform-origin: right }

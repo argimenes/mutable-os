@@ -11,6 +11,9 @@ import { addFirstPageNote, type NoteSelection } from './commands';
 export interface LiminalHost {
   owner: BlockNode;
   title(edge: LiminalEdge): string;
+  count(edge: LiminalEdge): number;
+  shown(edge: LiminalEdge): boolean;
+  closeAll(): void;
   isOpen(edge: LiminalEdge): boolean;
   reveal(edge: LiminalEdge, noteId?: string, referent?: NoteOccurrence): void;
   ordinal(id: string): { edge: LiminalEdge; number: number; label: string } | undefined;
@@ -30,7 +33,7 @@ function hostRegistry(editor: ReactiveEditor) {
   if (!registry) registries.set(editor, registry = createStore<Record<string, (() => LiminalHost) | undefined>>({}));
   return registry;
 }
-function hostFor(editor: ReactiveEditor, key: string) {
+export function hostFor(editor: ReactiveEditor, key: string) {
   return hostRegistry(editor)[0][key]?.();
 }
 export function registerHost(editor: ReactiveEditor, host: LiminalHost) {

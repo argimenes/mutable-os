@@ -8,7 +8,7 @@ import { For, Show, createEffect, createMemo, createSignal, createUniqueId, mapA
 import type { BlockNode, JsonObject } from '../../block-tree/types';
 import { contentLength } from '../../block-tree/inline-sequence';
 import { useReactiveView } from '../../reactive-editor/context';
-import { deleteGhost, detach, documentOf, ghostAnchors, ghostEntries, restore } from './commands';
+import { deleteGhost, detach, documentOf, ghostAnchors, pageGhostEntries, restore } from './commands';
 import { GhostBlockContent, GhostMark, preview, RetirementDate } from './inscription';
 import { ghostMetadata, isGhostAnchor } from './model';
 import { ghostSession, highlightedGhost, rememberGhostCaret, viewGhost, type GhostStatus } from './presentation';
@@ -179,54 +179,13 @@ function Shelf(props: { page?: BlockNode; doc: BlockNode; entries: () => BlockNo
   </>;
 }
 
-// A live anchor determines the page, including when its containing Ghost has moved.
-// Detached legacy records can still be located through the original paragraph.
-function entriesForPage(editor: ReturnType<typeof useReactiveView>['editor'], doc: BlockNode, page: BlockNode, entries: BlockNode[]) {
-  const included = new Set<BlockNode>();
-  const nested = new Map<string, BlockNode[]>();
-  let legacySources: Set<unknown> | undefined;
-  const sources = () => {
-    if (legacySources) return legacySources;
-    legacySources = new Set();
-    const pending = [page];
-    while (pending.length) {
-      const node = pending.pop()!;
-      legacySources.add(node.payload.id);
-      for (const key of [...node.children, ...Object.values(node.ownedRelations)]) {
-        const child = editor.node(key);
-        if (child && child.viewType !== 'document-block' && child.viewType !== 'page-block' && child.viewType !== 'fixed-size-page-block') pending.push(child);
-      }
-    }
-    return legacySources;
-  };
-  for (const node of entries) {
-    const anchors = ghostAnchors(editor, doc, String(node.payload.id));
-    if (!anchors.length) {
-      const meta = ghostMetadata(node.payload)!;
-      if (meta.sourcePageId ? meta.sourcePageId === page.payload.id : sources().has(meta.sourceBlockId)) included.add(node);
-    }
-    for (const ref of anchors) {
-      if (ghostMetadata(ref.node.payload)) {
-        const children = nested.get(ref.node.key) ?? [];
-        children.push(node); nested.set(ref.node.key, children);
-      } else if (pageForNode(editor, ref.node.key) === page.key) included.add(node);
-    }
-  }
-  for (const parent of included) for (const child of nested.get(parent.key) ?? []) included.add(child);
-  return entries.filter(node => included.has(node));
-}
-
 export function GhostDrawer(props: { doc: BlockNode }) {
   const { editor } = useReactiveView(), state = ghostSession(editor, props.doc);
   const drawer = pageDrawer(props.doc)[0];
   const overlay = createMemo(() => { const shown = drawer(); return shown?.kind === 'ghosts' ? shown : undefined; });
   const owner = () => overlay()?.page ?? state.standalone[0]();
   const page = () => owner() === props.doc ? undefined : owner();
-  const scoped = () => {
-    const entries = ghostEntries(editor, props.doc);
-    const current = page();
-    return current ? entriesForPage(editor, props.doc, current, entries) : entries;
-  };
+  const scoped = () => pageGhostEntries(editor, props.doc, page());
   const id = createUniqueId();
   let trigger!: HTMLButtonElement;
   const rememberOnEntry = (drawer: HTMLElement, previous: EventTarget | null) => {

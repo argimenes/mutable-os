@@ -1,5 +1,9 @@
 .page-drawer-layer[data-edge=south] .page-drawer-panel:has(.semantic-drawer) { height:min(var(--semantic-extent,312px),max(48px,calc(100% - 110px))); overflow:visible; }
-.liminal-frame.liminal-open:has(> .semantic-drawer) { position:relative; grid-template-rows:auto min(var(--liminal-north),29%) minmax(110px,1fr) min(var(--semantic-extent,312px),calc(100% - 150px)); }
+.liminal-frame.liminal-open:has(> .semantic-drawer) {
+  position:relative; isolation:isolate; height:auto; max-height:min(76vh,52rem);
+  grid-template-columns:min(var(--semantic-west,var(--liminal-west)),var(--note-max-width,calc(100% - 110px))) minmax(0,1fr) min(var(--semantic-east,var(--liminal-east)),var(--note-max-width,calc(100% - 110px)));
+  grid-template-rows:0 min(var(--semantic-north,var(--liminal-north)),var(--note-max-height,calc(min(76vh,52rem) - 5rem))) minmax(4.5rem,1fr) min(var(--semantic-south,var(--liminal-south)),var(--note-max-height,calc(min(76vh,52rem) - 5rem)));
+}
 .semantic-drawer { --sd-paper:var(--flint-coal,Canvas); --sd-ink:var(--flint-ink,CanvasText); --sd-line:var(--flint-line,color-mix(in srgb,currentColor 16%,transparent)); --sd-accent:light-dark(#785d8b,#d1b2e2); display:flex; flex-direction:column; position:relative; box-sizing:border-box; width:100%; min-width:0; min-height:0; margin:0; padding:0; border:0; border-top:1px solid var(--sd-line); border-radius:0; color:var(--sd-ink); background:var(--sd-paper); }
 .semantic-drawer .semantic-header { display:flex; align-items:center; flex:none; gap:7px; min-height:36px; padding:0 12px 3px; border-bottom:1px solid var(--sd-line); font:13px/1.3 Inter,system-ui,sans-serif; }
 .semantic-header > svg { color:var(--sd-accent); }
@@ -39,7 +43,6 @@
 @media(prefers-reduced-motion:no-preference){.semantic-thread-layer[data-animate=true]{transition:opacity 120ms ease;}}
 .semantic-drawer.liminal-south > .semantic-content:not([hidden]) { display:flex; flex-direction:column; overflow:hidden; }
 .semantic-drawer.liminal-south .liminal-body { overflow:auto; }
-.liminal-controls > summary svg { vertical-align:middle; }
 .semantic-drawer:is(.ghost-drawer,.liminal-panel) { color-scheme:light dark; --sd-paper:light-dark(var(--flint-coal,#faf8f4),#28252a); --sd-ink:light-dark(var(--flint-ink,#38332f),#eee7ee); --sd-line:light-dark(var(--flint-line,#ded9d2),#524d53); background:var(--sd-paper); color:var(--sd-ink); border:0; border-top:1px solid var(--sd-line); padding:0; border-radius:0; }
 [data-theme=light] .semantic-drawer { color-scheme:light; }
 [data-theme=dark] .semantic-drawer { color-scheme:dark; }
@@ -50,3 +53,54 @@
 .semantic-thread-settings input[type=number] { width:5em; }
 .semantic-settings > div { max-height:min(50vh,24rem); overflow:auto; }
 .page-drawer-layer:has(.semantic-settings[open],.ghost-menu-items,.liminal-note-options[open]) .semantic-thread-layer { visibility:hidden; }
+.page-drawer-layer[data-edge=north] .page-drawer-panel:has(.semantic-drawer) { height:min(var(--semantic-extent,160px),max(48px,calc(100% - 110px))); overflow:visible; }
+.page-drawer-layer:is([data-edge=west],[data-edge=east]) .page-drawer-panel:has(.semantic-drawer) { width:min(var(--semantic-extent,270px),max(48px,calc(100% - 110px))); overflow:visible; }
+.semantic-drawer.liminal-panel { container-type:inline-size; --note-paper:light-dark(#fffdfb,#302d32); --note-edge:light-dark(#aa90b7,#ac91b8); border:1px solid var(--sd-line); border-radius:6px; }
+.semantic-drawer.liminal-panel > .semantic-header { gap:6px; min-width:0; }
+.semantic-header h3 { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.semantic-drawer.liminal-panel > .semantic-content:not([hidden]) { display:flex; flex-direction:column; overflow:hidden; }
+.semantic-drawer.liminal-panel .liminal-body { overflow:auto; gap:8px; padding:8px 12px; scroll-padding:8px; }
+.semantic-drawer.liminal-panel .liminal-item { align-self:stretch; box-sizing:border-box; border:1px solid var(--sd-line); border-inline-start:3px solid var(--note-edge); background:var(--note-paper); border-radius:6px; padding:9px 11px; }
+.semantic-drawer.liminal-panel .liminal-item[data-liminal-note] { display:grid; grid-template-columns:auto minmax(0,1fr) auto; grid-template-rows:auto 1fr auto; align-items:start; gap:6px; }
+.semantic-drawer.liminal-panel .liminal-item[data-semantic-highlight] { background:color-mix(in srgb,var(--sd-accent) 13%,var(--note-paper)); }
+.semantic-drawer.liminal-panel .liminal-backlink { font:600 11px/1.35 system-ui; padding:2px 6px; border-radius:10px; background:color-mix(in srgb,var(--sd-accent) 12%,transparent); }
+.semantic-drawer.liminal-panel .liminal-text { grid-area:2/1/3/-1; padding:0; }
+.semantic-drawer .liminal-note-title { display:block; margin-bottom:4px; font:600 13px/1.4 system-ui; }
+.semantic-drawer .liminal-read { grid-area:1/2; justify-self:end; color:var(--sd-accent); background:transparent; border:0; font:11px/1.5 system-ui; cursor:pointer; }
+.semantic-drawer.liminal-panel .liminal-note-options { grid-area:1/3; }
+.semantic-drawer.liminal-panel .liminal-note-options[open] { grid-area:3/1/4/-1; border-block-start:1px solid var(--sd-line); }
+.semantic-drawer.liminal-panel .liminal-note-options summary { font:bold 15px/1.2 system-ui; padding:0 4px; color:var(--sd-accent); }
+.semantic-drawer.liminal-panel .liminal-write { flex:0 0 auto; width:auto; min-width:12px; min-height:12px; }
+.semantic-drawer:is(.liminal-south,.liminal-north) .liminal-body { flex-flow:row nowrap; align-items:start; }
+.semantic-drawer:is(.liminal-south,.liminal-north) .liminal-item { flex:0 0 min(32ch,90%); align-self:start; }
+.semantic-drawer:is(.liminal-south,.liminal-north) .liminal-card-wide { flex-basis:min(74ch,96%); }
+.semantic-drawer:is(.liminal-east,.liminal-west) .liminal-body { min-height:80px; }
+.semantic-drawer.liminal-north .semantic-resize { order:3; }
+.semantic-drawer:is(.liminal-east,.liminal-west) button.semantic-resize { position:absolute; top:0; bottom:0; z-index:2; height:100%; width:7px; cursor:ew-resize; }
+.semantic-drawer.liminal-west .semantic-resize { right:0; }
+.semantic-drawer.liminal-east .semantic-resize { left:0; }
+.semantic-drawer:is(.liminal-east,.liminal-west) .semantic-resize::after { height:32px; width:3px; }
+.semantic-drawer:is(.liminal-east,.liminal-west)[data-collapsed=true] .semantic-header { flex-direction:column; padding:8px 2px; }
+.semantic-drawer:is(.liminal-east,.liminal-west)[data-collapsed=true] .semantic-header h3 { writing-mode:vertical-rl; }
+.semantic-drawer:is(.liminal-east,.liminal-west)[data-collapsed=true] .semantic-actions { flex-direction:column; margin:0; }
+.semantic-drawer:is(.liminal-east,.liminal-west)[data-collapsed=true] :is(.drawer-add,.semantic-settings) { display:none; }
+.semantic-settings :is(select,input:not([type=range],[type=checkbox])),.liminal-note-options select { font:inherit; color:inherit; padding:3px 6px; border:1px solid var(--sd-line); border-radius:4px; background:var(--sd-paper); }
+.semantic-settings input[type=range],.semantic-settings input[type=checkbox] { accent-color:var(--sd-accent); }
+@container (max-width:320px) {
+  .semantic-drawer .semantic-header { padding-inline:8px; gap:4px; }
+  .semantic-header .semantic-actions { gap:1px; }
+  .semantic-actions .drawer-add span { display:none; }
+  .semantic-header .semantic-actions :is(button,summary) { min-width:21px; padding-inline:3px; }
+}
+
+.liminal-frame:has(> .liminal-west):has(> .liminal-east) { --note-max-width:42%; }
+.liminal-frame:has(> .liminal-north):has(> .liminal-south) { --note-max-height:30vh; }
+.liminal-frame:has(> .liminal-west) > .liminal-principal { box-sizing:border-box; padding-inline-start:10px; }
+.liminal-frame:has(> .liminal-east) > .liminal-principal { box-sizing:border-box; padding-inline-end:10px; }
+.semantic-settings select,.liminal-note-options select {
+  appearance:none; padding-inline-end:22px; border-radius:5px;
+  background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);
+  background-position:calc(100% - 11px) 50%,calc(100% - 7px) 50%; background-repeat:no-repeat; background-size:4px 4px;
+}
+.semantic-drawer.liminal-panel .liminal-backlink:disabled { background:transparent; color:var(--flint-muted,#817782); }
+.semantic-settings > div:popover-open { position:fixed; inset:auto; margin:0; color:var(--sd-ink); font:13px/1.4 Inter,system-ui,sans-serif; }

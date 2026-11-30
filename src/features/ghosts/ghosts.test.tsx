@@ -264,11 +264,11 @@ const shelfFixture: ExistingBlockDto = {
 function setupShelf(compact: boolean, documentDto = shelfFixture) {
   const fixture = setup(compact, { type: 'document-window-block', children: [documentDto] });
   const openShelf = () => {
-    const picker = fixture.host.querySelector<HTMLSelectElement>('select[aria-label=Drawers]')!;
+    const picker = fixture.host.querySelector<HTMLButtonElement>('button[aria-label=Drawers]')!;
     picker.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true }));
     picker.focus();
-    picker.value = 'ghosts';
-    picker.dispatchEvent(new Event('change', { bubbles: true }));
+    picker.click();
+    fixture.host.querySelector<HTMLButtonElement>('[data-kind=ghosts]')!.click();
     return fixture.host.querySelector<HTMLElement>('.ghost-drawer')!;
   };
   return { ...fixture, openShelf };

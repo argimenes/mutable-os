@@ -6,8 +6,8 @@ function stored(key: string) {
 export function savePreference(key: string, value: string) {
   try { localStorage.setItem('mutable.drawer.' + key, value); } catch { /* Optional browser storage. */ }
 }
-export function preferredHeight(key: string, initial: number) {
-  const height = Number(stored(key + '.height'));
+export function preferredExtent(key: string, dimension: string, initial: number) {
+  const height = Number(stored(key + '.' + dimension));
   return Number.isFinite(height) && height >= 90 ? height : initial;
 }
 function togglePreference(key: string) {
@@ -17,6 +17,7 @@ function togglePreference(key: string) {
 const storedDelay = stored('delay');
 const [hoverDelay, setDelay] = createSignal(storedDelay !== null && Number.isFinite(Number(storedDelay))
   ? Math.max(0,Math.min(1000,Number(storedDelay))) : 250);
+export const dockNoteDrawers = togglePreference('dockNotes');
 export const threadPreferences = {
   threads: togglePreference('threads'), highlights: togglePreference('highlights'),
   indicators: togglePreference('indicators'), animate: togglePreference('animate'),

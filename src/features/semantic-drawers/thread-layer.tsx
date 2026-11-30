@@ -23,6 +23,8 @@ export function SemanticThreadLayer(props: {scope: DrawerInteraction; shell: HTM
     const active = scope.active[0](), host = stage(), expanded = scope.expanded[0]();
     scope.membership[0]();
     if (!active || !host) return;
+    const edge = props.shell.dataset.edge ?? 'south';
+    const side = edge === 'west' || edge === 'east';
     const peers = scope.counterparts(active);
     const endpoints = [active.origin, ...peers];
     const relevant = endpoints.some(p => p.role === 'entry' && props.shell.contains(p.element));
@@ -65,11 +67,21 @@ export function SemanticThreadLayer(props: {scope: DrawerInteraction; shell: HTM
         const mark = ep.role === 'entry' ? el.querySelector('.liminal-backlink,.ghost-mark') : el.querySelector('.ghost-marker-glyph');
         const bounds = rect(mark ?? el);
         const limits = [screen, stageBox, ...clips.get(ep)!.map(rect)];
-        if (!inShell && stageBox.top < shellBox.top) limits.push({...screen,bottom:shellBox.top});
+        if (!inShell && host!.classList.contains('page-drawer-layer')) {
+          if (edge === 'north') limits.push({...screen,top:shellBox.bottom});
+          else if (edge === 'west') limits.push({...screen,left:shellBox.right});
+          else if (edge === 'east') limits.push({...screen,right:shellBox.left});
+          else limits.push({...screen,bottom:shellBox.top});
+        }
         const clip = clippedRect(limits[0], ...limits.slice(1));
         const shown = clip && clippedRect(bounds,clip);
         if (shown) positions.set(ep,shown);
         else if (ep !== active!.origin) {
+          const left = clip && bounds.right <= clip.left, right = clip && bounds.left >= clip.right;
+          if (left || right) {
+            notice = (left ? '← ' : '→ ') + (ep.role === 'anchor' ? 'Reference' : 'Entry') + (left ? ' to the left' : ' to the right');
+            continue;
+          }
           const above = bounds.bottom <= (clip?.top ?? stageBox.top);
           notice = (above ? '↑ ' : '↓ ') + (ep.role === 'anchor' ? 'Reference' : 'Entry') + (above ? ' above visible text' : ' below visible text');
         }
@@ -81,7 +93,7 @@ export function SemanticThreadLayer(props: {scope: DrawerInteraction; shell: HTM
         if (!dest) continue;
         const a = center(source), b = center(dest);
         const x=a.x-stageBox.left, y=a.y-stageBox.top, tx=b.x-stageBox.left, ty=b.y-stageBox.top;
-        strokes.push({x,y,tx,ty,path:threadCurve(x,y,tx,ty,true)});
+        strokes.push({x,y,tx,ty,path:threadCurve(x,y,tx,ty,!side)});
       }
       const signature = JSON.stringify([stageBox.width,stageBox.height,strokes,notice]);
       if (signature === last) return;
