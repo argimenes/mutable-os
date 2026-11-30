@@ -1,3 +1,4 @@
+import { unwrite } from '../features/ghosts/commands';
 import {createDocumentSave} from './document-save';
 // @vitest-environment jsdom
 import {afterEach,it,expect,vi} from 'vitest';
@@ -106,4 +107,22 @@ it('submission saves preserve native names, choose collision-free date names, an
  expect(await save(id,undefined,false,{defaultFilename:name})).toBe(true);expect(f.native.hasPendingSave(id)).toBe(false);expect(generations[1]).toBe(generations[0]);
  expect(f.native.location(id)?.filename).toBe('My chosen name.ink');expect(f.native.isDirty(id)).toBe(false);
  expect((await fs.readdir(path.join(f.root,'vault'))).some(n=>n.endsWith('.md'))).toBe(false);
+},15000);
+
+it('marks Unwrite dirty and writes its registry to the opened file only on manual Save',async()=>{
+ const f=await setup(), filename='Ghosts.mutable.json', file=path.join(f.root,'vault',filename);
+ await fs.writeFile(file,f.original);
+ await f.actions.serverDocument({folder:'vault',filename},new AbortController().signal);
+ f.mount();
+ const editor=f.session.editor, id=JSON.parse(f.original).resourceId;
+ const source=Object.values(f.session.projection.state.nodes).find(n=>n.viewType==='standoff-editor-block' && editor.mounts.get(n.key)?.captureText?.())!;
+ const ghost=unwrite(editor,source.key,{anchor:0,head:1});
+ expect(f.native.isDirty(id)).toBe(true);
+ expect(await fs.readFile(file,'utf8')).toBe(f.original);
+ click('Save Document');
+ await wait(()=>expect(f.native.isDirty(id)).toBe(false));
+ const bytes=await fs.readFile(file,'utf8');
+ expect(bytes).toContain(ghost);
+ expect(JSON.parse(bytes).resourceId).toBe(id);
+ expect(await fs.readdir(path.dirname(file))).not.toContain('Ghosts.md');
 },15000);

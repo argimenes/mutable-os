@@ -265,6 +265,13 @@ export class ResidentCells {
       for (const range of this.endpoints.get(cells[i]) ?? []) {
         if (cellWork) cellWork.endpointVisits++;
         if (touched.has(range)) continue;
+        if (range.point && range.fields.type === 'text/ghost') {
+          const cell = range.point.affinity === 'before'
+            ? cells[start - 1] ?? {value: '', index: -1, serial: BEFORE_TEXT, utf16: 0}
+            : cells[end] ?? this.afterText;
+          touched.set(range, {...range, first: cell, last: cell});
+          continue;
+        }
         const first = range.first.index < start ? range.first : cells[end];
         const last = range.last.index >= end ? range.last : cells[start - 1];
         touched.set(range, range.first.index >= start && range.last.index < end ? undefined : {...range, first, last});

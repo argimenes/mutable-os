@@ -28,7 +28,7 @@ function liminalRelationChange(before: ContentRecord, after: ContentRecord, stat
   for (const name of names) {
     const a = before.ownedRelations[name], b = after.ownedRelations[name];
     if (a === b) continue;
-    if (!slotEdge(name) || a && b || b && after.wireRelation !== 'present' || Object.hasOwn(before.opaqueRelations, name) || Object.hasOwn(after.opaqueRelations, name)) return false;
+    if (!(slotEdge(name) || name === "mutable:ghosts" && before.viewType === "document-block") || a && b || b && after.wireRelation !== 'present' || Object.hasOwn(before.opaqueRelations, name) || Object.hasOwn(after.opaqueRelations, name)) return false;
     const key = a || b;
     const placement = state.placements[key] ?? ops.find((op): op is Extract<RepositoryOperation, {kind: 'put-placement'}> => op.kind === 'put-placement' && op.record.key === key)?.record;
     if (!placement || placement.kind !== 'owned') return false;

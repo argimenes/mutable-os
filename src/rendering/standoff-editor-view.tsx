@@ -1,3 +1,5 @@
+import { GhostMarkers } from '../features/ghosts/view';
+import { ghostActions } from '../features/ghosts/presentation';
 import { noteActions } from '../features/liminal/presentation';
 import { flowCellAt, flowCellCount } from './character-address';
 import { NoteMarkers } from '../features/liminal/markers';
@@ -46,7 +48,7 @@ import { removeTextSuperposition, textSuperpositions, toggleSuperpositionReading
 
 function pointBoundary(root: HTMLElement, node: Node | null, offset: number): number {
   if (!node) return 0;
-  if (node instanceof HTMLElement && node.classList.contains('liminal-marker')) {
+  if (node instanceof HTMLElement && node.hasAttribute('data-inline-marker')) {
     let previous = node.previousElementSibling;
     while (previous && characterIndex(previous) === undefined) previous = previous.previousElementSibling;
     return previous ? characterIndex(previous)! + 1 : 0;
@@ -728,7 +730,7 @@ function NativeStandoffEditorView(props: BlockViewProps & {inline?:boolean}) {
         const pivot=sessionFor(editor);
         if(passive)return [];
         const selection = captureSelection() ?? editor.mounts.inlineSelection(props.nodeKey);
-        const actions = noteActions(editor, props.nodeKey, selection);
+        const actions = [...ghostActions(editor,props.nodeKey,selection), ...noteActions(editor, props.nodeKey, selection)];
         if (!pivot) return actions;
         const hit=origin&&characterIndex(origin.target.closest(characterSelector));
         const caret=hit!==undefined?logical(hit):captureSelection()?.head??editor.mounts.inlineSelection(props.nodeKey)?.head;
@@ -817,7 +819,7 @@ function NativeStandoffEditorView(props: BlockViewProps & {inline?:boolean}) {
         if (provisional) return provisional.text();
         let child = flow.firstElementChild;
         return (node()?.inlineContent ?? []).map((key, index) => {
-          while (child?.classList.contains('liminal-marker')) child = child.nextElementSibling;
+          while (child?.hasAttribute('data-inline-marker')) child = child.nextElementSibling;
           const cell = child;
           child = child?.nextElementSibling ?? null;
           if (projection.state.nodes[key]?.viewType === 'inline-alternative-cell') return '\uFFFC';
@@ -1105,6 +1107,9 @@ function NativeStandoffEditorView(props: BlockViewProps & {inline?:boolean}) {
         <NoiseLayer regions={noiseRegions().filter(region=>activeVisualKeys().has(region.annotationKey))} />
         <DecorationLayer class="reactive-annotation-layer reactive-annotation-layer--foreground" shapes={foregroundShapes().filter(shape=>!shape.annotationKey||legacySvgKeys().has(shape.annotationKey))} active={key => editor.annotationEvents.isActive(props.nodeKey,key)} />
       </Dynamic>
+      <Show when={!passive && projection.ghostSources?.hasAnchors(node()?.contentKey ?? '')}>
+        <GhostMarkers flow={flow} source={node()!} annotations={annotationSource()} presented={presented}/>
+      </Show>
       <Show when={editor.features.liminalSpaces && !passive && projection.noteSources?.hasAnchors(node()?.contentKey ?? '')}>
         <NoteMarkers flow={flow} presented={presented} invalidate={() => {
           editor.measurements.invalidateRanges(props.nodeKey);

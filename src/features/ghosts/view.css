@@ -1,0 +1,67 @@
+.ghost-marker {
+  position: relative;
+  display: inline-block;
+  vertical-align: baseline;
+  width: 0;
+  height: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  overflow: visible;
+}
+.ghost-marker::after {
+  content: '';
+  position: absolute;
+  bottom: 0.75em;
+  left: -0.22em;
+  width: 0.4em;
+  height: 0.4em;
+  border: 1px solid #816596;
+  background: Canvas;
+  transform: rotate(45deg);
+  cursor: pointer;
+}
+.ghost-marker:focus-visible::after {
+  outline: 2px solid Highlight;
+}
+.ghost-drawer,
+.ghost-popover {
+  font:
+    0.9rem/1.4 system-ui,
+    sans-serif;
+  color: CanvasText;
+}
+.ghost-drawer {
+  margin-block: 0.5rem;
+}
+.ghost-drawer section,
+.ghost-popover {
+  background: Canvas;
+  border: 1px solid #96859e;
+  border-radius: 0.4rem;
+  padding: 0.65rem;
+}
+.ghost-drawer label,
+.ghost-drawer input[type='search'],
+.ghost-popover span {
+  display: block;
+}
+.ghost-drawer ul {
+  list-style: none;
+  max-height: 12rem;
+  overflow: auto;
+  padding: 0;
+}
+.ghost-drawer li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+}
+.ghost-drawer article header {
+  color: #765984;
+}
+.ghost-popover {
+  position: absolute;
+  z-index: 5;
+  max-width: min(32rem, 90%);
+}

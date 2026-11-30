@@ -22,7 +22,11 @@ export function clipProperties(properties: unknown, start: number, end: number, 
 /** Point-specific replacement; undefined means the point was consumed. */
 export function replacePoint(p: JsonObject, start: number, end: number, inserted: number, length: number): JsonObject | undefined {
   const x = Number(p.start), affinity = pointAffinity(p, length);
-  if (end > start && includesPoint(p, start, end, length)) return undefined;
+  if (end > start && includesPoint(p, start, end, length)) {
+    if (p.type !== 'text/ghost') return undefined;
+    const boundary = start + (affinity === 'after' ? inserted : 0);
+    return {...clone(p), start: boundary, end: boundary, affinity};
+  }
   const next = x < start || x === start && affinity === 'before' ? x : x >= end ? x + inserted - (end - start) : start + inserted;
   return { ...clone(p), start: next, end: next, affinity };
 }
@@ -47,14 +51,14 @@ export function mapStandoffPropertiesForReplacement(
     if (
       propertyStart === undefined ||
       propertyEnd === undefined ||
-      propertyEnd < propertyStart
+      propertyEnd < propertyStart && !(mapped.type === "text/ghost" && mapped.isZeroWidth && propertyEnd === propertyStart - 1)
     ) {
       return retain(mapped);
     }
 
     if (mapped.isZeroWidth === true) {
       const point = replacePoint(mapped, start, end, insertedLength, length);
-      return point ? retain(point) : [];
+      return point ? retain(propertyEnd === propertyStart - 1 ? {...point,end:Number(point.start)-1} : point) : [];
     }
 
     // Standoff ranges are inclusive Cell ranges, while replacement ranges are

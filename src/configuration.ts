@@ -49,6 +49,7 @@ export type FeatureFlags = Readonly<{
   spreadBlocks: boolean;
   folioSemanticReading: boolean;
   /** Structural containers and retained front/back surfaces. */
+  ghostBlocks: boolean;
   liminalSpaces: boolean;
   reversibleBlocks: boolean;
   /** Native task items and automatic task prefixes. Legacy data remains readable. */
@@ -284,6 +285,7 @@ export const featureFlags: FeatureFlags = Object.freeze({
   desktopApplicationIcons: true,
   spreadBlocks: true,
   folioSemanticReading: true,
+  ghostBlocks: true,
   liminalSpaces: true,
   reversibleBlocks: true,
   taskLists: true,

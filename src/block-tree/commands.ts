@@ -1,3 +1,4 @@
+import { isGhostAnchor } from '../features/ghosts/model';
 import {anchorType as noteAnchorType, clearNoteIdentity, isNote, noteMergeMessage} from '../features/liminal/model';
 import {prepareMargin,marginText} from './compound-authoring';
 import {INLINE_READING, isReadingRelation} from './inline-alternative';
@@ -947,6 +948,31 @@ export class TreeCommands {
         },
       },
     ], { commandId: "tree.setPayloadField", subjects: [this.subject(state, placement.key)] });
+  }
+
+  updateGhostProperties(key: string, change: (properties: JsonObject[]) => JsonObject[], label = 'Update Ghost annotations') {
+    const state = this.current(true), placement = this.placementKey(key,state);
+    this.changeGhostProperties(state.placements[placement].contentKey, change, label, placement);
+  }
+
+  // A definition can outlive its final placement. Explicit deletion must also
+  // detach anchors in those retained definitions before they are placed again.
+  detachGhostTarget(contentKey: string, targetId: string) {
+    this.changeGhostProperties(contentKey,
+      properties => properties.filter(p => !(isGhostAnchor(p) && p.value === targetId)), 'Detach Ghost Anchor');
+  }
+
+  private changeGhostProperties(contentKey: string, change: (properties: JsonObject[]) => JsonObject[], label: string, placementKey?: string) {
+    const content = this.current(true).contents[contentKey];
+    if (content?.inlineKind !== 'standoff') throw new TreeCommandError('Ghost annotations require a text Block.');
+    const before = (content.payload.standoffProperties ?? []) as JsonObject[];
+    const next = change(before);
+    if (next.length === before.length && next.every((p,i) => p === before[i])) return;
+    const indices = new Map(before.map((p,i) => [p,i]));
+    const record = {...content, payload:{...content.payload, standoffProperties:next}, revision:content.revision+1};
+    this.publish(label,[{kind:'put-content',record,annotationOrigins:next.map(p=>indices.get(p)??null)}],{
+      commandId:'ghost.annotations',subjects:[{contentKey,placementKey,blockId:readBlockId(content)}],
+    });
   }
 
   replaceInlineRange(

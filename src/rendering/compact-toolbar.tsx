@@ -8,7 +8,7 @@ export const toolsets: readonly Toolset[] = ["Typography", "Annotations", "Visua
 export interface CompactTool {
   id: string;
   label: string;
-  glyph: string;
+  glyph: JSX.Element;
   description?: string;
   toolset: Toolset;
   width?: number;

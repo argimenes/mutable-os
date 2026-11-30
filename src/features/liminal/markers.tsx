@@ -1,7 +1,7 @@
 import { createEffect, onCleanup } from 'solid-js';
 import type { BlockNode, JsonObject } from '../../block-tree/types';
 import type { ReactiveEditor } from '../../reactive-editor/editor';
-import { flowCellAt } from '../../rendering/character-address';
+import { flowCellAt, retainInlineMarkers } from '../../rendering/character-address';
 import { checkedRange, noteRange } from './anchors';
 import { anchorType, type LiminalEdge } from './model';
 import { sourceHosts } from './presentation';
@@ -15,7 +15,7 @@ export function NoteMarkers(props: {editor: ReactiveEditor; source: BlockNode; a
   const layer = 'liminal-marker:' + source.key;
   const clear = () => editor.decorations.disposeSession(layer);
   const buttons = new Map<string, HTMLButtonElement>();
-  flow.setAttribute('data-inline-markers', '');
+  const release = retainInlineMarkers(flow);
   createEffect(() => {
     const length = source.inlineContent.length;
     const host = sourceHosts(editor, source.key)[0];
@@ -36,6 +36,7 @@ export function NoteMarkers(props: {editor: ReactiveEditor; source: BlockNode; a
         button = flow.ownerDocument.createElement('button');
         button.type = 'button';
         button.className = 'liminal-marker';
+        button.dataset.inlineMarker = '';
         button.contentEditable = 'false';
         button.onpointerdown = event => event.stopPropagation();
         button.onkeydown = event => {
@@ -75,7 +76,7 @@ export function NoteMarkers(props: {editor: ReactiveEditor; source: BlockNode; a
   onCleanup(() => {
     clear();
     for (const button of buttons.values()) button.remove();
-    flow.removeAttribute('data-inline-markers');
+    release();
     props.invalidate();
   });
   return null;
