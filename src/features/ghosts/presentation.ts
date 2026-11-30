@@ -1,3 +1,5 @@
+import { pageDrawer } from '../../rendering/page-drawer-state';
+import { pageForNode } from '../../runtime/minimap';
 import { createSignal, type Signal } from 'solid-js';
 import type { ReactiveEditor } from '../../reactive-editor/editor';
 import type { BlockNode } from '../../block-tree/types';
@@ -49,10 +51,12 @@ export function rememberGhostCaret(editor: ReactiveEditor, doc: BlockNode, key =
 export function viewGhost(editor: ReactiveEditor, doc: BlockNode, key: string) {
   const state = ghostSession(editor, doc);
   rememberGhostCaret(editor, doc);
+  const overlay = pageDrawer(doc)[0]();
+  if (overlay && overlay.kind !== 'ghosts') overlay.select('ghosts');
   state.query[1]('');
   state.filter[1]('All');
   state.selected[1](key);
-  state.open[1](true);
+  state.open[1](!overlay);
   editor.focus.request(key, {reveal:true, reason:'view-ghost'});
   queueMicrotask(() => {
     if (editor.focus.state.focusedKey === key)
@@ -86,6 +90,8 @@ export function ghostActions(
   const state = ghostSession(editor, doc),
     pending = state.insertion[0]();
   if (!pending) return [];
+  const drawer = pageDrawer(doc)[0]();
+  if (drawer?.kind === 'ghosts' && pageForNode(editor, key) !== drawer.page.key) return [];
   return [
     {
       label: pending.action === 'attach' ? 'Reattach Ghost here' : 'Restore Ghost here',

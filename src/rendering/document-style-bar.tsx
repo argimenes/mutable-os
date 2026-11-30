@@ -1,3 +1,4 @@
+import { PageDrawerPicker } from './page-drawer-picker';
 import { noteTargets } from '../features/liminal/presentation';
 import { documentStylePorts } from '../runtime/document-style-ports';
 import {textAppearanceProperty} from '../block-tree/native-authoring';
@@ -429,5 +430,6 @@ export function DocumentStyleBar(props: { editor: ReactiveEditor; scopeKey?: Nod
     <Show when={editor.features.compactEditorChrome}><select class="annotation-bar__policy" aria-label="Annotation bar presentation" title={`Annotation bar: ${presentation.policy()} (${presentation.state()}). Choose Auto, Expanded, Compact or Hidden.`} value={presentation.policy()} onChange={event => presentation.set(event.currentTarget.value as AnnotationBarPolicy)}>
       <For each={annotationBarPolicies}>{value => <option value={value}>{value[0].toUpperCase() + value.slice(1)}</option>}</For>
     </select></Show>
+    <PageDrawerPicker editor={editor} scopeKey={props.scopeKey} preferred={targetKey}/>
   </nav>;
 }

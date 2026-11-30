@@ -7,6 +7,7 @@ export const isGhostAnchor = (p: JsonObject) =>
 export interface GhostMetadata {
   sourceDocumentId: string;
   sourceBlockId: string;
+  sourcePageId?: string;
   retiredAt: string;
   deletedAt?: string;
 }
@@ -50,6 +51,7 @@ export function remapGhostProvenance(payload: JsonObject, ids: ReadonlyMap<strin
   const ghost = ghostMetadata(payload);
   remap(ghost, 'sourceDocumentId');
   remap(ghost, 'sourceBlockId');
+  remap(ghost, 'sourcePageId');
   remap(payload.ghostOrigin, 'sourceBlockId');
   remap(payload.restoredFrom, 'ghostId');
 }

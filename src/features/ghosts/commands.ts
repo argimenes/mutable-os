@@ -1,3 +1,4 @@
+import { pageForNode } from '../../runtime/minimap';
 import {
   contentLength,
   contentSlice,
@@ -81,6 +82,8 @@ export function unwrite(editor: ReactiveEditor, key: string, selection: Selectio
   const cells = contentSlice(state, record, start, end);
   if (cells.some((cell) => cell.kind !== 'text'))
     throw Error('Unwrite requires a selection of character cells.');
+  const pageKey = pageForNode(editor, key), page = pageKey && editor.node(pageKey);
+  const sourcePageId = page && documentOf(editor, page)?.key === doc.key ? String(page.payload.id || crypto.randomUUID()) : undefined;
   const sourceBlockId = String(record.payload.id || crypto.randomUUID());
   const sourceDocumentId = String(doc.payload.id || crypto.randomUUID());
   const id = crypto.randomUUID(),
@@ -129,10 +132,11 @@ export function unwrite(editor: ReactiveEditor, key: string, selection: Selectio
     type: 'standoff-editor-block',
     text: inlineText(cells),
     standoffProperties: inherited,
-    metadata: { ghost: { sourceDocumentId, sourceBlockId, retiredAt: new Date().toISOString() } },
+    metadata: { ghost: { sourceDocumentId, sourceBlockId, ...(sourcePageId ? {sourcePageId} : {}), retiredAt: new Date().toISOString() } },
   };
   const registry = editor.node(doc.ownedRelations[ghostSlot]);
   const retire = () => {
+    if (sourcePageId && page && !page.payload.id) editor.commands.setPayloadField(page.key, 'id', sourcePageId);
     if (!record.payload.id) editor.commands.setPayloadField(key, 'id', sourceBlockId);
     if (!doc.payload.id) editor.commands.setPayloadField(doc.key, 'id', sourceDocumentId);
     if (registry)
@@ -148,7 +152,7 @@ export function unwrite(editor: ReactiveEditor, key: string, selection: Selectio
     );
   };
   // Legacy identity assignment needs the repository's identity validation.
-  if (!record.payload.id || !doc.payload.id) editor.commands.structuralTransaction('Unwrite', retire);
+  if (!record.payload.id || !doc.payload.id || (sourcePageId && page && !page.payload.id)) editor.commands.structuralTransaction('Unwrite', retire);
   else editor.commands.boundedStructuralTransaction('Unwrite', retire);
   editor.selections.setPrimary(key, node.contentKey, node.viewId, start);
   editor.focus.request(key, { caret: { start, end: start, direction: 'none' } });

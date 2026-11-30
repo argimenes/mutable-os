@@ -1,3 +1,6 @@
+import { Portal } from 'solid-js/web';
+import { pageDrawer } from '../../rendering/page-drawer-state';
+import { pageForNode } from '../../runtime/minimap';
 import { For, Show, createEffect, createMemo, createSignal, createUniqueId, mapArray, on } from 'solid-js';
 import type { BlockNode, JsonObject } from '../../block-tree/types';
 import { contentLength } from '../../block-tree/inline-sequence';
@@ -48,7 +51,8 @@ function GhostCard(props: { row: Row; doc: BlockNode; notice: (message: string) 
   };
   const restoreAtCaret = () => {
     const caret = state.caret, target = caret && editor.node(caret.key);
-    if (caret && target && editor.repository.readState().contents[target.contentKey]?.inlineRevision === caret.revision) {
+    const page = pageDrawer(props.doc)[0]();
+    if (caret && target && (page?.kind !== 'ghosts' || pageForNode(editor, target.key) === page.page.key) && editor.repository.readState().contents[target.contentKey]?.inlineRevision === caret.revision) {
       restore(editor, node.key, caret.key, caret.index);
       state.insertion[1](undefined);
       state.caret = undefined;
@@ -99,7 +103,7 @@ function GhostCard(props: { row: Row; doc: BlockNode; notice: (message: string) 
   </article>;
 }
 
-function Shelf(props: { doc: BlockNode; entries: () => BlockNode[]; focusHeader: () => void }) {
+function Shelf(props: { page?: BlockNode; doc: BlockNode; entries: () => BlockNode[]; focusHeader: () => void }) {
   const { editor } = useReactiveView(), state = ghostSession(editor, props.doc);
   const [query, setQuery] = state.query, [filter, setFilter] = state.filter;
   const [limit, setLimit] = createSignal(pageSize), [notice, setNotice] = createSignal('');
@@ -139,7 +143,7 @@ function Shelf(props: { doc: BlockNode; entries: () => BlockNode[]; focusHeader:
   });
   const refine = () => { setLimit(pageSize); setRevealKey(undefined); };
   return <>
-    <p class="ghost-description">Retired passages preserved within this document.</p>
+    <p class="ghost-description">Retired passages preserved within this {props.page ? 'page' : 'document'}.</p>
     <div class="ghost-toolbar">
       <label class="ghost-search"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.4"/><path d="m10.2 10.2 3.8 3.8"/></svg>
         <input ref={search} type="search" aria-label="Search retired text and annotations" placeholder="Find retired text or entities…"
@@ -167,9 +171,50 @@ function Shelf(props: { doc: BlockNode; entries: () => BlockNode[]; focusHeader:
   </>;
 }
 
+// A live anchor determines the page, including when its containing Ghost has moved.
+// Detached legacy records can still be located through the original paragraph.
+function entriesForPage(editor: ReturnType<typeof useReactiveView>['editor'], doc: BlockNode, page: BlockNode, entries: BlockNode[]) {
+  const included = new Set<BlockNode>();
+  const nested = new Map<string, BlockNode[]>();
+  let legacySources: Set<unknown> | undefined;
+  const sources = () => {
+    if (legacySources) return legacySources;
+    legacySources = new Set();
+    const pending = [page];
+    while (pending.length) {
+      const node = pending.pop()!;
+      legacySources.add(node.payload.id);
+      for (const key of [...node.children, ...Object.values(node.ownedRelations)]) {
+        const child = editor.node(key);
+        if (child && child.viewType !== 'document-block' && child.viewType !== 'page-block' && child.viewType !== 'fixed-size-page-block') pending.push(child);
+      }
+    }
+    return legacySources;
+  };
+  for (const node of entries) {
+    const anchors = ghostAnchors(editor, doc, String(node.payload.id));
+    if (!anchors.length) {
+      const meta = ghostMetadata(node.payload)!;
+      if (meta.sourcePageId ? meta.sourcePageId === page.payload.id : sources().has(meta.sourceBlockId)) included.add(node);
+    }
+    for (const ref of anchors) {
+      if (ghostMetadata(ref.node.payload)) {
+        const children = nested.get(ref.node.key) ?? [];
+        children.push(node); nested.set(ref.node.key, children);
+      } else if (pageForNode(editor, ref.node.key) === page.key) included.add(node);
+    }
+  }
+  for (const parent of included) for (const child of nested.get(parent.key) ?? []) included.add(child);
+  return entries.filter(node => included.has(node));
+}
+
 export function GhostDrawer(props: { doc: BlockNode }) {
   const { editor } = useReactiveView(), state = ghostSession(editor, props.doc);
   const entries = createMemo(() => ghostEntries(editor, props.doc));
+  const drawer = pageDrawer(props.doc)[0];
+  const overlay = createMemo(() => { const shown = drawer(); return shown?.kind === 'ghosts' ? shown : undefined; });
+  const page = () => overlay()?.page;
+  const scoped = createMemo(() => page() ? entriesForPage(editor, props.doc, page()!, entries()) : entries());
   const id = createUniqueId();
   let trigger!: HTMLButtonElement;
   const rememberOnEntry = (drawer: HTMLElement, previous: EventTarget | null) => {
@@ -178,12 +223,15 @@ export function GhostDrawer(props: { doc: BlockNode }) {
       if (source?.handle.inputPolicy === 'standoff') rememberGhostCaret(editor, props.doc, source.nodeKey);
     }
   };
-  return <aside class="ghost-drawer" aria-label="Ghosts"
+  const content = () => <aside class="ghost-drawer" aria-label="Ghosts"
     onPointerDown={e => rememberOnEntry(e.currentTarget, document.activeElement)}
     onFocusIn={e => rememberOnEntry(e.currentTarget, e.relatedTarget)}>
-    <h3 class="ghost-heading"><button type="button" ref={trigger} aria-controls={id} aria-expanded={state.open[0]()} onClick={() => state.open[1](v => !v)}>
-      <GhostMark/> Ghosts <span class="ghost-count">{entries().length}</span><svg class="ghost-chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5.5 3 5 5-5 5"/></svg>
+    <h3 class="ghost-heading"><button type="button" ref={trigger} aria-controls={id} aria-expanded={!!overlay() || state.open[0]()} onClick={() => { const current = overlay(); if (current) current.close(); else state.open[1](v => !v); }}>
+      <GhostMark/> Ghosts <span class="ghost-count">{scoped().length}</span><svg class="ghost-chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5.5 3 5 5-5 5"/></svg>
     </button></h3>
-    <div id={id}><Show when={state.open[0]()}><Shelf doc={props.doc} entries={entries} focusHeader={() => trigger.focus()}/></Show></div>
+    <div id={id}><Show when={overlay() || state.open[0]()}><Shelf page={page()} doc={props.doc} entries={scoped} focusHeader={() => trigger.focus()}/></Show></div>
   </aside>;
+  return <Show when={overlay()} keyed fallback={content()}>{current =>
+    <Portal mount={current.layer}><div class="page-drawer-panel">{content()}</div></Portal>}
+  </Show>;
 }

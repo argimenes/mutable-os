@@ -1,3 +1,6 @@
+import { Portal } from 'solid-js/web';
+import { pageDrawer } from '../../rendering/page-drawer-state';
+import { documentOf } from '../ghosts/commands';
 import { AssociationPicker, ReferentNavigator, noteText, type NoteChoice } from './navigator';
 import { For, Show, createEffect, createMemo, createSignal, onCleanup, onMount, useContext, type JSX } from 'solid-js';
 import { createStore } from 'solid-js/store';
@@ -20,12 +23,21 @@ export function LiminalFrame(props: { ownerKey: string; children: JSX.Element })
   const node = projection.node(props.ownerKey);
   if (!editor.features.liminalSpaces || passive || !node || !isPage(node.viewType)) return props.children;
   const owner = node;
+  const document = documentOf(editor, owner);
+  const drawer = document && pageDrawer(document)[0];
+  const overlay = createMemo(() => { const current = drawer?.(); return current?.page.key === owner.key ? current : undefined; });
+  const visible = (edge: LiminalEdge) => overlay() ? overlay()!.kind === edge : panels[edge].open;
   const session = useDocumentSession();
   const root = session && projection.node(session.rootKey);
   const resourceId = (root?.payload.metadata as { documentId?: string } | undefined)?.documentId ?? root?.payload.id;
   const working = workingState(projection, owner.key, typeof resourceId === 'string' ? resourceId : undefined);
   const [panels, setPanel] = createStore(working.initial);
   let used = false;
+  createEffect(() => {
+    if (!overlay()) return;
+    // The picker replaces any inline note panels previously unfolded on this page.
+    for (const edge of edges) if (panels[edge].open) { used = true; setPanel(edge, 'open', false); }
+  });
   const saveWorkingState = () => { if (used) working.save(panels); };
   onMount(() => { window.addEventListener('pagehide', saveWorkingState); onCleanup(() => window.removeEventListener('pagehide', saveWorkingState)); });
   const [selected, select] = createSignal('');
@@ -76,13 +88,14 @@ export function LiminalFrame(props: { ownerKey: string; children: JSX.Element })
   const reveal = (edge: LiminalEdge, noteId?: string, referent?: NoteOccurrence) => {
     generation++;
     cancelFold(edge);
-    setOpen(edge, true);
+    const current = overlay();
+    if (current) { if (current.kind !== edge) current.select(edge); } else setOpen(edge, true);
     if (!noteId) return;
     select(noteId);
     if (referent) rememberReferent(referent);
     const key = notes(edge).find(k => projection.node(k)?.payload.id === noteId);
     if (key) queueMicrotask(() => {
-      if (!panels[edge].open || selected() !== noteId) return;
+      if (!visible(edge) || selected() !== noteId) return;
       const note = projection.node(key);
       const target = note?.viewType === 'standoff-editor-block' ? key : note?.children[0] ?? key;
       editor.focus.request(target, { reason: 'open-note' });
@@ -119,7 +132,7 @@ export function LiminalFrame(props: { ownerKey: string; children: JSX.Element })
   const host: LiminalHost = { passage: (id, source, segment) => {
     const link = endpoints().get(source)?.get(segment);
     return link?.note === id ? link : undefined;
-  }, owner, title, reveal, add, pick, choices, associate, isOpen: edge => panels[edge].open, ordinal: id => ordering().get(id) };
+  }, owner, title, reveal, add, pick, choices, associate, isOpen: visible, ordinal: id => ordering().get(id) };
   onCleanup(registerHost(editor, host));
   onCleanup(() => {
     generation++;
@@ -128,6 +141,7 @@ export function LiminalFrame(props: { ownerKey: string; children: JSX.Element })
     saveWorkingState();
   });
   function toggle(edge: LiminalEdge) {
+    if (overlay()?.kind === edge) { overlay()!.close(); return; }
     if (!panels[edge].open || closing.has(edge)) {
       reveal(edge);
       const saved = panels[edge];
@@ -219,7 +233,7 @@ export function LiminalFrame(props: { ownerKey: string; children: JSX.Element })
     });
     reveal(edge, noteId);
     if (restore) queueMicrotask(() => {
-      if (!panels[edge].open || selected() !== noteId) return;
+      if (!visible(edge) || selected() !== noteId) return;
       const moved = notes(edge).find(k => projection.node(k)?.payload.id === noteId);
       const target = moved && projection.nodesForContent(restore.content).find(n =>
         n.placementKey === restore.placement && within(n.key,moved));
@@ -277,7 +291,7 @@ export function LiminalFrame(props: { ownerKey: string; children: JSX.Element })
       }
       addSpaceParagraph(editor, owner, edge);
       const key = space(edge)?.children.at(-1);
-      if (key) queueMicrotask(() => { if (panels[edge].open) editor.focus.request(key, {reason: 'write-in-space', caret: 'start'}); });
+      if (key) queueMicrotask(() => { if (visible(edge)) editor.focus.request(key, {reason: 'write-in-space', caret: 'start'}); });
     }
     onCleanup(() => bodies.delete(edge));
     return <section class={'liminal-panel liminal-' + edge} aria-label={title(edge)}>
@@ -330,7 +344,7 @@ export function LiminalFrame(props: { ownerKey: string; children: JSX.Element })
       </div>
     </section>;
   };
-  const anyOpen = createMemo(() => edges.some(edge => panels[edge].open));
+  const anyOpen = createMemo(() => !overlay() && edges.some(edge => panels[edge].open));
   const parentPort = useContext(PrincipalScrollport);
   let principal!: HTMLDivElement;
   let controls!: HTMLDetailsElement;
@@ -359,10 +373,15 @@ export function LiminalFrame(props: { ownerKey: string; children: JSX.Element })
       selected.associate(choice,state().selection); setPicker(undefined);
     }} />}</Show>
     <details ref={controls} class="liminal-controls"><summary>Page notes</summary>
-      <div><For each={edges}>{edge => <button type="button" ref={el => toggles.set(edge, el)} aria-expanded={panels[edge].open}
+      <div><For each={edges}>{edge => <button type="button" ref={el => toggles.set(edge, el)} aria-expanded={visible(edge)}
         onClick={() => toggle(edge)}>{title(edge)}{notes(edge).length ? ' (' + notes(edge).length + ')' : ''}</button>}</For></div>
     </details>
     <div ref={principal} class="liminal-principal"><PrincipalScrollport.Provider value={principalPort}>{props.children}</PrincipalScrollport.Provider></div>
-    <For each={edges}>{edge => <Show when={panels[edge].open}><Panel edge={edge} /></Show>}</For>
+    <For each={edges}>{edge => <Show when={!overlay() && panels[edge].open}><Panel edge={edge} /></Show>}</For>
+    <Show when={overlay()} keyed>{current => <Show when={current.kind !== 'ghosts'}>
+      <Portal mount={current.layer}><div class="page-drawer-panel" style={{'--drawer-extent': panels[current.kind as LiminalEdge].extent + 'px'}}>
+        <Panel edge={current.kind as LiminalEdge}/>
+      </div></Portal>
+    </Show>}</Show>
   </div>;
 }
