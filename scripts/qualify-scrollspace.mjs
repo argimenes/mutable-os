@@ -95,7 +95,13 @@ export async function qualifyScrollspace({evaluate,wait,send,sessionId,artifacts
     })()`);
     assert.ok(Math.abs(row.scale-scale)<.006,JSON.stringify(row));assert.ok(row.same);
     assert.deepEqual(row.selection,{anchor:10,head:14});assert.equal(row.revision,expectedRevision);
-    if(stress) {assert.ok(row.virtual);assert.ok(row.mounted <= 32,'expected a bounded editing window: '+JSON.stringify(row));}
+    if (stress) {
+      assert.ok(row.virtual);
+      // A screen of single-line paragraphs includes more rows than the long annotated fixture.
+      // Both budgets are independent of the number of paragraphs in the document.
+      const mountBudget = process.env.SCROLLSPACE_FIT_STRESS === '1' ? 64 : 32;
+      assert.ok(row.mounted <= mountBudget,'expected a bounded editing window: '+JSON.stringify(row));
+    }
     assert.ok(row.anchorDrift<3,JSON.stringify(row));
     assert.ok(row.alignment!==null && row.alignment<=1,JSON.stringify(row));
     if (stress && !editedScales.has(scale)) {
@@ -194,7 +200,7 @@ async function exerciseOverview({evaluate,send,sessionId,screenshot}) {
     target.focus({preventScroll:true});hit.handle.restoreInlineSelection({anchor:3,head:8});await p.frame();
     p.previewText=hit.handle.captureText();p.previewChanges=0;
     p.stopPreviewWatch=p.editor.mounts.subscribe(()=>p.previewChanges++);
-    return {mounted:flows.length,scale:p.geometry().scale,top:p.port.scrollTop,left:p.port.scrollLeft,revision:p.editor.repository.state.revision};
+    return {mounted:p.geometry().mounted,scale:p.geometry().scale,top:p.port.scrollTop,left:p.port.scrollLeft,revision:p.editor.repository.state.revision};
   })()`);
   const preview = await evaluate(`(async()=>{
     const p=proof,start=performance.now();p.command('Fit Document');
@@ -351,7 +357,23 @@ export async function qualifyFirefox(modulePath,url,artifacts) {
     assert.equal(await page.evaluate(()=>window.proof.m.captureText()),initial.slice(0,3)+'X'+initial.slice(3));
     await page.evaluate(()=>window.proof.editor.repository.undo());
     assert.equal(await page.evaluate(()=>window.proof.m.captureText()),initial);
-    await writeFile(path.join(artifacts,'firefox.json'),JSON.stringify({version:browser.version(),samples},null,2));
+    await page.evaluate(()=>{const p=window.proof;p.m.focus();p.m.restoreInlineSelection({anchor:3,head:8});});
+    await page.getByRole('button',{name:'Fit Document',exact:true}).click();
+    const resume=page.getByRole('button',{name:'Return to Editing',exact:true});
+    await resume.waitFor();
+    const overview=await page.evaluate(()=>{
+      const p=window.proof,port=p.host.querySelector('[aria-label="Scrollspace viewport"]');
+      return {mounted:port.querySelectorAll('.reactive-standoff-flow').length,inert:port.inert,
+        focused:document.activeElement?.textContent==='Return to Editing'};
+    });
+    assert.equal(overview.mounted,samples.at(-1).mounted);
+    assert.ok(overview.inert&&overview.focused);
+    await page.keyboard.press('Enter');
+    assert.deepEqual(await page.evaluate(()=>{
+      const p=window.proof;
+      return [p.m===p.editor.mounts.get(p.key),document.activeElement===p.m.focusElement,p.m.captureInlineSelection()];
+    }),[true,true,{anchor:3,head:8}]);
+    await writeFile(path.join(artifacts,'firefox.json'),JSON.stringify({version:browser.version(),samples,overview},null,2));
   } finally {await browser.close();}
 }
 
