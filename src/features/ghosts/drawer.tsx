@@ -1,36 +1,22 @@
+import { threadPreferences } from '../semantic-drawers/preferences';
+import { drawerInteraction } from '../semantic-drawers/interaction';
+import { SemanticDrawer } from '../semantic-drawers/shell';
 import { Portal } from 'solid-js/web';
 import { pageDrawer } from '../../rendering/page-drawer-state';
 import { pageForNode } from '../../runtime/minimap';
-import { For, Show, createEffect, createMemo, createSignal, createUniqueId, mapArray, on } from 'solid-js';
+import { For, Show, createEffect, createMemo, createSignal, createUniqueId, mapArray, on, onCleanup, untrack } from 'solid-js';
 import type { BlockNode, JsonObject } from '../../block-tree/types';
 import { contentLength } from '../../block-tree/inline-sequence';
 import { useReactiveView } from '../../reactive-editor/context';
-import { deleteGhost, detach, ghostAnchors, ghostEntries, restore } from './commands';
+import { deleteGhost, detach, documentOf, ghostAnchors, ghostEntries, restore } from './commands';
 import { GhostBlockContent, GhostMark, preview, RetirementDate } from './inscription';
 import { ghostMetadata, isGhostAnchor } from './model';
-import { ghostSession, rememberGhostCaret, viewGhost, type GhostStatus } from './presentation';
+import { ghostSession, highlightedGhost, rememberGhostCaret, viewGhost, type GhostStatus } from './presentation';
 import { ActionMenu } from './action-menu';
 import './view.css';
 
 type Row = { node: BlockNode; anchors: () => ReturnType<typeof ghostAnchors>; status: () => GhostStatus };
 const pageSize = 16;
-
-function AnnotationHistory(props: { node: BlockNode }) {
-  const [open, setOpen] = createSignal(false);
-  const annotations = () => ((props.node.payload.standoffProperties as JsonObject[]) ?? [])
-    .filter(p => !p.isDeleted && !isGhostAnchor(p));
-  return <details class="ghost-history" onToggle={e => setOpen(e.currentTarget.open)}>
-    <summary>Annotation history</summary>
-    <Show when={open()}>
-      <small>Source Block {ghostMetadata(props.node.payload)?.sourceBlockId}</small>
-      <ul><For each={annotations()} fallback={<li>No annotations.</li>}>{p =>
-        <li><span>{String(p.type)}</span><span>{p.ghostOrigin
-          ? (p.ghostOrigin as JsonObject).clipped ? 'Inherited fragment' : 'Inherited'
-          : 'Retrospective'}</span></li>}
-      </For></ul>
-    </Show>
-  </details>;
-}
 
 function GhostCard(props: { row: Row; doc: BlockNode; notice: (message: string) => void; afterRemoval: () => void }) {
   const { editor } = useReactiveView(), { node, anchors } = props.row;
@@ -38,6 +24,22 @@ function GhostCard(props: { row: Row; doc: BlockNode; notice: (message: string) 
   const length = contentLength(editor.repository.readState().contents[node.contentKey]);
   const long = length > 600;
   const [expanded, setExpanded] = createSignal(!long);
+  const [hovered, setHovered] = createSignal(false);
+  createEffect(() => {
+    if (!hovered() || !expanded() || (editor.features.semanticDrawers && !threadPreferences.highlights.get())) return;
+    const id = String(node.payload.id);
+    const contentKeys = new Set(anchors().map(ref => ref.node.contentKey));
+    for (const projection of editor.projections.values()) {
+      for (const key of contentKeys) {
+        for (const source of projection.nodesForContent(key)) {
+          if (editor.features.semanticDrawers && documentOf(editor, source) === props.doc) continue;
+          const [current, set] = highlightedGhost(source);
+          set(id);
+          onCleanup(() => { if (untrack(current) === id) set(undefined); });
+        }
+      }
+    }
+  });
   const contentId = createUniqueId();
   createEffect(on(state.selected[0], key => { if (key === node.key) setExpanded(true); }));
   const run = (action: () => void) => {
@@ -52,7 +54,7 @@ function GhostCard(props: { row: Row; doc: BlockNode; notice: (message: string) 
   const restoreAtCaret = () => {
     const caret = state.caret, target = caret && editor.node(caret.key);
     const page = pageDrawer(props.doc)[0]();
-    if (caret && target && (page?.kind !== 'ghosts' || pageForNode(editor, target.key) === page.page.key) && editor.repository.readState().contents[target.contentKey]?.inlineRevision === caret.revision) {
+    if (caret && target && (page?.kind !== 'ghosts' || page.page === props.doc || pageForNode(editor, target.key) === page.page.key) && editor.repository.readState().contents[target.contentKey]?.inlineRevision === caret.revision) {
       restore(editor, node.key, caret.key, caret.index);
       state.insertion[1](undefined);
       state.caret = undefined;
@@ -60,7 +62,13 @@ function GhostCard(props: { row: Row; doc: BlockNode; notice: (message: string) 
     } else state.insertion[1]({ key: node.key, action: 'restore' });
   };
   const suffix = (index: number) => anchors().length > 1 ? ' ' + (index + 1) : '';
-  return <article class="ghost-card" data-status={props.row.status()} data-ghost-id={node.payload.id as string}>
+  const scope = drawerInteraction(props.doc,'ghosts');
+  return <article ref={el=>{
+    if (editor.features.semanticDrawers) {
+      createEffect(()=>scope.register(el,'entry',anchors().map(a=>({resource:String(node.payload.id),relationship:a.id}))));
+      onCleanup(()=>scope.remove(el));
+    }
+  }} class="ghost-card" data-status={props.row.status()} data-ghost-id={node.payload.id as string}>
     <header class="ghost-card-head">
       <div class="ghost-meta"><GhostMark/><strong>{props.row.status()}</strong><span aria-hidden="true">·</span>
         <RetirementDate value={ghostMetadata(node.payload)!.retiredAt}/></div>
@@ -76,10 +84,9 @@ function GhostCard(props: { row: Row; doc: BlockNode; notice: (message: string) 
         })}>Delete Ghost Block…</button>
       </ActionMenu>
     </header>
-    <div id={contentId}><Show when={expanded()}><GhostBlockContent nodeKey={node.key}/></Show></div>
+    <div id={contentId}><Show when={expanded()}><GhostBlockContent nodeKey={node.key} onHover={setHovered}/></Show></div>
     <Show when={long}><button class="ghost-expand" type="button" aria-expanded={expanded()} aria-controls={contentId}
       onClick={() => setExpanded(v => !v)}>{expanded() ? 'Collapse passage' : 'Read passage'} <span>· {length.toLocaleString()} characters</span></button></Show>
-    <AnnotationHistory node={node}/>
     <footer class="ghost-card-foot">
       <For each={anchors()}>{(ref, index) => <button type="button" class="ghost-locate" onClick={() => run(() => {
         const at = position(ref);
@@ -91,6 +98,7 @@ function GhostCard(props: { row: Row; doc: BlockNode; notice: (message: string) 
           const point = mount?.inlineBoundary?.(at);
           const cell = point?.node.nodeType === Node.TEXT_NODE ? point.node.parentElement : point?.node.childNodes[point.offset];
           (cell instanceof Element ? cell : mount?.root)?.scrollIntoView?.({block: 'nearest'});
+          if (editor.features.semanticDrawers) scope.pulse(String(node.payload.id),'anchor',ref.id);
         });
       })}><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="8" cy="8" r="4.5"/><circle cx="8" cy="8" r="1.3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2"/></svg> Go to anchor{suffix(index())}</button>}</For>
       <ActionMenu label="Restore" trigger={<>Restore <span aria-hidden="true">⌄</span></>}>
@@ -210,11 +218,15 @@ function entriesForPage(editor: ReturnType<typeof useReactiveView>['editor'], do
 
 export function GhostDrawer(props: { doc: BlockNode }) {
   const { editor } = useReactiveView(), state = ghostSession(editor, props.doc);
-  const entries = createMemo(() => ghostEntries(editor, props.doc));
   const drawer = pageDrawer(props.doc)[0];
   const overlay = createMemo(() => { const shown = drawer(); return shown?.kind === 'ghosts' ? shown : undefined; });
-  const page = () => overlay()?.page;
-  const scoped = createMemo(() => page() ? entriesForPage(editor, props.doc, page()!, entries()) : entries());
+  const owner = () => overlay()?.page ?? state.standalone[0]();
+  const page = () => owner() === props.doc ? undefined : owner();
+  const scoped = () => {
+    const entries = ghostEntries(editor, props.doc);
+    const current = page();
+    return current ? entriesForPage(editor, props.doc, current, entries) : entries;
+  };
   const id = createUniqueId();
   let trigger!: HTMLButtonElement;
   const rememberOnEntry = (drawer: HTMLElement, previous: EventTarget | null) => {
@@ -223,15 +235,26 @@ export function GhostDrawer(props: { doc: BlockNode }) {
       if (source?.handle.inputPolicy === 'standoff') rememberGhostCaret(editor, props.doc, source.nodeKey);
     }
   };
-  const content = () => <aside class="ghost-drawer" aria-label="Ghosts"
-    onPointerDown={e => rememberOnEntry(e.currentTarget, document.activeElement)}
-    onFocusIn={e => rememberOnEntry(e.currentTarget, e.relatedTarget)}>
-    <h3 class="ghost-heading"><button type="button" ref={trigger} aria-controls={id} aria-expanded={!!overlay() || state.open[0]()} onClick={() => { const current = overlay(); if (current) current.close(); else state.open[1](v => !v); }}>
-      <GhostMark/> Ghosts <span class="ghost-count">{scoped().length}</span><svg class="ghost-chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5.5 3 5 5-5 5"/></svg>
-    </button></h3>
-    <div id={id}><Show when={overlay() || state.open[0]()}><Shelf page={page()} doc={props.doc} entries={scoped} focusHeader={() => trigger.focus()}/></Show></div>
-  </aside>;
-  return <Show when={overlay()} keyed fallback={content()}>{current =>
+  const content = () => {
+    const entries = createMemo(scoped);
+    if (editor.features.semanticDrawers) {
+      return <SemanticDrawer title="Ghosts" count={entries().length} scope={drawerInteraction(props.doc,'ghosts')}
+        class="ghost-drawer" settingsKey={JSON.stringify([props.doc.payload.id,page()?.payload.id,'ghosts'])}
+        onEntry={rememberOnEntry} focusControl={button=>trigger=button}
+        close={()=>{const current=overlay();if(current)current.close();else state.standalone[1](undefined);}}>
+        <Shelf page={page()} doc={props.doc} entries={entries} focusHeader={()=>trigger.focus()}/>
+      </SemanticDrawer>;
+    }
+    return <aside class="ghost-drawer" aria-label="Ghosts"
+      onPointerDown={e => rememberOnEntry(e.currentTarget, document.activeElement)}
+      onFocusIn={e => rememberOnEntry(e.currentTarget, e.relatedTarget)}>
+      <h3 class="ghost-heading"><button type="button" ref={trigger} aria-controls={id} aria-expanded="true" onClick={() => { const current = overlay(); if (current) current.close(); else state.standalone[1](undefined); }}>
+        <GhostMark/> Ghosts <span class="ghost-count">{entries().length}</span><svg class="ghost-chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5.5 3 5 5-5 5"/></svg>
+      </button></h3>
+      <div id={id}><Shelf page={page()} doc={props.doc} entries={entries} focusHeader={() => trigger.focus()}/></div>
+    </aside>;
+  };
+  return <Show when={overlay()} keyed fallback={<Show when={state.standalone[0]()}><div class="page-drawer-layer ghost-standalone" data-edge="south"><div class="page-drawer-panel">{content()}</div></div></Show>}>{current =>
     <Portal mount={current.layer}><div class="page-drawer-panel">{content()}</div></Portal>}
   </Show>;
 }

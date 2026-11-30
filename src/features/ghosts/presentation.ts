@@ -1,10 +1,11 @@
-import { pageDrawer } from '../../rendering/page-drawer-state';
+import { drawerInteraction } from '../semantic-drawers/interaction';
+import { openDrawerForPage, pageDrawer } from '../../rendering/page-drawer-state';
 import { pageForNode } from '../../runtime/minimap';
-import { createSignal, type Signal } from 'solid-js';
+import { batch, createSignal, type Signal } from 'solid-js';
 import type { ReactiveEditor } from '../../reactive-editor/editor';
 import type { BlockNode } from '../../block-tree/types';
 import type { BlockMenuItem } from '../../runtime/block-menu-types';
-import { attach, documentOf, restore } from './commands';
+import { attach, documentOf, ghostAnchors, restore } from './commands';
 import { ghostMetadata } from './model';
 
 const visibility = new WeakMap<ReactiveEditor, Map<string, Signal<boolean>>>();
@@ -13,7 +14,7 @@ export type GhostStatus = 'Anchored' | 'Detached' | 'Nested';
 function session(visible: Signal<boolean>) {
   return {
     visible,
-    open: createSignal(false),
+    standalone: createSignal<BlockNode>(),
     query: createSignal(''),
     filter: createSignal<'All' | GhostStatus>('All'),
     selected: createSignal<string | undefined>(undefined, { equals: false }),
@@ -48,17 +49,42 @@ export function rememberGhostCaret(editor: ReactiveEditor, doc: BlockNode, key =
   state.caret = selection && selection.anchor === selection.head && !editor.crossText.range() && editor.canEditText(node.key)
     ? { key: node.key, index: selection.head, revision: record.inlineRevision } : undefined;
 }
-export function viewGhost(editor: ReactiveEditor, doc: BlockNode, key: string) {
+// Only flows containing an anchor for the hovered passage need to update.
+const highlights = new WeakMap<BlockNode, Signal<string | undefined>>();
+export function highlightedGhost(source: BlockNode) {
+  let value = highlights.get(source);
+  if (!value) highlights.set(source, value = createSignal<string>());
+  return value;
+}
+
+export function viewGhost(editor: ReactiveEditor, doc: BlockNode, key: string, source?: BlockNode, relationship?: string) {
   const state = ghostSession(editor, doc);
   rememberGhostCaret(editor, doc);
   const overlay = pageDrawer(doc)[0]();
-  if (overlay && overlay.kind !== 'ghosts') overlay.select('ghosts');
-  state.query[1]('');
-  state.filter[1]('All');
-  state.selected[1](key);
-  state.open[1](!overlay);
-  editor.focus.request(key, {reveal:true, reason:'view-ghost'});
+  const localSource = source && documentOf(editor, source) === doc ? source : undefined;
+  const sourcePage = localSource && pageForNode(editor, localSource.key);
+  const node = editor.node(key);
+  let page = sourcePage ? editor.node(sourcePage) : undefined;
+  if (!page && (!source || localSource)) page = overlay?.page;
+  if (!page && node) {
+    for (const anchor of ghostAnchors(editor, doc, String(node.payload.id))) {
+      const owner = pageForNode(editor, anchor.node.key);
+      if (owner) { page = editor.node(owner); break; }
+    }
+  }
+  const semantic = editor.features.semanticDrawers ? drawerInteraction(doc,'ghosts') : undefined;
+  batch(() => {
+    semantic?.expanded[1](true);
+    const owner = page ?? doc;
+    const opened = openDrawerForPage(editor, owner, 'ghosts');
+    state.standalone[1](opened ? undefined : owner);
+    state.query[1]('');
+    state.filter[1]('All');
+    state.selected[1](key);
+    editor.focus.request(key, {reveal:true, reason:'view-ghost'});
+  });
   queueMicrotask(() => {
+    if (editor.focus.state.focusedKey === key && node) semantic?.pulse(String(node.payload.id),'entry',relationship);
     if (editor.focus.state.focusedKey === key)
       editor.mounts.get(key)?.root.closest('.ghost-card')?.scrollIntoView?.({block: 'nearest'});
   });
@@ -91,7 +117,7 @@ export function ghostActions(
     pending = state.insertion[0]();
   if (!pending) return [];
   const drawer = pageDrawer(doc)[0]();
-  if (drawer?.kind === 'ghosts' && pageForNode(editor, key) !== drawer.page.key) return [];
+  if (drawer?.kind === 'ghosts' && drawer.page !== doc && pageForNode(editor, key) !== drawer.page.key) return [];
   return [
     {
       label: pending.action === 'attach' ? 'Reattach Ghost here' : 'Restore Ghost here',

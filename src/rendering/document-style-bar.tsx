@@ -1,3 +1,4 @@
+import { DrawerIcon } from '../features/semantic-drawers/icon';
 import { PageDrawerPicker } from './page-drawer-picker';
 import { noteTargets } from '../features/liminal/presentation';
 import { documentStylePorts } from '../runtime/document-style-ports';
@@ -389,7 +390,7 @@ export function DocumentStyleBar(props: { editor: ReactiveEditor; scopeKey?: Nod
     </Show>
     <Show when={props.margins?.collapsed && props.margins.count > 0}>
       <button type="button" class="document-style-bar__margins" aria-expanded={props.margins?.open} aria-controls={props.margins?.controls} onClick={() => props.margins?.toggle()}>
-        Margins ({props.margins?.count})
+        <Show when={editor.features.semanticDrawers}><DrawerIcon/> </Show>Margins ({props.margins?.count})
       </button>
     </Show>
   </>;

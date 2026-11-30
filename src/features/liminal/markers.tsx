@@ -1,3 +1,4 @@
+import { drawerInteraction, type DrawerInteraction } from '../semantic-drawers/interaction';
 import { createEffect, onCleanup } from 'solid-js';
 import type { BlockNode, JsonObject } from '../../block-tree/types';
 import type { ReactiveEditor } from '../../reactive-editor/editor';
@@ -15,6 +16,7 @@ export function NoteMarkers(props: {editor: ReactiveEditor; source: BlockNode; a
   const layer = 'liminal-marker:' + source.key;
   const clear = () => editor.decorations.disposeSession(layer);
   const buttons = new Map<string, HTMLButtonElement>();
+  const scopes = new Map<string, DrawerInteraction>();
   const release = retainInlineMarkers(flow);
   createEffect(() => {
     const length = source.inlineContent.length;
@@ -53,13 +55,19 @@ export function NoteMarkers(props: {editor: ReactiveEditor; source: BlockNode; a
         button.onblur = button.onpointerleave = clear;
         buttons.set(id, button);
       }
+      const semantic = editor.features.semanticDrawers && ordinal.edge === 'south' ? drawerInteraction(host.owner,'footnotes') : undefined;
+      if (scopes.get(id) !== semantic) {
+        scopes.get(id)?.remove(button); scopes.delete(id);
+        if (semantic) scopes.set(id, semantic);
+      }
+      semantic?.register(button,'anchor',[{resource:note,relationship:id}]);
       const label = prefix[ordinal.edge] + ordinal.label;
       if (button.dataset.label !== label) {
         button.dataset.label = label;
         button.setAttribute('aria-label', name[ordinal.edge] + ' ' + ordinal.label);
         changed = true;
       }
-      button.onclick = event => { event.stopPropagation(); clear(); host.reveal(ordinal.edge, note, passage); };
+      button.onclick = event => { event.stopPropagation(); clear(); if (semantic) editor.focus.adopt(source.key); host.reveal(ordinal.edge, note, passage); };
       const end = props.presented(range.end);
       const next = nextAt.get(end) ?? flowCellAt(flow, end) ?? null;
       if (button.parentNode !== flow || button.nextElementSibling !== next) {
@@ -69,13 +77,14 @@ export function NoteMarkers(props: {editor: ReactiveEditor; source: BlockNode; a
       nextAt.set(end, button);
     }
     for (const [id, button] of buttons) if (!retained.has(id)) {
+      scopes.get(id)?.remove(button); scopes.delete(id);
       button.remove(); buttons.delete(id); changed = true;
     }
     if (changed) props.invalidate();
   });
   onCleanup(() => {
     clear();
-    for (const button of buttons.values()) button.remove();
+    for (const [id,button] of buttons) { scopes.get(id)?.remove(button); button.remove(); }
     release();
     props.invalidate();
   });

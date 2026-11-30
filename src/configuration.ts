@@ -49,6 +49,7 @@ export type FeatureFlags = Readonly<{
   spreadBlocks: boolean;
   folioSemanticReading: boolean;
   /** Structural containers and retained front/back surfaces. */
+  semanticDrawers: boolean;
   ghostBlocks: boolean;
   liminalSpaces: boolean;
   reversibleBlocks: boolean;
@@ -285,6 +286,7 @@ export const featureFlags: FeatureFlags = Object.freeze({
   desktopApplicationIcons: true,
   spreadBlocks: true,
   folioSemanticReading: true,
+  semanticDrawers: true,
   ghostBlocks: true,
   liminalSpaces: true,
   reversibleBlocks: true,

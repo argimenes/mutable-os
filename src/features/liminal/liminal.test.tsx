@@ -50,7 +50,7 @@ it.each([false, true])('creates an anchored page note atomically, navigates, edi
   const textKey = paragraph.dataset.runtimeKey!;
   expect(editor.focus.state.focusedKey).toBe(textKey);
   editor.commands.replaceInlineRange(textKey, 0, 0, 'Letter');
-  const fold = root.querySelector<HTMLButtonElement>('[aria-label="Collapse Footnotes"]')!;
+  const fold = root.querySelector<HTMLButtonElement>('[aria-label="Close Footnotes"]')!;
   fold.click();
   expect(root.querySelector('.liminal-south')).toBeNull();
   root.querySelector<HTMLButtonElement>('.liminal-marker')!.click();
@@ -186,7 +186,7 @@ it('reopens a folded Find result, exports a renamed appendix and remaps copied n
   editor.commands.replaceInlineRange(para, 0, 0, 'Supplementary evidence');
   const field = panel.querySelector('header input') as HTMLInputElement;
   field.value = 'Evidence & sources'; field.dispatchEvent(new Event('change', {bubbles:true}));
-  panel.querySelector<HTMLButtonElement>('[aria-label="Collapse Evidence & sources"]')!.click();
+  panel.querySelector<HTMLButtonElement>('[aria-label="Close Evidence & sources"]')!.click();
   expect(panel.isConnected).toBe(false);
   const scope = resolveSearchScope(editor, source.key, 'document');
   const result = scopeNodes(editor, scope).found.find(r => r.node.key === para)!;

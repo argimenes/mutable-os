@@ -73,7 +73,6 @@ it.each([false, true])(
     expect(host.textContent).not.toContain('😀b');
     const marker = host.querySelector<HTMLButtonElement>('.ghost-marker')!;
     marker.click();
-    host.querySelector<HTMLButtonElement>('.ghost-popover button')!.click();
     expect(editor.mounts.get(g.key)).toBeTruthy();
     expect(() => editor.commands.replaceInlineRange(g.key, 0, 1, 'x')).toThrow(/protected/);
     expect(() => editor.commands.editStandoffProperty(g.key, 0, props(id)[0], 'delete')).toThrow(/protected/);
@@ -262,8 +261,21 @@ const shelfFixture: ExistingBlockDto = {
   ],
 };
 
+function setupShelf(compact: boolean, documentDto = shelfFixture) {
+  const fixture = setup(compact, { type: 'document-window-block', children: [documentDto] });
+  const openShelf = () => {
+    const picker = fixture.host.querySelector<HTMLSelectElement>('select[aria-label=Drawers]')!;
+    picker.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true }));
+    picker.focus();
+    picker.value = 'ghosts';
+    picker.dispatchEvent(new Event('change', { bubbles: true }));
+    return fixture.host.querySelector<HTMLElement>('.ghost-drawer')!;
+  };
+  return { ...fixture, openShelf };
+}
+
 it('shows one native inscription, searches by entity, and retains interactive annotations and provenance', async () => {
-  const { editor, host, source, find } = setup(true, shelfFixture);
+  const { editor, host, source, find, openShelf } = setupShelf(true);
   const events = vi.fn();
   editor.featureHost.activate(createEntityReferencesFeature(scope => {
     const api = annotationCapabilities(editor, scope);
@@ -271,8 +283,7 @@ it('shows one native inscription, searches by entity, and retains interactive an
     return api;
   }));
   stops.push(editor.installGateway(document));
-  const shelf = host.querySelector('.ghost-drawer')!;
-  shelf.querySelector<HTMLButtonElement>('h3 button')!.click();
+  const shelf = openShelf();
   expect(shelf.textContent).toContain('No retired passages yet.');
   const id = unwrite(editor, source.key, { anchor: 0, head: 10 }), key = find(id).key;
   const flow = shelf.querySelector<HTMLElement>('.reactive-standoff-flow')!;
@@ -291,11 +302,10 @@ it('shows one native inscription, searches by entity, and retains interactive an
   document.dispatchEvent(new Event('selectionchange'));
   expect(events.mock.calls.some(([event]) => event.nodeKey === key && event.type === 'caret-in-range')).toBe(true);
   editor.rangeAnnotations.apply([editor.textRanges.snapshot(key, 0, 3)], 'style/italics');
-  const history = shelf.querySelector('details')!;
-  expect(history.querySelector('ul')).toBeNull();
-  history.open = true; history.dispatchEvent(new Event('toggle'));
-  expect(history.textContent).toContain('Inherited');
-  expect(history.textContent).toContain('Retrospective');
+  expect(shelf.textContent).not.toContain('Annotation history');
+  expect(find(id).payload.standoffProperties).toContainEqual(expect.objectContaining({
+    type: 'style/bold', ghostOrigin: expect.objectContaining({ propertyId: 'strong' }),
+  }));
   const toggle = shelf.querySelector<HTMLInputElement>('[role=switch]')!;
   toggle.click();
   expect(host.querySelector('.ghost-marker')).toBeNull();
@@ -305,14 +315,11 @@ it('shows one native inscription, searches by entity, and retains interactive an
 });
 
 it('restores at the saved document caret and puts detach and confirmed deletion in the overflow', () => {
-  const { editor, host, source, find } = setup(false, shelfFixture);
+  const { editor, source, find, openShelf } = setupShelf(false);
   unwrite(editor, source.key, { anchor: 0, head: 10 });
   const other = find('other');
   editor.focus.request(other.key, { caret: { start: 2, end: 2, direction: 'none' } });
-  const shelf = host.querySelector('.ghost-drawer')!;
-  const header = shelf.querySelector<HTMLButtonElement>('h3 button')!;
-  header.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true }));
-  header.click();
+  const shelf = openShelf();
   const restoreMenu = button(shelf, 'Restore');
   restoreMenu.focus(); restoreMenu.click();
   expect(button(shelf, 'Restore at anchor')).toBeTruthy();
@@ -344,13 +351,12 @@ it('restores at the saved document caret and puts detach and confirmed deletion 
 });
 
 it('reveals nested history through a filtered drawer and mounts a long passage only on demand', () => {
-  const { editor, host, source, doc, find } = setup(true, {
+  const { editor, source, doc, find, openShelf } = setupShelf(true, {
     ...shelfFixture, children: [{ id: 'p', type: 'standoff-editor-block', text: 'x'.repeat(650) }]
   });
   const inner = unwrite(editor, source.key, { anchor: 1, head: 3 });
   const outer = unwrite(editor, source.key, { anchor: 0, head: 640 });
-  const shelf = host.querySelector('.ghost-drawer')!;
-  shelf.querySelector<HTMLButtonElement>('h3 button')!.click();
+  const shelf = openShelf();
   expect(shelf.querySelectorAll('article')).toHaveLength(2);
   expect(editor.mounts.get(find(outer).key)).toBeUndefined();
   const expand = shelf.querySelector<HTMLButtonElement>('.ghost-expand')!;
@@ -368,12 +374,11 @@ it('reveals nested history through a filtered drawer and mounts a long passage o
 });
 
 it('bounds mounted inscriptions and avoids archive search, ghost payload reads and snapshots during ordinary typing', () => {
-  const { editor, host, source, find } = setup(true, {
+  const { editor, source, find, openShelf } = setupShelf(true, {
     ...shelfFixture, children: [{ id: 'p', type: 'standoff-editor-block', text: 'abcdefghijklmnopqrstuvwxyz' }]
   });
   const ids = Array.from({ length: 20 }, () => unwrite(editor, source.key, { anchor: 0, head: 1 }));
-  const shelf = host.querySelector('.ghost-drawer')!;
-  shelf.querySelector<HTMLButtonElement>('h3 button')!.click();
+  const shelf = openShelf();
   expect(shelf.querySelectorAll('.ghost-inscription')).toHaveLength(16);
   button(shelf, 'Show more passages').click();
   expect(shelf.querySelectorAll('.ghost-inscription')).toHaveLength(20);
@@ -391,13 +396,11 @@ it('bounds mounted inscriptions and avoids archive search, ghost payload reads a
 });
 
 it('asks for a fresh insertion point when the saved caret is stale', () => {
-  const { editor, source, find, host } = setup(true, shelfFixture);
+  const { editor, source, find, openShelf } = setupShelf(true);
   unwrite(editor, source.key, { anchor: 0, head: 10 });
-  const other = find('other'), shelf = host.querySelector('.ghost-drawer')!;
+  const other = find('other');
   editor.focus.request(other.key, { caret: { start: 2, end: 2, direction: 'none' } });
-  const header = shelf.querySelector<HTMLButtonElement>('h3 button')!;
-  header.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true }));
-  header.focus(); header.click();
+  const shelf = openShelf();
   editor.commands.replaceInlineRange(other.key, 0, 0, 'x');
   button(shelf, 'Restore').click(); button(shelf, 'Restore at caret…').click();
   expect(shelf.querySelector('[role=status]')?.textContent).toContain('Restore Ghost here');

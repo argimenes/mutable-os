@@ -1,3 +1,5 @@
+import { DrawerIcon } from '../semantic-drawers/icon';
+import { drawerInteraction } from '../semantic-drawers/interaction';
 import { indexedResourceLookup, resourceOwner } from '../../block-tree/resource-identity';
 import { For, Show, createEffect, createMemo, createSignal, onCleanup } from 'solid-js';
 import type { BlockNode, JsonObject } from '../../block-tree/types';
@@ -6,7 +8,7 @@ import { GhostMark, RetirementDate, retirementDate, preview } from './inscriptio
 import { flowCellAt, retainInlineMarkers } from '../../rendering/character-address';
 import { deleteGhost, detach, documentOf, ghostEntries } from './commands';
 import { ghostMetadata, isGhostAnchor } from './model';
-import { ghostSession, viewGhost } from './presentation';
+import { ghostSession, highlightedGhost, viewGhost } from './presentation';
 import { ActionMenu } from './action-menu';
 import './view.css';
 
@@ -50,6 +52,7 @@ export function GhostMarkers(props: {
       }
     }
   };
+  const semantic = editor.features.semanticDrawers ? drawerInteraction(doc,'ghosts') : undefined;
   const release = retainInlineMarkers(props.flow);
   createEffect(() => {
     const retained = new Set<string>();
@@ -61,17 +64,32 @@ export function GhostMarkers(props: {
         button.type = 'button';
         button.contentEditable = 'false';
         button.className = 'ghost-marker';
+        const glyph = document.createElement('span');
+        glyph.className = 'ghost-marker-glyph';
+        glyph.setAttribute('aria-hidden','true');
+        button.append(glyph);
         button.dataset.inlineMarker = '';
         button.onpointerdown = (e) => e.stopPropagation();
         button.onkeydown = (e) => {
-          if ([' ', 'Enter'].includes(e.key)) {
+          if (e.key === 'ContextMenu' || (e.shiftKey && e.key === 'F10')) {
+            e.preventDefault();
+            e.stopPropagation();
+            setActive(key);
+          } else if ([' ', 'Enter'].includes(e.key)) {
             e.preventDefault();
             e.stopPropagation();
             button!.click();
           }
         };
+        button.oncontextmenu = e => {
+          e.preventDefault();
+          e.stopPropagation();
+          setError('');
+          setActive(key);
+        };
         buttons.set(key, button);
       }
+      semantic?.register(button,'anchor',items.map(p=>({resource:String(p.value),relationship:String(p.id)})));
       const label = `Retired text · ${items.length} Ghost Block${items.length === 1 ? '' : 's'}`;
       button.setAttribute('aria-label', label);
       button.onpointerenter = button.onfocus = () => {
@@ -81,8 +99,10 @@ export function GhostMarkers(props: {
       };
       button.onclick = (e) => {
         e.stopPropagation();
+        const node = resolve(items[0]);
+        if (node) viewGhost(editor, documentOf(editor, node)!, node.key, props.source, String(items[0].id));
         setError('');
-        setActive((v) => (v === key ? undefined : key));
+        setActive(node ? undefined : key);
       };
       button.setAttribute('aria-expanded', String(active() === key));
       const next = flowCellAt(props.flow, index) ?? null;
@@ -91,12 +111,19 @@ export function GhostMarkers(props: {
     }
     for (const [key, button] of buttons)
       if (!retained.has(key)) {
-        button.remove();
+        semantic?.remove(button); button.remove();
         buttons.delete(key);
       }
   });
+  const highlighted = highlightedGhost(props.source)[0];
+  createEffect(() => {
+    const id = highlighted();
+    for (const group of groups()) {
+      buttons.get(group.key)?.toggleAttribute('data-ghost-highlighted', !!id && group.items.some(p => p.value === id));
+    }
+  });
   onCleanup(() => {
-    for (const button of buttons.values()) button.remove();
+    for (const button of buttons.values()) { semantic?.remove(button); button.remove(); }
     release();
   });
   return (
@@ -121,9 +148,9 @@ export function GhostMarkers(props: {
                   <div>
                     <div class="ghost-meta"><GhostMark/><RetirementDate value={ghostMetadata(node.payload)!.retiredAt}/></div>
                     <div class="ghost-popover-actions"><button type="button" onClick={() => {
-                      viewGhost(editor, documentOf(editor, node)!, node.key);
+                      viewGhost(editor, documentOf(editor, node)!, node.key, props.source, String(p.id));
                       setActive(undefined);
-                    }}>View Ghost Block<Show when={group().items.length > 1}> · {preview(editor, node, 32)}</Show></button>
+                    }}><Show when={editor.features.semanticDrawers}><DrawerIcon/> </Show>View Ghost Block<Show when={group().items.length > 1}> · {preview(editor, node, 32)}</Show></button>
                     <ActionMenu label="Ghost Block actions" trigger={<span aria-hidden="true">⋯</span>}>
                       <button type="button" onClick={() => {
                         try { detach(editor, props.source.key, String(p.id)); editor.focus.request(props.source.key); }

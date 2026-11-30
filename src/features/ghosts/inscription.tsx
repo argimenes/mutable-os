@@ -23,8 +23,8 @@ export function GhostMark() {
 }
 
 /** The outlet owns the original occurrence, including its annotations and input protections. */
-export function GhostBlockContent(props: { nodeKey: string }) {
-  return <div class="ghost-inscription"><BlockOutlet nodeKey={props.nodeKey}/></div>;
+export function GhostBlockContent(props: { nodeKey: string; onHover: (value: boolean) => void }) {
+  return <div class="ghost-inscription" onPointerEnter={() => props.onHover(true)} onPointerLeave={() => props.onHover(false)}><BlockOutlet nodeKey={props.nodeKey}/></div>;
 }
 
 export function preview(editor: ReactiveEditor, node: BlockNode, limit = 80) {

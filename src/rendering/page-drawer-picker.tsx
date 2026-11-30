@@ -1,11 +1,12 @@
-import { createEffect, createSignal, For, onCleanup, Show } from 'solid-js';
+import { DrawerIcon } from '../features/semantic-drawers/icon';
+import { createEffect, createSignal, For, onCleanup, onMount, Show } from 'solid-js';
 import type { ReactiveEditor } from '../reactive-editor/editor';
 import type { BlockNode } from '../block-tree/types';
 import { documentOf } from '../features/ghosts/commands';
 import { ghostSession, rememberGhostCaret } from '../features/ghosts/presentation';
 import { pageForNode } from '../runtime/minimap';
 import { presentationEligible } from '../runtime/presentation-eligibility';
-import { pageDrawer, type DrawerKind } from './page-drawer-state';
+import { pageDrawer, registerDrawerOpener, type DrawerKind } from './page-drawer-state';
 import './page-drawer.css';
 
 const choices = [
@@ -68,7 +69,7 @@ export function PageDrawerPicker(props: { editor: ReactiveEditor; scopeKey?: str
     else { clearTimeout(timer); timer = setTimeout(dismiss, 150); }
   }
   onCleanup(dismiss);
-  const targets = () => {
+  const targets = (requested?: BlockNode) => {
     const scope = props.scopeKey && editor.node(props.scopeKey);
     const scopeRoot = scope && editor.mounts.get(scope.key)?.root;
     const viewport = props.viewport?.() ?? picker.closest('.reactive-document-occurrence')?.querySelector<HTMLElement>(':scope > .reactive-document-occurrence__content')
@@ -78,6 +79,11 @@ export function PageDrawerPicker(props: { editor: ReactiveEditor; scopeKey?: str
     if (!viewport) return;
     const eligible = (node?: BlockNode) => !!node && presentationEligible(editor, node.key) &&
       !!editor.mounts.get(node.key)?.root && viewport.contains(editor.mounts.get(node.key)!.root);
+    if (requested) {
+      const doc = documentOf(editor, requested);
+      if (doc && eligible(requested)) return { doc, page: requested, viewport };
+      return;
+    }
     let page: BlockNode | undefined;
     for (const key of [editor.focus.state.focusedKey, props.preferred?.(), open()?.page.key, editor.focus.state.lastFocusedKey]) {
       const pageKey = key && pageForNode(editor, key);
@@ -93,22 +99,33 @@ export function PageDrawerPicker(props: { editor: ReactiveEditor; scopeKey?: str
         return r.bottom > box.top && r.top < box.bottom;
       }) ?? visible[0];
       if (first?.dataset.runtimeKey) page = editor.node(first.dataset.runtimeKey);
+      else {
+        const focused = editor.node(editor.focus.state.focusedKey ?? '');
+        const doc = focused && documentOf(editor, focused);
+        const root = viewport.matches('[data-block-type="document-block"]') ? viewport
+          : viewport.querySelector<HTMLElement>('[data-block-type="document-block"]');
+        page = eligible(doc) ? doc : root?.dataset.runtimeKey ? editor.node(root.dataset.runtimeKey) : undefined;
+      }
     }
     const doc = page && documentOf(editor, page);
     if (doc && page) return { doc, page, viewport };
   };
-  const select = (kind: DrawerKind) => {
-    const destination = targets();
-    if (!destination) {
+  const select = (kind: DrawerKind, destination = targets()) => {
+    if (!destination || (destination.page === destination.doc && kind !== 'ghosts')) {
       dismiss(); picker.value = ''; return;
     }
     const { doc, page, viewport } = destination;
+    const current = pageDrawer(doc)[0]();
+    if (current && current.layer === surface?.layer && current.page === page && !current.layer.inert) {
+      if (current.kind !== kind) current.select(kind);
+      return;
+    }
     dismiss();
     const previous = pageDrawer(doc)[0]();
     previous?.close();
     if (editor.features.ghostBlocks) {
       rememberGhostCaret(editor, doc, props.preferred?.() ?? editor.focus.state.focusedKey);
-      ghostSession(editor, doc).open[1](false);
+      ghostSession(editor, doc).standalone[1](undefined);
     }
     surface = overlayLayer(viewport, picker.closest('nav'));
     const change = (next: DrawerKind) => {
@@ -127,13 +144,28 @@ export function PageDrawerPicker(props: { editor: ReactiveEditor; scopeKey?: str
       (focusedPage && focusedPage !== current.page.key && presentationEligible(editor, focusedPage) && documentOf(editor, editor.node(focusedPage)!)?.key === current.doc.key))
       dismiss();
   });
-  const refresh = () => setUnavailable(!targets());
-  return <Show when={editor.features.ghostBlocks || editor.features.liminalSpaces}><label class="page-drawer-picker">Drawers
+  onMount(() => onCleanup(registerDrawerOpener(editor, (owner, kind) => {
+    if (!picker?.isConnected || picker.checkVisibility?.() === false) return false;
+    const destination = targets(owner);
+    if (!destination) return false;
+    select(kind, destination);
+    return true;
+  })));
+  const [pageless, setPageless] = createSignal(false);
+  const refresh = (event: PointerEvent | FocusEvent) => {
+    const destination = targets();
+    if (destination && editor.features.ghostBlocks && event.type === 'pointerdown') {
+      rememberGhostCaret(editor, destination.doc, editor.focus.state.focusedKey);
+    }
+    setUnavailable(!destination);
+    setPageless(!!destination && destination.page === destination.doc);
+  };
+  return <Show when={editor.features.ghostBlocks || editor.features.liminalSpaces}><label class="page-drawer-picker"><Show when={editor.features.semanticDrawers}><DrawerIcon/></Show>Drawers
     <select ref={picker} aria-label="Drawers" title={unavailable() ? 'Select a page to open its drawers' : 'Drawers for the active page'} value={value()} onPointerDown={refresh} onFocus={refresh}
       onChange={e => { const kind = e.currentTarget.value as DrawerKind | ''; if (kind) select(kind); else close(); }}>
       <option value=""></option>
       <For each={choices}>{([kind, label]) => <option value={kind}
-        disabled={unavailable() || (kind === 'ghosts' ? !editor.features.ghostBlocks : !editor.features.liminalSpaces)}>{label}</option>}</For>
+        disabled={unavailable() || (kind === 'ghosts' ? !editor.features.ghostBlocks : !editor.features.liminalSpaces || pageless())}>{label}</option>}</For>
     </select>
   </label></Show>;
 }

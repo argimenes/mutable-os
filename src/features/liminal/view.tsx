@@ -1,5 +1,8 @@
 import { Portal } from 'solid-js/web';
-import { pageDrawer } from '../../rendering/page-drawer-state';
+import { SemanticDrawer } from '../semantic-drawers/shell';
+import { DrawerIcon } from '../semantic-drawers/icon';
+import { drawerInteraction } from '../semantic-drawers/interaction';
+import { openDrawerForPage, pageDrawer } from '../../rendering/page-drawer-state';
 import { documentOf } from '../ghosts/commands';
 import { AssociationPicker, ReferentNavigator, noteText, type NoteChoice } from './navigator';
 import { For, Show, createEffect, createMemo, createSignal, onCleanup, onMount, useContext, type JSX } from 'solid-js';
@@ -27,6 +30,7 @@ export function LiminalFrame(props: { ownerKey: string; children: JSX.Element })
   const drawer = document && pageDrawer(document)[0];
   const overlay = createMemo(() => { const current = drawer?.(); return current?.page.key === owner.key ? current : undefined; });
   const visible = (edge: LiminalEdge) => overlay() ? overlay()!.kind === edge : panels[edge].open;
+  const semantic = drawerInteraction(owner, 'footnotes');
   const session = useDocumentSession();
   const root = session && projection.node(session.rootKey);
   const resourceId = (root?.payload.metadata as { documentId?: string } | undefined)?.documentId ?? root?.payload.id;
@@ -88,6 +92,10 @@ export function LiminalFrame(props: { ownerKey: string; children: JSX.Element })
   const reveal = (edge: LiminalEdge, noteId?: string, referent?: NoteOccurrence) => {
     generation++;
     cancelFold(edge);
+    if (edge === 'south' && editor.features.semanticDrawers) {
+      semantic.expanded[1](true);
+      if (referent && !overlay()) openDrawerForPage(editor,owner,'south');
+    }
     const current = overlay();
     if (current) { if (current.kind !== edge) current.select(edge); } else setOpen(edge, true);
     if (!noteId) return;
@@ -100,6 +108,7 @@ export function LiminalFrame(props: { ownerKey: string; children: JSX.Element })
       const target = note?.viewType === 'standoff-editor-block' ? key : note?.children[0] ?? key;
       editor.focus.request(target, { reason: 'open-note' });
       editor.mounts.get(target)?.root.scrollIntoView?.({block: 'nearest'});
+      if (edge === 'south' && editor.features.semanticDrawers) semantic.pulse(noteId, 'entry', referent?.segment);
     });
   };
   const add = (edge: LiminalEdge, selection?: readonly NoteSelection[]) => {
@@ -132,7 +141,7 @@ export function LiminalFrame(props: { ownerKey: string; children: JSX.Element })
   const host: LiminalHost = { passage: (id, source, segment) => {
     const link = endpoints().get(source)?.get(segment);
     return link?.note === id ? link : undefined;
-  }, owner, title, reveal, add, pick, choices, associate, isOpen: visible, ordinal: id => ordering().get(id) };
+  }, owner, title, reveal, add, pick, choices, associate, isOpen: edge => visible(edge) && (edge !== 'south' || !editor.features.semanticDrawers || semantic.expanded[0]()), ordinal: id => ordering().get(id) };
   onCleanup(registerHost(editor, host));
   onCleanup(() => {
     generation++;
@@ -195,6 +204,7 @@ export function LiminalFrame(props: { ownerKey: string; children: JSX.Element })
     editor.focus.request(p.source, {reason: 'note-anchor'});
     editor.mounts.get(p.source)?.restoreInlineSelection?.({anchor: from, head: to});
     clearHighlight();
+    if (editor.features.semanticDrawers) semantic.pulse(p.note,'anchor',p.segment);
     const ranges = (p.parts ?? [p]).flatMap(part => {
       const range = noteRange(editor, part.source, part.segment, p.note);
       return range ? [{key:part.source, ...range}] : [];
@@ -294,30 +304,24 @@ export function LiminalFrame(props: { ownerKey: string; children: JSX.Element })
       if (key) queueMicrotask(() => { if (visible(edge)) editor.focus.request(key, {reason: 'write-in-space', caret: 'start'}); });
     }
     onCleanup(() => bodies.delete(edge));
-    return <section class={'liminal-panel liminal-' + edge} aria-label={title(edge)}>
-      <header>
-        <input aria-label={'Rename ' + edge + ' note space'} value={title(edge)} maxLength={120}
-          onChange={e => { rename(edge, e.currentTarget.value); e.currentTarget.value = title(edge); }} />
-        <button type="button" onClick={() => add(edge)} aria-label={'Add note to ' + title(edge)}>＋</button>
-        <button type="button" onClick={() => toggle(edge)} aria-label={'Collapse ' + title(edge)}>×</button>
-      </header>
-      <Show when={horizontal}><label class="liminal-size">Layout <select aria-label={'Layout of ' + title(edge)}
-        value={panels[edge].anchored ? 'anchored' : 'independent'} onChange={e => {used = true; setPanel(edge, 'anchored', e.currentTarget.value === 'anchored');}}>
-        <option value="independent">Independent</option><option value="anchored">Near passages</option>
-      </select></label></Show>
-      <label class="liminal-size"><span>{horizontal ? 'Width' : 'Height'}</span><input type="range" min="100" max="600" step="10"
-        aria-label={'Resize ' + title(edge)} value={panels[edge].extent} onInput={e => {used = true; setPanel(edge, 'extent', e.currentTarget.valueAsNumber);}} /></label>
-      <Show when={notes(edge).length}><label class="liminal-size">Markers <select aria-label={'Markers for ' + title(edge)}
+    const markers = () => <Show when={notes(edge).length}><label class="liminal-size">Markers <select aria-label={'Markers for ' + title(edge)}
         value={(space(edge)?.payload.metadata as any)?.markerStyle || 'numeric'} onChange={e => markerStyle(edge, e.currentTarget.value === 'alphabetic')}>
         <option value="numeric">1, 2, 3</option><option value="alphabetic">a, b, c</option>
-      </select></label></Show>
-      <div class="liminal-body" ref={body} onScroll={() => {used = true; setPanel(edge, 'scroll', body.scrollTop);}}>
+      </select></label></Show>;
+    const contents = () => <div class="liminal-body" ref={body} onScroll={() => {used = true; setPanel(edge, 'scroll', body.scrollTop);}}>
         <PrincipalScrollport.Provider value={() => body}><For each={ordered()}>{key => {
           const id = () => String(projection.node(key)?.payload.id);
           const links = () => sources().get(id()) ?? [];
           const activeLink = () => links().find(link => link.source === referents[id()]?.source && link.segment === referents[id()]?.segment) ?? links()[0];
           onCleanup(() => cards.delete(key));
-          return <section ref={el => cards.set(key, el)} class="liminal-item" classList={{'liminal-selected': selected() === id()}} data-liminal-note={ordering().has(id()) ? id() : undefined}>
+          return <section ref={el => {
+            cards.set(key, el);
+            if (edge === 'south' && editor.features.semanticDrawers) {
+              createEffect(() => semantic.register(el,'entry', links().flatMap(link =>
+                (link.parts ?? [link]).map(part => ({resource:link.note,relationship:part.segment})))));
+              onCleanup(() => semantic.remove(el));
+            }
+          }} class="liminal-item" classList={{'liminal-selected': selected() === id()}} data-liminal-note={ordering().has(id()) ? id() : undefined}>
             <Show when={ordering().get(id())}>{entry => <>
               <button class="liminal-backlink" type="button" disabled={!activeLink()} aria-label={(activeLink() ? 'Go to passage for note ' : 'Note ') + entry().label}
                 onClick={() => { const link = activeLink(); if (link) void go(link); }}>{entry().label}</button>
@@ -341,7 +345,30 @@ export function LiminalFrame(props: { ownerKey: string; children: JSX.Element })
             <Show when={!ordered().length}>Write here…</Show>
           </button>
         </PrincipalScrollport.Provider>
-      </div>
+      </div>;
+    if (edge === 'south' && editor.features.semanticDrawers) {
+      return <SemanticDrawer title={title(edge)} count={notes(edge).length} scope={semantic}
+        class="liminal-panel liminal-south" initialHeight={panels.south.extent} settingsKey={JSON.stringify([document?.payload.id,owner.payload.id,'footnotes'])} close={() => toggle(edge)}
+        actions={<button type="button" onClick={() => add(edge)} aria-label={'Add note to '+title(edge)}>＋ Add</button>}
+        settings={<><label>Title <input aria-label="Rename south note space" value={title(edge)} maxLength={120} onChange={e=>rename(edge,e.currentTarget.value)}/></label>{markers()}</>}>
+        {contents()}
+      </SemanticDrawer>;
+    }
+    return <section class={'liminal-panel liminal-' + edge} aria-label={title(edge)}>
+      <header>
+        <input aria-label={'Rename ' + edge + ' note space'} value={title(edge)} maxLength={120}
+          onChange={e => { rename(edge, e.currentTarget.value); e.currentTarget.value = title(edge); }} />
+        <button type="button" onClick={() => add(edge)} aria-label={'Add note to ' + title(edge)}>＋</button>
+        <button type="button" onClick={() => toggle(edge)} aria-label={'Collapse ' + title(edge)}>×</button>
+      </header>
+      <Show when={horizontal}><label class="liminal-size">Layout <select aria-label={'Layout of ' + title(edge)}
+        value={panels[edge].anchored ? 'anchored' : 'independent'} onChange={e => {used = true; setPanel(edge, 'anchored', e.currentTarget.value === 'anchored');}}>
+        <option value="independent">Independent</option><option value="anchored">Near passages</option>
+      </select></label></Show>
+      <label class="liminal-size"><span>{horizontal ? 'Width' : 'Height'}</span><input type="range" min="100" max="600" step="10"
+        aria-label={'Resize ' + title(edge)} value={panels[edge].extent} onInput={e => {used = true; setPanel(edge, 'extent', e.currentTarget.valueAsNumber);}} /></label>
+      {markers()}
+      {contents()}
     </section>;
   };
   const anyOpen = createMemo(() => !overlay() && edges.some(edge => panels[edge].open));
@@ -372,7 +399,7 @@ export function LiminalFrame(props: { ownerKey: string; children: JSX.Element })
       if (!selected) throw Error('The owner is no longer available.');
       selected.associate(choice,state().selection); setPicker(undefined);
     }} />}</Show>
-    <details ref={controls} class="liminal-controls"><summary>Page notes</summary>
+    <details ref={controls} class="liminal-controls"><summary><Show when={editor.features.semanticDrawers}><DrawerIcon/> </Show>Page notes</summary>
       <div><For each={edges}>{edge => <button type="button" ref={el => toggles.set(edge, el)} aria-expanded={visible(edge)}
         onClick={() => toggle(edge)}>{title(edge)}{notes(edge).length ? ' (' + notes(edge).length + ')' : ''}</button>}</For></div>
     </details>
