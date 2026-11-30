@@ -51,7 +51,7 @@ const effectDefaults: Readonly<Record<string, Readonly<Record<string, number | s
   "style/turbulence": { frequency: .025, octaves: 2, opacity: .14, seed: 4 },
 };
 
-export function DocumentStyleBar(props: { editor: ReactiveEditor; scopeKey?: NodeKey; toolset?: Toolset; onToolset?: (value: Toolset) => void; onNotice?: (value: string) => void; margins?: { collapsed: boolean; count: number; open: boolean; controls: string; toggle: () => void } }) {
+export function DocumentStyleBar(props: { editor: ReactiveEditor; scopeKey?: NodeKey; scrollspace?: { eligible(): boolean; active(): boolean; toggle(): void; preview(): unknown }; toolset?: Toolset; onToolset?: (value: Toolset) => void; onNotice?: (value: string) => void; margins?: { collapsed: boolean; count: number; open: boolean; controls: string; toggle: () => void } }) {
   const editor = props.editor;
   const [targetKey, setTargetKey] = createSignal<NodeKey>();
   const [notice, setNotice] = createSignal("");
@@ -394,8 +394,9 @@ export function DocumentStyleBar(props: { editor: ReactiveEditor; scopeKey?: Nod
       </button>
     </Show>
   </>;
-  return <nav ref={element => { bar = element; onCleanup(ownSelectionToolbar(element, editor.mounts)); }} class="workspace-demo__stylebar document-style-bar" classList={{ "document-style-bar--compact": compact(), "annotation-bar--hidden": barState() === "hidden" }} data-annotation-bar-state={barState()} data-annotation-bar-policy={presentation.policy()} aria-label="Document formatting" onPointerDown={retainSelection} onFocusIn={capture}>
+  return <nav inert={!!props.scrollspace?.preview()} ref={element => { bar = element; onCleanup(ownSelectionToolbar(element, editor.mounts)); }} class="workspace-demo__stylebar document-style-bar" classList={{ "document-style-bar--compact": compact(), "annotation-bar--hidden": barState() === "hidden" }} data-annotation-bar-state={barState()} data-annotation-bar-policy={presentation.policy()} aria-label="Document formatting" onPointerDown={retainSelection} onFocusIn={capture}>
     <Show when={barState() !== "hidden"} fallback={<button type="button" class="annotation-bar__reveal" title="Show compact annotation bar" onClick={() => { presentation.reveal(); bar.querySelector<HTMLElement>(".annotation-bar__style")?.focus({ preventScroll: true }); }}>Show annotation bar</button>}>
+    <Show when={props.scrollspace?.eligible() && !props.scrollspace.active()}><button type="button" class="scrollspace-enter" aria-label="Open in Scrollspace" title="Open in Scrollspace" onClick={() => props.scrollspace?.toggle()}>Scrollspace</button></Show>
     <div class="annotation-bar__session"><SessionControls /></div>
     <Show when={compact()} fallback={<>
     <Show when={editor.features.textSuperposition}><button type="button" title="Add alternative" onClick={addAlternative}>Alternative</button></Show>

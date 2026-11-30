@@ -4,17 +4,26 @@ import { anchoredZoom, createCanvasInteractions } from "./interactions";
 import type { CanvasLayout } from "../../reactive-editor/workspace-presentation";
 let stop = () => {};
 afterEach(() => { stop(); vi.useRealTimers(); document.body.replaceChildren(); });
-function setup(scale = 1) {
+function setup(scale = 1, parentScale = 1) {
   vi.useFakeTimers();
   let layout: CanvasLayout = { version: 1, camera: { x: 20, y: 30, zoom: scale }, placements: [{ id: "p", objectId: "o", bounds: { x: 10, y: 20, width: 840, height: 620 }, order: 0 }] };
   const camera = vi.fn(value => { layout = { ...layout, camera: value }; }), bounds = vi.fn((id, value) => { layout = { ...layout, placements: layout.placements.map(p => p.id === id ? { ...p, bounds: value } : p) }; });
-  const input = createCanvasInteractions({ layout: () => layout, available: () => true, camera, bounds }); stop = input.cancel;
+  const input = createCanvasInteractions({ layout: () => layout, available: () => true, parentScale: () => parentScale, camera, bounds }); stop = input.cancel;
   const element = document.body.appendChild(document.createElement("button"));
   const event = (type: string, x: number, y: number) => { const e = new MouseEvent(type, { clientX: x, clientY: y, bubbles: true }); Object.defineProperty(e, "pointerId", { value: 7 }); return e as PointerEvent; };
   element.addEventListener('pointerdown', e => input.start(e, "move", "p"));
   return { input, element, event, camera, bounds, layout: () => layout };
 }
 describe("Canvas gesture ownership", () => {
+  it('uses cumulative pointer scale and zooms continuously from a small document fit', () => {
+    const q = setup(2, .5);
+    q.element.dispatchEvent(q.event('pointerdown', 0, 0));
+    q.element.dispatchEvent(q.event('pointerup', 50, 30));
+    expect(q.layout().placements[0].bounds.x).toBe(60);
+    const c = {x: 0, y: 0, zoom: .02}, point = {x: 200, y: 20};
+    expect(anchoredZoom(c, 1.25, point).zoom).toBeCloseTo(.025);
+    expect(anchoredZoom(c, .8, point).zoom).toBe(c.zoom);
+  });
   for (const scale of [.5, 1, 2]) it(`previews at ${scale}x and commits once`, () => {
     const q = setup(scale); q.element.dispatchEvent(q.event('pointerdown', 100, 100));
     q.element.dispatchEvent(q.event('pointermove', 140, 160)); vi.advanceTimersByTime(20);

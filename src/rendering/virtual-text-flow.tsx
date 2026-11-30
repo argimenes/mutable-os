@@ -1,6 +1,7 @@
 import { createVirtualizer, defaultRangeExtractor, measureElement, type Range } from '@tanstack/solid-virtual';
 import { createMemo, createSignal, createEffect, For, Show, onCleanup, onMount, untrack, useContext } from 'solid-js';
 import { PrincipalScrollport } from '../features/liminal/viewport';
+import { virtualOverviewRows } from '../features/scrollspace/overview';
 import { useReactiveView } from '../reactive-editor/context';
 import { BlockOutlet } from './block-outlet';
 import { presentationEligible } from '../runtime/presentation-eligibility';
@@ -33,7 +34,7 @@ export function plainTextItem(key: string, context: ReturnType<typeof useReactiv
 /** Deliberately narrow first route: native text/heading siblings, retained parent. */
 export function eligibleTextFlowParent(parent: string, keys: readonly string[], context: ReturnType<typeof useReactiveView>) {
   const { editor, projection, passive, coordinates } = context;
-  if (!editor.features.virtualTextFlows || passive || (coordinates?.scale() ?? 1) !== 1 || keys.length < 64) return false;
+  if (!editor.features.virtualTextFlows || passive || (!coordinates?.scaledScrollport?.() && (coordinates?.scale() ?? 1) !== 1) || keys.length < 64) return false;
   const owner = projection.state.nodes[parent];
   if (!owner || !['document-block', 'page-block'].includes(owner.viewType)) return false;
   if (owner.viewType === 'page-block') {
@@ -58,7 +59,7 @@ export function eligibleTextFlow(parent: string, keys: readonly string[], contex
 }
 
 export function VirtualTextFlow(props: { parentKey: string; keys: readonly string[] }) {
-  const { editor, projection } = useReactiveView();
+  const { editor, projection, coordinates } = useReactiveView();
   let root!: HTMLDivElement;
   const [ready, setReady] = createSignal(false);
   const [localPort, setLocalPort] = createSignal<HTMLElement>();
@@ -74,9 +75,8 @@ export function VirtualTextFlow(props: { parentKey: string; keys: readonly strin
   const panelPort = useContext(PrincipalScrollport);
   const port = () => {
     if (!ready()) return null;
-    const candidate = panelPort?.() ?? session()?.host.port?.scrollport ?? localPort();
-    // Cell zoom and transformed workspace surfaces have not been qualified in
-    // this increment. Their native outlets remain on the existing renderer.
+    const candidate = panelPort?.() ?? coordinates?.scaledScrollport?.() ?? session()?.host.port?.scrollport ?? localPort();
+    // Other workspace hosts retain their existing eligibility.
     return candidate?.closest('.textual-workspace, .workspace-spatial') ? null : candidate ?? null;
   };
   const pinned = createMemo(() => {
@@ -110,6 +110,13 @@ export function VirtualTextFlow(props: { parentKey: string; keys: readonly strin
   const items = createMemo(() => new Map(virtual.getVirtualItems().map(item => [String(item.key), { ...item }])));
   const mountedKeys = createMemo(() => [...items().keys()]);
   onMount(() => {
+    if (editor.features.scrollspace) {
+      virtualOverviewRows.set(root, offset => {
+        const item = virtual.getVirtualItemForOffset(offset + margin());
+        return item && {start: item.start - margin(), end: item.end - margin(), gap: gap()};
+      });
+      onCleanup(() => virtualOverviewRows.delete(root));
+    }
     virtualTextFlowDiagnostics.set(root, diagnostics);
     onCleanup(() => virtualTextFlowDiagnostics.delete(root));
     let ancestor = root.parentElement;
@@ -135,11 +142,13 @@ export function VirtualTextFlow(props: { parentKey: string; keys: readonly strin
   });
   createEffect(() => {
     const scroll = port(); if (!scroll) return;
+    // ResizeObserver reports local layout sizes, including the inverse-sized
+    // scaled scrollport. Only client rectangle differences require conversion.
     let width = 0;
     const measure = () => {
       if (!root.isConnected || !scroll.clientWidth) return;
       setGap(parseFloat(getComputedStyle(root.parentElement!).rowGap) || 0);
-      setMargin(root.getBoundingClientRect().top - scroll.getBoundingClientRect().top + scroll.scrollTop - scroll.clientTop);
+      setMargin((root.getBoundingClientRect().top - scroll.getBoundingClientRect().top) / (coordinates?.scale() ?? 1) + scroll.scrollTop - scroll.clientTop);
       if (width && width !== root.clientWidth) virtual.measure();
       width = root.clientWidth;
     };
@@ -158,11 +167,16 @@ export function VirtualTextFlow(props: { parentKey: string; keys: readonly strin
     return (async () => {
       if (!current() || !alive) return false;
       setRequested(key);
-      virtual.scrollToIndex(index, { align: 'auto' });
+      // Native "end" alignment for the last item includes the scrollport's
+      // trailing padding. In a spatial world that padding can be a whole screen.
+      const reveal = (i: number) => virtual.scrollToIndex(i, {
+        align: coordinates?.scaledScrollport?.() && i === keys().length - 1 ? 'start' : 'auto',
+      });
+      reveal(index);
       // Allow native mount + browser layout before the existing caller consumes geometry.
       await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
       if (!current() || !alive || !indices().has(key)) { if (requested() === key) setRequested(undefined); return false; }
-      virtual.scrollToIndex(indices().get(key)!, { align: 'auto' });
+      reveal(indices().get(key)!);
       await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
       if (!current() || !alive || !indices().has(key)) { if (requested() === key) setRequested(undefined); return false; }
       const found = !!editor.mounts.get(key);

@@ -1,0 +1,109 @@
+/* The camera scale belongs to one scrollport. Inheriting a changing custom
+   property would invalidate computed style throughout the character DOM. */
+@property --scrollspace-scale {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+.scrollspace-world, .scrollspace-paper { display: contents; }
+
+/* Inverse layout size plus a top-left transform makes the viewport fill its
+   grid cell at every zoom. Native scroll offsets stay in paper coordinates. */
+.flint-application .reactive-document-occurrence.scrollspace-active {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+  height: 100%;
+  min-height: 0;
+  position: relative;
+  overflow: clip;
+}
+.flint-application .scrollspace-active > .reactive-document-occurrence__content,
+.flint-application.flint-compact .reactive-document-occurrence.scrollspace-active > .reactive-document-occurrence__content {
+  box-sizing: border-box;
+  place-self: start;
+  grid-area: 2 / 1;
+  width: calc(100% / var(--scrollspace-scale, 1));
+  height: calc(100% / var(--scrollspace-scale, 1));
+  max-width: none;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  transform-origin: top left;
+  transform: scale(var(--scrollspace-scale, 1));
+  overflow: auto;
+  overflow-anchor: none;
+  overscroll-behavior: contain;
+  container-type: size;
+  background: #eae8e4;
+  scrollbar-width: thin;
+}
+.scrollspace-active .scrollspace-world {
+  display: flow-root;
+  position: relative;
+  width: max-content;
+  box-sizing: content-box;
+  padding: max(480px, 65cqh) max(640px, 65cqw);
+  cursor: grab;
+}
+.scrollspace-active .scrollspace-paper {
+  display: flow-root;
+  box-sizing: border-box;
+  width: 760px;
+  min-height: 12em;
+  padding: 48px 54px 60px;
+  background: #fffdf8;
+  color: #302d29;
+  border: 1px solid #d7d1c7;
+  box-shadow: 0 4px 20px #37302b18;
+  cursor: auto;
+  container-type: inline-size;
+  will-change: transform;
+}
+.scrollspace-active .liminal-frame.liminal-open {
+  height: auto;
+  max-height: none;
+  grid-template-rows: auto auto minmax(min-content, 1fr) auto;
+}
+.scrollspace-active .liminal-open > .liminal-principal { overflow: visible; }
+.scrollspace-controls {
+  grid-area: 3 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 5px 8px;
+  border-top: 1px solid #d4cec5;
+  background: #f5f2ec;
+  color: #49434b;
+  font: 12px system-ui, sans-serif;
+}
+.scrollspace-controls span { margin-inline-end: 8px; font-weight: 600; color: #665472; }
+.scrollspace-controls button {
+  font: inherit; color: inherit; border: 0; border-radius: 4px;
+  padding: 4px 7px; background: transparent; cursor: pointer;
+}
+.scrollspace-controls button:is(:hover,:focus-visible) { background: #e6e0e8; }
+.scrollspace-notice { position: absolute; bottom: 2.5rem; padding: .4rem; background: Canvas; }
+
+.scrollspace-previewing > .reactive-document-occurrence__content { visibility: hidden; }
+.scrollspace-overview {
+  grid-area: 2 / 1;
+  display: grid;
+  place-items: center;
+  container-type: size;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: #eae8e4;
+}
+.scrollspace-overview canvas {
+  display: block;
+  width: min(max(1px, 100cqw - 48px), calc(max(1px, 100cqh - 48px) * var(--paper-aspect)));
+  height: auto;
+  background: #fffdf8;
+  outline: 1px solid #d7d1c7;
+  box-shadow: 0 4px 20px #37302b18;
+}
+.scrollspace-controls .scrollspace-resume { background: #e6e0e8; font-weight: 600; }

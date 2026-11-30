@@ -2,8 +2,10 @@ import { batch, createSignal } from "solid-js";
 import type { CanvasBounds, CanvasCamera, CanvasLayout } from "../../reactive-editor/workspace-presentation";
 
 export interface CanvasInteractionPort {
-  layout(): CanvasLayout | undefined;
+  layout(): Pick<CanvasLayout, 'camera' | 'placements'> | undefined;
   available(): boolean;
+  /** Scale outside the camera, for converting client pointer deltas to camera coordinates. */
+  parentScale?(): number;
   camera(value: CanvasCamera): void;
   bounds(id: string, value: CanvasBounds): void;
 }
@@ -13,7 +15,8 @@ export interface CanvasResize {
   expanded(size: { width: number; height: number }): { width: number; height: number };
 }
 export function anchoredZoom(camera: CanvasCamera, factor: number, point: { x: number; y: number }): CanvasCamera {
-  const zoom = Math.max(.1, Math.min(4, camera.zoom * factor));
+  // Fit Document can place a camera below the ordinary gesture minimum.
+  const zoom = Math.max(Math.min(.1, camera.zoom), Math.min(4, camera.zoom * factor));
   return { ...camera, zoom, x: camera.x + point.x / camera.zoom - point.x / zoom, y: camera.y + point.y / camera.zoom - point.y / zoom };
 }
 /** Canvas owns capture and transient previews. No editor, document lookup or input middleware. */
@@ -53,7 +56,8 @@ export function createCanvasInteractions(port: CanvasInteractionPort) {
   const move = (e: PointerEvent) => {
     const g = gesture; if (!g || g.id !== e.pointerId) return;
     if (!port.available()) { cancel(); return; }
-    const dx = (e.clientX - g.x) / g.camera.zoom, dy = (e.clientY - g.y) / g.camera.zoom;
+    const scale = g.camera.zoom * (port.parentScale?.() ?? 1);
+    const dx = (e.clientX - g.x) / scale, dy = (e.clientY - g.y) / scale;
     if (g.mode === "pan") pendingCamera = { ...g.camera, x: g.camera.x - dx, y: g.camera.y - dy };
     else {
       const b = g.bounds!;
@@ -82,5 +86,5 @@ export function createCanvasInteractions(port: CanvasInteractionPort) {
     acquire(); schedule(); clearTimeout(wheelTimer); wheelTimer = setTimeout(finish, 160); e.preventDefault();
   };
   const zoom = (factor: number, point: { x: number; y: number }) => { if (!port.available()) return; finish(); port.camera(anchoredZoom(camera(), factor, point)); };
-  return { camera, bounds, owned, start, wheel, zoom, cancel, finish };
+  return { camera, previewCamera, bounds, owned, start, wheel, zoom, cancel, finish };
 }

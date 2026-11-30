@@ -393,7 +393,7 @@ export function LiminalFrame(props: { ownerKey: string; children: JSX.Element })
     setPanel(edge, 'open', open);
   }
   createComputed(on(anyOpen, opening => {
-    if (!principal) return;
+    if (!principal || coordinates?.scaledScrollport?.()) return;
     let outer: HTMLElement | null = principal.parentElement?.parentElement ?? null;
     while (outer && !/(auto|scroll)/.test(getComputedStyle(outer).overflowY)) outer = outer.parentElement;
     const page = editor.mounts.get(owner.key)?.root;
@@ -405,7 +405,10 @@ export function LiminalFrame(props: { ownerKey: string; children: JSX.Element })
       if (opening) { outer.scrollTop-=offset; principal.scrollTop=offset; } else outer.scrollTop+=offset;
     });
   },{defer:true}));
-  const principalPort = () => anyOpen() ? principal : parentPort?.();
+  const principalPort = () => {
+    const world = coordinates?.scaledScrollport?.();
+    return world ? parentPort?.() ?? world : anyOpen() ? principal : parentPort?.();
+  };
   return <div class="liminal-frame" classList={{'liminal-open': anyOpen()}}
     style={Object.fromEntries(edges.map(edge => ['--liminal-' + edge, inGrid(edge) ? panels[edge].extent + 'px' : '0px']))}>
     <Show when={picker()}>{state => <AssociationPicker choices={state().choices} close={() => setPicker(undefined)} choose={choice => {

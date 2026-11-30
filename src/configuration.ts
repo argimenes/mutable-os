@@ -52,6 +52,7 @@ export type FeatureFlags = Readonly<{
   semanticDrawers: boolean;
   ghostBlocks: boolean;
   liminalSpaces: boolean;
+  scrollspace: boolean;
   reversibleBlocks: boolean;
   /** Native task items and automatic task prefixes. Legacy data remains readable. */
   taskLists: boolean;
@@ -289,6 +290,7 @@ export const featureFlags: FeatureFlags = Object.freeze({
   semanticDrawers: true,
   ghostBlocks: true,
   liminalSpaces: true,
+  scrollspace: true,
   reversibleBlocks: true,
   taskLists: true,
   tableLayouts: true,

@@ -32,8 +32,13 @@ import {tmpdir} from 'node:os';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import {createServer} from 'vite';
-import {trackObservers} from './qualify-liminal-flint.mjs';
+import {trackObservers, instrument} from './qualify-liminal-flint.mjs';
 let fixture=await readFile(process.env.BENCHMARK_DOCUMENT_PATH??'vaults/imported/documents/michelangelo-letters/1507-02-13-[a7a41cd3].ink');
+// Scrollspace qualification keeps the real Flint tab, vault binding and gateway.
+if (process.env.SCROLLSPACE_PARAGRAPHS) {
+ const {paragraphFixture} = await import('./qualify-scrollspace.mjs');
+ fixture = paragraphFixture(fixture, Number(process.env.SCROLLSPACE_PARAGRAPHS));
+}
 // The stress matrix seeds notes on an existing Page. Ordinary toolbar qualification
 // opens the historical letter as authored and exercises first-note Page creation.
 if (process.env.LIMINAL_MATRIX !== undefined) {
@@ -48,7 +53,7 @@ if (process.env.LIMINAL_MATRIX !== undefined) {
 const artifacts=process.env.BENCHMARK_OUTPUT??'/tmp/flint-typing';await mkdir(artifacts,{recursive:true});
 const profile=await mkdtemp(path.join(tmpdir(),'flint-integration-'));
 const qualifyNoteInput = process.env.BENCHMARK_LIMINAL === '1' && process.env.LIMINAL_INPUT === '1';
-const measureObservers = process.env.LIMINAL_MATRIX !== undefined || qualifyNoteInput;
+const measureObservers = process.env.LIMINAL_MATRIX !== undefined || qualifyNoteInput || process.env.SCROLLSPACE_QUALIFY === '1';
 const proofPlugin={
  name:'flint-integration-proof',
  resolveId(id){if(id==='/__flint-proof.js')return '\0flint-proof';},
@@ -62,7 +67,7 @@ const proofPlugin={
  import '/src/demo/workspace-demo.css';
  ${measureObservers ? '(' + trackObservers.toString() + ')();' : ''}
  const openSession=async()=>{
- const session=new WorkspaceSession(materializeLocalWorkspace({type:'workspace-block',children:[]}),{features:{semanticPivot:${process.env.BENCHMARK_PIVOT!=='false'},identityDomCharacterAddressing:${process.env.BENCHMARK_DOM_PRODUCTION==='1'?'window.__identityDom':process.env.BENCHMARK_IDENTITY_DOM!=='false'},residentCellBoundaries:${process.env.BENCHMARK_RESIDENT_CELLS!=='false'},compactCanonicalText:${process.env.BENCHMARK_COMPACT==='1'},glossGraphNavigation:${process.env.BENCHMARK_GLOSS_NAVIGATION!=='false'},glossArgumentExplorer:${process.env.BENCHMARK_GLOSS_ARGUMENT!=='false'},glossMermaidGraph:${process.env.BENCHMARK_GLOSS_MERMAID!=='false'},glossRelationshipAuthoring:${process.env.BENCHMARK_GLOSS_RELATIONSHIP_AUTHORING!=='false'},glossRelationships:${process.env.BENCHMARK_GLOSS_RELATIONSHIPS!=='false'},glossMode:${process.env.BENCHMARK_GLOSS!=='false'},scryProvisionalCells:${process.env.BENCHMARK_PROVISIONAL_SCRY!=='false'},autocompleteWorkstation:${process.env.BENCHMARK_AUTOCOMPLETE!=='false'},everydayWebResources:${process.env.BENCHMARK_EVERYDAY_WEB!=='false'},webResourceViewers:${process.env.BENCHMARK_WEB_RESOURCES!=='false'},deterministicAcademicResources:${process.env.BENCHMARK_DETERMINISTIC_ACADEMIC!=='false'},flintRecentDocuments:${process.env.BENCHMARK_FLINT_RECENTS!=='false'},webPublishing:${process.env.BENCHMARK_WEB_PUBLISHING!=='false'},applicationServices:${process.env.BENCHMARK_APPLICATION_SERVICES!=='false'},documentInterchange:${process.env.BENCHMARK_DOCUMENT_INTERCHANGE!=='false'},mutableClipboard:${process.env.BENCHMARK_MUTABLE_CLIPBOARD!=='false'},nativeDocumentPersistence:${!!process.env.BENCHMARK_VAULT_SIZE},nativeKnowledge:false,sqliteKnowledge:false,flintProbe:false,flintSceneChrome:true,annotationRangeEvents:${process.env.BENCHMARK_ANNOTATION_RANGE_EVENTS!=='false'},caretModes:${process.env.BENCHMARK_CARET_MODES!=='false'},standoffPropertyRendering:${process.env.BENCHMARK_STANDOFF_RENDERING!=='false'}}});
+ const session=new WorkspaceSession(materializeLocalWorkspace({type:'workspace-block',children:[]}),{features:{scrollspace:${process.env.SCROLLSPACE_FLAG !== '0'},semanticPivot:${process.env.BENCHMARK_PIVOT!=='false'},identityDomCharacterAddressing:${process.env.BENCHMARK_DOM_PRODUCTION==='1'?'window.__identityDom':process.env.BENCHMARK_IDENTITY_DOM!=='false'},residentCellBoundaries:${process.env.BENCHMARK_RESIDENT_CELLS!=='false'},compactCanonicalText:${process.env.BENCHMARK_COMPACT==='1'},glossGraphNavigation:${process.env.BENCHMARK_GLOSS_NAVIGATION!=='false'},glossArgumentExplorer:${process.env.BENCHMARK_GLOSS_ARGUMENT!=='false'},glossMermaidGraph:${process.env.BENCHMARK_GLOSS_MERMAID!=='false'},glossRelationshipAuthoring:${process.env.BENCHMARK_GLOSS_RELATIONSHIP_AUTHORING!=='false'},glossRelationships:${process.env.BENCHMARK_GLOSS_RELATIONSHIPS!=='false'},glossMode:${process.env.BENCHMARK_GLOSS!=='false'},scryProvisionalCells:${process.env.BENCHMARK_PROVISIONAL_SCRY!=='false'},autocompleteWorkstation:${process.env.BENCHMARK_AUTOCOMPLETE!=='false'},everydayWebResources:${process.env.BENCHMARK_EVERYDAY_WEB!=='false'},webResourceViewers:${process.env.BENCHMARK_WEB_RESOURCES!=='false'},deterministicAcademicResources:${process.env.BENCHMARK_DETERMINISTIC_ACADEMIC!=='false'},flintRecentDocuments:${process.env.BENCHMARK_FLINT_RECENTS!=='false'},webPublishing:${process.env.BENCHMARK_WEB_PUBLISHING!=='false'},applicationServices:${process.env.BENCHMARK_APPLICATION_SERVICES!=='false'},documentInterchange:${process.env.BENCHMARK_DOCUMENT_INTERCHANGE!=='false'},mutableClipboard:${process.env.BENCHMARK_MUTABLE_CLIPBOARD!=='false'},nativeDocumentPersistence:${!!process.env.BENCHMARK_VAULT_SIZE},nativeKnowledge:false,sqliteKnowledge:false,flintProbe:false,flintSceneChrome:true,annotationRangeEvents:${process.env.BENCHMARK_ANNOTATION_RANGE_EVENTS!=='false'},caretModes:${process.env.BENCHMARK_CARET_MODES!=='false'},standoffPropertyRendering:${process.env.BENCHMARK_STANDOFF_RENDERING!=='false'}}});
  const editor=session.editor;
  const bank=editor.commands.insert({type:'workspace-object-bank-block',children:[]},{kind:'at',parentKey:session.projection.state.rootKey,index:0});
  const {admitNative}=await import('/src/persistence/native-resource.ts');
@@ -94,6 +99,13 @@ const vite=production
   ? await (await import('../experiments/dom-addressing/production.mjs')).serveProduction(proofPlugin,fixture,profile)
   : await createServer({plugins:[proofPlugin],server:{host:'127.0.0.1',port:0,hmr:false,watch:{ignored:()=>true}}});
 if(!production)await vite.listen();
+if (process.env.SCROLLSPACE_FIREFOX_MODULE) {
+ try {
+   const {qualifyFirefox}=await import('./qualify-scrollspace.mjs');
+   await qualifyFirefox(process.env.SCROLLSPACE_FIREFOX_MODULE,`http://127.0.0.1:${vite.httpServer.address().port}/__flint-integration`,artifacts);
+ } finally {await vite.close();await rm(profile,{recursive:true,force:true});}
+ process.exit(0);
+}
 const chrome=spawn(process.env.CHROME_BIN??'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',[...(process.env.BENCHMARK_HEADED==='1'?[]:['--headless=new']),'--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-backgrounding-occluded-windows',...(process.env.BENCHMARK_NATIVE_GPU==='1'?[]:['--use-angle=swiftshader','--enable-unsafe-swiftshader']),'--no-first-run','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank']);
 let socket,serviceLoad;
 try{
@@ -206,7 +218,7 @@ try{
    }
    const stats=values=>{const xs=[...values];xs.sort((a,b)=>a-b);return {median:xs[Math.floor(xs.length/2)],p95:xs[Math.floor(xs.length*.95)],max:xs.at(-1)}};
    window.fetch=request;window.Worker=OriginalWorker;proof.native.status=status;editor.repository.snapshot=snapshot;
-   return {rawSamples:${process.env.BENCHMARK_CELL_QUALIFICATION==='1'}?{sync,settled,frames}:undefined,argumentWork:argUI?Object.fromEntries(Object.keys(argBefore).map(k=>[k,argUI[k]-argBefore[k]])):null,diagramWork:graphUI?{generations:graphUI.generations-uiBefore.generations,renders:graphUI.renders-uiBefore.renders}:null,graphWork:graph?Object.fromEntries(Object.entries(graph.diagnostics).map(([k,v])=>[k,v-graphBefore[k]])):null,lerOpen:!!document.querySelector('.ler-instrument'),lerReads:proof.lerReads??0,lerSearches:proof.lerSearches??0,webViews:document.querySelectorAll('.web-resource-card').length,workerStarts,academicViews:document.querySelectorAll('.mutable-academic-resource').length,serviceRequests,pointerSpotlight:editor.pointerSpotlight.active(),caretMode:editor.caretModes.active(),characters:before.length,paragraphs:proof.root.querySelectorAll('.reactive-standoff-flow').length,sync:stats(sync),settled:stats(settled),queuedCaret:stats(queued),frame:stats(frames),snapshots,statusReads,vaultRows:proof.root.querySelectorAll('.flint-tree-document').length,restored:mount.captureText()===before};
+   return {rawSamples:${process.env.BENCHMARK_CELL_QUALIFICATION==='1'||process.env.SCROLLSPACE_COMPARE==='1'}?{sync,settled,frames,queued}:undefined,argumentWork:argUI?Object.fromEntries(Object.keys(argBefore).map(k=>[k,argUI[k]-argBefore[k]])):null,diagramWork:graphUI?{generations:graphUI.generations-uiBefore.generations,renders:graphUI.renders-uiBefore.renders}:null,graphWork:graph?Object.fromEntries(Object.entries(graph.diagnostics).map(([k,v])=>[k,v-graphBefore[k]])):null,lerOpen:!!document.querySelector('.ler-instrument'),lerReads:proof.lerReads??0,lerSearches:proof.lerSearches??0,webViews:document.querySelectorAll('.web-resource-card').length,workerStarts,academicViews:document.querySelectorAll('.mutable-academic-resource').length,serviceRequests,pointerSpotlight:editor.pointerSpotlight.active(),caretMode:editor.caretModes.active(),characters:before.length,paragraphs:proof.root.querySelectorAll('.reactive-standoff-flow').length,sync:stats(sync),settled:stats(settled),queuedCaret:stats(queued),frame:stats(frames),snapshots,statusReads,vaultRows:proof.root.querySelectorAll('.flint-tree-document').length,restored:mount.captureText()===before};
  })()`);
  if(process.env.LIMINAL_MATRIX!==undefined)await (await import('./qualify-liminal-flint.mjs')).qualifyLiminal({
    evaluate,sampleTyping,send,sessionId,artifacts,count:Number(process.env.LIMINAL_MATRIX)
@@ -257,7 +269,29 @@ try{
  }
  const metricsBefore=qualify?await metrics():undefined;
  const stopTrace=process.env.BENCHMARK_CELL_TRACE==='1' ? await (await import('../experiments/lightweight-cells/qualification/trace.mjs')).traceTyping(socket,send,samplesPerTrial) : undefined;
+ if (process.env.BENCHMARK_SCROLLSPACE === '1') {
+   const {enterScrollspace} = await import('./qualify-scrollspace.mjs');
+   await enterScrollspace({evaluate,wait});
+ }
+ const scrollspaceComparison = process.env.SCROLLSPACE_COMPARE === '1';
+ if (scrollspaceComparison) {
+   const {monitorVaultRows}=await import('./qualify-scrollspace.mjs');
+   await evaluate('('+instrument.toString()+')();('+monitorVaultRows.toString()+')()');
+ }
  const result=await sampleTyping();
+ if (scrollspaceComparison) {
+   result.work = await evaluate('proof.finishCounters()');
+   result.vaultWork = await evaluate('proof.finishVaultRows()');
+   if (process.env.BENCHMARK_VAULT_SIZE) assert.equal(result.vaultWork.rows,Number(process.env.BENCHMARK_VAULT_SIZE));
+   assert.equal(result.vaultWork.calls.length,0);
+   assert.equal(result.vaultWork.updates,0);
+   assert.equal(result.work.referenceRebuilds,0);
+   assert.equal(result.work.boundedInlineCommits,result.rawSamples.sync.length);
+   assert.equal(result.work.projectionRebuilds,0);
+   assert.equal(result.work.unrelatedAnnotationReads,0);
+   assert.equal(result.work.unrelatedPayloadReads,0);
+   result.warm = await sampleTyping();
+ }
  if(stopTrace)await writeFile(path.join(artifacts,'trace.json'),JSON.stringify(await stopTrace()));
  if(qualify){
    result.environment={browser:(await send('Browser.getVersion')).product,runtime:process.version,production};
@@ -348,6 +382,11 @@ try{
  await evaluate(`for(let i=0;i<${[...burst].length};i++)proof.editor.repository.undo()`);
  assert.equal(await evaluate('proof.mount.captureText()'),before);
  console.log('Real Chrome character input and undo: passed');
+ if (process.env.SCROLLSPACE_QUALIFY === '1') {
+   const {qualifyScrollspace} = await import('./qualify-scrollspace.mjs');
+   await qualifyScrollspace({evaluate,wait,send,sessionId,artifacts});
+ }
+
  if(process.env.BENCHMARK_LIMINAL==='1'){
    async function clickNote(label, anchor, head) {
      const point=await evaluate(`(()=>{

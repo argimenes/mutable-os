@@ -1,3 +1,4 @@
+import { createScrollspace } from "../features/scrollspace/presentation";
 import { createEffect, onCleanup, onMount, untrack } from "solid-js";
 import type { PlacementKey } from "../block-tree/types";
 import type { ReactiveEditor } from "../reactive-editor/editor";
@@ -25,6 +26,8 @@ export function TransientDocumentView(props: {
   bookmark(): DocumentViewBookmark | undefined;
   remember(value: DocumentViewBookmark): void;
   selected?: boolean;
+  flint?: boolean;
+  registerScrollspace?(mode: ReturnType<typeof createScrollspace>): () => void;
 }) {
   const editor = props.editor, parent = useReactiveView();
   const session = useDocumentSession();
@@ -118,10 +121,25 @@ export function TransientDocumentView(props: {
     releaseProjection?.();
     if (!session) editor.disposeView(projection);
   });
-  return <ReactiveViewProvider editor={editor} projection={projection} coordinates={parent.coordinates} activity={parent.activity}>
-    <section class="reactive-document-occurrence" data-document-view={projection.viewId}>
-      <DocumentStyleBar editor={editor} scopeKey={projection.state.rootKey} />
-      <div class="reactive-document-occurrence__content" ref={host => onMount(() => onCleanup(editor.pointerSpotlight.mount(host, () => parent.coordinates?.scale() ?? 1)))}><DocumentTabContext.Provider value={undefined}><BlockOutlet nodeKey={projection.state.rootKey} /></DocumentTabContext.Provider></div>
+  const spatial = props.flint && editor.features.scrollspace && session
+    ? createScrollspace(editor, session, parent.coordinates) : undefined;
+  if (spatial && props.registerScrollspace) onCleanup(props.registerScrollspace(spatial));
+  const coordinates = spatial?.coordinates ?? parent.coordinates;
+  const content = () => <DocumentTabContext.Provider value={undefined}><BlockOutlet nodeKey={projection.state.rootKey} /></DocumentTabContext.Provider>;
+  return <ReactiveViewProvider editor={editor} projection={projection} coordinates={coordinates} activity={parent.activity}>
+    <section class="reactive-document-occurrence" classList={{ "scrollspace-active": spatial?.active(), "scrollspace-previewing": !!spatial?.preview() }} data-document-view={projection.viewId}>
+      <DocumentStyleBar scrollspace={spatial} editor={editor} scopeKey={projection.state.rootKey} />
+      <div class="reactive-document-occurrence__content" inert={!!spatial?.preview()} tabindex={spatial?.active() ? 0 : undefined}
+        role={spatial?.active() ? 'region' : undefined}
+        title={spatial?.active() ? 'Drag the background to pan. Alt-wheel zooms around the pointer.' : undefined}
+        aria-label={spatial?.active() ? 'Scrollspace viewport' : undefined}
+        ref={host => {
+          spatial?.attach(host);
+          onMount(() => onCleanup(editor.pointerSpotlight.mount(host, () => coordinates?.scale() ?? 1)));
+        }}>
+        {spatial ? <div class="scrollspace-world"><div class="scrollspace-paper" ref={spatial.paper}>{content()}</div></div> : content()}
+      </div>
+      {spatial?.controls()}
     </section>
     <ReactiveViewLayers editor={editor} projection={projection} />
   </ReactiveViewProvider>;

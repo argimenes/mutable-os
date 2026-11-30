@@ -116,6 +116,7 @@ export function documentApplicationCapabilities(editor: ReactiveEditor, scope: F
       navigationTabs.set(props.nodeKey, navigation);
       const [navigationRevision, setNavigationRevision] = createSignal(0);
       const detachment = appId === "flint" ? retainedSessions?.detachment : undefined;
+      const scrollspaceTabs = new Map<string, { eligible(): boolean; active(): boolean; toggle(): void }>();
       const tabSession = (key: string) => detachment?.forSlot(props.nodeKey,key);
       const detachedTab = (key: string) => detachment?.detached(tabSession(key)) ?? false;
       const liveViews = new Map<string, BlockTreeProjection>();
@@ -131,7 +132,8 @@ export function documentApplicationCapabilities(editor: ReactiveEditor, scope: F
             const key = (menu?.data as { documentTab?: string } | undefined)?.documentTab ?? activeTab();
             const session=key&&tabSession(key), detached=key&&detachedTab(key);
             const reason=detachment && !detached ? detachment.reason(session||undefined) : undefined;
-            return [...tabOrientationMenu(editor, row()?.key), { label: 'Export Document', disabled: !key || !tabId(key), run: () => {
+            const spatial = key && key === activeTab() ? scrollspaceTabs.get(key) : undefined;
+            return [...(spatial?.eligible() ? [{ label: spatial.active() ? "Return to Flint" : "Open in Scrollspace", run: spatial.toggle }] : []), ...tabOrientationMenu(editor, row()?.key), { label: 'Export Document', disabled: !key || !tabId(key), run: () => {
               guard(); const id = key && tabId(key);
               if (!id) throw new Error('The Document is no longer available.');
               return exportDocument(editor, id, {vault: selectedVault()?.root, viewId: editor.node(key!)?.viewId, current: () => mounted && !!key && tabId(key) === id});
@@ -145,7 +147,8 @@ export function documentApplicationCapabilities(editor: ReactiveEditor, scope: F
         const placement = () => resolve(target.documentId)?.placement;
         return <Show when={placement()} keyed fallback={<p role="status">Document unavailable: {target.documentId}. Its canonical source is missing or ambiguous.</p>}>{source =>
           (() => {
-            const contents = () => <TransientDocumentView editor={editor} placement={source} selected={activeTab() === target.tabKey}
+            const contents = () => <TransientDocumentView editor={editor} placement={source} flint={appId === "flint"}
+              registerScrollspace={mode => { scrollspaceTabs.set(target.tabKey, mode); return () => scrollspaceTabs.delete(target.tabKey); }} selected={activeTab() === target.tabKey}
               onProjection={view => { liveViews.set(target.tabKey, view); setViewRevision(n => n + 1); return () => { if(liveViews.get(target.tabKey)===view) { liveViews.delete(target.tabKey); setViewRevision(n => n + 1); } }; }}
               bookmark={() => bookmarks.get(target.tabKey)} remember={value => bookmarks.set(target.tabKey, value)} />;
             return retainedSessions ? <RetainedDocumentHost ownerKey={props.nodeKey} slotKey={target.tabKey}

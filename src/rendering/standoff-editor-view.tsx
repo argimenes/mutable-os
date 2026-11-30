@@ -838,7 +838,14 @@ function NativeStandoffEditorView(props: BlockViewProps & {inline?:boolean}) {
       observer.observe(surface);
     }
     if (typeof IntersectionObserver !== "undefined") {
-      visibilityObserver = new IntersectionObserver(entries => { const visible = entries[0]?.isIntersecting ?? false; caretSurface?.visible(visible && (!activity || activity().visible)); if (visible !== searchVisible) { searchVisible = visible; scheduleMeasure(); } });
+      visibilityObserver = new IntersectionObserver(entries => {
+        const visible = entries[0]?.isIntersecting ?? false;
+        caretSurface?.visible(visible && (!activity || activity().visible));
+        if (visible !== searchVisible) {
+          searchVisible = visible;
+          if (!coordinates?.scaledScrollport?.() || editor.decorations.nodes[props.nodeKey]?.length) scheduleMeasure();
+        }
+      });
       visibilityObserver.observe(surface);
     }
     scheduleMeasure();
@@ -852,7 +859,9 @@ function NativeStandoffEditorView(props: BlockViewProps & {inline?:boolean}) {
   });
 
   createEffect(() => {
-    coordinates?.scale();
+    // In a uniformly scaled scrollport the flow and its SVG share one transform.
+    // Local fragments survive camera zoom. Exclusion controls clip in client space.
+    if (!coordinates?.scaledScrollport?.() || editor.decorations.nodes[props.nodeKey]?.some(d => d.excludable)) coordinates?.scale();
     editor.effects.track();
     rendering.layout();
     rendering.layoutClasses();

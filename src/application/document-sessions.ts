@@ -23,6 +23,14 @@ export class DocumentHostBinding {
   get ownerKey() { return this.port?.ownerKey ?? this.initial.ownerKey; }
   get slotKey() { return this.port?.slotKey ?? this.initial.slotKey; }
   get windowId() { return this.port?.windowId ?? this.initial.windowId; }
+  /** Projection-level tools outside the paper use this to resolve text geometry.
+   * Window and toolbar geometry continue to use the host coordinate frame. */
+  private contentFrame = createSignal<LocalCoordinates>();
+  get contentCoordinates() { return this.contentFrame[0]() ?? this.coordinates; }
+  useContentCoordinates(frame: LocalCoordinates) {
+    this.contentFrame[1](frame);
+    return () => { if (this.contentFrame[0]() === frame) this.contentFrame[1](undefined); };
+  }
   readonly coordinates: LocalCoordinates;
   private initial: { ownerKey: string; slotKey: string; windowId: string };
   constructor(ownerKey: string, slotKey: string, windowId: string, coordinates: LocalCoordinates) {
