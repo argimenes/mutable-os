@@ -1,3 +1,4 @@
+import { canCreateFirstPage, createFirstPage } from './document-pages';
 import {prepareImage} from '../block-tree/media-authoring';
 import {canvasPreviewDto} from '../block-tree/note-authoring';
 import {prepareTabs,tabPanel} from '../block-tree/compound-authoring';
@@ -159,25 +160,9 @@ export function blockMenuItems(editor: ReactiveEditor, key: NodeKey,capturedActi
       if (!ancestor("indented-list-block")) items.push({ label: "Convert to list", run: () => convert(listShell(), 0) });
       items.push(unavailable("Convert to pocket", "This action is a no-op in the original source; existing pocket controls are available."));
     }
-    const containsPage = (key: NodeKey): boolean => {
-      const current = editor.node(key);
-      return !!current && (["page-block", "document-tab-row-block"].includes(current.viewType)
-        || current.children.some(containsPage));
-    };
-    const canConvertDocumentToPage = () => !!document && !!editor.node(document.key)
-      && !editor.blockQueries.ancestors(document.key).some(item => item.viewType === "page-block")
-      && !containsPage(document.key);
-    if (document && canConvertDocumentToPage()) items.push({ label: "Convert to page", run: () => {
-      // Page conversion is document-wide, including when invoked inside a grid or margin.
-      // Check again because the menu may have been opened before another conversion.
-      if (!canConvertDocumentToPage()) return;
-      editor.commands.transaction("Convert Document to Page", () => {
-        const children = editor.commands.childrenOf(document.key);
-        const row = editor.commands.insert(prepareTabs([{label:'Page 1',content:[]}],undefined,true), { kind: "at", parentKey: document.key, index: 0 });
-        const tab = editor.commands.childrenOf(row)[0];
-        const page = editor.commands.childrenOf(tab)[0];
-        children.forEach((child, index) => editor.commands.move(child, { kind: "at", parentKey: page, index }));
-      });
+    if (document && canCreateFirstPage(editor, document)) items.push({ label: "Convert to page", run: () => {
+      if (!canCreateFirstPage(editor, document)) return;
+      editor.commands.transaction("Convert Document to Page", () => createFirstPage(editor, document));
       const target = editor.nodeForPlacementInView(node.placementKey, node.viewId);
       if (target) focus(target.key);
     } });

@@ -20,21 +20,33 @@
   background: color-mix(in srgb, currentColor 4%, Canvas); color: CanvasText;
 }
 .liminal-principal .liminal-open { max-height: 100% }
-.liminal-panel > header, .liminal-item > header, .liminal-size { display: flex; gap: .3em; align-items: center; font: 12px/1.4 system-ui }
+.liminal-panel > header, .liminal-size { display: flex; gap: .3em; align-items: center; font: 12px/1.4 system-ui }
 .liminal-panel > header input { flex: 1; min-width: 0; background: transparent; border: 0; color: inherit; font: bold 13px system-ui }
-.liminal-body { overflow: auto; flex: 1; min-height: 0; overscroll-behavior: contain }
+.liminal-body { display: flex; flex-direction: column; overflow: auto; flex: 1; min-height: 0; overscroll-behavior: contain }
 .liminal-size input { width: 5em; max-width: 50% }
-.liminal-item { padding: .45em }
-.liminal-selected { box-shadow: inset 3px 0 currentColor }
-.liminal-marker { font: bold .75em system-ui; vertical-align: super; cursor: pointer }
+.liminal-item { flex: none; padding: .12em .25em }
+.liminal-item[data-liminal-note] { display: grid; grid-template-columns: minmax(1.6em, auto) minmax(0, 1fr) auto; align-items: baseline }
+.liminal-backlink { grid-area: 1 / 1; justify-self: start; align-self: start; background: transparent; color: inherit; border: 0; padding: .25em; font-family: inherit; font-size: .75em; line-height: 1.2; cursor: pointer }
+.liminal-selected .liminal-backlink { font-weight: bold }
+.liminal-backlink:hover:enabled { text-decoration: underline }
+.liminal-backlink:disabled { cursor: default }
+.liminal-text { grid-area: 1 / 2; min-width: 0 }
+.liminal-note-options { grid-column: 3; grid-row: 1; font: 12px/1.4 system-ui }
+.liminal-note-options[open] { grid-column: 1 / -1; grid-row: 2 }
+.liminal-note-options summary { width: fit-content; margin-inline-start: auto; cursor: pointer; list-style: none }
+.liminal-note-options > div { display: flex; flex-wrap: wrap; align-items: center; gap: .35em }
+.liminal-write { flex: 1 0 2em; width: 100%; text-align: start; padding: .25em; background: transparent; border: 0; color: inherit; font: inherit; cursor: text }
+.liminal-south .liminal-body::before { content: ""; margin-block: .35em; width: min(12em, 45%); border-top: 1px solid currentColor }
+.reactive-standoff-flow > .liminal-marker { display: inline-block; vertical-align: super; font: inherit; font-size: .7em; line-height: 1; color: inherit; border: 0; padding: 0; margin: 0; min-width: 0; background: transparent; cursor: pointer; user-select: none }
+.liminal-marker::before { content: attr(data-label) }
+.liminal-marker:hover, .liminal-marker:focus-visible { text-decoration: underline }
 @media (prefers-reduced-motion: no-preference) {
   .liminal-east,.liminal-west { animation: liminal-width .13s ease-out }
   .liminal-north,.liminal-south { animation: liminal-height .13s ease-out }
   @keyframes liminal-width { from { transform: scaleX(.9); opacity: .5 } }
   @keyframes liminal-height { from { transform: scaleY(.9); opacity: .5 } }
 }
-.liminal-item > header { flex-wrap: wrap }
-.liminal-item > header select { max-inline-size: 100% }
+.liminal-note-options select { max-inline-size: 100% }
 .liminal-picker { max-inline-size: min(32rem,90vw); max-block-size: 70vh; overflow: auto }
 .liminal-picker header { display: flex; justify-content: space-between; gap: 1rem }
 .liminal-picker ul { list-style: none; padding: 0 }

@@ -26,8 +26,7 @@ const source={...text('p','Michelangelo wrote to Florence.'),standoffProperties:
   {id:'first',type:anchorType,value:'note',start:0,end:1},{id:'second',type:anchorType,value:'note',start:30,end:30,isZeroWidth:true}]};
 function dto(edge:string):ExistingBlockDto {return {id:'resource',type:'document-block',children:[{id:'page',type:'page-block',
   children:[source],relation:{['liminal:'+edge]:space}}],relation:{'liminal:north':{id:'abstract',type:'container-block',
-    metadata:{title:'Abstract'},children:[{id:'document-note',type:'container-block',metadata:{liminalNote:true},
-      children:[text('summary','Document level evidence.',['codex/entity-reference'])]}]}}};}
+    metadata:{title:'Abstract'},children:[{...text('document-note','Document level evidence.',['codex/entity-reference']),metadata:{liminalNote:true}}]}}};}
 
 it('extracts and retrieves owned notes through saved SQLite, preserves semantic identity after moving and enforces exclusion',async()=>{
   const db=new Database(':memory:');
@@ -46,7 +45,7 @@ it('extracts and retrieves owned notes through saved SQLite, preserves semantic 
       reconcile(db,saved,{path,contentHash:saved.contentHash},baseline(db,'resource'));
       const sql=await sqlSavedFacts(db,{resourceId:'resource',path,byteHash:saved.contentHash,policy:DEFAULT_POLICY});
       expect(sql.facts.mentions).toEqual(live.mentions);
-      expect(live.mentions.map(m=>m.ranges[0].blockId).sort()).toEqual(['comment','summary']);
+      expect(live.mentions.map(m=>m.ranges[0].blockId).sort()).toEqual(['comment','document-note']);
       const annotations=sql.facts.annotations.filter(a=>a.blockId==='comment');
       expect(annotations.map(a=>a.type)).toEqual(types);
       expect(sql.facts.annotations.find(a=>a.blockId==='p'&&a.start===30)?.end).toBe(30);

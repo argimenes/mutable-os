@@ -1,3 +1,4 @@
+import { clearNoteIdentity, isNote, noteMergeMessage } from '../features/liminal/model';
 import {contentLength,inlineSlice,normalizeInline,clipCompactProperties} from "./inline-sequence";
 import { isReadingRelation, removedReadingOperations } from './inline-alternative';
 import { clipProperties } from '../interchange/ranges';
@@ -45,6 +46,7 @@ export function planCrossTextEdit(source: RepositoryState, segments: CrossTextSe
   }
   records.forEach((content, index) => {
     const segment = segments[index];
+    if (index > 0 && isNote(content.payload)) throw Error(noteMergeMessage);
     if (parent.children[firstIndex + index] !== segment.placementKey || (index > 0 && segment.start !== 0) || (index < records.length - 1 && segment.end !== contentLength(content))) throw new Error("Replacement cannot skip paragraphs or cross structural boundaries");
     if ((evidence?evidence.referenceCount(content.key):counts.get(content.key)) !== 1) throw new Error("Detach shared/transcluded paragraphs before replacing across Blocks");
     if (!index) return;
@@ -89,6 +91,7 @@ export function planCrossTextEdit(source: RepositoryState, segments: CrossTextSe
     content.inlineRevision++; content.revision++;
     if (i === 0) { content.ownedRelations = relations; if (Object.keys(relations).length) content.wireRelation = "present"; }
     else {
+      clearNoteIdentity(content.payload);
       content.payload.id = createBlockId(); content.children = []; content.ownedRelations = {}; content.opaqueRelations = {};
       content.wireChildren = "omitted"; content.wireRelation = "omitted";
     }

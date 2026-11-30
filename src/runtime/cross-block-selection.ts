@@ -101,7 +101,10 @@ export class CrossBlockSelection {
     return this.publish(this.position(segments[0].nodeKey,0),this.position(segments.at(-1)!.nodeKey,segments.at(-1)!.end),segments);
   }
   set(anchor: ViewPosition, head: ViewPosition): boolean {
-    if (!this.enabled()) return false;
+    return this.enabled() && this.restoreRange(anchor, head);
+  }
+  /** Restore an existing authored passage without changing the selection gesture preference. */
+  restoreRange(anchor: ViewPosition, head: ViewPosition): boolean {
     const segments = this.resolveParagraphs(anchor, head);
     this.documentKeys = undefined;
     return this.publish(anchor, head, segments);

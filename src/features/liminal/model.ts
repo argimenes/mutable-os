@@ -1,3 +1,18 @@
+import type { JsonObject } from '../../block-tree/types';
+
+export const isNote = (payload: JsonObject | undefined) => (payload?.metadata as JsonObject | undefined)?.liminalNote === true;
+
+// Paragraph continuations inherit formatting. Only the original block owns the note identity.
+export function clearNoteIdentity(payload: JsonObject) {
+  if (!isNote(payload)) return;
+  const metadata = {...payload.metadata as JsonObject};
+  delete metadata.liminalNote;
+  delete metadata.previouslyAnchored;
+  payload.metadata = metadata;
+}
+
+export const noteMergeMessage = 'Use Delete note in the note options to remove its links and paragraph together.';
+
 export const edges = ['north', 'west', 'east', 'south'] as const;
 export type LiminalEdge = typeof edges[number];
 export const edgeTitles: Record<LiminalEdge, string> = {
@@ -16,6 +31,10 @@ export function noteLabel(ordinal: number, alphabetic: boolean) {
   return label;
 }
 
+export function isPage(type: string | undefined) {
+  return type === 'page-block' || type === 'fixed-size-page-block';
+}
+
 export function isSpaceOwner(type: string | undefined) {
-  return type === 'page-block' || type === 'fixed-size-page-block' || type === 'document-block';
+  return isPage(type) || type === 'document-block';
 }

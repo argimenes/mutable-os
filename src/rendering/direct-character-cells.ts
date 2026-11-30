@@ -65,7 +65,12 @@ export class DirectCharacterCells {
       entry.element.remove();
       this.entries.delete(key);
     }
-    let cursor = this.flow.firstChild;
+    const hasControls = this.flow.hasAttribute('data-inline-markers');
+    const nextCell = (node: ChildNode | null) => {
+      while (hasControls && node instanceof Element && node.classList.contains('liminal-marker')) node = node.nextSibling;
+      return node;
+    };
+    let cursor = nextCell(this.flow.firstChild);
     let fragment: DocumentFragment | undefined;
     const flush = () => {
       if (!fragment) return;
@@ -76,7 +81,7 @@ export class DirectCharacterCells {
       const kind = cell.slot ? "slot" : cell.image ? "image" : cell.alternative ? "alternative" : "text";
       let entry = this.entries.get(cell.key);
       if (entry && entry.kind !== kind) {
-        if (cursor === entry.element) cursor = cursor.nextSibling;
+        if (cursor === entry.element) cursor = nextCell(cursor.nextSibling);
         entry.releaseSlot?.(); entry.alternative?.dispose(); entry.releaseAsset?.();
         entry.element.remove();
         this.entries.delete(cell.key);
@@ -166,7 +171,7 @@ export class DirectCharacterCells {
         (fragment ??= document.createDocumentFragment()).appendChild(element);
       } else {
         flush();
-        if (element === cursor) cursor = cursor.nextSibling;
+        if (element === cursor) cursor = nextCell(cursor.nextSibling);
         else this.flow.insertBefore(element, cursor);
       }
     }
@@ -175,7 +180,7 @@ export class DirectCharacterCells {
       this.addresses.splice(0, this.addresses.length, cells.map(c => this.entries.get(c.key)!.element), cells.map(c => c.slot || c.image ? 1 : c.text.length));
     }
     // Drop any browser-inserted trailing nodes after canonical text is committed.
-    if (structureChanged) while (cursor) { const next = cursor.nextSibling; cursor.remove(); cursor = next; }
+    if (structureChanged) while (cursor) { const next = nextCell(cursor.nextSibling); cursor.remove(); cursor = next; }
   }
 
   /** Compact plain text has immutable keyed text nodes. Only inserted text and

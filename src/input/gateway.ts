@@ -1,3 +1,4 @@
+import { isNote, noteMergeMessage } from '../features/liminal/model';
 import { editorInputBoundary } from '../runtime/editor-input';
 import { passiveElement } from '../runtime/passive-presentation';
 import { openBlockContextMenu } from "../runtime/open-block-context-menu";
@@ -145,7 +146,7 @@ export class InputGateway {
 
   private scopes(event: Event) {
     if(passiveElement(event.target))return [];
-    if (event.target instanceof Element && event.target.closest('[data-block-selection-handle], [data-block-selection-inspector], [data-candidate-exclusion], [data-table-controls]')) return [];
+    if (event.target instanceof Element && event.target.closest('[data-block-selection-handle], [data-block-selection-inspector], [data-candidate-exclusion], .liminal-marker, [data-table-controls]')) return [];
     const resolved = this.mounts.resolveEvent(event);
     if (!resolved || resolved.handle.composing || resolved.handle.inputPolicy === "opaque-widget" || (event.target instanceof Element && event.target.closest('[data-bindings-window], [role="dialog"]'))) return [];
     return resolved.handle.inputPolicy === "standoff" ? ["editor/standoff", "editor"] : ["editor"];
@@ -254,7 +255,7 @@ export class InputGateway {
         if (previous) {
           if (event.cancelable) event.preventDefault();
           event.stopPropagation();
-          const reason = modeJoinError(previous.payload, node.payload);
+          const reason = isNote(node.payload) ? noteMergeMessage : modeJoinError(previous.payload, node.payload);
           if (reason) { this.notice(reason); return; }
           if (node.inlineContent.length === 0) {
             this.focus.clearRemoved(resolved.nodeKey);
@@ -266,7 +267,7 @@ export class InputGateway {
             queueMicrotask(() => this.focus.request(previous.key, { reason: "backspace-boundary", caret: "end" }));
             return;
           }
-          if (previous.inlineContent.length === 0) {
+          if (previous.inlineContent.length === 0 && !isNote(previous.payload)) {
             this.commands.remove(previous.key);
             queueMicrotask(() => {
               this.focus.request(resolved.nodeKey, { reason: "remove-empty-previous" });
@@ -292,7 +293,7 @@ export class InputGateway {
         if (next) {
           if (event.cancelable) event.preventDefault();
           event.stopPropagation();
-          const reason = modeJoinError(node.payload, next.payload);
+          const reason = isNote(next.payload) ? noteMergeMessage : modeJoinError(node.payload, next.payload);
           if (reason) { this.notice(reason); return; }
           if (next.viewType !== "standoff-editor-block") {
             queueMicrotask(() => this.focus.request(next.key, { reason: "delete-boundary", caret: "start" }));

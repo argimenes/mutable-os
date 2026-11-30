@@ -167,9 +167,11 @@ server TypeScript; frontend changes reload automatically.
 
 ## Using Liminal Spaces in Flint
 
-Open **Document notes** or **Page notes** and choose an edge. Use the panel’s **+** to write an independent note. To attach a note to text, place the caret or select a passage, open its context menu and choose **Add note to page** or **Add note to document**. Choose a named space to create a note, or **Associate with existing note…** to search for one.
+On the active Page, place the caret or select a passage. Click **F+** for a footnote, **H+** for a headnote, **L+** for a left note or **R+** for a right note. Type in the regular TextBlock that opens in the chosen space. In older Documents without Pages, the first note button places the existing content on **Page 1** and adds the note. One Undo restores the original layout.
 
-Click a numbered marker at the end of a paragraph to open its note. **Go to passage** returns to the selected referent. For a note with several referents, use the arrows to cycle through them or open **Referent … of …** to choose by Page and excerpt. Side panels offer **Near passages** to align notes with their sources.
+The source shows a clickable superscript such as **F1**, **H1**, **L1** or **R1**. It takes up its own width at the caret or immediately after the selected text. A selection spanning paragraphs has one marker at its end in reading order. Each space numbers its notes independently on each Page. Click a marker to open the note, or click the number beside the note to return to the passage you came from.
+
+For unnumbered prose, open **Page notes**, choose an edge and click the writing space below its paragraphs. The panel’s **+** creates an independent note. To link another passage to a note, select the passage and choose **Add note to page → Associate with existing note…** from the context menu. Each separate passage has its own superscript. Open **⋯** beside the note to choose a referent or manage its links. Side panels offer **Near passages** to align notes with their sources.
 
 **Remove referent** detaches one passage and keeps the note. **Delete note…** removes the note and its associations together after confirmation. Both actions support Undo. Save authored changes with **Command-S** or **Control-S** in the active Document. Folding a panel or choosing another referent changes only the current view.
 

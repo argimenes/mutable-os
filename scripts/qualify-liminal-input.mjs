@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {writeFile} from 'node:fs/promises';
 import path from 'node:path';
 
-export async function qualifyInput({evaluate,send,sessionId,artifacts}) {
+export async function qualifyInput({evaluate,send,sessionId,artifacts,sampleTyping}) {
   const input=(method,params)=>send(method,params,sessionId);
   const start=await evaluate('proof.noteMount.captureText()');
   await input('Input.imeSetComposition',{text:'漢',selectionStart:1,selectionEnd:1});
@@ -18,26 +18,36 @@ export async function qualifyInput({evaluate,send,sessionId,artifacts}) {
   await evaluate('proof.editor.repository.redo()');
   assert.equal(await evaluate('proof.noteMount.captureText()'),committed);
 
-  const collision=await evaluate(`(()=>{
-    const m=proof.mount, flow=m.focusElement, surface=flow.closest('.reactive-standoff-surface');
-    const result={tested:0,overlaps:0};
-    const marker=document.createElement('button');marker.className='liminal-marker';marker.textContent='12';
-    marker.style.cssText='position:absolute;pointer-events:auto;margin:0;padding:0';
-    surface.append(marker);
-    try {
-      const origin=surface.getBoundingClientRect();
-      for(let i=6;i<90;i+=4){
-        const a=m.inlineBoundary(i), b=m.inlineBoundary(i+1),range=document.createRange();
-        range.setStart(a.node,a.offset);range.setEnd(b.node,b.offset);
-        const next=[...range.getClientRects()].find(r=>r.width>0&&r.height>0);if(!next)continue;
-        marker.style.left=(next.left-origin.left)+'px';marker.style.top=(next.top-origin.top-marker.offsetHeight/2)+'px';
-        const r=marker.getBoundingClientRect();result.tested++;
-        if(r.left<next.right&&r.right>next.left&&r.top<next.bottom&&r.bottom>next.top)result.overlaps++;
-      }
-      result.markerWidth=marker.offsetWidth;return result;
-    } finally {marker.remove();}
+  const inlineMarker=await evaluate(`(()=>{
+    const flow=proof.mount.focusElement, marker=flow.querySelector('.liminal-marker');
+    const next=marker.nextElementSibling, range=document.createRange();
+    range.selectNodeContents(next);
+    const letter=range.getBoundingClientRect(), mark=marker.getBoundingClientRect();
+    const boundary=proof.mount.inlinePoint(next.firstChild,0);
+    const overlap=mark.left<letter.right && letter.left<mark.right && mark.top<letter.bottom && letter.top<mark.bottom;
+    return {label:marker.dataset.label,boundary,width:mark.width,overlap,editable:marker.isContentEditable};
   })()`);
-  assert.ok(collision.tested>0);
+  assert.equal(inlineMarker.label,'R1');
+  assert.equal(inlineMarker.boundary,100);
+  assert.ok(inlineMarker.width>0 && !inlineMarker.overlap && !inlineMarker.editable);
+  const sourceText=await evaluate('proof.mount.captureText()');
+  await evaluate('proof.editor.focus.request(proof.text.key);proof.mount.restoreInlineSelection({anchor:100,head:100})');
+  await input('Input.insertText',{text:'X'});
+  assert.equal(await evaluate('proof.mount.captureText()'),[...sourceText].slice(0,100).join('')+'X'+[...sourceText].slice(100).join(''));
+  await evaluate('proof.editor.repository.undo()');
+  assert.equal(await evaluate('proof.mount.captureText()'),sourceText);
+  await evaluate('proof.mount.restoreInlineSelection({anchor:100,head:100})');
+  await input('Input.imeSetComposition',{text:'漢',selectionStart:1,selectionEnd:1});
+  await input('Input.insertText',{text:'漢'});
+  assert.equal(await evaluate('proof.mount.captureText()'),[...sourceText].slice(0,100).join('')+'漢'+[...sourceText].slice(100).join(''));
+  await evaluate('proof.editor.repository.undo();proof.mount.restoreInlineSelection({anchor:99,head:99})');
+  const markedTyping=await sampleTyping();
+  assert.ok(markedTyping.restored && !markedTyping.snapshots && !markedTyping.serviceRequests);
+  // Exercise native keyboard activation inside contenteditable, including its editor gateway.
+  assert.ok(await evaluate("(()=>{const button=proof.flow.querySelector('.liminal-marker');button.focus();return document.activeElement===button})()"),'Source marker receives keyboard focus');
+  for(const type of ['keyDown','keyUp']) await input('Input.dispatchKeyEvent',{type,key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
+    assert.equal(await evaluate("document.activeElement.closest('[data-runtime-key]')?.dataset.runtimeKey"),await evaluate("proof.noteMount.root.dataset.runtimeKey"),'Enter on the source marker focuses its note');
+  assert.equal(await evaluate('proof.mount.captureText()'),sourceText);
   const nativeHeader=await evaluate(`(()=>{const p=proof.noteMount.root.closest('.liminal-panel'),field=p.querySelector('header input');
     field.focus();field.select();return document.activeElement===field;})()`);
   assert.ok(nativeHeader);
@@ -100,7 +110,7 @@ export async function qualifyInput({evaluate,send,sessionId,artifacts}) {
   const openPicker=await evaluate(`(()=>{
     const {editor,mount,text}=proof;
     editor.focus.request(text.key);mount.restoreInlineSelection({anchor:2,head:6});
-    const action=mount.contextActions().find(a=>a.label==='Add note to document').children.find(a=>a.label==='Associate with existing note…');
+    const action=mount.contextActions().find(a=>a.label.startsWith('Add note to ')).children.find(a=>a.label==='Associate with existing note…');
     action.run();const dialog=proof.root.querySelector('dialog');return dialog?.open;
   })()`);
   assert.ok(openPicker);
@@ -109,6 +119,7 @@ export async function qualifyInput({evaluate,send,sessionId,artifacts}) {
     await new Promise(requestAnimationFrame);
     const panel=proof.root.querySelector('.liminal-east'), slider=panel.querySelector('input[type=range]');
     slider.value='370';slider.dispatchEvent(new Event('input',{bubbles:true}));
+    panel.querySelector('.liminal-note-options summary').click();
     const next=panel.querySelector('[aria-label="Next referent"]');next.focus();if(document.activeElement!==next)throw Error('Referent control did not receive focus');
     return panel.querySelector('.liminal-item button[aria-expanded]').textContent;
   })()`);
@@ -129,7 +140,18 @@ export async function qualifyInput({evaluate,send,sessionId,artifacts}) {
     summary.focus();return summary.parentElement.open;})()`);
   for(const type of ['keyDown','keyUp'])await input('Input.dispatchKeyEvent',{type,key:'Enter',code:'Enter',windowsVirtualKeyCode:13,...(type==='keyDown'?{text:'\r'}:{})});
   assert.equal(await evaluate("proof.root.querySelector('.liminal-frame > details').open"),!disclosure);
-  const results={keyboardDisclosure:true,headerFormattingShortcutPreservedRevision:true,browser:(await send('Browser.getVersion')).product,composition:composing,committed,undoAcrossFocus:true,
-    redo:true,nativeHeader,keyboardResize:{from:keyboardBefore,to:keyboardAfter},clipboard,keyboardNavigation:navigation,foldCycles:cycles,simulatedTouch:{from:touch.value,to:afterTouch,pointerCapture:await evaluate('proof.touchCapture')},markerPrototype:collision};
+  const unnumbered = await evaluate(`(async()=>{
+    const panel=proof.root.querySelector('.liminal-east');
+    panel.querySelector('.liminal-write').click();
+    await new Promise(requestAnimationFrame);
+    const key=proof.editor.focus.state.focusedKey;
+    const mount=proof.editor.mounts.get(key);
+    return panel.contains(mount?.focusElement) && !mount.focusElement.closest('[data-liminal-note]');
+  })()`);
+  assert.ok(unnumbered);
+  await input('Input.insertText',{text:'Free prose'});
+  assert.equal(await evaluate('proof.editor.mounts.get(proof.editor.focus.state.focusedKey).captureText()'),'Free prose');
+  const results={unnumbered,keyboardDisclosure:true,headerFormattingShortcutPreservedRevision:true,browser:(await send('Browser.getVersion')).product,composition:composing,committed,undoAcrossFocus:true,
+    redo:true,nativeHeader,keyboardResize:{from:keyboardBefore,to:keyboardAfter},clipboard,keyboardNavigation:navigation,foldCycles:cycles,simulatedTouch:{from:touch.value,to:afterTouch,pointerCapture:await evaluate('proof.touchCapture')},inlineMarker,markedTyping};
   await writeFile(path.join(artifacts,'input.json'),JSON.stringify(results,null,2));
 }

@@ -2,6 +2,8 @@
 
 **Accepted for current use on 29 November 2026.** The acceptance covers the authored workflows and architectural contracts below. The existing stress measurements remain the basis for performance follow-up. [Qualification report and browser evidence](LIMINAL_SPACES_REFINEMENT_AND_QUALIFICATION_REPORT.md)
 
+On 30 November 2026 the Page-only authoring interface and inline superscript references superseded the milestone’s paragraph-end marker decision. The current requirements cover placement, numbering and passage navigation. [Liminal Spaces architecture](../architecture/OVERVIEW.md#liminal-spaces)
+
 ## Accepted and demonstrated
 
 - A Document or Page owns each note space. A note retains its identity across edits and edge moves. Several standoff segments can target one note. Authors can associate existing notes, navigate by segment, remove one referent, and delete a note with its incoming associations. Authored operations participate in canonical Undo/Redo.

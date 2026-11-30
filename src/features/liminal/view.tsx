@@ -5,8 +5,8 @@ import { useReactiveView } from '../../reactive-editor/context';
 import { BlockOutlet } from '../../rendering/block-outlet';
 import { revealMatch } from '../../runtime/reveal-match';
 import type { SearchMatch } from '../../runtime/text-search';
-import { edges, edgeTitles, isSpaceOwner, noteLabel, type LiminalEdge } from './model';
-import { addNote, associateNote, removeAssociation, createSpace, slotKey, type NoteSelection } from './commands';
+import { edges, edgeTitles, isPage, isNote, noteLabel, type LiminalEdge } from './model';
+import { addSpaceParagraph, addNote, associateNote, removeAssociation, createSpace, slotKey, type NoteSelection } from './commands';
 import { noteRange, orderedSources, type NoteOccurrence } from './anchors';
 import { registerHost, type LiminalHost } from './presentation';
 import { marginalLayout } from './marginal-layout';
@@ -18,7 +18,7 @@ import './view.css';
 export function LiminalFrame(props: { ownerKey: string; children: JSX.Element }) {
   const { editor, projection, passive, coordinates } = useReactiveView();
   const node = projection.node(props.ownerKey);
-  if (!editor.features.liminalSpaces || passive || !node || !isSpaceOwner(node.viewType)) return props.children;
+  if (!editor.features.liminalSpaces || passive || !node || !isPage(node.viewType)) return props.children;
   const owner = node;
   const session = useDocumentSession();
   const root = session && projection.node(session.rootKey);
@@ -30,13 +30,14 @@ export function LiminalFrame(props: { ownerKey: string; children: JSX.Element })
   onMount(() => { window.addEventListener('pagehide', saveWorkingState); onCleanup(() => window.removeEventListener('pagehide', saveWorkingState)); });
   const [selected, select] = createSignal('');
   const [referents, setReferent] = createStore<Record<string, NoteOccurrence | undefined>>({});
+  const rememberReferent = (p: NoteOccurrence) => setReferent(p.note, {note:p.note, source:p.source, segment:p.segment});
   const [picker, setPicker] = createSignal<{selection: readonly NoteSelection[]; choices: NoteChoice[]; owners: LiminalHost[]}>();
   const [deleting, setDeleting] = createSignal('');
   const toggles = new Map<LiminalEdge, HTMLButtonElement>();
   const bodies = new Map<LiminalEdge, HTMLElement>();
   const space = (edge: LiminalEdge) => projection.node(slotKey(owner, edge));
   const title = (edge: LiminalEdge) => String((space(edge)?.payload.metadata as any)?.title || edgeTitles[edge]);
-  const members = new Map(edges.map(edge => [edge, createMemo(() => (space(edge)?.children ?? []).filter(key => (projection.node(key)?.payload.metadata as any)?.liminalNote === true))]));
+  const members = new Map(edges.map(edge => [edge, createMemo(() => (space(edge)?.children ?? []).filter(key => isNote(projection.node(key)?.payload)))]));
   const notes = (edge: LiminalEdge) => members.get(edge)!();
 
   const sources = createMemo(() => {
@@ -78,11 +79,12 @@ export function LiminalFrame(props: { ownerKey: string; children: JSX.Element })
     setOpen(edge, true);
     if (!noteId) return;
     select(noteId);
-    if (referent) setReferent(noteId, referent);
+    if (referent) rememberReferent(referent);
     const key = notes(edge).find(k => projection.node(k)?.payload.id === noteId);
     if (key) queueMicrotask(() => {
       if (!panels[edge].open || selected() !== noteId) return;
-      const target = projection.node(key)?.children[0] ?? key;
+      const note = projection.node(key);
+      const target = note?.viewType === 'standoff-editor-block' ? key : note?.children[0] ?? key;
       editor.focus.request(target, { reason: 'open-note' });
       editor.mounts.get(target)?.root.scrollIntoView?.({block: 'nearest'});
     });
@@ -93,7 +95,7 @@ export function LiminalFrame(props: { ownerKey: string; children: JSX.Element })
     reveal(edge, id);
   };
   function choices() {
-    const ownerLabel = owner.viewType === 'document-block' ? 'Document' : 'Page';
+    const ownerLabel = 'Page';
     return edges.flatMap(edge => notes(edge).map(key => ({ownerKey:owner.key, ownerLabel, key, edge, space:title(edge), text:noteText(editor,key),
       count:sources().get(String(projection.node(key)?.payload.id))?.length ?? 0})));
   }
@@ -105,7 +107,19 @@ export function LiminalFrame(props: { ownerKey: string; children: JSX.Element })
   function pick(selection: readonly NoteSelection[], owners: LiminalHost[]) {
     setPicker({selection, owners, choices:owners.flatMap(host=>host.choices())});
   }
-  const host: LiminalHost = { owner, title, reveal, add, pick, choices, associate, isOpen: edge => panels[edge].open, ordinal: id => ordering().get(id) };
+  const endpoints = createMemo(() => {
+    const map = new Map<string, Map<string, NoteOccurrence>>();
+    for (const links of sources().values()) for (const link of links) {
+      let segments = map.get(link.source);
+      if (!segments) map.set(link.source, segments = new Map());
+      segments.set(link.segment, link);
+    }
+    return map;
+  });
+  const host: LiminalHost = { passage: (id, source, segment) => {
+    const link = endpoints().get(source)?.get(segment);
+    return link?.note === id ? link : undefined;
+  }, owner, title, reveal, add, pick, choices, associate, isOpen: edge => panels[edge].open, ordinal: id => ordering().get(id) };
   onCleanup(registerHost(editor, host));
   onCleanup(() => {
     generation++;
@@ -151,7 +165,7 @@ export function LiminalFrame(props: { ownerKey: string; children: JSX.Element })
     (details && !details.open ? details.querySelector('summary') : button)?.focus({ preventScroll: true });
   }
   async function go(p: NoteOccurrence) {
-    setReferent(p.note, p);
+    rememberReferent(p);
     const token = ++generation;
     const find = () => noteRange(editor, p.source, p.segment, p.note);
     let a = find();
@@ -163,11 +177,27 @@ export function LiminalFrame(props: { ownerKey: string; children: JSX.Element })
     a = find();
     if (!a || !current()) return;
     const {start: from, end: to} = a;
+    editor.crossText.clear();
     editor.focus.request(p.source, {reason: 'note-anchor'});
     editor.mounts.get(p.source)?.restoreInlineSelection?.({anchor: from, head: to});
     clearHighlight();
-    if (to > from) {
-      editor.decorations.attachRanges(timerOwner, [editor.textRanges.snapshot(p.source, from, to)]);
+    const ranges = (p.parts ?? [p]).flatMap(part => {
+      const range = noteRange(editor, part.source, part.segment, p.note);
+      return range ? [{key:part.source, ...range}] : [];
+    });
+    if (ranges.length > 1) {
+      const first = ranges[0], last = ranges[ranges.length - 1];
+      if (first.key === last.key) {
+        editor.mounts.get(first.key)?.restoreInlineSelection?.({anchor:first.start, head:last.end});
+      } else try {
+        editor.crossText.restoreRange(editor.crossText.position(first.key, first.start), editor.crossText.position(last.key, last.end));
+      } catch {
+        // The saved paragraphs may have moved to different lists. Their individual
+        // highlights remain valid even when a contiguous selection is unavailable.
+      }
+    }
+    if (ranges.some(r => r.end > r.start)) {
+      editor.decorations.attachRanges(timerOwner, ranges.filter(r => r.end > r.start).map(r => editor.textRanges.snapshot(r.key, r.start, r.end)));
       timer = setTimeout(clearHighlight, 1800);
     }
   }
@@ -239,6 +269,16 @@ export function LiminalFrame(props: { ownerKey: string; children: JSX.Element })
         }));
       });
     });
+    function writeInSpace() {
+      const last = projection.node(space(edge)?.children.at(-1) ?? '');
+      if (last?.viewType === 'standoff-editor-block' && !ordering().has(String(last.payload.id))) {
+        editor.focus.request(last.key, {reason: 'write-in-space', caret: 'end'});
+        return;
+      }
+      addSpaceParagraph(editor, owner, edge);
+      const key = space(edge)?.children.at(-1);
+      if (key) queueMicrotask(() => { if (panels[edge].open) editor.focus.request(key, {reason: 'write-in-space', caret: 'start'}); });
+    }
     onCleanup(() => bodies.delete(edge));
     return <section class={'liminal-panel liminal-' + edge} aria-label={title(edge)}>
       <header>
@@ -261,9 +301,13 @@ export function LiminalFrame(props: { ownerKey: string; children: JSX.Element })
         <PrincipalScrollport.Provider value={() => body}><For each={ordered()}>{key => {
           const id = () => String(projection.node(key)?.payload.id);
           const links = () => sources().get(id()) ?? [];
+          const activeLink = () => links().find(link => link.source === referents[id()]?.source && link.segment === referents[id()]?.segment) ?? links()[0];
           onCleanup(() => cards.delete(key));
-          return <section ref={el => cards.set(key, el)} class="liminal-item" classList={{'liminal-selected': selected() === id()}} data-liminal-note={id()}>
-            <Show when={ordering().get(id())}>{entry => <header><span>Note {entry().label}</span>
+          return <section ref={el => cards.set(key, el)} class="liminal-item" classList={{'liminal-selected': selected() === id()}} data-liminal-note={ordering().has(id()) ? id() : undefined}>
+            <Show when={ordering().get(id())}>{entry => <>
+              <button class="liminal-backlink" type="button" disabled={!activeLink()} aria-label={(activeLink() ? 'Go to passage for note ' : 'Note ') + entry().label}
+                onClick={() => { const link = activeLink(); if (link) void go(link); }}>{entry().label}</button>
+              <details class="liminal-note-options"><summary aria-label={'Options for note ' + entry().label}>⋯</summary><div>
               <ReferentNavigator editor={editor} links={links} active={referents[id()]} navigate={p => void go(p)}
                 detached={!!(projection.node(key)?.payload.metadata as any)?.previouslyAnchored}
                 detach={p => removeAssociation(editor, projection.node(key)!, p)} />
@@ -275,10 +319,14 @@ export function LiminalFrame(props: { ownerKey: string; children: JSX.Element })
               <Show when={deleting() === id()}><span>Delete this note and its referents?</span>
                 <button type="button" onClick={() => {setDeleting(''); removeAssociation(editor, projection.node(key)!);}}>Delete note</button>
                 <button type="button" onClick={() => setDeleting('')}>Cancel</button></Show>
-            </header>}</Show>
-            <BlockOutlet nodeKey={key} />
+            </div></details></>}</Show>
+            <div class="liminal-text"><BlockOutlet nodeKey={key} /></div>
           </section>;
-        }}</For></PrincipalScrollport.Provider>
+        }}</For>
+          <button type="button" class="liminal-write" aria-label={'Write in ' + title(edge)} onClick={writeInSpace}>
+            <Show when={!ordered().length}>Write here…</Show>
+          </button>
+        </PrincipalScrollport.Provider>
       </div>
     </section>;
   };
@@ -310,7 +358,7 @@ export function LiminalFrame(props: { ownerKey: string; children: JSX.Element })
       if (!selected) throw Error('The owner is no longer available.');
       selected.associate(choice,state().selection); setPicker(undefined);
     }} />}</Show>
-    <details ref={controls} class="liminal-controls"><summary>{owner.viewType === 'document-block' ? 'Document notes' : 'Page notes'}</summary>
+    <details ref={controls} class="liminal-controls"><summary>Page notes</summary>
       <div><For each={edges}>{edge => <button type="button" ref={el => toggles.set(edge, el)} aria-expanded={panels[edge].open}
         onClick={() => toggle(edge)}>{title(edge)}{notes(edge).length ? ' (' + notes(edge).length + ')' : ''}</button>}</For></div>
     </details>

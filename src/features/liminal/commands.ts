@@ -1,9 +1,12 @@
+import { canCreateFirstPage, createFirstPage } from '../../runtime/document-pages';
+import type { NoteOccurrence } from './anchors';
 import { contentLength } from '../../block-tree/inline-sequence';
 import type { BlockNode, ContentRecord, ExistingBlockDto, JsonObject } from '../../block-tree/types';
 import type { ReactiveEditor } from '../../reactive-editor/editor';
 import { anchorType, edgeTitles, slotEdge, spaceSlot, type LiminalEdge } from './model';
 
 export interface NoteSelection {
+  passageId?: string;
   key: string;
   revision: number;
   anchor: number;
@@ -14,23 +17,46 @@ export function slotKey(owner: BlockNode, edge: LiminalEdge) {
   return owner.ownedRelations[spaceSlot(edge)];
 }
 
-export function createSpace(editor: ReactiveEditor, owner: BlockNode, edge: LiminalEdge, title: string, children: ExistingBlockDto[]) {
-  return editor.commands.setRelation(owner.key, spaceSlot(edge), {
+export function createSpace(editor: ReactiveEditor, owner: BlockNode | string, edge: LiminalEdge, title: string, children: ExistingBlockDto[]) {
+  return editor.commands.setRelation(typeof owner === 'string' ? owner : owner.key, spaceSlot(edge), {
     id: crypto.randomUUID(), type: 'container-block', metadata: { title }, children,
   });
 }
 
+function appendParagraph(editor: ReactiveEditor, owner: BlockNode, edge: LiminalEdge, block: ExistingBlockDto) {
+  const space = editor.node(slotKey(owner, edge));
+  if (space) editor.commands.insert(block, { kind: 'at', parentKey: space.key, index: space.children.length });
+  else createSpace(editor, owner, edge, edgeTitles[edge], [block]);
+}
+
+export function addSpaceParagraph(editor: ReactiveEditor, owner: BlockNode, edge: LiminalEdge) {
+  editor.commands.boundedStructuralTransaction('Add paragraph to ' + edgeTitles[edge], () => {
+    appendParagraph(editor, owner, edge, {id: crypto.randomUUID(), type: 'standoff-editor-block', text: ''});
+  });
+}
+
+function noteParagraph(id: string, anchored: boolean): ExistingBlockDto {
+  return {id, type: 'standoff-editor-block', text: '',
+    metadata: {liminalNote: true, ...(anchored ? {previouslyAnchored: true} : {})}};
+}
+
+export function addFirstPageNote(editor: ReactiveEditor, document: BlockNode, edge: LiminalEdge, selections: readonly NoteSelection[]) {
+  const id = crypto.randomUUID();
+  let page!: string;
+  editor.commands.boundedStructuralTransaction('Add ' + edgeTitles[edge], () => {
+    if (!canCreateFirstPage(editor, document)) throw Error('The Page changed. Select the passage again.');
+    writeAnchors(editor, document, id, selections);
+    page = createFirstPage(editor, document);
+    createSpace(editor, page, edge, edgeTitles[edge], [noteParagraph(id, true)]);
+  });
+  return {page, id};
+}
+
 export function addNote(editor: ReactiveEditor, owner: BlockNode, edge: LiminalEdge, selections: readonly NoteSelection[] = []) {
   const id = crypto.randomUUID();
-  const note: ExistingBlockDto = {
-    id, type: 'container-block', metadata: { liminalNote: true, ...(selections.length ? { previouslyAnchored: true } : {}) },
-    children: [{ id: crypto.randomUUID(), type: 'standoff-editor-block', text: '', standoffProperties: [], children: [] }],
-  };
   editor.commands.boundedStructuralTransaction('Add ' + edgeTitles[edge], () => {
     writeAnchors(editor, owner, id, selections);
-    const space = editor.node(slotKey(owner, edge));
-    if (space) editor.commands.insert(note, { kind: 'at', parentKey: space.key, index: space.children.length });
-    else createSpace(editor, owner, edge, edgeTitles[edge], [note]);
+    appendParagraph(editor, owner, edge, noteParagraph(id, !!selections.length));
   });
   return id;
 }
@@ -57,7 +83,7 @@ function writeAnchors(editor: ReactiveEditor, owner: BlockNode, id: string, sele
       change = { key: source.key, previous: (record.payload.standoffProperties ?? []) as JsonObject[], additions: [] };
       changes.set(source.contentKey, change);
     }
-    change.additions.push({ id: crypto.randomUUID(), type: anchorType, value: id, start: from,
+    change.additions.push({ id: crypto.randomUUID(), type: anchorType, value: id, passageId: selection.passageId ?? crypto.randomUUID(), start: from,
       end: to === from ? from : to - 1, ...(from === to ? { isZeroWidth: true } : {}) });
   }
   for (const {key, previous, additions} of changes.values()) {
@@ -135,18 +161,26 @@ function unprojectedNoteSources(editor: ReactiveEditor, placement: string) {
   return sources;
 }
 
-export function removeAssociation(editor: ReactiveEditor, note: BlockNode, segment?: {source: string; segment: string}) {
-  if (!segment) { editor.commands.remove(note.key); return; }
-  const source = editor.projections.get(note.viewId)?.node(segment.source);
-  if (!source) return;
-  const annotations = (editor.repository.readState().contents[source.contentKey].payload.standoffProperties ?? []) as JsonObject[];
-  const keep = annotations.map((_,i)=>i).filter(i=>{
-    const p = annotations[i];
-    return p.type !== anchorType || p.value !== note.payload.id || p.id !== segment.segment;
-  });
-  if (keep.length === annotations.length) return;
+export function removeAssociation(editor: ReactiveEditor, note: BlockNode, passage?: NoteOccurrence) {
+  if (!passage) { editor.commands.remove(note.key); return; }
+  const view = editor.projections.get(note.viewId);
+  const parts = new Map<string, Set<string>>();
+  for (const part of passage.parts ?? [passage]) {
+    const ids = parts.get(part.source) ?? new Set<string>();
+    ids.add(part.segment);
+    parts.set(part.source, ids);
+  }
   editor.commands.boundedStructuralTransaction('Remove note referent', () => {
-    editor.commands.setPayloadField(source.key,'standoffProperties',keep.map(i=>annotations[i]),'Remove note referent',keep);
+    for (const [key, ids] of parts) {
+      const source = view?.node(key);
+      if (!source) continue;
+      const annotations = (editor.repository.readState().contents[source.contentKey].payload.standoffProperties ?? []) as JsonObject[];
+      const keep = annotations.map((_,i)=>i).filter(i=>{
+        const p = annotations[i];
+        return p.type !== anchorType || p.value !== note.payload.id || !ids.has(String(p.id));
+      });
+      if (keep.length !== annotations.length) editor.commands.setPayloadField(key,'standoffProperties',keep.map(i=>annotations[i]),'Remove note referent',keep);
+    }
     const metadata = editor.repository.readState().contents[note.contentKey].payload.metadata as JsonObject;
     if (!metadata.previouslyAnchored) editor.commands.setPayloadField(note.key,'metadata',{...metadata,previouslyAnchored:true});
   });

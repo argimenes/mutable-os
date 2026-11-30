@@ -1,3 +1,4 @@
+import { clearNoteIdentity, isNote } from '../features/liminal/model';
 import { clone } from '../block-tree/clone';
 import { isReadingRelation, removedReadingOperations } from '../block-tree/inline-alternative';
 import { contentLength, logicalInline, inlineSlice, normalizeInline, replaceCompact, clipCompactProperties } from '../block-tree/inline-sequence';
@@ -123,7 +124,7 @@ export function planFragmentInsertion(source: RepositoryState, segments: CrossTe
   if (slices[0].openStart && canMerge(rootRecords[0])) {
     const c = rootRecords[0]; left.inlineContent.push(...c.inlineContent); left.payload.standoffProperties = [...annotations(left), ...shifted(annotations(c), start)]; incoming.shift();
     output.push(segments[0].placementKey); keep(left);
-  } else if (left.inlineContent.length || annotations(left).length || left.children.length || Object.keys(left.ownedRelations).length || Object.keys(left.opaqueRelations).length || (left.payload.metadata as any)?.anchor || (left.payload.blockProperties as any[])?.length) {
+  } else if (isNote(left.payload) || left.inlineContent.length || annotations(left).length || left.children.length || Object.keys(left.ownedRelations).length || Object.keys(left.opaqueRelations).length || (left.payload.metadata as any)?.anchor || (left.payload.blockProperties as any[])?.length) {
     output.push(segments[0].placementKey); keep(left);
   }
   output.push(...incoming);
@@ -134,6 +135,7 @@ export function planFragmentInsertion(source: RepositoryState, segments: CrossTe
     tail.payload.standoffProperties = [...annotations(tail), ...shifted(suffixProperties, tail.inlineContent.length)]; tail.inlineContent.push(...suffixCells); keep(tail);
   } else if (suffixCells.length || suffixProperties.length || tail.inlineKind !== 'standoff') {
     const right = clone(last); right.key = createContentKey(); right.payload.id = createBlockId(); right.children = []; right.ownedRelations = {}; right.opaqueRelations = {}; delete right.definitionOwnerKey;
+    clearNoteIdentity(right.payload);
     if (right.payload.metadata) delete (right.payload.metadata as JsonObject).anchor;
     right.inlineContent = suffixCells; right.payload.standoffProperties = suffixProperties;
     right.payload.blockProperties = ((right.payload.blockProperties as JsonObject[]) ?? []).map(p => ({ ...p, id: crypto.randomUUID() }));

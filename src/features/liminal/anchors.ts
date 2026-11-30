@@ -4,7 +4,8 @@ import type { ReactiveEditor } from '../../reactive-editor/editor';
 import { anchorType, slotEdge } from './model';
 import { contentLength } from '../../block-tree/inline-sequence';
 
-export interface NoteOccurrence { source: string; segment: string; note: string }
+export interface NotePart { source: string; segment: string }
+export interface NoteOccurrence extends NotePart { note: string; parts?: NotePart[] }
 export function properties(editor: ReactiveEditor, node: BlockNode | undefined): readonly JsonObject[] {
   return (node && (editor.repository.residentAnnotations(node.contentKey) ?? node.payload.standoffProperties) || []) as JsonObject[];
 }
@@ -48,13 +49,13 @@ export function orderedSources(projection: BlockTreeProjection, root: string, id
     paths.set(node.key, value);
     return value;
   }
-  const rows: { path: number[]; occurrence: NoteOccurrence }[] = [];
+  const rows: { path: number[]; occurrence: NoteOccurrence; passage: string }[] = [];
   for (const id of ids) {
     for (const [content, segments] of Object.entries(projection.noteSources?.entries(id) ?? {})) {
       for (const source of projection.nodesForContent(content)) {
         const route = path(source);
         if (route) for (const segment of segments) rows.push({ path: [...route, -1, segment.order],
-          occurrence: { source: source.key, segment: segment.id, note: id } });
+          passage: segment.passage, occurrence: { source: source.key, segment: segment.id, note: id } });
       }
     }
   }
@@ -62,5 +63,26 @@ export function orderedSources(projection: BlockTreeProjection, root: string, id
     for (let i=0; i<Math.min(a.path.length,b.path.length); i++) if (a.path[i] !== b.path[i]) return a.path[i] - b.path[i];
     return a.path.length - b.path.length;
   });
-  return rows.map(row => row.occurrence);
+  // One visible endpoint per passage. Keep repeated mounted occurrences independent.
+  const passages = new Map<string, {occurrences: NoteOccurrence[]; seen: Map<string, number>}>();
+  const result: NoteOccurrence[] = [];
+  for (const {passage, occurrence} of rows) {
+    const key = JSON.stringify([occurrence.note, passage]);
+    let group = passages.get(key);
+    if (!group) passages.set(key, group = {occurrences: [], seen: new Map()});
+    const index = group.seen.get(occurrence.segment) ?? 0;
+    group.seen.set(occurrence.segment, index + 1);
+    const part = {source: occurrence.source, segment: occurrence.segment};
+    const current = group.occurrences[index];
+    if (current) {
+      current.parts!.push(part);
+      current.source = part.source;
+      current.segment = part.segment;
+    } else {
+      occurrence.parts = [part];
+      group.occurrences.push(occurrence);
+      result.push(occurrence);
+    }
+  }
+  return result;
 }

@@ -1,3 +1,4 @@
+import { flowCellAt } from '../rendering/character-address';
 import { createStore } from "solid-js/store";
 import type { ReactiveEditor } from "../reactive-editor/editor";
 import type { NodeKey } from "../block-tree/types";
@@ -132,7 +133,7 @@ export class ConcertinaService {
   private rangePosition(surface: HTMLElement, marker: DocumentPositionMarker): { top: number; bottom: number } | undefined {
     if (marker.anchor.kind !== "text-range" || marker.anchor.range.coordinate !== "cell") return;
     const flow = surface.querySelector<HTMLElement>(".reactive-standoff-flow"), range = marker.anchor.range;
-    const first = flow?.children[range.start], last = flow?.children[range.end - 1];
+    const first = flow && flowCellAt(flow,range.start), last = flow && flowCellAt(flow,range.end - 1);
     if (!first || !last) return;
     const outer = surface.getBoundingClientRect(), start = first.getBoundingClientRect(), end = last.getBoundingClientRect();
     if (!start.height && !end.height) return;

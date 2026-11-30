@@ -1,3 +1,4 @@
+import { flowCellAt } from './character-address';
 import { Dynamic } from "solid-js/web";
 import { immutable } from "../runtime/effect-contributions";
 import { For, Show, createEffect, createMemo, createSignal, onCleanup, onMount } from "solid-js";
@@ -43,8 +44,8 @@ function Monitor(props: { editor: ReactiveEditor; overlay: OverlayDescriptor }) 
     if (!root?.isConnected || !activity()?.visible) return;
     const rect = root.getBoundingClientRect();
     const start = Number(selected()?.property.start);
-    const flow = editor.mounts.get(overlay.ownerKey)?.root.querySelector(".reactive-standoff-flow");
-    const cell = Number.isInteger(start) ? flow?.children[start] : undefined;
+    const flow = editor.mounts.get(overlay.ownerKey)?.root.querySelector<HTMLElement>(".reactive-standoff-flow");
+    const cell = flow && Number.isInteger(start) ? flowCellAt(flow,start) : undefined;
     // A Cell can have multiple visual fragments. Anchor to its first fragment,
     // not the annotation's overall rectangle or the current caret position.
     const fragment = cell?.getClientRects()[0];

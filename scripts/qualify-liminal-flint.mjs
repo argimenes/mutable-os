@@ -32,9 +32,10 @@ export function trackObservers() {
 
 async function seed({count, sourcesOnly}) {
   const {editor,view} = window.proof;
-  const owner = view.node(view.state.rootKey);
+  const pageElement = window.proof.flow.closest('[data-block-type="page-block"],[data-block-type="fixed-size-page-block"]');
+  const owner = view.node(pageElement.dataset.runtimeKey);
   const sources = [...new Map(Object.values(view.state.nodes).filter(n => n.viewType === 'standoff-editor-block' &&
-    editor.mounts.get(n.key) && n.inlineContent.length > 8).map(n => [n.contentKey,n])).values()];
+    pageElement.contains(editor.mounts.get(n.key)?.root ?? null) && n.inlineContent.length > 8).map(n => [n.contentKey,n])).values()];
   const notes = {west:[],east:[],north:[],south:[]}, properties = new Map();
   const keys = Object.keys(notes);
   for (let i=0;i<count;i++) {
@@ -53,7 +54,7 @@ async function seed({count, sourcesOnly}) {
   });
   if (sourcesOnly) return;
   window.proof.liminalFrame = [...window.proof.root.querySelectorAll('.liminal-frame')].find(f=>
-    f.querySelector(':scope > details summary')?.textContent==='Document notes' && f.contains(window.proof.flow));
+    f.querySelector(':scope > details summary')?.textContent==='Page notes' && f.contains(window.proof.flow));
 }
 
 async function present(scenario) {

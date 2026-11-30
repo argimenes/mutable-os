@@ -132,3 +132,31 @@ export class CharacterAddresses {
     this.length = 0;
   }
 }
+
+// Inline controls occupy visual space between characters. Only authored cells
+// participate in logical indices. The indexed renderer already has this mapping.
+export function flowCellAt(flow: HTMLElement, index: number): HTMLElement | undefined {
+  if (index < 0) return;
+  const addresses = addressesFor(flow);
+  if (addresses) return addresses.elementAt(index);
+  if (!flow.hasAttribute('data-inline-markers')) return flow.children[index] as HTMLElement | undefined;
+  // Start at the logical offset and skip only the displacement caused by controls.
+  for (let slot = index; slot < flow.children.length;) {
+    const child = flow.children[slot] as HTMLElement;
+    const at = characterIndex(child);
+    if (at === index) return child;
+    if (at !== undefined && at > index) return;
+    slot += at === undefined ? 1 : Math.max(1, index - at);
+  }
+}
+
+export function flowCellCount(flow: HTMLElement) {
+  const addresses = addressesFor(flow);
+  if (addresses) return addresses.length;
+  if (!flow.hasAttribute('data-inline-markers')) return flow.children.length;
+  for (let el = flow.lastElementChild; el; el = el.previousElementSibling) {
+    const at = characterIndex(el);
+    if (at !== undefined) return at + 1;
+  }
+  return 0;
+}

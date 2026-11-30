@@ -2,7 +2,7 @@ import { createStore } from 'solid-js/store';
 import type { JsonObject } from '../../block-tree/types';
 import { anchorType } from './model';
 
-interface Segment { note: string; id: string; order: number }
+interface Segment { note: string; id: string; passage: string; order: number }
 
 /** Sparse reverse lookup. Populate it while the projection already admits a
  * text block. Only membership and relative order are reactive. */
@@ -20,8 +20,8 @@ export class NoteSourceIndex {
     const rows: JsonObject[] = Array.isArray(properties) ? properties.filter(p => p?.type === anchorType &&
       !p.isDeleted && typeof p.value === 'string' && typeof p.id === 'string') : [];
     const next = rows.sort((a,b) => Number(a.start) - Number(b.start))
-      .map((p, order) => ({note: String(p.value), id: String(p.id), order}));
-    if (!before && !next.length || before?.length === next.length && before.every((p,i) => p.id === next[i].id && p.note === next[i].note)) return;
+      .map((p, order) => ({note: String(p.value), id: String(p.id), passage: String(p.passageId || p.id), order}));
+    if (!before && !next.length || before?.length === next.length && before.every((p,i) => p.id === next[i].id && p.note === next[i].note && p.passage === next[i].passage)) return;
     if (!!before?.length !== !!next.length) this.marked[1](content, next.length ? true : undefined);
     if (next.length) this.sources.set(content, next); else this.sources.delete(content);
     const ids = new Set([...(before ?? []).map(p => p.note), ...next.map(p => p.note)]);

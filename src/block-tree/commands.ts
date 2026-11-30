@@ -1,4 +1,4 @@
-import {anchorType as noteAnchorType} from '../features/liminal/model';
+import {anchorType as noteAnchorType, clearNoteIdentity, isNote, noteMergeMessage} from '../features/liminal/model';
 import {prepareMargin,marginText} from './compound-authoring';
 import {INLINE_READING, isReadingRelation} from './inline-alternative';
 import { replaceCompact, contentLength, inlineSlice, normalizeInline, logicalInline, inlineText } from "./inline-sequence";
@@ -1224,8 +1224,10 @@ export class TreeCommands {
     const location = this.location(placementKey,state);
     if (!location || location.slot.kind !== "children") throw new TreeCommandError("A Standoff relation/root needs an explicit insertion policy");
     const parent = state.contents[location.ownerContentKey];
+    const continuation = clone(content.payload);
+    clearNoteIdentity(continuation);
     const decoded = decodeDetachedSubtree({
-      ...clone(content.payload), id: createBlockId(), type: "standoff-editor-block",
+      ...continuation, id: createBlockId(), type: "standoff-editor-block",
       text: "", standoffProperties: [], children: [], ...(checked === undefined ? {} : { checked }),
     });
     if(content.compactInline)decoded.state.contents[decoded.state.placements[decoded.rootPlacementKey].contentKey].compactInline={version:1,spans:[]};
@@ -1289,6 +1291,7 @@ export class TreeCommands {
     }
     const leftPayload: Record<string, unknown> = { ...clone(content.payload), standoffProperties: leftAnnotations };
     const rightPayload: Record<string, unknown> = { ...clone(content.payload), standoffProperties: rightAnnotations };
+    clearNoteIdentity(rightPayload);
     rightPayload.id = createBlockId();
     if (checked !== undefined) rightPayload.checked = checked;
     const rightReadingNames=new Set(content.compactInline?inlineSlice(content.compactInline.spans,index,contentLength(content)).flatMap(a=>a.kind==='alternative'?a.properties.readings:[]):[]);
@@ -1342,6 +1345,7 @@ export class TreeCommands {
     );
     if (modeError) throw new TreeCommandError(modeError);
     const compactLeft=current.contents[current.placements[this.placementKey(leftKey,current)].contentKey],compactRight=current.contents[current.placements[this.placementKey(rightKey,current)].contentKey];
+    if (isNote(compactRight.payload)) throw new TreeCommandError(noteMergeMessage);
     if(compactLeft.compactInline||compactRight.compactInline){
       if(!this.inlineInteroperability()&&[compactLeft,compactRight].some(c=>c.compactInline?.spans.some(a=>a.kind==='alternative')))throw new TreeCommandError('Inline alternative structural interoperability is disabled.');
       if(!compactLeft.compactInline||!compactRight.compactInline)throw new TreeCommandError('Joining different canonical representations is not supported');

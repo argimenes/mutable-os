@@ -1,32 +1,82 @@
-import { For, Show, createMemo, onCleanup } from 'solid-js';
+import { createEffect, onCleanup } from 'solid-js';
 import type { BlockNode, JsonObject } from '../../block-tree/types';
 import type { ReactiveEditor } from '../../reactive-editor/editor';
-import { noteRange } from './anchors';
-import { anchorType } from './model';
+import { flowCellAt } from '../../rendering/character-address';
+import { checkedRange, noteRange } from './anchors';
+import { anchorType, type LiminalEdge } from './model';
 import { sourceHosts } from './presentation';
 
-export function NoteMarkers(props: { editor: ReactiveEditor; source: BlockNode; annotations: readonly JsonObject[] }) {
-  const {editor, source} = props;
+const prefix: Record<LiminalEdge, string> = {south:'F', north:'H', west:'L', east:'R'};
+const name: Record<LiminalEdge, string> = {south:'Footnote', north:'Headnote', west:'Left note', east:'Right note'};
+
+export function NoteMarkers(props: {editor: ReactiveEditor; source: BlockNode; annotations: readonly JsonObject[];
+  flow: HTMLElement; presented(index: number): number; invalidate(): void}) {
+  const {editor, source, flow} = props;
   const layer = 'liminal-marker:' + source.key;
   const clear = () => editor.decorations.disposeSession(layer);
-  onCleanup(clear);
-  const entries = createMemo(() => props.annotations.filter(p => p.type === anchorType && !p.isDeleted &&
-    typeof p.value === 'string' && typeof p.id === 'string').map(p => ({id: String(p.id), note: String(p.value)})),
-    [], {equals: (a, b) => a.length === b.length && a.every((p, i) => p.id === b[i].id && p.note === b[i].note)});
-  function preview(id: string, note: string) {
-    const range = noteRange(editor, source.key, id, note);
-    if (range && range.end > range.start) editor.decorations.attachRanges(layer, [editor.textRanges.snapshot(source.key, range.start, range.end)]);
-  }
-  return <For each={entries()}>{entry => {
-    const target = createMemo(() => {
-      for (const host of sourceHosts(editor, source.key)) {
-        const marker = host.ordinal(entry.note);
-        if (marker) return {host, ...marker};
+  const buttons = new Map<string, HTMLButtonElement>();
+  flow.setAttribute('data-inline-markers', '');
+  createEffect(() => {
+    const length = source.inlineContent.length;
+    const host = sourceHosts(editor, source.key)[0];
+    const retained = new Set<string>();
+    const nextAt = new Map<number, Element | null>();
+    let changed = false;
+    // Insert backwards so co-located marks retain authored order and DOM focus.
+    for (let i = props.annotations.length - 1; i >= 0; i--) {
+      const p = props.annotations[i];
+      if (!host || p.type !== anchorType || p.isDeleted || typeof p.id !== 'string' || typeof p.value !== 'string') continue;
+      const ordinal = host.ordinal(p.value), passage = host.passage(p.value, source.key, p.id);
+      const range = checkedRange(p, length);
+      if (!ordinal || !passage || !range) continue;
+      const id = p.id, note = p.value;
+      retained.add(id);
+      let button = buttons.get(id);
+      if (!button) {
+        button = flow.ownerDocument.createElement('button');
+        button.type = 'button';
+        button.className = 'liminal-marker';
+        button.contentEditable = 'false';
+        button.onpointerdown = event => event.stopPropagation();
+        button.onkeydown = event => {
+          if (!event.isComposing && (event.key === 'Enter' || event.key === ' ')) {
+            event.preventDefault();
+            event.stopPropagation();
+            button!.click();
+          }
+        };
+        button.onfocus = button.onpointerenter = () => {
+          const r = noteRange(editor, source.key, id, note);
+          if (r && r.end > r.start) editor.decorations.attachRanges(layer, [editor.textRanges.snapshot(source.key, r.start, r.end)]);
+        };
+        button.onblur = button.onpointerleave = clear;
+        buttons.set(id, button);
       }
-    });
-    return <Show when={target()}>{t => <button class="liminal-marker" type="button"
-      aria-label={t().host.title(t().edge) + ' ' + t().label}
-      onFocus={() => preview(entry.id, entry.note)} onBlur={clear} onPointerEnter={() => preview(entry.id, entry.note)} onPointerLeave={clear}
-      onClick={() => t().host.reveal(t().edge, entry.note, {source:source.key, segment:entry.id, note:entry.note})}>{t().label}</button>}</Show>;
-  }}</For>;
+      const label = prefix[ordinal.edge] + ordinal.label;
+      if (button.dataset.label !== label) {
+        button.dataset.label = label;
+        button.setAttribute('aria-label', name[ordinal.edge] + ' ' + ordinal.label);
+        changed = true;
+      }
+      button.onclick = event => { event.stopPropagation(); clear(); host.reveal(ordinal.edge, note, passage); };
+      const end = props.presented(range.end);
+      const next = nextAt.get(end) ?? flowCellAt(flow, end) ?? null;
+      if (button.parentNode !== flow || button.nextElementSibling !== next) {
+        flow.insertBefore(button, next);
+        changed = true;
+      }
+      nextAt.set(end, button);
+    }
+    for (const [id, button] of buttons) if (!retained.has(id)) {
+      button.remove(); buttons.delete(id); changed = true;
+    }
+    if (changed) props.invalidate();
+  });
+  onCleanup(() => {
+    clear();
+    for (const button of buttons.values()) button.remove();
+    flow.removeAttribute('data-inline-markers');
+    props.invalidate();
+  });
+  return null;
 }

@@ -1,4 +1,4 @@
-import { anchorType } from '../features/liminal/model';
+import { clearNoteIdentity, anchorType } from '../features/liminal/model';
 import {assertScopedSemanticCopy} from '../block-tree/scoped-semantic-copy';
 import {contentLength,contentSlice} from "../block-tree/inline-sequence";
 import { isReadingRelation, type InlineAlternativeProperties } from '../block-tree/inline-alternative';
@@ -95,6 +95,7 @@ export function serializeSelection(state: RepositoryState, slices: Slice[], scop
     f.blocks.push(b);
     semanticSources.set(localId,c.key);
     if(packageDefinitions && c.definitionOwnerKey)(f as MutableFragment&{packageRetainedBlocks:string[]}).packageRetainedBlocks.push(b.localId);
+    if (slice) clearNoteIdentity(b.data);
     const anchor = (b.data.metadata as any)?.anchor;
     if (anchor && typeof anchor.blockId === 'string') {
       f.links.push({ localId: id(), type: 'anchor', from: { object: 'block', id: localId }, to: external('block', anchor.blockId), attributes: { offset: clone(anchor.offset ?? { x: 0, y: 0 }) } });

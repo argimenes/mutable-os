@@ -49,6 +49,7 @@ export function materializeFragment(input: MutableFragment, scope: InterchangeSc
   const state: RepositoryState = { rootPlacementKey: edges.get(f.roots[0].placement)!, contents: {}, placements: {}, revision: 0 };
   const sameScope = (r: Reference) => r.kind === 'external' && !!scope.cavernId && r.source.cavernId === scope.cavernId;
   const localExternalBlock = (r: Reference) => r.kind === 'external' && r.object === 'block' && sameScope(r) && !!scope.resourceId && r.source.resourceId === scope.resourceId && availableBlocks.has(r.id);
+  const passageIds = new Map<string, string>();
   const resolveProperty = (type: string, attrs: JsonObject, target?: Reference, block = false, quillSource = false): JsonObject => {
     // Never revive an opaque import, even after registration of its original type.
     const attributes = clone(attrs); for (const key of ['id', 'type', 'start', 'end', 'isZeroWidth', 'affinity', 'annotationId', 'externalDefinition']) delete attributes[key];
@@ -78,6 +79,11 @@ export function materializeFragment(input: MutableFragment, scope: InterchangeSc
       // definition inside the inert data instead, including on subsequent copy.
       const definition = target?.kind === 'local' && target.object === 'definition' ? f.definitions.find(d => d.localId === target.id) : undefined;
       return { id: crypto.randomUUID(), type: block ? 'mutable/opaque-block-property' : 'mutable/opaque-property', original: opaque(type, definition ? { ...attrs, mutableLinkedDefinition: clone(definition) } : attrs, target) };
+    }
+    if (type === anchorType && typeof attributes.passageId === 'string') {
+      const original = attributes.passageId;
+      if (!passageIds.has(original)) passageIds.set(original, crypto.randomUUID());
+      attributes.passageId = passageIds.get(original);
     }
     return { ...attributes, id: crypto.randomUUID(), type, ...(value !== undefined ? { value } : {}), ...(annotationId ? { annotationId } : {}) };
   };

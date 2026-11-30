@@ -1,4 +1,5 @@
 import { noteActions } from '../features/liminal/presentation';
+import { flowCellAt, flowCellCount } from './character-address';
 import { NoteMarkers } from '../features/liminal/markers';
 import {anchorAt,sessionFor} from '../features/pivot/model';
 import { unwrap } from 'solid-js/store';
@@ -45,6 +46,11 @@ import { removeTextSuperposition, textSuperpositions, toggleSuperpositionReading
 
 function pointBoundary(root: HTMLElement, node: Node | null, offset: number): number {
   if (!node) return 0;
+  if (node instanceof HTMLElement && node.classList.contains('liminal-marker')) {
+    let previous = node.previousElementSibling;
+    while (previous && characterIndex(previous) === undefined) previous = previous.previousElementSibling;
+    return previous ? characterIndex(previous)! + 1 : 0;
+  }
   if (node === root) {
     const childOffset = Math.max(0, Math.min(offset, root.childNodes.length));
     if (!childOffset) return 0;
@@ -94,6 +100,13 @@ function restoreBoundary(root: HTMLElement, index: number): { node: Node; offset
     if (text?.nodeType === Node.TEXT_NODE && !cell.hasAttribute('aria-hidden') && !cell.hasAttribute('contenteditable'))
       return {node:text, offset:at === addresses.length ? text.nodeValue!.length : 0};
   }
+  if (root.hasAttribute('data-inline-markers')) {
+    const next = flowCellAt(root, index);
+    const r = root.ownerDocument.createRange();
+    if (next) r.setStartBefore(next);
+    else { r.selectNodeContents(root); r.collapse(false); }
+    return {node:r.startContainer, offset:r.startOffset};
+  }
   const bounded = Math.max(0, Math.min(index, root.childNodes.length));
   return { node: root, offset: bounded };
 }
@@ -106,9 +119,9 @@ function rangeFragments(
   endInclusive: number,
   scale = 1,
 ): VisualFragment[] {
-  const addresses = addressesFor(flow), length = addresses?.length ?? flow.children.length;
+  const length = flowCellCount(flow);
   if (!length) return [];
-  const at = (index:number) => addresses?.elementAt(index) ?? flow.children[index];
+  const at = (index:number) => flowCellAt(flow, index)!;
   const startCell = at(Math.max(0, Math.min(start,length-1)));
   const endCell = at(Math.max(0, Math.min(endInclusive,length-1)));
   // Exact single-Cell decorations use the same visual box as the surface.
@@ -697,7 +710,7 @@ function NativeStandoffEditorView(props: BlockViewProps & {inline?:boolean}) {
         // A combining continuation is not a single-Cell grapheme.
         if(cell?.viewType!=='text-cell'||! /^[A-Z]$/.test(text)||/^[\p{Mark}\u200c\u200d\u202a-\u202e\u2066-\u2069]/u.test(next))continue;
         if(concealedRanges().some(r=>hasActiveRange(r.annotation)&&r.annotation.start<=start&&r.annotation.end>=start)||superpositions().some(r=>r.active!=='source'&&r.start<=start&&r.end>=start))continue;
-        const element=(addressesFor(flow)?.elementAt(start) ?? flow.children[start]) as HTMLElement|undefined;
+        const element=(flowCellAt(flow, start)) as HTMLElement|undefined;
         if(!element||element.dataset.inlineKey!==cellKey)continue;
         requests.push({identity:key,cell:element,text,renderer,params:binding.params()});
       }
@@ -767,7 +780,9 @@ function NativeStandoffEditorView(props: BlockViewProps & {inline?:boolean}) {
           }
         }
         let closest = 0, distance = Infinity;
-        Array.from(flow.children).forEach((cell, index) => {
+        Array.from(flow.children).forEach(cell => {
+          const index = characterIndex(cell);
+          if (index === undefined) return;
           for (const rect of Array.from(cell.getClientRects())) {
             const dy = Math.max(rect.top - y, 0, y - rect.bottom);
             const dx = Math.max(rect.left - x, 0, x - rect.right);
@@ -792,17 +807,24 @@ function NativeStandoffEditorView(props: BlockViewProps & {inline?:boolean}) {
       inlineBoundary: index => {
         index=presented(index);
         if (addressesFor(flow)) return restoreBoundary(flow,index);
-        const cell = flow.children[Math.min(index, flow.children.length - 1)];
-        if (cell?.firstChild?.nodeType === Node.TEXT_NODE) return { node: cell.firstChild, offset: index < flow.children.length ? 0 : cell.firstChild.textContent!.length };
+        const length = flowCellCount(flow);
+        const cell = flowCellAt(flow, Math.min(index, length - 1));
+        if (cell?.firstChild?.nodeType === Node.TEXT_NODE) return { node: cell.firstChild, offset: index < length ? 0 : cell.firstChild.textContent!.length };
         return restoreBoundary(flow, index);
       },
-      captureText: () => draft()?.text() ?? (node()?.inlineContent ?? []).map((cellKey, index) => {
-        if (projection.state.nodes[cellKey]?.viewType === 'inline-alternative-cell') return '\uFFFC';
-        const projected = superpositions().some(property => property.active !== "source" && property.start <= index && property.end >= index);
-        return projected
-          ? String(projection.state.nodes[cellKey]?.payload.text ?? "")
-          : String(flow.children[index]?.textContent ?? projection.state.nodes[cellKey]?.payload.text ?? "");
-      }).join(""),
+      captureText: () => {
+        const provisional = draft();
+        if (provisional) return provisional.text();
+        let child = flow.firstElementChild;
+        return (node()?.inlineContent ?? []).map((key, index) => {
+          while (child?.classList.contains('liminal-marker')) child = child.nextElementSibling;
+          const cell = child;
+          child = child?.nextElementSibling ?? null;
+          if (projection.state.nodes[key]?.viewType === 'inline-alternative-cell') return '\uFFFC';
+          const projected = superpositions().some(p => p.active !== 'source' && p.start <= index && p.end >= index);
+          return String((projected ? undefined : cell?.textContent) ?? projection.state.nodes[key]?.payload.text ?? '');
+        }).join('');
+      },
     });
     if (!passive && editor.features.caretModes) {
       caretSurface = editor.caretModes.mount(props.nodeKey, flow, root.closest('[data-block-type="document-block"], [data-block-type="main-list-block"], [data-block-type="membrane-block"]') ?? root.parentElement ?? root, () => coordinates?.scale() ?? 1);
@@ -1084,7 +1106,10 @@ function NativeStandoffEditorView(props: BlockViewProps & {inline?:boolean}) {
         <DecorationLayer class="reactive-annotation-layer reactive-annotation-layer--foreground" shapes={foregroundShapes().filter(shape=>!shape.annotationKey||legacySvgKeys().has(shape.annotationKey))} active={key => editor.annotationEvents.isActive(props.nodeKey,key)} />
       </Dynamic>
       <Show when={editor.features.liminalSpaces && !passive && projection.noteSources?.hasAnchors(node()?.contentKey ?? '')}>
-        <NoteMarkers editor={editor} source={node()!} annotations={annotationSource()} />
+        <NoteMarkers flow={flow} presented={presented} invalidate={() => {
+          editor.measurements.invalidateRanges(props.nodeKey);
+          scheduleMeasure();
+        }} editor={editor} source={node()!} annotations={annotationSource()} />
       </Show>
       <RelationBlocks parentKey={props.nodeKey} />
       <ChildBlocks parentKey={props.nodeKey} />

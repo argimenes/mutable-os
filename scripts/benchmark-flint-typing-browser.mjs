@@ -33,7 +33,18 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import {createServer} from 'vite';
 import {trackObservers} from './qualify-liminal-flint.mjs';
-const fixture=await readFile(process.env.BENCHMARK_DOCUMENT_PATH??'vaults/imported/documents/michelangelo-letters/1507-02-13-[a7a41cd3].ink');
+let fixture=await readFile(process.env.BENCHMARK_DOCUMENT_PATH??'vaults/imported/documents/michelangelo-letters/1507-02-13-[a7a41cd3].ink');
+// The stress matrix seeds notes on an existing Page. Ordinary toolbar qualification
+// opens the historical letter as authored and exercises first-note Page creation.
+if (process.env.LIMINAL_MATRIX !== undefined) {
+ const resource = JSON.parse(fixture), doc = resource.document;
+ if (doc && !doc.blocks.some(b => ['page-block','fixed-size-page-block'].includes(b.type))) {
+   const root = doc.blocks.find(b => b.id === doc.root.target.blockId);
+   const page = {id:crypto.randomUUID(),type:'page-block',properties:{},children:root.children};
+   root.children = [{kind:'owned',placementId:crypto.randomUUID(),target:{kind:'local',blockId:page.id}}];
+   doc.blocks.push(page); fixture = Buffer.from(JSON.stringify(resource));
+ }
+}
 const artifacts=process.env.BENCHMARK_OUTPUT??'/tmp/flint-typing';await mkdir(artifacts,{recursive:true});
 const profile=await mkdtemp(path.join(tmpdir(),'flint-integration-'));
 const qualifyNoteInput = process.env.BENCHMARK_LIMINAL === '1' && process.env.LIMINAL_INPUT === '1';
@@ -338,14 +349,28 @@ try{
  assert.equal(await evaluate('proof.mount.captureText()'),before);
  console.log('Real Chrome character input and undo: passed');
  if(process.env.BENCHMARK_LIMINAL==='1'){
+   async function clickNote(label, anchor, head) {
+     const point=await evaluate(`(()=>{
+       const {editor,mount,text}=proof;
+       editor.focus.request(text.key);mount.restoreInlineSelection({anchor:${anchor},head:${head}});
+       const button=proof.root.querySelector('.document-style-bar [aria-label="'+${JSON.stringify(label)}+'"]');
+       button.scrollIntoView({block:'nearest'});
+       const rect=button.getBoundingClientRect(), x=rect.left+rect.width/2, y=rect.top+rect.height/2;
+       if(!button.contains(document.elementFromPoint(x,y)))throw Error('The visible note shortcut did not receive the hit test');
+       return {x,y};
+     })()`);
+     const start=performance.now();
+     for(const type of ['mousePressed','mouseReleased'])await send('Input.dispatchMouseEvent',{type,...point,button:'left',clickCount:1},sessionId);
+     return performance.now()-start;
+   }
+   const createMs=await clickNote('Add right note',91,100);
    const notes = await evaluate(`(async()=>{
-     const {editor,mount,text}=proof, timings={};
+     const {editor}=proof, timings={createMs:${createMs}};
      const measure=(name,fn)=>{const start=performance.now();fn();timings[name]=performance.now()-start;};
-     editor.focus.request(text.key);mount.restoreInlineSelection({anchor:91,head:100});
-     const menu=mount.contextActions().find(action=>action.label==='Add note to document');
-     if(!menu)throw Error('No Document note action in Flint');
-     measure('createMs',()=>menu.children.find(a=>a.label==='Right notes').run());
      await new Promise(requestAnimationFrame);
+     proof.text = editor.nodeForPlacementInView(proof.text.placementKey, proof.text.viewId);
+     const text = proof.text, mount = proof.mount = editor.mounts.get(text.key);
+     proof.flow = mount.focusElement;
      const panel=proof.root.querySelector('.liminal-east'), flow=panel?.querySelector('.reactive-standoff-flow');
      if(!flow||document.activeElement!==flow)throw Error('Note did not acquire editing focus');
      const resize=panel.querySelector('input[type=range]'), width=panel.getBoundingClientRect().width;
@@ -360,7 +385,8 @@ try{
      await Promise.all(panel.getAnimations().map(a=>a.finished.catch(()=>{})));
      await new Promise(requestAnimationFrame);
      const marker=mount.root.querySelector('.liminal-marker');
-     if(!marker||panel.isConnected)throw Error('Fold or marker failed');
+     if(panel.isConnected)throw Error('The folded panel is still mounted');
+     if(marker?.dataset.label!=='R1')throw Error('Missing inline right-note marker after folding');
      measure('unfoldMs',()=>marker.click());
      await new Promise(requestAnimationFrame);
      if(editor.repository.state.revision!==revision||editor.mounts.get(text.key)!==mount)throw Error('Presentation changed canonical content or the principal mount');
@@ -373,9 +399,16 @@ try{
    notes.inputRoundTripMs=performance.now()-start;
    assert.equal(await evaluate('proof.noteMount.captureText()'),'Evidence');
    assert.equal(await evaluate('proof.mount.captureText()'),before);
+   for(const [label,edge,marker] of [['Add footnote','south','F1'],['Add headnote','north','H1'],['Add left note','west','L1']]){
+     await clickNote(label,100,100);
+     assert.equal(await evaluate(`!!document.activeElement.closest('.liminal-${edge} [data-liminal-note]')`),true,label+' should focus its note');
+     assert.equal(await evaluate(`!!proof.mount.root.querySelector('.liminal-marker[data-label="${marker}"]')`),true,label+' should mark the source');
+     await evaluate('proof.editor.repository.undo()');
+   }
+   await evaluate("proof.mount.root.querySelector('.liminal-marker[data-label=R1]').click()");
    await writeFile(path.join(artifacts,'liminal.json'),JSON.stringify(notes,null,2));
    console.log('Flint note workspace:',JSON.stringify(notes));
-   if(qualifyNoteInput)await (await import('./qualify-liminal-input.mjs')).qualifyInput({evaluate,send,sessionId,artifacts});
+   if(qualifyNoteInput)await (await import('./qualify-liminal-input.mjs')).qualifyInput({evaluate,send,sessionId,artifacts,sampleTyping});
  }
  if(presentation.mode==='reading-spotlight'){
    await evaluate(`proof.mount.restoreInlineSelection({anchor:100,head:100});proof.scrollPanel=proof.flow.closest('.reactive-tabs__panel');proof.scrollPanel.style.maxHeight='210px';proof.scrollPanel.style.overflow='auto';proof.scrollPanel.scrollTop=80;new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))`);

@@ -1,3 +1,4 @@
+import { noteTargets } from '../features/liminal/presentation';
 import { documentStylePorts } from '../runtime/document-style-ports';
 import {textAppearanceProperty} from '../block-tree/native-authoring';
 import {useGlossPresentation} from '../features/gloss/presentation-context';
@@ -269,7 +270,37 @@ export function DocumentStyleBar(props: { editor: ReactiveEditor; scopeKey?: Nod
     void editor.commandRegistry.execute(initialisCommand,{targetKey:node.key,args:{selection:savedRange}});
   };
   const glossPresentation=useGlossPresentation();
+  const noteTools = editor.features.liminalSpaces ? ([
+    ['south', 'F+', 'Add footnote'], ['north', 'H+', 'Add headnote'],
+    ['west', 'L+', 'Add left note'], ['east', 'R+', 'Add right note'],
+  ] as const).map(([edge, glyph, label]) => ({
+    id: 'liminal.' + edge, glyph, label, toolset: 'Annotations' as const, persistent: true, width: 32,
+    run: () => {
+      const cross = editor.crossText.range();
+      const anchor = document.getSelection()?.anchorNode;
+      const native = editor.mounts.resolveElement(anchor instanceof Element ? anchor : anchor?.parentElement ?? null);
+      const focused = editor.node(editor.focus.state.focusedKey ?? '');
+      const key = cross?.anchor.occurrenceKey ?? (anchor && native?.handle.inputPolicy === 'standoff' && native.handle.focusElement.contains(anchor) ? native.nodeKey : undefined)
+        ?? (focused?.viewType === 'standoff-editor-block' ? focused.key : target()?.key);
+      if (key && inScope(key) && editor.node(key)?.viewType === 'standoff-editor-block') {
+        const mount = editor.mounts.get(key);
+        const set = editor.selections.sets[key];
+        const primary = set?.items.find(item => item.id === set.primaryId);
+        const selection = mount?.captureInlineSelection?.() ?? (primary && {anchor: primary.anchor.boundary.index, head: primary.head.boundary.index});
+        const targets = mount && noteTargets(editor, key, selection);
+        if (targets) {
+          try {
+            targets.add(edge);
+            setNotice('');
+          } catch (error) { setNotice(error instanceof Error ? error.message : String(error)); }
+          return;
+        }
+      }
+      setNotice('Place the caret or select a passage on the active Page first.');
+    },
+  })) : [];
   const tools = (): CompactTool[] => [
+    ...noteTools,
     ...(glossPresentation?[{id:'gloss.mode',label:'Gloss Mode',glyph:'Gloss Mode',toolset:'Annotations' as const,persistent:true,width:94,pressed:glossPresentation.active,run:()=>{glossPresentation.toggle();restore();}},...(glossPresentation.active()&&glossPresentation.narrow()?[{id:'gloss.references',label:'Local References',glyph:'Refs',toolset:'Annotations' as const,persistent:true,width:46,pressed:glossPresentation.references,run:glossPresentation.toggleReferences}]:[])]:[]),
     ...(editor.features.glossMode?[{id:'gloss.create',label:`Create Gloss (${editor.bindings.label('gloss.create')})`,glyph:'G',toolset:'Annotations' as const,persistent:true,width:36,run:()=>{capture();const n=target();if(n)void editor.commandRegistry.execute('gloss.create',{targetKey:n.key,args:{selection:savedRange}});},disabled:()=>!target()}]:[]),
     ...(editor.initialis.enabled?[{id:initialisCommand,label:"Apply Initialis (Ctrl+; then I)",glyph:"𝓘",toolset:"Visual effects" as const,persistent:true,width:36,run:applyInitialis,disabled:()=>!target()}]:[]),
@@ -338,6 +369,7 @@ export function DocumentStyleBar(props: { editor: ReactiveEditor; scopeKey?: Nod
     <Show when={compact()} fallback={<>
     <Show when={editor.features.textSuperposition}><button type="button" title="Add alternative" onClick={addAlternative}>Alternative</button></Show>
     <DocumentActions />
+    <For each={noteTools}>{tool => <button type="button" title={tool.label} aria-label={tool.label} onClick={tool.run}>{tool.glyph}</button>}</For>
     <HistoryAction />
     <Show when={editor.blockHistory.state.recordingError || editor.blockHistory.state.recording?.phase === "stopped" || editor.blockHistory.state.recording?.phase === "offline"}>
       <span role="status" class="document-style-bar-notice">History: {editor.blockHistory.state.recordingError ?? editor.blockHistory.state.recording?.message}</span>
