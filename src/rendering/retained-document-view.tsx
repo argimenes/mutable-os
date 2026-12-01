@@ -36,7 +36,8 @@ export function RetainedDocumentHost(props: {
       const selected = port ? port.selected() : props.selected;
       const activity = port?.activity?.();
       const visible = !session.host.suspended() && selected && (activity ? activity.visible : !owner || !!window?.visible);
-      untrack(() => session.host.update(visible, visible && (activity ? activity.active : !owner || !!window?.active)));
+      const active = visible && (activity ? activity.active : !owner || !!window?.active);
+      untrack(() => session.host.update(visible, active));
     });
     insert(session.element, () => <DocumentSessionContext.Provider value={session}>
       <DocumentSessionWindowOwner session={session} manager={owner?.manager}>

@@ -72,7 +72,7 @@ export function importMarkdown(source: string, targets: readonly LinkTarget[] = 
   const document: ExistingBlockDto = { id, type: "document-block", metadata: { documentId: id }, children: [{ id: crypto.randomUUID(), type: "page-block", children }] };
   return { document, diagnostics };
 }
-export function admitMarkdown(repository: CanonicalRepository, bank: string, source: string, targets: readonly LinkTarget[] = []) {
+export function admitMarkdown(repository: CanonicalRepository, bank: string | undefined, source: string, targets: readonly LinkTarget[] = []) {
   const result = importMarkdown(source, targets), state = decodeBlockTree(result.document).state;
   const resource = captureNative(state, result.document.id!);
   return { ...admitNative(repository, nativeBytes(resource), bank), resourceId: resource.resourceId, diagnostics: result.diagnostics };

@@ -773,6 +773,7 @@ export function WindowView(props: BlockViewProps & { content?: () => import("sol
   const minimizeWindow = () => {
     if (manager && !manager.lifecycle.canMinimize(props.nodeKey)) { setToolbarNotice("Finish the current composition, dialog or close request before minimizing."); return; }
     manager?.lifecycle.remember();
+    manager?.lifecycle.notify("minimizing",props.nodeKey);
     const focusWasInside = contains(editor.focus.state.focusedKey);
     if (focusWasInside) { rememberReturnFocus(); editor.focus.adopt(props.nodeKey); }
     if (!manager && editor.find.state.open && contains(editor.find.state.scope?.rootKey)) editor.find.close(false);

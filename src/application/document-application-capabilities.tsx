@@ -197,6 +197,7 @@ export function documentApplicationCapabilities(editor: ReactiveEditor, scope: F
       const sessionLifetime = retainedSessions?.signal;
       sessionLifetime?.addEventListener("abort", cancelTabCloses, { once: true });
       onCleanup(() => { cancelTabCloses(); sessionLifetime?.removeEventListener("abort", cancelTabCloses); });
+      const activePortalClusters = new Map<string,string>();
       const closeTab = (key: string, closed = false, previousKeys?: string[], wasActive?: boolean, mayFocus = true) => {
         if (!mounted) return;
         const detached=tabSession(key); if(!closed&&detached&&detachment?.detached(detached)){void detachment.close(detached);return;}
@@ -210,7 +211,7 @@ export function documentApplicationCapabilities(editor: ReactiveEditor, scope: F
           const finish = () => {
             if (!mounted || controller.signal.aborted || pendingTabCloses.get(key) !== controller) return;
             const node = editor.node(key);
-            if (node && editor.viewVisibility.isClosed(node.placementKey)) closeTab(key, true, keys, active && generation === tabSelectionGeneration, focusCurrent?.() !== false);
+            if (node && editor.viewVisibility.isClosed(node.placementKey)) closeTab(key, true, keys, active && generation === tabSelectionGeneration, mayFocus && focusCurrent?.() !== false);
           };
           try {
             const allowed=conversationCloseGuard?.([tabId(key)??''],controller.signal,[key])??true;
@@ -224,6 +225,7 @@ export function documentApplicationCapabilities(editor: ReactiveEditor, scope: F
           return;
         }
         guard(); const keys = previousKeys ?? tabKeys(); if (!keys.includes(key)) return;
+        const closingDocumentId=tabId(key);
         const active = wasActive ? key : activeTab(), index = keys.indexOf(key), next = keys[index + 1] ?? keys[index - 1];
         // Only the view's tab is removed; the canonical Document (including edits)
         // remains in the object bank and can be reopened from the Library.
@@ -237,6 +239,7 @@ export function documentApplicationCapabilities(editor: ReactiveEditor, scope: F
           }
         });
         bookmarks.delete(key);
+        if(closingDocumentId && !tabKeys().some(k=>tabId(k)===closingDocumentId))activePortalClusters.delete(closingDocumentId);
         if (mayFocus && (active === key || !retainedSessions)) {
           editor.focus.request(props.nodeKey, { reason: "close-document-tab" });
           tabButtons.get(activeTab() ?? "")?.focus({ preventScroll: true });
@@ -625,7 +628,7 @@ export function documentApplicationCapabilities(editor: ReactiveEditor, scope: F
           } : undefined,
           portals: appId === 'flint' && editor.features.flintPortals && retainedSessions ? () =>
             <Show when={activeId()} keyed>{id=><FlintPortals host={{
-              editor, ownerKey: props.nodeKey, ownerId: id,
+              editor, ownerKey: props.nodeKey, ownerId: id, activeClusters:activePortalClusters,
               windowId: () => editor.windowManager?.ownerForNode(props.nodeKey) ?? props.nodeKey,
               documents: () => {
                 const choices = new Map(documents().map(d => [d.id,{id:d.id,title:d.title}]));
@@ -633,7 +636,7 @@ export function documentApplicationCapabilities(editor: ReactiveEditor, scope: F
                   choices.set(d.resourceId,{id:d.resourceId,title:d.title || d.location.filename});
                 return [...choices.values()];
               },
-              location: id=>native?.location(id), source: resolve, readOnly: () => !!selectedVault()?.listing().readOnly,
+              location: id=>native?.location(id), source: resolve, readOnly: () => !!selectedVault()?.listing().readOnly || !!native?.sourceReadOnly(id),
               editableSource: source => !native?.sourceReadOnly(source),
               ensureSource: async (source,signal,hint) => {
                 guard();
@@ -711,7 +714,7 @@ export function documentApplicationCapabilities(editor: ReactiveEditor, scope: F
           key:props.nodeKey,applicationId:appId,application,windowId:()=>editor.windowManager?.ownerForNode(props.nodeKey),
           desktop:()=> <Dynamic component={definition.view} initialView={initialView} application={application}/>,
           tabs:()=>tabKeys().map(key=>({key,documentId:tabId(key),title:resolve(tabId(key)??'')?.title??'Unavailable Document',dirty:!!native?.isDirty(tabId(key)??'')})),
-          documentTabs,closeTab,
+          documentTabs, closeTab:(key:string,options?:{preserveFocus:boolean})=>closeTab(key,false,undefined,undefined,!options?.preserveFocus),
           setTabActivity:(value:(id:string)=>string)=>{setTabActivity(()=>value);return ()=>setTabActivity(undefined);},
           setCloseGuard:(value:(ids:readonly string[],signal?:AbortSignal,keys?:readonly string[])=>boolean|Promise<boolean>)=>{conversationCloseGuard=value;return ()=>{if(conversationCloseGuard===value)conversationCloseGuard=undefined;};},
           activeTab,selectTab:chooseTab,presented:setExternalPresentation,

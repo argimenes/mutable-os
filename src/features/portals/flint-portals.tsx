@@ -2,6 +2,7 @@ import { For, Show, createEffect, createMemo, createSignal, onCleanup, untrack }
 import { insert } from 'solid-js/web';
 import type { ReactiveEditor } from '../../reactive-editor/editor';
 import { ReactiveViewProvider, useReactiveView } from '../../reactive-editor/context';
+import { plainTextItem } from '../../rendering/virtual-text-flow';
 import { BlockOutlet } from '../../rendering/block-outlet';
 import { equal } from '../../block-tree/commit-capture';
 import { contentUnits } from '../../block-tree/inline-sequence';
@@ -14,12 +15,15 @@ import {
   type PortalMember,
   type PortalTarget,
 } from './model';
+import { registerPortalContext, copyPortal, readPortal } from './context';
+import { initialPortalPosition } from './position';
 import './portals.css';
 
 export interface PortalHost {
   editor: ReactiveEditor;
   ownerKey: string;
   ownerId: string;
+  activeClusters: Map<string, string>;
   windowId(): string;
   documents(): readonly { id: string; title: string }[];
   source(id: string): { contentKey: string; placement?: string; title: string } | undefined;
@@ -57,6 +61,23 @@ function ParagraphOccurrence(props: {
         const active = visible && (window?.active ?? true);
         untrack(() => session.host.update(visible, active));
       });
+      const [released, release] = createSignal(false);
+      const lifecycle=editor.windowManager?.lifecycle;
+      if (editor.features.minimizedFlintRelease && lifecycle) {
+        let eligible=false;
+        onCleanup(lifecycle.subscribe(event=>{
+          if (event.windowId!==session.host.windowId) return;
+          if (event.type==='minimizing') {
+            const node=session.projection.node(session.rootKey);
+            eligible=!!node && !node.children.length && !Object.keys(node.ownedRelations).length &&
+              plainTextItem(node.key,{editor,projection:session.projection}) &&
+              !session.element.contains(document.activeElement) && !editor.selectionGestures.owner() &&
+              !editor.currentTextOperation.active() && !editor.focus.revealPending && !editor.focus.pendingTarget && lifecycle.canTransfer(event.windowId);
+          } else if (event.type==='minimized' && eligible) release(true);
+
+        }));
+      }
+      createEffect(()=>{ if (released() && session.host.activity().visible) release(false); });
       insert(session.element, () => (
         <DocumentSessionContext.Provider value={session}>
           <ReactiveViewProvider
@@ -66,7 +87,7 @@ function ParagraphOccurrence(props: {
             passive={props.passive}
             activity={session.host.activity}
           >
-            <BlockOutlet nodeKey={session.rootKey} />
+            <Show when={!released()}><BlockOutlet nodeKey={session.rootKey} /></Show>
           </ReactiveViewProvider>
         </DocumentSessionContext.Provider>
       ));
@@ -85,7 +106,9 @@ export function FlintPortals(props: { host: PortalHost }) {
     editor = host.editor,
     ownerId = host.ownerId;
   const [manager, setManager] = createSignal(false),
-    [clusterId, setClusterId] = createSignal('');
+    [clusterId, setClusterId] = createSignal(
+      editor.features.contextualPortals ? (host.activeClusters.get(ownerId) ?? '') : '',
+    );
   const [hidden, setHidden] = createSignal<ReadonlySet<string>>(new Set()),
     [clusterName, setClusterName] = createSignal('');
   const [sourceId, setSourceId] = createSignal(ownerId),
@@ -126,7 +149,7 @@ export function FlintPortals(props: { host: PortalHost }) {
     }
     const next: PortalLibrary = JSON.parse(JSON.stringify(lib));
     edit(next);
-    if (equal(lib,next)) return true;
+    if (equal(lib, next)) return true;
     if (!readPortalLibrary(next)) {
       setNotice('Portal arrangement is invalid.');
       return false;
@@ -134,7 +157,8 @@ export function FlintPortals(props: { host: PortalHost }) {
     const pk = doc.placement;
     const write = () =>
       editor.commands.setPayloadField(pk, 'metadata', { ...metadata, flintPortals: next }, label);
-    if (editor.repository.hasValidStructuralEvidence) editor.commands.boundedStructuralTransaction(label, write);
+    if (editor.repository.hasValidStructuralEvidence)
+      editor.commands.boundedStructuralTransaction(label, write);
     else write();
     setNotice('');
     return true;
@@ -220,12 +244,13 @@ export function FlintPortals(props: { host: PortalHost }) {
   const openCluster = (id: string) => {
     if (composeGuard()) {
       setClusterId(id);
+      if (editor.features.contextualPortals) host.activeClusters.set(ownerId, id);
       setHidden(new Set<string>());
       setRelink('');
     }
   };
   const newCluster = () => {
-    const name = clusterName().trim();
+    const name = clusterName().trim() || (editor.features.contextualPortals ? 'Working cluster' : '');
     if (!name) return;
     const id = crypto.randomUUID();
     if (update('Create Portal cluster', (lib) => lib.clusters.push({ id, name, members: [] }))) {
@@ -292,6 +317,113 @@ export function FlintPortals(props: { host: PortalHost }) {
     });
   };
   let layer!: HTMLElement;
+  const [newPanel, setNewPanel] = createSignal<string>();
+  if (editor.features.contextualPortals) {
+    const previewOwner = 'portal-create:' + crypto.randomUUID();
+    let previewTimer: ReturnType<typeof setTimeout> | undefined;
+    const clearPreview = () => {
+      clearTimeout(previewTimer);
+      setNewPanel(undefined);
+      editor.decorations.disposeSession(previewOwner);
+    };
+    onCleanup(clearPreview);
+    let generation = 0;
+    onCleanup(() => {
+      ++generation;
+    });
+    onCleanup(
+      registerPortalContext(editor, host.ownerKey, {
+        canWrite: () => !host.readOnly() && !!library(),
+        async run(action, key) {
+          const ticket = ++generation,
+            initialCluster = clusterId();
+          const current = () =>
+            !lifetime.signal.aborted &&
+            ticket === generation &&
+            clusterId() === initialCluster &&
+            editor.documentSessions?.forNode(key)?.current();
+          try {
+            if (!composeGuard()) return;
+            const node = editor.node(key);
+            if (!node || !current()) return;
+            let target: PortalTarget;
+            let rows: ReturnType<typeof portalBlockChoices>;
+            if (action === 'paste') {
+              target = await readPortal();
+              if (!current()) return;
+              await host.ensureSource(target.documentId, lifetime.signal, target.locationHint);
+              if (!current()) return;
+              rows = sourceBlocks(target.documentId);
+            } else {
+              rows = sourceBlocks(ownerId);
+              const row = rows.find((b) => b.placement === node.placementKey);
+              if (!row) throw Error('Choose a whole paragraph in the current Document.');
+              const hint = host.location(ownerId);
+              target = {
+                documentId: ownerId,
+                blockId: row.id,
+                ...(row.placementId ? { placementId: row.placementId } : {}),
+                ...(hint ? { locationHint: hint } : {}),
+              };
+            }
+            if (!current()) return;
+            const placement = resolvePortalBlock(rows, target);
+            if (!placement) throw Error('Portal source is missing, ambiguous or unsupported.');
+            if (action === 'copy') {
+              await copyPortal(target);
+              if (current()) setNotice('Portal reference copied.');
+              return;
+            }
+            if (host.readOnly() || !composeGuard()) return;
+            const state = editor.repository.readState();
+            const record = state.contents[state.placements[placement].contentKey];
+            let excerpt = '';
+            for (const unit of contentUnits(state, record)) {
+              if (unit.kind === 'text') excerpt += unit.text;
+              if (excerpt.length >= 72) break;
+            }
+            const words = excerpt.trim().split(/\s+/).slice(0, 8).join(' ').slice(0, 64);
+            const id = crypto.randomUUID(),
+              group = cluster()?.id ?? crypto.randomUUID();
+            const source = editor.mounts.get(key)?.root;
+            const geometry = initialPortalPosition(layer, source);
+            if (
+              update('Create Portal from Block', (lib) => {
+                let c = lib.clusters.find((c) => c.id === group);
+                if (!c) {
+                  c = { id: group, name: 'Working cluster', members: [] };
+                  lib.clusters.push(c);
+                }
+                lib.definitions.push({
+                  id,
+                  title: words || host.source(target.documentId)?.title || 'Paragraph',
+                  target,
+                });
+                c.members.push({ portalId: id, ...geometry });
+              })
+            ) {
+              setClusterId(group);
+              host.activeClusters.set(ownerId, group);
+              clearPreview();
+              setNewPanel(id);
+              previewTimer = setTimeout(clearPreview, 850);
+              if (
+                target.documentId === ownerId &&
+                node.placementKey === placement &&
+                node.inlineContent.length
+              ) {
+                const end = Math.min(16, node.inlineContent.length);
+                editor.decorations.attachRanges(previewOwner, [editor.textRanges.snapshot(key, 0, end)]);
+              }
+              setManager(false);
+            }
+          } catch (error) {
+            if (current()) setNotice(String(error));
+          }
+        },
+      }),
+    );
+  }
   const Panel = (p: { id: string }) => {
     const def = () => library()!.definitions.find((d) => d.id === p.id)!;
     const member = () => cluster()!.members.find((m) => m.portalId === p.id)!;
@@ -378,8 +510,12 @@ export function FlintPortals(props: { host: PortalHost }) {
     const position = (e: PointerEvent) =>
       start && e.pointerId === start.id
         ? {
-            x: Math.round(Math.max(0, Math.min(start.maxX, start.x + (e.clientX - start.mouseX) / start.scale))),
-            y: Math.round(Math.max(0, Math.min(start.maxY, start.y + (e.clientY - start.mouseY) / start.scale))),
+            x: Math.round(
+              Math.max(0, Math.min(start.maxX, start.x + (e.clientX - start.mouseX) / start.scale)),
+            ),
+            y: Math.round(
+              Math.max(0, Math.min(start.maxY, start.y + (e.clientY - start.mouseY) / start.scale)),
+            ),
           }
         : undefined;
     const stopMove = (e: PointerEvent, commit: boolean) => {
@@ -416,6 +552,7 @@ export function FlintPortals(props: { host: PortalHost }) {
       <Show when={def() && member()}>
         <article
           class="flint-portal"
+          classList={{ 'flint-portal--created': newPanel() === p.id }}
           aria-label={'Portal ' + def().title}
           style={{
             left:
@@ -470,6 +607,20 @@ export function FlintPortals(props: { host: PortalHost }) {
           </header>
           <Show when={more()}>
             <nav class="portal-actions">
+              <Show when={editor.features.contextualPortals}>
+                <button
+                  disabled={host.readOnly()}
+                  onClick={() => {
+                    const title = window.prompt('Portal title', def().title)?.trim();
+                    if (title)
+                      update('Rename Portal', (lib) => {
+                        lib.definitions.find((d) => d.id === p.id)!.title = title;
+                      });
+                  }}
+                >
+                  Rename Portal
+                </button>
+              </Show>
               <button disabled={!placement()} onClick={() => void action(() => host.reveal(target()))}>
                 Open in Source
               </button>
@@ -517,7 +668,9 @@ export function FlintPortals(props: { host: PortalHost }) {
                 fallback={
                   <p>
                     Source block unavailable.{' '}
-                    <button onClick={() => void load(target().documentId, target().locationHint)}>Retry</button>{' '}
+                    <button onClick={() => void load(target().documentId, target().locationHint)}>
+                      Retry
+                    </button>{' '}
                     <button
                       disabled={host.readOnly()}
                       onClick={() => {
@@ -578,7 +731,10 @@ export function FlintPortals(props: { host: PortalHost }) {
               ×
             </button>
           </header>
-          <Show when={library()} fallback={<p>Unsupported Portal library. The authored data is preserved.</p>}>
+          <Show
+            when={library()}
+            fallback={<p>Unsupported Portal library. The authored data is preserved.</p>}
+          >
             <label>
               Cluster
               <select
@@ -597,12 +753,29 @@ export function FlintPortals(props: { host: PortalHost }) {
                 value={clusterName()}
                 onInput={(e) => setClusterName(e.currentTarget.value)}
               />
-              <button disabled={!clusterName().trim() || host.readOnly()} onClick={newCluster}>
+              <button
+                disabled={(!editor.features.contextualPortals && !clusterName().trim()) || host.readOnly()}
+                onClick={newCluster}
+              >
                 Create cluster
               </button>
             </div>
             <Show when={cluster()}>
               <div class="portal-inline">
+                <Show when={editor.features.contextualPortals}>
+                  <button
+                    disabled={host.readOnly()}
+                    onClick={() => {
+                      const name = window.prompt('Cluster name', cluster()?.name)?.trim();
+                      if (name)
+                        update('Rename Portal cluster', (lib) => {
+                          lib.clusters.find((c) => c.id === clusterId())!.name = name;
+                        });
+                    }}
+                  >
+                    Rename cluster
+                  </button>
+                </Show>
                 <button
                   onClick={() => {
                     setHidden(new Set<string>());

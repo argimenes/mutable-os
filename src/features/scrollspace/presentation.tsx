@@ -10,7 +10,7 @@ import type {SpaceSession} from './resource';
 
 /** All camera offsets are relative to the paper in world CSS pixels. The
  * scrollport itself is scaled so the browser and virtualiser agree on units. */
-export function createScrollspace(editor: ReactiveEditor, session: RetainedDocumentSession, outer?: LocalCoordinates, space?: SpaceSession, openFlint?: () => void) {
+export function createScrollspace(editor: ReactiveEditor, session: RetainedDocumentSession, outer?: LocalCoordinates, space?: SpaceSession, openFlint?: (transfer?: boolean) => void) {
   const [requested, setActive] = createSignal(false);
   const eligible = () => session.host.port?.kind === 'flint-tab' &&
     !session.host.port.surfaceContainer;
@@ -69,15 +69,15 @@ export function createScrollspace(editor: ReactiveEditor, session: RetainedDocum
     returnFromPreview = undefined;
   };
   createEffect(() => { if (!active()) closePreview(false); });
-  const toggle = () => {
+  const navigate = (transfer = false) => {
     try {
       if (!eligible() && !space) return;
-      if (space) { editor.documentSessions!.presentations.check(session); openFlint?.(); return; }
+      if (space) { editor.documentSessions!.presentations.check(session); openFlint?.(transfer); return; }
       if (editor.features.persistentScrollspace && editor.commandRegistry.owner('scrollspace.open')) {
         editor.documentSessions!.presentations.check(session);
         const root = session.projection.node(session.rootKey)!;
         const documentId = (root.payload.metadata as {documentId?:string})?.documentId ?? root.payload.id;
-        void Promise.resolve(editor.commandRegistry.execute('scrollspace.open',{targetKey:root.key,args:{documentId, originSession:session.id}}))
+        void Promise.resolve(editor.commandRegistry.execute('scrollspace.open',{targetKey:root.key,args:{documentId, originSession:session.id,transfer}}))
           .catch(error => setNotice(String(error)));
         return;
       }
@@ -229,6 +229,9 @@ export function createScrollspace(editor: ReactiveEditor, session: RetainedDocum
     onKeyDown={event=>{const p=space.state().surfaces[0], step=space.state().grid.spacing;
       const delta:Record<string,number[]>={ArrowLeft:[-step,0],ArrowRight:[step,0],ArrowUp:[0,-step],ArrowDown:[0,step]};
       if(p && delta[event.key]){event.preventDefault();event.stopPropagation();space.move(p.x+delta[event.key][0],p.y+delta[event.key][1]);}}}>⠿ Move scroll</button>;
+  const toggle = () => navigate(false);
+  const switchApplication = editor.features.persistentScrollspace && editor.commandRegistry.owner('scrollspace.open')
+    ? () => navigate(true) : undefined;
   const controls = () => <>
     <Show when={active() && preview()}>{current =>
       <section class="scrollspace-overview" aria-label="Document overview">{current().canvas}</section>
@@ -247,8 +250,9 @@ export function createScrollspace(editor: ReactiveEditor, session: RetainedDocum
       <button type="button" onClick={home}>Return to Scroll</button>
       </Show>
       <button type="button" onClick={toggle}>{space ? "Open in Flint" : "Return to Flint"}</button>
+      <Show when={space && switchApplication}><button type="button" onClick={switchApplication}>Switch to Flint</button></Show>
     </nav></Show>
     <Show when={notice()}><span role="status" class="scrollspace-notice">{notice()}</span></Show>
   </>;
-  return { handle, active, eligible, toggle, preview, coordinates, attach, paper: (el: HTMLElement) => { paper = el; }, controls };
+  return { handle, active, eligible, toggle, switchApplication, preview, coordinates, attach, paper: (el: HTMLElement) => { paper = el; }, controls };
 }

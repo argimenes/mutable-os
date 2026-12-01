@@ -12,7 +12,7 @@ import {
 import { documentApplicationPorts } from '../../application/document-application-ports';
 import { openDesktopWindow } from '../../application/desktop-applications';
 import { createDocumentSave } from '../../application/document-save';
-import { vaultPath, vaultContains, vaultLeaf, type VaultLocation } from '../../application/document-vault';
+import { vaultPath, vaultContains, vaultLeaf, type VaultLocation, type VaultDiscovery } from '../../application/document-vault';
 import { nativeDocumentSession } from '../../persistence/native-session';
 import { RetainedDocumentHost } from '../../rendering/retained-document-view';
 import { TransientDocumentView, type DocumentViewBookmark } from '../../rendering/transient-document-view';
@@ -25,6 +25,7 @@ type OpenRequest = {
   documentId?: string;
   location?: VaultLocation;
   originSession?: string;
+  transfer?: boolean;
 };
 type Tab = { space: SpaceSession; root: string; bookmark?: DocumentViewBookmark };
 type Instance = { nodeKey: string; windowId?: string };
@@ -46,6 +47,7 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
       const [choice, choose] = createSignal<string>(),
         [instances, mounted] = createSignal<Instance[]>([]);
       const [browsing, browse] = createSignal(false);
+      const [sources, setSources] = createSignal<VaultDiscovery['documents']>();
       const [libraryRoot, setLibraryRoot] = createSignal('.');
       const flint = () =>
         documentApplicationPorts(editor)
@@ -53,7 +55,7 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
           .filter((p) => p.applicationId === 'flint');
       const flintPort = (id?: string) =>
         flint().find((p) => id && p.application.activeDocumentId?.() === id) ?? flint()[0];
-      const rootFor = (id?: string) => flintPort(id)?.application.vault?.state()?.root ?? '.';
+      const rootFor = (id?: string) => flintPort(id)?.application.vault?.state()?.root ?? active()?.root ?? libraryRoot();
       const desktop = () => [...editor.projections.values()][0];
       const life = new AbortController();
       scope.own(() => life.abort());
@@ -67,6 +69,7 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
         window.addEventListener('beforeunload', unload);
         scope.own(() => window.removeEventListener('beforeunload', unload));
       }
+      const [transfer, setTransfer] = createSignal<{ origin: string; id: string; bookmark?: DocumentViewBookmark }>();
       let openGeneration = 0, listingGeneration = 0;
       const sourceRef = (tab: Tab) => {
         const m = tab.space.state();
@@ -82,6 +85,7 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
       }
       function selectTab(tab: Tab | undefined) {
         checkInteraction();
+        if (transfer() && (!tab || sourceId(tab)!==transfer()?.id)) setTransfer(undefined);
         select(tab);
         choose(undefined);
         browse(false);
@@ -97,12 +101,12 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
         browse(false);
         notify('');
       }
-      function create(id: string, root = rootFor(id), bookmark?: DocumentViewBookmark) {
-        const location = native.location(id);
+      function create(id: string, root = rootFor(id), bookmark?: DocumentViewBookmark, source?: VaultDiscovery['documents'][number]) {
+        const location = native.location(id) ?? source?.location;
         const doc = flintPort(id)
           ?.application.documents()
           .find((d) => d.id === id);
-        const title = doc?.title || location?.filename || 'Document';
+        const title = source?.title || doc?.title || location?.filename || 'Document';
         add({
           space: spaceSession(newSpace(title + ' Space', id, location && vaultPath(location))),
           root,
@@ -111,6 +115,7 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
       }
       async function refresh(root: string, current: () => boolean = () => true) {
         const request = ++listingGeneration;
+        setSources(undefined);
         const rows = await listSpaces(root, life.signal);
         if (request === listingGeneration && current() && !life.signal.aborted) listed(rows);
         return rows;
@@ -138,10 +143,10 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
       async function launch(args: OpenRequest = {}) {
         const generation = ++openGeneration,
           current = () => openGeneration === generation && !life.signal.aborted;
-        const root = args.vaultRoot ?? rootFor(args.documentId);
+        const preferredRoot = args.vaultRoot ?? flintPort(args.documentId)?.application.vault?.state()?.root;
         const origin =
           args.originSession && editor.documentSessions?.sessions().find((s) => s.id === args.originSession);
-        const focused = editor.focus.state.focusedKey ?? editor.focus.state.lastFocusedKey;
+        const focused = [editor.focus.state.focusedKey, editor.focus.state.lastFocusedKey].find(k=>k && origin && origin.projection.node(k));
         const point = origin && focused ? origin.projection.node(focused) : undefined;
         const bookmark = point
           ? {
@@ -151,6 +156,8 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
             }
           : undefined;
         if (origin) editor.documentSessions!.presentations.check(origin);
+        if (args.transfer && origin && args.documentId) setTransfer({origin:origin.id,id:args.documentId,bookmark});
+        else if (!args.location || !choice()) setTransfer(undefined);
         openDesktopWindow(
           editor,
           desktop().viewId,
@@ -162,12 +169,14 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
           },
         );
         if (!args.location && !args.documentId && active()) return;
-        setLibraryRoot(root);
         browse(true);
         choose(args.documentId);
         notify('Opening Space library…');
         listed([]);
         try {
+          const root = preferredRoot ?? await native.defaultVault(life.signal) ?? '.';
+          if (!current()) return;
+          setLibraryRoot(root);
           const rows = await refresh(root, current);
           if (!current()) return;
           if (args.location) {
@@ -263,7 +272,7 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
             const location = native.location(id);
             if (!location || vaultPath(location) !== vaultPath(row.location))
               throw Error(
-                'Loaded source binding differs from the verified file. Reconcile its location in Flint.',
+                'Loaded source binding differs from the verified file. Reconcile its native file binding before opening this Space.',
               );
             await native.verifySelected(row.location, { resourceId: id, byteHash: hash }, signal);
           } else
@@ -337,6 +346,71 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
             );
           });
         });
+        createEffect(() => {
+          const request = transfer(),
+            ready = placement(),
+            tab = active();
+          if (
+            !request ||
+            !ready ||
+            !tab ||
+            browsing() ||
+            docId() !== request.id ||
+            (owner && owner.manager.registry.activeWindowId !== owner.windowId)
+          )
+            return;
+          let cancelled = false;
+          onCleanup(() => {
+            cancelled = true;
+          });
+          queueMicrotask(async () => {
+            if (cancelled) return;
+            const sessions = editor.documentSessions!;
+            const destination = sessions
+              .sessions()
+              .find((s) => s.host.slotKey === tab.space.state().spaceId);
+            const origin = sessions.sessions().find((s) => s.id === request.origin);
+            const port = flint().find((p) => p.session() === origin);
+            const current = () =>
+              !cancelled &&
+              transfer() === request &&
+              !!destination?.current() &&
+              destination.host.activity().active;
+            if (
+              !current() ||
+              !origin ||
+              !port ||
+              !destination ||
+              !sessions.transfers.atOrigin(origin)
+            ) {
+              if (transfer() === request) setTransfer(undefined);
+              return;
+            }
+            try {
+              const saved = request.bookmark,
+                target = saved && destination.projection.nodeForPlacement(saved.placement);
+              if (target) {
+                if (!(await editor.focus.ensureRendered(target.key, current)) || !current()) return;
+                editor.focus.request(target.key, {
+                  reason: 'switch-to-scrollspace',
+                  valid: current,
+                });
+                if (
+                  saved.inline &&
+                  editor.repository.state.contents[target.contentKey]?.revision === saved.version
+                )
+                  editor.mounts.get(target.key)?.restoreInlineSelection?.(saved.inline);
+              }
+              if (!current() || port.session() !== origin) return;
+              sessions.presentations.checkInteraction(origin);
+              port.closeTab?.(origin.host.slotKey, { preserveFocus: true });
+            } catch (e) {
+              notify(String(e));
+            } finally {
+              if (!cancelled && transfer() === request) setTransfer(undefined);
+            }
+          });
+        });
         const saveSource = async (tab: Tab) => {
           const id = sourceId(tab);
           if (!id || !placement()) throw Error('Source Document unavailable.');
@@ -391,40 +465,59 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
           selectTab(rest.at(-1));
           if (!rest.length) run(() => launch());
         }
-        const openFlint = () => {
-          const id = docId(),
-            port = flintPort(id);
-          if (!id) return;
-          if (port) {
+        const openFlint = (switchContext = false) =>
+          run(async () => {
+            const id = docId(),
+              tab = active();
+            if (!id || !tab) return;
             const session = editor.documentSessions
               ?.sessions()
-              .find((s) => s.host.slotKey === active()?.space.state().spaceId);
+              .find((s) => s.host.slotKey === tab.space.state().spaceId);
+            if (!session) return;
+            editor.documentSessions!.presentations.check(session);
             const focused = [editor.focus.state.focusedKey, editor.focus.state.lastFocusedKey].find(
-              (k) => k && session?.projection.node(k),
+              (k) => k && session.projection.node(k),
             );
-            const node = focused && session?.projection.node(focused);
-            const selection = focused && editor.mounts.get(focused)?.captureInlineSelection?.();
-            const windowId = port.windowId();
-            if (windowId) editor.windowManager?.lifecycle.reveal(windowId);
-            const blockId = node && node.payload.id;
-            if (typeof blockId === 'string' && selection && port.application.revealPosition)
-              run(() =>
-                port.application.revealPosition!(
-                  id,
-                  blockId,
-                  Math.min(selection.anchor, selection.head),
-                  Math.max(selection.anchor, selection.head),
-                ),
-              );
-            else port.application.openDocument(id);
-          } else
-            run(() =>
-              editor.commandRegistry.execute('flint.open', {
+            const node = focused ? session.projection.node(focused) : undefined;
+            const selection = focused
+              ? editor.mounts.get(focused)?.captureInlineSelection?.()
+              : undefined;
+            if (!flintPort(id))
+              await editor.commandRegistry.execute('flint.open', {
                 targetKey: desktop().state.rootKey,
                 args: { documentId: id },
-              }),
-            );
-        };
+              });
+            const port = flintPort(id),
+              windowId = port?.windowId();
+            if (!port || !windowId || active() !== tab) return;
+            editor.windowManager?.lifecycle.reveal(windowId);
+            const current = editor.windowManager?.lifecycle.readyTicket(windowId);
+            if (
+              typeof node?.payload.id === 'string' &&
+              selection &&
+              port.application.revealPosition
+            )
+              await port.application.revealPosition(
+                id,
+                node.payload.id,
+                Math.min(selection.anchor, selection.head),
+                Math.max(selection.anchor, selection.head),
+              );
+            else port.application.openDocument(id);
+            // Keep even an unsaved arrangement in its existing tab with its local history.
+            if (
+              switchContext &&
+              active() === tab &&
+              current?.() &&
+              port.application.activeDocumentId?.() === id &&
+              port.session()?.host.activity().active
+            ) {
+              selectTab(undefined);
+              browse(true);
+              setLibraryRoot(tab.root);
+              await refresh(tab.root);
+            }
+          });
         onMount(() => {
           const keydown = (event: KeyboardEvent) => {
             if (
@@ -499,7 +592,7 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
                     browse(!browsing());
                     choose(undefined);
                     if (browsing()) {
-                      const root = active()?.root ?? rootFor();
+                      const root = active()?.root ?? libraryRoot();
                       setLibraryRoot(root);
                       await refresh(root);
                     }
@@ -541,14 +634,28 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
                   )}
                 </Show>
                 <Show when={!choice() && !docId()}>
-                  <For each={flintPort()?.application.documents()}>
+                  <button onClick={() => run(async () => {
+                    const version=listingGeneration, generation=openGeneration, root=libraryRoot();
+                    const result:VaultDiscovery=await native.discoverVault(root,life.signal);
+                    if (version!==listingGeneration || generation!==openGeneration || !browsing()) return;
+                    if (!result.complete) throw Error('Document listing is incomplete.');
+                    setSources(result.documents);
+                    if (!result.documents.length) notify('No native Documents found in this vault.');
+                  })}>Choose Source Document</button>
+                  <For each={sources()}>{source=>
+                    <button disabled={source.state==='ambiguous' || source.state==='pending'}
+                      onClick={()=>run(()=>create(source.resourceId,libraryRoot(),undefined,source))}>
+                      New Space for {source.title || source.location.filename} · {vaultPath(source.location)}
+                    </button>
+                  }</For>
+                  <For each={sources() ? [] : flintPort()?.application.documents()}>
                     {(doc) => (
                       <button onClick={() => run(() => create(doc.id))}>New Space for {doc.title}</button>
                     )}
                   </For>
                 </Show>
                 <Show when={!listing().length && !choice() && !flintPort()?.application.documents().length}>
-                  <p>Open a Document in Flint and choose Open in Scrollspace.</p>
+                  <p>No saved Spaces in this vault.</p>
                 </Show>
               </div>
             </Show>

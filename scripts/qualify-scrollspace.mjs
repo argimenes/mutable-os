@@ -136,17 +136,34 @@ export async function qualifyScrollspace({evaluate,wait,send,sessionId,artifacts
   }
   if(stress) {
     results.reveals=[];
+    await send('Performance.enable',{},sessionId);
+    const metrics=async()=>Object.fromEntries((await send('Performance.getMetrics',{},sessionId)).metrics.map(m=>[m.name,m.value]));
     for (const [scale,fromEnd] of [[.5,true],[1,false],[1.25,true],[2,false]]) {
-      const far=await evaluate(`(async()=>{
-        const p=proof, keys=p.view.parentOf(p.text.key).children, key=keys.at(${fromEnd?-1:0}),r=p.port.getBoundingClientRect();
+      await evaluate(`(async()=>{
+        const p=proof,r=p.port.getBoundingClientRect();
         p.port.dispatchEvent(new WheelEvent('wheel',{bubbles:true,cancelable:true,altKey:true,clientX:r.left+80,clientY:r.top+60,deltaY:-Math.log(${scale}/p.geometry().scale)/.002}));
         await new Promise(resolve=>setTimeout(resolve,220));
-        const start=performance.now();
-        await p.editor.focus.ensureRendered(key);p.editor.focus.request(key,{caret:{start:17,end:17,direction:'none'}});
-        await p.frame();await p.frame();
-        const m=p.editor.mounts.get(key),box=m?.root.getBoundingClientRect(),port=p.port.getBoundingClientRect();
-        return {ms:performance.now()-start,visible:!!box&&box.top<port.bottom&&box.bottom>port.top,selection:m?.captureInlineSelection(),...p.geometry()};
       })()`);
+      const before=await metrics();
+      const far=await evaluate(`(async()=>{
+        const p=proof,start=performance.now(),key=p.view.parentOf(p.text.key).children.at(${fromEnd?-1:0});
+        const targetLookupMs=performance.now()-start,preMounted=!!p.editor.mounts.get(key);
+        const orig=Range.prototype.getClientRects;let nativeRangeReads=0;
+        Range.prototype.getClientRects=function(){nativeRangeReads++;return orig.call(this);};
+        let firstMount=preMounted?0:null;
+        const stop=p.editor.mounts.subscribe(k=>{if(k===key && firstMount===null && p.editor.mounts.get(key))firstMount=performance.now()-start;});
+        const initialReads=p.editor.measurements.rangeDiagnostics?.reads;
+        const ready=p.editor.focus.ensureRendered(key);const initialRequestMs=performance.now()-start;
+        await ready;const ensureMs=performance.now()-start;
+        p.editor.focus.request(key,{caret:{start:17,end:17,direction:'none'}});
+        const focusMs=performance.now()-start-ensureMs;
+        await p.frame();const frame1=performance.now()-start;await p.frame();stop();
+        Range.prototype.getClientRects=orig;
+        const m=p.editor.mounts.get(key),box=m?.root.getBoundingClientRect(),port=p.port.getBoundingClientRect();
+        return {ms:performance.now()-start,targetLookupMs,initialRequestMs,nativeRangeReads,preMounted,firstMount,ensureMs,focusMs,frame1,rangeReads:p.editor.measurements.rangeDiagnostics?.reads-initialReads,visible:!!box&&box.top<port.bottom&&box.bottom>port.top,selection:m?.captureInlineSelection(),...p.geometry()};
+      })()`);
+      const after=await metrics();
+      far.browser=Object.fromEntries(['LayoutDuration','RecalcStyleDuration','LayoutCount','ScriptDuration'].map(k=>[k,after[k]-before[k]]));
       assert.ok(far.visible,JSON.stringify(far));assert.equal(far.selection?.head,17);
       results.reveals.push(far);
     }

@@ -24,3 +24,5 @@
 .portal-body [data-block-selection-handle] { display:none; }
 .portal-actions { flex-wrap:wrap; padding:6px 8px; border-bottom:1px solid #d9ddd7; }
 .portal-notice { left:8px; bottom:8px; padding:6px 9px; z-index:5; }
+
+.flint-portal--created { outline: 2px solid #879a82; outline-offset: 1px; }

@@ -9,13 +9,14 @@ import { presentationEligible } from '../runtime/presentation-eligibility';
 /** Non-reactive qualification counters, scoped to the lifetime of a mounted flow. */
 export const virtualTextFlowDiagnostics = new WeakMap<HTMLElement, { itemKeys: number; measurements: number }>();
 
+export const minimumVirtualRows = 64;
 const residentEligibility = new WeakMap<object, boolean>();
 function allowsVirtualFlow(properties: readonly {type?:unknown; isDeleted?:unknown}[]) {
   return !properties.some(p => !p.isDeleted && /superposition|show-hide|animation|video|iframe|shader/.test(String(p.type)));
 }
 
 /** Evaluated in an occurrence-local memo: typing must not rescan other paragraphs. */
-export function plainTextItem(key: string, context: ReturnType<typeof useReactiveView>) {
+export function plainTextItem(key: string, context: Pick<ReturnType<typeof useReactiveView>, 'editor' | 'projection'>) {
   const node = context.projection.state.nodes[key];
   if (node?.viewType !== 'standoff-editor-block') return false;
   const compact=context.editor.repository.state.contents[node.contentKey]?.compactInline;
@@ -34,7 +35,7 @@ export function plainTextItem(key: string, context: ReturnType<typeof useReactiv
 /** Deliberately narrow first route: native text/heading siblings, retained parent. */
 export function eligibleTextFlowParent(parent: string, keys: readonly string[], context: ReturnType<typeof useReactiveView>) {
   const { editor, projection, passive, coordinates } = context;
-  if (!editor.features.virtualTextFlows || passive || (!coordinates?.scaledScrollport?.() && (coordinates?.scale() ?? 1) !== 1) || keys.length < 64) return false;
+  if (!editor.features.virtualTextFlows || passive || (!coordinates?.scaledScrollport?.() && (coordinates?.scale() ?? 1) !== 1) || keys.length < minimumVirtualRows) return false;
   const owner = projection.state.nodes[parent];
   if (!owner || !['document-block', 'page-block'].includes(owner.viewType)) return false;
   if (owner.viewType === 'page-block') {

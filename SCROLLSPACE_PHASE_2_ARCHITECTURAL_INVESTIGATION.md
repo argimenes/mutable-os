@@ -241,7 +241,7 @@ For cartography, preserve the current typographical overview and an explicit ret
 
 ## Implementation authorisation and roadmap update
 
-Scrollspace now has its own Desktop application identity, window, Space tabs and `.scroll` Open/Save routes. Flint remains the canonical Document editor. A Space hosts a retained projection through the shared editor. Two Spaces can arrange the same source independently. Ordinary Flint Portals belong to a separately qualified track and can be used without opening Scrollspace. [Persistent Space implementation](SCROLLSPACE_PHASE_2A_IMPLEMENTATION_REPORT.md) · [Ordinary Flint Portals](PORTAL_PHASE_1_IMPLEMENTATION_REPORT.md)
+Scrollspace now has its own Desktop application identity, window, Space tabs and `.scroll` Open/Save routes. Flint and Scrollspace edit the same canonical Document through shared Mutable services. A Space hosts its own retained projection. Two Spaces can arrange the same source independently. Ordinary Flint Portals belong to a separately qualified track and can be used without opening Scrollspace. [Persistent Space implementation](SCROLLSPACE_PHASE_2A_IMPLEMENTATION_REPORT.md) · [Ordinary Flint Portals](PORTAL_PHASE_1_IMPLEMENTATION_REPORT.md)
 
 | Future milestone | Agreed design constraint |
 |---|---|
@@ -252,3 +252,13 @@ Scrollspace now has its own Desktop application identity, window, Space tabs and
 | Future investigation, Standoff Transformation Semantics | Evaluate declarative, annotation-type-specific policies for order, adjacency, containment, range scope and conflict review. Compare continuous ranges with independent discontinuous segments. Check applicability to ordinary structural edits, splicing, reordering and TEI. Until qualified, unknown semantics require conservative preflight and conflict handling. Surviving segment IDs alone cannot establish that meaning survived a reorder. |
 
 The roadmap retains authored strand growth, Trails and semantic cartography as later milestones. The application name remains provisional.
+
+### Portal creation and shared occurrence qualification
+
+Flint supports creation from a paragraph and explicit copy/paste of its canonical reference. Portal Phase 2 should distinguish whole blocks, read-only durably anchored passages and bounded sequences of adjacent blocks. Section Portals and Scroll Sections may eventually share a bounded projection. Editable passage input boundaries and contextual entry from Scry, CARDex and Explorer require separate qualification. [Portal Phase 1A](PORTAL_PHASE_1A_IMPLEMENTATION_REPORT.md)
+
+### Revised development priorities, 1 December 2026
+
+Portal Phase 1A is accepted. Scrollspace launches and edits Documents directly from the Desktop, including workspaces in which Flint has never been launched. Open retains an additional presentation. Switch transfers the active context. Explicitly minimized, eligible ordinary Flint papers now rebuild from memory on return. Rapid tab switches and specialized editors keep their existing presentation. [Application independence and lifecycle](MUTABLE_APPLICATION_INDEPENDENCE_AND_LIFECYCLE_REPORT.md)
+
+The next product review is the Phase 2B multi-surface manifest and desktop interaction design. The isolated culling prototype qualified the 1/10/100 distant-copy comparison, independent source editing and per-surface row virtualization. Review variable bounds, zoom, activation, migration and missing-source recovery before enabling multiple independently positioned papers in saved Spaces. Distant virtual reveal and read-only Passage and Section Portals may progress alongside this work. Fine-grained hidden DOM reconciliation, arbitrary eviction timers and a general passive renderer scheduler are deferred. [Culling qualification and review criteria](SCROLLSPACE_PHASE_2B_CULLING_QUALIFICATION_REPORT.md)

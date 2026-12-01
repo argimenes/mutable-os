@@ -1,8 +1,9 @@
 import { createScrollspace } from "../features/scrollspace/presentation";
-import { createEffect, onCleanup, onMount, untrack } from "solid-js";
+import { Show, createSignal, createEffect, onCleanup, onMount, untrack } from "solid-js";
 import type { PlacementKey } from "../block-tree/types";
 import type { ReactiveEditor } from "../reactive-editor/editor";
 import { ReactiveViewProvider, useReactiveView } from "../reactive-editor/context";
+import { minimumVirtualRows, plainTextItem } from "./virtual-text-flow";
 import { BlockOutlet } from "./block-outlet";
 import { ReactiveViewLayers } from "./reactive-tree-view";
 import { DocumentStyleBar } from "./document-style-bar";
@@ -28,7 +29,7 @@ export function TransientDocumentView(props: {
   selected?: boolean;
   flint?: boolean;
   space?: import("../features/scrollspace/resource").SpaceSession;
-  openFlint?():void;
+  openFlint?(transfer?:boolean):void;
   registerScrollspace?(mode: ReturnType<typeof createScrollspace>): () => void;
 }) {
   const editor = props.editor, parent = useReactiveView();
@@ -127,7 +128,95 @@ export function TransientDocumentView(props: {
     ? createScrollspace(editor, session, parent.coordinates, props.space, props.openFlint) : undefined;
   if (spatial && props.registerScrollspace) onCleanup(props.registerScrollspace(spatial));
   const coordinates = spatial?.coordinates ?? parent.coordinates;
-  const content = () => <DocumentTabContext.Provider value={undefined}><BlockOutlet nodeKey={projection.state.rootKey} /></DocumentTabContext.Provider>;
+  const [released, releasePaper] = createSignal(false);
+  const manager = editor.windowManager,
+    sessions = editor.documentSessions;
+  if (session && sessions && manager && props.flint && editor.features.minimizedFlintRelease) {
+    let eligible = false,
+      restoration = 0;
+    const ordinary = new Set([
+      'document-block',
+      'main-list-block',
+      'page-block',
+      'standoff-editor-block',
+    ]);
+    // Inspect structural blocks only on explicit minimize. Large and specialized papers
+    // retain their existing host until return-to-edit is qualified for them.
+    function supportsRelease() {
+      const remaining = [projection.state.rootKey];
+      let paragraphs = 0;
+      while (remaining.length) {
+        const node = projection.node(remaining.pop()!);
+        if (!node || !ordinary.has(node.viewType) || Object.keys(node.ownedRelations).length)
+          return false;
+        if (
+          node.viewType === 'standoff-editor-block' &&
+          (++paragraphs >= minimumVirtualRows || !plainTextItem(node.key, { editor, projection }))
+        )
+          return false;
+        for (const child of node.children) remaining.push(child);
+      }
+      return true;
+    }
+    const unsubscribe = manager.lifecycle.subscribe((event) => {
+      if (event.windowId !== session.host.windowId || session.host.port?.kind !== 'flint-tab')
+        return;
+      if (event.type === 'minimizing') {
+        ++restoration;
+        eligible = false;
+        if (
+          !sessions.transfers.atOrigin(session) ||
+          session.host.suspended() ||
+          spatial?.active() ||
+          session.element.querySelector('[data-virtual-text-flow]') ||
+          editor.crossText.range() ||
+          editor.focus.revealPending ||
+          editor.focus.pendingTarget ||
+          editor.overlays.overlays.length ||
+          !supportsRelease()
+        )
+          return;
+        try {
+          sessions.presentations.checkInteraction(session);
+        } catch {
+          return;
+        }
+        if (session.host.activity().visible) {
+          remember();
+          sessions.presentations.remember(session, lastTextKey);
+        }
+        eligible = true;
+      } else if (event.type === 'minimized' && eligible && !session.host.activity().visible) {
+        eligible = false;
+        manager.lifecycle.forgetReleasedPaper(event.windowId, session.element);
+        releasePaper(true);
+      }
+    });
+    onCleanup(unsubscribe);
+    createEffect(() => {
+      if (!released() || !session.host.activity().visible) return;
+      releasePaper(false);
+      const generation = ++restoration;
+      queueMicrotask(() => {
+        if (
+          !live ||
+          generation !== restoration ||
+          !session.current() ||
+          !session.host.activity().visible
+        )
+          return;
+        const saved = props.bookmark();
+        const target = saved && projection.nodeForPlacement(saved.placement);
+        if (target && editor.mounts.get(target.key)) {
+          sessions.presentations.restorePosition(session, session.host.activity().active);
+        } else {
+          sessions.presentations.restorePosition(session);
+          if (session.host.activity().active) activate();
+        }
+      });
+    });
+  }
+  const content = () => <DocumentTabContext.Provider value={undefined}><Show when={!released()}><BlockOutlet nodeKey={projection.state.rootKey} /></Show></DocumentTabContext.Provider>;
   return <ReactiveViewProvider editor={editor} projection={projection} coordinates={coordinates} activity={parent.activity}>
     <section class="reactive-document-occurrence" classList={{ "scrollspace-active": spatial?.active(), "scrollspace-previewing": !!spatial?.preview() }} data-document-view={projection.viewId}>
       <DocumentStyleBar scrollspace={props.space ? undefined : spatial} editor={editor} scopeKey={projection.state.rootKey} />

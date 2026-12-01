@@ -43,7 +43,7 @@ const isLocation = (v: unknown) =>
   !v.folder.split('/').includes('..') &&
   !/[\\\0]/.test(v.folder) &&
   !/^\.|[\/\\\0]/.test(v.filename);
-const isTarget = (t: unknown): t is PortalTarget =>
+export const isPortalTarget = (t: unknown): t is PortalTarget =>
   object(t) &&
   keys(t, ['documentId', 'blockId', 'placementId', 'locationHint']) &&
   name(t.documentId) &&
@@ -51,7 +51,7 @@ const isTarget = (t: unknown): t is PortalTarget =>
   (t.placementId === undefined || name(t.placementId)) &&
   (t.locationHint === undefined || isLocation(t.locationHint));
 const isDefinition = (d: unknown): d is PortalDefinition =>
-  object(d) && keys(d, ['id', 'title', 'target']) && name(d.id) && name(d.title) && isTarget(d.target);
+  object(d) && keys(d, ['id', 'title', 'target']) && name(d.id) && name(d.title) && isPortalTarget(d.target);
 const isMember = (m: unknown): m is PortalMember =>
   object(m) &&
   keys(m, ['portalId', 'x', 'y', 'width']) &&

@@ -1,3 +1,4 @@
+import { portalActions } from '../features/portals/context';
 import { GhostMarkers } from '../features/ghosts/view';
 import { ghostActions } from '../features/ghosts/presentation';
 import { noteActions } from '../features/liminal/presentation';
@@ -730,7 +731,7 @@ function NativeStandoffEditorView(props: BlockViewProps & {inline?:boolean}) {
         const pivot=sessionFor(editor);
         if(passive)return [];
         const selection = captureSelection() ?? editor.mounts.inlineSelection(props.nodeKey);
-        const actions = [...ghostActions(editor,props.nodeKey,selection), ...noteActions(editor, props.nodeKey, selection)];
+        const actions = [...ghostActions(editor,props.nodeKey,selection), ...noteActions(editor, props.nodeKey, selection), ...portalActions(editor,props.nodeKey)];
         if (!pivot) return actions;
         const hit=origin&&characterIndex(origin.target.closest(characterSelector));
         const caret=hit!==undefined?logical(hit):captureSelection()?.head??editor.mounts.inlineSelection(props.nodeKey)?.head;

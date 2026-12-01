@@ -296,7 +296,8 @@ export class NativeDocumentSession {
   private bank() {
     const state=this.editor.repository.readState(),root=state.contents[state.placements[state.rootPlacementKey].contentKey];
     const banks=root.children.map(k=>state.contents[state.placements[k].contentKey]).filter(c=>c.viewType==='workspace-object-bank-block');
-    if(banks.length!==1)throw new Error('Native Open requires one existing workspace object bank');return banks[0].key;
+    if(banks.length>1)throw new Error('Ambiguous workspace object bank.');
+    return banks[0]?.key;
   }
   async open(location: DocumentLocation, importText = false, signal?: AbortSignal) {
     signal?.throwIfAborted();

@@ -11,7 +11,10 @@ const root=await mkdtemp(path.join(tmpdir(),'mutable-space-'));
 const output=process.env.BENCHMARK_OUTPUT || '/tmp/persistent-space';
 await mkdir(output,{recursive:true});
 const sample='vaults/imported/documents/michelangelo-letters/1507-02-13-[a7a41cd3].ink';
-const source=path.join(root,'letter.ink');
+const defaultVault=process.env.SPACE_LIFECYCLE_PROOF ? 'letters' : '.';
+const files=path.join(root,defaultVault);
+await mkdir(files,{recursive:true});
+const source=path.join(files,'letter.ink');
 if(process.env.SCROLLSPACE_PARAGRAPHS) {
   const {paragraphFixture}=await import('./qualify-scrollspace.mjs');
   await writeFile(source,paragraphFixture(await readFile(sample),Number(process.env.SCROLLSPACE_PARAGRAPHS)));
@@ -27,11 +30,11 @@ import {materializeLocalWorkspace} from '/src/reactive-editor/workspace-manifest
 import {WorkspacePresentationView} from '/src/application/workspace-presentation-view.tsx';
 import {nativeDocumentSession} from '/src/persistence/native-session.ts';
 import '/src/index.css';import '/src/demo/workspace-demo.css';
-const s=new WorkspaceSession(materializeLocalWorkspace({type:'workspace-block',children:[{type:'workspace-object-bank-block',children:[]}]}),{features:{nativeKnowledge:false,sqliteKnowledge:false,compactCanonicalText:true}});
+const s=new WorkspaceSession(materializeLocalWorkspace({type:'workspace-block',children:${process.env.SPACE_LIFECYCLE_PROOF ? '[]' : "[{type:'workspace-object-bank-block',children:[]}]"}}),{features:{nativeKnowledge:false,sqliteKnowledge:false,compactCanonicalText:true}});
 const e=s.editor,n=nativeDocumentSession(e);
 window.fixture={s,e,n};
 const file=new URLSearchParams(location.search).get('space');
-if(!file){await n.open({folder:'.',filename:'letter.ink'});
+if(!file && !new URLSearchParams(location.search).has('desktop')){await n.open({folder:'.',filename:'letter.ink'});
 e.commandRegistry.execute('flint.open',{targetKey:s.projection.state.rootKey,args:{documentId:${JSON.stringify(id)}}});}
 render(()=>createComponent(WorkspacePresentationView,{session:s}),document.querySelector('main'));e.installGateway(document);
 if(file)await e.commandRegistry.execute('scrollspace.open',{targetKey:s.projection.state.rootKey,args:{location:{folder:'.',filename:file}}});
@@ -46,14 +49,23 @@ let browser;
 try {
   const {createWorkspaceStoreRouter}=await vite.ssrLoadModule('/server/workspace-store.ts');
   const {createNativeDocumentStoreRouter}=await vite.ssrLoadModule('/server/native-document-store.mjs');
-  api.use('/native',createNativeDocumentStoreRouter({root,defaultVault:'.',nativeDiscoveryWorker:false}));
+  api.use('/native',createNativeDocumentStoreRouter({root,defaultVault,nativeDiscoveryWorker:false}));
   api.use(createWorkspaceStoreRouter({documentRoot:root,workspaceRoot:root}));
   await vite.listen();
   browser=await chromium.launch({channel:'chrome',headless:process.env.BENCHMARK_HEADED!=='1'});
   const page=await browser.newPage({viewport:{width:1460,height:950}});
   page.setDefaultTimeout(20000);page.setDefaultNavigationTimeout(90000);
   page.on('pageerror',e=>console.error(e.message));
-  await page.goto('http://127.0.0.1:'+vite.httpServer.address().port+'/__space');
+  page.on('requestfailed',r=>{if (!r.failure()?.errorText.includes('ABORTED')) console.error(r.url(),r.failure());});
+  const url='http://127.0.0.1:'+vite.httpServer.address().port+'/__space';
+  if (process.env.SPACE_LIFECYCLE_PROOF) {
+    const {newSpace}=await vite.ssrLoadModule('/src/features/scrollspace/manifest.ts');
+    await writeFile(path.join(files,'Direct.scroll'),JSON.stringify(newSpace('Direct',id,path.posix.join(defaultVault,'letter.ink'))));
+    const {qualifyLifecycle}=await import('./qualify-space-lifecycle.mjs');
+    const result=await qualifyLifecycle({page,url,root:files,source,id,initial,mode:process.env.SPACE_LIFECYCLE_PROOF});
+    await writeFile(path.join(output,'lifecycle.json'),JSON.stringify(result,null,2));
+  } else {
+  await page.goto(url);
   const start=performance.now();
   await page.getByRole('button',{name:'Open in Scrollspace',exact:true}).first().click();
   const shell=page.getByRole('region',{name:'Scrollspace application',exact:true});
@@ -186,5 +198,6 @@ try {
   await shell.getByRole('status').filter({hasText:'Duplicate Space identity'}).waitFor();
   assert.equal(await shell.getByLabel('Space filename').inputValue(),'Second.scroll');
   await writeFile(path.join(output,'qualification.json'),JSON.stringify({browser:browser.version(),entryMs,before,afterMovement,originError,work,virtualParagraphs:Number(process.env.SCROLLSPACE_PARAGRAPHS)||undefined,checks:['signed displacement','grid and snap persistence','spatial Undo/Redo','camera and movement retained sessions and revision','source bytes unchanged','close/open','two Spaces','source shortcut','associated chooser','partial Save All','missing source','fresh session after source rename','pointer cancellation','signed world origin stability at 125%','stale Open ignored','duplicate Space identity refused','Flint Explorer file dispatch','keyboard history ownership including native filename input']},null,2));
+  }
 } catch(error) {console.error(error); if(browser){const pages=browser.contexts()[0]?.pages()||[];console.error((await pages[0]?.locator('body').innerText())?.slice(-4500));}process.exitCode=1;}
 finally{await browser?.close();await vite.close();await rm(root,{recursive:true,force:true});}
