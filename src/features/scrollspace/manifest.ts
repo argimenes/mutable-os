@@ -1,5 +1,5 @@
-import { validateComposition, type Composition } from './composition';
-import { validateTethers, type Tether } from './tethers';
+import { validateComposition, type Composition } from './composition.js';
+import { validateTethers, type Tether } from './tethers.js';
 // Wire format shared by the confined store and the application.
 export const noteColours = ['butter', 'sage', 'rose', 'sky', 'lilac'] as const;
 export interface StickyPresentation {
@@ -18,8 +18,9 @@ export interface StickyPresentation {
 }
 export interface SpaceManifest {
   kind: 'mutable-scrollspace';
-  schemaVersion: 2 | 3 | 4 | 5;
+  schemaVersion: 2 | 3 | 4 | 5 | 6;
   composition?: Composition;
+  trailId?: string;
   tethers?: Tether[];
   spaceId: string;
   title: string;
@@ -64,10 +65,12 @@ export function decodeSpace(value: unknown): SpaceManifest {
     'grid',
     'tethers',
     'composition',
+    'trailId',
   ]);
   if (
     value.kind !== 'mutable-scrollspace' ||
-    ![1, 2, 3, 4, 5].includes(value.schemaVersion) ||
+    ![1, 2, 3, 4, 5, 6].includes(value.schemaVersion) ||
+    (value.trailId !== undefined && (value.schemaVersion < 6 || !name(value.trailId))) ||
     !name(value.spaceId) ||
     !name(value.title)
   )
@@ -181,7 +184,7 @@ export function decodeSpace(value: unknown): SpaceManifest {
     !value.surfaces.some((p) => p.id === value.principalOccurrenceId && p.type !== 'sticky-note')
   )
     throw Error('Missing principal occurrence.');
-  if (value.schemaVersion === 5) validateComposition(value.composition, value.surfaces);
+  if (value.schemaVersion >= 5) validateComposition(value.composition, value.surfaces);
   else if (value.composition !== undefined) throw Error('Composition requires Space version 5.');
   fields(value.grid, ['style', 'spacing', 'snap']);
   if (

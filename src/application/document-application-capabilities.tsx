@@ -155,7 +155,7 @@ export function documentApplicationCapabilities(editor: ReactiveEditor, scope: F
               registerScrollspace={mode => { scrollspaceTabs.set(target.tabKey, mode); return () => scrollspaceTabs.delete(target.tabKey); }} selected={activeTab() === target.tabKey}
               onProjection={view => { liveViews.set(target.tabKey, view); setViewRevision(n => n + 1); return () => { if(liveViews.get(target.tabKey)===view) { liveViews.delete(target.tabKey); setViewRevision(n => n + 1); } }; }}
               bookmark={() => bookmarks.get(target.tabKey)} remember={value => bookmarks.set(target.tabKey, value)} />;
-            return retainedSessions ? <RetainedDocumentHost ownerKey={props.nodeKey} slotKey={target.tabKey}
+            return retainedSessions ? <RetainedDocumentHost ownerKey={props.nodeKey} slotKey={target.tabKey} sourceDocumentId={target.documentId}
               placement={source} selected={activeTab() === target.tabKey} render={contents} /> : contents();
           })()
         }</Show>;

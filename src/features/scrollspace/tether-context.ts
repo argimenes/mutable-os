@@ -90,6 +90,7 @@ export function confirmEndpoint(
   c: Capture,
   documentPlacement: string | undefined,
   writable: boolean,
+  waypointId?: string,
 ): TetherEndpoint {
   const ep = c.endpoint;
   if (ep.binding !== 'logical' || ep.target.kind === 'resource' || ep.target.kind === 'note') return ep;
@@ -108,7 +109,7 @@ export function confirmEndpoint(
     state.contents[r.content].inlineRevision !== r.revision
   )
     throw Error('Passage changed. Select the endpoint again.');
-  const anchor = durablePassage(e, key, documentPlacement, t, r.start, r.end, writable).scope;
+  const anchor = durablePassage(e, key, documentPlacement, t, r.start, r.end, writable, waypointId).scope;
   if (anchor?.kind !== 'passage') throw Error('Passage could not be anchored.');
   return { ...ep, target: { ...t, kind: 'passage', anchorId: anchor.anchorId } };
 }

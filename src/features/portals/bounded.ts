@@ -105,6 +105,7 @@ export function durablePassage(
   start: number,
   end: number,
   writable: boolean,
+  waypointId?: string,
 ): PortalTarget {
   const units = readUnits(editor, placement);
   if (!units || start < 0 || end <= start || end > units.length || !checkGraphemes(units, start, end))
@@ -122,6 +123,21 @@ export function durablePassage(
       p.annotationId &&
       passageDefinition(editor, owner.key, p.annotationId),
   )?.annotationId;
+  if (waypointId && !writable) throw Error('A writable source is required for a local Waypoint marker.');
+  if (anchorId && waypointId) {
+    const next = structuredClone(unwrap(props)).map((p) => {
+      if (p.annotationId !== anchorId || p.isDeleted) return p;
+      const metadata = (p as { metadata?: { researchWaypoints?: string[] } }).metadata ?? {};
+      return {
+        ...p,
+        metadata: {
+          ...metadata,
+          researchWaypoints: [...new Set([...(metadata.researchWaypoints ?? []), waypointId])],
+        },
+      };
+    });
+    editor.commands.setPayloadField(placement, 'standoffProperties', next);
+  }
   if (!anchorId) {
     if (!writable)
       throw Error(
@@ -135,7 +151,14 @@ export function durablePassage(
     anchorId = crypto.randomUUID();
     const next = [
       ...structuredClone(unwrap(props)),
-      { id: crypto.randomUUID(), type: anchorType, annotationId: anchorId, start, end: end - 1 },
+      {
+        id: crypto.randomUUID(),
+        type: anchorType,
+        annotationId: anchorId,
+        start,
+        end: end - 1,
+        ...(waypointId ? { metadata: { researchWaypoints: [waypointId] } } : {}),
+      },
     ];
     const definitions = {
       ...structuredClone(unwrap(owner.payload.linkedAnnotations ?? {})),

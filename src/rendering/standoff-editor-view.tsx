@@ -1,3 +1,4 @@
+import { waypointMenu } from '../features/scrollspace/research/waypoints';
 import { portalActions } from '../features/portals/context';
 import { GhostMarkers } from '../features/ghosts/view';
 import { ghostActions } from '../features/ghosts/presentation';
@@ -405,6 +406,15 @@ function NativeStandoffEditorView(props: BlockViewProps & {inline?:boolean}) {
     const owner = node();
     return (owner && (editor.repository.residentAnnotations(owner.contentKey) ?? owner.payload.standoffProperties) || []) as StandoffAnnotation[];
   });
+  const localWaypoints = createMemo(() => {
+    if (!editor.features.researchNavigation) return;
+    const ids = new Set((node()?.payload.metadata as {researchWaypoints?: string[]})?.researchWaypoints ?? []);
+    for (const p of annotationSource()) {
+      if (p.type !== 'portal/passage' || p.isDeleted) continue;
+      for (const id of (p.metadata as {researchWaypoints?: string[]})?.researchWaypoints ?? []) ids.add(id);
+    }
+    return ids.size ? [...ids].join(' ') : undefined;
+  });
   const annotations = createMemo(
     () => annotationSource().map(property => editor.linkedAnnotations.resolve(property, node()?.contentKey) as StandoffAnnotation),
   );
@@ -733,7 +743,7 @@ function NativeStandoffEditorView(props: BlockViewProps & {inline?:boolean}) {
         const pivot=sessionFor(editor);
         if(passive)return [];
         const selection = captureSelection() ?? editor.mounts.inlineSelection(props.nodeKey);
-        const actions = [...tetherMenu(editor,props.nodeKey,selection), ...stickyActions(editor,props.nodeKey,selection), ...ghostActions(editor,props.nodeKey,selection), ...noteActions(editor, props.nodeKey, selection), ...portalActions(editor,props.nodeKey,selection)];
+        const actions = [...waypointMenu(editor,props.nodeKey,selection), ...tetherMenu(editor,props.nodeKey,selection), ...stickyActions(editor,props.nodeKey,selection), ...ghostActions(editor,props.nodeKey,selection), ...noteActions(editor, props.nodeKey, selection), ...portalActions(editor,props.nodeKey,selection)];
         if (!pivot) return actions;
         const hit=origin&&characterIndex(origin.target.closest(characterSelector));
         const caret=hit!==undefined?logical(hit):captureSelection()?.head??editor.mounts.inlineSelection(props.nodeKey)?.head;
@@ -918,6 +928,7 @@ function NativeStandoffEditorView(props: BlockViewProps & {inline?:boolean}) {
         <Dynamic component={props.inline?'span':'div'}
           ref={(el: HTMLElement) => { flow = el; element = el; }}
           class="reactive-standoff-flow"
+          data-local-waypoint={localWaypoints()}
           contentEditable={!passive && editor.canEditText(props.nodeKey) && !editor.crossText.segments[props.nodeKey]}
           tabIndex={0}
           aria-readonly={passive || !editor.canEditText(props.nodeKey) || !!editor.crossText.segments[props.nodeKey]}

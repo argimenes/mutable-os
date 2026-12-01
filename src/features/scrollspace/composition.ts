@@ -1,6 +1,6 @@
 import type { SpaceManifest, SpaceSurface } from './manifest';
 import type { RepositoryState } from '../../block-tree/types';
-import { isPage } from '../liminal/model';
+import { isPage } from '../liminal/model.js';
 
 export interface Member {
   placementId: string;
@@ -151,7 +151,7 @@ export function resolveMembers(group: Group, rows: BodyRow[]) {
 export function withComposition(m: SpaceManifest, c: Composition, surfaces = m.surfaces): SpaceManifest {
   return {
     ...m,
-    schemaVersion: 5,
+    schemaVersion: m.schemaVersion === 6 ? 6 : 5,
     tethers: m.tethers ?? [],
     composition: c,
     surfaces,

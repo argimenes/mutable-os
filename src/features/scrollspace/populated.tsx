@@ -1,3 +1,5 @@
+import { createResearchDesk } from './research/desk';
+import type { ResearchController } from './research/controller';
 import { createCompositionDesk } from './composition-desk';
 import { SectionBody } from './section-body';
 import { endpointFrames, watchPassageMembership } from './tether-geometry';
@@ -49,6 +51,7 @@ const liveCompositionBudget = 6;
 const visibleEditorBudget = 32;
 const estimatedEditorsPerPaper = 8;
 export function PopulatedSpace(props: {
+  research?: ResearchController;
   editor: ReactiveEditor;
   owner: string;
   space: SpaceSession;
@@ -680,27 +683,45 @@ export function PopulatedSpace(props: {
         })
       : undefined;
   const preview = () => composition?.preview() ?? input.previewBounds();
+  const geometry = {
+    editor: props.editor,
+    port: () => port,
+    scale: () => (context.coordinates?.scale() ?? 1) * zoom(),
+    records,
+    visible,
+    viewport,
+    bounds: (s: SpaceSurface) => {
+      extent();
+      return preview()?.id === s.id ? preview()!.bounds : bounds(s);
+    },
+    westMargin: (s: SpaceSurface) => wings(s)?.left ?? 0,
+    origin: () => ({ x: limits().left, y: limits().top }),
+    source: (s: SpaceSurface) => refFor(s).resourceId,
+    sectionContains: composition?.contains,
+    availability: (s: SpaceSurface) => sourceStatus[s.id],
+    watchAnchor: watchPassageMembership(props.editor),
+    frames: endpointFrames(() => port),
+    session: (id: string) => papers[id],
+  };
+  const research =
+    props.research &&
+    createResearchDesk(props.research, {
+      ...geometry,
+      manifest,
+      zoom,
+      active: selected,
+      editing: (id, restore = true) => reveal(id, true, restore),
+      title: (s) => title(refFor(s)),
+      resolve: async (id) => {
+        const ref = manifest().resources.find((r) => r.resourceId === id);
+        return ref && props.resolve(ref);
+      },
+    });
   const connections = props.editor.features.spatialTethers
     ? createTetherDesk({
-        editor: props.editor,
+        ...geometry,
         space,
         owner: props.owner,
-        port: () => port,
-        scale: () => (context.coordinates?.scale() ?? 1) * zoom(),
-        records,
-        visible,
-        viewport,
-        bounds: (s) => {
-          extent();
-          return preview()?.id === s.id ? preview()!.bounds : bounds(s);
-        },
-        westMargin: (s) => wings(s)?.left ?? 0,
-        origin: () => ({ x: limits().left, y: limits().top }),
-        source: (s) => refFor(s).resourceId,
-        sectionContains: composition?.contains,
-        availability: (s) => sourceStatus[s.id],
-        watchAnchor: watchPassageMembership(props.editor),
-        frames: endpointFrames(() => port),
         overview: createMemo(() => zoom() < 0.5),
         session: (id) => papers[id],
         readOnly: props.readOnly,
@@ -756,7 +777,14 @@ export function PopulatedSpace(props: {
         ? pk
         : undefined;
     });
-    const isLive = createMemo(() => (s().note ? liveNotes().has(p.id) : admitted().has(p.id)));
+    const mapped = () =>
+      !!research &&
+      s().type === 'document-scroll' &&
+      !s().section &&
+      research.level() !== 'Textual' &&
+      composing() !== p.id &&
+      gesture() !== p.id;
+    const isLive = createMemo(() => !mapped() && (s().note ? liveNotes().has(p.id) : admitted().has(p.id)));
     const notePlacement = createMemo(() => {
       const doc = livePlacement(),
         n = s().note;
@@ -1026,12 +1054,19 @@ export function PopulatedSpace(props: {
                 <Show
                   when={isLive()}
                   fallback={
-                    <div class="space-lightweight">
-                      {previews.get(p.id)}
-                      <button class="space-overview-paper" onClick={() => reveal(p.id, true)}>
-                        Return to Editing
-                      </button>
-                    </div>
+                    <Show
+                      when={mapped() && research}
+                      fallback={
+                        <div class="space-lightweight">
+                          {previews.get(p.id)}
+                          <button class="space-overview-paper" onClick={() => reveal(p.id, true)}>
+                            Return to Editing
+                          </button>
+                        </div>
+                      }
+                    >
+                      {research && <research.Overview surface={s()} />}
+                    </Show>
                   }
                 >
                   <div
@@ -1235,12 +1270,21 @@ export function PopulatedSpace(props: {
   return (
     <div
       class="space-desk"
+      data-traversal={research?.marked()}
+      data-map-inventories={research?.work()}
+      data-spatial-lines={research?.layers['Spatial connections']}
       data-liminal-lines={connections?.liminal()}
       data-tether-tool={!!connections?.draft()}
     >
       <nav class="space-desk-tools">
         {composition && props.editor.features.spatialComposition && <composition.Toolbar />}
         {connections && <connections.Toolbar />}
+        {research && (
+          <>
+            <research.Toolbar />
+            <button onClick={research.documentPoint}>Mark source</button>
+          </>
+        )}
         <button
           aria-expanded={explore()}
           onClick={() => {
@@ -1373,6 +1417,7 @@ export function PopulatedSpace(props: {
             >
               {composition && <composition.Layer />}
               {connections && <connections.Layer />}
+              {research && <research.Layer />}
               <For each={visible()}>{(id) => <Surface id={id} />}</For>
             </div>
           </div>

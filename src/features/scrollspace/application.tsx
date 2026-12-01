@@ -1,3 +1,5 @@
+import { researchController } from './research/controller';
+import { TrailPanel } from './research/panel';
 import { editorInputBoundary } from '../../runtime/editor-input';
 import { dispatchEditorSave } from '../../input/editor-global-input';
 import { createSignal, createMemo, createEffect, For, Show, onCleanup, onMount, untrack } from 'solid-js';
@@ -62,7 +64,7 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
       scope.own(() => life.abort());
       if (typeof window !== 'undefined') {
         const unload = (e: BeforeUnloadEvent) => {
-          if (tabs().some((t) => t.space.dirty())) {
+          if (tabs().some((t) => t.space.dirty()) || research?.dirty()) {
             e.preventDefault();
             e.returnValue = '';
           }
@@ -232,6 +234,12 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
           notify(String(e));
         }
       };
+      const research=editor.features.researchNavigation ? researchController(editor,{
+        root:id=>id?rootFor(id):active()?.root??libraryRoot(),activeSpace:()=>active()?.space.state(),
+        openWindow:(documentId,vaultRoot)=>launch({documentId,vaultRoot}),
+        openSpace:(m,root)=>add({space:spaceSession(m),root}),notify,
+      }) : undefined;
+      if(research)scope.own(research.dispose);
       scope.own(
         editor.commandRegistry.register(
           {
@@ -570,6 +578,16 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
               !shell.contains(event.target)
             )
               return;
+            if (research && event.target.closest('.research-panel')) {
+              if (event.key.toLowerCase()==='s' && !event.shiftKey) {
+                event.preventDefault();event.stopImmediatePropagation();
+                const input=event.target;
+                if(input instanceof HTMLInputElement || input instanceof HTMLTextAreaElement) input.dispatchEvent(new Event('change',{bubbles:true}));
+                const l=research.library(),id=input.closest('[data-save-waypoint]')?l.selected():l.active();
+                if(id)research.run(()=>l.save(id));
+              }
+              return;
+            }
             if (editorInputBoundary(event)) {
               dispatchEditorSave(event, editor.bindings, () => void save('Source'));
               return;
@@ -604,7 +622,7 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
             );
         });
         return (
-          <section ref={shell} class="persistent-space" aria-label="Scroll application">
+          <section ref={shell} class="persistent-space" aria-label="Scroll application" data-research-open={research?.opened()}>
             <header class="space-header">
               <strong title="A drafting table for living documents.">Scroll</strong>
               <select
@@ -642,6 +660,7 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
               >
                 Library
               </button>
+              {research && <button aria-label="Research trails" aria-expanded={research.opened()} onClick={()=>research.run(()=>research.opened()?research.show(false):research.openPanel())}>Trails{research.library().trail()?' · '+research.library().trail()!.title:''}</button>}
               <Show when={active()}>
                 <button onClick={() => run(closeTab)}>Close Space</button>
               </Show>
@@ -823,7 +842,7 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
                         />
                       )}
                     </Show>
-                    }><PopulatedSpace view={tab.view??(tab.view=spaceViewState())} editor={editor} owner={props.instance.nodeKey} space={tab.space} active={()=>activeOccurrence(tab)?.id}
+                    }><PopulatedSpace research={research} view={tab.view??(tab.view=spaceViewState())} editor={editor} owner={props.instance.nodeKey} space={tab.space} active={()=>activeOccurrence(tab)?.id}
                       select={id=>{if(tab.selectedId!==id){tab.selectedId=id;selectionChanged(n=>n+1);}}}
                       verify={async row=>{const hash=row.byteHash??row.baseline?.nativeHash;
                         if(!hash)throw Error('Source has no verified baseline. Refresh resources.');
@@ -840,6 +859,7 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
                 {message()}
               </div>
             </Show>
+            {research && <Show when={research.opened()}><TrailPanel desk={research}/></Show>}
             <sourceSaver.Dialogs />
           </section>
         );

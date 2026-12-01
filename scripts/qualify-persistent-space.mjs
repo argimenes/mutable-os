@@ -21,7 +21,8 @@ if(process.env.SCROLLSPACE_PARAGRAPHS) {
 } else await copyFile(sample,source);
 const initial=await readFile(source,'utf8');
 const id=JSON.parse(initial).resourceId;
-const tetherReview=process.env.SPACE_LIFECYCLE_PROOF==='tether-review';
+const research=process.env.SPACE_LIFECYCLE_PROOF==='research';
+const tetherReview=process.env.SPACE_LIFECYCLE_PROOF==='tether-review'||research;
 const api=express();api.use(express.json({limit:'32mb'}));
 const entry=`
 import {render} from 'solid-js/web';
@@ -67,7 +68,10 @@ try {
   page.on('pageerror',e=>console.error(e.message));
   page.on('requestfailed',r=>{if (!r.failure()?.errorText.includes('ABORTED')) console.error(r.url(),r.failure());});
   const url='http://127.0.0.1:'+vite.httpServer.address().port+'/__space';
-  if (process.env.SPACE_LIFECYCLE_PROOF==='composition') {
+  if(research) {
+    const {newSpace}=await vite.ssrLoadModule('/src/features/scrollspace/manifest.ts');
+    await (await import('./qualify-scroll-research.mjs')).qualify({page,url,root:files,source,output,base:newSpace('Correspondence',id,'letters/letter.ink')});
+  } else if (process.env.SPACE_LIFECYCLE_PROOF==='composition') {
     const {newSpace}=await vite.ssrLoadModule('/src/features/scrollspace/manifest.ts');
     await (await import('./qualify-composition.mjs')).qualify({page,url,root:files,source,output,base:newSpace('Composition',id,'letters/letter.ink')});
   } else if (process.env.SPACE_LIFECYCLE_PROOF==='tether-review') {

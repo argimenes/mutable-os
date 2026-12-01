@@ -61,6 +61,7 @@ export type FeatureFlags = Readonly<{
   spatialMarginalia: boolean;
   adaptiveDocumentMargins: boolean;
   spatialComposition: boolean;
+  researchNavigation: boolean;
   spatialTethers: boolean;
   boundedPortals: boolean;
   reversibleBlocks: boolean;
@@ -309,6 +310,7 @@ export const featureFlags: FeatureFlags = Object.freeze({
   spatialMarginalia: true,
   adaptiveDocumentMargins: true,
   spatialComposition: true,
+  researchNavigation: true,
   spatialTethers: true,
   boundedPortals: true,
   reversibleBlocks: true,

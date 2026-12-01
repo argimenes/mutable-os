@@ -1,3 +1,4 @@
+import { decodeResearch } from '../src/features/scrollspace/research/model.js';
 import { decodeSpace, isSpaceFilename } from "../src/features/scrollspace/manifest.js";
 import { assertJson, validateManagedContainer, desktopOf } from "../src/persistence/managed-desktop.js";
 import { createHash, randomUUID } from "node:crypto";
@@ -184,6 +185,48 @@ export function createWorkspaceStoreRouter(options: {
     try { value = JSON.parse(bytes.toString('utf8')); } catch { throw new WorkspaceStoreError(422, 'Invalid Space JSON.'); }
     return { manifest: validatedSpace(value), hash: createHash('sha256').update(bytes).digest('hex') };
   };
+  // Separate files allow a Trail to be saved without publishing Waypoints or source edits.
+  async function readResearch(file: string) {
+    const stat = await fs.lstat(file);
+    if (!stat.isFile() || stat.size > maxSpaceBytes) throw new WorkspaceStoreError(422,'Unsupported research file.');
+    const value = decodeResearch(JSON.parse(await fs.readFile(file,'utf8')));
+    if (path.basename(file) !== value.id+'.'+value.kind) throw new WorkspaceStoreError(422,'Research identity differs from filename.');
+    return {value,hash:contentHash(value)};
+  }
+  router.post('/scrollspace/research-list', async (req,res)=>{
+    try {
+      const dir = await confinedDirectory(options.documentRoot,safeFolder(req.body.folder));
+      const rows = [], unreadable = [];
+      for (const e of await fs.readdir(dir,{withFileTypes:true})) {
+        if (!e.isFile() || !/\.(waypoint|trail)$/.test(e.name)) continue;
+        try { rows.push(await readResearch(path.join(dir,e.name))); }
+        catch { unreadable.push(e.name); }
+      }
+      res.json({Success:true,Data:{rows,unreadable}});
+    } catch(e) { respondError(res,e); }
+  });
+  router.post('/scrollspace/research-save', async (req,res)=>coordinate(async()=>{
+    let temp: string | undefined;
+    try {
+      if (options.readOnly) throw new WorkspaceStoreError(403,'Read-only vault.');
+      let value;
+      try { value=decodeResearch(req.body.value); } catch { throw new WorkspaceStoreError(422,'Invalid research resource.'); }
+      if (Buffer.byteLength(JSON.stringify(value))>maxSpaceBytes) throw new WorkspaceStoreError(422,'Research file exceeds 4 MiB.');
+      const dir=await confinedDirectory(options.documentRoot,safeFolder(req.body.folder));
+      const file=path.join(dir,value.id+'.'+value.kind), hash=contentHash(value);
+      let old;
+      try { old=await readResearch(file); } catch(e:any) { if(e.code!=='ENOENT') throw e; }
+      if(old?.hash!==hash) {
+        if ((old?.hash??null)!==req.body.expectedHash) throw new WorkspaceStoreError(409,'Research record changed on disk. Preserve your draft and reopen it.');
+        temp=await stagedJson(file,value);
+        if(old) {
+          if((await readResearch(file)).hash!==old.hash) throw new WorkspaceStoreError(409,'Research record changed during Save.');
+          await fs.rename(temp,file);temp=undefined;
+        } else await fs.link(temp,file);
+      }
+      res.json({Success:true,Data:{hash}});
+    } catch(e) {respondError(res,e);} finally {if(temp) await fs.unlink(temp).catch(()=>{});}
+  }));
   router.post('/scrollspace/open', async (req,res) => {
     try { res.json({Success:true,Data:await readSpace(await spaceTarget(req.body))}); }
     catch (error) { respondError(res,error); }

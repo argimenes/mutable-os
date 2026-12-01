@@ -103,7 +103,7 @@ export function createTetherDesk(h: Host) {
     generation++;
   });
   function save(label: string, rows: Tether[]) {
-    h.space.change(label, { ...h.space.state(), schemaVersion: h.space.state().composition ? 5 : 4, tethers: rows });
+    h.space.change(label, { ...h.space.state(), schemaVersion: h.space.state().schemaVersion === 6 ? 6 : h.space.state().composition ? 5 : 4, tethers: rows });
   }
   function edit(id: string, patch: Partial<Tether>, name: string) {
     if (byId().has(id))

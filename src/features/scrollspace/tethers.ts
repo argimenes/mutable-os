@@ -1,4 +1,4 @@
-import { threadCurve } from '../folio/threads';
+import { threadCurve } from '../folio/threads.js';
 
 export type LogicalTarget =
   | { kind: 'resource'; documentId: string }
@@ -45,7 +45,7 @@ const only = (v: Record<string, any>, fields: string[]) => Object.keys(v).every(
 const id = (v: unknown) => typeof v === 'string' && !!v.trim() && v.length <= 1024;
 const number = (v: unknown, min: number, max: number) =>
   typeof v === 'number' && Number.isFinite(v) && v >= min && v <= max;
-function validEndpoint(e: unknown): boolean {
+export function validEndpoint(e: unknown): boolean {
   if (!record(e)) return false;
   if (e.binding === 'occurrence') return only(e, ['binding', 'occurrenceId']) && id(e.occurrenceId);
   if (
