@@ -57,9 +57,9 @@ export function PopulatedSpace(props: {
   space: SpaceSession;
   view: ReturnType<typeof spaceViewState>;
   active(): string | undefined;
-  verify(row: Row): Promise<void>;
+  verify(row: Row, listing: VaultDiscovery): Promise<void>;
   select(id: string): void;
-  discover(): Promise<VaultDiscovery>;
+  discover(refresh: boolean): Promise<VaultDiscovery>;
   resolve(ref: SpaceResource): Promise<string | undefined>;
   dirty(id: string): boolean;
   readOnly(id: string): boolean;
@@ -77,6 +77,17 @@ export function PopulatedSpace(props: {
   const [explore, setExplore] = createSignal(false),
     [inspect, setInspect] = createSignal(false);
   const [discovery, setDiscovery] = createSignal<VaultDiscovery>();
+  const [loadingResources, setLoadingResources] = createSignal(false);
+  const [resourceError, setResourceError] = createSignal('');
+  const [resourceQuery, setResourceQuery] = createSignal('');
+  const [resourceLimit, setResourceLimit] = createSignal(100);
+  const [addingResource, setAddingResource] = createSignal<Row>();
+  const matchingResources = createMemo(() => {
+    const rows = discovery()?.documents ?? [];
+    const query = resourceQuery().trim().toLowerCase();
+    return query ? rows.filter(row =>
+      row.title.toLowerCase().includes(query) || vaultPath(row.location).toLowerCase().includes(query)) : rows;
+  });
   const { bookmarks, scrollPositions, heights } = props.view;
   if (props.initialBookmark && props.active() && !bookmarks.has(props.active()!))
     bookmarks.set(props.active()!, props.initialBookmark);
@@ -597,39 +608,45 @@ export function PopulatedSpace(props: {
     });
   });
   let listingRequest: Promise<void> | undefined;
-  async function refresh() {
+  async function refresh(force = false) {
     if (listingRequest) return listingRequest;
+    setLoadingResources(true);
+    setResourceError('');
     listingRequest = props
-      .discover()
+      .discover(force)
       .then(
         (result) => {
           if (alive) setDiscovery(result);
         },
         (e) => {
-          if (alive) props.notify(String(e));
+          if (alive) setResourceError(e instanceof Error ? e.message : String(e));
         },
       )
       .finally(() => {
         listingRequest = undefined;
+        if (alive) setLoadingResources(false);
       });
     return listingRequest;
   }
   async function add(row: Row, type: SpaceSurface['type'], x = viewport().x + 48, y = viewport().y + 48) {
     const listing = discovery(),
       matches = listing?.documents.filter((r) => r.resourceId === row.resourceId);
-    if (!listing?.complete || matches?.length !== 1 || ['ambiguous', 'pending'].includes(row.state)) {
+    if (addingResource()) return;
+    if (!listing?.complete || matches?.length !== 1 || ['ambiguous', 'pending', 'unavailable'].includes(row.state)) {
       props.notify('Source identity unavailable. Refresh resources.');
       return;
     }
+    setAddingResource(row);
     try {
-      await props.verify(row);
+      await props.verify(row, listing);
+      if (!alive || listing !== discovery()) return;
+      const id = space.addOccurrence(row.resourceId, vaultPath(row.location), x, y, type);
+      props.select(id);
     } catch (e) {
       if (alive) props.notify(String(e));
-      return;
+    } finally {
+      if (alive) setAddingResource(undefined);
     }
-    if (!alive || listing !== discovery()) return;
-    const id = space.addOccurrence(row.resourceId, vaultPath(row.location), x, y, type);
-    props.select(id);
   }
   function transform(id: string, kind: 'card' | 'scroll' | 'toggle') {
     try {
@@ -1086,7 +1103,7 @@ export function PopulatedSpace(props: {
                         <div class="space-placeholder">
                           {error() || (placement() ? 'Source Document unavailable' : 'Resolving source…')}{' '}
                           <Show when={error() || placement()}>
-                            <button onClick={() => void refresh().then(() => recheck((n) => n + 1))}>
+                            <button onClick={() => void refresh(true).then(() => recheck((n) => n + 1))}>
                               Retry source resolution
                             </button>
                           </Show>
@@ -1346,8 +1363,21 @@ export function PopulatedSpace(props: {
         {connections && <connections.Inspector />}
         <Show when={explore()}>
           <aside aria-label="Resource Explorer">
-            <button onClick={refresh}>Refresh resources</button>
-            <For each={discovery()?.documents}>
+            <button disabled={loadingResources() || !!addingResource()} onClick={() => void refresh(true)}>Refresh resources</button>
+            <Show when={discovery()?.documents.length}>
+              <input type="search" aria-label="Find a Document" placeholder="Find a Document" value={resourceQuery()}
+                onInput={e => { setResourceQuery(e.currentTarget.value); setResourceLimit(100); }} />
+            </Show>
+            <small role="status">
+              {loadingResources() ? 'Loading Documents…' : resourceError() ? 'Could not load Documents. ' + resourceError()
+                : addingResource() ? 'Checking ' + addingResource()!.location.filename + '…'
+                : discovery() && !discovery()!.complete ? 'Resource listing incomplete. ' + (discovery()!.diagnostics[0]?.message ?? 'Refresh to retry.')
+                : !discovery()?.documents.length ? 'No native Documents in this Cavern.'
+                : !matchingResources().length ? 'No Documents match your search.'
+                : matchingResources().length > resourceLimit() ? `Showing ${resourceLimit()} of ${matchingResources().length.toLocaleString()} Documents`
+                : `${matchingResources().length.toLocaleString()} Document${matchingResources().length === 1 ? '' : 's'}`}
+            </small>
+            <For each={matchingResources().slice(0, resourceLimit())}>
               {(row) => (
                 <div
                   draggable={!['ambiguous', 'pending'].includes(row.state)}
@@ -1367,6 +1397,9 @@ export function PopulatedSpace(props: {
                 </div>
               )}
             </For>
+            <Show when={matchingResources().length > resourceLimit()}>
+              <button onClick={() => setResourceLimit(n => n + 100)}>Show more Documents</button>
+            </Show>
           </aside>
         </Show>
         <div class="space-camera-frame">

@@ -361,6 +361,27 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
           if(refresh || !discovery)discovery=native.discoverVault(tab.root,controller.signal);
           return discovery;
         }
+        async function listResources(tab: Tab, refresh: boolean): Promise<VaultDiscovery> {
+          if (!editor.features.vaultDiscoveryCache) return discover(tab, true);
+          const signal = controller.signal;
+          const listing: VaultDiscovery = await native.browseVault(tab.root, refresh ? 'reconcile' : 'cached', signal);
+          signal.throwIfAborted();
+          // Only a live scan can be reused to resolve a placed Document.
+          if (!listing.cached) discovery = Promise.resolve(listing);
+          return listing;
+        }
+        async function verifyResource(tab: Tab, row: VaultDiscovery['documents'][number], listing: VaultDiscovery) {
+          const signal = controller.signal;
+          const current = listing.cached ? await listResources(tab, true) : listing;
+          const matches = current.documents.filter(candidate => candidate.resourceId === row.resourceId);
+          const selected = matches[0], hash = row.byteHash ?? row.baseline?.nativeHash;
+          if (!current.complete || matches.length !== 1 || !hash ||
+              ['pending', 'ambiguous', 'unavailable'].includes(selected.state) ||
+              vaultPath(selected.location) !== vaultPath(row.location) ||
+              (selected.byteHash ?? selected.baseline?.nativeHash) !== hash)
+            throw Error('This Document has changed or is unavailable. Refresh resources and select it again.');
+          await native.verifySelected(row.location, {resourceId: row.resourceId, byteHash: hash}, signal);
+        }
         function admit(tab:Tab,ref:SpaceResource) {
           const pending=admissions, admitted=completed, signal=controller.signal;
           let work=pending.get(ref.resourceId);
@@ -844,10 +865,8 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
                     </Show>
                     }><PopulatedSpace research={research} view={tab.view??(tab.view=spaceViewState())} editor={editor} owner={props.instance.nodeKey} space={tab.space} active={()=>activeOccurrence(tab)?.id}
                       select={id=>{if(tab.selectedId!==id){tab.selectedId=id;selectionChanged(n=>n+1);}}}
-                      verify={async row=>{const hash=row.byteHash??row.baseline?.nativeHash;
-                        if(!hash)throw Error('Source has no verified baseline. Refresh resources.');
-                        await native.verifySelected(row.location,{resourceId:row.resourceId,byteHash:hash},controller.signal);}}
-                      discover={()=>discover(tab,true)} resolve={ref=>admit(tab,ref)} dirty={referencedDirty} readOnly={id=>native.sourceReadOnly(id)}
+                      verify={(row,listing)=>verifyResource(tab,row,listing)}
+                      discover={refresh=>listResources(tab,refresh)} resolve={ref=>admit(tab,ref)} dirty={referencedDirty} readOnly={id=>native.sourceReadOnly(id)}
                       ready={(id,pk)=>setPlacements(old=>{if(old.has(id)&&old.get(id)===pk)return old;return new Map(old).set(id,pk);})}
                       initialBookmark={tab.bookmark} openFlint={openFlint} notify={notify}/></Show>
                   </main>
