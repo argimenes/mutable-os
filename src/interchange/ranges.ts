@@ -31,6 +31,9 @@ export function replacePoint(p: JsonObject, start: number, end: number, inserted
   return { ...clone(p), start: next, end: next, affinity };
 }
 
+export function durablePassageCorrection(type:unknown, first:number, last:number, start:number, end:number, inserted:number) {
+  return (type === 'portal/passage' || type === 'liminal/note-anchor') && inserted > 0 && start >= first && end <= last+1;
+}
 export function mapStandoffPropertiesForReplacement(
   properties: unknown[],
   start: number,
@@ -84,7 +87,7 @@ export function mapStandoffPropertiesForReplacement(
 
     // A correction inside a durable passage owns the replacement text,
     // including a correction touching either endpoint or replacing it whole.
-    if ((mapped.type === 'portal/passage' || mapped.type === 'liminal/note-anchor') && insertedLength > 0 && start >= propertyStart && end <= propertyEnd + 1) {
+    if (durablePassageCorrection(mapped.type,propertyStart,propertyEnd,start,end,insertedLength)) {
       mapped.end = propertyEnd + delta;
       return retain(mapped);
     }

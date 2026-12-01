@@ -1,8 +1,11 @@
+import { endpointFrames, watchPassageMembership } from './tether-geometry';
+import { createTetherDesk } from './tether-desk';
 import { createStore } from 'solid-js/store';
 import type { RetainedDocumentSession } from '../../application/document-sessions';
 import { locateNote, registerNoteDesk } from './note-context';
 import { noteColours, type StickyPresentation } from './manifest';
 import { addFirstPageNote, addNote, associateNote } from '../liminal/commands';
+import { PaperMargins } from '../liminal/adaptive-margins';
 import { isPage } from '../liminal/model';
 import { noteRange } from '../liminal/anchors';
 import { StickyAssociation, passageParts } from './sticky-association';
@@ -74,7 +77,8 @@ export function PopulatedSpace(props: {
     const spacing = manifest().grid.spacing;
     return spacing * 2 ** Math.round(Math.log2(32 / (spacing * zoom())));
   };
-  const records = createMemo(() => new Map(manifest().surfaces.map((s) => [s.id, s])));
+  const surfaces = createMemo(() => manifest().surfaces);
+  const records = createMemo(() => new Map(surfaces().map((s) => [s.id, s])));
   createEffect(() => {
     const known = records();
     for (const cache of [
@@ -108,7 +112,8 @@ export function PopulatedSpace(props: {
         }
       : { x: s.x, y: s.y };
   }
-  const resources = createMemo(() => new Map(manifest().resources.map((r) => [r.ref, r])));
+  const resourceRows = createMemo(() => manifest().resources);
+  const resources = createMemo(() => new Map(resourceRows().map((r) => [r.ref, r])));
   const refFor = (s: SpaceSurface) => resources().get(s.ref)!;
   const discoveredById = createMemo(
     () => new Map(discovery()?.documents.map((row) => [row.resourceId, row])),
@@ -135,13 +140,30 @@ export function PopulatedSpace(props: {
         : s.presentation?.mode === 'constrained'
           ? s.presentation.height
           : naturalHeight(s);
+  const [sourceStatus, setSourceStatus] = createStore<Record<string, string | undefined>>({});
+  const [paperWings, setWings] = createStore<Record<string, { left: number; right: number } | undefined>>({});
+  createEffect(() => {
+    const known = records();
+    for (const id of untrack(() => Object.keys(paperWings))) if (!known.has(id)) setWings(id, undefined);
+  });
+  const wings = (s: SpaceSurface) => (s.presentation?.mode === 'unfurled' ? paperWings[s.id] : undefined);
+  function bounds(s: SpaceSurface) {
+    const at = position(s),
+      w = wings(s);
+    return {
+      x: at.x - (w?.left ?? 0),
+      y: at.y,
+      width: s.width + (w?.left ?? 0) + (w?.right ?? 0),
+      height: h(s),
+    };
+  }
   const layout = createMemo(() => {
     extent();
     return manifest().surfaces.map((s) => ({
       id: s.id,
       objectId: s.ref,
       order: s.z,
-      bounds: { ...position(s), width: s.width, height: h(s) },
+      bounds: bounds(s),
     }));
   });
   const limits = createMemo(() => {
@@ -194,14 +216,14 @@ export function PopulatedSpace(props: {
     setPending(undefined);
   }
   const selected = () => records().get(props.active() ?? '');
-  function reveal(id: string, editing = false) {
+  function reveal(id: string, editing = false, restoreCaret = true) {
     const s = records().get(id);
     if (!s || (composing() && composing() !== id)) return;
     supersede();
     props.select(id);
     const at = position(s);
     camera(at.x - 32, at.y - 24, editing ? 1 : zoom());
-    if (editing && s.type !== 'resource-card') setPending(id);
+    if (editing && restoreCaret && s.type !== 'resource-card') setPending(id);
   }
   function check(id: string) {
     const session = props.editor.documentSessions
@@ -217,14 +239,15 @@ export function PopulatedSpace(props: {
     bounds: (id, b) => {
       const s = records().get(id);
       if (!s) return;
-      if (b.x !== position(s).x || b.y !== position(s).y) space.move(b.x, b.y, id);
+      const before = bounds(s);
+      if (b.x !== before.x || b.y !== before.y) space.move(b.x + (wings(s)?.left ?? 0), b.y, id);
       else if (
-        b.width !== s.width ||
+        b.width !== before.width ||
         (s.note && b.height !== h(s)) ||
         (s.presentation?.mode === 'constrained' && b.height !== s.presentation.height)
       )
         space.update(id, 'Resize surface', {
-          width: Math.round(Math.min(4096, Math.max(240, b.width))),
+          width: Math.round(Math.min(4096, Math.max(240, s.width + b.width - before.width))),
           ...(s.note
             ? { note: { ...s.note, leafHeight: Math.max(160, Math.min(1600, Math.round(b.height))) } }
             : {}),
@@ -312,8 +335,9 @@ export function PopulatedSpace(props: {
     const scale = (context.coordinates?.scale() ?? 1) * zoom();
     const anchorY =
       top !== undefined && element ? ((marker || element).getBoundingClientRect().top - top) / scale : 32;
-    const right = paper.x + paper.width + 28,
-      left = paper.x - 316;
+    const outer = bounds(paper);
+    const right = outer.x + outer.width + 28,
+      left = outer.x - 316;
     const x = right + 288 <= viewport().x + viewport().width || left < viewport().x ? right : left;
     let y = paper.y + anchorY;
     for (const item of layout()
@@ -563,11 +587,56 @@ export function PopulatedSpace(props: {
       if (local) local.scrollTop = was ? 0 : offset;
     }
   }
+  const connections = props.editor.features.spatialTethers
+    ? createTetherDesk({
+        editor: props.editor,
+        space,
+        owner: props.owner,
+        port: () => port,
+        scale: () => (context.coordinates?.scale() ?? 1) * zoom(),
+        records,
+        visible,
+        viewport,
+        bounds: (s) => {
+          extent();
+          return input.previewBounds()?.id === s.id ? input.previewBounds()!.bounds : bounds(s);
+        },
+        westMargin: (s) => wings(s)?.left ?? 0,
+        origin: () => ({ x: limits().left, y: limits().top }),
+        source: (s) => refFor(s).resourceId,
+        availability: (s) => sourceStatus[s.id],
+        watchAnchor: watchPassageMembership(props.editor),
+        frames: endpointFrames(() => port),
+        overview: createMemo(() => zoom() < 0.5),
+        session: (id) => papers[id],
+        readOnly: props.readOnly,
+        notify: props.notify,
+        current: (id) => props.active() === id,
+        document: async (id) => {
+          const ref = manifest().resources.find((r) => r.resourceId === id);
+          return ref && props.resolve(ref);
+        },
+        reveal: (s, editing) => reveal(s.id, editing, false),
+      })
+    : undefined;
   function Surface(p: { id: string }) {
     // Reconciliation removes the keyed child in the same update as its record.
     // Keep the last value available to the child's final cleanup.
     const s = createMemo<SpaceSurface>((previous) => records().get(p.id) ?? previous, records().get(p.id)!);
     const ref = createMemo<SpaceResource>((previous) => resources().get(s().ref) ?? previous, refFor(s()));
+    const pageWidths = new Map<string, [number, number]>();
+    function reportMargins(page: string, left: number, right: number) {
+      if (!left && !right && !untrack(() => visible().includes(p.id) && isLive())) return;
+      if (left || right) pageWidths.set(page, [left, right]);
+      else pageWidths.delete(page);
+      let west = 0,
+        east = 0;
+      for (const [l, r] of pageWidths.values()) {
+        west = Math.max(west, l);
+        east = Math.max(east, r);
+      }
+      setWings(p.id, { left: west, right: east });
+    }
     const b = () => (input.previewBounds()?.id === p.id ? input.previewBounds()!.bounds : undefined);
     const constrained = () => s().presentation?.mode === 'constrained';
     let article!: HTMLElement, local!: HTMLDivElement;
@@ -605,6 +674,20 @@ export function PopulatedSpace(props: {
           : 'Checking source';
     };
 
+    if (connections) {
+      createEffect(() => {
+        const status =
+          s().type === 'resource-card'
+            ? availability()
+            : error()
+              ? 'Source unavailable'
+              : s().note && livePlacement() && !notePlacement()
+                ? 'Missing or ambiguous owned note'
+                : undefined;
+        setSourceStatus(p.id, status === 'Available' ? undefined : status);
+      });
+      onCleanup(() => setSourceStatus(p.id, undefined));
+    }
     const worldY = createMemo(() => s().y - originTop());
     createEffect(() => {
       worldY();
@@ -646,7 +729,7 @@ export function PopulatedSpace(props: {
       if (!isLive() || !placement() || constrained()) return;
       const observer = new ResizeObserver((entries) => {
         const height = entries[0]?.borderBoxSize[0]?.blockSize,
-          width = entries[0]?.borderBoxSize[0]?.inlineSize;
+          width = s().width;
         if (!height || !width || !alive) return;
         const old = heights.get(p.id);
         if (!old || old.width !== width || old.height !== height) {
@@ -737,9 +820,11 @@ export function PopulatedSpace(props: {
         data-live={isLive()}
         style={{
           '--sticky-leaf-height': s().note ? s().note!.leafHeight + 'px' : undefined,
-          left: (b()?.x ?? position(s()).x) - limits().left + 'px',
+          '--paper-west': (wings(s())?.left ?? 0) + 'px',
+          '--paper-east': (wings(s())?.right ?? 0) + 'px',
+          left: (b()?.x ?? bounds(s()).x) - limits().left + 'px',
           top: (b()?.y ?? position(s()).y) - limits().top + 'px',
-          width: (b()?.width ?? s().width) + 'px',
+          width: (b()?.width ?? bounds(s()).width) + 'px',
           'z-index': s().z,
           height:
             s().type === 'resource-card'
@@ -763,6 +848,15 @@ export function PopulatedSpace(props: {
         onCompositionEnd={() => compose(undefined)}
       >
         <header>
+          {connections && (
+            <button
+              aria-label={connections.draft() ? 'Choose surface endpoint' : 'Create Tether from Here'}
+              title="Connect this occurrence"
+              onClick={() => connections.choose(connections.surfaceEndpoint(s()))}
+            >
+              ↗
+            </button>
+          )}
           <strong>{s().note ? 'Margin note' : title(ref())}</strong>
           <button
             class="space-grip"
@@ -896,14 +990,16 @@ export function PopulatedSpace(props: {
                             );
                             onCleanup(() => cancelAnimationFrame(frame));
                             return (
-                              <TransientDocumentView
-                                editor={props.editor}
-                                placement={pk}
-                                selected={false}
-                                contentCoordinates={coordinates}
-                                bookmark={() => bookmarks.get(p.id)}
-                                remember={(v) => bookmarks.set(p.id, v)}
-                              />
+                              <PaperMargins.Provider value={reportMargins}>
+                                <TransientDocumentView
+                                  editor={props.editor}
+                                  placement={pk}
+                                  selected={false}
+                                  contentCoordinates={coordinates}
+                                  bookmark={() => bookmarks.get(p.id)}
+                                  remember={(v) => bookmarks.set(p.id, v)}
+                                />
+                              </PaperMargins.Provider>
                             );
                           }}
                         />
@@ -964,6 +1060,8 @@ export function PopulatedSpace(props: {
                     active={props.active() === p.id}
                     sourceDocumentId={ref().resourceId}
                     render={(session) => {
+                      setPaper(p.id, () => session);
+                      onCleanup(() => setPaper(p.id, undefined));
                       onCleanup(session.host.useContentCoordinates(coordinates));
                       return (
                         <StickyLeaves
@@ -1015,14 +1113,19 @@ export function PopulatedSpace(props: {
     if (!s) return;
     const scale = Math.min(
       4,
-      (port.clientWidth * zoom() - 48) / s.width,
+      (port.clientWidth * zoom() - 48) / bounds(s).width,
       whole ? (port.clientHeight * zoom() - 48) / h(s) : 4,
     );
-    camera(s.x - 24 / scale, s.y - 24 / scale, scale);
+    camera(bounds(s).x - 24 / scale, s.y - 24 / scale, scale);
   }
   return (
-    <div class="space-desk">
+    <div
+      class="space-desk"
+      data-liminal-lines={connections?.liminal()}
+      data-tether-tool={!!connections?.draft()}
+    >
       <nav class="space-desk-tools">
+        {connections && <connections.Toolbar />}
         <button
           aria-expanded={explore()}
           onClick={() => {
@@ -1081,6 +1184,7 @@ export function PopulatedSpace(props: {
         </button>
       </nav>
       <div class="space-bench">
+        {connections && <connections.Inspector />}
         <Show when={explore()}>
           <aside aria-label="Resource Explorer">
             <button onClick={refresh}>Refresh resources</button>
@@ -1116,7 +1220,10 @@ export function PopulatedSpace(props: {
             onScroll={schedule}
             onPointerDown={(e) => {
               // Menus mounted in the application overlay bubble through their Solid owner.
-              if (port.contains(e.target as Node) && !(e.target as Element).closest('.space-sheet'))
+              if (
+                port.contains(e.target as Node) &&
+                !(e.target as Element).closest('.space-sheet,[data-tether-id]')
+              )
                 input.start(e, 'pan');
             }}
             onDragOver={(e) => {
@@ -1149,6 +1256,7 @@ export function PopulatedSpace(props: {
                 'background-position': -limits().left + 'px ' + -limits().top + 'px',
               }}
             >
+              {connections && <connections.Layer />}
               <For each={visible()}>{(id) => <Surface id={id} />}</For>
             </div>
           </div>

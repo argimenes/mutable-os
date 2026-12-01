@@ -25,6 +25,7 @@ function properties(editor: ReactiveEditor, pk: string) {
   return (row.payload.standoffProperties ?? []) as {
     id?: string;
     annotationId?: string;
+    externalDefinition?: unknown;
     type: string;
     start: number;
     end: number;
@@ -81,32 +82,68 @@ export function createBoundedTarget(
       },
     };
   }
-  const { start, end, nodeKey } = ranges[0],
-    units = readUnits(editor, first.placement);
-  if (!units || !checkGraphemes(units, start, end))
+  const { start, end, nodeKey } = ranges[0];
+  const session = editor.documentSessions?.forNode(nodeKey),
+    root = session?.projection.node(session.rootKey);
+  return durablePassage(
+    editor,
+    first.placement,
+    root?.viewType === 'document-block' ? root.placementKey : undefined,
+    base,
+    start,
+    end,
+    writable,
+  );
+}
+
+/** Source-owned passage addresses can also be used by Space-owned Tethers. */
+export function durablePassage(
+  editor: ReactiveEditor,
+  placement: string,
+  documentPlacement: string | undefined,
+  base: PortalTarget,
+  start: number,
+  end: number,
+  writable: boolean,
+): PortalTarget {
+  const units = readUnits(editor, placement);
+  if (!units || start < 0 || end <= start || end > units.length || !checkGraphemes(units, start, end))
     throw Error('Select whole text graphemes in a supported paragraph.');
-  const props = properties(editor, first.placement);
+  const props = properties(editor, placement);
+  const owner = editor.repository.findDocumentResource(base.documentId);
+  if (!owner) throw Error('Source Document unavailable.');
   let anchorId = props.find(
-    (p) => p.type === anchorType && !p.isDeleted && p.start === start && p.end === end - 1,
+    (p) =>
+      p.type === anchorType &&
+      !p.isDeleted &&
+      !p.externalDefinition &&
+      p.start === start &&
+      p.end === end - 1 &&
+      p.annotationId &&
+      passageDefinition(editor, owner.key, p.annotationId),
   )?.annotationId;
   if (!anchorId) {
-    if (!writable) throw Error('This read-only source has no durable anchor for the selected passage.');
+    if (!writable)
+      throw Error(
+        'This read-only source has no durable anchor for the selected passage. Choose its block or surface.',
+      );
+    if (
+      !documentPlacement ||
+      editor.repository.readState().placements[documentPlacement]?.contentKey !== owner.key
+    )
+      throw Error('Open the selection in its source Document.');
     anchorId = crypto.randomUUID();
     const next = [
       ...structuredClone(unwrap(props)),
       { id: crypto.randomUUID(), type: anchorType, annotationId: anchorId, start, end: end - 1 },
     ];
-    const session = editor.documentSessions?.forNode(nodeKey),
-      root = session?.projection.node(session.rootKey);
-    if (!root || root.viewType !== 'document-block')
-      throw Error('Open the selection in its source Document.');
     const definitions = {
-      ...structuredClone(unwrap(root.payload.linkedAnnotations ?? {})),
+      ...structuredClone(unwrap(owner.payload.linkedAnnotations ?? {})),
       [anchorId]: { id: anchorId, type: anchorType },
     };
-    editor.commands.structuralTransaction('Anchor Portal passage', () => {
-      editor.commands.setPayloadField(root.key, 'linkedAnnotations', definitions);
-      editor.commands.setPayloadField(nodeKey, 'standoffProperties', next);
+    editor.commands.structuralTransaction('Anchor passage', () => {
+      editor.commands.setPayloadField(documentPlacement, 'linkedAnnotations', definitions);
+      editor.commands.setPayloadField(placement, 'standoffProperties', next);
     });
   }
   return {
@@ -130,7 +167,12 @@ export function portalStart(editor: ReactiveEditor, rows: Rows, target: PortalTa
   let placement: string | undefined;
   for (const row of rows) {
     for (const property of properties(editor, row.placement)) {
-      if (property.isDeleted || property.type !== anchorType || property.annotationId !== scope.anchorId)
+      if (
+        property.isDeleted ||
+        property.externalDefinition ||
+        property.type !== anchorType ||
+        property.annotationId !== scope.anchorId
+      )
         continue;
       if (placement) return;
       placement = row.placement;

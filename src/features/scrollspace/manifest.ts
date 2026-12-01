@@ -1,3 +1,4 @@
+import { validateTethers, type Tether } from './tethers';
 // Wire format shared by the confined store and the application.
 export const noteColours = ['butter', 'sage', 'rose', 'sky', 'lilac'] as const;
 export interface StickyPresentation {
@@ -16,7 +17,8 @@ export interface StickyPresentation {
 }
 export interface SpaceManifest {
   kind: 'mutable-scrollspace';
-  schemaVersion: 2 | 3;
+  schemaVersion: 2 | 3 | 4;
+  tethers?: Tether[];
   spaceId: string;
   title: string;
   principalOccurrenceId?: string;
@@ -57,10 +59,11 @@ export function decodeSpace(value: unknown): SpaceManifest {
     'resources',
     'surfaces',
     'grid',
+    'tethers',
   ]);
   if (
     value.kind !== 'mutable-scrollspace' ||
-    ![1, 2, 3].includes(value.schemaVersion) ||
+    ![1, 2, 3, 4].includes(value.schemaVersion) ||
     !name(value.spaceId) ||
     !name(value.title)
   )
@@ -71,6 +74,8 @@ export function decodeSpace(value: unknown): SpaceManifest {
     (value.schemaVersion === 1 && (value.resources.length > 1 || value.surfaces.length > 1))
   )
     throw Error('Version 1 supports one document surface.');
+  if (value.schemaVersion === 4) validateTethers(value.tethers);
+  else if (value.tethers !== undefined) throw Error('Tethers require Space version 4.');
   const refs = new Set<string>(),
     sources = new Set<string>(),
     occurrences = new Set<string>();
@@ -102,7 +107,7 @@ export function decodeSpace(value: unknown): SpaceManifest {
       'width',
       'z',
       ...(value.schemaVersion >= 2 ? ['presentation'] : []),
-      ...(value.schemaVersion === 3 && surface.type === 'sticky-note' ? ['note'] : []),
+      ...(value.schemaVersion >= 3 && surface.type === 'sticky-note' ? ['note'] : []),
     ]);
     if (occurrences.has(surface.id)) throw Error('Duplicate occurrence identity.');
     occurrences.add(surface.id);
@@ -122,7 +127,7 @@ export function decodeSpace(value: unknown): SpaceManifest {
         'anchorY',
       ]);
       if (
-        value.schemaVersion !== 3 ||
+        value.schemaVersion < 3 ||
         !name(n.noteId) ||
         !name(n.paperId) ||
         !noteColours.includes(n.colour) ||
@@ -155,7 +160,7 @@ export function decodeSpace(value: unknown): SpaceManifest {
       !(
         surface.type === 'document-scroll' ||
         (value.schemaVersion >= 2 && surface.type === 'resource-card') ||
-        (value.schemaVersion === 3 && surface.type === 'sticky-note')
+        (value.schemaVersion >= 3 && surface.type === 'sticky-note')
       ) ||
       !name(surface.id) ||
       !refs.has(surface.ref) ||

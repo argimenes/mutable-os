@@ -21,6 +21,7 @@ if(process.env.SCROLLSPACE_PARAGRAPHS) {
 } else await copyFile(sample,source);
 const initial=await readFile(source,'utf8');
 const id=JSON.parse(initial).resourceId;
+const tetherReview=process.env.SPACE_LIFECYCLE_PROOF==='tether-review';
 const api=express();api.use(express.json({limit:'32mb'}));
 const entry=`
 import {render} from 'solid-js/web';
@@ -30,7 +31,7 @@ import {materializeLocalWorkspace} from '/src/reactive-editor/workspace-manifest
 import {WorkspacePresentationView} from '/src/application/workspace-presentation-view.tsx';
 import {nativeDocumentSession} from '/src/persistence/native-session.ts';
 import '/src/index.css';import '/src/demo/workspace-demo.css';
-const s=new WorkspaceSession(materializeLocalWorkspace({type:'workspace-block',children:${process.env.SPACE_LIFECYCLE_PROOF ? '[]' : "[{type:'workspace-object-bank-block',children:[]}]"}}),{features:{populatedSpaces:${!!process.env.SPACE_LIFECYCLE_PROOF},nativeKnowledge:false,sqliteKnowledge:false,compactCanonicalText:true}});
+const s=new WorkspaceSession(materializeLocalWorkspace({type:'workspace-block',children:${process.env.SPACE_LIFECYCLE_PROOF ? '[]' : "[{type:'workspace-object-bank-block',children:[]}]"}}),{features:{populatedSpaces:${!!process.env.SPACE_LIFECYCLE_PROOF},nativeKnowledge:${tetherReview},sqliteKnowledge:${tetherReview},compactCanonicalText:true}});
 const e=s.editor,n=nativeDocumentSession(e);
 window.fixture={s,e,n};
 const file=new URLSearchParams(location.search).get('space');
@@ -45,10 +46,18 @@ const vite=await createServer({plugins:[{name:'space-proof',
     if(req.url.split('?')[0]!=='/__space')return next();
     res.setHeader('Content-Type','text/html');res.end(await server.transformIndexHtml(req.url,'<html><body><main class="workspace-demo workspace-demo--canonical" data-window-work-area></main><script type="module" src="/space-proof.js"></script></body></html>'));
   });}}],server:{host:'127.0.0.1',port:0,hmr:false,watch:{ignored:()=>true}}});
-let browser;
+let browser,knowledge;
 try {
   const {createWorkspaceStoreRouter}=await vite.ssrLoadModule('/server/workspace-store.ts');
   const {createNativeDocumentStoreRouter}=await vite.ssrLoadModule('/server/native-document-store.mjs');
+  if(tetherReview){
+    const {SqliteKnowledgeHost}=await vite.ssrLoadModule('/server/sqlite-knowledge-host.ts');
+    knowledge=new SqliteKnowledgeHost({root,entitiesEnabled:true,semanticServicesEnabled:true,cardexEnabled:true});
+    await knowledge.establish(defaultVault);
+    api.use('/sqlite/knowledge',knowledge.router());
+    const readonly=createNativeDocumentStoreRouter({root,defaultVault,nativeDiscoveryWorker:false,readOnly:true});
+    api.use('/native',(req,res,next)=>req.get('X-Qualification-Source')==='readonly'?readonly(req,res,next):next());
+  }
   api.use('/native',createNativeDocumentStoreRouter({root,defaultVault,nativeDiscoveryWorker:false}));
   api.use(createWorkspaceStoreRouter({documentRoot:root,workspaceRoot:root}));
   await vite.listen();
@@ -58,7 +67,13 @@ try {
   page.on('pageerror',e=>console.error(e.message));
   page.on('requestfailed',r=>{if (!r.failure()?.errorText.includes('ABORTED')) console.error(r.url(),r.failure());});
   const url='http://127.0.0.1:'+vite.httpServer.address().port+'/__space';
-  if (process.env.SPACE_LIFECYCLE_PROOF==='marginalia') {
+  if (process.env.SPACE_LIFECYCLE_PROOF==='tether-review') {
+    const {newSpace}=await vite.ssrLoadModule('/src/features/scrollspace/manifest.ts');
+    await (await import('./qualify-tether-review.mjs')).qualify({page,url,root:files,source,output,base:newSpace('Correspondence',id,'letters/letter.ink')});
+  } else if (process.env.SPACE_LIFECYCLE_PROOF==='tethers') {
+    const {newSpace}=await vite.ssrLoadModule('/src/features/scrollspace/manifest.ts');
+    await (await import('./qualify-tethers.mjs')).qualify({page,url,root:files,source,id,output,base:newSpace('Study',id,'letters/letter.ink')});
+  } else if (process.env.SPACE_LIFECYCLE_PROOF==='marginalia') {
     const {newSpace}=await vite.ssrLoadModule('/src/features/scrollspace/manifest.ts');
     const base=newSpace('Correspondence',id,'letters/letter.ink');base.surfaces[0].width=570;
     await (await import('./qualify-spatial-notes.mjs')).qualify({page,url,root:files,source,id,initial,output,base});
@@ -206,4 +221,4 @@ try {
   await writeFile(path.join(output,'qualification.json'),JSON.stringify({browser:browser.version(),entryMs,before,afterMovement,originError,work,virtualParagraphs:Number(process.env.SCROLLSPACE_PARAGRAPHS)||undefined,checks:['signed displacement','grid and snap persistence','spatial Undo/Redo','camera and movement retained sessions and revision','source bytes unchanged','close/open','two Spaces','source shortcut','associated chooser','partial Save All','missing source','fresh session after source rename','pointer cancellation','signed world origin stability at 125%','stale Open ignored','duplicate Space identity refused','Flint Explorer file dispatch','keyboard history ownership including native filename input']},null,2));
   }
 } catch(error) {console.error(error); if(browser){const pages=browser.contexts()[0]?.pages()||[];console.error((await pages[0]?.locator('body').innerText())?.slice(-4500));}process.exitCode=1;}
-finally{await browser?.close();await vite.close();await rm(root,{recursive:true,force:true});}
+finally{await browser?.close();await knowledge?.close();await vite.close();await rm(root,{recursive:true,force:true});}

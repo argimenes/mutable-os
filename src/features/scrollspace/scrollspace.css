@@ -208,3 +208,18 @@
 .sticky-writing footer span{margin-right:auto}
 .space-sheet[data-kind=sticky-note]:has([data-stack=true]) {box-shadow:2px 3px var(--leaf-paper),2px 4px #a6a18f,4px 6px var(--leaf-paper),4px 7px #b2ac97,4px 9px 8px #332b2026}
 .space-sheet[data-kind=sticky-note]:has(.sticky-writing[data-finite=true]){height:var(--sticky-leaf-height)}
+
+.tether-layer {position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:2147483646;pointer-events:none}
+.tether-layer text {paint-order:stroke;stroke:#fffaf0;stroke-width:3px;stroke-linejoin:round}
+.tether-layer .tether-hit {pointer-events:stroke;vector-effect:non-scaling-stroke;cursor:pointer}
+.tether-layer g[data-emphasis=true] > path:first-of-type {filter:drop-shadow(0 0 2px #faf6df)}
+.tether-preview {fill:none;stroke:#617671;stroke-width:2;stroke-dasharray:4 4;pointer-events:none}
+.space-sheet.tether-highlight {outline:2px solid #70887c;outline-offset:2px}
+.space-desk[data-liminal-lines=false] .sticky-link {display:none}
+.space-desk[data-tether-tool=true] .space-sheet {cursor:crosshair}
+.space-desk[data-tether-tool=true] .space-sheet>header button {opacity:1}
+.space-bench .tether-inspector {overflow:auto;width:220px;flex:none;padding:8px;font:12px/1.4 system-ui}
+.tether-inspector label,.tether-inspector output {display:block}
+.tether-inspector fieldset {min-width:0;margin:.6em 0;border:1px solid #c8caba}
+.tether-inspector :is(select,input) {max-width:100%}
+.tether-inspector small {overflow-wrap:anywhere}

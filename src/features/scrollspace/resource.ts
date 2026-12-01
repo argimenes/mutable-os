@@ -118,7 +118,7 @@ export function spaceSession(manifest: SpaceManifest, file?: { location: VaultLo
     const id = crypto.randomUUID();
     change('Place sticky note', {
       ...m,
-      schemaVersion: 3,
+      schemaVersion: m.schemaVersion === 4 ? 4 : 3,
       surfaces: [
         ...m.surfaces,
         {

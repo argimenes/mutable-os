@@ -10,7 +10,18 @@ The proposed synoptic Traversal of a Trail brings all participating Documents in
 
 Phase 3 adds live Liminal note occurrences, cascading leaves and reversible continuation at authored paragraph boundaries. A paragraph taller than a leaf opens unfurled for native editing. [Spatial Marginalia implementation](SCROLLSPACE_PHASE_3_SPATIAL_MARGINALIA_REPORT.md) · [Finite note surfaces and fragmentation findings](FINITE_NOTE_SURFACES_AND_PAGINATION_REPORT.md)
 
-The subsequent milestones remain Phase 4 **Tethers**, Phase 5 **Scroll Splicing**, Phase 6 **Orthogonal strand growth**, Phase 7 **Trails and Traversals**, and Phase 8 **Semantic Cartography**. Standoff Transformation Semantics is a prerequisite investigation for canonical recomposition. Editable partial passages and cross-block Sections require a qualified command boundary.
+Phase 4 adds Space-owned Tethers and adaptive Document margins. [Tether implementation and qualification](SCROLLSPACE_PHASE_4_TETHERS_IMPLEMENTATION_REPORT.md) · [Adaptive margin findings](ADAPTIVE_DOCUMENT_MARGINS_REPORT.md)
+
+| Subsequent work | Retained scope |
+| --- | --- |
+| Phase 5 · Scroll Splicing | The scissors move a dotted cut preview. A cut creates independently positioned Scroll Sections with ragged edges and Original Continuity Lines. Magnetic joining and proposed sequence connections preserve the distinction between historical, canonical and proposed order. Explicit canonical recomposition requires prior qualification. |
+| Standoff Transformation Semantics | Before recomposition, establish how ordering, adjacency, containment and range changes affect each annotation type. Surviving annotation IDs alone cannot establish that the meaning survived. Editable partial passages and cross-block Sections also require a qualified command boundary. |
+| Phase 6 · Orthogonal strand growth | Retain Scrabble-like spatial development with explicitly authored junctions where strands meet. |
+| Phase 7 · Trails and Traversals | Ordered Waypoints and connecting jottings support both sequential navigation and synoptic Traversals across complete Documents. |
+| Phase 8 · Semantic Cartography | Progressively show document structure, annotations, entities, Claims, Relationships and research connections in Space. |
+| Parallel research | Investigate continuous native editing of a single paragraph fragmented across finite sticky-note leaves and reversible writing surfaces. |
+
+Future Tether formalisation should offer explicit commands to create a Claim or Relationship, or associate the Tether with an existing Claim or Relationship. The semantic authoring workflow must ask the author to determine participants, direction, meaning and type. Preserve the original connection and commentary unless the author deliberately changes them. A provisional label never generates an assertion automatically. [Existing Relationship authoring](src/features/gloss/relationship-authoring.tsx)
 
 ## Original investigation
 

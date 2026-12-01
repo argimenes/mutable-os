@@ -110,7 +110,7 @@ export function PageView(props: BlockViewProps) {
   let main!: HTMLDivElement;
   useContainerMount(props.nodeKey, () => root);
   return (
-    <article ref={root} class={`abstract-block reactive-page ${appearance().classes.join(" ")}`} classList={{ [`reactive-page--minimap-${editor.minimap.state.options.side}`]: showMinimap() }} style={appearance().style} tabIndex={-1} {...data(props.nodeKey, node)}>
+    <article ref={root} data-adaptive-margins={editor.features.adaptiveDocumentMargins || undefined} class={`abstract-block reactive-page ${appearance().classes.join(" ")}`} classList={{ [`reactive-page--minimap-${editor.minimap.state.options.side}`]: showMinimap() }} style={appearance().style} tabIndex={-1} {...data(props.nodeKey, node)}>
       <LiminalFrame ownerKey={props.nodeKey}>
       <RelationBlocks parentKey={props.nodeKey} />
       <div ref={main} class="reactive-page__main"><ChildBlocks parentKey={props.nodeKey} /></div>

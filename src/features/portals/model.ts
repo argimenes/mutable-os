@@ -103,7 +103,7 @@ export function readPortalLibrary(value: unknown): PortalLibrary | undefined {
 
 /** Descend owned block slots only. Cells, reference targets, nested Documents and
  * Portal metadata cannot become recursive editing surfaces through this selector. */
-export function portalBlockChoices(state: RepositoryState, source: string) {
+export function portalBlockChoices(state: RepositoryState, source: string, includeParents = false) {
   const result: { id: string; placement: string; placementId?: string }[] = [];
   const seen = new Set<string>();
   const visit = (pk: string) => {
@@ -114,9 +114,10 @@ export function portalBlockChoices(state: RepositoryState, source: string) {
     const row = state.contents[p.contentKey];
     if (!row || row.viewType === 'document-block' || row.viewType === 'portal-block') return;
     const children = [...row.children, ...Object.values(row.ownedRelations)];
-    if (row.viewType === 'standoff-editor-block' && !children.length && name(row.payload.id)) {
+    if (row.viewType === 'standoff-editor-block' && (includeParents || !children.length) && name(row.payload.id)) {
       result.push({ id: row.payload.id, placement: pk, placementId: p.placementId });
-    } else children.forEach(visit);
+    }
+    children.forEach(visit);
   };
   const root = state.contents[source];
   if (root?.viewType === 'document-block')

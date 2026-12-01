@@ -59,6 +59,8 @@ export type FeatureFlags = Readonly<{
   persistentScrollspace: boolean;
   populatedSpaces: boolean;
   spatialMarginalia: boolean;
+  adaptiveDocumentMargins: boolean;
+  spatialTethers: boolean;
   boundedPortals: boolean;
   reversibleBlocks: boolean;
   /** Native task items and automatic task prefixes. Legacy data remains readable. */
@@ -304,6 +306,8 @@ export const featureFlags: FeatureFlags = Object.freeze({
   persistentScrollspace: true,
   populatedSpaces: true,
   spatialMarginalia: true,
+  adaptiveDocumentMargins: true,
+  spatialTethers: true,
   boundedPortals: true,
   reversibleBlocks: true,
   taskLists: true,

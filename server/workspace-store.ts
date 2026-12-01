@@ -175,9 +175,10 @@ export function createWorkspaceStoreRouter(options: {
     try { return decodeSpace(value); }
     catch (error) { throw new WorkspaceStoreError(422, (error as Error).message); }
   };
+  const maxSpaceBytes = 4 * 1024 * 1024;
   const readSpace = async (target: string) => {
     const stat = await fs.lstat(target);
-    if (!stat.isFile() || stat.size > 262144) throw new WorkspaceStoreError(422, 'Unsupported Space file.');
+    if (!stat.isFile() || stat.size > maxSpaceBytes) throw new WorkspaceStoreError(422, 'Unsupported Space file.');
     const bytes = await fs.readFile(target);
     let value: unknown;
     try { value = JSON.parse(bytes.toString('utf8')); } catch { throw new WorkspaceStoreError(422, 'Invalid Space JSON.'); }
@@ -218,7 +219,9 @@ export function createWorkspaceStoreRouter(options: {
       const target = await spaceTarget(req.body), manifest = validatedSpace(req.body.manifest);
       let current: Awaited<ReturnType<typeof readSpace>> | undefined;
       try { current = await readSpace(target); } catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error; }
-      const hash = createHash('sha256').update(JSON.stringify(manifest)).digest('hex');
+      const encoded = JSON.stringify(manifest);
+      if (Buffer.byteLength(encoded) > maxSpaceBytes) throw new WorkspaceStoreError(422, 'The Space exceeds the 4 MiB file limit.');
+      const hash = createHash('sha256').update(encoded).digest('hex');
       // Idempotent retry covers loss of the acknowledgement after publication.
       if (current?.hash !== hash) {
         if ((current?.hash ?? null) !== req.body.expectedHash || current && current.manifest.spaceId !== manifest.spaceId)

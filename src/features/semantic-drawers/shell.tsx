@@ -8,7 +8,7 @@ import './view.css';
 
 export function SemanticDrawer(props: {
   title: string; count: number; settingsKey: string; initialSize?: number; edge?: LiminalEdge; scope: DrawerInteraction; class: string;
-  close(): void; actions?: JSX.Element; settings?: JSX.Element; children: JSX.Element;
+  onSideExtent?(width:number):void; close(): void; actions?: JSX.Element; settings?: JSX.Element; children: JSX.Element;
   onEntry?(root: HTMLElement, previous: EventTarget | null): void; focusControl?(button: HTMLButtonElement): void;
 }) {
   const id = createUniqueId();
@@ -36,7 +36,11 @@ export function SemanticDrawer(props: {
   onMount(() => {
     const host = root()!.closest<HTMLElement>('.page-drawer-panel,.liminal-frame')!;
     const variable = host.classList.contains('liminal-frame') ? '--semantic-'+edge : '--semantic-extent';
-    createEffect(() => host.style.setProperty(variable, !expanded() ? '48px' : maximized() ? (side?'100vw':'100vh') : extent()+'px'));
+    createEffect(() => {
+      const size = !expanded() ? 48 : maximized() ? (side ? innerWidth : innerHeight) : extent();
+      if(side)props.onSideExtent?.(size);
+      host.style.setProperty(variable, size+'px');
+    });
     if (!preferred && props.edge && !side) queueMicrotask(()=>{if(host.isConnected && root()?.isConnected)fitContent(false);});
     const outside = (e: PointerEvent) => { if (menu.open && !menu.contains(e.target as Node)) menu.open = false; };
     document.addEventListener('pointerdown', outside,true);

@@ -1,3 +1,4 @@
+import {durablePassageCorrection} from '../interchange/ranges';
 import { createSignal, getListener } from "solid-js";
 import { cellWork } from "./cell-diagnostics";
 import { clone } from "./clone";
@@ -270,6 +271,10 @@ export class ResidentCells {
             ? cells[start - 1] ?? {value: '', index: -1, serial: BEFORE_TEXT, utf16: 0}
             : cells[end] ?? this.afterText;
           touched.set(range, {...range, first: cell, last: cell});
+          continue;
+        }
+        if (!range.point && durablePassageCorrection(range.fields.type,range.first.index,range.last.index,start,end,added.length)) {
+          touched.set(range,{...range,first:range.first.index===start?added[0]:range.first,last:range.last.index===end-1?added[added.length-1]:range.last});
           continue;
         }
         const first = range.first.index < start ? range.first : cells[end];

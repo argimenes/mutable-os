@@ -3,6 +3,7 @@ import type { RetainedDocumentSession } from '../../application/document-session
 import type { ReactiveEditor } from '../../reactive-editor/editor';
 import { useReactiveView } from '../../reactive-editor/context';
 import { installPassiveInput } from '../../runtime/passive-presentation';
+import { BlockContextMenuLayer } from '../../rendering/block-context-menu';
 import { BlockOutlet } from '../../rendering/block-outlet';
 import type { StickyPresentation } from './manifest';
 
@@ -158,6 +159,7 @@ export function StickyLeaves(p: {
       id = key && session.projection.node(key)?.payload.id;
     if (typeof id === 'string') p.remember(id);
   });
+  createEffect(()=>{current();expanded();if(content && editor.features.spatialTethers)content.dispatchEvent(new CustomEvent('note-face-layout',{bubbles:true}));});
   const count = () => pages()?.length ?? 1;
   const label = () =>
     p.note.continuation === 'cascading'
@@ -204,6 +206,7 @@ export function StickyLeaves(p: {
           </div>
         </div>
       </div>
+      <Show when={editor.features.spatialTethers && !view.passive}><BlockContextMenuLayer editor={editor} viewId={session.projection.viewId}/></Show>
       <footer>
         <Show
           when={finite()}

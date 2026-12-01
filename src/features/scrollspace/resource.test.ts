@@ -8,7 +8,7 @@ it('accepts an empty Space and refuses dangling identities, nonfinite coordinate
   for (const value of [
     { ...m, principalOccurrenceId: 'missing' },
     { ...m, resources: [] },
-    { ...m, schemaVersion: 4 },
+    { ...m, schemaVersion: 5 },
     { ...m, document: {} },
     { ...m, surfaces: [{ ...m.surfaces[0], x: Infinity }] },
     { ...m, resources: [{ ...m.resources[0], locationHint: '../lost.ink' }] },

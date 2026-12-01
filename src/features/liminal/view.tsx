@@ -20,6 +20,7 @@ import { PrincipalScrollport } from './viewport';
 import { useDocumentSession } from '../../rendering/document-session-context';
 import { workingState } from './working-state';
 import './view.css';
+import { PaperMargins } from './adaptive-margins';
 
 export function LiminalFrame(props: { ownerKey: string; children: JSX.Element }) {
   const { editor, projection, passive, coordinates } = useReactiveView();
@@ -32,6 +33,7 @@ export function LiminalFrame(props: { ownerKey: string; children: JSX.Element })
   const visible = (edge: LiminalEdge) => overlay() ? overlay()!.kind === edge : panels[edge].open;
   const semantic = (edge: LiminalEdge) => drawerInteraction(owner, edge);
   const inGrid = (edge: LiminalEdge) => visible(edge) && (!overlay() || (editor.features.semanticDrawers && dockNoteDrawers.get()));
+  const [drawerWidths,setDrawerWidth]=createStore<Partial<Record<LiminalEdge,number>>>({});
   const session = useDocumentSession();
   const root = session && projection.node(session.rootKey);
   const resourceId = (root?.payload.metadata as { documentId?: string } | undefined)?.documentId ?? root?.payload.id;
@@ -362,7 +364,7 @@ export function LiminalFrame(props: { ownerKey: string; children: JSX.Element })
     </select></label></Show>;
     if (editor.features.semanticDrawers) {
       return <SemanticDrawer title={title(edge)} count={notes(edge).length} scope={semantic(edge)} edge={edge}
-        class={'liminal-panel liminal-'+edge} initialSize={panels[edge].extent}
+        onSideExtent={editor.features.adaptiveDocumentMargins ? size=>setDrawerWidth(edge,size):undefined} class={'liminal-panel liminal-'+edge} initialSize={panels[edge].extent}
         settingsKey={JSON.stringify([document?.payload.id,owner.payload.id,edge==='south'?'footnotes':edge])} close={() => toggle(edge)}
         actions={<button type="button" class="drawer-add" onClick={() => add(edge)} title={'Add note to '+title(edge)} aria-label={'Add note to '+title(edge)}>＋ <span>Add</span></button>}
         settings={<><label>Title <input aria-label={'Rename '+edge+' note space'} value={title(edge)} maxLength={120} onChange={e=>rename(edge,e.currentTarget.value)}/></label>
@@ -409,8 +411,27 @@ export function LiminalFrame(props: { ownerKey: string; children: JSX.Element })
     const world = coordinates?.scaledScrollport?.();
     return world ? parentPort?.() ?? world : anyOpen() ? principal : parentPort?.();
   };
-  return <div class="liminal-frame" classList={{'liminal-open': anyOpen()}}
-    style={Object.fromEntries(edges.map(edge => ['--liminal-' + edge, inGrid(edge) ? panels[edge].extent + 'px' : '0px']))}>
+  const width=(edge:'west'|'east')=>inGrid(edge)?drawerWidths[edge]??panels[edge].extent:0;
+  const reportMargins = useContext(PaperMargins);
+  const adaptive = editor.features.adaptiveDocumentMargins;
+  if (adaptive && reportMargins) {
+    createEffect(() => reportMargins(owner.key, width('west'),width('east')));
+    onCleanup(() => reportMargins(owner.key, 0, 0));
+  }
+  const switchMargin = (side:'east'|'west') => {
+    const open = inGrid(side);
+    overlay()?.close();
+    cancelFold(side);
+    if (!open) semantic(side).expanded[1](true);
+    setOpen(side,!open);
+  };
+  return <>
+    <Show when={adaptive}><div class="page-margin-switches" role="group" aria-label="Page margins">
+      <button aria-label="Left margin" aria-pressed={inGrid('west')} title="Left margin" onClick={()=>switchMargin('west')}>◧</button>
+      <button aria-label="Right margin" aria-pressed={inGrid('east')} title="Right margin" onClick={()=>switchMargin('east')}>◨</button>
+    </div></Show>
+    <div class="liminal-frame" classList={{'liminal-open': anyOpen()}}
+    style={Object.fromEntries(edges.map(edge => ['--liminal-' + edge, inGrid(edge) ? (adaptive && (edge==='west'||edge==='east')?width(edge):panels[edge].extent) + 'px' : '0px']))}>
     <Show when={picker()}>{state => <AssociationPicker choices={state().choices} close={() => setPicker(undefined)} choose={choice => {
       const selected = state().owners.find(h=>h.owner.key===choice.ownerKey);
       if (!selected) throw Error('The owner is no longer available.');
@@ -423,5 +444,5 @@ export function LiminalFrame(props: { ownerKey: string; children: JSX.Element })
         <Panel edge={current.kind as LiminalEdge}/>
       </div></Portal>
     </Show>}</Show>
-  </div>;
+  </div></>;
 }
