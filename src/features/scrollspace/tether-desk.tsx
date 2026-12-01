@@ -37,6 +37,8 @@ type Side = 'a' | 'b';
 type Draft = { first?: Capture; origin?: Point; relink?: { id: string; side: Side } };
 interface Host extends GeometryHost {
   overview(): boolean;
+  inspectorOpen(): boolean;
+  showInspector(open: boolean): void;
   owner: string;
   space: SpaceSession;
   readOnly(id: string): boolean;
@@ -75,11 +77,10 @@ export function createTetherDesk(h: Host) {
   const [draft, setDraft] = createSignal<Draft>(),
     [pointer, setPointer] = createSignal<Point>();
   const [incident, setIncident] = createSignal('');
-  const [open, inspect] = createSignal(false),
-    [selected, select] = createSignal(''),
+  const open = h.inspectorOpen, inspect = h.showInspector;
+  const [selected, select] = createSignal(''),
     [hover, emphasise] = createSignal('');
-  const [layers, menu] = createSignal(false),
-    [tethers, showTethers] = createSignal(true),
+  const [tethers, showTethers] = createSignal(true),
     [liminal, showLiminal] = createSignal(true);
   const [busy, setBusy] = createSignal(false),
     [status, setStatus] = createSignal('');
@@ -584,25 +585,8 @@ export function createTetherDesk(h: Host) {
       </svg>
     );
   }
-  function Toolbar() {
-    return (
-      <>
-        <button aria-pressed={!!draft()} onClick={() => (draft() ? cancel() : start())}>
-          Tether
-        </button>
-        <button
-          aria-expanded={open()}
-          onClick={() => {
-            inspect(!open());
-            if (open() && !editing() && items().length) select(items()[0].id);
-          }}
-        >
-          Tethers
-        </button>
-        <button aria-expanded={layers()} onClick={() => menu(!layers())}>
-          Connections
-        </button>
-        <Show when={layers()}>
+  function VisibilityControls() {
+    return <>
           <label>
             <input
               type="checkbox"
@@ -619,10 +603,9 @@ export function createTetherDesk(h: Host) {
             />
             Authored Tethers
           </label>
-        </Show>
-        <Show when={draft()}>
-          <span role="status">
-            {busy()
+    </>;
+  }
+  const hint = () => busy()
               ? 'Confirming…'
               : draft()?.relink
                 ? 'Choose replacement endpoint'
@@ -630,13 +613,10 @@ export function createTetherDesk(h: Host) {
                   ? 'From ' +
                     (draft()!.first!.selection ? 'passage' : label(draft()!.first!.endpoint)) +
                     '. Choose destination.'
-                  : 'Choose first endpoint'}
-          </span>
-          <button onClick={cancel}>Cancel Tether</button>
-        </Show>
-      </>
-    );
-  }
+                  : 'Choose first endpoint';
+  createEffect(() => {
+    if (open() && !editing() && items().length) select(items()[0].id);
+  });
   function Inspector() {
     return (
       <Show when={open()}>
@@ -838,5 +818,5 @@ export function createTetherDesk(h: Host) {
       </Show>
     );
   }
-  return { Layer, Toolbar, Inspector, choose, liminal, draft, cancel, surfaceEndpoint };
+  return { Layer, VisibilityControls, Inspector, choose, liminal, draft, start, cancel, hint, editing, surfaceEndpoint };
 }

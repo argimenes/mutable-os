@@ -1,3 +1,7 @@
+import { IconPointer, IconHandStop, IconScissors, IconBlocks, IconLink, IconBookmark, IconNote, IconLayoutSidebarRight, IconX, IconExternalLink, IconMaximize, IconMap, IconGridDots, IconPlus, IconMinus, IconDots, IconMagnet, IconArrowsMove, IconFocus2 } from '@tabler/icons-solidjs';
+import { Action, Disclosure, GridSettings, inspectorPanels, type ScrollChrome } from './shell-controls';
+import { editorInputBoundary } from '../../runtime/editor-input';
+import { stickyActions } from './note-context';
 import { createResearchDesk } from './research/desk';
 import type { ResearchController } from './research/controller';
 import { createCompositionDesk } from './composition-desk';
@@ -52,12 +56,13 @@ const visibleEditorBudget = 32;
 const estimatedEditorsPerPaper = 8;
 export function PopulatedSpace(props: {
   research?: ResearchController;
+  chrome: ScrollChrome;
   editor: ReactiveEditor;
   owner: string;
   space: SpaceSession;
   view: ReturnType<typeof spaceViewState>;
   active(): string | undefined;
-  verify(row: Row, listing: VaultDiscovery): Promise<void>;
+  verify(row: Row, listing: VaultDiscovery): Promise<VaultDiscovery>;
   select(id: string): void;
   discover(refresh: boolean): Promise<VaultDiscovery>;
   resolve(ref: SpaceResource): Promise<string | undefined>;
@@ -74,8 +79,11 @@ export function PopulatedSpace(props: {
     alive = true;
   const [zoom, setZoom] = createSignal(1),
     [viewport, setViewport] = createSignal<Bounds>({ x: -24, y: -24, width: 800, height: 500 });
-  const [explore, setExplore] = createSignal(false),
-    [inspect, setInspect] = createSignal(false);
+  const chrome = props.chrome;
+  const inspectorVisible = () => chrome.layout.inspector && !chrome.reading();
+  const panelIs = (panel: string) => inspectorVisible() && chrome.layout.panel === panel;
+  const explore = () => panelIs('Resources'), inspect = () => panelIs('Surfaces');
+  const [pan, setPan] = createSignal(false), [temporaryPan, holdPan] = createSignal(false);
   const [discovery, setDiscovery] = createSignal<VaultDiscovery>();
   const [loadingResources, setLoadingResources] = createSignal(false);
   const [resourceError, setResourceError] = createSignal('');
@@ -88,6 +96,21 @@ export function PopulatedSpace(props: {
     return query ? rows.filter(row =>
       row.title.toLowerCase().includes(query) || vaultPath(row.location).toLowerCase().includes(query)) : rows;
   });
+  function resourceStatus() {
+    if (loadingResources()) return 'Loading Documents…';
+    if (resourceError()) return 'Could not load Documents. ' + resourceError();
+    const adding = addingResource();
+    if (adding) return 'Checking ' + adding.location.filename + '…';
+    const result = discovery();
+    if (!result) return '';
+    if (!result.complete) return 'Resource listing incomplete. ' + (result.diagnostics[0]?.message ?? 'Refresh to retry.');
+    if (!result.documents.length) return 'No native Documents in this Cavern.';
+    const count = matchingResources().length;
+    if (!count) return 'No Documents match your search.';
+    if (count > resourceLimit()) return `Showing ${resourceLimit()} of ${count.toLocaleString()} Documents`;
+    return `${count.toLocaleString()} Document${count === 1 ? '' : 's'}`;
+  }
+  const resourcesBusy = () => loadingResources() || !!addingResource();
   const { bookmarks, scrollPositions, heights } = props.view;
   if (props.initialBookmark && props.active() && !bookmarks.has(props.active()!))
     bookmarks.set(props.active()!, props.initialBookmark);
@@ -631,15 +654,16 @@ export function PopulatedSpace(props: {
   async function add(row: Row, type: SpaceSurface['type'], x = viewport().x + 48, y = viewport().y + 48) {
     const listing = discovery(),
       matches = listing?.documents.filter((r) => r.resourceId === row.resourceId);
-    if (addingResource()) return;
+    if (resourcesBusy() || resourceError()) return;
     if (!listing?.complete || matches?.length !== 1 || ['ambiguous', 'pending', 'unavailable'].includes(row.state)) {
       props.notify('Source identity unavailable. Refresh resources.');
       return;
     }
     setAddingResource(row);
     try {
-      await props.verify(row, listing);
+      const verified = await props.verify(row, listing);
       if (!alive || listing !== discovery()) return;
+      setDiscovery(verified);
       const id = space.addOccurrence(row.resourceId, vaultPath(row.location), x, y, type);
       props.select(id);
     } catch (e) {
@@ -740,6 +764,11 @@ export function PopulatedSpace(props: {
         space,
         owner: props.owner,
         overview: createMemo(() => zoom() < 0.5),
+        inspectorOpen: () => panelIs('Tethers'),
+        showInspector: open => {
+          if (open) chrome.inspect('Tethers');
+          else if (panelIs('Tethers')) chrome.prefer({inspector:false});
+        },
         session: (id) => papers[id],
         readOnly: props.readOnly,
         notify: props.notify,
@@ -759,6 +788,68 @@ export function PopulatedSpace(props: {
       if (connections.draft()) untrack(() => composition.cancel());
     });
   }
+  createEffect(() => {
+    if (explore()) untrack(() => { if (!discovery()) void refresh(); });
+  });
+  function resetTool() {
+    input.cancel();
+    composition?.cancel(); composition?.show(false); connections?.cancel();
+    setPan(false); holdPan(false);
+  }
+  function startTool(tool: 'select'|'pan'|'scissors'|'composition'|'tether') {
+    const was = mode();
+    resetTool();
+    if (was === tool) return;
+    if (tool === 'pan') setPan(true);
+    if (tool === 'scissors') composition?.startCut();
+    if (tool === 'composition') composition?.show(true);
+    if (tool === 'tether') connections?.start();
+  }
+  const mode = () => composition?.draft() ? 'scissors' : connections?.draft() ? 'tether'
+    : composition?.panel() ? 'composition' : pan() || temporaryPan() ? 'pan' : 'select';
+  const hint = () => {
+    if (chrome.reading()) return 'Reading mode';
+    if (composition?.draft()) return 'Cut before paragraph ' + (composition.draft()!.index + 1) + ' · ↑ ↓ to choose · Enter to cut';
+    if (connections?.draft()) return connections.hint();
+    if (composition?.panel()) return 'Arrange and compose Sections';
+    if (mode()==='pan') return 'Drag to pan';
+    return 'Select or edit · Space + drag to pan';
+  };
+  createEffect(() => { if (chrome.reading()) untrack(resetTool); });
+  function attachNote() {
+    const selectedPaper = selected();
+    if (!selectedPaper) return;
+    const paper = papers[selectedPaper.id], root = paper?.projection.node(paper.rootKey);
+    if (!paper || !root || props.readOnly(refFor(selectedPaper).resourceId)) return;
+    try {
+      const key = props.editor.focus.state.lastFocusedKey ?? props.editor.focus.state.focusedKey;
+      const action = key && paper.projection.node(key) && stickyActions(props.editor, key, props.editor.mounts.get(key)?.captureInlineSelection?.()).find(a=>a.label==='Attach Sticky Note');
+      if (action) action.run?.();
+      else place(selectedPaper, addFirstPageNote(props.editor, root, 'east', []).id);
+    } catch(e) { props.notify(String(e)); }
+  }
+  onMount(() => {
+    const keyboard = (ev:KeyboardEvent) => {
+      if (ev.defaultPrevented || ev.isComposing || !(ev.target instanceof Element) ||
+          !port.closest('.persistent-space')?.contains(ev.target) || editorInputBoundary(ev) ||
+          ev.target.closest('input,textarea,select,[contenteditable=true],[role=textbox]')) return;
+      if (ev.key==='Escape' && !chrome.menu() && (mode()!=='select' || input.owned())) {
+        resetTool(); ev.preventDefault(); ev.stopPropagation();
+      } else if (ev.code==='Space' && !ev.ctrlKey && !ev.metaKey && !ev.altKey && !ev.shiftKey &&
+          !ev.target.closest('button,a,summary') && port.contains(ev.target) && !chrome.menu() && !connections?.draft() && !composition?.draft()) {
+        holdPan(true); ev.preventDefault();
+      }
+    };
+    const release=(ev:KeyboardEvent)=>{if(ev.code==='Space') holdPan(false);};
+    const blur=()=>holdPan(false);
+    const capture=(ev:PointerEvent)=>{
+      if ((pan() || temporaryPan()) && !chrome.reading() && ev.button===0) {input.start(ev,'pan');ev.stopImmediatePropagation();}
+    };
+    window.addEventListener('keydown',keyboard);
+    window.addEventListener('keyup',release,true); window.addEventListener('blur',blur);
+    port.addEventListener('pointerdown',capture,true);
+    onCleanup(()=>{window.removeEventListener('keydown',keyboard);window.removeEventListener('keyup',release,true);window.removeEventListener('blur',blur);port.removeEventListener('pointerdown',capture,true);});
+  });
   function Surface(p: { id: string }) {
     // Reconciliation removes the keyed child in the same update as its record.
     // Keep the last value available to the child's final cleanup.
@@ -1051,6 +1142,7 @@ export function PopulatedSpace(props: {
               {constrained() ? '↕' : '↧'}
             </button>
           </Show>
+          <Action label="Surface actions" icon={<IconDots/>} run={()=>{select();chrome.inspect('Surfaces');}}/>
         </header>
         <Show
           when={s().note}
@@ -1287,122 +1379,47 @@ export function PopulatedSpace(props: {
   return (
     <div
       class="space-desk"
-      data-traversal={research?.marked()}
+      data-tool={mode()} data-traversal={research?.marked()}
       data-map-inventories={research?.work()}
       data-spatial-lines={research?.layers['Spatial connections']}
       data-liminal-lines={connections?.liminal()}
       data-tether-tool={!!connections?.draft()}
     >
-      <nav class="space-desk-tools">
-        {composition && props.editor.features.spatialComposition && <composition.Toolbar />}
-        {connections && <connections.Toolbar />}
-        {research && (
-          <>
-            <research.Toolbar />
-            <button onClick={research.documentPoint}>Mark source</button>
-          </>
-        )}
-        <button
-          aria-expanded={explore()}
-          onClick={() => {
-            setExplore(!explore());
-            if (explore() && !discovery()) void refresh();
-          }}
-        >
-          Resources
-        </button>
-        <button aria-expanded={inspect()} onClick={() => setInspect(!inspect())}>
-          Surfaces
-        </button>
-        <Show when={selected()}>{(s) => <span>{title(refFor(s()))}</span>}</Show>
-        <button aria-label="Zoom out" onClick={() => input.zoom(0.8, { x: 0, y: 0 })}>
-          −
-        </button>
-        <button aria-label="Reset to 100%" onClick={() => camera(viewport().x, viewport().y, 1)}>
-          {Math.round(zoom() * 100)}%
-        </button>
-        <button aria-label="Zoom in" onClick={() => input.zoom(1.25, { x: 0, y: 0 })}>
-          +
-        </button>
-        <Show when={zoom() < 0.5 && selected()}>
-          <button onClick={() => reveal(selected()!.id, true)}>Return to Editing</button>
-        </Show>
-        <button disabled={!selected()} onClick={() => fitDocument(false)}>
-          Fit Width
-        </button>
-        <button disabled={!selected()} onClick={() => fitDocument(true)}>
-          Fit Document
-        </button>
-        <button
-          onClick={() => {
-            const a = layout();
-            if (!a.length) return;
-            const l = limits(),
-              w = l.right - l.left - 1600,
-              h = l.bottom - l.top - 1200;
-            camera(
-              l.left + 780,
-              l.top + 580,
-              Math.min(2, (port.clientWidth * zoom()) / (w + 40), (port.clientHeight * zoom()) / (h + 40)),
-            );
-          }}
-        >
-          Fit Space
-        </button>
-        <button disabled={!selected()} onClick={() => reveal(selected()!.id, true)}>
-          Return to Scroll
-        </button>
-        <button disabled={!selected()} onClick={() => props.openFlint()}>
-          Open in Flint
-        </button>
-        <button disabled={!selected()} onClick={() => props.openFlint(true)}>
-          Switch to Flint
-        </button>
-      </nav>
       <div class="space-bench">
-        {connections && <connections.Inspector />}
-        <Show when={explore()}>
-          <aside aria-label="Resource Explorer">
-            <button disabled={loadingResources() || !!addingResource()} onClick={() => void refresh(true)}>Refresh resources</button>
-            <Show when={discovery()?.documents.length}>
-              <input type="search" aria-label="Find a Document" placeholder="Find a Document" value={resourceQuery()}
-                onInput={e => { setResourceQuery(e.currentTarget.value); setResourceLimit(100); }} />
-            </Show>
-            <small role="status">
-              {loadingResources() ? 'Loading Documents…' : resourceError() ? 'Could not load Documents. ' + resourceError()
-                : addingResource() ? 'Checking ' + addingResource()!.location.filename + '…'
-                : discovery() && !discovery()!.complete ? 'Resource listing incomplete. ' + (discovery()!.diagnostics[0]?.message ?? 'Refresh to retry.')
-                : !discovery()?.documents.length ? 'No native Documents in this Cavern.'
-                : !matchingResources().length ? 'No Documents match your search.'
-                : matchingResources().length > resourceLimit() ? `Showing ${resourceLimit()} of ${matchingResources().length.toLocaleString()} Documents`
-                : `${matchingResources().length.toLocaleString()} Document${matchingResources().length === 1 ? '' : 's'}`}
-            </small>
-            <For each={matchingResources().slice(0, resourceLimit())}>
-              {(row) => (
-                <div
-                  draggable={!['ambiguous', 'pending'].includes(row.state)}
-                  onDragStart={(e) =>
-                    e.dataTransfer?.setData('application/x-mutable-resource', row.resourceId)
-                  }
-                >
-                  <strong>{row.title || row.location.filename}</strong>
-                  <small>{vaultPath(row.location)}</small>
-                  <Show when={firstOccurrence().get(row.resourceId)}>
-                    {(existing) => (
-                      <button onClick={() => reveal(existing(), true)}>Reveal existing occurrence</button>
-                    )}
-                  </Show>
-                  <button onClick={() => void add(row, 'document-scroll')}>Add as Scroll</button>
-                  <button onClick={() => void add(row, 'resource-card')}>Add as Resource Card</button>
-                </div>
-              )}
-            </For>
-            <Show when={matchingResources().length > resourceLimit()}>
-              <button onClick={() => setResourceLimit(n => n + 100)}>Show more Documents</button>
-            </Show>
-          </aside>
-        </Show>
         <div class="space-camera-frame">
+          <Show when={!chrome.reading()}>
+            <Show when={chrome.layout.palette}>
+              <nav class="scroll-palette" aria-label="Spatial tools">
+                <Action label="Select" icon={<IconPointer/>} pressed={mode()==='select'} run={()=>startTool('select')}/>
+                <Action label="Pan" icon={<IconHandStop/>} pressed={mode()==='pan'} run={()=>startTool('pan')}/>
+                <Show when={props.editor.features.spatialComposition && composition}><hr/>
+                  <Action label="Scissors" icon={<IconScissors/>} pressed={mode()==='scissors'} run={()=>startTool('scissors')}/>
+                  <Action label="Composition" icon={<IconBlocks/>} pressed={mode()==='composition'} run={()=>startTool('composition')}/>
+                </Show>
+                <Show when={connections}><Action label="Tether" icon={<IconLink/>} pressed={mode()==='tether'} run={()=>startTool('tether')}/></Show>
+                <Show when={research || margins()}><hr/></Show>
+                <Show when={research}><Action label="Mark source" icon={<IconBookmark/>} disabled={!selected()} run={()=>research!.documentPoint()}/></Show>
+                <Show when={margins()}><Action label="Add sticky note" icon={<IconNote/>} disabled={!selected() || !papers[selected()!.id] || !!selected()?.note || props.readOnly(refFor(selected()!).resourceId)} run={attachNote}/></Show>
+              </nav>
+            </Show>
+            <Show when={selected()}>{item=>
+              <nav class="scroll-context" aria-label="Selection actions">
+                <Show when={item().section}><Action label="Section composition" icon={<IconBlocks/>} run={()=>startTool('composition')}/></Show>
+                <Show when={item().note?.passageId}><button onClick={()=>void navigatePassage(item())}>Reveal passage</button></Show>
+                <Action label="Open in Flint" text="Open in Flint" icon={<IconExternalLink/>} run={()=>props.openFlint()}/>
+                <Action label="Fit selected surface" icon={<IconFocus2/>} run={()=>fitDocument(true)}/>
+                <Disclosure chrome={chrome} label="More selection actions" icon={<IconDots/>}>
+                  <button onClick={()=>props.openFlint(true)}>Switch to Flint</button>
+                  <button onClick={()=>chrome.inspect('Surfaces')}>Inspect surface</button>
+                  <button onClick={()=>reveal(item().id,true)}>Return to Scroll</button>
+                  {connections && <button onClick={()=>connections.choose(connections.surfaceEndpoint(item()))}>Tether this surface</button>}
+                </Disclosure>
+              </nav>}
+            </Show>
+          </Show>
+          <Show when={research && chrome.layout.overview && !chrome.reading()}>
+            <section class="scroll-map-popover" aria-label="Map view"><header>Overview<Action label="Close overview" icon={<IconX/>} run={()=>chrome.prefer({overview:false})}/></header>{research && <research.MapSettings/>}</section>
+          </Show>
           <div
             class="space-camera"
             role="region"
@@ -1455,7 +1472,47 @@ export function PopulatedSpace(props: {
             </div>
           </div>
         </div>
-        {composition && <composition.Panel />}
+        {composition && <composition.Panel/>}
+        <Show when={inspectorVisible()}>
+          <section class="scroll-inspector" aria-label="Scroll inspector">
+            <header><strong>Inspector</strong><Action label="Close inspector" icon={<IconX/>} run={()=>chrome.prefer({inspector:false})}/></header>
+            <nav aria-label="Inspector panels"><For each={inspectorPanels.filter(panel=>connections || (panel!=='Connections' && panel!=='Tethers'))}>{panel=>
+              <button aria-pressed={panelIs(panel)} onClick={()=>chrome.inspect(panel)}>{panel}</button>
+            }</For></nav>
+            {connections && <><connections.Inspector/><Show when={panelIs('Connections')}><aside aria-label="Connection visibility"><connections.VisibilityControls/></aside></Show></>}
+        <Show when={explore()}>
+          <aside aria-label="Resource Explorer">
+            <button disabled={resourcesBusy()} onClick={() => void refresh(true)}>Refresh resources</button>
+            <Show when={discovery()?.documents.length}>
+              <input type="search" aria-label="Find a Document" placeholder="Find a Document" value={resourceQuery()}
+                onInput={e => { setResourceQuery(e.currentTarget.value); setResourceLimit(100); }} />
+            </Show>
+            <small role="status">{resourceStatus()}</small>
+            <For each={matchingResources().slice(0, resourceLimit())}>
+              {(row) => (
+                <div
+                  draggable={!['ambiguous', 'pending'].includes(row.state)}
+                  onDragStart={(e) =>
+                    e.dataTransfer?.setData('application/x-mutable-resource', row.resourceId)
+                  }
+                >
+                  <strong>{row.title || row.location.filename}</strong>
+                  <small>{vaultPath(row.location)}</small>
+                  <Show when={firstOccurrence().get(row.resourceId)}>
+                    {(existing) => (
+                      <button onClick={() => reveal(existing(), true)}>Reveal existing occurrence</button>
+                    )}
+                  </Show>
+                  <button disabled={resourcesBusy() || !!resourceError()} onClick={() => void add(row, 'document-scroll')}>Add as Scroll</button>
+                  <button disabled={resourcesBusy() || !!resourceError()} onClick={() => void add(row, 'resource-card')}>Add as Resource Card</button>
+                </div>
+              )}
+            </For>
+            <Show when={matchingResources().length > resourceLimit()}>
+              <button onClick={() => setResourceLimit(n => n + 100)}>Show more Documents</button>
+            </Show>
+          </aside>
+        </Show>
         <Show when={inspect()}>
           <aside aria-label="Surface Inspector">
             <For each={manifest().surfaces}>
@@ -1623,7 +1680,42 @@ export function PopulatedSpace(props: {
             </Show>
           </aside>
         </Show>
+          </section>
+        </Show>
       </div>
+      <footer class="scroll-statusbar">
+        <span class="scroll-hint" role="status">{hint()}</span>
+        <Show when={chrome.reading()}><button onClick={()=>chrome.read(false)}>Exit reading mode</button></Show>
+        <Show when={connections?.draft()}><button onClick={()=>connections?.cancel()}>Cancel Tether</button></Show>
+        <span class="scroll-header-space"/>
+        <output aria-label="Scroll position">{Math.round(viewport().x)}, {Math.round(viewport().y)}</output>
+        <Disclosure chrome={chrome} label="Grid settings" icon={manifest().grid.snap?<IconMagnet/>:<IconGridDots/>} class={manifest().grid.snap?'scroll-snapping':''}><GridSettings space={space}/></Disclosure>
+        <Action label="Zoom out" icon={<IconMinus/>} run={()=>input.zoom(0.8,{x:0,y:0})}/>
+        <button title="Reset to 100%" aria-label="Reset to 100%" onClick={()=>camera(viewport().x,viewport().y,1)}>{Math.round(zoom()*100)}%</button>
+        <Action label="Zoom in" icon={<IconPlus/>} run={()=>input.zoom(1.25,{x:0,y:0})}/>
+        <Disclosure chrome={chrome} label="Fit" icon={<IconMaximize/>} text="Fit">
+          <button disabled={!selected()} onClick={()=>fitDocument(false)}>Fit Width</button>
+          <button disabled={!selected()} onClick={()=>fitDocument(true)}>Fit Document</button>
+        <button
+          onClick={() => {
+            const a = layout();
+            if (!a.length) return;
+            const l = limits(),
+              w = l.right - l.left - 1600,
+              h = l.bottom - l.top - 1200;
+            camera(
+              l.left + 780,
+              l.top + 580,
+              Math.min(2, (port.clientWidth * zoom()) / (w + 40), (port.clientHeight * zoom()) / (h + 40)),
+            );
+          }}
+        >
+          Fit Space
+        </button>
+        </Disclosure>
+        <Show when={zoom()<0.5 && selected()}><button onClick={()=>reveal(selected()!.id,true)}>Return to Editing</button></Show>
+        <Show when={research}><Action label="Overview" text="Overview" icon={<IconMap/>} pressed={chrome.layout.overview && !chrome.reading()} run={()=>{chrome.read(false);chrome.prefer({overview:!chrome.layout.overview});}}/></Show>
+      </footer>
     </div>
   );
 }

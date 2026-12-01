@@ -68,7 +68,10 @@ try {
   page.on('pageerror',e=>console.error(e.message));
   page.on('requestfailed',r=>{if (!r.failure()?.errorText.includes('ABORTED')) console.error(r.url(),r.failure());});
   const url='http://127.0.0.1:'+vite.httpServer.address().port+'/__space';
-  if(research) {
+  if(process.env.SPACE_LIFECYCLE_PROOF==='ui') {
+    const {newSpace}=await vite.ssrLoadModule('/src/features/scrollspace/manifest.ts');
+    await (await import('./qualify-scroll-ui.mjs')).qualify({page,url,root:files,source,output,base:newSpace('Bologna correspondence',id,'letters/letter.ink')});
+  } else if(research) {
     const {newSpace}=await vite.ssrLoadModule('/src/features/scrollspace/manifest.ts');
     await (await import('./qualify-scroll-research.mjs')).qualify({page,url,root:files,source,output,base:newSpace('Correspondence',id,'letters/letter.ink')});
   } else if (process.env.SPACE_LIFECYCLE_PROOF==='composition') {

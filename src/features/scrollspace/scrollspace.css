@@ -156,6 +156,7 @@
 .space-bench aside small,.space-bench aside strong {display:block;overflow-wrap:anywhere}
 .space-bench aside label {display:block}
 .space-bench aside input {width:72px}
+.space-bench aside input[type=search] {display:block;box-sizing:border-box;width:100%;margin-block:8px 4px}
 .space-camera-frame {position:relative;flex:1;min-width:0;overflow:hidden}
 .space-camera {position:absolute;inset:0 auto auto 0;width:calc(100% / var(--scrollspace-scale));height:calc(100% / var(--scrollspace-scale));transform:scale(var(--scrollspace-scale));transform-origin:top left;overflow:auto;overflow-anchor:none;overscroll-behavior:contain;scrollbar-width:thin}
 .space-field {isolation:isolate;position:relative;min-width:100%;min-height:100%;--grid-radius:1px}

@@ -123,9 +123,18 @@ export async function qualify({ page, url, root, source, id, initial, output, br
   }
   if (!process.env.SPACE_MATRIX_ONLY) {
     await open('^New Space$');
+    const listing = page.waitForRequest(request =>
+      request.url().endsWith('/api/native/vault/browse') && request.postDataJSON()?.mode === 'cached');
     await button('Resources').click();
+    await listing;
+    const search = explorer.getByRole('searchbox', { name: 'Find a Document' });
+    await search.fill('no-such-qualification-letter');
+    await explorer.getByText('No Documents match your search.').waitFor();
+    await search.fill('letters/letter.ink');
+    assert.equal(await explorer.locator('[draggable]').count(), 1);
     await row('letter.ink').getByText('Add as Scroll').click();
     await sheet.first().locator('.reactive-standoff-flow').first().waitFor();
+    await search.fill('');
     await button('Surfaces').click();
     const width = inspector.getByLabel('Width');
     async function resize(n) {

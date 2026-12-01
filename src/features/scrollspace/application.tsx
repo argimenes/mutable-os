@@ -1,3 +1,6 @@
+import { IconArrowBackUp, IconArrowForwardUp, IconBook, IconRoute, IconDeviceFloppy, IconChevronDown, IconLayoutSidebarRight, IconDots, IconLayoutGrid } from '@tabler/icons-solidjs';
+import scrollIcon from '../../assets/desktop-icons/scrollspace.png';
+import { Action, Disclosure, GridSettings, createScrollChrome } from './shell-controls';
 import { researchController } from './research/controller';
 import { TrailPanel } from './research/panel';
 import { editorInputBoundary } from '../../runtime/editor-input';
@@ -322,6 +325,12 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
       function Shell(props: { instance: Instance }) {
         const owner = useManagedWindowOwner();
         let shell!: HTMLElement;
+        const chrome = createScrollChrome();
+        const [failedTab, setFailedTab] = createSignal<Tab>();
+        function toggleReading() {
+          chrome.read(!chrome.reading());
+          chrome.open('');
+        }
         const [resolvedPlacement, showSource] = createSignal<string>(),
           [sourceError, sourceFailed] = createSignal(''),
           [retry, recheck] = createSignal(0);
@@ -348,6 +357,15 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
           (resolvedPlacement() && !placement() ? 'The canonical source is no longer available.' : '');
         const referencedDirty = (id:string) => native.isDirty(id) && !!untrack(()=>editor.repository.findDocumentResource(id));
         const sourceDirty = () => !!docId() && referencedDirty(docId()!);
+        const dirtySources = createMemo(() => active()?.space.state().resources.filter(r => referencedDirty(r.resourceId)) ?? []);
+        const saveStatus = () => {
+          const tab = active();
+          if (!tab) return '';
+          if (sourceBusy() || tab.space.saving()) return 'Saving…';
+          if (failedTab() === tab) return 'Save failed';
+          if (dirtySources().length) return tab.space.dirty() ? 'Multiple unsaved changes' : 'Unsaved source changes';
+          return tab.space.dirty() ? 'Unsaved arrangement' : 'Saved';
+        };
         const sourceSaver = createDocumentSave(editor, {
           guard: () => life.signal.throwIfAborted(),
           vault: async () => ({ root: active()?.root ?? rootFor() }),
@@ -361,18 +379,14 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
           if(refresh || !discovery)discovery=native.discoverVault(tab.root,controller.signal);
           return discovery;
         }
-        async function listResources(tab: Tab, refresh: boolean): Promise<VaultDiscovery> {
-          if (!editor.features.vaultDiscoveryCache) return discover(tab, true);
-          const signal = controller.signal;
-          const listing: VaultDiscovery = await native.browseVault(tab.root, refresh ? 'reconcile' : 'cached', signal);
-          signal.throwIfAborted();
-          // Only a live scan can be reused to resolve a placed Document.
-          if (!listing.cached) discovery = Promise.resolve(listing);
-          return listing;
+        function listResources(tab: Tab, refresh: boolean): Promise<VaultDiscovery> {
+          if (refresh || !editor.features.vaultDiscoveryCache) return discover(tab, true);
+          return native.browseVault(tab.root, 'cached', controller.signal);
         }
         async function verifyResource(tab: Tab, row: VaultDiscovery['documents'][number], listing: VaultDiscovery) {
           const signal = controller.signal;
-          const current = listing.cached ? await listResources(tab, true) : listing;
+          // Browse rows are presentation hints. Use verified discovery for placement and admission.
+          const current = listing.cached || !row.baseline ? await discover(tab) : listing;
           const matches = current.documents.filter(candidate => candidate.resourceId === row.resourceId);
           const selected = matches[0], hash = row.byteHash ?? row.baseline?.nativeHash;
           if (!current.complete || matches.length !== 1 || !hash ||
@@ -381,6 +395,7 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
               (selected.byteHash ?? selected.baseline?.nativeHash) !== hash)
             throw Error('This Document has changed or is unavailable. Refresh resources and select it again.');
           await native.verifySelected(row.location, {resourceId: row.resourceId, byteHash: hash}, signal);
+          return current;
         }
         function admit(tab:Tab,ref:SpaceResource) {
           const pending=admissions, admitted=completed, signal=controller.signal;
@@ -520,6 +535,7 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
           if(which==='Space' || which==='All' && tab.space.dirty()){
             try{await saveSpace(tab,requestedName);result.push('Space saved');}catch(e){result.push('Space Save failed. '+String(e));}
           }
+          setFailedTab(result.some(r=>r.includes(' Save failed. ')) ? tab : undefined);
           if(active()===tab)notify(result.join(' · ')||'All changes saved');
         };
         function closeTab() {
@@ -589,7 +605,19 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
             }
           });
         onMount(() => {
+          function dismiss(event: PointerEvent) {
+            if (chrome.menu() && !(event.target as Element)?.closest?.('.scroll-disclosure[data-expanded=true]')) chrome.open('');
+          }
+          document.addEventListener('pointerdown',dismiss,true);
+          onCleanup(()=>document.removeEventListener('pointerdown',dismiss,true));
           const keydown = (event: KeyboardEvent) => {
+            if (event.key==='Escape' && !event.isComposing && shell.contains(event.target as Node)) {
+              if (chrome.menu()) {
+                const trigger=shell.querySelector<HTMLButtonElement>('.scroll-disclosure[data-expanded=true] > button');
+                chrome.open(''); trigger?.focus(); event.preventDefault(); event.stopImmediatePropagation(); return;
+              }
+              if (browsing() && active()) {browse(false); event.preventDefault(); return;}
+            }
             if (
               event.defaultPrevented ||
               event.isComposing ||
@@ -643,14 +671,15 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
             );
         });
         return (
-          <section ref={shell} class="persistent-space" aria-label="Scroll application" data-research-open={research?.opened()}>
+          <section ref={shell} class="persistent-space" aria-label="Scroll application" data-reading={chrome.reading()} data-research-open={research?.opened()}>
             <header class="space-header">
-              <strong title="A drafting table for living documents.">Scroll</strong>
+              <strong class="scroll-brand"><img src={scrollIcon} alt=""/>Scroll</strong>
+              <Disclosure chrome={chrome} label="Space menu" text={active()?.space.binding()?.location.filename ?? active()?.space.state().title ?? 'Spaces'} icon={<IconChevronDown/>} class="scroll-space-choice">
               <select
                 aria-label="Open Space tabs"
                 value={active()?.space.state().spaceId ?? ''}
                 onChange={(e) =>
-                  run(() => selectTab(tabs().find((t) => t.space.state().spaceId === e.currentTarget.value)))
+                  run(() => { chrome.open(''); selectTab(tabs().find((t) => t.space.state().spaceId === e.currentTarget.value)); })
                 }
               >
                 <option value="" disabled>
@@ -665,8 +694,12 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
                   )}
                 </For>
               </select>
-              <button
-                onClick={() =>
+                <Show when={active()}>{tab=><>
+                  <label>Space filename<input aria-label="Space filename" value={filename()} disabled={!!tab().space.binding()} onInput={e=>name(e.currentTarget.value)}/></label>
+                  <button onClick={()=>run(closeTab)}>Close Space</button>
+                </>}</Show>
+              </Disclosure>
+              <Action label="Library" text="Library" icon={<IconBook/>} expanded={browsing()} run={() =>
                   run(async () => {
                     checkInteraction();
                     browse(!browsing());
@@ -678,13 +711,37 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
                     }
                   })
                 }
-              >
-                Library
-              </button>
-              {research && <button aria-label="Research trails" aria-expanded={research.opened()} onClick={()=>research.run(()=>research.opened()?research.show(false):research.openPanel())}>Trails{research.library().trail()?' · '+research.library().trail()!.title:''}</button>}
-              <Show when={active()}>
-                <button onClick={() => run(closeTab)}>Close Space</button>
-              </Show>
+/>
+              {research && <Action label="Research trails" text="Trails" icon={<IconRoute/>} expanded={research.opened()} run={()=>research.run(()=>research.opened()?research.show(false):research.openPanel())}/>}
+              <div class="scroll-header-space"/>
+              <Show when={active()}>{tab=><>
+                <div class="scroll-history">
+                  <Action label={'Undo '+(tab().space.undoLabel()??'arrangement')} icon={<IconArrowBackUp/>} disabled={!tab().space.undoLabel()} run={tab().space.undo}/>
+                  <Action label={'Redo '+(tab().space.redoLabel()??'arrangement')} icon={<IconArrowForwardUp/>} disabled={!tab().space.redoLabel()} run={tab().space.redo}/>
+                </div>
+                <div class="scroll-save">
+                  <Action label="Save All" text="Save" icon={<IconDeviceFloppy/>} disabled={sourceBusy()||tab().space.saving()} run={()=>void save('All')}/>
+                  <Disclosure chrome={chrome} label="Save options" icon={<IconChevronDown/>}>
+                    <button disabled={tab().space.saving()} onClick={()=>void save('Space')}>Save Space</button>
+                    <button disabled={!placement()||sourceBusy()} onClick={()=>void save('Source')}>Save Source Document</button>
+                    <Show when={editor.features.populatedSpaces}><button disabled={sourceBusy()} onClick={()=>void save('Sources')}>Save All Sources</button></Show>
+                    <button disabled={sourceBusy()||tab().space.saving()} onClick={()=>void save('All')}>Save All</button>
+                  </Disclosure>
+                </div>
+                <span class="scroll-save-status" role="status" data-space-dirty={tab().space.dirty()} data-source-dirty={sourceDirty()}
+                  title={[saveStatus(),...dirtySources().map(r=>r.locationHint??r.resourceId), unavailable()].filter(Boolean).join(' · ')}>{saveStatus()}</span>
+                <Show when={editor.features.populatedSpaces}><Action label="Inspector" icon={<IconLayoutSidebarRight/>} pressed={chrome.layout.inspector && !chrome.reading()}
+                  run={()=>{if(chrome.reading()) chrome.inspect(chrome.layout.panel); else chrome.prefer({inspector:!chrome.layout.inspector});}}/></Show>
+              </>}</Show>
+              <Disclosure chrome={chrome} label="Workspace menu" icon={<IconDots/>} class="scroll-workspace-menu">
+                <button onClick={toggleReading}>{chrome.reading()?'Exit reading mode':'Reading mode'}</button>
+                <Show when={editor.features.populatedSpaces}><button onClick={()=>chrome.prefer({palette:!chrome.layout.palette})}>{chrome.layout.palette?'Hide tool palette':'Show tool palette'}</button>
+                  <button onClick={()=>chrome.inspect('Resources')}>Browse resources</button></Show>
+                <Show when={active()}>{tab=><div class="scroll-menu-history">
+                  <button disabled={!tab().space.undoLabel()} onClick={tab().space.undo}>Undo arrangement</button>
+                  <button disabled={!tab().space.redoLabel()} onClick={tab().space.redo}>Redo arrangement</button>
+                </div>}</Show>
+              </Disclosure>
             </header>
             <Show when={browsing()}>
               <div class="space-library">
@@ -744,86 +801,6 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
             <Show when={active()} keyed>
               {(tab) => (
                 <>
-                  <div class="space-toolbar">
-                    <label>
-                      Space{' '}
-                      <input
-                        aria-label="Space filename"
-                        value={filename()}
-                        disabled={!!tab.space.binding()}
-                        onInput={(e) => name(e.currentTarget.value)}
-                      />
-                    </label>
-                    <span data-space-dirty={tab.space.dirty()}>
-                      {tab.space.dirty() ? 'Unsaved arrangement' : 'Arrangement saved'}
-                    </span>
-                    <button onClick={() => void save('Space')} disabled={tab.space.saving()}>
-                      Save Space
-                    </button>
-                    <button onClick={() => void save('Source')} disabled={!placement() || sourceBusy()}>
-                      Save Source Document
-                    </button>
-                    <span
-                      title={docId() && (native.location(docId()!)?.filename ?? docId())}
-                      data-source-dirty={sourceDirty()}
-                    >
-                      {unavailable()
-                        ? 'Source unavailable'
-                        : sourceDirty()
-                          ? 'Unsaved source'
-                          : docId()
-                            ? 'Source saved'
-                            : 'No source'}
-                    </span>
-                    <Show when={editor.features.populatedSpaces}><button disabled={sourceBusy()} onClick={()=>void save('Sources')}>Save All Sources</button>
-                      <For each={tab.space.state().resources}>{r=><Show when={r.resourceId!==docId() && referencedDirty(r.resourceId)}><small>Unsaved · {r.locationHint??r.resourceId}</small></Show>}</For></Show>
-                    <button onClick={() => void save('All')} disabled={tab.space.saving() || sourceBusy()}>
-                      Save All
-                    </button>
-                  </div>
-                  <div class="space-tools">
-                    <label>
-                      Grid{' '}
-                      <select
-                        aria-label="Space grid"
-                        value={tab.space.state().grid.style}
-                        onChange={(e) => {
-                          const m = tab.space.state();
-                          tab.space.change('Grid Change', {
-                            ...m,
-                            grid: { ...m.grid, style: e.currentTarget.value as typeof m.grid.style },
-                          });
-                        }}
-                      >
-                        <option value="dots">Dots</option>
-                        <option value="graph">Graph</option>
-                        <option value="plain">Plain</option>
-                      </select>
-                    </label>
-                    <label>
-                      <input
-                        type="checkbox"
-                        checked={tab.space.state().grid.snap}
-                        onChange={(e) => {
-                          const m = tab.space.state();
-                          tab.space.change('Grid Change', {
-                            ...m,
-                            grid: { ...m.grid, snap: e.currentTarget.checked },
-                          });
-                        }}
-                      />{' '}
-                      Snap
-                    </label>
-                    <button disabled={!tab.space.undoLabel()} onClick={tab.space.undo}>
-                      Undo {tab.space.undoLabel() ?? 'arrangement'}
-                    </button>
-                    <button disabled={!tab.space.redoLabel()} onClick={tab.space.redo}>
-                      Redo {tab.space.redoLabel() ?? 'arrangement'}
-                    </button>
-                    <output aria-label="Scroll position">
-                      {activeOccurrence(tab)?.x ?? 0}, {activeOccurrence(tab)?.y ?? 0}
-                    </output>
-                  </div>
                   <main class="space-stage flint-application">
                     <Show when={editor.features.populatedSpaces} fallback={
                     <Show
@@ -863,13 +840,17 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
                         />
                       )}
                     </Show>
-                    }><PopulatedSpace research={research} view={tab.view??(tab.view=spaceViewState())} editor={editor} owner={props.instance.nodeKey} space={tab.space} active={()=>activeOccurrence(tab)?.id}
+                    }><PopulatedSpace chrome={chrome} research={research} view={tab.view??(tab.view=spaceViewState())} editor={editor} owner={props.instance.nodeKey} space={tab.space} active={()=>activeOccurrence(tab)?.id}
                       select={id=>{if(tab.selectedId!==id){tab.selectedId=id;selectionChanged(n=>n+1);}}}
                       verify={(row,listing)=>verifyResource(tab,row,listing)}
                       discover={refresh=>listResources(tab,refresh)} resolve={ref=>admit(tab,ref)} dirty={referencedDirty} readOnly={id=>native.sourceReadOnly(id)}
                       ready={(id,pk)=>setPlacements(old=>{if(old.has(id)&&old.get(id)===pk)return old;return new Map(old).set(id,pk);})}
                       initialBookmark={tab.bookmark} openFlint={openFlint} notify={notify}/></Show>
                   </main>
+                  <Show when={!editor.features.populatedSpaces}><footer class="scroll-statusbar">
+                    <output aria-label="Scroll position">{activeOccurrence(tab)?.x??0}, {activeOccurrence(tab)?.y??0}</output>
+                    <Disclosure chrome={chrome} label="Grid settings" icon={<IconLayoutGrid/>}><GridSettings space={tab.space}/></Disclosure>
+                  </footer></Show>
                 </>
               )}
             </Show>

@@ -32,8 +32,7 @@ export function createResearchDesk(
 ) {
   const e = h.editor,
     l = d.library,
-    [mode, setMode] = createSignal<Mode>('Auto'),
-    [settings, configure] = createSignal(false);
+    [mode, setMode] = createSignal<Mode>('Auto');
   const [layers, toggle] = createStore(
     Object.fromEntries(overlays.map((k) => [k, true])) as Record<(typeof overlays)[number], boolean>,
   );
@@ -538,13 +537,8 @@ export function createResearchDesk(
       </section>
     );
   }
-  function Toolbar() {
+  function MapSettings() {
     return (
-      <>
-        <button aria-expanded={settings()} onClick={() => configure(!settings())}>
-          Map view
-        </button>
-        <Show when={settings()}>
           <div class="research-map-settings">
             <label>
               Representation{' '}
@@ -573,8 +567,6 @@ export function createResearchDesk(
               )}
             </For>
           </div>
-        </Show>
-      </>
     );
   }
   function documentPoint() {
@@ -601,7 +593,7 @@ export function createResearchDesk(
   }
   return {
     Layer,
-    Toolbar,
+    MapSettings,
     Overview,
     level,
     layers,

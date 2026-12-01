@@ -633,33 +633,6 @@ export function createCompositionDesk(h: Host) {
     if (s && g && releaseSection(g, s, { ...h.bounds(s), x: x - h.west(s), y })) return;
     h.space.move(x, y, id);
   }
-  function Toolbar() {
-    return (
-      <>
-        <button
-          aria-pressed={!!draft()}
-          title="Cut an unfurled scroll at a paragraph boundary"
-          onClick={() => safe(() => (draft() ? cancel() : begin()))}
-        >
-          ✂ Scissors
-        </button>
-        <button
-          aria-expanded={panel()}
-          onClick={() => {
-            cancel();
-            show(!panel());
-          }}
-        >
-          Composition
-        </button>
-        <Show when={draft()}>
-          <span role="status">
-            Cut before paragraph {draft()!.index + 1} · ↑ ↓ · Enter to cut · Esc to cancel
-          </span>
-        </Show>
-      </>
-    );
-  }
   function Panel() {
     return (
       <Show when={panel()}>
@@ -989,7 +962,7 @@ export function createCompositionDesk(h: Host) {
     );
   }
   return {
-    Toolbar,
+    panel, show, startCut: () => safe(begin),
     Panel,
     Layer,
     Edges,
