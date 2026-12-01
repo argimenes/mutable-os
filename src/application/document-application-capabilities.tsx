@@ -137,7 +137,7 @@ export function documentApplicationCapabilities(editor: ReactiveEditor, scope: F
             const session=key&&tabSession(key), detached=key&&detachedTab(key);
             const reason=detachment && !detached ? detachment.reason(session||undefined) : undefined;
             const spatial = key && key === activeTab() ? scrollspaceTabs.get(key) : undefined;
-            return [...(spatial?.eligible() ? [{ label: spatial.active() ? "Return to Flint" : "Open in Scrollspace", run: spatial.toggle }] : []), ...tabOrientationMenu(editor, row()?.key), { label: 'Export Document', disabled: !key || !tabId(key), run: () => {
+            return [...(spatial?.eligible() ? [{ label: spatial.active() ? "Return to Flint" : "Open in Scroll", run: spatial.toggle }] : []), ...tabOrientationMenu(editor, row()?.key), { label: 'Export Document', disabled: !key || !tabId(key), run: () => {
               guard(); const id = key && tabId(key);
               if (!id) throw new Error('The Document is no longer available.');
               return exportDocument(editor, id, {vault: selectedVault()?.root, viewId: editor.node(key!)?.viewId, current: () => mounted && !!key && tabId(key) === id});

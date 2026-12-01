@@ -37,7 +37,7 @@ it('retains composition/window guards and releases presentation state with its o
 
 it('keeps Scrollspace state local to each retained Flint occurrence of a shared resource',async()=>{
  const {session,editor,doc,create,snapshot}=await setup();
- doc.element.querySelector<HTMLButtonElement>('[aria-label="Open in Scrollspace"]')!.click();
+ doc.element.querySelector<HTMLButtonElement>('[aria-label="Open in Scroll"]')!.click();
  expect(doc.element.querySelector('.scrollspace-active')).toBeTruthy();
  expect(snapshot).not.toHaveBeenCalled();
  expect(create).not.toHaveBeenCalled();
@@ -46,7 +46,7 @@ it('keeps Scrollspace state local to each retained Flint occurrence of a shared 
  const peer=session.documentSessions!.sessions().find(s=>s!==doc)!;
  expect(peer.projection.node(peer.rootKey)?.contentKey).toBe(doc.projection.node(doc.rootKey)?.contentKey);
  expect(peer.element.querySelector('.scrollspace-active')).toBeNull();
- expect(peer.element.querySelector('[aria-label="Open in Scrollspace"]')).toBeTruthy();
+ expect(peer.element.querySelector('[aria-label="Open in Scroll"]')).toBeTruthy();
  const paragraph=Object.values(peer.projection.state.nodes).find(n=>n.viewType==='standoff-editor-block')!;
  editor.commands.replaceInlineRange(paragraph.key,0,0,'Shared edit ');
  expect(doc.element.textContent).toContain('Shared edit ');
@@ -54,6 +54,6 @@ it('keeps Scrollspace state local to each retained Flint occurrence of a shared 
 });
 it('omits Scrollspace controls and wrappers when disabled',async()=>{
  const {doc}=await setup(false);
- expect(doc.element.querySelector('[aria-label="Open in Scrollspace"],.scrollspace-world')).toBeNull();
+ expect(doc.element.querySelector('[aria-label="Open in Scroll"],.scrollspace-world')).toBeNull();
  expect(doc.element.querySelector('[contenteditable=true]')).toBeTruthy();
 });

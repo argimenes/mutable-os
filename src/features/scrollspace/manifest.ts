@@ -1,3 +1,4 @@
+import { validateComposition, type Composition } from './composition';
 import { validateTethers, type Tether } from './tethers';
 // Wire format shared by the confined store and the application.
 export const noteColours = ['butter', 'sage', 'rose', 'sky', 'lilac'] as const;
@@ -17,7 +18,8 @@ export interface StickyPresentation {
 }
 export interface SpaceManifest {
   kind: 'mutable-scrollspace';
-  schemaVersion: 2 | 3 | 4;
+  schemaVersion: 2 | 3 | 4 | 5;
+  composition?: Composition;
   tethers?: Tether[];
   spaceId: string;
   title: string;
@@ -26,6 +28,7 @@ export interface SpaceManifest {
   surfaces: {
     id: string;
     type: 'document-scroll' | 'resource-card' | 'sticky-note';
+    section?: string;
     note?: StickyPresentation;
     presentation?: { mode: 'unfurled' } | { mode: 'constrained'; height: number };
     ref: string;
@@ -60,10 +63,11 @@ export function decodeSpace(value: unknown): SpaceManifest {
     'surfaces',
     'grid',
     'tethers',
+    'composition',
   ]);
   if (
     value.kind !== 'mutable-scrollspace' ||
-    ![1, 2, 3, 4].includes(value.schemaVersion) ||
+    ![1, 2, 3, 4, 5].includes(value.schemaVersion) ||
     !name(value.spaceId) ||
     !name(value.title)
   )
@@ -74,7 +78,7 @@ export function decodeSpace(value: unknown): SpaceManifest {
     (value.schemaVersion === 1 && (value.resources.length > 1 || value.surfaces.length > 1))
   )
     throw Error('Version 1 supports one document surface.');
-  if (value.schemaVersion === 4) validateTethers(value.tethers);
+  if (value.schemaVersion >= 4) validateTethers(value.tethers);
   else if (value.tethers !== undefined) throw Error('Tethers require Space version 4.');
   const refs = new Set<string>(),
     sources = new Set<string>(),
@@ -105,6 +109,7 @@ export function decodeSpace(value: unknown): SpaceManifest {
       'x',
       'y',
       'width',
+      ...(value.schemaVersion >= 5 ? ['section'] : []),
       'z',
       ...(value.schemaVersion >= 2 ? ['presentation'] : []),
       ...(value.schemaVersion >= 3 && surface.type === 'sticky-note' ? ['note'] : []),
@@ -176,6 +181,8 @@ export function decodeSpace(value: unknown): SpaceManifest {
     !value.surfaces.some((p) => p.id === value.principalOccurrenceId && p.type !== 'sticky-note')
   )
     throw Error('Missing principal occurrence.');
+  if (value.schemaVersion === 5) validateComposition(value.composition, value.surfaces);
+  else if (value.composition !== undefined) throw Error('Composition requires Space version 5.');
   fields(value.grid, ['style', 'spacing', 'snap']);
   if (
     !['dots', 'graph', 'plain'].includes(value.grid.style) ||

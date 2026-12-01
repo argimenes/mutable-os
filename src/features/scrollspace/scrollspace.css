@@ -223,3 +223,25 @@
 .tether-inspector fieldset {min-width:0;margin:.6em 0;border:1px solid #c8caba}
 .tether-inspector :is(select,input) {max-width:100%}
 .tether-inspector small {overflow-wrap:anywhere}
+
+.space-sheet[data-section] { --cut-paper: #fffdf4; }
+.space-sheet[data-continuity-focus=true] { outline: 2px solid #837752; }
+.cut-edge { position:absolute;left:0;right:0;height:7px;z-index:4;background:var(--cut-paper);filter:drop-shadow(0 1px 0 #b3ac96);clip-path:polygon(0 0,100% 0,100% 56%,94% 78%,88% 48%,79% 67%,70% 49%,63% 88%,56% 48%,49% 74%,43% 48%,36% 80%,28% 44%,20% 65%,13% 50%,7% 86%,0 53%); }
+.cut-edge.bottom {bottom:-6px;} .cut-edge.top {top:-6px;transform:rotate(180deg);}
+.cut-edge[data-hot=true] {background:#ae9151;} .cut-edge[data-joined=true] {opacity:0;}
+.cut-preview,.magnetic-preview {position:absolute;left:0;right:0;z-index:8;pointer-events:none;}
+.cut-preview {border-top:3px dotted #994e29;} .cut-preview::before {content:'✂';color:#773b20;background:#fff9e9;position:absolute;left:3px;top:-12px;}
+.magnetic-preview {top:0;border-top:3px solid #57927d;font:12px system-ui;color:#2f6652;background:#eff9ed;text-align:center;}
+.composition-lines {position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2147483645;}
+.composition-lines path {fill:none;stroke-width:1.5;vector-effect:non-scaling-stroke;pointer-events:stroke;}
+.composition-lines [data-kind=historical] {stroke:#83847e;stroke-dasharray:4 5;}
+.composition-lines [data-kind=proposed] {stroke:#955625;stroke-dasharray:9 3 2 3;}
+.composition-lines [data-kind=canonical] {stroke:#596c91;stroke-dasharray:2 3;}
+.composition-lines [data-kind=junctions] {stroke:#356859;stroke-width:2.5;}
+.composition-lines .hot {stroke:#6d5327;stroke-width:3;}
+.space-desk .composition-panel {max-height:85%;overflow:auto;}
+.composition-panel header,.composition-panel label {display:flex;align-items:center;justify-content:space-between;gap:.4rem;}
+.composition-panel label,.composition-panel p,.composition-panel fieldset {margin:.3rem 0;} .composition-panel button {margin:2px;} .composition-panel fieldset label {justify-content:flex-start;}
+.space-bench .composition-panel {width:230px;box-sizing:border-box;}
+.composition-panel select {max-width:100%;}
+.space-bench .composition-panel input[type=checkbox] {width:auto;}

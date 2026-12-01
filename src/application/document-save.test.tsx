@@ -141,7 +141,7 @@ it.each(['native','compatible'] as const)('keeps the retained Scrollspace editor
   const id = compatible ? await f.native.openCompatible(location, 'vault') : await f.native.open(location);
   await editor.commandRegistry.execute('flint.open', {targetKey:f.session.projection.state.rootKey,args:undefined});
   cleanup.push(render(() => <WorkspacePresentationView session={f.session}/>, document.body));
-  const entry = document.querySelector<HTMLButtonElement>('[aria-label="Open in Scrollspace"]')!;
+  const entry = document.querySelector<HTMLButtonElement>('[aria-label="Open in Scroll"]')!;
   expect(entry).toBeTruthy();
   const retained = f.session.documentSessions!.sessions().find(s => s.element.contains(entry))!;
   const paragraph = Object.values(retained.projection.state.nodes).find(n => n.viewType === 'standoff-editor-block')!;

@@ -8,7 +8,7 @@ import "./desktop-applications.css";
 // Presentation metadata only. Working applications still own their launch commands.
 export const desktopApplications = [
   { id: "flint", name: "Flint", command: "flint.open" },
-  { id: "scrollspace", name: "Scrollspace", command: "scrollspace.open" },
+  { id: "scrollspace", name: "Scroll", command: "scrollspace.open" },
   { id: "folio", name: "Folio", command: "folio.open" },
   { id: "cavern", name: "Cavern" },
   { id: "workbench", name: "Workbench" },
@@ -33,7 +33,7 @@ export const desktopApplications = [
 ] as const;
 export type DesktopApplication = (typeof desktopApplications)[number];
 export type DesktopActions = { workbench?: () => void; cavern?: () => void };
-export const desktopIcon = (id: string) => id === "scrollspace" ? new URL("../assets/desktop-icons/browse.png", import.meta.url).href : id === "quill" ? new URL("../assets/quill.svg", import.meta.url).href : new URL(`../assets/desktop-icons/${id}.png`, import.meta.url).href;
+export const desktopIcon = (id: string) => id === "quill" ? new URL("../assets/quill.svg", import.meta.url).href : new URL(`../assets/desktop-icons/${id}.png`, import.meta.url).href;
 
 /** A normal canonical Window, using the existing renderer and Window Manager. */
 export function createDesktopPlaceholderFeature(editor: ReactiveEditor): CodexFeature {
@@ -127,7 +127,7 @@ export function DesktopApplicationIcons(props: { session: WorkspaceSession; acti
   };
   return <div ref={root} class="desktop-applications" role="group" aria-label="Desktop applications">
     <For each={desktopApplications.filter(app => (app.id !== "folio" || editor.features.folioSemanticReading) && (app.id !== "scrollspace" || !!editor.commandRegistry.owner("scrollspace.open")))}>{application => <button type="button" class="desktop-application" data-desktop-application={application.id}
-      aria-label={application.name} aria-pressed={selected() === application.id} title={`Open ${application.name}`}
+      aria-label={application.name} aria-pressed={selected() === application.id} title={application.id === "scrollspace" ? "Scroll · A drafting table for living documents." : `Open ${application.name}`}
       onClick={event => { setSelected(application.id); if (event.detail === 0) void launch(application); }}
       onDblClick={event => { event.preventDefault(); void launch(application); }}>
       <img src={desktopIcon(application.id)} width="72" height="72" alt="" draggable={false} decoding="async" />

@@ -19,6 +19,8 @@ import type {
 } from "./types";
 
 export class BlockTreeProjection {
+  /** An occurrence may expose only a bounded set of ordinary body children. */
+  bodyChildVisible?: (parentKey: NodeKey, childKey: NodeKey) => boolean;
   readonly ghostSources?: NoteSourceIndex;
   readonly noteSources?: NoteSourceIndex;
   private readonly residentReleases = new Map<string, () => void>();

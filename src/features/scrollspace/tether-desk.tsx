@@ -103,7 +103,7 @@ export function createTetherDesk(h: Host) {
     generation++;
   });
   function save(label: string, rows: Tether[]) {
-    h.space.change(label, { ...h.space.state(), schemaVersion: 4, tethers: rows });
+    h.space.change(label, { ...h.space.state(), schemaVersion: h.space.state().composition ? 5 : 4, tethers: rows });
   }
   function edit(id: string, patch: Partial<Tether>, name: string) {
     if (byId().has(id))
@@ -387,13 +387,13 @@ export function createTetherDesk(h: Host) {
       if (previous.size !== next.size) return false;
       for (const [id, s] of next) {
         const old = previous.get(id);
-        if (!old || old.type !== s.type || old.ref !== s.ref || old.note?.noteId !== s.note?.noteId)
+        if (!old || old.type !== s.type || old.ref !== s.ref || old.section !== s.section || old.note?.noteId !== s.note?.noteId)
           return false;
       }
       return true;
     },
   });
-  const indexHost = { records: membership, source: h.source };
+  const indexHost = { records: membership, source: h.source, sectionContains:h.sectionContains };
   const byOccurrence = createMemo(() => {
     const index = new Map<string, Set<string>>();
     for (const t of items())
@@ -838,5 +838,5 @@ export function createTetherDesk(h: Host) {
       </Show>
     );
   }
-  return { Layer, Toolbar, Inspector, choose, liminal, draft, surfaceEndpoint };
+  return { Layer, Toolbar, Inspector, choose, liminal, draft, cancel, surfaceEndpoint };
 }

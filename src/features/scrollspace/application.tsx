@@ -173,7 +173,7 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
         openDesktopWindow(
           editor,
           desktop().viewId,
-          { id: 'scrollspace', name: 'Scrollspace' },
+          { id: 'scrollspace', name: 'Scroll' },
           { type: 'scrollspace-application-block' },
           {
             w: Math.min(1150, Math.max(320, window.innerWidth - 90)),
@@ -236,7 +236,7 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
         editor.commandRegistry.register(
           {
             id: 'scrollspace.open',
-            label: 'Open Scrollspace',
+            label: 'Open Scroll',
             canExecute: () => !!editor.documentSessions,
             execute: ({ args }) => launch((args ?? {}) as OpenRequest),
           },
@@ -247,7 +247,7 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
       if (editor.features.applicationPresentations) {
         scope.own(
           registry.registerApplication(key, {
-            name: 'Scrollspace',
+            name: 'Scroll',
             instances,
             key: (i) => i.nodeKey,
             windowId: (i) => i.windowId,
@@ -604,9 +604,9 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
             );
         });
         return (
-          <section ref={shell} class="persistent-space" aria-label="Scrollspace application">
+          <section ref={shell} class="persistent-space" aria-label="Scroll application">
             <header class="space-header">
-              <strong>Scrollspace</strong>
+              <strong title="A drafting table for living documents.">Scroll</strong>
               <select
                 aria-label="Open Space tabs"
                 value={active()?.space.state().spaceId ?? ''}

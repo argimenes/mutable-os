@@ -505,7 +505,8 @@ export class ReactiveEditor {
     const node = this.node(nodeKey), projection = node && this.projections.get(node.viewId);
     const parent = projection?.parentOf(nodeKey);
     const index = parent?.children.indexOf(nodeKey) ?? -1;
-    return index >= 0 ? projection!.state.nodes[parent!.children[index + direction]] : undefined;
+    const adjacent = index >= 0 ? parent!.children[index + direction] : undefined;
+    return adjacent && projection!.bodyChildVisible?.(parent!.key, adjacent) !== false ? projection!.state.nodes[adjacent] : undefined;
   }
 
   adjacentEditable(nodeKey: NodeKey, direction: -1 | 1) {

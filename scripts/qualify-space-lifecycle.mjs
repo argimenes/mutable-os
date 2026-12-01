@@ -350,7 +350,7 @@ async function qualifyRelease(page, shell) {
     m.restoreInlineSelection({ anchor: 4, head: 4 });
   });
   await page.keyboard.insertText('Θ');
-  await page.getByRole('button', { name: 'Switch to Scrollspace', exact: true }).first().click();
+  await page.getByRole('button', { name: 'Switch to Scroll', exact: true }).first().click();
   await page.waitForFunction(() =>
     fixture.e.documentSessions.sessions().every((s) => s.host.port?.kind !== 'flint-tab'),
   );
@@ -376,7 +376,7 @@ async function qualifyRelease(page, shell) {
       fixture.e.documentSessions.sessions().some((s) => s.host.port?.kind === 'flint-tab') &&
       !document.querySelector('.persistent-space .reactive-standoff-flow'),
   );
-  await page.getByRole('button', { name: 'Open in Scrollspace', exact: true }).first().click();
+  await page.getByRole('button', { name: 'Open in Scroll', exact: true }).first().click();
   await shell.locator('[data-space-dirty=true]').waitFor();
   assert.equal(await shell.getByLabel('Scroll position').innerText(), '-64, 0');
   await shell.locator('.reactive-standoff-flow').filter({hasText:'Θ'}).first().waitFor();

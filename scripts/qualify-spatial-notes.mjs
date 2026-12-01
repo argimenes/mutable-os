@@ -163,7 +163,7 @@ export async function qualify({ page, url, root, source, output, base }) {
   await open();
   await flow.waitFor();
   assert.ok((await flow.innerText()).includes('choice of addressee'));
-  const camera = desk.getByLabel('Scrollspace viewport');
+  const camera = desk.getByLabel('Space viewport');
   const home = async () => {
     await camera.focus();
     await camera.evaluate((el) => el.scrollTo(765, 570));
@@ -435,7 +435,7 @@ async function qualifyCounts({ page, desk, root, base, stored, output, open, fra
       samples[kind] = result;
     }
     if (count > 1) {
-      const cam = desk.getByLabel('Scrollspace viewport');
+      const cam = desk.getByLabel('Space viewport');
       await cam.focus();
       for (let i = 0; i < 3; i++) {
         await cam.evaluate((el) => el.scrollTo(3600, 600));
@@ -448,7 +448,7 @@ async function qualifyCounts({ page, desk, root, base, stored, output, open, fra
     rows.push(samples);
     await writeFile(path.join(output, 'typing-matrix.json'), JSON.stringify(rows, null, 2));
   }
-  const camera = desk.getByLabel('Scrollspace viewport'),
+  const camera = desk.getByLabel('Space viewport'),
     note = desk.locator('[data-occurrence=sample-0]'),
     flow = note.locator('.reactive-standoff-flow').first();
   await flow.click();

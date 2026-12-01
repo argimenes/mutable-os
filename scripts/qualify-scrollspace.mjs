@@ -50,7 +50,7 @@ export async function enterScrollspace({evaluate,wait}) {
         };
       }
     }
-    document.querySelector('[aria-label="Open in Scrollspace"]').click()`);
+    document.querySelector('[aria-label="Open in Scroll"]').click()`);
   await wait('document.querySelector(".scrollspace-active")');
   await evaluate(`proof.frame=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
     proof.enterMs=performance.now()-proof.scrollEntry;proof.frame()`);
@@ -60,7 +60,7 @@ export async function qualifyScrollspace({evaluate,wait,send,sessionId,artifacts
   const results = {entryMs:await evaluate('proof.enterMs'), zoom:[]};
   const init = await evaluate(`(()=>{
     const p=proof, root=p.root.querySelector('.scrollspace-active');
-    p.port=root.querySelector('[aria-label="Scrollspace viewport"]');
+    p.port=root.querySelector('[aria-label="Space viewport"]');
     p.paper=root.querySelector('.scrollspace-paper');
     p.command=label=>{const button=[...root.querySelectorAll('button')].find(b=>b.getAttribute('aria-label')===label||b.textContent===label);if(!button)throw Error(label);button.click()};
     p.geometry=()=>({scale:p.port.getBoundingClientRect().width/p.port.offsetWidth,portHeight:p.port.clientHeight,
@@ -186,7 +186,7 @@ export async function qualifyScrollspace({evaluate,wait,send,sessionId,artifacts
     const p=proof, old={left:p.port.scrollLeft,top:p.port.scrollTop}, revision=p.editor.repository.state.revision;
     p.command('Return to Flint');await p.frame();
     if(p.root.querySelector('.scrollspace-active'))throw Error('return failed');
-    p.root.querySelector('[aria-label="Open in Scrollspace"]').click();await p.frame();
+    p.root.querySelector('[aria-label="Open in Scroll"]').click();await p.frame();
     return {old,now:{left:p.port.scrollLeft,top:p.port.scrollTop},revisionDelta:p.editor.repository.state.revision-revision};
   })()`);
   assert.deepEqual(restored.now,restored.old);assert.equal(restored.revisionDelta,0);
@@ -196,7 +196,7 @@ export async function qualifyScrollspace({evaluate,wait,send,sessionId,artifacts
       const p=proof,cycles=[];
       for(let i=0;i<4;i++){
         const start=performance.now();p.command('Return to Flint');await p.frame();
-        const outside={...window.proofObservers,viewportListeners:p.viewportListeners()};p.root.querySelector('[aria-label="Open in Scrollspace"]').click();await p.frame();
+        const outside={...window.proofObservers,viewportListeners:p.viewportListeners()};p.root.querySelector('[aria-label="Open in Scroll"]').click();await p.frame();
         cycles.push({outside,inside:{...window.proofObservers,viewportListeners:p.viewportListeners()},ms:performance.now()-start,same:p.mount===p.editor.mounts.get(p.text.key)});
       }
       return cycles;
@@ -346,20 +346,20 @@ export async function qualifyFirefox(modulePath,url,artifacts) {
   try {
     const page=await browser.newPage({viewport:{width:1500,height:990}});
     await page.goto(url);
-    await page.getByRole('button',{name:'Open in Scrollspace'}).waitFor();
+    await page.getByRole('button',{name:'Open in Scroll'}).waitFor();
     const initial=await page.evaluate(() => {
       const p=window.proof;
       p.source=p.host.querySelector('.reactive-document-occurrence .reactive-standoff-flow');
       p.key=p.editor.mounts.resolveElement(p.source).nodeKey;
       p.m=p.editor.mounts.get(p.key);
       p.source.focus();p.m.restoreInlineSelection({anchor:3,head:3});
-      p.host.querySelector('[aria-label="Open in Scrollspace"]').click();
+      p.host.querySelector('[aria-label="Open in Scroll"]').click();
       return p.m.captureText();
     });
     const samples=[];
     for(const scale of [.5,1,1.25,2,1]) {
       const sample=await page.evaluate(async scale=>{
-        const p=window.proof,port=p.host.querySelector('[aria-label="Scrollspace viewport"]');
+        const p=window.proof,port=p.host.querySelector('[aria-label="Space viewport"]');
         const z=Number(port.style.getPropertyValue('--scrollspace-scale'))||1,rect=port.getBoundingClientRect();
         port.dispatchEvent(new WheelEvent('wheel',{bubbles:true,cancelable:true,altKey:true,clientX:rect.left+40,clientY:rect.top+30,deltaY:-Math.log(scale/z)/.002}));
         await new Promise(resolve=>setTimeout(resolve,220));
@@ -379,7 +379,7 @@ export async function qualifyFirefox(modulePath,url,artifacts) {
     const resume=page.getByRole('button',{name:'Return to Editing',exact:true});
     await resume.waitFor();
     const overview=await page.evaluate(()=>{
-      const p=window.proof,port=p.host.querySelector('[aria-label="Scrollspace viewport"]');
+      const p=window.proof,port=p.host.querySelector('[aria-label="Space viewport"]');
       return {mounted:port.querySelectorAll('.reactive-standoff-flow').length,inert:port.inert,
         focused:document.activeElement?.textContent==='Return to Editing'};
     });
@@ -433,7 +433,7 @@ async function qualifyMixed({evaluate,send,sessionId}) {
   const retained=await evaluate(`(async()=>{
     const p=proof,old=p.mixed;
     p.command('Return to Flint');await p.frame();
-    p.root.querySelector('[aria-label="Open in Scrollspace"]').click();await p.frame();
+    p.root.querySelector('[aria-label="Open in Scroll"]').click();await p.frame();
     return old.dom.querySelector('.cm-content')===old.code&&old.note.isConnected&&old.field.value==='Native field edit';
   })()`);
   assert.ok(retained);

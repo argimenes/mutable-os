@@ -1,8 +1,9 @@
+import { SectionBody } from '../features/scrollspace/section-body';
 import { GhostDrawer } from '../features/ghosts/drawer';
 import { isSpaceOwner, slotEdge } from '../features/liminal/model';
 import { passiveLimitation } from '../runtime/passive-presentation';
 import { Dynamic } from "solid-js/web";
-import { For, Show, onCleanup, onMount, getOwner, createMemo, mapArray } from "solid-js";
+import { For, Show, onCleanup, onMount, getOwner, createMemo, mapArray, useContext } from "solid-js";
 import { eligibleTextFlowParent, eligibleTextFlowItem, plainTextItem, VirtualTextFlow } from './virtual-text-flow';
 import type { NodeKey } from "../block-tree/types";
 import { useReactiveView } from "../reactive-editor/context";
@@ -50,7 +51,9 @@ function BlockContents(props: { nodeKey: NodeKey }) {
 
 export function ChildBlocks(props: { parentKey: NodeKey }) {
   const context = useReactiveView(), { projection } = context;
-  const children = () => projection.state.nodes[props.parentKey]?.children ?? [];
+  const section = useContext(SectionBody);
+  const allChildren = () => projection.state.nodes[props.parentKey]?.children ?? [];
+  const children = section ? createMemo(() => section(props.parentKey, allChildren())) : allChildren;
   const structural = createMemo(() => eligibleTextFlowParent(props.parentKey, children(), context));
   const textItems = mapArray(() => structural() ? children() : [], key => createMemo(() => eligibleTextFlowItem(key, context) && plainTextItem(key, context)));
   const virtual = createMemo(() => structural() && textItems().every(eligible => eligible()));

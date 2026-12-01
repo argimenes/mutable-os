@@ -236,12 +236,12 @@ export function createScrollspace(editor: ReactiveEditor, session: RetainedDocum
     <Show when={active() && preview()}>{current =>
       <section class="scrollspace-overview" aria-label="Document overview">{current().canvas}</section>
     }</Show>
-    <Show when={active()}><nav class="scrollspace-controls" aria-label="Scrollspace navigation" onMouseDown={e => e.preventDefault()}>
+    <Show when={active()}><nav class="scrollspace-controls" aria-label="Space navigation" onMouseDown={e => e.preventDefault()}>
       <Show when={!preview()} fallback={<>
         <span>Document overview · {Math.max(.1,Math.round(preview()!.zoom * 1000) / 10)}%</span>
         <button type="button" class="scrollspace-resume" onClick={() => closePreview()}>Return to Editing</button>
       </>}>
-      <Show when={!space}><span>Scrollspace</span></Show>
+      <Show when={!space}><span>Scroll</span></Show>
       <button type="button" aria-label="Zoom out" onClick={() => zoom(1 / 1.25)}>−</button>
       <button type="button" title="Reset to 100%" aria-label="Reset to 100%" onClick={() => zoom(1 / scale())}>{Math.round(scale() * 100)}%</button>
       <button type="button" aria-label="Zoom in" onClick={() => zoom(1.25)}>+</button>

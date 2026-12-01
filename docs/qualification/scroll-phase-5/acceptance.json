@@ -1,0 +1,17 @@
+{
+  "originalParagraphs": 8,
+  "cuts": 2,
+  "sourceBytesUnchanged": true,
+  "sections": [
+    "letter",
+    "64aeddb3-15dc-474d-aa17-49d2fcb0f10f",
+    "e4a43e0a-7e36-4221-8e70-97ae323fa857"
+  ],
+  "junctions": 3,
+  "magneticDrag": true,
+  "independentSavesAndUndo": true,
+  "passageAndMarginaliaFollowCut": true,
+  "interiorSplitAndBoundaryAssignment": true,
+  "cutBoundaryDeleteGuard": true,
+  "canonicalMergeAndRecovery": true
+}

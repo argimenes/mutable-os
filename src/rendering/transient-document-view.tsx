@@ -224,7 +224,7 @@ export function TransientDocumentView(props: {
       <div class="reactive-document-occurrence__content" inert={!!spatial?.preview()} tabindex={spatial?.active() ? 0 : undefined}
         role={spatial?.active() ? 'region' : undefined}
         title={spatial?.active() ? 'Drag the background to pan. Alt-wheel zooms around the pointer.' : undefined}
-        aria-label={spatial?.active() ? 'Scrollspace viewport' : undefined}
+        aria-label={spatial?.active() ? 'Space viewport' : undefined}
         ref={host => {
           spatial?.attach(host);
           onMount(() => onCleanup(editor.pointerSpotlight.mount(host, () => coordinates?.scale() ?? 1)));

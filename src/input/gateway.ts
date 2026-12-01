@@ -252,37 +252,36 @@ export class InputGateway {
         start = adjacent(start,-1);
       } else if (start === end && start === 0) {
         const previous = this.adjacentSibling(resolved.nodeKey, -1);
-        if (previous) {
-          if (event.cancelable) event.preventDefault();
-          event.stopPropagation();
-          const reason = isNote(node.payload) ? noteMergeMessage : modeJoinError(previous.payload, node.payload);
-          if (reason) { this.notice(reason); return; }
-          if (node.inlineContent.length === 0) {
-            this.focus.clearRemoved(resolved.nodeKey);
-            this.commands.remove(resolved.nodeKey);
-            queueMicrotask(() => this.focus.request(previous.key, { reason: "remove-empty", caret: "end" }));
-            return;
-          }
-          if (previous.viewType !== "standoff-editor-block") {
-            queueMicrotask(() => this.focus.request(previous.key, { reason: "backspace-boundary", caret: "end" }));
-            return;
-          }
-          if (previous.inlineContent.length === 0 && !isNote(previous.payload)) {
-            this.commands.remove(previous.key);
-            queueMicrotask(() => {
-              this.focus.request(resolved.nodeKey, { reason: "remove-empty-previous" });
-              resolved.handle.restoreInlineSelection?.({ anchor: 0, head: 0 });
-            });
-            return;
-          }
-          const joinIndex = previous.inlineContent.length;
-          this.commands.joinStandoff(previous.key, resolved.nodeKey);
+        if (event.cancelable) event.preventDefault();
+        event.stopPropagation();
+        if (!previous) return;
+        const reason = isNote(node.payload) ? noteMergeMessage : modeJoinError(previous.payload, node.payload);
+        if (reason) { this.notice(reason); return; }
+        if (node.inlineContent.length === 0) {
+          this.focus.clearRemoved(resolved.nodeKey);
+          this.commands.remove(resolved.nodeKey);
+          queueMicrotask(() => this.focus.request(previous.key, { reason: "remove-empty", caret: "end" }));
+          return;
+        }
+        if (previous.viewType !== "standoff-editor-block") {
+          queueMicrotask(() => this.focus.request(previous.key, { reason: "backspace-boundary", caret: "end" }));
+          return;
+        }
+        if (previous.inlineContent.length === 0 && !isNote(previous.payload)) {
+          this.commands.remove(previous.key);
           queueMicrotask(() => {
-            this.focus.request(previous.key, { reason: "join" });
-            this.mounts.get(previous.key)?.restoreInlineSelection?.({ anchor: joinIndex, head: joinIndex });
+            this.focus.request(resolved.nodeKey, { reason: "remove-empty-previous" });
+            resolved.handle.restoreInlineSelection?.({ anchor: 0, head: 0 });
           });
           return;
         }
+        const joinIndex = previous.inlineContent.length;
+        this.commands.joinStandoff(previous.key, resolved.nodeKey);
+        queueMicrotask(() => {
+          this.focus.request(previous.key, { reason: "join" });
+          this.mounts.get(previous.key)?.restoreInlineSelection?.({ anchor: joinIndex, head: joinIndex });
+        });
+        return;
       }
       text = "";
     } else if (event.inputType === "deleteContentForward") {
@@ -290,21 +289,20 @@ export class InputGateway {
         end = adjacent(end,1);
       } else if (start === end && end === node.inlineContent.length) {
         const next = this.adjacentSibling(resolved.nodeKey, 1);
-        if (next) {
-          if (event.cancelable) event.preventDefault();
-          event.stopPropagation();
-          const reason = isNote(next.payload) ? noteMergeMessage : modeJoinError(node.payload, next.payload);
-          if (reason) { this.notice(reason); return; }
-          if (next.viewType !== "standoff-editor-block") {
-            queueMicrotask(() => this.focus.request(next.key, { reason: "delete-boundary", caret: "start" }));
-            return;
-          }
-          const joinIndex = node.inlineContent.length;
-          if (next.inlineContent.length === 0) this.commands.remove(next.key);
-          else this.commands.joinStandoff(resolved.nodeKey, next.key);
-          queueMicrotask(() => resolved.handle.restoreInlineSelection?.({ anchor: joinIndex, head: joinIndex }));
+        if (event.cancelable) event.preventDefault();
+        event.stopPropagation();
+        if (!next) return;
+        const reason = isNote(next.payload) ? noteMergeMessage : modeJoinError(node.payload, next.payload);
+        if (reason) { this.notice(reason); return; }
+        if (next.viewType !== "standoff-editor-block") {
+          queueMicrotask(() => this.focus.request(next.key, { reason: "delete-boundary", caret: "start" }));
           return;
         }
+        const joinIndex = node.inlineContent.length;
+        if (next.inlineContent.length === 0) this.commands.remove(next.key);
+        else this.commands.joinStandoff(resolved.nodeKey, next.key);
+        queueMicrotask(() => resolved.handle.restoreInlineSelection?.({ anchor: joinIndex, head: joinIndex }));
+        return;
       }
       text = "";
     } else {

@@ -36,7 +36,7 @@ export async function qualify({ page, url, root, source, id, initial, output, br
   const shell = page.locator('.persistent-space'),
     button = (n) => shell.getByRole('button', { name: n, exact: true });
   const sheet = shell.locator('.space-sheet'),
-    camera = shell.getByLabel('Scrollspace viewport');
+    camera = shell.getByLabel('Space viewport');
   const shot = (n) => shell.screenshot({ path: path.join(output, n + '.png') });
   const open = async (name) => {
     await page.goto(url + '?desktop');

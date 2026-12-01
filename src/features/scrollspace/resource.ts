@@ -10,10 +10,10 @@ async function request(action: string, body: unknown, signal?: AbortSignal) {
     signal,
   });
   if (!response.headers.get('content-type')?.includes('json'))
-    throw Error('Scrollspace storage is unavailable.');
+    throw Error('Space storage is unavailable.');
   const result = await response.json();
   if (!response.ok || !result.Success) {
-    throw Object.assign(Error(result.Error || 'Scrollspace storage is unavailable.'), {
+    throw Object.assign(Error(result.Error || 'Space storage is unavailable.'), {
       status: response.status,
     });
   }
@@ -118,7 +118,7 @@ export function spaceSession(manifest: SpaceManifest, file?: { location: VaultLo
     const id = crypto.randomUUID();
     change('Place sticky note', {
       ...m,
-      schemaVersion: m.schemaVersion === 4 ? 4 : 3,
+      schemaVersion: m.schemaVersion >= 4 ? m.schemaVersion : 3,
       surfaces: [
         ...m.surfaces,
         {
@@ -139,10 +139,12 @@ export function spaceSession(manifest: SpaceManifest, file?: { location: VaultLo
     const m = state(),
       surfaces = m.surfaces.filter((s) => s.id !== id);
     if (surfaces.length === m.surfaces.length) return;
+    if (m.surfaces.find(s => s.id === id)?.section) throw Error('Restore the original paper before removing this Section.');
     const used = new Set(surfaces.map((s) => s.ref));
     change('Remove occurrence', {
       ...m,
       surfaces,
+      ...(m.composition ? {composition:{...m.composition,junctions:m.composition.junctions.filter(j=>j.a!==id && j.b!==id)}} : {}),
       resources: m.resources.filter((r) => used.has(r.ref)),
       principalOccurrenceId: m.principalOccurrenceId === id ? undefined : m.principalOccurrenceId,
     });

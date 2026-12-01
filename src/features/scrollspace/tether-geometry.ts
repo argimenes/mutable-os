@@ -60,6 +60,7 @@ export interface GeometryHost {
   visible(): readonly string[];
   records(): Map<string, SpaceSurface>;
   source(s: SpaceSurface): string;
+  sectionContains?(s: SpaceSurface, target: {blockId: string; placementId?: string}): boolean;
   availability(s: SpaceSurface): string | undefined;
   westMargin(s: SpaceSurface): number;
   watchAnchor(id: string): () => number;
@@ -111,7 +112,7 @@ export function watchPassageMembership(editor: ReactiveEditor) {
     return entry.revision[0];
   };
 }
-type Occurrences = Pick<GeometryHost, 'records' | 'source'>;
+type Occurrences = Pick<GeometryHost, 'records' | 'source' | 'sectionContains'>;
 export function eligibleDisplay(
   target: Extract<TetherEndpoint, { binding: 'logical' }>['target'],
   s: SpaceSurface,
@@ -120,6 +121,7 @@ export function eligibleDisplay(
   if (h.source(s) !== target.documentId) return false;
   if (target.kind === 'note') return s.note?.noteId === target.noteId;
   if (target.kind === 'resource') return !s.note;
+  if(s.section && h.sectionContains && !h.sectionContains(s,target)) return false;
   return !s.note || s.note.noteId === target.noteId;
 }
 export function candidates(e: TetherEndpoint, h: Occurrences): SpaceSurface[] {

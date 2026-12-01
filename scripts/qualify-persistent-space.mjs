@@ -67,7 +67,10 @@ try {
   page.on('pageerror',e=>console.error(e.message));
   page.on('requestfailed',r=>{if (!r.failure()?.errorText.includes('ABORTED')) console.error(r.url(),r.failure());});
   const url='http://127.0.0.1:'+vite.httpServer.address().port+'/__space';
-  if (process.env.SPACE_LIFECYCLE_PROOF==='tether-review') {
+  if (process.env.SPACE_LIFECYCLE_PROOF==='composition') {
+    const {newSpace}=await vite.ssrLoadModule('/src/features/scrollspace/manifest.ts');
+    await (await import('./qualify-composition.mjs')).qualify({page,url,root:files,source,output,base:newSpace('Composition',id,'letters/letter.ink')});
+  } else if (process.env.SPACE_LIFECYCLE_PROOF==='tether-review') {
     const {newSpace}=await vite.ssrLoadModule('/src/features/scrollspace/manifest.ts');
     await (await import('./qualify-tether-review.mjs')).qualify({page,url,root:files,source,output,base:newSpace('Correspondence',id,'letters/letter.ink')});
   } else if (process.env.SPACE_LIFECYCLE_PROOF==='tethers') {
@@ -88,8 +91,8 @@ try {
   } else {
   await page.goto(url);
   const start=performance.now();
-  await page.getByRole('button',{name:'Open in Scrollspace',exact:true}).first().click();
-  const shell=page.getByRole('region',{name:'Scrollspace application',exact:true});
+  await page.getByRole('button',{name:'Open in Scroll',exact:true}).first().click();
+  const shell=page.getByRole('region',{name:'Scroll application',exact:true});
   const button=name=>shell.getByRole('button',{name,exact:true});
   const flow=shell.locator('.reactive-standoff-flow').first();
   await flow.waitFor(); const entryMs=performance.now()-start;
@@ -106,7 +109,7 @@ try {
     for(const [object,key,field] of [[e.repository,'snapshot','snapshots'],...[...e.projections.values()].map(v=>[v,'build','builds'])]){
       const prior=object[key];object[key]=function(...args){counters[field]++;return prior.apply(this,args)};undo.push(()=>object[key]=prior);
     }
-    const port=document.querySelector('.persistent-space [aria-label="Scrollspace viewport"]');
+    const port=document.querySelector('.persistent-space [aria-label="Space viewport"]');
     const origin=()=>counters.cameraOriginUpdates++;port.addEventListener('scrollspace-origin',origin);
     fixture.finish=()=>{undo.forEach(f=>f());port.removeEventListener('scrollspace-origin',origin);return counters;};
   });
@@ -169,7 +172,7 @@ try {
   await page.waitForFunction(()=>document.querySelector('[aria-label="Space filename"]')?.value==='Letters.scroll' && !document.querySelector('.space-library'));
   await flow.waitFor();
   await button('Open in Flint').click();
-  await page.getByRole('button',{name:'Open in Scrollspace',exact:true}).first().click();
+  await page.getByRole('button',{name:'Open in Scroll',exact:true}).first().click();
   await shell.getByRole('heading',{name:'Choose an associated Space'}).waitFor();
   await shell.getByRole('button',{name:/Letters.scroll/}).click();
   await page.waitForFunction(()=>document.querySelector('[aria-label="Space filename"]')?.value==='Letters.scroll' && !document.querySelector('.space-library'));await flow.waitFor();

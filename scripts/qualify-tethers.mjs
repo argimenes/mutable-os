@@ -65,7 +65,7 @@ export async function qualify({ page, url, root, source, output, base }) {
   await note.locator('.reactive-standoff-flow').first().waitFor();
   await page.keyboard.insertText('Compare the date with the next letter.');
   const home = async () => {
-    await desk.getByLabel('Scrollspace viewport').evaluate((el) => el.scrollTo(770, 578));
+    await desk.getByLabel('Space viewport').evaluate((el) => el.scrollTo(770, 578));
     await frame();
   };
   await home();
@@ -542,7 +542,7 @@ export async function qualify({ page, url, root, source, output, base }) {
     await writeFile(path.join(output, 'typing.json'), JSON.stringify(samples, null, 2));
   }
   await menu('Create Tether from Here', 8, 12);
-  const camera = desk.getByLabel('Scrollspace viewport');
+  const camera = desk.getByLabel('Space viewport');
   await camera.evaluate((el) => el.scrollTo(5650, 600));
   const far = desk.locator('[data-occurrence=far0]');
   await far.getByRole('button', { name: 'Choose surface endpoint' }).waitFor();

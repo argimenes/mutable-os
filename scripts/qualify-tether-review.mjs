@@ -73,7 +73,7 @@ export async function qualify({ page, url, root, source, output, base }) {
     button = (name) => desk.getByRole('button', { name, exact: true }),
     inspector = desk.getByLabel('Tether Inspector'),
     picker = inspector.getByLabel('Select Tether'),
-    viewport = desk.getByLabel('Scrollspace viewport'),
+    viewport = desk.getByLabel('Space viewport'),
     flow = (id, i = 0) => surface(id).locator('.reactive-standoff-flow').nth(i);
   const frame = () =>
     page.evaluate(

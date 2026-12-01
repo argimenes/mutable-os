@@ -12,14 +12,9 @@ Phase 3 adds live Liminal note occurrences, cascading leaves and reversible cont
 
 Phase 4 adds Space-owned Tethers and adaptive Document margins. [Tether implementation and qualification](SCROLLSPACE_PHASE_4_TETHERS_IMPLEMENTATION_REPORT.md) · [Adaptive margin findings](ADAPTIVE_DOCUMENT_MARGINS_REPORT.md)
 
-| Subsequent work | Retained scope |
-| --- | --- |
-| Phase 5 · Scroll Splicing | The scissors move a dotted cut preview. A cut creates independently positioned Scroll Sections with ragged edges and Original Continuity Lines. Magnetic joining and proposed sequence connections preserve the distinction between historical, canonical and proposed order. Explicit canonical recomposition requires prior qualification. |
-| Standoff Transformation Semantics | Before recomposition, establish how ordering, adjacency, containment and range changes affect each annotation type. Surviving annotation IDs alone cannot establish that the meaning survived. Editable partial passages and cross-block Sections also require a qualified command boundary. |
-| Phase 6 · Orthogonal strand growth | Retain Scrabble-like spatial development with explicitly authored junctions where strands meet. |
-| Phase 7 · Trails and Traversals | Ordered Waypoints and connecting jottings support both sequential navigation and synoptic Traversals across complete Documents. |
-| Phase 8 · Semantic Cartography | Progressively show document structure, annotations, entities, Claims, Relationships and research connections in Space. |
-| Parallel research | Investigate continuous native editing of a single paragraph fragmented across finite sticky-note leaves and reversible writing surfaces. |
+Phase 4 has been accepted. **Scroll** is the permanent application name. Phase 5 combines Scroll Splicing and orthogonal strand growth. The next milestone is **Phase 6 · Research Navigation**, combining ordered Waypoints, Trails, connecting jottings, linear and synoptic Traversals across complete Documents, and initial Semantic Cartography. The original investigation below records the earlier milestone numbering. [Spatial Composition implementation and qualification](SCROLL_PHASE_5_SPATIAL_COMPOSITION_REPORT.md)
+
+Canonical recomposition remains deferred pending Standoff Transformation Semantics. It requires annotation-specific order, adjacency and containment checks, cross-block validation, structural preflight, explicit confirmation, canonical Undo and recovery. Continuous editable paragraph fragmentation across finite writing surfaces and comprehensive regression stabilisation remain separate research and maintenance items. [Finite writing surfaces](FINITE_NOTE_SURFACES_AND_PAGINATION_REPORT.md) · [Regression debt](docs/qualification/scrollspace-2b/regressions.json)
 
 Future Tether formalisation should offer explicit commands to create a Claim or Relationship, or associate the Tether with an existing Claim or Relationship. The semantic authoring workflow must ask the author to determine participants, direction, meaning and type. Preserve the original connection and commentary unless the author deliberately changes them. A provisional label never generates an assertion automatically. [Existing Relationship authoring](src/features/gloss/relationship-authoring.tsx)
 
@@ -276,7 +271,7 @@ Scrollspace now has its own Desktop application identity, window, Space tabs and
 | 5, Scroll Splicing | Keep stable section and cut identities and three separate sequences covering the historical cut, current source order and the author's proposal. Retain the scissors, movable dotted preview, ragged edge and optional Continuity Lines. Present a new block at an ambiguous cut as unassigned, with explicit placement in either neighbour. |
 | Future investigation, Standoff Transformation Semantics | Evaluate declarative, annotation-type-specific policies for order, adjacency, containment, range scope and conflict review. Compare continuous ranges with independent discontinuous segments. Check applicability to ordinary structural edits, splicing, reordering and TEI. Until qualified, unknown semantics require conservative preflight and conflict handling. Surviving segment IDs alone cannot establish that meaning survived a reorder. |
 
-The roadmap retains authored strand growth, Trails and semantic cartography as later milestones. The application name remains provisional.
+At the time of this investigation the application name was provisional. Phase 5 adopted **Scroll** and delivered authored strand growth. Trails and initial Semantic Cartography now belong to Phase 6.
 
 ### Portal creation and shared occurrence qualification
 

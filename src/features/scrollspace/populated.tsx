@@ -1,3 +1,5 @@
+import { createCompositionDesk } from './composition-desk';
+import { SectionBody } from './section-body';
 import { endpointFrames, watchPassageMembership } from './tether-geometry';
 import { createTetherDesk } from './tether-desk';
 import { createStore } from 'solid-js/store';
@@ -33,6 +35,7 @@ export function spaceViewState() {
 }
 type Bounds = { x: number; y: number; width: number; height: number };
 const livePaperBudget = 2;
+const liveCompositionBudget = 6;
 const visibleEditorBudget = 32;
 const estimatedEditorsPerPaper = 8;
 export function PopulatedSpace(props: {
@@ -129,7 +132,8 @@ export function PopulatedSpace(props: {
   const title = (r: SpaceResource) =>
     discoveredById().get(r.resourceId)?.title || r.locationHint?.split('/').pop() || r.resourceId;
   function naturalHeight(s: SpaceSurface) {
-    const cached = heights.get(s.id) ?? sourceHeights.get(s.ref);
+    const cached = heights.get(s.id) ?? (s.section ? undefined : sourceHeights.get(s.ref));
+    if (s.section && cached?.width === s.width) return cached.height;
     return cached ? Math.max(160, cached.height * Math.max(1, cached.width / s.width)) : 640;
   }
   const h = (s: SpaceSurface) =>
@@ -240,8 +244,10 @@ export function PopulatedSpace(props: {
       const s = records().get(id);
       if (!s) return;
       const before = bounds(s);
-      if (b.x !== before.x || b.y !== before.y) space.move(b.x + (wings(s)?.left ?? 0), b.y, id);
-      else if (
+      if (b.x !== before.x || b.y !== before.y) {
+        composition?.moved(id);
+        space.move(b.x + (wings(s)?.left ?? 0), b.y, id);
+      } else if (
         b.width !== before.width ||
         (s.note && b.height !== h(s)) ||
         (s.presentation?.mode === 'constrained' && b.height !== s.presentation.height)
@@ -293,18 +299,34 @@ export function PopulatedSpace(props: {
     mountVersion();
     const required = new Set(pins);
     if (zoom() < 0.5) return required;
-    const cost = (id: string) => editorCounts.get(id) ?? estimatedEditorsPerPaper;
+    const cost = (id: string) => {
+      const measured = editorCounts.get(id);
+      if (measured !== undefined) return measured;
+      const group = records().get(id)?.section;
+      const count =
+        group &&
+        manifest()
+          .composition?.groups.find((g) => g.id === group)
+          ?.sections.find((s) => s.id === id)?.members.length;
+      return typeof count === 'number'
+        ? Math.min(visibleEditorBudget, Math.max(count, 1))
+        : estimatedEditorsPerPaper;
+    };
     let editors = [...required].reduce((total, id) => total + cost(id), 0);
+    let wholePapers = [...required].filter((id) => !records().get(id)?.section).length;
     for (const id of preferred) {
       if (required.has(id)) continue;
       if (
         id !== props.active() &&
         required.size &&
-        (required.size >= livePaperBudget || editors + cost(id) > visibleEditorBudget)
+        (required.size >= liveCompositionBudget ||
+          (!records().get(id)?.section && wholePapers >= livePaperBudget) ||
+          editors + cost(id) > visibleEditorBudget)
       )
         continue;
       required.add(id);
       editors += cost(id);
+      if (!records().get(id)?.section) wholePapers++;
     }
     return required;
   });
@@ -587,6 +609,27 @@ export function PopulatedSpace(props: {
       if (local) local.scrollTop = was ? 0 : offset;
     }
   }
+  const composition =
+    props.editor.features.spatialComposition || manifest().composition
+      ? createCompositionDesk({
+          editor: props.editor,
+          space,
+          port: () => port,
+          active: props.active,
+          session: (id) => papers[id],
+          bounds: (s) => {
+            extent();
+            return bounds(s);
+          },
+          origin: () => ({ x: limits().left, y: limits().top }),
+          visible,
+          scale: () => (context.coordinates?.scale() ?? 1) * zoom(),
+          reveal: (id) => reveal(id, true),
+          notify: props.notify,
+          composing: () => !!composing(),
+          preview: input.previewBounds,
+        })
+      : undefined;
   const connections = props.editor.features.spatialTethers
     ? createTetherDesk({
         editor: props.editor,
@@ -604,6 +647,7 @@ export function PopulatedSpace(props: {
         westMargin: (s) => wings(s)?.left ?? 0,
         origin: () => ({ x: limits().left, y: limits().top }),
         source: (s) => refFor(s).resourceId,
+        sectionContains: composition?.contains,
         availability: (s) => sourceStatus[s.id],
         watchAnchor: watchPassageMembership(props.editor),
         frames: endpointFrames(() => port),
@@ -619,6 +663,14 @@ export function PopulatedSpace(props: {
         reveal: (s, editing) => reveal(s.id, editing, false),
       })
     : undefined;
+  if (composition && connections) {
+    createEffect(() => {
+      if (composition.draft()) untrack(() => connections.cancel());
+    });
+    createEffect(() => {
+      if (connections.draft()) untrack(() => composition.cancel());
+    });
+  }
   function Surface(p: { id: string }) {
     // Reconciliation removes the keyed child in the same update as its record.
     // Keep the last value available to the child's final cleanup.
@@ -734,7 +786,7 @@ export function PopulatedSpace(props: {
         const old = heights.get(p.id);
         if (!old || old.width !== width || old.height !== height) {
           heights.set(p.id, { width, height });
-          if (!s().note) sourceHeights.set(s().ref, { width, height });
+          if (!s().note && !s().section) sourceHeights.set(s().ref, { width, height });
           changed((n) => n + 1);
         }
       });
@@ -815,6 +867,8 @@ export function PopulatedSpace(props: {
         data-kind={s().type}
         data-colour={s().note?.colour}
         data-note-id={s().note?.noteId}
+        data-section={s().section}
+        data-continuity-focus={composition?.highlighted(s())}
         data-mode={s().presentation?.mode}
         data-selected={props.active() === p.id}
         data-live={isLive()}
@@ -847,6 +901,7 @@ export function PopulatedSpace(props: {
         onCompositionStart={() => compose(p.id)}
         onCompositionEnd={() => compose(undefined)}
       >
+        {composition && <composition.Edges surface={s()} />}
         <header>
           {connections && (
             <button
@@ -857,7 +912,9 @@ export function PopulatedSpace(props: {
               ↗
             </button>
           )}
-          <strong>{s().note ? 'Margin note' : title(ref())}</strong>
+          <strong>
+            {s().note ? 'Margin note' : s().section && composition ? composition.label(s()) : title(ref())}
+          </strong>
           <button
             class="space-grip"
             aria-label="Move Scroll"
@@ -990,16 +1047,18 @@ export function PopulatedSpace(props: {
                             );
                             onCleanup(() => cancelAnimationFrame(frame));
                             return (
-                              <PaperMargins.Provider value={reportMargins}>
-                                <TransientDocumentView
-                                  editor={props.editor}
-                                  placement={pk}
-                                  selected={false}
-                                  contentCoordinates={coordinates}
-                                  bookmark={() => bookmarks.get(p.id)}
-                                  remember={(v) => bookmarks.set(p.id, v)}
-                                />
-                              </PaperMargins.Provider>
+                              <SectionBody.Provider value={composition?.filter(s, session)}>
+                                <PaperMargins.Provider value={reportMargins}>
+                                  <TransientDocumentView
+                                    editor={props.editor}
+                                    placement={pk}
+                                    selected={false}
+                                    contentCoordinates={coordinates}
+                                    bookmark={() => bookmarks.get(p.id)}
+                                    remember={(v) => bookmarks.set(p.id, v)}
+                                  />
+                                </PaperMargins.Provider>
+                              </SectionBody.Provider>
                             );
                           }}
                         />
@@ -1125,6 +1184,7 @@ export function PopulatedSpace(props: {
       data-tether-tool={!!connections?.draft()}
     >
       <nav class="space-desk-tools">
+        {composition && props.editor.features.spatialComposition && <composition.Toolbar />}
         {connections && <connections.Toolbar />}
         <button
           aria-expanded={explore()}
@@ -1214,7 +1274,7 @@ export function PopulatedSpace(props: {
           <div
             class="space-camera"
             role="region"
-            aria-label="Scrollspace viewport"
+            aria-label="Space viewport"
             tabindex="0"
             ref={port}
             onScroll={schedule}
@@ -1256,17 +1316,19 @@ export function PopulatedSpace(props: {
                 'background-position': -limits().left + 'px ' + -limits().top + 'px',
               }}
             >
+              {composition && <composition.Layer />}
               {connections && <connections.Layer />}
               <For each={visible()}>{(id) => <Surface id={id} />}</For>
             </div>
           </div>
         </div>
+        {composition && <composition.Panel />}
         <Show when={inspect()}>
           <aside aria-label="Surface Inspector">
             <For each={manifest().surfaces}>
               {(s) => (
-                <button onClick={() => reveal(s.id)}>
-                  {title(refFor(s))} · {s.x}, {s.y}
+                <button data-occurrence-id={s.id} onClick={() => reveal(s.id)}>
+                  {s.section && composition ? composition.label(s) : title(refFor(s))} · {s.x}, {s.y}
                 </button>
               )}
             </For>
