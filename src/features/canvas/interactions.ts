@@ -86,5 +86,5 @@ export function createCanvasInteractions(port: CanvasInteractionPort) {
     acquire(); schedule(); clearTimeout(wheelTimer); wheelTimer = setTimeout(finish, 160); e.preventDefault();
   };
   const zoom = (factor: number, point: { x: number; y: number }) => { if (!port.available()) return; finish(); port.camera(anchoredZoom(camera(), factor, point)); };
-  return { camera, previewCamera, bounds, owned, start, wheel, zoom, cancel, finish };
+  return { camera, previewCamera, previewBounds, bounds, owned, start, wheel, zoom, cancel, finish };
 }

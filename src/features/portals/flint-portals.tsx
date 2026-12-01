@@ -1,0 +1,730 @@
+import { For, Show, createEffect, createMemo, createSignal, onCleanup, untrack } from 'solid-js';
+import { insert } from 'solid-js/web';
+import type { ReactiveEditor } from '../../reactive-editor/editor';
+import { ReactiveViewProvider, useReactiveView } from '../../reactive-editor/context';
+import { BlockOutlet } from '../../rendering/block-outlet';
+import { equal } from '../../block-tree/commit-capture';
+import { contentUnits } from '../../block-tree/inline-sequence';
+import { DocumentSessionContext } from '../../rendering/document-session-context';
+import {
+  portalBlockChoices,
+  readPortalLibrary,
+  resolvePortalBlock,
+  type PortalLibrary,
+  type PortalMember,
+  type PortalTarget,
+} from './model';
+import './portals.css';
+
+export interface PortalHost {
+  editor: ReactiveEditor;
+  ownerKey: string;
+  ownerId: string;
+  windowId(): string;
+  documents(): readonly { id: string; title: string }[];
+  source(id: string): { contentKey: string; placement?: string; title: string } | undefined;
+  location(id: string): PortalTarget['locationHint'];
+  ensureSource(id: string, signal: AbortSignal, hint?: PortalTarget['locationHint']): Promise<void>;
+  readOnly(): boolean;
+  editableSource(id: string): boolean;
+  save(id: string): Promise<boolean>;
+  reveal(target: PortalTarget): Promise<void>;
+}
+
+function ParagraphOccurrence(props: {
+  host: PortalHost;
+  sourceId: string;
+  slot: string;
+  placement: string;
+  passive: boolean;
+}) {
+  const parent = useReactiveView(),
+    editor = props.host.editor,
+    store = editor.documentSessions!;
+  const session = store.mount(
+    {
+      ownerKey: props.host.ownerKey,
+      slotKey: props.slot,
+      windowId: props.host.windowId(),
+      sourceDocumentId: props.sourceId,
+      placement: props.placement,
+      coordinates: parent.coordinates!,
+    },
+    (session) => {
+      createEffect(() => {
+        const window = editor.windowManager?.registry.windows[session.host.windowId];
+        const visible = window?.visible ?? true;
+        const active = visible && (window?.active ?? true);
+        untrack(() => session.host.update(visible, active));
+      });
+      insert(session.element, () => (
+        <DocumentSessionContext.Provider value={session}>
+          <ReactiveViewProvider
+            editor={editor}
+            projection={session.projection}
+            coordinates={parent.coordinates}
+            passive={props.passive}
+            activity={session.host.activity}
+          >
+            <BlockOutlet nodeKey={session.rootKey} />
+          </ReactiveViewProvider>
+        </DocumentSessionContext.Provider>
+      ));
+    },
+  );
+  store.saveHandlers.set(session.id, () => props.host.save(props.sourceId));
+  onCleanup(() => {
+    store.saveHandlers.delete(session.id);
+    store.release(session);
+  });
+  return session.element;
+}
+
+export function FlintPortals(props: { host: PortalHost }) {
+  const host = props.host,
+    editor = host.editor,
+    ownerId = host.ownerId;
+  const [manager, setManager] = createSignal(false),
+    [clusterId, setClusterId] = createSignal('');
+  const [hidden, setHidden] = createSignal<ReadonlySet<string>>(new Set()),
+    [clusterName, setClusterName] = createSignal('');
+  const [sourceId, setSourceId] = createSignal(ownerId),
+    [block, setBlock] = createSignal(''),
+    [title, setTitle] = createSignal('');
+  const [relink, setRelink] = createSignal(''),
+    [notice, setNotice] = createSignal('');
+  const [structure, setStructure] = createSignal(0);
+  const [picked, setPicked] = createSignal('');
+  const owner = () => host.source(ownerId);
+  const library = createMemo(() => {
+    const doc = owner();
+    if (!doc?.placement) return;
+    const metadata = editor.repository.state.contents[doc.contentKey]?.payload.metadata as
+      | Record<string, unknown>
+      | undefined;
+    return readPortalLibrary(metadata?.flintPortals);
+  });
+  const cluster = () => library()?.clusters.find((c) => c.id === clusterId());
+  const composeGuard = () => {
+    const key = editor.focus.state.focusedKey ?? editor.focus.state.lastFocusedKey;
+    if (key && (editor.mounts.get(key)?.composing || editor.currentTextOperation.active()?.owns(key))) {
+      setNotice('Finish the current text operation first.');
+      return false;
+    }
+    return true;
+  };
+  const update = (label: string, edit: (value: PortalLibrary) => void) => {
+    const doc = owner();
+    if (!doc?.placement || host.readOnly() || !composeGuard()) return false;
+    const metadata = editor.repository.readState().contents[doc.contentKey]?.payload.metadata as
+      | Record<string, unknown>
+      | undefined;
+    const lib = readPortalLibrary(metadata?.flintPortals);
+    if (!lib) {
+      setNotice('This Portal library requires a compatible reader.');
+      return false;
+    }
+    const next: PortalLibrary = JSON.parse(JSON.stringify(lib));
+    edit(next);
+    if (equal(lib,next)) return true;
+    if (!readPortalLibrary(next)) {
+      setNotice('Portal arrangement is invalid.');
+      return false;
+    }
+    const pk = doc.placement;
+    const write = () =>
+      editor.commands.setPayloadField(pk, 'metadata', { ...metadata, flintPortals: next }, label);
+    if (editor.repository.hasValidStructuralEvidence) editor.commands.boundedStructuralTransaction(label, write);
+    else write();
+    setNotice('');
+    return true;
+  };
+  const sourceBlocks = (id: string) => {
+    structure();
+    const doc = host.source(id);
+    return doc?.placement ? portalBlockChoices(editor.repository.readState(), doc.contentKey) : [];
+  };
+  const choices = createMemo(() => {
+    if (!manager()) return [];
+    const state = editor.repository.readState();
+    return sourceBlocks(sourceId()).map((choice) => {
+      const row = state.contents[state.placements[choice.placement].contentKey];
+      let excerpt = '';
+      for (const unit of contentUnits(state, row)) {
+        excerpt += unit.kind === 'text' ? unit.text : '￼';
+        if (excerpt.length >= 58) break;
+      }
+      return { ...choice, excerpt: excerpt.trim() || choice.id };
+    });
+  });
+  const requests = new Map<string, Promise<void>>();
+  const lifetime = new AbortController();
+  let queued = Promise.resolve();
+  onCleanup(() => lifetime.abort());
+  // Two Portals can request one missing source when reopening a cluster.
+  // Verified native admission uses a generation ticket. Serialise admissions
+  // in this host and release its waiters when the owning tab disappears.
+  const load = (id: string, hint?: PortalTarget['locationHint']) => {
+    const prior = requests.get(id);
+    if (prior) return prior;
+    const work = queued
+      .then(async () => {
+        lifetime.signal.throwIfAborted();
+        await host.ensureSource(id, lifetime.signal, hint);
+        if (!lifetime.signal.aborted) setStructure((n) => n + 1);
+      })
+      .catch((error) => {
+        if (!lifetime.signal.aborted) setNotice(String(error));
+      })
+      .finally(() => requests.delete(id));
+    requests.set(id, work);
+    queued = work;
+    return work;
+  };
+  // Canonical inline edits cannot add or remove addressable block placements.
+  // A closed manager with no displayed cluster owns no structural observer.
+  createEffect(() => {
+    if (!manager() && !clusterId()) return;
+    onCleanup(
+      editor.repository.subscribeChanges((change) => {
+        if (change.inlineOwner || change.taskStateOwner || change.structural?.portalMetadataOwner) return;
+        if (
+          change.resourceIds?.length &&
+          !change.resourceIds.some(
+            (id) =>
+              id === ownerId ||
+              id === sourceId() ||
+              cluster()?.members.some(
+                (m) => library()?.definitions.find((d) => d.id === m.portalId)?.target.documentId === id,
+              ),
+          )
+        )
+          return;
+        if (
+          change.changedPlacements?.length ||
+          change.structural ||
+          change.childrenOwner ||
+          change.split ||
+          change.resourceProvenanceChanged ||
+          change.appendedChildrenOwner ||
+          change.emptyParagraph ||
+          change.listWrap ||
+          [...change.previousContents].some(
+            ([key, old]) => old?.payload.id !== editor.repository.readState().contents[key]?.payload.id,
+          )
+        )
+          setStructure((n) => n + 1);
+      }),
+    );
+  });
+  const openCluster = (id: string) => {
+    if (composeGuard()) {
+      setClusterId(id);
+      setHidden(new Set<string>());
+      setRelink('');
+    }
+  };
+  const newCluster = () => {
+    const name = clusterName().trim();
+    if (!name) return;
+    const id = crypto.randomUUID();
+    if (update('Create Portal cluster', (lib) => lib.clusters.push({ id, name, members: [] }))) {
+      openCluster(id);
+      setClusterName('');
+    }
+  };
+  const newMember = (id: string, index: number): PortalMember => ({
+    portalId: id,
+    x: 16 + (index % 3) * 48,
+    y: 52 + (index % 4) * 60,
+    width: 340,
+  });
+  const attach = () => {
+    const choice = choices().find((row) => row.placement === block()) ?? choices()[0],
+      group = cluster();
+    if (!choice || !group) return;
+    const hint = host.location(sourceId());
+    const target = {
+      documentId: sourceId(),
+      blockId: choice.id,
+      ...(hint ? { locationHint: hint } : {}),
+      ...(choice.placementId ? { placementId: choice.placementId } : {}),
+    };
+    if (!resolvePortalBlock(choices(), target)) {
+      setNotice('The selected block identity is ambiguous.');
+      return;
+    }
+    const replacing = relink(),
+      id = replacing || crypto.randomUUID();
+    if (
+      update(replacing ? 'Relink Portal' : 'Create Portal', (lib) => {
+        if (replacing) {
+          const old = lib.definitions.find((d) => d.id === replacing);
+          if (old) old.target = target;
+        } else {
+          const g = lib.clusters.find((c) => c.id === group.id)!;
+          lib.definitions.push({
+            id,
+            title: title().trim() || 'Passage ' + (choices().indexOf(choice) + 1),
+            target,
+          });
+          g.members.push(newMember(id, g.members.length));
+        }
+      })
+    ) {
+      setTitle('');
+      setRelink('');
+      setManager(false);
+    }
+  };
+  const changeMember = (label: string, id: string, fn: (m: PortalMember) => void) => {
+    return update(label, (lib) => {
+      const m = lib.clusters.find((c) => c.id === clusterId())?.members.find((m) => m.portalId === id);
+      if (m) fn(m);
+    });
+  };
+  const remove = (id: string, all = false) => {
+    if (all && !window.confirm('Delete this Portal definition from every cluster in this Document?')) return;
+    update(all ? 'Delete Portal definition' : 'Remove Portal from cluster', (lib) => {
+      if (all) lib.definitions = lib.definitions.filter((d) => d.id !== id);
+      for (const c of lib.clusters)
+        if (all || c.id === clusterId()) c.members = c.members.filter((m) => m.portalId !== id);
+    });
+  };
+  let layer!: HTMLElement;
+  const Panel = (p: { id: string }) => {
+    const def = () => library()!.definitions.find((d) => d.id === p.id)!;
+    const member = () => cluster()!.members.find((m) => m.portalId === p.id)!;
+    const target = () => def()?.target;
+    const [fold, setFold] = createSignal(false),
+      [moving, setMoving] = createSignal<{ x: number; y: number }>(),
+      [more, setMore] = createSignal(false);
+    const placement = createMemo(() => {
+      const t = target();
+      if (!t) return;
+      return resolvePortalBlock(sourceBlocks(t.documentId), t);
+    });
+    const passive = () => host.readOnly() || !host.editableSource(target().documentId);
+    createEffect(() => {
+      const id = target()?.documentId;
+      if (id && !host.source(id)?.placement) untrack(() => void load(id, target().locationHint));
+    });
+    let start:
+      | {
+          id: number;
+          x: number;
+          y: number;
+          mouseX: number;
+          mouseY: number;
+          scale: number;
+          maxX: number;
+          maxY: number;
+        }
+      | undefined;
+    let dragEvents: AbortController | undefined;
+    const clearMove = () => {
+      dragEvents?.abort();
+      dragEvents = undefined;
+      start = undefined;
+      setMoving(undefined);
+    };
+    onCleanup(clearMove);
+    const startMove = (e: PointerEvent) => {
+      if (e.button !== 0 || !composeGuard()) return;
+      const button = e.currentTarget as HTMLElement;
+      const panel = button.closest<HTMLElement>('.flint-portal')!;
+      const width = layer.clientWidth;
+      start = {
+        id: e.pointerId,
+        x: panel.offsetLeft,
+        y: panel.offsetTop,
+        maxX: Math.max(0, width - panel.offsetWidth),
+        maxY: Math.max(0, layer.clientHeight - 62),
+        mouseX: e.clientX,
+        mouseY: e.clientY,
+        scale: layer.getBoundingClientRect().width / (width || 1),
+      };
+      dragEvents?.abort();
+      dragEvents = new AbortController();
+      const options = { capture: true, signal: dragEvents.signal };
+      const events = button.ownerDocument.defaultView!;
+      events.addEventListener(
+        'pointermove',
+        (event) => {
+          const point = position(event);
+          if (!point) return;
+          setMoving(point);
+          event.stopPropagation();
+        },
+        options,
+      );
+      events.addEventListener('pointerup', (event) => stopMove(event, true), options);
+      events.addEventListener('pointercancel', (event) => stopMove(event, false), options);
+      events.addEventListener('blur', clearMove, options);
+      events.addEventListener(
+        'keydown',
+        (event) => {
+          if (event.key !== 'Escape') return;
+          clearMove();
+          event.preventDefault();
+          event.stopPropagation();
+        },
+        options,
+      );
+      button.setPointerCapture(e.pointerId);
+      e.preventDefault();
+      e.stopPropagation();
+    };
+    const position = (e: PointerEvent) =>
+      start && e.pointerId === start.id
+        ? {
+            x: Math.round(Math.max(0, Math.min(start.maxX, start.x + (e.clientX - start.mouseX) / start.scale))),
+            y: Math.round(Math.max(0, Math.min(start.maxY, start.y + (e.clientY - start.mouseY) / start.scale))),
+          }
+        : undefined;
+    const stopMove = (e: PointerEvent, commit: boolean) => {
+      const pos = position(e);
+      if (!start || !pos) return;
+      const changed = pos.x !== start.x || pos.y !== start.y;
+      clearMove();
+      if (commit && changed) changeMember('Move Portal', p.id, (m) => Object.assign(m, pos));
+    };
+    const moveKey = (e: KeyboardEvent) => {
+      const delta = (
+        { ArrowLeft: [-12, 0], ArrowRight: [12, 0], ArrowUp: [0, -12], ArrowDown: [0, 12] } as Record<
+          string,
+          number[]
+        >
+      )[e.key];
+      if (!delta) return;
+      e.preventDefault();
+      e.stopPropagation();
+      changeMember('Move Portal', p.id, (m) => {
+        m.x = Math.max(0, m.x + delta[0]);
+        m.y = Math.max(0, m.y + delta[1]);
+      });
+    };
+    const action = async (fn: () => Promise<unknown>) => {
+      if (!composeGuard()) return;
+      try {
+        await fn();
+      } catch (e) {
+        setNotice(String(e));
+      }
+    };
+    return (
+      <Show when={def() && member()}>
+        <article
+          class="flint-portal"
+          aria-label={'Portal ' + def().title}
+          style={{
+            left:
+              'clamp(0px, ' +
+              (moving()?.x ?? member().x) +
+              'px, max(0px, 100% - min(' +
+              member().width +
+              'px, 100%)))',
+            top: 'clamp(0px, ' + (moving()?.y ?? member().y) + 'px, max(0px, 100% - 62px))',
+            width: member().width + 'px',
+          }}
+        >
+          <header>
+            <button
+              type="button"
+              aria-label="Move Portal"
+              disabled={host.readOnly()}
+              title="Drag or use the arrow keys to move"
+              class="portal-handle"
+              on:pointerdown={startMove}
+              on:lostpointercapture={clearMove}
+              onKeyDown={moveKey}
+            >
+              ⠿
+            </button>
+            <div>
+              <strong>{def().title}</strong>
+              <small>
+                {placement() ? (passive() ? 'Read-only' : 'Live source') : 'Unavailable'} ·{' '}
+                {host.source(target().documentId)?.title ?? target().documentId}
+              </small>
+            </div>
+            <button aria-label="Portal actions" aria-expanded={more()} onClick={() => setMore(!more())}>
+              ⋯
+            </button>
+            <button
+              aria-label={fold() ? 'Expand Portal' : 'Collapse Portal'}
+              onClick={() => {
+                if (composeGuard()) setFold(!fold());
+              }}
+            >
+              {fold() ? '+' : '−'}
+            </button>
+            <button
+              aria-label="Close Portal"
+              onClick={() => {
+                if (composeGuard()) setHidden(new Set([...hidden(), p.id]));
+              }}
+            >
+              ×
+            </button>
+          </header>
+          <Show when={more()}>
+            <nav class="portal-actions">
+              <button disabled={!placement()} onClick={() => void action(() => host.reveal(target()))}>
+                Open in Source
+              </button>
+              <button
+                disabled={!placement() || passive()}
+                onClick={() =>
+                  void action(async () => {
+                    if (await host.save(target().documentId)) setNotice('Source Document saved.');
+                  })
+                }
+              >
+                Save Source
+              </button>
+              <button
+                disabled={host.readOnly()}
+                onClick={() =>
+                  changeMember('Resize Portal', p.id, (m) => {
+                    m.width = m.width < 500 ? 520 : 340;
+                  })
+                }
+              >
+                {member().width < 500 ? 'Widen' : 'Narrow'}
+              </button>
+              <button
+                disabled={host.readOnly()}
+                onClick={() => {
+                  if (composeGuard()) {
+                    setRelink(p.id);
+                    setManager(true);
+                  }
+                }}
+              >
+                Relink
+              </button>
+              <button disabled={host.readOnly()} onClick={() => remove(p.id)}>
+                Remove from cluster
+              </button>
+            </nav>
+          </Show>
+          <Show when={!fold()}>
+            <div class="portal-body" data-portal-source={target().documentId}>
+              <Show
+                when={placement()}
+                keyed
+                fallback={
+                  <p>
+                    Source block unavailable.{' '}
+                    <button onClick={() => void load(target().documentId, target().locationHint)}>Retry</button>{' '}
+                    <button
+                      disabled={host.readOnly()}
+                      onClick={() => {
+                        setRelink(p.id);
+                        setManager(true);
+                      }}
+                    >
+                      Relink
+                    </button>
+                  </p>
+                }
+              >
+                {(pk) => (
+                  <Show
+                    when={passive()}
+                    fallback={
+                      <ParagraphOccurrence
+                        host={host}
+                        slot={p.id}
+                        sourceId={target().documentId}
+                        placement={pk}
+                        passive={false}
+                      />
+                    }
+                  >
+                    <ParagraphOccurrence
+                      host={host}
+                      slot={p.id}
+                      sourceId={target().documentId}
+                      placement={pk}
+                      passive={true}
+                    />
+                  </Show>
+                )}
+              </Show>
+            </div>
+          </Show>
+        </article>
+      </Show>
+    );
+  };
+  return (
+    <section ref={(el) => (layer = el)} class="flint-portals" aria-label="Document Portals">
+      <button
+        class="portal-launch"
+        aria-expanded={manager()}
+        onClick={() => {
+          if (composeGuard()) setManager(!manager());
+        }}
+      >
+        Portals
+      </button>
+      <Show when={manager()}>
+        <section class="portal-manager" aria-label="Portal clusters">
+          <header>
+            <strong>Portal clusters</strong>
+            <button aria-label="Close Portal manager" onClick={() => setManager(false)}>
+              ×
+            </button>
+          </header>
+          <Show when={library()} fallback={<p>Unsupported Portal library. The authored data is preserved.</p>}>
+            <label>
+              Cluster
+              <select
+                aria-label="Portal cluster"
+                value={clusterId()}
+                onChange={(e) => openCluster(e.currentTarget.value)}
+              >
+                <option value="">Choose cluster</option>
+                <For each={library()!.clusters}>{(c) => <option value={c.id}>{c.name}</option>}</For>
+              </select>
+            </label>
+            <div class="portal-inline">
+              <input
+                aria-label="New cluster name"
+                placeholder="New cluster name"
+                value={clusterName()}
+                onInput={(e) => setClusterName(e.currentTarget.value)}
+              />
+              <button disabled={!clusterName().trim() || host.readOnly()} onClick={newCluster}>
+                Create cluster
+              </button>
+            </div>
+            <Show when={cluster()}>
+              <div class="portal-inline">
+                <button
+                  onClick={() => {
+                    setHidden(new Set<string>());
+                    setManager(false);
+                  }}
+                >
+                  Show cluster
+                </button>
+                <button
+                  onClick={() => {
+                    openCluster('');
+                    setManager(false);
+                  }}
+                >
+                  Hide cluster
+                </button>
+              </div>
+              <fieldset disabled={host.readOnly()}>
+                <legend>{relink() ? 'Relink Portal' : 'Add a whole block'}</legend>
+                <label>
+                  Source
+                  <select
+                    aria-label="Portal source Document"
+                    value={sourceId()}
+                    onChange={(e) => {
+                      setSourceId(e.currentTarget.value);
+                      setBlock('');
+                      void load(sourceId());
+                    }}
+                  >
+                    <For each={host.documents()}>{(d) => <option value={d.id}>{d.title}</option>}</For>
+                  </select>
+                </label>
+                <label>
+                  Block
+                  <select
+                    aria-label="Portal source block"
+                    value={block() || choices()[0]?.placement}
+                    onChange={(e) => setBlock(e.currentTarget.value)}
+                  >
+                    <For each={choices()}>
+                      {(b, i) => (
+                        <option value={b.placement}>
+                          {i() + 1} · {b.excerpt}
+                        </option>
+                      )}
+                    </For>
+                  </select>
+                </label>
+                <Show when={!relink()}>
+                  <input
+                    placeholder="Portal title"
+                    aria-label="Portal title"
+                    value={title()}
+                    onInput={(e) => setTitle(e.currentTarget.value)}
+                  />
+                </Show>
+                <button disabled={!choices().length} onClick={attach}>
+                  {relink() ? 'Apply relink' : 'Add Portal'}
+                </button>
+              </fieldset>
+            </Show>
+            <Show when={library()!.definitions.length}>
+              <label>
+                Saved Portal
+                <select
+                  aria-label="Saved Portal"
+                  value={picked()}
+                  onChange={(e) => setPicked(e.currentTarget.value)}
+                >
+                  <option value="">Choose Portal</option>
+                  <For each={library()!.definitions}>{(d) => <option value={d.id}>{d.title}</option>}</For>
+                </select>
+              </label>
+              <div class="portal-inline">
+                <button
+                  disabled={
+                    !picked() ||
+                    !cluster() ||
+                    host.readOnly() ||
+                    cluster()!.members.some((m) => m.portalId === picked())
+                  }
+                  onClick={() =>
+                    update('Add Portal to cluster', (lib) => {
+                      const c = lib.clusters.find((c) => c.id === clusterId())!;
+                      c.members.push(newMember(picked(), c.members.length));
+                    })
+                  }
+                >
+                  Add to cluster
+                </button>
+                <button
+                  disabled={!picked() || host.readOnly()}
+                  onClick={() => {
+                    remove(picked(), true);
+                    setPicked('');
+                  }}
+                >
+                  Delete definition
+                </button>
+              </div>
+            </Show>
+          </Show>
+        </section>
+      </Show>
+      <For
+        each={
+          cluster()
+            ?.members.map((m) => m.portalId)
+            .filter((id) => !hidden().has(id)) ?? []
+        }
+      >
+        {(id) => <Panel id={id} />}
+      </For>
+      <Show when={notice()}>
+        <div class="portal-notice" role="status">
+          {notice()}{' '}
+          <button aria-label="Dismiss Portal notice" onClick={() => setNotice('')}>
+            ×
+          </button>
+        </div>
+      </Show>
+    </section>
+  );
+}

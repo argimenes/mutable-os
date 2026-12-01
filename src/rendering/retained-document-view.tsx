@@ -9,12 +9,12 @@ import { DocumentSessionContext } from "./document-session-context";
 
 /** A slot mounts once. Its generation cannot dispose a session moved elsewhere. */
 export function RetainedDocumentHost(props: {
-  ownerKey: string; slotKey: string; placement: string; selected: boolean;
+  kind?: "scrollspace"; sourceDocumentId?: string; ownerKey: string; slotKey: string; placement: string; selected: boolean;
   sharedRoot?: string; render(session: RetainedDocumentSession): JSX.Element;
 }) {
   const context = useReactiveView(), owner = useManagedWindowOwner(), store = context.editor.documentSessions!;
   const slot = document.createElement("div"); slot.style.display = "contents";
-  const lease = store.transfers.register({ kind: props.sharedRoot ? "managed-document" : "flint-tab",
+  const lease = store.transfers.register({ kind: props.kind ?? (props.sharedRoot ? "managed-document" : "flint-tab"),
     ownerKey: props.ownerKey, slotKey: props.slotKey, windowId: owner?.windowId ?? props.ownerKey,
     container: slot, get scrollport() {
       // The retained content is Flint's scroller; its annotation bar is a fixed
@@ -26,7 +26,7 @@ export function RetainedDocumentHost(props: {
     coordinates: context.coordinates!, selected: () => props.selected });
   let session!: RetainedDocumentSession;
   try { session = store.mount({
-    ownerKey: props.ownerKey, slotKey: props.slotKey, placement: props.placement,
+    ownerKey: props.ownerKey, slotKey: props.slotKey, placement: props.placement, sourceDocumentId: props.sourceDocumentId,
     windowId: owner?.windowId ?? props.ownerKey, coordinates: context.coordinates!,
     ...(props.sharedRoot ? { shared: { projection: context.projection, rootKey: props.sharedRoot } } : {}),
   }, session => {

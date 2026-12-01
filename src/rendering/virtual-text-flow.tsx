@@ -153,6 +153,15 @@ export function VirtualTextFlow(props: { parentKey: string; keys: readonly strin
       width = root.clientWidth;
     };
     untrack(measure);
+    if (scroll.closest('.persistent-space')) {
+      const moved = (event:Event) => {
+        const delta = (event as CustomEvent<number>).detail;
+        if (typeof delta === 'number') setMargin(value => value + delta);
+        else measure();
+      };
+      scroll.addEventListener('scrollspace-origin',moved);
+      onCleanup(()=>scroll.removeEventListener('scrollspace-origin',moved));
+    }
     const observer = new ResizeObserver(measure); observer.observe(scroll); observer.observe(root);
     const font = () => { virtual.measure(); measure(); };
     document.fonts?.addEventListener('loadingdone', font);

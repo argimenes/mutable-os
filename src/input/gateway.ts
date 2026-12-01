@@ -720,6 +720,9 @@ export class InputGateway {
     if (id !== "block.delete") return this.runCommand(id, resolved.nodeKey);
     if (event.cancelable) event.preventDefault();
     event.stopPropagation();
+    if (resolved.handle.root.closest('[data-portal-source]')) {
+      this.notice('Open in Source to delete this block.'); return;
+    }
     const target = this.blockDeleteTarget ? this.blockDeleteTarget(resolved.nodeKey) : resolved.nodeKey;
     if (!target) return;
     const fallback = this.focusFallback(target);
@@ -735,6 +738,9 @@ export class InputGateway {
     start: number,
     end: number,
   ): void {
+    if (handle.root.closest('[data-portal-source]')) {
+      this.notice('Open in Source to split this block.'); return;
+    }
     const reason = modeContinuationError(node.payload);
     if (reason) { this.notice(reason); return; }
     if (this.listInput.taskEnter?.(nodeKey, start, end)) return;

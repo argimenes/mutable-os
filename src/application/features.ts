@@ -1,3 +1,4 @@
+import {createPersistentSpaceFeature} from '../features/scrollspace/application';
 import {createPivotFeature} from '../features/pivot';
 import { createQuillFeature, type QuillPresentationHost } from './quill';
 import { createTeiImportFeature } from '../features/tei-import';
@@ -34,6 +35,7 @@ export function registerApplicationViews(editor: ReactiveEditor, presentation?: 
   registerCoreViews(editor, editor.features.documentFormats ? FormattedDocumentView : undefined);
   // Retain readability of saved placeholder windows even when shortcuts are off.
   editor.featureHost.activate(createDesktopPlaceholderFeature(editor));
+  if (editor.features.scrollspace && editor.features.persistentScrollspace && editor.features.nativeDocumentPersistence && editor.documentSessions) editor.featureHost.activate(createPersistentSpaceFeature(editor));
   if (editor.features.cardex) editor.featureHost.activate(createCardexFeature(editor));
   if (editor.features.thesis) editor.featureHost.activate(createThesisFeature(editor));
   if (editor.features.dialectic) editor.featureHost.activate(createDialecticFeature(editor));

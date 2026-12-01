@@ -16,6 +16,8 @@
 // BENCHMARK_WEB_RESOURCES=false disables G; BENCHMARK_WEB_SOURCE=1 mounts a captured web preview.
 // BENCHMARK_ACADEMIC_SOURCE=1 mounts an OCR source beside the measured native paragraph.
 // BENCHMARK_MUTABLE_CLIPBOARD=false selects legacy clipboard routing for comparison.
+// BENCHMARK_PORTALS=1 qualifies a whole-block Portal against two isolated native files.
+// BENCHMARK_FLINT_PORTALS=false verifies ordinary Flint without the Portal affordance.
 // BENCHMARK_FLINT_RECENTS=false disables recent-document navigation history for comparison.
 // BENCHMARK_LIST_PREFIX=1 additionally measures matched conversion in the intact native Document.
 // BENCHMARK_TASK_PREFIX=1 measures the full fresh task continuation and final conversion.
@@ -67,7 +69,7 @@ const proofPlugin={
  import '/src/demo/workspace-demo.css';
  ${measureObservers ? '(' + trackObservers.toString() + ')();' : ''}
  const openSession=async()=>{
- const session=new WorkspaceSession(materializeLocalWorkspace({type:'workspace-block',children:[]}),{features:{scrollspace:${process.env.SCROLLSPACE_FLAG !== '0'},semanticPivot:${process.env.BENCHMARK_PIVOT!=='false'},identityDomCharacterAddressing:${process.env.BENCHMARK_DOM_PRODUCTION==='1'?'window.__identityDom':process.env.BENCHMARK_IDENTITY_DOM!=='false'},residentCellBoundaries:${process.env.BENCHMARK_RESIDENT_CELLS!=='false'},compactCanonicalText:${process.env.BENCHMARK_COMPACT==='1'},glossGraphNavigation:${process.env.BENCHMARK_GLOSS_NAVIGATION!=='false'},glossArgumentExplorer:${process.env.BENCHMARK_GLOSS_ARGUMENT!=='false'},glossMermaidGraph:${process.env.BENCHMARK_GLOSS_MERMAID!=='false'},glossRelationshipAuthoring:${process.env.BENCHMARK_GLOSS_RELATIONSHIP_AUTHORING!=='false'},glossRelationships:${process.env.BENCHMARK_GLOSS_RELATIONSHIPS!=='false'},glossMode:${process.env.BENCHMARK_GLOSS!=='false'},scryProvisionalCells:${process.env.BENCHMARK_PROVISIONAL_SCRY!=='false'},autocompleteWorkstation:${process.env.BENCHMARK_AUTOCOMPLETE!=='false'},everydayWebResources:${process.env.BENCHMARK_EVERYDAY_WEB!=='false'},webResourceViewers:${process.env.BENCHMARK_WEB_RESOURCES!=='false'},deterministicAcademicResources:${process.env.BENCHMARK_DETERMINISTIC_ACADEMIC!=='false'},flintRecentDocuments:${process.env.BENCHMARK_FLINT_RECENTS!=='false'},webPublishing:${process.env.BENCHMARK_WEB_PUBLISHING!=='false'},applicationServices:${process.env.BENCHMARK_APPLICATION_SERVICES!=='false'},documentInterchange:${process.env.BENCHMARK_DOCUMENT_INTERCHANGE!=='false'},mutableClipboard:${process.env.BENCHMARK_MUTABLE_CLIPBOARD!=='false'},nativeDocumentPersistence:${!!process.env.BENCHMARK_VAULT_SIZE},nativeKnowledge:false,sqliteKnowledge:false,flintProbe:false,flintSceneChrome:true,annotationRangeEvents:${process.env.BENCHMARK_ANNOTATION_RANGE_EVENTS!=='false'},caretModes:${process.env.BENCHMARK_CARET_MODES!=='false'},standoffPropertyRendering:${process.env.BENCHMARK_STANDOFF_RENDERING!=='false'}}});
+ const session=new WorkspaceSession(materializeLocalWorkspace({type:'workspace-block',children:[]}),{features:{flintPortals:${process.env.BENCHMARK_FLINT_PORTALS!=='false'},persistentScrollspace:${process.env.BENCHMARK_SCROLLSPACE !== '1' && process.env.BENCHMARK_PERSISTENT_SPACE !== '0'},scrollspace:${process.env.SCROLLSPACE_FLAG !== '0'},semanticPivot:${process.env.BENCHMARK_PIVOT!=='false'},identityDomCharacterAddressing:${process.env.BENCHMARK_DOM_PRODUCTION==='1'?'window.__identityDom':process.env.BENCHMARK_IDENTITY_DOM!=='false'},residentCellBoundaries:${process.env.BENCHMARK_RESIDENT_CELLS!=='false'},compactCanonicalText:${process.env.BENCHMARK_COMPACT==='1'},glossGraphNavigation:${process.env.BENCHMARK_GLOSS_NAVIGATION!=='false'},glossArgumentExplorer:${process.env.BENCHMARK_GLOSS_ARGUMENT!=='false'},glossMermaidGraph:${process.env.BENCHMARK_GLOSS_MERMAID!=='false'},glossRelationshipAuthoring:${process.env.BENCHMARK_GLOSS_RELATIONSHIP_AUTHORING!=='false'},glossRelationships:${process.env.BENCHMARK_GLOSS_RELATIONSHIPS!=='false'},glossMode:${process.env.BENCHMARK_GLOSS!=='false'},scryProvisionalCells:${process.env.BENCHMARK_PROVISIONAL_SCRY!=='false'},autocompleteWorkstation:${process.env.BENCHMARK_AUTOCOMPLETE!=='false'},everydayWebResources:${process.env.BENCHMARK_EVERYDAY_WEB!=='false'},webResourceViewers:${process.env.BENCHMARK_WEB_RESOURCES!=='false'},deterministicAcademicResources:${process.env.BENCHMARK_DETERMINISTIC_ACADEMIC!=='false'},flintRecentDocuments:${process.env.BENCHMARK_FLINT_RECENTS!=='false'},webPublishing:${process.env.BENCHMARK_WEB_PUBLISHING!=='false'},applicationServices:${process.env.BENCHMARK_APPLICATION_SERVICES!=='false'},documentInterchange:${process.env.BENCHMARK_DOCUMENT_INTERCHANGE!=='false'},mutableClipboard:${process.env.BENCHMARK_MUTABLE_CLIPBOARD!=='false'},nativeDocumentPersistence:${!!process.env.BENCHMARK_VAULT_SIZE},nativeKnowledge:false,sqliteKnowledge:false,flintProbe:false,flintSceneChrome:true,annotationRangeEvents:${process.env.BENCHMARK_ANNOTATION_RANGE_EVENTS!=='false'},caretModes:${process.env.BENCHMARK_CARET_MODES!=='false'},standoffPropertyRendering:${process.env.BENCHMARK_STANDOFF_RENDERING!=='false'}}});
  const editor=session.editor;
  const bank=editor.commands.insert({type:'workspace-object-bank-block',children:[]},{kind:'at',parentKey:session.projection.state.rootKey,index:0});
  const {admitNative}=await import('/src/persistence/native-resource.ts');
@@ -94,10 +96,12 @@ const proofPlugin={
  `;},
  configureServer(server){server.middlewares.use(async(req,res,next)=>{if(req.url==='/__letter'){res.setHeader('Content-Type','application/json');res.end(fixture);return;}if(req.url!=='/__flint-integration')return next();res.setHeader('Content-Type','text/html');res.end(await server.transformIndexHtml(req.url,'<html><body><div id="root"></div><script type="module" src="/__flint-proof.js"></script></body></html>'));});}
 };
+const portalStorage=process.env.BENCHMARK_PORTALS==='1' ? await (await import('./qualify-flint-portals.mjs')).portalStorageFixture(profile) : undefined;
 const production=process.env.BENCHMARK_DOM_PRODUCTION==='1';
 const vite=production
   ? await (await import('../experiments/dom-addressing/production.mjs')).serveProduction(proofPlugin,fixture,profile)
-  : await createServer({plugins:[proofPlugin],server:{host:'127.0.0.1',port:0,hmr:false,watch:{ignored:()=>true}}});
+  : await createServer({plugins:[proofPlugin,...(portalStorage?[portalStorage.plugin]:[])],server:{host:'127.0.0.1',port:0,hmr:false,watch:{ignored:()=>true}}});
+if(portalStorage)await portalStorage.connect(vite);
 if(!production)await vite.listen();
 if (process.env.SCROLLSPACE_FIREFOX_MODULE) {
  try {
@@ -122,6 +126,7 @@ try{
  await wait("window.proof && document.querySelector('.flint-compact .reactive-standoff-flow')");
  const bind=`proof.root=proof.host.querySelector('.flint-application');proof.view=[...proof.editor.projections.values()].find(v=>v!==proof.session.projection);proof.text=Object.values(proof.view.state.nodes).filter(n=>n.viewType==='standoff-editor-block'&&proof.editor.mounts.get(n.key)).sort((a,b)=>b.inlineContent.length-a.inlineContent.length)[0];proof.mount=proof.editor.mounts.get(proof.text.key);proof.flow=proof.mount.root.querySelector('.reactive-standoff-flow')??proof.mount.root;proof.editor.focus.request(proof.text.key);proof.mount.restoreInlineSelection({anchor:100,head:100});`;
  await evaluate(bind);
+ if(process.env.BENCHMARK_FLINT_PORTALS==='false')assert.equal(await evaluate("!!proof.root.querySelector('.flint-portals')"),false);
  if(process.env.BENCHMARK_CELL_INVENTORY==='1')await evaluate(`(async()=>{
    const {liveDocumentEntities}=await import('/src/application/live-document-entities.ts');
    const root=proof.view.state.nodes[proof.view.state.rootKey];
@@ -273,6 +278,25 @@ try{
    const {enterScrollspace} = await import('./qualify-scrollspace.mjs');
    await enterScrollspace({evaluate,wait});
  }
+ if(process.env.BENCHMARK_PORTALS==='1') await (await import('./qualify-flint-portals.mjs')).preparePortals({evaluate,wait});
+ if (process.env.BENCHMARK_PERSISTENT_SPACE === '1') {
+   // Only discovery is stubbed here, as it is for the synthetic Explorer rows.
+   await evaluate(`{
+     const fetchOriginal=window.fetch;
+     window.fetch=(url,init)=>String(url)==='/api/scrollspace/list'
+       ? Promise.resolve(Response.json({Success:true,Data:{spaces:[]}})) : fetchOriginal(url,init);
+     proof.root.querySelector('.scrollspace-enter').click();
+   }`);
+   await wait("document.querySelector('.persistent-space .reactive-standoff-flow')");
+   await evaluate(`{
+     const s=proof.editor.documentSessions.sessions().find(s=>s.host.port?.kind==='scrollspace');
+     proof.view=s.projection;
+     proof.text=proof.view.nodeForPlacement(proof.text.placementKey);
+     proof.mount=proof.editor.mounts.get(proof.text.key);
+     proof.flow=proof.mount.focusElement;
+     proof.editor.focus.request(proof.text.key);proof.flow.focus();proof.mount.restoreInlineSelection({anchor:100,head:100});
+   }`);
+ }
  const scrollspaceComparison = process.env.SCROLLSPACE_COMPARE === '1';
  if (scrollspaceComparison) {
    const {monitorVaultRows}=await import('./qualify-scrollspace.mjs');
@@ -382,6 +406,7 @@ try{
  await evaluate(`for(let i=0;i<${[...burst].length};i++)proof.editor.repository.undo()`);
  assert.equal(await evaluate('proof.mount.captureText()'),before);
  console.log('Real Chrome character input and undo: passed');
+ if(process.env.BENCHMARK_PORTALS==='1') await (await import('./qualify-flint-portals.mjs')).qualifyPortals({evaluate,wait,send,sessionId,artifacts,storage:portalStorage});
  if (process.env.SCROLLSPACE_QUALIFY === '1') {
    const {qualifyScrollspace} = await import('./qualify-scrollspace.mjs');
    await qualifyScrollspace({evaluate,wait,send,sessionId,artifacts});

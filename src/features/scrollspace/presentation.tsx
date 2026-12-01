@@ -1,4 +1,4 @@
-import { createEffect, createSignal, onCleanup, Show } from 'solid-js';
+import { createEffect, createMemo, createSignal, untrack, onCleanup, onMount, Show } from 'solid-js';
 import type { RetainedDocumentSession } from '../../application/document-sessions';
 import type { ReactiveEditor } from '../../reactive-editor/editor';
 import type { CanvasCamera } from '../../reactive-editor/workspace-presentation';
@@ -6,14 +6,15 @@ import type { LocalCoordinates } from '../../runtime/local-coordinates';
 import { createCanvasInteractions } from '../canvas/interactions';
 import { drawDocumentOverview } from './overview';
 import './scrollspace.css';
+import type {SpaceSession} from './resource';
 
 /** All camera offsets are relative to the paper in world CSS pixels. The
  * scrollport itself is scaled so the browser and virtualiser agree on units. */
-export function createScrollspace(editor: ReactiveEditor, session: RetainedDocumentSession, outer?: LocalCoordinates) {
+export function createScrollspace(editor: ReactiveEditor, session: RetainedDocumentSession, outer?: LocalCoordinates, space?: SpaceSession, openFlint?: () => void) {
   const [requested, setActive] = createSignal(false);
   const eligible = () => session.host.port?.kind === 'flint-tab' &&
     !session.host.port.surfaceContainer;
-  const active = () => requested() && eligible();
+  const active = () => !!space || requested() && eligible();
   const [scale, setScale] = createSignal(1);
   const [notice, setNotice] = createSignal('');
   const [preview, setPreview] = createSignal<{ canvas: HTMLCanvasElement; zoom: number }>();
@@ -46,8 +47,11 @@ export function createScrollspace(editor: ReactiveEditor, session: RetainedDocum
     onCleanup(() => session.element.removeEventListener('compositionend', dismiss));
   });
   const input = createCanvasInteractions({
-    available: () => active() && !preview(), parentScale: outer?.scale, layout: () => ({ camera: camera(), placements: [] }),
-    camera: apply, bounds: () => {},
+    available: () => active() && !preview(), parentScale: outer?.scale, layout: () => {
+      const surface = space?.state().surfaces[0];
+      return {camera:camera(), placements:surface ? [{id:surface.id,bounds:{x:surface.x,y:surface.y,width:surface.width,height:1},objectId:surface.ref,order:0}] : []};
+    },
+    camera: apply, bounds: (_id, bounds) => space?.move(bounds.x,bounds.y),
   });
   createEffect(() => {
     const preview = input.previewCamera();
@@ -67,7 +71,16 @@ export function createScrollspace(editor: ReactiveEditor, session: RetainedDocum
   createEffect(() => { if (!active()) closePreview(false); });
   const toggle = () => {
     try {
-      if (!eligible()) return;
+      if (!eligible() && !space) return;
+      if (space) { editor.documentSessions!.presentations.check(session); openFlint?.(); return; }
+      if (editor.features.persistentScrollspace && editor.commandRegistry.owner('scrollspace.open')) {
+        editor.documentSessions!.presentations.check(session);
+        const root = session.projection.node(session.rootKey)!;
+        const documentId = (root.payload.metadata as {documentId?:string})?.documentId ?? root.payload.id;
+        void Promise.resolve(editor.commandRegistry.execute('scrollspace.open',{targetKey:root.key,args:{documentId, originSession:session.id}}))
+          .catch(error => setNotice(String(error)));
+        return;
+      }
       editor.documentSessions!.presentations.check(session);
       closePreview();
       const entering = !active();
@@ -171,6 +184,51 @@ export function createScrollspace(editor: ReactiveEditor, session: RetainedDocum
       });
     });
   };
+  if (space) onMount(() => {
+    let minX = 0, minY = 0, previousTop: number | undefined;
+    const world = paper.parentElement!;
+    const surface = createMemo(() => space.state().surfaces[0]);
+    const width = createMemo(() => surface()?.width);
+    createEffect(() => { const w=width(); if(w) paper.style.width = w+'px'; });
+    createEffect(() => {
+      const pos = input.previewBounds()?.bounds ?? surface();
+      if (!pos) return;
+      // Grow in integral chunks so fractional pointer samples cannot accumulate scroll rounding.
+      const nextX = Math.min(minX,Math.floor(pos.x/256)*256), nextY = Math.min(minY,Math.floor(pos.y/256)*256);
+      const left = nextX !== minX ? port.scrollLeft : 0, top = nextY !== minY ? port.scrollTop : 0;
+      world.style.paddingLeft = (800 + pos.x - nextX) + 'px';
+      const paddingTop=600 + pos.y - nextY;
+      world.style.paddingTop = paddingTop + 'px';
+      world.style.paddingRight = (800 + Math.max(0,-pos.x)) + 'px';
+      world.style.paddingBottom = (600 + Math.max(0,-pos.y)) + 'px';
+      world.style.setProperty('--space-origin-x',(800-nextX)+'px');
+      world.style.setProperty('--space-origin-y',(600-nextY)+'px');
+      if (minX !== nextX) port.scrollLeft = left + minX-nextX;
+      if (minY !== nextY) port.scrollTop = top + minY-nextY;
+      minX=nextX; minY=nextY;
+      if (previousTop === undefined)
+        untrack(()=>apply({zoom:scale(),x:(paper.offsetWidth-port.clientWidth)/2-pos.x,y:-32/scale()-pos.y}));
+      if (previousTop !== paddingTop) {
+        const delta=previousTop===undefined ? undefined : paddingTop-previousTop;
+        untrack(()=>port.dispatchEvent(new CustomEvent('scrollspace-origin',{detail:delta})));
+      }
+      previousTop=paddingTop;
+    });
+    createEffect(() => {
+      const grid=space.state().grid, z=scale();
+      const step=grid.spacing * 2 ** Math.round(Math.log2(32/(grid.spacing*z)));
+      world.dataset.grid=grid.style;
+      world.style.backgroundSize=step+'px '+step+'px';
+      const phase=grid.style==='dots' ? step/2 : 0;
+      world.style.backgroundPosition='calc(var(--space-origin-x) - '+phase+'px) calc(var(--space-origin-y) - '+phase+'px)';
+      world.style.setProperty('--grid-radius',(1/z)+'px');
+    });
+  });
+  const handle = () => space && <button class="space-move" type="button" title="Drag to move scroll. Arrow keys move one grid interval." aria-label="Move Scroll"
+    onPointerDown={event=>{const surface=space.state().surfaces[0]; if(surface)input.start(event,'move',surface.id);}}
+    onKeyDown={event=>{const p=space.state().surfaces[0], step=space.state().grid.spacing;
+      const delta:Record<string,number[]>={ArrowLeft:[-step,0],ArrowRight:[step,0],ArrowUp:[0,-step],ArrowDown:[0,step]};
+      if(p && delta[event.key]){event.preventDefault();event.stopPropagation();space.move(p.x+delta[event.key][0],p.y+delta[event.key][1]);}}}>⠿ Move scroll</button>;
   const controls = () => <>
     <Show when={active() && preview()}>{current =>
       <section class="scrollspace-overview" aria-label="Document overview">{current().canvas}</section>
@@ -180,7 +238,7 @@ export function createScrollspace(editor: ReactiveEditor, session: RetainedDocum
         <span>Document overview · {Math.max(.1,Math.round(preview()!.zoom * 1000) / 10)}%</span>
         <button type="button" class="scrollspace-resume" onClick={() => closePreview()}>Return to Editing</button>
       </>}>
-      <span>Scrollspace</span>
+      <Show when={!space}><span>Scrollspace</span></Show>
       <button type="button" aria-label="Zoom out" onClick={() => zoom(1 / 1.25)}>−</button>
       <button type="button" title="Reset to 100%" aria-label="Reset to 100%" onClick={() => zoom(1 / scale())}>{Math.round(scale() * 100)}%</button>
       <button type="button" aria-label="Zoom in" onClick={() => zoom(1.25)}>+</button>
@@ -188,9 +246,9 @@ export function createScrollspace(editor: ReactiveEditor, session: RetainedDocum
       <button type="button" onClick={() => fit(true)}>Fit Document</button>
       <button type="button" onClick={home}>Return to Scroll</button>
       </Show>
-      <button type="button" onClick={toggle}>Return to Flint</button>
+      <button type="button" onClick={toggle}>{space ? "Open in Flint" : "Return to Flint"}</button>
     </nav></Show>
     <Show when={notice()}><span role="status" class="scrollspace-notice">{notice()}</span></Show>
   </>;
-  return { active, eligible, toggle, preview, coordinates, attach, paper: (el: HTMLElement) => { paper = el; }, controls };
+  return { handle, active, eligible, toggle, preview, coordinates, attach, paper: (el: HTMLElement) => { paper = el; }, controls };
 }

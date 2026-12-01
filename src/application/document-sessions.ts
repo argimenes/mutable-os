@@ -53,6 +53,7 @@ export interface RetainedDocumentSession {
   readonly id: string;
   readonly projection: BlockTreeProjection;
   readonly rootKey: string;
+  readonly sourceDocumentId?: string;
   readonly ownsProjection: boolean;
   readonly host: DocumentHostBinding;
   readonly element: HTMLDivElement;
@@ -106,7 +107,7 @@ export class DocumentSessionStore {
   }
   async save(session: RetainedDocumentSession) {
     if (!session.current()) throw Error('Document session is disposed');
-    const root = session.projection.node(session.rootKey), id = (root?.payload.metadata as any)?.documentId ?? root?.payload.id;
+    const root = session.projection.node(session.rootKey), id = session.sourceDocumentId ?? (root?.viewType === "document-block" ? (root.payload.metadata as any)?.documentId ?? root.payload.id : undefined);
     const native = existingNativeDocumentSession(this.editor), location = id && native?.location(id);
     if (!native || !id || !location) throw Error('Choose a native Document destination in its original host before experimental transfer');
     this.saveError[1](undefined); return native.save(id, location);
@@ -114,7 +115,7 @@ export class DocumentSessionStore {
   get size() { return this.records.size; }
   sessions() { return [...this.records.values()].filter(record=>!record.released).map(record => record.session); }
 
-  mount(options: { ownerKey: string; slotKey: string; windowId: string; placement: string;
+  mount(options: { ownerKey: string; slotKey: string; windowId: string; placement: string; sourceDocumentId?: string;
     coordinates: LocalCoordinates; shared?: { projection: BlockTreeProjection; rootKey: string } },
     render: (session: RetainedDocumentSession) => void, owner: Owner | null = getOwner()): RetainedDocumentSession {
     if (!this.alive) throw Error("Document session store is disposed");
@@ -127,6 +128,7 @@ export class DocumentSessionStore {
     element.style.display = "contents";
     const session: RetainedDocumentSession = {
       id: `document-session:${crypto.randomUUID()}`, projection,
+      sourceDocumentId: options.sourceDocumentId,
       rootKey: options.shared?.rootKey ?? projection.state.rootKey, ownsProjection: !options.shared,
       host: new DocumentHostBinding(options.ownerKey, options.slotKey, options.windowId, options.coordinates),
       ownSurface: surface => this.transfers.surface(session, surface),

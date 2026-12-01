@@ -238,3 +238,17 @@ World coordinates and independently measured surface bounds allow strands to ext
 For cartography, preserve the current typographical overview and an explicit return to native editing. Later layers can consume cached, versioned summaries of titles, section boundaries and annotation concentrations, then entities, Claims, Relationships, Tethers, waypoints, Trails and evidence sources. Draw visible summaries at the chosen level of detail. Record source identity and the revision/index from which a summary was derived, and offer navigation back to the exact passage. Expensive indexing belongs to an explicit or existing independent indexing service. Neither a keystroke nor a zoom gesture should start it.
 
 **Decision requested for the next implementation.** Approve 2A as a self-contained milestone. For acceptance, open a Document in a new Space, move its paper, save the Space, close it, and reopen the same arrangement. A second Space can place the paper elsewhere. Typing in either reaches the same Document and its existing history; saving the arrangement writes only the chosen `.scroll`. Prove that ownership boundary before expanding the live-surface budget or enabling canonical recomposition.
+
+## Implementation authorisation and roadmap update
+
+Scrollspace now has its own Desktop application identity, window, Space tabs and `.scroll` Open/Save routes. Flint remains the canonical Document editor. A Space hosts a retained projection through the shared editor. Two Spaces can arrange the same source independently. Ordinary Flint Portals belong to a separately qualified track and can be used without opening Scrollspace. [Persistent Space implementation](SCROLLSPACE_PHASE_2A_IMPLEMENTATION_REPORT.md) · [Ordinary Flint Portals](PORTAL_PHASE_1_IMPLEMENTATION_REPORT.md)
+
+| Future milestone | Agreed design constraint |
+|---|---|
+| 2B, additional live surfaces | Require two-dimensional culling, pinned input ownership, cancellation, bounded warm views and the 1/10/100 distant-occurrence comparison before release. |
+| 3, finite notes | Start with block-boundary pagination and an unfurled fallback. Continue towards continuous editable paragraph fragmentation with native selection, standoff and composition across faces. |
+| 4–5, connections and sections | Provide independent visibility for original continuity, current canonical sequence, proposed sequence, authored Tethers, Liminal associations and formal relationships. Hiding a layer preserves its records. |
+| 5, Scroll Splicing | Keep stable section and cut identities and three separate sequences covering the historical cut, current source order and the author's proposal. Retain the scissors, movable dotted preview, ragged edge and optional Continuity Lines. Present a new block at an ambiguous cut as unassigned, with explicit placement in either neighbour. |
+| Future investigation, Standoff Transformation Semantics | Evaluate declarative, annotation-type-specific policies for order, adjacency, containment, range scope and conflict review. Compare continuous ranges with independent discontinuous segments. Check applicability to ordinary structural edits, splicing, reordering and TEI. Until qualified, unknown semantics require conservative preflight and conflict handling. Surviving segment IDs alone cannot establish that meaning survived a reorder. |
+
+The roadmap retains authored strand growth, Trails and semantic cartography as later milestones. The application name remains provisional.

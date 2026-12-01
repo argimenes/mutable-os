@@ -1,0 +1,68 @@
+import { afterEach, expect, it, vi } from 'vitest';
+import { decodeSpace, newSpace } from './manifest';
+import { spaceSession } from './resource';
+afterEach(() => vi.unstubAllGlobals());
+it('accepts an empty Space and refuses dangling identities, nonfinite coordinates and unsupported features', () => {
+  expect(decodeSpace(newSpace('Empty')).principalOccurrenceId).toBeUndefined();
+  const m = newSpace('Letters', 'id', 'letters/document.ink');
+  for (const value of [
+    { ...m, principalOccurrenceId: 'missing' },
+    { ...m, resources: [] },
+    { ...m, schemaVersion: 2 },
+    { ...m, document: {} },
+    { ...m, surfaces: [{ ...m.surfaces[0], x: Infinity }] },
+    { ...m, resources: [{ ...m.resources[0], locationHint: '../lost.ink' }] },
+  ])
+    expect(() => decodeSpace(value)).toThrow();
+});
+it('captures the saved state during I/O, rejects overlapping writes and preserves history when a save conflicts', async () => {
+  let respond!: (value: Response) => void;
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(
+      () =>
+        new Promise<Response>((resolve) => {
+          respond = resolve;
+        }),
+    ),
+  );
+  const s = spaceSession(newSpace('Letters', 'id')),
+    loc = { folder: '.', filename: 'Letters.scroll' };
+  s.move(-16, -24);
+  s.move(-16, -24);
+  const first = s.save(loc);
+  await expect(s.save(loc)).rejects.toThrow('progress');
+  s.move(-40, 10);
+  respond(Response.json({ Success: true, Data: { hash: 'saved-generation' } }));
+  await first;
+  expect(s.dirty()).toBe(true);
+  s.undo();
+  expect(s.dirty()).toBe(false);
+  s.redo();
+  expect(s.dirty()).toBe(true);
+  const conflict = s.save(loc);
+  respond(Response.json({ Success: false, Error: 'Conflict' }, { status: 409 }));
+  await expect(conflict).rejects.toThrow('Conflict');
+  expect(s.binding()?.hash).toBe('saved-generation');
+  s.undo();
+  s.undo();
+  expect(s.state().surfaces[0].x).toBe(0);
+});
+
+it('reconciles a published capture after a lost reply before saving intervening edits', async () => {
+  const m = newSpace('Letters', 'id'),
+    s = spaceSession(m),
+    location = { folder: '.', filename: 'Letters.scroll' };
+  const fetch = vi
+    .fn()
+    .mockRejectedValueOnce(new TypeError('Connection closed'))
+    .mockResolvedValueOnce(Response.json({ Success: true, Data: { manifest: m, hash: 'first' } }))
+    .mockResolvedValueOnce(Response.json({ Success: true, Data: { hash: 'second' } }));
+  vi.stubGlobal('fetch', fetch);
+  await expect(s.save(location)).rejects.toThrow('Connection closed');
+  s.move(64, -32);
+  await s.save(location);
+  expect(JSON.parse(fetch.mock.calls[2][1].body).expectedHash).toBe('first');
+  expect(s.dirty()).toBe(false);
+  expect(s.binding()?.hash).toBe('second');
+});

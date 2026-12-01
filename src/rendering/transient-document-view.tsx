@@ -27,6 +27,8 @@ export function TransientDocumentView(props: {
   remember(value: DocumentViewBookmark): void;
   selected?: boolean;
   flint?: boolean;
+  space?: import("../features/scrollspace/resource").SpaceSession;
+  openFlint?():void;
   registerScrollspace?(mode: ReturnType<typeof createScrollspace>): () => void;
 }) {
   const editor = props.editor, parent = useReactiveView();
@@ -121,14 +123,14 @@ export function TransientDocumentView(props: {
     releaseProjection?.();
     if (!session) editor.disposeView(projection);
   });
-  const spatial = props.flint && editor.features.scrollspace && session
-    ? createScrollspace(editor, session, parent.coordinates) : undefined;
+  const spatial = (props.flint || props.space) && editor.features.scrollspace && session
+    ? createScrollspace(editor, session, parent.coordinates, props.space, props.openFlint) : undefined;
   if (spatial && props.registerScrollspace) onCleanup(props.registerScrollspace(spatial));
   const coordinates = spatial?.coordinates ?? parent.coordinates;
   const content = () => <DocumentTabContext.Provider value={undefined}><BlockOutlet nodeKey={projection.state.rootKey} /></DocumentTabContext.Provider>;
   return <ReactiveViewProvider editor={editor} projection={projection} coordinates={coordinates} activity={parent.activity}>
     <section class="reactive-document-occurrence" classList={{ "scrollspace-active": spatial?.active(), "scrollspace-previewing": !!spatial?.preview() }} data-document-view={projection.viewId}>
-      <DocumentStyleBar scrollspace={spatial} editor={editor} scopeKey={projection.state.rootKey} />
+      <DocumentStyleBar scrollspace={props.space ? undefined : spatial} editor={editor} scopeKey={projection.state.rootKey} />
       <div class="reactive-document-occurrence__content" inert={!!spatial?.preview()} tabindex={spatial?.active() ? 0 : undefined}
         role={spatial?.active() ? 'region' : undefined}
         title={spatial?.active() ? 'Drag the background to pan. Alt-wheel zooms around the pointer.' : undefined}
@@ -137,7 +139,7 @@ export function TransientDocumentView(props: {
           spatial?.attach(host);
           onMount(() => onCleanup(editor.pointerSpotlight.mount(host, () => coordinates?.scale() ?? 1)));
         }}>
-        {spatial ? <div class="scrollspace-world"><div class="scrollspace-paper" ref={spatial.paper}>{content()}</div></div> : content()}
+        {spatial ? <div class="scrollspace-world"><div class="scrollspace-paper" ref={spatial.paper}>{spatial.handle()}{content()}</div></div> : content()}
       </div>
       {spatial?.controls()}
     </section>
