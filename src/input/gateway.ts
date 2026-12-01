@@ -720,6 +720,9 @@ export class InputGateway {
     if (id !== "block.delete") return this.runCommand(id, resolved.nodeKey);
     if (event.cancelable) event.preventDefault();
     event.stopPropagation();
+    if (resolved.handle.root.closest('[data-sticky-root]')?.getAttribute('data-sticky-root') === resolved.nodeKey) {
+      this.notice(noteMergeMessage); return;
+    }
     if (resolved.handle.root.closest('[data-portal-source]')) {
       this.notice('Open in Source to delete this block.'); return;
     }
@@ -743,6 +746,24 @@ export class InputGateway {
     }
     const reason = modeContinuationError(node.payload);
     if (reason) { this.notice(reason); return; }
+    if (handle.root.closest('[data-sticky-root]')?.getAttribute('data-sticky-root') === nodeKey) {
+      // The Drawer owns this note root. A new paragraph belongs inside it.
+      let continuation: PlacementKey | undefined;
+      const length = node.inlineContent.length - (end - start);
+      this.commands.boundedStructuralTransaction("Continue spatial note", () => {
+        if (end !== start) this.commands.replaceInlineRange(nodeKey,start,end,"");
+        if (start < length) {
+          continuation = this.commands.splitStandoff(nodeKey,start,undefined,start===0);
+          this.commands.move(continuation,{kind:"at", parentKey:nodeKey,index:0});
+        } else {
+          continuation=this.commands.insert({id:crypto.randomUUID(),type:"standoff-editor-block",text:""},
+            {kind:"at",parentKey:nodeKey,index:0});
+        }
+      });
+      const next=continuation && this.nodeForPlacement(continuation,node.viewId);
+      if(next)queueMicrotask(()=>this.focus.request(next.key,{reason:"continue-note",caret:"start"}));
+      return;
+    }
     if (this.listInput.taskEnter?.(nodeKey, start, end)) return;
     if (start === 0 && end === 0 && node.inlineContent.length === 0 && this.listInput.exitEmpty(nodeKey)) return;
     const resultingLength = node.inlineContent.length - (end - start);

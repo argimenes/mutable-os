@@ -1,3 +1,12 @@
+import { createStore } from 'solid-js/store';
+import type { RetainedDocumentSession } from '../../application/document-sessions';
+import { locateNote, registerNoteDesk } from './note-context';
+import { noteColours, type StickyPresentation } from './manifest';
+import { addFirstPageNote, addNote, associateNote } from '../liminal/commands';
+import { isPage } from '../liminal/model';
+import { noteRange } from '../liminal/anchors';
+import { StickyAssociation, passageParts } from './sticky-association';
+import { StickyLeaves } from './sticky-leaves';
 import { For, Show, createEffect, createMemo, createSignal, onCleanup, onMount, untrack } from 'solid-js';
 import type { ReactiveEditor } from '../../reactive-editor/editor';
 import { useReactiveView } from '../../reactive-editor/context';
@@ -13,6 +22,7 @@ type Row = VaultDiscovery['documents'][number];
 export function spaceViewState() {
   return {
     bookmarks: new Map<string, DocumentViewBookmark>(),
+    leafBookmarks: new Map<string, string>(),
     scrollPositions: new Map<string, number>(),
     heights: new Map<string, { width: number; height: number }>(),
     camera: undefined as { x: number; y: number; zoom: number } | undefined,
@@ -33,6 +43,7 @@ export function PopulatedSpace(props: {
   discover(): Promise<VaultDiscovery>;
   resolve(ref: SpaceResource): Promise<string | undefined>;
   dirty(id: string): boolean;
+  readOnly(id: string): boolean;
   ready(id: string, placement: string | undefined): void;
   notify(message: string): void;
   initialBookmark?: DocumentViewBookmark;
@@ -66,10 +77,37 @@ export function PopulatedSpace(props: {
   const records = createMemo(() => new Map(manifest().surfaces.map((s) => [s.id, s])));
   createEffect(() => {
     const known = records();
-    for (const cache of [bookmarks, scrollPositions, heights, previews, editorCounts]) {
+    for (const cache of [
+      bookmarks,
+      props.view.leafBookmarks,
+      scrollPositions,
+      heights,
+      previews,
+      editorCounts,
+    ]) {
       for (const id of cache.keys()) if (!known.has(id)) cache.delete(id);
     }
   });
+  const [papers, setPaper] = createStore<Record<string, RetainedDocumentSession | undefined>>({});
+  const [anchorOffsets, setAnchorOffset] = createStore<Record<string, number | undefined>>({});
+  const [relink, setRelink] = createSignal<string>();
+  const margins = () => props.editor.features.spatialMarginalia && props.editor.features.liminalSpaces;
+  const preferredPaper = (s: SpaceSurface) => {
+    const chosen = s.note && records().get(s.note.paperId);
+    return chosen?.type === 'document-scroll' && chosen.ref === s.ref
+      ? chosen
+      : manifest().surfaces.find((r) => r.type === 'document-scroll' && r.ref === s.ref);
+  };
+  function position(s: SpaceSurface) {
+    const n = s.note,
+      paper = n?.attachment === 'relative' && preferredPaper(s);
+    return n && paper
+      ? {
+          x: s.x + paper.x - n.paperX,
+          y: s.y + paper.y - n.paperY + (anchorOffsets[s.id] ?? n.anchorY) - n.anchorY,
+        }
+      : { x: s.x, y: s.y };
+  }
   const resources = createMemo(() => new Map(manifest().resources.map((r) => [r.ref, r])));
   const refFor = (s: SpaceSurface) => resources().get(s.ref)!;
   const discoveredById = createMemo(
@@ -90,18 +128,20 @@ export function PopulatedSpace(props: {
     return cached ? Math.max(160, cached.height * Math.max(1, cached.width / s.width)) : 640;
   }
   const h = (s: SpaceSurface) =>
-    s.type === 'resource-card'
-      ? 116
-      : s.presentation?.mode === 'constrained'
-        ? s.presentation.height
-        : naturalHeight(s);
+    s.note
+      ? Math.max(s.note.leafHeight, heights.get(s.id)?.height ?? 0)
+      : s.type === 'resource-card'
+        ? 116
+        : s.presentation?.mode === 'constrained'
+          ? s.presentation.height
+          : naturalHeight(s);
   const layout = createMemo(() => {
     extent();
     return manifest().surfaces.map((s) => ({
       id: s.id,
       objectId: s.ref,
       order: s.z,
-      bounds: { x: s.x, y: s.y, width: s.width, height: h(s) },
+      bounds: { ...position(s), width: s.width, height: h(s) },
     }));
   });
   const limits = createMemo(() => {
@@ -159,8 +199,9 @@ export function PopulatedSpace(props: {
     if (!s || (composing() && composing() !== id)) return;
     supersede();
     props.select(id);
-    camera(s.x - 32, s.y - 24, editing ? 1 : zoom());
-    if (editing && s.type === 'document-scroll') setPending(id);
+    const at = position(s);
+    camera(at.x - 32, at.y - 24, editing ? 1 : zoom());
+    if (editing && s.type !== 'resource-card') setPending(id);
   }
   function check(id: string) {
     const session = props.editor.documentSessions
@@ -176,13 +217,17 @@ export function PopulatedSpace(props: {
     bounds: (id, b) => {
       const s = records().get(id);
       if (!s) return;
-      if (b.x !== s.x || b.y !== s.y) space.move(b.x, b.y, id);
+      if (b.x !== position(s).x || b.y !== position(s).y) space.move(b.x, b.y, id);
       else if (
         b.width !== s.width ||
+        (s.note && b.height !== h(s)) ||
         (s.presentation?.mode === 'constrained' && b.height !== s.presentation.height)
       )
         space.update(id, 'Resize surface', {
           width: Math.round(Math.min(4096, Math.max(240, b.width))),
+          ...(s.note
+            ? { note: { ...s.note, leafHeight: Math.max(160, Math.min(1600, Math.round(b.height))) } }
+            : {}),
           ...(s.presentation?.mode === 'constrained'
             ? {
                 presentation: {
@@ -240,6 +285,167 @@ export function PopulatedSpace(props: {
     }
     return required;
   });
+  const liveNotes = createMemo(() => {
+    const ids = visible().filter((id) => records().get(id)?.note && margins());
+    const pins = [composing(), focused(), gesture(), pending()].filter(
+      (id): id is string => !!id && ids.includes(id),
+    );
+    return new Set(
+      zoom() < 0.5
+        ? pins
+        : [...new Set([...pins, props.active(), ...ids])]
+            .filter((id): id is string => !!id && ids.includes(id))
+            .slice(0, Math.max(4, pins.length)),
+    );
+  });
+  function place(paper: SpaceSurface, noteId: string, key?: string) {
+    const session = papers[paper.id];
+    const parts = session?.projection.noteSources?.entries(noteId);
+    const first = Object.entries(parts ?? {})[0];
+    const source = key ?? (first && session?.projection.nodesForContent(first[0])[0]?.key);
+    const part = first?.[1][0];
+    const element = source && props.editor.mounts.get(source)?.focusElement;
+    const marker =
+      element && part && element.querySelector('[data-liminal-segment="' + CSS.escape(part.id) + '"]');
+    const article = session?.element.closest('.space-sheet');
+    const top = article?.getBoundingClientRect().top;
+    const scale = (context.coordinates?.scale() ?? 1) * zoom();
+    const anchorY =
+      top !== undefined && element ? ((marker || element).getBoundingClientRect().top - top) / scale : 32;
+    const right = paper.x + paper.width + 28,
+      left = paper.x - 316;
+    const x = right + 288 <= viewport().x + viewport().width || left < viewport().x ? right : left;
+    let y = paper.y + anchorY;
+    for (const item of layout()
+      .filter((r) => records().get(r.id)?.note)
+      .sort((a, b) => a.bounds.y - b.bounds.y)) {
+      const b = item.bounds;
+      if (x < b.x + b.width + 8 && x + 288 > b.x && y < b.y + b.height + 12 && y + 220 > b.y)
+        y = b.y + b.height + 12;
+    }
+    const id = space.placeNote(
+      paper,
+      {
+        noteId,
+        paperId: paper.id,
+        paperX: paper.x,
+        paperY: paper.y,
+        anchorY,
+        passageId: part?.passage,
+        colour: 'butter',
+        attachment: source ? 'relative' : 'fixed',
+        connections: true,
+        leafHeight: 220,
+        continuation: 'cascading',
+      },
+      x,
+      y,
+    );
+    const v = viewport();
+    if (zoom() >= 0.5 && x >= v.x && x + 288 <= v.x + v.width && y >= v.y && y + 220 <= v.y + v.height) {
+      supersede();
+      props.select(id);
+      setPending(id);
+    } else reveal(id, true);
+  }
+  if (margins())
+    onCleanup(
+      registerNoteDesk(props.editor, props.owner, {
+        accepts: (source) =>
+          manifest().surfaces.some((s) => s.type === 'document-scroll' && refFor(s).resourceId === source),
+        project: (id, source, noteId) => {
+          const paper =
+            manifest().surfaces.find((s) => s.id === id && s.type === 'document-scroll') ??
+            manifest().surfaces.find((s) => s.type === 'document-scroll' && refFor(s).resourceId === source);
+          if (paper)
+            try {
+              place(paper, noteId);
+            } catch (e) {
+              props.notify(String(e));
+            }
+        },
+        relinking: (id) => {
+          const s = records().get(relink() ?? '');
+          return !!s && preferredPaper(s)?.id === id;
+        },
+        attach: (id, owner, selections) => {
+          const paper = records().get(id);
+          if (!paper || !papers[id]?.current()) return;
+          if (props.readOnly(refFor(paper).resourceId)) {
+            props.notify('This note’s source is read-only.');
+            return;
+          }
+          try {
+            const old = records().get(relink() ?? '');
+            if (old?.note) {
+              const session = papers[id]!;
+              const record = locateNote(
+                props.editor.repository.state,
+                session.projection.node(session.rootKey)!.placementKey,
+                old.note.noteId,
+              );
+              if (!record || record.owner !== owner.placementKey)
+                throw Error('Select a passage on the Page that owns this note.');
+              const target = session.projection.nodeForPlacement(record.placement);
+              if (!target) throw Error('The note is unavailable.');
+              const passageId = crypto.randomUUID();
+              associateNote(
+                props.editor,
+                owner,
+                record.edge,
+                target.key,
+                selections.map((s) => ({ ...s, passageId })),
+              );
+              space.update(old.id, 'Prefer passage', { note: { ...old.note, passageId, paperId: id } });
+              setRelink(undefined);
+              return;
+            }
+            const noteId = isPage(owner.viewType)
+              ? addNote(props.editor, owner, 'east', selections)
+              : addFirstPageNote(props.editor, owner, 'east', selections).id;
+            try {
+              place(paper, noteId, selections[0]?.key);
+            } catch (e) {
+              props.notify('Note created in Right notes. Use Show as Sticky Note to place it. ' + String(e));
+            }
+          } catch (e) {
+            props.notify(String(e));
+          }
+        },
+      }),
+    );
+  async function navigatePassage(s: SpaceSurface, associate = false) {
+    const paper = preferredPaper(s);
+    if (!paper) {
+      props.notify('Add its source as a scroll to locate the note’s passage.');
+      return;
+    }
+    setRelink(associate ? s.id : undefined);
+    reveal(paper.id, false);
+    const ticket = generation;
+    const current = () =>
+      alive && generation === ticket && props.active() === paper.id && records().has(s.id);
+    for (let i = 0; i < 120 && current() && !papers[paper.id]; i++) await new Promise(requestAnimationFrame);
+    const session = papers[paper.id];
+    if (!current() || !s.note || !session) return;
+    if (associate) {
+      props.notify('Select the new passage and choose Associate Sticky Note Here.');
+      return;
+    }
+    const part = passageParts(session, s.note)[0];
+    if (!part) {
+      props.notify('Passage unavailable. Use Associate… to link a selection on its owning Page.');
+      return;
+    }
+    await props.editor.focus.ensureRendered(part.key, current);
+    if (!current()) return;
+    const mount = props.editor.mounts.get(part.key),
+      r = noteRange(props.editor, part.key, part.id, s.note.noteId);
+    if (!mount || !r) return;
+    mount.root.scrollIntoView({ block: 'center', inline: 'nearest' });
+    props.editor.focus.request(part.key, { reason: 'sticky-referent', valid: current });
+    mount.restoreInlineSelection?.({ anchor: r.start, head: r.end });
+  }
   let frame = 0;
   function schedule() {
     if (!frame)
@@ -379,7 +585,12 @@ export function PopulatedSpace(props: {
         ? pk
         : undefined;
     });
-    const isLive = createMemo(() => admitted().has(p.id));
+    const isLive = createMemo(() => (s().note ? liveNotes().has(p.id) : admitted().has(p.id)));
+    const notePlacement = createMemo(() => {
+      const doc = livePlacement(),
+        n = s().note;
+      return doc && n && locateNote(props.editor.repository.state, doc, n.noteId)?.placement;
+    });
     createEffect(() => {
       if (s().type === 'resource-card' && !discovery()) void refresh();
     });
@@ -440,7 +651,7 @@ export function PopulatedSpace(props: {
         const old = heights.get(p.id);
         if (!old || old.width !== width || old.height !== height) {
           heights.set(p.id, { width, height });
-          sourceHeights.set(s().ref, { width, height });
+          if (!s().note) sourceHeights.set(s().ref, { width, height });
           changed((n) => n + 1);
         }
       });
@@ -456,7 +667,7 @@ export function PopulatedSpace(props: {
       props.select(p.id);
     };
     createEffect(() => {
-      const pk = placement();
+      const pk = s().note ? notePlacement() : placement();
       if (pending() !== p.id || !pk || !isLive()) return;
       const ticket = generation;
       queueMicrotask(async () => {
@@ -519,12 +730,15 @@ export function PopulatedSpace(props: {
         class="space-sheet"
         data-occurrence={p.id}
         data-kind={s().type}
+        data-colour={s().note?.colour}
+        data-note-id={s().note?.noteId}
         data-mode={s().presentation?.mode}
         data-selected={props.active() === p.id}
         data-live={isLive()}
         style={{
-          left: (b()?.x ?? s().x) - limits().left + 'px',
-          top: (b()?.y ?? s().y) - limits().top + 'px',
+          '--sticky-leaf-height': s().note ? s().note!.leafHeight + 'px' : undefined,
+          left: (b()?.x ?? position(s()).x) - limits().left + 'px',
+          top: (b()?.y ?? position(s()).y) - limits().top + 'px',
           width: (b()?.width ?? s().width) + 'px',
           'z-index': s().z,
           height:
@@ -549,7 +763,7 @@ export function PopulatedSpace(props: {
         onCompositionEnd={() => compose(undefined)}
       >
         <header>
-          <strong>{title(ref())}</strong>
+          <strong>{s().note ? 'Margin note' : title(ref())}</strong>
           <button
             class="space-grip"
             aria-label="Move Scroll"
@@ -568,8 +782,8 @@ export function PopulatedSpace(props: {
               if (d[e.key]) {
                 e.preventDefault();
                 space.move(
-                  s().x + d[e.key][0] * manifest().grid.spacing,
-                  s().y + d[e.key][1] * manifest().grid.spacing,
+                  position(s()).x + d[e.key][0] * manifest().grid.spacing,
+                  position(s()).y + d[e.key][1] * manifest().grid.spacing,
                   p.id,
                 );
               }
@@ -588,53 +802,160 @@ export function PopulatedSpace(props: {
           </Show>
         </header>
         <Show
-          when={s().type === 'document-scroll'}
+          when={s().note}
           fallback={
-            <section class="space-card">
-              <small>
-                Document · {availability()} {props.dirty(ref().resourceId) ? '· Unsaved source' : ''}
-              </small>
-              <button onClick={() => transform(p.id, 'scroll')}>Unfurl Document</button>
-            </section>
-          }
-        >
-          <Show
-            when={isLive()}
-            fallback={
-              <div class="space-lightweight">
-                {previews.get(p.id)}
-                <button class="space-overview-paper" onClick={() => reveal(p.id, true)}>
-                  Return to Editing
-                </button>
-              </div>
-            }
-          >
-            <div
-              class="space-local"
-              ref={(el) => {
-                local = el;
-                if (constrained())
-                  queueMicrotask(() => {
-                    el.scrollTop = scrollPositions.get(p.id) ?? 0;
-                  });
-              }}
-            >
+            <>
+              {' '}
               <Show
-                when={livePlacement()}
-                keyed
+                when={s().type === 'document-scroll'}
                 fallback={
-                  <div class="space-placeholder">
-                    {error() || (placement() ? 'Source Document unavailable' : 'Resolving source…')}{' '}
-                    <Show when={error() || placement()}>
-                      <button onClick={() => void refresh().then(() => recheck((n) => n + 1))}>
-                        Retry source resolution
+                  <section class="space-card">
+                    <small>
+                      Document · {availability()} {props.dirty(ref().resourceId) ? '· Unsaved source' : ''}
+                    </small>
+                    <button onClick={() => transform(p.id, 'scroll')}>Unfurl Document</button>
+                  </section>
+                }
+              >
+                <Show
+                  when={isLive()}
+                  fallback={
+                    <div class="space-lightweight">
+                      {previews.get(p.id)}
+                      <button class="space-overview-paper" onClick={() => reveal(p.id, true)}>
+                        Return to Editing
                       </button>
+                    </div>
+                  }
+                >
+                  <div
+                    class="space-local"
+                    ref={(el) => {
+                      local = el;
+                      if (constrained())
+                        queueMicrotask(() => {
+                          el.scrollTop = scrollPositions.get(p.id) ?? 0;
+                        });
+                    }}
+                  >
+                    <Show
+                      when={livePlacement()}
+                      keyed
+                      fallback={
+                        <div class="space-placeholder">
+                          {error() || (placement() ? 'Source Document unavailable' : 'Resolving source…')}{' '}
+                          <Show when={error() || placement()}>
+                            <button onClick={() => void refresh().then(() => recheck((n) => n + 1))}>
+                              Retry source resolution
+                            </button>
+                          </Show>
+                        </div>
+                      }
+                    >
+                      {(pk) => (
+                        <RetainedDocumentHost
+                          kind="scrollspace"
+                          ownerKey={props.owner}
+                          slotKey={p.id}
+                          placement={pk}
+                          selected={true}
+                          active={props.active() === p.id}
+                          sourceDocumentId={ref().resourceId}
+                          render={(session) => {
+                            setPaper(p.id, () => session);
+                            onCleanup(() => setPaper(p.id, undefined));
+                            onCleanup(session.host.useContentCoordinates(coordinates));
+                            // Mount changes are batched. Keystrokes in an existing row
+                            // neither enumerate DOM nodes nor recompute admission.
+                            const editors = new Set<string>();
+                            let frame = 0;
+                            function scheduleCount() {
+                              if (frame) return;
+                              frame = requestAnimationFrame(() => {
+                                frame = 0;
+                                if (editorCounts.get(p.id) === editors.size) return;
+                                editorCounts.set(p.id, editors.size);
+                                mountsChanged((n) => n + 1);
+                              });
+                            }
+                            onCleanup(
+                              props.editor.mounts.subscribe(
+                                (key, handle) => {
+                                  if (
+                                    !['standoff', 'native-text'].includes(handle.inputPolicy) ||
+                                    !session.projection.node(key)
+                                  )
+                                    return;
+                                  editors.add(key);
+                                  scheduleCount();
+                                },
+                                (key) => {
+                                  if (editors.delete(key)) scheduleCount();
+                                },
+                              ),
+                            );
+                            onCleanup(() => cancelAnimationFrame(frame));
+                            return (
+                              <TransientDocumentView
+                                editor={props.editor}
+                                placement={pk}
+                                selected={false}
+                                contentCoordinates={coordinates}
+                                bookmark={() => bookmarks.get(p.id)}
+                                remember={(v) => bookmarks.set(p.id, v)}
+                              />
+                            );
+                          }}
+                        />
+                      )}
                     </Show>
                   </div>
+                </Show>
+              </Show>
+            </>
+          }
+        >
+          {(getNote) => (
+            <Show
+              when={isLive()}
+              fallback={
+                <button onClick={() => reveal(p.id, true)}>
+                  {margins() ? 'Return to note' : 'Spatial marginalia disabled'}
+                </button>
+              }
+            >
+              <div class="sticky-links">
+                <StickyAssociation
+                  editor={props.editor}
+                  note={getNote()}
+                  article={() => article}
+                  session={() => papers[preferredPaper(s())?.id ?? '']}
+                  scale={coordinates.scale}
+                  invalidate={() => [position(s()).x, position(s()).y, s().width, preferredPaper(s())?.width]}
+                  align={(y) => {
+                    if (Math.abs((anchorOffsets[p.id] ?? getNote().anchorY) - y) > 0.5)
+                      setAnchorOffset(p.id, y);
+                  }}
+                  reveal={() => void navigatePassage(s())}
+                  relink={() => void navigatePassage(s(), true)}
+                />
+              </div>
+              <Show
+                when={notePlacement()}
+                keyed
+                fallback={
+                  <p class="sticky-unavailable">
+                    {error() ||
+                      (livePlacement()
+                        ? 'Owned note unavailable. Restore it in its Drawer.'
+                        : 'Resolving source…')}
+                  </p>
                 }
               >
                 {(pk) => (
                   <RetainedDocumentHost
+                    documentChrome={false}
+                    passive={props.readOnly(ref().resourceId)}
                     kind="scrollspace"
                     ownerKey={props.owner}
                     slotKey={p.id}
@@ -644,52 +965,22 @@ export function PopulatedSpace(props: {
                     sourceDocumentId={ref().resourceId}
                     render={(session) => {
                       onCleanup(session.host.useContentCoordinates(coordinates));
-                      // Mount changes are batched. Keystrokes in an existing row
-                      // neither enumerate DOM nodes nor recompute admission.
-                      const editors = new Set<string>();
-                      let frame = 0;
-                      function scheduleCount() {
-                        if (frame) return;
-                        frame = requestAnimationFrame(() => {
-                          frame = 0;
-                          if (editorCounts.get(p.id) === editors.size) return;
-                          editorCounts.set(p.id, editors.size);
-                          mountsChanged((n) => n + 1);
-                        });
-                      }
-                      onCleanup(
-                        props.editor.mounts.subscribe(
-                          (key, handle) => {
-                            if (
-                              !['standoff', 'native-text'].includes(handle.inputPolicy) ||
-                              !session.projection.node(key)
-                            )
-                              return;
-                            editors.add(key);
-                            scheduleCount();
-                          },
-                          (key) => {
-                            if (editors.delete(key)) scheduleCount();
-                          },
-                        ),
-                      );
-                      onCleanup(() => cancelAnimationFrame(frame));
                       return (
-                        <TransientDocumentView
+                        <StickyLeaves
                           editor={props.editor}
-                          placement={pk}
-                          selected={false}
-                          contentCoordinates={coordinates}
-                          bookmark={() => bookmarks.get(p.id)}
-                          remember={(v) => bookmarks.set(p.id, v)}
+                          session={session}
+                          note={getNote()}
+                          scale={coordinates.scale}
+                          bookmark={() => props.view.leafBookmarks.get(p.id)}
+                          remember={(id) => props.view.leafBookmarks.set(p.id, id)}
                         />
                       );
                     }}
                   />
                 )}
               </Show>
-            </div>
-          </Show>
+            </Show>
+          )}
         </Show>
         <button
           class="space-resize"
@@ -710,6 +1001,10 @@ export function PopulatedSpace(props: {
     if (!s || !Number.isFinite(value)) return;
     if (field === 'width')
       space.update(s.id, 'Resize width', { width: Math.max(240, Math.min(4096, value)) });
+    else if (s.note)
+      space.update(s.id, 'Resize leaf', {
+        note: { ...s.note, leafHeight: Math.max(160, Math.min(1600, value)) },
+      });
     else
       space.update(s.id, 'Resize height', {
         presentation: { mode: 'constrained', height: Math.max(120, Math.min(16000, value)) },
@@ -820,7 +1115,9 @@ export function PopulatedSpace(props: {
             ref={port}
             onScroll={schedule}
             onPointerDown={(e) => {
-              if (!(e.target as Element).closest('.space-sheet')) input.start(e, 'pan');
+              // Menus mounted in the application overlay bubble through their Solid owner.
+              if (port.contains(e.target as Node) && !(e.target as Element).closest('.space-sheet'))
+                input.start(e, 'pan');
             }}
             onDragOver={(e) => {
               if (e.dataTransfer?.types.includes('application/x-mutable-resource')) e.preventDefault();
@@ -878,12 +1175,86 @@ export function PopulatedSpace(props: {
                         onChange={(e) => size('width', e.currentTarget.valueAsNumber)}
                       />
                     </label>
-                    <Show when={s().presentation?.mode === 'constrained'}>
+                    <Show when={s().note}>
+                      {(n) => (
+                        <>
+                          <label>
+                            Paper colour{' '}
+                            <select
+                              value={n().colour}
+                              onChange={(e) =>
+                                space.update(s().id, 'Change paper colour', {
+                                  note: {
+                                    ...n(),
+                                    colour: e.currentTarget.value as StickyPresentation['colour'],
+                                  },
+                                })
+                              }
+                            >
+                              <For each={noteColours}>{(c) => <option value={c}>{c}</option>}</For>
+                            </select>
+                          </label>
+                          <label>
+                            Continuation{' '}
+                            <select
+                              value={n().continuation}
+                              onChange={(e) =>
+                                space.update(s().id, 'Change continuation', {
+                                  note: {
+                                    ...n(),
+                                    continuation: e.currentTarget.value as StickyPresentation['continuation'],
+                                  },
+                                })
+                              }
+                            >
+                              <option value="cascading">Cascading leaves</option>
+                              <option value="front-and-back">Front and back</option>
+                            </select>
+                          </label>
+                          <label>
+                            Placement{' '}
+                            <select
+                              value={n().attachment}
+                              onChange={(e) => {
+                                const at = position(s()),
+                                  paper = preferredPaper(s());
+                                space.update(s().id, 'Change note attachment', {
+                                  ...at,
+                                  note: {
+                                    ...n(),
+                                    attachment: e.currentTarget.value as StickyPresentation['attachment'],
+                                    paperX: paper?.x ?? n().paperX,
+                                    paperY: paper?.y ?? n().paperY,
+                                    anchorY: anchorOffsets[s().id] ?? n().anchorY,
+                                  },
+                                });
+                              }}
+                            >
+                              <option value="relative">Follow passage</option>
+                              <option value="fixed">Fixed on Space</option>
+                            </select>
+                          </label>
+                          <label>
+                            <input
+                              type="checkbox"
+                              checked={n().connections}
+                              onChange={(e) =>
+                                space.update(s().id, 'Show connection', {
+                                  note: { ...n(), connections: e.currentTarget.checked },
+                                })
+                              }
+                            />{' '}
+                            Show connection
+                          </label>
+                        </>
+                      )}
+                    </Show>
+                    <Show when={s().note || s().presentation?.mode === 'constrained'}>
                       <label>
                         Height{' '}
                         <input
                           type="number"
-                          value={h(s())}
+                          value={s().note?.leafHeight ?? h(s())}
                           onChange={(e) => size('height', e.currentTarget.valueAsNumber)}
                         />
                       </label>
@@ -893,11 +1264,13 @@ export function PopulatedSpace(props: {
                         {s().presentation?.mode === 'constrained' ? 'Unfurl scroll' : 'Constrain scroll'}
                       </button>
                     </Show>
-                    <button
-                      onClick={() => transform(s().id, s().type === 'resource-card' ? 'scroll' : 'card')}
-                    >
-                      {s().type === 'resource-card' ? 'Unfurl Document' : 'Make resource card'}
-                    </button>
+                    <Show when={!s().note}>
+                      <button
+                        onClick={() => transform(s().id, s().type === 'resource-card' ? 'scroll' : 'card')}
+                      >
+                        {s().type === 'resource-card' ? 'Unfurl Document' : 'Make resource card'}
+                      </button>
+                    </Show>
                     <button
                       onClick={() =>
                         space.update(s().id, 'Bring forward', {
@@ -917,6 +1290,7 @@ export function PopulatedSpace(props: {
                       Send backward
                     </button>
                     <button
+                      disabled={!!s().note}
                       onClick={() =>
                         space.change('Set principal', {
                           ...manifest(),

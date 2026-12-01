@@ -1,5 +1,5 @@
 import { createSignal } from 'solid-js';
-import { decodeSpace, type SpaceSurface, type SpaceManifest } from './manifest';
+import { decodeSpace, type StickyPresentation, type SpaceSurface, type SpaceManifest } from './manifest';
 import { vaultPath, type VaultLocation } from '../../application/document-vault';
 
 async function request(action: string, body: unknown, signal?: AbortSignal) {
@@ -61,7 +61,12 @@ export function spaceSession(manifest: SpaceManifest, file?: { location: VaultLo
       );
     x = snap(x);
     y = snap(y);
-    if (x !== paper.x || y !== paper.y) update(id, 'Move Scroll', { x, y });
+    if (x !== paper.x || y !== paper.y || paper.note?.attachment === 'relative')
+      update(id, paper.note ? 'Move sticky note' : 'Move Scroll', {
+        x,
+        y,
+        ...(paper.note ? { note: { ...paper.note, attachment: 'fixed' } } : {}),
+      });
   }
   function update(id: string, label: string, patch: Partial<Omit<SpaceSurface, 'id' | 'ref'>>) {
     const m = state();
@@ -103,6 +108,30 @@ export function spaceSession(manifest: SpaceManifest, file?: { location: VaultLo
       ...m,
       resources: existing ? m.resources : [...m.resources, resource],
       surfaces: [...m.surfaces, surface],
+    });
+    return id;
+  }
+  function placeNote(paper: SpaceSurface, note: StickyPresentation, x: number, y: number) {
+    const m = state();
+    if (!m.surfaces.some((s) => s.id === paper.id && s.type === 'document-scroll'))
+      throw Error('The source paper has closed.');
+    const id = crypto.randomUUID();
+    change('Place sticky note', {
+      ...m,
+      schemaVersion: 3,
+      surfaces: [
+        ...m.surfaces,
+        {
+          id,
+          type: 'sticky-note',
+          ref: paper.ref,
+          x: Math.round(x),
+          y: Math.round(y),
+          width: 288,
+          z: m.surfaces.reduce((max, s) => Math.max(max, s.z), 0) + 1,
+          note,
+        },
+      ],
     });
     return id;
   }
@@ -178,6 +207,7 @@ export function spaceSession(manifest: SpaceManifest, file?: { location: VaultLo
     move,
     update,
     addOccurrence,
+    placeNote,
     remove,
     binding,
     dirty: () => state() !== saved(),

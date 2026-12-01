@@ -8,7 +8,9 @@ Every full paper enters a Space unfurled. Its width is authored and its height f
 
 The proposed synoptic Traversal of a Trail brings all participating Documents into one Space as complete papers. It highlights Waypointed blocks, subdues surrounding material and shows connecting jottings. Hover or keyboard focus can reveal or emphasise an attached block. A Trail can also be traversed sequentially.
 
-Spatial marginalia, finite sticky-note leaves, reversible and cascading note continuation, Tethers, Scroll Splicing, ragged cut edges, Continuity Lines, historical, canonical and proposed sequences, Standoff Transformation Semantics, orthogonal strand growth, authored junctions, Trails and Traversals, and Semantic Cartography await separate authorisation. Editable partial passages and editable cross-block Sections require a qualified command boundary.
+Phase 3 adds live Liminal note occurrences, cascading leaves and reversible continuation at authored paragraph boundaries. A paragraph taller than a leaf opens unfurled for native editing. [Spatial Marginalia implementation](SCROLLSPACE_PHASE_3_SPATIAL_MARGINALIA_REPORT.md) · [Finite note surfaces and fragmentation findings](FINITE_NOTE_SURFACES_AND_PAGINATION_REPORT.md)
+
+The subsequent milestones remain Phase 4 **Tethers**, Phase 5 **Scroll Splicing**, Phase 6 **Orthogonal strand growth**, Phase 7 **Trails and Traversals**, and Phase 8 **Semantic Cartography**. Standoff Transformation Semantics is a prerequisite investigation for canonical recomposition. Editable partial passages and cross-block Sections require a qualified command boundary.
 
 ## Original investigation
 

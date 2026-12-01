@@ -179,3 +179,32 @@
 .space-lightweight {display:grid;position:relative;min-height:0;flex:1}
 .space-lightweight canvas {position:absolute;inset:0;width:100%;height:100%}
 .space-lightweight button {position:relative;justify-self:start}
+
+.space-sheet[data-kind=sticky-note] {
+  --leaf-paper:#f7e9ae;
+  background:var(--leaf-paper);border:1px solid color-mix(in srgb,var(--leaf-paper),#685c43 22%);
+  border-radius:2px 3px 6px 2px;box-shadow:1px 3px 6px #443b272b;
+}
+.space-sheet[data-colour=sage]{--leaf-paper:#dbe7cc}
+.space-sheet[data-colour=rose]{--leaf-paper:#f2d5d1}
+.space-sheet[data-colour=sky]{--leaf-paper:#d4e5ea}
+.space-sheet[data-colour=lilac]{--leaf-paper:#e5ddef}
+.space-sheet[data-kind=sticky-note]>header{background:transparent;border:0;height:25px;min-height:25px;padding:2px 10px;position:relative}
+.space-sheet[data-kind=sticky-note]>header strong {font:italic 13px Georgia,serif;color:#554f41}
+.sticky-links{display:flex;gap:8px;padding:0 12px;height:19px;align-items:center}
+.sticky-links button,.sticky-writing footer button {cursor:pointer;border:0;background:transparent;color:#594f40;padding:0 2px;font-size:11px}
+.sticky-links button:hover,.sticky-writing footer button:hover{text-decoration:underline}
+.sticky-link{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none}
+.sticky-link path{fill:none;stroke:#84745a;stroke-width:1;stroke-dasharray:3 3;vector-effect:non-scaling-stroke}
+.sticky-link[data-hot=true] path{stroke:#665136;stroke-width:1.8;stroke-dasharray:none}
+.space-sheet[data-linked-focus]{outline:2px solid #917954;outline-offset:2px}
+.sticky-writing{padding:4px 14px 5px;color:#312e28}
+.sticky-content{position:relative;display:flow-root}
+.sticky-content .reactive-standoff-block{padding:0;margin:0;border:0;background:transparent}
+.sticky-content .reactive-standoff-surface{margin:0 0 7px;padding:0;min-height:22px;background:transparent}
+.sticky-content .reactive-standoff-flow{font:16px/1.42 Georgia,serif;min-height:22px;white-space:pre-wrap;overflow-wrap:anywhere}
+.sticky-writing[data-finite=true] :is(.sticky-aperture,.sticky-cut){overflow:clip}
+.sticky-writing footer{display:flex;align-items:center;justify-content:flex-end;gap:7px;height:27px;color:#655e51;font:11px system-ui}
+.sticky-writing footer span{margin-right:auto}
+.space-sheet[data-kind=sticky-note]:has([data-stack=true]) {box-shadow:2px 3px var(--leaf-paper),2px 4px #a6a18f,4px 6px var(--leaf-paper),4px 7px #b2ac97,4px 9px 8px #332b2026}
+.space-sheet[data-kind=sticky-note]:has(.sticky-writing[data-finite=true]){height:var(--sticky-leaf-height)}

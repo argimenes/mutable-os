@@ -38,6 +38,9 @@ export function NoteMarkers(props: {editor: ReactiveEditor; source: BlockNode; a
         button.type = 'button';
         button.className = 'liminal-marker';
         button.dataset.inlineMarker = '';
+        button.dataset.liminalTarget = note;
+        button.dataset.liminalSegment = id;
+        button.dataset.liminalPassage = String(p.passageId ?? id);
         button.contentEditable = 'false';
         button.onpointerdown = event => event.stopPropagation();
         button.onkeydown = event => {
@@ -80,6 +83,12 @@ export function NoteMarkers(props: {editor: ReactiveEditor; source: BlockNode; a
       button.remove(); buttons.delete(id); changed = true;
     }
     if (changed) props.invalidate();
+    // Rebased text can move a marker on the same line without changing its
+    // neighbouring cell or the element's observed size.
+    if (editor.features.spatialMarginalia && buttons.size && flow.closest('.space-sheet')) {
+      editor.repository.state.contents[source.contentKey]?.inlineRevision;
+      flow.dispatchEvent(new CustomEvent('sticky-marker-layout', { bubbles: true, detail: source.key }));
+    }
   });
   onCleanup(() => {
     clear();

@@ -1267,7 +1267,7 @@ export class TreeCommands {
     return decoded.rootPlacementKey;
   }
 
-  splitStandoff(key: NodeKey | PlacementKey, index: number, checked?: boolean): PlacementKey {
+  splitStandoff(key: NodeKey | PlacementKey, index: number, checked?: boolean, allowNoteStart = false): PlacementKey {
     const state = this.current(true);
     const placementKey = this.placementKey(key, state);
     const placement = state.placements[placementKey];
@@ -1278,7 +1278,7 @@ export class TreeCommands {
       throw new TreeCommandError("Only Standoff content can be split");
     }
     if(content.compactInline&&(this.pending?.local?.referenceCount(content.key)??this.repository.contentReferenceCount(content.key))>1)throw new TreeCommandError('Detach shared content before splitting its structure');
-    if (!Number.isInteger(index) || index <= 0 || index >= contentLength(content)) {
+    if (!Number.isInteger(index) || index < 0 || (index === 0 && !(allowNoteStart && isNote(content.payload))) || index >= contentLength(content)) {
       throw new TreeCommandError("Boundary splits use ordinary before/after insertion");
     }
     const location = this.location(placementKey,state);

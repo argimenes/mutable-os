@@ -1,14 +1,30 @@
 // Wire format shared by the confined store and the application.
+export const noteColours = ['butter', 'sage', 'rose', 'sky', 'lilac'] as const;
+export interface StickyPresentation {
+  noteId: string;
+  paperId: string;
+  colour: (typeof noteColours)[number];
+  leafHeight: number;
+  continuation: 'cascading' | 'front-and-back';
+  attachment: 'fixed' | 'relative';
+  connections: boolean;
+  passageId?: string;
+  // Authored origin of the preferred source paper and initial passage ordinate.
+  paperX: number;
+  paperY: number;
+  anchorY: number;
+}
 export interface SpaceManifest {
   kind: 'mutable-scrollspace';
-  schemaVersion: 2;
+  schemaVersion: 2 | 3;
   spaceId: string;
   title: string;
   principalOccurrenceId?: string;
   resources: { ref: string; kind: 'document'; resourceId: string; locationHint?: string }[];
   surfaces: {
     id: string;
-    type: 'document-scroll' | 'resource-card';
+    type: 'document-scroll' | 'resource-card' | 'sticky-note';
+    note?: StickyPresentation;
     presentation?: { mode: 'unfurled' } | { mode: 'constrained'; height: number };
     ref: string;
     x: number;
@@ -44,7 +60,7 @@ export function decodeSpace(value: unknown): SpaceManifest {
   ]);
   if (
     value.kind !== 'mutable-scrollspace' ||
-    ![1, 2].includes(value.schemaVersion) ||
+    ![1, 2, 3].includes(value.schemaVersion) ||
     !name(value.spaceId) ||
     !name(value.title)
   )
@@ -85,11 +101,43 @@ export function decodeSpace(value: unknown): SpaceManifest {
       'y',
       'width',
       'z',
-      ...(value.schemaVersion === 2 ? ['presentation'] : []),
+      ...(value.schemaVersion >= 2 ? ['presentation'] : []),
+      ...(value.schemaVersion === 3 && surface.type === 'sticky-note' ? ['note'] : []),
     ]);
     if (occurrences.has(surface.id)) throw Error('Duplicate occurrence identity.');
     occurrences.add(surface.id);
-    if (value.schemaVersion === 2 && surface.type === 'document-scroll') {
+    if (surface.type === 'sticky-note') {
+      const n = surface.note;
+      fields(n, [
+        'noteId',
+        'paperId',
+        'colour',
+        'leafHeight',
+        'continuation',
+        'attachment',
+        'connections',
+        'passageId',
+        'paperX',
+        'paperY',
+        'anchorY',
+      ]);
+      if (
+        value.schemaVersion !== 3 ||
+        !name(n.noteId) ||
+        !name(n.paperId) ||
+        !noteColours.includes(n.colour) ||
+        !['cascading', 'front-and-back'].includes(n.continuation) ||
+        !['relative', 'fixed'].includes(n.attachment) ||
+        typeof n.connections !== 'boolean' ||
+        !Number.isFinite(n.leafHeight) ||
+        n.leafHeight < 160 ||
+        n.leafHeight > 1600 ||
+        ![n.paperX, n.paperY, n.anchorY].every(coordinate) ||
+        (n.passageId !== undefined && !name(n.passageId))
+      )
+        throw Error('Invalid spatial note.');
+    }
+    if (value.schemaVersion >= 2 && surface.type === 'document-scroll') {
       const mode = surface.presentation;
       fields(mode, mode?.mode === 'constrained' ? ['mode', 'height'] : ['mode']);
       if (
@@ -106,7 +154,8 @@ export function decodeSpace(value: unknown): SpaceManifest {
     if (
       !(
         surface.type === 'document-scroll' ||
-        (value.schemaVersion === 2 && surface.type === 'resource-card')
+        (value.schemaVersion >= 2 && surface.type === 'resource-card') ||
+        (value.schemaVersion === 3 && surface.type === 'sticky-note')
       ) ||
       !name(surface.id) ||
       !refs.has(surface.ref) ||
@@ -119,7 +168,7 @@ export function decodeSpace(value: unknown): SpaceManifest {
   }
   if (
     value.principalOccurrenceId !== undefined &&
-    !value.surfaces.some((p) => p.id === value.principalOccurrenceId)
+    !value.surfaces.some((p) => p.id === value.principalOccurrenceId && p.type !== 'sticky-note')
   )
     throw Error('Missing principal occurrence.');
   fields(value.grid, ['style', 'spacing', 'snap']);

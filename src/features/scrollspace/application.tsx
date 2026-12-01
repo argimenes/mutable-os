@@ -138,7 +138,7 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
         const file = await readSpace(location, life.signal);
         if (!current() || life.signal.aborted) return;
         if(!editor.features.populatedSpaces && (file.manifest.surfaces.length>1 ||
-          file.manifest.surfaces.some(s=>s.type==='resource-card' || s.presentation?.mode==='constrained')))
+          file.manifest.surfaces.some(s=>s.type!=='document-scroll' || s.presentation?.mode==='constrained')))
           throw Error('Enable populated Spaces to open this arrangement.');
         const id = file.manifest.spaceId;
         if (rows.filter((row) => row.spaceId === id).length > 1)
@@ -828,7 +828,7 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
                       verify={async row=>{const hash=row.byteHash??row.baseline?.nativeHash;
                         if(!hash)throw Error('Source has no verified baseline. Refresh resources.');
                         await native.verifySelected(row.location,{resourceId:row.resourceId,byteHash:hash},controller.signal);}}
-                      discover={()=>discover(tab,true)} resolve={ref=>admit(tab,ref)} dirty={referencedDirty}
+                      discover={()=>discover(tab,true)} resolve={ref=>admit(tab,ref)} dirty={referencedDirty} readOnly={id=>native.sourceReadOnly(id)}
                       ready={(id,pk)=>setPlacements(old=>{if(old.has(id)&&old.get(id)===pk)return old;return new Map(old).set(id,pk);})}
                       initialBookmark={tab.bookmark} openFlint={openFlint} notify={notify}/></Show>
                   </main>

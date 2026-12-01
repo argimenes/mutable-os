@@ -9,7 +9,7 @@ import { DocumentSessionContext } from "./document-session-context";
 
 /** A slot mounts once. Its generation cannot dispose a session moved elsewhere. */
 export function RetainedDocumentHost(props: {
-  active?: boolean; kind?: "scrollspace"; sourceDocumentId?: string; ownerKey: string; slotKey: string; placement: string; selected: boolean;
+  passive?: boolean; documentChrome?: boolean; active?: boolean; kind?: "scrollspace"; sourceDocumentId?: string; ownerKey: string; slotKey: string; placement: string; selected: boolean;
   sharedRoot?: string; render(session: RetainedDocumentSession): JSX.Element;
 }) {
   const context = useReactiveView(), owner = useManagedWindowOwner(), store = context.editor.documentSessions!;
@@ -42,8 +42,8 @@ export function RetainedDocumentHost(props: {
     insert(session.element, () => <DocumentSessionContext.Provider value={session}>
       <DocumentSessionWindowOwner session={session} manager={owner?.manager}>
       <ReactiveViewProvider editor={context.editor} projection={session.projection}
-        coordinates={session.host.coordinates} windowGeometry={context.windowGeometry} activity={session.host.activity}>
-        <GlossPresentation editor={context.editor} session={session}>{props.render(session)}</GlossPresentation>
+        passive={props.passive} coordinates={session.host.coordinates} windowGeometry={context.windowGeometry} activity={session.host.activity}>
+        {props.documentChrome===false ? props.render(session) : <GlossPresentation editor={context.editor} session={session}>{props.render(session)}</GlossPresentation>}
       </ReactiveViewProvider>
       </DocumentSessionWindowOwner>
     </DocumentSessionContext.Provider>);

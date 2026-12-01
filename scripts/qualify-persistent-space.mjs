@@ -58,7 +58,11 @@ try {
   page.on('pageerror',e=>console.error(e.message));
   page.on('requestfailed',r=>{if (!r.failure()?.errorText.includes('ABORTED')) console.error(r.url(),r.failure());});
   const url='http://127.0.0.1:'+vite.httpServer.address().port+'/__space';
-  if (process.env.SPACE_LIFECYCLE_PROOF==='populated') {
+  if (process.env.SPACE_LIFECYCLE_PROOF==='marginalia') {
+    const {newSpace}=await vite.ssrLoadModule('/src/features/scrollspace/manifest.ts');
+    const base=newSpace('Correspondence',id,'letters/letter.ink');base.surfaces[0].width=570;
+    await (await import('./qualify-spatial-notes.mjs')).qualify({page,url,root:files,source,id,initial,output,base});
+  } else if (process.env.SPACE_LIFECYCLE_PROOF==='populated') {
     await (await import('./qualify-populated-space.mjs')).qualify({page,url,root:files,source,id,initial,output,browser});
   } else if (process.env.SPACE_LIFECYCLE_PROOF) {
     const {newSpace}=await vite.ssrLoadModule('/src/features/scrollspace/manifest.ts');

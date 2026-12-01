@@ -96,11 +96,11 @@ export function noteTargets(editor: ReactiveEditor, key: string, selection?: {an
   if (!owner || !keys.every(k => presentationEligible(editor, k) && (k === key || principalOwner(editor, k)?.key === owner.key))) return;
   if (isPage(owner.viewType)) {
     const host = hostFor(editor, owner.key);
-    if (host) return {title: host.title, add: (edge: LiminalEdge) => host.add(edge, captured), associate: () => host.pick(captured, [host])};
+    if (host) return {owner, captured, title: host.title, add: (edge: LiminalEdge) => host.add(edge, captured), associate: () => host.pick(captured, [host])};
     return;
   }
   if (!canCreateFirstPage(editor, owner)) return;
-  return {title: (edge: LiminalEdge) => edgeTitles[edge], add: (edge: LiminalEdge) => {
+  return {owner, captured, title: (edge: LiminalEdge) => edgeTitles[edge], add: (edge: LiminalEdge) => {
     const {page, id} = addFirstPageNote(editor, owner, edge, captured);
     editor.crossText.clear();
     queueMicrotask(() => {
