@@ -12,7 +12,17 @@ import { isPage } from '../liminal/model';
 import { noteRange } from '../liminal/anchors';
 import { StickyAssociation, passageParts } from './sticky-association';
 import { StickyLeaves } from './sticky-leaves';
-import { For, Show, createEffect, createMemo, createSignal, onCleanup, onMount, untrack } from 'solid-js';
+import {
+  For,
+  Show,
+  batch,
+  createEffect,
+  createMemo,
+  createSignal,
+  onCleanup,
+  onMount,
+  untrack,
+} from 'solid-js';
 import type { ReactiveEditor } from '../../reactive-editor/editor';
 import { useReactiveView } from '../../reactive-editor/context';
 import { RetainedDocumentHost } from '../../rendering/retained-document-view';
@@ -105,15 +115,17 @@ export function PopulatedSpace(props: {
       ? chosen
       : manifest().surfaces.find((r) => r.type === 'document-scroll' && r.ref === s.ref);
   };
-  function position(s: SpaceSurface) {
+  function position(s: SpaceSurface): { x: number; y: number } {
+    const joined = s.section && joinedPositions().get(s.id);
+    if (joined) return joined();
     const n = s.note,
       paper = n?.attachment === 'relative' && preferredPaper(s);
-    return n && paper
-      ? {
-          x: s.x + paper.x - n.paperX,
-          y: s.y + paper.y - n.paperY + (anchorOffsets[s.id] ?? n.anchorY) - n.anchorY,
-        }
-      : { x: s.x, y: s.y };
+    if (!n || !paper) return { x: s.x, y: s.y };
+    const at = position(paper);
+    return {
+      x: s.x + at.x - n.paperX,
+      y: s.y + at.y - n.paperY + (anchorOffsets[s.id] ?? n.anchorY) - n.anchorY,
+    };
   }
   const resourceRows = createMemo(() => manifest().resources);
   const resources = createMemo(() => new Map(resourceRows().map((r) => [r.ref, r])));
@@ -131,8 +143,19 @@ export function PopulatedSpace(props: {
   });
   const title = (r: SpaceResource) =>
     discoveredById().get(r.resourceId)?.title || r.locationHint?.split('/').pop() || r.resourceId;
+  const [sectionSizes, setSectionSize] = createStore<
+    Record<string, { width: number; height: number } | undefined>
+  >({});
+  createEffect(() => {
+    const known = records();
+    for (const id of untrack(() => Object.keys(sectionSizes)))
+      if (!known.get(id)?.section) setSectionSize(id, undefined);
+  });
   function naturalHeight(s: SpaceSurface) {
-    const cached = heights.get(s.id) ?? (s.section ? undefined : sourceHeights.get(s.ref));
+    const cached =
+      (s.section ? sectionSizes[s.id] : undefined) ??
+      heights.get(s.id) ??
+      (s.section ? undefined : sourceHeights.get(s.ref));
     if (s.section && cached?.width === s.width) return cached.height;
     return cached ? Math.max(160, cached.height * Math.max(1, cached.width / s.width)) : 640;
   }
@@ -151,6 +174,30 @@ export function PopulatedSpace(props: {
     for (const id of untrack(() => Object.keys(paperWings))) if (!known.has(id)) setWings(id, undefined);
   });
   const wings = (s: SpaceSurface) => (s.presentation?.mode === 'unfurled' ? paperWings[s.id] : undefined);
+  // Proposed order is topological for confirmed joins. Share each parent's derived origin down the chain.
+  const groups = createMemo(() => manifest().composition?.groups);
+  const joinedPositions = createMemo(() => {
+    const positions = new Map<string, () => { x: number; y: number }>();
+    for (const group of groups() ?? []) {
+      if (!group.joins.length) continue;
+      const above = new Map(group.joins.map((j) => [j.b, j.a]));
+      for (const id of group.proposed) {
+        const upper = above.get(id);
+        if (!upper) continue;
+        const parent = positions.get(upper);
+        positions.set(
+          id,
+          createMemo(() => {
+            const a = records().get(upper)!,
+              b = records().get(id)!;
+            const at = parent?.() ?? a;
+            return { x: at.x - (wings(a)?.left ?? 0) + (wings(b)?.left ?? 0), y: at.y + h(a) };
+          }),
+        );
+      }
+    }
+    return positions;
+  });
   function bounds(s: SpaceSurface) {
     const at = position(s),
       w = wings(s);
@@ -244,8 +291,8 @@ export function PopulatedSpace(props: {
       const s = records().get(id);
       if (!s) return;
       const before = bounds(s);
-      if (b.x !== before.x || b.y !== before.y) {
-        composition?.moved(id);
+      if (composition?.commitMove(id)) return;
+      if (input.previewBounds()?.move && (b.x !== before.x || b.y !== before.y)) {
         space.move(b.x + (wings(s)?.left ?? 0), b.y, id);
       } else if (
         b.width !== before.width ||
@@ -273,9 +320,10 @@ export function PopulatedSpace(props: {
     if (c) untrack(() => camera(c.x, c.y, c.zoom));
   });
   let passes = 0;
+  const dragId = createMemo(() => input.previewBounds()?.id);
   const visible = createMemo(() => {
     const v = viewport(),
-      pins = [pending(), focused(), composing(), gesture(), input.previewBounds()?.id];
+      pins = [pending(), focused(), composing(), gesture(), dragId()];
     passes++;
     return layout()
       .filter(
@@ -361,7 +409,7 @@ export function PopulatedSpace(props: {
     const right = outer.x + outer.width + 28,
       left = outer.x - 316;
     const x = right + 288 <= viewport().x + viewport().width || left < viewport().x ? right : left;
-    let y = paper.y + anchorY;
+    let y = outer.y + anchorY;
     for (const item of layout()
       .filter((r) => records().get(r.id)?.note)
       .sort((a, b) => a.bounds.y - b.bounds.y)) {
@@ -374,8 +422,8 @@ export function PopulatedSpace(props: {
       {
         noteId,
         paperId: paper.id,
-        paperX: paper.x,
-        paperY: paper.y,
+        paperX: position(paper).x,
+        paperY: outer.y,
         anchorY,
         passageId: part?.passage,
         colour: 'butter',
@@ -601,11 +649,11 @@ export function PopulatedSpace(props: {
         '[data-occurrence="' + CSS.escape(id) + '"] .space-local',
       );
       const was = s.presentation?.mode === 'constrained';
-      const offset = was ? (local?.scrollTop ?? 0) : Math.max(0, viewport().y - s.y);
+      const offset = was ? (local?.scrollTop ?? 0) : Math.max(0, viewport().y - position(s).y);
       space.update(id, was ? 'Unfurl' : 'Constrain', {
         presentation: was ? { mode: 'unfurled' } : { mode: 'constrained', height: 360 },
       });
-      camera(viewport().x, was ? s.y + offset - 12 : s.y - 12);
+      camera(viewport().x, position(s).y + (was ? offset : 0) - 12);
       if (local) local.scrollTop = was ? 0 : offset;
     }
   }
@@ -628,8 +676,10 @@ export function PopulatedSpace(props: {
           notify: props.notify,
           composing: () => !!composing(),
           preview: input.previewBounds,
+          west: (s) => wings(s)?.left ?? 0,
         })
       : undefined;
+  const preview = () => composition?.preview() ?? input.previewBounds();
   const connections = props.editor.features.spatialTethers
     ? createTetherDesk({
         editor: props.editor,
@@ -642,7 +692,7 @@ export function PopulatedSpace(props: {
         viewport,
         bounds: (s) => {
           extent();
-          return input.previewBounds()?.id === s.id ? input.previewBounds()!.bounds : bounds(s);
+          return preview()?.id === s.id ? preview()!.bounds : bounds(s);
         },
         westMargin: (s) => wings(s)?.left ?? 0,
         origin: () => ({ x: limits().left, y: limits().top }),
@@ -689,7 +739,7 @@ export function PopulatedSpace(props: {
       }
       setWings(p.id, { left: west, right: east });
     }
-    const b = () => (input.previewBounds()?.id === p.id ? input.previewBounds()!.bounds : undefined);
+    const b = () => (preview()?.id === p.id ? preview()!.bounds : undefined);
     const constrained = () => s().presentation?.mode === 'constrained';
     let article!: HTMLElement, local!: HTMLDivElement;
     const [placement, loaded] = createSignal<string>(),
@@ -740,7 +790,7 @@ export function PopulatedSpace(props: {
       });
       onCleanup(() => setSourceStatus(p.id, undefined));
     }
-    const worldY = createMemo(() => s().y - originTop());
+    const worldY = createMemo(() => position(s()).y - originTop());
     createEffect(() => {
       worldY();
       if (isLive() && placement() && !constrained()) {
@@ -785,12 +835,16 @@ export function PopulatedSpace(props: {
         if (!height || !width || !alive) return;
         const old = heights.get(p.id);
         if (!old || old.width !== width || old.height !== height) {
-          heights.set(p.id, { width, height });
-          if (!s().note && !s().section) sourceHeights.set(s().ref, { width, height });
-          changed((n) => n + 1);
+          const size = { width, height };
+          heights.set(p.id, size);
+          if (!s().note && !s().section) sourceHeights.set(s().ref, size);
+          batch(() => {
+            if (s().section) setSectionSize(p.id, size);
+            changed((n) => n + 1);
+          });
         }
       });
-      observer.observe(article);
+      observer.observe(article, { box: 'border-box' });
       onCleanup(() => observer.disconnect());
     });
     onCleanup(() => {
@@ -932,7 +986,8 @@ export function PopulatedSpace(props: {
               };
               if (d[e.key]) {
                 e.preventDefault();
-                space.move(
+                const move = composition?.moveByKeyboard ?? space.move;
+                move(
                   position(s()).x + d[e.key][0] * manifest().grid.spacing,
                   position(s()).y + d[e.key][1] * manifest().grid.spacing,
                   p.id,
@@ -1175,7 +1230,7 @@ export function PopulatedSpace(props: {
       (port.clientWidth * zoom() - 48) / bounds(s).width,
       whole ? (port.clientHeight * zoom() - 48) / h(s) : 4,
     );
-    camera(bounds(s).x - 24 / scale, s.y - 24 / scale, scale);
+    camera(bounds(s).x - 24 / scale, position(s).y - 24 / scale, scale);
   }
   return (
     <div
@@ -1328,7 +1383,8 @@ export function PopulatedSpace(props: {
             <For each={manifest().surfaces}>
               {(s) => (
                 <button data-occurrence-id={s.id} onClick={() => reveal(s.id)}>
-                  {s.section && composition ? composition.label(s) : title(refFor(s))} · {s.x}, {s.y}
+                  {s.section && composition ? composition.label(s) : title(refFor(s))} ·{' '}
+                  {Math.round(position(s).x)}, {Math.round(position(s).y)}
                 </button>
               )}
             </For>
@@ -1393,8 +1449,8 @@ export function PopulatedSpace(props: {
                                   note: {
                                     ...n(),
                                     attachment: e.currentTarget.value as StickyPresentation['attachment'],
-                                    paperX: paper?.x ?? n().paperX,
-                                    paperY: paper?.y ?? n().paperY,
+                                    paperX: paper ? position(paper).x : n().paperX,
+                                    paperY: paper ? position(paper).y : n().paperY,
                                     anchorY: anchorOffsets[s().id] ?? n().anchorY,
                                   },
                                 });

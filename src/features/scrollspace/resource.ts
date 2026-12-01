@@ -34,6 +34,11 @@ export async function listSpaces(folder: string, signal?: AbortSignal): Promise<
   return (await request('list', { folder }, signal)).spaces;
 }
 
+export function surfaceCoordinate(value: number, grid?: SpaceManifest['grid']) {
+  const n = grid?.snap ? Math.round(value / grid.spacing) * grid.spacing : Math.round(value);
+  return Math.max(-1e6, Math.min(1e6, n));
+}
+
 export function spaceSession(manifest: SpaceManifest, file?: { location: VaultLocation; hash: string }) {
   const [state, set] = createSignal(manifest);
   const [saved, acknowledge] = createSignal(file ? manifest : undefined);
@@ -54,13 +59,8 @@ export function spaceSession(manifest: SpaceManifest, file?: { location: VaultLo
     const m = state(),
       paper = m.surfaces.find((s) => s.id === id);
     if (!paper) return;
-    const snap = (n: number) =>
-      Math.max(
-        -1e6,
-        Math.min(1e6, m.grid.snap ? Math.round(n / m.grid.spacing) * m.grid.spacing : Math.round(n)),
-      );
-    x = snap(x);
-    y = snap(y);
+    x = surfaceCoordinate(x, m.grid);
+    y = surfaceCoordinate(y, m.grid);
     if (x !== paper.x || y !== paper.y || paper.note?.attachment === 'relative')
       update(id, paper.note ? 'Move sticky note' : 'Move Scroll', {
         x,

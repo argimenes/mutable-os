@@ -186,7 +186,7 @@ export async function qualify({ page, url, root, source, output, base }) {
   await shot('04-alternative');
   await panel.getByLabel('Canonical order').uncheck();
   await btn('Close composition').click();
-  // Drag the target's upper edge to the source's lower edge and explicitly confirm the offered join.
+  // Use the actual pointer and cut-edge highlights at the composed camera scale.
   await btn('Zoom out').click();
   await choose(tail);
   await surf(tail).getByLabel('Move Scroll').scrollIntoViewIfNeeded();
@@ -201,12 +201,71 @@ export async function qualify({ page, url, root, source, output, base }) {
     steps: 8,
   });
   await frame();
-  await desk.locator('.magnetic-preview').waitFor();
+  const seam = surf(tail).locator('.cut-edge.top');
+  await surf(tail).locator('.cut-edge.top[data-magnetic=snapped]').waitFor();
+  await page.keyboard.down('Alt');
+  await frame();
+  assert.equal(await seam.getAttribute('data-magnetic'), null);
+  await page.keyboard.up('Alt');
+  await frame();
+  assert.equal(await seam.getAttribute('data-magnetic'), 'snapped');
   await page.mouse.up();
-  await btn('Confirm magnetic join').click();
+  await btn('Undo Join Sections').waitFor();
   state = await save();
   assert.deepEqual(state.composition.groups[0].joins, [{ a: a.id, b: tail }]);
   await shot('05-joined');
+  const aligned = async () => {
+    await frame();
+    const upper = await surf(a.id).boundingBox(),
+      lower = await surf(tail).boundingBox();
+    assert.ok(
+      Math.abs(upper.x - lower.x) < 1 && Math.abs(upper.y + upper.height - lower.y) < 1,
+      JSON.stringify({ upper, lower }),
+    );
+  };
+  await aligned();
+  await btn('Undo Join Sections').click();
+  await btn('Redo Join Sections').click();
+  await aligned();
+  await btn('Zoom in').click();
+  await aligned();
+  // Increase and restore the upper paper's content height while its lower neighbor remains attached.
+  const originalHeight = (await surf(a.id).boundingBox()).height;
+  await surf(a.id)
+    .locator('.space-local')
+    .evaluate((el) => (el.style.paddingBottom = '120px'));
+  await aligned();
+  assert.ok((await surf(a.id).boundingBox()).height > originalHeight + 20);
+  await surf(a.id)
+    .locator('.space-local')
+    .evaluate((el) => el.style.removeProperty('padding-bottom'));
+  await aligned();
+  async function tug(dx, { alt = false, cancel = false } = {}) {
+    const grip = surf(tail).getByLabel('Move Scroll');
+    await grip.scrollIntoViewIfNeeded();
+    const r = await grip.boundingBox();
+    await page.mouse.move(r.x + r.width / 2, r.y + r.height / 2);
+    await page.mouse.down();
+    if (alt) await page.keyboard.down('Alt');
+    await page.mouse.move(r.x + r.width / 2 + dx, r.y + r.height / 2);
+    await frame();
+    if (cancel) await page.keyboard.press('Escape');
+    await page.mouse.up();
+    if (alt) await page.keyboard.up('Alt');
+    await frame();
+  }
+  await tug(30, { cancel: true });
+  await tug(15);
+  await aligned();
+  await desk.locator('[data-space-dirty=false]').waitFor();
+  await tug(4, { alt: true });
+  await btn('Undo Separate Sections').click();
+  await aligned();
+  await tug(22);
+  await btn('Undo Separate Sections').click();
+  await aligned();
+  await btn('Zoom out').click();
+
   await inspector(a.id, tail);
   await panel.getByRole('button', { name: /^Separate/ }).click();
   await inspector(a.id, b);
@@ -264,6 +323,18 @@ export async function qualify({ page, url, root, source, output, base }) {
     await page.keyboard.insertText(text);
     await frame();
   }
+  await inspector(a.id, tail);
+  await btn('Join below').click();
+  await btn('Close composition').click();
+  await aligned();
+  const beforeTyping = (await surf(a.id).boundingBox()).height;
+  await edit(a.id, 0, 'A letter from Florence. '.repeat(12));
+  await aligned();
+  assert.ok((await surf(a.id).boundingBox()).height > beforeTyping + 8, 'Typing must grow the upper Section');
+  await page.evaluate(() => fixture.e.repository.undo());
+  await aligned();
+  assert.ok(Math.abs((await surf(a.id).boundingBox()).height - beforeTyping) < 1);
+  await btn('Undo Join Sections').click();
   await edit(a.id, 0, 'P5A');
   await edit(b, 1, 'P5B');
   await desk.locator('[data-source-dirty=true]').waitFor();
@@ -376,6 +447,9 @@ export async function qualify({ page, url, root, source, output, base }) {
         sections: g.sections.map((s) => s.id),
         junctions: state.composition.junctions.length,
         magneticDrag: true,
+        magneticModifierAndCancellation: true,
+        magneticReleaseHysteresis: true,
+        joinedContentGrowthAndUndo: true,
         independentSavesAndUndo: true,
         passageAndMarginaliaFollowCut: true,
         interiorSplitAndBoundaryAssignment: true,
@@ -425,7 +499,7 @@ async function performanceProof({ page, state, open, frame, file, output, port, 
           },
         ],
         proposed: [first, second],
-        joins: [],
+        joins: [{ a: first, b: second }],
       });
       for (const [j, occ] of [first, second].entries())
         m.surfaces.push({
@@ -482,6 +556,7 @@ async function performanceProof({ page, state, open, frame, file, output, port, 
         }
         return {
           inventories: stats.inventories - start.inventories,
+          magneticCandidates: stats.magneticCandidates - start.magneticCandidates,
           paths: stats.paths - start.paths,
           tetherPaths: tethers.paths - tetherStart.paths,
           snapshots,
@@ -494,7 +569,14 @@ async function performanceProof({ page, state, open, frame, file, output, port, 
       });
     samples.push({ distant, ...sample });
     console.log('Distant Section qualification', distant, sample);
-    for (const k of ['inventories', 'paths', 'tetherPaths', 'snapshots', 'distantMounted'])
+    for (const k of [
+      'inventories',
+      'magneticCandidates',
+      'paths',
+      'tetherPaths',
+      'snapshots',
+      'distantMounted',
+    ])
       assert.equal(sample[k], 0, k);
     assert.ok(sample.restored);
     assert.equal(sample.editors, samples[0].editors);

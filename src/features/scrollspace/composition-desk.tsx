@@ -1,3 +1,13 @@
+import type { CanvasBoundsPreview } from '../canvas/interactions';
+import {
+  attract,
+  connectEnds,
+  defaultMagneticRadius,
+  indexEdges,
+  thresholds,
+  type Attraction,
+} from './magnetic-joins';
+import { surfaceCoordinate } from './resource';
 import { portalStart } from '../portals/bounded';
 import { resolvePortalBlock } from '../portals/model';
 import { createEffect, createMemo, createSignal, For, mapArray, onCleanup, Show, untrack } from 'solid-js';
@@ -18,7 +28,10 @@ import {
   type Direction,
 } from './composition';
 type Bounds = { x: number; y: number; width: number; height: number };
-export const compositionWork = new WeakMap<HTMLElement, { inventories: number; paths: number }>();
+export const compositionWork = new WeakMap<
+  HTMLElement,
+  { inventories: number; paths: number; magneticCandidates: number }
+>();
 type Host = {
   editor: ReactiveEditor;
   space: SpaceSession;
@@ -32,7 +45,8 @@ type Host = {
   reveal(id: string): void;
   notify(message: string): void;
   composing(): boolean;
-  preview(): { id: string; bounds: Bounds } | undefined;
+  preview(): CanvasBoundsPreview | undefined;
+  west(s: SpaceSurface): number;
 };
 export function createCompositionDesk(h: Host) {
   const m = h.space.state,
@@ -45,7 +59,7 @@ export function createCompositionDesk(h: Host) {
     [target, setTarget] = createSignal(''),
     [direction, orient] = createSignal<Direction>('right'),
     [hover, highlight] = createSignal('');
-  const work = { inventories: 0, paths: 0 };
+  const work = { inventories: 0, paths: 0, magneticCandidates: 0 };
   createEffect(() => {
     const port = h.port();
     if (port) {
@@ -172,7 +186,13 @@ export function createCompositionDesk(h: Host) {
     h.space.change(name, withComposition(m(), value, items));
   }
   function groupEdit(name: string, g: Group, items = surfaces()) {
-    save(name, { ...c(), groups: groups().map((v) => (v.id === g.id ? g : v)) }, items);
+    const old = groups().find((v) => v.id === g.id);
+    const attached = new Set(g.joins.map((j) => j.b));
+    const freed = new Set(old?.joins.filter((j) => !attached.has(j.b)).map((j) => j.b));
+    const settled = freed.size
+      ? items.map((s) => (freed.has(s.id) && s === byId().get(s.id) ? placed(s, h.bounds(s)) : s))
+      : items;
+    save(name, { ...c(), groups: groups().map((v) => (v.id === g.id ? g : v)) }, settled);
   }
   function safe(fn: () => void) {
     try {
@@ -300,7 +320,7 @@ export function createCompositionDesk(h: Host) {
       cancel();
       return;
     }
-    const result = cutPaper(m(), s, inv.rows, d.index, line()!);
+    const result = cutPaper(m(), s.section ? placed(s, h.bounds(s)) : s, inv.rows, d.index, line()!);
     // Resolve logical preferences while the entire original presentation is still available.
     const g = result.composition!.groups.find((g) => g.sections.some((v) => v.id === d.id))!;
     const owners = resolveMembers(g, inv.rows).members;
@@ -446,8 +466,11 @@ export function createCompositionDesk(h: Host) {
       two = h.bounds(b);
     return {
       ...b,
-      x: Math.round(d === 'below' ? a.x : d === 'right' ? one.x + one.width + gap : one.x - two.width - gap),
-      y: Math.round(d === 'below' ? one.y + one.height + gap : a.y),
+      x: surfaceCoordinate(
+        (d === 'below' ? one.x : d === 'right' ? one.x + one.width + gap : one.x - two.width - gap) +
+          h.west(b),
+      ),
+      y: surfaceCoordinate(d === 'below' ? one.y + one.height + gap : one.y),
     };
   }
   function join(a: SpaceSurface, b: SpaceSurface, attach: boolean) {
@@ -466,7 +489,15 @@ export function createCompositionDesk(h: Host) {
     const j = { id: crypto.randomUUID(), a: a.id, b: b.id, direction: d };
     save(
       'Attach strand',
-      { ...c(), junctions: [...c().junctions, j] },
+      {
+        ...c(),
+        groups: groups().map((g) =>
+          g.id === b.section && g.joins.some((link) => link.b === b.id)
+            ? { ...g, joins: g.joins.filter((link) => link.b !== b.id) }
+            : g,
+        ),
+        junctions: [...c().junctions, j],
+      },
       surfaces().map((s) => (s.id === b.id ? align(a, b, d, 64) : s)),
     );
   }
@@ -511,22 +542,96 @@ export function createCompositionDesk(h: Host) {
     h.space.change('Restore original paper', next);
     h.reveal(head);
   }
-  const magnetic = createMemo(() => {
-    const p = h.preview();
-    if (!p) return;
-    const s = byId().get(p.id);
-    if (!s?.section) return;
-    for (const id of h.visible()) {
-      const a = byId().get(id);
-      if (!a || a.id === s.id || a.section !== s.section) continue;
-      const b = h.bounds(a);
-      if (Math.abs(p.bounds.x - b.x) < 40 && Math.abs(p.bounds.y - b.y - b.height) < 42) return { a, b: s };
+  const preference = 'scroll.magneticRadius';
+  const minRadius = 16,
+    maxRadius = 96;
+  function readRadius() {
+    try {
+      const n = Number(localStorage.getItem(preference));
+      if (Number.isFinite(n) && n >= minRadius && n <= maxRadius) return n;
+    } catch {
+      /* The desk can run with browser storage disabled. */
     }
+    return defaultMagneticRadius;
+  }
+  const [radius, setRadius] = createSignal(readRadius());
+  function configureRadius(n: number) {
+    setRadius(n);
+    try {
+      localStorage.setItem(preference, String(n));
+    } catch {
+      /* Keep the session preference. */
+    }
+  }
+  const edgeIndices = createMemo(() => new Map(groups().map((g) => [g.id, indexEdges(g)])));
+  type Drag = { origin: Bounds; bounds: Bounds; held: boolean; attraction?: Attraction };
+  const magnetic = createMemo<Drag | undefined>((previous) => {
+    const p = h.preview(),
+      move = p?.move;
+    if (!p || !move || !h.editor.features.spatialComposition) return;
+    const s = byId().get(p.id),
+      idx = s?.section && edgeIndices().get(s.section);
+    if (!s || !idx) return;
+    const stillHeld =
+      previous?.origin === move.origin ? previous.held : idx.above.has(s.id) || idx.below.has(s.id);
+    const at = h.bounds(s);
+    const displacement = Math.hypot(p.bounds.x - move.origin.x, p.bounds.y - move.origin.y) * move.scale;
+    if (stillHeld && (!move.alt || displacement === 0) && displacement <= thresholds(radius()).release)
+      return { origin: move.origin, bounds: at, held: true };
+    const last = previous?.origin === move.origin ? previous.attraction : undefined;
+    const attraction =
+      !move.alt && s.type === 'document-scroll' && displacement > 0
+        ? attract(
+            s.id,
+            { ...p.bounds, height: at.height },
+            move.scale,
+            radius(),
+            idx,
+            h.visible(),
+            (id) => {
+              work.magneticCandidates++;
+              const target = byId().get(id);
+              return target?.type === 'document-scroll' ? h.bounds(target) : undefined;
+            },
+            last?.snapped ? last : undefined,
+          )
+        : undefined;
+    return { origin: move.origin, bounds: attraction?.bounds ?? p.bounds, held: false, attraction };
   });
-  const [offer, offerJoin] = createSignal<{ a: string; b: string }>();
-  function moved(id: string) {
-    const p = magnetic();
-    offerJoin(p && p.b.id === id ? { a: p.a.id, b: id } : undefined);
+  function preview() {
+    const raw = h.preview(),
+      drag = magnetic();
+    return raw && drag ? { ...raw, bounds: drag.bounds } : raw;
+  }
+  function placed(s: SpaceSurface, at: Pick<Bounds, 'x' | 'y'>, grid?: ReturnType<typeof m>['grid']) {
+    const coordinate = (n: number) => (grid ? surfaceCoordinate(n, grid) : Math.min(1e6, Math.max(-1e6, n)));
+    return { ...s, x: coordinate(at.x + h.west(s)), y: coordinate(at.y) };
+  }
+  function releaseSection(g: Group, s: SpaceSurface, at: Bounds, seam?: Attraction) {
+    const joins = g.joins.filter((j) => j.a !== s.id && j.b !== s.id);
+    if (!seam && joins.length === g.joins.length) return false;
+    const next = { ...g, joins };
+    const items = surfaces().map((v) => (v.id === s.id ? placed(v, at, seam ? undefined : m().grid) : v));
+    groupEdit(seam ? 'Join Sections' : 'Separate Sections', seam ? connectEnds(next, seam) : next, items);
+    return true;
+  }
+  function commitMove(id: string) {
+    const drag = magnetic(),
+      p = h.preview(),
+      s = byId().get(id),
+      g = entry(s)?.g;
+    if (!drag || !p || !s || !g || p.id !== id) return false;
+    if (drag.held || (p.bounds.x === drag.origin.x && p.bounds.y === drag.origin.y)) return true;
+    if (releaseSection(g, s, drag.bounds, drag.attraction?.snapped ? drag.attraction : undefined))
+      return true;
+    h.space.move(drag.bounds.x + h.west(s), drag.bounds.y, id);
+    return true;
+  }
+  function moveByKeyboard(x: number, y: number, id: string) {
+    const s = byId().get(id),
+      g = entry(s)?.g;
+    if (s && g && releaseSection(g, s, { ...h.bounds(s), x: x - h.west(s), y })) return;
+    h.space.move(x, y, id);
   }
   function Toolbar() {
     return (
@@ -552,20 +657,6 @@ export function createCompositionDesk(h: Host) {
             Cut before paragraph {draft()!.index + 1} · ↑ ↓ · Enter to cut · Esc to cancel
           </span>
         </Show>
-        <Show when={offer()}>
-          {(p) => (
-            <button
-              onClick={() => {
-                const a = byId().get(p().a),
-                  b = byId().get(p().b);
-                if (a && b) safe(() => join(a, b, true));
-                offerJoin(undefined);
-              }}
-            >
-              Confirm magnetic join
-            </button>
-          )}
-        </Show>
       </>
     );
   }
@@ -579,6 +670,18 @@ export function createCompositionDesk(h: Host) {
               ×
             </button>
           </header>
+          <label title="Hold Alt or Option while dragging to suppress attraction">
+            Attraction radius · {radius()} px
+            <input
+              type="range"
+              aria-label="Attraction radius in screen pixels"
+              min={minRadius}
+              max={maxRadius}
+              step="1"
+              value={radius()}
+              onInput={(e) => configureRadius(e.currentTarget.valueAsNumber)}
+            />
+          </label>
           <Show when={selected()}>
             {(s) => (
               <>
@@ -651,7 +754,9 @@ export function createCompositionDesk(h: Host) {
                             ...e().g,
                             joins: e().g.joins.filter((v) => v !== j),
                           },
-                          surfaces().map((s) => (s.id === j.b ? { ...s, y: s.y + 52 } : s)),
+                          surfaces().map((s) =>
+                            s.id === j.b ? placed(s, { ...h.bounds(s), y: h.bounds(s).y + 52 }) : s,
+                          ),
                         )
                       }
                     >
@@ -786,7 +891,7 @@ export function createCompositionDesk(h: Host) {
                   b = byId().get(e.b);
                 if (!a || !b) return undefined;
                 const bounds = (s: SpaceSurface) =>
-                    h.preview()?.id === s.id ? h.preview()!.bounds : h.bounds(s),
+                    preview()?.id === s.id ? preview()!.bounds : h.bounds(s),
                   x = bounds(a),
                   y = bounds(b),
                   o = h.origin(),
@@ -846,8 +951,8 @@ export function createCompositionDesk(h: Host) {
     const a = byId().get(j.a),
       b = byId().get(j.b);
     if (!a || !b) return false;
-    const upper = h.preview()?.id === a.id ? h.preview()!.bounds : h.bounds(a),
-      lower = h.preview()?.id === b.id ? h.preview()!.bounds : h.bounds(b);
+    const upper = preview()?.id === a.id ? preview()!.bounds : h.bounds(a),
+      lower = preview()?.id === b.id ? preview()!.bounds : h.bounds(b);
     return Math.abs(upper.x - lower.x) < 2 && Math.abs(upper.y + upper.height - lower.y) < 2;
   }
   function Edges(p: { surface: SpaceSurface }) {
@@ -861,6 +966,14 @@ export function createCompositionDesk(h: Host) {
                   class={'cut-edge ' + side}
                   data-edge={side === 'top' ? cut().lowerEdge : cut().upperEdge}
                   data-joined={touching(p.surface, side)}
+                  data-magnetic={(() => {
+                    const seam = magnetic()?.attraction;
+                    return seam && (side === 'top' ? seam.b : seam.a) === p.surface.id
+                      ? seam.snapped
+                        ? 'snapped'
+                        : 'near'
+                      : undefined;
+                  })()}
                   data-hot={hover() === cut().id}
                   onPointerEnter={() => highlight(cut().id)}
                   onPointerLeave={() => highlight('')}
@@ -871,9 +984,6 @@ export function createCompositionDesk(h: Host) {
         </For>
         <Show when={draft()?.id === p.surface.id && line() !== undefined}>
           <div class="cut-preview" style={{ top: line() + 'px' }} />
-        </Show>
-        <Show when={magnetic()?.b.id === p.surface.id}>
-          <div class="magnetic-preview">Release to offer join</div>
         </Show>
       </>
     );
@@ -888,7 +998,9 @@ export function createCompositionDesk(h: Host) {
     contains,
     section,
     work,
-    moved,
+    preview,
+    commitMove,
+    moveByKeyboard,
     draft,
     cancel,
     highlighted: (s: SpaceSurface) =>

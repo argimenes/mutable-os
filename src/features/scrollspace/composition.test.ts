@@ -1,3 +1,4 @@
+import { attract, connectEnds, indexEdges } from './magnetic-joins';
 import { describe, it, expect } from 'vitest';
 import { newSpace, decodeSpace } from './manifest';
 import { cutPaper, resolveMembers, propose, type BodyRow } from './composition';
@@ -73,5 +74,86 @@ describe('spatial composition', () => {
     expect(s.state()).toBe(m);
     s.redo();
     expect(s.state().surfaces.map((s) => s.id)).toEqual(ids);
+  });
+});
+
+describe('magnetic cut edges', () => {
+  function edges() {
+    const m = fixture(),
+      twice = cutPaper(m, m.surfaces[0], rows, 1, 80);
+    const group = twice.composition!.groups[0],
+      ids = group.sections.map((s) => s.id);
+    return { group, ids, index: indexEdges(group) };
+  }
+  const box = (x: number, y: number) => ({ x, y, width: 80, height: 100 });
+  it.each([0.25, 0.8, 1, 2.5])(
+    'uses screen pixels for range, progressive attraction and capture at %sx',
+    (scale) => {
+      const {
+        ids: [a, b],
+        index,
+      } = edges();
+      const pull = (distance: number, radius = 48) =>
+        attract(b, box(distance / scale, 100), scale, radius, index, [a], () => box(0, 0));
+      expect(pull(49)).toBeUndefined();
+      expect(pull(40)!.snapped).toBe(false);
+      const fraction = (distance: number) => 1 - (pull(distance)!.bounds.x * scale) / distance;
+      expect(fraction(20)).toBeGreaterThan(fraction(40));
+      expect(pull(10)).toMatchObject({ a, b, snapped: true, bounds: { x: 0, y: 100 } });
+      expect(pull(30, 24)).toBeUndefined();
+    },
+  );
+  it('prefers the surviving historical mate, independent of traversal order, and attracts from either side', () => {
+    const {
+      ids: [a, b, c],
+      index,
+    } = edges();
+    const pull = (targets: string[]) => attract(c, box(22, 100), 1, 48, index, targets, () => box(0, 0))!;
+    expect(pull([a, b]).a).toBe(b);
+    expect(pull([b, a]).a).toBe(b);
+    expect(pull([b]).bounds.x).toBeLessThan(pull([a]).bounds.x);
+    expect(attract(b, box(6, 0), 1, 48, index, [c], () => box(0, 100))).toMatchObject({
+      a: b,
+      b: c,
+      snapped: true,
+      bounds: { x: 0, y: 0 },
+    });
+    expect(
+      attract(b, box(0, 0), 1, 48, index, ['foreign'], () => {
+        throw Error('Unrelated geometry read');
+      }),
+    ).toBeUndefined();
+    expect(attract(c, box(36, 136), 1, 48, index, [a], () => box(0, 0))).toBeUndefined();
+  });
+  it('holds a snapped seam through a wider band and leaves occupied edges alone', () => {
+    const {
+      ids: [a, b, c],
+      group,
+      index,
+    } = edges();
+    const test = (dx: number, latch?: { a: string; b: string }) =>
+      attract(c, box(dx, 100), 1, 48, index, [a], () => box(0, 0), latch);
+    expect(test(15)?.snapped).toBe(false);
+    expect(test(15, { a, b: c })?.snapped).toBe(true);
+    expect(test(20, { a, b: c })?.snapped).toBe(false);
+    const joined = indexEdges(connectEnds(group, { a, b }));
+    expect(attract(c, box(0, 100), 1, 48, joined, [a], () => box(0, 0))).toBeUndefined();
+    expect(attract(b, box(20, 100), 1, 48, joined, [a], () => box(0, 0))).toBeUndefined();
+  });
+  it('preserves intact chains, edge identities and canonical membership when inserting an upper Section', () => {
+    const {
+      ids: [a, b, c],
+      group,
+    } = edges();
+    const chain = connectEnds(group, { a: c, b });
+    const joined = connectEnds(chain, { a, b: c });
+    expect(joined.proposed).toEqual([a, c, b]);
+    expect(joined.joins).toEqual([
+      { a: c, b },
+      { a, b: c },
+    ]);
+    expect(joined.cuts).toBe(group.cuts);
+    expect(joined.sections).toBe(group.sections);
+    expect(resolveMembers(joined, rows).canonical).toEqual([a, b, c]);
   });
 });
