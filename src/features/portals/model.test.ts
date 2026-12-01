@@ -78,3 +78,14 @@ it('authorises only the arrangement field for bounded canonical updates and thei
   (next.payload.metadata as any).title='Another edit';
   expect(portalMetadataOwner(state,[{kind:'put-content',record:next}])).toBeUndefined();
 });
+
+it('keeps endpoint corrections inside a durable passage and retires a fully erased anchor',async()=>{
+  const {mapStandoffPropertiesForReplacement:map}=await import('../../interchange/ranges');
+  const p={id:'p',type:'portal/passage',start:4,end:7};
+  expect(map([p],7,8,1,[])).toEqual([p]);
+  expect(map([p],4,5,2,[])).toEqual([{...p,end:8}]);
+  expect(map([p],4,8,3,[])).toEqual([{...p,end:6}]);
+  expect(map([p],4,8,0,[])).toEqual([]);
+  expect(map([p],4,4,2,[])).toEqual([{...p,start:6,end:9}]);
+  expect(map([p],8,8,1,[])).toEqual([p]);
+});

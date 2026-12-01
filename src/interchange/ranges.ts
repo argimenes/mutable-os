@@ -82,6 +82,12 @@ export function mapStandoffPropertiesForReplacement(
       return retain(mapped);
     }
 
+    // A correction inside a durable passage owns the replacement text,
+    // including a correction touching either endpoint or replacing it whole.
+    if (mapped.type === 'portal/passage' && insertedLength > 0 && start >= propertyStart && end <= propertyEnd + 1) {
+      mapped.end = propertyEnd + delta;
+      return retain(mapped);
+    }
     const survivesBefore = propertyStart < start;
     const survivesAfter = propertyEnd >= end;
     if (!survivesBefore && !survivesAfter) return [];

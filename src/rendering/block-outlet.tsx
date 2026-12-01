@@ -11,13 +11,21 @@ import { BlockSelectionHandle } from "./block-selection";
 import { marginSide, useDocumentMargins } from "./document-margins";
 
 export function BlockOutlet(props: { nodeKey: NodeKey }) {
-  const { retainedBlocks } = useReactiveView();
+  const { retainedBlocks, editor, projection } = useReactiveView();
   if (!retainedBlocks) return <BlockContents nodeKey={props.nodeKey} />;
   const key = props.nodeKey, owner = getOwner();
   let slot!: HTMLDivElement;
   onMount(() => {
     const release = retainedBlocks.attach(key, slot, owner, () => <BlockContents nodeKey={key} />);
-    onCleanup(release);
+    onCleanup(()=>{
+      // A closed window cannot adopt a parked child during this transaction.
+      // End its application projection before returning from the close command.
+      for(let node=projection.node(key);node;node=projection.parentOf(node.key)){
+        if((node.viewType==='window-block' || node.viewType==='document-window-block') &&
+          editor.viewVisibility.isClosed(node.placementKey)){release(true);return;}
+      }
+      release();
+    });
   });
   return <div ref={slot} style={{ display: 'contents' }} data-block-slot={key} />;
 }

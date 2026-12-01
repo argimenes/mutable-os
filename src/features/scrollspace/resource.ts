@@ -1,5 +1,5 @@
 import { createSignal } from 'solid-js';
-import { decodeSpace, type SpaceManifest } from './manifest';
+import { decodeSpace, type SpaceSurface, type SpaceManifest } from './manifest';
 import { vaultPath, type VaultLocation } from '../../application/document-vault';
 
 async function request(action: string, body: unknown, signal?: AbortSignal) {
@@ -50,9 +50,9 @@ export function spaceSession(manifest: SpaceManifest, file?: { location: VaultLo
     next([]);
     set(value);
   }
-  function move(x: number, y: number) {
+  function move(x: number, y: number, id = state().surfaces[0]?.id) {
     const m = state(),
-      paper = m.surfaces[0];
+      paper = m.surfaces.find((s) => s.id === id);
     if (!paper) return;
     const snap = (n: number) =>
       Math.max(
@@ -61,7 +61,62 @@ export function spaceSession(manifest: SpaceManifest, file?: { location: VaultLo
       );
     x = snap(x);
     y = snap(y);
-    if (x !== paper.x || y !== paper.y) change('Move Scroll', { ...m, surfaces: [{ ...paper, x, y }] });
+    if (x !== paper.x || y !== paper.y) update(id, 'Move Scroll', { x, y });
+  }
+  function update(id: string, label: string, patch: Partial<Omit<SpaceSurface, 'id' | 'ref'>>) {
+    const m = state();
+    if (!m.surfaces.some((s) => s.id === id)) return;
+    change(label, { ...m, surfaces: m.surfaces.map((s) => (s.id === id ? { ...s, ...patch } : s)) });
+  }
+  function addOccurrence(
+    resourceId: string,
+    locationHint: string,
+    x: number,
+    y: number,
+    type: SpaceSurface['type'],
+  ) {
+    const m = state(),
+      existing = m.resources.find((r) => r.resourceId === resourceId);
+    const resource = existing ?? {
+      ref: crypto.randomUUID(),
+      kind: 'document' as const,
+      resourceId,
+      locationHint,
+    };
+    const id = crypto.randomUUID();
+    const coordinate = (value: number) =>
+      Math.max(
+        -1e6,
+        Math.min(1e6, m.grid.snap ? Math.round(value / m.grid.spacing) * m.grid.spacing : Math.round(value)),
+      );
+    const surface: SpaceSurface = {
+      id,
+      ref: resource.ref,
+      type,
+      x: coordinate(x),
+      y: coordinate(y),
+      width: type === 'resource-card' ? 270 : 760,
+      z: m.surfaces.reduce((z, s) => Math.max(z, s.z), -1) + 1,
+      ...(type === 'document-scroll' ? { presentation: { mode: 'unfurled' as const } } : {}),
+    };
+    change('Add occurrence', {
+      ...m,
+      resources: existing ? m.resources : [...m.resources, resource],
+      surfaces: [...m.surfaces, surface],
+    });
+    return id;
+  }
+  function remove(id: string) {
+    const m = state(),
+      surfaces = m.surfaces.filter((s) => s.id !== id);
+    if (surfaces.length === m.surfaces.length) return;
+    const used = new Set(surfaces.map((s) => s.ref));
+    change('Remove occurrence', {
+      ...m,
+      surfaces,
+      resources: m.resources.filter((r) => used.has(r.ref)),
+      principalOccurrenceId: m.principalOccurrenceId === id ? undefined : m.principalOccurrenceId,
+    });
   }
   function undo() {
     const step = past().at(-1);
@@ -121,6 +176,9 @@ export function spaceSession(manifest: SpaceManifest, file?: { location: VaultLo
     state,
     change,
     move,
+    update,
+    addOccurrence,
+    remove,
     binding,
     dirty: () => state() !== saved(),
     saving,

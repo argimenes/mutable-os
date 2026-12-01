@@ -1,14 +1,15 @@
 // Wire format shared by the confined store and the application.
 export interface SpaceManifest {
   kind: 'mutable-scrollspace';
-  schemaVersion: 1;
+  schemaVersion: 2;
   spaceId: string;
   title: string;
   principalOccurrenceId?: string;
   resources: { ref: string; kind: 'document'; resourceId: string; locationHint?: string }[];
   surfaces: {
     id: string;
-    type: 'document-scroll';
+    type: 'document-scroll' | 'resource-card';
+    presentation?: { mode: 'unfurled' } | { mode: 'constrained'; height: number };
     ref: string;
     x: number;
     y: number;
@@ -43,7 +44,7 @@ export function decodeSpace(value: unknown): SpaceManifest {
   ]);
   if (
     value.kind !== 'mutable-scrollspace' ||
-    value.schemaVersion !== 1 ||
+    ![1, 2].includes(value.schemaVersion) ||
     !name(value.spaceId) ||
     !name(value.title)
   )
@@ -51,12 +52,18 @@ export function decodeSpace(value: unknown): SpaceManifest {
   if (
     !Array.isArray(value.resources) ||
     !Array.isArray(value.surfaces) ||
-    value.resources.length > 1 ||
-    value.surfaces.length > 1
+    (value.schemaVersion === 1 && (value.resources.length > 1 || value.surfaces.length > 1))
   )
     throw Error('Version 1 supports one document surface.');
+  const refs = new Set<string>(),
+    sources = new Set<string>(),
+    occurrences = new Set<string>();
   for (const resource of value.resources) {
     fields(resource, ['ref', 'kind', 'resourceId', 'locationHint']);
+    if (refs.has(resource.ref) || sources.has(resource.resourceId))
+      throw Error('Duplicate source reference.');
+    refs.add(resource.ref);
+    sources.add(resource.resourceId);
     if (
       resource.kind !== 'document' ||
       !name(resource.ref) ||
@@ -70,11 +77,39 @@ export function decodeSpace(value: unknown): SpaceManifest {
       throw Error('Invalid source reference.');
   }
   for (const surface of value.surfaces) {
-    fields(surface, ['id', 'type', 'ref', 'x', 'y', 'width', 'z']);
+    fields(surface, [
+      'id',
+      'type',
+      'ref',
+      'x',
+      'y',
+      'width',
+      'z',
+      ...(value.schemaVersion === 2 ? ['presentation'] : []),
+    ]);
+    if (occurrences.has(surface.id)) throw Error('Duplicate occurrence identity.');
+    occurrences.add(surface.id);
+    if (value.schemaVersion === 2 && surface.type === 'document-scroll') {
+      const mode = surface.presentation;
+      fields(mode, mode?.mode === 'constrained' ? ['mode', 'height'] : ['mode']);
+      if (
+        mode.mode !== 'unfurled' &&
+        !(
+          mode.mode === 'constrained' &&
+          Number.isFinite(mode.height) &&
+          mode.height >= 120 &&
+          mode.height <= 16000
+        )
+      )
+        throw Error('Invalid scroll presentation.');
+    } else if (surface.presentation !== undefined) throw Error('Unexpected scroll presentation.');
     if (
-      surface.type !== 'document-scroll' ||
+      !(
+        surface.type === 'document-scroll' ||
+        (value.schemaVersion === 2 && surface.type === 'resource-card')
+      ) ||
       !name(surface.id) ||
-      !value.resources.some((r) => r.ref === surface.ref) ||
+      !refs.has(surface.ref) ||
       !coordinate(surface.x) ||
       !coordinate(surface.y) ||
       !(surface.width >= 240 && surface.width <= 4096 && Number.isFinite(surface.width)) ||
@@ -96,13 +131,19 @@ export function decodeSpace(value: unknown): SpaceManifest {
     typeof value.grid.snap !== 'boolean'
   )
     throw Error('Invalid Scrollspace grid.');
+  if (value.schemaVersion === 1)
+    return {
+      ...value,
+      schemaVersion: 2,
+      surfaces: value.surfaces.map((surface) => ({ ...surface, presentation: { mode: 'unfurled' } })),
+    } as SpaceManifest;
   return value as SpaceManifest;
 }
 export function newSpace(title: string, resourceId?: string, locationHint?: string): SpaceManifest {
   const occurrence = crypto.randomUUID();
   return decodeSpace({
     kind: 'mutable-scrollspace',
-    schemaVersion: 1,
+    schemaVersion: 2,
     spaceId: crypto.randomUUID(),
     title,
     ...(resourceId ? { principalOccurrenceId: occurrence } : {}),
@@ -110,8 +151,22 @@ export function newSpace(title: string, resourceId?: string, locationHint?: stri
       ? [{ ref: 'source', kind: 'document', resourceId, ...(locationHint ? { locationHint } : {}) }]
       : [],
     surfaces: resourceId
-      ? [{ id: occurrence, type: 'document-scroll', ref: 'source', x: 0, y: 0, width: 760, z: 0 }]
+      ? [
+          {
+            id: occurrence,
+            type: 'document-scroll',
+            ref: 'source',
+            x: 0,
+            y: 0,
+            width: 760,
+            z: 0,
+            presentation: { mode: 'unfurled' },
+          },
+        ]
       : [],
     grid: { style: 'dots', spacing: 32, snap: false },
   });
 }
+
+export type SpaceSurface = SpaceManifest['surfaces'][number];
+export type SpaceResource = SpaceManifest['resources'][number];

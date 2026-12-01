@@ -51,3 +51,19 @@ it('places a new panel inside scaled margins and avoids an occupied margin', () 
   expect(b).not.toEqual(a);
   expect(b.x + b.width <= a.x || b.x >= a.x + a.width || b.y >= a.y + 180).toBe(true);
 });
+
+it('versions durable passage and bounded sibling references independently of whole-block links', () => {
+  const block = { documentId: 'one', blockId: 'p1', placementId: 'a' };
+  for (const target of [
+    { ...block, scope: { kind: 'passage' as const, anchorId: 'anchor', excerpt: 'same quote' } },
+    { ...block, scope: { kind: 'section' as const, parentBlockId: 'page', members: ['a', 'b'] } },
+  ]) {
+    expect(parsePortalLink(portalLink(target))).toEqual(target);
+    expect(() =>
+      parsePortalLink(portalLink(target).replace('schemaVersion%22%3A2', 'schemaVersion%22%3A1')),
+    ).toThrow();
+  }
+  expect(() =>
+    portalLink({ ...block, scope: { kind: 'section', parentBlockId: 'page', members: ['a', 'a'] } }),
+  ).toThrow();
+});

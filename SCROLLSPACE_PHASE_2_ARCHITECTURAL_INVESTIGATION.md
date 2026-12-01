@@ -1,5 +1,17 @@
 # Scrollspace Phase 2 architectural investigation
 
+## Current status · 1 December 2026
+
+Independent Desktop launch, separate Space and Document persistence, eligible minimized-Flint paper release, and the isolated two-dimensional culling experiment were accepted before Phase 2B. Phase 2B and read-only Passage and Section Portals now have production implementations and separate qualification records. The measurements below this status section describe the earlier investigation. [Populated Space report](SCROLLSPACE_PHASE_2B_IMPLEMENTATION_REPORT.md) · [Bounded Portal report](PORTAL_PHASE_2_IMPLEMENTATION_REPORT.md)
+
+Every full paper enters a Space unfurled. Its width is authored and its height follows its contents. Constrain and Unfurl reversibly change one occurrence. Only a constrained paper scrolls internally. A resource card references a source without mounting an editor. Fit and automatic overview change the view and leave the authored representation intact.
+
+The proposed synoptic Traversal of a Trail brings all participating Documents into one Space as complete papers. It highlights Waypointed blocks, subdues surrounding material and shows connecting jottings. Hover or keyboard focus can reveal or emphasise an attached block. A Trail can also be traversed sequentially.
+
+Spatial marginalia, finite sticky-note leaves, reversible and cascading note continuation, Tethers, Scroll Splicing, ragged cut edges, Continuity Lines, historical, canonical and proposed sequences, Standoff Transformation Semantics, orthogonal strand growth, authored junctions, Trails and Traversals, and Semantic Cartography await separate authorisation. Editable partial passages and editable cross-block Sections require a qualified command boundary.
+
+## Original investigation
+
 1 December 2026 · Mutable OS · reviewed checkout `5781f24` · design for review
 
 **Recommendation. Authorise a single-document, independently saveable `.scroll` as the next milestone.** Start every Space with its own identity, retain the current Flint editor for the principal document, and prove that moving its surface and saving its arrangement leave the source file untouched. Give the Space the proposed dotted grid. The next increment can add a second editable surface once Save, Undo, focus ownership and offscreen lifetime have explicit destinations.

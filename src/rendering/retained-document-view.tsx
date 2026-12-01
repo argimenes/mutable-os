@@ -9,7 +9,7 @@ import { DocumentSessionContext } from "./document-session-context";
 
 /** A slot mounts once. Its generation cannot dispose a session moved elsewhere. */
 export function RetainedDocumentHost(props: {
-  kind?: "scrollspace"; sourceDocumentId?: string; ownerKey: string; slotKey: string; placement: string; selected: boolean;
+  active?: boolean; kind?: "scrollspace"; sourceDocumentId?: string; ownerKey: string; slotKey: string; placement: string; selected: boolean;
   sharedRoot?: string; render(session: RetainedDocumentSession): JSX.Element;
 }) {
   const context = useReactiveView(), owner = useManagedWindowOwner(), store = context.editor.documentSessions!;
@@ -36,7 +36,7 @@ export function RetainedDocumentHost(props: {
       const selected = port ? port.selected() : props.selected;
       const activity = port?.activity?.();
       const visible = !session.host.suspended() && selected && (activity ? activity.visible : !owner || !!window?.visible);
-      const active = visible && (activity ? activity.active : !owner || !!window?.active);
+      const active = visible && props.active !== false && (activity ? activity.active : !owner || !!window?.active);
       untrack(() => session.host.update(visible, active));
     });
     insert(session.element, () => <DocumentSessionContext.Provider value={session}>

@@ -57,6 +57,8 @@ export type FeatureFlags = Readonly<{
   minimizedFlintRelease: boolean;
   scrollspace: boolean;
   persistentScrollspace: boolean;
+  populatedSpaces: boolean;
+  boundedPortals: boolean;
   reversibleBlocks: boolean;
   /** Native task items and automatic task prefixes. Legacy data remains readable. */
   taskLists: boolean;
@@ -299,6 +301,8 @@ export const featureFlags: FeatureFlags = Object.freeze({
   minimizedFlintRelease: true,
   scrollspace: true,
   persistentScrollspace: true,
+  populatedSpaces: true,
+  boundedPortals: true,
   reversibleBlocks: true,
   taskLists: true,
   tableLayouts: true,

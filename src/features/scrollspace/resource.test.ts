@@ -8,7 +8,7 @@ it('accepts an empty Space and refuses dangling identities, nonfinite coordinate
   for (const value of [
     { ...m, principalOccurrenceId: 'missing' },
     { ...m, resources: [] },
-    { ...m, schemaVersion: 2 },
+    { ...m, schemaVersion: 3 },
     { ...m, document: {} },
     { ...m, surfaces: [{ ...m.surfaces[0], x: Infinity }] },
     { ...m, resources: [{ ...m.resources[0], locationHint: '../lost.ink' }] },
@@ -65,4 +65,44 @@ it('reconciles a published capture after a lost reply before saving intervening 
   expect(JSON.parse(fetch.mock.calls[2][1].body).expectedHash).toBe('first');
   expect(s.dirty()).toBe(false);
   expect(s.binding()?.hash).toBe('second');
+});
+
+it('migrates a single authored paper without publishing and independently histories repeated occurrences', () => {
+  const current = newSpace('Archive', 'a'),
+    seed = current.surfaces[0];
+  const { presentation, ...oldPaper } = seed;
+  const legacy = { ...current, schemaVersion: 1, surfaces: [{ ...oldPaper, x: -420, y: 35, z: 7 }] };
+  const m = decodeSpace(legacy),
+    s = spaceSession(m, { location: { folder: '.', filename: 'Archive.scroll' }, hash: 'old' });
+  expect(s.dirty()).toBe(false);
+  expect(legacy.surfaces[0]).not.toHaveProperty('presentation');
+  expect(m.surfaces[0]).toMatchObject({ id: seed.id, x: -420, z: 7, presentation: { mode: 'unfurled' } });
+  const id = s.addOccurrence('a', 'a.ink', -1, -2, 'resource-card');
+  s.update(id, 'Unfurl', { type: 'document-scroll', presentation: { mode: 'unfurled' } });
+  s.update(id, 'Constrain', { presentation: { mode: 'constrained', height: 350 } });
+  s.move(35, 50, id);
+  expect(s.state().surfaces[0]).toEqual(m.surfaces[0]);
+  expect(s.state().resources).toHaveLength(1);
+  s.remove(seed.id);
+  expect(s.state().principalOccurrenceId).toBeUndefined();
+  expect(s.state().surfaces[0]).toMatchObject({
+    id,
+    x: 35,
+    y: 50,
+    presentation: { mode: 'constrained', height: 350 },
+  });
+  s.undo();
+  s.undo();
+  s.undo();
+  s.undo();
+  s.undo();
+  expect(s.dirty()).toBe(false);
+  s.redo();
+  expect(s.state().surfaces[1]).toMatchObject({ id, type: 'resource-card' });
+  for (const invalid of [
+    { ...m, surfaces: [seed, seed] },
+    { ...m, resources: [...m.resources, ...m.resources] },
+    { ...m, surfaces: [{ ...seed, presentation: { mode: 'constrained', height: -1 } }] },
+  ])
+    expect(() => decodeSpace(invalid)).toThrow();
 });

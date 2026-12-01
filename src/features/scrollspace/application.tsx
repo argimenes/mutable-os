@@ -17,7 +17,8 @@ import { nativeDocumentSession } from '../../persistence/native-session';
 import { RetainedDocumentHost } from '../../rendering/retained-document-view';
 import { TransientDocumentView, type DocumentViewBookmark } from '../../rendering/transient-document-view';
 import { useManagedWindowOwner } from '../../rendering/window-manager';
-import { newSpace, isSpaceFilename } from './manifest';
+import { PopulatedSpace, spaceViewState } from './populated';
+import { newSpace, isSpaceFilename, type SpaceResource } from './manifest';
 import { readSpace, listSpaces, spaceSession, type SpaceListing, type SpaceSession } from './resource';
 
 type OpenRequest = {
@@ -27,7 +28,7 @@ type OpenRequest = {
   originSession?: string;
   transfer?: boolean;
 };
-type Tab = { space: SpaceSession; root: string; bookmark?: DocumentViewBookmark };
+type Tab = { localOrigin?:string; view?:ReturnType<typeof spaceViewState>; selectedId?: string; space: SpaceSession; root: string; bookmark?: DocumentViewBookmark };
 type Instance = { nodeKey: string; windowId?: string };
 const key = applicationKey<Instance>('scrollspace');
 const locationOf = (path: string): VaultLocation => {
@@ -71,16 +72,23 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
       }
       const [transfer, setTransfer] = createSignal<{ origin: string; id: string; bookmark?: DocumentViewBookmark }>();
       let openGeneration = 0, listingGeneration = 0;
+      const [selectionVersion, selectionChanged] = createSignal(0);
+      const activeOccurrence = (tab: Tab) => {
+        selectionVersion();
+        const m = tab.space.state();
+        return m.surfaces.find(s=>s.id===tab.selectedId) ?? m.surfaces.find(s=>s.id===m.principalOccurrenceId) ?? m.surfaces[0];
+      };
+      const slot = (tab: Tab) => editor.features.populatedSpaces ? activeOccurrence(tab)?.id : tab.space.state().spaceId;
       const sourceRef = (tab: Tab) => {
         const m = tab.space.state();
-        return m.resources.find((ref) => ref.ref === m.surfaces[0]?.ref);
+        return m.resources.find((ref) => ref.ref === activeOccurrence(tab)?.ref);
       };
       const sourceId = (tab: Tab) => sourceRef(tab)?.resourceId;
       function checkInteraction() {
         const current = active();
         const session =
           current &&
-          editor.documentSessions?.sessions().find((s) => s.host.slotKey === current.space.state().spaceId);
+          editor.documentSessions?.sessions().find((s) => s.host.slotKey === slot(current));
         if (session) editor.documentSessions!.presentations.check(session);
       }
       function selectTab(tab: Tab | undefined) {
@@ -111,6 +119,7 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
           space: spaceSession(newSpace(title + ' Space', id, location && vaultPath(location))),
           root,
           bookmark,
+          localOrigin:source?undefined:id,
         });
       }
       async function refresh(root: string, current: () => boolean = () => true) {
@@ -128,6 +137,9 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
       ) {
         const file = await readSpace(location, life.signal);
         if (!current() || life.signal.aborted) return;
+        if(!editor.features.populatedSpaces && (file.manifest.surfaces.length>1 ||
+          file.manifest.surfaces.some(s=>s.type==='resource-card' || s.presentation?.mode==='constrained')))
+          throw Error('Enable populated Spaces to open this arrangement.');
         const id = file.manifest.spaceId;
         if (rows.filter((row) => row.spaceId === id).length > 1)
           throw Error('Duplicate Space identity. Resolve the duplicate files before opening.');
@@ -186,7 +198,10 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
           if (args.documentId) {
             const id = args.documentId,
               matches = rows.filter((r) => r.sourceId === id);
-            const live = tabs().filter((t) => sourceId(t) === id);
+            const live = tabs().filter(t=>{
+              const m=t.space.state(),p=m.surfaces.find(s=>s.id===m.principalOccurrenceId);
+              return m.resources.find(r=>r.ref===p?.ref)?.resourceId===id;
+            });
             const ids = new Set([
               ...matches.map((r) => r.spaceId),
               ...live.map((t) => t.space.state().spaceId),
@@ -196,7 +211,11 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
               return;
             }
             if (ids.size === 1 && matches.length <= 1) {
-              if (live[0]) selectTab(live[0]);
+              if (live[0]) {
+                const tab=live[0], principal=tab.space.state().principalOccurrenceId;
+                if(sourceId(tab)!==id && principal){tab.selectedId=principal;selectionChanged(n=>n+1);}
+                selectTab(tab);
+              }
               else await openFile(matches[0].location, root, rows, current);
               return;
             }
@@ -245,17 +264,16 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
           }),
         );
       }
-      async function resolve(tab: Tab, signal: AbortSignal) {
-        const ref = sourceRef(tab);
+      async function resolve(tab: Tab, signal: AbortSignal, ref = sourceRef(tab), discover = () => native.discoverVault(tab.root, signal)) {
         if (!ref) return;
         const id = ref.resourceId;
         const boundary = () => editor.repository.readCanonicalResourceBoundary(id);
         const local = boundary();
         if (local.status !== 'ready' && local.status !== 'missing') throw Error(local.reason);
-        if (!tab.space.binding() && local.status === 'ready') return local.rootPlacementKey;
+        if (!tab.space.binding() && tab.localOrigin===id && local.status === 'ready') return local.rootPlacementKey;
         if (!ref.locationHint && !native.location(id) && local.status === 'ready')
           return local.rootPlacementKey;
-        const scan = await native.discoverVault(tab.root, signal);
+        const scan = await discover();
         signal.throwIfAborted();
         const rows = scan.documents.filter((d: { resourceId: string }) => d.resourceId === id);
         if (
@@ -301,12 +319,14 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
           [retry, recheck] = createSignal(0);
         const [filename, name] = createSignal(''),
           [sourceBusy, setSourceBusy] = createSignal(false);
+        const [placements, setPlacements] = createSignal(new Map<string,string|undefined>());
         const docId = createMemo(() => {
           const tab = active();
           return tab && sourceId(tab);
         });
         const placement = createMemo(() => {
-          const p = resolvedPlacement();
+          const tab=active();
+          const p = editor.features.populatedSpaces && tab ? placements().get(activeOccurrence(tab)?.id ?? '') : resolvedPlacement();
           if (!p) return;
           const edge = editor.repository.state.placements[p];
           const block = edge && editor.repository.state.contents[edge.contentKey];
@@ -316,18 +336,44 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
           return block?.viewType === 'document-block' && id === docId() ? p : undefined;
         });
         const unavailable = () =>
-          sourceError() ||
+          sourceError() || (editor.features.populatedSpaces && active() && placements().has(slot(active()!)??'') && !placement() ? 'Source unavailable' : '') ||
           (resolvedPlacement() && !placement() ? 'The canonical source is no longer available.' : '');
-        const sourceDirty = () => !!docId() && native.isDirty(docId()!);
+        const referencedDirty = (id:string) => native.isDirty(id) && !!untrack(()=>editor.repository.findDocumentResource(id));
+        const sourceDirty = () => !!docId() && referencedDirty(docId()!);
         const sourceSaver = createDocumentSave(editor, {
           guard: () => life.signal.throwIfAborted(),
           vault: async () => ({ root: active()?.root ?? rootFor() }),
         });
+        let queue:Promise<unknown> = Promise.resolve();
+        let admissions = new Map<string,Promise<string | undefined>>();
+        let completed = new Map<string,string>();
+        let discovery: Promise<VaultDiscovery> | undefined;
+        let controller = new AbortController();
+        function discover(tab:Tab, refresh=false) {
+          if(refresh || !discovery)discovery=native.discoverVault(tab.root,controller.signal);
+          return discovery;
+        }
+        function admit(tab:Tab,ref:SpaceResource) {
+          const pending=admissions, admitted=completed, signal=controller.signal;
+          let work=pending.get(ref.resourceId);
+          const previous=admitted.get(ref.resourceId);
+          if(previous && !editor.repository.state.placements[previous])work=undefined;
+          if(!work){
+            work=queue.then(()=>{signal.throwIfAborted();return resolve(tab,signal,ref,()=>discover(tab));});
+            pending.set(ref.resourceId,work);
+            queue=work.then(pk=>{if(pk)admitted.set(ref.resourceId,pk);},()=>{pending.delete(ref.resourceId);});
+          }
+          return work;
+        }
         createEffect(() => {
           const tab = active();
           retry();
-          const controller = new AbortController();
-          onCleanup(() => controller.abort());
+          controller = new AbortController();
+          const lifetime=controller;
+          onCleanup(() => lifetime.abort());
+          admissions=new Map();completed=new Map();
+          discovery=undefined;
+          setPlacements(new Map());
           untrack(() => {
             showSource(undefined);
             sourceFailed('');
@@ -336,12 +382,13 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
               tab.space.binding()?.location.filename ??
                 tab.space.state().title.replace(/[\\/:]/g, '-') + '.scroll',
             );
-            void resolve(tab, controller.signal).then(
+            if(editor.features.populatedSpaces)return;
+            void resolve(tab, lifetime.signal).then(
               (p) => {
-                if (!controller.signal.aborted) showSource(p);
+                if (!lifetime.signal.aborted) showSource(p);
               },
               (e) => {
-                if (!controller.signal.aborted) sourceFailed(String(e));
+                if (!lifetime.signal.aborted) sourceFailed(String(e));
               },
             );
           });
@@ -368,7 +415,7 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
             const sessions = editor.documentSessions!;
             const destination = sessions
               .sessions()
-              .find((s) => s.host.slotKey === tab.space.state().spaceId);
+              .find((s) => s.host.slotKey === slot(tab));
             const origin = sessions.sessions().find((s) => s.id === request.origin);
             const port = flint().find((p) => p.session() === origin);
             const current = () =>
@@ -411,9 +458,8 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
             }
           });
         });
-        const saveSource = async (tab: Tab) => {
-          const id = sourceId(tab);
-          if (!id || !placement()) throw Error('Source Document unavailable.');
+        const saveSource = async (id?:string) => {
+          if (!id) throw Error('Source Document unavailable.');
           if (sourceBusy()) throw Error('Source Save in progress.');
           setSourceBusy(true);
           try {
@@ -433,26 +479,19 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
           if (vault?.state()?.root === tab.root)
             void vault.refresh().catch((e) => notify('Space saved. Library refresh failed. ' + String(e)));
         };
-        const save = async (which: 'Space' | 'Source' | 'All') => {
-          const tab = active();
-          if (!tab) return;
-          const requestedName = filename(),
-            result: string[] = [];
-          for (const target of which === 'All' ? ['Source', 'Space'] : [which]) {
-            try {
-              if (target === 'Source') {
-                if (which === 'All' && !sourceDirty()) continue;
-                await saveSource(tab);
-              } else {
-                if (which === 'All' && !tab.space.dirty()) continue;
-                await saveSpace(tab, requestedName);
-              }
-              result.push(target + ' saved');
-            } catch (e) {
-              result.push(target + ' Save failed. ' + String(e));
-            }
+        const save = async (which: 'Space'|'Source'|'Sources'|'All') => {
+          const tab=active(); if(!tab || sourceBusy())return;
+          const requestedName=filename(), result:string[]=[];
+          const ids=which==='Source' ? [sourceId(tab)] : which==='Space' ? [] :
+            tab.space.state().resources.map(r=>r.resourceId).filter(referencedDirty);
+          for(const id of ids){
+            const label=editor.features.populatedSpaces ? (id && native.location(id)?.filename) || id || 'Source' : 'Source';
+            try{await saveSource(id);result.push(label+' saved');}catch(e){result.push(label+' Save failed. '+String(e));}
           }
-          if (active() === tab) notify(result.join(' · ') || 'All changes saved');
+          if(which==='Space' || which==='All' && tab.space.dirty()){
+            try{await saveSpace(tab,requestedName);result.push('Space saved');}catch(e){result.push('Space Save failed. '+String(e));}
+          }
+          if(active()===tab)notify(result.join(' · ')||'All changes saved');
         };
         function closeTab() {
           const tab = active();
@@ -472,13 +511,15 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
             if (!id || !tab) return;
             const session = editor.documentSessions
               ?.sessions()
-              .find((s) => s.host.slotKey === tab.space.state().spaceId);
-            if (!session) return;
-            editor.documentSessions!.presentations.check(session);
+              .find((s) => s.host.slotKey === slot(tab));
+            if (!session && editor.features.populatedSpaces) {
+              const ref=sourceRef(tab);if(!ref || !await admit(tab,ref) || tab!==active() || sourceId(tab)!==id)return;
+            }
+            if(session)editor.documentSessions!.presentations.check(session);
             const focused = [editor.focus.state.focusedKey, editor.focus.state.lastFocusedKey].find(
-              (k) => k && session.projection.node(k),
+              (k) => k && session?.projection.node(k),
             );
-            const node = focused ? session.projection.node(focused) : undefined;
+            const node = focused ? session?.projection.node(focused) : undefined;
             const selection = focused
               ? editor.mounts.get(focused)?.captureInlineSelection?.()
               : undefined;
@@ -535,7 +576,7 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
             }
             const k = event.key.toLowerCase(),
               text =
-                !!event.target.closest('.scrollspace-paper,.document-style-bar') &&
+                !!event.target.closest('.space-local,.scrollspace-paper,.document-style-bar') &&
                 !event.target.closest('.space-move');
             if (k === 's' && !event.shiftKey) {
               event.preventDefault();
@@ -608,6 +649,7 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
             <Show when={browsing()}>
               <div class="space-library">
                 <h3>{choice() ? 'Choose an associated Space' : 'Space library'}</h3>
+                <Show when={editor.features.populatedSpaces && !choice()}><button onClick={()=>add({space:spaceSession(newSpace('Untitled Space')),root:libraryRoot()})}>New Space</button></Show>
                 <For each={listing().filter((r) => !choice() || r.sourceId === choice())}>
                   {(row) => (
                     <button
@@ -693,6 +735,8 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
                             ? 'Source saved'
                             : 'No source'}
                     </span>
+                    <Show when={editor.features.populatedSpaces}><button disabled={sourceBusy()} onClick={()=>void save('Sources')}>Save All Sources</button>
+                      <For each={tab.space.state().resources}>{r=><Show when={r.resourceId!==docId() && referencedDirty(r.resourceId)}><small>Unsaved · {r.locationHint??r.resourceId}</small></Show>}</For></Show>
                     <button onClick={() => void save('All')} disabled={tab.space.saving() || sourceBusy()}>
                       Save All
                     </button>
@@ -737,10 +781,11 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
                       Redo {tab.space.redoLabel() ?? 'arrangement'}
                     </button>
                     <output aria-label="Scroll position">
-                      {tab.space.state().surfaces[0]?.x ?? 0}, {tab.space.state().surfaces[0]?.y ?? 0}
+                      {activeOccurrence(tab)?.x ?? 0}, {activeOccurrence(tab)?.y ?? 0}
                     </output>
                   </div>
                   <main class="space-stage flint-application">
+                    <Show when={editor.features.populatedSpaces} fallback={
                     <Show
                       when={placement()}
                       keyed
@@ -778,6 +823,14 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
                         />
                       )}
                     </Show>
+                    }><PopulatedSpace view={tab.view??(tab.view=spaceViewState())} editor={editor} owner={props.instance.nodeKey} space={tab.space} active={()=>activeOccurrence(tab)?.id}
+                      select={id=>{if(tab.selectedId!==id){tab.selectedId=id;selectionChanged(n=>n+1);}}}
+                      verify={async row=>{const hash=row.byteHash??row.baseline?.nativeHash;
+                        if(!hash)throw Error('Source has no verified baseline. Refresh resources.');
+                        await native.verifySelected(row.location,{resourceId:row.resourceId,byteHash:hash},controller.signal);}}
+                      discover={()=>discover(tab,true)} resolve={ref=>admit(tab,ref)} dirty={referencedDirty}
+                      ready={(id,pk)=>setPlacements(old=>{if(old.has(id)&&old.get(id)===pk)return old;return new Map(old).set(id,pk);})}
+                      initialBookmark={tab.bookmark} openFlint={openFlint} notify={notify}/></Show>
                   </main>
                 </>
               )}

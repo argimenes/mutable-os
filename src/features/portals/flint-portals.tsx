@@ -1,4 +1,4 @@
-import { For, Show, createEffect, createMemo, createSignal, onCleanup, untrack } from 'solid-js';
+import { For, Show, mapArray, onMount, createEffect, createMemo, createSignal, onCleanup, untrack } from 'solid-js';
 import { insert } from 'solid-js/web';
 import type { ReactiveEditor } from '../../reactive-editor/editor';
 import { ReactiveViewProvider, useReactiveView } from '../../reactive-editor/context';
@@ -16,6 +16,8 @@ import {
   type PortalTarget,
 } from './model';
 import { registerPortalContext, copyPortal, readPortal } from './context';
+import {installPassiveInput} from '../../runtime/passive-presentation';
+import { boundedMembers, boundedText, createBoundedTarget, passageDefinition, portalStart } from './bounded';
 import { initialPortalPosition } from './position';
 import './portals.css';
 
@@ -334,7 +336,7 @@ export function FlintPortals(props: { host: PortalHost }) {
     onCleanup(
       registerPortalContext(editor, host.ownerKey, {
         canWrite: () => !host.readOnly() && !!library(),
-        async run(action, key) {
+        async run(action, key, ranges) {
           const ticket = ++generation,
             initialCluster = clusterId();
           const current = () =>
@@ -366,12 +368,15 @@ export function FlintPortals(props: { host: PortalHost }) {
                 ...(hint ? { locationHint: hint } : {}),
               };
             }
+            if(ranges?.length)target=createBoundedTarget(editor,rows,target,ranges,!host.readOnly() && host.editableSource(ownerId));
+            if(target.scope && !editor.features.boundedPortals)throw Error('Bounded Portals are disabled.');
             if (!current()) return;
-            const placement = resolvePortalBlock(rows, target);
+            const placement = portalStart(editor,rows,target);
             if (!placement) throw Error('Portal source is missing, ambiguous or unsupported.');
-            if (action === 'copy') {
+            if(target.scope && (!boundedMembers(editor,rows,target,placement)?.every(pk=>boundedText(editor,pk,target))))throw Error('Portal boundaries are unavailable or ambiguous.');
+            if (action === 'copy' || action==='copySelection' || action==='copySection') {
               await copyPortal(target);
-              if (current()) setNotice('Portal reference copied.');
+              if (current()) setNotice(target.scope?.kind==='passage'?'Passage reference copied. Save its source to retain the anchor.':'Portal reference copied.');
               return;
             }
             if (host.readOnly() || !composeGuard()) return;
@@ -382,7 +387,7 @@ export function FlintPortals(props: { host: PortalHost }) {
               if (unit.kind === 'text') excerpt += unit.text;
               if (excerpt.length >= 72) break;
             }
-            const words = excerpt.trim().split(/\s+/).slice(0, 8).join(' ').slice(0, 64);
+            const words = (target.scope?.kind==='passage'?target.scope.excerpt:excerpt).trim().split(/\s+/).slice(0, 8).join(' ').slice(0, 64);
             const id = crypto.randomUUID(),
               group = cluster()?.id ?? crypto.randomUUID();
             const source = editor.mounts.get(key)?.root;
@@ -434,8 +439,30 @@ export function FlintPortals(props: { host: PortalHost }) {
     const placement = createMemo(() => {
       const t = target();
       if (!t) return;
-      return resolvePortalBlock(sourceBlocks(t.documentId), t);
+      const rows=sourceBlocks(t.documentId);
+      if (t.scope?.kind === 'passage') {
+        const owner = host.source(t.documentId);
+        if (!owner || !passageDefinition(editor, owner.contentKey, t.scope.anchorId)) return;
+      }
+      return untrack(()=>portalStart(editor,rows,t));
     });
+    const members=createMemo(()=>{
+      if(editor.features.minimizedFlintRelease && editor.windowManager?.registry.windows[host.windowId()]?.visible===false)return;
+      const pk=placement(),t=target();structure();
+      if(pk && t?.scope && editor.features.boundedPortals)return untrack(()=>boundedMembers(editor,sourceBlocks(t.documentId),t,pk));
+    });
+    const portions=mapArray(members,pk=>createMemo(()=>boundedText(editor,pk,target())));
+    const boundedReady=()=>{const parts=portions();return !!parts?.length && parts.every(part=>!!part());};
+    const replaceReference=async()=>{
+      const old=target(), next=await readPortal();
+      if(lifetime.signal.aborted || target()!==old || next.scope?.kind!==old.scope?.kind || !next.scope)throw Error('Copy a Portal reference of the same scope first.');
+      await host.ensureSource(next.documentId,lifetime.signal,next.locationHint);
+      if(lifetime.signal.aborted || target()!==old)return;
+      const rows=sourceBlocks(next.documentId),pk=portalStart(editor,rows,next);
+      const members=pk && boundedMembers(editor,rows,next,pk);
+      if(!members || !members.every(k=>boundedText(editor,k,next)))throw Error('The replacement boundary is unavailable.');
+      update('Relink bounded Portal',lib=>{lib.definitions.find(d=>d.id===p.id)!.target=next;});
+    };
     const passive = () => host.readOnly() || !host.editableSource(target().documentId);
     createEffect(() => {
       const id = target()?.documentId;
@@ -621,7 +648,8 @@ export function FlintPortals(props: { host: PortalHost }) {
                   Rename Portal
                 </button>
               </Show>
-              <button disabled={!placement()} onClick={() => void action(() => host.reveal(target()))}>
+              <Show when={target().scope && !host.readOnly()}><button onClick={()=>void action(replaceReference)}>Relink from Portal reference</button></Show>
+              <button disabled={!placement() || !!target().scope && !boundedReady()} onClick={() => void action(() => host.reveal(target()))}>
                 Open in Source
               </button>
               <button
@@ -667,7 +695,7 @@ export function FlintPortals(props: { host: PortalHost }) {
                 keyed
                 fallback={
                   <p>
-                    Source block unavailable.{' '}
+                    {target().scope?'Portal boundary unavailable or ambiguous.':'Source block unavailable.'}{' '}
                     <button onClick={() => void load(target().documentId, target().locationHint)}>
                       Retry
                     </button>{' '}
@@ -684,6 +712,11 @@ export function FlintPortals(props: { host: PortalHost }) {
                 }
               >
                 {(pk) => (
+                  <Show when={!target().scope} fallback={<Show when={boundedReady()} fallback={<p>Portal boundary unavailable or ambiguous. Restore the source boundary with Undo or relink in Portal actions. {target().scope?.kind==='passage' && <q>{(target().scope as {excerpt:string}).excerpt}</q>}</p>}>
+                    <div class="bounded-portal" aria-label="Read-only Portal" data-native-passive="" tabindex="0" ref={el=>onMount(()=>onCleanup(installPassiveInput(el.ownerDocument.defaultView!)))}><For each={portions()}>{part=><p><For each={part()?.runs}>{run=><span style={{
+                      'font-weight':run.styles.includes('style/bold')?'bold':undefined,'font-style':run.styles.some(s=>s.includes('italic'))?'italic':undefined,
+                      'text-decoration':run.styles.includes('style/underline')?'underline':undefined}}>{run.text}</span>}</For></p>}</For></div>
+                  </Show>}>
                   <Show
                     when={passive()}
                     fallback={
@@ -703,7 +736,7 @@ export function FlintPortals(props: { host: PortalHost }) {
                       placement={pk}
                       passive={true}
                     />
-                  </Show>
+                  </Show></Show>
                 )}
               </Show>
             </div>

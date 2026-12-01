@@ -9,8 +9,13 @@ const commands = {
   copy: 'Copy as Portal',
   paste: 'Paste Portal',
 };
-type Action = keyof typeof commands;
-type Host = { canWrite(): boolean; run(action: Action, key: string): Promise<void> };
+import type { TextRangeSnapshot } from '../../runtime/text-ranges';
+type BoundedAction = 'createSelection' | 'copySelection' | 'createSection' | 'copySection';
+type Action = BoundedAction | keyof typeof commands;
+type Host = {
+  canWrite(): boolean;
+  run(action: Action, key: string, ranges?: readonly TextRangeSnapshot[]): Promise<void>;
+};
 const hosts = new WeakMap<ReactiveEditor, Map<string, Host>>();
 export function registerPortalContext(editor: ReactiveEditor, owner: string, host: Host) {
   let map = hosts.get(editor);
@@ -38,7 +43,7 @@ export function portalCreationFeature(editor: ReactiveEditor): CodexFeature {
   return {
     id: 'contextual-portals',
     activate(scope) {
-      for (const action of Object.keys(commands) as Action[]) {
+      for (const action of Object.keys(commands) as (keyof typeof commands)[]) {
         scope.own(
           editor.commandRegistry.register(
             {
@@ -57,17 +62,74 @@ export function portalCreationFeature(editor: ReactiveEditor): CodexFeature {
     },
   };
 }
-export function portalActions(editor: ReactiveEditor, key: string): BlockMenuItem[] {
+export function portalActions(
+  editor: ReactiveEditor,
+  key: string,
+  selection?: { anchor: number; head: number },
+): BlockMenuItem[] {
   if (!editor.features.contextualPortals || !editor.features.flintPortals) return [];
   const context = { targetKey: key, args: undefined };
-  return (Object.keys(commands) as Action[])
-    .filter((action) => editor.commandRegistry.canExecute('portal.' + action, context))
-    .map((action) => ({
-      label: commands[action],
-      run: async () => {
-        await editor.commandRegistry.execute('portal.' + action, context);
-      },
-    }));
+  const bounded: BlockMenuItem[] = [];
+  const host = hostFor(editor, key);
+  if (editor.features.boundedPortals && host) {
+    const cross = editor.crossText.range();
+    const blocks = editor.blockSelection.state.items;
+    const selectedBlocks =
+      blocks.length > 1 &&
+      blocks.length <= 64 &&
+      blocks.every(
+        (b) =>
+          b.type === 'standoff-editor-block' &&
+          editor.node(b.nodeKey)?.inlineContent.length &&
+          hostFor(editor, b.nodeKey) === host,
+      ) &&
+      blocks.some((b) => b.nodeKey === key);
+    const ranges = selectedBlocks
+      ? blocks.map((b) =>
+          editor.textRanges.snapshot(b.nodeKey, 0, editor.node(b.nodeKey)!.inlineContent.length),
+        )
+      : cross
+        ? editor.crossText
+            .resolve(cross.anchor, cross.head)
+            .filter((s) => s.end > s.start)
+            .map((s) => editor.textRanges.snapshot(s.nodeKey, s.start, s.end))
+        : selection && selection.head !== selection.anchor
+          ? [
+              editor.textRanges.snapshot(
+                key,
+                Math.min(selection.head, selection.anchor),
+                Math.max(selection.head, selection.anchor),
+              ),
+            ]
+          : [];
+    if (
+      ranges.length &&
+      ranges.length <= 64 &&
+      ranges.some((r) => r.nodeKey === key) &&
+      ranges.every((r) => hostFor(editor, r.nodeKey) === host)
+    ) {
+      const section = ranges.length > 1;
+      if (host.canWrite())
+        bounded.push({
+          label: section ? 'Create Section Portal' : 'Create Portal from Selection',
+          run: () => host.run(section ? 'createSection' : 'createSelection', key, ranges),
+        });
+      bounded.push({
+        label: section ? 'Copy Section as Portal' : 'Copy Selection as Portal',
+        run: () => host.run(section ? 'copySection' : 'copySelection', key, ranges),
+      });
+    }
+  }
+  return bounded.concat(
+    (Object.keys(commands) as (keyof typeof commands)[])
+      .filter((action) => editor.commandRegistry.canExecute('portal.' + action, context))
+      .map((action) => ({
+        label: commands[action],
+        run: async () => {
+          await editor.commandRegistry.execute('portal.' + action, context);
+        },
+      })),
+  );
 }
 
 // A portable text URL remains usable on browsers that only support plain text.
@@ -77,7 +139,9 @@ export function portalLink(target: PortalTarget) {
   if (!isPortalTarget(target)) throw Error('Invalid Portal selector.');
   const text =
     prefix +
-    encodeURIComponent(JSON.stringify({ kind: 'mutable/portal-reference', schemaVersion: 1, target }));
+    encodeURIComponent(
+      JSON.stringify({ kind: 'mutable/portal-reference', schemaVersion: target.scope ? 2 : 1, target }),
+    );
   if (text.length > 16384) throw Error('Portal reference exceeds the clipboard limit.');
   return text;
 }
@@ -96,7 +160,7 @@ export function parsePortalLink(input: string): PortalTarget {
   const data = parsed as Record<string, unknown>;
   if (
     data.kind !== 'mutable/portal-reference' ||
-    data.schemaVersion !== 1 ||
+    data.schemaVersion !== ((data.target as PortalTarget)?.scope ? 2 : 1) ||
     Object.keys(data).some((k) => !['kind', 'schemaVersion', 'target'].includes(k)) ||
     !isPortalTarget(data.target)
   )

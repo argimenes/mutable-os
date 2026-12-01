@@ -1,5 +1,6 @@
+import { boundedMembers, boundedText, portalStart } from '../features/portals/bounded';
 import {isSpaceFilename} from '../features/scrollspace/manifest';
-import { portalBlockChoices, resolvePortalBlock } from '../features/portals/model';
+import { portalBlockChoices } from '../features/portals/model';
 import { FlintPortals } from "../features/portals/flint-portals";
 import { dispatchEditorSave } from '../input/editor-global-input';
 import {registerDocumentPresentations} from './document-presentation-registration';
@@ -661,10 +662,15 @@ export function documentApplicationCapabilities(editor: ReactiveEditor, scope: F
               save: async source => { if(!documentSaver) throw Error('Native Save unavailable.'); return documentSaver.save(source); },
               reveal: async target => {
                 const doc=resolve(target.documentId);
-                const placementKey=doc && resolvePortalBlock(portalBlockChoices(editor.repository.readState(),doc.contentKey),target);
+                const rows=doc ? portalBlockChoices(editor.repository.readState(),doc.contentKey):[];
+                const placementKey=portalStart(editor,rows,target);
                 if(!placementKey)throw Error('The Portal block is missing or ambiguous.');
-                await knowledgeHost.navigate({documentId:target.documentId,blockId:target.blockId,title:'Portal source',location:''},
-                  {placementKey,blockId:target.blockId,start:0,end:0,coordinate:'cell'},()=>mounted);
+                const members=target.scope && doc && boundedMembers(editor,rows,target,placementKey);
+                const range=members && boundedText(editor,members[0],target);
+                if(target.scope && !range)throw Error('The Portal boundary is unavailable.');
+                const blockId=rows.find(row=>row.placement===placementKey)!.id;
+                await knowledgeHost.navigate({documentId:target.documentId,blockId,title:'Portal source',location:''},
+                  {placementKey,blockId,start:range?.start??0,end:range?.end??0,coordinate:'cell'},()=>mounted);
               },
             }}/>}</Show> : undefined,
           recentDocuments: recents ? {

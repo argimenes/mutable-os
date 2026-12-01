@@ -30,7 +30,7 @@ import {materializeLocalWorkspace} from '/src/reactive-editor/workspace-manifest
 import {WorkspacePresentationView} from '/src/application/workspace-presentation-view.tsx';
 import {nativeDocumentSession} from '/src/persistence/native-session.ts';
 import '/src/index.css';import '/src/demo/workspace-demo.css';
-const s=new WorkspaceSession(materializeLocalWorkspace({type:'workspace-block',children:${process.env.SPACE_LIFECYCLE_PROOF ? '[]' : "[{type:'workspace-object-bank-block',children:[]}]"}}),{features:{nativeKnowledge:false,sqliteKnowledge:false,compactCanonicalText:true}});
+const s=new WorkspaceSession(materializeLocalWorkspace({type:'workspace-block',children:${process.env.SPACE_LIFECYCLE_PROOF ? '[]' : "[{type:'workspace-object-bank-block',children:[]}]"}}),{features:{populatedSpaces:${!!process.env.SPACE_LIFECYCLE_PROOF},nativeKnowledge:false,sqliteKnowledge:false,compactCanonicalText:true}});
 const e=s.editor,n=nativeDocumentSession(e);
 window.fixture={s,e,n};
 const file=new URLSearchParams(location.search).get('space');
@@ -58,7 +58,9 @@ try {
   page.on('pageerror',e=>console.error(e.message));
   page.on('requestfailed',r=>{if (!r.failure()?.errorText.includes('ABORTED')) console.error(r.url(),r.failure());});
   const url='http://127.0.0.1:'+vite.httpServer.address().port+'/__space';
-  if (process.env.SPACE_LIFECYCLE_PROOF) {
+  if (process.env.SPACE_LIFECYCLE_PROOF==='populated') {
+    await (await import('./qualify-populated-space.mjs')).qualify({page,url,root:files,source,id,initial,output,browser});
+  } else if (process.env.SPACE_LIFECYCLE_PROOF) {
     const {newSpace}=await vite.ssrLoadModule('/src/features/scrollspace/manifest.ts');
     await writeFile(path.join(files,'Direct.scroll'),JSON.stringify(newSpace('Direct',id,path.posix.join(defaultVault,'letter.ink'))));
     const {qualifyLifecycle}=await import('./qualify-space-lifecycle.mjs');

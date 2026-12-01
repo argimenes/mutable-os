@@ -45,7 +45,7 @@ describe("Workspace store HTTP routes", () => {
     expect(['Left','Right']).toContain(disk.manifest.title);
     expect((await (await post('list',{folder:'.'})).json()).Data.spaces).toEqual([{location,spaceId:'space',title:disk.manifest.title}]);
     expect((await post('save',{...location,manifest:{...manifest,spaceId:'other'},expectedHash:disk.hash})).status).toBe(409);
-    expect((await post('save',{...location,manifest:{...manifest,schemaVersion:2},expectedHash:disk.hash})).status).toBe(422);
+    expect((await post('save',{...location,manifest:{...manifest,schemaVersion:3},expectedHash:disk.hash})).status).toBe(422);
     expect((await post('save',{...location,folder:'..',manifest,expectedHash:null})).status).toBe(400);
     await fs.symlink(path.join(documents,'research','Letters.scroll'),path.join(documents,'alias.scroll'));
     expect((await post('open',{folder:'.',filename:'alias.scroll'})).status).toBe(422);

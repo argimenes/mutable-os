@@ -4,6 +4,7 @@ import type { ContentRecord, RepositoryOperation, RepositoryState } from '../../
 export interface PortalTarget {
   documentId: string;
   blockId: string;
+  scope?: {kind:'passage';anchorId:string;excerpt:string} | {kind:'section';parentBlockId:string;members:string[]};
   placementId?: string;
   locationHint?: { folder: string; filename: string };
 }
@@ -45,7 +46,12 @@ const isLocation = (v: unknown) =>
   !/^\.|[\/\\\0]/.test(v.filename);
 export const isPortalTarget = (t: unknown): t is PortalTarget =>
   object(t) &&
-  keys(t, ['documentId', 'blockId', 'placementId', 'locationHint']) &&
+  keys(t, ['documentId', 'blockId', 'placementId', 'locationHint','scope']) &&
+  (t.scope===undefined || object(t.scope) && (
+    t.scope.kind==='passage' && keys(t.scope,['kind','anchorId','excerpt']) && name(t.scope.anchorId) && typeof t.scope.excerpt==='string' && t.scope.excerpt.length<=256 ||
+    t.scope.kind==='section' && keys(t.scope,['kind','parentBlockId','members']) && name(t.scope.parentBlockId) &&
+      Array.isArray(t.scope.members) && t.scope.members.length>=2 && t.scope.members.length<=64 &&
+      t.scope.members[0]===t.placementId && t.scope.members.every(name) && unique(t.scope.members))) &&
   name(t.documentId) &&
   name(t.blockId) &&
   (t.placementId === undefined || name(t.placementId)) &&

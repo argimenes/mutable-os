@@ -24,6 +24,7 @@ export async function qualify({ evaluate, wait, send, sessionId, artifacts, stor
    p.lib=()=>p.editor.repository.findDocumentResource(p.owner).payload.metadata?.flintPortals;
    p.closeSource=()=>{const tab=p.appPort.documentTabs().find(t=>t.documentId==='support');if(!tab)throw Error('Missing ordinary source tab');p.appPort.closeTab(tab.key);};
    p.openMenu(p.mount);`);
+  if(process.env.PORTAL_PHASE_2==='1')return (await import('./qualify-bounded-portals.mjs')).qualifyBounded({act,evaluate,wait,shot,storage,artifacts,send,sessionId});
   if (process.env.CONTEXTUAL_PORTALS === '0') {
     await wait("document.querySelector('[role=menuitem]')");
     assert.equal(

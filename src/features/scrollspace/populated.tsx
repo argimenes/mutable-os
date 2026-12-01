@@ -1,0 +1,951 @@
+import { For, Show, createEffect, createMemo, createSignal, onCleanup, onMount, untrack } from 'solid-js';
+import type { ReactiveEditor } from '../../reactive-editor/editor';
+import { useReactiveView } from '../../reactive-editor/context';
+import { RetainedDocumentHost } from '../../rendering/retained-document-view';
+import { TransientDocumentView, type DocumentViewBookmark } from '../../rendering/transient-document-view';
+import { vaultPath, type VaultDiscovery } from '../../application/document-vault';
+import { drawDocumentOverview } from './overview';
+import { createCanvasInteractions } from '../canvas/interactions';
+import type { SpaceResource, SpaceSurface } from './manifest';
+import type { SpaceSession } from './resource';
+
+type Row = VaultDiscovery['documents'][number];
+export function spaceViewState() {
+  return {
+    bookmarks: new Map<string, DocumentViewBookmark>(),
+    scrollPositions: new Map<string, number>(),
+    heights: new Map<string, { width: number; height: number }>(),
+    camera: undefined as { x: number; y: number; zoom: number } | undefined,
+  };
+}
+type Bounds = { x: number; y: number; width: number; height: number };
+const livePaperBudget = 2;
+const visibleEditorBudget = 32;
+const estimatedEditorsPerPaper = 8;
+export function PopulatedSpace(props: {
+  editor: ReactiveEditor;
+  owner: string;
+  space: SpaceSession;
+  view: ReturnType<typeof spaceViewState>;
+  active(): string | undefined;
+  verify(row: Row): Promise<void>;
+  select(id: string): void;
+  discover(): Promise<VaultDiscovery>;
+  resolve(ref: SpaceResource): Promise<string | undefined>;
+  dirty(id: string): boolean;
+  ready(id: string, placement: string | undefined): void;
+  notify(message: string): void;
+  initialBookmark?: DocumentViewBookmark;
+  openFlint(transfer?: boolean): void;
+}) {
+  const space = props.space,
+    context = useReactiveView();
+  let port!: HTMLDivElement,
+    alive = true;
+  const [zoom, setZoom] = createSignal(1),
+    [viewport, setViewport] = createSignal<Bounds>({ x: -24, y: -24, width: 800, height: 500 });
+  const [explore, setExplore] = createSignal(false),
+    [inspect, setInspect] = createSignal(false);
+  const [discovery, setDiscovery] = createSignal<VaultDiscovery>();
+  const { bookmarks, scrollPositions, heights } = props.view;
+  if (props.initialBookmark && props.active() && !bookmarks.has(props.active()!))
+    bookmarks.set(props.active()!, props.initialBookmark);
+  const previews = new Map<string, HTMLCanvasElement>();
+  const editorCounts = new Map<string, number>();
+  const [mountVersion, mountsChanged] = createSignal(0);
+  const [focused, focus] = createSignal<string>(),
+    [composing, compose] = createSignal<string>(),
+    [gesture, hold] = createSignal<string>();
+  const [extent, changed] = createSignal(0);
+  const manifest = space.state;
+  const sourceHeights = new Map<string, { width: number; height: number }>();
+  const gridStep = () => {
+    const spacing = manifest().grid.spacing;
+    return spacing * 2 ** Math.round(Math.log2(32 / (spacing * zoom())));
+  };
+  const records = createMemo(() => new Map(manifest().surfaces.map((s) => [s.id, s])));
+  createEffect(() => {
+    const known = records();
+    for (const cache of [bookmarks, scrollPositions, heights, previews, editorCounts]) {
+      for (const id of cache.keys()) if (!known.has(id)) cache.delete(id);
+    }
+  });
+  const resources = createMemo(() => new Map(manifest().resources.map((r) => [r.ref, r])));
+  const refFor = (s: SpaceSurface) => resources().get(s.ref)!;
+  const discoveredById = createMemo(
+    () => new Map(discovery()?.documents.map((row) => [row.resourceId, row])),
+  );
+  const firstOccurrence = createMemo(() => {
+    const bySource = new Map<string, string>();
+    for (const s of manifest().surfaces) {
+      const id = refFor(s).resourceId;
+      if (!bySource.has(id)) bySource.set(id, s.id);
+    }
+    return bySource;
+  });
+  const title = (r: SpaceResource) =>
+    discoveredById().get(r.resourceId)?.title || r.locationHint?.split('/').pop() || r.resourceId;
+  function naturalHeight(s: SpaceSurface) {
+    const cached = heights.get(s.id) ?? sourceHeights.get(s.ref);
+    return cached ? Math.max(160, cached.height * Math.max(1, cached.width / s.width)) : 640;
+  }
+  const h = (s: SpaceSurface) =>
+    s.type === 'resource-card'
+      ? 116
+      : s.presentation?.mode === 'constrained'
+        ? s.presentation.height
+        : naturalHeight(s);
+  const layout = createMemo(() => {
+    extent();
+    return manifest().surfaces.map((s) => ({
+      id: s.id,
+      objectId: s.ref,
+      order: s.z,
+      bounds: { x: s.x, y: s.y, width: s.width, height: h(s) },
+    }));
+  });
+  const limits = createMemo(() => {
+    let left = 0,
+      top = 0,
+      right = 1000,
+      bottom = 720;
+    for (const { bounds: b } of layout()) {
+      left = Math.min(left, b.x);
+      top = Math.min(top, b.y);
+      right = Math.max(right, b.x + b.width);
+      bottom = Math.max(bottom, b.y + b.height);
+    }
+    return { left: left - 800, top: top - 600, right: right + 800, bottom: bottom + 600 };
+  });
+  const originTop = createMemo(() => limits().top);
+  function sample() {
+    if (!port) return;
+    const v = {
+      x: port.scrollLeft + limits().left,
+      y: port.scrollTop + limits().top,
+      width: port.clientWidth,
+      height: port.clientHeight,
+    };
+    const before = viewport();
+    if (v.x !== before.x || v.y !== before.y || v.width !== before.width || v.height !== before.height)
+      setViewport(v);
+  }
+  function camera(x: number, y: number, z = zoom()) {
+    if (z < 0.5 && zoom() >= 0.5)
+      for (const paper of port.querySelectorAll<HTMLElement>('.space-sheet[data-live=true]')) {
+        const thumbnail = drawDocumentOverview(
+          paper,
+          Math.min(0.45, 420 / paper.offsetWidth, 720 / paper.offsetHeight),
+        );
+        previews.set(paper.dataset.occurrence!, thumbnail);
+      }
+    if (z >= 0.5 && zoom() < 0.5) previews.clear();
+    setZoom(z);
+    port.style.setProperty('--scrollspace-scale', String(z));
+    port.scrollLeft = x - limits().left;
+    port.scrollTop = y - limits().top;
+    sample();
+  }
+  let generation = 0;
+  const [pending, setPending] = createSignal<string>();
+  const sessions = props.editor.documentSessions!;
+  function supersede() {
+    ++generation;
+    setPending(undefined);
+  }
+  const selected = () => records().get(props.active() ?? '');
+  function reveal(id: string, editing = false) {
+    const s = records().get(id);
+    if (!s || (composing() && composing() !== id)) return;
+    supersede();
+    props.select(id);
+    camera(s.x - 32, s.y - 24, editing ? 1 : zoom());
+    if (editing && s.type === 'document-scroll') setPending(id);
+  }
+  function check(id: string) {
+    const session = props.editor.documentSessions
+      ?.sessions()
+      .find((s) => s.host.ownerKey === props.owner && s.host.slotKey === id);
+    if (session) props.editor.documentSessions!.presentations.checkInteraction(session);
+  }
+  const input = createCanvasInteractions({
+    available: () => !composing(),
+    parentScale: context.coordinates?.scale,
+    layout: () => ({ camera: { x: viewport().x, y: viewport().y, zoom: zoom() }, placements: layout() }),
+    camera: (c) => camera(c.x, c.y, c.zoom),
+    bounds: (id, b) => {
+      const s = records().get(id);
+      if (!s) return;
+      if (b.x !== s.x || b.y !== s.y) space.move(b.x, b.y, id);
+      else if (
+        b.width !== s.width ||
+        (s.presentation?.mode === 'constrained' && b.height !== s.presentation.height)
+      )
+        space.update(id, 'Resize surface', {
+          width: Math.round(Math.min(4096, Math.max(240, b.width))),
+          ...(s.presentation?.mode === 'constrained'
+            ? {
+                presentation: {
+                  mode: 'constrained',
+                  height: Math.round(Math.min(16000, Math.max(120, b.height))),
+                },
+              }
+            : {}),
+        });
+    },
+  });
+  createEffect(() => {
+    const c = input.previewCamera();
+    if (c) untrack(() => camera(c.x, c.y, c.zoom));
+  });
+  let passes = 0;
+  const visible = createMemo(() => {
+    const v = viewport(),
+      pins = [pending(), focused(), composing(), gesture(), input.previewBounds()?.id];
+    passes++;
+    return layout()
+      .filter(
+        ({ id, bounds: b }) =>
+          pins.includes(id) ||
+          (b.x < v.x + v.width + 64 &&
+            b.x + b.width > v.x - 64 &&
+            b.y < v.y + v.height + 64 &&
+            b.y + b.height > v.y - 64),
+      )
+      .map((s) => s.id);
+  });
+  const admitted = createMemo(() => {
+    const ids = visible().filter((id) => records().get(id)?.type === 'document-scroll');
+    const pins = [composing(), gesture(), focused(), pending()].filter(
+      (id): id is string => !!id && ids.includes(id),
+    );
+    const preferred = [...new Set([...pins, props.active(), ...ids])].filter(
+      (id): id is string => !!id && ids.includes(id),
+    );
+    mountVersion();
+    const required = new Set(pins);
+    if (zoom() < 0.5) return required;
+    const cost = (id: string) => editorCounts.get(id) ?? estimatedEditorsPerPaper;
+    let editors = [...required].reduce((total, id) => total + cost(id), 0);
+    for (const id of preferred) {
+      if (required.has(id)) continue;
+      if (
+        id !== props.active() &&
+        required.size &&
+        (required.size >= livePaperBudget || editors + cost(id) > visibleEditorBudget)
+      )
+        continue;
+      required.add(id);
+      editors += cost(id);
+    }
+    return required;
+  });
+  let frame = 0;
+  function schedule() {
+    if (!frame)
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        sample();
+      });
+  }
+  onMount(() => {
+    let previous = limits();
+    const initial = selected();
+    const saved = props.view.camera;
+    if (saved) camera(saved.x, saved.y, saved.zoom);
+    else camera((initial?.x ?? 0) - 32, (initial?.y ?? 0) - 24);
+    onCleanup(() => {
+      props.view.camera = { x: viewport().x, y: viewport().y, zoom: zoom() };
+    });
+    createEffect(() => {
+      const next = limits();
+      if (next.left !== previous.left || next.top !== previous.top) {
+        untrack(() => camera(viewport().x, viewport().y));
+      }
+      previous = next;
+    });
+    const size = new ResizeObserver(schedule);
+    size.observe(port);
+    const end = () => hold(undefined);
+    window.addEventListener('pointerdown', supersede, true);
+    window.addEventListener('keydown', supersede, true);
+    onCleanup(() => {
+      window.removeEventListener('pointerdown', supersede, true);
+      window.removeEventListener('keydown', supersede, true);
+    });
+    window.addEventListener('pointerup', end, true);
+    window.addEventListener('pointercancel', end, true);
+    const wheel = (e: WheelEvent) => {
+      if (e.altKey) {
+        const r = port.getBoundingClientRect(),
+          outer = context.coordinates?.scale() ?? 1;
+        input.wheel(e, { x: (e.clientX - r.left) / outer, y: (e.clientY - r.top) / outer });
+      }
+    };
+    port.addEventListener('wheel', wheel, { passive: false });
+    onCleanup(() => {
+      alive = false;
+      size.disconnect();
+      input.cancel();
+      cancelAnimationFrame(frame);
+      port.removeEventListener('wheel', wheel);
+      window.removeEventListener('pointerup', end, true);
+      window.removeEventListener('pointercancel', end, true);
+    });
+  });
+  let listingRequest: Promise<void> | undefined;
+  async function refresh() {
+    if (listingRequest) return listingRequest;
+    listingRequest = props
+      .discover()
+      .then(
+        (result) => {
+          if (alive) setDiscovery(result);
+        },
+        (e) => {
+          if (alive) props.notify(String(e));
+        },
+      )
+      .finally(() => {
+        listingRequest = undefined;
+      });
+    return listingRequest;
+  }
+  async function add(row: Row, type: SpaceSurface['type'], x = viewport().x + 48, y = viewport().y + 48) {
+    const listing = discovery(),
+      matches = listing?.documents.filter((r) => r.resourceId === row.resourceId);
+    if (!listing?.complete || matches?.length !== 1 || ['ambiguous', 'pending'].includes(row.state)) {
+      props.notify('Source identity unavailable. Refresh resources.');
+      return;
+    }
+    try {
+      await props.verify(row);
+    } catch (e) {
+      if (alive) props.notify(String(e));
+      return;
+    }
+    if (!alive || listing !== discovery()) return;
+    const id = space.addOccurrence(row.resourceId, vaultPath(row.location), x, y, type);
+    props.select(id);
+  }
+  function transform(id: string, kind: 'card' | 'scroll' | 'toggle') {
+    try {
+      check(id);
+    } catch (e) {
+      props.notify(String(e));
+      return;
+    }
+    const s = records().get(id)!;
+    if (kind === 'card')
+      space.update(id, 'Make resource card', { type: 'resource-card', presentation: undefined, width: 270 });
+    else if (kind === 'scroll')
+      space.update(id, 'Unfurl Document', {
+        type: 'document-scroll',
+        presentation: { mode: 'unfurled' },
+        width: 760,
+      });
+    else {
+      const local = port.querySelector<HTMLElement>(
+        '[data-occurrence="' + CSS.escape(id) + '"] .space-local',
+      );
+      const was = s.presentation?.mode === 'constrained';
+      const offset = was ? (local?.scrollTop ?? 0) : Math.max(0, viewport().y - s.y);
+      space.update(id, was ? 'Unfurl' : 'Constrain', {
+        presentation: was ? { mode: 'unfurled' } : { mode: 'constrained', height: 360 },
+      });
+      camera(viewport().x, was ? s.y + offset - 12 : s.y - 12);
+      if (local) local.scrollTop = was ? 0 : offset;
+    }
+  }
+  function Surface(p: { id: string }) {
+    // Reconciliation removes the keyed child in the same update as its record.
+    // Keep the last value available to the child's final cleanup.
+    const s = createMemo<SpaceSurface>((previous) => records().get(p.id) ?? previous, records().get(p.id)!);
+    const ref = createMemo<SpaceResource>((previous) => resources().get(s().ref) ?? previous, refFor(s()));
+    const b = () => (input.previewBounds()?.id === p.id ? input.previewBounds()!.bounds : undefined);
+    const constrained = () => s().presentation?.mode === 'constrained';
+    let article!: HTMLElement, local!: HTMLDivElement;
+    const [placement, loaded] = createSignal<string>(),
+      [error, failed] = createSignal(''),
+      [retry, recheck] = createSignal(0);
+    const livePlacement = createMemo(() => {
+      const pk = placement();
+      if (!pk) return;
+      const state = props.editor.repository.state,
+        edge = state.placements[pk],
+        doc = edge && state.contents[edge.contentKey];
+      return doc?.viewType === 'document-block' &&
+        ((doc.payload.metadata as { documentId?: string })?.documentId ?? doc.payload.id) === ref().resourceId
+        ? pk
+        : undefined;
+    });
+    const isLive = createMemo(() => admitted().has(p.id));
+    createEffect(() => {
+      if (s().type === 'resource-card' && !discovery()) void refresh();
+    });
+    const availability = () => {
+      const row = discoveredById().get(ref().resourceId);
+      return row
+        ? ['ambiguous', 'pending'].includes(row.state)
+          ? 'Identity needs review'
+          : 'Available'
+        : discovery()?.complete
+          ? 'Source unavailable'
+          : 'Checking source';
+    };
+
+    const worldY = createMemo(() => s().y - originTop());
+    createEffect(() => {
+      worldY();
+      if (isLive() && placement() && !constrained()) {
+        const frame = requestAnimationFrame(() =>
+          port.dispatchEvent(new CustomEvent('scrollspace-origin', { detail: { occurrence: p.id } })),
+        );
+        onCleanup(() => cancelAnimationFrame(frame));
+      }
+    });
+    createEffect(() => {
+      const live = isLive(),
+        r = ref();
+      retry();
+      let current = true;
+      onCleanup(() => {
+        current = false;
+      });
+      if (!live) return;
+      failed('');
+      void untrack(() => props.resolve(r)).then(
+        (pk) => {
+          if (current) {
+            loaded(pk);
+            props.ready(p.id, pk);
+          }
+        },
+        (e) => {
+          if (current) {
+            loaded(undefined);
+            failed(String(e));
+            props.ready(p.id, undefined);
+            if (pending() === p.id) supersede();
+          }
+        },
+      );
+    });
+    createEffect(() => {
+      if (!isLive() || !placement() || constrained()) return;
+      const observer = new ResizeObserver((entries) => {
+        const height = entries[0]?.borderBoxSize[0]?.blockSize,
+          width = entries[0]?.borderBoxSize[0]?.inlineSize;
+        if (!height || !width || !alive) return;
+        const old = heights.get(p.id);
+        if (!old || old.width !== width || old.height !== height) {
+          heights.set(p.id, { width, height });
+          sourceHeights.set(s().ref, { width, height });
+          changed((n) => n + 1);
+        }
+      });
+      observer.observe(article);
+      onCleanup(() => observer.disconnect());
+    });
+    onCleanup(() => {
+      if (local && records().get(p.id)?.presentation?.mode === 'constrained')
+        scrollPositions.set(p.id, local.scrollTop);
+    });
+    const select = () => {
+      if (composing() && composing() !== p.id) return;
+      props.select(p.id);
+    };
+    createEffect(() => {
+      const pk = placement();
+      if (pending() !== p.id || !pk || !isLive()) return;
+      const ticket = generation;
+      queueMicrotask(async () => {
+        const session = sessions
+          .sessions()
+          .find((s) => s.host.slotKey === p.id && s.host.ownerKey === props.owner);
+        const current = () =>
+          alive &&
+          generation === ticket &&
+          props.active() === p.id &&
+          !!session?.current() &&
+          session.host.activity().active &&
+          records().has(p.id);
+        if (!current() || !session) return;
+        const saved = bookmarks.get(p.id);
+        const node = saved
+          ? session.projection.nodeForPlacement(saved.placement)
+          : Object.values(session.projection.state.nodes).find(
+              (n) => props.editor.mounts.get(n.key)?.inputPolicy === 'standoff',
+            );
+        try {
+          if (!node || !(await props.editor.focus.ensureRendered(node.key, current)) || !current()) return;
+          const mount = props.editor.mounts.get(node.key);
+          if (!mount?.root.isConnected) return;
+          props.editor.focus.request(node.key, {
+            reason: 'activate-space-occurrence',
+            valid: current,
+            caret: 'start',
+          });
+          if (
+            saved?.inline &&
+            props.editor.repository.state.contents[node.contentKey]?.revision === saved.version
+          )
+            mount.restoreInlineSelection?.(saved.inline);
+        } finally {
+          if (generation === ticket) setPending(undefined);
+        }
+      });
+    });
+    onMount(() => {
+      const start = (event: PointerEvent) => {
+        if (composing() && composing() !== p.id) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          return;
+        }
+        select();
+        if ((event.target as Element)?.closest('[contenteditable],input,textarea,.cm-editor')) hold(p.id);
+      };
+      article.addEventListener('pointerdown', start, true);
+      onCleanup(() => article.removeEventListener('pointerdown', start, true));
+    });
+    const coordinates = {
+      scale: () => (context.coordinates?.scale() ?? 1) * zoom(),
+      scaledScrollport: () => (constrained() ? local : port),
+    };
+    return (
+      <article
+        ref={article}
+        class="space-sheet"
+        data-occurrence={p.id}
+        data-kind={s().type}
+        data-mode={s().presentation?.mode}
+        data-selected={props.active() === p.id}
+        data-live={isLive()}
+        style={{
+          left: (b()?.x ?? s().x) - limits().left + 'px',
+          top: (b()?.y ?? s().y) - limits().top + 'px',
+          width: (b()?.width ?? s().width) + 'px',
+          'z-index': s().z,
+          height:
+            s().type === 'resource-card'
+              ? '116px'
+              : constrained()
+                ? (b()?.height ?? h(s())) + 'px'
+                : !isLive()
+                  ? h(s()) + 'px'
+                  : undefined,
+        }}
+        onFocusIn={() => {
+          select();
+          focus(p.id);
+        }}
+        onFocusOut={() =>
+          queueMicrotask(() => {
+            if (focused() === p.id && !article.contains(document.activeElement)) focus(undefined);
+          })
+        }
+        onCompositionStart={() => compose(p.id)}
+        onCompositionEnd={() => compose(undefined)}
+      >
+        <header>
+          <strong>{title(ref())}</strong>
+          <button
+            class="space-grip"
+            aria-label="Move Scroll"
+            title="Move scroll · arrow keys move by one grid interval"
+            onPointerDown={(e) => {
+              select();
+              input.start(e, 'move', p.id);
+            }}
+            onKeyDown={(e) => {
+              const d: Record<string, number[]> = {
+                ArrowUp: [0, -1],
+                ArrowDown: [0, 1],
+                ArrowLeft: [-1, 0],
+                ArrowRight: [1, 0],
+              };
+              if (d[e.key]) {
+                e.preventDefault();
+                space.move(
+                  s().x + d[e.key][0] * manifest().grid.spacing,
+                  s().y + d[e.key][1] * manifest().grid.spacing,
+                  p.id,
+                );
+              }
+            }}
+          >
+            ⠿
+          </button>
+          <Show when={s().type === 'document-scroll'}>
+            <button
+              title={constrained() ? 'Unfurl' : 'Constrain'}
+              aria-label={constrained() ? 'Unfurl' : 'Constrain'}
+              onClick={() => transform(p.id, 'toggle')}
+            >
+              {constrained() ? '↕' : '↧'}
+            </button>
+          </Show>
+        </header>
+        <Show
+          when={s().type === 'document-scroll'}
+          fallback={
+            <section class="space-card">
+              <small>
+                Document · {availability()} {props.dirty(ref().resourceId) ? '· Unsaved source' : ''}
+              </small>
+              <button onClick={() => transform(p.id, 'scroll')}>Unfurl Document</button>
+            </section>
+          }
+        >
+          <Show
+            when={isLive()}
+            fallback={
+              <div class="space-lightweight">
+                {previews.get(p.id)}
+                <button class="space-overview-paper" onClick={() => reveal(p.id, true)}>
+                  Return to Editing
+                </button>
+              </div>
+            }
+          >
+            <div
+              class="space-local"
+              ref={(el) => {
+                local = el;
+                if (constrained())
+                  queueMicrotask(() => {
+                    el.scrollTop = scrollPositions.get(p.id) ?? 0;
+                  });
+              }}
+            >
+              <Show
+                when={livePlacement()}
+                keyed
+                fallback={
+                  <div class="space-placeholder">
+                    {error() || (placement() ? 'Source Document unavailable' : 'Resolving source…')}{' '}
+                    <Show when={error() || placement()}>
+                      <button onClick={() => void refresh().then(() => recheck((n) => n + 1))}>
+                        Retry source resolution
+                      </button>
+                    </Show>
+                  </div>
+                }
+              >
+                {(pk) => (
+                  <RetainedDocumentHost
+                    kind="scrollspace"
+                    ownerKey={props.owner}
+                    slotKey={p.id}
+                    placement={pk}
+                    selected={true}
+                    active={props.active() === p.id}
+                    sourceDocumentId={ref().resourceId}
+                    render={(session) => {
+                      onCleanup(session.host.useContentCoordinates(coordinates));
+                      // Mount changes are batched. Keystrokes in an existing row
+                      // neither enumerate DOM nodes nor recompute admission.
+                      const editors = new Set<string>();
+                      let frame = 0;
+                      function scheduleCount() {
+                        if (frame) return;
+                        frame = requestAnimationFrame(() => {
+                          frame = 0;
+                          if (editorCounts.get(p.id) === editors.size) return;
+                          editorCounts.set(p.id, editors.size);
+                          mountsChanged((n) => n + 1);
+                        });
+                      }
+                      onCleanup(
+                        props.editor.mounts.subscribe(
+                          (key, handle) => {
+                            if (
+                              !['standoff', 'native-text'].includes(handle.inputPolicy) ||
+                              !session.projection.node(key)
+                            )
+                              return;
+                            editors.add(key);
+                            scheduleCount();
+                          },
+                          (key) => {
+                            if (editors.delete(key)) scheduleCount();
+                          },
+                        ),
+                      );
+                      onCleanup(() => cancelAnimationFrame(frame));
+                      return (
+                        <TransientDocumentView
+                          editor={props.editor}
+                          placement={pk}
+                          selected={false}
+                          contentCoordinates={coordinates}
+                          bookmark={() => bookmarks.get(p.id)}
+                          remember={(v) => bookmarks.set(p.id, v)}
+                        />
+                      );
+                    }}
+                  />
+                )}
+              </Show>
+            </div>
+          </Show>
+        </Show>
+        <button
+          class="space-resize"
+          aria-label="Resize surface"
+          title="Resize surface"
+          onPointerDown={(e) => {
+            select();
+            input.start(e, 'resize', p.id);
+          }}
+        >
+          ◢
+        </button>
+      </article>
+    );
+  }
+  const size = (field: 'width' | 'height', value: number) => {
+    const s = selected();
+    if (!s || !Number.isFinite(value)) return;
+    if (field === 'width')
+      space.update(s.id, 'Resize width', { width: Math.max(240, Math.min(4096, value)) });
+    else
+      space.update(s.id, 'Resize height', {
+        presentation: { mode: 'constrained', height: Math.max(120, Math.min(16000, value)) },
+      });
+  };
+  function fitDocument(whole: boolean) {
+    const s = selected();
+    if (!s) return;
+    const scale = Math.min(
+      4,
+      (port.clientWidth * zoom() - 48) / s.width,
+      whole ? (port.clientHeight * zoom() - 48) / h(s) : 4,
+    );
+    camera(s.x - 24 / scale, s.y - 24 / scale, scale);
+  }
+  return (
+    <div class="space-desk">
+      <nav class="space-desk-tools">
+        <button
+          aria-expanded={explore()}
+          onClick={() => {
+            setExplore(!explore());
+            if (explore() && !discovery()) void refresh();
+          }}
+        >
+          Resources
+        </button>
+        <button aria-expanded={inspect()} onClick={() => setInspect(!inspect())}>
+          Surfaces
+        </button>
+        <Show when={selected()}>{(s) => <span>{title(refFor(s()))}</span>}</Show>
+        <button aria-label="Zoom out" onClick={() => input.zoom(0.8, { x: 0, y: 0 })}>
+          −
+        </button>
+        <button aria-label="Reset to 100%" onClick={() => camera(viewport().x, viewport().y, 1)}>
+          {Math.round(zoom() * 100)}%
+        </button>
+        <button aria-label="Zoom in" onClick={() => input.zoom(1.25, { x: 0, y: 0 })}>
+          +
+        </button>
+        <Show when={zoom() < 0.5 && selected()}>
+          <button onClick={() => reveal(selected()!.id, true)}>Return to Editing</button>
+        </Show>
+        <button disabled={!selected()} onClick={() => fitDocument(false)}>
+          Fit Width
+        </button>
+        <button disabled={!selected()} onClick={() => fitDocument(true)}>
+          Fit Document
+        </button>
+        <button
+          onClick={() => {
+            const a = layout();
+            if (!a.length) return;
+            const l = limits(),
+              w = l.right - l.left - 1600,
+              h = l.bottom - l.top - 1200;
+            camera(
+              l.left + 780,
+              l.top + 580,
+              Math.min(2, (port.clientWidth * zoom()) / (w + 40), (port.clientHeight * zoom()) / (h + 40)),
+            );
+          }}
+        >
+          Fit Space
+        </button>
+        <button disabled={!selected()} onClick={() => reveal(selected()!.id, true)}>
+          Return to Scroll
+        </button>
+        <button disabled={!selected()} onClick={() => props.openFlint()}>
+          Open in Flint
+        </button>
+        <button disabled={!selected()} onClick={() => props.openFlint(true)}>
+          Switch to Flint
+        </button>
+      </nav>
+      <div class="space-bench">
+        <Show when={explore()}>
+          <aside aria-label="Resource Explorer">
+            <button onClick={refresh}>Refresh resources</button>
+            <For each={discovery()?.documents}>
+              {(row) => (
+                <div
+                  draggable={!['ambiguous', 'pending'].includes(row.state)}
+                  onDragStart={(e) =>
+                    e.dataTransfer?.setData('application/x-mutable-resource', row.resourceId)
+                  }
+                >
+                  <strong>{row.title || row.location.filename}</strong>
+                  <small>{vaultPath(row.location)}</small>
+                  <Show when={firstOccurrence().get(row.resourceId)}>
+                    {(existing) => (
+                      <button onClick={() => reveal(existing(), true)}>Reveal existing occurrence</button>
+                    )}
+                  </Show>
+                  <button onClick={() => void add(row, 'document-scroll')}>Add as Scroll</button>
+                  <button onClick={() => void add(row, 'resource-card')}>Add as Resource Card</button>
+                </div>
+              )}
+            </For>
+          </aside>
+        </Show>
+        <div class="space-camera-frame">
+          <div
+            class="space-camera"
+            role="region"
+            aria-label="Scrollspace viewport"
+            tabindex="0"
+            ref={port}
+            onScroll={schedule}
+            onPointerDown={(e) => {
+              if (!(e.target as Element).closest('.space-sheet')) input.start(e, 'pan');
+            }}
+            onDragOver={(e) => {
+              if (e.dataTransfer?.types.includes('application/x-mutable-resource')) e.preventDefault();
+            }}
+            onDrop={(e) => {
+              e.preventDefault();
+              const row = discovery()?.documents.find(
+                (r) => r.resourceId === e.dataTransfer?.getData('application/x-mutable-resource'),
+              );
+              if (!row) return;
+              const rect = port.getBoundingClientRect(),
+                scale = zoom() * (context.coordinates?.scale() ?? 1);
+              void add(
+                row,
+                'document-scroll',
+                port.scrollLeft + limits().left + (e.clientX - rect.left) / scale,
+                port.scrollTop + limits().top + (e.clientY - rect.top) / scale,
+              );
+            }}
+          >
+            <div
+              class="space-field"
+              data-grid={manifest().grid.style}
+              data-visibility-passes={(visible(), passes)}
+              style={{
+                width: limits().right - limits().left + 'px',
+                height: limits().bottom - limits().top + 'px',
+                'background-size': gridStep() + 'px ' + gridStep() + 'px',
+                'background-position': -limits().left + 'px ' + -limits().top + 'px',
+              }}
+            >
+              <For each={visible()}>{(id) => <Surface id={id} />}</For>
+            </div>
+          </div>
+        </div>
+        <Show when={inspect()}>
+          <aside aria-label="Surface Inspector">
+            <For each={manifest().surfaces}>
+              {(s) => (
+                <button onClick={() => reveal(s.id)}>
+                  {title(refFor(s))} · {s.x}, {s.y}
+                </button>
+              )}
+            </For>
+            <Show when={selected()}>
+              {(get) => {
+                const s = get;
+                return (
+                  <div>
+                    <label>
+                      Width{' '}
+                      <input
+                        type="number"
+                        value={s().width}
+                        onChange={(e) => size('width', e.currentTarget.valueAsNumber)}
+                      />
+                    </label>
+                    <Show when={s().presentation?.mode === 'constrained'}>
+                      <label>
+                        Height{' '}
+                        <input
+                          type="number"
+                          value={h(s())}
+                          onChange={(e) => size('height', e.currentTarget.valueAsNumber)}
+                        />
+                      </label>
+                    </Show>
+                    <Show when={s().type === 'document-scroll'}>
+                      <button onClick={() => transform(s().id, 'toggle')}>
+                        {s().presentation?.mode === 'constrained' ? 'Unfurl scroll' : 'Constrain scroll'}
+                      </button>
+                    </Show>
+                    <button
+                      onClick={() => transform(s().id, s().type === 'resource-card' ? 'scroll' : 'card')}
+                    >
+                      {s().type === 'resource-card' ? 'Unfurl Document' : 'Make resource card'}
+                    </button>
+                    <button
+                      onClick={() =>
+                        space.update(s().id, 'Bring forward', {
+                          z: manifest().surfaces.reduce((z, p) => Math.max(p.z, z), s().z) + 1,
+                        })
+                      }
+                    >
+                      Bring forward
+                    </button>
+                    <button
+                      onClick={() =>
+                        space.update(s().id, 'Send backward', {
+                          z: manifest().surfaces.reduce((z, p) => Math.min(p.z, z), s().z) - 1,
+                        })
+                      }
+                    >
+                      Send backward
+                    </button>
+                    <button
+                      onClick={() =>
+                        space.change('Set principal', {
+                          ...manifest(),
+                          principalOccurrenceId:
+                            manifest().principalOccurrenceId === s().id ? undefined : s().id,
+                        })
+                      }
+                    >
+                      {manifest().principalOccurrenceId === s().id ? 'Clear principal' : 'Set principal'}
+                    </button>
+                    <button
+                      onClick={() => {
+                        try {
+                          check(s().id);
+                          space.remove(s().id);
+                        } catch (e) {
+                          props.notify(String(e));
+                        }
+                      }}
+                    >
+                      Remove from Space
+                    </button>
+                  </div>
+                );
+              }}
+            </Show>
+          </aside>
+        </Show>
+      </div>
+    </div>
+  );
+}

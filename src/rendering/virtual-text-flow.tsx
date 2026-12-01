@@ -1,4 +1,4 @@
-import { createVirtualizer, defaultRangeExtractor, measureElement, type Range } from '@tanstack/solid-virtual';
+import { createVirtualizer, defaultRangeExtractor, measureElement, observeElementOffset, type Range } from '@tanstack/solid-virtual';
 import { createMemo, createSignal, createEffect, For, Show, onCleanup, onMount, untrack, useContext } from 'solid-js';
 import { PrincipalScrollport } from '../features/liminal/viewport';
 import { virtualOverviewRows } from '../features/scrollspace/overview';
@@ -94,6 +94,13 @@ export function VirtualTextFlow(props: { parentKey: string; keys: readonly strin
   const virtual = createVirtualizer<HTMLDivElement, HTMLDivElement>({
     get count() { return keys().length; },
     getScrollElement: () => port() as HTMLDivElement | null,
+    observeElementOffset(instance, callback) {
+      // A newly admitted paper joins an already positioned camera. Seed the
+      // adapter before its attachment write, including on Constrain/Unfurl.
+      const el=instance.scrollElement;
+      if(el?.matches('.space-camera,.space-local'))callback(el.scrollTop,false);
+      return observeElementOffset(instance,callback);
+    },
     getItemKey: index => { diagnostics.itemKeys++; return keys()[index]; },
     measureElement: (element, entry, instance) => {
       diagnostics.measurements++;
@@ -136,6 +143,17 @@ export function VirtualTextFlow(props: { parentKey: string; keys: readonly strin
     };
     const begin = (event: Event) => { const hit = editor.mounts.resolveEvent(event); if (hit && indices().has(hit.nodeKey)) setInteracting(hit.nodeKey); };
     const end = () => { queueMicrotask(() => { if (alive && (!interacting() || !editor.mounts.get(interacting()!)?.composing)) setInteracting(undefined); }); };
+    const releaseEditingWindow = () => {
+      if (!root.closest('.space-sheet')) return;
+      queueMicrotask(() => {
+        if (!alive || root.contains(document.activeElement) || interacting() ||
+            (editingKey && editor.mounts.get(editingKey)?.composing)) return;
+        editingKey = undefined;
+        if (editingWindow().length) setEditingWindow([]);
+      });
+    };
+    root.addEventListener('focusout', releaseEditingWindow, true);
+    onCleanup(() => root.removeEventListener('focusout', releaseEditingWindow, true));
     root.addEventListener('pointerdown', begin, true); root.addEventListener('compositionstart', begin, true);
     root.addEventListener('focusin', retainEditingWindow, true);
     document.addEventListener('pointerup', end, true); document.addEventListener('compositionend', end, true);
@@ -156,7 +174,8 @@ export function VirtualTextFlow(props: { parentKey: string; keys: readonly strin
     untrack(measure);
     if (scroll.closest('.persistent-space')) {
       const moved = (event:Event) => {
-        const delta = (event as CustomEvent<number>).detail;
+        const delta = (event as CustomEvent<number|{occurrence:string}>).detail;
+        if(delta && typeof delta==='object' && session()?.host.slotKey!==delta.occurrence)return;
         if (typeof delta === 'number') setMargin(value => value + delta);
         else measure();
       };
@@ -182,10 +201,21 @@ export function VirtualTextFlow(props: { parentKey: string; keys: readonly strin
       const reveal = (i: number) => virtual.scrollToIndex(i, {
         align: coordinates?.scaledScrollport?.() && i === keys().length - 1 ? 'start' : 'auto',
       });
+      const finishIfVisible = () => {
+        const item = items().get(key), viewport = port();
+        if (!item || !viewport || !editor.mounts.get(key) ||
+            item.start < viewport.scrollTop || item.end > viewport.scrollTop + viewport.clientHeight) return false;
+        if (requested() === key) setRequested(undefined);
+        return true;
+      };
+      if (finishIfVisible()) return true;
       reveal(index);
       // Allow native mount + browser layout before the existing caller consumes geometry.
       await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
       if (!current() || !alive || !indices().has(key)) { if (requested() === key) setRequested(undefined); return false; }
+      // Re-read local bounds after mounting. An already visible target needs
+      // neither a corrective scroll nor an additional frame.
+      if (finishIfVisible()) return true;
       reveal(indices().get(key)!);
       await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
       if (!current() || !alive || !indices().has(key)) { if (requested() === key) setRequested(undefined); return false; }

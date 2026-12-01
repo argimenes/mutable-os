@@ -27,6 +27,7 @@ export function TransientDocumentView(props: {
   bookmark(): DocumentViewBookmark | undefined;
   remember(value: DocumentViewBookmark): void;
   selected?: boolean;
+  contentCoordinates?: import("../runtime/local-coordinates").LocalCoordinates;
   flint?: boolean;
   space?: import("../features/scrollspace/resource").SpaceSession;
   openFlint?(transfer?:boolean):void;
@@ -127,7 +128,7 @@ export function TransientDocumentView(props: {
   const spatial = (props.flint || props.space) && editor.features.scrollspace && session
     ? createScrollspace(editor, session, parent.coordinates, props.space, props.openFlint) : undefined;
   if (spatial && props.registerScrollspace) onCleanup(props.registerScrollspace(spatial));
-  const coordinates = spatial?.coordinates ?? parent.coordinates;
+  const coordinates = props.contentCoordinates ?? spatial?.coordinates ?? parent.coordinates;
   const [released, releasePaper] = createSignal(false);
   const manager = editor.windowManager,
     sessions = editor.documentSessions;

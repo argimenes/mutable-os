@@ -26,3 +26,5 @@
 .portal-notice { left:8px; bottom:8px; padding:6px 9px; z-index:5; }
 
 .flint-portal--created { outline: 2px solid #879a82; outline-offset: 1px; }
+
+.bounded-portal {white-space:pre-wrap;overflow-wrap:anywhere}
