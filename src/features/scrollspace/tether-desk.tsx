@@ -818,5 +818,5 @@ export function createTetherDesk(h: Host) {
       </Show>
     );
   }
-  return { Layer, VisibilityControls, Inspector, choose, liminal, draft, start, cancel, hint, editing, surfaceEndpoint };
+  return { Layer, VisibilityControls, Inspector, choose, liminal, draft, start, cancel, hint, editing, reveal, surfaceEndpoint };
 }

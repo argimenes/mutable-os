@@ -20,10 +20,12 @@ export async function qualifyLifecycle({ page, url, root, source, id, initial, m
   const bankCount = () => page.evaluate(() => Object.values(fixture.e.repository.state.contents)
     .filter(c => c.viewType === 'workspace-object-bank-block').length);
   assert.equal(await bankCount(), 0);
-  await button('Choose Source Document').click();
-  await shell.getByRole('button', { name: /New Space for .*letter.ink/ }).click();
+  await button('Add Document from Vault').click();
+  await shell.getByRole('searchbox', {name:'Find a Document'}).fill('letter.ink');
+  await button('Add as Scroll').click();
   await shell.locator('.reactive-standoff-flow').first().waitFor();
   page.once('dialog', async (dialog) => dialog.accept());
+  await button('Space menu').click();
   await button('Close Space').click();
   assert.equal(await bankCount(), 1);
   await page.reload();

@@ -4,6 +4,7 @@ import type { ReactiveEditor } from '../../reactive-editor/editor';
 import type { CanvasCamera } from '../../reactive-editor/workspace-presentation';
 import type { LocalCoordinates } from '../../runtime/local-coordinates';
 import { createCanvasInteractions } from '../canvas/interactions';
+import { attachScrollTrackpad } from './trackpad';
 import { drawDocumentOverview } from './overview';
 import './scrollspace.css';
 import type {SpaceSession} from './resource';
@@ -174,6 +175,7 @@ export function createScrollspace(editor: ReactiveEditor, session: RetainedDocum
     createEffect(() => {
       if (!active() || preview()) return;
       port.addEventListener('wheel', wheel, { passive: false });
+      onCleanup(attachScrollTrackpad(port, input, outer?.scale));
       port.addEventListener('pointerdown', pointer);
       port.addEventListener('keydown', key);
       onCleanup(() => {

@@ -13,6 +13,7 @@ import type { TextRangeSnapshot } from '../../runtime/text-ranges';
 type BoundedAction = 'createSelection' | 'copySelection' | 'createSection' | 'copySection';
 type Action = BoundedAction | keyof typeof commands;
 type Host = {
+  documentId: string;
   canWrite(): boolean;
   run(action: Action, key: string, ranges?: readonly TextRangeSnapshot[]): Promise<void>;
 };
@@ -31,13 +32,30 @@ export function registerPortalContext(editor: ReactiveEditor, owner: string, hos
 
 function hostFor(editor: ReactiveEditor, key: string) {
   const session = editor.documentSessions?.forNode(key);
-  if (
-    session?.host.port?.kind !== 'flint-tab' ||
-    !session.host.activity().visible ||
-    editor.node(key)?.viewType !== 'standoff-editor-block'
-  )
-    return;
-  return hosts.get(editor)?.get(session.host.ownerKey);
+  const kind = session?.host.port?.kind;
+  if (!session || !session.host.activity().visible || editor.node(key)?.viewType !== 'standoff-editor-block') return;
+  if (kind !== 'flint-tab' && !(kind === 'scrollspace' && editor.features.scrollPortals)) return;
+  const host = hosts.get(editor)?.get(session.host.ownerKey);
+  if (kind === 'scrollspace' && session.sourceDocumentId !== host?.documentId) return;
+  return host;
+}
+/** Resolve the handle selection here. Capture text ranges only on explicit creation. */
+export function selectedPortalAction(editor: ReactiveEditor, key: string) {
+  if (!editor.features.contextualPortals || !editor.features.flintPortals) return;
+  if (!key || editor.blockSelection.state.leadKey !== key || !editor.blockSelection.isSelected(key)) return;
+  const host = hostFor(editor, key);
+  if (!host?.canWrite()) return;
+  const items = editor.blockSelection.state.items;
+  if (items.length === 1) return {label:'Create Portal', run:() => host.run('create', key)};
+  if (!editor.features.boundedPortals || items.length > 64) return;
+  const first = editor.repository.locationOf(items[0].placementKey);
+  if (first?.slot.kind !== 'children' || first.index === undefined) return;
+  const siblings = editor.repository.state.contents[first.ownerContentKey]?.children;
+  if (!items.every((item,i) => siblings?.[first.index! + i] === item.placementKey && hostFor(editor,item.nodeKey) === host)) return;
+  return {label:'Create Section Portal', run:() => {
+    const ranges = items.map(item => editor.textRanges.snapshot(item.nodeKey, 0, editor.node(item.nodeKey)!.inlineContent.length));
+    return host.run('createSection', key, ranges);
+  }};
 }
 export function portalCreationFeature(editor: ReactiveEditor): CodexFeature {
   return {

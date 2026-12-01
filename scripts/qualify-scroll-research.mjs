@@ -1,3 +1,4 @@
+import { scrollSave } from './qualify-scroll-controls.mjs';
 import assert from 'node:assert/strict';
 import { readFile, writeFile, copyFile, readdir, rename } from 'node:fs/promises';
 import { randomUUID, createHash } from 'node:crypto';
@@ -165,7 +166,7 @@ export async function qualify({ page, url, root, source, output, base }) {
   await btn('Save Trail').click();
   await frame();
   assert.equal(await readFile(source, 'utf8'), before);
-  await btn('Save All Sources').click();
+  await scrollSave(desk,'Save All Sources');
   await desk.locator('[data-source-dirty=false]').waitFor();
   await shot('02-trail');
   const trailFile = (await readdir(root)).find((f) => f.endsWith('.trail')),
@@ -205,7 +206,7 @@ export async function qualify({ page, url, root, source, output, base }) {
   await stops.first().hover();
   await desk.locator('.trail-emphasis').first().waitFor();
   await shot('06-focus');
-  await btn('Map view').click();
+  await btn('Overview').click();
   await desk.getByLabel('Trail connections', { exact: true }).uncheck();
   assert.equal(await desk.locator('.trail-layer path').count(), 0);
   await desk.getByLabel('Trail connections', { exact: true }).check();
@@ -239,8 +240,9 @@ export async function qualify({ page, url, root, source, output, base }) {
   await moved.getByLabel('Move Scroll').press('ArrowRight');
   await frame();
   const filename = desk.getByLabel('Space filename');
+  await btn('Space menu').click();
   await filename.fill('Reading.scroll');
-  await btn('Save Space').click();
+  await scrollSave(desk,'Save Space');
   await desk.locator('[data-space-dirty=false]').waitFor();
   const arrangement = JSON.parse(await readFile(path.join(root, 'Reading.scroll')));
   assert.equal(arrangement.trailId, trail.id);
@@ -264,7 +266,7 @@ export async function qualify({ page, url, root, source, output, base }) {
   await btn('Relink Waypoint').click();
   await menu(upper, 0, 4, 18, 'Relink Waypoint Here');
   await btn('Save Waypoints').click();
-  await btn('Save All Sources').click();
+  await scrollSave(desk,'Save All Sources');
   await desk.locator('[data-source-dirty=false]').waitFor();
   await page.evaluate(async () => {
     const doc = (await fixture.n.discoverVault('letters')).documents.find(

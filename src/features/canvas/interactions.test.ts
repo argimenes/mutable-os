@@ -50,4 +50,13 @@ describe("Canvas gesture ownership", () => {
     expect(q.camera).not.toHaveBeenCalled(); vi.advanceTimersByTime(170); expect(q.camera).toHaveBeenCalledTimes(1); expect(q.layout().camera.y).toBe(110);
     q.input.wheel(new WheelEvent('wheel', { deltaY: 40 }), { x: 0, y: 0 }); window.dispatchEvent(new Event('blur')); vi.advanceTimersByTime(170); expect(q.camera).toHaveBeenCalledTimes(1);
   });
+  it("accumulates diagonal wheel deltas in screen pixels through both camera and host zoom", () => {
+    const q = setup(2, 1.5);
+    for (let i = 0; i < 4; i++)
+      q.input.wheel(new WheelEvent('wheel', {deltaX: 15, deltaY: -9}));
+    vi.advanceTimersByTime(170);
+    expect(q.camera).toHaveBeenCalledTimes(1);
+    expect(q.layout().camera).toEqual({x:40, y:18, zoom:2});
+    expect(q.bounds).not.toHaveBeenCalled();
+  });
 });

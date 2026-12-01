@@ -335,6 +335,7 @@ export function FlintPortals(props: { host: PortalHost }) {
     });
     onCleanup(
       registerPortalContext(editor, host.ownerKey, {
+        documentId: ownerId,
         canWrite: () => !host.readOnly() && !!library(),
         async run(action, key, ranges) {
           const ticket = ++generation,

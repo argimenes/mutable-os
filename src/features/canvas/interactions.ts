@@ -90,12 +90,22 @@ export function createCanvasInteractions(port: CanvasInteractionPort) {
     element.addEventListener("pointercancel", cancel); element.addEventListener("lostpointercapture", cancel);
     acquire(); element.focus({ preventScroll: true }); e.preventDefault(); e.stopPropagation();
   };
-  const wheel = (e: WheelEvent, point: { x: number; y: number }, zoom = e.altKey) => {
+  const queueCamera = (value: CanvasCamera) => {
+    pendingCamera = value;
+    acquire(); schedule(); clearTimeout(wheelTimer); wheelTimer = setTimeout(finish, 160);
+  };
+  const pinch = (factor: number, point: { x: number; y: number }) => {
+    if (!port.available() || gesture || !Number.isFinite(factor) || factor <= 0) return false;
+    if (factor !== 1) queueCamera(anchoredZoom(pendingCamera ?? camera(), factor, point));
+    return true;
+  };
+  const wheel = (e: WheelEvent, point = { x: 0, y: 0 }, zoom = e.altKey) => {
     if (!port.available() || gesture || e.ctrlKey || e.metaKey) return;
     const c = pendingCamera ?? camera(), unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 600 : 1;
-    pendingCamera = zoom ? anchoredZoom(c, Math.exp(-e.deltaY * unit * .002), point) : { ...c, x: c.x + e.deltaX * unit / c.zoom, y: c.y + e.deltaY * unit / c.zoom };
-    acquire(); schedule(); clearTimeout(wheelTimer); wheelTimer = setTimeout(finish, 160); e.preventDefault();
+    const scale = c.zoom * (port.parentScale?.() ?? 1);
+    queueCamera(zoom ? anchoredZoom(c, Math.exp(-e.deltaY * unit * .002), point) : { ...c, x: c.x + e.deltaX * unit / scale, y: c.y + e.deltaY * unit / scale });
+    e.preventDefault();
   };
   const zoom = (factor: number, point: { x: number; y: number }) => { if (!port.available()) return; finish(); port.camera(anchoredZoom(camera(), factor, point)); };
-  return { camera, previewCamera, previewBounds, bounds, owned, start, wheel, zoom, cancel, finish };
+  return { camera, previewCamera, previewBounds, bounds, owned, start, wheel, pinch, zoom, cancel, finish };
 }

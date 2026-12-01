@@ -28,9 +28,9 @@ export function createScrollChrome() {
   return {layout, prefer, reading, read, inspect, menu, open};
 }
 export type ScrollChrome = ReturnType<typeof createScrollChrome>;
-type ActionProps = {label:string; icon: JSX.Element; text?:string; run():void; pressed?:boolean; expanded?:boolean; disabled?:boolean; class?:string};
+type ActionProps = {label:string; tip?:string; icon: JSX.Element; text?:string; run():void; pressed?:boolean; expanded?:boolean; disabled?:boolean; class?:string};
 export function Action(p: ActionProps) {
-  return <button type="button" class={'scroll-action '+(p.class??'')} aria-label={p.label} title={p.label}
+  return <button type="button" class={'scroll-action '+(p.class??'')} aria-label={p.label} title={p.tip ?? p.label}
     aria-pressed={p.pressed} aria-expanded={p.expanded} disabled={p.disabled} onClick={()=>p.run()}>
     {p.icon}<Show when={p.text}><span>{p.text}</span></Show>
   </button>;

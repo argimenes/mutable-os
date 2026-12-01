@@ -1,7 +1,7 @@
-import { IconPointer, IconHandStop, IconScissors, IconBlocks, IconLink, IconBookmark, IconNote, IconLayoutSidebarRight, IconX, IconExternalLink, IconMaximize, IconMap, IconGridDots, IconPlus, IconMinus, IconDots, IconMagnet, IconArrowsMove, IconFocus2 } from '@tabler/icons-solidjs';
+import { IconPointer, IconHandStop, IconScissors, IconBlocks, IconLink, IconBookmark, IconNote, IconX, IconExternalLink, IconMaximize, IconMap, IconGridDots, IconPlus, IconMinus, IconDots, IconMagnet, IconFocus2 } from '@tabler/icons-solidjs';
 import { Action, Disclosure, GridSettings, inspectorPanels, type ScrollChrome } from './shell-controls';
 import { editorInputBoundary } from '../../runtime/editor-input';
-import { stickyActions } from './note-context';
+import { sourceHosts } from '../liminal/presentation';
 import { createResearchDesk } from './research/desk';
 import type { ResearchController } from './research/controller';
 import { createCompositionDesk } from './composition-desk';
@@ -10,7 +10,7 @@ import { endpointFrames, watchPassageMembership } from './tether-geometry';
 import { createTetherDesk } from './tether-desk';
 import { createStore } from 'solid-js/store';
 import type { RetainedDocumentSession } from '../../application/document-sessions';
-import { locateNote, registerNoteDesk } from './note-context';
+import { locateNote, registerNoteDesk, stickyActions } from './note-context';
 import { noteColours, type StickyPresentation } from './manifest';
 import { addFirstPageNote, addNote, associateNote } from '../liminal/commands';
 import { PaperMargins } from '../liminal/adaptive-margins';
@@ -36,6 +36,7 @@ import { TransientDocumentView, type DocumentViewBookmark } from '../../renderin
 import { vaultPath, type VaultDiscovery } from '../../application/document-vault';
 import { drawDocumentOverview } from './overview';
 import { createCanvasInteractions } from '../canvas/interactions';
+import { attachScrollTrackpad } from './trackpad';
 import type { SpaceResource, SpaceSurface } from './manifest';
 import type { SpaceSession } from './resource';
 
@@ -57,12 +58,14 @@ const estimatedEditorsPerPaper = 8;
 export function PopulatedSpace(props: {
   research?: ResearchController;
   chrome: ScrollChrome;
+  libraryOpen: boolean;
+  portals?(id: string): import('solid-js').JSX.Element;
   editor: ReactiveEditor;
   owner: string;
   space: SpaceSession;
   view: ReturnType<typeof spaceViewState>;
   active(): string | undefined;
-  verify(row: Row, listing: VaultDiscovery): Promise<VaultDiscovery>;
+  openSelection(row: Row, asScroll: boolean): Promise<void>;
   select(id: string): void;
   discover(refresh: boolean): Promise<VaultDiscovery>;
   resolve(ref: SpaceResource): Promise<string | undefined>;
@@ -93,14 +96,18 @@ export function PopulatedSpace(props: {
   const matchingResources = createMemo(() => {
     const rows = discovery()?.documents ?? [];
     const query = resourceQuery().trim().toLowerCase();
-    return query ? rows.filter(row =>
-      row.title.toLowerCase().includes(query) || vaultPath(row.location).toLowerCase().includes(query)) : rows;
+    const words = query.split(/\s+/).filter(word => !['a','an','and','at','in','of','the'].includes(word));
+    if (!query) return rows;
+    return rows.filter(row => {
+      const text = (row.title + ' ' + vaultPath(row.location)).toLowerCase();
+      return text.includes(query) || (words.length > 0 && words.every(word => text.includes(word)));
+    });
   });
   function resourceStatus() {
     if (loadingResources()) return 'Loading Documents…';
     if (resourceError()) return 'Could not load Documents. ' + resourceError();
     const adding = addingResource();
-    if (adding) return 'Checking ' + adding.location.filename + '…';
+    if (adding) return 'Opening ' + (adding.title || adding.location.filename) + '…';
     const result = discovery();
     if (!result) return '';
     if (!result.complete) return 'Resource listing incomplete. ' + (result.diagnostics[0]?.message ?? 'Refresh to retry.');
@@ -613,13 +620,14 @@ export function PopulatedSpace(props: {
     window.addEventListener('pointerup', end, true);
     window.addEventListener('pointercancel', end, true);
     const wheel = (e: WheelEvent) => {
-      if (e.altKey) {
+      if (e.altKey && !e.ctrlKey && !e.metaKey) {
         const r = port.getBoundingClientRect(),
           outer = context.coordinates?.scale() ?? 1;
         input.wheel(e, { x: (e.clientX - r.left) / outer, y: (e.clientY - r.top) / outer });
       }
     };
     port.addEventListener('wheel', wheel, { passive: false });
+    onCleanup(attachScrollTrackpad(port, input, context.coordinates?.scale));
     onCleanup(() => {
       alive = false;
       size.disconnect();
@@ -659,15 +667,16 @@ export function PopulatedSpace(props: {
       props.notify('Source identity unavailable. Refresh resources.');
       return;
     }
+    props.notify('');
     setAddingResource(row);
     try {
-      const verified = await props.verify(row, listing);
+      await props.openSelection(row, type === 'document-scroll');
       if (!alive || listing !== discovery()) return;
-      setDiscovery(verified);
       const id = space.addOccurrence(row.resourceId, vaultPath(row.location), x, y, type);
       props.select(id);
     } catch (e) {
-      if (alive) props.notify(String(e));
+      if (alive) props.notify('Could not open ' + (row.title || row.location.filename) + '. ' +
+        (e instanceof Error ? e.message : String(e)) + '. Refresh resources and try again.');
     } finally {
       if (alive) setAddingResource(undefined);
     }
@@ -785,7 +794,7 @@ export function PopulatedSpace(props: {
       if (composition.draft()) untrack(() => connections.cancel());
     });
     createEffect(() => {
-      if (connections.draft()) untrack(() => composition.cancel());
+      if (connections.draft()) untrack(() => { composition.cancel(); composition.show(false); setPan(false); });
     });
   }
   createEffect(() => {
@@ -825,7 +834,11 @@ export function PopulatedSpace(props: {
       const key = props.editor.focus.state.lastFocusedKey ?? props.editor.focus.state.focusedKey;
       const action = key && paper.projection.node(key) && stickyActions(props.editor, key, props.editor.mounts.get(key)?.captureInlineSelection?.()).find(a=>a.label==='Attach Sticky Note');
       if (action) action.run?.();
-      else place(selectedPaper, addFirstPageNote(props.editor, root, 'east', []).id);
+      else {
+        // An unanchored note belongs to the current Page, or to the Document when no Page is focused.
+        const owner = key && paper.projection.node(key) && sourceHosts(props.editor, key)[0]?.owner;
+        place(selectedPaper, addNote(props.editor, owner || root, 'east'));
+      }
     } catch(e) { props.notify(String(e)); }
   }
   onMount(() => {
@@ -833,7 +846,9 @@ export function PopulatedSpace(props: {
       if (ev.defaultPrevented || ev.isComposing || !(ev.target instanceof Element) ||
           !port.closest('.persistent-space')?.contains(ev.target) || editorInputBoundary(ev) ||
           ev.target.closest('input,textarea,select,[contenteditable=true],[role=textbox]')) return;
-      if (ev.key==='Escape' && !chrome.menu() && (mode()!=='select' || input.owned())) {
+      if (ev.key==='Escape' && !chrome.menu() && chrome.layout.overview && !chrome.reading()) {
+        chrome.prefer({overview:false}); ev.preventDefault(); ev.stopPropagation();
+      } else if (ev.key==='Escape' && !chrome.menu() && (mode()!=='select' || input.owned())) {
         resetTool(); ev.preventDefault(); ev.stopPropagation();
       } else if (ev.code==='Space' && !ev.ctrlKey && !ev.metaKey && !ev.altKey && !ev.shiftKey &&
           !ev.target.closest('button,a,summary') && port.contains(ev.target) && !chrome.menu() && !connections?.draft() && !composition?.draft()) {
@@ -1142,7 +1157,11 @@ export function PopulatedSpace(props: {
               {constrained() ? '↕' : '↧'}
             </button>
           </Show>
-          <Action label="Surface actions" icon={<IconDots/>} run={()=>{select();chrome.inspect('Surfaces');}}/>
+          <Action label="Surface actions" icon={<IconDots/>} run={()=>{
+            select();
+            if (panelIs('Tethers') && connections?.editing()) chrome.inspect('Surfaces');
+            chrome.open('More selection actions');
+          }}/>
         </header>
         <Show
           when={s().note}
@@ -1388,6 +1407,9 @@ export function PopulatedSpace(props: {
       <div class="space-bench">
         <div class="space-camera-frame">
           <Show when={!chrome.reading()}>
+            <Show when={!props.libraryOpen && !surfaces().length && !explore()}>
+              <button class="scroll-empty-add" onClick={() => chrome.inspect('Resources')}>Add Document from Vault</button>
+            </Show>
             <Show when={chrome.layout.palette}>
               <nav class="scroll-palette" aria-label="Spatial tools">
                 <Action label="Select" icon={<IconPointer/>} pressed={mode()==='select'} run={()=>startTool('select')}/>
@@ -1404,6 +1426,7 @@ export function PopulatedSpace(props: {
             </Show>
             <Show when={selected()}>{item=>
               <nav class="scroll-context" aria-label="Selection actions">
+                <Show when={panelIs('Tethers') && connections?.editing()} fallback={<>
                 <Show when={item().section}><Action label="Section composition" icon={<IconBlocks/>} run={()=>startTool('composition')}/></Show>
                 <Show when={item().note?.passageId}><button onClick={()=>void navigatePassage(item())}>Reveal passage</button></Show>
                 <Action label="Open in Flint" text="Open in Flint" icon={<IconExternalLink/>} run={()=>props.openFlint()}/>
@@ -1414,8 +1437,15 @@ export function PopulatedSpace(props: {
                   <button onClick={()=>reveal(item().id,true)}>Return to Scroll</button>
                   {connections && <button onClick={()=>connections.choose(connections.surfaceEndpoint(item()))}>Tether this surface</button>}
                 </Disclosure>
+                </>}>{t=><>
+                  <span>Tether</span><button onClick={()=>void connections?.reveal(t().a,t().id,'a')}>Go to start</button>
+                  <button onClick={()=>void connections?.reveal(t().b,t().id,'b')}>Go to end</button>
+                </>}</Show>
               </nav>}
             </Show>
+          </Show>
+          <Show when={props.portals && !chrome.reading() && selected()?.type === 'document-scroll' && papers[selected()!.id]?.sourceDocumentId} keyed>
+            {id => props.portals!(id)}
           </Show>
           <Show when={research && chrome.layout.overview && !chrome.reading()}>
             <section class="scroll-map-popover" aria-label="Map view"><header>Overview<Action label="Close overview" icon={<IconX/>} run={()=>chrome.prefer({overview:false})}/></header>{research && <research.MapSettings/>}</section>
@@ -1483,10 +1513,8 @@ export function PopulatedSpace(props: {
         <Show when={explore()}>
           <aside aria-label="Resource Explorer">
             <button disabled={resourcesBusy()} onClick={() => void refresh(true)}>Refresh resources</button>
-            <Show when={discovery()?.documents.length}>
-              <input type="search" aria-label="Find a Document" placeholder="Find a Document" value={resourceQuery()}
+            <input type="search" aria-label="Find a Document" placeholder="Find a Document" value={resourceQuery()}
                 onInput={e => { setResourceQuery(e.currentTarget.value); setResourceLimit(100); }} />
-            </Show>
             <small role="status">{resourceStatus()}</small>
             <For each={matchingResources().slice(0, resourceLimit())}>
               {(row) => (
@@ -1503,7 +1531,7 @@ export function PopulatedSpace(props: {
                       <button onClick={() => reveal(existing(), true)}>Reveal existing occurrence</button>
                     )}
                   </Show>
-                  <button disabled={resourcesBusy() || !!resourceError()} onClick={() => void add(row, 'document-scroll')}>Add as Scroll</button>
+                  <button disabled={resourcesBusy() || !!resourceError()} onClick={() => void add(row, 'document-scroll')}>{addingResource() === row ? 'Opening…' : 'Add as Scroll'}</button>
                   <button disabled={resourcesBusy() || !!resourceError()} onClick={() => void add(row, 'resource-card')}>Add as Resource Card</button>
                 </div>
               )}

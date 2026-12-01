@@ -27,7 +27,7 @@ export function TrailPanel(p: { desk: ResearchController }) {
     <aside class="research-panel" aria-label="Research navigation">
       <header>
         <strong>Research trails</strong>
-        <button aria-label="Close research" onClick={() => d.show(false)}>
+        <button title="Close research" aria-label="Close research" onClick={() => d.show(false)}>
           ×
         </button>
       </header>
@@ -108,14 +108,14 @@ export function TrailPanel(p: { desk: ResearchController }) {
                       </button>
                       <div>
                         <button
-                          aria-label="Move stop earlier"
+                          title="Move stop earlier" aria-label="Move stop earlier"
                           disabled={!i()}
                           onClick={() => shift(tr(), i(), -1)}
                         >
                           ↑
                         </button>
                         <button
-                          aria-label="Move stop later"
+                          title="Move stop later" aria-label="Move stop later"
                           disabled={!to()}
                           onClick={() => shift(tr(), i(), 1)}
                         >

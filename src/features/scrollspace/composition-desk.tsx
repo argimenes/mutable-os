@@ -639,7 +639,7 @@ export function createCompositionDesk(h: Host) {
         <aside class="composition-panel" aria-label="Composition Inspector">
           <header>
             <strong>Composition</strong>
-            <button aria-label="Close composition" onClick={() => show(false)}>
+            <button title="Close composition" aria-label="Close composition" onClick={() => show(false)}>
               ×
             </button>
           </header>

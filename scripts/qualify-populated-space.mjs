@@ -1,3 +1,4 @@
+import { scrollPanel, scrollSave } from './qualify-scroll-controls.mjs';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { readFile, writeFile, readdir } from 'node:fs/promises';
@@ -80,23 +81,24 @@ export async function qualify({ page, url, root, source, id, initial, output, br
     );
     assert.equal(await sheet.count(), 12);
     assert.equal(await shell.locator('.space-sheet[data-live=true]').count(), 2);
-    await button('Surfaces').click();
+    await scrollPanel(shell, 'Surfaces', true);
     await page.evaluate(() => {
       const panel = document.querySelector('[aria-label="Surface Inspector"]');
       const choose = (i) =>
         [...panel.querySelectorAll('button')]
           .find((b) => b.innerText.endsWith('· ' + i * 9 + ', ' + i * 4))
           .click();
-      const returnToScroll = [...document.querySelectorAll('.space-desk-tools button')].find(
-        (b) => b.textContent.trim() === 'Return to Scroll',
-      );
+      const returnToScroll = () => {
+        document.querySelector('[aria-label="More selection actions"]').click();
+        [...document.querySelectorAll('.scroll-context .scroll-popover button')].find(b=>b.textContent.trim()==='Return to Scroll').click();
+      };
       choose(10);
-      returnToScroll.click();
+      returnToScroll();
       choose(9);
-      returnToScroll.click();
+      returnToScroll();
       [...panel.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Remove from Space').click();
       choose(11);
-      returnToScroll.click();
+      returnToScroll();
     });
     await page.waitForFunction(
       () => document.activeElement?.closest('.space-sheet')?.dataset.occurrence === 'overlap-11',
@@ -125,7 +127,7 @@ export async function qualify({ page, url, root, source, id, initial, output, br
     await open('^New Space$');
     const listing = page.waitForRequest(request =>
       request.url().endsWith('/api/native/vault/browse') && request.postDataJSON()?.mode === 'cached');
-    await button('Resources').click();
+    await scrollPanel(shell, 'Resources', true);
     await listing;
     const search = explorer.getByRole('searchbox', { name: 'Find a Document' });
     await search.fill('no-such-qualification-letter');
@@ -135,7 +137,7 @@ export async function qualify({ page, url, root, source, id, initial, output, br
     await row('letter.ink').getByText('Add as Scroll').click();
     await sheet.first().locator('.reactive-standoff-flow').first().waitFor();
     await search.fill('');
-    await button('Surfaces').click();
+    await scrollPanel(shell, 'Surfaces', true);
     const width = inspector.getByLabel('Width');
     async function resize(n) {
       await width.fill(String(n));
@@ -160,8 +162,8 @@ export async function qualify({ page, url, root, source, id, initial, output, br
     await sheet.nth(1).waitFor();
     await resize(430);
     await shell.locator('[data-virtual-text-flow]').waitFor();
-    await button('Resources').click();
-    await button('Surfaces').click();
+    await scrollPanel(shell,'Surfaces',false);
+    await button('More selection actions').click();
     await button('Return to Scroll').click();
     await camera.evaluate((el) => {
       el.scrollTo(768, 573);
@@ -178,7 +180,7 @@ export async function qualify({ page, url, root, source, id, initial, output, br
     }));
     assert.ok(['visible', 'clip'].includes(geometry.localOverflow));
     const firstHeight = await virtual.evaluate((el) => el.offsetHeight);
-    await button('Surfaces').click();
+    await scrollPanel(shell, 'Surfaces', true);
     await resize(670);
     await page.waitForFunction(
       ({ id, before }) => {
@@ -191,7 +193,7 @@ export async function qualify({ page, url, root, source, id, initial, output, br
     );
     const widerHeight = await virtual.evaluate((el) => el.offsetHeight);
     await resize(430);
-    await button('Surfaces').click();
+    await scrollPanel(shell, 'Surfaces', false);
     const originalTop = await camera.evaluate((el) => el.scrollTop);
     for (let retry = 0; retry < 4; retry++) {
       await camera.evaluate((el) => (el.scrollTop = el.scrollHeight - el.clientHeight));
@@ -240,12 +242,12 @@ export async function qualify({ page, url, root, source, id, initial, output, br
       (await long.locator('.space-local').evaluate((el) => el.scrollTop)) > 1000,
       'Constrain must retain the middle passage',
     );
-    await button('Surfaces').click();
+    await scrollPanel(shell, 'Surfaces', true);
     const h = inspector.getByLabel('Height');
     await h.fill('260');
     await h.press('Enter');
     await h.blur();
-    await button('Surfaces').click();
+    await scrollPanel(shell, 'Surfaces', false);
     await ticks();
     const mixedCounts = await sheet.evaluateAll((nodes) =>
       nodes.map((el) => el.querySelectorAll('.reactive-standoff-flow').length),
@@ -256,10 +258,10 @@ export async function qualify({ page, url, root, source, id, initial, output, br
     );
 
     await shot('03-constrained');
-    await button('Resources').click();
+    await scrollPanel(shell, 'Resources', true);
     await row('letter.ink').getByText('Add as Resource Card').click();
     await shell.locator('[data-kind=resource-card]').waitFor();
-    await button('Resources').click();
+    await scrollPanel(shell, 'Resources', false);
     const card = shell.locator('[data-kind=resource-card]'),
       cardId = await card.getAttribute('data-occurrence');
     await card.getByRole('button', { name: 'Move Scroll' }).focus();
@@ -269,11 +271,12 @@ export async function qualify({ page, url, root, source, id, initial, output, br
     const converted = shell.locator('[data-occurrence="' + cardId + '"]');
     await converted.locator('.reactive-standoff-flow').first().waitFor();
     await shot('05-card-unfurled');
-    await button('Surfaces').click();
+    await scrollPanel(shell, 'Surfaces', true);
     await inspector.getByText('Make resource card').click();
-    await button('Surfaces').click();
+    await scrollPanel(shell, 'Surfaces', false);
+    await button('Space menu').click();
     await shell.getByLabel('Space filename').fill('Drafting.scroll');
-    await button('Save Space').click();
+    await scrollSave(shell, 'Save Space');
     await shell.locator('[data-space-dirty=false]').waitFor();
     assert.equal(await readFile(source, 'utf8'), initial);
     const saved = JSON.parse(await readFile(path.join(root, 'Drafting.scroll')));
@@ -300,7 +303,7 @@ export async function qualify({ page, url, root, source, id, initial, output, br
     assert.ok((await firstSheet.evaluate((el) => el.offsetHeight)) <= heightBefore + 2);
     await edit(firstSheet, 'DraftOne');
     await edit(secondSheet, 'DraftTwo');
-    await button('Save All Sources').click();
+    await scrollSave(shell, 'Save All Sources');
     await page.waitForFunction(() =>
       document.querySelector('.space-status')?.textContent.includes('long-letter.ink saved'),
     );
@@ -333,7 +336,7 @@ export async function qualify({ page, url, root, source, id, initial, output, br
     assert.equal(await readFile(file, 'utf8'), bytes);
     await Promise.all([
       page.waitForResponse((r) => r.url().includes('/api/scrollspace/save')),
-      button('Save Space').click(),
+      scrollSave(shell, 'Save Space'),
     ]);
     assert.equal(JSON.parse(await readFile(file)).schemaVersion, 2);
     const pair = {
@@ -386,21 +389,22 @@ export async function qualify({ page, url, root, source, id, initial, output, br
     await ime.detach();
     await twin.getByRole('button', { name: 'Move Scroll' }).focus();
     await page.keyboard.press('ArrowUp');
-    await button('Surfaces').click();
+    await scrollPanel(shell, 'Surfaces', true);
     await inspector.getByText('Bring forward').click();
     await inspector.getByText('Remove from Space').click();
     assert.equal(await sheet.count(), 1);
     await button('Undo Remove occurrence').click();
     await g.waitFor();
     assert.equal(await g.innerText(), await f.innerText());
-    await button('Surfaces').click();
+    await scrollPanel(shell, 'Surfaces', false);
+    await button('Fit').click();
     await button('Fit Space').click();
     await button('Zoom out').click();
     await button('Zoom out').click();
     await button('Zoom out').click();
     await button('Zoom out').click();
     await button('Zoom out').click();
-    await shell.locator('.space-desk-tools').getByText('Return to Editing').click();
+    await shell.locator('.scroll-statusbar').getByText('Return to Editing').click();
     await shell.locator('.space-sheet[data-live=true] .reactive-standoff-flow').first().waitFor();
     const missing = {
       ...pair,

@@ -108,6 +108,9 @@
 }
 .scrollspace-controls .scrollspace-resume { background: #e6e0e8; font-weight: 600; }
 
+/* The library can open before any Space mounts a document stage. */
+.reactive-window__content:has(.persistent-space) {padding:0;overflow:hidden}
+.reactive-window__document-body:has(.persistent-space) {height:100%;min-height:0}
 .persistent-space {
   display: flex; flex-direction: column; position:relative; height:100%; min-height:0;
   background:#f5f4f0; color:#393d38; font:13px system-ui,sans-serif;
@@ -276,3 +279,119 @@
 .persistent-space[data-research-open=true] .space-stage {width:calc(100% - min(275px,36%));margin-right:0}
 .research-map {font-size:clamp(13px,calc(13px / var(--scrollspace-scale)),32px)}
 @media (prefers-reduced-motion:reduce){.trail-marked,.trail-layer *{animation:none;transition:none}}
+
+/* Application furniture stays in viewport coordinates. Only .space-camera receives the world transform. */
+.persistent-space {
+  --scroll-accent:#34564c; --scroll-canvas:#eae8e0; --scroll-paper:#fcfaf4; --scroll-panel:#f5f3ed;
+  --scroll-ink:#343b37; --scroll-muted:#5e6961; --scroll-brass:#a59066; --scroll-border:#d3d2c8;
+  --scroll-hover:#e5e8de; --scroll-grid:rgba(52,59,55,.14); --scroll-selection:#527e6b;
+  --scroll-panel-shadow:0 2px 8px #1e282215; --scroll-paper-shadow:0 2px 5px #1e282214,0 8px 24px #1e28220f;
+  color:var(--scroll-ink); background:var(--scroll-panel); container:scroll-window / inline-size;
+}
+.persistent-space .space-header {
+  position:relative;z-index:22;flex:0 0 46px;box-sizing:border-box;padding:0 12px;gap:5px;flex-wrap:nowrap;
+  background:var(--scroll-panel);border-bottom:1px solid var(--scroll-border);
+}
+.scroll-brand {display:flex;align-items:center;gap:8px;white-space:nowrap;letter-spacing:-.04em}
+.space-header .scroll-brand {font:600 21px/1 Georgia,serif;margin:0 6px 0 0;color:var(--scroll-accent)}
+.scroll-brand img {width:29px;height:29px;border-radius:5px;object-fit:cover}
+.scroll-header-space {flex:1 1 auto;min-width:0}
+.scroll-history,.scroll-save {display:flex;align-items:center}
+.scroll-history {gap:1px;border-inline-end:1px solid var(--scroll-border);padding-right:6px;margin-right:3px}
+.persistent-space :is(.space-header,.scroll-context,.scroll-palette,.scroll-statusbar,.scroll-inspector,.scroll-map-popover) .scroll-action,
+.persistent-space .scroll-statusbar>button {
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:32px;height:32px;padding:0 6px;box-sizing:border-box;
+  border:0;border-radius:4px;background:transparent;color:var(--scroll-ink);font:500 12px/1.1 system-ui,sans-serif;white-space:nowrap;cursor:pointer;
+}
+.persistent-space .scroll-action svg {width:18px;height:18px;stroke-width:1.65;flex:none}
+.persistent-space .scroll-action:not(:disabled):hover,.persistent-space .scroll-popover button:hover,.scroll-inspector nav button:hover {background:var(--scroll-hover)}
+.persistent-space .scroll-action:is([aria-expanded=true],[aria-pressed=true]) {background:var(--scroll-hover);color:var(--scroll-accent)}
+.persistent-space :is(.space-header,.scroll-palette,.scroll-inspector,.scroll-statusbar,.scroll-context,.scroll-map-popover) :focus-visible {outline:2px solid var(--scroll-selection);outline-offset:-2px}
+.persistent-space .scroll-action:disabled {cursor:default;opacity:.38}
+.scroll-disclosure {position:relative;min-width:0}
+.scroll-space-choice>.scroll-action {flex-direction:row-reverse}
+.persistent-space .scroll-space-choice>.scroll-action {border-inline:1px solid var(--scroll-border);border-radius:0;padding-inline:10px;margin-right:2px}
+.scroll-space-choice>.scroll-action span {max-width:clamp(60px,18cqw,240px);text-overflow:ellipsis;overflow:hidden}
+.scroll-space-choice>.scroll-action svg,.scroll-save .scroll-disclosure>.scroll-action svg {width:13px}
+.persistent-space .scroll-save {background:var(--scroll-accent);border-radius:5px}
+.persistent-space .scroll-save .scroll-action {background:transparent;color:#fff;min-width:25px;height:30px}
+.persistent-space .scroll-save>.scroll-action {padding-inline:10px}
+.persistent-space .scroll-save .scroll-disclosure>.scroll-action {border-left:1px solid #ffffff40;border-radius:0 5px 5px 0}
+.persistent-space .scroll-save .scroll-action:hover {background:#29483e}
+.scroll-save-status {display:flex;align-items:center;gap:5px;margin-inline:4px;color:var(--scroll-muted);font-size:11px;white-space:nowrap}
+.scroll-save-status::before {content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--scroll-selection)}
+.scroll-save-status:is([data-space-dirty=true],[data-source-dirty=true])::before {background:#986524}
+.scroll-popover,.scroll-map-popover,.scroll-palette,.scroll-context,.space-bench .composition-panel {
+  background:var(--scroll-panel);border:1px solid var(--scroll-border);border-radius:7px;box-shadow:var(--scroll-panel-shadow);box-sizing:border-box;
+}
+.scroll-popover {position:absolute;top:calc(100% + 6px);right:0;z-index:25;min-width:175px;padding:6px;display:grid;gap:2px;max-height:min(370px,65cqh);overflow:auto}
+.scroll-space-choice .scroll-popover {left:0;right:auto;min-width:220px}
+.persistent-space .scroll-popover :is(select,input:not([type=checkbox])) {max-width:100%;width:100%;box-sizing:border-box}
+.persistent-space .scroll-popover button {display:block;width:100%;height:auto;text-align:left;padding:7px 9px;background:transparent;border:0;border-radius:3px;color:var(--scroll-ink);font:13px system-ui,sans-serif}
+.scroll-popover label {display:block;padding:5px 7px;white-space:nowrap}
+.scroll-menu-history {display:none}
+.space-bench {position:relative;overflow:hidden}
+.space-camera-frame {isolation:isolate}
+.space-stage .space-field[data-grid] {background-color:var(--scroll-canvas);--space-grid-ink:var(--scroll-grid);--grid-radius:.8px}
+.space-sheet {background:var(--scroll-paper);box-shadow:var(--scroll-paper-shadow)}
+.space-sheet[data-selected=true] {outline:1px solid var(--scroll-selection);outline-offset:0}
+.space-sheet>header {min-height:28px;box-sizing:border-box;padding:3px 9px;border-bottom:1px solid var(--scroll-border);color:var(--scroll-ink);background:#f3f2e9}
+.space-sheet>header button {border:0;background:transparent;color:var(--scroll-muted);height:24px;min-width:24px}
+.space-sheet>header .scroll-action svg {width:16px;height:16px}
+.space-sheet .block-selection-handle {opacity:.12}
+.space-sheet :is(:hover,:focus-within,.block-is-selected)>.block-selection-handle,.space-sheet .block-selection-handle:is(:hover,:focus-visible),
+.space-desk:is([data-tool=scissors],[data-tool=composition]) .block-selection-handle {opacity:.85}
+.persistent-space[data-reading=true] .space-sheet :is(.block-selection-handle,.block-handle-portal,.space-resize,header button) {visibility:hidden}
+.space-desk[data-tool=pan] .space-camera,.space-desk[data-tool=pan] .space-camera * {cursor:grab}
+.scroll-palette,.scroll-context {position:absolute;z-index:3;display:flex;align-items:center;gap:2px;padding:4px}
+.scroll-palette {left:14px;top:14px;width:44px;flex-direction:column;max-height:calc(100% - 28px);overflow:auto}
+.scroll-palette hr {width:22px;border:0;border-top:1px solid var(--scroll-border);margin:3px 0}
+.persistent-space .scroll-palette .scroll-action {flex:none;width:34px;height:34px}
+.persistent-space .scroll-palette .scroll-action[aria-pressed=true] {background:var(--scroll-accent);color:#fff}
+.scroll-context {bottom:14px;left:14px}
+.scroll-context .scroll-popover {bottom:calc(100% + 8px);top:auto;left:0;right:auto}
+.scroll-inspector {display:flex;flex-direction:column;flex:0 0 clamp(280px,28%,330px);width:320px;min-height:0;min-width:0;box-sizing:border-box;border-left:1px solid var(--scroll-border);background:var(--scroll-panel);color:var(--scroll-ink);z-index:4}
+.scroll-inspector>header,.scroll-map-popover>header {display:flex;align-items:center;justify-content:space-between;padding:7px 12px;font:600 16px Georgia,serif}
+.scroll-inspector>nav {display:flex;justify-content:space-around;gap:0;border-block:1px solid var(--scroll-border);padding-inline:5px}
+.scroll-inspector nav button {border:0;border-radius:0;background:transparent;padding:8px 3px;color:var(--scroll-muted);font:500 12px system-ui,sans-serif}
+.scroll-inspector nav button[aria-pressed=true] {box-shadow:inset 0 -2px var(--scroll-accent);color:var(--scroll-accent)}
+.space-bench .scroll-inspector aside {width:100%;flex:1;min-height:0;box-sizing:border-box;padding:12px;background:transparent;border:0;overflow:auto}
+.scroll-inspector aside strong {font-size:13px}.scroll-inspector aside small {color:var(--scroll-muted);margin:3px 0}
+.space-bench .composition-panel {position:absolute;z-index:5;top:14px;left:67px;width:min(284px,calc(100% - 80px));max-height:calc(100% - 28px);padding:12px}
+.scroll-map-popover {position:absolute;z-index:4;right:12px;bottom:12px;width:225px;max-height:calc(100% - 24px);overflow:auto}
+.scroll-map-popover .research-map-settings {display:grid;gap:7px;padding:4px 14px 14px}
+.scroll-map-popover .research-map-settings select {display:block;width:100%;margin-top:5px}
+.scroll-statusbar {position:relative;z-index:6;flex:0 0 32px;box-sizing:border-box;display:flex;align-items:center;gap:3px;padding:0 10px;border-top:1px solid var(--scroll-border);background:var(--scroll-panel);font:12px system-ui,sans-serif;color:var(--scroll-muted);white-space:nowrap}
+.scroll-statusbar output {font-variant-numeric:tabular-nums;margin-right:6px}
+.scroll-statusbar .scroll-hint {overflow:hidden;text-overflow:ellipsis}
+.scroll-statusbar .scroll-popover {top:auto;bottom:calc(100% + 5px)}
+.persistent-space .scroll-statusbar .scroll-action,.persistent-space .scroll-statusbar>button {height:28px}
+.scroll-snapping {box-shadow:inset 0 -2px var(--scroll-brass)}
+.persistent-space .space-library {position:absolute;z-index:15;left:12px;top:48px;max-width:calc(100% - 24px);max-height:70%;background:var(--scroll-panel);border:1px solid var(--scroll-border);border-radius:6px;box-shadow:var(--scroll-panel-shadow)}
+.persistent-space .space-status {position:absolute;bottom:44px;left:50%;transform:translateX(-50%);z-index:8;max-width:62%;max-height:20%;overflow:auto;background:var(--scroll-panel);box-shadow:var(--scroll-panel-shadow);border:1px solid var(--scroll-border);border-radius:4px;padding:4px 9px;font-size:12px}
+.persistent-space .research-panel {top:46px;bottom:0}
+@container scroll-window (max-width:860px) {
+  .scroll-history {display:none}.scroll-menu-history {display:block}
+  .space-header>.scroll-action span {display:none}
+  .scroll-inspector {position:absolute;inset:0 0 0 auto;width:min(320px,80%);box-shadow:var(--scroll-panel-shadow)}
+  .scroll-save-status {max-width:100px;white-space:normal;line-height:1.05}
+}
+@container scroll-window (max-width:570px) {
+  .space-header .scroll-brand {font-size:0;gap:0;margin:0}.scroll-brand img {width:24px;height:24px}
+  .persistent-space .space-header {gap:1px;padding-inline:4px}
+  .scroll-save-status {font-size:0;margin:2px}
+  .scroll-statusbar output,.scroll-statusbar .scroll-action span {display:none}
+  .scroll-hint {min-width:0}.scroll-statusbar {padding-inline:4px;gap:0}
+  .scroll-space-choice .scroll-popover {left:-28px;min-width:180px}.scroll-save .scroll-popover {right:-38px}
+  .persistent-space[data-research-open=true] .space-stage {width:100%}
+  .persistent-space .research-panel {width:min(280px,85%)}
+}
+.reactive-window__header:has(~ .reactive-window__content .persistent-space) {box-sizing:border-box;align-items:center;min-height:30px;padding-block:3px}
+.scroll-context>span {padding-inline:5px;color:var(--scroll-muted);font-size:12px}
+.space-status button {color:inherit;background:transparent;border:0;cursor:pointer}
+
+.scroll-active-trail::after {content:"";width:5px;height:5px;border-radius:50%;background:var(--scroll-brass)}
+
+.scroll-empty-add {position:absolute;z-index:4;top:45%;left:50%;transform:translate(-50%,-50%);background:var(--scroll-accent);color:white;border:0;border-radius:5px;padding:9px 15px;cursor:pointer}
+
+.space-camera-frame > .flint-portals {inset:0;z-index:5}

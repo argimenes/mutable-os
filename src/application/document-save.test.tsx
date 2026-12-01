@@ -35,12 +35,12 @@ it('submission saving catches up edits made during I/O before reporting completi
  expect(f.native.isDirty(id)).toBe(false);expect(await fs.readFile(path.join(f.root,'vault/Conversation.ink'),'utf8')).toBe(writes[1].generation.native);
  expect(await save(id,undefined,false,{defaultFilename:'Ignored.ink'})).toBe(true);expect(writes).toHaveLength(2);
 });
-async function setup(){
+async function setup(persistentScrollspace = true){
  const root=await fs.mkdtemp(path.join(os.tmpdir(),'ink-vault-save-'));cleanup.push(()=>fs.rm(root,{recursive:true,force:true}));await fs.mkdir(path.join(root,'vault'));await fs.mkdir(path.join(root,'outside'));
  const original=await fs.readFile('artifacts/flint-b1.2/rich.mutable.json','utf8');await fs.writeFile(path.join(root,'outside/Original.ink'),original);
  const app=express();app.use('/api/native',createNativeDocumentStoreRouter({root,defaultVault:'vault'}));const server:any=await new Promise(r=>{const s=app.listen(0,'127.0.0.1',()=>r(s));});cleanup.push(()=>new Promise(r=>server.close(r)));
  const actual=globalThis.fetch;vi.stubGlobal('fetch',(input:any,init:any)=>actual(typeof input==='string'&&input.startsWith('/')?`http://127.0.0.1:${server.address().port}${input}`:input,init));
- const session=new WorkspaceSession(materializeLocalWorkspace({id:'workspace',type:'workspace-block',children:[]}),{features:{nativeKnowledge:false,sqliteKnowledge:false,threeDObjects:false}});cleanup.push(()=>session.dispose());const actions=workspaceOpen(session),native=nativeDocumentSession(session.editor);
+ const session=new WorkspaceSession(materializeLocalWorkspace({id:'workspace',type:'workspace-block',children:[]}),{features:{persistentScrollspace,nativeKnowledge:false,sqliteKnowledge:false,threeDObjects:false}});cleanup.push(()=>session.dispose());const actions=workspaceOpen(session),native=nativeDocumentSession(session.editor);
  const mount=()=>{const Host=()=>{const controls=createWorkspaceOpenControls(session,()=>true);return <><ReactiveTreeView editor={session.editor} projection={session.projection}/><controls.Dialogs/></>;};cleanup.push(render(()=><Host/>,document.body));};
  return {root,original,session,actions,native,mount};
 }
@@ -129,7 +129,8 @@ it('marks Unwrite dirty and writes its registry to the opened file only on manua
 },15000);
 
 it.each(['native','compatible'] as const)('keeps the retained Scrollspace editor bound to its %s file through manual Save and reopen', async format => {
-  const f = await setup(), editor = f.session.editor;
+  // Exercise the retained, in-tab presentation. The independent Scroll window has its own browser qualification.
+  const f = await setup(false), editor = f.session.editor;
   const compatible = format === 'compatible';
   const original = compatible ? await fs.readFile('data/raven.json', 'utf8') : f.original;
   // The production Cavern establishes this directory for the compatibility writer's save journal.

@@ -43,7 +43,8 @@ export function registerApplicationViews(editor: ReactiveEditor, presentation?: 
   if (editor.features.folioSemanticReading) editor.featureHost.activate(createFolioFeature(editor));
   if (editor.features.phosphor) editor.featureHost.activate(createPhosphorFeature(editor));
   if (editor.features.quill) editor.featureHost.activate(createQuillFeature(editor, presentation));
-  if (editor.features.flint && editor.features.flintPortals && editor.features.contextualPortals) editor.featureHost.activate(portalCreationFeature(editor));
+  const portalHostEnabled = editor.features.flint || (editor.features.populatedSpaces && editor.features.scrollPortals);
+  if (portalHostEnabled && editor.features.flintPortals && editor.features.contextualPortals) editor.featureHost.activate(portalCreationFeature(editor));
   if (editor.features.flint) editor.featureHost.activate(createFlintFeature(scope => documentApplicationCapabilities(editor, scope), editor.features.flintMaterialChrome, editor.features.flintProbe, editor.features.flintSpatialGraph, editor.features.flintLogo, editor.features.flintCompactShell));
   if (editor.features.threeDObjects) editor.featureHost.activate(createThreeDObjectFeature(scope => blockFeatureCapabilities(editor, scope)));
   if (editor.features.anchorRelationships) editor.featureHost.activate(createAnchorRelationshipsFeature(scope => anchorCapabilities(editor, scope)));

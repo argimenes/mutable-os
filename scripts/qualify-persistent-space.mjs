@@ -71,6 +71,9 @@ try {
   if(process.env.SPACE_LIFECYCLE_PROOF==='ui') {
     const {newSpace}=await vite.ssrLoadModule('/src/features/scrollspace/manifest.ts');
     await (await import('./qualify-scroll-ui.mjs')).qualify({page,url,root:files,source,output,base:newSpace('Bologna correspondence',id,'letters/letter.ink')});
+  } else if(process.env.SPACE_LIFECYCLE_PROOF==='scroll-portals') {
+    const {newSpace}=await vite.ssrLoadModule('/src/features/scrollspace/manifest.ts');
+    await (await import('./qualify-scroll-portals.mjs')).qualify({page,url,root:files,source,base:newSpace('Study',id,'letters/letter.ink')});
   } else if(research) {
     const {newSpace}=await vite.ssrLoadModule('/src/features/scrollspace/manifest.ts');
     await (await import('./qualify-scroll-research.mjs')).qualify({page,url,root:files,source,output,base:newSpace('Correspondence',id,'letters/letter.ink')});

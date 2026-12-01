@@ -1,3 +1,4 @@
+import { scrollPanel, scrollSave } from './qualify-scroll-controls.mjs';
 import assert from 'node:assert/strict';
 import { readFile, writeFile, copyFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -56,24 +57,24 @@ export async function qualify({ page, url, root, source, output, base }) {
     await flow('letter').first().waitFor();
   };
   const save = async () => {
-    await btn('Save Space').click();
+    await scrollSave(desk,'Save Space');
     await desk.locator('[data-space-dirty=false]').waitFor();
     return JSON.parse(await readFile(file));
   };
   const choose = async (id) => {
     let s = surf(id);
     if (!(await s.count())) {
-      await btn('Surfaces').click();
+      await scrollPanel(desk,'Surfaces');
       const panel = desk.getByLabel('Surface Inspector');
       await panel.locator('button[data-occurrence-id="' + id + '"]').click();
-      await btn('Surfaces').click();
+      await scrollPanel(desk,'Surfaces',false);
     }
     await s.getByLabel('Move Scroll').focus();
     await frame();
   };
   const cut = async (id, skip, capture) => {
     await choose(id);
-    await btn('✂ Scissors').click();
+    await btn('Scissors').click();
     await desk.locator('.cut-preview').waitFor();
     if (capture) for (let i = 0; i < skip; i++) await port.press('ArrowDown');
     await frame();
@@ -124,9 +125,9 @@ export async function qualify({ page, url, root, source, output, base }) {
   await sticky.getByRole('button', { name: 'Choose surface endpoint' }).click();
   const tetherPanel = desk.getByLabel('Tether Inspector');
   await tetherPanel.waitFor();
-  await btn('Tethers').click();
+  await scrollPanel(desk,'Tethers',false);
   // Keep the note beside the composition in this fixture. Real authoring and source saves precede the byte comparison.
-  await btn('Save All Sources').click();
+  await scrollSave(desk,'Save All Sources');
   await desk.locator('[data-source-dirty=false]').waitFor();
   const authored = await save();
   const ns = authored.surfaces.find((s) => s.note);
@@ -148,7 +149,7 @@ export async function qualify({ page, url, root, source, output, base }) {
   await frame();
   const canonicalBefore = await revision();
   await choose(a.id);
-  await btn('✂ Scissors').click();
+  await btn('Scissors').click();
   await port.press('Escape');
   await desk.locator('[data-space-dirty=false]').waitFor();
   await cut(a.id, 1, true);
@@ -301,18 +302,19 @@ export async function qualify({ page, url, root, source, output, base }) {
   assert.equal(await readFile(source, 'utf8'), baseline);
   assert.equal(await revision(), canonicalBefore);
   assert.deepEqual(await readFile(florence), secondBefore);
+  await btn('Space menu').click();
   await btn('Close Space').click();
   await open();
   assert.deepEqual((await save()).composition, state.composition);
   console.log('Authoring, sequences and persistence passed', count);
-  await btn('Tethers').click();
+  await scrollPanel(desk,'Tethers',true);
   await tetherPanel.getByRole('button', { name: 'Reveal A' }).click();
   await frame();
   assert.equal(
     await page.evaluate(() => document.activeElement.closest('[data-occurrence]')?.dataset.occurrence),
     b,
   );
-  await btn('Tethers').click();
+  await scrollPanel(desk,'Tethers',false);
   async function edit(id, i, text) {
     const el = flow(id).nth(i);
     await el.evaluate((el) => {
@@ -354,7 +356,7 @@ export async function qualify({ page, url, root, source, output, base }) {
   assert.ok((await flow(a.id).first().innerText()).includes('P5A'));
   await save();
   assert.equal(await readFile(source, 'utf8'), baseline);
-  await btn('Save All Sources').click();
+  await scrollSave(desk,'Save All Sources');
   await desk.locator('[data-source-dirty=false]').waitFor();
   assert.notEqual(await readFile(source, 'utf8'), baseline);
   // An interior split belongs to its Section. At the cut the new paragraph awaits an explicit assignment.
@@ -425,7 +427,7 @@ export async function qualify({ page, url, root, source, output, base }) {
   await frame();
   assert.equal(await unassigned.count(), 0);
   await btn('Close composition').click();
-  await btn('Save All Sources').click();
+  await scrollSave(desk,'Save All Sources');
   await desk.locator('[data-source-dirty=false]').waitFor();
   await performanceProof({
     page,
