@@ -118,7 +118,7 @@ export function eligibleDisplay(
   s: SpaceSurface,
   h: Occurrences,
 ) {
-  if (h.source(s) !== target.documentId) return false;
+  if (s.type === 'portal' || h.source(s) !== target.documentId) return false;
   if (target.kind === 'note') return s.note?.noteId === target.noteId;
   if (target.kind === 'resource') return !s.note;
   if(s.section && h.sectionContains && !h.sectionContains(s,target)) return false;
@@ -228,6 +228,7 @@ export function endpointView(h: GeometryHost, endpoint: () => TetherEndpoint) {
     const s = surface(),
       ep = endpoint();
     if (!s) return picked().status;
+    if (ep.binding === 'occurrence' && s.type === 'portal') return 'Surface';
     if (!inViewport()) return 'Outside viewport';
     const issue = ep.binding === 'logical' && h.availability(s);
     if (issue) return issue;

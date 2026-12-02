@@ -5,6 +5,7 @@ import { researchController } from './research/controller';
 import { TrailPanel } from './research/panel';
 import { editorInputBoundary } from '../../runtime/editor-input';
 import { dispatchEditorSave } from '../../input/editor-global-input';
+import { createStore, reconcile } from 'solid-js/store';
 import { createSignal, createMemo, createEffect, mapArray, For, Show, onCleanup, onMount, untrack } from 'solid-js';
 import type { ReactiveEditor } from '../../reactive-editor/editor';
 import type { CodexFeature } from '../../feature-api';
@@ -22,8 +23,8 @@ import { nativeDocumentSession } from '../../persistence/native-session';
 import { RetainedDocumentHost } from '../../rendering/retained-document-view';
 import { TransientDocumentView, type DocumentViewBookmark } from '../../rendering/transient-document-view';
 import { useManagedWindowOwner } from '../../rendering/window-manager';
-import { FlintPortals, type PortalHost } from '../portals/flint-portals';
-import { portalBlockChoices } from '../portals/model';
+import { FlintPortals, type PortalHost, type SpatialPortal } from '../portals/flint-portals';
+import { portalBlockChoices, documentPortalLibrary, type PortalDefinition } from '../portals/model';
 import { portalStart, boundedMembers, boundedText } from '../portals/bounded';
 import { PopulatedSpace, spaceViewState } from './populated';
 import { newSpace, isSpaceFilename, type SpaceResource } from './manifest';
@@ -359,8 +360,48 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
           sourceError() || (editor.features.populatedSpaces && active() && placements().has(slot(active()!)??'') && !placement() ? 'Source unavailable' : '') ||
           (resolvedPlacement() && !placement() ? 'The canonical source is no longer available.' : '');
         const referencedDirty = (id:string) => native.isDirty(id) && !!untrack(()=>editor.repository.findDocumentResource(id));
-        const sourceDirty = () => !!docId() && referencedDirty(docId()!);
-        const sourceIndicators = mapArray(() => active()?.space.state().resources, ref => {
+        const [admittedRoots, setAdmittedRoot] = createStore<Record<string, string | undefined>>({});
+        // Only definitions and verified source admissions affect the resource list.
+        // Text edits observe the existing cheap per-Document dirty signal below.
+        const placedDefinitions = createMemo(() => {
+          const manifest = active()?.space.state();
+          const result = new Map<string, { title: string; targetId: string }>();
+          if (!manifest?.surfaces.some((s) => s.type === 'portal')) return result;
+          const refs = new Map(manifest.resources.map((r) => [r.ref, r.resourceId]));
+          const libraries = new Map<string, Map<string, PortalDefinition>>();
+          for (const s of manifest.surfaces) {
+            if (!s.portalId) continue;
+            const ownerId = refs.get(s.ref)!;
+            let library = libraries.get(ownerId);
+            if (!library) {
+              const pk = admittedRoots[ownerId],
+                edge = pk && editor.repository.state.placements[pk];
+              const meta = edge && editor.repository.state.contents[edge.contentKey]?.payload.metadata;
+              const defs = documentPortalLibrary(meta);
+              library = new Map(defs?.definitions.map((d) => [d.id, d]));
+              libraries.set(ownerId, library);
+            }
+            const def = library.get(s.portalId);
+            if (def) result.set(s.id, { title: def.title, targetId: def.target.documentId });
+          }
+          return result;
+        });
+        const selectedSource = () => {
+          const tab = active(),
+            occurrence = tab && activeOccurrence(tab);
+          return occurrence?.type === 'portal' ? placedDefinitions().get(occurrence.id)?.targetId : docId();
+        };
+        const sourceDirty = () => !!selectedSource() && referencedDirty(selectedSource()!);
+        const sourceRefs = createMemo(() => {
+          const refs = active()?.space.state().resources ?? [];
+          const byId = new Map(refs.map((r) => [r.resourceId, r]));
+          for (const { targetId } of placedDefinitions().values()) {
+            if (!byId.has(targetId))
+              byId.set(targetId, { ref: targetId, kind: 'document', resourceId: targetId });
+          }
+          return [...byId.values()];
+        });
+        const sourceIndicators = mapArray(sourceRefs, ref => {
           return createMemo(() => referencedDirty(ref.resourceId) ? ref : undefined);
         });
         const dirtySources = createMemo(() => sourceIndicators().flatMap(indicator => indicator() ?? []));
@@ -378,7 +419,6 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
         });
         let queue:Promise<unknown> = Promise.resolve();
         let admissions = new Map<string,Promise<string | undefined>>();
-        let completed = new Map<string,string>();
         let discovery: Promise<VaultDiscovery> | undefined;
         let controller = new AbortController();
         function discover(tab:Tab, refresh=false) {
@@ -412,21 +452,21 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
             guard();
             const boundary = editor.repository.readCanonicalResourceBoundary(row.resourceId);
             if (boundary.status !== 'ready') throw Error('The selected Document could not be opened.');
-            completed.set(row.resourceId, boundary.rootPlacementKey);
+            setAdmittedRoot(row.resourceId, boundary.rootPlacementKey);
             admissions.set(row.resourceId, Promise.resolve(boundary.rootPlacementKey));
           });
           queue = work.catch(() => {});
           await work;
         }
         function admit(tab:Tab,ref:SpaceResource) {
-          const pending=admissions, admitted=completed, signal=controller.signal;
+          const pending=admissions, signal=controller.signal;
           let work=pending.get(ref.resourceId);
-          const previous=admitted.get(ref.resourceId);
+          const previous=untrack(()=>admittedRoots[ref.resourceId]);
           if(previous && !editor.repository.state.placements[previous])work=undefined;
           if(!work){
             work=queue.then(()=>{signal.throwIfAborted();return resolve(tab,signal,ref,()=>discover(tab));});
             pending.set(ref.resourceId,work);
-            queue=work.then(pk=>{if(pk)admitted.set(ref.resourceId,pk);},()=>{pending.delete(ref.resourceId);});
+            queue=work.then(pk=>{if(pk && !signal.aborted) setAdmittedRoot(ref.resourceId,pk);},()=>{pending.delete(ref.resourceId);});
           }
           return work;
         }
@@ -436,7 +476,8 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
           controller = new AbortController();
           const lifetime=controller;
           onCleanup(() => lifetime.abort());
-          admissions=new Map();completed=new Map();
+          admissions=new Map();
+          setAdmittedRoot(reconcile({}));
           discovery=undefined;
           setPlacements(new Map());
           untrack(() => {
@@ -534,46 +575,93 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
           }
         };
         const activePortalClusters = new Map<string, string>();
-        function documentPortals(tab: Tab, id: string) {
-          const externalRoots = new Map<string,string>();
-          const source: PortalHost['source'] = sourceId => {
-            const pk = completed.get(sourceId) ?? externalRoots.get(sourceId);
+        function documentPortals(
+          tab: Tab,
+          id: string,
+          place?: PortalHost['place'],
+          surface?: SpatialPortal,
+        ) {
+          const source: PortalHost['source'] = (sourceId) => {
+            const pk = admittedRoots[sourceId];
             if (!pk) return;
-            const state = editor.repository.readState(), root = state.placements[pk];
+            const state = editor.repository.readState(),
+              root = state.placements[pk];
             const doc = root && state.contents[root.contentKey];
             if (!doc || doc.viewType !== 'document-block') return;
-            const metadata = doc.payload.metadata as {documentId?:string;title?:string} | undefined;
+            const metadata = doc.payload.metadata as { documentId?: string; title?: string } | undefined;
             if ((metadata?.documentId ?? doc.payload.id) !== sourceId) return;
-            return {placement:pk, contentKey:doc.key, title:metadata?.title || native.location(sourceId)?.filename || sourceId};
+            return {
+              placement: pk,
+              contentKey: doc.key,
+              title: metadata?.title || native.location(sourceId)?.filename || sourceId,
+            };
           };
-          return <FlintPortals host={{
-            editor, ownerId:id, ownerKey:props.instance.nodeKey, activeClusters:activePortalClusters,
-            windowId:()=>props.instance.windowId ?? editor.windowManager?.ownerForNode(props.instance.nodeKey) ?? props.instance.nodeKey,
-            source, location:sourceId=>native.location(sourceId),
-            documents:()=>tab.space.state().resources.map(r=>({id:r.resourceId,title:source(r.resourceId)?.title || r.locationHint || r.resourceId})),
-            readOnly:()=>native.sourceReadOnly(id), editableSource:sourceId=>!native.sourceReadOnly(sourceId),
-            save:async sourceId=>{await saveSource(sourceId);return true;},
-            ensureSource:async (sourceId,signal,hint)=>{
-              signal.throwIfAborted();
-              if (source(sourceId)) return;
-              const ref = tab.space.state().resources.find(r=>r.resourceId===sourceId)
-                ?? {ref:sourceId,kind:'document' as const,resourceId:sourceId,locationHint:hint && vaultPath(hint)};
-              const pk=await resolve(tab,signal,ref);
-              if (pk) externalRoots.set(sourceId,pk);
-            },
-            reveal:async target=>{
-              const doc=source(target.documentId);
-              if (!doc) throw Error('Portal source unavailable.');
-              const rows=portalBlockChoices(editor.repository.readState(),doc.contentKey);
-              const pk=portalStart(editor,rows,target), row=rows.find(r=>r.placement===pk);
-              if (!pk || !row) throw Error('Portal source block unavailable.');
-              const members=target.scope && boundedMembers(editor,rows,target,pk);
-              const range=members && boundedText(editor,members[0],target);
-              if (target.scope && !range) throw Error('Portal boundaries unavailable.');
-              await editor.commandRegistry.execute('flint.open',{targetKey:desktop().state.rootKey,args:{documentId:target.documentId}});
-              await flintPort(target.documentId)?.application.revealPosition?.(target.documentId,row.id,range?.start??0,range?.end??0);
-            },
-          }}/>;
+          return (
+            <FlintPortals
+              surface={surface}
+              host={{
+                place,
+                editor,
+                ownerId: id,
+                ownerKey: props.instance.nodeKey,
+                activeClusters: activePortalClusters,
+                windowId: () =>
+                  props.instance.windowId ??
+                  editor.windowManager?.ownerForNode(props.instance.nodeKey) ??
+                  props.instance.nodeKey,
+                source,
+                location: (sourceId) => native.location(sourceId),
+                documents: () =>
+                  tab.space
+                    .state()
+                    .resources.map((r) => ({
+                      id: r.resourceId,
+                      title: source(r.resourceId)?.title || r.locationHint || r.resourceId,
+                    })),
+                readOnly: () => native.sourceReadOnly(id),
+                editableSource: (sourceId) => !native.sourceReadOnly(sourceId),
+                save: async (sourceId) => {
+                  await saveSource(sourceId);
+                  return true;
+                },
+                ensureSource: async (sourceId, signal, hint, refresh) => {
+                  signal.throwIfAborted();
+                  if (source(sourceId)) return;
+                  const ref = tab.space.state().resources.find((r) => r.resourceId === sourceId) ?? {
+                    ref: sourceId,
+                    kind: 'document' as const,
+                    resourceId: sourceId,
+                    locationHint: hint && vaultPath(hint),
+                  };
+                  if (refresh) discovery = undefined;
+                  const pk = await admit(tab, ref);
+                  signal.throwIfAborted();
+                  if (!pk) throw Error('Portal source unavailable.');
+                },
+                reveal: async (target) => {
+                  const doc = source(target.documentId);
+                  if (!doc) throw Error('Portal source unavailable.');
+                  const rows = portalBlockChoices(editor.repository.readState(), doc.contentKey);
+                  const pk = portalStart(editor, rows, target),
+                    row = rows.find((r) => r.placement === pk);
+                  if (!pk || !row) throw Error('Portal source block unavailable.');
+                  const members = target.scope && boundedMembers(editor, rows, target, pk);
+                  const range = members && boundedText(editor, members[0], target);
+                  if (target.scope && !range) throw Error('Portal boundaries unavailable.');
+                  await editor.commandRegistry.execute('flint.open', {
+                    targetKey: desktop().state.rootKey,
+                    args: { documentId: target.documentId },
+                  });
+                  await flintPort(target.documentId)?.application.revealPosition?.(
+                    target.documentId,
+                    row.id,
+                    range?.start ?? 0,
+                    range?.end ?? 0,
+                  );
+                },
+              }}
+            />
+          );
         }
         const saveSpace = async (tab: Tab, requestedName: string) => {
           const target = tab.space.binding()?.location ?? {
@@ -589,8 +677,8 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
         const save = async (which: 'Space'|'Source'|'Sources'|'All') => {
           const tab=active(); if(!tab || sourceBusy())return;
           const requestedName=filename(), result:string[]=[];
-          const ids=which==='Source' ? [sourceId(tab)] : which==='Space' ? [] :
-            tab.space.state().resources.map(r=>r.resourceId).filter(referencedDirty);
+          const ids=which==='Source' ? [selectedSource()] : which==='Space' ? [] :
+            sourceRefs().map(r=>r.resourceId).filter(referencedDirty);
           for(const id of ids){
             const label=editor.features.populatedSpaces ? (id && native.location(id)?.filename) || id || 'Source' : 'Source';
             try{await saveSource(id);result.push(label+' saved');}catch(e){result.push(label+' Save failed. '+String(e));}
@@ -700,10 +788,10 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
               }
               return;
             }
-            if (event.target.closest('.flint-portals')) {
+            if (event.target.closest('.flint-portals,.space-portal-body .portal-body')) {
               if (event.key.toLowerCase()==='s' && !event.shiftKey) {
                 event.preventDefault();event.stopImmediatePropagation();
-                const source=editor.documentSessions?.forElement(event.target)?.sourceDocumentId ?? docId();
+                const source=editor.documentSessions?.forElement(event.target)?.sourceDocumentId ?? event.target.closest<HTMLElement>('[data-portal-source]')?.dataset.portalSource ?? selectedSource();
                 run(()=>saveSource(source));
               }
               return;
@@ -794,7 +882,7 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
                   <Action label="Save All" text="Save" icon={<IconDeviceFloppy/>} disabled={sourceBusy()||tab().space.saving()} run={()=>void save('All')}/>
                   <Disclosure chrome={chrome} label="Save options" icon={<IconChevronDown/>}>
                     <button disabled={tab().space.saving()} onClick={()=>void save('Space')}>Save Space</button>
-                    <button disabled={!placement()||sourceBusy()} onClick={()=>void save('Source')}>Save Source Document</button>
+                    <button disabled={!(placement() || selectedSource() && admittedRoots[selectedSource()!])||sourceBusy()} onClick={()=>void save('Source')}>Save Source Document</button>
                     <Show when={editor.features.populatedSpaces}><button disabled={sourceBusy()} onClick={()=>void save('Sources')}>Save All Sources</button></Show>
                     <button disabled={sourceBusy()||tab().space.saving()} onClick={()=>void save('All')}>Save All</button>
                   </Disclosure>
@@ -920,7 +1008,8 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
                     </Show>
                     }><PopulatedSpace libraryOpen={browsing()} chrome={chrome} research={research} view={tab.view??(tab.view=spaceViewState())} editor={editor} owner={props.instance.nodeKey} space={tab.space} active={()=>activeOccurrence(tab)?.id}
                       select={id=>{if(tab.selectedId!==id){tab.selectedId=id;selectionChanged(n=>n+1);}}}
-                      portals={editor.features.scrollPortals && editor.features.flintPortals ? id=>documentPortals(tab,id) : undefined}
+                      portalTitle={id=>placedDefinitions().get(id)?.title}
+                      portals={editor.features.scrollPortals && editor.features.flintPortals ? (id,place,surface)=>documentPortals(tab,id,place,surface) : undefined}
                       openSelection={(row,asScroll)=>openSelection(tab,row,asScroll)}
                       discover={refresh=>listResources(tab,refresh)} resolve={ref=>admit(tab,ref)} dirty={referencedDirty} readOnly={id=>native.sourceReadOnly(id)}
                       ready={(id,pk)=>setPlacements(old=>{if(old.has(id)&&old.get(id)===pk)return old;return new Map(old).set(id,pk);})}

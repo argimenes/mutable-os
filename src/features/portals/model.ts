@@ -101,6 +101,10 @@ export function readPortalLibrary(value: unknown): PortalLibrary | undefined {
   return value as unknown as PortalLibrary;
 }
 
+export function documentPortalLibrary(metadata: unknown) {
+  return readPortalLibrary(object(metadata) ? metadata.flintPortals : undefined);
+}
+
 /** Descend owned block slots only. Cells, reference targets, nested Documents and
  * Portal metadata cannot become recursive editing surfaces through this selector. */
 export function portalBlockChoices(state: RepositoryState, source: string, includeParents = false) {

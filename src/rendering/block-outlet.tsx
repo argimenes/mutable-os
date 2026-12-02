@@ -1,3 +1,4 @@
+import { PaperDetailContext } from './block-render-geometry';
 import { SectionBody } from '../features/scrollspace/section-body';
 import { GhostDrawer } from '../features/ghosts/drawer';
 import { isSpaceOwner, slotEdge } from '../features/liminal/model';
@@ -33,6 +34,7 @@ export function BlockOutlet(props: { nodeKey: NodeKey }) {
 
 function BlockContents(props: { nodeKey: NodeKey }) {
   const { editor, projection, coordinates, passive, openSource } = useReactiveView();
+  const detail = useContext(PaperDetailContext);
   const registration = () => {
     const type = projection.state.nodes[props.nodeKey]?.viewType ?? "unknown-block";
     return editor.registry.resolve(type);
@@ -43,7 +45,7 @@ function BlockContents(props: { nodeKey: NodeKey }) {
     if(node.viewType==='resource-information-block'&&!editor.surfaces.nearest(props.nodeKey))return 'Detached resource information must be opened at source.';
     return passiveLimitation(node)??(!registration()?.capabilities.includes('native-passive')?'This native view has not opted into passive presentation.':undefined);
   };
-  const render = () => <Show when={!limitation()} fallback={<aside class="native-passive-unavailable" role="status"><strong>{projection.state.nodes[props.nodeKey]?.viewType}</strong><p>{limitation()}</p><button onClick={openSource}>Open source</button></aside>}><><Dynamic component={registration()?.view ?? UnknownBlockView} nodeKey={props.nodeKey} /><Show when={!passive}><BlockSelectionHandle editor={editor} nodeKey={props.nodeKey} /></Show></></Show>;
+  const render = () => <Show when={!limitation()} fallback={<aside class="native-passive-unavailable" role="status"><strong>{projection.state.nodes[props.nodeKey]?.viewType}</strong><p>{limitation()}</p><button onClick={openSource}>Open source</button></aside>}><><Dynamic component={registration()?.view ?? UnknownBlockView} nodeKey={props.nodeKey} /><Show when={!passive && (!detail || detail.detail() === 'live')}><BlockSelectionHandle editor={editor} nodeKey={props.nodeKey} /></Show></></Show>;
   return <Show when={passive || !editor.viewVisibility.isClosed(projection.state.nodes[props.nodeKey]?.placementKey ?? props.nodeKey)}><Show when={!passive && editor.blockPresentation.current()} fallback={render()}>{contribution =>
     <Dynamic component={contribution().view} nodeKey={props.nodeKey} scale={() => coordinates?.scale() ?? 1} render={render} />
   }</Show></Show>;

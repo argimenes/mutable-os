@@ -1,3 +1,5 @@
+import { paperDetail } from './detail';
+import type {PaperDetail} from '../../rendering/block-render-geometry';
 import { createEffect, createMemo, createSignal, untrack, onCleanup, onMount, Show } from 'solid-js';
 import type { RetainedDocumentSession } from '../../application/document-sessions';
 import type { ReactiveEditor } from '../../reactive-editor/editor';
@@ -17,6 +19,12 @@ export function createScrollspace(editor: ReactiveEditor, session: RetainedDocum
     !session.host.port.surfaceContainer;
   const active = () => !!space || requested() && eligible();
   const [scale, setScale] = createSignal(1);
+  // The single-document Flint presentation supports native keyboard navigation
+  // throughout its editing zoom range. Only an extreme fit needs lighter rows.
+  const detail = createMemo<PaperDetail>(previous => {
+    const effectiveScale = scale() * (outer?.scale() ?? 1);
+    return active() && effectiveScale < .5 ? paperDetail(previous, 16 * effectiveScale, 1, 8) : 'live';
+  }, 'live');
   const [notice, setNotice] = createSignal('');
   const [preview, setPreview] = createSignal<{ canvas: HTMLCanvasElement; zoom: number }>();
   let returnFromPreview: (() => void) | undefined;
@@ -117,7 +125,7 @@ export function createScrollspace(editor: ReactiveEditor, session: RetainedDocum
     const width = port.clientWidth * scale(), height = port.clientHeight * scale();
     const z = Math.min(4, Math.max(1, width - 48) / paper.offsetWidth,
       whole ? Math.max(1, height - 48) / paper.offsetHeight : Infinity);
-    if (whole && z < .5) {
+    if (!editor.features.scrollGeometricRendering && whole && z < .5) {
       try {
         editor.documentSessions!.presentations.check(session);
         const canvas = drawDocumentOverview(paper, z);
@@ -256,5 +264,5 @@ export function createScrollspace(editor: ReactiveEditor, session: RetainedDocum
     </nav></Show>
     <Show when={notice()}><span role="status" class="scrollspace-notice">{notice()}</span></Show>
   </>;
-  return { handle, active, eligible, toggle, switchApplication, preview, coordinates, attach, paper: (el: HTMLElement) => { paper = el; }, controls };
+  return { handle, active, detail, eligible, toggle, switchApplication, preview, coordinates, attach, paper: (el: HTMLElement) => { paper = el; }, controls };
 }

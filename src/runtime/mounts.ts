@@ -32,6 +32,8 @@ export interface MountHandle {
   inlineBoundary?(index: number): { node: Node; offset: number };
   /** Alternate native presentations expose their shared cached geometry. */
   inlineRangeRects?(start:number,end:number):DOMRectReadOnly[];
+  /** Read-only text presentations retain visual runs instead of individual Cell boxes. */
+  compactRangeGeometry?: boolean;
   inlineCaretRect?(index:number):DOMRectReadOnly|undefined;
   inlinePointAt?(x: number, y: number): number;
   captureText?(): string;

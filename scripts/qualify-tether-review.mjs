@@ -293,10 +293,7 @@ export async function qualify({ page, url, root, source, output, base }) {
   await frame();
   assert.equal(await desk.locator('.tether-layer text').count(), 0);
   assert.ok((await desk.locator('.tether-hit').count()) > 0);
-  await desk
-    .locator('.space-desk-tools')
-    .getByRole('button', { name: 'Return to Editing', exact: true })
-    .click();
+  await button('Reset to 100%').click();
   await button('Zoom out').click();
   await home();
   await checkGeometry('returnToEditing');

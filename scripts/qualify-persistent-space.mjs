@@ -32,7 +32,7 @@ import {materializeLocalWorkspace} from '/src/reactive-editor/workspace-manifest
 import {WorkspacePresentationView} from '/src/application/workspace-presentation-view.tsx';
 import {nativeDocumentSession} from '/src/persistence/native-session.ts';
 import '/src/index.css';import '/src/demo/workspace-demo.css';
-const s=new WorkspaceSession(materializeLocalWorkspace({type:'workspace-block',children:${process.env.SPACE_LIFECYCLE_PROOF ? '[]' : "[{type:'workspace-object-bank-block',children:[]}]"}}),{features:{populatedSpaces:${!!process.env.SPACE_LIFECYCLE_PROOF},nativeKnowledge:${tetherReview},sqliteKnowledge:${tetherReview},compactCanonicalText:true}});
+const s=new WorkspaceSession(materializeLocalWorkspace({type:'workspace-block',children:${process.env.SPACE_LIFECYCLE_PROOF ? '[]' : "[{type:'workspace-object-bank-block',children:[]}]"}}),{features:{scrollPortalSurfaces:${process.env.SCROLL_PORTAL_SURFACES!=='0'},scrollGeometricRendering:${process.env.SCROLL_GEOMETRY_BASELINE!=='1'},populatedSpaces:${!!process.env.SPACE_LIFECYCLE_PROOF},nativeKnowledge:${tetherReview},sqliteKnowledge:${tetherReview},compactCanonicalText:true}});
 const e=s.editor,n=nativeDocumentSession(e);
 window.fixture={s,e,n};
 const file=new URLSearchParams(location.search).get('space');
@@ -68,7 +68,10 @@ try {
   page.on('pageerror',e=>console.error(e.message));
   page.on('requestfailed',r=>{if (!r.failure()?.errorText.includes('ABORTED')) console.error(r.url(),r.failure());});
   const url='http://127.0.0.1:'+vite.httpServer.address().port+'/__space';
-  if(process.env.SPACE_LIFECYCLE_PROOF==='ui') {
+  if(process.env.SPACE_LIFECYCLE_PROOF==='geometry') {
+    const {newSpace}=await vite.ssrLoadModule('/src/features/scrollspace/manifest.ts');
+    await (await import('./qualify-scroll-geometry.mjs')).qualify({page,url,root:files,source,output,base:newSpace('Letters',id,'letters/letter.ink')});
+  } else if(process.env.SPACE_LIFECYCLE_PROOF==='ui') {
     const {newSpace}=await vite.ssrLoadModule('/src/features/scrollspace/manifest.ts');
     await (await import('./qualify-scroll-ui.mjs')).qualify({page,url,root:files,source,output,base:newSpace('Bologna correspondence',id,'letters/letter.ink')});
   } else if(process.env.SPACE_LIFECYCLE_PROOF==='scroll-portals') {
@@ -109,7 +112,7 @@ try {
   const stamp=()=>page.evaluate(()=>({revision:fixture.e.repository.state.revision,views:fixture.e.projections.size,sessions:fixture.e.documentSessions.size}));
   if(process.env.SCROLLSPACE_PARAGRAPHS) {
     await shell.locator('[data-virtual-text-flow]').first().waitFor();
-    await button('Fit Document').click();await button('Return to Editing').click();
+    await button('Fit Document').click();await button('Reset to 100%').click();
     assert.ok(await shell.locator('.reactive-standoff-flow').count()<50);
   }
   const before=await stamp();

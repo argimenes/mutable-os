@@ -1,4 +1,5 @@
 import { createSignal } from 'solid-js';
+import { emptyComposition } from './composition';
 import { decodeSpace, type StickyPresentation, type SpaceSurface, type SpaceManifest } from './manifest';
 import { vaultPath, type VaultLocation } from '../../application/document-vault';
 
@@ -34,6 +35,8 @@ export async function listSpaces(folder: string, signal?: AbortSignal): Promise<
   return (await request('list', { folder }, signal)).spaces;
 }
 
+export const initialPortalSize = { width: 360, height: 240 } as const;
+
 export function surfaceCoordinate(value: number, grid?: SpaceManifest['grid']) {
   const n = grid?.snap ? Math.round(value / grid.spacing) * grid.spacing : Math.round(value);
   return Math.max(-1e6, Math.min(1e6, n));
@@ -62,7 +65,7 @@ export function spaceSession(manifest: SpaceManifest, file?: { location: VaultLo
     x = surfaceCoordinate(x, m.grid);
     y = surfaceCoordinate(y, m.grid);
     if (x !== paper.x || y !== paper.y || paper.note?.attachment === 'relative')
-      update(id, paper.note ? 'Move sticky note' : 'Move Scroll', {
+      update(id, paper.note ? 'Move sticky note' : paper.type === 'portal' ? 'Move Portal' : 'Move Scroll', {
         x,
         y,
         ...(paper.note ? { note: { ...paper.note, attachment: 'fixed' } } : {}),
@@ -78,7 +81,7 @@ export function spaceSession(manifest: SpaceManifest, file?: { location: VaultLo
     locationHint: string,
     x: number,
     y: number,
-    type: SpaceSurface['type'],
+    type: 'resource-card' | 'document-scroll',
   ) {
     const m = state(),
       existing = m.resources.find((r) => r.resourceId === resourceId);
@@ -134,6 +137,40 @@ export function spaceSession(manifest: SpaceManifest, file?: { location: VaultLo
       ],
     });
     return id;
+  }
+  function placePortal(ref: string, portalId: string, x: number, y: number) {
+    const m = state(),
+      id = crypto.randomUUID();
+    change('Place Portal', {
+      ...m,
+      schemaVersion: 7,
+      tethers: m.tethers ?? [],
+      composition: m.composition ?? emptyComposition(),
+      surfaces: [
+        ...m.surfaces,
+        {
+          id,
+          type: 'portal',
+          ref,
+          portalId,
+          x: surfaceCoordinate(x, m.grid),
+          y: surfaceCoordinate(y, m.grid),
+          width: initialPortalSize.width,
+          z: m.surfaces.reduce((max, s) => Math.max(max, s.z), -1) + 1,
+          presentation: { mode: 'constrained', height: initialPortalSize.height },
+        },
+      ],
+    });
+    return id;
+  }
+  function relinkPortal(id: string, ref: string, portalId: string) {
+    const m = state(),
+      old = m.surfaces.find((s) => s.id === id && s.type === 'portal');
+    if (!old || (old.ref === ref && old.portalId === portalId)) return;
+    change('Relink Portal placement', {
+      ...m,
+      surfaces: m.surfaces.map((s) => (s === old ? { ...s, ref, portalId } : s)),
+    });
   }
   function remove(id: string) {
     const m = state(),
@@ -210,6 +247,8 @@ export function spaceSession(manifest: SpaceManifest, file?: { location: VaultLo
     update,
     addOccurrence,
     placeNote,
+    placePortal,
+    relinkPortal,
     remove,
     binding,
     dirty: () => state() !== saved(),

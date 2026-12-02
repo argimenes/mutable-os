@@ -64,7 +64,7 @@ export async function qualifyScrollspace({evaluate,wait,send,sessionId,artifacts
     p.paper=root.querySelector('.scrollspace-paper');
     p.command=label=>{const button=[...root.querySelectorAll('button')].find(b=>b.getAttribute('aria-label')===label||b.textContent===label);if(!button)throw Error(label);button.click()};
     p.geometry=()=>({scale:p.port.getBoundingClientRect().width/p.port.offsetWidth,portHeight:p.port.clientHeight,
-      paperHeight:p.paper.offsetHeight,mounted:p.paper.querySelectorAll('.reactive-standoff-flow').length,
+      paperHeight:p.paper.offsetHeight,mounted:p.paper.querySelectorAll('.reactive-standoff-flow[contenteditable=true]').length,
       virtual:!!p.paper.querySelector('[data-virtual-text-flow]'), same:p.mount===p.editor.mounts.get(p.text.key)});
     p.flow.focus();p.mount.restoreInlineSelection({anchor:10,head:14});
     p.editor.decorations.attachRanges('scrollspace-check',[p.editor.textRanges.snapshot(p.text.key,10,11)]);
@@ -222,26 +222,21 @@ async function exerciseOverview({evaluate,send,sessionId,screenshot}) {
   const preview = await evaluate(`(async()=>{
     const p=proof,start=performance.now();p.command('Fit Document');
     const handlerMs=performance.now()-start;await p.frame();await p.frame();
-    const canvas=p.root.querySelector('.scrollspace-overview canvas'),parent=canvas?.parentElement;
-    if(!parent) throw Error('Missing document overview');
-    const box=canvas.getBoundingClientRect(),view=parent.getBoundingClientRect();
-    return {handlerMs,ms:performance.now()-start,mounted:p.geometry().mounted,pixelWidth:canvas.width,pixelHeight:canvas.height,
-      fitted:box.height>0&&box.top>=view.top&&box.bottom<=view.bottom+1&&box.left>=view.left&&box.right<=view.right+1,
-      inert:p.port.inert,focused:document.activeElement?.textContent==='Return to Editing'};
+    return {handlerMs,ms:performance.now()-start,mounted:p.geometry().mounted,scale:p.geometry().scale,
+      retained:p.editor.mounts.get(p.previewKey)===p.previewMount,selection:p.previewMount.captureInlineSelection(),
+      reading:p.paper.querySelectorAll('[data-reading-flow]').length};
   })()`);
-  assert.ok(preview.fitted && preview.inert && preview.focused,JSON.stringify(preview));
+  assert.ok(preview.scale<.5 && preview.mounted<65 && preview.reading>0,JSON.stringify(preview));
+  assert.ok(preview.retained);
+  assert.deepEqual(preview.selection,{anchor:3,head:8});
   await screenshot('overview');
-  await send('Input.insertText',{text:'X'},sessionId);
   const after = await evaluate(`(async()=>{
-    const p=proof;p.command('Return to Editing');await p.frame();p.stopPreviewWatch();
-    return {mounted:p.geometry().mounted,scale:p.geometry().scale,top:p.port.scrollTop,left:p.port.scrollLeft,
-      selection:p.previewMount.captureInlineSelection(),focus:document.activeElement===p.previewMount.focusElement,
-      same:p.editor.mounts.get(p.previewKey)===p.previewMount,text:p.previewMount.captureText()===p.previewText,
-      mountEvents:p.previewChanges,revision:p.editor.repository.state.revision};
+    const p=proof;p.command('Reset to 100%');await p.frame();p.stopPreviewWatch();
+    return {selection:p.previewMount.captureInlineSelection(),same:p.editor.mounts.get(p.previewKey)===p.previewMount,
+      text:p.previewMount.captureText()===p.previewText,revision:p.editor.repository.state.revision};
   })()`);
-  for (const key of ['mounted','scale','top','left','revision']) assert.equal(after[key],before[key],key+' changed across overview');
-  assert.equal(preview.mounted,before.mounted);assert.equal(after.mountEvents,0);
-  assert.ok(after.focus && after.same && after.text,JSON.stringify(after));assert.deepEqual(after.selection,{anchor:3,head:8});
+  assert.equal(after.revision,before.revision);
+  assert.ok(after.same && after.text,JSON.stringify(after));assert.deepEqual(after.selection,{anchor:3,head:8});
   return {before,preview,after};
 }
 
@@ -375,21 +370,16 @@ export async function qualifyFirefox(modulePath,url,artifacts) {
     await page.evaluate(()=>window.proof.editor.repository.undo());
     assert.equal(await page.evaluate(()=>window.proof.m.captureText()),initial);
     await page.evaluate(()=>{const p=window.proof;p.m.focus();p.m.restoreInlineSelection({anchor:3,head:8});});
-    await page.getByRole('button',{name:'Fit Document',exact:true}).click();
-    const resume=page.getByRole('button',{name:'Return to Editing',exact:true});
-    await resume.waitFor();
-    const overview=await page.evaluate(()=>{
-      const p=window.proof,port=p.host.querySelector('[aria-label="Space viewport"]');
-      return {mounted:port.querySelectorAll('.reactive-standoff-flow').length,inert:port.inert,
-        focused:document.activeElement?.textContent==='Return to Editing'};
-    });
-    assert.equal(overview.mounted,samples.at(-1).mounted);
-    assert.ok(overview.inert&&overview.focused);
-    await page.keyboard.press('Enter');
-    assert.deepEqual(await page.evaluate(()=>{
-      const p=window.proof;
-      return [p.m===p.editor.mounts.get(p.key),document.activeElement===p.m.focusElement,p.m.captureInlineSelection()];
-    }),[true,true,{anchor:3,head:8}]);
+    await page.getByRole('button',{name:'Fit Document',exact:true}).evaluate(el=>el.click());
+    const port=page.getByRole('region',{name:'Space viewport'});
+    await port.locator('[data-reading-flow]').first().waitFor({state:'attached'});
+    const overview=await port.evaluate(el=>({
+      mounted:el.querySelectorAll('.reactive-standoff-flow[contenteditable=true]').length,
+      reading:el.querySelectorAll('[data-reading-flow]').length,
+      selection:window.proof.m.captureInlineSelection()
+    }));
+    assert.ok(overview.mounted<65 && overview.reading>0);
+    assert.deepEqual(overview.selection,{anchor:3,head:8});
     await writeFile(path.join(artifacts,'firefox.json'),JSON.stringify({version:browser.version(),samples,overview},null,2));
   } finally {await browser.close();}
 }

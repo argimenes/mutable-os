@@ -20,6 +20,7 @@ export function indexEdges(g: Group) {
 export interface Attraction extends Pair {
   bounds: CanvasBounds;
   snapped: boolean;
+  original: boolean;
 }
 
 export function attract(
@@ -52,7 +53,7 @@ export function attract(
     const t = Math.min(1, (radius - distance) / (radius - snap));
     const pull = snapped ? 1 : t ** (original ? 1.5 : 2.5);
     bestScore = score;
-    best = { a, b, snapped, bounds: { ...raw, x: raw.x + dx * pull, y: raw.y + dy * pull } };
+    best = { a, b, original, snapped, bounds: { ...raw, x: raw.x + dx * pull, y: raw.y + dy * pull } };
   }
   for (const other of visible) {
     const s = index.sections.get(other);

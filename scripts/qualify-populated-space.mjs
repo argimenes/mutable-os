@@ -77,7 +77,7 @@ export async function qualify({ page, url, root, source, id, initial, output, br
     await open('Overlap.scroll');
     await sheet.first().locator('.reactive-standoff-flow').first().waitFor();
     await page.waitForFunction(
-      () => document.querySelectorAll('.space-sheet .reactive-standoff-flow').length === 16,
+      () => document.querySelectorAll('.space-sheet .reactive-standoff-flow[contenteditable=true]').length === 16,
     );
     assert.equal(await sheet.count(), 12);
     assert.equal(await shell.locator('.space-sheet[data-live=true]').count(), 2);
@@ -404,7 +404,7 @@ export async function qualify({ page, url, root, source, id, initial, output, br
     await button('Zoom out').click();
     await button('Zoom out').click();
     await button('Zoom out').click();
-    await shell.locator('.scroll-statusbar').getByText('Return to Editing').click();
+    await shell.locator('.space-sheet[data-selected=true]').press('Enter');
     await shell.locator('.space-sheet[data-live=true] .reactive-standoff-flow').first().waitFor();
     const missing = {
       ...pair,

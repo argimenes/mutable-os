@@ -1,3 +1,4 @@
+import {PaperDetailContext} from './block-render-geometry';
 import { createVirtualizer, defaultRangeExtractor, measureElement, observeElementOffset, type Range } from '@tanstack/solid-virtual';
 import { createMemo, createSignal, createEffect, For, Show, onCleanup, onMount, untrack, useContext } from 'solid-js';
 import { PrincipalScrollport } from '../features/liminal/viewport';
@@ -116,7 +117,32 @@ export function VirtualTextFlow(props: { parentKey: string; keys: readonly strin
   // Solid's adapter reconciles virtual item objects by index. Native outlets are
   // instead keyed by occurrence, preserving identity through insertion and Undo.
   const items = createMemo(() => new Map(virtual.getVirtualItems().map(item => [String(item.key), { ...item }])));
-  const mountedKeys = createMemo(() => [...items().keys()]);
+  const wantedKeys = createMemo(() => [...items().keys()], [] as string[], {
+    equals:(a,b)=>a.length===b.length && a.every((key,i)=>key===b[i]),
+  });
+  const detail = useContext(PaperDetailContext);
+  // A whole-document fit may expose thousands of rows in a single frame.
+  // Keep existing rows and let cold rows use a bounded share of each frame.
+  const [mountedKeys, publishKeys] = createSignal<string[]>([]);
+  createEffect(()=>{
+    const wanted = wantedKeys();
+    if (!detail || detail.detail() !== 'proxy' || wanted.length <= 32) {
+      publishKeys(wanted);
+      return;
+    }
+    const desired = new Set(wanted);
+    const kept = new Set(untrack(mountedKeys).filter(key=>desired.has(key)));
+    const missing = wanted.filter(key=>!kept.has(key));
+    let cursor = 0, frame = 0;
+    function admit() {
+      const end = Math.min(missing.length,cursor+12);
+      for (;cursor<end;cursor++) kept.add(missing[cursor]);
+      publishKeys(wanted.filter(key=>kept.has(key)));
+      if (cursor<missing.length) frame=requestAnimationFrame(admit);
+    }
+    admit();
+    onCleanup(()=>cancelAnimationFrame(frame));
+  });
   onMount(() => {
     if (editor.features.scrollspace) {
       virtualOverviewRows.set(root, offset => {

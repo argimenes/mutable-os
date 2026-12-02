@@ -18,7 +18,7 @@ export interface StickyPresentation {
 }
 export interface SpaceManifest {
   kind: 'mutable-scrollspace';
-  schemaVersion: 2 | 3 | 4 | 5 | 6;
+  schemaVersion: 2 | 3 | 4 | 5 | 6 | 7;
   composition?: Composition;
   trailId?: string;
   tethers?: Tether[];
@@ -28,7 +28,8 @@ export interface SpaceManifest {
   resources: { ref: string; kind: 'document'; resourceId: string; locationHint?: string }[];
   surfaces: {
     id: string;
-    type: 'document-scroll' | 'resource-card' | 'sticky-note';
+    type: 'document-scroll' | 'resource-card' | 'sticky-note' | 'portal';
+    portalId?: string;
     section?: string;
     note?: StickyPresentation;
     presentation?: { mode: 'unfurled' } | { mode: 'constrained'; height: number };
@@ -69,7 +70,7 @@ export function decodeSpace(value: unknown): SpaceManifest {
   ]);
   if (
     value.kind !== 'mutable-scrollspace' ||
-    ![1, 2, 3, 4, 5, 6].includes(value.schemaVersion) ||
+    ![1, 2, 3, 4, 5, 6, 7].includes(value.schemaVersion) ||
     (value.trailId !== undefined && (value.schemaVersion < 6 || !name(value.trailId))) ||
     !name(value.spaceId) ||
     !name(value.title)
@@ -112,6 +113,7 @@ export function decodeSpace(value: unknown): SpaceManifest {
       'x',
       'y',
       'width',
+      ...(value.schemaVersion >= 7 && surface.type === 'portal' ? ['portalId'] : []),
       ...(value.schemaVersion >= 5 ? ['section'] : []),
       'z',
       ...(value.schemaVersion >= 2 ? ['presentation'] : []),
@@ -150,7 +152,9 @@ export function decodeSpace(value: unknown): SpaceManifest {
       )
         throw Error('Invalid spatial note.');
     }
-    if (value.schemaVersion >= 2 && surface.type === 'document-scroll') {
+    if (surface.type === 'portal' && (!name(surface.portalId) || surface.presentation?.mode !== 'constrained' || surface.section !== undefined))
+      throw Error('Invalid Portal placement.');
+    if (value.schemaVersion >= 2 && (surface.type === 'document-scroll' || surface.type === 'portal')) {
       const mode = surface.presentation;
       fields(mode, mode?.mode === 'constrained' ? ['mode', 'height'] : ['mode']);
       if (
@@ -168,6 +172,7 @@ export function decodeSpace(value: unknown): SpaceManifest {
       !(
         surface.type === 'document-scroll' ||
         (value.schemaVersion >= 2 && surface.type === 'resource-card') ||
+        (value.schemaVersion >= 7 && surface.type === 'portal') ||
         (value.schemaVersion >= 3 && surface.type === 'sticky-note')
       ) ||
       !name(surface.id) ||
@@ -181,7 +186,7 @@ export function decodeSpace(value: unknown): SpaceManifest {
   }
   if (
     value.principalOccurrenceId !== undefined &&
-    !value.surfaces.some((p) => p.id === value.principalOccurrenceId && p.type !== 'sticky-note')
+    !value.surfaces.some((p) => p.id === value.principalOccurrenceId && p.type !== 'sticky-note' && p.type !== 'portal')
   )
     throw Error('Missing principal occurrence.');
   if (value.schemaVersion >= 5) validateComposition(value.composition, value.surfaces);

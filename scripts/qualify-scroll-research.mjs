@@ -199,6 +199,17 @@ export async function qualify({ page, url, root, source, output, base }) {
   const revision = () => page.evaluate(() => fixture.e.repository.state.revision);
   const rev = await revision();
   await shot('04-synoptic');
+  const studyCamera = desk.getByLabel('Space viewport');
+  await studyCamera.focus();
+  await studyCamera.evaluate(el=>{
+    const z=Number(el.style.getPropertyValue('--scrollspace-scale')) || 1, r=el.getBoundingClientRect();
+    el.dispatchEvent(new WheelEvent('wheel',{bubbles:true,cancelable:true,ctrlKey:true,deltaY:-100*Math.log(.2/z),clientX:r.left+2,clientY:r.top+2}));
+  });
+  await desk.locator('.block-geometric-ink').first().waitFor({state:'attached'});
+  await desk.locator('.trail-layer .trail-pin circle').first().waitFor();
+  assert.ok(await desk.locator('.trail-layer > path,.trail-layer g path').count());
+  assert.equal(await desk.locator('.research-map').count(),0);
+  await btn('Reset to 100%').click();await frame();
   await desk
     .locator('.space-sheet')
     .first()

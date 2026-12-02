@@ -163,6 +163,38 @@ export async function qualify({ page, url, root, source, output, base }) {
   await choose(b);
   for (let i = 0; i < 15; i++) await surf(b).getByLabel('Move Scroll').press('ArrowRight');
   await shot('03-separated');
+  const preDrag = await save();
+  for (const movingId of [a.id, b]) {
+    await choose(movingId);
+    const grip = surf(movingId).getByLabel('Move Scroll');
+    await grip.scrollIntoViewIfNeeded();
+    const upper = await surf(a.id).boundingBox(), lower = await surf(b).boundingBox();
+    const r = await grip.boundingBox(), x = r.x + r.width / 2, y = r.y + r.height / 2;
+    const sign = movingId === b ? 1 : -1;
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x + sign * (upper.x - lower.x), y + sign * (upper.y + upper.height - lower.y), { steps: 8 });
+    await surf(movingId).locator('.cut-edge[data-magnetic=snapped]').waitFor();
+    await page.mouse.up();
+    await btn('Undo Rejoin Sections').waitFor();
+    assert.equal(await surf(a.id).getAttribute('data-selected'), 'true');
+    assert.equal(await flow(a.id).count(), count);
+    const joined = await save();
+    assert.equal(joined.composition.groups.length, 0);
+    assert.equal(joined.surfaces.some(s => s.id === b), false);
+    const paper = joined.surfaces.find(s => s.id === a.id);
+    assert.equal(paper.section, undefined);
+    assert.equal(paper.x, preDrag.surfaces.find(s => s.id === (movingId === b ? a.id : b)).x);
+    assert.equal(joined.surfaces.find(s => s.note).note.paperId, a.id);
+    assert.equal(joined.tethers[0].a.preferredOccurrenceId, a.id);
+    assert.equal(await revision(), canonicalBefore);
+    await btn('Undo Rejoin Sections').click();
+    assert.deepEqual((await save()).surfaces, preDrag.surfaces);
+    await btn('Redo Rejoin Sections').click();
+    assert.deepEqual((await save()).surfaces, joined.surfaces);
+    await btn('Undo Rejoin Sections').click();
+    assert.deepEqual((await save()).composition, preDrag.composition);
+  }
   await cut(b, 2);
   state = await save();
   g = state.composition.groups[0];
@@ -449,6 +481,7 @@ export async function qualify({ page, url, root, source, output, base }) {
         sections: g.sections.map((s) => s.id),
         junctions: state.composition.junctions.length,
         magneticDrag: true,
+        twoSectionRejoinFromEitherGripAndUndo: true,
         magneticModifierAndCancellation: true,
         magneticReleaseHysteresis: true,
         joinedContentGrowthAndUndo: true,

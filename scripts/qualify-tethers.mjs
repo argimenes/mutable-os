@@ -302,7 +302,7 @@ export async function qualify({ page, url, root, source, output, base }) {
   await button('Surfaces').click();
   await revealAt(1, 5);
   for (let i = 0; i < 4; i++) await desk.getByLabel('Zoom out').click();
-  await endpoint.getByText('Occurrence unmounted').waitFor();
+  await endpoint.getByText('Passage', { exact: true }).waitFor();
   await desk.getByLabel('Reset to 100%').click();
   await revealAt(1, 5);
   await flow.evaluate((el, id) => {

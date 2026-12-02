@@ -34,8 +34,7 @@ export function StickyAssociation(p: {
     const session = p.session(),
       parts = passageParts(session, p.note),
       note = p.note,
-      article = p.article(),
-      scale = p.scale();
+      article = p.article();
     p.invalidate();
     if (!article || !session || !parts.length) {
       draw('');
@@ -89,6 +88,7 @@ export function StickyAssociation(p: {
         status('Reveal passage');
         return;
       }
+      const scale = p.scale();
       const m = marker.getBoundingClientRect(),
         box = article.getBoundingClientRect(),
         source = paper!.getBoundingClientRect();

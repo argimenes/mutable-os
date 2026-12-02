@@ -43,6 +43,7 @@ type Host = {
   visible(): readonly string[];
   scale(): number;
   reveal(id: string): void;
+  select(id: string): void;
   notify(message: string): void;
   composing(): boolean;
   preview(): CanvasBoundsPreview | undefined;
@@ -501,20 +502,16 @@ export function createCompositionDesk(h: Host) {
       surfaces().map((s) => (s.id === b.id ? align(a, b, d, 64) : s)),
     );
   }
-  function restore() {
-    const e = current();
-    if (!e) return;
-    const g = e.g,
-      head = g.sections[0].id,
+  function restore(g: Group, snappedUpper?: Bounds) {
+    const head = g.originalPaper.id,
       ids = new Set(g.sections.map((s) => s.id));
     const restored = surfaces()
       .filter((s) => !ids.has(s.id) || s.id === head)
       .map((s) => {
         if (s.id === head) {
-          const { section, ...whole } = s;
+          const { section, ...whole } = snappedUpper ? placed(s, snappedUpper) : { ...s, ...g.originalPaper };
           return {
             ...whole,
-            ...g.originalPaper,
             type: 'document-scroll' as const,
             presentation: { mode: 'unfurled' as const },
           };
@@ -539,8 +536,9 @@ export function createCompositionDesk(h: Host) {
           : v;
       return { ...t, a: ep(t.a), b: ep(t.b) };
     });
-    h.space.change('Restore original paper', next);
-    h.reveal(head);
+    h.space.change(snappedUpper ? 'Rejoin Sections' : 'Restore original paper', next);
+    if (snappedUpper) h.select(head);
+    else h.reveal(head);
   }
   const preference = 'scroll.magneticRadius';
   const minRadius = 16,
@@ -608,6 +606,11 @@ export function createCompositionDesk(h: Host) {
     return { ...s, x: coordinate(at.x + h.west(s)), y: coordinate(at.y) };
   }
   function releaseSection(g: Group, s: SpaceSurface, at: Bounds, seam?: Attraction) {
+    if (seam?.original && g.sections.length === 2) {
+      const upper = byId().get(seam.a)!;
+      restore(g, upper.id === s.id ? at : h.bounds(upper));
+      return true;
+    }
     const joins = g.joins.filter((j) => j.a !== s.id && j.b !== s.id);
     if (!seam && joins.length === g.joins.length) return false;
     const next = { ...g, joins };
@@ -774,7 +777,7 @@ export function createCompositionDesk(h: Host) {
                 <Show when={e().inventory() && !e().inventory()?.supported}>
                   <p>Unsupported body structure. Open the source in Flint to review.</p>
                 </Show>
-                <button onClick={() => safe(restore)}>Restore original paper</button>
+                <button onClick={() => safe(() => restore(e().g))}>Restore original paper</button>
               </>
             )}
           </Show>

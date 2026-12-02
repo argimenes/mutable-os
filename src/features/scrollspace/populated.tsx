@@ -1,3 +1,5 @@
+import { PaperDetailContext, type PaperDetail } from '../../rendering/block-render-geometry';
+import { paperDetail } from './detail';
 import { IconPointer, IconHandStop, IconScissors, IconBlocks, IconLink, IconBookmark, IconNote, IconX, IconExternalLink, IconMaximize, IconMap, IconGridDots, IconPlus, IconMinus, IconDots, IconMagnet, IconFocus2 } from '@tabler/icons-solidjs';
 import { Action, Disclosure, GridSettings, inspectorPanels, type ScrollChrome } from './shell-controls';
 import { editorInputBoundary } from '../../runtime/editor-input';
@@ -30,7 +32,8 @@ import {
   untrack,
 } from 'solid-js';
 import type { ReactiveEditor } from '../../reactive-editor/editor';
-import { useReactiveView } from '../../reactive-editor/context';
+import type { PortalHost, SpatialPortal } from '../portals/flint-portals';
+import { ReactiveViewProvider, useReactiveView } from '../../reactive-editor/context';
 import { RetainedDocumentHost } from '../../rendering/retained-document-view';
 import { TransientDocumentView, type DocumentViewBookmark } from '../../rendering/transient-document-view';
 import { vaultPath, type VaultDiscovery } from '../../application/document-vault';
@@ -38,7 +41,7 @@ import { drawDocumentOverview } from './overview';
 import { createCanvasInteractions } from '../canvas/interactions';
 import { attachScrollTrackpad } from './trackpad';
 import type { SpaceResource, SpaceSurface } from './manifest';
-import type { SpaceSession } from './resource';
+import { initialPortalSize, type SpaceSession } from './resource';
 
 type Row = VaultDiscovery['documents'][number];
 export function spaceViewState() {
@@ -59,7 +62,8 @@ export function PopulatedSpace(props: {
   research?: ResearchController;
   chrome: ScrollChrome;
   libraryOpen: boolean;
-  portals?(id: string): import('solid-js').JSX.Element;
+  portalTitle?(id: string): string | undefined;
+  portals?(id: string, place?: PortalHost['place'], surface?: SpatialPortal): import('solid-js').JSX.Element;
   editor: ReactiveEditor;
   owner: string;
   space: SpaceSession;
@@ -82,6 +86,7 @@ export function PopulatedSpace(props: {
     alive = true;
   const [zoom, setZoom] = createSignal(1),
     [viewport, setViewport] = createSignal<Bounds>({ x: -24, y: -24, width: 800, height: 500 });
+  const geometric = props.editor.features.scrollGeometricRendering;
   const chrome = props.chrome;
   const inspectorVisible = () => chrome.layout.inspector && !chrome.reading();
   const panelIs = (panel: string) => inspectorVisible() && chrome.layout.panel === panel;
@@ -123,6 +128,8 @@ export function PopulatedSpace(props: {
     bookmarks.set(props.active()!, props.initialBookmark);
   const previews = new Map<string, HTMLCanvasElement>();
   const editorCounts = new Map<string, number>();
+  const costs = new Map<string, {font:number; annotations:number}>();
+
   const [mountVersion, mountsChanged] = createSignal(0);
   const [focused, focus] = createSignal<string>(),
     [composing, compose] = createSignal<string>(),
@@ -145,6 +152,7 @@ export function PopulatedSpace(props: {
       heights,
       previews,
       editorCounts,
+      costs,
     ]) {
       for (const id of cache.keys()) if (!known.has(id)) cache.delete(id);
     }
@@ -181,7 +189,7 @@ export function PopulatedSpace(props: {
     const bySource = new Map<string, string>();
     for (const s of manifest().surfaces) {
       const id = refFor(s).resourceId;
-      if (!bySource.has(id)) bySource.set(id, s.id);
+      if (s.type !== 'portal' && !bySource.has(id)) bySource.set(id, s.id);
     }
     return bySource;
   });
@@ -200,7 +208,7 @@ export function PopulatedSpace(props: {
       (s.section ? sectionSizes[s.id] : undefined) ??
       heights.get(s.id) ??
       (s.section ? undefined : sourceHeights.get(s.ref));
-    if (s.section && cached?.width === s.width) return cached.height;
+    if (cached?.width === s.width) return cached.height;
     return cached ? Math.max(160, cached.height * Math.max(1, cached.width / s.width)) : 640;
   }
   const h = (s: SpaceSurface) =>
@@ -288,7 +296,7 @@ export function PopulatedSpace(props: {
       setViewport(v);
   }
   function camera(x: number, y: number, z = zoom()) {
-    if (z < 0.5 && zoom() >= 0.5)
+    if (!geometric && z < 0.5 && zoom() >= 0.5)
       for (const paper of port.querySelectorAll<HTMLElement>('.space-sheet[data-live=true]')) {
         const thumbnail = drawDocumentOverview(
           paper,
@@ -296,7 +304,7 @@ export function PopulatedSpace(props: {
         );
         previews.set(paper.dataset.occurrence!, thumbnail);
       }
-    if (z >= 0.5 && zoom() < 0.5) previews.clear();
+    if (!geometric && z >= 0.5 && zoom() < 0.5) previews.clear();
     setZoom(z);
     port.style.setProperty('--scrollspace-scale', String(z));
     port.scrollLeft = x - limits().left;
@@ -314,11 +322,42 @@ export function PopulatedSpace(props: {
   function reveal(id: string, editing = false, restoreCaret = true) {
     const s = records().get(id);
     if (!s || (composing() && composing() !== id)) return;
+    input.finish();
     supersede();
     props.select(id);
     const at = position(s);
     camera(at.x - 32, at.y - 24, editing ? 1 : zoom());
-    if (editing && restoreCaret && s.type !== 'resource-card') setPending(id);
+    if (editing && restoreCaret && (s.type === 'document-scroll' || s.type === 'sticky-note')) setPending(id);
+  }
+  function placePortal(ownerId: string, definition: string, anchor?: Element) {
+    const paper = selected();
+    if (!paper || refFor(paper).resourceId !== ownerId) return;
+    input.finish();
+    const view = viewport(),
+      box = port.getBoundingClientRect();
+    const scale = zoom() * (context.coordinates?.scale() ?? 1);
+    const rect = anchor?.getBoundingClientRect();
+    const gap = 18,
+      {width,height} = initialPortalSize,
+      paperBox = bounds(paper);
+    let x = paperBox.x + paperBox.width + gap;
+    let y = rect ? view.y + (rect.top - box.top) / scale : paperBox.y;
+    if (x + width > view.x + view.width && paperBox.x - gap - width >= view.x) x = paperBox.x - gap - width;
+    // Stack into the first free gap alongside the selection. A second Portal
+    // should leave the first one's text and handles accessible.
+    const neighbours = layout()
+      .map((placement) => placement.bounds)
+      .filter((b) => b.x < x + width + gap && b.x + b.width + gap > x)
+      .sort((a, b) => a.y - b.y);
+    for (const b of neighbours) {
+      if (b.y >= y + height + gap) break;
+      if (b.y + b.height + gap > y) y = b.y + b.height + gap;
+    }
+    const id = space.placePortal(paper.ref, definition, x, y);
+    if (x + width > view.x + view.width || x < view.x || y < view.y || y + height > view.y + view.height) {
+      const placed = records().get(id);
+      if (placed) camera(placed.x - (view.width - width) / 2, placed.y - 32);
+    }
   }
   function check(id: string) {
     const session = props.editor.documentSessions
@@ -380,6 +419,32 @@ export function PopulatedSpace(props: {
       )
       .map((s) => s.id);
   });
+  const detail = createMemo<PaperDetail>(previous => {
+    if (!geometric) return zoom() < .5 ? 'proxy' : 'live';
+    mountVersion();
+    const ids = visible().filter(id=>records().get(id)?.type === 'document-scroll');
+    const blocks = ids.reduce((n,id)=>n + (editorCounts.get(id) ?? estimatedEditorsPerPaper),0);
+    const samples = ids.map(id=>costs.get(id)).filter(sample=>!!sample);
+    const font = samples.length ? samples.reduce((sum,s)=>sum+s.font,0)/samples.length : 16;
+    const density = samples.length ? samples.reduce((sum,s)=>sum+s.annotations,0)/samples.length : 0;
+    return paperDetail(previous, font * zoom() * (context.coordinates?.scale() ?? 1), ids.length, blocks, density);
+  }, 'live');
+  // Load cold visible papers in small batches. Leaving the viewport cancels
+  // queued work. The selected/source-resolution path always has priority.
+  const readingQueue = new Set<() => Promise<void>>();
+  let readingBusy = false;
+  let readingFrame = 0;
+  async function flushReading() {
+    readingFrame = 0;
+    const next = readingQueue.values().next().value;
+    if (next) {
+      readingQueue.delete(next);
+      readingBusy = true;
+      try { await next(); } finally { readingBusy = false; }
+    }
+    if (alive && readingQueue.size) readingFrame = requestAnimationFrame(flushReading);
+  }
+  onCleanup(()=>{cancelAnimationFrame(readingFrame);readingQueue.clear();});
   const admitted = createMemo(() => {
     const ids = visible().filter((id) => records().get(id)?.type === 'document-scroll');
     const pins = [composing(), gesture(), focused(), pending()].filter(
@@ -390,7 +455,7 @@ export function PopulatedSpace(props: {
     );
     mountVersion();
     const required = new Set(pins);
-    if (zoom() < 0.5) return required;
+    if (detail() !== 'live') return required;
     const cost = (id: string) => {
       const measured = editorCounts.get(id);
       if (measured !== undefined) return measured;
@@ -428,7 +493,7 @@ export function PopulatedSpace(props: {
       (id): id is string => !!id && ids.includes(id),
     );
     return new Set(
-      zoom() < 0.5
+      !geometric && zoom() < 0.5
         ? pins
         : [...new Set([...pins, props.active(), ...ids])]
             .filter((id): id is string => !!id && ids.includes(id))
@@ -659,7 +724,7 @@ export function PopulatedSpace(props: {
       });
     return listingRequest;
   }
-  async function add(row: Row, type: SpaceSurface['type'], x = viewport().x + 48, y = viewport().y + 48) {
+  async function add(row: Row, type: 'resource-card' | 'document-scroll', x = viewport().x + 48, y = viewport().y + 48) {
     const listing = discovery(),
       matches = listing?.documents.filter((r) => r.resourceId === row.resourceId);
     if (resourcesBusy() || resourceError()) return;
@@ -726,6 +791,7 @@ export function PopulatedSpace(props: {
           visible,
           scale: () => (context.coordinates?.scale() ?? 1) * zoom(),
           reveal: (id) => reveal(id, true),
+          select: props.select,
           notify: props.notify,
           composing: () => !!composing(),
           preview: input.previewBounds,
@@ -872,7 +938,7 @@ export function PopulatedSpace(props: {
     const ref = createMemo<SpaceResource>((previous) => resources().get(s().ref) ?? previous, refFor(s()));
     const pageWidths = new Map<string, [number, number]>();
     function reportMargins(page: string, left: number, right: number) {
-      if (!left && !right && !untrack(() => visible().includes(p.id) && isLive())) return;
+      if (!left && !right && !untrack(() => visible().includes(p.id) && showPaper())) return;
       if (left || right) pageWidths.set(page, [left, right]);
       else pageWidths.delete(page);
       let west = 0,
@@ -908,6 +974,34 @@ export function PopulatedSpace(props: {
       composing() !== p.id &&
       gesture() !== p.id;
     const isLive = createMemo(() => !mapped() && (s().note ? liveNotes().has(p.id) : admitted().has(p.id)));
+    const paperLevel = (): PaperDetail => {
+      if (isLive() && (detail() === 'live' || pending() === p.id || composing() === p.id)) return 'live';
+      return detail() === 'proxy' ? 'proxy' : 'text';
+    };
+    // A small sample from the existing layout frame is sufficient for admission.
+    // Accumulate outside Solid and publish after measurement has finished.
+    const samples = new Map<string,{font:number;annotations:number}>();
+    let sampleFrame = 0;
+    const rendering = {
+      detail: paperLevel,
+      sample(key:string,font:number,annotations:number) {
+        const previous = samples.get(key);
+        if ((!previous && samples.size >= 8) || (previous?.font===font && previous.annotations===annotations)) return;
+        samples.set(key,{font,annotations});
+        if (!sampleFrame) sampleFrame=requestAnimationFrame(()=>{
+          sampleFrame=0;
+          const values=[...samples.values()];
+          const font=values.map(s=>s.font).sort((a,b)=>a-b)[values.length >> 1];
+          costs.set(p.id,{font,annotations:values.reduce((n,s)=>n+s.annotations,0)/values.length});
+          mountsChanged(n=>n+1);
+        });
+      },
+    };
+    onCleanup(()=>cancelAnimationFrame(sampleFrame));
+    const spatialPaper = () => s().type === 'document-scroll' || (!!s().note && margins());
+    const showPaper = () => isLive() || (geometric && !mapped() && spatialPaper());
+    const editingSurface = () => geometric && !isLive() && !mapped() && spatialPaper();
+    const canResume = () => geometric && paperLevel() !== 'live' && !mapped() && spatialPaper();
     const notePlacement = createMemo(() => {
       const doc = livePlacement(),
         n = s().note;
@@ -944,7 +1038,7 @@ export function PopulatedSpace(props: {
     const worldY = createMemo(() => position(s()).y - originTop());
     createEffect(() => {
       worldY();
-      if (isLive() && placement() && !constrained()) {
+      if (showPaper() && placement() && !constrained()) {
         const frame = requestAnimationFrame(() =>
           port.dispatchEvent(new CustomEvent('scrollspace-origin', { detail: { occurrence: p.id } })),
         );
@@ -952,7 +1046,7 @@ export function PopulatedSpace(props: {
       }
     });
     createEffect(() => {
-      const live = isLive(),
+      const live = showPaper(),
         r = ref();
       retry();
       let current = true;
@@ -961,7 +1055,7 @@ export function PopulatedSpace(props: {
       });
       if (!live) return;
       failed('');
-      void untrack(() => props.resolve(r)).then(
+      const resolve = () => untrack(() => props.resolve(r)).then(
         (pk) => {
           if (current) {
             loaded(pk);
@@ -977,9 +1071,15 @@ export function PopulatedSpace(props: {
           }
         },
       );
+      if (untrack(isLive) || untrack(placement)) resolve();
+      else {
+        readingQueue.add(resolve);
+        if (!readingBusy && !readingFrame) readingFrame = requestAnimationFrame(flushReading);
+        onCleanup(()=>readingQueue.delete(resolve));
+      }
     });
     createEffect(() => {
-      if (!isLive() || !placement() || constrained()) return;
+      if (!showPaper() || !placement() || constrained()) return;
       const observer = new ResizeObserver((entries) => {
         const height = entries[0]?.borderBoxSize[0]?.blockSize,
           width = s().width;
@@ -1060,6 +1160,19 @@ export function PopulatedSpace(props: {
       article.addEventListener('pointerdown', start, true);
       onCleanup(() => article.removeEventListener('pointerdown', start, true));
     });
+    function rememberText(target: EventTarget | null) {
+      if (!geometric || !(target instanceof HTMLElement)) return;
+      const hit = props.editor.mounts.resolveElement(target);
+      if (hit?.handle.inputPolicy !== 'standoff') return;
+      const n = papers[p.id]?.projection.node(hit.nodeKey);
+      const primarySet = props.editor.selections.sets[hit.nodeKey];
+      const primary = primarySet?.items.find(row=>row.id===primarySet.primaryId);
+      const inline = hit.handle.captureInlineSelection?.() ?? (primary && {
+        anchor:primary.anchor.boundary.index, head:primary.head.boundary.index,
+      });
+      if (n && inline) bookmarks.set(p.id,{placement:n.placementKey,version:props.editor.repository.state.contents[n.contentKey].revision,
+        selectionRevision:primarySet?.revision,inline});
+    }
     const coordinates = {
       scale: () => (context.coordinates?.scale() ?? 1) * zoom(),
       scaledScrollport: () => (constrained() ? local : port),
@@ -1077,6 +1190,10 @@ export function PopulatedSpace(props: {
         data-mode={s().presentation?.mode}
         data-selected={props.active() === p.id}
         data-live={isLive()}
+        data-detail={geometric && !mapped() && spatialPaper() ? paperLevel() : undefined}
+        tabIndex={canResume() ? 0 : undefined}
+        onDblClick={e => {if (canResume() && !(e.target as Element).closest('button,header,[contenteditable=true]')) reveal(p.id,true);}}
+        onKeyDown={e => {if(e.target===article && e.key==='Enter' && canResume()){e.preventDefault();reveal(p.id,true);}}}
         style={{
           '--sticky-leaf-height': s().note ? s().note!.leafHeight + 'px' : undefined,
           '--paper-west': (wings(s())?.left ?? 0) + 'px',
@@ -1090,19 +1207,20 @@ export function PopulatedSpace(props: {
               ? '116px'
               : constrained()
                 ? (b()?.height ?? h(s())) + 'px'
-                : !isLive()
+                : !showPaper()
                   ? h(s()) + 'px'
                   : undefined,
         }}
         onFocusIn={() => {
           select();
-          focus(p.id);
+          if (isLive() || s().type === 'portal') focus(p.id);
         }}
-        onFocusOut={() =>
+        onFocusOut={event => {
+          rememberText(event.target);
           queueMicrotask(() => {
             if (focused() === p.id && !article.contains(document.activeElement)) focus(undefined);
-          })
-        }
+          });
+        }}
         onCompositionStart={() => compose(p.id)}
         onCompositionEnd={() => compose(undefined)}
       >
@@ -1118,11 +1236,11 @@ export function PopulatedSpace(props: {
             </button>
           )}
           <strong>
-            {s().note ? 'Margin note' : s().section && composition ? composition.label(s()) : title(ref())}
+            {s().type === 'portal' ? props.portalTitle?.(p.id) || 'Portal' : s().note ? 'Margin note' : s().section && composition ? composition.label(s()) : title(ref())}
           </strong>
           <button
             class="space-grip"
-            aria-label="Move Scroll"
+            aria-label={s().type === 'portal' ? 'Move Portal' : 'Move Scroll'}
             title="Move scroll · arrow keys move by one grid interval"
             onPointerDown={(e) => {
               select();
@@ -1170,17 +1288,30 @@ export function PopulatedSpace(props: {
               {' '}
               <Show
                 when={s().type === 'document-scroll'}
-                fallback={
+                fallback={<Show when={s().type === 'portal'} fallback={
                   <section class="space-card">
                     <small>
                       Document · {availability()} {props.dirty(ref().resourceId) ? '· Unsaved source' : ''}
                     </small>
                     <button onClick={() => transform(p.id, 'scroll')}>Unfurl Document</button>
-                  </section>
-                }
+                  </section>}>
+                  <div class="space-portal-body">
+                    <Show when={props.portals && props.editor.features.scrollPortalSurfaces && ref().resourceId} keyed fallback={<p>Portal Surfaces are disabled.</p>}>
+                      {ownerId=><ReactiveViewProvider editor={props.editor} projection={context.projection} coordinates={coordinates}>
+                        {props.portals!(ownerId, undefined, {
+                          occurrenceId:p.id, definitionId:()=>s().portalId!,
+                          relink:(owner,definition)=>{
+                            const ref=resourceRows().find(r=>r.resourceId===owner);
+                            if (ref) space.relinkPortal(p.id,ref.ref,definition);
+                          }
+                        })}
+                      </ReactiveViewProvider>}
+                    </Show>
+                  </div>
+                </Show>}
               >
                 <Show
-                  when={isLive()}
+                  when={showPaper()}
                   fallback={
                     <Show
                       when={mapped() && research}
@@ -1198,7 +1329,7 @@ export function PopulatedSpace(props: {
                   }
                 >
                   <div
-                    class="space-local"
+                    class="space-local" inert={editingSurface()}
                     ref={(el) => {
                       local = el;
                       if (constrained())
@@ -1242,7 +1373,7 @@ export function PopulatedSpace(props: {
                               if (frame) return;
                               frame = requestAnimationFrame(() => {
                                 frame = 0;
-                                if (editorCounts.get(p.id) === editors.size) return;
+                                if (!isLive() || editorCounts.get(p.id) === editors.size) return;
                                 editorCounts.set(p.id, editors.size);
                                 mountsChanged((n) => n + 1);
                               });
@@ -1266,7 +1397,7 @@ export function PopulatedSpace(props: {
                             onCleanup(() => cancelAnimationFrame(frame));
                             return (
                               <SectionBody.Provider value={composition?.filter(s, session)}>
-                                <PaperMargins.Provider value={reportMargins}>
+                                <PaperDetailContext.Provider value={geometric ? rendering : undefined}><PaperMargins.Provider value={reportMargins}>
                                   <TransientDocumentView
                                     editor={props.editor}
                                     placement={pk}
@@ -1275,7 +1406,7 @@ export function PopulatedSpace(props: {
                                     bookmark={() => bookmarks.get(p.id)}
                                     remember={(v) => bookmarks.set(p.id, v)}
                                   />
-                                </PaperMargins.Provider>
+                                </PaperMargins.Provider></PaperDetailContext.Provider>
                               </SectionBody.Provider>
                             );
                           }}
@@ -1290,7 +1421,7 @@ export function PopulatedSpace(props: {
         >
           {(getNote) => (
             <Show
-              when={isLive()}
+              when={showPaper()}
               fallback={
                 <button onClick={() => reveal(p.id, true)}>
                   {margins() ? 'Return to note' : 'Spatial marginalia disabled'}
@@ -1341,14 +1472,15 @@ export function PopulatedSpace(props: {
                       onCleanup(() => setPaper(p.id, undefined));
                       onCleanup(session.host.useContentCoordinates(coordinates));
                       return (
-                        <StickyLeaves
+                        <PaperDetailContext.Provider value={geometric ? rendering : undefined}><StickyLeaves
                           editor={props.editor}
                           session={session}
                           note={getNote()}
                           scale={coordinates.scale}
                           bookmark={() => props.view.leafBookmarks.get(p.id)}
                           remember={(id) => props.view.leafBookmarks.set(p.id, id)}
-                        />
+                          inert={editingSurface()}
+                        /></PaperDetailContext.Provider>
                       );
                     }}
                   />
@@ -1386,6 +1518,7 @@ export function PopulatedSpace(props: {
       });
   };
   function fitDocument(whole: boolean) {
+    input.finish();
     const s = selected();
     if (!s) return;
     const scale = Math.min(
@@ -1420,7 +1553,7 @@ export function PopulatedSpace(props: {
                 </Show>
                 <Show when={connections}><Action label="Tether" icon={<IconLink/>} pressed={mode()==='tether'} run={()=>startTool('tether')}/></Show>
                 <Show when={research || margins()}><hr/></Show>
-                <Show when={research}><Action label="Mark source" icon={<IconBookmark/>} disabled={!selected()} run={()=>research!.documentPoint()}/></Show>
+                <Show when={research}><Action label="Mark source" icon={<IconBookmark/>} disabled={!selected() || selected()?.type==='portal'} run={()=>research!.documentPoint()}/></Show>
                 <Show when={margins()}><Action label="Add sticky note" icon={<IconNote/>} disabled={!selected() || !papers[selected()!.id] || !!selected()?.note || props.readOnly(refFor(selected()!).resourceId)} run={attachNote}/></Show>
               </nav>
             </Show>
@@ -1429,12 +1562,12 @@ export function PopulatedSpace(props: {
                 <Show when={panelIs('Tethers') && connections?.editing()} fallback={<>
                 <Show when={item().section}><Action label="Section composition" icon={<IconBlocks/>} run={()=>startTool('composition')}/></Show>
                 <Show when={item().note?.passageId}><button onClick={()=>void navigatePassage(item())}>Reveal passage</button></Show>
-                <Action label="Open in Flint" text="Open in Flint" icon={<IconExternalLink/>} run={()=>props.openFlint()}/>
+                <Show when={item().type !== 'portal'}><Action label="Open in Flint" text="Open in Flint" icon={<IconExternalLink/>} run={()=>props.openFlint()}/></Show>
                 <Action label="Fit selected surface" icon={<IconFocus2/>} run={()=>fitDocument(true)}/>
                 <Disclosure chrome={chrome} label="More selection actions" icon={<IconDots/>}>
-                  <button onClick={()=>props.openFlint(true)}>Switch to Flint</button>
+                  <Show when={item().type!=='portal'}><button onClick={()=>props.openFlint(true)}>Switch to Flint</button></Show>
                   <button onClick={()=>chrome.inspect('Surfaces')}>Inspect surface</button>
-                  <button onClick={()=>reveal(item().id,true)}>Return to Scroll</button>
+                  <Show when={item().type!=='portal'}><button onClick={()=>reveal(item().id,true)}>Return to Scroll</button></Show>
                   {connections && <button onClick={()=>connections.choose(connections.surfaceEndpoint(item()))}>Tether this surface</button>}
                 </Disclosure>
                 </>}>{t=><>
@@ -1444,8 +1577,9 @@ export function PopulatedSpace(props: {
               </nav>}
             </Show>
           </Show>
-          <Show when={props.portals && !chrome.reading() && selected()?.type === 'document-scroll' && papers[selected()!.id]?.sourceDocumentId} keyed>
-            {id => props.portals!(id)}
+          <Show when={props.portals && !chrome.reading() && (selected()?.type === 'portal' ? refFor(selected()!).resourceId :
+            selected()?.type === 'document-scroll' && papers[selected()!.id]?.sourceDocumentId)} keyed>
+            {id => props.portals!(id, props.editor.features.scrollPortalSurfaces ? (definition,anchor)=>placePortal(id,definition,anchor) : undefined)}
           </Show>
           <Show when={research && chrome.layout.overview && !chrome.reading()}>
             <section class="scroll-map-popover" aria-label="Map view"><header>Overview<Action label="Close overview" icon={<IconX/>} run={()=>chrome.prefer({overview:false})}/></header>{research && <research.MapSettings/>}</section>
@@ -1486,6 +1620,7 @@ export function PopulatedSpace(props: {
           >
             <div
               class="space-field"
+              data-distant={geometric && zoom()<.16}
               data-grid={manifest().grid.style}
               data-visibility-passes={(visible(), passes)}
               style={{
@@ -1546,7 +1681,7 @@ export function PopulatedSpace(props: {
             <For each={manifest().surfaces}>
               {(s) => (
                 <button data-occurrence-id={s.id} onClick={() => reveal(s.id)}>
-                  {s.section && composition ? composition.label(s) : title(refFor(s))} ·{' '}
+                  {s.type === 'portal' ? 'Portal · ' + (props.portalTitle?.(s.id) || title(refFor(s))) : s.section && composition ? composition.label(s) : title(refFor(s))} ·{' '}
                   {Math.round(position(s).x)}, {Math.round(position(s).y)}
                 </button>
               )}
@@ -1653,7 +1788,7 @@ export function PopulatedSpace(props: {
                         {s().presentation?.mode === 'constrained' ? 'Unfurl scroll' : 'Constrain scroll'}
                       </button>
                     </Show>
-                    <Show when={!s().note}>
+                    <Show when={s().type === 'resource-card' || s().type === 'document-scroll'}>
                       <button
                         onClick={() => transform(s().id, s().type === 'resource-card' ? 'scroll' : 'card')}
                       >
@@ -1679,7 +1814,7 @@ export function PopulatedSpace(props: {
                       Send backward
                     </button>
                     <button
-                      disabled={!!s().note}
+                      disabled={!!s().note || s().type==='portal'}
                       onClick={() =>
                         space.change('Set principal', {
                           ...manifest(),
@@ -1719,13 +1854,14 @@ export function PopulatedSpace(props: {
         <output aria-label="Scroll position">{Math.round(viewport().x)}, {Math.round(viewport().y)}</output>
         <Disclosure chrome={chrome} label="Grid settings" icon={manifest().grid.snap?<IconMagnet/>:<IconGridDots/>} class={manifest().grid.snap?'scroll-snapping':''}><GridSettings space={space}/></Disclosure>
         <Action label="Zoom out" icon={<IconMinus/>} run={()=>input.zoom(0.8,{x:0,y:0})}/>
-        <button title="Reset to 100%" aria-label="Reset to 100%" onClick={()=>camera(viewport().x,viewport().y,1)}>{Math.round(zoom()*100)}%</button>
+        <button title="Reset to 100%" aria-label="Reset to 100%" onClick={()=>{input.finish();camera(viewport().x,viewport().y,1);}}>{Math.round(zoom()*100)}%</button>
         <Action label="Zoom in" icon={<IconPlus/>} run={()=>input.zoom(1.25,{x:0,y:0})}/>
         <Disclosure chrome={chrome} label="Fit" icon={<IconMaximize/>} text="Fit">
           <button disabled={!selected()} onClick={()=>fitDocument(false)}>Fit Width</button>
           <button disabled={!selected()} onClick={()=>fitDocument(true)}>Fit Document</button>
         <button
           onClick={() => {
+            input.finish();
             const a = layout();
             if (!a.length) return;
             const l = limits(),
@@ -1741,7 +1877,7 @@ export function PopulatedSpace(props: {
           Fit Space
         </button>
         </Disclosure>
-        <Show when={zoom()<0.5 && selected()}><button onClick={()=>reveal(selected()!.id,true)}>Return to Editing</button></Show>
+        <Show when={!geometric && zoom()<0.5 && selected()}><button onClick={()=>reveal(selected()!.id,true)}>Return to Editing</button></Show>
         <Show when={research}><Action label="Overview" text="Overview" icon={<IconMap/>} pressed={chrome.layout.overview && !chrome.reading()} run={()=>{chrome.read(false);chrome.prefer({overview:!chrome.layout.overview});}}/></Show>
       </footer>
     </div>

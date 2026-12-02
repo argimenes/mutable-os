@@ -54,7 +54,9 @@ export type FeatureFlags = Readonly<{
   liminalSpaces: boolean;
   contextualPortals: boolean;
   flintPortals: boolean;
+  scrollGeometricRendering: boolean;
   scrollPortals: boolean;
+  scrollPortalSurfaces: boolean;
   minimizedFlintRelease: boolean;
   scrollspace: boolean;
   persistentScrollspace: boolean;
@@ -303,7 +305,9 @@ export const featureFlags: FeatureFlags = Object.freeze({
   ghostBlocks: true,
   liminalSpaces: true,
   flintPortals: true,
+  scrollGeometricRendering: true,
   scrollPortals: true,
+  scrollPortalSurfaces: true,
   contextualPortals: true,
   minimizedFlintRelease: true,
   scrollspace: true,

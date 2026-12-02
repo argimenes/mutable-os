@@ -395,3 +395,21 @@
 .scroll-empty-add {position:absolute;z-index:4;top:45%;left:50%;transform:translate(-50%,-50%);background:var(--scroll-accent);color:white;border:0;border-radius:5px;padding:9px 15px;cursor:pointer}
 
 .space-camera-frame > .flint-portals {inset:0;z-index:5}
+
+/* The shaped text still governs native line breaks, highlights and layout.
+   Paint the measured line ink over it without changing its formatting box. */
+[data-reading-flow][data-geometric-ink=true] > span {-webkit-text-fill-color:transparent}
+.block-geometric-ink {fill:currentColor;opacity:.53}
+.space-sheet[data-detail=text] .space-local,.space-sheet[data-detail=proxy] .space-local {pointer-events:none}
+
+[data-reading-flow][data-empty-line=true] {min-height:max(1.5em,1lh)}
+[data-distant=true] [data-detail=proxy] .reactive-annotation-layer path[stroke]:not([stroke=none]) {
+  vector-effect:non-scaling-stroke;stroke-width:.65px;
+}
+
+.space-portal-body {min-height:0;overflow:auto;flex:1;padding:8px 12px 16px}
+.space-portal-body .portal-body {padding:6px 0;max-height:none;overflow:visible}
+.spatial-portal-heading,.portal-relink {display:flex;align-items:center;gap:8px}
+.spatial-portal-heading small {flex:1}
+.portal-relink {flex-wrap:wrap}
+.portal-relink select {max-width:100%}

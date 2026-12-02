@@ -10,6 +10,7 @@ import { DocumentSessionContext } from '../../rendering/document-session-context
 import {
   portalBlockChoices,
   readPortalLibrary,
+  documentPortalLibrary,
   resolvePortalBlock,
   type PortalLibrary,
   type PortalMember,
@@ -21,7 +22,13 @@ import { boundedMembers, boundedText, createBoundedTarget, passageDefinition, po
 import { initialPortalPosition } from './position';
 import './portals.css';
 
+export interface SpatialPortal {
+  occurrenceId: string;
+  definitionId(): string;
+  relink(ownerId: string, portalId: string): void;
+}
 export interface PortalHost {
+  place?(portalId: string, anchor?: Element): void;
   editor: ReactiveEditor;
   ownerKey: string;
   ownerId: string;
@@ -30,7 +37,7 @@ export interface PortalHost {
   documents(): readonly { id: string; title: string }[];
   source(id: string): { contentKey: string; placement?: string; title: string } | undefined;
   location(id: string): PortalTarget['locationHint'];
-  ensureSource(id: string, signal: AbortSignal, hint?: PortalTarget['locationHint']): Promise<void>;
+  ensureSource(id: string, signal: AbortSignal, hint?: PortalTarget['locationHint'], refresh?: boolean): Promise<void>;
   readOnly(): boolean;
   editableSource(id: string): boolean;
   save(id: string): Promise<boolean>;
@@ -103,7 +110,7 @@ function ParagraphOccurrence(props: {
   return session.element;
 }
 
-export function FlintPortals(props: { host: PortalHost }) {
+export function FlintPortals(props: { host: PortalHost; surface?: SpatialPortal }) {
   const host = props.host,
     editor = host.editor,
     ownerId = host.ownerId;
@@ -123,11 +130,7 @@ export function FlintPortals(props: { host: PortalHost }) {
   const owner = () => host.source(ownerId);
   const library = createMemo(() => {
     const doc = owner();
-    if (!doc?.placement) return;
-    const metadata = editor.repository.state.contents[doc.contentKey]?.payload.metadata as
-      | Record<string, unknown>
-      | undefined;
-    return readPortalLibrary(metadata?.flintPortals);
+    if (doc?.placement) return documentPortalLibrary(editor.repository.state.contents[doc.contentKey]?.payload.metadata);
   });
   const cluster = () => library()?.clusters.find((c) => c.id === clusterId());
   const composeGuard = () => {
@@ -190,13 +193,13 @@ export function FlintPortals(props: { host: PortalHost }) {
   // Two Portals can request one missing source when reopening a cluster.
   // Verified native admission uses a generation ticket. Serialise admissions
   // in this host and release its waiters when the owning tab disappears.
-  const load = (id: string, hint?: PortalTarget['locationHint']) => {
+  const load = (id: string, hint?: PortalTarget['locationHint'], refresh = false) => {
     const prior = requests.get(id);
     if (prior) return prior;
     const work = queued
       .then(async () => {
         lifetime.signal.throwIfAborted();
-        await host.ensureSource(id, lifetime.signal, hint);
+        await host.ensureSource(id, lifetime.signal, hint, refresh);
         if (!lifetime.signal.aborted) setStructure((n) => n + 1);
       })
       .catch((error) => {
@@ -210,7 +213,7 @@ export function FlintPortals(props: { host: PortalHost }) {
   // Canonical inline edits cannot add or remove addressable block placements.
   // A closed manager with no displayed cluster owns no structural observer.
   createEffect(() => {
-    if (!manager() && !clusterId()) return;
+    if (!props.surface && !manager() && !clusterId()) return;
     onCleanup(
       editor.repository.subscribeChanges((change) => {
         if (change.inlineOwner || change.taskStateOwner || change.structural?.portalMetadataOwner) return;
@@ -220,6 +223,7 @@ export function FlintPortals(props: { host: PortalHost }) {
             (id) =>
               id === ownerId ||
               id === sourceId() ||
+              (props.surface && library()?.definitions.find(d=>d.id===props.surface!.definitionId())?.target.documentId === id) ||
               cluster()?.members.some(
                 (m) => library()?.definitions.find((d) => d.id === m.portalId)?.target.documentId === id,
               ),
@@ -299,6 +303,7 @@ export function FlintPortals(props: { host: PortalHost }) {
         }
       })
     ) {
+      if (!replacing) host.place?.(id);
       setTitle('');
       setRelink('');
       setManager(false);
@@ -320,7 +325,7 @@ export function FlintPortals(props: { host: PortalHost }) {
   };
   let layer!: HTMLElement;
   const [newPanel, setNewPanel] = createSignal<string>();
-  if (editor.features.contextualPortals) {
+  if (editor.features.contextualPortals && !props.surface) {
     const previewOwner = 'portal-create:' + crypto.randomUUID();
     let previewTimer: ReturnType<typeof setTimeout> | undefined;
     const clearPreview = () => {
@@ -392,7 +397,8 @@ export function FlintPortals(props: { host: PortalHost }) {
             const id = crypto.randomUUID(),
               group = cluster()?.id ?? crypto.randomUUID();
             const source = editor.mounts.get(key)?.root;
-            const geometry = initialPortalPosition(layer, source);
+            const member = host.place ? newMember(id, cluster()?.members.length ?? 0)
+              : {portalId:id, ...initialPortalPosition(layer, source)};
             if (
               update('Create Portal from Block', (lib) => {
                 let c = lib.clusters.find((c) => c.id === group);
@@ -405,7 +411,7 @@ export function FlintPortals(props: { host: PortalHost }) {
                   title: words || host.source(target.documentId)?.title || 'Paragraph',
                   target,
                 });
-                c.members.push({ portalId: id, ...geometry });
+                c.members.push(member);
               })
             ) {
               setClusterId(group);
@@ -422,6 +428,7 @@ export function FlintPortals(props: { host: PortalHost }) {
                 editor.decorations.attachRanges(previewOwner, [editor.textRanges.snapshot(key, 0, end)]);
               }
               setManager(false);
+              host.place?.(id, source);
             }
           } catch (error) {
             if (current()) setNotice(String(error));
@@ -430,8 +437,9 @@ export function FlintPortals(props: { host: PortalHost }) {
       }),
     );
   }
+  const [choosingPlacement, setChoosingPlacement] = createSignal(false);
   const Panel = (p: { id: string }) => {
-    const def = () => library()!.definitions.find((d) => d.id === p.id)!;
+    const def = () => library()?.definitions.find((d) => d.id === p.id)!;
     const member = () => cluster()!.members.find((m) => m.portalId === p.id)!;
     const target = () => def()?.target;
     const [fold, setFold] = createSignal(false),
@@ -456,12 +464,12 @@ export function FlintPortals(props: { host: PortalHost }) {
     const boundedReady=()=>{const parts=portions();return !!parts?.length && parts.every(part=>!!part());};
     const replaceReference=async()=>{
       const old=target(), next=await readPortal();
-      if(lifetime.signal.aborted || target()!==old || next.scope?.kind!==old.scope?.kind || !next.scope)throw Error('Copy a Portal reference of the same scope first.');
+      if(lifetime.signal.aborted || target()!==old || next.scope?.kind!==old.scope?.kind)throw Error('Copy a Portal reference of the same scope first.');
       await host.ensureSource(next.documentId,lifetime.signal,next.locationHint);
       if(lifetime.signal.aborted || target()!==old)return;
       const rows=sourceBlocks(next.documentId),pk=portalStart(editor,rows,next);
-      const members=pk && boundedMembers(editor,rows,next,pk);
-      if(!members || !members.every(k=>boundedText(editor,k,next)))throw Error('The replacement boundary is unavailable.');
+      const members=pk && next.scope && boundedMembers(editor,rows,next,pk);
+      if(!pk || next.scope && (!members || !members.every(k=>boundedText(editor,k,next))))throw Error('The replacement boundary is unavailable.');
       update('Relink bounded Portal',lib=>{lib.definitions.find(d=>d.id===p.id)!.target=next;});
     };
     const passive = () => host.readOnly() || !host.editableSource(target().documentId);
@@ -576,6 +584,155 @@ export function FlintPortals(props: { host: PortalHost }) {
         setNotice(String(e));
       }
     };
+    const body = () => (
+      <Show when={!fold()}>
+        <div class="portal-body" data-portal-source={target().documentId}>
+          <Show
+            when={placement()}
+            keyed
+            fallback={
+              <p>
+                {target().scope ? 'Portal boundary unavailable or ambiguous.' : 'Source block unavailable.'}{' '}
+                <button onClick={() => void load(target().documentId, target().locationHint, true)}>Retry</button>{' '}
+                <button
+                  disabled={host.readOnly()}
+                  onClick={() => {
+                    if (props.surface) setChoosingPlacement(true);
+                    else {
+                      setRelink(p.id);
+                      setManager(true);
+                    }
+                  }}
+                >
+                  Relink
+                </button>
+              </p>
+            }
+          >
+            {(pk) => (
+              <Show
+                when={!target().scope}
+                fallback={
+                  <Show
+                    when={boundedReady()}
+                    fallback={
+                      <p>
+                        Portal boundary unavailable or ambiguous. Restore the source boundary with Undo or
+                        relink in Portal actions.{' '}
+                        {target().scope?.kind === 'passage' && (
+                          <q>{(target().scope as { excerpt: string }).excerpt}</q>
+                        )}
+                      </p>
+                    }
+                  >
+                    <div
+                      class="bounded-portal"
+                      aria-label="Read-only Portal"
+                      data-native-passive=""
+                      tabindex="0"
+                      ref={(el) =>
+                        onMount(() => onCleanup(installPassiveInput(el.ownerDocument.defaultView!)))
+                      }
+                    >
+                      <For each={portions()}>
+                        {(part) => (
+                          <p>
+                            <For each={part()?.runs}>
+                              {(run) => (
+                                <span
+                                  style={{
+                                    'font-weight': run.styles.includes('style/bold') ? 'bold' : undefined,
+                                    'font-style': run.styles.some((s) => s.includes('italic'))
+                                      ? 'italic'
+                                      : undefined,
+                                    'text-decoration': run.styles.includes('style/underline')
+                                      ? 'underline'
+                                      : undefined,
+                                  }}
+                                >
+                                  {run.text}
+                                </span>
+                              )}
+                            </For>
+                          </p>
+                        )}
+                      </For>
+                    </div>
+                  </Show>
+                }
+              >
+                <Show
+                  when={passive()}
+                  fallback={
+                    <ParagraphOccurrence
+                      host={host}
+                      slot={props.surface?.occurrenceId ?? p.id}
+                      sourceId={target().documentId}
+                      placement={pk}
+                      passive={false}
+                    />
+                  }
+                >
+                  <ParagraphOccurrence
+                    host={host}
+                    slot={props.surface?.occurrenceId ?? p.id}
+                    sourceId={target().documentId}
+                    placement={pk}
+                    passive={true}
+                  />
+                </Show>
+              </Show>
+            )}
+          </Show>
+        </div>
+      </Show>
+    );
+    if (props.surface)
+      return (
+        <section class="spatial-portal-content" aria-label={'Portal ' + def().title}>
+          <div class="spatial-portal-heading">
+            <small>
+              {target().scope || passive() ? 'Read-only' : 'Live source'} ·{' '}
+              {host.source(target().documentId)?.title ?? target().documentId}
+            </small>
+            <button
+              title="Portal actions"
+              aria-label="Portal actions"
+              aria-expanded={more()}
+              onClick={() => setMore(!more())}
+            >
+              ⋯
+            </button>
+          </div>
+          <Show when={more()}>
+            <nav class="portal-actions">
+              <button
+                disabled={!placement() || (!!target().scope && !boundedReady())}
+                onClick={() => void action(() => host.reveal(target()))}
+              >
+                Open in Source
+              </button>
+              <button
+                disabled={!placement() || passive()}
+                onClick={() =>
+                  void action(async () => {
+                    await host.save(target().documentId);
+                  })
+                }
+              >
+                Save Source
+              </button>
+              <button onClick={() => setChoosingPlacement(true)}>Relink placement</button>
+              <Show when={!host.readOnly()}>
+                <button onClick={() => void action(replaceReference)}>
+                  Relink definition from Portal reference
+                </button>
+              </Show>
+            </nav>
+          </Show>
+          {body()}
+        </section>
+      );
     return (
       <Show when={def() && member()}>
         <article
@@ -689,63 +846,79 @@ export function FlintPortals(props: { host: PortalHost }) {
               </button>
             </nav>
           </Show>
-          <Show when={!fold()}>
-            <div class="portal-body" data-portal-source={target().documentId}>
-              <Show
-                when={placement()}
-                keyed
-                fallback={
-                  <p>
-                    {target().scope?'Portal boundary unavailable or ambiguous.':'Source block unavailable.'}{' '}
-                    <button onClick={() => void load(target().documentId, target().locationHint)}>
-                      Retry
-                    </button>{' '}
-                    <button
-                      disabled={host.readOnly()}
-                      onClick={() => {
-                        setRelink(p.id);
-                        setManager(true);
-                      }}
-                    >
-                      Relink
-                    </button>
-                  </p>
-                }
-              >
-                {(pk) => (
-                  <Show when={!target().scope} fallback={<Show when={boundedReady()} fallback={<p>Portal boundary unavailable or ambiguous. Restore the source boundary with Undo or relink in Portal actions. {target().scope?.kind==='passage' && <q>{(target().scope as {excerpt:string}).excerpt}</q>}</p>}>
-                    <div class="bounded-portal" aria-label="Read-only Portal" data-native-passive="" tabindex="0" ref={el=>onMount(()=>onCleanup(installPassiveInput(el.ownerDocument.defaultView!)))}><For each={portions()}>{part=><p><For each={part()?.runs}>{run=><span style={{
-                      'font-weight':run.styles.includes('style/bold')?'bold':undefined,'font-style':run.styles.some(s=>s.includes('italic'))?'italic':undefined,
-                      'text-decoration':run.styles.includes('style/underline')?'underline':undefined}}>{run.text}</span>}</For></p>}</For></div>
-                  </Show>}>
-                  <Show
-                    when={passive()}
-                    fallback={
-                      <ParagraphOccurrence
-                        host={host}
-                        slot={p.id}
-                        sourceId={target().documentId}
-                        placement={pk}
-                        passive={false}
-                      />
-                    }
-                  >
-                    <ParagraphOccurrence
-                      host={host}
-                      slot={p.id}
-                      sourceId={target().documentId}
-                      placement={pk}
-                      passive={true}
-                    />
-                  </Show></Show>
-                )}
-              </Show>
-            </div>
-          </Show>
+          {body()}
         </article>
       </Show>
     );
   };
+  if (props.surface) {
+    const surface = props.surface;
+    const [replacementOwner, pickOwner] = createSignal(ownerId);
+    const [replacementId, pickDefinition] = createSignal('');
+    const definitions = createMemo(() => {
+      if (!choosingPlacement()) return [];
+      structure();
+      const doc = host.source(replacementOwner());
+      return doc ? documentPortalLibrary(editor.repository.state.contents[doc.contentKey]?.payload.metadata)?.definitions ?? [] : [];
+    });
+    onMount(() => {
+      if (!owner()) void load(ownerId);
+    });
+    return (
+      <>
+        <Show
+          when={library()?.definitions.find((d) => d.id === surface.definitionId())?.id}
+          keyed
+          fallback={
+            <div class="portal-unavailable" role="status">
+              Portal definition unavailable.
+              <button onClick={() => void load(ownerId,undefined,true)}>Retry</button>
+              <button onClick={() => setChoosingPlacement(true)}>Relink placement</button>
+            </div>
+          }
+        >
+          {(id) => <Panel id={id} />}
+        </Show>
+        <Show when={choosingPlacement()}>
+          <section class="portal-relink" aria-label="Relink Portal placement">
+            <select
+              aria-label="Portal owner Document"
+              value={replacementOwner()}
+              onChange={(e) => {
+                pickOwner(e.currentTarget.value);
+                pickDefinition('');
+                void load(replacementOwner());
+              }}
+            >
+              <For each={host.documents()}>{(d) => <option value={d.id}>{d.title}</option>}</For>
+            </select>
+            <select
+              aria-label="Replacement Portal"
+              value={replacementId()}
+              onChange={(e) => pickDefinition(e.currentTarget.value)}
+            >
+              <option value="">Choose Portal</option>
+              <For each={definitions()}>{(d) => <option value={d.id}>{d.title}</option>}</For>
+            </select>
+            <button
+              disabled={!definitions().some((d) => d.id === replacementId())}
+              onClick={() => {
+                if (!composeGuard()) return;
+                setChoosingPlacement(false);
+                surface.relink(replacementOwner(), replacementId());
+              }}
+            >
+              Apply relink
+            </button>
+            <button onClick={() => setChoosingPlacement(false)}>Cancel</button>
+          </section>
+        </Show>
+        <Show when={notice()}>
+          <p role="status">{notice()}</p>
+        </Show>
+      </>
+    );
+  }
   return (
     <section ref={(el) => (layer = el)} class="flint-portals" aria-label="Document Portals">
       <button
@@ -810,7 +983,7 @@ export function FlintPortals(props: { host: PortalHost }) {
                     Rename cluster
                   </button>
                 </Show>
-                <button
+                <Show when={!host.place}><button
                   onClick={() => {
                     setHidden(new Set<string>());
                     setManager(false);
@@ -825,7 +998,7 @@ export function FlintPortals(props: { host: PortalHost }) {
                   }}
                 >
                   Hide cluster
-                </button>
+                </button></Show>
               </div>
               <fieldset disabled={host.readOnly()}>
                 <legend>{relink() ? 'Relink Portal' : 'Add a whole block'}</legend>
@@ -885,6 +1058,7 @@ export function FlintPortals(props: { host: PortalHost }) {
                 </select>
               </label>
               <div class="portal-inline">
+                <Show when={host.place}><button disabled={!picked()} onClick={()=>{host.place!(picked());setManager(false);}}>Place in this Space</button></Show>
                 <button
                   disabled={
                     !picked() ||
@@ -917,9 +1091,9 @@ export function FlintPortals(props: { host: PortalHost }) {
       </Show>
       <For
         each={
-          cluster()
+          !host.place && cluster()
             ?.members.map((m) => m.portalId)
-            .filter((id) => !hidden().has(id)) ?? []
+            .filter((id) => !hidden().has(id)) || []
         }
       >
         {(id) => <Panel id={id} />}

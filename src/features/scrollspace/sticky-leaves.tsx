@@ -33,6 +33,7 @@ export function StickyLeaves(p: {
   session: RetainedDocumentSession;
   note: StickyPresentation;
   scale(): number;
+  inert?: boolean;
   bookmark(): string | undefined;
   remember(id: string): void;
 }) {
@@ -197,7 +198,7 @@ export function StickyLeaves(p: {
           style={{ height: finite() ? current()!.bottom - current()!.top + 'px' : undefined }}
         >
           <div
-            class="sticky-content"
+            class="sticky-content" inert={p.inert}
             data-native-passive={view.passive ? '' : undefined}
             ref={content}
             style={{ transform: finite() ? 'translateY(-' + current()!.top + 'px)' : undefined }}

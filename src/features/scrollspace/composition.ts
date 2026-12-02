@@ -151,7 +151,7 @@ export function resolveMembers(group: Group, rows: BodyRow[]) {
 export function withComposition(m: SpaceManifest, c: Composition, surfaces = m.surfaces): SpaceManifest {
   return {
     ...m,
-    schemaVersion: m.schemaVersion === 6 ? 6 : 5,
+    schemaVersion: m.schemaVersion >= 6 ? m.schemaVersion : 5,
     tethers: m.tethers ?? [],
     composition: c,
     surfaces,

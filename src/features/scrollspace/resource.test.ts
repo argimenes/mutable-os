@@ -106,3 +106,32 @@ it('migrates a single authored paper without publishing and independently histor
   ])
     expect(() => decodeSpace(invalid)).toThrow();
 });
+
+it('keeps independent Portal placements and their occurrence identities through relink, removal and Undo', () => {
+  const space = spaceSession(newSpace('Study', 'owner', 'owner.ink'));
+  const first = space.placePortal('source', 'definition', 75, 120);
+  const second = space.placePortal('source', 'definition', 25, 310);
+  expect(first).not.toBe(second);
+  const m = space.state();
+  expect(decodeSpace(JSON.parse(JSON.stringify(m)))).toEqual(m);
+  const portal = m.surfaces[1];
+  for (const patch of [
+    { portalId: '' },
+    { ref: 'missing' },
+    { presentation: { mode: 'unfurled' } },
+    { section: 'paper-section' },
+  ])
+    expect(() => decodeSpace({ ...m, surfaces: [{ ...portal, ...patch }] })).toThrow();
+  expect(() => decodeSpace({ ...m, schemaVersion: 6 })).toThrow();
+  space.relinkPortal(first, 'source', 'replacement');
+  expect(space.state().surfaces.find((s) => s.id === second)?.portalId).toBe('definition');
+  space.remove(first);
+  space.undo();
+  expect(space.state().surfaces.find((s) => s.id === first)).toMatchObject({
+    portalId: 'replacement',
+    x: 75,
+    y: 120,
+  });
+  space.undo();
+  expect(space.state()).toEqual(m);
+});

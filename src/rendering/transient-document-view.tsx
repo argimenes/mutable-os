@@ -1,3 +1,4 @@
+import { PaperDetailContext } from './block-render-geometry';
 import { createScrollspace } from "../features/scrollspace/presentation";
 import { Show, createSignal, createEffect, onCleanup, onMount, untrack } from "solid-js";
 import type { PlacementKey } from "../block-tree/types";
@@ -128,6 +129,8 @@ export function TransientDocumentView(props: {
   const spatial = (props.flint || props.space) && editor.features.scrollspace && session
     ? createScrollspace(editor, session, parent.coordinates, props.space, props.openFlint) : undefined;
   if (spatial && props.registerScrollspace) onCleanup(props.registerScrollspace(spatial));
+  const rendering = spatial && editor.features.scrollGeometricRendering && (props.space || !editor.features.persistentScrollspace)
+    ? { detail:spatial.detail, active:spatial.active } : undefined;
   const coordinates = props.contentCoordinates ?? spatial?.coordinates ?? parent.coordinates;
   const [released, releasePaper] = createSignal(false);
   const manager = editor.windowManager,
@@ -229,7 +232,7 @@ export function TransientDocumentView(props: {
           spatial?.attach(host);
           onMount(() => onCleanup(editor.pointerSpotlight.mount(host, () => coordinates?.scale() ?? 1)));
         }}>
-        {spatial ? <div class="scrollspace-world"><div class="scrollspace-paper" ref={spatial.paper}>{spatial.handle()}{content()}</div></div> : content()}
+        {spatial ? <div class="scrollspace-world"><div class="scrollspace-paper" ref={spatial.paper}>{spatial.handle()}<PaperDetailContext.Provider value={rendering}>{content()}</PaperDetailContext.Provider></div></div> : content()}
       </div>
       {spatial?.controls()}
     </section>

@@ -104,7 +104,7 @@ export function createTetherDesk(h: Host) {
     generation++;
   });
   function save(label: string, rows: Tether[]) {
-    h.space.change(label, { ...h.space.state(), schemaVersion: h.space.state().schemaVersion === 6 ? 6 : h.space.state().composition ? 5 : 4, tethers: rows });
+    h.space.change(label, { ...h.space.state(), schemaVersion: h.space.state().schemaVersion >= 5 ? h.space.state().schemaVersion : 4, tethers: rows });
   }
   function edit(id: string, patch: Partial<Tether>, name: string) {
     if (byId().has(id))
@@ -313,7 +313,7 @@ export function createTetherDesk(h: Host) {
   function binding(t: Tether, side: Side) {
     const ep = t[side],
       s = chooseOccurrence(ep, h).surface;
-    if (!s) return;
+    if (!s || s.type==='portal') return;
     edit(
       t.id,
       {
@@ -755,7 +755,7 @@ export function createTetherDesk(h: Host) {
                           Reveal {side.toUpperCase()}
                         </button>
                         <button onClick={() => beginRelink(get(), side)}>Relink {side.toUpperCase()}</button>
-                        <button onClick={() => binding(get(), side)}>
+                        <button disabled={chooseOccurrence(get()[side],h).surface?.type==='portal'} onClick={() => binding(get(), side)}>
                           {get()[side].binding === 'logical'
                             ? 'Bind to occurrence'
                             : 'Bind to logical target'}

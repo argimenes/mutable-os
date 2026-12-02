@@ -37,7 +37,7 @@ export function createResearchDesk(
     Object.fromEntries(overlays.map((k) => [k, true])) as Record<(typeof overlays)[number], boolean>,
   );
   const level = () =>
-    mode() === 'Auto' ? (h.zoom() >= 0.5 ? 'Textual' : h.zoom() >= 0.28 ? 'Structural' : 'Semantic') : mode();
+    mode() === 'Auto' ? (e.features.scrollGeometricRendering || h.zoom() >= 0.5 ? 'Textual' : h.zoom() >= 0.28 ? 'Structural' : 'Semantic') : mode();
   const [summaries, cache] = createStore<Record<string, Summary | undefined>>({});
   const requests = new Map<string, number>();
   const life = new AbortController();
@@ -163,7 +163,7 @@ export function createResearchDesk(
     if (!idx.byDoc.size) return [];
     for (const id of h.visible()) {
       const s = h.records().get(id);
-      if (s) for (const w of idx.whole.get(h.source(s)) ?? []) set.add(w);
+      if (s && s.type !== 'portal') for (const w of idx.whole.get(h.source(s)) ?? []) set.add(w);
     }
     for (const w of mountedMarkers()) if (idx.visits.has(w)) set.add(w);
     return [...set];
@@ -295,7 +295,7 @@ export function createResearchDesk(
       h
         .visible()
         .map((id) => h.records().get(id)!)
-        .filter((s) => s && !s.note)
+        .filter((s) => s && !s.note && s.type !== 'portal')
         .map((s) => [h.source(s), s]),
     );
     const links = new Map<string, string>(),
@@ -360,8 +360,8 @@ export function createResearchDesk(
     const ticket = ++serial,
       valid = () => ticket === serial && !life.signal.aborted;
     const s =
-      [...h.records().values()].find((s) => h.source(s) === id && !s.note && !s.section) ??
-      [...h.records().values()].find((s) => h.source(s) === id);
+      [...h.records().values()].find((s) => h.source(s) === id && !s.note && !s.section && s.type !== 'portal') ??
+      [...h.records().values()].find((s) => h.source(s) === id && s.type !== 'portal');
     if (!s) {
       d.status('Unavailable source');
       return;
