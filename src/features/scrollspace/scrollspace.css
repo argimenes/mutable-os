@@ -298,7 +298,7 @@
 .scroll-header-space {flex:1 1 auto;min-width:0}
 .scroll-history,.scroll-save {display:flex;align-items:center}
 .scroll-history {gap:1px;border-inline-end:1px solid var(--scroll-border);padding-right:6px;margin-right:3px}
-.persistent-space :is(.space-header,.scroll-context,.scroll-palette,.scroll-statusbar,.scroll-inspector,.scroll-map-popover) .scroll-action,
+.persistent-space :is(.space-header,.scroll-palette,.scroll-statusbar,.scroll-inspector,.scroll-map-popover) .scroll-action,
 .persistent-space .scroll-statusbar>button {
   display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:32px;height:32px;padding:0 6px;box-sizing:border-box;
   border:0;border-radius:4px;background:transparent;color:var(--scroll-ink);font:500 12px/1.1 system-ui,sans-serif;white-space:nowrap;cursor:pointer;
@@ -306,7 +306,7 @@
 .persistent-space .scroll-action svg {width:18px;height:18px;stroke-width:1.65;flex:none}
 .persistent-space .scroll-action:not(:disabled):hover,.persistent-space .scroll-popover button:hover,.scroll-inspector nav button:hover {background:var(--scroll-hover)}
 .persistent-space .scroll-action:is([aria-expanded=true],[aria-pressed=true]) {background:var(--scroll-hover);color:var(--scroll-accent)}
-.persistent-space :is(.space-header,.scroll-palette,.scroll-inspector,.scroll-statusbar,.scroll-context,.scroll-map-popover) :focus-visible {outline:2px solid var(--scroll-selection);outline-offset:-2px}
+.persistent-space :is(.space-header,.scroll-palette,.scroll-inspector,.scroll-statusbar,.scroll-map-popover) :focus-visible {outline:2px solid var(--scroll-selection);outline-offset:-2px}
 .persistent-space .scroll-action:disabled {cursor:default;opacity:.38}
 .scroll-disclosure {position:relative;min-width:0}
 .scroll-space-choice>.scroll-action {flex-direction:row-reverse}
@@ -321,7 +321,7 @@
 .scroll-save-status {display:flex;align-items:center;gap:5px;margin-inline:4px;color:var(--scroll-muted);font-size:11px;white-space:nowrap}
 .scroll-save-status::before {content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--scroll-selection)}
 .scroll-save-status:is([data-space-dirty=true],[data-source-dirty=true])::before {background:#986524}
-.scroll-popover,.scroll-map-popover,.scroll-palette,.scroll-context,.space-bench .composition-panel {
+.scroll-popover,.scroll-map-popover,.scroll-palette,.space-bench .composition-panel {
   background:var(--scroll-panel);border:1px solid var(--scroll-border);border-radius:7px;box-shadow:var(--scroll-panel-shadow);box-sizing:border-box;
 }
 .scroll-popover {position:absolute;top:calc(100% + 6px);right:0;z-index:25;min-width:175px;padding:6px;display:grid;gap:2px;max-height:min(370px,65cqh);overflow:auto}
@@ -343,13 +343,13 @@
 .space-desk:is([data-tool=scissors],[data-tool=composition]) .block-selection-handle {opacity:.85}
 .persistent-space[data-reading=true] .space-sheet :is(.block-selection-handle,.block-handle-portal,.space-resize,header button) {visibility:hidden}
 .space-desk[data-tool=pan] .space-camera,.space-desk[data-tool=pan] .space-camera * {cursor:grab}
-.scroll-palette,.scroll-context {position:absolute;z-index:3;display:flex;align-items:center;gap:2px;padding:4px}
+.scroll-palette {position:absolute;z-index:3;display:flex;align-items:center;gap:2px;padding:4px}
 .scroll-palette {left:14px;top:14px;width:44px;flex-direction:column;max-height:calc(100% - 28px);overflow:auto}
 .scroll-palette hr {width:22px;border:0;border-top:1px solid var(--scroll-border);margin:3px 0}
 .persistent-space .scroll-palette .scroll-action {flex:none;width:34px;height:34px}
 .persistent-space .scroll-palette .scroll-action[aria-pressed=true] {background:var(--scroll-accent);color:#fff}
-.scroll-context {bottom:14px;left:14px}
-.scroll-context .scroll-popover {bottom:calc(100% + 8px);top:auto;left:0;right:auto}
+.scroll-disclosure.scroll-surface-menu {position:absolute;inset:auto;width:min(180px,calc(100% - 8px));min-width:0;max-height:calc(50% - 8px)}
+.space-sheet>header .scroll-close-surface {opacity:1}
 .scroll-inspector {display:flex;flex-direction:column;flex:0 0 clamp(280px,28%,330px);width:320px;min-height:0;min-width:0;box-sizing:border-box;border-left:1px solid var(--scroll-border);background:var(--scroll-panel);color:var(--scroll-ink);z-index:4}
 .scroll-inspector>header,.scroll-map-popover>header {display:flex;align-items:center;justify-content:space-between;padding:7px 12px;font:600 16px Georgia,serif}
 .scroll-inspector>nav {display:flex;justify-content:space-around;gap:0;border-block:1px solid var(--scroll-border);padding-inline:5px}
@@ -387,7 +387,6 @@
   .persistent-space .research-panel {width:min(280px,85%)}
 }
 .reactive-window__header:has(~ .reactive-window__content .persistent-space) {box-sizing:border-box;align-items:center;min-height:30px;padding-block:3px}
-.scroll-context>span {padding-inline:5px;color:var(--scroll-muted);font-size:12px}
 .space-status button {color:inherit;background:transparent;border:0;cursor:pointer}
 
 .scroll-active-trail::after {content:"";width:5px;height:5px;border-radius:50%;background:var(--scroll-brass)}

@@ -1,3 +1,4 @@
+import { scrollSurfaceAction } from './qualify-scroll-controls.mjs';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { writeFile, readFile } from 'node:fs/promises';
@@ -463,7 +464,9 @@ async function qualifyCounts({ page, desk, root, base, stored, output, open, fra
   await camera.focus();
   await frame();
   assert.equal(await note.count(), 0);
-  await desk.getByRole('button', { name: 'Open in Flint', exact: true }).click();
+  await desk.getByRole('button', {name:'Fit',exact:true}).click();
+  await desk.getByRole('button', {name:'Fit Document',exact:true}).click();
+  await scrollSurfaceAction(desk, 'Open in Flint');
   const flint = page.locator('.flint-application:not(.space-stage)').last();
   const target = stored.surfaces.find((s) => s.note).note.noteId;
   await flint

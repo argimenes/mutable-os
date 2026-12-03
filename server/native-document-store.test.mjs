@@ -3,7 +3,7 @@ import express from 'express';
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
-import { createNativeDocumentStoreRouter } from './native-document-store.mjs';
+import { createNativeDocumentStoreRouter, workingFolderRouter } from './native-document-store.mjs';
 import { createDocumentStoreRouter } from './document-store';
 import { createWorkspaceStoreRouter } from './workspace-store';
 import { decodeNative, nativeText } from '../src/persistence/native-resource';
@@ -224,4 +224,38 @@ it('browses and reads selected materials without discovery, private metadata acc
    expect((await f.get(action)).ok).toBe(false);
  }
  expect(await fs.readdir(dir)).toEqual(before);
+});
+
+
+it('lists a configured folder before establishment and fences reads when that folder changes', async () => {
+ const root = await fs.mkdtemp(path.join(os.tmpdir(),'scroll-working-folder-'));
+ cleanup.push(() => fs.rm(root,{recursive:true,force:true}));
+ const folder = path.join(root,'Letters');
+ await fs.mkdir(folder);
+ await fs.mkdir(path.join(folder,'Drafts'));
+ await fs.writeFile(path.join(folder,'Letter.ink'),'original bytes');
+ await fs.symlink(root,path.join(folder,'outside'));
+ let configured = {path:folder,id:'letters',vault:'.'};
+ const app = express();
+ app.use(workingFolderRouter(() => configured));
+ const server = app.listen(0,'127.0.0.1');
+ await new Promise(resolve => server.once('listening',resolve));
+ cleanup.push(() => new Promise(resolve => server.close(resolve)));
+ const base = 'http://127.0.0.1:' + server.address().port;
+ const descriptor = await (await fetch(base)).json();
+ expect(descriptor.Data.name).toBe('Letters');
+ const headers = {'X-Scroll-Folder':descriptor.Data.scope};
+ const get = suffix => fetch(base + suffix,{headers});
+ expect((await fetch(base + '/files')).status).toBe(409);
+ const listing = (await (await get('/files?folder=.')).json()).Data;
+ expect(listing.enriched).toBe(false);
+ expect(listing.entries.map(e=>e.name).sort()).toEqual(['Drafts','Letter.ink']);
+ expect(await (await get('/material?folder=.&filename=Letter.ink')).text()).toBe('original bytes');
+ for(const subdir of ['..','.mutable','outside']) expect((await get('/files?folder=' + subdir)).ok).toBe(false);
+ expect((await get('/material?folder=.&filename=..%2Fsecret.txt')).ok).toBe(false);
+ expect(await fs.readdir(folder)).not.toContain('.mutable');
+ configured = {path:root,id:'other',vault:'.'};
+ expect((await get('/files')).status).toBe(409);
+ configured = undefined;
+ expect((await (await fetch(base)).json()).Data).toBeNull();
 });

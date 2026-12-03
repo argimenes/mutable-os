@@ -10,6 +10,7 @@ import path from 'node:path';
 import { ManagedPair, hash } from '../src/persistence/managed-pair.mjs';
 import { installNativeKnowledgeRoutes } from './native-knowledge-routes.mjs';
 import { NativeVaultStore } from './native-vault-store.mjs';
+import { SpaceSourceInventory } from './space-source-inventory.mjs';
 import { VaultListingCache } from './vault-listing-cache.mjs';
 import { featureFlags } from '../src/configuration';
 import { decodeNative } from '../src/persistence/native-resource';
@@ -20,9 +21,107 @@ const LIMIT = 20 * 1024 * 1024;
 const fail = (message, status = 409) => { throw Object.assign(new Error(message), { status }); };
 const read = async file => { try { const s = await fs.lstat(file); if (!s.isFile() || s.isSymbolicLink() || s.size > LIMIT) fail('Expected a bounded regular file', 400); return await fs.readFile(file); } catch(e) { if(e.code !== 'ENOENT') throw e; } };
 const fields = (v, names) => v && typeof v === 'object' && !Array.isArray(v) && Object.keys(v).length === names.length && Object.keys(v).every(k => names.includes(k));
+// Shared by the managed desktop and the read-only standalone working folder.
+function materialReader(vault, allowNative = false) {
+  const router = Router();
+  const folderOf = (value) => {
+    const folder = value ?? '.';
+    if (
+      typeof folder !== 'string' ||
+      (folder !== '.' && folder.split('/').some((part) => !part || part.startsWith('.')))
+    )
+      fail('Choose a visible folder', 400);
+    return folder;
+  };
+  const error = (res, e) =>
+    res.status(e.status ?? (e.code === 'ENOENT' ? 404 : 400)).json({ Success: false, Error: e.message });
+  router.get('/files', async (req, res) => {
+    try {
+      const folder = await vault.resolve(folderOf(req.query.folder));
+      const rows = await fs.readdir(folder, { withFileTypes: true });
+      const entries = rows
+        .filter(
+          (e) =>
+            !e.name.startsWith('.') && (e.isDirectory() || e.isFile()) && !isDerivedMarkdownName(e.name),
+        )
+        .map((e) => ({ name: e.name, directory: e.isDirectory() }));
+      res
+        .set('Cache-Control', 'no-store')
+        .json({
+          Success: true,
+          Data: { entries, enriched: rows.some((e) => e.name === '.mutable' && e.isDirectory()) },
+        });
+    } catch (e) {
+      error(res, e);
+    }
+  });
+  router.get('/material', async (req, res) => {
+    try {
+      const folder = folderOf(req.query.folder),
+        filename = req.query.filename;
+      if (
+        typeof filename !== 'string' ||
+        filename.startsWith('.') ||
+        /[\\/\0]/.test(filename) ||
+        isDerivedMarkdownName(filename) ||
+        !(
+          (allowNative && isNativeDocumentName(filename)) ||
+          /\.(txt|md|csv|log|pdf|png|jpe?g|gif|webp|avif|mp3|wav|ogg|m4a|mp4|webm|mov)$/i.test(filename)
+        )
+      )
+        fail('Unsupported material', 400);
+      await vault.resolve(folder);
+      const bytes = await vault.read(path.posix.join(folder, filename));
+      res
+        .set({
+          'Content-Type': 'application/octet-stream',
+          'Cache-Control': 'no-store',
+          'X-Content-Type-Options': 'nosniff',
+        })
+        .send(bytes);
+    } catch (e) {
+      error(res, e);
+    }
+  });
+  return router;
+}
+
+export function workingFolderRouter(configured) {
+  const router = Router();
+  let cached;
+  router.use(async (req, res, next) => {
+    try {
+      const choice = await configured();
+      if (!choice) {
+        if (req.path === '/')
+          return res.set('Cache-Control', 'no-store').json({ Success: true, Data: null });
+        fail('Working folder unavailable.', 409);
+      }
+      const stat = await fs.lstat(choice.path, { bigint: true });
+      if (!stat.isDirectory() || stat.isSymbolicLink()) fail('Working folder unavailable.', 409);
+      const scope = hash(JSON.stringify([choice.path, choice.id, String(stat.dev), String(stat.ino)]));
+      if (req.method === 'GET' && req.path === '/')
+        return res
+          .set('Cache-Control', 'no-store')
+          .json({ Success: true, Data: { scope, name: path.basename(choice.path) } });
+      if (req.header('X-Scroll-Folder') !== scope)
+        fail('The working folder changed. Reopen Add to Space.', 409);
+      if (cached?.scope !== scope)
+        cached = {
+          scope,
+          reader: materialReader(new NativeVaultStore({ root: choice.path, readOnly: true }), true),
+        };
+      cached.reader(req, res, next);
+    } catch (e) {
+      res.status(e.status ?? 409).json({ Success: false, Error: e.message });
+    }
+  });
+  return router;
+}
 export function createNativeDocumentStore({root, readOnly = false, fault = async () => {}, nativeDiscoveryWorker = true, vaultDiscoveryCache = featureFlags.vaultDiscoveryCache, coordinate = action => action(), establishVault, defaultVault}) {
  const vault = new NativeVaultStore({root,readOnly,fault,nativeDiscoveryWorker});
  const listings = new VaultListingCache(vault);
+ const spaceSources = new SpaceSourceInventory(vault);
  const recognizedStore=new RecognizedDocumentStore(vault);
  const router = Router(); router.use(json({limit:'32mb'}));
  const directory = async folder => {
@@ -54,29 +153,13 @@ export function createNativeDocumentStore({root, readOnly = false, fault = async
  const route = (method,name,action) => router[method](name,async(req,res)=>{try{const execute=()=>action(req,res);res.json({Success:true,Data:await (writes.has(name)?coordinate(execute):execute())});}catch(e){res.status(e.status??(e.conflict?409:e.code==='ENOENT'?404:500)).json({Success:false,Error:e.message,PublicationStarted:!!req.nativePublicationStarted||!!e.relocationStarted});}});
  installNativeKnowledgeRoutes(route,vault);
  const writable=()=>{if(readOnly)fail('Server Documents are read-only. Paired Save requires a writable managed server store.',403);};
- const publicFolder=async folder=>{
-  if(typeof folder!=='string'||folder!=='.'&&folder.split('/').some(part=>!part||part.startsWith('.')))fail('Choose a visible folder',400);
-  return directory(folder);
- };
- // One directory read, with the same root/session and symlink confinement as native Open.
- route('get','/files',async req=>{
-  const folder=await publicFolder(req.query.folder??'.');
-  const rows=await fs.readdir(folder,{withFileTypes:true});
-  return {entries:rows.filter(e=>!e.name.startsWith('.')&&(e.isDirectory()||e.isFile())&&!isDerivedMarkdownName(e.name))
-    .map(e=>({name:e.name,directory:e.isDirectory()})),enriched:rows.some(e=>e.name==='.mutable'&&e.isDirectory())};
- });
- router.get('/material',async(req,res)=>{
-  try{
-   const {folder,filename}=req.query;
-   await publicFolder(folder);
-   if(typeof filename!=='string'||filename.startsWith('.')||/[\\/\0]/.test(filename)||!/(?:\.txt|\.md|\.csv|\.log|\.pdf|\.png|\.jpe?g|\.gif|\.webp|\.avif|\.mp3|\.wav|\.ogg|\.m4a|\.mp4|\.webm|\.mov)$/i.test(filename)||isDerivedMarkdownName(filename))fail('Unsupported material',400);
-   const bytes=await vault.read(path.posix.join(folder,filename));
-   res.set({'Content-Type':'application/octet-stream','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}).send(bytes);
-  }catch(e){res.status(e.status??(e.code==='ENOENT'?404:400)).json({Success:false,Error:e.message});}
- });
+ router.use(materialReader(vault));
  route('get','/list',async req=>{const dir=await directory(req.query.folder??'.');return {files:(await fs.readdir(dir,{withFileTypes:true})).filter(e=>e.isFile()&&!e.name.startsWith('.')&&!isDerivedMarkdownName(e.name)&&(isNativeDocumentName(e.name)||e.name.endsWith('.md'))).map(e=>e.name).sort(),readOnly};});
  route('post','/collection/inventory',async (req,res)=>{if(!featureFlags.documentInterchange)fail('Document interchange is disabled',403);await directory(req.body.folder);const controller=new AbortController();const closed=()=>{if(!res.writableEnded)controller.abort();};res.once('close',closed);try{return {entries:await collectionInventory(vault,req.body.folder,controller.signal),readOnly};}finally{res.off('close',closed);}});
- route('get','/vault/default',async()=>({vault:defaultVault}));
+ route('get','/vault/default',async()=>{
+  const folder = path.resolve(root,defaultVault ?? '.');
+  return {vault:defaultVault,name:path.basename(folder),scope:hash(folder)};
+ });
  route('post','/vault/establish',async req=>{
   const root=await directory(req.body.vault);
   if(establishVault)return establishVault(req.body.vault);
@@ -85,7 +168,10 @@ export function createNativeDocumentStore({root, readOnly = false, fault = async
  });
  route('post','/vault/discover',async (req,res)=>{
   const controller=new AbortController(),closed=()=>{if(!res.writableEnded)controller.abort();};res.once('close',closed);
-  try{return await vault.discoverShared(req.body.vault,{signal:controller.signal});}finally{res.off('close',closed);}
+  try{
+   if(req.body.spaceSources !== undefined) return await spaceSources.resolve(req.body.vault,req.body.spaceSources,controller.signal);
+   return await vault.discoverShared(req.body.vault,{signal:controller.signal});
+  }finally{res.off('close',closed);}
  });
  route('post','/vault/browse',async (req,res)=>{
   const mode=req.body.mode??'cached';if(!['cached','reconcile','verify'].includes(mode))fail('Invalid listing mode',400);

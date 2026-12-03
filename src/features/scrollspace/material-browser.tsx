@@ -14,7 +14,7 @@ import {
   filePickers,
   folderUpload,
   formatOf,
-  managedDirectory,
+  type WorkingFolder,
   prefer,
   preference,
   remember,
@@ -27,7 +27,7 @@ type Scope = 'folder' | 'descendants' | 'locations';
 
 export function MaterialBrowser(props: {
   files: MaterialFiles;
-  managedRoot?: () => Promise<string>;
+  workingFolder(signal: AbortSignal): Promise<WorkingFolder | undefined>;
   search: boolean;
   initial?: MaterialEntry[];
   indexStatus?: string;
@@ -43,8 +43,11 @@ export function MaterialBrowser(props: {
 }) {
   const files = props.files;
   const [managed, setManaged] = createSignal<MaterialEntry>();
+  const [lastTrail, setLastTrail] = createSignal<MaterialEntry[]>();
+  let folderScope: string | undefined;
+  let successfulTrail: MaterialEntry[] | undefined;
   const recent: MaterialEntry = { key: 'recent', name: 'Recent', path: 'Recent', directory: true };
-  const [history, trail] = createSignal<MaterialEntry[]>([files.last ?? recent]),
+  const [history, trail] = createSignal<MaterialEntry[]>([recent]),
     [prior, backlog] = createSignal<MaterialEntry[][]>([]);
   const current = () => history().at(-1)!;
   const [query, search] = createSignal(''),
@@ -70,6 +73,7 @@ export function MaterialBrowser(props: {
   let listing: AbortController | undefined,
     userNavigated = false;
   const cached = new Map<string, MaterialEntry[]>();
+  const directoryTrails = new Map<string, MaterialEntry[]>();
   const generation = () => {
     cached.clear();
     refresh((v) => v + 1);
@@ -98,24 +102,27 @@ export function MaterialBrowser(props: {
     userNavigated = true;
     if (record) backlog((v) => [...v.slice(-29), history()]);
     previewGeneration++;
+    search('');
     trail(path);
-    files.last = path.at(-1);
     showPreview('');
     tell('');
-    const base = path[0];
-    if (base.handle) {
-      void remember('last-folder', base.handle);
-      prefer('last-folder', true);
-    }
   }
-  async function openFolder(startIn?: string) {
+  function rememberFolder(path: MaterialEntry[]) {
+    successfulTrail = path;
+    if (!folderScope || files.last?.trail === path) return;
+    files.last = { scope: folderScope, trail: path };
+    setLastTrail(path);
+    // FileList uploads are session-only. Persist grants and logical paths, never file bytes.
+    if (!path[0].children) void remember('last-trail:' + folderScope, path);
+  }
+  async function openFolder() {
     try {
       const picker = filePickers().showDirectoryPicker;
       if (!picker) {
         folderInput.click();
         return;
       }
-      const h = await picker({ mode: 'read', ...(startIn ? { startIn } : {}), id: 'scroll-materials' });
+      const h = await picker({ mode: 'read', id: 'scroll-materials' });
       if (!life.signal.aborted) navigate([await files.registerFolder(h)]);
     } catch (e) {
       if ((e as Error).name !== 'AbortError') tell(String(e));
@@ -145,33 +152,39 @@ export function MaterialBrowser(props: {
     dialog.show();
     if (props.search) input.focus();
     else queueMicrotask(() => rowList.focus());
-    if (props.managedRoot)
-      void props
-        .managedRoot()
-        .then((root) => {
-          if (life.signal.aborted) return;
-          const folder = managedDirectory(root);
-          setManaged(folder);
-          if (!userNavigated && !files.last) trail([folder]);
-        })
-        .catch((e) => {
-          if (!life.signal.aborted)
-            tell('Current folder unavailable. Choose files or another folder. ' + String(e));
-        });
+    void (async () => {
+      let working: WorkingFolder | undefined;
+      try {
+        working = await props.workingFolder(life.signal);
+      } catch (e) {
+        if (!life.signal.aborted) tell('Working folder unavailable. ' + (e as Error).message);
+      }
+      if (life.signal.aborted) return;
+      folderScope = working?.scope ?? 'external';
+      if (successfulTrail) rememberFolder(successfulTrail);
+      if (working) {
+        setManaged(working.root);
+        if (!userNavigated) trail([working.root]);
+      }
+      let previous =
+        files.last?.scope === folderScope
+          ? files.last.trail
+          : await remembered<MaterialEntry[]>('last-trail:' + folderScope);
+      // Migrate the older bookmark only when the user already granted access.
+      if (!previous && preference('last-folder', false)) {
+        const handle = await remembered('last-folder');
+        if (handle && (await handle.queryPermission?.({ mode: 'read' })) === 'granted') {
+          previous = [await files.registerFolder(handle)];
+        }
+      }
+      if (life.signal.aborted || !previous?.length || userNavigated) return;
+      setLastTrail(previous);
+      if (!working) trail(previous);
+    })();
     onCleanup(() => {
       dialog.close();
       if (trigger?.isConnected) trigger.focus();
     });
-    if (!files.last && preference('last-folder', false))
-      void remembered('last-folder').then(async (h) => {
-        if (
-          h &&
-          (await h.queryPermission?.({ mode: 'read' })) === 'granted' &&
-          !userNavigated &&
-          !life.signal.aborted
-        )
-          navigate([await files.registerFolder(h)], false);
-      });
   });
   onCleanup(() => {
     life.abort();
@@ -179,6 +192,7 @@ export function MaterialBrowser(props: {
   });
   createEffect(() => {
     revision();
+    const path = history();
     const dir = current(),
       mode = scope(),
       q = query().trim().toLowerCase();
@@ -212,11 +226,18 @@ export function MaterialBrowser(props: {
             folder.key === 'recent'
               ? files.recent
               : (cached.get(folder.key) ?? (await enumerate(folder, signal)));
-          if (folder.key !== 'recent' && !signal.aborted) cached.set(folder.key, list);
+          if (folder.key !== 'recent' && !signal.aborted) {
+            cached.set(folder.key, list);
+            if (folder === dir && userNavigated) rememberFolder(path);
+          }
           signal.throwIfAborted();
+          const parents = folder === dir ? path : (directoryTrails.get(folder.key) ?? [folder]);
           for (const entry of list) {
             if (++visited > 20000) break;
-            if (q && mode !== 'folder' && entry.directory) pending.push(entry);
+            if (entry.directory) {
+              directoryTrails.set(entry.key, [...parents, entry]);
+              if (q && mode !== 'folder') pending.push(entry);
+            }
             if (!q || words.every((word) => entry.path.toLowerCase().includes(word))) out.push(entry);
           }
           if (i === 0 || i % 12 === 0) setRows([...out]);
@@ -274,14 +295,18 @@ export function MaterialBrowser(props: {
     }
     if (!life.signal.aborted) select(next);
   }
-  async function chooseFiles() {
+  async function chooseFiles(startIn?: string) {
     const picker = filePickers().showOpenFilePicker;
     if (!picker) {
       nativeInput.click();
       return;
     }
     try {
-      const hs = await picker({ multiple: true, id: 'scroll-files' });
+      const hs = await picker({
+        multiple: true,
+        id: startIn ? 'scroll-' + startIn : 'scroll-files',
+        ...(startIn ? { startIn } : {}),
+      });
       await append(hs.map((h) => ({ key: crypto.randomUUID(), name: h.name, path: h.name, handle: h })));
     } catch (e) {
       if ((e as Error).name !== 'AbortError') tell(String(e));
@@ -404,13 +429,31 @@ export function MaterialBrowser(props: {
       </div>
       <div class="scroll-file-columns">
         <aside aria-label="Locations">
-          <button onClick={() => navigate([recent])}>Recent</button>
           <Show when={managed()}>
-            <button onClick={() => navigate([managed()!])}>Current folder</button>
+            {(root) => (
+              <button
+                title="Default working folder"
+                aria-current={current().key === root().key ? 'location' : undefined}
+                onClick={() => navigate([root()])}
+              >
+                <IconFolder />
+                {root().name}
+              </button>
+            )}
           </Show>
-          <Show when={filePickers().showDirectoryPicker}>
+          <Show when={lastTrail()?.at(-1)?.key !== managed()?.key && lastTrail()}>
+            {(path) => (
+              <button title="Last browsed folder" onClick={() => navigate(path())}>
+                Last folder · {path().at(-1)!.name}
+              </button>
+            )}
+          </Show>
+          <button onClick={() => navigate([recent])}>Recent</button>
+          <Show when={filePickers().showOpenFilePicker}>
             {['Documents', 'Desktop', 'Downloads'].map((n) => (
-              <button onClick={() => void openFolder(n.toLowerCase())}>{n}…</button>
+              <button title={'Choose files in ' + n} onClick={() => void chooseFiles(n.toLowerCase())}>
+                {n}…
+              </button>
             ))}
           </Show>
           <button onClick={() => void openFolder()}>Choose folder…</button>
@@ -479,7 +522,11 @@ export function MaterialBrowser(props: {
                   }
                   aria-pressed={entry.directory ? undefined : has(entry)}
                   title={entry.path}
-                  onClick={() => (entry.directory ? navigate([...history(), entry]) : toggle(entry))}
+                  onClick={() =>
+                    entry.directory
+                      ? navigate(directoryTrails.get(entry.key) ?? [...history(), entry])
+                      : toggle(entry)
+                  }
                 >
                   {entry.directory ? <IconFolder /> : <IconFile />}
                   <span>
@@ -528,8 +575,7 @@ export function MaterialBrowser(props: {
                   <Show
                     when={
                       !pick.entry.managed ||
-                      (formatOf(pick.entry.name) !== 'native' &&
-                        !/\.(md|json)$/i.test(pick.entry.name))
+                      (formatOf(pick.entry.name) !== 'native' && !/\.(md|json)$/i.test(pick.entry.name))
                     }
                   >
                     <small>Linked original · Read-only</small>

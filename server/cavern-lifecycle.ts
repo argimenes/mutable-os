@@ -219,6 +219,11 @@ export function createCavernLifecycle(options: { stateFile?: string } = {}) {
     runtime.api(req, res, next);
   };
   return { router, middleware, current: () => current,
+    async workingFolder() {
+      await load();
+      const selected = current ?? preferences.recentCaverns.find(item => item.path === preferences.lastCavernPath);
+      return selected && {path:selected.path, id:selected.cavernGuid};
+    },
     attachments(session:string) {
       const selected=current,active=runtime,services=active?.attachmentServices();
       const check=()=>{if(!selected||!active||!services||switching||current!==selected||runtime!==active||session!==selected.session)throw Error('Attachment Vault/session changed. Reopen the Document.');};

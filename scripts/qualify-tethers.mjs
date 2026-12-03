@@ -1,3 +1,4 @@
+import { scrollSurfaceAction } from './qualify-scroll-controls.mjs';
 import assert from 'node:assert/strict';
 import { writeFile, readFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -553,7 +554,7 @@ export async function qualify({ page, url, root, source, output, base }) {
   await button('Save Space').click();
   await desk.locator('[data-space-dirty=false]').waitFor();
   assert.equal(JSON.parse(await readFile(filename)).tethers.at(-1).b.occurrenceId, 'far0');
-  await button('Open in Flint').click();
+  await scrollSurfaceAction(desk, 'Open in Flint');
   const flint = page.locator('.flint-application:not(.space-stage)').last();
   const ordinaryLeft = flint.getByRole('button', { name: 'Left margin', exact: true }).first(),
     ordinaryRight = flint.getByRole('button', { name: 'Right margin', exact: true }).first();

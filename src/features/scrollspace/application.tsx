@@ -1,4 +1,4 @@
-import {MaterialFiles,filePickers,preference,prefer,remember,remembered,type Grant} from './material-files';
+import {MaterialFiles,configuredWorkingFolder,managedDirectory,filePickers,preference,prefer,remember,remembered,type Grant} from './material-files';
 import {readPortable,writePortable,type PortableSpace} from './portable-space';
 import {useCurrentCavern} from '../../application/cavern-startup';
 import './marmoreal.css';
@@ -26,7 +26,7 @@ import { vaultPath, vaultContains, vaultLeaf, type VaultLocation, type VaultDisc
 import { nativeDocumentSession } from '../../persistence/native-session';
 import { RetainedDocumentHost } from '../../rendering/retained-document-view';
 import { TransientDocumentView, type DocumentViewBookmark } from '../../rendering/transient-document-view';
-import { useManagedWindowOwner } from '../../rendering/window-manager';
+import { useManagedWindowOwner, WindowMenuBar } from '../../rendering/window-manager';
 import { FlintPortals, type PortalHost, type SpatialPortal } from '../portals/flint-portals';
 import { portalBlockChoices, documentPortalLibrary, type PortalDefinition } from '../portals/model';
 import { portalStart, boundedMembers, boundedText } from '../portals/bounded';
@@ -315,7 +315,10 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
           }),
         );
       }
-      async function resolve(tab: Tab, signal: AbortSignal, ref = sourceRef(tab), discover = () => native.discoverVault(tab.root, signal)) {
+      function requestedSources(tab:Tab) {
+        return tab.space.state().resources.filter(r=>r.kind==='document').map(r=>({id:r.resourceId,hint:r.locationHint}));
+      }
+      async function resolve(tab: Tab, signal: AbortSignal, ref = sourceRef(tab), discover = () => native.resolveSpaceSources(tab.root, requestedSources(tab), signal)) {
         if (!ref) return;
         const id = ref.resourceId;
         const boundary = () => editor.repository.readCanonicalResourceBoundary(id);
@@ -366,6 +369,11 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
       function Shell(props: { instance: Instance }) {
         const owner = useManagedWindowOwner();
         const cavern=useCurrentCavern();
+        function workingFolder(signal:AbortSignal) {
+          const selected=cavern?.current();
+          if(selected) return Promise.resolve({root:managedDirectory('.',selected.name),scope:selected.cavernGuid});
+          return configuredWorkingFolder(standalone,signal);
+        }
         const recentKey='space-recents:'+(standalone?'browser':cavern?.current()?.cavernGuid??'default');
         type Recent={id:string;title:string;location?:VaultLocation;root?:string;portable?:boolean};
         const [recent,setRecent]=createSignal<Recent[]>([]);
@@ -523,6 +531,16 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
         let queue:Promise<unknown> = Promise.resolve();
         let admissions = new Map<string,Promise<string | undefined>>();
         let discovery: Promise<VaultDiscovery> | undefined;
+        let sourceLookup: {ids:Set<string>; work:ReturnType<typeof native.resolveSpaceSources>} | undefined;
+        function lookupSources(tab:Tab, id:string, signal:AbortSignal) {
+          if (!sourceLookup?.ids.has(id)) {
+            const sources=requestedSources(tab);
+            const work=native.resolveSpaceSources(tab.root,sources,signal);
+            sourceLookup={ids:new Set(sources.map(s=>s.id)),work};
+            void work.catch(()=>{if(sourceLookup?.work===work)sourceLookup=undefined;});
+          }
+          return sourceLookup.work;
+        }
         let controller = new AbortController();
         function discover(tab:Tab, refresh=false) {
           if(refresh || !discovery)discovery=native.discoverVault(tab.root,controller.signal);
@@ -567,7 +585,7 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
           const previous=untrack(()=>admittedRoots[ref.resourceId]);
           if(previous && !editor.repository.state.placements[previous])work=undefined;
           if(!work){
-            work=queue.then(()=>{signal.throwIfAborted();return resolve(tab,signal,ref,()=>discover(tab));});
+            work=queue.then(()=>{signal.throwIfAborted();return resolve(tab,signal,ref,()=>lookupSources(tab,ref.resourceId,signal));});
             pending.set(ref.resourceId,work);
             queue=work.then(pk=>{if(pk && !signal.aborted) setAdmittedRoot(ref.resourceId,pk);},()=>{pending.delete(ref.resourceId);});
           }
@@ -582,6 +600,7 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
           admissions=new Map();
           setAdmittedRoot(reconcile({}));
           discovery=undefined;
+          sourceLookup=undefined;
           setPlacements(new Map());
           untrack(() => {
             showSource(undefined);
@@ -885,7 +904,7 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
             if (event.key==='Escape' && !event.isComposing && shell.contains(event.target as Node)) {
               if(welcome()){begin();event.preventDefault();return;}
               if (chrome.menu()) {
-                const trigger=shell.querySelector<HTMLButtonElement>('.scroll-disclosure[data-expanded=true] > button');
+                const trigger=shell.querySelector<HTMLButtonElement>('.scroll-disclosure[data-expanded=true] > button[aria-expanded=true]');
                 chrome.open(''); trigger?.focus(); event.preventDefault(); event.stopImmediatePropagation(); return;
               }
               if (browsing() && active()) {browse(false); event.preventDefault(); return;}
@@ -952,7 +971,7 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
         });
         return (
           <section ref={shell} class="persistent-space" classList={{"marmoreal":arrival}} aria-label="Scroll application" data-reading={chrome.reading()} data-research-open={research?.opened()}>
-            <header class="space-header">
+            <WindowMenuBar application="scrollspace" class="space-header">
               <input hidden type="file" accept=".scroll" ref={spaceInput} onChange={e=>{const f=e.currentTarget.files?.[0];if(f)run(()=>admitPortable(f,undefined,restoreTarget()?.id));e.currentTarget.value='';}}/><strong class="scroll-brand"><img src={scrollIcon} alt=""/>Scroll</strong>
               <Disclosure chrome={chrome} label="Space menu" text={active() ? filename() || active()!.space.state().title : 'Spaces'} icon={<IconChevronDown/>} class="scroll-space-choice">
               <select
@@ -1028,7 +1047,7 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
                   <button disabled={!tab().space.redoLabel()} onClick={tab().space.redo}>Redo arrangement</button>
                 </div>}</Show>
               </Disclosure>
-            </header>
+            </WindowMenuBar>
             <Show when={browsing()}>
               <div class="space-library">
                 <h3>{choice() ? 'Choose an associated Space' : 'Space library'}</h3>
@@ -1145,10 +1164,11 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
                         />
                       )}
                     </Show>
-                    }><PopulatedSpace arrival={arrival} welcome={welcome()} placed={()=>{if(welcome())dismissWelcome();}} files={files} materialDialog={materialDialog()} acquire={acquire} closeMaterials={()=>{showMaterials(undefined);if(document.activeElement===document.body)focusCanvas();}} managedRoot={standalone?undefined:()=>ensureRoot(tab,controller.signal)} indexStatus={cavern?.status()}
+                    }><PopulatedSpace arrival={arrival} welcome={welcome()} placed={()=>{if(welcome())dismissWelcome();}} files={files} materialDialog={materialDialog()} acquire={acquire} closeMaterials={()=>{showMaterials(undefined);if(document.activeElement===document.body)focusCanvas();}} workingFolder={workingFolder} indexStatus={cavern?.status()}
                       selectedFile={async(location,signal,importMarkdown)=>{
                         const id=/\.json$/i.test(location.filename)&&!/\.mutable\.json$/i.test(location.filename)
-                          ?await native.openCompatible(location,tab.root,signal):await native.open(location,!!importMarkdown,signal,true);
+                          ?await native.openCompatible(location,cavern?.current()?'.':await native.defaultVault(signal)??'.',signal)
+                          :await native.open(location,!!importMarkdown,signal,true);
                         signal.throwIfAborted();
                         const boundary=editor.repository.readCanonicalResourceBoundary(id);
                         if(boundary.status!=='ready')throw Error('Document unavailable.');

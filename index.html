@@ -5,12 +5,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#000000" />
     <link rel="shortcut icon" type="image/ico" href="/src/assets/favicon.ico" />
-    <title>Solid App</title>    
+    <title>Mutable OS</title>
+    <style>
+      #mutable-startup { margin: 2rem; color: #20302d; font: 1rem system-ui, sans-serif; }
+    </style>
   </head>
   <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <noscript>Enable JavaScript to open Mutable.</noscript>
     <div id="root"></div>
-    <script src="/src/index.tsx" type="module"></script>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <div id="mutable-startup">
+      <p role="status">Opening Mutable…</p>
+      <button type="button" hidden>Reload Mutable</button>
+    </div>
+    <script type="module">
+      const startup = document.getElementById('mutable-startup');
+      import('/src/index.tsx').then(() => startup.remove()).catch(error => {
+        console.error('Mutable startup failed', error);
+        startup.querySelector('[role=status]').textContent = 'Mutable could not load. Reload to try again.';
+        const reload = startup.querySelector('button');
+        reload.hidden = false;
+        reload.onclick = () => window.location.reload();
+      });
+    </script>
+    <script async src="https://cdn.tailwindcss.com"></script>
   </body>
 </html>

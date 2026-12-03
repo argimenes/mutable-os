@@ -1,4 +1,4 @@
-import { scrollSave } from './qualify-scroll-controls.mjs';
+import { scrollSurfaceAction, scrollSave } from './qualify-scroll-controls.mjs';
 import assert from 'node:assert/strict';
 import { readFile, writeFile, copyFile, readdir, rename } from 'node:fs/promises';
 import { randomUUID, createHash } from 'node:crypto';
@@ -401,7 +401,7 @@ export async function qualify({ page, url, root, source, output, base }) {
   await stops.first().click();
   await panel.getByText('Retired Waypoint', { exact: true }).waitFor();
   await btn('Restore Waypoint').click();
-  await btn('Open in Flint').click();
+  await scrollSurfaceAction(desk, 'Open in Flint');
   const flint = page.locator('.flint-compact .reactive-standoff-flow').first();
   await flint.waitFor();
   await flint.evaluate((el) => {

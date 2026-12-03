@@ -1,3 +1,4 @@
+import { scrollSurfaceAction } from './qualify-scroll-controls.mjs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -102,7 +103,7 @@ export async function qualifyLifecycle({ page, url, root, source, id, initial, m
 }
 
 async function qualifyRelease(page, shell) {
-  await shell.getByRole('button', { name: 'Open in Flint', exact: true }).click();
+  await scrollSurfaceAction(shell, 'Open in Flint');
   const flint = page.locator('.flint-compact .reactive-standoff-flow');
   await flint.first().waitFor();
   await page.evaluate(() => {
@@ -342,7 +343,7 @@ async function qualifyRelease(page, shell) {
   });
   await shell.getByRole('button', { name: 'Save Source Document', exact: true }).click();
   await shell.locator('[data-source-dirty=false]').waitFor();
-  await shell.getByRole('button', { name: 'Open in Flint', exact: true }).click();
+  await scrollSurfaceAction(shell, 'Open in Flint');
   await page.evaluate(() => {
     const r = fixture.release,
       e = fixture.e,

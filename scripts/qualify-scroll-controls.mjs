@@ -12,3 +12,7 @@ export async function scrollSave(shell, name) {
   await shell.getByRole('button', {name:'Save options',exact:true}).click();
   await shell.getByRole('group',{name:'Save options'}).getByRole('button',{name,exact:true}).click();
 }
+export async function scrollSurfaceAction(shell, name) {
+  await shell.locator('.space-sheet[data-selected=true]').getByRole('button', {name:'Surface actions',exact:true}).click();
+  await shell.getByRole('group', {name:'More selection actions'}).getByRole('button', {name,exact:true}).click();
+}

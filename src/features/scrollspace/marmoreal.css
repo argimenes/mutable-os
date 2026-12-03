@@ -436,11 +436,27 @@
   opacity: 0;
   pointer-events: none;
 }
-.reactive-window:has(.persistent-space.marmoreal) .reactive-window__header {
-  background: #e7e3da;
-  color: #35363c;
-  border-bottom: 1px solid #c6c1b8;
+.space-header.reactive-window__header {justify-content:flex-start}
+.space-header .reactive-window__controls {
+  flex:none;
+  align-items:center;
+  gap:2px;
+  border-inline-start:1px solid var(--scroll-border);
+  padding-inline-start:4px;
 }
+.persistent-space .space-header .reactive-window__controls button {
+  width:26px;
+  min-width:0;
+  height:28px;
+  padding:0;
+  border:0;
+  border-radius:4px;
+  color:var(--scroll-ink);
+  background:transparent;
+  font:16px/1 system-ui,sans-serif;
+  cursor:pointer;
+}
+.persistent-space .space-header .reactive-window__controls button:hover {background:var(--scroll-hover)}
 
 .scroll-file-tray small {
   display: block;
@@ -450,3 +466,19 @@
 .marmoreal .space-header .scroll-space-choice > .scroll-action {max-width:100%;box-sizing:border-box;margin-right:0;overflow:hidden}
 .marmoreal .space-header .scroll-space-choice > .scroll-action span {min-width:0}
 .marmoreal .space-header .scroll-add {flex-shrink:0}
+
+@container scroll-window (max-width:570px) {
+  .space-header.reactive-window__header .scroll-brand,
+  .space-header.reactive-window__header .scroll-workspace-menu {flex:none}
+  .persistent-space .space-header.reactive-window__header .scroll-save > .scroll-action span {display:none}
+}
+@container scroll-window (max-width:420px) {
+  .persistent-space .space-header.reactive-window__header {gap:0;padding-inline:2px}
+  .persistent-space .space-header.reactive-window__header .scroll-action {
+    min-width:24px;
+    padding-inline:3px;
+  }
+  .space-header.reactive-window__header .scroll-save-status {gap:0;margin-inline:1px}
+  .space-header.reactive-window__header .reactive-window__controls {gap:0;padding-inline-start:2px}
+  .persistent-space .space-header.reactive-window__header .reactive-window__controls button {width:24px}
+}

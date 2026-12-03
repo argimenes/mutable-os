@@ -1,3 +1,4 @@
+import { scrollSurfaceAction } from './qualify-scroll-controls.mjs';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { readFile, readdir, writeFile, mkdir, symlink, rm } from 'node:fs/promises';
@@ -150,7 +151,7 @@ export async function qualify({ page, url, root, source, output, base }) {
     await shell.getByRole('button',{name:/Second.scroll/}).click();
     const flow=shell.locator('.reactive-standoff-flow').first();await flow.waitFor();
     await flow.evaluate(el=>{const h=fixture.e.mounts.resolveElement(el).handle;h.focus();h.restoreInlineSelection({anchor:4,head:4});});
-    await click(button('Open in Flint'));await page.locator('.flint-compact .reactive-standoff-flow').first().waitFor();
+    await scrollSurfaceAction(shell, 'Open in Flint');await page.locator('.flint-compact .reactive-standoff-flow').first().waitFor();
     await page.waitForFunction(()=>{
       const e=fixture.e,h=e.mounts.get(e.focus.state.focusedKey);
       return h?.captureInlineSelection?.()?.head===4;

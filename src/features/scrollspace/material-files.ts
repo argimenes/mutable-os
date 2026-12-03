@@ -21,6 +21,7 @@ export interface MaterialEntry {
   handle?: Grant;
   file?: File;
   managed?: VaultLocation;
+  workingScope?: string;
   children?: MaterialEntry[];
 }
 export const filePickers = () =>
@@ -63,7 +64,7 @@ async function db() {
   });
   return database;
 }
-export async function remembered(key: string): Promise<Grant | undefined> {
+export async function remembered<T = Grant>(key: string): Promise<T | undefined> {
   try {
     const store = (await db()).transaction('handles').objectStore('handles');
     return await new Promise((resolve, reject) => {
@@ -75,7 +76,7 @@ export async function remembered(key: string): Promise<Grant | undefined> {
     return undefined;
   }
 }
-export async function remember(key: string, handle: Grant) {
+export async function remember<T>(key: string, handle: T) {
   try {
     const tx = (await db()).transaction('handles', 'readwrite');
     tx.objectStore('handles').put(handle, key);
@@ -101,32 +102,53 @@ export function prefer(key: string, value: unknown) {
     /* private browser session */
   }
 }
-export function managedDirectory(path: string): MaterialEntry {
+export type WorkingFolder = { root: MaterialEntry; scope: string };
+const workingEndpoint = '/api/scroll/working-folder';
+export async function configuredWorkingFolder(
+  standalone: boolean,
+  signal: AbortSignal,
+): Promise<WorkingFolder | undefined> {
+  const response = await fetch(standalone ? workingEndpoint : '/api/native/vault/default', { signal });
+  const result = await response.json();
+  if (!response.ok || !result.Success) throw Error(result.Error || 'Working folder unavailable.');
+  if (!result.Data) return;
+  const { name, scope, vault } = result.Data;
+  if (!standalone)
+    return { root: managedDirectory(vault ?? '.', name), scope: scope ?? 'managed:' + (vault ?? '.') };
+  return { root: managedDirectory('.', name, scope), scope };
+}
+export function managedDirectory(path: string, name?: string, workingScope?: string): MaterialEntry {
   return {
-    key: 'managed:' + path,
-    name: path === '.' ? 'Current folder' : path.split('/').pop()!,
+    key: (workingScope ?? 'managed') + ':' + path,
+    name: name ?? path.split('/').pop()!,
     path,
     directory: true,
-    managed: { folder: path, filename: '' },
+    ...(workingScope ? { workingScope } : { managed: { folder: path, filename: '' } }),
   };
 }
 export async function enumerate(dir: MaterialEntry, signal: AbortSignal): Promise<MaterialEntry[]> {
   let entries: MaterialEntry[] = [];
   if (dir.children) entries = dir.children;
-  else if (dir.managed) {
-    const response = await fetch('/api/native/files?folder=' + encodeURIComponent(dir.path), { signal });
+  else if (dir.managed || dir.workingScope) {
+    const base = dir.workingScope ? workingEndpoint : '/api/native';
+    const response = await fetch(base + '/files?folder=' + encodeURIComponent(dir.path), {
+      signal,
+      headers: dir.workingScope ? { 'X-Scroll-Folder': dir.workingScope } : undefined,
+    });
     const data = await response.json();
     if (!response.ok || !data.Success) throw Error(data.Error || 'Folder unavailable.');
     dir.hasMutableMetadata = data.Data.enriched === true;
     entries = data.Data.entries.map((entry: { name: string; directory: boolean }) => {
       const path = joined(dir.path, entry.name);
       return entry.directory
-        ? managedDirectory(path)
+        ? managedDirectory(path, undefined, dir.workingScope)
         : {
-            key: 'managed:' + path,
+            key: (dir.workingScope ?? 'managed') + ':' + path,
             path,
             name: entry.name,
-            managed: { folder: dir.path, filename: entry.name },
+            ...(dir.workingScope
+              ? { workingScope: dir.workingScope }
+              : { managed: { folder: dir.path, filename: entry.name } }),
           };
     });
   } else if (dir.handle) {
@@ -195,9 +217,15 @@ export async function bytesOf(entry: MaterialEntry, signal: AbortSignal): Promis
     if ((await entry.handle.queryPermission?.({ mode: 'read' })) === 'denied')
       throw Error('Permission was revoked. Choose the file again.');
     file = await entry.handle.getFile();
-  } else if (entry.managed) {
-    const params = new URLSearchParams(entry.managed);
-    const response = await fetch('/api/native/material?' + params, { signal });
+  } else if (entry.managed || entry.workingScope) {
+    const parts = entry.path.split('/');
+    const filename = parts.pop()!;
+    const params = new URLSearchParams(entry.managed ?? { folder: parts.join('/') || '.', filename });
+    const base = entry.workingScope ? workingEndpoint : '/api/native';
+    const response = await fetch(base + '/material?' + params, {
+      signal,
+      headers: entry.workingScope ? { 'X-Scroll-Folder': entry.workingScope } : undefined,
+    });
     if (!response.ok) throw Error('File is unavailable. Locate it or retry.');
     file = new File([await response.blob()], entry.name);
   }
@@ -212,7 +240,7 @@ export class MaterialFiles {
   private fingerprints = new Map<string, string>();
   readonly locations: MaterialEntry[] = [];
   readonly recent: MaterialEntry[] = [];
-  last?: MaterialEntry;
+  last?: { scope: string; trail: MaterialEntry[] };
   async registerFolder(handle: Grant) {
     for (const dir of this.locations) if (dir.handle && (await handle.isSameEntry(dir.handle))) return dir;
     const dir = { key: crypto.randomUUID(), name: handle.name, path: handle.name, handle, directory: true };
@@ -257,6 +285,13 @@ export class MaterialFiles {
         }
       }
     }
+    if (!resourceId && entry.workingScope) {
+      resourceId = existing.find(
+        (r) =>
+          r.file?.sha256 === sha256 &&
+          preference<MaterialEntry | undefined>('working-source:' + r.ref, undefined)?.key === entry.key,
+      )?.resourceId;
+    }
     if (!resourceId && entry.managed)
       resourceId = existing.find(
         (r) => r.file?.sha256 === sha256 && r.locationHint === entry.path,
@@ -274,8 +309,10 @@ export class MaterialFiles {
     this.entries.set(resourceId, entry);
     this.fingerprints.set(resourceId, sha256);
     if (entry.handle) await remember('file:' + resourceId, entry.handle);
+    const ref = existing.find((r) => r.resourceId === resourceId)?.ref ?? crypto.randomUUID();
+    if (entry.workingScope) prefer('working-source:' + ref, entry);
     return {
-      ref: crypto.randomUUID(),
+      ref,
       resourceId,
       kind: 'linked-file',
       file: { name: entry.name, format, sha256 },
@@ -283,7 +320,10 @@ export class MaterialFiles {
     };
   }
   async read(resource: SpaceResource, signal: AbortSignal, located?: MaterialEntry) {
-    let entry = located ?? this.entries.get(resource.resourceId);
+    let entry =
+      located ??
+      this.entries.get(resource.resourceId) ??
+      preference<MaterialEntry | undefined>('working-source:' + resource.ref, undefined);
     const meta = resource.file!;
     if (!entry) {
       const handle = await remembered('file:' + resource.resourceId);
@@ -314,7 +354,10 @@ export class MaterialFiles {
     signal.throwIfAborted();
     this.entries.set(resource.resourceId, entry);
     this.fingerprints.set(resource.resourceId, meta.sha256);
-    if (located?.handle) await remember('file:' + resource.resourceId, located.handle);
+    if (located?.handle) {
+      await remember('file:' + resource.resourceId, located.handle);
+      prefer('working-source:' + resource.ref, null);
+    }
     return file;
   }
 }

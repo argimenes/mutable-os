@@ -1,4 +1,4 @@
-import { scrollPanel, scrollSave } from './qualify-scroll-controls.mjs';
+import { scrollSurfaceAction, scrollPanel, scrollSave } from './qualify-scroll-controls.mjs';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { readFile, writeFile, readdir } from 'node:fs/promises';
@@ -89,8 +89,8 @@ export async function qualify({ page, url, root, source, id, initial, output, br
           .find((b) => b.innerText.endsWith('· ' + i * 9 + ', ' + i * 4))
           .click();
       const returnToScroll = () => {
-        document.querySelector('[aria-label="More selection actions"]').click();
-        [...document.querySelectorAll('.scroll-context .scroll-popover button')].find(b=>b.textContent.trim()==='Return to Scroll').click();
+        document.querySelector('.space-sheet[data-selected=true] [aria-label="Surface actions"]').click();
+        [...document.querySelectorAll('.scroll-surface-menu button')].find(b=>b.textContent.trim()==='Return to Scroll').click();
       };
       choose(10);
       returnToScroll();
@@ -163,8 +163,7 @@ export async function qualify({ page, url, root, source, id, initial, output, br
     await resize(430);
     await shell.locator('[data-virtual-text-flow]').waitFor();
     await scrollPanel(shell,'Surfaces',false);
-    await button('More selection actions').click();
-    await button('Return to Scroll').click();
+    await scrollSurfaceAction(shell, 'Return to Scroll');
     await camera.evaluate((el) => {
       el.scrollTo(768, 573);
     });

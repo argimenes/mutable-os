@@ -1,12 +1,12 @@
 import {InspectorFrame} from './inspector-frame';
 import {MaterialBrowser,type Pick} from './material-browser';
 import {MaterialView} from './material-view';
-import {bytesOf,formatOf,type MaterialFiles,type MaterialEntry,type Grant} from './material-files';
+import {bytesOf,formatOf,type WorkingFolder,type MaterialFiles,type MaterialEntry,type Grant} from './material-files';
 import {placeMaterials,type MaterialPlacement} from './material-placement';
 import type {VaultLocation} from '../../application/document-vault';
 import { PaperDetailContext, type PaperDetail } from '../../rendering/block-render-geometry';
 import { paperDetail } from './detail';
-import { IconPointer, IconHandStop, IconScissors, IconBlocks, IconLink, IconBookmark, IconNote, IconX, IconExternalLink, IconMaximize, IconMap, IconGridDots, IconPlus, IconMinus, IconDots, IconMagnet, IconFocus2 } from '@tabler/icons-solidjs';
+import { IconPointer, IconHandStop, IconScissors, IconBlocks, IconLink, IconBookmark, IconNote, IconX, IconMaximize, IconMap, IconGridDots, IconPlus, IconMinus, IconDots, IconMagnet } from '@tabler/icons-solidjs';
 import { Action, Disclosure, GridSettings, inspectorPanels, type ScrollChrome } from './shell-controls';
 import { editorInputBoundary } from '../../runtime/editor-input';
 import { sourceHosts } from '../liminal/presentation';
@@ -66,7 +66,7 @@ const visibleEditorBudget = 32;
 const estimatedEditorsPerPaper = 8;
 export function PopulatedSpace(props: {
   arrival:boolean; welcome:boolean; placed():void; files:MaterialFiles; materialDialog?:'add'|'search';
-  acquire(mode:'add'|'search'):void;closeMaterials():void;managedRoot?:()=>Promise<string>;indexStatus?:string;
+  acquire(mode:'add'|'search'):void;closeMaterials():void;workingFolder:(signal:AbortSignal)=>Promise<WorkingFolder|undefined>;indexStatus?:string;
   selectedFile(location:VaultLocation,signal:AbortSignal,importMarkdown?:boolean):Promise<string>;
   research?: ResearchController;
   chrome: ScrollChrome;
@@ -302,8 +302,10 @@ export function PopulatedSpace(props: {
       height: port.clientHeight,
     };
     const before = viewport();
-    if (v.x !== before.x || v.y !== before.y || v.width !== before.width || v.height !== before.height)
+    if (v.x !== before.x || v.y !== before.y || v.width !== before.width || v.height !== before.height) {
+      if (chrome.menu() === surfaceMenu) chrome.open('');
       setViewport(v);
+    }
   }
   function camera(x: number, y: number, z = zoom()) {
     if (!geometric && z < 0.5 && zoom() >= 0.5)
@@ -329,14 +331,33 @@ export function PopulatedSpace(props: {
     setPending(undefined);
   }
   const selected = () => records().get(props.active() ?? '');
-  const contextAnchor=createMemo(()=>{
-    if(!props.arrival)return;
-    const s=selected(),v=viewport(),k=zoom();if(!s)return;
-    extent();const b=bounds(s);
-    if(b.x+b.width<v.x || b.y+b.height<v.y || b.x>v.x+v.width || b.y>v.y+v.height)return;
-    const bottom=(b.y+b.height-v.y)*k+7,above=(b.y-v.y)*k-44;
-    return {left:Math.max(8,(b.x-v.x)*k),top:bottom<v.height*k-44?bottom:above>8?above:v.height*k-47};
-  });
+  const surfaceMenu = 'More selection actions';
+  const [menuAnchor, setMenuAnchor] = createSignal<{ id: string; left: number; top: number; above: boolean }>();
+  const menuFor = (id: string) => chrome.menu() === surfaceMenu && menuAnchor()?.id === id;
+  const menuSurface = () => {
+    const id = props.active();
+    return id && menuFor(id) ? records().get(id) : undefined;
+  };
+  function toggleSurfaceMenu(id: string, button: HTMLButtonElement) {
+    if (menuFor(id)) { chrome.open(''); return; }
+    const frame = port.parentElement!;
+    const box = frame.getBoundingClientRect(), trigger = button.getBoundingClientRect();
+    const scale = box.width / frame.clientWidth;
+    const below = (trigger.bottom - box.top) / scale;
+    const above = below > frame.clientHeight / 2;
+    setMenuAnchor({ id, left: (trigger.left - box.left) / scale,
+      top: above ? (box.bottom - trigger.top) / scale : below, above });
+    chrome.open(surfaceMenu);
+  }
+  function removeSurface(id: string) {
+    try {
+      check(id);
+      space.remove(id);
+      port.focus({preventScroll:true});
+    } catch (error) {
+      props.notify(String(error));
+    }
+  }
   function reveal(id: string, editing = false, restoreCaret = true) {
     const s = records().get(id);
     if (!s || (composing() && composing() !== id)) return;
@@ -1351,11 +1372,16 @@ export function PopulatedSpace(props: {
               {constrained() ? '↕' : '↧'}
             </button>
           </Show>
-          <Action label="Surface actions" icon={<IconDots/>} run={()=>{
-            select();
-            if (panelIs('Tethers') && connections?.editing()) chrome.inspect('Surfaces');
-            chrome.open('More selection actions');
-          }}/>
+          <div class="scroll-disclosure" data-expanded={menuFor(p.id)}>
+            <button type="button" class="scroll-action" aria-label="Surface actions" title="Surface actions"
+              aria-expanded={menuFor(p.id)} onClick={event => {
+                select();
+                if (props.active() === p.id) toggleSurfaceMenu(p.id, event.currentTarget);
+              }}><IconDots/></button>
+          </div>
+          <Action label="Close surface" class="scroll-close-surface" icon={<IconX/>}
+            tip={s().section ? 'Restore the original paper before removing this Section.' : 'Close surface'}
+            disabled={!!s().section} run={() => removeSurface(p.id)}/>
         </header>
         <Show
           when={s().note}
@@ -1613,7 +1639,7 @@ export function PopulatedSpace(props: {
       data-liminal-lines={connections?.liminal()}
       data-tether-tool={!!connections?.draft()}
     >
-      <Show when={props.materialDialog}>{mode=><MaterialBrowser files={props.files} managedRoot={props.managedRoot} search={mode()==='search'} initial={dropped()} indexStatus={props.indexStatus}
+      <Show when={props.materialDialog}>{mode=><MaterialBrowser files={props.files} workingFolder={props.workingFolder} search={mode()==='search'} initial={dropped()} indexStatus={props.indexStatus}
         present={entry=>manifest().resources.some(r=>entry.managed?r.locationHint===entry.path:props.files.entries.get(r.resourceId)?.key===entry.key)}
         reveal={async(entry,signal)=>{
           const id=entry.managed&&(formatOf(entry.name)==='native'||/\.json$/i.test(entry.name))?await props.selectedFile(entry.managed,signal):(await props.files.identify(entry,signal,manifest().resources)).resourceId;
@@ -1646,24 +1672,29 @@ export function PopulatedSpace(props: {
                 <Show when={margins() && (!props.arrival || selected()?.type==='document-scroll')}><Action label="Add sticky note" icon={<IconNote/>} disabled={!selected() || !papers[selected()!.id] || !!selected()?.note || props.readOnly(refFor(selected()!).resourceId)} run={attachNote}/></Show>
               </nav>
             </Show>
-            <Show when={selected() && (!props.arrival||contextAnchor()) && selected()}>{item=>
-              <nav class="scroll-context" style={props.arrival&&contextAnchor()?{left:'clamp(6px, '+contextAnchor()!.left+'px, max(6px, 100% - 265px))',top:contextAnchor()!.top+'px',bottom:'auto'}:{}} aria-label="Selection actions">
-                <Show when={panelIs('Tethers') && connections?.editing()} fallback={<>
-                <Show when={item().section}><Action label="Section composition" icon={<IconBlocks/>} run={()=>startTool('composition')}/></Show>
+            <Show when={menuSurface()}>{item =>
+              <div class="scroll-disclosure scroll-popover scroll-surface-menu" data-expanded="true" role="group"
+                aria-label={surfaceMenu} style={{
+                  left: `clamp(4px, ${menuAnchor()!.left}px, max(4px, 100% - 184px))`,
+                  [menuAnchor()!.above ? 'bottom' : 'top']: `${menuAnchor()!.top + 4}px`,
+                }}
+                ref={el => queueMicrotask(() => el.querySelector('button')?.focus({preventScroll:true}))}
+                onClick={event => { if ((event.target as Element).closest('button')) chrome.open(''); }}>
+                <Show when={item().section}><button onClick={()=>startTool('composition')}>Section composition</button></Show>
                 <Show when={item().note?.passageId}><button onClick={()=>void navigatePassage(item())}>Reveal passage</button></Show>
-                <Show when={item().type !== 'portal' && item().type !== 'file-material'}><Action label="Open in Flint" text="Open in Flint" icon={<IconExternalLink/>} run={()=>props.openFlint()}/></Show>
-                <Action label="Fit selected surface" icon={<IconFocus2/>} run={()=>fitDocument(true)}/>
-                <Disclosure chrome={chrome} label="More selection actions" icon={<IconDots/>}>
-                  <Show when={item().type!=='portal' && item().type!=='file-material'}><button onClick={()=>props.openFlint(true)}>Switch to Flint</button></Show>
-                  <button onClick={()=>chrome.inspect('Surfaces')}>Inspect surface</button>
-                  <Show when={item().type!=='portal' && item().type!=='file-material'}><button onClick={()=>reveal(item().id,true)}>Return to Scroll</button></Show>
-                  {connections && <button onClick={()=>connections.choose(connections.surfaceEndpoint(item()))}>Tether this surface</button>}
-                </Disclosure>
-                </>}>{t=><>
-                  <span>Tether</span><button onClick={()=>void connections?.reveal(t().a,t().id,'a')}>Go to start</button>
+                <Show when={item().type !== 'portal' && item().type !== 'file-material'}>
+                  <button onClick={()=>props.openFlint()}>Open in Flint</button>
+                  <button onClick={()=>props.openFlint(true)}>Switch to Flint</button>
+                  <button onClick={()=>reveal(item().id,true)}>Return to Scroll</button>
+                </Show>
+                <button onClick={()=>fitDocument(true)}>Fit selected surface</button>
+                <button onClick={()=>chrome.inspect('Surfaces')}>Inspect surface</button>
+                {connections && <button onClick={()=>connections.choose(connections.surfaceEndpoint(item()))}>Tether this surface</button>}
+                <Show when={panelIs('Tethers') && connections?.editing()}>{t=><>
+                  <button onClick={()=>void connections?.reveal(t().a,t().id,'a')}>Go to start</button>
                   <button onClick={()=>void connections?.reveal(t().b,t().id,'b')}>Go to end</button>
                 </>}</Show>
-              </nav>}
+              </div>}
             </Show>
           </Show>
           <Show when={props.portals && !chrome.reading() && (selected()?.type === 'portal' ? refFor(selected()!).resourceId :
@@ -1930,16 +1961,7 @@ export function PopulatedSpace(props: {
                     >
                       {manifest().principalOccurrenceId === s().id ? 'Clear principal' : 'Set principal'}
                     </button>
-                    <button
-                      onClick={() => {
-                        try {
-                          check(s().id);
-                          space.remove(s().id);
-                        } catch (e) {
-                          props.notify(String(e));
-                        }
-                      }}
-                    >
+                    <button onClick={() => removeSurface(s().id)}>
                       Remove from Space
                     </button>
                   </div>

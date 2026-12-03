@@ -8,7 +8,7 @@ import fs from "fs";
 import { RecordId, Surreal } from "surrealdb";
 import { surrealdbNodeEngines } from "@surrealdb/node";
 import type { IBlockDto, StandoffEditorBlockDto, BlockType, IndexedBlock } from "./types";
-import { createNativeDocumentStoreRouter } from "./native-document-store.mjs";
+import { createNativeDocumentStoreRouter, workingFolderRouter } from "./native-document-store.mjs";
 import { createDocumentStoreRouter } from "./document-store.js";
 import { createHistoryService } from "./history-router.js";
 import { createWorkspaceStoreRouter } from "./workspace-store.js";
@@ -255,6 +255,21 @@ app.use('/image-backgrounds', express.static(path.join(__dirname, baseBackground
 app.use(express.json({limit: '50mb'}));
 app.use(express.urlencoded({limit: '50mb'}));
 
+if (featureFlags.scrollArrival) {
+  const vault = process.env.MUTABLE_DEFAULT_VAULT || '.';
+  const store = process.env.SPEEDY_DOCUMENT_ROOT || path.join(__dirname, baseDocumentPath);
+  const configured = async () => {
+    const recent = await cavern?.workingFolder();
+    if (recent) return recent;
+    if (cavern && !process.env.MUTABLE_DEFAULT_VAULT) return;
+    if (path.isAbsolute(vault) || vault.split(/[\\/]/).includes('..')) throw Error('Invalid default Vault folder');
+    const root = await fs.promises.realpath(store);
+    const folder = path.resolve(root,vault);
+    if (await fs.promises.realpath(folder) !== folder) throw Error('Default Vault folder contains a symlink');
+    return {path:folder};
+  };
+  app.use('/api/scroll/working-folder', workingFolderRouter(configured));
+}
 if (cavern) {
   app.use('/api/cavern', cavern.router);
   app.use('/api', cavern.middleware, (_req, res) => { res.status(404).json({ Success: false, Error: 'This service is unavailable in the current Cavern.' }); });

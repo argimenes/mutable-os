@@ -8,6 +8,14 @@ import type { SurfaceKind } from "../runtime/window-manager";
 import { useDocumentSession } from "./document-session-context";
 import "./window-manager.css";
 
+export type WindowMenuBarProps = { application: string; class: string; children: JSX.Element };
+export const WindowMenuBarContext = createContext<(props: WindowMenuBarProps) => JSX.Element>();
+
+export function WindowMenuBar(props: WindowMenuBarProps) {
+  const render = useContext(WindowMenuBarContext);
+  return render ? render(props) : <header class={props.class}>{props.children}</header>;
+}
+
 interface OwnerContext { manager: WorkspaceWindowManager; windowId: string; surfaceId?: string; modal?: boolean }
 const WindowOwner = createContext<OwnerContext>();
 /** Stable context object: consumers read the committed host through getters. */

@@ -12,7 +12,7 @@ import { ReverseInformation } from './reversible-surface';
 import { listItemChildren, listItemOwner, setListItemCollapsed } from '../runtime/text-lists';
 import { WindowRestorationBoundary } from "./window-restoration";
 import { createWindowMaximize } from "./window-maximize";
-import { ManagedWindowFrame, RetainedWindowBody, useManagedWindowOwner } from "./window-manager";
+import { ManagedWindowFrame, RetainedWindowBody, useManagedWindowOwner, WindowMenuBarContext, type WindowMenuBarProps } from "./window-manager";
 import { managedAsset } from '../interchange/managed-asset';
 import { inspectUri } from '../interchange/uri';
 import { createWindowPresentation } from "./window-presentation";
@@ -803,33 +803,67 @@ export function WindowView(props: BlockViewProps & { content?: () => import("sol
     });
   };
   onMount(() => { if (manager) onCleanup(manager.lifecycle.bindActions(props.nodeKey,{minimize:minimizeWindow,restore:restoreWindow})); });
+  const [hasMenuBar, setHasMenuBar] = createSignal(false);
+  const renderHeader = (menu?: WindowMenuBarProps) => {
+    const minimizeButton = () => (
+      <button type="button" aria-label="Minimize window" onPointerDown={event => {
+        rememberReturnFocus();
+        event.stopPropagation();
+      }} onClick={minimizeWindow}>−</button>
+    );
+    return (
+      <header class={menu ? `reactive-window__header ${menu.class}` : "reactive-window__header"}
+        tabIndex={manager ? 0 : undefined}
+        aria-label={manager ? `${title()} window — arrow keys move; Enter commits; Escape cancels` : undefined}
+        onKeyDown={event => {
+          if (!managedGeometry || event.target !== event.currentTarget) return;
+          if (!managedGeometry.mode() && event.key.startsWith("Arrow")) managedGeometry.keyboard("move");
+          managedGeometry.keyDown(event);
+        }}
+        onBlur={() => managedGeometry?.cancel()}
+        onLostPointerCapture={event => managedGeometry?.cancelPointer(event)}
+        onPointerDown={event => {
+          if (menu && (event.target as Element).closest("button, input, select, textarea, a, label, [role=group]")) return;
+          beginDrag(event);
+        }}
+        onPointerMove={moveDrag} onPointerUp={finishDrag} onPointerCancel={event => finishDrag(event, true)}>
+        {menu ? menu.children : <span>{title()}</span>}
+        <span class="reactive-window__controls">
+          <Show when={isDocument() && editor.commandRegistry.canExecute('document.save', { targetKey: props.nodeKey, args: undefined })}>
+            <button type="button" aria-label="Save Document" onPointerDown={e => e.stopPropagation()} onClick={() => void editor.commandRegistry.execute('document.save', { targetKey: props.nodeKey, args: undefined })}>Save</button>
+          </Show>
+          <Dynamic component={presentation.control()} />
+          <Show when={!geometry?.static}>
+            {menu && minimizeButton()}
+            <Show when={!geometry && editor.features.windowMaximize}><button type="button" aria-label={maximized()?"Restore window":"Maximize window"} onPointerDown={e=>{e.preventDefault();e.stopPropagation();}} onClick={()=>manager?manager.maximize(props.nodeKey):commitMetadata({state:maximized()?"normal":"maximized"},maximized()?"Restore Window":"Maximize Window")}>{maximized()?"❐":"□"}</button></Show>
+            {!menu && minimizeButton()}
+            <button type="button" aria-label={isSticky() ? "Close sticky note" : "Close window"} onPointerDown={(e) => e.stopPropagation()} onClick={() => isSticky() ? editor.stickyNotes.closeWindow(props.nodeKey) : editor.closeView(props.nodeKey)}>×</button>
+          </Show>
+        </span>
+      </header>
+    );
+  };
+  const renderMenuBar = (menu: WindowMenuBarProps) => {
+    if (metadata().desktopApplication !== menu.application)
+      return <header class={menu.class}>{menu.children}</header>;
+    setHasMenuBar(true);
+    onCleanup(() => setHasMenuBar(false));
+    return renderHeader(menu);
+  };
   const frame = () => (
     <div ref={root} class={`abstract-block reactive-window ${appearance().classes.join(" ")}`} data-document-session={manager?.runtime.get(props.nodeKey)?.sessionId} classList={{ ...presentation.classes(), "reactive-window--minimized": minimized(), "reactive-window--maximized": maximized(), "reactive-window--document": isDocument(), "reactive-window--sticky": isSticky(), "reactive-window--margins-collapsed": isDocument() && marginsCollapsed() }} tabIndex={-1}
       hidden={closedSticky()}
       style={{ ...appearance().style, ...(manager ? {"box-sizing":"border-box", "min-width":"0", "min-height":"0"} as const : {}), transform: `translate(${position().x}px, ${position().y}px)`, width: minimized() ? "96px" : `${dimensions().w}px`, height: minimized() ? "auto" : `${dimensions().h}px`, "z-index": manager ? (manager.registry.windows[props.nodeKey]?.ownerModalCount ? 4 : 0) : maximized() ? Math.max(101, Number(metadata().zIndex ?? 1)) : Number(metadata().zIndex ?? 1), ...(minimized() ? { border: "0", background: "transparent", "box-shadow": "none" } : {}) }} {...data(props.nodeKey, node)}>
       <Show when={manager || !minimized()}><RetainedWindowBody enabled={!!manager} hidden={minimized()}>
-        <header class="reactive-window__header" tabIndex={manager ? 0 : undefined} aria-label={manager ? `${title()} window — arrow keys move; Enter commits; Escape cancels` : undefined} onKeyDown={event=>{if(managedGeometry && event.target===event.currentTarget){if(!managedGeometry.mode()&&event.key.startsWith("Arrow"))managedGeometry.keyboard("move");managedGeometry.keyDown(event);}}} onBlur={()=>managedGeometry?.cancel()} onLostPointerCapture={event=>managedGeometry?.cancelPointer(event)} onPointerDown={beginDrag} onPointerMove={moveDrag} onPointerUp={finishDrag} onPointerCancel={event => finishDrag(event, true)}>
-          <span>{title()}</span>
-          <span class="reactive-window__controls">
-            <Show when={isDocument() && editor.commandRegistry.canExecute('document.save', { targetKey: props.nodeKey, args: undefined })}>
-              <button type="button" aria-label="Save Document" onPointerDown={e => e.stopPropagation()} onClick={() => void editor.commandRegistry.execute('document.save', { targetKey: props.nodeKey, args: undefined })}>Save</button>
-            </Show>
-            <Dynamic component={presentation.control()} />
-            <Show when={!geometry?.static}>
-            <Show when={!geometry && editor.features.windowMaximize}><button type="button" aria-label={maximized()?"Restore window":"Maximize window"} onPointerDown={e=>{e.preventDefault();e.stopPropagation();}} onClick={()=>manager?manager.maximize(props.nodeKey):commitMetadata({state:maximized()?"normal":"maximized"},maximized()?"Restore Window":"Maximize Window")}>{maximized()?"❐":"□"}</button></Show>
-            <button type="button" aria-label="Minimize window" onPointerDown={(e) => { rememberReturnFocus(); e.stopPropagation(); }} onClick={minimizeWindow}>−</button>
-            <button type="button" aria-label={isSticky() ? "Close sticky note" : "Close window"} onPointerDown={(e) => e.stopPropagation()} onClick={() => isSticky() ? editor.stickyNotes.closeWindow(props.nodeKey) : editor.closeView(props.nodeKey)}>×</button>
-            </Show>
-          </span>
-        </header>
+        <Show when={!hasMenuBar()}>{renderHeader()}</Show>
         <Show when={manager && toolbarNotice() && !isDocument()}><p role="status">{toolbarNotice()}</p></Show>
         <DocumentMarginContext.Provider value={marginPresentation}>
           <Show when={isDocument() && !props.content}><DocumentStyleBar toolset={toolset()} onToolset={setToolset} onNotice={setToolbarNotice} editor={editor} scopeKey={props.nodeKey} margins={{ collapsed: marginsCollapsed(), count: marginEntries().length, open: marginDrawerOpen(), controls: marginDrawerId, toggle: toggleMargins }} /></Show>
-          <div class="reactive-window__content" ref={host => onMount(() => { if (isDocument()) onCleanup(editor.pointerSpotlight.mount(host, scale)); })}><div class="reactive-window__document-body"><WindowRestorationBoundary nodeKey={props.nodeKey}>
+          <div class="reactive-window__content" ref={host => onMount(() => { if (isDocument()) onCleanup(editor.pointerSpotlight.mount(host, scale)); })}><div class="reactive-window__document-body"><WindowRestorationBoundary nodeKey={props.nodeKey}><WindowMenuBarContext.Provider value={renderMenuBar}>
             <Show when={props.content} fallback={<For each={node()?.children ?? []}>{key => editor.documentSessions && manager && isDocument() && projection.node(key)?.viewType === "document-block"
               ? <RetainedInkDocument nodeKey={key} windowKey={props.nodeKey} />
               : <BlockOutlet nodeKey={key} />}</For>}>{render => render()()}</Show>
-          </WindowRestorationBoundary></div></div>
+          </WindowMenuBarContext.Provider></WindowRestorationBoundary></div></div>
           <Show when={isDocument() && !props.content && editor.features.compactEditorChrome}><DocumentStatusBar editor={editor} scopeKey={props.nodeKey} notice={toolbarNotice()} /></Show>
           <Show when={isDocument() && marginsCollapsed() && marginDrawerOpen()}>
             <DocumentMarginDrawer id={marginDrawerId} entries={marginEntries()} onClose={toggleMargins} onSource={key => editor.focus.request(key, { reason: "margin-source" })} />

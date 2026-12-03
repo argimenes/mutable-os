@@ -1,3 +1,4 @@
+import { scrollSurfaceAction } from './qualify-scroll-controls.mjs';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import {writeFile,readFile} from 'node:fs/promises';
@@ -75,8 +76,19 @@ export async function qualify({page,url,root,source,output,base}) {
   await turn();
   const header=await shell.locator('.space-header').boundingBox(), footer=await shell.locator('.scroll-statusbar').boundingBox();
   const windowSize=await shell.boundingBox();
-  const nativeTitle = await shell.evaluate(el=>el.closest('.reactive-window').querySelector('.reactive-window__header').getBoundingClientRect().height);
-  assert.ok(header.height<=48 && footer.height<=34 && header.height+footer.height+nativeTitle<=110);
+  const frame = page.locator('.reactive-window').filter({has:shell});
+  assert.equal(await frame.locator('.reactive-window__header').count(),1);
+  assert.equal(await shell.locator('.space-header.reactive-window__header .reactive-window__controls button').count(),3);
+  assert.ok(header.height<=48 && footer.height<=34);
+  assert.equal(await btn('Open in Flint').count(),0);
+  const originalPose=await pose();
+  const closedId=await current().getAttribute('data-occurrence');
+  await current().getByRole('button',{name:'Close surface'}).click();
+  assert.equal(await shell.locator(`[data-occurrence="${closedId}"]`).count(),0);
+  await shell.locator('.space-header').getByRole('button',{name:'Undo Remove occurrence'}).click();
+  await shell.locator(`[data-occurrence="${closedId}"]`).waitFor();
+  await camera.evaluate((el,[x,y])=>el.scrollTo(x,y),originalPose);
+  await turn();
   const original=await revision();
   const initial=await pose();
   const sheet=await current().boundingBox(), view=await camera.boundingBox();
@@ -176,7 +188,7 @@ export async function qualify({page,url,root,source,output,base}) {
   assert.equal(await firstText.evaluate(el=>fixture.e.mounts.resolveElement(el).handle.captureText()),'Paper '+originalText);
   await click('Save options');await btn('Save Source Document').click();await shell.locator('[data-source-dirty=false]').waitFor();
   assert.match(await readFile(path.join(root,'letter.ink'),'utf8'),/Paper/);
-  await click('Open in Flint');await page.waitForFunction(()=>fixture.e.documentSessions.sessions().some(s=>s.host.port?.kind==='flint-tab'));
+  await scrollSurfaceAction(shell, 'Open in Flint');await page.waitForFunction(()=>fixture.e.documentSessions.sessions().some(s=>s.host.port?.kind==='flint-tab'));
   assert.deepEqual(errors,[]);
-  await writeFile(path.join(output,'results.json'),JSON.stringify({header:header.height,status:footer.height,nativeTitle,windowSize,compact:bounds,originalRevision:original,checks:['trackpad pinch keeps its anchor and ordinary wheel pans','inspector and reading restore camera','grid undo','overview and return to text','palette size at zoom','Space-drag over paper','Trail library','cut, undo, redo and Save Space','occurrence tether and layers','native text input including Space and explicit source save','Flint handoff'],errors},null,2));
+  await writeFile(path.join(output,'results.json'),JSON.stringify({header:header.height,status:footer.height,windowSize,compact:bounds,originalRevision:original,checks:['trackpad pinch keeps its anchor and ordinary wheel pans','inspector and reading restore camera','grid undo','overview and return to text','palette size at zoom','Space-drag over paper','Trail library','cut, undo, redo and Save Space','occurrence tether and layers','native text input including Space and explicit source save','Flint handoff'],errors},null,2));
 }

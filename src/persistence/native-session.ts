@@ -200,6 +200,9 @@ export class NativeDocumentSession {
   async defaultVault(signal?:AbortSignal){return (await request('vault/default',undefined,signal)).vault as string|undefined;}
   async establishVault(vault:string,signal?:AbortSignal){return request('vault/establish',{vault},signal);}
   async discoverVault(vault: string, signal?: AbortSignal) { return request('vault/discover', {vault}, signal); }
+  async resolveSpaceSources(vault:string, spaceSources:{id:string;hint?:string}[], signal:AbortSignal) {
+    return request('vault/discover', {vault,spaceSources}, signal);
+  }
   async browseVault(vault: string, mode: 'cached'|'reconcile'|'verify', signal?: AbortSignal) {
     if (!this.legacyVaultDiscovery) {
       try { return await request('vault/browse', {vault,mode}, signal); }
