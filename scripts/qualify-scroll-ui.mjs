@@ -82,6 +82,8 @@ export async function qualify({page,url,root,source,output,base}) {
   assert.ok(header.height<=48 && footer.height<=34);
   assert.equal(await btn('Open in Flint').count(),0);
   const originalPose=await pose();
+  await checkSurfaceDrop(page, current(), click, turn);
+  await clean();
   const closedId=await current().getAttribute('data-occurrence');
   await current().getByRole('button',{name:'Close surface'}).click();
   assert.equal(await shell.locator(`[data-occurrence="${closedId}"]`).count(),0);
@@ -190,5 +192,31 @@ export async function qualify({page,url,root,source,output,base}) {
   assert.match(await readFile(path.join(root,'letter.ink'),'utf8'),/Paper/);
   await scrollSurfaceAction(shell, 'Open in Flint');await page.waitForFunction(()=>fixture.e.documentSessions.sessions().some(s=>s.host.port?.kind==='flint-tab'));
   assert.deepEqual(errors,[]);
-  await writeFile(path.join(output,'results.json'),JSON.stringify({header:header.height,status:footer.height,windowSize,compact:bounds,originalRevision:original,checks:['trackpad pinch keeps its anchor and ordinary wheel pans','inspector and reading restore camera','grid undo','overview and return to text','palette size at zoom','Space-drag over paper','Trail library','cut, undo, redo and Save Space','occurrence tether and layers','native text input including Space and explicit source save','Flint handoff'],errors},null,2));
+  await writeFile(path.join(output,'results.json'),JSON.stringify({header:header.height,status:footer.height,windowSize,compact:bounds,originalRevision:original,checks:['zoomed-out Surface drop, Undo and Redo retain screen positions','trackpad pinch keeps its anchor and ordinary wheel pans','inspector and reading restore camera','grid undo','overview and return to text','palette size at zoom','Space-drag over paper','Trail library','cut, undo, redo and Save Space','occurrence tether and layers','native text input including Space and explicit source save','Flint handoff'],errors},null,2));
+}
+
+async function checkSurfaceDrop(page, surface, click, turn) {
+  // At this zoom the viewport is larger than the padded contents. Drag past
+  // both world axes so committing the move also changes the field's origin.
+  for (let i = 0; i < 6; i++) await click('Zoom out');
+  const grip = surface.getByRole('button', {name:'Move Scroll',exact:true});
+  await grip.hover();
+  const handle = await grip.boundingBox(), start = await surface.boundingBox();
+  const x = handle.x + handle.width / 2, y = handle.y + handle.height / 2;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x - 130, y - 65, {steps:5});
+  await turn();
+  const preview = await surface.boundingBox();
+  const samePosition = (a, b) => Math.abs(a.x - b.x) < 1 && Math.abs(a.y - b.y) < 1;
+  assert.ok(samePosition(preview, {x:start.x - 130, y:start.y - 65}), 'Surface follows the pointer');
+  await page.mouse.up();
+  await turn();
+  assert.ok(samePosition(await surface.boundingBox(), preview), 'Surface stays at its drop position');
+  await click('Undo Move Scroll');
+  assert.ok(samePosition(await surface.boundingBox(), start), 'Undo restores the original position');
+  await click('Redo Move Scroll');
+  assert.ok(samePosition(await surface.boundingBox(), preview), 'Redo restores the drop position');
+  await click('Undo Move Scroll');
+  await click('Reset to 100%');
 }

@@ -290,7 +290,16 @@ export function PopulatedSpace(props: {
       right = Math.max(right, b.x + b.width);
       bottom = Math.max(bottom, b.y + b.height);
     }
-    return { left: left - 800, top: top - 600, right: right + 800, bottom: bottom + 600 };
+    // Recomputing the field after a drop must leave room for the current view,
+    // including at zoom levels where it is larger than the padded contents.
+    // Panning alone doesn't change the field or require another placement scan.
+    const view = untrack(viewport);
+    return {
+      left: Math.min(left - 800, view.x),
+      top: Math.min(top - 600, view.y),
+      right: Math.max(right + 800, view.x + view.width),
+      bottom: Math.max(bottom + 600, view.y + view.height),
+    };
   });
   const originTop = createMemo(() => limits().top);
   function sample() {
