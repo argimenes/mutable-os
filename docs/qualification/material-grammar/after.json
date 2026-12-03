@@ -1,0 +1,22 @@
+{
+  "browser": "158.0.8127.91",
+  "launchToVisibleWelcomeMs": 533,
+  "launchRequests": [],
+  "searchToFocusedFieldMs": 234,
+  "searchToRowMs": 250,
+  "searchKeystrokeRequests": [],
+  "enterToFirstMountedFlowMs": 419,
+  "enter": "Placed selected file",
+  "hydratedFlows": 30,
+  "acquisitionRequests": [
+    "/api/native/files",
+    "/api/retrieval/foreground",
+    "/api/native/open",
+    "/api/cavern/status"
+  ],
+  "sourceSha256": "4bd134b916f6dd750948db992c062b74b3f1150c6af0c8e9c4eaf51a7bf57a58",
+  "errors": [],
+  "geometryReads": 97,
+  "frameSamples": 96,
+  "frameP95Ms": 17.700000000000728
+}

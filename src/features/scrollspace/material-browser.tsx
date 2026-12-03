@@ -190,12 +190,17 @@ export function MaterialBrowser(props: {
     life.abort();
     listing?.abort();
   });
+  const queryWords = createMemo(() => query().trim().toLowerCase().split(/\s+/).filter(Boolean));
+  const matchesPath = (entry: MaterialEntry, words: string[]) => {
+    const path = entry.path.toLowerCase();
+    return words.every((word) => path.includes(word));
+  };
   createEffect(() => {
     revision();
     const path = history();
     const dir = current(),
       mode = scope(),
-      q = query().trim().toLowerCase();
+      words = mode === 'folder' ? [] : queryWords();
     const controller = new AbortController();
     listing = controller;
     onCleanup(() => controller.abort());
@@ -205,9 +210,8 @@ export function MaterialBrowser(props: {
     setRows([]);
     more(150);
     void (async () => {
-      const words = q.split(/\s+/).filter(Boolean);
       const pending =
-        mode === 'locations' && q ? [...(managed() ? [managed()!] : []), ...files.locations] : [dir];
+        mode === 'locations' && words.length ? [...(managed() ? [managed()!] : []), ...files.locations] : [dir];
       if (!pending.length) pending.push(dir);
       const seen = new Set<string>(),
         out: MaterialEntry[] = [],
@@ -236,9 +240,9 @@ export function MaterialBrowser(props: {
             if (++visited > 20000) break;
             if (entry.directory) {
               directoryTrails.set(entry.key, [...parents, entry]);
-              if (q && mode !== 'folder') pending.push(entry);
+              if (words.length) pending.push(entry);
             }
-            if (!q || words.every((word) => entry.path.toLowerCase().includes(word))) out.push(entry);
+            if (!words.length || matchesPath(entry, words)) out.push(entry);
           }
           if (i === 0 || i % 12 === 0) setRows([...out]);
           if (visited > 20000) {
@@ -261,16 +265,17 @@ export function MaterialBrowser(props: {
       }
     });
   });
-  const matches = createMemo(() =>
-    rows().filter((e) => {
-      const f = formatOf(e.name);
-      return (
-        e.directory ||
-        filter() === 'All' ||
-        (f === 'native' ? 'text' : f) === filter().toLowerCase().replace('images', 'image')
-      );
-    }),
-  );
+  const matches = createMemo(() => {
+    const words = scope() === 'folder' ? queryWords() : [];
+    const type = filter().toLowerCase().replace('images', 'image');
+    if (!words.length && type === 'all') return rows();
+    return rows().filter((entry) => {
+      if (words.length && !matchesPath(entry, words)) return false;
+      if (entry.directory || type === 'all') return true;
+      const format = formatOf(entry.name);
+      return (format === 'native' ? 'text' : format) === type;
+    });
+  });
   const has = (e: MaterialEntry) => selected().some((p) => p.entry.key === e.key);
   function toggle(e: MaterialEntry) {
     select((prev) =>
@@ -399,12 +404,19 @@ export function MaterialBrowser(props: {
           aria-label="Search files"
           placeholder={'Search ' + current().name}
           value={query()}
-          onInput={(e) => search(e.currentTarget.value)}
+          onInput={(e) => {
+            more(150);
+            search(e.currentTarget.value);
+          }}
           onKeyDown={(e) => {
+            if (e.isComposing) return;
             if (e.key === 'ArrowDown') {
               e.preventDefault();
               rowList.querySelector<HTMLButtonElement>('button:not(:disabled)')?.focus();
-            } else if (e.key === 'Enter' && selected().length) void confirm();
+            } else if (e.key === 'Enter' && selected().length) {
+              e.preventDefault();
+              void confirm();
+            }
           }}
         />
       </div>
@@ -494,6 +506,7 @@ export function MaterialBrowser(props: {
             ref={rowList}
             aria-label="Files"
             onKeyDown={(e) => {
+              if (e.isComposing) return;
               if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
                 e.preventDefault();
                 void confirm();
@@ -522,6 +535,13 @@ export function MaterialBrowser(props: {
                   }
                   aria-pressed={entry.directory ? undefined : has(entry)}
                   title={entry.path}
+                  onKeyDown={(e) => {
+                    if (entry.directory || e.key !== 'Enter' || e.isComposing || e.ctrlKey || e.metaKey) return;
+                    e.preventDefault();
+                    if (e.repeat || applying()) return;
+                    if (!selected().length) toggle(entry);
+                    void confirm();
+                  }}
                   onClick={() =>
                     entry.directory
                       ? navigate(directoryTrails.get(entry.key) ?? [...history(), entry])
@@ -553,7 +573,7 @@ export function MaterialBrowser(props: {
               </p>
             </Show>
             <Show when={!loading() && !issues() && !matches().length}>
-              <p>
+              <p role="status">
                 {query()
                   ? 'No matching files in this scope.'
                   : current().key === 'recent'

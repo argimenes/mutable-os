@@ -1,0 +1,17 @@
+{
+  "browser": "158.0.8127.91",
+  "launchToVisibleWelcomeMs": 663,
+  "launchRequests": [],
+  "searchToFocusedFieldMs": 228,
+  "searchToRowMs": 244,
+  "searchKeystrokeRequests": [],
+  "enter": "Deselected focused file and left Add open",
+  "acquisitionRequests": [
+    "/api/native/files"
+  ],
+  "sourceSha256": "4bd134b916f6dd750948db992c062b74b3f1150c6af0c8e9c4eaf51a7bf57a58",
+  "errors": [],
+  "geometryReads": 3,
+  "frameSamples": 73,
+  "frameP95Ms": 34.20000000000073
+}

@@ -1,0 +1,85 @@
+{
+  "browser": "158.0.8127.91",
+  "sources": {
+    "Draft of Keats.ink": {
+      "sha256": "4bd134b916f6dd750948db992c062b74b3f1150c6af0c8e9c4eaf51a7bf57a58",
+      "inode": "142532886",
+      "mtimeNs": "1795176372268363093",
+      "size": 53046
+    },
+    "documents/michelangelo-letters/1507-02-13-[a7a41cd3].ink": {
+      "sha256": "d4d3546c61429a6ddef068a551670a65b1a0d73fb2592dee42a7711aede6ade8",
+      "inode": "121906380",
+      "mtimeNs": "1791115759474544930",
+      "size": 20329
+    },
+    "Notes.ink": {
+      "sha256": "c0aa37c490cb2ffd805690d4ad89fcba485cee330b88466c6448d0f684ac1ecd",
+      "inode": "130993075",
+      "mtimeNs": "1792760297918814993",
+      "size": 3067
+    }
+  },
+  "externalNativeDrop": "rich.mutable.json",
+  "desktop": {
+    "runtime": {
+      "active": true,
+      "indexPending": true
+    },
+    "initialFolder": "imported",
+    "rootDocument": "Draft of Keats.ink",
+    "subfolder": "documents/michelangelo-letters",
+    "multiSelectCount": 2,
+    "drag": true,
+    "placed": 3,
+    "restoredAfterReload": true,
+    "addRequests": [
+      {
+        "path": "/api/native/files",
+        "method": "GET"
+      },
+      {
+        "path": "/api/retrieval/foreground",
+        "method": "POST"
+      },
+      {
+        "path": "/api/native/open",
+        "method": "POST"
+      }
+    ],
+    "errors": []
+  },
+  "standalone": {
+    "runtime": {
+      "active": true,
+      "indexPending": true
+    },
+    "initialFolder": "imported",
+    "rootDocument": "Draft of Keats.ink",
+    "subfolder": "documents/michelangelo-letters",
+    "multiSelectCount": 2,
+    "drag": false,
+    "placed": 3,
+    "restoredAfterReload": true,
+    "addRequests": [
+      {
+        "path": "/api/scroll/working-folder",
+        "method": "GET"
+      },
+      {
+        "path": "/api/scroll/working-folder/files",
+        "method": "GET"
+      },
+      {
+        "path": "/api/scroll/working-folder/material",
+        "method": "GET"
+      },
+      {
+        "path": "/api/scroll/working-folder/material",
+        "method": "GET"
+      }
+    ],
+    "errors": []
+  },
+  "sourceStampsAndRootEntriesUnchanged": true
+}

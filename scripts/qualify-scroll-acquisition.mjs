@@ -75,6 +75,46 @@ export async function qualifyAcquisition({ page, url, root, base, output }) {
         requests: requests.slice(ix),
       });
     }
+  // Typing before the working folder arrives must filter that one listing.
+  // Holding the response makes a cancelled/restarted read observable on fast disks too.
+  await launch(true);
+  let release;
+  const held = new Promise((resolve) => { release = resolve; });
+  const listingRoute = '**/api/native/files?*';
+  await page.route(listingRoute, async (route) => {
+    await held;
+    await route.continue();
+  });
+  const searchStart = requests.length;
+  try {
+    const firstListing = page.waitForRequest(listingRoute);
+    await button('Search files').click();
+    await firstListing;
+    await shell.getByRole('searchbox').pressSequentially('letter.ink');
+  } finally {
+    release();
+  }
+  const result = button('letter.ink');
+  await result.waitFor();
+  await page.unroute(listingRoute);
+  const pendingFolderReads = requests.slice(searchStart).filter((p) => p === '/api/native/files').length;
+  assert.equal(pendingFolderReads, 1);
+  await shell.getByRole('searchbox').press('ArrowDown');
+  assert(await result.evaluate((el) => el === document.activeElement));
+  await page.keyboard.press('Space');
+  await shell.getByText('1 selected', { exact: true }).waitFor();
+  await page.keyboard.press('Enter');
+  await shell.locator('.reactive-standoff-flow').first().waitFor();
+  assert.equal(await shell.locator('.scroll-material-dialog[open]').count(), 0);
+  assert.equal(await shell.locator('.space-sheet').count(), 1);
+
+  await shell.locator('.space-header .scroll-add').click();
+  await button('Collection 0').press('Enter');
+  await button('Inventory 0.txt').press('Enter');
+  await shell.locator('.scroll-file-view pre').waitFor();
+  assert.equal(await shell.locator('.space-sheet').count(), 2);
+  assert.equal(await shell.locator('.scroll-material-dialog[open]').count(), 0);
+
   const png = await readFile('src/assets/desktop-icons/scrollspace.png'),
     sha256 = createHash('sha256').update(png).digest('hex');
   const m = {
@@ -133,6 +173,6 @@ export async function qualifyAcquisition({ page, url, root, base, output }) {
   assert.ok(media.every((row) => !row.editorFlows));
   await writeFile(
     path.join(output, 'acquisition.json'),
-    JSON.stringify({ directoryFiles: 1000, folders: 10, runs, denseImages: 24, media }, null, 2) + '\n',
+    JSON.stringify({ directoryFiles: 1000, folders: 10, pendingFolderReads, runs, denseImages: 24, media }, null, 2) + '\n',
   );
 }

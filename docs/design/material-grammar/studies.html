@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Material Grammar · design studies</title>
+<style>
+  :root { color-scheme:light; --ink:#292c2a; --rule:#babbb2; --field:#f4f3ee; --paper:#fffefa; --green:#315a4c; --rust:#753d32 }
+  * {box-sizing:border-box}
+  body {margin:0; background:var(--field); color:var(--ink); font:16px/1.5 system-ui,sans-serif}
+  main {max-width:1040px; margin:auto; padding:32px clamp(14px,5vw,65px) 60px}
+  header {border-bottom:1px solid var(--rule); padding-bottom:1rem}
+  h1,h2,h3 {font-family:Georgia,serif; font-weight:normal; line-height:1.12}
+  h1 {font-size:clamp(32px,6vw,66px); margin:.2em 0}
+  h2 {font-size:clamp(24px,4vw,38px); margin:0 0 .3em}
+  h3 {font-size:24px; margin:0 0 .55em}
+  header p,section>p {max-width:70ch; margin:.5em 0}
+  section {padding:2.25rem 0 1.5rem; border-bottom:1px solid var(--rule)}
+  button,select,summary {font:inherit; cursor:pointer}
+  button,select {background:var(--paper); border:1px solid var(--rule); padding:.35rem .7rem; color:inherit; border-radius:.25rem}
+  button[aria-pressed=true] {background:var(--green); color:white}
+  :focus-visible {outline:3px solid var(--green); outline-offset:3px}
+  .controls {display:flex; align-items:center; flex-wrap:wrap; gap:.5em; margin:1rem 0}
+  .stage {padding:clamp(12px,3vw,34px); background:#eaeae3; border:1px solid var(--rule); border-radius:4px}
+  .sheet,.packet {max-width:560px; padding:1.2rem; background:var(--paper); border:1px solid #aaa99f; box-shadow:0 2px 3px #53534412}
+  .sheet>header,.packet>header {display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:.5em; padding-bottom:.4em}
+  .sheet small,.packet small,.card small {color:#54594f}
+  .passage {font:18px/1.55 Georgia,serif; max-width:42ch}
+  #fold {width:100%; border:1px solid #a7a99e; border-width:1px 0; border-radius:0; background:linear-gradient(#e8e8de,#fbfbf5); text-align:left}
+  .roll {border:1px solid var(--rule); width:100%; min-height:32px; padding:.1em .6em; cursor:ns-resize; touch-action:none; font-size:.85rem; border-radius:3px 3px 8px 8px; background:linear-gradient(#d6d6cb,#fefef7 42%,#c8c9bd)}
+  .edge {display:flex; gap:5px; flex-wrap:wrap; margin:.6em 0}
+  .edge button {color:#244b3f; border-bottom:3px solid #607c70}
+  .note {background:#f8f4dc; padding:.8em; margin:.6em 0}
+  .stage p:last-child {margin-bottom:0}
+  .cards {position:relative; min-height:218px; margin:12px 0 25px}
+  .card {position:absolute; left:0; top:0; width:min(52%,310px); height:155px; padding:14px; text-align:left; display:flex; flex-direction:column; justify-content:space-between; background:var(--paper); box-shadow:0 2px 6px #393a3624}
+  .card strong {font:clamp(17px,3vw,25px) Georgia,serif}
+  .card[aria-pressed=true] {color:var(--ink); background:var(--paper); border:2px solid var(--green)}
+  .cards[data-mode=stacked] .card[aria-pressed=true] {z-index:5}
+  .cards[data-mode=stacked] .card {left:calc(var(--i)*7px); top:calc(var(--i)*7px)}
+  .cards[data-mode=fanned] .card {left:calc(var(--i)*21%); top:calc(var(--i)*18px)}
+  .cards[data-mode=spread] {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; min-height:160px}
+  .cards[data-mode=spread] .card {position:static; width:100%}
+  .packet {border-top:5px double var(--rule)}
+  .seal {display:flex; align-items:center; gap:1rem; margin:1rem 0}
+  .impression {display:grid; place-items:center; flex-shrink:0; border-radius:50%; width:52px; height:52px; background:var(--rust); color:#fff5df; font:30px Georgia,serif; border:5px double #b58377}
+  .packet details {margin-top:1em}
+  output {display:block; min-height:1.5em}
+  [hidden] {display:none!important}
+  @media(max-width:520px){.cards[data-mode=fanned] {min-height:256px}.cards[data-mode=fanned] .card {width:78%;left:calc(var(--i)*9%);top:calc(var(--i)*44px)}.cards[data-mode=spread] {grid-template-columns:1fr}.cards[data-mode=spread] .card {height:80px}.sheet,.packet{padding:.8rem}.stage{padding:10px}}
+</style>
+<main>
+<header><h1>The Material Grammar of Mutable</h1><p>Three interactive design studies. The papers and verification states are examples for review.</p></header>
+<section>
+<h2>Surface exposure</h2>
+<p>Furl the workshop transcript, then follow its ribbon back to a passage. The research tab belongs to the document.</p>
+<div class="controls"><label for="exposure">Exposure</label> <select id="exposure"><option>Unfurled</option><option>Partial</option><option>Furled</option></select></div>
+<div class="stage">
+<article class="sheet"><header><strong>Workshop transcript</strong><small>Reading copy</small></header>
+<div class="edge"><button id="ribbon">Ribbon · Drying time</button><button id="tab" aria-expanded="false" aria-controls="questions">Questions</button></div>
+<div class="note" id="questions" hidden><strong>Revision questions</strong><br>Which samples were air-dried?</div>
+<div id="body"><p class="passage">We marked each sheet before lifting it from the mould.</p>
+<button id="fold" aria-controls="middle" aria-expanded="false">Show 2 folded paragraphs</button>
+<div id="middle" hidden><p class="passage">The thinner sample was hung separately.</p><p class="passage">The remaining sheets rested under a board.</p></div>
+<p class="passage" id="target" tabindex="-1"><strong>Drying time.</strong> We returned the following morning to check the edges.</p></div>
+<button id="roll" class="roll" title="Drag down to reveal more, or up to furl" aria-controls="body">Furl surface</button></article>
+</div></section>
+<section>
+<h2>One ordered collection</h2><p>Select a member and switch the Stack presentation. Each member keeps its place in the sequence.</p>
+<div class="controls"><label for="modality">Presentation</label> <select id="modality"><option value="stacked">Stacked</option><option value="fanned" selected>Fanned</option><option value="spread">Spread</option></select>
+<label for="member">Member</label> <select id="member"><option>Field sheet</option><option>Contact print</option><option>Reading notes</option></select></div>
+<div class="stage"><h3>Drying trial</h3><div id="cards" class="cards" data-mode="fanned">
+<button class="card" style="--i:0" aria-pressed="true"><strong>Field sheet</strong><small>1 of 3 · Linked document</small></button>
+<button class="card" style="--i:1" aria-pressed="false"><strong>Contact print</strong><small>2 of 3 · Linked image</small></button>
+<button class="card" style="--i:2" aria-pressed="false"><strong>Reading notes</strong><small>3 of 3 · Owned note</small></button>
+</div><output id="selection" aria-live="polite">Selected · Field sheet</output></div></section>
+<section><h2>Envelope and content seal</h2><p>Open the packet and compare the three verification outcomes. Closure and the recorded fingerprint have separate controls.</p>
+<div class="controls"><label for="verification">Illustrated outcome</label> <select id="verification"><option>Verified match</option><option>Mismatch</option><option>Unavailable</option></select></div>
+<div class="stage"><article class="packet"><header><strong>Workshop exchange</strong><small>2 enclosures</small></header>
+<p>Research packet · drying trial</p><div class="seal"><span class="impression" aria-hidden="true">✳</span><div><strong id="state">Verified match</strong><br><small id="reason">Both enclosed sources match their recorded versions.</small></div></div>
+<button id="open" aria-expanded="false" aria-controls="enclosures">Open packet</button>
+<div id="enclosures" hidden><ol><li>Field sheet · reference</li><li>Contact print · included snapshot</li></ol></div>
+<details><summary>Verification scope</summary><p>Ordered enclosure identities and their bytes. Opening the packet and moving it on the canvas are outside this scope. Production verification also shows the time and full digest.</p></details></article></div></section>
+</main>
+<script>
+  const byId = (id) => document.getElementById(id);
+  const exposure = byId('exposure');
+  const roll = byId('roll');
+  let previousOpen = 'Unfurled';
+  function showExposure() {
+    if (exposure.value !== 'Furled') previousOpen = exposure.value;
+    roll.textContent = exposure.value === 'Furled' ? 'Restore ' + previousOpen.toLowerCase() + ' surface' : 'Furl surface';
+    byId('body').hidden = exposure.value === 'Furled';
+    byId('target').hidden = exposure.value !== 'Unfurled';
+    byId('ribbon').textContent = exposure.value === 'Unfurled' ? 'Ribbon · Drying time' : 'Reveal hidden passage · Drying time';
+  }
+  exposure.onchange = showExposure;
+  let drag, dragged = false;
+  roll.onpointerdown = e => {
+    if (e.button !== 0) return;
+    dragged = false;
+    drag = { y:e.clientY, index:exposure.selectedIndex, previous:previousOpen };
+    roll.setPointerCapture(e.pointerId);
+  };
+  roll.onpointermove = e => {
+    if (!drag) return;
+    const steps = Math.trunc((e.clientY - drag.y) / 32);
+    if (!steps && !dragged) return;
+    dragged = true;
+    exposure.selectedIndex = Math.max(0, Math.min(2, drag.index - steps));
+    showExposure();
+  };
+  roll.onpointerup = () => {
+    if (drag && exposure.value === 'Furled') { previousOpen = drag.previous; showExposure(); }
+    drag = undefined;
+  };
+  roll.onpointercancel = () => {
+    if (drag) { exposure.selectedIndex = drag.index; previousOpen = drag.previous; showExposure(); }
+    drag = undefined;
+  };
+  roll.onclick = e => {
+    if (e.detail && dragged) { dragged = false; return; }
+    exposure.value = exposure.value === 'Furled' ? previousOpen : 'Furled';
+    showExposure();
+  };
+  byId('ribbon').onclick = () => { exposure.value = 'Unfurled'; showExposure(); byId('target').focus(); };
+  function toggle(button, panel, labels) {
+    const trigger = byId(button), content = byId(panel);
+    trigger.onclick = () => {
+      content.hidden = !content.hidden;
+      trigger.setAttribute('aria-expanded', String(!content.hidden));
+      if (labels) trigger.textContent = labels[Number(!content.hidden)];
+    };
+  }
+  toggle('tab','questions');
+  toggle('fold','middle',['Show 2 folded paragraphs','Fold 2 paragraphs']);
+  toggle('open','enclosures',['Open packet','Close packet']);
+  byId('modality').onchange = e => { byId('cards').dataset.mode = e.target.value; };
+  const member = byId('member'), cards = Array.from(document.querySelectorAll('.card'));
+  function selectMember(index) {
+    member.selectedIndex = index;
+    cards.forEach((card,i) => card.setAttribute('aria-pressed', String(i === index)));
+    byId('selection').textContent = 'Selected · ' + member.value;
+  }
+  member.onchange = () => selectMember(member.selectedIndex);
+  cards.forEach((card,i) => { card.onclick = () => selectMember(i); });
+  byId('verification').onchange = e => {
+    const index = e.target.selectedIndex;
+    byId('state').textContent = e.target.value;
+    byId('reason').textContent = ['Both enclosed sources match their recorded versions.', 'Field sheet differs from its recorded version.', 'Field sheet could not be read. Verification is incomplete.'][index];
+    document.querySelector('.impression').textContent = ['✳','∕','?'][index];
+  };
+</script>
+</html>
