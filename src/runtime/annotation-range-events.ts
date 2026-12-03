@@ -1,3 +1,4 @@
+import { ReactiveMap } from '@solid-primitives/map';
 import { batch } from 'solid-js';
 import { createStore } from 'solid-js/store';
 
@@ -60,8 +61,8 @@ export class AnnotationRangeEvents {
   private nodeKey?: string;
   private caret?: number;
   private listeners = new Set<(event: AnnotationRangeEvent) => void>();
-  private state = createStore<Record<string, Record<string, boolean>>>({});
-  isActive(nodeKey: string, annotationKey: string) { return this.state[0][nodeKey]?.[annotationKey] ?? false; }
+  private state = new ReactiveMap<string, ReturnType<typeof createStore<Record<string, boolean>>>>();
+  isActive(nodeKey: string, annotationKey: string) { return this.state.get(nodeKey)?.[0][annotationKey] ?? false; }
   subscribe(listener: (event: AnnotationRangeEvent) => void) {
     if(this.disposed)return () => {};
     this.listeners.add(listener);
@@ -78,7 +79,6 @@ export class AnnotationRangeEvents {
   }
   setRanges(nodeKey: string, ranges: AnnotationRange[]) {
     if(this.disposed)return;
-    if (!this.state[0][nodeKey]) this.state[1](nodeKey,{});
     const points=new Map<number,AnnotationRange[]>();
     for(const range of ranges)if(range.isZeroWidth&&Number.isInteger(range.start)&&range.start>=0){const list=points.get(range.start)??[];list.push(Object.freeze({...range}));points.set(range.start,list);}
     this.points.set(nodeKey,points);
@@ -100,12 +100,13 @@ export class AnnotationRangeEvents {
     const previousKey = this.nodeKey;
     batch(() => {
       for (const [key, annotation] of this.active) if (nodeKey !== previousKey || !next.has(key)) {
-        this.state[1](previousKey!,key,undefined!);
+        this.state.get(previousKey!)?.[1](key,undefined!);
         events.push({type:'caret-out-of-range',nodeKey:previousKey!,annotation,reason,caret:nodeKey===previousKey?caret:undefined});
       }
       for (const [key, annotation] of next) if (nodeKey !== previousKey || !this.active.has(key)) {
-        if (!this.state[0][nodeKey!]) this.state[1](nodeKey!,{});
-        this.state[1](nodeKey!,key,true);
+        let entry = this.state.get(nodeKey!);
+        if (!entry) { entry = createStore<Record<string, boolean>>({}); this.state.set(nodeKey!,entry); }
+        entry[1](key,true);
         events.push({type:'caret-in-range',nodeKey:nodeKey!,annotation,caret,reason});
       }
       this.active=next; this.nodeKey=nodeKey; this.caret=caret;
@@ -121,7 +122,7 @@ export class AnnotationRangeEvents {
   remove(nodeKey: string) {
     if (this.nodeKey === nodeKey) this.setCaret();
     this.points.delete(nodeKey);
-    this.ranges.delete(nodeKey); this.state[1](nodeKey,undefined!);
+    this.ranges.delete(nodeKey); this.state.delete(nodeKey);
   }
-  dispose() { if(this.disposed)return;this.transition(undefined,undefined,'dispose');this.disposed=true;this.ranges.clear();this.points.clear();this.listeners.clear();this.keyed.clear(); }
+  dispose() { if(this.disposed)return;this.transition(undefined,undefined,'dispose');this.disposed=true;this.ranges.clear();this.points.clear();this.listeners.clear();this.keyed.clear();this.state.clear(); }
 }

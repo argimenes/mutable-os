@@ -1,0 +1,20 @@
+[
+  {
+    "method": "Enter",
+    "search": {},
+    "confirmation": {
+      "paper": 50,
+      "desktop": 2
+    },
+    "flows": 16
+  },
+  {
+    "method": "Add selected",
+    "search": {},
+    "confirmation": {
+      "paper": 50,
+      "desktop": 2
+    },
+    "flows": 16
+  }
+]

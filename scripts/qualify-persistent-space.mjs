@@ -81,7 +81,11 @@ try {
     const {newSpace}=await vite.ssrLoadModule('/src/features/scrollspace/manifest.ts');
     const inputs={page,url,root:files,source,output,newSpace,browser};
     if(process.env.MATERIAL_MATRIX === '1') await (await import('./benchmark-material-exposure.mjs')).qualify(inputs);
-    else await (await import('./qualify-material-exposure.mjs')).qualify(inputs);
+    else {
+      const desktop=await import('./qualify-material-exposure.mjs');
+      await desktop.qualify(inputs);
+      await desktop.qualifyAcquisitionReads(inputs);
+    }
   } else if(process.env.SPACE_LIFECYCLE_PROOF==='arrival') {
     const {newSpace}=await vite.ssrLoadModule('/src/features/scrollspace/manifest.ts');
     const qualify=process.env.SCROLL_ARRIVAL_SUITE==='acquisition' ? (await import('./qualify-scroll-acquisition.mjs')).qualifyAcquisition : (await import('./qualify-scroll-arrival.mjs')).qualify;

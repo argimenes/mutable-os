@@ -224,8 +224,10 @@ export function cutPaper(
     proposed: group.proposed.flatMap((i) => (i === paper.id ? [i, id] : [i])),
     joins: group.joins.map((j) => (j.a === paper.id ? { a: id, b: j.b } : j)),
   };
-  const next = { ...paper, section: g.id },
-    other = {
+  const next = { ...paper, section: g.id };
+  delete next.exposure;
+  delete next.weighted;
+  const other = {
       ...next,
       id,
       y: Math.min(1e6, paper.y + Math.max(100, Math.round(offset)) + 36),

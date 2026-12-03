@@ -1,3 +1,4 @@
+import { ReactiveMap } from "@solid-primitives/map";
 import { batch } from "solid-js";
 import { createStore } from "solid-js/store";
 import type { BlockNode, NodeKey } from "../block-tree/types";
@@ -18,18 +19,16 @@ const shells = new Set(["side-block","document-block", "main-list-block", "membr
 export class BlockSelectionService {
   readonly state;
   private readonly update;
-  private readonly flags;
-  private readonly setFlags;
+  private readonly flags = new ReactiveMap<NodeKey, boolean>();
   constructor(private readonly editor: ReactiveEditor) {
     [this.state, this.update] = createStore<{ items: SelectedBlock[]; anchorKey?: NodeKey; leadKey?: NodeKey; viewId?: string; scopeKey?: NodeKey; message: string }>({ items: [], message: "" });
-    [this.flags, this.setFlags] = createStore<Record<NodeKey, boolean>>({});
   }
   eligible(key: NodeKey): boolean {
     const node = this.editor.node(key);
     return !!node && !shells.has(node.viewType) && !["text-cell", "inline-image", "cyclic-reference"].includes(node.viewType) &&
       this.editor.projections.get(node.viewId)?.state.rootKey !== key && !node.viewType.endsWith("-background-block");
   }
-  isSelected(key: NodeKey) { return !!this.flags[key]; }
+  isSelected(key: NodeKey) { return this.flags.has(key); }
   /** IDs as requested by callers; missing legacy IDs use session placement keys. */
   get ids(): string[] { return this.state.items.map(item => item.blockId ?? item.placementKey); }
   get nodeKeys(): NodeKey[] { return this.state.items.map(item => item.nodeKey); }
@@ -161,8 +160,8 @@ export class BlockSelectionService {
   private commit(items: SelectedBlock[], context: Partial<Omit<typeof this.state, "items">>) {
     const next = new Set(items.map(item => item.nodeKey));
     batch(() => {
-      for (const item of this.state.items) if (!next.has(item.nodeKey)) this.setFlags(item.nodeKey, false);
-      for (const item of items) if (!this.flags[item.nodeKey]) this.setFlags(item.nodeKey, true);
+      for (const item of this.state.items) if (!next.has(item.nodeKey)) this.flags.delete(item.nodeKey);
+      for (const item of items) if (!this.flags.has(item.nodeKey)) this.flags.set(item.nodeKey, true);
       this.update({ message: "", ...context, items, ...(!items.length ? { anchorKey: undefined, leadKey: undefined, viewId: undefined, scopeKey: undefined } : {}) });
     });
   }

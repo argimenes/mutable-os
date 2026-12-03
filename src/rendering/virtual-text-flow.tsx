@@ -71,7 +71,7 @@ export function VirtualTextFlow(props: { parentKey: string; keys: readonly strin
   const [interacting, setInteracting] = createSignal<string>();
   const [editingWindow, setEditingWindow] = createSignal<string[]>([]);
   const diagnostics = { itemKeys: 0, measurements: 0 };
-  const keys = createMemo(() => props.keys.filter(key => presentationEligible(editor, key)));
+  const keys = createMemo(() => props.keys.filter(key => presentationEligible(editor, key, projection)));
   const indices = createMemo(() => new Map(keys().map((key, index) => [key, index])));
   const session = () => editor.documentSessions?.forNode(props.parentKey);
   const panelPort = useContext(PrincipalScrollport);

@@ -11,10 +11,10 @@ export interface SurfaceExposure {
 export const fullReading: SurfaceExposure = { furled: false, open: { offset: 0 } };
 export const maximumExtent = 1_000_000;
 export function validExposure(value: unknown): value is SurfaceExposure {
-  if (!value || typeof value !== 'object') return false;
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
   const r = value as SurfaceExposure, o = r.open;
   return Object.keys(r).every(k => k === 'furled' || k === 'open') &&
-    typeof r.furled === 'boolean' && !!o && typeof o === 'object' &&
+    typeof r.furled === 'boolean' && !!o && typeof o === 'object' && !Array.isArray(o) &&
     Object.keys(o).every(k => ['extent','offset','waypointId'].includes(k)) &&
     Number.isFinite(o.offset) && o.offset >= 0 && o.offset <= maximumExtent &&
     (o.extent === undefined || (Number.isFinite(o.extent) && o.extent > 0 && o.extent <= maximumExtent)) &&

@@ -58,6 +58,9 @@ export function spaceViewState() {
   return {
     bookmarks: new Map<string, DocumentViewBookmark>(),
     previousReadings: new Map<string, SurfaceExposure>(),
+    openEdgeTabs: new Map<string,string>(),
+    // Reading offsets follow the actual history generation, including undo and redo.
+    readingOffsets: new WeakMap<SurfaceExposure | SpaceSurface, number>(),
     leafBookmarks: new Map<string, string>(),
     scrollPositions: new Map<string, number>(),
     heights: new Map<string, { width: number; height: number }>(),
@@ -177,6 +180,7 @@ export function PopulatedSpace(props: {
     for (const cache of [
       bookmarks,
       props.view.previousReadings,
+      props.view.openEdgeTabs,
       props.view.leafBookmarks,
       scrollPositions,
       heights,
@@ -1106,7 +1110,7 @@ export function PopulatedSpace(props: {
       !!research &&
       s().type === 'document-scroll' &&
       !s().section &&
-      research.level() !== 'Textual' &&
+      research.level() !== 'Textual' && !(reading().open.waypointId && focused() === p.id) &&
       composing() !== p.id &&
       gesture() !== p.id;
     const isLive = createMemo(() => !mapped() && (s().note ? liveNotes().has(p.id) : admitted().has(p.id)));
@@ -1313,16 +1317,24 @@ export function PopulatedSpace(props: {
     }
     const [canReturn, setCanReturn] = createSignal(props.view.previousReadings.has(p.id));
     let readingTicket = 0, directVisit = false, highlightTimer = 0;
+    let restoreFold: (() => void) | undefined;
+    const offsets = props.view.readingOffsets;
+    let pendingOffset: number | undefined;
     const scale = () => (context.coordinates?.scale() ?? 1) * zoom();
     const capacity = () => {
       const mode = s().presentation;
-      return Math.max(1, (mode?.mode === 'constrained' ? mode.height : naturalHeight(s())) - exteriorHeight);
+      if (mode?.mode === 'constrained') return Math.max(1,mode.height - exteriorHeight);
+      // Sample a clipped body's natural capacity once on gesture or command entry.
+      // A cold roll can still restore every unit of its last persisted opening.
+      if (partial() && local?.isConnected) return Math.max(1,local.scrollHeight,reading().open.extent ?? 0);
+      return Math.max(1,naturalHeight(s()) - exteriorHeight,reading().open.extent ?? 0);
     };
     const visibleExtent = () => reading().furled ? 0 : reading().open.extent ?? capacity();
     const snapshot = (): SurfaceExposure => {
       const current = reading();
       if (current.furled) return current;
-      const offset = constrained() ? local?.scrollTop ?? current.open.offset : Math.max(0, viewport().y - position(s()).y);
+      const offset = constrained() ? pendingOffset ?? (papers[p.id] && local?.isConnected ? local.scrollTop : undefined)
+        ?? offsets.get(current) ?? current.open.offset : Math.max(0, viewport().y - position(s()).y);
       return { ...current, open: { ...current.open, offset } };
     };
     function allowed() {
@@ -1340,6 +1352,7 @@ export function PopulatedSpace(props: {
       const old = reading();
       if (old.furled === value.furled && old.open.extent === value.open.extent &&
           old.open.offset === value.open.offset && old.open.waypointId === value.open.waypointId) return;
+      if (!old.furled) offsets.set(s().exposure ?? s(), snapshot().open.offset);
       space.update(p.id, label, { exposure: value });
       if (viewport().y >= position(s()).y + h(s())) camera(viewport().x, position(s()).y - 24);
     }
@@ -1379,10 +1392,10 @@ export function PopulatedSpace(props: {
       article.style.setProperty('--drag-height', value + exteriorHeight + 'px');
       article.setAttribute('data-exposing','');
       article.toggleAttribute('data-material-overlap', value + exteriorHeight > collisionAt);
-      setPreviewOpen(true);
+      setPreviewOpen(value > 0);
     }
-    const highlights = props.editor.temporaryRanges.createCollection('material-ribbon-' + crypto.randomUUID());
-    onCleanup(() => highlights.dispose());
+    let highlights: ReturnType<typeof props.editor.temporaryRanges.createCollection> | undefined;
+    onCleanup(() => highlights?.dispose());
     function follow(w: Waypoint) {
       if (!allowed()) return;
       const pk = livePlacement();
@@ -1390,10 +1403,13 @@ export function PopulatedSpace(props: {
       const resolved = resolveWaypoint(props.editor, pk, w);
       if (resolved.status !== 'Available target' || !resolved.pk) { props.notify(resolved.status); return; }
       props.view.previousReadings.set(p.id, snapshot()); setCanReturn(true);
+      focus(p.id);
       directVisit = true;
-      const extent = Math.min(visibleExtent() || reading().open.extent || 320, capacity());
-      commitReading({furled:false, open:{extent:Math.max(120,extent > 480 ? 320 : extent),offset:0,waypointId:w.id}}, 'Reveal ribbon passage');
-      if (directVisit) { directVisit = false; void visit(w, true); }
+      const maximum = capacity();
+      const previous = reading().open.extent ?? 320;
+      const extent = Math.min(maximum, Math.max(120, previous > 480 ? 320 : previous));
+      commitReading({furled:false, open:{extent,offset:0,waypointId:w.id}}, 'Reveal ribbon passage');
+      if (directVisit) { directVisit = false; requestVisit(w, true); }
     }
     function back() {
       const previous = props.view.previousReadings.get(p.id);
@@ -1402,7 +1418,12 @@ export function PopulatedSpace(props: {
       commitReading(previous, 'Restore preceding reading');
       article.querySelector<HTMLElement>('.material-roll')?.focus({preventScroll:true});
     }
-    async function visit(w: Waypoint, focusReading: boolean) {
+    function requestVisit(w: Waypoint, focusReading: boolean) {
+      void visit(w,focusReading).catch(error => {
+        if (alive && reading().open.waypointId === w.id) props.notify(String(error));
+      });
+    }
+    async function visit(w: Waypoint, focusReading: boolean, retry = true): Promise<void> {
       const ticket = ++readingTicket;
       const current = () => ticket === readingTicket && alive && !reading().furled && reading().open.waypointId === w.id;
       await new Promise(requestAnimationFrame);
@@ -1411,8 +1432,20 @@ export function PopulatedSpace(props: {
       const found = resolveWaypoint(props.editor, root, w);
       if (found.status !== 'Available target' || !found.pk) { props.notify(found.status); return; }
       const node = session.projection.nodeForPlacement(found.pk);
+      const version = node && props.editor.repository.readState().contents[node.contentKey]?.inlineRevision;
+      if (node && props.editor.concertina.state.owner) {
+        restoreFold?.();
+        const range = found.range && props.editor.textRanges.snapshot(node.key,found.range.start,found.range.end);
+        restoreFold = props.editor.concertina.revealMarker(node.key, {id:'material-' + w.id,
+          anchor:range ? {kind:'text-range',range} : {kind:'block',nodeKey:node.key}});
+      }
       if (!node || !await props.editor.focus.ensureRendered(node.key, current) || !current()) {
         if (current()) props.notify('Target is unavailable in this reading.');
+        return;
+      }
+      if (props.editor.repository.readState().contents[node.contentKey]?.inlineRevision !== version) {
+        if (retry) return visit(w, focusReading, false);
+        props.notify('Passage changed during reveal. Follow the ribbon again.');
         return;
       }
       const mount = props.editor.mounts.get(node.key);
@@ -1424,30 +1457,37 @@ export function PopulatedSpace(props: {
         const rects = props.editor.measurements.retainedRangeRects(node.key,start,end,
           props.editor.repository.state.contents[node.contentKey].inlineRevision,box,scale());
         target = rects[0] ?? box;
+        highlights ??= props.editor.temporaryRanges.createCollection('material-ribbon-' + crypto.randomUUID());
         highlights.replace([{id:w.id,range:props.editor.textRanges.snapshot(node.key,start,end),
           renderers:[{id:'ribbon',name:'svg-highlight',params:{color:'#e4ba61'}}]}]);
       }
       local.scrollTop += (target.top - region.top) / scale() - local.clientHeight / 3;
       if (focusReading) local.focus({preventScroll:true});
       clearTimeout(highlightTimer);
-      highlightTimer = window.setTimeout(() => highlights.replace([]), 1400);
+      highlightTimer = window.setTimeout(() => highlights?.replace([]), 1400);
     }
     createEffect(() => {
       const conf = reading(), se = papers[p.id], pk = livePlacement();
       if (!materialPaper() || conf.furled || !se || !pk) return;
+      const offsetKey = untrack(() => s().exposure ?? s());
+      const offset = offsets.get(offsetKey) ?? conf.open.offset;
       const id = conf.open.waypointId;
       const w = id && props.research?.library().waypoint(id);
       untrack(() => {
-        if (w) { const focus = directVisit; directVisit = false; void visit(w, focus); }
+        if (w) { const focus = directVisit; directVisit = false; requestVisit(w, focus); }
         else if (conf.open.extent !== undefined || legacyConstrained()) {
-          const frame = requestAnimationFrame(() => { if (local?.isConnected) local.scrollTop = conf === fullReading ?
-            scrollPositions.get(p.id) ?? 0 : conf.open.offset; });
-          onCleanup(() => cancelAnimationFrame(frame));
-        } else if (conf !== fullReading && conf.open.offset) camera(viewport().x, position(s()).y + conf.open.offset);
+          const expected = conf === fullReading && legacyConstrained() ? scrollPositions.get(p.id) ?? 0 : offset;
+          pendingOffset = expected;
+          const frame = requestAnimationFrame(() => {
+            if (local?.isConnected) local.scrollTop = expected;
+            pendingOffset = undefined;
+          });
+          onCleanup(() => { cancelAnimationFrame(frame); pendingOffset = undefined; });
+        } else if (offset) camera(viewport().x, position(s()).y + offset);
       });
-      onCleanup(() => { readingTicket++; highlights.replace([]); });
+      onCleanup(() => { readingTicket++; restoreFold?.(); restoreFold = undefined; highlights?.replace([]); });
     });
-    const materialUsed = createMemo(() => materialPaper() && !!s().exposure);
+    const materialUsed = createMemo(() => materialPaper() && (!!s().exposure || legacyConstrained()));
     createEffect(() => {
       if (!materialUsed() || !props.research) return;
       const lib = props.research.library();
@@ -1570,11 +1610,13 @@ export function PopulatedSpace(props: {
             disabled={!!s().section} run={() => removeSurface(p.id)}/>
         </header>
         <Show when={eligible(s())}>
+          <div class="material-edge-strip" data-shared-edge={(position(s()).x - viewport().x) * zoom() < 170}>
           <MaterialTabs editor={props.editor} root={livePlacement()} owner={props.owner} occurrence={p.id}
             source={ref().resourceId} active={props.active() === p.id} readOnly={props.readOnly(ref().resourceId)}
-            blocked={() => !!composing()}/>
+            openTabs={props.view.openEdgeTabs} blocked={() => !!composing()}/>
           <MaterialRibbons points={ribbonsBySource().get(ref().resourceId) ?? []} follow={follow}
             back={canReturn() ? back : undefined}/>
+          </div>
         </Show>
         <Show when={!furled(s()) || previewOpen()}>
         <Show
@@ -1626,10 +1668,15 @@ export function PopulatedSpace(props: {
                 >
                   <div
                     class="space-local" inert={editingSurface()} tabindex="-1" aria-label="Document reading position"
-                    onScroll={e => { if (constrained()) scrollPositions.set(p.id,e.currentTarget.scrollTop); }}
+                    onScroll={e => {
+                      if (!constrained() || pendingOffset !== undefined || !papers[p.id] || !e.currentTarget.isConnected) return;
+                      const offset = e.currentTarget.scrollTop;
+                      if (partial()) offsets.set(reading(),offset);
+                      else scrollPositions.set(p.id,offset);
+                    }}
                     ref={(el) => {
                       local = el;
-                      if (constrained())
+                      if (legacyConstrained() && !partial())
                         queueMicrotask(() => {
                           el.scrollTop = scrollPositions.get(p.id) ?? 0;
                         });

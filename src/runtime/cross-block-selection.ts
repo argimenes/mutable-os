@@ -1,7 +1,7 @@
 import { spaceEdgeForChild } from '../features/liminal/presentation';
 import { slotEdge } from '../features/liminal/model';
 import { batch, createSignal } from "solid-js";
-import { createStore } from "solid-js/store";
+import { occurrenceRecord } from "./occurrence-record";
 import type { ReactiveEditor } from "../reactive-editor/editor";
 import type { ViewPosition } from "../block-tree/types";
 import { presentationEligible } from './presentation-eligibility';
@@ -19,14 +19,14 @@ export class CrossBlockSelection {
   private readonly messageSignal = createSignal("");
   readonly message = this.messageSignal[0];
   readonly segments: Record<string, TextSegment | undefined>;
-  private setSegments: ReturnType<typeof createStore<Record<string, TextSegment | undefined>>>[1];
+  private setSegments: ReturnType<typeof occurrenceRecord<TextSegment>>[1];
   private keys: string[] = [];
   private stream?: { revision: number; viewId: string; keys: string[]; indices: Map<string, number> };
   private formatting = false;
   private documentKeys?: string[];
   isDocumentSelection() { return !!this.documentKeys; }
   constructor(private editor: ReactiveEditor) {
-    [this.segments, this.setSegments] = createStore<Record<string, TextSegment | undefined>>({});
+    [this.segments, this.setSegments] = occurrenceRecord<TextSegment>();
     try { this.enabledSignal[1](localStorage.getItem(CROSS_TEXT_PREFERENCE_KEY) === "true"); }
     catch { /* Storage is optional; retain the safe default when unavailable. */ }
   }

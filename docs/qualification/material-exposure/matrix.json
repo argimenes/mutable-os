@@ -4,12 +4,12 @@
       "name": "Papers-1-shared",
       "enabled": false,
       "temperature": "cold",
-      "canvasFrameMs": 76.20000001192238,
-      "paperFrameMs": 76.20000001192238,
-      "firstUsableClickMs": 1917.199999988079,
-      "frames": 99,
-      "p95": 16.799999999999272,
-      "p99": 166.6999999999971,
+      "canvasFrameMs": 45.800000023842586,
+      "paperFrameMs": 45.800000023842586,
+      "firstUsableClickMs": 499.30000001192093,
+      "frames": 23,
+      "p95": 66.69999999999891,
+      "p99": 83.30000000000109,
       "rect": 28,
       "range": 64,
       "hits": 0,
@@ -18,9 +18,9 @@
       "sessions": 1,
       "memory": {
         "Documents": 4,
-        "JSEventListeners": 320,
+        "JSEventListeners": 333,
         "Nodes": 2997,
-        "JSHeapUsedSize": 23260488
+        "JSHeapUsedSize": 23728204
       },
       "nativeOpens": 1
     },
@@ -28,12 +28,12 @@
       "name": "Papers-1-shared",
       "enabled": false,
       "temperature": "warm",
-      "canvasFrameMs": 50.40000003576279,
-      "paperFrameMs": 50.40000003576279,
-      "firstUsableClickMs": 275.30000001192093,
-      "frames": 13,
-      "p95": 66.70000000000073,
-      "p99": 66.70000000000073,
+      "canvasFrameMs": 16.300000023842586,
+      "paperFrameMs": 16.300000023842586,
+      "firstUsableClickMs": 152.4000000357628,
+      "frames": 8,
+      "p95": 33.29999999999927,
+      "p99": 33.29999999999927,
       "rect": 28,
       "range": 28,
       "hits": 8,
@@ -42,9 +42,9 @@
       "sessions": 1,
       "memory": {
         "Documents": 4,
-        "JSEventListeners": 572,
-        "Nodes": 5160,
-        "JSHeapUsedSize": 26159100
+        "JSEventListeners": 585,
+        "Nodes": 5195,
+        "JSHeapUsedSize": 26789596
       },
       "nativeOpens": 1
     },
@@ -52,12 +52,12 @@
       "name": "Papers-1-shared",
       "enabled": true,
       "temperature": "cold",
-      "canvasFrameMs": 107.09999995231647,
-      "paperFrameMs": 107.09999995231647,
-      "firstUsableClickMs": 1344.0999999642372,
-      "frames": 20,
-      "p95": 66.59999999999991,
-      "p99": 950,
+      "canvasFrameMs": 25.599999976158188,
+      "paperFrameMs": 25.599999976158188,
+      "firstUsableClickMs": 194.80000001192093,
+      "frames": 10,
+      "p95": 33.40000000000009,
+      "p99": 33.40000000000009,
       "rect": 28,
       "range": 64,
       "hits": 0,
@@ -66,9 +66,9 @@
       "sessions": 1,
       "memory": {
         "Documents": 5,
-        "JSEventListeners": 349,
-        "Nodes": 6120,
-        "JSHeapUsedSize": 38549788
+        "JSEventListeners": 362,
+        "Nodes": 5975,
+        "JSHeapUsedSize": 33680472
       },
       "nativeOpens": 1
     },
@@ -76,12 +76,12 @@
       "name": "Papers-1-shared",
       "enabled": true,
       "temperature": "warm",
-      "canvasFrameMs": 51.299999952316284,
-      "paperFrameMs": 51.299999952316284,
-      "firstUsableClickMs": 372.2999999523163,
-      "frames": 20,
-      "p95": 33.400000000000546,
-      "p99": 50,
+      "canvasFrameMs": 10.36600001192096,
+      "paperFrameMs": 10.36600001192096,
+      "firstUsableClickMs": 145.70000004768372,
+      "frames": 8,
+      "p95": 16.700000000000045,
+      "p99": 16.700000000000045,
       "rect": 28,
       "range": 28,
       "hits": 8,
@@ -90,9 +90,9 @@
       "sessions": 1,
       "memory": {
         "Documents": 5,
-        "JSEventListeners": 603,
-        "Nodes": 8283,
-        "JSHeapUsedSize": 34827988
+        "JSEventListeners": 616,
+        "Nodes": 8179,
+        "JSHeapUsedSize": 41532176
       },
       "nativeOpens": 1
     },
@@ -100,12 +100,12 @@
       "name": "Papers-20-shared",
       "enabled": false,
       "temperature": "cold",
-      "canvasFrameMs": 34.40000001192084,
-      "paperFrameMs": 34.40000001192084,
-      "firstUsableClickMs": 288.9000000357628,
+      "canvasFrameMs": 38.10000000000002,
+      "paperFrameMs": 38.10000000000002,
+      "firstUsableClickMs": 224,
       "frames": 10,
-      "p95": 116.69999999999982,
-      "p99": 116.69999999999982,
+      "p95": 66.80000000000007,
+      "p99": 66.80000000000007,
       "rect": 54,
       "range": 92,
       "hits": 8,
@@ -114,9 +114,9 @@
       "sessions": 2,
       "memory": {
         "Documents": 8,
-        "JSEventListeners": 1071,
-        "Nodes": 13054,
-        "JSHeapUsedSize": 49855624
+        "JSEventListeners": 1097,
+        "Nodes": 12950,
+        "JSHeapUsedSize": 54547840
       },
       "nativeOpens": 1
     },
@@ -124,12 +124,12 @@
       "name": "Papers-20-shared",
       "enabled": false,
       "temperature": "warm",
-      "canvasFrameMs": 26.29999996423703,
-      "paperFrameMs": 26.29999996423703,
-      "firstUsableClickMs": 266.0999999642372,
-      "frames": 11,
-      "p95": 99.89999999999964,
-      "p99": 99.89999999999964,
+      "canvasFrameMs": 17.499999988079026,
+      "paperFrameMs": 17.499999988079026,
+      "firstUsableClickMs": 170,
+      "frames": 8,
+      "p95": 50,
+      "p99": 50,
       "rect": 54,
       "range": 56,
       "hits": 16,
@@ -138,9 +138,9 @@
       "sessions": 2,
       "memory": {
         "Documents": 8,
-        "JSEventListeners": 1528,
-        "Nodes": 17015,
-        "JSHeapUsedSize": 63380696
+        "JSEventListeners": 1554,
+        "Nodes": 16946,
+        "JSHeapUsedSize": 68357464
       },
       "nativeOpens": 1
     },
@@ -148,12 +148,12 @@
       "name": "Papers-20-shared",
       "enabled": true,
       "temperature": "cold",
-      "canvasFrameMs": 29.59999999999991,
-      "paperFrameMs": 29.59999999999991,
-      "firstUsableClickMs": 501.39999997615814,
-      "frames": 21,
-      "p95": 16.700000000000273,
-      "p99": 166.50000000000023,
+      "canvasFrameMs": 26.29999998807898,
+      "paperFrameMs": 26.29999998807898,
+      "firstUsableClickMs": 195.5,
+      "frames": 9,
+      "p95": 50,
+      "p99": 50,
       "rect": 54,
       "range": 92,
       "hits": 8,
@@ -162,9 +162,9 @@
       "sessions": 2,
       "memory": {
         "Documents": 11,
-        "JSEventListeners": 2000,
-        "Nodes": 21805,
-        "JSHeapUsedSize": 76140940
+        "JSEventListeners": 2039,
+        "Nodes": 21745,
+        "JSHeapUsedSize": 78356256
       },
       "nativeOpens": 1
     },
@@ -172,156 +172,12 @@
       "name": "Papers-20-shared",
       "enabled": true,
       "temperature": "warm",
-      "canvasFrameMs": 34.800000023841676,
-      "paperFrameMs": 34.800000023841676,
-      "firstUsableClickMs": 405,
-      "frames": 18,
-      "p95": 116.59999999999991,
-      "p99": 116.59999999999991,
-      "rect": 54,
-      "range": 56,
-      "hits": 16,
-      "builds": 0,
-      "flows": 16,
-      "sessions": 2,
-      "memory": {
-        "Documents": 7,
-        "JSEventListeners": 562,
-        "Nodes": 13429,
-        "JSHeapUsedSize": 54985456
-      },
-      "nativeOpens": 1
-    },
-    {
-      "name": "Papers-20-distinct",
-      "enabled": false,
-      "temperature": "cold",
-      "canvasFrameMs": 58.299999952316284,
-      "paperFrameMs": 58.299999952316284,
-      "firstUsableClickMs": 296.19999998807907,
-      "frames": 14,
-      "p95": 66.79999999999995,
-      "p99": 66.79999999999995,
-      "rect": 33,
-      "range": 67,
-      "hits": 0,
-      "builds": 9,
-      "flows": 9,
-      "sessions": 2,
-      "memory": {
-        "Documents": 10,
-        "JSEventListeners": 918,
-        "Nodes": 16729,
-        "JSHeapUsedSize": 61628512
-      },
-      "nativeOpens": 2
-    },
-    {
-      "name": "Papers-20-distinct",
-      "enabled": false,
-      "temperature": "warm",
-      "canvasFrameMs": 29.799999952316284,
-      "paperFrameMs": 29.799999952316284,
-      "firstUsableClickMs": 235.19999998807907,
-      "frames": 11,
-      "p95": 50,
-      "p99": 50,
-      "rect": 33,
-      "range": 29,
-      "hits": 9,
-      "builds": 0,
-      "flows": 9,
-      "sessions": 2,
-      "memory": {
-        "Documents": 10,
-        "JSEventListeners": 1221,
-        "Nodes": 19217,
-        "JSHeapUsedSize": 70145836
-      },
-      "nativeOpens": 2
-    },
-    {
-      "name": "Papers-20-distinct",
-      "enabled": true,
-      "temperature": "cold",
-      "canvasFrameMs": 23.000000035762696,
-      "paperFrameMs": 23.000000035762696,
-      "firstUsableClickMs": 225.5,
-      "frames": 10,
-      "p95": 49.899999999999864,
-      "p99": 49.899999999999864,
-      "rect": 33,
-      "range": 67,
-      "hits": 0,
-      "builds": 9,
-      "flows": 9,
-      "sessions": 2,
-      "memory": {
-        "Documents": 13,
-        "JSEventListeners": 1581,
-        "Nodes": 22536,
-        "JSHeapUsedSize": 81959900
-      },
-      "nativeOpens": 2
-    },
-    {
-      "name": "Papers-20-distinct",
-      "enabled": true,
-      "temperature": "warm",
-      "canvasFrameMs": 31.200000023841767,
-      "paperFrameMs": 31.200000023841767,
-      "firstUsableClickMs": 235.19999998807907,
-      "frames": 11,
-      "p95": 50,
-      "p99": 50,
-      "rect": 33,
-      "range": 29,
-      "hits": 9,
-      "builds": 0,
-      "flows": 9,
-      "sessions": 2,
-      "memory": {
-        "Documents": 13,
-        "JSEventListeners": 1888,
-        "Nodes": 25028,
-        "JSHeapUsedSize": 90475224
-      },
-      "nativeOpens": 2
-    },
-    {
-      "name": "Papers-100-shared",
-      "enabled": false,
-      "temperature": "cold",
-      "canvasFrameMs": 23.899999988079117,
-      "paperFrameMs": 23.899999988079117,
-      "firstUsableClickMs": 260.5,
-      "frames": 10,
-      "p95": 116.70000000000005,
-      "p99": 116.70000000000005,
-      "rect": 54,
-      "range": 92,
-      "hits": 8,
-      "builds": 8,
-      "flows": 16,
-      "sessions": 2,
-      "memory": {
-        "Documents": 16,
-        "JSEventListeners": 2356,
-        "Nodes": 29799,
-        "JSHeapUsedSize": 100255760
-      },
-      "nativeOpens": 1
-    },
-    {
-      "name": "Papers-100-shared",
-      "enabled": false,
-      "temperature": "warm",
-      "canvasFrameMs": 25.90000000000009,
-      "paperFrameMs": 25.90000000000009,
-      "firstUsableClickMs": 211.5,
+      "canvasFrameMs": 22.29999998807898,
+      "paperFrameMs": 22.29999998807898,
+      "firstUsableClickMs": 174.80000001192093,
       "frames": 8,
-      "p95": 83.30000000000018,
-      "p99": 83.30000000000018,
+      "p95": 50.09999999999991,
+      "p99": 50.09999999999991,
       "rect": 54,
       "range": 56,
       "hits": 16,
@@ -329,71 +185,23 @@
       "flows": 16,
       "sessions": 2,
       "memory": {
-        "Documents": 16,
-        "JSEventListeners": 2813,
-        "Nodes": 33760,
-        "JSHeapUsedSize": 95010616
+        "Documents": 11,
+        "JSEventListeners": 2500,
+        "Nodes": 25753,
+        "JSHeapUsedSize": 72952788
       },
       "nativeOpens": 1
     },
     {
-      "name": "Papers-100-shared",
-      "enabled": true,
-      "temperature": "cold",
-      "canvasFrameMs": 19.499999976158165,
-      "paperFrameMs": 19.499999976158165,
-      "firstUsableClickMs": 390.19999998807907,
-      "frames": 15,
-      "p95": 150,
-      "p99": 150,
-      "rect": 54,
-      "range": 92,
-      "hits": 8,
-      "builds": 8,
-      "flows": 16,
-      "sessions": 2,
-      "memory": {
-        "Documents": 19,
-        "JSEventListeners": 3285,
-        "Nodes": 38550,
-        "JSHeapUsedSize": 106460396
-      },
-      "nativeOpens": 1
-    },
-    {
-      "name": "Papers-100-shared",
-      "enabled": true,
-      "temperature": "warm",
-      "canvasFrameMs": 29.699999952316375,
-      "paperFrameMs": 29.699999952316375,
-      "firstUsableClickMs": 249.69999998807907,
-      "frames": 9,
-      "p95": 100,
-      "p99": 100,
-      "rect": 54,
-      "range": 56,
-      "hits": 16,
-      "builds": 0,
-      "flows": 16,
-      "sessions": 2,
-      "memory": {
-        "Documents": 19,
-        "JSEventListeners": 3746,
-        "Nodes": 42519,
-        "JSHeapUsedSize": 120171384
-      },
-      "nativeOpens": 1
-    },
-    {
-      "name": "Papers-100-distinct",
+      "name": "Papers-20-distinct",
       "enabled": false,
       "temperature": "cold",
-      "canvasFrameMs": 35.59999999999991,
-      "paperFrameMs": 35.59999999999991,
-      "firstUsableClickMs": 349.19999998807907,
-      "frames": 17,
-      "p95": 50,
-      "p99": 50,
+      "canvasFrameMs": 27.200000011920906,
+      "paperFrameMs": 27.200000011920906,
+      "firstUsableClickMs": 180,
+      "frames": 9,
+      "p95": 33.30000000000007,
+      "p99": 33.30000000000007,
       "rect": 33,
       "range": 67,
       "hits": 0,
@@ -401,47 +209,191 @@
       "flows": 9,
       "sessions": 2,
       "memory": {
-        "Documents": 22,
-        "JSEventListeners": 541,
-        "Nodes": 45819,
-        "JSHeapUsedSize": 83105904
+        "Documents": 14,
+        "JSEventListeners": 2869,
+        "Nodes": 29053,
+        "JSHeapUsedSize": 84406412
       },
       "nativeOpens": 2
     },
     {
-      "name": "Papers-100-distinct",
+      "name": "Papers-20-distinct",
       "enabled": false,
       "temperature": "warm",
-      "canvasFrameMs": 24.90000000000009,
-      "paperFrameMs": 24.90000000000009,
-      "firstUsableClickMs": 177.89999997615814,
-      "frames": 9,
+      "canvasFrameMs": 11.432000011920877,
+      "paperFrameMs": 11.432000011920877,
+      "firstUsableClickMs": 146.5,
+      "frames": 8,
+      "p95": 16.700000000000045,
+      "p99": 16.700000000000045,
+      "rect": 33,
+      "range": 29,
+      "hits": 9,
+      "builds": 0,
+      "flows": 9,
+      "sessions": 2,
+      "memory": {
+        "Documents": 14,
+        "JSEventListeners": 3172,
+        "Nodes": 31576,
+        "JSHeapUsedSize": 93126736
+      },
+      "nativeOpens": 2
+    },
+    {
+      "name": "Papers-20-distinct",
+      "enabled": true,
+      "temperature": "cold",
+      "canvasFrameMs": 27.200000011920906,
+      "paperFrameMs": 27.200000011920906,
+      "firstUsableClickMs": 218.30000001192093,
+      "frames": 12,
+      "p95": 33.200000000000045,
+      "p99": 33.200000000000045,
+      "rect": 33,
+      "range": 67,
+      "hits": 0,
+      "builds": 9,
+      "flows": 9,
+      "sessions": 2,
+      "memory": {
+        "Documents": 11,
+        "JSEventListeners": 510,
+        "Nodes": 20258,
+        "JSHeapUsedSize": 71650524
+      },
+      "nativeOpens": 2
+    },
+    {
+      "name": "Papers-20-distinct",
+      "enabled": true,
+      "temperature": "warm",
+      "canvasFrameMs": 10.966000011920983,
+      "paperFrameMs": 10.966000011920983,
+      "firstUsableClickMs": 146.60000002384186,
+      "frames": 8,
+      "p95": 16.700000000000045,
+      "p99": 16.700000000000045,
+      "rect": 33,
+      "range": 29,
+      "hits": 9,
+      "builds": 0,
+      "flows": 9,
+      "sessions": 2,
+      "memory": {
+        "Documents": 11,
+        "JSEventListeners": 817,
+        "Nodes": 22793,
+        "JSHeapUsedSize": 80568332
+      },
+      "nativeOpens": 2
+    },
+    {
+      "name": "Papers-100-shared",
+      "enabled": false,
+      "temperature": "cold",
+      "canvasFrameMs": 35.60000000000002,
+      "paperFrameMs": 35.60000000000002,
+      "firstUsableClickMs": 220.5,
+      "frames": 10,
+      "p95": 50,
+      "p99": 50,
+      "rect": 54,
+      "range": 92,
+      "hits": 8,
+      "builds": 8,
+      "flows": 16,
+      "sessions": 2,
+      "memory": {
+        "Documents": 14,
+        "JSEventListeners": 1298,
+        "Nodes": 27564,
+        "JSHeapUsedSize": 90124620
+      },
+      "nativeOpens": 1
+    },
+    {
+      "name": "Papers-100-shared",
+      "enabled": false,
+      "temperature": "warm",
+      "canvasFrameMs": 25.399999988079117,
+      "paperFrameMs": 25.399999988079117,
+      "firstUsableClickMs": 161.19999998807907,
+      "frames": 7,
       "p95": 33.299999999999955,
       "p99": 33.299999999999955,
-      "rect": 33,
-      "range": 29,
-      "hits": 9,
+      "rect": 54,
+      "range": 56,
+      "hits": 16,
       "builds": 0,
-      "flows": 9,
+      "flows": 16,
       "sessions": 2,
       "memory": {
-        "Documents": 13,
-        "JSEventListeners": 844,
-        "Nodes": 28338,
-        "JSHeapUsedSize": 92086716
+        "Documents": 14,
+        "JSEventListeners": 1755,
+        "Nodes": 31560,
+        "JSHeapUsedSize": 104015944
       },
-      "nativeOpens": 2
+      "nativeOpens": 1
+    },
+    {
+      "name": "Papers-100-shared",
+      "enabled": true,
+      "temperature": "cold",
+      "canvasFrameMs": 38.60000002384186,
+      "paperFrameMs": 38.60000002384186,
+      "firstUsableClickMs": 209.20000004768372,
+      "frames": 9,
+      "p95": 66.69999999999993,
+      "p99": 66.69999999999993,
+      "rect": 54,
+      "range": 92,
+      "hits": 8,
+      "builds": 8,
+      "flows": 16,
+      "sessions": 2,
+      "memory": {
+        "Documents": 17,
+        "JSEventListeners": 2240,
+        "Nodes": 36359,
+        "JSHeapUsedSize": 117075952
+      },
+      "nativeOpens": 1
+    },
+    {
+      "name": "Papers-100-shared",
+      "enabled": true,
+      "temperature": "warm",
+      "canvasFrameMs": 14.400000000000091,
+      "paperFrameMs": 14.400000000000091,
+      "firstUsableClickMs": 183.69999998807907,
+      "frames": 8,
+      "p95": 50,
+      "p99": 50,
+      "rect": 54,
+      "range": 56,
+      "hits": 16,
+      "builds": 0,
+      "flows": 16,
+      "sessions": 2,
+      "memory": {
+        "Documents": 17,
+        "JSEventListeners": 2701,
+        "Nodes": 40367,
+        "JSHeapUsedSize": 111166084
+      },
+      "nativeOpens": 1
     },
     {
       "name": "Papers-100-distinct",
-      "enabled": true,
+      "enabled": false,
       "temperature": "cold",
-      "canvasFrameMs": 28.70000002384188,
-      "paperFrameMs": 28.70000002384188,
-      "firstUsableClickMs": 214.4000000357628,
+      "canvasFrameMs": 37.799999999999955,
+      "paperFrameMs": 37.799999999999955,
+      "firstUsableClickMs": 206.19999998807907,
       "frames": 11,
-      "p95": 50,
-      "p99": 50,
+      "p95": 33.39999999999998,
+      "p99": 33.39999999999998,
       "rect": 33,
       "range": 67,
       "hits": 0,
@@ -449,21 +401,21 @@
       "flows": 9,
       "sessions": 2,
       "memory": {
-        "Documents": 16,
-        "JSEventListeners": 1204,
-        "Nodes": 31657,
-        "JSHeapUsedSize": 99416824
+        "Documents": 20,
+        "JSEventListeners": 3070,
+        "Nodes": 43667,
+        "JSHeapUsedSize": 120984824
       },
       "nativeOpens": 2
     },
     {
       "name": "Papers-100-distinct",
-      "enabled": true,
+      "enabled": false,
       "temperature": "warm",
-      "canvasFrameMs": 27.300000023841903,
-      "paperFrameMs": 27.300000023841903,
-      "firstUsableClickMs": 230.69999998807907,
-      "frames": 13,
+      "canvasFrameMs": 24.600000011920883,
+      "paperFrameMs": 24.600000011920883,
+      "firstUsableClickMs": 143.89999997615814,
+      "frames": 8,
       "p95": 16.799999999999955,
       "p99": 16.799999999999955,
       "rect": 33,
@@ -473,10 +425,58 @@
       "flows": 9,
       "sessions": 2,
       "memory": {
-        "Documents": 16,
-        "JSEventListeners": 1511,
-        "Nodes": 34149,
-        "JSHeapUsedSize": 108335052
+        "Documents": 20,
+        "JSEventListeners": 3373,
+        "Nodes": 46190,
+        "JSHeapUsedSize": 130083420
+      },
+      "nativeOpens": 2
+    },
+    {
+      "name": "Papers-100-distinct",
+      "enabled": true,
+      "temperature": "cold",
+      "canvasFrameMs": 37.09999995231624,
+      "paperFrameMs": 37.09999995231624,
+      "firstUsableClickMs": 188.79999995231628,
+      "frames": 10,
+      "p95": 33.30000000000018,
+      "p99": 33.30000000000018,
+      "rect": 33,
+      "range": 67,
+      "hits": 0,
+      "builds": 9,
+      "flows": 9,
+      "sessions": 2,
+      "memory": {
+        "Documents": 23,
+        "JSEventListeners": 3746,
+        "Nodes": 49518,
+        "JSHeapUsedSize": 141947108
+      },
+      "nativeOpens": 2
+    },
+    {
+      "name": "Papers-100-distinct",
+      "enabled": true,
+      "temperature": "warm",
+      "canvasFrameMs": 11,
+      "paperFrameMs": 11,
+      "firstUsableClickMs": 146.4000000357628,
+      "frames": 8,
+      "p95": 16.700000000000045,
+      "p99": 16.700000000000045,
+      "rect": 33,
+      "range": 29,
+      "hits": 9,
+      "builds": 0,
+      "flows": 9,
+      "sessions": 2,
+      "memory": {
+        "Documents": 23,
+        "JSEventListeners": 4053,
+        "Nodes": 52053,
+        "JSHeapUsedSize": 151069488
       },
       "nativeOpens": 2
     },
@@ -484,23 +484,23 @@
       "name": "Long",
       "enabled": false,
       "temperature": "cold",
-      "canvasFrameMs": 27.300000035762764,
-      "paperFrameMs": 27.300000035762764,
-      "firstUsableClickMs": 3296.900000035763,
-      "frames": 84,
-      "p95": 16.799999999999955,
-      "p99": 1900,
+      "canvasFrameMs": 23.90000001192095,
+      "paperFrameMs": 23.90000001192095,
+      "firstUsableClickMs": 2462.600000023842,
+      "frames": 64,
+      "p95": 16.800000000000068,
+      "p99": 1366.6000000000001,
       "rect": 55,
       "range": 481,
       "hits": 0,
       "builds": 13,
-      "flows": 13,
+      "flows": 10,
       "sessions": 1,
       "memory": {
-        "Documents": 19,
-        "JSEventListeners": 2100,
-        "Nodes": 57637,
-        "JSHeapUsedSize": 219802124
+        "Documents": 15,
+        "JSEventListeners": 812,
+        "Nodes": 49896,
+        "JSHeapUsedSize": 170595220
       },
       "nativeOpens": 1
     },
@@ -508,23 +508,23 @@
       "name": "Long",
       "enabled": false,
       "temperature": "warm",
-      "canvasFrameMs": 16.40000002384204,
-      "paperFrameMs": 16.40000002384204,
-      "firstUsableClickMs": 2386.300000011921,
-      "frames": 93,
-      "p95": 16.800000000000182,
-      "p99": 766.6000000000004,
+      "canvasFrameMs": 35.59999997615796,
+      "paperFrameMs": 35.59999997615796,
+      "firstUsableClickMs": 1690.3999999761581,
+      "frames": 69,
+      "p95": 16.799999999999727,
+      "p99": 550,
       "rect": 55,
       "range": 234,
       "hits": 13,
       "builds": 0,
-      "flows": 10,
+      "flows": 13,
       "sessions": 1,
       "memory": {
-        "Documents": 17,
-        "JSEventListeners": 1023,
-        "Nodes": 65047,
-        "JSHeapUsedSize": 199928004
+        "Documents": 15,
+        "JSEventListeners": 1356,
+        "Nodes": 72604,
+        "JSHeapUsedSize": 226897672
       },
       "nativeOpens": 1
     },
@@ -532,12 +532,12 @@
       "name": "Long",
       "enabled": true,
       "temperature": "cold",
-      "canvasFrameMs": 29.399999964237168,
-      "paperFrameMs": 29.399999964237168,
-      "firstUsableClickMs": 3332,
-      "frames": 88,
+      "canvasFrameMs": 39.500000011920974,
+      "paperFrameMs": 39.500000011920974,
+      "firstUsableClickMs": 4126.5,
+      "frames": 156,
       "p95": 16.799999999999727,
-      "p99": 1833.3000000000002,
+      "p99": 50,
       "rect": 55,
       "range": 481,
       "hits": 0,
@@ -545,13 +545,571 @@
       "flows": 13,
       "sessions": 1,
       "memory": {
-        "Documents": 20,
-        "JSEventListeners": 1614,
-        "Nodes": 88550,
-        "JSHeapUsedSize": 326211576
+        "Documents": 18,
+        "JSEventListeners": 1960,
+        "Nodes": 96114,
+        "JSHeapUsedSize": 337618632
+      },
+      "nativeOpens": 1
+    },
+    {
+      "name": "Long",
+      "enabled": true,
+      "temperature": "warm",
+      "canvasFrameMs": 25.500000011920747,
+      "paperFrameMs": 25.500000011920747,
+      "firstUsableClickMs": 1837.699999988079,
+      "frames": 71,
+      "p95": 16.700000000000728,
+      "p99": 616.6000000000004,
+      "rect": 55,
+      "range": 234,
+      "hits": 13,
+      "builds": 0,
+      "flows": 13,
+      "sessions": 1,
+      "memory": {
+        "Documents": 18,
+        "JSEventListeners": 2524,
+        "Nodes": 118829,
+        "JSHeapUsedSize": 399219116
       },
       "nativeOpens": 1
     }
   ],
-  "cycles": []
+  "cycles": [
+    {
+      "i": 0,
+      "ms": 1067,
+      "reading": {
+        "top": 268,
+        "height": 384,
+        "first": "2a48c9d9-b4fc-4a8d-8b0d-7ae4936f31e0"
+      },
+      "hiddenSessions": 0,
+      "hits": 38,
+      "builds": 32,
+      "replacements": 1,
+      "revision": 3,
+      "flows": 11,
+      "sessions": 1,
+      "memory": {
+        "Documents": 3,
+        "JSEventListeners": 425,
+        "Nodes": 15633,
+        "JSHeapUsedSize": 147061528
+      }
+    },
+    {
+      "i": 1,
+      "ms": 700,
+      "reading": {
+        "top": 268,
+        "height": 384,
+        "first": "2a48c9d9-b4fc-4a8d-8b0d-7ae4936f31e0"
+      },
+      "hiddenSessions": 0,
+      "hits": 51,
+      "builds": 32,
+      "replacements": 1,
+      "revision": 3,
+      "flows": 11,
+      "sessions": 1,
+      "memory": {
+        "Documents": 3,
+        "JSEventListeners": 426,
+        "Nodes": 15638,
+        "JSHeapUsedSize": 147156248
+      }
+    },
+    {
+      "i": 2,
+      "ms": 733,
+      "reading": {
+        "top": 268,
+        "height": 384,
+        "first": "2a48c9d9-b4fc-4a8d-8b0d-7ae4936f31e0"
+      },
+      "hiddenSessions": 0,
+      "hits": 64,
+      "builds": 32,
+      "replacements": 1,
+      "revision": 3,
+      "flows": 11,
+      "sessions": 1,
+      "memory": {
+        "Documents": 3,
+        "JSEventListeners": 427,
+        "Nodes": 15643,
+        "JSHeapUsedSize": 147461188
+      }
+    },
+    {
+      "i": 3,
+      "ms": 753,
+      "reading": {
+        "top": 268,
+        "height": 384,
+        "first": "2a48c9d9-b4fc-4a8d-8b0d-7ae4936f31e0"
+      },
+      "hiddenSessions": 0,
+      "hits": 77,
+      "builds": 32,
+      "replacements": 1,
+      "revision": 3,
+      "flows": 11,
+      "sessions": 1,
+      "memory": {
+        "Documents": 3,
+        "JSEventListeners": 428,
+        "Nodes": 15648,
+        "JSHeapUsedSize": 147462512
+      }
+    },
+    {
+      "i": 4,
+      "ms": 826,
+      "reading": {
+        "top": 268,
+        "height": 384,
+        "first": "2a48c9d9-b4fc-4a8d-8b0d-7ae4936f31e0"
+      },
+      "hiddenSessions": 0,
+      "hits": 90,
+      "builds": 32,
+      "replacements": 1,
+      "revision": 3,
+      "flows": 11,
+      "sessions": 1,
+      "memory": {
+        "Documents": 3,
+        "JSEventListeners": 429,
+        "Nodes": 15653,
+        "JSHeapUsedSize": 147590220
+      }
+    },
+    {
+      "i": 5,
+      "ms": 806,
+      "reading": {
+        "top": 268,
+        "height": 384,
+        "first": "2a48c9d9-b4fc-4a8d-8b0d-7ae4936f31e0"
+      },
+      "hiddenSessions": 0,
+      "hits": 103,
+      "builds": 32,
+      "replacements": 1,
+      "revision": 3,
+      "flows": 11,
+      "sessions": 1,
+      "memory": {
+        "Documents": 3,
+        "JSEventListeners": 430,
+        "Nodes": 15658,
+        "JSHeapUsedSize": 147958660
+      }
+    },
+    {
+      "i": 6,
+      "ms": 713,
+      "reading": {
+        "top": 268,
+        "height": 384,
+        "first": "2a48c9d9-b4fc-4a8d-8b0d-7ae4936f31e0"
+      },
+      "hiddenSessions": 0,
+      "hits": 116,
+      "builds": 32,
+      "replacements": 1,
+      "revision": 3,
+      "flows": 11,
+      "sessions": 1,
+      "memory": {
+        "Documents": 3,
+        "JSEventListeners": 431,
+        "Nodes": 15663,
+        "JSHeapUsedSize": 148083908
+      }
+    },
+    {
+      "i": 7,
+      "ms": 702,
+      "reading": {
+        "top": 268,
+        "height": 384,
+        "first": "2a48c9d9-b4fc-4a8d-8b0d-7ae4936f31e0"
+      },
+      "hiddenSessions": 0,
+      "hits": 129,
+      "builds": 32,
+      "replacements": 1,
+      "revision": 3,
+      "flows": 11,
+      "sessions": 1,
+      "memory": {
+        "Documents": 3,
+        "JSEventListeners": 432,
+        "Nodes": 15668,
+        "JSHeapUsedSize": 148086692
+      }
+    },
+    {
+      "i": 8,
+      "ms": 725,
+      "reading": {
+        "top": 268,
+        "height": 384,
+        "first": "2a48c9d9-b4fc-4a8d-8b0d-7ae4936f31e0"
+      },
+      "hiddenSessions": 0,
+      "hits": 142,
+      "builds": 32,
+      "replacements": 1,
+      "revision": 3,
+      "flows": 11,
+      "sessions": 1,
+      "memory": {
+        "Documents": 3,
+        "JSEventListeners": 433,
+        "Nodes": 15673,
+        "JSHeapUsedSize": 148126540
+      }
+    },
+    {
+      "i": 9,
+      "ms": 663,
+      "reading": {
+        "top": 268,
+        "height": 384,
+        "first": "2a48c9d9-b4fc-4a8d-8b0d-7ae4936f31e0"
+      },
+      "hiddenSessions": 0,
+      "hits": 155,
+      "builds": 32,
+      "replacements": 1,
+      "revision": 3,
+      "flows": 11,
+      "sessions": 1,
+      "memory": {
+        "Documents": 3,
+        "JSEventListeners": 434,
+        "Nodes": 15678,
+        "JSHeapUsedSize": 148097004
+      }
+    },
+    {
+      "i": 10,
+      "ms": 802,
+      "reading": {
+        "top": 268,
+        "height": 384,
+        "first": "2a48c9d9-b4fc-4a8d-8b0d-7ae4936f31e0"
+      },
+      "hiddenSessions": 0,
+      "hits": 168,
+      "builds": 32,
+      "replacements": 1,
+      "revision": 3,
+      "flows": 11,
+      "sessions": 1,
+      "memory": {
+        "Documents": 3,
+        "JSEventListeners": 435,
+        "Nodes": 15683,
+        "JSHeapUsedSize": 148142468
+      }
+    },
+    {
+      "i": 11,
+      "ms": 846,
+      "reading": {
+        "top": 268,
+        "height": 384,
+        "first": "2a48c9d9-b4fc-4a8d-8b0d-7ae4936f31e0"
+      },
+      "hiddenSessions": 0,
+      "hits": 181,
+      "builds": 32,
+      "replacements": 1,
+      "revision": 3,
+      "flows": 11,
+      "sessions": 1,
+      "memory": {
+        "Documents": 3,
+        "JSEventListeners": 436,
+        "Nodes": 15688,
+        "JSHeapUsedSize": 148141292
+      }
+    },
+    {
+      "i": 12,
+      "ms": 1260,
+      "reading": {
+        "top": 268,
+        "height": 384,
+        "first": "2a48c9d9-b4fc-4a8d-8b0d-7ae4936f31e0"
+      },
+      "hiddenSessions": 0,
+      "hits": 194,
+      "builds": 32,
+      "replacements": 1,
+      "revision": 3,
+      "flows": 11,
+      "sessions": 1,
+      "memory": {
+        "Documents": 3,
+        "JSEventListeners": 437,
+        "Nodes": 15693,
+        "JSHeapUsedSize": 148152888
+      }
+    },
+    {
+      "i": 13,
+      "ms": 1013,
+      "reading": {
+        "top": 268,
+        "height": 384,
+        "first": "2a48c9d9-b4fc-4a8d-8b0d-7ae4936f31e0"
+      },
+      "hiddenSessions": 0,
+      "hits": 207,
+      "builds": 32,
+      "replacements": 1,
+      "revision": 3,
+      "flows": 11,
+      "sessions": 1,
+      "memory": {
+        "Documents": 3,
+        "JSEventListeners": 438,
+        "Nodes": 15698,
+        "JSHeapUsedSize": 148009788
+      }
+    },
+    {
+      "i": 14,
+      "ms": 906,
+      "reading": {
+        "top": 268,
+        "height": 384,
+        "first": "2a48c9d9-b4fc-4a8d-8b0d-7ae4936f31e0"
+      },
+      "hiddenSessions": 0,
+      "hits": 220,
+      "builds": 32,
+      "replacements": 1,
+      "revision": 3,
+      "flows": 11,
+      "sessions": 1,
+      "memory": {
+        "Documents": 3,
+        "JSEventListeners": 439,
+        "Nodes": 15703,
+        "JSHeapUsedSize": 148210244
+      }
+    },
+    {
+      "i": 15,
+      "ms": 832,
+      "reading": {
+        "top": 268,
+        "height": 384,
+        "first": "2a48c9d9-b4fc-4a8d-8b0d-7ae4936f31e0"
+      },
+      "hiddenSessions": 0,
+      "hits": 233,
+      "builds": 32,
+      "replacements": 1,
+      "revision": 3,
+      "flows": 11,
+      "sessions": 1,
+      "memory": {
+        "Documents": 3,
+        "JSEventListeners": 440,
+        "Nodes": 15708,
+        "JSHeapUsedSize": 148243304
+      }
+    },
+    {
+      "i": 16,
+      "ms": 920,
+      "reading": {
+        "top": 268,
+        "height": 384,
+        "first": "2a48c9d9-b4fc-4a8d-8b0d-7ae4936f31e0"
+      },
+      "hiddenSessions": 0,
+      "hits": 246,
+      "builds": 32,
+      "replacements": 1,
+      "revision": 3,
+      "flows": 11,
+      "sessions": 1,
+      "memory": {
+        "Documents": 3,
+        "JSEventListeners": 441,
+        "Nodes": 15713,
+        "JSHeapUsedSize": 148314204
+      }
+    },
+    {
+      "i": 17,
+      "ms": 897,
+      "reading": {
+        "top": 268,
+        "height": 384,
+        "first": "2a48c9d9-b4fc-4a8d-8b0d-7ae4936f31e0"
+      },
+      "hiddenSessions": 0,
+      "hits": 259,
+      "builds": 32,
+      "replacements": 1,
+      "revision": 3,
+      "flows": 11,
+      "sessions": 1,
+      "memory": {
+        "Documents": 3,
+        "JSEventListeners": 442,
+        "Nodes": 15718,
+        "JSHeapUsedSize": 148285004
+      }
+    },
+    {
+      "i": 18,
+      "ms": 883,
+      "reading": {
+        "top": 268,
+        "height": 384,
+        "first": "2a48c9d9-b4fc-4a8d-8b0d-7ae4936f31e0"
+      },
+      "hiddenSessions": 0,
+      "hits": 272,
+      "builds": 32,
+      "replacements": 1,
+      "revision": 3,
+      "flows": 11,
+      "sessions": 1,
+      "memory": {
+        "Documents": 3,
+        "JSEventListeners": 443,
+        "Nodes": 15723,
+        "JSHeapUsedSize": 148329356
+      }
+    },
+    {
+      "i": 19,
+      "ms": 776,
+      "reading": {
+        "top": 268,
+        "height": 384,
+        "first": "2a48c9d9-b4fc-4a8d-8b0d-7ae4936f31e0"
+      },
+      "hiddenSessions": 0,
+      "hits": 285,
+      "builds": 32,
+      "replacements": 1,
+      "revision": 3,
+      "flows": 11,
+      "sessions": 1,
+      "memory": {
+        "Documents": 3,
+        "JSEventListeners": 444,
+        "Nodes": 15728,
+        "JSHeapUsedSize": 148332444
+      }
+    },
+    {
+      "i": 20,
+      "ms": 925,
+      "reading": {
+        "top": 268,
+        "height": 384,
+        "first": "2a48c9d9-b4fc-4a8d-8b0d-7ae4936f31e0"
+      },
+      "hiddenSessions": 0,
+      "hits": 298,
+      "builds": 32,
+      "replacements": 1,
+      "revision": 3,
+      "flows": 11,
+      "sessions": 1,
+      "memory": {
+        "Documents": 3,
+        "JSEventListeners": 445,
+        "Nodes": 15733,
+        "JSHeapUsedSize": 148399164
+      }
+    },
+    {
+      "i": 21,
+      "ms": 805,
+      "reading": {
+        "top": 268,
+        "height": 384,
+        "first": "2a48c9d9-b4fc-4a8d-8b0d-7ae4936f31e0"
+      },
+      "hiddenSessions": 0,
+      "hits": 311,
+      "builds": 32,
+      "replacements": 1,
+      "revision": 3,
+      "flows": 11,
+      "sessions": 1,
+      "memory": {
+        "Documents": 3,
+        "JSEventListeners": 446,
+        "Nodes": 15738,
+        "JSHeapUsedSize": 148361700
+      }
+    },
+    {
+      "i": 22,
+      "ms": 805,
+      "reading": {
+        "top": 268,
+        "height": 384,
+        "first": "2a48c9d9-b4fc-4a8d-8b0d-7ae4936f31e0"
+      },
+      "hiddenSessions": 0,
+      "hits": 324,
+      "builds": 32,
+      "replacements": 1,
+      "revision": 3,
+      "flows": 11,
+      "sessions": 1,
+      "memory": {
+        "Documents": 3,
+        "JSEventListeners": 447,
+        "Nodes": 15743,
+        "JSHeapUsedSize": 148432596
+      }
+    },
+    {
+      "i": 23,
+      "ms": 768,
+      "reading": {
+        "top": 268,
+        "height": 384,
+        "first": "2a48c9d9-b4fc-4a8d-8b0d-7ae4936f31e0"
+      },
+      "hiddenSessions": 0,
+      "hits": 337,
+      "builds": 32,
+      "replacements": 1,
+      "revision": 3,
+      "flows": 11,
+      "sessions": 1,
+      "memory": {
+        "Documents": 3,
+        "JSEventListeners": 448,
+        "Nodes": 15748,
+        "JSHeapUsedSize": 148432748
+      }
+    }
+  ],
+  "typing": {
+    "snapshots": 0,
+    "distantAnnotationReads": 0,
+    "requests": []
+  }
 }

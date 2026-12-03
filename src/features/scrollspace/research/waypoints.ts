@@ -125,6 +125,14 @@ export function resolveWaypoint(
     }
     return { status: hint ? 'Missing local marker' : 'Missing passage target', pk: hint };
   }
+  if (t.kind === 'block') {
+    const matches = portalBlockChoices(st,doc.contentKey,true).filter(row =>
+      row.id === t.blockId && (!t.placementId || row.placementId === t.placementId));
+    if (!matches.length) return {status:'Missing block target'};
+    if (matches.length > 1) return {status:'Ambiguous block target'};
+    const pk = matches[0].placement;
+    return {pk,status:metadata(e,pk).researchWaypoints?.includes(w.id) ? 'Available target' : 'Missing local marker'};
+  }
   const pk = targetPlacement(e, root, t);
   return !pk
     ? { status: 'Deleted or ambiguous target' }

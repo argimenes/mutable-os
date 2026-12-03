@@ -1,7 +1,7 @@
 import type { EffectParams, RendererBinding, PropertyTypeDefinition } from "./visual-effect-registry";
 import { immutable } from "./effect-contributions";
 import { batch } from "solid-js";
-import { createStore } from "solid-js/store";
+import { occurrenceRecord } from "./occurrence-record";
 import type { SearchMatchSet } from "./text-search";
 import type { TextRangeSnapshot } from "./text-ranges";
 export interface TemporaryRange {
@@ -42,7 +42,7 @@ export class SessionDecorations {
   private nodeOwners = new Map<string, Map<string, SessionDecoration[]>>();
   private ownerOrder = new Map<string, number>();
   private nextOrder = 0;
-  constructor() { [this.nodes, this.setNodes] = createStore<Record<string, SessionDecoration[]>>({}); }
+  constructor() { [this.nodes, this.setNodes] = occurrenceRecord<SessionDecoration[]>(); }
   attachMatches(owner: string, set: SearchMatchSet, style: { type?: string; fill?: string; priority?: number; excludeLabel?: string; excludeTitle?: string; exclude?: (id: string, context: { keyboard: boolean }) => void } = {}) {
     this.assertLive();
     const previous = this.owners.get(owner);
@@ -94,7 +94,7 @@ export class SessionDecorations {
       const layer = this.owners.get(owner); if (!layer) continue;
       layer.matches = layer.matches.map(match => ({ ...match, ranges: match.ranges.filter(range => range.nodeKey !== nodeKey) }));
       this.refreshOwner(owner);
-    } });
+    } this.setNodes(nodeKey,undefined); });
   }
 
   dispose() { if(this.disposed)return; this.disposed=true; this.clearAll(); this.claims.clear(); }
@@ -116,7 +116,7 @@ export class SessionDecorations {
       const keep = (d:SessionDecoration) => !keys.has(JSON.stringify([d.owner,d.id]));
       const owners = this.nodeOwners.get(node);
       if (owners) for (const [owner, decorations] of owners) owners.set(owner, decorations.filter(keep));
-      this.setNodes(node,(current:SessionDecoration[]|undefined)=>(current??[]).filter(keep));
+      this.setNodes(node,(this.nodes[node] ?? []).filter(keep));
     }});
     this.contentIndex.delete(contentKey);
   }

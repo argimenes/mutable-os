@@ -437,5 +437,10 @@
 .material-ribbons .material-ribbon {color:#fff;background:#516b60;border:0;padding-left:14px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,6px 50%);max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .material-tabs details,.material-ribbons details {background:#fffefa}
 .material-tab-panel {background:#fffef7;border:1px solid #c6c3b6;padding:8px;width:240px;max-height:320px;overflow:auto}
-.material-tab-panel>button {float:right}
+.material-tab-panel>button {display:block;margin-inline-start:auto;position:relative;z-index:1}
+.material-edge-strip {display:contents}
+.material-edge-strip[data-shared-edge=true] {position:absolute;display:flex;flex-direction:column;align-items:flex-start;gap:3px;top:4px;left:100%;z-index:5}
+.material-edge-strip[data-shared-edge=true] :is(.material-tabs,.material-ribbons) {position:static;align-items:flex-start}
+.material-edge-strip[data-shared-edge=true] .material-ribbon {clip-path:polygon(0 0,100% 0,calc(100% - 6px) 50%,100% 100%,0 100%);padding:4px 14px 4px 8px}
+.material-edge-strip :focus-visible {outline:2px solid #405f4d;outline-offset:1px}
 .space-sheet[data-detail=proxy] .material-roll {background:#c6c7b7}

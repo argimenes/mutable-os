@@ -164,3 +164,20 @@ it('persists continuous exposure per occurrence, keeps its open reading through 
     {furled:false,open:{offset:-1}}, {furled:0,open:{offset:0}}])
     expect(()=>decodeSpace({...partial,surfaces:[{...partial.surfaces[0],exposure:invalid}]})).toThrow();
 });
+
+it('captures a session offset on explicit save without adding an arrangement step', () => {
+  const legacy = newSpace('Study','letter');
+  const space = spaceSession(legacy,undefined,true);
+  const offsets = new WeakMap<object,number>();
+  space.captureReadingOffsets(offsets);
+  expect(space.state()).toBe(legacy);
+  const exposure = {furled:false, open:{extent:290,offset:0}};
+  space.update(legacy.surfaces[0].id,'Read',{exposure});
+  offsets.set(exposure,208);
+  space.captureReadingOffsets(offsets);
+  expect(space.state().surfaces[0].exposure?.open.offset).toBe(208);
+  space.undo();
+  expect(space.state()).toBe(legacy);
+  space.redo();
+  expect(space.state().surfaces[0].exposure?.open.offset).toBe(208);
+});

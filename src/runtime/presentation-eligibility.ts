@@ -1,5 +1,6 @@
 import { foldedSpace } from '../features/liminal/presentation';
 import type { ReactiveEditor } from '../reactive-editor/editor';
+import type { BlockTreeProjection } from '../block-tree/projection';
 import type { BlockNode } from '../block-tree/types';
 import { listItemOwner } from './text-lists';
 
@@ -15,10 +16,10 @@ export function activeViewChild(editor: ReactiveEditor, node: BlockNode): string
 }
 
 /** Mounting is deliberately absent: an occurrence can be eligible offscreen. */
-export function presentationEligible(editor: ReactiveEditor, key: string): boolean {
-  let node = editor.node(key);
+export function presentationEligible(editor: ReactiveEditor, key: string, owner?: BlockTreeProjection): boolean {
+  let node = owner ? owner.node(key) : editor.node(key);
   if (!node || editor.concertina.presentation(key).hidden) return false;
-  const projection = editor.projections.get(node.viewId);
+  const projection = owner ?? editor.projections.get(node.viewId);
   while (node) {
     if (editor.viewVisibility.isClosed(node.placementKey)) return false;
     if (node.viewType === 'indented-list-block' && (listItemOwner(projection!, node.key)?.payload.metadata as any)?.listCollapsed) return false;

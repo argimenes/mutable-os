@@ -64,6 +64,7 @@
     "@paper-design/shaders": "^0.0.16",
     "@retorquere/bibtex-parser": "12.1.9",
     "@solid-primitives/autofocus": "^0.0.111",
+    "@solid-primitives/map": "^0.4.13",
     "@solid-primitives/scheduled": "^1.4.4",
     "@surrealdb/node": "^1.0.0-beta.3",
     "@tabler/icons-solidjs": "^3.31.0",

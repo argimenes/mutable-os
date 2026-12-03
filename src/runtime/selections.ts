@@ -1,4 +1,4 @@
-import { createStore } from "solid-js/store";
+import { occurrenceRecord } from "./occurrence-record";
 import type {
   ContentKey,
   NodeKey,
@@ -16,7 +16,7 @@ export class SelectionService {
   private readonly setSets: (...args: any[]) => void;
 
   constructor() {
-    const [sets, setSets] = createStore<Record<NodeKey, SelectionSet>>({});
+    const [sets, setSets] = occurrenceRecord<SelectionSet>();
     this.sets = sets;
     this.setSets = setSets;
   }

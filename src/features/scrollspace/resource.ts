@@ -86,6 +86,7 @@ export function spaceSession(manifest: SpaceManifest, file?: { location: VaultLo
     const old = m.surfaces.find(surface => surface.id === id);
     if (!old) return;
     const surface = { ...old, ...patch };
+    if (!surface.weighted) delete surface.weighted;
     if (surface.type !== 'document-scroll') {
       delete surface.exposure;
       delete surface.weighted;
@@ -263,6 +264,20 @@ export function spaceSession(manifest: SpaceManifest, file?: { location: VaultLo
   }
   return {
     state,
+    captureReadingOffsets(offsets: WeakMap<object, number>) {
+      const m = state();
+      if (m.schemaVersion < 9) return;
+      let changed = false;
+      const surfaces = m.surfaces.map(surface => {
+        const reading = surface.exposure;
+        if (!reading || reading.furled || reading.open.extent === undefined) return surface;
+        const offset = offsets.get(reading);
+        if (offset === undefined || offset === reading.open.offset) return surface;
+        changed = true;
+        return {...surface, exposure:{...reading, open:{...reading.open,offset}}};
+      });
+      if (changed) set({...m,surfaces});
+    },
     acknowledgePortable: (capture: SpaceManifest) => acknowledge(capture),
     change,
     move,

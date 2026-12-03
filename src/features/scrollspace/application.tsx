@@ -786,6 +786,7 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
           );
         }
         const saveSpace = async (tab: Tab, requestedName: string, chooseDestination=false) => {
+          if (tab.view) tab.space.captureReadingOffsets(tab.view.readingOffsets);
           if(!standalone&&!tab.portable)await ensureRoot(tab,life.signal);
           if(standalone||tab.portable){
             if(sourceBusy())throw Error('Save already in progress.');

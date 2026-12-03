@@ -490,8 +490,14 @@ export class ReactiveEditor {
   }
 
   node(nodeKey: NodeKey) {
+    // Occurrence keys are unique across views. A lookup in a long-lived view's
+    // reactive store for every temporary sibling key retains a signal per miss.
     for (const projection of this.projections.values()) {
-      const node = projection.state.nodes[nodeKey];
+      if (unwrap(projection.state.nodes)[nodeKey]) return projection.node(nodeKey);
+    }
+    // Preserve subscriptions for a genuinely absent key that Undo can restore.
+    for (const projection of this.projections.values()) {
+      const node = projection.node(nodeKey);
       if (node) return node;
     }
     return undefined;

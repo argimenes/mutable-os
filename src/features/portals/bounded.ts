@@ -182,7 +182,7 @@ export function passageDefinition(editor: ReactiveEditor, ownerKey: string, anch
 
 /** The block selector is a location hint for durable passages. A unique
  * source-owned segment can move intact to another supported paragraph. */
-export function portalStart(editor: ReactiveEditor, rows: Rows, target: PortalTarget) {
+export function portalStart(editor: ReactiveEditor, rows: Rows, target: PortalTarget, allowBlockFallback = true) {
   const scope = target.scope;
   if (scope?.kind !== 'passage') return resolvePortalBlock(rows, target);
   const owner = editor.repository.findDocumentResource(target.documentId);
@@ -201,7 +201,7 @@ export function portalStart(editor: ReactiveEditor, rows: Rows, target: PortalTa
       placement = row.placement;
     }
   }
-  return placement ?? resolvePortalBlock(rows, target);
+  return placement ?? (allowBlockFallback ? resolvePortalBlock(rows, target) : undefined);
 }
 
 /** Recompute membership on structural changes. Only the returned paragraphs

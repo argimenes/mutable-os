@@ -61,6 +61,17 @@ export class ConcertinaService {
 
   update(request: ConcertinaRequest, settings?: Partial<ConcertinaSettings>) { return this.activate(request, settings ?? this.settings, this.claimOwner === request.owner ? this.replaced : undefined); }
 
+  /** Temporarily include one reading target in the current occurrence's fold.
+   * A subsequent Find/fold request owns its own configuration. */
+  revealMarker(nodeKey: NodeKey, marker: DocumentPositionMarker) {
+    const prior = this.request;
+    if (!prior || !this.derivation?.scopedKeys.has(nodeKey) ||
+        (!this.presentation(nodeKey).hidden && !this.derivation.matching.has(nodeKey))) return;
+    this.update({ ...prior, markers: [...prior.markers, marker], activeMarkerOrGroup: marker.id });
+    const reading = this.derivation;
+    return () => { if (this.derivation === reading) this.update(prior); };
+  }
+
   configure(settings: Partial<ConcertinaSettings>) {
     this.settings = resolveConcertinaSettings({ ...this.settings, ...settings });
     if (this.request) this.schedule();

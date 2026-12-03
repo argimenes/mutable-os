@@ -64,6 +64,25 @@ describe("concertina marker pipeline", () => {
     expect(derived.diagnostics).toHaveLength(1);
   });
 
+  it("reveals one reading target and restores only the fold it temporarily changed", () => {
+    const {editor, node, range} = setup();
+    const scope = resolveSearchScope(editor,node("a").key,"page");
+    const original = {owner:"find",viewId:scope.viewId,scope,markers:rangesToPositionMarkers("first",[range("a",0,3)])};
+    const revision = editor.repository.state.revision;
+    editor.concertina.activate(original);
+    const reveal = () => editor.concertina.revealMarker(node("b").key,rangesToPositionMarkers("ribbon",[range("b",0,2)])[0]);
+    const restore = reveal();
+    expect(editor.concertina.presentation(node("b").key).hidden).toBe(false);
+    expect(editor.concertina.presentation(node("c").key).hidden).toBe(true);
+    restore?.();
+    expect(editor.concertina.presentation(node("b").key).hidden).toBe(true);
+    const superseded = reveal();
+    editor.concertina.deactivate();
+    superseded?.();
+    expect(editor.concertina.state.owner).toBeUndefined();
+    expect(editor.repository.state.revision).toBe(revision);
+  });
+
   it("never applies a current-Page request to another Page", async () => {
     const { editor, node, range } = setup();
     const scope = resolveSearchScope(editor, node("a").key, "page");

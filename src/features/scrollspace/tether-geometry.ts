@@ -223,12 +223,14 @@ export function endpointView(h: GeometryHost, endpoint: () => TetherEndpoint) {
     const pk = h.materialRoot?.(s);
     if (!pk) return 'Source unavailable';
     membership()?.();
-    h.editor.projections.values().next().value?.structureVersion();
+    const state = h.editor.repository.state, root = state.placements[pk];
+    if (!root) return 'Source unavailable';
+    // Track only this source's owned structure and the endpoint's membership.
+    const rows = portalBlockChoices(state, root.contentKey, true), t = ep.target;
+    if (t.kind === 'passage' && !passageDefinition(h.editor, root.contentKey, t.anchorId)) return 'Missing passage';
     return untrack(() => {
-      const state = h.editor.repository.readState(), root = state.placements[pk];
-      if (!root) return 'Source unavailable';
-      const rows = portalBlockChoices(state,root.contentKey,true), t = ep.target;
-      const found = t.kind === 'passage' ? portalStart(h.editor,rows,{...t,scope:{kind:'passage',anchorId:t.anchorId,excerpt:''}})
+
+      const found = t.kind === 'passage' ? portalStart(h.editor,rows,{...t,scope:{kind:'passage',anchorId:t.anchorId,excerpt:''}},false)
         : t.kind === 'block' && resolvePortalBlock(rows,t);
       return found ? 'Concealed passage' : 'Missing or ambiguous target';
     });
@@ -402,8 +404,8 @@ export function endpointView(h: GeometryHost, endpoint: () => TetherEndpoint) {
           status,
           rect: { left: b.x - o.x, top: b.y - o.y, right: b.x + b.width - o.x, bottom: b.y + b.height - o.y },
         };
-      const { key, range, fragments, status: localStatus } = local();
-      if (!fragments?.length) return { status: localStatus, key, range };
+      const { key, range: location, fragments, status: localStatus } = local();
+      if (!fragments?.length) return { status: localStatus, key, range: location };
       const vp = h.viewport(),
         clip = {
           left: vp.x - b.x,
@@ -417,7 +419,7 @@ export function endpointView(h: GeometryHost, endpoint: () => TetherEndpoint) {
           return {
             status: localStatus,
             key,
-            range,
+            range: location,
             rect: {
               left: f.left + b.x - o.x,
               right: f.right + b.x - o.x,
@@ -426,7 +428,7 @@ export function endpointView(h: GeometryHost, endpoint: () => TetherEndpoint) {
             },
           };
       }
-      return { status: 'Outside viewport', key, range };
+      return { status: 'Outside viewport', key, range: location };
     },
     { status: 'Locating endpoint' },
     {

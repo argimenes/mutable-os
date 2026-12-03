@@ -126,7 +126,7 @@ export function decodeSpace(value: unknown): SpaceManifest {
       'x',
       'y',
       'width',
-      ...(value.schemaVersion >= 9 && surface.type === 'document-scroll' ? ['exposure', 'weighted'] : []),
+      ...(value.schemaVersion >= 9 && surface.type === 'document-scroll' && !surface.section ? ['exposure', 'weighted'] : []),
       ...(value.schemaVersion >= 7 && surface.type === 'portal' ? ['portalId'] : []),
       ...(value.schemaVersion >= 5 ? ['section'] : []),
       'z',

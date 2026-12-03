@@ -1,0 +1,28 @@
+{
+  "browser": "158.0.8127.108",
+  "partialHeight": 317,
+  "fullWindowHeight": 408,
+  "space": "99b906e0-a303-4d65-9627-37a7fc5be629",
+  "occurrence": "dda29c08-51aa-45fa-af5f-a76b0fa019ee",
+  "exposure": {
+    "furled": true,
+    "open": {
+      "offset": 174,
+      "extent": 269
+    }
+  },
+  "historicalSource": "vaults/imported/documents/michelangelo-letters/1507-01-31-[9d7f3de9].ink",
+  "quote": "the name of the man in Lucca",
+  "sourceHash": "5e1f8eca125f5acf152d4102a7f000c6e463ccc2a4a22de58f3f4a1ef46e2bd8",
+  "focus": {
+    "editing": false,
+    "selection": ""
+  },
+  "frames": 26,
+  "readingOffset": 174,
+  "portableHashVerified": true,
+  "imeCancelled": true,
+  "weightedEditUndone": true,
+  "ribbonResolvedAfterPassageEdit": true,
+  "errors": []
+}
