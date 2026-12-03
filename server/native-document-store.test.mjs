@@ -22,7 +22,7 @@ async function fixture(options={}) {
  const resource=decodeNative(new TextEncoder().encode(native)),projection=exportMarkdown(resource);return {resourceId:resource.resourceId,generation:crypto.randomUUID(),native,markdown:projection.text,profile:projection.profile,targets:[],diagnostics:projection.diagnostics};};
  const location={folder:'.',filename:'document.mutable.json'};
  const save=async(g,baseline=absent,extra={})=>call('native/save',{location,generation:g,baseline,...extra});
- return {root,call,generation,save,location,restart:async()=>{await stop();await start();}};
+ return {root,call,get:name=>fetch(base+'/'+name),generation,save,location,restart:async()=>{await stop();await start();}};
 }
 it('saves/reopens rich native bytes through actual routes and preserves identity across a file rename',async()=>{
  const f=await fixture(),g=await f.generation();const saved=await f.save(g);expect(saved.Data.result.phase).toBe('saved');
@@ -204,4 +204,24 @@ it('rejects stale overwrite confirmation and an existing pending Save without ch
  await fs.unlink(path.join(f.root,f.location.filename));interrupt=true;await f.save(old);interrupt=false;
  expect((await f.save(next,absent,{overwrite:{resourceId:old.resourceId,nativeHash:hash(old.native)}})).Error).toContain('pending Save');
  expect(await fs.readFile(path.join(f.root,f.location.filename),'utf8')).toBe(old.native);
+});
+
+it('browses and reads selected materials without discovery, private metadata access or filesystem writes', async () => {
+ const f=await fixture({readOnly:true}), dir=path.join(f.root,'letters');
+ await fs.mkdir(path.join(dir,'nested','.mutable'),{recursive:true});
+ await fs.writeFile(path.join(dir,'catalogue.txt'),'Original catalogue');
+ await fs.writeFile(path.join(dir,'nested','.mutable','index.txt'),'Private metadata');
+ await fs.symlink(path.join(dir,'nested','.mutable','index.txt'),path.join(dir,'link.txt'));
+ await fs.symlink(path.join(dir,'nested','.mutable'),path.join(dir,'link-folder'));
+ const before=await fs.readdir(dir);
+ const rows=await f.call('native/files?folder=letters');
+ expect(rows.Data.entries.map(r=>r.name).sort()).toEqual(['catalogue.txt','nested']);
+ expect(rows.Data.enriched).toBe(false);
+ expect((await f.call('native/files?folder=letters/nested')).Data.enriched).toBe(true);
+ const read=name=>f.get('native/material?folder=letters&filename='+name);
+ expect(await (await read('catalogue.txt')).text()).toBe('Original catalogue');
+ for(const action of ['native/files?folder=letters/link-folder','native/files?folder=letters/nested/.mutable','native/material?folder=letters&filename=link.txt','native/material?folder=letters/nested/.mutable&filename=index.txt']){
+   expect((await f.get(action)).ok).toBe(false);
+ }
+ expect(await fs.readdir(dir)).toEqual(before);
 });

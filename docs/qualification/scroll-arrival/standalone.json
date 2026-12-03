@@ -1,0 +1,19 @@
+{
+  "browser": "158.0.8127.91",
+  "requests": [],
+  "errors": [],
+  "folderInput": true,
+  "explicitRelink": true,
+  "partialRetry": true,
+  "media": [
+    "PDF",
+    "WAV",
+    "MP4",
+    "native reading"
+  ],
+  "compositedContrast": {
+    "welcome heading": 11.929852067677304,
+    "welcome description": 6.2285184707173205,
+    "primary action": 12.039266111008738
+  }
+}

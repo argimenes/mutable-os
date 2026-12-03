@@ -1,0 +1,170 @@
+[
+  {
+    "argumentWork": null,
+    "diagramWork": null,
+    "graphWork": null,
+    "lerOpen": false,
+    "lerReads": 0,
+    "lerSearches": 0,
+    "webViews": 0,
+    "workerStarts": 0,
+    "academicViews": 0,
+    "serviceRequests": 0,
+    "pointerSpotlight": false,
+    "caretMode": "normal",
+    "characters": 499,
+    "paragraphs": 8,
+    "sync": {
+      "median": 9.600000023841858,
+      "p95": 13.800000011920929,
+      "max": 20.19999998807907
+    },
+    "settled": {
+      "median": 9.699999988079071,
+      "p95": 13.900000035762787,
+      "max": 20.399999976158142
+    },
+    "queuedCaret": {
+      "median": 0.09999996423721313,
+      "p95": 0.19999998807907104,
+      "max": 0.19999998807907104
+    },
+    "frame": {
+      "median": 29.599999964237213,
+      "p95": 464.10000002384186,
+      "max": 1570.8999999761581
+    },
+    "snapshots": 0,
+    "statusReads": 40,
+    "vaultRows": 1001,
+    "restored": true,
+    "open": false,
+    "acquisitionRequests": []
+  },
+  {
+    "argumentWork": null,
+    "diagramWork": null,
+    "graphWork": null,
+    "lerOpen": false,
+    "lerReads": 0,
+    "lerSearches": 0,
+    "webViews": 0,
+    "workerStarts": 0,
+    "academicViews": 0,
+    "serviceRequests": 0,
+    "pointerSpotlight": false,
+    "caretMode": "normal",
+    "characters": 499,
+    "paragraphs": 8,
+    "sync": {
+      "median": 9.5,
+      "p95": 11.899999976158142,
+      "max": 13.5
+    },
+    "settled": {
+      "median": 9.5,
+      "p95": 11.899999976158142,
+      "max": 13.600000023841858
+    },
+    "queuedCaret": {
+      "median": 0,
+      "p95": 0.10000002384185791,
+      "max": 0.10000002384185791
+    },
+    "frame": {
+      "median": 28.69999998807907,
+      "p95": 661.3000000119209,
+      "max": 1221
+    },
+    "snapshots": 0,
+    "statusReads": 40,
+    "vaultRows": 1001,
+    "restored": true,
+    "open": true,
+    "acquisitionRequests": []
+  },
+  {
+    "argumentWork": null,
+    "diagramWork": null,
+    "graphWork": null,
+    "lerOpen": false,
+    "lerReads": 0,
+    "lerSearches": 0,
+    "webViews": 0,
+    "workerStarts": 0,
+    "academicViews": 0,
+    "serviceRequests": 0,
+    "pointerSpotlight": false,
+    "caretMode": "normal",
+    "characters": 499,
+    "paragraphs": 8,
+    "sync": {
+      "median": 9.399999976158142,
+      "p95": 10.600000023841858,
+      "max": 11.5
+    },
+    "settled": {
+      "median": 9.399999976158142,
+      "p95": 10.699999988079071,
+      "max": 11.600000023841858
+    },
+    "queuedCaret": {
+      "median": 0,
+      "p95": 0.10000002384185791,
+      "max": 0.10000002384185791
+    },
+    "frame": {
+      "median": 29.5,
+      "p95": 33,
+      "max": 33.299999952316284
+    },
+    "snapshots": 0,
+    "statusReads": 40,
+    "vaultRows": 1001,
+    "restored": true,
+    "open": true,
+    "acquisitionRequests": []
+  },
+  {
+    "argumentWork": null,
+    "diagramWork": null,
+    "graphWork": null,
+    "lerOpen": false,
+    "lerReads": 0,
+    "lerSearches": 0,
+    "webViews": 0,
+    "workerStarts": 0,
+    "academicViews": 0,
+    "serviceRequests": 0,
+    "pointerSpotlight": false,
+    "caretMode": "normal",
+    "characters": 499,
+    "paragraphs": 8,
+    "sync": {
+      "median": 8.699999988079071,
+      "p95": 10.700000047683716,
+      "max": 12
+    },
+    "settled": {
+      "median": 8.699999988079071,
+      "p95": 10.700000047683716,
+      "max": 12
+    },
+    "queuedCaret": {
+      "median": 0,
+      "p95": 0.10000002384185791,
+      "max": 0.10000002384185791
+    },
+    "frame": {
+      "median": 27.599999964237213,
+      "p95": 30.900000035762787,
+      "max": 34.89999997615814
+    },
+    "snapshots": 0,
+    "statusReads": 40,
+    "vaultRows": 1001,
+    "restored": true,
+    "open": false,
+    "acquisitionRequests": []
+  }
+]

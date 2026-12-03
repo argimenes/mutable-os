@@ -117,7 +117,7 @@ if (process.env.SCROLLSPACE_FIREFOX_MODULE) {
  process.exit(0);
 }
 const chrome=spawn(process.env.CHROME_BIN??'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',[...(process.env.BENCHMARK_HEADED==='1'?[]:['--headless=new']),'--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-backgrounding-occluded-windows',...(process.env.BENCHMARK_NATIVE_GPU==='1'?[]:['--use-angle=swiftshader','--enable-unsafe-swiftshader']),'--no-first-run','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank']);
-let socket,serviceLoad;
+let socket,serviceLoad,scrollIndex;
 try{
  const endpoint=await new Promise((resolve,reject)=>{let out='';chrome.stderr.on('data',b=>{out+=b;const m=out.match(/DevTools listening on (ws:\/\/[^\s]+)/);if(m)resolve(m[1]);});chrome.once('error',reject);setTimeout(()=>reject(Error('Chrome timeout')),occurrence?60000:15000).unref();});
  socket=new WebSocket(endpoint);await new Promise(r=>socket.addEventListener('open',r,{once:true}));
@@ -327,6 +327,46 @@ try{
  if (scrollspaceComparison) {
    const {monitorVaultRows}=await import('./qualify-scrollspace.mjs');
    await evaluate('('+instrument.toString()+')();('+monitorVaultRows.toString()+')()');
+ }
+ if(process.env.BENCHMARK_SCROLL_ARRIVAL==='1'){
+   await evaluate(`(async()=>{
+     const original=window.fetch;
+     window.fetch=(url,init)=>String(url).startsWith('/api/native/files?')?Promise.resolve(Response.json({Success:true,Data:{entries:[{name:'letter.ink',directory:false}]}})):original(url,init);
+     localStorage.setItem('mutable.scroll.welcome-dismissed','true');
+     await proof.editor.commandRegistry.execute('scrollspace.open',{targetKey:proof.session.projection.state.rootKey,args:{}});
+   })()`);
+   await wait("document.querySelector('.scroll-add')");
+   let lease;
+   if(process.env.BENCHMARK_SCROLL_INDEX==='1'){
+     const {copyFile,readdir}=await import('node:fs/promises');
+     const dir=path.join(profile,'scroll-index-fixture'),catalog='vaults/imported/documents/michelangelo-letters';
+     await mkdir(dir);
+     for(const name of (await readdir(catalog)).filter(n=>n.endsWith('.ink')).slice(0,32))await copyFile(path.join(catalog,name),path.join(dir,name));
+     const {SqliteKnowledgeHost}=await vite.ssrLoadModule('/server/sqlite-knowledge-host.ts');
+     scrollIndex=new SqliteKnowledgeHost({root:dir});lease=(await scrollIndex.acquire('.')).lease;
+     await scrollIndex.flush();
+   }
+   const trials=[];
+   for(const open of [false,true,true,false]){
+     await evaluate(`(()=>{
+       const dialog=document.querySelector('.scroll-material-dialog[open]');
+       if(${open}&&!dialog)document.querySelector('.scroll-add').click();
+       if(!${open}&&dialog)dialog.querySelector('[aria-label="Close Add to Space"]').click();
+     })()`);
+     if(open)await wait("document.querySelector('.scroll-file-row')");
+     await evaluate(`proof.editor.focus.request(proof.text.key);proof.mount.focusElement.focus();proof.mount.restoreInlineSelection({anchor:100,head:100});proof.acquisitionRequests=[];proof.savedFetch=window.fetch;window.fetch=(u,...a)=>{if(['/api/native','/api/scrollspace','/api/retrieval'].some(part=>String(u).includes(part)))proof.acquisitionRequests.push(String(u));return proof.savedFetch(u,...a)}`);
+     let finished=0;const start=performance.now(),sweeps=scrollIndex?.metrics.sweeps;
+     const sweep=scrollIndex?.refresh(lease,true).then(status=>{finished=performance.now();return status.coverage.state;});
+     const trial=await sampleTyping();trial.open=open;
+     const end=performance.now();
+     if(sweep){
+       const coverage=await sweep;trial.index={coverage,sweeps:scrollIndex.metrics.sweeps-sweeps,overlapMs:Math.min(end,finished)-start,typingMs:end-start};
+       assert.ok(trial.index.sweeps>=1&&trial.index.overlapMs>0);
+     }
+     trial.acquisitionRequests=await evaluate('window.fetch=proof.savedFetch;proof.acquisitionRequests');
+     assert.equal(trial.snapshots,0);assert.deepEqual(trial.acquisitionRequests,[]);assert.equal(trial.restored,true);trials.push(trial);
+   }
+   await writeFile(path.join(artifacts,'arrival-typing.json'),JSON.stringify(trials,null,2));
  }
  const result=await sampleTyping();
  if (scrollspaceComparison) {
@@ -571,5 +611,5 @@ try{
    }
    await writeFile(path.join(artifacts,'memory.json'),JSON.stringify(memory));
  }else await evaluate('proof.inventory?.dispose();proof.dispose();proof.session.dispose()');
-}finally{await serviceLoad?.stop();socket?.close();chrome.kill();await vite.close();await rm(profile,{recursive:true,force:true,maxRetries:5,retryDelay:200});}
+}finally{await scrollIndex?.close();await serviceLoad?.stop();socket?.close();chrome.kill();await vite.close();await rm(profile,{recursive:true,force:true,maxRetries:5,retryDelay:200});}
 process.exit(0);

@@ -1,3 +1,9 @@
+import {InspectorFrame} from './inspector-frame';
+import {MaterialBrowser,type Pick} from './material-browser';
+import {MaterialView} from './material-view';
+import {bytesOf,formatOf,type MaterialFiles,type MaterialEntry,type Grant} from './material-files';
+import {placeMaterials,type MaterialPlacement} from './material-placement';
+import type {VaultLocation} from '../../application/document-vault';
 import { PaperDetailContext, type PaperDetail } from '../../rendering/block-render-geometry';
 import { paperDetail } from './detail';
 import { IconPointer, IconHandStop, IconScissors, IconBlocks, IconLink, IconBookmark, IconNote, IconX, IconExternalLink, IconMaximize, IconMap, IconGridDots, IconPlus, IconMinus, IconDots, IconMagnet, IconFocus2 } from '@tabler/icons-solidjs';
@@ -59,6 +65,9 @@ const liveCompositionBudget = 6;
 const visibleEditorBudget = 32;
 const estimatedEditorsPerPaper = 8;
 export function PopulatedSpace(props: {
+  arrival:boolean; welcome:boolean; placed():void; files:MaterialFiles; materialDialog?:'add'|'search';
+  acquire(mode:'add'|'search'):void;closeMaterials():void;managedRoot?:()=>Promise<string>;indexStatus?:string;
+  selectedFile(location:VaultLocation,signal:AbortSignal,importMarkdown?:boolean):Promise<string>;
   research?: ResearchController;
   chrome: ScrollChrome;
   libraryOpen: boolean;
@@ -89,8 +98,9 @@ export function PopulatedSpace(props: {
   const geometric = props.editor.features.scrollGeometricRendering;
   const chrome = props.chrome;
   const inspectorVisible = () => chrome.layout.inspector && !chrome.reading();
-  const panelIs = (panel: string) => inspectorVisible() && chrome.layout.panel === panel;
-  const explore = () => panelIs('Resources'), inspect = () => panelIs('Surfaces');
+  const panelIs = (panel: string) => inspectorVisible() && effectivePanel() === panel;
+  const effectivePanel=()=>props.arrival && chrome.layout.panel==='Resources'?'Surfaces':chrome.layout.panel;
+  const explore = () => !props.arrival && panelIs('Resources'), inspect = () => panelIs('Surfaces');
   const [pan, setPan] = createSignal(false), [temporaryPan, holdPan] = createSignal(false);
   const [discovery, setDiscovery] = createSignal<VaultDiscovery>();
   const [loadingResources, setLoadingResources] = createSignal(false);
@@ -194,7 +204,7 @@ export function PopulatedSpace(props: {
     return bySource;
   });
   const title = (r: SpaceResource) =>
-    discoveredById().get(r.resourceId)?.title || r.locationHint?.split('/').pop() || r.resourceId;
+    r.file?.name || discoveredById().get(r.resourceId)?.title || r.locationHint?.split('/').pop() || r.resourceId;
   const [sectionSizes, setSectionSize] = createStore<
     Record<string, { width: number; height: number } | undefined>
   >({});
@@ -212,7 +222,7 @@ export function PopulatedSpace(props: {
     return cached ? Math.max(160, cached.height * Math.max(1, cached.width / s.width)) : 640;
   }
   const h = (s: SpaceSurface) =>
-    s.note
+    s.type === 'file-material' ? 340 : s.note
       ? Math.max(s.note.leafHeight, heights.get(s.id)?.height ?? 0)
       : s.type === 'resource-card'
         ? 116
@@ -319,6 +329,14 @@ export function PopulatedSpace(props: {
     setPending(undefined);
   }
   const selected = () => records().get(props.active() ?? '');
+  const contextAnchor=createMemo(()=>{
+    if(!props.arrival)return;
+    const s=selected(),v=viewport(),k=zoom();if(!s)return;
+    extent();const b=bounds(s);
+    if(b.x+b.width<v.x || b.y+b.height<v.y || b.x>v.x+v.width || b.y>v.y+v.height)return;
+    const bottom=(b.y+b.height-v.y)*k+7,above=(b.y-v.y)*k-44;
+    return {left:Math.max(8,(b.x-v.x)*k),top:bottom<v.height*k-44?bottom:above>8?above:v.height*k-47};
+  });
   function reveal(id: string, editing = false, restoreCaret = true) {
     const s = records().get(id);
     if (!s || (composing() && composing() !== id)) return;
@@ -703,6 +721,62 @@ export function PopulatedSpace(props: {
       window.removeEventListener('pointercancel', end, true);
     });
   });
+  const [dropped,setDropped]=createSignal<MaterialEntry[]>([]);
+  let dragMaterial:{token:string;apply:()=>void}|undefined;
+  const [hovered,hover]=createSignal<string>();
+  createEffect(()=>{if(!chrome.layout.inspector)hover(undefined);});
+  let insertion:{x:number;y:number}|undefined,adding=false;
+  const life=new AbortController();
+  onCleanup(()=>life.abort());
+  function openMaterials(mode:'add'|'search'){insertion=undefined;setDropped([]);props.acquire(mode);}
+  async function addFiles(picks:Pick[],signal:AbortSignal){
+    if(adding)throw Error('Materials are already being added.');
+    adding=true;
+    try{
+      const prepared=new Map<Pick,MaterialPlacement|undefined>();
+      const added:string[]=[],rejected:string[]=[];
+      for(const pick of picks){
+        const {entry,card,importMarkdown}=pick;
+        signal.throwIfAborted();life.signal.throwIfAborted();
+        try{
+          if(entry.managed && importMarkdown){
+            await bytesOf(entry,signal);
+            prepared.set(pick,undefined);
+          }else if(entry.managed && (formatOf(entry.name)==='native'||/\.json$/i.test(entry.name))){
+            const id=await props.selectedFile(entry.managed,signal);
+            prepared.set(pick,{resource:{kind:'document',ref:crypto.randomUUID(),resourceId:id,locationHint:entry.path},type:card?'resource-card':'document-scroll',height:card?116:undefined});
+          }else{
+            const resource=await props.files.identify(entry,signal,space.state().resources);
+            prepared.set(pick,{resource,type:'file-material'});
+          }
+        }catch(e){signal.throwIfAborted();rejected.push(entry.name+' · '+(e as Error).message);}
+      }
+      // A mixed selection gets a review before any spatial change or Markdown import.
+      if(rejected.length)return {added,rejected,available:Array.from(prepared.keys(),p=>p.entry.key)};
+      const items:MaterialPlacement[]=[];
+      for(const [pick,item] of prepared){
+        signal.throwIfAborted();life.signal.throwIfAborted();
+        if(item)items.push(item);
+        else{
+          const id=await props.selectedFile(pick.entry.managed!,signal,true);
+          items.push({resource:{kind:'document',ref:crypto.randomUUID(),resourceId:id},type:'document-scroll'});
+        }
+        added.push(pick.entry.key);
+      }
+      signal.throwIfAborted();life.signal.throwIfAborted();
+      const ids=placeMaterials(space,items,insertion??{x:viewport().x+48,y:viewport().y+48},layout().map(v=>v.bounds),Math.max(viewport().width,1320));
+      if(ids?.length){props.placed();props.select(ids[0]);const used=picks.filter(p=>added.includes(p.entry.key)).map(p=>p.entry);
+        props.files.recent.splice(0,props.files.recent.length,...[...used,...props.files.recent.filter(e=>!added.includes(e.key))].slice(0,50));}
+      return {added,rejected};
+    }finally{adding=false;}
+  }
+  async function dropFiles(entries:Promise<MaterialEntry[]>,at:{x:number;y:number}){
+    try{
+      const picks=await entries;if(!alive||!picks.length)return;
+      insertion=at;const result=await addFiles(picks.map(entry=>({entry,card:false})),life.signal);
+      if(result.rejected.length){props.notify(result.rejected.join(' · '));setDropped(picks.filter(p=>!result.added.includes(p.key)));props.acquire('add');}
+    }catch(e){if(alive)props.notify(String(e));}
+  }
   let listingRequest: Promise<void> | undefined;
   async function refresh(force = false) {
     if (listingRequest) return listingRequest;
@@ -728,7 +802,7 @@ export function PopulatedSpace(props: {
     const listing = discovery(),
       matches = listing?.documents.filter((r) => r.resourceId === row.resourceId);
     if (resourcesBusy() || resourceError()) return;
-    if (!listing?.complete || matches?.length !== 1 || ['ambiguous', 'pending', 'unavailable'].includes(row.state)) {
+    if ((!props.arrival && !listing?.complete) || matches?.length !== 1 || ['ambiguous', 'pending', 'unavailable'].includes(row.state)) {
       props.notify('Source identity unavailable. Refresh resources.');
       return;
     }
@@ -1008,9 +1082,10 @@ export function PopulatedSpace(props: {
       return doc && n && locateNote(props.editor.repository.state, doc, n.noteId)?.placement;
     });
     createEffect(() => {
-      if (s().type === 'resource-card' && !discovery()) void refresh();
+      if (!props.arrival && s().type === 'resource-card' && !discovery()) void refresh();
     });
     const availability = () => {
+      if(props.arrival && !discovery())return 'Linked Document';
       const row = discoveredById().get(ref().resourceId);
       return row
         ? ['ambiguous', 'pending'].includes(row.state)
@@ -1181,7 +1256,7 @@ export function PopulatedSpace(props: {
       <article
         ref={article}
         class="space-sheet"
-        data-occurrence={p.id}
+        data-occurrence={p.id} data-inspector-hover={hovered()===p.id}
         data-kind={s().type}
         data-colour={s().note?.colour}
         data-note-id={s().note?.noteId}
@@ -1203,7 +1278,7 @@ export function PopulatedSpace(props: {
           width: (b()?.width ?? bounds(s()).width) + 'px',
           'z-index': s().z,
           height:
-            s().type === 'resource-card'
+            s().type === 'file-material' ? '340px' : s().type === 'resource-card'
               ? '116px'
               : constrained()
                 ? (b()?.height ?? h(s())) + 'px'
@@ -1211,6 +1286,7 @@ export function PopulatedSpace(props: {
                   ? h(s()) + 'px'
                   : undefined,
         }}
+        onPointerDown={e=>{if(e.button===0 && s().type==='file-material')select();}}
         onFocusIn={() => {
           select();
           if (isLive() || s().type === 'portal') focus(p.id);
@@ -1288,7 +1364,7 @@ export function PopulatedSpace(props: {
               {' '}
               <Show
                 when={s().type === 'document-scroll'}
-                fallback={<Show when={s().type === 'portal'} fallback={
+                fallback={<Show when={s().type==='file-material'} keyed fallback={<Show when={s().type === 'portal'} fallback={
                   <section class="space-card">
                     <small>
                       Document · {availability()} {props.dirty(ref().resourceId) ? '· Unsaved source' : ''}
@@ -1308,7 +1384,7 @@ export function PopulatedSpace(props: {
                       </ReactiveViewProvider>}
                     </Show>
                   </div>
-                </Show>}
+                </Show>}><MaterialView resource={ref()} files={props.files}/></Show>}
               >
                 <Show
                   when={showPaper()}
@@ -1537,37 +1613,50 @@ export function PopulatedSpace(props: {
       data-liminal-lines={connections?.liminal()}
       data-tether-tool={!!connections?.draft()}
     >
+      <Show when={props.materialDialog}>{mode=><MaterialBrowser files={props.files} managedRoot={props.managedRoot} search={mode()==='search'} initial={dropped()} indexStatus={props.indexStatus}
+        present={entry=>manifest().resources.some(r=>entry.managed?r.locationHint===entry.path:props.files.entries.get(r.resourceId)?.key===entry.key)}
+        reveal={async(entry,signal)=>{
+          const id=entry.managed&&(formatOf(entry.name)==='native'||/\.json$/i.test(entry.name))?await props.selectedFile(entry.managed,signal):(await props.files.identify(entry,signal,manifest().resources)).resourceId;
+          signal.throwIfAborted();const placed=surfaces().find(s=>refFor(s).resourceId===id);
+          if(!placed)throw Error('This version has no occurrence in the Space.');reveal(placed.id);
+        }}
+        drag={(transfer,apply)=>{const token=crypto.randomUUID();dragMaterial={token,apply};transfer.setData('application/x-scroll-materials',token);transfer.effectAllowed='copy';}}
+        endDrag={()=>{dragMaterial=undefined;}} close={()=>{dragMaterial=undefined;insertion=undefined;setDropped([]);props.closeMaterials();}} add={addFiles}/>}</Show>
       <div class="space-bench">
         <div class="space-camera-frame">
           <Show when={!chrome.reading()}>
             <Show when={!props.libraryOpen && !surfaces().length && !explore()}>
-              <button class="scroll-empty-add" onClick={() => chrome.inspect('Resources')}>Add Document from Vault</button>
+              <Show when={props.arrival} fallback={<button class="scroll-empty-add" onClick={() => chrome.inspect('Resources')}>Add Document from Vault</button>}>
+                <Show when={!props.welcome}><div class="scroll-empty-invite"><h2>What are you exploring?</h2><p>Begin with a question, a collection of documents or a spark of curiosity.</p>
+                  <button class="scroll-primary" onClick={()=>openMaterials('add')}>Add materials</button> <button onClick={()=>openMaterials('search')}>Search files</button>
+                  <small>Or drop files anywhere on the canvas</small></div></Show>
+              </Show>
             </Show>
             <Show when={chrome.layout.palette}>
               <nav class="scroll-palette" aria-label="Spatial tools">
                 <Action label="Select" icon={<IconPointer/>} pressed={mode()==='select'} run={()=>startTool('select')}/>
                 <Action label="Pan" icon={<IconHandStop/>} pressed={mode()==='pan'} run={()=>startTool('pan')}/>
-                <Show when={props.editor.features.spatialComposition && composition}><hr/>
+                <Show when={props.editor.features.spatialComposition && composition && (!props.arrival || selected()?.type==='document-scroll')}><hr/>
                   <Action label="Scissors" icon={<IconScissors/>} pressed={mode()==='scissors'} run={()=>startTool('scissors')}/>
                   <Action label="Composition" icon={<IconBlocks/>} pressed={mode()==='composition'} run={()=>startTool('composition')}/>
                 </Show>
-                <Show when={connections}><Action label="Tether" icon={<IconLink/>} pressed={mode()==='tether'} run={()=>startTool('tether')}/></Show>
-                <Show when={research || margins()}><hr/></Show>
-                <Show when={research}><Action label="Mark source" icon={<IconBookmark/>} disabled={!selected() || selected()?.type==='portal'} run={()=>research!.documentPoint()}/></Show>
-                <Show when={margins()}><Action label="Add sticky note" icon={<IconNote/>} disabled={!selected() || !papers[selected()!.id] || !!selected()?.note || props.readOnly(refFor(selected()!).resourceId)} run={attachNote}/></Show>
+                <Show when={connections && (!props.arrival || selected())}><Action label="Tether" icon={<IconLink/>} pressed={mode()==='tether'} run={()=>startTool('tether')}/></Show>
+                <Show when={(research || margins()) && (!props.arrival || selected()?.type==='document-scroll')}><hr/></Show>
+                <Show when={research && (!props.arrival || selected()?.type==='document-scroll')}><Action label="Mark source" icon={<IconBookmark/>} disabled={!selected() || selected()?.type==='portal'} run={()=>research!.documentPoint()}/></Show>
+                <Show when={margins() && (!props.arrival || selected()?.type==='document-scroll')}><Action label="Add sticky note" icon={<IconNote/>} disabled={!selected() || !papers[selected()!.id] || !!selected()?.note || props.readOnly(refFor(selected()!).resourceId)} run={attachNote}/></Show>
               </nav>
             </Show>
-            <Show when={selected()}>{item=>
-              <nav class="scroll-context" aria-label="Selection actions">
+            <Show when={selected() && (!props.arrival||contextAnchor()) && selected()}>{item=>
+              <nav class="scroll-context" style={props.arrival&&contextAnchor()?{left:'clamp(6px, '+contextAnchor()!.left+'px, max(6px, 100% - 265px))',top:contextAnchor()!.top+'px',bottom:'auto'}:{}} aria-label="Selection actions">
                 <Show when={panelIs('Tethers') && connections?.editing()} fallback={<>
                 <Show when={item().section}><Action label="Section composition" icon={<IconBlocks/>} run={()=>startTool('composition')}/></Show>
                 <Show when={item().note?.passageId}><button onClick={()=>void navigatePassage(item())}>Reveal passage</button></Show>
-                <Show when={item().type !== 'portal'}><Action label="Open in Flint" text="Open in Flint" icon={<IconExternalLink/>} run={()=>props.openFlint()}/></Show>
+                <Show when={item().type !== 'portal' && item().type !== 'file-material'}><Action label="Open in Flint" text="Open in Flint" icon={<IconExternalLink/>} run={()=>props.openFlint()}/></Show>
                 <Action label="Fit selected surface" icon={<IconFocus2/>} run={()=>fitDocument(true)}/>
                 <Disclosure chrome={chrome} label="More selection actions" icon={<IconDots/>}>
-                  <Show when={item().type!=='portal'}><button onClick={()=>props.openFlint(true)}>Switch to Flint</button></Show>
+                  <Show when={item().type!=='portal' && item().type!=='file-material'}><button onClick={()=>props.openFlint(true)}>Switch to Flint</button></Show>
                   <button onClick={()=>chrome.inspect('Surfaces')}>Inspect surface</button>
-                  <Show when={item().type!=='portal'}><button onClick={()=>reveal(item().id,true)}>Return to Scroll</button></Show>
+                  <Show when={item().type!=='portal' && item().type!=='file-material'}><button onClick={()=>reveal(item().id,true)}>Return to Scroll</button></Show>
                   {connections && <button onClick={()=>connections.choose(connections.surfaceEndpoint(item()))}>Tether this surface</button>}
                 </Disclosure>
                 </>}>{t=><>
@@ -1593,6 +1682,7 @@ export function PopulatedSpace(props: {
             onScroll={schedule}
             onPointerDown={(e) => {
               // Menus mounted in the application overlay bubble through their Solid owner.
+              if(props.arrival && e.button===0 && !(e.target as Element).closest('.space-sheet,[data-tether-id]') && mode()==='select')props.select('');
               if (
                 port.contains(e.target as Node) &&
                 !(e.target as Element).closest('.space-sheet,[data-tether-id]')
@@ -1600,10 +1690,26 @@ export function PopulatedSpace(props: {
                 input.start(e, 'pan');
             }}
             onDragOver={(e) => {
-              if (e.dataTransfer?.types.includes('application/x-mutable-resource')) e.preventDefault();
+              if (e.dataTransfer?.types.includes('application/x-mutable-resource') || props.arrival && (e.dataTransfer?.types.includes('Files')||e.dataTransfer?.types.includes('application/x-scroll-materials'))) e.preventDefault();
             }}
             onDrop={(e) => {
               e.preventDefault();
+              if(dragMaterial&&e.dataTransfer?.getData('application/x-scroll-materials')===dragMaterial.token){
+                const rect=port.getBoundingClientRect(),scale=zoom()*(context.coordinates?.scale()??1);
+                insertion={x:port.scrollLeft+limits().left+(e.clientX-rect.left)/scale,y:port.scrollTop+limits().top+(e.clientY-rect.top)/scale};
+                dragMaterial.apply();dragMaterial=undefined;return;
+              }
+              if(props.arrival && e.dataTransfer?.files.length){
+                const rect=port.getBoundingClientRect(),scale=zoom()*(context.coordinates?.scale()??1);
+                const at={x:port.scrollLeft+limits().left+(e.clientX-rect.left)/scale,y:port.scrollTop+limits().top+(e.clientY-rect.top)/scale};
+                const entries=Array.from(e.dataTransfer.items).filter(i=>i.kind==='file').map(async item=>{
+                  const file=item.getAsFile();
+                  const handle=await (item as DataTransferItem & {getAsFileSystemHandle?():Promise<Grant>}).getAsFileSystemHandle?.().catch(()=>undefined);
+                  if(!file||handle?.kind==='directory')throw Error('Choose a folder in Add materials to browse its contents.');
+                  return {key:crypto.randomUUID(),name:file.name,path:file.name,...(handle?{handle}:{file})};
+                });
+                void dropFiles(Promise.all(entries),at);return;
+              }
               const row = discovery()?.documents.find(
                 (r) => r.resourceId === e.dataTransfer?.getData('application/x-mutable-resource'),
               );
@@ -1639,9 +1745,8 @@ export function PopulatedSpace(props: {
         </div>
         {composition && <composition.Panel/>}
         <Show when={inspectorVisible()}>
-          <section class="scroll-inspector" aria-label="Scroll inspector">
-            <header><strong>Inspector</strong><Action label="Close inspector" icon={<IconX/>} run={()=>chrome.prefer({inspector:false})}/></header>
-            <nav aria-label="Inspector panels"><For each={inspectorPanels.filter(panel=>connections || (panel!=='Connections' && panel!=='Tethers'))}>{panel=>
+          <InspectorFrame modern={props.arrival} chrome={chrome}>
+            <nav aria-label="Inspector panels"><For each={inspectorPanels.filter(panel=>(!props.arrival||panel!=='Resources')&&(connections || (panel!=='Connections' && panel!=='Tethers')))}>{panel=>
               <button aria-pressed={panelIs(panel)} onClick={()=>chrome.inspect(panel)}>{panel}</button>
             }</For></nav>
             {connections && <><connections.Inspector/><Show when={panelIs('Connections')}><aside aria-label="Connection visibility"><connections.VisibilityControls/></aside></Show></>}
@@ -1680,7 +1785,7 @@ export function PopulatedSpace(props: {
           <aside aria-label="Surface Inspector">
             <For each={manifest().surfaces}>
               {(s) => (
-                <button data-occurrence-id={s.id} onClick={() => reveal(s.id)}>
+                <button data-occurrence-id={s.id} onPointerEnter={()=>hover(s.id)} onPointerLeave={()=>hover(undefined)} onClick={() => reveal(s.id)}>
                   {s.type === 'portal' ? 'Portal · ' + (props.portalTitle?.(s.id) || title(refFor(s))) : s.section && composition ? composition.label(s) : title(refFor(s))} ·{' '}
                   {Math.round(position(s).x)}, {Math.round(position(s).y)}
                 </button>
@@ -1814,7 +1919,7 @@ export function PopulatedSpace(props: {
                       Send backward
                     </button>
                     <button
-                      disabled={!!s().note || s().type==='portal'}
+                      disabled={!!s().note || s().type==='portal' || s().type==='file-material'}
                       onClick={() =>
                         space.change('Set principal', {
                           ...manifest(),
@@ -1843,7 +1948,7 @@ export function PopulatedSpace(props: {
             </Show>
           </aside>
         </Show>
-          </section>
+          </InspectorFrame>
         </Show>
       </div>
       <footer class="scroll-statusbar">

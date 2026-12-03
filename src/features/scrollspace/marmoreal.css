@@ -1,0 +1,452 @@
+@import '../../theme/marmoreal.css';
+.persistent-space.marmoreal {
+  --scroll-canvas: var(--marble-canvas);
+  --scroll-paper: var(--ivory-paper);
+  --scroll-panel: var(--ivory-paper);
+  --scroll-ink: var(--graphite-ink);
+  --scroll-muted: var(--secondary-ink);
+  --scroll-accent: var(--graphite-ink);
+  --scroll-selection: var(--mineral-blue);
+  --scroll-hover: var(--pale-lapis);
+  --scroll-border: var(--carved-edge);
+  --scroll-brass: var(--secondary-ink);
+  --scroll-grid: #8f887d55;
+  --scroll-paper-shadow: none;
+  --scroll-panel-shadow: inset 0 1px #fff, 0 2px #c6c1b866, 0 5px 12px #37332d14;
+}
+.marmoreal .space-header,
+.marmoreal .scroll-statusbar {
+  box-shadow:
+    inset 0 1px #fff,
+    inset 0 -1px var(--carved-edge);
+}
+.marmoreal .space-header .scroll-add,
+.marmoreal .scroll-primary {
+  background: var(--graphite-ink);
+  color: var(--ivory-paper);
+  border: 1px solid var(--graphite-ink);
+}
+.marmoreal .space-header .scroll-add:hover,
+.marmoreal .scroll-save .scroll-action:hover,
+.marmoreal button.scroll-primary:hover {
+  background: #494a51;
+  color: white;
+}
+.marmoreal .space-header .scroll-add {
+  padding-inline: 12px;
+  margin-inline: 6px;
+}
+.scroll-welcome,
+.scroll-empty-invite,
+.scroll-material-dialog,
+.scroll-restore {
+  color: var(--graphite-ink);
+  font:
+    14px/1.45 system-ui,
+    sans-serif;
+}
+.scroll-welcome,
+.scroll-restore {
+  position: absolute;
+  z-index: 10;
+  background: var(--ivory-paper);
+  border: 1px solid var(--carved-edge);
+  box-shadow: var(--scroll-panel-shadow);
+  border-radius: 5px;
+}
+.scroll-welcome,
+.scroll-empty-invite {
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(680px, calc(100% - 48px));
+  box-sizing: border-box;
+}
+.scroll-welcome {
+  padding: clamp(18px, 3cqw, 36px);
+  max-height: calc(100% - 36px);
+  overflow: auto;
+}
+.scroll-welcome h2,
+.scroll-empty-invite h2,
+.scroll-material-dialog h2 {
+  font:
+    normal clamp(27px, 4cqw, 42px) / 1.1 Georgia,
+    serif;
+  letter-spacing: -0.045em;
+  color: var(--graphite-ink);
+  margin: 0 0 8px;
+}
+.scroll-welcome h3,
+.marmoreal .space-library h3 {
+  font:
+    normal 20px/1.2 Georgia,
+    serif;
+}
+.scroll-welcome > p,
+.scroll-empty-invite p {
+  color: var(--secondary-ink);
+  margin: 5px 0 20px;
+}
+.scroll-welcome-close {
+  position: absolute;
+  right: 12px;
+  top: 10px;
+}
+.scroll-welcome dl {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  border-top: 1px solid var(--carved-edge);
+  padding-top: 16px;
+  margin: 22px 0 0;
+}
+.scroll-welcome dt {
+  font:
+    19px Georgia,
+    serif;
+}
+.scroll-welcome dd {
+  margin: 4px 0;
+  color: var(--secondary-ink);
+  font-size: 12px;
+}
+.scroll-empty-invite {
+  position: absolute;
+  z-index: 2;
+  text-align: center;
+  pointer-events: none;
+}
+.scroll-empty-invite button {
+  pointer-events: auto;
+}
+.scroll-empty-invite small {
+  display: block;
+  color: var(--secondary-ink);
+  margin-top: 14px;
+}
+.scroll-restore {
+  top: 12px;
+  left: 60px;
+  padding: 10px;
+}
+.marmoreal :is(.scroll-welcome, .scroll-empty-invite, .scroll-restore, .scroll-material-dialog) button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 30px;
+  border: 1px solid var(--interactive-edge);
+  background: var(--ivory-paper);
+  border-radius: 4px;
+  color: var(--graphite-ink);
+  padding: 5px 10px;
+  font: 500 13px/1.25 system-ui;
+  cursor: pointer;
+}
+.marmoreal :is(.scroll-welcome, .scroll-empty-invite, .scroll-material-dialog) button.scroll-primary {
+  background: var(--graphite-ink);
+  color: white;
+}
+.marmoreal :is(.scroll-welcome, .scroll-empty-invite, .scroll-material-dialog) :focus-visible {
+  outline: 2px solid var(--mineral-blue);
+  outline-offset: 2px;
+}
+.scroll-material-dialog {
+  box-sizing: border-box;
+  width: min(820px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 1px solid var(--carved-edge);
+  border-radius: 6px;
+  background: var(--ivory-paper);
+  box-shadow: var(--scroll-panel-shadow);
+  overflow: auto;
+}
+.marmoreal .space-desk {
+  position: relative;
+}
+.scroll-material-dialog[open] {
+  position: absolute;
+  z-index: 35;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  width: min(820px, calc(100% - 24px));
+  max-height: calc(100% - 20px);
+}
+.scroll-material-dialog header,
+.scroll-material-dialog footer,
+.scroll-file-options,
+.scroll-file-query,
+.scroll-file-columns nav,
+.scroll-file-tray > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.scroll-material-dialog header,
+.scroll-material-dialog footer,
+.scroll-file-options {
+  padding: 12px 18px;
+}
+.scroll-material-dialog header h2 {
+  font-size: 27px;
+  flex: 1;
+  margin: 0;
+}
+.scroll-material-dialog svg,
+.scroll-welcome svg {
+  width: 17px;
+  height: 17px;
+}
+.scroll-file-query {
+  margin: 1px 18px;
+  padding: 5px 9px;
+  background: var(--incised-plane);
+  border: 1px solid var(--interactive-edge);
+  border-radius: 4px;
+  box-shadow: inset 0 2px 3px #37342f16;
+}
+.scroll-file-query input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  color: var(--graphite-ink);
+  border: none;
+  padding: 6px;
+  font: inherit;
+}
+.scroll-file-query:focus-within {
+  outline: 2px solid var(--mineral-blue);
+  outline-offset: 1px;
+}
+.scroll-file-options {
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+.scroll-file-options select,
+.scroll-file-tray select {
+  background: var(--ivory-paper);
+  color: var(--graphite-ink);
+  border: 1px solid var(--interactive-edge);
+  border-radius: 3px;
+  padding: 3px;
+}
+.scroll-file-columns {
+  display: grid;
+  grid-template-columns: minmax(110px, 22%) 1fr;
+  border-block: 1px solid var(--carved-edge);
+  min-height: 215px;
+}
+.scroll-file-columns > aside {
+  background: var(--incised-plane);
+  padding: 8px;
+  border-right: 1px solid var(--carved-edge);
+}
+.scroll-file-columns > section {
+  min-width: 0;
+}
+.scroll-file-columns nav {
+  flex-wrap: wrap;
+  padding: 6px;
+  border-bottom: 1px solid var(--carved-edge);
+}
+.marmoreal .scroll-file-columns :is(aside, nav) button {
+  background: transparent;
+  border: 0;
+  min-height: 28px;
+}
+.marmoreal .scroll-file-columns aside button {
+  display: flex;
+  width: 100%;
+  justify-content: start;
+}
+.scroll-file-list {
+  max-height: min(33vh, 340px);
+  overflow: auto;
+  padding: 3px;
+}
+.scroll-file-list > p,
+.scroll-file-notice {
+  margin: 10px 14px;
+  color: var(--secondary-ink);
+}
+.marmoreal .scroll-file-row {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--carved-edge);
+  justify-content: flex-start;
+  border-radius: 0;
+  text-align: start;
+}
+.scroll-file-row span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.scroll-file-row small {
+  display: block;
+}
+.marmoreal .scroll-file-row[aria-pressed='true'] {
+  background: var(--pale-lapis);
+  box-shadow: inset 3px 0 var(--mineral-blue);
+}
+.scroll-material-dialog button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.scroll-file-tray {
+  padding: 8px 18px;
+  max-height: 18vh;
+  overflow: auto;
+}
+.scroll-file-tray summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.scroll-file-tray > div {
+  padding: 4px 0;
+}
+.scroll-file-tray > div span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.scroll-material-dialog footer {
+  flex-wrap: wrap;
+}
+.scroll-material-dialog footer small {
+  margin-right: auto;
+  color: var(--secondary-ink);
+}
+.scroll-file-view {
+  height: calc(100% - 36px);
+  overflow: auto;
+  padding: 8px;
+  color: var(--graphite-ink);
+  background: var(--ivory-paper);
+}
+.scroll-file-view pre {
+  white-space: pre-wrap;
+  margin: 4px;
+  font:
+    15px/1.5 system-ui,
+    sans-serif;
+}
+.scroll-file-view :is(img, video, audio) {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.scroll-file-view nav {
+  position: sticky;
+  bottom: 0;
+  background: var(--ivory-paper);
+}
+.marmoreal .space-sheet[data-inspector-hover='true'] {
+  outline: 2px dashed var(--mineral-blue);
+}
+@container scroll-window (max-width:560px) {
+  .scroll-welcome dl {
+    grid-template-columns: 1fr 1fr;
+  }
+  .marmoreal .space-header .scroll-add {
+    padding-inline: 4px;
+    margin: 0;
+  }
+  .scroll-empty-invite {
+    padding-left: 36px;
+  }
+}
+@media (max-width: 540px) {
+  .scroll-file-columns {
+    grid-template-columns: 105px 1fr;
+  }
+  .scroll-material-dialog footer small {
+    width: 100%;
+  }
+}
+@media (forced-colors: active) {
+  .scroll-file-row[aria-pressed='true'] {
+    outline: 2px solid Highlight;
+  }
+  .marmoreal :focus-visible {
+    outline: 2px solid Highlight;
+  }
+}
+.persistent-space.marmoreal .space-header .scroll-action.scroll-add {
+  background: var(--graphite-ink);
+  color: var(--ivory-paper);
+  border: 1px solid var(--graphite-ink);
+}
+.marmoreal .space-sheet > header {
+  color: var(--graphite-ink);
+  background: var(--ivory-paper);
+}
+.marmoreal .space-sheet[data-selected='true'] {
+  outline-color: var(--mineral-blue);
+}
+.scroll-file-preview {
+  border-top: 1px solid var(--carved-edge);
+  padding: 8px 18px;
+  max-height: 18vh;
+  overflow: auto;
+}
+.scroll-file-preview pre {
+  white-space: pre-wrap;
+  font: 14px/1.4 system-ui;
+}
+.marmoreal .scroll-inspector {
+  position: relative;
+  box-sizing: border-box;
+  max-width: 85%;
+}
+.marmoreal .scroll-inspector[data-floating='true'] {
+  position: absolute;
+  left: auto;
+  bottom: auto;
+  box-shadow: var(--scroll-panel-shadow);
+  border: 1px solid var(--carved-edge);
+  border-top-color: white;
+}
+.marmoreal .scroll-inspector header {
+  gap: 6px;
+}
+.marmoreal .scroll-inspector header button:not(.scroll-action),
+.marmoreal .scroll-panel-resize {
+  background: var(--ivory-paper);
+  color: var(--graphite-ink);
+  border: 1px solid var(--interactive-edge);
+  border-radius: 3px;
+  font: 12px system-ui;
+}
+.scroll-panel-resize {
+  align-self: flex-start;
+  cursor: ew-resize;
+  touch-action: none;
+}
+.scroll-inspector[data-floating='true'] .scroll-panel-resize {
+  cursor: nesw-resize;
+}
+.scroll-inspector button[aria-label='Move Inspector'] {
+  touch-action: none;
+  cursor: move;
+}
+.scroll-material-dialog.scroll-dragging {
+  opacity: 0;
+  pointer-events: none;
+}
+.reactive-window:has(.persistent-space.marmoreal) .reactive-window__header {
+  background: #e7e3da;
+  color: #35363c;
+  border-bottom: 1px solid #c6c1b8;
+}
+
+.scroll-file-tray small {
+  display: block;
+  color: var(--secondary-ink);
+}
+.marmoreal .space-header .scroll-space-choice {flex:0 1 auto;min-width:34px}
+.marmoreal .space-header .scroll-space-choice > .scroll-action {max-width:100%;box-sizing:border-box;margin-right:0;overflow:hidden}
+.marmoreal .space-header .scroll-space-choice > .scroll-action span {min-width:0}
+.marmoreal .space-header .scroll-add {flex-shrink:0}

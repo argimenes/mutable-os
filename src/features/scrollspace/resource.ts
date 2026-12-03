@@ -42,9 +42,9 @@ export function surfaceCoordinate(value: number, grid?: SpaceManifest['grid']) {
   return Math.max(-1e6, Math.min(1e6, n));
 }
 
-export function spaceSession(manifest: SpaceManifest, file?: { location: VaultLocation; hash: string }) {
+export function spaceSession(manifest: SpaceManifest, file?: { location: VaultLocation; hash: string }, pristine = false) {
   const [state, set] = createSignal(manifest);
-  const [saved, acknowledge] = createSignal(file ? manifest : undefined);
+  const [saved, acknowledge] = createSignal(file || pristine ? manifest : undefined);
   const [binding, bind] = createSignal(file);
   const [saving, busy] = createSignal(false);
   let uncertain: { capture: SpaceManifest; location: VaultLocation } | undefined;
@@ -53,6 +53,7 @@ export function spaceSession(manifest: SpaceManifest, file?: { location: VaultLo
     [future, next] = createSignal<Step[]>([]);
   function change(label: string, value: SpaceManifest) {
     if (value === state()) return;
+    if (state().schemaVersion === 8 && value.schemaVersion < 8) value = { ...value, schemaVersion:8 };
     decodeSpace(value);
     previous([...past(), { label, state: state() }]);
     next([]);
@@ -242,6 +243,7 @@ export function spaceSession(manifest: SpaceManifest, file?: { location: VaultLo
   }
   return {
     state,
+    acknowledgePortable: (capture: SpaceManifest) => acknowledge(capture),
     change,
     move,
     update,

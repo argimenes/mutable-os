@@ -54,6 +54,26 @@ export function createNativeDocumentStore({root, readOnly = false, fault = async
  const route = (method,name,action) => router[method](name,async(req,res)=>{try{const execute=()=>action(req,res);res.json({Success:true,Data:await (writes.has(name)?coordinate(execute):execute())});}catch(e){res.status(e.status??(e.conflict?409:e.code==='ENOENT'?404:500)).json({Success:false,Error:e.message,PublicationStarted:!!req.nativePublicationStarted||!!e.relocationStarted});}});
  installNativeKnowledgeRoutes(route,vault);
  const writable=()=>{if(readOnly)fail('Server Documents are read-only. Paired Save requires a writable managed server store.',403);};
+ const publicFolder=async folder=>{
+  if(typeof folder!=='string'||folder!=='.'&&folder.split('/').some(part=>!part||part.startsWith('.')))fail('Choose a visible folder',400);
+  return directory(folder);
+ };
+ // One directory read, with the same root/session and symlink confinement as native Open.
+ route('get','/files',async req=>{
+  const folder=await publicFolder(req.query.folder??'.');
+  const rows=await fs.readdir(folder,{withFileTypes:true});
+  return {entries:rows.filter(e=>!e.name.startsWith('.')&&(e.isDirectory()||e.isFile())&&!isDerivedMarkdownName(e.name))
+    .map(e=>({name:e.name,directory:e.isDirectory()})),enriched:rows.some(e=>e.name==='.mutable'&&e.isDirectory())};
+ });
+ router.get('/material',async(req,res)=>{
+  try{
+   const {folder,filename}=req.query;
+   await publicFolder(folder);
+   if(typeof filename!=='string'||filename.startsWith('.')||/[\\/\0]/.test(filename)||!/(?:\.txt|\.md|\.csv|\.log|\.pdf|\.png|\.jpe?g|\.gif|\.webp|\.avif|\.mp3|\.wav|\.ogg|\.m4a|\.mp4|\.webm|\.mov)$/i.test(filename)||isDerivedMarkdownName(filename))fail('Unsupported material',400);
+   const bytes=await vault.read(path.posix.join(folder,filename));
+   res.set({'Content-Type':'application/octet-stream','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}).send(bytes);
+  }catch(e){res.status(e.status??(e.code==='ENOENT'?404:400)).json({Success:false,Error:e.message});}
+ });
  route('get','/list',async req=>{const dir=await directory(req.query.folder??'.');return {files:(await fs.readdir(dir,{withFileTypes:true})).filter(e=>e.isFile()&&!e.name.startsWith('.')&&!isDerivedMarkdownName(e.name)&&(isNativeDocumentName(e.name)||e.name.endsWith('.md'))).map(e=>e.name).sort(),readOnly};});
  route('post','/collection/inventory',async (req,res)=>{if(!featureFlags.documentInterchange)fail('Document interchange is disabled',403);await directory(req.body.folder);const controller=new AbortController();const closed=()=>{if(!res.writableEnded)controller.abort();};res.once('close',closed);try{return {entries:await collectionInventory(vault,req.body.folder,controller.signal),readOnly};}finally{res.off('close',closed);}});
  route('get','/vault/default',async()=>({vault:defaultVault}));

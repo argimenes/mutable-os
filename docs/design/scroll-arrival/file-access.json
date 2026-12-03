@@ -1,0 +1,40 @@
+{
+  "isolatedStore": true,
+  "indexStarted": false,
+  "before": [
+    "letter.ink"
+  ],
+  "after": [
+    "letter.ink"
+  ],
+  "direct": {
+    "status": 200,
+    "kind": "native"
+  },
+  "outsideAbs": {
+    "status": 400,
+    "error": "Invalid managed relative path"
+  },
+  "outsideLink": {
+    "status": 400,
+    "error": "Symlink or invalid managed parent"
+  },
+  "incomplete": [
+    {
+      "path": "letters/external-drive",
+      "message": "Symlink excluded"
+    }
+  ],
+  "knownAfter": {
+    "status": 200,
+    "kind": "native"
+  },
+  "offline": {
+    "status": 404,
+    "error": "ENOENT: no such file or directory, lstat '/private/var/folders/q0/2ktlxrj54ygdjxkg2vx_b30r0000gn/T/mutable-space-plO8n5/letters'"
+  },
+  "recovered": {
+    "status": 200,
+    "kind": "native"
+  }
+}

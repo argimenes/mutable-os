@@ -10,7 +10,11 @@ export async function qualify({page,url,root,source,output,base}) {
   await page.locator('[data-desktop-application="scrollspace"]').dblclick();
   const shell=page.getByLabel('Scroll application',{exact:true});
   const btn=name=>shell.getByRole('button',{name,exact:true});
-  if (!process.env.SCROLL_UI_BEFORE) {
+  const modern=process.env.SCROLL_UI_MODERN==='1';
+  if(modern){
+    await btn('Begin exploring').click();
+    await btn('Library').click();
+  }else if (!process.env.SCROLL_UI_BEFORE) {
     for (const name of ['New Space', 'Add Document from Vault']) {
       const action=btn(name);
       await action.waitFor();
@@ -110,7 +114,8 @@ export async function qualify({page,url,root,source,output,base}) {
   await camera.evaluate((el,[x,y])=>el.scrollTo(x,y),initial);await turn();
   assert.equal(await revision(),original);await clean();
   await click('Inspector');
-  await shell.getByLabel('Resource Explorer').getByRole('button',{name:'Add as Scroll'}).first().waitFor();
+  if(modern)await shell.getByLabel('Surface Inspector').waitFor();
+  else await shell.getByLabel('Resource Explorer').getByRole('button',{name:'Add as Scroll'}).first().waitFor();
   await shot('03-inspector');
   await click('Surfaces');
   await click('Workspace menu');await click('Reading mode');await shot('07-reading');

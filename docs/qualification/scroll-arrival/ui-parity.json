@@ -1,0 +1,32 @@
+{
+  "header": 46,
+  "status": 32,
+  "nativeTitle": 31,
+  "windowSize": {
+    "x": 1,
+    "y": 32,
+    "width": 1698,
+    "height": 867
+  },
+  "compact": {
+    "x": 1,
+    "y": 32,
+    "width": 1022,
+    "height": 735
+  },
+  "originalRevision": 3,
+  "checks": [
+    "trackpad pinch keeps its anchor and ordinary wheel pans",
+    "inspector and reading restore camera",
+    "grid undo",
+    "overview and return to text",
+    "palette size at zoom",
+    "Space-drag over paper",
+    "Trail library",
+    "cut, undo, redo and Save Space",
+    "occurrence tether and layers",
+    "native text input including Space and explicit source save",
+    "Flint handoff"
+  ],
+  "errors": []
+}

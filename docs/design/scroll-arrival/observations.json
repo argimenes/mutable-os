@@ -1,0 +1,304 @@
+{
+  "browser": "158.0.8127.91",
+  "viewport": {
+    "width": 1460,
+    "height": 950
+  },
+  "samples": [
+    {
+      "occurrences": 1,
+      "run": 1,
+      "libraryMs": 206.0999999642372,
+      "paperMs": 341.80000001192093,
+      "pickerMs": 73.30000001192093,
+      "panTwoFramesMs": 65.30000001192093,
+      "zoomTwoFramesMs": 66.69999998807907,
+      "panDelta": 40,
+      "zoom": "125%",
+      "mounted": 1,
+      "requests": [
+        "/api/native/vault/default",
+        "/api/scrollspace/list",
+        "/api/scrollspace/list",
+        "/api/scrollspace/open",
+        "/api/native/vault/discover",
+        "/api/native/open",
+        "/api/native/vault/browse"
+      ]
+    },
+    {
+      "occurrences": 1,
+      "run": 2,
+      "libraryMs": 56.19999998807907,
+      "paperMs": 218,
+      "pickerMs": 66.30000001192093,
+      "panTwoFramesMs": 64.5,
+      "zoomTwoFramesMs": 66.69999998807907,
+      "panDelta": 40,
+      "zoom": "125%",
+      "mounted": 1,
+      "requests": [
+        "/api/native/vault/default",
+        "/api/scrollspace/list",
+        "/api/scrollspace/list",
+        "/api/scrollspace/open",
+        "/api/native/vault/discover",
+        "/api/native/open",
+        "/api/native/vault/browse"
+      ]
+    },
+    {
+      "occurrences": 1,
+      "run": 3,
+      "libraryMs": 40.60000002384186,
+      "paperMs": 100.10000002384186,
+      "pickerMs": 52.799999952316284,
+      "panTwoFramesMs": 65.70000004768372,
+      "zoomTwoFramesMs": 66.59999996423721,
+      "panDelta": 40,
+      "zoom": "125%",
+      "mounted": 1,
+      "requests": [
+        "/api/native/vault/default",
+        "/api/scrollspace/list",
+        "/api/scrollspace/list",
+        "/api/scrollspace/open",
+        "/api/native/vault/discover",
+        "/api/native/open",
+        "/api/native/vault/browse"
+      ]
+    },
+    {
+      "occurrences": 1,
+      "run": 4,
+      "libraryMs": 34,
+      "paperMs": 92.80000001192093,
+      "pickerMs": 71,
+      "panTwoFramesMs": 65.80000001192093,
+      "zoomTwoFramesMs": 66.59999996423721,
+      "panDelta": 40,
+      "zoom": "125%",
+      "mounted": 1,
+      "requests": [
+        "/api/native/vault/default",
+        "/api/scrollspace/list",
+        "/api/scrollspace/list",
+        "/api/scrollspace/open",
+        "/api/native/vault/discover",
+        "/api/native/open",
+        "/api/native/vault/browse"
+      ]
+    },
+    {
+      "occurrences": 1,
+      "run": 5,
+      "libraryMs": 36.89999997615814,
+      "paperMs": 90.10000002384186,
+      "pickerMs": 46.5,
+      "panTwoFramesMs": 65.60000002384186,
+      "zoomTwoFramesMs": 66.80000001192093,
+      "panDelta": 40,
+      "zoom": "125%",
+      "mounted": 1,
+      "requests": [
+        "/api/native/vault/default",
+        "/api/scrollspace/list",
+        "/api/scrollspace/list",
+        "/api/scrollspace/open",
+        "/api/native/vault/discover",
+        "/api/native/open",
+        "/api/native/vault/browse"
+      ]
+    },
+    {
+      "occurrences": 100,
+      "run": 1,
+      "libraryMs": 36,
+      "paperMs": 126.09999996423721,
+      "pickerMs": 44.5,
+      "panTwoFramesMs": 65.69999998807907,
+      "zoomTwoFramesMs": 66.69999998807907,
+      "panDelta": 40,
+      "zoom": "125%",
+      "mounted": 1,
+      "requests": [
+        "/api/native/vault/default",
+        "/api/scrollspace/list",
+        "/api/scrollspace/list",
+        "/api/scrollspace/open",
+        "/api/native/vault/discover",
+        "/api/native/open",
+        "/api/native/vault/browse"
+      ]
+    },
+    {
+      "occurrences": 100,
+      "run": 2,
+      "libraryMs": 36.299999952316284,
+      "paperMs": 87.30000001192093,
+      "pickerMs": 80.5,
+      "panTwoFramesMs": 65.80000001192093,
+      "zoomTwoFramesMs": 66.69999998807907,
+      "panDelta": 40,
+      "zoom": "125%",
+      "mounted": 1,
+      "requests": [
+        "/api/native/vault/default",
+        "/api/scrollspace/list",
+        "/api/scrollspace/list",
+        "/api/scrollspace/open",
+        "/api/native/vault/discover",
+        "/api/native/open",
+        "/api/native/vault/browse"
+      ]
+    },
+    {
+      "occurrences": 100,
+      "run": 3,
+      "libraryMs": 34,
+      "paperMs": 129.10000002384186,
+      "pickerMs": 42.60000002384186,
+      "panTwoFramesMs": 65.5,
+      "zoomTwoFramesMs": 66.90000003576279,
+      "panDelta": 40,
+      "zoom": "125%",
+      "mounted": 1,
+      "requests": [
+        "/api/native/vault/default",
+        "/api/scrollspace/list",
+        "/api/scrollspace/list",
+        "/api/scrollspace/open",
+        "/api/native/vault/discover",
+        "/api/native/open",
+        "/api/native/vault/browse"
+      ]
+    },
+    {
+      "occurrences": 100,
+      "run": 4,
+      "libraryMs": 35.5,
+      "paperMs": 122.30000001192093,
+      "pickerMs": 50.69999998807907,
+      "panTwoFramesMs": 66.69999998807907,
+      "zoomTwoFramesMs": 66.30000001192093,
+      "panDelta": 40,
+      "zoom": "125%",
+      "mounted": 1,
+      "requests": [
+        "/api/native/vault/default",
+        "/api/scrollspace/list",
+        "/api/scrollspace/list",
+        "/api/scrollspace/open",
+        "/api/native/vault/discover",
+        "/api/native/open",
+        "/api/native/vault/browse"
+      ]
+    },
+    {
+      "occurrences": 100,
+      "run": 5,
+      "libraryMs": 37.09999996423721,
+      "paperMs": 234.80000001192093,
+      "pickerMs": 181.5,
+      "panTwoFramesMs": 65,
+      "zoomTwoFramesMs": 66.89999997615814,
+      "panDelta": 40,
+      "zoom": "125%",
+      "mounted": 1,
+      "requests": [
+        "/api/native/vault/default",
+        "/api/scrollspace/list",
+        "/api/scrollspace/list",
+        "/api/scrollspace/open",
+        "/api/native/vault/discover",
+        "/api/native/open",
+        "/api/native/vault/browse"
+      ]
+    }
+  ],
+  "pendingList": {
+    "text": "Scroll\nSpaces\nLibrary\nTrails\nSpace library\nNew SpaceAdd Document from Vault\n\nNo saved Spaces in this vault.\n\nOpening Space library\u2026 \u00d7",
+    "viewports": 0,
+    "calls": [
+      "/api/native/vault/default",
+      "/api/scrollspace/list"
+    ]
+  },
+  "incomplete": {
+    "status": "Scroll\nUntitled Space.scroll\nLibrary\nTrails\nSave\nUnsaved arrangement\nInspector\nResources\nSurfaces\nTethers\nConnections\nRefresh resources\nResource listing incomplete. Invalid Vault topology: overlapping descendant Mutable Vault\nletter.ink\nletters/letter.ink\nAdd as ScrollAdd as Resource Card\nSelect or edit \u00b7 Space + drag to pan\n-32, -24\n100%\nFit\nOverview\nSource identity unavailable. Refresh resources. \u00d7",
+    "sheets": 0
+  },
+  "errors": [],
+  "flintTyping": {
+    "argumentWork": null,
+    "diagramWork": null,
+    "graphWork": null,
+    "lerOpen": false,
+    "lerReads": 0,
+    "lerSearches": 0,
+    "webViews": 0,
+    "workerStarts": 0,
+    "academicViews": 0,
+    "serviceRequests": 0,
+    "pointerSpotlight": false,
+    "caretMode": "normal",
+    "characters": 499,
+    "paragraphs": 8,
+    "sync": {
+      "median": 6.899999976158142,
+      "p95": 19.19999998807907,
+      "max": 19.5
+    },
+    "settled": {
+      "median": 6.899999976158142,
+      "p95": 19.19999998807907,
+      "max": 19.600000023841858
+    },
+    "queuedCaret": {
+      "median": 0,
+      "p95": 0.19999998807907104,
+      "max": 0.19999998807907104
+    },
+    "frame": {
+      "median": 33.30000001192093,
+      "p95": 45.80000001192093,
+      "max": 140.19999998807907
+    },
+    "snapshots": 0,
+    "statusReads": 40,
+    "vaultRows": 1001,
+    "restored": true
+  },
+  "existingScrollUiWorkflow": {
+    "header": 46,
+    "status": 32,
+    "nativeTitle": 30,
+    "windowSize": {
+      "x": 1,
+      "y": 31,
+      "width": 1698,
+      "height": 868
+    },
+    "compact": {
+      "x": 1,
+      "y": 31,
+      "width": 1022,
+      "height": 736
+    },
+    "originalRevision": 3,
+    "checks": [
+      "trackpad pinch keeps its anchor and ordinary wheel pans",
+      "inspector and reading restore camera",
+      "grid undo",
+      "overview and return to text",
+      "palette size at zoom",
+      "Space-drag over paper",
+      "Trail library",
+      "cut, undo, redo and Save Space",
+      "occurrence tether and layers",
+      "native text input including Space and explicit source save",
+      "Flint handoff"
+    ],
+    "errors": []
+  }
+}

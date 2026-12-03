@@ -299,10 +299,10 @@ export class NativeDocumentSession {
     if(banks.length>1)throw new Error('Ambiguous workspace object bank.');
     return banks[0]?.key;
   }
-  async open(location: DocumentLocation, importText = false, signal?: AbortSignal) {
+  async open(location: DocumentLocation, importText = false, signal?: AbortSignal, verifySelectedBytes = false) {
     signal?.throwIfAborted();
     if(this.editor.features.semanticRetrieval)retrievalForeground();
-    this.opening++;this.notifyKnowledge();try{return await this.openResource(location,importText,undefined,signal);}finally{this.opening--;this.notifyKnowledge();}
+    this.opening++;this.notifyKnowledge();try{return await this.openResource(location,importText,undefined,signal,verifySelectedBytes);}finally{this.opening--;this.notifyKnowledge();}
   }
   async openCompatible(location:DocumentLocation,vault:string,signal?:AbortSignal,expectedResourceId?:string) {
     signal?.throwIfAborted();
@@ -341,15 +341,19 @@ export class NativeDocumentSession {
     const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(data.native));
     if([...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,'0')).join('')!==expected.byteHash)throw Error('Selected native bytes changed');
   }
-  private async openResource(location: DocumentLocation, importText: boolean, expected?:{resourceId:string;byteHash:string;check:()=>void;signal?:AbortSignal;verify?:()=>Promise<void>;completed:()=>void}, signal = expected?.signal) {
+  private async openResource(location: DocumentLocation, importText: boolean, expected?:{resourceId:string;byteHash:string;check:()=>void;signal?:AbortSignal;verify?:()=>Promise<void>;completed:()=>void}, signal = expected?.signal, verifySelectedBytes = false) {
     if(isDerivedMarkdownName(location.filename))throw new Error('Open the native Document; this Markdown file is a derived projection');
     const data = await request('open',{location},signal); signal?.throwIfAborted(); if(expected){expected.check();await this.checkSelected(data,expected);expected.check();await expected.verify?.();expected.check();} if(this.disposed)throw new Error('Document session closed');
     if(data.kind === 'markdown') {
       if(!importText)throw new Error('Choose Import Markdown to create a new native candidate');
-      const admitted=admitMarkdown(this.editor.repository,this.bank(),data.text,this.targets()); markNativeBinding(this.editor.repository,admitted.resourceId);this.candidates.add(admitted.resourceId);
+      const admitted=admitMarkdown(this.editor.repository,this.bank(),data.text,this.targets()); markNativeBinding(this.editor.repository,admitted.resourceId);this.candidates.add(admitted.resourceId);this.markDirty(admitted.resourceId,true);
       this.notice='Markdown imported into a new native Document; original file unchanged. Choose a native Save destination.';this.touch();return admitted.resourceId;
     }
     if(importText)throw new Error('Select a standalone .md file to import');
+    if(verifySelectedBytes){
+      await this.checkSelected(data,{resourceId:data.resourceId,byteHash:data.baseline?.nativeHash});
+      signal?.throwIfAborted();if(this.disposed)throw Error('Document session closed');
+    }
     if(data.pending)throw new Error('This file has a pending generation. Use Recover, then Open again.');
     const existing=this.bindings.get(data.resourceId);
     if(this.compatibleSources.has(data.resourceId))throw Error('Identity already opened from a compatibility source; no automatic rebinding');

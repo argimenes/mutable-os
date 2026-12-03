@@ -16,19 +16,22 @@ export interface StickyPresentation {
   paperY: number;
   anchorY: number;
 }
+export const materialFormats = ['text','native','pdf','image','audio','video'] as const;
+export type MaterialFormat = typeof materialFormats[number];
+export interface MaterialReference { name: string; format: MaterialFormat; sha256: string }
 export interface SpaceManifest {
   kind: 'mutable-scrollspace';
-  schemaVersion: 2 | 3 | 4 | 5 | 6 | 7;
+  schemaVersion: 2 | 3 | 4 | 5 | 6 | 7 | 8;
   composition?: Composition;
   trailId?: string;
   tethers?: Tether[];
   spaceId: string;
   title: string;
   principalOccurrenceId?: string;
-  resources: { ref: string; kind: 'document'; resourceId: string; locationHint?: string }[];
+  resources: { ref: string; kind: 'document' | 'linked-file'; resourceId: string; locationHint?: string; file?: MaterialReference }[];
   surfaces: {
     id: string;
-    type: 'document-scroll' | 'resource-card' | 'sticky-note' | 'portal';
+    type: 'document-scroll' | 'resource-card' | 'sticky-note' | 'portal' | 'file-material';
     portalId?: string;
     section?: string;
     note?: StickyPresentation;
@@ -70,7 +73,7 @@ export function decodeSpace(value: unknown): SpaceManifest {
   ]);
   if (
     value.kind !== 'mutable-scrollspace' ||
-    ![1, 2, 3, 4, 5, 6, 7].includes(value.schemaVersion) ||
+    ![1, 2, 3, 4, 5, 6, 7, 8].includes(value.schemaVersion) ||
     (value.trailId !== undefined && (value.schemaVersion < 6 || !name(value.trailId))) ||
     !name(value.spaceId) ||
     !name(value.title)
@@ -88,13 +91,19 @@ export function decodeSpace(value: unknown): SpaceManifest {
     sources = new Set<string>(),
     occurrences = new Set<string>();
   for (const resource of value.resources) {
-    fields(resource, ['ref', 'kind', 'resourceId', 'locationHint']);
+    fields(resource, ['ref', 'kind', 'resourceId', 'locationHint', ...(value.schemaVersion >= 8 ? ['file'] : [])]);
+    if (resource.kind === 'linked-file') {
+      fields(resource.file, ['name', 'format', 'sha256']);
+      if (!name(resource.file.name) || /[\\/\0]/.test(resource.file.name) ||
+          !materialFormats.includes(resource.file.format) || typeof resource.file.sha256!=='string' || !/^[a-f0-9]{64}$/.test(resource.file.sha256))
+        throw Error('Invalid linked file.');
+    } else if (resource.file !== undefined) throw Error('Unexpected file locator.');
     if (refs.has(resource.ref) || sources.has(resource.resourceId))
       throw Error('Duplicate source reference.');
     refs.add(resource.ref);
     sources.add(resource.resourceId);
     if (
-      resource.kind !== 'document' ||
+      (resource.kind !== 'document' && !(value.schemaVersion >= 8 && resource.kind === 'linked-file')) ||
       !name(resource.ref) ||
       !name(resource.resourceId) ||
       (resource.locationHint !== undefined &&
@@ -105,6 +114,7 @@ export function decodeSpace(value: unknown): SpaceManifest {
     )
       throw Error('Invalid source reference.');
   }
+  const files = new Set(value.resources.filter((r: any) => r.kind === 'linked-file').map((r: any) => r.ref));
   for (const surface of value.surfaces) {
     fields(surface, [
       'id',
@@ -119,6 +129,7 @@ export function decodeSpace(value: unknown): SpaceManifest {
       ...(value.schemaVersion >= 2 ? ['presentation'] : []),
       ...(value.schemaVersion >= 3 && surface.type === 'sticky-note' ? ['note'] : []),
     ]);
+    if (files.has(surface.ref) !== (surface.type === 'file-material')) throw Error('Incompatible surface material.');
     if (occurrences.has(surface.id)) throw Error('Duplicate occurrence identity.');
     occurrences.add(surface.id);
     if (surface.type === 'sticky-note') {
@@ -173,6 +184,7 @@ export function decodeSpace(value: unknown): SpaceManifest {
         surface.type === 'document-scroll' ||
         (value.schemaVersion >= 2 && surface.type === 'resource-card') ||
         (value.schemaVersion >= 7 && surface.type === 'portal') ||
+        (value.schemaVersion >= 8 && surface.type === 'file-material') ||
         (value.schemaVersion >= 3 && surface.type === 'sticky-note')
       ) ||
       !name(surface.id) ||

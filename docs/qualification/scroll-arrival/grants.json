@@ -1,0 +1,14 @@
+{
+  "browser": "158.0.8127.91",
+  "realOPFSHandles": true,
+  "drag": true,
+  "drop": true,
+  "reopen": true,
+  "guardedConflict": true,
+  "restoreRecovery": true,
+  "forcedColorsAtCssZoom": {
+    "w": 672,
+    "content": 672,
+    "h": 420
+  }
+}

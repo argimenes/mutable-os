@@ -195,6 +195,7 @@ export function researchController(
   return {
     library,
     forRoot,
+    loadedLibraries: () => libraries.values(),
     opened,
     show,
     openPanel,

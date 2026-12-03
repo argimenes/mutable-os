@@ -169,7 +169,12 @@ export default function App(props: { configuration?: ReactiveEditorConfiguration
   if (route === `${import.meta.env.BASE_URL}pilot`) return <PilotApp />;
   // Accepted application capability; hosts can still explicitly disable it.
   const configuration = { features: { canvasWorkspace: import.meta.env.VITE_CANVAS_WORKSPACE !== "0", spatialWorkspace: import.meta.env.VITE_SPATIAL_WORKSPACE === "1", ...props.configuration?.features } };
+  const scrollAvailable = features.scrollspace && features.scrollArrival && features.populatedSpaces && features.persistentScrollspace;
+  if (route === import.meta.env.BASE_URL+'scroll' && scrollAvailable) {
+    const Scroll=lazy(()=>import('./features/scrollspace/standalone'));
+    return <Scroll configuration={configuration}/>;
+  }
   const workspace = () => <WorkspaceDemo configuration={configuration} launchFlint={launchFlint}
     initialWorkspace={new URLSearchParams(window.location.search).get("demo") === "1" ? undefined : createInitialWorkspace()} />;
-  return features.cavernStartup ? <CavernStartup>{() => workspace()}</CavernStartup> : workspace();
+  return features.cavernStartup ? <CavernStartup scrollAvailable={scrollAvailable}>{() => workspace()}</CavernStartup> : workspace();
 }

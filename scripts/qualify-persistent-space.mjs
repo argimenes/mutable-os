@@ -32,13 +32,16 @@ import {materializeLocalWorkspace} from '/src/reactive-editor/workspace-manifest
 import {WorkspacePresentationView} from '/src/application/workspace-presentation-view.tsx';
 import {nativeDocumentSession} from '/src/persistence/native-session.ts';
 import '/src/index.css';import '/src/demo/workspace-demo.css';
-const s=new WorkspaceSession(materializeLocalWorkspace({type:'workspace-block',children:${process.env.SPACE_LIFECYCLE_PROOF ? '[]' : "[{type:'workspace-object-bank-block',children:[]}]"}}),{features:{scrollPortalSurfaces:${process.env.SCROLL_PORTAL_SURFACES!=='0'},scrollGeometricRendering:${process.env.SCROLL_GEOMETRY_BASELINE!=='1'},populatedSpaces:${!!process.env.SPACE_LIFECYCLE_PROOF},nativeKnowledge:${tetherReview},sqliteKnowledge:${tetherReview},compactCanonicalText:true}});
+const s=new WorkspaceSession(materializeLocalWorkspace({type:'workspace-block',children:${process.env.SPACE_LIFECYCLE_PROOF ? '[]' : "[{type:'workspace-object-bank-block',children:[]}]"}}),{features:{scrollArrival:${process.env.SPACE_LIFECYCLE_PROOF==='arrival'?"new URLSearchParams(location.search).get('arrival')!=='off'":JSON.stringify(process.env.SCROLL_UI_MODERN==='1')},scrollPortalSurfaces:${process.env.SCROLL_PORTAL_SURFACES!=='0'},scrollGeometricRendering:${process.env.SCROLL_GEOMETRY_BASELINE!=='1'},populatedSpaces:${!!process.env.SPACE_LIFECYCLE_PROOF},nativeKnowledge:${tetherReview},sqliteKnowledge:${tetherReview},compactCanonicalText:true}});
 const e=s.editor,n=nativeDocumentSession(e);
 window.fixture={s,e,n};
 const file=new URLSearchParams(location.search).get('space');
 if(!file && !new URLSearchParams(location.search).has('desktop')){await n.open({folder:'.',filename:'letter.ink'});
 e.commandRegistry.execute('flint.open',{targetKey:s.projection.state.rootKey,args:{documentId:${JSON.stringify(id)}}});}
-render(()=>createComponent(WorkspacePresentationView,{session:s}),document.querySelector('main'));e.installGateway(document);
+const workspace=()=>createComponent(WorkspacePresentationView,{session:s});
+const withProvider=new URLSearchParams(location.search).has('provider');
+const cav=withProvider?await import('/src/application/cavern-startup.tsx'):undefined;
+render(()=>cav?createComponent(cav.CavernStartup,{children:workspace}):workspace(),document.querySelector('main'));e.installGateway(document);
 if(file)await e.commandRegistry.execute('scrollspace.open',{targetKey:s.projection.state.rootKey,args:{location:{folder:'.',filename:file}}});
 `;
 const vite=await createServer({plugins:[{name:'space-proof',
@@ -68,7 +71,11 @@ try {
   page.on('pageerror',e=>console.error(e.message));
   page.on('requestfailed',r=>{if (!r.failure()?.errorText.includes('ABORTED')) console.error(r.url(),r.failure());});
   const url='http://127.0.0.1:'+vite.httpServer.address().port+'/__space';
-  if(process.env.SPACE_LIFECYCLE_PROOF==='geometry') {
+  if(process.env.SPACE_LIFECYCLE_PROOF==='arrival') {
+    const {newSpace}=await vite.ssrLoadModule('/src/features/scrollspace/manifest.ts');
+    const qualify=process.env.SCROLL_ARRIVAL_SUITE==='acquisition' ? (await import('./qualify-scroll-acquisition.mjs')).qualifyAcquisition : (await import('./qualify-scroll-arrival.mjs')).qualify;
+    await qualify({page,url,root:files,source,output,base:newSpace('Correspondence',id,'letters/letter.ink')});
+  } else if(process.env.SPACE_LIFECYCLE_PROOF==='geometry') {
     const {newSpace}=await vite.ssrLoadModule('/src/features/scrollspace/manifest.ts');
     await (await import('./qualify-scroll-geometry.mjs')).qualify({page,url,root:files,source,output,base:newSpace('Letters',id,'letters/letter.ink')});
   } else if(process.env.SPACE_LIFECYCLE_PROOF==='ui') {

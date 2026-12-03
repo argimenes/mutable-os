@@ -39,7 +39,7 @@ async function request(action: string, body?: unknown) {
 }
 
 /** The workspace is mounted only after an explicitly selected folder is established. */
-export function CavernStartup(props: { children: (cavern: CurrentCavern) => JSX.Element }) {
+export function CavernStartup(props: { scrollAvailable?:boolean; children: (cavern: CurrentCavern) => JSX.Element }) {
   const [current, setCurrent] = createSignal<CurrentCavern>();
   // A server lease can change without replacing the live editing workspace.
   // Only an explicit, guarded Cavern switch may dispose that workspace.
@@ -191,6 +191,7 @@ export function CavernStartup(props: { children: (cavern: CurrentCavern) => JSX.
     </>}>
       <Show when={recovery()} keyed fallback={<><small>MUTABLE OS</small><h1>Welcome to Mutable OS</h1><p>Mutable stores your documents, objects and knowledge in a Cavern: an ordinary folder on your computer.</p></>}>{r => <><h1>Cavern unavailable</h1><p>Mutable could not open the previously selected Cavern:</p><code>{r.path}</code><p>{r.error}</p><button disabled={busy()} onClick={() => { choose('open'); void select(); }}>Locate Cavern…</button></>}</Show>
       <div class="cavern-options"><div><h2>Create a New Cavern</h2><p>Create a new folder and set it up for Mutable OS.</p><button class="cavern-primary" disabled={busy()} onClick={() => choose('create')}>Create</button></div><div><h2>Open a Folder as a Cavern</h2><p>Use an existing folder as a Mutable Cavern.</p><button class="cavern-primary" disabled={busy()} onClick={() => { choose('open'); void select(); }}>Open</button></div></div>
+      {!current() && (props.scrollAvailable ?? (featureFlags.scrollspace && featureFlags.scrollArrival && featureFlags.populatedSpaces && featureFlags.persistentScrollspace)) && <a href={import.meta.env.BASE_URL+"scroll"}>Open Scroll without a Cavern</a>}
       {recents()}
       <Show when={current()}><button disabled={busy()} onClick={() => { setChoosing(false); setError(''); }}>Return to Mutable OS</button></Show>
     </Show>

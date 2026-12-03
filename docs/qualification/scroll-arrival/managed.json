@@ -1,0 +1,683 @@
+{
+  "browser": "158.0.8127.91",
+  "searchFocusMs": 91.89999997615814,
+  "batchMs": 205,
+  "samples": [
+    {
+      "count": 1,
+      "shared": true,
+      "enabled": false,
+      "run": 0,
+      "arrivalMs": 63.90000003576279,
+      "arrivalRequests": [
+        "/api/native/vault/default",
+        "/api/scrollspace/list"
+      ],
+      "firstPaperMs": 1885.199999988079,
+      "panMs": 38.80000001192093,
+      "zoomMs": 32.40000003576279,
+      "mount": 8,
+      "cameraLayoutReads": 2,
+      "cameraRequests": [],
+      "openRequests": [
+        "/api/scrollspace/list",
+        "/api/scrollspace/open",
+        "/api/native/vault/discover",
+        "/api/native/open"
+      ]
+    },
+    {
+      "count": 1,
+      "shared": true,
+      "enabled": true,
+      "run": 0,
+      "arrivalMs": 32.799999952316284,
+      "arrivalRequests": [],
+      "firstPaperMs": 2431.2000000476837,
+      "panMs": 33.5,
+      "zoomMs": 33.40000003576279,
+      "mount": 8,
+      "cameraLayoutReads": 2,
+      "cameraRequests": [],
+      "openRequests": [
+        "/api/native/vault/default",
+        "/api/scrollspace/list",
+        "/api/scrollspace/list",
+        "/api/scrollspace/open",
+        "/api/native/vault/discover",
+        "/api/native/open"
+      ]
+    },
+    {
+      "count": 1,
+      "shared": true,
+      "enabled": true,
+      "run": 1,
+      "arrivalMs": 86.60000002384186,
+      "arrivalRequests": [],
+      "firstPaperMs": 4074,
+      "panMs": 36.5,
+      "zoomMs": 32.80000001192093,
+      "mount": 8,
+      "cameraLayoutReads": 2,
+      "cameraRequests": [],
+      "openRequests": [
+        "/api/native/vault/default",
+        "/api/scrollspace/list",
+        "/api/scrollspace/list",
+        "/api/scrollspace/open",
+        "/api/native/vault/discover",
+        "/api/native/open"
+      ]
+    },
+    {
+      "count": 1,
+      "shared": true,
+      "enabled": false,
+      "run": 1,
+      "arrivalMs": 56.5,
+      "arrivalRequests": [
+        "/api/native/vault/default",
+        "/api/scrollspace/list"
+      ],
+      "firstPaperMs": 3966,
+      "panMs": 55.69999998807907,
+      "zoomMs": 52.10000002384186,
+      "mount": 8,
+      "cameraLayoutReads": 2,
+      "cameraRequests": [],
+      "openRequests": [
+        "/api/scrollspace/list",
+        "/api/scrollspace/open",
+        "/api/native/vault/discover",
+        "/api/native/open"
+      ]
+    },
+    {
+      "count": 1,
+      "shared": true,
+      "enabled": false,
+      "run": 2,
+      "arrivalMs": 141.0999999642372,
+      "arrivalRequests": [
+        "/api/native/vault/default",
+        "/api/scrollspace/list"
+      ],
+      "firstPaperMs": 2829.900000035763,
+      "panMs": 39.700000047683716,
+      "zoomMs": 48.80000001192093,
+      "mount": 8,
+      "cameraLayoutReads": 2,
+      "cameraRequests": [],
+      "openRequests": [
+        "/api/scrollspace/list",
+        "/api/scrollspace/open",
+        "/api/native/vault/discover",
+        "/api/native/open"
+      ]
+    },
+    {
+      "count": 1,
+      "shared": true,
+      "enabled": true,
+      "run": 2,
+      "arrivalMs": 122.5,
+      "arrivalRequests": [],
+      "firstPaperMs": 5655.599999964237,
+      "panMs": 57.80000001192093,
+      "zoomMs": 51.39999997615814,
+      "mount": 8,
+      "cameraLayoutReads": 2,
+      "cameraRequests": [],
+      "openRequests": [
+        "/api/native/vault/default",
+        "/api/scrollspace/list",
+        "/api/scrollspace/list",
+        "/api/scrollspace/open",
+        "/api/native/vault/discover",
+        "/api/native/open"
+      ]
+    },
+    {
+      "count": 10,
+      "shared": true,
+      "enabled": false,
+      "run": 0,
+      "arrivalMs": 96.79999995231628,
+      "arrivalRequests": [
+        "/api/native/vault/default",
+        "/api/scrollspace/list"
+      ],
+      "firstPaperMs": 5029.800000011921,
+      "panMs": 50.09999996423721,
+      "zoomMs": 49.19999998807907,
+      "mount": 8,
+      "cameraLayoutReads": 2,
+      "cameraRequests": [],
+      "openRequests": [
+        "/api/scrollspace/list",
+        "/api/scrollspace/open",
+        "/api/native/vault/discover",
+        "/api/native/open"
+      ]
+    },
+    {
+      "count": 10,
+      "shared": true,
+      "enabled": true,
+      "run": 0,
+      "arrivalMs": 106.19999998807907,
+      "arrivalRequests": [],
+      "firstPaperMs": 3891.600000023842,
+      "panMs": 49.60000002384186,
+      "zoomMs": 42.40000003576279,
+      "mount": 8,
+      "cameraLayoutReads": 2,
+      "cameraRequests": [],
+      "openRequests": [
+        "/api/native/vault/default",
+        "/api/scrollspace/list",
+        "/api/scrollspace/list",
+        "/api/scrollspace/open",
+        "/api/native/vault/discover",
+        "/api/native/open"
+      ]
+    },
+    {
+      "count": 10,
+      "shared": true,
+      "enabled": true,
+      "run": 1,
+      "arrivalMs": 90.70000004768372,
+      "arrivalRequests": [],
+      "firstPaperMs": 3121.599999964237,
+      "panMs": 31.600000023841858,
+      "zoomMs": 33,
+      "mount": 8,
+      "cameraLayoutReads": 2,
+      "cameraRequests": [],
+      "openRequests": [
+        "/api/native/vault/default",
+        "/api/scrollspace/list",
+        "/api/scrollspace/list",
+        "/api/scrollspace/open",
+        "/api/native/vault/discover",
+        "/api/native/open"
+      ]
+    },
+    {
+      "count": 10,
+      "shared": true,
+      "enabled": false,
+      "run": 1,
+      "arrivalMs": 58.30000001192093,
+      "arrivalRequests": [
+        "/api/native/vault/default",
+        "/api/scrollspace/list"
+      ],
+      "firstPaperMs": 1845.1000000238419,
+      "panMs": 29.5,
+      "zoomMs": 32.80000001192093,
+      "mount": 8,
+      "cameraLayoutReads": 2,
+      "cameraRequests": [],
+      "openRequests": [
+        "/api/scrollspace/list",
+        "/api/scrollspace/open",
+        "/api/native/vault/discover",
+        "/api/native/open"
+      ]
+    },
+    {
+      "count": 10,
+      "shared": true,
+      "enabled": false,
+      "run": 2,
+      "arrivalMs": 54.39999997615814,
+      "arrivalRequests": [
+        "/api/native/vault/default",
+        "/api/scrollspace/list"
+      ],
+      "firstPaperMs": 1850.800000011921,
+      "panMs": 33.80000001192093,
+      "zoomMs": 32.5,
+      "mount": 8,
+      "cameraLayoutReads": 2,
+      "cameraRequests": [],
+      "openRequests": [
+        "/api/scrollspace/list",
+        "/api/scrollspace/open",
+        "/api/native/vault/discover",
+        "/api/native/open"
+      ]
+    },
+    {
+      "count": 10,
+      "shared": true,
+      "enabled": true,
+      "run": 2,
+      "arrivalMs": 30.69999998807907,
+      "arrivalRequests": [],
+      "firstPaperMs": 1857.199999988079,
+      "panMs": 32.09999996423721,
+      "zoomMs": 32.30000001192093,
+      "mount": 8,
+      "cameraLayoutReads": 2,
+      "cameraRequests": [],
+      "openRequests": [
+        "/api/native/vault/default",
+        "/api/scrollspace/list",
+        "/api/scrollspace/list",
+        "/api/scrollspace/open",
+        "/api/native/vault/discover",
+        "/api/native/open"
+      ]
+    },
+    {
+      "count": 10,
+      "shared": false,
+      "enabled": false,
+      "run": 0,
+      "arrivalMs": 73.20000004768372,
+      "arrivalRequests": [
+        "/api/native/vault/default",
+        "/api/scrollspace/list"
+      ],
+      "firstPaperMs": 1820.8999999761581,
+      "panMs": 33.700000047683716,
+      "zoomMs": 32.60000002384186,
+      "mount": 8,
+      "cameraLayoutReads": 2,
+      "cameraRequests": [],
+      "openRequests": [
+        "/api/scrollspace/list",
+        "/api/scrollspace/open",
+        "/api/native/vault/discover",
+        "/api/native/open"
+      ]
+    },
+    {
+      "count": 10,
+      "shared": false,
+      "enabled": true,
+      "run": 0,
+      "arrivalMs": 66.30000001192093,
+      "arrivalRequests": [],
+      "firstPaperMs": 1860.199999988079,
+      "panMs": 26.399999976158142,
+      "zoomMs": 33,
+      "mount": 8,
+      "cameraLayoutReads": 2,
+      "cameraRequests": [],
+      "openRequests": [
+        "/api/native/vault/default",
+        "/api/scrollspace/list",
+        "/api/scrollspace/list",
+        "/api/scrollspace/open",
+        "/api/native/vault/discover",
+        "/api/native/open"
+      ]
+    },
+    {
+      "count": 10,
+      "shared": false,
+      "enabled": true,
+      "run": 1,
+      "arrivalMs": 58.89999997615814,
+      "arrivalRequests": [],
+      "firstPaperMs": 1823.6000000238419,
+      "panMs": 48.39999997615814,
+      "zoomMs": 30.400000035762787,
+      "mount": 8,
+      "cameraLayoutReads": 2,
+      "cameraRequests": [],
+      "openRequests": [
+        "/api/native/vault/default",
+        "/api/scrollspace/list",
+        "/api/scrollspace/list",
+        "/api/scrollspace/open",
+        "/api/native/vault/discover",
+        "/api/native/open"
+      ]
+    },
+    {
+      "count": 10,
+      "shared": false,
+      "enabled": false,
+      "run": 1,
+      "arrivalMs": 92,
+      "arrivalRequests": [
+        "/api/native/vault/default",
+        "/api/scrollspace/list"
+      ],
+      "firstPaperMs": 1874.699999988079,
+      "panMs": 42.09999996423721,
+      "zoomMs": 31.69999998807907,
+      "mount": 8,
+      "cameraLayoutReads": 2,
+      "cameraRequests": [],
+      "openRequests": [
+        "/api/scrollspace/list",
+        "/api/scrollspace/open",
+        "/api/native/vault/discover",
+        "/api/native/open"
+      ]
+    },
+    {
+      "count": 10,
+      "shared": false,
+      "enabled": false,
+      "run": 2,
+      "arrivalMs": 50.90000003576279,
+      "arrivalRequests": [
+        "/api/native/vault/default",
+        "/api/scrollspace/list"
+      ],
+      "firstPaperMs": 1821.800000011921,
+      "panMs": 41.60000002384186,
+      "zoomMs": 32,
+      "mount": 8,
+      "cameraLayoutReads": 2,
+      "cameraRequests": [],
+      "openRequests": [
+        "/api/scrollspace/list",
+        "/api/scrollspace/open",
+        "/api/native/vault/discover",
+        "/api/native/open"
+      ]
+    },
+    {
+      "count": 10,
+      "shared": false,
+      "enabled": true,
+      "run": 2,
+      "arrivalMs": 30.400000035762787,
+      "arrivalRequests": [],
+      "firstPaperMs": 1874.4000000357628,
+      "panMs": 42,
+      "zoomMs": 31.80000001192093,
+      "mount": 8,
+      "cameraLayoutReads": 2,
+      "cameraRequests": [],
+      "openRequests": [
+        "/api/native/vault/default",
+        "/api/scrollspace/list",
+        "/api/scrollspace/list",
+        "/api/scrollspace/open",
+        "/api/native/vault/discover",
+        "/api/native/open"
+      ]
+    },
+    {
+      "count": 100,
+      "shared": true,
+      "enabled": false,
+      "run": 0,
+      "arrivalMs": 97.10000002384186,
+      "arrivalRequests": [
+        "/api/native/vault/default",
+        "/api/scrollspace/list"
+      ],
+      "firstPaperMs": 1844.9000000357628,
+      "panMs": 29.5,
+      "zoomMs": 31.400000035762787,
+      "mount": 8,
+      "cameraLayoutReads": 2,
+      "cameraRequests": [],
+      "openRequests": [
+        "/api/scrollspace/list",
+        "/api/scrollspace/open",
+        "/api/native/vault/discover",
+        "/api/native/open"
+      ]
+    },
+    {
+      "count": 100,
+      "shared": true,
+      "enabled": true,
+      "run": 0,
+      "arrivalMs": 38.69999998807907,
+      "arrivalRequests": [],
+      "firstPaperMs": 1876.9000000357628,
+      "panMs": 40.39999997615814,
+      "zoomMs": 33.5,
+      "mount": 8,
+      "cameraLayoutReads": 2,
+      "cameraRequests": [],
+      "openRequests": [
+        "/api/native/vault/default",
+        "/api/scrollspace/list",
+        "/api/scrollspace/list",
+        "/api/scrollspace/open",
+        "/api/native/vault/discover",
+        "/api/native/open"
+      ]
+    },
+    {
+      "count": 100,
+      "shared": true,
+      "enabled": true,
+      "run": 1,
+      "arrivalMs": 30.19999998807907,
+      "arrivalRequests": [],
+      "firstPaperMs": 1839.699999988079,
+      "panMs": 33.299999952316284,
+      "zoomMs": 46.69999998807907,
+      "mount": 8,
+      "cameraLayoutReads": 2,
+      "cameraRequests": [],
+      "openRequests": [
+        "/api/native/vault/default",
+        "/api/scrollspace/list",
+        "/api/scrollspace/list",
+        "/api/scrollspace/open",
+        "/api/native/vault/discover",
+        "/api/native/open"
+      ]
+    },
+    {
+      "count": 100,
+      "shared": true,
+      "enabled": false,
+      "run": 1,
+      "arrivalMs": 55.30000001192093,
+      "arrivalRequests": [
+        "/api/native/vault/default",
+        "/api/scrollspace/list"
+      ],
+      "firstPaperMs": 1828.5,
+      "panMs": 28.700000047683716,
+      "zoomMs": 31.69999998807907,
+      "mount": 8,
+      "cameraLayoutReads": 2,
+      "cameraRequests": [],
+      "openRequests": [
+        "/api/scrollspace/list",
+        "/api/scrollspace/open",
+        "/api/native/vault/discover",
+        "/api/native/open"
+      ]
+    },
+    {
+      "count": 100,
+      "shared": true,
+      "enabled": false,
+      "run": 2,
+      "arrivalMs": 52.60000002384186,
+      "arrivalRequests": [
+        "/api/native/vault/default",
+        "/api/scrollspace/list"
+      ],
+      "firstPaperMs": 1858,
+      "panMs": 40,
+      "zoomMs": 31.30000001192093,
+      "mount": 8,
+      "cameraLayoutReads": 2,
+      "cameraRequests": [],
+      "openRequests": [
+        "/api/scrollspace/list",
+        "/api/scrollspace/open",
+        "/api/native/vault/discover",
+        "/api/native/open"
+      ]
+    },
+    {
+      "count": 100,
+      "shared": true,
+      "enabled": true,
+      "run": 2,
+      "arrivalMs": 30,
+      "arrivalRequests": [],
+      "firstPaperMs": 1851.800000011921,
+      "panMs": 39.59999996423721,
+      "zoomMs": 32.30000001192093,
+      "mount": 8,
+      "cameraLayoutReads": 2,
+      "cameraRequests": [],
+      "openRequests": [
+        "/api/native/vault/default",
+        "/api/scrollspace/list",
+        "/api/scrollspace/list",
+        "/api/scrollspace/open",
+        "/api/native/vault/discover",
+        "/api/native/open"
+      ]
+    },
+    {
+      "count": 100,
+      "shared": false,
+      "enabled": false,
+      "run": 0,
+      "arrivalMs": 52.09999996423721,
+      "arrivalRequests": [
+        "/api/native/vault/default",
+        "/api/scrollspace/list"
+      ],
+      "firstPaperMs": 1855.9000000357628,
+      "panMs": 39.30000001192093,
+      "zoomMs": 32.10000002384186,
+      "mount": 8,
+      "cameraLayoutReads": 2,
+      "cameraRequests": [],
+      "openRequests": [
+        "/api/scrollspace/list",
+        "/api/scrollspace/open",
+        "/api/native/vault/discover",
+        "/api/native/open"
+      ]
+    },
+    {
+      "count": 100,
+      "shared": false,
+      "enabled": true,
+      "run": 0,
+      "arrivalMs": 31.80000001192093,
+      "arrivalRequests": [],
+      "firstPaperMs": 1863.8999999761581,
+      "panMs": 37.60000002384186,
+      "zoomMs": 31.600000023841858,
+      "mount": 8,
+      "cameraLayoutReads": 2,
+      "cameraRequests": [],
+      "openRequests": [
+        "/api/native/vault/default",
+        "/api/scrollspace/list",
+        "/api/scrollspace/list",
+        "/api/scrollspace/open",
+        "/api/native/vault/discover",
+        "/api/native/open"
+      ]
+    },
+    {
+      "count": 100,
+      "shared": false,
+      "enabled": true,
+      "run": 1,
+      "arrivalMs": 34.09999996423721,
+      "arrivalRequests": [],
+      "firstPaperMs": 1883,
+      "panMs": 37.09999996423721,
+      "zoomMs": 32.5,
+      "mount": 8,
+      "cameraLayoutReads": 2,
+      "cameraRequests": [],
+      "openRequests": [
+        "/api/native/vault/default",
+        "/api/scrollspace/list",
+        "/api/scrollspace/list",
+        "/api/scrollspace/open",
+        "/api/native/vault/discover",
+        "/api/native/open"
+      ]
+    },
+    {
+      "count": 100,
+      "shared": false,
+      "enabled": false,
+      "run": 1,
+      "arrivalMs": 52.60000002384186,
+      "arrivalRequests": [
+        "/api/native/vault/default",
+        "/api/scrollspace/list"
+      ],
+      "firstPaperMs": 1830.3999999761581,
+      "panMs": 41.5,
+      "zoomMs": 32.19999998807907,
+      "mount": 8,
+      "cameraLayoutReads": 2,
+      "cameraRequests": [],
+      "openRequests": [
+        "/api/scrollspace/list",
+        "/api/scrollspace/open",
+        "/api/native/vault/discover",
+        "/api/native/open"
+      ]
+    },
+    {
+      "count": 100,
+      "shared": false,
+      "enabled": false,
+      "run": 2,
+      "arrivalMs": 53.80000001192093,
+      "arrivalRequests": [
+        "/api/native/vault/default",
+        "/api/scrollspace/list"
+      ],
+      "firstPaperMs": 1877,
+      "panMs": 43.69999998807907,
+      "zoomMs": 32.69999998807907,
+      "mount": 8,
+      "cameraLayoutReads": 2,
+      "cameraRequests": [],
+      "openRequests": [
+        "/api/scrollspace/list",
+        "/api/scrollspace/open",
+        "/api/native/vault/discover",
+        "/api/native/open"
+      ]
+    },
+    {
+      "count": 100,
+      "shared": false,
+      "enabled": true,
+      "run": 2,
+      "arrivalMs": 63.60000002384186,
+      "arrivalRequests": [],
+      "firstPaperMs": 1916.800000011921,
+      "panMs": 25.30000001192093,
+      "zoomMs": 33,
+      "mount": 8,
+      "cameraLayoutReads": 2,
+      "cameraRequests": [],
+      "openRequests": [
+        "/api/native/vault/default",
+        "/api/scrollspace/list",
+        "/api/scrollspace/list",
+        "/api/scrollspace/open",
+        "/api/native/vault/discover",
+        "/api/native/open"
+      ]
+    }
+  ],
+  "errors": []
+}

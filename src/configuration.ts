@@ -61,6 +61,7 @@ export type FeatureFlags = Readonly<{
   scrollspace: boolean;
   persistentScrollspace: boolean;
   populatedSpaces: boolean;
+  scrollArrival: boolean;
   spatialMarginalia: boolean;
   adaptiveDocumentMargins: boolean;
   spatialComposition: boolean;
@@ -313,6 +314,7 @@ export const featureFlags: FeatureFlags = Object.freeze({
   scrollspace: true,
   persistentScrollspace: true,
   populatedSpaces: true,
+  scrollArrival: true,
   spatialMarginalia: true,
   adaptiveDocumentMargins: true,
   spatialComposition: true,
