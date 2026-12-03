@@ -44,9 +44,10 @@ const cav=withProvider?await import('/src/application/cavern-startup.tsx'):undef
 render(()=>cav?createComponent(cav.CavernStartup,{children:workspace}):workspace(),document.querySelector('main'));e.installGateway(document);
 if(file)await e.commandRegistry.execute('scrollspace.open',{targetKey:s.projection.state.rootKey,args:{location:{folder:'.',filename:file}}});
 `;
+const production=process.env.MATERIAL_PRODUCTION==='1' ? await (await import('./material-collection-profile.mjs')).productionProof(entry,process.env.MATERIAL_BUILD||path.join(root,'qualification-build')) : undefined;
 const vite=await createServer({plugins:[{name:'space-proof',
   resolveId:id=>id==='/space-proof.js'?'\0space-proof':undefined,load:id=>id==='\0space-proof'?entry:undefined,
-  configureServer(server){server.middlewares.use('/api',api);server.middlewares.use(async(req,res,next)=>{
+  configureServer(server){server.middlewares.use('/api',api);if(production)server.middlewares.use(production);server.middlewares.use(async(req,res,next)=>{
     if(req.url.split('?')[0]!=='/__space')return next();
     res.setHeader('Content-Type','text/html');res.end(await server.transformIndexHtml(req.url,'<html><body><main class="workspace-demo workspace-demo--canonical" data-window-work-area></main><script type="module" src="/space-proof.js"></script></body></html>'));
   });}}],server:{host:'127.0.0.1',port:0,hmr:false,watch:{ignored:()=>true}}});
@@ -80,7 +81,9 @@ try {
   if(process.env.SPACE_LIFECYCLE_PROOF==='material') {
     const {newSpace}=await vite.ssrLoadModule('/src/features/scrollspace/manifest.ts');
     const inputs={page,url,root:files,source,output,newSpace,browser};
-    if(process.env.MATERIAL_MATRIX === '1') await (await import('./benchmark-material-exposure.mjs')).qualify(inputs);
+    if(process.env.MATERIAL_COLLECTIONS==='desktop') await (await import('./qualify-material-collections.mjs')).qualify(inputs);
+    else if(process.env.MATERIAL_COLLECTIONS==='matrix') await (await import('./benchmark-material-collections.mjs')).qualify(inputs);
+    else if(process.env.MATERIAL_MATRIX === '1') await (await import('./benchmark-material-exposure.mjs')).qualify(inputs);
     else {
       const desktop=await import('./qualify-material-exposure.mjs');
       await desktop.qualify(inputs);

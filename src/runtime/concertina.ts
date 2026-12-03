@@ -4,6 +4,7 @@ import type { ReactiveEditor } from "../reactive-editor/editor";
 import type { NodeKey } from "../block-tree/types";
 import { deriveConcertinaPresentation, type ConcertinaDerivation, type ConcertinaRequest } from "./concertina-derivation";
 import { resolveConcertinaSettings, type ConcertinaSettings } from "./concertina-settings";
+import type { BlockTreeProjection } from "../block-tree/projection";
 import type { DocumentPositionMarker } from "./document-position-markers";
 
 interface ViewportSnapshot { element: HTMLElement; scrollTop: number; heightVariable: string; fadeVariable: string; }
@@ -70,6 +71,43 @@ export class ConcertinaService {
     this.update({ ...prior, markers: [...prior.markers, marker], activeMarkerOrGroup: marker.id });
     const reading = this.derivation;
     return () => { if (this.derivation === reading) this.update(prior); };
+  }
+
+  /** Suspend a collection member without retaining its projection, mounts or derived geometry. */
+  suspendView(projection: BlockTreeProjection) {
+    const request=this.request;
+    if (!request || request.viewId!==projection.viewId) return;
+    const scope=projection.node(request.scope.rootKey);
+    if(!scope)return;
+    const markers=Array.from(request.markers).flatMap(marker=>{
+      const key=marker.anchor.kind==='block'?marker.anchor.nodeKey:marker.anchor.range.nodeKey;
+      const node=projection.node(key);
+      return node?[{marker,placement:node.placementKey}]:[];
+    });
+    const reading={owner:request.owner,scope:{...request.scope,placementKey:scope.placementKey},
+      markers,active:request.activeMarkerOrGroup,settings:this.settings};
+    this.deactivate(request.owner,true);
+    return reading;
+  }
+
+  restoreView(projection:BlockTreeProjection, reading:NonNullable<ReturnType<ConcertinaService['suspendView']>>) {
+    if(this.claimOwner!==reading.owner || this.request)return;
+    const root=projection.nodeForPlacement(reading.scope.placementKey);
+    if(!root)return;
+    const markers:DocumentPositionMarker[]=[];
+    for(const {marker,placement} of reading.markers){
+      const node=projection.nodeForPlacement(placement);
+      if(!node)continue;
+      if(marker.anchor.kind==='block')markers.push({...marker,anchor:{kind:'block',nodeKey:node.key}});
+      else {
+        const range={...marker.anchor.range,nodeKey:node.key};
+        try{this.editor.textRanges.validate([range]);}catch{continue;}
+        markers.push({...marker,anchor:{kind:'text-range',range}});
+      }
+    }
+    if(markers.length)this.activate({owner:reading.owner,viewId:projection.viewId,
+      scope:{...reading.scope,viewId:projection.viewId,rootKey:root.key},markers,activeMarkerOrGroup:reading.active},
+      reading.settings,this.replaced);
   }
 
   configure(settings: Partial<ConcertinaSettings>) {

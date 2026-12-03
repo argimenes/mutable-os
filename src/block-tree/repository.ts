@@ -887,8 +887,21 @@ export class CanonicalRepository {
       stage("indexes");
       if (recordHistory) {
         if(this.activeUndoGroup)this.activeUndoGroup.record(operations,inverse);
-        else this.undoStack.push(this.historyStorage.store(commitId, label, operations, inverse));
-        this.redoStack = [];
+        else if(metadata.backgroundAdmission && appendedChildrenOwner) {
+          // Only a verified append to the bank with fresh records can commute.
+          // Preserve the chronological boundary at any structural operation.
+          const independent=(entry:StoredHistoryEntry)=>[entry.forward,entry.inverse].every(ops=>{
+            if(ops.length!==1)return false;
+            const op=ops[0];
+            return (op.kind==='put-content' || op.kind==='stored-content') &&
+              'inlineSplice' in op && !!op.inlineSplice && !previousContents.has(op.record.key);
+          });
+          let index=this.undoStack.length;
+          while(index && independent(this.undoStack[index-1]))index--;
+          this.undoStack.splice(index,0,this.historyStorage.store(commitId,label,operations,inverse));
+          if(!this.redoStack.every(independent))this.redoStack=[];
+        } else this.undoStack.push(this.historyStorage.store(commitId, label, operations, inverse));
+        if(!metadata.backgroundAdmission || !appendedChildrenOwner || this.activeUndoGroup)this.redoStack = [];
       }
       stage("history");
       this.deliverCapture(capture, commitId, label, recordHistory);

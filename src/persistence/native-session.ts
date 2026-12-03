@@ -330,11 +330,11 @@ export class NativeDocumentSession {
     }finally{this.opening--;this.notifyKnowledge();}
   }
   /** Selected result only. The caller owns navigation; admission retains all native guards. */
-  async openVerified(location: DocumentLocation, expected: {resourceId:string;byteHash:string}, guard:()=>void, signal?:AbortSignal, verify?:()=>Promise<void>) {
+  async openVerified(location: DocumentLocation, expected: {resourceId:string;byteHash:string}, guard:()=>void, signal?:AbortSignal, verify?:()=>Promise<void>, backgroundAdmission=false) {
     guard(); signal?.throwIfAborted(); if(this.editor.features.semanticRetrieval)retrievalForeground();this.opening++;this.notifyKnowledge();const epoch=this.knowledgeEpoch;
     const check=()=>{guard();signal?.throwIfAborted();if(this.knowledgeEpoch!==epoch)throw Error('Native operation changed during selected Open');};
     let revision=this.editor.repository.state.revision;
-    try{const id=await this.openResource(location,false,{...expected,check,signal,verify,completed:()=>{revision=this.editor.repository.state.revision;}});return {id,revision};}finally{this.opening--;this.notifyKnowledge();}
+    try{const id=await this.openResource(location,false,{...expected,check,signal,verify,backgroundAdmission,completed:()=>{revision=this.editor.repository.state.revision;}});return {id,revision};}finally{this.opening--;this.notifyKnowledge();}
   }
   async verifySelected(location:DocumentLocation, expected:{resourceId:string;byteHash:string}, signal?:AbortSignal) {
     const data=await request('open',{location},signal);await this.checkSelected(data,expected);signal?.throwIfAborted();
@@ -344,7 +344,7 @@ export class NativeDocumentSession {
     const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(data.native));
     if([...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,'0')).join('')!==expected.byteHash)throw Error('Selected native bytes changed');
   }
-  private async openResource(location: DocumentLocation, importText: boolean, expected?:{resourceId:string;byteHash:string;check:()=>void;signal?:AbortSignal;verify?:()=>Promise<void>;completed:()=>void}, signal = expected?.signal, verifySelectedBytes = false) {
+  private async openResource(location: DocumentLocation, importText: boolean, expected?:{resourceId:string;byteHash:string;check:()=>void;signal?:AbortSignal;verify?:()=>Promise<void>;backgroundAdmission?:boolean;completed:()=>void}, signal = expected?.signal, verifySelectedBytes = false) {
     if(isDerivedMarkdownName(location.filename))throw new Error('Open the native Document; this Markdown file is a derived projection');
     const data = await request('open',{location},signal); signal?.throwIfAborted(); if(expected){expected.check();await this.checkSelected(data,expected);expected.check();await expected.verify?.();expected.check();} if(this.disposed)throw new Error('Document session closed');
     if(data.kind === 'markdown') {
@@ -376,7 +376,7 @@ export class NativeDocumentSession {
     // Publish admission and its file binding together so catalog observers do
     // not rebuild once for the Document and again for its storage status.
     return batch(()=>{
-      const admitted=admitNativeWithResource(this.editor.repository,bytes,this.bank(),data.resourceId);
+      const admitted=admitNativeWithResource(this.editor.repository,bytes,this.bank(),data.resourceId,undefined,expected?.backgroundAdmission);
       const binding=existing??this.bind(data.resourceId,location,data.baseline,admitted.members);
       if(existing)binding.members=new Set(admitted.members);
       binding.readOnly=!!data.readOnly;binding.pair.acknowledgeOpen();binding.message=data.readOnly?'Opened native Document (server is read-only)':'Opened native Document';

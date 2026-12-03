@@ -1,3 +1,5 @@
+import { arrangeCollection } from './collection-operations';
+import { memberIndex, type CollectionAction } from '../material/collection';
 import { createSignal } from 'solid-js';
 import { emptyComposition } from './composition';
 import { decodeSpace, type StickyPresentation, type SpaceSurface, type SpaceManifest } from './manifest';
@@ -63,6 +65,11 @@ export function spaceSession(manifest: SpaceManifest, file?: { location: VaultLo
           throw Error('Remove the paperweight before moving this surface.');
       }
     }
+    if (state().collections !== value.collections && previousVersion >= 9) {
+      const before=memberIndex(state().collections ?? []), after=memberIndex(value.collections ?? []);
+      for (const s of state().surfaces) if (s.weighted && before.get(s.id)?.id !== after.get(s.id)?.id)
+        throw Error('Remove the paperweight before changing membership.');
+    }
     decodeSpace(value);
     previous([...past(), { label, state: state() }]);
     next([]);
@@ -74,6 +81,13 @@ export function spaceSession(manifest: SpaceManifest, file?: { location: VaultLo
     if (!paper || paper.weighted) return;
     x = surfaceCoordinate(x, m.grid);
     y = surfaceCoordinate(y, m.grid);
+    const collection=m.collections?.find(c=>c.members.includes(id));
+    if (collection) {
+      if (x===paper.x && y===paper.y) return;
+      const members=new Set(collection.members);
+      change('Move collection',{...m,surfaces:m.surfaces.map(s=>members.has(s.id)?{...s,x,y}:s)});
+      return;
+    }
     if (x !== paper.x || y !== paper.y || paper.note?.attachment === 'relative')
       update(id, paper.note ? 'Move sticky note' : paper.type === 'portal' ? 'Move Portal' : 'Move Scroll', {
         x,
@@ -280,6 +294,11 @@ export function spaceSession(manifest: SpaceManifest, file?: { location: VaultLo
     },
     acknowledgePortable: (capture: SpaceManifest) => acknowledge(capture),
     change,
+    collection(action:CollectionAction) {
+      const labels={create:'Create Stack',add:'Add to collection',foreground:'Turn to member',extract:'Extract member',
+        reorder:'Reorder collection',modality:'Change modality',rename:'Rename collection'};
+      change(labels[action.kind],arrangeCollection(state(),action));
+    },
     move,
     update,
     addOccurrence,

@@ -267,7 +267,7 @@ export function admitNative(repository: CanonicalRepository, bytes: Uint8Array, 
   return {placementKey,reused};
 }
 /** Admission result also exposes the immutable validated source and exact membership. */
-export function admitNativeWithResource(repository: CanonicalRepository, bytes: Uint8Array, bankContentKey: string | undefined, expectedResourceId?: string, timings?: Record<string, number>) {
+export function admitNativeWithResource(repository: CanonicalRepository, bytes: Uint8Array, bankContentKey: string | undefined, expectedResourceId?: string, timings?: Record<string, number>, backgroundAdmission=false) {
   let last = timings ? performance.now() : 0;
   const stage = (name: string) => { if (timings) { const now = performance.now(); timings[name] = now - last; last = now; } };
   const resource = decodeNative(bytes, timings, repository.compactCanonicalText);
@@ -327,7 +327,7 @@ export function admitNativeWithResource(repository: CanonicalRepository, bytes: 
   repository.commit("B1 admit native Document", [
     { kind: "record-batch", contents,
       placements: { ...placementsToPublish, ...Object.fromEntries(bindings.map(record => [record.key, record])) } },
-  ], true, {}, timings);
+  ], true, {backgroundAdmission}, timings);
   stage('repositoryCommit');
   return { placementKey: incoming.rootPlacementKey, reused: false, resource, members: Object.keys(incoming.contents) };
 }

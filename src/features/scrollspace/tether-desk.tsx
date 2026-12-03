@@ -550,9 +550,9 @@ export function createTetherDesk(h: Host) {
           >
             <title>{t().label || 'Unlabelled Tether'}</title>
           </path>
-          <For each={[a,b]}>{(endpoint, i) => <Show when={endpoint.view().status === 'Concealed passage' && ends()}>
+          <For each={[a,b]}>{(endpoint, i) => <Show when={['Concealed passage','Dormant collection member'].includes(endpoint.view().status) && ends()}>
             {points => <circle cx={(i() ? points().end : points().start).x} cy={(i() ? points().end : points().start).y}
-              r="4" fill="#fffef8" stroke={t().style.colour} stroke-dasharray="2 1"><title>Concealed passage</title></circle>}
+              r="4" fill="#fffef8" stroke={t().style.colour} stroke-dasharray="2 1"><title>{endpoint.view().status}</title></circle>}
           </Show>}</For>
           <Show when={showLabel()}>
             <text

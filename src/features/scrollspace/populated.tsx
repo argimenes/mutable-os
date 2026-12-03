@@ -1,3 +1,7 @@
+import { CollectionControls, CollectionDialog } from './collection-controls';
+import { memberIndex } from '../material/collection';
+import type { CollectionAction } from '../material/collection';
+import { logicalInline } from '../../block-tree/inline-sequence';
 import { exposureState, exteriorHeight, RolledEdge, MaterialRibbons, MaterialTabs } from './material-edge';
 import { fullReading, type SurfaceExposure } from '../material/exposure';
 import type { Waypoint } from './research/model';
@@ -61,6 +65,7 @@ export function spaceViewState() {
     openEdgeTabs: new Map<string,string>(),
     // Reading offsets follow the actual history generation, including undo and redo.
     readingOffsets: new WeakMap<SurfaceExposure | SpaceSurface, number>(),
+    collectionFolds: new Map<string,NonNullable<ReturnType<ReactiveEditor['concertina']['suspendView']>>>(),
     leafBookmarks: new Map<string, string>(),
     scrollPositions: new Map<string, number>(),
     heights: new Map<string, { width: number; height: number }>(),
@@ -89,7 +94,7 @@ export function PopulatedSpace(props: {
   openSelection(row: Row, asScroll: boolean): Promise<void>;
   select(id: string): void;
   discover(refresh: boolean): Promise<VaultDiscovery>;
-  resolve(ref: SpaceResource): Promise<string | undefined>;
+  resolve(ref: SpaceResource, backgroundAdmission?:boolean): Promise<string | undefined>;
   dirty(id: string): boolean;
   readOnly(id: string): boolean;
   ready(id: string, placement: string | undefined): void;
@@ -175,12 +180,72 @@ export function PopulatedSpace(props: {
   };
   const surfaces = createMemo(() => manifest().surfaces);
   const records = createMemo(() => new Map(surfaces().map((s) => [s.id, s])));
+  const collections = createMemo(() => manifest().collections);
+  const membership = createMemo(() => memberIndex(collections() ?? []));
+  const groupFor = (id:string) => membership().get(id);
+  const groupLocked = (id:string) => groupFor(id)?.members.some(key=>records().get(key)?.weighted) ?? false;
+  const [arranging,setArranging] = createSignal<{origin:string; collection?:string}>();
+  const copyLabels=createMemo(()=>{
+    if(!arranging() && !collections()?.length)return;
+    const groups=new Map<string,string[]>();
+    for(const s of surfaces()){
+      if(s.type!=='document-scroll')continue;
+      const ids=groups.get(s.ref);
+      if(ids)ids.push(s.id);else groups.set(s.ref,[s.id]);
+    }
+    const labels=new Map<string,string>();
+    for(const ids of groups.values())if(ids.length>1)ids.forEach((id,i)=>labels.set(id,' · copy '+(i+1)));
+    return labels;
+  });
+  const memberLabel = (id:string) => {
+    const s=records().get(id);
+    return s ? title(refFor(s))+(copyLabels()?.get(id)??'') : id;
+  };
+  async function peekMember(id:string) {
+    const surface=records().get(id);
+    if (!surface) return 'Occurrence unavailable';
+    const key=await props.resolve(refFor(surface),true);
+    if (!key) return 'Source unavailable';
+    const state=props.editor.repository.readState(), pending=[key];
+    for (let visited=0;pending.length && visited<32;visited++) {
+      const edge=state.placements[pending.pop()!], content=edge && state.contents[edge.contentKey];
+      if (!content) continue;
+      if (content.inlineKind==='standoff') {
+        let excerpt='';
+        for (const atom of logicalInline(state,content)) {
+          if(atom.kind==='text')excerpt+=atom.text.slice(0,240-excerpt.length);
+          if(excerpt.length>=240)break;
+        }
+        if(excerpt.trim())return excerpt;
+      }
+      pending.push(...content.children.slice(0,32).reverse());
+    }
+    return 'No opening passage available';
+  }
+  function arrange(action:CollectionAction) {
+    try {
+      if(composing() || props.editor.selectionGestures.owner()) throw Error('Finish the active text interaction first.');
+      const ids='members' in action ? action.members : [];
+      for(const id of ids)check(id);
+      if('id' in action){const current=collections()?.find(c=>c.id===action.id);if(current)check(current.foreground);}
+      space.collection(action);
+      if(action.kind==='foreground' || action.kind==='create' || action.kind==='extract') {
+        const id=action.kind==='create'?action.members[0]:action.kind==='foreground'?action.member:
+          collections()?.find(c=>c.id===action.id)?.foreground ?? action.member;
+        props.select(id);
+        requestAnimationFrame(()=>{if(alive && props.active()===id)
+          port.querySelector<HTMLElement>('[data-occurrence="'+CSS.escape(id)+'"] .collection-index')?.focus({preventScroll:true});});
+      }
+      return true;
+    } catch(error){props.notify(String(error));return false;}
+  }
   createEffect(() => {
     const known = records();
     for (const cache of [
       bookmarks,
       props.view.previousReadings,
       props.view.openEdgeTabs,
+      props.view.collectionFolds,
       props.view.leafBookmarks,
       scrollPositions,
       heights,
@@ -296,9 +361,13 @@ export function PopulatedSpace(props: {
       height: h(s),
     };
   }
+  const deskSurfaces=createMemo(()=>{
+    if(!collections()?.length)return surfaces();
+    return surfaces().filter(s=>{const c=groupFor(s.id);return !c || c.foreground===s.id;});
+  });
   const layout = createMemo(() => {
     extent();
-    return manifest().surfaces.map((s) => ({
+    return deskSurfaces().map((s) => ({
       id: s.id,
       objectId: s.ref,
       order: s.z,
@@ -396,6 +465,8 @@ export function PopulatedSpace(props: {
   function reveal(id: string, editing = false, restoreCaret = true) {
     const s = records().get(id);
     if (!s || (composing() && composing() !== id)) return;
+    const collection=groupFor(id);
+    if (collection && collection.foreground!==id && !arrange({kind:'foreground',id:collection.id,member:id})) return;
     input.finish();
     supersede();
     props.select(id);
@@ -940,6 +1011,7 @@ export function PopulatedSpace(props: {
       extent();
       return preview()?.id === s.id ? preview()!.bounds : bounds(s);
     },
+    dormantHost: (id:string) => {const c=groupFor(id);return c && c.foreground!==id ? records().get(c.foreground) : undefined;},
     materialRoot: (s: SpaceSurface) => materialRoots[s.id],
     westMargin: (s: SpaceSurface) => wings(s)?.left ?? 0,
     origin: () => ({ x: limits().left, y: limits().top }),
@@ -1080,6 +1152,8 @@ export function PopulatedSpace(props: {
       }
       setWings(p.id, { left: west, right: east });
     }
+    const collection = createMemo(()=>groupFor(p.id));
+    const moveLocked = () => !!s().weighted || groupLocked(p.id);
     const b = () => (preview()?.id === p.id ? preview()!.bounds : undefined);
     const legacyConstrained = () => s().presentation?.mode === 'constrained';
     const materialPaper = createMemo(() => eligible(s()));
@@ -1197,7 +1271,7 @@ export function PopulatedSpace(props: {
       if (!live && !furled(s())) return;
       if (untrack(livePlacement) && !untrack(error)) return;
       failed('');
-      const resolve = () => untrack(() => props.resolve(r)).then(
+      const resolve = () => untrack(() => props.resolve(r,!!collection())).then(
         (pk) => {
           if (current) {
             loaded(pk);
@@ -1507,6 +1581,7 @@ export function PopulatedSpace(props: {
         data-note-id={s().note?.noteId}
         data-section={s().section}
         data-continuity-focus={composition?.highlighted(s())}
+        data-collection={collection()?.id} data-modality={collection()?.modality}
         data-mode={s().presentation?.mode} data-exposure={eligible(s()) ? exposureState(s()) : undefined}
         data-weighted={s().weighted || undefined}
         data-selected={props.active() === p.id}
@@ -1546,6 +1621,8 @@ export function PopulatedSpace(props: {
         onCompositionStart={() => compose(p.id)}
         onCompositionEnd={() => compose(undefined)}
       >
+        <Show when={collection()}>{c=><CollectionControls collection={c()} label={memberLabel} peek={peekMember}
+          act={arrange} manage={()=>setArranging({origin:p.id,collection:c().id})}/>}</Show>
         {composition && <composition.Edges surface={s()} />}
         <header>
           {connections && (
@@ -1562,12 +1639,12 @@ export function PopulatedSpace(props: {
             {s().type === 'portal' ? props.portalTitle?.(p.id) || 'Portal' : s().note ? 'Margin note' : s().section && composition ? composition.label(s()) : title(ref())}
           </strong>
           <button
-            class="space-grip" disabled={s().weighted}
-            aria-label={s().type === 'portal' ? 'Move Portal' : 'Move Scroll'}
+            class="space-grip" disabled={moveLocked()}
+            aria-label={collection() ? 'Move collection' : s().type === 'portal' ? 'Move Portal' : 'Move Scroll'}
             title="Move scroll · arrow keys move by one grid interval"
             onPointerDown={(e) => {
               select();
-              if (!s().weighted) input.start(e, 'move', p.id);
+              if (!moveLocked()) input.start(e, 'move', p.id);
             }}
             onKeyDown={(e) => {
               const d: Record<string, number[]> = {
@@ -1576,7 +1653,7 @@ export function PopulatedSpace(props: {
                 ArrowLeft: [-1, 0],
                 ArrowRight: [1, 0],
               };
-              if (d[e.key] && !s().weighted) {
+              if (d[e.key] && !moveLocked()) {
                 e.preventDefault();
                 const move = composition?.moveByKeyboard ?? space.move;
                 move(
@@ -1607,7 +1684,7 @@ export function PopulatedSpace(props: {
           </div>
           <Action label="Close surface" class="scroll-close-surface" icon={<IconX/>}
             tip={s().section ? 'Restore the original paper before removing this Section.' : 'Close surface'}
-            disabled={!!s().section} run={() => removeSurface(p.id)}/>
+            disabled={!!s().section || !!collection()} run={() => removeSurface(p.id)}/>
         </header>
         <Show when={eligible(s())}>
           <div class="material-edge-strip" data-shared-edge={(position(s()).x - viewport().x) * zoom() < 170}>
@@ -1707,6 +1784,14 @@ export function PopulatedSpace(props: {
                           sourceDocumentId={ref().resourceId}
                           render={(session) => {
                             setPaper(p.id, () => session);
+                            const fold=props.view.collectionFolds.get(p.id);
+                            if(fold){props.view.collectionFolds.delete(p.id);props.editor.concertina.restoreView(session.projection,fold);}
+                            onCleanup(()=>{
+                              if(groupFor(p.id)){
+                                const reading=props.editor.concertina.suspendView(session.projection);
+                                if(reading)props.view.collectionFolds.set(p.id,reading);
+                              }
+                            });
                             onCleanup(() => setPaper(p.id, undefined));
                             onCleanup(session.host.useContentCoordinates(coordinates));
                             // Mount changes are batched. Keystrokes in an existing row
@@ -1892,6 +1977,9 @@ export function PopulatedSpace(props: {
       data-liminal-lines={connections?.liminal()}
       data-tether-tool={!!connections?.draft()}
     >
+      <Show when={arranging()} keyed>{draft=><CollectionDialog origin={draft.origin} collection={collections()?.find(c=>c.id===draft.collection)}
+        candidates={surfaces().filter(s=>s.type==='document-scroll' && !s.section && !groupFor(s.id)).map(s=>s.id)}
+        label={memberLabel} apply={arrange} close={()=>setArranging(undefined)}/>}</Show>
       <Show when={props.materialDialog}>{mode=><MaterialBrowser files={props.files} workingFolder={props.workingFolder} search={mode()==='search'} initial={dropped()} indexStatus={props.indexStatus}
         present={entry=>manifest().resources.some(r=>entry.managed?r.locationHint===entry.path:props.files.entries.get(r.resourceId)?.key===entry.key)}
         reveal={async(entry,signal)=>{
@@ -1933,6 +2021,9 @@ export function PopulatedSpace(props: {
                 }}
                 ref={el => queueMicrotask(() => el.querySelector('button')?.focus({preventScroll:true}))}
                 onClick={event => { if ((event.target as Element).closest('button')) chrome.open(''); }}>
+                <Show when={props.editor.features.materialCollections && item().type==='document-scroll' && !item().section && !groupFor(item().id)}>
+                  <button onClick={()=>setArranging({origin:item().id})}>Create Stack…</button>
+                </Show>
                 <Show when={eligible(item())}>
                   <button onClick={() => materialCommands.get(item().id)?.('toggle')}>{furled(item()) ? 'Restore exposure' : 'Furl surface'}</button>
                   <button onClick={() => materialCommands.get(item().id)?.('partial')}>Expose a reading window</button>
@@ -2185,6 +2276,7 @@ export function PopulatedSpace(props: {
                     </Show>
                     <Show when={s().type === 'resource-card' || s().type === 'document-scroll'}>
                       <button
+                        disabled={!!groupFor(s().id)} title={groupFor(s().id) ? 'Extract this member before changing its surface type' : undefined}
                         onClick={() => transform(s().id, s().type === 'resource-card' ? 'scroll' : 'card')}
                       >
                         {s().type === 'resource-card' ? 'Unfurl Document' : 'Make resource card'}
@@ -2220,7 +2312,7 @@ export function PopulatedSpace(props: {
                     >
                       {manifest().principalOccurrenceId === s().id ? 'Clear principal' : 'Set principal'}
                     </button>
-                    <button onClick={() => removeSurface(s().id)}>
+                    <button disabled={!!groupFor(s().id)} title={groupFor(s().id) ? 'Extract this member before removing its occurrence' : undefined} onClick={() => removeSurface(s().id)}>
                       Remove from Space
                     </button>
                   </div>

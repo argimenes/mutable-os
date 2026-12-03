@@ -83,6 +83,23 @@ describe("concertina marker pipeline", () => {
     expect(editor.repository.state.revision).toBe(revision);
   });
 
+  it("restores a dormant member fold onto a fresh projection through stable placements", () => {
+    const { editor, projection, node } = setup();
+    const scope=resolveSearchScope(editor,node("a").key,"page");
+    editor.concertina.activate({owner:"member",viewId:scope.viewId,scope,markers:blockKeysToPositionMarkers([node("a").key])});
+    const held=editor.concertina.suspendView(projection)!;
+    expect(editor.concertina.state.owner).toBeUndefined();
+    const fresh=editor.createView("after-turn");
+    editor.concertina.restoreView(fresh,held);
+    const b=fresh.nodeForPlacement(node("b").placementKey)!;
+    expect(editor.concertina.presentation(b.key).hidden).toBe(true);
+    expect(editor.concertina.presentation(node("b").key).hidden).toBe(false);
+    const again=editor.concertina.suspendView(fresh)!;
+    editor.concertina.claim("another-reader");
+    editor.concertina.restoreView(fresh,again);
+    expect(editor.concertina.state.owner).toBeUndefined();
+  });
+
   it("never applies a current-Page request to another Page", async () => {
     const { editor, node, range } = setup();
     const scope = resolveSearchScope(editor, node("a").key, "page");

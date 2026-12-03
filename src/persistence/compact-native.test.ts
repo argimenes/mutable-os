@@ -2,7 +2,7 @@ import {it,expect,vi} from 'vitest';
 import {decodeBlockTree} from '../block-tree/codecs';
 import {CanonicalRepository} from '../block-tree/repository';
 import {TreeCommands} from '../block-tree/commands';
-import {admitNative,captureNative,decodeNative,nativeText} from './native-resource';
+import {admitNative,admitNativeWithResource,captureNative,decodeNative,nativeText} from './native-resource';
 import {inlineSlice,inlineText} from '../block-tree/inline-sequence';
 import {resolveFeatureFlags} from '../configuration';
 const bytes=(s:string)=>new TextEncoder().encode(s);
@@ -50,4 +50,20 @@ it('compact zero-width endpoint forms survive insert, split and join without nor
 it('provisional completion commits compact text and annotations together without canonical Cells',()=>{
  const {repo,bank}=setup();admitNative(repo,source('A name'),bank);const c=Object.values(repo.readState().contents).find(c=>c.payload.id==='p')!,pk=[...repo.ownedPlacementKeys(c.key)][0],commands=new TreeCommands(repo,k=>k),before=nativeText(captureNative(repo.readState(),'doc'));let count=0;repo.subscribeChanges(()=>count++);
  commands.completeProvisionalText(pk,c.inlineRevision,[{start:2,end:6,text:'Name'}],{start:2,end:6,value:'entity',name:'Name'});expect(count).toBe(1);expect(inlineText(repo.readState().contents[c.key].compactInline!.spans)).toBe('A Name');expect((repo.readState().contents[c.key].payload.standoffProperties as any[]).at(-1).value).toBe('entity');expect(Object.values(repo.readState().contents).some(c=>c.viewType==='text-cell')).toBe(false);repo.undo();expect(nativeText(captureNative(repo.readState(),'doc'))).toBe(before);
+});
+
+it.each([false,true])('preserves disjoint text history when a collection hydrates a member (undone=%s)',undone=>{
+ const {repo,bank}=setup();
+ admitNative(repo,source(),bank);
+ const c=Object.values(repo.readState().contents).find(row=>row.payload.id==='p')!;
+ const pk=[...repo.ownedPlacementKeys(c.key)][0];
+ const text=()=>inlineText(repo.readState().contents[c.key].compactInline!.spans);
+ const initial=text();new TreeCommands(repo,k=>k).replaceInlineRange(pk,0,0,'X');
+ if(undone)repo.undo();
+ const second=decodeBlockTree({id:'second',type:'document-block',children:[{id:'second-p',type:'standoff-editor-block',text:'B'}]});
+ admitNativeWithResource(repo,bytes(nativeText(captureNative(second.state,'second'))),bank,'second',undefined,true);
+ if(undone){repo.redo();expect(text()).toBe('X'+initial);}
+ repo.undo();expect(text()).toBe(initial);expect(repo.readCanonicalResourceBoundary('second').status).toBe('ready');
+ repo.undo();expect(repo.readCanonicalResourceBoundary('second').status).toBe('missing');
+ repo.redo();repo.redo();expect(text()).toBe('X'+initial);expect(repo.readCanonicalResourceBoundary('second').status).toBe('ready');
 });

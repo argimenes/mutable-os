@@ -5,7 +5,7 @@ import {readFile, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
 
-export async function qualify({page,url,root,source,output,newSpace,browser}) {
+export async function letterFixture({root,source,newSpace}) {
   const id = randomUUID, edge = b => ({kind:'owned',placementId:id(),target:{kind:'local',blockId:b.id}});
   const originalFile='vaults/imported/documents/michelangelo-letters/1507-01-31-[9d7f3de9].ink';
   const letter=JSON.parse(await readFile(originalFile));
@@ -38,6 +38,11 @@ export async function qualify({page,url,root,source,output,newSpace,browser}) {
   const {unlink}=await import('node:fs/promises'); await unlink(source);
   for (const s of spaces) { s.surfaces[0].x=240; s.surfaces[0].y=92; }
   for(const s of spaces)await writeFile(path.join(root,s.title+'.scroll'),JSON.stringify(s));
+  return {spaces,target,quote,tether,bytes,file,originalFile};
+}
+
+export async function qualify({page,url,root,source,output,newSpace,browser}) {
+  const {spaces,target,quote,tether,bytes,file,originalFile}=await letterFixture({root,source,newSpace});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.goto(new URL('/',url).href,{waitUntil:'domcontentloaded'});

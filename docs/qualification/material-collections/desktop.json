@@ -1,0 +1,25 @@
+{
+  "browser": "158.0.8127.108",
+  "letters": [
+    "1507-02-01-[85506e17].ink",
+    "1507-02-13-[a7a41cd3].ink"
+  ],
+  "collection": {
+    "id": "736e224a-1de2-4388-a620-e025cdfb1bef",
+    "title": "Bologna correspondence",
+    "modality": "Stack",
+    "members": [
+      "1d47c01a-3785-47e3-b40c-52109e719b93",
+      "letter-1"
+    ],
+    "foreground": "1d47c01a-3785-47e3-b40c-52109e719b93"
+  },
+  "frames": 46,
+  "sharedEditObserved": true,
+  "undoRestoredSource": true,
+  "dormantTether": true,
+  "paperweight": true,
+  "portableVerified": true,
+  "portableMenuSaveAs": true,
+  "errors": []
+}

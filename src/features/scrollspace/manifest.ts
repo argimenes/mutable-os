@@ -1,3 +1,4 @@
+import { modalities, type MaterialCollection } from '../material/collection.js';
 import { validExposure, type SurfaceExposure } from '../material/exposure.js';
 import { validateComposition, type Composition } from './composition.js';
 import { validateTethers, type Tether } from './tethers.js';
@@ -22,7 +23,8 @@ export type MaterialFormat = typeof materialFormats[number];
 export interface MaterialReference { name: string; format: MaterialFormat; sha256: string }
 export interface SpaceManifest {
   kind: 'mutable-scrollspace';
-  schemaVersion: 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
+  schemaVersion: 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
+  collections?: MaterialCollection[];
   composition?: Composition;
   trailId?: string;
   tethers?: Tether[];
@@ -73,10 +75,11 @@ export function decodeSpace(value: unknown): SpaceManifest {
     'tethers',
     'composition',
     'trailId',
+    'collections',
   ]);
   if (
     value.kind !== 'mutable-scrollspace' ||
-    ![1, 2, 3, 4, 5, 6, 7, 8, 9].includes(value.schemaVersion) ||
+    ![1, 2, 3, 4, 5, 6, 7, 8, 9, 10].includes(value.schemaVersion) ||
     (value.trailId !== undefined && (value.schemaVersion < 6 || !name(value.trailId))) ||
     !name(value.spaceId) ||
     !name(value.title)
@@ -208,6 +211,26 @@ export function decodeSpace(value: unknown): SpaceManifest {
     !value.surfaces.some((p) => p.id === value.principalOccurrenceId && p.type !== 'sticky-note' && p.type !== 'portal')
   )
     throw Error('Missing principal occurrence.');
+  if (value.schemaVersion >= 10) {
+    if (!Array.isArray(value.collections)) throw Error('Missing material collections.');
+    const ids = new Set<string>(occurrences), members = new Set<string>();
+    const papers = new Map<string,SpaceSurface>(value.surfaces.map((s:SpaceSurface) => [s.id,s]));
+    for (const c of value.collections) {
+      fields(c,['id','title','modality','foreground','members']);
+      if (!name(c.id) || ids.has(c.id) || !name(c.title) || !modalities.includes(c.modality) ||
+          !Array.isArray(c.members) || !c.members.length || !c.members.includes(c.foreground))
+        throw Error('Invalid material collection.');
+      ids.add(c.id);
+      const origin = papers.get(c.foreground);
+      for (const id of c.members) {
+        const paper = papers.get(id);
+        if (!paper || paper.type !== 'document-scroll' || paper.section || members.has(id) ||
+            paper.x !== origin?.x || paper.y !== origin?.y)
+          throw Error('Invalid collection membership or origin.');
+        members.add(id);
+      }
+    }
+  } else if (value.collections !== undefined) throw Error('Collections require Space version 10.');
   if (value.schemaVersion >= 5) validateComposition(value.composition, value.surfaces);
   else if (value.composition !== undefined) throw Error('Composition requires Space version 5.');
   fields(value.grid, ['style', 'spacing', 'snap']);

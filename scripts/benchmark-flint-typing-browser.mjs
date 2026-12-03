@@ -208,7 +208,8 @@ try{
  if(process.env.BENCHMARK_PUBLICATION_LOAD==='1')serviceLoad=await (await import('./publication-typing-load.mjs')).startPublicationTypingLoad();
  if(process.env.BENCHMARK_APPLICATION_SERVICE_LOAD==='1')serviceLoad=await (await import('./application-service-typing-load.mjs')).startServiceTypingLoad();
  const longProbe=process.env.BENCHMARK_CELL_LONG==='1';
- const samplesPerTrial=longProbe?8:40;
+ const samplesPerTrial=Number(process.env.BENCHMARK_TYPING_SAMPLES || (longProbe?8:40));
+ if(!Number.isSafeInteger(samplesPerTrial)||samplesPerTrial<2||samplesPerTrial%2)throw Error('Use a positive even typing sample count');
  const sampleTyping=()=>evaluate(`(async()=>{
    const {editor,flow,mount}=proof.sampleTarget??proof;const before=mount.captureText();
    let statusReads=0;const status=proof.native.status;proof.native.status=(...args)=>{statusReads++;return status.apply(proof.native,args)};
@@ -229,7 +230,7 @@ try{
    }
    const stats=values=>{const xs=[...values];xs.sort((a,b)=>a-b);return {median:xs[Math.floor(xs.length/2)],p95:xs[Math.floor(xs.length*.95)],max:xs.at(-1)}};
    window.fetch=request;window.Worker=OriginalWorker;proof.native.status=status;editor.repository.snapshot=snapshot;
-   return {rawSamples:${process.env.BENCHMARK_CELL_QUALIFICATION==='1'||process.env.SCROLLSPACE_COMPARE==='1'}?{sync,settled,frames,queued}:undefined,argumentWork:argUI?Object.fromEntries(Object.keys(argBefore).map(k=>[k,argUI[k]-argBefore[k]])):null,diagramWork:graphUI?{generations:graphUI.generations-uiBefore.generations,renders:graphUI.renders-uiBefore.renders}:null,graphWork:graph?Object.fromEntries(Object.entries(graph.diagnostics).map(([k,v])=>[k,v-graphBefore[k]])):null,lerOpen:!!document.querySelector('.ler-instrument'),lerReads:proof.lerReads??0,lerSearches:proof.lerSearches??0,webViews:document.querySelectorAll('.web-resource-card').length,workerStarts,academicViews:document.querySelectorAll('.mutable-academic-resource').length,serviceRequests,pointerSpotlight:editor.pointerSpotlight.active(),caretMode:editor.caretModes.active(),characters:before.length,paragraphs:proof.root.querySelectorAll('.reactive-standoff-flow').length,sync:stats(sync),settled:stats(settled),queuedCaret:stats(queued),frame:stats(frames),snapshots,statusReads,vaultRows:proof.root.querySelectorAll('.flint-tree-document').length,restored:mount.captureText()===before};
+   return {rawSamples:${process.env.BENCHMARK_CELL_QUALIFICATION==='1'||process.env.SCROLLSPACE_COMPARE==='1'||!!process.env.BENCHMARK_TYPING_SAMPLES}?{sync,settled,frames,queued}:undefined,argumentWork:argUI?Object.fromEntries(Object.keys(argBefore).map(k=>[k,argUI[k]-argBefore[k]])):null,diagramWork:graphUI?{generations:graphUI.generations-uiBefore.generations,renders:graphUI.renders-uiBefore.renders}:null,graphWork:graph?Object.fromEntries(Object.entries(graph.diagnostics).map(([k,v])=>[k,v-graphBefore[k]])):null,lerOpen:!!document.querySelector('.ler-instrument'),lerReads:proof.lerReads??0,lerSearches:proof.lerSearches??0,webViews:document.querySelectorAll('.web-resource-card').length,workerStarts,academicViews:document.querySelectorAll('.mutable-academic-resource').length,serviceRequests,pointerSpotlight:editor.pointerSpotlight.active(),caretMode:editor.caretModes.active(),characters:before.length,paragraphs:proof.root.querySelectorAll('.reactive-standoff-flow').length,sync:stats(sync),settled:stats(settled),queuedCaret:stats(queued),frame:stats(frames),snapshots,statusReads,vaultRows:proof.root.querySelectorAll('.flint-tree-document').length,restored:mount.captureText()===before};
  })()`);
  if(process.env.LIMINAL_MATRIX!==undefined)await (await import('./qualify-liminal-flint.mjs')).qualifyLiminal({
    evaluate,sampleTyping,send,sessionId,artifacts,count:Number(process.env.LIMINAL_MATRIX)
@@ -437,7 +438,7 @@ try{
  assert.ok(result.restored);assert.equal(result.snapshots,0);assert.equal(result.serviceRequests,0);assert.equal(result.workerStarts,0);
  if(process.env.BENCHMARK_LER){assert.ok(result.lerOpen);assert.equal(result.lerReads,0);assert.equal(result.lerSearches,0);}
  if(serviceLoad){console.log('Concurrent application-service workload:',JSON.stringify(serviceLoad.status()));await serviceLoad.stop();serviceLoad=undefined;}
- if(process.env.BENCHMARK_VAULT_SIZE)assert.ok(result.statusReads<=80,'40 edits must not read status once per vault row');
+ if(process.env.BENCHMARK_VAULT_SIZE)assert.ok(result.statusReads<=samplesPerTrial*2,'Typing must not read status once per vault row');
 
  if(process.env.BENCHMARK_LIST_PREFIX==='1'){
   const prefix=await evaluate(`(async()=>{

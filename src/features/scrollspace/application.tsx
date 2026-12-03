@@ -1,3 +1,4 @@
+import { memberIndex } from '../material/collection';
 import {MaterialFiles,configuredWorkingFolder,managedDirectory,filePickers,preference,prefer,remember,remembered,type Grant} from './material-files';
 import {readPortable,writePortable,type PortableSpace} from './portable-space';
 import {useCurrentCavern} from '../../application/cavern-startup';
@@ -31,7 +32,7 @@ import { FlintPortals, type PortalHost, type SpatialPortal } from '../portals/fl
 import { portalBlockChoices, documentPortalLibrary, type PortalDefinition } from '../portals/model';
 import { portalStart, boundedMembers, boundedText } from '../portals/bounded';
 import { PopulatedSpace, spaceViewState } from './populated';
-import { newSpace, isSpaceFilename, type SpaceResource } from './manifest';
+import { newSpace, isSpaceFilename, type SpaceResource, type SpaceManifest } from './manifest';
 import { readSpace, listSpaces, spaceSession, type SpaceListing, type SpaceSession } from './resource';
 
 type OpenRequest = {
@@ -104,16 +105,29 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
       const [transfer, setTransfer] = createSignal<{ origin: string; id: string; bookmark?: DocumentViewBookmark }>();
       let openGeneration = 0, listingGeneration = 0;
       const [selectionVersion, selectionChanged] = createSignal(0);
+      let indexedManifest: SpaceManifest | undefined;
+      let indexedMembers: ReturnType<typeof memberIndex>, indexedPapers: Map<string,SpaceManifest['surfaces'][number]>, indexedResources: Map<string,SpaceResource>;
+      function collectionIndex(m:SpaceManifest){
+        if(m.surfaces!==indexedManifest?.surfaces)indexedPapers=new Map(m.surfaces.map(s=>[s.id,s]));
+        if(m.collections!==indexedManifest?.collections)indexedMembers=memberIndex(m.collections??[]);
+        if(m.resources!==indexedManifest?.resources)indexedResources=new Map(m.resources.map(r=>[r.ref,r]));
+        indexedManifest=m;
+        return {papers:indexedPapers,membership:indexedMembers,resources:indexedResources};
+      }
       const activeOccurrence = (tab: Tab) => {
         selectionVersion();
         const m = tab.space.state();
         if(arrival && tab.selectedId==='')return undefined;
-        return m.surfaces.find(s=>s.id===tab.selectedId) ?? m.surfaces.find(s=>s.id===m.principalOccurrenceId) ?? m.surfaces[0];
+        if(!m.collections?.length)return m.surfaces.find(s=>s.id===tab.selectedId) ?? m.surfaces.find(s=>s.id===m.principalOccurrenceId) ?? m.surfaces[0];
+        const {papers,membership}=collectionIndex(m);
+        const chosen=papers.get(tab.selectedId??'') ?? papers.get(m.principalOccurrenceId??'') ?? m.surfaces[0];
+        return chosen && papers.get(membership.get(chosen.id)?.foreground ?? chosen.id);
       };
       const slot = (tab: Tab) => editor.features.populatedSpaces ? activeOccurrence(tab)?.id : tab.space.state().spaceId;
       const sourceRef = (tab: Tab) => {
         const m = tab.space.state();
-        return m.resources.find((ref) => ref.ref === activeOccurrence(tab)?.ref);
+        const chosen=activeOccurrence(tab)?.ref;
+        return m.collections?.length ? collectionIndex(m).resources.get(chosen??'') : m.resources.find(ref=>ref.ref===chosen);
       };
       const sourceId = (tab: Tab) => {const ref=sourceRef(tab);return ref?.kind==='document'?ref.resourceId:undefined;};
       function checkInteraction() {
@@ -318,7 +332,7 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
       function requestedSources(tab:Tab) {
         return tab.space.state().resources.filter(r=>r.kind==='document').map(r=>({id:r.resourceId,hint:r.locationHint}));
       }
-      async function resolve(tab: Tab, signal: AbortSignal, ref = sourceRef(tab), discover = () => native.resolveSpaceSources(tab.root, requestedSources(tab), signal)) {
+      async function resolve(tab: Tab, signal: AbortSignal, ref = sourceRef(tab), discover = () => native.resolveSpaceSources(tab.root, requestedSources(tab), signal), backgroundAdmission=false) {
         if (!ref) return;
         const id = ref.resourceId;
         const boundary = () => editor.repository.readCanonicalResourceBoundary(id);
@@ -353,7 +367,8 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
               row.location,
               { resourceId: id, byteHash: hash },
               () => signal.throwIfAborted(),
-              signal,
+              signal, undefined,
+              backgroundAdmission,
             );
         } else {
           const path = ref.locationHint;
@@ -579,13 +594,13 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
           queue = work.catch(() => {});
           await work;
         }
-        function admit(tab:Tab,ref:SpaceResource) {
+        function admit(tab:Tab,ref:SpaceResource, backgroundAdmission=false) {
           const pending=admissions, signal=controller.signal;
           let work=pending.get(ref.resourceId);
           const previous=untrack(()=>admittedRoots[ref.resourceId]);
           if(previous && !editor.repository.state.placements[previous])work=undefined;
           if(!work){
-            work=queue.then(()=>{signal.throwIfAborted();return resolve(tab,signal,ref,()=>lookupSources(tab,ref.resourceId,signal));});
+            work=queue.then(()=>{signal.throwIfAborted();return resolve(tab,signal,ref,()=>lookupSources(tab,ref.resourceId,signal),backgroundAdmission);});
             pending.set(ref.resourceId,work);
             queue=work.then(pk=>{if(pk && !signal.aborted) setAdmittedRoot(ref.resourceId,pk);},()=>{pending.delete(ref.resourceId);});
           }
@@ -1180,7 +1195,7 @@ export function createPersistentSpaceFeature(editor: ReactiveEditor): CodexFeatu
                       portalTitle={id=>placedDefinitions().get(id)?.title}
                       portals={editor.features.scrollPortals && editor.features.flintPortals ? (id,place,surface)=>documentPortals(tab,id,place,surface) : undefined}
                       openSelection={(row,asScroll)=>openSelection(tab,row,asScroll)}
-                      discover={refresh=>listResources(tab,refresh)} resolve={ref=>admit(tab,ref)} dirty={referencedDirty} readOnly={id=>native.sourceReadOnly(id)}
+                      discover={refresh=>listResources(tab,refresh)} resolve={(ref,background)=>admit(tab,ref,background)} dirty={referencedDirty} readOnly={id=>native.sourceReadOnly(id)}
                       ready={(id,pk)=>setPlacements(old=>{if(old.has(id)&&old.get(id)===pk)return old;return new Map(old).set(id,pk);})}
                       initialBookmark={tab.bookmark} openFlint={openFlint} notify={notify}/></Show>
                   </main>

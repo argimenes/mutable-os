@@ -61,6 +61,7 @@ export interface GeometryHost {
   records(): Map<string, SpaceSurface>;
   source(s: SpaceSurface): string;
   sectionContains?(s: SpaceSurface, target: {blockId: string; placementId?: string}): boolean;
+  dormantHost?(id:string): SpaceSurface | undefined;
   materialRoot?(s: SpaceSurface): string | undefined;
   availability(s: SpaceSurface): string | undefined;
   westMargin(s: SpaceSurface): number;
@@ -249,6 +250,8 @@ export function endpointView(h: GeometryHost, endpoint: () => TetherEndpoint) {
       ep = endpoint();
     if (!s) return picked().status;
     if (ep.binding === 'occurrence' && s.type === 'portal') return 'Surface';
+    const host=h.dormantHost?.(s.id);
+    if (host && h.visible().includes(host.id)) return 'Dormant collection member';
     if (!inViewport()) return 'Outside viewport';
     const issue = ep.binding === 'logical' && h.availability(s);
     if (issue) return issue;
@@ -392,6 +395,10 @@ export function endpointView(h: GeometryHost, endpoint: () => TetherEndpoint) {
       const clipped = h.editor.features.surfaceExposure && s.exposure?.open.extent !== undefined &&
         status === 'Text' && ['Block unmounted','Hidden in constrained paper'].includes(local().status) &&
         ep.binding === 'logical' && part() && (ep.target.kind !== 'passage' || range());
+      if (status==='Dormant collection member') {
+        const b=h.bounds(h.dormantHost!(s.id)!), o=h.origin();
+        return {status,rect:{left:b.x-o.x,top:b.y-o.y,right:b.x-o.x+9,bottom:b.y-o.y+9}};
+      }
       if (status === 'Concealed passage' || clipped) {
         const b = h.bounds(s), origin = h.origin(), x = b.x - origin.x, y = b.y + b.height - origin.y - 8;
         return {status:'Concealed passage',rect:{left:x,top:y-3,right:x+6,bottom:y+3}};

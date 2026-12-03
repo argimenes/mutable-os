@@ -1,0 +1,2691 @@
+{
+  "browser": "158.0.8127.108",
+  "runs": [
+    {
+      "title": "Collection-1-shared",
+      "count": 1,
+      "shared": true,
+      "paper": "c0532027-6e59-498a-bf6c-cc9098de0df5",
+      "presented": 25.39999995231628,
+      "usable": 194.29999995231628,
+      "frames": [
+        16.599999999999994,
+        16.599999999999994,
+        16.700000000000017,
+        16.69999999999999,
+        33.29999999999998,
+        16.700000000000045,
+        16.599999999999966,
+        16.69999999999999,
+        16.700000000000045,
+        16.599999999999966
+      ],
+      "opens": 1,
+      "sessions": [
+        "c0532027-6e59-498a-bf6c-cc9098de0df5"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 8,
+      "geometryHits": 0,
+      "layoutMs": 17.980000000000004,
+      "styleMs": 19.349,
+      "memory": {
+        "heap": 14929056,
+        "nodes": 2661,
+        "listeners": 331
+      }
+    },
+    {
+      "title": "Collection-20-shared",
+      "count": 20,
+      "shared": true,
+      "paper": "3ceb00ab-9011-45e7-a95d-fbd677afa81c",
+      "presented": 41.70000002384188,
+      "usable": 160.89999997615814,
+      "frames": [
+        16.633999999999958,
+        16.700000000000045,
+        16.69999999999999,
+        16.599999999999966,
+        33.30000000000001,
+        16.69999999999999,
+        16.700000000000045,
+        16.599999999999966
+      ],
+      "opens": 1,
+      "sessions": [
+        "3ceb00ab-9011-45e7-a95d-fbd677afa81c"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 8,
+      "geometryHits": 0,
+      "layoutMs": 3.0570000000000004,
+      "styleMs": 9.784999999999998,
+      "memory": {
+        "heap": 14845108,
+        "nodes": 2661,
+        "listeners": 331
+      },
+      "typing": {
+        "snapshots": 0,
+        "nativeOpens": 0
+      }
+    },
+    {
+      "title": "Collection-20-distinct",
+      "count": 20,
+      "shared": false,
+      "paper": "4787d2f2-e78e-4655-8a4c-429f8d2ba6ac",
+      "presented": 25.29999997615812,
+      "usable": 162.30000001192093,
+      "frames": [
+        16.69999999999999,
+        16.600000000000023,
+        16.69999999999999,
+        33.30000000000001,
+        16.69999999999999,
+        16.600000000000023,
+        16.69999999999999,
+        16.69999999999999
+      ],
+      "opens": 1,
+      "sessions": [
+        "4787d2f2-e78e-4655-8a4c-429f8d2ba6ac"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 8,
+      "geometryHits": 0,
+      "layoutMs": 2.942,
+      "styleMs": 9.959000000000001,
+      "memory": {
+        "heap": 14906256,
+        "nodes": 2661,
+        "listeners": 331
+      },
+      "typing": {
+        "snapshots": 0,
+        "nativeOpens": 0
+      }
+    },
+    {
+      "title": "Collection-100-shared",
+      "count": 100,
+      "shared": true,
+      "paper": "2edb3655-5bde-48c1-a8d8-1954021f4f07",
+      "presented": 25.600000000000023,
+      "usable": 161.89999997615814,
+      "frames": [
+        16.734000000000037,
+        16.599999999999966,
+        16.69999999999999,
+        33.30000000000001,
+        16.600000000000023,
+        16.69999999999999,
+        16.69999999999999,
+        16.69999999999999
+      ],
+      "opens": 1,
+      "sessions": [
+        "2edb3655-5bde-48c1-a8d8-1954021f4f07"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 8,
+      "geometryHits": 0,
+      "layoutMs": 2.878,
+      "styleMs": 9.86,
+      "memory": {
+        "heap": 14905124,
+        "nodes": 2661,
+        "listeners": 331
+      },
+      "typing": {
+        "snapshots": 0,
+        "nativeOpens": 0
+      }
+    },
+    {
+      "title": "Collection-100-distinct",
+      "count": 100,
+      "shared": false,
+      "paper": "c99d2cbb-afd8-49fe-8529-c2c63c8bf654",
+      "presented": 41.90000001192095,
+      "usable": 195,
+      "frames": [
+        16.699999999999932,
+        16.700000000000045,
+        16.600000000000023,
+        16.699999999999932,
+        33.30000000000007,
+        16.59999999999991,
+        16.800000000000068,
+        16.600000000000023,
+        16.699999999999932,
+        16.600000000000023
+      ],
+      "opens": 1,
+      "sessions": [
+        "c99d2cbb-afd8-49fe-8529-c2c63c8bf654"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 8,
+      "geometryHits": 0,
+      "layoutMs": 4.3020000000000005,
+      "styleMs": 11.487,
+      "memory": {
+        "heap": 15015100,
+        "nodes": 2661,
+        "listeners": 331
+      },
+      "typing": {
+        "snapshots": 0,
+        "nativeOpens": 0
+      }
+    }
+  ],
+  "cycles": [
+    {
+      "title": "Collection-20-shared",
+      "i": 0,
+      "release": 109,
+      "restore": 99,
+      "mode": "Carousel",
+      "modeMs": 49,
+      "frames": [
+        16.699999999999932,
+        16.700000000000045,
+        16.699999999999932,
+        16.600000000000023,
+        16.600000000000023,
+        16.799999999999955,
+        16.600000000000023,
+        16.600000000000023,
+        16.700000000000045,
+        16.699999999999932,
+        16.600000000000023,
+        16.799999999999955,
+        16.600000000000023,
+        16.600000000000023,
+        16.700000000000045
+      ],
+      "away": {
+        "sessions": [
+          "member-1"
+        ],
+        "projections": 2,
+        "flows": 8,
+        "geometryBuilds": 9,
+        "geometryHits": 7
+      },
+      "sessions": [
+        "3ceb00ab-9011-45e7-a95d-fbd677afa81c"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 9,
+      "geometryHits": 15,
+      "memory": {
+        "heap": 15283924,
+        "nodes": 2764,
+        "listeners": 337
+      }
+    },
+    {
+      "title": "Collection-20-shared",
+      "i": 1,
+      "release": 92,
+      "restore": 116,
+      "mode": "Flipbook",
+      "modeMs": 33,
+      "frames": [
+        16.600000000000023,
+        16.699999999999932,
+        16.700000000000045,
+        16.600000000000023,
+        16.59999999999991,
+        16.700000000000045,
+        16.799999999999955,
+        16.600000000000023,
+        16.600000000000023,
+        16.700000000000045,
+        16.699999999999932,
+        16.700000000000045,
+        16.600000000000023,
+        16.700000000000045
+      ],
+      "away": {
+        "sessions": [
+          "member-1"
+        ],
+        "projections": 2,
+        "flows": 8,
+        "geometryBuilds": 9,
+        "geometryHits": 23
+      },
+      "sessions": [
+        "3ceb00ab-9011-45e7-a95d-fbd677afa81c"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 17,
+      "geometryHits": 23,
+      "memory": {
+        "heap": 15476872,
+        "nodes": 2857,
+        "listeners": 343
+      }
+    },
+    {
+      "title": "Collection-20-distinct",
+      "i": 0,
+      "release": 91,
+      "restore": 99,
+      "mode": "Carousel",
+      "modeMs": 33,
+      "frames": [
+        16.59999999999991,
+        16.700000000000045,
+        16.600000000000023,
+        16.799999999999955,
+        16.600000000000023,
+        16.700000000000045,
+        16.699999999999932,
+        16.600000000000023,
+        16.700000000000045,
+        16.59999999999991,
+        16.700000000000045,
+        16.700000000000045,
+        16.59999999999991
+      ],
+      "away": {
+        "sessions": [
+          "member-1"
+        ],
+        "projections": 2,
+        "flows": 1,
+        "geometryBuilds": 9,
+        "geometryHits": 0
+      },
+      "sessions": [
+        "4787d2f2-e78e-4655-8a4c-429f8d2ba6ac"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 10,
+      "geometryHits": 7,
+      "memory": {
+        "heap": 15346248,
+        "nodes": 2766,
+        "listeners": 337
+      }
+    },
+    {
+      "title": "Collection-20-distinct",
+      "i": 1,
+      "release": 77,
+      "restore": 100,
+      "mode": "Flipbook",
+      "modeMs": 32,
+      "frames": [
+        16.59999999999991,
+        16.700000000000045,
+        16.600000000000023,
+        16.699999999999932,
+        16.700000000000045,
+        16.700000000000045,
+        16.699999999999932,
+        16.600000000000023,
+        16.700000000000045,
+        16.699999999999932,
+        16.600000000000023,
+        16.700000000000045
+      ],
+      "away": {
+        "sessions": [
+          "member-1"
+        ],
+        "projections": 2,
+        "flows": 1,
+        "geometryBuilds": 10,
+        "geometryHits": 8
+      },
+      "sessions": [
+        "4787d2f2-e78e-4655-8a4c-429f8d2ba6ac"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 18,
+      "geometryHits": 8,
+      "memory": {
+        "heap": 15502520,
+        "nodes": 2859,
+        "listeners": 343
+      }
+    },
+    {
+      "title": "Collection-100-shared",
+      "i": 0,
+      "release": 116,
+      "restore": 116,
+      "mode": "Carousel",
+      "modeMs": 32,
+      "frames": [
+        16.63600000000008,
+        16.59999999999991,
+        16.800000000000068,
+        16.600000000000023,
+        33.299999999999955,
+        16.700000000000045,
+        16.59999999999991,
+        16.700000000000045,
+        16.700000000000045,
+        16.59999999999991,
+        16.700000000000045,
+        16.700000000000045,
+        16.59999999999991,
+        16.700000000000045,
+        16.600000000000023
+      ],
+      "away": {
+        "sessions": [
+          "member-1"
+        ],
+        "projections": 2,
+        "flows": 8,
+        "geometryBuilds": 9,
+        "geometryHits": 7
+      },
+      "sessions": [
+        "2edb3655-5bde-48c1-a8d8-1954021f4f07"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 9,
+      "geometryHits": 15,
+      "memory": {
+        "heap": 15333484,
+        "nodes": 2764,
+        "listeners": 337
+      }
+    },
+    {
+      "title": "Collection-100-shared",
+      "i": 1,
+      "release": 103,
+      "restore": 116,
+      "mode": "Flipbook",
+      "modeMs": 32,
+      "frames": [
+        16.600000000000023,
+        16.699999999999932,
+        16.700000000000045,
+        16.700000000000045,
+        16.59999999999991,
+        16.700000000000045,
+        16.59999999999991,
+        16.700000000000045,
+        16.700000000000045,
+        16.700000000000045,
+        16.700000000000045,
+        16.59999999999991,
+        16.59999999999991,
+        16.700000000000045,
+        16.700000000000045
+      ],
+      "away": {
+        "sessions": [
+          "member-1"
+        ],
+        "projections": 2,
+        "flows": 8,
+        "geometryBuilds": 9,
+        "geometryHits": 23
+      },
+      "sessions": [
+        "2edb3655-5bde-48c1-a8d8-1954021f4f07"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 17,
+      "geometryHits": 23,
+      "memory": {
+        "heap": 15528076,
+        "nodes": 2857,
+        "listeners": 343
+      }
+    },
+    {
+      "title": "Collection-100-shared",
+      "i": 2,
+      "release": 91,
+      "restore": 100,
+      "mode": "Rolodex",
+      "modeMs": 32,
+      "frames": [
+        16.634000000000015,
+        16.59999999999991,
+        16.800000000000182,
+        16.59999999999991,
+        16.59999999999991,
+        16.700000000000045,
+        16.600000000000136,
+        16.799999999999955,
+        16.59999999999991,
+        16.700000000000045,
+        16.700000000000045,
+        16.59999999999991,
+        16.700000000000045
+      ],
+      "away": {
+        "sessions": [
+          "member-1"
+        ],
+        "projections": 2,
+        "flows": 8,
+        "geometryBuilds": 17,
+        "geometryHits": 31
+      },
+      "sessions": [
+        "2edb3655-5bde-48c1-a8d8-1954021f4f07"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 17,
+      "geometryHits": 39,
+      "memory": {
+        "heap": 15863376,
+        "nodes": 4102,
+        "listeners": 345
+      }
+    },
+    {
+      "title": "Collection-100-shared",
+      "i": 3,
+      "release": 90,
+      "restore": 100,
+      "mode": "Stack",
+      "modeMs": 32,
+      "frames": [
+        16.700000000000045,
+        16.700000000000045,
+        16.59999999999991,
+        16.700000000000045,
+        16.700000000000045,
+        16.59999999999991,
+        16.600000000000136,
+        16.699999999999818,
+        16.700000000000045,
+        16.700000000000045,
+        16.700000000000045,
+        16.700000000000045,
+        16.59999999999991
+      ],
+      "away": {
+        "sessions": [
+          "member-1"
+        ],
+        "projections": 2,
+        "flows": 8,
+        "geometryBuilds": 17,
+        "geometryHits": 47
+      },
+      "sessions": [
+        "2edb3655-5bde-48c1-a8d8-1954021f4f07"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 17,
+      "geometryHits": 55,
+      "memory": {
+        "heap": 16375224,
+        "nodes": 2870,
+        "listeners": 343
+      }
+    },
+    {
+      "title": "Collection-100-shared",
+      "i": 4,
+      "release": 90,
+      "restore": 103,
+      "mode": "Carousel",
+      "modeMs": 33,
+      "frames": [
+        16.634000000000015,
+        16.59999999999991,
+        16.700000000000045,
+        16.700000000000045,
+        16.700000000000045,
+        16.59999999999991,
+        16.600000000000136,
+        16.699999999999818,
+        16.700000000000045,
+        16.600000000000136,
+        16.699999999999818,
+        16.700000000000045,
+        16.700000000000045
+      ],
+      "away": {
+        "sessions": [
+          "member-1"
+        ],
+        "projections": 2,
+        "flows": 8,
+        "geometryBuilds": 17,
+        "geometryHits": 63
+      },
+      "sessions": [
+        "2edb3655-5bde-48c1-a8d8-1954021f4f07"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 17,
+      "geometryHits": 71,
+      "memory": {
+        "heap": 16561472,
+        "nodes": 2879,
+        "listeners": 343
+      }
+    },
+    {
+      "title": "Collection-100-shared",
+      "i": 5,
+      "release": 102,
+      "restore": 100,
+      "mode": "Flipbook",
+      "modeMs": 33,
+      "frames": [
+        16.733999999999924,
+        16.59999999999991,
+        16.700000000000045,
+        16.600000000000136,
+        16.699999999999818,
+        16.600000000000136,
+        16.700000000000045,
+        16.699999999999818,
+        16.700000000000273,
+        16.59999999999991,
+        16.699999999999818,
+        33.40000000000009,
+        16.59999999999991
+      ],
+      "away": {
+        "sessions": [
+          "member-1"
+        ],
+        "projections": 2,
+        "flows": 8,
+        "geometryBuilds": 17,
+        "geometryHits": 79
+      },
+      "sessions": [
+        "2edb3655-5bde-48c1-a8d8-1954021f4f07"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 17,
+      "geometryHits": 87,
+      "memory": {
+        "heap": 16556424,
+        "nodes": 2874,
+        "listeners": 343
+      }
+    },
+    {
+      "title": "Collection-100-shared",
+      "i": 6,
+      "release": 105,
+      "restore": 100,
+      "mode": "Rolodex",
+      "modeMs": 32,
+      "frames": [
+        16.59999999999991,
+        16.700000000000273,
+        16.59999999999991,
+        16.799999999999727,
+        16.5,
+        16.700000000000273,
+        16.699999999999818,
+        16.59999999999991,
+        16.700000000000273,
+        16.699999999999818,
+        16.700000000000273,
+        16.699999999999818,
+        16.59999999999991,
+        16.59999999999991
+      ],
+      "away": {
+        "sessions": [
+          "member-1"
+        ],
+        "projections": 2,
+        "flows": 8,
+        "geometryBuilds": 17,
+        "geometryHits": 95
+      },
+      "sessions": [
+        "2edb3655-5bde-48c1-a8d8-1954021f4f07"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 17,
+      "geometryHits": 103,
+      "memory": {
+        "heap": 16699856,
+        "nodes": 4102,
+        "listeners": 345
+      }
+    },
+    {
+      "title": "Collection-100-shared",
+      "i": 7,
+      "release": 102,
+      "restore": 100,
+      "mode": "Stack",
+      "modeMs": 32,
+      "frames": [
+        16.53399999999965,
+        16.700000000000273,
+        16.699999999999818,
+        16.700000000000273,
+        16.699999999999818,
+        16.59999999999991,
+        16.59999999999991,
+        16.800000000000182,
+        16.59999999999991,
+        16.59999999999991,
+        16.800000000000182,
+        16.59999999999991,
+        16.59999999999991,
+        16.700000000000273
+      ],
+      "away": {
+        "sessions": [
+          "member-1"
+        ],
+        "projections": 2,
+        "flows": 8,
+        "geometryBuilds": 17,
+        "geometryHits": 111
+      },
+      "sessions": [
+        "2edb3655-5bde-48c1-a8d8-1954021f4f07"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 17,
+      "geometryHits": 119,
+      "memory": {
+        "heap": 16636124,
+        "nodes": 2870,
+        "listeners": 343
+      }
+    },
+    {
+      "title": "Collection-100-shared",
+      "i": 8,
+      "release": 102,
+      "restore": 96,
+      "mode": "Carousel",
+      "modeMs": 35,
+      "frames": [
+        16.634000000000015,
+        16.699999999999818,
+        16.59999999999991,
+        16.700000000000273,
+        16.699999999999818,
+        16.59999999999991,
+        16.700000000000273,
+        16.699999999999818,
+        16.700000000000273,
+        16.59999999999991,
+        16.699999999999818,
+        16.59999999999991,
+        16.700000000000273,
+        16.699999999999818
+      ],
+      "away": {
+        "sessions": [
+          "member-1"
+        ],
+        "projections": 2,
+        "flows": 8,
+        "geometryBuilds": 17,
+        "geometryHits": 127
+      },
+      "sessions": [
+        "2edb3655-5bde-48c1-a8d8-1954021f4f07"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 17,
+      "geometryHits": 135,
+      "memory": {
+        "heap": 16736100,
+        "nodes": 2879,
+        "listeners": 343
+      }
+    },
+    {
+      "title": "Collection-100-shared",
+      "i": 9,
+      "release": 88,
+      "restore": 101,
+      "mode": "Flipbook",
+      "modeMs": 33,
+      "frames": [
+        16.634000000000015,
+        16.700000000000273,
+        16.59999999999991,
+        16.699999999999818,
+        16.59999999999991,
+        16.700000000000273,
+        16.699999999999818,
+        16.59999999999991,
+        16.700000000000273,
+        16.699999999999818,
+        16.700000000000273,
+        16.59999999999991,
+        16.699999999999818
+      ],
+      "away": {
+        "sessions": [
+          "member-1"
+        ],
+        "projections": 2,
+        "flows": 8,
+        "geometryBuilds": 17,
+        "geometryHits": 143
+      },
+      "sessions": [
+        "2edb3655-5bde-48c1-a8d8-1954021f4f07"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 17,
+      "geometryHits": 151,
+      "memory": {
+        "heap": 16730496,
+        "nodes": 2874,
+        "listeners": 343
+      }
+    },
+    {
+      "title": "Collection-100-shared",
+      "i": 10,
+      "release": 99,
+      "restore": 100,
+      "mode": "Rolodex",
+      "modeMs": 32,
+      "frames": [
+        16.59999999999991,
+        16.700000000000273,
+        16.59999999999991,
+        16.800000000000182,
+        16.59999999999991,
+        16.699999999999818,
+        16.59999999999991,
+        16.700000000000273,
+        16.699999999999818,
+        16.700000000000273,
+        16.59999999999991,
+        16.59999999999991,
+        16.800000000000182
+      ],
+      "away": {
+        "sessions": [
+          "member-1"
+        ],
+        "projections": 2,
+        "flows": 8,
+        "geometryBuilds": 17,
+        "geometryHits": 159
+      },
+      "sessions": [
+        "2edb3655-5bde-48c1-a8d8-1954021f4f07"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 17,
+      "geometryHits": 167,
+      "memory": {
+        "heap": 16825028,
+        "nodes": 4102,
+        "listeners": 345
+      }
+    },
+    {
+      "title": "Collection-100-shared",
+      "i": 11,
+      "release": 96,
+      "restore": 100,
+      "mode": "Stack",
+      "modeMs": 33,
+      "frames": [
+        16.66800000000012,
+        16.699999999999818,
+        16.59999999999991,
+        16.700000000000273,
+        16.699999999999818,
+        16.59999999999991,
+        16.700000000000273,
+        16.699999999999818,
+        16.700000000000273,
+        16.59999999999991,
+        16.699999999999818,
+        16.59999999999991,
+        16.700000000000273
+      ],
+      "away": {
+        "sessions": [
+          "member-1"
+        ],
+        "projections": 2,
+        "flows": 8,
+        "geometryBuilds": 17,
+        "geometryHits": 175
+      },
+      "sessions": [
+        "2edb3655-5bde-48c1-a8d8-1954021f4f07"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 17,
+      "geometryHits": 183,
+      "memory": {
+        "heap": 16766096,
+        "nodes": 2870,
+        "listeners": 343
+      }
+    },
+    {
+      "title": "Collection-100-shared",
+      "i": 12,
+      "release": 189,
+      "restore": 94,
+      "mode": "Carousel",
+      "modeMs": 49,
+      "frames": [
+        16.59999999999991,
+        16.59999999999991,
+        16.699999999999818,
+        16.700000000000273,
+        16.59999999999991,
+        16.699999999999818,
+        16.700000000000273,
+        16.699999999999818,
+        16.59999999999991,
+        16.700000000000273,
+        16.59999999999991,
+        16.800000000000182,
+        16.59999999999991,
+        16.699999999999818,
+        16.59999999999991,
+        16.700000000000273,
+        16.699999999999818,
+        16.59999999999991,
+        16.699999999999818,
+        16.700000000000728
+      ],
+      "away": {
+        "sessions": [
+          "member-1"
+        ],
+        "projections": 2,
+        "flows": 8,
+        "geometryBuilds": 17,
+        "geometryHits": 191
+      },
+      "sessions": [
+        "2edb3655-5bde-48c1-a8d8-1954021f4f07"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 17,
+      "geometryHits": 199,
+      "memory": {
+        "heap": 16830968,
+        "nodes": 2879,
+        "listeners": 343
+      }
+    },
+    {
+      "title": "Collection-100-shared",
+      "i": 13,
+      "release": 101,
+      "restore": 100,
+      "mode": "Flipbook",
+      "modeMs": 32,
+      "frames": [
+        16.599999999999454,
+        16.699999999999818,
+        16.700000000000728,
+        16.599999999999454,
+        16.699999999999818,
+        16.600000000000364,
+        16.699999999999818,
+        16.600000000000364,
+        16.800000000000182,
+        16.599999999999454,
+        16.699999999999818,
+        16.700000000000728,
+        16.599999999999454,
+        16.699999999999818
+      ],
+      "away": {
+        "sessions": [
+          "member-1"
+        ],
+        "projections": 2,
+        "flows": 8,
+        "geometryBuilds": 17,
+        "geometryHits": 207
+      },
+      "sessions": [
+        "2edb3655-5bde-48c1-a8d8-1954021f4f07"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 17,
+      "geometryHits": 215,
+      "memory": {
+        "heap": 16862816,
+        "nodes": 2874,
+        "listeners": 343
+      }
+    },
+    {
+      "title": "Collection-100-shared",
+      "i": 14,
+      "release": 104,
+      "restore": 116,
+      "mode": "Rolodex",
+      "modeMs": 30,
+      "frames": [
+        16.699999999999818,
+        16.600000000000364,
+        16.699999999999818,
+        16.600000000000364,
+        16.699999999999818,
+        16.699999999999818,
+        16.600000000000364,
+        16.699999999999818,
+        16.699999999999818,
+        16.600000000000364,
+        16.800000000000182,
+        16.599999999999454,
+        16.600000000000364,
+        16.800000000000182,
+        16.599999999999454
+      ],
+      "away": {
+        "sessions": [
+          "member-1"
+        ],
+        "projections": 2,
+        "flows": 8,
+        "geometryBuilds": 17,
+        "geometryHits": 223
+      },
+      "sessions": [
+        "2edb3655-5bde-48c1-a8d8-1954021f4f07"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 17,
+      "geometryHits": 231,
+      "memory": {
+        "heap": 16987816,
+        "nodes": 4102,
+        "listeners": 345
+      }
+    },
+    {
+      "title": "Collection-100-shared",
+      "i": 15,
+      "release": 106,
+      "restore": 163,
+      "mode": "Stack",
+      "modeMs": 32,
+      "frames": [
+        16.634000000000015,
+        16.699999999999818,
+        16.600000000000364,
+        16.699999999999818,
+        16.600000000000364,
+        16.800000000000182,
+        16.599999999999454,
+        16.699999999999818,
+        16.600000000000364,
+        16.699999999999818,
+        16.600000000000364,
+        16.699999999999818,
+        16.699999999999818,
+        33.30000000000018,
+        16.699999999999818,
+        16.600000000000364,
+        16.699999999999818
+      ],
+      "away": {
+        "sessions": [
+          "member-1"
+        ],
+        "projections": 2,
+        "flows": 8,
+        "geometryBuilds": 17,
+        "geometryHits": 239
+      },
+      "sessions": [
+        "2edb3655-5bde-48c1-a8d8-1954021f4f07"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 17,
+      "geometryHits": 247,
+      "memory": {
+        "heap": 16951288,
+        "nodes": 2870,
+        "listeners": 343
+      }
+    },
+    {
+      "title": "Collection-100-shared",
+      "i": 16,
+      "release": 121,
+      "restore": 145,
+      "mode": "Carousel",
+      "modeMs": 58,
+      "frames": [
+        16.600000000000364,
+        16.699999999999818,
+        16.699999999999818,
+        16.600000000000364,
+        16.699999999999818,
+        16.600000000000364,
+        16.699999999999818,
+        16.600000000000364,
+        16.699999999999818,
+        16.699999999999818,
+        16.600000000000364,
+        16.699999999999818,
+        16.699999999999818,
+        16.699999999999818,
+        16.600000000000364,
+        16.699999999999818,
+        16.699999999999818,
+        16.600000000000364,
+        16.699999999999818,
+        16.600000000000364,
+        16.699999999999818
+      ],
+      "away": {
+        "sessions": [
+          "member-1"
+        ],
+        "projections": 2,
+        "flows": 8,
+        "geometryBuilds": 17,
+        "geometryHits": 255
+      },
+      "sessions": [
+        "2edb3655-5bde-48c1-a8d8-1954021f4f07"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 17,
+      "geometryHits": 263,
+      "memory": {
+        "heap": 17003060,
+        "nodes": 2879,
+        "listeners": 343
+      }
+    },
+    {
+      "title": "Collection-100-shared",
+      "i": 17,
+      "release": 149,
+      "restore": 132,
+      "mode": "Flipbook",
+      "modeMs": 32,
+      "frames": [
+        16.667999999999665,
+        16.699999999999818,
+        16.600000000000364,
+        33.399999999999636,
+        33.19999999999982,
+        16.800000000000182,
+        16.699999999999818,
+        16.600000000000364,
+        16.600000000000364,
+        16.699999999999818,
+        16.599999999999454,
+        16.800000000000182,
+        33.30000000000018,
+        16.699999999999818,
+        16.600000000000364,
+        16.699999999999818
+      ],
+      "away": {
+        "sessions": [
+          "member-1"
+        ],
+        "projections": 2,
+        "flows": 8,
+        "geometryBuilds": 17,
+        "geometryHits": 271
+      },
+      "sessions": [
+        "2edb3655-5bde-48c1-a8d8-1954021f4f07"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 17,
+      "geometryHits": 279,
+      "memory": {
+        "heap": 16949920,
+        "nodes": 2874,
+        "listeners": 343
+      }
+    },
+    {
+      "title": "Collection-100-shared",
+      "i": 18,
+      "release": 98,
+      "restore": 99,
+      "mode": "Rolodex",
+      "modeMs": 33,
+      "frames": [
+        16.667999999999665,
+        16.600000000000364,
+        16.599999999999454,
+        16.700000000000728,
+        16.699999999999818,
+        16.699999999999818,
+        16.600000000000364,
+        16.699999999999818,
+        16.699999999999818,
+        16.600000000000364,
+        16.699999999999818,
+        16.599999999999454,
+        16.700000000000728
+      ],
+      "away": {
+        "sessions": [
+          "member-1"
+        ],
+        "projections": 2,
+        "flows": 8,
+        "geometryBuilds": 17,
+        "geometryHits": 287
+      },
+      "sessions": [
+        "2edb3655-5bde-48c1-a8d8-1954021f4f07"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 17,
+      "geometryHits": 295,
+      "memory": {
+        "heap": 17022416,
+        "nodes": 4102,
+        "listeners": 345
+      }
+    },
+    {
+      "title": "Collection-100-shared",
+      "i": 19,
+      "release": 104,
+      "restore": 100,
+      "mode": "Stack",
+      "modeMs": 32,
+      "frames": [
+        16.600000000000364,
+        16.699999999999818,
+        16.699999999999818,
+        16.699999999999818,
+        16.600000000000364,
+        16.599999999999454,
+        16.700000000000728,
+        16.699999999999818,
+        16.699999999999818,
+        16.600000000000364,
+        16.699999999999818,
+        16.699999999999818,
+        16.600000000000364,
+        16.699999999999818
+      ],
+      "away": {
+        "sessions": [
+          "member-1"
+        ],
+        "projections": 2,
+        "flows": 8,
+        "geometryBuilds": 17,
+        "geometryHits": 303
+      },
+      "sessions": [
+        "2edb3655-5bde-48c1-a8d8-1954021f4f07"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 17,
+      "geometryHits": 311,
+      "memory": {
+        "heap": 16973924,
+        "nodes": 2870,
+        "listeners": 343
+      }
+    },
+    {
+      "title": "Collection-100-shared",
+      "i": 20,
+      "release": 104,
+      "restore": 100,
+      "mode": "Carousel",
+      "modeMs": 33,
+      "frames": [
+        16.699999999999818,
+        16.599999999999454,
+        16.700000000000728,
+        16.699999999999818,
+        16.699999999999818,
+        16.600000000000364,
+        16.599999999999454,
+        16.699999999999818,
+        16.700000000000728,
+        16.599999999999454,
+        16.800000000000182,
+        16.600000000000364,
+        16.699999999999818,
+        16.599999999999454
+      ],
+      "away": {
+        "sessions": [
+          "member-1"
+        ],
+        "projections": 2,
+        "flows": 8,
+        "geometryBuilds": 17,
+        "geometryHits": 319
+      },
+      "sessions": [
+        "2edb3655-5bde-48c1-a8d8-1954021f4f07"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 17,
+      "geometryHits": 327,
+      "memory": {
+        "heap": 17003580,
+        "nodes": 2879,
+        "listeners": 343
+      }
+    },
+    {
+      "title": "Collection-100-shared",
+      "i": 21,
+      "release": 107,
+      "restore": 100,
+      "mode": "Flipbook",
+      "modeMs": 32,
+      "frames": [
+        16.668000000000575,
+        16.699999999999818,
+        16.599999999999454,
+        16.700000000000728,
+        16.699999999999818,
+        16.599999999999454,
+        16.700000000000728,
+        16.599999999999454,
+        16.699999999999818,
+        16.700000000000728,
+        16.599999999999454,
+        16.699999999999818,
+        16.700000000000728,
+        16.599999999999454
+      ],
+      "away": {
+        "sessions": [
+          "member-1"
+        ],
+        "projections": 2,
+        "flows": 8,
+        "geometryBuilds": 17,
+        "geometryHits": 335
+      },
+      "sessions": [
+        "2edb3655-5bde-48c1-a8d8-1954021f4f07"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 17,
+      "geometryHits": 343,
+      "memory": {
+        "heap": 17002464,
+        "nodes": 2874,
+        "listeners": 343
+      }
+    },
+    {
+      "title": "Collection-100-shared",
+      "i": 22,
+      "release": 89,
+      "restore": 117,
+      "mode": "Rolodex",
+      "modeMs": 32,
+      "frames": [
+        16.634000000000015,
+        16.599999999999454,
+        16.700000000000728,
+        16.599999999999454,
+        16.699999999999818,
+        16.700000000000728,
+        16.599999999999454,
+        16.699999999999818,
+        16.700000000000728,
+        16.699999999999818,
+        16.599999999999454,
+        16.600000000000364,
+        16.800000000000182,
+        16.599999999999454
+      ],
+      "away": {
+        "sessions": [
+          "member-1"
+        ],
+        "projections": 2,
+        "flows": 8,
+        "geometryBuilds": 17,
+        "geometryHits": 351
+      },
+      "sessions": [
+        "2edb3655-5bde-48c1-a8d8-1954021f4f07"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 17,
+      "geometryHits": 359,
+      "memory": {
+        "heap": 17094860,
+        "nodes": 4102,
+        "listeners": 345
+      }
+    },
+    {
+      "title": "Collection-100-shared",
+      "i": 23,
+      "release": 90,
+      "restore": 100,
+      "mode": "Stack",
+      "modeMs": 33,
+      "frames": [
+        16.599999999999454,
+        16.700000000000728,
+        16.599999999999454,
+        16.699999999999818,
+        16.700000000000728,
+        16.599999999999454,
+        16.699999999999818,
+        16.700000000000728,
+        16.599999999999454,
+        16.699999999999818,
+        16.700000000000728,
+        16.599999999999454,
+        16.699999999999818
+      ],
+      "away": {
+        "sessions": [
+          "member-1"
+        ],
+        "projections": 2,
+        "flows": 8,
+        "geometryBuilds": 17,
+        "geometryHits": 367
+      },
+      "sessions": [
+        "2edb3655-5bde-48c1-a8d8-1954021f4f07"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 17,
+      "geometryHits": 375,
+      "memory": {
+        "heap": 17084996,
+        "nodes": 2870,
+        "listeners": 343
+      }
+    },
+    {
+      "title": "Collection-100-distinct",
+      "i": 0,
+      "release": 91,
+      "restore": 100,
+      "mode": "Carousel",
+      "modeMs": 32,
+      "frames": [
+        16.634000000000015,
+        16.699999999999932,
+        16.600000000000023,
+        16.700000000000045,
+        16.699999999999932,
+        16.700000000000045,
+        16.600000000000023,
+        16.699999999999932,
+        16.600000000000023,
+        16.700000000000045,
+        16.700000000000045,
+        16.699999999999818,
+        16.600000000000136
+      ],
+      "away": {
+        "sessions": [
+          "member-1"
+        ],
+        "projections": 2,
+        "flows": 1,
+        "geometryBuilds": 9,
+        "geometryHits": 0
+      },
+      "sessions": [
+        "c99d2cbb-afd8-49fe-8529-c2c63c8bf654"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 10,
+      "geometryHits": 7,
+      "memory": {
+        "heap": 15437620,
+        "nodes": 2766,
+        "listeners": 337
+      }
+    },
+    {
+      "title": "Collection-100-distinct",
+      "i": 1,
+      "release": 88,
+      "restore": 100,
+      "mode": "Flipbook",
+      "modeMs": 32,
+      "frames": [
+        16.600000000000136,
+        16.700000000000045,
+        16.59999999999991,
+        16.700000000000045,
+        16.700000000000045,
+        16.59999999999991,
+        16.700000000000045,
+        16.700000000000045,
+        16.699999999999818,
+        16.600000000000136,
+        16.700000000000045,
+        16.59999999999991,
+        16.700000000000045
+      ],
+      "away": {
+        "sessions": [
+          "member-1"
+        ],
+        "projections": 2,
+        "flows": 1,
+        "geometryBuilds": 10,
+        "geometryHits": 8
+      },
+      "sessions": [
+        "c99d2cbb-afd8-49fe-8529-c2c63c8bf654"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 18,
+      "geometryHits": 8,
+      "memory": {
+        "heap": 15617980,
+        "nodes": 2859,
+        "listeners": 343
+      }
+    },
+    {
+      "title": "Collection-100-distinct",
+      "i": 2,
+      "release": 87,
+      "restore": 100,
+      "mode": "Rolodex",
+      "modeMs": 29,
+      "frames": [
+        16.634000000000015,
+        16.700000000000045,
+        16.59999999999991,
+        16.700000000000045,
+        16.59999999999991,
+        16.799999999999955,
+        16.600000000000136,
+        16.700000000000045,
+        16.59999999999991,
+        16.700000000000045,
+        16.59999999999991,
+        16.700000000000045,
+        16.700000000000045
+      ],
+      "away": {
+        "sessions": [
+          "member-1"
+        ],
+        "projections": 2,
+        "flows": 1,
+        "geometryBuilds": 19,
+        "geometryHits": 8
+      },
+      "sessions": [
+        "c99d2cbb-afd8-49fe-8529-c2c63c8bf654"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 19,
+      "geometryHits": 16,
+      "memory": {
+        "heap": 15953224,
+        "nodes": 4104,
+        "listeners": 345
+      }
+    },
+    {
+      "title": "Collection-100-distinct",
+      "i": 3,
+      "release": 81,
+      "restore": 100,
+      "mode": "Stack",
+      "modeMs": 32,
+      "frames": [
+        16.667999999999893,
+        16.799999999999955,
+        16.600000000000136,
+        16.700000000000045,
+        16.59999999999991,
+        16.59999999999991,
+        16.700000000000045,
+        16.700000000000045,
+        16.700000000000045,
+        16.59999999999991,
+        16.700000000000045,
+        16.700000000000045
+      ],
+      "away": {
+        "sessions": [
+          "member-1"
+        ],
+        "projections": 2,
+        "flows": 1,
+        "geometryBuilds": 19,
+        "geometryHits": 17
+      },
+      "sessions": [
+        "c99d2cbb-afd8-49fe-8529-c2c63c8bf654"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 19,
+      "geometryHits": 25,
+      "memory": {
+        "heap": 16468520,
+        "nodes": 2872,
+        "listeners": 343
+      }
+    },
+    {
+      "title": "Collection-100-distinct",
+      "i": 4,
+      "release": 72,
+      "restore": 100,
+      "mode": "Carousel",
+      "modeMs": 33,
+      "frames": [
+        16.700000000000045,
+        16.700000000000045,
+        16.59999999999991,
+        16.700000000000045,
+        16.59999999999991,
+        16.700000000000045,
+        16.700000000000045,
+        16.59999999999991,
+        16.700000000000045,
+        16.59999999999991,
+        16.700000000000273,
+        16.699999999999818
+      ],
+      "away": {
+        "sessions": [
+          "member-1"
+        ],
+        "projections": 2,
+        "flows": 1,
+        "geometryBuilds": 19,
+        "geometryHits": 26
+      },
+      "sessions": [
+        "c99d2cbb-afd8-49fe-8529-c2c63c8bf654"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 19,
+      "geometryHits": 34,
+      "memory": {
+        "heap": 16617932,
+        "nodes": 2881,
+        "listeners": 343
+      }
+    },
+    {
+      "title": "Collection-100-distinct",
+      "i": 5,
+      "release": 72,
+      "restore": 99,
+      "mode": "Flipbook",
+      "modeMs": 32,
+      "frames": [
+        16.634000000000015,
+        16.699999999999818,
+        16.600000000000364,
+        16.59999999999991,
+        16.799999999999727,
+        16.600000000000364,
+        16.59999999999991,
+        16.799999999999727,
+        16.600000000000364,
+        16.699999999999818,
+        16.699999999999818,
+        16.600000000000364
+      ],
+      "away": {
+        "sessions": [
+          "member-1"
+        ],
+        "projections": 2,
+        "flows": 1,
+        "geometryBuilds": 19,
+        "geometryHits": 35
+      },
+      "sessions": [
+        "c99d2cbb-afd8-49fe-8529-c2c63c8bf654"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 19,
+      "geometryHits": 43,
+      "memory": {
+        "heap": 16626120,
+        "nodes": 2876,
+        "listeners": 343
+      }
+    },
+    {
+      "title": "Collection-100-distinct",
+      "i": 6,
+      "release": 75,
+      "restore": 100,
+      "mode": "Rolodex",
+      "modeMs": 32,
+      "frames": [
+        16.600000000000364,
+        16.699999999999818,
+        16.59999999999991,
+        16.700000000000273,
+        16.699999999999818,
+        16.699999999999818,
+        16.600000000000364,
+        16.699999999999818,
+        16.699999999999818,
+        16.600000000000364,
+        16.699999999999818,
+        16.59999999999991
+      ],
+      "away": {
+        "sessions": [
+          "member-1"
+        ],
+        "projections": 2,
+        "flows": 1,
+        "geometryBuilds": 19,
+        "geometryHits": 44
+      },
+      "sessions": [
+        "c99d2cbb-afd8-49fe-8529-c2c63c8bf654"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 19,
+      "geometryHits": 52,
+      "memory": {
+        "heap": 16725340,
+        "nodes": 4104,
+        "listeners": 345
+      }
+    },
+    {
+      "title": "Collection-100-distinct",
+      "i": 7,
+      "release": 75,
+      "restore": 100,
+      "mode": "Stack",
+      "modeMs": 33,
+      "frames": [
+        16.634000000000015,
+        16.700000000000273,
+        16.59999999999991,
+        16.699999999999818,
+        16.700000000000273,
+        16.59999999999991,
+        16.699999999999818,
+        16.700000000000273,
+        16.699999999999818,
+        33.30000000000018,
+        16.59999999999991
+      ],
+      "away": {
+        "sessions": [
+          "member-1"
+        ],
+        "projections": 2,
+        "flows": 1,
+        "geometryBuilds": 19,
+        "geometryHits": 53
+      },
+      "sessions": [
+        "c99d2cbb-afd8-49fe-8529-c2c63c8bf654"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 19,
+      "geometryHits": 61,
+      "memory": {
+        "heap": 16701864,
+        "nodes": 2872,
+        "listeners": 343
+      }
+    },
+    {
+      "title": "Collection-100-distinct",
+      "i": 8,
+      "release": 74,
+      "restore": 100,
+      "mode": "Carousel",
+      "modeMs": 32,
+      "frames": [
+        16.59999999999991,
+        16.699999999999818,
+        16.700000000000273,
+        16.699999999999818,
+        16.59999999999991,
+        16.59999999999991,
+        16.800000000000182,
+        16.59999999999991,
+        16.700000000000273,
+        16.699999999999818,
+        16.59999999999991,
+        16.700000000000273
+      ],
+      "away": {
+        "sessions": [
+          "member-1"
+        ],
+        "projections": 2,
+        "flows": 1,
+        "geometryBuilds": 19,
+        "geometryHits": 62
+      },
+      "sessions": [
+        "c99d2cbb-afd8-49fe-8529-c2c63c8bf654"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 19,
+      "geometryHits": 70,
+      "memory": {
+        "heap": 16738680,
+        "nodes": 2881,
+        "listeners": 343
+      }
+    },
+    {
+      "title": "Collection-100-distinct",
+      "i": 9,
+      "release": 74,
+      "restore": 99,
+      "mode": "Flipbook",
+      "modeMs": 33,
+      "frames": [
+        16.700000000000273,
+        16.59999999999991,
+        16.699999999999818,
+        16.700000000000273,
+        16.699999999999818,
+        16.59999999999991,
+        16.700000000000273,
+        16.59999999999991,
+        16.699999999999818,
+        16.700000000000273,
+        16.59999999999991,
+        16.699999999999818
+      ],
+      "away": {
+        "sessions": [
+          "member-1"
+        ],
+        "projections": 2,
+        "flows": 1,
+        "geometryBuilds": 19,
+        "geometryHits": 71
+      },
+      "sessions": [
+        "c99d2cbb-afd8-49fe-8529-c2c63c8bf654"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 19,
+      "geometryHits": 79,
+      "memory": {
+        "heap": 16730416,
+        "nodes": 2876,
+        "listeners": 343
+      }
+    },
+    {
+      "title": "Collection-100-distinct",
+      "i": 10,
+      "release": 76,
+      "restore": 100,
+      "mode": "Rolodex",
+      "modeMs": 30,
+      "frames": [
+        16.59999999999991,
+        16.59999999999991,
+        16.700000000000273,
+        16.699999999999818,
+        16.59999999999991,
+        16.700000000000273,
+        16.699999999999818,
+        16.700000000000273,
+        16.59999999999991,
+        16.699999999999818,
+        16.59999999999991,
+        16.700000000000273
+      ],
+      "away": {
+        "sessions": [
+          "member-1"
+        ],
+        "projections": 2,
+        "flows": 1,
+        "geometryBuilds": 19,
+        "geometryHits": 80
+      },
+      "sessions": [
+        "c99d2cbb-afd8-49fe-8529-c2c63c8bf654"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 19,
+      "geometryHits": 88,
+      "memory": {
+        "heap": 16822868,
+        "nodes": 4104,
+        "listeners": 345
+      }
+    },
+    {
+      "title": "Collection-100-distinct",
+      "i": 11,
+      "release": 72,
+      "restore": 100,
+      "mode": "Stack",
+      "modeMs": 33,
+      "frames": [
+        16.733999999999924,
+        16.59999999999991,
+        16.700000000000273,
+        16.59999999999991,
+        16.699999999999818,
+        16.59999999999991,
+        16.700000000000273,
+        16.699999999999818,
+        16.700000000000273,
+        16.59999999999991,
+        16.699999999999818,
+        16.700000000000273
+      ],
+      "away": {
+        "sessions": [
+          "member-1"
+        ],
+        "projections": 2,
+        "flows": 1,
+        "geometryBuilds": 19,
+        "geometryHits": 89
+      },
+      "sessions": [
+        "c99d2cbb-afd8-49fe-8529-c2c63c8bf654"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 19,
+      "geometryHits": 97,
+      "memory": {
+        "heap": 16799436,
+        "nodes": 2872,
+        "listeners": 343
+      }
+    },
+    {
+      "title": "Collection-100-distinct",
+      "i": 12,
+      "release": 57,
+      "restore": 100,
+      "mode": "Carousel",
+      "modeMs": 32,
+      "frames": [
+        16.59999999999991,
+        16.700000000000273,
+        16.699999999999818,
+        16.700000000000273,
+        16.699999999999818,
+        16.5,
+        16.800000000000182,
+        16.699999999999818,
+        16.59999999999991,
+        16.700000000000273,
+        16.59999999999991
+      ],
+      "away": {
+        "sessions": [
+          "member-1"
+        ],
+        "projections": 2,
+        "flows": 1,
+        "geometryBuilds": 19,
+        "geometryHits": 98
+      },
+      "sessions": [
+        "c99d2cbb-afd8-49fe-8529-c2c63c8bf654"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 19,
+      "geometryHits": 106,
+      "memory": {
+        "heap": 16830192,
+        "nodes": 2881,
+        "listeners": 343
+      }
+    },
+    {
+      "title": "Collection-100-distinct",
+      "i": 13,
+      "release": 58,
+      "restore": 99,
+      "mode": "Flipbook",
+      "modeMs": 33,
+      "frames": [
+        16.634000000000015,
+        16.699999999999818,
+        16.59999999999991,
+        16.700000000000273,
+        16.59999999999991,
+        16.800000000000182,
+        16.59999999999991,
+        16.699999999999818,
+        16.700000000000273,
+        16.599999999999454,
+        16.600000000000364
+      ],
+      "away": {
+        "sessions": [
+          "member-1"
+        ],
+        "projections": 2,
+        "flows": 1,
+        "geometryBuilds": 19,
+        "geometryHits": 107
+      },
+      "sessions": [
+        "c99d2cbb-afd8-49fe-8529-c2c63c8bf654"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 19,
+      "geometryHits": 115,
+      "memory": {
+        "heap": 16847884,
+        "nodes": 2876,
+        "listeners": 343
+      }
+    },
+    {
+      "title": "Collection-100-distinct",
+      "i": 14,
+      "release": 60,
+      "restore": 100,
+      "mode": "Rolodex",
+      "modeMs": 32,
+      "frames": [
+        16.700000000000728,
+        16.599999999999454,
+        16.699999999999818,
+        16.600000000000364,
+        16.699999999999818,
+        16.699999999999818,
+        16.600000000000364,
+        16.699999999999818,
+        16.699999999999818,
+        16.700000000000728,
+        16.599999999999454
+      ],
+      "away": {
+        "sessions": [
+          "member-1"
+        ],
+        "projections": 2,
+        "flows": 1,
+        "geometryBuilds": 19,
+        "geometryHits": 116
+      },
+      "sessions": [
+        "c99d2cbb-afd8-49fe-8529-c2c63c8bf654"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 19,
+      "geometryHits": 124,
+      "memory": {
+        "heap": 16946584,
+        "nodes": 4104,
+        "listeners": 345
+      }
+    },
+    {
+      "title": "Collection-100-distinct",
+      "i": 15,
+      "release": 73,
+      "restore": 100,
+      "mode": "Stack",
+      "modeMs": 33,
+      "frames": [
+        16.634000000000015,
+        16.699999999999818,
+        16.700000000000728,
+        16.599999999999454,
+        16.699999999999818,
+        16.600000000000364,
+        16.699999999999818,
+        16.699999999999818,
+        16.700000000000728,
+        33.29999999999927,
+        16.700000000000728
+      ],
+      "away": {
+        "sessions": [
+          "member-1"
+        ],
+        "projections": 2,
+        "flows": 1,
+        "geometryBuilds": 19,
+        "geometryHits": 125
+      },
+      "sessions": [
+        "c99d2cbb-afd8-49fe-8529-c2c63c8bf654"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 19,
+      "geometryHits": 133,
+      "memory": {
+        "heap": 16896248,
+        "nodes": 2872,
+        "listeners": 343
+      }
+    },
+    {
+      "title": "Collection-100-distinct",
+      "i": 16,
+      "release": 75,
+      "restore": 100,
+      "mode": "Carousel",
+      "modeMs": 32,
+      "frames": [
+        16.600000000000364,
+        16.699999999999818,
+        16.600000000000364,
+        16.800000000000182,
+        16.599999999999454,
+        16.699999999999818,
+        16.700000000000728,
+        16.599999999999454,
+        16.699999999999818,
+        16.600000000000364,
+        16.699999999999818,
+        16.600000000000364
+      ],
+      "away": {
+        "sessions": [
+          "member-1"
+        ],
+        "projections": 2,
+        "flows": 1,
+        "geometryBuilds": 19,
+        "geometryHits": 134
+      },
+      "sessions": [
+        "c99d2cbb-afd8-49fe-8529-c2c63c8bf654"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 19,
+      "geometryHits": 142,
+      "memory": {
+        "heap": 16933080,
+        "nodes": 2881,
+        "listeners": 343
+      }
+    },
+    {
+      "title": "Collection-100-distinct",
+      "i": 17,
+      "release": 59,
+      "restore": 99,
+      "mode": "Flipbook",
+      "modeMs": 32,
+      "frames": [
+        16.5,
+        16.699999999999818,
+        16.699999999999818,
+        16.699999999999818,
+        16.600000000000364,
+        16.699999999999818,
+        16.699999999999818,
+        16.700000000000728,
+        16.599999999999454,
+        16.699999999999818,
+        16.700000000000728
+      ],
+      "away": {
+        "sessions": [
+          "member-1"
+        ],
+        "projections": 2,
+        "flows": 1,
+        "geometryBuilds": 19,
+        "geometryHits": 143
+      },
+      "sessions": [
+        "c99d2cbb-afd8-49fe-8529-c2c63c8bf654"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 19,
+      "geometryHits": 151,
+      "memory": {
+        "heap": 16937876,
+        "nodes": 2876,
+        "listeners": 343
+      }
+    },
+    {
+      "title": "Collection-100-distinct",
+      "i": 18,
+      "release": 59,
+      "restore": 100,
+      "mode": "Rolodex",
+      "modeMs": 32,
+      "frames": [
+        16.600000000000364,
+        16.800000000000182,
+        16.599999999999454,
+        16.600000000000364,
+        16.699999999999818,
+        16.699999999999818,
+        16.600000000000364,
+        16.699999999999818,
+        16.699999999999818,
+        16.600000000000364,
+        16.699999999999818
+      ],
+      "away": {
+        "sessions": [
+          "member-1"
+        ],
+        "projections": 2,
+        "flows": 1,
+        "geometryBuilds": 19,
+        "geometryHits": 152
+      },
+      "sessions": [
+        "c99d2cbb-afd8-49fe-8529-c2c63c8bf654"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 19,
+      "geometryHits": 160,
+      "memory": {
+        "heap": 17042900,
+        "nodes": 4104,
+        "listeners": 345
+      }
+    },
+    {
+      "title": "Collection-100-distinct",
+      "i": 19,
+      "release": 75,
+      "restore": 100,
+      "mode": "Stack",
+      "modeMs": 33,
+      "frames": [
+        16.634000000000015,
+        16.600000000000364,
+        16.800000000000182,
+        16.5,
+        16.799999999999272,
+        16.600000000000364,
+        16.699999999999818,
+        16.699999999999818,
+        16.700000000000728,
+        33.19999999999982,
+        16.800000000000182
+      ],
+      "away": {
+        "sessions": [
+          "member-1"
+        ],
+        "projections": 2,
+        "flows": 1,
+        "geometryBuilds": 19,
+        "geometryHits": 161
+      },
+      "sessions": [
+        "c99d2cbb-afd8-49fe-8529-c2c63c8bf654"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 19,
+      "geometryHits": 169,
+      "memory": {
+        "heap": 16983072,
+        "nodes": 2872,
+        "listeners": 343
+      }
+    },
+    {
+      "title": "Collection-100-distinct",
+      "i": 20,
+      "release": 57,
+      "restore": 101,
+      "mode": "Carousel",
+      "modeMs": 32,
+      "frames": [
+        16.600000000000364,
+        16.600000000000364,
+        16.699999999999818,
+        16.800000000000182,
+        16.599999999999454,
+        16.600000000000364,
+        16.699999999999818,
+        16.699999999999818,
+        33.30000000000018,
+        16.699999999999818
+      ],
+      "away": {
+        "sessions": [
+          "member-1"
+        ],
+        "projections": 2,
+        "flows": 1,
+        "geometryBuilds": 19,
+        "geometryHits": 170
+      },
+      "sessions": [
+        "c99d2cbb-afd8-49fe-8529-c2c63c8bf654"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 19,
+      "geometryHits": 178,
+      "memory": {
+        "heap": 17004012,
+        "nodes": 2881,
+        "listeners": 343
+      }
+    },
+    {
+      "title": "Collection-100-distinct",
+      "i": 21,
+      "release": 74,
+      "restore": 100,
+      "mode": "Flipbook",
+      "modeMs": 33,
+      "frames": [
+        16.600000000000364,
+        16.799999999999272,
+        16.600000000000364,
+        16.699999999999818,
+        16.699999999999818,
+        16.600000000000364,
+        16.699999999999818,
+        16.699999999999818,
+        16.600000000000364,
+        16.600000000000364,
+        16.699999999999818,
+        16.699999999999818
+      ],
+      "away": {
+        "sessions": [
+          "member-1"
+        ],
+        "projections": 2,
+        "flows": 1,
+        "geometryBuilds": 19,
+        "geometryHits": 179
+      },
+      "sessions": [
+        "c99d2cbb-afd8-49fe-8529-c2c63c8bf654"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 19,
+      "geometryHits": 187,
+      "memory": {
+        "heap": 17021832,
+        "nodes": 2876,
+        "listeners": 343
+      }
+    },
+    {
+      "title": "Collection-100-distinct",
+      "i": 22,
+      "release": 59,
+      "restore": 116,
+      "mode": "Rolodex",
+      "modeMs": 182,
+      "frames": [
+        16.699999999999818,
+        16.699999999999818,
+        16.600000000000364,
+        16.699999999999818,
+        16.699999999999818,
+        16.600000000000364,
+        16.699999999999818,
+        16.600000000000364,
+        16.799999999999272,
+        16.600000000000364,
+        16.699999999999818,
+        16.699999999999818,
+        16.600000000000364,
+        16.699999999999818,
+        16.699999999999818,
+        16.600000000000364,
+        16.699999999999818,
+        16.699999999999818,
+        16.600000000000364,
+        16.699999999999818,
+        16.600000000000364
+      ],
+      "away": {
+        "sessions": [
+          "member-1"
+        ],
+        "projections": 2,
+        "flows": 1,
+        "geometryBuilds": 19,
+        "geometryHits": 188
+      },
+      "sessions": [
+        "c99d2cbb-afd8-49fe-8529-c2c63c8bf654"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 19,
+      "geometryHits": 196,
+      "memory": {
+        "heap": 17112316,
+        "nodes": 4104,
+        "listeners": 345
+      }
+    },
+    {
+      "title": "Collection-100-distinct",
+      "i": 23,
+      "release": 87,
+      "restore": 100,
+      "mode": "Stack",
+      "modeMs": 32,
+      "frames": [
+        16.600000000000364,
+        16.699999999999818,
+        16.699999999999818,
+        16.699999999999818,
+        16.600000000000364,
+        16.699999999999818,
+        16.600000000000364,
+        16.699999999999818,
+        16.600000000000364,
+        16.699999999999818,
+        16.699999999999818,
+        16.600000000000364,
+        16.699999999999818
+      ],
+      "away": {
+        "sessions": [
+          "member-1"
+        ],
+        "projections": 2,
+        "flows": 1,
+        "geometryBuilds": 19,
+        "geometryHits": 197
+      },
+      "sessions": [
+        "c99d2cbb-afd8-49fe-8529-c2c63c8bf654"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 19,
+      "geometryHits": 205,
+      "memory": {
+        "heap": 17049396,
+        "nodes": 2872,
+        "listeners": 343
+      }
+    }
+  ],
+  "transitions": [
+    {
+      "title": "Collection-20-shared",
+      "i": 0,
+      "sessions": [
+        "3ceb00ab-9011-45e7-a95d-fbd677afa81c"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 17,
+      "geometryHits": 31,
+      "memory": {
+        "heap": 15676260,
+        "nodes": 2813,
+        "listeners": 337
+      }
+    },
+    {
+      "title": "Collection-20-shared",
+      "i": 1,
+      "sessions": [
+        "3ceb00ab-9011-45e7-a95d-fbd677afa81c"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 17,
+      "geometryHits": 39,
+      "memory": {
+        "heap": 15749040,
+        "nodes": 2813,
+        "listeners": 337
+      }
+    },
+    {
+      "title": "Collection-20-shared",
+      "i": 2,
+      "sessions": [
+        "3ceb00ab-9011-45e7-a95d-fbd677afa81c"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 17,
+      "geometryHits": 47,
+      "memory": {
+        "heap": 15901744,
+        "nodes": 2813,
+        "listeners": 337
+      }
+    },
+    {
+      "title": "Collection-20-distinct",
+      "i": 0,
+      "sessions": [
+        "4787d2f2-e78e-4655-8a4c-429f8d2ba6ac"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 18,
+      "geometryHits": 9,
+      "memory": {
+        "heap": 15602936,
+        "nodes": 2815,
+        "listeners": 337
+      }
+    },
+    {
+      "title": "Collection-20-distinct",
+      "i": 1,
+      "sessions": [
+        "4787d2f2-e78e-4655-8a4c-429f8d2ba6ac"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 18,
+      "geometryHits": 10,
+      "memory": {
+        "heap": 15704868,
+        "nodes": 2815,
+        "listeners": 337
+      }
+    },
+    {
+      "title": "Collection-20-distinct",
+      "i": 2,
+      "sessions": [
+        "4787d2f2-e78e-4655-8a4c-429f8d2ba6ac"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 18,
+      "geometryHits": 11,
+      "memory": {
+        "heap": 15839456,
+        "nodes": 2815,
+        "listeners": 337
+      }
+    },
+    {
+      "title": "Collection-100-shared",
+      "i": 0,
+      "sessions": [
+        "2edb3655-5bde-48c1-a8d8-1954021f4f07"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 17,
+      "geometryHits": 383,
+      "memory": {
+        "heap": 17014460,
+        "nodes": 2828,
+        "listeners": 337
+      }
+    },
+    {
+      "title": "Collection-100-shared",
+      "i": 1,
+      "sessions": [
+        "2edb3655-5bde-48c1-a8d8-1954021f4f07"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 17,
+      "geometryHits": 391,
+      "memory": {
+        "heap": 17153668,
+        "nodes": 2828,
+        "listeners": 337
+      }
+    },
+    {
+      "title": "Collection-100-shared",
+      "i": 2,
+      "sessions": [
+        "2edb3655-5bde-48c1-a8d8-1954021f4f07"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 17,
+      "geometryHits": 399,
+      "memory": {
+        "heap": 17171156,
+        "nodes": 2828,
+        "listeners": 337
+      }
+    },
+    {
+      "title": "Collection-100-distinct",
+      "i": 0,
+      "sessions": [
+        "c99d2cbb-afd8-49fe-8529-c2c63c8bf654"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 19,
+      "geometryHits": 206,
+      "memory": {
+        "heap": 16949904,
+        "nodes": 2830,
+        "listeners": 337
+      }
+    },
+    {
+      "title": "Collection-100-distinct",
+      "i": 1,
+      "sessions": [
+        "c99d2cbb-afd8-49fe-8529-c2c63c8bf654"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 19,
+      "geometryHits": 207,
+      "memory": {
+        "heap": 17033868,
+        "nodes": 2830,
+        "listeners": 337
+      }
+    },
+    {
+      "title": "Collection-100-distinct",
+      "i": 2,
+      "sessions": [
+        "c99d2cbb-afd8-49fe-8529-c2c63c8bf654"
+      ],
+      "projections": 2,
+      "flows": 8,
+      "geometryBuilds": 19,
+      "geometryHits": 208,
+      "memory": {
+        "heap": 17044496,
+        "nodes": 2830,
+        "listeners": 337
+      }
+    }
+  ]
+}

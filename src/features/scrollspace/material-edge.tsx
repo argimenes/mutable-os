@@ -1,4 +1,5 @@
-import { createMemo, createSignal, For, onCleanup, Show } from 'solid-js';
+import { edgeTabInventory } from './edge-tab-inventory';
+import { createSignal, For, onCleanup, Show } from 'solid-js';
 import type { ReactiveEditor } from '../../reactive-editor/editor';
 import { BlockOutlet } from '../../rendering/block-outlet';
 import { RetainedDocumentHost } from '../../rendering/retained-document-view';
@@ -74,15 +75,7 @@ export function MaterialTabs(p: {
   readOnly: boolean; active: boolean; openTabs: Map<string,string>; blocked(): boolean;
 }) {
   const st = p.editor.repository.state;
-  const tabs = createMemo(() => {
-    const root = p.root && st.placements[p.root];
-    if (!root) return [];
-    const doc = st.contents[root.contentKey];
-    return (doc?.children ?? []).flatMap(pk => {
-      const row = st.contents[st.placements[pk]?.contentKey];
-      return row?.viewType === 'sticky-tab-row-block' ? row.children : [];
-    });
-  });
+  const tabs=edgeTabInventory(p.editor.repository,()=>p.root);
   const [open, select] = createSignal(p.openTabs.get(p.occurrence) ?? '');
   let strip!: HTMLDivElement;
   const metadata = (pk: string) => st.contents[st.placements[pk]?.contentKey]?.payload.metadata as
