@@ -53,7 +53,16 @@ export function spaceSession(manifest: SpaceManifest, file?: { location: VaultLo
     [future, next] = createSignal<Step[]>([]);
   function change(label: string, value: SpaceManifest) {
     if (value === state()) return;
-    if (state().schemaVersion === 8 && value.schemaVersion < 8) value = { ...value, schemaVersion:8 };
+    const previousVersion = state().schemaVersion;
+    if (value.schemaVersion < previousVersion) value = { ...value, schemaVersion: previousVersion };
+    if (previousVersion >= 9 && value.surfaces !== state().surfaces) {
+      const locked = new Map(state().surfaces.filter(s => s.weighted).map(s => [s.id, s]));
+      for (const surface of value.surfaces) {
+        const prior = locked.get(surface.id);
+        if (prior && (prior.x !== surface.x || prior.y !== surface.y))
+          throw Error('Remove the paperweight before moving this surface.');
+      }
+    }
     decodeSpace(value);
     previous([...past(), { label, state: state() }]);
     next([]);
@@ -62,7 +71,7 @@ export function spaceSession(manifest: SpaceManifest, file?: { location: VaultLo
   function move(x: number, y: number, id = state().surfaces[0]?.id) {
     const m = state(),
       paper = m.surfaces.find((s) => s.id === id);
-    if (!paper) return;
+    if (!paper || paper.weighted) return;
     x = surfaceCoordinate(x, m.grid);
     y = surfaceCoordinate(y, m.grid);
     if (x !== paper.x || y !== paper.y || paper.note?.attachment === 'relative')
@@ -74,8 +83,19 @@ export function spaceSession(manifest: SpaceManifest, file?: { location: VaultLo
   }
   function update(id: string, label: string, patch: Partial<Omit<SpaceSurface, 'id' | 'ref'>>) {
     const m = state();
-    if (!m.surfaces.some((s) => s.id === id)) return;
-    change(label, { ...m, surfaces: m.surfaces.map((s) => (s.id === id ? { ...s, ...patch } : s)) });
+    const old = m.surfaces.find(surface => surface.id === id);
+    if (!old) return;
+    const surface = { ...old, ...patch };
+    if (surface.type !== 'document-scroll') {
+      delete surface.exposure;
+      delete surface.weighted;
+    }
+    const upgrade = (surface.exposure || surface.weighted) && m.schemaVersion < 9;
+    change(label, {
+      ...m,
+      ...(upgrade ? { schemaVersion: 9, tethers: m.tethers ?? [], composition: m.composition ?? emptyComposition() } : {}),
+      surfaces: m.surfaces.map(existing => existing === old ? surface : existing),
+    });
   }
   function addOccurrence(
     resourceId: string,

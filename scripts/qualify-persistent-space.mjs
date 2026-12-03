@@ -32,7 +32,7 @@ import {materializeLocalWorkspace} from '/src/reactive-editor/workspace-manifest
 import {WorkspacePresentationView} from '/src/application/workspace-presentation-view.tsx';
 import {nativeDocumentSession} from '/src/persistence/native-session.ts';
 import '/src/index.css';import '/src/demo/workspace-demo.css';
-const s=new WorkspaceSession(materializeLocalWorkspace({type:'workspace-block',children:${process.env.SPACE_LIFECYCLE_PROOF ? '[]' : "[{type:'workspace-object-bank-block',children:[]}]"}}),{features:{scrollArrival:${process.env.SPACE_LIFECYCLE_PROOF==='arrival'?"new URLSearchParams(location.search).get('arrival')!=='off'":JSON.stringify(process.env.SCROLL_UI_MODERN==='1')},scrollPortalSurfaces:${process.env.SCROLL_PORTAL_SURFACES!=='0'},scrollGeometricRendering:${process.env.SCROLL_GEOMETRY_BASELINE!=='1'},populatedSpaces:${!!process.env.SPACE_LIFECYCLE_PROOF},nativeKnowledge:${tetherReview},sqliteKnowledge:${tetherReview},compactCanonicalText:true}});
+const s=new WorkspaceSession(materializeLocalWorkspace({type:'workspace-block',children:${process.env.SPACE_LIFECYCLE_PROOF ? '[]' : "[{type:'workspace-object-bank-block',children:[]}]"}}),{features:{surfaceExposure:new URLSearchParams(location.search).get('material')!=='off',scrollArrival:${process.env.SPACE_LIFECYCLE_PROOF==='arrival'?"new URLSearchParams(location.search).get('arrival')!=='off'":JSON.stringify(process.env.SCROLL_UI_MODERN==='1')},scrollPortalSurfaces:${process.env.SCROLL_PORTAL_SURFACES!=='0'},scrollGeometricRendering:${process.env.SCROLL_GEOMETRY_BASELINE!=='1'},populatedSpaces:${!!process.env.SPACE_LIFECYCLE_PROOF},nativeKnowledge:${tetherReview},sqliteKnowledge:${tetherReview},compactCanonicalText:true}});
 const e=s.editor,n=nativeDocumentSession(e);
 window.fixture={s,e,n};
 const file=new URLSearchParams(location.search).get('space');
@@ -64,6 +64,12 @@ try {
   }
   api.use('/native',createNativeDocumentStoreRouter({root,defaultVault,nativeDiscoveryWorker:false}));
   api.use(createWorkspaceStoreRouter({documentRoot:root,workspaceRoot:root}));
+  if (process.env.SPACE_LIFECYCLE_PROOF === 'material') {
+    const context = { path:files, name:'Letters', cavernGuid:'material-qualification', session:'local-study' };
+    api.use('/cavern', (_req,res) => res.json({Success:true,Data:{current:context,index:{pending:true}}}));
+    // Keep every desktop service inside the disposable store.
+    api.use((_req,res) => res.status(503).json({Success:false,Error:'Offline qualification service'}));
+  }
   await vite.listen();
   browser=await chromium.launch({channel:'chrome',headless:process.env.BENCHMARK_HEADED!=='1'});
   const page=await browser.newPage({viewport:{width:1460,height:950}});
@@ -71,7 +77,12 @@ try {
   page.on('pageerror',e=>console.error(e.message));
   page.on('requestfailed',r=>{if (!r.failure()?.errorText.includes('ABORTED')) console.error(r.url(),r.failure());});
   const url='http://127.0.0.1:'+vite.httpServer.address().port+'/__space';
-  if(process.env.SPACE_LIFECYCLE_PROOF==='arrival') {
+  if(process.env.SPACE_LIFECYCLE_PROOF==='material') {
+    const {newSpace}=await vite.ssrLoadModule('/src/features/scrollspace/manifest.ts');
+    const inputs={page,url,root:files,source,output,newSpace,browser};
+    if(process.env.MATERIAL_MATRIX === '1') await (await import('./benchmark-material-exposure.mjs')).qualify(inputs);
+    else await (await import('./qualify-material-exposure.mjs')).qualify(inputs);
+  } else if(process.env.SPACE_LIFECYCLE_PROOF==='arrival') {
     const {newSpace}=await vite.ssrLoadModule('/src/features/scrollspace/manifest.ts');
     const qualify=process.env.SCROLL_ARRIVAL_SUITE==='acquisition' ? (await import('./qualify-scroll-acquisition.mjs')).qualifyAcquisition : (await import('./qualify-scroll-arrival.mjs')).qualify;
     await qualify({page,url,root:files,source,output,base:newSpace('Correspondence',id,'letters/letter.ink')});

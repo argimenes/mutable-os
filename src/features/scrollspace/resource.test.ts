@@ -135,3 +135,32 @@ it('keeps independent Portal placements and their occurrence identities through 
   space.undo();
   expect(space.state()).toEqual(m);
 });
+
+it('persists continuous exposure per occurrence, keeps its open reading through furl and rejects collective translation of a weighted paper', () => {
+  const legacy = newSpace('Reading', 'same-letter');
+  const s = spaceSession(legacy, undefined, true);
+  const first = legacy.surfaces[0], second = s.addOccurrence('same-letter', 'letter.ink', 800, 0, 'document-scroll');
+  const open = {extent: 213.75, offset: 860, waypointId: 'passage-reading'};
+  s.update(first.id, 'Exposure', {exposure:{furled:false,open}});
+  const partial = s.state();
+  expect(partial.schemaVersion).toBe(9);
+  expect(partial.surfaces[1].exposure).toBeUndefined();
+  s.update(first.id, 'Furl', {exposure:{furled:true,open}});
+  s.undo(); expect(s.state()).toBe(partial);
+  s.redo(); expect(s.state().surfaces[0].exposure).toEqual({furled:true,open});
+  s.update(first.id, 'Apply paperweight', {weighted:true});
+  const fixed = s.state();
+  s.move(20, 10, first.id); expect(s.state()).toBe(fixed);
+  expect(() => s.change('Move both', {...fixed, surfaces:fixed.surfaces.map(v=>({...v,x:v.x+25}))})).toThrow(/paperweight/);
+  expect(s.state()).toBe(fixed);
+  s.update(first.id,'Resize',{width:536}); expect(s.state().surfaces[0].x).toBe(first.x);
+  s.placePortal('source','portal-def',890,40);
+  expect(decodeSpace(JSON.parse(JSON.stringify(s.state()))).schemaVersion).toBe(9);
+  s.update(first.id,'Convert',{type:'resource-card',presentation:undefined});
+  expect(s.state().surfaces[0]).not.toHaveProperty('exposure');
+  expect(s.state().surfaces[1].id).toBe(second);
+  expect(legacy.schemaVersion).toBe(2);
+  for (const invalid of [{furled:true}, {furled:false,open:{extent:Infinity,offset:0}},
+    {furled:false,open:{offset:-1}}, {furled:0,open:{offset:0}}])
+    expect(()=>decodeSpace({...partial,surfaces:[{...partial.surfaces[0],exposure:invalid}]})).toThrow();
+});

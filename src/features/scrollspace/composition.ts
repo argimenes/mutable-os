@@ -168,6 +168,8 @@ export function cutPaper(
     existing = c.groups.find((g) => g.id === paper.section);
   if (paper.type !== 'document-scroll' || paper.presentation?.mode !== 'unfurled')
     throw Error('Unfurl the paper to cut it.');
+  if (paper.weighted || paper.exposure?.furled || paper.exposure?.open.extent !== undefined)
+    throw Error('Remove the paperweight and expose the whole surface before cutting.');
   const group: Group = existing ?? {
     id: identity(),
     ref: paper.ref,

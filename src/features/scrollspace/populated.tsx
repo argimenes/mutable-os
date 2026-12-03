@@ -1,3 +1,7 @@
+import { exposureState, exteriorHeight, RolledEdge, MaterialRibbons, MaterialTabs } from './material-edge';
+import { fullReading, type SurfaceExposure } from '../material/exposure';
+import type { Waypoint } from './research/model';
+import { resolveWaypoint } from './research/waypoints';
 import {InspectorFrame} from './inspector-frame';
 import {MaterialBrowser,type Pick} from './material-browser';
 import {MaterialView} from './material-view';
@@ -53,6 +57,7 @@ type Row = VaultDiscovery['documents'][number];
 export function spaceViewState() {
   return {
     bookmarks: new Map<string, DocumentViewBookmark>(),
+    previousReadings: new Map<string, SurfaceExposure>(),
     leafBookmarks: new Map<string, string>(),
     scrollPositions: new Map<string, number>(),
     heights: new Map<string, { width: number; height: number }>(),
@@ -96,6 +101,20 @@ export function PopulatedSpace(props: {
   const [zoom, setZoom] = createSignal(1),
     [viewport, setViewport] = createSignal<Bounds>({ x: -24, y: -24, width: 800, height: 500 });
   const geometric = props.editor.features.scrollGeometricRendering;
+  const material = props.editor.features.surfaceExposure;
+  const eligible = (s: SpaceSurface) => material && s.type === 'document-scroll' && !s.section;
+  const furled = (s: SpaceSurface) => eligible(s) && !!s.exposure?.furled;
+  const materialCommands = new Map<string, (command: 'toggle'|'full'|'partial'|'weight') => void>();
+  const ribbonsBySource = createMemo(() => {
+    const grouped = new Map<string, Waypoint[]>();
+    if (material && props.research) for (const w of props.research.library().waypoints()) {
+      if (w.target.kind !== 'passage' && w.target.kind !== 'block') continue;
+      const points = grouped.get(w.target.documentId) ?? [];
+      points.push(w);
+      grouped.set(w.target.documentId, points);
+    }
+    return grouped;
+  });
   const chrome = props.chrome;
   const inspectorVisible = () => chrome.layout.inspector && !chrome.reading();
   const panelIs = (panel: string) => inspectorVisible() && effectivePanel() === panel;
@@ -157,6 +176,7 @@ export function PopulatedSpace(props: {
     const known = records();
     for (const cache of [
       bookmarks,
+      props.view.previousReadings,
       props.view.leafBookmarks,
       scrollPositions,
       heights,
@@ -222,13 +242,15 @@ export function PopulatedSpace(props: {
     return cached ? Math.max(160, cached.height * Math.max(1, cached.width / s.width)) : 640;
   }
   const h = (s: SpaceSurface) =>
-    s.type === 'file-material' ? 340 : s.note
+    furled(s) ? exteriorHeight : eligible(s) && s.exposure?.open.extent !== undefined
+      ? exteriorHeight + s.exposure.open.extent : s.type === 'file-material' ? 340 : s.note
       ? Math.max(s.note.leafHeight, heights.get(s.id)?.height ?? 0)
       : s.type === 'resource-card'
         ? 116
         : s.presentation?.mode === 'constrained'
           ? s.presentation.height
           : naturalHeight(s);
+  const [materialRoots, setMaterialRoot] = createStore<Record<string, string | undefined>>({});
   const [sourceStatus, setSourceStatus] = createStore<Record<string, string | undefined>>({});
   const [paperWings, setWings] = createStore<Record<string, { left: number; right: number } | undefined>>({});
   createEffect(() => {
@@ -470,7 +492,7 @@ export function PopulatedSpace(props: {
   const detail = createMemo<PaperDetail>(previous => {
     if (!geometric) return zoom() < .5 ? 'proxy' : 'live';
     mountVersion();
-    const ids = visible().filter(id=>records().get(id)?.type === 'document-scroll');
+    const ids = visible().filter(id=>records().get(id)?.type === 'document-scroll' && !furled(records().get(id)!));
     const blocks = ids.reduce((n,id)=>n + (editorCounts.get(id) ?? estimatedEditorsPerPaper),0);
     const samples = ids.map(id=>costs.get(id)).filter(sample=>!!sample);
     const font = samples.length ? samples.reduce((sum,s)=>sum+s.font,0)/samples.length : 16;
@@ -494,7 +516,7 @@ export function PopulatedSpace(props: {
   }
   onCleanup(()=>{cancelAnimationFrame(readingFrame);readingQueue.clear();});
   const admitted = createMemo(() => {
-    const ids = visible().filter((id) => records().get(id)?.type === 'document-scroll');
+    const ids = visible().filter((id) => records().get(id)?.type === 'document-scroll' && !furled(records().get(id)!));
     const pins = [composing(), gesture(), focused(), pending()].filter(
       (id): id is string => !!id && ids.includes(id),
     );
@@ -914,6 +936,7 @@ export function PopulatedSpace(props: {
       extent();
       return preview()?.id === s.id ? preview()!.bounds : bounds(s);
     },
+    materialRoot: (s: SpaceSurface) => materialRoots[s.id],
     westMargin: (s: SpaceSurface) => wings(s)?.left ?? 0,
     origin: () => ({ x: limits().left, y: limits().top }),
     source: (s: SpaceSurface) => refFor(s).resourceId,
@@ -1054,7 +1077,12 @@ export function PopulatedSpace(props: {
       setWings(p.id, { left: west, right: east });
     }
     const b = () => (preview()?.id === p.id ? preview()!.bounds : undefined);
-    const constrained = () => s().presentation?.mode === 'constrained';
+    const legacyConstrained = () => s().presentation?.mode === 'constrained';
+    const materialPaper = createMemo(() => eligible(s()));
+    const reading = createMemo(() => materialPaper() ? s().exposure ?? fullReading : fullReading);
+    const partial = () => reading().open.extent !== undefined && !reading().furled;
+    const constrained = () => legacyConstrained() || partial();
+    const [previewOpen, setPreviewOpen] = createSignal(false);
     let article!: HTMLElement, local!: HTMLDivElement;
     const [placement, loaded] = createSignal<string>(),
       [error, failed] = createSignal(''),
@@ -1070,6 +1098,10 @@ export function PopulatedSpace(props: {
         ? pk
         : undefined;
     });
+    if (material) {
+      createEffect(() => setMaterialRoot(p.id, livePlacement() || undefined));
+      onCleanup(() => setMaterialRoot(p.id, undefined));
+    }
     const mapped = () =>
       !!research &&
       s().type === 'document-scroll' &&
@@ -1103,7 +1135,7 @@ export function PopulatedSpace(props: {
     };
     onCleanup(()=>cancelAnimationFrame(sampleFrame));
     const spatialPaper = () => s().type === 'document-scroll' || (!!s().note && margins());
-    const showPaper = () => isLive() || (geometric && !mapped() && spatialPaper());
+    const showPaper = () => (!furled(s()) || previewOpen()) && (isLive() || (geometric && !mapped() && spatialPaper()) || previewOpen());
     const editingSurface = () => geometric && !isLive() && !mapped() && spatialPaper();
     const canResume = () => geometric && paperLevel() !== 'live' && !mapped() && spatialPaper();
     const notePlacement = createMemo(() => {
@@ -1158,7 +1190,8 @@ export function PopulatedSpace(props: {
       onCleanup(() => {
         current = false;
       });
-      if (!live) return;
+      if (!live && !furled(s())) return;
+      if (untrack(livePlacement) && !untrack(error)) return;
       failed('');
       const resolve = () => untrack(() => props.resolve(r)).then(
         (pk) => {
@@ -1184,11 +1217,11 @@ export function PopulatedSpace(props: {
       }
     });
     createEffect(() => {
-      if (!showPaper() || !placement() || constrained()) return;
+      if (!showPaper() || !placement() || constrained() || previewOpen()) return;
       const observer = new ResizeObserver((entries) => {
         const height = entries[0]?.borderBoxSize[0]?.blockSize,
           width = s().width;
-        if (!height || !width || !alive) return;
+        if (!height || !width || !alive || article.hasAttribute('data-exposing') || furled(s()) || constrained()) return;
         const old = heights.get(p.id);
         if (!old || old.width !== width || old.height !== height) {
           const size = { width, height };
@@ -1278,6 +1311,148 @@ export function PopulatedSpace(props: {
       if (n && inline) bookmarks.set(p.id,{placement:n.placementKey,version:props.editor.repository.state.contents[n.contentKey].revision,
         selectionRevision:primarySet?.revision,inline});
     }
+    const [canReturn, setCanReturn] = createSignal(props.view.previousReadings.has(p.id));
+    let readingTicket = 0, directVisit = false, highlightTimer = 0;
+    const scale = () => (context.coordinates?.scale() ?? 1) * zoom();
+    const capacity = () => {
+      const mode = s().presentation;
+      return Math.max(1, (mode?.mode === 'constrained' ? mode.height : naturalHeight(s())) - exteriorHeight);
+    };
+    const visibleExtent = () => reading().furled ? 0 : reading().open.extent ?? capacity();
+    const snapshot = (): SurfaceExposure => {
+      const current = reading();
+      if (current.furled) return current;
+      const offset = constrained() ? local?.scrollTop ?? current.open.offset : Math.max(0, viewport().y - position(s()).y);
+      return { ...current, open: { ...current.open, offset } };
+    };
+    function allowed() {
+      if (composing()) { props.notify('Finish composing before changing the exposure.'); return false; }
+      const editor = props.editor, key = editor.focus.state.focusedKey;
+      if (input.previewBounds() || editor.selectionGestures.owner() ||
+          (key && papers[p.id]?.projection.node(key) && editor.currentTextOperation.active()?.owns(key))) {
+        props.notify('Finish the current gesture or text operation first.');
+        return false;
+      }
+      return true;
+    }
+    function commitReading(value: SurfaceExposure, label = 'Change surface exposure') {
+      if (!allowed()) return;
+      const old = reading();
+      if (old.furled === value.furled && old.open.extent === value.open.extent &&
+          old.open.offset === value.open.offset && old.open.waypointId === value.open.waypointId) return;
+      space.update(p.id, label, { exposure: value });
+      if (viewport().y >= position(s()).y + h(s())) camera(viewport().x, position(s()).y - 24);
+    }
+    const runMaterial = (command: 'toggle'|'full'|'partial'|'weight') => {
+      if (!allowed()) return;
+      if (command === 'weight') space.update(p.id, s().weighted ? 'Remove paperweight' : 'Apply paperweight', {weighted: !s().weighted});
+      else {
+        const before = snapshot();
+        commitReading(command === 'toggle' ? { ...before, furled: !before.furled } : {
+          furled:false, open:{offset:before.open.offset, ...(command === 'partial' ? {extent:Math.min(360,capacity())} : {})}
+        });
+      }
+      article.querySelector<HTMLElement>('.material-roll')?.focus({preventScroll:true});
+    };
+    materialCommands.set(p.id, runMaterial);
+    onCleanup(() => { materialCommands.delete(p.id); readingTicket++; clearTimeout(highlightTimer); });
+    let collisionAt: number | undefined;
+    function previewExtent(value?: number) {
+      if (!article) return;
+      if (value === undefined) {
+        article.removeAttribute('data-exposing');
+        article.removeAttribute('data-material-overlap');
+        article.style.removeProperty('--drag-height');
+        collisionAt = undefined;
+        setPreviewOpen(false);
+        return;
+      }
+      if (collisionAt === undefined) {
+        const box = bounds(s());
+        collisionAt = Infinity;
+        for (const other of layout()) {
+          const b = other.bounds;
+          if (other.id !== p.id && b.y >= box.y + h(s()) && b.x < box.x + box.width && b.x + b.width > box.x)
+            collisionAt = Math.min(collisionAt, b.y - box.y);
+        }
+      }
+      article.style.setProperty('--drag-height', value + exteriorHeight + 'px');
+      article.setAttribute('data-exposing','');
+      article.toggleAttribute('data-material-overlap', value + exteriorHeight > collisionAt);
+      setPreviewOpen(true);
+    }
+    const highlights = props.editor.temporaryRanges.createCollection('material-ribbon-' + crypto.randomUUID());
+    onCleanup(() => highlights.dispose());
+    function follow(w: Waypoint) {
+      if (!allowed()) return;
+      const pk = livePlacement();
+      if (!pk) { props.notify(error() || 'Source unavailable.'); return; }
+      const resolved = resolveWaypoint(props.editor, pk, w);
+      if (resolved.status !== 'Available target' || !resolved.pk) { props.notify(resolved.status); return; }
+      props.view.previousReadings.set(p.id, snapshot()); setCanReturn(true);
+      directVisit = true;
+      const extent = Math.min(visibleExtent() || reading().open.extent || 320, capacity());
+      commitReading({furled:false, open:{extent:Math.max(120,extent > 480 ? 320 : extent),offset:0,waypointId:w.id}}, 'Reveal ribbon passage');
+      if (directVisit) { directVisit = false; void visit(w, true); }
+    }
+    function back() {
+      const previous = props.view.previousReadings.get(p.id);
+      if (!previous || !allowed()) return;
+      props.view.previousReadings.delete(p.id); setCanReturn(false);
+      commitReading(previous, 'Restore preceding reading');
+      article.querySelector<HTMLElement>('.material-roll')?.focus({preventScroll:true});
+    }
+    async function visit(w: Waypoint, focusReading: boolean) {
+      const ticket = ++readingTicket;
+      const current = () => ticket === readingTicket && alive && !reading().furled && reading().open.waypointId === w.id;
+      await new Promise(requestAnimationFrame);
+      const session = papers[p.id], root = livePlacement();
+      if (!session || !root || !current()) return;
+      const found = resolveWaypoint(props.editor, root, w);
+      if (found.status !== 'Available target' || !found.pk) { props.notify(found.status); return; }
+      const node = session.projection.nodeForPlacement(found.pk);
+      if (!node || !await props.editor.focus.ensureRendered(node.key, current) || !current()) {
+        if (current()) props.notify('Target is unavailable in this reading.');
+        return;
+      }
+      const mount = props.editor.mounts.get(node.key);
+      if (!mount || !local) return;
+      const region = local.getBoundingClientRect(), box = mount.focusElement.getBoundingClientRect();
+      let target = box;
+      if (found.range) {
+        const {start,end} = found.range;
+        const rects = props.editor.measurements.retainedRangeRects(node.key,start,end,
+          props.editor.repository.state.contents[node.contentKey].inlineRevision,box,scale());
+        target = rects[0] ?? box;
+        highlights.replace([{id:w.id,range:props.editor.textRanges.snapshot(node.key,start,end),
+          renderers:[{id:'ribbon',name:'svg-highlight',params:{color:'#e4ba61'}}]}]);
+      }
+      local.scrollTop += (target.top - region.top) / scale() - local.clientHeight / 3;
+      if (focusReading) local.focus({preventScroll:true});
+      clearTimeout(highlightTimer);
+      highlightTimer = window.setTimeout(() => highlights.replace([]), 1400);
+    }
+    createEffect(() => {
+      const conf = reading(), se = papers[p.id], pk = livePlacement();
+      if (!materialPaper() || conf.furled || !se || !pk) return;
+      const id = conf.open.waypointId;
+      const w = id && props.research?.library().waypoint(id);
+      untrack(() => {
+        if (w) { const focus = directVisit; directVisit = false; void visit(w, focus); }
+        else if (conf.open.extent !== undefined || legacyConstrained()) {
+          const frame = requestAnimationFrame(() => { if (local?.isConnected) local.scrollTop = conf === fullReading ?
+            scrollPositions.get(p.id) ?? 0 : conf.open.offset; });
+          onCleanup(() => cancelAnimationFrame(frame));
+        } else if (conf !== fullReading && conf.open.offset) camera(viewport().x, position(s()).y + conf.open.offset);
+      });
+      onCleanup(() => { readingTicket++; highlights.replace([]); });
+    });
+    const materialUsed = createMemo(() => materialPaper() && !!s().exposure);
+    createEffect(() => {
+      if (!materialUsed() || !props.research) return;
+      const lib = props.research.library();
+      untrack(() => { void lib.load().catch(e => { if (alive) props.notify(String(e)); }); });
+    });
     const coordinates = {
       scale: () => (context.coordinates?.scale() ?? 1) * zoom(),
       scaledScrollport: () => (constrained() ? local : port),
@@ -1292,7 +1467,8 @@ export function PopulatedSpace(props: {
         data-note-id={s().note?.noteId}
         data-section={s().section}
         data-continuity-focus={composition?.highlighted(s())}
-        data-mode={s().presentation?.mode}
+        data-mode={s().presentation?.mode} data-exposure={eligible(s()) ? exposureState(s()) : undefined}
+        data-weighted={s().weighted || undefined}
         data-selected={props.active() === p.id}
         data-live={isLive()}
         data-detail={geometric && !mapped() && spatialPaper() ? paperLevel() : undefined}
@@ -1341,16 +1517,17 @@ export function PopulatedSpace(props: {
               ↗
             </button>
           )}
+          <Show when={s().weighted}><button class="material-weight" aria-label="Remove paperweight" title="Position locked · Remove paperweight" onClick={() => runMaterial('weight')}>◆</button></Show>
           <strong>
             {s().type === 'portal' ? props.portalTitle?.(p.id) || 'Portal' : s().note ? 'Margin note' : s().section && composition ? composition.label(s()) : title(ref())}
           </strong>
           <button
-            class="space-grip"
+            class="space-grip" disabled={s().weighted}
             aria-label={s().type === 'portal' ? 'Move Portal' : 'Move Scroll'}
             title="Move scroll · arrow keys move by one grid interval"
             onPointerDown={(e) => {
               select();
-              input.start(e, 'move', p.id);
+              if (!s().weighted) input.start(e, 'move', p.id);
             }}
             onKeyDown={(e) => {
               const d: Record<string, number[]> = {
@@ -1359,7 +1536,7 @@ export function PopulatedSpace(props: {
                 ArrowLeft: [-1, 0],
                 ArrowRight: [1, 0],
               };
-              if (d[e.key]) {
+              if (d[e.key] && !s().weighted) {
                 e.preventDefault();
                 const move = composition?.moveByKeyboard ?? space.move;
                 move(
@@ -1374,11 +1551,11 @@ export function PopulatedSpace(props: {
           </button>
           <Show when={s().type === 'document-scroll'}>
             <button
-              title={constrained() ? 'Unfurl' : 'Constrain'}
-              aria-label={constrained() ? 'Unfurl' : 'Constrain'}
+              title={legacyConstrained() ? 'Unfurl' : 'Constrain'}
+              aria-label={legacyConstrained() ? 'Unfurl' : 'Constrain'}
               onClick={() => transform(p.id, 'toggle')}
             >
-              {constrained() ? '↕' : '↧'}
+              {legacyConstrained() ? '↕' : '↧'}
             </button>
           </Show>
           <div class="scroll-disclosure" data-expanded={menuFor(p.id)}>
@@ -1392,6 +1569,14 @@ export function PopulatedSpace(props: {
             tip={s().section ? 'Restore the original paper before removing this Section.' : 'Close surface'}
             disabled={!!s().section} run={() => removeSurface(p.id)}/>
         </header>
+        <Show when={eligible(s())}>
+          <MaterialTabs editor={props.editor} root={livePlacement()} owner={props.owner} occurrence={p.id}
+            source={ref().resourceId} active={props.active() === p.id} readOnly={props.readOnly(ref().resourceId)}
+            blocked={() => !!composing()}/>
+          <MaterialRibbons points={ribbonsBySource().get(ref().resourceId) ?? []} follow={follow}
+            back={canReturn() ? back : undefined}/>
+        </Show>
+        <Show when={!furled(s()) || previewOpen()}>
         <Show
           when={s().note}
           fallback={
@@ -1440,7 +1625,8 @@ export function PopulatedSpace(props: {
                   }
                 >
                   <div
-                    class="space-local" inert={editingSurface()}
+                    class="space-local" inert={editingSurface()} tabindex="-1" aria-label="Document reading position"
+                    onScroll={e => { if (constrained()) scrollPositions.set(p.id,e.currentTarget.scrollTop); }}
                     ref={(el) => {
                       local = el;
                       if (constrained())
@@ -1506,8 +1692,14 @@ export function PopulatedSpace(props: {
                               ),
                             );
                             onCleanup(() => cancelAnimationFrame(frame));
+                            const partition = composition?.filter(s, session);
+                            const body = (parent: string, keys: readonly string[]) => {
+                              const selected = partition?.(parent, keys) ?? keys;
+                              return eligible(s()) && parent === session.rootKey
+                                ? selected.filter(key => session.projection.node(key)?.viewType !== 'sticky-tab-row-block') : selected;
+                            };
                             return (
-                              <SectionBody.Provider value={composition?.filter(s, session)}>
+                              <SectionBody.Provider value={body}>
                                 <PaperDetailContext.Provider value={geometric ? rendering : undefined}><PaperMargins.Provider value={reportMargins}>
                                   <TransientDocumentView
                                     editor={props.editor}
@@ -1600,6 +1792,11 @@ export function PopulatedSpace(props: {
             </Show>
           )}
         </Show>
+        </Show>
+        <Show when={eligible(s())}>
+          <RolledEdge state={snapshot} extent={visibleExtent} capacity={capacity}
+            scale={scale} allowed={allowed} preview={previewExtent} commit={commitReading} label={title(ref())}/>
+        </Show>
         <button
           class="space-resize"
           aria-label="Resize surface"
@@ -1689,6 +1886,12 @@ export function PopulatedSpace(props: {
                 }}
                 ref={el => queueMicrotask(() => el.querySelector('button')?.focus({preventScroll:true}))}
                 onClick={event => { if ((event.target as Element).closest('button')) chrome.open(''); }}>
+                <Show when={eligible(item())}>
+                  <button onClick={() => materialCommands.get(item().id)?.('toggle')}>{furled(item()) ? 'Restore exposure' : 'Furl surface'}</button>
+                  <button onClick={() => materialCommands.get(item().id)?.('partial')}>Expose a reading window</button>
+                  <button onClick={() => materialCommands.get(item().id)?.('full')}>Expose entire surface</button>
+                  <button onClick={() => materialCommands.get(item().id)?.('weight')}>{item().weighted ? 'Remove paperweight' : 'Apply paperweight'}</button>
+                </Show>
                 <Show when={item().section}><button onClick={()=>startTool('composition')}>Section composition</button></Show>
                 <Show when={item().note?.passageId}><button onClick={()=>void navigatePassage(item())}>Reveal passage</button></Show>
                 <Show when={item().type !== 'portal' && item().type !== 'file-material'}>

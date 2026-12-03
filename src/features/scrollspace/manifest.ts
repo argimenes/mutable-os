@@ -1,3 +1,4 @@
+import { validExposure, type SurfaceExposure } from '../material/exposure.js';
 import { validateComposition, type Composition } from './composition.js';
 import { validateTethers, type Tether } from './tethers.js';
 // Wire format shared by the confined store and the application.
@@ -21,7 +22,7 @@ export type MaterialFormat = typeof materialFormats[number];
 export interface MaterialReference { name: string; format: MaterialFormat; sha256: string }
 export interface SpaceManifest {
   kind: 'mutable-scrollspace';
-  schemaVersion: 2 | 3 | 4 | 5 | 6 | 7 | 8;
+  schemaVersion: 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
   composition?: Composition;
   trailId?: string;
   tethers?: Tether[];
@@ -34,6 +35,8 @@ export interface SpaceManifest {
     type: 'document-scroll' | 'resource-card' | 'sticky-note' | 'portal' | 'file-material';
     portalId?: string;
     section?: string;
+    exposure?: SurfaceExposure;
+    weighted?: boolean;
     note?: StickyPresentation;
     presentation?: { mode: 'unfurled' } | { mode: 'constrained'; height: number };
     ref: string;
@@ -73,7 +76,7 @@ export function decodeSpace(value: unknown): SpaceManifest {
   ]);
   if (
     value.kind !== 'mutable-scrollspace' ||
-    ![1, 2, 3, 4, 5, 6, 7, 8].includes(value.schemaVersion) ||
+    ![1, 2, 3, 4, 5, 6, 7, 8, 9].includes(value.schemaVersion) ||
     (value.trailId !== undefined && (value.schemaVersion < 6 || !name(value.trailId))) ||
     !name(value.spaceId) ||
     !name(value.title)
@@ -123,12 +126,16 @@ export function decodeSpace(value: unknown): SpaceManifest {
       'x',
       'y',
       'width',
+      ...(value.schemaVersion >= 9 && surface.type === 'document-scroll' ? ['exposure', 'weighted'] : []),
       ...(value.schemaVersion >= 7 && surface.type === 'portal' ? ['portalId'] : []),
       ...(value.schemaVersion >= 5 ? ['section'] : []),
       'z',
       ...(value.schemaVersion >= 2 ? ['presentation'] : []),
       ...(value.schemaVersion >= 3 && surface.type === 'sticky-note' ? ['note'] : []),
     ]);
+    if ((surface.exposure !== undefined && !validExposure(surface.exposure)) ||
+        (surface.weighted !== undefined && typeof surface.weighted !== 'boolean'))
+      throw Error('Invalid material presentation.');
     if (files.has(surface.ref) !== (surface.type === 'file-material')) throw Error('Incompatible surface material.');
     if (occurrences.has(surface.id)) throw Error('Duplicate occurrence identity.');
     occurrences.add(surface.id);

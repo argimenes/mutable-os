@@ -61,6 +61,7 @@ export interface GeometryHost {
   records(): Map<string, SpaceSurface>;
   source(s: SpaceSurface): string;
   sectionContains?(s: SpaceSurface, target: {blockId: string; placementId?: string}): boolean;
+  materialRoot?(s: SpaceSurface): string | undefined;
   availability(s: SpaceSurface): string | undefined;
   westMargin(s: SpaceSurface): number;
   watchAnchor(id: string): () => number;
@@ -180,7 +181,7 @@ export function endpointView(h: GeometryHost, endpoint: () => TetherEndpoint) {
   });
   const membership = createMemo(() => {
     const ep = endpoint();
-    return session() && ep.binding === 'logical' && ep.target.kind === 'passage'
+    return (session() || surface()?.exposure?.furled) && ep.binding === 'logical' && ep.target.kind === 'passage'
       ? h.watchAnchor(ep.target.anchorId)
       : undefined;
   });
@@ -215,6 +216,23 @@ export function endpointView(h: GeometryHost, endpoint: () => TetherEndpoint) {
     )
       return { start: p.start as number, end: (p.end as number) + 1 };
   });
+  // A hidden endpoint earns its proxy only after its durable target resolves.
+  const concealed = createMemo(() => {
+    const s = surface(), ep = endpoint();
+    if (!h.editor.features.surfaceExposure || !s?.exposure?.furled || ep.binding !== 'logical' || !('blockId' in ep.target)) return;
+    const pk = h.materialRoot?.(s);
+    if (!pk) return 'Source unavailable';
+    membership()?.();
+    h.editor.projections.values().next().value?.structureVersion();
+    return untrack(() => {
+      const state = h.editor.repository.readState(), root = state.placements[pk];
+      if (!root) return 'Source unavailable';
+      const rows = portalBlockChoices(state,root.contentKey,true), t = ep.target;
+      const found = t.kind === 'passage' ? portalStart(h.editor,rows,{...t,scope:{kind:'passage',anchorId:t.anchorId,excerpt:''}})
+        : t.kind === 'block' && resolvePortalBlock(rows,t);
+      return found ? 'Concealed passage' : 'Missing or ambiguous target';
+    });
+  });
   const inViewport = createMemo(() => {
     const s = surface();
     if (!s || !h.visible().includes(s.id)) return false;
@@ -234,6 +252,7 @@ export function endpointView(h: GeometryHost, endpoint: () => TetherEndpoint) {
     if (issue) return issue;
     if (ep.binding !== 'logical' || !('blockId' in ep.target)) return 'Surface';
     if (s.type === 'resource-card') return 'Passage or block on resource card';
+    if (concealed()) return concealed()!;
     if (!session()) return 'Occurrence unmounted';
     return part() ? 'Text' : 'Missing or ambiguous target';
   });
@@ -257,7 +276,7 @@ export function endpointView(h: GeometryHost, endpoint: () => TetherEndpoint) {
     const width = createMemo(() => {
       const s = surface()!;
       const b = h.bounds(s);
-      return [s.width, b.width, h.westMargin(s), s.presentation?.mode].join('/');
+      return [s.width, b.width, h.westMargin(s), s.presentation?.mode,s.exposure?.open.extent].join('/');
     });
     createEffect(() => {
       width();
@@ -289,7 +308,7 @@ export function endpointView(h: GeometryHost, endpoint: () => TetherEndpoint) {
       const cut = flow.closest<HTMLElement>('.sticky-cut');
       const clip = cut?.closest('[data-finite=true]')
         ? cut
-        : surface()?.presentation?.mode === 'constrained'
+        : surface()?.presentation?.mode === 'constrained' || surface()?.exposure?.open.extent !== undefined
           ? flow.closest<HTMLElement>('.space-local')
           : undefined;
       const fragments = (clip ? rects.map((f) => clippedRect(f, read(clip))).filter((f) => !!f) : rects).map(
@@ -366,7 +385,16 @@ export function endpointView(h: GeometryHost, endpoint: () => TetherEndpoint) {
     () => {
       const status = state(),
         s = surface();
-      if (!s || (status !== 'Surface' && status !== 'Text')) return { status };
+      if (!s) return {status};
+      const ep = endpoint();
+      const clipped = h.editor.features.surfaceExposure && s.exposure?.open.extent !== undefined &&
+        status === 'Text' && ['Block unmounted','Hidden in constrained paper'].includes(local().status) &&
+        ep.binding === 'logical' && part() && (ep.target.kind !== 'passage' || range());
+      if (status === 'Concealed passage' || clipped) {
+        const b = h.bounds(s), origin = h.origin(), x = b.x - origin.x, y = b.y + b.height - origin.y - 8;
+        return {status:'Concealed passage',rect:{left:x,top:y-3,right:x+6,bottom:y+3}};
+      }
+      if (status !== 'Surface' && status !== 'Text') return { status };
       const b = h.bounds(s),
         o = h.origin();
       if (status === 'Surface')

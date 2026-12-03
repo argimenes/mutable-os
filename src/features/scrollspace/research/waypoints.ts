@@ -111,7 +111,7 @@ export function resolveWaypoint(
             p.externalDefinition
           )
             continue;
-          if (found) return { status: 'Deleted or ambiguous target' };
+          if (found) return { status: 'Ambiguous passage target' };
           found = {
             status: p.metadata?.researchWaypoints?.includes(w.id)
               ? 'Available target'
@@ -123,7 +123,7 @@ export function resolveWaypoint(
       }
       if (found) return found;
     }
-    return { status: hint ? 'Missing local marker' : 'Deleted or ambiguous target', pk: hint };
+    return { status: hint ? 'Missing local marker' : 'Missing passage target', pk: hint };
   }
   const pk = targetPlacement(e, root, t);
   return !pk
