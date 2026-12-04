@@ -24,6 +24,7 @@ const id=JSON.parse(initial).resourceId;
 const research=process.env.SPACE_LIFECYCLE_PROOF==='research';
 const tetherReview=process.env.SPACE_LIFECYCLE_PROOF==='tether-review'||research;
 const api=express();api.use(express.json({limit:'32mb'}));
+const serverAudit=process.env.NATIVE_ADMISSION_AUDIT==='1' ? (await import('./native-admission-filesystem.mjs')).observeNativeReads(api) : undefined;
 const entry=`
 import {render} from 'solid-js/web';
 import {createComponent} from 'solid-js';
@@ -35,6 +36,7 @@ import '/src/index.css';import '/src/demo/workspace-demo.css';
 const s=new WorkspaceSession(materializeLocalWorkspace({type:'workspace-block',children:${process.env.SPACE_LIFECYCLE_PROOF ? '[]' : "[{type:'workspace-object-bank-block',children:[]}]"}}),{features:{surfaceExposure:new URLSearchParams(location.search).get('material')!=='off',scrollArrival:${process.env.SPACE_LIFECYCLE_PROOF==='arrival'?"new URLSearchParams(location.search).get('arrival')!=='off'":JSON.stringify(process.env.SCROLL_UI_MODERN==='1')},scrollPortalSurfaces:${process.env.SCROLL_PORTAL_SURFACES!=='0'},scrollGeometricRendering:${process.env.SCROLL_GEOMETRY_BASELINE!=='1'},populatedSpaces:${!!process.env.SPACE_LIFECYCLE_PROOF},nativeKnowledge:${tetherReview},sqliteKnowledge:${tetherReview},compactCanonicalText:true}});
 const e=s.editor,n=nativeDocumentSession(e);
 window.fixture={s,e,n};
+${process.env.NATIVE_ADMISSION_DETAIL ? "window.auditAdmit=(await import('/src/persistence/native-resource.ts')).admitNativeWithResource;" : ""}
 const file=new URLSearchParams(location.search).get('space');
 if(!file && !new URLSearchParams(location.search).has('desktop')){await n.open({folder:'.',filename:'letter.ink'});
 e.commandRegistry.execute('flint.open',{targetKey:s.projection.state.rootKey,args:{documentId:${JSON.stringify(id)}}});}
@@ -45,7 +47,7 @@ render(()=>cav?createComponent(cav.CavernStartup,{children:workspace}):workspace
 if(file)await e.commandRegistry.execute('scrollspace.open',{targetKey:s.projection.state.rootKey,args:{location:{folder:'.',filename:file}}});
 `;
 const production=process.env.MATERIAL_PRODUCTION==='1' ? await (await import('./material-collection-profile.mjs')).productionProof(entry,process.env.MATERIAL_BUILD||path.join(root,'qualification-build')) : undefined;
-const vite=await createServer({plugins:[{name:'space-proof',
+const vite=await createServer({plugins:[...(serverAudit?[(await import('./native-admission-filesystem.mjs')).serverStages]:[]),{name:'space-proof',
   resolveId:id=>id==='/space-proof.js'?'\0space-proof':undefined,load:id=>id==='\0space-proof'?entry:undefined,
   configureServer(server){server.middlewares.use('/api',api);if(production)server.middlewares.use(production);server.middlewares.use(async(req,res,next)=>{
     if(req.url.split('?')[0]!=='/__space')return next();
@@ -80,8 +82,9 @@ try {
   const url='http://127.0.0.1:'+vite.httpServer.address().port+'/__space';
   if(process.env.SPACE_LIFECYCLE_PROOF==='material') {
     const {newSpace}=await vite.ssrLoadModule('/src/features/scrollspace/manifest.ts');
-    const inputs={page,url,root:files,source,output,newSpace,browser};
-    if(process.env.MATERIAL_COLLECTIONS==='desktop') await (await import('./qualify-material-collections.mjs')).qualify(inputs);
+    const inputs={page,url,root:files,source,output,newSpace,browser,serverAudit};
+    if(process.env.NATIVE_ADMISSION_AUDIT==='1') await (await import('./investigate-native-admission.mjs')).qualify(inputs);
+    else if(process.env.MATERIAL_COLLECTIONS==='desktop') await (await import('./qualify-material-collections.mjs')).qualify(inputs);
     else if(process.env.MATERIAL_COLLECTIONS==='matrix') await (await import('./benchmark-material-collections.mjs')).qualify(inputs);
     else if(process.env.MATERIAL_MATRIX === '1') await (await import('./benchmark-material-exposure.mjs')).qualify(inputs);
     else {

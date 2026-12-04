@@ -1,0 +1,29 @@
+[
+ {
+  "repeat": 0,
+  "ms": 2899.800000011921,
+  "handlerInterval": 5.5,
+  "revision": 3,
+  "delta": 1,
+  "inline": true,
+  "label": "Edit Standoff text"
+ },
+ {
+  "repeat": 1,
+  "ms": 2258.300000011921,
+  "handlerInterval": 3,
+  "revision": 3,
+  "delta": 1,
+  "inline": true,
+  "label": "Edit Standoff text"
+ },
+ {
+  "repeat": 2,
+  "ms": 2143.900000035763,
+  "handlerInterval": 1.600000023841858,
+  "revision": 3,
+  "delta": 1,
+  "inline": true,
+  "label": "Edit Standoff text"
+ }
+]

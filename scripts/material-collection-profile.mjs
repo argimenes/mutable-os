@@ -17,8 +17,46 @@ const stages={
   '/rendering/standoff-styles.ts':['compileCellStyleRuns','standoffSvgStyles'],
   '/solid-js/dist/solid.js':['createComputation']
 };
+if(process.env.NATIVE_ADMISSION_AUDIT==='1') Object.assign(stages,{
+  '/solid-js/dist/solid.js':process.env.NATIVE_ADMISSION_REACTIVITY?['createComputation','runComputation']:['createComputation'],
+  '/block-tree/repository.ts':['validateRepository','deriveLocations','planChangedRecords','snapshot','rebuildReferences'],
+  '/block-tree/resource-registration.ts':['validateResourceRegistrations','resourceOwnership'],
+  '/block-tree/undo-storage.ts':['store'],
+  '/history/durable-core.ts':['resourceToRepository'],
+  '/history/stage-c-gates/resource.ts':['validateResource'],
+  '/history/stage-c-gates/portable.ts':['decodeGateDocument'],
+  '/persistence/native-resource.ts':[...stages['/persistence/native-resource.ts'],'validateNativeOwnership','captureNative'],
+  '/persistence/native-session.ts':[...stages['/persistence/native-session.ts'],'checkSelected','bank']
+});
 const profilePlugin={name:'material-stage-durations',enforce:'pre',transform(code,id){
   const names=Object.entries(stages).find(([file])=>id.endsWith(file))?.[1];if(!names)return;
+  if(process.env.NATIVE_ADMISSION_AUDIT==='1' && id.endsWith('/persistence/native-session.ts')){
+    const site='data.resourceId,undefined,expected?.backgroundAdmission';
+    if(!code.includes(site))throw Error('Native admission instrumentation site changed');
+    code=code.replace(site,'data.resourceId,globalThis.admissionTimings,expected?.backgroundAdmission');
+  }
+  if(process.env.NATIVE_ADMISSION_DETAIL && id.endsWith('/history/stage-c-gates/portable.ts')){
+    const mark=name=>"if(timings){timings['detail."+name+"']=performance.now()-auditMark;auditMark=performance.now();}";
+    const first='  assertPortableJson(document);';
+    const start=code.indexOf(first,code.indexOf('export function decodeGateDocument'));
+    if(start<0)throw Error('Missing portable decoder probe site');
+    let tail=code.slice(start);
+    for(const [needle,replacement] of [
+      [first,'let auditMark=performance.now();'+first+mark('portableJson')],
+      ['  const contents:',mark('compactEligibility')+'  const contents:'],
+      ['  const edge =',mark('identityAndProperties')+'  const edge ='],
+      ["  stage('canonicalConstruction');",mark('recordAndEdgeConstruction')+"  stage('canonicalConstruction');"]
+    ]){if(!tail.includes(needle))throw Error(needle);tail=tail.replace(needle,replacement);}
+    code=code.slice(0,start)+tail;
+  }
+  if(process.env.NATIVE_ADMISSION_DETAIL && id.endsWith('/persistence/native-resource.ts')){
+    for(const [needle,extra] of [
+      ['  const workspace = before.contents','let auditMark=performance.now();'],
+      ['  const ids = new Set(Object.values(before.contents)',"if(timings){timings['detail.bankAndResourceIdentity']=performance.now()-auditMark;auditMark=performance.now();}"],
+      ['  const bindings = [];',"if(timings){timings['detail.collisionsAndCombinedTables']=performance.now()-auditMark;auditMark=performance.now();}"],
+      ["  stage('identityAndBindings');","if(timings)timings['detail.externalBindings']=performance.now()-auditMark;"]
+    ]){if(!code.includes(needle))throw Error(needle);code=code.replace(needle,extra+needle);}
+  }
   const tree=ts.createSourceFile(id,code,ts.ScriptTarget.Latest,true,id.endsWith('.tsx')?ts.ScriptKind.TSX:ts.ScriptKind.TS);
   const inserts=[];
   function visit(n) {

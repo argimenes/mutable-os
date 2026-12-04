@@ -1,0 +1,71 @@
+
+ RUN  v2.1.9 /Users/iianneill/Documents/GitHub/speedy-ts-reactive
+
+ ✓ server/space-source-inventory.test.mjs (3 tests) 95ms
+ ✓ src/persistence/native-resource.test.ts (17 tests) 208ms
+ ✓ src/persistence/compact-native.test.ts (11 tests) 143ms
+ ❯ src/qualification/native-b1/owned-resources.test.ts (10 tests | 1 failed) 509ms
+   × B1.2 owned resources and non-owning storage > opens B independently, shares ordinary editing/history across disposable occurrences, then reunites A 34ms
+     → expected +0 to be 22 // Object.is equality
+ ✓ server/native-document-store.test.mjs (27 tests) 2750ms
+ ❯ src/persistence/native-admission-performance.test.tsx (7 tests | 1 failed) 1244ms
+   × finds the enclosing Page without enumerating the projected Cell table and retains inline-Cell exclusion 283ms
+     → expected 'node:1535d7d5-3c3d-4985-8dbb-cb236b33…' to be undefined
+   ✓ publishes a complete admission once without an unrelated projection rebuild, and preserves Undo/Redo 751ms
+ ❯ src/persistence/native-session.test.ts (22 tests | 1 failed) 23138ms
+   ✓ does not refresh a stale client baseline after a rejected Save or Open 363ms
+   ✓ compact native recovery preserves newer edits and rejects a stale client baseline 320ms
+   × full Flint defaults to compact native open, typing, undo/redo, manual save, close and reopen 20009ms
+     → Test timed out in 20000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/persistence/native-admission-performance.test.tsx > finds the enclosing Page without enumerating the projected Cell table and retains inline-Cell exclusion
+AssertionError: expected 'node:1535d7d5-3c3d-4985-8dbb-cb236b33…' to be undefined
+
+- Expected: 
+undefined
+
++ Received: 
+"node:1535d7d5-3c3d-4985-8dbb-cb236b337ec5"
+
+ ❯ src/persistence/native-admission-performance.test.tsx:25:54
+     23|   vi.spyOn(Object, 'values').mockImplementation((table: any) => { if (…
+     24|   for (let i = 0; i < 20; i++) expect(pageForNode(editor, text.key)).t…
+     25|   expect(pageForNode(editor, text.inlineContent[0])).toBeUndefined();
+       |                                                      ^
+     26|   expect(scans).toBe(0);
+     27| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/persistence/native-session.test.ts > full Flint defaults to compact native open, typing, undo/redo, manual save, close and reopen
+Error: Test timed out in 20000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/qualification/native-b1/owned-resources.test.ts > B1.2 owned resources and non-owning storage > opens B independently, shares ordinary editing/history across disposable occurrences, then reunites A
+AssertionError: expected +0 to be 22 // Object.is equality
+
+- Expected
++ Received
+
+- 22
++ 0
+
+ ❯ src/qualification/native-b1/owned-resources.test.ts:72:55
+     70|     expect(text.key).not.toBe(other.key); expect(text.contentKey).toBe…
+     71|     h.editor.commands.replaceInlineRange(text.key, 0, 0, "Independent …
+     72|     expect(two.node(other.key)!.inlineContent.length).toBe("Independen…
+       |                                                       ^
+     73|     h.load(files.a); h.load(files.c);
+     74|     expect(nativeText(h.capture("a"))).not.toContain("Independent");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+ Test Files  3 failed | 4 passed (7)
+      Tests  3 failed | 94 passed (97)
+   Start at  10:05:46
+   Duration  27.69s (transform 17.41s, setup 0ms, collect 12.13s, tests 28.09s, environment 7.23s, prepare 737ms)
+

@@ -1,0 +1,20 @@
+
+ RUN  v2.1.9 /Users/iianneill/Documents/GitHub/speedy-ts-reactive
+
+ ❯ src/persistence/native-session.test.ts (22 tests | 1 failed | 21 skipped) 20008ms
+   × full Flint defaults to compact native open, typing, undo/redo, manual save, close and reopen 20007ms
+     → Test timed out in 20000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/persistence/native-session.test.ts > full Flint defaults to compact native open, typing, undo/redo, manual save, close and reopen
+Error: Test timed out in 20000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 21 skipped (22)
+   Start at  10:06:37
+   Duration  26.24s (transform 16.17s, setup 0ms, collect 4.90s, tests 20.01s, environment 637ms, prepare 55ms)
+

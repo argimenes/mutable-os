@@ -1,0 +1,3161 @@
+{
+ "runs": [
+  {
+   "repeat": 0,
+   "cold": {
+    "functions": {
+     "createComputation": {
+      "calls": 11648,
+      "ms": 3.4999999403953552
+     },
+     "naturalHeight": {
+      "calls": 11,
+      "ms": 0
+     },
+     "readTabInventory": {
+      "calls": 2,
+      "ms": 0.5999999642372131
+     },
+     "MaterialTabs": {
+      "calls": 1,
+      "ms": 0.10000002384185791
+     },
+     "RolledEdge": {
+      "calls": 1,
+      "ms": 0
+     },
+     "checkSelected": {
+      "calls": 1,
+      "ms": 19.900000035762787
+     },
+     "bank": {
+      "calls": 1,
+      "ms": 0
+     },
+     "parseNativeEnvelope": {
+      "calls": 1,
+      "ms": 83.10000002384186
+     },
+     "validateResource": {
+      "calls": 1,
+      "ms": 6.599999964237213
+     },
+     "decodeGateDocument": {
+      "calls": 1,
+      "ms": 327.89999997615814
+     },
+     "validateNativeOwnership": {
+      "calls": 1,
+      "ms": 2.200000047683716
+     },
+     "decodeNative": {
+      "calls": 1,
+      "ms": 413.80000001192093
+     },
+     "resourceToRepository": {
+      "calls": 1,
+      "ms": 39.39999997615814
+     },
+     "deriveLocations": {
+      "calls": 2,
+      "ms": 3.100000023841858
+     },
+     "resourceOwnership": {
+      "calls": 1,
+      "ms": 0.699999988079071
+     },
+     "validateResourceRegistrations": {
+      "calls": 1,
+      "ms": 1.0999999642372131
+     },
+     "validateRepository": {
+      "calls": 1,
+      "ms": 5
+     },
+     "planChangedRecords": {
+      "calls": 1,
+      "ms": 44.5
+     },
+     "rebuildReferences": {
+      "calls": 1,
+      "ms": 1.800000011920929
+     },
+     "store": {
+      "calls": 1,
+      "ms": 33.59999996423721
+     },
+     "build": {
+      "calls": 2,
+      "ms": 59.40000003576279
+     },
+     "admitNativeWithResource": {
+      "calls": 1,
+      "ms": 706.3000000119209
+     },
+     "bind": {
+      "calls": 1,
+      "ms": 0.19999998807907104
+     },
+     "openResource": {
+      "calls": 1,
+      "ms": 1566.199999988079
+     },
+     "compileCellStyleRuns": {
+      "calls": 21,
+      "ms": 0.30000001192092896
+     },
+     "NativeStandoffEditorView": {
+      "calls": 21,
+      "ms": 123.59999996423721
+     },
+     "StandoffEditorView": {
+      "calls": 21,
+      "ms": 124.89999997615814
+     },
+     "standoffSvgStyles": {
+      "calls": 26,
+      "ms": 0.2999998927116394
+     }
+    },
+    "stages": {
+     "nativeWireParsing": 83.19999998807907,
+     "detail.portableJson": 41.09999996423721,
+     "detail.compactEligibility": 88.60000002384186,
+     "detail.identityAndProperties": 87.29999995231628,
+     "detail.recordAndEdgeConstruction": 93.89999997615814,
+     "canonicalConstruction": 311.0999999642372,
+     "canonicalGraphValidation": 6.800000011920929,
+     "canonicalFreeze": 10,
+     "nativeOwnershipValidation": 2.400000035762787,
+     "nativeDecodeAndValidation": 413.9000000357628,
+     "canonicalStaging": 39.5,
+     "detail.bankAndResourceIdentity": 0.09999996423721313,
+     "detail.collisionsAndCombinedTables": 8.800000011920929,
+     "detail.externalBindings": 0,
+     "identityAndBindings": 8.899999976158142,
+     "commit.classification": 3.5,
+     "commit.beforeObservers": 0,
+     "plan.tableCopy": 0,
+     "plan.inverseAndApply": 39.5,
+     "plan.validation": 5,
+     "commit.planning": 44.5,
+     "commit.revisionComparison": 0.19999998807907104,
+     "commit.blockIdentity": 0,
+     "commit.prepareCapture": 1.100000023841858,
+     "commit.changePreparation": 0.699999988079071,
+     "count.publications": 1,
+     "count.changeObservers": 19,
+     "count.snapshotObservers": 0,
+     "count.captureObservers": 0,
+     "count.previousContents": 1003,
+     "count.repositoryContentsBefore": 3,
+     "count.repositoryContentsAfter": 1005,
+     "count.repositoryPlacementsAfter": 1005,
+     "commit.diagnosticCounts": 0,
+     "count.recordStoreWrites": 2005,
+     "commit.publishRecords": 63.5,
+     "commit.indexes": 3.600000023841858,
+     "commit.history": 33.59999996423721,
+     "commit.captureDelivery": 0,
+     "commit.snapshotObservers": 0,
+     "commit.annotationOrigins": 0.6000000238418579,
+     "observer.0": 0.30000001192092896,
+     "observer.1": 0.8999999761581421,
+     "observer.2": 0.6000000238418579,
+     "observer.3": 0.2999999523162842,
+     "observer.4": 0.9000000357627869,
+     "observer.5": 0.8999999761581421,
+     "observer.6": 0.19999998807907104,
+     "observer.7": 3,
+     "observer.8": 0.30000001192092896,
+     "observer.9": 0.19999998807907104,
+     "observer.10": 0.30000001192092896,
+     "observer.11": 0.19999998807907104,
+     "observer.12": 0.30000001192092896,
+     "observer.13": 0.19999998807907104,
+     "observer.14": 0.20000004768371582,
+     "observer.15": 82.79999995231628,
+     "observer.16": 0.5,
+     "observer.17": 0.30000001192092896,
+     "observer.18": 0.30000001192092896,
+     "commit.changeObservers": 92.69999998807907,
+     "commit.reactiveFlush": 0,
+     "repositoryCommit": 244
+    },
+    "server": [
+     {
+      "url": "/scrollspace/list",
+      "io": {
+       "stat letters": {
+        "calls": 1,
+        "ms": 0.22154200000022684,
+        "bytes": 0,
+        "missing": 0
+       },
+       "readdir letters": {
+        "calls": 1,
+        "ms": 0.9337919999998121,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat Admission.scroll": {
+        "calls": 1,
+        "ms": 0.050957999999809545,
+        "bytes": 0,
+        "missing": 0
+       },
+       "readFile Admission.scroll": {
+        "calls": 1,
+        "ms": 0.21320899999955145,
+        "bytes": 530,
+        "missing": 0
+       }
+      },
+      "functions": {},
+      "ms": 2.5469169999996666,
+      "status": 200
+     },
+     {
+      "url": "/scrollspace/open",
+      "io": {
+       "stat letters": {
+        "calls": 1,
+        "ms": 0.03445899999951507,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat Admission.scroll": {
+        "calls": 1,
+        "ms": 0.03529100000014296,
+        "bytes": 0,
+        "missing": 0
+       },
+       "readFile Admission.scroll": {
+        "calls": 1,
+        "ms": 0.21229099999982282,
+        "bytes": 530,
+        "missing": 0
+       }
+      },
+      "functions": {},
+      "ms": 1.0922080000000278,
+      "status": 200
+     },
+     {
+      "url": "/native/vault/discover",
+      "io": {
+       "lstat mutable-space-0973eg": {
+        "calls": 15,
+        "ms": 2.5281680000007327,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat letters": {
+        "calls": 19,
+        "ms": 1.5658750000011423,
+        "bytes": 0,
+        "missing": 0
+       },
+       "readdir letters": {
+        "calls": 2,
+        "ms": 0.3463739999997415,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat letter.ink": {
+        "calls": 3,
+        "ms": 0.3260820000004969,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat m100.ink": {
+        "calls": 3,
+        "ms": 0.3578750000006039,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat m1000.ink": {
+        "calls": 3,
+        "ms": 0.3315410000004704,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat m5000.ink": {
+        "calls": 3,
+        "ms": 0.3373750000000655,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat n10.ink": {
+        "calls": 3,
+        "ms": 0.4618749999999636,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat n100.ink": {
+        "calls": 3,
+        "ms": 0.467583999999988,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat n1000.ink": {
+        "calls": 3,
+        "ms": 0.46266600000035396,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat n5000.ink": {
+        "calls": 3,
+        "ms": 0.45649999999932334,
+        "bytes": 0,
+        "missing": 0
+       },
+       "open letter.ink": {
+        "calls": 1,
+        "ms": 0.2992920000006052,
+        "bytes": 0,
+        "missing": 0
+       },
+       "open m100.ink": {
+        "calls": 1,
+        "ms": 0.4263329999994312,
+        "bytes": 0,
+        "missing": 0
+       },
+       "open m1000.ink": {
+        "calls": 1,
+        "ms": 0.3951250000000073,
+        "bytes": 0,
+        "missing": 0
+       },
+       "open m5000.ink": {
+        "calls": 1,
+        "ms": 0.3301659999997355,
+        "bytes": 0,
+        "missing": 0
+       },
+       "open n10.ink": {
+        "calls": 1,
+        "ms": 0.27087500000016007,
+        "bytes": 0,
+        "missing": 0
+       },
+       "open n100.ink": {
+        "calls": 1,
+        "ms": 0.25929200000064156,
+        "bytes": 0,
+        "missing": 0
+       },
+       "open n1000.ink": {
+        "calls": 1,
+        "ms": 0.2650839999996606,
+        "bytes": 0,
+        "missing": 0
+       },
+       "open n5000.ink": {
+        "calls": 1,
+        "ms": 0.2319999999999709,
+        "bytes": 0,
+        "missing": 0
+       },
+       "readFile letter.ink": {
+        "calls": 1,
+        "ms": 2.1295000000000073,
+        "bytes": 20329,
+        "missing": 0
+       },
+       "readFile m1000.ink": {
+        "calls": 1,
+        "ms": 32.575417000000016,
+        "bytes": 4633627,
+        "missing": 0
+       },
+       "readFile m100.ink": {
+        "calls": 1,
+        "ms": 2.1287920000004306,
+        "bytes": 463927,
+        "missing": 0
+       },
+       "readFile m5000.ink": {
+        "calls": 1,
+        "ms": 417.2440409999999,
+        "bytes": 8675627,
+        "missing": 0
+       },
+       "readFile n10.ink": {
+        "calls": 1,
+        "ms": 2.1106669999999212,
+        "bytes": 46957,
+        "missing": 0
+       },
+       "readFile n100.ink": {
+        "calls": 1,
+        "ms": 2.2364580000003116,
+        "bytes": 463927,
+        "missing": 0
+       },
+       "readFile n5000.ink": {
+        "calls": 1,
+        "ms": 235.1981249999999,
+        "bytes": 8675627,
+        "missing": 0
+       },
+       "readFile n1000.ink": {
+        "calls": 1,
+        "ms": 32.4180409999999,
+        "bytes": 4633627,
+        "missing": 0
+       },
+       "lstat .mutable": {
+        "calls": 1,
+        "ms": 0.10895799999980227,
+        "bytes": 0,
+        "missing": 1
+       }
+      },
+      "functions": {
+       "parseNativeEnvelope": {
+        "ms": 573.973708999999,
+        "calls": 8
+       }
+      },
+      "ms": 607.0690420000001,
+      "status": 200
+     },
+     {
+      "url": "/native/open",
+      "io": {
+       "lstat .mutable-relocations": {
+        "calls": 2,
+        "ms": 0.159709000001385,
+        "bytes": 0,
+        "missing": 2
+       },
+       "lstat mutable-space-0973eg": {
+        "calls": 2,
+        "ms": 0.3457090000001699,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat letters": {
+        "calls": 2,
+        "ms": 0.07608300000083545,
+        "bytes": 0,
+        "missing": 0
+       },
+       "stat letters": {
+        "calls": 2,
+        "ms": 0.07566599999972823,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat n1000.ink": {
+        "calls": 3,
+        "ms": 0.11337600000115344,
+        "bytes": 0,
+        "missing": 0
+       },
+       "readFile n1000.ink": {
+        "calls": 3,
+        "ms": 3.0245820000000094,
+        "bytes": 13900881,
+        "missing": 0
+       },
+       "lstat .mutable-pair-c48d8ac5b77ef221fe708c0d0498d6e5fda4768f161e18a41f81b95c0b4ed918": {
+        "calls": 1,
+        "ms": 0.2775000000001455,
+        "bytes": 0,
+        "missing": 1
+       },
+       "lstat n1000.ink.md": {
+        "calls": 2,
+        "ms": 0.13683399999990797,
+        "bytes": 0,
+        "missing": 2
+       },
+       "readFile pending.json": {
+        "calls": 1,
+        "ms": 0.06666700000005221,
+        "bytes": 0,
+        "missing": 1
+       },
+       "readFile receipt.json": {
+        "calls": 2,
+        "ms": 0.12691699999959383,
+        "bytes": 0,
+        "missing": 2
+       }
+      },
+      "functions": {
+       "parseNativeEnvelope": {
+        "ms": 202.34749999999985,
+        "calls": 2
+       },
+       "validateResource": {
+        "ms": 8.530749999999898,
+        "calls": 1
+       },
+       "decodeGateDocument": {
+        "ms": 511.25937499999964,
+        "calls": 1
+       },
+       "validateNativeOwnership": {
+        "ms": 2.6210829999999987,
+        "calls": 1
+       },
+       "decodeNative": {
+        "ms": 618.4041660000003,
+        "calls": 1
+       },
+       "prepareLightweightFacts": {
+        "ms": 726.2534169999999,
+        "calls": 1
+       }
+      },
+      "ms": 790.7241670000003,
+      "status": 200
+     }
+    ],
+    "http": [
+     {
+      "path": "/api/scrollspace/list",
+      "ms": 3.873,
+      "bytes": 219
+     },
+     {
+      "path": "/api/scrollspace/open",
+      "ms": 2.159,
+      "bytes": 641
+     },
+     {
+      "path": "/api/native/vault/discover",
+      "ms": 609.175,
+      "bytes": 253
+     },
+     {
+      "path": "/api/native/open",
+      "ms": 793.407,
+      "bytes": 5154967
+     }
+    ],
+    "subscribers": [
+     {
+      "projection": false,
+      "preview": "o=>{if(!(o.residentPayload||!this.residents.size))for(const a of o.previousContents.keys()){const l=this.residents.get(a);if(!l?.attemp"
+     },
+     {
+      "projection": false,
+      "preview": "n=>{if(this.rules.size)for(const i of n.previousContents.keys()){const r=e.readState().contents[i],s=this.roots.has(i),o=!!r&&this.matc"
+     },
+     {
+      "projection": false,
+      "preview": "n=>{for(const[i,r]of n.previousContents){const s=this.entries.get(i);if(!s||n.residentPayload&&!n.annotationOrigins?.has(i))continue;co"
+     },
+     {
+      "projection": false,
+      "preview": "n=>{for(const[i]of n.previousContents){const r=this.graphs.get(i);if(!r)continue;const s=e.repository.readState().contents[i];if(!s){r."
+     },
+     {
+      "projection": false,
+      "preview": "i=>{const r=s=>{this.epochs.set(s,++this.clock),this.sources.delete(s),this.results.delete(s)};if(i.inlineOwner)r(i.inlineOwner);else f"
+     },
+     {
+      "projection": false,
+      "preview": "n=>{if(!n.taskStateOwner){if(n.inlineOwner)e.decorations.invalidateContent(n.inlineOwner),e.minimap.invalidateContent(n.inlineOwner);el"
+     },
+     {
+      "projection": false,
+      "preview": "l=>{if(!l.commit)return;const c=l.commit.cause,d=t.repository.state.revision;if(c?.kind===\"undo\"||c?.kind===\"redo\"){const h=e.get(c.sou"
+     },
+     {
+      "projection": false,
+      "preview": "({label:c,previousContents:d})=>{const u=this.caretModes.focusedNode(),h=u&&this.node(u);h&&d.has(h.contentKey)&&(this.measurements.rel"
+     },
+     {
+      "projection": false,
+      "preview": "()=>{queueMicrotask(()=>this.overlays.closeMissingOwners(c=>!!this.node(c))),this.blockSelection.state.items.length&&queueMicrotask(()="
+     },
+     {
+      "projection": false,
+      "preview": "r=>{const s=u=>r.resourceProvenanceChanged||!r.resourceIds||r.resourceIds.includes(u),o=r.structural?.tabOrientationOwner??r.structural"
+     },
+     {
+      "projection": false,
+      "preview": "v=>{if(!(v.inlineOwner||v.split||v.childrenOwner||v.listWrap)){for(const[w,x]of m)t.repository.state.placements[x.placement]||(m.delete"
+     },
+     {
+      "projection": false,
+      "preview": "v=>{if(!(v.inlineOwner||v.split||v.childrenOwner||v.listWrap)){for(const[w,x]of m)t.repository.state.placements[x.placement]||(m.delete"
+     },
+     {
+      "projection": false,
+      "preview": "a=>{if(!(a.inlineOwner||a.split||a.childrenOwner||a.listWrap))for(const l of a.previousContents.values())l?.viewType===zS&&!t.repositor"
+     },
+     {
+      "projection": false,
+      "preview": "v=>{if(!(v.inlineOwner||v.split||v.childrenOwner||v.listWrap)){for(const[w,x]of m)t.repository.state.placements[x.placement]||(m.delete"
+     },
+     {
+      "projection": false,
+      "preview": "()=>{if(r)return;const A=o,P=A?.source;A&&queueMicrotask(()=>{o===A&&A.source===P&&!m(P)&&(i?A.fail(\"The source changed in another view"
+     },
+     {
+      "projection": true,
+      "preview": "h=>{if(!e.readState().placements[this.rootPlacementKey]){this.unregister(),this.setState(Vr({rootKey:this.state.rootKey,nodes:{},revisi"
+     },
+     {
+      "projection": false,
+      "preview": "r=>{if(!r.inlineOwner)for(const[s,o]of r.previousContents){const a=this.editor.repository.state.contents[s],l=c=>c&&JSON.stringify([c.v"
+     },
+     {
+      "projection": false,
+      "preview": "i=>{if(!(!e.size||i.residentPayload&&!i.annotationOrigins?.size))for(const[r,s]of i.previousContents){let o=function(l,c){if(Array.isAr"
+     },
+     {
+      "projection": false,
+      "preview": "u=>{if(!r||u.inlineOwner||u.residentPayload)return;const h=t.readState(),f=u.previousContents;(s&&f.has(s)||u.changedPlacements?.some(p"
+     },
+     {
+      "projection": true,
+      "preview": "h=>{if(!e.readState().placements[this.rootPlacementKey]){this.unregister(),this.setState(Vr({rootKey:this.state.rootKey,nodes:{},revisi"
+     }
+    ]
+   },
+   "bound": {
+    "functions": {
+     "openResource": {
+      "calls": 1,
+      "ms": 810
+     }
+    },
+    "stages": {},
+    "before": {
+     "C": 1005,
+     "P": 1005,
+     "bank": true,
+     "sessions": 1,
+     "views": 2
+    },
+    "after": {
+     "C": 1005,
+     "P": 1005,
+     "bank": true,
+     "sessions": 1,
+     "views": 2
+    },
+    "server": [
+     {
+      "url": "/native/open",
+      "io": {
+       "lstat .mutable-relocations": {
+        "calls": 2,
+        "ms": 0.14104199999928824,
+        "bytes": 0,
+        "missing": 2
+       },
+       "lstat mutable-space-0973eg": {
+        "calls": 2,
+        "ms": 0.18962499999906868,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat letters": {
+        "calls": 2,
+        "ms": 0.07325000000128057,
+        "bytes": 0,
+        "missing": 0
+       },
+       "stat letters": {
+        "calls": 2,
+        "ms": 0.0680419999989681,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat n1000.ink": {
+        "calls": 3,
+        "ms": 0.09579099999791651,
+        "bytes": 0,
+        "missing": 0
+       },
+       "readFile n1000.ink": {
+        "calls": 3,
+        "ms": 3.127667000002475,
+        "bytes": 13900881,
+        "missing": 0
+       },
+       "lstat .mutable-pair-c48d8ac5b77ef221fe708c0d0498d6e5fda4768f161e18a41f81b95c0b4ed918": {
+        "calls": 1,
+        "ms": 0.08062500000050932,
+        "bytes": 0,
+        "missing": 1
+       },
+       "lstat n1000.ink.md": {
+        "calls": 2,
+        "ms": 0.1856260000004113,
+        "bytes": 0,
+        "missing": 2
+       },
+       "readFile pending.json": {
+        "calls": 1,
+        "ms": 0.05708300000151212,
+        "bytes": 0,
+        "missing": 1
+       },
+       "readFile receipt.json": {
+        "calls": 2,
+        "ms": 0.1570000000010623,
+        "bytes": 0,
+        "missing": 2
+       }
+      },
+      "functions": {
+       "parseNativeEnvelope": {
+        "ms": 191.53216599999905,
+        "calls": 2
+       },
+       "validateResource": {
+        "ms": 7.053040999999212,
+        "calls": 1
+       },
+       "decodeGateDocument": {
+        "ms": 497.0462090000001,
+        "calls": 1
+       },
+       "validateNativeOwnership": {
+        "ms": 2.065459000001283,
+        "calls": 1
+       },
+       "decodeNative": {
+        "ms": 582.0647499999995,
+        "calls": 1
+       },
+       "prepareLightweightFacts": {
+        "ms": 702.6557080000002,
+        "calls": 1
+       }
+      },
+      "ms": 764.8741249999985,
+      "status": 200
+     }
+    ]
+   },
+   "crossSpace": {
+    "functions": {
+     "createComputation": {
+      "calls": 11498,
+      "ms": 3.400000035762787
+     },
+     "naturalHeight": {
+      "calls": 9,
+      "ms": 0.19999998807907104
+     },
+     "readTabInventory": {
+      "calls": 2,
+      "ms": 0.5
+     },
+     "MaterialTabs": {
+      "calls": 1,
+      "ms": 0.10000002384185791
+     },
+     "RolledEdge": {
+      "calls": 1,
+      "ms": 0
+     },
+     "checkSelected": {
+      "calls": 1,
+      "ms": 21.19999998807907
+     },
+     "build": {
+      "calls": 1,
+      "ms": 28.099999964237213
+     },
+     "compileCellStyleRuns": {
+      "calls": 21,
+      "ms": 0
+     },
+     "NativeStandoffEditorView": {
+      "calls": 21,
+      "ms": 117.90000033378601
+     },
+     "StandoffEditorView": {
+      "calls": 21,
+      "ms": 118.30000025033951
+     },
+     "standoffSvgStyles": {
+      "calls": 26,
+      "ms": 0
+     }
+    },
+    "stages": {},
+    "after": {
+     "C": 1005,
+     "P": 1005,
+     "bank": true,
+     "sessions": 1,
+     "views": 2
+    },
+    "server": [
+     {
+      "url": "/scrollspace/list",
+      "io": {
+       "stat letters": {
+        "calls": 1,
+        "ms": 0.03733299999839801,
+        "bytes": 0,
+        "missing": 0
+       },
+       "readdir letters": {
+        "calls": 1,
+        "ms": 0.14650000000074215,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat Admission.scroll": {
+        "calls": 1,
+        "ms": 0.029416999999739346,
+        "bytes": 0,
+        "missing": 0
+       },
+       "readFile Admission.scroll": {
+        "calls": 1,
+        "ms": 0.1416669999998703,
+        "bytes": 530,
+        "missing": 0
+       },
+       "lstat Occurrence0.scroll": {
+        "calls": 1,
+        "ms": 0.03129099999932805,
+        "bytes": 0,
+        "missing": 0
+       },
+       "readFile Occurrence0.scroll": {
+        "calls": 1,
+        "ms": 0.13445900000078836,
+        "bytes": 532,
+        "missing": 0
+       }
+      },
+      "functions": {},
+      "ms": 1.9240840000002208,
+      "status": 200
+     },
+     {
+      "url": "/scrollspace/open",
+      "io": {
+       "stat letters": {
+        "calls": 1,
+        "ms": 0.04387499999938882,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat Occurrence0.scroll": {
+        "calls": 1,
+        "ms": 0.035125000000334694,
+        "bytes": 0,
+        "missing": 0
+       },
+       "readFile Occurrence0.scroll": {
+        "calls": 1,
+        "ms": 0.22149999999965075,
+        "bytes": 532,
+        "missing": 0
+       }
+      },
+      "functions": {},
+      "ms": 1.1363339999988966,
+      "status": 200
+     },
+     {
+      "url": "/native/vault/discover",
+      "io": {
+       "lstat mutable-space-0973eg": {
+        "calls": 7,
+        "ms": 0.5809989999997924,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat letters": {
+        "calls": 11,
+        "ms": 0.8274600000004284,
+        "bytes": 0,
+        "missing": 0
+       },
+       "readdir letters": {
+        "calls": 2,
+        "ms": 0.5732919999991282,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat letter.ink": {
+        "calls": 2,
+        "ms": 0.2109999999993306,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat m100.ink": {
+        "calls": 2,
+        "ms": 0.20058400000198162,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat m1000.ink": {
+        "calls": 2,
+        "ms": 0.1875,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat m5000.ink": {
+        "calls": 2,
+        "ms": 0.17041600000084145,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat n10.ink": {
+        "calls": 2,
+        "ms": 0.16366699999889534,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat n100.ink": {
+        "calls": 2,
+        "ms": 0.14545899999939138,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat n1000.ink": {
+        "calls": 2,
+        "ms": 0.13149999999950523,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat n5000.ink": {
+        "calls": 2,
+        "ms": 0.10537400000248454,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat .mutable": {
+        "calls": 1,
+        "ms": 0.09262500000113505,
+        "bytes": 0,
+        "missing": 1
+       }
+      },
+      "functions": {},
+      "ms": 3.1153749999994034,
+      "status": 200
+     },
+     {
+      "url": "/native/open",
+      "io": {
+       "lstat .mutable-relocations": {
+        "calls": 2,
+        "ms": 0.26604199999928824,
+        "bytes": 0,
+        "missing": 2
+       },
+       "lstat mutable-space-0973eg": {
+        "calls": 2,
+        "ms": 0.14012499999989814,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat letters": {
+        "calls": 2,
+        "ms": 0.11583199999950011,
+        "bytes": 0,
+        "missing": 0
+       },
+       "stat letters": {
+        "calls": 2,
+        "ms": 0.07245900000089023,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat n1000.ink": {
+        "calls": 3,
+        "ms": 0.13541699999950652,
+        "bytes": 0,
+        "missing": 0
+       },
+       "readFile n1000.ink": {
+        "calls": 3,
+        "ms": 3.2231679999986227,
+        "bytes": 13900881,
+        "missing": 0
+       },
+       "lstat .mutable-pair-c48d8ac5b77ef221fe708c0d0498d6e5fda4768f161e18a41f81b95c0b4ed918": {
+        "calls": 1,
+        "ms": 0.09741600000052131,
+        "bytes": 0,
+        "missing": 1
+       },
+       "lstat n1000.ink.md": {
+        "calls": 2,
+        "ms": 0.13424899999881745,
+        "bytes": 0,
+        "missing": 2
+       },
+       "readFile pending.json": {
+        "calls": 1,
+        "ms": 0.07775000000037835,
+        "bytes": 0,
+        "missing": 1
+       },
+       "readFile receipt.json": {
+        "calls": 2,
+        "ms": 0.1545829999995476,
+        "bytes": 0,
+        "missing": 2
+       }
+      },
+      "functions": {
+       "parseNativeEnvelope": {
+        "ms": 176.51891700000124,
+        "calls": 2
+       },
+       "validateResource": {
+        "ms": 6.070332999999664,
+        "calls": 1
+       },
+       "decodeGateDocument": {
+        "ms": 494.66229099999873,
+        "calls": 1
+       },
+       "validateNativeOwnership": {
+        "ms": 1.361624999999549,
+        "calls": 1
+       },
+       "decodeNative": {
+        "ms": 578.1164170000011,
+        "calls": 1
+       },
+       "prepareLightweightFacts": {
+        "ms": 681.6986660000002,
+        "calls": 1
+       }
+      },
+      "ms": 742.3728329999994,
+      "status": 200
+     }
+    ]
+   },
+   "fallback": {
+    "reused": true,
+    "members": 11,
+    "functions": {
+     "parseNativeEnvelope": {
+      "calls": 1,
+      "ms": 0.699999988079071
+     },
+     "validateResource": {
+      "calls": 4,
+      "ms": 0.5000000596046448
+     },
+     "decodeGateDocument": {
+      "calls": 1,
+      "ms": 3.700000047683716
+     },
+     "validateNativeOwnership": {
+      "calls": 1,
+      "ms": 0.09999996423721313
+     },
+     "decodeNative": {
+      "calls": 1,
+      "ms": 4.5
+     },
+     "resourceToRepository": {
+      "calls": 1,
+      "ms": 0.30000001192092896
+     },
+     "resourceOwnership": {
+      "calls": 1,
+      "ms": 0.699999988079071
+     },
+     "captureNative": {
+      "calls": 1,
+      "ms": 4
+     },
+     "admitNativeWithResource": {
+      "calls": 1,
+      "ms": 20.100000023841858
+     }
+    }
+   }
+  },
+  {
+   "repeat": 1,
+   "cold": {
+    "functions": {
+     "createComputation": {
+      "calls": 11648,
+      "ms": 2.4999998807907104
+     },
+     "naturalHeight": {
+      "calls": 11,
+      "ms": 0
+     },
+     "readTabInventory": {
+      "calls": 2,
+      "ms": 0.3999999761581421
+     },
+     "MaterialTabs": {
+      "calls": 1,
+      "ms": 0
+     },
+     "RolledEdge": {
+      "calls": 1,
+      "ms": 0.10000002384185791
+     },
+     "checkSelected": {
+      "calls": 1,
+      "ms": 20.599999964237213
+     },
+     "bank": {
+      "calls": 1,
+      "ms": 0
+     },
+     "parseNativeEnvelope": {
+      "calls": 1,
+      "ms": 58.69999998807907
+     },
+     "validateResource": {
+      "calls": 1,
+      "ms": 5.299999952316284
+     },
+     "decodeGateDocument": {
+      "calls": 1,
+      "ms": 316.0999999642372
+     },
+     "validateNativeOwnership": {
+      "calls": 1,
+      "ms": 1.9000000357627869
+     },
+     "decodeNative": {
+      "calls": 1,
+      "ms": 376.80000001192093
+     },
+     "resourceToRepository": {
+      "calls": 1,
+      "ms": 36
+     },
+     "deriveLocations": {
+      "calls": 2,
+      "ms": 2.199999988079071
+     },
+     "resourceOwnership": {
+      "calls": 1,
+      "ms": 0.800000011920929
+     },
+     "validateResourceRegistrations": {
+      "calls": 1,
+      "ms": 0.8999999761581421
+     },
+     "validateRepository": {
+      "calls": 1,
+      "ms": 3.900000035762787
+     },
+     "planChangedRecords": {
+      "calls": 1,
+      "ms": 44.89999997615814
+     },
+     "rebuildReferences": {
+      "calls": 1,
+      "ms": 1.2999999523162842
+     },
+     "store": {
+      "calls": 1,
+      "ms": 28.600000023841858
+     },
+     "build": {
+      "calls": 2,
+      "ms": 60.59999996423721
+     },
+     "admitNativeWithResource": {
+      "calls": 1,
+      "ms": 653.5999999642372
+     },
+     "bind": {
+      "calls": 1,
+      "ms": 0.10000002384185791
+     },
+     "openResource": {
+      "calls": 1,
+      "ms": 1477.5
+     },
+     "compileCellStyleRuns": {
+      "calls": 21,
+      "ms": 0.19999998807907104
+     },
+     "NativeStandoffEditorView": {
+      "calls": 21,
+      "ms": 110.79999995231628
+     },
+     "StandoffEditorView": {
+      "calls": 21,
+      "ms": 110.89999997615814
+     },
+     "standoffSvgStyles": {
+      "calls": 26,
+      "ms": 0.20000004768371582
+     }
+    },
+    "stages": {
+     "nativeWireParsing": 58.69999998807907,
+     "detail.portableJson": 38.39999997615814,
+     "detail.compactEligibility": 85.39999997615814,
+     "detail.identityAndProperties": 85.10000002384186,
+     "detail.recordAndEdgeConstruction": 92,
+     "canonicalConstruction": 301,
+     "canonicalGraphValidation": 5.299999952316284,
+     "canonicalFreeze": 9.800000011920929,
+     "nativeOwnershipValidation": 1.9000000357627869,
+     "nativeDecodeAndValidation": 376.80000001192093,
+     "canonicalStaging": 36.09999996423721,
+     "detail.bankAndResourceIdentity": 0.10000002384185791,
+     "detail.collisionsAndCombinedTables": 8.399999976158142,
+     "detail.externalBindings": 0.09999996423721313,
+     "identityAndBindings": 8.699999988079071,
+     "commit.classification": 3.300000011920929,
+     "commit.beforeObservers": 0,
+     "plan.tableCopy": 0,
+     "plan.inverseAndApply": 40.89999997615814,
+     "plan.validation": 4,
+     "commit.planning": 45,
+     "commit.revisionComparison": 0.30000001192092896,
+     "commit.blockIdentity": 0,
+     "commit.prepareCapture": 0.8999999761581421,
+     "commit.changePreparation": 0.40000003576278687,
+     "count.publications": 1,
+     "count.changeObservers": 19,
+     "count.snapshotObservers": 0,
+     "count.captureObservers": 0,
+     "count.previousContents": 1003,
+     "count.repositoryContentsBefore": 3,
+     "count.repositoryContentsAfter": 1005,
+     "count.repositoryPlacementsAfter": 1005,
+     "commit.diagnosticCounts": 0.09999996423721313,
+     "count.recordStoreWrites": 2005,
+     "commit.publishRecords": 58.700000047683716,
+     "commit.indexes": 3.099999964237213,
+     "commit.history": 28.600000023841858,
+     "commit.captureDelivery": 0,
+     "commit.snapshotObservers": 0,
+     "commit.annotationOrigins": 0.5,
+     "observer.0": 0.30000001192092896,
+     "observer.1": 0.7999999523162842,
+     "observer.2": 0.30000001192092896,
+     "observer.3": 0.30000001192092896,
+     "observer.4": 0.699999988079071,
+     "observer.5": 0.699999988079071,
+     "observer.6": 0.20000004768371582,
+     "observer.7": 2.899999976158142,
+     "observer.8": 0.30000001192092896,
+     "observer.9": 0.09999996423721313,
+     "observer.10": 0.30000001192092896,
+     "observer.11": 0.19999998807907104,
+     "observer.12": 0.30000001192092896,
+     "observer.13": 0.19999998807907104,
+     "observer.14": 0.30000001192092896,
+     "observer.15": 82.19999998807907,
+     "observer.16": 0.5,
+     "observer.17": 0.19999998807907104,
+     "observer.18": 0.19999998807907104,
+     "commit.changeObservers": 91.09999996423721,
+     "commit.reactiveFlush": 0,
+     "repositoryCommit": 232
+    },
+    "server": [
+     {
+      "url": "/scrollspace/list",
+      "io": {
+       "stat letters": {
+        "calls": 1,
+        "ms": 0.23420900000019174,
+        "bytes": 0,
+        "missing": 0
+       },
+       "readdir letters": {
+        "calls": 1,
+        "ms": 0.5994580000005953,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat Admission.scroll": {
+        "calls": 1,
+        "ms": 1.0884160000005068,
+        "bytes": 0,
+        "missing": 0
+       },
+       "readFile Admission.scroll": {
+        "calls": 1,
+        "ms": 0.36779200000091805,
+        "bytes": 530,
+        "missing": 0
+       },
+       "lstat Occurrence0.scroll": {
+        "calls": 1,
+        "ms": 0.04458300000078452,
+        "bytes": 0,
+        "missing": 0
+       },
+       "readFile Occurrence0.scroll": {
+        "calls": 1,
+        "ms": 0.12699999999858846,
+        "bytes": 532,
+        "missing": 0
+       }
+      },
+      "functions": {},
+      "ms": 3.5713329999998678,
+      "status": 200
+     },
+     {
+      "url": "/scrollspace/open",
+      "io": {
+       "stat letters": {
+        "calls": 1,
+        "ms": 0.033290999999735504,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat Admission.scroll": {
+        "calls": 1,
+        "ms": 0.028500000000349246,
+        "bytes": 0,
+        "missing": 0
+       },
+       "readFile Admission.scroll": {
+        "calls": 1,
+        "ms": 0.16529199999968114,
+        "bytes": 530,
+        "missing": 0
+       }
+      },
+      "functions": {},
+      "ms": 0.7015419999988808,
+      "status": 200
+     },
+     {
+      "url": "/native/vault/discover",
+      "io": {
+       "lstat mutable-space-0973eg": {
+        "calls": 7,
+        "ms": 0.6074599999974453,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat letters": {
+        "calls": 11,
+        "ms": 0.4543339999981981,
+        "bytes": 0,
+        "missing": 0
+       },
+       "readdir letters": {
+        "calls": 2,
+        "ms": 0.29454099999929895,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat letter.ink": {
+        "calls": 2,
+        "ms": 0.17770799999925657,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat m100.ink": {
+        "calls": 2,
+        "ms": 0.17387499999858846,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat m1000.ink": {
+        "calls": 2,
+        "ms": 0.14733299999898009,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat m5000.ink": {
+        "calls": 2,
+        "ms": 0.13937500000065484,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat n10.ink": {
+        "calls": 2,
+        "ms": 0.12433400000008987,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat n100.ink": {
+        "calls": 2,
+        "ms": 0.11479099999996834,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat n1000.ink": {
+        "calls": 2,
+        "ms": 0.10666700000183482,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat n5000.ink": {
+        "calls": 2,
+        "ms": 0.09808300000076997,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat .mutable": {
+        "calls": 1,
+        "ms": 0.06337499999972351,
+        "bytes": 0,
+        "missing": 1
+       }
+      },
+      "functions": {},
+      "ms": 2.5362500000010186,
+      "status": 200
+     },
+     {
+      "url": "/native/open",
+      "io": {
+       "lstat .mutable-relocations": {
+        "calls": 2,
+        "ms": 0.20920900000055553,
+        "bytes": 0,
+        "missing": 2
+       },
+       "lstat mutable-space-0973eg": {
+        "calls": 2,
+        "ms": 0.45320799999899464,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat letters": {
+        "calls": 2,
+        "ms": 0.09220800000002782,
+        "bytes": 0,
+        "missing": 0
+       },
+       "stat letters": {
+        "calls": 2,
+        "ms": 0.10175100000014936,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat n1000.ink": {
+        "calls": 3,
+        "ms": 0.12324899999839545,
+        "bytes": 0,
+        "missing": 0
+       },
+       "readFile n1000.ink": {
+        "calls": 3,
+        "ms": 2.938125000000582,
+        "bytes": 13900881,
+        "missing": 0
+       },
+       "lstat .mutable-pair-c48d8ac5b77ef221fe708c0d0498d6e5fda4768f161e18a41f81b95c0b4ed918": {
+        "calls": 1,
+        "ms": 0.07454200000029232,
+        "bytes": 0,
+        "missing": 1
+       },
+       "lstat n1000.ink.md": {
+        "calls": 2,
+        "ms": 0.11633399999846006,
+        "bytes": 0,
+        "missing": 2
+       },
+       "readFile pending.json": {
+        "calls": 1,
+        "ms": 0.06670799999847077,
+        "bytes": 0,
+        "missing": 1
+       },
+       "readFile receipt.json": {
+        "calls": 2,
+        "ms": 0.16008299999884912,
+        "bytes": 0,
+        "missing": 2
+       }
+      },
+      "functions": {
+       "parseNativeEnvelope": {
+        "ms": 179.14170800000102,
+        "calls": 2
+       },
+       "validateResource": {
+        "ms": 2.4726250000003347,
+        "calls": 1
+       },
+       "decodeGateDocument": {
+        "ms": 491.12966699999924,
+        "calls": 1
+       },
+       "validateNativeOwnership": {
+        "ms": 1.0722079999995913,
+        "calls": 1
+       },
+       "decodeNative": {
+        "ms": 574.7013750000006,
+        "calls": 1
+       },
+       "prepareLightweightFacts": {
+        "ms": 680.8164579999993,
+        "calls": 1
+       }
+      },
+      "ms": 744.6513329999998,
+      "status": 200
+     }
+    ],
+    "http": [
+     {
+      "path": "/api/scrollspace/list",
+      "ms": 4.761,
+      "bytes": 406
+     },
+     {
+      "path": "/api/scrollspace/open",
+      "ms": 1.809,
+      "bytes": 641
+     },
+     {
+      "path": "/api/native/vault/discover",
+      "ms": 3.541,
+      "bytes": 253
+     },
+     {
+      "path": "/api/native/open",
+      "ms": 748.902,
+      "bytes": 5154967
+     }
+    ],
+    "subscribers": [
+     {
+      "projection": false,
+      "preview": "o=>{if(!(o.residentPayload||!this.residents.size))for(const a of o.previousContents.keys()){const l=this.residents.get(a);if(!l?.attemp"
+     },
+     {
+      "projection": false,
+      "preview": "n=>{if(this.rules.size)for(const i of n.previousContents.keys()){const r=e.readState().contents[i],s=this.roots.has(i),o=!!r&&this.matc"
+     },
+     {
+      "projection": false,
+      "preview": "n=>{for(const[i,r]of n.previousContents){const s=this.entries.get(i);if(!s||n.residentPayload&&!n.annotationOrigins?.has(i))continue;co"
+     },
+     {
+      "projection": false,
+      "preview": "n=>{for(const[i]of n.previousContents){const r=this.graphs.get(i);if(!r)continue;const s=e.repository.readState().contents[i];if(!s){r."
+     },
+     {
+      "projection": false,
+      "preview": "i=>{const r=s=>{this.epochs.set(s,++this.clock),this.sources.delete(s),this.results.delete(s)};if(i.inlineOwner)r(i.inlineOwner);else f"
+     },
+     {
+      "projection": false,
+      "preview": "n=>{if(!n.taskStateOwner){if(n.inlineOwner)e.decorations.invalidateContent(n.inlineOwner),e.minimap.invalidateContent(n.inlineOwner);el"
+     },
+     {
+      "projection": false,
+      "preview": "l=>{if(!l.commit)return;const c=l.commit.cause,d=t.repository.state.revision;if(c?.kind===\"undo\"||c?.kind===\"redo\"){const h=e.get(c.sou"
+     },
+     {
+      "projection": false,
+      "preview": "({label:c,previousContents:d})=>{const u=this.caretModes.focusedNode(),h=u&&this.node(u);h&&d.has(h.contentKey)&&(this.measurements.rel"
+     },
+     {
+      "projection": false,
+      "preview": "()=>{queueMicrotask(()=>this.overlays.closeMissingOwners(c=>!!this.node(c))),this.blockSelection.state.items.length&&queueMicrotask(()="
+     },
+     {
+      "projection": false,
+      "preview": "r=>{const s=u=>r.resourceProvenanceChanged||!r.resourceIds||r.resourceIds.includes(u),o=r.structural?.tabOrientationOwner??r.structural"
+     },
+     {
+      "projection": false,
+      "preview": "v=>{if(!(v.inlineOwner||v.split||v.childrenOwner||v.listWrap)){for(const[w,x]of m)t.repository.state.placements[x.placement]||(m.delete"
+     },
+     {
+      "projection": false,
+      "preview": "v=>{if(!(v.inlineOwner||v.split||v.childrenOwner||v.listWrap)){for(const[w,x]of m)t.repository.state.placements[x.placement]||(m.delete"
+     },
+     {
+      "projection": false,
+      "preview": "a=>{if(!(a.inlineOwner||a.split||a.childrenOwner||a.listWrap))for(const l of a.previousContents.values())l?.viewType===zS&&!t.repositor"
+     },
+     {
+      "projection": false,
+      "preview": "v=>{if(!(v.inlineOwner||v.split||v.childrenOwner||v.listWrap)){for(const[w,x]of m)t.repository.state.placements[x.placement]||(m.delete"
+     },
+     {
+      "projection": false,
+      "preview": "()=>{if(r)return;const A=o,P=A?.source;A&&queueMicrotask(()=>{o===A&&A.source===P&&!m(P)&&(i?A.fail(\"The source changed in another view"
+     },
+     {
+      "projection": true,
+      "preview": "h=>{if(!e.readState().placements[this.rootPlacementKey]){this.unregister(),this.setState(Vr({rootKey:this.state.rootKey,nodes:{},revisi"
+     },
+     {
+      "projection": false,
+      "preview": "r=>{if(!r.inlineOwner)for(const[s,o]of r.previousContents){const a=this.editor.repository.state.contents[s],l=c=>c&&JSON.stringify([c.v"
+     },
+     {
+      "projection": false,
+      "preview": "i=>{if(!(!e.size||i.residentPayload&&!i.annotationOrigins?.size))for(const[r,s]of i.previousContents){let o=function(l,c){if(Array.isAr"
+     },
+     {
+      "projection": false,
+      "preview": "u=>{if(!r||u.inlineOwner||u.residentPayload)return;const h=t.readState(),f=u.previousContents;(s&&f.has(s)||u.changedPlacements?.some(p"
+     },
+     {
+      "projection": true,
+      "preview": "h=>{if(!e.readState().placements[this.rootPlacementKey]){this.unregister(),this.setState(Vr({rootKey:this.state.rootKey,nodes:{},revisi"
+     }
+    ]
+   },
+   "bound": {
+    "functions": {
+     "openResource": {
+      "calls": 1,
+      "ms": 786.6000000238419
+     }
+    },
+    "stages": {},
+    "before": {
+     "C": 1005,
+     "P": 1005,
+     "bank": true,
+     "sessions": 1,
+     "views": 2
+    },
+    "after": {
+     "C": 1005,
+     "P": 1005,
+     "bank": true,
+     "sessions": 1,
+     "views": 2
+    },
+    "server": [
+     {
+      "url": "/native/open",
+      "io": {
+       "lstat .mutable-relocations": {
+        "calls": 2,
+        "ms": 0.17949999999837019,
+        "bytes": 0,
+        "missing": 2
+       },
+       "lstat mutable-space-0973eg": {
+        "calls": 2,
+        "ms": 0.09858299999905284,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat letters": {
+        "calls": 2,
+        "ms": 0.07470900000043912,
+        "bytes": 0,
+        "missing": 0
+       },
+       "stat letters": {
+        "calls": 2,
+        "ms": 0.05445800000052259,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat n1000.ink": {
+        "calls": 3,
+        "ms": 0.10820899999816902,
+        "bytes": 0,
+        "missing": 0
+       },
+       "readFile n1000.ink": {
+        "calls": 3,
+        "ms": 2.7515000000003056,
+        "bytes": 13900881,
+        "missing": 0
+       },
+       "lstat .mutable-pair-c48d8ac5b77ef221fe708c0d0498d6e5fda4768f161e18a41f81b95c0b4ed918": {
+        "calls": 1,
+        "ms": 0.07733399999960966,
+        "bytes": 0,
+        "missing": 1
+       },
+       "lstat n1000.ink.md": {
+        "calls": 2,
+        "ms": 0.15250100000048405,
+        "bytes": 0,
+        "missing": 2
+       },
+       "readFile pending.json": {
+        "calls": 1,
+        "ms": 0.06500000000050932,
+        "bytes": 0,
+        "missing": 1
+       },
+       "readFile receipt.json": {
+        "calls": 2,
+        "ms": 0.1354590000009921,
+        "bytes": 0,
+        "missing": 2
+       }
+      },
+      "functions": {
+       "parseNativeEnvelope": {
+        "ms": 177.75820799999929,
+        "calls": 2
+       },
+       "validateResource": {
+        "ms": 3.073707999999897,
+        "calls": 1
+       },
+       "decodeGateDocument": {
+        "ms": 497.3446249999997,
+        "calls": 1
+       },
+       "validateNativeOwnership": {
+        "ms": 1.0145830000001297,
+        "calls": 1
+       },
+       "decodeNative": {
+        "ms": 581.4594579999994,
+        "calls": 1
+       },
+       "prepareLightweightFacts": {
+        "ms": 685.577209000001,
+        "calls": 1
+       }
+      },
+      "ms": 746.4544170000008,
+      "status": 200
+     }
+    ]
+   },
+   "crossSpace": {
+    "functions": {
+     "createComputation": {
+      "calls": 11504,
+      "ms": 2.4000001549720764
+     },
+     "naturalHeight": {
+      "calls": 9,
+      "ms": 0.10000002384185791
+     },
+     "readTabInventory": {
+      "calls": 2,
+      "ms": 0.5
+     },
+     "MaterialTabs": {
+      "calls": 1,
+      "ms": 0
+     },
+     "RolledEdge": {
+      "calls": 1,
+      "ms": 0
+     },
+     "checkSelected": {
+      "calls": 1,
+      "ms": 21.30000001192093
+     },
+     "build": {
+      "calls": 1,
+      "ms": 28.099999964237213
+     },
+     "compileCellStyleRuns": {
+      "calls": 21,
+      "ms": 0.10000002384185791
+     },
+     "NativeStandoffEditorView": {
+      "calls": 21,
+      "ms": 104.29999977350235
+     },
+     "StandoffEditorView": {
+      "calls": 21,
+      "ms": 104.59999984502792
+     },
+     "standoffSvgStyles": {
+      "calls": 26,
+      "ms": 0
+     }
+    },
+    "stages": {},
+    "after": {
+     "C": 1005,
+     "P": 1005,
+     "bank": true,
+     "sessions": 1,
+     "views": 2
+    },
+    "server": [
+     {
+      "url": "/scrollspace/list",
+      "io": {
+       "stat letters": {
+        "calls": 1,
+        "ms": 0.036665999999968335,
+        "bytes": 0,
+        "missing": 0
+       },
+       "readdir letters": {
+        "calls": 1,
+        "ms": 0.16374999999970896,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat Admission.scroll": {
+        "calls": 1,
+        "ms": 0.03483299999970768,
+        "bytes": 0,
+        "missing": 0
+       },
+       "readFile Admission.scroll": {
+        "calls": 1,
+        "ms": 0.1474579999994603,
+        "bytes": 530,
+        "missing": 0
+       },
+       "lstat Occurrence0.scroll": {
+        "calls": 1,
+        "ms": 0.028915999999298947,
+        "bytes": 0,
+        "missing": 0
+       },
+       "readFile Occurrence0.scroll": {
+        "calls": 1,
+        "ms": 0.12412500000027649,
+        "bytes": 532,
+        "missing": 0
+       },
+       "lstat Occurrence1.scroll": {
+        "calls": 1,
+        "ms": 0.041707999998834566,
+        "bytes": 0,
+        "missing": 0
+       },
+       "readFile Occurrence1.scroll": {
+        "calls": 1,
+        "ms": 0.13112499999988358,
+        "bytes": 532,
+        "missing": 0
+       }
+      },
+      "functions": {},
+      "ms": 1.3577079999995476,
+      "status": 200
+     },
+     {
+      "url": "/scrollspace/open",
+      "io": {
+       "stat letters": {
+        "calls": 1,
+        "ms": 0.05033299999922747,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat Occurrence1.scroll": {
+        "calls": 1,
+        "ms": 0.05379200000061246,
+        "bytes": 0,
+        "missing": 0
+       },
+       "readFile Occurrence1.scroll": {
+        "calls": 1,
+        "ms": 0.21108400000048277,
+        "bytes": 532,
+        "missing": 0
+       }
+      },
+      "functions": {},
+      "ms": 1.1118330000008427,
+      "status": 200
+     },
+     {
+      "url": "/native/vault/discover",
+      "io": {
+       "lstat mutable-space-0973eg": {
+        "calls": 7,
+        "ms": 0.8872080000055576,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat letters": {
+        "calls": 11,
+        "ms": 0.6580830000038986,
+        "bytes": 0,
+        "missing": 0
+       },
+       "readdir letters": {
+        "calls": 2,
+        "ms": 0.28250000000116415,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat letter.ink": {
+        "calls": 2,
+        "ms": 0.18570900000122492,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat m100.ink": {
+        "calls": 2,
+        "ms": 0.1785410000011325,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat m1000.ink": {
+        "calls": 2,
+        "ms": 0.16541599999982282,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat m5000.ink": {
+        "calls": 2,
+        "ms": 0.15175000000090222,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat n10.ink": {
+        "calls": 2,
+        "ms": 0.1398750000025757,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat n100.ink": {
+        "calls": 2,
+        "ms": 0.1292909999992844,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat n1000.ink": {
+        "calls": 2,
+        "ms": 0.12058299999989686,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat n5000.ink": {
+        "calls": 2,
+        "ms": 0.1126669999994192,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat .mutable": {
+        "calls": 1,
+        "ms": 0.08537500000056752,
+        "bytes": 0,
+        "missing": 1
+       }
+      },
+      "functions": {},
+      "ms": 2.828625000000102,
+      "status": 200
+     },
+     {
+      "url": "/native/open",
+      "io": {
+       "lstat .mutable-relocations": {
+        "calls": 2,
+        "ms": 0.4222509999981412,
+        "bytes": 0,
+        "missing": 2
+       },
+       "lstat mutable-space-0973eg": {
+        "calls": 2,
+        "ms": 0.22212500000205182,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat letters": {
+        "calls": 2,
+        "ms": 0.07066600000143808,
+        "bytes": 0,
+        "missing": 0
+       },
+       "stat letters": {
+        "calls": 2,
+        "ms": 0.057707999998456216,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat n1000.ink": {
+        "calls": 3,
+        "ms": 0.10045900000113761,
+        "bytes": 0,
+        "missing": 0
+       },
+       "readFile n1000.ink": {
+        "calls": 3,
+        "ms": 3.3307089999998425,
+        "bytes": 13900881,
+        "missing": 0
+       },
+       "lstat .mutable-pair-c48d8ac5b77ef221fe708c0d0498d6e5fda4768f161e18a41f81b95c0b4ed918": {
+        "calls": 1,
+        "ms": 0.08899999999994179,
+        "bytes": 0,
+        "missing": 1
+       },
+       "lstat n1000.ink.md": {
+        "calls": 2,
+        "ms": 0.13166699999965203,
+        "bytes": 0,
+        "missing": 2
+       },
+       "readFile pending.json": {
+        "calls": 1,
+        "ms": 0.06045799999992596,
+        "bytes": 0,
+        "missing": 1
+       },
+       "readFile receipt.json": {
+        "calls": 2,
+        "ms": 0.12579099999857135,
+        "bytes": 0,
+        "missing": 2
+       }
+      },
+      "functions": {
+       "parseNativeEnvelope": {
+        "ms": 177.4824580000004,
+        "calls": 2
+       },
+       "validateResource": {
+        "ms": 2.27166699999907,
+        "calls": 1
+       },
+       "decodeGateDocument": {
+        "ms": 494.50075000000106,
+        "calls": 1
+       },
+       "validateNativeOwnership": {
+        "ms": 1.8741660000014235,
+        "calls": 1
+       },
+       "decodeNative": {
+        "ms": 578.7911250000016,
+        "calls": 1
+       },
+       "prepareLightweightFacts": {
+        "ms": 682.6202090000006,
+        "calls": 1
+       }
+      },
+      "ms": 744.6268329999984,
+      "status": 200
+     }
+    ]
+   },
+   "fallback": {
+    "reused": true,
+    "members": 11,
+    "functions": {
+     "parseNativeEnvelope": {
+      "calls": 1,
+      "ms": 0.6000000238418579
+     },
+     "validateResource": {
+      "calls": 4,
+      "ms": 0.39999985694885254
+     },
+     "decodeGateDocument": {
+      "calls": 1,
+      "ms": 3.300000011920929
+     },
+     "validateNativeOwnership": {
+      "calls": 1,
+      "ms": 0
+     },
+     "decodeNative": {
+      "calls": 1,
+      "ms": 3.900000035762787
+     },
+     "resourceToRepository": {
+      "calls": 1,
+      "ms": 0.30000001192092896
+     },
+     "resourceOwnership": {
+      "calls": 1,
+      "ms": 0.5999999642372131
+     },
+     "captureNative": {
+      "calls": 1,
+      "ms": 2.400000035762787
+     },
+     "admitNativeWithResource": {
+      "calls": 1,
+      "ms": 14.400000035762787
+     }
+    }
+   }
+  },
+  {
+   "repeat": 2,
+   "cold": {
+    "functions": {
+     "createComputation": {
+      "calls": 11654,
+      "ms": 3.3000000715255737
+     },
+     "naturalHeight": {
+      "calls": 11,
+      "ms": 0
+     },
+     "readTabInventory": {
+      "calls": 2,
+      "ms": 0.3999999761581421
+     },
+     "MaterialTabs": {
+      "calls": 1,
+      "ms": 0
+     },
+     "RolledEdge": {
+      "calls": 1,
+      "ms": 0
+     },
+     "checkSelected": {
+      "calls": 1,
+      "ms": 20
+     },
+     "bank": {
+      "calls": 1,
+      "ms": 0
+     },
+     "parseNativeEnvelope": {
+      "calls": 1,
+      "ms": 56.09999996423721
+     },
+     "validateResource": {
+      "calls": 1,
+      "ms": 5.799999952316284
+     },
+     "decodeGateDocument": {
+      "calls": 1,
+      "ms": 340.19999998807907
+     },
+     "validateNativeOwnership": {
+      "calls": 1,
+      "ms": 2.100000023841858
+     },
+     "decodeNative": {
+      "calls": 1,
+      "ms": 398.5
+     },
+     "resourceToRepository": {
+      "calls": 1,
+      "ms": 44.19999998807907
+     },
+     "deriveLocations": {
+      "calls": 2,
+      "ms": 2.300000011920929
+     },
+     "resourceOwnership": {
+      "calls": 1,
+      "ms": 0.800000011920929
+     },
+     "validateResourceRegistrations": {
+      "calls": 1,
+      "ms": 1
+     },
+     "validateRepository": {
+      "calls": 1,
+      "ms": 4
+     },
+     "planChangedRecords": {
+      "calls": 1,
+      "ms": 43.80000001192093
+     },
+     "rebuildReferences": {
+      "calls": 1,
+      "ms": 1.399999976158142
+     },
+     "store": {
+      "calls": 1,
+      "ms": 34.90000003576279
+     },
+     "build": {
+      "calls": 2,
+      "ms": 60.30000001192093
+     },
+     "admitNativeWithResource": {
+      "calls": 1,
+      "ms": 698.0999999642372
+     },
+     "bind": {
+      "calls": 1,
+      "ms": 0.10000002384185791
+     },
+     "openResource": {
+      "calls": 1,
+      "ms": 1530
+     },
+     "compileCellStyleRuns": {
+      "calls": 21,
+      "ms": 0
+     },
+     "NativeStandoffEditorView": {
+      "calls": 21,
+      "ms": 117.299999833107
+     },
+     "StandoffEditorView": {
+      "calls": 21,
+      "ms": 117.59999990463257
+     },
+     "standoffSvgStyles": {
+      "calls": 26,
+      "ms": 0.19999998807907104
+     }
+    },
+    "stages": {
+     "nativeWireParsing": 56.09999996423721,
+     "detail.portableJson": 40.10000002384186,
+     "detail.compactEligibility": 90.69999998807907,
+     "detail.identityAndProperties": 92.69999998807907,
+     "detail.recordAndEdgeConstruction": 101.10000002384186,
+     "canonicalConstruction": 324.60000002384186,
+     "canonicalGraphValidation": 5.799999952316284,
+     "canonicalFreeze": 9.700000047683716,
+     "nativeOwnershipValidation": 2.100000023841858,
+     "nativeDecodeAndValidation": 398.5,
+     "canonicalStaging": 44.19999998807907,
+     "detail.bankAndResourceIdentity": 0.19999998807907104,
+     "detail.collisionsAndCombinedTables": 8.5,
+     "detail.externalBindings": 0.10000002384185791,
+     "identityAndBindings": 8.800000011920929,
+     "commit.classification": 6.099999964237213,
+     "commit.beforeObservers": 0.10000002384185791,
+     "plan.tableCopy": 0,
+     "plan.inverseAndApply": 39.80000001192093,
+     "plan.validation": 4,
+     "commit.planning": 43.80000001192093,
+     "commit.revisionComparison": 0.19999998807907104,
+     "commit.blockIdentity": 0,
+     "commit.prepareCapture": 0.8999999761581421,
+     "commit.changePreparation": 0.5,
+     "count.publications": 1,
+     "count.changeObservers": 19,
+     "count.snapshotObservers": 0,
+     "count.captureObservers": 0,
+     "count.previousContents": 1003,
+     "count.repositoryContentsBefore": 3,
+     "count.repositoryContentsAfter": 1005,
+     "count.repositoryPlacementsAfter": 1005,
+     "commit.diagnosticCounts": 0,
+     "count.recordStoreWrites": 2005,
+     "commit.publishRecords": 61.700000047683716,
+     "commit.indexes": 3.099999964237213,
+     "commit.history": 34.90000003576279,
+     "commit.captureDelivery": 0.09999996423721313,
+     "commit.snapshotObservers": 0,
+     "commit.annotationOrigins": 0.40000003576278687,
+     "observer.0": 0.2999999523162842,
+     "observer.1": 0.7000000476837158,
+     "observer.2": 0.3999999761581421,
+     "observer.3": 0.3999999761581421,
+     "observer.4": 0.6000000238418579,
+     "observer.5": 0.6000000238418579,
+     "observer.6": 0.2999999523162842,
+     "observer.7": 3,
+     "observer.8": 0.20000004768371582,
+     "observer.9": 0.2999999523162842,
+     "observer.10": 0.20000004768371582,
+     "observer.11": 0.19999998807907104,
+     "observer.12": 0.30000001192092896,
+     "observer.13": 0.19999998807907104,
+     "observer.14": 0.19999998807907104,
+     "observer.15": 85.89999997615814,
+     "observer.16": 0.5,
+     "observer.17": 0.20000004768371582,
+     "observer.18": 0.2999999523162842,
+     "commit.changeObservers": 94.79999995231628,
+     "commit.reactiveFlush": 0,
+     "repositoryCommit": 246.5999999642372
+    },
+    "server": [
+     {
+      "url": "/scrollspace/list",
+      "io": {
+       "stat letters": {
+        "calls": 1,
+        "ms": 0.5396250000012515,
+        "bytes": 0,
+        "missing": 0
+       },
+       "readdir letters": {
+        "calls": 1,
+        "ms": 0.17516599999908067,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat Admission.scroll": {
+        "calls": 1,
+        "ms": 0.048708000000260654,
+        "bytes": 0,
+        "missing": 0
+       },
+       "readFile Admission.scroll": {
+        "calls": 1,
+        "ms": 0.1880830000009155,
+        "bytes": 530,
+        "missing": 0
+       },
+       "lstat Occurrence0.scroll": {
+        "calls": 1,
+        "ms": 0.048708000000260654,
+        "bytes": 0,
+        "missing": 0
+       },
+       "readFile Occurrence0.scroll": {
+        "calls": 1,
+        "ms": 0.24604200000067067,
+        "bytes": 532,
+        "missing": 0
+       },
+       "lstat Occurrence1.scroll": {
+        "calls": 1,
+        "ms": 0.03595800000039162,
+        "bytes": 0,
+        "missing": 0
+       },
+       "readFile Occurrence1.scroll": {
+        "calls": 1,
+        "ms": 0.14683299999887822,
+        "bytes": 532,
+        "missing": 0
+       }
+      },
+      "functions": {},
+      "ms": 2.4041249999991123,
+      "status": 200
+     },
+     {
+      "url": "/scrollspace/open",
+      "io": {
+       "stat letters": {
+        "calls": 1,
+        "ms": 0.04937499999869033,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat Admission.scroll": {
+        "calls": 1,
+        "ms": 0.052625000000261934,
+        "bytes": 0,
+        "missing": 0
+       },
+       "readFile Admission.scroll": {
+        "calls": 1,
+        "ms": 0.16679199999998673,
+        "bytes": 530,
+        "missing": 0
+       }
+      },
+      "functions": {},
+      "ms": 1.0021250000008877,
+      "status": 200
+     },
+     {
+      "url": "/native/vault/discover",
+      "io": {
+       "lstat mutable-space-0973eg": {
+        "calls": 7,
+        "ms": 0.3656650000011723,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat letters": {
+        "calls": 11,
+        "ms": 0.5637079999996786,
+        "bytes": 0,
+        "missing": 0
+       },
+       "readdir letters": {
+        "calls": 2,
+        "ms": 0.2564569999995001,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat letter.ink": {
+        "calls": 2,
+        "ms": 0.16762500000004366,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat m100.ink": {
+        "calls": 2,
+        "ms": 0.1567510000004404,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat m1000.ink": {
+        "calls": 2,
+        "ms": 0.1414999999997235,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat m5000.ink": {
+        "calls": 2,
+        "ms": 0.13000100000135717,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat n10.ink": {
+        "calls": 2,
+        "ms": 0.12079199999789125,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat n100.ink": {
+        "calls": 2,
+        "ms": 0.1110000000007858,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat n1000.ink": {
+        "calls": 2,
+        "ms": 0.10170799999832525,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat n5000.ink": {
+        "calls": 2,
+        "ms": 0.09320900000057009,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat .mutable": {
+        "calls": 1,
+        "ms": 0.06358299999919836,
+        "bytes": 0,
+        "missing": 1
+       }
+      },
+      "functions": {},
+      "ms": 2.09900000000016,
+      "status": 200
+     },
+     {
+      "url": "/native/open",
+      "io": {
+       "lstat .mutable-relocations": {
+        "calls": 2,
+        "ms": 0.20787599999857775,
+        "bytes": 0,
+        "missing": 2
+       },
+       "lstat mutable-space-0973eg": {
+        "calls": 2,
+        "ms": 0.22404200000164565,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat letters": {
+        "calls": 2,
+        "ms": 0.0677510000004986,
+        "bytes": 0,
+        "missing": 0
+       },
+       "stat letters": {
+        "calls": 2,
+        "ms": 0.06662499999947613,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat n1000.ink": {
+        "calls": 3,
+        "ms": 0.09304099999462778,
+        "bytes": 0,
+        "missing": 0
+       },
+       "readFile n1000.ink": {
+        "calls": 3,
+        "ms": 2.8792909999992844,
+        "bytes": 13900881,
+        "missing": 0
+       },
+       "lstat .mutable-pair-c48d8ac5b77ef221fe708c0d0498d6e5fda4768f161e18a41f81b95c0b4ed918": {
+        "calls": 1,
+        "ms": 0.06570800000190502,
+        "bytes": 0,
+        "missing": 1
+       },
+       "lstat n1000.ink.md": {
+        "calls": 2,
+        "ms": 0.11445800000001327,
+        "bytes": 0,
+        "missing": 2
+       },
+       "readFile pending.json": {
+        "calls": 1,
+        "ms": 0.059000000001105946,
+        "bytes": 0,
+        "missing": 1
+       },
+       "readFile receipt.json": {
+        "calls": 2,
+        "ms": 0.12100099999952363,
+        "bytes": 0,
+        "missing": 2
+       }
+      },
+      "functions": {
+       "parseNativeEnvelope": {
+        "ms": 179.73258299999725,
+        "calls": 2
+       },
+       "validateResource": {
+        "ms": 5.585791999998037,
+        "calls": 1
+       },
+       "decodeGateDocument": {
+        "ms": 496.77058300000135,
+        "calls": 1
+       },
+       "validateNativeOwnership": {
+        "ms": 1.0339999999996508,
+        "calls": 1
+       },
+       "decodeNative": {
+        "ms": 580.8436250000013,
+        "calls": 1
+       },
+       "prepareLightweightFacts": {
+        "ms": 686.5103330000002,
+        "calls": 1
+       }
+      },
+      "ms": 748.9851249999992,
+      "status": 200
+     }
+    ],
+    "http": [
+     {
+      "path": "/api/scrollspace/list",
+      "ms": 3.519,
+      "bytes": 593
+     },
+     {
+      "path": "/api/scrollspace/open",
+      "ms": 1.85,
+      "bytes": 641
+     },
+     {
+      "path": "/api/native/vault/discover",
+      "ms": 3.066,
+      "bytes": 253
+     },
+     {
+      "path": "/api/native/open",
+      "ms": 755.212,
+      "bytes": 5154967
+     }
+    ],
+    "subscribers": [
+     {
+      "projection": false,
+      "preview": "o=>{if(!(o.residentPayload||!this.residents.size))for(const a of o.previousContents.keys()){const l=this.residents.get(a);if(!l?.attemp"
+     },
+     {
+      "projection": false,
+      "preview": "n=>{if(this.rules.size)for(const i of n.previousContents.keys()){const r=e.readState().contents[i],s=this.roots.has(i),o=!!r&&this.matc"
+     },
+     {
+      "projection": false,
+      "preview": "n=>{for(const[i,r]of n.previousContents){const s=this.entries.get(i);if(!s||n.residentPayload&&!n.annotationOrigins?.has(i))continue;co"
+     },
+     {
+      "projection": false,
+      "preview": "n=>{for(const[i]of n.previousContents){const r=this.graphs.get(i);if(!r)continue;const s=e.repository.readState().contents[i];if(!s){r."
+     },
+     {
+      "projection": false,
+      "preview": "i=>{const r=s=>{this.epochs.set(s,++this.clock),this.sources.delete(s),this.results.delete(s)};if(i.inlineOwner)r(i.inlineOwner);else f"
+     },
+     {
+      "projection": false,
+      "preview": "n=>{if(!n.taskStateOwner){if(n.inlineOwner)e.decorations.invalidateContent(n.inlineOwner),e.minimap.invalidateContent(n.inlineOwner);el"
+     },
+     {
+      "projection": false,
+      "preview": "l=>{if(!l.commit)return;const c=l.commit.cause,d=t.repository.state.revision;if(c?.kind===\"undo\"||c?.kind===\"redo\"){const h=e.get(c.sou"
+     },
+     {
+      "projection": false,
+      "preview": "({label:c,previousContents:d})=>{const u=this.caretModes.focusedNode(),h=u&&this.node(u);h&&d.has(h.contentKey)&&(this.measurements.rel"
+     },
+     {
+      "projection": false,
+      "preview": "()=>{queueMicrotask(()=>this.overlays.closeMissingOwners(c=>!!this.node(c))),this.blockSelection.state.items.length&&queueMicrotask(()="
+     },
+     {
+      "projection": false,
+      "preview": "r=>{const s=u=>r.resourceProvenanceChanged||!r.resourceIds||r.resourceIds.includes(u),o=r.structural?.tabOrientationOwner??r.structural"
+     },
+     {
+      "projection": false,
+      "preview": "v=>{if(!(v.inlineOwner||v.split||v.childrenOwner||v.listWrap)){for(const[w,x]of m)t.repository.state.placements[x.placement]||(m.delete"
+     },
+     {
+      "projection": false,
+      "preview": "v=>{if(!(v.inlineOwner||v.split||v.childrenOwner||v.listWrap)){for(const[w,x]of m)t.repository.state.placements[x.placement]||(m.delete"
+     },
+     {
+      "projection": false,
+      "preview": "a=>{if(!(a.inlineOwner||a.split||a.childrenOwner||a.listWrap))for(const l of a.previousContents.values())l?.viewType===zS&&!t.repositor"
+     },
+     {
+      "projection": false,
+      "preview": "v=>{if(!(v.inlineOwner||v.split||v.childrenOwner||v.listWrap)){for(const[w,x]of m)t.repository.state.placements[x.placement]||(m.delete"
+     },
+     {
+      "projection": false,
+      "preview": "()=>{if(r)return;const A=o,P=A?.source;A&&queueMicrotask(()=>{o===A&&A.source===P&&!m(P)&&(i?A.fail(\"The source changed in another view"
+     },
+     {
+      "projection": true,
+      "preview": "h=>{if(!e.readState().placements[this.rootPlacementKey]){this.unregister(),this.setState(Vr({rootKey:this.state.rootKey,nodes:{},revisi"
+     },
+     {
+      "projection": false,
+      "preview": "r=>{if(!r.inlineOwner)for(const[s,o]of r.previousContents){const a=this.editor.repository.state.contents[s],l=c=>c&&JSON.stringify([c.v"
+     },
+     {
+      "projection": false,
+      "preview": "i=>{if(!(!e.size||i.residentPayload&&!i.annotationOrigins?.size))for(const[r,s]of i.previousContents){let o=function(l,c){if(Array.isAr"
+     },
+     {
+      "projection": false,
+      "preview": "u=>{if(!r||u.inlineOwner||u.residentPayload)return;const h=t.readState(),f=u.previousContents;(s&&f.has(s)||u.changedPlacements?.some(p"
+     },
+     {
+      "projection": true,
+      "preview": "h=>{if(!e.readState().placements[this.rootPlacementKey]){this.unregister(),this.setState(Vr({rootKey:this.state.rootKey,nodes:{},revisi"
+     }
+    ],
+    "clones": {
+     "other": {
+      "calls": 7032,
+      "ms": 142.4999998807907,
+      "C": 0,
+      "P": 0
+     },
+     "contents table": {
+      "calls": 1,
+      "ms": 40,
+      "C": 1001,
+      "P": 0
+     },
+     "plan inverse": {
+      "calls": 1,
+      "ms": 0.19999998807907104,
+      "C": 1003,
+      "P": 1002
+     },
+     "plan forward": {
+      "calls": 1,
+      "ms": 28.5,
+      "C": 1003,
+      "P": 1002
+     },
+     "history inverse": {
+      "calls": 1,
+      "ms": 0.10000002384185791,
+      "C": 1003,
+      "P": 1002
+     },
+     "history forward": {
+      "calls": 1,
+      "ms": 34.40000003576279,
+      "C": 1003,
+      "P": 1002
+     }
+    }
+   },
+   "bound": {
+    "functions": {
+     "openResource": {
+      "calls": 1,
+      "ms": 797.1000000238419
+     }
+    },
+    "stages": {},
+    "before": {
+     "C": 1005,
+     "P": 1005,
+     "bank": true,
+     "sessions": 1,
+     "views": 2
+    },
+    "after": {
+     "C": 1005,
+     "P": 1005,
+     "bank": true,
+     "sessions": 1,
+     "views": 2
+    },
+    "server": [
+     {
+      "url": "/native/open",
+      "io": {
+       "lstat .mutable-relocations": {
+        "calls": 2,
+        "ms": 0.4020010000022012,
+        "bytes": 0,
+        "missing": 2
+       },
+       "lstat mutable-space-0973eg": {
+        "calls": 2,
+        "ms": 0.08720800000082818,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat letters": {
+        "calls": 2,
+        "ms": 0.0631660000035481,
+        "bytes": 0,
+        "missing": 0
+       },
+       "stat letters": {
+        "calls": 2,
+        "ms": 0.08458400000017718,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat n1000.ink": {
+        "calls": 3,
+        "ms": 0.10720900000160327,
+        "bytes": 0,
+        "missing": 0
+       },
+       "readFile n1000.ink": {
+        "calls": 3,
+        "ms": 8.423251000000164,
+        "bytes": 13900881,
+        "missing": 0
+       },
+       "lstat .mutable-pair-c48d8ac5b77ef221fe708c0d0498d6e5fda4768f161e18a41f81b95c0b4ed918": {
+        "calls": 1,
+        "ms": 0.08941699999923003,
+        "bytes": 0,
+        "missing": 1
+       },
+       "lstat n1000.ink.md": {
+        "calls": 2,
+        "ms": 0.22129099999801838,
+        "bytes": 0,
+        "missing": 2
+       },
+       "readFile pending.json": {
+        "calls": 1,
+        "ms": 0.0602500000022701,
+        "bytes": 0,
+        "missing": 1
+       },
+       "readFile receipt.json": {
+        "calls": 2,
+        "ms": 0.5410420000043814,
+        "bytes": 0,
+        "missing": 2
+       }
+      },
+      "functions": {
+       "parseNativeEnvelope": {
+        "ms": 180.54708400000163,
+        "calls": 2
+       },
+       "validateResource": {
+        "ms": 5.612541999998939,
+        "calls": 1
+       },
+       "decodeGateDocument": {
+        "ms": 499.1618750000016,
+        "calls": 1
+       },
+       "validateNativeOwnership": {
+        "ms": 1.0516250000000582,
+        "calls": 1
+       },
+       "decodeNative": {
+        "ms": 584.3170839999984,
+        "calls": 1
+       },
+       "prepareLightweightFacts": {
+        "ms": 689.9058330000007,
+        "calls": 1
+       }
+      },
+      "ms": 769.5197919999991,
+      "status": 200
+     }
+    ]
+   },
+   "crossSpace": {
+    "functions": {
+     "createComputation": {
+      "calls": 11510,
+      "ms": 2.2999998927116394
+     },
+     "naturalHeight": {
+      "calls": 9,
+      "ms": 0
+     },
+     "readTabInventory": {
+      "calls": 2,
+      "ms": 0.5
+     },
+     "MaterialTabs": {
+      "calls": 1,
+      "ms": 0
+     },
+     "RolledEdge": {
+      "calls": 1,
+      "ms": 0
+     },
+     "checkSelected": {
+      "calls": 1,
+      "ms": 21.19999998807907
+     },
+     "build": {
+      "calls": 1,
+      "ms": 29.200000047683716
+     },
+     "compileCellStyleRuns": {
+      "calls": 21,
+      "ms": 0
+     },
+     "NativeStandoffEditorView": {
+      "calls": 21,
+      "ms": 110.69999992847443
+     },
+     "StandoffEditorView": {
+      "calls": 21,
+      "ms": 111
+     },
+     "standoffSvgStyles": {
+      "calls": 26,
+      "ms": 0.20000004768371582
+     }
+    },
+    "stages": {},
+    "after": {
+     "C": 1005,
+     "P": 1005,
+     "bank": true,
+     "sessions": 1,
+     "views": 2
+    },
+    "server": [
+     {
+      "url": "/scrollspace/list",
+      "io": {
+       "stat letters": {
+        "calls": 1,
+        "ms": 0.048874999996769475,
+        "bytes": 0,
+        "missing": 0
+       },
+       "readdir letters": {
+        "calls": 1,
+        "ms": 0.15508300000146846,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat Admission.scroll": {
+        "calls": 1,
+        "ms": 0.02787499999976717,
+        "bytes": 0,
+        "missing": 0
+       },
+       "readFile Admission.scroll": {
+        "calls": 1,
+        "ms": 0.113999999997759,
+        "bytes": 530,
+        "missing": 0
+       },
+       "lstat Occurrence0.scroll": {
+        "calls": 1,
+        "ms": 0.021415999999589985,
+        "bytes": 0,
+        "missing": 0
+       },
+       "readFile Occurrence0.scroll": {
+        "calls": 1,
+        "ms": 0.21395900000061374,
+        "bytes": 532,
+        "missing": 0
+       },
+       "lstat Occurrence1.scroll": {
+        "calls": 1,
+        "ms": 0.03220799999689916,
+        "bytes": 0,
+        "missing": 0
+       },
+       "readFile Occurrence1.scroll": {
+        "calls": 1,
+        "ms": 0.10050000000046566,
+        "bytes": 532,
+        "missing": 0
+       },
+       "lstat Occurrence2.scroll": {
+        "calls": 1,
+        "ms": 0.030917000000044936,
+        "bytes": 0,
+        "missing": 0
+       },
+       "readFile Occurrence2.scroll": {
+        "calls": 1,
+        "ms": 0.10420900000099209,
+        "bytes": 532,
+        "missing": 0
+       }
+      },
+      "functions": {},
+      "ms": 1.59375,
+      "status": 200
+     },
+     {
+      "url": "/scrollspace/open",
+      "io": {
+       "stat letters": {
+        "calls": 1,
+        "ms": 0.04470799999762676,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat Occurrence2.scroll": {
+        "calls": 1,
+        "ms": 0.04049999999915599,
+        "bytes": 0,
+        "missing": 0
+       },
+       "readFile Occurrence2.scroll": {
+        "calls": 1,
+        "ms": 0.19712499999877764,
+        "bytes": 532,
+        "missing": 0
+       }
+      },
+      "functions": {},
+      "ms": 1.1112079999984417,
+      "status": 200
+     },
+     {
+      "url": "/native/vault/discover",
+      "io": {
+       "lstat mutable-space-0973eg": {
+        "calls": 7,
+        "ms": 0.7072499999994761,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat letters": {
+        "calls": 11,
+        "ms": 0.6869170000063605,
+        "bytes": 0,
+        "missing": 0
+       },
+       "readdir letters": {
+        "calls": 2,
+        "ms": 0.2896660000005795,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat letter.ink": {
+        "calls": 2,
+        "ms": 0.17570899999918765,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat m100.ink": {
+        "calls": 2,
+        "ms": 0.16950000000360887,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat m1000.ink": {
+        "calls": 2,
+        "ms": 0.16075099999943632,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat m5000.ink": {
+        "calls": 2,
+        "ms": 0.15283400000043912,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat n10.ink": {
+        "calls": 2,
+        "ms": 0.14212500000212458,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat n100.ink": {
+        "calls": 2,
+        "ms": 0.13670899999851827,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat n1000.ink": {
+        "calls": 2,
+        "ms": 0.13250000000334694,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat n5000.ink": {
+        "calls": 2,
+        "ms": 0.11504199999762932,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat .mutable": {
+        "calls": 1,
+        "ms": 0.07254199999806588,
+        "bytes": 0,
+        "missing": 1
+       }
+      },
+      "functions": {},
+      "ms": 2.565207999999984,
+      "status": 200
+     },
+     {
+      "url": "/native/open",
+      "io": {
+       "lstat .mutable-relocations": {
+        "calls": 2,
+        "ms": 0.36570799999753945,
+        "bytes": 0,
+        "missing": 2
+       },
+       "lstat mutable-space-0973eg": {
+        "calls": 2,
+        "ms": 0.2701259999994363,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat letters": {
+        "calls": 2,
+        "ms": 0.06983300000138115,
+        "bytes": 0,
+        "missing": 0
+       },
+       "stat letters": {
+        "calls": 2,
+        "ms": 0.07441599999947357,
+        "bytes": 0,
+        "missing": 0
+       },
+       "lstat n1000.ink": {
+        "calls": 3,
+        "ms": 0.11658299999544397,
+        "bytes": 0,
+        "missing": 0
+       },
+       "readFile n1000.ink": {
+        "calls": 3,
+        "ms": 3.7033749999973224,
+        "bytes": 13900881,
+        "missing": 0
+       },
+       "lstat .mutable-pair-c48d8ac5b77ef221fe708c0d0498d6e5fda4768f161e18a41f81b95c0b4ed918": {
+        "calls": 1,
+        "ms": 0.10304199999882258,
+        "bytes": 0,
+        "missing": 1
+       },
+       "lstat n1000.ink.md": {
+        "calls": 2,
+        "ms": 0.14712499999950523,
+        "bytes": 0,
+        "missing": 2
+       },
+       "readFile pending.json": {
+        "calls": 1,
+        "ms": 0.07512499999938882,
+        "bytes": 0,
+        "missing": 1
+       },
+       "readFile receipt.json": {
+        "calls": 2,
+        "ms": 0.14958300000216695,
+        "bytes": 0,
+        "missing": 2
+       }
+      },
+      "functions": {
+       "parseNativeEnvelope": {
+        "ms": 179.4359579999982,
+        "calls": 2
+       },
+       "validateResource": {
+        "ms": 5.632333000001381,
+        "calls": 1
+       },
+       "decodeGateDocument": {
+        "ms": 493.4669169999979,
+        "calls": 1
+       },
+       "validateNativeOwnership": {
+        "ms": 1.2721670000028098,
+        "calls": 1
+       },
+       "decodeNative": {
+        "ms": 577.7407080000012,
+        "calls": 1
+       },
+       "prepareLightweightFacts": {
+        "ms": 684.0978340000001,
+        "calls": 1
+       }
+      },
+      "ms": 744.351917,
+      "status": 200
+     }
+    ]
+   },
+   "fallback": {
+    "reused": true,
+    "members": 11,
+    "functions": {
+     "parseNativeEnvelope": {
+      "calls": 1,
+      "ms": 0.6000000238418579
+     },
+     "validateResource": {
+      "calls": 4,
+      "ms": 0.4999999403953552
+     },
+     "decodeGateDocument": {
+      "calls": 1,
+      "ms": 3.300000011920929
+     },
+     "validateNativeOwnership": {
+      "calls": 1,
+      "ms": 0
+     },
+     "decodeNative": {
+      "calls": 1,
+      "ms": 3.900000035762787
+     },
+     "resourceToRepository": {
+      "calls": 1,
+      "ms": 0.3999999761581421
+     },
+     "resourceOwnership": {
+      "calls": 1,
+      "ms": 0.699999988079071
+     },
+     "captureNative": {
+      "calls": 1,
+      "ms": 2.300000011920929
+     },
+     "admitNativeWithResource": {
+      "calls": 1,
+      "ms": 14.300000011920929
+     }
+    }
+   }
+  }
+ ]
+}
