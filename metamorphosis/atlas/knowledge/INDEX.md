@@ -1,0 +1,63 @@
+# Knowledge infrastructure
+
+**SEM · L1–L5 · workspace graph and navigation.** Start with a passage, an assertion or a resource. Each has an independent identity at the level where its meaning resides. The graph connects them across the workspace. For example, a Document is an architectural resource with an editor and a save destination. It can also be the subject of an assertion or the source of evidence. The two roles need an explicit association whenever their identifiers differ. [OS passport](../../ontology/entity-catalogue.md#os) · [SEM passport](../../ontology/entity-catalogue.md#sem)
+
+```mermaid
+flowchart TD
+ OS["Mutable OS"] --> DOC["Document infrastructure"]
+ OS --> SEM["SEM · knowledge"]
+ OS --> HOST["Desktop and applications"]
+ OS --> MAT["Composition and Material Grammar"]
+ SEM --> WG["workspace graph"]
+ SEM --> ON["semantic ontology"]
+ SEM --> OP["semantic operations"]
+ SEM --> UX["knowledge interactions"]
+ SEM --> TG["text and graph"]
+ SEM --> DB["persistence and retrieval"]
+ SEM --> EX["workspace exchange"]
+ DOC --> TG
+ MAT --> WG
+ HOST --> UX
+```
+
+| Magnify a branch | Questions and entry points |
+|---|---|
+| WG · workspace graph · L2 | Which resources can a person follow, and where is each represented today? See the inventory below. |
+| SEM · concepts · L3–L5 | [Entity and classification](../../ontology/semantic-knowledge.md#classification), [Mention](../../ontology/semantic-knowledge.md#occurrence), [Claim, participants and qualifiers](../../ontology/semantic-knowledge.md#statement), [Trait](../../ontology/semantic-knowledge.md#trait), [Relationship](../../ontology/semantic-knowledge.md#relationship), [Time](../../ontology/semantic-knowledge.md#time), [quantity](../../ontology/semantic-knowledge.md#quantity), [source and evidence](../../ontology/semantic-knowledge.md#evidence). |
+| OP · actions · L3–L5 | [Catalogue by action and authority](../../specifications/semantic-operations.md). Each row names inputs, continuity, validation and recovery. |
+| UX · knowledge interactions · L3–L5 | [Scry, CARDex, Pivot, Gloss, LER, projections and research workflows](interactions.md). |
+| TG · text and graph · L3–L5 | [Authority by object and ten lifecycle traces](../../specifications/text-graph-authority.md). |
+| STORE · persistence and retrieval · L3–L5 | [Physical model, recovery, search and context assembly](../../archaeology/knowledge-persistence.md). |
+| EXCHANGE · L3–L5 | [Select, export, inspect, reconcile and accept a contribution](../../specifications/workspace-exchange.md). |
+
+### Which workspace objects have a graph representation?
+
+**AS-IS evidence with TO-BE logical relationships.** “Represented” can mean a primary record, a saved projection, an embedded definition or a link requiring resolution. A join or product name alone says little about ownership. [Physical sources](../../archaeology/knowledge-persistence.md) · [Existing resource passports](../../ontology/entity-catalogue.md) · [Source anchors](../../archaeology/reference-anchors/INDEX.md)
+
+| Logical node or edge | Current evidence and limits |
+|---|---|
+| Workspace / Cavern scopes resources | Local vault binding and database metadata identify scope. Desktop sessions and vaults have distinct lifetimes. No universal workspace vertex required. |
+| Document contains Blocks | Native saved file, resident owner while editing, saved Resource and Block projections for lookup. Path is a locator. |
+| Document describes an Entity | DocumentEntityAssociation explicitly records a resource–Entity association. This has a different meaning from textual incidence. |
+| Block contains a Mention referring to an Entity | Authored standoff identity and segments live in the Document. Saved property/block facts project it into queries. Numerous visual occurrences may display one binding. |
+| Entity participates in Claim or Relationship | Canonical semantic records, ordered role-bearing Claim children, two directed Relationship endpoints. The same person may participate multiple times. |
+| Qualifier, Trait, Time, DataPoint and DataSet | Direct semantic children, typed Claim, Entity extension, authored value/dimensions and explicit membership respectively. |
+| Source and evidence | A source may be a Document, external identity or preserved snapshot. ClaimEvidence stores passage proof. Existence of the Claim does not establish present reachability of the passage. |
+| Trail / Waypoint / Portal | Research composition has authored definitions, ordered targets and placement context in its resource representation. Follow identities or locators. A global canonical SQL vertex for each was not established. |
+| Space | Spatial workspace material can refer to Blocks and resources through persisted layout or composition. A window's current geometry is operational state. Coverage as a workspace-wide semantic node remains open. |
+| Dossier | Curated grouping is a design use case. The CARDex tab is a placeholder. No verified general Dossier membership authority or exchange contract. |
+| Assets and other scholarly resources | File references and typed records (e.g. IIIF/source snapshots, Propositions) can participate through declared identity or dependency. An asset file path alone does not establish authorship or equivalence. |
+| Cells, SPANs, caret, previews, caches | Materialisation/session objects. Persist human-authored anchors or spatial arrangements where meaningful. Recreate incidental display state separately. |
+
+```mermaid
+flowchart LR
+ W["Workspace"] --> D["Document"]
+ W --> T["Trail"] --> Y["Waypoint"] --> B["Block / passage"]
+ D --> B --> M["Mention"] --> E["Entity"]
+ C["Claim"] --> P["Participant"] --> E
+ C --> Q["Qualifier"] --> TM["Time Entity"]
+ C --> EV["Evidence reference"] --> B
+ E --> R["Relationship"] --> E2["Entity"]
+```
+
+The four coordinated views answer different questions. The [conceptual and logical models](../../ontology/semantic-knowledge.md) explain meaning and identity, the [physical model](../../archaeology/knowledge-persistence.md) identifies current storage and failure boundaries, and the [interaction model](interactions.md) traces how a researcher acts on the same objects. [Mutability dimension](../mutability.md)

@@ -36,3 +36,18 @@ These records preserve **human-supplied intent** from the Phase II review. The e
 ### DIR-007 · Addressable characters and resident annotation boundaries
 
 **Intent and motivation.** Give a materialised character a handle suitable for editing and for retaining the start or end of an annotation. A character insertion before a passage can leave both handles pointing to the same surviving letters. **Implication:** distinguish surviving object, shifted logical index and changed visual coverage. Status is human-established for the transient Cell role. The exact coordinate convention and per-materialisation SPAN mapping remain open. [Historical Cell and property](../archaeology/reference-anchors/INDEX.md#a15) · [Resident endpoint evidence](../archaeology/reference-anchors/INDEX.md#a39) · [ADR-001](../decisions/register.md#adr-001)
+
+## Phase III additions
+
+The earlier DIR identifiers remain stable. Constitutional numbers express order, while DIR identifiers identify records across reviews. Each record below pairs a reason with a failure witness. [Human direction](phase-iii-directive.md) · [Constitution](principles.md)
+
+| Record | Intent and review witness |
+|---|---|
+| <a id="dir-008"></a>DIR-008 · Mutability (01) | Preserve meaningful continuity across changes of form. Move a cited Block, then distinguish the continuing Block from a newly derived edition. [Witnesses](../atlas/mutability.md) |
+| <a id="dir-009"></a>DIR-009 · Provenance (04) | Let a reader distinguish observation, assertion, transformation and acceptance. Import a disputed assertion and recover its original attribution. [Exchange](../specifications/workspace-exchange.md) |
+| <a id="dir-010"></a>DIR-010 · Composability (07) | A researcher can reuse an object in another arrangement. Remove one placement and inspect surviving targets. [Material Grammar](../specifications/material-grammar.md) |
+| <a id="dir-011"></a>DIR-011 · Local Authority (08) | An offline workspace can accept an edit and later compare an incoming contribution against its own current state. [Reconciliation](../specifications/workspace-exchange.md) |
+| <a id="dir-012"></a>DIR-012 · Knowledge Graph Coherence (09) | A Claim can lead to an independently stored source. A missing source remains intelligible and recoverable. [Workspace graph](../atlas/knowledge/INDEX.md) |
+| <a id="dir-013"></a>DIR-013 · Latent Complexity (11) | Typing with Scry closed and retrieval disabled should incur no discovery or embedding work. [Workloads](../verification/knowledge-workloads.md) |
+| <a id="dir-014"></a>DIR-014 · Architectural Economy (12) | Trace one rename from two interfaces to one authority. Require a concrete failure before adding another coordination mechanism. [Operations](../specifications/semantic-operations.md) |
+| <a id="dir-015"></a>DIR-015 · Local-first Responsiveness (14) | Compare matched edits as unrelated graph size grows. Keep invocation costs visible and preserve input correctness. [Evidence plan](../verification/knowledge-workloads.md) |

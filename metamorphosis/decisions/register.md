@@ -34,3 +34,18 @@ A compatible host can render the Block through its own presentation machinery. T
 | Locality | Attribute work to affected records, materialisations and visible dependencies. | Quantitative budgets and evidence for profitable sharing. |
 
 [Constitution](../constitution/principles.md) · [Unresolved issues](../progress/open-questions.md) · [Maturity by entity](../progress/entity-coverage.md)
+
+## Phase III review authority
+
+The human architect approved Phase II and directed Phase III in §§1, 5 and 25. Earlier ADRs and their limits continue to apply. [Decision source](../constitution/phase-iii-directive.md)
+
+| Record and status | Decision | Consequence and boundary |
+|---|---|---|
+| <a id="adr-004"></a>ADR-004 · Approved | Mutability defines Mutable. | Document identity continuity and lineage per transformation. A split or a scholarly disagreement can justify a new identity. |
+| <a id="adr-005"></a>ADR-005 · Approved | The workspace is local-first. Human collaboration primarily uses asynchronous package exchange. Isolated live collaboration, including an AI co-editor, is permissible. | Coherence between local occurrences, import reconciliation and optional remote participation are three separate problems. Local use requires no distributed consensus, OT, CRDT or per-character network metadata. Exact local ordering, revision and AI capability contracts remain open. |
+| <a id="adr-006"></a>ADR-006 · Approved | The knowledge graph represents interconnected workspace resources and knowledge. | Logical links can cross physical authorities. Schema, canonical ownership in the reconstruction and persistence formats remain open. |
+| <a id="adr-007"></a>ADR-007 · Approved | Obsidian-like responsiveness is the ambition for ordinary local block editing. | Match comparable workloads and isolate explicitly invoked capabilities. No latency budget or implementation technology was selected. |
+
+**Endorsed directions.** Use resource-level synchronisation under local mutation authority, explicit reconciliation of portable subgraphs, provenance-preserving shared semantic operations, representational independence, locality, latent complexity and architectural economy. Model mutability explicitly. Each needs operational witnesses before contract approval. [Mutability](../atlas/mutability.md) · [Questions](../progress/open-questions.md)
+
+**Open for human review.** Ontology refinements, detailed semantic operations, package closure and revision comparison, storage and recovery boundaries, AI authorisation, performance budgets and implementation technologies. No model in the Phase III Atlas settles these by depicting a candidate. [Review report](../progress/phase-reports/PHASE_03_KNOWLEDGE_ONTOLOGY_AND_UX_REPORT.md)
