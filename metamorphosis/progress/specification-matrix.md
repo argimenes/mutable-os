@@ -1,18 +1,20 @@
-# Preliminary specification coverage
+# Specification coverage
+
+**Phase II drill-down** · [Document, Block and representation](entity-coverage.md#document) · [Text editing constituents](entity-coverage.md#text) · [Shell, knowledge, material and extension](entity-coverage.md#other). Human approval applies at the scope identified by each decision.
 
 ### Map 9 · Choose the next investigation
 
 **TRANSITION · verification across dimensions · L0–L6.** Cells describe Phase I knowledge for the named entities at the stated depth. They do not certify current product quality. The evidence is the linked map or study in each row. Depth denotes the deepest example examined, and applies only to the example. Human review has yet to decide policy and performance budgets.
 
-**Legend** · U Uninvestigated · I Investigated · D Drafted · R Under review · A Approved · F Deferred · X Requires experimental validation. An investigated cell has a concrete trace. A draft adds a boundary or worked contract. R requires a specification in active human review, A a recorded approval. F records intentional postponement. X identifies a question that inspection alone cannot settle.
+**Legend** · U Uninvestigated · I Investigated · D Drafted · R Under review · A Approved · F Deferred · X Requires experimental validation · N/A Not applicable to this entity. An investigated cell has a concrete trace. A draft adds a boundary or worked contract. R requires a specification in active human review, A a recorded approval. F records intentional postponement. X identifies a question that inspection alone cannot settle.
 
 | Domain and deepest sample | Structure | Behaviour | Interaction | Information | Presentation | Extension | Operation | Time | Performance |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | [OS / SHELL / WIN / HOST](../atlas/macroarchitecture/desktop.md) · L3 transfer | D | I | D | I | I | I | I | I | X |
-| [APP / EXT](../archaeology/feature-inventory.md) · L2 registration | I | I | I | I | I | D | I | U | U |
-| [DOC / BLOCK / PLACE / VIEW](../atlas/macroarchitecture/objects.md) · L3 identity | D | I | I | D | I | I | I | I | I |
+| [APP / EXT](entity-coverage.md#other) · L2 registration | I | I | I | I | I | D | I | U | U |
+| [DOC / BLOCK / PLACE / VIEW](entity-coverage.md#document) · L3 identity | D | I | I | D | I | I | I | I | I |
 | [INPUT / SEL](../atlas/macroarchitecture/input.md) · L5 scoped Save | I | D | D | I | I | I | I | I | X |
-| [TEXT / CELL](../atlas/microarchitecture/text.md) · L5 index conversion | D | D | I | D | I | U | I | I | X |
+| [TEXT / CELL](entity-coverage.md#text) · L5 index conversion | D | D | I | D | I | U | I | I | X |
 | [PROP / RANGE / TX](../atlas/microarchitecture/mutation.md) · L6 replacement | I | D | I | D | I | I | D | D | I |
 | [SPAN / GEOM / VIEW](../atlas/microarchitecture/rendering.md) · L4 fragments | D | I | I | D | D | I | D | I | X |
 | [SEM / ENTITY / CLAIM](../atlas/macroarchitecture/objects.md) · L3 evidence | I | I | I | D | I | U | I | I | U |

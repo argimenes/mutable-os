@@ -3,6 +3,8 @@
 **Project Metamorphosis · 6 December 2026 · Submitted for architectural review**  
 Mutable baseline `083d72d17a093c6d55eadc866f629d03f70e6ca7`
 
+**Subsequent review.** The human architect approved Phase I subject to refinements in the [Phase II directive](../../constitution/phase-ii-directive.md). The questions and proposed next step below are the historical submission. [Current decisions](../../decisions/register.md) · [Phase II report](PHASE_02_IDENTITY_OWNERSHIP_AND_ONTOLOGY_REPORT.md)
+
 ## Executive summary
 
 Mutable already demonstrates its central architectural idea in a working authoring scenario. An author can edit a Document in Scroll with Flint closed, open the same material in Flint, and save the Document and the Space arrangement independently. The Document supplies text and meaning, the Space supplies placement, and each mounted occurrence supplies its own selection and geometry. Those lifetimes give the reconstruction a concrete starting point. [Application lifecycle qualification](../../../MUTABLE_APPLICATION_INDEPENDENCE_AND_LIFECYCLE_REPORT.md) · [Desktop map](../../atlas/macroarchitecture/desktop.md)

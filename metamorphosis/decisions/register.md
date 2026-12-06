@@ -1,0 +1,36 @@
+# Architectural decision register
+
+**Review authority** · Human architect, Phase II directive §§5–8, 10–12 and 20, received 6 December 2026. Phase I archaeology is approved subject to those refinements. Approval applies to the statements below. Draft diagrams, witnesses and candidate protocols have their own maturity. [Decision source](../constitution/phase-ii-directive.md) · [Design intents](../constitution/design-intents.md)
+
+<a id="adr-001"></a>
+### ADR-001 · Cells belong to a materialisation — approved
+
+A Cell represents an individual character instance in a materialised stream. Runtime identity supports ordering, manipulation and resident standoff boundaries, with DOM correspondence and geometry where applicable. Release may destroy every Cell. A reader reconstructs the materialisation and rebinds annotations from the resource. Character identity ends with the materialisation. Persistent text and semantic annotation identity are independent of Cell IDs.
+
+**Rationale and alternatives.** A reference to the first and last surviving character can spare repeated rewrites of disjoint ranges. Requiring a permanent ID per character would make this local technique part of every file, including files read by consumers with no Cells. A SPAN wrapper alone would omit the endpoint role. Geometry ownership, sharing a sequence for efficiency, character units and the portable boundary encoding remain open. [Cell investigation](../specifications/text-materialisation.md) · [DIR-007](../constitution/design-intents.md#dir-007)
+
+<a id="adr-002"></a>
+### ADR-002 · Resources have identity independent of an application — approved
+
+Opening a Document in Flint selects a host and workflows. Flint is a general-purpose Document manager. The Document keeps its identity, constituent Blocks and intended uses when opened elsewhere. Editorial capabilities can differ. The same native publication may be read in Flint and studied with Folio tooling.
+
+**Rationale and alternatives.** Application-owned file categories would make transfer or embedding imply conversion. Equivalent workflow support in every host would duplicate specialist tools. Scoping of identifiers across vaults, copies, deletion and restoration still needs specification. [Identity matrix](../ontology/identity-lifecycle.md) · [DIR-002](../constitution/design-intents.md#dir-002)
+
+<a id="adr-003"></a>
+### ADR-003 · Blocks encapsulate intrinsic behaviour and presentation — approved
+
+A compatible host can render the Block through its own presentation machinery. The Block owns the meaning of its content and intrinsic behaviour. A host supplies context and available capabilities, and an application can add specialised workflows. Hosting a Spread in Flint must not require a second Spread renderer or launching Folio. Reusable text, geometry, input and transaction services can serve multiple Block types.
+
+**Rationale and alternatives.** Implementing a Block in every application makes fidelity contingent on the host. Embedding the whole specialist application makes basic presentation contingent on its lifecycle. Equally, duplicating a common editor inside every Block obscures shared invariants. Capability discovery, missing-capability behaviour and module packaging remain design work. [Hosting study](../specifications/block-sovereignty.md) · [DIR-003](../constitution/design-intents.md#dir-003)
+
+### Endorsed investigation directions
+
+| Direction | Constraint on the investigation | Decision still needed |
+|---|---|---|
+| Block-level logical synchronisation and incremental change | Define what same-revision agreement means for affected occurrences. Logical changes must be intelligible without Cell pointers, DOM, geometry or app instances. | Authority owner, revision scope, ordering, recovery and Undo. |
+| Representational independence | Permit independent materialisations and projections using no Cells. Sharing a resident structure remains an optional optimisation. | Ownership, allocation, eviction and mapping within one materialisation. |
+| Shared capabilities | Test small explicit contracts with real callers. | Negotiation, versioning and refusal. |
+| Hierarchical magnification and DIRs | Use entity entry points and record human intent separately from inferred history. | Decomposition can change as evidence improves. |
+| Locality | Attribute work to affected records, materialisations and visible dependencies. | Quantitative budgets and evidence for profitable sharing. |
+
+[Constitution](../constitution/principles.md) · [Unresolved issues](../progress/open-questions.md) · [Maturity by entity](../progress/entity-coverage.md)

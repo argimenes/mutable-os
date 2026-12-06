@@ -1,0 +1,38 @@
+# Design Intent Records
+
+These records preserve **human-supplied intent** from the Phase II review. The examples illustrate consequences. Code and tests provide archaeological support, never evidence of an author's private motivation. No earlier historical motive is asserted beyond the available record. [Directive](phase-ii-directive.md) · [Decisions](../decisions/register.md)
+
+<a id="dir-001"></a>
+### DIR-001 · Semantic Independence
+
+**Intent and motivation.** Let an author assert meaning that survives changes in rendering or host. Two entity references can overlap a style range. Switching the style off must preserve the authored assertions and targets. Geometry may change completely when a passage wraps. **Implication:** associate meaning with logical text and persist enough to recover it. Status is constitutional. The boundary encoding and behaviour of a partially consumed reference remain open. [PROP and RANGE evidence](../archaeology/reference-anchors/INDEX.md#a18) · [ADR-001](../decisions/register.md#adr-001)
+
+<a id="dir-002"></a>
+### DIR-002 · Resource Independence
+
+**Intent and motivation.** Let an author bring the same Document to the environment appropriate to the work. A publication can appear in Flint while its comparative reading tools live in Folio. A Scroll Space can change arrangement without changing its source. **Implication:** distinguish resource, binding, preferred workflow, active host and current occurrence. Status is constitutional. Copy and cross-vault transfer policy remain open. [DOC and HOST evidence](../archaeology/reference-anchors/INDEX.md#a05) · [ADR-002](../decisions/register.md#adr-002)
+
+<a id="dir-003"></a>
+### DIR-003 · Block Sovereignty
+
+**Intent and motivation.** A reader opening an embedded Folio Document in Flint should recognise and use its constituent Blocks. The Spread owns the relationship of its Leaves. A host supplies space and available operations. **Implication:** make intrinsic rendering reusable and identify what each operation requires. Status is constitutional. How a Block reports partial support remains open. [BLOCK and CAP study](../specifications/block-sovereignty.md) · [ADR-003](../decisions/register.md#adr-003)
+
+<a id="dir-004"></a>
+### DIR-004 · Representational Independence
+
+**Intent and motivation.** A live paragraph, an SVG inscription and a search excerpt serve different reading and editing needs. An edit to their common Block must remain intelligible even if only one has character SPANs. **Implication:** speak in terms of logical changes and revision agreement. Status is constitutional. Block-level synchronisation and independent materialisations are endorsed directions. Delivery mechanism and shared-storage optimisations are open. [SYNC scenarios](../specifications/block-synchronisation.md) · [ADR-001](../decisions/register.md#adr-001)
+
+<a id="dir-005"></a>
+### DIR-005 · Locality
+
+**Intent and motivation.** Keep typing responsive as unrelated files, windows and semantic objects accumulate. A second visible copy at a different width can legitimately require another layout. **Implication:** attribute each update to a changed dependency, measure unrelated work separately and delay or release representations when their use permits. Status is constitutional, empirical thresholds are open. [GEOM and SYNC experiments](../verification/evidence-plan.md#locality) · [Decision status](../decisions/register.md)
+
+<a id="dir-006"></a>
+### DIR-006 · Human Legibility
+
+**Intent and motivation.** A human should be able to follow a change from its author to the affected Block and the view that displays it. A failed host transfer should have an identifiable owner and recovery step. **Implication:** name dependencies, keep operations small, and justify a common abstraction by what two callers actually need. Status is constitutional. Detailed module boundaries and technology are open. [HOST example](../archaeology/reference-anchors/INDEX.md#a05) · [ADR-003](../decisions/register.md#adr-003)
+
+<a id="dir-007"></a>
+### DIR-007 · Addressable characters and resident annotation boundaries
+
+**Intent and motivation.** Give a materialised character a handle suitable for editing and for retaining the start or end of an annotation. A character insertion before a passage can leave both handles pointing to the same surviving letters. **Implication:** distinguish surviving object, shifted logical index and changed visual coverage. Status is human-established for the transient Cell role. The exact coordinate convention and per-materialisation SPAN mapping remain open. [Historical Cell and property](../archaeology/reference-anchors/INDEX.md#a15) · [Resident endpoint evidence](../archaeology/reference-anchors/INDEX.md#a39) · [ADR-001](../decisions/register.md#adr-001)

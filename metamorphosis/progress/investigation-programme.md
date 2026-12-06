@@ -1,5 +1,7 @@
 # Investigation programme after Phase I review
 
+**Historical Phase I proposal.** Phase II has since investigated identity, coordinates, synchronisation and hosting. The current proposed sequence follows the [Phase II report](phase-reports/PHASE_02_IDENTITY_OWNERSHIP_AND_ONTOLOGY_REPORT.md#phase-iii).
+
 Each step is a proposed specification pass, subject to human direction. The outputs are contracts and reviewable examples. A benchmark proposal requires its own later authorisation to execute.
 
 | Order | Investigation | Reviewable output and exit condition |

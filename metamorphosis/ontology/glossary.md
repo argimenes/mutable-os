@@ -1,15 +1,17 @@
 # Provisional glossary
 
+Phase II expands these terms into [resource and representation passports](resource-model.md) and an [identity matrix](identity-lifecycle.md). CELL, DOC and BLOCK carry the approved constraints in [ADR-001–003](../decisions/register.md).
+
 **TO-BE vocabulary for review.** “Primitive” means a distinction needed to describe these behaviours, without implying a class or storage table. Composite objects have their own identity or lifecycle. A role is contextual. An implementation form describes a mechanism recovered from the code.
 
 | Term | Kind | Working definition and collision to avoid |
 |---|---|---|
 | Document | Composite resource | Identifiable authored content with a live revision, bindings and views. A filename locates a saved representation. A tab hosts a working presentation. |
-| Block | Primitive authored unit | Typed content with payload and structural slots. “Block” in older code can also mean a mounted imperative object. |
+| Block | Primitive authored unit | Compositional unit encapsulating content, intrinsic behaviour and presentation, with shared infrastructure available through contracts. “Block” in older code can also mean a mounted imperative object. |
 | Container | Role | A Block or arrangement that holds members under stated ownership rules. Membership alone does not imply deletion rights. |
 | Placement / occurrence | Structural primitive / derived role | A placement attaches content in an authored graph. An occurrence is a traversal of content in one projection. A Space surface occurrence also has arrangement-specific identity. |
 | Projection | Derived representation | A selected root or object represented for a view. A saved fact projection is a different, evidence-bearing derivation. Qualify the word at the boundary. |
-| Character / Cell / SPAN | Text unit / working address / DOM form | Describe the Unicode unit explicitly. Text Cells can be resident identities or expanded inline records. Screen Cells in Phosphor are grid positions. A mounted SPAN realises a presentation. |
+| Character / Cell / SPAN | Text unit / working address / DOM form | Describe the Unicode unit explicitly. A Cell represents one character instance during a materialisation and can anchor a resident standoff boundary. Legacy expanded storage is archaeological evidence. Screen Cells in Phosphor are grid positions. A mounted SPAN realises a presentation. |
 | Position / Range | Primitives | A boundary and an interval in a declared coordinate system. Name inclusivity, unit, block and direction where applicable. |
 | Anchor | Role | A position with affinity, or a durable locator of an object/passage. A geometric attachment point has a third lifetime. Qualify each use. |
 | Selection / caret | Session state | Anchor and head in an occurrence, with direction and possibly secondary selections. A caret is a collapsed selection or insertion boundary in context. |

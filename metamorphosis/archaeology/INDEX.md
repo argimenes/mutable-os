@@ -1,6 +1,8 @@
 # Archaeology index
 
-**Baseline** · Mutable at `083d72d17a093c6d55eadc866f629d03f70e6ca7`. The working tree was clean before creation of this workspace. Investigation used tracked files, selected symbol bodies, tests, qualification records and file-specific Git history. The baseline gives each observation a reproducible context.
+**Phase II supplement.** New anchors A37–A55 cover scoped resource identity, resident leases and endpoints, independent SDK views, Spread hosting, Portal definitions and Scroll detail. [Phase II anchors](reference-anchors/INDEX.md#a37)
+
+**Phase I baseline** · Mutable at `083d72d17a093c6d55eadc866f629d03f70e6ca7`. The working tree was clean before creation of this workspace. Investigation used tracked files, selected symbol bodies, tests, qualification records and file-specific Git history. The baseline gives each observation a reproducible context.
 
 | Find | Use |
 |---|---|

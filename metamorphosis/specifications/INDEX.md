@@ -1,5 +1,7 @@
 # Specification entry points
 
+**Phase II review paths:** [Block-level synchronisation and five scenarios](block-synchronisation.md) · [Cell materialisation, coordinates and endpoint examples](text-materialisation.md) · [Block Sovereignty and host support](block-sovereignty.md) · [resource and representation lifecycles](../ontology/identity-lifecycle.md).
+
 The current drafts identify contracts that future specifications must settle. Each entry links to an observed path, its proposed boundary or a witness for later verification.
 
 | Domain | First contract to review |

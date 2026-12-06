@@ -2,7 +2,7 @@
 
 ### Map 6 · Follow a character from storage into two layouts
 
-**AS-IS · informational and presentational · L2–L4.** Scope is an eligible compact, mounted TextBlock. Some content uses the expanded inline representation. Allocation is lazy. Box labels distinguish semantic identity from working addresses. [Logical units](../../archaeology/reference-anchors/INDEX.md#a16) · [Resident Cells](../../archaeology/reference-anchors/INDEX.md#a17) · [DOM presentation](../../archaeology/reference-anchors/INDEX.md#a20). The minimum lifetime required for a character identity remains open.
+**AS-IS · informational and presentational · L2–L4.** Scope is an eligible compact, mounted TextBlock. Some content uses the expanded inline representation. Allocation is lazy. Box labels distinguish semantic identity from working addresses. [Logical units](../../archaeology/reference-anchors/INDEX.md#a16) · [Resident Cells](../../archaeology/reference-anchors/INDEX.md#a17) · [DOM presentation](../../archaeology/reference-anchors/INDEX.md#a20). ADR-001 establishes that Cell identity ends with its materialisation. The shared resident sequence below describes the observed compact path. [Independent materialisations](../../specifications/text-materialisation.md#resident)
 
 ```mermaid
 flowchart TD
@@ -34,6 +34,6 @@ Take the text **A😀é** with decomposed final letter (U+0065 U+0301). Its fou
 
 **TO-BE.** Require every offset-bearing contract to name resource or block, coordinate unit, interval convention and version where delayed use is possible. Distinguish a typed space, an inline line break, a structural paragraph boundary and a visual wrap. Preserve the ability to address a single character or point even when styling spans overlap. Keep RTL selection direction, emoji sequences joined with U+200D, combining marks, leading/trailing space and empty blocks in the acceptance corpus. Grapheme navigation under fallback and the fidelity promised by terminal and read-only representations need review. [Question Q4](../../progress/open-questions.md#q4)
 
-**TRANSITION.** Preserve precise bidirectional correspondence between logical positions and mounted input. Reconsider permanent character records and DOM ownership separately. The historical model provides evidence for stable endpoints and geometric control. Compact admission and resident leases provide independent evidence that different lifetimes work. [Historical lessons](../../archaeology/historical-lessons.md)
+**TRANSITION.** Preserve precise bidirectional correspondence between logical positions and mounted input. Retain reconstructible character objects. Investigate their correspondence to DOM separately. The historical model provides evidence for stable endpoints and geometric control. Compact admission and resident leases provide independent evidence that different lifetimes work. [Historical lessons](../../archaeology/historical-lessons.md)
 
 **Passports** · [TEXT](../../ontology/entity-catalogue.md#text) · [CELL](../../ontology/entity-catalogue.md#cell) · [SPAN](../../ontology/entity-catalogue.md#span) · [PROP](../../ontology/entity-catalogue.md#prop)

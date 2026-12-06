@@ -1,16 +1,15 @@
 # Project Metamorphosis
 
-**Phase I · Architectural Archaeology and Atlas Foundation · submitted for human review**
+**Phase II · Identity, Ownership, Representation and the Architectural Ontology · submitted for review**
 
-Mutable lets a passage participate in several activities at once. An author can edit it in Flint, arrange it on a Scroll desk, follow a reference to an Entity, and return to the same words. Designing the reconstruction starts with knowing which object each action changes.
+A reader can open the same publication in Flint and Folio. Its Blocks supply their intrinsic behaviour and presentation. Each host can offer a different workflow. A text editor may materialise character Cells to maintain annotation boundaries while a search excerpt of the same Block uses plain text.
 
-| Enter here | What to look for |
+| Start here | Review purpose |
 |---|---|
-| [Phase I report](progress/phase-reports/PHASE_01_ARCHITECTURAL_ARCHAEOLOGY_REPORT.md) | Findings, evidence limits, reading order and decisions requested |
-| [Architecture Atlas](atlas/INDEX.md) | Follow a Document from desktop to character geometry |
-| [Entity passports](ontology/entity-catalogue.md) | Look up an identifier used in any diagram |
-| [Archaeology index](archaeology/INDEX.md) | Locate a symbol, test, report or historical revision |
-| [Specification matrix](progress/specification-matrix.md) | See which questions have evidence and which need experiments |
-| [Foundational mandate](constitution/foundational-directive.md) | Original directive, preserved verbatim |
+| [Phase II report](progress/phase-reports/PHASE_02_IDENTITY_OWNERSHIP_AND_ONTOLOGY_REPORT.md) | Findings, decisions, unresolved choices and recommended reading order |
+| [Architecture Atlas](atlas/INDEX.md) | Descend from Mutable OS to an entity, operation or algorithm |
+| [Decision register](decisions/register.md) and [Design Intent Records](constitution/design-intents.md) | Distinguish approved constraints, human motivation and endorsed investigations |
+| [Identity and lifecycle matrix](ontology/identity-lifecycle.md) | Check what survives copy, transclusion, delete, restore and transfer |
+| [Coverage](progress/specification-matrix.md) and [questions](progress/open-questions.md) | Inspect maturity and decisions still needed |
 
-All architecture proposals are provisional. The human review of Phase I precedes further investigation.
+Phase I archaeology received human approval subject to the Phase II refinements. [Phase I report](progress/phase-reports/PHASE_01_ARCHITECTURAL_ARCHAEOLOGY_REPORT.md) · [Original mandate](constitution/foundational-directive.md) · [Phase II directive](constitution/phase-ii-directive.md)

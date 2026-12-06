@@ -1,5 +1,18 @@
 # Constitutional principles
 
+The Phase II review establishes the following constitutional principles. Their motivation is recorded in the [Design Intent Records](design-intents.md). Their scope of approval and open consequences are recorded in the [decision register](../decisions/register.md).
+
+| Human principle | Review witness |
+|---|---|
+| [Semantic Independence](design-intents.md#dir-001) | Turn off a style or switch to SVG. The authored meaning and target of a reference survive. |
+| [Resource Independence](design-intents.md#dir-002) | Open one Document in a different host. Its identity survives and the host declares which workflows are available. |
+| [Block Sovereignty](design-intents.md#dir-003) | A compatible general-purpose host presents a Spread through the Block's rendering machinery. |
+| [Representational Independence](design-intents.md#dir-004) | Two occurrences can agree on a logical revision while employing different local editing and rendering structures. |
+| [Locality](design-intents.md#dir-005) | Hold the edit and related visible material fixed, add unrelated Documents, and count work. |
+| [Human Legibility](design-intents.md#dir-006) | Follow one accepted mutation, identify its owner and list which consumers can be affected. |
+
+### Earlier principles and their application
+
 | Principle | Consequence a reviewer can check |
 |---|---|
 | Same Thing. Many Forms. | Opening a second view of a Document preserves its resource identity. Each mounted occurrence can wrap, select and scroll independently. |

@@ -1,5 +1,7 @@
 # A Document, its occurrences and its evidence
 
+The current hierarchy distinguishes PLACE, OCC, VIEW and HOST. [Relationship types and cardinalities](../../ontology/resource-model.md#representations) · [Lifecycle matrix](../../ontology/identity-lifecycle.md)
+
 ### Map 4 · Trace an Entity mention back to its source
 
 **AS-IS · informational and temporal · L1–L3.** Scope is a Document with text reachable through two placements and one entity reference. Source links are the [record definitions](../../archaeology/reference-anchors/INDEX.md#a06), [projection](../../archaeology/reference-anchors/INDEX.md#a08), [fact contract](../../archaeology/reference-anchors/INDEX.md#a25) and [claim schema](../../archaeology/reference-anchors/INDEX.md#a26). Cross-vault target policy and Dossier identity remain open.
