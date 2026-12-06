@@ -230,6 +230,8 @@ operational / interactional · [Map](../specifications/block-synchronisation.md#
 <a id="sem"></a>
 ### SEM · Knowledge domain
 
+Phase III drill-down · [workspace graph and research workflows](../atlas/knowledge/INDEX.md).
+
 L1 · Parent [OS](#os) · Constituents [ENTITY](#entity), [CLAIM](#claim), [MENTION](#mention), [REL](#rel) · Related [DOC](#doc).
 
 Resolves scoped authored knowledge and derived passage evidence. Scoped queries/commands → records or evidence with freshness. Vault authority is explicit. **Witness.** A stale saved mention cannot override live evidence. Keep unknown coverage visible.
@@ -238,6 +240,8 @@ informational / temporal · [Map](../atlas/macroarchitecture/objects.md) · [Con
 
 <a id="entity"></a>
 ### ENTITY · Entity
+
+Phase III drill-down · [classification, identity and retirement](semantic-knowledge.md#classification).
 
 L2 · Parent [SEM](#sem).
 
@@ -248,6 +252,8 @@ informational / temporal · [Map](../atlas/macroarchitecture/objects.md) · [Con
 <a id="claim"></a>
 ### CLAIM · Claim
 
+Phase III drill-down · [participants, qualifiers, evidence and statement lifecycle](semantic-knowledge.md#statement).
+
 L2 · Parent [SEM](#sem) · Related [ENTITY](#entity).
 
 Expresses an authored assertion with participants, qualifiers and optional evidence. Claim command plus expected revisions → assertion and associated roles. Source evidence can cite a Document. **Witness.** Verify parent conflict and unchanged source Documents when graph roles change.
@@ -257,6 +263,8 @@ informational / temporal · [Map](../atlas/macroarchitecture/objects.md) · [Con
 <a id="mention"></a>
 ### MENTION · Mention
 
+Phase III drill-down · [authored occurrence and projected locations](semantic-knowledge.md#occurrence).
+
 L2 · Parent [SEM](#sem).
 
 Records evidence of an authored reference at one or more source ranges. Derived facts carry resource context and can be recomputed. An Entity has independent identity. **Witness.** A shifted reference can preserve meaning. Verify wording, offsets and freshness separately.
@@ -265,6 +273,8 @@ informational / temporal · [Map](../atlas/macroarchitecture/objects.md) · [Con
 
 <a id="rel"></a>
 ### REL · Relationship
+
+Phase III drill-down · [directed edge and historical MetaRelation](semantic-knowledge.md#relationship).
 
 L2 · Parent [SEM](#sem).
 

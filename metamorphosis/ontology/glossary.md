@@ -33,3 +33,13 @@ Phase II expands these terms into [resource and representation passports](resour
 | Ghost | Composite authored object | Retired text or material with source provenance and optional anchors. Historical revisions and temporary undo entries have other access and lifetime rules. |
 
 [Canonical records](../archaeology/reference-anchors/INDEX.md#a06) · [Standoff range rules](../archaeology/reference-anchors/INDEX.md#a18) · [Research records](../../src/features/scrollspace/research/model.ts) · [Trait counting](../../src/knowledge-sqlite/cardex-query.mjs) · [Material evidence](../specifications/material-grammar.md) · [Stable passports](entity-catalogue.md)
+
+### Phase III terminology used at authority boundaries
+
+| Term | Meaning in this investigation |
+|---|---|
+| Participant / qualifier | An identified incidence connects an Entity to a particular Claim. A participant fills an involvement role. A qualifier supplies scope or classification. Distinct incidences may target the same Entity. [Claim model](semantic-knowledge.md#statement) |
+| Source / evidence / provenance | A source is consulted material. An evidence reference cites material for an assertion. Provenance records the origins, authorship and transformations of the assertion, source or contribution. [Evidence passport](semantic-knowledge.md#evidence) |
+| Document count / workspace count | A count must name its unit and coverage. Multiple rendered occurrences, separately authored annotation segments and repeated Claim roles can produce different valid totals. [Reference list](../atlas/knowledge/interactions.md#ler) |
+| Local Claim Gloss / workspace Claim / Proposition | A Document-scoped interpretive annotation, an independently authored semantic assertion and a Thesis research object have different owners. Preserve their original identities through deliberate promotion or citation. [Research interfaces](../atlas/knowledge/interactions.md) |
+| Portable contribution / acceptance | A researcher may export selected material with its originating identities. Incorporating it into another workspace is a separate locally authorised act. [Reconciliation](../specifications/workspace-exchange.md#review) |

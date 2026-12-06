@@ -1,6 +1,6 @@
 # Working in Metamorphosis
 
-Read the [mandate](constitution/foundational-directive.md), [Phase II directive](constitution/phase-ii-directive.md), [engineering requirements](constitution/engineering-requirements.md) and [decisions](decisions/register.md) before extending this workspace. Keep architectural work here. Phase II concludes with its report and awaits human review. Preserve historical reports as dated evidence.
+Read the [mandate](constitution/foundational-directive.md), [Phase II directive](constitution/phase-ii-directive.md), [Phase III directive](constitution/phase-iii-directive.md), [engineering requirements](constitution/engineering-requirements.md) and [decisions](decisions/register.md) before extending this workspace. Keep architectural work here. The human architect approved Phase II. Phase III concludes with its report and awaits human review. Preserve historical reports as dated evidence.
 
 - Keep this workspace documentary. Diagram source and explicitly labelled pseudocode belong next to the explanation they support.
 - Attribute observed behaviour to a repository revision and a named symbol or test. Record the workload and environment for measurements. Treat older guides as leads to verify.

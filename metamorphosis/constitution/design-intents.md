@@ -1,6 +1,6 @@
 # Design Intent Records
 
-These records preserve **human-supplied intent** from the Phase II review. The examples illustrate consequences. Code and tests provide archaeological support, never evidence of an author's private motivation. No earlier historical motive is asserted beyond the available record. [Directive](phase-ii-directive.md) · [Decisions](../decisions/register.md)
+These records preserve **human-supplied intent** from the Phase II review and Phase III directive. The examples illustrate consequences. Code and tests provide archaeological support, never evidence of an author's private motivation. No earlier historical motive is asserted beyond the available record. [Directive](phase-ii-directive.md) · [Decisions](../decisions/register.md)
 
 <a id="dir-001"></a>
 ### DIR-001 · Semantic Independence

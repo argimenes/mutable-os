@@ -1,6 +1,6 @@
 # Coverage by constituent entity
 
-**Phase II review ledger.** A status applies only to the stated proposition. R means submitted for human review. A cites a human decision. I has traced evidence, D a draft with witnesses, F deliberate deferral, X an empirical comparison outstanding. N/A marks an operation outside the named contract. Uninvestigated remains available for genuinely unsurveyed areas. Broad coverage cells in the [parent matrix](specification-matrix.md) summarise evidence, not approval.
+**Constituent review ledger.** A status applies only to the stated proposition. R means submitted for human review. A cites a human decision. I has traced evidence, D a draft with witnesses, F deliberate deferral, X an empirical comparison outstanding. N/A marks an operation outside the named contract. Uninvestigated remains available for genuinely unsurveyed areas. Broad coverage cells in the [parent matrix](specification-matrix.md) summarise evidence, not approval.
 
 <a id="document"></a>
 ### DOC → BLOCK → VIEW
@@ -40,3 +40,24 @@
 | SEM → ENTITY / CLAIM / Mention | I · current authority. D · identity across operations. | [Semantic relationships](../atlas/macroarchitecture/objects.md) · [Q7](open-questions.md#q7) |
 | MAT → Portal / Waypoint / Trail / Dossier | I · definition/target distinction. D · logical versus placement-bound lifecycle. F · Dossier ownership. | [Composition](../specifications/material-grammar.md) · [Q9](open-questions.md#q9) |
 | EXT → CAP / application presentation | I · registered presentations and limitations. R · capability study. | [Capability investigation](../specifications/block-sovereignty.md#dependencies) · [Q10](open-questions.md#q10) |
+
+<a id="knowledge"></a>
+### SEM → semantic concepts, operations and interfaces
+
+I records an observation at the source baseline, D a candidate behavioural contract, R a submitted decision, F an open implementation choice and X a future experiment. A points only to an explicit human decision. Depth applies to the named witness.
+
+| Constituent and depth | Maturity by proposition | Review witness |
+|---|---|---|
+| WG / SEM · L1–3 | A · interconnected logical workspace. I · heterogeneous storage and partial representations. F · reconstruction ownership. | Follow Document, Trail, Waypoint, passage and assertion across independently persisted records. [Workspace graph](../atlas/knowledge/INDEX.md) |
+| ENTITY / CLASS · L3–5 | I · IDs, alias origins, constrained type updates and retirement. D · merge comparison. F · equivalence or redirect semantics and type hierarchy. | Two historical homonyms and a deleted referent in a cited passage. [Classification](../ontology/semantic-knowledge.md#classification) |
+| MENTION · L3–5 | I · authored reference and separately derived counts. D · move/copy/retire witnesses. F · cross-owner redirect. | Shift a range without changing membership, then rebind it from Pivot. [Text–graph scenarios](../specifications/text-graph-authority.md) |
+| CLAIM / PARTICIPANT · L3–5 | I · independent statement identity, revision and ordered, repeatable incidences. D · correction versus independent assertion. | One person fills two roles. Unlink one, then inspect the intact statement. [Claims](../ontology/semantic-knowledge.md#statement) |
+| QUALIFIER / TRAIT · L4–5 | I · persisted roles, type checks and historical forms. F · general trait inheritance or implication. | Attribute opposite Traits to different observers and dates. [Traits](../ontology/semantic-knowledge.md#trait) |
+| TIME · L4–5 | I · Entity extension, raw interval components and uncertainty fields. F · normalisation policy. | Preserve “late in the winter after the siege” through exchange with no invented date. [Time](../ontology/semantic-knowledge.md#time) |
+| DATASET / DATAPOINT / DIMENSION / MEMBERSHIP · L4–5 | I · typed authored value, ordered dimensions and independent set membership. F · comparability, direct evidence and aggregation rules. | Place one observation in two sets, then compare different historical units. [Quantity](../ontology/semantic-knowledge.md#quantity) |
+| REL · L3–5 | I · directed, identified edges and legacy incidence. D · selective lossless conversion. F · temporal qualification on edges. | Keep a parallel edge, a self-link and a dated MetaRelation distinguishable. [Relationships](../ontology/semantic-knowledge.md#relationship) |
+| SOURCE / EVIDENCE · L3–5 | I · ClaimEvidence identity, source hash and coordinates. D · stale citation after move. F · durable citation of unsaved material. | Change the cited passage and show what remains attributable. [Evidence](../ontology/semantic-knowledge.md#evidence) |
+| OP / UX · L3–5 | I · Scry, CARDex, Pivot, Gloss, reference list, Thesis and Dialectic paths. D · cross-interface handoffs. F · general fields, Dossier ownership, evidence attachment UX. | Inspect a Claim in Pivot, identify the service that attaches evidence and distinguish the available navigation actions. [Operations](../specifications/semantic-operations.md) · [Interaction traces](../atlas/knowledge/interactions.md) |
+| Queries, cartography and retrieval · L3–5 | I · bounded neighbourhood queries, verified saved passages and controlled embedding. D · candidate GraphRAG context. X · cost as unrelated data grows. | Follow one cited assertion under partial indexing and a dirty source. [Persistence](../archaeology/knowledge-persistence.md) |
+| EXCHANGE · L3–5 | A · primary asynchronous collaboration model. I · single-Document Ink boundary. D · wider subgraphs, reconciliation and optional AI workflow. F · format, closure, cross-owner recovery and grants. | Import a Trail that references a disputed Claim and a dirty existing Document. [Exchange](../specifications/workspace-exchange.md) |
+| PERF · L3–6 | A · local-first responsiveness ambition. I · historical measurements. X · matched tasks, locality and service release under growth. | Hold the typed passage fixed and vary dormant capabilities independently. [Workloads](../verification/knowledge-workloads.md) |

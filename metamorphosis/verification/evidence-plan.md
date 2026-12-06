@@ -1,5 +1,7 @@
 # Verification witnesses and future experiments
 
+**Phase III extension.** The [knowledge workload matrix](knowledge-workloads.md) adds cold startup, ordinary editing, graph queries, selective indexing, resource release and workspace growth, with historical measurements and a matched Obsidian comparison design.
+
 **TO-BE acceptance evidence.** The checks below describe future work. Phase I inspected the existing oracles and recorded results. It introduced no executable tooling, tests or performance runs.
 
 | Contract | Existing witness | Future falsifying case or measurement |

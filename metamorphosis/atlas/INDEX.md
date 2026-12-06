@@ -2,6 +2,8 @@
 
 Begin at [OS · Mutable operating environment](../ontology/entity-catalogue.md#os). Choose a constituent, then follow its parent, children, collaborators, evidence or review witness. This is a hierarchy of questions an architect can ask. It makes no commitment to classes or service boundaries.
 
+**Phase III reading paths.** Magnify [SEM into the workspace graph and its eight branches](knowledge/INDEX.md), or follow [Mutability across identity, composition, references and provenance](mutability.md).
+
 <a id="hierarchy"></a>
 ### Map II.0 · Magnify Mutable OS
 
@@ -48,6 +50,7 @@ Choose a row for the dimension and a column for the perspective. Switch back to 
 | Extensibility | [Registration / refusal](../archaeology/reference-anchors/INDEX.md#a46) | [Capability dependencies](../specifications/block-sovereignty.md#dependencies) | [Shared infrastructure](../specifications/shared-infrastructure.md) |
 | Operational | [Resident leases](../archaeology/reference-anchors/INDEX.md#a38) | [Acquire and release](../specifications/text-materialisation.md#release) | [Unloading and rebinding](../specifications/block-synchronisation.md#scenario-e) |
 | Temporal | [Historical preimages](../archaeology/historical-lessons.md) | [Pinned and live sources](../specifications/block-synchronisation.md#scenario-e) | [Lifecycle matrix](../ontology/identity-lifecycle.md) |
+| Mutability | [Rename, rebind, split, retire and restore](mutability.md) | [Reconcile an imported contribution](../specifications/workspace-exchange.md#review) | [Knowledge maturity](../progress/entity-coverage.md#knowledge) |
 | Performance | [Recorded workloads](../archaeology/historical-lessons.md) | [Locality model](../verification/evidence-plan.md#locality) | [Experiment-dependent cells](../progress/entity-coverage.md#text) |
 
 ### Phase I map index

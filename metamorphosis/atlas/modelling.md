@@ -12,6 +12,7 @@
 | Extensibility | What can a contribution provide or revoke? | Scoped command or annotation renderer |
 | Operational | How is work scheduled, cancelled and released? | Window generation and geometry invalidation |
 | Temporal | What survives an edit, transfer or reopen? | Ghost provenance and history |
+| Mutability | Which transformation preserves identity, changes composition, or requires a new identity and lineage? | [Passport questions and twelve transformation families](mutability.md) |
 | Performance | Which input size determines cost? | Visible occurrences of the edited paragraph |
 
 Use accessibility as a distinct review lens wherever native selection, keyboard alternatives, IME or a material gesture can exclude an author. Use verification across all dimensions. Study security at authority boundaries (untrusted interchange, vault scope, command permissions) and deployment where browser, server, worker or offline availability changes a contract. Phase I has insufficient evidence to make deployment or security independent top-level domains.

@@ -1,17 +1,18 @@
-# Investigation programme after Phase I review
+# Investigation programme
 
-**Historical Phase I proposal.** Phase II has since investigated identity, coordinates, synchronisation and hosting. The current proposed sequence follows the [Phase II report](phase-reports/PHASE_02_IDENTITY_OWNERSHIP_AND_ONTOLOGY_REPORT.md#phase-iii).
+The Phase III directive revises the sequence following human approval of Phase II. The phase reports preserve earlier proposals in their original review context. Future phases remain provisional. [Sequencing decision](../constitution/phase-iii-directive.md) · [Open questions](open-questions.md)
 
-Each step is a proposed specification pass, subject to human direction. The outputs are contracts and reviewable examples. A benchmark proposal requires its own later authorisation to execute.
-
-| Order | Investigation | Reviewable output and exit condition |
+| Phase and status | Principal investigation | Reviewable outcome |
 |---|---|---|
-| 1 | Identity, ownership and persistence vocabulary | One fixture traced from Document and shared Block through two placements, two apps, save, reopen, clone and unresolved reference. Mark every owner, durable ID, location hint and lost session value. Resolve Q1 or list bounded exceptions. |
-| 2 | Character, position and property semantics | Side-by-side wire, logical, SDK and DOM coordinates; replacement, deletion, split, merge, move, paste, undo, multi-range and Ghost examples. Include unknown, linked and cross-block properties. Confirm rules for Q4–Q5 before proposing storage. |
-| 3 | Desktop, application and input ownership | State diagrams for launch/close/restore and handoff, precedence table and sequence traces for native, CodeMirror, Quill, modal and pointer input. Document browser and accessibility gaps for Q2–Q3. |
-| 4 | Geometry, rendering and scheduling | An occurrence validity contract and read/write schedule, with counterexamples for reflow and bidi. Specify metrics for passive/hidden/read-only projections and memory. Submit Q6 and experiment designs for review. |
-| 5 | Authored knowledge, interchange and recovery | Trace live versus saved mentions, Claim evidence, stale save, missing resource, copy/export and history restore. Specify failure outcomes and authority at each boundary for Q7–Q8. |
-| 6 | Material Grammar and extension | Test candidate operations on a spread, Stack, Ghost, Portal, Envelope and Dossier. Derive the smallest earned contribution ports from two callers each. Review Q9–Q10 and application-specific exceptions. |
-| 7 | Verification and architectural approval | Fill missing deployment, security and accessibility lenses. Review source compatibility, bounded-work criteria, failure scenarios and remaining experimental questions. Record human decisions per contract before any implementation plan. |
+| I · complete | Architectural archaeology | Source inventory, reference anchors and historical findings. [Report](phase-reports/PHASE_01_ARCHITECTURAL_ARCHAEOLOGY_REPORT.md) |
+| II · complete | Identity, ownership and representation | Resource, Block, Cell, materialisation and local synchronisation decisions and questions. [Report](phase-reports/PHASE_02_IDENTITY_OWNERSHIP_AND_ONTOLOGY_REPORT.md) |
+| III · submitted for review | Workspace knowledge graph, semantic ontology and knowledge UX | Trace a passage to a referent, a disputed assertion and its cited source. Inspect authority, exchange and cost. [Report](phase-reports/PHASE_03_KNOWLEDGE_ONTOLOGY_AND_UX_REPORT.md) |
+| IV · proposed | Desktop, windows, application runtime and input gateway | Trace launch, focus, transfer, suspend, close and restore across two windows. Resolve who owns input as Scry, Pivot, a native editor or CodeMirror takes focus, including IME, keyboard access and late results. |
+| V · proposed | Core text, Cell and standoff mechanics | Establish coordinate, affinity and materialisation contracts across edits, multi-segment properties and provisional input. |
+| VI · proposed | Resource mutation, synchronisation and history | Establish local ordering, revision checks, failure/Undo scope and stale-peer recovery for two editable occurrences and cross-resource moves. |
+| VII · proposed | Composition and Material Grammar | Compare intrinsic operations on Spread, Trail, Portal, Ghost, Envelope and Dossier, including reference survival and constrained hosts. |
+| VIII · proposed | Rendering, geometry and performance | Establish cache validity and locality by occurrence and measure workloads under separately authorised experiments. |
+| IX · proposed | Persistence, indexing, retrieval and recovery | Trace manual Save, interrupted extraction, query coverage, audit delivery, import acceptance and verified recovery. |
+| X · proposed | Architectural reconciliation and specification verification | Resolve conflicts between contracts using end-to-end witnesses and record human approval or explicit deferral for outstanding choices. |
 
-**Recommended next phase for review:** step 1 with the coordinate specimen from step 2 as a dependency probe. It can answer which identities must survive before anyone chooses a storage engine, editor framework or universal gateway. [Open questions](open-questions.md) · [Matrix](specification-matrix.md)
+**Consolidation opportunities.** Reuse one annotated passage and two differently rendered occurrences in V, VI and VIII. Preserve separate conclusions on coordinate correctness, mutation authority and rendering cost. Carry the Phase III disputed-Claim exchange into VII and IX to distinguish composition from durable recovery. Reuse the same comparison in X to verify the boundaries. Phase IV awaits the human review of Phase III.
