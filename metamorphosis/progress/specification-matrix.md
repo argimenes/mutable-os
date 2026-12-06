@@ -1,0 +1,23 @@
+# Preliminary specification coverage
+
+### Map 9 · Choose the next investigation
+
+**TRANSITION · verification across dimensions · L0–L6.** Cells describe Phase I knowledge for the named entities at the stated depth. They do not certify current product quality. The evidence is the linked map or study in each row. Depth denotes the deepest example examined, and applies only to the example. Human review has yet to decide policy and performance budgets.
+
+**Legend** · U Uninvestigated · I Investigated · D Drafted · R Under review · A Approved · F Deferred · X Requires experimental validation. An investigated cell has a concrete trace. A draft adds a boundary or worked contract. R requires a specification in active human review, A a recorded approval. F records intentional postponement. X identifies a question that inspection alone cannot settle.
+
+| Domain and deepest sample | Structure | Behaviour | Interaction | Information | Presentation | Extension | Operation | Time | Performance |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| [OS / SHELL / WIN / HOST](../atlas/macroarchitecture/desktop.md) · L3 transfer | D | I | D | I | I | I | I | I | X |
+| [APP / EXT](../archaeology/feature-inventory.md) · L2 registration | I | I | I | I | I | D | I | U | U |
+| [DOC / BLOCK / PLACE / VIEW](../atlas/macroarchitecture/objects.md) · L3 identity | D | I | I | D | I | I | I | I | I |
+| [INPUT / SEL](../atlas/macroarchitecture/input.md) · L5 scoped Save | I | D | D | I | I | I | I | I | X |
+| [TEXT / CELL](../atlas/microarchitecture/text.md) · L5 index conversion | D | D | I | D | I | U | I | I | X |
+| [PROP / RANGE / TX](../atlas/microarchitecture/mutation.md) · L6 replacement | I | D | I | D | I | I | D | D | I |
+| [SPAN / GEOM / VIEW](../atlas/microarchitecture/rendering.md) · L4 fragments | D | I | I | D | D | I | D | I | X |
+| [SEM / ENTITY / CLAIM](../atlas/macroarchitecture/objects.md) · L3 evidence | I | I | I | D | I | U | I | I | U |
+| [MAT](../specifications/material-grammar.md) · L3 membership | D | I | I | I | I | U | I | I | X |
+| [STORE / history / interchange](../specifications/shared-infrastructure.md) · L3 save binding | I | I | I | D | U | I | I | I | I |
+| [Dossier / Orb / Planetarium / TEI Studio](../archaeology/feature-inventory.md) · L1 boundary | I | F | F | U | F | U | U | U | U |
+
+Accessibility needs real keyboard, assistive technology and IME traces before an input specification matures. Deployment and security need a scoped storage/worker failure and authority review. Verification has a [witness and measurement plan](../verification/evidence-plan.md). For a cell to advance, attach its source and one counterexample or failure case, define dependencies and residual uncertainty, then update the [decision register](open-questions.md).

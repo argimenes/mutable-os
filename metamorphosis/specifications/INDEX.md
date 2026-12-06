@@ -1,0 +1,16 @@
+# Specification entry points
+
+The current drafts identify contracts that future specifications must settle. Each entry links to an observed path, its proposed boundary or a witness for later verification.
+
+| Domain | First contract to review |
+|---|---|
+| Desktop and applications | [Open, Switch, minimise and release](../atlas/macroarchitecture/desktop.md) · [launch evidence by application](../archaeology/feature-inventory.md) |
+| Input | [Engaged owner, delegation and native fallback](../atlas/macroarchitecture/input.md) |
+| Documents and semantics | [Identity, placement, mention and Claim](../atlas/macroarchitecture/objects.md) |
+| Text and standoff | [Coordinate specimen](../atlas/microarchitecture/text.md) · [replacement and retirement cases](../atlas/microarchitecture/mutation.md) |
+| Rendering | [Occurrence-local geometry contract](../atlas/microarchitecture/rendering.md) |
+| Persistence, history and infrastructure | [Shared authority and local policy](shared-infrastructure.md) |
+| Composition | [Material Grammar comparisons](material-grammar.md) |
+| Verification | [Witnesses and future experiments](../verification/evidence-plan.md) |
+
+The specification matrix records investigation depth and explicitly deferred work. [Coverage](../progress/specification-matrix.md)

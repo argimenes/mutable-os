@@ -1,0 +1,37 @@
+# How to read and extend a map
+
+**AS-IS** describes a traced implementation path at the archaeology baseline. **TO-BE** is a proposal, including when it draws on working code. **TRANSITION** identifies an outcome to preserve, a mechanism to reconsider, or a pattern to retire. A test documents a checked contract in source. A prior run is historical measurement. A diagram is an interpretation with a declared scope.
+
+| Dimension | Question to ask | First example |
+|---|---|---|
+| Structural | What owns the parts? | Desktop, host and Window |
+| Behavioural | What may change? | Replacement consumes a range |
+| Interactional | Who may accept or decline? | CodeMirror delegates Save |
+| Informational | Which representation carries authority? | Compact text and numeric wire ranges |
+| Presentational | How can the same content appear? | Character SPANs and SVG fragments |
+| Extensibility | What can a contribution provide or revoke? | Scoped command or annotation renderer |
+| Operational | How is work scheduled, cancelled and released? | Window generation and geometry invalidation |
+| Temporal | What survives an edit, transfer or reopen? | Ghost provenance and history |
+| Performance | Which input size determines cost? | Visible occurrences of the edited paragraph |
+
+Use accessibility as a distinct review lens wherever native selection, keyboard alternatives, IME or a material gesture can exclude an author. Use verification across all dimensions. Study security at authority boundaries (untrusted interchange, vault scope, command permissions) and deployment where browser, server, worker or offline availability changes a contract. Phase I has insufficient evidence to make deployment or security independent top-level domains.
+
+### Magnification
+
+| Level | Example along one reading path |
+|---|---|
+| L0 | OS in its environment |
+| L1 | Document and editing domain |
+| L2 | TEXT and PROP, the standoff editor |
+| L3 | RANGE, the coordinate and transformation module |
+| L4 | Endpoint mapping for an edit |
+| L5 | Replace a selection at an annotation edge |
+| L6 | Resolve a point at the cut by affinity and property type |
+
+Levels describe the detail of a view. An entity keeps its ID at each zoom. The worked L5–L6 example is in the [mutation map](microarchitecture/mutation.md). For other domains the [matrix](../progress/specification-matrix.md) records the current depth.
+
+### Notation and revisions
+
+Uppercase identifiers are stable Atlas names. Boxes without identifiers denote external actors, representations, or intermediate steps. An arrow has the verb on its label, or denotes the next step in a sequence. Containment, lifetime ownership, reference and a call are different relations. In sequence diagrams the participants carry the same IDs and arrows show messages in time order. A table can serve as a map when the reader needs to look up a cell.
+
+Each map records purpose, dimension, level, perspective, entities, evidence and a remaining question. Keep source anchors revision-pinned by catalogue baseline and symbol. Give a split entity new IDs and record its predecessor. Retain old IDs as redirects if terminology changes. Human review records the decision, date, scope, rationale, alternatives and evidence before the matrix changes to Approved.

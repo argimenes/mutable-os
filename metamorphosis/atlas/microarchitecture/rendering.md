@@ -1,0 +1,34 @@
+# Geometry belongs to a mounted occurrence
+
+### Map 8 · Two consumers ask for the shape of the same passage
+
+**TO-BE · presentational, operational and performance · L2–L4.** Scope is one mounted text flow and its annotation container. Arrows describe inputs to a shared geometry contract. Its invalidation granularity is a hypothesis. [Historical offsets](../../archaeology/reference-anchors/INDEX.md#a13) · [Current range fragments](../../archaeology/reference-anchors/INDEX.md#a21) · [Existing session decorations](../../archaeology/reference-anchors/INDEX.md#a22).
+
+```mermaid
+flowchart LR
+    SPAN["SPAN · mounted character addresses"] --> GEOM["GEOM · valid local fragments"]
+    Layout["Wrapping, font, transform and layout generation"] --> GEOM
+    PROP["PROP · authored range and style"] --> Draw["Annotation shape"]
+    GEOM --> Draw
+    Preview["Session preview or selection"] --> Temp["Temporary SVG range"]
+    GEOM --> Temp
+    GEOM --> Hit["Caret and hit testing"]
+    Draw --> Surface["Occurrence-local annotation surface"]
+    Temp --> Surface
+```
+
+**AS-IS.** Speedy kept current and previous cell/container offsets and compared endpoint positions before rendering. Its frame callback swept containers and Cells. The current standoff renderer can measure a native Range, convert rectangles to local fragments, merge compatible fragments on a line, share an origin and reuse unchanged keyed SVG shapes. DirectCharacterCells keeps stable nodes in a mounted flow. The two systems establish different results. A complete persistent, shared per-Cell cache across all current consumers is unproven. [Historical comparison](../../archaeology/historical-lessons.md)
+
+| Invalidation cause | TO-BE minimum obligation |
+|---|---|
+| Text edit, font/style or inline object size | Invalidate the affected address or run and the lines whose wrapping can change. A range spanning the insertion can change shape even if both endpoints survive. |
+| Width, font load, zoom, transforms | Check the occurrence's layout generation and coordinate transform. Reflow may legitimately invalidate the whole mounted paragraph. Justify any wider propagation. |
+| Scroll | Local SVG moves with the text's annotation container. Translate pointer/client coordinates at the boundary. Reuse valid local fragments as content scrolls. |
+| Remount, hidden peer or disposal | Key by occurrence and generation. Release addresses, observers and pending callbacks. Reacquire geometry on reveal if invalid. |
+| Two consumers in one frame | Resolve dirty dependencies, read layout before writing SVG, compare previous output and retain identical shapes. A cache miss never licenses reading an unrelated Document. |
+
+**TO-BE contract.** Request fragments for a versioned logical range in a named occurrence and coordinate space. Return current visual fragments or an explicit unavailable/pending result. The consumer needs no Cell internals. Preserve discontinuous bidi fragments, line wraps and zero-width caret positions. Read-only projections, virtualised blocks and terminal grids can supply different geometry or declare unsupported effects. Expose a lower-detail representation only where it preserves the author's requested task. Keep active input, composition and native selection mounted through interaction.
+
+**TRANSITION.** Prefer valid shared measurements, bounded invalidation and visible occurrence accounting. The [historical two-host and Portal measurements](../../../SHARED_OCCURRENCE_PERFORMANCE_QUALIFICATION_REPORT.md) separate cost for related visible peers from unrelated peers. Measure user-visible frame delivery and work counts separately. [Future experiment](../../verification/evidence-plan.md) · [Question Q6](../../progress/open-questions.md#q6)
+
+**Passports** · [VIEW](../../ontology/entity-catalogue.md#view) · [GEOM](../../ontology/entity-catalogue.md#geom) · [SPAN](../../ontology/entity-catalogue.md#span)

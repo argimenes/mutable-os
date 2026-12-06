@@ -1,0 +1,13 @@
+# Archaeology index
+
+**Baseline** · Mutable at `083d72d17a093c6d55eadc866f629d03f70e6ca7`. The working tree was clean before creation of this workspace. Investigation used tracked files, selected symbol bodies, tests, qualification records and file-specific Git history. The baseline gives each observation a reproducible context.
+
+| Find | Use |
+|---|---|
+| [Source inventory](source-inventory.md) | Choose the right generation of code or documentation |
+| [Feature and application inventory](feature-inventory.md) | Distinguish launched apps, hosted views, data, prototypes and proposed names |
+| [Historical lessons](historical-lessons.md) | Compare geometry, character identity and performance evidence |
+| [Reference anchors](reference-anchors/INDEX.md) | Navigate from a finding to its source symbol and proposed disposition |
+| [Material compositions](../specifications/material-grammar.md) | Compare superficially similar spatial and semantic features |
+
+“Observed” means a source path or an existing recorded run supports the claim. This survey did not exercise the application, qualify hardware or inspect every feature flag combination. A missing launcher entry establishes a fact about that catalogue only.

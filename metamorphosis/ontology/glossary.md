@@ -1,0 +1,33 @@
+# Provisional glossary
+
+**TO-BE vocabulary for review.** “Primitive” means a distinction needed to describe these behaviours, without implying a class or storage table. Composite objects have their own identity or lifecycle. A role is contextual. An implementation form describes a mechanism recovered from the code.
+
+| Term | Kind | Working definition and collision to avoid |
+|---|---|---|
+| Document | Composite resource | Identifiable authored content with a live revision, bindings and views. A filename locates a saved representation. A tab hosts a working presentation. |
+| Block | Primitive authored unit | Typed content with payload and structural slots. “Block” in older code can also mean a mounted imperative object. |
+| Container | Role | A Block or arrangement that holds members under stated ownership rules. Membership alone does not imply deletion rights. |
+| Placement / occurrence | Structural primitive / derived role | A placement attaches content in an authored graph. An occurrence is a traversal of content in one projection. A Space surface occurrence also has arrangement-specific identity. |
+| Projection | Derived representation | A selected root or object represented for a view. A saved fact projection is a different, evidence-bearing derivation. Qualify the word at the boundary. |
+| Character / Cell / SPAN | Text unit / working address / DOM form | Describe the Unicode unit explicitly. Text Cells can be resident identities or expanded inline records. Screen Cells in Phosphor are grid positions. A mounted SPAN realises a presentation. |
+| Position / Range | Primitives | A boundary and an interval in a declared coordinate system. Name inclusivity, unit, block and direction where applicable. |
+| Anchor | Role | A position with affinity, or a durable locator of an object/passage. A geometric attachment point has a third lifetime. Qualify each use. |
+| Selection / caret | Session state | Anchor and head in an occurrence, with direction and possibly secondary selections. A caret is a collapsed selection or insertion boundary in context. |
+| Standoff property | Composite annotation | Typed meaning, value and metadata attached to an extent or point. An annotation can reference a definition. Its renderer and Entity target have different lifetimes. |
+| Entity / Mention | Primitive identity / evidence | An Entity is a scoped referent with stable identity. A mention reports an authored reference at one or more source ranges. Several names may identify or describe a referent. |
+| Claim / Claim Qualifier | Composite assertion / role-bearing record | An authored assertion with participants and optional evidence. A qualifier associates a qualifying Entity and role with a Claim. |
+| Trait | Specialisation | CARDex counts distinct participated Claims whose typename is Trait. A display adjective alone supplies no such assertion. |
+| Relationship | Semantic primitive in context | Explicit, scoped connection among referents. A placement edge, Gloss link and spatial Tether have other owners and operations. |
+| Dossier | Candidate composite | A proposed independently meaningful collection of evidence or material. Contents, ownership and application boundary await a brief. |
+| Portal | Composite view | Material providing access to another target such as a block, section or passage. Distinguish its durable definition from the mounted target session. |
+| Waypoint / Trail | Composite resources | A Waypoint names a logical target and can retire. A Trail orders identified stops referencing Waypoints and can carry transition jottings. |
+| Surface / Face | Presentation roles | A surface presents material. A face is one selectable side of a reversible presentation. A runtime managed surface can instead mean a window-owned dialog or tool. |
+| Edge / Layer | Contextual roles | A material edge is a side available for attachment. A graph edge denotes a relationship. A layer can order drawing or organise editable Quill objects. |
+| Attachment | Relationship role | Bind a thing to a declared owner or target. An uploaded file, passage annotation and spatial attachment each need their own lifetime and failure rules. |
+| Command / Event | Interaction primitives | A command requests an operation that can be refused. An event reports input or something that occurred. State whether an event is native, provisional or committed. |
+| Transaction | Behavioural primitive | A set of validated changes with an atomic publication boundary. Undo grouping and durable historical capture are related but distinct concerns. |
+| Capability / permission | Scoped contract / authority | A capability exposes a supported operation for a target. Permission and current availability determine whether this caller can use it now. |
+| Vault / Cavern / Space | Context, environment and resource | Vault establishes scoped storage and knowledge authority. Cavern startup establishes an active folder/session. A Scroll Space is an authored arrangement with its own binding and history. |
+| Ghost | Composite authored object | Retired text or material with source provenance and optional anchors. Historical revisions and temporary undo entries have other access and lifetime rules. |
+
+[Canonical records](../archaeology/reference-anchors/INDEX.md#a06) · [Standoff range rules](../archaeology/reference-anchors/INDEX.md#a18) · [Research records](../../src/features/scrollspace/research/model.ts) · [Trait counting](../../src/knowledge-sqlite/cardex-query.mjs) · [Material evidence](../specifications/material-grammar.md) · [Stable passports](entity-catalogue.md)
