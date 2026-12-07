@@ -4,15 +4,15 @@ A local, read-only browser for the Metamorphosis architecture corpus. It reads t
 
 ## Run locally
 
-Use Node.js 22.12 or later. From the repository root:
+On macOS, double-click `launch-atlas.command` in the repository root. You can also run it from a terminal:
 
 ```sh
-cd atlas-viewer
-npm ci
-npm start
+./launch-atlas.command
 ```
 
-Open [the local Atlas](http://127.0.0.1:4317). Stop the server with Control-C. The initial install retrieves the viewer's dependencies. Fonts, scripts, the search index and diagram rendering are local during use. `PORT` changes the listening port. `ATLAS_REPO` selects a different checkout containing a `metamorphosis/` directory. `ATLAS_VIEWER_ENABLED=0` disables the viewer. The package has its own dependency lock and build.
+The launcher opens the local Atlas in your browser and reuses a viewer already listening on the chosen port. A fresh start requires Node.js 22.12 or later and installs the viewer’s dependencies on first use. Keep the server terminal open and press Control-C there to stop it. [Open the local Atlas](http://127.0.0.1:4317)
+
+Fonts, scripts, the search index and diagram rendering are local during use. `PORT` changes the listening port. `ATLAS_REPO` selects a different checkout containing a `metamorphosis/` directory when starting a server. `ATLAS_VIEWER_ENABLED=0` disables the viewer. The package has its own dependency lock and build.
 
 ## Review an architectural decision
 

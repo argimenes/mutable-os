@@ -1,5 +1,9 @@
 # Metamorphosis file changelog
 
+## Atlas launcher
+
+Added `launch-atlas.command` at the repository root. Updated `atlas-viewer/README.md` and this change log.
+
 ## Capability Independence and Mutability
 
 Added `constitution/capability-independence.md` and `atlas/capability-independence.md`. Updated `constitution/principles.md`, `atlas/INDEX.md`, `atlas/mutability.md`, `atlas/data-structure-passports.md`, `atlas/coherence-cadence-passports.md`, `atlas/dossier/instruments.md`, `specifications/dialectic-collaboration.md` and `CHANGELOG.md`. No project files deleted or renamed.
