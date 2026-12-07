@@ -66,3 +66,8 @@ The human architect supplied the direction and endorsed structured metadata. The
 ### DIR-019 · Capability before choreography
 
 Human architectural direction, 7 December 2026. Give Folio and Dossier particular research priority. Specify the independently identifiable contributions and the human/AI collaboration protocol at the heart of Dialectic. Prefer a mature presentation when it exposes the essential scholarly act. Preserve experimental designs as alternative presentations. Evaluate shared graph infrastructure against the different meanings and write authorities of its consumers. The initial surfaces and acceptance cases are proposals for architectural review. [Programme and comparison](../progress/investigation-programme.md#capability-first) · [DCP](../specifications/dialectic-collaboration.md) · [Graph presentation](../specifications/shared-graph-presentation.md)
+
+<a id="dir-020"></a>
+### DIR-020 · Folio preserves the route back to the source
+
+The architect gives priority to source fidelity, durable correspondence, editorial provenance and semantic reading. A researcher may work with several transcriptions, translations and editions in different hosts. Keep Spread, Leaf, linked scrolling, semantic drawers, spatial connections and marginalia available as design knowledge. The proposed initial review uses an ordinary source pane and a native editor. [Contract, source witnesses and open decisions](../specifications/folio-source-correspondence.md)

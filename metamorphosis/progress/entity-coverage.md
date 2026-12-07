@@ -111,3 +111,12 @@ Submission records the scope reviewed in source. Architectural approval and meas
 | CONTRIBUTION / BLOCK / REF | I · identified native composition, scoped source reads and current host admission. D/R · portability of contribution and reference evidence. | Reopen the same branched discussion in two views and resolve an old passage after its edition changes. [DCP witnesses and DCV01–02](../specifications/dialectic-collaboration.md) |
 | PROPOSAL / acceptance | D/R · selective decisions, dependency handling and per-owner outcomes after asynchronous delivery. | Reconcile a repeated delivery with a successful entry, deferred Claim and revoked grant. [DCV03](../specifications/dialectic-collaboration.md) · [Q41](open-questions.md#q41) |
 | Graph projection / arrangement | I · local semantic graph and Atlas neighbourhood. D/R · common navigation and domain-specific authoring boundary. X · initial interface usability and inactive-view cost. F · rendering technology. | Compare the same action across domains and distinguish a private pin from an authored placement. [GCV01–02](../specifications/shared-graph-presentation.md) |
+
+<a id="folio"></a>
+### Folio source correspondence
+
+| Constituent | Scope and maturity | Discriminating evidence |
+|---|---|---|
+| Source acquisition / REF / DOC | I · digest-addressed PDF capture, IIIF snapshot/Canvas selectors, PDF runs and OCR derivatives. Existing publication import preserves a different subset. | [Source paths and limits](../specifications/folio-source-correspondence.md#evidence) |
+| CORRESPONDENCE / Claim evidence | D/R · grouped, typed multi-source and multi-counterpart alignment, provenance and host-independent resolution. F · storage authority and exchange representation. | [FV01–02](../specifications/folio-source-correspondence.md#verification) · [Q43](open-questions.md#q43) |
+| Re-extraction and reading | D/R · selective reconciliation and historical citation. X · scan quality, usability, reopened fidelity and inactive cost across formats. | [FV03–04](../specifications/folio-source-correspondence.md#verification) · [Q44](open-questions.md#q44) |

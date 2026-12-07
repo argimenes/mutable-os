@@ -33,3 +33,5 @@ Accessibility needs real keyboard, assistive technology and IME traces before an
 **Dossier supplement.** The [Dossier maturity ledger](entity-coverage.md#dossier) records the separate evidence for the running viewer, current Mutable primitives and proposed authoring contracts. [Comparative matrix](../atlas/dossier/decomposition.md) · [Q35–Q39](open-questions.md#q35).
 
 [Collaboration and graph presentation maturity](entity-coverage.md#collaboration) separates source-backed DCP behaviour, proposed selective acceptance and outstanding presentation evaluations. [Cross-domain research priorities](investigation-programme.md#capability-first)
+
+[Folio maturity](entity-coverage.md#folio) records the separate evidence for retained source selectors, editable derivatives and the proposed cross-host correspondence contract.

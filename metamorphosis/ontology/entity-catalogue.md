@@ -380,3 +380,10 @@ structural / extensibility · [Map](../specifications/block-sovereignty.md#obser
 L3 · Parent [BLOCK](#block) · Related [DOC](#doc), [SEM](#sem), [OCC](#occ).
 
 An attributable contribution in a conversation Document has its own native container identity and may contain an ordered composition. Replies and citations identify contributions, passages or other resources independently of their position on screen. Two occurrences of one contribution can use different arrangements. A proposal carried by the contribution needs admission by the owner of the proposed effect. [Source witness](../archaeology/witnesses.md#w44) · [Contract](../specifications/dialectic-collaboration.md) · [Maturity](../progress/entity-coverage.md#collaboration) · [Q40](../progress/open-questions.md#q40)
+
+<a id="correspondence"></a>
+### CORRESPONDENCE · Source-to-text correspondence
+
+L3 · Parent [RESOURCE](#resource) · Related [DOC](#doc), [BLOCK](#block), [SEM](#sem).
+
+TO-BE. An identifiable, revisioned scholarly alignment groups one or more versioned source selectors with one or more versioned counterpart passages. Its owner records relation kind, grouping, method and review. Survival can be tested by closing Folio and following the same alignment from a Claim in Dossier. Physical storage ownership and portable interchange remain open. [Contract and multiplicity](../specifications/folio-source-correspondence.md#contract) · [Maturity](../progress/entity-coverage.md#folio) · [Q43](../progress/open-questions.md#q43)

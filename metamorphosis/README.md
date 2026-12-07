@@ -2,6 +2,8 @@
 
 Browse the Atlas locally with searchable documents, split reading panes, source previews and interactive maps. [Viewer and launch instructions](../atlas-viewer/README.md)
 
+**Folio research.** Trace a source from PDF or IIIF acquisition through editable editions, reviewed alignment and Claim evidence. [Folio source correspondence](specifications/folio-source-correspondence.md) · [Metamorphosis file changelog](CHANGELOG.md).
+
 **Capability before choreography.** [Research priorities for Folio and Dossier](progress/investigation-programme.md#capability-first) · [Dialectic collaboration protocol](specifications/dialectic-collaboration.md) · [Shared graph presentation across six domains](specifications/shared-graph-presentation.md).
 
 **Dossier supplement · submitted for review.** [Bounded report](progress/phase-reports/DOSSIER_AUTHORABLE_RESEARCH_ENVIRONMENTS_REPORT.md) · [Architecture Atlas design witness](atlas/dossier/atlas-witness.md) · [Three declarative research compositions](atlas/dossier/compositions.md).

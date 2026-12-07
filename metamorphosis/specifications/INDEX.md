@@ -18,6 +18,7 @@ The current drafts identify contracts that future specifications must settle. Ea
 | Text and standoff | [Coordinate specimen](../atlas/microarchitecture/text.md) · [replacement and retirement cases](../atlas/microarchitecture/mutation.md) |
 | Rendering | [Occurrence-local geometry contract](../atlas/microarchitecture/rendering.md) |
 | Persistence, history and infrastructure | [Shared authority and local policy](shared-infrastructure.md) |
+| Folio and source fidelity | [Capture, editable counterparts, durable correspondence and re-extraction](folio-source-correspondence.md) |
 | Collaboration and graph authoring | [DCP contribution, context and acceptance](dialectic-collaboration.md) · [Graph projections, editing and layout](shared-graph-presentation.md) |
 | Composition | [Material Grammar comparisons](material-grammar.md) |
 | Verification | [Witnesses and future experiments](../verification/evidence-plan.md) |

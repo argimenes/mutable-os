@@ -79,3 +79,5 @@ sequenceDiagram
 ```
 
 **AS-IS boundary.** CardexDetailPane displays Claim evidence. Its Mentions tab can open a verified source passage and its navigation code can discover Documents and look for Flint presentations. The semantic service exposes evidence.resolve. Their existence does not establish a direct evidence-row action or general host-neutral desktop resolver. Proposed C03 joins those responsibilities. Keep archived proof if a stale file, new local edit, failed host admission or late response prevents navigation. [W19](../archaeology/witnesses.md#w19) · [Existing passage formats](../ontology/semantic-knowledge.md#evidence)
+
+For PDF pages, IIIF Canvases and passages across competing editions, see [Folio source correspondence](folio-source-correspondence.md#contract). It specifies how each endpoint contributes evidence to a single resolvable alignment.

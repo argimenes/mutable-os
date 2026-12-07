@@ -74,3 +74,10 @@ Each entry identifies the observed capability or limitation, its AC source group
 | <a id="w45"></a>W45 · [A103](reference-anchors/INDEX.md#a103) · Bounded context | Source coverage, scoped handles and allowed operations qualify what an AI participant can use in one exchange. [DCP contract](../specifications/dialectic-collaboration.md) |
 | <a id="w46"></a>W46 · [A104](reference-anchors/INDEX.md#a104) · Admission by the host | Prepared native authoring goes through checks against the current source and session. Future selective acceptance across owners requires additional decisions. [Q41](../progress/open-questions.md#q41) |
 | <a id="w47"></a>W47 · [A105](reference-anchors/INDEX.md#a105) · Distinct graph inputs | Current Dialectic renders semantic relationships; the Atlas derives a document citation neighbourhood. A contribution projection is proposed. [Shared presentation comparison](../specifications/shared-graph-presentation.md) |
+
+### Folio source correspondence
+
+| Witness | Finding and limit |
+|---|---|
+| <a id="w48"></a>W48 · [PDF text and region model](../../src/pdf/model.ts) · [Folio publication importer](../../server/folio-publication.mjs) | The general PDF derivative retains immutable runs. The publication path drops spatial source runs when building its editable composition. [Comparison](../specifications/folio-source-correspondence.md#evidence) |
+| <a id="w49"></a>W49 · [Canvas source selector](../../src/iiif/resource-anchor.ts) · [OCR derivative](../../src/academic/derivative.ts) | Captured image-space selectors and original OCR line alignment have a lifetime independent of the viewer. Cross-edition reconciliation remains proposed. [Folio acceptance cases](../specifications/folio-source-correspondence.md#verification) |
