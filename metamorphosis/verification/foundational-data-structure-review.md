@@ -2,7 +2,7 @@
 id: FOUNDATIONAL-DATA-STRUCTURE-REVIEW
 model: TRANSITION
 status: initial-review
-covers: [DS01, DS02, DS03, DS04, DS05, DS06, DS07, DS08, DS09, DS10, DS11, DS12]
+covers: [DS01, DS02, DS03, DS04, DS05, DS06, DS07, DS08, DS09, DS10, DS11, DS12, DS13]
 ---
 # Consolidated foundational data structure review
 
@@ -26,3 +26,5 @@ Record **design status** (approved at a stated scope, provisional, superseded or
 ### Extension-First disposition
 
 Review DS12 with DS09 and the existing retrieval passage map. Eliminate repeated evidence reconstruction when freshness, coordinate units and disclosure agree. An authored citation, a temporary exchange handle and a disposable vector row have different lifetimes. A shared span representation does not confer shared ownership. Before approving any resident shape audit the long-Block edit, disabled specialised type, interrupted two-owner change, query after provider replacement and final lease release. [DS12](../atlas/data-structure-passports.md#ds12) · [Audit](../atlas/extension-first-audit.md#ef13)
+
+Review DS13 alongside the category registries and the owner’s existing placements. Count the cost of registering, previewing and releasing a role match before adding any reverse index. Check that descriptor withdrawal preserves authored material and that unrelated typing touches no role lookup. [DS13](../atlas/data-structure-passports.md#ds13) · [Verification cases](../specifications/relational-contracts.md#verification)

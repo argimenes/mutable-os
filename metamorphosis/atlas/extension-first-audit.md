@@ -59,6 +59,8 @@ Read across the two tables using the same **EF** identifier. The first records c
 | EF07, EF08 | The active occurrence owns its resolved input route and layout generation. Independent views may need different measurements. | Compare an idle registered binding, an active child chooser and an IME edit in a second mount. Count scope visits, geometry reads and delayed work after disposal. |
 | EF10, EF14, EF15 | Each canonical owner validates its affected preimages and produces an identified outcome. A derived projection cannot certify an owner mutation. | Revoke permission between review and acceptance; interrupt after one owner succeeds. Count duplicate writes, unrelated index work, retained evidence and unresolved effects on retry. |
 
+**EF05 follow-up on reciprocal composition.** The existing insertion planner can suggest a host slot. Spread separately checks the parent pair and each Leaf’s owning context. The reconstruction proposal gives a participant its own role declaration and delegates final admission to the affected owner. Use a newly registered manuscript plate to test whether a Figure can accept another provider without editing its concrete type list. Qualify the role’s wire representation and legacy defaults before accepting this as an SDK promise. [Source witnesses and exercise](../specifications/relational-contracts.md) · [Decision](../decisions/register.md#ext-rev-02)
+
 ## Reverse routes to requirements examples
 
 | Worked translation | Upstream areas and contracts |
@@ -70,3 +72,4 @@ Read across the two tables using the same **EF** identifier. The first records c
 | [RT05 · Retrieve a relevant passage](../verification/requirements-readiness.md#rt05) | [EF13](#ef13) |
 | [RT06 · Accept an agent proposal](../verification/requirements-readiness.md#rt06) | [EF14](#ef14) |
 | [RT07 · Introduce a native text type](../verification/requirements-readiness.md#rt07) | [EF04](#ef04) |
+| [RT08 · Introduce a plate into an existing Figure](../verification/requirements-readiness.md#rt08) | [EF05](#ef05) · [EF14](#ef14) · [EF15](#ef15) |

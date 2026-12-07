@@ -46,6 +46,10 @@ An operation belongs in the foundation when removing it breaks a required indepe
 Class inheritance is a possible implementation technique for an established implementation with the same invariants. The stronger inheritance test is whether the subtype can actually use the existing text editor, codec and operations without corrupting its own metadata. A new specialist contract is justified when two existing ones cannot express a necessary operation, such as resolving independently versioned many-to-many correspondence. A core generalisation is justified when an invariant that must hold for every admitted instance cannot be established at a feature boundary. Application-specific code is appropriate for a particular investigative workflow. The audit names the construction choice and its dependencies by subsystem. [Construction matrix](../../atlas/extension-first-audit.md)
 
 <a id="applications"></a>
+### Subsequent review of Block composition
+
+The two-sided contract extends EF05. A new plate can join an existing Figure if its reference form and source evidence satisfy the Figure’s subject role, and the plate permits participation in that context. The owner validates the prospective result, including limits across roles. The same contract also describes commentary and transclusion across owners. RT08 adds a functional trace beyond the original seven. Its single-owner acceptance cases are ready to draft. Legacy defaults, qualified wire forms and cross-owner recovery remain open. [Relational investigation](../../specifications/relational-contracts.md) · [Readiness trace](../../verification/requirements-readiness.md#rt08)
+
 ## Application-by-application reassessment
 
 | Environment and user outcome | Build it from | Distinct responsibility, contraction and acceptance |

@@ -53,6 +53,7 @@ structures:
   - {id: DS10, title: "Occurrence reconciliation state", entities: [OCC,SEL,SYNC], nexus: [NP05], scope: "Phase VI candidate", design_status: provisional, empirical_status: verification-required}
   - {id: DS11, title: Occurrence interaction state, entities: [INPUTCTX,OCC,SEL], nexus: [NP07,NP08], scope: "Desktop interaction proposal", design_status: provisional, empirical_status: verification-required}
   - {id: DS12, title: Revision-qualified passage evidence, entities: [REF,BLOCK,REV], nexus: [NP09], scope: "Retrieval and disclosure candidate", design_status: provisional, empirical_status: verification-required}
+  - {id: DS13, title: Relational role declarations, entities: [BLOCK,PLACE,REF], nexus: [NP11], scope: "Extension and structural editing", design_status: provisional, empirical_status: verification-required}
 ---
 # Foundational Data Structure Passports
 
@@ -72,6 +73,7 @@ Start with an operation that many callers depend on. An **Entity Passport** iden
 | <a id="np08"></a>NP08 · Activate or return from a mode | The entering child needs the intended operation and a recoverable source. Its parent needs either a valid resumption or explicit invalidation. | [DS11](#ds11) · [CC04](coherence-cadence-passports.md#cc04) |
 | <a id="np09"></a>NP09 · Resolve passage evidence | A search hit, viewer mark or agent handle must lead to one verified source, revision and range under current disclosure. Resolve the given locator directly. Preserve ambiguity, partial coverage and stale outcomes. | [DS12](#ds12) · [EF13](extension-first-audit.md#ef13) · [CC05](coherence-cadence-passports.md#cc05) |
 | <a id="np10"></a>NP10 · Admit a reviewed effect once | The receiving owner checks identity, base revision, dependency, permission and any existing outcome for the proposal. Return the prior outcome on a valid retry. Recovery and multi-owner atomicity remain proposed. | [DS04](#ds04) · [DS07](#ds07) · [CC06](coherence-cadence-passports.md#cc06) · [EF15](extension-first-audit.md#ef15) |
+| <a id="np11"></a>NP11 · Match and admit a participant | A caller supplies a proposed role, participant and operation. Look up both declarations and compare the required form and capability. The owner inspects the affected relationship on the staged result and checks current authority before publishing. | [DS13](#ds13) · [CC08](coherence-cadence-passports.md#cc08) · [Cited Figure example](../specifications/relational-contracts.md#exercise) |
 
 ## Structure records
 
@@ -263,3 +265,17 @@ Phase VI candidate. [NP05](#np05) · [OCC](../ontology/entity-catalogue.md#occ) 
 | Verification and cost | Duplicate the same words in two Blocks, alter one, hide the other and upgrade the embedding model. Count source reads, map bytes, invalidations, failed disclosures and stale hits. Check release and interrupted generation publication. [Passage builder](../../src/retrieval/passages.mjs) · [Retrieval exercise](extension-first-exercises.md#e08) |
 
 **Existing passport consequences.** DS03 owns maintained text independently of a specialist provider. DS04 describes an accepted local change and cannot certify completion by another owner. DS05/06 bind active occurrences and callbacks, DS11 retains only the current eligible interaction. Bind optional providers outside these reads. Reuse DS09 revisions as freshness inputs only inside their declared owner scope. [Cost and revision dispositions](extension-first-audit.md#ef06)
+
+<a id="ds13"></a>
+### DS13 · Relational role declarations
+
+| Passport field | Proposed arrangement |
+|---|---|
+| Operations and representation | Keep each type’s short lists of accepted and offered roles alongside its registered category descriptor. Resolve a known relation kind, compatible version and role directly. Iterate the selected types’ lists to intersect their offered forms. Use the existing owner’s placement or reference records for instance facts. |
+| Computation eliminated | A menu and drop target can reuse the same role match for the same revisions. Neither needs to enumerate every installed renderer or maintain its own catalogue of viable pairs. |
+| What becomes trustworthy, and when | After registration validates names, version, role references and compatible bounds, a descriptor can answer which roles a type offers. After both declarations match, a preview can report conditional eligibility for its recorded inputs. Only successful owner admission establishes the current authored relationship. None of those steps grants a caller permission. |
+| Ownership, cost and invalidation | Providers supply declarations with their registration lifetime. The host may retain a match for one interaction and the dependency revisions it inspected. Drop it on a participating declaration, instance or grant change, cancellation or release. Registration space grows with declared roles. A proposal temporarily holds its affected participants and required witnesses. A wide Table change can legitimately involve all affected rows. |
+| Durable form | Save authored roles, endpoints, order where meaningful, and provenance through the qualified owner representation. Rebuild registration lookups and previews. Opaque older facts may survive independently of an active descriptor. |
+| Alternative and workload | Start with short lists and keyed descriptor access. Compare a reverse role index only if wide discovery menus measurably need it. Measure registration, cold and repeated discovery, replacement, release and retained bytes. Hold a Figure fixed and grow unrelated Blocks and providers. Compare a single reference replacement with a Table column change. |
+
+[Existing host slots and Spread checks](../specifications/relational-contracts.md) · [Trust and stale-preview cases](../verification/requirements-readiness.md#rt08)

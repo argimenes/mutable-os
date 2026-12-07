@@ -1,5 +1,15 @@
 # Metamorphosis file changelog
 
+## Declarative relationality and compositional grammar
+
+Traced Spread, Table, marginalia and slot admission, then documented reciprocal role declarations and a Figure construction exercise. [Investigation](specifications/relational-contracts.md) · [Requirements case](verification/requirements-readiness.md#rt08).
+
+**Added (1).** `specifications/relational-contracts.md`.
+
+**Updated (18).** `CHANGELOG.md`, `atlas/INDEX.md`, `atlas/capability-independence.md`, `atlas/coherence-cadence-passports.md`, `atlas/data-structure-passports.md`, `atlas/extension-first-audit.md`, `atlas/extension-first-exercises.md`, `constitution/principles.md`, `decisions/register.md`, `ontology/glossary.md`, `progress/open-questions.md`, `progress/phase-reports/EXTENSION_FIRST_ARCHITECTURAL_REVIEW_REPORT.md`, `progress/specification-matrix.md`, `specifications/block-sovereignty.md`, `specifications/material-grammar.md`, `specifications/sdk-interactions.md`, `verification/foundational-data-structure-review.md`, `verification/requirements-readiness.md`.
+
+No files deleted or renamed.
+
 ## Extension-First architectural review
 
 Reviewed the baseline at `92e50d591139accdd9e88ef4a69fffbb5ac95dd7`. Proposed five scoped revisions, documented construction and contraction evidence, and recorded the conditions for requirements engineering. [Final report](progress/phase-reports/EXTENSION_FIRST_ARCHITECTURAL_REVIEW_REPORT.md) · [Revision register](decisions/register.md#extension-review)

@@ -39,3 +39,5 @@ Accessibility needs real keyboard, assistive technology and IME traces before an
 [Folio maturity](entity-coverage.md#folio) records the separate evidence for retained source selectors, editable derivatives and the proposed cross-host correspondence contract.
 
 **Phase V.** Core text now has L3–L6 coverage for representation, state transitions, local operations, validity, geometry and independent occurrences. Historical and current observations, draft contracts and unmeasured workloads have separate entries in the [maturity ledger](entity-coverage.md#phase-v). [Report and decisions](phase-reports/PHASE_05_CORE_STANDOFF_EDITOR_REPORT.md)
+
+**Relational composition · investigated, proposed for review.** Spread and Table supply executable examples of structural admission. Reciprocal role declarations, legacy handling and equivalent outcomes across input and exchange routes have architectural coverage. Their reconstruction remains unqualified. [Contract and witnesses](../specifications/relational-contracts.md) · [RT08](../verification/requirements-readiness.md#rt08) · [Q50](open-questions.md#q50)

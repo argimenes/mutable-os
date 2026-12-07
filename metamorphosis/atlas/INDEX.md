@@ -2,6 +2,8 @@
 
 **Extension-First architectural review · submitted for human review.** [Core and application reassessment](../progress/phase-reports/EXTENSION_FIRST_ARCHITECTURAL_REVIEW_REPORT.md) · [Audit and coverage](extension-first-audit.md) · [Ten construction exercises](extension-first-exercises.md) · [Requirements readiness](../verification/requirements-readiness.md).
 
+**Declarative relationality.** Follow a Leaf’s owner restriction, a Table’s shape invariant and a new manuscript plate entering an existing Figure. [Block composition contracts](../specifications/relational-contracts.md) · [SDK construction exercise](../specifications/relational-contracts.md#exercise) · [Requirements case](../verification/requirements-readiness.md#rt08).
+
 Begin at [OS · Mutable operating environment](../ontology/entity-catalogue.md#os). Choose a constituent, then follow its parent, children, collaborators, evidence or review witness. This is a hierarchy of questions an architect can ask. It makes no commitment to classes or service boundaries.
 
 **Interaction Mutability.** Follow a source selection into Scry, inspect compatible typing intentions and trace the return to the editor. [Mode investigation](interaction-mutability.md) · [Prospective SDK contracts](../specifications/sdk-interactions.md).

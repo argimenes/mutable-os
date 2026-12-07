@@ -10,6 +10,7 @@ cadences:
   - {id: CC05, title: Acquire and resolve a disclosed resource, nexus: [NP05, NP09], structures: [DS05, DS09, DS12]}
   - {id: CC06, title: Admit a reviewed group of effects, nexus: [NP03, NP10], structures: [DS04, DS07, DS09]}
   - {id: CC07, title: Publish derived retrieval work, nexus: [NP06, NP09], structures: [DS08, DS09, DS12]}
+  - {id: CC08, title: Resolve and admit a structural role, nexus: [NP11], structures: [DS03, DS04, DS09, DS13]}
 ---
 # Coherence Cadence Passports
 
@@ -80,6 +81,18 @@ On AI proposal acceptance or workspace import, resolve just the disclosed owners
 Manual Save fixes the exact captured Document generation and destination. Successful persistence can offer its confirmed source to lexical extraction and optional vectorisation. Only dirty/saved status belongs on the Save completion path. Share an authorised Block-aware passage traversal and fingerprints when the extraction policies agree. Distinct tokenisers, disclosure policies or incompatible vector dimensions require separate results. Check source and provider generations before publishing each derived batch. Preserve lexical availability and report incomplete coverage when vectors lag. Cancel on release or revocation and discard stale work. Measure Save completion, scheduled and skipped Blocks, duplicate tokenisation, retained bytes, model requests, latency and recovery after worker loss separately. Query time and AI context assembly can reuse verified evidence under CC05. [Historical retrieval qualification](../../docs/development/NATIVE_VECTOR_SEARCH_RAG_MILESTONE_C_FINAL_ACCEPTANCE.md) · [EF13](extension-first-audit.md#ef13)
 
 **Handoffs.** CC03 resolves and releases provider bindings, CC04 activates scoped modes, CC01 admits local mutation and DS10 reconciles occurrences by base and result revision. Only the resulting per-mount invalidations enter CC02. Workspace exchange and AI acceptance use CC06 where they involve several effects. A Document Save, a query execution and a paint have different owners and deadlines even when one event causes all three. Record work advanced, duplicated or saved at its actual occasion.
+
+<a id="cc08"></a>
+## CC08 · Resolve and admit a structural role
+
+| Occasion | Work, deadline and guarantee |
+|---|---|
+| Registration or provider replacement | Resolve named roles and check compatible bounds once the relevant descriptors exist. An unresolved dependency can preserve its definition and suspend fresh admissions. Discard dependent matches on replacement. |
+| Enter a structural target or change the proposed role | Match the two ends. Record which role, operation, versions and scoped instance facts support the preview. Reuse it while these inputs hold. Delay expensive domain checks until commitment if the preview marks them pending. A grant can expire independently. |
+| Submit a structural edit | The owner stages the final affected placements and references, checks revisions, role restrictions, relationship invariants and permission, then publishes the change and history together within its local boundary. A failed check publishes no local change. Multiple owners require an explicit recovery boundary. |
+| Cancel, leave or release | Drop preview dependencies and associated references. An ordinary scalar splice in an unrelated Block enters none of these occasions. Maintain an affected passage anchor under its own text contract. |
+
+Measure lookups on pointer movement within one slot, work when the target changes, commit latency for large affected structures, retained bytes after exit and unrelated reads during typing. Discovery must fit the interaction budget measured on target hardware. Keep structural integrity synchronous with acceptance. Geometry and decoration follow their existing presentation cadence. [Admission cases](../specifications/relational-contracts.md#admission) · [Structure passport](data-structure-passports.md#ds13)
 
 ### Reviewing a candidate cadence
 

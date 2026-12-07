@@ -67,3 +67,7 @@ Astra is the first consumer of the prospective SDK. To review a foundational cha
 | David Harel, 1987 | Statecharts express hierarchy, concurrency and communication in behavioural models. [Paper](https://www.sciencedirect.com/science/article/pii/0167642387900359) | Model Scry’s nested chooser and independent style intentions without introducing a general statechart engine. |
 
 The named Mutable disciplines and passport conventions are project formulations. The historical works supply narrower, attributable ideas and do not prescribe Mutable’s object model or implementation.
+
+### Declarative relationality
+
+A composite declares what each participant must provide. A Block can also declare which roles, counterparts and forms of ownership it accepts for itself. The owner of the authored relationship checks both ends and the relationship’s own invariants when it admits a change. Capability-based roles allow a new type to join an established composition. Exact type identity remains appropriate when it carries an essential guarantee, as with a Spread’s two Leaves. [Contracts and witnesses](../specifications/relational-contracts.md#contracts)
