@@ -13,6 +13,8 @@ verification: [DV03, DV04, DV06]
 
 **Proposal.** A Dossier can bind an independently meaningful MutaQL question to a corpus and present its answer through several viewers. The binding is small enough to inspect and exchange. A scholar may edit the question in a form, compose it graphically, write a textual expression or review an AI proposal. These are possible authoring modalities for the same serialisable, database-independent meaning. A backend-specific query or vendor chart configuration would be a poor exchange boundary. This investigation leaves grammar, planner and storage open. [Phase III-B query and viewer passports](../knowledge/research-instruments.md#projection)
 
+If a viewer or query engine disappears, the Dossier retains the authored question, bindings and viewer preference. The availability of a current answer and the availability of a way to draw it are separate facts. [Dossier contraction case](../capability-independence.md#composition)
+
 ### The contract from question to evidence
 
 | Boundary | Required meaning | Counterexample |

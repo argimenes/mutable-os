@@ -2,6 +2,8 @@
 
 Begin at [OS · Mutable operating environment](../ontology/entity-catalogue.md#os). Choose a constituent, then follow its parent, children, collaborators, evidence or review witness. This is a hierarchy of questions an architect can ask. It makes no commitment to classes or service boundaries.
 
+**Capability Independence.** Follow a resource through a missing, replacement and restored provider. [Category contracts, Dossier composition and DCP](capability-independence.md) · [Contraction evidence](capability-independence.md#contraction).
+
 **Coherence cadences.** Trace one edit from acceptance to the next measured layout. [Cadence passports](coherence-cadence-passports.md) · [Principle of Temporal Leverage](../constitution/coherence-cadences.md).
 
 **Foundational data structures.** [Nexus operations and structure passports](data-structure-passports.md) · [Modelling convention](modelling.md) · [Initial review and pre-implementation gate](../verification/foundational-data-structure-review.md).

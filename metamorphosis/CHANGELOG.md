@@ -1,5 +1,9 @@
 # Metamorphosis file changelog
 
+## Capability Independence and Mutability
+
+Added `constitution/capability-independence.md` and `atlas/capability-independence.md`. Updated `constitution/principles.md`, `atlas/INDEX.md`, `atlas/mutability.md`, `atlas/data-structure-passports.md`, `atlas/coherence-cadence-passports.md`, `atlas/dossier/instruments.md`, `specifications/dialectic-collaboration.md` and `CHANGELOG.md`. No project files deleted or renamed.
+
 ## Coherence Cadences and Complexity Compaction
 
 Added `constitution/coherence-cadences.md` and `atlas/coherence-cadence-passports.md`.
