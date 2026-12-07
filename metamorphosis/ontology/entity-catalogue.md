@@ -341,7 +341,7 @@ structural / temporal · [Map](../specifications/material-grammar.md) · [Contra
 
 L2 · Parent [MAT](#mat).
 
-Candidate resource for curated material, with product ownership unresolved. The inspected CARDex UI exposes an unavailable association. There is no verified ownership or copy contract. **Witness.** Obtain one curate/remove/share/reopen scenario before assigning identity rules.
+**TO-BE.** An independently identifiable, authorable research environment owns its composition, navigation and curated associations. A referenced Document, query or semantic assertion keeps its authority. The inspected CARDex association remains unavailable. **Witness.** Remove one of two routes to a letter, share a captured revision and reopen it in another host. [Formal Dossier passport and cardinalities](../specifications/dossier.md) · [DV01–02](../verification/dossier-scenarios.md#dv01)
 
 structural / temporal · [Map](../specifications/material-grammar.md) · [Contract / lifecycle](../specifications/block-synchronisation.md#scenario-e) · [DIR-002](../constitution/design-intents.md#dir-002) · [Related ADR](../decisions/register.md#adr-002) · [Maturity and verification](../progress/entity-coverage.md#other) · [Question](../progress/open-questions.md#q9) · [Application inventory](../archaeology/feature-inventory.md)
 

@@ -51,3 +51,17 @@ Each entry identifies the observed capability or limitation, its AC source group
 - [W34 · Automated linguistic layer](academic-codex-sources.md#w34)
 - [W35 · Linguistic inspection](academic-codex-sources.md#w35)
 - [W36 · Speedy character and geometry](academic-codex-sources.md#w36)
+
+### W37–W43 · Dossier design witnesses
+
+| Witness and source | Observation, design use and falsifying case |
+|---|---|
+| <a id="w37"></a>W37 · [A95](reference-anchors/INDEX.md#a95) · [AV01 Overview and report collections](../atlas/dossier/atlas-witness.md#overview) | Authored introduction and three derived metrics share one page. [DV07](../verification/dossier-scenarios.md#dv07) |
+| <a id="w38"></a>W38 · [A96](reference-anchors/INDEX.md#a96) · [AV02 Scoped library and global search](../atlas/dossier/atlas-witness.md#library) | A title/path collection filter and a global ranked passage search use different scopes. [DV01](../verification/dossier-scenarios.md#dv01) |
+| <a id="w39"></a>W39 · [A97](reference-anchors/INDEX.md#a97) · [AV03 Citation and passport traversal](../atlas/dossier/atlas-witness.md#relationships) | Incoming/outgoing citations, a curated hierarchy and a named domain relationship have different meanings. [DV06](../verification/dossier-scenarios.md#dv06) |
+| <a id="w40"></a>W40 · [A98](reference-anchors/INDEX.md#a98) · [AV04 Projected maturity matrix](../atlas/dossier/atlas-witness.md#maturity) | A filter retains matching domain rows. The original table owns the judgements. [DV03](../verification/dossier-scenarios.md#dv03) |
+| <a id="w41"></a>W41 · [A99](reference-anchors/INDEX.md#a99) · [AV05 Arrangement and membership](../atlas/dossier/atlas-witness.md#board) | Pinning changes the browser board and retains the independent file. [DV01](../verification/dossier-scenarios.md#dv01) |
+| <a id="w42"></a>W42 · [A100](reference-anchors/INDEX.md#a100) · [AV06 Reference preview and second occurrence](../atlas/dossier/atlas-witness.md#source) | A source line can open beside its citation. The file read alone supplies no fingerprint verification. [DV02](../verification/dossier-scenarios.md#dv02) |
+| <a id="w43"></a>W43 · [A101](reference-anchors/INDEX.md#a101) · [AV07 Declarative corpus](../atlas/dossier/atlas-witness.md#markdown) | The viewer interprets Markdown and optional metadata. Its derived index is reconstructible. [DV08](../verification/dossier-scenarios.md#dv08) |
+
+[Composition matrix](../atlas/dossier/decomposition.md) · [Resource and relationship contracts](../specifications/dossier.md)

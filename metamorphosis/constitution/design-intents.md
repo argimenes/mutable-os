@@ -51,3 +51,13 @@ The earlier DIR identifiers remain stable. Constitutional numbers express order,
 | <a id="dir-013"></a>DIR-013 · Latent Complexity (11) | Typing with Scry closed and retrieval disabled should incur no discovery or embedding work. [Workloads](../verification/knowledge-workloads.md) |
 | <a id="dir-014"></a>DIR-014 · Architectural Economy (12) | Trace one rename from two interfaces to one authority. Require a concrete failure before adding another coordination mechanism. [Operations](../specifications/semantic-operations.md) |
 | <a id="dir-015"></a>DIR-015 · Local-first Responsiveness (14) | Compare matched edits as unrelated graph size grows. Keep invocation costs visible and preserve input correctness. [Evidence plan](../verification/knowledge-workloads.md) |
+
+### Dossier supplementary intent
+
+The human architect supplied the direction and endorsed structured metadata. The contracts and verification cases below remain proposals. [Complete directive](dossier-directive.md)
+
+| Record | Intent, consequence and review |
+|---|---|
+| <a id="dir-016"></a>DIR-016 · Authorable research environments | A researcher can build and revise an Atlas-like investigation from shared composition, navigation and semantic capabilities. The Dossier can grow in place and be opened by a compatible host. [Resource](../specifications/dossier.md) · [DV02](../verification/dossier-scenarios.md#dv02) |
+| <a id="dir-017"></a>DIR-017 · Inspectable research instruments | A scholar can identify the question, scope, parameters, units, evidence, evaluation time, omissions and live/captured status of a result. Preserve those qualifications when publishing it. [Instrument](../atlas/dossier/instruments.md) · [DV03–04](../verification/dossier-scenarios.md#dv03) |
+| <a id="dir-018"></a>DIR-018 · Declarative, portable composition | Templates and AI can propose editable structures under local authorisation. Markdown, declarative metadata and diagram sources can be imported and interpreted independently of the interim viewer. [Authoring and import](../atlas/dossier/authoring.md) · [DV05](../verification/dossier-scenarios.md#dv05) · [DV08](../verification/dossier-scenarios.md#dv08) |

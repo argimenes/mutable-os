@@ -19,3 +19,5 @@
 | [Material compositions](../specifications/material-grammar.md) | Compare superficially similar spatial and semantic features |
 
 “Observed” means a source path or an existing recorded run supports the claim. This survey did not exercise the application, qualify hardware or inspect every feature flag combination. A missing launcher entry establishes a fact about that catalogue only.
+
+**Dossier investigation.** [Observed Atlas interactions and captures](../atlas/dossier/atlas-witness.md) · [Viewer and cross-repository witnesses](witnesses.md#w37).

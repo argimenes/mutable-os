@@ -64,3 +64,5 @@ flowchart LR
 ```
 
 The four coordinated views answer different questions. The [conceptual and logical models](../../ontology/semantic-knowledge.md) explain meaning and identity, the [physical model](../../archaeology/knowledge-persistence.md) identifies current storage and failure boundaries, and the [interaction model](interactions.md) traces how a researcher acts on the same objects. [Mutability dimension](../mutability.md)
+
+**Dossier research environments.** A curator can bind one independently meaningful question to several projections and capture an attributed answer. [MutaQL and result transparency](../dossier/instruments.md) · [Authored and derived navigation](../dossier/authoring.md) · [Atlas, Sistine ceiling and Diary scenarios](../dossier/compositions.md)

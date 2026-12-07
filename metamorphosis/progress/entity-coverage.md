@@ -91,3 +91,14 @@ I records an observation at the source baseline, D a candidate behavioural contr
 | CELL / SPAN / PROP / GEOM | I · AC and MU archived editor fingerprint, endpoint and frame-based geometry paths. F · detailed Phase V investigation. X · runtime locality and correctness. | Count actual layout, property and unrelated work for a single edit. [Editor inventory](../archaeology/academic-speedy.md) |
 
 Submission records the scope reviewed in source. Architectural approval and measured behaviour have separate evidence requirements.
+
+<a id="dossier"></a>
+### Dossier supplementary maturity
+
+| Constituent and scope | State | What would advance it |
+|---|---|---|
+| Atlas interaction evidence · L1–4 | I · nine captured states, source anchors and W37–43. | Compare the same review task in a native Dossier. [Observed evidence](../atlas/dossier/atlas-witness.md) |
+| DOSSIER / PLACE / DNAV / OCC · L2–5 | I · existing arrangements, tab views and host boundaries. D/R · proposed headless resource, ownership and entry model. | Demonstrate independent target survival, durable reopening and constrained host admission. [DV01–02](../verification/dossier-scenarios.md#dv01) |
+| MutaQL / SQUERY / SRESULT / DINSTR / SVIEWER · L3–5 | D/R · serialisable meaning, bindings, coverage, shared evaluation and explicit captures. F · formal query syntax and execution/storage strategy. | Two projections explain one result before and after a corpus change. [DV03–04](../verification/dossier-scenarios.md#dv03) |
+| Template / proposal / acceptance / import · L3–5 | D/R · declarative recipes, editable derivation and local acceptance. F · final interchange schema and compatibility policy. | Reconcile a changed template, an unauthorised AI action and an incomplete corpus import. [DV05](../verification/dossier-scenarios.md#dv05) · [DV07–08](../verification/dossier-scenarios.md#dv07) |
+| Locality and inactive instruments · L4–6 | D · dependency and release obligations. X · unmeasured Dossier workloads. | Count mounted resources and query executions as unopened corpus size increases. [DV06](../verification/dossier-scenarios.md#dv06) |

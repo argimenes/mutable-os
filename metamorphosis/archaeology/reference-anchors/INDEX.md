@@ -138,3 +138,19 @@ AC identifies the extracted historical archive. MU identifies the Mutable reposi
 - [HX12 · Automated linguistic layer](../academic-codex-sources.md#hx12)
 - [HX13 · Linguistic inspection](../academic-codex-sources.md#hx13)
 - [HX14 · Speedy character and geometry](../academic-codex-sources.md#hx14)
+
+### Dossier supplement · Atlas viewer and Mutable
+
+A95–A101 identify the independent viewer package in the Mutable checkout at `1ba76d3c14cf4913fe4e9f90ce17953be4dc6d35`. Each link names the source and line at that revision. Mutable production paths and academic Codex ZIP fingerprints keep their original provenance in A-series and HX-series records. The captures and verification cases distinguish a viewer observation from a future Dossier requirement.
+
+| Source anchor | Package and source | Architectural witness |
+|---|---|---|
+| <a id="a95"></a>A95 · Overview and report collections | Viewer · [Views.jsx, line 32](../../../atlas-viewer/src/Views.jsx#L32) | [W37](../witnesses.md#w37) · [AV01 evidence](../../atlas/dossier/atlas-witness.md#overview) |
+| <a id="a96"></a>A96 · Scoped library and global search | Viewer · [Overlays.jsx, line 13](../../../atlas-viewer/src/Overlays.jsx#L13) | [W38](../witnesses.md#w38) · [AV02 evidence](../../atlas/dossier/atlas-witness.md#library) |
+| <a id="a97"></a>A97 · Citation and passport traversal | Viewer · [Network.jsx, line 73](../../../atlas-viewer/src/Network.jsx#L73) | [W39](../witnesses.md#w39) · [AV03 evidence](../../atlas/dossier/atlas-witness.md#relationships) |
+| <a id="a98"></a>A98 · Projected maturity matrix | Viewer · [Views.jsx, line 297](../../../atlas-viewer/src/Views.jsx#L297) | [W40](../witnesses.md#w40) · [AV04 evidence](../../atlas/dossier/atlas-witness.md#maturity) |
+| <a id="a99"></a>A99 · Arrangement and membership | Viewer · [Board.jsx, line 18](../../../atlas-viewer/src/Board.jsx#L18) | [W41](../witnesses.md#w41) · [AV05 evidence](../../atlas/dossier/atlas-witness.md#board) |
+| <a id="a100"></a>A100 · Reference preview and second occurrence | Viewer · [Reader.jsx, line 270](../../../atlas-viewer/src/Reader.jsx#L270) | [W42](../witnesses.md#w42) · [AV06 evidence](../../atlas/dossier/atlas-witness.md#source) |
+| <a id="a101"></a>A101 · Declarative corpus | Viewer · [catalogue.mjs, line 135](../../../atlas-viewer/catalogue.mjs#L135) | [W43](../witnesses.md#w43) · [AV07 evidence](../../atlas/dossier/atlas-witness.md#markdown) |
+
+Cross-check the viewer's card arrangement against [Mutable collection operations](../../../src/features/material/collection.ts#L43) and the Dossier association boundary against [CARDex](../../../src/features/cardex/details.tsx#L70). Compare result grain and source navigation against [AC HX07](../academic-codex-sources.md#hx07) and [AC HX08](../academic-codex-sources.md#hx08).

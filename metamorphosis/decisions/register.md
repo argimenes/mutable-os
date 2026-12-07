@@ -53,3 +53,7 @@ The human architect approved Phase II and directed Phase III in §§1, 5 and 25.
 ### Phase IV review status
 
 The human architect approved the Phase III investigation and its preserved findings. Scope remains the one recorded in ADR-001–007. The Phase IV directive asks for investigation of resource addressability and an overridable input-resolution protocol. The proposed RX cardinalities, input precedence, session retention, addressing and mixed-history policies remain open for review. The new modelling conventions are documentary conventions. [Decision source](../constitution/phase-iv-directive.md) · [Q23–Q28](../progress/open-questions.md#q23)
+
+### Dossier supplementary review status
+
+<a id="docdec-01"></a>**DOCDEC-01 · Documentation convention.** The human architect endorsed structured metadata for substantial architectural documents and supplied the interim Atlas as a design witness for authorable Dossiers. These are design directions. The headless resource, navigation rules, MutaQL bindings, import identities and cross-owner authorisation model await review. [Directive §§16–20](../constitution/dossier-directive.md) · [DIR-016–018](../constitution/design-intents.md#dir-016) · [Q35–Q39](../progress/open-questions.md#q35)

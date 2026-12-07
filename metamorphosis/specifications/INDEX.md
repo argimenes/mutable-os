@@ -22,3 +22,5 @@ The current drafts identify contracts that future specifications must settle. Ea
 | Verification | [Witnesses and future experiments](../verification/evidence-plan.md) |
 
 The specification matrix records investigation depth and explicitly deferred work. [Coverage](../progress/specification-matrix.md)
+
+**Dossier supplement.** [Formal passport, ownership, cardinality, lifecycle and hosting](dossier.md) · [Authorable navigation](../atlas/dossier/authoring.md) · [Candidate primitives](../atlas/dossier/decomposition.md).

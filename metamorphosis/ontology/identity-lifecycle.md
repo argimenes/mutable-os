@@ -32,7 +32,7 @@ Arrows indicate how one can locate or realise the next item, conditional on the 
 | Waypoint / research resource | K | K if resolvable | K | N | K | — | — |
 | Trail / research resource | K | K in scope | K on reorder | N and remap stops | K | ? new trail | ? stop provenance |
 | Portal / definition owner | K | K for relocated panel | K for same definition | N definition, target may stay | K original target | — | — |
-| Dossier / owner unresolved | ? | ? | ? | ? | ? | — | — |
+| Dossier / local resource owner · proposed | K | K within verified scope | K on reorganising one investigation | N, remap owned entries | K target, N placement | ? fork/ownership policy | ? curator decision |
 | Window / shell | K title | K | K layout | N window | — | — | — |
 | Application session / app host | K label | K if retained | K | N session | — | — | — |
 | Placement / container | K label | K if retained | K in same slot contract | N | N attachment to K target | Depends on resulting placements | E removed attachment |
@@ -50,7 +50,7 @@ Arrows indicate how one can locate or realise the next item, conditional on the 
 | Waypoint | K if retired | E or retired target | ? reactivation | K | K |
 | Trail | ? retention | E current record | ? verify stops | K including authored stops | K |
 | Portal | K definition in saved owner | E definition or E binding if target gone | K verified definition | K definition, R panel | K definition, R or retain panel |
-| Dossier | ? | ? | ? | ? | ? ownership brief |
+| Dossier · proposed | K revision or attributed capture | E selected membership or retire resource by scope | K if exact revision restored | K resource, R occurrences | K Dossier, reacquire host capabilities |
 | Window | Save descriptor if supported | E registration | R from descriptor | R | Reuse or N by shell policy |
 | Application session | ? supported restore data | E | R unless retained | R | K if retained, otherwise R |
 | Placement | K in captured arrangement | E attachment | K on exact Undo | K when authored | K unless transfer authors new placement |
@@ -61,3 +61,5 @@ Arrows indicate how one can locate or realise the next item, conditional on the 
 **Worked identity trace.** Document D owns paragraph B and property P targeting Entity E. A Portal in another Document references D/B. A third host opens a snapshot of D at revision 7. A rename of D preserves the target after binding verification. Inserting a letter updates B and the live Portal. The snapshot keeps its revision. Copying D creates D′/B′ and remaps local references, while E can remain the target only in a verified semantic scope. A scoped dependency that cannot be remapped can reject the copy atomically. Deleting the Portal's placement leaves B intact. Deleting B leaves a live Portal unresolved. An exact Undo may satisfy its target again. A newly typed lookalike has no such claim. [Scoped-copy refusal](../archaeology/reference-anchors/INDEX.md#a52) · [Structural edits](../archaeology/reference-anchors/INDEX.md#a33) · [Ghost restoration](../atlas/microarchitecture/mutation.md)
 
 **Open for human decision.** Cross-owner moves, archival retention, entity merge redirects, the continuation of a cross-block annotation, pinned-version availability and Dossier identity. These differ from routine recreation of local Cells and DOM, which requires no persistent identity. [Question register](../progress/open-questions.md)
+
+The [Dossier lifecycle proposal](../specifications/dossier.md) supplies review expectations for the two Dossier rows. Cross-owner transfer, package closure and purge remain open. [Dossier cases](../verification/dossier-scenarios.md)
