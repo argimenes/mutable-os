@@ -22,6 +22,7 @@ Follow an editing selection into Scry and back, a Document between Flint and Scr
 | [Knowledge Atlas](atlas/knowledge/INDEX.md) | Explore the workspace graph, concepts, operations and research workflows |
 | [Architecture Atlas](atlas/INDEX.md) and [Mutability](atlas/mutability.md) | Examine one resource across transformations, representations and domains |
 | [Foundational Data Structure Passports](atlas/data-structure-passports.md) and [consolidated review](verification/foundational-data-structure-review.md) | Follow an operation to its data, maintenance cost and approval status |
+| [Coherence Cadences and Complexity Compaction](constitution/coherence-cadences.md) | Follow the Principle of Temporal Leverage through [two cadence passports](atlas/coherence-cadence-passports.md) |
 | [Nexus-Oriented Engineering](constitution/nexus-oriented-engineering.md) | Read the human architect’s coding praxis for Mutable OS |
 | [Constitution](constitution/principles.md), [intent records](constitution/design-intents.md) and [decisions](decisions/register.md) | Check which commitments have human approval and which contracts remain open |
 | [Text–graph authority](specifications/text-graph-authority.md) and [exchange](specifications/workspace-exchange.md) | Inspect stale citations, unsaved edits and competing external assertions |

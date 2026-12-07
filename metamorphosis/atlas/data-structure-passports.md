@@ -71,7 +71,7 @@ Start with an operation that many callers depend on. An **Entity Passport** iden
 
 DS01–02 use existing Phase V investigations as baselines. DS03–10 identify questions to take into Phase VI. In each record, evidence describes current or historical code; the proposed arrangement, acceptance conditions and performance consequences belong to the reconstruction. A named responsibility may be a field or a short-lived value inside another structure.
 
-Each passport pairs **What can be trusted** with **When it becomes trustworthy**. Name the fact a consumer may rely on, its scope, and the completed operation that first establishes it or restores it after invalidation. Give separate pairs where facts become reliable at different times. The design and evidence statuses record how far these proposed guarantees have been verified.
+Each passport pairs **What can be trusted** with **When it becomes trustworthy**. Name the fact a consumer may rely on, its scope, and the completed operation that first establishes it or restores it after invalidation. Give separate pairs where facts become reliable at different times. The Text Block field and Cell sequence share the [accepted mutation cadence](coherence-cadence-passports.md#cc01). Box and fragment caches have an [occurrence-local measurement cadence](coherence-cadence-passports.md#cc02). The design and evidence statuses record how far these proposed guarantees have been verified.
 
 <a id="ds-cell-sequence"></a>
 <a id="ds01"></a>

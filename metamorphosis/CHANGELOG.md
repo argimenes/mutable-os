@@ -1,5 +1,11 @@
 # Metamorphosis file changelog
 
+## Coherence Cadences and Complexity Compaction
+
+Added `constitution/coherence-cadences.md` and `atlas/coherence-cadence-passports.md`.
+
+Updated `README.md`, `constitution/principles.md`, `atlas/INDEX.md`, `atlas/data-structure-passports.md`, `archaeology/core-editor-lineage.md`, `specifications/block-synchronisation.md`, `verification/core-editor-workloads.md`, `progress/investigation-programme.md` and `CHANGELOG.md`. No files deleted or renamed.
+
 ## Passport trust guarantees and the Text Block plain-text field
 
 Updated `atlas/modelling.md` and `atlas/data-structure-passports.md` to pair each guarantee with the event that establishes it. Updated `specifications/core-editor.md` and `verification/foundational-data-structure-review.md` with the plain-text field invariant and its verification cases. Updated `CHANGELOG.md`. No files added, deleted or renamed.

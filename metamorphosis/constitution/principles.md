@@ -41,3 +41,7 @@ Geometry has a different point of coherence. A text revision can be ready for re
 Latent Complexity asks whether work has a justified consumer. Once several consumers need the same result, measure the total cost of preparing it once and reusing it across the interaction. [Phase VIII comparison](../verification/core-editor-workloads.md#frame-cost)
 
 The architect establishes [foundational data structure design](foundational-data-structure-design.md) as the discipline that applies this praxis to resident and durable representations. [Operation-oriented passports](../atlas/data-structure-passports.md)
+
+### The Principle of Temporal Leverage
+
+At an edit boundary the old text, affected endpoints and owning revision are available together. Use that occasion to maintain structural integrity and prepare the accepted change. At the next usable layout, an occurrence can measure once for several readers. Choose each occasion by the earliest point its inputs are coherent, the deadline of its consumers and the amount of work they can actually share. [Architect’s doctrine](coherence-cadences.md) · [Cadence passports](../atlas/coherence-cadence-passports.md)

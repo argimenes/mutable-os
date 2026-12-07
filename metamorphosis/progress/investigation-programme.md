@@ -37,6 +37,8 @@ For each experimental presentation, retain the brief, its source or visual witne
 
 ### Foundational data structures across the remaining phases
 
+Phases VI and VIII share one annotated edit trace. VI establishes which guarantees hold by publication, even when frames are paused. VIII tests which later reads and draws benefit from the same measured fragments and what budget they consume. Record costs against the operation that incurred them. [Coherence Cadence Passports](../atlas/coherence-cadence-passports.md)
+
 | Phase | Review the structure through the operation it serves |
 |---|---|
 | VI · mutation, synchronisation and history | Start with DS03–10: authoritative resident Block state, accepted mutation descriptions, occurrence registries, scoped subscribers, inverse/history entries, dirty state, resource revisions and peer reconciliation. Trace one accepted edit, one rejected edit, two occurrences, Undo and manual Save before choosing storage boundaries. [Phase VI candidates](../atlas/data-structure-passports.md#ds03) |

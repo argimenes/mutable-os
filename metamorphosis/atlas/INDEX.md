@@ -2,6 +2,8 @@
 
 Begin at [OS · Mutable operating environment](../ontology/entity-catalogue.md#os). Choose a constituent, then follow its parent, children, collaborators, evidence or review witness. This is a hierarchy of questions an architect can ask. It makes no commitment to classes or service boundaries.
 
+**Coherence cadences.** Trace one edit from acceptance to the next measured layout. [Cadence passports](coherence-cadence-passports.md) · [Principle of Temporal Leverage](../constitution/coherence-cadences.md).
+
 **Foundational data structures.** [Nexus operations and structure passports](data-structure-passports.md) · [Modelling convention](modelling.md) · [Initial review and pre-implementation gate](../verification/foundational-data-structure-review.md).
 
 **Phase V reading paths.** [Trace ten edits character by character](microarchitecture/core-mutation-traces.md) · [Follow a source witness](../archaeology/core-editor-lineage.md) · [Inspect per-operation costs and ownership](../specifications/core-editor-operations.md).
