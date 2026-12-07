@@ -1,5 +1,7 @@
 # Project Metamorphosis
 
+Browse the Atlas locally with searchable documents, split reading panes, source previews and interactive maps. [Viewer and launch instructions](../atlas-viewer/README.md)
+
 **Phase III-B supplement · submitted for review.** The academic Codex investigation traces administrative authoring, source-linked research queries and earlier Speedy implementations. [III-B report](progress/phase-reports/PHASE_03B_ACADEMIC_CODEX_ARCHAEOLOGY_REPORT.md) · [CARDex capability matrix](specifications/cardex-workbench.md#matrix) · [Semantic viewers and research instruments](atlas/knowledge/research-instruments.md)
 
 **Phase IV · Desktop architecture, application runtime and interaction infrastructure · submitted for human architectural review**
