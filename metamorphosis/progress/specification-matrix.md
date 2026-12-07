@@ -35,3 +35,5 @@ Accessibility needs real keyboard, assistive technology and IME traces before an
 [Collaboration and graph presentation maturity](entity-coverage.md#collaboration) separates source-backed DCP behaviour, proposed selective acceptance and outstanding presentation evaluations. [Cross-domain research priorities](investigation-programme.md#capability-first)
 
 [Folio maturity](entity-coverage.md#folio) records the separate evidence for retained source selectors, editable derivatives and the proposed cross-host correspondence contract.
+
+**Phase V.** Core text now has L3–L6 coverage for representation, state transitions, local operations, validity, geometry and independent occurrences. Historical and current observations, draft contracts and unmeasured workloads have separate entries in the [maturity ledger](entity-coverage.md#phase-v). [Report and decisions](phase-reports/PHASE_05_CORE_STANDOFF_EDITOR_REPORT.md)

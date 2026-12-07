@@ -1,7 +1,7 @@
 ---
 id: FOLIO-SOURCE-CORRESPONDENCE
 model: TRANSITION
-status: proposed-for-review
+status: investigation-approved
 baseline: 5fb9eabbd40ea579d26b6df4ff7f4fce326327ee
 entities: [CORRESPONDENCE, REF, DOC, BLOCK, CLAIM, SQUERY, DOSSIER]
 witnesses: [W48, W49]
@@ -85,4 +85,4 @@ flowchart LR
 | **FV03 · Change the evidence** | Re-extract a rotated page with a repeated sentence, a corrected OCR word and a later editorial split. Accept only the verified group, interrupt and retry. Change the source at the same URL. Inspect the old citation, current candidate, editor's correction, conflict and receipt. |
 | **FV04 · Check fidelity and locality** | Compare a born-digital two-column PDF, an image-only page and a IIIF Canvas with OCR in a different unit. Include a non-BMP character. Check heading and footnote order, code-point conversion, crop/zoom round-trip and unresolved segments. With viewers closed, count extraction requests, credentialed tile reads and layout work during unrelated typing. |
 
-These are proposed acceptance cases. Source inspection and earlier qualifications establish the current behaviours above. The ownership and interchange decisions remain open. [Coverage](../progress/entity-coverage.md#folio) · [Review questions](../progress/open-questions.md#q43)
+These are proposed acceptance cases. Source inspection and earlier qualifications establish the current behaviours above. The Phase V directive approved this investigation. The ownership and interchange decisions remain open. [Approval record](../decisions/register.md#phase-v-authority) [Coverage](../progress/entity-coverage.md#folio) · [Review questions](../progress/open-questions.md#q43)

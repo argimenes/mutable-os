@@ -120,3 +120,13 @@ Submission records the scope reviewed in source. Architectural approval and meas
 | Source acquisition / REF / DOC | I · digest-addressed PDF capture, IIIF snapshot/Canvas selectors, PDF runs and OCR derivatives. Existing publication import preserves a different subset. | [Source paths and limits](../specifications/folio-source-correspondence.md#evidence) |
 | CORRESPONDENCE / Claim evidence | D/R · grouped, typed multi-source and multi-counterpart alignment, provenance and host-independent resolution. F · storage authority and exchange representation. | [FV01–02](../specifications/folio-source-correspondence.md#verification) · [Q43](open-questions.md#q43) |
 | Re-extraction and reading | D/R · selective reconciliation and historical citation. X · scan quality, usability, reopened fidelity and inactive cost across formats. | [FV03–04](../specifications/folio-source-correspondence.md#verification) · [Q44](open-questions.md#q44) |
+
+<a id="phase-v"></a>
+### Core editor · Phase V maturity
+
+| Constituents | Maturity and outstanding evidence |
+|---|---|
+| TEXT / MATERIAL / CELL / SPAN | A · Cells have resident lifetime; separate occurrences may use independent representations. I · original chain, imperative Cell and current resident/DOM lifetimes. D/R · scalar proposal, input unit conversions and release rules. [EI01–03](../specifications/core-editor.md) |
+| PROP / RANGE / MUT / CORRESPONDENCE | I · numeric/resident mapping, existing reported historical and current regression evidence. D/R · ED01–19, finite policy choices, grouped segments and independent validity. X · cross-format, cross-host and review acceptance. [Operations](../specifications/core-editor-operations.md) · [Traces](../atlas/microarchitecture/core-mutation-traces.md) |
+| SEL / GEOM / OCC | I · native addressing, SVG fragments, SDK admission and existing performance evidence. D/R · directed bookmark and revision-qualified fragment contract. X · OS IME, assistive technology and comparative locality. [Occurrence contract](../specifications/core-editor-occurrences.md) · [EW01–10](../verification/core-editor-workloads.md) |
+| Folio / CORRESPONDENCE | A · supplementary investigation approved. The ownership and verification options in Q43–44 and the new editor decisions retain their own maturity. [Approval](../decisions/register.md#phase-v-authority) |

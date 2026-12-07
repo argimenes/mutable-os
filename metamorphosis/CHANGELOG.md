@@ -1,6 +1,21 @@
 # Metamorphosis file changelog
 
-Project scope runs from the parent of the first Atlas commit (`ef01e355`) through the Dialectic study (`5fb9eabb`) and the Folio investigation on 7 December 2026. Historical entries describe repository changes, including the local viewer and reference archives. Paths are relative to the repository root.
+## Phase V · core text, Cell and standoff mechanics
+
+**Architectural changes.** A Block admits a typed edit once. Each occurrence may own its own Cells, selection, SPANs and geometry. The study distinguishes boundary survival, textual proof, scholarly validity and layout invalidation across 19 operations. [Phase V report](progress/phase-reports/PHASE_05_CORE_STANDOFF_EDITOR_REPORT.md)
+
+**Decisions.** The architect approved the Folio investigation and authorised Phase V. ADR-008–010 propose coordinates, annotation survival and independent occurrence contracts. Q45–47 remain open. The earlier provisional Phase V scheduling entry is superseded. Existing approved ADRs retain their scope. [Decision register](decisions/register.md#phase-v-authority)
+
+**Verification.** Source inspection included academic RequireJS bindings and matching hashes for the original Speedy editor. Nine existing suites passed 106 tests. The report distinguishes measured historical Flint results from proposed ET01–10 traces and EW01–10 workloads. Documentary checks cover local links, embedded diagrams, structured metadata and file inventory.
+
+| File change | Paths under `metamorphosis/` |
+|---|---|
+| Added | `archaeology/core-editor-lineage.md`, `atlas/microarchitecture/core-mutation-traces.md`, `constitution/phase-v-directive.md`, `progress/phase-reports/PHASE_05_CORE_STANDOFF_EDITOR_REPORT.md`, `specifications/core-editor-occurrences.md`, `specifications/core-editor-operations.md`, `specifications/core-editor.md`, `verification/core-editor-workloads.md` |
+| Updated | `AGENTS.md`, `CHANGELOG.md`, `README.md`, `archaeology/reference-anchors/INDEX.md`, `archaeology/witnesses.md`, `atlas/INDEX.md`, `constitution/design-intents.md`, `decisions/register.md`, `ontology/entity-catalogue.md`, `progress/entity-coverage.md`, `progress/investigation-programme.md`, `progress/open-questions.md`, `progress/specification-matrix.md`, `specifications/INDEX.md`, `specifications/folio-source-correspondence.md` |
+| Deleted | None. |
+| Renamed | None. |
+
+The earlier inventory covers the first Atlas commit (`ef01e355`) through the Dialectic study (`5fb9eabb`) and the Folio investigation. Paths in that inventory are relative to the repository root unless indicated.
 
 ## Folio investigation · 7 December 2026
 

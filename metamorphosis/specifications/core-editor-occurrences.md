@@ -1,0 +1,99 @@
+---
+id: CORE-EDITOR-OCCURRENCES
+model: TRANSITION
+status: proposed-for-review
+entities: [OCC, INPUT, SEL, RANGE, MATERIAL, SPAN, GEOM, PROP, SYNC]
+witnesses: [W51, W53, W54, W55, W58]
+invariants: [EI02, EI03, EI05, EI06]
+verification: [ET01, ET08, ET09, ET10]
+---
+# From a browser gesture to an accepted edit and back
+
+An occurrence can own a browser selection, an IME session and several pending geometry reads. Another occurrence of the same Block can remain narrower, read-only and focused on a different passage. The following contract proposes the minimum they exchange.
+
+## Input, caret and selection
+
+**Logical bookmark.** Keep scoped resource, Block or placement as needed for an ambiguous occurrence, revision, anchor and head, and affinity for each endpoint. Include visual line affinity at a wrap when it changes which caret is shown. Preserve direction even when two selections have the same ordered extent. A cross-Block range carries two identified endpoints and an ordered traversal admitted by the host. An empty Block can resolve the single logical gap 0 through a mount-local placeholder; that placeholder supplies no character. The same logical gap can appear at the end of one wrapped line and the beginning of the next.
+
+**Resolve in both directions.** From native Selection, verify both nodes belong to an admitted editable surface, resolve their local run/Cell and offsets, convert to logical gaps, and retain anchor/focus order. Restore with two resolved DOM boundaries and direction-preserving selection facilities. Browser visual navigation can choose the correct edge in mixed bidi text; preserve the observed logical result. In a native-to-specialist drag, let the owning host negotiate a Block-level selection or stop at the supported boundary. Prevent a character command traversing an opaque embedded widget. Cross-Block highlighting can be a temporary range while the actual browser selection belongs to the input owner. A semantic selection identifies an Entity or property independently of both ranges. [Original caret](../archaeology/core-editor-lineage.md#w51) · [Current mount](../archaeology/core-editor-lineage.md#w54) · [Cross-Block input routing](../../src/input/cross-block-input.ts#L463)
+
+| Event or handoff | Owner and timing |
+|---|---|
+| Keydown, visual arrows, Home/End, Shift-selection | Resolve focused mount and input policy. Leave ordinary native navigation available when its mapping is faithful. Map anchor/head on selectionchange, deduplicate self-generated restoration. A selection-only change updates local state. Shortcuts such as Undo and Save retain their explicit command owners. |
+| beforeinput / input | Bind actual insertion/deletion intent and target ranges to a checked Block. Cancel a cancellable event only when taking ownership of the mutation. For browser-owned or noncancelable input, reconcile the bounded changed preimage once on input or reject and restore. Track the pending intent so keydown, beforeinput and input cannot commit the same text twice. |
+| Dead key, IME and dictation | A key label can be unrelated to the text that eventually arrives. Keep provisional DOM/string, selected preimage, revision and generation local. Permit repeated updates. On end use committed text, validate currency and perform one replace plus one undoable result. A cancelled session restores local presentation. Revoke on unmount, blocked embed, or conflicting change; expose uncommitted text for recovery. |
+| Clipboard / drop | Choose plain or structured representation, capture writable destination and revision before async reads, then admit ED08/09. Moving text additionally captures and validates the source under ED12. Ignore duplicate native insertion when the editor accepts the transfer. Dropping a Block uses the placement operation. |
+| Scry, semantic tools and accessibility | Capture logical bookmark before focus transfer. Scry owns its search input. Preview through the existing temporary decoration collection. On return resolve target/expected revision, map an admitted intervening edit or report stale, and restore direction only to a reachable admitted mount. Give keyboard and assistive-technology users an equivalent operation, a readable text value and an observable focus outcome. Check actual screen readers, OS IME and bidi selection before qualifying this path. [Desktop interaction witnesses](../atlas/interaction-workflows.md) |
+
+```mermaid
+stateDiagram-v2
+ [*] --> Idle
+ Idle --> Provisional: composition starts at verified bookmark
+ Provisional --> Provisional: browser updates local candidate
+ Provisional --> Admitting: end with committed text
+ Provisional --> Cancelled: cancel or mount lost
+ Admitting --> Committed: base and authority still current
+ Admitting --> Cancelled: stale or permission lost
+ Committed --> Idle: map selection and notify peer
+ Cancelled --> Idle: reconcile local display
+```
+
+Provisional input can temporarily join or divide visible glyphs. Keep its display addresses outside the committed Cell sequence, permanent endpoint buckets, source proof and history. A peer sees only accepted content. Independently committed peer text may invalidate composition before the local end event. The current compact adapter tracks mutated nodes in a local observer; CodeMirror accumulates provisional ChangeSets. These are two implementation witnesses for a common admission rule. [Native composition](../../src/rendering/compact-composition.ts#L9) · [SDK composition](../../src/features/standoff-code-mirror/controller.ts#L85)
+
+## Independent occurrences and specialist adapters
+
+```mermaid
+sequenceDiagram
+ participant A as Flint occurrence A
+ participant B as Block authority
+ participant C as Independent occurrence C
+ participant G as Local geometry in C
+ A->>B: Replace at expected revision r
+ B->>B: Validate, store inverse, advance to s
+ B-->>A: Accepted splice and local selection outcome
+ B-->>C: Block, r to s, splice, changed properties
+ alt C represents revision r
+ C->>C: Apply once and map local anchor and head
+ C->>G: Invalidate local lines and affected shapes
+ else C has a gap or unsupported change
+ C->>B: Read scoped current Block and necessary dependencies
+ C->>C: Rebind local addresses and qualify bookmark
+ end
+```
+
+Include placement mapping for a split, merge or move and property IDs for membership changes. Recognise an already-applied change by its commit/revision. Never replay a skipped splice on the wrong preimage. A pinned historical reader can keep its version and expose a newer one. A hidden proxy can mark its projection stale. Releasing a mount stops its subscription and queued tasks; releasing a focused editor first resolves or cancels provisional input. An interrupted mount can reconstruct from authoritative records without retaining peer Cells. Distributed character protocols and all-owner rollback are outside this local contract.
+
+| Host | Private machinery | Shared obligation |
+|---|---|---|
+| Native editable | Own Cell bindings, DOM nodes, native input address and local geometry; optional shared character storage with compatible lease. | Emit typed splice against resource revision, admit standoff policies, map selection after acceptance. |
+| CodeMirror | UTF-16 document positions, EditorSelection anchor/head, ChangeSets, decorations, composition and local view. Legacy CRLF is held for explicit normalisation. | Convert exact boundaries; retain native standoff identity and source proof. Reject surrogate split or stale base, admit through owner, suppress own echo, map external change and canonical history to SDK state. Include costs of full text conversions and projection where used. [Bridge](../archaeology/core-editor-lineage.md#w58) |
+| Quill / SVG text | Resolve shaped glyphs and path fragments to logical text, use the input adapter for editing; grouping glyphs need not create native character SPANs. | Preserve logical selection, source order, text authority and capability declarations. A nearby glyph on a path may be a different logical boundary. [Quill input](../../src/features/quill/input.ts#L7) · [SVG runs](../../src/features/quill/svg-glyphs.ts#L20) |
+| Read-only HTML, distant Scroll proxy or graph node | May use a text run, measured thumbnail or representative bounds. Inline native editor mounts only on demand. | Expose supported hit/resolve fidelity. If exact fragments are unavailable, open a capable reader or show a labelled approximate preview. Historical citations still carry original proof. |
+
+## Geometry and SVG rendering
+
+**Geometry request.** Supply occurrence/generation, Block revision, local range or gap, requested coordinate space and layout generation. Return available line fragments with x, y, width, height, direction and baseline when needed, or an explicit pending/unavailable result. Character positions, surface origin and transform can be shared by hit tests, selection and annotation drawing. Keep previous valid fragments until comparable current fragments are available; an invalid generation cannot answer a new hit test. A coordinate conversion has explicit source and destination spaces.
+
+| Coordinate space | Conversion and invalidation rule |
+|---|---|
+| Document and Block | Logical flow order and local boxes differ. A Block moving in a Document changes its outer placement. Retain internal geometry when wrapping/style are demonstrably unchanged. |
+| Annotation container and SVG | Store fragments relative to the TextBlock's annotation surface. Set the SVG view box or transform to those same units. In-flow scrolling moves the overlay with the text. No fresh glyph measurements solely because a reader scrolled. |
+| Viewport and desktop/canvas | Read the relevant origin and transforms once. Map pointer/client geometry into the occurrence; invert a supported canvas transform for hit testing. Translation or pan affects projection. A resize, font load, zoom that induces reflow, changed shaping or a noninvertible transform requires validation or a fresh measurement. |
+| External source | PDF page and IIIF Canvas regions have their own snapshot, units and transforms. A display overlay may project a verified region into a viewport. It cannot establish a passage alignment from pixel proximity. |
+
+**Read/write algorithm.** On committed edit, find the earliest affected shaping or line-break context and retain the edited intervals, occurrence revision and layout generation. Coalesce requests in one animation frame. Read dirty line/run boxes and common origins before writing any SVG. Continue reflow until downstream line start, shaping context and geometry match a valid retained boundary; otherwise measure to the end of the mounted Block. Width or font changes may legitimately affect every mounted line in that Block. Compare fragment lists including interior breaks, bidi order and transform. Reuse unchanged shapes, update changed ones and retire missing ones. Never infer equivalent interiors from two coincident endpoint boxes. [Existing per-measure range cache](../../src/rendering/standoff-editor-view.tsx#L604) · [Original previous offsets and current fragments](../archaeology/core-editor-lineage.md#w55)
+
+**Drawing contract.** Input comprises typed style, logical range(s) or gap, visibility and occurrence-local fragments. A stable local key includes property or ephemeral collection ID, occurrence, segment and layer. Underlines follow the baseline per fragment. Highlights fill separate visual fragments. Boundary markers and points use verified gap geometry; collapsed selections have their own caret presentation. Coincident decorations retain separate keys and deterministic layer/author order. Keep background fills behind readable text, underline/markers above fills and transient hover/selection in the host's declared overlay layer. Semantic connections resolve each endpoint's host and transform, clip or hide unavailable ends and update only affected connectors. Hide/release shapes when their owner, segment or occurrence disappears. Use `editor.decorations` / `editor.temporaryRanges` for temporary previews; release their collections on blur, tool dismissal or unmount as applicable. [Temporary collections](../../src/runtime/session-decorations.ts) · [Existing layer](../../src/rendering/standoff-editor-view.tsx#L165)
+
+### Minimum invalidation by cause
+
+| Cause | Synchronous correctness | Deferred or explicitly invoked |
+|---|---|---|
+| Committed splice | Canonical text and inverse, touched endpoints, mapping of active selection, dirty flag and affected revision/interval for validity checks. Immediate input feedback. | Reflow dirty lines, update dependent fragments, peer display and wording consumers. Re-evaluate source correspondence or analytic results under their own review policy. |
+| Boundary / property edit | Validate identity, old/new coverage, reverse memberships and any authoritative target change. | Repaint affected shapes; remeasure only if styling alters metrics. Refresh membership subscribers only for actual membership changes. |
+| Structural edit | Validate parent/child and reference dependencies, identity mappings, history and revision as a unit. | Rebind affected mounts/order, remap bookmarks and reflow changed containers. Wider validation requires a named structural invariant. |
+| Scroll / focus / hover | Update viewport transform or local input state. Semantic proof and text stay valid. | Reuse valid local geometry; redraw only transient presentation or cross-surface connectors that moved. |
+| Font, width, zoom, visibility | Invalidate the affected occurrence generation before returning new geometry. | Read layout once for relevant material, update visible fragments, release hidden surfaces. |
+| Analysis or source changes independently | Mark the specific run/version dependency stale at its authority. | Re-extraction, graph investigation, tokenisation and Claim review need an explicit source or request. Ordinary typing must not touch unopened resources. |
+
+[Per-operation scope](core-editor-operations.md) · [Two-occurrence and source traces](../atlas/microarchitecture/core-mutation-traces.md) · [Measurement plan](../verification/core-editor-workloads.md)

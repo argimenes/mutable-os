@@ -1,5 +1,7 @@
 # Specification entry points
 
+**Phase V review paths.** [Cells, coordinates and standoff policies](core-editor.md) · [Operation contracts](core-editor-operations.md) · [Input, occurrences and geometry](core-editor-occurrences.md).
+
 **Phase III-B review paths.** [CARDex matrix, workbench and interface responsibilities](cardex-workbench.md) · [Query, result and projection contracts](../atlas/knowledge/research-instruments.md#projection).
 
 **Phase IV review paths.** [Desktop, Windows and application runtime](desktop-runtime.md) · [Input, commands and notifications](interaction-runtime.md) · [Resource addressability](resource-addressability.md).

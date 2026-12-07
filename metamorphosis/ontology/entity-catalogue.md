@@ -109,6 +109,8 @@ structural / extensibility · [Map](../specifications/block-sovereignty.md#obser
 
 L4 · Parent [BLOCK](#block) · Constituents [STREAM](#stream), [MATERIAL](#material), [PROP](#prop), [MUT](#mut).
 
+Phase V · [EI01–06 and coordinate conversion](../specifications/core-editor.md) · [ED01–19](../specifications/core-editor-operations.md).
+
 Preserves ordered inline units across editing and capture. Validated splice → ordered text and position map. Storage can be compact or expanded. **Witness.** Count units explicitly at every boundary. Round-trip embedded objects, combined characters and empty blocks.
 
 informational / presentational · [Map](../specifications/text-materialisation.md#resident) · [Contract / lifecycle](../specifications/text-materialisation.md#release) · [DIR-007](../constitution/design-intents.md#dir-007) · [Related ADR](../decisions/register.md#adr-001) · [Maturity and verification](../progress/entity-coverage.md#text) · [Question](../progress/open-questions.md#q13) · [A16](../archaeology/reference-anchors/INDEX.md#a16)
@@ -140,6 +142,8 @@ Phase IV · [materialisation and release relationship](runtime-relationships.md#
 
 L6 · Parent [MATERIAL](#material) · Related [RANGE](#range), [SPAN](#span).
 
+Phase V · [Cell ownership, cardinality and lifetime](../specifications/core-editor.md) · [Inserted Cell and SPAN](../atlas/microarchitecture/core-mutation-traces.md#et01).
+
 Represents one character instance and supports resident standoff endpoints. Transient runtime identity within a materialisation. Current compact Cells carry logical index and UTF-16 offset. **Witness.** Rebind after release, preserve annotation meaning, and verify local cost. The file requires no Cell IDs.
 
 informational / presentational · [Map](../specifications/text-materialisation.md#resident) · [Contract / lifecycle](../specifications/text-materialisation.md#release) · [DIR-007](../constitution/design-intents.md#dir-007) · [Related ADR](../decisions/register.md#adr-001) · [Maturity and verification](../progress/entity-coverage.md#text) · [Question](../progress/open-questions.md#q13) · [A17](../archaeology/reference-anchors/INDEX.md#a17)
@@ -148,6 +152,8 @@ informational / presentational · [Map](../specifications/text-materialisation.m
 ### PROP · Standoff property
 
 L5 · Parent [TEXT](#text) · Constituents [RANGE](#range) · Operations [bind, transform and retire](../atlas/microarchitecture/operations.md#prop-ops).
+
+Phase V · [Typed endpoint, affinity and validity policies](../specifications/core-editor.md) · [Overlapping and nested example](../atlas/microarchitecture/core-mutation-traces.md#et04).
 
 Associates typed meaning or behaviour with an extent or point. Create/transform/retire → authored type, metadata, target and endpoints. A renderer consumes a projection. **Witness.** Crossing ranges, duplicate legacy IDs and linked definitions must retain distinctions after Undo.
 

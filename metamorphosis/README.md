@@ -2,7 +2,9 @@
 
 Browse the Atlas locally with searchable documents, split reading panes, source previews and interactive maps. [Viewer and launch instructions](../atlas-viewer/README.md)
 
-**Folio research.** Trace a source from PDF or IIIF acquisition through editable editions, reviewed alignment and Claim evidence. [Folio source correspondence](specifications/folio-source-correspondence.md) · [Metamorphosis file changelog](CHANGELOG.md).
+**Phase V · submitted for human review.** [Core editor findings and decisions](progress/phase-reports/PHASE_05_CORE_STANDOFF_EDITOR_REPORT.md) · [19 operation contracts](specifications/core-editor-operations.md) · [Ten character-level traces](atlas/microarchitecture/core-mutation-traces.md).
+
+**Folio research · approved.** Trace a source from PDF or IIIF acquisition through editable editions, reviewed alignment and Claim evidence. [Folio source correspondence](specifications/folio-source-correspondence.md) · [Metamorphosis file changelog](CHANGELOG.md).
 
 **Capability before choreography.** [Research priorities for Folio and Dossier](progress/investigation-programme.md#capability-first) · [Dialectic collaboration protocol](specifications/dialectic-collaboration.md) · [Shared graph presentation across six domains](specifications/shared-graph-presentation.md).
 
@@ -22,6 +24,6 @@ Follow an editing selection into Scry and back, a Document between Flint and Scr
 | [Constitution](constitution/principles.md), [intent records](constitution/design-intents.md) and [decisions](decisions/register.md) | Check which commitments have human approval and which contracts remain open |
 | [Text–graph authority](specifications/text-graph-authority.md) and [exchange](specifications/workspace-exchange.md) | Inspect stale citations, unsaved edits and competing external assertions |
 | [Source anchors](archaeology/reference-anchors/INDEX.md), [coverage](progress/specification-matrix.md) and [questions](progress/open-questions.md) | Verify witnesses and identify decisions that require a researcher or architect |
-| [Investigation programme](progress/investigation-programme.md) | Locate the review gate and the proposed scope of Phase V |
+| [Investigation programme](progress/investigation-programme.md) | Locate the Phase V review gate and the proposed scope of Phase VI |
 
 Phases I–III have received human review and approval at the scope recorded in their directives. [Phase I report](progress/phase-reports/PHASE_01_ARCHITECTURAL_ARCHAEOLOGY_REPORT.md) · [Phase II report](progress/phase-reports/PHASE_02_IDENTITY_OWNERSHIP_AND_ONTOLOGY_REPORT.md) · [Foundational directive](constitution/foundational-directive.md) · [Phase II directive](constitution/phase-ii-directive.md) · [Phase III directive](constitution/phase-iii-directive.md) · [Phase III report](progress/phase-reports/PHASE_03_KNOWLEDGE_ONTOLOGY_AND_UX_REPORT.md) · [Phase IV directive](constitution/phase-iv-directive.md)

@@ -163,3 +163,18 @@ Cross-check the viewer's card arrangement against [Mutable collection operations
 | <a id="a103"></a>A103 · Negotiated exchange scope | [Identity table](../../../src/features/dialectic/dcp/identities.ts#L5) · [Request builder](../../../src/features/dialectic/dcp/exchange.ts#L57) · [Source service](../../../src/features/dialectic/dcp/sources.ts#L26) | Distinguish exchange aliases, selected context and eligible operations. [W45](../witnesses.md#w45) |
 | <a id="a104"></a>A104 · Local response admission | [Controller](../../../src/features/dialectic/controller.ts#L431) · [Preparation checks](../../../src/features/dialectic/dcp/exchange.ts#L103) | Trace admission, validation and the boundary of supported operations. [W46](../witnesses.md#w46) |
 | <a id="a105"></a>A105 · Two graph projections | [Semantic inspector](../../../src/features/dialectic/semantic-graph.tsx#L6) · [Atlas citations](../../../atlas-viewer/src/Network.jsx#L73) | Compare distinct domain inputs, selection identities and local layout. [W47](../witnesses.md#w47) |
+
+### Phase V · precise source anchors
+
+| Anchor | Source and use | Trace |
+|---|---|---|
+| <a id="a106"></a>A106 · Academic module selection | [app.require.config.js, line 68](../../../codex.netcore-master/Codex2.Web/wwwroot/Scripts/app/app.require.config.js#L68) | [W50](../core-editor-lineage.md#w50) |
+| <a id="a107"></a>A107 · Speedy endpoint repair | [editor-new-2.js, line 1493](../../../src/library/original/modules/speedy/editor-new-2.js#L1493) | [W51](../core-editor-lineage.md#w51) |
+| <a id="a108"></a>A108 · Imperative insertion and inverse | [standoff-editor-block.ts, line 1127](../../../src/blocks/standoff-editor-block.ts#L1127) | [W52](../core-editor-lineage.md#w52) |
+| <a id="a109"></a>A109 · Resident planning and suffix work | [resident-cells.ts, line 252](../../../src/block-tree/resident-cells.ts#L252) | [W53](../core-editor-lineage.md#w53) |
+| <a id="a110"></a>A110 · Provisional input and occurrence release | [compact-composition.ts, line 5](../../../src/rendering/compact-composition.ts#L5) | [W54](../core-editor-lineage.md#w54) |
+| <a id="a111"></a>A111 · Fragment and decoration measurement | [standoff-editor-view.tsx, line 604](../../../src/rendering/standoff-editor-view.tsx#L604) | [W55](../core-editor-lineage.md#w55) |
+| <a id="a112"></a>A112 · Join, clip and restore | [cross-text-edit.test.ts, line 13](../../../src/block-tree/cross-text-edit.test.ts#L13) | [W56](../core-editor-lineage.md#w56) |
+| <a id="a113"></a>A113 · Ghost restoration and provenance | [commands.ts, line 214](../../../src/features/ghosts/commands.ts#L214) | [W57](../core-editor-lineage.md#w57) |
+| <a id="a114"></a>A114 · Specialist selection and admission | [controller.ts, line 85](../../../src/features/standoff-code-mirror/controller.ts#L85) | [W58](../core-editor-lineage.md#w58) |
+| <a id="a115"></a>A115 · Cost of a related occurrence | [SHARED_OCCURRENCE_PERFORMANCE_QUALIFICATION_REPORT.md, line 50](../../../SHARED_OCCURRENCE_PERFORMANCE_QUALIFICATION_REPORT.md) | [W59](../core-editor-lineage.md#w59) |

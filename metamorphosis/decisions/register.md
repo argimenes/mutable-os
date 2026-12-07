@@ -61,3 +61,16 @@ The human architect approved the Phase III investigation and its preserved findi
 ### Collaboration and presentation priorities
 
 The architect established the research priorities and capability-first design direction on 7 December 2026. The graph boundaries, offline acceptance protocol, choice of renderer and proposed initial interfaces retain their own review status. [DIR-019](../constitution/design-intents.md#dir-019) · [Maturity ledger](../progress/entity-coverage.md#collaboration)
+
+<a id="phase-v-authority"></a>
+### Phase V review authority
+
+The human architect approved the supplementary Folio investigation, authorised documentary Phase V and carried the directions named in §1 forward. This includes Dossier authoring, presentation-independent DCP, portable MutaQL and Folio correspondence, alongside Cell lifetime, Block and resource independence, local authority, Mutability, locality, latent complexity, architectural economy, human legibility, local-first responsiveness and capability before choreography. Acceptance of the Folio study preserves its stated open decisions on storage ownership and automatic reconciliation. Phase V submits these further recommendations for review. [Directive](../constitution/phase-v-directive.md) · [Folio](../specifications/folio-source-correspondence.md) · [Report](../progress/phase-reports/PHASE_05_CORE_STANDOFF_EDITOR_REPORT.md)
+
+| Decision and status | Proposal, alternative and consequence |
+|---|---|
+| <a id="adr-008"></a>ADR-008 · Proposed | Use Unicode scalar Cells for well-formed editable text, logical half-open ranges, tagged points and grapheme-safe user edits. A grapheme-sized Cell simplifies gestures but its identity can change when adjacent marks combine. UTF-16-native storage simplifies browser interchange but permits a split surrogate. Keep compatibility conversion explicit. [Q45](../progress/open-questions.md#q45) |
+| <a id="adr-009"></a>ADR-009 · Proposed | Bind typed, Block-local segments to resident endpoints. Record point affinity, semantic review and versioned source proof independently. One logical cross-Block interpretation may group identified segments at an admitted owner. Independent clipped records are simpler for formatting but can lose scholarly grouping. [Q46](../progress/open-questions.md#q46) |
+| <a id="adr-010"></a>ADR-010 · Proposed | Make native/SDK reconciliation use accepted logical changes with revision checks. Keep visual geometry and input per occurrence. Share exact local fragment measurements among consumers and compare interiors after reflow. Shared character storage remains optional. Full scoped reread is a recovery path; mandatory global materialisation would burden passive hosts. [Q47](../progress/open-questions.md#q47) |
+
+ADR-001–007 retain their recorded approval scope. Phase V supersedes the programme's provisional scheduling of this investigation. It proposes no replacement for an approved architectural decision.

@@ -81,3 +81,18 @@ Each entry identifies the observed capability or limitation, its AC source group
 |---|---|
 | <a id="w48"></a>W48 · [PDF text and region model](../../src/pdf/model.ts) · [Folio publication importer](../../server/folio-publication.mjs) | The general PDF derivative retains immutable runs. The publication path drops spatial source runs when building its editable composition. [Comparison](../specifications/folio-source-correspondence.md#evidence) |
 | <a id="w49"></a>W49 · [Canvas source selector](../../src/iiif/resource-anchor.ts) · [OCR derivative](../../src/academic/derivative.ts) | Captured image-space selectors and original OCR line alignment have a lifetime independent of the viewer. Cross-edition reconciliation remains proposed. [Folio acceptance cases](../specifications/folio-source-correspondence.md#verification) |
+
+### Phase V · source to contract
+
+| Witness | Source and contract |
+|---|---|
+| <a id="w50"></a>[W50 · Academic module selection](core-editor-lineage.md#w50) | [A106](reference-anchors/INDEX.md#a106) · [EI02](../specifications/core-editor.md) |
+| <a id="w51"></a>[W51 · Speedy endpoint repair](core-editor-lineage.md#w51) | [A107](reference-anchors/INDEX.md#a107) · [EI04](../specifications/core-editor.md) |
+| <a id="w52"></a>[W52 · Imperative insertion and inverse](core-editor-lineage.md#w52) | [A108](reference-anchors/INDEX.md#a108) · [ED01](../specifications/core-editor-operations.md#ed01) |
+| <a id="w53"></a>[W53 · Resident planning and suffix work](core-editor-lineage.md#w53) | [A109](reference-anchors/INDEX.md#a109) · [ED07](../specifications/core-editor-operations.md#ed07) |
+| <a id="w54"></a>[W54 · Provisional input and occurrence release](core-editor-lineage.md#w54) | [A110](reference-anchors/INDEX.md#a110) · [EI05](../specifications/core-editor-occurrences.md) |
+| <a id="w55"></a>[W55 · Fragment and decoration measurement](core-editor-lineage.md#w55) | [A111](reference-anchors/INDEX.md#a111) · [GEOM](../specifications/core-editor-occurrences.md) |
+| <a id="w56"></a>[W56 · Join, clip and restore](core-editor-lineage.md#w56) | [A112](reference-anchors/INDEX.md#a112) · [ED11](../specifications/core-editor-operations.md#ed11) |
+| <a id="w57"></a>[W57 · Ghost restoration and provenance](core-editor-lineage.md#w57) | [A113](reference-anchors/INDEX.md#a113) · [ED19](../specifications/core-editor-operations.md#ed19) |
+| <a id="w58"></a>[W58 · Specialist selection and admission](core-editor-lineage.md#w58) | [A114](reference-anchors/INDEX.md#a114) · [EI05](../specifications/core-editor-occurrences.md) |
+| <a id="w59"></a>[W59 · Cost of a related occurrence](core-editor-lineage.md#w59) | [A115](reference-anchors/INDEX.md#a115) · [ED01–19](../specifications/core-editor-operations.md) |

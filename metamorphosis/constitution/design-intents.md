@@ -71,3 +71,8 @@ Human architectural direction, 7 December 2026. Give Folio and Dossier particula
 ### DIR-020 · Folio preserves the route back to the source
 
 The architect gives priority to source fidelity, durable correspondence, editorial provenance and semantic reading. A researcher may work with several transcriptions, translations and editions in different hosts. Keep Spread, Leaf, linked scrolling, semantic drawers, spatial connections and marginalia available as design knowledge. The proposed initial review uses an ordinary source pane and a native editor. [Contract, source witnesses and open decisions](../specifications/folio-source-correspondence.md)
+
+<a id="dir-021"></a>
+### DIR-021 · Core editor mechanics
+
+The Phase V directive gives ordinary local editing, precise scholarly boundaries and representation independence joint priority. A one-character edit must preserve distinct endpoint, wording, meaning and geometry consequences while keeping its work tied to affected records. Existing experimental UX and optional consumers can use the same accepted operation. [Directive](phase-v-directive.md) · [Invariants](../specifications/core-editor.md) · [Counterexamples](../atlas/microarchitecture/core-mutation-traces.md)
