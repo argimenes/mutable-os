@@ -154,3 +154,12 @@ A95–A101 identify the independent viewer package in the Mutable checkout at `1
 | <a id="a101"></a>A101 · Declarative corpus | Viewer · [catalogue.mjs, line 135](../../../atlas-viewer/catalogue.mjs#L135) | [W43](../witnesses.md#w43) · [AV07 evidence](../../atlas/dossier/atlas-witness.md#markdown) |
 
 Cross-check the viewer's card arrangement against [Mutable collection operations](../../../src/features/material/collection.ts#L43) and the Dossier association boundary against [CARDex](../../../src/features/cardex/details.tsx#L70). Compare result grain and source navigation against [AC HX07](../academic-codex-sources.md#hx07) and [AC HX08](../academic-codex-sources.md#hx08).
+
+### Dialectic collaboration and graph presentation
+
+| Anchor | Source | Architectural use |
+|---|---|---|
+| <a id="a102"></a>A102 · Contribution identity and composition | [Contribution model](../../../src/features/dialectic/model.ts#L16) · [Native builder](../../../src/features/dialectic/model.ts#L40) | Distinguish the contribution, children and external targets. [W44](../witnesses.md#w44) |
+| <a id="a103"></a>A103 · Negotiated exchange scope | [Identity table](../../../src/features/dialectic/dcp/identities.ts#L5) · [Request builder](../../../src/features/dialectic/dcp/exchange.ts#L57) · [Source service](../../../src/features/dialectic/dcp/sources.ts#L26) | Distinguish exchange aliases, selected context and eligible operations. [W45](../witnesses.md#w45) |
+| <a id="a104"></a>A104 · Local response admission | [Controller](../../../src/features/dialectic/controller.ts#L431) · [Preparation checks](../../../src/features/dialectic/dcp/exchange.ts#L103) | Trace admission, validation and the boundary of supported operations. [W46](../witnesses.md#w46) |
+| <a id="a105"></a>A105 · Two graph projections | [Semantic inspector](../../../src/features/dialectic/semantic-graph.tsx#L6) · [Atlas citations](../../../atlas-viewer/src/Network.jsx#L73) | Compare distinct domain inputs, selection identities and local layout. [W47](../witnesses.md#w47) |

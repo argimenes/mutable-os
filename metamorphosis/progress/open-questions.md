@@ -67,3 +67,11 @@ The human decisions on local authority, the scope of the workspace graph, Mutabi
 | <a id="q37"></a>Q37 | What information and retained evidence make a captured instrument citable across providers and permissions? | A map and a table share one result. The recipient cannot read two contributing passages and lacks the original tokenizer. What may the totals and drill-down disclose? [Instrument](../atlas/dossier/instruments.md) |
 | <a id="q38"></a>Q38 | Which template updates and multi-owner AI proposals may be accepted together, and how can acceptance be recovered or reversed? | After the curator edits a page and denies Claim creation, apply only the permitted template changes and recover a partial write without duplicating resources. [DV05 and DV07](../verification/dossier-scenarios.md#dv05) |
 | <a id="q39"></a>Q39 | What stable identity and compatibility rules should a native Atlas importer support? | Import two documents declaring the same ID, an unknown metadata field and a citation into an absent archive. Repeat after a local edit. Assess preserved content, conflicts and provenance. [Import case](../verification/dossier-scenarios.md#dv08) |
+
+### Collaboration and graph presentation decisions
+
+| ID | Decision | Discriminating case |
+|---|---|---|
+| <a id="q40"></a>Q40 | What origin, revision and attribution survive an authorised excerpt or fork of a contribution? | Two recipients already hold different revisions. One receives only a cited passage. Identify the common origin and disclose omitted context without exposing restricted material. [Contribution contract](../specifications/dialectic-collaboration.md) |
+| <a id="q41"></a>Q41 | How should owners express dependencies, record acceptance and recognise a retry after partial success? | A Dossier entry succeeds, a Claim is deferred, and a grant expires before a second exchange. Compare independent and dependent entries. [Exchange case](../specifications/dialectic-collaboration.md) |
+| <a id="q42"></a>Q42 | How can authors declare which visual relationships carry meaning across hosts? | A scholar publishes a labelled juxtaposition on a canvas. The recipient opens a list and moves a private pin. Recover the intended comparison, attribution and reading order. [Layout contract](../specifications/shared-graph-presentation.md) |

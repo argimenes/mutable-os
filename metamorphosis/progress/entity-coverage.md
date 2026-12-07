@@ -102,3 +102,12 @@ Submission records the scope reviewed in source. Architectural approval and meas
 | MutaQL / SQUERY / SRESULT / DINSTR / SVIEWER · L3–5 | D/R · serialisable meaning, bindings, coverage, shared evaluation and explicit captures. F · formal query syntax and execution/storage strategy. | Two projections explain one result before and after a corpus change. [DV03–04](../verification/dossier-scenarios.md#dv03) |
 | Template / proposal / acceptance / import · L3–5 | D/R · declarative recipes, editable derivation and local acceptance. F · final interchange schema and compatibility policy. | Reconcile a changed template, an unauthorised AI action and an incomplete corpus import. [DV05](../verification/dossier-scenarios.md#dv05) · [DV07–08](../verification/dossier-scenarios.md#dv07) |
 | Locality and inactive instruments · L4–6 | D · dependency and release obligations. X · unmeasured Dossier workloads. | Count mounted resources and query executions as unopened corpus size increases. [DV06](../verification/dossier-scenarios.md#dv06) |
+
+<a id="collaboration"></a>
+### Collaboration and graph presentation
+
+| Constituent | Scope and maturity | Next evidence |
+|---|---|---|
+| CONTRIBUTION / BLOCK / REF | I · identified native composition, scoped source reads and current host admission. D/R · portability of contribution and reference evidence. | Reopen the same branched discussion in two views and resolve an old passage after its edition changes. [DCP witnesses and DCV01–02](../specifications/dialectic-collaboration.md) |
+| PROPOSAL / acceptance | D/R · selective decisions, dependency handling and per-owner outcomes after asynchronous delivery. | Reconcile a repeated delivery with a successful entry, deferred Claim and revoked grant. [DCV03](../specifications/dialectic-collaboration.md) · [Q41](open-questions.md#q41) |
+| Graph projection / arrangement | I · local semantic graph and Atlas neighbourhood. D/R · common navigation and domain-specific authoring boundary. X · initial interface usability and inactive-view cost. F · rendering technology. | Compare the same action across domains and distinguish a private pin from an authored placement. [GCV01–02](../specifications/shared-graph-presentation.md) |

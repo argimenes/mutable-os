@@ -57,3 +57,7 @@ The human architect approved the Phase III investigation and its preserved findi
 ### Dossier supplementary review status
 
 <a id="docdec-01"></a>**DOCDEC-01 · Documentation convention.** The human architect endorsed structured metadata for substantial architectural documents and supplied the interim Atlas as a design witness for authorable Dossiers. These are design directions. The headless resource, navigation rules, MutaQL bindings, import identities and cross-owner authorisation model await review. [Directive §§16–20](../constitution/dossier-directive.md) · [DIR-016–018](../constitution/design-intents.md#dir-016) · [Q35–Q39](../progress/open-questions.md#q35)
+
+### Collaboration and presentation priorities
+
+The architect established the research priorities and capability-first design direction on 7 December 2026. The graph boundaries, offline acceptance protocol, choice of renderer and proposed initial interfaces retain their own review status. [DIR-019](../constitution/design-intents.md#dir-019) · [Maturity ledger](../progress/entity-coverage.md#collaboration)

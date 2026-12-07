@@ -373,3 +373,10 @@ L2 · Parent [EXT](#ext).
 Describes an available facility or permitted operation in context. A host or Block can accept, decline or report an unavailable presentation or action. **Witness.** Remove a Leaf adapter without losing the underlying Spread. Check edit permission independently.
 
 structural / extensibility · [Map](../specifications/block-sovereignty.md#observed) · [Contract / lifecycle](../specifications/block-sovereignty.md#host-contract) · [DIR-003](../constitution/design-intents.md#dir-003) · [Related ADR](../decisions/register.md#adr-003) · [Maturity and verification](../progress/entity-coverage.md#document) · [Question](../progress/open-questions.md#q10) · [A54](../archaeology/reference-anchors/INDEX.md#a54)
+
+<a id="contribution"></a>
+### CONTRIBUTION · Dialectic contribution
+
+L3 · Parent [BLOCK](#block) · Related [DOC](#doc), [SEM](#sem), [OCC](#occ).
+
+An attributable contribution in a conversation Document has its own native container identity and may contain an ordered composition. Replies and citations identify contributions, passages or other resources independently of their position on screen. Two occurrences of one contribution can use different arrangements. A proposal carried by the contribution needs admission by the owner of the proposed effect. [Source witness](../archaeology/witnesses.md#w44) · [Contract](../specifications/dialectic-collaboration.md) · [Maturity](../progress/entity-coverage.md#collaboration) · [Q40](../progress/open-questions.md#q40)

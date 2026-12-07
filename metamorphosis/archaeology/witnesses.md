@@ -65,3 +65,12 @@ Each entry identifies the observed capability or limitation, its AC source group
 | <a id="w43"></a>W43 · [A101](reference-anchors/INDEX.md#a101) · [AV07 Declarative corpus](../atlas/dossier/atlas-witness.md#markdown) | The viewer interprets Markdown and optional metadata. Its derived index is reconstructible. [DV08](../verification/dossier-scenarios.md#dv08) |
 
 [Composition matrix](../atlas/dossier/decomposition.md) · [Resource and relationship contracts](../specifications/dossier.md)
+
+### Capability before choreography
+
+| Witness | Finding and scope |
+|---|---|
+| <a id="w44"></a>W44 · [A102](reference-anchors/INDEX.md#a102) · Identified contribution | Native contribution containers and children receive identities; reply targets and optional context sit alongside participant metadata. [Contribution passport](../ontology/entity-catalogue.md#contribution) |
+| <a id="w45"></a>W45 · [A103](reference-anchors/INDEX.md#a103) · Bounded context | Source coverage, scoped handles and allowed operations qualify what an AI participant can use in one exchange. [DCP contract](../specifications/dialectic-collaboration.md) |
+| <a id="w46"></a>W46 · [A104](reference-anchors/INDEX.md#a104) · Admission by the host | Prepared native authoring goes through checks against the current source and session. Future selective acceptance across owners requires additional decisions. [Q41](../progress/open-questions.md#q41) |
+| <a id="w47"></a>W47 · [A105](reference-anchors/INDEX.md#a105) · Distinct graph inputs | Current Dialectic renders semantic relationships; the Atlas derives a document citation neighbourhood. A contribution projection is proposed. [Shared presentation comparison](../specifications/shared-graph-presentation.md) |

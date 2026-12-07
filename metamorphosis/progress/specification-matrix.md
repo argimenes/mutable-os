@@ -31,3 +31,5 @@
 Accessibility needs real keyboard, assistive technology and IME traces before an input specification matures. Deployment and security need a scoped storage/worker failure and authority review. Verification has a [witness and measurement plan](../verification/evidence-plan.md). For a cell to advance, attach its source and one counterexample or failure case, define dependencies and residual uncertainty, then update the [decision register](open-questions.md).
 
 **Dossier supplement.** The [Dossier maturity ledger](entity-coverage.md#dossier) records the separate evidence for the running viewer, current Mutable primitives and proposed authoring contracts. [Comparative matrix](../atlas/dossier/decomposition.md) · [Q35–Q39](open-questions.md#q35).
+
+[Collaboration and graph presentation maturity](entity-coverage.md#collaboration) separates source-backed DCP behaviour, proposed selective acceptance and outstanding presentation evaluations. [Cross-domain research priorities](investigation-programme.md#capability-first)
