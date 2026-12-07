@@ -178,3 +178,10 @@ The resource track describes an existing saved Document and an authored target w
 | Independent copy | Owns its own content and history with remapped identities. Later changes to the original have no direct effect. |
 
 An occurrence may unmount while its resource remains dirty and recoverable. Conversely a visible frame can outlive the live target it represents. A source returning at the old filename with different identity is a failed rebind. A queued write from the old generation must fail even if a replacement mount looks identical. [Identity matrix](../ontology/identity-lifecycle.md) · [Locality checks](../verification/evidence-plan.md#locality) · [Unresolved policies](../progress/open-questions.md#q12)
+
+<a id="presentation-timing"></a>
+### Phase VI handoff · publish the mutation before drawing the result
+
+The authority makes each accepted operation, revision, inverse, affected Block and logical change map available in order. An occurrence can acknowledge revision continuity and invalidate its own dirty spans before measuring a single SPAN. It may combine successive presentation changes for one frame while preserving every accepted history and selection consequence. A revision gap triggers scoped reconciliation. A hidden occurrence can mark geometry stale until reveal. Measured rectangles, frame completion and an inactive peer’s acknowledgement are outside the commit’s prerequisites.
+
+For a Phase VI acceptance case, pause presentation callbacks, perform two accepted edits and an Undo, then release the callbacks. Verify canonical ordering and inverse records, immediately correct active text and mapped selections, and a peer rendering the final revision once with its own geometry. Repeat after unmounting the peer. Late work from its old generation must be discarded. [Occurrence-local frame sequence](core-editor-occurrences.md#frame-pass)

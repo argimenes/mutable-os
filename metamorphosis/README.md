@@ -21,6 +21,7 @@ Follow an editing selection into Scry and back, a Document between Flint and Scr
 | [Desktop and Window contracts](specifications/desktop-runtime.md), [interaction workflows](atlas/interaction-workflows.md) and [UX anatomy](atlas/desktop-anatomy.md) | Trace a user action through ownership, source evidence and failure recovery |
 | [Knowledge Atlas](atlas/knowledge/INDEX.md) | Explore the workspace graph, concepts, operations and research workflows |
 | [Architecture Atlas](atlas/INDEX.md) and [Mutability](atlas/mutability.md) | Examine one resource across transformations, representations and domains |
+| [Nexus-Oriented Engineering](constitution/nexus-oriented-engineering.md) | Read the human architect’s coding praxis for Mutable OS |
 | [Constitution](constitution/principles.md), [intent records](constitution/design-intents.md) and [decisions](decisions/register.md) | Check which commitments have human approval and which contracts remain open |
 | [Text–graph authority](specifications/text-graph-authority.md) and [exchange](specifications/workspace-exchange.md) | Inspect stale citations, unsaved edits and competing external assertions |
 | [Source anchors](archaeology/reference-anchors/INDEX.md), [coverage](progress/specification-matrix.md) and [questions](progress/open-questions.md) | Verify witnesses and identify decisions that require a researcher or architect |

@@ -17,9 +17,25 @@
 | 09 · Knowledge Graph Coherence | Follow an assertion to its source across storage boundaries. Identify the authority and freshness of each hop. |
 | **Engineering** | |
 | 10 · Locality | Hold the edit and its dependencies fixed, increase unrelated material and count the work. |
-| 11 · Latent Complexity | Close a specialised surface or leave retrieval disabled. Its subscriptions, reads and workers must justify any remaining cost. |
+| 11 · Latent Complexity | An inactive capability must justify its ongoing cost. When active consumers need the same geometry, one coordinated upfront measurement can cost less than several independent reads. |
 | 12 · Architectural Economy | Name the caller and invariant for each dependency. Compare the simplest design satisfying both with the proposed mechanism. |
 | 13 · Human Legibility | A developer can follow a mutation, its dependencies and its release path through concise, cohesive code without AI mediation. |
 | 14 · Local-first Responsiveness | Compare matched everyday tasks with Obsidian on the same device and content. Measure the additional costs of invoked Mutable capabilities separately. |
 
 The original mandate, Phase II records and new review witnesses give the reasoning behind these commitments. Implementation choices and unresolved policies remain in the decision register. [Mandate](foundational-directive.md) · [Design Intent Records](design-intents.md) · [Decisions](../decisions/register.md)
+
+### Nexus-Oriented Engineering in the editor
+
+Property containment is a nexus point. A caller can ask whether a Cell lies between two endpoints using three current indexes. The splice that changes Cell order owns the work of repairing endpoint references and updating displaced indexes. Once it publishes the revision, a reader can trust those values. [The architect’s coding praxis](nexus-oriented-engineering.md) · [Containment contract](../specifications/core-editor.md#containment)
+
+Geometry has a different point of coherence. A text revision can be ready for reading while its new line boxes are still pending. The mount measures the affected lines and publishes a complete layout generation for the underline, preview and hit test to share. Phase VI specifies what a reader may trust at publication. Phase VIII compares the measurement saved against the work and memory spent maintaining the cache. [Publication boundary](../specifications/block-synchronisation.md#presentation-timing) · [Phase VIII comparison](../verification/core-editor-workloads.md#frame-cost)
+
+<a id="speedy-strengths"></a>
+### Four engineering strengths to preserve from Speedy
+
+1. **Simplicity.** Start with the Block’s master Property collection, direct endpoint references and an understandable Cell index sweep. [Containment baseline](../specifications/core-editor.md#containment)
+2. **Strategic timing.** Admit input and show edited text promptly. Schedule layout-dependent presentation work at a point where the DOM reflects the edit. [Phase VI publication boundary](../specifications/block-synchronisation.md#presentation-timing)
+3. **Strategic measurement.** Measure necessary Cell, line and container geometry together for the active occurrence. The first visible underline and subsequent navigation can use the same layout result. [Frame contract](../specifications/core-editor-occurrences.md#frame-pass)
+4. **Strategic metadata caching.** Retain direct addresses, current text positions, and previous/current geometry for their respective lifetimes. Give each cache an owner, validity rule and release point. [Historical evidence](../archaeology/core-editor-lineage.md#strategic-measurement)
+
+Latent Complexity asks whether work has a justified consumer. Once several consumers need the same result, measure the total cost of preparing it once and reusing it across the interaction. [Phase VIII comparison](../verification/core-editor-workloads.md#frame-cost)

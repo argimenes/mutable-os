@@ -1,5 +1,37 @@
 # Metamorphosis file changelog
 
+## Nexus-Oriented Engineering
+
+Recorded the human architect’s twelve-part coding praxis and governing principle. The constitutional principles connect it to two editor operations: maintaining trustworthy Cell indexes at mutation time and publishing reusable geometry after layout. [Architect’s text](constitution/nexus-oriented-engineering.md) · [Editor examples](constitution/principles.md)
+
+| File change | Paths under `metamorphosis/` |
+|---|---|
+| Added | `constitution/nexus-oriented-engineering.md` |
+| Updated | `README.md`, `constitution/principles.md`, `CHANGELOG.md` |
+| Deleted or renamed | None. |
+
+## Phase V clarification · strategic measurement
+
+**Architectural change and direction.** The Atlas recognises Speedy’s simplicity, strategic timing, strategic measurement and strategic metadata caching. The proposed occurrence-local pass coordinates geometry reads, derives deltas and shares results across consumers. Phase VI receives the publication and presentation boundary. Phase VIII receives the cost comparison. [Engineering strengths](constitution/principles.md#speedy-strengths) · [Frame contract](specifications/core-editor-occurrences.md#frame-pass)
+
+**Verification.** Traced the original insertion, scheduler, readers, cache comparison and renderer dispatch. Confirmed the academic and Mutable copies have identical hashes. Five existing geometry tests passed. Browser measurements of the proposed pass remain scheduled for Phase VIII. [Source evidence](archaeology/core-editor-lineage.md#strategic-measurement) · [Measurement plan](verification/core-editor-workloads.md#frame-cost)
+
+| File change | Paths under `metamorphosis/` |
+|---|---|
+| Updated | `CHANGELOG.md`, `archaeology/core-editor-lineage.md`, `atlas/microarchitecture/rendering.md`, `constitution/principles.md`, `progress/investigation-programme.md`, `specifications/block-synchronisation.md`, `specifications/core-editor-occurrences.md`, `verification/core-editor-workloads.md` |
+| Added, deleted or renamed | None. |
+
+## Phase V clarification · Property containment and Cell indexes
+
+**Architectural change and decision.** Speedy’s direct references are the baseline. Boundary lookup reads a Cell’s start/end arrays. Containment scans the Block’s master Properties. The proposed sweep maintains changed scalar indexes and UTF-16 starts using intrinsic widths. [Contract](specifications/core-editor.md#containment)
+
+**Verification.** Inspected the original Speedy, imperative Text Block and compact resident paths. Eight existing tests passed across the resident Cell and grapheme suites. The workload comparison remains proposed. [Evidence](archaeology/core-editor-lineage.md#containment) · [Workloads](verification/core-editor-workloads.md#containment)
+
+| File change | Paths under `metamorphosis/` |
+|---|---|
+| Updated | `CHANGELOG.md`, `archaeology/core-editor-lineage.md`, `atlas/microarchitecture/core-mutation-traces.md`, `decisions/register.md`, `ontology/entity-catalogue.md`, `progress/entity-coverage.md`, `progress/phase-reports/PHASE_05_CORE_STANDOFF_EDITOR_REPORT.md`, `specifications/core-editor-operations.md`, `specifications/core-editor.md`, `verification/core-editor-workloads.md` |
+| Added, deleted or renamed | None. |
+
 ## Phase V · core text, Cell and standoff mechanics
 
 **Architectural changes.** A Block admits a typed edit once. Each occurrence may own its own Cells, selection, SPANs and geometry. The study distinguishes boundary survival, textual proof, scholarly validity and layout invalidation across 19 operations. [Phase V report](progress/phase-reports/PHASE_05_CORE_STANDOFF_EDITOR_REPORT.md)

@@ -42,7 +42,7 @@ Before: `a[bc]d`. Delete [1,3) → `a|d`. The surviving neighbour pair is a₁/d
 <a id="et04"></a>
 ### ET04 · Overlap and nesting
 
-Before: `abcdef`. P=format `bcd` [1,4); Q=mention `cde` [2,5); R=token `c` [2,3), nested in both. Insert X between c and d: `abcX|def`. P→[1,5) `bcXd`, Q→[2,6) `cXde`, R→[2,3) `c` under excluded end affinity. All six endpoint references can survive. P needs interior redraw, Q needs wording review, and R's token boundary may need reanalysis because the adjacent text changed. An endpoint-deletion index alone would find none of these. An overlap/adjacency query or deferred revision-qualified dependency check must find the relevant consumers. Preserve group identities and independent layer order. Test the interior-line change with endpoint coordinates deliberately held equal.
+Before: `abcdef`. P=format `bcd` [1,4); Q=mention `cde` [2,5); R=token `c` [2,3), nested in both. Insert X between c and d: `abcX|def`. P→[1,5) `bcXd`, Q→[2,6) `cXde`, R→[2,3) `c` under excluded end affinity. All six endpoint references can survive. P needs interior redraw, Q needs wording review, and R's token boundary may need reanalysis because the adjacent text changed. No endpoint was deleted. To inspect the original Cell c, scan the Block’s master Properties: all three contain c, but only Q and R start there and only R ends there. To assess the insertion gap after c, test the same segment limits with the insertion and token-adjacency policies when a consumer needs that answer. [Containment and boundary lookup](../../specifications/core-editor.md#containment) Preserve group identities and independent layer order. Test the interior-line change with endpoint coordinates deliberately held equal.
 
 <a id="et05"></a>
 ### ET05 · Split a cited passage

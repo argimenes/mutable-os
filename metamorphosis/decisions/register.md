@@ -74,3 +74,8 @@ The human architect approved the supplementary Folio investigation, authorised d
 | <a id="adr-010"></a>ADR-010 · Proposed | Make native/SDK reconciliation use accepted logical changes with revision checks. Keep visual geometry and input per occurrence. Share exact local fragment measurements among consumers and compare interiors after reflow. Shared character storage remains optional. Full scoped reread is a recovery path; mandatory global materialisation would burden passive hosts. [Q47](../progress/open-questions.md#q47) |
 
 ADR-001–007 retain their recorded approval scope. Phase V supersedes the programme's provisional scheduling of this investigation. It proposes no replacement for an approved architectural decision.
+
+<a id="property-containment"></a>
+### Phase V clarification · Property containment
+
+The human architect identified direct Property endpoints, current Cell indexes and the Block’s master Property collection as the baseline for investigation. The revised specification uses inverse start/end arrays for boundary lookup and a scan of that collection for requested containment. The proposed suffix sweep maintains scalar indexes and UTF-16 starts together where either changes. Additional containment structures require representative evidence against this baseline. The existing coordinate, affinity and cross-Block decisions retain their review status. [Contract and examples](../specifications/core-editor.md#containment) · [Measurement criteria](../verification/core-editor-workloads.md#containment)

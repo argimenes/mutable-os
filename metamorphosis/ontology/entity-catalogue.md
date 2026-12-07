@@ -155,6 +155,8 @@ L5 · Parent [TEXT](#text) · Constituents [RANGE](#range) · Operations [bind, 
 
 Phase V · [Typed endpoint, affinity and validity policies](../specifications/core-editor.md) · [Overlapping and nested example](../atlas/microarchitecture/core-mutation-traces.md#et04).
 
+For resident containment, the Text Block owns the collection, each nonempty Property segment references its boundary Cells, and each Cell lists the Properties starting or ending there. [Lookup and index maintenance](../specifications/core-editor.md#containment)
+
 Associates typed meaning or behaviour with an extent or point. Create/transform/retire → authored type, metadata, target and endpoints. A renderer consumes a projection. **Witness.** Crossing ranges, duplicate legacy IDs and linked definitions must retain distinctions after Undo.
 
 behavioural / temporal · [Map](../atlas/microarchitecture/mutation.md) · [Contract / lifecycle](../specifications/text-materialisation.md#endpoints) · [DIR-001](../constitution/design-intents.md#dir-001) · [Related ADR](../decisions/register.md#adr-001) · [Maturity and verification](../progress/entity-coverage.md#text) · [Question](../progress/open-questions.md#q5) · [A18](../archaeology/reference-anchors/INDEX.md#a18)

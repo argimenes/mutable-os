@@ -20,7 +20,7 @@ questions: [Q4, Q5, Q6, Q45, Q46, Q47]
 | EI01 · BLOCK / TEXT | The Block supplies ordered logical content, revision and local standoff occurrences. The owning resource admits changes and records inverses. A logical inline object occupies one slot and requires its own admission policy. A paragraph break changes structure. A soft line break is content. A visual wrap is layout. |
 | EI02 · MATERIAL / CELL | An editable materialisation at revision r may allocate one resident Cell per Unicode scalar in a text run. Only the Cell's live object identity distinguishes two equal letters in that materialisation. Ordered neighbours are the predecessor and successor within the run, or an edge gap. Keep either direct links or indexed adjacency when supported by measured workloads. Insertion preserves surviving identities. Removal retires a Cell after all local bindings detach. Allocate fresh identity on reinsertion or remount. Sharing a sequence requires compatible revisions and separate mount addresses. |
 | EI03 · SPAN / GEOM | A DOM node belongs to one mount. Character-addressable rendering may bind one SPAN directly to a Cell or use an occurrence-local forward/reverse table. One text node can cover several Cells. A decorated character can have several display fragments. Store a text subrange or display role when mapping is not one-to-one. A single candidate input address per boundary and affinity prevents decorative duplicates receiving input. Read-only HTML, SVG or a proxy can instantiate zero Cells. |
-| EI04 · PROP / RANGE | A property occurrence has a scoped ID, type, value, attributes and optional definition, target, provenance and segment group. Each nonempty segment stores a recoverable extent in a named Block. Its resident binding points to first and last covered Cells. Inverse endpoint buckets belong to the materialisation and are updated with the binding. Coincident properties have different IDs. Authoring order and IDs survive layout changes. A point has a gap and affinity. |
+| EI04 · PROP / RANGE | A property occurrence has a scoped ID, type, value, attributes and optional definition, target, provenance and segment group. Each nonempty segment stores a recoverable extent in a named Block. Its resident binding points to first and last covered Cells. Each Cell’s start/end Property arrays belong to that materialisation and are updated with the binding. The Text Block’s resident master collection supplies containment queries. Coincident properties have different IDs. Authoring order and IDs survive layout changes. A point has a gap and affinity. |
 | EI05 · SEL / OCC | Caret, directed selection, pending composition, scroll, geometry and transient highlights belong to an occurrence. An accepted logical operation can map selections in more than one occurrence. Only the active input owner can project its selection into the browser's native selection. |
 | EI06 · REF / CORRESPONDENCE | A citation pins a source version and passage proof. Change the editable counterpart under its owner. Historical source proof remains resolvable to the cited version where retained. Mark present applicability separately. Scholarly decisions require an attributable owner. |
 
@@ -105,7 +105,43 @@ A bound that still resolves says nothing by itself about the covered wording or 
 | Editorial note / note owner | Retain a range when possible. If the selected policy permits, collapse total deletion to a before- or after-affine point at the cut. | Keep note body, prior target and provenance; indicate loss of the original wording. Author chooses reattachment or retirement. |
 | Ghost / Document | Only explicit Unwrite creates Ghost material. A surviving Ghost point may pin the cut. | Detach retains Ghost. Restore with provenance as a new insertion. Ordinary Undo uses the original inverse. [Restoration contract](core-editor-operations.md#ed19) |
 
-**Locality of semantic review.** Inverse buckets answer “which endpoint was removed?” They cannot answer “whose wording spans this gap?” Query a Block-local overlap index or the relevant registered dependencies when a consumer requires that answer. Wording edits intersecting an interior, joins at a token boundary, and secondary dependency arcs can all matter. Record the affected interval and revision synchronously; verify proof lazily or mark applicable projections pending. A text shift before a surviving range can leave the spelling and attribution intact. Save, passage reconciliation, MutaQL evaluation, Dossier instruments and Dialectic context assembly each have their own triggers. [Workload controls](../verification/core-editor-workloads.md)
+**Locality of semantic review.** Read endpoint owners directly from the affected Cells. When a consumer needs all Properties whose wording overlaps the edit, scan the resident Text Block’s master collection at the required revision using the comparisons below. Wording edits intersecting an interior, joins at a token boundary, and secondary dependency arcs can all matter. Record the affected interval and revision synchronously; verify proof lazily or mark applicable projections pending. A text shift before a surviving range can leave the spelling and attribution intact. Save, passage reconciliation, MutaQL evaluation, Dossier instruments and Dialectic context assembly each have their own triggers. [Workload controls](../verification/core-editor-workloads.md)
+
+<a id="containment"></a>
+### Property containment and Cell index maintenance
+
+**Default for reconstruction.** Each resident editable representation of a Text Block maintains one master collection of its standoff Properties. A live nonempty Property segment references its first and last covered Cells directly. A Cell carries its current Block-local character index and the inverse arrays of Properties starting and ending there. Unmounting a representation releases these bindings. The logical Block remains the authority, and two occurrences may reconstruct different Cell objects for the same text. [Historical and current source witnesses](../archaeology/core-editor-lineage.md#containment)
+
+| Question | Operation at one materialisation and revision |
+|---|---|
+| Which Properties start or end **on this Cell**? | Read the Cell’s start and end arrays directly. For deletion of several Cells, collect affected Properties once while retaining which endpoint roles moved. A singleton appears in both roles. Authoring, retargeting and retirement update both the Property reference and its inverse array before readers see the new revision. |
+| Which Properties **contain this Cell**? | Scan the Block’s master collection in authored order. For every active nonempty local segment, compare **first.index ≤ cell.index ≤ last.index**. Include both edges and singleton ranges. Return distinct Property identities for coincident annotations. For a grouped Property with several matching segments, return the identity once unless the caller requested segment-level results. |
+| Which segments overlap a **nonempty** logical edit [a,b)? | Scan at the pre-edit revision using **first.index < b and last.index ≥ a**. After publication, use the post-edit revision for questions about new coverage. A point is a gap with affinity. Pure insertion at g uses interior **first.index < g ≤ last.index**, with explicit edge-growth rules at first.index or last.index+1. Adjacent token invalidation is a separate policy. |
+
+For example, let P span b–d and Q span c–e in `abcde`. At c, the start array contains Q and the end array is empty. A containment scan returns P and Q. At d, the end array contains P and the same two Properties contain d. Inserting X before c changes covered text without changing the identity of any of the four boundary Cells. Only a caller needing coverage pays for the scan. A stale, retired or foreign Cell must be resolved against its own Block and revision before comparing indexes.
+
+**Maintain positions once per accepted batch.** For a plain text run, each Cell’s scalar contributes one logical slot. Cache its intrinsic UTF-16 width when the Cell is created (one or two units). Reading the length of an immutable single-scalar JavaScript string also supplies that width without re-encoding it. An integration needing UTF-8 byte offsets can use the same sweep with intrinsic UTF-8 widths, if a measured consumer justifies keeping that coordinate resident. Grapheme boundaries depend on surrounding text and remain a separate calculation. Inline objects retain their declared logical width and require an explicit projection for any external text coordinate.
+
+```text
+capture removed endpoints and old coordinates while the preimage is valid
+stage the splice and its Property boundary changes
+seed index and UTF-16 offset at the edit gap from its surviving predecessor
+    or start both at zero for the first gap
+for each inserted Cell in order:
+    assign its index and offset, then advance by one and its intrinsic width
+for each surviving suffix Cell, only if a tracked cumulative coordinate shifted:
+    update the changed coordinates and advance using the cached widths
+update the terminal gap and expose the complete next revision
+```
+
+For a new or rebuilt materialisation, sweep the full sequence. On an ordinary edit the prefix already has valid positions. Appending visits the added Cells and terminal gap only. If a replacement keeps both the scalar count and total encoding width, only the replacement needs new positions. If just one cumulative coordinate shifts, update just that field on the suffix. For splits and joins, seed each affected Block in its own local coordinate space. Logical reindexing shares no dependency on DOM measurement, wrapping or scroll.
+
+| Edit | Scalar indexes and UTF-16 starts | Consequence |
+|---|---|---|
+| `aXb` → `a😀b` | Indexes 0,1,2 both times. UTF-16 starts 0,1,2 → 0,1,3. Terminal offset 3 → 4. | b retains its Cell, index and endpoint arrays. Only its UTF-16 start shifts. |
+| `a😀b` → `aXYb` | b moves from scalar index 2 to 3. Its UTF-16 start stays 3 because 😀 and XY both occupy two units. | Update b’s index. Both new Cells receive positions. Existing Property endpoints on b follow its new index directly. |
+
+**Cost and decision boundary.** Enumerating one Cell’s boundaries costs the number of start/end entries on that Cell. A requested containment scan costs the number of Properties and local segments examined, plus returned results. A position sweep costs the inserted and genuinely displaced suffix Cells. Measure these independently. No representative comparison in this investigation establishes a need for an interval tree, a separate containment index or a per-Cell list of all covering Properties. Evaluate an alternative only after the direct baseline shows a repeatable task-level cost. [Workload and decision criteria](../verification/core-editor-workloads.md#containment)
 
 ### Algorithm at one accepted splice
 
@@ -113,9 +149,11 @@ A bound that still resolves says nothing by itself about the covered wording or 
 resolve writable Block, expected revision and typed gap boundaries
 prepare removed slice, inserted units, property policies and inverse
 collect endpoint owners at deleted cells and opt-in growth at insertion edges
-collect intersecting semantic dependencies or retain the affected revision interval
+if immediate coverage is required, scan the master Properties at the old revision
+otherwise retain the affected interval and revision for its consumers
 plan surviving endpoints, new ranges, retired bindings and selection mapping
 validate affected records and structural dependencies against the same revision
+apply the splice and refresh changed Cell indexes and encoding offsets in one batch
 publish text, accepted property changes, inverse and next revision together
 for each interested mount, reconcile by local coordinates and schedule dirty layout
 ```

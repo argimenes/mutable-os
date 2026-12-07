@@ -32,3 +32,5 @@ flowchart LR
 **TRANSITION.** Prefer valid shared measurements, bounded invalidation and visible occurrence accounting. The [historical two-host and Portal measurements](../../../SHARED_OCCURRENCE_PERFORMANCE_QUALIFICATION_REPORT.md) separate cost for related visible peers from unrelated peers. Measure user-visible frame delivery and work counts separately. [Future experiment](../../verification/evidence-plan.md) · [Question Q6](../../progress/open-questions.md#q6)
 
 **Passports** · [VIEW](../../ontology/entity-catalogue.md#view) · [GEOM](../../ontology/entity-catalogue.md#geom) · [SPAN](../../ontology/entity-catalogue.md#span)
+
+**Strategic measurement.** Follow a Cell insertion through Speedy’s cached navigation and decoration paths, then compare the proposed six-stage pass and its phase-specific verification. [Historical trace](../../archaeology/core-editor-lineage.md#strategic-measurement) · [Frame contract](../../specifications/core-editor-occurrences.md#frame-pass) · [Four engineering strengths](../../constitution/principles.md#speedy-strengths) · [Phase VIII measurements](../../verification/core-editor-workloads.md#frame-cost)
