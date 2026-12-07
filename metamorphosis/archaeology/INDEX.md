@@ -1,5 +1,7 @@
 # Archaeology index
 
+**Academic Codex supplement.** [Two-repository inventory and HX01–HX14](academic-codex-sources.md) · [Reconstructed administration screens and workflows](academic-admin-slices.md) · [Research instruments](../atlas/knowledge/research-instruments.md) · [Preliminary Speedy inventory](academic-speedy.md).
+
 **Phase IV investigation.** [Architectural Witness conventions and W01–W22](witnesses.md) connect [source anchors A73–A94](reference-anchors/INDEX.md#a73) to [typed relationships](../ontology/runtime-relationships.md) and [verification cases](../verification/runtime-traces.md).
 
 **Phase III investigation.** Review the [physical knowledge model and retrieval history](knowledge-persistence.md), then follow [A56–A72](reference-anchors/INDEX.md#a56) to code, migrations, tests and historical observations.

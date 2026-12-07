@@ -1,5 +1,7 @@
 # Specification entry points
 
+**Phase III-B review paths.** [CARDex matrix, workbench and interface responsibilities](cardex-workbench.md) · [Query, result and projection contracts](../atlas/knowledge/research-instruments.md#projection).
+
 **Phase IV review paths.** [Desktop, Windows and application runtime](desktop-runtime.md) · [Input, commands and notifications](interaction-runtime.md) · [Resource addressability](resource-addressability.md).
 
 **Phase III review paths.** [Semantic operations](semantic-operations.md) · [Text–graph authority and ten lifecycle witnesses](text-graph-authority.md) · [Workspace packages, reconciliation and optional co-editing](workspace-exchange.md).

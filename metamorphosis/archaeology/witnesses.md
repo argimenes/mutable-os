@@ -32,3 +32,22 @@
 Record the entity and relationship ends, proposition, category, source location and revision. State the observation, its significance, a counterexample or limit and the recommended disposition. Add links in both directions. A new witness can qualify an earlier claim without changing its stable ID. For example, compare the Window registry's focus definition with its lifecycle consumer, the focus tests, the historical geometry controller and the measured hidden-paper behaviour. They answer different questions. [W01](#w01) · [W02](#w02) · [W03](#w03) · [W04](#w04) · [W21](#w21)
 
 The [trace index](../verification/runtime-traces.md) connects principles, decisions, entity definitions, operations, UX regions, contracts and acceptance witnesses. The [source index](reference-anchors/INDEX.md#a73) supplies the reverse path from a file to the propositions it can support.
+
+### Academic Codex and Mutable · comparative witnesses
+
+Each entry identifies the observed capability or limitation, its AC source group, the investigation that uses it, and a MU comparison. An archive procedure documents historical intent where its execution is unknown. [Source origins](academic-codex-sources.md)
+
+- [W23 · Claim form and typed vectors](academic-codex-sources.md#w23)
+- [W24 · Trait attribution and vocabulary](academic-codex-sources.md#w24)
+- [W25 · MetaRelation and conversion](academic-codex-sources.md#w25)
+- [W26 · Agent identity, curation and transfer](academic-codex-sources.md#w26)
+- [W27 · Set membership and observations](academic-codex-sources.md#w27)
+- [W28 · Classification, time and evidence](academic-codex-sources.md#w28)
+- [W29 · Mention map controls and result](academic-codex-sources.md#w29)
+- [W30 · Timeline and source return](academic-codex-sources.md#w30)
+- [W31 · Neighbourhood and graph expansion](academic-codex-sources.md#w31)
+- [W32 · Contextual charts and proximity](academic-codex-sources.md#w32)
+- [W33 · Corpus and passage search](academic-codex-sources.md#w33)
+- [W34 · Automated linguistic layer](academic-codex-sources.md#w34)
+- [W35 · Linguistic inspection](academic-codex-sources.md#w35)
+- [W36 · Speedy character and geometry](academic-codex-sources.md#w36)

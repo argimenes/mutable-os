@@ -1,5 +1,7 @@
 # Specification coverage
 
+**Phase III-B drill-down.** [CARDex comparative capability matrix](../specifications/cardex-workbench.md#matrix) · [Academic knowledge and viewer maturity](entity-coverage.md#academic) · [Outstanding decisions](open-questions.md#q29).
+
 **Phase IV drill-down.** [Desktop and interaction maturity](entity-coverage.md#runtime) · [Witness and verification trace](../verification/runtime-traces.md) · [Review questions](open-questions.md#q23).
 
 **Phase III drill-down.** The [knowledge maturity ledger](entity-coverage.md#knowledge) distinguishes observed semantics, proposed operations, unverified UX and open experiments. [Phase III review questions](open-questions.md#q15) · [Report](phase-reports/PHASE_03_KNOWLEDGE_ONTOLOGY_AND_UX_REPORT.md).

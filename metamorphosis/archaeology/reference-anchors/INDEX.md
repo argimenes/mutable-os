@@ -119,3 +119,22 @@ A73–A94 use revision **ca2fd430dd031dcdca0b88e96addafb2b1b464f4**. Each revers
 | <a id="a92"></a>A92 · Pivot panels | [src/features/pivot/panels.tsx](../../../src/features/pivot/panels.tsx) · pivotPanels, registerPivotPanel · [src/features/pivot/model.ts](../../../src/features/pivot/model.ts) · [src/features/pivot/pivot.test.tsx](../../../src/features/pivot/pivot.test.tsx) | [W20](../witnesses.md#w20) |
 | <a id="a93"></a>A93 · Hidden-peer qualification | [MUTABLE_APPLICATION_INDEPENDENCE_AND_LIFECYCLE_REPORT.md](../../../MUTABLE_APPLICATION_INDEPENDENCE_AND_LIFECYCLE_REPORT.md) · Editing measurements and Restoration and safeguards · [EDITOR_INPUT_OWNERSHIP_IMPLEMENTATION.md](../../../EDITOR_INPUT_OWNERSHIP_IMPLEMENTATION.md) | [W21](../witnesses.md#w21) |
 | <a id="a94"></a>A94 · AI semantic qualification | [docs/development/DCP_SCHOLARLY_SEMANTIC_AUTHORING_QUALIFICATION.md](../../../docs/development/DCP_SCHOLARLY_SEMANTIC_AUTHORING_QUALIFICATION.md) · source-directed interpretations and issued handles · [src/knowledge-sqlite/canonical-ledger.mjs](../../../src/knowledge-sqlite/canonical-ledger.mjs) | [W22](../witnesses.md#w22) |
+
+### Academic Codex source anchors
+
+AC identifies the extracted historical archive. MU identifies the Mutable repository at the revision given for each existing anchor family. HX groups complementary paths so a reviewer can follow the same concept from client to service or from query to consumer. Each HX entry gives its AC fingerprint, a linked W witness, a MU counterpart and the study using it. [Origin conventions and inventory](../academic-codex-sources.md)
+
+- [HX01 · Claim form and typed vectors](../academic-codex-sources.md#hx01)
+- [HX02 · Trait attribution and vocabulary](../academic-codex-sources.md#hx02)
+- [HX03 · MetaRelation and conversion](../academic-codex-sources.md#hx03)
+- [HX04 · Agent identity, curation and transfer](../academic-codex-sources.md#hx04)
+- [HX05 · Set membership and observations](../academic-codex-sources.md#hx05)
+- [HX06 · Classification, time and evidence](../academic-codex-sources.md#hx06)
+- [HX07 · Mention map controls and result](../academic-codex-sources.md#hx07)
+- [HX08 · Timeline and source return](../academic-codex-sources.md#hx08)
+- [HX09 · Neighbourhood and graph expansion](../academic-codex-sources.md#hx09)
+- [HX10 · Contextual charts and proximity](../academic-codex-sources.md#hx10)
+- [HX11 · Corpus and passage search](../academic-codex-sources.md#hx11)
+- [HX12 · Automated linguistic layer](../academic-codex-sources.md#hx12)
+- [HX13 · Linguistic inspection](../academic-codex-sources.md#hx13)
+- [HX14 · Speedy character and geometry](../academic-codex-sources.md#hx14)

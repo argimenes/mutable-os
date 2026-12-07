@@ -1,5 +1,7 @@
 # Project Metamorphosis
 
+**Phase III-B supplement · submitted for review.** The academic Codex investigation traces administrative authoring, source-linked research queries and earlier Speedy implementations. [III-B report](progress/phase-reports/PHASE_03B_ACADEMIC_CODEX_ARCHAEOLOGY_REPORT.md) · [CARDex capability matrix](specifications/cardex-workbench.md#matrix) · [Semantic viewers and research instruments](atlas/knowledge/research-instruments.md)
+
 **Phase IV · Desktop architecture, application runtime and interaction infrastructure · submitted for human architectural review**
 
 Follow an editing selection into Scry and back, a Document between Flint and Scroll, or a citation from CARDex to its source. The [Phase IV report](progress/phase-reports/PHASE_04_DESKTOP_RUNTIME_AND_INTERACTION_REPORT.md) gives the findings, verification results and outstanding decisions.

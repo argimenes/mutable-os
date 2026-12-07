@@ -4,7 +4,7 @@ Begin at [OS · Mutable operating environment](../ontology/entity-catalogue.md#o
 
 **Phase IV reading paths.** From [SHELL, WIN and APP](../specifications/desktop-runtime.md) descend to [runtime entities](../ontology/runtime-passports.md), [named relationships](../ontology/runtime-relationships.md), [input and commands](../specifications/interaction-runtime.md), [UX anatomy](desktop-anatomy.md) and [workflow sequences](interaction-workflows.md). Follow the [trace index](../verification/runtime-traces.md) back from a witness to its source and acceptance case.
 
-**Phase III reading paths.** Magnify [SEM into the workspace graph and its eight branches](knowledge/INDEX.md), or follow [Mutability across identity, composition, references and provenance](mutability.md).
+**Phase III reading paths.** Magnify [SEM into the workspace graph and its branches](knowledge/INDEX.md), or follow [Mutability across identity, composition, references and provenance](mutability.md).
 
 <a id="hierarchy"></a>
 ### Map II.0 · Magnify Mutable OS
@@ -69,3 +69,5 @@ Choose a row for the dimension and a column for the perspective. Switch back to 
 | [Coverage](../progress/specification-matrix.md) | 9 · Coverage matrix | Which propositions need deeper evidence? |
 
 [Modelling conventions and dimensions](modelling.md) · [Draft specification entry points](../specifications/INDEX.md) · [Review questions](../progress/open-questions.md)
+
+**Phase III-B reading path.** Follow a historical question about wording, identity and geography into a result, its source and a proposed CARDex interaction. [Semantic viewers and research instruments](knowledge/research-instruments.md#queries) · [Workbench](../specifications/cardex-workbench.md)

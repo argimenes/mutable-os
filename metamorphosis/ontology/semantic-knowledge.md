@@ -112,3 +112,9 @@ flowchart LR
 ```
 
 **Passport witness.** Moving a Block, correcting a transcription, importing an edition, or restoring from a Ghost can change present reachability without changing what the original researcher cited. Show verified, historical/stale, unavailable and unresolved states explicitly. A deliberate relink records the old and new evidence and who accepted it. Preserve independent attribution for quoted source, scholarly interpretation, machine suggestion and accepting local actor. [Lifecycle matrix](../specifications/text-graph-authority.md) · [Exchange](../specifications/workspace-exchange.md)
+
+### Academic Codex comparison and query entities
+
+The historical Agent, attributed Trait, MetaRelation, Statement and observation each map differently to the present ontology. Claim-specific participation can carry a role, a temporal qualifier can preserve a literal, and an evidence incidence can support two competing assertions. Retain those distinctions when interpreting historical graph labels or simplifying a schema. Historical and current writers differ in how they validate and identify child incidences. [Concept-by-concept comparison](../archaeology/academic-admin-slices.md) · [Capability matrix](../specifications/cardex-workbench.md#matrix)
+
+A researcher can also author a question. A named query (SQUERY), an evaluation (SRESULT), its presentation mapping (SPROJECTION) and the hosted viewer (SVIEWER) are proposed roles with independent lifetimes. A captured answer can remain attributable after the definition changes. OP16 evaluates a query, OP17 aggregates records, OP19 projects results and OP12 attaches reviewed evidence to a Claim. [Query and result passports](../atlas/knowledge/research-instruments.md#projection) · [Operations](../specifications/semantic-operations.md)

@@ -15,6 +15,8 @@ flowchart TD
  SEM --> TG["text and graph"]
  SEM --> DB["persistence and retrieval"]
  SEM --> EX["workspace exchange"]
+ SEM --> SV["Semantic viewers and research instruments"]
+ SV --> UX
  DOC --> TG
  MAT --> WG
  HOST --> UX
@@ -26,6 +28,7 @@ flowchart TD
 | SEM · concepts · L3–L5 | [Entity and classification](../../ontology/semantic-knowledge.md#classification), [Mention](../../ontology/semantic-knowledge.md#occurrence), [Claim](../../ontology/semantic-knowledge.md#statement), [participants](../../ontology/semantic-knowledge.md#participant), [qualifiers](../../ontology/semantic-knowledge.md#qualifier), [Trait](../../ontology/semantic-knowledge.md#trait), [Relationship](../../ontology/semantic-knowledge.md#relationship), [Time](../../ontology/semantic-knowledge.md#time), [observations](../../ontology/semantic-knowledge.md#datapoint) and [set membership](../../ontology/semantic-knowledge.md#membership), [source and evidence](../../ontology/semantic-knowledge.md#evidence). |
 | OP · actions · L3–L5 | [Catalogue by action and authority](../../specifications/semantic-operations.md). Each row names inputs, continuity, validation and recovery. |
 | UX · knowledge interactions · L3–L5 | [Scry, CARDex, Pivot, Gloss, LER, projections and research workflows](interactions.md). |
+| SVIEWER · Semantic Viewers and Research Instruments · L2–L5 | [Historical instruments and scholarly questions](research-instruments.md#catalogue), [query traces](research-instruments.md#queries), [linguistic layers](research-instruments.md#language) and [viewer contracts](research-instruments.md#projection). Compare the [CARDex workbench](../../specifications/cardex-workbench.md). |
 | TG · text and graph · L3–L5 | [Authority by object and ten lifecycle traces](../../specifications/text-graph-authority.md). |
 | STORE · persistence and retrieval · L3–L5 | [Physical model, recovery, search and context assembly](../../archaeology/knowledge-persistence.md). |
 | EXCHANGE · L3–L5 | [Select, export, inspect, reconcile and accept a contribution](../../specifications/workspace-exchange.md). |

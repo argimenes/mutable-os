@@ -122,3 +122,7 @@ sequenceDiagram
 4. Inspect the Claim from CARDex, examine its roles and evidence, then resolve the citation to the current source. CARDex supports passage navigation from its Mentions tab. A direct navigation action on an inspected ClaimEvidence child remains a proposed handoff. If the saved proof describes an older version, show that evidence and offer review. A rival interpretation can become a second Claim citing the same passage.
 
 **Second workflow.** A reader adds an evidence Gloss, connects it to a local premise, and explores the local argument. Later the researcher decides to share an attributed assertion. Choose explicit Claim roles, include the selected passage, preview package dependencies and preserve the local argument's provenance. The recipient compares the assertion with a local interpretation and deliberately retains both. The Gloss steps have implementation witnesses. General promotion and selective workspace reconciliation describe proposed handoffs. [Gloss](#gloss) · [Package review](../../specifications/workspace-exchange.md)
+
+### Historical research and extended CARDex work
+
+Compare two conflicting attributions, correct a single participant, or stage a cross-owner reconciliation in the proposed workbench. Trace how the available evidence qualifies a count or a point on a map before accepting it into a Dossier. [Workbench interactions](../../specifications/cardex-workbench.md#workbench) · [Historical query traces](research-instruments.md#queries)

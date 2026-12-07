@@ -77,3 +77,17 @@ I records an observation at the source baseline, D a candidate behavioural contr
 | CMD / NOTICE · L3–5 | I · execution-time permits, keyed and broad delivery. D · scoped notification and recovery. | Reentrant write, stale subscriber, failed accepted command. [Contracts](../specifications/interaction-runtime.md#commands) |
 | REF / resource navigation · L3–5 | I · individual resolvers and source navigation. D · host-neutral outcome and proof. F · locator grammar, collision policy. | Follow evidence to a moved, dirty or historically pinned source. [Navigation](../specifications/resource-addressability.md) |
 | Workflows / review / performance · L3–6 | I · historical measurements. D · witness and reverse trace conventions. X · matched desktop workloads and end-to-end human feedback. | Compare input as independent apps and minimised windows grow. [Verification traces](../verification/runtime-traces.md) |
+
+<a id="academic"></a>
+### Academic Codex and CARDex · Phase III-B supplement
+
+| Constituent | Maturity and scope | Remaining case |
+|---|---|---|
+| SEM / CLAIM / TRAIT / REL / TIME | I · static AC domain, forms, role writers and queries compared with MU identities. D · historically attributable conversions. | Disputed attribution with time and evidence. [HX01–HX06](../archaeology/academic-codex-sources.md#hx01) · [Q29](open-questions.md#q29) |
+| CARDex · APPSESSION and semantic drafts | I · separate form, child, evidence and service coverage. D · multi-record workbench and cross-owner review. | Edit one role when its Claim changed; recover a partial reconciliation. [Workbench](../specifications/cardex-workbench.md) · [Q32](open-questions.md#q32) |
+| SQUERY / SRESULT / SPROJECTION / SVIEWER | I · historical specialised evaluations and clients. D · identifiable definitions, captured evaluations, viewer requirements and source return. | Compare a differently scoped rerun with an attributable original. [Instruments](../atlas/knowledge/research-instruments.md) · [Q30–31](open-questions.md#q30) |
+| Linguistic analysis / standoff / source | I · active import, POS inspection, overlap and dependency readers. F · representation and policy for accepted analysis. | A changed tokenizer invalidates a dependency while the Mention still resolves. [Evidence](../atlas/knowledge/research-instruments.md#language) · [Q33](open-questions.md#q33) |
+| Dossier / Document / Scroll hosting | D · compatible host can retain a reference or captured result. F · persistence, permissions and portable closure. | What can a recipient read offline after data changes? [Q34](open-questions.md#q34) |
+| CELL / SPAN / PROP / GEOM | I · AC and MU archived editor fingerprint, endpoint and frame-based geometry paths. F · detailed Phase V investigation. X · runtime locality and correctness. | Count actual layout, property and unrelated work for a single edit. [Editor inventory](../archaeology/academic-speedy.md) |
+
+Submission records the scope reviewed in source. Architectural approval and measured behaviour have separate evidence requirements.
