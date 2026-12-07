@@ -1,5 +1,15 @@
 # Metamorphosis file changelog
 
+## Extension-First architectural review
+
+Reviewed the baseline at `92e50d591139accdd9e88ef4a69fffbb5ac95dd7`. Proposed five scoped revisions, documented construction and contraction evidence, and recorded the conditions for requirements engineering. [Final report](progress/phase-reports/EXTENSION_FIRST_ARCHITECTURAL_REVIEW_REPORT.md) · [Revision register](decisions/register.md#extension-review)
+
+**Added (6).** `atlas/extension-first-audit.md`, `atlas/extension-first-coverage.md`, `atlas/extension-first-exercises.md`, `constitution/extension-first-directive.md`, `progress/phase-reports/EXTENSION_FIRST_ARCHITECTURAL_REVIEW_REPORT.md`, `verification/requirements-readiness.md`.
+
+**Updated (21).** `CHANGELOG.md`, `README.md`, `atlas/INDEX.md`, `atlas/coherence-cadence-passports.md`, `atlas/data-structure-passports.md`, `constitution/design-intents.md`, `constitution/principles.md`, `decisions/register.md`, `ontology/entity-catalogue.md`, `progress/investigation-programme.md`, `progress/open-questions.md`, `progress/specification-matrix.md`, `specifications/block-sovereignty.md`, `specifications/block-synchronisation.md`, `specifications/dialectic-collaboration.md`, `specifications/dossier.md`, `specifications/material-grammar.md`, `specifications/semantic-operations.md`, `specifications/shared-infrastructure.md`, `verification/foundational-data-structure-review.md`, `verification/knowledge-workloads.md`.
+
+No files deleted or renamed.
+
 ## Interaction Mutability
 
 Added `constitution/interaction-mutability.md`, `atlas/interaction-mutability.md` and `specifications/sdk-interactions.md`. Updated `constitution/principles.md`, `atlas/INDEX.md`, `atlas/mutability.md`, `atlas/capability-independence.md`, `atlas/data-structure-passports.md`, `atlas/coherence-cadence-passports.md`, `specifications/interaction-runtime.md`, `verification/foundational-data-structure-review.md` and `CHANGELOG.md`. No files deleted or renamed.

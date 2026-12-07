@@ -23,6 +23,8 @@ A DCP capability description is scoped to an exchange. If access changes between
 
 ### Proposed contract independent of presentation
 
+**First-party protocol extension.** Give a new authorable Block, Property or instrument a bounded description of the existing owner operation, its typed input, capabilities and evidence requirements. A negotiated DCP adapter translates a proposed change into that operation. The local owner checks actual target and permission, records acceptance and preserves actor attribution. Executable SDK contributions are installed by the development environment. A collaborator can invoke or compose admitted resource operations under its grant. A received declaration cannot install an interpreter or grant the collaborator its privileges. [Proposal exercise](../atlas/extension-first-exercises.md#e09) · [Shared admission decision](../decisions/register.md#ext-rev-05)
+
 | Record or reference | Identity, owner and behaviour on change |
 |---|---|
 | Conversation and contribution | The local conversation authority admits a participant's contribution with a durable scoped identity, attribution and ordering information. A contribution owns an ordered composition of Blocks, which may include a table, comparison or nested layout. It can also refer to externally owned Blocks. A second occurrence renders the same contribution. A later correction or dissent should cite the earlier contribution or identify the revision it supersedes. |

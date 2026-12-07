@@ -7,6 +7,9 @@ cadences:
   - {id: CC02, title: Occurrence geometry after reflow, nexus: [NP02, NP05], structures: [DS02, DS10]}
   - {id: CC03, title: Resolve a capability for a host, nexus: [NP01, NP03], structures: [DS03, DS06]}
   - {id: CC04, title: Enter or resume an interaction mode, nexus: [NP07, NP08], structures: [DS05, DS11]}
+  - {id: CC05, title: Acquire and resolve a disclosed resource, nexus: [NP05, NP09], structures: [DS05, DS09, DS12]}
+  - {id: CC06, title: Admit a reviewed group of effects, nexus: [NP03, NP10], structures: [DS04, DS07, DS09]}
+  - {id: CC07, title: Publish derived retrieval work, nexus: [NP06, NP09], structures: [DS08, DS09, DS12]}
 ---
 # Coherence Cadence Passports
 
@@ -60,6 +63,23 @@ A researcher replaces one annotated letter in a passage open in two panes. Both 
 | Guarantee and trust point | After transition, one eligible interpreter handles each claimed event family and compatible augmentations are available to the source editor. On exit, cancel the child's work before restoring an eligible parent. Failed resumption leaves a visible recovery path. |
 | Ordering, permissible deferral and exclusions | Establish ownership before the next event. Suggestions, decoration and geometry may wait. Keep live modal/IME checks, preimage validation and mutation authorisation at the event or commit where they matter. Preview and mode switches alone require no save or history entry. |
 | Cost and verification | Measure transition setup separately from recurring handler cost. Count active bindings examined, discovery calls, competing listeners, query cancellations, scope visits and input-handler latency. Vary inactive providers and open occurrences. Use real Flint for input/frame timings, and separate synthetic composition from OS-level IME qualification. [State passport](data-structure-passports.md#ds11) · [Gateway and mode witnesses](interaction-mutability.md) |
+
+<a id="cc05"></a>
+## CC05 · Acquire and resolve a disclosed resource
+
+An open, query evaluation or AI context request identifies an owner, desired source/version, disclosure scope and supported operation. Resolve and validate that source once for compatible consumers, then acquire only requested readers and bindings. A Dossier result may share a passage map with an inspector. An agent receives bounded exchange handles only for permitted excerpts. A partial evaluation exposes its grain, dependency revisions and coverage. Hold an active source only for its lease. Release readers, listeners and pending results as owners disappear. Recheck permission and current proof on action. Count repeated acquisitions, hidden retained bytes and stale returns. A hidden source, revoked grant or ambiguous ID must remain distinguishable from an empty result. Geometry, corpus embedding and unrelated capabilities stay outside this pass. [Resolver](../specifications/resource-addressability.md) · [DS12](data-structure-passports.md#ds12)
+
+<a id="cc06"></a>
+## CC06 · Admit a reviewed group of effects
+
+On AI proposal acceptance or workspace import, resolve just the disclosed owners and dependencies, partition selectable effects, check grants and preimages, then stage the affected local mutations. Reuse each validated preimage for the inverse and outcome. Publish accepted revisions before peer reconciliation or paint. Across owners the proposed visible outcome identifies what succeeded, failed or remains pending, with retry identity for each accepted effect. A group promised atomic needs an actual common recovery boundary. Defer dependent effects if that boundary is unavailable. Never hold a transaction through human review or external provider inference. Interrupt after the first of two writes, revoke a grant, retry and count duplicate effects and checked records. Compare a single-owner commit with the minimum multi-owner evidence needed. [Open decision](../decisions/register.md#ext-rev-03) · [NP10](data-structure-passports.md#np10)
+
+<a id="cc07"></a>
+## CC07 · Publish derived retrieval work
+
+Manual Save fixes the exact captured Document generation and destination. Successful persistence can offer its confirmed source to lexical extraction and optional vectorisation. Only dirty/saved status belongs on the Save completion path. Share an authorised Block-aware passage traversal and fingerprints when the extraction policies agree. Distinct tokenisers, disclosure policies or incompatible vector dimensions require separate results. Check source and provider generations before publishing each derived batch. Preserve lexical availability and report incomplete coverage when vectors lag. Cancel on release or revocation and discard stale work. Measure Save completion, scheduled and skipped Blocks, duplicate tokenisation, retained bytes, model requests, latency and recovery after worker loss separately. Query time and AI context assembly can reuse verified evidence under CC05. [Historical retrieval qualification](../../docs/development/NATIVE_VECTOR_SEARCH_RAG_MILESTONE_C_FINAL_ACCEPTANCE.md) · [EF13](extension-first-audit.md#ef13)
+
+**Handoffs.** CC03 resolves and releases provider bindings, CC04 activates scoped modes, CC01 admits local mutation and DS10 reconciles occurrences by base and result revision. Only the resulting per-mount invalidations enter CC02. Workspace exchange and AI acceptance use CC06 where they involve several effects. A Document Save, a query execution and a paint have different owners and deadlines even when one event causes all three. Record work advanced, duplicated or saved at its actual occasion.
 
 ### Reviewing a candidate cadence
 

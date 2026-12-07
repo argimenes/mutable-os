@@ -76,3 +76,8 @@ The architect gives priority to source fidelity, durable correspondence, editori
 ### DIR-021 · Core editor mechanics
 
 The Phase V directive gives ordinary local editing, precise scholarly boundaries and representation independence joint priority. A one-character edit must preserve distinct endpoint, wording, meaning and geometry consequences while keeping its work tied to affected records. Existing experimental UX and optional consumers can use the same accepted operation. [Directive](phase-v-directive.md) · [Invariants](../specifications/core-editor.md) · [Counterexamples](../atlas/microarchitecture/core-mutation-traces.md)
+
+<a id="dir-022"></a>
+### DIR-022 · First-party construction through extension
+
+The architect intends Astra to build substantial new Mutable functionality through the same expressive contracts that define the prospective SDK. Review the construction cost, withdrawal behaviour and effect on existing Nexus Points before widening a foundation. Scope any generalisation to a demonstrated need and retain the counterexample that justified it. [Authorisation](extension-first-directive.md) · [Exercises and construction evidence](../atlas/extension-first-exercises.md)

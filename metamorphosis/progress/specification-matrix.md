@@ -1,5 +1,7 @@
 # Specification coverage
 
+**Extension-First review.** Consult the cross-cutting matrix for construction, contraction, necessary core change, evidence and remaining decisions at each magnification. The historical maturity values below retain their original scope. [16-area audit](../atlas/extension-first-audit.md) · [Baseline coverage](../atlas/extension-first-coverage.md) · [Requirements gate](../verification/requirements-readiness.md)
+
 **Phase III-B drill-down.** [CARDex comparative capability matrix](../specifications/cardex-workbench.md#matrix) · [Academic knowledge and viewer maturity](entity-coverage.md#academic) · [Outstanding decisions](open-questions.md#q29).
 
 **Phase IV drill-down.** [Desktop and interaction maturity](entity-coverage.md#runtime) · [Witness and verification trace](../verification/runtime-traces.md) · [Review questions](open-questions.md#q23).

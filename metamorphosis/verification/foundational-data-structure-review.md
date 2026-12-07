@@ -2,7 +2,7 @@
 id: FOUNDATIONAL-DATA-STRUCTURE-REVIEW
 model: TRANSITION
 status: initial-review
-covers: [DS01, DS02, DS03, DS04, DS05, DS06, DS07, DS08, DS09, DS10, DS11]
+covers: [DS01, DS02, DS03, DS04, DS05, DS06, DS07, DS08, DS09, DS10, DS11, DS12]
 ---
 # Consolidated foundational data structure review
 
@@ -22,3 +22,7 @@ covers: [DS01, DS02, DS03, DS04, DS05, DS06, DS07, DS08, DS09, DS10, DS11]
 At the end of the remaining investigations, reconcile the inventory against every in-scope nexus operation. Include any new structures introduced by composition, rendering, persistence or recovery. Identify every authority that writes each fact, the consumers that rely on it, the coherence point and the consequence of losing its cached copy. For each trust guarantee, check what a reader can observe immediately before and after the named operation, then after invalidation or release. Include a failed operation and verify that its candidate state never became visible as accepted. Compare the simplest verified representation with each proposed alternative over creation, mutation, consumption, serialisation where applicable, and release.
 
 Record **design status** (approved at a stated scope, provisional, superseded or retired) separately from **evidence status** (source observed, invariant tested, workload measured or verification required). Attach the applicable decision, revision, workload, environment, outcome and remaining uncertainty. Report duplicated state retained or removed and why. The architect’s recorded disposition completes the consolidated review for the proposed implementation scope. This initial inventory leaves that future review open.
+
+### Extension-First disposition
+
+Review DS12 with DS09 and the existing retrieval passage map. Eliminate repeated evidence reconstruction when freshness, coordinate units and disclosure agree. An authored citation, a temporary exchange handle and a disposable vector row have different lifetimes. A shared span representation does not confer shared ownership. Before approving any resident shape audit the long-Block edit, disabled specialised type, interrupted two-owner change, query after provider replacement and final lease release. [DS12](../atlas/data-structure-passports.md#ds12) · [Audit](../atlas/extension-first-audit.md#ef13)

@@ -60,6 +60,8 @@ flowchart TD
 
 ### Capability study
 
+**Revision for first-party construction.** A type binding selects an implementation for a host. A native text family additionally needs headless decode/encode agreement, admission for its intended text operations and a safe rule for split or join. Inherit the existing text editor only for qualified representations and operations. A generic container with editable children remains a separate, cheaper solution for a verse group. Qualification must include reopen with the specialist view removed. [Native family decision](../decisions/register.md#ext-rev-01) · [Construction exercise](../atlas/extension-first-exercises.md#e01)
+
 **TO-BE analytical levels.** Presentation preserves intrinsic meaning, interaction enables use of the rendered object, editing changes authored content through the correct authority, and specialised workflow adds domain tools. These are four questions per operation. They do not require a runtime enumeration or a staircase of privileges.
 
 | Block or observed analogue | Content owner and presentation | Intrinsic interaction and editing | Host and shared dependencies | Specialist workflow and missing-capability response |

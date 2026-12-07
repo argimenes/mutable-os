@@ -36,6 +36,8 @@ flowchart LR
 <a id="statements"></a>
 ### Statements and edges
 
+**Extending the vocabulary.** A new Entity classification can reuse the existing identity if dependent role and type constraints still hold. A new Claim kind declares permitted participants, role multiplicity, qualification, time and evidence. A Trait records a sourced characteristic and a Relationship declares direction and endpoints. Multiple scholarly interpretations keep separate identities and attribution. A linguistic provider may emit a versioned candidate over a bounded passage. Promoting it to a reviewed annotation or Claim requires an explicit domain operation. A changed tokeniser retains the prior analysis and proposes a replacement alignment for review. Reject an invalid incidence before publication. Only propose a new semantic contract when the existing typed operation cannot express the required scholarly distinction. [Knowledge passports](../ontology/semantic-knowledge.md) · [Scholarly Property exercise](../atlas/extension-first-exercises.md#e03)
+
 | Intent | Input and admission | Result, side effects and failure witness | Interface and evidence |
 |---|---|---|---|
 | OP09 Create Claim · K | Statement expression/type, optional role-bearing children, valid targets and ordinals. | New Claim GUID and distinct child identities. Validate aggregate before publishing. An independent rival Claim may coexist. | CARDex Claim form and shared semantic service. [A57](../archaeology/reference-anchors/INDEX.md#a57) |

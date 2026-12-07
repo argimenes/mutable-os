@@ -1,5 +1,7 @@
 # Project Metamorphosis
 
+**Extension-First review · submitted for human architectural review.** [Final report and proposed expressive core](progress/phase-reports/EXTENSION_FIRST_ARCHITECTURAL_REVIEW_REPORT.md) · [Audit matrix](atlas/extension-first-audit.md) · [Requirements methodology](verification/requirements-readiness.md).
+
 Browse the Atlas locally with searchable documents, split reading panes, source previews and interactive maps. [Viewer and launch instructions](../atlas-viewer/README.md)
 
 **Phase V · submitted for human review.** [Core editor findings and decisions](progress/phase-reports/PHASE_05_CORE_STANDOFF_EDITOR_REPORT.md) · [19 operation contracts](specifications/core-editor-operations.md) · [Ten character-level traces](atlas/microarchitecture/core-mutation-traces.md).

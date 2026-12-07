@@ -52,6 +52,7 @@ structures:
   - {id: DS09, title: "Resource revisions", entities: [REV,BLOCK,DOC], nexus: [NP01,NP03,NP04,NP05,NP06], scope: "Phase VI candidate", design_status: provisional, empirical_status: verification-required}
   - {id: DS10, title: "Occurrence reconciliation state", entities: [OCC,SEL,SYNC], nexus: [NP05], scope: "Phase VI candidate", design_status: provisional, empirical_status: verification-required}
   - {id: DS11, title: Occurrence interaction state, entities: [INPUTCTX,OCC,SEL], nexus: [NP07,NP08], scope: "Desktop interaction proposal", design_status: provisional, empirical_status: verification-required}
+  - {id: DS12, title: Revision-qualified passage evidence, entities: [REF,BLOCK,REV], nexus: [NP09], scope: "Retrieval and disclosure candidate", design_status: provisional, empirical_status: verification-required}
 ---
 # Foundational Data Structure Passports
 
@@ -69,6 +70,8 @@ Start with an operation that many callers depend on. An **Entity Passport** iden
 | <a id="np06"></a>NP06 · Finish a manual Save | The Document session must establish which revision reached its opened filename while later edits may have accumulated. | [DS08](#ds08) · [DS09](#ds09) · [Manual Save](../constitution/engineering-requirements.md) |
 | <a id="np07"></a>NP07 · Resolve one input event | The current native, SDK or editor recipient needs a single disposition for this event. Check its route and ownership against the current mount, preserve native handling where appropriate, and consult only applicable bindings. | [DS11](#ds11) · [Gateway contract](../specifications/interaction-runtime.md#precedence) |
 | <a id="np08"></a>NP08 · Activate or return from a mode | The entering child needs the intended operation and a recoverable source. Its parent needs either a valid resumption or explicit invalidation. | [DS11](#ds11) · [CC04](coherence-cadence-passports.md#cc04) |
+| <a id="np09"></a>NP09 · Resolve passage evidence | A search hit, viewer mark or agent handle must lead to one verified source, revision and range under current disclosure. Resolve the given locator directly. Preserve ambiguity, partial coverage and stale outcomes. | [DS12](#ds12) · [EF13](extension-first-audit.md#ef13) · [CC05](coherence-cadence-passports.md#cc05) |
+| <a id="np10"></a>NP10 · Admit a reviewed effect once | The receiving owner checks identity, base revision, dependency, permission and any existing outcome for the proposal. Return the prior outcome on a valid retry. Recovery and multi-owner atomicity remain proposed. | [DS04](#ds04) · [DS07](#ds07) · [CC06](coherence-cadence-passports.md#cc06) · [EF15](extension-first-audit.md#ef15) |
 
 ## Structure records
 
@@ -247,3 +250,16 @@ Phase VI candidate. [NP05](#np05) · [OCC](../ontology/entity-catalogue.md#occ) 
 | Maintenance and lifetime | Push on entry, pop on exit and cancel owned pending work on invalidation or unmount. Release endpoint references when disarmed. Coalesce a single transition’s focus, binding and subscription updates. Durable material consists of accepted edits and authored configuration under their respective owners. The active mode chain has occurrence lifetime. |
 | Alternatives and cost | A single enum suffices for one exclusive choice but combining nested choices with independent bold and italic multiplies cases. A stack alone cannot represent independent intentions economically. Start with direct references and a small active set. Compare memory per active occurrence, transition and cleanup cost, scopes visited per event, and dormant work as registered type count grows. |
 | Verification | Exercise nested cancellation, a removed parent, a peer edit during IME and a late result after provider replacement. Verify exactly one disposition and at most one accepted source edit per text commit, zero dormant discovery calls and no unrelated repository snapshots or geometry reads. [Existing bounded SDK witness](../../src/input/code-mirror-input.test.ts#L93) · [SDK qualification cases](../specifications/sdk-interactions.md) |
+
+<a id="ds12"></a>
+### DS12 · Revision-qualified passage evidence
+
+| Passport field | Candidate arrangement and operational justification |
+|---|---|
+| Operation and owner | A reader opens evidence from a search hit, table row or protocol response. Keep a reference to source origin, resource/Block, source revision or fingerprint, coordinate unit and range, plus proof of the selected content where needed. Derived extraction owns its passage map. The resource owner resolves the live target. Exchange-scoped handles refer to disclosed evidence and expire with their exchange. |
+| What can be trusted | A captured span describes the identified input and unit. It can support multiple downstream readers of the same permitted revision. Equality of two embedding vectors or a repeated text hash alone cannot establish resource identity, current permission or passage location. |
+| When it becomes trustworthy | The extractor checks source identity, bounds and fingerprint before publishing a complete generation. On opening, recheck source, current disclosure and selected range. A changed source invalidates current navigation until resolved. Retained historical proof can remain valid for the cited edition. |
+| Maintenance and alternatives | Keep byte/source hashes separate from reusable extraction or embedding input hashes. Partition derived records by extractor, chunker and provider profile as required. Evict caches or revoke handles independently of authored citations. Compare direct verified reread with retaining a compact span map. A Document-wide cached projection on every keystroke has no demonstrated caller. |
+| Verification and cost | Duplicate the same words in two Blocks, alter one, hide the other and upgrade the embedding model. Count source reads, map bytes, invalidations, failed disclosures and stale hits. Check release and interrupted generation publication. [Passage builder](../../src/retrieval/passages.mjs) · [Retrieval exercise](extension-first-exercises.md#e08) |
+
+**Existing passport consequences.** DS03 owns maintained text independently of a specialist provider. DS04 describes an accepted local change and cannot certify completion by another owner. DS05/06 bind active occurrences and callbacks, DS11 retains only the current eligible interaction. Bind optional providers outside these reads. Reuse DS09 revisions as freshness inputs only inside their declared owner scope. [Cost and revision dispositions](extension-first-audit.md#ef06)

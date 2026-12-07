@@ -26,6 +26,8 @@ verification: [DV01, DV02, DV03, DV04, DV07]
 
 ### What the resource owns
 
+**Selected composite exports.** A Dossier can expose “open cited passage” from an entry and “show passages behind this count” by composing query evaluation with verified resolution. Declare the required roles, result grain, target owner, permission and fallback. A nested Dossier can consume these exports under the same contract. Editing the Dossier authorises its own binding or placement changes. A cited manuscript correction, Claim promotion or destructive child operation requires its own owner and compatible authority. A failed dependency leaves a visible reason and a recoverable authored binding. This narrows the previous composition hypothesis. [Composite closure decision](../decisions/register.md#ext-rev-02) · [Instrument exercise](../atlas/extension-first-exercises.md#e06)
+
 | Role | Identity, authority and lifetime | Observable consequence |
 |---|---|---|
 | DOSSIER · durable research resource | Scoped ID, revision, title, curator provenance, owned composition, navigation, declared entry points and authored presentation preferences. Empty is valid. An optional subject REF can point to an artwork, person or question. | Rename the Dossier or change its default route and a citation to the Dossier still resolves. Several Dossiers can take different positions on one subject. |

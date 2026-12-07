@@ -46,3 +46,18 @@ Phases VI and VIII share one annotated edit trace. VI establishes which guarante
 | VIII · geometry and performance | Compare the Cell and geometry baselines over their full lifetimes. Measure actual accesses, cache hits, maintenance, layout, memory and release across active and dormant occurrences. [Workload matrix](../verification/core-editor-workloads.md) |
 | IX · persistence and recovery | For Save, reopen and replay, trace the durable representation and each resident structure reconstructed from it. Exercise version mismatch, interrupted Save, and loss of a derived index. |
 | X · architectural reconciliation | Complete the consolidated pre-implementation review, resolve duplicated authority and record which structure decisions are approved, provisional or still require measurement. [Review ledger](../verification/foundational-data-structure-review.md) |
+
+<a id="requirements-gate"></a>
+### Revised route from investigation to construction
+
+The phase table above preserves the original investigation plan. The Extension-First review proposes the following working order subject to human disposition. [Final report](phase-reports/EXTENSION_FIRST_ARCHITECTURAL_REVIEW_REPORT.md) · [Requirements gates](../verification/requirements-readiness.md)
+
+| Investigation | What happens next and why | Exit evidence |
+|---|---|---|
+| V and VI · essential behavioural decisions | Review Phase V’s text units and consumed-range policies at the point a promise needs them. Prioritise one accepted edit, stale peer and Undo. Combine VI with IX for a two-owner failure involving an unsaved source and an accepted Claim. | Human-readable pre/post state, accepted and refused effects, permission, history owner, restart and retry result. |
+| VII · consolidate with requirements | Use the verse, Spread and Dossier exercises to decide structural closure and safe contraction. Carry native family policy and composite export questions into their respective requirements. Defer elaborate material choreography. | Retention, nesting and deletion witnesses, one incompatible child and one absent provider. |
+| VIII · empirical qualification | Specify observable input, selection and geometry guarantees now. Compare candidate representations on real Flint workloads and specialist fallback during authorised qualification. | Bounded counts with unrelated resources varied, frame and input budgets under representative conditions, retained memory after release. |
+| IX · split persistence obligations from retrieval optimisations | Establish manual Save, interrupted multi-owner recovery, exchange identity and disclosure before promising them. Write lexical-only, partial-coverage and model-replacement outcomes during requirements engineering. Choose provider, storage and ranking through later comparison. | Saved generation, retry identities, stale hit, refused disclosure and a verified source after reopen. |
+| X · integrate continuously and review before production | Use the worked requirements traces rather than waiting for an exhaustive feature inventory. Preserve unsettled alternatives and preserve experimental UIs for later construction. | Approved requirement scope, consolidated structure review, conformance/measurement plan and a fresh explicit authorisation before implementation. |
+
+The shortest responsible sequence is a human decision on the contested promises, bounded functional requirements for the approved workflows, then a separate construction decision. Phase numbering alone cannot authorise implementation.

@@ -365,6 +365,8 @@ informational / operational · [Map](identity-lifecycle.md#identity-map) · [Con
 <a id="ext"></a>
 ### EXT · Extension contributions
 
+**First-party construction test.** Distinguish executable registration, the capability it supplies, and an authored resource which uses that capability. A supported family can retain its native representation while its optional interpreter is absent. A DCP participant can author a new instance or composite within a grant. Receiving such material cannot install code. [Extension audit](../atlas/extension-first-audit.md#ef04) · [DCP boundary](../atlas/extension-first-audit.md#ef14)
+
 L1 · Parent [OS](#os) · Constituents [CAP](#cap) · Related [APP](#app).
 
 Admits scoped feature, command, renderer and presentation contributions. Register capability → owned contribution and release path. Host supplies narrow access. **Witness.** Test disposal, conflicts and disabled or unknown modes. Dependencies need a named caller.

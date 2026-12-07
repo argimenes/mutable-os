@@ -1,5 +1,7 @@
 # Architecture Atlas
 
+**Extension-First architectural review · submitted for human review.** [Core and application reassessment](../progress/phase-reports/EXTENSION_FIRST_ARCHITECTURAL_REVIEW_REPORT.md) · [Audit and coverage](extension-first-audit.md) · [Ten construction exercises](extension-first-exercises.md) · [Requirements readiness](../verification/requirements-readiness.md).
+
 Begin at [OS · Mutable operating environment](../ontology/entity-catalogue.md#os). Choose a constituent, then follow its parent, children, collaborators, evidence or review witness. This is a hierarchy of questions an architect can ask. It makes no commitment to classes or service boundaries.
 
 **Interaction Mutability.** Follow a source selection into Scry, inspect compatible typing intentions and trace the return to the editor. [Mode investigation](interaction-mutability.md) · [Prospective SDK contracts](../specifications/sdk-interactions.md).

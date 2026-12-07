@@ -38,6 +38,10 @@ flowchart LR
 | Scry lexical search, partial production coverage | Five Poe results for “Prospero” at 512 ms cold and three Theseus results for “composition” at 45 ms warm. Source verification passed. The hosted Scry run reported 6.25 s cold / 3.15 s loaded for Document open. | Different queries preclude a cold-to-warm speedup claim. Opening includes admission/render/reveal. Attribution to indexing or parity with Obsidian is unproven. [Milestone C](../../docs/development/NATIVE_VECTOR_SEARCH_RAG_MILESTONE_C_FINAL_ACCEPTANCE.md) |
 | Phase II native resident and visible-occurrence evidence | A shared character sequence, independent CodeMirror state and additional visible Portal rendering reveal separate costs for residency and active occurrences. | A hidden or unmounted projection has a different workload. Retain previous fixture definitions before comparing. [Phase II evidence](evidence-plan.md) · [Local synchronisation](../specifications/block-synchronisation.md) |
 
+### Extension and contraction of retrieval
+
+Compare lexical-only, hybrid and alternative-model configurations on the same approved excerpts. Keep passage grain, source fingerprints, units, permission and changed generations visible. Compare extractor, tokeniser/chunker, embedding and ranking versions separately. Changing ranking can reuse compatible vectors; changing dimensions or source interpretation can invalidate a partition even if text is unchanged. Simulate an incomplete generation, a revoked grant and a removed provider. Time verified source opening separately from retrieval. Record coverage, false source matches, discarded stale work, billed or local work and the cost to typing when dormant. A scored neighbour remains a derived suggestion until a researcher authors a semantic statement. [Provider exercise](../atlas/extension-first-exercises.md#e08) · [DS12](../atlas/data-structure-passports.md#ds12)
+
 ### Future workload matrix
 
 | Workload | Hold constant or vary deliberately | Observe and distinguish |
