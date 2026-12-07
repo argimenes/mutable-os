@@ -2,6 +2,8 @@
 
 Begin at [OS · Mutable operating environment](../ontology/entity-catalogue.md#os). Choose a constituent, then follow its parent, children, collaborators, evidence or review witness. This is a hierarchy of questions an architect can ask. It makes no commitment to classes or service boundaries.
 
+**Foundational data structures.** [Nexus operations and structure passports](data-structure-passports.md) · [Modelling convention](modelling.md) · [Initial review and pre-implementation gate](../verification/foundational-data-structure-review.md).
+
 **Phase V reading paths.** [Trace ten edits character by character](microarchitecture/core-mutation-traces.md) · [Follow a source witness](../archaeology/core-editor-lineage.md) · [Inspect per-operation costs and ownership](../specifications/core-editor-operations.md).
 
 **Phase IV reading paths.** From [SHELL, WIN and APP](../specifications/desktop-runtime.md) descend to [runtime entities](../ontology/runtime-passports.md), [named relationships](../ontology/runtime-relationships.md), [input and commands](../specifications/interaction-runtime.md), [UX anatomy](desktop-anatomy.md) and [workflow sequences](interaction-workflows.md). Follow the [trace index](../verification/runtime-traces.md) back from a witness to its source and acceptance case.

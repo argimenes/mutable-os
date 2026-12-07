@@ -79,3 +79,7 @@ ADR-001–007 retain their recorded approval scope. Phase V supersedes the progr
 ### Phase V clarification · Property containment
 
 The human architect identified direct Property endpoints, current Cell indexes and the Block’s master Property collection as the baseline for investigation. The revised specification uses inverse start/end arrays for boundary lookup and a scan of that collection for requested containment. The proposed suffix sweep maintains scalar indexes and UTF-16 starts together where either changes. Additional containment structures require representative evidence against this baseline. The existing coordinate, affinity and cross-Block decisions retain their review status. [Contract and examples](../specifications/core-editor.md#containment) · [Measurement criteria](../verification/core-editor-workloads.md#containment)
+
+### Foundational data structure design · architectural discipline established
+
+The human architect directs the Atlas to maintain Data Structure Passports, investigate structures through the operations they serve, and conduct a consolidated review before production implementation. The first catalogue records ten provisional structures. Specific representations, storage choices and performance claims retain their individual review status. [Directive](../constitution/foundational-data-structure-design.md) · [Review and dispositions](../verification/foundational-data-structure-review.md)

@@ -39,3 +39,5 @@ Geometry has a different point of coherence. A text revision can be ready for re
 4. **Strategic metadata caching.** Retain direct addresses, current text positions, and previous/current geometry for their respective lifetimes. Give each cache an owner, validity rule and release point. [Historical evidence](../archaeology/core-editor-lineage.md#strategic-measurement)
 
 Latent Complexity asks whether work has a justified consumer. Once several consumers need the same result, measure the total cost of preparing it once and reusing it across the interaction. [Phase VIII comparison](../verification/core-editor-workloads.md#frame-cost)
+
+The architect establishes [foundational data structure design](foundational-data-structure-design.md) as the discipline that applies this praxis to resident and durable representations. [Operation-oriented passports](../atlas/data-structure-passports.md)

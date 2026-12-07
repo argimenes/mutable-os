@@ -46,3 +46,19 @@ Enter at an [entity in the hierarchy](INDEX.md), select a child or an operation,
 Use a class view for typed roles and named relationship ends, a state machine for legal transitions, a sequence for ordering and failure, and a component view for dependency boundaries. Use a concrete object configuration to test multiplicities and a visual anatomy diagram to identify input-sensitive regions. Class notation specifies responsibilities; implementations may use functions, values or modules. In Mermaid class diagrams a solid line is association, a directed line is navigability, a dashed dependency is use, and a filled diamond is composition with lifetime ownership. An open diamond denotes aggregation only where independent parts actually exist. Use generalisation or interface realisation only when substitutability or a provided contract is demonstrable. Label every view with perspective and scope. A draft multiplicity or proposed operation is not a human decision.
 
 A formal passport gives stable ID, category, zoom level, parent/constituents, owner, identity, lifetime, state, typed values and responsibilities as applicable. State what it may read and change, what must be owned elsewhere, its provided and required capabilities, admitted inputs, outputs, pre/postconditions, invariants, failure/recovery, mutability and cost. Link stable relationship IDs, source witnesses, maturity, decisions and a falsifying case. Omit meaningless fields and mark unresolved policy explicitly. Add an abstract signature only where it clarifies a boundary. Relationship entries give both ends, semantic kind, directional multiplicity when established, lifecycle effects and status. [Passports](../ontology/runtime-passports.md) · [Typed relationships](../ontology/runtime-relationships.md) · [Witness conventions](../archaeology/witnesses.md) · [Trace index](../verification/runtime-traces.md)
+
+### Foundational data structure design
+
+Record the nexus operation before choosing its representation. For an annotated passage, the seven architectural questions have different answers.
+
+| Architectural distinction | Example |
+|---|---|
+| Ontological entity | A Property occurrence has identity and can survive a change of presentation. |
+| Logical resource model | A Block carries ordered text and a Property extent at a particular revision. |
+| Resident data structure | A live Property can hold direct references to the first and last covered Cells. |
+| Durable representation | Save recoverable bounds in the declared coordinate convention with type, identity and affinity. |
+| Algorithm | Compare the target Cell’s index with the two endpoint indexes to answer containment. |
+| Execution scheduling | An admitted splice establishes new indexes before current-state readers run. A later frame handles geometry. |
+| Derived or cached information | A UTF-16 start or a measured line fragment has an owner, validity conditions and a way to reconstruct it. |
+
+To extend the catalogue, link a stable structure ID to its Entity and Nexus Point Passports. Specify the consumer and the computation eliminated; the simplest arrangement, access path and alternatives; who creates, validates, changes and releases it; the fact a reader can trust, its scope, the operation that first establishes it, and what invalidates or re-establishes it; costs and invalidations across its lifetime; what crosses a serialisation boundary; and a source witness and discriminating workload. Record provisional choices and empirical questions separately from approved constraints. An entity can have zero or several resident representations, and one structure can serve several entities. Ordinary values and direct references can fulfil these roles. [Data Structure Passports](data-structure-passports.md) · [Pre-implementation review](../verification/foundational-data-structure-review.md)

@@ -1,5 +1,27 @@
 # Metamorphosis file changelog
 
+## Passport trust guarantees and the Text Block plain-text field
+
+Updated `atlas/modelling.md` and `atlas/data-structure-passports.md` to pair each guarantee with the event that establishes it. Updated `specifications/core-editor.md` and `verification/foundational-data-structure-review.md` with the plain-text field invariant and its verification cases. Updated `CHANGELOG.md`. No files added, deleted or renamed.
+
+## Resident Cell Sequence passport example
+
+Expanded DS01 with the architect’s descriptive identifier, candidate representation, invariants, maintenance, caches, alternatives and decision basis. The passport distinguishes both directions of index lookup and includes a worked Unicode splice. [Resident Cell Sequence](atlas/data-structure-passports.md#ds-cell-sequence)
+
+Updated `atlas/data-structure-passports.md` and `CHANGELOG.md`. No files were added, deleted or renamed in this clarification.
+
+## Foundational data structure design
+
+**Architecture and decisions.** Recorded the architect’s directive and added operation-oriented passports for two editor baselines and eight Phase VI candidates. The initial consolidated review records potential duplication, authority conflicts, maintenance costs and empirical questions. Remaining phases feed the pre-implementation review. [Passport catalogue](atlas/data-structure-passports.md) · [Review](verification/foundational-data-structure-review.md)
+
+| File change | Paths under `metamorphosis/` |
+|---|---|
+| Added | `constitution/foundational-data-structure-design.md`, `atlas/data-structure-passports.md`, `verification/foundational-data-structure-review.md` |
+| Updated | `README.md`, `CHANGELOG.md`, `atlas/INDEX.md`, `atlas/modelling.md`, `constitution/principles.md`, `decisions/register.md`, `progress/investigation-programme.md` |
+| Deleted or renamed | None. |
+
+**Verification.** Source inspection and documentary checks cover the operation-to-structure mappings, entity references, source links and Atlas navigation. Representative lifecycle comparisons remain future work.
+
 ## Nexus-Oriented Engineering
 
 Recorded the human architect’s twelve-part coding praxis and governing principle. The constitutional principles connect it to two editor operations: maintaining trustworthy Cell indexes at mutation time and publishing reusable geometry after layout. [Architect’s text](constitution/nexus-oriented-engineering.md) · [Editor examples](constitution/principles.md)

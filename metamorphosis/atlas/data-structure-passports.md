@@ -1,0 +1,230 @@
+---
+id: FOUNDATIONAL-DATA-STRUCTURE-PASSPORTS
+model: TO-BE
+status: proposed-for-review
+source_revision: 66dd7cbcec6fe655ee6d3446b3d37c012428c98f
+structures:
+  - id: DS01
+    aliases: [DS-CELL-SEQUENCE]
+    name: Resident Cell Sequence
+    title: Resident Cell Sequence
+    entities: [CELL, PROP]
+    nexus: [NP01]
+    scope: Phase V baseline
+    design_status: provisional
+    empirical_status: verification-required
+    purpose: Efficient local text editing and traversal within a materialised Block.
+    representation:
+      candidate: Doubly linked Cells
+    nexus_points:
+      - Traverse to the next or previous Cell from a known Cell.
+      - Insert a scalar at a resolved gap.
+      - Delete a scalar at a resolved Cell.
+      - Resolve a resident Property endpoint.
+      - Read a known Cell's logical index or locate a Cell by index.
+    invariants:
+      - Neighbour references are reciprocal and traversal yields logical order.
+      - Each live Cell belongs to one materialisation.
+      - Cached indexes and encoding offsets match the published sequence.
+      - Property endpoint references agree with the inverse entries on boundary Cells.
+    maintenance:
+      insertion: [Link the inserted batch and adjacent survivors, maintain affected boundaries, update displaced suffix positions before publication.]
+      deletion: [Identify affected endpoint owners before retirement, reconnect survivors, apply boundary policies and update displaced suffix positions.]
+      release: [Detach resident endpoint and mount bindings, release Cells and cached positions.]
+    strategic_caches:
+      - Character index and intrinsic encoding width on each Cell.
+      - Encoding start offsets for the coordinates consumers use.
+      - Geometry and DOM addresses scoped to the mounted occurrence.
+    computation_eliminated:
+      - Neighbour discovery from a known Cell.
+      - Repeated prefix counting to determine a known Cell's current position.
+      - DOM searches when a valid occurrence-local address is available.
+      - Repeated searches for Properties starting or ending at a known Cell.
+    alternatives: [Array, Chunked sequence, Rope, Piece table]
+    decision_basis: [Human legibility, Historical Speedy experience, Representative Block workloads, Comparative performance evidence]
+  - {id: DS02, title: "Occurrence-local geometry", entities: [OCC,GEOM], nexus: [NP02], scope: "Phase V proposal", design_status: provisional, empirical_status: verification-required}
+  - {id: DS03, title: "Authoritative resident Block state", entities: [BLOCK,TEXT], nexus: [NP01,NP03], scope: "Phase VI candidate", design_status: provisional, empirical_status: verification-required}
+  - {id: DS04, title: "Accepted mutation description", entities: [TX,BLOCK], nexus: [NP03,NP05], scope: "Phase VI candidate", design_status: provisional, empirical_status: verification-required}
+  - {id: DS05, title: "Occurrence registry", entities: [OCC,BLOCK], nexus: [NP03,NP05], scope: "Phase VI candidate", design_status: provisional, empirical_status: verification-required}
+  - {id: DS06, title: "Scoped subscriber collections", entities: [SYNC,OCC], nexus: [NP03], scope: "Phase VI candidate", design_status: provisional, empirical_status: verification-required}
+  - {id: DS07, title: "History and inverse operations", entities: [TX,REV], nexus: [NP04], scope: "Phase VI candidate", design_status: provisional, empirical_status: verification-required}
+  - {id: DS08, title: "Document dirty state", entities: [DOC,STORE], nexus: [NP06], scope: "Phase VI candidate", design_status: provisional, empirical_status: verification-required}
+  - {id: DS09, title: "Resource revisions", entities: [REV,BLOCK,DOC], nexus: [NP01,NP03,NP04,NP05,NP06], scope: "Phase VI candidate", design_status: provisional, empirical_status: verification-required}
+  - {id: DS10, title: "Occurrence reconciliation state", entities: [OCC,SEL,SYNC], nexus: [NP05], scope: "Phase VI candidate", design_status: provisional, empirical_status: verification-required}
+---
+# Foundational Data Structure Passports
+
+Start with an operation that many callers depend on. An **Entity Passport** identifies what must retain its meaning across changes. A **Nexus Point Passport** identifies the operation, its caller and the result it must be able to trust. A **Data Structure Passport** records what information to arrange in advance, who keeps it coherent and what work that saves the caller. These relationships are many-to-many. The IDs below name architectural records in the Atlas. [Human directive](../constitution/foundational-data-structure-design.md) · [Entity Passports](../ontology/entity-catalogue.md) · [Consolidated review](../verification/foundational-data-structure-review.md)
+
+## Nexus Point Passports
+
+| Operation | Caller, required result and trust boundary | Candidate structures and operation contract |
+|---|---|---|
+| <a id="np01"></a>NP01 · Edit and resolve an annotated passage | A Block admits a typed splice. Its reader needs valid endpoint indexes at the new revision. | [DS01](#ds01) · [DS03](#ds03) · [DS09](#ds09) · [ED07](../specifications/core-editor-operations.md#ed07) |
+| <a id="np02"></a>NP02 · Resolve the displayed shape of a range | An occurrence needs current local fragments for an underline, preview or hit test after reflow. | [DS02](#ds02) · [Coordinated measurement](../specifications/core-editor-occurrences.md#frame-pass) |
+| <a id="np03"></a>NP03 · Publish one accepted change | The authority knows what changed and must reach interested consumers once at the accepted revision. | [DS03](#ds03) · [DS04](#ds04) · [DS05](#ds05) · [DS06](#ds06) · [DS09](#ds09) · [Publication boundary](../specifications/block-synchronisation.md#presentation-timing) |
+| <a id="np04"></a>NP04 · Undo an accepted edit | The history owner needs the affected preimage and expected state to restore text, structure and Property identity after the originating mount closes. | [DS07](#ds07) · [DS09](#ds09) · [Restore contract](../specifications/core-editor-operations.md#ed19) |
+| <a id="np05"></a>NP05 · Reconcile a peer occurrence | A mounted reader must recover the right revision and qualify its own selection after a duplicate, gap or stale delivery. | [DS04](#ds04) · [DS05](#ds05) · [DS09](#ds09) · [DS10](#ds10) · [Two editable occurrences](../specifications/block-synchronisation.md#scenario-b) |
+| <a id="np06"></a>NP06 · Finish a manual Save | The Document session must establish which revision reached its opened filename while later edits may have accumulated. | [DS08](#ds08) · [DS09](#ds09) · [Manual Save](../constitution/engineering-requirements.md) |
+
+## Structure records
+
+DS01–02 use existing Phase V investigations as baselines. DS03–10 identify questions to take into Phase VI. In each record, evidence describes current or historical code; the proposed arrangement, acceptance conditions and performance consequences belong to the reconstruction. A named responsibility may be a field or a short-lived value inside another structure.
+
+Each passport pairs **What can be trusted** with **When it becomes trustworthy**. Name the fact a consumer may rely on, its scope, and the completed operation that first establishes it or restores it after invalidation. Give separate pairs where facts become reliable at different times. The design and evidence statuses record how far these proposed guarantees have been verified.
+
+<a id="ds-cell-sequence"></a>
+<a id="ds01"></a>
+### DS01 · Resident Cell Sequence
+
+The architect’s example names this structure **DS-CELL-SEQUENCE**. Both identifiers refer to this passport. Doubly linked Cells are the candidate for efficient local editing and traversal. [NP01](#np01) · [CELL](../ontology/entity-catalogue.md#cell) · [PROP](../ontology/entity-catalogue.md#prop)
+
+| Passport field | Design and justification |
+|---|---|
+| Operation, inputs, simplest arrangement and work avoided | A caret inspector asks which Properties contain a Cell. Store ordered Cells with current character index and UTF-16 start. Keep one master Property collection per resident Text Block, direct first/last Cell references and inverse start/end arrays. A comparison of endpoint indexes answers containment without walking the DOM or populating per-Cell coverage lists. |
+| What can be trusted | Within a live materialisation, neighbour links are reciprocal, each Cell index and encoding offset locates its value, and bound Property endpoints agree with the inverse arrays. |
+| When it becomes trustworthy | On materialisation, once the owner has built the sequence and bound its endpoints for the declared revision. After a splice, once it has repaired links and endpoints, swept displaced positions and exposed that coherent revision. Retiring a Cell ends reliance on its handle. |
+| Authority, integrity, coherence and lifetime | The materialisation owns the sequence. A splice repairs affected inverse links and sweeps changed suffix positions before publication. Consumers can trust indexes and references only within that live materialisation and revision. Release detaches bindings. |
+| Maintenance, memory and serialisation | Allocation scales with resident Cells, Properties and endpoint associations. Count suffix visits separately from requested containment scans. Persist text, units, affinity and recoverable bounds. Rebuild object references on open. |
+| Candidate and alternatives | Linked Cells give direct next/previous traversal and local rewiring once the edit gap is known. A known Cell exposes its cached index directly. Finding a Cell from an arbitrary index can require a walk. An array gives direct indexed access and shifts references on insertion. A chunked sequence trades shorter shifts for chunk lookup and splitting. A rope adds subtree counts and balancing. A piece table retains source buffers and edit spans and needs a way to resolve resident endpoints. Compare each at the same endpoint and coordinate fidelity. |
+| Decision basis and workload | Judge human legibility, historical Speedy experience, representative Block workloads and comparative measurements. Use the same short scholarly paragraph, long Block and densely overlapping annotations for caret-local typing, random index jumps, bulk paste/delete and replacement with a different UTF-16 width. Count neighbour hops, suffix writes, endpoint repairs, allocations, latency and retained bytes after closing the last mount. |
+| Evidence at the recorded baseline | The imperative editor knits links **and** inserts into an array. The current resident implementation indexes an array directly. These give concrete baselines for the two lookup directions. [Imperative insertion](../../src/blocks/standoff-editor-block.ts#L1127) · [Resident indexed access](../../src/block-tree/resident-cells.ts#L242) · [Speedy and imperative Block containment](../archaeology/core-editor-lineage.md#containment) · [EW01–02](../verification/core-editor-workloads.md#containment) |
+
+**A splice through the candidate.** Insert 😀 between the known Cells a and b in `ab`. The owner stages the change from `ab` to `a😀b` in the Block’s plain-text field. Connect a ⇄ 😀 ⇄ b. The new Cell has scalar index 1 and UTF-16 width 2. The surviving b moves from scalar index 1 to 2 and UTF-16 start 1 to 3. A Property starting on b retains the same endpoint object. Deleting 😀 reconnects a and b; any Property anchored on the deleted Cell must first be transferred or retired under its type policy. Test the same invariants at the head, tail and sole Cell. A scalar splice is the internal operation; a user’s single-character gesture can cover several scalars.
+
+Geometry reuse requires a valid occurrence and layout generation. A direct Cell-to-SPAN binding can eliminate DOM discovery in that mount. A second mount may lay out the same Block at a different width. [Occurrence-local geometry](#ds02)
+
+<a id="ds02"></a>
+### DS02 · Occurrence-local geometry
+
+Phase V proposal. [NP02](#np02) · [OCC](../ontology/entity-catalogue.md#occ) · [GEOM](../ontology/entity-catalogue.md#geom)
+
+| Passport field | Design and justification |
+|---|---|
+| Operation, inputs, simplest arrangement and work avoided | A decoration and a later vertical navigation action both need measured line geometry. Keep current boxes/fragments, the prior comparable measurements and a layout generation at the mounted occurrence. Reusing them eliminates repeated layout reads for compatible requests. |
+| What can be trusted | A cached box describes the measured fragment in one mounted occurrence and coordinate space for a particular layout generation. |
+| When it becomes trustworthy | Once the occurrence installs the completed measurement for that generation. A wrap, font or other relevant layout change invalidates affected boxes until the next measurement. Publishing text alone cannot establish their positions. |
+| Authority, integrity, coherence and lifetime | After text DOM writes, a coordinated pass measures the affected lines and installs coherent geometry before dependent paint. Font, reflow, transform and mount generation qualify validity. Discard stale callbacks and release the cache on unmount. |
+| Maintenance, memory and serialisation | Memory follows covered runs, fragments and retained generations. Count peak bytes, duplicate reads, unused premeasurement and frame cost. Geometry has no durable encoding requirement. |
+| Alternative, workload and measurements | Compare direct on-demand reads and a bounded upfront pass using identical output, warm and cold caches, two readers at different widths and an interior rewrap with fixed endpoints. |
+| Evidence at the recorded baseline | [Speedy offset cache and consumer](../archaeology/core-editor-lineage.md#strategic-measurement) · [Phase VIII measurement](../verification/core-editor-workloads.md#frame-cost) |
+
+<a id="ds03"></a>
+### DS03 · Authoritative resident Block state
+
+Phase VI candidate. [NP01](#np01) · [NP03](#np03) · [BLOCK](../ontology/entity-catalogue.md#block) · [TEXT](../ontology/entity-catalogue.md#text)
+
+| Passport field | Design and justification |
+|---|---|
+| Operation, inputs, simplest arrangement and work avoided | To admit an edit, resolve scoped Block identity to the current content, structural ownership and revision. Start with one owner-controlled record and explicit child/placement identities where needed. This removes the need to reconstruct text from mounted views or choose between disagreeing copies. |
+| What can be trusted | The Text Block’s plain-text field equals its accepted text layer, including when the Block has no mounted editor. |
+| When it becomes trustworthy | On creation or load, the owner initialises the field before exposing the Block. On every accepted text change, the owner updates the field before publishing the changed revision or notifying readers. |
+| Authority, integrity, coherence and lifetime | The resource mutation operation checks the preimage and owning relationships, stages the affected records and publishes coherent content and revision together. Release editing leases independently of dirty content and history needed by the resource. |
+| Maintenance, memory and serialisation | Count bytes copied and retained aliases for long Blocks. Inline objects and shared placements constrain fallback. Save the authored logical content and structure through the resource codec. Rebuild local lookup handles on load. |
+| Alternative, workload and measurements | Compare direct lookup in the existing owner with separate per-view canonical copies. Open two occurrences, edit, close both before Save, reopen and verify one authoritative result and bounded affected-record reads. |
+| Evidence at the recorded baseline | The imperative Block stores a string and refreshes it by joining Cells. The resident splice constructs the next string from the previous value and the edit bounds. Both approaches allow a direct field read. [Imperative field](../../src/blocks/standoff-editor-block.ts#L44) · [Cell join](../../src/blocks/standoff-editor-block.ts#L1221) · [Resident splice](../../src/block-tree/resident-cells.ts#L299) · [ContentRecord](../../src/block-tree/types.ts#L24) · [Resident admission](../../src/block-tree/repository.ts#L409) |
+
+<a id="ds04"></a>
+### DS04 · Accepted mutation description
+
+Phase VI candidate. [NP03](#np03) · [NP05](#np05) · [TX](../ontology/entity-catalogue.md#tx) · [BLOCK](../ontology/entity-catalogue.md#block)
+
+| Passport field | Design and justification |
+|---|---|
+| Operation, inputs, simplest arrangement and work avoided | A peer asks what changed since its known revision. Describe the affected owner, before/after revisions, accepted splice or structural map, and changed Property identities when required. A consumer can apply that result without diffing two entire Documents. |
+| What can be trusted | The description identifies the change the owner accepted between the stated base and result revisions. |
+| When it becomes trustworthy | Once the owner commits the described change. A peer can apply it directly only while its represented revision matches the base. |
+| Authority, integrity, coherence and lifetime | The admitting owner creates the description after successful validation. A subscriber can consume it only against the declared base. Duplicate delivery has no second effect. Release it after delivery unless a distinct history or replay owner explicitly retains it. |
+| Maintenance, memory and serialisation | Size follows affected records and payload. Count copied text and references that keep preimages alive. The local delivery value needs no general wire format. Any durable journal will need separate identity and replay rules. |
+| Alternative, workload and measurements | Compare a scoped change description with rereading the changed Block. Deliver a small edit, a split and a duplicate, then a revision gap. Count bytes and recoveries, and verify selection mapping. |
+| Evidence at the recorded baseline | [Current change fields](../../src/block-tree/repository.ts#L326) · [Publication handoff](../specifications/block-synchronisation.md#presentation-timing) |
+
+<a id="ds05"></a>
+### DS05 · Occurrence registry
+
+Phase VI candidate. [NP03](#np03) · [NP05](#np05) · [OCC](../ontology/entity-catalogue.md#occ) · [BLOCK](../ontology/entity-catalogue.md#block)
+
+| Passport field | Design and justification |
+|---|---|
+| Operation, inputs, simplest arrangement and work avoided | Reveal or update a particular mounted occurrence. Retain a mount handle and generation by occurrence key. Where delivery starts from a Block, consider a small collection of its live occurrence handles. This avoids searching the desktop or traversing the DOM. |
+| What can be trusted | A registered handle resolves to the live occurrence under the recorded mount generation. |
+| When it becomes trustworthy | Once the host finishes registering that mount. Release or replacement ends the guarantee for the old handle. |
+| Authority, integrity, coherence and lifetime | The host registers on mount and removes that same generation on release. Replacing a mount invalidates callbacks for the old handle. The registry can answer where to present content. The resource owner alone admits edits. |
+| Maintenance, memory and serialisation | Memory follows active handles and required reverse associations. Count register/release work, generation tombstones and leaked DOM references. Durable placements can be referenced separately. Never serialise DOM or mount handles. |
+| Alternative, workload and measurements | Compare a single live registry with deriving a Block-to-occurrence route from scoped subscriptions. Mount five related and five unrelated peers, replace one under the same key, and deliver late work. |
+| Evidence at the recorded baseline | [Current mount registration and release](../../src/runtime/mounts.ts#L52) · [Independent occurrences](../specifications/core-editor-occurrences.md) |
+
+<a id="ds06"></a>
+### DS06 · Scoped subscriber collections
+
+Phase VI candidate. [NP03](#np03) · [SYNC](../ontology/entity-catalogue.md#sync) · [OCC](../ontology/entity-catalogue.md#occ)
+
+| Passport field | Design and justification |
+|---|---|
+| Operation, inputs, simplest arrangement and work avoided | Deliver a relevant change to interested consumers, including nonvisual readers. Begin with owner/interest-scoped collections of callbacks and explicit release handles. Avoid asking unrelated subscribers to inspect and decline every change. |
+| What can be trusted | Under the proposed delivery rule, each invoked handle belongs to the publication’s owner and interest scope and is still subscribed. |
+| When it becomes trustworthy | The publisher establishes eligible membership at publication start and checks that a handle remains live before calling it. Registrations during delivery first qualify on the next publication. |
+| Authority, integrity, coherence and lifetime | The publisher owns membership. Registration, release and publication define when changes to the collection take effect. Candidate rule: use membership at publication start, skip released handles before invocation, and admit new handles on the next publication. Test reentrancy. |
+| Maintenance, memory and serialisation | Count entries, per-delivery copies and callback invocations, including early returns. Release the last empty collection. Callbacks and subscriber interests are session state. |
+| Alternative, workload and measurements | Compare the existing general notification set with a simple per-owner list. Vary unrelated and interested subscribers independently; measure register/teardown, steady delivery and retained handles. Reuse DS05 if ownership and lifetime actually coincide. |
+| Evidence at the recorded baseline | [Repository subscriber sets](../../src/block-tree/repository.ts#L511) · [Subscription API](../../src/block-tree/repository.ts#L660) |
+
+<a id="ds07"></a>
+### DS07 · History and inverse operations
+
+Phase VI candidate. [NP04](#np04) · [TX](../ontology/entity-catalogue.md#tx) · [REV](../ontology/entity-catalogue.md#rev)
+
+| Passport field | Design and justification |
+|---|---|
+| Operation, inputs, simplest arrangement and work avoided | Undo a deletion after the originating mount closes. Retain the affected preimage, inverse data for text/Properties/placements, forward intent where Redo needs it, and commit identity. Capture information at admission while it still exists. |
+| What can be trusted | An admitted history entry retains the preimage needed to reverse its recorded change. |
+| When it becomes trustworthy | Once the owner has captured the preimage and committed the edit with its history entry. Undo also requires a compatible current state and a retained entry on the applicable branch. |
+| Authority, integrity, coherence and lifetime | History owns admitted entries and branch lifetime. Failed admission creates no entry. Restore in the relevant owner through canonical admission. Eviction ends the promised undo range and releases retained bytes. A live Cell pointer cannot serve as the sole preimage. |
+| Maintenance, memory and serialisation | Cost follows retained text, property values and structural deltas across entries. Compare creating, retaining, restoring and discarding a branch. Session Undo and durable historical citations have different retention promises. |
+| Alternative, workload and measurements | Compare small inverses with snapshots of affected records; sharing chunks can reduce retained bytes but add copy and materialisation work. Delete a heavily annotated range, evict the mount, Undo, Redo and discard a branch. |
+| Evidence at the recorded baseline | [Current stored forward/inverse representation](../../src/block-tree/undo-storage.ts#L19) · [Existing parity and eviction tests](../../src/block-tree/undo-storage.test.ts#L33) |
+
+<a id="ds08"></a>
+### DS08 · Document dirty state
+
+Phase VI candidate. [NP06](#np06) · [DOC](../ontology/entity-catalogue.md#doc) · [STORE](../ontology/entity-catalogue.md#store)
+
+| Passport field | Design and justification |
+|---|---|
+| Operation, inputs, simplest arrangement and work avoided | The tab asks whether its opened Document has unsaved authored changes. Give it a cheap per-Document status or current/saved-generation comparison. This removes serialisation and whole-Document comparisons from typing. |
+| What can be trusted | A Document’s dirty indicator reflects its current authored state under the session’s saved-baseline policy. |
+| When it becomes trustworthy | Once the session initialises the baseline on open, then with each accepted authored change. Manual Save advances the baseline only on successful completion for its captured generation and destination. A later edit remains dirty. |
+| Authority, integrity, coherence and lifetime | An accepted authored change updates the affected Document. Manual Save binds success to the captured generation and destination. An intervening edit stays dirty; a failed save preserves the previous saved baseline. Release status when the Document session ends safely. |
+| Maintenance, memory and serialisation | Constant-size status per open Document plus any in-flight save binding. Count status reads and unrelated tab updates. The tab indicator is derived. Storage binding and saved baseline may carry separate persistence obligations. |
+| Alternative, workload and measurements | Compare an explicit flag with deriving status from DS09 and the saved generation. Edit while Save is in flight, fail the save, retry, and verify both filename and dirty state with unrelated tabs open. |
+| Evidence at the recorded baseline | [Current native-session status](../../src/persistence/native-session.ts#L55) · [Manual save convention](../constitution/engineering-requirements.md) |
+
+<a id="ds09"></a>
+### DS09 · Resource revisions
+
+Phase VI candidate. [NP01](#np01) · [NP03](#np03) · [NP04](#np04) · [NP05](#np05) · [NP06](#np06) · [REV](../ontology/entity-catalogue.md#rev) · [BLOCK](../ontology/entity-catalogue.md#block) · [DOC](../ontology/entity-catalogue.md#doc)
+
+| Passport field | Design and justification |
+|---|---|
+| Operation, inputs, simplest arrangement and work avoided | Check a preimage, qualify a saved snapshot and order local delivery by reading a scoped owner revision. Expose narrower text or layout freshness only when its caller needs different invalidation. This avoids hashing or rechecking unrelated content. |
+| What can be trusted | A revision identifies an accepted state within its declared owner and lifetime. |
+| When it becomes trustworthy | Once the owner exposes the token with the coherent state it names. A token from an earlier state can identify that state while retained, even after a newer revision becomes current. |
+| Authority, integrity, coherence and lifetime | The authority advances the relevant revision on accepted changes. Consumers compare tokens within their declared scope. Undo restores authored values at a newly accepted state. An old revision becoming numerically equal in another session must not certify freshness. |
+| Maintenance, memory and serialisation | Count tokens per owner and updates per mutation, including placement-only changes. Session counters may expire on reopen. Durable citations need a resolvable version or captured proof with an explicit lifetime. |
+| Alternative, workload and measurements | Compare per-owner generations to global invalidation; add separate field generations only when ordinary changes demonstrably trigger unrelated work. Change one Document while another has a delayed edit and Save. |
+| Evidence at the recorded baseline | [Owner generation advance](../../src/block-tree/repository.ts#L586) · [Content and inline revisions](../../src/block-tree/types.ts#L24) |
+
+<a id="ds10"></a>
+### DS10 · Occurrence reconciliation state
+
+Phase VI candidate. [NP05](#np05) · [OCC](../ontology/entity-catalogue.md#occ) · [SEL](../ontology/entity-catalogue.md#sel) · [SYNC](../ontology/entity-catalogue.md#sync)
+
+| Passport field | Design and justification |
+|---|---|
+| Operation, inputs, simplest arrangement and work avoided | Apply a compatible change, recognise a duplicate, or recover a missed update. Keep the occurrence generation, last represented resource revision and local bookmark. Use the accepted map when the base matches, and reread scoped state when continuity is lost. |
+| What can be trusted | An occurrence’s represented revision names the content it has actually reconciled. |
+| When it becomes trustworthy | Once the occurrence successfully installs that content and maps its bookmark or marks it unresolved. A delivery gap leaves the last represented revision in place until recovery succeeds. Release ends the mount’s guarantee. |
+| Authority, integrity, coherence and lifetime | The occurrence advances its represented revision only after local reconciliation succeeds. A pending IME preimage is private. On conflict expose recovery, restore or qualify the selection, and discard stale callbacks after release. |
+| Maintenance, memory and serialisation | Memory follows live bookmarks, pending changes and justified buffers. Bound or discard replay backlog; count cold rereads and full materialisations. Durable authored arrangements have separate storage. Rebuild mount-local reconciliation state on reopen. |
+| Alternative, workload and measurements | Compare incremental patching with a fresh Block read. Duplicate, skip and reorder changes across native and specialist peers; close one during recovery. Check text, directed selections, allocations and absence of echoed mutations. |
+| Evidence at the recorded baseline | [CodeMirror preimage check](../../src/features/standoff-code-mirror/controller.ts#L39) · [Peer resynchronisation](../../src/features/standoff-code-mirror/controller.ts#L119) |
