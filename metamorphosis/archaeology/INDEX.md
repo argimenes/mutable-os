@@ -1,5 +1,7 @@
 # Archaeology index
 
+**Phase IV investigation.** [Architectural Witness conventions and W01–W22](witnesses.md) connect [source anchors A73–A94](reference-anchors/INDEX.md#a73) to [typed relationships](../ontology/runtime-relationships.md) and [verification cases](../verification/runtime-traces.md).
+
 **Phase III investigation.** Review the [physical knowledge model and retrieval history](knowledge-persistence.md), then follow [A56–A72](reference-anchors/INDEX.md#a56) to code, migrations, tests and historical observations.
 
 **Phase II supplement.** New anchors A37–A55 cover scoped resource identity, resident leases and endpoints, independent SDK views, Spread hosting, Portal definitions and Scroll detail. [Phase II anchors](reference-anchors/INDEX.md#a37)

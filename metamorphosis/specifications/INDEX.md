@@ -1,5 +1,7 @@
 # Specification entry points
 
+**Phase IV review paths.** [Desktop, Windows and application runtime](desktop-runtime.md) · [Input, commands and notifications](interaction-runtime.md) · [Resource addressability](resource-addressability.md).
+
 **Phase III review paths.** [Semantic operations](semantic-operations.md) · [Text–graph authority and ten lifecycle witnesses](text-graph-authority.md) · [Workspace packages, reconciliation and optional co-editing](workspace-exchange.md).
 
 **Phase II review paths:** [Block-level synchronisation and five scenarios](block-synchronisation.md) · [Cell materialisation, coordinates and endpoint examples](text-materialisation.md) · [Block Sovereignty and host support](block-sovereignty.md) · [resource and representation lifecycles](../ontology/identity-lifecycle.md).

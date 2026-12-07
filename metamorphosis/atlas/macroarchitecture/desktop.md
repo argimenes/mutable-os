@@ -1,5 +1,7 @@
 # Desktop, application and host
 
+**Phase IV refinement.** [Window and application lifecycles](../../specifications/desktop-runtime.md) · [Formal relationship ends](../../ontology/runtime-relationships.md) · [Desktop anatomy](../desktop-anatomy.md#desktop).
+
 ### Map 3 · Open one Document in two applications
 
 **AS-IS · structural and temporal · L1–L3.** Scope is desktop discovery, Window registration and shared Document presentation. Two VIEW boxes here denote instances of the same entity type. [Launcher](../../archaeology/reference-anchors/INDEX.md#a01) · [Window registry](../../archaeology/reference-anchors/INDEX.md#a02) · [Host transfers](../../archaeology/reference-anchors/INDEX.md#a05) · [Flint/Scroll desktop qualification](../../../MUTABLE_APPLICATION_INDEPENDENCE_AND_LIFECYCLE_REPORT.md). Multiple windows per application have app-specific launch policies.

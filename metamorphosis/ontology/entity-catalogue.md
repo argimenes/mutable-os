@@ -14,6 +14,8 @@ structural / interactional · [Map](../atlas/INDEX.md#hierarchy) · [Contract / 
 <a id="shell"></a>
 ### SHELL · Desktop shell
 
+Phase IV · [formal runtime definition](runtime-passports.md#shell).
+
 L1 · Parent [OS](#os) · Constituents [APP](#app), [WIN](#win), [INPUT](#input).
 
 Launch, switch and arrange applications. Launch or restore descriptor → eligible APP/WIN. Owns presentation choice and work area. **Witness.** Modal block, missing registration, cancelled restore. Verify callback, command and placeholder paths.
@@ -22,6 +24,8 @@ structural / interactional · [Map](../atlas/macroarchitecture/desktop.md) · [C
 
 <a id="app"></a>
 ### APP · Application
+
+Phase IV · [formal runtime definition](runtime-passports.md#app).
 
 L2 · Parent [SHELL](#shell) · Constituents [HOST](#host) · Related [DOC](#doc), [CAP](#cap).
 
@@ -32,6 +36,8 @@ structural / interactional · [Map](../atlas/macroarchitecture/desktop.md) · [C
 <a id="host"></a>
 ### HOST · Application host slot
 
+Phase IV · [formal runtime definition](runtime-passports.md#host).
+
 L3 · Parent [APP](#app) · Related [OCC](#occ), [CAP](#cap).
 
 Connects a retained session or projection to an app surface. Acquire/transfer/release → current slot and generation. Holds its presentation lease. **Witness.** Invalidate pending transfer on replacement, recover origin. Host disposal cannot silently delete DOC.
@@ -40,6 +46,8 @@ structural / interactional · [Map](../atlas/macroarchitecture/desktop.md) · [C
 
 <a id="win"></a>
 ### WIN · Window
+
+Phase IV · [formal runtime definition](runtime-passports.md#win).
 
 L2 · Parent [SHELL](#shell).
 
@@ -50,6 +58,8 @@ structural / interactional · [Map](../atlas/macroarchitecture/desktop.md) · [C
 <a id="input"></a>
 ### INPUT · Input routing
 
+Phase IV · [formal runtime definition](runtime-passports.md#inputctx).
+
 L2 · Parent [SHELL](#shell) · Constituents [SEL](#sel).
 
 Determines which engaged owner may consume or delegate an event. Native event, path, modal state, mount and mode → scoped action or browser handling. Owns transient routing state. **Witness.** Invalidate stale mount and chord. One gesture invokes at most one accepted action.
@@ -58,6 +68,8 @@ interactional / behavioural · [Map](../atlas/macroarchitecture/input.md) · [Co
 
 <a id="sel"></a>
 ### SEL · Selection and caret
+
+Phase IV · [source selection and focus handoff](../atlas/interaction-workflows.md#scry).
 
 L3 · Parent [INPUT](#input) · Related [OCC](#occ), [RANGE](#range).
 
@@ -113,6 +125,8 @@ informational / presentational · [Map](../specifications/text-materialisation.m
 <a id="material"></a>
 ### MATERIAL · Text materialisation
 
+Phase IV · [materialisation and release relationship](runtime-relationships.md#rx11).
+
 L5 · Parent [TEXT](#text) · Constituents [CELL](#cell) · Related [OCC](#occ), [SYNC](#sync).
 
 Realises a stream at a specific lifetime and state. Admission binds to a current Block revision. Local representation may contain character handles. **Witness.** Evict with annotations and history intact. A detached materialisation requires a justified holder.
@@ -121,6 +135,8 @@ informational / presentational · [Map](../specifications/text-materialisation.m
 
 <a id="cell"></a>
 ### CELL · Editing Cell
+
+Phase IV · [materialisation and release relationship](runtime-relationships.md#rx11).
 
 L6 · Parent [MATERIAL](#material) · Related [RANGE](#range), [SPAN](#span).
 
@@ -193,6 +209,8 @@ presentational / temporal · [Map](resource-model.md#representations) · [Contra
 
 <a id="occ"></a>
 ### OCC · Occurrence
+
+Phase IV · [formal runtime definition](runtime-passports.md#occ).
 
 L4 · Parent [VIEW](#view) · Related [PLACE](#place), [HOST](#host).
 
@@ -347,6 +365,8 @@ structural / extensibility · [Map](../specifications/block-sovereignty.md#obser
 
 <a id="cap"></a>
 ### CAP · Capability
+
+Phase IV · [formal runtime definition](runtime-passports.md#cap).
 
 L2 · Parent [EXT](#ext).
 

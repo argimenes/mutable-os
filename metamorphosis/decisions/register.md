@@ -49,3 +49,7 @@ The human architect approved Phase II and directed Phase III in §§1, 5 and 25.
 **Endorsed directions.** Use resource-level synchronisation under local mutation authority, explicit reconciliation of portable subgraphs, provenance-preserving shared semantic operations, representational independence, locality, latent complexity and architectural economy. Model mutability explicitly. Each needs operational witnesses before contract approval. [Mutability](../atlas/mutability.md) · [Questions](../progress/open-questions.md)
 
 **Open for human review.** Ontology refinements, detailed semantic operations, package closure and revision comparison, storage and recovery boundaries, AI authorisation, performance budgets and implementation technologies. No model in the Phase III Atlas settles these by depicting a candidate. [Review report](../progress/phase-reports/PHASE_03_KNOWLEDGE_ONTOLOGY_AND_UX_REPORT.md)
+
+### Phase IV review status
+
+The human architect approved the Phase III investigation and its preserved findings. Scope remains the one recorded in ADR-001–007. The Phase IV directive asks for investigation of resource addressability and an overridable input-resolution protocol. The proposed RX cardinalities, input precedence, session retention, addressing and mixed-history policies remain open for review. The new modelling conventions are documentary conventions. [Decision source](../constitution/phase-iv-directive.md) · [Q23–Q28](../progress/open-questions.md#q23)

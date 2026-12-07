@@ -1,5 +1,7 @@
 # Specification coverage
 
+**Phase IV drill-down.** [Desktop and interaction maturity](entity-coverage.md#runtime) · [Witness and verification trace](../verification/runtime-traces.md) · [Review questions](open-questions.md#q23).
+
 **Phase III drill-down.** The [knowledge maturity ledger](entity-coverage.md#knowledge) distinguishes observed semantics, proposed operations, unverified UX and open experiments. [Phase III review questions](open-questions.md#q15) · [Report](phase-reports/PHASE_03_KNOWLEDGE_ONTOLOGY_AND_UX_REPORT.md).
 
 **Phase II drill-down** · [Document, Block and representation](entity-coverage.md#document) · [Text editing constituents](entity-coverage.md#text) · [Shell, knowledge, material and extension](entity-coverage.md#other). Human approval applies at the scope identified by each decision.

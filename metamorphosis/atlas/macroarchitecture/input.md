@@ -1,5 +1,7 @@
 # Who owns this input?
 
+**Phase IV refinement.** [Precedence and command contracts](../../specifications/interaction-runtime.md) · [Editor → Scry → editor](../interaction-workflows.md#scry) · [Interaction hot path](../../verification/desktop-workloads.md).
+
 ### Map 5a · Resolve intent in a focused window
 
 **TO-BE · interactional and behavioural · L1–L4.** Scope is routing one native event to an owner. The arrows describe questions, independent of listener installation order. The [document gateway](../../archaeology/reference-anchors/INDEX.md#a09), [SDK boundaries](../../archaeology/reference-anchors/INDEX.md#a10) and [Quill adapter](../../archaeology/reference-anchors/INDEX.md#a12) motivate the proposal. Precedence among workspace-modal commands, palettes and browser-reserved keys needs review.
