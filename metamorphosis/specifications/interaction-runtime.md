@@ -46,6 +46,10 @@ stateDiagram-v2
 | Context menu / command palette / toolbar / screen reader | Build applicable actions for a captured target. The control owns navigation. Command authority rechecks eligibility when invoked by keyboard, pointer or accessibility action. | Cancel leaves source selected where still valid. Menu focus must not redirect the operation to the toolbar itself. |
 | App gesture inside an embedded view | Use approved host delegation or stay inside local control. Mere bubbling is insufficient evidence of permission. | Check iframe boundaries, passive mode, protected source and disabled provider. Native/platform limits require explicit fallback. |
 
+### Entering a submode
+
+Keep the logical source in the enclosing occurrence while a popup takes DOM focus and input ownership. Resolve a child’s bindings at entry. Recheck the source on acceptance or return. A mode can change how Enter is interpreted, while independent authoring intentions can add bold and italic to an ordinary insertion. [Interaction model and lifecycle](../atlas/interaction-mutability.md) · [SDK contribution contracts](sdk-interactions.md)
+
 ### Embedded editor and history boundaries
 
 **AS-IS · CodeMirror with the input adapter.** Capture resolves actual event path and current mount. SDK focus, completion state, current generation, editability and composition determine whether host actions are eligible. The standoff CodeMirror controller bridges accepted logical changes to canonical state and reconciles other SDK occurrences. It associates selections with canonical history changes. The current standoff CodeMirror UI explicitly routes history.undo and history.redo to its editor repository. That identifies the concrete receiver. It does not establish a private per-Block undo stack or that every interleaved repository operation belongs to the focused Block. Choosing the intended Undo target after another Document or occurrence commits remains a Phase VI decision. [CodeMirror history adapter](../../src/features/standoff-code-mirror/ui.ts)

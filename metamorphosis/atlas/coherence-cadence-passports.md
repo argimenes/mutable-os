@@ -6,6 +6,7 @@ cadences:
   - {id: CC01, title: Accepted text mutation, nexus: [NP01, NP03, NP04], structures: [DS01, DS03, DS04, DS07, DS08, DS09]}
   - {id: CC02, title: Occurrence geometry after reflow, nexus: [NP02, NP05], structures: [DS02, DS10]}
   - {id: CC03, title: Resolve a capability for a host, nexus: [NP01, NP03], structures: [DS03, DS06]}
+  - {id: CC04, title: Enter or resume an interaction mode, nexus: [NP07, NP08], structures: [DS05, DS11]}
 ---
 # Coherence Cadence Passports
 
@@ -47,6 +48,18 @@ A researcher replaces one annotated letter in a passage open in two panes. Both 
 | Shared information and work eliminated | The host can reuse stable provider and compatibility facts for opening controls and dispatch. An exchange can share one bounded discovery snapshot. Neither requires per-Cell registry enumeration. |
 | Guarantee and trust point | Once resolution completes, a consumer may rely on the selected binding for the inputs it checked. Provider withdrawal, host release or changed prerequisites invalidate that result. Recheck permission when acting. Release listeners and ignore old pending callbacks. |
 | Deferral, exclusions, cost and verification | Delay optional specialist startup until requested. Registration does not trigger a document write, save or per-frame poll. Measure lookup count, retained leases and latency at activation and on the typing path. Disable a provider after discovery and replace it during pending work. Verify the action is requalified, unrelated edits stay local and the old provider cannot publish. [Capability contracts and witnesses](capability-independence.md) |
+
+<a id="cc04"></a>
+## CC04 · Enter or resume an interaction mode
+
+| Passport field | Proposed contract |
+|---|---|
+| Trigger and scope | Entry, nesting, exit, resumption or an invalidating change of owner, source or provider. Limit work to the affected interaction environment, parent/child frames and active intentions. |
+| Preconditions and operations | Resolve eligible occurrence, target and capability. Capture the intended operation and directed bookmark. Check the mount and registration generation, prepare the child’s applicable bindings, retain the parent and invalidate its competing input before enabling the child. Undo partial setup if entry fails. |
+| Shared information and work eliminated | The local route, binding handles and source identity can serve multiple events in the mode. Reuse them while their dependencies hold. A selection change may invalidate a hyperlink edge without requiring discovery of every installed capability. |
+| Guarantee and trust point | After transition, one eligible interpreter handles each claimed event family and compatible augmentations are available to the source editor. On exit, cancel the child's work before restoring an eligible parent. Failed resumption leaves a visible recovery path. |
+| Ordering, permissible deferral and exclusions | Establish ownership before the next event. Suggestions, decoration and geometry may wait. Keep live modal/IME checks, preimage validation and mutation authorisation at the event or commit where they matter. Preview and mode switches alone require no save or history entry. |
+| Cost and verification | Measure transition setup separately from recurring handler cost. Count active bindings examined, discovery calls, competing listeners, query cancellations, scope visits and input-handler latency. Vary inactive providers and open occurrences. Use real Flint for input/frame timings, and separate synthetic composition from OS-level IME qualification. [State passport](data-structure-passports.md#ds11) · [Gateway and mode witnesses](interaction-mutability.md) |
 
 ### Reviewing a candidate cadence
 

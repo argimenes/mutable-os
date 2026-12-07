@@ -2,6 +2,8 @@
 
 Begin at [OS · Mutable operating environment](../ontology/entity-catalogue.md#os). Choose a constituent, then follow its parent, children, collaborators, evidence or review witness. This is a hierarchy of questions an architect can ask. It makes no commitment to classes or service boundaries.
 
+**Interaction Mutability.** Follow a source selection into Scry, inspect compatible typing intentions and trace the return to the editor. [Mode investigation](interaction-mutability.md) · [Prospective SDK contracts](../specifications/sdk-interactions.md).
+
 **Capability Independence.** Follow a resource through a missing, replacement and restored provider. [Category contracts, Dossier composition and DCP](capability-independence.md) · [Contraction evidence](capability-independence.md#contraction).
 
 **Coherence cadences.** Trace one edit from acceptance to the next measured layout. [Cadence passports](coherence-cadence-passports.md) · [Principle of Temporal Leverage](../constitution/coherence-cadences.md).

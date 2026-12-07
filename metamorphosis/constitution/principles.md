@@ -22,6 +22,7 @@
 | 13 · Human Legibility | A developer can follow a mutation, its dependencies and its release path through concise, cohesive code without AI mediation. |
 | 14 · Local-first Responsiveness | Compare matched everyday tasks with Obsidian on the same device and content. Measure the additional costs of invoked Mutable capabilities separately. |
 | 15 · Capability Independence | Withdraw an optional provider, reopen the resource and inspect its identity, authored material, references and provenance. Record the operations still available and the condition for restoring the others. [Constitutional directive](capability-independence.md) · [Contraction evidence](../atlas/capability-independence.md#contraction) |
+| 16 · Interaction Mutability | Enter a child interaction, keep its enclosing source and operation, then confirm or cancel. Check who interprets the input, which intentions coexist and which owner admits an authored change. [Directive](interaction-mutability.md) · [Interaction cases](../atlas/interaction-mutability.md) |
 
 The original mandate, Phase II records and new review witnesses give the reasoning behind these commitments. Implementation choices and unresolved policies remain in the decision register. [Mandate](foundational-directive.md) · [Design Intent Records](design-intents.md) · [Decisions](../decisions/register.md)
 

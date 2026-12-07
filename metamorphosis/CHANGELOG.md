@@ -1,5 +1,9 @@
 # Metamorphosis file changelog
 
+## Interaction Mutability
+
+Added `constitution/interaction-mutability.md`, `atlas/interaction-mutability.md` and `specifications/sdk-interactions.md`. Updated `constitution/principles.md`, `atlas/INDEX.md`, `atlas/mutability.md`, `atlas/capability-independence.md`, `atlas/data-structure-passports.md`, `atlas/coherence-cadence-passports.md`, `specifications/interaction-runtime.md`, `verification/foundational-data-structure-review.md` and `CHANGELOG.md`. No files deleted or renamed.
+
 ## Atlas launcher
 
 Added `launch-atlas.command` at the repository root. Updated `atlas-viewer/README.md` and this change log.

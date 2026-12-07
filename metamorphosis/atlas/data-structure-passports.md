@@ -51,6 +51,7 @@ structures:
   - {id: DS08, title: "Document dirty state", entities: [DOC,STORE], nexus: [NP06], scope: "Phase VI candidate", design_status: provisional, empirical_status: verification-required}
   - {id: DS09, title: "Resource revisions", entities: [REV,BLOCK,DOC], nexus: [NP01,NP03,NP04,NP05,NP06], scope: "Phase VI candidate", design_status: provisional, empirical_status: verification-required}
   - {id: DS10, title: "Occurrence reconciliation state", entities: [OCC,SEL,SYNC], nexus: [NP05], scope: "Phase VI candidate", design_status: provisional, empirical_status: verification-required}
+  - {id: DS11, title: Occurrence interaction state, entities: [INPUTCTX,OCC,SEL], nexus: [NP07,NP08], scope: "Desktop interaction proposal", design_status: provisional, empirical_status: verification-required}
 ---
 # Foundational Data Structure Passports
 
@@ -66,6 +67,8 @@ Start with an operation that many callers depend on. An **Entity Passport** iden
 | <a id="np04"></a>NP04 · Undo an accepted edit | The history owner needs the affected preimage and expected state to restore text, structure and Property identity after the originating mount closes. | [DS07](#ds07) · [DS09](#ds09) · [Restore contract](../specifications/core-editor-operations.md#ed19) |
 | <a id="np05"></a>NP05 · Reconcile a peer occurrence | A mounted reader must recover the right revision and qualify its own selection after a duplicate, gap or stale delivery. | [DS04](#ds04) · [DS05](#ds05) · [DS09](#ds09) · [DS10](#ds10) · [Two editable occurrences](../specifications/block-synchronisation.md#scenario-b) |
 | <a id="np06"></a>NP06 · Finish a manual Save | The Document session must establish which revision reached its opened filename while later edits may have accumulated. | [DS08](#ds08) · [DS09](#ds09) · [Manual Save](../constitution/engineering-requirements.md) |
+| <a id="np07"></a>NP07 · Resolve one input event | The current native, SDK or editor recipient needs a single disposition for this event. Check its route and ownership against the current mount, preserve native handling where appropriate, and consult only applicable bindings. | [DS11](#ds11) · [Gateway contract](../specifications/interaction-runtime.md#precedence) |
+| <a id="np08"></a>NP08 · Activate or return from a mode | The entering child needs the intended operation and a recoverable source. Its parent needs either a valid resumption or explicit invalidation. | [DS11](#ds11) · [CC04](coherence-cadence-passports.md#cc04) |
 
 ## Structure records
 
@@ -232,3 +235,15 @@ Phase VI candidate. [NP05](#np05) · [OCC](../ontology/entity-catalogue.md#occ) 
 | Maintenance, memory and serialisation | Memory follows live bookmarks, pending changes and justified buffers. Bound or discard replay backlog; count cold rereads and full materialisations. Durable authored arrangements have separate storage. Rebuild mount-local reconciliation state on reopen. |
 | Alternative, workload and measurements | Compare incremental patching with a fresh Block read. Duplicate, skip and reorder changes across native and specialist peers; close one during recovery. Check text, directed selections, allocations and absence of echoed mutations. |
 | Evidence at the recorded baseline | [CodeMirror preimage check](../../src/features/standoff-code-mirror/controller.ts#L39) · [Peer resynchronisation](../../src/features/standoff-code-mirror/controller.ts#L119) |
+
+<a id="ds11"></a>
+### DS11 · Occurrence interaction state
+
+| Passport field | Proposed design and justification |
+|---|---|
+| Operation and representation | For an active occurrence, keep a short parent-linked chain or small stack of exclusive contexts. The leaf supplies the current interpretation. Each frame retains its intended operation, directed source bookmark, owner and mount generation, and only the bindings and pending handles it needs. Keep independent augmenting intentions in a small keyed collection on the owning editor context. One occurrence with no optional mode can use its existing input policy directly. |
+| What can be trusted | The active leaf identifies the eligible local interpreter for the event families it claims. A suspended parent retains the source and operation it captured. Compatible augmentations identify the particular source operation they may affect. The retained bookmark describes a source at a stated revision. |
+| When it becomes trustworthy | Install a frame after successful entry checks. Restore it after checking the live owner and mapping the bookmark or confirming its revision. A generation change, lost target, provider withdrawal or ambiguous map ends the corresponding guarantee. Check current permission at acceptance. [Transition cadence](coherence-cadence-passports.md#cc04) |
+| Maintenance and lifetime | Push on entry, pop on exit and cancel owned pending work on invalidation or unmount. Release endpoint references when disarmed. Coalesce a single transition’s focus, binding and subscription updates. Durable material consists of accepted edits and authored configuration under their respective owners. The active mode chain has occurrence lifetime. |
+| Alternatives and cost | A single enum suffices for one exclusive choice but combining nested choices with independent bold and italic multiplies cases. A stack alone cannot represent independent intentions economically. Start with direct references and a small active set. Compare memory per active occurrence, transition and cleanup cost, scopes visited per event, and dormant work as registered type count grows. |
+| Verification | Exercise nested cancellation, a removed parent, a peer edit during IME and a late result after provider replacement. Verify exactly one disposition and at most one accepted source edit per text commit, zero dormant discovery calls and no unrelated repository snapshots or geometry reads. [Existing bounded SDK witness](../../src/input/code-mirror-input.test.ts#L93) · [SDK qualification cases](../specifications/sdk-interactions.md) |

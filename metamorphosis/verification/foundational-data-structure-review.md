@@ -2,11 +2,11 @@
 id: FOUNDATIONAL-DATA-STRUCTURE-REVIEW
 model: TRANSITION
 status: initial-review
-covers: [DS01, DS02, DS03, DS04, DS05, DS06, DS07, DS08, DS09, DS10]
+covers: [DS01, DS02, DS03, DS04, DS05, DS06, DS07, DS08, DS09, DS10, DS11]
 ---
 # Consolidated foundational data structure review
 
-**Initial disposition.** The human architect establishes the discipline and requires a consolidated review before production implementation. Approved architectural constraints already include transient Cell identity, independent resources and local authority. They constrain the designs below. All ten reconstruction structures are provisional. Each has outstanding empirical questions. A working historical implementation is evidence for a design, and a passing invariant test establishes a narrower claim than a measured lifecycle cost. [Directive](../constitution/foundational-data-structure-design.md) · [Decision scope](../decisions/register.md) · [Passport inventory](../atlas/data-structure-passports.md)
+**Initial disposition.** The human architect establishes the discipline and requires a consolidated review before production implementation. Approved architectural constraints already include transient Cell identity, independent resources and local authority. They constrain the designs below. The reconstruction structures in this inventory are provisional. Each has outstanding empirical questions. A working historical implementation is evidence for a design, and a passing invariant test establishes a narrower claim than a measured lifecycle cost. [Directive](../constitution/foundational-data-structure-design.md) · [Decision scope](../decisions/register.md) · [Passport inventory](../atlas/data-structure-passports.md)
 
 | Candidate overlap or hidden cost | Initial finding | Evidence needed for disposition |
 |---|---|---|
@@ -15,6 +15,7 @@ covers: [DS01, DS02, DS03, DS04, DS05, DS06, DS07, DS08, DS09, DS10]
 | Accepted description, inverse and peer recovery buffer | A splice may appear in all three. Fan-out to a peer and retention for Undo have different lifetimes. Share immutable payloads only when a short-lived description cannot accidentally retain an entire history branch. | Drop a delivery, Undo after unmount, then discard the branch. Compare replay with scoped reread. Measure peak and retained bytes as well as reconstruction time. [DS04](../atlas/data-structure-passports.md#ds04) · [DS07](../atlas/data-structure-passports.md#ds07) · [DS10](../atlas/data-structure-passports.md#ds10) |
 | Dirty flag, saved baseline and revision | A tab needs a cheap answer. A manual Save needs proof of which revision reached which binding. Deriving dirty state can remove a second writer if revision semantics also cover placement-only changes and failed or racing saves. | Compare outputs for edit, Undo to a prior value, rename, failed Save and an edit during Save. Decide explicitly whether “clean” requires value equivalence or matching an admitted saved baseline. Count per-edit reads and serialisations. [DS08](../atlas/data-structure-passports.md#ds08) · [DS09](../atlas/data-structure-passports.md#ds09) |
 | Geometry cache, direct addresses and delayed presentation | A stable Cell or resource revision cannot by itself certify geometry after font, width or mount changes. Reusing one scoped layout result may save forced layouts and repeated reads. | Compare equivalent rendering under multiple active consumers. Account for extra upfront measurement, memory per occurrence, stale hits and release. [DS02](../atlas/data-structure-passports.md#ds02) · [Phase VIII protocol](core-editor-workloads.md#frame-cost) |
+| Occurrence interaction state, mount registry and logical selection | The mount supplies identity and generation. The mode retains the operation’s directed source bookmark while another control owns focus. Compare a compact frame and active intentions with duplicating selection, permissions and registry state. | Nest Scry, suspend it for a child, remap or invalidate its source, then close the host. Count unrelated lookups, retained leases and late callbacks. [DS11](../atlas/data-structure-passports.md#ds11) |
 
 ### Review before production
 
