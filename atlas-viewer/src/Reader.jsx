@@ -142,6 +142,7 @@ export function DocumentReader({
     const trials = new Map([
       ['atlas-viewer/prototypes/chrysalis.html', '/prototypes/chrysalis.html'],
       ['metamorphosis/chrysalis-i/html/i1.html', '/prototypes/i1.html'],
+      ['metamorphosis/chrysalis-i/html/i1-solid.html', '/prototypes/i1-solid.html'],
     ]);
     for (const link of article.current.querySelectorAll('a[data-file]')) {
       const href = trials.get(link.dataset.file);

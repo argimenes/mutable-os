@@ -58,6 +58,8 @@ export interface MarkChange {
 export interface Splice {
   readonly at: number; // scalar gap
   readonly unit: number; // corresponding UTF-16 gap in the preimage
+  readonly removedScalars: number;
+  readonly insertedScalars: number;
   readonly removed: string;
   readonly inserted: string;
 }
@@ -78,17 +80,35 @@ export interface Receipt {
   readonly revision: number;
   readonly changed: boolean;
 }
+export interface OwnerState {
+  readonly revision: number;
+  readonly dirty: boolean;
+}
 export interface Editor {
+  /** This target's accepted delta during synchronous publication. */
+  readonly publishing: Delta | undefined;
   readonly target: Ref;
   readonly revision: number; // owner version
   readonly dirty: boolean;
+  readonly length: number;
+  readRange(start: number, end: number): string;
   read(): string;
   marks(): readonly Mark[];
   intersect(start: number, end: number): readonly Mark[];
   scalarAt(unit: number): number;
   unitAt(scalar: number): number;
   dispatch(command: Command, expectedRevision: number): Receipt;
-  subscribe(receive: (delta: Delta) => void, onOwnerClose?: () => void): () => void;
+  subscribe(
+    receive: (delta: Delta) => void,
+    onOwnerClose?: () => void,
+    onFailure?: (reason: unknown) => void,
+  ): () => void;
+  subscribeOwner(
+    field: keyof OwnerState,
+    receive: (state: OwnerState) => void,
+    onClose?: () => void,
+    onFailure?: (reason: unknown) => void,
+  ): () => void;
 }
 export interface Runtime {
   type(ref: Ref): string;
@@ -96,6 +116,20 @@ export interface Runtime {
   editor(ref: Ref): Editor;
   dispose(): void;
   work(): Readonly<Work>;
+  diagnostics(): Readonly<Diagnostics>;
+}
+export interface Diagnostics {
+  coordinateSteps: number;
+  pairWrites: number;
+  chunksMade: number;
+  unitsIndexed: number;
+  directoryWrites: number;
+  lookups: number;
+  unitsJoined: number;
+  historyUnits: number;
+  ownerDeliveries: number;
+  eligibleBlockListeners: number;
+  eligibleOwnerListeners: number;
 }
 export interface Work {
   blockReads: number;

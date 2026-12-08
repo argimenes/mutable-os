@@ -28,8 +28,8 @@ export function start(surface: HTMLElement) {
     runtime,
     mount,
     dispose() {
-      for (const close of mounts) close();
       runtime.dispose();
+      for (const close of mounts) close();
     },
   };
 }

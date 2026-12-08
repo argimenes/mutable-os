@@ -170,3 +170,7 @@ interface VisualLine {
 The repository owns profile encoding and identity resolution. Only the local-folder adapter interprets keys, handles file selection, verified relative locators, temp names, flush and rename. It cleans its own temporary files. A public remove/write-in-place API has no required caller; optional listing serves an explicit file chooser. The recommended in-memory test adapter can simulate failures and weaker guarantees. Future remote adapters must declare their own guarantees. No provider-specific API reaches the frontend editor.
 
 ViewportDemand expresses need, including active input pins. Each participating Block client chooses what to raise and reports measured extents to its enclosing presentation. One presentation owns hierarchy, extent estimates and retained local geometry. The gateway uses logical selection and can request the target line before projecting focus. The geometry port returns exact, provisional, invalid or pending results keyed by context; exact hit-testing accepts only valid measurements. [Virtualisation and geometry](algorithms.md)
+
+## I1-C host experiment
+
+A renderer registers its Standoff style independently of semantic type registration. A native Text occurrence snapshots available styles at mount and owns its DOM, selection and highlight handles. SolidJS can own a containing component, subscribe to committed owner metadata, dispatch through the SDK and release the mount through component cleanup. [Experiment and proposed lifecycle contract](../../chrysalis-i/CONSOLIDATION.md)

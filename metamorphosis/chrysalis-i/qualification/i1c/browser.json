@@ -1,0 +1,256 @@
+{
+  "chrome": "158.0.8127.108",
+  "lifecycle": {
+    "open": [
+      1,
+      2
+    ],
+    "closed": [
+      0,
+      1
+    ],
+    "children": 0
+  },
+  "rows": [
+    {
+      "n": 10000,
+      "marks": 64,
+      "clients": 0,
+      "mountMs": 0,
+      "samples": 24,
+      "median": 0.10000002384185791,
+      "p95": 0.19999992847442627,
+      "max": 0.19999992847442627,
+      "totals": {
+        "nativeText": 0,
+        "selection": 0,
+        "rangeWrites": 0,
+        "frame": 0
+      },
+      "count": {
+        "nativeText": 0,
+        "selection": 0,
+        "rangeWrites": 0,
+        "frame": 0,
+        "captionWrites": 0
+      },
+      "eligibleMarkUpdates": 0,
+      "detail": {
+        "coordinateSteps": 0,
+        "pairWrites": 0,
+        "chunksMade": 12,
+        "unitsIndexed": 11039,
+        "directoryWrites": 191,
+        "lookups": 888,
+        "unitsJoined": 0,
+        "historyUnits": 30,
+        "ownerDeliveries": 0,
+        "eligibleBlockListeners": 30,
+        "eligibleOwnerListeners": 0
+      },
+      "coherent": true,
+      "retainedBytes": 158340,
+      "afterRelease": 193856
+    },
+    {
+      "n": 10000,
+      "marks": 64,
+      "clients": 1,
+      "mountMs": 2,
+      "samples": 24,
+      "median": 0.3999999761581421,
+      "p95": 1.5,
+      "max": 1.7000000476837158,
+      "totals": {
+        "nativeText": 4.800000071525574,
+        "selection": 17.799999952316284,
+        "rangeWrites": 0,
+        "frame": 3.899999976158142
+      },
+      "count": {
+        "nativeText": 30,
+        "selection": 15,
+        "rangeWrites": 0,
+        "frame": 30,
+        "captionWrites": 960
+      },
+      "eligibleMarkUpdates": 960,
+      "detail": {
+        "coordinateSteps": 0,
+        "pairWrites": 0,
+        "chunksMade": 12,
+        "unitsIndexed": 11039,
+        "directoryWrites": 191,
+        "lookups": 7896,
+        "unitsJoined": 0,
+        "historyUnits": 30,
+        "ownerDeliveries": 30,
+        "eligibleBlockListeners": 60,
+        "eligibleOwnerListeners": 30
+      },
+      "coherent": true,
+      "retainedBytes": 185020,
+      "afterRelease": 165980
+    },
+    {
+      "n": 10000,
+      "marks": 64,
+      "clients": 2,
+      "mountMs": 1.2000000476837158,
+      "samples": 24,
+      "median": 0.5,
+      "p95": 2,
+      "max": 2.399999976158142,
+      "totals": {
+        "nativeText": 8.399999976158142,
+        "selection": 22.300000071525574,
+        "rangeWrites": 0,
+        "frame": 5.099999666213989
+      },
+      "count": {
+        "nativeText": 60,
+        "selection": 15,
+        "rangeWrites": 0,
+        "frame": 60,
+        "captionWrites": 1920
+      },
+      "eligibleMarkUpdates": 1920,
+      "detail": {
+        "coordinateSteps": 0,
+        "pairWrites": 0,
+        "chunksMade": 12,
+        "unitsIndexed": 11039,
+        "directoryWrites": 191,
+        "lookups": 14904,
+        "unitsJoined": 0,
+        "historyUnits": 30,
+        "ownerDeliveries": 60,
+        "eligibleBlockListeners": 90,
+        "eligibleOwnerListeners": 60
+      },
+      "coherent": true,
+      "retainedBytes": 92656,
+      "afterRelease": 39236
+    },
+    {
+      "n": 1000000,
+      "marks": 0,
+      "clients": 0,
+      "mountMs": 0,
+      "samples": 24,
+      "median": 0.10000002384185791,
+      "p95": 0.20000004768371582,
+      "max": 0.20000004768371582,
+      "totals": {
+        "nativeText": 0,
+        "selection": 0,
+        "rangeWrites": 0,
+        "frame": 0
+      },
+      "count": {
+        "nativeText": 0,
+        "selection": 0,
+        "rangeWrites": 0,
+        "frame": 0,
+        "captionWrites": 0
+      },
+      "eligibleMarkUpdates": 0,
+      "detail": {
+        "coordinateSteps": 0,
+        "pairWrites": 0,
+        "chunksMade": 979,
+        "unitsIndexed": 1001039,
+        "directoryWrites": 15677,
+        "lookups": 1350,
+        "unitsJoined": 0,
+        "historyUnits": 30,
+        "ownerDeliveries": 0,
+        "eligibleBlockListeners": 30,
+        "eligibleOwnerListeners": 0
+      },
+      "coherent": true,
+      "retainedBytes": 2085496,
+      "afterRelease": -10332
+    },
+    {
+      "n": 1000000,
+      "marks": 0,
+      "clients": 1,
+      "mountMs": 0.6999999284744263,
+      "samples": 24,
+      "median": 16.399999976158142,
+      "p95": 238,
+      "max": 246.89999997615814,
+      "totals": {
+        "nativeText": 322.5999997854233,
+        "selection": 3313.800000309944,
+        "rangeWrites": 0,
+        "frame": 0
+      },
+      "count": {
+        "nativeText": 30,
+        "selection": 15,
+        "rangeWrites": 0,
+        "frame": 0,
+        "captionWrites": 0
+      },
+      "eligibleMarkUpdates": 0,
+      "detail": {
+        "coordinateSteps": 0,
+        "pairWrites": 0,
+        "chunksMade": 979,
+        "unitsIndexed": 1001039,
+        "directoryWrites": 15677,
+        "lookups": 1350,
+        "unitsJoined": 0,
+        "historyUnits": 30,
+        "ownerDeliveries": 30,
+        "eligibleBlockListeners": 60,
+        "eligibleOwnerListeners": 30
+      },
+      "coherent": true,
+      "retainedBytes": 1108792,
+      "afterRelease": 16256
+    },
+    {
+      "n": 100000,
+      "marks": 10000,
+      "clients": 1,
+      "mountMs": 644.9000000953674,
+      "samples": 6,
+      "median": 15.5,
+      "p95": 129.69999992847443,
+      "max": 129.69999992847443,
+      "totals": {
+        "nativeText": 13.599999904632568,
+        "selection": 249.69999992847443,
+        "rangeWrites": 0,
+        "frame": 8457.900000095367
+      },
+      "count": {
+        "nativeText": 6,
+        "selection": 3,
+        "rangeWrites": 0,
+        "frame": 6,
+        "captionWrites": 60000
+      },
+      "eligibleMarkUpdates": 60000,
+      "detail": {
+        "coordinateSteps": 0,
+        "pairWrites": 0,
+        "chunksMade": 100,
+        "unitsIndexed": 101027,
+        "directoryWrites": 692,
+        "lookups": 1071682,
+        "unitsJoined": 0,
+        "historyUnits": 6,
+        "ownerDeliveries": 6,
+        "eligibleBlockListeners": 12,
+        "eligibleOwnerListeners": 6
+      },
+      "coherent": true,
+      "retainedBytes": 2859932,
+      "afterRelease": 14680
+    }
+  ]
+}

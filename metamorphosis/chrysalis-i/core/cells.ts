@@ -1,30 +1,37 @@
-import type { Editor } from '../sdk.ts';
-
+import type { Delta, Editor } from '../sdk.ts';
+import { CellRuns } from './cell-runs.ts';
 export interface Cell {
   readonly scalar: string;
 }
-// Explicit, disposable occurrence for consumers that actually need Cell identity.
+// Reads by an earlier subscriber may occur before this subscriber's turn.
+// Catch up from the same accepted delta before raising a page from current text.
 export function materialiseCells(editor: Editor) {
-  const create = (text: string) => Array.from(text, (scalar) => Object.freeze({ scalar }));
-  let cells = create(editor.read());
-  const release = editor.subscribe(
-    ({ splice }) => {
-      if (!splice) return;
-      const cutEnd = splice.at + Array.from(splice.removed).length;
-      cells = cells.slice(0, splice.at).concat(create(splice.inserted), cells.slice(cutEnd));
-    },
-    () => {
-      cells = [];
-    },
-  );
+  const runs = new CellRuns(editor.length, (a, b) => editor.readRange(a, b));
+  let revision = editor.revision,
+    release: (() => void) | undefined;
+  function apply(delta?: Delta) {
+    if (!delta || delta.revision <= revision) return;
+    const s = delta.splice;
+    if (s) runs.splice(s.at, s.removedScalars, s.insertedScalars);
+    revision = delta.revision;
+  }
+  function clear() {
+    release = undefined;
+    runs.close();
+  }
+  release = editor.subscribe(apply, clear, clear);
   return Object.freeze({
     get length() {
-      return cells.length;
+      if (release) apply(editor.publishing);
+      return runs.length;
     },
-    at: (index: number) => cells[index] as Cell | undefined,
+    at(i: number) {
+      if (release) apply(editor.publishing);
+      return runs.at(i);
+    },
     dispose() {
-      release();
-      cells = [];
+      release?.();
+      clear();
     },
   });
 }

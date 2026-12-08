@@ -1,5 +1,9 @@
 # Metamorphosis file changelog
 
+## I1-C consolidation and qualification
+
+The trial now uses bounded text chunks, demand-raised Cell pages, separate owner metadata subscriptions and registered HTML Standoff styles. Added a SolidJS host in Atlas and differential, lifecycle and dense-annotation measurements against the preserved I1 source. [Review guide and results](chrysalis-i/CONSOLIDATION.md)
+
 ## I1 trial implementation
 
 Added the clean-room headless editor, the five registered foundational Blocks and a runnable Atlas editor. The [source review](chrysalis-i/REVIEW.md) traces command admission, local range maintenance, incremental delivery and extension boundaries. [Measured results](chrysalis-i/PERFORMANCE.md)

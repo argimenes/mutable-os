@@ -10,6 +10,8 @@ baseline: 408315f035748c13d7d3e9a6427a72b02354c060
 
 ## Try the prototypes
 
+The I1-C experiment embeds the native editor in a SolidJS component. Close the editor, use **Append punctuation**, then reopen to see the same Document. [Open the SolidJS experiment](../../chrysalis-i/html/i1-solid.html) · [I1-C qualification and review guide](../../chrysalis-i/CONSOLIDATION.md)
+
 [Open the authorised I1 trial editor](../../chrysalis-i/html/i1.html). Select the pink or blue text, type over it and undo. The range inspector shows the new scalar gaps after each accepted edit. [Source and qualification record](../../chrysalis-i/REVIEW.md)
 
 [Open the two interactive text prototypes](../../../atlas-viewer/prototypes/chrysalis.html) in the local Atlas. In the compact Document experiment, replace “Second”, close the first occurrence, and undo. In the Cell endpoint experiment, replace “bc” and inspect the surviving ranges. Both run earlier repository algorithms on disposable data. The Cell experiment's removal of a fully consumed range illustrates the behaviour superseded by this refinement. [Compact Document experiment](../../../scripts/compact-canonical/README.md) · [Cell endpoint source](../../../experiments/lightweight-cells/cells.mjs)

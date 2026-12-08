@@ -1,9 +1,12 @@
+import type { MarkStyle } from './text-view.ts';
 import type { Editor, Ref, Runtime } from '../sdk.ts';
 
 // The HTML host binds a registered type to its view. A view receives only its
 // own surface, text capability (on request), role traversal and disposal.
 export interface ViewPort {
   host: HTMLElement;
+  markStyles(): readonly MarkStyle[];
+  invalidate(reason: unknown): void;
   children(role: string, host: HTMLElement): void;
   editor(): Editor;
   onClose(dispose: () => void): void;
@@ -11,7 +14,15 @@ export interface ViewPort {
 type View = (port: ViewPort) => void;
 export function createViews() {
   const views = new Map<string, View>();
+  const styles = new Map<string, MarkStyle>();
   return {
+    registerMark(style: MarkStyle) {
+      if (styles.has(style.type.key)) throw Error('duplicate mark style');
+      styles.set(
+        style.type.key,
+        Object.freeze({ ...style, type: Object.freeze({ ...style.type }) }),
+      );
+    },
     register(type: string, view: View) {
       if (views.has(type)) throw Error('duplicate view');
       views.set(type, view);
@@ -19,6 +30,7 @@ export function createViews() {
     mount(runtime: Runtime, root: Ref, surface: HTMLElement) {
       const cleanups = new Set<() => void>();
       let live = true;
+      let staleNotice: HTMLElement | undefined;
       function check() {
         if (!live) throw Error('unmounted editor');
       }
@@ -39,9 +51,17 @@ export function createViews() {
 
         view({
           host,
+          markStyles: () => [...styles.values()],
+          invalidate,
           editor: () => {
             check();
-            return (bound ??= mountedEditor(runtime.editor(ref), check, onClose));
+            return (bound ??= mountedEditor(
+              runtime.editor(ref),
+              check,
+              onClose,
+              invalidate,
+              dispose,
+            ));
           },
           onClose,
           children(role, target) {
@@ -51,8 +71,24 @@ export function createViews() {
         });
         ancestors.delete(key);
       }
-      function dispose() {
+      function invalidate(reason: unknown) {
         if (!live) return;
+        try {
+          dispose();
+        } finally {
+          const alert = surface.ownerDocument.createElement('p');
+          alert.setAttribute('role', 'alert');
+          alert.textContent = 'Editor view is stale. Reopen it to recover. ' + String(reason);
+          staleNotice = alert;
+          surface.replaceChildren(alert);
+        }
+      }
+      function dispose() {
+        if (!live) {
+          staleNotice?.remove();
+          staleNotice = undefined;
+          return;
+        }
         live = false;
         const failures: unknown[] = [];
         for (const fn of [...cleanups].reverse()) {
@@ -83,9 +119,40 @@ function mountedEditor(
   editor: Editor,
   check: () => void,
   onClose: (cleanup: () => void) => () => void,
+  invalidate: (reason: unknown) => void,
+  dispose: () => void,
 ): Editor {
+  function failure(handler?: (reason: unknown) => void) {
+    return (reason: unknown) => {
+      try {
+        handler?.(reason);
+      } finally {
+        invalidate(reason);
+      }
+    };
+  }
+  function closing(handler?: () => void) {
+    return () => {
+      try {
+        handler?.();
+      } finally {
+        dispose();
+      }
+    };
+  }
+  function track(off: () => void) {
+    const forget = onClose(off);
+    return () => {
+      forget();
+      off();
+    };
+  }
   return Object.freeze<Editor>({
     target: editor.target,
+    get publishing() {
+      check();
+      return editor.publishing;
+    },
     get revision() {
       check();
       return editor.revision;
@@ -93,6 +160,14 @@ function mountedEditor(
     get dirty() {
       check();
       return editor.dirty;
+    },
+    get length() {
+      check();
+      return editor.length;
+    },
+    readRange(a, b) {
+      check();
+      return editor.readRange(a, b);
     },
     read() {
       check();
@@ -118,14 +193,13 @@ function mountedEditor(
       check();
       return editor.dispatch(cmd, base);
     },
-    subscribe(fn, closed) {
+    subscribe(fn, closed, fail) {
       check();
-      const off = editor.subscribe(fn, closed);
-      const forget = onClose(off);
-      return () => {
-        forget();
-        off();
-      };
+      return track(editor.subscribe(fn, closing(closed), failure(fail)));
+    },
+    subscribeOwner(field, fn, closed, fail) {
+      check();
+      return track(editor.subscribeOwner(field, fn, closing(closed), failure(fail)));
     },
   });
 }

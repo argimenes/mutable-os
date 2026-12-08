@@ -39,7 +39,15 @@ export function bindInput(
     };
   }
   function select(anchor: number, head: number) {
-    window.getSelection()?.setBaseAndExtent(node, anchor, node, head);
+    const selection = window.getSelection();
+    if (
+      selection?.anchorNode === node &&
+      selection.focusNode === node &&
+      selection.anchorOffset === anchor &&
+      selection.focusOffset === head
+    )
+      return;
+    selection?.setBaseAndExtent(node, anchor, node, head);
   }
   function replace(a: number, b: number, text: string, base = editor.revision) {
     local = true;
@@ -195,7 +203,9 @@ export function bindInput(
   return {
     apply,
     selected,
-    get composing() { return composing; },
+    get composing() {
+      return composing;
+    },
     dispose() {
       live = false;
       events.abort();

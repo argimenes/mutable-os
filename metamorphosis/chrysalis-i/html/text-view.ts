@@ -6,7 +6,7 @@ export interface MarkStyle {
   type: AnnotationType;
   highlight: string;
 }
-export function mountText(port: ViewPort, styles: readonly MarkStyle[]) {
+export function mountText(port: ViewPort, styles: readonly MarkStyle[] = port.markStyles()) {
   const editor = port.editor(),
     initial = editor.read();
   const article = document.createElement('section');
@@ -49,7 +49,7 @@ export function mountText(port: ViewPort, styles: readonly MarkStyle[]) {
   const formats = new Map(styles.map((style) => [style.type.key, style]));
   const rows = new Map<
     number,
-    { row: HTMLLIElement; caption: HTMLElement; range: Range; group?: Highlight }
+    { row: HTMLLIElement; caption: Text; range: Range; group?: Highlight }
   >();
   function project(mark: Mark) {
     let entry = rows.get(mark.id);
@@ -58,14 +58,16 @@ export function mountText(port: ViewPort, styles: readonly MarkStyle[]) {
       const row = document.createElement('li'),
         range = new Range();
       row.dataset.id = String(mark.id);
-      const caption = document.createElement('span'),
+      const caption = document.createTextNode(''),
         removeButton = document.createElement('button');
       removeButton.textContent = 'Remove';
       removeButton.setAttribute(
         'aria-label',
         'Remove ' + (style?.type.label ?? mark.type) + ' range ' + mark.id,
       );
-      row.append(caption, removeButton);
+      const label = document.createElement('span');
+      label.append(caption);
+      row.append(label, removeButton);
       if (
         !list.lastElementChild ||
         Number((list.lastElementChild as HTMLElement).dataset.id) < mark.id
@@ -97,7 +99,7 @@ export function mountText(port: ViewPort, styles: readonly MarkStyle[]) {
     if (entry.range.endContainer !== node || entry.range.endOffset !== end)
       entry.range.setEnd(node, end);
     const label = (style?.type.label ?? mark.type) + ' · [' + mark.start + ', ' + mark.end + ')';
-    if (entry.caption.textContent !== label) entry.caption.textContent = label;
+    if (entry.caption.data !== label) entry.caption.data = label;
   }
   function remove(id: number) {
     const entry = rows.get(id);
@@ -166,9 +168,16 @@ export function mountText(port: ViewPort, styles: readonly MarkStyle[]) {
       else if (change.before) pending.set(change.before.id, undefined);
     }
     for (const mark of delta.touched) pending.set(mark.id, mark);
-    if (pending.size && frame === undefined) frame = requestAnimationFrame(flush);
-    showState();
+    if (pending.size && frame === undefined)
+      frame = requestAnimationFrame(() => {
+        try {
+          flush();
+        } catch (reason) {
+          port.invalidate(reason);
+        }
+      });
   });
+  editor.subscribeOwner('revision', showState);
   port.onClose(() => {
     if (frame !== undefined) cancelAnimationFrame(frame);
     pending.clear();

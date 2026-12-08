@@ -3,7 +3,7 @@ import { mountText, type createViews } from '../html.ts';
 import { types } from './foundation.ts';
 
 export function installFoundationViews(
-  views: Pick<ReturnType<typeof createViews>, 'register'>,
+  views: Pick<ReturnType<typeof createViews>, 'register' | 'registerMark'>,
   registry: Pick<Registry, 'annotation'>,
 ) {
   views.register(types.workspace, (p) => p.children('window', p.host));
@@ -18,10 +18,7 @@ export function installFoundationViews(
   });
   views.register(types.application, (p) => p.children('opens', p.host));
   views.register(types.document, (p) => p.children('content', p.host));
-  views.register(types.text, (p) =>
-    mountText(p, [
-      { type: registry.annotation(types.red), highlight: 'trial-red' },
-      { type: registry.annotation(types.blue), highlight: 'trial-blue' },
-    ]),
-  );
+  views.registerMark({ type: registry.annotation(types.red), highlight: 'trial-red' });
+  views.registerMark({ type: registry.annotation(types.blue), highlight: 'trial-blue' });
+  views.register(types.text, (p) => mountText(p));
 }

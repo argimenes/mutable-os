@@ -66,3 +66,37 @@ test('semantic SDK and all registered foundation types compile without DOM or No
     errors.map((d) => ts.flattenDiagnosticMessageText(d.messageText, '\n')).join('\n'),
   );
 });
+
+test('Solid fixture and independent browser workload import only public host and semantic entries', () => {
+  for (const file of ['qualification/i1c/hybrid.mjs', 'qualification/i1c/browser-fixture.mjs']) {
+    const source = ts.createSourceFile(
+      file,
+      fs.readFileSync(path.join(root, file), 'utf8'),
+      ts.ScriptTarget.Latest,
+      true,
+    );
+    function visit(node) {
+      const dynamic =
+        ts.isCallExpression(node) &&
+        (node.expression.kind === ts.SyntaxKind.ImportKeyword ||
+          node.expression.getText(source) === 'require');
+      const spec = dynamic ? node.arguments[0] : node.moduleSpecifier;
+      if (spec || dynamic)
+        assert(
+          spec &&
+            ts.isStringLiteral(spec) &&
+            [
+              'solid-js',
+              'solid-js/web',
+              '@metamorphosis/chrysalis-i1',
+              '@metamorphosis/chrysalis-i1/html',
+              '@metamorphosis/chrysalis-i1/foundation',
+              '@metamorphosis/chrysalis-i1/foundation/html',
+            ].includes(spec.text),
+          file,
+        );
+      ts.forEachChild(node, visit);
+    }
+    visit(source);
+  }
+});

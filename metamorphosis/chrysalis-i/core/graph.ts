@@ -1,4 +1,5 @@
 import type {
+  Diagnostics,
   Block,
   BlockType,
   Editor,
@@ -66,6 +67,19 @@ export function createRuntime(registry: Registry, graph: Graph): Runtime {
     deliveries: 0,
     listenerFailures: 0,
   };
+  const detail: Diagnostics = {
+    coordinateSteps: 0,
+    pairWrites: 0,
+    chunksMade: 0,
+    unitsIndexed: 0,
+    directoryWrites: 0,
+    lookups: 0,
+    unitsJoined: 0,
+    historyUnits: 0,
+    ownerDeliveries: 0,
+    eligibleBlockListeners: 0,
+    eligibleOwnerListeners: 0,
+  };
   let closed = false;
   function lookup(ref: Ref) {
     if (closed) throw Error('disposed runtime');
@@ -119,7 +133,7 @@ export function createRuntime(registry: Registry, graph: Graph): Runtime {
     if (node.text === undefined) continue;
     let writer = writers.get(node.ref.owner);
     if (!writer) {
-      writer = new DocumentWriter(registry, work);
+      writer = new DocumentWriter(registry, work, detail);
       writers.set(node.ref.owner, writer);
     }
     node.editor = writer.bind(node.ref, node.text);
@@ -133,8 +147,12 @@ export function createRuntime(registry: Registry, graph: Graph): Runtime {
       if (!editor) throw Error('target lacks text capability');
       return editor;
     },
+    diagnostics: () => ({ ...detail }),
     work: () => ({ ...work }),
     dispose() {
+      if (closed) return;
+      for (const writer of writers.values())
+        if (writer.busy) throw Error('cannot dispose during admission or publication');
       closed = true;
       for (const writer of writers.values()) writer.dispose();
       writers.clear();

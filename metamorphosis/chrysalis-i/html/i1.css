@@ -112,3 +112,6 @@ li button {
   padding: 0.13rem 0.4rem;
   font-size: 0.76rem;
 }
+
+::highlight(example-name) { background-color: #ffe9a4; }
+#solid-host { padding: 1.25rem; }
