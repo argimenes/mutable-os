@@ -167,6 +167,12 @@ try {
   );
   assert.equal((await page.request.post(base + '/api/atlas')).status(), 405);
   await go('metamorphosis/specifications/chrysalis-i/README.md');
+  const trialPopup = page.waitForEvent('popup');
+  await page.getByRole('link', { name: 'Open the authorised I1 trial editor' }).click();
+  const trial = await trialPopup;
+  await trial.getByRole('textbox', { name: 'Passage' }).waitFor();
+  assert.equal(await trial.locator('.flow').textContent(), 'The marginal note crosses the fold.');
+  await trial.close();
   const prototypePage = page.waitForEvent('popup');
   await page.getByRole('link', { name: 'Open the two interactive text prototypes' }).click();
   const demo = await prototypePage;

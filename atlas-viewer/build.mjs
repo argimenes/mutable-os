@@ -5,7 +5,8 @@ import { fileURLToPath } from 'node:url';
 process.chdir(fileURLToPath(new URL('.', import.meta.url)));
 await mkdir('dist', { recursive: true });
 await build({
-  entryPoints: { main: 'src/main.jsx', 'prototypes/chrysalis': 'prototypes/chrysalis.js' },
+  entryPoints: { main: 'src/main.jsx', 'prototypes/chrysalis': 'prototypes/chrysalis.js',
+    'prototypes/i1': '../metamorphosis/chrysalis-i/html/demo.ts' },
   nodePaths: [path.resolve('node_modules')],
   bundle: true,
   format: 'esm',
@@ -20,6 +21,8 @@ await build({
   logLevel: 'warning',
 });
 await Promise.all([
+  copyFile('../metamorphosis/chrysalis-i/html/i1.html', 'dist/prototypes/i1.html'),
+  copyFile('../metamorphosis/chrysalis-i/html/i1.css', 'dist/prototypes/i1.css'),
   copyFile('prototypes/chrysalis.html', 'dist/prototypes/chrysalis.html'),
   copyFile('prototypes/chrysalis.css', 'dist/prototypes/chrysalis.css'),
   copyFile('index.html', 'dist/index.html'),

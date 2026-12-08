@@ -27,6 +27,8 @@ At the audited revision, identify each built-in extension in I1 and its third-pa
 
 Where practicable, automate import and dependency checks and exercise the same operation through built-in and third-party callers. Include a rejected mutation and verify that both paths leave the owner's state intact. Record any bypass or missing capability against the contract. Direct calls from the owner's admitted edit to its private splice and range-maintenance functions satisfy the boundary. [Governing principle](../../constitution/principles.md#extensibility-boundary-integrity)
 
+The authorised I1 trial records its implemented source paths, conformance tests and measured limitations in the [source audit](../../chrysalis-i/REVIEW.md). Further increments retain their own authorisation gate.
+
 ## Completion evidence for an implemented incarnation
 
 - **Product.** A reviewer enters a Workspace, writes and annotates a multiline passage, formats a heading, moves and resizes its Window, explicitly saves the Document and Workspace, quits and reopens. Compare authored ranges, visible placement, heading, bounds, colour and text. Repeat with a missing file and recover its original reference.

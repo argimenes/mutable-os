@@ -1,0 +1,19 @@
+{
+  "name": "@metamorphosis/chrysalis-i1",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.ts",
+    "./foundation": "./extensions/foundation.ts",
+    "./html": "./html.ts",
+    "./foundation/html": "./extensions/foundation-html.ts"
+  },
+  "scripts": {
+    "check": "tsc -p tsconfig.json",
+    "test": "node --experimental-strip-types --test test/*.test.mjs",
+    "bench": "node --expose-gc --experimental-strip-types test/benchmark.mjs",
+    "build": "npm --prefix ../../atlas-viewer run build",
+    "start": "npm --prefix ../../atlas-viewer start",
+    "test:browser": "npm run build && node test/browser.mjs"
+  }
+}

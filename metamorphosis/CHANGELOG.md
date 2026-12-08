@@ -1,5 +1,9 @@
 # Metamorphosis file changelog
 
+## I1 trial implementation
+
+Added the clean-room headless editor, the five registered foundational Blocks and a runnable Atlas editor. The [source review](chrysalis-i/REVIEW.md) traces command admission, local range maintenance, incremental delivery and extension boundaries. [Measured results](chrysalis-i/PERFORMANCE.md)
+
 ## SemanticInput
 
 Recorded CI-F33 for a compact host of the registered Standoff editor. The assessment defines transient Document lifetime, portable service attachments, field admission and authored value exchange. CX17 records the future standalone form and twenty-field qualification. [Assessment](specifications/chrysalis-i/semantic-input.md)

@@ -1,0 +1,114 @@
+:root {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  color: #232a29;
+  background: #f2f1ea;
+  color-scheme: light;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  padding: clamp(20px, 6vw, 80px);
+}
+main {
+  max-width: 54rem;
+  margin: auto;
+}
+header a {
+  color: #285851;
+}
+h1 {
+  font:
+    normal clamp(3rem, 7vw, 5rem) / 1 Georgia,
+    serif;
+  letter-spacing: -0.05em;
+  margin: 2rem 0 1rem;
+}
+p {
+  line-height: 1.6;
+}
+header {
+  margin-bottom: 2rem;
+}
+.window {
+  background: #fffef9;
+  border: 1px solid #b7bcb4;
+  border-radius: 0.65rem;
+  overflow: hidden;
+}
+h2 {
+  margin: 0;
+  font-size: 1rem;
+  background: #234942;
+  color: white;
+  padding: 1rem 1.5rem;
+}
+.window section {
+  padding: 1.5rem;
+}
+.tools {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+button {
+  background: #f7f6f0;
+  border: 1px solid #9caaa2;
+  border-radius: 0.3rem;
+  padding: 0.4rem 0.8rem;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.flow {
+  margin: 1rem 0;
+  padding: 1rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  min-height: 8rem;
+  border: 1px solid #a5b2a9;
+  border-radius: 0.3rem;
+  font:
+    1.6rem/1.65 Georgia,
+    serif;
+  caret-color: #182d27;
+}
+.flow:focus-visible,
+button:focus-visible {
+  outline: 2px solid #31685c;
+  outline-offset: 2px;
+}
+h3 {
+  font-size: 1rem;
+}
+ul {
+  padding-left: 1.3rem;
+  line-height: 1.7;
+}
+output {
+  display: block;
+  border-top: 1px solid #d9ddd5;
+  padding-top: 0.8rem;
+  font-size: 0.88rem;
+}
+::highlight(trial-red) {
+  background-color: #ffd7d4;
+  text-decoration: underline #9c292a;
+}
+::highlight(trial-blue) {
+  color: #174d92;
+  text-decoration: underline #174d92;
+}
+.trial-red {
+  color: #962f31;
+}
+.trial-blue {
+  color: #174d92;
+}
+
+li button {
+  margin-left: 0.8rem;
+  padding: 0.13rem 0.4rem;
+  font-size: 0.76rem;
+}

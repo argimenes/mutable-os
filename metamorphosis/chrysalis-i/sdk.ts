@@ -1,0 +1,109 @@
+// Contracts shared by built-in and independently registered types.
+export interface Ref {
+  readonly owner: string;
+  readonly id: string;
+}
+export interface Role {
+  readonly name: string;
+  readonly end: 'subject' | 'object';
+  readonly kind: 'owned' | 'reference';
+  readonly peer: string; // required capability on the other end
+  readonly min: number;
+  readonly max: number;
+}
+export interface BlockType {
+  readonly key: string;
+  readonly capabilities: readonly string[];
+  readonly roles: readonly Role[];
+}
+export interface AnnotationType {
+  readonly key: string;
+  readonly label: string;
+  readonly includeStart: boolean;
+  readonly includeEnd: boolean;
+}
+export interface Batch {
+  blocks?: readonly BlockType[];
+  annotations?: readonly AnnotationType[];
+}
+export interface Registry {
+  install(batch: Batch): void;
+  block(key: string): BlockType;
+  annotation(key: string): AnnotationType;
+}
+export interface Block extends Ref {
+  readonly type: string;
+  readonly text?: string;
+}
+export interface Edge {
+  readonly from: Ref;
+  readonly to: Ref;
+  readonly role: string;
+}
+export interface Graph {
+  blocks: readonly Block[];
+  edges: readonly Edge[];
+}
+export interface Mark {
+  readonly id: number;
+  readonly segment: number;
+  readonly type: string;
+  readonly start: number;
+  readonly end: number;
+}
+export interface MarkChange {
+  readonly before?: Mark;
+  readonly after?: Mark;
+}
+export interface Splice {
+  readonly at: number; // scalar gap
+  readonly unit: number; // corresponding UTF-16 gap in the preimage
+  readonly removed: string;
+  readonly inserted: string;
+}
+export interface Delta {
+  readonly target: Ref;
+  readonly revision: number;
+  readonly dirty: boolean;
+  readonly splice?: Splice;
+  readonly touched: readonly Mark[]; // unchanged logical gaps whose native anchors may have moved
+  readonly marks: readonly MarkChange[];
+}
+export type Command =
+  | { kind: 'replace'; start: number; end: number; text: string }
+  | { kind: 'annotate'; start: number; end: number; type: string }
+  | { kind: 'remove'; id: number }
+  | { kind: 'undo' | 'redo' };
+export interface Receipt {
+  readonly revision: number;
+  readonly changed: boolean;
+}
+export interface Editor {
+  readonly target: Ref;
+  readonly revision: number; // owner version
+  readonly dirty: boolean;
+  read(): string;
+  marks(): readonly Mark[];
+  intersect(start: number, end: number): readonly Mark[];
+  scalarAt(unit: number): number;
+  unitAt(scalar: number): number;
+  dispatch(command: Command, expectedRevision: number): Receipt;
+  subscribe(receive: (delta: Delta) => void, onOwnerClose?: () => void): () => void;
+}
+export interface Runtime {
+  type(ref: Ref): string;
+  targets(ref: Ref, role: string): readonly Ref[];
+  editor(ref: Ref): Editor;
+  dispose(): void;
+  work(): Readonly<Work>;
+}
+export interface Work {
+  blockReads: number;
+  textReads: number;
+  markReads: number;
+  segmentVisits: number;
+  changedSegments: number;
+  transactions: number;
+  deliveries: number;
+  listenerFailures: number;
+}

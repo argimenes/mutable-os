@@ -138,10 +138,16 @@ export function DocumentReader({
     article = useRef(null);
   const restore = useReadingPosition(scroll, target, pane, true);
   useEffect(() => {
-    // This reviewed fixture has an executable Atlas build alongside its source.
-    for (const link of article.current.querySelectorAll('a[data-file="atlas-viewer/prototypes/chrysalis.html"]')) {
+    // Only reviewed local trials have an executable build.
+    const trials = new Map([
+      ['atlas-viewer/prototypes/chrysalis.html', '/prototypes/chrysalis.html'],
+      ['metamorphosis/chrysalis-i/html/i1.html', '/prototypes/i1.html'],
+    ]);
+    for (const link of article.current.querySelectorAll('a[data-file]')) {
+      const href = trials.get(link.dataset.file);
+      if (!href) continue;
       link.removeAttribute('data-file');
-      link.href = '/prototypes/chrysalis.html';
+      link.href = href;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
     }
