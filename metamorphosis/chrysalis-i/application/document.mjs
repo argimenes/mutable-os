@@ -119,6 +119,9 @@ export function reconstruct(registry, file, unsaved) {
     const pos = runtime.parent(ref);
     return relation(id, 'owned', pos.role, pos.parent.id, owner, ref.id);
   }
+  // Manual save boundary. Merge current membership, text and ranges into the
+  // admitted wire records so authored IDs and opaque payload fields survive.
+  // Full traversal and serialisation belong here, outside writer notification.
   function capture() {
     const standoff = [];
     const groups = new Map();

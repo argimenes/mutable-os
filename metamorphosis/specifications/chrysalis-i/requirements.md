@@ -82,3 +82,7 @@ Design-only extensions to F24 include supplementary presentation and other input
 | CI-X03 · X | Full visual bidi editing, distributed multi-owner atomic commits and wholesale legacy file conversion need separate qualification. Preserve logical order and unsupported files through the specified recovery paths. |
 
 The product gate combines F01, F06–F13 and F17–F19 in one cold-restart editing journey. The architecture gate combines F02–F05, F14–F16 and N01–N05 with stale, cancelled and failed operations. Extension viability requires F20 and N06 with a module outside the first-party library. Each gate requires construction evidence in a later authorised increment.
+
+## CI-N06 across subsequent increments
+
+For each increment, an incoming developer must be able to trace the change from public contract to owner, named units, mutation boundary, publication and release. Qualify this with a repository-only walkthrough and an applicable regression oracle. [Engineering standard](../../constitution/human-legibility.md)

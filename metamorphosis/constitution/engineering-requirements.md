@@ -8,3 +8,5 @@
 6. **Readability.** Name the input owner, data owner and output consumer. Prefer small cohesive operations, explicit inputs, simple control flow and independently testable boundaries. Review every extra registry, subscription and service for a demonstrated caller and cleanup path.
 
 These are constraints for eventual engineering. The original Speedy geometry pass is a design reference. The current renderer has a different measurement path. [Repository conventions](../../AGENTS.md) · [Geometry investigation](../atlas/microarchitecture/rendering.md)
+
+Apply the [Human Legibility Engineering Standard](human-legibility.md) to implementation, extensions, experiments and qualification code. Keep rationale at the decision site and verify its claimed invariants.

@@ -3,6 +3,16 @@ import type { Diagnostics } from '../sdk.ts';
 // A gap has two possible referents: the scalar on its left or on its right
 // (including the start/end sentinels). Sorting left before right makes an
 // insertion a translation of a single suffix, even at a shared boundary.
+// An even key refers left and an odd key refers right at the same scalar gap.
+// The two sets identify Properties using this handle as their start or end.
+// Moving a page base translates every member without replacing those handles.
+// The half split leaves space for growth. Waiting until a quarter remains
+// before merging avoids ping-pong on alternating edits. These inherited
+// packing parameters have no recorded per-constant calibration.
+const PAGE_CAPACITY = 128;
+const SPLIT_AT = PAGE_CAPACITY / 2;
+const MERGE_BELOW = PAGE_CAPACITY / 4;
+
 export interface Anchor {
   page: Page;
   offset: number;
@@ -61,8 +71,8 @@ export class Anchors {
       this.#work.liveAnchors++;
       this.#work.anchorIndexSteps += page.items.length - i + 1;
       page.items.splice(i, 0, handle);
-      if (page.items.length > 128) {
-        const next = { base: page.base, items: page.items.splice(64) };
+      if (page.items.length > PAGE_CAPACITY) {
+        const next = { base: page.base, items: page.items.splice(SPLIT_AT) };
         for (const h of next.items) h.page = next;
         this.#work.anchorIndexSteps += next.items.length + pages.length - p;
         pages.splice(p + 1, 0, next);
@@ -86,12 +96,13 @@ export class Anchors {
       page.items.splice(i, 1);
       // Keep an alternating pattern of deletions from leaving a directory
       // containing a single handle per page.
-      if (page.items.length < 32 && this.#pages.length > 1) {
+      if (page.items.length < MERGE_BELOW && this.#pages.length > 1) {
         const p = this.#page(key(page.items[0]));
-        const left = p && this.#pages[p - 1].items.length <= 96 ? p - 1 : p;
+        // Prefer the left sibling when it can accommodate a quarter page.
+        const left = p && this.#pages[p - 1].items.length <= PAGE_CAPACITY - MERGE_BELOW ? p - 1 : p;
         const first = this.#pages[left],
           next = this.#pages[left + 1];
-        if (next && first.items.length + next.items.length <= 128) {
+        if (next && first.items.length + next.items.length <= PAGE_CAPACITY) {
           for (const h of next.items) {
             h.offset += next.base - first.base;
             h.page = first;

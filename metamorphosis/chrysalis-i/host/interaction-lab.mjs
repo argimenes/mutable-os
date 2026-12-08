@@ -226,6 +226,8 @@ export function interactionLab(notice) {
     };
     panels.set(element, panel);
     popups.add(panel);
+    // The mode frame owns the panel. Closing it first ends requests and
+    // temporary ranges, then releases the DOM and conditionally restores focus.
     const close = gateway.enter(panel, kind, panel, (reason) => {
       const ownedFocus = element.contains(document.activeElement);
       end.abort();
@@ -243,6 +245,8 @@ export function interactionLab(notice) {
     panel.resultMenu = (event) => {
       const row = rows()[Number(event.target.closest('[data-result]')?.dataset.result ?? active())];
       if (!row || !toolCapture) return;
+      // A result menu may remain visible while the query changes. Keep its
+      // original invocation and candidate lifetime together through acceptance.
       const captured = toolCapture,
         candidateLifetime = resultLifetime;
       const section = document.createElement('div');

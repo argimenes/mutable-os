@@ -109,6 +109,8 @@ export function inputGateway<P extends { gesture: string }, S = object>(): Input
     return result;
   }
   function route(packet: P, scope: S, fallback?: (p: P, s: S) => Disposition) {
+    // First decisive participant owns this packet. A suspended parent stays
+    // on its stack but receives no fallback when its child delegates.
     const global = stacks.get(null)?.at(-1);
     if (global && scope !== null) {
       const result = decision(global.provider.handle(packet, global.context));
@@ -165,6 +167,8 @@ export function lookupRegistry<C>(): LookupRegistry<C> {
             return;
           }
           request = new AbortController();
+          // Superseding a search, closing its scope or withdrawing its provider
+          // expires this particular result, even if lookup ignores cancellation.
           const lifetime = AbortSignal.any([request.signal, signal, provider.lifetime.signal]);
           function withdrawn() {
             cancel();

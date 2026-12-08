@@ -53,20 +53,25 @@ const grid: NavigationPolicy = {
     const index = cells.findIndex((r) => r.id === child.id);
     const row = Math.floor(index / columns),
       col = index % columns;
-    const next =
-      direction === 'left'
-        ? col
-          ? index - 1
-          : -1
-        : direction === 'right'
-          ? col + 1 < columns
-            ? index + 1
-            : -1
-          : direction === 'up'
-            ? row
-              ? index - columns
-              : -1
-            : index + columns;
+    // Horizontal steps stop at row edges. A vertical step can land beyond
+    // the final partial row, in which case the same absence check stops it.
+    let next: number;
+    switch (direction) {
+      case 'left':
+        if (!col) return 'stop';
+        next = index - 1;
+        break;
+      case 'right':
+        if (!(col + 1 < columns)) return 'stop';
+        next = index + 1;
+        break;
+      case 'up':
+        if (!row) return 'stop';
+        next = index - columns;
+        break;
+      default:
+        next = index + columns;
+    }
     return cells[next] ? [cells[next]] : 'stop';
   },
 };

@@ -17,6 +17,9 @@ function mapUnit(gap: number, at: number, removed: number, inserted: number) {
 }
 // All DOM/native input translation lives at the occurrence. One Text node lets
 // the browser shape runs, maintain bidi order and supply grapheme deletion ranges.
+// One mounted occurrence owns this native selection and composition session.
+// Convert native UTF-16 offsets at the command boundary. The Document writer
+// owns committed text and history across all occurrences.
 export function bindInput(
   surface: HTMLElement,
   node: Text,

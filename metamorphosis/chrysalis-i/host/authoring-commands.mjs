@@ -58,6 +58,8 @@ function outdent(ctx, group) {
   const outer = ctx.parent(enclosing).parent;
   let at = index(ctx.targets(outer, 'items'), enclosing) + 1;
   for (const child of group.selected) place(plan, child.id, outer.id, 'items', at++);
+  // Siblings following the promoted group must still read after that group
+  // and before the next outer sibling. Nest them under its last item.
   const tail = group.members.slice(group.first + group.selected.length);
   if (tail.length) {
     const dest = sublist(ctx, plan, group.selected.at(-1));

@@ -21,6 +21,9 @@ export interface StoredReceipt {
   token: string;
   durability: string;
 }
+/** read returns the current bytes and opaque token, or absence. replace must
+ * compare the expected token (null for creation) before replacing bytes.
+ * A lost acknowledgement is uncertain and requires read-back before retry. */
 export interface StorageProvider {
   read(key: string): Promise<StoredFile | null | undefined>;
   replace(key: string, expected: string | null, bytes: string): Promise<StoredReceipt>;
@@ -68,6 +71,9 @@ type CommandMetadata = {
 type Preparation<A, P> =
   | { contextual: true; prepare(args: A, state: CommandState, input?: InvocationInput): P }
   | { contextual?: false; prepare(args: A): P };
+/** Extensions prepare a primitive under their declared grant. Preparation sees
+ * read-only context when contextual is enabled. The host checks arguments,
+ * authority, target freshness and registration before admitting the result. */
 export type CommandDefinition<A extends object> = CommandMetadata &
   (
     | ({ action: 'edit' } & Preparation<A, Exclude<Command, { kind: 'undo' | 'redo' }>>)
@@ -110,6 +116,8 @@ export interface DiscoveredCommand
   contributors: readonly string[];
   choices?: readonly { label: string; args: object }[];
 }
+/** Each registration returns its withdrawal. Removing a vocabulary contribution
+ * changes discovery independently of the underlying command implementation. */
 export interface CommandRegistry {
   register<A extends object>(definition: CommandDefinition<A>): () => void;
   contribute(owner: string, key: string, metadata: Vocabulary): () => void;
@@ -119,6 +127,10 @@ export function installMoveCommand(commands: CommandRegistry): void;
 export function installCommands(commands: CommandRegistry, collective?: boolean): void;
 export function commandKey(kind: Command['kind'] | 'move' | 'save'): string;
 export function argumentsOf(properties?: Record<string, AnySchema>): AnySchema;
+/** One client lease on a resident Document. Sibling leases share writer and
+ * history. Keep epoch and revision together for invocation. close expires this
+ * client and releases owned subscriptions. The last client of a dirty Document may need
+ * an explicit discard decision. Save captures its bytes before asynchronous I/O. */
 export interface Resource extends Topology {
   moveChild(parent: Ref, role: string, child: Ref, index: number): Receipt;
   subscribeStructure(
@@ -153,6 +165,9 @@ export interface Resource extends Topology {
     | undefined;
   discover(ref: Ref, filters?: DiscoveryQuery, input?: InvocationInput): DiscoveredCommand[];
   describe(ref?: Ref): CommandDescription[];
+  /** Admission can refuse with an Error carrying code (including invalid,
+   * unsupported, forbidden, stale or inapplicable). Inspect the code before
+   * retrying. Saving returns a promise and may also report a storage failure. */
   dispatch(
     ref: Ref,
     key: string,

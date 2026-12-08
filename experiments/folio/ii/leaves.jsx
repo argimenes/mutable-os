@@ -166,9 +166,26 @@ export function compositionLeaf(publication,metrics){
       const {chars,start,end}=slice();
       const properties=(c.payload.standoffProperties??[]).filter(p=>!p.isDeleted&&p.end>=start&&p.start<end)
         .map(p=>p.annotationId?publication.editor.linkedAnnotations.resolve(p,c.key):p).filter(p=>!p.isDeleted);
-      const cuts=[...new Set([start,end,...properties.flatMap(p=>[Math.max(start,p.start),Math.min(end,p.end+1)])])].sort((a,b)=>a-b);
-      return cuts.slice(1).map((stop,i)=>{const active=properties.filter(p=>p.start<=cuts[i]&&p.end>=cuts[i]),entity=active.find(p=>p.type==='codex/entity-reference');
-        return {text:chars.slice(cuts[i],stop).join(''),entity,highlight:active.find(p=>p.type==='style/highlight')?.value,gloss:active.find(p=>p.type==='mutable/gloss'),bold:active.some(p=>p.type==='style/bold'),italic:active.some(p=>p.type==='style/italics')};
+      // Native Property ends are inclusive. Partition this half-open slice at
+      // every style transition. Each output run becomes one span with one text
+      // child, the DOM shape used by the III reader's Range measurement.
+      const boundaries = new Set([start,end]);
+      for (const property of properties) {
+        boundaries.add(Math.max(start, property.start));
+        boundaries.add(Math.min(end, property.end+1));
+      }
+      const cuts=[...boundaries].sort((a,b)=>a-b);
+      return cuts.slice(1).map((stop,i)=>{
+        const runStart=cuts[i];
+        const active=properties.filter(p=>p.start<=runStart&&p.end>=runStart);
+        return {
+          text:chars.slice(runStart,stop).join(''),
+          entity:active.find(p=>p.type==='codex/entity-reference'),
+          highlight:active.find(p=>p.type==='style/highlight')?.value,
+          gloss:active.find(p=>p.type==='mutable/gloss'),
+          bold:active.some(p=>p.type==='style/bold'),
+          italic:active.some(p=>p.type==='style/italics')
+        };
       });
     });
     let frame;

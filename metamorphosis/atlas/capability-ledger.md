@@ -5,7 +5,7 @@ status: initial-register
 ---
 # Chrysalis Capability Ledger
 
-**TRANSITION · 8 December 2026.** Use this ledger to choose the next consumer that can expose a missing guarantee. **Qualified** applies to the named I1–I3 evidence within the tested scope. **Planned** identifies a future first witness and the test it owes. A historical Mutable implementation supplies design evidence only. Each increment updates the affected rows with the tested revision, reproducible test and any unresolved deficiency. Architectural passports and SDK specifications own the detailed contracts. [Phase gates](../specifications/chrysalis-i/roadmap.md) · [Bilateral qualification policy](../constitution/architectural-leverage.md)
+**TRANSITION · 8 December 2026.** Use this ledger to choose the next consumer that can expose a missing guarantee. **Qualified** applies to the evidence cited for each increment within the tested scope. **Planned** identifies a future first witness and the test it owes. A historical Mutable implementation supplies design evidence only. Each increment updates the affected rows with the tested revision, reproducible test and any unresolved deficiency. Architectural passports and SDK specifications own the detailed contracts. [Phase gates](../specifications/chrysalis-i/roadmap.md) · [Bilateral qualification policy](../constitution/architectural-leverage.md)
 
 | Capability and owner | Public contract, prerequisites and coherence | First witness → later consumers | Status, verification and outstanding limit |
 |---|---|---|---|

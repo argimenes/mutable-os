@@ -165,6 +165,8 @@ export function commandRegistry() {
         throw refusal('invalid', 'Prepared primitive must match the declared action of ' + key);
       if (definitions.get(key) !== cmd || !applicable(cmd, context, plan.kind, input))
         throw refusal('inapplicable', 'Prepared command is unavailable at this target');
+      // Extension preparation can call other code. Check the same registration,
+      // authority and version again at the writer boundary.
       function revalidate() {
         if (!context.permits(action)) throw refusal('forbidden', 'Primitive action unavailable');
         if (expected.epoch !== context.epoch || expected.revision !== context.editor.revision)

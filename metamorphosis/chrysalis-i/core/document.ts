@@ -18,6 +18,13 @@ import { Channel } from './subscriptions.ts';
 import { TextBuffer } from './text-buffer.ts';
 import { Properties } from './properties.ts';
 
+// Host typing groups can merge adjacent insertions during this time window.
+// Finite-history owners also cap retained UTF-16 payload and Property preimages.
+// These are existing interaction and retention policies, not engine limits.
+const TYPING_GROUP_WINDOW_MS = 750;
+const HISTORY_UNIT_BUDGET = 4_000_000;
+const HISTORY_PROPERTY_CHANGE_BUDGET = 65_536;
+
 interface TextState {
   active: boolean;
   ref: Ref;
@@ -423,13 +430,13 @@ export class DocumentWriter {
   }
   #planReplacement(state: TextState, cmd: Extract<Command, { kind: 'replace' }>) {
     const { start, end, text } = cmd;
-    const a = state.buffer.unit(start);
+    const startUnit = state.buffer.unit(start);
     const removed = state.buffer.slice(start, end);
     if (removed !== text) {
       const prepared = state.buffer.prepare(start, end, text);
       const splice: Splice = {
         at: start,
-        unit: a,
+        unit: startUnit,
         removed,
         inserted: text,
         removedScalars: end - start,
@@ -438,23 +445,10 @@ export class DocumentWriter {
       return { edit: { state, splice, properties: state.properties.plan(splice) }, prepared };
     }
   }
-  #commit(
-    edit: Edit,
-    kind: Command['kind'] | 'move',
-    prepared?: ReturnType<TextBuffer['prepare']>,
-    origin?: EditOrigin,
-  ) {
-    const wasDirty = this.#dirty();
+  // History tokens identify content states across undo and redo. Revision
+  // counts publications even when replay returns to a previously saved state.
+  #recordHistory(edit: Edit, kind: Command['kind'] | 'move', origin?: EditOrigin) {
     const { state, splice, properties } = edit;
-    if (splice) {
-      const { at, unit, removed, inserted } = splice;
-      const endUnit = unit + removed.length;
-      const coords = prepared ?? state.buffer.prepare(at, state.buffer.scalar(endUnit), inserted);
-
-      coords.install();
-    }
-    if (edit.relationship) edit.relationship.apply();
-    if (!edit.relationship || splice) state.properties.install(properties, splice, this.#policies);
     const units = (splice?.removed.length ?? 0) + (splice?.inserted.length ?? 0);
     if (kind === 'undo') {
       this.#redoUnits += units;
@@ -489,7 +483,7 @@ export class DocumentWriter {
       if (
         typing &&
         typing === this.#group &&
-        Date.now() - this.#lastTyping <= 750 &&
+        Date.now() - this.#lastTyping <= TYPING_GROUP_WINDOW_MS &&
         previous?.state === state &&
         previous.origin?.occurrence === origin?.occurrence &&
         last &&
@@ -512,7 +506,7 @@ export class DocumentWriter {
         this.#past.length > this.#historyLimit ||
         (Number.isFinite(this.#historyLimit) &&
           this.#past.length &&
-          (this.#retainedUnits > 4_000_000 || this.#retainedChanges > 65536))
+          (this.#retainedUnits > HISTORY_UNIT_BUDGET || this.#retainedChanges > HISTORY_PROPERTY_CHANGE_BUDGET))
       ) {
         const old = this.#past.shift()!;
         const size = (old.splice?.removed.length ?? 0) + (old.splice?.inserted.length ?? 0);
@@ -524,6 +518,26 @@ export class DocumentWriter {
     }
     this.#group = typing;
     if (typing) this.#lastTyping = Date.now();
+  }
+  #commit(
+    edit: Edit,
+    kind: Command['kind'] | 'move',
+    prepared?: ReturnType<TextBuffer['prepare']>,
+    origin?: EditOrigin,
+  ) {
+    const wasDirty = this.#dirty();
+    const { state, splice, properties } = edit;
+    if (splice) {
+      const { at, unit, removed, inserted } = splice;
+      const endUnit = unit + removed.length;
+      const bufferChange = prepared ?? state.buffer.prepare(at, state.buffer.scalar(endUnit), inserted);
+
+      bufferChange.install();
+    }
+    if (edit.relationship) edit.relationship.apply();
+    if (!edit.relationship || splice) state.properties.install(properties, splice, this.#policies);
+    // Advance history and the dirty token before any observer can query them.
+    this.#recordHistory(edit, kind, origin);
     this.#work.transactions++;
     this.#work.changedSegments += properties.length;
     if (!Object.isFrozen(properties)) {

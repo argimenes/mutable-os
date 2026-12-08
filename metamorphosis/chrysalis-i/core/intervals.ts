@@ -88,6 +88,8 @@ export class Intervals {
     }
     return [];
   }
+  // Half-open scalar ranges exclude equality at either edge. A subtree whose
+  // greatest end is at the query start cannot contribute a hit.
   intersect(start: number, end: number, hit: (id: number) => void) {
     const work = this.#work;
     function visit(n: Branch) {

@@ -271,6 +271,8 @@ export function createViews(
                   item.element.remove();
                   items.delete(id);
                 }
+              // Finish releasing moved children everywhere before creating new
+              // occurrences. A retained child keeps its wrapper and local state.
               if (change?.phase === 'release') return;
               let before: ChildNode = end;
               for (const child of [...children].reverse()) {

@@ -5,6 +5,12 @@ import { createRegistry, createRuntime, materialiseCells } from '../index.ts';
 import { installFoundation, trialGraph, refs, types } from '../extensions/foundation.ts';
 const now = () => performance.now();
 const rows = [];
+// Keep the historical workload and output fields comparable with I1.
+// Timing discards warm-up. Work counters include every insert/delete/query.
+const WARMUP_CYCLES = 20;
+const TIMED_CYCLES = 100;
+const TOTAL_CYCLES = WARMUP_CYCLES + TIMED_CYCLES;
+const OPERATIONS_PER_CYCLE = 3;
 function timed(fn) {
   const start = now();
   fn();
@@ -61,11 +67,11 @@ for (const size of [1000, 10000, 100000, 1000000]) {
       insert = [],
       del = [],
       query = [];
-    for (let i = 0; i < 120; i++) {
+    for (let i = 0; i < TOTAL_CYCLES; i++) {
       const ins = timed(() => send({ kind: 'replace', start: point, end: point, text: 'Ω' }));
       const rm = timed(() => send({ kind: 'replace', start: point, end: point + 1, text: '' }));
       const read = timed(() => editor.intersect(point, point + 10));
-      if (i >= 20) {
+      if (i >= WARMUP_CYCLES) {
         insert.push(ins);
         del.push(rm);
         query.push(read);
@@ -75,7 +81,7 @@ for (const size of [1000, 10000, 100000, 1000000]) {
     // The insertion and its deletion spare every referent. Only the requested
     // intersection needs to inspect Property records.
     const hits = editor.intersect(point, point + 10).length;
-    assert.equal(visits, 120 * hits);
+    assert.equal(visits, TOTAL_CYCLES * hits);
     assert.equal(editor.read(), text);
     let cellMountMs = null,
       cellInsertMs = null,
@@ -102,7 +108,8 @@ for (const size of [1000, 10000, 100000, 1000000]) {
       insertMs: stats(insert),
       deleteMs: stats(del),
       queryMs: stats(query),
-      segmentVisitsPerEdit: visits / 360,
+      // The published field includes the query as the third operation.
+      segmentVisitsPerEdit: visits / (TOTAL_CYCLES * OPERATIONS_PER_CYCLE),
       residentBytes,
       cellMountMs,
       cellInsertMs,

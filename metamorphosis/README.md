@@ -1,6 +1,8 @@
 # Project Metamorphosis
 
-**Chrysalis · I2 application ready for human evaluation.** The authoritative roadmap allocates each subsequent increment by the capability it establishes. [I1–I9 roadmap](specifications/chrysalis-i/roadmap.md) · [Launch, test and review I2](chrysalis-i/I2.md) · [I1-D baseline](chrysalis-i/DELTA-AND-ANCHORAGE.md).
+**Current milestone · Human Legibility Audit.** Feature development is suspended pending explicit human acceptance. [Audit report](verification/human-legibility/report.md) · [Engineering standard](constitution/human-legibility.md)
+
+**I2 application evaluation record.** The authoritative roadmap allocates each subsequent increment by the capability it establishes. [I1–I9 roadmap](specifications/chrysalis-i/roadmap.md) · [Launch, test and review I2](chrysalis-i/I2.md) · [I1-D baseline](chrysalis-i/DELTA-AND-ANCHORAGE.md).
 
 **Chrysalis I · contract refinement submitted for review.** [Dispositions and traceability](specifications/chrysalis-i/refinement.md) · [Try the two text prototypes](../atlas-viewer/prototypes/chrysalis.html). Follow a selected-text replacement through two independent editors, one Document history and a manual save. [Executive summary, decisions and complete A–J package](specifications/chrysalis-i/README.md).
 

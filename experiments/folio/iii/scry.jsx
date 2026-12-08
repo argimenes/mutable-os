@@ -8,6 +8,10 @@ export async function lookup(body,signal){
   const r=await fetch('/api/folio/entity',{method:'POST',signal,headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
   const v=await r.json();if(!r.ok)throw Error(v.error);return v;
 }
+// Both searches are debounced together. Closing the panel or changing the
+// query expires the prior results. Entity creation uses a separate operation
+// ID so retrying the same name can be recognised by the knowledge service.
+const QUERY_DELAY_MS = 120;
 export function Scry(p){
   const original=p.selection, api=p.api, editor=p.editor;
   const data={entityQuery:original.text.trim(),entityRanges:original.ranges,entityRevision:editor.repository.state.revision};
@@ -33,7 +37,7 @@ export function Scry(p){
       const [resolved,found]=await Promise.all([searchEntities(reader,{query:q,stream,match,scope:'vault'},abort.signal),
         search.searchText({query:q,scope:api.scope(original.ranges[0].nodeKey,'document'),options:{wholeWords:match==='exact'},signal:abort.signal})]);
       abort.signal.throwIfAborted();setEntities(resolved.candidates);setEntity(resolved.candidates[0]);setResults(found.matches.filter(m=>m.capabilities.annotate));setBusy(false);
-    }catch(e){if(!abort.signal.aborted){setError(e.message);setBusy(false);}}},120);
+    }catch(e){if(!abort.signal.aborted){setError(e.message);setBusy(false);}}},QUERY_DELAY_MS);
     onCleanup(()=>{clearTimeout(timer);abort.abort();});
   });
   const cycle=()=>{const fields=['all','name','alias','mention'];session.field(fields[(fields.indexOf(session.state.field)+1)%4]);};
@@ -56,8 +60,20 @@ export function Scry(p){
     try{if(!entity())throw Error('Choose an entity.');editor.textRanges.validate(original.ranges,'cell');
       const groups=[original.ranges,...chosen().map(m=>m.ranges)];
       const linked=p.inventory.state.rows.find(r=>r.id===entity().id)?.ranges??[];
-      const distinct=[...new Map(groups.map(g=>[g.map(r=>r.contentKey+'/'+r.start+'/'+r.end).join(','),g])).values()]
-        .filter(g=>!g.every(r=>linked.some(old=>{const prop=p.property(old);return old.contentKey===r.contentKey&&prop?.start===r.start&&prop.end+1===r.end;})));
+      // Search can return the invoking selection. Collapse repeated range
+      // tuples before checking existing links, preserving group order for undo.
+      const groupsByRange=new Map();
+      for(const group of groups){
+        const key=group.map(range=>range.contentKey+'/'+range.start+'/'+range.end).join(',');
+        groupsByRange.set(key,group);
+      }
+      const alreadyLinked=range=>linked.some(existing=>{
+        const property=p.property(existing);
+        // Native Properties include their last scalar. Snapshots exclude it.
+        return existing.contentKey===range.contentKey &&
+          property?.start===range.start && property.end+1===range.end;
+      });
+      const distinct=[...groupsByRange.values()].filter(group=>!group.every(alreadyLinked));
       for(const group of distinct)editor.textRanges.validate(group,'cell');
       const revision=editor.repository.state.revision;
       if(distinct.length===1)chooseEntity(api,{...data,entityRanges:distinct[0],entityRevision:revision},entity());

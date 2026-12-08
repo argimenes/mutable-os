@@ -58,6 +58,8 @@ export function prepareAssembly(plan: Assembly, store: Store): RelationshipEdit 
     created.set(b.id, n);
     write(n);
   }
+  // Clone each touched role array once. Undo retains the original array and
+  // untouched roles can share it safely throughout staging.
   function sequence(parent: GraphNode, role: string) {
     if (!created.has(parent.ref.id) && !parent.def.movableRoles?.includes(role))
       throw Error('fixed structural boundary');
@@ -81,6 +83,8 @@ export function prepareAssembly(plan: Assembly, store: Store): RelationshipEdit 
     links.parentRole = undefined;
     return { parent: parent.ref, role, index };
   }
+  // Each index addresses the staged sequence after detaching this child,
+  // including the effects of all earlier placements in this assembly.
   for (const placement of plan.place) {
     const child = get(placement.child),
       parent = get(placement.parent);
@@ -142,6 +146,8 @@ export function prepareAssembly(plan: Assembly, store: Store): RelationshipEdit 
     undo: () => install(false),
     publish(revision) {
       for (const n of after.keys()) n.relationshipRevision = revision;
+      // Every old parent must relinquish its occurrence before a new parent
+      // tries to mount the same Block, in either replay direction.
       for (const phase of ['release', 'mount'] as const) {
         for (const [node, roles] of affected) {
           if (forward ? retired.has(node) : created.has(node.ref.id)) continue;

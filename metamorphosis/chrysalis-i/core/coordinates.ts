@@ -44,6 +44,8 @@ export class Coordinates {
     if (!Number.isSafeInteger(unit) || unit < 0 || unit > this.length + this.#pairs.length)
       throw Error('invalid UTF-16 gap');
     const count = lowerBound(this.#pairs, unit, true, this.#work);
+    // The previous supplementary scalar starts at pairs[count-1] + count-1
+    // units. Its very next unit gap lies inside the pair and has no scalar gap.
     if (count && this.#pairs[count - 1] + count === unit) throw Error('inside surrogate pair');
     return unit - count;
   }

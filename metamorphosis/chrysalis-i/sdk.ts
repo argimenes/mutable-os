@@ -57,6 +57,8 @@ export interface Batch {
   blocks?: readonly BlockType[];
   annotations?: readonly AnnotationType[];
 }
+/** Install the complete batch before admitting its instances. Failed admission
+ * leaves previously installed definitions available. Lookups reject unknown keys. */
 export interface Registry {
   install(batch: Batch): void;
   block(key: string): BlockType;
@@ -77,6 +79,8 @@ export interface Graph {
   blocks: readonly Block[];
   edges: readonly Edge[];
 }
+/** Immutable numeric image of a half-open, block-local scalar range. Resolve
+ * the ID again after editing when current positions are required. */
 export interface Mark {
   readonly id: number;
   readonly segment: number;
@@ -106,6 +110,9 @@ export interface Splice {
   readonly removed: string;
   readonly inserted: string;
 }
+/** One accepted writer revision. The splice implies reversible suffix movement.
+ * properties lists exceptions requiring explicit images, including creation and
+ * retirement. A subscriber can resolve exact images during synchronous delivery. */
 export interface Delta {
   readonly target: Ref;
   readonly revision: number;
@@ -144,6 +151,9 @@ export interface OwnerState {
   readonly revision: number;
   readonly dirty: boolean;
 }
+/** A Block-local editing port over its Document writer. Dispatch requires the
+ * current owner revision. read() may assemble the entire Block. Use readRange
+ * for local work. Keep the release function from each subscription. */
 export interface Editor {
   /** This target's accepted delta during synchronous publication. */
   readonly publishing: Delta | undefined;
@@ -176,6 +186,8 @@ export interface Editor {
     onFailure?: (reason: unknown) => void,
   ): () => void;
 }
+/** Document-wide undo history. checkpoint captures the current content token.
+ * Call the returned acknowledgement after the captured version is stored. */
 export interface History {
   readonly oldestUndoableRevision: number | undefined;
   readonly canUndo: boolean;

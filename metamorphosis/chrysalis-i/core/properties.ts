@@ -120,6 +120,8 @@ export class Properties {
     splice: Splice | undefined,
     policies: ReadonlyMap<string, AnnotationType>,
   ) {
+    // Remove old interval entries while their handles still sort under the old
+    // keys. Detach only endpoints whose referent cannot survive the splice.
     for (const c of changes) {
       if (c.kind === 'created') continue;
       const e = this.#records.get(c.before.id)!;
@@ -132,11 +134,14 @@ export class Properties {
       }
       if (c.kind === 'retired') this.#records.delete(e.id);
     }
+    // The remaining handles preserve order. One suffix translation keeps both
+    // the ID table and the interval maxima valid for unchanged Properties.
     if (splice)
       this.#anchors.shift(
         2 * (splice.at + splice.removedScalars) + 1,
         2 * (splice.insertedScalars - splice.removedScalars),
       );
+    // Attach the exceptions in post-edit coordinates before publication.
     for (const c of changes) {
       if (c.kind === 'retired') continue;
       const m = c.after,

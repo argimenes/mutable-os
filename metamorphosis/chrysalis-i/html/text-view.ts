@@ -87,6 +87,8 @@ export function mountText(
     captions.reset(marks);
     captionsDirty = false;
   }
+  // One frame repairs live DOM range endpoints and inspector membership.
+  // The accepted text patch itself happens synchronously in input.apply.
   function flush() {
     frame = undefined;
     if (input.composing) return;

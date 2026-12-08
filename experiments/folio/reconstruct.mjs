@@ -26,6 +26,9 @@ function inside(box, item) {
   const x = item.x + item.width / 2, y = item.y + item.height / 2;
   return x >= box.x-1 && x <= box.x+box.width+1 && y >= box.y-1 && y <= box.y+box.height+1;
 }
+// First honour parser membership, assigning each source item only once.
+// Recover an unclaimed item into a table only when exactly one table contains
+// its centre. Keep ambiguous items separate so their origin stays inspectable.
 function assignItems(page) {
   const claimed = new Set();
   const groups = page.blocks.map((block,index) => {

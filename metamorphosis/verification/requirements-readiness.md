@@ -44,3 +44,7 @@ status: submitted-for-review
 | During construction qualification | Select resident sequence representation, scheduler implementation, renderer, model, metric, index format and budgets from measured workloads. | Compare full lifecycle costs at constant correctness and source fidelity. Require the consolidated structure review and separate human implementation authorisation first. |
 
 [Consolidated review report](../progress/phase-reports/EXTENSION_FIRST_ARCHITECTURAL_REVIEW_REPORT.md) · [Audit dispositions](../atlas/extension-first-audit.md)
+
+## Human legibility at qualification
+
+Record a maintainer walkthrough alongside the behavioural result. Identify assumptions, failure boundaries and allocation or index work. Return unexplained mechanisms for revision. Preserve unsuccessful checks and unresolved calibration questions in the qualification record. [Review exercise](../constitution/human-legibility.md)

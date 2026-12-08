@@ -25,6 +25,8 @@ function resetCompact() {
 function showCells() {
   const ranges = cells.properties();
   const scalars = Array.from(cells.text());
+  // This historical Cell model stores inclusive last-scalar indices. Add one
+  // when partitioning display spans, which use half-open slice boundaries.
   const cuts = new Set([0, scalars.length]);
   for (const range of ranges) {
     cuts.add(range.start);

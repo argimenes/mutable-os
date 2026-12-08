@@ -5,6 +5,8 @@ status: authoritative-roadmap
 ---
 # J · Chrysalis development roadmap
 
+**Current gate.** The Human Legibility Audit suspends feature development until explicit human acceptance. [Review package](../../verification/human-legibility/report.md)
+
 **8 December 2026.** I1, including I1-C and I1-D, is complete. The managerial directive adopts Development Through Architectural Leverage for subsequent increments. The reviewed I2 implementation is the I3 development baseline. I3 construction was authorised and the laboratory is ready for interactive evaluation. [Launch and qualification record](../../chrysalis-i/I2.md) I7–I9 are a provisional sequence. The original A–I specifications retain their outcome IDs and detailed acceptance examples. This page governs sequencing. [I1 qualification record](../../chrysalis-i/DELTA-AND-ANCHORAGE.md) · [Allocation matrix](allocation.md) · [I2 review brief](i2-brief.md)
 
 A phase establishes a public capability, qualifies it through a representative consumer, and records what an independent consumer can now do. Full product recovery can follow later. Apply the bilateral qualification policy at every new boundary and examine actual source, work counters and recovery behaviour at exit. In the tables below, tests for I5 onward are planned evidence. Record discovered deficiencies against their owning contracts when those tests run. [Managerial principle](../../constitution/architectural-leverage.md) · [Capability Ledger](../../atlas/capability-ledger.md) · [Block recovery register](../../atlas/block-recovery.md)

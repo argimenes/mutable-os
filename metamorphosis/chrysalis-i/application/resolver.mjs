@@ -7,6 +7,8 @@ import { commandKey, refusal } from './commands.mjs';
 export function createResolver({ storage, registry, commands, authorize = () => true }) {
   const slots = new Map(),
     owners = new Map();
+  // refs includes in-flight saves as well as acquisitions. Remove the binding
+  // synchronously on final release so a new open receives a fresh epoch.
   function release(slot) {
     if (--slot.refs) return;
     if (slots.get(slot.key) === slot) slots.delete(slot.key);
@@ -35,6 +37,8 @@ export function createResolver({ storage, registry, commands, authorize = () => 
     owners.set(file.owner, slot);
     return owner;
   }
+  // Pin this owner across I/O. Only the acknowledgement for the captured
+  // bytes may advance the saved token, even if the user types meanwhile.
   function save(slot) {
     const { acknowledge, bytes } = slot.owner.capture();
     const revision = slot.owner.head.revision;

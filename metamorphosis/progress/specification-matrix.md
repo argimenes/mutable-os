@@ -34,7 +34,7 @@
 | [STORE / history / interchange](../specifications/shared-infrastructure.md) · L3 save binding | I | I | I | D | U | I | I | I | I |
 | [Dossier / Orb / Planetarium / TEI Studio](../archaeology/feature-inventory.md) · L1 boundary | I | F | F | U | F | U | U | U | U |
 
-Accessibility needs real keyboard, assistive technology and IME traces before an input specification matures. Deployment and security need a scoped storage/worker failure and authority review. Verification has a [witness and measurement plan](../verification/evidence-plan.md). For a cell to advance, attach its source and one counterexample or failure case, define dependencies and residual uncertainty, then update the [decision register](open-questions.md).
+Accessibility needs real keyboard, assistive technology and IME traces before an input specification matures. Deployment and security need a scoped storage/worker failure and authority review. Verification has a [witness and measurement plan](../verification/evidence-plan.md). For a cell to advance, attach its source and one counterexample or failure case, define dependencies and residual uncertainty, then update the [decision register](../decisions/register.md).
 
 **Dossier supplement.** The [Dossier maturity ledger](entity-coverage.md#dossier) records the separate evidence for the running viewer, current Mutable primitives and proposed authoring contracts. [Comparative matrix](../atlas/dossier/decomposition.md) · [Q35–Q39](open-questions.md#q35).
 
