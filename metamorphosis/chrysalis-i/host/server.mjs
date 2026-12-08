@@ -1,5 +1,5 @@
 import http from 'node:http';
-import net from 'node:net';
+import { once } from 'node:events';
 import { createHash, randomUUID } from 'node:crypto';
 import path from 'node:path';
 import { homedir } from 'node:os';
@@ -14,15 +14,11 @@ const directory = path.resolve(process.argv[2] || path.join(homedir(), 'Document
 const workspace = fileKey(process.env.CHRYSALIS_WORKSPACE || 'workspace.ink');
 const folder = await localFolder(directory);
 // The kernel releases this per-folder listener even after an unclean process exit.
-const folderHash = createHash('sha256')
-  .update(await realpath(directory))
-  .digest()
-  .readUInt32BE();
-const guard = net.createServer((socket) => socket.end());
-await new Promise((resolve, reject) => {
-  guard.once('error', () => reject(Error('Local writer reservation unavailable for this folder')));
-  guard.listen(20000 + (folderHash % 18000), '127.0.0.1', resolve);
-});
+const root = await realpath(directory);
+const folderHash = createHash('sha256').update(root).digest().readUInt32BE();
+const guardPort = 20000 + (folderHash % 18000);
+const requestedPort = Number(process.env.CHRYSALIS_PORT ?? 4318);
+const loopback = '127.0.0.1';
 let desktopToken,
   writes = 0;
 const assets = new Map([
@@ -107,6 +103,94 @@ const server = http.createServer(async (req, res) => {
     json(e.code === 'conflict' ? 409 : 400, { error: e.message, code: e.code });
   }
 });
-server.listen(Number(process.env.CHRYSALIS_PORT ?? 4318), '127.0.0.1', () => {
-  console.log('Chrysalis · http://127.0.0.1:' + server.address().port + ' · ' + directory);
+// Publish the actual HTTP port, including one assigned by the OS for port 0.
+const guard = http.createServer((req, res) => {
+  if (
+    req.method !== 'GET' ||
+    req.url !== '/host' ||
+    req.headers.host !== loopback + ':' + guardPort
+  ) {
+    res.writeHead(404).end();
+    return;
+  }
+  res.writeHead(200, { 'Content-Type': 'application/json' });
+  res.end(JSON.stringify({ chrysalisPort: server.address()?.port }));
 });
+
+async function readLocal(port, route) {
+  try {
+    const response = await fetch('http://' + loopback + ':' + port + route, {
+      redirect: 'error',
+      signal: AbortSignal.timeout(1200),
+    });
+    if (response.ok) return await response.json();
+  } catch {
+    /* Older reservation listeners simply close the connection. */
+  }
+}
+
+async function reportExisting() {
+  const advertised = await readLocal(guardPort, '/host');
+  // I2 hosts from before discovery was introduced can be identified at their configured port.
+  const port = advertised?.chrysalisPort ?? requestedPort;
+  if (!Number.isInteger(port) || port < 1 || port > 65535) return false;
+  const config = await readLocal(port, '/config');
+  if (
+    typeof config?.directory !== 'string' ||
+    typeof config.workspace !== 'string' ||
+    (await realpath(config.directory).catch(() => undefined)) !== root
+  )
+    return false;
+  const url = 'http://' + loopback + ':' + port;
+  if (config.workspace !== workspace) {
+    console.error(
+      'This folder is serving ' +
+        config.workspace +
+        ' at ' +
+        url +
+        '. Stop that host before starting ' +
+        workspace +
+        '.',
+    );
+    process.exitCode = 1;
+  } else console.log('Chrysalis is already running · ' + url + ' · ' + directory);
+  return true;
+}
+
+async function start() {
+  try {
+    guard.listen(guardPort, loopback);
+    await once(guard, 'listening');
+  } catch (error) {
+    if (error.code === 'EADDRINUSE' && (await reportExisting())) return;
+    throw Error(
+      'Cannot reserve ' +
+        root +
+        ' on local port ' +
+        guardPort +
+        ' (' +
+        (error.code ?? error.message) +
+        '). Check which process holds that port.',
+    );
+  }
+  try {
+    server.listen(requestedPort, loopback);
+    await once(server, 'listening');
+  } catch (error) {
+    guard.close();
+    throw Error(
+      'Cannot start the application on port ' +
+        requestedPort +
+        ' (' +
+        (error.code ?? error.message) +
+        '). Choose another CHRYSALIS_PORT.',
+    );
+  }
+  console.log('Chrysalis · http://' + loopback + ':' + server.address().port + ' · ' + directory);
+}
+try {
+  await start();
+} catch (error) {
+  console.error(error.message);
+  process.exitCode = 1;
+}

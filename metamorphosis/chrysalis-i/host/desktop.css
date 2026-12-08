@@ -173,10 +173,8 @@ dialog::backdrop {
   background: #18312644;
 }
 ::highlight(trial-red) {
-  background: #ffd7d4;
-  text-decoration: underline #9c292a;
+  text-decoration: underline 2px #9c292a;
 }
 ::highlight(trial-blue) {
-  background: #d5e5ff;
-  text-decoration: underline #245695;
+  text-decoration: underline 2px #245695;
 }

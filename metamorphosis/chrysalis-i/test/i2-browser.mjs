@@ -197,8 +197,22 @@ try {
   await other.waitFor({ state: 'detached' });
   await field.fill('Field notes');
   // fill() can use a browser replacement; all subsequent edits use native keys.
-  await select(field, 0, 5);
-  await pane.first().getByRole('button', { name: 'Mark Red' }).click();
+  for (const [name, start, end, word, colour] of [
+    ['Red', 0, 5, 'Field', 'rgb(156, 41, 42)'],
+    ['Blue', 6, 11, 'notes', 'rgb(36, 86, 149)'],
+  ]) {
+    await select(field, start, end);
+    await pane.first().getByRole('button', { name: 'Mark ' + name }).click();
+    const key = 'trial-' + name.toLowerCase();
+    await pane.first().locator('li.' + key).waitFor();
+    const paint = await field.evaluate((el, key) => {
+      const style = getComputedStyle(el, '::highlight(' + key + ')');
+      return [[...CSS.highlights.get(key)][0].toString(), style.textDecorationLine,
+        style.textDecorationColor, style.backgroundColor];
+    }, key);
+    assert.deepEqual(paint, [word, 'underline', colour, 'rgba(0, 0, 0, 0)']);
+  }
+  await select(field, 11, 11);
   await field.focus();
   await page.keyboard.press('Control+s');
   await page.getByText(/Saved folio.ink at revision/).waitFor();
@@ -252,7 +266,7 @@ try {
   const bounds = saved.placements.filter((p) => p.bounds).map((p) => p.bounds);
   assert.equal(bounds.length, 2);
   assert.notEqual(bounds[0].width, bounds[1].width);
-  assert.equal(doc.standoff.length, 1);
+  assert.equal(doc.standoff.length, 2);
   assert.equal(doc.blocks[1].data.text, captured + '!');
   await stop();
   await launch();
@@ -272,6 +286,7 @@ try {
     bounds,
   );
   assert.equal(await page.locator('li.trial-red').count(), 2);
+  assert.equal(await page.locator('li.trial-blue').count(), 2);
   await stop();
   await rename(path.join(dir, 'folio.ink'), path.join(dir, 'moved.ink'));
   await launch();
