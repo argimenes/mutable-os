@@ -23,6 +23,8 @@ baseline: 408315f035748c13d7d3e9a6427a72b02354c060
 
 ## Review package
 
+**Contract addition · managed Text Ranges and Text Layers.** Follow an autocomplete delimiter from client-only text to authored punctuation and back through Undo. The contract also covers generated labels, point markers and future projections. Implementation is deferred. [Specification and worked trace](text-layers.md)
+
 | Pass and artefact | What the reviewer can inspect |
 |---|---|
 | A · [Functional and non-functional requirements](requirements.md) | Original and refined functional/non-functional outcomes, observable acceptance, principle traceability, additions and exclusions |

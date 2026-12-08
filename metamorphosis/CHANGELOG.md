@@ -1,5 +1,9 @@
 # Metamorphosis file changelog
 
+## Managed Text Ranges and Text Layers
+
+Specified CI-F30, registered extension cases, scoped bulk operations and reversible canonical participation. Linked the [contract](specifications/chrysalis-i/text-layers.md) to the SDK, transaction protocol, roadmap, passports and review registers. Implementation remains deferred.
+
 ## Chrysalis I contract refinement
 
 Revised the existing A–J suite and [recorded the dispositions](specifications/chrysalis-i/refinement.md). Updated the Constitution, Atlas indexes, passports, glossary, decisions, questions and coverage matrix. The Atlas viewer now exposes two existing text experiments on a disposable sample. The production editor and repository formats retain their previous implementation.

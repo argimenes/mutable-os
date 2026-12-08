@@ -27,3 +27,5 @@ A contract's first caller determines when it must exist. I1 needs a replace port
 - **Extensions.** Show bracket paths, a line tint and successful bulk search teardown. Present the independent module, its registration declarations and a diff showing that ordinary extension construction used only SDK surfaces. Show before/absent/restored files and an operation that was safely refused. Demonstrate both Property categories independently of the Block extension.
 
 At each gate record the tested revision, fixtures, machine, observations and exceptions beside the relevant CI, CX, DS and CC records. A failed invariant reopens the contract before enlarging scope. Keep dated historical reports intact. The [review entry](README.md) lists the architectural recommendations awaiting disposition.
+
+**Deferred contract CI-F30.** Managed Text Ranges and Text Layers have an SDK and mutation contract for review. Full construction, a durable binding format and a general projection engine are outside the current increments. [Acceptance trace and persistence choice](text-layers.md)
