@@ -6,9 +6,10 @@
     "lib": ["ES2023", "ES2024.String", "DOM", "DOM.Iterable"],
     "allowImportingTsExtensions": true,
     "strict": true,
+    "allowJs": true,
     "noEmit": true,
     "skipLibCheck": true,
     "types": []
   },
-  "include": ["*.ts", "core/*.ts", "extensions/*.ts", "html/*.ts", "application/*.mts", "host/*.mts", "test/i2-sdk.compile.mts"]
+  "include": ["*.ts", "core/*.ts", "extensions/*.ts", "html/*.ts", "application/*.mts", "application/applications.mjs", "host/*.mts", "test/i2-sdk.compile.mts"]
 }

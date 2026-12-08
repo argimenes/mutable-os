@@ -132,6 +132,7 @@ test('I2 desktop, local adapter and independent fixtures use public semantic, ad
     ]),
     test: new Set([
       '@metamorphosis/chrysalis-i1',
+      '@metamorphosis/chrysalis-i1/html',
       '@metamorphosis/chrysalis-i1/foundation',
       '@metamorphosis/chrysalis-i1/application',
       '@metamorphosis/chrysalis-i1/folder',

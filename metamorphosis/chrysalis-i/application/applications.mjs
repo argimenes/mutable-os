@@ -1,56 +1,70 @@
+// @ts-check
 import { refusal } from './commands.mjs';
 
-// Each start grants the Application its own resource lifetime. A session may
-// run headlessly, or attach one or more independently disposable presentations.
+/** @template H
+ * @returns {import('./index.mjs').Applications<H>}
+ */
 export function applicationRegistry() {
+  /** @type {Map<string, Parameters<import('./index.mjs').Applications<H>['register']>[1]>} */
   const definitions = new Map();
-  return Object.freeze({
+  /** @type {import('./index.mjs').Applications<H>} */
+  const registry = {
     register(key, start) {
-      if (!key || definitions.has(key) || typeof start !== 'function')
+      if (
+        typeof key !== 'string' ||
+        !key.trim() ||
+        definitions.has(key) ||
+        typeof start !== 'function'
+      )
         throw Error('Invalid application registration');
       definitions.set(key, start);
     },
     async start(key, config) {
       const definition = definitions.get(key);
       if (!definition) throw refusal('unsupported', 'Unavailable Application: ' + key);
-      const { resource, present } = await definition(config);
-      const clients = new Set();
-      let live = true;
-      function close(options) {
-        if (!live) return;
-        if (resource.needsCloseDecision && !options?.discard)
-          throw refusal('dirty', 'Save or discard before closing this Application');
-        live = false;
-        const errors = [];
-        for (const client of clients) {
-          try {
-            client();
-          } catch (e) {
-            errors.push(e);
-          }
-        }
-        resource.close(options);
-        if (errors.length)
-          throw new AggregateError(errors, 'Application presentation cleanup failed');
-      }
-      return Object.freeze({
+      const { applicationId = crypto.randomUUID() } = config;
+      if (typeof applicationId !== 'string' || !applicationId.trim())
+        throw refusal('invalid', 'Application ID must be a nonempty string');
+      const { resource, present } = await definition({ ...config, applicationId });
+      /** @type {import('./index.mjs').ApplicationSession<H>} */
+      const session = {
+        id: applicationId,
+        definition: key,
         resource,
-        close,
+        get closed() {
+          return resource.closed;
+        },
+        close(options) {
+          resource.close(options);
+        },
         mount(surface, target = resource.target) {
-          if (!live) throw refusal('disposed', 'Application is closed');
+          if (resource.closed) throw refusal('disposed', 'Application is closed');
           const dispose = present(resource, target, surface);
-          function unmount() {
-            if (clients.delete(unmount)) dispose();
+          // A provider can synchronously close the Application while creating its surface.
+          if (resource.closed) {
+            dispose();
+            throw refusal('disposed', 'Application closed during mount');
           }
-          clients.add(unmount);
+          let mounted = true;
+          const forget = resource.onClose(unmount);
+          function unmount() {
+            if (!mounted) return;
+            mounted = false;
+            forget();
+            dispose();
+          }
           return unmount;
         },
-      });
+      };
+      return Object.freeze(session);
     },
-  });
+  };
+  return Object.freeze(registry);
 }
+
+/** @type {typeof import('./index.mjs').installEditorApplication} */
 export function installEditorApplication(applications, resolver, views) {
-  applications.register('core/editor@1', async ({ key, create, ...options }) => ({
+  applications.register('core/editor@1', async ({ key, create, applicationId, ...options }) => ({
     resource: await (create ? resolver.create(key, options) : resolver.open(key, options)),
     present: (resource, target, surface) => views.mount(resource, target, surface),
   }));

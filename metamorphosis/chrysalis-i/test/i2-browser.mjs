@@ -264,6 +264,9 @@ try {
   const saved = await disk('workspace.ink'),
     doc = await disk('folio.ink');
   const bounds = saved.placements.filter((p) => p.bounds).map((p) => p.bounds);
+  const applications = saved.relations.filter(e => e.role === 'core/opens@1' && e.object.owner === doc.owner);
+  assert.equal(applications.length, 1, 'New view retains the originating Application');
+  assert.equal(saved.relations.filter(e => e.role === 'core/presents@1' && e.object.id === applications[0].subject).length, 2);
   assert.equal(bounds.length, 2);
   assert.notEqual(bounds[0].width, bounds[1].width);
   assert.equal(doc.standoff.length, 2);

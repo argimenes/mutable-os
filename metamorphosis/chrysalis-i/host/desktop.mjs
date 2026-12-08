@@ -119,6 +119,13 @@ async function desktop(config) {
   function attach(r, session) {
     const lease = session.resource;
     try {
+      if (
+        session.id !== r.w.application ||
+        session.definition !== r.w.definition ||
+        lease.root.owner !== r.w.document.owner ||
+        lease.root.id !== r.w.document.id
+      )
+        throw Error('Application session does not match the saved Window target');
       if (r.w.surfaces.length) {
         for (const placement of r.w.surfaces) {
           const edge = lease.route(placement.via);
@@ -154,7 +161,12 @@ async function desktop(config) {
     const signal = AbortSignal.any([r.abort.signal, pending.signal]);
     let session;
     try {
-      session = await apps.start(r.w.definition, { key, ref: r.w.document, signal });
+      session = await apps.start(r.w.definition, {
+        key,
+        applicationId: r.w.application,
+        ref: r.w.document,
+        signal,
+      });
       signal.throwIfAborted();
       attach(r, session);
       if (repair) ws.locate(session.resource);
@@ -199,9 +211,15 @@ async function desktop(config) {
       else return;
     }
     const discardUnstored = r.lease && !r.lease.stored;
+    let cleanupError;
+    try {
+      r.session?.close({ discard });
+    } catch (error) {
+      if (!r.session?.closed) throw error;
+      cleanupError = error;
+    }
     r.abort.abort();
     r.releaseDirty?.();
-    r.session?.close({ discard });
     ws.close(r.w.id, { discardUnstored });
     records.delete(r.w.id);
     r.dispose();
@@ -212,6 +230,7 @@ async function desktop(config) {
       if (top) activate(records.get(top.id));
     }
     changed();
+    if (cleanupError) throw cleanupError;
   }
   function mount(w, session) {
     const pane = document.createElement('article');
@@ -272,10 +291,9 @@ async function desktop(config) {
     return r;
   }
   function present(session, focus) {
-    const lease = session.resource;
     let id;
     try {
-      id = ws.add(lease);
+      id = ws.add(session);
       const r = mount(
         ws.windows.find((w) => w.id === id),
         session,
@@ -315,7 +333,11 @@ async function desktop(config) {
   }
   async function duplicate(r) {
     if (!r.lease) throw Error('Locate the source Document first');
-    await launch(r.w.definition, { key: r.lease.key, ref: r.lease.root });
+    await launch(r.w.definition, {
+      applicationId: r.w.application,
+      key: r.lease.key,
+      ref: r.lease.root,
+    });
   }
   for (const w of ws.windows) mount(w);
   const top = ws.windows.sort((a, b) => b.bounds.z - a.bounds.z)[0];

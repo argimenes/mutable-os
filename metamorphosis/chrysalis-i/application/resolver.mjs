@@ -78,7 +78,13 @@ export function createResolver({ storage, registry, commands, authorize = () => 
         save: () => save(slot),
         permits: (action) => {
           check();
-          return authorize({ actor, action, target: action === 'edit' ? editor.target : root });
+          const allowed = authorize({
+            actor,
+            action,
+            target: action === 'edit' ? editor.target : root,
+          });
+          check();
+          return allowed;
         },
       };
     }
@@ -138,6 +144,9 @@ export function createResolver({ storage, registry, commands, authorize = () => 
       target,
       first: owner.first,
       epoch: owner.epoch,
+      get closed() {
+        return !live;
+      },
       get needsCloseDecision() {
         check();
         return slot.clients === 1 && owner.head.dirty;

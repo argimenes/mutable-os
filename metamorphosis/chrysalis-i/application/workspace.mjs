@@ -58,8 +58,13 @@ function inspect(file) {
   }
   for (const b of blocks.values()) {
     if (b.type === 'core/window@1') requireValue(presents.has(b.id), 'Window lacks application');
-    if (b.type === 'core/application@1')
+    if (b.type === 'core/application@1') {
+      requireValue(
+        typeof b.data.definition === 'string' && b.data.definition.trim(),
+        'Missing Application definition',
+      );
       requireValue(opens.has(b.id), 'Application lacks Document');
+    }
   }
   const windows = [],
     byParent = new Map();
@@ -150,17 +155,35 @@ export async function openWorkspace(storage, key) {
     get windows() {
       return structuredClone(windows);
     },
-    add(lease) {
+    add(session) {
+      const { id: app, definition, resource: lease } = session;
+      requireValue(
+        typeof app === 'string' &&
+          app.trim() &&
+          typeof definition === 'string' &&
+          definition.trim() &&
+          lease &&
+          session.closed === false,
+        'Workspace requires a live Application session',
+      );
       const { owner, root } = file;
       requireValue(lease.key !== key, 'Workspace and Document need distinct bindings');
       const target = lease.root,
         id = crypto.randomUUID(),
         client = crypto.randomUUID();
-      let open = file.relations.find(
-        (e) =>
-          e.role === 'core/opens@1' && e.object.owner === target.owner && e.object.id === target.id,
-      );
-      const app = open?.subject ?? crypto.randomUUID();
+      const existing = file.blocks.find((b) => b.id === app);
+      let open;
+      if (existing) {
+        requireValue(
+          existing.type === 'core/application@1' && existing.data.definition === definition,
+          'Application identity conflicts with its stored definition',
+        );
+        open = file.relations.find((e) => e.subject === app && e.role === 'core/opens@1');
+        requireValue(
+          open?.object.owner === target.owner && open.object.id === target.id,
+          'Application identity conflicts with its stored Document',
+        );
+      }
       const next = {
         ...file,
         blocks: [...file.blocks],
@@ -186,7 +209,7 @@ export async function openWorkspace(storage, key) {
         return edge;
       }
       if (!open) {
-        contain(app, 'application', { definition: 'core/editor@1' });
+        contain(app, 'application', { definition });
         open = relation(crypto.randomUUID(), 'reference', 'opens', app, target.owner, target.id);
         next.relations.push(open);
       }
@@ -240,7 +263,12 @@ export async function openWorkspace(storage, key) {
         blocks: file.blocks.filter((b) => !discarded.has(b.id)),
         locations:
           discarded.has(w.application) &&
-          !windows.some((other) => other.id !== id && other.document.owner === w.document.owner)
+          !file.relations.some(
+            (e) =>
+              e.role === 'core/opens@1' &&
+              !discarded.has(e.subject) &&
+              e.object.owner === w.document.owner,
+          )
             ? file.locations.filter((l) => l.owner !== w.document.owner)
             : file.locations,
         relations: file.relations.filter(

@@ -7,6 +7,8 @@ import { spawnSync } from 'node:child_process';
 import { createRegistry } from '@metamorphosis/chrysalis-i1';
 import { installFoundation, types } from '@metamorphosis/chrysalis-i1/foundation';
 import {
+  applicationRegistry,
+  installEditorApplication,
   createResolver,
   openWorkspace,
   commandRegistry,
@@ -15,6 +17,7 @@ import {
   commandKey,
   memoryStorage,
 } from '@metamorphosis/chrysalis-i1/application';
+import { createViews } from '@metamorphosis/chrysalis-i1/html';
 import { localFolder } from '@metamorphosis/chrysalis-i1/folder';
 
 function setup(storage, options = {}) {
@@ -24,6 +27,11 @@ function setup(storage, options = {}) {
   installCommands(commands);
   options.install?.(registry, commands);
   return createResolver({ storage, registry, commands, authorize: options.authorize });
+}
+function editorApps(resolver) {
+  const apps = applicationRegistry();
+  installEditorApplication(apps, resolver, createViews());
+  return apps;
 }
 const send = (
   l,
@@ -52,11 +60,21 @@ for (const adapter of ['memory', 'folder'])
       const hook = (stage, key) => fault?.(stage, key);
       const storage = adapter === 'memory' ? memoryStorage(hook) : await localFolder(tmp, hook);
       const resolver = setup(storage);
-      const doc = await resolver.create('folio.ink', { text: 'folio' });
-      const other = await resolver.open('folio.ink');
+      const apps = editorApps(resolver);
+      const firstApp = await apps.start('core/editor@1', {
+        key: 'folio.ink',
+        create: true,
+        text: 'folio',
+      });
+      const peerApp = await apps.start('core/editor@1', {
+        key: 'folio.ink',
+        applicationId: firstApp.id,
+      });
+      const doc = firstApp.resource,
+        other = peerApp.resource;
       const ws = await openWorkspace(storage, 'workspace.ink');
-      const w = ws.add(doc),
-        peer = ws.add(other);
+      const w = ws.add(firstApp),
+        peer = ws.add(peerApp);
       const oldBounds = ws.windows[1].bounds;
       ws.place(peer, { ...oldBounds, width: 360 });
       assert.equal(ws.windows[0].bounds.width, 600);
@@ -501,10 +519,14 @@ test('application registration serves a headless caller and two disposable surfa
 test('Workspace admission preserves opaque fields and external placement identity or refuses a corrupt shell', async () => {
   const store = memoryStorage(),
     resolver = setup(store);
-  const doc = await resolver.create('witness.ink');
+  const app = await editorApps(resolver).start('core/editor@1', {
+    key: 'witness.ink',
+    create: true,
+  });
+  const doc = app.resource;
   await doc.save();
   const ws = await openWorkspace(store, 'base.ink');
-  const id = ws.add(doc);
+  const id = ws.add(app);
   await ws.save();
   const value = await store.read('base.ink'),
     file = JSON.parse(value.bytes);
@@ -576,5 +598,224 @@ test('a later explicit Save verifies an earlier uncertain replacement before wri
     JSON.parse((await base.read('retry.ink')).bytes).blocks[1].data.text,
     'first second',
   );
+  doc.close();
+});
+
+test('Workspace round-trips independent Application instances and explicitly shared placements', async () => {
+  const storage = memoryStorage(),
+    key = 'shared.ink';
+  function host() {
+    const resolver = setup(storage);
+    const apps = editorApps(resolver);
+    apps.register('test/custom@1', async ({ key, ref, applicationId }) => ({
+      resource: await resolver.open(key, { ref }),
+      present: (resource, target, surface) => {
+        surface.push([applicationId, resource.type(target)]);
+        return () => surface.pop();
+      },
+    }));
+    return apps;
+  }
+  const apps = host(),
+    ws = await openWorkspace(storage, 'layout.ink');
+  const editor = await apps.start('core/editor@1', { key, create: true });
+  await editor.resource.save();
+  const first = await apps.start('test/custom@1', { key });
+  const second = await apps.start('test/custom@1', { key });
+  assert.equal(new Set([editor.id, first.id, second.id]).size, 3);
+  for (const session of [editor, first, first, second]) ws.add(session);
+  await ws.save();
+  const saved = JSON.parse((await storage.read('layout.ink')).bytes);
+  assert.deepEqual(
+    saved.blocks
+      .filter((b) => b.type === 'core/application@1')
+      .map((b) => [b.id, b.data.definition]),
+    [
+      [editor.id, editor.definition],
+      [first.id, 'test/custom@1'],
+      [second.id, 'test/custom@1'],
+    ],
+  );
+  const conflicting = await apps.start('test/custom@1', { key, applicationId: editor.id });
+  assert.throws(() => ws.add(conflicting), /stored definition/);
+  const otherDoc = await apps.start('core/editor@1', {
+    key: 'other.ink',
+    create: true,
+    applicationId: editor.id,
+  });
+  assert.throws(() => ws.add(otherDoc), /stored Document/);
+  assert.throws(() => ws.add(first.resource), /live Application session/);
+  assert.equal(ws.dirty, false);
+  for (const session of [editor, first, second, conflicting, otherDoc])
+    session.close({ discard: true });
+  assert.throws(() => ws.add(first), /live Application session/);
+
+  const restored = await openWorkspace(storage, 'layout.ink'),
+    coldApps = host();
+  assert.deepEqual(
+    restored.windows.map((w) => [w.application, w.definition]),
+    [
+      [editor.id, editor.definition],
+      [first.id, first.definition],
+      [first.id, first.definition],
+      [second.id, second.definition],
+    ],
+  );
+  const restoredWindow = restored.windows[1];
+  const reopened = await coldApps.start(restoredWindow.definition, {
+    key: restoredWindow.key,
+    ref: restoredWindow.document,
+    applicationId: restoredWindow.application,
+  });
+  const surface = [];
+  reopened.mount(surface);
+  assert.deepEqual(surface, [[first.id, types.document]]);
+  restored.add(reopened);
+  assert.equal(restored.windows.at(-1).application, first.id);
+  await restored.save();
+  assert.equal(
+    JSON.parse((await storage.read('layout.ink')).bytes).blocks.filter(
+      (b) => b.type === 'core/application@1',
+    ).length,
+    3,
+  );
+  reopened.close();
+  assert.deepEqual(surface, []);
+});
+
+test('dirty veto preserves mounts; accepted close revokes before callbacks and releases despite failures', async () => {
+  const resolver = setup(memoryStorage()),
+    apps = applicationRegistry(),
+    events = [];
+  apps.register('test/custom@1', async (config) => ({
+    resource: await resolver.create(config.key),
+    present: (resource, target, cleanup) => cleanup,
+  }));
+  const app = await apps.start('test/custom@1', { key: 'close.ink' });
+  const resource = app.resource,
+    ed = resource.editor(resource.first);
+  app.mount(() => {
+    events.push('first');
+    assert(app.closed);
+    assert.throws(
+      () => app.mount(() => {}),
+      (e) => e.code === 'disposed',
+    );
+    app.close();
+    ed.dispatch({ kind: 'replace', start: 0, end: 0, text: 'late' }, 0);
+  });
+  const unmount = app.mount(() => {
+    events.push('second');
+    throw Error('cleanup failed');
+  });
+  app.mount(() => events.push('last'));
+  assert.throws(
+    () => app.close(),
+    (e) => e.code === 'dirty',
+  );
+  assert.equal(app.closed, false);
+  assert.deepEqual(events, []);
+  await resource.save();
+  assert.throws(
+    () => app.close(),
+    (e) =>
+      e instanceof AggregateError &&
+      e.errors.length === 2 &&
+      e.errors[0].code === 'disposed' &&
+      e.errors[1].message === 'cleanup failed',
+  );
+  unmount();
+  app.close();
+  assert.deepEqual(events, ['first', 'second', 'last']);
+  assert.throws(
+    () => ed.read(),
+    (e) => e.code === 'disposed',
+  );
+  const cold = await resolver.open('close.ink');
+  assert.notEqual(cold.epoch, resource.epoch);
+  assert.equal(cold.editor(cold.first).read(), '');
+  cold.close();
+});
+
+test('closing inside present disposes the returned surface and leaves an independent peer usable', async () => {
+  const resolver = setup(memoryStorage()),
+    apps = applicationRegistry();
+  const peer = await resolver.create('peer.ink');
+  let app,
+    releases = 0;
+  apps.register('test/custom@1', async ({ key }) => ({
+    resource: await resolver.open(key),
+    present: () => {
+      app.close();
+      return () => releases++;
+    },
+  }));
+  app = await apps.start('test/custom@1', { key: 'peer.ink' });
+  assert.throws(
+    () => app.mount({}),
+    (e) => e.code === 'disposed',
+  );
+  assert.equal(releases, 1);
+  type(peer, 'still here');
+  assert.equal(peer.editor(peer.first).read(), 'still here');
+  peer.close({ discard: true });
+});
+
+test('prepared action must match discovery even when both grants are held', async () => {
+  let writes = 0;
+  const store = memoryStorage((stage) => {
+    if (stage === 'replace') writes++;
+  });
+  let enabled = true;
+  const resolver = setup(store, {
+    install: (_, commands) => {
+      commands.register({
+        key: 'test/mismatch@1',
+        action: 'edit',
+        args: argumentsOf(),
+        prepare: () => ({ kind: 'save' }),
+      });
+      commands.register({
+        key: 'test/bad-save@1',
+        action: 'save',
+        args: argumentsOf(),
+        prepare: () => ({ kind: 'replace', start: 0, end: 0, text: 'surprise' }),
+      });
+      commands.register({
+        key: 'test/guard@1',
+        action: 'edit',
+        args: argumentsOf(),
+        applicable: () => enabled,
+        prepare: () => {
+          enabled = false;
+          return { kind: 'replace', start: 0, end: 0, text: 'late' };
+        },
+      });
+    },
+  });
+  const doc = await resolver.create('command.ink');
+  await doc.save();
+  const version = { epoch: doc.epoch, revision: doc.revision };
+  for (const [key, target, action] of [
+    ['test/mismatch@1', doc.first, 'edit'],
+    ['test/bad-save@1', doc.root, 'save'],
+  ]) {
+    const desc = doc.describe(target).find((d) => d.key === key);
+    assert.equal(desc.action, action);
+    assert(desc.available);
+    assert.throws(
+      () => doc.dispatch(target, key, {}, version),
+      (e) => e.code === 'invalid',
+    );
+  }
+  assert.throws(
+    () => doc.dispatch(doc.first, 'test/guard@1', {}, version),
+    (e) => e.code === 'inapplicable',
+  );
+  assert(!doc.describe().find((d) => d.key === 'test/guard@1').available);
+  assert.equal(doc.revision, version.revision);
+  assert.equal(doc.dirty, false);
+  assert.equal(writes, 1);
+  assert(!doc.describe().find((d) => d.key === commandKey('undo')).available);
   doc.close();
 });

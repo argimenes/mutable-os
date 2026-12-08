@@ -27,13 +27,17 @@ export interface CommandState {
   readonly canUndo: boolean;
   readonly canRedo: boolean;
 }
-export interface CommandDefinition<A extends object> {
+type CommandMetadata = {
   key: string;
   args: AnySchema;
-  action: Grant;
   applicable?(context: CommandState): boolean;
-  prepare(args: A): Command | { kind: 'save' };
-}
+};
+export type CommandDefinition<A extends object> = CommandMetadata &
+  (
+    | { action: 'edit'; prepare(args: A): Exclude<Command, { kind: 'undo' | 'redo' }> }
+    | { action: 'history'; prepare(args: A): Extract<Command, { kind: 'undo' | 'redo' }> }
+    | { action: 'save'; prepare(args: A): { kind: 'save' } }
+  );
 export interface CommandDescription {
   targetKind: 'document' | 'standoff.text';
   key: string;
@@ -50,6 +54,7 @@ export function installCommands(commands: CommandRegistry): void;
 export function commandKey(kind: Command['kind'] | 'save'): string;
 export function argumentsOf(properties?: Record<string, AnySchema>): AnySchema;
 export interface Resource {
+  readonly closed: boolean;
   readonly key: string;
   readonly owner: string;
   readonly root: Ref;
@@ -131,7 +136,7 @@ export interface WindowRecord {
 export interface Workspace {
   readonly dirty: boolean;
   readonly windows: WindowRecord[];
-  add(resource: Resource): string;
+  add<H>(session: ApplicationSession<H>): string;
   close(id: string, options?: { discardUnstored?: boolean }): void;
   place(id: string, bounds: Bounds): void;
   raise(id: string): void;
@@ -140,19 +145,23 @@ export interface Workspace {
 }
 export function openWorkspace(storage: StorageProvider, key: string): Promise<Workspace>;
 export interface ApplicationConfig extends OpenOptions {
+  applicationId?: string;
   key: string;
   create?: boolean;
   text?: string;
 }
 export interface ApplicationSession<H> {
-  resource: Resource;
+  readonly id: string;
+  readonly definition: string;
+  readonly closed: boolean;
+  readonly resource: Resource;
   close(options?: { discard?: boolean }): void;
   mount(host: H, target?: Ref): () => void;
 }
 export interface Applications<H> {
   register(
     key: string,
-    start: (config: ApplicationConfig) => Promise<{
+    start: (config: ApplicationConfig & { readonly applicationId: string }) => Promise<{
       resource: Resource;
       present: (resource: Resource, target: Ref, host: H) => () => void;
     }>,
