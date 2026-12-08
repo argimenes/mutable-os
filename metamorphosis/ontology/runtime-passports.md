@@ -81,3 +81,7 @@ classDiagram
  INPUTCTX ..> CommandContext : supplies target when required
  CMD ..> CommandContext : validates at execution
 ```
+
+### Chrysalis I · proposed runtime profile
+
+The Workspace owns authored WIN and Application configuration Blocks. APP remains the registered application definition. APPSESSION may acquire a Document headlessly. A durable OCC key restores a presentation while its runtime generation expires on unmount. The proposed resolver returns one authoritative entity per owner-qualified Block ID and independent leases to clients. [Type and lifetime table](../specifications/chrysalis-i/types.md) · [Service contracts](../specifications/chrysalis-i/services.md).

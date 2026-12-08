@@ -45,3 +45,7 @@ Phase II expands these terms into [resource and representation passports](resour
 | Portable contribution / acceptance | A researcher may export selected material with its originating identities. Incorporating it into another workspace is a separate locally authorised act. [Reconciliation](../specifications/workspace-exchange.md#review) |
 
 **Compositional role and relationship.** A role names how one participant takes part in a particular structure or association, such as the subject of a Figure. A relationship contract governs the compatible ends and the permitted change. A scholarly relationship assertion can itself be authored with evidence and provenance. Displaying two Blocks side by side supplies neither that assertion nor an owning edge. [Declarative relationality](../specifications/relational-contracts.md#contracts)
+
+### Chrysalis I terminology proposed for review
+
+A **Block entity** is an authoritative owned Block, distinct from the scholarly ENTITY referent. A **client Block ID** identifies an occurrence in its hosting context; a saved placement may preserve that key. A **relationship ID** identifies the authored edge, independently of the number of mounted occurrences reached through it. An **Application Block** stores an instance configuration; APP names its registered definition and APPSESSION its live execution. [Identity and ownership table](../specifications/chrysalis-i/types.md).

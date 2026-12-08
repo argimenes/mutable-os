@@ -279,3 +279,7 @@ Phase VI candidate. [NP05](#np05) · [OCC](../ontology/entity-catalogue.md#occ) 
 | Alternative and workload | Start with short lists and keyed descriptor access. Compare a reverse role index only if wide discovery menus measurably need it. Measure registration, cold and repeated discovery, replacement, release and retained bytes. Hold a Figure fixed and grow unrelated Blocks and providers. Compare a single reference replacement with a Table column change. |
 
 [Existing host slots and Spread checks](../specifications/relational-contracts.md) · [Trust and stale-preview cases](../verification/requirements-readiness.md#rt08)
+
+### Chrysalis I · proposed DS01–10 profile
+
+DS01 is private to each editable OCC. DS03 can supply authoritative ranges with zero Cells. DS04 carries a splice, a positional map and explicitly resolved boundary exceptions. DS07 stores their inverses independently of any client. DS08 compares current and saved history tokens. DS02 remains local to each mount and serves multiple measured-fragment consumers. Trust begins at owner commit for logical values and at layout generation publication for visual values. These are proposed specialisations for the slice. [Representation alternatives and costs](../specifications/chrysalis-i/algorithms.md) · [Discriminating trials](../specifications/chrysalis-i/experiments.md).

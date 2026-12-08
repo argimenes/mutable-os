@@ -1,5 +1,7 @@
 # Architecture Atlas
 
+**Chrysalis I · TO-BE vertical slice.** Inspect how SHELL, WIN, APP, DOC, TEXT and the three SDKs cooperate in the first proposed incarnation. [Review package and Atlas amendments](../specifications/chrysalis-i/README.md) · [Fourteen interaction sequences](../specifications/chrysalis-i/sequences.md).
+
 **Extension-First architectural review · submitted for human review.** [Core and application reassessment](../progress/phase-reports/EXTENSION_FIRST_ARCHITECTURAL_REVIEW_REPORT.md) · [Audit and coverage](extension-first-audit.md) · [Ten construction exercises](extension-first-exercises.md) · [Requirements readiness](../verification/requirements-readiness.md).
 
 **Declarative relationality.** Follow a Leaf’s owner restriction, a Table’s shape invariant and a new manuscript plate entering an existing Figure. [Block composition contracts](../specifications/relational-contracts.md) · [SDK construction exercise](../specifications/relational-contracts.md#exercise) · [Requirements case](../verification/requirements-readiness.md#rt08).

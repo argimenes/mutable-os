@@ -1,5 +1,7 @@
 # Project Metamorphosis
 
+**Chrysalis I · submitted for design review.** Follow a selected-text replacement through two independent editors, one Document history and a manual save. [Executive summary, decisions and complete A–J package](specifications/chrysalis-i/README.md).
+
 **Extension-First review · submitted for human architectural review.** [Final report and proposed expressive core](progress/phase-reports/EXTENSION_FIRST_ARCHITECTURAL_REVIEW_REPORT.md) · [Audit matrix](atlas/extension-first-audit.md) · [Requirements methodology](verification/requirements-readiness.md).
 
 Browse the Atlas locally with searchable documents, split reading panes, source previews and interactive maps. [Viewer and launch instructions](../atlas-viewer/README.md)

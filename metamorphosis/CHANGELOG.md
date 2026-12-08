@@ -1,5 +1,9 @@
 # Metamorphosis file changelog
 
+## Chrysalis I requirements and technical design
+
+Added the [review entry and ten design artefacts](specifications/chrysalis-i/README.md) under `specifications/chrysalis-i/`. Updated the workspace, Atlas and specifications indexes, the runtime and structure passports, terminology, question register and specification matrix to locate the slice proposals. This entry records a design submission.
+
 ## Declarative relationality and compositional grammar
 
 Traced Spread, Table, marginalia and slot admission, then documented reciprocal role declarations and a Figure construction exercise. [Investigation](specifications/relational-contracts.md) · [Requirements case](verification/requirements-readiness.md#rt08).

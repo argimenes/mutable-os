@@ -1,5 +1,7 @@
 # Specification entry points
 
+[Chrysalis I requirements and contract specification](chrysalis-i/README.md) · A–J review package, alternatives, experiments and roadmap.
+
 **Phase V review paths.** [Cells, coordinates and standoff policies](core-editor.md) · [Operation contracts](core-editor-operations.md) · [Input, occurrences and geometry](core-editor-occurrences.md).
 
 **Phase III-B review paths.** [CARDex matrix, workbench and interface responsibilities](cardex-workbench.md) · [Query, result and projection contracts](../atlas/knowledge/research-instruments.md#projection).

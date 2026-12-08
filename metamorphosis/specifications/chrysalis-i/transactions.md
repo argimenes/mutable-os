@@ -1,0 +1,123 @@
+---
+id: CHR-I-E
+model: TO-BE
+status: proposed-for-review
+---
+# E · Commands, mutations, history and client synchronisation
+
+A client asks to replace a selection. Only the Text Block's owner interprets annotation policy. The Document publishes the accepted splice, the mapping of ordinary positions, and the exceptions that identify individual descriptors. Undo consumes the preimages retained at admission. A peer can implement this protocol without a browser or a command catalogue.
+
+## External gate
+
+```ts
+interface CommandSpec {
+  key: TypeKey
+  arguments: Schema
+  result: Schema
+  targetCapabilities: readonly string[]
+  applicable(target: ReadPort, args: Json): boolean
+  plan(target: ReadPort, args: Json): Result<Plan>
+}
+interface Request {
+  command: TypeKey
+  target: BlockRef
+  expected: Version
+  args: Json
+  requestId: string
+}
+interface Caller { actor: string; origin?: { client: ClientId; generation: number } }
+interface CommandReceipt {
+  at: Version
+  transaction?: string           // absent for a no-op
+  blockVersions: { id: BlockId; rev: Rev }[]
+  result: Json                   // checked against CommandSpec.result
+}
+interface BlockDelta { block: BlockId; from: Rev; to: Rev; mutations: Mutation[] }
+interface Committed {
+  id: string; requestId: string; owner: OwnerId; epoch: string
+  from: Rev; to: Rev; actor: string; cause: "edit" | "undo" | "redo"
+  deltas: BlockDelta[]; ordered: Mutation[]
+}
+```
+
+Describe returns keys, target kind, argument/result JSON schemas, required capabilities, applicability and refusal reasons appropriate to the caller. Example: core/replace@1 accepts an object with scalar start/end integers and string text; start may equal end for insertion. Success carries transaction ID, final owner/Block revisions and logical caret gap. A no-op returns the current version without creating history. A local AI adapter receives the same machine-readable descriptor and target-bound expected version. Caller identity/rights come from the trusted session binding, never the arguments. Queries such as readText, readRange, listRoles and describe are pure. An event such as Committed is a postcondition. A Plan is still fallible.
+
+Dispatch binds a target, validates the argument schema, capability and contextual applicability, checks caller authority via a replaceable local policy, then submits a plan under the owner writer. Revalidate expected epoch/touched revisions, permission, preimage and invariants after any await. Use a trusted local session grant as the initial policy. A history request targets the owner history head. Instrument resolve, gate, plan, commit and delivery separately. A key already bound to an active editor uses synchronous direct dispatch on the acquired lease. Low-level gap mapping, Cell rewiring and box lookup stay direct calls. Persisting traces is optional and off the input path.
+
+## Reversible vocabulary
+
+All coordinates below are in the preimage of **that operation**. Each later operation in a batch sees earlier staged operations. Record lists retain order using a stable neighbour or slot recorded in the preimage. A change carries only affected data. DS04 is the forward projection and DS07 retains the inverse and local history metadata.
+
+| Mutation, payload | Exact effect and inverse |
+|---|---|
+| TextSplice(block, at, removed, inserted, overrides) | Replace matching text at the scalar gap, broadcast its compact position map and the explicit descriptor pairs below. Inverse swaps strings and descriptor pairs in their respective revisions. Validate before publication. |
+| SetStandoff(block, before?, after?, slot) | Insert, update, retire or move a uniquely identified range. Restore the previous descriptor, ID, metadata and authored order by exchanging before/after. |
+| SetProperty(block, before?, after?, slot) | Create, update, remove or exchange an entity Block Property, including same-group replacement. Restore the before value/identity and order. Multiple changes to enforce a group stay in the same batch. |
+| SetRelation(owner, before?, after?) | Insert, reorder, rebind or remove an edge. Preserve role, ID, subject, target and order on inversion. Reordering neighbours can carry their own edge updates. |
+| SetBlock(owner, before?, after?) | Introduce a newly constructed entity or remove a retired entity with its complete owned record as preimage. Incident owned edges are separate staged operations. Retain the ID on Undo. Ordinary typing never uses whole-Block replacement. |
+| SetPlacement(workspace, before?, after?) | Mutate a saved occurrence, bounds, parent, order or overrides under its Workspace owner. Drag commit and setting a durable override are invertible. Temporary pointer updates have no mutation. |
+
+The declarations below give the planning and patch interfaces used by the examples. A descriptor pair stores both slot positions when a neighbouring record is also removed. Apply a collection's retired entries by ID, then install its postimage entries in final slot order. A null Property value remains a valid value independent of the presence of its descriptor.
+
+```ts
+interface SlotValue<T> { record: T; slot: number }
+interface Change<T> { before?: T; after?: T }
+interface DescriptorChange extends Change<SlotValue<Standoff>> { id: PropertyId }
+type Mutation =
+  | { kind: "TextSplice"; block: BlockId; at: number; removed: string;
+      inserted: string; overrides: DescriptorChange[] }
+  | { kind: "SetStandoff"; block: BlockId; change: DescriptorChange }
+  | { kind: "SetProperty"; block: BlockId; change: Change<SlotValue<PropertyValue>> }
+  | { kind: "SetRelation"; owner: OwnerId; change: Change<Relation> }
+  | { kind: "SetBlock"; owner: OwnerId; change: Change<BlockRecord> }
+  | { kind: "SetPlacement"; owner: OwnerId; change: Change<Placement> }
+  | { kind: "SetDataField"; block: BlockId; key: string; change: Change<Json> }
+interface Plan {
+  owner: OwnerId
+  reads: readonly { target: BlockRef; expected: Version }[]
+  ordered: readonly Mutation[]
+}
+interface HistoryEntry {
+  forward: readonly Mutation[]
+  inverse: readonly Mutation[]
+  beforeState: string
+  afterState: string
+  actor: string
+  origin?: { client: ClientId; generation: number }
+  selection?: { before: SelectionState; after: SelectionState }
+}
+```
+
+At least one of before/after must exist. SetBlock is restricted to create/delete. Preimages for a deleted subtree include just that subtree and affected edges/placements. Standalone edits to extensible non-text data use **SetDataField(block, key, before?, after?)** for a schema-declared durable field, with explicit presence bits distinguishing absent from JSON null. Text and range collections require their typed mutations. A validated Plan is an ordered list of mutations on one owner and an expected-version set for all read dependencies. A field edit invokes the family's relevant invariants.
+
+### Splice and range policy
+
+Let the old cut be [a,b), the replacement have k scalars and delta d = k − (b−a). Preserve original scalar spelling. The owner computes the following outcomes once.
+
+| Preimage | Committed result |
+|---|---|
+| Disjoint before / disjoint after | Remain in place / translate both gaps by d. For a strict interior cut with two surviving sides, retain a continuous range across the insertion. |
+| Pure insert on range start / end | At start, include keeps start at a, exclude moves start to a+k. At end, include extends end to a+k, exclude leaves end at a. |
+| Replacement with just left previously covered text surviving | End immediately after the last left survivor at a. Replacement text stays outside. |
+| Replacement with just right previously covered text surviving | Start at the first right survivor, a+k. Replace strictly before an extent and its identity stays on the same content. |
+| No covered scalar survives | retire removes the descriptor. coverReplacement rebinds to [a,a+k) if k>0, otherwise retires. Never leave a zero-length built-in style. |
+
+**Compact wire rule.** For every descriptor with either old endpoint in the *closed* cut [a,b], the owner includes a before/after exception (including retirement) with ID and slot. For others, any gap < a stays fixed and any gap > b shifts by d. An enclosing extent shifts only its right endpoint. Clients apply this structural map to the remaining endpoints, then install the authoritative exceptions at their supplied after coordinates. An efficient native binding may leave surviving Cell references in place. A run projection can shift coordinates. Both consume the same outcome. Exceptions carry all ambiguous boundary decisions including equal-length replacement. An inverse uses after-side exceptions including explicit reinsertion for a deleted descriptor. No other endpoint can enter the closed replacement interval [a,a+k]. For multiple splices repeat on staged coordinates. A standalone SetStandoff in the same batch sees the preceding splice's result.
+
+**Worked transaction.** At owner revision 12, Block t at revision 7 reads `abcde`. R red [1,3) covers “bc”, B blue [2,4) covers “cd” and I italic [0,5) covers the Block. Replace [1,3) with “Z”. The owner's single TextSplice has at=1, removed="bc", inserted="Z", exceptions R([1,3)→absent) and B([2,4)→[2,3)). I maps to [0,4). Publish owner 12→13 and t 7→8. Both editors render `aZde`; B covers “d”. The inverse removes “Z” and inserts “bc” at 1, restores R at its original slot and B to [2,4), and maps I back to [0,5). Undo advances owner 13→14 and t 8→9. Redo produces `aZde` under a third fresh transaction ID.
+
+**Worked structure and Property transaction.** In a one-Text Document, stage SetBlock(t2, absent→empty text), SetRelation(content2, absent→root owns t2 at order 1), SetProperty(t2, absent→h2 at slot 0). Validate final minimum cardinality, target capability and single ownership once. Invert in reverse order to remove the heading, edge and t2. Undoing a font size update from 16 to 20 restores 16 everywhere while each mount schedules only its own changed geometry. An invalid H3 in that plan refuses all three operations.
+
+## Publication, failure and history
+
+1. Capture epoch, read dependencies, cheap root token and local selection bookmarks. Resolve I/O and extension planning outside the synchronous writer. Record preimages of affected fields only.
+2. Under the owner writer check preconditions, prepare next versions in private touched-record storage, compute range exceptions and inverse in reverse operation order. Validate the final graph and family invariants over affected dependencies. Enforce atomic visibility through a no-fail install of prepared records, indexes, history, revision and dirty token. If install can fail, retain an unpublished rollback journal until all changes install. No observer may run inside this step.
+3. Advance the owner's revision once and each affected Block's revision once. Changed edge subjects and changed membership endpoints **in this owner** receive deltas. Removed Blocks have a final removal version. Keep a last-used revision per retired ID for this epoch, so restoration cannot reuse an old version. The ordered envelope is authoritative for cross-Block views. Per-Block deltas are filtered projections carrying enough information for affected subscribers. Do not serialize the duplicated views.
+4. Deliver once to scoped subscribers after publication. A multi-Block subscriber receives one filtered envelope, applies it as a unit, then can present it. Reconcile text and selection in the input turn, defer geometry. If a view throws, mark that view stale for a scoped reread. Caller receives success for the committed state. A request retried with the same ID, actor and fingerprint can retrieve the cached result within the documented session window. A mismatched reuse refuses. After eviction require a fresh read and decision before retrying an uncertain write.
+5. History entry = ordered forward/inverse, actor, original client generation, before/after directed selection, before/after history tokens and coalescence key. One owner is one undo stack shared by its clients. Undo the latest eligible entry, Redo its next inverse traversal. Both call the same validator/install/publish path as ordinary edits with cause undo/redo, preserving fresh monotonic revisions. Build a fresh Plan against the current head for traversal. Byte/field preimages describe authored values; old revision numbers in a removed Block record never reset its version clock. Move the cursor only on success. Refuse an unavailable required codec or changed preimage without popping history.
+6. Coalesce adjacent insert-only typing by the same actor/client generation, Block and typing style, with contiguous gaps, within a provisional 750 ms idle window. Merge history entries only; each key still publishes immediately. End grouping on navigation, selection change, composition, paste, explicit command, Save capture, another writer or history traversal. Keep exact inverse ordering. A new edit on an undone branch discards redo. Set the dirty indicator from current history token ≠ saved token in O(1), including exact Undo to the saved state. Pin the saved token identity across entry eviction. Clear/release unreachable preimages under a declared session history memory limit and report the oldest undoable action.
+7. Map every client's own anchor/head through the splice with affinity; collapse a deleted interior gap to the replacement end by default. Restore the recorded selection on Undo/Redo only for its original live generation in the appropriate view, and set browser selection only if it owns focus. Another initiating client keeps its own mapped selection and focus. Provisional composition cancels with recoverable candidate text if a peer edit invalidates its base. Missing bookmark after scoped recovery clamps to a verified gap or reports selection lost.
+
+New owners start with an explicit baseline. Save, reconstruction, mount, queries, focus, mode changes and previews are administrative and create no undo entry. Migration requiring an authored data change needs a separate explicit operation. History for authored Workspace placement is separate from Document history. Reject cross-owner atomic batches before any participant installs. A future local AI proposal can capture expected revisions, plan asynchronously and submit through the same serialized owner. Stale proposals return current revision for human re-evaluation. No lock spans an await or a user decision.
+
+**Delivery cursor.** observe captures the image and registers the subscriber at the same version, buffering later deltas while mount builds. On same epoch and from=appliedRev, apply once. If to≤appliedRev ignore old delivery. A gap, unsupported mutation or lost generation requests a fresh *Block* image plus required local dependencies and installs a fresh observe cursor. Pause/replace the prior subscription atomically and discard stale callbacks. A client subscribed to only one Block checks its Block revisions, so unrelated owner commits do not trigger recovery. A Window merely changing its width receives no semantic revision.
