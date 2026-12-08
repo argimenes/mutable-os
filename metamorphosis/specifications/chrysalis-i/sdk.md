@@ -26,9 +26,9 @@ interface RoleRule {
   max: number | "many"
 }
 interface BlockType extends Definition {
-  family: "record" | "text" | "composite"
+  // Optional reusable text, composition and asset components can be combined.
   capabilities: readonly string[]
-  roles: readonly RoleRule[]
+  relationshipRules: readonly RoleRule[]
   create(args: Json): Result<ObjectValue>
   decode(data: ObjectValue): Result<ObjectValue>
   encode(data: Readonly<ObjectValue>): ObjectValue
@@ -42,18 +42,23 @@ interface BlockPropertyType extends Definition {
   multiplicity: "onePerGroup" | "many"
   inherits: boolean
   effect(value: Json): PresentationEffect
+  bind?(effect: BlockEffectPort): Lease<void>  // scoped behaviours and commands
   invalidates: readonly Damage[]
 }
 interface BoundaryPolicy {
   atStart: "include" | "exclude"
   atEnd: "include" | "exclude"
   partial: "retainSurvivors"
-  consumed: "retire" | "coverReplacement"
+  replaced: "coverReplacement" | "retireSegment"
+  deleted: "removeSegment" | "pointBefore" | "pointAfter"
+  finalSegment: "retireProperty" | "refuseRemoval"
 }
 interface StandoffType extends Definition {
   target: "standoff.text"
   boundary: BoundaryPolicy
-  presentation: { strategy: TypeKey; parameters: ObjectValue }
+  render?(port: RenderPort): RenderBinding
+  interaction?: InteractionContribution
+  anchorKinds: readonly ("range" | "point")[]
   invalidates: readonly Damage[]
 }
 interface RegistrationBatch {
@@ -65,7 +70,7 @@ interface RegistrationBatch {
 interface ExtensionHost { install(batch: RegistrationBatch): Result<Lease<void>> }
 ```
 
-A scope-specific schema is checked on create, set, decode and migration. Each definition declares the permitted data and metadata, including defaults; a deterministic factory supplies initial values. Constructed records receive their IDs from the owner. Child role checks, identity uniqueness, range checks and affected cross-record invariants still run at owner admission. encode/decode are pure over JSON, independent of DOM. Plugins cannot replace core shape checking with a renderer. The intrinsic mount port provides read/subscribe, occurrence context, supported presentation strategies and a scoped command submitter. A headless reader can use the same definition. A named presentation strategy is an ordinary rendering contribution resolved at mount, with update and dispose lifecycle. Conformance includes withdrawing it independently of authoring.
+A scope-specific schema is checked on create, set, decode and migration. Each definition declares the permitted data and metadata, including defaults; a deterministic factory supplies initial values. Constructed records receive their IDs from the owner. Child role checks, identity uniqueness, range checks and affected cross-record invariants still run at owner admission. encode/decode are pure over JSON, independent of DOM. Plugins cannot replace core shape checking with a renderer. The intrinsic mount port provides read/subscribe, occurrence context, supported presentation strategies and a scoped command submitter. A headless reader can use the same definition. A type supplies its own rendering function or imports an underline, style or wrapped-path helper. Conformance includes withdrawing it independently of authoring.
 
 **Relationships.** An authored edge has a role key, subject and object. Both Block types declare compatible ends, form and counterpart. Role multiplicity is checked per declared end and role in the final staged graph. For cross-owner references the writer can enforce subject-side cardinality and verify the other end's type and role on new admission. The profile admits only unlimited incoming cross-owner reference roles. A stronger object-side restriction would require coordination at its owner. Permit unresolved existing references on reload with their original identities.
 
@@ -87,9 +92,9 @@ New Document construction stages the root, first empty Text Block and content ed
 | core/window@1 | composite with window-chrome mount, presents role, move command on Workspace placement |
 | core/application@1 | record with app-definition key and opens role, start in requested mode via APPSESSION |
 | core/document@1 | composite with document.content slot and persistence-boundary capability. Core supplies the owner service for this admitted boundary family. |
-| core/text@1 | text family with standoff.text, document.content and text.layout capabilities. Uses the base family editor and canonical splice handler. |
+| core/text@1 | optional text component with standoff.text, document.content and text.layout capabilities. Uses the reusable text editor and canonical splice handler. |
 
-The privileged operations are owner creation, validation/install of a transaction, filesystem replacement and live host resource allocation. Choosing a colour, a new semantic record or a Block's view requires none of those privileges. Introducing a new persistence family or changing the canonical text grammar is a separate core review under EXT-REV-01. [Extension review](../../decisions/register.md#ext-rev-01)
+The privileged operations are owner creation, validation/install of a transaction, filesystem replacement and live host resource allocation. Choosing a colour, a new semantic record or a Block's view requires none of those privileges. Changing a shared persistence guarantee or changing the canonical text grammar is a separate core review under EXT-REV-01. [Extension review](../../decisions/register.md#ext-rev-01)
 
 | Standoff key | Value, strategy and damage |
 |---|---|
@@ -98,7 +103,7 @@ The privileged operations are owner creation, validation/install of a transactio
 | core/underline-red@1 | JSON true, core/svg-underline@1 with red stroke, overlay |
 | core/underline-blue@1 | JSON true, same strategy with blue stroke, overlay |
 
-All four use exclude/exclude, retainSurvivors and retire. A run is bold or italic if at least one applicable descriptor enables that style. Removing one of two overlapping bold descriptors preserves the other effect. Underline IDs remain separately inspectable even when ranges coincide. Bind from a validated snapshot, patch only affected coverage and release bindings when a descriptor or client is removed. A style renderer can use run spans without nesting an arbitrary graph of authored ranges.
+All four exclude pure insertions at the edges, retain surviving coverage, preserve fully replaced segments and remove wholly deleted range segments. A run is bold or italic if at least one applicable descriptor enables that style. Removing one of two overlapping bold descriptors preserves the other effect. Underline IDs remain separately inspectable even when ranges coincide. Bind from a validated snapshot, patch only affected coverage and release bindings when a descriptor or client is removed. A style renderer can use run spans without nesting an arbitrary graph of authored ranges.
 
 | Block Property key and schema | Applicability, scope, group and effects |
 |---|---|
@@ -108,10 +113,89 @@ All four use exclude/exclude, retainSurvivors and retire. A run is bold or itali
 | core/font-size@1, finite positive CSS px | text.layout or text-bearing composite, either scope, size group. Inheritable, style + geometry + overlay. |
 | core/align@1, start / center / end / justify | text.layout, either scope, alignment group. Inheritable when the parent supplies it. Invalidate line fragments and dependent overlays. |
 
-Each built-in uses onePerGroup. Here `appliesTo` lists alternatives, an empty list declines all. Visual surfaces advertise the applicable capabilities explicitly. A valid set in the same group replaces the prior effective member in that scope as one transaction. Unknown or ambiguous compatibility refuses the edit. Additional types using many must define a deterministic composition order, or register a distinct group. The owner checks group conflicts before install.
+Each built-in uses onePerGroup. Here `appliesTo` lists alternatives, an empty list declines all. Visual surfaces advertise the applicable capabilities explicitly. The optional Block Property binding receives its installed Property ID and validated value plus an update on value change or a rebind; withdrawal disposes the effect and its commands. A valid set in the same group replaces the prior effective member in that scope as one transaction. Unknown or ambiguous compatibility refuses the edit. Additional types using many must define a deterministic composition order, or register a distinct group. The owner checks group conflicts before install.
 
 **Effective presentation.** Resolve each slot from host defaults, inherited effective presentation of the visual parent (only for inheritable slots), intrinsic defaults including the entity heading style, explicit entity slot value, then permitted occurrence override. Highest present layer wins. A heading's accessibility role/level travels with the entity through every host. Selecting another font size changes its metrics only. No visual-parent traversal across an unmounted external reference. A parent change propagates only to mounted descendants that inherited the affected slot. Keep both cascade sources to detect a change in provenance without measuring an unchanged effective value. Behavioural effects such as accessible heading semantics must be deterministic and installed/disposed with the binding. A future Property requiring an authored side effect must express it in a planned transaction, never a mount callback.
 
-**Range commands.** For length L and scalar gaps [s,e), create requires 0 ≤ s < e ≤ L. Move by signed d gives [s+d,e+d). Expand(start,k) subtracts k from s, expand(end,k) adds k to e. Contract does the converse. Require positive integer k, both bounds in range and nonempty result. Refuse an overrun or collapse without clamping. setRange replaces either/both bounds atomically and retains the ID. delete removes the identified descriptor. Duplicate author actions on equal bounds have separate IDs. The [mutation rules](transactions.md) govern text-induced boundary movement.
+**Type identity and behaviour.** A versioned TypeKey identifies authored semantics. Capabilities describe operations an instance supports; relationshipRules independently admit reciprocal subject/object roles, forms, cardinality and peer type/capability. Record, text and composite are useful implementation recipes. An extension can combine text, child composition, assets and spatial behaviour using its own codec and public components. Reject incompatible schemas or conflicting claims for one field at install. Adding such a type requires no enum or core dispatch change.
 
-**Independent construction exercise.** Install acme/note@1 as a record Block with plain JSON caption and a document.content role, acme/measure@1 as a positive integer entity Property on that Block, and acme/proof@1 as a text range using the existing SVG strategy with a green stroke. Its Block mount reads caption and measure through MountPort. The module declares the three schemas and registrations together. Create and edit all three from the command port, save, uninstall, reopen, edit an unrelated sibling, save again, reinstall and reopen. Compare IDs, ordering, payloads and raw metadata throughout. A duplicate type, invalid measure or attempted edit of the opaque note must refuse without partial installation or content loss. A feature that needs a new case in the core decoder or dispatch switch fails the experiment.
+## Durable Property and Segment commands
+
+Use Document-scoped CreateProperty(type,value,meta,segments), UpdateProperty(id,value,meta), RemoveProperty(id), AddSegment(property,block,anchor), RemoveSegment(property,segment), and SetAnchor(property,segment,block,anchor). Move/expand/contract resolve the selected Segment ID and produce a SetAnchor. A range moves by adding a signed scalar distance to both gaps; expansion/contraction moves the chosen edge only. Bounds must be valid for that Block. A point can move or be deliberately reassigned; contracting a range to zero refuses unless an explicit point conversion is admitted. Reassignment may move a segment between Blocks of the same Document. The indexed queries in C expose both directions. One contextual **Remove annotation** command deletes the selected Property without editing the text. An optional discoverable shortcut can invoke it when inspection has an identified target; offer a chooser for overlap. Backspace in ordinary text keeps its editing meaning. [Policy and inverses](transactions.md)
+
+## Rendering, effects and registered interactions
+
+```ts
+interface RenderSlice {
+  property: Readonly<StandoffHeader>; segment: Readonly<Segment>
+  visible: Anchor; layout: number; client: ClientId
+}
+interface RenderPort {
+  fragments(slice: RenderSlice): readonly LocalBox[] | "pending"
+  boxes(block: BlockRef, visible: Anchor, layout: number): readonly LocalBox[] | "pending"
+  lines(): readonly VisualLine[]
+  lane(slice: RenderSlice): number | "pending"
+  overlay(layer: "annotation" | "supplement"): OwnedDrawing
+  invalidate(damage: Damage): void
+}
+type RenderBatch =
+  | { kind: "segments"; visible: readonly RenderSlice[] }
+  | { kind: "bulk"; type: TypeKey; block: BlockRef; anchors: readonly Anchor[];
+      indices: readonly number[]; clip: Range; layout: number }
+interface RenderBinding { update(batch: RenderBatch): void; dispose(): void }
+interface OwnedDrawing {
+  path(key: string, localPath: string, stroke: string): void
+  label(key: string, at: LocalBox, text: string): void
+  remove(key: string): void
+  dispose(): void
+}
+interface InteractionContext {
+  client: ClientId; activeMode?: TypeKey; property: PropertyId
+  segments: readonly SegmentId[]; gap?: number; key?: string
+  event: "enter" | "exit" | "hover" | "click" | "key"
+  submit(request: Request): Result<CommandReceipt>
+}
+interface InteractionContribution {
+  priority: number
+  events: readonly ("enter" | "exit" | "hover" | "click" | "key")[]
+  applicable(context: InteractionContext): boolean
+  commands: readonly TypeKey[]
+  mode?: TypeKey
+  handle(context: InteractionContext): "observe" | "consume" | "pass"
+}
+interface BlockEffectPort {
+  readonly property: Readonly<PropertyValue>
+  readonly target: ReadPort
+  setPresentation(effect: PresentationEffect): void
+  contextualCommands(keys: readonly TypeKey[]): Lease<void>
+  request(damage: Damage): void
+}
+```
+
+RenderSlice.segment carries the complete logical anchorage, including both offscreen ends. visible is the intersection with the raised text. A semantic header or geometry generation change updates only affected live bindings. Bulk input borrows the layer’s range array and supplies only intersecting indices; the bracket and underline helpers may call boxes for clipped anchors without allocating Property objects. The editor supplies local transformed fragments and lanes after its read phase; pending schedules a future update. OwnedDrawing accepts keyed SVG path/fill or supplementary labels and removes this binding's contributions on release. Supplementary labels use text content and all coordinates are local. The stroke path may express arbitrary wrapped geometry. A new bracket renderer constructs end hooks only at visible **true** endpoints and draws clipped continuation strokes on wrapped lines. It uses no live layout reads. Optional run-style, underline and split-path helpers use this same port. Unmount, property retirement, layer disposal or module withdrawal releases bindings, handles, listeners and generation-bound work. Render effects have no direct mutation authority.
+
+InteractionContext supplies event kind, active client/mode, target Property, matching Segment IDs, checked logical caret or hit, modifiers and scoped submit/preview facilities. The gateway intersects actual registered interests with local queried hits; no interest means no annotation lookup on ordinary typing. Deduplicate by Property across overlapping segments and send enter/exit when membership crosses zero. Pure observers may show a supplemental label but cannot cancel input. Explicit mode activation binds to one selected Property/occurrence. Precedence is composition/native reserved handling, explicit active mode for declared keys, then an eligible targeted click or registered contextual shortcut, then ordinary editor handling. Break simultaneous priority ties by declared priority then stable type, Property and Segment IDs; an ambiguous destructive shortcut requests target selection. Notify observers separately; dispatch at most one consumer. A non-mode handler cannot consume printable text. Escape, lost focus, removal, generation change and provider release exit the mode and release its contributions. No competing DOM listeners.
+
+**Three-SDK qualification.** An external module registers a captioned note Block combining editable text with ordered child support. Its own command toggles a schema-defined caption field via SetDataField. An inspection Block Property adds an accessible supplementary caption and contextual action through BlockEffectPort. A proof Standoff draws the custom bracket through RenderPort; clicking it enters a bounded inspection mode. Register a command for removing the selected annotation, a bulk search layer, and a current-line tint that reads cached lines. Compare first-party and external privileges. Create all three, cold reopen without the module, edit a qualified sibling, restore the module, and inspect IDs, order, values, custom effects and commands. Reject a duplicate key or invalid value as a unit. Verify one consumption under overlap, zero duplicate geometry reads, no global input listeners and complete disposal.
+
+## Ephemeral Property layers
+
+```ts
+type LayerSource = { key: string } & (
+  | { kind: "ranges"; block: BlockRef; anchors: readonly Anchor[] }
+  | { kind: "references"; properties: readonly PropertyId[]; segments: readonly SegmentId[] })
+type Stamp = { document: OwnerId; epoch: string; revisions: ReadonlyMap<BlockId, Rev>;
+               queryGeneration: number; layoutGeneration?: number }
+interface Layer {
+  replace(sources: readonly LayerSource[], stamp: Stamp): Result<void>
+  add(sources: readonly LayerSource[], stamp: Stamp): Result<void>
+  remove(keys: readonly string[]): void
+  clear(): void
+  visible(show: boolean): void
+  dispose(): void
+}
+```
+
+The runtime creates an opaque feature-owned lease for a registered type, a Document-session or client scope, and an invalidation policy. Each source group has a caller-provided stable group key (the remove keys). Bulk add/replace validates the stamp and atomically swaps only that layer's groups. Publish one invalidation per affected subscribed presentation; allocate drawing handles only where visible. Separate features cannot clear each other's layers. A session layer is shared by clients of the same resident Document and expires at session close. Client scope expires on client destruction. Hide releases visible handles and can retain range data. Release cancels tasks, source subscriptions and pending frame requests. Clearing an empty layer is a no-op.
+
+Policies: track a committed splice map; invalidate on source edit; rerun the originating query with cancellation; follow durable Property/Segment IDs by resolving current anchors; or regenerate from layout on a fresh generation. A deleted target drops its effect without deleting unrelated groups. A delayed producer must prove current scope, epoch, source revisions, query generation and (for layout) live layout generation before publication. Compact arrays and ID groups are sufficient. A feature may lazily materialise only visible decorations through editor.decorations / editor.temporaryRanges. Layer operations never emit a durable mutation, dirty transition, authored Undo entry or saved record. A line extension may use the same surface and cached lines directly without creating one Property per line.

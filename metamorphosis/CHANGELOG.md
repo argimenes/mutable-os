@@ -1,5 +1,9 @@
 # Metamorphosis file changelog
 
+## Chrysalis I contract refinement
+
+Revised the existing A–J suite and [recorded the dispositions](specifications/chrysalis-i/refinement.md). Updated the Constitution, Atlas indexes, passports, glossary, decisions, questions and coverage matrix. The Atlas viewer now exposes two existing text experiments on a disposable sample. The production editor and repository formats retain their previous implementation.
+
 ## Chrysalis I requirements and technical design
 
 Added the [review entry and ten design artefacts](specifications/chrysalis-i/README.md) under `specifications/chrysalis-i/`. Updated the workspace, Atlas and specifications indexes, the runtime and structure passports, terminology, question register and specification matrix to locate the slice proposals. This entry records a design submission.

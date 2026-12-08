@@ -1,10 +1,12 @@
 import { build } from 'esbuild';
 import { mkdir, copyFile } from 'node:fs/promises';
+import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 process.chdir(fileURLToPath(new URL('.', import.meta.url)));
 await mkdir('dist', { recursive: true });
 await build({
-  entryPoints: ['src/main.jsx'],
+  entryPoints: { main: 'src/main.jsx', 'prototypes/chrysalis': 'prototypes/chrysalis.js' },
+  nodePaths: [path.resolve('node_modules')],
   bundle: true,
   format: 'esm',
   splitting: true,
@@ -18,6 +20,8 @@ await build({
   logLevel: 'warning',
 });
 await Promise.all([
+  copyFile('prototypes/chrysalis.html', 'dist/prototypes/chrysalis.html'),
+  copyFile('prototypes/chrysalis.css', 'dist/prototypes/chrysalis.css'),
   copyFile('index.html', 'dist/index.html'),
   copyFile('node_modules/mermaid/dist/mermaid.min.js', 'dist/mermaid.min.js'),
 ]);

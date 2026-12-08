@@ -71,3 +71,7 @@ The named Mutable disciplines and passport conventions are project formulations.
 ### Declarative relationality
 
 A composite declares what each participant must provide. A Block can also declare which roles, counterparts and forms of ownership it accepts for itself. The owner of the authored relationship checks both ends and the relationship’s own invariants when it admits a change. Capability-based roles allow a new type to join an established composition. Exact type identity remains appropriate when it carries an essential guarantee, as with a Spread’s two Leaves. [Contracts and witnesses](../specifications/relational-contracts.md#contracts)
+
+### Demand-driven materialisation and geometric knowledge
+
+An authoritative entity exists independently of its runtime and visual representations. Each client raises only the content and resources its current work requires. A representation may be partial, incremental, replaceable or disposable. Geometry has its own lifetime: a presentation may retain a measured footprint after releasing Cells and DOM nodes, qualify it as provisional on invalidation, and measure it again when exact placement is needed. These principles refine Representational Independence, Locality and Latent Complexity for Chrysalis I. [Refinement and qualification](../specifications/chrysalis-i/refinement.md)

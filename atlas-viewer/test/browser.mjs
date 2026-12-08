@@ -166,6 +166,35 @@ try {
     403
   );
   assert.equal((await page.request.post(base + '/api/atlas')).status(), 405);
+  await go('metamorphosis/specifications/chrysalis-i/README.md');
+  const prototypePage = page.waitForEvent('popup');
+  await page.getByRole('link', { name: 'Open the two interactive text prototypes' }).click();
+  const demo = await prototypePage;
+  demo.on('pageerror', e => errors.push(e.message));
+  await demo.getByText('Second text.', { exact: true }).first().waitFor();
+  await demo.locator('#compact button').click();
+  assert.equal(await demo.locator('#first').innerText(), 'Edited text.');
+  assert.equal(await demo.locator('#second').innerText(), 'Edited text.');
+  await demo.locator('#close').click();
+  await demo.locator('#undo').click();
+  assert.equal(await demo.locator('#first').innerText(), 'Closed');
+  assert.equal(await demo.locator('#second').innerText(), 'Second text.');
+  await demo.locator('#redo').click();
+  assert.equal(await demo.locator('#second').innerText(), 'Edited text.');
+  const red = demo.locator('#cell-text .range-red');
+  const blue = demo.locator('#cell-text .range-blue');
+  const overlap = demo.locator('#cell-text .range-red.range-blue');
+  assert.equal((await red.allTextContents()).join(''), 'bc');
+  assert.equal((await blue.allTextContents()).join(''), 'cd');
+  assert.equal(await overlap.innerText(), 'c');
+  await demo.locator('#cells button').click();
+  assert.equal(await demo.locator('#cell-text').innerText(), 'aZde');
+  assert.equal(await demo.locator('#ranges').innerText(), 'Blue [2, 2]');
+  assert.equal(await red.count(), 0);
+  assert.equal(await blue.innerText(), 'd');
+  await demo.locator('#reset-cells').click();
+  assert.equal(await overlap.innerText(), 'c');
+  await demo.close();
   assert.deepEqual(errors, []);
   console.log(
     'Browser checks passed for the local workspace, hierarchy, maturity, full-text search, preview, both source repositories, split resizing, restored reading positions, a persistent draggable board, Mermaid, graph exploration and mobile navigation.'

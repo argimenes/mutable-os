@@ -1,6 +1,6 @@
 # Specification entry points
 
-[Chrysalis I requirements and contract specification](chrysalis-i/README.md) · A–J review package, alternatives, experiments and roadmap.
+[Chrysalis I requirements and contract specification](chrysalis-i/README.md) · Revised A–J package, [contract dispositions and traceability](chrysalis-i/refinement.md).
 
 **Phase V review paths.** [Cells, coordinates and standoff policies](core-editor.md) · [Operation contracts](core-editor-operations.md) · [Input, occurrences and geometry](core-editor-occurrences.md).
 

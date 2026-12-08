@@ -138,6 +138,13 @@ export function DocumentReader({
     article = useRef(null);
   const restore = useReadingPosition(scroll, target, pane, true);
   useEffect(() => {
+    // This reviewed fixture has an executable Atlas build alongside its source.
+    for (const link of article.current.querySelectorAll('a[data-file="atlas-viewer/prototypes/chrysalis.html"]')) {
+      link.removeAttribute('data-file');
+      link.href = '/prototypes/chrysalis.html';
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+    }
     let live = true;
     const figures = Array.from(
       article.current.querySelectorAll('figure.diagram')

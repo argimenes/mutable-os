@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chrysalis · executable references</title><link rel="stylesheet" href="./chrysalis.css"></head>
+<body>
+<main>
+<a href="/#file=metamorphosis%2Fspecifications%2Fchrysalis-i%2FREADME.md">Return to the Chrysalis design</a>
+<h1>Try the text prototypes</h1>
+<p>These earlier Mutable experiments run on a disposable passage in this tab. Both use their historical annotation rules. Chrysalis specifies different behaviour for a completely replaced range.</p>
+<section aria-labelledby="compact-title"><h2 id="compact-title">One Document, two occurrences</h2>
+<p>Replace the selected scalar interval. Both occurrences subscribe to the same compact Document and maintain their own Cells. Close the first occurrence, then undo from the remaining view.</p>
+<form id="compact"><label>Start <input name="start" type="number" min="0" value="0" required></label><label>End (exclusive) <input name="end" type="number" min="0" value="6" required></label><label>Replacement <input name="text" value="Edited"></label><button>Replace text</button></form>
+<div class="controls"><button id="close">Close first occurrence</button><button id="undo">Undo</button><button id="redo">Redo</button><button id="reset-compact">Reset passage</button></div>
+<div class="outputs"><div><h3>First occurrence</h3><output id="first"></output></div><div><h3>Second occurrence</h3><output id="second"></output></div></div>
+<p id="compact-status" role="status"></p></section>
+<section id="cell-endpoints" aria-labelledby="cell-title"><h2 id="cell-title">Cell endpoints under replacement</h2>
+<p>The red and blue ranges overlap in “abcde”. Replace “bc” to inspect which endpoints survive. This experiment reports inclusive bounds and the number of displaced Cell indexes it wrote.</p>
+<p><output id="cell-text" aria-label="Annotated passage" aria-describedby="ranges"></output></p>
+<output id="ranges"></output>
+<form id="cells"><label>Start <input name="start" type="number" min="0" value="1" required></label><label>End (exclusive) <input name="end" type="number" min="0" value="3" required></label><label>Replacement <input name="text" value="Z"></label><button>Replace text</button></form>
+<button id="reset-cells">Reset ranges</button>
+<p id="cell-status" role="status"></p></section>
+</main><script type="module" src="./chrysalis.js"></script></body></html>

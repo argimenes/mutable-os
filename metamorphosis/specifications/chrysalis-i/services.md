@@ -10,7 +10,8 @@ The composition root installs the three SDK registries, command descriptors and 
 ```mermaid
 flowchart TD
   SHELL["SHELL · restore / launch"] --> R["Resolver + instance registry"]
-  R --> STORE["STORE · filesystem repository"]
+  R --> STORE["STORE · owner repository"]
+  STORE --> Folder["StoragePort · local folder"]
   R --> EXT["EXT · type registries"]
   R --> DOC["DOC · resident owner"]
   SHELL --> APP["APPSESSION · headless or hosted"]
@@ -47,7 +48,7 @@ type Result<T> = { ok: true; value: T } | { ok: false; error: Failure }
 interface Entity { readonly ref: BlockRef; readonly version: Version }
 interface Resolver {
   resolve(ref: BlockRef, signal?: AbortSignal): Promise<Result<Lease<Entity>>>
-  openFile(path: string): Promise<Result<Lease<Entity>>>
+  openFile(key: StorageKey): Promise<Result<Lease<Entity>>>
 }
 interface Repository {
   locate(owner: OwnerId): Result<FileBinding>
@@ -55,7 +56,8 @@ interface Repository {
   replace(binding: FileBinding, bytes: Uint8Array, expected: FileToken):
     Promise<Result<FileToken>>
 }
-interface FileBinding { owner: OwnerId; path: string; generation: number }
+type StorageKey = string  // opaque outside the adapter and binding UI
+interface FileBinding { owner: OwnerId; key: StorageKey; generation: number }
 interface FileImage { bytes: Uint8Array; token: FileToken }
 type FileToken = string  // opaque conditional-write proof, includes absent-file case
 ```
@@ -83,11 +85,11 @@ interface ReadPort {
   readonly version: Version
   supports(capability: string): boolean
   property(id: PropertyId): PropertyValue | undefined
-  range(id: PropertyId): Standoff | undefined
+  segment(id: SegmentId): SegmentHit | undefined
   slice(range: Range): string
 }
 interface Observation {
-  initial: BlockRecord
+  initial: BlockImage
   at: Version
   listen(receive: (delta: BlockDelta) => void): Lease<void>
   release(): void
@@ -109,3 +111,58 @@ interface PresentationEffect {
 ```
 
 MountPort is supplied only for a DOM host in this slice. Text and Property constructors, command planners and codecs receive data-only ports. Registering a non-DOM projection later requires a compatible surface adapter. observe installs a buffering cursor before returning Observation; listen drains that cursor in order. Disposing an observation without attaching a listener releases the buffer. Access to Block-specific fields, such as a note caption, is through the validated initial record and subsequent SetDataField deltas. A presentation strategy binds to a client, takes validated descriptor values and corresponding scope-limited fragments, updates only its installed effects, and releases them with its binding.
+
+## Shared engine and range queries
+
+```ts
+interface SegmentHit { property: PropertyId; type: TypeKey; segment: Readonly<Segment> }
+interface BlockImage {
+  record: BlockRecord; headers: readonly StandoffHeader[]; segments: readonly SegmentHit[]
+}
+interface SegmentQueries {
+  at(block: BlockId, gap: number): readonly SegmentHit[]
+  intersecting(block: BlockId, interval: Range): readonly SegmentHit[]
+  contained(block: BlockId, interval: Range): readonly SegmentHit[]
+  byProperty(id: PropertyId): readonly Segment[]
+  byBlock(id: BlockId): readonly SegmentHit[]
+  byType(type: TypeKey): readonly StandoffHeader[]
+}
+interface VersionedMatches {
+  owner: OwnerId; blocks: readonly { target: BlockRef; at: Version; matches: readonly Range[] }[]
+}
+interface BatchRequest {
+  owner: OwnerId; blocks: readonly { target: BlockRef; at: Version; splices: readonly Splice[] }[]
+}
+interface TextEngine {
+  find(blocks: readonly BlockRef[], literal: string): Result<VersionedMatches>
+  replaceBatch(plan: BatchRequest): Result<CommandReceipt>
+}
+```
+
+Queries read one coherent owner revision. At gap g a range matches start ≤ g < end, a point matches at = g. For nonempty query [a,b), intersect intervals when start < b and end > a; contain when a ≤ start and end ≤ b. Include points with a ≤ at < b in both; at(EOF) retrieves an end point. For coincident items preserve authored Property/segment order and deduplicate Properties by ID on request. A Block query scans only its derived bucket. A requested byType query may scan Document headers; cache only if measured. byProperty looks up the canonical list. A virtual client uses intersection, including a covering range whose two endpoints are both offscreen. Reads never instantiate Cells. An exact geometry query additionally needs a qualified layout context.
+
+**One local writer.** In a running workspace a single local owner host arbitrates acquisition, including backend jobs and frontend sessions. The browser or Node can run the same headless engine in that host. A second process submits a versioned batch to that host or refuses when it cannot reach the active authority. For a closed file, a backend job must first acquire exclusive local ownership through the same binding authority, reread the verified file generation, then admit its batch. An independent offline tool must obtain the local writer lease or decline. A short synchronous admission lock serialises validation/install; the ownership lease covers the longer resident/edit/save lifetime. A stale token or binding returns conflict. A resident edit becomes dirty and reaches storage only through explicit Save. No write-behind from a background worker. [Batch semantics](transactions.md) · [Storage guarantees](persistence.md)
+
+## Storage and presentation demand
+
+```ts
+interface StoragePort {
+  readonly guarantees: { atomicReplace: boolean; conditionalReplace: boolean; durableFlush: boolean }
+  read(key: StorageKey): Promise<Result<FileImage>>
+  stat(key: StorageKey): Promise<Result<FileToken>>
+  replace(key: StorageKey, bytes: Uint8Array, expected: FileToken): Promise<Result<FileToken>>
+  list?(folder: StorageKey): Promise<Result<readonly StorageKey[]>>
+}
+interface ViewportDemand {
+  client: ClientId; generation: number; visible: LocalBox; overscanPx: number
+  pins: readonly { block: BlockId; anchor: Anchor }[]
+}
+interface VisualLine {
+  block: BlockId; range: { start: number; end: number }   // equal gaps for an empty line
+  bounds: LocalBox; baseline?: number; generation: number
+}
+```
+
+The repository owns profile encoding and identity resolution. Only the local-folder adapter interprets keys, handles file selection, verified relative locators, temp names, flush and rename. It cleans its own temporary files. A public remove/write-in-place API has no required caller; optional listing serves an explicit file chooser. The recommended in-memory test adapter can simulate failures and weaker guarantees. Future remote adapters must declare their own guarantees. No provider-specific API reaches the frontend editor.
+
+ViewportDemand expresses need, including active input pins. Each participating Block client chooses what to raise and reports measured extents to its enclosing presentation. One presentation owns hierarchy, extent estimates and retained local geometry. The gateway uses logical selection and can request the target line before projecting focus. The geometry port returns exact, provisional, invalid or pending results keyed by context; exact hit-testing accepts only valid measurements. [Virtualisation and geometry](algorithms.md)

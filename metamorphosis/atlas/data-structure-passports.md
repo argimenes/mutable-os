@@ -280,6 +280,6 @@ Phase VI candidate. [NP05](#np05) · [OCC](../ontology/entity-catalogue.md#occ) 
 
 [Existing host slots and Spread checks](../specifications/relational-contracts.md) · [Trust and stale-preview cases](../verification/requirements-readiness.md#rt08)
 
-### Chrysalis I · proposed DS01–10 profile
+### Chrysalis I · refined DS01–10 profile
 
-DS01 is private to each editable OCC. DS03 can supply authoritative ranges with zero Cells. DS04 carries a splice, a positional map and explicitly resolved boundary exceptions. DS07 stores their inverses independently of any client. DS08 compares current and saved history tokens. DS02 remains local to each mount and serves multiple measured-fragment consumers. Trust begins at owner commit for logical values and at layout generation publication for visual values. These are proposed specialisations for the slice. [Representation alternatives and costs](../specifications/chrysalis-i/algorithms.md) · [Discriminating trials](../specifications/chrysalis-i/experiments.md).
+DS03 owns authoritative text and Document Standoff records with independently identified Block-local segments. A derived Block bucket becomes trustworthy on reconstruction or atomic membership update; start with direct numeric iteration. DS04 publishes explicit changed anchors and DS07 retains before/after records across client disposal. DS08 compares saved and current history tokens. DS01 can be complete or partial per OCC. DS02 retains compatible coordinate-only footprints in the presentation after subordinate DOM/Cell release. A provisional extent can guide scrolling but cannot answer a caret hit. [Reference and alternatives](../specifications/chrysalis-i/algorithms.md) · [Evidence gates](../specifications/chrysalis-i/experiments.md)

@@ -25,6 +25,10 @@ Fonts, scripts, the search index and diagram rendering are local during use. `PO
 
 The browser remembers tabs, reading positions, splits, board cards and graph arrangements in local storage for this address. Use **Reload Atlas from disk** at the foot of the sidebar after editing source Markdown. If referenced code or the academic archive is absent, the source pane identifies the missing file.
 
+## Try the Chrysalis reference prototypes
+
+Open the Chrysalis I review in the reader and select **Open the two interactive text prototypes**. A separate local tab runs the existing compact Document and lightweight Cell models on disposable fixtures. Try replacing text, closing an occurrence, undoing, and inspecting inclusive range endpoints. The prototype entry is built with the viewer and remains usable on a custom port. The example uses the earlier Mutable semantics. [Chrysalis review](../metamorphosis/specifications/chrysalis-i/README.md)
+
 ## Authoring and verification
 
 Existing Markdown headings, explicit anchors, relative links, tables and Mermaid fences supply the navigation and diagrams. Optional YAML front matter is displayed as metadata. Hierarchy and maturity views interpret the existing passport and matrix conventions. Their source documents remain accessible when those conventions change. The viewer creates its search index in memory and writes no architectural records.

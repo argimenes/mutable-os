@@ -5,7 +5,7 @@ status: proposed-for-review
 ---
 # B · Type Atlas
 
-A Document is the persistence and transaction boundary. Its Text Block is the authority for text and range meaning. Each Window or headless caller holds a lease on that same authority. A new Window gets a new occurrence, even when it points to an already resident entity.
+A Document is the persistence and transaction boundary. Its Text Block holds the authoritative text. The Document owns Standoff meaning and coordinates all anchorage changes. Each Window or headless caller holds a lease on that same authority. A new Window gets a new occurrence, even when it points to an already resident entity.
 
 ## Identity and lifetime
 
@@ -14,7 +14,7 @@ A Document is the persistence and transaction boundary. Its Text Block is the au
 | OwnerId | Created once for a Document or Workspace, unique in the bound filesystem namespace. Two files claiming one owner require explicit resolution. | Rename, move with verified rebind, save and restart |
 | BlockId / BlockRef | Owner allocates an opaque ID. Entity equality is the pair (owner, id). A root has its own BlockId too. Copy as a new Document mints an owner and rewrites local references deliberately. | Unmount, residency changes and order changes within that owner |
 | RelationId | Edge owner allocates an ID. Two reference edges with equal endpoints can have different roles or order. An owned move within one owner retains the edge ID. | Reorder and reopen, including a temporarily unresolved reference |
-| PropertyId | Unique within its Block across both Property categories. Assign on creation, restore on Undo, keep distinct coincident ranges. | Save/reopen, remount and renderer withdrawal |
+| PropertyId / SegmentId | A Document allocates Standoff Property and Segment IDs. A Block Property ID is scoped to its Block. A Segment has one owning Property and one target Text Block in that Document. | Reanchoring, remount, Undo and restart |
 | ClientId | Identifies one occurrence in its host context. A Workspace can retain the key and presentation settings across restarts. A transient host allocates its own disposable key. | A saved placement can restore the key. Live identity always includes mount generation. |
 | Generation, revision, state token | Fresh mount generation per binding, fresh authority epoch per acquisition after eviction. Revisions increase on every actual commit including Undo. A history state token identifies one logical history position. | Only saved revision numbers are durable. Leases, epochs, state tokens and history are session values. |
 
@@ -40,8 +40,13 @@ interface PropertyValue {
   value: Json
   meta: ObjectValue
 }
-interface Standoff extends PropertyValue { range: Range }
-interface TextData { text: string; standoff: Standoff[] }
+type SegmentId = string
+type Anchor = { kind: "range"; start: number; end: number }
+            | { kind: "point"; at: number; affinity: "before" | "after" }
+interface Segment { id: SegmentId; block: BlockId; anchor: Anchor }
+interface Standoff extends PropertyValue { segments: Segment[] } // at least one
+interface DocumentFile extends OwnerFile { kind: "document"; standoff: Standoff[] }
+interface TextData { text: string }
 interface BlockRecord {
   id: BlockId
   type: TypeKey
@@ -82,7 +87,7 @@ interface WorkspaceFile extends OwnerFile {
 }
 ```
 
-The text family decodes `data` into TextData. In the initial family each Standoff is a contiguous, nonempty Block-local range. Tagged points, disjoint segments and provenance extensions in the Atlas have no new authoring operations in this slice. Preserve unqualified input through the [file admission policy](persistence.md). A Property's metadata is opaque JSON within its type schema. Array order is stable for equal visual priority. Display sorting never rewrites authored order.
+The registered text component decodes TextData. DocumentFile.standoff stores each semantic record once, with its ordered segments. IDs distinguish coincident segments. Different Properties can interpret the same passage. Entity Block Properties remain in BlockRecord.properties. Authored segment order survives independent of visual order. Preserve unqualified input under the [file admission policy](persistence.md).
 
 ## Authority, clients and views
 
@@ -92,7 +97,7 @@ interface TextEntity {                  // read-only view of DS03
   readonly ref: BlockRef
   readonly version: Version
   readonly text: string                 // coherent when the revision is published
-  readRange(id: PropertyId): Standoff | undefined
+  localSegments(): readonly SegmentHit[]
   readProperty(id: PropertyId): PropertyValue | undefined
 }
 interface Lease<T> { readonly value: T; release(): void }
@@ -113,12 +118,14 @@ interface Client {
   readonly generation: number
   readonly target: BlockRef
   reconcile(change: BlockDelta): void
-  rebuild(snapshot: BlockRecord, at: Version): void
+  rebuild(snapshot: BlockImage, at: Version): void
   unmount(): void
 }
 ```
 
-DS03 owns a maintained plain-text field and identified descriptor values. A canonical descriptor may internally address a gap through a compact position index. A headless read must return exact scalar bounds without opening a view. A native client owns its sequence, direct first/last covered Cell bindings and inverse boundary buckets, optional DOM run/SPAN mappings, direction of selection, composition buffer, local boxes and SVG handles. It may discard all of them. A thumbnail can implement Client with no Cells. A read-only BlockRecord snapshot is acquired only at an explicit materialisation, save or recovery boundary. [DS01–DS10](../../atlas/data-structure-passports.md) · [BlockDelta](transactions.md)
+DS03 maintains the text field and Document-owned numeric segments. A Block-local bucket holds references to (Property, Segment) records. Build it at reconstruction and update it in the same commit that adds, removes or reanchors a segment. The bucket contains no mutable copy of its bounds. A Property lookup supplies its own segments directly. An ordinary offset edit stages a before/after for just the touched Segment IDs and installs numeric values on those entries. It never clones the whole Property, its other Blocks’ segments, or the Document table to change one anchor. Header edits explicitly enumerate that Property’s affected Blocks. A failed plan publishes neither new buckets nor records. An observer of a Block receives its relevant Property headers and segments together with the text view at one revision. [Queries](services.md) · [Accepted outcomes](transactions.md)
+
+**Demand-driven materialisation.** Residency means that an authority is present. Materialisation means that a client has raised some working representation. Mounting attaches a representation to a surface. A resident headless Document edits with zero Cells; an editable occurrence can retain all logical Cells and mount a window of DOM runs, or raise only a subset of Cells. A renderer may own handles for just the visible part of one segment. Releasing runs or a Block mount can retain a measured footprint in the enclosing presentation. Destroying the presentation releases its cache. These states have independent lifetimes.
 
 ## The five foundational Blocks
 
@@ -128,7 +135,7 @@ DS03 owns a maintained plain-text field and identified descriptor values. A cano
 | core/window@1 (WIN) | Workspace-owned Block. A reference selects an Application. Its spatial occurrence stores outer bounds and z-order. | Draggable chrome, pointer capture, resize preview and live registration generation |
 | core/application@1 (APP instance configuration) | Workspace-owned instance referring to an independently registered application definition and to the Document it opens. | APPSESSION supports windowed, supplied unwindowed surface, or headless mode. Session may outlive its last Window. |
 | core/document@1 (DOC) | Document file root, owns ordered content. Holds no placement state for Windows showing it. | Authority binding, history, revisions, dirty token and manual save destination |
-| core/text@1 (TEXT) | Document-owned plain text, typed entity Block Properties and Standoff descriptors. | Zero or more independently mounted editors, run projections or passive readers |
+| core/text@1 (TEXT) | Document-owned text and entity Block Properties; indexed access to locally anchored segments. | Zero or more independently mounted editors, run projections or passive readers |
 
 A Window **presents** an Application, an Application **opens** a Document, and a Document **owns and composes** Text. A Workspace **owns** its Window and Application configuration independently. The saved occurrence tree determines visual containment, including a second view of the same target. Reference cycles are legal. Recursive presentation stops on a target already on that occurrence's path. A root placement is implicitly under the Workspace's root occurrence. Its `via` resolves in the Workspace. Descendant `via` edges resolve from the parent target. Thus a Window's visual child can be an Application that has another structural parent.
 
@@ -136,6 +143,20 @@ A Window **presents** an Application, an Application **opens** a Document, and a
 |---|---|---|
 | Entity | Heading semantics, default font, text, annotated ranges | Document owner admits changes. All clients receive the committed outcome. |
 | Occurrence presentation | Width, local text size, colour override | Workspace owner persists explicit overrides for a saved occurrence. Temporary hosts hold them for the session. Apply [per-type precedence](sdk.md). |
-| Transient | Caret, hover, composition, request generation, frame cache, SVG | Private to an occurrence. Unmount detaches pending work and data. |
+| Transient | Caret, hover, composition, request generation, frame cache, SVG | Private to an occurrence. Unmount detaches handles. A parent presentation may retain valid detached geometry. |
 
 Visual containment confers neither write permission nor deletion rights. Closing a Window releases its client tree. Deleting an authored Window removes its Workspace-owned definition and dependent placement records in one Workspace edit. The referenced Application and Document have independent lifetimes.
+
+## Identity through structural changes
+
+| Operation | Outcome for identity, segments and references |
+|---|---|
+| Move within a Document | Retain (owner,id), Property and Segment IDs. Only composition edges and their order change. |
+| Future move between Documents | Ownership is authored. Old owner-qualified references become unresolved and retain their original target. The destination uses a new qualified identity even if its local ID is retained. Decide retain versus mint at transfer design. Offer an explicit repair action for prior references. |
+| Copy | Allocate a new Block identity, leave source and its references untouched. Proposed default for a same-Document copy is independent copied Properties with new IDs for the included segments, preserving source grouping among copied segments. Adding the copy as another segment of the original assertion requires explicit intent. |
+| Transclude | A non-owning live relationship targets the original qualified Block. It can become unresolved. Repeated traversal has a cycle guard. |
+| Project | A client presents the same authoritative target. Creating a view creates no authored relationship unless the user separately saves a placement. |
+
+**Structural segment policy for review.** A split in one Document leaves intact segments on their side and rebases right offsets. For a crossing range retain the left Segment ID and allocate a right Segment ID under the same Property. A point on the split goes left for before affinity and right for after. Merge translates right anchors by the previous left length and keeps distinct IDs. Deleting a Block removes only its segments and applies the final-segment rule in E. Undo restores all IDs and order. For a future transfer of one Block in a multi-Block assertion, require an explicit disposition: detach moved segments, or create a separately identified destination assertion with provenance for the transferred subset. Prevent a single Document-owned Property from spanning two owners. Decide atomicity and cross-file recovery before offering that operation.
+
+**Alternative displayed text.** In this slice editable clients share scalar source coordinates. A future normalised, redacted or expanded projection needs a revision-qualified source↔display map that returns exact, ambiguous or unmappable positions, including many-to-one and hidden spans. Resolve edits against verified source intervals or offer read-only display. A display Cell ordinal or a visible glyph alone cannot identify authored text. No general projection engine is required.

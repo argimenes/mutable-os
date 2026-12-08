@@ -78,7 +78,7 @@ sequenceDiagram
   p0->>p1: observe(t)
   p1->>p3: snapshot plus version and buffered subscription
   p3->>p2: bind editor and Property presentations
-  p3->>p3: build own Cells and DOM then drain buffered deltas
+  p3->>p3: build demanded Cells and DOM then drain buffered deltas
 ```
 
 Pseudocode
@@ -102,7 +102,7 @@ sequenceDiagram
   participant p3 as Client
   participant p4 as Geometry
   p0->>p1: dispatch core/replace at caret with expected version
-  p1->>p2: admit planned TextSplice
+  p1->>p2: admit one-splice TextBatch
   p2->>p2: validate and install text plus range outcome and inverse
   p2->>p3: reconcile accepted delta
   p3->>p3: splice local Cells and update display and caret
@@ -130,9 +130,9 @@ sequenceDiagram
   participant p3 as Client
   p0->>p1: replace [1,3) of abcde with Z
   p1->>p2: admit against t at 7
-  p2->>p2: stage bc to Z and exceptions for R and B
+  p2->>p2: stage bc to Z and explicit segment postimages
   p2->>p3: deliver owner 12 to 13 and t 7 to 8
-  p3->>p3: remove R then bind B to d and map I
+  p3->>p3: retain R on Z and bind B to d and I to the full text
   p3->>p0: active caret at gap 2
 ```
 
@@ -140,9 +140,9 @@ Pseudocode
 
 ```text
 before = {text: abcde, R: [1,3), B: [2,4), I: [0,5)}
-after  = {text: aZde, B: [2,3), I: [0,4)}
+after  = {text: aZde, R: [1,2), B: [2,3), I: [0,4)}
 if validation of any exception fails: keep before, history cursor, dirty token and client untouched
-otherwise record one inverse carrying bc, R and B preimages
+otherwise record one inverse carrying bc and all three segment preimages
 ```
 
 ## S06 · Create and move a Standoff Property
@@ -156,10 +156,10 @@ sequenceDiagram
   participant p2 as Owner
   participant p3 as Geometry
   p0->>p1: create red underline on [1,3)
-  p1->>p2: validate schema and stage SetStandoff
+  p1->>p2: validate schema and stage SetStandoff and first SetSegment
   p2->>p0: publish descriptor R and assigned ID
-  p0->>p1: move R right by one scalar
-  p1->>p2: admit SetStandoff R from [1,3) to [2,4)
+  p0->>p1: move segment r1 right by one scalar
+  p1->>p2: admit SetSegment r1 from [1,3) to [2,4)
   p2->>p0: reconcile R with same ID
   p0->>p3: invalidate union of old and new underline fragments
 ```
@@ -373,7 +373,7 @@ sequenceDiagram
   participant p2 as Commands
   participant p3 as Owner
   participant p4 as Client
-  p0->>p1: install note plus measure plus proof definitions
+  p0->>p1: install note plus inspection caption plus bracket definitions
   p1->>p1: validate batch keys schemas strategies and roles
   p2->>p3: create note and apply both Property categories
   p3->>p4: reconcile new entity and descriptors
@@ -387,7 +387,7 @@ Pseudocode
 ```text
 new note offers document.content; Document already accepts that capability
 save, disable, cold reopen, edit a qualified sibling and save again
-reinstall, revalidate and compare note caption, measure value, proof bounds and IDs
+reinstall, revalidate and compare note caption, caption effect, bracket bounds and IDs
 duplicate key or unsupported major: reject the new binding; preserve existing records
 ```
 
@@ -403,3 +403,291 @@ duplicate key or unsupported major: reject the new binding; preserve existing re
 | Copy/cut/paste | Copy the selected plain text preserving logical order. Cut captures range, revision and focus, writes clipboard, then revalidates before deleting. A failed clipboard write or stale selection leaves content intact. Paste revalidates the destination after reading plain text and commits one replacement. |
 | Select all, Save and Undo | Select all covers the active Text Block in this slice. Command-S/Control-S targets the active Document binding, independent of Window identity. Undo/Redo resolve that Document's history. Native modal text fields retain their own input ownership. |
 | IME and assistive input | Record preimage and mount generation on compositionstart. Show candidate updates locally. Cancel restores the view. compositionend or the matching final input commits exactly once. A stale base returns recoverable candidate text. Check a real OS IME, keyboard-only command route and accessibility heading announcements. |
+
+## S15 · Edit one Block of a shared Property
+
+F21.
+
+```mermaid
+sequenceDiagram
+  participant p0 as Gateway
+  participant p1 as Document
+  participant p2 as Client t
+  p0->>p1: replace t:[1,3) with Z
+  p1->>p1: scan bucket(t) and stage changed numeric segments
+  p1->>p2: commit TextBatch and SetSegment outcomes
+  p2->>p2: reconcile visible t and schedule local paint
+```
+
+R.r2 on u keeps its anchor and u keeps its revision. No u range scan or renderer notification.
+
+## S16 · Change the shared assertion
+
+F21.
+
+```mermaid
+sequenceDiagram
+  participant p0 as Inspector
+  participant p1 as Document
+  participant p2 as Client t
+  participant p3 as Client u
+  p0->>p1: UpdateProperty(R,value,meta)
+  p1->>p1: read R.segments and deduplicate target Blocks
+  p1->>p2: deliver R header for t
+  p1->>p3: deliver same header for u
+```
+
+One semantic preimage and one history entry. Each client redraws only its raised segments. Undo updates both.
+
+## S17 · Correct a completely annotated word
+
+F11, F21.
+
+```mermaid
+sequenceDiagram
+  participant p0 as Input
+  participant p1 as Engine
+  participant p2 as Document
+  participant p3 as Client
+  p0->>p1: replace bc with Z
+  p1->>p2: stage R.r1 at [1,2) and retain value
+  p2->>p3: publish explicit anchors and new text
+  p3->>p3: draw surviving red segment on Z
+```
+
+The left-over blue segment covers d. Pure deletion removes r1 and keeps R via r2. RemoveProperty(R) instead leaves text and blue coverage unchanged.
+
+## S18 · Create and release a search layer
+
+F25.
+
+```mermaid
+sequenceDiagram
+  participant p0 as Search
+  participant p1 as Layer
+  participant p2 as Editor
+  p0->>p1: open client layer and replace result groups
+  p1->>p2: publish one changed window set
+  p2->>p2: raise visible temporary ranges
+  p0->>p1: dispose lease
+  p1->>p2: remove only this layer's handles
+```
+
+Authoritative revision, saved bytes, history and dirty token are unchanged after bulk replace, hide/show and disposal.
+
+## S19 · Highlight durable identities
+
+F23, F25.
+
+```mermaid
+sequenceDiagram
+  participant p0 as Inspector
+  participant p1 as Layer
+  participant p2 as Document
+  participant p3 as Editor
+  p0->>p1: replace with group of Property and Segment IDs
+  p1->>p2: resolve named targets and current segments
+  p1->>p3: invalidate visible referenced anchors
+  p2->>p1: publish later SetSegment change
+  p1->>p3: refresh affected visible reference
+```
+
+Use a session layer for both clients. A removed target disappears from this effect; another feature's layer survives.
+
+## S20 · Discard late search results
+
+F25.
+
+```mermaid
+sequenceDiagram
+  participant p0 as Search
+  participant p1 as Document
+  participant p2 as Layer
+  p0->>p1: capture epoch and relevant Block revisions
+  p0->>p0: start query generation 8
+  p1->>p1: commit edit to search source
+  p0->>p2: replace results from generation 8
+  p2->>p0: reject stale stamp
+```
+
+Invalidate or schedule the current query on a changed source. Completion after disposal also drops the result before allocating paths.
+
+## S21 · Find and replace without a view
+
+F26, F29.
+
+```mermaid
+sequenceDiagram
+  participant p0 as Node caller
+  participant p1 as Owner host
+  participant p2 as Engine
+  participant p3 as Client
+  p0->>p1: resolve owner and submit literal query
+  p1->>p2: find named Blocks against captured revisions
+  p2->>p1: replaceBatch with matching preimages
+  p1->>p3: publish one filtered envelope
+```
+
+A resident dirty Document stays authoritative. Run the same operation without any clients and count zero Cells, DOM or geometry. Save is explicit.
+
+## S22 · Apply a collective text batch
+
+F15, F26.
+
+```mermaid
+sequenceDiagram
+  participant p0 as Commands
+  participant p1 as Engine
+  participant p2 as Document
+  participant p3 as Views
+  p0->>p1: two matches in cat/cat at base revision
+  p1->>p1: build ox/ox once and compute final segment moves
+  p1->>p2: validate complete multi-Block plan
+  p2->>p3: publish one transaction with per-Block deltas
+```
+
+One ordinary Undo restores both occurrences of “cat”. A stale final Block, overlapping edits or a failing validator publishes nothing.
+
+## S23 · Raise a new viewport interval
+
+F27.
+
+```mermaid
+sequenceDiagram
+  participant p0 as Viewport
+  participant p1 as Block client
+  participant p2 as Geometry
+  participant p3 as Renderer
+  p0->>p1: request visible interval plus overscan and pins
+  p1->>p1: retain overlap and raise newly demanded chunks
+  p1->>p2: request missing line measurements
+  p2->>p0: publish extents and compensate scroll anchor
+  p2->>p3: publish clipped line fragments
+```
+
+A covering segment with both endpoints offscreen can still cross the new interval. Release departing handles; the Document revision is unchanged.
+
+## S24 · Evict a Block and retain its footprint
+
+F27, F28.
+
+```mermaid
+sequenceDiagram
+  participant p0 as Viewport
+  participant p1 as Block client
+  participant p2 as Geometry
+  p0->>p1: release departed unpinned region
+  p1->>p1: unmount DOM and dispose render handles
+  p1->>p2: retain coordinate-only measured footprint
+  p0->>p2: ask extent on return
+```
+
+Use measured height if compatible; if width changed, return a provisional extent and schedule a new measurement when demanded.
+
+## S25 · Edit and undo offscreen
+
+F26, F27.
+
+```mermaid
+sequenceDiagram
+  participant p0 as Caller
+  participant p1 as Document
+  participant p2 as Viewport
+  participant p3 as Client
+  p0->>p1: replace logical interval in unmounted chunk
+  p1->>p2: mark offscreen extent provisional
+  p1->>p3: publish delta to subscribed occurrence
+  p0->>p1: undo against Document history
+```
+
+Map logical selection without raising every Cell. Navigating to the edited gap requests just its window, then restores native caret on exact geometry.
+
+## S26 · Resize a live Window
+
+R03, F28.
+
+```mermaid
+sequenceDiagram
+  participant p0 as Window
+  participant p1 as Viewport
+  participant p2 as Geometry
+  participant p3 as Renderer
+  p0->>p1: request new width and preserve anchor
+  p1->>p2: invalidate incompatible lines and extents
+  p2->>p1: publish measured visible heights
+  p2->>p3: update affected underline lanes
+```
+
+Keep pinned IME region. Provisional offscreen estimates guide layout until revisited. Commit final Workspace bounds once; Document history is unchanged.
+
+## S27 · Regenerate a visual-line effect
+
+F28.
+
+```mermaid
+sequenceDiagram
+  participant p0 as Layout
+  participant p1 as Line extension
+  participant p2 as Layer
+  p0->>p1: publish new VisualLine bounds and generation
+  p1->>p2: replace current-line tint for this client
+  p2->>p2: dispose superseded drawing
+```
+
+The extension consumes cached bounds after layout reads. A stale callback is ignored. No durable line Property or additional character measurement.
+
+## S28 · Register an independent bracket renderer
+
+F20, F24.
+
+```mermaid
+sequenceDiagram
+  participant p0 as Module
+  participant p1 as Registry
+  participant p2 as Editor
+  participant p3 as Bracket
+  p0->>p1: install proof type and renderer factory
+  p2->>p1: resolve visible type binding
+  p2->>p3: update semantic anchors and clipped fragments
+  p3->>p2: emit keyed bracket path through overlay port
+```
+
+A segment entering midway through a line gets an open continuation edge. On withdrawal release bracket paths and keyboard bindings; preserve authored meaning.
+
+## S29 · Route overlapping Standoff handlers
+
+F14, F24.
+
+```mermaid
+sequenceDiagram
+  participant p0 as Gateway
+  participant p1 as Queries
+  participant p2 as Handler
+  participant p3 as Document
+  p0->>p1: query at caret only for active interests
+  p0->>p2: notify observers and select eligible active mode
+  p2->>p0: consume registered inspection key
+  p0->>p3: dispatch chosen semantic command if required
+```
+
+Bare typing follows the editor; reservations protect IME. Escape/deletion/unmount revokes the mode. Two overlapping segments of one Property cause one enter/exit.
+
+## S30 · Resolve and manually save through the port
+
+F18, F29.
+
+```mermaid
+sequenceDiagram
+  participant p0 as Application
+  participant p1 as Repository
+  participant p2 as StoragePort
+  participant p3 as Folder
+  p0->>p1: resolve verified owner binding
+  p1->>p2: read opaque key
+  p2->>p3: read local file image and token
+  p0->>p1: save captured owner generation
+  p1->>p2: replace with expected file token
+  p2->>p3: flush and replace within declared guarantees
+```
+
+Confirm captured state token only after replacement. A stale token, busy writer or uncertain result leaves later work dirty and has an explicit recovery path.

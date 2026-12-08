@@ -49,3 +49,5 @@ Phase II expands these terms into [resource and representation passports](resour
 ### Chrysalis I terminology proposed for review
 
 A **Block entity** is an authoritative owned Block, distinct from the scholarly ENTITY referent. A **client Block ID** identifies an occurrence in its hosting context; a saved placement may preserve that key. A **relationship ID** identifies the authored edge, independently of the number of mounted occurrences reached through it. An **Application Block** stores an instance configuration; APP names its registered definition and APPSESSION its live execution. [Identity and ownership table](../specifications/chrysalis-i/types.md).
+
+**Standoff Property / Segment.** The Document identifies the assertion and separately identifies each Block-local extent or intentional point. An ephemeral layer can reference those identities or present derived ranges. **Visual line** names a presentation-specific logical interval and measured box at a layout generation. [Chrysalis type contracts](../specifications/chrysalis-i/types.md)

@@ -85,3 +85,5 @@ classDiagram
 ### Chrysalis I · proposed runtime profile
 
 The Workspace owns authored WIN and Application configuration Blocks. APP remains the registered application definition. APPSESSION may acquire a Document headlessly. A durable OCC key restores a presentation while its runtime generation expires on unmount. The proposed resolver returns one authoritative entity per owner-qualified Block ID and independent leases to clients. [Type and lifetime table](../specifications/chrysalis-i/types.md) · [Service contracts](../specifications/chrysalis-i/services.md).
+
+**Refinement.** Distinguish authoritative residency, materialisation of a working representation and attachment to a surface. An enclosing presentation can retain compatible geometry after releasing a subordinate mount. Durable Standoff records live at DOC; one or more independently anchored segments target its Text Blocks. Session/client layers have separate leases and expiry. [Types and lifetimes](../specifications/chrysalis-i/types.md)

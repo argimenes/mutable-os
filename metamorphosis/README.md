@@ -1,6 +1,6 @@
 # Project Metamorphosis
 
-**Chrysalis I · submitted for design review.** Follow a selected-text replacement through two independent editors, one Document history and a manual save. [Executive summary, decisions and complete A–J package](specifications/chrysalis-i/README.md).
+**Chrysalis I · contract refinement submitted for review.** [Dispositions and traceability](specifications/chrysalis-i/refinement.md) · [Try the two text prototypes](../atlas-viewer/prototypes/chrysalis.html). Follow a selected-text replacement through two independent editors, one Document history and a manual save. [Executive summary, decisions and complete A–J package](specifications/chrysalis-i/README.md).
 
 **Extension-First review · submitted for human architectural review.** [Final report and proposed expressive core](progress/phase-reports/EXTENSION_FIRST_ARCHITECTURAL_REVIEW_REPORT.md) · [Audit matrix](atlas/extension-first-audit.md) · [Requirements methodology](verification/requirements-readiness.md).
 
