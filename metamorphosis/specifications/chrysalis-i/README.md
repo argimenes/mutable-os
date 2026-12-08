@@ -8,6 +8,8 @@ baseline: 408315f035748c13d7d3e9a6427a72b02354c060
 
 **Refined design submitted for review · 8 December 2026.** A researcher corrects an annotated word in a resizable Window. The annotation follows the correction. Its other segment, in a second Text Block, keeps its identity and position. A headless caller can apply and reverse the same edit while both Blocks are offscreen. The [disposition report and traceability matrix](refinement.md) identify the approved decisions, outstanding questions and qualification gates.
 
+**Current allocation.** I1 is complete. The numbered design sections below preserve detailed contracts and historical proposals. Use the revised increment plan and matrix for delivery timing, evidence reuse and exclusions. [Roadmap](roadmap.md) · [Requirement allocation](allocation.md) · [I2 review brief](i2-brief.md)
+
 ## Try the prototypes
 
 The I1-C experiment embeds the native editor in a SolidJS component. Close the editor, use **Append punctuation**, then reopen to see the same Document. [Open the SolidJS experiment](../../chrysalis-i/html/i1-solid.html) · [I1-C qualification and review guide](../../chrysalis-i/CONSOLIDATION.md)

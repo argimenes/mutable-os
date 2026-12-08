@@ -1,6 +1,8 @@
 # Specification coverage
 
-**I1-D · implementation submitted for review.** DS03/04/07 and PROP/RANGE/TX use compact splices with explicit referent exceptions. OCC qualifies native endpoints and inspector demand in two presentations. [Requirements](../specifications/chrysalis-i/requirements.md) · [Evidence and reading order](../chrysalis-i/DELTA-AND-ANCHORAGE.md)
+**Chrysalis planning.** I1 is complete. The revised I1–I9 plan uses bilateral contract qualification at every new provider boundary. [Per-requirement allocations](../specifications/chrysalis-i/allocation.md) · [Capability Ledger](../atlas/capability-ledger.md) · [I2 review gate](../specifications/chrysalis-i/i2-brief.md)
+
+**I1-D · qualified foundation.** DS03/04/07 and PROP/RANGE/TX use compact splices with explicit referent exceptions. OCC qualifies native endpoints and inspector demand in two presentations. [Requirements](../specifications/chrysalis-i/requirements.md) · [Evidence and reading order](../chrysalis-i/DELTA-AND-ANCHORAGE.md)
 
 **Extension-First review.** Consult the cross-cutting matrix for construction, contraction, necessary core change, evidence and remaining decisions at each magnification. The historical maturity values below retain their original scope. [16-area audit](../atlas/extension-first-audit.md) · [Baseline coverage](../atlas/extension-first-coverage.md) · [Requirements gate](../verification/requirements-readiness.md)
 

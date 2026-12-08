@@ -41,6 +41,8 @@ Stable IDs identify outcomes even if their implementation changes. **M** means r
 | CI-N05 · M | Reproduce cold/warm costs at 1k, 10k, 100k and 1M scalar characters with sparse and dense ranges, including headless, one and two clients. Report distributions, outliers, memory and teardown separately by operation and environment. | P10–14 · [measurement protocol](experiments.md) |
 | CI-N06 · M | A reviewer can trace one typed replacement from command admission to patch, inverse, both clients and manual Save, naming the owner and failure disposition at each step. An ordinary new type contributes no change to core dispatch, persistence grammar or renderer switches. | P05,12,13,15 · [D](sdk.md), [H](sequences.md) |
 
+**Current assignment and exclusions.** The revised allocation maps every original ID, including formerly excluded Grid/TabRow, transclusion and graph storage, to its current gate or continuing exclusion. N05/N07 retain the existing extreme browser measurements as evidence. I6 qualifies changed presentation paths on realistic workloads. [Requirement-by-requirement matrix](allocation.md)
+
 ## Refinement acceptance
 
 **M** requires a working slice or qualification fixture. **C** requires the design contract now; a full product interface can follow. **E** marks an experimental representation in the register. **Future** marks a boundary to preserve without a construction gate. CI-R03 retains its original ID after promotion.

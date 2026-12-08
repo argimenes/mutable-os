@@ -75,6 +75,10 @@ Every built-in extension must use the same extensibility interfaces and contract
 
 Within the owning subsystem, direct calls and data access remain legitimate. Keep performance-critical internal operations direct. Where practicable, enforce the boundary with static dependency analysis and automated tests. [I1 source code audit](../specifications/chrysalis-i/roadmap.md#i1-source-audit)
 
+### Development Through Architectural Leverage
+
+Sequence work by the reusable capability a representative feature establishes. Qualify both SDK and provider through the public boundary, then retain the test for independent replacements. [Managerial policy and worked mock](architectural-leverage.md)
+
 ### Declarative relationality
 
 A composite declares what each participant must provide. A Block can also declare which roles, counterparts and forms of ownership it accepts for itself. The owner of the authored relationship checks both ends and the relationship’s own invariants when it admits a change. Capability-based roles allow a new type to join an established composition. Exact type identity remains appropriate when it carries an essential guarantee, as with a Spread’s two Leaves. [Contracts and witnesses](../specifications/relational-contracts.md#contracts)

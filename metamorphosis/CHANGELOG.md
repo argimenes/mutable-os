@@ -1,5 +1,9 @@
 # Metamorphosis file changelog
 
+## Chrysalis roadmap reorganisation
+
+Recorded I1 completion, the I2–I9 sequence, bilateral provider qualification, the Capability Ledger and the Block recovery register. All original requirement IDs retain an allocation or explicit deferral. [Roadmap](specifications/chrysalis-i/roadmap.md) · [Allocation](specifications/chrysalis-i/allocation.md) · [I2 brief for review](specifications/chrysalis-i/i2-brief.md)
+
 ## I1-D Delta and anchorage
 
 The trial publishes a compact splice, resolves numerical boundaries on demand and limits inspector work to the selected page. The SDK, transaction specification and DS03/04/07 passports reflect the change. [Implementation and qualification](chrysalis-i/DELTA-AND-ANCHORAGE.md)

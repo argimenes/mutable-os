@@ -1,5 +1,7 @@
 # Architecture Atlas
 
+**Chrysalis capability planning.** Follow a qualified or proposed public boundary to its owner, first consumer and tests. The recovery register explains which historical Blocks and concept-film scenarios merit a new increment. [Capability Ledger](capability-ledger.md) · [Block Repertoire Recovery Register](block-recovery.md) · [Authoritative roadmap](../specifications/chrysalis-i/roadmap.md).
+
 **Chrysalis I · refined vertical slice.** [Try the existing text prototypes](../../atlas-viewer/prototypes/chrysalis.html) · [Approved dispositions and refinement matrix](../specifications/chrysalis-i/refinement.md). Inspect how SHELL, WIN, APP, DOC, TEXT and the three SDKs cooperate in the first proposed incarnation. [Review package and Atlas amendments](../specifications/chrysalis-i/README.md) · [Thirty interaction sequences](../specifications/chrysalis-i/sequences.md).
 
 **Extension-First architectural review · submitted for human review.** [Core and application reassessment](../progress/phase-reports/EXTENSION_FIRST_ARCHITECTURAL_REVIEW_REPORT.md) · [Audit and coverage](extension-first-audit.md) · [Ten construction exercises](extension-first-exercises.md) · [Requirements readiness](../verification/requirements-readiness.md).
