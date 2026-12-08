@@ -1,5 +1,5 @@
 import { performance } from 'node:perf_hooks';
-import { Coordinates } from '../../core/coordinates.ts';
+import { LeafTextCoordinates } from '../../core/coordinates.ts';
 import { TextBuffer } from '../../core/text-buffer.ts';
 import { PieceTree } from './piece-tree.mjs';
 export const now = () => performance.now();
@@ -28,16 +28,16 @@ class Flat {
   constructor(text) {
     this.text = text;
     this.work = { coordinateSteps: 0, pairWrites: 0 };
-    this.c = new Coordinates(text, this.work);
+    this.c = new LeafTextCoordinates(text, this.work);
   }
   get length() {
-    return this.c.length;
+    return this.c.scalarLength;
   }
   unit(a) {
-    return this.c.unit(a);
+    return this.c.scalarGapToUtf16Gap(a);
   }
   scalar(a) {
-    return this.c.scalar(a);
+    return this.c.utf16GapToScalarGap(a);
   }
   slice(a, b) {
     return this.text.slice(this.unit(a), this.unit(b));
@@ -48,9 +48,9 @@ class Flat {
   prepare(a, b, text) {
     const l = this.unit(a),
       r = this.unit(b),
-      p = this.c.prepare(a, b, text);
+      p = this.c.prepareReplacement(a, b, text);
     return {
-      scalars: p.scalars,
+      scalars: p.insertedScalarCount,
       install: () => {
         this.text = this.text.slice(0, l) + text + this.text.slice(r);
         p.install();

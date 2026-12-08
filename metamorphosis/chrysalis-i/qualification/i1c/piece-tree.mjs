@@ -1,6 +1,6 @@
 // Implicit treap of immutable spans. Buffers index scalar/UTF-16 positions
 // once. Each node caches the two subtree totals. Pieces do not copy text.
-import { Coordinates } from '../../core/coordinates.ts';
+import { LeafTextCoordinates } from '../../core/coordinates.ts';
 const size = (n) => n?.size ?? 0,
   units = (n) => n?.units ?? 0;
 export class PieceTree {
@@ -18,7 +18,7 @@ export class PieceTree {
       start,
       end,
       chars: end - start,
-      width: buf.c.unit(end) - buf.c.unit(start),
+      width: buf.c.scalarGapToUtf16Gap(end) - buf.c.scalarGapToUtf16Gap(start),
       rank: this.seed,
       l: null,
       r: null,
@@ -32,9 +32,9 @@ export class PieceTree {
   }
   buffer(text) {
     if (!text) return null;
-    const buf = { text, c: new Coordinates(text, this.work) };
+    const buf = { text, c: new LeafTextCoordinates(text, this.work) };
     this.buffers.push(buf);
-    return this.node(buf, 0, buf.c.length);
+    return this.node(buf, 0, buf.c.scalarLength);
   }
   merge(a, b) {
     if (!a || !b) return a ?? b;
@@ -99,9 +99,9 @@ export class PieceTree {
       base += utf ? size(n.l) : units(n.l);
       at -= left;
       if (at <= width) {
-        const first = n.buf.c.unit(n.start);
+        const first = n.buf.c.scalarGapToUtf16Gap(n.start);
         return (
-          base + (utf ? n.buf.c.scalar(first + at) - n.start : n.buf.c.unit(n.start + at) - first)
+          base + (utf ? n.buf.c.utf16GapToScalarGap(first + at) - n.start : n.buf.c.scalarGapToUtf16Gap(n.start + at) - first)
         );
       }
       at -= width;
@@ -126,7 +126,7 @@ export class PieceTree {
       const left = Math.max(0, a - pos),
         right = Math.min(n.chars, b - pos);
       if (left < right)
-        out.push(n.buf.text.slice(n.buf.c.unit(n.start + left), n.buf.c.unit(n.start + right)));
+        out.push(n.buf.text.slice(n.buf.c.scalarGapToUtf16Gap(n.start + left), n.buf.c.scalarGapToUtf16Gap(n.start + right)));
       visit(n.r, pos + n.chars);
     };
     visit(this.root, 0);

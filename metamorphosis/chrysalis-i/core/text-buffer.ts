@@ -1,4 +1,4 @@
-import { Coordinates, type CoordinateWork } from './coordinates.ts';
+import { LeafTextCoordinates, type CoordinateWork } from './coordinates.ts';
 
 import { replaceDirectorySpan } from './directory.ts';
 
@@ -9,7 +9,7 @@ const MIN_EDITED_LEAF_UNITS = LEAF_UNIT_CAPACITY / 3;
 const BALANCED_SPLIT_BELOW_UNITS = 1.5 * LEAF_UNIT_CAPACITY;
 interface Chunk {
   text: string;
-  coords: Coordinates;
+  coordinates: LeafTextCoordinates;
   scalarEnd: number; // Exclusive cumulative block-local scalar gap.
   unitEnd: number; // Same boundary measured in UTF-16 code units.
 }
@@ -38,7 +38,7 @@ function partitionLeaves(text: string, work?: BufferWork, editing = false): Chun
     const str = text.slice(start, end);
     // An owned leaf must not pin a discarded large source string through a substring.
     const owned = text.length > LEAF_UNIT_CAPACITY ? Array.from(str).join('') : str;
-    result.push({ text: owned, coords: new Coordinates(owned, work), scalarEnd: 0, unitEnd: 0 });
+    result.push({ text: owned, coordinates: new LeafTextCoordinates(owned, work), scalarEnd: 0, unitEnd: 0 });
     start = end;
     if (work) {
       work.chunksMade++;
@@ -60,12 +60,14 @@ export class TextBuffer {
     this.#reindexSuffix(0);
   }
   #reindexSuffix(from: number) {
-    let end = this.#leaves[from - 1]?.scalarEnd ?? 0,
-      units = this.#leaves[from - 1]?.unitEnd ?? 0;
-    for (let i = from; i < this.#leaves.length; i++) {
-      const c = this.#leaves[i];
-      c.scalarEnd = end += c.coords.length;
-      c.unitEnd = units += c.text.length;
+    let cumulativeScalars = this.#leaves[from - 1]?.scalarEnd ?? 0;
+    let cumulativeUnits = this.#leaves[from - 1]?.unitEnd ?? 0;
+    for (let index = from; index < this.#leaves.length; index++) {
+      const leaf = this.#leaves[index];
+      cumulativeScalars += leaf.coordinates.scalarLength;
+      cumulativeUnits += leaf.text.length;
+      leaf.scalarEnd = cumulativeScalars;
+      leaf.unitEnd = cumulativeUnits;
       if (this.#work) this.#work.directoryWrites++;
     }
   }
@@ -98,13 +100,13 @@ export class TextBuffer {
     const i = this.#locate(gap, 'scalarEnd'),
       p = this.#leaves[i],
       prev = this.#leaves[i - 1];
-    return p ? (prev?.unitEnd ?? 0) + p.coords.unit(gap - (prev?.scalarEnd ?? 0)) : 0;
+    return p ? (prev?.unitEnd ?? 0) + p.coordinates.scalarGapToUtf16Gap(gap - (prev?.scalarEnd ?? 0)) : 0;
   }
   scalar(unit: number) {
     const i = this.#locate(unit, 'unitEnd'),
       p = this.#leaves[i],
       prev = this.#leaves[i - 1];
-    return p ? (prev?.scalarEnd ?? 0) + p.coords.scalar(unit - (prev?.unitEnd ?? 0)) : 0;
+    return p ? (prev?.scalarEnd ?? 0) + p.coordinates.utf16GapToScalarGap(unit - (prev?.unitEnd ?? 0)) : 0;
   }
   slice(start: number, end: number) {
     const first = this.#locate(start, 'scalarEnd'),
@@ -114,11 +116,11 @@ export class TextBuffer {
     const out: string[] = [];
     for (let i = first; i <= last; i++) {
       const p = this.#leaves[i],
-        base = p.scalarEnd - p.coords.length;
+        base = p.scalarEnd - p.coordinates.scalarLength;
       out.push(
         p.text.slice(
-          p.coords.unit(Math.max(0, start - base)),
-          p.coords.unit(Math.min(p.coords.length, end - base)),
+          p.coordinates.scalarGapToUtf16Gap(Math.max(0, start - base)),
+          p.coordinates.scalarGapToUtf16Gap(Math.min(p.coordinates.scalarLength, end - base)),
         ),
       );
     }
@@ -151,20 +153,20 @@ export class TextBuffer {
       leftLeaf === rightLeaf &&
       leftLeaf.text.length + inserted.length <= LEAF_UNIT_CAPACITY
     ) {
-      const baseScalar = leftLeaf.scalarEnd - leftLeaf.coords.length;
-      const startUnit = leftLeaf.coords.unit(start - baseScalar);
-      const endUnit = leftLeaf.coords.unit(end - baseScalar);
+      const baseScalar = leftLeaf.scalarEnd - leftLeaf.coordinates.scalarLength;
+      const startUnit = leftLeaf.coordinates.scalarGapToUtf16Gap(start - baseScalar);
+      const endUnit = leftLeaf.coordinates.scalarGapToUtf16Gap(end - baseScalar);
       const editedUnits = leftLeaf.text.length - endUnit + startUnit + inserted.length;
       if (this.#leaves.length === 1 || editedUnits >= MIN_EDITED_LEAF_UNITS) {
-        const coordinates = leftLeaf.coords.prepare(start - baseScalar, end - baseScalar, inserted);
+        const coordinates = leftLeaf.coordinates.prepareReplacement(start - baseScalar, end - baseScalar, inserted);
         const nextText =
           leftLeaf.text.slice(0, startUnit) + inserted + leftLeaf.text.slice(endUnit);
         if (this.#work) this.#work.unitsIndexed += inserted.length;
         return {
-          scalars: coordinates.scalars,
+          scalars: coordinates.insertedScalarCount,
           install: () => {
             const suffixMoved =
-              leftLeaf.text.length !== nextText.length || end - start !== coordinates.scalars;
+              leftLeaf.text.length !== nextText.length || end - start !== coordinates.insertedScalarCount;
             coordinates.install();
             leftLeaf.text = nextText;
             this.#cache = undefined;
@@ -179,11 +181,11 @@ export class TextBuffer {
     const prefix =
       leftLeaf?.text.slice(
         0,
-        leftLeaf.coords.unit(start - leftLeaf.scalarEnd + leftLeaf.coords.length),
+        leftLeaf.coordinates.scalarGapToUtf16Gap(start - leftLeaf.scalarEnd + leftLeaf.coordinates.scalarLength),
       ) ?? '';
     let suffix =
       rightLeaf?.text.slice(
-        rightLeaf.coords.unit(end - rightLeaf.scalarEnd + rightLeaf.coords.length),
+        rightLeaf.coordinates.scalarGapToUtf16Gap(end - rightLeaf.scalarEnd + rightLeaf.coordinates.scalarLength),
       ) ?? '';
     const neighbour = this.#leaves[lastLeaf + 1];
     if (
@@ -194,7 +196,7 @@ export class TextBuffer {
       lastLeaf++;
     }
     const replacement = partitionLeaves(prefix + inserted + suffix, this.#work, true);
-    const newSpanScalars = replacement.reduce((sum, leaf) => sum + leaf.coords.length, 0);
+    const newSpanScalars = replacement.reduce((sum, leaf) => sum + leaf.coordinates.scalarLength, 0);
     const oldSpanScalars =
       (this.#leaves[lastLeaf]?.scalarEnd ?? 0) - (this.#leaves[firstLeaf - 1]?.scalarEnd ?? 0);
     // Both spans include the same survivors. Their difference gives the net
