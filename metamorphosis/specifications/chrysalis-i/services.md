@@ -5,7 +5,7 @@ status: proposed-for-review
 ---
 # C · Service Atlas
 
-The composition root installs the three SDK registries, command descriptors and filesystem adapter, then calls restore. The symbols below are callable boundaries. Several belong on one owner object. A local keystroke on an active lease needs one synchronous admission call.
+The filesystem-backed desktop composition root installs the three SDK registries, command descriptors and filesystem adapter, then calls restore. The symbols below are callable boundaries. Several belong on one owner object. A local keystroke on an active lease needs one synchronous admission call.
 
 ```mermaid
 flowchart TD
@@ -34,10 +34,14 @@ flowchart TD
 | Repository.locate(owner), read(binding), replace(binding, bytes, expectedFile), bindVerified(owner, path) | Session-scoped filesystem adapter, locator table, safe writer. A verified file binding belongs to the owner independently of any host. | Missing or mismatched identity returns a repairable failure. Binding collisions never select the most recently read copy. [Filesystem protocol](persistence.md) |
 | Owner.read(ref), subscribe(ref, callback), observe(ref), admit(plan), undo(), redo(), save() | Holds Block entities, graph adjacency, affected-record validators, owner revision, history and dirty baseline. observe returns a consistent initial image and subscription cursor in one turn. Session history pins the owner. Save alone reaches the writer. | Single writer per owner. An exception during notification marks only that subscriber stale. Disposal detaches subscribers, cancels captured work or waits for a pending write. |
 | Commands.describe(context), dispatch(request), query(request) | Gateway, headless adapter and optional context menu share a registry and target binding. Dispatch uses a pinned target directly or asynchronously resolves it first. Capabilities, schemas, policy, trace sink and owner admission are its dependencies. | Return a typed result. Discovery is advisory. Recheck target, revision and caller when executing. Read operations use read-only ports. |
-| Gateway.bind(client, mode), release(binding) | Window focus and active input context install keyboard, beforeinput, pointer, clipboard and composition bindings on the editable surface. Reserved shortcuts route to the active owner. | One owner consumes an event. Cancel duplicate input, reject stale async clipboard results, release on unmount. No command catalogue scan per key. |
+| Gateway.bind(client, mode), release(binding) | The focused host surface and its active input context install keyboard, beforeinput, pointer, clipboard and composition bindings on the editable surface. History targets the eligible owner. Save requires a host with a storage binding. | One owner consumes an event. Cancel duplicate input, reject stale async clipboard results, release on unmount. No command catalogue scan per key. |
 | Application.start(config, mode), mount(target, host), unmount(client) | Registered APP definition acquires the Document. Window provides a surface when present. Mount uses the Block renderer, observe and a client-scoped disposer. | Failure releases acquired leases. Unmount is idempotent and does not release a peer's lease. |
 | Geometry.invalidate(damage), fragments(range, generation), dispose() | Each mounted editable surface batches reads and exposes valid local fragments to native navigation, hit testing, SVG underlines and temporary decorations. | Pending/unavailable on stale or unsupported coordinates. Disposal cancels callbacks and clears caches. [Cadence](algorithms.md) |
 | Trace.measure(stage, scope, counters) | Optional sink attached at meaningful operation boundaries. Includes owner/Block/client IDs, transaction ID, elapsed time and counts only when enabled. | Bounded local buffer, separately enabled detail, no synchronous filesystem logging per key. Observer failure cannot change semantic success. |
+
+## Transient Document and direct editor host
+
+For CI-F33, the host can create a private resident Document with the registered Document and Text constructors, giving it one owned Text Block and an exclusive lifetime lease. Both persistent and transient owners expose the same read, observe, admit and history operations. The transient factory takes registrations and an initial field value. It has no destination, storage adapter, repository entry or Document manager listing. A pinned target goes straight to the shared command gate. The host supplies MountPort and a local gateway binding directly to the registered Text renderer. Unmount releases its surface resources. Destruction revokes the private owner epoch and releases its history regardless of edit state. The resolver's file-open and close rules below apply to repository-managed owners. [Component, service and disposal contracts](semantic-input.md)
 
 ## Resolver and lifecycle contracts
 

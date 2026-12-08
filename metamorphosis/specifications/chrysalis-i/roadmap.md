@@ -31,3 +31,5 @@ At each gate record the tested revision, fixtures, machine, observations and exc
 **Deferred contract CI-F30.** Managed Text Ranges and Text Layers have an SDK and mutation contract for review. Full construction, a durable binding format and a general projection engine are outside the current increments. [Acceptance trace and persistence choice](text-layers.md)
 
 **CI-F31/F32 · contract extension only.** The four future SDK witnesses are an illuminated initial, an SVG symbol, language token colouring and an independent diagnostic layer. Full implementation, Initialo integration and CX15/CX16 qualification are deferred. None is a prerequisite for Chrysalis I.1 construction authorisation. [Future qualification](experiments.md)
+
+**CI-F33 · deferred.** The compact Text editor, standalone demonstration and twenty-field qualification are future work. I.1 can proceed with its Window mount and shared semantic engine. [SemanticInput](semantic-input.md) · [CX17](experiments.md#cx17)

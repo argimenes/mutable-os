@@ -1,5 +1,9 @@
 # Metamorphosis file changelog
 
+## SemanticInput
+
+Recorded CI-F33 for a compact host of the registered Standoff editor. The assessment defines transient Document lifetime, portable service attachments, field admission and authored value exchange. CX17 records the future standalone form and twenty-field qualification. [Assessment](specifications/chrysalis-i/semantic-input.md)
+
 ## Standoff character rendering and syntax highlighting
 
 Added CI-F31/F32 to the existing Chrysalis Standoff SDK, Type Atlas and rendering contracts. Recorded historical Mutable witnesses, first-applicable substitution, revision-qualified token patches and four future qualification scenarios under CX15/CX16. [Contract summary](specifications/chrysalis-i/README.md)

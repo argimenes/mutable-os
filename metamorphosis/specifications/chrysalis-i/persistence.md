@@ -7,6 +7,8 @@ status: proposed-for-review
 
 The proposed Chrysalis profile of Mutable JSON stores Blocks and edges as flat collections. The owner root determines what belongs in the file. A Workspace may contain two Windows onto one Document and saves no copy of its text. Explicit Document Save captures every owned Block even if its clients are closed.
 
+A host may also create a transient Document without binding it to storage. Its field value is an explicit projection of authored text and Standoff records. Opening, editing, committing and disposing that field perform zero file operations. [SemanticInput](semantic-input.md)
+
 ## Two files from the same session
 
 The short IDs are distinct within their declared scopes. The folder contains the Workspace and a Document at `Letters/folio.ink`. Reopen either independently. The Workspace's root provides the implicit parent for P1. The Document's owned content role is the route to P4. Bounds describe the spatial Window. Other placements use host layout.
