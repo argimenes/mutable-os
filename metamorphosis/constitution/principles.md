@@ -68,6 +68,13 @@ Astra is the first consumer of the prospective SDK. To review a foundational cha
 
 The named Mutable disciplines and passport conventions are project formulations. The historical works supply narrower, attributable ideas and do not prescribe Mutable’s object model or implementation.
 
+<a id="extensibility-boundary-integrity"></a>
+### Extensibility Boundary Integrity
+
+Every built-in extension must use the same extensibility interfaces and contracts available to third-party extensions. Wherever an appropriate interface exists, every caller outside the owning subsystem must use it. This rules out private function calls and direct manipulation of the owner's internal data, including through an intermediary. If a built-in extension cannot complete an operation through the published contract, record the operation as evidence of a possible contract deficiency and review the contract. The gap confers no privileged access.
+
+Within the owning subsystem, direct calls and data access remain legitimate. Keep performance-critical internal operations direct. Where practicable, enforce the boundary with static dependency analysis and automated tests. [I1 source code audit](../specifications/chrysalis-i/roadmap.md#i1-source-audit)
+
 ### Declarative relationality
 
 A composite declares what each participant must provide. A Block can also declare which roles, counterparts and forms of ownership it accepts for itself. The owner of the authored relationship checks both ends and the relationship’s own invariants when it admits a change. Capability-based roles allow a new type to join an established composition. Exact type identity remains appropriate when it carries an essential guarantee, as with a Spread’s two Leaves. [Contracts and witnesses](../specifications/relational-contracts.md#contracts)
