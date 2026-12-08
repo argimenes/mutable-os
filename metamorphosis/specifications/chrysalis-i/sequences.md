@@ -414,7 +414,7 @@ sequenceDiagram
   participant p1 as Document
   participant p2 as Client t
   p0->>p1: replace t:[1,3) with Z
-  p1->>p1: scan bucket(t) and stage changed numeric segments
+  p1->>p1: query cut boundaries and stage referent exceptions
   p1->>p2: commit TextBatch and SetSegment outcomes
   p2->>p2: reconcile visible t and schedule local paint
 ```
@@ -451,7 +451,7 @@ sequenceDiagram
   participant p3 as Client
   p0->>p1: replace bc with Z
   p1->>p2: stage R.r1 at [1,2) and retain value
-  p2->>p3: publish explicit anchors and new text
+  p2->>p3: publish splice and consumed-boundary exceptions
   p3->>p3: draw surviving red segment on Z
 ```
 

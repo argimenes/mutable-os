@@ -39,6 +39,7 @@ export function fixture(n, marks, clients) {
       const samples = {},
         count = {},
         totals = {};
+      const beforeLookups = runtime.diagnostics().propertyLookups;
       let eligible = 0;
       const undo = [];
       function wrap(target, key, label) {
@@ -85,7 +86,7 @@ export function fixture(n, marks, clients) {
         });
       const frame = () => new Promise(raf);
       const off = editor.subscribe((d) => {
-        eligible += d.marks.length + d.touched.length;
+        eligible += d.properties ? d.properties.length : d.marks.length + d.touched.length;
       });
       try {
         for (let i = 0; i < (marks === 10000 ? 6 : 30); i++) {
@@ -110,6 +111,7 @@ export function fixture(n, marks, clients) {
           max: sorted.at(-1),
           totals,
           count,
+          propertyLookups: runtime.diagnostics().propertyLookups - beforeLookups,
           eligibleMarkUpdates: eligible * clients,
           detail: runtime.diagnostics(),
           coherent: hosts.every((h) => h.querySelector('.flow').textContent === editor.read()),

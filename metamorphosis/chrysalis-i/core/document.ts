@@ -4,8 +4,8 @@ import type {
   Command,
   Delta,
   Editor,
-  Mark,
-  MarkChange,
+  AnnotationType,
+  PropertyChange,
   Ref,
   Registry,
   Splice,
@@ -13,25 +13,24 @@ import type {
 } from '../sdk.ts';
 import { Channel } from './subscriptions.ts';
 import { TextBuffer } from './text-buffer.ts';
-import { reanchor } from './ranges.ts';
+import { Properties } from './properties.ts';
 
 interface TextState {
   ref: Ref;
   buffer: TextBuffer;
-  bucket: Map<number, Mark>;
+  properties: Properties;
   listeners: Channel<Delta>;
 }
 interface Edit {
   state: TextState;
   splice?: Splice;
-  marks: readonly MarkChange[];
-  touched?: readonly Mark[];
+  properties: readonly PropertyChange[];
 }
 function reverse(edit: Edit): Edit {
   const s = edit.splice;
   return {
     state: edit.state,
-    touched: edit.touched,
+
     splice: s && {
       ...s,
       removed: s.inserted,
@@ -39,12 +38,15 @@ function reverse(edit: Edit): Edit {
       removedScalars: s.insertedScalars,
       insertedScalars: s.removedScalars,
     },
-    marks: edit.marks.map(({ before, after }) => ({ before: after, after: before })),
+    properties: edit.properties.map((c): PropertyChange => {
+      if (c.kind === 'created') return { kind: 'retired', before: c.after };
+      if (c.kind === 'retired') return { kind: 'created', after: c.before };
+      return { ...c, before: c.after, after: c.before };
+    }),
   };
 }
 
-// One writer and history per owner. TextState.bucket is the Block-local index
-// into the owner's immutable Property records (one segment per Property in I1).
+// One writer, Property ID allocator and history per owner.
 export class DocumentWriter {
   #registry: Registry;
   #work: Work;
@@ -57,13 +59,16 @@ export class DocumentWriter {
   get busy() {
     return this.#busy;
   }
-  #records = new Map<number, Mark>();
+  #policies = new Map<string, AnnotationType>();
+  #publishedChanges?: Map<number, PropertyChange>;
   #past: Edit[] = [];
   #future: Edit[] = [];
   #states = new Set<TextState>();
   #detail: Diagnostics;
   #retainedUnits = 0;
   #redoUnits = 0;
+  #retainedChanges = 0;
+  #redoChanges = 0;
   constructor(registry: Registry, work: Work, detail: Diagnostics) {
     this.#detail = detail;
     this.#registry = registry;
@@ -76,12 +81,12 @@ export class DocumentWriter {
     const state: TextState = {
       ref,
       buffer: new TextBuffer(text, this.#detail),
-      bucket: new Map(),
+      properties: new Properties(this.#work, this.#detail),
       listeners: new Channel(),
     };
     this.#states.add(state);
     const owner = this;
-    const sorted = (marks: Mark[]) => marks.sort((a, b) => a.id - b.id);
+
     return Object.freeze<Editor>({
       target: ref,
       get publishing() {
@@ -112,18 +117,33 @@ export class DocumentWriter {
       marks: () => {
         this.#live();
         this.#work.markReads++;
-        return sorted([...state.bucket.values()]);
+        return state.properties.all();
+      },
+      mark: (id, expectedRevision) => {
+        this.#live();
+        if (expectedRevision !== undefined && expectedRevision !== this.#revision)
+          throw Error('stale revision');
+        this.#detail.propertyLookups++;
+        return state.properties.get(id);
+      },
+      detail: (delta, id) => {
+        this.#live();
+        if (delta !== this.#publishing || delta.target !== ref)
+          throw Error('outside target publication');
+        this.#publishedChanges ??= new Map(
+          delta.properties.map((c) => ['before' in c ? c.before.id : c.after.id, c]),
+        );
+        return state.properties.detail(id, delta.splice, this.#publishedChanges.get(id));
+      },
+      boundaries: (at) => {
+        this.#live();
+        state.buffer.unit(at);
+        return state.properties.boundaries(at);
       },
       intersect: (start, end) => {
         this.#live();
         this.#bounds(state, start, end);
-        if (start === end) return [];
-        const hits: Mark[] = [];
-        for (const mark of state.bucket.values()) {
-          this.#work.segmentVisits++;
-          if (mark.start < end && mark.end > start) hits.push(mark);
-        }
-        return sorted(hits);
+        return state.properties.intersect(start, end);
       },
       unitAt: (gap) => {
         this.#live();
@@ -159,6 +179,7 @@ export class DocumentWriter {
       return this.#execute(state, { ...cmd });
     } finally {
       this.#publishing = undefined;
+      this.#publishedChanges = undefined;
       this.#busy = false;
     }
   }
@@ -172,7 +193,7 @@ export class DocumentWriter {
       prepared = plan?.prepared;
     } else if (cmd.kind === 'annotate') {
       this.#bounds(state, cmd.start, cmd.end);
-      this.#registry.annotation(cmd.type);
+      const policy = this.#registry.annotation(cmd.type);
       if (cmd.start === cmd.end) throw Error('range must contain text');
       const id = this.#nextId++;
       const after = Object.freeze({
@@ -182,11 +203,12 @@ export class DocumentWriter {
         start: cmd.start,
         end: cmd.end,
       });
-      edit = { state, marks: [{ after }] };
+      this.#policies.set(cmd.type, policy);
+      edit = { state, properties: [{ kind: 'created', after }] };
     } else if (cmd.kind === 'remove') {
-      const before = this.#records.get(cmd.id);
-      if (!before || !state.bucket.has(cmd.id)) throw Error('unknown local property');
-      edit = { state, marks: [{ before }] };
+      const before = state.properties.get(cmd.id);
+      if (!before) throw Error('unknown local property');
+      edit = { state, properties: [{ kind: 'retired', before }] };
     } else if (cmd.kind === 'undo') {
       const original = this.#past.at(-1);
       if (original) edit = reverse(original);
@@ -203,41 +225,20 @@ export class DocumentWriter {
     const removed = state.buffer.slice(start, end);
     if (removed !== text) {
       const prepared = state.buffer.prepare(start, end, text);
-      const marks: MarkChange[] = [];
-      const touched: Mark[] = [];
-      for (const before of state.bucket.values()) {
-        this.#work.segmentVisits++;
-        const after = reanchor(
-          before,
-          start,
-          end,
-          prepared.scalars,
-          this.#registry.annotation(before.type),
-        );
-        if (before !== after) marks.push({ before, after });
-        else if (before.start <= end && before.end >= start) touched.push(before);
-      }
-      return {
-        edit: {
-          state,
-          splice: {
-            at: start,
-            unit: a,
-            removed,
-            inserted: text,
-            removedScalars: end - start,
-            insertedScalars: prepared.scalars,
-          },
-          marks,
-          touched,
-        },
-        prepared,
+      const splice: Splice = {
+        at: start,
+        unit: a,
+        removed,
+        inserted: text,
+        removedScalars: end - start,
+        insertedScalars: prepared.scalars,
       };
+      return { edit: { state, splice, properties: state.properties.plan(splice) }, prepared };
     }
   }
   #commit(edit: Edit, kind: Command['kind'], prepared?: ReturnType<TextBuffer['prepare']>) {
     const wasDirty = this.#past.length > 0;
-    const { state, splice, marks } = edit;
+    const { state, splice, properties } = edit;
     if (splice) {
       const { at, unit, removed, inserted } = splice;
       const endUnit = unit + removed.length;
@@ -245,19 +246,18 @@ export class DocumentWriter {
 
       coords.install();
     }
-    for (const { before, after } of marks) {
-      if (after) {
-        this.#records.set(after.id, after);
-        state.bucket.set(after.id, after);
-      } else if (before) {
-        this.#records.delete(before.id);
-        state.bucket.delete(before.id);
-      }
-    }
+    state.properties.install(properties, splice, this.#policies);
     const units = (splice?.removed.length ?? 0) + (splice?.inserted.length ?? 0);
-    if (kind === 'undo') this.#redoUnits += units;
-    else if (kind === 'redo') this.#redoUnits -= units;
-    else {
+    if (kind === 'undo') {
+      this.#redoUnits += units;
+      this.#redoChanges += properties.length;
+    } else if (kind === 'redo') {
+      this.#redoUnits -= units;
+      this.#redoChanges -= properties.length;
+    } else {
+      this.#retainedChanges += properties.length - this.#redoChanges;
+      this.#detail.historyPropertyChanges += properties.length - this.#redoChanges;
+      this.#redoChanges = 0;
       this.#retainedUnits += units - this.#redoUnits;
       this.#detail.historyUnits += units - this.#redoUnits;
       this.#redoUnits = 0;
@@ -269,14 +269,18 @@ export class DocumentWriter {
       this.#future.length = 0;
     }
     this.#work.transactions++;
-    this.#work.changedSegments += marks.length;
+    this.#work.changedSegments += properties.length;
+    if (!Object.isFrozen(properties)) {
+      for (const change of properties) Object.freeze(change);
+      Object.freeze(properties);
+    }
     const delta: Delta = Object.freeze({
       target: state.ref,
+      baseRevision: this.#revision,
       revision: ++this.#revision,
       dirty: this.#past.length > 0,
-      touched: Object.freeze(edit.touched ?? []),
       splice: splice && Object.freeze(splice),
-      marks: Object.freeze(marks.map((c) => Object.freeze(c))),
+      properties,
     });
     const failed = () => {
       this.#work.listenerFailures++;
@@ -319,12 +323,13 @@ export class DocumentWriter {
     this.#meta.dirty.close(failed);
     for (const state of this.#states) {
       state.listeners.close(failed);
-      state.bucket.clear();
+      state.properties.clear();
       state.buffer = new TextBuffer('');
     }
     this.#detail.historyUnits -= this.#retainedUnits;
     this.#states.clear();
-    this.#records.clear();
+    this.#detail.historyPropertyChanges -= this.#retainedChanges;
+    this.#policies.clear();
     this.#past.length = 0;
     this.#future.length = 0;
   }

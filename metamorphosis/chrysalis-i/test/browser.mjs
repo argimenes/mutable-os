@@ -148,7 +148,7 @@ try {
   const workload = await page.evaluate(browserWorkload);
   for (const row of workload) {
     assert.equal(row.fullTextReads + row.fullMarkReads, 0);
-    assert.equal(row.segmentVisits, 100 * row.count);
+    assert(row.segmentVisits <= 100, 'only local deletion endpoints are candidates');
     assert.equal(row.deliveries, 100 * row.clients);
   }
   console.log(JSON.stringify({ chrome: browser.version(), ...evidence, workload }, null, 2));

@@ -1,5 +1,9 @@
 # Metamorphosis file changelog
 
+## I1-D Delta and anchorage
+
+The trial publishes a compact splice, resolves numerical boundaries on demand and limits inspector work to the selected page. The SDK, transaction specification and DS03/04/07 passports reflect the change. [Implementation and qualification](chrysalis-i/DELTA-AND-ANCHORAGE.md)
+
 ## I1-C consolidation and qualification
 
 The trial now uses bounded text chunks, demand-raised Cell pages, separate owner metadata subscriptions and registered HTML Standoff styles. Added a SolidJS host in Atlas and differential, lifecycle and dense-annotation measurements against the preserved I1 source. [Review guide and results](chrysalis-i/CONSOLIDATION.md)

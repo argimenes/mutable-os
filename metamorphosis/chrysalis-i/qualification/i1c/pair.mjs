@@ -1,9 +1,11 @@
 import { execFileSync } from 'node:child_process';
-import { control, load, current, revision } from './control.mjs';
+import { control, load, revision } from './control.mjs';
 import assert from 'node:assert/strict';
 import { fixture } from './anchors.mjs';
 import { source, stats, timed, rng } from './workloads.mjs';
 const base = control(),
+  consolidated = control('7475ace4b68bccbc8f0d8a7ac36a37a3a9c22211'),
+  current = consolidated.path,
   results = {},
   oracles = new Map();
 try {
@@ -119,6 +121,7 @@ try {
   console.log(JSON.stringify({ revision, differentialCommands: 400, results }, null, 2));
 } finally {
   base.close();
+  consolidated.close();
 }
 function diff(a, b) {
   return Object.fromEntries(Object.keys(a).map((k) => [k, a[k] - b[k]]));

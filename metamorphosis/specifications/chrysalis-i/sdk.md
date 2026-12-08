@@ -7,6 +7,22 @@ status: proposed-for-review
 
 A heading is an authored Property on a Text Block. A red underline is an authored Property on an identified text range. A local image has a Block type of its own. All three can be installed by the same module entry point and reconstructed by the same owner. Their mutation and presentation contracts differ.
 
+## I1-D committed Delta
+
+The trial Editor binds one Block of one Document. An accepted command publishes an immutable Delta with the target, owner baseRevision and revision, dirty status, an optional splice and a properties array. The splice gives its pre-edit scalar and UTF-16 gap, removed and inserted strings, and both scalar lengths. Its post-edit cut starts at the same gap. The following rules govern native and external clients. [Public types](../../chrysalis-i/sdk.ts) · [Range policy](transactions.md#splice-and-range-policy)
+
+| Consumer interest | Contract |
+|---|---|
+| Text and numerical translation | Apply the splice once. A scalar gap strictly after the cut moves by insertedScalars − removedScalars. At a pure insertion, a left-affine gap stays before the insertion and a right-affine gap follows it. Use the owner’s query for current bounds. |
+| Identity and referents | The properties array identifies creation, retirement and rebinding of the start, end or both referents. Each explicit change carries its applicable frozen numerical preimage or postimage. A rebound can keep the same numerical gap. Both owner-scoped IDs survive a rebind. Array order carries no priority. |
+| Semantic payload | I1 has an immutable registered type and segment identity. A splice preserves them. The later SetStandoff operation carries authored header edits separately. |
+| Textual membership | Removed scalars intersecting the old extent and inserted scalars intersecting the new extent change the covered text. A strict interior insertion can therefore change membership across many ranges with an empty properties array. A membership reader can query the inserted interval and consult removals or its subscriptions of interest. |
+| Revision-specific detail | During target delivery, editor.detail(delta, id) returns frozen before/after values and membershipChanged for that splice. Creation and retirement without a splice are lifecycle-only. An unknown ID has absent values. Capture the result with its revision for delayed use. Passing a different target’s Delta or a Delta outside publication raises an error. The exception lookup is built once per publication on first demand. |
+| Live coordinates | editor.mark(id) resolves current bounds. Passing an expected owner revision rejects a stale read. marks() explicitly enumerates ordered snapshots. intersect(a,b) returns ID-ordered hits for a nonempty half-open interval. boundaries(g) returns IDs with an endpoint at g, in unspecified order. |
+| Geometry and derived representations | Each occurrence patches its text synchronously. Text or a local width/font change can invalidate shaping and wrapping regardless of Property events. The browser owns layout in this trial. A native editor queries endpoints needing affinity repair. An inspector resolves its visible IDs at display time. Neither layout nor presentation advances owner history. |
+
+**Migration from I1-C.** Replace reads of Delta.marks and Delta.touched according to the interest above. A service following semantic identity consumes explicit Property events. A caption, membership analyser or exporter can request the amount of detail it needs. Existing text-only and owner metadata subscribers retain their delivery paths. A Block subscriber can see gaps in owner revisions due to sibling edits. Delayed consumers needing the historical text beyond the splice must retain their own preimage or scoped snapshot. [Working extension and revision tests](../../chrysalis-i/test/delta.test.mjs)
+
 ## Registration and admission
 
 Illustrative SDK signatures. Schema denotes a versioned JSON value schema with deterministic validation. Defs are immutable after registration. Names ending in Port or Binding denote scoped interfaces supplied by the host. Extension code can propose authored edits only via Commands.dispatch. Installation validates references and conflicting keys across the whole batch before making it discoverable.

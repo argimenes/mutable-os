@@ -72,7 +72,10 @@ for (const size of [1000, 10000, 100000, 1000000]) {
       }
     }
     const visits = rt.work().segmentVisits - work.segmentVisits;
-    assert.equal(visits, 360 * marks);
+    // The insertion and its deletion spare every referent. Only the requested
+    // intersection needs to inspect Property records.
+    const hits = editor.intersect(point, point + 10).length;
+    assert.equal(visits, 120 * hits);
     assert.equal(editor.read(), text);
     let cellMountMs = null,
       cellInsertMs = null,

@@ -173,6 +173,18 @@ function mountedEditor(
       check();
       return editor.read();
     },
+    mark(id, revision) {
+      check();
+      return editor.mark(id, revision);
+    },
+    detail(delta, id) {
+      check();
+      return editor.detail(delta, id);
+    },
+    boundaries(at) {
+      check();
+      return editor.boundaries(at);
+    },
     marks() {
       check();
       return editor.marks();

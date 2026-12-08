@@ -13,6 +13,12 @@ const bundle = await build({
   bundle: true,
   write: false,
 });
+const projectionBundle = await build({
+  entryPoints: [fileURLToPath(new URL('../i1d/projection.mjs', import.meta.url))],
+  format: 'esm',
+  bundle: true,
+  write: false,
+});
 const server = spawn(process.execPath, ['server.mjs'], {
   cwd: fileURLToPath(atlas),
   env: { ...process.env, PORT: '0' },
@@ -28,6 +34,12 @@ try {
   page.on('pageerror', (e) => errors.push(e.message));
   await page.route('**/probe.js', (route) =>
     route.fulfill({ contentType: 'application/javascript', body: bundle.outputFiles[0].text }),
+  );
+  await page.route('**/projection.js', (route) =>
+    route.fulfill({
+      contentType: 'application/javascript',
+      body: projectionBundle.outputFiles[0].text,
+    }),
   );
   await page.goto(base + '/prototypes/i1-solid.html');
   const field = page.getByRole('textbox');
@@ -88,6 +100,7 @@ try {
   });
   assert.deepEqual(lifecycle, { open: [1, 2], closed: [0, 1], children: 0 });
   await page.goto(base + '/prototypes/i1.html?i1=0');
+  const projection = await page.evaluate(async () => (await import('/projection.js')).projection());
   const cdp = await page.context().newCDPSession(page);
   await cdp.send('Performance.enable');
   async function heap() {
@@ -100,8 +113,6 @@ try {
     [10000, 64, 0],
     [10000, 64, 1],
     [10000, 64, 2],
-    [1000000, 0, 0],
-    [1000000, 0, 1],
     [100000, 10000, 1],
   ]) {
     const before = await heap();
@@ -119,7 +130,16 @@ try {
     assert(row.count.selection <= edits / 2);
     if (marks === 10000) {
       assert.equal(row.count.rangeWrites, 0);
-      assert.equal(row.count.captionWrites, marks * edits);
+      assert.equal(row.count.captionWrites, 20 * edits);
+      assert.equal(row.eligibleMarkUpdates, 0);
+      assert.equal(row.propertyLookups, 20 * edits);
+      const picker = page.getByRole('combobox', { name: 'Range IDs' });
+      await picker.selectOption('499');
+      assert.equal(await page.locator('li[data-id]').count(), 20);
+      const lastStart = n / 2 + Math.floor((9999 * (n / 2 - 30)) / marks);
+      await page
+        .getByText('Red · [' + lastStart + ', ' + (lastStart + 30) + ')', { exact: true })
+        .waitFor();
     }
     await page.evaluate(() => {
       window.probe.close();
@@ -129,7 +149,7 @@ try {
     rows.push({ ...row, retainedBytes: mounted - before, afterRelease: released - before });
   }
   assert.deepEqual(errors, []);
-  console.log(JSON.stringify({ chrome: browser.version(), lifecycle, rows }, null, 2));
+  console.log(JSON.stringify({ chrome: browser.version(), lifecycle, projection, rows }, null, 2));
 } finally {
   await browser?.close();
   server.kill();

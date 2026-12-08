@@ -18,7 +18,7 @@ The I1-C experiment embeds the native editor in a SolidJS component. Close the e
 
 ## Executive summary
 
-- The Document owns Standoff semantics and segment records. A segment anchors a range or intentional point in exactly one owned Text Block. A derived bucket gives the shared TypeScript engine a simple Block-local numeric scan. Ordinary typing never visits unrelated Blocks.
+- The Document owns Standoff semantics and segment records. A segment anchors a range or intentional point in exactly one owned Text Block. The I1-D engine uses Block-local sparse endpoints and an indexed overlap query. The numeric scan remains the reference oracle. Ordinary typing never visits unrelated Blocks.
 - Complete replacement preserves the Property and anchors its consumed segment to the replacement by default. Pure deletion and explicit annotation removal have separate policies. One Document transaction carries explicit outcomes and inverses independent of client lifetime.
 - A versioned type key, composable capabilities and reciprocal relationship rules permit text, composition and asset behaviour in the same Block. A custom bracket renderer, contextual input handler, Block Property effect and line effect exercise public SDK surfaces.
 - Demand drives Block mounts, intra-Block text windows and Standoff resources. Clients retain logical selection and may retain useful geometry after DOM eviction. Session/client ephemeral layers bulk-replace search results without changing Document history or persistence.

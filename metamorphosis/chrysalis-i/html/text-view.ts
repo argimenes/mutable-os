@@ -1,5 +1,6 @@
 import type { AnnotationType, Mark } from '../sdk.ts';
 import type { ViewPort } from './views.ts';
+import { inspector } from './inspector.ts';
 import { bindInput } from './gateway.ts';
 
 export interface MarkStyle {
@@ -20,18 +21,63 @@ export function mountText(port: ViewPort, styles: readonly MarkStyle[] = port.ma
     list = article.querySelector('ul')!,
     status = article.querySelector('output')!;
   const events = new AbortController();
-  const pending = new Map<number, Mark | undefined>();
+  const formats = new Map(styles.map((style) => [style.type.key, style]));
+  const captions = inspector(list, editor, formats, events.signal);
+  const ranges = new Map<number, { range: Range; group: Highlight }>();
+  const pending = new Set<number>(),
+    lifecycle = new Set<number>();
   let frame: number | undefined;
+  let captionsDirty = false;
+  function remove(id: number) {
+    const entry = ranges.get(id);
+    if (entry) {
+      entry.group.delete(entry.range);
+      ranges.delete(id);
+    }
+  }
+  function project(mark: Mark) {
+    let entry = ranges.get(mark.id);
+    if (!entry) {
+      const style = formats.get(mark.type);
+      if (!style || !globalThis.CSS?.highlights) return;
+      let group = CSS.highlights.get(style.highlight);
+      if (!group) {
+        group = new Highlight();
+        CSS.highlights.set(style.highlight, group);
+      }
+      const range = new Range();
+      group.add(range);
+      ranges.set(mark.id, (entry = { range, group }));
+    }
+    const { range } = entry,
+      start = editor.unitAt(mark.start),
+      end = editor.unitAt(mark.end);
+    if (range.startContainer !== node || range.startOffset !== start) range.setStart(node, start);
+    if (range.endContainer !== node || range.endOffset !== end) range.setEnd(node, end);
+  }
+  function reset() {
+    pending.clear();
+    lifecycle.clear();
+    for (const id of ranges.keys()) remove(id);
+    const marks = editor.marks();
+    for (const mark of marks) project(mark);
+    captions.reset(marks);
+    captionsDirty = false;
+  }
   function flush() {
     frame = undefined;
-    // Native composition may temporarily replace the occurrence text node.
-    // Its completion or cancellation restores all logical ranges.
     if (input.composing) return;
-    for (const [id, mark] of pending) {
+    for (const id of pending) {
+      // A later splice may have translated this ID since the frame was queued.
+      const mark = editor.mark(id);
       if (mark) project(mark);
       else remove(id);
+      if (lifecycle.has(id)) captions.member(id, !!mark);
     }
     pending.clear();
+    lifecycle.clear();
+    if (captionsDirty) captions.render();
+    captionsDirty = false;
   }
   const input = bindInput(
     flow,
@@ -40,74 +86,8 @@ export function mountText(port: ViewPort, styles: readonly MarkStyle[] = port.ma
     (message) => {
       status.textContent = message;
     },
-    () => {
-      pending.clear();
-      for (const id of rows.keys()) remove(id);
-      for (const mark of editor.marks()) project(mark);
-    },
+    reset,
   );
-  const formats = new Map(styles.map((style) => [style.type.key, style]));
-  const rows = new Map<
-    number,
-    { row: HTMLLIElement; caption: Text; range: Range; group?: Highlight }
-  >();
-  function project(mark: Mark) {
-    let entry = rows.get(mark.id);
-    const style = formats.get(mark.type);
-    if (!entry) {
-      const row = document.createElement('li'),
-        range = new Range();
-      row.dataset.id = String(mark.id);
-      const caption = document.createTextNode(''),
-        removeButton = document.createElement('button');
-      removeButton.textContent = 'Remove';
-      removeButton.setAttribute(
-        'aria-label',
-        'Remove ' + (style?.type.label ?? mark.type) + ' range ' + mark.id,
-      );
-      const label = document.createElement('span');
-      label.append(caption);
-      row.append(label, removeButton);
-      if (
-        !list.lastElementChild ||
-        Number((list.lastElementChild as HTMLElement).dataset.id) < mark.id
-      )
-        list.append(row);
-      else {
-        const next = Array.from(list.children).find(
-          (item) => Number((item as HTMLElement).dataset.id) > mark.id,
-        );
-        list.insertBefore(row, next ?? null);
-      }
-      let group: Highlight | undefined;
-      if (style && globalThis.CSS?.highlights) {
-        group = CSS.highlights.get(style.highlight);
-        if (!group) {
-          group = new Highlight();
-          CSS.highlights.set(style.highlight, group);
-        }
-        group.add(range);
-        row.className = style.highlight;
-      }
-      entry = { row, caption, range, group };
-      rows.set(mark.id, entry);
-    }
-    const start = editor.unitAt(mark.start),
-      end = editor.unitAt(mark.end);
-    if (entry.range.startContainer !== node || entry.range.startOffset !== start)
-      entry.range.setStart(node, start);
-    if (entry.range.endContainer !== node || entry.range.endOffset !== end)
-      entry.range.setEnd(node, end);
-    const label = (style?.type.label ?? mark.type) + ' · [' + mark.start + ', ' + mark.end + ')';
-    if (entry.caption.data !== label) entry.caption.data = label;
-  }
-  function remove(id: number) {
-    const entry = rows.get(id);
-    if (!entry) return;
-    entry.group?.delete(entry.range);
-    entry.row.remove();
-    rows.delete(id);
-  }
   function button(label: string, action: () => void) {
     const el = document.createElement('button');
     el.textContent = label;
@@ -155,7 +135,7 @@ export function mountText(port: ViewPort, styles: readonly MarkStyle[] = port.ma
     });
   for (const kind of ['undo', 'redo'] as const)
     button(kind === 'undo' ? 'Undo' : 'Redo', () => editor.dispatch({ kind }, editor.revision));
-  for (const mark of editor.marks()) project(mark);
+  reset();
   function showState() {
     status.textContent =
       'Revision ' + editor.revision + ' · ' + (editor.dirty ? 'Modified' : 'Initial state');
@@ -163,12 +143,18 @@ export function mountText(port: ViewPort, styles: readonly MarkStyle[] = port.ma
   showState();
   const release = editor.subscribe((delta) => {
     input.apply(delta);
-    for (const change of delta.marks) {
-      if (change.after) pending.set(change.after.id, change.after);
-      else if (change.before) pending.set(change.before.id, undefined);
+    for (const c of delta.properties) {
+      const id = 'before' in c ? c.before.id : c.after.id;
+      pending.add(id);
+      if (c.kind !== 'reanchored') lifecycle.add(id);
     }
-    for (const mark of delta.touched) pending.set(mark.id, mark);
-    if (pending.size && frame === undefined)
+    // replaceData collapses endpoints in the cut onto its left edge. Surviving
+    // logical endpoints following the insertion at its right edge need repair.
+    const s = delta.splice;
+    if (s?.insertedScalars)
+      for (const id of editor.boundaries(s.at + s.insertedScalars)) pending.add(id);
+    captionsDirty ||= delta.properties.length > 0 || (!!s && captions.affected(s.at));
+    if ((pending.size || captionsDirty) && frame === undefined)
       frame = requestAnimationFrame(() => {
         try {
           flush();
@@ -181,10 +167,11 @@ export function mountText(port: ViewPort, styles: readonly MarkStyle[] = port.ma
   port.onClose(() => {
     if (frame !== undefined) cancelAnimationFrame(frame);
     pending.clear();
+    lifecycle.clear();
     events.abort();
     release();
     input.dispose();
-    for (const id of rows.keys()) remove(id);
+    for (const id of ranges.keys()) remove(id);
     for (const { highlight } of styles)
       if (globalThis.CSS?.highlights?.get(highlight)?.size === 0) CSS.highlights.delete(highlight);
   });

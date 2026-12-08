@@ -6,10 +6,10 @@ import { join } from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 export const revision = 'd0badbfe725e9da813130b8d92e7ffeb5cb1a26c';
 export const current = fileURLToPath(new URL('../../', import.meta.url));
-export function control() {
+export function control(commit = revision) {
   const dir = mkdtempSync(join(tmpdir(), 'chrysalis-control-'));
   try {
-    const bytes = execFileSync('git', ['archive', revision, 'metamorphosis/chrysalis-i'], {
+    const bytes = execFileSync('git', ['archive', commit, 'metamorphosis/chrysalis-i'], {
       cwd: join(current, '../..'),
     });
     execFileSync('tar', ['-xf', '-', '-C', dir], { input: bytes });

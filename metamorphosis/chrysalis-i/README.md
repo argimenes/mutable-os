@@ -2,7 +2,9 @@
 
 **Working trial for source review.** Open the editor, select “marginal note”, replace it with “Z” and press Undo. Red follows the replacement. Blue stays with its surviving text. The two ranges are Document records and the native highlighted runs are their presentation. The opening fixture creates both ranges through ordinary undoable SDK commands. Reload starts a fresh in-memory session. [Open the trial in Atlas](html/i1.html) · [Source audit and results](REVIEW.md)
 
-**I1-C is ready for independent review.** The trial now uses bounded text chunks and optional Cell pages. Try typing in the SolidJS host, close the editor, append punctuation, and reopen it. [Open the SolidJS host in Atlas](html/i1-solid.html) · [Consolidation report, measurements and reproduction commands](CONSOLIDATION.md)
+**I1-D is ready for independent review.** Read the revised public Delta contract, five mutation walkthroughs, targeted results and reproduction commands. [I1-D delivery](DELTA-AND-ANCHORAGE.md)
+
+**I1-C foundation.** The trial now uses bounded text chunks and optional Cell pages. Try typing in the SolidJS host, close the editor, append punctuation, and reopen it. [Open the SolidJS host in Atlas](html/i1-solid.html) · [Consolidation report, measurements and reproduction commands](CONSOLIDATION.md)
 
 ## Run
 

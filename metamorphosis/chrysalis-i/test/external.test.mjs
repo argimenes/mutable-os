@@ -16,7 +16,12 @@ test('a third-party presentation registers through the exported host SDK and los
     deliveries = 0;
   views.register('sample/line@1', (view) => {
     port = view.editor();
-    port.subscribe(() => deliveries++);
+    port.subscribe(delta => {
+      deliveries++;
+      assert.equal(port.detail(delta, 999).before, undefined);
+      assert.deepEqual(port.boundaries(1), []);
+      assert.equal(port.mark(999, delta.revision), undefined);
+    });
     port.dispatch({ kind: 'replace', start: 1, end: 2, text: 'Z' }, port.revision);
   });
   const dispose = views.mount(runtime, refs.text, { replaceChildren() {} });
@@ -31,6 +36,10 @@ test('a third-party presentation registers through the exported host SDK and los
   session.dispatch({ kind: 'undo' }, session.revision);
   assert.equal(session.read(), 'abc');
   assert.equal(deliveries, 1);
+  assert.equal(runtime.work().listenerFailures, 0);
+  assert.throws(() => port.boundaries(0), /unmounted/);
+  assert.throws(() => port.mark(1), /unmounted/);
+  assert.throws(() => port.detail({}, 1), /unmounted/);
   await assert.rejects(import('@metamorphosis/chrysalis-i1/core/document.ts'), {
     code: 'ERR_PACKAGE_PATH_NOT_EXPORTED',
   });

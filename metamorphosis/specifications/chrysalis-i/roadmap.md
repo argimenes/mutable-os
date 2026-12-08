@@ -43,4 +43,4 @@ At each gate record the tested revision, fixtures, machine, observations and exc
 
 **CI-F33 · deferred.** The compact Text editor, standalone demonstration and twenty-field qualification are future work. I.1 can proceed with its Window mount and shared semantic engine. [SemanticInput](semantic-input.md) · [CX17](experiments.md#cx17)
 
-**I1-C · submitted for independent review.** The consolidated trial retains explicit numeric Standoff changes. The proposed compact translation contract and dense inspector remain review questions. I2 requires fresh authorisation. [Implementation and measurements](../../chrysalis-i/CONSOLIDATION.md)
+**I1-D · submitted for independent review.** I1-C qualified text chunks, Cell pages and the SolidJS host. I1-D qualifies compact positional publication, indexed gap anchors, exact replay and a paginated inspector. Final I1 acceptance and I2 authorisation remain with the human architect. [Delivery and review guide](../../chrysalis-i/DELTA-AND-ANCHORAGE.md)

@@ -51,9 +51,19 @@ export interface Mark {
   readonly start: number;
   readonly end: number;
 }
-export interface MarkChange {
+export type PropertyChange =
+  | { readonly kind: 'created'; readonly after: Mark }
+  | { readonly kind: 'retired'; readonly before: Mark }
+  | {
+      readonly kind: 'reanchored';
+      readonly boundary: 'start' | 'end' | 'both';
+      readonly before: Mark;
+      readonly after: Mark;
+    };
+export interface MarkDetail {
   readonly before?: Mark;
   readonly after?: Mark;
+  readonly membershipChanged: boolean;
 }
 export interface Splice {
   readonly at: number; // scalar gap
@@ -68,8 +78,8 @@ export interface Delta {
   readonly revision: number;
   readonly dirty: boolean;
   readonly splice?: Splice;
-  readonly touched: readonly Mark[]; // unchanged logical gaps whose native anchors may have moved
-  readonly marks: readonly MarkChange[];
+  readonly baseRevision: number;
+  readonly properties: readonly PropertyChange[];
 }
 export type Command =
   | { kind: 'replace'; start: number; end: number; text: string }
@@ -93,6 +103,12 @@ export interface Editor {
   readonly length: number;
   readRange(start: number, end: number): string;
   read(): string;
+  /** Current numeric snapshot. A supplied owner revision must still be current. */
+  mark(id: number, expectedRevision?: number): Mark | undefined;
+  /** Resolve exact pre/post images during this target's synchronous delivery. */
+  detail(delta: Delta, id: number): MarkDetail;
+  /** Current IDs with either endpoint at this scalar gap. */
+  boundaries(gap: number): readonly number[];
   marks(): readonly Mark[];
   intersect(start: number, end: number): readonly Mark[];
   scalarAt(unit: number): number;
@@ -127,6 +143,13 @@ export interface Diagnostics {
   lookups: number;
   unitsJoined: number;
   historyUnits: number;
+  historyPropertyChanges: number;
+  propertyLookups: number;
+  liveAnchors: number;
+  anchorsRelocated: number;
+  boundaryWrites: number;
+  anchorIndexSteps: number;
+  intervalIndexSteps: number;
   ownerDeliveries: number;
   eligibleBlockListeners: number;
   eligibleOwnerListeners: number;

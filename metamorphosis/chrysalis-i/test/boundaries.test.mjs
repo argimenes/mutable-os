@@ -68,7 +68,12 @@ test('semantic SDK and all registered foundation types compile without DOM or No
 });
 
 test('Solid fixture and independent browser workload import only public host and semantic entries', () => {
-  for (const file of ['qualification/i1c/hybrid.mjs', 'qualification/i1c/browser-fixture.mjs']) {
+  for (const file of [
+    'qualification/i1c/hybrid.mjs',
+    'qualification/i1c/browser-fixture.mjs',
+    'qualification/i1d/projection.mjs',
+    'test/delta.test.mjs',
+  ]) {
     const source = ts.createSourceFile(
       file,
       fs.readFileSync(path.join(root, file), 'utf8'),
@@ -86,6 +91,7 @@ test('Solid fixture and independent browser workload import only public host and
           spec &&
             ts.isStringLiteral(spec) &&
             [
+              ...(file === 'test/delta.test.mjs' ? ['node:test', 'node:assert/strict'] : []),
               'solid-js',
               'solid-js/web',
               '@metamorphosis/chrysalis-i1',

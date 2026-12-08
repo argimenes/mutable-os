@@ -19,8 +19,8 @@ function step(name, cmd) {
   rows.push({
     name,
     revision: receipt.revision,
-    changes: delta.marks.length,
-    consumed: delta.marks.filter((m) => !m.after).length,
+    changes: delta.properties.length,
+    consumed: delta.properties.filter((m) => m.kind === 'retired').length,
     work: Object.fromEntries(Object.keys(before).map((k) => [k, after[k] - before[k]])),
   });
 }
