@@ -1,3 +1,15 @@
+/** Serialize mutations for all Text Blocks of one Document. Editors are bound views.
+ * TextBuffer and Properties own block-local content. This writer alone admits a
+ * command, installs its change, advances owner history, and delivers the resulting
+ * delta. No whole-document snapshot is required to test the dirty state.
+ *
+ * Glossary
+ * [Document owner](../../ontology/glossary.md#term-owner), [Owner revision](../../ontology/glossary.md#term-revision)
+ * [Content token](../../ontology/glossary.md#term-content-token), [Save checkpoint](../../ontology/glossary.md#term-checkpoint)
+ * [Committed delta](../../ontology/glossary.md#term-delta), [Text splice](../../ontology/glossary.md#term-splice)
+ * [Unicode scalar](../../ontology/glossary.md#term-unicode-scalar), [UTF-16 code unit](../../ontology/glossary.md#term-utf16-unit)
+ * [Admission](../../ontology/glossary.md#term-admission), [Publication](../../ontology/glossary.md#term-publication)
+ */
 import type {
   Diagnostics,
   EditOrigin,
@@ -25,6 +37,7 @@ const TYPING_GROUP_WINDOW_MS = 750;
 const HISTORY_UNIT_BUDGET = 4_000_000;
 const HISTORY_PROPERTY_CHANGE_BUDGET = 65_536;
 
+/** One bound editor’s authority. Retirement disables the view while structural history may still hold its state. */
 interface TextState {
   active: boolean;
   ref: Ref;
@@ -38,19 +51,22 @@ export interface RelationshipEdit {
   undo(): void;
   publish(revision: number): void;
 }
+/** Replayable change to one owner, with a TextState for dispatch and an optional graph-owned relationship operation. */
 interface Edit {
   relationship?: RelationshipEdit;
   state: TextState;
   splice?: Splice;
   properties: readonly PropertyChange[];
 }
+/** History keeps content tokens on either side of the edit and optional occurrence-specific selection history. */
 interface Entry extends Edit {
   before: number;
   after: number;
   origin?: EditOrigin;
 }
-function reverse(edit: Edit): Edit {
-  const s = edit.splice;
+/** Construct the inverse for undo. Exchange text payloads, Property images and relationship actions without changing the original entry. */
+function reverseEdit(edit: Edit): Edit {
+  const splice = edit.splice;
   return {
     state: edit.state,
     relationship: edit.relationship && {
@@ -59,17 +75,21 @@ function reverse(edit: Edit): Edit {
       publish: edit.relationship.publish,
     },
 
-    splice: s && {
-      ...s,
-      removed: s.inserted,
-      inserted: s.removed,
-      removedScalars: s.insertedScalars,
-      insertedScalars: s.removedScalars,
+    splice: splice && {
+      ...splice,
+      removed: splice.inserted,
+      inserted: splice.removed,
+      removedScalars: splice.insertedScalars,
+      insertedScalars: splice.removedScalars,
     },
-    properties: edit.properties.map((c): PropertyChange => {
-      if (c.kind === 'created') return { kind: 'retired', before: c.after };
-      if (c.kind === 'retired') return { kind: 'created', after: c.before };
-      return { ...c, before: c.after, after: c.before };
+    properties: edit.properties.map((change): PropertyChange => {
+      if (change.kind === 'created') {
+        return { kind: 'retired', before: change.after };
+      }
+      if (change.kind === 'retired') {
+        return { kind: 'created', after: change.before };
+      }
+      return { ...change, before: change.after, after: change.before };
     }),
   };
 }
@@ -88,18 +108,18 @@ export class DocumentWriter {
     return this.#busy;
   }
   #policies = new Map<string, AnnotationType>();
-  #publishedChanges?: Map<number, PropertyChange>;
-  #token = 0;
-  #saved = 0;
+  #publishedChangesById?: Map<number, PropertyChange>;
+  #contentToken = 0;
+  #savedContentToken = 0;
   #captureSequence = 0;
   #confirmedSequence = 0;
-  #group?: object;
-  #lastTyping = 0;
+  #typingGroup?: object;
+  #lastTypingTimeMs = 0;
   #historyLimit: number;
   #ids = new Set<number>();
   #segments = new Set<number>();
-  #past: Entry[] = [];
-  #future: Entry[] = [];
+  #undoStack: Entry[] = [];
+  #redoStack: Entry[] = [];
   #states = new Set<TextState>();
   #byEditor = new WeakMap<Editor, TextState>();
   #detail: Diagnostics;
@@ -108,6 +128,7 @@ export class DocumentWriter {
   #retainedChanges = 0;
   #redoChanges = 0;
   readonly history: History;
+  /** Admit the initial publication revision and history policy. Counters are borrowed from the runtime. A restored unsaved owner starts with a distinct saved token. */
   constructor(
     registry: Registry,
     work: Work,
@@ -118,41 +139,53 @@ export class DocumentWriter {
     if (
       baseline.historyLimit !== undefined &&
       (!Number.isSafeInteger(baseline.historyLimit) || baseline.historyLimit < 1)
-    )
+    ) {
       throw Error('invalid history limit');
+    }
     this.#revision = baseline.revision ?? 0;
-    if (!Number.isSafeInteger(this.#revision) || this.#revision < 0)
+    if (!Number.isSafeInteger(this.#revision) || this.#revision < 0) {
       throw Error('invalid revision');
-    if (baseline.unsaved) this.#saved = -1;
+    }
+    if (baseline.unsaved) {
+      this.#savedContentToken = -1;
+    }
     const owner = this;
     this.history = Object.freeze({
       get oldestUndoableRevision() {
-        owner.#live();
-        return owner.#past[0]?.after;
+        owner.#requireLiveOwner();
+        return owner.#undoStack[0]?.after;
       },
       get canUndo() {
-        owner.#live();
-        return !!owner.#past.length;
+        owner.#requireLiveOwner();
+        return !!owner.#undoStack.length;
       },
       get canRedo() {
-        owner.#live();
-        return !!owner.#future.length;
+        owner.#requireLiveOwner();
+        return !!owner.#redoStack.length;
       },
+      /** Capture content identity for a manual save. Confirmation can arrive after another edit. Ignore acknowledgements older than the last confirmed capture. */
       checkpoint() {
-        owner.#live();
-        const token = owner.#token,
-          sequence = ++owner.#captureSequence;
-        owner.#group = undefined;
+        owner.#requireLiveOwner();
+        const token = owner.#contentToken;
+        const sequence = ++owner.#captureSequence;
+        owner.#typingGroup = undefined;
+        /** Acknowledge this capture under the publication guard. Only a transition of the dirty flag wakes dirty observers. */
         return () => {
-          owner.#live();
-          if (sequence <= owner.#confirmedSequence) return;
-          if (owner.#busy) throw Error('save acknowledgment during publication');
+          owner.#requireLiveOwner();
+          if (sequence <= owner.#confirmedSequence) {
+            return;
+          }
+          if (owner.#busy) {
+            throw Error('save acknowledgment during publication');
+          }
           owner.#busy = true;
           try {
             const wasDirty = owner.#dirty();
-            owner.#saved = token;
+            owner.#savedContentToken = token;
             owner.#confirmedSequence = sequence;
-            if (owner.#dirty() !== wasDirty) owner.#publishDirty();
+            if (owner.#dirty() !== wasDirty) {
+              owner.#publishDirty();
+            }
           } finally {
             owner.#busy = false;
           }
@@ -163,12 +196,16 @@ export class DocumentWriter {
     this.#registry = registry;
     this.#work = work;
   }
-  #live() {
-    if (this.#closed) throw Error('disposed owner');
+  /** Every retained public view checks the owner lifetime before accessing live state. */
+  #requireLiveOwner() {
+    if (this.#closed) {
+      throw Error('disposed owner');
+    }
   }
   #dirty() {
-    return this.#token !== this.#saved;
+    return this.#contentToken !== this.#savedContentToken;
   }
+  /** Deliver the current revision and dirty bit on a save transition without issuing a content revision. */
   #publishDirty() {
     this.#meta.dirty.publish(
       Object.freeze({ revision: this.#revision, dirty: this.#dirty() }),
@@ -180,6 +217,7 @@ export class DocumentWriter {
       },
     );
   }
+  /** Bind a stable Editor to one Block. Validate restored nonempty scalar ranges and owner-wide IDs while populating its indices. Admission errors abort the caller’s admission. */
   bind(ref: Ref, text: string, marks: readonly Mark[] = []): Editor {
     const state: TextState = {
       active: true,
@@ -189,7 +227,7 @@ export class DocumentWriter {
       listeners: new Channel(),
     };
     for (const mark of marks) {
-      this.#bounds(state, mark.start, mark.end);
+      this.#validateScalarRange(state, mark.start, mark.end);
       if (
         mark.start === mark.end ||
         !Number.isSafeInteger(mark.id) ||
@@ -198,13 +236,14 @@ export class DocumentWriter {
         mark.segment < 1 ||
         this.#ids.has(mark.id) ||
         this.#segments.has(mark.segment)
-      )
+      ) {
         throw Error('invalid restored mark');
+      }
       this.#ids.add(mark.id);
       this.#segments.add(mark.segment);
       this.#nextId = Math.max(this.#nextId, mark.id + 1, mark.segment + 1);
       this.#policies.set(mark.type, this.#registry.annotation(mark.type));
-      state.properties.install(
+      state.properties.installChanges(
         [{ kind: 'created', after: Object.freeze({ ...mark }) }],
         undefined,
         this.#policies,
@@ -213,120 +252,148 @@ export class DocumentWriter {
     this.#states.add(state);
     const owner = this;
 
-    function live() {
-      owner.#live();
-      if (!state.active) throw Error('Retired Text Block');
+    /** Reject both a disposed owner and a structurally retired editor. Undo can reactivate the latter. */
+    function requireActiveBlock() {
+      owner.#requireLiveOwner();
+      if (!state.active) {
+        throw Error('Retired Text Block');
+      }
     }
     const editor = Object.freeze<Editor>({
       target: ref,
       get publishing() {
-        live();
+        requireActiveBlock();
         return owner.#publishing?.target === ref ? owner.#publishing : undefined;
       },
       get revision() {
-        live();
+        requireActiveBlock();
         return owner.#revision;
       },
       get dirty() {
-        live();
+        requireActiveBlock();
         return owner.#dirty();
       },
       get length() {
-        live();
+        requireActiveBlock();
         return state.buffer.length;
       },
       readRange: (a, b) => {
-        live();
+        requireActiveBlock();
         return state.buffer.slice(a, b);
       },
       read: () => {
-        live();
+        requireActiveBlock();
         this.#work.textReads++;
         return state.buffer.read();
       },
       marks: () => {
-        live();
+        requireActiveBlock();
         this.#work.markReads++;
         return state.properties.all();
       },
       mark: (id, expectedRevision) => {
-        live();
-        if (expectedRevision !== undefined && expectedRevision !== this.#revision)
+        requireActiveBlock();
+        if (expectedRevision !== undefined && expectedRevision !== this.#revision) {
           throw Error('stale revision');
+        }
         this.#detail.propertyLookups++;
         return state.properties.get(id);
       },
+      /** Only the current target publication can supply a reversible per-ID detail. Index changed IDs lazily on the first request. */
       detail: (delta, id) => {
-        live();
-        if (delta !== this.#publishing || delta.target !== ref)
+        requireActiveBlock();
+        if (delta !== this.#publishing || delta.target !== ref) {
           throw Error('outside target publication');
-        this.#publishedChanges ??= new Map(
-          delta.properties.map((c) => ['before' in c ? c.before.id : c.after.id, c]),
+        }
+        this.#publishedChangesById ??= new Map(
+          delta.properties.map((change) => [
+            'before' in change ? change.before.id : change.after.id,
+            change,
+          ]),
         );
-        return state.properties.detail(id, delta.splice, this.#publishedChanges.get(id));
+        return state.properties.detail(id, delta.splice, this.#publishedChangesById.get(id));
       },
       boundaries: (at) => {
-        live();
+        requireActiveBlock();
         state.buffer.unit(at);
         return state.properties.boundaries(at);
       },
       intersect: (start, end) => {
-        live();
-        this.#bounds(state, start, end);
+        requireActiveBlock();
+        this.#validateScalarRange(state, start, end);
         return state.properties.intersect(start, end);
       },
       unitAt: (gap) => {
-        live();
+        requireActiveBlock();
         return state.buffer.unit(gap);
       },
       scalarAt: (unit) => {
-        live();
+        requireActiveBlock();
         return state.buffer.scalar(unit);
       },
-      dispatch: (cmd, base, origin) => this.#dispatch(state, cmd, base, origin),
+      dispatch: (command, expectedRevision, origin) =>
+        this.#dispatch(state, command, expectedRevision, origin),
       subscribe: (fn, close, fail) => {
-        live();
+        requireActiveBlock();
         return state.listeners.subscribe(fn, close, fail);
       },
       subscribeOwner: (field, fn, close, fail) => {
-        live();
+        requireActiveBlock();
         return this.#meta[field].subscribe(fn, close, fail);
       },
     });
     this.#byEditor.set(editor, state);
     return editor;
   }
+  /** Switch a bound editor between live membership and history retention without changing its object identity. */
   retain(editor: Editor, active: boolean) {
     const state = this.#byEditor.get(editor)!;
     state.active = active;
-    if (active) this.#states.add(state);
-    else this.#states.delete(state);
+    if (active) {
+      this.#states.add(state);
+    } else {
+      this.#states.delete(state);
+    }
   }
+  /** Discard duplicate-ID tables after initial graph admission. New identities use the monotonic allocator. */
   finishAdmission() {
     this.#ids.clear();
     this.#segments.clear();
   }
-  #bounds(state: TextState, start: number, end: number) {
-    const a = state.buffer.unit(start),
-      b = state.buffer.unit(end);
-    if (b < a) throw Error('reversed range');
-    return [a, b];
+  /** Validate an ordered pair of block-local scalar gaps by translating each into a UTF-16 gap. Conversion performs end checks. */
+  #validateScalarRange(state: TextState, start: number, end: number) {
+    const startUnit = state.buffer.unit(start);
+    const endUnit = state.buffer.unit(end);
+    if (endUnit < startUnit) {
+      throw Error('reversed range');
+    }
+    return [startUnit, endUnit];
   }
-  #dispatch(state: TextState, cmd: Command, base: number, origin?: EditOrigin) {
-    this.#live();
-    if (this.#busy) throw Error('mutation during admission or publication');
-    if (!state.active) throw Error('Retired Text Block');
-    if (base !== this.#revision) throw Error('stale revision');
-    if (base === Number.MAX_SAFE_INTEGER) throw Error('revision exhausted');
+  /** Require the caller’s base revision and a live idle owner. Guard admission and publication until all observers have returned. */
+  #dispatch(state: TextState, command: Command, expectedRevision: number, origin?: EditOrigin) {
+    this.#requireLiveOwner();
+    if (this.#busy) {
+      throw Error('mutation during admission or publication');
+    }
+    if (!state.active) {
+      throw Error('Retired Text Block');
+    }
+    if (expectedRevision !== this.#revision) {
+      throw Error('stale revision');
+    }
+    if (expectedRevision === Number.MAX_SAFE_INTEGER) {
+      throw Error('revision exhausted');
+    }
     this.#busy = true;
     try {
-      return this.#execute(state, { ...cmd }, origin);
+      return this.#execute(state, { ...command }, origin);
     } finally {
       this.#publishing = undefined;
-      this.#publishedChanges = undefined;
+      this.#publishedChangesById = undefined;
       this.#busy = false;
     }
   }
+  /** Admit a graph-owned relationship edit against the owner revision. A split may also truncate a Text Block. Plan both halves before installing either. */
   move(
     revision: number,
     prepare: () => RelationshipEdit | undefined,
@@ -334,20 +401,26 @@ export class DocumentWriter {
     origin?: EditOrigin,
     admit?: () => void,
   ) {
-    this.#live();
-    if (this.#busy || this.#revision !== revision || revision === Number.MAX_SAFE_INTEGER)
+    this.#requireLiveOwner();
+    if (this.#busy || this.#revision !== revision || revision === Number.MAX_SAFE_INTEGER) {
       throw Error('structural mutation unavailable at this revision');
+    }
     const state = this.#states.values().next().value;
-    if (!state) throw Error('Document has no writer');
+    if (!state) {
+      throw Error('Document has no writer');
+    }
     this.#busy = true;
     try {
       let textEdit;
       if (truncate) {
         const source = this.#byEditor.get(truncate.editor);
-        if (!source) throw Error('foreign text target');
+        if (!source) {
+          throw Error('foreign text target');
+        }
         const end = source.buffer.length;
-        if (source.properties.intersect(truncate.at, end).length)
+        if (source.properties.intersect(truncate.at, end).length) {
           throw Error('Split would move an annotated range');
+        }
         textEdit = this.#planReplacement(source, {
           kind: 'replace',
           start: truncate.at,
@@ -357,79 +430,101 @@ export class DocumentWriter {
       }
       const relationship = prepare();
       admit?.();
-      if (relationship)
+      if (relationship) {
         this.#commit(
           { ...(textEdit?.edit ?? { state, properties: [] }), relationship },
           'move',
           textEdit?.prepared,
           origin,
         );
+      }
       return { revision: this.#revision, changed: !!relationship };
     } finally {
       this.#busy = false;
     }
   }
-  #execute(state: TextState, cmd: Command, origin?: EditOrigin) {
-    this.#live();
+  /** Resolve a command to a reversible edit. Empty history or equal text leaves the revision unchanged. Restore view hints only to a matching occurrence or scope. */
+  #execute(state: TextState, command: Command, origin?: EditOrigin) {
+    this.#requireLiveOwner();
     let edit: Edit | undefined;
     let prepared: ReturnType<TextBuffer['prepare']> | undefined;
-    if (cmd.kind === 'replace') {
-      const plan = this.#planReplacement(state, cmd);
+    if (command.kind === 'replace') {
+      const plan = this.#planReplacement(state, command);
       edit = plan?.edit;
       prepared = plan?.prepared;
-    } else if (cmd.kind === 'annotate' || cmd.kind === 'annotateMany') {
-      const policy = this.#registry.annotation(cmd.type);
-      const ranges = cmd.kind === 'annotate' ? [cmd] : cmd.ranges;
-      if (!ranges.length) throw Error('Expected at least one range');
-      for (const range of ranges) {
-        this.#bounds(state, range.start, range.end);
-        if (range.start === range.end) throw Error('range must contain text');
+    } else if (command.kind === 'annotate' || command.kind === 'annotateMany') {
+      const policy = this.#registry.annotation(command.type);
+      const ranges = command.kind === 'annotate' ? [command] : command.ranges;
+      if (!ranges.length) {
+        throw Error('Expected at least one range');
       }
-      if (!Number.isSafeInteger(this.#nextId + ranges.length))
+      for (const range of ranges) {
+        this.#validateScalarRange(state, range.start, range.end);
+        if (range.start === range.end) {
+          throw Error('range must contain text');
+        }
+      }
+      if (!Number.isSafeInteger(this.#nextId + ranges.length)) {
         throw Error('mark identity exhausted');
+      }
       const properties = ranges.map(({ start, end }): PropertyChange => {
         const id = this.#nextId++;
         return {
           kind: 'created',
-          after: Object.freeze({ id, segment: id, type: cmd.type, start, end }),
+          after: Object.freeze({ id, segment: id, type: command.type, start, end }),
         };
       });
-      this.#policies.set(cmd.type, policy);
+      this.#policies.set(command.type, policy);
       edit = { state, properties };
-    } else if (cmd.kind === 'remove') {
-      const before = state.properties.get(cmd.id);
-      if (!before) throw Error('unknown local property');
+    } else if (command.kind === 'remove') {
+      const before = state.properties.get(command.id);
+      if (!before) {
+        throw Error('unknown local property');
+      }
       edit = { state, properties: [{ kind: 'retired', before }] };
-    } else if (cmd.kind === 'undo') {
-      const original = this.#past.at(-1);
-      if (original) edit = reverse(original);
-    } else if (cmd.kind === 'redo') edit = this.#future.at(-1);
-    else throw Error('unknown command');
+    } else if (command.kind === 'undo') {
+      const original = this.#undoStack.at(-1);
+      if (original) {
+        edit = reverseEdit(original);
+      }
+    } else if (command.kind === 'redo') {
+      edit = this.#redoStack.at(-1);
+    } else {
+      throw Error('unknown command');
+    }
 
-    if (!edit) return { revision: this.#revision, changed: false };
-    const traversed =
-      cmd.kind === 'undo'
-        ? this.#past.at(-1)
-        : cmd.kind === 'redo'
-          ? this.#future.at(-1)
-          : undefined;
+    if (!edit) {
+      return { revision: this.#revision, changed: false };
+    }
+    let traversed: Entry | undefined;
+    if (command.kind === 'undo') {
+      traversed = this.#undoStack.at(-1);
+    }
+    if (command.kind === 'redo') {
+      traversed = this.#redoStack.at(-1);
+    }
     const selection =
       traversed?.origin &&
       traversed.state === state &&
       traversed.origin.occurrence === origin?.occurrence
-        ? traversed.origin[cmd.kind === 'undo' ? 'before' : 'after']
+        ? traversed.origin[command.kind === 'undo' ? 'before' : 'after']
         : undefined;
-    this.#commit(edit, cmd.kind, prepared, origin);
+    this.#commit(edit, command.kind, prepared, origin);
     const focus =
       origin?.scope && origin.scope === traversed?.origin?.scope
-        ? traversed?.origin?.[cmd.kind === 'undo' ? 'beforeFocus' : 'afterFocus']
+        ? traversed?.origin?.[command.kind === 'undo' ? 'beforeFocus' : 'afterFocus']
         : undefined;
-    if (focus) return { revision: this.#revision, changed: true, focus };
-    if (selection) return { revision: this.#revision, changed: true, selection };
+    if (focus) {
+      return { revision: this.#revision, changed: true, focus };
+    }
+    if (selection) {
+      return { revision: this.#revision, changed: true, selection };
+    }
     return { revision: this.#revision, changed: true };
   }
-  #planReplacement(state: TextState, cmd: Extract<Command, { kind: 'replace' }>) {
-    const { start, end, text } = cmd;
+  /** Compare the requested scalar slice, retaining removed text for undo. Stage new text coordinates and exceptional Property images against the same old state. */
+  #planReplacement(state: TextState, command: Extract<Command, { kind: 'replace' }>) {
+    const { start, end, text } = command;
     const startUnit = state.buffer.unit(start);
     const removed = state.buffer.slice(start, end);
     if (removed !== text) {
@@ -442,11 +537,17 @@ export class DocumentWriter {
         removedScalars: end - start,
         insertedScalars: prepared.scalars,
       };
-      return { edit: { state, splice, properties: state.properties.plan(splice) }, prepared };
+      return {
+        edit: { state, splice, properties: state.properties.planReplacement(splice) },
+        prepared,
+      };
     }
   }
   // History tokens identify content states across undo and redo. Revision
   // counts publications even when replay returns to a previously saved state.
+  /** Retained totals include both stacks. The redo counters measure the subset
+   * that a new edit will discard. Replay transfers ownership without changing
+   * total retention. A new edit may coalesce typing, then evict old undo entries. */
   #recordHistory(edit: Edit, kind: Command['kind'] | 'move', origin?: EditOrigin) {
     const { state, splice, properties } = edit;
     const units = (splice?.removed.length ?? 0) + (splice?.inserted.length ?? 0);
@@ -464,61 +565,70 @@ export class DocumentWriter {
       this.#detail.historyUnits += units - this.#redoUnits;
       this.#redoUnits = 0;
     }
-    const previous = this.#past.at(-1);
+    const previous = this.#undoStack.at(-1);
     const typing =
       kind === 'replace' && !properties.length && splice && !splice.removed && splice.inserted
         ? origin?.typingGroup
         : undefined;
     if (kind === 'undo') {
-      const entry = this.#past.pop()!;
-      this.#token = entry.before;
-      this.#future.push(entry);
+      const entry = this.#undoStack.pop()!;
+      this.#contentToken = entry.before;
+      this.#redoStack.push(entry);
     } else if (kind === 'redo') {
-      const entry = this.#future.pop()!;
-      this.#token = entry.after;
-      this.#past.push(entry);
+      const entry = this.#redoStack.pop()!;
+      this.#contentToken = entry.after;
+      this.#undoStack.push(entry);
     } else {
       const after = this.#revision + 1;
-      const last = previous?.splice;
+      const priorSplice = previous?.splice;
       if (
         typing &&
-        typing === this.#group &&
-        Date.now() - this.#lastTyping <= TYPING_GROUP_WINDOW_MS &&
+        typing === this.#typingGroup &&
+        Date.now() - this.#lastTypingTimeMs <= TYPING_GROUP_WINDOW_MS &&
         previous?.state === state &&
         previous.origin?.occurrence === origin?.occurrence &&
-        last &&
+        priorSplice &&
         splice &&
-        last.at + last.insertedScalars === splice.at
+        priorSplice.at + priorSplice.insertedScalars === splice.at
       ) {
         previous.splice = {
-          ...last,
-          inserted: last.inserted + splice.inserted,
-          insertedScalars: last.insertedScalars + splice.insertedScalars,
+          ...priorSplice,
+          inserted: priorSplice.inserted + splice.inserted,
+          insertedScalars: priorSplice.insertedScalars + splice.insertedScalars,
         };
         previous.after = after;
         previous.origin = { ...origin!, before: previous.origin?.before };
       } else {
-        this.#past.push({ ...edit, before: this.#token, after, origin });
+        this.#undoStack.push({ ...edit, before: this.#contentToken, after, origin });
       }
-      this.#token = after;
-      this.#future.length = 0;
+      this.#contentToken = after;
+      this.#redoStack.length = 0;
       while (
-        this.#past.length > this.#historyLimit ||
+        this.#undoStack.length > this.#historyLimit ||
         (Number.isFinite(this.#historyLimit) &&
-          this.#past.length &&
-          (this.#retainedUnits > HISTORY_UNIT_BUDGET || this.#retainedChanges > HISTORY_PROPERTY_CHANGE_BUDGET))
+          this.#undoStack.length &&
+          (this.#retainedUnits > HISTORY_UNIT_BUDGET ||
+            this.#retainedChanges > HISTORY_PROPERTY_CHANGE_BUDGET))
       ) {
-        const old = this.#past.shift()!;
-        const size = (old.splice?.removed.length ?? 0) + (old.splice?.inserted.length ?? 0);
-        this.#retainedUnits -= size;
-        this.#detail.historyUnits -= size;
-        this.#retainedChanges -= old.properties.length;
-        this.#detail.historyPropertyChanges -= old.properties.length;
+        const evictedEntry = this.#undoStack.shift()!;
+        const evictedUnits =
+          (evictedEntry.splice?.removed.length ?? 0) + (evictedEntry.splice?.inserted.length ?? 0);
+        this.#retainedUnits -= evictedUnits;
+        this.#detail.historyUnits -= evictedUnits;
+        this.#retainedChanges -= evictedEntry.properties.length;
+        this.#detail.historyPropertyChanges -= evictedEntry.properties.length;
       }
     }
-    this.#group = typing;
-    if (typing) this.#lastTyping = Date.now();
+    this.#typingGroup = typing;
+    if (typing) {
+      this.#lastTypingTimeMs = Date.now();
+    }
   }
+  /** Install admitted text, relationships and Properties before advancing history.
+   * A forward replacement supplies its prepared buffer. Replay translates the
+   * saved splice against the current text and stages it here. The kind selects
+   * new history or stack traversal. A structure-only edit publishes to graph
+   * and owner observers. A combined edit first notifies the affected Text Block. */
   #commit(
     edit: Edit,
     kind: Command['kind'] | 'move',
@@ -530,18 +640,25 @@ export class DocumentWriter {
     if (splice) {
       const { at, unit, removed, inserted } = splice;
       const endUnit = unit + removed.length;
-      const bufferChange = prepared ?? state.buffer.prepare(at, state.buffer.scalar(endUnit), inserted);
+      const bufferChange =
+        prepared ?? state.buffer.prepare(at, state.buffer.scalar(endUnit), inserted);
 
       bufferChange.install();
     }
-    if (edit.relationship) edit.relationship.apply();
-    if (!edit.relationship || splice) state.properties.install(properties, splice, this.#policies);
+    if (edit.relationship) {
+      edit.relationship.apply();
+    }
+    if (!edit.relationship || splice) {
+      state.properties.installChanges(properties, splice, this.#policies);
+    }
     // Advance history and the dirty token before any observer can query them.
     this.#recordHistory(edit, kind, origin);
     this.#work.transactions++;
     this.#work.changedSegments += properties.length;
     if (!Object.isFrozen(properties)) {
-      for (const change of properties) Object.freeze(change);
+      for (const change of properties) {
+        Object.freeze(change);
+      }
       Object.freeze(properties);
     }
     const delta: Delta = Object.freeze({
@@ -577,7 +694,7 @@ export class DocumentWriter {
       },
       failed,
     );
-    if (metadata.dirty !== wasDirty)
+    if (metadata.dirty !== wasDirty) {
       this.#meta.dirty.publish(
         metadata,
         () => {
@@ -585,8 +702,10 @@ export class DocumentWriter {
         },
         failed,
       );
+    }
   }
 
+  /** Close owner channels and release active block state and retained history. Previously handed-out editors consult the owner lifetime on their next call. */
   dispose() {
     this.#closed = true;
     const failed = () => {
@@ -605,7 +724,7 @@ export class DocumentWriter {
     this.#segments.clear();
     this.#detail.historyPropertyChanges -= this.#retainedChanges;
     this.#policies.clear();
-    this.#past.length = 0;
-    this.#future.length = 0;
+    this.#undoStack.length = 0;
+    this.#redoStack.length = 0;
   }
 }

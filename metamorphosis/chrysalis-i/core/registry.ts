@@ -1,11 +1,22 @@
+/** Admit extension-defined Block types and annotation policies before graphs use
+ * them. Both families share one namespace. Each batch validates into private
+ * frozen definitions before either lookup table is changed.
+ *
+ * Glossary
+ * [Capability](../../ontology/glossary.md#term-capability), [Relationship role](../../ontology/glossary.md#term-role)
+ * [Registration](../../ontology/glossary.md#term-registration), [Admission](../../ontology/glossary.md#term-admission)
+ */
 import type { AnnotationType, BlockType, Registry, Role } from '../sdk.ts';
 
-function checkedKey(key: string) {
-  if (typeof key !== 'string' || !/^[\w.-]+\/[\w.-]+@[1-9]\d*$/.test(key))
+/** Require a namespaced name and positive major version. Return the validated original string for lookup. */
+function validateTypeKey(key: string) {
+  if (typeof key !== 'string' || !/^[\w.-]+\/[\w.-]+@[1-9]\d*$/.test(key)) {
     throw Error('invalid type key');
+  }
   return key;
 }
-function copyRole(rule: Role) {
+/** Validate relationship direction, kind and cardinality. Freeze a copy so a later caller mutation cannot alter the installed rule. */
+function admitRole(rule: Role) {
   if (
     !rule.name ||
     !rule.peer ||
@@ -15,42 +26,60 @@ function copyRole(rule: Role) {
     rule.min < 0 ||
     !(rule.max === Infinity || Number.isSafeInteger(rule.max)) ||
     rule.max < rule.min
-  )
+  ) {
     throw Error('invalid relationship declaration');
+  }
   return Object.freeze({ ...rule });
 }
+/** Create an isolated type namespace shared by graphs that receive this registry. */
 export function createRegistry(): Registry {
   const blocks = new Map<string, BlockType>();
   const annotations = new Map<string, AnnotationType>();
   return Object.freeze<Registry>({
+    /** Prepare every declaration before publishing any. Freeze policy data while preserving executable extension callbacks by reference. */
     install(batch) {
-      const keys = new Set<string>();
-      function claim(key: string) {
-        if (keys.has(checkedKey(key)) || blocks.has(key) || annotations.has(key))
+      const batchKeys = new Set<string>();
+      /** Reserve a validated key in this tentative batch. Reject collisions with earlier entries of either type family. */
+      function reserveTypeKey(key: string) {
+        if (batchKeys.has(validateTypeKey(key)) || blocks.has(key) || annotations.has(key)) {
           throw Error('duplicate type: ' + key);
-        keys.add(key);
+        }
+        batchKeys.add(key);
       }
-      const nextBlocks = (batch.blocks ?? []).map((def) => {
-        claim(def.key);
-        if (def.validateData !== undefined && typeof def.validateData !== 'function')
+      /** Admit owned-child declarations and traversal callbacks together so hosts cannot see a partially checked Block contract. */
+      const admittedBlocks = (batch.blocks ?? []).map((definition) => {
+        reserveTypeKey(definition.key);
+        if (
+          definition.validateData !== undefined &&
+          typeof definition.validateData !== 'function'
+        ) {
           throw Error('invalid data validator');
-        const roles = def.roles.map(copyRole);
-        if (new Set(roles.map((r) => r.end + '/' + r.name)).size !== roles.length)
+        }
+        const roles = definition.roles.map(admitRole);
+        if (new Set(roles.map((role) => role.end + '/' + role.name)).size !== roles.length) {
           throw Error('ambiguous role');
-        const navigation = def.navigation;
+        }
+        const navigation = definition.navigation;
         if (
           navigation &&
           (typeof navigation.enter !== 'function' ||
             typeof navigation.step !== 'function' ||
             (navigation.verticalTraversal !== undefined &&
               !['sequential', 'directional'].includes(navigation.verticalTraversal)))
-        )
+        ) {
           throw Error('invalid navigation policy');
-        for (const name of def.movableRoles ?? [])
-          if (!roles.some((r) => r.name === name && r.end === 'subject' && r.kind === 'owned'))
+        }
+        for (const name of definition.movableRoles ?? []) {
+          if (
+            !roles.some(
+              (role) => role.name === name && role.end === 'subject' && role.kind === 'owned',
+            )
+          ) {
             throw Error('movable role must declare owned children');
+          }
+        }
         return Object.freeze({
-          key: def.key,
+          key: definition.key,
           navigation:
             navigation &&
             Object.freeze({
@@ -58,34 +87,45 @@ export function createRegistry(): Registry {
               step: navigation.step,
               verticalTraversal: navigation.verticalTraversal,
             }),
-          movableRoles: Object.freeze([...(def.movableRoles ?? [])]),
-          validateData: def.validateData,
+          movableRoles: Object.freeze([...(definition.movableRoles ?? [])]),
+          validateData: definition.validateData,
           roles: Object.freeze(roles),
-          capabilities: Object.freeze([...def.capabilities]),
+          capabilities: Object.freeze([...definition.capabilities]),
         });
       });
-      const nextAnnotations = (batch.annotations ?? []).map((def) => {
-        claim(def.key);
+      const admittedAnnotations = (batch.annotations ?? []).map((definition) => {
+        reserveTypeKey(definition.key);
         if (
-          !def.label ||
-          typeof def.includeStart !== 'boolean' ||
-          typeof def.includeEnd !== 'boolean'
-        )
+          !definition.label ||
+          typeof definition.includeStart !== 'boolean' ||
+          typeof definition.includeEnd !== 'boolean'
+        ) {
           throw Error('invalid range policy');
-        return Object.freeze({ ...def });
+        }
+        return Object.freeze({ ...definition });
       });
-      for (const def of nextBlocks) blocks.set(def.key, def);
-      for (const def of nextAnnotations) annotations.set(def.key, def);
+      for (const definition of admittedBlocks) {
+        blocks.set(definition.key, definition);
+      }
+      for (const definition of admittedAnnotations) {
+        annotations.set(definition.key, definition);
+      }
     },
+    /** Return the admitted Block contract or reject an uninstalled key. */
     block(key) {
-      const def = blocks.get(key);
-      if (!def) throw Error('unknown block type: ' + key);
-      return def;
+      const definition = blocks.get(key);
+      if (!definition) {
+        throw Error('unknown block type: ' + key);
+      }
+      return definition;
     },
+    /** Resolve the range policy captured when a Property is admitted. Unknown types fail before edits install. */
     annotation(key) {
-      const def = annotations.get(key);
-      if (!def) throw Error('unknown annotation type: ' + key);
-      return def;
+      const definition = annotations.get(key);
+      if (!definition) {
+        throw Error('unknown annotation type: ' + key);
+      }
+      return definition;
     },
   });
 }

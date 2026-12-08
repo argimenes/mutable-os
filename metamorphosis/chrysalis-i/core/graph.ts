@@ -1,3 +1,14 @@
+/** Admit a graph of typed Blocks and expose its live Runtime. The graph owns
+ * identity, settings and ordered relationships. Each owner’s DocumentWriter owns
+ * text and history. Initial admission checks the complete graph. Later structural
+ * commands stage their affected memberships and replay them through the writer.
+ *
+ * Glossary
+ * [Document owner](../../ontology/glossary.md#term-owner), [Relationship role](../../ontology/glossary.md#term-role)
+ * [Capability](../../ontology/glossary.md#term-capability), [Placement](../../ontology/glossary.md#term-placement)
+ * [Admission](../../ontology/glossary.md#term-admission), [Structural assembly](../../ontology/glossary.md#term-assembly)
+ * [Occurrence](../../ontology/glossary.md#term-occurrence)
+ */
 import type {
   Diagnostics,
   Block,
@@ -15,6 +26,7 @@ import { prepareAssembly } from './structure.ts';
 import { Channel } from './subscriptions.ts';
 import { DocumentWriter } from './document.ts';
 
+/** Stable live identity and relationship indices. Initial text and marks transfer to an editor on binding. The graph retains incoming ownership, ordered outgoing targets, and counts for both role ends. */
 export interface GraphNode {
   ref: Ref;
   def: BlockType;
@@ -32,60 +44,83 @@ export interface GraphNode {
 }
 type Node = GraphNode;
 // Configuration crosses the graph boundary as Mutable JSON. Freeze once at admission.
-function freezeSettings(value: Record<string, unknown>) {
-  function freeze(item: unknown) {
+function copyFrozenSettings(value: Record<string, unknown>) {
+  /** Freeze the detached JSON tree bottom-up, including nested arrays, before returning settings to callers. */
+  function freezeDescendants(item: unknown) {
     if (item && typeof item === 'object') {
-      for (const child of Object.values(item)) freeze(child);
+      for (const child of Object.values(item)) {
+        freezeDescendants(child);
+      }
       Object.freeze(item);
     }
   }
   const copy = JSON.parse(JSON.stringify(value));
-  freeze(copy);
+  freezeDescendants(copy);
   return copy as Readonly<Record<string, unknown>>;
 }
-function key(ref: Ref) {
+/** Encode both strings as a JSON tuple so owner and local ID can themselves contain delimiters. */
+function identityKey(ref: Ref) {
   return JSON.stringify([ref.owner, ref.id]);
 }
+/** Find the declared role for this end, name and peer capability. Admission rejects an unmatched edge. */
 function matchingRole(node: Node, end: Role['end'], name: string, peer: Node) {
   const rule = node.def.roles.find(
-    (r) => r.end === end && r.name === name && peer.def.capabilities.includes(r.peer),
+    (roleRule) =>
+      roleRule.end === end &&
+      roleRule.name === name &&
+      peer.def.capabilities.includes(roleRule.peer),
   );
-  if (!rule) throw Error('unmatched role: ' + name);
+  if (!rule) {
+    throw Error('unmatched role: ' + name);
+  }
   return rule;
 }
-function role(node: Node, end: Role['end'], name: string, peer: Node) {
+/** Charge the matching endpoint during initial admission, rejecting its maximum immediately. Minimums require the completed graph. */
+function countAdmittedRole(node: Node, end: Role['end'], name: string, peer: Node) {
   const rule = matchingRole(node, end, name, peer);
   const count = (node.counts.get(rule) ?? 0) + 1;
-  if (count > rule.max) throw Error('role maximum: ' + name);
+  if (count > rule.max) {
+    throw Error('role maximum: ' + name);
+  }
   node.counts.set(rule, count);
   return rule;
 }
+/** After all edges exist, require minimum role counts and a single-parent chain ending at a declared root. Memoize verified ancestry across starts. */
 function validateForest(nodes: Iterable<Node>) {
-  const ready = new Set<Node>();
+  const verifiedAncestors = new Set<Node>();
   for (const node of nodes) {
-    for (const rule of node.def.roles)
-      if ((node.counts.get(rule) ?? 0) < rule.min) throw Error('missing role: ' + rule.name);
-    if (node.def.capabilities.includes('owner.root') === Boolean(node.parent))
+    for (const rule of node.def.roles) {
+      if ((node.counts.get(rule) ?? 0) < rule.min) {
+        throw Error('missing role: ' + rule.name);
+      }
+    }
+    if (node.def.capabilities.includes('owner.root') === Boolean(node.parent)) {
       throw Error('invalid ownership root');
+    }
     const path = new Set<Node>();
     for (
       let cursor: Node | undefined = node;
-      cursor && !ready.has(cursor);
+      cursor && !verifiedAncestors.has(cursor);
       cursor = cursor.parent
     ) {
-      if (path.has(cursor)) throw Error('ownership cycle');
+      if (path.has(cursor)) {
+        throw Error('ownership cycle');
+      }
       path.add(cursor);
     }
-    for (const item of path) ready.add(item);
+    for (const item of path) {
+      verifiedAncestors.add(item);
+    }
   }
 }
+/** Admit identities, then edges, then ownership invariants before binding editors. Return the frozen runtime only when those stages succeed. */
 export function createRuntime(
   registry: Registry,
   graph: Graph,
   baseline: { revision?: number; unsaved?: boolean; historyLimit?: number } = {},
 ): Runtime {
-  const nodes = new Map<string, Node>(),
-    writers = new Map<string, DocumentWriter>();
+  const nodes = new Map<string, Node>();
+  const writers = new Map<string, DocumentWriter>();
   const roots = new Set<string>();
   const admittedIds = new Map<string, number>();
   const work: Work = {
@@ -119,35 +154,44 @@ export function createRuntime(
     eligibleOwnerListeners: 0,
   };
   let closed = false;
+  /** Resolve a currently active owner/local pair and charge one graph lookup. Retired and unknown IDs are unavailable. */
   function lookup(ref: Ref) {
-    if (closed) throw Error('disposed runtime');
+    if (closed) {
+      throw Error('disposed runtime');
+    }
     work.blockReads++;
-    const node = nodes.get(key(ref));
-    if (!node) throw Error('unknown block');
+    const node = nodes.get(identityKey(ref));
+    if (!node) {
+      throw Error('unknown block');
+    }
     return node;
   }
+  /** Validate identity, text capability and settings into an unlinked node. Registration and editor binding belong to later admission stages. */
   function buildNode(block: Block): Node {
-    const { owner, id, type, text } = block,
-      def = registry.block(type);
+    const { owner, id, type, text } = block;
+    const definition = registry.block(type);
     if (
       typeof owner !== 'string' ||
       typeof id !== 'string' ||
       !id ||
       !owner ||
-      admittedIds.has(key(block))
-    )
+      admittedIds.has(identityKey(block))
+    ) {
       throw Error('invalid or duplicate identity');
-    if (def.capabilities.includes('standoff.text') !== (typeof text === 'string'))
+    }
+    if (definition.capabilities.includes('standoff.text') !== (typeof text === 'string')) {
       throw Error('invalid text component');
-    const settings = freezeSettings(block.settings ?? {});
+    }
+    const settings = copyFrozenSettings(block.settings ?? {});
     if (
-      def.validateData &&
-      !def.validateData(text === undefined ? settings : { ...settings, text })
-    )
-      throw Error('Block data rejected by ' + def.key);
+      definition.validateData &&
+      !definition.validateData(text === undefined ? settings : { ...settings, text })
+    ) {
+      throw Error('Block data rejected by ' + definition.key);
+    }
     return {
       ref: Object.freeze({ owner, id }),
-      def,
+      def: definition,
       text,
       marks: block.marks,
       settings,
@@ -159,20 +203,26 @@ export function createRuntime(
   for (const block of graph.blocks) {
     const node = buildNode(block);
     if (node.def.capabilities.includes('owner.root')) {
-      if (roots.has(block.owner)) throw Error('duplicate owner root');
+      if (roots.has(block.owner)) {
+        throw Error('duplicate owner root');
+      }
       roots.add(block.owner);
     }
-    nodes.set(key(block), node);
-    admittedIds.set(key(block), admittedIds.size);
+    nodes.set(identityKey(block), node);
+    admittedIds.set(identityKey(block), admittedIds.size);
   }
   for (const edge of graph.edges) {
-    const from = lookup(edge.from),
-      to = lookup(edge.to);
-    const subject = role(from, 'subject', edge.role, to),
-      object = role(to, 'object', edge.role, from);
-    if (subject.kind !== object.kind) throw Error('relationship kind mismatch');
+    const from = lookup(edge.from);
+    const to = lookup(edge.to);
+    const subject = countAdmittedRole(from, 'subject', edge.role, to);
+    const object = countAdmittedRole(to, 'object', edge.role, from);
+    if (subject.kind !== object.kind) {
+      throw Error('relationship kind mismatch');
+    }
     if (subject.kind === 'owned') {
-      if (from.ref.owner !== to.ref.owner || to.parent) throw Error('invalid owned edge');
+      if (from.ref.owner !== to.ref.owner || to.parent) {
+        throw Error('invalid owned edge');
+      }
       to.parent = from;
       to.parentRole = edge.role;
     }
@@ -182,7 +232,9 @@ export function createRuntime(
   }
   validateForest(nodes.values());
   for (const node of nodes.values()) {
-    if (node.text === undefined) continue;
+    if (node.text === undefined) {
+      continue;
+    }
     let writer = writers.get(node.ref.owner);
     if (!writer) {
       writer = new DocumentWriter(registry, work, detail, baseline);
@@ -192,7 +244,9 @@ export function createRuntime(
     delete node.marks;
     delete node.text;
   }
-  for (const writer of writers.values()) writer.finishAdmission();
+  for (const writer of writers.values()) {
+    writer.finishAdmission();
+  }
   return Object.freeze<Runtime>({
     type: (ref) => lookup(ref).def.key,
     targets: (ref, name) => [...(lookup(ref).outgoing.get(name) ?? [])],
@@ -208,16 +262,24 @@ export function createRuntime(
       return lookup(ref).changes.subscribe(receive, undefined, fail);
     },
     editorRevision: (ref) => lookup(ref).editorRevision,
+    /** Enumerate active references in original admission order, including reactivated members. This is a full enumeration. */
     members(owner) {
-      if (closed) throw Error('disposed runtime');
-      return Array.from(nodes.values(), (n) => n.ref)
-        .filter((r) => r.owner === owner)
-        .sort((a, b) => admittedIds.get(key(a))! - admittedIds.get(key(b))!);
+      if (closed) {
+        throw Error('disposed runtime');
+      }
+      return Array.from(nodes.values(), (node) => node.ref)
+        .filter((ref) => ref.owner === owner)
+        .sort(
+          (left, right) =>
+            admittedIds.get(identityKey(left))! - admittedIds.get(identityKey(right))!,
+        );
     },
+    /** Route an owner-relative plan through its writer. Structural history retains node identity, including editors that will reactivate on replay. */
     assemble(root, plan, revision, origin, admit) {
       const writer = writers.get(root.owner);
-      if (!writer || !lookup(root).def.capabilities.includes('owner.root'))
+      if (!writer || !lookup(root).def.capabilities.includes('owner.root')) {
         throw Error('expected owner root');
+      }
       const truncate = plan.truncate && {
         editor: lookup({ owner: root.owner, id: plan.truncate.block }).editor!,
         at: plan.truncate.at,
@@ -227,20 +289,27 @@ export function createRuntime(
         () =>
           prepareAssembly(plan, {
             get: (id) => lookup({ owner: root.owner, id }),
-            create: (b) => buildNode({ ...b, owner: root.owner }),
-            activate(n, active) {
+            create: (block) => buildNode({ ...block, owner: root.owner }),
+            /** Insert or remove the same node in the live map. First activation binds staged text. Admission order survives retirement. */
+            activate(node, active) {
               if (active) {
-                if (n.text !== undefined && !n.editor) {
-                  n.editor = writer.bind(n.ref, n.text);
-                  n.editor.subscribe((d) => {
-                    n.editorRevision = d.revision;
+                if (node.text !== undefined && !node.editor) {
+                  node.editor = writer.bind(node.ref, node.text);
+                  node.editor.subscribe((delta) => {
+                    node.editorRevision = delta.revision;
                   });
-                  delete n.text;
+                  delete node.text;
                 }
-                nodes.set(key(n.ref), n);
-                if (!admittedIds.has(key(n.ref))) admittedIds.set(key(n.ref), admittedIds.size);
-              } else nodes.delete(key(n.ref));
-              if (n.editor) writer.retain(n.editor, active);
+                nodes.set(identityKey(node.ref), node);
+                if (!admittedIds.has(identityKey(node.ref))) {
+                  admittedIds.set(identityKey(node.ref), admittedIds.size);
+                }
+              } else {
+                nodes.delete(identityKey(node.ref));
+              }
+              if (node.editor) {
+                writer.retain(node.editor, active);
+              }
             },
             failed: () => {
               work.listenerFailures++;
@@ -251,74 +320,106 @@ export function createRuntime(
         admit,
       );
     },
+    /** Validate one move against the post-detachment destination index and net endpoint counts. The writer consumes the reversible installer. The caller receives the owner revision and whether the move changed it. */
     move(root, args, revision) {
       const writer = writers.get(root.owner);
-      if (!writer || !lookup(root).def.capabilities.includes('owner.root'))
+      if (!writer || !lookup(root).def.capabilities.includes('owner.root')) {
         throw Error('expected owner root');
+      }
       return writer.move(revision, () => {
         const child = lookup({ owner: root.owner, id: args.child });
-        const dest = lookup({ owner: root.owner, id: args.parent });
-        const source = child.parent,
-          oldRole = child.parentRole;
+        const destination = lookup({ owner: root.owner, id: args.parent });
+        const source = child.parent;
+        const oldRole = child.parentRole;
         if (
           !source ||
           !oldRole ||
           !source.def.movableRoles?.includes(oldRole) ||
-          !dest.def.movableRoles?.includes(args.role)
-        )
+          !destination.def.movableRoles?.includes(args.role)
+        ) {
           throw Error('fixed structural boundary');
-        const rule = (n: Node, end: Role['end'], name: string, peer: Node) => {
-          const match = matchingRole(n, end, name, peer);
-          if (match.kind !== 'owned') throw Error('move requires owned membership');
+        }
+        /** Look up a role on this peer pair and require ownership for a mutable placement. */
+        const rule = (node: Node, end: Role['end'], name: string, peer: Node) => {
+          const match = matchingRole(node, end, name, peer);
+          if (match.kind !== 'owned') {
+            throw Error('move requires owned membership');
+          }
           return match;
         };
         const deltas = new Map<Node, Map<Role, number>>();
-        function adjust(n: Node, r: Role, amount: number) {
-          const counts = deltas.get(n) ?? new Map<Role, number>();
-          counts.set(r, (counts.get(r) ?? 0) + amount);
-          deltas.set(n, counts);
+        /** Stage signed changes per node and rule so moving within one role validates the net cardinality. */
+        function accumulateRoleDelta(node: Node, roleRule: Role, amount: number) {
+          const counts = deltas.get(node) ?? new Map<Role, number>();
+          counts.set(roleRule, (counts.get(roleRule) ?? 0) + amount);
+          deltas.set(node, counts);
         }
-        adjust(source, rule(source, 'subject', oldRole, child), -1);
-        adjust(child, rule(child, 'object', oldRole, source), -1);
-        adjust(dest, rule(dest, 'subject', args.role, child), 1);
-        adjust(child, rule(child, 'object', args.role, dest), 1);
-        for (const [n, counts] of deltas)
-          for (const [r, amount] of counts) {
-            const count = (n.counts.get(r) ?? 0) + amount;
-            if (count < r.min || count > r.max) throw Error('move violates role cardinality');
+        accumulateRoleDelta(source, rule(source, 'subject', oldRole, child), -1);
+        accumulateRoleDelta(child, rule(child, 'object', oldRole, source), -1);
+        accumulateRoleDelta(destination, rule(destination, 'subject', args.role, child), 1);
+        accumulateRoleDelta(child, rule(child, 'object', args.role, destination), 1);
+        for (const [node, counts] of deltas) {
+          for (const [roleRule, amount] of counts) {
+            const count = (node.counts.get(roleRule) ?? 0) + amount;
+            if (count < roleRule.min || count > roleRule.max) {
+              throw Error('move violates role cardinality');
+            }
           }
-        for (let n: Node | undefined = dest; n; n = n.parent)
-          if (n === child) throw Error('cyclic move');
+        }
+        for (let node: Node | undefined = destination; node; node = node.parent) {
+          if (node === child) {
+            throw Error('cyclic move');
+          }
+        }
         const from = source.outgoing.get(oldRole)!;
-        const to = dest.outgoing.get(args.role) ?? [];
-        const before = from.indexOf(child.ref),
-          after = args.index;
-        if (!Number.isSafeInteger(after) || after < 0 || after > to.length - Number(from === to))
+        const to = destination.outgoing.get(args.role) ?? [];
+        const sourceIndex = from.indexOf(child.ref);
+        const destinationIndex = args.index;
+        if (
+          !Number.isSafeInteger(destinationIndex) ||
+          destinationIndex < 0 ||
+          destinationIndex > to.length - Number(from === to)
+        ) {
           throw Error('invalid move index');
-        if (from === to && before === after) return;
+        }
+        if (from === to && sourceIndex === destinationIndex) {
+          return;
+        }
         const newRole = args.role;
-        const original = Object.freeze({ parent: source.ref, role: oldRole, index: before });
-        const moved = Object.freeze({ parent: dest.ref, role: newRole, index: after });
+        const original = Object.freeze({ parent: source.ref, role: oldRole, index: sourceIndex });
+        const moved = Object.freeze({
+          parent: destination.ref,
+          role: newRole,
+          index: destinationIndex,
+        });
         let advancing = true;
-        function apply(forward: boolean) {
+        /** Splice the saved child reference between its two sequences in the chosen replay direction. Update parent pointers and the same cardinality counters. */
+        function installMove(forward: boolean) {
           advancing = forward;
-          (forward ? from : to).splice(forward ? before : after, 1);
-          (forward ? to : from).splice(forward ? after : before, 0, child.ref);
-          dest.outgoing.set(newRole, to);
-          child.parent = forward ? dest : source;
+          const departure = forward ? from : to;
+          const arrival = forward ? to : from;
+          departure.splice(forward ? sourceIndex : destinationIndex, 1);
+          arrival.splice(forward ? destinationIndex : sourceIndex, 0, child.ref);
+          destination.outgoing.set(newRole, to);
+          child.parent = forward ? destination : source;
           child.parentRole = forward ? newRole : oldRole;
-          for (const [n, counts] of deltas)
-            for (const [r, amount] of counts)
-              n.counts.set(r, (n.counts.get(r) ?? 0) + (forward ? amount : -amount));
+          for (const [node, counts] of deltas) {
+            for (const [roleRule, amount] of counts) {
+              node.counts.set(
+                roleRule,
+                (node.counts.get(roleRule) ?? 0) + (forward ? amount : -amount),
+              );
+            }
+          }
         }
         return {
-          apply: () => apply(true),
-          undo: () => apply(false),
+          apply: () => installMove(true),
+          undo: () => installMove(false),
+          /** Stamp affected nodes with the owner revision and notify the releasing parent before the receiving parent, once for a shared parent. */
           publish(revision) {
-            child.relationshipRevision =
-              source.relationshipRevision =
-              dest.relationshipRevision =
-                revision;
+            destination.relationshipRevision = revision;
+            source.relationshipRevision = revision;
+            child.relationshipRevision = revision;
             const event = Object.freeze({
               revision,
               child: child.ref,
@@ -326,41 +427,55 @@ export function createRuntime(
               to: advancing ? moved : original,
             });
             // Retire the old occurrence before mounting a new one for the same Block.
-            for (const n of new Set(advancing ? [source, dest] : [dest, source]))
-              n.changes.publish(
+            for (const node of new Set(advancing ? [source, destination] : [destination, source])) {
+              node.changes.publish(
                 event,
                 () => {},
                 () => {
                   work.listenerFailures++;
                 },
               );
+            }
           },
         };
       });
     },
     editor(ref) {
       const editor = lookup(ref).editor;
-      if (!editor) throw Error('target lacks text capability');
+      if (!editor) {
+        throw Error('target lacks text capability');
+      }
       return editor;
     },
     history(ref) {
       const writer = writers.get(lookup(ref).ref.owner);
-      if (!writer) throw Error('owner lacks text history');
+      if (!writer) {
+        throw Error('owner lacks text history');
+      }
       return writer.history;
     },
     diagnostics: () => ({ ...detail }),
     work: () => ({ ...work }),
+    /** Reject disposal during a writer transaction. Then close writers and structure channels before dropping live and historical identity indices. */
     dispose() {
-      if (closed) return;
-      for (const writer of writers.values())
-        if (writer.busy) throw Error('cannot dispose during admission or publication');
+      if (closed) {
+        return;
+      }
+      for (const writer of writers.values()) {
+        if (writer.busy) {
+          throw Error('cannot dispose during admission or publication');
+        }
+      }
       closed = true;
-      for (const writer of writers.values()) writer.dispose();
+      for (const writer of writers.values()) {
+        writer.dispose();
+      }
       writers.clear();
-      for (const n of nodes.values())
-        n.changes.close(() => {
+      for (const node of nodes.values()) {
+        node.changes.close(() => {
           work.listenerFailures++;
         });
+      }
       nodes.clear();
       admittedIds.clear();
     },

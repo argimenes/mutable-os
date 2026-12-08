@@ -1,18 +1,33 @@
+/** Own the canonical well-formed text of one Text Block. A directory stores
+ * cumulative ends in Unicode scalars and UTF-16 units. Each bounded leaf owns
+ * its string and sparse coordinate index. Replacement is staged so the writer
+ * can admit Property changes against the old text before installing the edit.
+ *
+ * Glossary
+ * [Text leaf](../../ontology/glossary.md#term-leaf), [Directory](../../ontology/glossary.md#term-directory)
+ * [Text coordinates](../../ontology/glossary.md#term-coordinates), [Unicode scalar](../../ontology/glossary.md#term-unicode-scalar)
+ * [UTF-16 code unit](../../ontology/glossary.md#term-utf16-unit), [Text gap](../../ontology/glossary.md#term-text-gap)
+ * [Text splice](../../ontology/glossary.md#term-splice)
+ */
 import { LeafTextCoordinates, type CoordinateWork } from './coordinates.ts';
 
 import { replaceDirectorySpan } from './directory.ts';
 
 // I1-C chose bounded leaves to limit local UTF-16 and supplementary-index work.
-// Leaf occupancy is a packing policy, independent of the directory spread limit.
+// A result below one third can be packed with a neighbour. Local overflow below
+// 1.5 leaves is split evenly to leave typing room on both sides. These inherited
+// fractions have no recorded independent calibration. Both measure UTF-16 units.
 const LEAF_UNIT_CAPACITY = 1024;
 const MIN_EDITED_LEAF_UNITS = LEAF_UNIT_CAPACITY / 3;
 const BALANCED_SPLIT_BELOW_UNITS = 1.5 * LEAF_UNIT_CAPACITY;
-interface Chunk {
+/** One directory entry. Both cumulative ends are block-local and exclusive. The coordinate index is relative to this leaf’s string. */
+interface TextLeaf {
   text: string;
   coordinates: LeafTextCoordinates;
   scalarEnd: number; // Exclusive cumulative block-local scalar gap.
   unitEnd: number; // Same boundary measured in UTF-16 code units.
 }
+/** Optional diagnostic charges distinguish constructing leaf indices, searching or updating directory entries, and materialising the entire string. */
 export interface BufferWork extends CoordinateWork {
   chunksMade: number;
   unitsIndexed: number;
@@ -20,9 +35,12 @@ export interface BufferWork extends CoordinateWork {
   lookups: number;
   unitsJoined: number;
 }
-function partitionLeaves(text: string, work?: BufferWork, editing = false): Chunk[] {
-  if (typeof text !== 'string' || !text.isWellFormed()) throw Error('invalid Unicode text');
-  const result: Chunk[] = [];
+/** Validate well-formed input and build owned leaves without splitting surrogate pairs. Local repacking balances a small overflow. Cumulative ends are filled after installation. */
+function partitionLeaves(text: string, work?: BufferWork, editing = false): TextLeaf[] {
+  if (typeof text !== 'string' || !text.isWellFormed()) {
+    throw Error('invalid Unicode text');
+  }
+  const result: TextLeaf[] = [];
   for (let start = 0; start < text.length; ) {
     const remaining = text.length - start;
     // Keep slack on both sides of a local split so typing inside a full leaf
@@ -33,16 +51,22 @@ function partitionLeaves(text: string, work?: BufferWork, editing = false): Chun
         : LEAF_UNIT_CAPACITY;
     let end = Math.min(text.length, start + width);
     // A well-formed input lets us detect a split surrogate using its low half.
-    if (end < text.length && text.charCodeAt(end) >= 0xdc00 && text.charCodeAt(end) <= 0xdfff)
+    if (end < text.length && text.charCodeAt(end) >= 0xdc00 && text.charCodeAt(end) <= 0xdfff) {
       end--;
-    const str = text.slice(start, end);
+    }
+    const leafSlice = text.slice(start, end);
     // An owned leaf must not pin a discarded large source string through a substring.
-    const owned = text.length > LEAF_UNIT_CAPACITY ? Array.from(str).join('') : str;
-    result.push({ text: owned, coordinates: new LeafTextCoordinates(owned, work), scalarEnd: 0, unitEnd: 0 });
+    const ownedText = text.length > LEAF_UNIT_CAPACITY ? Array.from(leafSlice).join('') : leafSlice;
+    result.push({
+      text: ownedText,
+      coordinates: new LeafTextCoordinates(ownedText, work),
+      scalarEnd: 0,
+      unitEnd: 0,
+    });
     start = end;
     if (work) {
       work.chunksMade++;
-      work.unitsIndexed += owned.length;
+      work.unitsIndexed += ownedText.length;
     }
   }
   return result;
@@ -50,25 +74,29 @@ function partitionLeaves(text: string, work?: BufferWork, editing = false): Chun
 // Prefix ends index bounded leaves. Numeric conversions search the directory
 // then the leaf's supplementary positions. Whole text is assembled on demand.
 export class TextBuffer {
-  #leaves: Chunk[];
+  #leaves: TextLeaf[];
   #cache: string | undefined;
   #work?: BufferWork;
+  /** Build the initial directory and retain the supplied whole string for read(). Empty text starts with no leaves. */
   constructor(text: string, work?: BufferWork) {
     this.#work = work;
     this.#leaves = partitionLeaves(text, work);
     this.#cache = text;
     this.#reindexSuffix(0);
   }
-  #reindexSuffix(from: number) {
-    let cumulativeScalars = this.#leaves[from - 1]?.scalarEnd ?? 0;
-    let cumulativeUnits = this.#leaves[from - 1]?.unitEnd ?? 0;
-    for (let index = from; index < this.#leaves.length; index++) {
+  /** Recompute cumulative scalar and UTF-16 ends from the first changed leaf. Untouched suffix strings and their pair indices are reused. */
+  #reindexSuffix(firstChangedLeaf: number) {
+    let cumulativeScalars = this.#leaves[firstChangedLeaf - 1]?.scalarEnd ?? 0;
+    let cumulativeUnits = this.#leaves[firstChangedLeaf - 1]?.unitEnd ?? 0;
+    for (let index = firstChangedLeaf; index < this.#leaves.length; index++) {
       const leaf = this.#leaves[index];
       cumulativeScalars += leaf.coordinates.scalarLength;
       cumulativeUnits += leaf.text.length;
       leaf.scalarEnd = cumulativeScalars;
       leaf.unitEnd = cumulativeUnits;
-      if (this.#work) this.#work.directoryWrites++;
+      if (this.#work) {
+        this.#work.directoryWrites++;
+      }
     }
   }
   get length() {
@@ -82,67 +110,95 @@ export class TextBuffer {
   }
   // This is a gap search: an exact internal boundary can be answered by the
   // leaf on the left. Scalar Cell lookups instead belong to the right page.
-  #locate(gap: number, key: 'scalarEnd' | 'unitEnd') {
-    const max = this.#leaves.at(-1)?.[key] ?? 0;
-    if (!Number.isSafeInteger(gap) || gap < 0 || gap > max)
-      throw Error('invalid ' + (key === 'scalarEnd' ? 'scalar' : 'UTF-16') + ' gap');
-    let lo = 0,
-      hi = this.#leaves.length - 1;
-    while (lo < hi) {
-      if (this.#work) this.#work.lookups++;
-      const mid = (lo + hi) >>> 1;
-      if (this.#leaves[mid][key] < gap) lo = mid + 1;
-      else hi = mid;
+  #leafContainingGap(gap: number, endField: 'scalarEnd' | 'unitEnd') {
+    const blockEnd = this.#leaves.at(-1)?.[endField] ?? 0;
+    if (!Number.isSafeInteger(gap) || gap < 0 || gap > blockEnd) {
+      throw Error('invalid ' + (endField === 'scalarEnd' ? 'scalar' : 'UTF-16') + ' gap');
     }
-    return lo;
+    let lower = 0;
+    let upper = this.#leaves.length - 1;
+    while (lower < upper) {
+      if (this.#work) {
+        this.#work.lookups++;
+      }
+      const mid = (lower + upper) >>> 1;
+      if (this.#leaves[mid][endField] < gap) {
+        lower = mid + 1;
+      } else {
+        upper = mid;
+      }
+    }
+    return lower;
   }
+  /** Translate a block-local scalar gap to a UTF-16 gap via two bounded searches. Reject an out-of-range or fractional gap. */
   unit(gap: number) {
-    const i = this.#locate(gap, 'scalarEnd'),
-      p = this.#leaves[i],
-      prev = this.#leaves[i - 1];
-    return p ? (prev?.unitEnd ?? 0) + p.coordinates.scalarGapToUtf16Gap(gap - (prev?.scalarEnd ?? 0)) : 0;
+    const leafIndex = this.#leafContainingGap(gap, 'scalarEnd');
+    const leaf = this.#leaves[leafIndex];
+    const previousLeaf = this.#leaves[leafIndex - 1];
+    if (!leaf) {
+      return 0;
+    }
+    const leafGap = gap - (previousLeaf?.scalarEnd ?? 0);
+    return (previousLeaf?.unitEnd ?? 0) + leaf.coordinates.scalarGapToUtf16Gap(leafGap);
   }
+  /** Translate a block-local UTF-16 gap to a scalar gap. A gap inside a surrogate pair fails in the leaf coordinate index. */
   scalar(unit: number) {
-    const i = this.#locate(unit, 'unitEnd'),
-      p = this.#leaves[i],
-      prev = this.#leaves[i - 1];
-    return p ? (prev?.scalarEnd ?? 0) + p.coordinates.utf16GapToScalarGap(unit - (prev?.unitEnd ?? 0)) : 0;
+    const leafIndex = this.#leafContainingGap(unit, 'unitEnd');
+    const leaf = this.#leaves[leafIndex];
+    const previousLeaf = this.#leaves[leafIndex - 1];
+    if (!leaf) {
+      return 0;
+    }
+    const leafUnitGap = unit - (previousLeaf?.unitEnd ?? 0);
+    return (previousLeaf?.scalarEnd ?? 0) + leaf.coordinates.utf16GapToScalarGap(leafUnitGap);
   }
+  /** Read a half-open block-local scalar range, visiting the intersected leaves. Both gaps must be valid, including for an empty range. */
   slice(start: number, end: number) {
-    const first = this.#locate(start, 'scalarEnd'),
-      last = this.#locate(end, 'scalarEnd');
-    if (end < start) throw Error('reversed range');
-    if (start === end) return '';
-    const out: string[] = [];
-    for (let i = first; i <= last; i++) {
-      const p = this.#leaves[i],
-        base = p.scalarEnd - p.coordinates.scalarLength;
-      out.push(
-        p.text.slice(
-          p.coordinates.scalarGapToUtf16Gap(Math.max(0, start - base)),
-          p.coordinates.scalarGapToUtf16Gap(Math.min(p.coordinates.scalarLength, end - base)),
+    const first = this.#leafContainingGap(start, 'scalarEnd');
+    const last = this.#leafContainingGap(end, 'scalarEnd');
+    if (end < start) {
+      throw Error('reversed range');
+    }
+    if (start === end) {
+      return '';
+    }
+    const pieces: string[] = [];
+    for (let leafIndex = first; leafIndex <= last; leafIndex++) {
+      const leaf = this.#leaves[leafIndex];
+      const leafStartScalar = leaf.scalarEnd - leaf.coordinates.scalarLength;
+      pieces.push(
+        leaf.text.slice(
+          leaf.coordinates.scalarGapToUtf16Gap(Math.max(0, start - leafStartScalar)),
+          leaf.coordinates.scalarGapToUtf16Gap(
+            Math.min(leaf.coordinates.scalarLength, end - leafStartScalar),
+          ),
         ),
       );
     }
-    return out.join('');
+    return pieces.join('');
   }
   /** Full export joins all leaves on the first read after an edit. Range
    * reads and numeric conversions do not populate this cache. */
   read() {
     if (this.#cache === undefined) {
-      this.#cache = this.#leaves.map((c) => c.text).join('');
-      if (this.#work) this.#work.unitsJoined += this.#cache.length;
+      this.#cache = this.#leaves.map((leaf) => leaf.text).join('');
+      if (this.#work) {
+        this.#work.unitsJoined += this.#cache.length;
+      }
     }
     return this.#cache;
   }
-  /** Stage one replacement against the current directory. The writer installs
-   * the result once, before publishing. Preparation may charge diagnostic
-   * work but queries still see the old text until installation. */
+  /** Stage replacement of [start, end) in Block-local scalar gaps with a well-formed
+   * string. Reject invalid or reversed gaps and malformed Unicode. Return the
+   * inserted scalar count and an installer. Only diagnostics change during
+   * preparation. The writer must install once against the same directory state.
+   * The closure itself has no single-use or generation guard. */
   prepare(start: number, end: number, inserted: string) {
-    const firstLeaf = this.#locate(start, 'scalarEnd');
-    let lastLeaf = this.#locate(end, 'scalarEnd');
-    if (end < start || typeof inserted !== 'string' || !inserted.isWellFormed())
+    const firstLeaf = this.#leafContainingGap(start, 'scalarEnd');
+    let lastLeaf = this.#leafContainingGap(end, 'scalarEnd');
+    if (end < start || typeof inserted !== 'string' || !inserted.isWellFormed()) {
       throw Error('invalid replacement');
+    }
 
     const leftLeaf = this.#leaves[firstLeaf];
     const rightLeaf = this.#leaves[lastLeaf];
@@ -158,19 +214,29 @@ export class TextBuffer {
       const endUnit = leftLeaf.coordinates.scalarGapToUtf16Gap(end - baseScalar);
       const editedUnits = leftLeaf.text.length - endUnit + startUnit + inserted.length;
       if (this.#leaves.length === 1 || editedUnits >= MIN_EDITED_LEAF_UNITS) {
-        const coordinates = leftLeaf.coordinates.prepareReplacement(start - baseScalar, end - baseScalar, inserted);
+        const coordinates = leftLeaf.coordinates.prepareReplacement(
+          start - baseScalar,
+          end - baseScalar,
+          inserted,
+        );
         const nextText =
           leftLeaf.text.slice(0, startUnit) + inserted + leftLeaf.text.slice(endUnit);
-        if (this.#work) this.#work.unitsIndexed += inserted.length;
+        if (this.#work) {
+          this.#work.unitsIndexed += inserted.length;
+        }
         return {
           scalars: coordinates.insertedScalarCount,
+          // Single-use writer action. Reuse this leaf and update prefix ends only if a width changed.
           install: () => {
             const suffixMoved =
-              leftLeaf.text.length !== nextText.length || end - start !== coordinates.insertedScalarCount;
+              leftLeaf.text.length !== nextText.length ||
+              end - start !== coordinates.insertedScalarCount;
             coordinates.install();
             leftLeaf.text = nextText;
             this.#cache = undefined;
-            if (suffixMoved) this.#reindexSuffix(firstLeaf);
+            if (suffixMoved) {
+              this.#reindexSuffix(firstLeaf);
+            }
           },
         };
       }
@@ -181,11 +247,15 @@ export class TextBuffer {
     const prefix =
       leftLeaf?.text.slice(
         0,
-        leftLeaf.coordinates.scalarGapToUtf16Gap(start - leftLeaf.scalarEnd + leftLeaf.coordinates.scalarLength),
+        leftLeaf.coordinates.scalarGapToUtf16Gap(
+          start - leftLeaf.scalarEnd + leftLeaf.coordinates.scalarLength,
+        ),
       ) ?? '';
     let suffix =
       rightLeaf?.text.slice(
-        rightLeaf.coordinates.scalarGapToUtf16Gap(end - rightLeaf.scalarEnd + rightLeaf.coordinates.scalarLength),
+        rightLeaf.coordinates.scalarGapToUtf16Gap(
+          end - rightLeaf.scalarEnd + rightLeaf.coordinates.scalarLength,
+        ),
       ) ?? '';
     const neighbour = this.#leaves[lastLeaf + 1];
     if (
@@ -196,7 +266,10 @@ export class TextBuffer {
       lastLeaf++;
     }
     const replacement = partitionLeaves(prefix + inserted + suffix, this.#work, true);
-    const newSpanScalars = replacement.reduce((sum, leaf) => sum + leaf.coordinates.scalarLength, 0);
+    const newSpanScalars = replacement.reduce(
+      (sum, leaf) => sum + leaf.coordinates.scalarLength,
+      0,
+    );
     const oldSpanScalars =
       (this.#leaves[lastLeaf]?.scalarEnd ?? 0) - (this.#leaves[firstLeaf - 1]?.scalarEnd ?? 0);
     // Both spans include the same survivors. Their difference gives the net
@@ -204,6 +277,7 @@ export class TextBuffer {
     const insertedScalars = newSpanScalars - oldSpanScalars + end - start;
     return {
       scalars: insertedScalars,
+      // Repacking changes the directory span. Rebuild cumulative ends from its first entry.
       install: () => {
         this.#leaves = replaceDirectorySpan(this.#leaves, firstLeaf, lastLeaf, replacement);
         this.#cache = undefined;

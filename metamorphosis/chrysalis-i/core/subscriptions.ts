@@ -1,14 +1,26 @@
-// A publication iterates the eligible snapshot. Explicit withdrawal takes
-// effect immediately. A failed listener loses only its own subscription.
+/**
+ * Synchronous delivery for the writer and graph. Each channel owns one set
+ * of registrations. Listeners may withdraw themselves or other listeners
+ * during publication. A listener failure is reported without aborting delivery.
+ *
+ * Glossary
+ * [Publication](../../ontology/glossary.md#term-publication), [Registration](../../ontology/glossary.md#term-registration)
+ * [Committed delta](../../ontology/glossary.md#term-delta)
+ */
+interface Registration<T> {
+  receive: (value: T) => void;
+  close?: () => void;
+  fail?: (reason: unknown) => void;
+}
+
+/** Registration identity, independent of callback identity, makes each
+ * returned withdrawal function specific to one subscription. */
 export class Channel<T> {
-  #entries = new Set<{
-    receive: (value: T) => void;
-    close?: () => void;
-    fail?: (reason: unknown) => void;
-  }>();
+  #entries = new Set<Registration<T>>();
   get size() {
     return this.#entries.size;
   }
+  /** Return an idempotent withdrawal. Explicit withdrawal has no close callback. */
   subscribe(receive: (value: T) => void, close?: () => void, fail?: (reason: unknown) => void) {
     const entry = { receive, close, fail };
     this.#entries.add(entry);
@@ -16,9 +28,14 @@ export class Channel<T> {
       this.#entries.delete(entry);
     };
   }
+  /** Capture eligibility at entry and skip registrations withdrawn before their
+   * turn. Charge delivery before invoking the callback. A throwing listener
+   * loses its registration before its optional failure hook runs. */
   publish(value: T, delivered: () => void, failed: () => void) {
     for (const entry of [...this.#entries]) {
-      if (!this.#entries.has(entry)) continue;
+      if (!this.#entries.has(entry)) {
+        continue;
+      }
       delivered();
       try {
         entry.receive(value);
@@ -33,14 +50,17 @@ export class Channel<T> {
       }
     }
   }
+  /** Withdraw the captured registrations together before invoking close hooks.
+   * One failing hook increments the caller's counter and the others still run. */
   close(failed: () => void) {
     const entries = [...this.#entries];
     this.#entries.clear();
-    for (const entry of entries)
+    for (const entry of entries) {
       try {
         entry.close?.();
       } catch {
         failed();
       }
+    }
   }
 }

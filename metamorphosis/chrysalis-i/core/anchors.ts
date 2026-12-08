@@ -1,46 +1,72 @@
+/**
+ * Keep standoff endpoints attached to their chosen neighbours as text changes.
+ * Properties owns the records. This ordered directory shares one mutable handle
+ * per (block-local scalar gap, affinity) among all records using that endpoint.
+ * Both the ID table and the interval tree borrow these handles.
+ *
+ * At scalar gap g, key 2*g sticks to the left neighbour and 2*g+1 sticks to
+ * the right. Inserting before the right neighbour translates a single suffix.
+ * Example: inserting two scalars at gap 3 leaves key 6 fixed and moves key 7
+ * to 11. Empty-text boundaries use the same encoding.
+ *
+ * Glossary
+ * [Standoff anchor handle](../../ontology/glossary.md#term-anchor-handle), [Endpoint affinity](../../ontology/glossary.md#term-affinity)
+ * [Text gap](../../ontology/glossary.md#term-text-gap), [Text coordinates](../../ontology/glossary.md#term-coordinates)
+ * [Directory page](../../ontology/glossary.md#term-page), [Unicode scalar](../../ontology/glossary.md#term-unicode-scalar)
+ */
 import type { Diagnostics } from '../sdk.ts';
 
-// A gap has two possible referents: the scalar on its left or on its right
-// (including the start/end sentinels). Sorting left before right makes an
-// insertion a translation of a single suffix, even at a shared boundary.
-// An even key refers left and an odd key refers right at the same scalar gap.
-// The two sets identify Properties using this handle as their start or end.
-// Moving a page base translates every member without replacing those handles.
-// The half split leaves space for growth. Waiting until a quarter remains
-// before merging avoids ping-pong on alternating edits. These inherited
-// packing parameters have no recorded per-constant calibration.
+// Counts of distinct handles. Splitting a full page halfway leaves slack.
+// A quarter-full merge trigger avoids splitting again on the next insertion.
+// These inherited packing parameters have no recorded individual calibration.
 const PAGE_CAPACITY = 128;
 const SPLIT_AT = PAGE_CAPACITY / 2;
 const MERGE_BELOW = PAGE_CAPACITY / 4;
 
+/** Identity survives page movement. offset is in encoded-key units relative
+ * to the current page base. The sets identify start/end users independently
+ * of the encoded left/right affinity. Final release unlinks the handle. */
 export interface Anchor {
   page: Page;
   offset: number;
   start: Set<number>;
   end: Set<number>;
 }
+
+/** Nonempty directory pages are globally ordered. Within one page moving
+ * base translates all keys, preserving intra-page offsets and identity. */
 interface Page {
   base: number;
   items: Anchor[];
 }
-export function key(anchor: Anchor) {
+
+export function encodedKey(anchor: Anchor) {
   return anchor.page.base + anchor.offset;
 }
-export function gap(anchor: Anchor) {
-  return Math.floor(key(anchor) / 2);
+
+export function scalarGap(anchor: Anchor) {
+  return Math.floor(encodedKey(anchor) / 2);
 }
 
-function lowerBound(n: number, precedes: (i: number) => boolean) {
-  let lo = 0,
-    hi = n;
-  while (lo < hi) {
-    const mid = Math.floor((lo + hi) / 2);
-    if (precedes(mid)) lo = mid + 1;
-    else hi = mid;
+/** In a sorted sequence find the first entry that does not precede the
+ * query. Returns length when the key lies after the last entry. */
+function insertionIndex(length: number, precedes: (index: number) => boolean) {
+  let lower = 0;
+  let upper = length;
+  while (lower < upper) {
+    const middle = Math.floor((lower + upper) / 2);
+    if (precedes(middle)) {
+      lower = middle + 1;
+    } else {
+      upper = middle;
+    }
   }
-  return lo;
+  return lower;
 }
 
+/** One directory per Block's Property store. Its callers detach irreversibly
+ * consumed endpoints before requesting suffix movement, so the keys of
+ * remaining handles stay distinct and ordered through forward and undo. */
 export class Anchors {
   #pages: Page[] = [];
   #work: Diagnostics;
@@ -48,102 +74,146 @@ export class Anchors {
     this.#work = work;
   }
 
-  #page(k: number) {
-    return lowerBound(this.#pages.length, (i) => {
+  /** Search page maxima; a result equal to page count means append. */
+  #pageForKey(targetKey: number) {
+    return insertionIndex(this.#pages.length, (index) => {
       this.#work.anchorIndexSteps++;
-      return key(this.#pages[i].items.at(-1)!) < k;
+      return encodedKey(this.#pages[index].items.at(-1)!) < targetKey;
     });
   }
-  #slot(page: Page, k: number) {
-    return lowerBound(page.items.length, (i) => {
+
+  /** Find the first equal-or-greater encoded key within this page. Both
+   * directory lookups charge the caller's diagnostic search counter. */
+  #slotForKey(page: Page, targetKey: number) {
+    return insertionIndex(page.items.length, (index) => {
       this.#work.anchorIndexSteps++;
-      return key(page.items[i]) < k;
+      return encodedKey(page.items[index]) < targetKey;
     });
   }
-  acquire(k: number, side: 'start' | 'end', id: number) {
+
+  /** Bind one Property endpoint to a key. A shared key adds only the ID.
+   * First use inserts a handle and may split a page. Both halves keep the
+   * same base so updating moved handles' page pointers preserves every key. */
+  acquire(targetKey: number, endpoint: 'start' | 'end', propertyId: number) {
     const pages = this.#pages;
-    const p = Math.max(0, Math.min(this.#page(k), pages.length - 1));
-    const page = pages[p] ?? (pages[p] = { base: 0, items: [] });
-    const i = this.#slot(page, k);
-    let handle = page.items[i];
-    if (!handle || key(handle) !== k) {
-      handle = { page, offset: k - page.base, start: new Set(), end: new Set() };
+    const pageIndex = Math.max(0, Math.min(this.#pageForKey(targetKey), pages.length - 1));
+    let page = pages[pageIndex];
+    if (!page) {
+      page = { base: 0, items: [] };
+      pages[pageIndex] = page;
+    }
+    const slot = this.#slotForKey(page, targetKey);
+    let handle = page.items[slot];
+    if (!handle || encodedKey(handle) !== targetKey) {
+      handle = { page, offset: targetKey - page.base, start: new Set(), end: new Set() };
       this.#work.liveAnchors++;
-      this.#work.anchorIndexSteps += page.items.length - i + 1;
-      page.items.splice(i, 0, handle);
+      this.#work.anchorIndexSteps += page.items.length - slot + 1;
+      page.items.splice(slot, 0, handle);
       if (page.items.length > PAGE_CAPACITY) {
-        const next = { base: page.base, items: page.items.splice(SPLIT_AT) };
-        for (const h of next.items) h.page = next;
-        this.#work.anchorIndexSteps += next.items.length + pages.length - p;
-        pages.splice(p + 1, 0, next);
+        const upperPage = { base: page.base, items: page.items.splice(SPLIT_AT) };
+        for (const moved of upperPage.items) {
+          moved.page = upperPage;
+        }
+        this.#work.anchorIndexSteps += upperPage.items.length + pages.length - pageIndex;
+        pages.splice(pageIndex + 1, 0, upperPage);
       }
     }
-    handle[side].add(id);
+    handle[endpoint].add(propertyId);
     return handle;
   }
-  release(handle: Anchor, side: 'start' | 'end', id: number) {
-    handle[side].delete(id);
-    if (handle.start.size || handle.end.size) return;
-    const page = handle.page,
-      k = key(handle);
+
+  /** Remove a previously acquired membership. Unlink the handle only when
+   * neither endpoint set has remaining users. An underfull page may then
+   * absorb its neighbour, preserving the absolute keys of all survivors. */
+  release(handle: Anchor, endpoint: 'start' | 'end', propertyId: number) {
+    handle[endpoint].delete(propertyId);
+    if (handle.start.size || handle.end.size) {
+      return;
+    }
+
+    const page = handle.page;
+    const targetKey = encodedKey(handle);
     if (page.items.length === 1) {
-      const i = this.#page(k);
-      this.#work.anchorIndexSteps += this.#pages.length - i;
-      this.#pages.splice(i, 1);
+      const pageIndex = this.#pageForKey(targetKey);
+      this.#work.anchorIndexSteps += this.#pages.length - pageIndex;
+      this.#pages.splice(pageIndex, 1);
     } else {
-      const i = this.#slot(page, k);
-      this.#work.anchorIndexSteps += page.items.length - i;
-      page.items.splice(i, 1);
-      // Keep an alternating pattern of deletions from leaving a directory
-      // containing a single handle per page.
+      const slot = this.#slotForKey(page, targetKey);
+      this.#work.anchorIndexSteps += page.items.length - slot;
+      page.items.splice(slot, 1);
       if (page.items.length < MERGE_BELOW && this.#pages.length > 1) {
-        const p = this.#page(key(page.items[0]));
-        // Prefer the left sibling when it can accommodate a quarter page.
-        const left = p && this.#pages[p - 1].items.length <= PAGE_CAPACITY - MERGE_BELOW ? p - 1 : p;
-        const first = this.#pages[left],
-          next = this.#pages[left + 1];
-        if (next && first.items.length + next.items.length <= PAGE_CAPACITY) {
-          for (const h of next.items) {
-            h.offset += next.base - first.base;
-            h.page = first;
-            first.items.push(h);
-          }
-          this.#work.anchorIndexSteps += next.items.length + this.#pages.length - left - 1;
-          this.#pages.splice(left + 1, 1);
-        }
+        this.#mergeUnderfullPage(page);
       }
     }
     this.#work.liveAnchors--;
   }
-  between(lo: number, hi: number, visit: (anchor: Anchor) => void) {
-    for (let p = this.#page(lo); p < this.#pages.length; p++) {
-      const page = this.#pages[p];
-      for (let i = this.#slot(page, lo); i < page.items.length; i++) {
+
+  /** Try the left neighbour when it has room for a quarter page, otherwise
+   * try the right. Failure to fit leaves both pages valid as they are. */
+  #mergeUnderfullPage(page: Page) {
+    const index = this.#pageForKey(encodedKey(page.items[0]));
+    const canUseLeft =
+      index > 0 && this.#pages[index - 1].items.length <= PAGE_CAPACITY - MERGE_BELOW;
+    const lowerIndex = canUseLeft ? index - 1 : index;
+    const lowerPage = this.#pages[lowerIndex];
+    const upperPage = this.#pages[lowerIndex + 1];
+    if (!upperPage || lowerPage.items.length + upperPage.items.length > PAGE_CAPACITY) {
+      return;
+    }
+
+    const baseDifference = upperPage.base - lowerPage.base;
+    for (const moved of upperPage.items) {
+      moved.offset += baseDifference;
+      moved.page = lowerPage;
+      lowerPage.items.push(moved);
+    }
+    this.#work.anchorIndexSteps += upperPage.items.length + this.#pages.length - lowerIndex - 1;
+    this.#pages.splice(lowerIndex + 1, 1);
+  }
+
+  /** Visit borrowed handles in inclusive encoded-key order. Used during
+   * planning, before detachment can change the directory being traversed. */
+  between(firstKey: number, lastKey: number, visit: (anchor: Anchor) => void) {
+    for (let index = this.#pageForKey(firstKey); index < this.#pages.length; index++) {
+      const page = this.#pages[index];
+      for (let slot = this.#slotForKey(page, firstKey); slot < page.items.length; slot++) {
         this.#work.anchorIndexSteps++;
-        const h = page.items[i];
-        if (key(h) > hi) return;
-        visit(h);
+        const handle = page.items[slot];
+        if (encodedKey(handle) > lastKey) {
+          return;
+        }
+        visit(handle);
       }
     }
   }
-  // Both forward and inverse keep the surviving order. The writer detaches
-  // non-invertible boundaries before moving any suffix.
-  shift(from: number, amount: number) {
-    if (!amount) return;
-    for (let i = this.#page(from); i < this.#pages.length; i++) {
-      const page = this.#pages[i];
+
+  /** Translate keys >= firstKey by a signed distance in encoded-key units.
+   * Whole suffix pages cost one base write each. Only the straddling page
+   * needs individual handle writes. No ID sets or interval nodes are rebuilt. */
+  shift(firstKey: number, keyDelta: number) {
+    if (!keyDelta) {
+      return;
+    }
+    for (let index = this.#pageForKey(firstKey); index < this.#pages.length; index++) {
+      const page = this.#pages[index];
       this.#work.anchorIndexSteps++;
-      if (key(page.items[0]) >= from) page.base += amount;
-      else {
-        for (let j = this.#slot(page, from); j < page.items.length; j++) {
-          page.items[j].offset += amount;
+      if (encodedKey(page.items[0]) >= firstKey) {
+        page.base += keyDelta;
+      } else {
+        for (let slot = this.#slotForKey(page, firstKey); slot < page.items.length; slot++) {
+          page.items[slot].offset += keyDelta;
           this.#work.anchorsRelocated++;
         }
       }
     }
   }
+
+  /** Drop this store's directory and subtract its remaining handles from the
+   * shared live count. The owner has finished using the borrowed intervals. */
   clear() {
-    for (const p of this.#pages) this.#work.liveAnchors -= p.items.length;
+    for (const page of this.#pages) {
+      this.#work.liveAnchors -= page.items.length;
+    }
     this.#pages.length = 0;
   }
 }

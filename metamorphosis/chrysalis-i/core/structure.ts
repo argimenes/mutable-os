@@ -1,9 +1,21 @@
+/** Stage a multi-Block ownership change for the graph. Work on affected nodes and
+ * their ancestor chains. The writer installs the returned replayable edit only
+ * after admission. Existing node and editor identities survive undo and redo.
+ *
+ * Glossary
+ * [Relationship role](../../ontology/glossary.md#term-role), [Placement](../../ontology/glossary.md#term-placement)
+ * [Structural assembly](../../ontology/glossary.md#term-assembly), [Document owner](../../ontology/glossary.md#term-owner)
+ * [Admission](../../ontology/glossary.md#term-admission), [Publication](../../ontology/glossary.md#term-publication)
+ */
 import type { Assembly, Position, Role } from '../sdk.ts';
 import type { GraphNode } from './graph.ts';
 import type { RelationshipEdit } from './document.ts';
 
+/** A child’s position in an ordered parent role, indexed from zero after detachment. */
 type Slot = Position & { index: number };
+/** Replaceable ownership state. The node itself is the stable history identity. */
 type Links = Pick<GraphNode, 'parent' | 'parentRole' | 'outgoing' | 'counts'>;
+/** The graph supplies owner-scoped lookup, creation of detached nodes, and reversible activation inside the writer transaction. */
 interface Store {
   get(id: string): GraphNode;
   create(block: NonNullable<Assembly['create']>[number]): GraphNode;
@@ -13,72 +25,96 @@ interface Store {
 
 // Plan against private copies of touched memberships. Published references and
 // editor identities survive forward and reverse installation.
+/** Allocate proposed nodes off-graph and copy touched role sequences before
+ * checking ancestry and final cardinality. Each child may be placed only once.
+ * Invalid plans throw before activation. Return a replayable relationship edit
+ * or undefined when no membership changed. */
 export function prepareAssembly(plan: Assembly, store: Store): RelationshipEdit | undefined {
   const created = new Map<string, GraphNode>();
   const retired = new Set<GraphNode>();
-  const before = new Map<GraphNode, Links>(),
-    after = new Map<GraphNode, Links>();
+  const before = new Map<GraphNode, Links>();
+  const after = new Map<GraphNode, Links>();
   const changes = new Map<GraphNode, { from?: Slot; to?: Slot }>();
-  const get = (id: string) => created.get(id) ?? store.get(id);
-  const read = (node: GraphNode) => after.get(node) ?? node;
-  function write(n: GraphNode) {
-    if (!after.has(n)) {
+  const resolveBlock = (id: string) => created.get(id) ?? store.get(id);
+  const currentLinks = (node: GraphNode) => after.get(node) ?? node;
+  /** On first write retain the original references for undo. Stage fresh maps, sharing role arrays until a sequence actually changes. */
+  function stageLinks(node: GraphNode) {
+    if (!after.has(node)) {
       const old = {
-        parent: n.parent,
-        parentRole: n.parentRole,
-        outgoing: n.outgoing,
-        counts: n.counts,
+        parent: node.parent,
+        parentRole: node.parentRole,
+        outgoing: node.outgoing,
+        counts: node.counts,
       };
-      before.set(n, old);
-      after.set(n, { ...old, outgoing: new Map(old.outgoing), counts: new Map(old.counts) });
+      before.set(node, old);
+      after.set(node, { ...old, outgoing: new Map(old.outgoing), counts: new Map(old.counts) });
     }
-    return after.get(n)!;
+    return after.get(node)!;
   }
-  function adjust(n: GraphNode, peer: GraphNode, name: string, end: Role['end'], amount: number) {
-    const rule = n.def.roles.find(
-      (r) =>
-        r.end === end &&
-        r.name === name &&
-        r.kind === 'owned' &&
-        peer.def.capabilities.includes(r.peer),
+  /** Apply a signed incidence count to a staged role. Validate the rule now and its final cardinality after all placements. */
+  function adjustRoleCount(
+    node: GraphNode,
+    peer: GraphNode,
+    name: string,
+    end: Role['end'],
+    amount: number,
+  ) {
+    const rule = node.def.roles.find(
+      (roleRule) =>
+        roleRule.end === end &&
+        roleRule.name === name &&
+        roleRule.kind === 'owned' &&
+        peer.def.capabilities.includes(roleRule.peer),
     );
-    if (!rule) throw Error('incompatible owned role ' + name);
-    const counts = write(n).counts;
+    if (!rule) {
+      throw Error('incompatible owned role ' + name);
+    }
+    const counts = stageLinks(node).counts;
     counts.set(rule, (counts.get(rule) ?? 0) + amount);
   }
-  for (const b of plan.create ?? []) {
-    if (created.has(b.id)) throw Error('duplicate new Block');
-    const n = store.create(b);
+  for (const block of plan.create ?? []) {
+    if (created.has(block.id)) {
+      throw Error('duplicate new Block');
+    }
+    const node = store.create(block);
     if (
-      n.def.capabilities.includes('owner.root') ||
-      n.marks ||
-      (n.text !== undefined && !n.text.isWellFormed())
-    )
+      node.def.capabilities.includes('owner.root') ||
+      node.marks ||
+      (node.text !== undefined && !node.text.isWellFormed())
+    ) {
       throw Error('invalid new Block');
-    created.set(b.id, n);
-    write(n);
+    }
+    created.set(block.id, node);
+    stageLinks(node);
   }
   // Clone each touched role array once. Undo retains the original array and
   // untouched roles can share it safely throughout staging.
-  function sequence(parent: GraphNode, role: string) {
-    if (!created.has(parent.ref.id) && !parent.def.movableRoles?.includes(role))
+  function mutableChildSequence(parent: GraphNode, role: string) {
+    if (!created.has(parent.ref.id) && !parent.def.movableRoles?.includes(role)) {
       throw Error('fixed structural boundary');
-    const links = write(parent);
-    if (!links.outgoing.has(role) || links.outgoing.get(role) === parent.outgoing.get(role))
+    }
+    const links = stageLinks(parent);
+    if (!links.outgoing.has(role) || links.outgoing.get(role) === parent.outgoing.get(role)) {
       links.outgoing.set(role, [...(links.outgoing.get(role) ?? [])]);
+    }
     return links.outgoing.get(role)!;
   }
-  function detach(n: GraphNode) {
-    const links = write(n);
+  /** Remove the child’s current staged ownership, adjusting both endpoint counts. Return its prior slot for reversal, or undefined for a new unattached child. */
+  function detachFromParent(node: GraphNode) {
+    const links = stageLinks(node);
     const parent = links.parent;
-    if (!parent) return;
+    if (!parent) {
+      return;
+    }
     const role = links.parentRole!;
-    const list = sequence(parent, role);
-    const index = list.indexOf(n.ref);
-    if (index < 0) throw Error('inconsistent ownership');
+    const list = mutableChildSequence(parent, role);
+    const index = list.indexOf(node.ref);
+    if (index < 0) {
+      throw Error('inconsistent ownership');
+    }
     list.splice(index, 1);
-    adjust(parent, n, role, 'subject', -1);
-    adjust(n, parent, role, 'object', -1);
+    adjustRoleCount(parent, node, role, 'subject', -1);
+    adjustRoleCount(node, parent, role, 'object', -1);
     links.parent = undefined;
     links.parentRole = undefined;
     return { parent: parent.ref, role, index };
@@ -86,71 +122,103 @@ export function prepareAssembly(plan: Assembly, store: Store): RelationshipEdit 
   // Each index addresses the staged sequence after detaching this child,
   // including the effects of all earlier placements in this assembly.
   for (const placement of plan.place) {
-    const child = get(placement.child),
-      parent = get(placement.parent);
-    if (changes.has(child)) throw Error('place each child once');
-    const from = detach(child);
+    const child = resolveBlock(placement.child);
+    const parent = resolveBlock(placement.parent);
+    if (changes.has(child)) {
+      throw Error('place each child once');
+    }
+    const from = detachFromParent(child);
     const { role, index } = placement;
-    const list = sequence(parent, role);
-    if (!Number.isSafeInteger(index) || index < 0 || index > list.length)
+    const list = mutableChildSequence(parent, role);
+    if (!Number.isSafeInteger(index) || index < 0 || index > list.length) {
       throw Error('invalid placement index');
+    }
     list.splice(index, 0, child.ref);
-    adjust(parent, child, role, 'subject', 1);
-    adjust(child, parent, role, 'object', 1);
-    Object.assign(write(child), { parent, parentRole: role });
+    adjustRoleCount(parent, child, role, 'subject', 1);
+    adjustRoleCount(child, parent, role, 'object', 1);
+    Object.assign(stageLinks(child), { parent, parentRole: role });
     changes.set(child, { from, to: { parent: parent.ref, role, index } });
   }
   for (const id of plan.retire ?? []) {
-    const n = get(id);
-    if (changes.has(n) || n.editor || !read(n).parent)
+    const node = resolveBlock(id);
+    if (changes.has(node) || node.editor || !currentLinks(node).parent) {
       throw Error('only emptied compositions can retire');
-    const from = detach(n);
-    if ([...read(n).counts.values()].some(Boolean))
+    }
+    const from = detachFromParent(node);
+    if ([...currentLinks(node).counts.values()].some(Boolean)) {
       throw Error('retired Block still participates in relationships');
-    retired.add(n);
-    changes.set(n, { from });
+    }
+    retired.add(node);
+    changes.set(node, { from });
   }
   for (const [node, links] of after) {
-    if (retired.has(node)) continue;
-    if (node.def.capabilities.includes('owner.root') === Boolean(links.parent))
+    if (retired.has(node)) {
+      continue;
+    }
+    if (node.def.capabilities.includes('owner.root') === Boolean(links.parent)) {
       throw Error('invalid ownership root');
-    for (const r of node.def.roles) {
-      const count = links.counts.get(r) ?? 0;
-      if (count < r.min || count > r.max) throw Error('role cardinality');
+    }
+    for (const roleRule of node.def.roles) {
+      const count = links.counts.get(roleRule) ?? 0;
+      if (count < roleRule.min || count > roleRule.max) {
+        throw Error('role cardinality');
+      }
     }
     const seen = new Set<GraphNode>();
-    for (let p: GraphNode | undefined = node; p; p = read(p).parent) {
-      if (seen.has(p)) throw Error('cyclic placement');
-      seen.add(p);
+    for (
+      let ancestor: GraphNode | undefined = node;
+      ancestor;
+      ancestor = currentLinks(ancestor).parent
+    ) {
+      if (seen.has(ancestor)) {
+        throw Error('cyclic placement');
+      }
+      seen.add(ancestor);
     }
   }
-  if (!changes.size) return;
+  if (!changes.size) {
+    return;
+  }
   const affected = new Map<GraphNode, Set<string>>();
   for (const { from, to } of changes.values()) {
     for (const slot of [from, to]) {
-      if (!slot) continue;
-      const node = get(slot.parent.id);
+      if (!slot) {
+        continue;
+      }
+      const node = resolveBlock(slot.parent.id);
       const roles = affected.get(node) ?? new Set();
       affected.set(node, roles.add(slot.role));
     }
   }
   let forward = true;
-  function install(next: boolean) {
+  /** Install staged or original links and activate the matching set of created and retired nodes. Record replay direction for later notification. */
+  function installMemberships(next: boolean) {
     forward = next;
-    for (const [n, links] of next ? after : before) Object.assign(n, links);
-    for (const n of created.values()) store.activate(n, next);
-    for (const n of retired) store.activate(n, !next);
+    for (const [node, links] of next ? after : before) {
+      Object.assign(node, links);
+    }
+    for (const node of created.values()) {
+      store.activate(node, next);
+    }
+    for (const node of retired) {
+      store.activate(node, !next);
+    }
   }
   return {
-    apply: () => install(true),
-    undo: () => install(false),
+    apply: () => installMemberships(true),
+    undo: () => installMemberships(false),
+    /** Stamp touched relationships, then notify active old and new parents in separate release and mount passes at this revision. */
     publish(revision) {
-      for (const n of after.keys()) n.relationshipRevision = revision;
+      for (const node of after.keys()) {
+        node.relationshipRevision = revision;
+      }
       // Every old parent must relinquish its occurrence before a new parent
       // tries to mount the same Block, in either replay direction.
       for (const phase of ['release', 'mount'] as const) {
         for (const [node, roles] of affected) {
-          if (forward ? retired.has(node) : created.has(node.ref.id)) continue;
+          if (forward ? retired.has(node) : created.has(node.ref.id)) {
+            continue;
+          }
           node.changes.publish(
             Object.freeze({ revision, phase, roles: Object.freeze([...roles]) }),
             () => {},

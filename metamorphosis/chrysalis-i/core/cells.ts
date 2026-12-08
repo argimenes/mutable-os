@@ -1,37 +1,66 @@
+/**
+ * Adapt an authoritative Editor to the optional, identity-bearing Cell view.
+ * A projection subscribes once and asks CellRuns for objects only on demand.
+ * Its lifetime ends on explicit disposal, owner closure or subscription failure.
+ *
+ * Glossary
+ * [Chrysalis Cell](../../ontology/glossary.md#term-cell), [Projection](../../ontology/glossary.md#term-projection)
+ * [Unicode scalar](../../ontology/glossary.md#term-unicode-scalar), [Committed delta](../../ontology/glossary.md#term-delta)
+ * [Publication](../../ontology/glossary.md#term-publication)
+ */
 import type { Delta, Editor } from '../sdk.ts';
 import { CellRuns } from './cell-runs.ts';
+
+/** One frozen identity for a surviving Unicode scalar in this projection. */
 export interface Cell {
   readonly scalar: string;
 }
-// Reads by an earlier subscriber may occur before this subscriber's turn.
-// Catch up from the same accepted delta before raising a page from current text.
+
+/** Start from the editor's current revision. A caller may read cells from an
+ * earlier listener during publication, before our subscription receives the
+ * delta. Both paths advance the same revision cursor exactly once. */
 export function materialiseCells(editor: Editor) {
-  const runs = new CellRuns(editor.length, (a, b) => editor.readRange(a, b));
-  let revision = editor.revision,
-    release: (() => void) | undefined;
-  function apply(delta?: Delta) {
-    if (!delta || delta.revision <= revision) return;
-    const s = delta.splice;
-    if (s) runs.splice(s.at, s.removedScalars, s.insertedScalars);
-    revision = delta.revision;
+  const runs = new CellRuns(editor.length, (start, end) => editor.readRange(start, end));
+  let projectedRevision = editor.revision;
+  let unsubscribe: (() => void) | undefined;
+
+  /** Apply an accepted block-local scalar splice without materialising text.
+   * Metadata-only deltas advance the cursor while retaining all identities. */
+  function catchUpToPublication(delta?: Delta) {
+    if (!delta || delta.revision <= projectedRevision) {
+      return;
+    }
+    const splice = delta.splice;
+    if (splice) {
+      runs.splice(splice.at, splice.removedScalars, splice.insertedScalars);
+    }
+    projectedRevision = delta.revision;
   }
-  function clear() {
-    release = undefined;
+
+  /** Release the page directory and its editor read callback after withdrawal. */
+  function closeProjection() {
+    unsubscribe = undefined;
     runs.close();
   }
-  release = editor.subscribe(apply, clear, clear);
+
+  unsubscribe = editor.subscribe(catchUpToPublication, closeProjection, closeProjection);
   return Object.freeze({
     get length() {
-      if (release) apply(editor.publishing);
+      if (unsubscribe) {
+        catchUpToPublication(editor.publishing);
+      }
       return runs.length;
     },
-    at(i: number) {
-      if (release) apply(editor.publishing);
-      return runs.at(i);
+    /** Read the zero-based scalar's stable identity, or undefined outside the block. */
+    at(scalarIndex: number) {
+      if (unsubscribe) {
+        catchUpToPublication(editor.publishing);
+      }
+      return runs.at(scalarIndex);
     },
     dispose() {
-      release?.();
-      clear();
+      unsubscribe?.();
+      closeProjection();
     },
   });
 }

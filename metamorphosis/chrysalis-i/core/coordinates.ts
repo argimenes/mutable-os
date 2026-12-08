@@ -6,6 +6,11 @@
  *
  * In "A😀B" the four scalar gaps 0, 1, 2, 3 map to unit gaps 0, 1, 3, 4.
  * Unit gap 2 splits the emoji. Combining marks are separate scalars here.
+ *
+ * Glossary
+ * [Unicode scalar](../../ontology/glossary.md#term-unicode-scalar), [UTF-16 code unit](../../ontology/glossary.md#term-utf16-unit)
+ * [Text gap](../../ontology/glossary.md#term-text-gap), [Text coordinates](../../ontology/glossary.md#term-coordinates)
+ * [Text leaf](../../ontology/glossary.md#term-leaf), [Text splice](../../ontology/glossary.md#term-splice)
  */
 
 /** Diagnostic counters accumulated across the owning buffer's coordinate indexes. */
@@ -29,7 +34,9 @@ function countSupplementaryStartsBefore(
   let lower = 0;
   let upper = scalarPositions.length;
   while (lower < upper) {
-    if (work) work.coordinateSteps++;
+    if (work) {
+      work.coordinateSteps++;
+    }
     const middle = Math.floor((lower + upper) / 2);
     const start = scalarPositions[middle] + (space === 'utf16' ? middle : 0);
     if (start < gap) {
@@ -45,11 +52,15 @@ function countSupplementaryStartsBefore(
  * positions of supplementary scalars in ascending order. Isolated surrogates
  * fail before installation. BMP-only input returns an empty position array. */
 function indexSupplementaryScalars(text: string) {
-  if (typeof text !== 'string' || !text.isWellFormed()) throw Error('invalid Unicode text');
+  if (typeof text !== 'string' || !text.isWellFormed()) {
+    throw Error('invalid Unicode text');
+  }
   const positions: number[] = [];
   let scalarLength = 0;
   for (const scalar of text) {
-    if (scalar.length === 2) positions.push(scalarLength);
+    if (scalar.length === 2) {
+      positions.push(scalarLength);
+    }
     scalarLength++;
   }
   return { scalarLength, positions };
@@ -71,7 +82,9 @@ export class LeafTextCoordinates {
     const { scalarLength, positions } = indexSupplementaryScalars(text);
     this.#supplementaryPositions = positions;
     this.scalarLength = scalarLength;
-    if (work) work.pairWrites += positions.length;
+    if (work) {
+      work.pairWrites += positions.length;
+    }
   }
 
   /** Each pair strictly before a valid leaf-local scalar gap contributes one
@@ -126,7 +139,9 @@ export class LeafTextCoordinates {
     let replacement = current;
     if (removedPair || inserted.positions.length || suffixMoves) {
       replacement = current.slice(0, firstRemoved);
-      for (const position of inserted.positions) replacement.push(startScalar + position);
+      for (const position of inserted.positions) {
+        replacement.push(startScalar + position);
+      }
       for (let index = firstSurvivor; index < current.length; index++) {
         replacement.push(current[index] + scalarDelta);
       }

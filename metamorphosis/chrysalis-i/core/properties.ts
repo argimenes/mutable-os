@@ -1,3 +1,14 @@
+/**
+ * Store one Text Block's standoff Properties. The ID table owns logical records,
+ * Anchors owns shared mutable endpoints and Intervals indexes pairs for overlap
+ * queries. Snapshots expose scalar gaps without exposing movable handles. The
+ * writer plans exceptional boundary changes before installing its text edit.
+ *
+ * Glossary
+ * [Standoff Property](../../ontology/glossary.md#term-property), [Standoff anchor handle](../../ontology/glossary.md#term-anchor-handle)
+ * [Endpoint affinity](../../ontology/glossary.md#term-affinity), [Augmented interval tree](../../ontology/glossary.md#term-interval-tree)
+ * [Text splice](../../ontology/glossary.md#term-splice), [Unicode scalar](../../ontology/glossary.md#term-unicode-scalar)
+ */
 import type {
   AnnotationType,
   Diagnostics,
@@ -7,10 +18,11 @@ import type {
   Splice,
   Work,
 } from '../sdk.ts';
-import { Anchors, gap, key, type Anchor } from './anchors.ts';
+import { Anchors, scalarGap, encodedKey, type Anchor } from './anchors.ts';
 import { Intervals } from './intervals.ts';
 import { reanchor } from './ranges.ts';
 
+/** A live record retains its segment identity and admitted affinity policy across edits. */
 interface Entry {
   id: number;
   segment: number;
@@ -18,16 +30,17 @@ interface Entry {
   start: Anchor;
   end: Anchor;
 }
-function snapshot(e: Entry): Mark {
+/** Resolve both block-local gaps now. The immutable result can outlive the handles. */
+function snapshotMark(entry: Entry): Mark {
   return Object.freeze({
-    id: e.id,
-    segment: e.segment,
-    type: e.policy.key,
-    start: gap(e.start),
-    end: gap(e.end),
+    id: entry.id,
+    segment: entry.segment,
+    type: entry.policy.key,
+    start: scalarGap(entry.start),
+    end: scalarGap(entry.end),
   });
 }
-const order = (marks: Mark[]) => marks.sort((a, b) => a.id - b.id);
+const sortByPropertyId = (marks: Mark[]) => marks.sort((a, b) => a.id - b.id);
 
 // Logical order and intersection maxima reference the same sparse gap handles.
 // Only irreversible referent changes need numerical pre/post images in history.
@@ -43,138 +56,203 @@ export class Properties {
     this.#work = work;
     this.#diag = diag;
   }
+  /** Return a detached view of one live ID, or undefined after retirement. */
   get(id: number) {
     const entry = this.#records.get(id);
-    return entry && snapshot(entry);
+    return entry && snapshotMark(entry);
   }
+  /** Explicit full inventory. Ordinary edit planning has no reason to enumerate it. */
   all() {
-    return order(Array.from(this.#records.values(), snapshot));
+    return sortByPropertyId(Array.from(this.#records.values(), snapshotMark));
   }
-  intersect(a: number, b: number) {
+  /** Return ID-ordered snapshots sharing at least one scalar with the half-open query interval. */
+  intersect(startGap: number, endGap: number) {
     const hits: Mark[] = [];
-    if (a < b)
-      this.#intervals.intersect(a, b, (id) => {
+    if (startGap < endGap) {
+      this.#intervals.intersect(startGap, endGap, (id) => {
         this.#work.segmentVisits++;
         hits.push(this.get(id)!);
       });
-    return order(hits);
+    }
+    return sortByPropertyId(hits);
   }
-  #ids(lo: number, hi: number) {
+  /** Deduplicate IDs using either endpoint in this inclusive encoded-key span. */
+  #idsUsingEndpoints(lowestKey: number, highestKey: number) {
     const ids = new Set<number>();
-    this.#anchors.between(lo, hi, (h) => {
-      for (const id of h.start) ids.add(id);
-      for (const id of h.end) ids.add(id);
+    this.#anchors.between(lowestKey, highestKey, (anchor) => {
+      for (const id of anchor.start) {
+        ids.add(id);
+      }
+      for (const id of anchor.end) {
+        ids.add(id);
+      }
     });
     return ids;
   }
+  /** Both affinities at the same scalar gap are observable boundary hits. */
   boundaries(at: number) {
-    return [...this.#ids(2 * at, 2 * at + 1)];
+    return [...this.#idsUsingEndpoints(2 * at, 2 * at + 1)];
   }
-  plan(s: Splice): PropertyChange[] {
-    if (!s.removedScalars) return [];
-    const end = s.at + s.removedScalars;
-    const ids = this.#ids(2 * s.at + 1, 2 * end);
+  /** Produce reversible history images only for exceptional boundaries. A pure insertion yields no images.
+   * installChanges will translate the suffix when the writer commits. For a removal, consult endpoints
+   * in the consumed span and the cut edges instead of scanning all Properties. */
+  planReplacement(splice: Splice): PropertyChange[] {
+    if (!splice.removedScalars) {
+      return [];
+    }
+    const end = splice.at + splice.removedScalars;
+    const ids = this.#idsUsingEndpoints(2 * splice.at + 1, 2 * end);
     // If neither referent was consumed, a replacement can still change
     // membership at the cut edges. Pure deletion only needs the exact pair
     // spanning the cut: its outward referents survive but its range is empty.
-    if (s.insertedScalars) {
-      this.#anchors.between(2 * s.at, 2 * s.at, (h) => {
-        for (const id of h.start) ids.add(id);
+    if (splice.insertedScalars) {
+      this.#anchors.between(2 * splice.at, 2 * splice.at, (anchor) => {
+        for (const id of anchor.start) {
+          ids.add(id);
+        }
       });
-      this.#anchors.between(2 * end + 1, 2 * end + 1, (h) => {
-        for (const id of h.end) ids.add(id);
+      this.#anchors.between(2 * end + 1, 2 * end + 1, (anchor) => {
+        for (const id of anchor.end) {
+          ids.add(id);
+        }
       });
     } else {
-      for (const id of this.#intervals.exact(2 * s.at, 2 * end + 1)) ids.add(id);
+      for (const id of this.#intervals.exact(2 * splice.at, 2 * end + 1)) {
+        ids.add(id);
+      }
     }
     const changes: PropertyChange[] = [];
     for (const id of ids) {
       this.#work.segmentVisits++;
-      const e = this.#records.get(id)!,
-        before = snapshot(e);
-      const after = reanchor(before, s.at, end, s.insertedScalars, e.policy);
+      const entry = this.#records.get(id)!;
+      const before = snapshotMark(entry);
+      const after = reanchor(before, splice.at, end, splice.insertedScalars, entry.policy);
       if (!after) {
         changes.push({ kind: 'retired', before });
         continue;
       }
-      const rebound = (h: Anchor, pos: number) => {
-        const k = key(h);
-        if (k > 2 * s.at && k <= 2 * end) return true;
-        const shift = k > 2 * end ? s.insertedScalars - s.removedScalars : 0;
-        return pos !== gap(h) + shift;
+      // A consumed referent disappears even if its numeric gap happens to survive.
+      // Other endpoints need rebinding only when policy disagrees with suffix translation.
+      const requiresNewHandle = (anchor: Anchor, proposedGap: number) => {
+        const anchorKey = encodedKey(anchor);
+        if (anchorKey > 2 * splice.at && anchorKey <= 2 * end) {
+          return true;
+        }
+        const shift = anchorKey > 2 * end ? splice.insertedScalars - splice.removedScalars : 0;
+        return proposedGap !== scalarGap(anchor) + shift;
       };
-      const left = rebound(e.start, after.start),
-        right = rebound(e.end, after.end);
-      if (left || right)
+      const startRebound = requiresNewHandle(entry.start, after.start);
+      const endRebound = requiresNewHandle(entry.end, after.end);
+      if (startRebound || endRebound) {
+        let boundary: 'start' | 'end' | 'both' = 'both';
+        if (!startRebound) {
+          boundary = 'end';
+        }
+        if (!endRebound) {
+          boundary = 'start';
+        }
         changes.push({
           kind: 'reanchored',
           before,
           after,
-          boundary: left && right ? 'both' : left ? 'start' : 'end',
+          boundary,
         });
+      }
     }
     return changes;
   }
-  install(
+  /** Install a writer-admitted forward or inverse change set. Detach under old
+   * coordinates, translate survivors, then index post-edit handles. All input
+   * IDs and policies must have been admitted before entering this mutation. */
+  installChanges(
     changes: readonly PropertyChange[],
     splice: Splice | undefined,
     policies: ReadonlyMap<string, AnnotationType>,
   ) {
     // Remove old interval entries while their handles still sort under the old
     // keys. Detach only endpoints whose referent cannot survive the splice.
-    for (const c of changes) {
-      if (c.kind === 'created') continue;
-      const e = this.#records.get(c.before.id)!;
-      this.#intervals.change(e.start, e.end, e.id, false);
+    for (const change of changes) {
+      if (change.kind === 'created') {
+        continue;
+      }
+      const entry = this.#records.get(change.before.id)!;
+      this.#intervals.change(entry.start, entry.end, entry.id, false);
       for (const side of ['start', 'end'] as const) {
-        if (c.kind === 'retired' || c.boundary === 'both' || c.boundary === side) {
-          this.#anchors.release(e[side], side, e.id);
+        if (change.kind === 'retired' || change.boundary === 'both' || change.boundary === side) {
+          this.#anchors.release(entry[side], side, entry.id);
           this.#diag.boundaryWrites++;
         }
       }
-      if (c.kind === 'retired') this.#records.delete(e.id);
+      if (change.kind === 'retired') {
+        this.#records.delete(entry.id);
+      }
     }
     // The remaining handles preserve order. One suffix translation keeps both
     // the ID table and the interval maxima valid for unchanged Properties.
-    if (splice)
+    if (splice) {
       this.#anchors.shift(
         2 * (splice.at + splice.removedScalars) + 1,
         2 * (splice.insertedScalars - splice.removedScalars),
       );
+    }
     // Attach the exceptions in post-edit coordinates before publication.
-    for (const c of changes) {
-      if (c.kind === 'retired') continue;
-      const m = c.after,
-        policy = policies.get(m.type)!;
-      const old = this.#records.get(m.id);
-      const attach = (side: 'start' | 'end', right: boolean) => {
-        if (c.kind === 'reanchored' && c.boundary !== 'both' && c.boundary !== side)
-          return old![side];
+    for (const change of changes) {
+      if (change.kind === 'retired') {
+        continue;
+      }
+      const mark = change.after;
+      const policy = policies.get(mark.type)!;
+      const previousEntry = this.#records.get(mark.id);
+      // An unchanged side of a rebound record still owns its old handle. Newly
+      // acquired sides encode inclusion differently at the start and end.
+      const resolveEndpoint = (side: 'start' | 'end', sticksRight: boolean) => {
+        if (
+          change.kind === 'reanchored' &&
+          change.boundary !== 'both' &&
+          change.boundary !== side
+        ) {
+          return previousEntry![side];
+        }
         this.#diag.boundaryWrites++;
-        return this.#anchors.acquire(2 * m[side] + Number(right), side, m.id);
+        return this.#anchors.acquire(2 * mark[side] + Number(sticksRight), side, mark.id);
       };
-      const start = attach('start', !policy.includeStart),
-        end = attach('end', policy.includeEnd);
-      this.#records.set(m.id, { id: m.id, segment: m.segment, policy, start, end });
-      this.#intervals.change(start, end, m.id, true);
+      const start = resolveEndpoint('start', !policy.includeStart);
+      const end = resolveEndpoint('end', policy.includeEnd);
+      this.#records.set(mark.id, { id: mark.id, segment: mark.segment, policy, start, end });
+      this.#intervals.change(start, end, mark.id, true);
     }
   }
-  detail(id: number, s?: Splice, change?: PropertyChange): MarkDetail {
+  /** Reconstruct both views during publication. For unchanged IDs the writer keeps
+   * no history image. Invert the surviving suffix translation on demand and test
+   * overlap against removed and inserted text in their respective coordinates. */
+  detail(id: number, splice?: Splice, change?: PropertyChange): MarkDetail {
     const after = change && 'after' in change ? change.after : this.get(id);
-    let before = change ? ('before' in change ? change.before : undefined) : after;
-    if (!change && after && s) {
-      const e = this.#records.get(id)!;
-      const inverse = (h: Anchor) =>
-        gap(h) +
-        (key(h) > 2 * (s.at + s.insertedScalars) ? s.removedScalars - s.insertedScalars : 0);
-      before = Object.freeze({ ...after, start: inverse(e.start), end: inverse(e.end) });
+    let before = after;
+    if (change) {
+      before = 'before' in change ? change.before : undefined;
     }
-    const overlaps = (m: Mark | undefined, count: number) =>
-      !!m && count > 0 && m.start < s!.at + count && m.end > s!.at;
+    if (!change && after && splice) {
+      const entry = this.#records.get(id)!;
+      const recoverPreviousGap = (anchor: Anchor) =>
+        scalarGap(anchor) +
+        (encodedKey(anchor) > 2 * (splice.at + splice.insertedScalars)
+          ? splice.removedScalars - splice.insertedScalars
+          : 0);
+      before = Object.freeze({
+        ...after,
+        start: recoverPreviousGap(entry.start),
+        end: recoverPreviousGap(entry.end),
+      });
+    }
+    const overlapsChangedText = (mark: Mark | undefined, count: number) =>
+      !!mark && count > 0 && mark.start < splice!.at + count && mark.end > splice!.at;
     const membershipChanged =
-      !!s && (overlaps(before, s.removedScalars) || overlaps(after, s.insertedScalars));
+      !!splice &&
+      (overlapsChangedText(before, splice.removedScalars) ||
+        overlapsChangedText(after, splice.insertedScalars));
     return Object.freeze({ before, after, membershipChanged });
   }
+  /** Drop indices and record ownership when the writer closes this state. */
   clear() {
     this.#records.clear();
     this.#intervals.clear();
