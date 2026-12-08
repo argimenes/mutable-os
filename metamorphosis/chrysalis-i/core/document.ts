@@ -24,7 +24,14 @@ interface TextState {
   properties: Properties;
   listeners: Channel<Delta>;
 }
+// Only the graph owner constructs these validated, reversible relationship edits.
+export interface RelationshipEdit {
+  apply(): void;
+  undo(): void;
+  publish(revision: number): void;
+}
 interface Edit {
+  relationship?: RelationshipEdit;
   state: TextState;
   splice?: Splice;
   properties: readonly PropertyChange[];
@@ -38,6 +45,11 @@ function reverse(edit: Edit): Edit {
   const s = edit.splice;
   return {
     state: edit.state,
+    relationship: edit.relationship && {
+      apply: edit.relationship.undo,
+      undo: edit.relationship.apply,
+      publish: edit.relationship.publish,
+    },
 
     splice: s && {
       ...s,
@@ -292,6 +304,21 @@ export class DocumentWriter {
       this.#busy = false;
     }
   }
+  move(revision: number, prepare: () => RelationshipEdit | undefined) {
+    this.#live();
+    if (this.#busy || this.#revision !== revision || revision === Number.MAX_SAFE_INTEGER)
+      throw Error('structural mutation unavailable at this revision');
+    const state = this.#states.values().next().value;
+    if (!state) throw Error('Document has no writer');
+    this.#busy = true;
+    try {
+      const relationship = prepare();
+      if (relationship) this.#commit({ state, properties: [], relationship }, 'move');
+      return { revision: this.#revision, changed: !!relationship };
+    } finally {
+      this.#busy = false;
+    }
+  }
   #execute(state: TextState, cmd: Command, origin?: EditOrigin) {
     this.#live();
     let edit: Edit | undefined;
@@ -361,7 +388,7 @@ export class DocumentWriter {
   }
   #commit(
     edit: Edit,
-    kind: Command['kind'],
+    kind: Command['kind'] | 'move',
     prepared?: ReturnType<TextBuffer['prepare']>,
     origin?: EditOrigin,
   ) {
@@ -374,7 +401,8 @@ export class DocumentWriter {
 
       coords.install();
     }
-    state.properties.install(properties, splice, this.#policies);
+    if (edit.relationship) edit.relationship.apply();
+    else state.properties.install(properties, splice, this.#policies);
     const units = (splice?.removed.length ?? 0) + (splice?.inserted.length ?? 0);
     if (kind === 'undo') {
       this.#redoUnits += units;
@@ -461,15 +489,18 @@ export class DocumentWriter {
     const failed = () => {
       this.#work.listenerFailures++;
     };
-    this.#detail.eligibleBlockListeners += state.listeners.size;
-    this.#publishing = delta;
-    state.listeners.publish(
-      delta,
-      () => {
-        this.#work.deliveries++;
-      },
-      failed,
-    );
+    if (edit.relationship) edit.relationship.publish(this.#revision);
+    else {
+      this.#detail.eligibleBlockListeners += state.listeners.size;
+      this.#publishing = delta;
+      state.listeners.publish(
+        delta,
+        () => {
+          this.#work.deliveries++;
+        },
+        failed,
+      );
+    }
     const metadata = Object.freeze({ revision: this.#revision, dirty: delta.dirty });
     this.#detail.eligibleOwnerListeners +=
       this.#meta.revision.size + (metadata.dirty !== wasDirty ? this.#meta.dirty.size : 0);

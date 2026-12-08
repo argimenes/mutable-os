@@ -96,7 +96,9 @@ export function mountText(
     },
     reset,
     options.clipboard,
+    port.navigation,
   );
+  port.navigation?.target(input);
   function button(label: string, action: () => void) {
     const el = document.createElement('button');
     el.textContent = label;

@@ -21,6 +21,7 @@ function handles(keys, prefix) {
     }
   return ids;
 }
+const localRole = (wire) => wire.replace(/^core\/(.+)@1$/, '$1');
 export function reconstruct(registry, file, unsaved) {
   const { owner } = file;
   const byBlock = new Map();
@@ -58,13 +59,19 @@ export function reconstruct(registry, file, unsaved) {
   }
   const blocks = file.blocks.map((b) => {
     const type = registry.block(b.type);
-    if (type.validateData)
-      requireValue(type.validateData(structuredClone(b.data)), 'Block data rejected by ' + b.type);
     const textBearing = type.capabilities.includes('standoff.text');
     const marks = byBlock.get(b.id);
     requireValue(!marks || textBearing, 'Annotation target lacks text');
     byBlock.delete(b.id);
-    return { owner, id: b.id, type: b.type, text: textBearing ? b.data.text : undefined, marks };
+    const { text: payload, ...settings } = b.data;
+    return {
+      owner,
+      id: b.id,
+      type: b.type,
+      settings: textBearing ? settings : b.data,
+      text: textBearing ? b.data.text : undefined,
+      marks,
+    };
   });
   requireValue(byBlock.size === 0, 'Unknown annotation target');
   const definitions = new Map(blocks.map((b) => [b.id, registry.block(b.type)]));
@@ -72,7 +79,7 @@ export function reconstruct(registry, file, unsaved) {
     .sort((a, b) => a.order - b.order)
     .map((e) => {
       requireValue(e.object.owner === owner, 'External Document relation requires recovery');
-      const role = e.role.replace(/^core\/(.+)@1$/, '$1');
+      const role = localRole(e.role);
       requireValue(
         definitions
           .get(e.subject)
@@ -100,8 +107,12 @@ export function reconstruct(registry, file, unsaved) {
   const order = new Map(file.standoff.map((p, i) => [p.id, i]));
   function capture() {
     const standoff = [];
+    const groups = new Map();
+    const relations = file.relations.map((edge) => currentRoute(edge, groups));
     const nextBlocks = file.blocks.map((b) => {
-      if (!blockRevisions.has(b.id)) return b;
+      const relationshipRevision = runtime.relationshipRevision({ owner, id: b.id });
+      const rev = Math.max(b.rev, blockRevisions.get(b.id) ?? 0, relationshipRevision ?? 0);
+      if (!blockRevisions.has(b.id)) return rev === b.rev ? b : { ...b, rev };
       const editor = runtime.editor({ owner, id: b.id });
       for (const m of editor.marks()) {
         let record = originals.get(m.id);
@@ -123,7 +134,7 @@ export function reconstruct(registry, file, unsaved) {
       }
       return {
         ...b,
-        rev: blockRevisions.get(b.id) ?? b.rev,
+        rev,
         data: { ...b.data, text: editor.read() },
       };
     });
@@ -138,13 +149,47 @@ export function reconstruct(registry, file, unsaved) {
     });
     return {
       bytes:
-        JSON.stringify({ ...file, rev: head.revision, blocks: nextBlocks, standoff }, null, 2) +
-        '\n',
+        JSON.stringify(
+          { ...file, rev: head.revision, blocks: nextBlocks, relations, standoff },
+          null,
+          2,
+        ) + '\n',
       acknowledge: history.checkpoint(),
     };
   }
   const routes = new Map(file.relations.map((e) => [e.id, e]));
+  const originalGroups = new Map();
+  for (const edge of file.relations
+    .filter((e) => e.kind === 'owned')
+    .sort((a, b) => a.order - b.order)) {
+    const group = JSON.stringify([edge.subject, localRole(edge.role)]);
+    const previous = originalGroups.get(group) ?? { ids: [], wireRole: edge.role };
+    previous.ids.push(edge.object.id);
+    originalGroups.set(group, previous);
+  }
+  function currentRoute(edge, groups) {
+    if (!edge || edge.kind !== 'owned') return edge;
+    const position = runtime.parent(edge.object);
+    const subject = position.parent.id;
+    const key = JSON.stringify([subject, position.role]);
+    const group = originalGroups.get(key);
+    let role = edge.role;
+    if (position.role !== localRole(edge.role)) {
+      role =
+        group?.wireRole ??
+        (position.role.includes('/') ? position.role : 'core/' + position.role + '@1');
+    }
+    if (!groups.has(key)) {
+      const ids = runtime.targets(position.parent, position.role).map((r) => r.id);
+      const previous = group?.ids;
+      const identical = previous?.length === ids.length && previous.every((id, i) => id === ids[i]);
+      groups.set(key, identical ? null : new Map(ids.map((id, i) => [id, i])));
+    }
+    const order = groups.get(key)?.get(edge.object.id) ?? edge.order;
+    return { ...edge, subject, role, order };
+  }
   return {
+    route: (id) => currentRoute(routes.get(id), new Map()),
     runtime,
     head,
     history,

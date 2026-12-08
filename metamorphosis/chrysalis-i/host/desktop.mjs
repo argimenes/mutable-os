@@ -1,3 +1,7 @@
+import { navigatorFor } from '@metamorphosis/chrysalis-i1/navigation';
+import { installTopology } from '@metamorphosis/chrysalis-i1/topology';
+import { installTopologyViews } from '@metamorphosis/chrysalis-i1/topology/html';
+import { laboratory, installExcerpt } from './topology-lab.mjs';
 import { dialog, filename, styleBounds, gesture } from './window-controls.mjs';
 import { createSignal } from 'solid-js';
 import { render } from 'solid-js/web';
@@ -10,6 +14,7 @@ import {
   createResolver,
   commandRegistry,
   installCommands,
+  installMoveCommand,
   openWorkspace,
   applicationRegistry,
   installEditorApplication,
@@ -43,7 +48,16 @@ async function desktop(config) {
   const commands = commandRegistry();
   installCommands(commands);
   const resolver = createResolver({ registry, commands, storage });
-  const views = createViews();
+  const topology = config.topology !== false;
+  const views = createViews(
+    topology ? (graph, root) => navigatorFor(registry, graph, root) : undefined,
+  );
+  if (topology) {
+    installMoveCommand(commands);
+    installTopology(registry);
+    installTopologyViews(views);
+    installExcerpt(registry, views);
+  }
   installFoundationViews(views, registry, {
     showOwnerStatus: false,
     clipboard: navigator.clipboard,
@@ -69,6 +83,7 @@ async function desktop(config) {
           <h1>Chrysalis</h1>
           <button onClick=${run(() => open(true))}>New Document</button>
           <button onClick=${run(() => open(false))}>Open Document</button>
+          <button hidden=${!topology} onClick=${run(openLab)}>Block Topology Laboratory</button>
           <button onClick=${run(saveWorkspace)}>Save Workspace</button>
         </header>
         <div class="location">
@@ -321,6 +336,12 @@ async function desktop(config) {
       focused = document.activeElement;
     const session = await apps.start(definition, config);
     present(session, request === requested && focused === document.activeElement);
+  }
+  async function openLab() {
+    const path = await filename('Filename for the Block Topology Laboratory', 'Topology.ink');
+    if (path && path !== config.workspace)
+      await launch('core/editor@1', { key: path, create: true, seed: laboratory() });
+    else if (path) throw Error('Choose a separate Document filename');
   }
   async function open(create) {
     const path = await filename(

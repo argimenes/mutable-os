@@ -1,5 +1,11 @@
-import type { Delta, Editor } from '../sdk.ts';
+import type { Delta, Direction, Editor, NavigationIntent } from '../sdk.ts';
 
+const arrows: Readonly<Record<string, Direction | undefined>> = {
+  ArrowLeft: 'left',
+  ArrowRight: 'right',
+  ArrowUp: 'up',
+  ArrowDown: 'down',
+};
 interface SelectionUnits {
   anchor: number;
   head: number;
@@ -18,6 +24,10 @@ export function bindInput(
   report: (error: string) => void,
   refreshRanges: () => void,
   clipboard?: Pick<Clipboard, 'readText' | 'writeText'>,
+  navigation?: {
+    move(intent: NavigationIntent, gap: number): boolean;
+    remember(gap: number): void;
+  },
 ) {
   const events = new AbortController();
   const options = { signal: events.signal };
@@ -188,11 +198,69 @@ export function bindInput(
   );
   surface.addEventListener('dragstart', (event) => event.preventDefault(), options);
   surface.addEventListener('drop', (event) => event.preventDefault(), options);
+  function arrow(e: KeyboardEvent) {
+    if (
+      !navigation ||
+      composing ||
+      e.isComposing ||
+      e.shiftKey ||
+      e.ctrlKey ||
+      e.metaKey ||
+      e.altKey
+    )
+      return;
+    const direction = arrows[e.key];
+    if (!direction) return;
+    const caret = selection();
+    if (!caret || caret.head !== caret.anchor) return;
+    const unit = caret.head;
+    const horizontal = direction === 'left' || direction === 'right';
+    if (horizontal && unit !== 0 && unit !== node.length) return;
+    const style = getComputedStyle(surface);
+    if (style.writingMode !== 'horizontal-tb') return;
+    let advance = direction === 'down' || (direction === 'right') !== (style.direction === 'rtl');
+    if (horizontal && node.length) {
+      // At a logical endpoint a bidi run can still have a native visual neighbour.
+      // Consult the browser's shaped caret before offering a Block transition.
+      const sel = window.getSelection()!;
+      sel.modify('move', direction as 'left' | 'right', 'character');
+      const nativeMoved = surface.contains(sel.focusNode) && selection()?.head !== unit;
+      select(unit, unit);
+      if (nativeMoved) return;
+      advance = unit === node.length;
+    } else if (!horizontal) {
+      advance = direction === 'down';
+      if (node.length && unit !== (advance ? node.length : 0)) {
+        const line = (at: number) => {
+          const r = new Range();
+          r.setStart(node, at);
+          r.collapse(true);
+          return r.getBoundingClientRect();
+        };
+        const current = line(unit),
+          edge = line(advance ? node.length : 0);
+        if (!current.height || !edge.height || Math.abs(current.top - edge.top) > 1) return;
+      }
+    }
+    const gap = editor.scalarAt(unit);
+    navigation.remember(gap);
+    if (navigation.move({ direction, advance }, gap)) e.preventDefault();
+  }
+  if (navigation)
+    surface.addEventListener(
+      'blur',
+      () => {
+        const caret = selection();
+        if (live && !composing && caret) navigation.remember(editor.scalarAt(caret.head));
+      },
+      options,
+    );
   surface.addEventListener(
     'keydown',
     (e) => {
       if (e.defaultPrevented) return;
       if (e.ctrlKey || e.metaKey || /^(Arrow|Home|End|Page|Tab|Escape)/.test(e.key)) breakTyping();
+      if (arrows[e.key]) arrow(e);
       if (composing || e.isComposing || !(e.ctrlKey || e.metaKey) || e.key.toLowerCase() !== 'z')
         return;
       e.preventDefault();
@@ -304,6 +372,17 @@ export function bindInput(
   return {
     apply,
     selected,
+    focus(position: 'start' | 'end' | number) {
+      surface.focus();
+      const gap =
+        position === 'start'
+          ? 0
+          : position === 'end'
+            ? editor.length
+            : Math.min(position, editor.length);
+      const unit = editor.unitAt(gap);
+      select(unit, unit);
+    },
     history,
     get composing() {
       return composing;

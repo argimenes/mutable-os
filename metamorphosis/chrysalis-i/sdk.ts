@@ -11,7 +11,31 @@ export interface Role {
   readonly min: number;
   readonly max: number;
 }
+export type Direction = 'left' | 'right' | 'up' | 'down';
+export interface NavigationIntent {
+  readonly direction: Direction;
+  readonly advance: boolean; // logical text order, independent of the physical key
+}
+export interface NavigationContext {
+  readonly domain: Ref;
+  readonly origin: Ref;
+  readonly scope: Ref;
+  children(role: string): readonly Ref[];
+  readonly settings: Readonly<Record<string, unknown>>;
+}
+export type Step = readonly Ref[] | 'stop' | 'delegate';
+export interface NavigationPolicy {
+  enter(context: NavigationContext, advance: boolean): readonly Ref[];
+  step(context: NavigationContext, child: Ref, role: string, intent: NavigationIntent): Step;
+}
+export interface Position {
+  readonly parent: Ref;
+  readonly role: string;
+}
 export interface BlockType {
+  readonly navigation?: NavigationPolicy;
+  /** Owned sequences this provider permits structural commands to modify. */
+  readonly movableRoles?: readonly string[];
   readonly key: string;
   readonly capabilities: readonly string[];
   /** Optional cold-admission check for extension-owned authored data. */
@@ -37,6 +61,7 @@ export interface Block extends Ref {
   readonly type: string;
   readonly text?: string;
   readonly marks?: readonly Mark[];
+  readonly settings?: Readonly<Record<string, unknown>>;
 }
 export interface Edge {
   readonly from: Ref;
@@ -143,7 +168,32 @@ export interface History {
   /** Capture the current history identity. Acknowledge only after verified storage. */
   checkpoint(): () => void;
 }
-export interface Runtime {
+export interface Topology {
+  type(ref: Ref): string;
+  targets(ref: Ref, role: string): readonly Ref[];
+  parent(ref: Ref): Position | undefined;
+  settings(ref: Ref): Readonly<Record<string, unknown>>;
+}
+export interface RelationshipChange {
+  readonly revision: number;
+  readonly child: Ref;
+  readonly from: Position & { readonly index: number };
+  readonly to: Position & { readonly index: number };
+}
+export interface Move {
+  child: string;
+  parent: string;
+  role: string;
+  index: number;
+}
+export interface Runtime extends Topology {
+  relationshipRevision(ref: Ref): number | undefined;
+  move(root: Ref, args: Move, revision: number): Receipt;
+  subscribeStructure(
+    parent: Ref,
+    changed: (event: RelationshipChange) => void,
+    failed?: (reason: unknown) => void,
+  ): () => void;
   history(ref: Ref): History;
   type(ref: Ref): string;
   targets(ref: Ref, role: string): readonly Ref[];

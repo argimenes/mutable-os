@@ -37,8 +37,20 @@ export function createRegistry(): Registry {
         const roles = def.roles.map(copyRole);
         if (new Set(roles.map((r) => r.end + '/' + r.name)).size !== roles.length)
           throw Error('ambiguous role');
+        const navigation = def.navigation;
+        if (
+          navigation &&
+          (typeof navigation.enter !== 'function' || typeof navigation.step !== 'function')
+        )
+          throw Error('invalid navigation policy');
+        for (const name of def.movableRoles ?? [])
+          if (!roles.some((r) => r.name === name && r.end === 'subject' && r.kind === 'owned'))
+            throw Error('movable role must declare owned children');
         return Object.freeze({
           key: def.key,
+          navigation:
+            navigation && Object.freeze({ enter: navigation.enter, step: navigation.step }),
+          movableRoles: Object.freeze([...(def.movableRoles ?? [])]),
           validateData: def.validateData,
           roles: Object.freeze(roles),
           capabilities: Object.freeze([...def.capabilities]),

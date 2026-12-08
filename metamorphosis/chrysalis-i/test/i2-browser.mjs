@@ -65,8 +65,7 @@ async function drag(handle, dx, dy, cancel = false) {
   await page.mouse.up();
 }
 const disk = async (key) => JSON.parse(await readFile(path.join(dir, key), 'utf8'));
-try {
-  await launch();
+async function qualifyI2() {
   const secondContext = await browser.newContext();
   const secondPage = await secondContext.newPage();
   await secondPage.goto(base);
@@ -323,6 +322,23 @@ try {
   console.log(
     'Real browser and local-folder cold restart passed, including peer Undo, Save race and moved-file repair.',
   );
+}
+try {
+  await launch();
+  if (process.argv.includes('--topology')) {
+    const { qualifyTopology } = await import('./topology-browser.mjs');
+    await qualifyTopology({
+      getPage: () => page,
+      named,
+      select,
+      disk,
+      restart: async () => {
+        await stop();
+        await launch();
+      },
+    });
+    assert.deepEqual(errors, []);
+  } else await qualifyI2();
 } catch (e) {
   console.error(
     'Browser state:',

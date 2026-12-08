@@ -32,6 +32,7 @@ test('resolved module edges respect the SDK, including re-exports and dynamic im
       const spec = dynamic ? node.arguments[0] : node.moduleSpecifier;
       if (spec || dynamic) {
         assert(spec && ts.isStringLiteral(spec), file + ' has an unauditable dependency');
+        if (file === 'extensions/topology-html.ts' && spec.text === 'solid-js') return;
         const dest = path.normalize(path.join(path.dirname(file), spec.text));
         assert(spec.text.startsWith('.') && files.includes(dest), file + ' → ' + spec.text);
         const own = path.dirname(file);
@@ -40,7 +41,9 @@ test('resolved module edges respect the SDK, including re-exports and dynamic im
           (own !== '.' && path.dirname(dest) === own) ||
           (file === 'index.ts' && dest.startsWith('core/')) ||
           (file === 'html.ts' && ['html/views.ts', 'html/text-view.ts'].includes(dest)) ||
-          (file === 'extensions/foundation-html.ts' && dest === 'html.ts') ||
+          (['extensions/foundation-html.ts', 'extensions/topology-html.ts'].includes(file) &&
+            dest === 'html.ts') ||
+          (['html/views.ts', 'html/navigation.ts'].includes(file) && dest === 'navigation.ts') ||
           (file === 'html/demo.ts' &&
             [
               'index.ts',
@@ -57,7 +60,12 @@ test('resolved module edges respect the SDK, including re-exports and dynamic im
 });
 
 test('semantic SDK and all registered foundation types compile without DOM or Node globals', () => {
-  const files = ['index.ts', 'extensions/foundation.ts'].map((f) => path.join(root, f));
+  const files = [
+    'index.ts',
+    'navigation.ts',
+    'extensions/foundation.ts',
+    'extensions/topology.ts',
+  ].map((f) => path.join(root, f));
   const program = ts.createProgram(files, {
     target: ts.ScriptTarget.ES2023,
     module: ts.ModuleKind.NodeNext,
@@ -124,6 +132,9 @@ test('I2 desktop, local adapter and independent fixtures use public semantic, ad
       '@metamorphosis/chrysalis-i1/application',
       '@metamorphosis/chrysalis-i1/foundation',
       '@metamorphosis/chrysalis-i1/foundation/html',
+      '@metamorphosis/chrysalis-i1/navigation',
+      '@metamorphosis/chrysalis-i1/topology',
+      '@metamorphosis/chrysalis-i1/topology/html',
       '../application/storage.mjs',
       'solid-js',
       'solid-js/web',
@@ -169,4 +180,23 @@ test('I2 desktop, local adapter and independent fixtures use public semantic, ad
       visit(ast);
     }
   }
+});
+
+test('physical input and semantic authority have no concrete composite dispatch', () => {
+  for (const file of [
+    'html/gateway.ts',
+    'html/navigation.ts',
+    'navigation.ts',
+    'core/graph.ts',
+    'core/document.ts',
+  ]) {
+    const source = fs.readFileSync(path.join(root, file), 'utf8');
+    assert.doesNotMatch(
+      source,
+      /core\/(container|margin|grid|tab-row)@|example\/excerpt@|from ['"].*extensions\//,
+      file,
+    );
+  }
+  const independent = fs.readFileSync(path.join(root, 'host/topology-lab.mjs'), 'utf8');
+  assert.doesNotMatch(independent, /from ['"]\.|\.dispatch\(|\.runtime\b/);
 });

@@ -1,10 +1,26 @@
 import type { MarkStyle } from './text-view.ts';
-import type { Editor, Ref, Runtime } from '../sdk.ts';
+import { mountNavigation, type Activate, type CaretTarget } from './navigation.ts';
+import type { navigatorFor } from '../navigation.ts';
+import type { Editor, NavigationIntent, Ref, Runtime, Topology } from '../sdk.ts';
 
 // The HTML host binds a registered type to its view. A view receives only its
 // own surface, text capability (on request), role traversal and disposal.
 export interface ViewPort {
   host: HTMLElement;
+  readonly ref: Ref;
+  settings(): Readonly<Record<string, unknown>>;
+  targets(role: string): readonly Ref[];
+  mountChild(role: string, child: Ref, host: HTMLElement): () => void;
+  onStructure(receive: () => void): void;
+  moveChild(role: string, child: Ref, index: number): void;
+  navigation?: {
+    move(intent: NavigationIntent, gap: number): boolean;
+    enter(child: Ref): boolean;
+    leave(advance: boolean): boolean;
+    remember(gap: number): void;
+    target(target: CaretTarget): void;
+    gate(activate: Activate): void;
+  };
   markStyles(): readonly MarkStyle[];
   invalidate(reason: unknown): void;
   children(role: string, host: HTMLElement): void;
@@ -12,7 +28,9 @@ export interface ViewPort {
   onClose(dispose: () => void): void;
 }
 type View = (port: ViewPort) => void;
-export function createViews() {
+export function createViews(
+  solver?: (graph: Topology, root: Ref) => ReturnType<typeof navigatorFor>,
+) {
   const views = new Map<string, View>();
   const styles = new Map<string, MarkStyle>();
   return {
@@ -28,37 +46,133 @@ export function createViews() {
       views.set(type, view);
     },
     mount(
-      runtime: Pick<Runtime, 'editor' | 'targets' | 'type'> & {
-        onClose?(dispose: () => void): () => void;
-      },
+      runtime: Pick<Runtime, 'editor' | 'targets' | 'type'> &
+        Partial<Pick<Runtime, 'parent' | 'settings' | 'subscribeStructure'>> & {
+          onClose?(dispose: () => void): () => void;
+          readonly revision?: number;
+          moveChild?(parent: Ref, role: string, child: Ref, index: number): void;
+        },
       root: Ref,
       surface: HTMLElement,
     ) {
-      const cleanups = new Set<() => void>();
       let live = true;
       let staleNotice: HTMLElement | undefined;
-      function check() {
-        if (!live) throw Error('unmounted editor');
-      }
-      function onClose(fn: () => void) {
-        check();
-        cleanups.add(fn);
-        return () => cleanups.delete(fn);
-      }
-      const ancestors = new Set<string>();
-      function mount(ref: Ref, host: HTMLElement) {
+      const cleanups = new Set<() => void>();
+      if (solver && (!runtime.parent || !runtime.settings))
+        throw Error('Navigation requires a topology provider');
+      const graph = runtime as Topology;
+      const nav = solver && mountNavigation(graph, solver(graph, root), surface, invalidate);
+      if (nav) cleanups.add(nav.dispose);
+
+      function mount(
+        ref: Ref,
+        host: HTMLElement,
+        ancestors: ReadonlySet<string>,
+        parentScope: Set<() => void>,
+      ) {
         const key = JSON.stringify([ref.owner, ref.id]);
         if (ancestors.has(key)) throw Error('recursive presentation');
-        const type = runtime.type(ref),
-          view = views.get(type);
-        if (!view) throw Error('missing view: ' + type);
-        ancestors.add(key);
+        const lineage = new Set(ancestors).add(key);
+        const view = views.get(runtime.type(ref));
+        if (!view) throw Error('missing view: ' + runtime.type(ref));
+        const scope = new Set<() => void>();
+        let mounted = true;
+        function check() {
+          if (!live || !mounted) throw Error('unmounted editor');
+        }
+        function onClose(fn: () => void) {
+          check();
+          scope.add(fn);
+          return () => scope.delete(fn);
+        }
+        function unmount() {
+          if (!mounted) return;
+          mounted = false;
+          parentScope.delete(unmount);
+          release(scope);
+        }
+        parentScope.add(unmount);
         let bound: Editor | undefined;
-
+        const targets = (role: string) => {
+          check();
+          return runtime.targets(ref, role);
+        };
+        function attach(child: Ref, element: HTMLElement) {
+          const wrapper = host.ownerDocument.createElement('div');
+          wrapper.dataset.block = child.id;
+          element.append(wrapper);
+          const off = mount(child, wrapper, lineage, scope);
+          return () => {
+            try {
+              off();
+            } finally {
+              wrapper.remove();
+            }
+          };
+        }
+        function onStructure(fn: () => void) {
+          check();
+          if (runtime.subscribeStructure)
+            onClose(
+              runtime.subscribeStructure(
+                ref,
+                () => {
+                  nav?.cancel();
+                  fn();
+                },
+                invalidate,
+              ),
+            );
+        }
         view({
           host,
+          ref,
+          targets,
+          onStructure,
+          settings: () => {
+            check();
+            return runtime.settings?.(ref) ?? {};
+          },
+          navigation: nav && {
+            move(intent, gap) {
+              check();
+              return nav.move(ref, intent, gap);
+            },
+            leave(advance) {
+              check();
+              return nav.move(ref, { direction: advance ? 'right' : 'left', advance }, 0);
+            },
+            enter(child) {
+              check();
+              return nav.enter(child, runtime.revision, ref);
+            },
+            remember(gap) {
+              check();
+              nav.remember(ref, gap, runtime.revision ?? -1);
+            },
+            gate(activate) {
+              check();
+              onClose(nav.gate(ref, activate));
+            },
+            target(target) {
+              check();
+              onClose(nav.target(ref, target));
+            },
+          },
+          moveChild(role, child, index) {
+            check();
+            if (!runtime.moveChild) throw Error('Structural editing unavailable');
+            runtime.moveChild(ref, role, child, index);
+          },
+          mountChild(role, child, element) {
+            if (!targets(role).some((r) => r.id === child.id && r.owner === child.owner))
+              throw Error('Child outside declared role');
+            return attach(child, element);
+          },
           markStyles: () => [...styles.values()],
-          invalidate,
+          invalidate: (reason) => {
+            if (mounted) invalidate(reason);
+          },
           editor: () => {
             check();
             return (bound ??= mountedEditor(
@@ -70,12 +184,65 @@ export function createViews() {
             ));
           },
           onClose,
-          children(role, target) {
-            check();
-            for (const child of runtime.targets(ref, role)) mount(child, target);
+          children(role, element) {
+            // Keep the established stripped-down host contract for static I1 views.
+            if (!runtime.subscribeStructure || !element.ownerDocument) {
+              for (const child of targets(role)) mount(child, element, lineage, scope);
+              return;
+            }
+            const end = element.ownerDocument.createComment(role);
+            element.append(end);
+            const items = new Map<string, { element: HTMLElement; off: () => void }>();
+            function sync() {
+              const children = targets(role);
+              const next = new Set(children.map((r) => JSON.stringify([r.owner, r.id])));
+              for (const [id, item] of items)
+                if (!next.has(id)) {
+                  item.off();
+                  item.element.remove();
+                  items.delete(id);
+                }
+              let before: ChildNode = end;
+              for (const child of [...children].reverse()) {
+                const identity = JSON.stringify([child.owner, child.id]);
+                let item = items.get(identity);
+                if (!item) {
+                  const wrapper = host.ownerDocument.createElement('div');
+                  wrapper.dataset.block = child.id;
+                  element.append(wrapper);
+                  item = { element: wrapper, off: mount(child, wrapper, lineage, scope) };
+                  items.set(identity, item);
+                }
+                if (item.element.nextSibling !== before) {
+                  // A connected move preserves native focus, IME and the Text node's selection.
+                  if (
+                    element.isConnected &&
+                    'moveBefore' in element &&
+                    typeof element.moveBefore === 'function'
+                  )
+                    element.moveBefore(item.element, before);
+                  else element.insertBefore(item.element, before);
+                }
+                before = item.element;
+              }
+            }
+            sync();
+            onStructure(sync);
           },
         });
-        ancestors.delete(key);
+        return unmount;
+      }
+      function release(scope: Set<() => void>) {
+        const failures: unknown[] = [];
+        for (const fn of [...scope].reverse()) {
+          try {
+            fn();
+          } catch (reason) {
+            failures.push(reason);
+          }
+        }
+        scope.clear();
+        if (failures.length) throw new AggregateError(failures, 'view disposal failed');
       }
       function invalidate(reason: unknown) {
         if (!live) return;
@@ -96,21 +263,15 @@ export function createViews() {
           return;
         }
         live = false;
-        const failures: unknown[] = [];
-        for (const fn of [...cleanups].reverse()) {
-          try {
-            fn();
-          } catch (error) {
-            failures.push(error);
-          }
+        try {
+          release(cleanups);
+        } finally {
+          surface.replaceChildren();
         }
-        cleanups.clear();
-        surface.replaceChildren();
-        if (failures.length) throw new AggregateError(failures, 'view disposal failed');
       }
       try {
-        if (runtime.onClose) onClose(runtime.onClose(dispose));
-        mount(root, surface);
+        if (runtime.onClose) cleanups.add(runtime.onClose(dispose));
+        mount(root, surface, new Set(), cleanups);
       } catch (error) {
         dispose();
         throw error;

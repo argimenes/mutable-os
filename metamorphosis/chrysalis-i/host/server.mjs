@@ -51,7 +51,12 @@ const server = http.createServer(async (req, res) => {
       res.end(data);
       return;
     }
-    if (req.method === 'GET' && req.url === '/config') return json(200, { workspace, directory });
+    if (req.method === 'GET' && req.url === '/config')
+      return json(200, {
+        workspace,
+        directory,
+        topology: process.env.CHRYSALIS_I3_ENABLED !== '0',
+      });
     if (
       req.url === '/session' &&
       req.method === 'POST' &&

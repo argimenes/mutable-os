@@ -94,7 +94,14 @@ export function makeBlock(id, type, data = {}) {
   return { id, type, rev: 0, data, properties: [] };
 }
 export function relation(id, kind, role, subject, owner, target, order = 0) {
-  return { id, kind, role: 'core/' + role + '@1', subject, object: { owner, id: target }, order };
+  return {
+    id,
+    kind,
+    role: role.includes('/') ? role : 'core/' + role + '@1',
+    subject,
+    object: { owner, id: target },
+    order,
+  };
 }
 export function newDocument(owner = crypto.randomUUID(), text = '') {
   return {

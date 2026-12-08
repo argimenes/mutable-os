@@ -6,6 +6,7 @@ const primitiveActions = new Map([
   ['undo', 'history'],
   ['redo', 'history'],
   ['save', 'save'],
+  ['move', 'structure'],
 ]);
 const schema = new Ajv({ strict: true });
 const gap = { type: 'integer', minimum: 0, maximum: Number.MAX_SAFE_INTEGER };
@@ -50,7 +51,7 @@ export function commandRegistry() {
       if (
         definitions.has(key) ||
         !/^[\w.-]+\/[\w.-]+@[1-9]\d*$/.test(key) ||
-        !['edit', 'save', 'history'].includes(action) ||
+        !['edit', 'save', 'history', 'structure'].includes(action) ||
         (applicable !== undefined && typeof applicable !== 'function') ||
         typeof prepare !== 'function'
       )
@@ -74,6 +75,7 @@ export function commandRegistry() {
         ...structuredClone(cmd.descriptor),
         available:
           (cmd.descriptor.action !== 'edit' || context.textTarget) &&
+          (cmd.descriptor.action !== 'structure' || !context.textTarget) &&
           context.permits(cmd.descriptor.action) &&
           applicable(cmd, context),
       }));
@@ -89,6 +91,8 @@ export function commandRegistry() {
         throw refusal('invalid', 'Expected target epoch and integer revision');
       if (cmd.descriptor.action === 'edit' && !context.textTarget)
         throw refusal('inapplicable', 'Command requires a Text Block');
+      if (cmd.descriptor.action === 'structure' && context.textTarget)
+        throw refusal('inapplicable', 'Structure requires a Document target');
       if (!cmd.validate(args)) throw refusal('invalid', 'Invalid arguments for ' + key);
       if (!context.permits(cmd.descriptor.action))
         throw refusal('forbidden', 'Action unavailable to this caller');
@@ -107,6 +111,7 @@ export function commandRegistry() {
         throw refusal('stale', 'Target changed during command preparation');
       if (action === 'save') return context.save();
       try {
+        if (action === 'structure') return context.move(plan, expected.revision);
         return context.editor.dispatch(plan, expected.revision, origin);
       } catch (e) {
         throw refusal('inapplicable', e.message);
@@ -134,4 +139,14 @@ export function installCommands(commands) {
       prepare: (args) => ({ ...args, kind }),
     });
   }
+}
+
+export function installMoveCommand(commands) {
+  const id = { type: 'string', minLength: 1 };
+  commands.register({
+    key: commandKey('move'),
+    action: 'structure',
+    args: argumentsOf({ child: id, parent: id, role: id, index: gap }),
+    prepare: (args) => ({ ...args, kind: 'move' }),
+  });
 }

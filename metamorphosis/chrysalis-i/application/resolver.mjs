@@ -18,6 +18,7 @@ export function createResolver({ storage, registry, commands, authorize = () => 
         // An expired handle may still be retained by its caller.
         // Release the authored wire template and its original Property payloads.
         slot.owner.capture = undefined;
+        slot.owner.route = undefined;
       });
   }
   async function load(slot, seed) {
@@ -75,6 +76,7 @@ export function createResolver({ storage, registry, commands, authorize = () => 
           canUndo: owner.history.canUndo,
           canRedo: owner.history.canRedo,
         }),
+        move: (args, revision) => runtime.move(root, args, revision),
         save: () => save(slot),
         permits: (action) => {
           check();
@@ -165,9 +167,37 @@ export function createResolver({ storage, registry, commands, authorize = () => 
       },
       route(id) {
         check();
-        return structuredClone(owner.routes.get(id));
+        return structuredClone(owner.route(id));
       },
       editor,
+      moveChild(parent, role, child, index) {
+        check();
+        if (parent.owner !== root.owner || child.owner !== root.owner)
+          throw refusal('forbidden', 'Foreign structural target');
+        return dispatch(
+          root,
+          commandKey('move'),
+          { parent: parent.id, role, child: child.id, index },
+          { epoch: owner.epoch, revision: owner.head.revision },
+        );
+      },
+      parent(ref) {
+        check();
+        return runtime.parent(ref);
+      },
+      settings(ref) {
+        check();
+        return runtime.settings(ref);
+      },
+      subscribeStructure(ref, changed, failed) {
+        check();
+        const off = runtime.subscribeStructure(ref, changed, failed);
+        cleanup.add(off);
+        return () => {
+          cleanup.delete(off);
+          off();
+        };
+      },
       type(ref) {
         check();
         return runtime.type(ref);
@@ -258,6 +288,6 @@ export function createResolver({ storage, registry, commands, authorize = () => 
   return Object.freeze({
     open: acquire,
     create: (key, options = {}) =>
-      acquire(key, { ...options, seed: newDocument(undefined, options.text) }),
+      acquire(key, { ...options, seed: options.seed ?? newDocument(undefined, options.text) }),
   });
 }

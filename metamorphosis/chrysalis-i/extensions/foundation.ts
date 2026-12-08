@@ -1,3 +1,4 @@
+import { membership, sequence } from './topology.ts';
 import type { Block, BlockType, Graph, Ref, Registry, Role } from '../sdk.ts';
 
 export const types = Object.freeze({
@@ -41,7 +42,8 @@ export function installFoundation(registry: Registry) {
     },
     {
       key: types.document,
-      capabilities: ['owner.root', 'document'],
+      capabilities: ['owner.root', 'document', 'composition.host'],
+      navigation: sequence('content'),
       roles: [
         object('opens', 'reference', 'application'),
         subject('content', 'owned', 'document.content', 1),
@@ -50,7 +52,7 @@ export function installFoundation(registry: Registry) {
     {
       key: types.text,
       capabilities: ['standoff.text', 'document.content'],
-      roles: [object('content', 'owned', 'document', 1, 1)],
+      roles: membership(),
     },
   ];
   registry.install({

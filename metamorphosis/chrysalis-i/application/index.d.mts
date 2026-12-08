@@ -1,4 +1,15 @@
-import type { Command, EditOrigin, Editor, Receipt, Ref, Registry, Work } from '../sdk.ts';
+import type {
+  RelationshipChange,
+  Move,
+  Topology,
+  Command,
+  EditOrigin,
+  Editor,
+  Receipt,
+  Ref,
+  Registry,
+  Work,
+} from '../sdk.ts';
 import type { AnySchema } from 'ajv';
 
 export interface StoredFile {
@@ -20,7 +31,7 @@ export interface Version {
 export interface SavedReceipt extends Receipt {
   durability: string;
 }
-export type Grant = 'save' | 'history' | 'edit';
+export type Grant = 'structure' | 'save' | 'history' | 'edit';
 export interface CommandState {
   readonly target: Ref;
   readonly revision: number;
@@ -35,6 +46,7 @@ type CommandMetadata = {
 export type CommandDefinition<A extends object> = CommandMetadata &
   (
     | { action: 'edit'; prepare(args: A): Exclude<Command, { kind: 'undo' | 'redo' }> }
+    | { action: 'structure'; prepare(args: A): Move & { kind: 'move' } }
     | { action: 'history'; prepare(args: A): Extract<Command, { kind: 'undo' | 'redo' }> }
     | { action: 'save'; prepare(args: A): { kind: 'save' } }
   );
@@ -50,10 +62,17 @@ export interface CommandRegistry {
   register<A extends object>(definition: CommandDefinition<A>): void;
 }
 export function commandRegistry(): CommandRegistry;
+export function installMoveCommand(commands: CommandRegistry): void;
 export function installCommands(commands: CommandRegistry): void;
-export function commandKey(kind: Command['kind'] | 'save'): string;
+export function commandKey(kind: Command['kind'] | 'move' | 'save'): string;
 export function argumentsOf(properties?: Record<string, AnySchema>): AnySchema;
-export interface Resource {
+export interface Resource extends Topology {
+  moveChild(parent: Ref, role: string, child: Ref, index: number): Receipt;
+  subscribeStructure(
+    ref: Ref,
+    changed: (event: RelationshipChange) => void,
+    failed?: (reason: unknown) => void,
+  ): () => void;
   readonly closed: boolean;
   readonly key: string;
   readonly owner: string;
@@ -93,6 +112,7 @@ export interface Resource {
   close(options?: { discard?: boolean }): void;
 }
 export interface OpenOptions {
+  seed?: object;
   ref?: Ref;
   signal?: AbortSignal;
   actor?: unknown;
@@ -176,3 +196,43 @@ export function installEditorApplication<H>(
     mount(resource: Resource, target: Ref, surface: H): () => void;
   },
 ): void;
+
+export interface WireBlock {
+  id: string;
+  type: string;
+  rev: number;
+  data: Record<string, unknown>;
+  properties: unknown[];
+}
+export interface WireRelation {
+  id: string;
+  kind: 'owned' | 'reference';
+  role: string;
+  subject: string;
+  object: Ref;
+  order: number;
+}
+export function newDocument(
+  owner?: string,
+  text?: string,
+): {
+  format: 'mutable.chrysalis';
+  schema: 1;
+  kind: 'document';
+  owner: string;
+  root: string;
+  rev: number;
+  blocks: WireBlock[];
+  relations: WireRelation[];
+  standoff: unknown[];
+};
+export function makeBlock(id: string, type: string, data?: Record<string, unknown>): WireBlock;
+export function relation(
+  id: string,
+  kind: WireRelation['kind'],
+  role: string,
+  subject: string,
+  owner: string,
+  target: string,
+  order?: number,
+): WireRelation;

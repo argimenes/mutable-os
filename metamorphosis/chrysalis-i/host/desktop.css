@@ -178,3 +178,51 @@ dialog::backdrop {
 ::highlight(trial-blue) {
   text-decoration: underline 2px #245695;
 }
+.composite {
+  margin: 0.65rem 0;
+  border: 1px solid #c1cfc7;
+  padding: 0.65rem;
+  border-radius: 5px;
+}
+.composite h3 {
+  margin: 0 0 0.45rem;
+  font-size: 1rem;
+}
+.composite .flow {
+  min-height: 2.5rem;
+  font-size: 1rem;
+}
+.composite .tools {
+  gap: 0.2rem;
+}
+.composite .tools button {
+  padding: 0.15rem 0.35rem;
+}
+.composite aside:has(ul:empty),
+.composite output:empty {
+  display: none;
+}
+.margin-lanes,
+.grid-cells {
+  display: grid;
+  gap: 0.5rem;
+}
+.margin-lanes {
+  grid-template-columns: minmax(7rem, 1fr) minmax(9rem, 1.5fr) minmax(7rem, 1fr);
+  overflow-x: auto;
+}
+.grid-cells > div,
+.margin-lanes > section {
+  padding: 0.4rem;
+  background: #f3f5f0;
+  min-width: 0;
+}
+.composite [aria-pressed='true'] {
+  background: #275348;
+  color: white;
+}
+.composite blockquote {
+  border-inline-start: 3px solid #688577;
+  margin: 0.6rem 0;
+  padding-inline-start: 0.7rem;
+}

@@ -8,7 +8,10 @@
     "./html": "./html.ts",
     "./foundation/html": "./extensions/foundation-html.ts",
     "./application": "./application/index.mjs",
-    "./folder": "./host/folder.mjs"
+    "./folder": "./host/folder.mjs",
+    "./navigation": "./navigation.ts",
+    "./topology": "./extensions/topology.ts",
+    "./topology/html": "./extensions/topology-html.ts"
   },
   "scripts": {
     "check": "tsc -p tsconfig.json",
@@ -19,6 +22,7 @@
     "test:browser": "npm run build && node test/browser.mjs",
     "build:i2": "node host/build.mjs",
     "start:i2": "npm run build:i2 && node host/server.mjs",
+    "test:i3:browser": "npm run build:i2 && node test/i2-browser.mjs --topology",
     "test:i2:browser": "npm run build:i2 && node test/i2-browser.mjs"
   },
   "dependencies": {
