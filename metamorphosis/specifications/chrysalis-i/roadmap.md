@@ -29,3 +29,5 @@ A contract's first caller determines when it must exist. I1 needs a replace port
 At each gate record the tested revision, fixtures, machine, observations and exceptions beside the relevant CI, CX, DS and CC records. A failed invariant reopens the contract before enlarging scope. Keep dated historical reports intact. The [review entry](README.md) lists the architectural recommendations awaiting disposition.
 
 **Deferred contract CI-F30.** Managed Text Ranges and Text Layers have an SDK and mutation contract for review. Full construction, a durable binding format and a general projection engine are outside the current increments. [Acceptance trace and persistence choice](text-layers.md)
+
+**CI-F31/F32 · contract extension only.** The four future SDK witnesses are an illuminated initial, an SVG symbol, language token colouring and an independent diagnostic layer. Full implementation, Initialo integration and CX15/CX16 qualification are deferred. None is a prerequisite for Chrysalis I.1 construction authorisation. [Future qualification](experiments.md)

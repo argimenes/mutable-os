@@ -1,5 +1,9 @@
 # Metamorphosis file changelog
 
+## Standoff character rendering and syntax highlighting
+
+Added CI-F31/F32 to the existing Chrysalis Standoff SDK, Type Atlas and rendering contracts. Recorded historical Mutable witnesses, first-applicable substitution, revision-qualified token patches and four future qualification scenarios under CX15/CX16. [Contract summary](specifications/chrysalis-i/README.md)
+
 ## Managed Text Ranges and Text Layers
 
 Specified CI-F30, registered extension cases, scoped bulk operations and reversible canonical participation. Linked the [contract](specifications/chrysalis-i/text-layers.md) to the SDK, transaction protocol, roadmap, passports and review registers. Implementation remains deferred.

@@ -23,6 +23,8 @@ baseline: 408315f035748c13d7d3e9a6427a72b02354c060
 
 ## Review package
 
+**Contract addition · character rendering and ephemeral syntax highlighting.** A registered Standoff type may supply the inline glyph. The first applicable provider in application order wins; augmentations can still draw alongside it. Language extensions can analyse authoritative text headlessly and patch their own compact token layers. Both contracts and their four qualification scenarios are deferred from I.1 construction. [Standoff SDK](sdk.md#glyph-substitution) · [Syntax layers](sdk.md#syntax-layers) · [Rendering and invalidation](algorithms.md#glyph-damage)
+
 **Contract addition · managed Text Ranges and Text Layers.** Follow an autocomplete delimiter from client-only text to authored punctuation and back through Undo. The contract also covers generated labels, point markers and future projections. Implementation is deferred. [Specification and worked trace](text-layers.md)
 
 | Pass and artefact | What the reviewer can inspect |
@@ -35,7 +37,7 @@ baseline: 408315f035748c13d7d3e9a6427a72b02354c060
 | F · [Persistence](persistence.md) | Linked Workspace and Document examples, JSON Schema, file binding, conditional replacement, migrations and restart cases |
 | G · [Algorithms and cadences](algorithms.md) | Cell sequence alternatives, units, boundary indexes, reflow, stable lanes, cost and trust boundaries |
 | H · [Interaction sequences](sequences.md) | Thirty end-to-end sequence diagrams, failure-path pseudocode and gesture semantics |
-| I · [Experimental register](experiments.md) | Fourteen experiments with candidates, discriminating experiments and decision criteria; repeatable instrumentation and provisional performance budgets |
+| I · [Experimental register](experiments.md) | Sixteen experiments with candidates, discriminating experiments and decision criteria; repeatable instrumentation and provisional performance budgets |
 | J · [Incremental roadmap](roadmap.md) | Dependencies, risks, qualification gates and separate product, architecture and extension demonstrations |
 
 For a short review, read the worked replacement in E, inspect those same two files in F, then challenge the five decisions at the end of this page.

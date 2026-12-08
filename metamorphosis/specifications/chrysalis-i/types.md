@@ -160,3 +160,43 @@ Visual containment confers neither write permission nor deletion rights. Closing
 **Structural segment policy for review.** A split in one Document leaves intact segments on their side and rebases right offsets. For a crossing range retain the left Segment ID and allocate a right Segment ID under the same Property. A point on the split goes left for before affinity and right for after. Merge translates right anchors by the previous left length and keeps distinct IDs. Deleting a Block removes only its segments and applies the final-segment rule in E. Undo restores all IDs and order. For a future transfer of one Block in a multi-Block assertion, require an explicit disposition: detach moved segments, or create a separately identified destination assertion with provenance for the transferred subset. Prevent a single Document-owned Property from spanning two owners. Decide atomicity and cross-file recovery before offering that operation.
 
 **Alternative displayed text.** In this slice editable clients share scalar source coordinates. A future normalised, redacted or expanded projection needs a revision-qualified source↔display map that returns exact, ambiguous or unmappable positions, including many-to-one and hidden spans. Resolve edits against verified source intervals or offer read-only display. A display Cell ordinal or a visible glyph alone cannot identify authored text. No general projection engine is required.
+
+<a id="glyph-units"></a>
+## Character rendering units and token batches
+
+**CI-F31/F32 · contract only.** A Text Layer supplies characters; a Standoff layer supplies effects on anchored characters or gaps. A substitutive Standoff effect supplies the visible glyph for an existing rendering unit. For example, an illuminated “A” still contributes exactly the same scalar to Document.text. None of these roles requires a separate rendering surface per layer.
+
+```ts
+type GlyphAddress =
+  | { kind: "source"; block: BlockRef; revision: Version; range: Range }
+  | { kind: "contribution"; block: BlockRef; id: TextRangeId; generation: number;
+      range: Range } // local scalar offsets in this Managed Text Range
+
+interface GlyphUnit {
+  address: GlyphAddress
+  text: string                         // exact logical slice
+  kind: "scalar" | "grapheme" | "run"
+  caretGaps: readonly number[]         // permitted local scalar gaps, including both ends
+  direction: "ltr" | "rtl"
+}
+interface GlyphMetrics { advance: number; ascent: number; descent: number }
+type GlyphGraphic =
+  | { kind: "asset"; key: string }     // editor-resolvable image or existing SVG asset
+  | { kind: "svg"; markup: string }    // inert visual fragment accepted by the host
+interface GlyphProduct {
+  graphic: GlyphGraphic
+  metrics: GlyphMetrics
+  caretAdvances?: readonly number[]    // inline-axis offsets paired with caretGaps
+}
+interface TokenBatch {
+  base: number                         // Block-local scalar gap of this group
+  starts: Uint32Array                  // inclusive scalar gaps relative to base
+  ends: Uint32Array                    // exclusive gaps relative to base
+  classes: Uint16Array                 // indices into the extension's class table
+  classTable: readonly string[]
+}
+```
+
+A renderer can bind an image or SVG in the mounted Cell or run while retaining the logical address in the editor's occurrence-local map. A unit stays within one exact source or contribution address. A multi-character run requires a verified hit/caret map and shaping-safe edges; otherwise keep native shaping. A source property can follow its verified displayed fragments. A contribution-local effect binds to its range ID and generation. No guessed mapping from a generated label to adjacent authored text is permitted. A zero-width marker may paint an annotation at a gap; substituting a glyph requires a nonempty unit.
+
+TokenBatch is a compact illustrative transport at the sizes qualified by the slice. A producer may lend equivalent read-only buffers, with explicit ownership until replacement/disposal. Validate equal column lengths, class bounds, sorted starts and checked scalar extents once on admission. A UTF-16 or byte-based parser converts against the analysed text revision before publication. Diagnostic ranges can overlap lexical ranges. Use the existing point form for gap-only diagnostics. Token classes, parser trees, SVG products and glyph caches are derived state, outside the native file schema.

@@ -56,7 +56,9 @@ interface BoundaryPolicy {
 interface StandoffType extends Definition {
   target: "standoff.text"
   boundary: BoundaryPolicy
-  render?(port: RenderPort): RenderBinding
+  render?(port: RenderPort): RenderBinding     // augmentative effects
+  substitute?(context: GlyphContext): GlyphOffer
+  substitutionUnit?: "scalar" | "grapheme" | { kind: "segmentRun"; maxScalars: number }
   interaction?: InteractionContribution
   anchorKinds: readonly ("range" | "point")[]
   invalidates: readonly Damage[]
@@ -136,9 +138,11 @@ interface RenderPort {
   lines(): readonly VisualLine[]
   lane(slice: RenderSlice): number | "pending"
   overlay(layer: "annotation" | "supplement"): OwnedDrawing
+  styleRuns(batch: TokenBatch, visibleRows: readonly number[], styles: ReadonlyMap<string, PresentationEffect>): void
   invalidate(damage: Damage): void
 }
 type RenderBatch =
+  | { kind: "tokens"; block: BlockRef; batch: TokenBatch; indices: readonly number[]; clip: Range; layout: number }
   | { kind: "segments"; visible: readonly RenderSlice[] }
   | { kind: "bulk"; type: TypeKey; block: BlockRef; anchors: readonly Anchor[];
       indices: readonly number[]; clip: Range; layout: number }
@@ -182,11 +186,16 @@ InteractionContext supplies event kind, active client/mode, target Property, mat
 
 ```ts
 type LayerSource = { key: string } & (
+  | { kind: "managed"; block: BlockRef; id: TextRangeId; generation: number; anchors: readonly Anchor[] }
   | { kind: "ranges"; block: BlockRef; anchors: readonly Anchor[] }
+  | { kind: "tokens"; block: BlockRef; batch: TokenBatch }
   | { kind: "references"; properties: readonly PropertyId[]; segments: readonly SegmentId[] })
 type Stamp = { document: OwnerId; epoch: string; revisions: ReadonlyMap<BlockId, Rev>;
                queryGeneration: number; layoutGeneration?: number }
 interface Layer {
+  readonly version: number
+  patch(groups: { remove: readonly string[]; put: readonly LayerSource[] },
+        expectedLayerVersion: number, stamp: Stamp): Result<void>
   replace(sources: readonly LayerSource[], stamp: Stamp): Result<void>
   add(sources: readonly LayerSource[], stamp: Stamp): Result<void>
   remove(keys: readonly string[]): void
@@ -201,3 +210,44 @@ The runtime creates an opaque feature-owned lease for a registered type, a Docum
 Policies: track a committed splice map; invalidate on source edit; rerun the originating query with cancellation; follow durable Property/Segment IDs by resolving current anchors; or regenerate from layout on a fresh generation. A deleted target drops its effect without deleting unrelated groups. A delayed producer must prove current scope, epoch, source revisions, query generation and (for layout) live layout generation before publication. Compact arrays and ID groups are sufficient. A feature may lazily materialise only visible decorations through editor.decorations / editor.temporaryRanges. Layer operations never emit a durable mutation, dirty transition, authored Undo entry or saved record. A line extension may use the same surface and cached lines directly without creating one Property per line.
 
 **Managed Text Ranges.** Text-producing extensions use a scoped Text Layer. A registered range can change its text, placement, style, visibility, interaction and canonical participation while keeping its ID. Layer leases and bulk notifications can reuse the collection machinery above. [Typed contracts, extension cases and semantic handoff](text-layers.md)
+
+<a id="glyph-substitution"></a>
+## Opt-in character substitution
+
+The default path emits native shaped text. The existing render hook can contribute styles, brackets or underlines to the resulting run. An optional **substitute** function lives on the registered StandoffType implementation. The default offer unit is a grapheme. A type can request an independently shapeable scalar or its whole anchored text segment up to a declared finite bound. Reject an overlong or unmappable unit before calling the hook. A managed layer source addresses scalar gaps inside the named Text Range. Check its generation and client/session visibility at admission and delivery. Disposing or revising the range invalidates that source; promoting it requires a verified mapping before the effect may bind to canonical coordinates. A durable Standoff segment continues to target Document text only. The type author owns asset selection and generation; the editor owns the inline host, input addressing, measurements and cleanup. A Standoff type can implement both hooks. [Rendering-unit types](types.md#glyph-units)
+
+```ts
+interface GlyphContext {
+  unit: Readonly<GlyphUnit>
+  property: Readonly<StandoffHeader>
+  segment: { id: SegmentId | string; address: GlyphAddress } // full matching segment
+  client: ClientId
+  presentation: { fontKey: string; emPx: number; scale: number; theme: string }
+  providerGeneration: number
+}
+type GlyphOffer = { kind: "decline" } | {
+  kind: "offer"
+  key: string                         // all generator-specific input dependencies
+  estimate: GlyphMetrics
+  obtain(signal: AbortSignal): GlyphProduct | Promise<GlyphProduct>
+}
+```
+
+**First in, best dressed.** For the same unit, traverse eligible Properties in their established logical application order. Disabled, hidden, non-covering or withdrawn contributions are ineligible. The cheap substitute hook may decline. The first offer reserves the unit; only then obtain or reuse its product. Display native text while a reserved offer is pending. An unavailable asset, failed generation, invalid mapping or unusable product counts as a decline for that input key; continue to the next candidate. With no usable offer, retain native text. Ignore late completions for revoked reservations. Removing the winner re-evaluates the affected unit. All applicable augmentative effects remain eligible. The gateway's **input** priority never enters this visual decision.
+
+Use the Document's authored Property order across Blocks/segments and its restored slots on Undo/reopen. A Property covering a unit by two segments gets one turn, with the first matching segment in its authored order. For ephemeral substitutions, preserve an application slot when the scoped contribution is applied. Proposed mixed-scope convention: seed the session with the saved authored order; interleave subsequent applications in accepted application order, filtering by visibility in each client. Reserve a bulk producer's slot when its request is admitted and preserve declared item order within the batch; refresh of an existing binding keeps its slot. A newly restored client reads this order from logical state. It never assigns slots from mount, viewport, DOM traversal, provider readiness or animation-frame callbacks. Undo restores the original relative slot. This is ordering metadata for active substitution claims; it imposes no new durable renderer priority setting.
+
+**Bounded run conflicts.** Resolve intersecting offers in application order over the logical shaping neighbourhood, including candidates that start before the viewport. An accepted offer claims its whole unit. A later offer may claim an uncovered, independently shapeable unit or decline. Never split an accepted grapheme or slice an SVG to manufacture interior caret stops. Limit eligibility and preparation to the demanded units and their bounded shaping dependencies. Native text continues across a run boundary where splitting would change Arabic joining, a ligature or grapheme segmentation and the renderer cannot preserve the mapping. [Cadence and host obligations](algorithms.md#glyph-damage)
+
+**Historical witness · AS-IS.** At Mutable revision `1eceb09fd8c93b817ae28ac11cc27e5bdf9d1555`, InitialisController registers a character-surface callback, acquires an InitialisService lease and disposes it on abort. Its apply command checks for one supported uppercase Latin character and rejects overlapping or adjacent character surfaces. InitialisService shares work and releases cached bitmaps/URLs. The character-surface tests exercise failed and late results. Chrysalis can reuse these behavioural lessons while permitting competing registered substitutions. The brief calls the example generator *Initialo*; the witness in this checkout is named *Initialis*. [Controller](../../../src/features/initialis/controller.ts) · [Generator and cache](../../../src/features/initialis/service.ts) · [Surface tests](../../../src/rendering/character-surface.test.tsx)
+
+<a id="syntax-layers"></a>
+## Language highlighting through an ephemeral layer
+
+A registered language extension acquires a read-only, revision-qualified Text Block and subscribes to its committed text deltas. It can analyse in Node or a worker with zero Cells, DOM nodes or geometry. Its tokeniser/parser owns checkpoints, grammar versions, embedded-language dispatch and class/style mapping. A separately leased diagnostic layer can draw a wave or mark a point. Neither needs a new editing command or a language branch in the editor.
+
+For example, a group with base zero can supply `starts=[0,4], ends=[3,5], classes=[0,1], classTable=["keyword","identifier"]` for “let x”. Strings, numeric literals, comments, operators, type and function names, embedded regions and error categories are additional extension-defined classes. RenderBinding receives the admitted columns and indices of intersecting visible rows. styleRuns applies the registered effects to shaped runs; overlay decorations use the existing geometry and layers. No object, subscription or SVG path per token is required. Distinct scopes can hide the lexical or diagnostic layer while durable annotations and other ephemeral layers continue to render.
+
+**Patch contract.** Full analysis supplies a single layer.replace. Incremental analysis submits one layer.patch containing just retired and replacement group keys, at one expected layer version and source Stamp. Replacing a key swaps its complete group; an empty replacement can retire the final tokens in a region. Reject duplicate or contradictory keys and invalid rows before publishing. Groups may cover stable parser chunks or another partition chosen by the extension. Include old groups whose tokens straddle the changed region and their full new extents. Range filtering uses base plus local gaps. Rows can be retained by sharing their buffers under a new verified base. One validated swap produces one coalesced notification per affected subscribed presentation. This avoids a full layer rebuild and transiently doubled or missing tokens. Check the source epoch, Block revision, query/grammar generation, layer version and lease at installation; superseded work is cancelled or discarded. Disposal releases batch buffers, parser subscriptions and outstanding jobs.
+
+The analyser subscribes to text deltas for its enabled target Blocks. Selection changes, painting and layout-only revisions do not trigger parsing. Schedule full parses outside the synchronous input turn, coalesce superseded jobs and leave immediate caret feedback to the editor. After a splice, the host supplies before/after coordinates and a logical position map. Unchanged groups may share compact storage with a translated base when the extension proves their parser state remains valid. Mark uncertain coverage stale immediately and suppress it from current results. A whole-Block parser can invalidate all its groups by generation, then replace them in one publication. An incremental parser can restart at an earlier safe checkpoint, reanalyse until both parser state and mapped boundaries converge, and retain verified suffix groups. If a newly opened multiline comment never closes, reanalysis can extend to the end of the Block. An async result for an intervening older edit cannot certify any newer coverage. The editor never decides where a language is lexically stable. Publishing or hiding either layer changes no text, durable Property, saved generation, dirty indicator or authored history.
