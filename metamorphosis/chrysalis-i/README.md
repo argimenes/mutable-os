@@ -1,4 +1,8 @@
-# Chrysalis I · I1 trial
+# Chrysalis I
+
+**I2 · Usable Application and Persistence.** Start the offline Workspace, open two Windows on a Document, save and restart. [Launch instructions, acceptance journey and source guide](I2.md)
+
+## I1 trial
 
 **Working trial for source review.** Open the editor, select “marginal note”, replace it with “Z” and press Undo. Red follows the replacement. Blue stays with its surviving text. The two ranges are Document records and the native highlighted runs are their presentation. The opening fixture creates both ranges through ordinary undoable SDK commands. Reload starts a fresh in-memory session. [Open the trial in Atlas](html/i1.html) · [Source audit and results](REVIEW.md)
 

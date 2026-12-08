@@ -1,6 +1,6 @@
 # Specification coverage
 
-**Chrysalis planning.** I1 is complete. The revised I1–I9 plan uses bilateral contract qualification at every new provider boundary. [Per-requirement allocations](../specifications/chrysalis-i/allocation.md) · [Capability Ledger](../atlas/capability-ledger.md) · [I2 review gate](../specifications/chrysalis-i/i2-brief.md)
+**Chrysalis planning.** I1 is complete. I2 now has a runnable local-folder host and a verified cold-restart journey. The revised I1–I9 plan uses bilateral contract qualification at every new provider boundary. [Per-requirement allocations](../specifications/chrysalis-i/allocation.md) · [Capability Ledger](../atlas/capability-ledger.md) · [I2 construction evidence](../chrysalis-i/I2.md)
 
 **I1-D · qualified foundation.** DS03/04/07 and PROP/RANGE/TX use compact splices with explicit referent exceptions. OCC qualifies native endpoints and inspector demand in two presentations. [Requirements](../specifications/chrysalis-i/requirements.md) · [Evidence and reading order](../chrysalis-i/DELTA-AND-ANCHORAGE.md)
 

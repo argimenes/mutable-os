@@ -17,6 +17,7 @@ export function bindInput(
   editor: Editor,
   report: (error: string) => void,
   refreshRanges: () => void,
+  clipboard?: Pick<Clipboard, 'readText' | 'writeText'>,
 ) {
   const events = new AbortController();
   const options = { signal: events.signal };
@@ -25,6 +26,24 @@ export function bindInput(
     draft: SelectionUnits | undefined;
   let local = false,
     live = true;
+  const occurrence = {};
+  let typingGroup = {};
+  let clipboardGeneration = 0;
+  const breakTyping = () => {
+    typingGroup = {};
+    clipboardGeneration++;
+  };
+  for (const name of ['blur', 'pointerdown', 'compositionstart', 'copy', 'cut', 'paste'])
+    surface.addEventListener(name, breakTyping, options);
+  function history(kind: 'undo' | 'redo') {
+    breakTyping();
+    try {
+      const receipt = editor.dispatch({ kind }, editor.revision, { occurrence });
+      if (receipt.selection) select(...receipt.selection);
+    } catch (error) {
+      report(String(error));
+    }
+  }
   function offset(container: Node | null, unit: number) {
     if (container === node) return unit;
     if (container === surface) return unit ? node.length : 0;
@@ -49,12 +68,20 @@ export function bindInput(
       return;
     selection?.setBaseAndExtent(node, anchor, node, head);
   }
-  function replace(a: number, b: number, text: string, base = editor.revision) {
+  function replace(a: number, b: number, text: string, base = editor.revision, typing = false) {
+    if (!typing) breakTyping();
+    const before = selection();
     local = true;
     try {
       editor.dispatch(
         { kind: 'replace', start: editor.scalarAt(a), end: editor.scalarAt(b), text },
         base,
+        {
+          occurrence,
+          typingGroup: typing ? typingGroup : undefined,
+          before: before && [before.anchor, before.head],
+          after: [a + text.length, a + text.length],
+        },
       );
       select(a + text.length, a + text.length);
     } catch (error) {
@@ -97,7 +124,7 @@ export function bindInput(
     'beforeinput',
     (event) => {
       const e = event as InputEvent;
-      if (composing && e.isComposing) return;
+      if (e.defaultPrevented || (composing && e.isComposing)) return;
       e.preventDefault();
       const range = e.getTargetRanges()[0];
       let bounds = range
@@ -129,7 +156,14 @@ export function bindInput(
       switch (e.inputType) {
         case 'insertText':
         case 'insertReplacementText':
-          if (e.data !== null) replace(bounds[0], bounds[1], e.data);
+          if (e.data !== null)
+            replace(
+              bounds[0],
+              bounds[1],
+              e.data,
+              editor.revision,
+              e.inputType === 'insertText' && bounds[0] === bounds[1],
+            );
           break;
         case 'insertParagraph':
         case 'insertLineBreak':
@@ -137,10 +171,7 @@ export function bindInput(
           break;
         case 'historyUndo':
         case 'historyRedo':
-          editor.dispatch(
-            { kind: e.inputType === 'historyUndo' ? 'undo' : 'redo' },
-            editor.revision,
-          );
+          history(e.inputType === 'historyUndo' ? 'undo' : 'redo');
           break;
         default:
           if (e.inputType.startsWith('delete')) replace(bounds[0], bounds[1], '');
@@ -160,19 +191,89 @@ export function bindInput(
   surface.addEventListener(
     'keydown',
     (e) => {
+      if (e.defaultPrevented) return;
+      if (e.ctrlKey || e.metaKey || /^(Arrow|Home|End|Page|Tab|Escape)/.test(e.key)) breakTyping();
       if (composing || e.isComposing || !(e.ctrlKey || e.metaKey) || e.key.toLowerCase() !== 'z')
         return;
       e.preventDefault();
-      editor.dispatch({ kind: e.shiftKey ? 'redo' : 'undo' }, editor.revision);
+      history(e.shiftKey ? 'redo' : 'undo');
+    },
+    options,
+  );
+  surface.addEventListener(
+    'copy',
+    (e) => {
+      if (e.defaultPrevented || composing || !e.clipboardData) return;
+      const b = selected();
+      if (!b || b[0] === b[1]) return;
+      try {
+        e.clipboardData.setData('text/plain', node.substringData(b[0], b[1] - b[0]));
+        e.preventDefault();
+      } catch (error) {
+        report(String(error));
+      }
+    },
+    options,
+  );
+  async function transfer(kind: 'cut' | 'paste', bounds: readonly [number, number]) {
+    if (!clipboard) return;
+    const base = editor.revision,
+      generation = clipboardGeneration,
+      source = selection();
+    if (!source) return;
+    try {
+      const text = kind === 'paste' ? await clipboard.readText() : '';
+      if (kind === 'cut')
+        await clipboard.writeText(node.substringData(bounds[0], bounds[1] - bounds[0]));
+      if (
+        !live ||
+        composing ||
+        generation !== clipboardGeneration ||
+        editor.revision !== base ||
+        surface.ownerDocument.activeElement !== surface
+      )
+        return;
+      const current = selection();
+      if (current?.anchor === source.anchor && current.head === source.head)
+        replace(...bounds, text.replace(/\r\n?/g, '\n'), base);
+    } catch (error) {
+      if (live && generation === clipboardGeneration) report(String(error));
+    }
+  }
+  surface.addEventListener(
+    'cut',
+    (e) => {
+      if (e.defaultPrevented) return;
+      e.preventDefault();
+      const b = selected();
+      if (!b || b[0] === b[1] || composing) return;
+      if (clipboard && (e.isTrusted || !e.clipboardData)) {
+        void transfer('cut', b);
+        return;
+      }
+      if (!e.clipboardData) return;
+      try {
+        e.clipboardData.setData('text/plain', node.substringData(b[0], b[1] - b[0]));
+        replace(...b, '');
+      } catch (error) {
+        report(String(error));
+      }
     },
     options,
   );
   surface.addEventListener(
     'paste',
     (e) => {
+      if (e.defaultPrevented) return;
       e.preventDefault();
       const b = selected();
-      if (b && !composing && e.clipboardData) replace(...b, e.clipboardData.getData('text/plain'));
+      if (!b || composing) return;
+      if (!e.clipboardData) {
+        void transfer('paste', b);
+        return;
+      }
+      if (e.clipboardData.types.includes('text/plain'))
+        replace(...b, e.clipboardData.getData('text/plain').replace(/\r\n?/g, '\n'));
     },
     options,
   );
@@ -203,6 +304,7 @@ export function bindInput(
   return {
     apply,
     selected,
+    history,
     get composing() {
       return composing;
     },

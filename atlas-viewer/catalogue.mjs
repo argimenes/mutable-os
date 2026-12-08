@@ -106,7 +106,7 @@ markdown.renderer.rules.fence = (tokens, i, ...rest) => {
 async function listMarkdown(dir) {
   const files = [];
   for (const entry of await fs.readdir(dir, { withFileTypes: true })) {
-    if (entry.name.startsWith('.') || entry.isSymbolicLink()) continue;
+    if (entry.name.startsWith('.') || entry.isSymbolicLink() || entry.name === 'node_modules' || entry.name === 'dist') continue;
     const target = path.join(dir, entry.name);
     if (entry.isDirectory()) files.push(...(await listMarkdown(target)));
     else if (entry.isFile() && entry.name.endsWith('.md')) files.push(target);

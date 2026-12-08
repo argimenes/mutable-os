@@ -16,6 +16,7 @@ interface Node {
   ref: Ref;
   def: BlockType;
   text?: string;
+  marks?: Block['marks'];
   editor?: Editor;
   parent?: Node;
   outgoing: Map<string, Ref[]>;
@@ -53,7 +54,11 @@ function validateForest(nodes: Iterable<Node>) {
     for (const item of path) ready.add(item);
   }
 }
-export function createRuntime(registry: Registry, graph: Graph): Runtime {
+export function createRuntime(
+  registry: Registry,
+  graph: Graph,
+  baseline: { revision?: number; unsaved?: boolean; historyLimit?: number } = {},
+): Runtime {
   const nodes = new Map<string, Node>(),
     writers = new Map<string, DocumentWriter>();
   const roots = new Set<string>();
@@ -116,6 +121,7 @@ export function createRuntime(registry: Registry, graph: Graph): Runtime {
       ref: Object.freeze({ owner, id }),
       def,
       text,
+      marks: block.marks,
       outgoing: new Map(),
       counts: new Map(),
     });
@@ -140,12 +146,14 @@ export function createRuntime(registry: Registry, graph: Graph): Runtime {
     if (node.text === undefined) continue;
     let writer = writers.get(node.ref.owner);
     if (!writer) {
-      writer = new DocumentWriter(registry, work, detail);
+      writer = new DocumentWriter(registry, work, detail, baseline);
       writers.set(node.ref.owner, writer);
     }
-    node.editor = writer.bind(node.ref, node.text);
+    node.editor = writer.bind(node.ref, node.text, node.marks);
+    delete node.marks;
     delete node.text;
   }
+  for (const writer of writers.values()) writer.finishAdmission();
   return Object.freeze<Runtime>({
     type: (ref) => lookup(ref).def.key,
     targets: (ref, name) => [...(lookup(ref).outgoing.get(name) ?? [])],
@@ -153,6 +161,11 @@ export function createRuntime(registry: Registry, graph: Graph): Runtime {
       const editor = lookup(ref).editor;
       if (!editor) throw Error('target lacks text capability');
       return editor;
+    },
+    history(ref) {
+      const writer = writers.get(lookup(ref).ref.owner);
+      if (!writer) throw Error('owner lacks text history');
+      return writer.history;
     },
     diagnostics: () => ({ ...detail }),
     work: () => ({ ...work }),

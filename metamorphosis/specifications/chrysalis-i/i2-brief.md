@@ -1,11 +1,11 @@
 ---
 id: CHR-I2-BRIEF
 model: TO-BE
-status: awaiting-review
+status: approved-for-construction
 ---
-# I2 implementation brief for review
+# I2 approved implementation brief
 
-**TO-BE · 8 December 2026 · awaiting review and separate construction authorisation.** Deliver a usable offline application in which a person can open an annotated Document, edit it in a Window, save it to its opened filename, quit, and recover both its contents and the separately saved Workspace. A headless application can resolve, edit and save that same owner. [Roadmap](roadmap.md) · [Full allocation](allocation.md)
+**TO-BE · 8 December 2026 · reviewed and authorised for construction. See the [working application and I2 qualification record](../../chrysalis-i/I2.md).** Deliver a usable offline application in which a person can open an annotated Document, edit it in a Window, save it to its opened filename, quit, and recover both its contents and the separately saved Workspace. A headless application can resolve, edit and save that same owner. [Roadmap](roadmap.md) · [Full allocation](allocation.md)
 
 ## Starting point and boundary
 

@@ -7,7 +7,15 @@ export interface MarkStyle {
   type: AnnotationType;
   highlight: string;
 }
-export function mountText(port: ViewPort, styles: readonly MarkStyle[] = port.markStyles()) {
+export interface TextViewOptions {
+  showOwnerStatus?: boolean;
+  clipboard?: Pick<Clipboard, 'readText' | 'writeText'>;
+}
+export function mountText(
+  port: ViewPort,
+  styles: readonly MarkStyle[] = port.markStyles(),
+  options: TextViewOptions = {},
+) {
   const editor = port.editor(),
     initial = editor.read();
   const article = document.createElement('section');
@@ -87,6 +95,7 @@ export function mountText(port: ViewPort, styles: readonly MarkStyle[] = port.ma
       status.textContent = message;
     },
     reset,
+    options.clipboard,
   );
   function button(label: string, action: () => void) {
     const el = document.createElement('button');
@@ -134,13 +143,12 @@ export function mountText(port: ViewPort, styles: readonly MarkStyle[] = port.ma
       );
     });
   for (const kind of ['undo', 'redo'] as const)
-    button(kind === 'undo' ? 'Undo' : 'Redo', () => editor.dispatch({ kind }, editor.revision));
+    button(kind === 'undo' ? 'Undo' : 'Redo', () => input.history(kind));
   reset();
   function showState() {
     status.textContent =
-      'Revision ' + editor.revision + ' · ' + (editor.dirty ? 'Modified' : 'Initial state');
+      'Revision ' + editor.revision + ' · ' + (editor.dirty ? 'Modified' : 'Unmodified');
   }
-  showState();
   const release = editor.subscribe((delta) => {
     input.apply(delta);
     for (const c of delta.properties) {
@@ -163,7 +171,11 @@ export function mountText(port: ViewPort, styles: readonly MarkStyle[] = port.ma
         }
       });
   });
-  editor.subscribeOwner('revision', showState);
+  if (options.showOwnerStatus !== false) {
+    showState();
+    editor.subscribeOwner('revision', showState);
+    editor.subscribeOwner('dirty', showState);
+  }
   port.onClose(() => {
     if (frame !== undefined) cancelAnimationFrame(frame);
     pending.clear();

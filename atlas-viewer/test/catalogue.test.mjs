@@ -15,6 +15,8 @@ test('file-backed catalogue retains explicit reference anchors, metadata, edges 
     '---\ntitle: Recorded title\nstatus: Draft\n---\n# One\n\n<a id="tag"></a>\n\n[Two](Two.md#two) · [source](../src/sample.ts) · lines 8–10\n\n<script>bad()</script>'
   );
   await fs.writeFile(path.join(atlas, 'Two.md'), '# Two\n');
+  await fs.mkdir(path.join(atlas, 'node_modules'));
+  await fs.writeFile(path.join(atlas, 'node_modules', 'README.md'), '# Dependency guide');
   const read = catalogueReader(dir, atlas);
   const first = await read(),
     one = first.docs[0];

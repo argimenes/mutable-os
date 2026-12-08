@@ -6,7 +6,9 @@
     ".": "./index.ts",
     "./foundation": "./extensions/foundation.ts",
     "./html": "./html.ts",
-    "./foundation/html": "./extensions/foundation-html.ts"
+    "./foundation/html": "./extensions/foundation-html.ts",
+    "./application": "./application/index.mjs",
+    "./folder": "./host/folder.mjs"
   },
   "scripts": {
     "check": "tsc -p tsconfig.json",
@@ -14,6 +16,15 @@
     "bench": "node --expose-gc --experimental-strip-types test/benchmark.mjs",
     "build": "npm --prefix ../../atlas-viewer run build",
     "start": "npm --prefix ../../atlas-viewer start",
-    "test:browser": "npm run build && node test/browser.mjs"
+    "test:browser": "npm run build && node test/browser.mjs",
+    "build:i2": "node host/build.mjs",
+    "start:i2": "npm run build:i2 && node host/server.mjs",
+    "test:i2:browser": "npm run build:i2 && node test/i2-browser.mjs"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "esbuild": "^0.25.12",
+    "jsonc-parser": "^3.3.1",
+    "solid-js": "^1.9.20"
   }
 }

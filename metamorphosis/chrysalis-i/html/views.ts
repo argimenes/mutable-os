@@ -27,7 +27,13 @@ export function createViews() {
       if (views.has(type)) throw Error('duplicate view');
       views.set(type, view);
     },
-    mount(runtime: Runtime, root: Ref, surface: HTMLElement) {
+    mount(
+      runtime: Pick<Runtime, 'editor' | 'targets' | 'type'> & {
+        onClose?(dispose: () => void): () => void;
+      },
+      root: Ref,
+      surface: HTMLElement,
+    ) {
       const cleanups = new Set<() => void>();
       let live = true;
       let staleNotice: HTMLElement | undefined;
@@ -103,6 +109,7 @@ export function createViews() {
         if (failures.length) throw new AggregateError(failures, 'view disposal failed');
       }
       try {
+        if (runtime.onClose) onClose(runtime.onClose(dispose));
         mount(root, surface);
       } catch (error) {
         dispose();
@@ -201,9 +208,9 @@ function mountedEditor(
       check();
       return editor.unitAt(gap);
     },
-    dispatch(cmd, base) {
+    dispatch(cmd, base, origin) {
       check();
-      return editor.dispatch(cmd, base);
+      return editor.dispatch(cmd, base, origin);
     },
     subscribe(fn, closed, fail) {
       check();

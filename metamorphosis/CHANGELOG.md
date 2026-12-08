@@ -1,5 +1,9 @@
 # Metamorphosis file changelog
 
+## I2 application and persistence
+
+Added the independently launchable local application, public resource and command ports, manual Document and Workspace Save, restart evidence and bounded native editing checks. [Launch and qualification](chrysalis-i/I2.md)
+
 ## Chrysalis roadmap reorganisation
 
 Recorded I1 completion, the I2–I9 sequence, bilateral provider qualification, the Capability Ledger and the Block recovery register. All original requirement IDs retain an allocation or explicit deferral. [Roadmap](specifications/chrysalis-i/roadmap.md) · [Allocation](specifications/chrysalis-i/allocation.md) · [I2 brief for review](specifications/chrysalis-i/i2-brief.md)

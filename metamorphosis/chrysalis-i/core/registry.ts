@@ -32,11 +32,14 @@ export function createRegistry(): Registry {
       }
       const nextBlocks = (batch.blocks ?? []).map((def) => {
         claim(def.key);
+        if (def.validateData !== undefined && typeof def.validateData !== 'function')
+          throw Error('invalid data validator');
         const roles = def.roles.map(copyRole);
         if (new Set(roles.map((r) => r.end + '/' + r.name)).size !== roles.length)
           throw Error('ambiguous role');
         return Object.freeze({
           key: def.key,
+          validateData: def.validateData,
           roles: Object.freeze(roles),
           capabilities: Object.freeze([...def.capabilities]),
         });

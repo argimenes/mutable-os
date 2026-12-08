@@ -1,0 +1,580 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { createRegistry } from '@metamorphosis/chrysalis-i1';
+import { installFoundation, types } from '@metamorphosis/chrysalis-i1/foundation';
+import {
+  createResolver,
+  openWorkspace,
+  commandRegistry,
+  installCommands,
+  argumentsOf,
+  commandKey,
+  memoryStorage,
+} from '@metamorphosis/chrysalis-i1/application';
+import { localFolder } from '@metamorphosis/chrysalis-i1/folder';
+
+function setup(storage, options = {}) {
+  const registry = createRegistry(),
+    commands = commandRegistry();
+  installFoundation(registry);
+  installCommands(commands);
+  options.install?.(registry, commands);
+  return createResolver({ storage, registry, commands, authorize: options.authorize });
+}
+const send = (
+  l,
+  kind,
+  args = {},
+  target = l.first,
+  expected = { epoch: l.epoch, revision: l.revision },
+) => l.dispatch(target, commandKey(kind), args, expected);
+const type = (l, text) => {
+  const at = l.editor(l.first).length;
+  return send(l, 'replace', { start: at, end: at, text });
+};
+function deferred() {
+  let resolve;
+  const promise = new Promise((r) => (resolve = r));
+  return { promise, resolve };
+}
+for (const adapter of ['memory', 'folder'])
+  test(
+    adapter +
+      ' provider qualifies capture, conflict, failure, uncertainty, restart and independent Workspace',
+    async (t) => {
+      const tmp = await mkdtemp(path.join(tmpdir(), 'chrysalis-contract-'));
+      t.after(() => rm(tmp, { recursive: true, force: true }));
+      let fault;
+      const hook = (stage, key) => fault?.(stage, key);
+      const storage = adapter === 'memory' ? memoryStorage(hook) : await localFolder(tmp, hook);
+      const resolver = setup(storage);
+      const doc = await resolver.create('folio.ink', { text: 'folio' });
+      const other = await resolver.open('folio.ink');
+      const ws = await openWorkspace(storage, 'workspace.ink');
+      const w = ws.add(doc),
+        peer = ws.add(other);
+      const oldBounds = ws.windows[1].bounds;
+      ws.place(peer, { ...oldBounds, width: 360 });
+      assert.equal(ws.windows[0].bounds.width, 600);
+      await ws.save();
+      assert.equal(await storage.read('folio.ink'), undefined);
+      const dirty = [];
+      doc.editor(doc.first).subscribeOwner('dirty', (s) => dirty.push(s.dirty));
+      send(doc, 'annotate', { start: 0, end: 3, type: types.red });
+      const entered = deferred(),
+        resume = deferred();
+      fault = async (stage) => {
+        if (stage === 'flush') {
+          entered.resolve();
+          await resume.promise;
+        }
+      };
+      const first = doc.save();
+      await entered.promise;
+      type(other, '!');
+      const second = other.save();
+      let firstDirty;
+      first.then(() => (firstDirty = doc.dirty));
+      resume.resolve();
+      await Promise.all([first, second]);
+      assert.equal(firstDirty, true);
+      assert.equal(doc.dirty, false);
+      assert.equal(
+        JSON.parse((await storage.read('folio.ink')).bytes).blocks[1].data.text,
+        'folio!',
+      );
+      for (const stage of ['flush', 'replace']) {
+        const previous = await storage.read('folio.ink');
+        type(doc, stage);
+        fault = (s) => {
+          if (s === stage) throw Error('injected ' + s);
+        };
+        await assert.rejects(doc.save(), /injected/);
+        assert.deepEqual(await storage.read('folio.ink'), previous);
+        assert.equal(doc.dirty, true);
+        send(other, 'undo');
+        assert.equal(doc.dirty, false);
+      }
+      fault = (s) => {
+        if (s === 'ack') throw Error('lost ack');
+      };
+      type(other, '?');
+      const receipt = await other.save();
+      assert.equal(receipt.durability, 'verified-content');
+      assert.equal(doc.dirty, false);
+      fault = undefined;
+      const snapshot = await storage.read('folio.ink');
+      await storage.replace('folio.ink', snapshot.token, snapshot.bytes + ' ');
+      type(doc, 'x');
+      await assert.rejects(doc.save(), (e) => e.code === 'conflict');
+      assert.equal(doc.dirty, true);
+      send(doc, 'undo');
+      assert.equal(doc.dirty, false);
+      const id = doc.owner,
+        expired = doc.editor(doc.first);
+      doc.close();
+      assert.throws(() => expired.read(), /expired/);
+      other.close();
+      const cold = await setup(storage).open('folio.ink');
+      assert.equal(cold.owner, id);
+      assert.equal(cold.editor(cold.first).read(), 'folio!?');
+      assert.equal(cold.editor(cold.first).marks()[0].end, 3);
+      assert.equal(cold.oldestUndoableRevision, undefined);
+      assert.throws(
+        () => send(cold, 'undo'),
+        (e) => e.code === 'inapplicable',
+      );
+      assert(dirty.includes(true) && dirty.includes(false));
+      const restored = await openWorkspace(storage, 'workspace.ink');
+      assert.deepEqual(restored.windows, ws.windows);
+      restored.close(w);
+      restored.raise(peer);
+      assert.equal(restored.dirty, true);
+      assert.equal(cold.dirty, false);
+      const beforeWorkspaceSave = await storage.read('folio.ink');
+      await restored.save();
+      assert.deepEqual(await storage.read('folio.ink'), beforeWorkspaceSave);
+      cold.close();
+    },
+  );
+
+test('resolver coalesces sibling, root and child requests; cancels individual and abandoned acquisitions', async () => {
+  const base = memoryStorage();
+  const original = await setup(base).create('a.ink', { text: 'first' });
+  await original.save();
+  const id = original.owner;
+  original.close();
+  const value = await base.read('a.ink'),
+    file = JSON.parse(value.bytes);
+  file.blocks.push({ ...file.blocks[1], id: 'sibling', data: { text: 'second' } });
+  file.relations.push({
+    ...file.relations[0],
+    id: 'second-edge',
+    object: { owner: id, id: 'sibling' },
+    order: 1,
+  });
+  await base.replace('a.ink', value.token, JSON.stringify(file));
+  let reads = 0,
+    fail = true,
+    gate = deferred();
+  const storage = {
+    ...base,
+    async read(k) {
+      reads++;
+      await gate.promise;
+      if (fail) throw Error('offline');
+      return base.read(k);
+    },
+  };
+  const resolver = setup(storage),
+    abort = new AbortController();
+  const failed = resolver.open('a.ink');
+  gate.resolve();
+  await assert.rejects(failed, /offline/);
+  fail = false;
+  gate = deferred();
+  const abandoned = new AbortController();
+  const gone = resolver.open('a.ink', { signal: abandoned.signal });
+  abandoned.abort();
+  await assert.rejects(gone);
+  const root = resolver.open('a.ink');
+  const child = resolver.open('a.ink', { ref: { owner: id, id: 'text' } });
+  const sibling = resolver.open('a.ink', { ref: { owner: id, id: 'sibling' } });
+  const cancelled = resolver.open('a.ink', { signal: abort.signal });
+  abort.abort();
+  await assert.rejects(cancelled);
+  gate.resolve();
+  const [a, b, c] = await Promise.all([root, child, sibling]);
+  assert.equal(reads, 3);
+  assert.equal(a.epoch, c.epoch);
+  assert.equal(c.editor(c.target).read(), 'second');
+  await base.replace('copy.ink', null, (await base.read('a.ink')).bytes);
+  await assert.rejects(resolver.open('copy.ink'), /another filename/);
+  await assert.rejects(
+    resolver.open('a.ink', { ref: { owner: 'wrong', id: 'text' } }),
+    /identity mismatch/,
+  );
+  a.close();
+  b.close();
+  type(c, 'B');
+  assert.throws(
+    () => c.close(),
+    (e) => e.code === 'dirty',
+  );
+  c.close({ discard: true });
+  const cold = await resolver.open('a.ink');
+  assert.notEqual(cold.epoch, a.epoch);
+  assert.equal(cold.revision, file.rev);
+  cold.close();
+});
+
+test('registered commands admit native and independent edits with the same refusal and capability checks', async () => {
+  for (const key of ['sample/insert@1', 'independent/write@1']) {
+    let writable = true;
+    const resolver = setup(memoryStorage(), {
+      authorize: ({ action, actor }) => action !== 'edit' || (writable && actor === 'writer'),
+      install: (_, commands) =>
+        commands.register({
+          key,
+          action: 'edit',
+          args: argumentsOf({ value: { type: 'string' } }),
+          applicable: (state) => typeof state.target.id === 'string' && !('editor' in state),
+          prepare: ({ value }) => ({ kind: 'replace', start: 0, end: 0, text: value }),
+        }),
+    });
+    const a = await resolver.create('a.ink', { actor: 'writer' }),
+      b = await resolver.open('a.ink', { actor: 'reader' });
+    await a.save();
+    const state = { epoch: a.epoch, revision: 0 };
+    const ed = a.editor(a.first);
+    assert(a.describe().find((d) => d.key === key).available);
+    assert(!a.describe(a.root).find((d) => d.key === key).available);
+    await a.dispatch(a.root, commandKey('save'), {}, state);
+    assert.throws(
+      () => a.dispatch(a.root, key, { value: 'x' }, state),
+      (e) => e.code === 'inapplicable',
+    );
+    assert(!b.describe().find((d) => d.key === key).available);
+    for (const [name, args, version, code] of [
+      [key, {}, state, 'invalid'],
+      ['x/missing@1', {}, state, 'unsupported'],
+      [key, { value: 'x' }, { ...state, epoch: 'expired' }, 'stale'],
+      [commandKey('undo'), {}, state, 'inapplicable'],
+    ]) {
+      assert.throws(
+        () => a.dispatch(a.first, name, args, version),
+        (e) => e.code === code,
+      );
+    }
+    writable = false;
+    assert.throws(
+      () => ed.dispatch({ kind: 'replace', start: 0, end: 0, text: 'x' }, 0),
+      (e) => e.code === 'forbidden',
+    );
+    assert.equal(a.revision, 0);
+    assert.equal(a.dirty, false);
+    writable = true;
+    a.dispatch(a.first, key, { value: 'A' }, state);
+    ed.dispatch({ kind: 'replace', start: 1, end: 1, text: 'B' }, 1);
+    assert.equal(b.editor(b.first).read(), 'AB');
+    assert.throws(
+      () => a.dispatch(a.first, key, { value: 'x' }, state),
+      (e) => e.code === 'stale',
+    );
+    a.close();
+    b.close({ discard: true });
+  }
+});
+
+test('opaque data and sparse identities survive a registered, absent and restored extension', async () => {
+  const store = memoryStorage(),
+    author = await setup(store).create('extension.ink', { text: 'a🦋bc' });
+  send(author, 'annotate', { start: 1, end: 2, type: types.blue });
+  await author.save();
+  author.close();
+  const saved = await store.read('extension.ink'),
+    file = JSON.parse(saved.bytes);
+  file.blocks[1].type = 'sample/line@1';
+  file.blocks[1].data.language = 'grc';
+  file.standoff[0].id = 'p71';
+  file.standoff[0].segments[0].id = 's99';
+  file.standoff[0].value = { opaque: [1, 'blue'] };
+  file.standoff[0].meta = { source: 'folio' };
+  const install = (registry) =>
+    registry.install({
+      blocks: [
+        {
+          ...registry.block(types.text),
+          key: 'sample/line@1',
+          validateData: (data) => data.language === 'grc',
+        },
+      ],
+    });
+  await store.replace('extension.ink', saved.token, JSON.stringify(file));
+  await assert.rejects(setup(store).open('extension.ink'), /unknown block type/);
+  const known = await setup(store, { install }).open('extension.ink');
+  const mark = known.editor(known.first).mark(71);
+  assert.equal(mark.segment, 99);
+  send(known, 'annotate', { start: 0, end: 1, type: types.red });
+  await known.save();
+  known.close();
+  const bytes = (await store.read('extension.ink')).bytes,
+    round = JSON.parse(bytes);
+  assert.deepEqual(round.standoff[0], file.standoff[0]);
+  assert.equal(round.standoff[1].id, 'p100');
+  assert.deepEqual(round.blocks[1].data, file.blocks[1].data);
+  for (const [name, alter] of [
+    ['new version', (x) => x.schema++],
+    ['duplicate block', (x) => x.blocks.push(x.blocks[0])],
+    ['invalid codec', (x) => (x.blocks[1].data.language = false)],
+    ['unknown annotation', (x) => (x.standoff[0].type = 'extension/missing@1')],
+    ['bad anchor', (x) => (x.standoff[0].segments[0].anchor.end = 6)],
+    ['duplicate segment', (x) => (x.standoff[1].segments[0].id = 's99')],
+  ]) {
+    const bad = structuredClone(round);
+    alter(bad);
+    const encoded = JSON.stringify(bad);
+    const key = name + '.ink';
+    await store.replace(key, null, encoded);
+    await assert.rejects(setup(store, { install }).open(key));
+    assert.equal((await store.read(key)).bytes, encoded);
+  }
+  await store.replace('keys.ink', null, bytes.replace('"schema": 1', '"schema": 2, "schema": 1'));
+  await assert.rejects(setup(store, { install }).open('keys.ink'), /Duplicate JSON/);
+  const imprecise = bytes.replace('"source": "folio"', '"source": 0.10000000000000001');
+  await store.replace('lossy.ink', null, imprecise);
+  await assert.rejects(setup(store, { install }).open('lossy.ink'), /Nonrepresentable JSON number/);
+  assert.equal((await store.read('lossy.ink')).bytes, imprecise);
+});
+
+test('typing cost is independent of unrelated files and Blocks, history stays bounded, Save cuts groups', async () => {
+  const storage = memoryStorage(),
+    resolver = setup(storage);
+  const doc = await resolver.create('local.ink', { text: 'hi' });
+  await doc.save();
+  doc.close();
+  const saved = await storage.read('local.ink'),
+    wire = JSON.parse(saved.bytes);
+  for (let i = 0; i < 128; i++) {
+    wire.blocks.push({ ...wire.blocks[1], id: 'other' + i });
+    wire.relations.push({
+      ...wire.relations[0],
+      id: 'e' + i,
+      order: i + 1,
+      object: { owner: wire.owner, id: 'other' + i },
+    });
+  }
+  await storage.replace('local.ink', saved.token, JSON.stringify(wire));
+  let reads = 0,
+    writes = 0,
+    unrelated = 0;
+  const env = setup({
+    read: (k) => {
+      reads++;
+      return storage.read(k);
+    },
+    replace: (...args) => {
+      writes++;
+      return storage.replace(...args);
+    },
+  });
+  const l = await env.open('local.ink'),
+    ed = l.editor(l.first);
+  for (const ref of l.targets(l.root, 'content').slice(1))
+    l.editor(ref).subscribe(() => unrelated++);
+  const before = l.work(),
+    origin = { occurrence: {}, typingGroup: {} };
+  for (let i = 0; i < 30; i++)
+    ed.dispatch({ kind: 'replace', start: 2 + i, end: 2 + i, text: 'x' }, ed.revision, origin);
+  const after = l.work();
+  for (const f of ['blockReads', 'textReads', 'markReads', 'segmentVisits'])
+    assert.equal(after[f], before[f], f);
+  assert.equal(unrelated, 0);
+  assert.equal(reads, 1);
+  assert.equal(writes, 0);
+  const pending = l.save();
+  ed.dispatch({ kind: 'replace', start: 32, end: 32, text: 'y' }, ed.revision, origin);
+  await pending;
+  assert(l.dirty);
+  send(l, 'undo');
+  assert.equal(l.dirty, false);
+  send(l, 'undo');
+  assert.equal(ed.read(), 'hi');
+  type(l, 'diverge');
+  assert.throws(
+    () => send(l, 'redo'),
+    (e) => e.code === 'inapplicable',
+  );
+  for (let i = 0; i < 520; i++) type(l, 'z');
+  assert(l.oldestUndoableRevision > 1);
+  l.close({ discard: true });
+});
+
+test('process death at either side of replacement leaves a complete readable file', async (t) => {
+  const dir = await mkdtemp(path.join(tmpdir(), 'chrysalis-interrupt-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const storage = await localFolder(dir),
+    doc = await setup(storage).create('crash.ink', { text: 'original' });
+  await doc.save();
+  doc.close();
+  const base = await storage.read('crash.ink'),
+    next = JSON.parse(base.bytes);
+  next.blocks[1].data.text = 'replacement';
+  const module = new URL('../host/folder.mjs', import.meta.url).href;
+  for (const stage of ['replace', 'ack']) {
+    const script =
+      'import {localFolder} from ' +
+      JSON.stringify(module) +
+      ';const s=await localFolder(process.argv[1],at=>{if(at===process.argv[2])process.kill(process.pid,"SIGKILL")});await s.replace("crash.ink",process.argv[3],process.argv[4]);';
+    const run = spawnSync(process.execPath, [
+      '--input-type=module',
+      '-e',
+      script,
+      dir,
+      stage,
+      base.token,
+      JSON.stringify(next),
+    ]);
+    assert.equal(run.signal, 'SIGKILL');
+    const reader = await setup(await localFolder(dir)).open('crash.ink');
+    assert.equal(
+      reader.editor(reader.first).read(),
+      stage === 'replace' ? 'original' : 'replacement',
+    );
+    reader.close();
+  }
+});
+
+test('application registration serves a headless caller and two disposable surfaces during Save', async () => {
+  const { applicationRegistry, installEditorApplication } = await import(
+    '@metamorphosis/chrysalis-i1/application'
+  );
+  const hold = deferred(),
+    entered = deferred();
+  const storage = memoryStorage(async (stage) => {
+    if (stage === 'flush') {
+      entered.resolve();
+      await hold.promise;
+    }
+  });
+  const resolver = setup(storage),
+    apps = applicationRegistry();
+  let active = 0;
+  const views = {
+    mount(resource, ref, host) {
+      assert.equal(resource.type(ref), types.document);
+      host.open = true;
+      active++;
+      return () => {
+        active--;
+        host.open = false;
+      };
+    },
+  };
+  installEditorApplication(apps, resolver, views);
+  apps.register('external/reader@1', async (config) => ({
+    resource: await resolver.open(config.key),
+    present: views.mount,
+  }));
+  const origin = await apps.start('core/editor@1', {
+    key: 'lifecycle.ink',
+    create: true,
+    text: 'one',
+  });
+  const peer = await apps.start('external/reader@1', { key: 'lifecycle.ink' });
+  const a = {},
+    b = {};
+  const unmount = origin.mount(a);
+  peer.mount(b);
+  assert.equal(active, 2);
+  unmount();
+  unmount();
+  assert.equal(active, 1);
+  const editor = origin.resource.editor(origin.resource.first);
+  const saved = origin.resource.save();
+  await entered.promise;
+  origin.close();
+  assert.throws(() => editor.read(), /expired/);
+  assert.equal(b.open, true);
+  type(peer.resource, ' two');
+  peer.close({ discard: true });
+  const later = await resolver.open('lifecycle.ink');
+  assert.equal(later.editor(later.first).read(), 'one two');
+  hold.resolve();
+  await saved;
+  assert(later.dirty);
+  later.close({ discard: true });
+  assert.equal(active, 0);
+  const cold = await resolver.open('lifecycle.ink');
+  assert.equal(cold.editor(cold.first).read(), 'one');
+  cold.close();
+  await assert.rejects(
+    apps.start('missing/app@1', { key: 'lifecycle.ink' }),
+    (e) => e.code === 'unsupported',
+  );
+});
+
+test('Workspace admission preserves opaque fields and external placement identity or refuses a corrupt shell', async () => {
+  const store = memoryStorage(),
+    resolver = setup(store);
+  const doc = await resolver.create('witness.ink');
+  await doc.save();
+  const ws = await openWorkspace(store, 'base.ink');
+  const id = ws.add(doc);
+  await ws.save();
+  const value = await store.read('base.ink'),
+    file = JSON.parse(value.bytes);
+  file.placements.push({
+    client: 'text-1',
+    parent: file.placements.at(-1).client,
+    via: 'content',
+    target: doc.first,
+    overrides: [],
+  });
+  await store.replace('external.ink', null, JSON.stringify(file));
+  const mounted = await openWorkspace(store, 'external.ink');
+  const surface = mounted.windows[0].surfaces[0];
+  assert.equal(doc.route(surface.via).object.id, surface.target.id);
+  mounted.place(id, { ...mounted.windows[0].bounds, width: 515 });
+  await mounted.save();
+  assert.deepEqual(
+    JSON.parse((await store.read('external.ink')).bytes).placements.at(-1),
+    file.placements.at(-1),
+  );
+  mounted.close(id);
+  assert.deepEqual(mounted.windows, []);
+  for (const [key, change] of [
+    ['cycle', (f) => (f.placements[0].parent = f.placements[0].client)],
+    ['link', (f) => (f.placements[1].via = 'missing')],
+    ['bounds', (f) => (f.placements[0].bounds.width = 0)],
+    ['binding', (f) => f.locations.push(f.locations[0])],
+  ]) {
+    const invalid = structuredClone(file);
+    change(invalid);
+    const bytes = JSON.stringify(invalid);
+    await store.replace(key + '.ink', null, bytes);
+    await assert.rejects(openWorkspace(store, key + '.ink'));
+    assert.equal((await store.read(key + '.ink')).bytes, bytes);
+  }
+  doc.close();
+});
+
+test('a later explicit Save verifies an earlier uncertain replacement before writing new edits', async () => {
+  const base = memoryStorage();
+  let lost = false,
+    unreadable = false;
+  const storage = {
+    async read(key) {
+      if (unreadable) throw Error('disconnected');
+      return base.read(key);
+    },
+    async replace(...args) {
+      const value = await base.replace(...args);
+      if (lost) {
+        lost = false;
+        unreadable = true;
+        throw Object.assign(Error('receipt lost'), { code: 'uncertain' });
+      }
+      return value;
+    },
+  };
+  const doc = await setup(storage).create('retry.ink');
+  await doc.save();
+  type(doc, 'first');
+  lost = true;
+  await assert.rejects(doc.save(), (e) => e.code === 'uncertain');
+  assert(doc.dirty);
+  type(doc, ' second');
+  unreadable = false;
+  await doc.save();
+  assert.equal(doc.dirty, false);
+  assert.equal(
+    JSON.parse((await base.read('retry.ink')).bytes).blocks[1].data.text,
+    'first second',
+  );
+  doc.close();
+});

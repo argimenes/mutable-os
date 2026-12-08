@@ -1,5 +1,8 @@
 import type {
   Diagnostics,
+  EditOrigin,
+  Mark,
+  History,
   OwnerState,
   Command,
   Delta,
@@ -25,6 +28,11 @@ interface Edit {
   state: TextState;
   splice?: Splice;
   properties: readonly PropertyChange[];
+}
+interface Entry extends Edit {
+  before: number;
+  after: number;
+  origin?: EditOrigin;
 }
 function reverse(edit: Edit): Edit {
   const s = edit.splice;
@@ -61,15 +69,75 @@ export class DocumentWriter {
   }
   #policies = new Map<string, AnnotationType>();
   #publishedChanges?: Map<number, PropertyChange>;
-  #past: Edit[] = [];
-  #future: Edit[] = [];
+  #token = 0;
+  #saved = 0;
+  #captureSequence = 0;
+  #confirmedSequence = 0;
+  #group?: object;
+  #lastTyping = 0;
+  #historyLimit: number;
+  #ids = new Set<number>();
+  #segments = new Set<number>();
+  #past: Entry[] = [];
+  #future: Entry[] = [];
   #states = new Set<TextState>();
   #detail: Diagnostics;
   #retainedUnits = 0;
   #redoUnits = 0;
   #retainedChanges = 0;
   #redoChanges = 0;
-  constructor(registry: Registry, work: Work, detail: Diagnostics) {
+  readonly history: History;
+  constructor(
+    registry: Registry,
+    work: Work,
+    detail: Diagnostics,
+    baseline: { revision?: number; unsaved?: boolean; historyLimit?: number },
+  ) {
+    this.#historyLimit = baseline.historyLimit ?? Infinity;
+    if (
+      baseline.historyLimit !== undefined &&
+      (!Number.isSafeInteger(baseline.historyLimit) || baseline.historyLimit < 1)
+    )
+      throw Error('invalid history limit');
+    this.#revision = baseline.revision ?? 0;
+    if (!Number.isSafeInteger(this.#revision) || this.#revision < 0)
+      throw Error('invalid revision');
+    if (baseline.unsaved) this.#saved = -1;
+    const owner = this;
+    this.history = Object.freeze({
+      get oldestUndoableRevision() {
+        owner.#live();
+        return owner.#past[0]?.after;
+      },
+      get canUndo() {
+        owner.#live();
+        return !!owner.#past.length;
+      },
+      get canRedo() {
+        owner.#live();
+        return !!owner.#future.length;
+      },
+      checkpoint() {
+        owner.#live();
+        const token = owner.#token,
+          sequence = ++owner.#captureSequence;
+        owner.#group = undefined;
+        return () => {
+          owner.#live();
+          if (sequence <= owner.#confirmedSequence) return;
+          if (owner.#busy) throw Error('save acknowledgment during publication');
+          owner.#busy = true;
+          try {
+            const wasDirty = owner.#dirty();
+            owner.#saved = token;
+            owner.#confirmedSequence = sequence;
+            if (owner.#dirty() !== wasDirty) owner.#publishDirty();
+          } finally {
+            owner.#busy = false;
+          }
+        };
+      },
+    });
     this.#detail = detail;
     this.#registry = registry;
     this.#work = work;
@@ -77,13 +145,49 @@ export class DocumentWriter {
   #live() {
     if (this.#closed) throw Error('disposed owner');
   }
-  bind(ref: Ref, text: string): Editor {
+  #dirty() {
+    return this.#token !== this.#saved;
+  }
+  #publishDirty() {
+    this.#meta.dirty.publish(
+      Object.freeze({ revision: this.#revision, dirty: this.#dirty() }),
+      () => {
+        this.#detail.ownerDeliveries++;
+      },
+      () => {
+        this.#work.listenerFailures++;
+      },
+    );
+  }
+  bind(ref: Ref, text: string, marks: readonly Mark[] = []): Editor {
     const state: TextState = {
       ref,
       buffer: new TextBuffer(text, this.#detail),
       properties: new Properties(this.#work, this.#detail),
       listeners: new Channel(),
     };
+    for (const mark of marks) {
+      this.#bounds(state, mark.start, mark.end);
+      if (
+        mark.start === mark.end ||
+        !Number.isSafeInteger(mark.id) ||
+        mark.id < 1 ||
+        !Number.isSafeInteger(mark.segment) ||
+        mark.segment < 1 ||
+        this.#ids.has(mark.id) ||
+        this.#segments.has(mark.segment)
+      )
+        throw Error('invalid restored mark');
+      this.#ids.add(mark.id);
+      this.#segments.add(mark.segment);
+      this.#nextId = Math.max(this.#nextId, mark.id + 1, mark.segment + 1);
+      this.#policies.set(mark.type, this.#registry.annotation(mark.type));
+      state.properties.install(
+        [{ kind: 'created', after: Object.freeze({ ...mark }) }],
+        undefined,
+        this.#policies,
+      );
+    }
     this.#states.add(state);
     const owner = this;
 
@@ -99,7 +203,7 @@ export class DocumentWriter {
       },
       get dirty() {
         owner.#live();
-        return owner.#past.length > 0;
+        return owner.#dirty();
       },
       get length() {
         owner.#live();
@@ -153,7 +257,7 @@ export class DocumentWriter {
         this.#live();
         return state.buffer.scalar(unit);
       },
-      dispatch: (cmd, base) => this.#dispatch(state, cmd, base),
+      dispatch: (cmd, base, origin) => this.#dispatch(state, cmd, base, origin),
       subscribe: (fn, close, fail) => {
         this.#live();
         return state.listeners.subscribe(fn, close, fail);
@@ -164,26 +268,31 @@ export class DocumentWriter {
       },
     });
   }
+  finishAdmission() {
+    this.#ids.clear();
+    this.#segments.clear();
+  }
   #bounds(state: TextState, start: number, end: number) {
     const a = state.buffer.unit(start),
       b = state.buffer.unit(end);
     if (b < a) throw Error('reversed range');
     return [a, b];
   }
-  #dispatch(state: TextState, cmd: Command, base: number) {
+  #dispatch(state: TextState, cmd: Command, base: number, origin?: EditOrigin) {
     this.#live();
     if (this.#busy) throw Error('mutation during admission or publication');
     if (base !== this.#revision) throw Error('stale revision');
+    if (base === Number.MAX_SAFE_INTEGER) throw Error('revision exhausted');
     this.#busy = true;
     try {
-      return this.#execute(state, { ...cmd });
+      return this.#execute(state, { ...cmd }, origin);
     } finally {
       this.#publishing = undefined;
       this.#publishedChanges = undefined;
       this.#busy = false;
     }
   }
-  #execute(state: TextState, cmd: Command) {
+  #execute(state: TextState, cmd: Command, origin?: EditOrigin) {
     this.#live();
     let edit: Edit | undefined;
     let prepared: ReturnType<TextBuffer['prepare']> | undefined;
@@ -195,6 +304,7 @@ export class DocumentWriter {
       this.#bounds(state, cmd.start, cmd.end);
       const policy = this.#registry.annotation(cmd.type);
       if (cmd.start === cmd.end) throw Error('range must contain text');
+      if (!Number.isSafeInteger(this.#nextId)) throw Error('mark identity exhausted');
       const id = this.#nextId++;
       const after = Object.freeze({
         id,
@@ -216,7 +326,20 @@ export class DocumentWriter {
     else throw Error('unknown command');
 
     if (!edit) return { revision: this.#revision, changed: false };
-    this.#commit(edit, cmd.kind, prepared);
+    const traversed =
+      cmd.kind === 'undo'
+        ? this.#past.at(-1)
+        : cmd.kind === 'redo'
+          ? this.#future.at(-1)
+          : undefined;
+    const selection =
+      traversed?.origin &&
+      traversed.state === state &&
+      traversed.origin.occurrence === origin?.occurrence
+        ? traversed.origin[cmd.kind === 'undo' ? 'before' : 'after']
+        : undefined;
+    this.#commit(edit, cmd.kind, prepared, origin);
+    if (selection) return { revision: this.#revision, changed: true, selection };
     return { revision: this.#revision, changed: true };
   }
   #planReplacement(state: TextState, cmd: Extract<Command, { kind: 'replace' }>) {
@@ -236,8 +359,13 @@ export class DocumentWriter {
       return { edit: { state, splice, properties: state.properties.plan(splice) }, prepared };
     }
   }
-  #commit(edit: Edit, kind: Command['kind'], prepared?: ReturnType<TextBuffer['prepare']>) {
-    const wasDirty = this.#past.length > 0;
+  #commit(
+    edit: Edit,
+    kind: Command['kind'],
+    prepared?: ReturnType<TextBuffer['prepare']>,
+    origin?: EditOrigin,
+  ) {
+    const wasDirty = this.#dirty();
     const { state, splice, properties } = edit;
     if (splice) {
       const { at, unit, removed, inserted } = splice;
@@ -262,12 +390,60 @@ export class DocumentWriter {
       this.#detail.historyUnits += units - this.#redoUnits;
       this.#redoUnits = 0;
     }
-    if (kind === 'undo') this.#future.push(this.#past.pop()!);
-    else if (kind === 'redo') this.#past.push(this.#future.pop()!);
-    else {
-      this.#past.push(edit);
+    const previous = this.#past.at(-1);
+    const typing =
+      kind === 'replace' && !properties.length && splice && !splice.removed && splice.inserted
+        ? origin?.typingGroup
+        : undefined;
+    if (kind === 'undo') {
+      const entry = this.#past.pop()!;
+      this.#token = entry.before;
+      this.#future.push(entry);
+    } else if (kind === 'redo') {
+      const entry = this.#future.pop()!;
+      this.#token = entry.after;
+      this.#past.push(entry);
+    } else {
+      const after = this.#revision + 1;
+      const last = previous?.splice;
+      if (
+        typing &&
+        typing === this.#group &&
+        Date.now() - this.#lastTyping <= 750 &&
+        previous?.state === state &&
+        previous.origin?.occurrence === origin?.occurrence &&
+        last &&
+        splice &&
+        last.at + last.insertedScalars === splice.at
+      ) {
+        previous.splice = {
+          ...last,
+          inserted: last.inserted + splice.inserted,
+          insertedScalars: last.insertedScalars + splice.insertedScalars,
+        };
+        previous.after = after;
+        previous.origin = { ...origin!, before: previous.origin?.before };
+      } else {
+        this.#past.push({ ...edit, before: this.#token, after, origin });
+      }
+      this.#token = after;
       this.#future.length = 0;
+      while (
+        this.#past.length > this.#historyLimit ||
+        (Number.isFinite(this.#historyLimit) &&
+          this.#past.length &&
+          (this.#retainedUnits > 4_000_000 || this.#retainedChanges > 65536))
+      ) {
+        const old = this.#past.shift()!;
+        const size = (old.splice?.removed.length ?? 0) + (old.splice?.inserted.length ?? 0);
+        this.#retainedUnits -= size;
+        this.#detail.historyUnits -= size;
+        this.#retainedChanges -= old.properties.length;
+        this.#detail.historyPropertyChanges -= old.properties.length;
+      }
     }
+    this.#group = typing;
+    if (typing) this.#lastTyping = Date.now();
     this.#work.transactions++;
     this.#work.changedSegments += properties.length;
     if (!Object.isFrozen(properties)) {
@@ -278,7 +454,7 @@ export class DocumentWriter {
       target: state.ref,
       baseRevision: this.#revision,
       revision: ++this.#revision,
-      dirty: this.#past.length > 0,
+      dirty: this.#dirty(),
       splice: splice && Object.freeze(splice),
       properties,
     });
@@ -328,6 +504,8 @@ export class DocumentWriter {
     }
     this.#detail.historyUnits -= this.#retainedUnits;
     this.#states.clear();
+    this.#ids.clear();
+    this.#segments.clear();
     this.#detail.historyPropertyChanges -= this.#retainedChanges;
     this.#policies.clear();
     this.#past.length = 0;

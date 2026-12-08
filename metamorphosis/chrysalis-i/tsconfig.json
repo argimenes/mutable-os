@@ -10,5 +10,5 @@
     "skipLibCheck": true,
     "types": []
   },
-  "include": ["*.ts", "core/*.ts", "extensions/*.ts", "html/*.ts"]
+  "include": ["*.ts", "core/*.ts", "extensions/*.ts", "html/*.ts", "application/*.mts", "host/*.mts", "test/i2-sdk.compile.mts"]
 }

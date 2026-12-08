@@ -7,7 +7,15 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 test('resolved module edges respect the SDK, including re-exports and dynamic imports', () => {
-  const files = fs.readdirSync(root, { recursive: true }).filter((p) => p.endsWith('.ts'));
+  function sources(dir) {
+    return fs.readdirSync(path.join(root, dir), { withFileTypes: true }).flatMap((entry) => {
+      const name = path.join(dir, entry.name);
+      if (entry.isDirectory())
+        return ['dist', 'node_modules'].includes(entry.name) ? [] : sources(name);
+      return name.endsWith('.ts') ? [name] : [];
+    });
+  }
+  const files = sources('');
   assert(files.includes('core/document.ts') && files.includes('html/gateway.ts'));
   for (const file of files) {
     const source = ts.createSourceFile(
@@ -104,5 +112,60 @@ test('Solid fixture and independent browser workload import only public host and
       ts.forEachChild(node, visit);
     }
     visit(source);
+  }
+});
+
+test('I2 desktop, local adapter and independent fixtures use public semantic, admission and lifecycle entries', () => {
+  const layers = {
+    application: new Set(['../index.ts', 'ajv/dist/2020.js', 'jsonc-parser']),
+    host: new Set([
+      '@metamorphosis/chrysalis-i1',
+      '@metamorphosis/chrysalis-i1/html',
+      '@metamorphosis/chrysalis-i1/application',
+      '@metamorphosis/chrysalis-i1/foundation',
+      '@metamorphosis/chrysalis-i1/foundation/html',
+      '../application/storage.mjs',
+      'solid-js',
+      'solid-js/web',
+      'solid-js/html',
+      'esbuild',
+    ]),
+    test: new Set([
+      '@metamorphosis/chrysalis-i1',
+      '@metamorphosis/chrysalis-i1/foundation',
+      '@metamorphosis/chrysalis-i1/application',
+      '@metamorphosis/chrysalis-i1/folder',
+    ]),
+  };
+  for (const [layer, allowed] of Object.entries(layers)) {
+    const files =
+      layer === 'test'
+        ? ['i2.test.mjs']
+        : fs.readdirSync(path.join(root, layer)).filter((f) => f.endsWith('.mjs'));
+    for (const file of files) {
+      const ast = ts.createSourceFile(
+        file,
+        fs.readFileSync(path.join(root, layer, file), 'utf8'),
+        ts.ScriptTarget.Latest,
+        true,
+      );
+      function visit(node) {
+        const dynamic =
+          ts.isCallExpression(node) && node.expression.kind === ts.SyntaxKind.ImportKeyword;
+        const spec = dynamic ? node.arguments[0] : node.moduleSpecifier;
+        if (spec) {
+          assert(ts.isStringLiteral(spec), file);
+          const id = spec.text;
+          const sibling = /^\.\/[\w-]+\.(mjs|json)$/.test(id);
+          assert(
+            allowed.has(id) || sibling || (layer !== 'application' && id.startsWith('node:')),
+            file + ' → ' + id,
+          );
+          if (file === 'desktop.mjs') assert(!id.startsWith('node:') && !id.startsWith('..'), id);
+        }
+        ts.forEachChild(node, visit);
+      }
+      visit(ast);
+    }
   }
 });

@@ -14,6 +14,8 @@ export interface Role {
 export interface BlockType {
   readonly key: string;
   readonly capabilities: readonly string[];
+  /** Optional cold-admission check for extension-owned authored data. */
+  readonly validateData?: (data: Readonly<Record<string, unknown>>) => boolean;
   readonly roles: readonly Role[];
 }
 export interface AnnotationType {
@@ -34,6 +36,7 @@ export interface Registry {
 export interface Block extends Ref {
   readonly type: string;
   readonly text?: string;
+  readonly marks?: readonly Mark[];
 }
 export interface Edge {
   readonly from: Ref;
@@ -86,7 +89,14 @@ export type Command =
   | { kind: 'annotate'; start: number; end: number; type: string }
   | { kind: 'remove'; id: number }
   | { kind: 'undo' | 'redo' };
+export interface EditOrigin {
+  readonly occurrence: object;
+  readonly typingGroup?: object;
+  readonly before?: readonly [number, number]; // directed UTF-16 selection
+  readonly after?: readonly [number, number];
+}
 export interface Receipt {
+  readonly selection?: readonly [number, number];
   readonly revision: number;
   readonly changed: boolean;
 }
@@ -113,7 +123,7 @@ export interface Editor {
   intersect(start: number, end: number): readonly Mark[];
   scalarAt(unit: number): number;
   unitAt(scalar: number): number;
-  dispatch(command: Command, expectedRevision: number): Receipt;
+  dispatch(command: Command, expectedRevision: number, origin?: EditOrigin): Receipt;
   subscribe(
     receive: (delta: Delta) => void,
     onOwnerClose?: () => void,
@@ -126,7 +136,15 @@ export interface Editor {
     onFailure?: (reason: unknown) => void,
   ): () => void;
 }
+export interface History {
+  readonly oldestUndoableRevision: number | undefined;
+  readonly canUndo: boolean;
+  readonly canRedo: boolean;
+  /** Capture the current history identity. Acknowledge only after verified storage. */
+  checkpoint(): () => void;
+}
 export interface Runtime {
+  history(ref: Ref): History;
   type(ref: Ref): string;
   targets(ref: Ref, role: string): readonly Ref[];
   editor(ref: Ref): Editor;
