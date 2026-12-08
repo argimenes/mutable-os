@@ -1,5 +1,17 @@
-// A third-party Solid host. Its textbox and range handles belong to the native
-// view. Only its surrounding controls and committed status are reactive.
+/** A third-party Solid fixture mounts an editor through the public view registry. Solid
+ * owns controls and committed revision text. The native view owns the textbox, selection
+ * and highlight handles; hiding it permits the writer and its independent owner
+ * subscription to survive. */
+
+/**
+ * Glossary
+ * Occurrence — One mount of the registry-provided native view.
+ * Owner subscription — A subscription to the writer’s revision and close events.
+ * Solid root — The component lifetime that owns reactive effects and their disposal.
+ * Page cache — A persisted pagehide event can mean a suspended page that will resume with
+ * its runtime.
+ */
+
 import { createComponent, createSignal, createEffect, onMount, onCleanup } from 'solid-js';
 import { render } from 'solid-js/web';
 import { createRuntime, createRegistry } from '@metamorphosis/chrysalis-i1';
@@ -7,6 +19,8 @@ import { createViews } from '@metamorphosis/chrysalis-i1/html';
 import { installFoundation, refs, trialGraph } from '@metamorphosis/chrysalis-i1/foundation';
 import { installFoundationViews } from '@metamorphosis/chrysalis-i1/foundation/html';
 
+/** Create a registry, runtime and reactive component under host. Return the editor for
+ * independent edits and a disposer for the runtime and Solid root. */
 export function mountHybrid(host) {
   const registry = createRegistry();
   installFoundation(registry);
@@ -18,21 +32,24 @@ export function mountHybrid(host) {
   const runtime = createRuntime(registry, trialGraph('Leonardo da Vinci'));
   const editor = runtime.editor(refs.text);
   editor.dispatch({ kind: 'annotate', type: name.key, start: 0, end: 8 }, editor.revision);
+  /** Subscribe to committed owner state while the component lives. The visibility effect
+   * acquires a native occurrence only while shown and registers cleanup on that specific
+   * effect. */
   function Hybrid() {
     const section = document.createElement('section');
     section.innerHTML =
       '<button class="toggle"></button> <button class="append">Append punctuation</button><p class="revision"></p><div class="native"></div>';
-    const native = section.querySelector('.native'),
-      toggle = section.querySelector('.toggle');
-    const [visible, setVisible] = createSignal(true),
-      [revision, setRevision] = createSignal(editor.revision);
+    const nativeHost = section.querySelector('.native');
+    const toggle = section.querySelector('.toggle');
+    const [visible, setVisible] = createSignal(true);
+    const [revision, setRevision] = createSignal(editor.revision);
     const [open, setOpen] = createSignal(true);
-    const release = editor.subscribeOwner(
+    const unsubscribeOwner = editor.subscribeOwner(
       'revision',
-      (s) => setRevision(s.revision),
+      (state) => setRevision(state.revision),
       () => setOpen(false),
     );
-    onCleanup(release);
+    onCleanup(unsubscribeOwner);
     toggle.onclick = () => setVisible((v) => !v);
     section.querySelector('.append').onclick = () =>
       editor.dispatch(
@@ -49,18 +66,18 @@ export function mountHybrid(host) {
     onMount(() =>
       createEffect(() => {
         toggle.textContent = visible() ? 'Close editor' : 'Open editor';
-        if (visible()) onCleanup(views.mount(runtime, refs.text, native));
+        if (visible()) onCleanup(views.mount(runtime, refs.text, nativeHost));
       }),
     );
     return section;
   }
-  const close = render(() => createComponent(Hybrid, {}), host);
+  const disposeComponent = render(() => createComponent(Hybrid, {}), host);
   return {
     runtime,
     editor,
     dispose() {
       runtime.dispose();
-      close();
+      disposeComponent();
     },
   };
 }

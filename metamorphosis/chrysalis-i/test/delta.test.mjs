@@ -1,11 +1,29 @@
+/** Qualify compact deltas entirely through the exported SDK. One family of tests records
+ * work for shared or translated boundaries; another compares the writer against a flat set
+ * of memberships per scalar. History, late readers and projected ranges must agree on the
+ * revision that produced each delta. */
+
+/**
+ * Glossary
+ * Delta — Revision-specific notification of a committed change.
+ * Affinity — The admission rule for text inserted at a range’s start or end.
+ * Membership — A scalar contributes to a mark exactly when its membership set contains that
+ * ID.
+ * Subtree maximum — Largest endpoint in an interval subtree, used to prune intersection
+ * queries.
+ */
+
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRuntime, createRegistry } from '@metamorphosis/chrysalis-i1';
 import { installFoundation, refs, trialGraph, types } from '@metamorphosis/chrysalis-i1/foundation';
 
-function trial(length) {
-  const reg = createRegistry();
-  installFoundation(reg);
+/** Create a fresh writer over an ASCII block of the requested scalar length. Install all
+ * four combinations of boundary affinity and return public commands that dispatch at the
+ * current revision. */
+function createAffinityTrial(length) {
+  const registry = createRegistry();
+  installFoundation(registry);
   const policies = [];
   for (const includeStart of [true, false])
     for (const includeEnd of [true, false]) {
@@ -15,24 +33,24 @@ function trial(length) {
         includeStart,
         includeEnd,
       };
-      reg.install({ annotations: [type] });
+      registry.install({ annotations: [type] });
       policies.push(type);
     }
-  const runtime = createRuntime(reg, trialGraph('a'.repeat(length))),
-    editor = runtime.editor(refs.text);
+  const runtime = createRuntime(registry, trialGraph('a'.repeat(length)));
+  const editor = runtime.editor(refs.text);
   const send = (c) => editor.dispatch(c, editor.revision);
   const mark = (start, end, type = types.red) => send({ kind: 'annotate', start, end, type });
   const replace = (start, end, text) => send({ kind: 'replace', start, end, text });
   return { editor, runtime, send, mark, replace, policies };
 }
 test('compact forward, inverse and redo preserve suffix IDs with bounded directory and overlap work', () => {
-  const { runtime, editor, mark, replace, send } = trial(20050);
+  const { runtime, editor, mark, replace, send } = createAffinityTrial(20050);
   for (let i = 0; i < 10000; i++) mark(i + 10000, i + 10002);
-  const initial = editor.mark(1),
-    deltas = [];
+  const initial = editor.mark(1);
+  const deltas = [];
   editor.subscribe((d) => deltas.push(d));
-  const before = runtime.diagnostics(),
-    work = runtime.work();
+  const before = runtime.diagnostics();
+  const work = runtime.work();
   replace(0, 0, '🦋');
   send({ kind: 'undo' });
   send({ kind: 'redo' });
@@ -62,7 +80,7 @@ test('compact forward, inverse and redo preserve suffix IDs with bounded directo
 });
 
 test('a shared gap splits by affinity once, spares an adjacent deletion and releases divergent preimages', () => {
-  const { runtime, editor, mark, replace, send, policies } = trial(12);
+  const { runtime, editor, mark, replace, send, policies } = createAffinityTrial(12);
   for (let i = 0; i < 1000; i++) mark(4, 8, policies[i % 4].key);
   assert.equal(runtime.diagnostics().liveAnchors, 4);
   const pre = runtime.diagnostics();
@@ -89,7 +107,7 @@ test('a shared gap splits by affinity once, spares an adjacent deletion and rele
 });
 
 test('external revision-specific details survive later commits and reject a delayed lookup', () => {
-  const { editor, runtime, mark, replace, send, policies } = trial(12);
+  const { editor, runtime, mark, replace, send, policies } = createAffinityTrial(12);
   mark(3, 9, policies[0].key);
   mark(3, 9);
   let deliveries = [];
@@ -105,7 +123,7 @@ test('external revision-specific details survive later commits and reject a dela
     [3, 3, 3, 4],
   );
   assert.equal(absent.before, undefined);
-  const sibling = trial(12);
+  const sibling = createAffinityTrial(12);
   sibling.editor.subscribe((other) => assert.throws(() => editor.detail(other, 1)));
   sibling.replace(0, 0, 'x');
   assert.equal(sibling.runtime.work().listenerFailures, 0);
@@ -124,22 +142,26 @@ test('external revision-specific details survive later commits and reject a dela
 });
 
 test('generated production splices and both history directions agree with scalar membership for every affinity', () => {
-  const { editor, mark, replace, send, policies, runtime } = trial(40);
-  let seed = 819,
-    next = 1,
-    labels = Array.from({ length: 40 }, () => new Set());
+  const { editor, mark, replace, send, policies, runtime } = createAffinityTrial(40);
+  let seed = 819;
+  let next = 1;
+  let membershipByScalar = Array.from({ length: 40 }, () => new Set());
   const pick = (n) => {
     seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
     return Math.floor((seed / 2 ** 32) * n);
   };
-  const specs = new Map();
-  let before, details, delta;
+  const policyById = new Map();
+  let before;
+  let details;
+  let delta;
   editor.subscribe((d) => {
     delta = d;
-    details = new Map([...specs.keys()].map((id) => [id, editor.detail(d, id)]));
+    details = new Map([...policyById.keys()].map((id) => [id, editor.detail(d, id)]));
   });
-  function expected(sets) {
-    return [...specs].flatMap(([id, policy]) => {
+  /** Reconstruct each nonempty numeric range from its first and last occupied scalar. An ID
+   * absent from every membership set has retired. */
+  function rangesFromMembership(sets) {
+    return [...policyById].flatMap(([id, policy]) => {
       const start = sets.findIndex((s) => s.has(id));
       return start < 0
         ? []
@@ -154,71 +176,82 @@ test('generated production splices and both history directions agree with scalar
           ];
     });
   }
-  function check(pre, post) {
-    assert.deepEqual(editor.marks(), post);
+  /** Compare the live ranges and captured per-ID details with both oracle generations.
+   * Membership changes require overlap with actual removed or inserted scalars, so
+   * insertion beside a range alone is insufficient. */
+  function verifyDeltaAgainstRanges(rangesBefore, rangesAfter) {
+    assert.deepEqual(editor.marks(), rangesAfter);
     for (const [id, detail] of details) {
-      const a = pre.find((m) => m.id === id),
-        b = post.find((m) => m.id === id);
-      assert.deepEqual(detail.before, a);
-      assert.deepEqual(detail.after, b);
-      const s = delta.splice;
-      const hit = (m, n) => !!m && n > 0 && m.start < s.at + n && m.end > s.at;
+      const previousRange = rangesBefore.find((m) => m.id === id);
+      const currentRange = rangesAfter.find((m) => m.id === id);
+      assert.deepEqual(detail.before, previousRange);
+      assert.deepEqual(detail.after, currentRange);
+      const splice = delta.splice;
+      const intersectsSplice = (m, spanLength) =>
+        !!m && spanLength > 0 && m.start < splice.at + spanLength && m.end > splice.at;
       assert.equal(
         detail.membershipChanged,
-        !!s && (hit(a, s.removedScalars) || hit(b, s.insertedScalars)),
+        !!splice &&
+          (intersectsSplice(previousRange, splice.removedScalars) ||
+            intersectsSplice(currentRange, splice.insertedScalars)),
       );
     }
   }
   for (let step = 0; step < 250; step++) {
-    const n = labels.length,
-      a = pick(n + 1),
-      b = Math.min(n, a + pick(7));
-    before = expected(labels);
-    if (step % 3 === 0 && a < n) {
-      const end = a + 1 + pick(n - a),
-        policy = policies[pick(4)],
-        id = next++;
-      specs.set(id, policy);
-      mark(a, end, policy.key);
-      for (let i = a; i < end; i++) labels[i].add(id);
+    const scalarLength = membershipByScalar.length;
+    const startGap = pick(scalarLength + 1);
+    const endGap = Math.min(scalarLength, startGap + pick(7));
+    before = rangesFromMembership(membershipByScalar);
+    if (step % 3 === 0 && startGap < scalarLength) {
+      const end = startGap + 1 + pick(scalarLength - startGap);
+      const policy = policies[pick(4)];
+      const id = next++;
+      policyById.set(id, policy);
+      mark(startGap, end, policy.key);
+      for (let i = startGap; i < end; i++) membershipByScalar[i].add(id);
     } else {
       const text = ['', '🦋', 'é', 'xyz'][pick(4)];
       const admitted = new Set();
       for (const m of before) {
-        const p = specs.get(m.id),
-          left = labels[a - 1]?.has(m.id),
-          right = labels[b]?.has(m.id);
+        const policy = policyById.get(m.id);
+        const left = membershipByScalar[startGap - 1]?.has(m.id);
+        const right = membershipByScalar[endGap]?.has(m.id);
         if (
           (left && right) ||
-          (a === b && ((left && p.includeEnd) || (right && p.includeStart))) ||
-          (a < b && m.start >= a && m.end <= b)
+          (startGap === endGap &&
+            ((left && policy.includeEnd) || (right && policy.includeStart))) ||
+          (startGap < endGap && m.start >= startGap && m.end <= endGap)
         )
           admitted.add(m.id);
       }
-      if (!replace(a, b, text).changed) continue;
-      labels.splice(a, b - a, ...Array.from(text, () => new Set(admitted)));
+      if (!replace(startGap, endGap, text).changed) continue;
+      membershipByScalar.splice(
+        startGap,
+        endGap - startGap,
+        ...Array.from(text, () => new Set(admitted)),
+      );
     }
-    const after = expected(labels);
-    check(before, after);
+    const after = rangesFromMembership(membershipByScalar);
+    verifyDeltaAgainstRanges(before, after);
     send({ kind: 'undo' });
-    check(after, before);
+    verifyDeltaAgainstRanges(after, before);
     send({ kind: 'redo' });
-    check(before, after);
-    const g = pick(labels.length + 1);
+    verifyDeltaAgainstRanges(before, after);
+    const queryGap = pick(membershipByScalar.length + 1);
     assert.deepEqual(
-      editor.boundaries(g).sort((a, b) => a - b),
-      after.filter((m) => m.start === g || m.end === g).map((m) => m.id),
+      editor.boundaries(queryGap).sort((a, b) => a - b),
+      after.filter((m) => m.start === queryGap || m.end === queryGap).map((m) => m.id),
     );
     assert.deepEqual(
-      editor.intersect(g, Math.min(labels.length, g + 1)),
-      after.filter((m) => labels[g]?.has(m.id)),
+      editor.intersect(queryGap, Math.min(membershipByScalar.length, queryGap + 1)),
+      after.filter((m) => membershipByScalar[queryGap]?.has(m.id)),
     );
   }
   runtime.dispose();
 });
 
 test('surviving handles and subtree maxima remain ordered through page splits, merges and inverse replay', () => {
-  const { editor, runtime, mark, replace, send, policies } = trial(4000);
+  const { editor, runtime, mark, replace, send, policies } = createAffinityTrial(4000);
   for (let i = 0; i < 1500; i++) {
     const start = 1 + ((i * 733) % 3000);
     mark(start, start + 1 + (i % 89), policies[i % 4].key);

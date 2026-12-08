@@ -1,4 +1,17 @@
-// Run exactly the same commands against the archived I1-C and the working tree.
+/** Compare compact deltas with the archived I1-C numeric predecessor. Each version receives
+ * identical annotations and scalar splices. Resolve output ranges, intersections and both
+ * history directions independently of the measured dispatch. Release the archive after all
+ * distributions finish. */
+
+/**
+ * Glossary
+ * Explicit change — An entry in the published properties or predecessor marks collection.
+ * Membership — Which property IDs cover a removed or inserted scalar.
+ * Shared distribution — Many marks with the same endpoints.
+ * Inverse replay — Undo a measured change, compare to the original state, then redo and
+ * check the edited state.
+ */
+
 import assert from 'node:assert/strict';
 import os from 'node:os';
 import { control, load, current } from '../i1c/control.mjs';
@@ -7,86 +20,98 @@ import { fixture } from '../i1c/anchors.mjs';
 const revision = '7475ace4b68bccbc8f0d8a7ac36a37a3a9c22211';
 const base = control(revision);
 try {
-  const rows = [],
-    n = 100000;
+  const rows = [];
+  const scalarLength = 100000;
   const api = await Promise.all([load(base.path), load(current)]);
-  for (const [distribution, a, b, text] of [
+  for (const [distribution, startGap, endGap, text] of [
     ['suffix', 0, 0, '🦋'],
     ['crossing', 50000, 50000, '🦋'],
     ['shared', 50000, 50000, '🦋'],
     ['shared', 50000, 50005, ''],
     ['hot', 49999, 50002, 'X'],
   ]) {
-    const marks = fixture(n, 10000, distribution);
+    const marks = fixture(scalarLength, 10000, distribution);
     let oracle;
     for (const [version, lib] of api.entries()) {
-      const reg = lib.createRegistry();
-      lib.installFoundation(reg);
-      for (const l of [false, true])
-        for (const r of [false, true])
-          reg.install({
+      const registry = lib.createRegistry();
+      lib.installFoundation(registry);
+      for (const includeStart of [false, true])
+        for (const includeEnd of [false, true])
+          registry.install({
             annotations: [
               {
-                key: 'probe/a' + Number(l) + Number(r) + '@1',
+                key: 'probe/a' + Number(includeStart) + Number(includeEnd) + '@1',
                 label: 'Witness',
-                includeStart: l,
-                includeEnd: r,
+                includeStart: includeStart,
+                includeEnd: includeEnd,
               },
             ],
           });
-      const rt = lib.createRuntime(reg, lib.trialGraph('a'.repeat(n))),
-        e = rt.editor(lib.refs.text);
-      const send = (c) => e.dispatch(c, e.revision);
-      for (const m of marks)
+      const runtime = lib.createRuntime(registry, lib.trialGraph('a'.repeat(scalarLength)));
+      const editor = runtime.editor(lib.refs.text);
+      const send = (command) => editor.dispatch(command, editor.revision);
+      for (const mark of marks)
         send({
           kind: 'annotate',
-          start: m.start,
-          end: m.end,
-          type: 'probe/a' + Number(m.left) + Number(m.right) + '@1',
+          start: mark.start,
+          end: mark.end,
+          type: 'probe/a' + Number(mark.left) + Number(mark.right) + '@1',
         });
-      const initial = e.marks();
+      const initial = editor.marks();
       let delta;
-      e.subscribe((d) => {
+      editor.subscribe((d) => {
         delta = d;
       });
-      const counts = () => ({ ...rt.work(), ...rt.diagnostics() });
-      function measure(op, fn) {
-        const before = counts(),
-          start = performance.now();
+      const counts = () => ({ ...runtime.work(), ...runtime.diagnostics() });
+      /** Run one synchronous operation and append its milliseconds and counter differences
+       * to rows. A missing predecessor counter is reported as null. Query rows carry no
+       * edit notification. */
+      function measure(operation, fn) {
+        const before = counts();
+        const start = performance.now();
         fn();
-        const ms = performance.now() - start,
-          after = counts();
-        const d = (key) => (after[key] === undefined ? null : after[key] - before[key]);
+        const ms = performance.now() - start;
+        const after = counts();
+        const counterDelta = (key) => (after[key] === undefined ? null : after[key] - before[key]);
         rows.push({
           version: version ? 'I1-D' : 'I1-C',
           distribution,
-          a,
-          b,
-          op,
+          a: startGap,
+          b: endGap,
+          op: operation,
           ms,
-          examined: d('segmentVisits'),
-          explicitChanges: op === 'query' ? 0 : (delta.properties ?? delta.marks).length,
-          extraTouched: op === 'query' ? 0 : (delta.touched?.length ?? 0),
-          boundaryWrites: d('boundaryWrites'),
-          anchorsRelocated: d('anchorsRelocated'),
-          anchorSteps: d('anchorIndexSteps'),
-          intervalSteps: d('intervalIndexSteps'),
-          historyUnits: d('historyUnits'),
-          historyChanges: d('historyPropertyChanges'),
-          deliveries: d('deliveries'),
+          examined: counterDelta('segmentVisits'),
+          explicitChanges: operation === 'query' ? 0 : (delta.properties ?? delta.marks).length,
+          extraTouched: operation === 'query' ? 0 : (delta.touched?.length ?? 0),
+          boundaryWrites: counterDelta('boundaryWrites'),
+          anchorsRelocated: counterDelta('anchorsRelocated'),
+          anchorSteps: counterDelta('anchorIndexSteps'),
+          intervalSteps: counterDelta('intervalIndexSteps'),
+          historyUnits: counterDelta('historyUnits'),
+          historyChanges: counterDelta('historyPropertyChanges'),
+          deliveries: counterDelta('deliveries'),
         });
       }
-      const edit = () => send({ kind: 'replace', start: a, end: b, text });
+      const edit = () => send({ kind: 'replace', start: startGap, end: endGap, text });
       measure('edit', edit);
       const editRow = rows.at(-1);
-      const edited = e.marks();
-      const membership = initial.filter((m) => m.start < b && m.end > a && b > a).length;
+      const edited = editor.marks();
+      /** Count marks intersecting removed text separately from marks owning inserted text.
+       * Either condition changes scalar membership even when an endpoint remains
+       * numerically unchanged. */
+      const membership = initial.filter(
+        (mark) => mark.start < endGap && mark.end > startGap && endGap > startGap,
+      ).length;
       const added = new Set(
         edited
-          .filter((m) => text && m.start < a + Array.from(text).length && m.end > a)
-          .map((m) => m.id),
+          .filter(
+            (mark) =>
+              text && mark.start < startGap + Array.from(text).length && mark.end > startGap,
+          )
+          .map((mark) => mark.id),
       );
-      for (const m of initial) if (b > a && m.start < b && m.end > a) added.add(m.id);
+      for (const mark of initial)
+        if (endGap > startGap && mark.start < endGap && mark.end > startGap) added.add(mark.id);
       Object.assign(rows.at(-1), {
         membershipChanged: added.size,
         removedTextMembers: membership,
@@ -94,7 +119,7 @@ try {
       });
       let hits;
       measure('query', () => {
-        hits = e.intersect(n / 2, n / 2 + 2);
+        hits = editor.intersect(scalarLength / 2, scalarLength / 2 + 2);
       });
       rows.at(-1).hits = hits.length;
       if (oracle) {
@@ -102,10 +127,10 @@ try {
         assert.deepEqual(hits, oracle.hits);
       } else oracle = { edited, hits };
       measure('undo', () => send({ kind: 'undo' }));
-      assert.deepEqual(e.marks(), initial);
-      assert.equal(e.read(), 'a'.repeat(n));
+      assert.deepEqual(editor.marks(), initial);
+      assert.equal(editor.read(), 'a'.repeat(scalarLength));
       measure('redo', () => send({ kind: 'redo' }));
-      assert.deepEqual(e.marks(), edited);
+      assert.deepEqual(editor.marks(), edited);
       const repeat = [];
       for (let i = 0; i < 7; i++) {
         send({ kind: 'undo' });
@@ -113,9 +138,9 @@ try {
         edit();
         repeat.push(performance.now() - start);
       }
-      editRow.medianMs = repeat.sort((a, b) => a - b)[3];
-      rt.dispose();
-      if (version) assert.equal(rt.diagnostics().liveAnchors, 0);
+      editRow.medianMs = repeat.sort((startGap, endGap) => startGap - endGap)[3];
+      runtime.dispose();
+      if (version) assert.equal(runtime.diagnostics().liveAnchors, 0);
     }
   }
   console.log(

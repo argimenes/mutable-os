@@ -1,12 +1,25 @@
+/** Launch Chrome against the built Atlas host and inject in-memory fixture bundles. The
+ * journey checks mount, withdrawal, remount and subscriber failure, then compares native
+ * text, selection and range work across mounted occurrences. The runner owns its browser
+ * and server process. */
+
+/**
+ * Glossary
+ * Hybrid — A Solid component surrounding a native editor occurrence.
+ * Owner delivery — Notification of shared metadata such as committed revision.
+ * Content delivery — Notification of a committed edit to a Block subscriber.
+ * CDP — Chrome DevTools Protocol, used here to force GC and read heap bytes.
+ */
+
 import { createRequire } from 'node:module';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
-const atlas = new URL('../../../../atlas-viewer/', import.meta.url),
-  require = createRequire(new URL('package.json', atlas));
-const { chromium } = require('playwright-core'),
-  { build } = require('esbuild');
+const atlas = new URL('../../../../atlas-viewer/', import.meta.url);
+const require = createRequire(new URL('package.json', atlas));
+const { chromium } = require('playwright-core');
+const { build } = require('esbuild');
 const bundle = await build({
   entryPoints: [fileURLToPath(new URL('browser-fixture.mjs', import.meta.url))],
   format: 'esm',
@@ -26,11 +39,11 @@ const server = spawn(process.execPath, ['server.mjs'], {
 });
 let browser;
 try {
-  const [out] = await once(server.stdout, 'data'),
-    base = String(out).match(/http:\/\/127\.0\.0\.1:\d+/)[0];
+  const [startupOutput] = await once(server.stdout, 'data');
+  const serverUrl = String(startupOutput).match(/http:\/\/127\.0\.0\.1:\d+/)[0];
   browser = await chromium.launch({ channel: 'chrome', headless: true });
-  const page = await browser.newPage(),
-    errors = [];
+  const page = await browser.newPage();
+  const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.route('**/probe.js', (route) =>
     route.fulfill({ contentType: 'application/javascript', body: bundle.outputFiles[0].text }),
@@ -41,7 +54,7 @@ try {
       body: projectionBundle.outputFiles[0].text,
     }),
   );
-  await page.goto(base + '/prototypes/i1-solid.html');
+  await page.goto(serverUrl + '/prototypes/i1-solid.html');
   const field = page.getByRole('textbox');
   await field.waitFor();
   assert.equal(await field.textContent(), 'Leonardo da Vinci');
@@ -75,21 +88,23 @@ try {
   await page.getByText('Open editor').click();
   assert.equal(await field.textContent(), 'Leonardo da Vinci!..');
   assert.equal(await page.getByRole('alert').count(), 0);
+  /** Count content and owner deliveries separately while toggling the native occurrence.
+   * The writer remains usable after the textbox subscription is removed. */
   const lifecycle = await page.evaluate(async () => {
     const { mountHybrid } = await import('/prototypes/i1-solid.js');
     const host = document.createElement('div');
     document.body.append(host);
     const trial = mountHybrid(host);
-    const counts = () => ({
+    const deliveryCounts = () => ({
       d: trial.runtime.work().deliveries,
       o: trial.runtime.diagnostics().ownerDeliveries,
     });
-    const before = counts();
+    const before = deliveryCounts();
     host.querySelector('.append').click();
-    const opened = counts();
+    const opened = deliveryCounts();
     host.querySelector('.toggle').click();
     host.querySelector('.append').click();
-    const closed = counts();
+    const closed = deliveryCounts();
     trial.dispose();
     host.remove();
     return {
@@ -99,17 +114,20 @@ try {
     };
   });
   assert.deepEqual(lifecycle, { open: [1, 2], closed: [0, 1], children: 0 });
-  await page.goto(base + '/prototypes/i1.html?i1=0');
+  await page.goto(serverUrl + '/prototypes/i1.html?i1=0');
   const projection = await page.evaluate(async () => (await import('/projection.js')).projection());
-  const cdp = await page.context().newCDPSession(page);
-  await cdp.send('Performance.enable');
+  const debugSession = await page.context().newCDPSession(page);
+  await debugSession.send('Performance.enable');
+  /** Force browser GC, then read JSHeapUsedSize from the debug session in bytes.
+   * Differences between mount, baseline and release are heap samples, not deterministic
+   * allocation counts. */
   async function heap() {
-    await cdp.send('HeapProfiler.collectGarbage');
-    const { metrics } = await cdp.send('Performance.getMetrics');
+    await debugSession.send('HeapProfiler.collectGarbage');
+    const { metrics } = await debugSession.send('Performance.getMetrics');
     return metrics.find((m) => m.name === 'JSHeapUsedSize').value;
   }
   const rows = [];
-  for (const [n, marks, clients] of [
+  for (const [scalarLength, marks, clients] of [
     [10000, 64, 0],
     [10000, 64, 1],
     [10000, 64, 2],
@@ -120,7 +138,7 @@ try {
       async (args) => {
         window.probe = (await import('/probe.js')).fixture(...args);
       },
-      [n, marks, clients],
+      [scalarLength, marks, clients],
     );
     const mounted = await heap();
     const row = await page.evaluate(() => window.probe.measure());
@@ -136,7 +154,7 @@ try {
       const picker = page.getByRole('combobox', { name: 'Range IDs' });
       await picker.selectOption('499');
       assert.equal(await page.locator('li[data-id]').count(), 20);
-      const lastStart = n / 2 + Math.floor((9999 * (n / 2 - 30)) / marks);
+      const lastStart = scalarLength / 2 + Math.floor((9999 * (scalarLength / 2 - 30)) / marks);
       await page
         .getByText('Red · [' + lastStart + ', ' + (lastStart + 30) + ')', { exact: true })
         .waitFor();

@@ -1,4 +1,15 @@
-// Extract only the immutable I1 trial, with no checkout of the user's tree.
+/** Load the historical I1 package and its foundation extension from a Git archive. Each
+ * extraction lives in an owned temporary directory, so the archived writer and the
+ * working-tree writer can run in one comparison without changing either checkout. */
+
+/**
+ * Glossary
+ * Control — The historical package extracted from the requested Git commit.
+ * Package root — The directory containing that version’s semantic and foundation entry
+ * points.
+ * Extraction — A temporary tree holding a Git archive, owned by the caller until close().
+ */
+
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -6,25 +17,31 @@ import { join } from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 export const revision = 'd0badbfe725e9da813130b8d92e7ffeb5cb1a26c';
 export const current = fileURLToPath(new URL('../../', import.meta.url));
+/** Extract the named commit, defaulting to the recorded I1 control. A successful caller
+ * owns close(); failure before handoff removes the partial extraction and propagates the
+ * Git or tar error. */
 export function control(commit = revision) {
-  const dir = mkdtempSync(join(tmpdir(), 'chrysalis-control-'));
+  const temporaryRoot = mkdtempSync(join(tmpdir(), 'chrysalis-control-'));
+  const removeExtraction = () => rmSync(temporaryRoot, { recursive: true, force: true });
   try {
-    const bytes = execFileSync('git', ['archive', commit, 'metamorphosis/chrysalis-i'], {
+    const archiveBytes = execFileSync('git', ['archive', commit, 'metamorphosis/chrysalis-i'], {
       cwd: join(current, '../..'),
     });
-    execFileSync('tar', ['-xf', '-', '-C', dir], { input: bytes });
+    execFileSync('tar', ['-xf', '-', '-C', temporaryRoot], { input: archiveBytes });
     return {
-      path: join(dir, 'metamorphosis/chrysalis-i'),
-      close: () => rmSync(dir, { recursive: true, force: true }),
+      path: join(temporaryRoot, 'metamorphosis/chrysalis-i'),
+      close: removeExtraction,
     };
   } catch (e) {
-    rmSync(dir, { recursive: true, force: true });
+    removeExtraction();
     throw e;
   }
 }
-export async function load(dir) {
+/** Import the two entry points from the supplied package root. The absolute file URLs keep
+ * different archived revisions distinct in the module cache. */
+export async function load(packageRoot) {
   return {
-    ...(await import(pathToFileURL(join(dir, 'index.ts')))),
-    ...(await import(pathToFileURL(join(dir, 'extensions/foundation.ts')))),
+    ...(await import(pathToFileURL(join(packageRoot, 'index.ts')))),
+    ...(await import(pathToFileURL(join(packageRoot, 'extensions/foundation.ts')))),
   };
 }

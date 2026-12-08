@@ -1,3 +1,17 @@
+/** Drive the local application in Chrome against a real temporary workspace. A fresh server
+ * and browser can reopen that same folder, making saved JSON an independent restart
+ * oracle. The selected journey covers the base desktop, topology or interactions; final
+ * cleanup owns all processes and the folder. */
+
+/**
+ * Glossary
+ * Writer — The folder-backed process serving the local desktop.
+ * Peer — Another mounted occurrence of a shared document.
+ * Durable bytes — File contents read independently from disk after an explicit Save.
+ * Native selection — Browser anchor and focus positions measured in UTF-16 units.
+ * Cold restart — A new server process and browser session reading the same temporary folder.
+ */
+
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
@@ -6,28 +20,35 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
-const cwd = fileURLToPath(new URL('../', import.meta.url));
+const packageRoot = fileURLToPath(new URL('../', import.meta.url));
 const { chromium } = createRequire(new URL('../../../atlas-viewer/package.json', import.meta.url))(
   'playwright-core',
 );
-const dir = await mkdtemp(path.join(tmpdir(), 'chrysalis-restart-'));
-let server, browser, page, base;
+const workspaceFolder = await mkdtemp(path.join(tmpdir(), 'chrysalis-restart-'));
+let server;
+let browser;
+let page;
+let serverUrl;
 const errors = [];
+/** Start a writer on an ephemeral port, connect a clean Chromium page and wait until the
+ * desktop is ready. The fixture’s delayed Save creates an observable in-flight window. */
 async function launch() {
-  server = spawn(process.execPath, ['host/server.mjs', dir], {
-    cwd,
+  server = spawn(process.execPath, ['host/server.mjs', workspaceFolder], {
+    cwd: packageRoot,
     env: { ...process.env, CHRYSALIS_PORT: '0', CHRYSALIS_SAVE_DELAY_MS: '200' },
     stdio: ['ignore', 'pipe', 'inherit'],
   });
   const [line] = await once(server.stdout, 'data');
-  base = String(line).match(/http:\/\/127\.0\.0\.1:\d+/)[0];
+  serverUrl = String(line).match(/http:\/\/127\.0\.0\.1:\d+/)[0];
   browser = await chromium.launch({ channel: 'chrome', headless: true });
   page = await browser.newPage({ viewport: { width: 1480, height: 920 } });
   page.setDefaultTimeout(6000);
   page.on('pageerror', (e) => errors.push(e.message));
-  await page.goto(base);
+  await page.goto(serverUrl);
   await page.getByRole('button', { name: 'New Document', exact: true }).waitFor();
 }
+/** Close this browser and stop the writer, awaiting process exit before another launch may
+ * reuse the folder. Durable files survive between launches. */
 async function stop() {
   if (browser) {
     await browser.close();
@@ -40,35 +61,44 @@ async function stop() {
     server = undefined;
   }
 }
+/** Invoke the named desktop action and complete its filename dialog, so creation and
+ * opening pass through normal UI admission. */
 async function named(action, name) {
   await page.getByRole('button', { name: action, exact: true }).click();
   await page.locator('dialog input').fill(name);
   await page.getByRole('button', { name: 'Continue' }).click();
 }
-async function select(field, a, b) {
+/** Focus the supplied occurrence and set a directed DOM selection using UTF-16 anchor and
+ * focus gaps. */
+async function select(field, anchorUnit, focusUnit) {
   await field.evaluate(
-    (el, [a, b]) => {
+    (el, [anchorUnit, focusUnit]) => {
       el.focus();
-      getSelection().setBaseAndExtent(el.firstChild, a, el.firstChild, b);
+      getSelection().setBaseAndExtent(el.firstChild, anchorUnit, el.firstChild, focusUnit);
     },
-    [a, b],
+    [anchorUnit, focusUnit],
   );
 }
-async function drag(handle, dx, dy, cancel = false) {
-  const box = await handle.boundingBox(),
-    x = box.x + box.width / 2,
-    y = box.y + box.height / 2;
+/** Drag a handle from its center by CSS pixel deltas. Escape before mouseup simulates
+ * cancellation during a captured drag. */
+async function drag(handle, deltaX, deltaY, cancel = false) {
+  const box = await handle.boundingBox();
+  const x = box.x + box.width / 2;
+  const y = box.y + box.height / 2;
   await page.mouse.move(x, y);
   await page.mouse.down();
-  await page.mouse.move(x + dx, y + dy, { steps: 3 });
+  await page.mouse.move(x + deltaX, y + deltaY, { steps: 3 });
   if (cancel) await page.keyboard.press('Escape');
   await page.mouse.up();
 }
-const disk = async (key) => JSON.parse(await readFile(path.join(dir, key), 'utf8'));
-async function qualifyI2() {
+const disk = async (key) => JSON.parse(await readFile(path.join(workspaceFolder, key), 'utf8'));
+/** Verify single-writer exclusion, then exercise native multiline, selection, clipboard
+ * and IME paths in a disposable scratch document. Closing with Discard must leave the
+ * workspace folder empty. */
+async function qualifyNativeTextInput() {
   const secondContext = await browser.newContext();
   const secondPage = await secondContext.newPage();
-  await secondPage.goto(base);
+  await secondPage.goto(serverUrl);
   await secondPage.getByText(/already has an active application/).waitFor();
   await secondContext.close();
   await named('New Document', 'scratch.ink');
@@ -162,10 +192,16 @@ async function qualifyI2() {
     ),
     true,
   );
-  assert.deepEqual(await readdir(dir), []);
+  assert.deepEqual(await readdir(workspaceFolder), []);
+}
+
+/** Exercise a second browser context against the live writer, then drive native edits,
+ * explicit saves, independent placements and reopen against the same real folder. */
+async function qualifyI2() {
+  await qualifyNativeTextInput();
   await named('New Document', 'folio.ink');
-  const pane = page.locator('.pane'),
-    field = pane.first().getByRole('textbox');
+  const pane = page.locator('.pane');
+  const field = pane.first().getByRole('textbox');
   await named('New Document', 'unrelated.ink');
   const other = pane.nth(1);
   await other.getByRole('textbox').waitFor();
@@ -201,13 +237,23 @@ async function qualifyI2() {
     ['Blue', 6, 11, 'notes', 'rgb(36, 86, 149)'],
   ]) {
     await select(field, start, end);
-    await pane.first().getByRole('button', { name: 'Mark ' + name }).click();
+    await pane
+      .first()
+      .getByRole('button', { name: 'Mark ' + name })
+      .click();
     const key = 'trial-' + name.toLowerCase();
-    await pane.first().locator('li.' + key).waitFor();
+    await pane
+      .first()
+      .locator('li.' + key)
+      .waitFor();
     const paint = await field.evaluate((el, key) => {
       const style = getComputedStyle(el, '::highlight(' + key + ')');
-      return [[...CSS.highlights.get(key)][0].toString(), style.textDecorationLine,
-        style.textDecorationColor, style.backgroundColor];
+      return [
+        [...CSS.highlights.get(key)][0].toString(),
+        style.textDecorationLine,
+        style.textDecorationColor,
+        style.backgroundColor,
+      ];
     }, key);
     assert.deepEqual(paint, [word, 'underline', colour, 'rgba(0, 0, 0, 0)']);
   }
@@ -260,12 +306,19 @@ async function qualifyI2() {
   await pane.nth(1).getByRole('textbox').waitFor();
   await page.getByRole('button', { name: 'Save Workspace', exact: true }).click();
   await page.getByText('Workspace saved.', { exact: true }).waitFor();
-  const saved = await disk('workspace.ink'),
-    doc = await disk('folio.ink');
+  const saved = await disk('workspace.ink');
+  const doc = await disk('folio.ink');
   const bounds = saved.placements.filter((p) => p.bounds).map((p) => p.bounds);
-  const applications = saved.relations.filter(e => e.role === 'core/opens@1' && e.object.owner === doc.owner);
+  const applications = saved.relations.filter(
+    (e) => e.role === 'core/opens@1' && e.object.owner === doc.owner,
+  );
   assert.equal(applications.length, 1, 'New view retains the originating Application');
-  assert.equal(saved.relations.filter(e => e.role === 'core/presents@1' && e.object.id === applications[0].subject).length, 2);
+  assert.equal(
+    saved.relations.filter(
+      (e) => e.role === 'core/presents@1' && e.object.id === applications[0].subject,
+    ).length,
+    2,
+  );
   assert.equal(bounds.length, 2);
   assert.notEqual(bounds[0].width, bounds[1].width);
   assert.equal(doc.standoff.length, 2);
@@ -290,7 +343,7 @@ async function qualifyI2() {
   assert.equal(await page.locator('li.trial-red').count(), 2);
   assert.equal(await page.locator('li.trial-blue').count(), 2);
   await stop();
-  await rename(path.join(dir, 'folio.ink'), path.join(dir, 'moved.ink'));
+  await rename(path.join(workspaceFolder, 'folio.ink'), path.join(workspaceFolder, 'moved.ink'));
   await launch();
   await page.getByText('Document file is missing', { exact: false }).first().waitFor();
   assert.equal(await page.getByRole('textbox').count(), 0);
@@ -299,7 +352,7 @@ async function qualifyI2() {
   await page.getByRole('button', { name: 'Continue', exact: true }).click();
   await page.getByRole('textbox').nth(1).waitFor();
   assert.equal(await page.getByRole('textbox').first().textContent(), captured + '!');
-  assert.deepEqual((await readdir(dir)).sort(), ['moved.ink', 'workspace.ink']);
+  assert.deepEqual((await readdir(workspaceFolder)).sort(), ['moved.ink', 'workspace.ink']);
   assert.deepEqual(errors, []);
   const evidence = {
     chrome: browser.version(),
@@ -355,5 +408,5 @@ try {
   throw e;
 } finally {
   await stop();
-  await rm(dir, { recursive: true, force: true });
+  await rm(workspaceFolder, { recursive: true, force: true });
 }

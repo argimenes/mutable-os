@@ -1,27 +1,48 @@
-// Qualification only. Each adapter returns immutable-looking numeric values to
-// its caller. A stamp identifies a single experimental Block in scalar units.
-export function transform(m, a, b, k) {
-  let { start: s, end: e } = m;
-  const d = k - (b - a);
-  if (a === b) {
-    if (s > a || (s === a && !m.left)) s += k;
-    if (e > a || (e === a && m.right)) e += k;
-  } else if (s >= b) {
-    s += d;
-    e += d;
-  } else if (e > a) {
-    if (s >= a && e <= b) {
-      if (!k) return;
-      s = a;
-      e = a + k;
+/** Compare annotation storage strategies under the same scalar edits. Each adapter presents
+ * numeric half-open mark ranges and returns preimages for inverse replay. The numeric
+ * model scans all marks; the indexed and Cell models use different representations to
+ * arrive at the same ranges. Counters describe operations performed by these experimental
+ * models. */
+
+/**
+ * Glossary
+ * Mark — One annotation ID with a half-open range of scalar gaps.
+ * Affinity — The left and right flags decide whether a scalar inserted exactly at an
+ * endpoint joins the mark.
+ * Preimage — The numeric range before the edit, retained for inverse replay.
+ * Handle — A reference to a page-relative endpoint; its absolute scalar gap is page.base +
+ * offset.
+ * Interning — A shared handle collects users of the same gap so a translated page can move
+ * them together.
+ */
+
+/** Predict the new bounds of one numeric mark after replacing [startGap, endGap). left and
+ * right admit text inserted at the respective boundary. A fully consumed mark takes the
+ * replacement text or retires when it is empty. Return a new numeric record or undefined;
+ * the original is an inverse preimage. */
+export function transform(mark, startGap, endGap, insertedScalars) {
+  let { start: markStart, end: markEnd } = mark;
+  const scalarDelta = insertedScalars - (endGap - startGap);
+  if (startGap === endGap) {
+    if (markStart > startGap || (markStart === startGap && !mark.left))
+      markStart += insertedScalars;
+    if (markEnd > startGap || (markEnd === startGap && mark.right)) markEnd += insertedScalars;
+  } else if (markStart >= endGap) {
+    markStart += scalarDelta;
+    markEnd += scalarDelta;
+  } else if (markEnd > startGap) {
+    if (markStart >= startGap && markEnd <= endGap) {
+      if (!insertedScalars) return;
+      markStart = startGap;
+      markEnd = startGap + insertedScalars;
     } else {
-      if (s >= a) s = a + k;
-      e = e <= b ? a : e + d;
+      if (markStart >= startGap) markStart = startGap + insertedScalars;
+      markEnd = markEnd <= endGap ? startGap : markEnd + scalarDelta;
     }
   }
-  return { ...m, start: s, end: e };
+  return { ...mark, start: markStart, end: markEnd };
 }
-const fresh = () => ({
+const emptyWorkCounters = () => ({
   examined: 0,
   written: 0,
   rebound: 0,
@@ -33,13 +54,15 @@ const fresh = () => ({
   queryVisits: 0,
   slotsMoved: 0,
 });
+/** Keep one absolute range per ID. The explicit full scan supplies a control for measuring
+ * endpoint sharing and suffix translation. */
 export class Numeric {
   constructor() {
     this.records = new Map();
-    this.work = fresh();
+    this.work = emptyWorkCounters();
   }
-  add(m) {
-    this.records.set(m.id, m);
+  add(mark) {
+    this.records.set(mark.id, mark);
   }
   remove(id) {
     this.records.delete(id);
@@ -47,24 +70,33 @@ export class Numeric {
   values() {
     return [...this.records.values()];
   }
-  edit(a, b, k) {
+  /** Update numeric records for one splice; return old records with an endpoint on or
+   * inside the edit for the caller’s inverse. Scanning counts even records whose
+   * coordinates stay fixed. */
+  edit(startGap, endGap, insertedScalars) {
     const touched = [];
-    for (const [id, m] of this.records) {
+    for (const [id, mark] of this.records) {
       this.work.examined++;
-      const n = transform(m, a, b, k);
-      if (!n || n.start !== m.start || n.end !== m.end) {
+      const updatedMark = transform(mark, startGap, endGap, insertedScalars);
+      if (!updatedMark || updatedMark.start !== mark.start || updatedMark.end !== mark.end) {
         this.work.written++;
-        if (n) this.add(n);
+        if (updatedMark) this.add(updatedMark);
         else this.remove(id);
       }
-      if ((m.start >= a && m.start <= b) || (m.end >= a && m.end <= b)) touched.push(m);
+      if (
+        (mark.start >= startGap && mark.start <= endGap) ||
+        (mark.end >= startGap && mark.end <= endGap)
+      )
+        touched.push(mark);
     }
     return touched;
   }
-  query(a, b) {
-    return this.values().filter((m) => {
+  /** Materialise the model’s current numeric ranges and select those strictly overlapping
+   * the requested scalar interval. Charge one visit per tested mark. */
+  query(startGap, endGap) {
+    return this.values().filter((mark) => {
       this.work.queryVisits++;
-      return m.start < b && m.end > a;
+      return mark.start < endGap && mark.end > startGap;
     });
   }
 }
@@ -76,194 +108,228 @@ class Endpoints {
     this.shared = shared;
     this.work = work;
   }
-  position(h) {
+  /** Resolve a borrowed handle to its block-local scalar gap. Page translation changes this
+   * result while preserving the handle’s identity. */
+  position(handle) {
     this.work.resolutions++;
-    return h.page.base + h.offset;
+    return handle.page.base + handle.offset;
   }
-  pageAt(pos) {
-    let lo = 0,
-      hi = this.pages.length;
-    while (lo < hi) {
+  /** Find the first page whose final gap reaches the target, falling back to the last page
+   * for an append. An empty directory yields -1; acquisition creates its first page. */
+  pageAt(scalarGap) {
+    let lower = 0;
+    let upper = this.pages.length;
+    while (lower < upper) {
       this.work.indexOps++;
-      const mid = (lo + hi) >>> 1,
-        p = this.pages[mid];
-      if (p.base + p.items.at(-1).offset < pos) lo = mid + 1;
-      else hi = mid;
+      const middle = (lower + upper) >>> 1;
+      const page = this.pages[middle];
+      if (page.base + page.items.at(-1).offset < scalarGap) lower = middle + 1;
+      else upper = middle;
     }
-    return Math.min(lo, this.pages.length - 1);
+    return Math.min(lower, this.pages.length - 1);
   }
-  acquire(pos, id) {
-    let p = this.pages[this.pageAt(pos)];
-    if (!p) {
-      p = { base: 0, items: [] };
-      this.pages.push(p);
+  /** Register a mark ID at the scalar gap and return its endpoint handle. Shared mode
+   * reuses a matching gap; dedicated mode creates a handle for each endpoint. A split
+   * updates each moved handle’s page before it can be resolved again. */
+  acquire(scalarGap, id) {
+    let page = this.pages[this.pageAt(scalarGap)];
+    if (!page) {
+      page = { base: 0, items: [] };
+      this.pages.push(page);
     }
     let i = 0;
-    const offset = pos - p.base;
-    while (i < p.items.length && p.items[i].offset < offset) {
+    const offset = scalarGap - page.base;
+    while (i < page.items.length && page.items[i].offset < offset) {
       i++;
       this.work.indexOps++;
     }
-    let h = p.items[i];
-    if (!this.shared || !h || h.offset !== offset) {
-      h = { page: p, offset, users: new Set() };
-      this.work.slotsMoved += p.items.length - i;
-      p.items.splice(i, 0, h);
+    let handle = page.items[i];
+    if (!this.shared || !handle || handle.offset !== offset) {
+      handle = { page, offset, users: new Set() };
+      this.work.slotsMoved += page.items.length - i;
+      page.items.splice(i, 0, handle);
       this.work.allocated++;
-      if (p.items.length > 128) {
-        const next = { base: p.base, items: p.items.splice(64) };
+      // Historical comparison policy: splitting a page of 129 entries after slot 64
+      // keeps both halves available for later edits. These sizes are not correctness limits.
+      if (page.items.length > 128) {
+        const next = { base: page.base, items: page.items.splice(64) };
         for (const item of next.items) item.page = next;
-        const index = this.pages.indexOf(p);
+        const index = this.pages.indexOf(page);
         this.work.indexOps += index + 1;
         this.work.slotsMoved += this.pages.length - index - 1;
         this.pages.splice(index + 1, 0, next);
         this.work.indexOps += next.items.length;
       }
     }
-    h.users.add(id);
-    return h;
+    handle.users.add(id);
+    return handle;
   }
-  release(h, id) {
-    h.users.delete(id);
-    if (h.users.size) return;
-    const p = h.page,
-      index = p.items.indexOf(h);
+  /** Remove this mark ID from the handle’s users. Reclaim the slot when the last user
+   * leaves, then drop a page that became empty. Counters charge directory scans and
+   * shifted slots independently. */
+  release(handle, id) {
+    handle.users.delete(id);
+    if (handle.users.size) return;
+    const page = handle.page;
+    const index = page.items.indexOf(handle);
     this.work.indexOps += index + 1;
-    this.work.slotsMoved += p.items.length - index - 1;
-    p.items.splice(index, 1);
+    this.work.slotsMoved += page.items.length - index - 1;
+    page.items.splice(index, 1);
     this.work.released++;
-    if (!p.items.length) {
-      const i = this.pages.indexOf(p);
+    if (!page.items.length) {
+      const i = this.pages.indexOf(page);
       this.work.indexOps += i + 1;
       this.work.slotsMoved += this.pages.length - i - 1;
       this.pages.splice(i, 1);
     }
   }
-  affected(a, b) {
+  /** Collect distinct mark IDs with at least one endpoint in the closed interval. Both
+   * boundaries matter because insertion affinity can separate marks sharing a gap. */
+  affected(startGap, endGap) {
     const ids = new Set();
-    for (let i = Math.max(0, this.pageAt(a)); i < this.pages.length; i++) {
-      const p = this.pages[i];
-      for (const h of p.items) {
+    for (let i = Math.max(0, this.pageAt(startGap)); i < this.pages.length; i++) {
+      const page = this.pages[i];
+      for (const handle of page.items) {
         this.work.indexOps++;
-        const pos = p.base + h.offset;
-        if (pos > b) return ids;
-        if (pos >= a) for (const id of h.users) ids.add(id);
+        const scalarGap = page.base + handle.offset;
+        if (scalarGap > endGap) return ids;
+        if (scalarGap >= startGap) for (const id of handle.users) ids.add(id);
       }
     }
     return ids;
   }
-  translateAfter(b, d) {
-    if (!d) return;
-    for (let i = Math.max(0, this.pageAt(b)); i < this.pages.length; i++) {
-      const p = this.pages[i];
+  /** Move endpoints strictly beyond endGap by the signed scalar delta. A whole trailing
+   * page moves by changing its base; a straddling page requires individual offset writes. */
+  translateAfter(endGap, scalarDelta) {
+    if (!scalarDelta) return;
+    for (let i = Math.max(0, this.pageAt(endGap)); i < this.pages.length; i++) {
+      const page = this.pages[i];
       this.work.indexOps++;
-      if (p.base + p.items[0].offset > b) {
-        p.base += d;
+      if (page.base + page.items[0].offset > endGap) {
+        page.base += scalarDelta;
         continue;
       }
-      for (const h of p.items) {
+      for (const handle of page.items) {
         this.work.indexOps++;
-        if (p.base + h.offset > b) {
-          h.offset += d;
+        if (page.base + handle.offset > endGap) {
+          handle.offset += scalarDelta;
           this.work.relocated++;
         }
       }
     }
   }
 }
+/** Store two endpoint handles per mark. Only boundary-dependent records are resolved and
+ * rebound on edit; page bases translate the untouched suffix. */
 export class Indexed extends Numeric {
   constructor(shared) {
     super();
     this.ends = new Endpoints(shared, this.work);
   }
-  add(m) {
-    const { start, end, ...meta } = m;
-    this.records.set(m.id, {
+  /** Bind both endpoints before installing this ID and account for both new references. */
+  add(mark) {
+    const { start, end, ...meta } = mark;
+    this.records.set(mark.id, {
       ...meta,
-      start: this.ends.acquire(start, m.id),
-      end: this.ends.acquire(end, m.id),
+      start: this.ends.acquire(start, mark.id),
+      end: this.ends.acquire(end, mark.id),
     });
     this.work.rebound += 2;
   }
+  /** Release both endpoint memberships before dropping the owning record. */
   remove(id) {
-    const m = this.records.get(id);
-    if (m) {
-      this.ends.release(m.start, id);
-      this.ends.release(m.end, id);
+    const mark = this.records.get(id);
+    if (mark) {
+      this.ends.release(mark.start, id);
+      this.ends.release(mark.end, id);
       this.records.delete(id);
     }
   }
-  resolve(m) {
-    return { ...m, start: this.ends.position(m.start), end: this.ends.position(m.end) };
+  /** Resolve current page-relative endpoints into a detached numeric mark for comparison. */
+  resolve(mark) {
+    return { ...mark, start: this.ends.position(mark.start), end: this.ends.position(mark.end) };
   }
   values() {
-    return [...this.records.values()].map((m) => this.resolve(m));
+    return [...this.records.values()].map((mark) => this.resolve(mark));
   }
-  edit(a, b, k) {
+  /** Snapshot and detach marks at the boundaries before translating the suffix. Rebind
+   * surviving affected marks and return their numeric preimages for exact inversion. */
+  edit(startGap, endGap, insertedScalars) {
     const before = [];
-    for (const id of this.ends.affected(a, b)) {
-      const m = this.resolve(this.records.get(id));
-      before.push(m);
+    for (const id of this.ends.affected(startGap, endGap)) {
+      const mark = this.resolve(this.records.get(id));
+      before.push(mark);
       this.remove(id);
       this.work.examined++;
     }
-    this.ends.translateAfter(b, k - (b - a));
-    for (const m of before) {
-      const next = transform(m, a, b, k);
+    this.ends.translateAfter(endGap, insertedScalars - (endGap - startGap));
+    for (const mark of before) {
+      const next = transform(mark, startGap, endGap, insertedScalars);
       if (next) this.add(next);
       this.work.written++;
     }
     return before;
   }
 }
+/** Bind endpoints to the first and last included scalar Cells. Every scalar has a Cell in
+ * this model, including unannotated text. A surviving Cell keeps its identity when its
+ * numeric index changes. */
 export class CellReferences extends Numeric {
   constructor(length) {
     super();
     this.cells = Array.from({ length }, (_, i) => ({ i }));
     this.work.allocated = length;
   }
-  add(m) {
-    const s = this.cells[m.start],
-      e = this.cells[m.end - 1];
-    (s.users ??= new Set()).add(m.id);
-    (e.users ??= new Set()).add(m.id);
-    this.records.set(m.id, { ...m, start: s, end: e });
+  /** Bind a nonempty range to its two included Cells, converting its exclusive end to
+   * an inclusive Cell index. A one-scalar range may use the same Cell twice. */
+  add(mark) {
+    const firstCell = this.cells[mark.start];
+    const lastCell = this.cells[mark.end - 1];
+    (firstCell.users ??= new Set()).add(mark.id);
+    (lastCell.users ??= new Set()).add(mark.id);
+    this.records.set(mark.id, { ...mark, start: firstCell, end: lastCell });
     this.work.rebound += 2;
   }
+  /** Retire this ID from both endpoint Cells while keeping the Cells in the sequence. */
   remove(id) {
-    const m = this.records.get(id);
-    if (m) {
-      m.start.users.delete(id);
-      m.end.users.delete(id);
+    const mark = this.records.get(id);
+    if (mark) {
+      mark.start.users.delete(id);
+      mark.end.users.delete(id);
       this.records.delete(id);
     }
   }
-  resolve(m) {
+  /** Read both current Cell indices and convert the last included index back to a gap. */
+  resolve(mark) {
     this.work.resolutions += 2;
-    return { ...m, start: m.start.i, end: m.end.i + 1 };
+    return { ...mark, start: mark.start.i, end: mark.end.i + 1 };
   }
   values() {
-    return [...this.records.values()].map((m) => this.resolve(m));
+    return [...this.records.values()].map((mark) => this.resolve(mark));
   }
-  edit(a, b, k) {
+  /** Record endpoint users on removed and adjacent Cells, then splice the full Cell
+   * array. Restore positions on surviving suffix Cells before rebinding affected marks.
+   * Return the preimages required to invert retirements and boundary-affinity choices. */
+  edit(startGap, endGap, insertedScalars) {
     const ids = new Set();
-    for (let i = Math.max(0, a - 1); i < Math.min(this.cells.length, b + 1); i++) {
+    for (let i = Math.max(0, startGap - 1); i < Math.min(this.cells.length, endGap + 1); i++) {
       this.work.indexOps++;
       for (const id of this.cells[i].users ?? []) ids.add(id);
     }
     const before = [...ids].map((id) => this.resolve(this.records.get(id)));
-    for (const m of before) this.remove(m.id);
-    const added = Array.from({ length: k }, (_, i) => ({ i: a + i }));
-    this.cells = this.cells.slice(0, a).concat(added, this.cells.slice(b));
-    this.work.slotsMoved += 2 * (this.cells.length - k) + k;
-    this.work.allocated += k;
-    this.work.released += b - a;
-    for (let i = a + k; i < this.cells.length; i++) {
+    for (const mark of before) this.remove(mark.id);
+    const added = Array.from({ length: insertedScalars }, (_, i) => ({ i: startGap + i }));
+    this.cells = this.cells.slice(0, startGap).concat(added, this.cells.slice(endGap));
+    // Count the surviving references copied first by slice and again by concat.
+    this.work.slotsMoved += 2 * (this.cells.length - insertedScalars) + insertedScalars;
+    this.work.allocated += insertedScalars;
+    this.work.released += endGap - startGap;
+    for (let i = startGap + insertedScalars; i < this.cells.length; i++) {
       this.cells[i].i = i;
       this.work.indexOps++;
     }
-    for (const m of before) {
-      const next = transform(m, a, b, k);
+    for (const mark of before) {
+      const next = transform(mark, startGap, endGap, insertedScalars);
       if (next) this.add(next);
     }
     this.work.examined += before.length;
@@ -272,45 +338,49 @@ export class CellReferences extends Numeric {
   }
 }
 export const anchorTypes = {
-  numeric: (n) => new Numeric(),
-  indexed: (n) => new Indexed(false),
-  sparse: (n) => new Indexed(true),
-  cells: (n) => new CellReferences(n),
+  numeric: (scalarLength) => new Numeric(),
+  indexed: (scalarLength) => new Indexed(false),
+  sparse: (scalarLength) => new Indexed(true),
+  cells: (scalarLength) => new CellReferences(scalarLength),
 };
-export function fixture(n, count, distribution) {
+/** Generate count nonempty half-open marks over a scalarLength-sized fixture. The named
+ * layouts isolate suffix translation, sharing, crossings and local crowding. IDs and
+ * affinity patterns remain stable across all representations. */
+export function fixture(scalarLength, count, distribution) {
   return Array.from({ length: count }, (_, id) => {
-    const mid = Math.floor(n / 2),
-      i = id % Math.max(1, mid - 10);
-    let a, b;
+    const midpoint = Math.floor(scalarLength / 2);
+    const i = id % Math.max(1, midpoint - 10);
+    let startGap;
+    let endGap;
     switch (distribution) {
       case 'suffix':
-        a = mid + i;
-        b = a + 3;
+        startGap = midpoint + i;
+        endGap = startGap + 3;
         break;
       case 'shared':
-        a = mid;
-        b = mid + 5;
+        startGap = midpoint;
+        endGap = midpoint + 5;
         break;
       case 'long':
-        a = i;
-        b = n - i;
+        startGap = i;
+        endGap = scalarLength - i;
         break;
       case 'dense':
-        a = mid - (id % 9);
-        b = mid + 1 + (id % 11);
+        startGap = midpoint - (id % 9);
+        endGap = midpoint + 1 + (id % 11);
         break;
       case 'crossing':
-        a = mid - 5 - (id % 7);
-        b = mid + 6 + (id % 11);
+        startGap = midpoint - 5 - (id % 7);
+        endGap = midpoint + 6 + (id % 11);
         break;
       case 'hot':
-        a = mid - 4 + (id % 8);
-        b = a + 3;
+        startGap = midpoint - 4 + (id % 8);
+        endGap = startGap + 3;
         break;
       default:
-        a = Math.floor((id * n) / Math.max(1, count));
-        b = Math.min(n, a + 1);
+        startGap = Math.floor((id * scalarLength) / Math.max(1, count));
+        endGap = Math.min(scalarLength, startGap + 1);
     }
-    return { id, start: a, end: b, left: !!(id % 2), right: !!(id % 3) };
+    return { id, start: startGap, end: endGap, left: !!(id % 2), right: !!(id % 3) };
   });
 }

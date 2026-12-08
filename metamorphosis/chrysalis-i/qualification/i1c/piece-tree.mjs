@@ -1,133 +1,185 @@
-// Implicit treap of immutable spans. Buffers index scalar/UTF-16 positions
-// once. Each node caches the two subtree totals. Pieces do not copy text.
+/** Measure a piece-tree alternative alongside the flat and chunked text sequences. A piece
+ * refers to an immutable backing string using scalar boundaries. In-order traversal
+ * reconstructs the edited text; cached scalar and UTF-16 subtree lengths support seeking
+ * in either coordinate space. The benchmark owns the tree and all retained backing
+ * buffers. */
+
+/**
+ * Glossary
+ * Piece — An immutable buffer span identified by its two scalar gaps.
+ * Implicit treap — A priority-ordered binary tree whose in-order sequence gives the text
+ * order; no absolute position is stored on a node.
+ * Aggregate — Cached length of a subtree, in either Unicode scalars or UTF-16 units.
+ * Compaction — Build a fresh buffer from the current text, releasing references to
+ * previously retained edits.
+ */
+
 import { LeafTextCoordinates } from '../../core/coordinates.ts';
-const size = (n) => n?.size ?? 0,
-  units = (n) => n?.units ?? 0;
+const size = (node) => node?.subtreeScalars ?? 0;
+const units = (node) => node?.subtreeUnits ?? 0;
+/** An implicit treap orders pieces by their position in the sequence and balances by
+ * deterministic pseudo-random rank. Splices mutate links and aggregates, retaining old
+ * buffers until explicit compaction. */
 export class PieceTree {
+  /** Start an independent trial with the same priority seed so fragmentation and tree visit
+   * counts remain reproducible across runs. */
   constructor(text) {
     this.seed = 17;
     this.buffers = [];
     this.work = { coordinateSteps: 0, pairWrites: 0, nodesMade: 0, visits: 0, aggregates: 0 };
-    this.root = this.buffer(text);
+    this.root = this.retainBuffer(text);
   }
-  node(buf, start, end) {
+  /** Create a piece over [start, end) scalar gaps of one backing buffer. Compute its UTF-16
+   * width without copying text and assign its next deterministic treap priority. */
+  createPiece(buffer, start, end) {
     this.seed = (Math.imul(this.seed, 1664525) + 1013904223) >>> 0;
     this.work.nodesMade++;
-    return this.update({
-      buf,
+    return this.refreshTotals({
+      buffer,
       start,
       end,
-      chars: end - start,
-      width: buf.c.scalarGapToUtf16Gap(end) - buf.c.scalarGapToUtf16Gap(start),
+      scalarLength: end - start,
+      utf16Length:
+        buffer.coordinates.scalarGapToUtf16Gap(end) - buffer.coordinates.scalarGapToUtf16Gap(start),
       rank: this.seed,
-      l: null,
-      r: null,
+      left: null,
+      right: null,
     });
   }
-  update(n) {
-    n.size = size(n.l) + n.chars + size(n.r);
-    n.units = units(n.l) + n.width + units(n.r);
+  /** Refresh both subtree totals after a child link changes. Return the same node so
+   * recursive callers can reconnect it without losing identity. */
+  refreshTotals(node) {
+    node.subtreeScalars = size(node.left) + node.scalarLength + size(node.right);
+    node.subtreeUnits = units(node.left) + node.utf16Length + units(node.right);
     this.work.aggregates++;
-    return n;
+    return node;
   }
-  buffer(text) {
+  /** Retain the supplied nonempty string and its coordinate index, then create a piece
+   * spanning the whole buffer. Empty input needs neither a piece nor storage. */
+  retainBuffer(text) {
     if (!text) return null;
-    const buf = { text, c: new LeafTextCoordinates(text, this.work) };
-    this.buffers.push(buf);
-    return this.node(buf, 0, buf.c.scalarLength);
+    const buffer = { text, coordinates: new LeafTextCoordinates(text, this.work) };
+    this.buffers.push(buffer);
+    return this.createPiece(buffer, 0, buffer.coordinates.scalarLength);
   }
-  merge(a, b) {
-    if (!a || !b) return a ?? b;
+  /** Consume two ordered piece trees, with every left piece preceding every right piece.
+   * The higher rank owns the join; repair each changed ancestor’s aggregates on return. */
+  merge(leftRoot, rightRoot) {
+    if (!leftRoot || !rightRoot) return leftRoot ?? rightRoot;
     this.work.visits++;
-    if (a.rank > b.rank) {
-      a.r = this.merge(a.r, b);
-      return this.update(a);
+    if (leftRoot.rank > rightRoot.rank) {
+      leftRoot.right = this.merge(leftRoot.right, rightRoot);
+      return this.refreshTotals(leftRoot);
     }
-    b.l = this.merge(a, b.l);
-    return this.update(b);
+    rightRoot.left = this.merge(leftRoot, rightRoot.left);
+    return this.refreshTotals(rightRoot);
   }
-  split(n, at) {
-    if (!n) return [null, null];
+  /** Partition this subtree at a relative scalar gap, returning the prefix and suffix
+   * roots. Cutting at a boundary detaches children; an interior cut makes two spans
+   * sharing the same backing buffer. */
+  split(node, scalarGap) {
+    if (!node) return [null, null];
     this.work.visits++;
-    const local = at - size(n.l);
-    if (local < 0) {
-      const [a, b] = this.split(n.l, at);
-      n.l = null;
-      return [a, this.merge(b, this.update(n))];
+    const pieceGap = scalarGap - size(node.left);
+    if (pieceGap < 0) {
+      const [beforeCut, afterCut] = this.split(node.left, scalarGap);
+      node.left = null;
+      return [beforeCut, this.merge(afterCut, this.refreshTotals(node))];
     }
-    if (local > n.chars) {
-      const [a, b] = this.split(n.r, local - n.chars);
-      n.r = null;
-      return [this.merge(this.update(n), a), b];
+    if (pieceGap > node.scalarLength) {
+      const [beforeCut, afterCut] = this.split(node.right, pieceGap - node.scalarLength);
+      node.right = null;
+      return [this.merge(this.refreshTotals(node), beforeCut), afterCut];
     }
-    if (local === 0) {
-      const l = n.l;
-      n.l = null;
-      return [l, this.update(n)];
+    if (pieceGap === 0) {
+      const leftSubtree = node.left;
+      node.left = null;
+      return [leftSubtree, this.refreshTotals(node)];
     }
-    if (local === n.chars) {
-      const r = n.r;
-      n.r = null;
-      return [this.update(n), r];
+    if (pieceGap === node.scalarLength) {
+      const rightSubtree = node.right;
+      node.right = null;
+      return [this.refreshTotals(node), rightSubtree];
     }
-    const cut = n.start + local;
+    const bufferScalarCut = node.start + pieceGap;
     return [
-      this.merge(n.l, this.node(n.buf, n.start, cut)),
-      this.merge(this.node(n.buf, cut, n.end), n.r),
+      this.merge(node.left, this.createPiece(node.buffer, node.start, bufferScalarCut)),
+      this.merge(this.createPiece(node.buffer, bufferScalarCut, node.end), node.right),
     ];
   }
+  /** Count pieces by traversing the complete tree. The comparison requests fragmentation
+   * separately from timed coordinate lookups. */
   get count() {
-    const count = (n) => (n ? 1 + count(n.l) + count(n.r) : 0);
+    const count = (node) => (node ? 1 + count(node.left) + count(node.right) : 0);
     return count(this.root);
   }
   get length() {
     return size(this.root);
   }
-  locate(at, utf) {
-    const total = utf ? units : size;
-    if (!Number.isInteger(at) || at < 0 || at > total(this.root)) throw Error('invalid gap');
-    let n = this.root,
-      base = 0;
-    while (n) {
+  /** Translate a whole-sequence gap. fromUtf16 selects UTF-16 as input and scalars as
+   * output; otherwise units are reversed. Skip subtrees using both totals, then translate
+   * within the selected backing buffer. Invalid gaps, including surrogate interiors, fail. */
+  translateGap(inputGap, fromUtf16) {
+    const total = fromUtf16 ? units : size;
+    if (!Number.isInteger(inputGap) || inputGap < 0 || inputGap > total(this.root))
+      throw Error('invalid gap');
+    let node = this.root;
+    let outputPrefixLength = 0;
+    while (node) {
       this.work.visits++;
-      const left = total(n.l),
-        width = utf ? n.width : n.chars;
-      if (at < left) {
-        n = n.l;
+      const left = total(node.left);
+      const width = fromUtf16 ? node.utf16Length : node.scalarLength;
+      if (inputGap < left) {
+        node = node.left;
         continue;
       }
-      base += utf ? size(n.l) : units(n.l);
-      at -= left;
-      if (at <= width) {
-        const first = n.buf.c.scalarGapToUtf16Gap(n.start);
-        return (
-          base + (utf ? n.buf.c.utf16GapToScalarGap(first + at) - n.start : n.buf.c.scalarGapToUtf16Gap(n.start + at) - first)
-        );
+      outputPrefixLength += fromUtf16 ? size(node.left) : units(node.left);
+      inputGap -= left;
+      if (inputGap <= width) {
+        const coordinates = node.buffer.coordinates;
+        const pieceStartUnit = coordinates.scalarGapToUtf16Gap(node.start);
+        if (fromUtf16) {
+          const bufferScalarGap = coordinates.utf16GapToScalarGap(pieceStartUnit + inputGap);
+          return outputPrefixLength + (bufferScalarGap - node.start);
+        }
+        const bufferUnitGap = coordinates.scalarGapToUtf16Gap(node.start + inputGap);
+        return outputPrefixLength + (bufferUnitGap - pieceStartUnit);
       }
-      at -= width;
-      base += utf ? n.chars : n.width;
-      n = n.r;
+      inputGap -= width;
+      outputPrefixLength += fromUtf16 ? node.scalarLength : node.utf16Length;
+      node = node.right;
     }
-    return base;
+    return outputPrefixLength;
   }
-  unit(at) {
-    return this.locate(at, false);
+  unit(scalarGap) {
+    return this.translateGap(scalarGap, false);
   }
-  scalar(at) {
-    return this.locate(at, true);
+  scalar(utf16Gap) {
+    return this.translateGap(utf16Gap, true);
   }
-  slice(a, b) {
+  /** Collect text in a half-open scalar interval. Prune subtrees entirely outside it, then
+   * visit intersecting pieces in sequence order. Result construction copies only the
+   * selected text. */
+  slice(startGap, endGap) {
     const out = [];
-    const visit = (n, base) => {
-      if (!n || base >= b || base + n.size <= a) return;
+    const visit = (node, subtreeScalarStart) => {
+      if (
+        !node ||
+        subtreeScalarStart >= endGap ||
+        subtreeScalarStart + node.subtreeScalars <= startGap
+      )
+        return;
       this.work.visits++;
-      visit(n.l, base);
-      const pos = base + size(n.l);
-      const left = Math.max(0, a - pos),
-        right = Math.min(n.chars, b - pos);
-      if (left < right)
-        out.push(n.buf.text.slice(n.buf.c.scalarGapToUtf16Gap(n.start + left), n.buf.c.scalarGapToUtf16Gap(n.start + right)));
-      visit(n.r, pos + n.chars);
+      visit(node.left, subtreeScalarStart);
+      const pos = subtreeScalarStart + size(node.left);
+      const left = Math.max(0, startGap - pos);
+      const right = Math.min(node.scalarLength, endGap - pos);
+      if (left < right) {
+        const startUnit = node.buffer.coordinates.scalarGapToUtf16Gap(node.start + left);
+        const endUnit = node.buffer.coordinates.scalarGapToUtf16Gap(node.start + right);
+        out.push(node.buffer.text.slice(startUnit, endUnit));
+      }
+      visit(node.right, pos + node.scalarLength);
     };
     visit(this.root, 0);
     return out.join('');
@@ -135,20 +187,26 @@ export class PieceTree {
   read() {
     return this.slice(0, this.length);
   }
-  prepare(a, b, text) {
-    const piece = this.buffer(text);
+  /** Prepare an insertion buffer for replacement over a valid scalar interval. Preparation
+   * may retain storage and charge work. Published text changes only when the caller
+   * invokes install once against the same tree generation. */
+  prepare(startGap, endGap, text) {
+    const piece = this.retainBuffer(text);
     return {
       scalars: size(piece),
       install: () => {
-        const [left, rest] = this.split(this.root, a),
-          [, right] = this.split(rest, b - a);
+        const [left, rest] = this.split(this.root, startGap);
+        const [, right] = this.split(rest, endGap - startGap);
         this.root = this.merge(this.merge(left, piece), right);
       },
     };
   }
+  /** Materialise the current sequence and rebuild it as one backing buffer for a nonempty
+   * tree. The benchmark measures this separately because it traverses the whole document
+   * and releases obsolete buffers. */
   compact() {
     const text = this.read();
     this.buffers = [];
-    this.root = this.buffer(text);
+    this.root = this.retainBuffer(text);
   }
 }

@@ -1,3 +1,21 @@
+/** Exercise application, storage, command and Workspace contracts through public entry
+ * points. Memory and real-folder adapters run the same conflict, interrupted-save and
+ * restart scenarios. Later cases isolate resource sharing, dirty vetoes and independently
+ * mounted occurrences; disk bytes and subscriber counts provide evidence outside the
+ * writer. */
+
+/**
+ * Glossary
+ * Lease — One consumer’s revocable resource handle from the resolver.
+ * Epoch — An identity for a particular opening of a resource, paired with a revision for
+ * admission.
+ * Token — Storage’s witness of the previously read file, required for conditional
+ * replacement.
+ * Placement — A persisted Workspace window referring to an Application instance.
+ * Lost acknowledgement — Storage may have replaced bytes even though the Save caller
+ * received no confirmation.
+ */
+
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtemp, rm } from 'node:fs/promises';
@@ -20,31 +38,40 @@ import {
 import { createViews } from '@metamorphosis/chrysalis-i1/html';
 import { localFolder } from '@metamorphosis/chrysalis-i1/folder';
 
-function setup(storage, options = {}) {
-  const registry = createRegistry(),
-    commands = commandRegistry();
+/** Build fresh command and semantic registries for one resolver. Optional extensions
+ * register before admission; optional authorization applies to the same operations as the
+ * default host. */
+function createTestResolver(storage, options = {}) {
+  const registry = createRegistry();
+  const commands = commandRegistry();
   installFoundation(registry);
   installCommands(commands);
   options.install?.(registry, commands);
   return createResolver({ storage, registry, commands, authorize: options.authorize });
 }
-function editorApps(resolver) {
+/** Attach the editor application to this resolver with a fresh view registry so different
+ * instances can share storage without sharing an occurrence. */
+function createEditorApplications(resolver) {
   const apps = applicationRegistry();
   installEditorApplication(apps, resolver, createViews());
   return apps;
 }
+/** Dispatch a registered primitive using the target lease’s epoch and revision unless the
+ * test supplies an older witness to exercise refusal. */
 const send = (
-  l,
+  lease,
   kind,
   args = {},
-  target = l.first,
-  expected = { epoch: l.epoch, revision: l.revision },
-) => l.dispatch(target, commandKey(kind), args, expected);
-const type = (l, text) => {
-  const at = l.editor(l.first).length;
-  return send(l, 'replace', { start: at, end: at, text });
+  target = lease.first,
+  expected = { epoch: lease.epoch, revision: lease.revision },
+) => lease.dispatch(target, commandKey(kind), args, expected);
+const appendText = (lease, text) => {
+  const appendGap = lease.editor(lease.first).length;
+  return send(lease, 'replace', { start: appendGap, end: appendGap, text });
 };
-function deferred() {
+/** Return a gate and its resolving callback. Tests hold specific stages of admission or I/O
+ * open until their concurrent assertions have observed the intermediate state. */
+function promiseWithRelease() {
   let resolve;
   const promise = new Promise((r) => (resolve = r));
   return { promise, resolve };
@@ -54,13 +81,14 @@ for (const adapter of ['memory', 'folder'])
     adapter +
       ' provider qualifies capture, conflict, failure, uncertainty, restart and independent Workspace',
     async (t) => {
-      const tmp = await mkdtemp(path.join(tmpdir(), 'chrysalis-contract-'));
-      t.after(() => rm(tmp, { recursive: true, force: true }));
+      const temporaryFolder = await mkdtemp(path.join(tmpdir(), 'chrysalis-contract-'));
+      t.after(() => rm(temporaryFolder, { recursive: true, force: true }));
       let fault;
       const hook = (stage, key) => fault?.(stage, key);
-      const storage = adapter === 'memory' ? memoryStorage(hook) : await localFolder(tmp, hook);
-      const resolver = setup(storage);
-      const apps = editorApps(resolver);
+      const storage =
+        adapter === 'memory' ? memoryStorage(hook) : await localFolder(temporaryFolder, hook);
+      const resolver = createTestResolver(storage);
+      const apps = createEditorApplications(resolver);
       const firstApp = await apps.start('core/editor@1', {
         key: 'folio.ink',
         create: true,
@@ -70,21 +98,21 @@ for (const adapter of ['memory', 'folder'])
         key: 'folio.ink',
         applicationId: firstApp.id,
       });
-      const doc = firstApp.resource,
-        other = peerApp.resource;
-      const ws = await openWorkspace(storage, 'workspace.ink');
-      const w = ws.add(firstApp),
-        peer = ws.add(peerApp);
-      const oldBounds = ws.windows[1].bounds;
-      ws.place(peer, { ...oldBounds, width: 360 });
-      assert.equal(ws.windows[0].bounds.width, 600);
-      await ws.save();
+      const doc = firstApp.resource;
+      const other = peerApp.resource;
+      const workspace = await openWorkspace(storage, 'workspace.ink');
+      const firstPlacement = workspace.add(firstApp);
+      const peer = workspace.add(peerApp);
+      const oldBounds = workspace.windows[1].bounds;
+      workspace.place(peer, { ...oldBounds, width: 360 });
+      assert.equal(workspace.windows[0].bounds.width, 600);
+      await workspace.save();
       assert.equal(await storage.read('folio.ink'), undefined);
       const dirty = [];
       doc.editor(doc.first).subscribeOwner('dirty', (s) => dirty.push(s.dirty));
       send(doc, 'annotate', { start: 0, end: 3, type: types.red });
-      const entered = deferred(),
-        resume = deferred();
+      const entered = promiseWithRelease();
+      const resume = promiseWithRelease();
       fault = async (stage) => {
         if (stage === 'flush') {
           entered.resolve();
@@ -93,7 +121,7 @@ for (const adapter of ['memory', 'folder'])
       };
       const first = doc.save();
       await entered.promise;
-      type(other, '!');
+      appendText(other, '!');
       const second = other.save();
       let firstDirty;
       first.then(() => (firstDirty = doc.dirty));
@@ -107,7 +135,7 @@ for (const adapter of ['memory', 'folder'])
       );
       for (const stage of ['flush', 'replace']) {
         const previous = await storage.read('folio.ink');
-        type(doc, stage);
+        appendText(doc, stage);
         fault = (s) => {
           if (s === stage) throw Error('injected ' + s);
         };
@@ -120,24 +148,24 @@ for (const adapter of ['memory', 'folder'])
       fault = (s) => {
         if (s === 'ack') throw Error('lost ack');
       };
-      type(other, '?');
+      appendText(other, '?');
       const receipt = await other.save();
       assert.equal(receipt.durability, 'verified-content');
       assert.equal(doc.dirty, false);
       fault = undefined;
       const snapshot = await storage.read('folio.ink');
       await storage.replace('folio.ink', snapshot.token, snapshot.bytes + ' ');
-      type(doc, 'x');
+      appendText(doc, 'x');
       await assert.rejects(doc.save(), (e) => e.code === 'conflict');
       assert.equal(doc.dirty, true);
       send(doc, 'undo');
       assert.equal(doc.dirty, false);
-      const id = doc.owner,
-        expired = doc.editor(doc.first);
+      const id = doc.owner;
+      const expired = doc.editor(doc.first);
       doc.close();
       assert.throws(() => expired.read(), /expired/);
       other.close();
-      const cold = await setup(storage).open('folio.ink');
+      const cold = await createTestResolver(storage).open('folio.ink');
       assert.equal(cold.owner, id);
       assert.equal(cold.editor(cold.first).read(), 'folio!?');
       assert.equal(cold.editor(cold.first).marks()[0].end, 3);
@@ -148,8 +176,8 @@ for (const adapter of ['memory', 'folder'])
       );
       assert(dirty.includes(true) && dirty.includes(false));
       const restored = await openWorkspace(storage, 'workspace.ink');
-      assert.deepEqual(restored.windows, ws.windows);
-      restored.close(w);
+      assert.deepEqual(restored.windows, workspace.windows);
+      restored.close(firstPlacement);
       restored.raise(peer);
       assert.equal(restored.dirty, true);
       assert.equal(cold.dirty, false);
@@ -162,12 +190,12 @@ for (const adapter of ['memory', 'folder'])
 
 test('resolver coalesces sibling, root and child requests; cancels individual and abandoned acquisitions', async () => {
   const base = memoryStorage();
-  const original = await setup(base).create('a.ink', { text: 'first' });
+  const original = await createTestResolver(base).create('a.ink', { text: 'first' });
   await original.save();
   const id = original.owner;
   original.close();
-  const value = await base.read('a.ink'),
-    file = JSON.parse(value.bytes);
+  const value = await base.read('a.ink');
+  const file = JSON.parse(value.bytes);
   file.blocks.push({ ...file.blocks[1], id: 'sibling', data: { text: 'second' } });
   file.relations.push({
     ...file.relations[0],
@@ -176,9 +204,9 @@ test('resolver coalesces sibling, root and child requests; cancels individual an
     order: 1,
   });
   await base.replace('a.ink', value.token, JSON.stringify(file));
-  let reads = 0,
-    fail = true,
-    gate = deferred();
+  let reads = 0;
+  let fail = true;
+  let gate = promiseWithRelease();
   const storage = {
     ...base,
     async read(k) {
@@ -188,13 +216,13 @@ test('resolver coalesces sibling, root and child requests; cancels individual an
       return base.read(k);
     },
   };
-  const resolver = setup(storage),
-    abort = new AbortController();
+  const resolver = createTestResolver(storage);
+  const abort = new AbortController();
   const failed = resolver.open('a.ink');
   gate.resolve();
   await assert.rejects(failed, /offline/);
   fail = false;
-  gate = deferred();
+  gate = promiseWithRelease();
   const abandoned = new AbortController();
   const gone = resolver.open('a.ink', { signal: abandoned.signal });
   abandoned.abort();
@@ -218,7 +246,7 @@ test('resolver coalesces sibling, root and child requests; cancels individual an
   );
   a.close();
   b.close();
-  type(c, 'B');
+  appendText(c, 'B');
   assert.throws(
     () => c.close(),
     (e) => e.code === 'dirty',
@@ -233,7 +261,7 @@ test('resolver coalesces sibling, root and child requests; cancels individual an
 test('registered commands admit native and independent edits with the same refusal and capability checks', async () => {
   for (const key of ['sample/insert@1', 'independent/write@1']) {
     let writable = true;
-    const resolver = setup(memoryStorage(), {
+    const resolver = createTestResolver(memoryStorage(), {
       authorize: ({ action, actor }) => action !== 'edit' || (writable && actor === 'writer'),
       install: (_, commands) =>
         commands.register({
@@ -244,8 +272,8 @@ test('registered commands admit native and independent edits with the same refus
           prepare: ({ value }) => ({ kind: 'replace', start: 0, end: 0, text: value }),
         }),
     });
-    const a = await resolver.create('a.ink', { actor: 'writer' }),
-      b = await resolver.open('a.ink', { actor: 'reader' });
+    const a = await resolver.create('a.ink', { actor: 'writer' });
+    const b = await resolver.open('a.ink', { actor: 'reader' });
     await a.save();
     const state = { epoch: a.epoch, revision: 0 };
     const ed = a.editor(a.first);
@@ -289,13 +317,13 @@ test('registered commands admit native and independent edits with the same refus
 });
 
 test('opaque data and sparse identities survive a registered, absent and restored extension', async () => {
-  const store = memoryStorage(),
-    author = await setup(store).create('extension.ink', { text: 'a🦋bc' });
+  const store = memoryStorage();
+  const author = await createTestResolver(store).create('extension.ink', { text: 'a🦋bc' });
   send(author, 'annotate', { start: 1, end: 2, type: types.blue });
   await author.save();
   author.close();
-  const saved = await store.read('extension.ink'),
-    file = JSON.parse(saved.bytes);
+  const saved = await store.read('extension.ink');
+  const file = JSON.parse(saved.bytes);
   file.blocks[1].type = 'sample/line@1';
   file.blocks[1].data.language = 'grc';
   file.standoff[0].id = 'p71';
@@ -313,15 +341,15 @@ test('opaque data and sparse identities survive a registered, absent and restore
       ],
     });
   await store.replace('extension.ink', saved.token, JSON.stringify(file));
-  await assert.rejects(setup(store).open('extension.ink'), /unknown block type/);
-  const known = await setup(store, { install }).open('extension.ink');
+  await assert.rejects(createTestResolver(store).open('extension.ink'), /unknown block type/);
+  const known = await createTestResolver(store, { install }).open('extension.ink');
   const mark = known.editor(known.first).mark(71);
   assert.equal(mark.segment, 99);
   send(known, 'annotate', { start: 0, end: 1, type: types.red });
   await known.save();
   known.close();
-  const bytes = (await store.read('extension.ink')).bytes,
-    round = JSON.parse(bytes);
+  const bytes = (await store.read('extension.ink')).bytes;
+  const round = JSON.parse(bytes);
   assert.deepEqual(round.standoff[0], file.standoff[0]);
   assert.equal(round.standoff[1].id, 'p100');
   assert.deepEqual(round.blocks[1].data, file.blocks[1].data);
@@ -338,25 +366,28 @@ test('opaque data and sparse identities survive a registered, absent and restore
     const encoded = JSON.stringify(bad);
     const key = name + '.ink';
     await store.replace(key, null, encoded);
-    await assert.rejects(setup(store, { install }).open(key));
+    await assert.rejects(createTestResolver(store, { install }).open(key));
     assert.equal((await store.read(key)).bytes, encoded);
   }
   await store.replace('keys.ink', null, bytes.replace('"schema": 1', '"schema": 2, "schema": 1'));
-  await assert.rejects(setup(store, { install }).open('keys.ink'), /Duplicate JSON/);
+  await assert.rejects(createTestResolver(store, { install }).open('keys.ink'), /Duplicate JSON/);
   const imprecise = bytes.replace('"source": "folio"', '"source": 0.10000000000000001');
   await store.replace('lossy.ink', null, imprecise);
-  await assert.rejects(setup(store, { install }).open('lossy.ink'), /Nonrepresentable JSON number/);
+  await assert.rejects(
+    createTestResolver(store, { install }).open('lossy.ink'),
+    /Nonrepresentable JSON number/,
+  );
   assert.equal((await store.read('lossy.ink')).bytes, imprecise);
 });
 
 test('typing cost is independent of unrelated files and Blocks, history stays bounded, Save cuts groups', async () => {
-  const storage = memoryStorage(),
-    resolver = setup(storage);
+  const storage = memoryStorage();
+  const resolver = createTestResolver(storage);
   const doc = await resolver.create('local.ink', { text: 'hi' });
   await doc.save();
   doc.close();
-  const saved = await storage.read('local.ink'),
-    wire = JSON.parse(saved.bytes);
+  const saved = await storage.read('local.ink');
+  const wire = JSON.parse(saved.bytes);
   for (let i = 0; i < 128; i++) {
     wire.blocks.push({ ...wire.blocks[1], id: 'other' + i });
     wire.relations.push({
@@ -367,10 +398,10 @@ test('typing cost is independent of unrelated files and Blocks, history stays bo
     });
   }
   await storage.replace('local.ink', saved.token, JSON.stringify(wire));
-  let reads = 0,
-    writes = 0,
-    unrelated = 0;
-  const env = setup({
+  let reads = 0;
+  let writes = 0;
+  let unrelated = 0;
+  const env = createTestResolver({
     read: (k) => {
       reads++;
       return storage.read(k);
@@ -380,12 +411,12 @@ test('typing cost is independent of unrelated files and Blocks, history stays bo
       return storage.replace(...args);
     },
   });
-  const l = await env.open('local.ink'),
-    ed = l.editor(l.first);
+  const l = await env.open('local.ink');
+  const ed = l.editor(l.first);
   for (const ref of l.targets(l.root, 'content').slice(1))
     l.editor(ref).subscribe(() => unrelated++);
-  const before = l.work(),
-    origin = { occurrence: {}, typingGroup: {} };
+  const before = l.work();
+  const origin = { occurrence: {}, typingGroup: {} };
   for (let i = 0; i < 30; i++)
     ed.dispatch({ kind: 'replace', start: 2 + i, end: 2 + i, text: 'x' }, ed.revision, origin);
   const after = l.work();
@@ -402,12 +433,12 @@ test('typing cost is independent of unrelated files and Blocks, history stays bo
   assert.equal(l.dirty, false);
   send(l, 'undo');
   assert.equal(ed.read(), 'hi');
-  type(l, 'diverge');
+  appendText(l, 'diverge');
   assert.throws(
     () => send(l, 'redo'),
     (e) => e.code === 'inapplicable',
   );
-  for (let i = 0; i < 520; i++) type(l, 'z');
+  for (let i = 0; i < 520; i++) appendText(l, 'z');
   assert(l.oldestUndoableRevision > 1);
   l.close({ discard: true });
 });
@@ -415,12 +446,12 @@ test('typing cost is independent of unrelated files and Blocks, history stays bo
 test('process death at either side of replacement leaves a complete readable file', async (t) => {
   const dir = await mkdtemp(path.join(tmpdir(), 'chrysalis-interrupt-'));
   t.after(() => rm(dir, { recursive: true, force: true }));
-  const storage = await localFolder(dir),
-    doc = await setup(storage).create('crash.ink', { text: 'original' });
+  const storage = await localFolder(dir);
+  const doc = await createTestResolver(storage).create('crash.ink', { text: 'original' });
   await doc.save();
   doc.close();
-  const base = await storage.read('crash.ink'),
-    next = JSON.parse(base.bytes);
+  const base = await storage.read('crash.ink');
+  const next = JSON.parse(base.bytes);
   next.blocks[1].data.text = 'replacement';
   const module = new URL('../host/folder.mjs', import.meta.url).href;
   for (const stage of ['replace', 'ack']) {
@@ -438,7 +469,7 @@ test('process death at either side of replacement leaves a complete readable fil
       JSON.stringify(next),
     ]);
     assert.equal(run.signal, 'SIGKILL');
-    const reader = await setup(await localFolder(dir)).open('crash.ink');
+    const reader = await createTestResolver(await localFolder(dir)).open('crash.ink');
     assert.equal(
       reader.editor(reader.first).read(),
       stage === 'replace' ? 'original' : 'replacement',
@@ -451,16 +482,16 @@ test('application registration serves a headless caller and two disposable surfa
   const { applicationRegistry, installEditorApplication } = await import(
     '@metamorphosis/chrysalis-i1/application'
   );
-  const hold = deferred(),
-    entered = deferred();
+  const hold = promiseWithRelease();
+  const entered = promiseWithRelease();
   const storage = memoryStorage(async (stage) => {
     if (stage === 'flush') {
       entered.resolve();
       await hold.promise;
     }
   });
-  const resolver = setup(storage),
-    apps = applicationRegistry();
+  const resolver = createTestResolver(storage);
+  const apps = applicationRegistry();
   let active = 0;
   const views = {
     mount(resource, ref, host) {
@@ -484,8 +515,8 @@ test('application registration serves a headless caller and two disposable surfa
     text: 'one',
   });
   const peer = await apps.start('external/reader@1', { key: 'lifecycle.ink' });
-  const a = {},
-    b = {};
+  const a = {};
+  const b = {};
   const unmount = origin.mount(a);
   peer.mount(b);
   assert.equal(active, 2);
@@ -498,7 +529,7 @@ test('application registration serves a headless caller and two disposable surfa
   origin.close();
   assert.throws(() => editor.read(), /expired/);
   assert.equal(b.open, true);
-  type(peer.resource, ' two');
+  appendText(peer.resource, ' two');
   peer.close({ discard: true });
   const later = await resolver.open('lifecycle.ink');
   assert.equal(later.editor(later.first).read(), 'one two');
@@ -517,19 +548,19 @@ test('application registration serves a headless caller and two disposable surfa
 });
 
 test('Workspace admission preserves opaque fields and external placement identity or refuses a corrupt shell', async () => {
-  const store = memoryStorage(),
-    resolver = setup(store);
-  const app = await editorApps(resolver).start('core/editor@1', {
+  const store = memoryStorage();
+  const resolver = createTestResolver(store);
+  const app = await createEditorApplications(resolver).start('core/editor@1', {
     key: 'witness.ink',
     create: true,
   });
   const doc = app.resource;
   await doc.save();
-  const ws = await openWorkspace(store, 'base.ink');
-  const id = ws.add(app);
-  await ws.save();
-  const value = await store.read('base.ink'),
-    file = JSON.parse(value.bytes);
+  const workspace = await openWorkspace(store, 'base.ink');
+  const id = workspace.add(app);
+  await workspace.save();
+  const value = await store.read('base.ink');
+  const file = JSON.parse(value.bytes);
   file.placements.push({
     client: 'text-1',
     parent: file.placements.at(-1).client,
@@ -567,8 +598,8 @@ test('Workspace admission preserves opaque fields and external placement identit
 
 test('a later explicit Save verifies an earlier uncertain replacement before writing new edits', async () => {
   const base = memoryStorage();
-  let lost = false,
-    unreadable = false;
+  let lost = false;
+  let unreadable = false;
   const storage = {
     async read(key) {
       if (unreadable) throw Error('disconnected');
@@ -584,13 +615,13 @@ test('a later explicit Save verifies an earlier uncertain replacement before wri
       return value;
     },
   };
-  const doc = await setup(storage).create('retry.ink');
+  const doc = await createTestResolver(storage).create('retry.ink');
   await doc.save();
-  type(doc, 'first');
+  appendText(doc, 'first');
   lost = true;
   await assert.rejects(doc.save(), (e) => e.code === 'uncertain');
   assert(doc.dirty);
-  type(doc, ' second');
+  appendText(doc, ' second');
   unreadable = false;
   await doc.save();
   assert.equal(doc.dirty, false);
@@ -602,11 +633,14 @@ test('a later explicit Save verifies an earlier uncertain replacement before wri
 });
 
 test('Workspace round-trips independent Application instances and explicitly shared placements', async () => {
-  const storage = memoryStorage(),
-    key = 'shared.ink';
+  const storage = memoryStorage();
+  const key = 'shared.ink';
+  /** Recreate the application providers against the same storage. Starting applications
+   * from this fresh registry makes restoration independent of the prior in-memory
+   * sessions. */
   function host() {
-    const resolver = setup(storage);
-    const apps = editorApps(resolver);
+    const resolver = createTestResolver(storage);
+    const apps = createEditorApplications(resolver);
     apps.register('test/custom@1', async ({ key, ref, applicationId }) => ({
       resource: await resolver.open(key, { ref }),
       present: (resource, target, surface) => {
@@ -616,15 +650,15 @@ test('Workspace round-trips independent Application instances and explicitly sha
     }));
     return apps;
   }
-  const apps = host(),
-    ws = await openWorkspace(storage, 'layout.ink');
+  const apps = host();
+  const workspace = await openWorkspace(storage, 'layout.ink');
   const editor = await apps.start('core/editor@1', { key, create: true });
   await editor.resource.save();
   const first = await apps.start('test/custom@1', { key });
   const second = await apps.start('test/custom@1', { key });
   assert.equal(new Set([editor.id, first.id, second.id]).size, 3);
-  for (const session of [editor, first, first, second]) ws.add(session);
-  await ws.save();
+  for (const session of [editor, first, first, second]) workspace.add(session);
+  await workspace.save();
   const saved = JSON.parse((await storage.read('layout.ink')).bytes);
   assert.deepEqual(
     saved.blocks
@@ -637,21 +671,21 @@ test('Workspace round-trips independent Application instances and explicitly sha
     ],
   );
   const conflicting = await apps.start('test/custom@1', { key, applicationId: editor.id });
-  assert.throws(() => ws.add(conflicting), /stored definition/);
+  assert.throws(() => workspace.add(conflicting), /stored definition/);
   const otherDoc = await apps.start('core/editor@1', {
     key: 'other.ink',
     create: true,
     applicationId: editor.id,
   });
-  assert.throws(() => ws.add(otherDoc), /stored Document/);
-  assert.throws(() => ws.add(first.resource), /live Application session/);
-  assert.equal(ws.dirty, false);
+  assert.throws(() => workspace.add(otherDoc), /stored Document/);
+  assert.throws(() => workspace.add(first.resource), /live Application session/);
+  assert.equal(workspace.dirty, false);
   for (const session of [editor, first, second, conflicting, otherDoc])
     session.close({ discard: true });
-  assert.throws(() => ws.add(first), /live Application session/);
+  assert.throws(() => workspace.add(first), /live Application session/);
 
-  const restored = await openWorkspace(storage, 'layout.ink'),
-    coldApps = host();
+  const restored = await openWorkspace(storage, 'layout.ink');
+  const coldApps = host();
   assert.deepEqual(
     restored.windows.map((w) => [w.application, w.definition]),
     [
@@ -684,16 +718,16 @@ test('Workspace round-trips independent Application instances and explicitly sha
 });
 
 test('dirty veto preserves mounts; accepted close revokes before callbacks and releases despite failures', async () => {
-  const resolver = setup(memoryStorage()),
-    apps = applicationRegistry(),
-    events = [];
+  const resolver = createTestResolver(memoryStorage());
+  const apps = applicationRegistry();
+  const events = [];
   apps.register('test/custom@1', async (config) => ({
     resource: await resolver.create(config.key),
     present: (resource, target, cleanup) => cleanup,
   }));
   const app = await apps.start('test/custom@1', { key: 'close.ink' });
-  const resource = app.resource,
-    ed = resource.editor(resource.first);
+  const resource = app.resource;
+  const ed = resource.editor(resource.first);
   app.mount(() => {
     events.push('first');
     assert(app.closed);
@@ -738,11 +772,11 @@ test('dirty veto preserves mounts; accepted close revokes before callbacks and r
 });
 
 test('closing inside present disposes the returned surface and leaves an independent peer usable', async () => {
-  const resolver = setup(memoryStorage()),
-    apps = applicationRegistry();
+  const resolver = createTestResolver(memoryStorage());
+  const apps = applicationRegistry();
   const peer = await resolver.create('peer.ink');
-  let app,
-    releases = 0;
+  let app;
+  let releases = 0;
   apps.register('test/custom@1', async ({ key }) => ({
     resource: await resolver.open(key),
     present: () => {
@@ -756,7 +790,7 @@ test('closing inside present disposes the returned surface and leaves an indepen
     (e) => e.code === 'disposed',
   );
   assert.equal(releases, 1);
-  type(peer, 'still here');
+  appendText(peer, 'still here');
   assert.equal(peer.editor(peer.first).read(), 'still here');
   peer.close({ discard: true });
 });
@@ -767,7 +801,7 @@ test('prepared action must match discovery even when both grants are held', asyn
     if (stage === 'replace') writes++;
   });
   let enabled = true;
-  const resolver = setup(store, {
+  const resolver = createTestResolver(store, {
     install: (_, commands) => {
       commands.register({
         key: 'test/mismatch@1',

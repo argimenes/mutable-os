@@ -1,3 +1,18 @@
+/** Check the permitted dependency graph directly from source and compile the headless SDK
+ * with a deliberately restricted library set. Re-exports, dynamic imports and literal
+ * require calls can cross the same ownership boundaries as ordinary imports. Host, test
+ * and semantic layers have different allowances. */
+
+/**
+ * Glossary
+ * Edge — An import, re-export or supported dynamic module load from one source module to
+ * another.
+ * Specifier — The path or package name on that edge.
+ * Ambient type — A declaration supplied by the compiler environment, such as DOM or Node
+ * globals.
+ * Headless — Usable without a browser document or Node-specific global API.
+ */
+
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -6,56 +21,71 @@ import ts from 'typescript';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
+
+/** Read the actual source so re-exports and dynamically loaded modules are visible to the
+ * same boundary tests as static imports. All paths are relative to the package root. */
+function parseModule(relativePath) {
+  const sourceText = fs.readFileSync(path.join(root, relativePath), 'utf8');
+  return ts.createSourceFile(relativePath, sourceText, ts.ScriptTarget.Latest, true);
+}
+
+/** Visit static import/export specifiers, import() expressions and optionally require().
+ * The SDK boundary checks inspect even calls with a missing argument so their assertions
+ * can reject unresolvable edges. The host-layer check retains its narrower AST policy. */
+function inspectDependencies(source, includeRequire, inspect) {
+  function visit(node) {
+    const dynamicLoad =
+      ts.isCallExpression(node) &&
+      (node.expression.kind === ts.SyntaxKind.ImportKeyword ||
+        (includeRequire && node.expression.getText(source) === 'require'));
+    const specifier = dynamicLoad ? node.arguments[0] : node.moduleSpecifier;
+    if (specifier || (includeRequire && dynamicLoad)) inspect(specifier);
+    ts.forEachChild(node, visit);
+  }
+  visit(source);
+}
+
 test('resolved module edges respect the SDK, including re-exports and dynamic imports', () => {
-  function sources(dir) {
+  /** Collect repository-relative TypeScript source paths, excluding built and installed
+   * copies. Relative paths are the identities checked by the edge policy. */
+  function collectTypeScriptPaths(dir) {
     return fs.readdirSync(path.join(root, dir), { withFileTypes: true }).flatMap((entry) => {
       const name = path.join(dir, entry.name);
       if (entry.isDirectory())
-        return ['dist', 'node_modules'].includes(entry.name) ? [] : sources(name);
+        return ['dist', 'node_modules'].includes(entry.name) ? [] : collectTypeScriptPaths(name);
       return name.endsWith('.ts') ? [name] : [];
     });
   }
-  const files = sources('');
+  const files = collectTypeScriptPaths('');
   assert(files.includes('core/document.ts') && files.includes('html/gateway.ts'));
   for (const file of files) {
-    const source = ts.createSourceFile(
-      file,
-      fs.readFileSync(path.join(root, file), 'utf8'),
-      ts.ScriptTarget.Latest,
-      true,
-    );
-    function visit(node) {
-      const dynamic =
-        ts.isCallExpression(node) &&
-        (node.expression.kind === ts.SyntaxKind.ImportKeyword ||
-          node.expression.getText(source) === 'require');
-      const spec = dynamic ? node.arguments[0] : node.moduleSpecifier;
-      if (spec || dynamic) {
-        assert(spec && ts.isStringLiteral(spec), file + ' has an unauditable dependency');
-        if (file === 'extensions/topology-html.ts' && spec.text === 'solid-js') return;
-        const dest = path.normalize(path.join(path.dirname(file), spec.text));
-        assert(spec.text.startsWith('.') && files.includes(dest), file + ' → ' + spec.text);
-        const own = path.dirname(file);
-        const allowed =
-          dest === 'sdk.ts' ||
-          (own !== '.' && path.dirname(dest) === own) ||
-          (file === 'index.ts' && dest.startsWith('core/')) ||
-          (file === 'html.ts' && ['html/views.ts', 'html/text-view.ts'].includes(dest)) ||
-          (['extensions/foundation-html.ts', 'extensions/topology-html.ts'].includes(file) &&
-            dest === 'html.ts') ||
-          (['html/views.ts', 'html/navigation.ts'].includes(file) && dest === 'navigation.ts') ||
-          (file === 'html/demo.ts' &&
-            [
-              'index.ts',
-              'html.ts',
-              'extensions/foundation.ts',
-              'extensions/foundation-html.ts',
-            ].includes(dest));
-        assert(allowed, file + ' → ' + dest);
-      }
-      ts.forEachChild(node, visit);
-    }
-    visit(source);
+    inspectDependencies(parseModule(file), true, (specifier) => {
+      assert(specifier && ts.isStringLiteral(specifier), file + ' has an unauditable dependency');
+      if (file === 'extensions/topology-html.ts' && specifier.text === 'solid-js') return;
+      const dependencyPath = path.normalize(path.join(path.dirname(file), specifier.text));
+      assert(
+        specifier.text.startsWith('.') && files.includes(dependencyPath),
+        file + ' → ' + specifier.text,
+      );
+      const sourceDirectory = path.dirname(file);
+      const allowed =
+        dependencyPath === 'sdk.ts' ||
+        (sourceDirectory !== '.' && path.dirname(dependencyPath) === sourceDirectory) ||
+        (file === 'index.ts' && dependencyPath.startsWith('core/')) ||
+        (file === 'html.ts' && ['html/views.ts', 'html/text-view.ts'].includes(dependencyPath)) ||
+        (['extensions/foundation-html.ts', 'extensions/topology-html.ts'].includes(file) &&
+          dependencyPath === 'html.ts') ||
+        (['html/views.ts', 'html/navigation.ts'].includes(file) &&
+          dependencyPath === 'navigation.ts') ||
+        (file === 'html/demo.ts' &&
+          [
+            'index.ts',
+            'html.ts',
+            'extensions/foundation.ts',
+            'extensions/foundation-html.ts',
+          ].includes(dependencyPath));
+      assert(allowed, file + ' → ' + dependencyPath);
+    });
   }
 });
 
@@ -66,6 +96,8 @@ test('semantic SDK and all registered foundation types compile without DOM or No
     'extensions/foundation.ts',
     'extensions/topology.ts',
   ].map((f) => path.join(root, f));
+  /** A successful compile without ambient browser or Node types establishes that a consumer
+   * can use the semantic SDK headlessly. */
   const program = ts.createProgram(files, {
     target: ts.ScriptTarget.ES2023,
     module: ts.ModuleKind.NodeNext,
@@ -90,36 +122,22 @@ test('Solid fixture and independent browser workload import only public host and
     'qualification/i1d/projection.mjs',
     'test/delta.test.mjs',
   ]) {
-    const source = ts.createSourceFile(
-      file,
-      fs.readFileSync(path.join(root, file), 'utf8'),
-      ts.ScriptTarget.Latest,
-      true,
-    );
-    function visit(node) {
-      const dynamic =
-        ts.isCallExpression(node) &&
-        (node.expression.kind === ts.SyntaxKind.ImportKeyword ||
-          node.expression.getText(source) === 'require');
-      const spec = dynamic ? node.arguments[0] : node.moduleSpecifier;
-      if (spec || dynamic)
-        assert(
-          spec &&
-            ts.isStringLiteral(spec) &&
-            [
-              ...(file === 'test/delta.test.mjs' ? ['node:test', 'node:assert/strict'] : []),
-              'solid-js',
-              'solid-js/web',
-              '@metamorphosis/chrysalis-i1',
-              '@metamorphosis/chrysalis-i1/html',
-              '@metamorphosis/chrysalis-i1/foundation',
-              '@metamorphosis/chrysalis-i1/foundation/html',
-            ].includes(spec.text),
-          file,
-        );
-      ts.forEachChild(node, visit);
-    }
-    visit(source);
+    inspectDependencies(parseModule(file), true, (specifier) => {
+      assert(
+        specifier &&
+          ts.isStringLiteral(specifier) &&
+          [
+            ...(file === 'test/delta.test.mjs' ? ['node:test', 'node:assert/strict'] : []),
+            'solid-js',
+            'solid-js/web',
+            '@metamorphosis/chrysalis-i1',
+            '@metamorphosis/chrysalis-i1/html',
+            '@metamorphosis/chrysalis-i1/foundation',
+            '@metamorphosis/chrysalis-i1/foundation/html',
+          ].includes(specifier.text),
+        file,
+      );
+    });
   }
 });
 
@@ -155,29 +173,17 @@ test('I2 desktop, local adapter and independent fixtures use public semantic, ad
         ? ['i2.test.mjs']
         : fs.readdirSync(path.join(root, layer)).filter((f) => f.endsWith('.mjs'));
     for (const file of files) {
-      const ast = ts.createSourceFile(
-        file,
-        fs.readFileSync(path.join(root, layer, file), 'utf8'),
-        ts.ScriptTarget.Latest,
-        true,
-      );
-      function visit(node) {
-        const dynamic =
-          ts.isCallExpression(node) && node.expression.kind === ts.SyntaxKind.ImportKeyword;
-        const spec = dynamic ? node.arguments[0] : node.moduleSpecifier;
-        if (spec) {
-          assert(ts.isStringLiteral(spec), file);
-          const id = spec.text;
-          const sibling = /^\.\/[\w-]+\.(mjs|json)$/.test(id);
-          assert(
-            allowed.has(id) || sibling || (layer !== 'application' && id.startsWith('node:')),
-            file + ' → ' + id,
-          );
-          if (file === 'desktop.mjs') assert(!id.startsWith('node:') && !id.startsWith('..'), id);
-        }
-        ts.forEachChild(node, visit);
-      }
-      visit(ast);
+      const source = parseModule(path.join(layer, file));
+      inspectDependencies(source, false, (specifier) => {
+        assert(ts.isStringLiteral(specifier), file);
+        const id = specifier.text;
+        const sibling = /^\.\/[\w-]+\.(mjs|json)$/.test(id);
+        assert(
+          allowed.has(id) || sibling || (layer !== 'application' && id.startsWith('node:')),
+          file + ' → ' + id,
+        );
+        if (file === 'desktop.mjs') assert(!id.startsWith('node:') && !id.startsWith('..'), id);
+      });
     }
   }
 });

@@ -1,3 +1,18 @@
+/** Qualify scoped input, command discovery and compound structure edits through independent
+ * providers. Fixtures capture invocations from a concrete occurrence and compare persisted
+ * graph content across history and restart. Generated hierarchy edits use a separate walk
+ * over wire relationships to check reading order. */
+
+/**
+ * Glossary
+ * Invocation — An occurrence, target, selection and revision captured for discovery or
+ * command execution.
+ * Scope — A temporary input mode in a stack with an owning occurrence.
+ * Provider — An independently registered lookup or command contribution.
+ * Reading order — Preorder traversal of the authored hierarchy.
+ * Compound edit — Multiple coordinated primitives admitted as one reversible change.
+ */
+
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRegistry } from '@metamorphosis/chrysalis-i1';
@@ -18,10 +33,13 @@ import {
 import { installLabBlocks, laboratory } from '../host/topology-lab.mjs';
 import { installAuthoring } from '../host/authoring-commands.mjs';
 
-async function setup(authorize, modify) {
-  const registry = createRegistry(),
-    commands = commandRegistry(),
-    storage = memoryStorage();
+/** Install the lab’s authoring commands and create one memory-backed document. Modify the
+ * seed before admission when a case needs unusual roles or fields. Return invocation
+ * helpers and a save helper that reads durable bytes back from storage. */
+async function openAuthoringFixture(authorize, modify) {
+  const registry = createRegistry();
+  const commands = commandRegistry();
+  const storage = memoryStorage();
   installFoundation(registry);
   installTopology(registry);
   installLabBlocks(registry, createViews());
@@ -43,26 +61,29 @@ async function setup(authorize, modify) {
   };
   return { lease, registry, commands, storage, resolver, ref, capture, invoke, children, save };
 }
-const authored = (file) => ({
+/** Project persisted graph content for equality checks across revisions. Revision metadata
+ * is intentionally omitted while relationships and standoff records remain in the
+ * comparison. */
+const authoredContent = (file) => ({
   blocks: file.blocks.map(({ rev, ...b }) => b),
   relations: file.relations,
   standoff: file.standoff,
 });
 test('scope stack suspends and resumes parents, delegates by priority, expires with its provider', () => {
-  const g = inputGateway(),
-    a = {},
-    b = {},
-    seen = [];
+  const gateway = inputGateway();
+  const firstOccurrence = {};
+  const secondOccurrence = {};
+  const seen = [];
   const packet = { gesture: 'Down' };
   const fallback = () => {
     seen.push('native');
     return 'native';
   };
-  g.bind('Down', () => {
+  gateway.bind('Down', () => {
     seen.push('navigation');
     return 'consume';
   });
-  const off = g.bind(
+  const off = gateway.bind(
     'Down',
     () => {
       seen.push('preview');
@@ -70,37 +91,37 @@ test('scope stack suspends and resumes parents, delegates by priority, expires w
     },
     10,
   );
-  const withdraw = g.register('palette', (_, ctx) => {
+  const withdraw = gateway.register('palette', (_, ctx) => {
     seen.push(ctx);
     return 'consume';
   });
-  g.register('field', () => 'native');
-  g.enter(a, 'palette', 'parent', (reason) => seen.push(reason));
-  const finish = g.enter(a, 'field', {}, (reason) => seen.push(reason));
-  assert.equal(g.route(packet, a, fallback), 'native');
-  assert.equal(g.route(packet, b, fallback), 'consume');
+  gateway.register('field', () => 'native');
+  gateway.enter(firstOccurrence, 'palette', 'parent', (reason) => seen.push(reason));
+  const finish = gateway.enter(firstOccurrence, 'field', {}, (reason) => seen.push(reason));
+  assert.equal(gateway.route(packet, firstOccurrence, fallback), 'native');
+  assert.equal(gateway.route(packet, secondOccurrence, fallback), 'consume');
   finish('cancel');
   off();
-  assert.equal(g.route(packet, a, fallback), 'consume');
+  assert.equal(gateway.route(packet, firstOccurrence, fallback), 'consume');
   withdraw();
-  assert.equal(g.route({ gesture: 'Printable' }, a, fallback), 'native');
+  assert.equal(gateway.route({ gesture: 'Printable' }, firstOccurrence, fallback), 'native');
   assert.deepEqual(seen, ['preview', 'navigation', 'cancel', 'parent', 'withdrawn', 'native']);
-  const bad = g.bind('Down', async () => 'consume', 99);
-  assert.throws(() => g.route(packet, b), /synchronous/);
+  const bad = gateway.bind('Down', async () => 'consume', 99);
+  assert.throws(() => gateway.route(packet, secondOccurrence), /synchronous/);
   bad();
 });
 test('independent lookup providers obey the same cancellation, failure, withdrawal and ordering contract', async () => {
   for (const name of ['one', 'two']) {
-    const providers = lookupRegistry(),
-      owner = new AbortController(),
-      pending = [];
+    const providers = lookupRegistry();
+    const owner = new AbortController();
+    const pending = [];
     const off = providers.register(
       name,
       (q, signal) => new Promise((resolve, reject) => pending.push({ q, signal, resolve, reject })),
     );
-    const lookup = providers.session(owner.signal),
-      results = [],
-      errors = [];
+    const lookup = providers.session(owner.signal);
+    const results = [];
+    const errors = [];
     const search = (q) =>
       lookup.search(
         name,
@@ -108,8 +129,8 @@ test('independent lookup providers obey the same cancellation, failure, withdraw
         (r) => results.push(r),
         (e) => errors.push(e.message),
       );
-    const first = search('old'),
-      next = search('new');
+    const first = search('old');
+    const next = search('new');
     assert(pending[0].signal.aborted);
     pending[1].resolve([{ key: name }]);
     await next;
@@ -137,11 +158,14 @@ test('independent lookup providers obey the same cancellation, failure, withdraw
   }
 });
 test('reading-order promotion preserves a subtree, following siblings, identity and opaque data through exact history and restart', async () => {
-  const { lease, invoke, children, save, resolver, ref } = await setup(undefined, (file) => {
-    file.blocks.find((b) => b.id === 'reeds').data.label = 'retained';
-  });
-  const before = authored(await save()),
-    editVersion = lease.revision;
+  const { lease, invoke, children, save, resolver, ref } = await openAuthoringFixture(
+    undefined,
+    (file) => {
+      file.blocks.find((b) => b.id === 'reeds').data.label = 'retained';
+    },
+  );
+  const before = authoredContent(await save());
+  const editVersion = lease.revision;
   const events = [];
   lease.subscribeStructure(ref('itinerary'), () => events.push(children('samples', 'items')));
   invoke('list/outdent@1', 'reeds-text');
@@ -149,11 +173,11 @@ test('reading-order promotion preserves a subtree, following siblings, identity 
   assert.deepEqual(children('itinerary', 'items'), ['bank', 'reeds', 'estuary']);
   assert.deepEqual(children('samples', 'items'), ['stem', 'silt']);
   assert(events.every((ids) => ids.join() === 'stem,silt'));
-  const after = authored(await save());
+  const after = authoredContent(await save());
   invoke('core/undo@1', 'opening');
-  assert.deepEqual(authored(await save()), before);
+  assert.deepEqual(authoredContent(await save()), before);
   invoke('core/redo@1', 'opening');
-  assert.deepEqual(authored(await save()), after);
+  assert.deepEqual(authoredContent(await save()), after);
   lease.close();
   const reopened = await resolver.open('trial.ink');
   assert.equal(reopened.settings(ref('reeds')).label, 'retained');
@@ -162,8 +186,8 @@ test('reading-order promotion preserves a subtree, following siblings, identity 
   reopened.close();
 });
 test('selected consecutive sibling moves use one transaction and preserve individual children', async () => {
-  const { lease, ref, children, invoke, save } = await setup();
-  const before = authored(await save());
+  const { lease, ref, children, invoke, save } = await openAuthoringFixture();
+  const before = authoredContent(await save());
   invoke('list/outdent@1', 'reeds-text', { items: ['reeds', 'silt'] });
   assert.deepEqual(children('itinerary', 'items'), ['bank', 'reeds', 'silt', 'estuary']);
   assert.equal(lease.parent(ref('stem')).parent.id, 'samples');
@@ -175,20 +199,20 @@ test('selected consecutive sibling moves use one transaction and preserve indivi
   assert.equal(lease.revision, revision);
   invoke('core/undo@1', 'opening');
   invoke('core/undo@1', 'opening');
-  assert.deepEqual(authored(await save()), before);
+  assert.deepEqual(authoredContent(await save()), before);
   lease.close();
 });
 test('split and list exit preserve scalar gaps, content, empty-container retirement and reversible placement', async () => {
-  const { lease, ref, invoke, save, children } = await setup();
+  const { lease, ref, invoke, save, children } = await openAuthoringFixture();
   const editor = lease.editor(ref('estuary-text'));
   editor.dispatch(
     { kind: 'replace', start: 0, end: editor.length, text: '😀estuary' },
     lease.revision,
   );
-  const before = authored(await save());
+  const before = authoredContent(await save());
   const split = invoke('list/split@1', 'estuary-text', { anchor: 1, head: 1 });
-  const newText = split.focus.id,
-    held = lease.editor(ref(newText));
+  const newText = split.focus.id;
+  const held = lease.editor(ref(newText));
   assert.equal(editor.read(), '😀');
   assert.equal(held.read(), 'estuary');
   const newItem = lease.parent(ref(newText)).parent.id;
@@ -197,7 +221,7 @@ test('split and list exit preserve scalar gaps, content, empty-container retirem
   assert.throws(() =>
     held.dispatch({ kind: 'replace', start: 0, end: 0, text: 'expired' }, lease.revision),
   );
-  assert.deepEqual(authored(await save()), before);
+  assert.deepEqual(authoredContent(await save()), before);
   invoke('core/redo@1', 'opening');
   invoke('list/boundary@1', newText);
   assert.equal(lease.parent(ref(newText)).parent.id, 'doc');
@@ -208,13 +232,13 @@ test('split and list exit preserve scalar gaps, content, empty-container retirem
 });
 test('compound refusal leaves previous graph, dirty and revision intact including a late invalid edge or annotated split', async () => {
   let canEdit = true;
-  const { commands, lease, ref, invoke, save } = await setup(
+  const { commands, lease, ref, invoke, save } = await openAuthoringFixture(
     ({ action }) => action !== 'edit' || canEdit,
   );
   const editor = lease.editor(ref('reeds-text'));
   editor.dispatch({ kind: 'annotate', type: 'trial/red@1', start: 2, end: 5 }, lease.revision);
-  const base = authored(await save()),
-    version = lease.revision;
+  const base = authoredContent(await save());
+  const version = lease.revision;
   assert.throws(() => invoke('list/split@1', 'reeds-text', { anchor: 3, head: 3 }));
   canEdit = false;
   assert.throws(() => invoke('list/split@1', 'reeds-text', { anchor: 7, head: 7 }), {
@@ -237,12 +261,12 @@ test('compound refusal leaves previous graph, dirty and revision intact includin
   assert.throws(() => lease.type(ref('draft')));
   assert.equal(lease.dirty, false);
   assert.equal(lease.revision, version);
-  assert.deepEqual(authored(await save()), base);
+  assert.deepEqual(authoredContent(await save()), base);
   lease.close();
 });
 test('one registry supports exposures, independent metadata, aliases, tag and relation queries, revalidation and withdrawal', async () => {
   let grant = true;
-  const { commands, lease, capture, invoke, ref } = await setup(
+  const { commands, lease, capture, invoke, ref } = await openAuthoringFixture(
     ({ action }) => action !== 'structure' || grant,
   );
   const source = capture('reeds-text');
@@ -278,8 +302,8 @@ test('one registry supports exposures, independent metadata, aliases, tag and re
     new Set(atMark.discover({ query: 'delete', modality: 'menu' }).map((c) => c.key)),
     new Set(['text/delete@1', 'annotation/retire@1']),
   );
-  const signal = new AbortController(),
-    held = capture('opening', {}, signal.signal);
+  const signal = new AbortController();
+  const held = capture('opening', {}, signal.signal);
   signal.abort();
   assert.throws(() => held.invoke('core/save@1'), /closed/);
   assert.throws(() => source.invoke('list/outdent@1'), /changed/);
@@ -297,13 +321,13 @@ test('one registry supports exposures, independent metadata, aliases, tag and re
   lease.close({ discard: true });
 });
 test('collective annotation validates the last scalar range before any publication', async () => {
-  const { lease, ref, capture } = await setup(),
-    editor = lease.editor(ref('opening'));
+  const { lease, ref, capture } = await openAuthoringFixture();
+  const editor = lease.editor(ref('opening'));
   const ranges = [
-      { start: 0, end: 2 },
-      { start: 4, end: 7 },
-    ],
-    events = [];
+    { start: 0, end: 2 },
+    { start: 4, end: 7 },
+  ];
+  const events = [];
   editor.subscribe((d) => events.push(d.properties.length));
   const run = (ranges) =>
     capture('opening', { ranges }).invoke('annotation/collect@1', { type: 'trial/blue@1' });
@@ -320,8 +344,8 @@ test('collective annotation validates the last scalar range before any publicati
   lease.close({ discard: true });
 });
 test('ordinary input visits no discovery predicates, unrelated bindings, text snapshots or topology projections', async () => {
-  const { lease, commands, ref } = await setup(),
-    g = inputGateway();
+  const { lease, commands, ref } = await openAuthoringFixture();
+  const g = inputGateway();
   let probes = 0;
   for (let i = 0; i < 1000; i++) {
     commands.register({
@@ -339,8 +363,8 @@ test('ordinary input visits no discovery predicates, unrelated bindings, text sn
       return 'delegate';
     });
   }
-  const editor = lease.editor(ref('opening')),
-    before = lease.work();
+  const editor = lease.editor(ref('opening'));
+  const before = lease.work();
   for (let i = 0; i < 40; i++) {
     g.route({ gesture: 'x' }, editor, () => 'native');
     editor.dispatch({ kind: 'replace', start: i, end: i, text: 'x' }, editor.revision);
@@ -357,10 +381,10 @@ test('both laboratory lookup implementations can replace each other without a ch
   const providers = lookupRegistry();
   installMockLookups(providers);
   for (const name of providers.keys()) {
-    const controller = new AbortController(),
-      session = providers.session(controller.signal);
-    const values = [],
-      errors = [];
+    const controller = new AbortController();
+    const session = providers.session(controller.signal);
+    const values = [];
+    const errors = [];
     const lookup = (q) =>
       session.search(
         name,
@@ -387,8 +411,8 @@ test('both laboratory lookup implementations can replace each other without a ch
 });
 
 test('disposal during command preparation cancels admission and an independent context query expires with its lease', async () => {
-  const { commands, lease, capture, resolver } = await setup(),
-    life = new AbortController();
+  const { commands, lease, capture, resolver } = await openAuthoringFixture();
+  const life = new AbortController();
   const peer = await resolver.open('trial.ink');
   let state;
   commands.register({
@@ -410,19 +434,19 @@ test('disposal during command preparation cancels admission and an independent c
   peer.close({ discard: true });
 });
 test('a created Grid accepts edits, sparse original wire identities survive and reconstruction restores new content and ranges', async () => {
-  const { lease, ref, invoke, save, children, resolver } = await setup();
-  const before = authored(await save());
+  const { lease, ref, invoke, save, children, resolver } = await openAuthoringFixture();
+  const before = authoredContent(await save());
   invoke('block/grid@1', 'opening', {}, { columns: 2 });
-  const grid = children('sequence', 'content')[1],
-    [cell] = children(grid, 'content');
+  const grid = children('sequence', 'content')[1];
+  const [cell] = children(grid, 'content');
   const text = lease.editor(ref(cell));
   text.dispatch({ kind: 'replace', start: 0, end: 0, text: '🌊 bank' }, lease.revision);
   text.dispatch({ kind: 'annotate', type: 'trial/red@1', start: 0, end: 1 }, lease.revision);
-  const after = authored(await save());
+  const after = authoredContent(await save());
   for (let i = 0; i < 3; i++) invoke('core/undo@1', 'opening');
-  assert.deepEqual(authored(await save()), before);
+  assert.deepEqual(authoredContent(await save()), before);
   for (let i = 0; i < 3; i++) invoke('core/redo@1', 'opening');
-  assert.deepEqual(authored(await save()), after);
+  assert.deepEqual(authoredContent(await save()), after);
   lease.close();
   const reopen = await resolver.open('trial.ink');
   assert.equal(reopen.editor(ref(cell)).read(), '🌊 bank');
@@ -433,7 +457,7 @@ test('a created Grid accepts edits, sparse original wire identities survive and 
 
 test('List traversal inside a Grid exhausts the List before the outer spatial step', async () => {
   const { navigatorFor } = await import('@metamorphosis/chrysalis-i1/navigation');
-  const { lease, registry, ref } = await setup(undefined, (seed) => {
+  const { lease, registry, ref } = await openAuthoringFixture(undefined, (seed) => {
     const edge = seed.relations.find((r) => r.object.id === 'itinerary');
     Object.assign(edge, { subject: 'north-east', role: 'core/content@1', order: 2 });
   });
@@ -451,9 +475,9 @@ test('List traversal inside a Grid exhausts the List before the outer spatial st
 });
 
 test('withdrawing a nested mode releases other participants even if one disposer fails', () => {
-  const gateway = inputGateway(),
-    scope = {},
-    released = [];
+  const gateway = inputGateway();
+  const scope = {};
+  const released = [];
   const off = gateway.register('temporary', () => 'suppress');
   gateway.enter(scope, 'temporary', {}, () => {
     released.push(1);
@@ -469,8 +493,8 @@ test('withdrawing a nested mode releases other participants even if one disposer
   assert.equal(gateway.route({ gesture: 'x' }, scope), 'delegate');
 });
 test('a withdrawn lookup result expires even while its source revision remains current', async () => {
-  const { lease, capture } = await setup(),
-    providers = lookupRegistry();
+  const { lease, capture } = await openAuthoringFixture();
+  const providers = lookupRegistry();
   const off = providers.register('test', async () => ['candidate']);
   const session = providers.session(new AbortController().signal);
   let ticket;
@@ -493,8 +517,11 @@ test('a withdrawn lookup result expires even while its source revision remains c
 });
 
 test('generated indent and outdent sequences preserve independently traversed wire reading order', async () => {
-  const { capture, invoke, save, lease } = await setup();
-  function preorder(file) {
+  const { capture, invoke, save, lease } = await openAuthoringFixture();
+  /** Determine reading order by traversing the saved containment relationships. Keeping
+   * this independent of the command’s own navigation and move code can reveal a reorder
+   * even when undo succeeds. */
+  function readingOrderFromWire(file) {
     const byParent = Map.groupBy(
       file.relations.filter((r) => r.kind === 'owned'),
       (r) => r.subject,
@@ -507,8 +534,8 @@ test('generated indent and outdent sequences preserve independently traversed wi
     ];
     return visit('itinerary').filter((id) => id.endsWith('-text'));
   }
-  const original = await save(),
-    expected = preorder(original);
+  const original = await save();
+  const expected = readingOrderFromWire(original);
   let seed = 1543;
   for (let i = 0; i < 24; i++) {
     const available = expected.flatMap((id) =>
@@ -522,15 +549,15 @@ test('generated indent and outdent sequences preserve independently traversed wi
     seed = (seed * 16807) % 2147483647;
     const [id, key] = available[seed % available.length];
     invoke(key, id);
-    assert.deepEqual(preorder(await save()), expected);
+    assert.deepEqual(readingOrderFromWire(await save()), expected);
   }
   for (let i = 0; i < 24; i++) invoke('core/undo@1', 'opening');
-  assert.deepEqual(authored(await save()), authored(original));
+  assert.deepEqual(authoredContent(await save()), authoredContent(original));
   lease.close();
 });
 
 test('generated membership IDs cannot collide with arbitrary original relation or new Block IDs', async () => {
-  const { commands, lease, invoke, save } = await setup(undefined, (file) => {
+  const { commands, lease, invoke, save } = await openAuthoringFixture(undefined, (file) => {
     file.relations[0].id = 'membership/x';
   });
   commands.register({
@@ -549,8 +576,8 @@ test('generated membership IDs cannot collide with arbitrary original relation o
     }),
   });
   invoke('fixture/create@1', 'doc');
-  const file = await save(),
-    ids = file.relations.map((r) => r.id);
+  const file = await save();
+  const ids = file.relations.map((r) => r.id);
   assert.equal(new Set(ids).size, ids.length);
   for (const r of file.relations) assert.deepEqual(lease.route(r.id), r);
   assert.equal(lease.route('membership1/opening'), undefined);

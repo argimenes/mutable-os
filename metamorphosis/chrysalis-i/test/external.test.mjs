@@ -1,3 +1,15 @@
+/** Act as a third-party presentation using only package exports. A mounted editor lease is
+ * revoked at unmount, while the independent semantic editor remains usable. The
+ * module-export assertion detects accidental exposure of private implementation types. */
+
+/**
+ * Glossary
+ * Lease — The editor handle granted to a mounted third-party presentation.
+ * Headless editor — A separate runtime handle independent of that occurrence’s lifetime.
+ * Package export — An explicitly exposed consumer entry point.
+ * Unmount — Dispose one occurrence and revoke the handles and subscriptions it owns.
+ */
+
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRegistry, createRuntime } from '@metamorphosis/chrysalis-i1';
@@ -10,36 +22,45 @@ test('a third-party presentation registers through the exported host SDK and los
   registry.install({ blocks: [{ ...registry.block(types.text), key: 'sample/line@1' }] });
   const graph = trialGraph('abc');
   graph.blocks.at(-1).type = 'sample/line@1';
-  const runtime = createRuntime(registry, graph),
-    views = createViews();
-  let port,
-    deliveries = 0;
+  const runtime = createRuntime(registry, graph);
+  const views = createViews();
+  let mountedEditor;
+  let deliveries = 0;
+  /** Capture the editor supplied to this occurrence. Check both delivery before unmount and
+   * the failure of that exact handle afterward; asking the runtime for a new handle would
+   * hide a lease leak. */
   views.register('sample/line@1', (view) => {
-    port = view.editor();
-    port.subscribe(delta => {
+    mountedEditor = view.editor();
+    mountedEditor.subscribe((delta) => {
       deliveries++;
-      assert.equal(port.detail(delta, 999).before, undefined);
-      assert.deepEqual(port.boundaries(1), []);
-      assert.equal(port.mark(999, delta.revision), undefined);
+      assert.equal(mountedEditor.detail(delta, 999).before, undefined);
+      assert.deepEqual(mountedEditor.boundaries(1), []);
+      assert.equal(mountedEditor.mark(999, delta.revision), undefined);
     });
-    port.dispatch({ kind: 'replace', start: 1, end: 2, text: 'Z' }, port.revision);
+    mountedEditor.dispatch(
+      { kind: 'replace', start: 1, end: 2, text: 'Z' },
+      mountedEditor.revision,
+    );
   });
-  const dispose = views.mount(runtime, refs.text, { replaceChildren() {} });
-  assert.equal(port.read(), 'aZc');
+  const unmount = views.mount(runtime, refs.text, { replaceChildren() {} });
+  assert.equal(mountedEditor.read(), 'aZc');
   assert.equal(deliveries, 1);
   assert.throws(() =>
-    port.dispatch({ kind: 'replace', start: 0, end: 4, text: '' }, port.revision),
+    mountedEditor.dispatch({ kind: 'replace', start: 0, end: 4, text: '' }, mountedEditor.revision),
   );
-  dispose();
-  const session = runtime.editor(refs.text);
-  assert.throws(() => port.dispatch({ kind: 'undo' }, session.revision), /unmounted/);
-  session.dispatch({ kind: 'undo' }, session.revision);
-  assert.equal(session.read(), 'abc');
+  unmount();
+  const headlessEditor = runtime.editor(refs.text);
+  assert.throws(
+    () => mountedEditor.dispatch({ kind: 'undo' }, headlessEditor.revision),
+    /unmounted/,
+  );
+  headlessEditor.dispatch({ kind: 'undo' }, headlessEditor.revision);
+  assert.equal(headlessEditor.read(), 'abc');
   assert.equal(deliveries, 1);
   assert.equal(runtime.work().listenerFailures, 0);
-  assert.throws(() => port.boundaries(0), /unmounted/);
-  assert.throws(() => port.mark(1), /unmounted/);
-  assert.throws(() => port.detail({}, 1), /unmounted/);
+  assert.throws(() => mountedEditor.boundaries(0), /unmounted/);
+  assert.throws(() => mountedEditor.mark(1), /unmounted/);
+  assert.throws(() => mountedEditor.detail({}, 1), /unmounted/);
   await assert.rejects(import('@metamorphosis/chrysalis-i1/core/document.ts'), {
     code: 'ERR_PACKAGE_PATH_NOT_EXPORTED',
   });
