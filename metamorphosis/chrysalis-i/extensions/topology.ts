@@ -27,7 +27,10 @@ export function sequence(role: string, bounded = false): NavigationPolicy {
     enter: (ctx, advance) => ordered(ctx.children(role), advance),
     step(ctx, child, childRole, intent) {
       if (childRole !== role) return 'delegate';
-      if (intent.direction === 'up' || intent.direction === 'down')
+      if (
+        (intent.direction === 'up' || intent.direction === 'down') &&
+        ctx.verticalTraversal !== 'sequential'
+      )
         return bounded ? 'stop' : 'delegate';
       const list = ordered(ctx.children(role), intent.advance);
       const remaining = list.slice(list.findIndex((r) => r.id === child.id) + 1);
@@ -36,10 +39,12 @@ export function sequence(role: string, bounded = false): NavigationPolicy {
   };
 }
 const margin: NavigationPolicy = {
+  verticalTraversal: 'sequential',
   enter: (ctx, advance) => ordered(ctx.children('center'), advance),
   step: (ctx, child, role, intent) => sequence(role, true).step(ctx, child, role, intent),
 };
 const grid: NavigationPolicy = {
+  verticalTraversal: 'directional',
   enter: (ctx, advance) => ordered(ctx.children('content'), advance),
   step(ctx, child, role, { direction }) {
     if (role !== 'content') return 'delegate';

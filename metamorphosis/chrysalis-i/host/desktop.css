@@ -226,3 +226,14 @@ dialog::backdrop {
   margin: 0.6rem 0;
   padding-inline-start: 0.7rem;
 }
+.lab-list {
+  padding-inline-start: 1.2rem;
+  border-inline-start: 1px solid #bccac1;
+}
+.lab-listitem {
+  display: list-item;
+  margin-block: 0.45rem;
+}
+.lab-listitem .flow {
+  min-height: 2.5rem;
+}

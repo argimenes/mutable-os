@@ -1,7 +1,14 @@
 import type { MarkStyle } from './text-view.ts';
 import { mountNavigation, type Activate, type CaretTarget } from './navigation.ts';
 import type { navigatorFor } from '../navigation.ts';
-import type { Editor, NavigationIntent, Ref, Runtime, Topology } from '../sdk.ts';
+import type {
+  Editor,
+  NavigationIntent,
+  Ref,
+  RelationshipChange,
+  Runtime,
+  Topology,
+} from '../sdk.ts';
 
 // The HTML host binds a registered type to its view. A view receives only its
 // own surface, text capability (on request), role traversal and disposal.
@@ -15,6 +22,7 @@ export interface ViewPort {
   moveChild(role: string, child: Ref, index: number): void;
   navigation?: {
     move(intent: NavigationIntent, gap: number): boolean;
+    /** Enter an immediate owned child using its registered entry policy. */
     enter(child: Ref): boolean;
     leave(advance: boolean): boolean;
     remember(gap: number): void;
@@ -110,25 +118,58 @@ export function createViews(
             }
           };
         }
-        function onStructure(fn: () => void) {
+        // One subscription coordinates all role lists of this parent occurrence.
+        // A move publishes both endpoints together, including the inverse during Undo.
+        type RoleListener = (change: RelationshipChange) => void;
+        let structure:
+          | {
+              roles: Map<string, Set<RoleListener>>;
+              observers: Set<() => void>;
+            }
+          | undefined;
+        function observeStructure() {
           check();
+          if (structure) return structure;
+          const roles = new Map<string, Set<RoleListener>>();
+          const observers = new Set<() => void>();
+          structure = { roles, observers };
           if (runtime.subscribeStructure)
             onClose(
               runtime.subscribeStructure(
                 ref,
-                () => {
+                (change) => {
                   nav?.cancel();
-                  fn();
+                  const affected = new Set<string>();
+                  for (const endpoint of [change.from, change.to]) {
+                    if (endpoint.parent.owner === ref.owner && endpoint.parent.id === ref.id)
+                      affected.add(endpoint.role);
+                  }
+                  for (const role of affected)
+                    for (const update of roles.get(role) ?? []) update(change);
+                  for (const fn of [...observers]) {
+                    if (!live || !mounted) return;
+                    fn();
+                  }
                 },
                 invalidate,
               ),
             );
+          return structure;
+        }
+        function observeRole(role: string, receive: RoleListener) {
+          const { roles } = observeStructure();
+          const listeners = roles.get(role) ?? new Set<RoleListener>();
+          listeners.add(receive);
+          roles.set(role, listeners);
+          return () => listeners.delete(receive);
         }
         view({
           host,
           ref,
           targets,
-          onStructure,
+          onStructure: (fn) => {
+            observeStructure().observers.add(fn);
+          },
           settings: () => {
             check();
             return runtime.settings?.(ref) ?? {};
@@ -144,6 +185,9 @@ export function createViews(
             },
             enter(child) {
               check();
+              const parent = child.owner === ref.owner && graph.parent(child)?.parent;
+              if (!parent || parent.id !== ref.id || parent.owner !== ref.owner)
+                throw Error('Entry requires a direct child of the invoking Block');
               return nav.enter(child, runtime.revision, ref);
             },
             remember(gap) {
@@ -167,7 +211,23 @@ export function createViews(
           mountChild(role, child, element) {
             if (!targets(role).some((r) => r.id === child.id && r.owner === child.owner))
               throw Error('Child outside declared role');
-            return attach(child, element);
+            const releaseChild = attach(child, element);
+            if (!runtime.subscribeStructure) return releaseChild;
+            const forget = observeRole(role, (change) => {
+              if (
+                change.child.id === child.id &&
+                change.child.owner === child.owner &&
+                (change.to.role !== role ||
+                  change.to.parent.id !== ref.id ||
+                  change.to.parent.owner !== ref.owner)
+              )
+                detach();
+            });
+            function detach() {
+              forget();
+              releaseChild();
+            }
+            return detach;
           },
           markStyles: () => [...styles.values()],
           invalidate: (reason) => {
@@ -227,7 +287,7 @@ export function createViews(
               }
             }
             sync();
-            onStructure(sync);
+            observeRole(role, sync);
           },
         });
         return unmount;

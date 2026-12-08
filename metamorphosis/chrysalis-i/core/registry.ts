@@ -40,7 +40,10 @@ export function createRegistry(): Registry {
         const navigation = def.navigation;
         if (
           navigation &&
-          (typeof navigation.enter !== 'function' || typeof navigation.step !== 'function')
+          (typeof navigation.enter !== 'function' ||
+            typeof navigation.step !== 'function' ||
+            (navigation.verticalTraversal !== undefined &&
+              !['sequential', 'directional'].includes(navigation.verticalTraversal)))
         )
           throw Error('invalid navigation policy');
         for (const name of def.movableRoles ?? [])
@@ -49,7 +52,12 @@ export function createRegistry(): Registry {
         return Object.freeze({
           key: def.key,
           navigation:
-            navigation && Object.freeze({ enter: navigation.enter, step: navigation.step }),
+            navigation &&
+            Object.freeze({
+              enter: navigation.enter,
+              step: navigation.step,
+              verticalTraversal: navigation.verticalTraversal,
+            }),
           movableRoles: Object.freeze([...(def.movableRoles ?? [])]),
           validateData: def.validateData,
           roles: Object.freeze(roles),

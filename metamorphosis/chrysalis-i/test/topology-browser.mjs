@@ -50,12 +50,49 @@ export async function qualifyTopology({ getPage, named, select, disk, restart })
   await focused('note-a', 0);
   await key('ArrowLeft');
   await focused('note-a', 0);
+  // Force a soft wrap in existing text. The first Down stays native on the Text;
+  // only the second Down, on the last visual line, transfers to the next Block.
+  const note = field('note-a');
+  const originalStyle = await note.evaluate((el) => {
+    const style = el.style.cssText;
+    el.style.font = '16px/20px monospace';
+    el.style.inlineSize = '5ch';
+    return style;
+  });
+  await caret('note-a', 1);
+  await key('ArrowDown');
+  await focused('note-a');
+  const secondLine = await note.evaluate((el) => {
+    const selection = getSelection();
+    const start = document.createRange();
+    start.setStart(el.firstChild, 1);
+    start.collapse(true);
+    if (selection.getRangeAt(0).getBoundingClientRect().top <= start.getBoundingClientRect().top)
+      throw Error('Down did not reach the wrapped line');
+    return selection.focusOffset;
+  });
+  await key('ArrowDown');
+  await focused('note-b', secondLine);
+  await caret('note-b', 1);
+  await key('ArrowUp');
+  await focused('note-a', 1);
+  await key('ArrowUp');
+  await focused('note-a', 1);
+  await note.evaluate((el, style) => {
+    el.style.cssText = style;
+  }, originalStyle);
+  await caret('note-b');
+  await key('ArrowDown');
+  await focused('note-b', 'Reeds visible'.length);
   await caret('note-a');
   await key('ArrowRight');
   await focused('note-b', 0);
   await caret('note-b');
   await key('ArrowRight');
   await focused('note-b');
+  await caret('shell-text');
+  await key('ArrowRight');
+  await focused('shell-text', 'Shell fragments'.length);
   await click('Central Document');
   await focused('central-a', 0);
   await caret('central-a', 3);
@@ -65,6 +102,25 @@ export async function qualifyTopology({ getPage, named, select, disk, restart })
   await focused('central-a', 3);
   await click('Passage');
   await focused('tab-intro');
+  const itinerary = [
+    'list-before',
+    'bank-text',
+    'reeds-text',
+    'stem-text',
+    'silt-text',
+    'estuary-text',
+    'list-after',
+  ];
+  for (const [i, id] of itinerary.slice(0, -1).entries()) {
+    await caret(id);
+    await key('ArrowRight');
+    await focused(itinerary[i + 1], 0);
+  }
+  for (let i = itinerary.length - 1; i > 0; i--) {
+    await caret(itinerary[i], 0);
+    await key('ArrowLeft');
+    await focused(itinerary[i - 1], (await field(itinerary[i - 1]).textContent()).length);
+  }
   await block('sequence').getByRole('button', { name: 'Move first Block to end' }).click();
   assert.deepEqual(await order(), ['quote', 'opening']);
   await caret('opening', 0);
@@ -106,6 +162,13 @@ export async function qualifyTopology({ getPage, named, select, disk, restart })
   assert.equal(saved.relations.find((e) => e.id === 'owns-opening').order, 1);
   await restart();
   await field('opening').waitFor();
+  assert.equal(
+    await block('samples').locator('[data-block="stem-text"] .flow').textContent(),
+    'Stem sample',
+  );
+  await caret('stem-text');
+  await key('ArrowRight');
+  await focused('silt-text', 0);
   assert.deepEqual(await order(), ['quote', 'opening']);
   assert.equal(await field('opening').textContent(), 'At the river mouth 🌊');
   assert.equal(await block('grid').count(), 0);

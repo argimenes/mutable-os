@@ -24,6 +24,12 @@ A phase establishes a public capability, qualifies it through a representative c
 | **I9 · Tools and Application Recovery** | Recover selected Cardex, Scry, Linked Entity References, Flint and Dossier workflows as SDK consumers. Prioritise one end-to-end research task at a time. | For example, select a passage in Flint, invoke a reference chooser, inspect a sourced assertion and return to the original selection. Trace commands, grants, editor/graph ownership and released leases. Replace or withdraw one provider and test recovery. | A missing SDK guarantee discovered in an application returns to the appropriate owner with its reproducer. Recover additional applications as prerequisites and product priorities justify them. |
 
 <a id="i4-cross-window"></a>
+## I4 qualification · Structural commands and List input
+
+I3 supplies reversible movement of existing Blocks and prepares the List fixture during Document admission. General Block creation and deletion remain open. When a representative slash command creates a Block, qualify a real authorised SDK creation operation at the target Document epoch and revision. Exercise rejection without mutation, Undo/Redo and reconstruction of the created relationship and content. Mock providers may supply domain data. The mutation must pass through the actual command registry and Document writer.
+
+Use the recursively nested List fixture for contextual Enter, Tab, Shift-Tab and Backspace. Qualify structural splitting, indentation and outdentation through the Universal Input Gateway and typed structural commands. The separately scoped cross-window interaction below remains an I4 qualification requirement. [I3 List fixture and findings](../../chrysalis-i/I3.md)
+
 ## I4 qualification · Contextual focus across Windows
 
 **Planned I4 exit test.** Open the same Document in two occurrences, A and B, with different selections. Invoke an independently presented tool Window from a selection in A. Keep the source visible and usable throughout. Use deterministic search and entity providers behind the public extension boundary. Run the interaction in a browser through the SDK’s input gateway, occurrence lifecycle, temporary range decorations and authorised Document commands.

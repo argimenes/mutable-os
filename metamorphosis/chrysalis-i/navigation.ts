@@ -1,4 +1,4 @@
-import type { NavigationIntent, Ref, Registry, Topology } from './sdk.ts';
+import type { NavigationIntent, Ref, Registry, Topology, VerticalTraversal } from './sdk.ts';
 
 export type Destination = { kind: 'focus'; path: readonly Ref[]; origin: Ref };
 export type Resolution = Destination | { kind: 'stop' | 'delegate' };
@@ -21,9 +21,16 @@ export function navigatorFor(
     }
     return path;
   }
-  function context(ref: Ref, origin: Ref) {
+  // Grants are evaluated from this occurrence root, including the nominated Block.
+  function eligiblePath(ref: Ref, origin: Ref) {
+    if (ref.owner !== root.owner) return;
+    const path = pathTo(ref);
+    if (path?.every((member) => mayEnter(member, origin))) return path;
+  }
+  function context(ref: Ref, origin: Ref, verticalTraversal?: VerticalTraversal) {
     return {
       domain: ref,
+      verticalTraversal,
       origin,
       scope: root,
       children: (role: string) => graph.targets(ref, role),
@@ -37,43 +44,63 @@ export function navigatorFor(
   }
   function enter(path: Ref[], advance: boolean, origin: Ref): Destination | undefined {
     const ref = path.at(-1)!;
-    if (!mayEnter(ref, origin)) return;
     const def = registry.block(graph.type(ref));
     if (def.capabilities.includes('navigation.focus') || def.capabilities.includes('standoff.text'))
       return { kind: 'focus', path, origin };
     for (const next of def.navigation?.enter(context(ref, origin), advance) ?? []) {
       childOf(ref, next);
+      if (!mayEnter(next, origin)) continue;
       const result = enter([...path, next], advance, origin);
       if (result) return result;
     }
   }
   return {
     current(destination: Destination): boolean {
-      const path = pathTo(destination.path.at(-1)!);
+      if (!destination.path.length || !eligiblePath(destination.origin, destination.origin))
+        return false;
+      const path = eligiblePath(destination.path.at(-1)!, destination.origin);
       return (
         !!path &&
         path.length === destination.path.length &&
-        path.every((ref, i) => same(ref, destination.path[i]) && mayEnter(ref, destination.origin))
+        path.every((ref, i) => same(ref, destination.path[i]))
       );
     },
     enter(ref: Ref, advance = true, origin: Ref = root): Resolution {
-      const path = pathTo(ref);
-      if (!path || !path.slice(0, -1).every((r) => mayEnter(r, origin))) return { kind: 'stop' };
+      if (!eligiblePath(origin, origin)) return { kind: 'stop' };
+      const path = eligiblePath(ref, origin);
+      if (!path) return { kind: 'stop' };
       return enter(path, advance, origin) ?? { kind: 'stop' };
     },
     resolve(origin: Ref, intent: NavigationIntent): Resolution {
-      const path = pathTo(origin);
+      const path = eligiblePath(origin, origin);
       if (!path) return { kind: 'stop' };
+      // Only a vertical boundary request needs the enclosing domains' vertical policies.
+      let traversal: VerticalTraversal = 'directional';
+      const verticalDomains =
+        intent.direction === 'up' || intent.direction === 'down'
+          ? path.slice(0, -1).map((ref) => {
+              const policy = registry.block(graph.type(ref)).navigation;
+              traversal = policy?.verticalTraversal ?? traversal;
+              return { policy, traversal };
+            })
+          : undefined;
       while (path.length > 1) {
         const child = path.pop()!,
           parent = path.at(-1)!;
-        const policy = registry.block(graph.type(parent)).navigation;
+        const domain = verticalDomains?.pop();
+        const policy = domain ? domain.policy : registry.block(graph.type(parent)).navigation;
         if (!policy) continue;
-        const step = policy.step(context(parent, origin), child, graph.parent(child)!.role, intent);
+        const step = policy.step(
+          context(parent, origin, domain?.traversal),
+          child,
+          graph.parent(child)!.role,
+          intent,
+        );
         if (step === 'stop') return { kind: 'stop' };
         if (step === 'delegate') continue;
         for (const next of step) {
           childOf(parent, next);
+          if (!mayEnter(next, origin)) continue;
           const dest = enter([...path, next], intent.advance, origin);
           if (dest) return dest;
         }

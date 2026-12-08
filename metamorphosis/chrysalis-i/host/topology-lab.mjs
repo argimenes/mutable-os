@@ -1,11 +1,28 @@
-import { composite, membership, owned } from '@metamorphosis/chrysalis-i1/topology';
+import { composite, membership, owned, sequence } from '@metamorphosis/chrysalis-i1/topology';
 import { newDocument, makeBlock, relation } from '@metamorphosis/chrysalis-i1/application';
 
 const excerpt = 'example/excerpt@1';
+const list = 'example/list@1';
+const item = 'example/list-item@1';
 // Independent provider: this Block uses its own presentation and a single entry role.
-export function installExcerpt(registry, views) {
+export function installLabBlocks(registry, views) {
   registry.install({
     blocks: [
+      {
+        key: list,
+        capabilities: ['document.content', 'example.list'],
+        roles: [...membership(), owned('items', 'example.list-item', 'subject')],
+        navigation: sequence('items'),
+      },
+      {
+        key: item,
+        capabilities: ['example.list-item', 'composition.host'],
+        roles: [
+          owned('items', 'example.list', 'object'),
+          owned('content', 'document.content', 'subject'),
+        ],
+        navigation: sequence('content'),
+      },
       {
         key: excerpt,
         capabilities: ['document.content', 'composition.host'],
@@ -17,6 +34,18 @@ export function installExcerpt(registry, views) {
       },
     ],
   });
+  for (const [key, role, children] of [
+    [list, 'list', 'items'],
+    [item, 'listitem', 'content'],
+  ]) {
+    views.register(key, (p) => {
+      const group = p.host.ownerDocument.createElement('div');
+      group.setAttribute('role', role);
+      group.className = 'lab-' + role;
+      p.host.append(group);
+      p.children(children, group);
+    });
+  }
   views.register(excerpt, (p) => {
     const quote = document.createElement('blockquote');
     const caption = document.createElement('cite');
@@ -70,5 +99,23 @@ export function laboratory(owner = crypto.randomUUID()) {
   text(margin, 'central-b', 'Continuation', 'center');
   text(margin, 'right-a', 'First gloss', 'right');
   text(margin, 'right-b', 'Second gloss', 'right');
+  function listItem(parent, id, value) {
+    put(parent, id, item, {}, 'items');
+    text(id, id + '-text', value);
+    return id;
+  }
+  text('doc', 'list-before', 'Survey itinerary');
+  const itinerary = put('doc', 'itinerary', list);
+  const bank = listItem(itinerary, 'bank', 'Riverbank');
+  const features = put(bank, 'features', list);
+  const reeds = listItem(features, 'reeds', 'Reed bed');
+  const samples = put(reeds, 'samples', list);
+  listItem(samples, 'stem', 'Stem sample');
+  listItem(features, 'silt', 'Silt deposit');
+  listItem(itinerary, 'estuary', 'Estuary');
+  text('doc', 'list-after', 'End of itinerary');
+  const glosses = put(margin, 'gloss-list', list, {}, 'right');
+  const gloss = listItem(glosses, 'gloss', 'Marginal observations');
+  listItem(put(gloss, 'gloss-details', list), 'shell', 'Shell fragments');
   return file;
 }

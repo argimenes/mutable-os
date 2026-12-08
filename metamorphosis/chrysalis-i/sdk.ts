@@ -16,7 +16,10 @@ export interface NavigationIntent {
   readonly direction: Direction;
   readonly advance: boolean; // logical text order, independent of the physical key
 }
+export type VerticalTraversal = 'sequential' | 'directional';
 export interface NavigationContext {
+  /** Nearest domain's policy for an Up/Down step, including this domain. */
+  readonly verticalTraversal?: VerticalTraversal;
   readonly domain: Ref;
   readonly origin: Ref;
   readonly scope: Ref;
@@ -25,6 +28,8 @@ export interface NavigationContext {
 }
 export type Step = readonly Ref[] | 'stop' | 'delegate';
 export interface NavigationPolicy {
+  /** How nested ordered sequences handle Up/Down at native line boundaries. Inherits when omitted. */
+  readonly verticalTraversal?: VerticalTraversal;
   enter(context: NavigationContext, advance: boolean): readonly Ref[];
   step(context: NavigationContext, child: Ref, role: string, intent: NavigationIntent): Step;
 }

@@ -1,7 +1,7 @@
 import { navigatorFor } from '@metamorphosis/chrysalis-i1/navigation';
 import { installTopology } from '@metamorphosis/chrysalis-i1/topology';
 import { installTopologyViews } from '@metamorphosis/chrysalis-i1/topology/html';
-import { laboratory, installExcerpt } from './topology-lab.mjs';
+import { laboratory, installLabBlocks } from './topology-lab.mjs';
 import { dialog, filename, styleBounds, gesture } from './window-controls.mjs';
 import { createSignal } from 'solid-js';
 import { render } from 'solid-js/web';
@@ -56,7 +56,7 @@ async function desktop(config) {
     installMoveCommand(commands);
     installTopology(registry);
     installTopologyViews(views);
-    installExcerpt(registry, views);
+    installLabBlocks(registry, views);
   }
   installFoundationViews(views, registry, {
     showOwnerStatus: false,

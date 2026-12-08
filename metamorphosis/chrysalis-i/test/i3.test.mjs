@@ -13,14 +13,14 @@ import {
   installMoveCommand,
   commandKey,
 } from '@metamorphosis/chrysalis-i1/application';
-import { laboratory, installExcerpt } from '../host/topology-lab.mjs';
+import { laboratory, installLabBlocks } from '../host/topology-lab.mjs';
 
 function setup(authorize, storage = memoryStorage()) {
   const registry = createRegistry(),
     commands = commandRegistry();
   installFoundation(registry);
   installTopology(registry);
-  installExcerpt(registry, createViews());
+  installLabBlocks(registry, createViews());
   installCommands(commands);
   installMoveCommand(commands);
   const resolver = createResolver({ storage, registry, commands, authorize });
@@ -67,6 +67,35 @@ test('a nested navigation request preserves role boundaries, physical direction 
     'delegate',
   );
   lease.close({ discard: true });
+});
+
+test('vertical arrows follow the active margin lane through nested sequences', async () => {
+  const env = setup();
+  const seed = laboratory('lab');
+  // Put a spatial domain inside a lane as well as the ordinary Container and List.
+  const gridEdge = seed.relations.find((edge) => edge.object.id === 'grid');
+  Object.assign(gridEdge, { subject: 'margins', role: 'core/center@1', order: 2 });
+  const { lease, step } = await open(env, seed);
+  try {
+    for (const lane of [
+      ['note-a', 'note-b'],
+      ['right-a', 'right-b', 'gloss-text', 'shell-text'],
+    ]) {
+      assert.equal(step(lane[0], 'up'), 'stop');
+      for (let i = 1; i < lane.length; i++) {
+        assert.equal(step(lane[i - 1], 'down'), lane[i]);
+        assert.equal(step(lane[i], 'up'), lane[i - 1]);
+      }
+      assert.equal(step(lane.at(-1), 'down'), 'stop');
+    }
+    assert.equal(step('central-a', 'down'), 'central-b');
+    assert.equal(step('central-b', 'up'), 'central-a');
+    assert.equal(step('central-b', 'down'), 'north-west');
+    assert.equal(step('upper', 'down'), 'south-east');
+    assert.equal(step('south-east', 'down'), 'stop');
+  } finally {
+    lease.close({ discard: true });
+  }
 });
 
 test('navigation discovery snapshots provider behaviour and rejects invalid peers and configurations', async () => {
@@ -394,4 +423,217 @@ test('transfer to an independent qualified role preserves its wire name and orde
   const cold = await providers().resolver.open('lab.ink');
   assert.deepEqual(cold.targets(ref('notes'), role), [ref('opening')]);
   cold.close();
+});
+
+test('origin, enclosing domains and destination obey the same live navigation grant', async () => {
+  const env = setup(),
+    { lease, ref } = await open(env);
+  const origin = ref('tab-intro'),
+    intent = { direction: 'right', advance: true };
+  let denied;
+  const nav = navigatorFor(env.registry, lease, lease.root, (r) => r.id !== denied);
+  const focus = nav.resolve(origin, intent);
+  assert.equal(focus.path.at(-1).id, 'north-west');
+  for (denied of ['tabs', 'tab-intro', lease.root.id]) {
+    assert.equal(nav.resolve(origin, intent).kind, 'stop');
+    assert.equal(nav.enter(ref('grid'), true, origin).kind, 'stop');
+    assert.equal(nav.current(focus), false);
+  }
+  denied = 'tab-intro';
+  assert.equal(nav.enter(ref('grid')).kind, 'focus'); // fresh request from eligible root
+  denied = undefined;
+  assert.equal(nav.current(nav.resolve(origin, intent)), true);
+  lease.close({ discard: true });
+});
+
+test('view entry accepts an immediate constituent and refuses unrelated nominations', async () => {
+  const env = setup(),
+    { lease, ref } = await open(env);
+  const views = createViews((graph, root) => navigatorFor(env.registry, graph, root));
+  let enter;
+  const focused = [];
+  views.register(composite.tabs, (p) => {
+    enter = (child) => p.navigation.enter(child);
+    p.mountChild('content', ref('tab-intro'), p.host);
+  });
+  views.register('core/text@1', (p) =>
+    p.navigation.target({ focus: () => focused.push(p.ref.id) }),
+  );
+  // Give the caller a root wide enough to reach other Document descendants headlessly.
+  views.register('core/document@1', (p) => p.mountChild('content', ref('tabs'), p.host));
+  const dispose = views.mount(lease, lease.root, testSurface());
+  for (const id of ['north-west', 'sequence', 'tabs'])
+    assert.throws(() => enter(ref(id)), /direct child/);
+  assert.equal(enter(ref('tab-intro')), true);
+  assert.deepEqual(focused, ['tab-intro']);
+  dispose();
+  lease.close({ discard: true });
+});
+
+for (const manualSource of [false, true])
+  test(
+    'same-parent role transfer retires the ' +
+      (manualSource ? 'individually mounted' : 'listed') +
+      ' source before mounting the new focus provider',
+    async (t) => {
+      const { JSDOM } = await import('jsdom');
+      const env = setup();
+      const from = 'draft',
+        to = 'ready';
+      const list = env.registry.block(composite.container),
+        text = env.registry.block('core/text@1');
+      env.registry.install({
+        blocks: [
+          {
+            ...list,
+            key: 'sample/board@1',
+            capabilities: [...list.capabilities, 'sample.board'],
+            roles: [
+              ...list.roles,
+              owned(from, 'sample.card', 'subject'),
+              owned(to, 'sample.card', 'subject'),
+            ],
+            movableRoles: [from, to],
+          },
+          {
+            ...text,
+            key: 'sample/card@1',
+            capabilities: [...text.capabilities, 'sample.card'],
+            roles: [
+              ...text.roles,
+              owned(from, 'sample.board', 'object'),
+              owned(to, 'sample.board', 'object'),
+            ],
+          },
+        ],
+      });
+      const seed = laboratory('lab');
+      seed.blocks.find((b) => b.id === 'sequence').type = 'sample/board@1';
+      seed.blocks.find((b) => b.id === 'opening').type = 'sample/card@1';
+      seed.relations.find((e) => e.object.id === 'opening').role = 'core/draft@1';
+      const { lease, ref } = await open(env, seed);
+      const dom = new JSDOM(),
+        host = dom.window.document.body;
+      // Run the mounted host with the DOM realm's native event and abort types.
+      const originalController = globalThis.AbortController;
+      globalThis.AbortController = dom.window.AbortController;
+      t.after(() => {
+        globalThis.AbortController = originalController;
+      });
+      const views = createViews((graph, root) => navigatorFor(env.registry, graph, root));
+      let enter, editor;
+      const events = [];
+      views.register('sample/board@1', (p) => {
+        enter = () => p.navigation.enter(ref('opening'));
+        for (const role of [to, from]) {
+          const lane = host.ownerDocument.createElement('section');
+          lane.id = role;
+          p.host.append(lane);
+          if (manualSource && role === from) {
+            let off;
+            const sync = () => {
+              const child = p.targets(role)[0];
+              if (!child) {
+                off?.();
+                off = undefined;
+              } else if (!off) off = p.mountChild(role, child, lane);
+            };
+            sync();
+            p.onStructure(sync);
+          } else p.children(role, lane);
+        }
+      });
+      views.register('sample/card@1', (p) => {
+        const role = p.host.parentElement.id;
+        events.push('mount ' + role);
+        editor = p.editor();
+        p.navigation.target({ focus: () => events.push('focus ' + role) });
+        p.onClose(() => events.push('release ' + role));
+      });
+      const dispose = views.mount(lease, ref('sequence'), host);
+      try {
+        for (const [kind, oldRole, newRole] of [
+          ['move', from, to],
+          ['undo', to, from],
+          ['redo', from, to],
+        ]) {
+          const old = editor;
+          events.length = 0;
+          send(
+            lease,
+            kind,
+            kind === 'move' ? { child: 'opening', parent: 'sequence', role: to, index: 0 } : {},
+          );
+          assert.deepEqual(events, ['release ' + oldRole, 'mount ' + newRole]);
+          assert.throws(() => old.read(), /unmounted/);
+          assert.equal(host.querySelector('[data-block="opening"]').parentElement.id, newRole);
+          assert.equal(enter(), true);
+          assert.equal(events.at(-1), 'focus ' + newRole);
+        }
+        assert.equal(lease.work().listenerFailures, 0);
+      } finally {
+        dispose();
+        lease.close({ discard: true });
+        dom.window.close();
+      }
+    },
+  );
+
+test('recursively nested Lists traverse in both directions and retain their tree across cold reconstruction', async () => {
+  const env = setup(),
+    { lease, ref, step } = await open(env);
+  const order = [
+    'list-before',
+    'bank-text',
+    'reeds-text',
+    'stem-text',
+    'silt-text',
+    'estuary-text',
+    'list-after',
+  ];
+  for (let i = 1; i < order.length; i++) {
+    assert.equal(step(order[i - 1], 'right'), order[i]);
+    assert.equal(step(order[i], 'left'), order[i - 1]);
+  }
+  assert.equal(step('right-b', 'right'), 'gloss-text');
+  assert.equal(step('gloss-text', 'right'), 'shell-text');
+  assert.equal(step('shell-text', 'right'), 'stop');
+  assert.equal(step('shell-text', 'left'), 'gloss-text');
+  send(lease, 'replace', { start: 0, end: 0, text: 'Pressed ' }, ref('stem-text'));
+  await lease.save();
+  lease.close();
+  const coldEnv = setup(undefined, env.storage);
+  const cold = await coldEnv.resolver.open('lab.ink');
+  const nav = navigatorFor(coldEnv.registry, cold, cold.root);
+  const result = nav.resolve(ref('reeds-text'), { direction: 'right', advance: true });
+  assert.deepEqual(
+    result.path.map((r) => r.id),
+    ['doc', 'itinerary', 'bank', 'features', 'reeds', 'samples', 'stem', 'stem-text'],
+  );
+  assert.deepEqual(cold.targets(ref('features'), 'items'), [ref('reeds'), ref('silt')]);
+  assert.equal(cold.editor(ref('stem-text')).read(), 'Pressed Stem sample');
+  cold.close();
+});
+
+test('I3 enters a directly editable host at its own caret and delegates its boundary to its parent', async () => {
+  const env = setup(),
+    seed = laboratory('lab');
+  const item = env.registry.block('example/list-item@1');
+  env.registry.install({
+    blocks: [
+      {
+        ...item,
+        key: 'probe/editable-item@1',
+        capabilities: [...item.capabilities, 'standoff.text'],
+      },
+    ],
+  });
+  const bank = seed.blocks.find((b) => b.id === 'bank');
+  bank.type = 'probe/editable-item@1';
+  bank.data.text = 'Own caret';
+  const { lease, nav, ref, step } = await open(env, seed);
+  assert.equal(lease.editor(ref('bank')).read(), 'Own caret');
+  assert.equal(nav.enter(ref('bank'), false).path.at(-1).id, 'bank');
+  assert.equal(step('bank', 'right'), 'estuary-text');
+  lease.close({ discard: true });
 });
