@@ -72,10 +72,14 @@ export function mountNavigation(
       const stopWatching = () => watching.abort();
       ticket.signal.addEventListener('abort', stopWatching, { once: true });
       for (const event of ['pointerdown', 'keydown', 'focusin', 'compositionstart', 'beforeinput'])
-        surface.ownerDocument.addEventListener(event, cancel, {
-          capture: true,
-          signal: watching.signal,
-        });
+        (surface.ownerDocument.defaultView ?? surface.ownerDocument).addEventListener(
+          event,
+          cancel,
+          {
+            capture: true,
+            signal: watching.signal,
+          },
+        );
       void transfer(result, position, ticket).finally(() => {
         stopWatching();
         ticket.signal.removeEventListener('abort', stopWatching);

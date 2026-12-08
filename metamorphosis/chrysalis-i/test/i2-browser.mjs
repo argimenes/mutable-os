@@ -325,7 +325,11 @@ async function qualifyI2() {
 }
 try {
   await launch();
-  if (process.argv.includes('--topology')) {
+  if (process.argv.includes('--interactions')) {
+    const { qualifyInteractions } = await import('./interaction-browser.mjs');
+    await qualifyInteractions({ page, named, select, disk });
+    assert.deepEqual(errors, []);
+  } else if (process.argv.includes('--topology')) {
     const { qualifyTopology } = await import('./topology-browser.mjs');
     await qualifyTopology({
       getPage: () => page,

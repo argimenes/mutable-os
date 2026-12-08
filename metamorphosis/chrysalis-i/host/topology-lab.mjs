@@ -5,14 +5,15 @@ const excerpt = 'example/excerpt@1';
 const list = 'example/list@1';
 const item = 'example/list-item@1';
 // Independent provider: this Block uses its own presentation and a single entry role.
-export function installLabBlocks(registry, views) {
+export function installLabBlocks(registry, views, authoring = true) {
   registry.install({
     blocks: [
       {
         key: list,
         capabilities: ['document.content', 'example.list'],
         roles: [...membership(), owned('items', 'example.list-item', 'subject')],
-        navigation: sequence('items'),
+        navigation: { ...sequence('items'), verticalTraversal: 'sequential' },
+        movableRoles: authoring ? ['items'] : [],
       },
       {
         key: item,
@@ -22,6 +23,7 @@ export function installLabBlocks(registry, views) {
           owned('content', 'document.content', 'subject'),
         ],
         navigation: sequence('content'),
+        movableRoles: authoring ? ['content'] : [],
       },
       {
         key: excerpt,

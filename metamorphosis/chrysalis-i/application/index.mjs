@@ -12,3 +12,5 @@ export { memoryStorage } from './storage.mjs';
 export { applicationRegistry, installEditorApplication } from './applications.mjs';
 
 export { newDocument, makeBlock, relation } from './profile.mjs';
+export { inputGateway, lookupRegistry } from './input.ts';
+export { captureInvocation } from './invocation.mjs';

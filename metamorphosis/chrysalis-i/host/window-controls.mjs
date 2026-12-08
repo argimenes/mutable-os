@@ -45,7 +45,7 @@ export function styleBounds(pane, b) {
     zIndex: b.z,
   });
 }
-export function gesture(handle, pane, readBounds, commit, resize) {
+export function gesture(handle, pane, readBounds, commit, resize, captureEscape) {
   handle.addEventListener('pointerdown', (e) => {
     if (e.button !== 0 || !e.isPrimary) return;
     e.preventDefault();
@@ -88,13 +88,17 @@ export function gesture(handle, pane, readBounds, commit, resize) {
       options,
     );
     handle.addEventListener('lostpointercapture', () => end(false), options);
-    window.addEventListener(
-      'keydown',
-      (e) => {
-        if (e.key === 'Escape') end(false);
-      },
-      options,
-    );
+    if (captureEscape) {
+      const release = captureEscape(() => end(false));
+      events.signal.addEventListener('abort', release, { once: true });
+    } else
+      window.addEventListener(
+        'keydown',
+        (e) => {
+          if (e.key === 'Escape') end(false);
+        },
+        options,
+      );
     window.addEventListener('blur', () => end(false), options);
   });
 }

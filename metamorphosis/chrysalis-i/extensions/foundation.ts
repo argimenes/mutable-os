@@ -16,7 +16,7 @@ function subject(name: string, kind: Role['kind'], peer: string, min = 0, max = 
 function object(name: string, kind: Role['kind'], peer: string, min = 0, max = Infinity): Role {
   return { name, kind, peer, min, max, end: 'object' };
 }
-export function installFoundation(registry: Registry) {
+export function installFoundation(registry: Registry, authoring = true) {
   const blocks: BlockType[] = [
     {
       key: types.workspace,
@@ -43,7 +43,8 @@ export function installFoundation(registry: Registry) {
     {
       key: types.document,
       capabilities: ['owner.root', 'document', 'composition.host'],
-      navigation: sequence('content'),
+      navigation: { ...sequence('content'), verticalTraversal: 'sequential' },
+      movableRoles: authoring ? ['content'] : [],
       roles: [
         object('opens', 'reference', 'application'),
         subject('content', 'owned', 'document.content', 1),

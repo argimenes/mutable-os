@@ -25,7 +25,7 @@
 | [OS / SHELL / WIN / HOST](../atlas/macroarchitecture/desktop.md) · L3 transfer | D | I | D | I | I | I | I | I | X |
 | [APP / EXT](entity-coverage.md#other) · L2 registration | I | I | I | I | I | D | I | U | U |
 | [DOC / BLOCK / PLACE / VIEW](entity-coverage.md#document) · L3 identity | D | I | I | D | I | I | I | I | I |
-| [INPUT / SEL](../atlas/macroarchitecture/input.md) · L5 scoped Save | I | D | D | I | I | I | I | I | X |
+| [INPUT / SEL](../atlas/macroarchitecture/input.md) · L5 scoped Save and [I4 cross-Window targeting](../chrysalis-i/I4.md#walkthroughs-through-the-source) | I | D | D | I | I | I | I | I | X |
 | [TEXT / CELL](entity-coverage.md#text) · L5 index conversion | D | D | I | D | I | U | I | I | X |
 | [PROP / RANGE / TX](../atlas/microarchitecture/mutation.md) · L6 replacement | I | D | I | D | I | I | D | D | I |
 | [SPAN / GEOM / VIEW](../atlas/microarchitecture/rendering.md) · L4 fragments | D | I | I | D | D | I | D | I | X |

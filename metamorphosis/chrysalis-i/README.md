@@ -1,5 +1,7 @@
 # Chrysalis I
 
+**I4 · Input Modalities and Command Infrastructure.** Open **Interaction Laboratory** for nested List authoring, slash commands, the Context Menu and the source-bound semantic tool. [Launch, contracts and qualification](I4.md)
+
 **I3 · Block Capabilities and Topology.** Launch the existing desktop and choose **Block Topology Laboratory** to evaluate nested composition, scoped navigation and reversible moves. [Laboratory and review guide](I3.md)
 
 **I2 · Usable Application and Persistence.** Start the offline Workspace, open two Windows on a Document, save and restart. [Launch instructions, acceptance journey and source guide](I2.md)

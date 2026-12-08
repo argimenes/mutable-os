@@ -1,5 +1,5 @@
 import { createRuntime } from '../index.ts';
-import { indexBy, requireValue } from './profile.mjs';
+import { indexBy, requireValue, makeBlock, relation } from './profile.mjs';
 
 // Wire identifiers are arbitrary strings. Session handles are positive integers.
 // Preserve the original strings and payload when the corresponding mark survives.
@@ -105,14 +105,43 @@ export function reconstruct(registry, file, unsaved) {
     runtime.editor(b).subscribe((d) => blockRevisions.set(b.id, d.revision));
   }
   const order = new Map(file.standoff.map((p, i) => [p.id, i]));
+  const originalsById = new Map(file.blocks.map((b) => [b.id, b]));
+  const memberships = new Map(
+    file.relations.filter((r) => r.kind === 'owned').map((r) => [r.object.id, r]),
+  );
+  const prefixes = new Set(file.relations.map((edge) => edge.id.split('/', 1)[0]));
+  let generation = 0,
+    prefix = 'membership';
+  while (prefixes.has(prefix)) prefix = 'membership' + ++generation;
+  const wirePrefix = prefix + '/';
+  function newMembership(ref) {
+    const id = wirePrefix + ref.id;
+    const pos = runtime.parent(ref);
+    return relation(id, 'owned', pos.role, pos.parent.id, owner, ref.id);
+  }
   function capture() {
     const standoff = [];
     const groups = new Map();
-    const relations = file.relations.map((edge) => currentRoute(edge, groups));
-    const nextBlocks = file.blocks.map((b) => {
+    const members = new Map(runtime.members(owner).map((ref) => [ref.id, ref]));
+    const relations = file.relations
+      .filter((edge) => edge.kind !== 'owned' || members.has(edge.object.id))
+      .map((edge) => currentRoute(edge, groups));
+    const records = file.blocks.filter((b) => members.has(b.id));
+    for (const ref of members.values()) {
+      if (!originalsById.has(ref.id))
+        records.push(makeBlock(ref.id, runtime.type(ref), runtime.settings(ref)));
+      if (ref.id !== file.root && !memberships.has(ref.id))
+        relations.push(currentRoute(newMembership(ref), groups));
+    }
+    const nextBlocks = records.map((b) => {
       const relationshipRevision = runtime.relationshipRevision({ owner, id: b.id });
-      const rev = Math.max(b.rev, blockRevisions.get(b.id) ?? 0, relationshipRevision ?? 0);
-      if (!blockRevisions.has(b.id)) return rev === b.rev ? b : { ...b, rev };
+      const rev = Math.max(
+        b.rev,
+        blockRevisions.get(b.id) ?? runtime.editorRevision({ owner, id: b.id }) ?? 0,
+        relationshipRevision ?? 0,
+      );
+      if (!registry.block(b.type).capabilities.includes('standoff.text'))
+        return rev === b.rev ? b : { ...b, rev };
       const editor = runtime.editor({ owner, id: b.id });
       for (const m of editor.marks()) {
         let record = originals.get(m.id);
@@ -169,7 +198,12 @@ export function reconstruct(registry, file, unsaved) {
   }
   function currentRoute(edge, groups) {
     if (!edge || edge.kind !== 'owned') return edge;
-    const position = runtime.parent(edge.object);
+    let position;
+    try {
+      position = runtime.parent(edge.object);
+    } catch {
+      return undefined;
+    }
     const subject = position.parent.id;
     const key = JSON.stringify([subject, position.role]);
     const group = originalGroups.get(key);
@@ -189,8 +223,19 @@ export function reconstruct(registry, file, unsaved) {
     return { ...edge, subject, role, order };
   }
   return {
-    route: (id) => currentRoute(routes.get(id), new Map()),
+    route(id) {
+      if (routes.has(id)) return currentRoute(routes.get(id), new Map());
+      if (!id.startsWith(wirePrefix)) return;
+      const child = id.slice(wirePrefix.length);
+      if (originalsById.has(child)) return;
+      try {
+        return currentRoute(newMembership({ owner, id: child }), new Map());
+      } catch {
+        return undefined;
+      }
+    },
     runtime,
+    admittedText: (id) => blockRevisions.has(id),
     head,
     history,
     capture,

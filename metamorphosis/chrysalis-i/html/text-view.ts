@@ -7,7 +7,22 @@ export interface MarkStyle {
   type: AnnotationType;
   highlight: string;
 }
+export interface TextSurface {
+  element: HTMLElement;
+  occurrence: HTMLElement;
+  editor: ReturnType<ViewPort['editor']>;
+  signal: AbortSignal;
+  selection(): { anchor: number; head: number } | undefined;
+  hit(x: number, y: number): number | undefined;
+  restore(anchor: number, head: number): void;
+  preview(ranges: readonly { start: number; end: number }[]): () => void;
+  composing(): boolean;
+  keydown(event: KeyboardEvent): void;
+}
 export interface TextViewOptions {
+  keyScope?(occurrence: HTMLElement): object;
+  restoreFocus?(occurrence: HTMLElement, bookmark: import('../sdk.ts').FocusBookmark): void;
+  surface?(surface: TextSurface): void;
   showOwnerStatus?: boolean;
   clipboard?: Pick<Clipboard, 'readText' | 'writeText'>;
 }
@@ -97,8 +112,47 @@ export function mountText(
     reset,
     options.clipboard,
     port.navigation,
+    !!options.keyScope,
+    options.restoreFocus &&
+      options.keyScope && {
+        scope: options.keyScope(port.occurrence),
+        restore: (b) => options.restoreFocus!(port.occurrence, b),
+      },
   );
   port.navigation?.target(input);
+  options.surface?.({
+    keydown: input.keydown,
+    element: flow,
+    occurrence: port.occurrence,
+    editor,
+    signal: events.signal,
+    selection: input.directed,
+    restore: input.restoreSelection,
+    composing: () => input.composing,
+    hit(x, y) {
+      const caret = flow.ownerDocument.caretRangeFromPoint(x, y);
+      if (caret?.startContainer === node) return editor.scalarAt(caret.startOffset);
+    },
+    preview(spans) {
+      const name = 'chrysalis-preview';
+      const group = CSS.highlights.get(name) ?? new Highlight();
+      const owned = spans.map((span) => {
+        const range = new Range();
+        range.setStart(node, editor.unitAt(span.start));
+        range.setEnd(node, editor.unitAt(span.end));
+        return range;
+      });
+      CSS.highlights.set(name, group);
+      for (const range of owned) group.add(range);
+      function clear() {
+        for (const range of owned) group.delete(range);
+        if (!group.size && CSS.highlights.get(name) === group) CSS.highlights.delete(name);
+        events.signal.removeEventListener('abort', clear);
+      }
+      events.signal.addEventListener('abort', clear, { once: true });
+      return clear;
+    },
+  });
   function button(label: string, action: () => void) {
     const el = document.createElement('button');
     el.textContent = label;

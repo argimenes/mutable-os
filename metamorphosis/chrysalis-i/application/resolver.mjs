@@ -60,22 +60,65 @@ export function createResolver({ storage, registry, commands, authorize = () => 
       if (ref.owner !== owner.owner)
         throw refusal('forbidden', 'Target belongs to another Document');
       const isRoot = ref.id === root.id;
-      let editor;
+      let editor, isText;
       try {
-        editor = isRoot ? owner.head : runtime.editor(ref);
+        isText =
+          !isRoot &&
+          (owner.admittedText(ref.id) ||
+            registry.block(runtime.type(ref)).capabilities.includes('standoff.text'));
+        editor = isText ? runtime.editor(ref) : owner.head;
       } catch (error) {
         throw refusal('inapplicable', error.message);
       }
+      function query(fn, ...args) {
+        check();
+        return fn(...args);
+      }
       return {
         epoch: owner.epoch,
-        textTarget: !isRoot,
+        textTarget: isText,
+        rootTarget: isRoot,
         editor,
         state: () => ({
-          target: isRoot ? root : editor.target,
+          target: ref,
           revision: editor.revision,
+          root,
+          parent: (r) => query(runtime.parent, r),
+          targets: (r, role) => query(runtime.targets, r, role),
+          type: (r) => query(runtime.type, r),
+          capabilities: (ref) => registry.block(query(runtime.type, ref)).capabilities,
+          movable: (ref, role) =>
+            !!registry.block(query(runtime.type, ref)).movableRoles?.includes(role),
+          length: () => {
+            check();
+            return editor.length;
+          },
+          readRange: (a, b) => query(editor.readRange, a, b),
+          intersect: (a, b) => query(editor.intersect, a, b),
           canUndo: owner.history.canUndo,
           canRedo: owner.history.canRedo,
         }),
+        assemble: (plan, revision, origin, revalidate) => {
+          function admit() {
+            if (
+              plan.truncate &&
+              !context({ owner: root.owner, id: plan.truncate.block }).permits('edit')
+            )
+              throw refusal('forbidden', 'Text editing authority required');
+            revalidate();
+          }
+          const focus = plan.focus
+            ? { id: plan.focus.id, anchor: plan.focus.gap, head: plan.focus.gap }
+            : origin?.beforeFocus;
+          const receipt = runtime.assemble(
+            root,
+            plan,
+            revision,
+            origin && { ...origin, afterFocus: focus },
+            admit,
+          );
+          return focus ? { ...receipt, focus } : receipt;
+        },
         move: (args, revision) => runtime.move(root, args, revision),
         save: () => save(slot),
         permits: (action) => {
@@ -90,20 +133,29 @@ export function createResolver({ storage, registry, commands, authorize = () => 
         },
       };
     }
-    function dispatch(ref, key, args, expected, origin) {
-      return commands.dispatch(key, args, expected, context(ref), origin);
+    function dispatch(ref, key, args, expected, origin, input, current) {
+      return commands.dispatch(key, args, expected, context(ref), origin, input, current);
     }
     function editor(ref) {
       check();
-      if (editors.has(ref.id) && ref.owner === owner.owner) return editors.get(ref.id);
+      if (editors.has(ref.id) && ref.owner === owner.owner) {
+        const cached = editors.get(ref.id);
+        if (owner.admittedText(ref.id) || runtime.editor(ref) === cached.source) return cached.view;
+      }
       const ctx = context(ref);
       if (!ctx.textTarget) throw refusal('inapplicable', 'Document root has no text editor');
       const source = ctx.editor;
+      const ensure = owner.admittedText(ref.id)
+        ? check
+        : () => {
+            check();
+            if (runtime.editor(ref) !== source) throw refusal('disposed', 'Text target expired');
+          };
       const view = {};
       for (const key of Object.keys(source)) {
         if (key === 'dispatch') {
           view.dispatch = ({ kind, ...args }, revision, origin) => {
-            check();
+            ensure();
             return commands.dispatch(
               commandKey(kind),
               args,
@@ -114,7 +166,7 @@ export function createResolver({ storage, registry, commands, authorize = () => 
           };
         } else if (key === 'subscribe' || key === 'subscribeOwner') {
           view[key] = (...args) => {
-            check();
+            ensure();
             const off = source[key](...args);
             cleanup.add(off);
             return () => {
@@ -124,19 +176,19 @@ export function createResolver({ storage, registry, commands, authorize = () => 
           };
         } else if (typeof source[key] === 'function') {
           view[key] = (...args) => {
-            check();
+            ensure();
             return source[key](...args);
           };
         } else
           Object.defineProperty(view, key, {
             enumerable: true,
             get() {
-              check();
+              ensure();
               return source[key];
             },
           });
       }
-      editors.set(ref.id, Object.freeze(view));
+      editors.set(ref.id, { source, view: Object.freeze(view) });
       return view;
     }
     return Object.freeze({
@@ -209,6 +261,9 @@ export function createResolver({ storage, registry, commands, authorize = () => 
       get oldestUndoableRevision() {
         check();
         return owner.history.oldestUndoableRevision;
+      },
+      discover(ref, filters, input) {
+        return commands.discover(context(ref), filters, input);
       },
       describe(ref = owner.first) {
         return commands.describe(context(ref));

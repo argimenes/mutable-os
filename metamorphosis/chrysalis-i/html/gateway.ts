@@ -28,6 +28,8 @@ export function bindInput(
     move(intent: NavigationIntent, gap: number): boolean;
     remember(gap: number): void;
   },
+  externalKeys = false,
+  historyFocus?: { scope: object; restore(bookmark: import('../sdk.ts').FocusBookmark): void },
 ) {
   const events = new AbortController();
   const options = { signal: events.signal };
@@ -48,8 +50,12 @@ export function bindInput(
   function history(kind: 'undo' | 'redo') {
     breakTyping();
     try {
-      const receipt = editor.dispatch({ kind }, editor.revision, { occurrence });
-      if (receipt.selection) select(...receipt.selection);
+      const receipt = editor.dispatch({ kind }, editor.revision, {
+        occurrence,
+        scope: historyFocus?.scope,
+      });
+      if (receipt.focus) historyFocus?.restore(receipt.focus);
+      else if (receipt.selection) select(...receipt.selection);
     } catch (error) {
       report(String(error));
     }
@@ -246,28 +252,30 @@ export function bindInput(
     navigation.remember(gap);
     if (navigation.move({ direction, advance }, gap)) e.preventDefault();
   }
-  if (navigation)
+  let remembered: { anchor: number; head: number; revision: number } | undefined;
+  if (navigation || externalKeys)
     surface.addEventListener(
       'blur',
       () => {
         const caret = selection();
-        if (live && !composing && caret) navigation.remember(editor.scalarAt(caret.head));
+        if (!live || composing || !caret) return;
+        const head = editor.scalarAt(caret.head);
+        if (externalKeys)
+          remembered = { anchor: editor.scalarAt(caret.anchor), head, revision: editor.revision };
+        navigation?.remember(head);
       },
       options,
     );
-  surface.addEventListener(
-    'keydown',
-    (e) => {
-      if (e.defaultPrevented) return;
-      if (e.ctrlKey || e.metaKey || /^(Arrow|Home|End|Page|Tab|Escape)/.test(e.key)) breakTyping();
-      if (arrows[e.key]) arrow(e);
-      if (composing || e.isComposing || !(e.ctrlKey || e.metaKey) || e.key.toLowerCase() !== 'z')
-        return;
-      e.preventDefault();
-      history(e.shiftKey ? 'redo' : 'undo');
-    },
-    options,
-  );
+  function keydown(e: KeyboardEvent) {
+    if (e.defaultPrevented) return;
+    if (e.ctrlKey || e.metaKey || /^(Arrow|Home|End|Page|Tab|Escape)/.test(e.key)) breakTyping();
+    if (arrows[e.key]) arrow(e);
+    if (composing || e.isComposing || !(e.ctrlKey || e.metaKey) || e.key.toLowerCase() !== 'z')
+      return;
+    e.preventDefault();
+    history(e.shiftKey ? 'redo' : 'undo');
+  }
+  if (!externalKeys) surface.addEventListener('keydown', keydown, options);
   surface.addEventListener(
     'copy',
     (e) => {
@@ -371,7 +379,24 @@ export function bindInput(
   );
   return {
     apply,
+    keydown,
     selected,
+    directed() {
+      const s = selection();
+      if (s) return { anchor: editor.scalarAt(s.anchor), head: editor.scalarAt(s.head) };
+      if (
+        surface.ownerDocument.activeElement !== surface &&
+        remembered?.revision === editor.revision
+      )
+        return { anchor: remembered.anchor, head: remembered.head };
+    },
+    restoreSelection(anchor: number, head: number) {
+      surface.focus();
+      select(
+        editor.unitAt(Math.min(anchor, editor.length)),
+        editor.unitAt(Math.min(head, editor.length)),
+      );
+    },
     focus(position: 'start' | 'end' | number) {
       surface.focus();
       const gap =

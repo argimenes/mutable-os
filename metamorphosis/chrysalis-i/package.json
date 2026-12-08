@@ -23,12 +23,16 @@
     "build:i2": "node host/build.mjs",
     "start:i2": "npm run build:i2 && node host/server.mjs",
     "test:i3:browser": "npm run build:i2 && node test/i2-browser.mjs --topology",
-    "test:i2:browser": "npm run build:i2 && node test/i2-browser.mjs"
+    "test:i2:browser": "npm run build:i2 && node test/i2-browser.mjs",
+    "test:i4:browser": "npm run build:i2 && node test/i2-browser.mjs --interactions"
   },
   "dependencies": {
     "ajv": "^8.20.0",
     "esbuild": "^0.25.12",
     "jsonc-parser": "^3.3.1",
     "solid-js": "^1.9.20"
+  },
+  "devDependencies": {
+    "jsdom": "^25.0.1"
   }
 }

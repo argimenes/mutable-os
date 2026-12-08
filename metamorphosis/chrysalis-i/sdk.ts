@@ -117,15 +117,25 @@ export interface Delta {
 export type Command =
   | { kind: 'replace'; start: number; end: number; text: string }
   | { kind: 'annotate'; start: number; end: number; type: string }
+  | { kind: 'annotateMany'; ranges: readonly { start: number; end: number }[]; type: string }
   | { kind: 'remove'; id: number }
   | { kind: 'undo' | 'redo' };
+export interface FocusBookmark {
+  readonly id: string;
+  readonly anchor: number;
+  readonly head: number;
+}
 export interface EditOrigin {
+  readonly scope?: object;
+  readonly beforeFocus?: FocusBookmark;
+  readonly afterFocus?: FocusBookmark;
   readonly occurrence: object;
   readonly typingGroup?: object;
   readonly before?: readonly [number, number]; // directed UTF-16 selection
   readonly after?: readonly [number, number];
 }
 export interface Receipt {
+  readonly focus?: FocusBookmark;
   readonly selection?: readonly [number, number];
   readonly revision: number;
   readonly changed: boolean;
@@ -179,19 +189,41 @@ export interface Topology {
   parent(ref: Ref): Position | undefined;
   settings(ref: Ref): Readonly<Record<string, unknown>>;
 }
-export interface RelationshipChange {
-  readonly revision: number;
-  readonly child: Ref;
-  readonly from: Position & { readonly index: number };
-  readonly to: Position & { readonly index: number };
-}
+export type RelationshipChange =
+  | {
+      readonly phase?: undefined;
+      readonly revision: number;
+      readonly child: Ref;
+      readonly from: Position & { readonly index: number };
+      readonly to: Position & { readonly index: number };
+    }
+  | {
+      readonly revision: number;
+      readonly phase: 'release' | 'mount';
+      readonly roles: readonly string[];
+    };
 export interface Move {
   child: string;
   parent: string;
   role: string;
   index: number;
 }
+export interface Assembly {
+  create?: readonly Omit<Block, 'owner' | 'marks'>[];
+  place: readonly Move[];
+  retire?: readonly string[];
+  truncate?: { block: string; at: number };
+}
 export interface Runtime extends Topology {
+  assemble(
+    root: Ref,
+    plan: Assembly,
+    revision: number,
+    origin?: EditOrigin,
+    admit?: () => void,
+  ): Receipt;
+  editorRevision(ref: Ref): number | undefined;
+  members(owner: string): readonly Ref[];
   relationshipRevision(ref: Ref): number | undefined;
   move(root: Ref, args: Move, revision: number): Receipt;
   subscribeStructure(

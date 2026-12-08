@@ -55,6 +55,7 @@ const server = http.createServer(async (req, res) => {
       return json(200, {
         workspace,
         directory,
+        interactions: process.env.CHRYSALIS_I4_ENABLED !== '0',
         topology: process.env.CHRYSALIS_I3_ENABLED !== '0',
       });
     if (

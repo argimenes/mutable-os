@@ -11,23 +11,26 @@ import type {
   Runtime,
   Work,
 } from '../sdk.ts';
+import { prepareAssembly } from './structure.ts';
 import { Channel } from './subscriptions.ts';
 import { DocumentWriter } from './document.ts';
 
-interface Node {
+export interface GraphNode {
   ref: Ref;
   def: BlockType;
   text?: string;
   marks?: Block['marks'];
   editor?: Editor;
-  parent?: Node;
+  parent?: GraphNode;
   parentRole?: string;
   settings: Readonly<Record<string, unknown>>;
   relationshipRevision?: number;
+  editorRevision?: number;
   changes: Channel<RelationshipChange>;
   outgoing: Map<string, Ref[]>;
   counts: Map<Role, number>;
 }
+type Node = GraphNode;
 // Configuration crosses the graph boundary as Mutable JSON. Freeze once at admission.
 function freezeSettings(value: Record<string, unknown>) {
   function freeze(item: unknown) {
@@ -84,6 +87,7 @@ export function createRuntime(
   const nodes = new Map<string, Node>(),
     writers = new Map<string, DocumentWriter>();
   const roots = new Set<string>();
+  const admittedIds = new Map<string, number>();
   const work: Work = {
     blockReads: 0,
     textReads: 0,
@@ -122,7 +126,7 @@ export function createRuntime(
     if (!node) throw Error('unknown block');
     return node;
   }
-  function declare(block: Block) {
+  function buildNode(block: Block): Node {
     const { owner, id, type, text } = block,
       def = registry.block(type);
     if (
@@ -130,13 +134,9 @@ export function createRuntime(
       typeof id !== 'string' ||
       !id ||
       !owner ||
-      nodes.has(key(block))
+      admittedIds.has(key(block))
     )
       throw Error('invalid or duplicate identity');
-    if (def.capabilities.includes('owner.root')) {
-      if (roots.has(owner)) throw Error('duplicate owner root');
-      roots.add(owner);
-    }
     if (def.capabilities.includes('standoff.text') !== (typeof text === 'string'))
       throw Error('invalid text component');
     const settings = freezeSettings(block.settings ?? {});
@@ -145,7 +145,7 @@ export function createRuntime(
       !def.validateData(text === undefined ? settings : { ...settings, text })
     )
       throw Error('Block data rejected by ' + def.key);
-    nodes.set(key(block), {
+    return {
       ref: Object.freeze({ owner, id }),
       def,
       text,
@@ -154,9 +154,17 @@ export function createRuntime(
       changes: new Channel(),
       outgoing: new Map(),
       counts: new Map(),
-    });
+    };
   }
-  for (const block of graph.blocks) declare(block);
+  for (const block of graph.blocks) {
+    const node = buildNode(block);
+    if (node.def.capabilities.includes('owner.root')) {
+      if (roots.has(block.owner)) throw Error('duplicate owner root');
+      roots.add(block.owner);
+    }
+    nodes.set(key(block), node);
+    admittedIds.set(key(block), admittedIds.size);
+  }
   for (const edge of graph.edges) {
     const from = lookup(edge.from),
       to = lookup(edge.to);
@@ -198,6 +206,50 @@ export function createRuntime(
     relationshipRevision: (ref) => lookup(ref).relationshipRevision,
     subscribeStructure(ref, receive, fail) {
       return lookup(ref).changes.subscribe(receive, undefined, fail);
+    },
+    editorRevision: (ref) => lookup(ref).editorRevision,
+    members(owner) {
+      if (closed) throw Error('disposed runtime');
+      return Array.from(nodes.values(), (n) => n.ref)
+        .filter((r) => r.owner === owner)
+        .sort((a, b) => admittedIds.get(key(a))! - admittedIds.get(key(b))!);
+    },
+    assemble(root, plan, revision, origin, admit) {
+      const writer = writers.get(root.owner);
+      if (!writer || !lookup(root).def.capabilities.includes('owner.root'))
+        throw Error('expected owner root');
+      const truncate = plan.truncate && {
+        editor: lookup({ owner: root.owner, id: plan.truncate.block }).editor!,
+        at: plan.truncate.at,
+      };
+      return writer.move(
+        revision,
+        () =>
+          prepareAssembly(plan, {
+            get: (id) => lookup({ owner: root.owner, id }),
+            create: (b) => buildNode({ ...b, owner: root.owner }),
+            activate(n, active) {
+              if (active) {
+                if (n.text !== undefined && !n.editor) {
+                  n.editor = writer.bind(n.ref, n.text);
+                  n.editor.subscribe((d) => {
+                    n.editorRevision = d.revision;
+                  });
+                  delete n.text;
+                }
+                nodes.set(key(n.ref), n);
+                if (!admittedIds.has(key(n.ref))) admittedIds.set(key(n.ref), admittedIds.size);
+              } else nodes.delete(key(n.ref));
+              if (n.editor) writer.retain(n.editor, active);
+            },
+            failed: () => {
+              work.listenerFailures++;
+            },
+          }),
+        truncate,
+        origin,
+        admit,
+      );
     },
     move(root, args, revision) {
       const writer = writers.get(root.owner);
@@ -310,6 +362,7 @@ export function createRuntime(
           work.listenerFailures++;
         });
       nodes.clear();
+      admittedIds.clear();
     },
   });
 }

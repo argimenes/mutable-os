@@ -237,3 +237,16 @@ dialog::backdrop {
 .lab-listitem .flow {
   min-height: 2.5rem;
 }
+::highlight(chrysalis-preview) { background: #ffcf72; color: #251e0e; }
+.interaction-panel {
+  position: fixed; z-index: 99999; top: 5rem; right: 1rem;
+  width: min(23rem, 90vw); max-height: 72vh; overflow: auto;
+  padding: 1rem; background: #fffdf8; color: #192e38;
+  border: 1px solid #87989c; border-radius: .5rem; box-shadow: 0 .6rem 2rem #182b3830;
+}
+.interaction-panel header { display: flex; justify-content: space-between; align-items: center; }
+.interaction-panel input, .interaction-panel select { margin: .5rem 0; max-width: 100%; }
+.interaction-results button { display: block; width: 100%; text-align: left; }
+.interaction-results h4 { margin: .6rem 0 .25rem; }
+.interaction-results button[aria-current="true"] { outline: 2px solid #42839a; outline-offset: -2px; }
+.interaction-panel output { display: block; margin-top: .5rem; }

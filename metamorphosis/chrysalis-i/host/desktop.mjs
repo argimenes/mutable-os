@@ -1,6 +1,8 @@
 import { navigatorFor } from '@metamorphosis/chrysalis-i1/navigation';
 import { installTopology } from '@metamorphosis/chrysalis-i1/topology';
 import { installTopologyViews } from '@metamorphosis/chrysalis-i1/topology/html';
+import { interactionLab } from './interaction-lab.mjs';
+import { installAuthoring } from './authoring-commands.mjs';
 import { laboratory, installLabBlocks } from './topology-lab.mjs';
 import { dialog, filename, styleBounds, gesture } from './window-controls.mjs';
 import { createSignal } from 'solid-js';
@@ -44,29 +46,47 @@ const root = document.getElementById('app');
 
 async function desktop(config) {
   const registry = createRegistry();
-  installFoundation(registry);
+  installFoundation(registry, config.topology !== false && config.interactions !== false);
   const commands = commandRegistry();
-  installCommands(commands);
+  installCommands(commands, config.topology !== false && config.interactions !== false);
   const resolver = createResolver({ registry, commands, storage });
   const topology = config.topology !== false;
+  const [notice, setNotice] = createSignal('');
+  const interactions =
+    topology && config.interactions !== false ? interactionLab(setNotice) : undefined;
+  if (interactions) {
+    installAuthoring(commands);
+    interactions.gateway.register('window-gesture', ({ gesture }, cancel) => {
+      if (gesture !== 'Escape') return 'delegate';
+      cancel();
+      return 'consume';
+    });
+  }
   const views = createViews(
     topology ? (graph, root) => navigatorFor(registry, graph, root) : undefined,
+    interactions?.block,
   );
   if (topology) {
     installMoveCommand(commands);
     installTopology(registry);
     installTopologyViews(views);
-    installLabBlocks(registry, views);
+    installLabBlocks(registry, views, !!interactions);
   }
   installFoundationViews(views, registry, {
     showOwnerStatus: false,
     clipboard: navigator.clipboard,
+    surface: interactions?.surface,
+    restoreFocus: interactions?.restoreFocus,
+    keyScope: interactions?.keyScope,
   });
   const apps = applicationRegistry();
-  installEditorApplication(apps, resolver, views);
+  installEditorApplication(
+    apps,
+    resolver,
+    interactions ? { mount: (...args) => interactions.mount(views, ...args) } : views,
+  );
   const ws = await openWorkspace(storage, config.workspace);
   const records = new Map();
-  const [notice, setNotice] = createSignal('');
   const [workspaceDirty, setWorkspaceDirty] = createSignal(ws.dirty);
   const [empty, setEmpty] = createSignal(!ws.windows.length);
   function run(action) {
@@ -84,6 +104,9 @@ async function desktop(config) {
           <button onClick=${run(() => open(true))}>New Document</button>
           <button onClick=${run(() => open(false))}>Open Document</button>
           <button hidden=${!topology} onClick=${run(openLab)}>Block Topology Laboratory</button>
+          <button hidden=${!interactions} onClick=${run(openInteractionLab)}>
+            Interaction Laboratory
+          </button>
           <button onClick=${run(saveWorkspace)}>Save Workspace</button>
         </header>
         <div class="location">
@@ -128,7 +151,7 @@ async function desktop(config) {
     if (!r?.lease) throw Error('Open a Document first');
     setNotice('Saving ' + r.lease.key + '…');
     const result = await r.lease.save();
-    if (records.get(r.w.id) === r)
+    if (!r.lease.closed)
       setNotice('Saved ' + r.lease.key + ' at revision ' + result.revision + '.');
   }
   function attach(r, session) {
@@ -294,6 +317,7 @@ async function desktop(config) {
           changed();
         },
         resize,
+        interactions && ((cancel) => interactions.gateway.enter(null, 'window-gesture', cancel)),
       );
     }
     if (session) attach(r, session);
@@ -343,6 +367,18 @@ async function desktop(config) {
       await launch('core/editor@1', { key: path, create: true, seed: laboratory() });
     else if (path) throw Error('Choose a separate Document filename');
   }
+  async function openInteractionLab() {
+    const path = await filename('Filename for the Interaction Laboratory', 'Interaction.ink');
+    if (!path) return;
+    if (path === config.workspace) throw Error('Choose a separate Document filename');
+    const seed = laboratory();
+    seed.blocks.find((b) => b.id === 'opening').data.text =
+      'Dodgson taught mathematics. Dodgson also wrote as Lewis Carroll.';
+    await launch('core/editor@1', { key: path, create: true, seed });
+    setNotice(
+      'At a passage start type / for commands. Right-click for the menu. Select Dodgson and press Ctrl/⌘-Shift-E for lookup.',
+    );
+  }
   async function open(create) {
     const path = await filename(
       create ? 'Filename for the new Document' : 'Open Document by filename',
@@ -363,24 +399,32 @@ async function desktop(config) {
   for (const w of ws.windows) mount(w);
   const top = ws.windows.sort((a, b) => b.bounds.z - a.bounds.z)[0];
   if (top) activate(records.get(top.id));
-  window.addEventListener('keydown', (e) => {
-    if (
-      !e.isComposing &&
-      (e.metaKey || e.ctrlKey) &&
-      e.key.toLowerCase() === 's' &&
-      !document.querySelector('dialog[open]')
-    ) {
-      e.preventDefault();
-      run(() => (e.shiftKey ? saveWorkspace() : save(active)))();
-    }
-  });
+  function saveShortcut(e, target = active) {
+    if (e.defaultPrevented || e.isComposing || document.querySelector('dialog[open]'))
+      return 'delegate';
+    run(() => (e.shiftKey ? saveWorkspace() : save(target)))();
+    return 'consume';
+  }
+  if (interactions) {
+    for (const key of ['Mod+s', 'Mod+Shift+s'])
+      interactions.gateway.bind(key, ({ event }, scope) =>
+        saveShortcut(event, scope?.source?.mount ?? active),
+      );
+  } else
+    window.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 's' && saveShortcut(e) === 'consume')
+        e.preventDefault();
+    });
   window.addEventListener('beforeunload', (e) => {
     if (ws.dirty || [...records.values()].some((r) => r.lease?.dirty)) {
       e.preventDefault();
       e.returnValue = '';
     }
   });
-  return dispose;
+  return () => {
+    interactions?.dispose();
+    dispose();
+  };
 }
 try {
   const config = await (await fetch('/config')).json();

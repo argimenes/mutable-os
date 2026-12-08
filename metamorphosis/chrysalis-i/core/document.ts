@@ -19,6 +19,7 @@ import { TextBuffer } from './text-buffer.ts';
 import { Properties } from './properties.ts';
 
 interface TextState {
+  active: boolean;
   ref: Ref;
   buffer: TextBuffer;
   properties: Properties;
@@ -93,6 +94,7 @@ export class DocumentWriter {
   #past: Entry[] = [];
   #future: Entry[] = [];
   #states = new Set<TextState>();
+  #byEditor = new WeakMap<Editor, TextState>();
   #detail: Diagnostics;
   #retainedUnits = 0;
   #redoUnits = 0;
@@ -173,6 +175,7 @@ export class DocumentWriter {
   }
   bind(ref: Ref, text: string, marks: readonly Mark[] = []): Editor {
     const state: TextState = {
+      active: true,
       ref,
       buffer: new TextBuffer(text, this.#detail),
       properties: new Properties(this.#work, this.#detail),
@@ -203,47 +206,51 @@ export class DocumentWriter {
     this.#states.add(state);
     const owner = this;
 
-    return Object.freeze<Editor>({
+    function live() {
+      owner.#live();
+      if (!state.active) throw Error('Retired Text Block');
+    }
+    const editor = Object.freeze<Editor>({
       target: ref,
       get publishing() {
-        owner.#live();
+        live();
         return owner.#publishing?.target === ref ? owner.#publishing : undefined;
       },
       get revision() {
-        owner.#live();
+        live();
         return owner.#revision;
       },
       get dirty() {
-        owner.#live();
+        live();
         return owner.#dirty();
       },
       get length() {
-        owner.#live();
+        live();
         return state.buffer.length;
       },
       readRange: (a, b) => {
-        this.#live();
+        live();
         return state.buffer.slice(a, b);
       },
       read: () => {
-        this.#live();
+        live();
         this.#work.textReads++;
         return state.buffer.read();
       },
       marks: () => {
-        this.#live();
+        live();
         this.#work.markReads++;
         return state.properties.all();
       },
       mark: (id, expectedRevision) => {
-        this.#live();
+        live();
         if (expectedRevision !== undefined && expectedRevision !== this.#revision)
           throw Error('stale revision');
         this.#detail.propertyLookups++;
         return state.properties.get(id);
       },
       detail: (delta, id) => {
-        this.#live();
+        live();
         if (delta !== this.#publishing || delta.target !== ref)
           throw Error('outside target publication');
         this.#publishedChanges ??= new Map(
@@ -252,33 +259,41 @@ export class DocumentWriter {
         return state.properties.detail(id, delta.splice, this.#publishedChanges.get(id));
       },
       boundaries: (at) => {
-        this.#live();
+        live();
         state.buffer.unit(at);
         return state.properties.boundaries(at);
       },
       intersect: (start, end) => {
-        this.#live();
+        live();
         this.#bounds(state, start, end);
         return state.properties.intersect(start, end);
       },
       unitAt: (gap) => {
-        this.#live();
+        live();
         return state.buffer.unit(gap);
       },
       scalarAt: (unit) => {
-        this.#live();
+        live();
         return state.buffer.scalar(unit);
       },
       dispatch: (cmd, base, origin) => this.#dispatch(state, cmd, base, origin),
       subscribe: (fn, close, fail) => {
-        this.#live();
+        live();
         return state.listeners.subscribe(fn, close, fail);
       },
       subscribeOwner: (field, fn, close, fail) => {
-        this.#live();
+        live();
         return this.#meta[field].subscribe(fn, close, fail);
       },
     });
+    this.#byEditor.set(editor, state);
+    return editor;
+  }
+  retain(editor: Editor, active: boolean) {
+    const state = this.#byEditor.get(editor)!;
+    state.active = active;
+    if (active) this.#states.add(state);
+    else this.#states.delete(state);
   }
   finishAdmission() {
     this.#ids.clear();
@@ -293,6 +308,7 @@ export class DocumentWriter {
   #dispatch(state: TextState, cmd: Command, base: number, origin?: EditOrigin) {
     this.#live();
     if (this.#busy) throw Error('mutation during admission or publication');
+    if (!state.active) throw Error('Retired Text Block');
     if (base !== this.#revision) throw Error('stale revision');
     if (base === Number.MAX_SAFE_INTEGER) throw Error('revision exhausted');
     this.#busy = true;
@@ -304,7 +320,13 @@ export class DocumentWriter {
       this.#busy = false;
     }
   }
-  move(revision: number, prepare: () => RelationshipEdit | undefined) {
+  move(
+    revision: number,
+    prepare: () => RelationshipEdit | undefined,
+    truncate?: { editor: Editor; at: number },
+    origin?: EditOrigin,
+    admit?: () => void,
+  ) {
     this.#live();
     if (this.#busy || this.#revision !== revision || revision === Number.MAX_SAFE_INTEGER)
       throw Error('structural mutation unavailable at this revision');
@@ -312,8 +334,29 @@ export class DocumentWriter {
     if (!state) throw Error('Document has no writer');
     this.#busy = true;
     try {
+      let textEdit;
+      if (truncate) {
+        const source = this.#byEditor.get(truncate.editor);
+        if (!source) throw Error('foreign text target');
+        const end = source.buffer.length;
+        if (source.properties.intersect(truncate.at, end).length)
+          throw Error('Split would move an annotated range');
+        textEdit = this.#planReplacement(source, {
+          kind: 'replace',
+          start: truncate.at,
+          end,
+          text: '',
+        });
+      }
       const relationship = prepare();
-      if (relationship) this.#commit({ state, properties: [], relationship }, 'move');
+      admit?.();
+      if (relationship)
+        this.#commit(
+          { ...(textEdit?.edit ?? { state, properties: [] }), relationship },
+          'move',
+          textEdit?.prepared,
+          origin,
+        );
       return { revision: this.#revision, changed: !!relationship };
     } finally {
       this.#busy = false;
@@ -327,21 +370,25 @@ export class DocumentWriter {
       const plan = this.#planReplacement(state, cmd);
       edit = plan?.edit;
       prepared = plan?.prepared;
-    } else if (cmd.kind === 'annotate') {
-      this.#bounds(state, cmd.start, cmd.end);
+    } else if (cmd.kind === 'annotate' || cmd.kind === 'annotateMany') {
       const policy = this.#registry.annotation(cmd.type);
-      if (cmd.start === cmd.end) throw Error('range must contain text');
-      if (!Number.isSafeInteger(this.#nextId)) throw Error('mark identity exhausted');
-      const id = this.#nextId++;
-      const after = Object.freeze({
-        id,
-        segment: id,
-        type: cmd.type,
-        start: cmd.start,
-        end: cmd.end,
+      const ranges = cmd.kind === 'annotate' ? [cmd] : cmd.ranges;
+      if (!ranges.length) throw Error('Expected at least one range');
+      for (const range of ranges) {
+        this.#bounds(state, range.start, range.end);
+        if (range.start === range.end) throw Error('range must contain text');
+      }
+      if (!Number.isSafeInteger(this.#nextId + ranges.length))
+        throw Error('mark identity exhausted');
+      const properties = ranges.map(({ start, end }): PropertyChange => {
+        const id = this.#nextId++;
+        return {
+          kind: 'created',
+          after: Object.freeze({ id, segment: id, type: cmd.type, start, end }),
+        };
       });
       this.#policies.set(cmd.type, policy);
-      edit = { state, properties: [{ kind: 'created', after }] };
+      edit = { state, properties };
     } else if (cmd.kind === 'remove') {
       const before = state.properties.get(cmd.id);
       if (!before) throw Error('unknown local property');
@@ -366,6 +413,11 @@ export class DocumentWriter {
         ? traversed.origin[cmd.kind === 'undo' ? 'before' : 'after']
         : undefined;
     this.#commit(edit, cmd.kind, prepared, origin);
+    const focus =
+      origin?.scope && origin.scope === traversed?.origin?.scope
+        ? traversed?.origin?.[cmd.kind === 'undo' ? 'beforeFocus' : 'afterFocus']
+        : undefined;
+    if (focus) return { revision: this.#revision, changed: true, focus };
     if (selection) return { revision: this.#revision, changed: true, selection };
     return { revision: this.#revision, changed: true };
   }
@@ -402,7 +454,7 @@ export class DocumentWriter {
       coords.install();
     }
     if (edit.relationship) edit.relationship.apply();
-    else state.properties.install(properties, splice, this.#policies);
+    if (!edit.relationship || splice) state.properties.install(properties, splice, this.#policies);
     const units = (splice?.removed.length ?? 0) + (splice?.inserted.length ?? 0);
     if (kind === 'undo') {
       this.#redoUnits += units;
@@ -489,8 +541,7 @@ export class DocumentWriter {
     const failed = () => {
       this.#work.listenerFailures++;
     };
-    if (edit.relationship) edit.relationship.publish(this.#revision);
-    else {
+    if (!edit.relationship || splice) {
       this.#detail.eligibleBlockListeners += state.listeners.size;
       this.#publishing = delta;
       state.listeners.publish(
@@ -501,6 +552,7 @@ export class DocumentWriter {
         failed,
       );
     }
+    edit.relationship?.publish(this.#revision);
     const metadata = Object.freeze({ revision: this.#revision, dirty: delta.dirty });
     this.#detail.eligibleOwnerListeners +=
       this.#meta.revision.size + (metadata.dirty !== wasDirty ? this.#meta.dirty.size : 0);

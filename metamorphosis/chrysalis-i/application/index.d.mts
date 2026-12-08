@@ -1,6 +1,7 @@
 import type {
   RelationshipChange,
   Move,
+  Assembly,
   Topology,
   Command,
   EditOrigin,
@@ -32,7 +33,21 @@ export interface SavedReceipt extends Receipt {
   durability: string;
 }
 export type Grant = 'structure' | 'save' | 'history' | 'edit';
-export interface CommandState {
+export interface InvocationInput {
+  anchor?: number;
+  head?: number;
+  hit?: number;
+  items?: readonly string[];
+  ranges?: readonly { start: number; end: number }[];
+}
+export interface CommandState extends Pick<Topology, 'parent' | 'targets' | 'type'> {
+  readonly root: Ref;
+  capabilities(ref: Ref): readonly string[];
+  movable(ref: Ref, role: string): boolean;
+  length(): number;
+  readRange(start: number, end: number): string;
+  intersect(start: number, end: number): ReturnType<Editor['intersect']>;
+
   readonly target: Ref;
   readonly revision: number;
   readonly canUndo: boolean;
@@ -41,29 +56,67 @@ export interface CommandState {
 type CommandMetadata = {
   key: string;
   args: AnySchema;
-  applicable?(context: CommandState): boolean;
+  title?: string;
+  targetKind?: 'standoff.text' | 'document' | 'block';
+  contextual?: boolean;
+  choices?(
+    context: CommandState,
+    input?: InvocationInput,
+  ): readonly { label: string; args: object }[];
+  applicable?(context: CommandState, input?: InvocationInput): boolean | string;
 };
+type Preparation<A, P> =
+  | { contextual: true; prepare(args: A, state: CommandState, input?: InvocationInput): P }
+  | { contextual?: false; prepare(args: A): P };
 export type CommandDefinition<A extends object> = CommandMetadata &
   (
-    | { action: 'edit'; prepare(args: A): Exclude<Command, { kind: 'undo' | 'redo' }> }
-    | { action: 'structure'; prepare(args: A): Move & { kind: 'move' } }
-    | { action: 'history'; prepare(args: A): Extract<Command, { kind: 'undo' | 'redo' }> }
-    | { action: 'save'; prepare(args: A): { kind: 'save' } }
+    | ({ action: 'edit' } & Preparation<A, Exclude<Command, { kind: 'undo' | 'redo' }>>)
+    | ({ action: 'structure' } & Preparation<
+        A,
+        | (Move & { kind: 'move' })
+        | (Assembly & { kind: 'assemble'; focus?: { id: string; gap: number } })
+      >)
+    | ({ action: 'history' } & Preparation<A, Extract<Command, { kind: 'undo' | 'redo' }>>)
+    | ({ action: 'save' } & Preparation<A, { kind: 'save' }>)
   );
 export interface CommandDescription {
-  targetKind: 'document' | 'standoff.text';
+  targetKind: 'document' | 'standoff.text' | 'block';
+  title: string;
   key: string;
   args: AnySchema;
   result: AnySchema;
   action: Grant;
   available: boolean;
 }
+export interface Vocabulary {
+  aliases?: readonly string[];
+  tags?: readonly string[];
+  categories?: readonly string[];
+  modalities?: readonly string[];
+  relations?: readonly { kind: 'antonym' | 'alternative' | 'prerequisite'; key: string }[];
+}
+export interface DiscoveryQuery {
+  modality?: string;
+  query?: string;
+  tag?: string;
+  category?: string;
+  sharesTags?: string;
+  related?: { key: string; kind: 'antonym' | 'alternative' | 'prerequisite' };
+}
+export interface DiscoveredCommand
+  extends Omit<CommandDescription, 'available'>,
+    Required<Omit<Vocabulary, 'modalities'>> {
+  status: string;
+  contributors: readonly string[];
+  choices?: readonly { label: string; args: object }[];
+}
 export interface CommandRegistry {
-  register<A extends object>(definition: CommandDefinition<A>): void;
+  register<A extends object>(definition: CommandDefinition<A>): () => void;
+  contribute(owner: string, key: string, metadata: Vocabulary): () => void;
 }
 export function commandRegistry(): CommandRegistry;
 export function installMoveCommand(commands: CommandRegistry): void;
-export function installCommands(commands: CommandRegistry): void;
+export function installCommands(commands: CommandRegistry, collective?: boolean): void;
 export function commandKey(kind: Command['kind'] | 'move' | 'save'): string;
 export function argumentsOf(properties?: Record<string, AnySchema>): AnySchema;
 export interface Resource extends Topology {
@@ -98,6 +151,7 @@ export interface Resource extends Topology {
         order: number;
       }
     | undefined;
+  discover(ref: Ref, filters?: DiscoveryQuery, input?: InvocationInput): DiscoveredCommand[];
   describe(ref?: Ref): CommandDescription[];
   dispatch(
     ref: Ref,
@@ -105,6 +159,8 @@ export interface Resource extends Topology {
     args: object,
     expected: Version,
     origin?: EditOrigin,
+    input?: InvocationInput,
+    current?: () => void,
   ): Receipt | Promise<SavedReceipt>;
   save(): Promise<SavedReceipt>;
   work(): Readonly<Work>;
@@ -236,3 +292,27 @@ export function relation(
   target: string,
   order?: number,
 ): WireRelation;
+
+export {
+  inputGateway,
+  lookupRegistry,
+  type InputGateway,
+  type LookupRegistry,
+  type Disposition,
+} from './input.ts';
+export function captureInvocation(
+  resource: Resource,
+  ref: Ref,
+  input: InvocationInput,
+  signal: AbortSignal,
+): {
+  readonly ref: Ref;
+  readonly expected: Readonly<Version>;
+  discover(filters?: DiscoveryQuery): DiscoveredCommand[];
+  invoke(
+    key: string,
+    args?: object,
+    origin?: EditOrigin,
+    preparation?: AbortSignal,
+  ): Receipt | Promise<SavedReceipt>;
+};

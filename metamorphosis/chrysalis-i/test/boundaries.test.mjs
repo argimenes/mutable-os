@@ -125,7 +125,7 @@ test('Solid fixture and independent browser workload import only public host and
 
 test('I2 desktop, local adapter and independent fixtures use public semantic, admission and lifecycle entries', () => {
   const layers = {
-    application: new Set(['../index.ts', 'ajv/dist/2020.js', 'jsonc-parser']),
+    application: new Set(['./input.ts', '../index.ts', 'ajv/dist/2020.js', 'jsonc-parser']),
     host: new Set([
       '@metamorphosis/chrysalis-i1',
       '@metamorphosis/chrysalis-i1/html',
@@ -199,4 +199,12 @@ test('physical input and semantic authority have no concrete composite dispatch'
   }
   const independent = fs.readFileSync(path.join(root, 'host/topology-lab.mjs'), 'utf8');
   assert.doesNotMatch(independent, /from ['"]\.|\.dispatch\(|\.runtime\b/);
+});
+
+test('the headless arbiter is independent of gesture vocabulary, native events and providers', () => {
+  const source = fs.readFileSync(path.join(root, 'application/input.ts'), 'utf8');
+  assert.doesNotMatch(
+    source,
+    /ArrowDown|Escape|KeyboardEvent|document\.|list\/indent|contextmenu|keydown|slash|innerHTML/i,
+  );
 });

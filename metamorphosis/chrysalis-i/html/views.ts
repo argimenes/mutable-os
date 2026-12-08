@@ -14,6 +14,7 @@ import type {
 // own surface, text capability (on request), role traversal and disposal.
 export interface ViewPort {
   host: HTMLElement;
+  occurrence: HTMLElement;
   readonly ref: Ref;
   settings(): Readonly<Record<string, unknown>>;
   targets(role: string): readonly Ref[];
@@ -38,6 +39,7 @@ export interface ViewPort {
 type View = (port: ViewPort) => void;
 export function createViews(
   solver?: (graph: Topology, root: Ref) => ReturnType<typeof navigatorFor>,
+  mountedBlock?: (host: HTMLElement, occurrence: HTMLElement, ref: Ref) => () => void,
 ) {
   const views = new Map<string, View>();
   const styles = new Map<string, MarkStyle>();
@@ -100,6 +102,7 @@ export function createViews(
           release(scope);
         }
         parentScope.add(unmount);
+        if (mountedBlock) onClose(mountedBlock(host, surface, ref));
         let bound: Editor | undefined;
         const targets = (role: string) => {
           check();
@@ -139,13 +142,15 @@ export function createViews(
                 ref,
                 (change) => {
                   nav?.cancel();
-                  const affected = new Set<string>();
-                  for (const endpoint of [change.from, change.to]) {
-                    if (endpoint.parent.owner === ref.owner && endpoint.parent.id === ref.id)
-                      affected.add(endpoint.role);
-                  }
+                  const affected = new Set<string>(change.phase ? change.roles : []);
+                  if (!change.phase)
+                    for (const endpoint of [change.from, change.to]) {
+                      if (endpoint.parent.owner === ref.owner && endpoint.parent.id === ref.id)
+                        affected.add(endpoint.role);
+                    }
                   for (const role of affected)
                     for (const update of roles.get(role) ?? []) update(change);
+                  if (change.phase === 'release') return;
                   for (const fn of [...observers]) {
                     if (!live || !mounted) return;
                     fn();
@@ -165,6 +170,7 @@ export function createViews(
         }
         view({
           host,
+          occurrence: surface,
           ref,
           targets,
           onStructure: (fn) => {
@@ -214,7 +220,10 @@ export function createViews(
             const releaseChild = attach(child, element);
             if (!runtime.subscribeStructure) return releaseChild;
             const forget = observeRole(role, (change) => {
-              if (
+              if (change.phase) {
+                if (change.phase === 'release' && !targets(role).some((r) => r.id === child.id))
+                  detach();
+              } else if (
                 change.child.id === child.id &&
                 change.child.owner === child.owner &&
                 (change.to.role !== role ||
@@ -253,7 +262,7 @@ export function createViews(
             const end = element.ownerDocument.createComment(role);
             element.append(end);
             const items = new Map<string, { element: HTMLElement; off: () => void }>();
-            function sync() {
+            function sync(change?: RelationshipChange) {
               const children = targets(role);
               const next = new Set(children.map((r) => JSON.stringify([r.owner, r.id])));
               for (const [id, item] of items)
@@ -262,6 +271,7 @@ export function createViews(
                   item.element.remove();
                   items.delete(id);
                 }
+              if (change?.phase === 'release') return;
               let before: ChildNode = end;
               for (const child of [...children].reverse()) {
                 const identity = JSON.stringify([child.owner, child.id]);

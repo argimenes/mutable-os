@@ -41,3 +41,31 @@ export function checkCommandAction(commands: CommandRegistry) {
     prepare: () => ({ kind: 'undo' }),
   });
 }
+
+import {
+  captureInvocation,
+  inputGateway,
+  lookupRegistry,
+} from '@metamorphosis/chrysalis-i1/application';
+export function contributeMenu(commands: CommandRegistry, resource: Resource, signal: AbortSignal) {
+  const release = commands.contribute('independent', 'list/outdent@1', {
+    aliases: ['promote'],
+    modalities: ['menu'],
+  });
+  const capture = captureInvocation(resource, resource.first, { anchor: 0, head: 0 }, signal);
+  const candidates = capture.discover({ modality: 'menu', tag: 'hierarchy' });
+  const input = inputGateway<{ gesture: string }, string>();
+  const remove = input.register('results', () => 'native');
+  const close = input.enter('tool', 'results', {});
+  const providers = lookupRegistry<{ name: string }>();
+  const withdraw = providers.register('names', async (query) => [{ name: query }]);
+  return {
+    candidates,
+    dispose() {
+      close();
+      remove();
+      release();
+      withdraw();
+    },
+  };
+}
