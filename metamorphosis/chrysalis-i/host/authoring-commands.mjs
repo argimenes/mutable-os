@@ -5,10 +5,10 @@
  * Discovery and preparation never install edits themselves.
  *
  * Glossary
- * Assembly — candidate create/place/retire operations submitted together.
- * Split gap — Block-local scalar boundary dividing a list item’s text.
- * Promotion — outdent a selected run by one list level.
- * Modality — interaction surface that exposes a command.
+ * [Assembly](../../ontology/glossary.md#term-assembly) — candidate create/place/retire operations submitted together.
+ * [Split gap](../../ontology/glossary.md#term-split-gap) — Block-local scalar boundary dividing a list item’s text.
+ * [Promotion](../../ontology/glossary.md#term-promotion) — outdent a selected run by one list level.
+ * [Modality](../../ontology/glossary.md#term-modality) — interaction surface that exposes a command.
  */
 import { argumentsOf } from '@metamorphosis/chrysalis-i1/application';
 import { composite } from '@metamorphosis/chrysalis-i1/topology';
@@ -16,12 +16,26 @@ import { composite } from '@metamorphosis/chrysalis-i1/topology';
 const listType = 'example/list@1';
 const itemType = 'example/list-item@1';
 const textType = 'core/text@1';
-const id = () => crypto.randomUUID();
-const indexOfBlock = (refs, ref) => refs.findIndex((r) => r.id === ref.id);
+const createBlockId = () => crypto.randomUUID();
+const findSiblingIndex = (refs, ref) => refs.findIndex((r) => r.id === ref.id);
+/**
+ * @typedef {object} ListSelection
+ * @property {import('../sdk.ts').Ref} item Owning list item of the active text.
+ * @property {import('../sdk.ts').Ref} list Enclosing list whose items role supplies the sibling sequence.
+ * @property {readonly import('../sdk.ts').Ref[]} siblingsInList Complete existing sequence before the command, in reading order.
+ * @property {readonly import('../sdk.ts').Ref[]} selectedSiblings Contiguous existing items included in the captured selection, in reading order.
+ * @property {number} firstSiblingIndex Zero-based position of the first selected item in siblingsInList.
+ */
+/**
+ * @typedef {object} SublistPlacementCursor
+ * @property {string} listBlockId Owner-local ID of the existing or proposed destination list.
+ * @property {number} nextMemberIndex Zero-based position of the next planned insertion; the plan builder advances it after each placement.
+ */
 /** Resolve the active text as the first content child of a list item. With a multi-item
  * invocation, require exactly the contiguous sibling IDs captured from that item;
- * otherwise the command is irrelevant. */
-function selectedListSiblings(context, input) {
+ * otherwise the command is irrelevant.
+ * @returns {ListSelection | undefined} Matching list selection, or undefined outside this command’s domain. */
+function findSelectedListSiblings(context, input) {
   const item = context.parent(context.target)?.parent;
   if (!item || context.type(item) !== itemType) {
     return;
@@ -33,18 +47,20 @@ function selectedListSiblings(context, input) {
   if (!list || context.type(list) !== listType) {
     return;
   }
-  const members = context.targets(list, 'items');
-  const first = indexOfBlock(members, item);
+  const siblingsInList = context.targets(list, 'items');
+  const firstSiblingIndex = findSiblingIndex(siblingsInList, item);
   const count = input?.items?.length ?? 1;
-  const selected = members.slice(first, first + count);
+  const selectedSiblings = siblingsInList.slice(firstSiblingIndex, firstSiblingIndex + count);
   if (
     !count ||
-    selected.length !== count ||
-    input?.items?.some((id, input) => id !== selected[input].id)
+    selectedSiblings.length !== count ||
+    input?.items?.some(
+      (selectedId, siblingOffset) => selectedId !== selectedSiblings[siblingOffset].id,
+    )
   ) {
     return;
   }
-  return { item, list, members, selected: selected, first };
+  return { item, list, siblingsInList, selectedSiblings, firstSiblingIndex };
 }
 /** Find the list’s owning role and sibling index. These identify the insertion point for
  * promoting items or leaving the list. */
@@ -54,81 +70,109 @@ function locateListInParent(context, list) {
     return;
   }
   const { parent, role } = position;
-  return { parent, role, at: indexOfBlock(context.targets(parent, role), list) };
+  return { parent, role, siblingIndex: findSiblingIndex(context.targets(parent, role), list) };
 }
-function emptyAssembly() {
+/** Create a detached structural candidate. Writers validate it after all planned steps have been collected. */
+function createAssemblyPlan() {
   return { kind: 'assemble', create: [], place: [], retire: [] };
 }
-function planBlock(plan, type, props = {}) {
-  const block = { id: id(), type, ...props };
+/** Append a proposed Block to this candidate and return its new owner-local ID for later placements. */
+function appendPlannedBlock(plan, type, props = {}) {
+  const block = { id: createBlockId(), type, ...props };
   plan.create.push(block);
   return block.id;
 }
-function planPlacement(plan, child, parent, role, siblingIndex) {
+/** Record a child’s intended parent, role and zero-based destination index for atomic admission. */
+function appendPlannedPlacement(plan, child, parent, role, siblingIndex) {
   plan.place.push({ child, parent, role, index: siblingIndex });
 }
 /** Reuse a trailing list beneath the destination item, or append a new list to the
- * candidate plan. Return the placement cursor after its existing members. */
-function destinationSublist(context, plan, parent) {
+ * candidate plan.
+ * @returns {SublistPlacementCursor} Placement cursor immediately after the destination’s existing items. */
+function findOrPlanDestinationSublist(context, plan, parent) {
   const content = context.targets(parent, 'content');
   const list = content.at(-1);
   if (list && context.type(list) === listType) {
-    return { id: list.id, at: context.targets(list, 'items').length };
+    return { listBlockId: list.id, nextMemberIndex: context.targets(list, 'items').length };
   }
-  const isNestedList = planBlock(plan, listType);
-  planPlacement(plan, isNestedList, parent.id, 'content', content.length);
-  return { id: isNestedList, at: 0 };
+  const plannedSublistId = appendPlannedBlock(plan, listType);
+  appendPlannedPlacement(plan, plannedSublistId, parent.id, 'content', content.length);
+  return { listBlockId: plannedSublistId, nextMemberIndex: 0 };
 }
-/** Move the selected sibling run into the preceding sibling’s trailing list in reading
+/** Prepare a plan to move the selected siblings into the preceding sibling’s trailing list in reading
  * order. Applicability guarantees a preceding item. */
 function planIndent(context, selectionGroup) {
-  const plan = emptyAssembly();
-  const destination = destinationSublist(
+  const plan = createAssemblyPlan();
+  const destination = findOrPlanDestinationSublist(
     context,
     plan,
-    selectionGroup.members[selectionGroup.first - 1],
+    selectionGroup.siblingsInList[selectionGroup.firstSiblingIndex - 1],
   );
-  for (const child of selectionGroup.selected) {
-    planPlacement(plan, child.id, destination.id, 'items', destination.at);
-    destination.at++;
+  for (const child of selectionGroup.selectedSiblings) {
+    appendPlannedPlacement(
+      plan,
+      child.id,
+      destination.listBlockId,
+      'items',
+      destination.nextMemberIndex,
+    );
+    destination.nextMemberIndex++;
   }
   return plan;
 }
-/** Promote the selected run immediately after its enclosing item. Transfer trailing
+/** Prepare promotion of the selected siblings immediately after its enclosing item. Transfer trailing
  * siblings beneath the last promoted item and retire the emptied inner list where
  * required. */
 function planOutdent(context, selectionGroup) {
-  const plan = emptyAssembly();
+  const plan = createAssemblyPlan();
   const enclosing = locateListInParent(context, selectionGroup.list).parent;
   const outer = context.parent(enclosing).parent;
-  let at = indexOfBlock(context.targets(outer, 'items'), enclosing) + 1;
-  for (const child of selectionGroup.selected) {
-    planPlacement(plan, child.id, outer.id, 'items', at);
+  let at = findSiblingIndex(context.targets(outer, 'items'), enclosing) + 1;
+  for (const child of selectionGroup.selectedSiblings) {
+    appendPlannedPlacement(plan, child.id, outer.id, 'items', at);
     at++;
   }
   // Siblings following the promoted group must still read after that group
   // and before the next outer sibling. Nest them under its last item.
-  const tail = selectionGroup.members.slice(selectionGroup.first + selectionGroup.selected.length);
+  const tail = selectionGroup.siblingsInList.slice(
+    selectionGroup.firstSiblingIndex + selectionGroup.selectedSiblings.length,
+  );
   if (tail.length) {
-    const destination = destinationSublist(context, plan, selectionGroup.selected.at(-1));
+    const destination = findOrPlanDestinationSublist(
+      context,
+      plan,
+      selectionGroup.selectedSiblings.at(-1),
+    );
     for (const child of tail) {
-      planPlacement(plan, child.id, destination.id, 'items', destination.at);
-      destination.at++;
+      appendPlannedPlacement(
+        plan,
+        child.id,
+        destination.listBlockId,
+        'items',
+        destination.nextMemberIndex,
+      );
+      destination.nextMemberIndex++;
     }
   }
-  if (selectionGroup.first === 0) {
+  if (selectionGroup.firstSiblingIndex === 0) {
     plan.retire.push(selectionGroup.list.id);
   }
   return plan;
 }
-/** Unwrap the last leaf item of a movable outer list. Preserve the editable Text Block
+/** Prepare the placement and retirements to exit the last leaf item of a movable outer list. Preserve the editable Text Block
  * identity by placing it after the list. */
 function planListExit(context, selectionGroup) {
-  const plan = emptyAssembly();
+  const plan = createAssemblyPlan();
   const outer = locateListInParent(context, selectionGroup.list);
-  planPlacement(plan, context.target.id, outer.parent.id, outer.role, outer.at + 1);
+  appendPlannedPlacement(
+    plan,
+    context.target.id,
+    outer.parent.id,
+    outer.role,
+    outer.siblingIndex + 1,
+  );
   plan.retire.push(selectionGroup.item.id);
-  if (selectionGroup.members.length === 1) {
+  if (selectionGroup.siblingsInList.length === 1) {
     plan.retire.push(selectionGroup.list.id);
   }
   return plan;
@@ -141,7 +185,7 @@ function canExitList(context, selectionGroup) {
     outer &&
     context.type(outer.parent) !== itemType &&
     context.movable(outer.parent, outer.role) &&
-    selectionGroup.first === selectionGroup.members.length - 1 &&
+    selectionGroup.firstSiblingIndex === selectionGroup.siblingsInList.length - 1 &&
     context.targets(selectionGroup.item, 'content').length === 1
   );
 }
@@ -171,11 +215,19 @@ function planSplit(context, selectionGroup, gap) {
       return planListExit(context, selectionGroup);
     }
   }
-  const plan = emptyAssembly();
-  const item = planBlock(plan, itemType);
-  const text = planBlock(plan, textType, { text: context.readRange(gap, context.length()) });
-  planPlacement(plan, item, selectionGroup.list.id, 'items', selectionGroup.first + 1);
-  planPlacement(plan, text, item, 'content', 0);
+  const plan = createAssemblyPlan();
+  const item = appendPlannedBlock(plan, itemType);
+  const text = appendPlannedBlock(plan, textType, {
+    text: context.readRange(gap, context.length()),
+  });
+  appendPlannedPlacement(
+    plan,
+    item,
+    selectionGroup.list.id,
+    'items',
+    selectionGroup.firstSiblingIndex + 1,
+  );
+  appendPlannedPlacement(plan, text, item, 'content', 0);
   plan.truncate = { block: context.target.id, at: gap };
   plan.focus = { id: text, gap: 0 };
   return plan;
@@ -224,17 +276,17 @@ export function installAuthoring(commands) {
       title,
       'structure',
       (context, input) => {
-        const selectionGroup = selectedListSiblings(context, input);
+        const selectionGroup = findSelectedListSiblings(context, input);
         return selectionGroup ? allowed(context, selectionGroup, input) : 'irrelevant';
       },
-      (_, context, input) => build(context, selectedListSiblings(context, input), input),
+      (_, context, input) => build(context, findSelectedListSiblings(context, input), input),
     );
     contributeVocabulary(key, ['hierarchy'], ['List editing'], [key.split('/')[1].split('@')[0]]);
   };
   registerListCommand(
     'list/indent@1',
     'Indent items',
-    (_, selectionGroup) => selectionGroup.first > 0 || 'Requires a preceding sibling',
+    (_, selectionGroup) => selectionGroup.firstSiblingIndex > 0 || 'Requires a preceding sibling',
     planIndent,
   );
   registerListCommand('list/outdent@1', 'Outdent items', canPromote, planOutdent);
@@ -245,7 +297,7 @@ export function installAuthoring(commands) {
       (hasCollapsedSelection(input) &&
         input.head <= context.length() &&
         input.head >= 0 &&
-        selectionGroup.selected.length === 1 &&
+        selectionGroup.selectedSiblings.length === 1 &&
         (context.length() > 0 ||
           !isNestedList(context, selectionGroup) ||
           canPromote(context, selectionGroup) === true) &&
@@ -291,18 +343,24 @@ export function installAuthoring(commands) {
      * authoring UI offers one to eight columns and defaults to two, within the broader schema
      * range for loaded grids. */
     ({ columns = 2 }, context) => {
-      const plan = emptyAssembly();
+      const plan = createAssemblyPlan();
       const position = context.parent(context.target);
-      const grid = planBlock(plan, composite.grid, { settings: { columns } });
-      planPlacement(
+      const grid = appendPlannedBlock(plan, composite.grid, { settings: { columns } });
+      appendPlannedPlacement(
         plan,
         grid,
         position.parent.id,
         position.role,
-        indexOfBlock(context.targets(position.parent, position.role), context.target) + 1,
+        findSiblingIndex(context.targets(position.parent, position.role), context.target) + 1,
       );
       for (let columnIndex = 0; columnIndex < columns; columnIndex++) {
-        planPlacement(plan, planBlock(plan, textType, { text: '' }), grid, 'content', columnIndex);
+        appendPlannedPlacement(
+          plan,
+          appendPlannedBlock(plan, textType, { text: '' }),
+          grid,
+          'content',
+          columnIndex,
+        );
       }
       return plan;
     },
@@ -321,10 +379,10 @@ export function installAuthoring(commands) {
           context.movable(context.target, 'content')) ||
         'irrelevant',
       prepare: (_, context) => {
-        const plan = emptyAssembly();
-        planPlacement(
+        const plan = createAssemblyPlan();
+        appendPlannedPlacement(
           plan,
-          planBlock(plan, textType, { text: '' }),
+          appendPlannedBlock(plan, textType, { text: '' }),
           context.target.id,
           'content',
           context.targets(context.target, 'content').length,

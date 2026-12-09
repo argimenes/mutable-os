@@ -4,10 +4,10 @@
  * projection have separate package entry points.
  *
  * Glossary
- * Registry — installed provider definitions.
- * Runtime — admitted graph and owner writers.
- * Cell — lazily materialised scalar identity in a Text Block.
- * SDK — public contracts shared by the runtime and independent providers.
+ * [Registry](../ontology/glossary.md#term-registry) — installed provider definitions.
+ * [Runtime](../ontology/glossary.md#term-runtime) — admitted graph and owner writers.
+ * [Cell](../ontology/glossary.md#term-cell) — lazily materialised scalar identity in a Text Block.
+ * [SDK](../ontology/glossary.md#term-sdk) — public contracts shared by the runtime and independent providers.
  */
 export type * from './sdk.ts';
 export { createRegistry } from './core/registry.ts';

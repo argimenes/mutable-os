@@ -4,10 +4,10 @@
  * owns executable definitions and calls remove when a definition is withdrawn.
  *
  * Glossary
- * Contribution — descriptive fields owned by one provider.
- * Modality — discovery surface such as menu or slash.
- * Alias — searchable alternate name for a command.
- * Relation — typed link to another registered command.
+ * [Contribution](../../ontology/glossary.md#term-contribution) — descriptive fields owned by one provider.
+ * [Modality](../../ontology/glossary.md#term-modality) — discovery surface such as menu or slash.
+ * [Alias](../../ontology/glossary.md#term-alias) — searchable alternate name for a command.
+ * [Relation](../../ontology/glossary.md#term-relation) — typed link to another registered command.
  */
 // Descriptive contributions are separate from executable definitions. Removing a
 // definition also invalidates every contribution to that registration.
@@ -70,7 +70,7 @@ export function vocabulary(definitions) {
   }
   /** Merge currently contributed fields. Drop relationships whose target command has
    * disappeared before returning detached relation descriptions. */
-  function metadata(key) {
+  function collectCommandMetadata(key) {
     const records = [...(contributionsByKey.get(key) ?? [])];
     const fieldValues = (field) => [
       ...new Set(records.flatMap((contribution) => contribution[field] ?? [])),
@@ -90,14 +90,16 @@ export function vocabulary(definitions) {
   function entries({ modality, query = '', tag, category, related, sharesTags } = {}) {
     const keys = modality ? (keysByModality.get(modality) ?? []) : definitions.keys();
     const term = query.trim().toLowerCase();
-    const tags = sharesTags && metadata(sharesTags).tags;
+    const tags = sharesTags && collectCommandMetadata(sharesTags).tags;
     const links =
       related &&
-      metadata(related.key).relations.filter((contribution) => contribution.kind === related.kind);
+      collectCommandMetadata(related.key).relations.filter(
+        (contribution) => contribution.kind === related.kind,
+      );
     const result = [];
     for (const key of keys) {
       const command = definitions.get(key);
-      const description = metadata(key);
+      const description = collectCommandMetadata(key);
       if (
         (tag && !description.tags.includes(tag)) ||
         (category && !description.categories.includes(category))
@@ -117,7 +119,7 @@ export function vocabulary(definitions) {
       ) {
         continue;
       }
-      result.push({ cmd: command, meta: description });
+      result.push({ command, metadata: description });
     }
     return result;
   }

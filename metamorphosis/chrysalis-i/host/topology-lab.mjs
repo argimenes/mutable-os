@@ -4,13 +4,22 @@
  * navigation domains so entry, exit and structural changes exercise normal SDK contracts.
  *
  * Glossary
- * Laboratory — sample wire Document composed of independent providers.
- * Excerpt — one-child citation Block.
- * Owned role — ordered children whose parent is the declaring Block.
- * Membership — matching object end accepted by a child.
+ * [Laboratory](../../ontology/glossary.md#term-laboratory) — sample wire Document composed of independent providers.
+ * [Excerpt](../../ontology/glossary.md#term-excerpt) — one-child citation Block.
+ * [Owned role](../../ontology/glossary.md#term-owned-role) — ordered children whose parent is the declaring Block.
+ * [Membership](../../ontology/glossary.md#term-ownership-membership) — matching object end accepted by a child.
  */
-import { composite, membership, owned, sequence } from '@metamorphosis/chrysalis-i1/topology';
-import { newDocument, makeBlock, relation } from '@metamorphosis/chrysalis-i1/application';
+import {
+  composite,
+  membership as createContentMembershipRoles,
+  owned as createOwnershipRole,
+  sequence as createSequenceNavigationPolicy,
+} from '@metamorphosis/chrysalis-i1/topology';
+import {
+  newDocument,
+  makeBlock,
+  relation as createWireRelation,
+} from '@metamorphosis/chrysalis-i1/application';
 
 const excerpt = 'example/excerpt@1';
 const list = 'example/list@1';
@@ -24,26 +33,29 @@ export function installLabBlocks(registry, views, authoring = true) {
       {
         key: list,
         capabilities: ['document.content', 'example.list'],
-        roles: [...membership(), owned('items', 'example.list-item', 'subject')],
-        navigation: { ...sequence('items'), verticalTraversal: 'sequential' },
+        roles: [
+          ...createContentMembershipRoles(),
+          createOwnershipRole('items', 'example.list-item', 'subject'),
+        ],
+        navigation: { ...createSequenceNavigationPolicy('items'), verticalTraversal: 'sequential' },
         movableRoles: authoring ? ['items'] : [],
       },
       {
         key: item,
         capabilities: ['example.list-item', 'composition.host'],
         roles: [
-          owned('items', 'example.list', 'object'),
-          owned('content', 'document.content', 'subject'),
+          createOwnershipRole('items', 'example.list', 'object'),
+          createOwnershipRole('content', 'document.content', 'subject'),
         ],
-        navigation: sequence('content'),
+        navigation: createSequenceNavigationPolicy('content'),
         movableRoles: authoring ? ['content'] : [],
       },
       {
         key: excerpt,
         capabilities: ['document.content', 'composition.host'],
         roles: [
-          ...membership(),
-          { ...owned('content', 'document.content', 'subject'), min: 1, max: 1 },
+          ...createContentMembershipRoles(),
+          { ...createOwnershipRole('content', 'document.content', 'subject'), min: 1, max: 1 },
         ],
         navigation: { enter: (ctx) => ctx.children('content'), step: () => 'delegate' },
       },
@@ -86,7 +98,7 @@ export function laboratory(owner = crypto.randomUUID()) {
     const group = parent + '/' + role;
     const order = nextOrderByRole.get(group) ?? 0;
     nextOrderByRole.set(group, order + 1);
-    file.relations.push(relation('owns-' + id, 'owned', role, parent, owner, id, order));
+    file.relations.push(createWireRelation('owns-' + id, 'owned', role, parent, owner, id, order));
     return id;
   }
   function appendTextBlock(parent, id, value, role) {

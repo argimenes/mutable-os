@@ -5,11 +5,11 @@
  * delivery synchronously repairs the native Text node.
  *
  * Glossary
- * Occurrence — one mounted view of a Text Block.
- * UTF-16 gap — boundary in the browser Text node measured in code units.
- * Scalar gap — model boundary between Unicode scalars.
- * Anchor/head — fixed and moving ends of a directed selection.
- * IME draft — browser-owned provisional composition before commit.
+ * [Occurrence](../../ontology/glossary.md#term-occurrence) — one mounted view of a Text Block.
+ * [UTF-16 gap](../../ontology/glossary.md#term-utf16-unit) — boundary in the browser Text node measured in code units.
+ * [Scalar gap](../../ontology/glossary.md#term-text-gap) — model boundary between Unicode scalars.
+ * [Anchor/head](../../ontology/glossary.md#concept-selection) — fixed and moving ends of a directed selection.
+ * [IME draft](../../ontology/glossary.md#term-ime) — browser-owned provisional composition before commit.
  */
 import type { Delta, Direction, Editor, NavigationIntent } from '../sdk.ts';
 
@@ -20,7 +20,9 @@ const arrows: Readonly<Record<string, Direction | undefined>> = {
   ArrowDown: 'down',
 };
 interface SelectionUnits {
+  /** Fixed native selection endpoint in UTF-16 code units from the occurrence Text node’s start. */
   anchor: number;
+  /** Moving native endpoint measured in the same Text node’s UTF-16 code units. */
   head: number;
 }
 /** Map a selection endpoint through a committed splice. Gaps inside or touching the
@@ -39,6 +41,7 @@ function rebaseUtf16Gap(gap: number, at: number, removed: number, inserted: numb
 // One mounted occurrence owns this native selection and composition session.
 // Convert native UTF-16 offsets at the command boundary. The Document writer
 // owns committed text and history across all occurrences.
+/** Bind native editing for this occurrence to the Document writer. Convert UTF-16 selections at the command boundary and return handles for accepted deltas, focus, composition and disposal. */
 export function bindInput(
   surface: HTMLElement,
   node: Text,
@@ -47,11 +50,18 @@ export function bindInput(
   refreshRanges: () => void,
   clipboard?: Pick<Clipboard, 'readText' | 'writeText'>,
   navigation?: {
+    /** Offer a native boundary crossing at the supplied scalar gap to the navigation host. True claims the key. */
     move(intent: NavigationIntent, gap: number): boolean;
+    /** Record the collapsed Block-local scalar gap for later re-entry into this occurrence. */
     remember(gap: number): void;
   },
   externalKeys = false,
-  historyFocus?: { scope: object; restore(bookmark: import('../sdk.ts').FocusBookmark): void },
+  historyFocus?: {
+    /** Identity used to confine a structural history bookmark to this mounted presentation. */
+    scope: object;
+    /** Return focus and a directed scalar selection to the bookmark’s mounted Block after history replay. */
+    restore(bookmark: import('../sdk.ts').FocusBookmark): void;
+  },
 ) {
   const events = new AbortController();
   const options = { signal: events.signal };
@@ -63,17 +73,17 @@ export function bindInput(
   const occurrence = {};
   let typingGroup = {};
   let clipboardGeneration = 0;
-  const endTypingGroup = () => {
+  const breakTypingAndClipboardContinuity = () => {
     typingGroup = {};
     clipboardGeneration++;
   };
   for (const name of ['blur', 'pointerdown', 'compositionstart', 'copy', 'cut', 'paste']) {
-    surface.addEventListener(name, endTypingGroup, options);
+    surface.addEventListener(name, breakTypingAndClipboardContinuity, options);
   }
   /** Break the typing group and dispatch against the current owner revision. Restore the
    * origin-specific structural bookmark or native UTF-16 selection from the receipt. */
-  function history(kind: 'undo' | 'redo') {
-    endTypingGroup();
+  function dispatchHistoryAndRestoreSelection(kind: 'undo' | 'redo') {
+    breakTypingAndClipboardContinuity();
     try {
       const receipt = editor.dispatch({ kind }, editor.revision, {
         occurrence,
@@ -82,15 +92,15 @@ export function bindInput(
       if (receipt.focus) {
         historyFocus?.restore(receipt.focus);
       } else if (receipt.selection) {
-        setDomSelection(...receipt.selection);
+        setDirectedUtf16Selection(...receipt.selection);
       }
     } catch (error) {
       report(String(error));
     }
   }
-  /** Accept a Text-node offset or a boundary of its containing surface. Container boundaries
+  /** Convert a node-relative DOM selection boundary to a UTF-16 gap in the occurrence’s single Text node. Container boundaries
    * map to the start or end of the only Text node. */
-  function textOffset(container: Node | null, unit: number) {
+  function convertDomBoundaryToTextOffset(container: Node | null, unit: number) {
     if (container === node) {
       return unit;
     }
@@ -101,19 +111,25 @@ export function bindInput(
   }
   /** Read both directed endpoints only when this occurrence contains them. Return UTF-16
    * units as supplied by the DOM. */
-  function readDomSelection(): SelectionUnits | undefined {
-    const sel = window.getSelection();
-    if (!sel || !surface.contains(sel.anchorNode) || !surface.contains(sel.focusNode)) {
+  function readDirectedUtf16Selection(): SelectionUnits | undefined {
+    const nativeSelection = window.getSelection();
+    if (
+      !nativeSelection ||
+      !surface.contains(nativeSelection.anchorNode) ||
+      !surface.contains(nativeSelection.focusNode)
+    ) {
       return;
     }
     return {
-      anchor: textOffset(sel.anchorNode, sel.anchorOffset),
-      head: textOffset(sel.focusNode, sel.focusOffset),
+      anchor: convertDomBoundaryToTextOffset(
+        nativeSelection.anchorNode,
+        nativeSelection.anchorOffset,
+      ),
+      head: convertDomBoundaryToTextOffset(nativeSelection.focusNode, nativeSelection.focusOffset),
     };
   }
-  /** Preserve direction, and leave an already matching native selection alone to avoid
-   * disturbing the caret. */
-  function setDomSelection(anchor: number, head: number) {
+  /** Install a directed native selection using Block-local UTF-16 gaps. An already matching selection stays untouched to preserve the browser caret. */
+  function setDirectedUtf16Selection(anchor: number, head: number) {
     const nativeSelection = window.getSelection();
     if (
       nativeSelection?.anchorNode === node &&
@@ -128,7 +144,7 @@ export function bindInput(
   /** Submit an ordered UTF-16 selection as a Block-local scalar replacement. The synchronous
    * delta patches text before this call positions the caret. Record both native selections
    * for undo and report refusal locally. */
-  function replace(
+  function dispatchUtf16RangeReplacement(
     startUnit: number,
     endUnit: number,
     text: string,
@@ -136,9 +152,9 @@ export function bindInput(
     typing = false,
   ) {
     if (!typing) {
-      endTypingGroup();
+      breakTypingAndClipboardContinuity();
     }
-    const before = readDomSelection();
+    const before = readDirectedUtf16Selection();
     const afterUnit = startUnit + text.length;
     dispatchingHere = true;
     try {
@@ -152,7 +168,7 @@ export function bindInput(
           after: [afterUnit, afterUnit],
         },
       );
-      setDomSelection(afterUnit, afterUnit);
+      setDirectedUtf16Selection(afterUnit, afterUnit);
     } catch (error) {
       report(String(error));
     } finally {
@@ -161,8 +177,8 @@ export function bindInput(
   }
   /** Sort the occurrence’s directed DOM endpoints in UTF-16 units for slicing. Preserve the
    * original direction separately when recording undo or structural focus. */
-  function orderedDomSelection() {
-    const directedUnits = readDomSelection();
+  function readOrderedUtf16Range() {
+    const directedUnits = readDirectedUtf16Selection();
     if (!directedUnits) {
       return;
     }
@@ -173,7 +189,7 @@ export function bindInput(
   }
   /** Rebuild the native projection after provisional composition or an uncancellable native
    * edit. Full text and highlight recovery is confined to this boundary. */
-  function restoreCanonicalText() {
+  function restoreSurfaceFromEditor() {
     node.data = editor.read();
     surface.replaceChildren(node);
     refreshRanges();
@@ -181,35 +197,39 @@ export function bindInput(
   /** Patch accepted UTF-16 text synchronously. Rebase a remote selection, while a local
    * caller positions its own caret. A concurrent edit invalidates an active native
    * composition draft. */
-  function applyEditorDelta(delta: Delta) {
+  function reconcileNativeTextWithDelta(delta: Delta) {
     if (composing) {
       composing = false;
       compositionSelection = undefined;
       // The native composition may have split or replaced the Text node.
-      restoreCanonicalText();
+      restoreSurfaceFromEditor();
       surface.blur();
       report('Composition cancelled after a concurrent edit.');
       return;
     }
-    const splice = delta.splice;
-    if (!splice) {
+    const textReplacement = delta.splice;
+    if (!textReplacement) {
       return;
     }
-    const directedSelection = dispatchingHere ? undefined : readDomSelection();
-    node.replaceData(splice.unit, splice.removed.length, splice.inserted);
+    const directedSelection = dispatchingHere ? undefined : readDirectedUtf16Selection();
+    node.replaceData(
+      textReplacement.unit,
+      textReplacement.removed.length,
+      textReplacement.inserted,
+    );
     if (directedSelection) {
-      setDomSelection(
+      setDirectedUtf16Selection(
         rebaseUtf16Gap(
           directedSelection.anchor,
-          splice.unit,
-          splice.removed.length,
-          splice.inserted.length,
+          textReplacement.unit,
+          textReplacement.removed.length,
+          textReplacement.inserted.length,
         ),
         rebaseUtf16Gap(
           directedSelection.head,
-          splice.unit,
-          splice.removed.length,
-          splice.inserted.length,
+          textReplacement.unit,
+          textReplacement.removed.length,
+          textReplacement.inserted.length,
         ),
       );
     }
@@ -224,10 +244,10 @@ export function bindInput(
     const range = eventData.getTargetRanges()[0];
     let bounds = range
       ? [
-          textOffset(range.startContainer, range.startOffset),
-          textOffset(range.endContainer, range.endOffset),
+          convertDomBoundaryToTextOffset(range.startContainer, range.startOffset),
+          convertDomBoundaryToTextOffset(range.endContainer, range.endOffset),
         ]
-      : orderedDomSelection();
+      : readOrderedUtf16Range();
     if (!bounds) {
       return;
     }
@@ -249,14 +269,14 @@ export function bindInput(
         backward ? 'backward' : 'forward',
         eventData.inputType.includes('Word') ? 'word' : 'character',
       );
-      bounds = orderedDomSelection() ?? bounds;
-      setDomSelection(at, at);
+      bounds = readOrderedUtf16Range() ?? bounds;
+      setDirectedUtf16Selection(at, at);
     }
     switch (eventData.inputType) {
       case 'insertText':
       case 'insertReplacementText':
         if (eventData.data !== null) {
-          replace(
+          dispatchUtf16RangeReplacement(
             bounds[0],
             bounds[1],
             eventData.data,
@@ -267,15 +287,15 @@ export function bindInput(
         break;
       case 'insertParagraph':
       case 'insertLineBreak':
-        replace(bounds[0], bounds[1], '\n');
+        dispatchUtf16RangeReplacement(bounds[0], bounds[1], '\n');
         break;
       case 'historyUndo':
       case 'historyRedo':
-        history(eventData.inputType === 'historyUndo' ? 'undo' : 'redo');
+        dispatchHistoryAndRestoreSelection(eventData.inputType === 'historyUndo' ? 'undo' : 'redo');
         break;
       default:
         if (eventData.inputType.startsWith('delete')) {
-          replace(bounds[0], bounds[1], '');
+          dispatchUtf16RangeReplacement(bounds[0], bounds[1], '');
         }
     }
   }
@@ -284,7 +304,7 @@ export function bindInput(
     'input',
     () => {
       if (!composing) {
-        restoreCanonicalText();
+        restoreSurfaceFromEditor();
       } // recover an uncancellable browser edit
     },
     options,
@@ -310,7 +330,7 @@ export function bindInput(
     if (!direction) {
       return;
     }
-    const directedSelection = readDomSelection();
+    const directedSelection = readDirectedUtf16Selection();
     if (!directedSelection || directedSelection.head !== directedSelection.anchor) {
       return;
     }
@@ -329,8 +349,9 @@ export function bindInput(
       // Consult the browser's shaped caret before offering a Block transition.
       const sel = window.getSelection()!;
       sel.modify('move', direction as 'left' | 'right', 'character');
-      const nativeMoved = surface.contains(sel.focusNode) && readDomSelection()?.head !== unit;
-      setDomSelection(unit, unit);
+      const nativeMoved =
+        surface.contains(sel.focusNode) && readDirectedUtf16Selection()?.head !== unit;
+      setDirectedUtf16Selection(unit, unit);
       if (nativeMoved) {
         return;
       }
@@ -365,12 +386,21 @@ export function bindInput(
       eventData.preventDefault();
     }
   }
-  let remembered: { anchor: number; head: number; revision: number } | undefined;
+  let remembered:
+    | {
+        /** Saved fixed scalar endpoint from the last selection before blur. */
+        anchor: number;
+        /** Saved moving scalar endpoint, preserving backwards selections. */
+        head: number;
+        /** Owner revision at capture; later edits expire the stored selection. */
+        revision: number;
+      }
+    | undefined;
   if (navigation || externalKeys) {
     surface.addEventListener(
       'blur',
       () => {
-        const directedSelection = readDomSelection();
+        const directedSelection = readDirectedUtf16Selection();
         if (!mounted || composing || !directedSelection) {
           return;
         }
@@ -398,7 +428,7 @@ export function bindInput(
       eventData.metaKey ||
       /^(Arrow|Home|End|Page|Tab|Escape)/.test(eventData.key)
     ) {
-      endTypingGroup();
+      breakTypingAndClipboardContinuity();
     }
     if (arrows[eventData.key]) {
       tryBoundaryNavigation(eventData);
@@ -412,7 +442,7 @@ export function bindInput(
       return;
     }
     eventData.preventDefault();
-    history(eventData.shiftKey ? 'redo' : 'undo');
+    dispatchHistoryAndRestoreSelection(eventData.shiftKey ? 'redo' : 'undo');
   }
   if (!externalKeys) {
     surface.addEventListener('keydown', keydown, options);
@@ -422,7 +452,7 @@ export function bindInput(
     if (eventData.defaultPrevented || composing || !eventData.clipboardData) {
       return;
     }
-    const bounds = orderedDomSelection();
+    const bounds = readOrderedUtf16Range();
     if (!bounds || bounds[0] === bounds[1]) {
       return;
     }
@@ -446,7 +476,7 @@ export function bindInput(
     }
     const base = editor.revision;
     const generation = clipboardGeneration;
-    const source = readDomSelection();
+    const source = readDirectedUtf16Selection();
     if (!source) {
       return;
     }
@@ -464,9 +494,9 @@ export function bindInput(
       ) {
         return;
       }
-      const current = readDomSelection();
+      const current = readDirectedUtf16Selection();
       if (current?.anchor === source.anchor && current.head === source.head) {
-        replace(...bounds, text.replace(/\r\n?/g, '\n'), base);
+        dispatchUtf16RangeReplacement(...bounds, text.replace(/\r\n?/g, '\n'), base);
       }
     } catch (error) {
       if (mounted && generation === clipboardGeneration) {
@@ -480,7 +510,7 @@ export function bindInput(
       return;
     }
     eventData.preventDefault();
-    const bounds = orderedDomSelection();
+    const bounds = readOrderedUtf16Range();
     if (!bounds || bounds[0] === bounds[1] || composing) {
       return;
     }
@@ -496,7 +526,7 @@ export function bindInput(
         'text/plain',
         node.substringData(bounds[0], bounds[1] - bounds[0]),
       );
-      replace(...bounds, '');
+      dispatchUtf16RangeReplacement(...bounds, '');
     } catch (error) {
       report(String(error));
     }
@@ -508,7 +538,7 @@ export function bindInput(
       return;
     }
     eventData.preventDefault();
-    const bounds = orderedDomSelection();
+    const bounds = readOrderedUtf16Range();
     if (!bounds || composing) {
       return;
     }
@@ -517,14 +547,17 @@ export function bindInput(
       return;
     }
     if (eventData.clipboardData.types.includes('text/plain')) {
-      replace(...bounds, eventData.clipboardData.getData('text/plain').replace(/\r\n?/g, '\n'));
+      dispatchUtf16RangeReplacement(
+        ...bounds,
+        eventData.clipboardData.getData('text/plain').replace(/\r\n?/g, '\n'),
+      );
     }
   }
   surface.addEventListener('paste', pastePlainText, options);
   surface.addEventListener(
     'compositionstart',
     () => {
-      compositionSelection = readDomSelection();
+      compositionSelection = readDirectedUtf16Selection();
       composing = true;
       compositionRevision = editor.revision;
     },
@@ -538,13 +571,13 @@ export function bindInput(
     composing = false;
     const directedUnits = compositionSelection;
     compositionSelection = undefined;
-    restoreCanonicalText();
+    restoreSurfaceFromEditor();
     if (!directedUnits) {
       return;
     }
-    setDomSelection(directedUnits.anchor, directedUnits.head);
+    setDirectedUtf16Selection(directedUnits.anchor, directedUnits.head);
     if (eventData.data) {
-      replace(
+      dispatchUtf16RangeReplacement(
         Math.min(directedUnits.anchor, directedUnits.head),
         Math.max(directedUnits.anchor, directedUnits.head),
         eventData.data,
@@ -554,13 +587,13 @@ export function bindInput(
   }
   surface.addEventListener('compositionend', commitComposition, options);
   return {
-    apply: applyEditorDelta,
+    apply: reconcileNativeTextWithDelta,
     keydown,
-    selected: orderedDomSelection,
+    selected: readOrderedUtf16Range,
     /** Return directed scalar gaps for command invocation. While focus is elsewhere, a blur
      * bookmark is usable only at the same revision. */
     directed() {
-      const directedUnits = readDomSelection();
+      const directedUnits = readDirectedUtf16Selection();
       if (directedUnits) {
         return {
           anchor: editor.scalarAt(directedUnits.anchor),
@@ -578,7 +611,7 @@ export function bindInput(
      * converting to DOM offsets. */
     restoreSelection(anchor: number, head: number) {
       surface.focus();
-      setDomSelection(
+      setDirectedUtf16Selection(
         editor.unitAt(Math.min(anchor, editor.length)),
         editor.unitAt(Math.min(head, editor.length)),
       );
@@ -594,9 +627,9 @@ export function bindInput(
             ? editor.length
             : Math.min(position, editor.length);
       const unit = editor.unitAt(gap);
-      setDomSelection(unit, unit);
+      setDirectedUtf16Selection(unit, unit);
     },
-    history,
+    history: dispatchHistoryAndRestoreSelection,
     get composing() {
       return composing;
     },

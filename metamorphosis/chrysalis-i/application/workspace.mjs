@@ -5,13 +5,22 @@
  * separately acquired resources.
  *
  * Glossary
- * Shell — Window and Application graph around Documents.
- * Placement — presentation instance identified by a client ID and the relation it follows.
- * Location — association of a semantic Document owner with a storage filename.
- * Bounds — CSS-pixel rectangle plus stacking order.
+ * [Shell](../../ontology/glossary.md#term-shell) — Window and Application graph around Documents.
+ * [Placement](../../ontology/glossary.md#term-placement) — presentation instance identified by a client ID and the relation it follows.
+ * [Location](../../ontology/glossary.md#term-location) — association of a semantic Document owner with a storage filename.
+ * [Bounds](../../ontology/glossary.md#term-bounds) — CSS-pixel rectangle plus stacking order.
  */
-import { parseFile, makeBlock, relation, indexBy, requireValue } from './profile.mjs';
-import { fileKey, boundFile } from './storage.mjs';
+import {
+  parseFile,
+  makeBlock,
+  relation,
+  indexBy as indexUniqueRecords,
+  requireValue,
+} from './profile.mjs';
+import {
+  fileKey as validateStorageKey,
+  boundFile as bindFileForConditionalSave,
+} from './storage.mjs';
 
 /** Seed one Workspace root with empty shell relationships and no Window placements. Persistence
  * occurs on explicit save. */
@@ -32,14 +41,14 @@ function newWorkspaceFile() {
 /** Validate shell ownership, application references, presentation paths and unique z
  * positions. Return records rooted in complete Window → Application → Document placement
  * chains. Reject unused placements. */
-function deriveWindows(file) {
+function deriveAndValidateWindowRecords(file) {
   const { owner, root } = file;
-  const blocks = indexBy(file.blocks, (block) => block.id);
-  const edges = indexBy(file.relations, (edge) => edge.id);
-  const placements = indexBy(file.placements, (placement) => placement.client);
-  const locations = indexBy(file.locations, (locationRecord) => locationRecord.owner);
-  indexBy(file.locations, (locationRecord) => fileKey(locationRecord.path));
-  const owned = indexBy(
+  const blocks = indexUniqueRecords(file.blocks, (block) => block.id);
+  const edges = indexUniqueRecords(file.relations, (edge) => edge.id);
+  const placements = indexUniqueRecords(file.placements, (placement) => placement.client);
+  const locations = indexUniqueRecords(file.locations, (locationRecord) => locationRecord.owner);
+  indexUniqueRecords(file.locations, (locationRecord) => validateStorageKey(locationRecord.path));
+  const owned = indexUniqueRecords(
     file.relations.filter((edge) => edge.kind === 'owned'),
     (edge) => edge.object.id,
   );
@@ -138,29 +147,29 @@ function deriveWindows(file) {
   }
   requireValue(visited.size === placements.size, 'Additional placement route requires recovery');
   requireValue(windows.length === presentationByWindow.size, 'Unplaced Window');
-  indexBy(windows, (windowRecord) => windowRecord.id);
-  indexBy(windows, (windowRecord) => windowRecord.bounds.z);
+  indexUniqueRecords(windows, (windowRecord) => windowRecord.id);
+  indexUniqueRecords(windows, (windowRecord) => windowRecord.bounds.z);
   return windows;
 }
 /** Read a persisted shell or create a new empty one for an absent filename. Retain the
  * storage token so manual saves can detect concurrent replacement. */
 export async function openWorkspace(storage, key) {
-  fileKey(key);
+  validateStorageKey(key);
   const record = await storage.read(key);
   let file = record ? parseFile(record.bytes, 'workspace') : newWorkspaceFile();
-  let windows = deriveWindows(file);
+  let windows = deriveAndValidateWindowRecords(file);
   let savedRevision = file.rev;
-  const binding = boundFile(storage, key, record?.token ?? null);
+  const binding = bindFileForConditionalSave(storage, key, record?.token ?? null);
   /** Derive and validate the candidate Window inventory before replacing either live
    * representation and advancing the shell revision. */
-  function installWorkspace(next) {
-    const checked = deriveWindows(next);
+  function validateAndInstallWorkspace(next) {
+    const checked = deriveAndValidateWindowRecords(next);
     file = { ...next, rev: file.rev + 1 };
     windows = checked;
   }
   /** Accept finite CSS-pixel bounds and a nonnegative integer z position. An identical
    * rectangle leaves the revision and dirty state unchanged. */
-  function placeWindow(id, bounds) {
+  function updateWindowPlacement(id, bounds) {
     const windowRecord = windows.find((windowRecord) => windowRecord.id === id);
     requireValue(
       windowRecord &&
@@ -174,7 +183,7 @@ export async function openWorkspace(storage, key) {
     if (Object.keys(windowRecord.bounds).every((k) => windowRecord.bounds[k] === bounds[k])) {
       return;
     }
-    installWorkspace({
+    validateAndInstallWorkspace({
       ...file,
       placements: file.placements.map((placement) =>
         placement.client === windowRecord.client
@@ -295,7 +304,7 @@ export async function openWorkspace(storage, key) {
           locationRecord === location ? { ...locationRecord, path: lease.key } : locationRecord,
         );
       }
-      installWorkspace(next);
+      validateAndInstallWorkspace(next);
       return id;
     },
     /** Remove the Window and its occurrence subtree. Explicit discard of the last Window for an
@@ -305,52 +314,54 @@ export async function openWorkspace(storage, key) {
       if (!windowRecord) {
         return;
       }
-      const removed = new Set([windowRecord.client]);
+      const removedPlacementIds = new Set([windowRecord.client]);
       // From the Window, the admitted route has three further levels: Application,
       // Document and optional source surfaces. Passes also handle unsorted wire placements.
       const descendantLevels = 3;
       for (let level = 0; level < descendantLevels; level++) {
         for (const placement of file.placements) {
-          if (removed.has(placement.parent)) {
-            removed.add(placement.client);
+          if (removedPlacementIds.has(placement.parent)) {
+            removedPlacementIds.add(placement.client);
           }
         }
       }
-      const discarded = new Set([id]);
+      const discardedBlockIds = new Set([id]);
       if (
         discardUnstored &&
         !windows.some((other) => other.id !== id && other.application === windowRecord.application)
       ) {
-        discarded.add(windowRecord.application);
+        discardedBlockIds.add(windowRecord.application);
       }
       const forgetDocumentLocation =
-        discarded.has(windowRecord.application) &&
+        discardedBlockIds.has(windowRecord.application) &&
         !file.relations.some(
           (edge) =>
             edge.role === 'core/opens@1' &&
-            !discarded.has(edge.subject) &&
+            !discardedBlockIds.has(edge.subject) &&
             edge.object.owner === windowRecord.document.owner,
         );
-      installWorkspace({
+      validateAndInstallWorkspace({
         ...file,
-        blocks: file.blocks.filter((block) => !discarded.has(block.id)),
+        blocks: file.blocks.filter((block) => !discardedBlockIds.has(block.id)),
         locations: forgetDocumentLocation
           ? file.locations.filter((location) => location.owner !== windowRecord.document.owner)
           : file.locations,
         relations: file.relations.filter(
           (edge) =>
-            !discarded.has(edge.subject) &&
-            !(edge.object.owner === file.owner && discarded.has(edge.object.id)),
+            !discardedBlockIds.has(edge.subject) &&
+            !(edge.object.owner === file.owner && discardedBlockIds.has(edge.object.id)),
         ),
-        placements: file.placements.filter((placement) => !removed.has(placement.client)),
+        placements: file.placements.filter(
+          (placement) => !removedPlacementIds.has(placement.client),
+        ),
       });
     },
-    place: placeWindow,
+    place: updateWindowPlacement,
     raise(id) {
       const windowRecord = windows.find((windowRecord) => windowRecord.id === id);
       const highestZ = Math.max(...windows.map((windowRecord) => windowRecord.bounds.z));
       if (windowRecord && windowRecord.bounds.z < highestZ) {
-        placeWindow(id, { ...windowRecord.bounds, z: highestZ + 1 });
+        updateWindowPlacement(id, { ...windowRecord.bounds, z: highestZ + 1 });
       }
     },
     /** Repair a Document location only after a live resource matches the stored semantic
@@ -365,7 +376,7 @@ export async function openWorkspace(storage, key) {
         ),
         'Document identity mismatch',
       );
-      installWorkspace({
+      validateAndInstallWorkspace({
         ...file,
         locations: [
           ...file.locations.filter((locationRecord) => locationRecord.owner !== lease.owner),

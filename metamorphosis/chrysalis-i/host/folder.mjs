@@ -5,27 +5,31 @@
  * failure after installation is reported as uncertain.
  *
  * Glossary
- * Canonical root — folder after filesystem link resolution.
- * Binding — validated relative filename.
- * Content token — SHA-256 of stored bytes.
- * Installation — link or rename exposing the replacement.
- * Acknowledgement — confirmed file and directory sync.
+ * [Canonical root](../../ontology/glossary.md#term-folder) — folder after filesystem link resolution.
+ * [Binding](../../ontology/glossary.md#term-binding) — validated relative filename.
+ * [Storage token](../../ontology/glossary.md#term-token) — SHA-256 of the file bytes used to check a conditional replacement.
+ * [Installation](../../ontology/glossary.md#term-installation) — link or rename exposing the replacement.
+ * [Acknowledgement](../../ontology/glossary.md#term-acknowledgement) — confirmed file and directory sync.
  */
 import * as fs from 'node:fs/promises';
 import path from 'node:path';
 import { createHash, randomUUID } from 'node:crypto';
-import { fileKey, storageError, bindingQueue } from '../application/storage.mjs';
+import {
+  fileKey as validateStorageKey,
+  storageError,
+  bindingQueue as createFileWriteQueue,
+} from '../application/storage.mjs';
 
 /** Create the root if needed and return an adapter for direct file bindings. Optional stage
  * hooks exercise failures around flush, replacement and acknowledgement. */
 export async function localFolder(directory, atStage = async () => {}) {
   await fs.mkdir(directory, { recursive: true });
   const canonicalRoot = await fs.realpath(directory);
-  const queue = bindingQueue();
+  const queue = createFileWriteQueue();
   /** Require an existing direct parent and reject existing non-regular targets. Absence of
    * the final file is valid for first save. */
   async function resolveRegularFile(key) {
-    const target = path.join(canonicalRoot, fileKey(key));
+    const target = path.join(canonicalRoot, validateStorageKey(key));
     if ((await fs.realpath(path.dirname(target))) !== path.dirname(target)) {
       throw Error('Indirect folder binding');
     }
@@ -41,16 +45,16 @@ export async function localFolder(directory, atStage = async () => {}) {
     }
     return target;
   }
-  const contentToken = (bytes) => createHash('sha256').update(bytes).digest('hex');
+  const hashFileContents = (bytes) => createHash('sha256').update(bytes).digest('hex');
   /** Read bytes once for UTF-8 decoding and the content token. Missing files yield absence,
    * while malformed UTF-8 or I/O failures propagate. */
-  async function read(key) {
+  async function readBoundFile(key) {
     const target = await resolveRegularFile(key);
     try {
       const fileBytes = await fs.readFile(target);
       return {
         bytes: new TextDecoder('utf-8', { fatal: true }).decode(fileBytes),
-        token: contentToken(fileBytes),
+        token: hashFileContents(fileBytes),
       };
     } catch (e) {
       if (e.code !== 'ENOENT') {
@@ -59,7 +63,7 @@ export async function localFolder(directory, atStage = async () => {}) {
     }
   }
   return {
-    read,
+    read: readBoundFile,
     /** Serialize same-key replacements. Sync a private temporary file, compare the destination
      * token, then link for exclusive creation or rename for replacement. Acknowledge only
      * after syncing the parent directory. */
@@ -78,7 +82,7 @@ export async function localFolder(directory, atStage = async () => {}) {
           } finally {
             await handle.close();
           }
-          const existing = await read(key);
+          const existing = await readBoundFile(key);
           if ((existing?.token ?? null) !== expected) {
             throw storageError('conflict', 'Destination changed on disk');
           }
@@ -105,7 +109,7 @@ export async function localFolder(directory, atStage = async () => {}) {
           } finally {
             await directoryHandle.close();
           }
-          return { token: contentToken(bytes), durability: 'file-and-directory-sync' };
+          return { token: hashFileContents(bytes), durability: 'file-and-directory-sync' };
         } catch (error) {
           if (installed) {
             throw storageError(

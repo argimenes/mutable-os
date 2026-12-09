@@ -5,16 +5,16 @@
  * whole-Block matching run for explicit interactions only.
  *
  * Glossary
- * Source — mounted Block or Text occurrence from which input originated.
- * Capture — detached selection, target and version for one invocation.
- * Hit — pointer position expressed as a Block-local scalar gap.
- * Panel frame — active mode controlling a popup.
- * Candidate lifetime — validity of a lookup result through commit.
+ * [Source](../../ontology/glossary.md#term-source) — mounted Block or Text occurrence from which input originated.
+ * [Capture](../../ontology/glossary.md#term-capture) — detached selection, target and version for one invocation.
+ * [Hit](../../ontology/glossary.md#term-hit) — pointer position expressed as a Block-local scalar gap.
+ * [Panel frame](../../ontology/glossary.md#term-panel-frame) — active mode controlling a popup.
+ * [Candidate lifetime](../../ontology/glossary.md#term-candidate-lifetime) — validity of a lookup result through commit.
  */
 import { installMockLookups } from './mock-lookups.mjs';
 import {
-  inputGateway,
-  lookupRegistry,
+  inputGateway as createScopedInputGateway,
+  lookupRegistry as createLookupRegistry,
   captureInvocation,
 } from '@metamorphosis/chrysalis-i1/application';
 import { createSignal } from 'solid-js';
@@ -23,7 +23,7 @@ import html from 'solid-js/html';
 
 /** Normalize physical keys into registry gesture names. Non-key events retain the browser event
  * type and single printable keys ignore case. */
-function gestureOf(eventData) {
+function classifyPhysicalGesture(eventData) {
   if (eventData.type !== 'keydown') {
     return eventData.type;
   }
@@ -53,7 +53,7 @@ function findLiteralMatches(editor, expression) {
 }
 /** Expand a discovered descriptor into one row per permissible argument choice. Keep
  * choices explicit for overlapping marks and group rows by the first display category. */
-function commandRows(commands) {
+function expandDiscoveredCommandRows(commands) {
   const entries = [];
   for (const command of commands) {
     // Argument alternatives remain explicit when several marks overlap.
@@ -72,7 +72,7 @@ function commandRows(commands) {
 
 /** Complete a selected row’s explicit arguments from the single optional slash token
  * or its declared default. Final validation belongs to command admission. */
-function commandArguments(row, expression) {
+function resolveCommandArguments(row, expression) {
   const args = { ...row.argsToUse };
   // The trial expression accepts one scalar argument. Providers can
   // also supply complete choices (e.g. a stable annotation identity).
@@ -91,8 +91,8 @@ function commandArguments(row, expression) {
 /** Create a desktop-wide input gateway and lookup registry. Associate registered Blocks and
  * Text surfaces with their mounted occurrence using weak keys. */
 export function interactionLab(notice) {
-  const gateway = inputGateway();
-  const providers = lookupRegistry();
+  const gateway = createScopedInputGateway();
+  const providers = createLookupRegistry();
   installMockLookups(providers);
   const mountsByOccurrence = new WeakMap();
   const sourcesByElement = new WeakMap();
@@ -103,9 +103,16 @@ export function interactionLab(notice) {
   const pointerSelections = new WeakMap();
   /** Register the mounted Text field for event routing and by Block ID for focus restoration.
    * Remove only this registration if an occurrence remounts the same Block. */
-  function surface(surfacePort) {
+  function registerTextSurface(surfacePort) {
     const mount = mountsByOccurrence.get(surfacePort.occurrence);
-    const source = { s: surfacePort, mount, ref: surfacePort.editor.target };
+    const source = {
+      /** Input, selection and preview operations that expire with this field. */
+      surfacePort,
+      /** Owning presentation’s lease, history scope and current field registrations. */
+      mount,
+      /** Semantic Text Block used as the command target. */
+      ref: surfacePort.editor.target,
+    };
     sourcesByElement.set(surfacePort.element, source);
     mount.fields.set(surfacePort.editor.target.id, source);
     surfacePort.signal.addEventListener(
@@ -121,12 +128,12 @@ export function interactionLab(notice) {
   }
   /** Supply a non-text source for Block context menus. Its abort signal invalidates captured
    * actions when the view unmounts. */
-  function block(element, occurrence, ref) {
+  function registerBlockMenuSource(element, occurrence, ref) {
     const life = new AbortController();
     blockSources.set(element, {
       ref,
       mount: mountsByOccurrence.get(occurrence),
-      s: {
+      surfacePort: {
         element,
         occurrence,
         signal: life.signal,
@@ -140,14 +147,21 @@ export function interactionLab(notice) {
     };
   }
   /** Publish the occurrence context before mounting; child surface callbacks run synchronously. */
-  function mount(views, lease, ref, element) {
-    mountsByOccurrence.set(element, { lease, token: {}, fields: new Map() });
+  function mountInteractionOccurrence(views, lease, ref, element) {
+    mountsByOccurrence.set(element, {
+      /** Document lease borrowed by the occurrences inside this mount. */
+      lease,
+      /** Object identity shared by history bookmarks and input routing in this presentation. */
+      token: {},
+      /** Currently mounted text sources by owner-local Block ID; unmount removes the source. */
+      fields: new Map(),
+    });
     return views.mount(lease, ref, element);
   }
   /** Capture the current revision, directed scalar selection and pointer hit. A context menu
    * may reuse the pre-pointer selection only for the same pointer and revision. */
   function captureSource(source, eventData) {
-    const { s: surfacePort, mount } = source;
+    const { surfacePort, mount } = source;
     const bookmark = eventData?.type === 'contextmenu' && pointerSelections.get(source);
     pointerSelections.delete(source);
     const held =
@@ -172,16 +186,17 @@ export function interactionLab(notice) {
       invocation: captureInvocation(mount.lease, source.ref, input, surfacePort.signal),
     };
   }
+  /** Restore the captured directed scalar selection, or a committed bookmark, in a still-mounted field. Return false if its occurrence has gone away. */
   function restoreSourceFocus(source, input, focus) {
     const field = source.mount.fields.get(focus?.id ?? source.ref.id);
-    field?.s.restore(focus?.anchor ?? input.anchor, focus?.head ?? input.head);
+    field?.surfacePort.restore(focus?.anchor ?? input.anchor, focus?.head ?? input.head);
     return !!field;
   }
   /** Restore an edit receipt’s focus when the destination still exists. Report a focus
    * projection failure separately from the already accepted writer revision. */
   function restoreAfterCommit(source, capture, receipt) {
     try {
-      if (!restoreSourceFocus(source, capture.input, receipt.focus) && source.s.editor) {
+      if (!restoreSourceFocus(source, capture.input, receipt.focus) && source.surfacePort.editor) {
         throw Error('The focus target is no longer mounted.');
       }
     } catch (error) {
@@ -195,7 +210,10 @@ export function interactionLab(notice) {
     if (receipt instanceof Promise) {
       void receipt
         .then((value) => {
-          if (!source.s.signal.aborted && document.activeElement === source.s.element) {
+          if (
+            !source.surfacePort.signal.aborted &&
+            document.activeElement === source.surfacePort.element
+          ) {
             restoreAfterCommit(source, capture, value);
           }
         })
@@ -208,7 +226,7 @@ export function interactionLab(notice) {
   // gesture asks the Document for contextual command information.
   function bindCommand(key, command, applicable = () => true) {
     return gateway.bind(key, ({ event, source }) => {
-      if (!source || !applicable(source) || !source.s.selection()) {
+      if (!source || !applicable(source) || !source.surfacePort.selection()) {
         return 'delegate';
       }
       const capture = captureSource(source, event);
@@ -235,13 +253,13 @@ export function interactionLab(notice) {
   bindCommand('Tab', 'list/indent@1');
   bindCommand('Shift+Tab', 'list/outdent@1');
   bindCommand('Enter', 'list/split@1');
-  bindCommand('Backspace', 'list/boundary@1', ({ s: surfacePort }) => {
+  bindCommand('Backspace', 'list/boundary@1', ({ surfacePort }) => {
     const selection = surfacePort.selection();
     return selection?.head === 0 && selection.anchor === 0;
   });
 
   for (const key of ['slash', 'menu', 'tool']) {
-    /** A modal panel owns its navigation and acceptance keys. IME keycode 229 remains native;
+    /** Route panel input to local navigation, acceptance or closure. IME keycode 229 remains native;
      * save shortcuts delegate to the desktop and a tool context menu enters its child mode. */
     gateway.register(key, ({ event, gesture }, panel) => {
       if (key === 'tool' && gesture === 'contextmenu') {
@@ -292,7 +310,7 @@ export function interactionLab(notice) {
    * occurrence-owned UI and close any prior popup for that source. The mode end callback
    * releases asynchronous work and decides whether focus may return. */
   function openPanel(kind, source, event) {
-    const { s: surfacePort, mount } = source;
+    const { surfacePort, mount } = source;
     const lease = mount.lease;
     const capture = captureSource(source, event);
     const previousFocus = document.activeElement;
@@ -480,7 +498,7 @@ export function interactionLab(notice) {
         try {
           const term = kind === 'slash' ? field.value.trim().split(/\s+/)[0] : '';
           const commands = capture.invocation.discover({ modality: kind, query: term });
-          setRows(commandRows(commands));
+          setRows(expandDiscoveredCommandRows(commands));
         } catch (error) {
           setRows([]);
           setMessage(error.message);
@@ -531,7 +549,7 @@ export function interactionLab(notice) {
           if (!current || current.status !== 'available') {
             throw Error(current?.status ?? 'Command exposure withdrawn');
           }
-          const args = commandArguments(row, field?.value);
+          const args = resolveCommandArguments(row, field?.value);
           let receipt = capture.invocation.invoke(row.key, args, capture.origin);
           let restoreFocus = true;
           if (receipt instanceof Promise) {
@@ -644,7 +662,7 @@ export function interactionLab(notice) {
     if (!source) {
       return 'delegate';
     }
-    const selection = source.s.selection();
+    const selection = source.surfacePort.selection();
     if (selection?.head !== 0 || selection.anchor !== 0) {
       return 'delegate';
     }
@@ -683,26 +701,26 @@ export function interactionLab(notice) {
         source = blockSources.get(node);
       }
     }
-    if (event.isComposing || event.keyCode === 229 || source?.s.composing?.()) {
+    if (event.isComposing || event.keyCode === 229 || source?.surfacePort.composing?.()) {
       return;
     }
     if (source && event.type === 'pointerdown') {
       pointerSelections.delete(source);
       if (event.button === 2 || (event.button === 0 && event.ctrlKey)) {
         pointerSelections.set(source, {
-          selection: source.s.selection(),
+          selection: source.surfacePort.selection(),
           revision: source.mount.lease.revision,
           pointer: event.pointerId,
         });
       }
     }
-    const key = gestureOf(event);
+    const key = classifyPhysicalGesture(event);
     try {
       const disposition = gateway.route({ gesture: key, event, source }, panel ?? source, () => {
         if (!source || event.type !== 'keydown') {
           return 'delegate';
         }
-        source.s.keydown(event);
+        source.surfacePort.keydown(event);
         return event.defaultPrevented ? 'consume' : 'native';
       });
       if (disposition === 'consume' || disposition === 'suppress') {
@@ -731,13 +749,16 @@ export function interactionLab(notice) {
   }
   return {
     gateway,
-    surface,
-    block,
-    mount,
+    surface: registerTextSurface,
+    block: registerBlockMenuSource,
+    mount: mountInteractionOccurrence,
     bindCommand,
     keyScope: (occurrence) => mountsByOccurrence.get(occurrence).token,
-    restoreFocus(occurrence, b) {
-      mountsByOccurrence.get(occurrence)?.fields.get(b.id)?.s.restore(b.anchor, b.head);
+    restoreFocus(occurrence, bookmark) {
+      mountsByOccurrence
+        .get(occurrence)
+        ?.fields.get(bookmark.id)
+        ?.surfacePort.restore(bookmark.anchor, bookmark.head);
     },
     dispose() {
       for (const p of popups) {

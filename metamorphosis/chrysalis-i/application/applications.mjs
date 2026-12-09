@@ -5,9 +5,9 @@
  * belongs to that lease until explicitly unmounted or the resource closes.
  *
  * Glossary
- * Definition — reusable application starter keyed by a versioned name.
- * Session — running application ID bound to one resource lease.
- * Mount — one presentation attached to a host surface.
+ * [Definition](../../ontology/glossary.md#term-definition) — reusable application starter keyed by a versioned name.
+ * [Session](../../ontology/glossary.md#term-session) — running application ID bound to one resource lease.
+ * [Mount](../../ontology/glossary.md#term-mount) — one presentation attached to a host surface.
  */
 import { refusal } from './commands.mjs';
 
@@ -20,7 +20,7 @@ export function applicationRegistry() {
   const startersByKey = new Map();
   /** @type {import('./index.mjs').Applications<H>} */
   const registry = {
-    /** Require a unique nonempty definition key and a callable starter. Multiple runtime
+    /** Register the starter under a unique, nonempty application definition key. Multiple runtime
      * sessions may start from a single registration. */
     register(key, start) {
       if (
@@ -33,7 +33,7 @@ export function applicationRegistry() {
       }
       startersByKey.set(key, start);
     },
-    /** Resolve the definition before allocating a session. A rejected provider promise
+    /** Start the named application and return a session owning its resource lease. A rejected provider promise
      * propagates to the caller without publishing a session. */
     async start(key, config) {
       const startApplication = startersByKey.get(key);
@@ -59,8 +59,7 @@ export function applicationRegistry() {
         close(options) {
           resource.close(options);
         },
-        /** Recheck liveness after calling the presenter because it may close the resource
-         * synchronously. A successful mount returns an idempotent release. */
+        /** Mount one presentation of the session’s target and return its idempotent release. Recheck liveness after the presenter returns because it can close the resource synchronously. */
         mount(surface, target = resource.target) {
           if (resource.closed) {
             throw refusal('disposed', 'Application is closed');
@@ -72,10 +71,10 @@ export function applicationRegistry() {
             throw refusal('disposed', 'Application closed during mount');
           }
           let mounted = true;
-          const unregisterClose = resource.onClose(unmount);
+          const unregisterClose = resource.onClose(unmountPresentedResource);
           /** Detach the lease listener before running provider cleanup, which may itself close the
            * lease. */
-          function unmount() {
+          function unmountPresentedResource() {
             if (!mounted) {
               return;
             }
@@ -83,7 +82,7 @@ export function applicationRegistry() {
             unregisterClose();
             disposeSurface();
           }
-          return unmount;
+          return unmountPresentedResource;
         },
       };
       return Object.freeze(session);

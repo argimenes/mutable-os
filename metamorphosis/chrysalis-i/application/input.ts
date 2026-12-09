@@ -5,34 +5,49 @@
  * provider.
  *
  * Glossary
- * Packet — one translated gesture.
- * Scope — owner identity for a modal stack, with null denoting the global stack.
- * Frame — an entered mode and its cleanup.
- * Disposition — a synchronous routing result.
- * Lookup lifetime — shared abort signal for request, provider and scope.
+ * [Packet](../../ontology/glossary.md#term-packet) — one translated gesture.
+ * [Scope](../../ontology/glossary.md#term-input-scope) — owner identity for a modal stack, with null denoting the global stack.
+ * [Frame](../../ontology/glossary.md#term-input-frame) — an entered mode and its cleanup.
+ * [Disposition](../../ontology/glossary.md#term-disposition) — a synchronous routing result.
+ * [Lookup lifetime](../../ontology/glossary.md#term-lookup-lifetime) — shared abort signal for request, provider and scope.
  */
 /** Delegate continues routing. Native leaves browser handling intact, suppress blocks the
  * browser, and consume means the handler acted. The physical adapter applies the decision. */
 export type Disposition = 'delegate' | 'native' | 'suppress' | 'consume';
-export interface InputGateway<P extends { gesture: string }, S> {
+export interface InputGateway<
+  P extends {
+    /** Adapter-normalised physical gesture that selects eligible bindings for this packet. */
+    gesture: string;
+  },
+  S,
+> {
+  /** Install a gesture handler at the requested priority and return its withdrawal. Equal priorities keep registration order. */
   bind(key: string, callback: (packet: P, scope: S) => Disposition, priority?: number): () => void;
+  /** Install the handler for one named mode. Withdrawal closes every entered frame of this provider. */
   register<C>(key: string, callback: (packet: P, context: C) => Disposition): () => void;
+  /** Push an instance of a registered mode in the supplied scope. Null selects the global scope. The returned close also unwinds descendants. */
   enter<C>(
     scope: S | null,
     key: string,
     context: C,
     ended?: (reason: string) => void,
   ): (reason?: string) => void;
+  /** Synchronously offer a packet to global and local modes, bindings and fallback until a participant claims it. */
   route(packet: P, scope: S, fallback?: (packet: P, scope: S) => Disposition): Disposition;
 }
 export interface LookupRegistry<C> {
+  /** Bind a named query provider to its registration lifetime. Withdrawal aborts the provider’s outstanding work. */
   register(
     key: string,
     lookup: (query: string, signal: AbortSignal) => Promise<readonly C[]>,
   ): () => void;
+  /** Copy the currently registered provider keys for enumeration by a host. */
   keys(): string[];
+  /** Create a search session tied to the supplied occurrence signal with at most one current request. */
   session(signal: AbortSignal): {
+    /** Abort this session’s current request and remove its provider-withdrawal listener. */
     cancel(): void;
+    /** Replace any previous query. Publish detached results with their validity signal, or deliver a current failure through the error callback. */
     search(
       key: string,
       query: string,
@@ -43,20 +58,26 @@ export interface LookupRegistry<C> {
 }
 type Release = (reason: string) => void;
 interface Mode<P> {
+  /** Synchronous packet handler shared by frames entered under this provider key. */
   handle(packet: P, context: unknown): Disposition;
+  /** Set of outstanding frame closures. Provider withdrawal drains these instances across all scopes. */
   instances: Set<Release>;
 }
 /** One entered mode. close detaches the stack entry and younger siblings; end is the owner
  * callback invoked after detachment. */
 interface Frame<P> {
+  /** Registered mode that processes packets for this active stack entry. */
   provider: Mode<P>;
+  /** Per-entry value passed to the shared mode handler. */
   context: unknown;
+  /** Detach this entry and younger entries from the stack before notifying their owners. */
   close: Release;
+  /** Notify the owner why this entry ended, after it has been detached. */
   end: Release;
 }
 /** Call every release even if one participant throws. Surface all cleanup failures after
  * the stack has been unwound. */
-function releaseAll(releases: readonly Release[], reason: string) {
+function releaseAllModeFrames(releases: readonly Release[], reason: string) {
   const failures: unknown[] = [];
   for (const release of releases) {
     try {
@@ -71,13 +92,32 @@ function releaseAll(releases: readonly Release[], reason: string) {
 }
 // A packet is already translated by a physical adapter. Routing and browser
 // disposition are synchronous. An owning scope can host a stack of nested modes.
-export function inputGateway<P extends { gesture: string }, S = object>(): InputGateway<P, S> {
-  const bindings = new Map<string, { handle: (p: P, s: S) => Disposition; priority: number }[]>();
+/** Create a synchronous router for this host. Each mode frame, gesture binding and registration has its own release handle. */
+export function inputGateway<
+  P extends {
+    /** Normalised physical gesture used to look up bindings after modes delegate. */
+    gesture: string;
+  },
+  S = object,
+>(): InputGateway<P, S> {
+  const bindings = new Map<
+    string,
+    {
+      /** Synchronous gesture callback returning control of the physical event to the adapter. */
+      handle: (p: P, s: S) => Disposition;
+      /** Ordering weight among bindings for this gesture; larger values run first. */
+      priority: number;
+    }[]
+  >();
   const modesByKey = new Map<string, Mode<P>>();
   const framesByScope = new Map<S | null, Frame<P>[]>();
   /** Insert the binding in descending priority and return an identity-specific withdrawal.
    * Equal priorities preserve registration order. */
-  function bind(gesture: string, handle: (p: P, s: S) => Disposition, priority = 0) {
+  function registerGestureBinding(
+    gesture: string,
+    handle: (p: P, s: S) => Disposition,
+    priority = 0,
+  ) {
     const entries = bindings.get(gesture) ?? [];
     const entry = { handle, priority };
     entries.push(entry);
@@ -95,7 +135,7 @@ export function inputGateway<P extends { gesture: string }, S = object>(): Input
   }
   /** Register one modal provider. Its withdrawal closes all active entries, including entries
    * in other scopes. */
-  function register<C>(key: string, handle: (p: P, c: C) => Disposition) {
+  function registerModeProvider<C>(key: string, handle: (p: P, c: C) => Disposition) {
     if (modesByKey.has(key)) {
       throw Error('Duplicate input mode');
     }
@@ -106,12 +146,12 @@ export function inputGateway<P extends { gesture: string }, S = object>(): Input
         return;
       }
       modesByKey.delete(key);
-      releaseAll([...openFrames], 'withdrawn');
+      releaseAllModeFrames([...openFrames], 'withdrawn');
     };
   }
   /** Push a frame above this scope’s current mode. Closing a parent unwinds its descendants
    * newest first, then calls its own end callback. */
-  function enter<C>(
+  function pushModeFrame<C>(
     scope: S | null,
     key: string,
     context: C,
@@ -122,12 +162,12 @@ export function inputGateway<P extends { gesture: string }, S = object>(): Input
       throw Error('Unknown input mode');
     }
     const stack = framesByScope.get(scope) ?? [];
-    const frame = { provider, context, close, end: ended };
+    const frame = { provider, context, close: closeFrameAndDescendants, end: ended };
     stack.push(frame);
     framesByScope.set(scope, stack);
     /** Detach this frame and every younger frame before invoking their end callbacks. Closing
      * again becomes a no-op, including reentrant provider withdrawal. */
-    function close(reason = 'complete') {
+    function closeFrameAndDescendants(reason = 'complete') {
       const frameIndex = stack.indexOf(frame);
       if (frameIndex < 0) {
         return;
@@ -136,17 +176,17 @@ export function inputGateway<P extends { gesture: string }, S = object>(): Input
       if (!stack.length) {
         framesByScope.delete(scope);
       }
-      frame.provider.instances.delete(close);
+      frame.provider.instances.delete(closeFrameAndDescendants);
       // Detach the stack before callbacks, including reentrant withdrawal.
       const releases = children.map((child) => () => {
         if (child.provider.instances.delete(child.close)) {
           child.end('parent closed');
         }
       });
-      releaseAll([...releases, ended], reason);
+      releaseAllModeFrames([...releases, ended], reason);
     }
-    provider.instances.add(close);
-    return close;
+    provider.instances.add(closeFrameAndDescendants);
+    return closeFrameAndDescendants;
   }
   function requireDisposition(result: Disposition) {
     if (!['delegate', 'native', 'consume', 'suppress'].includes(result)) {
@@ -156,7 +196,7 @@ export function inputGateway<P extends { gesture: string }, S = object>(): Input
   }
   /** Route a packet through the top global frame, top local frame, gesture bindings and
    * fallback. Delegation never reactivates a suspended parent. */
-  function route(packet: P, scope: S, fallback?: (p: P, s: S) => Disposition) {
+  function routeInputPacket(packet: P, scope: S, fallback?: (p: P, s: S) => Disposition) {
     // First decisive participant owns this packet. A suspended parent stays
     // on its stack but receives no fallback when its child delegates.
     const globalFrame = framesByScope.get(null)?.at(-1);
@@ -181,7 +221,12 @@ export function inputGateway<P extends { gesture: string }, S = object>(): Input
     }
     return fallback ? requireDisposition(fallback(packet, scope)) : 'delegate';
   }
-  return Object.freeze({ route, bind, register, enter });
+  return Object.freeze({
+    route: routeInputPacket,
+    bind: registerGestureBinding,
+    register: registerModeProvider,
+    enter: pushModeFrame,
+  });
 }
 
 /** Each session has at most one active search. Provider withdrawal, a newer query or scope
@@ -189,7 +234,12 @@ export function inputGateway<P extends { gesture: string }, S = object>(): Input
 export function lookupRegistry<C>(): LookupRegistry<C> {
   const providers = new Map<
     string,
-    { lifetime: AbortController; lookup: (q: string, s: AbortSignal) => Promise<readonly C[]> }
+    {
+      /** Registration-owned cancellation source; withdrawal also invalidates retained query results. */
+      lifetime: AbortController;
+      /** Asynchronous provider invoked with query text and a signal combining request, scope and registration lifetimes. */
+      lookup: (q: string, s: AbortSignal) => Promise<readonly C[]>;
+    }
   >();
   return {
     /** Bind a provider function to its own lifetime. Withdrawal aborts results produced under
@@ -217,18 +267,18 @@ export function lookupRegistry<C>(): LookupRegistry<C> {
       let detachProviderListener = () => {};
       /** Remove the provider-withdrawal listener before aborting the current lookup, which can
        * trigger other synchronous cleanup. */
-      function cancel() {
+      function cancelPendingLookup() {
         detachProviderListener();
         activeRequest?.abort();
         activeRequest = undefined;
       }
-      signal.addEventListener('abort', cancel, { once: true });
+      signal.addEventListener('abort', cancelPendingLookup, { once: true });
       return {
-        cancel,
+        cancel: cancelPendingLookup,
         /** Cancel the prior query before invoking the selected provider. Publish detached results
          * with their lifetime only if all three cancellation sources remain live. */
         async search(key, query, publish, failed) {
-          cancel();
+          cancelPendingLookup();
           const provider = providers.get(key);
           if (signal.aborted) {
             return;
@@ -245,13 +295,15 @@ export function lookupRegistry<C>(): LookupRegistry<C> {
             signal,
             provider.lifetime.signal,
           ]);
-          function withdrawn() {
-            cancel();
+          function rejectWithdrawnProviderLookup() {
+            cancelPendingLookup();
             failed(Error('Lookup provider withdrawn'));
           }
-          provider.lifetime.signal.addEventListener('abort', withdrawn, { once: true });
+          provider.lifetime.signal.addEventListener('abort', rejectWithdrawnProviderLookup, {
+            once: true,
+          });
           detachProviderListener = () =>
-            provider.lifetime.signal.removeEventListener('abort', withdrawn);
+            provider.lifetime.signal.removeEventListener('abort', rejectWithdrawnProviderLookup);
           try {
             const result = await provider.lookup(query, lifetime);
             if (!lifetime.aborted) {

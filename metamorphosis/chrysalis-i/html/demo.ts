@@ -4,10 +4,10 @@
  * disposal handle and its own browser selection.
  *
  * Glossary
- * Trial graph — in-memory Workspace and Document joined through the Application.
- * Occurrence — one independently mounted editor for that graph.
- * Standoff — annotation ranges stored separately from text.
- * Persisted pagehide — page entering browser back/forward cache.
+ * [Trial graph](../../ontology/glossary.md#term-trial-graph) — in-memory Workspace and Document joined through the Application.
+ * [Occurrence](../../ontology/glossary.md#term-occurrence) — one independently mounted editor for that graph.
+ * [Standoff](../../ontology/glossary.md#term-standoff) — annotation ranges stored separately from text.
+ * [Persisted pagehide](../../ontology/glossary.md#term-persisted-pagehide) — page entering browser back/forward cache.
  */
 import { createRegistry, createRuntime } from '../index.ts';
 import { installFoundation, refs, trialGraph, types } from '../extensions/foundation.ts';
@@ -28,7 +28,7 @@ export function start(surface: HTMLElement) {
   const mountedOccurrences = new Set<() => void>();
   /** Attach one presentation to the shared runtime and remove its handle from the session
    * when manually closed. */
-  function mount(host: HTMLElement) {
+  function mountTrialSurface(host: HTMLElement) {
     const release = views.mount(runtime, refs.workspace, host);
     const close = () => {
       release();
@@ -37,11 +37,11 @@ export function start(surface: HTMLElement) {
     mountedOccurrences.add(close);
     return close;
   }
-  mount(surface);
+  mountTrialSurface(surface);
   return {
     editor,
     runtime,
-    mount,
+    mount: mountTrialSurface,
     dispose() {
       runtime.dispose();
       for (const close of mountedOccurrences) {

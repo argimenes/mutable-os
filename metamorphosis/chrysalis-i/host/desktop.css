@@ -1,12 +1,12 @@
 /* The local desktop Window shell, child presentations and transient interaction surfaces.
  *
  * Glossary
- * Desk — relative coordinate frame for Window panes.
- * Pane — absolutely positioned Window occurrence.
- * Flow — native editable text.
- * Composite — mounted Block containing role children.
- * Highlight — named DOM ranges painted without wrapping text.
- * Interaction panel — transient command or lookup dialog.
+ * [Desk](../../ontology/glossary.md#term-desk) — relative coordinate frame for Window panes.
+ * [Pane](../../ontology/glossary.md#term-window-pane) — absolutely positioned Window occurrence.
+ * [Flow](../../ontology/glossary.md#term-flow) — native editable text.
+ * [Composite](../../ontology/glossary.md#term-composite) — mounted Block containing role children.
+ * [Highlight](../../ontology/glossary.md#term-highlight) — named DOM ranges painted without wrapping text.
+ * [Interaction panel](../../ontology/glossary.md#term-interaction-panel) — transient command or lookup dialog.
  */
 :root {
   font:

@@ -5,10 +5,10 @@
  * role lists while preserving surviving mounted identities.
  *
  * Glossary
- * ViewPort — capabilities borrowed by one registered view.
- * Occurrence — one presentation of a semantic Block in a host surface.
- * Role — named relationship ordering the children to present.
- * Release phase — remove departed children before the mount phase adds their new occurrences.
+ * [ViewPort](../../ontology/glossary.md#term-view-port) — capabilities borrowed by one registered view.
+ * [Occurrence](../../ontology/glossary.md#term-occurrence) — one presentation of a semantic Block in a host surface.
+ * [Role](../../ontology/glossary.md#term-role) — named relationship ordering the children to present.
+ * [Release phase](../../ontology/glossary.md#term-release-phase) — remove departed children before the mount phase adds their new occurrences.
  */
 import type { MarkStyle } from './text-view.ts';
 import { mountNavigation, type Activate, type CaretTarget } from './navigation.ts';
@@ -25,27 +25,46 @@ import type {
 // The HTML host binds a registered type to its view. A view receives only its
 // own surface, text capability (on request), role traversal and disposal.
 export interface ViewPort {
+  /** DOM element into which this particular Block occurrence renders. */
   host: HTMLElement;
+  /** Root surface for this entire mounted occurrence tree, shared with descendant presenters. */
   occurrence: HTMLElement;
+  /** Semantic Block presented by this port, qualified by owner. */
   readonly ref: Ref;
+  /** Read the Block’s immutable provider configuration while the occurrence is live. */
   settings(): Readonly<Record<string, unknown>>;
+  /** Get ordered children in one declared role for this occurrence’s Block. */
   targets(role: string): readonly Ref[];
+  /** Mount the nominated current child under the supplied host and return its disposer. A structural release may also detach it. */
   mountChild(role: string, child: Ref, host: HTMLElement): () => void;
+  /** Register an occurrence-scoped callback after relationship changes have finished updating child roles. */
   onStructure(receive: () => void): void;
+  /** Request an authorised move into this Block’s role at the final zero-based sibling position. */
   moveChild(role: string, child: Ref, index: number): void;
+  /** Focus broker for this mount, absent if the host supplied no navigation solver. */
   navigation?: {
+    /** Resolve a boundary-navigation intent from this Block’s current scalar gap. True means claimed. */
     move(intent: NavigationIntent, gap: number): boolean;
     /** Enter an immediate owned child using its registered entry policy. */
     enter(child: Ref): boolean;
+    /** Offer a logical forward or backward transition from this composite to its enclosing domain. */
     leave(advance: boolean): boolean;
+    /** Record this Block’s caret at a scalar gap for revision-checked re-entry. */
     remember(gap: number): void;
+    /** Register the occurrence’s caret receiver and release it on unmount. */
     target(target: CaretTarget): void;
+    /** Register the hook that activates a child presentation before a pending transfer sets focus. */
     gate(activate: Activate): void;
   };
+  /** Read the styles installed by the host for use with this Block’s Property presentation. */
   markStyles(): readonly MarkStyle[];
+  /** Dispose this stale surface and report a presentation failure after a committed change. */
   invalidate(reason: unknown): void;
+  /** Present and reconcile this role’s ordered child occurrences under a host element. */
   children(role: string, host: HTMLElement): void;
+  /** Get or create an occurrence-checked text editor port for this Block. */
   editor(): Editor;
+  /** Attach cleanup to this particular Block occurrence. */
   onClose(dispose: () => void): void;
 }
 type View = (port: ViewPort) => void;
@@ -80,8 +99,11 @@ export function createViews(
     mount(
       runtime: Pick<Runtime, 'editor' | 'targets' | 'type'> &
         Partial<Pick<Runtime, 'parent' | 'settings' | 'subscribeStructure'>> & {
+          /** Optional owner lifetime hook. The returned unregister releases the mount’s callback. */
           onClose?(dispose: () => void): () => void;
+          /** Optional owner revision for remembering and revalidating navigation carets. */
           readonly revision?: number;
+          /** Optional structural writer for moving a child into the parent’s role at its final index. */
           moveChild?(parent: Ref, role: string, child: Ref, index: number): void;
         },
       root: Ref,
@@ -95,7 +117,7 @@ export function createViews(
       }
       const graph = runtime as Topology;
       const navigationSession =
-        solver && mountNavigation(graph, solver(graph, root), surface, invalidateSurface);
+        solver && mountNavigation(graph, solver(graph, root), surface, disposeFailedSurface);
       if (navigationSession) {
         cleanups.add(navigationSession.dispose);
       }
@@ -150,7 +172,7 @@ export function createViews(
         };
         /** Allocate a child-labelled wrapper for an explicitly presented child. The caller receives
          * ownership of its detachment. */
-        function attachChildWrapper(child: Ref, element: HTMLElement) {
+        function mountChildInNewWrapper(child: Ref, element: HTMLElement) {
           const wrapper = host.ownerDocument.createElement('div');
           wrapper.dataset.block = child.id;
           element.append(wrapper);
@@ -168,7 +190,9 @@ export function createViews(
         type RoleListener = (change: RelationshipChange) => void;
         let structure:
           | {
+              /** Per-role callbacks reconciling changed child sequences in this parent occurrence. */
               roles: Map<string, Set<RoleListener>>;
+              /** Occurrence callbacks notified after the relationship’s release and mount handling. */
               observers: Set<() => void>;
             }
           | undefined;
@@ -214,7 +238,7 @@ export function createViews(
                     fn();
                   }
                 },
-                invalidateSurface,
+                disposeFailedSurface,
               ),
             );
           }
@@ -287,7 +311,7 @@ export function createViews(
             if (!targets(role).some((r) => r.id === child.id && r.owner === child.owner)) {
               throw Error('Child outside declared role');
             }
-            const releaseChild = attachChildWrapper(child, element);
+            const releaseChild = mountChildInNewWrapper(child, element);
             if (!runtime.subscribeStructure) {
               return releaseChild;
             }
@@ -315,18 +339,18 @@ export function createViews(
           markStyles: () => [...styles.values()],
           invalidate: (reason) => {
             if (mounted) {
-              invalidateSurface(reason);
+              disposeFailedSurface(reason);
             }
           },
           /** Create one occurrence-checked editor lazily. The runtime retains authoritative
            * text and history when this occurrence unmounts. */
           editor: () => {
             requireMounted();
-            return (cachedEditor ??= editorForOccurrence(
+            return (cachedEditor ??= createOccurrenceEditorPort(
               runtime.editor(ref),
               requireMounted,
               onClose,
-              invalidateSurface,
+              disposeFailedSurface,
               dispose,
             ));
           },
@@ -344,7 +368,15 @@ export function createViews(
             }
             const roleEnd = element.ownerDocument.createComment(role);
             element.append(roleEnd);
-            const mountedChildren = new Map<string, { element: HTMLElement; off: () => void }>();
+            const mountedChildren = new Map<
+              string,
+              {
+                /** Wrapper retained for the child across sibling reordering in this mounted role. */
+                element: HTMLElement;
+                /** Disposer for this child’s occurrence tree, called when it leaves the displayed role. */
+                releaseOccurrence: () => void;
+              }
+            >();
             /** Reconcile one role in its runtime order. Release departing children first; in the mount
              * phase reuse retained wrappers and insert missing ones backwards from the role-end
              * sentinel. */
@@ -353,7 +385,7 @@ export function createViews(
               const next = new Set(children.map((r) => JSON.stringify([r.owner, r.id])));
               for (const [id, item] of mountedChildren) {
                 if (!next.has(id)) {
-                  item.off();
+                  item.releaseOccurrence();
                   item.element.remove();
                   mountedChildren.delete(id);
                 }
@@ -373,7 +405,7 @@ export function createViews(
                   element.append(wrapper);
                   item = {
                     element: wrapper,
-                    off: mount(child, wrapper, childAncestors, occurrenceCleanups),
+                    releaseOccurrence: mount(child, wrapper, childAncestors, occurrenceCleanups),
                   };
                   mountedChildren.set(identity, item);
                 }
@@ -416,7 +448,7 @@ export function createViews(
       }
       /** A failed projection may be stale despite a committed Document revision. Dispose it and
        * show a recovery notice even if a cleanup fails. */
-      function invalidateSurface(reason: unknown) {
+      function disposeFailedSurface(reason: unknown) {
         if (!live) {
           return;
         }
@@ -461,7 +493,8 @@ export function createViews(
 
 // A captured command or subscription expires with its originating view.
 // Read methods expose immutable values from the resident owner.
-function editorForOccurrence(
+/** Wrap a canonical text editor for one occurrence. Every read and dispatch checks the mount lifetime, and subscriptions release automatically when the occurrence closes. */
+function createOccurrenceEditorPort(
   editor: Editor,
   requireMounted: () => void,
   onClose: (cleanup: () => void) => () => void,
@@ -491,11 +524,11 @@ function editorForOccurrence(
   }
   /** Attach a writer unsubscribe callback to this occurrence and allow the consumer to
    * release it early. */
-  function trackSubscription(off: () => void) {
-    const forget = onClose(off);
+  function trackOccurrenceSubscription(unsubscribeFromWriter: () => void) {
+    const unregisterCleanup = onClose(unsubscribeFromWriter);
     return () => {
-      forget();
-      off();
+      unregisterCleanup();
+      unsubscribeFromWriter();
     };
   }
   return Object.freeze<Editor>({
@@ -558,13 +591,13 @@ function editorForOccurrence(
     },
     subscribe(fn, closed, fail) {
       requireMounted();
-      return trackSubscription(
+      return trackOccurrenceSubscription(
         editor.subscribe(fn, onOwnerClosed(closed), onProjectionFailure(fail)),
       );
     },
     subscribeOwner(field, fn, closed, fail) {
       requireMounted();
-      return trackSubscription(
+      return trackOccurrenceSubscription(
         editor.subscribeOwner(field, fn, onOwnerClosed(closed), onProjectionFailure(fail)),
       );
     },

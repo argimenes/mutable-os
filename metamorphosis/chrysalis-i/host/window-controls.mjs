@@ -4,10 +4,10 @@
  * placement; capture loss, Escape or blur restores the original rectangle.
  *
  * Glossary
- * Preview bounds — temporary rectangle in desktop CSS pixels.
- * Commit — transfer the accepted rectangle to Workspace state.
- * Pointer capture — browser routing of subsequent events back to the drag handle.
- * Modal choice — value of the button that closed the native dialog.
+ * [Preview bounds](../../ontology/glossary.md#term-preview-bounds) — temporary rectangle in desktop CSS pixels.
+ * [Commit](../../ontology/glossary.md#term-commit) — transfer the accepted rectangle to Workspace state.
+ * [Pointer capture](../../ontology/glossary.md#term-pointer-capture) — browser routing of subsequent events back to the drag handle.
+ * [Modal choice](../../ontology/glossary.md#term-modal-choice) — value of the button that closed the native dialog.
  */
 /** Mount a native modal form. Resolve with the chosen button value and trimmed text on
  * close, then remove the dialog. */
@@ -52,6 +52,7 @@ export async function filename(label, initial) {
   const answer = await dialog(label, ['Continue', 'Cancel'], initial);
   return answer.choice === 'Continue' && answer.value;
 }
+/** Apply Workspace bounds to the pane in desktop CSS pixels and set its stacking order. This updates presentation only. */
 export function styleBounds(pane, bounds) {
   Object.assign(pane.style, {
     left: bounds.x + 'px',
@@ -77,9 +78,9 @@ export function gesture(handle, pane, readBounds, commit, resize, captureEscape)
     const events = new AbortController();
     const options = { signal: events.signal };
     handle.setPointerCapture(pointerId);
-    /** Calculate from the original rectangle and pointer delta. The desktop limits the minimum
+    /** Preview the current drag or resize in the pane, using the original rectangle and viewport-pixel pointer delta. The desktop limits the minimum
      * preview size to 260 × 180 CSS pixels and keeps the origin on the desk. */
-    function previewPointerPosition(event) {
+    function previewWindowBoundsAtPointer(event) {
       if (event.pointerId !== pointerId) {
         return;
       }
@@ -111,12 +112,12 @@ export function gesture(handle, pane, readBounds, commit, resize, captureEscape)
         styleBounds(pane, initialBounds);
       }
     }
-    handle.addEventListener('pointermove', previewPointerPosition, options);
+    handle.addEventListener('pointermove', previewWindowBoundsAtPointer, options);
     handle.addEventListener(
       'pointerup',
       (event) => {
         if (event.pointerId === pointerId) {
-          previewPointerPosition(event);
+          previewWindowBoundsAtPointer(event);
           finishGesture(true);
         }
       },

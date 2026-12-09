@@ -5,40 +5,71 @@
  * inspector band participate in ordinary typing.
  *
  * Glossary
- * Mark — one semantic annotation range in Block-local scalar gaps.
- * Highlight — named browser set of DOM ranges in UTF-16 offsets.
- * Inspector — paged caption list for annotation IDs.
- * Preview — caller-owned temporary ranges.
- * Frame — one animation-frame repair of queued IDs.
+ * [Mark](../../ontology/glossary.md#term-property) — one semantic annotation range in Block-local scalar gaps.
+ * [Highlight](../../ontology/glossary.md#term-highlight) — named browser set of DOM ranges in UTF-16 offsets.
+ * [Inspector](../../ontology/glossary.md#term-inspector) — paged caption list for annotation IDs.
+ * [Preview](../../ontology/glossary.md#term-preview) — caller-owned temporary ranges.
+ * [Frame](../../ontology/glossary.md#term-animation-frame) — one animation-frame repair of queued IDs.
  */
 import type { AnnotationType, Mark } from '../sdk.ts';
 import type { ViewPort } from './views.ts';
-import { inspector } from './inspector.ts';
-import { bindInput } from './gateway.ts';
+import { inspector as mountRangeInspector } from './inspector.ts';
+import { bindInput as bindNativeEditingGateway } from './gateway.ts';
 
 export interface MarkStyle {
+  /** Annotation definition whose key selects this presentation style. */
   type: AnnotationType;
+  /** CSS Custom Highlight registry name shared by ranges of this style. */
   highlight: string;
 }
 /** Host access to one mounted editor. Selection, restore and preview use Block-local scalar
  * gaps. hit accepts viewport CSS pixels. signal expires all occurrence-owned interactions. */
 export interface TextSurface {
+  /** Editable DOM surface from which native input and viewport hit testing originate. */
   element: HTMLElement;
+  /** Mount-root element distinguishing this presentation from other views of the same Block. */
   occurrence: HTMLElement;
+  /** Occurrence-checked port into the canonical text Block and its owner. */
   editor: ReturnType<ViewPort['editor']>;
+  /** Mount-owned lifetime signal; abort invalidates captured interaction sources. */
   signal: AbortSignal;
-  selection(): { anchor: number; head: number } | undefined;
+  /** Read directed scalar endpoints for this occurrence, or undefined if no current selection can be recovered. */
+  selection():
+    | {
+        /** Fixed Block-local scalar gap in the directed selection. */
+        anchor: number;
+        /** Moving Block-local scalar gap, which may precede the anchor. */
+        head: number;
+      }
+    | undefined;
+  /** Convert a viewport point in CSS pixels into a Block-local scalar gap; undefined when the point is outside this text. */
   hit(x: number, y: number): number | undefined;
+  /** Focus this occurrence and restore the supplied directed scalar gaps, clamped to the current text length. */
   restore(anchor: number, head: number): void;
-  preview(scalarRanges: readonly { start: number; end: number }[]): () => void;
+  /** Add temporary CSS Highlight ranges for these scalar intervals. Return the cleanup for just this preview. */
+  preview(
+    scalarRanges: readonly {
+      /** Inclusive start scalar gap of this temporary interval. */
+      start: number;
+      /** Exclusive end scalar gap of this temporary interval. */
+      end: number;
+    }[],
+  ): () => void;
+  /** True while native IME owns a provisional draft in this occurrence. */
   composing(): boolean;
+  /** Offer a physical keyboard event to the occurrence’s native editing gateway. */
   keydown(event: KeyboardEvent): void;
 }
 export interface TextViewOptions {
+  /** Return the opaque history and input scope for this mount root. */
   keyScope?(occurrence: HTMLElement): object;
+  /** Restore a structural bookmark through this occurrence’s host after history replay. */
   restoreFocus?(occurrence: HTMLElement, bookmark: import('../sdk.ts').FocusBookmark): void;
+  /** Receive the mounted input adapter so the host can register scoped gestures and menus. */
   surface?(surface: TextSurface): void;
+  /** Owner dirty/history indicators are displayed unless this option is false. */
   showOwnerStatus?: boolean;
+  /** Optional plain-text clipboard adapter for asynchronous native clipboard operations. */
   clipboard?: Pick<Clipboard, 'readText' | 'writeText'>;
 }
 /** Install editing, highlights and inspector for this port. Read the whole Block once on
@@ -63,8 +94,16 @@ export function mountText(
   const status = article.querySelector('output')!;
   const events = new AbortController();
   const styleByType = new Map(styles.map((style) => [style.type.key, style]));
-  const rangeInspector = inspector(list, editor, styleByType, events.signal);
-  const highlightsByMark = new Map<number, { range: Range; group: Highlight }>();
+  const rangeInspector = mountRangeInspector(list, editor, styleByType, events.signal);
+  const highlightsByMark = new Map<
+    number,
+    {
+      /** Live browser Range tracking this mark inside this occurrence’s Text node. */
+      range: Range;
+      /** Shared CSS Highlight that contains this occurrence’s Range. */
+      group: Highlight;
+    }
+  >();
   const pendingMarkIds = new Set<number>();
   const membershipChanges = new Set<number>();
   let frame: number | undefined;
@@ -78,7 +117,7 @@ export function mountText(
   }
   /** Maintain one live DOM Range for the mark ID in its shared style group. Convert current
    * scalar endpoints to native offsets and write only changed endpoints. */
-  function projectMark(mark: Mark) {
+  function reconcileMarkHighlight(mark: Mark) {
     let entry = highlightsByMark.get(mark.id);
     if (!entry) {
       const style = styleByType.get(mark.type);
@@ -107,7 +146,7 @@ export function mountText(
   }
   /** Recreate all known ranges and inspector membership after mount or native projection
    * recovery. Normal committed typing uses the incremental subscriber below. */
-  function rebuildProjection() {
+  function rebuildHighlightsAndInspector() {
     pendingMarkIds.clear();
     membershipChanges.clear();
     for (const id of highlightsByMark.keys()) {
@@ -115,14 +154,14 @@ export function mountText(
     }
     const marks = editor.marks();
     for (const mark of marks) {
-      projectMark(mark);
+      reconcileMarkHighlight(mark);
     }
     rangeInspector.reset(marks);
     captionsDirty = false;
   }
   // One frame repairs live DOM range endpoints and inspector membership.
   // The accepted text patch itself happens synchronously in input.apply.
-  function flushMarkChanges() {
+  function flushPendingMarkProjections() {
     frame = undefined;
     if (input.composing) {
       return;
@@ -131,7 +170,7 @@ export function mountText(
       // A later splice may have translated this ID since the frame was queued.
       const mark = editor.mark(id);
       if (mark) {
-        projectMark(mark);
+        reconcileMarkHighlight(mark);
       } else {
         removeHighlight(id);
       }
@@ -146,14 +185,14 @@ export function mountText(
     }
     captionsDirty = false;
   }
-  const input = bindInput(
+  const input = bindNativeEditingGateway(
     editableSurface,
     node,
     editor,
     (message) => {
       status.textContent = message;
     },
-    rebuildProjection,
+    rebuildHighlightsAndInspector,
     options.clipboard,
     port.navigation,
     !!options.keyScope,
@@ -211,7 +250,7 @@ export function mountText(
   });
   /** Keep focus in the passage during toolbar presses so the action reads its selection.
    * Report command refusals in the occurrence output. */
-  function button(label: string, action: () => void) {
+  function appendToolbarButton(label: string, action: () => void) {
     const el = document.createElement('button');
     el.textContent = label;
     el.addEventListener('mousedown', (e) => e.preventDefault(), { signal: events.signal });
@@ -245,16 +284,16 @@ export function mountText(
     { signal: events.signal },
   );
   for (const style of styles) {
-    button('Mark ' + style.type.label, () => {
-      const b = input.selected();
-      if (!b || b[0] === b[1]) {
+    appendToolbarButton('Mark ' + style.type.label, () => {
+      const selectionUtf16Range = input.selected();
+      if (!selectionUtf16Range || selectionUtf16Range[0] === selectionUtf16Range[1]) {
         throw Error('Select text in the passage first.');
       }
       editor.dispatch(
         {
           kind: 'annotate',
-          start: editor.scalarAt(b[0]),
-          end: editor.scalarAt(b[1]),
+          start: editor.scalarAt(selectionUtf16Range[0]),
+          end: editor.scalarAt(selectionUtf16Range[1]),
           type: style.type.key,
         },
         editor.revision,
@@ -262,10 +301,10 @@ export function mountText(
     });
   }
   for (const kind of ['undo', 'redo'] as const) {
-    button(kind === 'undo' ? 'Undo' : 'Redo', () => input.history(kind));
+    appendToolbarButton(kind === 'undo' ? 'Undo' : 'Redo', () => input.history(kind));
   }
-  rebuildProjection();
-  function renderOwnerStatus() {
+  rebuildHighlightsAndInspector();
+  function refreshHistoryAndDirtyIndicators() {
     status.textContent =
       'Revision ' + editor.revision + ' · ' + (editor.dirty ? 'Modified' : 'Unmodified');
   }
@@ -293,7 +332,7 @@ export function mountText(
     if ((pendingMarkIds.size || captionsDirty) && frame === undefined) {
       frame = requestAnimationFrame(() => {
         try {
-          flushMarkChanges();
+          flushPendingMarkProjections();
         } catch (reason) {
           port.invalidate(reason);
         }
@@ -301,9 +340,9 @@ export function mountText(
     }
   });
   if (options.showOwnerStatus !== false) {
-    renderOwnerStatus();
-    editor.subscribeOwner('revision', renderOwnerStatus);
-    editor.subscribeOwner('dirty', renderOwnerStatus);
+    refreshHistoryAndDirtyIndicators();
+    editor.subscribeOwner('revision', refreshHistoryAndDirtyIndicators);
+    editor.subscribeOwner('dirty', refreshHistoryAndDirtyIndicators);
   }
   /** Cancel pending visual work before releasing editor subscriptions, input listeners and
    * highlights. A highlight style group can also be in use by another occurrence. */

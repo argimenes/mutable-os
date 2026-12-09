@@ -5,18 +5,19 @@
  * the exact Document epoch and revision to revalidate later.
  *
  * Glossary
- * Invocation — versioned command request captured for one occurrence.
- * Occurrence — a mounted presentation identified by its lifetime signal.
- * Directed selection — anchor and head scalar gaps in the target Block.
- * Preparation lifetime — optional expiry of a lookup result.
+ * [Invocation](../../ontology/glossary.md#term-invocation) — versioned command request captured for one occurrence.
+ * [Occurrence](../../ontology/glossary.md#term-occurrence) — a mounted presentation identified by its lifetime signal.
+ * [Directed selection](../../ontology/glossary.md#concept-selection) — anchor and head scalar gaps in the target Block.
+ * [Preparation lifetime](../../ontology/glossary.md#term-preparation-lifetime) — optional expiry of a lookup result.
  */
 // The resource and mount are deliberately captured separately. Every consumer
 // uses the same revision, directed logical selection, and admission path.
-/** @template T @param {T} value @returns {T} */
-function freezeInput(value) {
+/** Freeze the detached command input and its descendants so providers cannot change what the user selected.
+ * @template T @param {T} value @returns {T} */
+function freezeDetachedInputTree(value) {
   if (value && typeof value === 'object') {
     for (const child of Object.values(value)) {
-      freezeInput(child);
+      freezeDetachedInputTree(child);
     }
     Object.freeze(value);
   }
@@ -28,7 +29,7 @@ function freezeInput(value) {
 export const captureInvocation = function (resource, target, input, signal) {
   const expected = { epoch: resource.epoch, revision: resource.revision };
   const targetRef = Object.freeze({ ...target });
-  const capturedInput = freezeInput(structuredClone(input));
+  const capturedInput = freezeDetachedInputTree(structuredClone(input));
   /** Refuse closed occurrence, expired lease or changed owner revision before discovery or
    * admission. */
   function requireCurrentSource() {
@@ -47,7 +48,7 @@ export const captureInvocation = function (resource, target, input, signal) {
       requireCurrentSource();
       return resource.discover(targetRef, filters, capturedInput);
     },
-    /** Combine the retained source version with an optional asynchronous preparation lifetime.
+    /** Execute a command for the captured target, input and owner version. An optional preparation signal expires asynchronous tool results.
      * Repeat the same check at writer admission to catch expiry during provider callbacks. */
     invoke(key, args = {}, origin, preparation) {
       /** Combine invocation lifetime with optional provider-result lifetime and pass the same

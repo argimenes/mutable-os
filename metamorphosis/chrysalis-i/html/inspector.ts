@@ -4,16 +4,17 @@
  * ordinary suffix shifts leave earlier pages alone.
  *
  * Glossary
- * Band — contiguous group of twenty positive mark IDs.
- * Visible end — greatest scalar end among captions on the selected page.
- * Membership — presence of a live mark ID in its band.
- * Reanchoring — moving an existing mark endpoint without changing membership.
+ * [Band](../../ontology/glossary.md#term-band) — contiguous group of twenty positive mark IDs.
+ * [Visible end](../../ontology/glossary.md#term-visible-end) — greatest scalar end among captions on the selected page.
+ * [Membership](../../ontology/glossary.md#term-inspector-band-membership) — presence of a live mark ID in its band.
+ * [Reanchoring](../../ontology/glossary.md#term-reanchoring) — moving an existing mark endpoint without changing membership.
  */
 import type { Editor, Mark } from '../sdk.ts';
 import type { MarkStyle } from './text-view.ts';
 
 // Fixed ID bands keep each page bounded even as history removes/restores IDs.
 // A lifecycle change touches one band. A splice only invalidates visible rows.
+/** Mount a paged list of the active Block’s annotations. Keep each visible row bound to a Property ID so ordinary edits resolve only the displayed band. */
 export function inspector(
   list: HTMLUListElement,
   editor: Editor,
@@ -26,11 +27,27 @@ export function inspector(
   const picker = document.createElement('select');
   picker.setAttribute('aria-label', 'Range IDs');
   list.before(picker);
-  const pagesByBand = new Map<number, { option: HTMLOptionElement; ids: Set<number> }>();
-  const visibleRows = new Map<number, { row: HTMLLIElement; caption: Text }>();
+  const pagesByBand = new Map<
+    number,
+    {
+      /** Picker entry owned by this nonempty band; removed when the last ID leaves. */
+      option: HTMLOptionElement;
+      /** Current Property handles whose numeric IDs belong to this display band. */
+      ids: Set<number>;
+    }
+  >();
+  const visibleRows = new Map<
+    number,
+    {
+      /** List element mounted for this Property in the currently displayed band. */
+      row: HTMLLIElement;
+      /** Owned Text node updated when this Property’s visible range caption changes. */
+      caption: Text;
+    }
+  >();
   /** Place or remove one mark ID in its fixed band, retaining option order when Undo restores
    * a lower ID. */
-  function setMembership(id: number, exists: boolean) {
+  function reconcileInspectorMembership(id: number, exists: boolean) {
     const band = Math.floor((id - 1) / idsPerPage);
     let page = pagesByBand.get(band);
     if (exists) {
@@ -110,16 +127,17 @@ export function inspector(
   }
   picker.addEventListener('change', renderVisiblePage, { signal });
   return {
-    member: setMembership,
+    member: reconcileInspectorMembership,
     render: renderVisiblePage,
-    affected: (at: number) => at <= lastVisibleScalarEnd,
+    /** Check whether a splice starting at this scalar gap could shift any visible caption. */
+    affected: (spliceStartGap: number) => spliceStartGap <= lastVisibleScalarEnd,
     /** Rebuild ID bands from the supplied full inventory on mount or recovery. Rendering after
      * this rebuild is still limited to the selected band. */
     reset(marks: readonly Mark[]) {
       pagesByBand.clear();
       picker.replaceChildren();
       for (const m of marks) {
-        setMembership(m.id, true);
+        reconcileInspectorMembership(m.id, true);
       }
       renderVisiblePage();
     },

@@ -4,9 +4,9 @@
  * the underlying runtime retains content ownership.
  *
  * Glossary
- * View registry — host mapping from Block types to presenters.
- * ViewPort — capabilities scoped to one mounted Block.
- * TextSurface — occurrence-local access to native selection, focus and temporary highlights.
+ * [View registry](../ontology/glossary.md#term-view-registry) — host mapping from Block types to presenters.
+ * [ViewPort](../ontology/glossary.md#term-view-port) — capabilities scoped to one mounted Block.
+ * [TextSurface](../ontology/glossary.md#term-textsurface) — occurrence-local access to native selection, focus and temporary highlights.
  */
 export { createViews } from './html/views.ts';
 export type { ViewPort } from './html/views.ts';

@@ -5,13 +5,13 @@
  * checks around extension preparation before a primitive reaches the writer.
  *
  * Glossary
- * Grant — permission for an action family.
- * Primitive — concrete writer or storage operation returned by a command provider.
- * Epoch — identity of this resident Document.
- * Revision — version within its writer.
- * Receipt — outcome of an admitted command.
+ * [Grant](../../ontology/glossary.md#term-grant) — permission for an action family.
+ * [Primitive](../../ontology/glossary.md#term-primitive) — concrete writer or storage operation returned by a command provider.
+ * [Epoch](../../ontology/glossary.md#term-epoch) — identity of this resident Document.
+ * [Revision](../../ontology/glossary.md#term-revision) — version within its writer.
+ * [Receipt](../../ontology/glossary.md#term-receipt) — outcome of an admitted command.
  */
-import { vocabulary } from './vocabulary.mjs';
+import { vocabulary as createCommandVocabulary } from './vocabulary.mjs';
 import Ajv from 'ajv/dist/2020.js';
 const primitiveActions = new Map([
   ['replace', 'edit'],
@@ -51,9 +51,9 @@ export function refusal(code, message) {
 }
 export const commandKey = (kind) => 'core/' + kind + '@1';
 
-/** Check history state only when history or a provider predicate needs it. A prepared undo
+/** Determine whether this candidate can execute on the current target. Read owner state only for history actions or a provider predicate. A prepared undo
  * or redo must also be possible in that specific direction. */
-function commandCanRun(command, context, kind, input) {
+function canExecutePreparedCommand(command, context, kind, input) {
   if (!command.applicable && command.descriptor.action !== 'history') {
     return true;
   }
@@ -76,10 +76,10 @@ function commandCanRun(command, context, kind, input) {
  * if the same registration still occupies its key. */
 export function commandRegistry() {
   const definitions = new Map();
-  const catalog = vocabulary(definitions);
+  const catalog = createCommandVocabulary(definitions);
   /** Classify a candidate for discovery. Hide irrelevant target kinds, distinguish denied
    * authority and preserve a descriptive refusal from the provider. */
-  function discoveryStatus(command, context, input) {
+  function classifyCommandAvailability(command, context, input) {
     if (
       (command.descriptor.targetKind === 'standoff.text' && !context.textTarget) ||
       (command.descriptor.action === 'structure' &&
@@ -91,7 +91,7 @@ export function commandRegistry() {
     if (!context.permits(command.descriptor.action)) {
       return 'forbidden';
     }
-    if (!command.applicable && !commandCanRun(command, context, undefined, input)) {
+    if (!command.applicable && !canExecutePreparedCommand(command, context, undefined, input)) {
       return 'unavailable';
     }
     if (command.applicable) {
@@ -107,8 +107,8 @@ export function commandRegistry() {
     /** Return detached descriptors and choices for this request. Choice enumeration may query
      * the Document and runs only for available commands. */
     discover(context, filters, input) {
-      return catalog.entries(filters).flatMap(({ cmd: command, meta }) => {
-        const availability = discoveryStatus(command, context, input);
+      return catalog.entries(filters).flatMap(({ command, metadata }) => {
+        const availability = classifyCommandAvailability(command, context, input);
         if (availability === 'irrelevant') {
           return [];
         }
@@ -116,7 +116,9 @@ export function commandRegistry() {
           availability === 'available' && command.choices
             ? structuredClone(command.choices(context.state(), input))
             : undefined;
-        return [{ ...structuredClone(command.descriptor), ...meta, status: availability, choices }];
+        return [
+          { ...structuredClone(command.descriptor), ...metadata, status: availability, choices },
+        ];
       });
     },
     /** Validate the provider contract and compile its argument schema before installing the
@@ -173,10 +175,10 @@ export function commandRegistry() {
     describe(context) {
       return [...definitions.values()].map((command) => ({
         ...structuredClone(command.descriptor),
-        available: discoveryStatus(command, context) === 'available',
+        available: classifyCommandAvailability(command, context) === 'available',
       }));
     },
-    /** Require the captured owner epoch/revision and declared grant, then prepare without
+    /** Dispatch a validated command for the captured owner epoch, revision and declared grant. Prepare without
      * exposing a writer. Copy mutable compound plans before rechecking the registration and
      * routing the primitive. Save may continue asynchronously. */
     dispatch(key, args, expected, context, origin, input, current) {
@@ -210,7 +212,7 @@ export function commandRegistry() {
       if (expected.epoch !== context.epoch || expected.revision !== context.editor.revision) {
         throw refusal('stale', 'Target epoch or revision has changed');
       }
-      if (!commandCanRun(command, context, undefined, input)) {
+      if (!canExecutePreparedCommand(command, context, undefined, input)) {
         throw refusal('inapplicable', 'Command unavailable at this target');
       }
       const prepared = command.prepare(
@@ -226,12 +228,16 @@ export function commandRegistry() {
       if (action !== command.descriptor.action) {
         throw refusal('invalid', 'Prepared primitive must match the declared action of ' + key);
       }
-      if (definitions.get(key) !== command || !commandCanRun(command, context, plan.kind, input)) {
+      if (
+        definitions.get(key) !== command ||
+        !canExecutePreparedCommand(command, context, plan.kind, input)
+      ) {
         throw refusal('inapplicable', 'Prepared command is unavailable at this target');
       }
       // Extension preparation can call other code. Check the same registration,
       // authority and version again at the writer boundary.
-      function revalidate() {
+      /** Revalidate authority, target version, registration and optional source lifetime immediately before installing a candidate. */
+      function requireCurrentCommandAdmission() {
         if (!context.permits(action)) {
           throw refusal('forbidden', 'Primitive action unavailable');
         }
@@ -243,13 +249,13 @@ export function commandRegistry() {
         }
         current?.();
       }
-      revalidate();
+      requireCurrentCommandAdmission();
       if (action === 'save') {
         return context.save();
       }
       try {
         if (plan.kind === 'assemble') {
-          return context.assemble(plan, expected.revision, origin, revalidate);
+          return context.assemble(plan, expected.revision, origin, requireCurrentCommandAdmission);
         }
         if (action === 'structure') {
           return context.move(plan, expected.revision);

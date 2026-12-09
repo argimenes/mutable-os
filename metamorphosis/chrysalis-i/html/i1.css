@@ -1,10 +1,10 @@
 /* Shared presentation of the native and Solid I1 trial editors.
  *
  * Glossary
- * Flow — native editable passage.
- * Mark — standoff range painted using CSS Highlights.
- * Inspector — list of numeric range captions.
- * Solid host — a second embedding of the same text view.
+ * [Flow](../../ontology/glossary.md#term-flow) — native editable passage.
+ * [Mark](../../ontology/glossary.md#term-property) — standoff range painted using CSS Highlights.
+ * [Inspector](../../ontology/glossary.md#term-inspector) — list of numeric range captions.
+ * [Solid host](../../ontology/glossary.md#term-solid-host) — a second embedding of the same text view.
  */
 :root {
   font-family: 'DM Sans', system-ui, sans-serif;

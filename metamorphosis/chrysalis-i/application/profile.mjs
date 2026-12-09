@@ -5,16 +5,17 @@
  * ownership.
  *
  * Glossary
- * Profile — admitted version of the Mutable JSON file format.
- * Owned edge — unique parent relationship for a non-root Block.
- * Reference edge — link that need not confer ownership.
- * Order — sibling position within a subject and role.
+ * [Profile](../../ontology/glossary.md#term-profile) — admitted version of the Mutable JSON file format.
+ * [Owned edge](../../ontology/glossary.md#term-owned-edge) — unique parent relationship for a non-root Block.
+ * [Reference edge](../../ontology/glossary.md#term-reference-edge) — link that need not confer ownership.
+ * [Order](../../ontology/glossary.md#term-order) — sibling position within a subject and role.
  */
 import Ajv from 'ajv/dist/2020.js';
 import { visit } from 'jsonc-parser';
 import schema from './profile.json' with { type: 'json' };
 
 const validateProfile = new Ajv({ strict: false }).compile(schema);
+/** Reject an unadmitted wire record with the supplied diagnostic when its invariant fails. */
 export function requireValue(condition, reason) {
   if (!condition) {
     throw Error(reason);
@@ -35,7 +36,7 @@ export function indexBy(items, key) {
 // This catches precision loss even inside an opaque extension value.
 /** Normalise decimal spelling without rounding the significand. Removing leading/trailing
  * zeros and shifting the decimal exponent makes 1.230e1 comparable to 12.3. */
-function decimalKey(text) {
+function normaliseDecimalForComparison(text) {
   const [mantissa, power = '0'] = text.toLowerCase().split('e');
   const [whole, fraction = ''] = mantissa.replace('-', '').split('.');
   const digits = (whole + fraction).replace(/^0+/, '');
@@ -77,7 +78,8 @@ function requireLosslessJson(bytes) {
         Number.isFinite(literalValue) &&
           (!Number.isInteger(literalValue) || Number.isSafeInteger(literalValue)) &&
           (literal === String(literalValue) ||
-            decimalKey(literal) === decimalKey(String(literalValue))),
+            normaliseDecimalForComparison(literal) ===
+              normaliseDecimalForComparison(String(literalValue))),
         'Nonrepresentable JSON number',
       );
     },
@@ -134,6 +136,7 @@ export function parseFile(bytes, kind) {
   }
   return fileRecord;
 }
+/** Construct a new wire Block at revision zero with the supplied provider data and an empty attached-Property list. */
 export function makeBlock(id, type, data = {}) {
   return { id, type, rev: 0, data, properties: [] };
 }

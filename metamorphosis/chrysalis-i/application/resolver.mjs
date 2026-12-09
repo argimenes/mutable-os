@@ -5,15 +5,18 @@
  * Closing the final pin removes both bindings before runtime disposal.
  *
  * Glossary
- * Slot — residency entry for one storage key.
- * Pin — one pending acquisition, live lease or in-flight save keeping a slot alive.
- * Lease — actor-scoped access to the resident runtime.
- * Epoch — identity renewed on reconstruction.
- * Owner — semantic Document identity retained across openings.
+ * [Slot](../../ontology/glossary.md#term-slot) — residency entry for one storage key.
+ * [Pin](../../ontology/glossary.md#term-pin) — one pending acquisition, live lease or in-flight save keeping a slot alive.
+ * [Lease](../../ontology/glossary.md#term-lease) — actor-scoped access to the resident runtime.
+ * [Epoch](../../ontology/glossary.md#term-epoch) — identity renewed on reconstruction.
+ * [Owner](../../ontology/glossary.md#term-owner) — semantic Document identity retained across openings.
  */
 import { parseFile, newDocument, requireValue } from './profile.mjs';
-import { reconstruct } from './document.mjs';
-import { fileKey, boundFile } from './storage.mjs';
+import { reconstruct as reconstructResidentDocument } from './document.mjs';
+import {
+  fileKey as validateStorageKey,
+  boundFile as bindFileForConditionalSave,
+} from './storage.mjs';
 import { commandKey, refusal } from './commands.mjs';
 
 // Storage keys, semantic owners, client leases and resident epochs are distinct.
@@ -25,7 +28,7 @@ export function createResolver({ storage, registry, commands, authorize = () => 
   /** Drop one acquisition or save pin. Unpublish the final slot synchronously so reopening
    * gets a fresh epoch, then release its runtime and large retained wire records in a
    * microtask. */
-  function releaseSlot(slot) {
+  function releaseResidentPin(slot) {
     slot.pins--;
     if (slot.pins > 0) {
       return;
@@ -49,7 +52,7 @@ export function createResolver({ storage, registry, commands, authorize = () => 
   }
   /** Read or seed one key and reject absent, conflicting or cancelled acquisitions before
    * publishing the reconstructed owner and compare-and-replace binding. */
-  async function loadResident(slot, seed) {
+  async function loadAndRegisterResident(slot, seed) {
     const record = await storage.read(slot.key);
     if (!slot.pins) {
       throw refusal('disposed', 'All acquisitions were cancelled');
@@ -64,22 +67,23 @@ export function createResolver({ storage, registry, commands, authorize = () => 
     if (slotByOwner.has(file.owner)) {
       throw refusal('conflict', 'Document ID already bound to another filename');
     }
-    const resident = reconstruct(registry, file, !!seed);
-    slot.binding = boundFile(storage, slot.key, record?.token ?? null);
+    const resident = reconstructResidentDocument(registry, file, !!seed);
+    /** Compare-and-replace token and save queue attached to this filename. */
+    slot.binding = bindFileForConditionalSave(storage, slot.key, record?.token ?? null);
+    /** Reconstructed graph, epoch and captured wire state shared by this slot’s leases. */
     slot.resident = resident;
     slotByOwner.set(file.owner, slot);
     return resident;
   }
-  // Pin this owner across I/O. Only the acknowledgement for the captured
-  // bytes may advance the saved token, even if the user types meanwhile.
-  function saveResident(slot) {
+  /** Save one captured Document version to its bound file and return its revision and durability. A temporary resident pin survives asynchronous I/O. Only the checkpoint captured with the bytes can be acknowledged. */
+  function savePinnedResidentDocument(slot) {
     const { acknowledge, bytes } = slot.resident.capture();
     const revision = slot.resident.head.revision;
     slot.pins++;
     return slot.binding
       .write(bytes, acknowledge)
       .then((result) => ({ revision, changed: false, durability: result.durability }))
-      .finally(() => releaseSlot(slot));
+      .finally(() => releaseResidentPin(slot));
   }
   /** Give one actor a live handle for a verified target. Its editor wrappers, subscriptions
    * and mount callbacks expire together. Closing a sibling lease leaves this one usable. */
@@ -98,7 +102,7 @@ export function createResolver({ storage, registry, commands, authorize = () => 
     }
     /** Resolve a reference inside this lease. Text actions use the target editor, while owner-
      * wide actions use the first editor for revision and history access. */
-    function commandContext(ref) {
+    function createLeaseCommandContext(ref) {
       requireLiveLease();
       if (ref.owner !== resident.owner) {
         throw refusal('forbidden', 'Target belongs to another Document');
@@ -116,9 +120,8 @@ export function createResolver({ storage, registry, commands, authorize = () => 
       } catch (error) {
         throw refusal('inapplicable', error.message);
       }
-      /** Retained provider context must fail after lease closure even when its underlying runtime
-       * still has other clients. */
-      function queryWhileLive(fn, ...args) {
+      /** Run one provider read while this lease is live. A retained context expires with its lease even if sibling clients keep the underlying runtime alive. */
+      function queryThroughLiveLease(fn, ...args) {
         requireLiveLease();
         return fn(...args);
       }
@@ -134,18 +137,21 @@ export function createResolver({ storage, registry, commands, authorize = () => 
           target: ref,
           revision: editor.revision,
           root,
-          parent: (r) => queryWhileLive(runtime.parent, r),
-          targets: (r, role) => queryWhileLive(runtime.targets, r, role),
-          type: (r) => queryWhileLive(runtime.type, r),
-          capabilities: (ref) => registry.block(queryWhileLive(runtime.type, ref)).capabilities,
+          parent: (r) => queryThroughLiveLease(runtime.parent, r),
+          targets: (r, role) => queryThroughLiveLease(runtime.targets, r, role),
+          type: (r) => queryThroughLiveLease(runtime.type, r),
+          capabilities: (ref) =>
+            registry.block(queryThroughLiveLease(runtime.type, ref)).capabilities,
           movable: (ref, role) =>
-            !!registry.block(queryWhileLive(runtime.type, ref)).movableRoles?.includes(role),
+            !!registry.block(queryThroughLiveLease(runtime.type, ref)).movableRoles?.includes(role),
           length: () => {
             requireLiveLease();
             return editor.length;
           },
-          readRange: (a, b) => queryWhileLive(editor.readRange, a, b),
-          intersect: (a, b) => queryWhileLive(editor.intersect, a, b),
+          readRange: (startScalarGap, endScalarGap) =>
+            queryThroughLiveLease(editor.readRange, startScalarGap, endScalarGap),
+          intersect: (startScalarGap, endScalarGap) =>
+            queryThroughLiveLease(editor.intersect, startScalarGap, endScalarGap),
           canUndo: resident.history.canUndo,
           canRedo: resident.history.canRedo,
         }),
@@ -155,10 +161,12 @@ export function createResolver({ storage, registry, commands, authorize = () => 
         assemble: (plan, revision, origin, revalidate) => {
           /** An assembly with a text truncation consumes edit authority as well as the structural
            * grant. Recheck both immediately before installation. */
-          function admit() {
+          function requireCurrentAssemblyGrants() {
             if (
               plan.truncate &&
-              !commandContext({ owner: root.owner, id: plan.truncate.block }).permits('edit')
+              !createLeaseCommandContext({ owner: root.owner, id: plan.truncate.block }).permits(
+                'edit',
+              )
             ) {
               throw refusal('forbidden', 'Text editing authority required');
             }
@@ -172,12 +180,12 @@ export function createResolver({ storage, registry, commands, authorize = () => 
             plan,
             revision,
             origin && { ...origin, afterFocus: focus },
-            admit,
+            requireCurrentAssemblyGrants,
           );
           return focus ? { ...receipt, focus } : receipt;
         },
         move: (args, revision) => runtime.move(root, args, revision),
-        save: () => saveResident(slot),
+        save: () => savePinnedResidentDocument(slot),
         /** Ask the external authorizer about this actor and action, routing edits to text and
          * other actions to the Document root. Recheck liveness afterward because the callback
          * can close the lease. */
@@ -193,13 +201,22 @@ export function createResolver({ storage, registry, commands, authorize = () => 
         },
       };
     }
-    function dispatch(ref, key, args, expected, origin, input, current) {
-      return commands.dispatch(key, args, expected, commandContext(ref), origin, input, current);
+    /** Admit a command against this lease’s target, permissions and captured owner version. Saving returns a promise for the stored revision. */
+    function dispatchLeaseCommand(ref, key, args, expected, origin, input, current) {
+      return commands.dispatch(
+        key,
+        args,
+        expected,
+        createLeaseCommandContext(ref),
+        origin,
+        input,
+        current,
+      );
     }
     /** Cache one restricted port per live editor identity. Originally admitted text has a
      * stable identity. Structurally created text must still resolve to the same source on each
      * access. */
-    function editor(ref) {
+    function createOrReuseLeaseEditor(ref) {
       requireLiveLease();
       if (editorViews.has(ref.id) && ref.owner === resident.owner) {
         const cached = editorViews.get(ref.id);
@@ -207,7 +224,7 @@ export function createResolver({ storage, registry, commands, authorize = () => 
           return cached.view;
         }
       }
-      const targetContext = commandContext(ref);
+      const targetContext = createLeaseCommandContext(ref);
       if (!targetContext.textTarget) {
         throw refusal('inapplicable', 'Document root has no text editor');
       }
@@ -291,7 +308,7 @@ export function createResolver({ storage, registry, commands, authorize = () => 
         requireLiveLease();
         return structuredClone(resident.route(id));
       },
-      editor,
+      editor: createOrReuseLeaseEditor,
       /** Wrap a root-authorised move request with the current lease epoch and owner revision.
        * Reject foreign endpoints before command preparation. */
       moveChild(parent, role, child, index) {
@@ -299,7 +316,7 @@ export function createResolver({ storage, registry, commands, authorize = () => 
         if (parent.owner !== root.owner || child.owner !== root.owner) {
           throw refusal('forbidden', 'Foreign structural target');
         }
-        return dispatch(
+        return dispatchLeaseCommand(
           root,
           commandKey('move'),
           { parent: parent.id, role, child: child.id, index },
@@ -338,16 +355,16 @@ export function createResolver({ storage, registry, commands, authorize = () => 
         return resident.history.oldestUndoableRevision;
       },
       discover(ref, filters, input) {
-        return commands.discover(commandContext(ref), filters, input);
+        return commands.discover(createLeaseCommandContext(ref), filters, input);
       },
       describe(ref = resident.first) {
-        return commands.describe(commandContext(ref));
+        return commands.describe(createLeaseCommandContext(ref));
       },
-      dispatch,
+      dispatch: dispatchLeaseCommand,
       /** Dispatch the manual-save command against this lease’s root so ordinary authorization,
        * version checking and snapshot rules all apply. */
       save() {
-        return dispatch(
+        return dispatchLeaseCommand(
           root,
           commandKey('save'),
           {},
@@ -384,7 +401,7 @@ export function createResolver({ storage, registry, commands, authorize = () => 
         }
         leaseCleanups.clear();
         editorViews.clear();
-        releaseSlot(slot);
+        releaseResidentPin(slot);
         if (failures.length) {
           throw new AggregateError(failures, 'Resource cleanup failed');
         }
@@ -394,16 +411,24 @@ export function createResolver({ storage, registry, commands, authorize = () => 
   /** Join an existing load or reserve the filename before starting I/O. Aborting one waiter
    * releases only its pin. On success the new lease inherits that pin. */
   async function acquireLease(key, { seed, ref, signal, actor } = {}) {
-    fileKey(key);
+    validateStorageKey(key);
     signal?.throwIfAborted();
     let slot = slotsByFile.get(key);
     if (slot && seed) {
       throw refusal('conflict', 'Filename already bound');
     }
     if (!slot) {
-      slot = { key, pins: 1, clients: 0 };
+      slot = {
+        /** Validated relative filename reserved for this load. */
+        key,
+        /** Outstanding acquisitions, live leases and in-flight saves. Zero permits eviction. */
+        pins: 1,
+        /** Number of live caller leases, excluding loads and save pins. */
+        clients: 0,
+      };
       slotsByFile.set(key, slot);
-      slot.ready = loadResident(slot, seed);
+      /** Shared load promise joined by concurrent opens of this filename. */
+      slot.ready = loadAndRegisterResident(slot, seed);
     } else {
       slot.pins++;
     }
@@ -424,7 +449,7 @@ export function createResolver({ storage, registry, commands, authorize = () => 
       resident.runtime.type(target);
       return createLease(slot, target, actor);
     } catch (e) {
-      releaseSlot(slot);
+      releaseResidentPin(slot);
       throw e;
     } finally {
       if (abort) {

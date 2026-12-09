@@ -4,10 +4,10 @@
  * order and acknowledge only bytes that were installed or verified by read-back.
  *
  * Glossary
- * Binding — storage key with its last acknowledged token.
- * Token — opaque identity tested before replacement; null denotes absence.
- * Uncertain write — replacement may have succeeded without an acknowledgement.
- * Read-back — re-read used to establish which bytes reached storage.
+ * [Binding](../../ontology/glossary.md#term-binding) — storage key with its last acknowledged token.
+ * [Token](../../ontology/glossary.md#term-token) — opaque identity tested before replacement; null denotes absence.
+ * [Uncertain write](../../ontology/glossary.md#term-uncertain-write) — replacement may have succeeded without an acknowledgement.
+ * [Read-back](../../ontology/glossary.md#term-read-back) — re-read used to establish which bytes reached storage.
  */
 /** Validate a relative .ink or .json binding. Reject empty components, traversal, drive
  * separators and control characters before handing a key to a provider. */
@@ -21,6 +21,7 @@ export function fileKey(key) {
   }
   return key;
 }
+/** Create a provider failure whose code distinguishes a conflict, an uncertain installation or another storage refusal. */
 export function storageError(code, message) {
   return Object.assign(new Error(message), { code });
 }
@@ -44,12 +45,12 @@ export function bindingQueue() {
 /** Bind one key to its current token (null means absence). The acknowledgement covers the
  * captured bytes even when newer edits arrive before I/O completes. */
 export function boundFile(storage, key, initialToken) {
-  const enqueue = bindingQueue();
+  const enqueueBoundWrite = bindingQueue();
   let token = initialToken;
   let unconfirmedWrite;
   /** Read back a possibly installed replacement. Exact bytes acknowledge its checkpoint, an
    * unrelated token signals conflict, and the original token lets the caller retry. */
-  async function verifyUnconfirmedWrite() {
+  async function reconcileUnconfirmedReplacement() {
     let storedRecord;
     try {
       storedRecord = await storage.read(key);
@@ -78,9 +79,9 @@ export function boundFile(storage, key, initialToken) {
     /** Serialize save attempts and reconcile any earlier uncertain write before replacing the
      * file. Ordinary provider failures propagate without advancing the checkpoint. */
     write(bytes, acknowledge) {
-      return enqueue(key, async () => {
+      return enqueueBoundWrite(key, async () => {
         if (unconfirmedWrite) {
-          await verifyUnconfirmedWrite();
+          await reconcileUnconfirmedReplacement();
         }
         let result;
         try {
@@ -89,8 +90,13 @@ export function boundFile(storage, key, initialToken) {
           if (error.code !== 'uncertain') {
             throw error;
           }
-          unconfirmedWrite = { bytes, acknowledge };
-          const checked = await verifyUnconfirmedWrite();
+          unconfirmedWrite = {
+            /** Exact serialized contents to compare with a fresh read after an uncertain write. */
+            bytes,
+            /** Checkpoint captured with these bytes; invoke only if read-back matches. */
+            acknowledge,
+          };
+          const checked = await reconcileUnconfirmedReplacement();
           if (checked) {
             return checked;
           }
@@ -108,7 +114,7 @@ export function boundFile(storage, key, initialToken) {
  * qualification. */
 export function memoryStorage(atStage = async () => {}) {
   const files = new Map();
-  const queue = bindingQueue();
+  const enqueueFileReplacement = bindingQueue();
   let token = 0;
   return {
     async read(key) {
@@ -119,7 +125,7 @@ export function memoryStorage(atStage = async () => {}) {
     },
     replace(key, expected, bytes) {
       fileKey(key);
-      return queue(key, async () => {
+      return enqueueFileReplacement(key, async () => {
         await atStage('flush', key);
         if ((files.get(key)?.token ?? null) !== expected) {
           throw storageError('conflict', 'Destination changed');

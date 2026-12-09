@@ -4,18 +4,23 @@
  * and grids use row-major positions and an admitted authored column count.
  *
  * Glossary
- * Composite — Block owning document content.
- * Lane — one margin role with independent reading order.
- * Sequential — vertical movement follows ordered children.
- * Directional — vertical movement follows grid rows.
- * Bounded — navigation stops at the domain edge.
+ * [Composite](../../ontology/glossary.md#term-composite) — Block owning document content.
+ * [Lane](../../ontology/glossary.md#term-lane) — one margin role with independent reading order.
+ * [Sequential](../../ontology/glossary.md#term-sequential) — vertical movement follows ordered children.
+ * [Directional](../../ontology/glossary.md#term-directional) — vertical movement follows grid rows.
+ * [Bounded](../../ontology/glossary.md#term-bounded-work) — navigation stops at the domain edge.
  */
 import type { NavigationPolicy, Ref, Registry, Role } from '../sdk.ts';
 
 export const composite = {
+  /** Ordered content domain that admits child reordering. */
+
   container: 'core/container@1',
+  /** Independent left, central and right text flows entered through the central lane. */
   margin: 'core/margin@1',
+  /** Row-major content domain whose arrow traversal uses the authored column count. */
   grid: 'core/grid@1',
+  /** Content domain whose mounted presentation gates focus through the active tab. */
   tabs: 'core/tab-row@1',
 } as const;
 const marginRoles = ['left', 'center', 'right'] as const;
@@ -35,14 +40,14 @@ export const membership = () => [
   owned('content', 'composition.host', 'object'),
   ...marginRoles.map((lane) => owned(lane, 'composition.margin', 'object')),
 ];
-function ordered(children: readonly Ref[], advance: boolean) {
+function orderChildrenForTraversal(children: readonly Ref[], advance: boolean) {
   return advance ? children : [...children].reverse();
 }
 /** Traverse children in role order (reversed when moving backward). A bounded domain
  * consumes its edge, while an unbounded one allows traversal to ascend. */
 export function sequence(role: string, bounded = false): NavigationPolicy {
   return {
-    enter: (context, advance) => ordered(context.children(role), advance),
+    enter: (context, advance) => orderChildrenForTraversal(context.children(role), advance),
     step(context, child, childRole, intent) {
       if (childRole !== role) {
         return 'delegate';
@@ -53,9 +58,11 @@ export function sequence(role: string, bounded = false): NavigationPolicy {
       ) {
         return bounded ? 'stop' : 'delegate';
       }
-      const list = ordered(context.children(role), intent.advance);
+      const list = orderChildrenForTraversal(context.children(role), intent.advance);
       const followingChildren = list.slice(list.findIndex((r) => r.id === child.id) + 1);
-      if (followingChildren.length) return followingChildren;
+      if (followingChildren.length) {
+        return followingChildren;
+      }
       return bounded ? 'stop' : 'delegate';
     },
   };
@@ -64,14 +71,14 @@ export function sequence(role: string, bounded = false): NavigationPolicy {
  * jump across independent textual flows. */
 const margin: NavigationPolicy = {
   verticalTraversal: 'sequential',
-  enter: (context, advance) => ordered(context.children('center'), advance),
+  enter: (context, advance) => orderChildrenForTraversal(context.children('center'), advance),
   step: (context, child, role, intent) => sequence(role, true).step(context, child, role, intent),
 };
 /** Use declared column count to translate a physical direction into a row-major sibling
  * index. A missing final-row cell or horizontal row boundary consumes movement. */
 const grid: NavigationPolicy = {
   verticalTraversal: 'directional',
-  enter: (context, advance) => ordered(context.children('content'), advance),
+  enter: (context, advance) => orderChildrenForTraversal(context.children('content'), advance),
   step(context, child, role, { direction }) {
     if (role !== 'content') {
       return 'delegate';

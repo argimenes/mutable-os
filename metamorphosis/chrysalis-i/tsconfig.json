@@ -1,22 +1,27 @@
 /* Type-check the SDK, browser adapters and the external declaration contract.
  *
  * Glossary
- * NodeNext — module resolution matching modern Node ESM.
- * Declaration fixture — independent SDK consumer checked at compile time. noEmit — validate
+ * [NodeNext](../ontology/glossary.md#term-nodenext) — module resolution matching modern Node ESM.
+ * [Declaration fixture](../ontology/glossary.md#term-declaration-fixture) — independent SDK consumer checked at compile time. [noEmit](../ontology/glossary.md#term-noemit) — validate
  * types while the runtime/bundler consumes the source.
- * DOM — browser interfaces needed by HTML projections.
+ * [DOM](../ontology/glossary.md#term-dom) — browser interfaces needed by HTML projections.
  */
 {
   "compilerOptions": {
     "target": "ES2023",
     "module": "NodeNext",
+    // Check package exports and .mts declarations under the NodeNext rules used by SDK consumers.
     "moduleResolution": "NodeNext",
+    // Include browser DOM coordinates and modern Unicode string APIs used by the editing gateway.
     "lib": ["ES2023", "ES2024.String", "DOM", "DOM.Iterable"],
+    // The source and exported entry points use explicit .ts import specifiers.
     "allowImportingTsExtensions": true,
     "strict": true,
     "allowJs": true,
+    // Type checking produces no runtime artefacts. The desktop bundle is built separately.
     "noEmit": true,
     "skipLibCheck": true,
+    // Start without ambient @types packages; the SDK compile fixture checks its intended host boundary.
     "types": []
   },
   "include": [

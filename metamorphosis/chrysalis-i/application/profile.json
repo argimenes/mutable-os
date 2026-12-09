@@ -1,30 +1,37 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Mutable Workspace and Document file profile",
-  "$comment": "Glossary. Owner — persistent identity of a Workspace or Document. Block — record local to one owner. Edge — ordered relationship from a subject to a qualified target. Placement — an occurrence identified by its client ID and route. Segment — one property anchor in a Text Block. Range endpoints — Block-local scalar gaps.",
+  "$comment": "Glossary. [Owner](../../ontology/glossary.md#term-owner) — persistent identity of a Workspace or Document. [Block](../../ontology/glossary.md#concept-block) — record local to one owner. [Edge](../../ontology/glossary.md#term-edge) — ordered relationship from a subject to a qualified target. [Placement](../../ontology/glossary.md#term-placement) — an occurrence identified by its client ID and route. [Segment](../../ontology/glossary.md#term-segment) — one extent of a standoff Property anchored in a Text Block. [Range endpoints](../../ontology/glossary.md#term-range-endpoints) — Block-local scalar gaps.",
   "type": "object",
   "additionalProperties": false,
   "required": ["format", "schema", "kind", "owner", "root", "rev", "blocks", "relations"],
   "properties": {
     "format": {
+      "description": "Stable file-family discriminator used before selecting a schema version.",
       "const": "mutable.chrysalis"
     },
     "schema": {
+      "description": "Version of the Mutable Chrysalis wire profile.",
       "const": 1
     },
     "kind": {
+      "description": "Selects the Workspace or Document record set.",
       "enum": ["workspace", "document"]
     },
     "owner": {
+      "description": "Persistent identity shared by the Blocks stored in this file.",
       "$ref": "#/$defs/id"
     },
     "root": {
+      "description": "Owner-local ID of the root Block.",
       "$ref": "#/$defs/id"
     },
     "rev": {
+      "description": "Owner-wide revision captured for this stored file.",
       "$ref": "#/$defs/n"
     },
     "blocks": {
+      "description": "Semantic Block records local to this owner, including its root.",
       "type": "array",
       "minItems": 1,
       "items": {
@@ -32,12 +39,14 @@
       }
     },
     "relations": {
+      "description": "Owned and reference relationships in the persisted graph.",
       "type": "array",
       "items": {
         "$ref": "#/$defs/edge"
       }
     },
     "locations": {
+      "description": "Workspace-only hints mapping semantic owners to relative filenames.",
       "type": "array",
       "items": {
         "type": "object",
@@ -45,9 +54,11 @@
         "additionalProperties": false,
         "properties": {
           "owner": {
+            "description": "Persistent identity of the Document to recover.",
             "$ref": "#/$defs/id"
           },
           "path": {
+            "description": "Last known relative filename for this owner. Verify semantic identity when opening.",
             "type": "string",
             "minLength": 1
           }
@@ -55,12 +66,14 @@
       }
     },
     "placements": {
+      "description": "Workspace-only presentation tree addressed by client occurrence IDs.",
       "type": "array",
       "items": {
         "$ref": "#/$defs/place"
       }
     },
     "standoff": {
+      "description": "Document-only Properties anchored outside the text they annotate.",
       "type": "array",
       "items": {
         "$ref": "#/$defs/standoff"
@@ -106,9 +119,11 @@
       "additionalProperties": false,
       "properties": {
         "owner": {
+          "description": "Persistent identity of the Document or Workspace containing the Block.",
           "$ref": "#/$defs/id"
         },
         "id": {
+          "description": "Block identifier local to that owner. Other owners may reuse the same string.",
           "$ref": "#/$defs/id"
         }
       }
@@ -119,13 +134,18 @@
       "required": ["id", "type", "value", "meta"],
       "properties": {
         "id": {
+          "description": "Stable wire identity of the attached or standoff Property.",
           "$ref": "#/$defs/id"
         },
         "type": {
+          "description": "Versioned provider key that interprets this Property.",
           "$ref": "#/$defs/id"
         },
-        "value": true,
+        "value": {
+          "description": "Provider-owned JSON value, preserved during file round trips."
+        },
         "meta": {
+          "description": "Provider-owned auxiliary JSON metadata retained on export.",
           "type": "object"
         }
       }
@@ -143,12 +163,15 @@
       "additionalProperties": false,
       "properties": {
         "start": {
+          "description": "Inclusive Block-local Unicode scalar gap.",
           "$ref": "#/$defs/n"
         },
         "end": {
+          "description": "Exclusive Block-local Unicode scalar gap.",
           "$ref": "#/$defs/n"
         },
         "kind": {
+          "description": "Selects a nonempty or empty interval between two text gaps; admission may further restrict its use.",
           "const": "range"
         }
       }
@@ -163,6 +186,7 @@
           "required": ["segments"],
           "properties": {
             "segments": {
+              "description": "One or more anchored intervals or points belonging to this Property; an unsupported shape requires recovery.",
               "type": "array",
               "minItems": 1,
               "items": {
@@ -179,18 +203,23 @@
       "additionalProperties": false,
       "properties": {
         "id": {
+          "description": "Persistent Block identifier local to this wire owner.",
           "$ref": "#/$defs/id"
         },
         "type": {
+          "description": "Registered provider type that interprets the data payload.",
           "$ref": "#/$defs/id"
         },
         "rev": {
+          "description": "Most recent stored revision of this Block record.",
           "$ref": "#/$defs/n"
         },
         "data": {
+          "description": "Provider-owned JSON payload, including the canonical text field for a text-bearing Block.",
           "type": "object"
         },
         "properties": {
+          "description": "Attached extension-authored Block properties preserved through file round trips.",
           "$ref": "#/$defs/props"
         }
       },
@@ -208,7 +237,8 @@
             "required": ["text"],
             "properties": {
               "text": {
-                "type": "string"
+                "type": "string",
+                "description": "Canonical text of the core text Block, stored as a JSON string."
               },
               "standoff": false
             }
@@ -223,21 +253,27 @@
       "additionalProperties": false,
       "properties": {
         "id": {
+          "description": "Persistent relation identity used by presentation routes.",
           "$ref": "#/$defs/id"
         },
         "kind": {
+          "description": "Owned edges establish parentage; reference edges link without adopting the target.",
           "enum": ["owned", "reference"]
         },
         "role": {
+          "description": "Versioned wire role spelling used for validation and reconstruction.",
           "$ref": "#/$defs/id"
         },
         "subject": {
+          "description": "Source Block ID in the owner storing this edge.",
           "$ref": "#/$defs/id"
         },
         "object": {
+          "description": "Owner-qualified target, allowing cross-owner references where the profile supports them.",
           "$ref": "#/$defs/ref"
         },
         "order": {
+          "description": "Nonnegative sibling ordering value scoped to the subject and role.",
           "$ref": "#/$defs/n"
         }
       }
@@ -249,12 +285,15 @@
       "additionalProperties": false,
       "properties": {
         "client": {
+          "description": "Unique ID of this mounted presentation occurrence.",
           "$ref": "#/$defs/id"
         },
         "target": {
+          "description": "Owner-qualified Block shown at this placement.",
           "$ref": "#/$defs/ref"
         },
         "parent": {
+          "description": "Parent presentation’s client ID, or null for a top-level Window.",
           "anyOf": [
             {
               "$ref": "#/$defs/id"
@@ -265,31 +304,39 @@
           ]
         },
         "via": {
+          "description": "ID of the wire relationship leading to this occurrence.",
           "$ref": "#/$defs/id"
         },
         "overrides": {
+          "description": "Property values specific to this occurrence.",
           "$ref": "#/$defs/props"
         },
         "bounds": {
+          "description": "Optional top-level Window rectangle in desktop CSS pixels and nonnegative stacking position.",
           "type": "object",
           "required": ["x", "y", "width", "height", "z"],
           "additionalProperties": false,
           "properties": {
             "x": {
+              "description": "Left edge of the Window in desktop CSS pixels.",
               "type": "number"
             },
             "y": {
+              "description": "Top edge of the Window in desktop CSS pixels.",
               "type": "number"
             },
             "width": {
+              "description": "Window’s horizontal extent in positive CSS pixels.",
               "type": "number",
               "exclusiveMinimum": 0
             },
             "height": {
+              "description": "Window’s vertical extent in positive CSS pixels.",
               "type": "number",
               "exclusiveMinimum": 0
             },
             "z": {
+              "description": "Nonnegative integer stacking order in the Workspace. A larger value is closer to the front.",
               "$ref": "#/$defs/n"
             }
           }
@@ -303,12 +350,15 @@
       "required": ["kind", "at", "affinity"],
       "properties": {
         "kind": {
+          "description": "Selects a single scalar gap with insertion affinity.",
           "const": "point"
         },
         "at": {
+          "description": "Block-local scalar gap where the point is anchored.",
           "$ref": "#/$defs/n"
         },
         "affinity": {
+          "description": "Which side of inserted text the point follows when insertion occurs at its gap.",
           "enum": ["before", "after"]
         }
       }
@@ -320,12 +370,15 @@
       "required": ["id", "block", "anchor"],
       "properties": {
         "id": {
+          "description": "Persistent segment identity within the Document.",
           "$ref": "#/$defs/id"
         },
         "block": {
+          "description": "Owner-local ID of the Text Block containing this segment.",
           "$ref": "#/$defs/id"
         },
         "anchor": {
+          "description": "Point or range in the coordinate space of this segment’s Text Block.",
           "oneOf": [
             {
               "$ref": "#/$defs/range"

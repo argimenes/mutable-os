@@ -5,18 +5,23 @@
  * changes update only the subscribed dirty indicator; persistence is explicit.
  *
  * Glossary
- * Window record — persisted Workspace placement and application route.
- * Window view — mounted pane, presentation signals and optional resource lease.
- * Session token — local server credential for this browser desktop.
- * Application session — running provider instance for a Document.
+ * [Window record](../../ontology/glossary.md#term-window-record) — persisted Workspace placement and application route.
+ * [Window view](../../ontology/glossary.md#term-window-view) — mounted pane, presentation signals and optional resource lease.
+ * [Session token](../../ontology/glossary.md#term-session-token) — local server credential for this browser desktop.
+ * [Application session](../../ontology/glossary.md#term-application-session) — running provider instance for a Document.
  */
-import { navigatorFor } from '@metamorphosis/chrysalis-i1/navigation';
+import { navigatorFor as createNavigationResolver } from '@metamorphosis/chrysalis-i1/navigation';
 import { installTopology } from '@metamorphosis/chrysalis-i1/topology';
 import { installTopologyViews } from '@metamorphosis/chrysalis-i1/topology/html';
-import { interactionLab } from './interaction-lab.mjs';
+import { interactionLab as installScopedInteractionLab } from './interaction-lab.mjs';
 import { installAuthoring } from './authoring-commands.mjs';
-import { laboratory, installLabBlocks } from './topology-lab.mjs';
-import { dialog, filename, styleBounds, gesture } from './window-controls.mjs';
+import { laboratory as createTopologyLabSeed, installLabBlocks } from './topology-lab.mjs';
+import {
+  dialog as showChoiceDialog,
+  filename as promptForFilename,
+  styleBounds,
+  gesture as bindWindowPointerGesture,
+} from './window-controls.mjs';
 import { createSignal } from 'solid-js';
 import { render } from 'solid-js/web';
 import html from 'solid-js/html';
@@ -26,18 +31,18 @@ import { createViews } from '@metamorphosis/chrysalis-i1/html';
 import { installFoundationViews } from '@metamorphosis/chrysalis-i1/foundation/html';
 import {
   createResolver,
-  commandRegistry,
+  commandRegistry as createCommandRegistry,
   installCommands,
   installMoveCommand,
   openWorkspace,
-  applicationRegistry,
+  applicationRegistry as createApplicationRegistry,
   installEditorApplication,
 } from '@metamorphosis/chrysalis-i1/application';
 
 let sessionToken;
 /** Call the bound local storage endpoint. Losing the connection during replacement is
  * uncertain because the host may already have installed the bytes. */
-async function rpc(operation, data) {
+async function requestFolderOperation(operation, data) {
   let response;
   try {
     response = await fetch('/' + operation, {
@@ -55,24 +60,24 @@ async function rpc(operation, data) {
   return result;
 }
 const storage = {
-  read: (key) => rpc('read', { key }),
-  replace: (key, expected, bytes) => rpc('replace', { key, expected, bytes }),
+  read: (key) => requestFolderOperation('read', { key }),
+  replace: (key, expected, bytes) => requestFolderOperation('replace', { key, expected, bytes }),
 };
 const root = document.getElementById('app');
 
 /** Compose registries and enabled features, open the manual-save Workspace, then restore
  * its Windows. Return the UI disposer after installing host keyboard and shell event
  * handlers. */
-async function desktop(config) {
+async function mountDesktop(config) {
   const registry = createRegistry();
   installFoundation(registry, config.topology !== false && config.interactions !== false);
-  const commands = commandRegistry();
+  const commands = createCommandRegistry();
   installCommands(commands, config.topology !== false && config.interactions !== false);
   const resolver = createResolver({ registry, commands, storage });
   const topology = config.topology !== false;
   const [notice, setNotice] = createSignal('');
   const interactions =
-    topology && config.interactions !== false ? interactionLab(setNotice) : undefined;
+    topology && config.interactions !== false ? installScopedInteractionLab(setNotice) : undefined;
   if (interactions) {
     installAuthoring(commands);
     interactions.gateway.register('window-gesture', ({ gesture }, cancel) => {
@@ -84,7 +89,7 @@ async function desktop(config) {
     });
   }
   const views = createViews(
-    topology ? (graph, root) => navigatorFor(registry, graph, root) : undefined,
+    topology ? (graph, root) => createNavigationResolver(registry, graph, root) : undefined,
     interactions?.block,
   );
   if (topology) {
@@ -100,7 +105,7 @@ async function desktop(config) {
     restoreFocus: interactions?.restoreFocus,
     keyScope: interactions?.keyScope,
   });
-  const applications = applicationRegistry();
+  const applications = createApplicationRegistry();
   installEditorApplication(
     applications,
     resolver,
@@ -122,12 +127,19 @@ async function desktop(config) {
       html`<div>
         <header class="mast">
           <h1>Chrysalis</h1>
-          <button onClick=${reportActionFailure(() => open(true))}>New Document</button>
-          <button onClick=${reportActionFailure(() => open(false))}>Open Document</button>
-          <button hidden=${!topology} onClick=${reportActionFailure(openLab)}>
+          <button onClick=${reportActionFailure(() => promptAndOpenDocument(true))}>
+            New Document
+          </button>
+          <button onClick=${reportActionFailure(() => promptAndOpenDocument(false))}>
+            Open Document
+          </button>
+          <button hidden=${!topology} onClick=${reportActionFailure(createTopologyLabDocument)}>
             Block Topology Laboratory
           </button>
-          <button hidden=${!interactions} onClick=${reportActionFailure(openInteractionLab)}>
+          <button
+            hidden=${!interactions}
+            onClick=${reportActionFailure(createInteractionLabDocument)}
+          >
             Interaction Laboratory
           </button>
           <button onClick=${reportActionFailure(saveWorkspace)}>Save Workspace</button>
@@ -160,9 +172,11 @@ async function desktop(config) {
       }
       active = windowView;
       windowView.pane.dataset.active = 'true';
-      workspace.raise(windowView.w.id);
-      windowView.w = workspace.windows.find((windowRecord) => windowRecord.id === windowView.w.id);
-      styleBounds(windowView.pane, windowView.w.bounds);
+      workspace.raise(windowView.windowRecord.id);
+      windowView.windowRecord = workspace.windows.find(
+        (windowRecord) => windowRecord.id === windowView.windowRecord.id,
+      );
+      styleBounds(windowView.pane, windowView.windowRecord.bounds);
       refreshShellIndicators();
     }
   }
@@ -195,15 +209,15 @@ async function desktop(config) {
     const lease = session.resource;
     try {
       if (
-        session.id !== windowView.w.application ||
-        session.definition !== windowView.w.definition ||
-        lease.root.owner !== windowView.w.document.owner ||
-        lease.root.id !== windowView.w.document.id
+        session.id !== windowView.windowRecord.application ||
+        session.definition !== windowView.windowRecord.definition ||
+        lease.root.owner !== windowView.windowRecord.document.owner ||
+        lease.root.id !== windowView.windowRecord.document.id
       ) {
         throw Error('Application session does not match the saved Window target');
       }
-      if (windowView.w.surfaces.length) {
-        for (const placement of windowView.w.surfaces) {
+      if (windowView.windowRecord.surfaces.length) {
+        for (const placement of windowView.windowRecord.surfaces) {
           const edge = lease.route(placement.via);
           if (
             edge?.subject !== lease.root.id ||
@@ -245,10 +259,10 @@ async function desktop(config) {
     const signal = AbortSignal.any([windowView.abort.signal, pending.signal]);
     let session;
     try {
-      session = await applications.start(windowView.w.definition, {
+      session = await applications.start(windowView.windowRecord.definition, {
         key,
-        applicationId: windowView.w.application,
-        ref: windowView.w.document,
+        applicationId: windowView.windowRecord.application,
+        ref: windowView.windowRecord.document,
         signal,
       });
       signal.throwIfAborted();
@@ -272,14 +286,18 @@ async function desktop(config) {
     }
     const lease = session.resource;
     if (repair) {
-      windowView.w = workspace.windows.find((windowRecord) => windowRecord.id === windowView.w.id);
+      windowView.windowRecord = workspace.windows.find(
+        (windowRecord) => windowRecord.id === windowView.windowRecord.id,
+      );
       windowView.setKey(key);
       refreshShellIndicators();
       for (const peer of windowsById.values()) {
-        if (peer === windowView || peer.lease || peer.w.document.owner !== lease.owner) {
+        if (peer === windowView || peer.lease || peer.windowRecord.document.owner !== lease.owner) {
           continue;
         }
-        peer.w = workspace.windows.find((windowRecord) => windowRecord.id === peer.w.id);
+        peer.windowRecord = workspace.windows.find(
+          (windowRecord) => windowRecord.id === peer.windowRecord.id,
+        );
         peer.setKey(key);
         resolveWindow(peer, key).catch((e) => {
           if (!peer.abort.signal.aborted) {
@@ -292,12 +310,12 @@ async function desktop(config) {
   /** Prompt only when the final dirty lease needs a decision. After handling save/discard,
    * retire the Window, release its UI and select the highest remaining Window. */
   async function closeWindow(windowView) {
-    if (!windowsById.has(windowView.w.id)) {
+    if (!windowsById.has(windowView.windowRecord.id)) {
       return;
     }
     let discard = false;
     if (windowView.lease?.needsCloseDecision) {
-      const { choice } = await dialog('Save changes to ' + windowView.lease.key + '?', [
+      const { choice } = await showChoiceDialog('Save changes to ' + windowView.lease.key + '?', [
         'Save',
         'Discard',
         'Cancel',
@@ -325,8 +343,8 @@ async function desktop(config) {
     }
     windowView.abort.abort();
     windowView.releaseDirty?.();
-    workspace.close(windowView.w.id, { discardUnstored });
-    windowsById.delete(windowView.w.id);
+    workspace.close(windowView.windowRecord.id, { discardUnstored });
+    windowsById.delete(windowView.windowRecord.id);
     windowView.dispose();
     windowView.pane.remove();
     if (active === windowView) {
@@ -353,16 +371,25 @@ async function desktop(config) {
     const [problem, setProblem] = createSignal('');
     const [key, setKey] = createSignal(windowRecord.key || windowRecord.document.owner);
     const windowView = {
-      w: windowRecord,
+      /** Shell record last installed for this Window; presentation resources live alongside it. */
+      windowRecord,
+      /** Window container owned by this mount and removed when the Window closes. */
       pane,
+      /** Update only this Window’s dirty indicator when owner save state changes. */
+
       setDirty,
+      /** Display a failure or recovery prompt scoped to this Window. */
+
       setProblem,
+      /** Refresh the filename shown when locating or rebinding the Document. */
+
       setKey,
+      /** Cancels outstanding Document acquisition when the Window closes or its binding changes. */
       abort: new AbortController(),
     };
     windowsById.set(windowRecord.id, windowView);
-    async function repair() {
-      const path = await filename('Locate the original Document', key());
+    async function promptForDocumentLocation() {
+      const path = await promptForFilename('Locate the original Document', key());
       if (path) {
         await resolveWindow(windowView, path, true);
       }
@@ -371,12 +398,16 @@ async function desktop(config) {
       () =>
         html`<div class="bar">
             <b title="Drag Window">${key}${() => (dirty() ? ' · Modified' : '')}</b>
-            <button onClick=${reportActionFailure(() => duplicate(windowView))}>New view</button>
+            <button onClick=${reportActionFailure(() => openAnotherWindowForDocument(windowView))}>
+              New view
+            </button>
             <button onClick=${reportActionFailure(() => saveDocument(windowView))}>Save</button
             ><button onClick=${reportActionFailure(() => closeWindow(windowView))}>Close</button>
           </div>
           <div class="problem" hidden=${() => !problem()}>
-            ${problem}<button onClick=${reportActionFailure(repair)}>Locate / retry</button>
+            ${problem}<button onClick=${reportActionFailure(promptForDocumentLocation)}>
+              Locate / retry
+            </button>
           </div>
           <div class="content"></div>
           <button class="grip" aria-label="Resize Window">◢</button>`,
@@ -389,13 +420,13 @@ async function desktop(config) {
       ['.bar b', false],
       ['.grip', true],
     ]) {
-      gesture(
+      bindWindowPointerGesture(
         pane.querySelector(selector),
         pane,
-        () => windowView.w.bounds,
+        () => windowView.windowRecord.bounds,
         (bounds) => {
           workspace.place(windowRecord.id, bounds);
-          windowView.w = { ...windowView.w, bounds };
+          windowView.windowRecord = { ...windowView.windowRecord, bounds };
           refreshShellIndicators();
         },
         resize,
@@ -430,9 +461,11 @@ async function desktop(config) {
         activateWindow(windowView);
         windowView.content.querySelector('.flow')?.focus();
       } else if (active) {
-        workspace.raise(active.w.id);
-        active.w = workspace.windows.find((windowRecord) => windowRecord.id === active.w.id);
-        styleBounds(active.pane, active.w.bounds);
+        workspace.raise(active.windowRecord.id);
+        active.windowRecord = workspace.windows.find(
+          (windowRecord) => windowRecord.id === active.windowRecord.id,
+        );
+        styleBounds(active.pane, active.windowRecord.bounds);
       }
     } catch (e) {
       session.close({ discard: true });
@@ -446,7 +479,7 @@ async function desktop(config) {
   let latestLaunchRequest = 0;
   /** Tie asynchronous start to the requesting focus and sequence so a slow open cannot steal
    * a newer selection. */
-  async function launch(definition, config) {
+  async function startAndPresentApplication(definition, config) {
     const request = ++latestLaunchRequest;
     const focused = document.activeElement;
     const session = await applications.start(definition, config);
@@ -455,36 +488,46 @@ async function desktop(config) {
       request === latestLaunchRequest && focused === document.activeElement,
     );
   }
-  async function openLab() {
-    const path = await filename('Filename for the Block Topology Laboratory', 'Topology.ink');
+  async function createTopologyLabDocument() {
+    const path = await promptForFilename(
+      'Filename for the Block Topology Laboratory',
+      'Topology.ink',
+    );
     if (path && path !== config.workspace) {
-      await launch('core/editor@1', { key: path, create: true, seed: laboratory() });
+      await startAndPresentApplication('core/editor@1', {
+        key: path,
+        create: true,
+        seed: createTopologyLabSeed(),
+      });
     } else if (path) {
       throw Error('Choose a separate Document filename');
     }
   }
   /** Seed the topology fixture with the repeated lookup phrase before starting the editor
    * application. The filename must differ from the Workspace shell. */
-  async function openInteractionLab() {
-    const path = await filename('Filename for the Interaction Laboratory', 'Interaction.ink');
+  async function createInteractionLabDocument() {
+    const path = await promptForFilename(
+      'Filename for the Interaction Laboratory',
+      'Interaction.ink',
+    );
     if (!path) {
       return;
     }
     if (path === config.workspace) {
       throw Error('Choose a separate Document filename');
     }
-    const seed = laboratory();
+    const seed = createTopologyLabSeed();
     seed.blocks.find((b) => b.id === 'opening').data.text =
       'Dodgson taught mathematics. Dodgson also wrote as Lewis Carroll.';
-    await launch('core/editor@1', { key: path, create: true, seed });
+    await startAndPresentApplication('core/editor@1', { key: path, create: true, seed });
     setNotice(
       'At a passage start type / for commands. Right-click for the menu. Select Dodgson and press Ctrl/⌘-Shift-E for lookup.',
     );
   }
   /** Collect an explicit Document filename, reject the Workspace binding and request creation
    * or normal acquisition through the same starter. */
-  async function open(create) {
-    const path = await filename(
+  async function promptAndOpenDocument(create) {
+    const path = await promptForFilename(
       create ? 'Filename for the new Document' : 'Open Document by filename',
       create ? 'Untitled.ink' : '',
     );
@@ -494,16 +537,16 @@ async function desktop(config) {
     if (path === config.workspace) {
       throw Error('Choose a separate Document filename');
     }
-    await launch('core/editor@1', { key: path, create });
+    await startAndPresentApplication('core/editor@1', { key: path, create });
   }
   /** Start a second Window for the same application and bound Document. Resolution shares the
    * resident writer while presentation gets a fresh occurrence. */
-  async function duplicate(windowView) {
+  async function openAnotherWindowForDocument(windowView) {
     if (!windowView.lease) {
       throw Error('Locate the source Document first');
     }
-    await launch(windowView.w.definition, {
-      applicationId: windowView.w.application,
+    await startAndPresentApplication(windowView.windowRecord.definition, {
+      applicationId: windowView.windowRecord.application,
       key: windowView.lease.key,
       ref: windowView.lease.root,
     });
@@ -517,7 +560,7 @@ async function desktop(config) {
   }
   /** Dispatch an explicit save to the selected Document or Workspace. IME and open dialogs
    * retain control of their own input. */
-  function saveShortcut(e, target = active) {
+  function handleSaveShortcut(e, target = active) {
     if (e.defaultPrevented || e.isComposing || document.querySelector('dialog[open]')) {
       return 'delegate';
     }
@@ -527,7 +570,7 @@ async function desktop(config) {
   if (interactions) {
     for (const key of ['Mod+s', 'Mod+Shift+s']) {
       interactions.gateway.bind(key, ({ event }, scope) =>
-        saveShortcut(event, scope?.source?.mount ?? active),
+        handleSaveShortcut(event, scope?.source?.mount ?? active),
       );
     }
   } else {
@@ -535,7 +578,7 @@ async function desktop(config) {
       if (
         (e.metaKey || e.ctrlKey) &&
         e.key.toLowerCase() === 's' &&
-        saveShortcut(e) === 'consume'
+        handleSaveShortcut(e) === 'consume'
       ) {
         e.preventDefault();
       }
@@ -574,7 +617,7 @@ try {
     greeting += value;
   }
   sessionToken = greeting.trim();
-  await desktop(config);
+  await mountDesktop(config);
   try {
     await reader.read();
   } catch {

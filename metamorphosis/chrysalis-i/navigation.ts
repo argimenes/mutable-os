@@ -5,23 +5,36 @@
  * host can revalidate before focusing.
  *
  * Glossary
- * Domain — Block whose navigation policy is deciding a step.
- * Origin — Block that initiated the intent.
- * Scope — root of this presentation.
- * Entry — descending a policy-nominated child path.
- * Delegate — request an enclosing decision.
- * Advance — move in logical reading order.
+ * [Domain](../ontology/glossary.md#term-domain) — Block whose navigation policy is deciding a step.
+ * [Origin](../ontology/glossary.md#term-origin) — Block that initiated the intent.
+ * [Scope](../ontology/glossary.md#term-presentation-root) — root of this presentation.
+ * [Entry](../ontology/glossary.md#term-entry) — descending a policy-nominated child path.
+ * [Delegate](../ontology/glossary.md#term-delegate) — request an enclosing decision.
+ * [Advance](../ontology/glossary.md#term-advance) — move in logical reading order.
  */
 import type { NavigationIntent, Ref, Registry, Topology, VerticalTraversal } from './sdk.ts';
 
 /** A successful path includes the occurrence root and terminal focusable Block. Retain the
  * invocation origin for rechecking grants after asynchronous activation. */
-export type Destination = { kind: 'focus'; path: readonly Ref[]; origin: Ref };
-export type Resolution = Destination | { kind: 'stop' | 'delegate' };
+export type Destination = {
+  /** Focus identifies a resolved destination requiring activation before a caret can be positioned. */
+  kind: 'focus';
+  /** Ordered ownership references from the occurrence root through the target, revalidated before focus. */
+  path: readonly Ref[];
+  /** Block from which the navigation request started and whose entry permissions apply. */
+  origin: Ref;
+};
+export type Resolution =
+  | Destination
+  | {
+      /** Stop claims this boundary without moving focus. Delegate lets the caller try an enclosing or native action. */
+      kind: 'stop' | 'delegate';
+    };
 const sameBlock = (a: Ref, b: Ref) => a.owner === b.owner && a.id === b.id;
 
 // Resolve through declared policies over live ownership, including unmounted branches.
 // The path is relative to one presentation root. Providers may only nominate direct children.
+/** Create a navigation resolver for one presentation root. It nominates permitted focus paths without mounting children, moving a DOM caret or changing ownership. */
 export function navigatorFor(
   registry: Registry,
   graph: Topology,
@@ -30,7 +43,7 @@ export function navigatorFor(
 ) {
   /** Walk ownership from a candidate back to the occurrence root. A different tree yields no
    * path. */
-  function pathFromRoot(ref: Ref) {
+  function findOwnedPathFromRoot(ref: Ref) {
     const path = [ref];
     while (!sameBlock(path[0], root)) {
       const edge = graph.parent(path[0]);
@@ -42,18 +55,22 @@ export function navigatorFor(
     return path;
   }
   // Grants are evaluated from this occurrence root, including the nominated Block.
-  function permittedPath(ref: Ref, origin: Ref) {
+  function findPermittedPathFromRoot(ref: Ref, origin: Ref) {
     if (ref.owner !== root.owner) {
       return;
     }
-    const path = pathFromRoot(ref);
+    const path = findOwnedPathFromRoot(ref);
     if (path?.every((member) => mayEnter(member, origin))) {
       return path;
     }
   }
   /** Provide a navigation policy the origin and occurrence root, this domain’s settings and
    * role-scoped child traversal. Only vertical movement needs an inherited vertical policy. */
-  function policyContext(ref: Ref, origin: Ref, verticalTraversal?: VerticalTraversal) {
+  function createNavigationPolicyContext(
+    ref: Ref,
+    origin: Ref,
+    verticalTraversal?: VerticalTraversal,
+  ) {
     return {
       domain: ref,
       verticalTraversal,
@@ -74,7 +91,11 @@ export function navigatorFor(
   /** Descend the ordered policy nominations until a permitted focus/text target is reached.
    * Each branch receives its own path; exhaustion leaves the caller free to try another
    * candidate. */
-  function descendToFocusable(path: Ref[], advance: boolean, origin: Ref): Destination | undefined {
+  function findFocusableDescendant(
+    path: Ref[],
+    advance: boolean,
+    origin: Ref,
+  ): Destination | undefined {
     const ref = path.at(-1)!;
     const blockDefinition = registry.block(graph.type(ref));
     if (
@@ -83,13 +104,15 @@ export function navigatorFor(
     ) {
       return { kind: 'focus', path, origin };
     }
-    for (const next of blockDefinition.navigation?.enter(policyContext(ref, origin), advance) ??
-      []) {
+    for (const next of blockDefinition.navigation?.enter(
+      createNavigationPolicyContext(ref, origin),
+      advance,
+    ) ?? []) {
       requireDirectChild(ref, next);
       if (!mayEnter(next, origin)) {
         continue;
       }
-      const result = descendToFocusable([...path, next], advance, origin);
+      const result = findFocusableDescendant([...path, next], advance, origin);
       if (result) {
         return result;
       }
@@ -99,10 +122,13 @@ export function navigatorFor(
     /** Recompute the permitted live path from its origin and compare every step. Moved,
      * detached or denied destinations cannot complete a stale transfer. */
     current(destination: Destination): boolean {
-      if (!destination.path.length || !permittedPath(destination.origin, destination.origin)) {
+      if (
+        !destination.path.length ||
+        !findPermittedPathFromRoot(destination.origin, destination.origin)
+      ) {
         return false;
       }
-      const path = permittedPath(destination.path.at(-1)!, destination.origin);
+      const path = findPermittedPathFromRoot(destination.path.at(-1)!, destination.origin);
       return (
         !!path &&
         path.length === destination.path.length &&
@@ -112,20 +138,20 @@ export function navigatorFor(
     /** Resolve a direct entry request to a permitted focus path. Failure to admit either origin
      * or destination consumes the request at this boundary. */
     enter(ref: Ref, advance = true, origin: Ref = root): Resolution {
-      if (!permittedPath(origin, origin)) {
+      if (!findPermittedPathFromRoot(origin, origin)) {
         return { kind: 'stop' };
       }
-      const path = permittedPath(ref, origin);
+      const path = findPermittedPathFromRoot(ref, origin);
       if (!path) {
         return { kind: 'stop' };
       }
-      return descendToFocusable(path, advance, origin) ?? { kind: 'stop' };
+      return findFocusableDescendant(path, advance, origin) ?? { kind: 'stop' };
     },
     /** At a native text boundary, climb from the origin through enclosing policies. A stop
      * consumes the intent, delegation asks the next ancestor, and a nominated child descends
      * through entry policy. */
     resolve(origin: Ref, intent: NavigationIntent): Resolution {
-      const path = permittedPath(origin, origin);
+      const path = findPermittedPathFromRoot(origin, origin);
       if (!path) {
         return { kind: 'stop' };
       }
@@ -148,7 +174,7 @@ export function navigatorFor(
           continue;
         }
         const step = policy.step(
-          policyContext(parent, origin, domain?.traversal),
+          createNavigationPolicyContext(parent, origin, domain?.traversal),
           child,
           graph.parent(child)!.role,
           intent,
@@ -164,7 +190,7 @@ export function navigatorFor(
           if (!mayEnter(next, origin)) {
             continue;
           }
-          const destination = descendToFocusable([...path, next], intent.advance, origin);
+          const destination = findFocusableDescendant([...path, next], intent.advance, origin);
           if (destination) {
             return destination;
           }

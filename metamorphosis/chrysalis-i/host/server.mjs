@@ -5,10 +5,10 @@
  * local folder provider.
  *
  * Glossary
- * Reservation port — per-folder discovery listener on loopback.
- * Desktop session — open HTTP response carrying the capability token for file requests.
- * In-flight write — accepted replacement still awaiting completion.
- * Guard collision — two paths mapping to the same reservation port.
+ * [Reservation port](../../ontology/glossary.md#term-reservation-port) — per-folder discovery listener on loopback.
+ * [Desktop session](../../ontology/glossary.md#term-desktop-session) — open HTTP response carrying the capability token for file requests.
+ * [In-flight write](../../ontology/glossary.md#term-in-flight-write) — accepted replacement still awaiting completion.
+ * [Guard collision](../../ontology/glossary.md#term-guard-collision) — two paths mapping to the same reservation port.
  */
 import http from 'node:http';
 import { once } from 'node:events';
@@ -16,15 +16,15 @@ import { createHash, randomUUID } from 'node:crypto';
 import path from 'node:path';
 import { homedir } from 'node:os';
 import { readFile, realpath } from 'node:fs/promises';
-import { localFolder } from './folder.mjs';
-import { fileKey } from '../application/storage.mjs';
+import { localFolder as openLocalFolderStorage } from './folder.mjs';
+import { fileKey as validateStorageKey } from '../application/storage.mjs';
 if (process.env.CHRYSALIS_I2_ENABLED === '0') {
   console.log('Chrysalis I2 is disabled.');
   process.exit(0);
 }
 const directory = path.resolve(process.argv[2] || path.join(homedir(), 'Documents', 'Chrysalis'));
-const workspace = fileKey(process.env.CHRYSALIS_WORKSPACE || 'workspace.ink');
-const folder = await localFolder(directory);
+const workspace = validateStorageKey(process.env.CHRYSALIS_WORKSPACE || 'workspace.ink');
+const folder = await openLocalFolderStorage(directory);
 // The kernel releases this per-folder listener even after an unclean process exit.
 const root = await realpath(directory);
 const folderHash = createHash('sha256').update(root).digest().readUInt32BE();
@@ -45,7 +45,7 @@ const assets = new Map([
  * storage requests. The session owns an open response stream; disconnection removes its
  * token. In-flight writes pin exclusive access. */
 const server = http.createServer(async (request, response) => {
-  function json(status, value) {
+  function sendJsonResponse(status, value) {
     response.writeHead(status, { 'Content-Type': 'application/json' });
     response.end(JSON.stringify(value));
   }
@@ -55,7 +55,7 @@ const server = http.createServer(async (request, response) => {
       request.headers.host !== host ||
       (request.headers.origin && request.headers.origin !== 'http://' + host)
     ) {
-      return json(403, { error: 'Local application only' });
+      return sendJsonResponse(403, { error: 'Local application only' });
     }
     response.setHeader('Cache-Control', 'no-store');
     response.setHeader('X-Content-Type-Options', 'nosniff');
@@ -71,10 +71,17 @@ const server = http.createServer(async (request, response) => {
       return;
     }
     if (request.method === 'GET' && request.url === '/config') {
-      return json(200, {
+      return sendJsonResponse(200, {
+        /** Relative binding key of the Workspace shell for this desktop. */
+
         workspace,
+        /** Configured filesystem folder identified by the local host during discovery. */
+
         directory,
+        /** Enables scoped command, menu and lookup routing unless I4 was disabled by the host. */
+
         interactions: process.env.CHRYSALIS_I4_ENABLED !== '0',
+        /** Enables topology laboratory views and navigation unless I3 was disabled by the host. */
         topology: process.env.CHRYSALIS_I3_ENABLED !== '0',
       });
     }
@@ -84,7 +91,7 @@ const server = http.createServer(async (request, response) => {
       request.headers['content-type'] === 'application/json'
     ) {
       if (activeSessionToken || inFlightWrites) {
-        return json(409, {
+        return sendJsonResponse(409, {
           error: 'This folder already has an active application. Close it and retry.',
         });
       }
@@ -100,14 +107,14 @@ const server = http.createServer(async (request, response) => {
       return;
     }
     if (!activeSessionToken || request.headers['x-chrysalis-session'] !== activeSessionToken) {
-      return json(403, { error: 'Application session expired' });
+      return sendJsonResponse(403, { error: 'Application session expired' });
     }
     if (
       !['/read', '/replace'].includes(request.url) ||
       request.method !== 'POST' ||
       request.headers['content-type'] !== 'application/json'
     ) {
-      return json(404, { error: 'Unknown operation' });
+      return sendJsonResponse(404, { error: 'Unknown operation' });
     }
     /** The 64 MiB HTTP body cap applies to encoded JSON transport bytes, including escaped file
      * contents. It bounds buffered input in this local host; it is separate from file-format
@@ -117,19 +124,19 @@ const server = http.createServer(async (request, response) => {
     for await (const chunk of request) {
       requestBytes += chunk.length;
       if (requestBytes > 64 * 1024 * 1024) {
-        return json(413, { error: 'Request exceeds local host limit' });
+        return sendJsonResponse(413, { error: 'Request exceeds local host limit' });
       }
       bodyChunks.push(chunk);
     }
     const { key, expected, bytes } = JSON.parse(Buffer.concat(bodyChunks).toString());
     if (request.url === '/read') {
-      return json(200, (await folder.read(key)) ?? null);
+      return sendJsonResponse(200, (await folder.read(key)) ?? null);
     }
     if (typeof bytes !== 'string' || !(expected === null || typeof expected === 'string')) {
       throw Error('Invalid replacement');
     }
     if (request.headers['x-chrysalis-session'] !== activeSessionToken) {
-      return json(403, { error: 'Application session expired' });
+      return sendJsonResponse(403, { error: 'Application session expired' });
     }
     inFlightWrites++;
     try {
@@ -137,12 +144,12 @@ const server = http.createServer(async (request, response) => {
       if (delay > 0) {
         await new Promise((resolve) => setTimeout(resolve, delay));
       }
-      json(200, await folder.replace(key, expected, bytes));
+      sendJsonResponse(200, await folder.replace(key, expected, bytes));
     } finally {
       inFlightWrites--;
     }
   } catch (e) {
-    json(e.code === 'conflict' ? 409 : 400, { error: e.message, code: e.code });
+    sendJsonResponse(e.code === 'conflict' ? 409 : 400, { error: e.message, code: e.code });
   }
 });
 // Publish the actual HTTP port, including one assigned by the OS for port 0.
@@ -161,7 +168,7 @@ const reservationServer = http.createServer((request, response) => {
 
 /** Probe a loopback discovery endpoint with redirects disabled. The 1.2-second discovery
  * timeout bounds startup delay from an unrelated or legacy listener. */
-async function readLocal(port, route) {
+async function requestLoopbackDiscovery(port, route) {
   try {
     const response = await fetch('http://' + loopback + ':' + port + route, {
       redirect: 'error',
@@ -179,13 +186,13 @@ async function readLocal(port, route) {
  * flag a different active Workspace. An unknown listener does not count as a matching
  * host. */
 async function reportExistingHost() {
-  const advertised = await readLocal(reservationPort, '/host');
+  const advertised = await requestLoopbackDiscovery(reservationPort, '/host');
   // I2 hosts from before discovery was introduced can be identified at their configured port.
   const port = advertised?.chrysalisPort ?? desktopPort;
   if (!Number.isInteger(port) || port < 1 || port > 65535) {
     return false;
   }
-  const config = await readLocal(port, '/config');
+  const config = await requestLoopbackDiscovery(port, '/config');
   if (
     typeof config?.directory !== 'string' ||
     typeof config.workspace !== 'string' ||
