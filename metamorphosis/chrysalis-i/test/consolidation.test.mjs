@@ -105,20 +105,20 @@ test('large text splices and Unicode conversions match an independent scalar-arr
     const old = expectedScalars.slice(startGap, endGap).join('');
     expectedScalars.splice(startGap, endGap - startGap, ...text);
     for (const sequence of candidates) {
-      assert.equal(sequence.slice(startGap, endGap), old);
-      sequence.prepare(startGap, endGap, text).install();
+      assert.equal(sequence.readScalarRange(startGap, endGap), old);
+      sequence.prepareTextReplacement(startGap, endGap, text).installTextReplacement();
       const p = Math.min(startGap + 1, expectedScalars.length);
       const unit = expectedScalars.slice(0, p).join('').length;
-      assert.equal(sequence.unit(p), unit);
-      assert.equal(sequence.scalar(unit), p);
-      if (expectedScalars[p]?.length === 2) assert.throws(() => sequence.scalar(unit + 1));
-      if (i % 13 === 0) assert.equal(sequence.read(), expectedScalars.join(''));
+      assert.equal(sequence.blockScalarGapToUtf16Gap(p), unit);
+      assert.equal(sequence.blockUtf16GapToScalarGap(unit), p);
+      if (expectedScalars[p]?.length === 2) assert.throws(() => sequence.blockUtf16GapToScalarGap(unit + 1));
+      if (i % 13 === 0) assert.equal(sequence.readWholeText(), expectedScalars.join(''));
       // Exact undo/redo including arbitrary and fully consumed leaf boundaries.
-      sequence.prepare(startGap, startGap + Array.from(text).length, old).install();
-      sequence.prepare(startGap, endGap, text).install();
+      sequence.prepareTextReplacement(startGap, startGap + Array.from(text).length, old).installTextReplacement();
+      sequence.prepareTextReplacement(startGap, endGap, text).installTextReplacement();
     }
   }
-  for (const sequence of candidates) assert.equal(sequence.read(), expectedScalars.join(''));
+  for (const sequence of candidates) assert.equal(sequence.readWholeText(), expectedScalars.join(''));
 });
 test('candidate queries, affinities, consumption and exact inverse match reconstructed membership', () => {
   const rand = rng(2841);
@@ -259,17 +259,17 @@ test('continuous prefix typing keeps text and optional Cell directories bounded'
   const { TextBuffer } = await import('../core/text-buffer.ts');
   const buffer = new TextBuffer('a'.repeat(2048));
   const work = { allocated: 0, copied: 0, released: 0, indexWrites: 0, lookups: 0 };
-  const cells = new CellRuns(buffer.length, (a, b) => buffer.slice(a, b), work);
+  const cells = new CellRuns(buffer.scalarLength, (a, b) => buffer.readScalarRange(a, b), work);
   /** Hold an existing Cell while thousands of prefix edits force directory growth. The
    * final identity and write-count assertions test different failure modes. */
-  const held = cells.at(17);
+  const held = cells.getOrMaterialiseCell(17);
   for (let i = 0; i < 2000; i++) {
-    buffer.prepare(i, i, 'b').install();
-    cells.splice(i, 0, 1);
+    buffer.prepareTextReplacement(i, i, 'b').installTextReplacement();
+    cells.remapCellsAfterTextReplacement(i, 0, 1);
   }
-  assert.equal(buffer.read(), 'b'.repeat(2000) + 'a'.repeat(2048));
-  assert.equal(cells.at(2017), held);
-  assert(buffer.count < 12);
+  assert.equal(buffer.readWholeText(), 'b'.repeat(2000) + 'a'.repeat(2048));
+  assert.equal(cells.getOrMaterialiseCell(2017), held);
+  assert(buffer.leafCount < 12);
   assert(work.indexWrites < 50000);
-  cells.close();
+  cells.releasePagesAndReader();
 });

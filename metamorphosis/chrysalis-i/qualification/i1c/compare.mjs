@@ -40,14 +40,14 @@ for (const scalarLength of [1000, 10000, 100000, 1000000]) {
       return value;
     };
     const splice = (startGap, endGap, insertedText) =>
-      sequence.prepare(startGap, endGap, insertedText).install();
+      sequence.prepareTextReplacement(startGap, endGap, insertedText).installTextReplacement();
     const paste = source(Math.floor(scalarLength / 5));
     for (let i = 0; i < 120; i++) {
       const [label, startGap, endSpecification, value] = [
         ['typing', 10 + Math.floor(i / 6), 10 + Math.floor(i / 6), 'ب'],
-        ['randomInsert', pick(sequence.length), null, 'é'],
-        ['randomDelete', pick(sequence.length - 9), -7, ''],
-        ['replace', pick(sequence.length - 101), -99, 'B🦋'],
+        ['randomInsert', pick(sequence.scalarLength), null, 'é'],
+        ['randomDelete', pick(sequence.scalarLength - 9), -7, ''],
+        ['replace', pick(sequence.scalarLength - 101), -99, 'B🦋'],
         ['largePaste', 1, 1, paste],
         ['largeDelete', 3, 3 + Math.floor(scalarLength / 4), ''],
       ][i % 6];
@@ -59,24 +59,24 @@ for (const scalarLength of [1000, 10000, 100000, 1000000]) {
       } else if (endSpecification < 0) {
         end = startGap - endSpecification;
       }
-      const removed = sequence.slice(startGap, end);
+      const removed = sequence.readScalarRange(startGap, end);
       const insertedScalars = Array.from(value).length;
       sample(label, () => splice(startGap, end, value));
       sample('undo', () => splice(startGap, startGap + insertedScalars, removed));
       sample('redo', () => splice(startGap, end, value));
       // restore large changes to hold the fixture size in its intended regime
       if (i % 6 >= 2) splice(startGap, startGap + insertedScalars, removed);
-      const probeGap = pick(sequence.length - 20);
-      sample('coordinate', () => assert.equal(sequence.scalar(sequence.unit(probeGap)), probeGap));
-      sample('slice', () => sequence.slice(probeGap, probeGap + 19));
-      sample('fullRead', () => sequence.read().charCodeAt(sequence.unit(probeGap)));
+      const probeGap = pick(sequence.scalarLength - 20);
+      sample('coordinate', () => assert.equal(sequence.blockUtf16GapToScalarGap(sequence.blockScalarGapToUtf16Gap(probeGap)), probeGap));
+      sample('slice', () => sequence.readScalarRange(probeGap, probeGap + 19));
+      sample('fullRead', () => sequence.readWholeText().charCodeAt(sequence.blockScalarGapToUtf16Gap(probeGap)));
     }
-    const digest = createHash('sha256').update(sequence.read()).digest('hex');
+    const digest = createHash('sha256').update(sequence.readWholeText()).digest('hex');
     expected ??= digest;
     assert.equal(digest, expected);
     const retained = heap() - heapBefore;
     const bufferUnits = sequence.buffers?.reduce((sum, b) => sum + b.text.length, 0);
-    const fragments = sequence.count ?? 1;
+    const fragments = sequence.leafCount ?? sequence.pieceCount ?? 1;
     let compactMs;
     let afterCompact;
     if (sequence.compact) {

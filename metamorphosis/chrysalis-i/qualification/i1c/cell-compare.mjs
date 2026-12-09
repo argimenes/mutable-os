@@ -42,13 +42,13 @@ for (const scalarCount of [1000, 10000, 100000, 1000000]) {
     let releaseCells;
     const [buildMs] = timed(() => {
       if (kind === 'runs') {
-        const runs = new CellRuns(scalarCount, (startGap, endGap) => text.slice(startGap, endGap), work);
-        lookupCell = (i) => runs.at(i);
+        const runs = new CellRuns(scalarCount, (startGap, endGap) => text.readScalarRange(startGap, endGap), work);
+        lookupCell = (i) => runs.getOrMaterialiseCell(i);
         spliceCells = (startGap, removedScalars, insertedText) =>
-          runs.splice(startGap, removedScalars, [...insertedText].length);
-        releaseCells = () => runs.close();
+          runs.remapCellsAfterTextReplacement(startGap, removedScalars, [...insertedText].length);
+        releaseCells = () => runs.releasePagesAndReader();
       } else if (kind === 'array') {
-        let cells = Array.from(text.read(), make);
+        let cells = Array.from(text.readWholeText(), make);
         lookupCell = (i) => cells[i];
         spliceCells = (startGap, removedScalars, insertedText) => {
           cells = cells
@@ -74,7 +74,7 @@ for (const scalarCount of [1000, 10000, 100000, 1000000]) {
           after.next = item;
           return item;
         }
-        for (const c of text.read()) insert(tail.prev, c);
+        for (const c of text.readWholeText()) insert(tail.prev, c);
         /** Keep a cursor near the last requested scalar. Linked lookup work counts actual
          * forward and backward steps, making distant random access visible. */
         let finger = head;
@@ -114,7 +114,7 @@ for (const scalarCount of [1000, 10000, 100000, 1000000]) {
       } else {
         let map = new Map();
         lookupCell = (i) => {
-          if (!map.has(i)) map.set(i, make(text.slice(i, i + 1)));
+          if (!map.has(i)) map.set(i, make(text.readScalarRange(i, i + 1)));
           return map.get(i);
         };
         spliceCells = (startGap, removedScalars, insertedText) => {
@@ -148,11 +148,11 @@ for (const scalarCount of [1000, 10000, 100000, 1000000]) {
       const [ms, original] = timed(() => lookupCell(scalarIndex));
       lookupSamples.push(ms);
       const before = lookupCell(scalarIndex + 1);
-      text.prepare(scalarIndex, scalarIndex, 'G').install();
+      text.prepareTextReplacement(scalarIndex, scalarIndex, 'G').installTextReplacement();
       insertSamples.push(timed(() => spliceCells(scalarIndex, 0, 'G'))[0]);
       assert.equal(lookupCell(scalarIndex + 1), original);
       assert.equal(lookupCell(scalarIndex + 2), before);
-      text.prepare(scalarIndex, scalarIndex + 1, '').install();
+      text.prepareTextReplacement(scalarIndex, scalarIndex + 1, '').installTextReplacement();
       spliceCells(scalarIndex, 1, '');
       assert.equal(lookupCell(scalarIndex), original);
     }

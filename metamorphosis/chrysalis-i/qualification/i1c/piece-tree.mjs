@@ -109,11 +109,11 @@ export class PieceTree {
   }
   /** Count pieces by traversing the complete tree. The comparison requests fragmentation
    * separately from timed coordinate lookups. */
-  get count() {
+  get pieceCount() {
     const count = (node) => (node ? 1 + count(node.left) + count(node.right) : 0);
     return count(this.root);
   }
-  get length() {
+  get scalarLength() {
     return size(this.root);
   }
   /** Translate a whole-sequence gap. fromUtf16 selects UTF-16 as input and scalars as
@@ -151,16 +151,16 @@ export class PieceTree {
     }
     return outputPrefixLength;
   }
-  unit(scalarGap) {
+  blockScalarGapToUtf16Gap(scalarGap) {
     return this.translateGap(scalarGap, false);
   }
-  scalar(utf16Gap) {
+  blockUtf16GapToScalarGap(utf16Gap) {
     return this.translateGap(utf16Gap, true);
   }
   /** Collect text in a half-open scalar interval. Prune subtrees entirely outside it, then
    * visit intersecting pieces in sequence order. Result construction copies only the
    * selected text. */
-  slice(startGap, endGap) {
+  readScalarRange(startGap, endGap) {
     const out = [];
     const visit = (node, subtreeScalarStart) => {
       if (
@@ -184,17 +184,17 @@ export class PieceTree {
     visit(this.root, 0);
     return out.join('');
   }
-  read() {
-    return this.slice(0, this.length);
+  readWholeText() {
+    return this.readScalarRange(0, this.scalarLength);
   }
   /** Prepare an insertion buffer for replacement over a valid scalar interval. Preparation
    * may retain storage and charge work. Published text changes only when the caller
-   * invokes install once against the same tree generation. */
-  prepare(startGap, endGap, text) {
+   * invokes installTextReplacement once against the same tree generation. */
+  prepareTextReplacement(startGap, endGap, text) {
     const piece = this.retainBuffer(text);
     return {
-      scalars: size(piece),
-      install: () => {
+      insertedScalarCount: size(piece),
+      installTextReplacement: () => {
         const [left, rest] = this.split(this.root, startGap);
         const [, right] = this.split(rest, endGap - startGap);
         this.root = this.merge(this.merge(left, piece), right);
@@ -205,7 +205,7 @@ export class PieceTree {
    * tree. The benchmark measures this separately because it traverses the whole document
    * and releases obsolete buffers. */
   compact() {
-    const text = this.read();
+    const text = this.readWholeText();
     this.buffers = [];
     this.root = this.retainBuffer(text);
   }

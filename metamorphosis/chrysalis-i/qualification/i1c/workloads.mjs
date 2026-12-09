@@ -59,33 +59,33 @@ class Flat {
     this.work = { coordinateSteps: 0, pairWrites: 0 };
     this.coordinates = new LeafTextCoordinates(text, this.work);
   }
-  get length() {
+  get scalarLength() {
     return this.coordinates.scalarLength;
   }
-  unit(scalarGap) {
+  blockScalarGapToUtf16Gap(scalarGap) {
     return this.coordinates.scalarGapToUtf16Gap(scalarGap);
   }
-  scalar(utf16Gap) {
+  blockUtf16GapToScalarGap(utf16Gap) {
     return this.coordinates.utf16GapToScalarGap(utf16Gap);
   }
-  slice(startGap, endGap) {
-    return this.text.slice(this.unit(startGap), this.unit(endGap));
+  readScalarRange(startGap, endGap) {
+    return this.text.slice(this.blockScalarGapToUtf16Gap(startGap), this.blockScalarGapToUtf16Gap(endGap));
   }
-  read() {
+  readWholeText() {
     return this.text;
   }
   /** Resolve the half-open scalar interval against the old string, then prepare its
    * coordinate update. The installer replaces the string and commits that index before the
    * next benchmark operation. */
-  prepare(startGap, endGap, text) {
-    const startUnit = this.unit(startGap);
-    const endUnit = this.unit(endGap);
-    const coordinatePlan = this.coordinates.prepareReplacement(startGap, endGap, text);
+  prepareTextReplacement(startGap, endGap, text) {
+    const startUnit = this.blockScalarGapToUtf16Gap(startGap);
+    const endUnit = this.blockScalarGapToUtf16Gap(endGap);
+    const coordinatePlan = this.coordinates.prepareCoordinateReplacement(startGap, endGap, text);
     return {
-      scalars: coordinatePlan.insertedScalarCount,
-      install: () => {
+      insertedScalarCount: coordinatePlan.insertedScalarCount,
+      installTextReplacement: () => {
         this.text = this.text.slice(0, startUnit) + text + this.text.slice(endUnit);
-        coordinatePlan.install();
+        coordinatePlan.installCoordinateReplacement();
       },
     };
   }

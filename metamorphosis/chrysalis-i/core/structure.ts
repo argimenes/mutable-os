@@ -17,10 +17,10 @@ type Slot = Position & { index: number };
 type Links = Pick<GraphNode, 'parent' | 'parentRole' | 'outgoing' | 'counts'>;
 /** The graph supplies owner-scoped lookup, creation of detached nodes, and reversible activation inside the writer transaction. */
 interface Store {
-  get(id: string): GraphNode;
-  create(block: NonNullable<Assembly['create']>[number]): GraphNode;
-  activate(node: GraphNode, active: boolean): void;
-  failed(): void;
+  getLiveBlock(id: string): GraphNode;
+  createDetachedBlock(block: NonNullable<Assembly['create']>[number]): GraphNode;
+  setBlockActive(node: GraphNode, active: boolean): void;
+  countListenerFailure(): void;
 }
 
 // Plan against private copies of touched memberships. Published references and
@@ -29,16 +29,19 @@ interface Store {
  * checking ancestry and final cardinality. Each child may be placed only once.
  * Invalid plans throw before activation. Return a replayable relationship edit
  * or undefined when no membership changed. */
-export function prepareAssembly(plan: Assembly, store: Store): RelationshipEdit | undefined {
+export function prepareOwnershipAssembly(
+  plan: Assembly,
+  store: Store,
+): RelationshipEdit | undefined {
   const created = new Map<string, GraphNode>();
   const retired = new Set<GraphNode>();
   const before = new Map<GraphNode, Links>();
   const after = new Map<GraphNode, Links>();
   const changes = new Map<GraphNode, { from?: Slot; to?: Slot }>();
-  const resolveBlock = (id: string) => created.get(id) ?? store.get(id);
-  const currentLinks = (node: GraphNode) => after.get(node) ?? node;
+  const resolveStagedOrLiveBlock = (id: string) => created.get(id) ?? store.getLiveBlock(id);
+  const readStagedOrLiveLinks = (node: GraphNode) => after.get(node) ?? node;
   /** On first write retain the original references for undo. Stage fresh maps, sharing role arrays until a sequence actually changes. */
-  function stageLinks(node: GraphNode) {
+  function stageWritableLinks(node: GraphNode) {
     if (!after.has(node)) {
       const old = {
         parent: node.parent,
@@ -69,14 +72,14 @@ export function prepareAssembly(plan: Assembly, store: Store): RelationshipEdit 
     if (!rule) {
       throw Error('incompatible owned role ' + name);
     }
-    const counts = stageLinks(node).counts;
+    const counts = stageWritableLinks(node).counts;
     counts.set(rule, (counts.get(rule) ?? 0) + amount);
   }
   for (const block of plan.create ?? []) {
     if (created.has(block.id)) {
       throw Error('duplicate new Block');
     }
-    const node = store.create(block);
+    const node = store.createDetachedBlock(block);
     if (
       node.def.capabilities.includes('owner.root') ||
       node.marks ||
@@ -85,15 +88,15 @@ export function prepareAssembly(plan: Assembly, store: Store): RelationshipEdit 
       throw Error('invalid new Block');
     }
     created.set(block.id, node);
-    stageLinks(node);
+    stageWritableLinks(node);
   }
   // Clone each touched role array once. Undo retains the original array and
   // untouched roles can share it safely throughout staging.
-  function mutableChildSequence(parent: GraphNode, role: string) {
+  function stageWritableChildSequence(parent: GraphNode, role: string) {
     if (!created.has(parent.ref.id) && !parent.def.movableRoles?.includes(role)) {
       throw Error('fixed structural boundary');
     }
-    const links = stageLinks(parent);
+    const links = stageWritableLinks(parent);
     if (!links.outgoing.has(role) || links.outgoing.get(role) === parent.outgoing.get(role)) {
       links.outgoing.set(role, [...(links.outgoing.get(role) ?? [])]);
     }
@@ -101,13 +104,13 @@ export function prepareAssembly(plan: Assembly, store: Store): RelationshipEdit 
   }
   /** Remove the child’s current staged ownership, adjusting both endpoint counts. Return its prior slot for reversal, or undefined for a new unattached child. */
   function detachFromParent(node: GraphNode) {
-    const links = stageLinks(node);
+    const links = stageWritableLinks(node);
     const parent = links.parent;
     if (!parent) {
       return;
     }
     const role = links.parentRole!;
-    const list = mutableChildSequence(parent, role);
+    const list = stageWritableChildSequence(parent, role);
     const index = list.indexOf(node.ref);
     if (index < 0) {
       throw Error('inconsistent ownership');
@@ -122,30 +125,30 @@ export function prepareAssembly(plan: Assembly, store: Store): RelationshipEdit 
   // Each index addresses the staged sequence after detaching this child,
   // including the effects of all earlier placements in this assembly.
   for (const placement of plan.place) {
-    const child = resolveBlock(placement.child);
-    const parent = resolveBlock(placement.parent);
+    const child = resolveStagedOrLiveBlock(placement.child);
+    const parent = resolveStagedOrLiveBlock(placement.parent);
     if (changes.has(child)) {
       throw Error('place each child once');
     }
     const from = detachFromParent(child);
     const { role, index } = placement;
-    const list = mutableChildSequence(parent, role);
+    const list = stageWritableChildSequence(parent, role);
     if (!Number.isSafeInteger(index) || index < 0 || index > list.length) {
       throw Error('invalid placement index');
     }
     list.splice(index, 0, child.ref);
     adjustRoleCount(parent, child, role, 'subject', 1);
     adjustRoleCount(child, parent, role, 'object', 1);
-    Object.assign(stageLinks(child), { parent, parentRole: role });
+    Object.assign(stageWritableLinks(child), { parent, parentRole: role });
     changes.set(child, { from, to: { parent: parent.ref, role, index } });
   }
   for (const id of plan.retire ?? []) {
-    const node = resolveBlock(id);
-    if (changes.has(node) || node.editor || !currentLinks(node).parent) {
+    const node = resolveStagedOrLiveBlock(id);
+    if (changes.has(node) || node.editor || !readStagedOrLiveLinks(node).parent) {
       throw Error('only emptied compositions can retire');
     }
     const from = detachFromParent(node);
-    if ([...currentLinks(node).counts.values()].some(Boolean)) {
+    if ([...readStagedOrLiveLinks(node).counts.values()].some(Boolean)) {
       throw Error('retired Block still participates in relationships');
     }
     retired.add(node);
@@ -168,7 +171,7 @@ export function prepareAssembly(plan: Assembly, store: Store): RelationshipEdit 
     for (
       let ancestor: GraphNode | undefined = node;
       ancestor;
-      ancestor = currentLinks(ancestor).parent
+      ancestor = readStagedOrLiveLinks(ancestor).parent
     ) {
       if (seen.has(ancestor)) {
         throw Error('cyclic placement');
@@ -185,30 +188,30 @@ export function prepareAssembly(plan: Assembly, store: Store): RelationshipEdit 
       if (!slot) {
         continue;
       }
-      const node = resolveBlock(slot.parent.id);
+      const node = resolveStagedOrLiveBlock(slot.parent.id);
       const roles = affected.get(node) ?? new Set();
       affected.set(node, roles.add(slot.role));
     }
   }
   let forward = true;
   /** Install staged or original links and activate the matching set of created and retired nodes. Record replay direction for later notification. */
-  function installMemberships(next: boolean) {
+  function installStagedOrPriorMemberships(next: boolean) {
     forward = next;
     for (const [node, links] of next ? after : before) {
       Object.assign(node, links);
     }
     for (const node of created.values()) {
-      store.activate(node, next);
+      store.setBlockActive(node, next);
     }
     for (const node of retired) {
-      store.activate(node, !next);
+      store.setBlockActive(node, !next);
     }
   }
   return {
-    apply: () => installMemberships(true),
-    undo: () => installMemberships(false),
+    installMembershipChange: () => installStagedOrPriorMemberships(true),
+    restorePreviousMembership: () => installStagedOrPriorMemberships(false),
     /** Stamp touched relationships, then notify active old and new parents in separate release and mount passes at this revision. */
-    publish(revision) {
+    notifyRelationshipListeners(revision) {
       for (const node of after.keys()) {
         node.relationshipRevision = revision;
       }
@@ -219,10 +222,10 @@ export function prepareAssembly(plan: Assembly, store: Store): RelationshipEdit 
           if (forward ? retired.has(node) : created.has(node.ref.id)) {
             continue;
           }
-          node.changes.publish(
+          node.changes.notifyEligibleListeners(
             Object.freeze({ revision, phase, roles: Object.freeze([...roles]) }),
             () => {},
-            store.failed,
+            store.countListenerFailure,
           );
         }
       }

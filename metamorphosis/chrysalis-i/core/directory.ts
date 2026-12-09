@@ -15,7 +15,7 @@ const SPREAD_CUTOFF = 1024;
 /** Replace an inclusive span (also accepts index zero in an empty directory).
  * The usual edit mutates the original array. A large paste builds a directory
  * without passing one argument per page. Callers must retain the return value. */
-export function replaceDirectorySpan<T>(
+export function replaceDirectoryPageSpan<T>(
   directory: T[],
   firstRemovedIndex: number,
   lastRemovedIndex: number,

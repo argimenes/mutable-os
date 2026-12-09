@@ -16,7 +16,7 @@ function validateTypeKey(key: string) {
   return key;
 }
 /** Validate relationship direction, kind and cardinality. Freeze a copy so a later caller mutation cannot alter the installed rule. */
-function admitRole(rule: Role) {
+function validateAndFreezeRole(rule: Role) {
   if (
     !rule.name ||
     !rule.peer ||
@@ -55,7 +55,7 @@ export function createRegistry(): Registry {
         ) {
           throw Error('invalid data validator');
         }
-        const roles = definition.roles.map(admitRole);
+        const roles = definition.roles.map(validateAndFreezeRole);
         if (new Set(roles.map((role) => role.end + '/' + role.name)).size !== roles.length) {
           throw Error('ambiguous role');
         }

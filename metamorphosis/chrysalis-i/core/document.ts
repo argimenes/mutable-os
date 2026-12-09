@@ -47,9 +47,9 @@ interface TextState {
 }
 // Only the graph owner constructs these validated, reversible relationship edits.
 export interface RelationshipEdit {
-  apply(): void;
-  undo(): void;
-  publish(revision: number): void;
+  installMembershipChange(): void;
+  restorePreviousMembership(): void;
+  notifyRelationshipListeners(revision: number): void;
 }
 /** Replayable change to one owner, with a TextState for dispatch and an optional graph-owned relationship operation. */
 interface Edit {
@@ -65,14 +65,14 @@ interface Entry extends Edit {
   origin?: EditOrigin;
 }
 /** Construct the inverse for undo. Exchange text payloads, Property images and relationship actions without changing the original entry. */
-function reverseEdit(edit: Edit): Edit {
+function invertEditForUndo(edit: Edit): Edit {
   const splice = edit.splice;
   return {
     state: edit.state,
     relationship: edit.relationship && {
-      apply: edit.relationship.undo,
-      undo: edit.relationship.apply,
-      publish: edit.relationship.publish,
+      installMembershipChange: edit.relationship.restorePreviousMembership,
+      restorePreviousMembership: edit.relationship.installMembershipChange,
+      notifyRelationshipListeners: edit.relationship.notifyRelationshipListeners,
     },
 
     splice: splice && {
@@ -180,11 +180,11 @@ export class DocumentWriter {
           }
           owner.#busy = true;
           try {
-            const wasDirty = owner.#dirty();
+            const wasDirty = owner.#hasUnsavedChanges();
             owner.#savedContentToken = token;
             owner.#confirmedSequence = sequence;
-            if (owner.#dirty() !== wasDirty) {
-              owner.#publishDirty();
+            if (owner.#hasUnsavedChanges() !== wasDirty) {
+              owner.#notifyDirtyStateListeners();
             }
           } finally {
             owner.#busy = false;
@@ -202,13 +202,13 @@ export class DocumentWriter {
       throw Error('disposed owner');
     }
   }
-  #dirty() {
+  #hasUnsavedChanges() {
     return this.#contentToken !== this.#savedContentToken;
   }
   /** Deliver the current revision and dirty bit on a save transition without issuing a content revision. */
-  #publishDirty() {
-    this.#meta.dirty.publish(
-      Object.freeze({ revision: this.#revision, dirty: this.#dirty() }),
+  #notifyDirtyStateListeners() {
+    this.#meta.dirty.notifyEligibleListeners(
+      Object.freeze({ revision: this.#revision, dirty: this.#hasUnsavedChanges() }),
       () => {
         this.#detail.ownerDeliveries++;
       },
@@ -218,7 +218,7 @@ export class DocumentWriter {
     );
   }
   /** Bind a stable Editor to one Block. Validate restored nonempty scalar ranges and owner-wide IDs while populating its indices. Admission errors abort the caller’s admission. */
-  bind(ref: Ref, text: string, marks: readonly Mark[] = []): Editor {
+  bindTextBlockEditor(ref: Ref, text: string, marks: readonly Mark[] = []): Editor {
     const state: TextState = {
       active: true,
       ref,
@@ -227,7 +227,7 @@ export class DocumentWriter {
       listeners: new Channel(),
     };
     for (const mark of marks) {
-      this.#validateScalarRange(state, mark.start, mark.end);
+      this.#validateAndConvertScalarRange(state, mark.start, mark.end);
       if (
         mark.start === mark.end ||
         !Number.isSafeInteger(mark.id) ||
@@ -243,7 +243,7 @@ export class DocumentWriter {
       this.#segments.add(mark.segment);
       this.#nextId = Math.max(this.#nextId, mark.id + 1, mark.segment + 1);
       this.#policies.set(mark.type, this.#registry.annotation(mark.type));
-      state.properties.installChanges(
+      state.properties.installPropertyChanges(
         [{ kind: 'created', after: Object.freeze({ ...mark }) }],
         undefined,
         this.#policies,
@@ -271,25 +271,25 @@ export class DocumentWriter {
       },
       get dirty() {
         requireActiveBlock();
-        return owner.#dirty();
+        return owner.#hasUnsavedChanges();
       },
       get length() {
         requireActiveBlock();
-        return state.buffer.length;
+        return state.buffer.scalarLength;
       },
-      readRange: (a, b) => {
+      readRange: (startScalarGap, endScalarGap) => {
         requireActiveBlock();
-        return state.buffer.slice(a, b);
+        return state.buffer.readScalarRange(startScalarGap, endScalarGap);
       },
       read: () => {
         requireActiveBlock();
         this.#work.textReads++;
-        return state.buffer.read();
+        return state.buffer.readWholeText();
       },
       marks: () => {
         requireActiveBlock();
         this.#work.markReads++;
-        return state.properties.all();
+        return state.properties.snapshotAllProperties();
       },
       mark: (id, expectedRevision) => {
         requireActiveBlock();
@@ -297,7 +297,7 @@ export class DocumentWriter {
           throw Error('stale revision');
         }
         this.#detail.propertyLookups++;
-        return state.properties.get(id);
+        return state.properties.snapshotPropertyById(id);
       },
       /** Only the current target publication can supply a reversible per-ID detail. Index changed IDs lazily on the first request. */
       detail: (delta, id) => {
@@ -311,42 +311,46 @@ export class DocumentWriter {
             change,
           ]),
         );
-        return state.properties.detail(id, delta.splice, this.#publishedChangesById.get(id));
+        return state.properties.describePropertyDuringPublication(
+          id,
+          delta.splice,
+          this.#publishedChangesById.get(id),
+        );
       },
       boundaries: (at) => {
         requireActiveBlock();
-        state.buffer.unit(at);
-        return state.properties.boundaries(at);
+        state.buffer.blockScalarGapToUtf16Gap(at);
+        return state.properties.findPropertyIdsAtGap(at);
       },
       intersect: (start, end) => {
         requireActiveBlock();
-        this.#validateScalarRange(state, start, end);
-        return state.properties.intersect(start, end);
+        this.#validateAndConvertScalarRange(state, start, end);
+        return state.properties.snapshotOverlappingProperties(start, end);
       },
       unitAt: (gap) => {
         requireActiveBlock();
-        return state.buffer.unit(gap);
+        return state.buffer.blockScalarGapToUtf16Gap(gap);
       },
       scalarAt: (unit) => {
         requireActiveBlock();
-        return state.buffer.scalar(unit);
+        return state.buffer.blockUtf16GapToScalarGap(unit);
       },
       dispatch: (command, expectedRevision, origin) =>
-        this.#dispatch(state, command, expectedRevision, origin),
+        this.#dispatchEditorCommand(state, command, expectedRevision, origin),
       subscribe: (fn, close, fail) => {
         requireActiveBlock();
-        return state.listeners.subscribe(fn, close, fail);
+        return state.listeners.registerListener(fn, close, fail);
       },
       subscribeOwner: (field, fn, close, fail) => {
         requireActiveBlock();
-        return this.#meta[field].subscribe(fn, close, fail);
+        return this.#meta[field].registerListener(fn, close, fail);
       },
     });
     this.#byEditor.set(editor, state);
     return editor;
   }
   /** Switch a bound editor between live membership and history retention without changing its object identity. */
-  retain(editor: Editor, active: boolean) {
+  setEditorActive(editor: Editor, active: boolean) {
     const state = this.#byEditor.get(editor)!;
     state.active = active;
     if (active) {
@@ -356,21 +360,26 @@ export class DocumentWriter {
     }
   }
   /** Discard duplicate-ID tables after initial graph admission. New identities use the monotonic allocator. */
-  finishAdmission() {
+  releaseRestoredIdChecks() {
     this.#ids.clear();
     this.#segments.clear();
   }
   /** Validate an ordered pair of block-local scalar gaps by translating each into a UTF-16 gap. Conversion performs end checks. */
-  #validateScalarRange(state: TextState, start: number, end: number) {
-    const startUnit = state.buffer.unit(start);
-    const endUnit = state.buffer.unit(end);
+  #validateAndConvertScalarRange(state: TextState, start: number, end: number) {
+    const startUnit = state.buffer.blockScalarGapToUtf16Gap(start);
+    const endUnit = state.buffer.blockScalarGapToUtf16Gap(end);
     if (endUnit < startUnit) {
       throw Error('reversed range');
     }
     return [startUnit, endUnit];
   }
   /** Require the caller’s base revision and a live idle owner. Guard admission and publication until all observers have returned. */
-  #dispatch(state: TextState, command: Command, expectedRevision: number, origin?: EditOrigin) {
+  #dispatchEditorCommand(
+    state: TextState,
+    command: Command,
+    expectedRevision: number,
+    origin?: EditOrigin,
+  ) {
     this.#requireLiveOwner();
     if (this.#busy) {
       throw Error('mutation during admission or publication');
@@ -386,7 +395,7 @@ export class DocumentWriter {
     }
     this.#busy = true;
     try {
-      return this.#execute(state, { ...command }, origin);
+      return this.#resolveAndCommitCommand(state, { ...command }, origin);
     } finally {
       this.#publishing = undefined;
       this.#publishedChangesById = undefined;
@@ -394,12 +403,12 @@ export class DocumentWriter {
     }
   }
   /** Admit a graph-owned relationship edit against the owner revision. A split may also truncate a Text Block. Plan both halves before installing either. */
-  move(
+  commitStructuralEdit(
     revision: number,
-    prepare: () => RelationshipEdit | undefined,
+    prepareRelationshipEdit: () => RelationshipEdit | undefined,
     truncate?: { editor: Editor; at: number },
     origin?: EditOrigin,
-    admit?: () => void,
+    validateAdmission?: () => void,
   ) {
     this.#requireLiveOwner();
     if (this.#busy || this.#revision !== revision || revision === Number.MAX_SAFE_INTEGER) {
@@ -417,21 +426,21 @@ export class DocumentWriter {
         if (!source) {
           throw Error('foreign text target');
         }
-        const end = source.buffer.length;
-        if (source.properties.intersect(truncate.at, end).length) {
+        const end = source.buffer.scalarLength;
+        if (source.properties.snapshotOverlappingProperties(truncate.at, end).length) {
           throw Error('Split would move an annotated range');
         }
-        textEdit = this.#planReplacement(source, {
+        textEdit = this.#planTextReplacement(source, {
           kind: 'replace',
           start: truncate.at,
           end,
           text: '',
         });
       }
-      const relationship = prepare();
-      admit?.();
+      const relationship = prepareRelationshipEdit();
+      validateAdmission?.();
       if (relationship) {
-        this.#commit(
+        this.#installAndPublishEdit(
           { ...(textEdit?.edit ?? { state, properties: [] }), relationship },
           'move',
           textEdit?.prepared,
@@ -444,12 +453,12 @@ export class DocumentWriter {
     }
   }
   /** Resolve a command to a reversible edit. Empty history or equal text leaves the revision unchanged. Restore view hints only to a matching occurrence or scope. */
-  #execute(state: TextState, command: Command, origin?: EditOrigin) {
+  #resolveAndCommitCommand(state: TextState, command: Command, origin?: EditOrigin) {
     this.#requireLiveOwner();
     let edit: Edit | undefined;
-    let prepared: ReturnType<TextBuffer['prepare']> | undefined;
+    let prepared: ReturnType<TextBuffer['prepareTextReplacement']> | undefined;
     if (command.kind === 'replace') {
-      const plan = this.#planReplacement(state, command);
+      const plan = this.#planTextReplacement(state, command);
       edit = plan?.edit;
       prepared = plan?.prepared;
     } else if (command.kind === 'annotate' || command.kind === 'annotateMany') {
@@ -459,7 +468,7 @@ export class DocumentWriter {
         throw Error('Expected at least one range');
       }
       for (const range of ranges) {
-        this.#validateScalarRange(state, range.start, range.end);
+        this.#validateAndConvertScalarRange(state, range.start, range.end);
         if (range.start === range.end) {
           throw Error('range must contain text');
         }
@@ -477,7 +486,7 @@ export class DocumentWriter {
       this.#policies.set(command.type, policy);
       edit = { state, properties };
     } else if (command.kind === 'remove') {
-      const before = state.properties.get(command.id);
+      const before = state.properties.snapshotPropertyById(command.id);
       if (!before) {
         throw Error('unknown local property');
       }
@@ -485,7 +494,7 @@ export class DocumentWriter {
     } else if (command.kind === 'undo') {
       const original = this.#undoStack.at(-1);
       if (original) {
-        edit = reverseEdit(original);
+        edit = invertEditForUndo(original);
       }
     } else if (command.kind === 'redo') {
       edit = this.#redoStack.at(-1);
@@ -509,7 +518,7 @@ export class DocumentWriter {
       traversed.origin.occurrence === origin?.occurrence
         ? traversed.origin[command.kind === 'undo' ? 'before' : 'after']
         : undefined;
-    this.#commit(edit, command.kind, prepared, origin);
+    this.#installAndPublishEdit(edit, command.kind, prepared, origin);
     const focus =
       origin?.scope && origin.scope === traversed?.origin?.scope
         ? traversed?.origin?.[command.kind === 'undo' ? 'beforeFocus' : 'afterFocus']
@@ -523,22 +532,26 @@ export class DocumentWriter {
     return { revision: this.#revision, changed: true };
   }
   /** Compare the requested scalar slice, retaining removed text for undo. Stage new text coordinates and exceptional Property images against the same old state. */
-  #planReplacement(state: TextState, command: Extract<Command, { kind: 'replace' }>) {
+  #planTextReplacement(state: TextState, command: Extract<Command, { kind: 'replace' }>) {
     const { start, end, text } = command;
-    const startUnit = state.buffer.unit(start);
-    const removed = state.buffer.slice(start, end);
+    const startUnit = state.buffer.blockScalarGapToUtf16Gap(start);
+    const removed = state.buffer.readScalarRange(start, end);
     if (removed !== text) {
-      const prepared = state.buffer.prepare(start, end, text);
+      const prepared = state.buffer.prepareTextReplacement(start, end, text);
       const splice: Splice = {
         at: start,
         unit: startUnit,
         removed,
         inserted: text,
         removedScalars: end - start,
-        insertedScalars: prepared.scalars,
+        insertedScalars: prepared.insertedScalarCount,
       };
       return {
-        edit: { state, splice, properties: state.properties.planReplacement(splice) },
+        edit: {
+          state,
+          splice,
+          properties: state.properties.planPropertyChangesForReplacement(splice),
+        },
         prepared,
       };
     }
@@ -548,7 +561,7 @@ export class DocumentWriter {
   /** Retained totals include both stacks. The redo counters measure the subset
    * that a new edit will discard. Replay transfers ownership without changing
    * total retention. A new edit may coalesce typing, then evict old undo entries. */
-  #recordHistory(edit: Edit, kind: Command['kind'] | 'move', origin?: EditOrigin) {
+  #updateHistoryForCommit(edit: Edit, kind: Command['kind'] | 'move', origin?: EditOrigin) {
     const { state, splice, properties } = edit;
     const units = (splice?.removed.length ?? 0) + (splice?.inserted.length ?? 0);
     if (kind === 'undo') {
@@ -629,30 +642,35 @@ export class DocumentWriter {
    * saved splice against the current text and stages it here. The kind selects
    * new history or stack traversal. A structure-only edit publishes to graph
    * and owner observers. A combined edit first notifies the affected Text Block. */
-  #commit(
+  #installAndPublishEdit(
     edit: Edit,
     kind: Command['kind'] | 'move',
-    prepared?: ReturnType<TextBuffer['prepare']>,
+    prepared?: ReturnType<TextBuffer['prepareTextReplacement']>,
     origin?: EditOrigin,
   ) {
-    const wasDirty = this.#dirty();
+    const wasDirty = this.#hasUnsavedChanges();
     const { state, splice, properties } = edit;
     if (splice) {
       const { at, unit, removed, inserted } = splice;
       const endUnit = unit + removed.length;
       const bufferChange =
-        prepared ?? state.buffer.prepare(at, state.buffer.scalar(endUnit), inserted);
+        prepared ??
+        state.buffer.prepareTextReplacement(
+          at,
+          state.buffer.blockUtf16GapToScalarGap(endUnit),
+          inserted,
+        );
 
-      bufferChange.install();
+      bufferChange.installTextReplacement();
     }
     if (edit.relationship) {
-      edit.relationship.apply();
+      edit.relationship.installMembershipChange();
     }
     if (!edit.relationship || splice) {
-      state.properties.installChanges(properties, splice, this.#policies);
+      state.properties.installPropertyChanges(properties, splice, this.#policies);
     }
     // Advance history and the dirty token before any observer can query them.
-    this.#recordHistory(edit, kind, origin);
+    this.#updateHistoryForCommit(edit, kind, origin);
     this.#work.transactions++;
     this.#work.changedSegments += properties.length;
     if (!Object.isFrozen(properties)) {
@@ -665,57 +683,57 @@ export class DocumentWriter {
       target: state.ref,
       baseRevision: this.#revision,
       revision: ++this.#revision,
-      dirty: this.#dirty(),
+      dirty: this.#hasUnsavedChanges(),
       splice: splice && Object.freeze(splice),
       properties,
     });
-    const failed = () => {
+    const countListenerFailure = () => {
       this.#work.listenerFailures++;
     };
     if (!edit.relationship || splice) {
       this.#detail.eligibleBlockListeners += state.listeners.size;
       this.#publishing = delta;
-      state.listeners.publish(
+      state.listeners.notifyEligibleListeners(
         delta,
         () => {
           this.#work.deliveries++;
         },
-        failed,
+        countListenerFailure,
       );
     }
-    edit.relationship?.publish(this.#revision);
+    edit.relationship?.notifyRelationshipListeners(this.#revision);
     const metadata = Object.freeze({ revision: this.#revision, dirty: delta.dirty });
     this.#detail.eligibleOwnerListeners +=
       this.#meta.revision.size + (metadata.dirty !== wasDirty ? this.#meta.dirty.size : 0);
-    this.#meta.revision.publish(
+    this.#meta.revision.notifyEligibleListeners(
       metadata,
       () => {
         this.#detail.ownerDeliveries++;
       },
-      failed,
+      countListenerFailure,
     );
     if (metadata.dirty !== wasDirty) {
-      this.#meta.dirty.publish(
+      this.#meta.dirty.notifyEligibleListeners(
         metadata,
         () => {
           this.#detail.ownerDeliveries++;
         },
-        failed,
+        countListenerFailure,
       );
     }
   }
 
   /** Close owner channels and release active block state and retained history. Previously handed-out editors consult the owner lifetime on their next call. */
-  dispose() {
+  disposeOwnerState() {
     this.#closed = true;
-    const failed = () => {
+    const countListenerFailure = () => {
       this.#work.listenerFailures++;
     };
-    this.#meta.revision.close(failed);
-    this.#meta.dirty.close(failed);
+    this.#meta.revision.withdrawAndCloseListeners(countListenerFailure);
+    this.#meta.dirty.withdrawAndCloseListeners(countListenerFailure);
     for (const state of this.#states) {
-      state.listeners.close(failed);
-      state.properties.clear();
+      state.listeners.withdrawAndCloseListeners(countListenerFailure);
+      state.properties.discardPropertiesAndIndices();
       state.buffer = new TextBuffer('');
     }
     this.#detail.historyUnits -= this.#retainedUnits;

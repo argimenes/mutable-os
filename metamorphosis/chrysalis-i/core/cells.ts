@@ -26,41 +26,48 @@ export function materialiseCells(editor: Editor) {
 
   /** Apply an accepted block-local scalar splice without materialising text.
    * Metadata-only deltas advance the cursor while retaining all identities. */
-  function catchUpToPublication(delta?: Delta) {
+  function advanceCellsToPublishedRevision(delta?: Delta) {
     if (!delta || delta.revision <= projectedRevision) {
       return;
     }
     const splice = delta.splice;
     if (splice) {
-      runs.splice(splice.at, splice.removedScalars, splice.insertedScalars);
+      runs.remapCellsAfterTextReplacement(splice.at, splice.removedScalars, splice.insertedScalars);
     }
     projectedRevision = delta.revision;
   }
 
   /** Release the page directory and its editor read callback after withdrawal. */
-  function closeProjection() {
+  function releaseCellProjection() {
     unsubscribe = undefined;
-    runs.close();
+    runs.releasePagesAndReader();
   }
 
-  unsubscribe = editor.subscribe(catchUpToPublication, closeProjection, closeProjection);
+  /** Implement the public at(index) accessor. An earlier listener can read during
+   * publication, so reconcile the projection before returning or creating a Cell. */
+  function readOrMaterialiseCurrentCell(scalarIndex: number) {
+    if (unsubscribe) {
+      advanceCellsToPublishedRevision(editor.publishing);
+    }
+    return runs.getOrMaterialiseCell(scalarIndex);
+  }
+
+  unsubscribe = editor.subscribe(
+    advanceCellsToPublishedRevision,
+    releaseCellProjection,
+    releaseCellProjection,
+  );
   return Object.freeze({
     get length() {
       if (unsubscribe) {
-        catchUpToPublication(editor.publishing);
+        advanceCellsToPublishedRevision(editor.publishing);
       }
-      return runs.length;
+      return runs.scalarLength;
     },
-    /** Read the zero-based scalar's stable identity, or undefined outside the block. */
-    at(scalarIndex: number) {
-      if (unsubscribe) {
-        catchUpToPublication(editor.publishing);
-      }
-      return runs.at(scalarIndex);
-    },
+    at: readOrMaterialiseCurrentCell,
     dispose() {
       unsubscribe?.();
-      closeProjection();
+      releaseCellProjection();
     },
   });
 }

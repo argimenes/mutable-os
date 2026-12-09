@@ -18,9 +18,9 @@ import type {
   Splice,
   Work,
 } from '../sdk.ts';
-import { Anchors, scalarGap, encodedKey, type Anchor } from './anchors.ts';
+import { Anchors, readAnchorScalarGap, readEncodedAnchorKey, type Anchor } from './anchors.ts';
 import { Intervals } from './intervals.ts';
-import { reanchor } from './ranges.ts';
+import { projectMarkAcrossReplacement } from './ranges.ts';
 
 /** A live record retains its segment identity and admitted affinity policy across edits. */
 interface Entry {
@@ -36,8 +36,8 @@ function snapshotMark(entry: Entry): Mark {
     id: entry.id,
     segment: entry.segment,
     type: entry.policy.key,
-    start: scalarGap(entry.start),
-    end: scalarGap(entry.end),
+    start: readAnchorScalarGap(entry.start),
+    end: readAnchorScalarGap(entry.end),
   });
 }
 const sortByPropertyId = (marks: Mark[]) => marks.sort((a, b) => a.id - b.id);
@@ -57,21 +57,21 @@ export class Properties {
     this.#diag = diag;
   }
   /** Return a detached view of one live ID, or undefined after retirement. */
-  get(id: number) {
+  snapshotPropertyById(id: number) {
     const entry = this.#records.get(id);
     return entry && snapshotMark(entry);
   }
   /** Explicit full inventory. Ordinary edit planning has no reason to enumerate it. */
-  all() {
+  snapshotAllProperties() {
     return sortByPropertyId(Array.from(this.#records.values(), snapshotMark));
   }
   /** Return ID-ordered snapshots sharing at least one scalar with the half-open query interval. */
-  intersect(startGap: number, endGap: number) {
+  snapshotOverlappingProperties(startGap: number, endGap: number) {
     const hits: Mark[] = [];
     if (startGap < endGap) {
-      this.#intervals.intersect(startGap, endGap, (id) => {
+      this.#intervals.visitOverlappingPropertyIds(startGap, endGap, (id) => {
         this.#work.segmentVisits++;
-        hits.push(this.get(id)!);
+        hits.push(this.snapshotPropertyById(id)!);
       });
     }
     return sortByPropertyId(hits);
@@ -79,7 +79,7 @@ export class Properties {
   /** Deduplicate IDs using either endpoint in this inclusive encoded-key span. */
   #idsUsingEndpoints(lowestKey: number, highestKey: number) {
     const ids = new Set<number>();
-    this.#anchors.between(lowestKey, highestKey, (anchor) => {
+    this.#anchors.visitAnchorsInKeyRange(lowestKey, highestKey, (anchor) => {
       for (const id of anchor.start) {
         ids.add(id);
       }
@@ -90,13 +90,13 @@ export class Properties {
     return ids;
   }
   /** Both affinities at the same scalar gap are observable boundary hits. */
-  boundaries(at: number) {
+  findPropertyIdsAtGap(at: number) {
     return [...this.#idsUsingEndpoints(2 * at, 2 * at + 1)];
   }
   /** Produce reversible history images only for exceptional boundaries. A pure insertion yields no images.
-   * installChanges will translate the suffix when the writer commits. For a removal, consult endpoints
+   * installPropertyChanges will translate the suffix when the writer commits. For a removal, consult endpoints
    * in the consumed span and the cut edges instead of scanning all Properties. */
-  planReplacement(splice: Splice): PropertyChange[] {
+  planPropertyChangesForReplacement(splice: Splice): PropertyChange[] {
     if (!splice.removedScalars) {
       return [];
     }
@@ -106,18 +106,18 @@ export class Properties {
     // membership at the cut edges. Pure deletion only needs the exact pair
     // spanning the cut: its outward referents survive but its range is empty.
     if (splice.insertedScalars) {
-      this.#anchors.between(2 * splice.at, 2 * splice.at, (anchor) => {
+      this.#anchors.visitAnchorsInKeyRange(2 * splice.at, 2 * splice.at, (anchor) => {
         for (const id of anchor.start) {
           ids.add(id);
         }
       });
-      this.#anchors.between(2 * end + 1, 2 * end + 1, (anchor) => {
+      this.#anchors.visitAnchorsInKeyRange(2 * end + 1, 2 * end + 1, (anchor) => {
         for (const id of anchor.end) {
           ids.add(id);
         }
       });
     } else {
-      for (const id of this.#intervals.exact(2 * splice.at, 2 * end + 1)) {
+      for (const id of this.#intervals.findIdsWithExactEndpoints(2 * splice.at, 2 * end + 1)) {
         ids.add(id);
       }
     }
@@ -126,7 +126,13 @@ export class Properties {
       this.#work.segmentVisits++;
       const entry = this.#records.get(id)!;
       const before = snapshotMark(entry);
-      const after = reanchor(before, splice.at, end, splice.insertedScalars, entry.policy);
+      const after = projectMarkAcrossReplacement(
+        before,
+        splice.at,
+        end,
+        splice.insertedScalars,
+        entry.policy,
+      );
       if (!after) {
         changes.push({ kind: 'retired', before });
         continue;
@@ -134,12 +140,12 @@ export class Properties {
       // A consumed referent disappears even if its numeric gap happens to survive.
       // Other endpoints need rebinding only when policy disagrees with suffix translation.
       const requiresNewHandle = (anchor: Anchor, proposedGap: number) => {
-        const anchorKey = encodedKey(anchor);
+        const anchorKey = readEncodedAnchorKey(anchor);
         if (anchorKey > 2 * splice.at && anchorKey <= 2 * end) {
           return true;
         }
         const shift = anchorKey > 2 * end ? splice.insertedScalars - splice.removedScalars : 0;
-        return proposedGap !== scalarGap(anchor) + shift;
+        return proposedGap !== readAnchorScalarGap(anchor) + shift;
       };
       const startRebound = requiresNewHandle(entry.start, after.start);
       const endRebound = requiresNewHandle(entry.end, after.end);
@@ -164,7 +170,7 @@ export class Properties {
   /** Install a writer-admitted forward or inverse change set. Detach under old
    * coordinates, translate survivors, then index post-edit handles. All input
    * IDs and policies must have been admitted before entering this mutation. */
-  installChanges(
+  installPropertyChanges(
     changes: readonly PropertyChange[],
     splice: Splice | undefined,
     policies: ReadonlyMap<string, AnnotationType>,
@@ -176,10 +182,10 @@ export class Properties {
         continue;
       }
       const entry = this.#records.get(change.before.id)!;
-      this.#intervals.change(entry.start, entry.end, entry.id, false);
+      this.#intervals.setPropertyIntervalMembership(entry.start, entry.end, entry.id, 'detach');
       for (const side of ['start', 'end'] as const) {
         if (change.kind === 'retired' || change.boundary === 'both' || change.boundary === side) {
-          this.#anchors.release(entry[side], side, entry.id);
+          this.#anchors.detachPropertyEndpoint(entry[side], side, entry.id);
           this.#diag.boundaryWrites++;
         }
       }
@@ -190,7 +196,7 @@ export class Properties {
     // The remaining handles preserve order. One suffix translation keeps both
     // the ID table and the interval maxima valid for unchanged Properties.
     if (splice) {
-      this.#anchors.shift(
+      this.#anchors.translateAnchorSuffix(
         2 * (splice.at + splice.removedScalars) + 1,
         2 * (splice.insertedScalars - splice.removedScalars),
       );
@@ -205,7 +211,7 @@ export class Properties {
       const previousEntry = this.#records.get(mark.id);
       // An unchanged side of a rebound record still owns its old handle. Newly
       // acquired sides encode inclusion differently at the start and end.
-      const resolveEndpoint = (side: 'start' | 'end', sticksRight: boolean) => {
+      const reuseOrAttachEndpoint = (side: 'start' | 'end', sticksRight: boolean) => {
         if (
           change.kind === 'reanchored' &&
           change.boundary !== 'both' &&
@@ -214,19 +220,27 @@ export class Properties {
           return previousEntry![side];
         }
         this.#diag.boundaryWrites++;
-        return this.#anchors.acquire(2 * mark[side] + Number(sticksRight), side, mark.id);
+        return this.#anchors.attachPropertyEndpoint(
+          2 * mark[side] + Number(sticksRight),
+          side,
+          mark.id,
+        );
       };
-      const start = resolveEndpoint('start', !policy.includeStart);
-      const end = resolveEndpoint('end', policy.includeEnd);
+      const start = reuseOrAttachEndpoint('start', !policy.includeStart);
+      const end = reuseOrAttachEndpoint('end', policy.includeEnd);
       this.#records.set(mark.id, { id: mark.id, segment: mark.segment, policy, start, end });
-      this.#intervals.change(start, end, mark.id, true);
+      this.#intervals.setPropertyIntervalMembership(start, end, mark.id, 'attach');
     }
   }
   /** Reconstruct both views during publication. For unchanged IDs the writer keeps
    * no history image. Invert the surviving suffix translation on demand and test
    * overlap against removed and inserted text in their respective coordinates. */
-  detail(id: number, splice?: Splice, change?: PropertyChange): MarkDetail {
-    const after = change && 'after' in change ? change.after : this.get(id);
+  describePropertyDuringPublication(
+    id: number,
+    splice?: Splice,
+    change?: PropertyChange,
+  ): MarkDetail {
+    const after = change && 'after' in change ? change.after : this.snapshotPropertyById(id);
     let before = after;
     if (change) {
       before = 'before' in change ? change.before : undefined;
@@ -234,8 +248,8 @@ export class Properties {
     if (!change && after && splice) {
       const entry = this.#records.get(id)!;
       const recoverPreviousGap = (anchor: Anchor) =>
-        scalarGap(anchor) +
-        (encodedKey(anchor) > 2 * (splice.at + splice.insertedScalars)
+        readAnchorScalarGap(anchor) +
+        (readEncodedAnchorKey(anchor) > 2 * (splice.at + splice.insertedScalars)
           ? splice.removedScalars - splice.insertedScalars
           : 0);
       before = Object.freeze({
@@ -253,9 +267,9 @@ export class Properties {
     return Object.freeze({ before, after, membershipChanged });
   }
   /** Drop indices and record ownership when the writer closes this state. */
-  clear() {
+  discardPropertiesAndIndices() {
     this.#records.clear();
-    this.#intervals.clear();
-    this.#anchors.clear();
+    this.#intervals.discardIntervalTree();
+    this.#anchors.releaseAllAnchorPages();
   }
 }

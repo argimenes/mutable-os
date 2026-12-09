@@ -7,10 +7,8 @@
  * [Directory](../../ontology/glossary.md#term-directory), [Unicode scalar](../../ontology/glossary.md#term-unicode-scalar)
  * [Projection](../../ontology/glossary.md#term-projection), [Text splice](../../ontology/glossary.md#term-splice)
  */
-// Optional identity projection over one TextBuffer. The editor owns scalar
-// values. This directory owns frozen Cells only after a consumer requests them.
 import type { Cell } from './cells.ts';
-import { replaceDirectorySpan } from './directory.ts';
+import { replaceDirectoryPageSpan } from './directory.ts';
 
 // I1-C's measured page size bounds a cold read to 256 scalar identities.
 // Changing it trades allocation on first access against directory maintenance.
@@ -32,28 +30,28 @@ export interface CellWork {
 /** Owns the current projection directory and borrows a callback to the current block. No page stores its own text snapshot. */
 export class CellRuns {
   #runs: Run[] = [];
-  #slice: (startScalar: number, endScalar: number) => string;
+  #readScalarRange: (startScalar: number, endScalar: number) => string;
   #work?: CellWork;
   /** Reserve unmaterialised scalar spans for the initial length. Allocation of Cell objects waits for a read. */
   constructor(
     length: number,
-    slice: (startScalar: number, endScalar: number) => string,
+    readScalarRange: (startScalar: number, endScalar: number) => string,
     work?: CellWork,
   ) {
-    this.#slice = slice;
+    this.#readScalarRange = readScalarRange;
     this.#work = work;
     for (let start = 0; start < length; start += CELLS_PER_PAGE) {
       const end = Math.min(length, start + CELLS_PER_PAGE);
       this.#runs.push({ length: end - start, end });
     }
   }
-  get length() {
+  get scalarLength() {
     return this.#runs.at(-1)?.end ?? 0;
   }
 
   // Internal boundaries belong to the run on the right. An append uses the
   // final run. For an empty directory, zero is the insertion index.
-  #runAtScalar(scalar: number) {
+  #findPageIndexForScalarIndex(scalarIndex: number) {
     let low = 0;
     let high = this.#runs.length - 1;
     while (low < high) {
@@ -61,7 +59,7 @@ export class CellRuns {
         this.#work.lookups++;
       }
       const middle = (low + high) >>> 1;
-      if (this.#runs[middle].end <= scalar) {
+      if (this.#runs[middle].end <= scalarIndex) {
         low = middle + 1;
       } else {
         high = middle;
@@ -72,17 +70,17 @@ export class CellRuns {
 
   /** A cold lookup fills the missing identities in one page. A hit reuses the
    * exact object, including identities transferred here by a previous splice. */
-  at(scalar: number) {
-    if (!Number.isInteger(scalar) || scalar < 0 || scalar >= this.length) {
+  getOrMaterialiseCell(scalarIndex: number) {
+    if (!Number.isInteger(scalarIndex) || scalarIndex < 0 || scalarIndex >= this.scalarLength) {
       return;
     }
-    const run = this.#runs[this.#runAtScalar(scalar)];
+    const run = this.#runs[this.#findPageIndexForScalarIndex(scalarIndex)];
     const startScalar = run.end - run.length;
-    const slot = scalar - startScalar;
+    const slot = scalarIndex - startScalar;
     const cells = (run.cells ??= new Array(run.length));
     if (!cells[slot]) {
       let localSlot = 0;
-      for (const scalarText of this.#slice(startScalar, run.end)) {
+      for (const scalarText of this.#readScalarRange(startScalar, run.end)) {
         if (!cells[localSlot]) {
           cells[localSlot] = Object.freeze({ scalar: scalarText });
           if (this.#work) {
@@ -98,10 +96,14 @@ export class CellRuns {
   /** Apply one accepted edit. All three inputs count Unicode scalars in the
    * old block or the inserted text. The source callback already sees new text.
    * Carry references from the old directory without reading that callback. */
-  splice(startScalar: number, removedScalars: number, insertedScalars: number) {
+  remapCellsAfterTextReplacement(
+    startScalar: number,
+    removedScalars: number,
+    insertedScalars: number,
+  ) {
     const endScalar = startScalar + removedScalars;
-    const firstRun = this.#runAtScalar(startScalar);
-    const lastRun = this.#runAtScalar(endScalar);
+    const firstRun = this.#findPageIndexForScalarIndex(startScalar);
+    const lastRun = this.#findPageIndexForScalarIndex(endScalar);
     const left = this.#runs[firstRun];
     const right = this.#runs[lastRun];
     const prefixLength = left ? startScalar - (left.end - left.length) : 0;
@@ -168,7 +170,7 @@ export class CellRuns {
         }
       }
     }
-    this.#runs = replaceDirectorySpan(this.#runs, firstRun, lastRun, pages);
+    this.#runs = replaceDirectoryPageSpan(this.#runs, firstRun, lastRun, pages);
     // Restore cumulative ends through the suffix before the next lookup.
     let end = this.#runs[firstRun - 1]?.end ?? 0;
     for (let pageIndex = firstRun; pageIndex < this.#runs.length; pageIndex++) {
@@ -181,8 +183,8 @@ export class CellRuns {
     }
   }
   /** Drop every page and the borrowed text reader. Existing external Cell references keep their own frozen scalar. */
-  close() {
+  releasePagesAndReader() {
     this.#runs = [];
-    this.#slice = () => '';
+    this.#readScalarRange = () => '';
   }
 }

@@ -22,7 +22,7 @@ import type {
   Runtime,
   Work,
 } from '../sdk.ts';
-import { prepareAssembly } from './structure.ts';
+import { prepareOwnershipAssembly } from './structure.ts';
 import { Channel } from './subscriptions.ts';
 import { DocumentWriter } from './document.ts';
 
@@ -44,7 +44,7 @@ export interface GraphNode {
 }
 type Node = GraphNode;
 // Configuration crosses the graph boundary as Mutable JSON. Freeze once at admission.
-function copyFrozenSettings(value: Record<string, unknown>) {
+function cloneAndFreezeSettings(value: Record<string, unknown>) {
   /** Freeze the detached JSON tree bottom-up, including nested arrays, before returning settings to callers. */
   function freezeDescendants(item: unknown) {
     if (item && typeof item === 'object') {
@@ -59,11 +59,11 @@ function copyFrozenSettings(value: Record<string, unknown>) {
   return copy as Readonly<Record<string, unknown>>;
 }
 /** Encode both strings as a JSON tuple so owner and local ID can themselves contain delimiters. */
-function identityKey(ref: Ref) {
+function encodeBlockIdentity(ref: Ref) {
   return JSON.stringify([ref.owner, ref.id]);
 }
 /** Find the declared role for this end, name and peer capability. Admission rejects an unmatched edge. */
-function matchingRole(node: Node, end: Role['end'], name: string, peer: Node) {
+function requireCompatibleRole(node: Node, end: Role['end'], name: string, peer: Node) {
   const rule = node.def.roles.find(
     (roleRule) =>
       roleRule.end === end &&
@@ -76,8 +76,8 @@ function matchingRole(node: Node, end: Role['end'], name: string, peer: Node) {
   return rule;
 }
 /** Charge the matching endpoint during initial admission, rejecting its maximum immediately. Minimums require the completed graph. */
-function countAdmittedRole(node: Node, end: Role['end'], name: string, peer: Node) {
-  const rule = matchingRole(node, end, name, peer);
+function countAdmittedRoleEndpoint(node: Node, end: Role['end'], name: string, peer: Node) {
+  const rule = requireCompatibleRole(node, end, name, peer);
   const count = (node.counts.get(rule) ?? 0) + 1;
   if (count > rule.max) {
     throw Error('role maximum: ' + name);
@@ -86,7 +86,7 @@ function countAdmittedRole(node: Node, end: Role['end'], name: string, peer: Nod
   return rule;
 }
 /** After all edges exist, require minimum role counts and a single-parent chain ending at a declared root. Memoize verified ancestry across starts. */
-function validateForest(nodes: Iterable<Node>) {
+function validateOwnershipForest(nodes: Iterable<Node>) {
   const verifiedAncestors = new Set<Node>();
   for (const node of nodes) {
     for (const rule of node.def.roles) {
@@ -155,19 +155,19 @@ export function createRuntime(
   };
   let closed = false;
   /** Resolve a currently active owner/local pair and charge one graph lookup. Retired and unknown IDs are unavailable. */
-  function lookup(ref: Ref) {
+  function requireActiveNode(ref: Ref) {
     if (closed) {
       throw Error('disposed runtime');
     }
     work.blockReads++;
-    const node = nodes.get(identityKey(ref));
+    const node = nodes.get(encodeBlockIdentity(ref));
     if (!node) {
       throw Error('unknown block');
     }
     return node;
   }
   /** Validate identity, text capability and settings into an unlinked node. Registration and editor binding belong to later admission stages. */
-  function buildNode(block: Block): Node {
+  function buildDetachedNode(block: Block): Node {
     const { owner, id, type, text } = block;
     const definition = registry.block(type);
     if (
@@ -175,14 +175,14 @@ export function createRuntime(
       typeof id !== 'string' ||
       !id ||
       !owner ||
-      admittedIds.has(identityKey(block))
+      admittedIds.has(encodeBlockIdentity(block))
     ) {
       throw Error('invalid or duplicate identity');
     }
     if (definition.capabilities.includes('standoff.text') !== (typeof text === 'string')) {
       throw Error('invalid text component');
     }
-    const settings = copyFrozenSettings(block.settings ?? {});
+    const settings = cloneAndFreezeSettings(block.settings ?? {});
     if (
       definition.validateData &&
       !definition.validateData(text === undefined ? settings : { ...settings, text })
@@ -201,21 +201,21 @@ export function createRuntime(
     };
   }
   for (const block of graph.blocks) {
-    const node = buildNode(block);
+    const node = buildDetachedNode(block);
     if (node.def.capabilities.includes('owner.root')) {
       if (roots.has(block.owner)) {
         throw Error('duplicate owner root');
       }
       roots.add(block.owner);
     }
-    nodes.set(identityKey(block), node);
-    admittedIds.set(identityKey(block), admittedIds.size);
+    nodes.set(encodeBlockIdentity(block), node);
+    admittedIds.set(encodeBlockIdentity(block), admittedIds.size);
   }
   for (const edge of graph.edges) {
-    const from = lookup(edge.from);
-    const to = lookup(edge.to);
-    const subject = countAdmittedRole(from, 'subject', edge.role, to);
-    const object = countAdmittedRole(to, 'object', edge.role, from);
+    const from = requireActiveNode(edge.from);
+    const to = requireActiveNode(edge.to);
+    const subject = countAdmittedRoleEndpoint(from, 'subject', edge.role, to);
+    const object = countAdmittedRoleEndpoint(to, 'object', edge.role, from);
     if (subject.kind !== object.kind) {
       throw Error('relationship kind mismatch');
     }
@@ -230,7 +230,7 @@ export function createRuntime(
     targets.push(to.ref);
     from.outgoing.set(edge.role, targets);
   }
-  validateForest(nodes.values());
+  validateOwnershipForest(nodes.values());
   for (const node of nodes.values()) {
     if (node.text === undefined) {
       continue;
@@ -240,28 +240,28 @@ export function createRuntime(
       writer = new DocumentWriter(registry, work, detail, baseline);
       writers.set(node.ref.owner, writer);
     }
-    node.editor = writer.bind(node.ref, node.text, node.marks);
+    node.editor = writer.bindTextBlockEditor(node.ref, node.text, node.marks);
     delete node.marks;
     delete node.text;
   }
   for (const writer of writers.values()) {
-    writer.finishAdmission();
+    writer.releaseRestoredIdChecks();
   }
   return Object.freeze<Runtime>({
-    type: (ref) => lookup(ref).def.key,
-    targets: (ref, name) => [...(lookup(ref).outgoing.get(name) ?? [])],
+    type: (ref) => requireActiveNode(ref).def.key,
+    targets: (ref, name) => [...(requireActiveNode(ref).outgoing.get(name) ?? [])],
     parent(ref) {
-      const node = lookup(ref);
+      const node = requireActiveNode(ref);
       return node.parent && { parent: node.parent.ref, role: node.parentRole! };
     },
     settings(ref) {
-      return lookup(ref).settings;
+      return requireActiveNode(ref).settings;
     },
-    relationshipRevision: (ref) => lookup(ref).relationshipRevision,
+    relationshipRevision: (ref) => requireActiveNode(ref).relationshipRevision,
     subscribeStructure(ref, receive, fail) {
-      return lookup(ref).changes.subscribe(receive, undefined, fail);
+      return requireActiveNode(ref).changes.registerListener(receive, undefined, fail);
     },
-    editorRevision: (ref) => lookup(ref).editorRevision,
+    editorRevision: (ref) => requireActiveNode(ref).editorRevision,
     /** Enumerate active references in original admission order, including reactivated members. This is a full enumeration. */
     members(owner) {
       if (closed) {
@@ -271,47 +271,48 @@ export function createRuntime(
         .filter((ref) => ref.owner === owner)
         .sort(
           (left, right) =>
-            admittedIds.get(identityKey(left))! - admittedIds.get(identityKey(right))!,
+            admittedIds.get(encodeBlockIdentity(left))! -
+            admittedIds.get(encodeBlockIdentity(right))!,
         );
     },
     /** Route an owner-relative plan through its writer. Structural history retains node identity, including editors that will reactivate on replay. */
     assemble(root, plan, revision, origin, admit) {
       const writer = writers.get(root.owner);
-      if (!writer || !lookup(root).def.capabilities.includes('owner.root')) {
+      if (!writer || !requireActiveNode(root).def.capabilities.includes('owner.root')) {
         throw Error('expected owner root');
       }
       const truncate = plan.truncate && {
-        editor: lookup({ owner: root.owner, id: plan.truncate.block }).editor!,
+        editor: requireActiveNode({ owner: root.owner, id: plan.truncate.block }).editor!,
         at: plan.truncate.at,
       };
-      return writer.move(
+      return writer.commitStructuralEdit(
         revision,
         () =>
-          prepareAssembly(plan, {
-            get: (id) => lookup({ owner: root.owner, id }),
-            create: (block) => buildNode({ ...block, owner: root.owner }),
+          prepareOwnershipAssembly(plan, {
+            getLiveBlock: (id) => requireActiveNode({ owner: root.owner, id }),
+            createDetachedBlock: (block) => buildDetachedNode({ ...block, owner: root.owner }),
             /** Insert or remove the same node in the live map. First activation binds staged text. Admission order survives retirement. */
-            activate(node, active) {
+            setBlockActive(node, active) {
               if (active) {
                 if (node.text !== undefined && !node.editor) {
-                  node.editor = writer.bind(node.ref, node.text);
+                  node.editor = writer.bindTextBlockEditor(node.ref, node.text);
                   node.editor.subscribe((delta) => {
                     node.editorRevision = delta.revision;
                   });
                   delete node.text;
                 }
-                nodes.set(identityKey(node.ref), node);
-                if (!admittedIds.has(identityKey(node.ref))) {
-                  admittedIds.set(identityKey(node.ref), admittedIds.size);
+                nodes.set(encodeBlockIdentity(node.ref), node);
+                if (!admittedIds.has(encodeBlockIdentity(node.ref))) {
+                  admittedIds.set(encodeBlockIdentity(node.ref), admittedIds.size);
                 }
               } else {
-                nodes.delete(identityKey(node.ref));
+                nodes.delete(encodeBlockIdentity(node.ref));
               }
               if (node.editor) {
-                writer.retain(node.editor, active);
+                writer.setEditorActive(node.editor, active);
               }
             },
-            failed: () => {
+            countListenerFailure: () => {
               work.listenerFailures++;
             },
           }),
@@ -323,12 +324,12 @@ export function createRuntime(
     /** Validate one move against the post-detachment destination index and net endpoint counts. The writer consumes the reversible installer. The caller receives the owner revision and whether the move changed it. */
     move(root, args, revision) {
       const writer = writers.get(root.owner);
-      if (!writer || !lookup(root).def.capabilities.includes('owner.root')) {
+      if (!writer || !requireActiveNode(root).def.capabilities.includes('owner.root')) {
         throw Error('expected owner root');
       }
-      return writer.move(revision, () => {
-        const child = lookup({ owner: root.owner, id: args.child });
-        const destination = lookup({ owner: root.owner, id: args.parent });
+      return writer.commitStructuralEdit(revision, () => {
+        const child = requireActiveNode({ owner: root.owner, id: args.child });
+        const destination = requireActiveNode({ owner: root.owner, id: args.parent });
         const source = child.parent;
         const oldRole = child.parentRole;
         if (
@@ -340,8 +341,8 @@ export function createRuntime(
           throw Error('fixed structural boundary');
         }
         /** Look up a role on this peer pair and require ownership for a mutable placement. */
-        const rule = (node: Node, end: Role['end'], name: string, peer: Node) => {
-          const match = matchingRole(node, end, name, peer);
+        const requireOwnedRole = (node: Node, end: Role['end'], name: string, peer: Node) => {
+          const match = requireCompatibleRole(node, end, name, peer);
           if (match.kind !== 'owned') {
             throw Error('move requires owned membership');
           }
@@ -354,10 +355,14 @@ export function createRuntime(
           counts.set(roleRule, (counts.get(roleRule) ?? 0) + amount);
           deltas.set(node, counts);
         }
-        accumulateRoleDelta(source, rule(source, 'subject', oldRole, child), -1);
-        accumulateRoleDelta(child, rule(child, 'object', oldRole, source), -1);
-        accumulateRoleDelta(destination, rule(destination, 'subject', args.role, child), 1);
-        accumulateRoleDelta(child, rule(child, 'object', args.role, destination), 1);
+        accumulateRoleDelta(source, requireOwnedRole(source, 'subject', oldRole, child), -1);
+        accumulateRoleDelta(child, requireOwnedRole(child, 'object', oldRole, source), -1);
+        accumulateRoleDelta(
+          destination,
+          requireOwnedRole(destination, 'subject', args.role, child),
+          1,
+        );
+        accumulateRoleDelta(child, requireOwnedRole(child, 'object', args.role, destination), 1);
         for (const [node, counts] of deltas) {
           for (const [roleRule, amount] of counts) {
             const count = (node.counts.get(roleRule) ?? 0) + amount;
@@ -394,7 +399,7 @@ export function createRuntime(
         });
         let advancing = true;
         /** Splice the saved child reference between its two sequences in the chosen replay direction. Update parent pointers and the same cardinality counters. */
-        function installMove(forward: boolean) {
+        function installMoveDirection(forward: boolean) {
           advancing = forward;
           const departure = forward ? from : to;
           const arrival = forward ? to : from;
@@ -413,10 +418,10 @@ export function createRuntime(
           }
         }
         return {
-          apply: () => installMove(true),
-          undo: () => installMove(false),
+          installMembershipChange: () => installMoveDirection(true),
+          restorePreviousMembership: () => installMoveDirection(false),
           /** Stamp affected nodes with the owner revision and notify the releasing parent before the receiving parent, once for a shared parent. */
-          publish(revision) {
+          notifyRelationshipListeners(revision) {
             destination.relationshipRevision = revision;
             source.relationshipRevision = revision;
             child.relationshipRevision = revision;
@@ -428,7 +433,7 @@ export function createRuntime(
             });
             // Retire the old occurrence before mounting a new one for the same Block.
             for (const node of new Set(advancing ? [source, destination] : [destination, source])) {
-              node.changes.publish(
+              node.changes.notifyEligibleListeners(
                 event,
                 () => {},
                 () => {
@@ -441,14 +446,14 @@ export function createRuntime(
       });
     },
     editor(ref) {
-      const editor = lookup(ref).editor;
+      const editor = requireActiveNode(ref).editor;
       if (!editor) {
         throw Error('target lacks text capability');
       }
       return editor;
     },
     history(ref) {
-      const writer = writers.get(lookup(ref).ref.owner);
+      const writer = writers.get(requireActiveNode(ref).ref.owner);
       if (!writer) {
         throw Error('owner lacks text history');
       }
@@ -468,11 +473,11 @@ export function createRuntime(
       }
       closed = true;
       for (const writer of writers.values()) {
-        writer.dispose();
+        writer.disposeOwnerState();
       }
       writers.clear();
       for (const node of nodes.values()) {
-        node.changes.close(() => {
+        node.changes.withdrawAndCloseListeners(() => {
           work.listenerFailures++;
         });
       }

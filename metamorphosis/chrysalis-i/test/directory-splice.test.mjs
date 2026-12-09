@@ -25,18 +25,18 @@ test('large pasted spans remain lazy and preserve both boundary Cell identities'
   const supplementaryPaste = '🦋'.repeat(pastedScalars);
   const counters = { allocated: 0, copied: 0, released: 0, indexWrites: 0, lookups: 0 };
   const buffer = new TextBuffer('abc');
-  const cells = new CellRuns(buffer.length, (start, end) => buffer.slice(start, end), counters);
-  const prefixCell = cells.at(0);
-  const suffixCell = cells.at(2);
+  const cells = new CellRuns(buffer.scalarLength, (start, end) => buffer.readScalarRange(start, end), counters);
+  const prefixCell = cells.getOrMaterialiseCell(0);
+  const suffixCell = cells.getOrMaterialiseCell(2);
   const allocatedBefore = counters.allocated;
 
   /** The text buffer can stage and discard an edit while readers still see the old text.
    * Install before applying the matching scalar splice to the independent Cell projection. */
-  const preparedReplacement = buffer.prepare(1, 2, supplementaryPaste);
-  assert.equal(buffer.read(), 'abc', 'prepared text must stay private until installed');
-  assert.equal(preparedReplacement.scalars, pastedScalars);
-  preparedReplacement.install();
-  cells.splice(1, 1, preparedReplacement.scalars);
+  const preparedReplacement = buffer.prepareTextReplacement(1, 2, supplementaryPaste);
+  assert.equal(buffer.readWholeText(), 'abc', 'prepared text must stay private until installed');
+  assert.equal(preparedReplacement.insertedScalarCount, pastedScalars);
+  preparedReplacement.installTextReplacement();
+  cells.remapCellsAfterTextReplacement(1, 1, preparedReplacement.insertedScalarCount);
 
   assert.equal(
     counters.allocated,
@@ -44,16 +44,16 @@ test('large pasted spans remain lazy and preserve both boundary Cell identities'
     'pasting into a raised page must leave new slots cold',
   );
   assert.equal(counters.released, 1);
-  assert.equal(cells.at(0), prefixCell);
-  assert.equal(cells.at(530_001), suffixCell);
-  assert.equal(buffer.unit(530_001), 1_060_001);
-  assert.throws(() => buffer.scalar(2), /inside surrogate pair/);
-  assert.equal(buffer.slice(530_000, 530_002), '🦋c');
+  assert.equal(cells.getOrMaterialiseCell(0), prefixCell);
+  assert.equal(cells.getOrMaterialiseCell(530_001), suffixCell);
+  assert.equal(buffer.blockScalarGapToUtf16Gap(530_001), 1_060_001);
+  assert.throws(() => buffer.blockUtf16GapToScalarGap(2), /inside surrogate pair/);
+  assert.equal(buffer.readScalarRange(530_000, 530_002), '🦋c');
 
-  buffer.prepare(1, 530_001, '').install();
-  cells.splice(1, pastedScalars, 0);
-  assert.equal(buffer.read(), 'ac');
-  assert.equal(cells.at(1), suffixCell);
-  cells.close();
-  assert.equal(cells.length, 0);
+  buffer.prepareTextReplacement(1, 530_001, '').installTextReplacement();
+  cells.remapCellsAfterTextReplacement(1, pastedScalars, 0);
+  assert.equal(buffer.readWholeText(), 'ac');
+  assert.equal(cells.getOrMaterialiseCell(1), suffixCell);
+  cells.releasePagesAndReader();
+  assert.equal(cells.scalarLength, 0);
 });

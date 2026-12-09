@@ -15,7 +15,7 @@ import type { AnnotationType, Mark } from '../sdk.ts';
  * when both gaps survive unchanged, a frozen new image if they move, or
  * undefined when deletion consumes the whole segment. A completely replaced
  * segment takes the extent of the nonempty replacement. */
-export function reanchor(
+export function projectMarkAcrossReplacement(
   mark: Mark,
   cutStart: number,
   cutEnd: number,

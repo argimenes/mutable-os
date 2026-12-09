@@ -125,7 +125,7 @@ export class LeafTextCoordinates {
    * Returns the inserted scalar count and a constant-time installer. Invalid
    * Unicode throws during preparation. Rebuilding may copy every surviving
    * indexed position in this leaf, irrespective of the insertion length. */
-  prepareReplacement(startScalar: number, endScalar: number, insertedText: string) {
+  prepareCoordinateReplacement(startScalar: number, endScalar: number, insertedText: string) {
     const inserted = indexSupplementaryScalars(insertedText);
     const scalarDelta = inserted.scalarLength - (endScalar - startScalar);
     const current = this.#supplementaryPositions;
@@ -154,7 +154,7 @@ export class LeafTextCoordinates {
       insertedScalarCount: inserted.scalarLength,
       // Commit the staged positions and matching length without scanning text
       // or charging counters again. TextBuffer owns the publication boundary.
-      install: () => {
+      installCoordinateReplacement: () => {
         this.#supplementaryPositions = replacement;
         this.scalarLength += scalarDelta;
       },

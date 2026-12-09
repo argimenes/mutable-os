@@ -11,7 +11,7 @@
  */
 import { LeafTextCoordinates, type CoordinateWork } from './coordinates.ts';
 
-import { replaceDirectorySpan } from './directory.ts';
+import { replaceDirectoryPageSpan } from './directory.ts';
 
 // I1-C chose bounded leaves to limit local UTF-16 and supplementary-index work.
 // A result below one third can be packed with a neighbour. Local overflow below
@@ -36,7 +36,7 @@ export interface BufferWork extends CoordinateWork {
   unitsJoined: number;
 }
 /** Validate well-formed input and build owned leaves without splitting surrogate pairs. Local repacking balances a small overflow. Cumulative ends are filled after installation. */
-function partitionLeaves(text: string, work?: BufferWork, editing = false): TextLeaf[] {
+function buildLeavesFromText(text: string, work?: BufferWork, editing = false): TextLeaf[] {
   if (typeof text !== 'string' || !text.isWellFormed()) {
     throw Error('invalid Unicode text');
   }
@@ -77,15 +77,15 @@ export class TextBuffer {
   #leaves: TextLeaf[];
   #cache: string | undefined;
   #work?: BufferWork;
-  /** Build the initial directory and retain the supplied whole string for read(). Empty text starts with no leaves. */
+  /** Build the initial directory and retain the supplied whole string for readWholeText(). Empty text starts with no leaves. */
   constructor(text: string, work?: BufferWork) {
     this.#work = work;
-    this.#leaves = partitionLeaves(text, work);
+    this.#leaves = buildLeavesFromText(text, work);
     this.#cache = text;
-    this.#reindexSuffix(0);
+    this.#recomputeCumulativeEndsFromLeaf(0);
   }
   /** Recompute cumulative scalar and UTF-16 ends from the first changed leaf. Untouched suffix strings and their pair indices are reused. */
-  #reindexSuffix(firstChangedLeaf: number) {
+  #recomputeCumulativeEndsFromLeaf(firstChangedLeaf: number) {
     let cumulativeScalars = this.#leaves[firstChangedLeaf - 1]?.scalarEnd ?? 0;
     let cumulativeUnits = this.#leaves[firstChangedLeaf - 1]?.unitEnd ?? 0;
     for (let index = firstChangedLeaf; index < this.#leaves.length; index++) {
@@ -99,18 +99,18 @@ export class TextBuffer {
       }
     }
   }
-  get length() {
+  get scalarLength() {
     return this.#leaves.at(-1)?.scalarEnd ?? 0;
   }
   get work() {
     return this.#work;
   }
-  get count() {
+  get leafCount() {
     return this.#leaves.length;
   }
   // This is a gap search: an exact internal boundary can be answered by the
   // leaf on the left. Scalar Cell lookups instead belong to the right page.
-  #leafContainingGap(gap: number, endField: 'scalarEnd' | 'unitEnd') {
+  #findLeafIndexForGap(gap: number, endField: 'scalarEnd' | 'unitEnd') {
     const blockEnd = this.#leaves.at(-1)?.[endField] ?? 0;
     if (!Number.isSafeInteger(gap) || gap < 0 || gap > blockEnd) {
       throw Error('invalid ' + (endField === 'scalarEnd' ? 'scalar' : 'UTF-16') + ' gap');
@@ -131,8 +131,8 @@ export class TextBuffer {
     return lower;
   }
   /** Translate a block-local scalar gap to a UTF-16 gap via two bounded searches. Reject an out-of-range or fractional gap. */
-  unit(gap: number) {
-    const leafIndex = this.#leafContainingGap(gap, 'scalarEnd');
+  blockScalarGapToUtf16Gap(gap: number) {
+    const leafIndex = this.#findLeafIndexForGap(gap, 'scalarEnd');
     const leaf = this.#leaves[leafIndex];
     const previousLeaf = this.#leaves[leafIndex - 1];
     if (!leaf) {
@@ -142,8 +142,8 @@ export class TextBuffer {
     return (previousLeaf?.unitEnd ?? 0) + leaf.coordinates.scalarGapToUtf16Gap(leafGap);
   }
   /** Translate a block-local UTF-16 gap to a scalar gap. A gap inside a surrogate pair fails in the leaf coordinate index. */
-  scalar(unit: number) {
-    const leafIndex = this.#leafContainingGap(unit, 'unitEnd');
+  blockUtf16GapToScalarGap(unit: number) {
+    const leafIndex = this.#findLeafIndexForGap(unit, 'unitEnd');
     const leaf = this.#leaves[leafIndex];
     const previousLeaf = this.#leaves[leafIndex - 1];
     if (!leaf) {
@@ -153,9 +153,9 @@ export class TextBuffer {
     return (previousLeaf?.scalarEnd ?? 0) + leaf.coordinates.utf16GapToScalarGap(leafUnitGap);
   }
   /** Read a half-open block-local scalar range, visiting the intersected leaves. Both gaps must be valid, including for an empty range. */
-  slice(start: number, end: number) {
-    const first = this.#leafContainingGap(start, 'scalarEnd');
-    const last = this.#leafContainingGap(end, 'scalarEnd');
+  readScalarRange(start: number, end: number) {
+    const first = this.#findLeafIndexForGap(start, 'scalarEnd');
+    const last = this.#findLeafIndexForGap(end, 'scalarEnd');
     if (end < start) {
       throw Error('reversed range');
     }
@@ -179,7 +179,7 @@ export class TextBuffer {
   }
   /** Full export joins all leaves on the first read after an edit. Range
    * reads and numeric conversions do not populate this cache. */
-  read() {
+  readWholeText() {
     if (this.#cache === undefined) {
       this.#cache = this.#leaves.map((leaf) => leaf.text).join('');
       if (this.#work) {
@@ -193,9 +193,9 @@ export class TextBuffer {
    * inserted scalar count and an installer. Only diagnostics change during
    * preparation. The writer must install once against the same directory state.
    * The closure itself has no single-use or generation guard. */
-  prepare(start: number, end: number, inserted: string) {
-    const firstLeaf = this.#leafContainingGap(start, 'scalarEnd');
-    let lastLeaf = this.#leafContainingGap(end, 'scalarEnd');
+  prepareTextReplacement(start: number, end: number, inserted: string) {
+    const firstLeaf = this.#findLeafIndexForGap(start, 'scalarEnd');
+    let lastLeaf = this.#findLeafIndexForGap(end, 'scalarEnd');
     if (end < start || typeof inserted !== 'string' || !inserted.isWellFormed()) {
       throw Error('invalid replacement');
     }
@@ -214,7 +214,7 @@ export class TextBuffer {
       const endUnit = leftLeaf.coordinates.scalarGapToUtf16Gap(end - baseScalar);
       const editedUnits = leftLeaf.text.length - endUnit + startUnit + inserted.length;
       if (this.#leaves.length === 1 || editedUnits >= MIN_EDITED_LEAF_UNITS) {
-        const coordinates = leftLeaf.coordinates.prepareReplacement(
+        const coordinates = leftLeaf.coordinates.prepareCoordinateReplacement(
           start - baseScalar,
           end - baseScalar,
           inserted,
@@ -225,17 +225,17 @@ export class TextBuffer {
           this.#work.unitsIndexed += inserted.length;
         }
         return {
-          scalars: coordinates.insertedScalarCount,
+          insertedScalarCount: coordinates.insertedScalarCount,
           // Single-use writer action. Reuse this leaf and update prefix ends only if a width changed.
-          install: () => {
+          installTextReplacement: () => {
             const suffixMoved =
               leftLeaf.text.length !== nextText.length ||
               end - start !== coordinates.insertedScalarCount;
-            coordinates.install();
+            coordinates.installCoordinateReplacement();
             leftLeaf.text = nextText;
             this.#cache = undefined;
             if (suffixMoved) {
-              this.#reindexSuffix(firstLeaf);
+              this.#recomputeCumulativeEndsFromLeaf(firstLeaf);
             }
           },
         };
@@ -265,7 +265,7 @@ export class TextBuffer {
       suffix += neighbour.text;
       lastLeaf++;
     }
-    const replacement = partitionLeaves(prefix + inserted + suffix, this.#work, true);
+    const replacement = buildLeavesFromText(prefix + inserted + suffix, this.#work, true);
     const newSpanScalars = replacement.reduce(
       (sum, leaf) => sum + leaf.coordinates.scalarLength,
       0,
@@ -276,12 +276,12 @@ export class TextBuffer {
     // edit, so the inserted scalar count needs no second Unicode scan.
     const insertedScalars = newSpanScalars - oldSpanScalars + end - start;
     return {
-      scalars: insertedScalars,
+      insertedScalarCount: insertedScalars,
       // Repacking changes the directory span. Rebuild cumulative ends from its first entry.
-      install: () => {
-        this.#leaves = replaceDirectorySpan(this.#leaves, firstLeaf, lastLeaf, replacement);
+      installTextReplacement: () => {
+        this.#leaves = replaceDirectoryPageSpan(this.#leaves, firstLeaf, lastLeaf, replacement);
         this.#cache = undefined;
-        this.#reindexSuffix(firstLeaf);
+        this.#recomputeCumulativeEndsFromLeaf(firstLeaf);
       },
     };
   }
