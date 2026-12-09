@@ -1,0 +1,4087 @@
+{
+  "baseline": "edde6314fb0ef4d44145ea8949408f2150805fd9",
+  "coordinateReference": {
+    "cases": 288,
+    "work": {
+      "coordinateSteps": 16634,
+      "pairWrites": 1510
+    }
+  },
+  "deterministic": {
+    "pages": {
+      "equal": true,
+      "sharedResults": [
+        [
+          1000,
+          "array",
+          {
+            "allocated": 1020,
+            "copied": 40020,
+            "released": 20,
+            "indexWrites": 0,
+            "lookups": 0
+          }
+        ],
+        [
+          1000,
+          "linked",
+          {
+            "allocated": 1020,
+            "copied": 0,
+            "released": 20,
+            "indexWrites": 0,
+            "lookups": 9519
+          }
+        ],
+        [
+          1000,
+          "runs",
+          {
+            "allocated": 1000,
+            "copied": 6760,
+            "released": 0,
+            "indexWrites": 148,
+            "lookups": 2476
+          }
+        ],
+        [
+          1000,
+          "sparse",
+          {
+            "allocated": 1000,
+            "copied": 0,
+            "released": 0,
+            "indexWrites": 0,
+            "lookups": 40000
+          }
+        ],
+        [
+          10000,
+          "array",
+          {
+            "allocated": 10020,
+            "copied": 400020,
+            "released": 20,
+            "indexWrites": 0,
+            "lookups": 0
+          }
+        ],
+        [
+          10000,
+          "linked",
+          {
+            "allocated": 10020,
+            "copied": 0,
+            "released": 20,
+            "indexWrites": 0,
+            "lookups": 82487
+          }
+        ],
+        [
+          10000,
+          "runs",
+          {
+            "allocated": 4352,
+            "copied": 6521,
+            "released": 0,
+            "indexWrites": 989,
+            "lookups": 12250
+          }
+        ],
+        [
+          10000,
+          "sparse",
+          {
+            "allocated": 2080,
+            "copied": 0,
+            "released": 0,
+            "indexWrites": 0,
+            "lookups": 82568
+          }
+        ],
+        [
+          100000,
+          "array",
+          {
+            "allocated": 100020,
+            "copied": 4000020,
+            "released": 20,
+            "indexWrites": 0,
+            "lookups": 0
+          }
+        ],
+        [
+          100000,
+          "linked",
+          {
+            "allocated": 100020,
+            "copied": 0,
+            "released": 20,
+            "indexWrites": 0,
+            "lookups": 823230
+          }
+        ],
+        [
+          100000,
+          "runs",
+          {
+            "allocated": 7168,
+            "copied": 7673,
+            "released": 0,
+            "indexWrites": 8371,
+            "lookups": 19732
+          }
+        ],
+        [
+          100000,
+          "sparse",
+          {
+            "allocated": 2088,
+            "copied": 0,
+            "released": 0,
+            "indexWrites": 0,
+            "lookups": 82760
+          }
+        ],
+        [
+          1000000,
+          "array",
+          {
+            "allocated": 1000020,
+            "copied": 40000020,
+            "released": 20,
+            "indexWrites": 0,
+            "lookups": 0
+          }
+        ],
+        [
+          1000000,
+          "linked",
+          {
+            "allocated": 1000020,
+            "copied": 0,
+            "released": 20,
+            "indexWrites": 0,
+            "lookups": 8230593
+          }
+        ],
+        [
+          1000000,
+          "runs",
+          {
+            "allocated": 7168,
+            "copied": 7668,
+            "released": 0,
+            "indexWrites": 81670,
+            "lookups": 26727
+          }
+        ],
+        [
+          1000000,
+          "sparse",
+          {
+            "allocated": 2088,
+            "copied": 0,
+            "released": 0,
+            "indexWrites": 0,
+            "lookups": 82760
+          }
+        ]
+      ]
+    },
+    "alternatives": {
+      "equal": true,
+      "sharedResults": {
+        "text": [
+          [
+            "flat",
+            1000,
+            "bcc48e423ec8d67526ed58e2c70d9ecb16c1431e188708e76a79b24e2ddce404",
+            null,
+            1,
+            {
+              "coordinateSteps": 18323,
+              "pairWrites": 57205
+            }
+          ],
+          [
+            "chunk",
+            1000,
+            "bcc48e423ec8d67526ed58e2c70d9ecb16c1431e188708e76a79b24e2ddce404",
+            null,
+            2,
+            {
+              "coordinateSteps": 14646,
+              "pairWrites": 33223,
+              "chunksMade": 117,
+              "unitsIndexed": 91833,
+              "directoryWrites": 816,
+              "lookups": 1847,
+              "unitsJoined": 138740
+            }
+          ],
+          [
+            "piece",
+            1000,
+            "bcc48e423ec8d67526ed58e2c70d9ecb16c1431e188708e76a79b24e2ddce404",
+            26295,
+            57,
+            {
+              "coordinateSteps": 47869,
+              "pairWrites": 2980,
+              "nodesMade": 554,
+              "visits": 17706,
+              "aggregates": 9481
+            }
+          ],
+          [
+            "flat",
+            10000,
+            "da6c5e6a0c5208267cbc45c37ff1eb8ee811aa924cdfbdf16e6d41676b34e96b",
+            null,
+            1,
+            {
+              "coordinateSteps": 27084,
+              "pairWrites": 571330
+            }
+          ],
+          [
+            "chunk",
+            10000,
+            "da6c5e6a0c5208267cbc45c37ff1eb8ee811aa924cdfbdf16e6d41676b34e96b",
+            null,
+            17,
+            {
+              "coordinateSteps": 13709,
+              "pairWrites": 58373,
+              "chunksMade": 469,
+              "unitsIndexed": 387493,
+              "directoryWrites": 5362,
+              "lookups": 6945,
+              "unitsJoined": 1353740
+            }
+          ],
+          [
+            "piece",
+            10000,
+            "da6c5e6a0c5208267cbc45c37ff1eb8ee811aa924cdfbdf16e6d41676b34e96b",
+            218690,
+            100,
+            {
+              "coordinateSteps": 104780,
+              "pairWrites": 25500,
+              "nodesMade": 566,
+              "visits": 21463,
+              "aggregates": 10965
+            }
+          ],
+          [
+            "flat",
+            100000,
+            "948abf32e074212f2ee35cc16fd2de254c37d9836949b03946d680a3b66e5202",
+            null,
+            1,
+            {
+              "coordinateSteps": 35923,
+              "pairWrites": 5712580
+            }
+          ],
+          [
+            "chunk",
+            100000,
+            "948abf32e074212f2ee35cc16fd2de254c37d9836949b03946d680a3b66e5202",
+            null,
+            126,
+            {
+              "coordinateSteps": 20031,
+              "pairWrites": 274031,
+              "chunksMade": 2418,
+              "unitsIndexed": 2338165,
+              "directoryWrites": 40580,
+              "lookups": 12008,
+              "unitsJoined": 13503740
+            }
+          ],
+          [
+            "piece",
+            100000,
+            "948abf32e074212f2ee35cc16fd2de254c37d9836949b03946d680a3b66e5202",
+            2142422,
+            107,
+            {
+              "coordinateSteps": 146350,
+              "pairWrites": 250482,
+              "nodesMade": 566,
+              "visits": 21811,
+              "aggregates": 11041
+            }
+          ],
+          [
+            "flat",
+            1000000,
+            "61ef0799f0e06ef7b11028c0cf84fa92c64bc8e9b317796ee59819be0c53fb75",
+            null,
+            1,
+            {
+              "coordinateSteps": 44177,
+              "pairWrites": 57125080
+            }
+          ],
+          [
+            "chunk",
+            1000000,
+            "61ef0799f0e06ef7b11028c0cf84fa92c64bc8e9b317796ee59819be0c53fb75",
+            null,
+            1117,
+            {
+              "coordinateSteps": 84473,
+              "pairWrites": 2409665,
+              "chunksMade": 21215,
+              "unitsIndexed": 21559448,
+              "directoryWrites": 374928,
+              "lookups": 17753,
+              "unitsJoined": 135003740
+            }
+          ],
+          [
+            "piece",
+            1000000,
+            "61ef0799f0e06ef7b11028c0cf84fa92c64bc8e9b317796ee59819be0c53fb75",
+            21379928,
+            107,
+            {
+              "coordinateSteps": 179800,
+              "pairWrites": 2500488,
+              "nodesMade": 566,
+              "visits": 21795,
+              "aggregates": 11041
+            }
+          ]
+        ],
+        "anchors": [
+          {
+            "kind": "numeric",
+            "n": 1000,
+            "count": 0,
+            "dist": "sparse",
+            "first": {
+              "examined": 0,
+              "written": 0,
+              "rebound": 0,
+              "relocated": 0,
+              "indexOps": 0,
+              "allocated": 0,
+              "released": 0,
+              "resolutions": 0,
+              "queryVisits": 0,
+              "slotsMoved": 0
+            },
+            "explicit": 0,
+            "queryHits": 0,
+            "queryVisits": 0,
+            "queryResolutions": 0,
+            "projectionResolutions": 0
+          },
+          {
+            "kind": "indexed",
+            "n": 1000,
+            "count": 0,
+            "dist": "sparse",
+            "first": {
+              "examined": 0,
+              "written": 0,
+              "rebound": 0,
+              "relocated": 0,
+              "indexOps": 0,
+              "allocated": 0,
+              "released": 0,
+              "resolutions": 0,
+              "queryVisits": 0,
+              "slotsMoved": 0
+            },
+            "explicit": 0,
+            "queryHits": 0,
+            "queryVisits": 0,
+            "queryResolutions": 0,
+            "projectionResolutions": 0
+          },
+          {
+            "kind": "sparse",
+            "n": 1000,
+            "count": 0,
+            "dist": "sparse",
+            "first": {
+              "examined": 0,
+              "written": 0,
+              "rebound": 0,
+              "relocated": 0,
+              "indexOps": 0,
+              "allocated": 0,
+              "released": 0,
+              "resolutions": 0,
+              "queryVisits": 0,
+              "slotsMoved": 0
+            },
+            "explicit": 0,
+            "queryHits": 0,
+            "queryVisits": 0,
+            "queryResolutions": 0,
+            "projectionResolutions": 0
+          },
+          {
+            "kind": "cells",
+            "n": 1000,
+            "count": 0,
+            "dist": "sparse",
+            "first": {
+              "examined": 0,
+              "written": 0,
+              "rebound": 0,
+              "relocated": 0,
+              "indexOps": 502,
+              "allocated": 1,
+              "released": 0,
+              "resolutions": 0,
+              "queryVisits": 0,
+              "slotsMoved": 2001
+            },
+            "explicit": 0,
+            "queryHits": 0,
+            "queryVisits": 0,
+            "queryResolutions": 0,
+            "projectionResolutions": 0
+          },
+          {
+            "kind": "numeric",
+            "n": 10000,
+            "count": 100,
+            "dist": "sparse",
+            "first": {
+              "examined": 100,
+              "written": 50,
+              "rebound": 0,
+              "relocated": 0,
+              "indexOps": 0,
+              "allocated": 0,
+              "released": 0,
+              "resolutions": 0,
+              "queryVisits": 0,
+              "slotsMoved": 0
+            },
+            "explicit": 50,
+            "queryHits": 1,
+            "queryVisits": 100,
+            "queryResolutions": 0,
+            "projectionResolutions": 0
+          },
+          {
+            "kind": "indexed",
+            "n": 10000,
+            "count": 100,
+            "dist": "sparse",
+            "first": {
+              "examined": 1,
+              "written": 1,
+              "rebound": 2,
+              "relocated": 26,
+              "indexOps": 257,
+              "allocated": 2,
+              "released": 2,
+              "resolutions": 2,
+              "queryVisits": 0,
+              "slotsMoved": 105
+            },
+            "explicit": 50,
+            "queryHits": 1,
+            "queryVisits": 100,
+            "queryResolutions": 200,
+            "projectionResolutions": 200
+          },
+          {
+            "kind": "sparse",
+            "n": 10000,
+            "count": 100,
+            "dist": "sparse",
+            "first": {
+              "examined": 1,
+              "written": 1,
+              "rebound": 2,
+              "relocated": 26,
+              "indexOps": 257,
+              "allocated": 2,
+              "released": 2,
+              "resolutions": 2,
+              "queryVisits": 0,
+              "slotsMoved": 105
+            },
+            "explicit": 50,
+            "queryHits": 1,
+            "queryVisits": 100,
+            "queryResolutions": 200,
+            "projectionResolutions": 200
+          },
+          {
+            "kind": "cells",
+            "n": 10000,
+            "count": 100,
+            "dist": "sparse",
+            "first": {
+              "examined": 1,
+              "written": 1,
+              "rebound": 2,
+              "relocated": 0,
+              "indexOps": 5002,
+              "allocated": 1,
+              "released": 0,
+              "resolutions": 2,
+              "queryVisits": 0,
+              "slotsMoved": 20001
+            },
+            "explicit": 50,
+            "queryHits": 1,
+            "queryVisits": 100,
+            "queryResolutions": 200,
+            "projectionResolutions": 200
+          },
+          {
+            "kind": "numeric",
+            "n": 100000,
+            "count": 1000,
+            "dist": "hot",
+            "first": {
+              "examined": 1000,
+              "written": 833,
+              "rebound": 0,
+              "relocated": 0,
+              "indexOps": 0,
+              "allocated": 0,
+              "released": 0,
+              "resolutions": 0,
+              "queryVisits": 0,
+              "slotsMoved": 0
+            },
+            "explicit": 833,
+            "queryHits": 458,
+            "queryVisits": 1000,
+            "queryResolutions": 0,
+            "projectionResolutions": 0
+          },
+          {
+            "kind": "indexed",
+            "n": 100000,
+            "count": 1000,
+            "dist": "hot",
+            "first": {
+              "examined": 250,
+              "written": 250,
+              "rebound": 500,
+              "relocated": 0,
+              "indexOps": 15786,
+              "allocated": 500,
+              "released": 500,
+              "resolutions": 500,
+              "queryVisits": 0,
+              "slotsMoved": 63169
+            },
+            "explicit": 833,
+            "queryHits": 458,
+            "queryVisits": 1000,
+            "queryResolutions": 2000,
+            "projectionResolutions": 2000
+          },
+          {
+            "kind": "sparse",
+            "n": 100000,
+            "count": 1000,
+            "dist": "hot",
+            "first": {
+              "examined": 250,
+              "written": 250,
+              "rebound": 500,
+              "relocated": 6,
+              "indexOps": 2854,
+              "allocated": 3,
+              "released": 2,
+              "resolutions": 500,
+              "queryVisits": 0,
+              "slotsMoved": 36
+            },
+            "explicit": 833,
+            "queryHits": 458,
+            "queryVisits": 1000,
+            "queryResolutions": 2000,
+            "projectionResolutions": 2000
+          },
+          {
+            "kind": "cells",
+            "n": 100000,
+            "count": 1000,
+            "dist": "hot",
+            "first": {
+              "examined": 500,
+              "written": 500,
+              "rebound": 1000,
+              "relocated": 0,
+              "indexOps": 50002,
+              "allocated": 1,
+              "released": 0,
+              "resolutions": 1000,
+              "queryVisits": 0,
+              "slotsMoved": 200001
+            },
+            "explicit": 833,
+            "queryHits": 458,
+            "queryVisits": 1000,
+            "queryResolutions": 2000,
+            "projectionResolutions": 2000
+          },
+          {
+            "kind": "numeric",
+            "n": 1000000,
+            "count": 100,
+            "dist": "suffix",
+            "first": {
+              "examined": 100,
+              "written": 100,
+              "rebound": 0,
+              "relocated": 0,
+              "indexOps": 0,
+              "allocated": 0,
+              "released": 0,
+              "resolutions": 0,
+              "queryVisits": 0,
+              "slotsMoved": 0
+            },
+            "explicit": 100,
+            "queryHits": 0,
+            "queryVisits": 100,
+            "queryResolutions": 0,
+            "projectionResolutions": 0
+          },
+          {
+            "kind": "indexed",
+            "n": 1000000,
+            "count": 100,
+            "dist": "suffix",
+            "first": {
+              "examined": 0,
+              "written": 0,
+              "rebound": 0,
+              "relocated": 0,
+              "indexOps": 8,
+              "allocated": 0,
+              "released": 0,
+              "resolutions": 0,
+              "queryVisits": 0,
+              "slotsMoved": 0
+            },
+            "explicit": 100,
+            "queryHits": 0,
+            "queryVisits": 100,
+            "queryResolutions": 200,
+            "projectionResolutions": 200
+          },
+          {
+            "kind": "sparse",
+            "n": 1000000,
+            "count": 100,
+            "dist": "suffix",
+            "first": {
+              "examined": 0,
+              "written": 0,
+              "rebound": 0,
+              "relocated": 0,
+              "indexOps": 4,
+              "allocated": 0,
+              "released": 0,
+              "resolutions": 0,
+              "queryVisits": 0,
+              "slotsMoved": 0
+            },
+            "explicit": 100,
+            "queryHits": 0,
+            "queryVisits": 100,
+            "queryResolutions": 200,
+            "projectionResolutions": 200
+          },
+          {
+            "kind": "cells",
+            "n": 1000000,
+            "count": 100,
+            "dist": "suffix",
+            "first": {
+              "examined": 0,
+              "written": 0,
+              "rebound": 0,
+              "relocated": 0,
+              "indexOps": 1000001,
+              "allocated": 1,
+              "released": 0,
+              "resolutions": 0,
+              "queryVisits": 0,
+              "slotsMoved": 2000001
+            },
+            "explicit": 100,
+            "queryHits": 0,
+            "queryVisits": 100,
+            "queryResolutions": 200,
+            "projectionResolutions": 200
+          },
+          {
+            "kind": "numeric",
+            "n": 100000,
+            "count": 10000,
+            "dist": "suffix",
+            "first": {
+              "examined": 10000,
+              "written": 10000,
+              "rebound": 0,
+              "relocated": 0,
+              "indexOps": 0,
+              "allocated": 0,
+              "released": 0,
+              "resolutions": 0,
+              "queryVisits": 0,
+              "slotsMoved": 0
+            },
+            "explicit": 10000,
+            "queryHits": 0,
+            "queryVisits": 10000,
+            "queryResolutions": 0,
+            "projectionResolutions": 0
+          },
+          {
+            "kind": "indexed",
+            "n": 100000,
+            "count": 10000,
+            "dist": "suffix",
+            "first": {
+              "examined": 0,
+              "written": 0,
+              "rebound": 0,
+              "relocated": 0,
+              "indexOps": 331,
+              "allocated": 0,
+              "released": 0,
+              "resolutions": 0,
+              "queryVisits": 0,
+              "slotsMoved": 0
+            },
+            "explicit": 10000,
+            "queryHits": 0,
+            "queryVisits": 10000,
+            "queryResolutions": 20000,
+            "projectionResolutions": 20000
+          },
+          {
+            "kind": "sparse",
+            "n": 100000,
+            "count": 10000,
+            "dist": "suffix",
+            "first": {
+              "examined": 0,
+              "written": 0,
+              "rebound": 0,
+              "relocated": 0,
+              "indexOps": 173,
+              "allocated": 0,
+              "released": 0,
+              "resolutions": 0,
+              "queryVisits": 0,
+              "slotsMoved": 0
+            },
+            "explicit": 10000,
+            "queryHits": 0,
+            "queryVisits": 10000,
+            "queryResolutions": 20000,
+            "projectionResolutions": 20000
+          },
+          {
+            "kind": "cells",
+            "n": 100000,
+            "count": 10000,
+            "dist": "suffix",
+            "first": {
+              "examined": 0,
+              "written": 0,
+              "rebound": 0,
+              "relocated": 0,
+              "indexOps": 100001,
+              "allocated": 1,
+              "released": 0,
+              "resolutions": 0,
+              "queryVisits": 0,
+              "slotsMoved": 200001
+            },
+            "explicit": 10000,
+            "queryHits": 0,
+            "queryVisits": 10000,
+            "queryResolutions": 20000,
+            "projectionResolutions": 20000
+          },
+          {
+            "kind": "numeric",
+            "n": 100000,
+            "count": 10000,
+            "dist": "sparse",
+            "first": {
+              "examined": 10000,
+              "written": 5000,
+              "rebound": 0,
+              "relocated": 0,
+              "indexOps": 0,
+              "allocated": 0,
+              "released": 0,
+              "resolutions": 0,
+              "queryVisits": 0,
+              "slotsMoved": 0
+            },
+            "explicit": 5000,
+            "queryHits": 1,
+            "queryVisits": 10000,
+            "queryResolutions": 0,
+            "projectionResolutions": 0
+          },
+          {
+            "kind": "indexed",
+            "n": 100000,
+            "count": 10000,
+            "dist": "sparse",
+            "first": {
+              "examined": 1,
+              "written": 1,
+              "rebound": 2,
+              "relocated": 46,
+              "indexOps": 335,
+              "allocated": 2,
+              "released": 2,
+              "resolutions": 2,
+              "queryVisits": 0,
+              "slotsMoved": 185
+            },
+            "explicit": 5000,
+            "queryHits": 1,
+            "queryVisits": 10000,
+            "queryResolutions": 20000,
+            "projectionResolutions": 20000
+          },
+          {
+            "kind": "sparse",
+            "n": 100000,
+            "count": 10000,
+            "dist": "sparse",
+            "first": {
+              "examined": 1,
+              "written": 1,
+              "rebound": 2,
+              "relocated": 46,
+              "indexOps": 335,
+              "allocated": 2,
+              "released": 2,
+              "resolutions": 2,
+              "queryVisits": 0,
+              "slotsMoved": 185
+            },
+            "explicit": 5000,
+            "queryHits": 1,
+            "queryVisits": 10000,
+            "queryResolutions": 20000,
+            "projectionResolutions": 20000
+          },
+          {
+            "kind": "cells",
+            "n": 100000,
+            "count": 10000,
+            "dist": "sparse",
+            "first": {
+              "examined": 1,
+              "written": 1,
+              "rebound": 2,
+              "relocated": 0,
+              "indexOps": 50002,
+              "allocated": 1,
+              "released": 0,
+              "resolutions": 2,
+              "queryVisits": 0,
+              "slotsMoved": 200001
+            },
+            "explicit": 5000,
+            "queryHits": 1,
+            "queryVisits": 10000,
+            "queryResolutions": 20000,
+            "projectionResolutions": 20000
+          },
+          {
+            "kind": "numeric",
+            "n": 100000,
+            "count": 10000,
+            "dist": "dense",
+            "first": {
+              "examined": 10000,
+              "written": 10000,
+              "rebound": 0,
+              "relocated": 0,
+              "indexOps": 0,
+              "allocated": 0,
+              "released": 0,
+              "resolutions": 0,
+              "queryVisits": 0,
+              "slotsMoved": 0
+            },
+            "explicit": 10000,
+            "queryHits": 10000,
+            "queryVisits": 10000,
+            "queryResolutions": 0,
+            "projectionResolutions": 0
+          },
+          {
+            "kind": "indexed",
+            "n": 100000,
+            "count": 10000,
+            "dist": "dense",
+            "first": {
+              "examined": 1112,
+              "written": 1112,
+              "rebound": 2224,
+              "relocated": 0,
+              "indexOps": 94360,
+              "allocated": 2224,
+              "released": 2224,
+              "resolutions": 2224,
+              "queryVisits": 0,
+              "slotsMoved": 264567
+            },
+            "explicit": 10000,
+            "queryHits": 10000,
+            "queryVisits": 10000,
+            "queryResolutions": 20000,
+            "projectionResolutions": 20000
+          },
+          {
+            "kind": "sparse",
+            "n": 100000,
+            "count": 10000,
+            "dist": "dense",
+            "first": {
+              "examined": 1112,
+              "written": 1112,
+              "rebound": 2224,
+              "relocated": 11,
+              "indexOps": 28390,
+              "allocated": 2,
+              "released": 1,
+              "resolutions": 2224,
+              "queryVisits": 0,
+              "slotsMoved": 34
+            },
+            "explicit": 10000,
+            "queryHits": 10000,
+            "queryVisits": 10000,
+            "queryResolutions": 20000,
+            "projectionResolutions": 20000
+          },
+          {
+            "kind": "cells",
+            "n": 100000,
+            "count": 10000,
+            "dist": "dense",
+            "first": {
+              "examined": 2930,
+              "written": 2930,
+              "rebound": 5860,
+              "relocated": 0,
+              "indexOps": 50002,
+              "allocated": 1,
+              "released": 0,
+              "resolutions": 5860,
+              "queryVisits": 0,
+              "slotsMoved": 200001
+            },
+            "explicit": 10000,
+            "queryHits": 10000,
+            "queryVisits": 10000,
+            "queryResolutions": 20000,
+            "projectionResolutions": 20000
+          },
+          {
+            "kind": "numeric",
+            "n": 100000,
+            "count": 10000,
+            "dist": "shared",
+            "first": {
+              "examined": 10000,
+              "written": 10000,
+              "rebound": 0,
+              "relocated": 0,
+              "indexOps": 0,
+              "allocated": 0,
+              "released": 0,
+              "resolutions": 0,
+              "queryVisits": 0,
+              "slotsMoved": 0
+            },
+            "explicit": 10000,
+            "queryHits": 10000,
+            "queryVisits": 10000,
+            "queryResolutions": 0,
+            "projectionResolutions": 0
+          },
+          {
+            "kind": "indexed",
+            "n": 100000,
+            "count": 10000,
+            "dist": "shared",
+            "first": {
+              "examined": 10000,
+              "written": 10000,
+              "rebound": 20000,
+              "relocated": 0,
+              "indexOps": 228159,
+              "allocated": 20000,
+              "released": 20000,
+              "resolutions": 20000,
+              "queryVisits": 0,
+              "slotsMoved": 2609437
+            },
+            "explicit": 10000,
+            "queryHits": 10000,
+            "queryVisits": 10000,
+            "queryResolutions": 20000,
+            "projectionResolutions": 20000
+          },
+          {
+            "kind": "sparse",
+            "n": 100000,
+            "count": 10000,
+            "dist": "shared",
+            "first": {
+              "examined": 10000,
+              "written": 10000,
+              "rebound": 20000,
+              "relocated": 0,
+              "indexOps": 45003,
+              "allocated": 3,
+              "released": 2,
+              "resolutions": 20000,
+              "queryVisits": 0,
+              "slotsMoved": 3
+            },
+            "explicit": 10000,
+            "queryHits": 10000,
+            "queryVisits": 10000,
+            "queryResolutions": 20000,
+            "projectionResolutions": 20000
+          },
+          {
+            "kind": "cells",
+            "n": 100000,
+            "count": 10000,
+            "dist": "shared",
+            "first": {
+              "examined": 10000,
+              "written": 10000,
+              "rebound": 20000,
+              "relocated": 0,
+              "indexOps": 50002,
+              "allocated": 1,
+              "released": 0,
+              "resolutions": 20000,
+              "queryVisits": 0,
+              "slotsMoved": 200001
+            },
+            "explicit": 10000,
+            "queryHits": 10000,
+            "queryVisits": 10000,
+            "queryResolutions": 20000,
+            "projectionResolutions": 20000
+          },
+          {
+            "kind": "numeric",
+            "n": 100000,
+            "count": 10000,
+            "dist": "long",
+            "first": {
+              "examined": 10000,
+              "written": 10000,
+              "rebound": 0,
+              "relocated": 0,
+              "indexOps": 0,
+              "allocated": 0,
+              "released": 0,
+              "resolutions": 0,
+              "queryVisits": 0,
+              "slotsMoved": 0
+            },
+            "explicit": 10000,
+            "queryHits": 10000,
+            "queryVisits": 10000,
+            "queryResolutions": 0,
+            "projectionResolutions": 0
+          },
+          {
+            "kind": "indexed",
+            "n": 100000,
+            "count": 10000,
+            "dist": "long",
+            "first": {
+              "examined": 0,
+              "written": 0,
+              "rebound": 0,
+              "relocated": 55,
+              "indexOps": 260,
+              "allocated": 0,
+              "released": 0,
+              "resolutions": 0,
+              "queryVisits": 0,
+              "slotsMoved": 0
+            },
+            "explicit": 10000,
+            "queryHits": 10000,
+            "queryVisits": 10000,
+            "queryResolutions": 20000,
+            "projectionResolutions": 20000
+          },
+          {
+            "kind": "sparse",
+            "n": 100000,
+            "count": 10000,
+            "dist": "long",
+            "first": {
+              "examined": 0,
+              "written": 0,
+              "rebound": 0,
+              "relocated": 55,
+              "indexOps": 260,
+              "allocated": 0,
+              "released": 0,
+              "resolutions": 0,
+              "queryVisits": 0,
+              "slotsMoved": 0
+            },
+            "explicit": 10000,
+            "queryHits": 10000,
+            "queryVisits": 10000,
+            "queryResolutions": 20000,
+            "projectionResolutions": 20000
+          },
+          {
+            "kind": "cells",
+            "n": 100000,
+            "count": 10000,
+            "dist": "long",
+            "first": {
+              "examined": 0,
+              "written": 0,
+              "rebound": 0,
+              "relocated": 0,
+              "indexOps": 50002,
+              "allocated": 1,
+              "released": 0,
+              "resolutions": 0,
+              "queryVisits": 0,
+              "slotsMoved": 200001
+            },
+            "explicit": 10000,
+            "queryHits": 10000,
+            "queryVisits": 10000,
+            "queryResolutions": 20000,
+            "projectionResolutions": 20000
+          },
+          {
+            "kind": "numeric",
+            "n": 100000,
+            "count": 10000,
+            "dist": "crossing",
+            "first": {
+              "examined": 10000,
+              "written": 10000,
+              "rebound": 0,
+              "relocated": 0,
+              "indexOps": 0,
+              "allocated": 0,
+              "released": 0,
+              "resolutions": 0,
+              "queryVisits": 0,
+              "slotsMoved": 0
+            },
+            "explicit": 10000,
+            "queryHits": 10000,
+            "queryVisits": 10000,
+            "queryResolutions": 0,
+            "projectionResolutions": 0
+          },
+          {
+            "kind": "indexed",
+            "n": 100000,
+            "count": 10000,
+            "dist": "crossing",
+            "first": {
+              "examined": 0,
+              "written": 0,
+              "rebound": 0,
+              "relocated": 115,
+              "indexOps": 282,
+              "allocated": 0,
+              "released": 0,
+              "resolutions": 0,
+              "queryVisits": 0,
+              "slotsMoved": 0
+            },
+            "explicit": 10000,
+            "queryHits": 10000,
+            "queryVisits": 10000,
+            "queryResolutions": 20000,
+            "projectionResolutions": 20000
+          },
+          {
+            "kind": "sparse",
+            "n": 100000,
+            "count": 10000,
+            "dist": "crossing",
+            "first": {
+              "examined": 0,
+              "written": 0,
+              "rebound": 0,
+              "relocated": 11,
+              "indexOps": 29,
+              "allocated": 0,
+              "released": 0,
+              "resolutions": 0,
+              "queryVisits": 0,
+              "slotsMoved": 0
+            },
+            "explicit": 10000,
+            "queryHits": 10000,
+            "queryVisits": 10000,
+            "queryResolutions": 20000,
+            "projectionResolutions": 20000
+          },
+          {
+            "kind": "cells",
+            "n": 100000,
+            "count": 10000,
+            "dist": "crossing",
+            "first": {
+              "examined": 0,
+              "written": 0,
+              "rebound": 0,
+              "relocated": 0,
+              "indexOps": 50002,
+              "allocated": 1,
+              "released": 0,
+              "resolutions": 0,
+              "queryVisits": 0,
+              "slotsMoved": 200001
+            },
+            "explicit": 10000,
+            "queryHits": 10000,
+            "queryVisits": 10000,
+            "queryResolutions": 20000,
+            "projectionResolutions": 20000
+          },
+          {
+            "kind": "numeric",
+            "n": 100000,
+            "count": 10000,
+            "dist": "hot",
+            "first": {
+              "examined": 10000,
+              "written": 8333,
+              "rebound": 0,
+              "relocated": 0,
+              "indexOps": 0,
+              "allocated": 0,
+              "released": 0,
+              "resolutions": 0,
+              "queryVisits": 0,
+              "slotsMoved": 0
+            },
+            "explicit": 8333,
+            "queryHits": 4583,
+            "queryVisits": 10000,
+            "queryResolutions": 0,
+            "projectionResolutions": 0
+          },
+          {
+            "kind": "indexed",
+            "n": 100000,
+            "count": 10000,
+            "dist": "hot",
+            "first": {
+              "examined": 2500,
+              "written": 2500,
+              "rebound": 5000,
+              "relocated": 0,
+              "indexOps": 130633,
+              "allocated": 5000,
+              "released": 5000,
+              "resolutions": 5000,
+              "queryVisits": 0,
+              "slotsMoved": 628304
+            },
+            "explicit": 8333,
+            "queryHits": 4583,
+            "queryVisits": 10000,
+            "queryResolutions": 20000,
+            "projectionResolutions": 20000
+          },
+          {
+            "kind": "sparse",
+            "n": 100000,
+            "count": 10000,
+            "dist": "hot",
+            "first": {
+              "examined": 2500,
+              "written": 2500,
+              "rebound": 5000,
+              "relocated": 6,
+              "indexOps": 28354,
+              "allocated": 3,
+              "released": 2,
+              "resolutions": 5000,
+              "queryVisits": 0,
+              "slotsMoved": 36
+            },
+            "explicit": 8333,
+            "queryHits": 4583,
+            "queryVisits": 10000,
+            "queryResolutions": 20000,
+            "projectionResolutions": 20000
+          },
+          {
+            "kind": "cells",
+            "n": 100000,
+            "count": 10000,
+            "dist": "hot",
+            "first": {
+              "examined": 5000,
+              "written": 5000,
+              "rebound": 10000,
+              "relocated": 0,
+              "indexOps": 50002,
+              "allocated": 1,
+              "released": 0,
+              "resolutions": 10000,
+              "queryVisits": 0,
+              "slotsMoved": 200001
+            },
+            "explicit": 8333,
+            "queryHits": 4583,
+            "queryVisits": 10000,
+            "queryResolutions": 20000,
+            "projectionResolutions": 20000
+          }
+        ]
+      }
+    },
+    "walkthroughs": {
+      "equal": true,
+      "sharedResults": [
+        {
+          "name": "external/create",
+          "revision": 1,
+          "changes": 1,
+          "consumed": 0,
+          "work": {
+            "blockReads": 0,
+            "textReads": 0,
+            "markReads": 0,
+            "segmentVisits": 0,
+            "changedSegments": 1,
+            "transactions": 1,
+            "deliveries": 1,
+            "listenerFailures": 0,
+            "coordinateSteps": 14,
+            "pairWrites": 0,
+            "chunksMade": 0,
+            "unitsIndexed": 0,
+            "directoryWrites": 0,
+            "lookups": 14,
+            "unitsJoined": 0,
+            "historyUnits": 0,
+            "historyPropertyChanges": 1,
+            "propertyLookups": 0,
+            "liveAnchors": 2,
+            "anchorsRelocated": 0,
+            "boundaryWrites": 2,
+            "anchorIndexSteps": 4,
+            "intervalIndexSteps": 1,
+            "ownerDeliveries": 0,
+            "eligibleBlockListeners": 1,
+            "eligibleOwnerListeners": 0
+          }
+        },
+        {
+          "name": "external/replace",
+          "revision": 2,
+          "changes": 1,
+          "consumed": 0,
+          "work": {
+            "blockReads": 0,
+            "textReads": 0,
+            "markReads": 0,
+            "segmentVisits": 1,
+            "changedSegments": 1,
+            "transactions": 1,
+            "deliveries": 1,
+            "listenerFailures": 0,
+            "coordinateSteps": 35,
+            "pairWrites": 112,
+            "chunksMade": 1,
+            "unitsIndexed": 1011,
+            "directoryWrites": 110,
+            "lookups": 35,
+            "unitsJoined": 0,
+            "historyUnits": 21,
+            "historyPropertyChanges": 1,
+            "propertyLookups": 0,
+            "liveAnchors": 0,
+            "anchorsRelocated": 0,
+            "boundaryWrites": 2,
+            "anchorIndexSteps": 17,
+            "intervalIndexSteps": 2,
+            "ownerDeliveries": 0,
+            "eligibleBlockListeners": 1,
+            "eligibleOwnerListeners": 0
+          }
+        },
+        {
+          "name": "large paste",
+          "revision": 3,
+          "changes": 0,
+          "consumed": 0,
+          "work": {
+            "blockReads": 0,
+            "textReads": 0,
+            "markReads": 0,
+            "segmentVisits": 0,
+            "changedSegments": 0,
+            "transactions": 1,
+            "deliveries": 1,
+            "listenerFailures": 0,
+            "coordinateSteps": 21,
+            "pairWrites": 12612,
+            "chunksMade": 111,
+            "unitsIndexed": 113511,
+            "directoryWrites": 220,
+            "lookups": 35,
+            "unitsJoined": 0,
+            "historyUnits": 112500,
+            "historyPropertyChanges": 0,
+            "propertyLookups": 0,
+            "liveAnchors": 0,
+            "anchorsRelocated": 0,
+            "boundaryWrites": 0,
+            "anchorIndexSteps": 2,
+            "intervalIndexSteps": 0,
+            "ownerDeliveries": 0,
+            "eligibleBlockListeners": 1,
+            "eligibleOwnerListeners": 0
+          }
+        },
+        {
+          "name": "large deletion consuming boundary",
+          "revision": 4,
+          "changes": 1,
+          "consumed": 1,
+          "work": {
+            "blockReads": 0,
+            "textReads": 0,
+            "markReads": 0,
+            "segmentVisits": 1,
+            "changedSegments": 1,
+            "transactions": 1,
+            "deliveries": 1,
+            "listenerFailures": 0,
+            "coordinateSteps": 1593,
+            "pairWrites": 113,
+            "chunksMade": 1,
+            "unitsIndexed": 1024,
+            "directoryWrites": 99,
+            "lookups": 40,
+            "unitsJoined": 0,
+            "historyUnits": 123749,
+            "historyPropertyChanges": 1,
+            "propertyLookups": 0,
+            "liveAnchors": -2,
+            "anchorsRelocated": 0,
+            "boundaryWrites": 2,
+            "anchorIndexSteps": 11,
+            "intervalIndexSteps": 2,
+            "ownerDeliveries": 0,
+            "eligibleBlockListeners": 1,
+            "eligibleOwnerListeners": 0
+          }
+        },
+        {
+          "name": "undo deletion",
+          "revision": 5,
+          "changes": 1,
+          "consumed": 0,
+          "work": {
+            "blockReads": 0,
+            "textReads": 0,
+            "markReads": 0,
+            "segmentVisits": 0,
+            "changedSegments": 1,
+            "transactions": 1,
+            "deliveries": 1,
+            "listenerFailures": 0,
+            "coordinateSteps": 21,
+            "pairWrites": 13863,
+            "chunksMade": 122,
+            "unitsIndexed": 124773,
+            "directoryWrites": 220,
+            "lookups": 21,
+            "unitsJoined": 0,
+            "historyUnits": 0,
+            "historyPropertyChanges": 0,
+            "propertyLookups": 0,
+            "liveAnchors": 2,
+            "anchorsRelocated": 0,
+            "boundaryWrites": 2,
+            "anchorIndexSteps": 4,
+            "intervalIndexSteps": 1,
+            "ownerDeliveries": 0,
+            "eligibleBlockListeners": 1,
+            "eligibleOwnerListeners": 0
+          }
+        }
+      ]
+    },
+    "projection": {
+      "equal": true,
+      "sharedResults": [
+        {
+          "version": "I1-C",
+          "distribution": "suffix",
+          "a": 0,
+          "b": 0,
+          "op": "edit",
+          "examined": 10000,
+          "explicitChanges": 10000,
+          "extraTouched": 0,
+          "boundaryWrites": null,
+          "anchorsRelocated": null,
+          "anchorSteps": null,
+          "intervalSteps": null,
+          "historyUnits": 2,
+          "historyChanges": null,
+          "deliveries": 1,
+          "membershipChanged": 0,
+          "removedTextMembers": 0,
+          "retirements": 0
+        },
+        {
+          "version": "I1-C",
+          "distribution": "suffix",
+          "a": 0,
+          "b": 0,
+          "op": "query",
+          "examined": 10000,
+          "explicitChanges": 0,
+          "extraTouched": 0,
+          "boundaryWrites": null,
+          "anchorsRelocated": null,
+          "anchorSteps": null,
+          "intervalSteps": null,
+          "historyUnits": 0,
+          "historyChanges": null,
+          "deliveries": 0,
+          "hits": 1
+        },
+        {
+          "version": "I1-C",
+          "distribution": "suffix",
+          "a": 0,
+          "b": 0,
+          "op": "undo",
+          "examined": 0,
+          "explicitChanges": 10000,
+          "extraTouched": 0,
+          "boundaryWrites": null,
+          "anchorsRelocated": null,
+          "anchorSteps": null,
+          "intervalSteps": null,
+          "historyUnits": 0,
+          "historyChanges": null,
+          "deliveries": 1
+        },
+        {
+          "version": "I1-C",
+          "distribution": "suffix",
+          "a": 0,
+          "b": 0,
+          "op": "redo",
+          "examined": 0,
+          "explicitChanges": 10000,
+          "extraTouched": 0,
+          "boundaryWrites": null,
+          "anchorsRelocated": null,
+          "anchorSteps": null,
+          "intervalSteps": null,
+          "historyUnits": 0,
+          "historyChanges": null,
+          "deliveries": 1
+        },
+        {
+          "version": "I1-D",
+          "distribution": "suffix",
+          "a": 0,
+          "b": 0,
+          "op": "edit",
+          "examined": 0,
+          "explicitChanges": 0,
+          "extraTouched": 0,
+          "boundaryWrites": 0,
+          "anchorsRelocated": 0,
+          "anchorSteps": 242,
+          "intervalSteps": 0,
+          "historyUnits": 2,
+          "historyChanges": 0,
+          "deliveries": 1,
+          "membershipChanged": 0,
+          "removedTextMembers": 0,
+          "retirements": 0
+        },
+        {
+          "version": "I1-D",
+          "distribution": "suffix",
+          "a": 0,
+          "b": 0,
+          "op": "query",
+          "examined": 1,
+          "explicitChanges": 0,
+          "extraTouched": 0,
+          "boundaryWrites": 0,
+          "anchorsRelocated": 0,
+          "anchorSteps": 0,
+          "intervalSteps": 13,
+          "historyUnits": 0,
+          "historyChanges": 0,
+          "deliveries": 0,
+          "hits": 1
+        },
+        {
+          "version": "I1-D",
+          "distribution": "suffix",
+          "a": 0,
+          "b": 0,
+          "op": "undo",
+          "examined": 0,
+          "explicitChanges": 0,
+          "extraTouched": 0,
+          "boundaryWrites": 0,
+          "anchorsRelocated": 0,
+          "anchorSteps": 242,
+          "intervalSteps": 0,
+          "historyUnits": 0,
+          "historyChanges": 0,
+          "deliveries": 1
+        },
+        {
+          "version": "I1-D",
+          "distribution": "suffix",
+          "a": 0,
+          "b": 0,
+          "op": "redo",
+          "examined": 0,
+          "explicitChanges": 0,
+          "extraTouched": 0,
+          "boundaryWrites": 0,
+          "anchorsRelocated": 0,
+          "anchorSteps": 242,
+          "intervalSteps": 0,
+          "historyUnits": 0,
+          "historyChanges": 0,
+          "deliveries": 1
+        },
+        {
+          "version": "I1-C",
+          "distribution": "crossing",
+          "a": 50000,
+          "b": 50000,
+          "op": "edit",
+          "examined": 10000,
+          "explicitChanges": 10000,
+          "extraTouched": 0,
+          "boundaryWrites": null,
+          "anchorsRelocated": null,
+          "anchorSteps": null,
+          "intervalSteps": null,
+          "historyUnits": 2,
+          "historyChanges": null,
+          "deliveries": 1,
+          "membershipChanged": 10000,
+          "removedTextMembers": 0,
+          "retirements": 0
+        },
+        {
+          "version": "I1-C",
+          "distribution": "crossing",
+          "a": 50000,
+          "b": 50000,
+          "op": "query",
+          "examined": 10000,
+          "explicitChanges": 0,
+          "extraTouched": 0,
+          "boundaryWrites": null,
+          "anchorsRelocated": null,
+          "anchorSteps": null,
+          "intervalSteps": null,
+          "historyUnits": 0,
+          "historyChanges": null,
+          "deliveries": 0,
+          "hits": 10000
+        },
+        {
+          "version": "I1-C",
+          "distribution": "crossing",
+          "a": 50000,
+          "b": 50000,
+          "op": "undo",
+          "examined": 0,
+          "explicitChanges": 10000,
+          "extraTouched": 0,
+          "boundaryWrites": null,
+          "anchorsRelocated": null,
+          "anchorSteps": null,
+          "intervalSteps": null,
+          "historyUnits": 0,
+          "historyChanges": null,
+          "deliveries": 1
+        },
+        {
+          "version": "I1-C",
+          "distribution": "crossing",
+          "a": 50000,
+          "b": 50000,
+          "op": "redo",
+          "examined": 0,
+          "explicitChanges": 10000,
+          "extraTouched": 0,
+          "boundaryWrites": null,
+          "anchorsRelocated": null,
+          "anchorSteps": null,
+          "intervalSteps": null,
+          "historyUnits": 0,
+          "historyChanges": null,
+          "deliveries": 1
+        },
+        {
+          "version": "I1-D",
+          "distribution": "crossing",
+          "a": 50000,
+          "b": 50000,
+          "op": "edit",
+          "examined": 0,
+          "explicitChanges": 0,
+          "extraTouched": 0,
+          "boundaryWrites": 0,
+          "anchorsRelocated": 22,
+          "anchorSteps": 7,
+          "intervalSteps": 0,
+          "historyUnits": 2,
+          "historyChanges": 0,
+          "deliveries": 1,
+          "membershipChanged": 10000,
+          "removedTextMembers": 0,
+          "retirements": 0
+        },
+        {
+          "version": "I1-D",
+          "distribution": "crossing",
+          "a": 50000,
+          "b": 50000,
+          "op": "query",
+          "examined": 10000,
+          "explicitChanges": 0,
+          "extraTouched": 0,
+          "boundaryWrites": 0,
+          "anchorsRelocated": 0,
+          "anchorSteps": 0,
+          "intervalSteps": 308,
+          "historyUnits": 0,
+          "historyChanges": 0,
+          "deliveries": 0,
+          "hits": 10000
+        },
+        {
+          "version": "I1-D",
+          "distribution": "crossing",
+          "a": 50000,
+          "b": 50000,
+          "op": "undo",
+          "examined": 0,
+          "explicitChanges": 0,
+          "extraTouched": 0,
+          "boundaryWrites": 0,
+          "anchorsRelocated": 22,
+          "anchorSteps": 7,
+          "intervalSteps": 0,
+          "historyUnits": 0,
+          "historyChanges": 0,
+          "deliveries": 1
+        },
+        {
+          "version": "I1-D",
+          "distribution": "crossing",
+          "a": 50000,
+          "b": 50000,
+          "op": "redo",
+          "examined": 0,
+          "explicitChanges": 0,
+          "extraTouched": 0,
+          "boundaryWrites": 0,
+          "anchorsRelocated": 22,
+          "anchorSteps": 7,
+          "intervalSteps": 0,
+          "historyUnits": 0,
+          "historyChanges": 0,
+          "deliveries": 1
+        },
+        {
+          "version": "I1-C",
+          "distribution": "shared",
+          "a": 50000,
+          "b": 50000,
+          "op": "edit",
+          "examined": 10000,
+          "explicitChanges": 10000,
+          "extraTouched": 0,
+          "boundaryWrites": null,
+          "anchorsRelocated": null,
+          "anchorSteps": null,
+          "intervalSteps": null,
+          "historyUnits": 2,
+          "historyChanges": null,
+          "deliveries": 1,
+          "membershipChanged": 5000,
+          "removedTextMembers": 0,
+          "retirements": 0
+        },
+        {
+          "version": "I1-C",
+          "distribution": "shared",
+          "a": 50000,
+          "b": 50000,
+          "op": "query",
+          "examined": 10000,
+          "explicitChanges": 0,
+          "extraTouched": 0,
+          "boundaryWrites": null,
+          "anchorsRelocated": null,
+          "anchorSteps": null,
+          "intervalSteps": null,
+          "historyUnits": 0,
+          "historyChanges": null,
+          "deliveries": 0,
+          "hits": 10000
+        },
+        {
+          "version": "I1-C",
+          "distribution": "shared",
+          "a": 50000,
+          "b": 50000,
+          "op": "undo",
+          "examined": 0,
+          "explicitChanges": 10000,
+          "extraTouched": 0,
+          "boundaryWrites": null,
+          "anchorsRelocated": null,
+          "anchorSteps": null,
+          "intervalSteps": null,
+          "historyUnits": 0,
+          "historyChanges": null,
+          "deliveries": 1
+        },
+        {
+          "version": "I1-C",
+          "distribution": "shared",
+          "a": 50000,
+          "b": 50000,
+          "op": "redo",
+          "examined": 0,
+          "explicitChanges": 10000,
+          "extraTouched": 0,
+          "boundaryWrites": null,
+          "anchorsRelocated": null,
+          "anchorSteps": null,
+          "intervalSteps": null,
+          "historyUnits": 0,
+          "historyChanges": null,
+          "deliveries": 1
+        },
+        {
+          "version": "I1-D",
+          "distribution": "shared",
+          "a": 50000,
+          "b": 50000,
+          "op": "edit",
+          "examined": 0,
+          "explicitChanges": 0,
+          "extraTouched": 0,
+          "boundaryWrites": 0,
+          "anchorsRelocated": 3,
+          "anchorSteps": 5,
+          "intervalSteps": 0,
+          "historyUnits": 2,
+          "historyChanges": 0,
+          "deliveries": 1,
+          "membershipChanged": 5000,
+          "removedTextMembers": 0,
+          "retirements": 0
+        },
+        {
+          "version": "I1-D",
+          "distribution": "shared",
+          "a": 50000,
+          "b": 50000,
+          "op": "query",
+          "examined": 10000,
+          "explicitChanges": 0,
+          "extraTouched": 0,
+          "boundaryWrites": 0,
+          "anchorsRelocated": 0,
+          "anchorSteps": 0,
+          "intervalSteps": 4,
+          "historyUnits": 0,
+          "historyChanges": 0,
+          "deliveries": 0,
+          "hits": 10000
+        },
+        {
+          "version": "I1-D",
+          "distribution": "shared",
+          "a": 50000,
+          "b": 50000,
+          "op": "undo",
+          "examined": 0,
+          "explicitChanges": 0,
+          "extraTouched": 0,
+          "boundaryWrites": 0,
+          "anchorsRelocated": 3,
+          "anchorSteps": 5,
+          "intervalSteps": 0,
+          "historyUnits": 0,
+          "historyChanges": 0,
+          "deliveries": 1
+        },
+        {
+          "version": "I1-D",
+          "distribution": "shared",
+          "a": 50000,
+          "b": 50000,
+          "op": "redo",
+          "examined": 0,
+          "explicitChanges": 0,
+          "extraTouched": 0,
+          "boundaryWrites": 0,
+          "anchorsRelocated": 3,
+          "anchorSteps": 5,
+          "intervalSteps": 0,
+          "historyUnits": 0,
+          "historyChanges": 0,
+          "deliveries": 1
+        },
+        {
+          "version": "I1-C",
+          "distribution": "shared",
+          "a": 50000,
+          "b": 50005,
+          "op": "edit",
+          "examined": 10000,
+          "explicitChanges": 10000,
+          "extraTouched": 0,
+          "boundaryWrites": null,
+          "anchorsRelocated": null,
+          "anchorSteps": null,
+          "intervalSteps": null,
+          "historyUnits": 5,
+          "historyChanges": null,
+          "deliveries": 1,
+          "membershipChanged": 10000,
+          "removedTextMembers": 10000,
+          "retirements": 10000
+        },
+        {
+          "version": "I1-C",
+          "distribution": "shared",
+          "a": 50000,
+          "b": 50005,
+          "op": "query",
+          "examined": 0,
+          "explicitChanges": 0,
+          "extraTouched": 0,
+          "boundaryWrites": null,
+          "anchorsRelocated": null,
+          "anchorSteps": null,
+          "intervalSteps": null,
+          "historyUnits": 0,
+          "historyChanges": null,
+          "deliveries": 0,
+          "hits": 0
+        },
+        {
+          "version": "I1-C",
+          "distribution": "shared",
+          "a": 50000,
+          "b": 50005,
+          "op": "undo",
+          "examined": 0,
+          "explicitChanges": 10000,
+          "extraTouched": 0,
+          "boundaryWrites": null,
+          "anchorsRelocated": null,
+          "anchorSteps": null,
+          "intervalSteps": null,
+          "historyUnits": 0,
+          "historyChanges": null,
+          "deliveries": 1
+        },
+        {
+          "version": "I1-C",
+          "distribution": "shared",
+          "a": 50000,
+          "b": 50005,
+          "op": "redo",
+          "examined": 0,
+          "explicitChanges": 10000,
+          "extraTouched": 0,
+          "boundaryWrites": null,
+          "anchorsRelocated": null,
+          "anchorSteps": null,
+          "intervalSteps": null,
+          "historyUnits": 0,
+          "historyChanges": null,
+          "deliveries": 1
+        },
+        {
+          "version": "I1-D",
+          "distribution": "shared",
+          "a": 50000,
+          "b": 50005,
+          "op": "edit",
+          "examined": 10000,
+          "explicitChanges": 10000,
+          "extraTouched": 0,
+          "boundaryWrites": 20000,
+          "anchorsRelocated": 0,
+          "anchorSteps": 23,
+          "intervalSteps": 15003,
+          "historyUnits": 5,
+          "historyChanges": 10000,
+          "deliveries": 1,
+          "membershipChanged": 10000,
+          "removedTextMembers": 10000,
+          "retirements": 10000
+        },
+        {
+          "version": "I1-D",
+          "distribution": "shared",
+          "a": 50000,
+          "b": 50005,
+          "op": "query",
+          "examined": 0,
+          "explicitChanges": 0,
+          "extraTouched": 0,
+          "boundaryWrites": 0,
+          "anchorsRelocated": 0,
+          "anchorSteps": 0,
+          "intervalSteps": 0,
+          "historyUnits": 0,
+          "historyChanges": 0,
+          "deliveries": 0,
+          "hits": 0
+        },
+        {
+          "version": "I1-D",
+          "distribution": "shared",
+          "a": 50000,
+          "b": 50005,
+          "op": "undo",
+          "examined": 0,
+          "explicitChanges": 10000,
+          "extraTouched": 0,
+          "boundaryWrites": 20000,
+          "anchorsRelocated": 0,
+          "anchorSteps": 65001,
+          "intervalSteps": 21666,
+          "historyUnits": 0,
+          "historyChanges": 0,
+          "deliveries": 1
+        },
+        {
+          "version": "I1-D",
+          "distribution": "shared",
+          "a": 50000,
+          "b": 50005,
+          "op": "redo",
+          "examined": 0,
+          "explicitChanges": 10000,
+          "extraTouched": 0,
+          "boundaryWrites": 20000,
+          "anchorsRelocated": 0,
+          "anchorSteps": 16,
+          "intervalSteps": 15001,
+          "historyUnits": 0,
+          "historyChanges": 0,
+          "deliveries": 1
+        },
+        {
+          "version": "I1-C",
+          "distribution": "hot",
+          "a": 49999,
+          "b": 50002,
+          "op": "edit",
+          "examined": 10000,
+          "explicitChanges": 8750,
+          "extraTouched": 1250,
+          "boundaryWrites": null,
+          "anchorsRelocated": null,
+          "anchorSteps": null,
+          "intervalSteps": null,
+          "historyUnits": 4,
+          "historyChanges": null,
+          "deliveries": 1,
+          "membershipChanged": 6250,
+          "removedTextMembers": 6250,
+          "retirements": 0
+        },
+        {
+          "version": "I1-C",
+          "distribution": "hot",
+          "a": 49999,
+          "b": 50002,
+          "op": "query",
+          "examined": 10000,
+          "explicitChanges": 0,
+          "extraTouched": 0,
+          "boundaryWrites": null,
+          "anchorsRelocated": null,
+          "anchorSteps": null,
+          "intervalSteps": null,
+          "historyUnits": 0,
+          "historyChanges": null,
+          "deliveries": 0,
+          "hits": 5000
+        },
+        {
+          "version": "I1-C",
+          "distribution": "hot",
+          "a": 49999,
+          "b": 50002,
+          "op": "undo",
+          "examined": 0,
+          "explicitChanges": 8750,
+          "extraTouched": 1250,
+          "boundaryWrites": null,
+          "anchorsRelocated": null,
+          "anchorSteps": null,
+          "intervalSteps": null,
+          "historyUnits": 0,
+          "historyChanges": null,
+          "deliveries": 1
+        },
+        {
+          "version": "I1-C",
+          "distribution": "hot",
+          "a": 49999,
+          "b": 50002,
+          "op": "redo",
+          "examined": 0,
+          "explicitChanges": 8750,
+          "extraTouched": 1250,
+          "boundaryWrites": null,
+          "anchorsRelocated": null,
+          "anchorSteps": null,
+          "intervalSteps": null,
+          "historyUnits": 0,
+          "historyChanges": null,
+          "deliveries": 1
+        },
+        {
+          "version": "I1-D",
+          "distribution": "hot",
+          "a": 49999,
+          "b": 50002,
+          "op": "edit",
+          "examined": 7083,
+          "explicitChanges": 6250,
+          "extraTouched": 0,
+          "boundaryWrites": 12500,
+          "anchorsRelocated": 9,
+          "anchorSteps": 31402,
+          "intervalSteps": 39601,
+          "historyUnits": 4,
+          "historyChanges": 6250,
+          "deliveries": 1,
+          "membershipChanged": 6250,
+          "removedTextMembers": 6250,
+          "retirements": 0
+        },
+        {
+          "version": "I1-D",
+          "distribution": "hot",
+          "a": 49999,
+          "b": 50002,
+          "op": "query",
+          "examined": 5000,
+          "explicitChanges": 0,
+          "extraTouched": 0,
+          "boundaryWrites": 0,
+          "anchorsRelocated": 0,
+          "anchorSteps": 0,
+          "intervalSteps": 10,
+          "historyUnits": 0,
+          "historyChanges": 0,
+          "deliveries": 0,
+          "hits": 5000
+        },
+        {
+          "version": "I1-D",
+          "distribution": "hot",
+          "a": 49999,
+          "b": 50002,
+          "op": "undo",
+          "examined": 0,
+          "explicitChanges": 6250,
+          "extraTouched": 0,
+          "boundaryWrites": 12500,
+          "anchorsRelocated": 9,
+          "anchorSteps": 31345,
+          "intervalSteps": 40431,
+          "historyUnits": 0,
+          "historyChanges": 0,
+          "deliveries": 1
+        },
+        {
+          "version": "I1-D",
+          "distribution": "hot",
+          "a": 49999,
+          "b": 50002,
+          "op": "redo",
+          "examined": 0,
+          "explicitChanges": 6250,
+          "extraTouched": 0,
+          "boundaryWrites": 12500,
+          "anchorsRelocated": 9,
+          "anchorSteps": 31375,
+          "intervalSteps": 40434,
+          "historyUnits": 0,
+          "historyChanges": 0,
+          "deliveries": 1
+        }
+      ]
+    },
+    "paired": {
+      "equal": true,
+      "sharedResults": {
+        "commands": 400,
+        "first": {
+          "I1": [
+            [
+              "suffix",
+              {
+                "changes": 10000,
+                "touched": 0,
+                "work": {
+                  "blockReads": 0,
+                  "textReads": 0,
+                  "markReads": 0,
+                  "segmentVisits": 10000,
+                  "changedSegments": 10000,
+                  "transactions": 1,
+                  "deliveries": 1,
+                  "listenerFailures": 0
+                }
+              }
+            ],
+            [
+              "dense",
+              {
+                "changes": 10000,
+                "touched": 0,
+                "work": {
+                  "blockReads": 0,
+                  "textReads": 0,
+                  "markReads": 0,
+                  "segmentVisits": 10000,
+                  "changedSegments": 10000,
+                  "transactions": 1,
+                  "deliveries": 1,
+                  "listenerFailures": 0
+                }
+              }
+            ]
+          ],
+          "I1-C": [
+            [
+              "suffix",
+              {
+                "changes": 10000,
+                "touched": 0,
+                "work": {
+                  "blockReads": 0,
+                  "textReads": 0,
+                  "markReads": 0,
+                  "segmentVisits": 10000,
+                  "changedSegments": 10000,
+                  "transactions": 1,
+                  "deliveries": 1,
+                  "listenerFailures": 0
+                },
+                "detail": {
+                  "coordinateSteps": 21,
+                  "pairWrites": 115,
+                  "chunksMade": 2,
+                  "unitsIndexed": 1026,
+                  "directoryWrites": 111,
+                  "lookups": 35,
+                  "unitsJoined": 0,
+                  "historyUnits": 2,
+                  "ownerDeliveries": 0,
+                  "eligibleBlockListeners": 1,
+                  "eligibleOwnerListeners": 0
+                }
+              }
+            ],
+            [
+              "dense",
+              {
+                "changes": 10000,
+                "touched": 0,
+                "work": {
+                  "blockReads": 0,
+                  "textReads": 0,
+                  "markReads": 0,
+                  "segmentVisits": 10000,
+                  "changedSegments": 10000,
+                  "transactions": 1,
+                  "deliveries": 1,
+                  "listenerFailures": 0
+                },
+                "detail": {
+                  "coordinateSteps": 18,
+                  "pairWrites": 115,
+                  "chunksMade": 2,
+                  "unitsIndexed": 1026,
+                  "directoryWrites": 57,
+                  "lookups": 30,
+                  "unitsJoined": 0,
+                  "historyUnits": 2,
+                  "ownerDeliveries": 0,
+                  "eligibleBlockListeners": 1,
+                  "eligibleOwnerListeners": 0
+                }
+              }
+            ]
+          ]
+        }
+      }
+    },
+    "semantic-1": {
+      "equal": true,
+      "sharedResults": [
+        [
+          1000,
+          0,
+          0
+        ],
+        [
+          1000,
+          32,
+          0.3333333333333333
+        ],
+        [
+          1000,
+          512,
+          5
+        ],
+        [
+          10000,
+          0,
+          0
+        ],
+        [
+          10000,
+          32,
+          0.3333333333333333
+        ],
+        [
+          10000,
+          512,
+          0.6666666666666666
+        ],
+        [
+          100000,
+          0,
+          0
+        ],
+        [
+          100000,
+          32,
+          0.3333333333333333
+        ],
+        [
+          100000,
+          512,
+          0.3333333333333333
+        ],
+        [
+          1000000,
+          0,
+          0
+        ],
+        [
+          1000000,
+          32,
+          0.3333333333333333
+        ],
+        [
+          1000000,
+          512,
+          0.3333333333333333
+        ]
+      ]
+    },
+    "native": {
+      "equal": true,
+      "sharedResults": [
+        [
+          1000,
+          8,
+          1,
+          100,
+          0,
+          0,
+          0
+        ],
+        [
+          1000,
+          8,
+          2,
+          200,
+          0,
+          0,
+          0
+        ],
+        [
+          10000,
+          64,
+          1,
+          100,
+          0,
+          0,
+          0
+        ],
+        [
+          10000,
+          64,
+          2,
+          200,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  "semanticMilliseconds": {
+    "before": [
+      {
+        "scalars": 1000,
+        "properties": 0,
+        "insertMs": [
+          0.0108,
+          0.0105,
+          0.0096,
+          0.0106,
+          0.0114
+        ],
+        "deleteMs": [
+          0.0123,
+          0.0117,
+          0.0108,
+          0.012,
+          0.0133
+        ],
+        "queryMs": [
+          0.0022,
+          0.0017,
+          0.0019,
+          0.0021,
+          0.0023
+        ]
+      },
+      {
+        "scalars": 1000,
+        "properties": 32,
+        "insertMs": [
+          0.0142,
+          0.0111,
+          0.0103,
+          0.0116,
+          0.011
+        ],
+        "deleteMs": [
+          0.0183,
+          0.013,
+          0.0122,
+          0.0136,
+          0.0129
+        ],
+        "queryMs": [
+          0.0053,
+          0.0027,
+          0.0028,
+          0.0031,
+          0.0029
+        ]
+      },
+      {
+        "scalars": 1000,
+        "properties": 512,
+        "insertMs": [
+          0.0093,
+          0.0061,
+          0.0086,
+          0.0101,
+          0.0084
+        ],
+        "deleteMs": [
+          0.0106,
+          0.0068,
+          0.0103,
+          0.0121,
+          0.0101
+        ],
+        "queryMs": [
+          0.0112,
+          0.0105,
+          0.0101,
+          0.0117,
+          0.0105
+        ]
+      },
+      {
+        "scalars": 10000,
+        "properties": 0,
+        "insertMs": [
+          0.0074,
+          0.0072,
+          0.0074,
+          0.0078,
+          0.0076
+        ],
+        "deleteMs": [
+          0.0082,
+          0.0081,
+          0.0083,
+          0.0087,
+          0.0084
+        ],
+        "queryMs": [
+          0.0015,
+          0.0015,
+          0.0016,
+          0.0016,
+          0.0016
+        ]
+      },
+      {
+        "scalars": 10000,
+        "properties": 32,
+        "insertMs": [
+          0.0095,
+          0.0093,
+          0.0082,
+          0.0095,
+          0.0092
+        ],
+        "deleteMs": [
+          0.0112,
+          0.0113,
+          0.0095,
+          0.0111,
+          0.0109
+        ],
+        "queryMs": [
+          0.0025,
+          0.0024,
+          0.0021,
+          0.0025,
+          0.0024
+        ]
+      },
+      {
+        "scalars": 10000,
+        "properties": 512,
+        "insertMs": [
+          0.0038,
+          0.0077,
+          0.0034,
+          0.009,
+          0.0162
+        ],
+        "deleteMs": [
+          0.0053,
+          0.009,
+          0.0049,
+          0.0113,
+          0.019
+        ],
+        "queryMs": [
+          0.0023,
+          0.0024,
+          0.002,
+          0.005,
+          0.0051
+        ]
+      },
+      {
+        "scalars": 100000,
+        "properties": 0,
+        "insertMs": [
+          0.0083,
+          0.014,
+          0.0166,
+          0.0165,
+          0.0083
+        ],
+        "deleteMs": [
+          0.0091,
+          0.0152,
+          0.0185,
+          0.0185,
+          0.0092
+        ],
+        "queryMs": [
+          0.0009,
+          0.0018,
+          0.002,
+          0.0019,
+          0.001
+        ]
+      },
+      {
+        "scalars": 100000,
+        "properties": 32,
+        "insertMs": [
+          0.016,
+          0.0198,
+          0.0108,
+          0.0108,
+          0.0159
+        ],
+        "deleteMs": [
+          0.0176,
+          0.0235,
+          0.0121,
+          0.0122,
+          0.0174
+        ],
+        "queryMs": [
+          0.0026,
+          0.0038,
+          0.0024,
+          0.0024,
+          0.0027
+        ]
+      },
+      {
+        "scalars": 100000,
+        "properties": 512,
+        "insertMs": [
+          0.0318,
+          0.0148,
+          0.0137,
+          0.0157,
+          0.0152
+        ],
+        "deleteMs": [
+          0.0345,
+          0.0162,
+          0.0151,
+          0.017,
+          0.0165
+        ],
+        "queryMs": [
+          0.0042,
+          0.002,
+          0.0016,
+          0.0019,
+          0.0018
+        ]
+      },
+      {
+        "scalars": 1000000,
+        "properties": 0,
+        "insertMs": [
+          0.0104,
+          0.0086,
+          0.0102,
+          0.0234,
+          0.0122
+        ],
+        "deleteMs": [
+          0.0113,
+          0.0095,
+          0.0111,
+          0.0257,
+          0.0132
+        ],
+        "queryMs": [
+          0.002,
+          0.001,
+          0.002,
+          0.0045,
+          0.0023
+        ]
+      },
+      {
+        "scalars": 1000000,
+        "properties": 32,
+        "insertMs": [
+          0.0107,
+          0.0213,
+          0.0105,
+          0.0453,
+          0.012
+        ],
+        "deleteMs": [
+          0.0122,
+          0.025,
+          0.012,
+          0.049,
+          0.0135
+        ],
+        "queryMs": [
+          0.002,
+          0.0038,
+          0.002,
+          0.0032,
+          0.0028
+        ]
+      },
+      {
+        "scalars": 1000000,
+        "properties": 512,
+        "insertMs": [
+          0.0205,
+          0.01,
+          0.0108,
+          0.0245,
+          0.0472
+        ],
+        "deleteMs": [
+          0.0205,
+          0.0112,
+          0.0124,
+          0.0265,
+          0.0485
+        ],
+        "queryMs": [
+          0.0025,
+          0.0017,
+          0.0012,
+          0.0022,
+          0.0019
+        ]
+      }
+    ],
+    "after": [
+      {
+        "scalars": 1000,
+        "properties": 0,
+        "insertMs": [
+          0.0092,
+          0.0168,
+          0.01,
+          0.0112,
+          0.01
+        ],
+        "deleteMs": [
+          0.0106,
+          0.0192,
+          0.0113,
+          0.0133,
+          0.0114
+        ],
+        "queryMs": [
+          0.0015,
+          0.0032,
+          0.0021,
+          0.0023,
+          0.0022
+        ]
+      },
+      {
+        "scalars": 1000,
+        "properties": 32,
+        "insertMs": [
+          0.0104,
+          0.0111,
+          0.0105,
+          0.0105,
+          0.0105
+        ],
+        "deleteMs": [
+          0.0123,
+          0.0136,
+          0.0127,
+          0.0125,
+          0.0129
+        ],
+        "queryMs": [
+          0.003,
+          0.0034,
+          0.0031,
+          0.0032,
+          0.0031
+        ]
+      },
+      {
+        "scalars": 1000,
+        "properties": 512,
+        "insertMs": [
+          0.006,
+          0.0043,
+          0.0177,
+          0.0109,
+          0.0101
+        ],
+        "deleteMs": [
+          0.0093,
+          0.006,
+          0.0205,
+          0.0129,
+          0.0123
+        ],
+        "queryMs": [
+          0.0113,
+          0.0095,
+          0.021,
+          0.0126,
+          0.0156
+        ]
+      },
+      {
+        "scalars": 10000,
+        "properties": 0,
+        "insertMs": [
+          0.0119,
+          0.0069,
+          0.0072,
+          0.0072,
+          0.007
+        ],
+        "deleteMs": [
+          0.0138,
+          0.0077,
+          0.0081,
+          0.008,
+          0.0078
+        ],
+        "queryMs": [
+          0.0019,
+          0.0015,
+          0.0016,
+          0.0016,
+          0.0015
+        ]
+      },
+      {
+        "scalars": 10000,
+        "properties": 32,
+        "insertMs": [
+          0.0067,
+          0.0124,
+          0.0131,
+          0.0063,
+          0.0134
+        ],
+        "deleteMs": [
+          0.0082,
+          0.0153,
+          0.0162,
+          0.0077,
+          0.0169
+        ],
+        "queryMs": [
+          0.0018,
+          0.0033,
+          0.0034,
+          0.0019,
+          0.0034
+        ]
+      },
+      {
+        "scalars": 10000,
+        "properties": 512,
+        "insertMs": [
+          0.0105,
+          0.01,
+          0.0149,
+          0.0103,
+          0.0059
+        ],
+        "deleteMs": [
+          0.0118,
+          0.0127,
+          0.0179,
+          0.0121,
+          0.0076
+        ],
+        "queryMs": [
+          0.0026,
+          0.0048,
+          0.0067,
+          0.0028,
+          0.0027
+        ]
+      },
+      {
+        "scalars": 100000,
+        "properties": 0,
+        "insertMs": [
+          0.009,
+          0.0089,
+          0.015,
+          0.0138,
+          0.0183
+        ],
+        "deleteMs": [
+          0.0096,
+          0.0097,
+          0.0168,
+          0.0147,
+          0.0202
+        ],
+        "queryMs": [
+          0.0017,
+          0.0017,
+          0.002,
+          0.0018,
+          0.0033
+        ]
+      },
+      {
+        "scalars": 100000,
+        "properties": 32,
+        "insertMs": [
+          0.0228,
+          0.014,
+          0.023,
+          0.0155,
+          0.014
+        ],
+        "deleteMs": [
+          0.0263,
+          0.0158,
+          0.0267,
+          0.0168,
+          0.0154
+        ],
+        "queryMs": [
+          0.0058,
+          0.002,
+          0.0058,
+          0.0027,
+          0.0025
+        ]
+      },
+      {
+        "scalars": 100000,
+        "properties": 512,
+        "insertMs": [
+          0.0134,
+          0.0295,
+          0.0298,
+          0.0205,
+          0.0148
+        ],
+        "deleteMs": [
+          0.0148,
+          0.0325,
+          0.0325,
+          0.0231,
+          0.016
+        ],
+        "queryMs": [
+          0.0017,
+          0.0043,
+          0.0041,
+          0.004,
+          0.0025
+        ]
+      },
+      {
+        "scalars": 1000000,
+        "properties": 0,
+        "insertMs": [
+          0.0168,
+          0.0099,
+          0.0127,
+          0.0112,
+          0.0102
+        ],
+        "deleteMs": [
+          0.0188,
+          0.0108,
+          0.0137,
+          0.0121,
+          0.0109
+        ],
+        "queryMs": [
+          0.0018,
+          0.002,
+          0.0025,
+          0.0022,
+          0.002
+        ]
+      },
+      {
+        "scalars": 1000000,
+        "properties": 32,
+        "insertMs": [
+          0.0133,
+          0.0103,
+          0.0112,
+          0.0214,
+          0.0122
+        ],
+        "deleteMs": [
+          0.0147,
+          0.0119,
+          0.0144,
+          0.0252,
+          0.0137
+        ],
+        "queryMs": [
+          0.0032,
+          0.002,
+          0.0021,
+          0.0043,
+          0.0029
+        ]
+      },
+      {
+        "scalars": 1000000,
+        "properties": 512,
+        "insertMs": [
+          0.0491,
+          0.0228,
+          0.052,
+          0.051,
+          0.0476
+        ],
+        "deleteMs": [
+          0.0509,
+          0.0256,
+          0.0535,
+          0.0523,
+          0.0493
+        ],
+        "queryMs": [
+          0.0023,
+          0.004,
+          0.002,
+          0.0019,
+          0.004
+        ]
+      }
+    ]
+  },
+  "flint": {
+    "before": {
+      "flint": {
+        "sync": {
+          "median": 4.399999976158142,
+          "p95": 14.5,
+          "max": 14.5
+        },
+        "frame": {
+          "median": 17.5,
+          "p95": 273.2999999523163,
+          "max": 273.2999999523163
+        },
+        "settled": {
+          "median": 4.399999976158142,
+          "p95": 14.700000047683716,
+          "max": 14.700000047683716
+        },
+        "serviceRequests": 0,
+        "snapshots": 0,
+        "vaultRows": 0,
+        "workerStarts": 0,
+        "restored": true,
+        "characters": 499,
+        "paragraphs": 8
+      },
+      "flint-repeat-1": {
+        "sync": {
+          "median": 6.5,
+          "p95": 22,
+          "max": 22
+        },
+        "frame": {
+          "median": 36.40000009536743,
+          "p95": 5009.100000023842,
+          "max": 5009.100000023842
+        },
+        "settled": {
+          "median": 6.5,
+          "p95": 22,
+          "max": 22
+        },
+        "serviceRequests": 0,
+        "snapshots": 0,
+        "vaultRows": 0,
+        "workerStarts": 0,
+        "restored": true,
+        "characters": 499,
+        "paragraphs": 8
+      },
+      "flint-repeat-2": {
+        "sync": {
+          "median": 8.300000071525574,
+          "p95": 37.39999997615814,
+          "max": 37.39999997615814
+        },
+        "frame": {
+          "median": 21.600000023841858,
+          "p95": 359.89999997615814,
+          "max": 359.89999997615814
+        },
+        "settled": {
+          "median": 8.400000095367432,
+          "p95": 37.5,
+          "max": 37.5
+        },
+        "serviceRequests": 0,
+        "snapshots": 0,
+        "vaultRows": 0,
+        "workerStarts": 0,
+        "restored": true,
+        "characters": 499,
+        "paragraphs": 8
+      }
+    },
+    "after": {
+      "flint": {
+        "sync": {
+          "median": 10.300000071525574,
+          "p95": 46.89999997615814,
+          "max": 46.89999997615814
+        },
+        "frame": {
+          "median": 48.799999952316284,
+          "p95": 3177.2999999523163,
+          "max": 3177.2999999523163
+        },
+        "settled": {
+          "median": 10.300000071525574,
+          "p95": 47.199999928474426,
+          "max": 47.199999928474426
+        },
+        "serviceRequests": 0,
+        "snapshots": 0,
+        "vaultRows": 0,
+        "workerStarts": 0,
+        "restored": true,
+        "characters": 499,
+        "paragraphs": 8
+      },
+      "flint-repeat-1": {
+        "sync": {
+          "median": 5.100000023841858,
+          "p95": 13.100000023841858,
+          "max": 13.100000023841858
+        },
+        "frame": {
+          "median": 16.600000023841858,
+          "p95": 320.2999999523163,
+          "max": 320.2999999523163
+        },
+        "settled": {
+          "median": 5.100000023841858,
+          "p95": 13.200000047683716,
+          "max": 13.200000047683716
+        },
+        "serviceRequests": 0,
+        "snapshots": 0,
+        "vaultRows": 0,
+        "workerStarts": 0,
+        "restored": true,
+        "characters": 499,
+        "paragraphs": 8
+      },
+      "flint-repeat-2": {
+        "sync": {
+          "median": 6.5,
+          "p95": 10.299999952316284,
+          "max": 10.299999952316284
+        },
+        "frame": {
+          "median": 13.700000047683716,
+          "p95": 619.5,
+          "max": 619.5
+        },
+        "settled": {
+          "median": 6.600000023841858,
+          "p95": 10.399999976158142,
+          "max": 10.399999976158142
+        },
+        "serviceRequests": 0,
+        "snapshots": 0,
+        "vaultRows": 0,
+        "workerStarts": 0,
+        "restored": true,
+        "characters": 499,
+        "paragraphs": 8
+      }
+    },
+    "final": {
+      "flint": {
+        "sync": {
+          "median": 8,
+          "p95": 30,
+          "max": 30
+        },
+        "frame": {
+          "median": 53.700000047683716,
+          "p95": 1516.1000000238419,
+          "max": 1516.1000000238419
+        },
+        "settled": {
+          "median": 8.100000023841858,
+          "p95": 30.100000023841858,
+          "max": 30.100000023841858
+        },
+        "serviceRequests": 0,
+        "snapshots": 0,
+        "vaultRows": 0,
+        "workerStarts": 0,
+        "restored": true,
+        "characters": 499,
+        "paragraphs": 8
+      }
+    }
+  },
+  "folioAtlas": {
+    "before": {
+      "ranges": 0,
+      "threads": 0,
+      "atlas-tests": 0,
+      "atlas-browser": 0,
+      "edition1": 0,
+      "edition2": 0,
+      "edition3": 0,
+      "pdf-actions": 0,
+      "folio-desktop": 0,
+      "server-assets": 0,
+      "import1": 0,
+      "import2": 0,
+      "import3": 0,
+      "probe": 0,
+      "passages": 0,
+      "import-samples": 0,
+      "server-tsc": 0,
+      "client-tsc": 0,
+      "launcher-disabled": 0,
+      "launcher-syntax": 0,
+      "launcher-live": 0
+    },
+    "after": {
+      "ranges": 0,
+      "threads": 0,
+      "atlas-tests": 0,
+      "atlas-browser": 0,
+      "edition1": 0,
+      "edition2": 0,
+      "edition3": 0,
+      "pdf-actions": 0,
+      "folio-desktop": 0,
+      "server-assets": 0,
+      "import1": 0,
+      "import2": 0,
+      "import3": 0,
+      "probe": 0,
+      "passages": 0,
+      "import-samples": 0,
+      "server-tsc": 0,
+      "client-tsc": 0,
+      "launcher-disabled": 0,
+      "launcher-syntax": 0,
+      "launcher-live": 0
+    },
+    "isolated_worktrees": "Detached copies of edde631 and edde631 plus the 69 edited files; project-supplied build scripts prepared native, store, retrieval and relocation workers. All evidence products went to temporary directories. Symlinked installed dependencies required preserveSymlinks for the compiler. Chrome journeys ran concurrently with other qualification activity; deterministic counters are independent of elapsed driver measurements.",
+    "environmental_recoveries": [
+      "The first scratch Atlas browser run used a symlink for the cited archive; realpath correctly refused it. Both prepared checkouts passed with a physical copy.",
+      "Without built server helpers the provisional III journey returned relocation-pending. Both complete host setups passed the full journey. Initial desktop runs also lacked a bundled store or retrieval host. The fully prepared baseline briefly failed Flint discovery, then passed on retry; candidate passed.",
+      "The edition I importer resolves its esbuild output relative to the process start directory. Retried both from experiments/folio. The temporary sample harness needed Playwright from the study package; this was corrected outside repository source.",
+      "Folio III PDF/desktop subprocesses can remain alive after the last successful assertion while the server and workers close; exit statuses are recorded separately from the printed success line."
+    ],
+    "thread_and_range_differential": {
+      "seed": 608201,
+      "occurrenceCases": 5000,
+      "breakComparisons": 30000,
+      "unchanged": true
+    },
+    "byte_identical_native_documents": 17,
+    "edition3_bounded_work": {
+      "before": {
+        "snapshots": 0,
+        "builds": 0,
+        "summaryBuilds": 0,
+        "readBlocks": 1
+      },
+      "after": {
+        "snapshots": 0,
+        "builds": 0,
+        "summaryBuilds": 0,
+        "readBlocks": 1
+      }
+    }
+  },
+  "importComparisons": {
+    "evidence/import.json": {
+      "equal_non_timing_fields": true
+    },
+    "ii/evidence/import.json": {
+      "equal_non_timing_fields": true
+    },
+    "iii/evidence/import.json": {
+      "equal_non_timing_fields": true
+    },
+    "evidence/parser-probes.json": {
+      "equal_non_timing_fields": true
+    },
+    "evidence/passages.json": {
+      "equal_non_timing_fields": true
+    },
+    "iii/evidence/sample-pages.json": {
+      "equal_non_timing_fields": true
+    },
+    "iii/evidence/browser.json": {
+      "equal_non_timing_fields": true
+    },
+    "generated/style.ink": {
+      "identical": true,
+      "sha256_before": "ca4d08cb585e058330f2c97df48704a17a4aac9d38ee5abd8c4a75f1d79e0c28",
+      "sha256_after": "ca4d08cb585e058330f2c97df48704a17a4aac9d38ee5abd8c4a75f1d79e0c28"
+    },
+    "generated/corner.ink": {
+      "identical": true,
+      "sha256_before": "be072734f10afa4fa724c65e84234081227fd3081717812049dcb7c375f7df42",
+      "sha256_after": "be072734f10afa4fa724c65e84234081227fd3081717812049dcb7c375f7df42"
+    },
+    "generated/bert.ink": {
+      "identical": true,
+      "sha256_before": "b9027fc478b9ec7e3a46d2ed3746185a6d9bc9b8cc0e31452c981c77719a781a",
+      "sha256_after": "b9027fc478b9ec7e3a46d2ed3746185a6d9bc9b8cc0e31452c981c77719a781a"
+    },
+    "ii/generated/style-spread.ink": {
+      "identical": true,
+      "sha256_before": "17aad2addc1e2f6d8302e2377a2cc06715cb993c31c758b594cfd38f2ffa6a46",
+      "sha256_after": "17aad2addc1e2f6d8302e2377a2cc06715cb993c31c758b594cfd38f2ffa6a46"
+    },
+    "ii/generated/style.ink": {
+      "identical": true,
+      "sha256_before": "3be732ff6fe4558f50bd4026f3cb1492f2e93aa26bdd25ab89f166bd43029501",
+      "sha256_after": "3be732ff6fe4558f50bd4026f3cb1492f2e93aa26bdd25ab89f166bd43029501"
+    },
+    "ii/generated/corner.ink": {
+      "identical": true,
+      "sha256_before": "b72b370dd172ef09080533331468a3436054b9f2ea29e66caf6d997c780d3a6a",
+      "sha256_after": "b72b370dd172ef09080533331468a3436054b9f2ea29e66caf6d997c780d3a6a"
+    },
+    "ii/generated/bert-spread.ink": {
+      "identical": true,
+      "sha256_before": "c4061ed27e01a2dd439dae481c5dcd7bc20da2222d183a6da81178cd09c82e7f",
+      "sha256_after": "c4061ed27e01a2dd439dae481c5dcd7bc20da2222d183a6da81178cd09c82e7f"
+    },
+    "ii/generated/corner-spread.ink": {
+      "identical": true,
+      "sha256_before": "02b94d2d4a4b8d8e001697d6825b34f019f2f149e1e542f57c794090eaf93314",
+      "sha256_after": "02b94d2d4a4b8d8e001697d6825b34f019f2f149e1e542f57c794090eaf93314"
+    },
+    "ii/generated/bert.ink": {
+      "identical": true,
+      "sha256_before": "aa0c3a58ff0c019e204b2e7b46c69d7325ca7dd0cd46db33a11088e1390e11e7",
+      "sha256_after": "aa0c3a58ff0c019e204b2e7b46c69d7325ca7dd0cd46db33a11088e1390e11e7"
+    },
+    "iii/generated/corpora.ink": {
+      "identical": true,
+      "sha256_before": "117495393360849e471b7c427952fa823e31d72376b2ad402ccce614174bd8e4",
+      "sha256_after": "117495393360849e471b7c427952fa823e31d72376b2ad402ccce614174bd8e4"
+    },
+    "iii/generated/teiphy.ink": {
+      "identical": true,
+      "sha256_before": "b2426a51f3b6b762c4e369ee589c0c338ef814821d61486c48dfbca95825c0a3",
+      "sha256_after": "b2426a51f3b6b762c4e369ee589c0c338ef814821d61486c48dfbca95825c0a3"
+    },
+    "iii/generated/newspapers.ink": {
+      "identical": true,
+      "sha256_before": "8f5921cecc0851c0406750bd7b7d0e134d7a470c8d84cc64082ed04dabe50b61",
+      "sha256_after": "8f5921cecc0851c0406750bd7b7d0e134d7a470c8d84cc64082ed04dabe50b61"
+    },
+    "iii/generated/style.ink": {
+      "identical": true,
+      "sha256_before": "6cdd656498892274c8827541153fe10dedbbff00ef4eb79dd48df93afabc159c",
+      "sha256_after": "6cdd656498892274c8827541153fe10dedbbff00ef4eb79dd48df93afabc159c"
+    },
+    "iii/generated/potnia.ink": {
+      "identical": true,
+      "sha256_before": "7ac49e0bdd4608213a4faa3e536515285cd4edff779dbe94aa66a3ca91d48315",
+      "sha256_after": "7ac49e0bdd4608213a4faa3e536515285cd4edff779dbe94aa66a3ca91d48315"
+    },
+    "iii/generated/corner.ink": {
+      "identical": true,
+      "sha256_before": "2030b97f46a5bf8a88569cddb0c01986c7c86fd2942dc322624d5fa0a35635ab",
+      "sha256_after": "2030b97f46a5bf8a88569cddb0c01986c7c86fd2942dc322624d5fa0a35635ab"
+    },
+    "iii/generated/chronicle.ink": {
+      "identical": true,
+      "sha256_before": "846bcbd9c2df8404bb6826d047a8aac87ffd01d5e91111d35fd0105a8de90ad4",
+      "sha256_after": "846bcbd9c2df8404bb6826d047a8aac87ffd01d5e91111d35fd0105a8de90ad4"
+    },
+    "iii/generated/bert.ink": {
+      "identical": true,
+      "sha256_before": "5db471989dd9e7cc8e1cbee6673c797e1ba41ad14bfb8cbd057448fb53b20f38",
+      "sha256_after": "5db471989dd9e7cc8e1cbee6673c797e1ba41ad14bfb8cbd057448fb53b20f38"
+    }
+  },
+  "cellAndSequenceNamingChecks": {
+    "cell_counter_rows": 16,
+    "sequence_counter_digest_rows": 12,
+    "anchor_rows": 44,
+    "output_keys_identical": true
+  },
+  "denseFocusedCycleMilliseconds": [
+    {
+      "before": [
+        0.04053650000000016,
+        0.14866483199999947,
+        0.24396199999999954,
+        0.06498066800000014,
+        0.03224016800000027,
+        0.2637314999999999,
+        0.09923416799999996,
+        0.04079083599999922
+      ],
+      "after": [
+        0.0914430000000002,
+        0.19802949999999964,
+        0.03397850000000017,
+        0.045046831999999995,
+        0.04293583600000056,
+        0.08634283200000027,
+        0.31535083599999963,
+        0.26834150000000045
+      ]
+    },
+    {
+      "before": [
+        0.03779900000000089,
+        0.04728816799999913,
+        0.04315583200000037,
+        0.041308667999999674,
+        0.12378433199999926,
+        0.021152500000000147,
+        0.023608335999999328,
+        0.04890200000000004
+      ],
+      "after": [
+        0.08914216399999896,
+        0.03524316799999906,
+        0.04205066799999986,
+        0.2325628319999996,
+        0.026624831999999515,
+        0.033241163999999115,
+        0.023048335999999836,
+        0.03155166800000006
+      ]
+    },
+    {
+      "before": [
+        0.02978883600000154,
+        0.03777416799999992,
+        0.057503500000000714,
+        0.028355164000000512,
+        0.02814516800000092,
+        0.00964716799999951,
+        0.01353233200000068,
+        0.058057667999999465
+      ],
+      "after": [
+        0.10580866400000014,
+        0.022339500000000043,
+        0.034225164000001314,
+        0.04147199999999975,
+        0.037582167999999,
+        0.02552599999999984,
+        0.037794332000001304,
+        0.0409511679999996
+      ]
+    },
+    {
+      "before": [
+        0.13479916799999955,
+        0.11048966400000063,
+        0.4176683320000011,
+        0.06543933600000128,
+        0.026662500000000363,
+        0.02822316800000044,
+        0.014008335999998962,
+        0.01937433199999941
+      ],
+      "after": [
+        0.158640668,
+        0.136049500000001,
+        0.08301200000000063,
+        0.0854948319999985,
+        0.018283167999999933,
+        0.03764616799999931,
+        0.024858331999999792,
+        0.015832000000000335
+      ]
+    },
+    {
+      "before": [
+        0.04115233199999966,
+        0.017098668000000542,
+        0.011673500000000786,
+        0.012537167999998928,
+        0.019064667999999074,
+        0.022831836000001205,
+        0.025770163999999568,
+        0.035567332000000534
+      ],
+      "after": [
+        0.05432333199999994,
+        0.02574116800000047,
+        0.011122164000000339,
+        0.012292999999999665,
+        0.012472168000000238,
+        0.013913499999998748,
+        0.013573499999998602,
+        0.015377164000001357
+      ]
+    }
+  ],
+  "folioTyping": {
+    "before": {
+      "folio-folio-typing.json": [
+        {
+          "trial": "withoutSourceRanges",
+          "sync": {
+            "median": 0.8999999761581421,
+            "p95": 7.100000023841858,
+            "max": 7.100000023841858
+          },
+          "settled": {
+            "median": 0.8999999761581421,
+            "p95": 7.299999952316284,
+            "max": 7.299999952316284
+          },
+          "frame": {
+            "median": 35.700000047683716,
+            "p95": 43.39999997615814,
+            "max": 43.39999997615814
+          },
+          "snapshots": 0,
+          "serviceRequests": 0,
+          "workerStarts": 0,
+          "restored": true,
+          "paragraphs": 374,
+          "characters": 1311
+        },
+        {
+          "trial": "withSourceRanges",
+          "sync": {
+            "median": 1,
+            "p95": 6.700000047683716,
+            "max": 6.700000047683716
+          },
+          "settled": {
+            "median": 1,
+            "p95": 6.799999952316284,
+            "max": 6.799999952316284
+          },
+          "frame": {
+            "median": 37.700000047683716,
+            "p95": 47.89999997615814,
+            "max": 47.89999997615814
+          },
+          "snapshots": 0,
+          "serviceRequests": 0,
+          "workerStarts": 0,
+          "restored": true,
+          "paragraphs": 374,
+          "characters": 1311
+        },
+        {
+          "trial": "withSourceRanges",
+          "sync": {
+            "median": 1,
+            "p95": 7.5,
+            "max": 7.5
+          },
+          "settled": {
+            "median": 1,
+            "p95": 7.700000047683716,
+            "max": 7.700000047683716
+          },
+          "frame": {
+            "median": 37.10000002384186,
+            "p95": 47.40000009536743,
+            "max": 47.40000009536743
+          },
+          "snapshots": 0,
+          "serviceRequests": 0,
+          "workerStarts": 0,
+          "restored": true,
+          "paragraphs": 374,
+          "characters": 1311
+        },
+        {
+          "trial": "withoutSourceRanges",
+          "sync": {
+            "median": 1,
+            "p95": 8.899999976158142,
+            "max": 8.899999976158142
+          },
+          "settled": {
+            "median": 1.0999999046325684,
+            "p95": 9.199999928474426,
+            "max": 9.199999928474426
+          },
+          "frame": {
+            "median": 41.60000002384186,
+            "p95": 54.699999928474426,
+            "max": 54.699999928474426
+          },
+          "snapshots": 0,
+          "serviceRequests": 0,
+          "workerStarts": 0,
+          "restored": true,
+          "paragraphs": 374,
+          "characters": 1311
+        }
+      ],
+      "folio-ii-typing.json": [
+        {
+          "edition": "I",
+          "sync": {
+            "median": 0.7999999523162842,
+            "p95": 5.200000047683716,
+            "max": 5.200000047683716
+          },
+          "settled": {
+            "median": 0.8000000715255737,
+            "p95": 5.399999976158142,
+            "max": 5.399999976158142
+          },
+          "frame": {
+            "median": 34.200000047683716,
+            "p95": 38.700000047683716,
+            "max": 38.700000047683716
+          },
+          "restored": true,
+          "paragraphs": 374,
+          "characters": 1311,
+          "snapshots": 0,
+          "serviceRequests": 0,
+          "workerStarts": 0
+        },
+        {
+          "edition": "II",
+          "sync": {
+            "median": 1,
+            "p95": 8,
+            "max": 8
+          },
+          "settled": {
+            "median": 1.100000023841858,
+            "p95": 8.199999928474426,
+            "max": 8.199999928474426
+          },
+          "frame": {
+            "median": 33,
+            "p95": 36,
+            "max": 36
+          },
+          "restored": true,
+          "paragraphs": 370,
+          "characters": 1318,
+          "snapshots": 0,
+          "serviceRequests": 0,
+          "workerStarts": 0
+        },
+        {
+          "edition": "II",
+          "sync": {
+            "median": 1.1999999284744263,
+            "p95": 18.5,
+            "max": 18.5
+          },
+          "settled": {
+            "median": 1.2999999523162842,
+            "p95": 19.399999976158142,
+            "max": 19.399999976158142
+          },
+          "frame": {
+            "median": 36.700000047683716,
+            "p95": 66.79999995231628,
+            "max": 66.79999995231628
+          },
+          "restored": true,
+          "paragraphs": 370,
+          "characters": 1318,
+          "snapshots": 0,
+          "serviceRequests": 0,
+          "workerStarts": 0
+        },
+        {
+          "edition": "I",
+          "sync": {
+            "median": 1.2999999523162842,
+            "p95": 21.399999976158142,
+            "max": 21.399999976158142
+          },
+          "settled": {
+            "median": 1.399999976158142,
+            "p95": 21.899999976158142,
+            "max": 21.899999976158142
+          },
+          "frame": {
+            "median": 58.89999997615814,
+            "p95": 172.69999992847443,
+            "max": 172.69999992847443
+          },
+          "restored": true,
+          "paragraphs": 374,
+          "characters": 1311,
+          "snapshots": 0,
+          "serviceRequests": 0,
+          "workerStarts": 0
+        }
+      ],
+      "folio-iii-typing.json": [
+        {
+          "edition": "II",
+          "sync": {
+            "median": 1.3000000715255737,
+            "p95": 40.300000071525574,
+            "max": 40.300000071525574
+          },
+          "settled": {
+            "median": 1.399999976158142,
+            "p95": 43.10000002384186,
+            "max": 43.10000002384186
+          },
+          "frame": {
+            "median": 42,
+            "p95": 137,
+            "max": 137
+          },
+          "restored": true,
+          "paragraphs": 370,
+          "characters": 1318,
+          "snapshots": 0,
+          "serviceRequests": 0,
+          "workerStarts": 0
+        },
+        {
+          "edition": "III",
+          "sync": {
+            "median": 1.2999999523162842,
+            "p95": 8.900000095367432,
+            "max": 8.900000095367432
+          },
+          "settled": {
+            "median": 1.399999976158142,
+            "p95": 9.300000071525574,
+            "max": 9.300000071525574
+          },
+          "frame": {
+            "median": 45,
+            "p95": 63.200000047683716,
+            "max": 63.200000047683716
+          },
+          "restored": true,
+          "paragraphs": 370,
+          "characters": 1318,
+          "snapshots": 0,
+          "serviceRequests": 0,
+          "workerStarts": 0
+        }
+      ]
+    },
+    "after": {
+      "folio-folio-typing.json": [
+        {
+          "trial": "withoutSourceRanges",
+          "sync": {
+            "median": 0.9000000953674316,
+            "p95": 7.400000095367432,
+            "max": 7.400000095367432
+          },
+          "settled": {
+            "median": 1,
+            "p95": 7.600000023841858,
+            "max": 7.600000023841858
+          },
+          "frame": {
+            "median": 41.800000071525574,
+            "p95": 58,
+            "max": 58
+          },
+          "snapshots": 0,
+          "serviceRequests": 0,
+          "workerStarts": 0,
+          "restored": true,
+          "paragraphs": 374,
+          "characters": 1311
+        },
+        {
+          "trial": "withSourceRanges",
+          "sync": {
+            "median": 1.2999999523162842,
+            "p95": 34.799999952316284,
+            "max": 34.799999952316284
+          },
+          "settled": {
+            "median": 1.399999976158142,
+            "p95": 35.299999952316284,
+            "max": 35.299999952316284
+          },
+          "frame": {
+            "median": 50.39999997615814,
+            "p95": 83,
+            "max": 83
+          },
+          "snapshots": 0,
+          "serviceRequests": 0,
+          "workerStarts": 0,
+          "restored": true,
+          "paragraphs": 374,
+          "characters": 1311
+        },
+        {
+          "trial": "withSourceRanges",
+          "sync": {
+            "median": 0.8999999761581421,
+            "p95": 5.600000023841858,
+            "max": 5.600000023841858
+          },
+          "settled": {
+            "median": 1,
+            "p95": 5.799999952316284,
+            "max": 5.799999952316284
+          },
+          "frame": {
+            "median": 39.699999928474426,
+            "p95": 45.700000047683716,
+            "max": 45.700000047683716
+          },
+          "snapshots": 0,
+          "serviceRequests": 0,
+          "workerStarts": 0,
+          "restored": true,
+          "paragraphs": 374,
+          "characters": 1311
+        },
+        {
+          "trial": "withoutSourceRanges",
+          "sync": {
+            "median": 0.7999999523162842,
+            "p95": 4.399999976158142,
+            "max": 4.399999976158142
+          },
+          "settled": {
+            "median": 0.8000000715255737,
+            "p95": 4.5,
+            "max": 4.5
+          },
+          "frame": {
+            "median": 34.89999997615814,
+            "p95": 41.10000002384186,
+            "max": 41.10000002384186
+          },
+          "snapshots": 0,
+          "serviceRequests": 0,
+          "workerStarts": 0,
+          "restored": true,
+          "paragraphs": 374,
+          "characters": 1311
+        }
+      ],
+      "folio-ii-typing.json": [
+        {
+          "edition": "I",
+          "sync": {
+            "median": 2,
+            "p95": 84.70000004768372,
+            "max": 84.70000004768372
+          },
+          "settled": {
+            "median": 2.100000023841858,
+            "p95": 85.10000002384186,
+            "max": 85.10000002384186
+          },
+          "frame": {
+            "median": 55,
+            "p95": 473.7999999523163,
+            "max": 473.7999999523163
+          },
+          "restored": true,
+          "paragraphs": 374,
+          "characters": 1311,
+          "snapshots": 0,
+          "serviceRequests": 0,
+          "workerStarts": 0
+        },
+        {
+          "edition": "II",
+          "sync": {
+            "median": 2.700000047683716,
+            "p95": 92.30000007152557,
+            "max": 92.30000007152557
+          },
+          "settled": {
+            "median": 2.899999976158142,
+            "p95": 93,
+            "max": 93
+          },
+          "frame": {
+            "median": 56,
+            "p95": 387.60000002384186,
+            "max": 387.60000002384186
+          },
+          "restored": true,
+          "paragraphs": 370,
+          "characters": 1318,
+          "snapshots": 0,
+          "serviceRequests": 0,
+          "workerStarts": 0
+        },
+        {
+          "edition": "II",
+          "sync": {
+            "median": 0.8999999761581421,
+            "p95": 35.5,
+            "max": 35.5
+          },
+          "settled": {
+            "median": 0.8999999761581421,
+            "p95": 35.699999928474426,
+            "max": 35.699999928474426
+          },
+          "frame": {
+            "median": 31.5,
+            "p95": 95.79999995231628,
+            "max": 95.79999995231628
+          },
+          "restored": true,
+          "paragraphs": 370,
+          "characters": 1318,
+          "snapshots": 0,
+          "serviceRequests": 0,
+          "workerStarts": 0
+        },
+        {
+          "edition": "I",
+          "sync": {
+            "median": 1.3000000715255737,
+            "p95": 29.90000009536743,
+            "max": 29.90000009536743
+          },
+          "settled": {
+            "median": 1.399999976158142,
+            "p95": 30.40000009536743,
+            "max": 30.40000009536743
+          },
+          "frame": {
+            "median": 55.199999928474426,
+            "p95": 277,
+            "max": 277
+          },
+          "restored": true,
+          "paragraphs": 374,
+          "characters": 1311,
+          "snapshots": 0,
+          "serviceRequests": 0,
+          "workerStarts": 0
+        }
+      ],
+      "folio-iii-typing.json": [
+        {
+          "edition": "II",
+          "sync": {
+            "median": 1.1999999284744263,
+            "p95": 13.600000023841858,
+            "max": 13.600000023841858
+          },
+          "settled": {
+            "median": 1.2000000476837158,
+            "p95": 14.300000071525574,
+            "max": 14.300000071525574
+          },
+          "frame": {
+            "median": 37.60000002384186,
+            "p95": 90.80000007152557,
+            "max": 90.80000007152557
+          },
+          "restored": true,
+          "paragraphs": 370,
+          "characters": 1318,
+          "snapshots": 0,
+          "serviceRequests": 0,
+          "workerStarts": 0
+        },
+        {
+          "edition": "III",
+          "sync": {
+            "median": 1.3000000715255737,
+            "p95": 10.300000071525574,
+            "max": 10.300000071525574
+          },
+          "settled": {
+            "median": 1.3000000715255737,
+            "p95": 10.700000047683716,
+            "max": 10.700000047683716
+          },
+          "frame": {
+            "median": 47.89999997615814,
+            "p95": 135,
+            "max": 135
+          },
+          "restored": true,
+          "paragraphs": 370,
+          "characters": 1318,
+          "snapshots": 0,
+          "serviceRequests": 0,
+          "workerStarts": 0
+        }
+      ]
+    }
+  },
+  "environment": {
+    "os": "Darwin 27.2.0",
+    "arch": "arm64",
+    "cpu": "Apple M1",
+    "ram": 8589934592,
+    "node": "v22.12.0"
+  },
+  "glossary": {
+    "baseline": "Git commit used for the unmodified control.",
+    "sharedResults": "Deterministic measurements shared by control and candidate after direct equality comparison.",
+    "semanticMilliseconds": "For every corpus size and Property count, five process-run medians for each operation in milliseconds.",
+    "denseFocusedCycleMilliseconds": "Elapsed milliseconds per insert/delete/query cycle averaged over one 250-cycle batch. Each fresh pair receives eight alternating batches after warm-up.",
+    "flint": "Measurements from actual headless Chrome typing and undo. Sync measures event processing, frame includes waiting for paint scheduling.",
+    "folioTyping": "Edition-specific real Flint workloads on source-bearing and comparison fixtures. Times are milliseconds."
+  }
+}
