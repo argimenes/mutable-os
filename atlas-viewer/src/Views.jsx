@@ -1,3 +1,12 @@
+/**
+ * Index views over the current Atlas catalogue.
+ * Each view derives navigation targets from the supplied documents or the specification matrix and delegates opening those targets to the shell.
+ *
+ * Glossary
+ * Specification matrix — The authoritative Markdown table of architectural structures and their coverage statuses.
+ * Collection — A group of documents derived from their directory under metamorphosis.
+ * Neighbour — Another document that cites the focus document, or is cited by it.
+ */
 import React, { useMemo, useState } from 'react';
 import {
   ArrowRight,
@@ -14,7 +23,6 @@ import {
 } from 'lucide-react';
 import Network from './Network';
 import { groupFor, groups, matrixId, statuses } from './model';
-
 function Heading({ section, title, description }) {
   return (
     <header className="page-heading">
@@ -29,9 +37,12 @@ function Heading({ section, title, description }) {
     </header>
   );
 }
+/**
+ * Summarize represented collections and diagrams, and open their catalogue targets from the overview.
+ */
 export function Overview({ docs, onOpen }) {
   const collections = Object.keys(groups).filter(
-    (g) => g !== 'workspace' && docs.some((d) => d.collection === g)
+    (g) => g !== 'workspace' && docs.some((d) => d.collection === g),
   );
   const diagrams = docs.reduce((n, d) => n + d.diagrams, 0);
   const reports = docs
@@ -65,7 +76,11 @@ export function Overview({ docs, onOpen }) {
             <h2>Atlas map</h2>
             <button
               className="map-link"
-              onClick={() => onOpen({ id: 'graph' })}
+              onClick={() =>
+                onOpen({
+                  id: 'graph',
+                })
+              }
             >
               Explore graph <ArrowUpRight size={14} />
             </button>
@@ -91,7 +106,14 @@ export function Overview({ docs, onOpen }) {
             {reports.map((d) => {
               const [phase, subject] = d.title.split(/\s+·\s+/);
               return (
-                <button key={d.id} onClick={() => onOpen({ id: d.id })}>
+                <button
+                  key={d.id}
+                  onClick={() =>
+                    onOpen({
+                      id: d.id,
+                    })
+                  }
+                >
                   <span className="report-icon">
                     <FileText size={16} />
                   </span>
@@ -113,7 +135,11 @@ export function Overview({ docs, onOpen }) {
         </div>
         <button
           className="text-action"
-          onClick={() => onOpen({ id: 'library' })}
+          onClick={() =>
+            onOpen({
+              id: 'library',
+            })
+          }
         >
           Document library <ArrowRight size={15} />
         </button>
@@ -126,8 +152,14 @@ export function Overview({ docs, onOpen }) {
             <button
               className="collection"
               key={g}
-              style={{ '--accent': color }}
-              onClick={() => onOpen({ id: 'group:' + g })}
+              style={{
+                '--accent': color,
+              }}
+              onClick={() =>
+                onOpen({
+                  id: 'group:' + g,
+                })
+              }
             >
               <div>
                 <span className="collection-icon">
@@ -146,22 +178,20 @@ export function Overview({ docs, onOpen }) {
     </div>
   );
 }
+/**
+ * Filter documents by collection and local search text.
+ * Preserve their IDs when opening a result.
+ */
 export function Library({ docs, group, onOpen }) {
   const [filter, setFilter] = useState('');
   const items = docs.filter(
     (d) =>
       (!group || d.collection === group) &&
-      (!filter ||
-        (d.title + ' ' + d.id).toLowerCase().includes(filter.toLowerCase()))
+      (!filter || (d.title + ' ' + d.id).toLowerCase().includes(filter.toLowerCase())),
   );
   const [title, , , desc] = group
     ? groupFor(group)
-    : [
-        'Document library',
-        null,
-        null,
-        'Browse the full collection of architectural documents.',
-      ];
+    : ['Document library', null, null, 'Browse the full collection of architectural documents.'];
   return (
     <div className="view-scroll">
       <Heading section="DOCUMENT LIBRARY" title={title} description={desc} />
@@ -179,7 +209,14 @@ export function Library({ docs, group, onOpen }) {
       </small>
       <div className="listing">
         {items.map((d) => (
-          <button key={d.id} onClick={() => onOpen({ id: d.id })}>
+          <button
+            key={d.id}
+            onClick={() =>
+              onOpen({
+                id: d.id,
+              })
+            }
+          >
             <FileText size={17} />
             <span>
               <strong>{d.title}</strong>
@@ -193,16 +230,18 @@ export function Library({ docs, group, onOpen }) {
     </div>
   );
 }
+/**
+ * Keep the selected node separate from the focus document that defines the displayed one-hop neighbourhood.
+ */
 export function GraphView({ docs, onOpen }) {
-  const [focus, setFocus] = useState(''),
-    [pick, setPick] = useState('');
-  const selected = docs.find((d) => d.id === pick);
+  const [focus, setFocus] = useState('');
+  const [selectedNodeId, setSelectedNodeId] = useState('');
+  const selected = docs.find((d) => d.id === selectedNodeId);
   const neighbourhood = focus
     ? docs.filter(
         (d) =>
           d.id !== focus &&
-          (d.links.includes(focus) ||
-            docs.find((f) => f.id === focus)?.links.includes(d.id))
+          (d.links.includes(focus) || docs.find((f) => f.id === focus)?.links.includes(d.id)),
       )
     : [];
   return (
@@ -218,7 +257,7 @@ export function GraphView({ docs, onOpen }) {
           value={focus}
           onChange={(e) => {
             setFocus(e.target.value);
-            setPick('');
+            setSelectedNodeId('');
           }}
         >
           <option value="">All collections</option>
@@ -234,8 +273,13 @@ export function GraphView({ docs, onOpen }) {
           docs={docs}
           focus={focus}
           onPick={({ id }) => {
-            if (id.startsWith('group:')) onOpen({ id });
-            else setPick(id);
+            if (id.startsWith('group:')) {
+              onOpen({
+                id,
+              });
+            } else {
+              setSelectedNodeId(id);
+            }
           }}
         />
       </section>
@@ -247,7 +291,11 @@ export function GraphView({ docs, onOpen }) {
           </button>
           <button
             className="text-action"
-            onClick={() => onOpen({ id: selected.id })}
+            onClick={() =>
+              onOpen({
+                id: selected.id,
+              })
+            }
           >
             Read <ArrowUpRight size={14} />
           </button>
@@ -261,16 +309,14 @@ export function GraphView({ docs, onOpen }) {
           </div>
           <div className="listing">
             {neighbourhood.map((d) => {
-              const pointsBack = d.links.includes(focus),
-                pointsOut = docs
-                  .find((f) => f.id === focus)
-                  ?.links.includes(d.id);
+              const pointsBack = d.links.includes(focus);
+              const pointsOut = docs.find((f) => f.id === focus)?.links.includes(d.id);
               return (
                 <button
                   key={d.id}
                   onClick={() => {
                     setFocus(d.id);
-                    setPick(d.id);
+                    setSelectedNodeId(d.id);
                   }}
                 >
                   <GitFork size={16} />
@@ -294,13 +340,15 @@ export function GraphView({ docs, onOpen }) {
     </div>
   );
 }
+/**
+ * Project the Structure table in the specification matrix into filterable rows.
+ * Each linked cell retains its original citation target.
+ */
 export function Maturity({ byId, onOpen }) {
   const [status, setStatus] = useState('');
   const doc = byId.get(matrixId);
-  const table = doc?.tables.find((t) =>
-    t[0]?.some((c) => c.text === 'Structure')
-  );
-  if (!table)
+  const table = doc?.tables.find((t) => t[0]?.some((c) => c.text === 'Structure'));
+  if (!table) {
     return (
       <div className="view-scroll">
         <Heading
@@ -309,6 +357,7 @@ export function Maturity({ byId, onOpen }) {
         />
       </div>
     );
+  }
   const [headers, ...rows] = table;
   return (
     <div className="view-scroll">
@@ -331,7 +380,11 @@ export function Maturity({ byId, onOpen }) {
         </label>
         <button
           className="text-action"
-          onClick={() => onOpen({ id: matrixId })}
+          onClick={() =>
+            onOpen({
+              id: matrixId,
+            })
+          }
         >
           Read source matrix <ArrowUpRight size={14} />
         </button>
@@ -347,24 +400,16 @@ export function Maturity({ byId, onOpen }) {
           </thead>
           <tbody>
             {rows
-              .filter(
-                (row) => !status || row.slice(1).some((c) => c.text === status)
-              )
+              .filter((row) => !status || row.slice(1).some((c) => c.text === status))
               .map((row) => (
                 <tr key={row[0].text}>
                   <th>
-                    <button
-                      disabled={!row[0].target}
-                      onClick={() => onOpen(row[0].target)}
-                    >
+                    <button disabled={!row[0].target} onClick={() => onOpen(row[0].target)}>
                       {row[0].text}
                     </button>
                   </th>
                   {row.slice(1).map((c, i) => (
-                    <td
-                      key={i}
-                      className={status && c.text !== status ? 'muted' : ''}
-                    >
+                    <td key={i} className={status && c.text !== status ? 'muted' : ''}>
                       <abbr
                         title={statuses[c.text]}
                         className={'status s-' + c.text.replace('/', '')}
@@ -378,12 +423,9 @@ export function Maturity({ byId, onOpen }) {
           </tbody>
         </table>
       </div>
-      {status &&
-        !rows.some((row) => row.slice(1).some((c) => c.text === status)) && (
-          <p className="empty">
-            No cells carry this status in the source matrix.
-          </p>
-        )}
+      {status && !rows.some((row) => row.slice(1).some((c) => c.text === status)) && (
+        <p className="empty">No cells carry this status in the source matrix.</p>
+      )}
       <div className="status-legend">
         {Object.entries(statuses).map(([k, v]) => (
           <span key={k}>
@@ -395,11 +437,12 @@ export function Maturity({ byId, onOpen }) {
       <button
         className="ledger-link"
         onClick={() =>
-          onOpen({ id: 'metamorphosis/progress/entity-coverage.md' })
+          onOpen({
+            id: 'metamorphosis/progress/entity-coverage.md',
+          })
         }
       >
-        <BookOpen size={18} /> Read the constituent maturity ledger{' '}
-        <ArrowRight size={16} />
+        <BookOpen size={18} /> Read the constituent maturity ledger <ArrowRight size={16} />
       </button>
     </div>
   );

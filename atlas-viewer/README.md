@@ -38,4 +38,13 @@ npm test
 npm run test:browser
 ```
 
+Run these commands in the `atlas-viewer` directory. To investigate a missing source, check the link in the citing Markdown first. The catalogue stores its repository-relative target, and the server checks that target against the citation allowlist and the file on disk before returning text. A failed preview and a failed source pane use the same inspection endpoint.
+
 The browser check uses an installed Google Chrome, a temporary local server and a fresh browser profile. It exercises the real Atlas corpus, including a line-linked Academic Codex citation. The catalogue tests run against temporary Markdown fixtures.
+
+## Glossary
+
+- **Catalogue**. A read-only projection of the Markdown documents in the selected checkout, including their headings, links and collections.
+- **Cited source**. A repository path linked by a catalogue document, inspected through the local source API.
+- **Pane**. One independently selected and scrolled set of tabs in the Atlas browser.
+- **Board card**. A pinned document identified by its repository path, positioned in integer grid cells.

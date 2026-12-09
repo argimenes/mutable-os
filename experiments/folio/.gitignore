@@ -1,2 +1,5 @@
+# Glossary
+# Fixture — A specified input document or temporary workspace used to reproduce the test.
+# Vault — The filesystem collection in which the native store opens and explicitly saves documents.
 node_modules/
 work/

@@ -1,57 +1,99 @@
+/**
+ * Project saved document pins onto the six-column reading board.
+ * Grid items use document IDs for identity and integer grid units for geometry.
+ * The shell retains the layout while document text stays in the catalogue.
+ *
+ * Glossary
+ * Board card — A pinned document identified by its repository path, positioned in integer grid cells.
+ * Pane — One independently selected and scrolled set of tabs in the Atlas browser.
+ */
 import React, { useState } from 'react';
 import ReactGridLayout, { WidthProvider } from 'react-grid-layout';
-import {
-  ArrowUpRight,
-  Columns2,
-  GripHorizontal,
-  Pin,
-  Plus,
-  X,
-} from 'lucide-react';
+import { ArrowUpRight, Columns2, GripHorizontal, Pin, Plus, X } from 'lucide-react';
 import { groupFor } from './model';
 import 'react-grid-layout/css/styles.css';
 import 'react-resizable/css/styles.css';
-
 const Grid = WidthProvider(ReactGridLayout);
-const overlaps = (a, b) =>
+const cardsOverlap = (a, b) =>
   a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+/**
+ * Return the existing array for an already pinned document.
+ * Otherwise place a 3-by-2 card in the first free half-row, keeping existing card positions.
+ */
 export function pinDocument(items, id) {
-  if (items.some((item) => item.i === id)) return items;
-  const item = { i: id, x: 0, y: 0, w: 3, h: 2, minW: 2, minH: 2 };
-  while (items.some((other) => overlaps(item, other))) {
-    if (item.x === 0) item.x = 3;
-    else {
+  if (items.some((item) => item.i === id)) {
+    return items;
+  }
+  const item = {
+    i: id,
+    x: 0,
+    y: 0,
+    w: 3,
+    h: 2,
+    minW: 2,
+    minH: 2,
+  };
+  while (items.some((other) => cardsOverlap(item, other))) {
+    if (item.x === 0) {
+      item.x = 3;
+    } else {
       item.x = 0;
       item.y++;
     }
   }
   return [...items, item];
 }
+/**
+ * Render the saved grid with mouse and keyboard movement.
+ * Report successful layout changes through setItems so the shell can persist them.
+ */
 export default function Board({ docs, byId, items, setItems, onOpen }) {
-  const [choice, setChoice] = useState('');
+  const [documentChoice, setChoice] = useState('');
   const pinned = new Set(items.map((item) => item.i));
+  /**
+   * Keep the grid library’s updated positions and dimensions together with the board’s two-unit minimum size.
+   */
   function storeLayout(layout) {
     setItems(
-      layout.map(({ i, x, y, w, h }) => ({ i, x, y, w, h, minW: 2, minH: 2 }))
+      layout.map(({ i, x, y, w, h }) => ({
+        i,
+        x,
+        y,
+        w,
+        h,
+        minW: 2,
+        minH: 2,
+      })),
     );
   }
-  function move(e, item) {
+  /**
+   * Move one grid cell per arrow press.
+   * Preserve other cards and reject placements outside the six-column width or intersecting another card.
+   */
+  function moveCardByKeyboard(e, item) {
     const step = {
       ArrowLeft: [-1, 0],
       ArrowRight: [1, 0],
       ArrowUp: [0, -1],
       ArrowDown: [0, 1],
     }[e.key];
-    if (!step) return;
+    if (!step) {
+      return;
+    }
     e.preventDefault();
-    const next = { ...item, x: item.x + step[0], y: item.y + step[1] };
+    const next = {
+      ...item,
+      x: item.x + step[0],
+      y: item.y + step[1],
+    };
     if (
       next.x < 0 ||
       next.y < 0 ||
       next.x + next.w > 6 ||
-      items.some((t) => t.i !== item.i && overlaps(next, t))
-    )
+      items.some((t) => t.i !== item.i && cardsOverlap(next, t))
+    ) {
       return;
+    }
     setItems(items.map((t) => (t.i === item.i ? next : t)));
   }
   return (
@@ -63,21 +105,22 @@ export default function Board({ docs, byId, items, setItems, onOpen }) {
         </div>
         <h1>Reading board</h1>
         <p>
-          Arrange documents for comparison. Drag a card by its handle and resize
-          it from the corner.
+          Arrange documents for comparison. Drag a card by its handle and resize it from the corner.
         </p>
       </header>
       <form
         className="board-add"
         onSubmit={(e) => {
           e.preventDefault();
-          if (choice) setItems(pinDocument(items, choice));
+          if (documentChoice) {
+            setItems(pinDocument(items, documentChoice));
+          }
           setChoice('');
         }}
       >
         <select
           aria-label="Document to pin"
-          value={choice}
+          value={documentChoice}
           onChange={(e) => setChoice(e.target.value)}
         >
           <option value="">Choose a document…</option>
@@ -89,7 +132,7 @@ export default function Board({ docs, byId, items, setItems, onOpen }) {
               </option>
             ))}
         </select>
-        <button className="solid-action" disabled={!choice}>
+        <button className="solid-action" disabled={!documentChoice}>
           <Plus size={15} /> Add to board
         </button>
       </form>
@@ -115,15 +158,15 @@ export default function Board({ docs, byId, items, setItems, onOpen }) {
               onResizeStop={storeLayout}
             >
               {items.map((item) => {
-                const doc = byId.get(item.i),
-                  [label, Icon, color] = groupFor(
-                    doc?.collection || 'workspace'
-                  );
+                const doc = byId.get(item.i);
+                const [label, Icon, color] = groupFor(doc?.collection || 'workspace');
                 return (
                   <section
                     key={item.i}
                     className="board-card"
-                    style={{ '--accent': color }}
+                    style={{
+                      '--accent': color,
+                    }}
                   >
                     <div className="board-card-head">
                       <Icon size={14} />
@@ -132,34 +175,49 @@ export default function Board({ docs, byId, items, setItems, onOpen }) {
                         className="card-handle"
                         title="Drag or use arrow keys to move"
                         aria-label={'Move ' + (doc?.title || item.i)}
-                        onKeyDown={(e) => move(e, item)}
+                        onKeyDown={(e) => moveCardByKeyboard(e, item)}
                       >
                         <GripHorizontal size={16} />
                       </button>
                       <button
                         aria-label={'Unpin ' + (doc?.title || item.i)}
                         title="Unpin document"
-                        onClick={() =>
-                          setItems(items.filter((t) => t.i !== item.i))
-                        }
+                        onClick={() => setItems(items.filter((t) => t.i !== item.i))}
                       >
                         <X size={13} />
                       </button>
                     </div>
                     <button
                       className="board-title"
-                      onClick={() => onOpen({ id: item.i })}
+                      onClick={() =>
+                        onOpen({
+                          id: item.i,
+                        })
+                      }
                     >
                       {doc?.title || item.i}
                     </button>
-                    <p>
-                      {doc?.summary || 'Document unavailable in this checkout.'}
-                    </p>
+                    <p>{doc?.summary || 'Document unavailable in this checkout.'}</p>
                     <div className="board-card-actions">
-                      <button onClick={() => onOpen({ id: item.i })}>
+                      <button
+                        onClick={() =>
+                          onOpen({
+                            id: item.i,
+                          })
+                        }
+                      >
                         Read <ArrowUpRight size={12} />
                       </button>
-                      <button onClick={() => onOpen({ id: item.i }, true)}>
+                      <button
+                        onClick={() =>
+                          onOpen(
+                            {
+                              id: item.i,
+                            },
+                            true,
+                          )
+                        }
+                      >
                         Open beside <Columns2 size={12} />
                       </button>
                     </div>

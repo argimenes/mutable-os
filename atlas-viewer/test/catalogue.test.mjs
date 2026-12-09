@@ -1,44 +1,57 @@
+/**
+ * Use a temporary miniature Atlas to exercise Markdown parsing, source citations, cache refresh and removal.
+ * The lexical path checks use the same relative IDs that the renderer passes to the inspection policy.
+ *
+ * Glossary
+ * File stamp — Modification time plus byte count, used to decide whether a parsed catalogue entry can be reused.
+ * Cited source — A repository path linked by a catalogue document, inspected through the local source API.
+ * Anchor — A named destination inside a document, such as a heading ID or an explicit reference marker.
+ */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { catalogueReader, resolveLink, allowed } from '../catalogue.mjs';
-
 test('file-backed catalogue retains explicit reference anchors, metadata, edges and safe rendering', async (t) => {
-  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'atlas-test-'));
-  t.after(() => fs.rm(dir, { recursive: true, force: true }));
-  const atlas = path.join(dir, 'metamorphosis');
+  const repositoryRoot = await fs.mkdtemp(path.join(os.tmpdir(), 'atlas-test-'));
+  t.after(() =>
+    fs.rm(repositoryRoot, {
+      recursive: true,
+      force: true,
+    }),
+  );
+  const atlas = path.join(repositoryRoot, 'metamorphosis');
   await fs.mkdir(atlas);
   await fs.writeFile(
     path.join(atlas, 'One.md'),
-    '---\ntitle: Recorded title\nstatus: Draft\n---\n# One\n\n<a id="tag"></a>\n\n[Two](Two.md#two) · [source](../src/sample.ts) · lines 8–10\n\n<script>bad()</script>'
+    '---\ntitle: Recorded title\nstatus: Draft\n---\n# One\n\n<a id="tag"></a>\n\n[Two](Two.md#two) · [source](../src/sample.ts) · lines 8–10\n\n<script>bad()</script>',
   );
   await fs.writeFile(path.join(atlas, 'Two.md'), '# Two\n');
   await fs.mkdir(path.join(atlas, 'node_modules'));
   await fs.writeFile(path.join(atlas, 'node_modules', 'README.md'), '# Dependency guide');
-  const read = catalogueReader(dir, atlas);
-  const first = await read(),
-    one = first.docs[0];
-  assert.equal(one.title, 'Recorded title');
-  assert.equal(one.metadata.status, 'Draft');
-  assert.equal(one.headings[0].anchor, 'one');
-  assert.match(one.html, /data-anchor="tag"/);
-  assert.ok(!one.html.includes('<script>'));
-  assert.match(one.html, /data-file="src\/sample.ts"[^>]+data-line="8"/);
-  assert.deepEqual([...first.sources], ['src/sample.ts']);
+  const readCatalogue = catalogueReader(repositoryRoot, atlas);
+  const initialCatalogue = await readCatalogue();
+  const firstDocument = initialCatalogue.docs[0];
+  assert.equal(firstDocument.title, 'Recorded title');
+  assert.equal(firstDocument.metadata.status, 'Draft');
+  assert.equal(firstDocument.headings[0].anchor, 'one');
+  assert.match(firstDocument.html, /data-anchor="tag"/);
+  assert.ok(!firstDocument.html.includes('<script>'));
+  assert.match(firstDocument.html, /data-file="src\/sample.ts"[^>]+data-line="8"/);
+  assert.deepEqual([...initialCatalogue.sources], ['src/sample.ts']);
   await fs.writeFile(path.join(atlas, 'Two.md'), '# Revised document title\n');
-  assert.equal((await read()).docs[1].title, 'Revised document title');
+  assert.equal((await readCatalogue()).docs[1].title, 'Revised document title');
   await fs.unlink(path.join(atlas, 'Two.md'));
-  assert.equal((await read()).docs.length, 1);
+  assert.equal((await readCatalogue()).docs.length, 1);
 });
 test('source resolution is relative to the citing document and confined to the workspace', () => {
   assert.deepEqual(
-    resolveLink(
-      'metamorphosis/atlas/INDEX.md',
-      '../../codex.netcore-master/A%20B.cs#L8'
-    ),
-    { id: 'codex.netcore-master/A B.cs', anchor: 'L8' }
+    resolveLink('metamorphosis/atlas/INDEX.md', '../../codex.netcore-master/A%20B.cs#L8'),
+    {
+      id: 'codex.netcore-master/A B.cs',
+      anchor: 'L8',
+    },
   );
   for (const href of [
     '../../../escape',
@@ -46,7 +59,8 @@ test('source resolution is relative to the citing document and confined to the w
     '/etc/passwd',
     'https://example.org',
     '%2e%2e/%2e%2e/.git/config',
-  ])
+  ]) {
     assert.equal(resolveLink('metamorphosis/atlas/INDEX.md', href), null);
+  }
   assert.equal(allowed('src/../.git'), false);
 });

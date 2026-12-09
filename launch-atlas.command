@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
+# Glossary
+# Listen port — The local TCP port assigned to the HTTP server. Zero asks the operating system to allocate one.
+# Catalogue — A read-only projection of the Markdown documents in the selected checkout, including their headings, links and collections.
+# Launch the local read-only viewer from a shell or Finder. Reuse a confirmed Atlas process; a listener on the requested port can belong to another application.
 set -eo pipefail
 
 cd "$(dirname "$0")/atlas-viewer"
@@ -23,7 +27,11 @@ if ! [[ $port =~ ^[0-9]{1,5}$ ]] || (( 10#$port > 65535 )); then
   exit 1
 fi
 url="http://127.0.0.1:$((10#$port))"
-if curl --noproxy '*' --silent --fail --max-time 2 "$url/" | grep -Fq '<title>Architecture Atlas · Metamorphosis</title>'; then
+atlas_is_listening() {
+  local candidate_url=$1
+  curl --noproxy '*' --silent --fail --max-time 2 "$candidate_url/" | grep -Fq '<title>Architecture Atlas · Metamorphosis</title>'
+}
+if atlas_is_listening "$url"; then
   echo "Architecture Atlas is already running at $url"
   open_atlas "$url"
   exit 0

@@ -1,4 +1,11 @@
+/*
+ * Glossary
+ * Pane — One independently selected and scrolled set of tabs in the Atlas browser.
+ * Board card — A pinned document identified by its repository path, positioned in integer grid cells.
+ */
+/* The Atlas shell owns the viewport height. Tabs, reading panes, board cards and graph canvases provide their own overflow and focus targets. Reader scroll restoration measures within each pane. */
 :root {
+  --focus-ring: 2px solid #548a73;
   --paper: #fafaf7;
   --sidebar: #f1f3ed;
   --surface: #fff;
@@ -49,7 +56,7 @@ input:focus-visible,
 select:focus-visible,
 summary:focus-visible,
 [tabindex]:focus-visible {
-  outline: 2px solid #548a73;
+  outline: var(--focus-ring);
 }
 button:hover {
   color: var(--green);
@@ -315,6 +322,7 @@ main {
   display: flex;
   flex-direction: column;
 }
+/* A tab strip belongs to one split pane. The selected document may also be open in the other. */
 .tabbar {
   height: 37px;
   flex: none;
@@ -1081,6 +1089,7 @@ main {
   font-size: 11px;
   overflow-wrap: anywhere;
 }
+/* Source links address one-based lines; keep the line number and code on the same row. */
 .source-code {
   font:
     12px/1.65 ui-monospace,
@@ -1306,6 +1315,7 @@ main {
     font-size: 11px;
   }
 }
+/* The shell uses the same breakpoint to switch the splitter orientation. */
 @media (max-width: 800px) {
   .sidebar {
     position: fixed;
@@ -1451,6 +1461,7 @@ main {
 .solid-action:disabled {
   opacity: 0.5;
 }
+/* The reading board hosts grid coordinates persisted in browser storage; cards size themselves within those grid items. */
 .board-stage {
   overflow: auto;
   min-height: 340px;

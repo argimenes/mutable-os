@@ -2,6 +2,7 @@
   "name": "metamorphosis-atlas-viewer",
   "version": "1.0.0",
   "private": true,
+  "description": "Read-only browser and local HTTP host for the Metamorphosis architecture corpus.",
   "type": "module",
   "engines": {
     "node": ">=22.12"
@@ -33,5 +34,9 @@
   },
   "devDependencies": {
     "playwright-core": "1.56.1"
+  },
+  "glossary": {
+    "Catalogue": "A read-only projection of the Markdown documents in the selected checkout, including their headings, links and collections.",
+    "Trial entry": "A separately loadable browser example for one of the historical or Chrysalis editor models."
   }
 }

@@ -1,10 +1,27 @@
 <!doctype html>
+<!--
+Glossary
+Vault — The filesystem collection in which the native store opens and explicitly saves documents.
+Native .ink file — A serialized Mutable document containing canonical blocks and their placements.
+-->
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Folio · publication study</title></head>
-<body><main id="folio"></main><script type="module">
-  const response = await fetch('./session.json');
-  const config = response.ok && response.headers.get('content-type')?.includes('application/json') && await response.json();
-  if (config?.folioExperiment === 1) await import('./viewer.jsx');
-  else document.querySelector('#folio').textContent = 'Run node experiments/folio/serve.mjs to open the isolated Folio experiment.';
-</script></body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Folio · publication study</title>
+  </head>
+  <body>
+    <main id="folio"></main>
+    <script type="module">
+      const response = await fetch('./session.json');
+      // A generic Vite host can return an HTML fallback at this URL. Admit only a study session.
+      const hasSession =
+        response.ok && response.headers.get('content-type')?.includes('application/json');
+      const config = hasSession ? await response.json() : undefined;
+      if (config?.folioExperiment === 1) await import('./viewer.jsx');
+      else
+        document.querySelector('#folio').textContent =
+          'Run node experiments/folio/serve.mjs to open the isolated Folio experiment.';
+    </script>
+  </body>
 </html>

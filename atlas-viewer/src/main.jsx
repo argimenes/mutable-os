@@ -1,11 +1,13 @@
-import React, {
-  useCallback,
-  useEffect,
-  useLayoutEffect,
-  useMemo,
-  useRef,
-  useState,
-} from 'react';
+/**
+ * Own the Atlas browser workspace: one or two panes, one selected tab per pane, route history, finder, delayed previews and reading-board pins.
+ * The fetched catalogue is the source of document content; persisted workspace state contains navigation and layout only.
+ *
+ * Glossary
+ * Pane — One independently selected and scrolled set of tabs in the Atlas browser.
+ * Route — The file, optional anchor and optional one-based line interval encoded in the browser hash.
+ * Board card — A pinned document identified by its repository path, positioned in integer grid cells.
+ */
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import Split from 'split.js';
 import {
@@ -34,20 +36,10 @@ import Entities from './Entities';
 import Board, { pinDocument } from './Board';
 import { Finder, Preview } from './Overlays';
 import { GraphView, Library, Maturity, Overview } from './Views';
-import {
-  deepLink,
-  groupFor,
-  groups,
-  loadSaved,
-  save,
-  searchIndex,
-  titleOf,
-  views,
-} from './model';
+import { deepLink, groupFor, groups, loadSaved, save, searchIndex, titleOf, views } from './model';
 import '@fontsource-variable/dm-sans/wght.css';
 import '@fontsource/instrument-serif/latin-400.css';
 import './style.css';
-
 const nav = [
   ['overview', Grid2X2],
   ['library', LibraryBig],
@@ -59,7 +51,11 @@ const nav = [
 const viewIcons = Object.fromEntries(nav);
 const newPane = (id = 'overview') => ({
   key: crypto.randomUUID(),
-  tabs: [{ id }],
+  tabs: [
+    {
+      id,
+    },
+  ],
   selected: id,
 });
 const cleanTarget = (t) => ({
@@ -69,13 +65,25 @@ const cleanTarget = (t) => ({
   end: Number(t.end) || 0,
   jump: Date.now(),
 });
+/**
+ * Replace a target with the same file ID or append a tab, then select it.
+ * A changed anchor in one document reuses its tab.
+ */
 function addTab(pane, target) {
   const item = cleanTarget(target);
   const tabs = pane.tabs.some((t) => t.id === item.id)
     ? pane.tabs.map((t) => (t.id === item.id ? item : t))
     : [...pane.tabs, item];
-  return { ...pane, tabs, selected: item.id };
+  return {
+    ...pane,
+    tabs,
+    selected: item.id,
+  };
 }
+/**
+ * Decode the browser hash into a navigation target.
+ * A missing file parameter leaves the shell on its saved or default route.
+ */
 function route() {
   const params = new URLSearchParams(location.hash.slice(1));
   return params.get('file')
@@ -87,103 +95,167 @@ function route() {
       }
     : null;
 }
+/**
+ * Rebuild at most two panes from browser-local state and reconcile them with the current hash before first render.
+ */
 function restoreWorkspace() {
-  const saved = loadSaved('workspace', {}),
-    target = route();
+  const saved = loadSaved('workspace', {});
+  const target = route();
   const panes = (Array.isArray(saved.panes) ? saved.panes : [])
     .slice(0, 2)
     .filter(
       (p) =>
         p?.tabs?.length &&
         p.tabs.every((t) => typeof t.id === 'string') &&
-        p.tabs.some((t) => t.id === p.selected)
+        p.tabs.some((t) => t.id === p.selected),
     )
     .map((p, i) => ({
       ...p,
       key: p.key || 'pane' + i,
-      tabs: p.tabs.map((t) => ({ id: t.id })),
+      tabs: p.tabs.map((t) => ({
+        id: t.id,
+      })),
     }));
-  if (!panes.length) panes.push(newPane());
+  if (!panes.length) {
+    panes.push(newPane());
+  }
   const active = Math.min(saved.active === 1 ? 1 : 0, panes.length - 1);
-  if (
-    target &&
-    (saved.url !== location.hash || panes[active].selected !== target.id)
-  )
+  if (target && (saved.url !== location.hash || panes[active].selected !== target.id)) {
     panes[active] = addTab(panes[active], target);
-  return { panes, active };
+  }
+  return {
+    panes,
+    active,
+  };
 }
+/**
+ * Route catalogue targets among panes and maintain their tab sets.
+ * Effects own browser history, splitter geometry, local settings and transient preview timers.
+ */
 function Shell({ docs, onReload }) {
-  const [ws, setWs] = useState(restoreWorkspace);
-  const { panes, active } = ws;
-  const [finder, setFinder] = useState(false),
-    [mobile, setMobile] = useState(false),
-    [preview, setPreview] = useState(null);
-  const [vertical, setVertical] = useState(
-    () => matchMedia('(max-width: 800px)').matches
-  );
-  const splitHost = useRef(null),
-    showTimer = useRef(),
-    hideTimer = useRef(),
-    hovered = useRef();
+  const [workspace, setWorkspace] = useState(restoreWorkspace);
+  const { panes, active } = workspace;
+  const [finder, setFinder] = useState(false);
+  const [mobile, setMobile] = useState(false);
+  const [preview, setPreview] = useState(null);
+  const [vertical, setVertical] = useState(() => matchMedia('(max-width: 800px)').matches);
+  const splitHost = useRef(null);
+  const showTimer = useRef();
+  const hideTimer = useRef();
+  const hovered = useRef();
   const byId = useMemo(() => new Map(docs.map((d) => [d.id, d])), [docs]);
   const index = useMemo(() => searchIndex(docs), [docs]);
   const [board, setBoard] = useState(() => loadSaved('board', []));
   useEffect(() => save('board', board), [board]);
   const selection = panes[active].selected;
   const selectedDoc = byId.get(selection);
+  /**
+   * Cancel a scheduled preview and dismiss the visible popover immediately or after its grace period.
+   */
   function dismiss(now = false) {
     clearTimeout(showTimer.current);
     clearTimeout(hideTimer.current);
     hovered.current = null;
-    if (now) setPreview(null);
-    else hideTimer.current = setTimeout(() => setPreview(null), 230);
+    if (now) {
+      setPreview(null);
+    } else {
+      hideTimer.current = setTimeout(() => setPreview(null), 230);
+    }
   }
+  /**
+   * Resolve the destination pane from the originating pane and beside flag.
+   * Update route history when requested, then select or create the tab.
+   */
   function open(target, beside = false, origin = active, history = true) {
-    if (!target?.id) return;
+    if (!target?.id) {
+      return;
+    }
     dismiss(true);
     setMobile(false);
-    if (history && location.hash !== deepLink(target))
+    if (history && location.hash !== deepLink(target)) {
       window.history.pushState(null, '', deepLink(target));
-    setWs((old) => {
+    }
+    setWorkspace((old) => {
       const next = [...old.panes];
-      const dest = beside
-        ? origin === 0
-          ? 1
-          : 0
-        : Math.min(origin, next.length - 1);
+      const dest = beside ? (origin === 0 ? 1 : 0) : Math.min(origin, next.length - 1);
       next[dest] = addTab(
-        next[dest] || { key: crypto.randomUUID(), tabs: [] },
-        target
+        next[dest] || {
+          key: crypto.randomUUID(),
+          tabs: [],
+        },
+        target,
       );
-      return { panes: next, active: dest };
+      return {
+        panes: next,
+        active: dest,
+      };
     });
   }
+  /**
+   * Activate an existing pane and replace the hash with its selected target without adding a history entry.
+   */
   function focusPane(p) {
-    if (p === active) return;
-    window.history.replaceState(null, '', deepLink({ id: panes[p].selected }));
-    setWs((old) => ({ ...old, active: p }));
+    if (p === active) {
+      return;
+    }
+    window.history.replaceState(
+      null,
+      '',
+      deepLink({
+        id: panes[p].selected,
+      }),
+    );
+    setWorkspace((old) => ({
+      ...old,
+      active: p,
+    }));
   }
+  /**
+   * Select an existing file within one pane, activate that pane and synchronize its browser route.
+   */
   function selectTab(p, id) {
     dismiss(true);
-    if (location.hash !== deepLink({ id }))
-      window.history.pushState(null, '', deepLink({ id }));
-    setWs((old) => ({
+    if (
+      location.hash !==
+      deepLink({
+        id,
+      })
+    ) {
+      window.history.pushState(
+        null,
+        '',
+        deepLink({
+          id,
+        }),
+      );
+    }
+    setWorkspace((old) => ({
       active: p,
       panes: old.panes.map((pane, n) =>
         n === p
           ? {
               ...pane,
               selected: id,
-              tabs: pane.tabs.map((t) => (t.id === id ? { id } : t)),
+              tabs: pane.tabs.map((t) =>
+                t.id === id
+                  ? {
+                      id,
+                    }
+                  : t,
+              ),
             }
-          : pane
+          : pane,
       ),
     }));
   }
+  /**
+   * Close one tab and choose a surviving selection.
+   * Preserve a usable primary pane when its last tab closes.
+   */
   function closeTab(p, id) {
-    const next = [...panes],
-      pane = next[p],
-      idx = pane.tabs.findIndex((t) => t.id === id);
+    const next = [...panes];
+    const pane = next[p];
+    const closingTabIndex = pane.tabs.findIndex((t) => t.id === id);
     const tabs = pane.tabs.filter((t) => t.id !== id);
     let focus = active;
     if (!tabs.length && next.length > 1) {
@@ -196,35 +268,62 @@ function Shell({ docs, onReload }) {
             tabs,
             selected:
               pane.selected === id
-                ? tabs[Math.min(idx, tabs.length - 1)].id
+                ? tabs[Math.min(closingTabIndex, tabs.length - 1)].id
                 : pane.selected,
           }
-        : { ...newPane(), key: pane.key };
+        : {
+            ...newPane(),
+            key: pane.key,
+          };
     }
     window.history.replaceState(
       null,
       '',
-      deepLink({ id: next[focus].selected })
+      deepLink({
+        id: next[focus].selected,
+      }),
     );
-    setWs({ panes: next, active: focus });
+    setWorkspace({
+      panes: next,
+      active: focus,
+    });
     dismiss(true);
   }
   useLayoutEffect(() => {
-    for (const tab of splitHost.current.querySelectorAll(
-      '[role="tab"][aria-selected="true"]'
-    )) {
-      tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    for (const tab of splitHost.current.querySelectorAll('[role="tab"][aria-selected="true"]')) {
+      tab.scrollIntoView({
+        block: 'nearest',
+        inline: 'nearest',
+      });
     }
   }, [panes]);
+  /**
+   * Keep the primary pane and restore its route when comparison ends.
+   */
   function closeBeside() {
     const keep = panes[0];
-    window.history.replaceState(null, '', deepLink({ id: keep.selected }));
-    setWs({ panes: [keep], active: 0 });
+    window.history.replaceState(
+      null,
+      '',
+      deepLink({
+        id: keep.selected,
+      }),
+    );
+    setWorkspace({
+      panes: [keep],
+      active: 0,
+    });
     dismiss(true);
   }
+  /**
+   * Schedule a link popover for this origin pane.
+   * Another hovered link or a dismissed preview cancels pending work.
+   */
   function refPreview(link, target, pane) {
     clearTimeout(hideTimer.current);
-    if (hovered.current === link) return;
+    if (hovered.current === link) {
+      return;
+    }
     clearTimeout(showTimer.current);
     hovered.current = link;
     showTimer.current = setTimeout(() => {
@@ -233,19 +332,22 @@ function Shell({ docs, onReload }) {
         target,
         pane,
         x: Math.max(8, Math.min(innerWidth - 356, box.left)),
-        y:
-          box.bottom + 258 < innerHeight
-            ? box.bottom + 7
-            : Math.max(8, box.top - 249),
+        y: box.bottom + 258 < innerHeight ? box.bottom + 7 : Math.max(8, box.top - 249),
       });
     }, 320);
   }
   useEffect(() => {
-    save('workspace', { ...ws, url: location.hash });
+    save('workspace', {
+      ...workspace,
+      url: location.hash,
+    });
     document.title = titleOf(selection, byId) + ' · Architecture Atlas';
-  }, [ws, selection, byId]);
+  }, [workspace, selection, byId]);
   useEffect(() => {
     const media = matchMedia('(max-width: 800px)');
+    /**
+     * Follow the narrow-screen media query when choosing the split orientation.
+     */
     function change() {
       setVertical(media.matches);
     }
@@ -263,7 +365,15 @@ function Shell({ docs, onReload }) {
         setMobile(false);
       }
     };
-    const pop = () => open(route() || { id: 'overview' }, false, active, false);
+    const pop = () =>
+      open(
+        route() || {
+          id: 'overview',
+        },
+        false,
+        active,
+        false,
+      );
     window.addEventListener('keydown', key);
     window.addEventListener('popstate', pop);
     return () => {
@@ -272,39 +382,39 @@ function Shell({ docs, onReload }) {
     };
   }, [active]);
   useLayoutEffect(() => {
-    if (panes.length !== 2) return;
+    if (panes.length !== 2) {
+      return;
+    }
     const direction = vertical ? 'vertical' : 'horizontal';
-    const split = Split(
-      [...splitHost.current.querySelectorAll(':scope > .pane')],
-      {
-        direction,
-        sizes: loadSaved('split:' + direction, [50, 50]),
-        minSize: vertical ? 130 : 210,
-        gutterSize: 7,
-        gutter: () => {
-          const el = document.createElement('div');
-          el.className = 'gutter';
-          el.tabIndex = 0;
-          el.setAttribute('role', 'separator');
-          el.setAttribute('aria-label', 'Resize reading panes');
-          el.setAttribute(
-            'aria-orientation',
-            vertical ? 'horizontal' : 'vertical'
-          );
-          return el;
-        },
-        onDragEnd: (sizes) => save('split:' + direction, sizes),
-      }
-    );
+    const split = Split([...splitHost.current.querySelectorAll(':scope > .pane')], {
+      direction,
+      sizes: loadSaved('split:' + direction, [50, 50]),
+      minSize: vertical ? 130 : 210,
+      gutterSize: 7,
+      gutter: () => {
+        const el = document.createElement('div');
+        el.className = 'gutter';
+        el.tabIndex = 0;
+        el.setAttribute('role', 'separator');
+        el.setAttribute('aria-label', 'Resize reading panes');
+        el.setAttribute('aria-orientation', vertical ? 'horizontal' : 'vertical');
+        return el;
+      },
+      onDragEnd: (sizes) => save('split:' + direction, sizes),
+    });
     const gutter = splitHost.current.querySelector('.gutter');
+    /**
+     * Adjust the splitter in response to arrow keys using its current sizes.
+     */
     function key(e) {
-      if (!['ArrowLeft', 'ArrowUp', 'ArrowRight', 'ArrowDown'].includes(e.key))
+      if (!['ArrowLeft', 'ArrowUp', 'ArrowRight', 'ArrowDown'].includes(e.key)) {
         return;
+      }
       e.preventDefault();
       const curr = split.getSizes()[0];
       const n = Math.max(
         18,
-        Math.min(82, curr + (['ArrowLeft', 'ArrowUp'].includes(e.key) ? -5 : 5))
+        Math.min(82, curr + (['ArrowLeft', 'ArrowUp'].includes(e.key) ? -5 : 5)),
       );
       split.setSizes([n, 100 - n]);
       save('split:' + direction, split.getSizes());
@@ -315,26 +425,30 @@ function Shell({ docs, onReload }) {
       split.destroy();
     };
   }, [panes.length, vertical]);
+  /**
+   * Select a built-in view, catalogue document or cited source for this tab.
+   * Bind its navigation callbacks to the pane that owns it.
+   */
   function content(item, p) {
     const action = (target, beside) => open(target, beside, p);
-    if (item.id === 'overview') return <Overview docs={docs} onOpen={action} />;
-    if (item.id === 'library' || item.id.startsWith('group:'))
-      return (
-        <Library docs={docs} group={item.id.split(':')[1]} onOpen={action} />
-      );
-    if (item.id === 'graph') return <GraphView docs={docs} onOpen={action} />;
-    if (item.id === 'board')
-      return (
-        <Board
-          docs={docs}
-          byId={byId}
-          items={board}
-          setItems={setBoard}
-          onOpen={action}
-        />
-      );
-    if (item.id === 'entities') return <Entities byId={byId} onOpen={action} />;
-    if (item.id === 'maturity') return <Maturity byId={byId} onOpen={action} />;
+    if (item.id === 'overview') {
+      return <Overview docs={docs} onOpen={action} />;
+    }
+    if (item.id === 'library' || item.id.startsWith('group:')) {
+      return <Library docs={docs} group={item.id.split(':')[1]} onOpen={action} />;
+    }
+    if (item.id === 'graph') {
+      return <GraphView docs={docs} onOpen={action} />;
+    }
+    if (item.id === 'board') {
+      return <Board docs={docs} byId={byId} items={board} setItems={setBoard} onOpen={action} />;
+    }
+    if (item.id === 'entities') {
+      return <Entities byId={byId} onOpen={action} />;
+    }
+    if (item.id === 'maturity') {
+      return <Maturity byId={byId} onOpen={action} />;
+    }
     const doc = byId.get(item.id);
     return doc ? (
       <DocumentReader
@@ -354,14 +468,17 @@ function Shell({ docs, onReload }) {
   return (
     <div className="app">
       {mobile && (
-        <button
-          className="scrim"
-          aria-label="Close navigation"
-          onClick={() => setMobile(false)}
-        />
+        <button className="scrim" aria-label="Close navigation" onClick={() => setMobile(false)} />
       )}
       <aside className={'sidebar ' + (mobile ? 'shown' : '')}>
-        <button className="brand" onClick={() => open({ id: 'overview' })}>
+        <button
+          className="brand"
+          onClick={() =>
+            open({
+              id: 'overview',
+            })
+          }
+        >
           <span className="brand-symbol">
             <Orbit size={24} />
           </span>
@@ -375,7 +492,11 @@ function Shell({ docs, onReload }) {
             <button
               key={id}
               className={'nav-item ' + (selection === id ? 'active' : '')}
-              onClick={() => open({ id })}
+              onClick={() =>
+                open({
+                  id,
+                })
+              }
             >
               <Icon size={17} />
               {views[id]}
@@ -383,21 +504,27 @@ function Shell({ docs, onReload }) {
           ))}
           <div className="nav-label second">Collections</div>
           {Object.keys(groups)
-            .filter(
-              (g) => g !== 'workspace' && docs.some((d) => d.collection === g)
-            )
+            .filter((g) => g !== 'workspace' && docs.some((d) => d.collection === g))
             .map((g) => {
               const [label, Icon, color] = groupFor(g);
               return (
                 <button
                   key={g}
                   className={
-                    'nav-item collection-nav ' +
-                    (selection === 'group:' + g ? 'active' : '')
+                    'nav-item collection-nav ' + (selection === 'group:' + g ? 'active' : '')
                   }
-                  onClick={() => open({ id: 'group:' + g })}
+                  onClick={() =>
+                    open({
+                      id: 'group:' + g,
+                    })
+                  }
                 >
-                  <Icon size={16} style={{ color }} />
+                  <Icon
+                    size={16}
+                    style={{
+                      color,
+                    }}
+                  />
                   {label}
                 </button>
               );
@@ -447,10 +574,7 @@ function Shell({ docs, onReload }) {
             <kbd>{/Mac/i.test(navigator.platform) ? '⌘' : 'Ctrl'} K</kbd>
           </button>
         </header>
-        <div
-          className={'panes ' + (vertical ? 'vertical' : '')}
-          ref={splitHost}
-        >
+        <div className={'panes ' + (vertical ? 'vertical' : '')} ref={splitHost}>
           {panes.map((pane, p) => {
             const item = pane.tabs.find((t) => t.id === pane.selected);
             return (
@@ -473,10 +597,7 @@ function Shell({ docs, onReload }) {
                             : FileCode2);
                       return (
                         <div
-                          className={
-                            'tab ' +
-                            (pane.selected === tab.id ? 'selected' : '')
-                          }
+                          className={'tab ' + (pane.selected === tab.id ? 'selected' : '')}
                           key={tab.id}
                         >
                           <button
@@ -512,21 +633,21 @@ function Shell({ docs, onReload }) {
                   </button>
                   <button
                     className="split-action"
-                    title={
-                      p === 1 ? 'Close second pane' : 'Open current view beside'
-                    }
-                    aria-label={
-                      p === 1 ? 'Close second pane' : 'Open current view beside'
-                    }
+                    title={p === 1 ? 'Close second pane' : 'Open current view beside'}
+                    aria-label={p === 1 ? 'Close second pane' : 'Open current view beside'}
                     onClick={() =>
-                      p === 1 ? closeBeside() : open({ id: item.id }, true, p)
+                      p === 1
+                        ? closeBeside()
+                        : open(
+                            {
+                              id: item.id,
+                            },
+                            true,
+                            p,
+                          )
                     }
                   >
-                    {p === 1 ? (
-                      <PanelLeftClose size={16} />
-                    ) : (
-                      <Columns2 size={16} />
-                    )}
+                    {p === 1 ? <PanelLeftClose size={16} /> : <Columns2 size={16} />}
                   </button>
                 </div>
                 <div key={item.id} className="pane-body">
@@ -538,12 +659,7 @@ function Shell({ docs, onReload }) {
         </div>
       </main>
       {finder && (
-        <Finder
-          docs={docs}
-          index={index}
-          onOpen={open}
-          onClose={() => setFinder(false)}
-        />
+        <Finder docs={docs} index={index} onOpen={open} onClose={() => setFinder(false)} />
       )}
       {preview && (
         <Preview
@@ -557,13 +673,19 @@ function Shell({ docs, onReload }) {
     </div>
   );
 }
+/**
+ * Fetch the catalogue for initial mount and explicit reload.
+ * Route errors to the reload screen and supply the currently loaded documents to the shell.
+ */
 function App() {
-  const [docs, setDocs] = useState(),
-    [error, setError] = useState('');
+  const [docs, setDocs] = useState();
+  const [error, setError] = useState('');
   const refresh = useCallback(async () => {
     try {
       const res = await fetch('/api/atlas');
-      if (!res.ok) throw Error('Unable to read the Atlas.');
+      if (!res.ok) {
+        throw Error('Unable to read the Atlas.');
+      }
       setDocs((await res.json()).docs);
       setError('');
     } catch (e) {
@@ -573,7 +695,7 @@ function App() {
   useEffect(() => {
     refresh();
   }, [refresh]);
-  if (error)
+  if (error) {
     return (
       <div className="boot">
         <Orbit />
@@ -582,6 +704,7 @@ function App() {
         <button onClick={refresh}>Try again</button>
       </div>
     );
+  }
   return docs ? (
     <Shell docs={docs} onReload={refresh} />
   ) : (

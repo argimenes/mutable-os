@@ -1,8 +1,13 @@
 {
+  "name": "folio-spatial-investigation",
+  "private": true,
+  "description": "Pinned PDF extraction and browser tooling for the three Folio publication studies.",
   "dependencies": {
     "@llamaindex/liteparse": "2.21.3",
     "playwright-core": "1.56.1"
   },
-  "name": "folio-spatial-investigation",
-  "private": true
+  "glossary": {
+    "Source PDF": "The exact publication bytes from which the reader’s original placement and pagination were derived.",
+    "Fixture": "A specified input document or temporary workspace used to reproduce the test."
+  }
 }

@@ -1,3 +1,11 @@
+/**
+ * Lazy syntax-colouring boundary for the source reader.
+ * Register only the bundled grammars; source lines without a matching extension use the reader’s ordinary text rendering.
+ *
+ * Glossary
+ * Grammar — A bundled set of language-specific lexical rules used to colour source text.
+ * Cited source — A repository path linked by a catalogue document, inspected through the local source API.
+ */
 import hljs from 'highlight.js/lib/core';
 import javascript from 'highlight.js/lib/languages/javascript';
 import typescript from 'highlight.js/lib/languages/typescript';
@@ -10,9 +18,10 @@ for (const [name, lang] of Object.entries({
   csharp,
   sql,
   xml,
-}))
+})) {
   hljs.registerLanguage(name, lang);
-const types = {
+}
+const languageByExtension = {
   js: 'javascript',
   mjs: 'javascript',
   ts: 'typescript',
@@ -22,9 +31,18 @@ const types = {
   html: 'xml',
   cshtml: 'xml',
 };
+/**
+ * Return highlighted HTML split at newline boundaries for a supported filename.
+ * An unknown extension returns null, selecting the plain-text rendering path.
+ */
 export function highlightLines(file, text) {
-  const language = types[file.split('.').pop()];
+  const language = languageByExtension[file.split('.').pop()];
   return language
-    ? hljs.highlight(text, { language, ignoreIllegals: true }).value.split('\n')
+    ? hljs
+        .highlight(text, {
+          language,
+          ignoreIllegals: true,
+        })
+        .value.split('\n')
     : null;
 }

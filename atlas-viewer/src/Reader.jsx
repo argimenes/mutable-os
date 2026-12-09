@@ -1,27 +1,26 @@
+/**
+ * Render one workspace pane as catalogue Markdown or cited source.
+ * Reading position belongs to the pane and document together.
+ * Diagram rendering, source reads and syntax colouring can finish after navigation, so their results are scoped to the effect that requested them.
+ *
+ * Glossary
+ * Pane — One independently selected and scrolled set of tabs in the Atlas browser.
+ * Anchor — A named destination inside a document, such as a heading ID or an explicit reference marker.
+ * Cited source — A repository path linked by a catalogue document, inspected through the local source API.
+ * Route — The file, optional anchor and optional one-based line interval encoded in the browser hash.
+ */
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import {
-  AlignLeft,
-  ArrowUpRight,
-  Braces,
-  FileCode2,
-  ListTree,
-  Pin,
-} from 'lucide-react';
-import {
-  basename,
-  deepLink,
-  groupFor,
-  loadSaved,
-  save,
-  sourceLabel,
-  targetOf,
-} from './model';
-
-let mermaidReady,
-  sequence = 0;
+import { AlignLeft, ArrowUpRight, Braces, FileCode2, ListTree, Pin } from 'lucide-react';
+import { basename, deepLink, groupFor, loadSaved, save, sourceLabel, targetOf } from './model';
+let mermaidLoadPromise;
+let diagramSequence = 0;
+/**
+ * Load the bundled diagram renderer once per page.
+ * Reset the shared promise after a script-load failure so another document can retry.
+ */
 function getMermaid() {
-  if (!mermaidReady)
-    mermaidReady = new Promise((resolve, reject) => {
+  if (!mermaidLoadPromise) {
+    mermaidLoadPromise = new Promise((resolve, reject) => {
       const tag = document.createElement('script');
       tag.src = '/mermaid.min.js';
       tag.onload = () => {
@@ -35,63 +34,91 @@ function getMermaid() {
         resolve(window.mermaid);
       };
       tag.onerror = () => {
-        mermaidReady = null;
+        mermaidLoadPromise = null;
         reject(Error('Diagram renderer unavailable.'));
       };
       document.head.append(tag);
     });
-  return mermaidReady;
+  }
+  return mermaidLoadPromise;
 }
+/**
+ * Look up an escaped document heading, explicit Atlas anchor or one-based source line within this pane.
+ */
 function findAnchor(root, anchor) {
-  if (!anchor) return;
+  if (!anchor) {
+    return;
+  }
   return root.querySelector(
-    '[data-anchor="' +
-      CSS.escape(anchor) +
-      '"],[id="' +
-      CSS.escape(anchor) +
-      '"]'
+    '[data-anchor="' + CSS.escape(anchor) + '"],[id="' + CSS.escape(anchor) + '"]',
   );
 }
+/**
+ * Read a cited path through the server’s source policy.
+ * An optional one-based preview line requests a bounded excerpt.
+ * Forward the caller’s cancellation signal.
+ */
 export async function fetchSource(id, signal, previewLine) {
   const response = await fetch(
     '/api/source?file=' +
       encodeURIComponent(id) +
       (previewLine ? '&previewLine=' + previewLine : ''),
-    { signal }
+    {
+      signal,
+    },
   );
   const body = await response.json();
-  if (!response.ok) throw Error(body.error || 'Source unavailable.');
+  if (!response.ok) {
+    throw Error(body.error || 'Source unavailable.');
+  }
   return body;
 }
+/**
+ * Restore an explicit link or a saved location when content is ready.
+ * Return a callback for layout shifts caused by diagrams.
+ * User input ends automatic repositioning for the current target.
+ */
 function useReadingPosition(ref, target, pane, ready) {
   const restore = useRef(() => {});
   useLayoutEffect(() => {
     const node = ref.current;
-    if (!node || !ready) return;
+    if (!node || !ready) {
+      return;
+    }
     const key = 'reading:' + pane + ':' + target.id;
-    const initial = loadSaved(key, { top: 0 });
-    let userMoved = false,
-      timer;
-    function position() {
-      if (userMoved) return;
+    const initial = loadSaved(key, {
+      top: 0,
+    });
+    let userMoved = false;
+    let timer;
+    /**
+     * Translate the target’s viewport position into pane scroll pixels.
+     * Preserve a saved heading offset or leave a small margin for an explicit citation jump.
+     */
+    function restoreScrollPosition() {
+      if (userMoved) {
+        return;
+      }
       const explicit = target.line ? 'L' + target.line : target.anchor;
       const dest = findAnchor(node, explicit || initial.anchor);
       if (dest) {
         const top =
-          node.scrollTop +
-          dest.getBoundingClientRect().top -
-          node.getBoundingClientRect().top;
-        node.scrollTop = Math.max(
-          0,
-          top + (explicit ? -22 : initial.offset || 0)
-        );
-      } else node.scrollTop = initial.top || 0;
+          node.scrollTop + dest.getBoundingClientRect().top - node.getBoundingClientRect().top;
+        node.scrollTop = Math.max(0, top + (explicit ? -22 : initial.offset || 0));
+      } else {
+        node.scrollTop = initial.top || 0;
+      }
     }
-    function capture() {
+    /**
+     * Record scrollTop and the nearest preceding heading so a restored document can tolerate shifts in content above that heading.
+     */
+    function saveScrollPosition() {
       const top = node.getBoundingClientRect().top;
       let marker;
       for (const h of node.querySelectorAll('h1[id],h2[id],h3[id],h4[id]')) {
-        if (h.getBoundingClientRect().top > top + 5) break;
+        if (h.getBoundingClientRect().top > top + 5) {
+          break;
+        }
         marker = h;
       }
       save(key, {
@@ -100,42 +127,49 @@ function useReadingPosition(ref, target, pane, ready) {
         offset: marker ? top - marker.getBoundingClientRect().top : 0,
       });
     }
-    function scrolled() {
+    /**
+     * Coalesce successive browser scroll events into one reading-position write after the scroll settles.
+     */
+    function schedulePositionSave() {
       clearTimeout(timer);
-      timer = setTimeout(capture, 120);
+      timer = setTimeout(saveScrollPosition, 120);
     }
-    function manual() {
+    /**
+     * Stop layout-driven restoration as soon as the reader interacts with the pane.
+     */
+    function endAutomaticRestore() {
       userMoved = true;
     }
-    restore.current = position;
-    position();
-    node.addEventListener('scroll', scrolled);
-    window.addEventListener('pagehide', capture);
+    restore.current = restoreScrollPosition;
+    restoreScrollPosition();
+    node.addEventListener('scroll', schedulePositionSave);
+    window.addEventListener('pagehide', saveScrollPosition);
     const events = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
-    events.forEach((e) => node.addEventListener(e, manual, { passive: true }));
+    events.forEach((e) =>
+      node.addEventListener(e, endAutomaticRestore, {
+        passive: true,
+      }),
+    );
     return () => {
       clearTimeout(timer);
-      if (node.isConnected) capture();
-      node.removeEventListener('scroll', scrolled);
-      window.removeEventListener('pagehide', capture);
-      events.forEach((e) => node.removeEventListener(e, manual));
+      if (node.isConnected) {
+        saveScrollPosition();
+      }
+      node.removeEventListener('scroll', schedulePositionSave);
+      window.removeEventListener('pagehide', saveScrollPosition);
+      events.forEach((e) => node.removeEventListener(e, endAutomaticRestore));
       restore.current = () => {};
     };
   }, [target.id, target.jump, pane, ready]);
   return restore;
 }
-export function DocumentReader({
-  doc,
-  target,
-  pane,
-  onOpen,
-  onPreview,
-  onHide,
-  pinned,
-  onPin,
-}) {
-  const scroll = useRef(null),
-    article = useRef(null);
+/**
+ * Install catalogue HTML and enhance its local trial links and Mermaid fences.
+ * Keep the original diagram source visible on render failure.
+ */
+export function DocumentReader({ doc, target, pane, onOpen, onPreview, onHide, pinned, onPin }) {
+  const scroll = useRef(null);
+  const article = useRef(null);
   const restore = useReadingPosition(scroll, target, pane, true);
   useEffect(() => {
     // Only reviewed local trials have an executable build.
@@ -146,30 +180,40 @@ export function DocumentReader({
     ]);
     for (const link of article.current.querySelectorAll('a[data-file]')) {
       const href = trials.get(link.dataset.file);
-      if (!href) continue;
+      if (!href) {
+        continue;
+      }
       link.removeAttribute('data-file');
       link.href = href;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
     }
     let live = true;
-    const figures = Array.from(
-      article.current.querySelectorAll('figure.diagram')
-    );
-    if (!figures.length) return;
-    const run = async () => {
+    const figures = Array.from(article.current.querySelectorAll('figure.diagram'));
+    if (!figures.length) {
+      return;
+    }
+    /** Render the current document’s Mermaid fences in order. Each awaited load or render can outlive this pane, so check the effect’s lifetime again before publishing SVG or restoring scroll. */
+    const renderMountedDiagrams = async () => {
       for (const figure of figures) {
-        if (!live) return;
-        const details = figure.querySelector('details'),
-          output = figure.querySelector('.diagram-output');
+        if (!live) {
+          return;
+        }
+        const details = figure.querySelector('details');
+        const output = figure.querySelector('.diagram-output');
         try {
           const mermaid = await getMermaid();
-          if (!live) return;
+          if (!live) {
+            return;
+          }
+          diagramSequence++;
           const { svg } = await mermaid.render(
-            'atlasDiagram' + ++sequence,
-            details.querySelector('code').textContent
+            'atlasDiagram' + diagramSequence,
+            details.querySelector('code').textContent,
           );
-          if (!live) return;
+          if (!live) {
+            return;
+          }
           output.innerHTML = svg;
           details.open = false;
         } catch (error) {
@@ -178,17 +222,25 @@ export function DocumentReader({
             details.open = true;
           }
         }
-        if (live) restore.current();
+        if (live) {
+          restore.current();
+        }
       }
     };
-    run();
+    renderMountedDiagrams();
     return () => {
       live = false;
     };
   }, [doc, restore]);
+  /**
+   * Open an ordinary citation within this pane, preview on hover or focus, and allow Alt+Enter to open beside it.
+   * Leave modified browser clicks to the browser.
+   */
   function linkEvent(e) {
     const link = e.target.closest?.('a[data-file]');
-    if (!link) return;
+    if (!link) {
+      return;
+    }
     if (e.type === 'keydown') {
       if (e.altKey && e.key === 'Enter') {
         e.preventDefault();
@@ -198,15 +250,24 @@ export function DocumentReader({
       return;
     }
     if (e.type === 'click') {
-      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) {
+        return;
+      }
       e.preventDefault();
       onHide(true);
       onOpen(targetOf(link));
-    } else onPreview(link, targetOf(link));
+    } else {
+      onPreview(link, targetOf(link));
+    }
   }
   const meta = Object.entries(doc.metadata);
   // Memoise the raw markup so local toolbar updates preserve rendered diagrams.
-  const markup = React.useMemo(() => ({ __html: doc.html }), [doc]);
+  const markup = React.useMemo(
+    () => ({
+      __html: doc.html,
+    }),
+    [doc],
+  );
   return (
     <>
       <div className="reader-tools">
@@ -217,9 +278,7 @@ export function DocumentReader({
         <button
           className="pin-action"
           title={pinned ? 'Pinned to reading board' : 'Pin to reading board'}
-          aria-label={
-            pinned ? 'Pinned to reading board' : 'Pin to reading board'
-          }
+          aria-label={pinned ? 'Pinned to reading board' : 'Pin to reading board'}
           disabled={pinned}
           onClick={onPin}
         >
@@ -232,8 +291,12 @@ export function DocumentReader({
             aria-label="Document outline"
             value=""
             onChange={(e) => {
-              if (e.target.value)
-                onOpen({ id: doc.id, anchor: e.target.value });
+              if (e.target.value) {
+                onOpen({
+                  id: doc.id,
+                  anchor: e.target.value,
+                });
+              }
             }}
           >
             <option value="">Outline</option>
@@ -253,8 +316,7 @@ export function DocumentReader({
             ))}
             {meta.map(([key, v]) => (
               <span key={key}>
-                <b>{key}</b>{' '}
-                {typeof v === 'object' ? JSON.stringify(v) : String(v)}
+                <b>{key}</b> {typeof v === 'object' ? JSON.stringify(v) : String(v)}
               </span>
             ))}
             {doc.warning}
@@ -269,11 +331,9 @@ export function DocumentReader({
           onMouseOver={linkEvent}
           onFocus={linkEvent}
           onMouseOut={(e) => {
-            if (
-              e.target.closest('a[data-file]') !==
-              e.relatedTarget?.closest?.('a[data-file]')
-            )
+            if (e.target.closest('a[data-file]') !== e.relatedTarget?.closest?.('a[data-file]')) {
               onHide();
+            }
           }}
           onBlur={() => onHide()}
         />
@@ -281,36 +341,49 @@ export function DocumentReader({
     </>
   );
 }
+/**
+ * Read one cited source or directory.
+ * A new path aborts the prior read; syntax colouring is optional and limited by source length in UTF-16 units.
+ */
 export function SourceReader({ target, pane, onOpen }) {
-  const [state, setState] = useState({}),
-    [go, setGo] = useState('');
+  const [state, setState] = useState({});
+  const [go, setGo] = useState('');
   const scroll = useRef(null);
   useEffect(() => {
     const abort = new AbortController();
     setState({});
     fetchSource(target.id, abort.signal)
-      .then((result) => setState({ result }))
+      .then((result) =>
+        setState({
+          result,
+        }),
+      )
       .catch((e) => {
-        if (!abort.signal.aborted) setState({ error: e.message });
+        if (!abort.signal.aborted) {
+          setState({
+            error: e.message,
+          });
+        }
       });
     return () => abort.abort();
   }, [target.id]);
   useReadingPosition(scroll, target, pane, !!state.result);
-  const lines = React.useMemo(
-    () => state.result?.text?.split(/\r?\n/) || [],
-    [state.result]
-  );
+  const lines = React.useMemo(() => state.result?.text?.split(/\r?\n/) || [], [state.result]);
   const [highlight, setHighlight] = useState();
   useEffect(() => {
     let active = true;
     setHighlight(null);
-    if (state.result?.text && state.result.text.length < 350000)
+    // Cap optional colouring work by UTF-16 input length. Plain rendering stays available above this policy limit.
+    if (state.result?.text && state.result.text.length < 350000) {
       import('./highlight')
         .then((m) => {
           const result = m.highlightLines(target.id, state.result.text);
-          if (active) setHighlight(result);
+          if (active) {
+            setHighlight(result);
+          }
         })
         .catch(() => {});
+    }
     return () => {
       active = false;
     };
@@ -327,7 +400,10 @@ export function SourceReader({ target, pane, onOpen }) {
             onSubmit={(e) => {
               e.preventDefault();
               const line = Math.max(1, Math.min(lines.length, Number(go) || 1));
-              onOpen({ id: target.id, line });
+              onOpen({
+                id: target.id,
+                line,
+              });
               setGo('');
             }}
           >
@@ -355,11 +431,16 @@ export function SourceReader({ target, pane, onOpen }) {
           <p className="empty">Loading source…</p>
         ) : state.result.files ? (
           <div className="listing">
-            {state.result.files.length === 0 && (
-              <p>No inspectable text files in this directory.</p>
-            )}
+            {state.result.files.length === 0 && <p>No inspectable text files in this directory.</p>}
             {state.result.files.map((id) => (
-              <button key={id} onClick={() => onOpen({ id })}>
+              <button
+                key={id}
+                onClick={() =>
+                  onOpen({
+                    id,
+                  })
+                }
+              >
                 {basename(id)}
                 <ArrowUpRight size={13} />
               </button>
@@ -372,25 +453,31 @@ export function SourceReader({ target, pane, onOpen }) {
                 key={i}
                 data-anchor={'L' + (i + 1)}
                 className={
-                  target.line > 0 &&
-                  target.line <= i + 1 &&
-                  i + 1 <= (target.end || target.line)
+                  target.line > 0 && target.line <= i + 1 && i + 1 <= (target.end || target.line)
                     ? 'selected-line'
                     : ''
                 }
               >
                 <a
-                  href={deepLink({ id: target.id, line: i + 1 })}
+                  href={deepLink({
+                    id: target.id,
+                    line: i + 1,
+                  })}
                   onClick={(e) => {
                     e.preventDefault();
-                    onOpen({ id: target.id, line: i + 1 });
+                    onOpen({
+                      id: target.id,
+                      line: i + 1,
+                    });
                   }}
                 >
                   {i + 1}
                 </a>
                 {highlight ? (
                   <code
-                    dangerouslySetInnerHTML={{ __html: highlight[i] || ' ' }}
+                    dangerouslySetInnerHTML={{
+                      __html: highlight[i] || ' ',
+                    }}
                   />
                 ) : (
                   <code>{line || ' '}</code>

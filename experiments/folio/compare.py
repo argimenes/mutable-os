@@ -1,4 +1,12 @@
-"""Compare only identified passages with independent, pinned publisher/author text."""
+"""Compare selected first-page reconstructions against version-pinned independent text.
+
+The source PDFs and native documents belong to the import study. This script
+reads three passages and writes the passage-level comparison to evidence.
+
+Glossary
+Reference passage — The identified author or publisher text compared with the first-page reconstruction.
+Native .ink file — A serialized Mutable document containing canonical blocks and their placements.
+"""
 import difflib
 import json
 from pathlib import Path
@@ -13,31 +21,50 @@ JOSS = 'https://raw.githubusercontent.com/dfm/corner.py/88054ae759391ad463fd6fde
 
 
 def tokens(text):
-    text = unicodedata.normalize('NFKC', text).casefold()
-    return re.findall(r"[^\W_]+|[^\w\s]", text)
+    """Fold compatibility characters and case, retaining punctuation as separate tokens."""
+    normalized = unicodedata.normalize('NFKC', text).casefold()
+    return re.findall(r"[^\W_]+|[^\w\s]", normalized)
 
 
-def compare(id, url):
-    data = subprocess.check_output(['curl', '--fail', '--silent', '--show-error', '--location', url]).decode()
-    native = json.loads((ROOT / 'generated' / (id + '.ink')).read_text())['document']
-    blocks = {b['id']: b for b in native['blocks']}
-    first = blocks[blocks[native['root']['target']['blockId']]['children'][0]['target']['blockId']]
-    texts = [''.join(a['text'] for a in b['inline']) for edge in first['children']
-             if (b := blocks[edge['target']['blockId']]).get('inline')]
-    if id == 'corner':
-        expected = data.split('# Summary', 1)[1].strip().split('\n\n', 1)[0]
+def first_page_texts(paper_id):
+    """Follow native placement targets in reading order and join each block’s inline runs."""
+    native = json.loads((ROOT / 'generated' / (paper_id + '.ink')).read_text())['document']
+    blocks = {block['id']: block for block in native['blocks']}
+    document = blocks[native['root']['target']['blockId']]
+    page = blocks[document['children'][0]['target']['blockId']]
+    texts = []
+    for edge in page['children']:
+        inline = blocks[edge['target']['blockId']].get('inline')
+        if inline:
+            texts.append(''.join(atom['text'] for atom in inline))
+    return texts
+
+
+def compare(paper_id, url):
+    """Find the independently published passage and report every non-equal token span."""
+    source = subprocess.check_output(['curl', '--fail', '--silent', '--show-error', '--location', url]).decode()
+    texts = first_page_texts(paper_id)
+    if paper_id == 'corner':
+        expected = source.split('# Summary', 1)[1].strip().split('\n\n', 1)[0]
+        # The manuscript carries a citation key; the published PDF prints its author and year.
         expected = expected.replace('[@matplotlib]', '(Hunter 2007)').replace('*', '')
-        actual = next(t for t in texts if t.startswith('This Python module'))
+        actual = next(text for text in texts if text.startswith('This Python module'))
     else:
-        prefix = 'We introduce a new language representation' if id == 'bert' else 'Authorship attribution typically'
-        expected = next(''.join(a.itertext()) for a in ET.fromstring(data).iter('abstract')
-                        if ''.join(a.itertext()).startswith(prefix))
+        prefix = 'We introduce a new language representation' if paper_id == 'bert' else 'Authorship attribution typically'
+        abstracts = (''.join(abstract.itertext()) for abstract in ET.fromstring(source).iter('abstract'))
+        expected = next(abstract for abstract in abstracts if abstract.startswith(prefix))
         actual = ' '.join(texts[texts.index('Abstract') + 1:texts.index('1 Introduction')])
-    a, b = tokens(expected), tokens(actual)
-    diffs = [dict(operation=op, reference=' '.join(a[i:j]), reconstructed=' '.join(b[k:l]))
-             for op, i, j, k, l in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes() if op != 'equal']
-    return dict(paper=id, reference=url, referenceTokens=len(a), reconstructedTokens=len(b),
-                exactTokenSequence=a == b, differences=diffs)
+
+    reference = tokens(expected)
+    reconstruction = tokens(actual)
+    changes = difflib.SequenceMatcher(None, reference, reconstruction, autojunk=False)
+    differences = []
+    for operation, ref_start, ref_end, native_start, native_end in changes.get_opcodes():
+        if operation != 'equal':
+            differences.append(dict(operation=operation, reference=' '.join(reference[ref_start:ref_end]),
+                                    reconstructed=' '.join(reconstruction[native_start:native_end])))
+    return dict(paper=paper_id, reference=url, referenceTokens=len(reference), reconstructedTokens=len(reconstruction),
+                exactTokenSequence=reference == reconstruction, differences=differences)
 
 
 results = [compare('corner', JOSS), compare('style', ACL + 'C18.xml'), compare('bert', ACL + 'N19.xml')]

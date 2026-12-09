@@ -1,3 +1,19 @@
-.reactive-window:has(.folio-window-reader) .reactive-window__content { padding: 0; overflow: hidden; }
-.reactive-window:has(.folio-window-reader) .reactive-window__document-body { height: 100%; }
-.folio-window-reader { display: block; width: 100%; height: 100%; border: 0; }
+/*
+ * Glossary
+ * Opaque widget — A mounted block whose internal input is handled by its own reader view.
+ * Occurrence — One mounted presentation of content that can also appear in another place.
+ */
+/* The iframe owns scrolling; the window body supplies its containing height. */
+.reactive-window:has(.folio-window-reader) .reactive-window__content {
+  padding: 0;
+  overflow: hidden;
+}
+.reactive-window:has(.folio-window-reader) .reactive-window__document-body {
+  height: 100%;
+}
+.folio-window-reader {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}

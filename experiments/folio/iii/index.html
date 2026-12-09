@@ -1,1 +1,24 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Folio · Semantic reading</title></head><body><main id="folio"></main><script type="module">import {mountFolio} from './viewer.jsx';mountFolio(document.querySelector('#folio'),()=>fetch('./session.json').then(r=>r.json()));</script></body></html>
+<!doctype html>
+<!--
+Glossary
+Cavern identity — The identifier that scopes managed asset references and the active vault session.
+Vault — The filesystem collection in which the native store opens and explicitly saves documents.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Folio · Semantic reading</title>
+  </head>
+  <body>
+    <main id="folio"></main>
+    <script type="module">
+      import { mountFolio } from './viewer.jsx'; // The isolated study host supplies its own vault listing and managed asset identity.
+      async function loadStudySession() {
+        const response = await fetch('./session.json');
+        return response.json();
+      }
+      mountFolio(document.querySelector('#folio'), loadStudySession);
+    </script>
+  </body>
+</html>
