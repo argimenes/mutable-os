@@ -1,0 +1,48 @@
+{
+  "path": "vaults/imported/documents/luca-landucci_diary/1494-11-09-[e827411a].ink",
+  "sha256": "9894edff773226a9f28cbc93e9db562c70556fea06da3805fda1ee60236cb911",
+  "format": "portable",
+  "version": 1,
+  "encoding": "codex-authored-value-v1",
+  "counts": {
+    "block": {
+      "main-list-block": 1,
+      "standoff-editor-block": 1
+    },
+    "blockProperty": {},
+    "standoff": {
+      "codex/time-reference": 3,
+      "style/superscript": 1,
+      "codex/document-reference": 6,
+      "codex/entity-reference": 65,
+      "lexeme": 7,
+      "style/italics": 9,
+      "language": 9
+    },
+    "relationship": {
+      "children/owned/local": 1
+    },
+    "inline": {
+      "text": 1
+    },
+    "feature": {
+      "Block field inline": 1,
+      "explicit scalar point": 6,
+      "Block field children": 1,
+      "authored title": 1
+    }
+  },
+  "assets": [],
+  "issues": [],
+  "blockCount": 2,
+  "textScalars": 4879,
+  "longestBlock": 4879,
+  "maxDepth": 1,
+  "maxOverlap": 4,
+  "density": 0.0205,
+  "status": "protected",
+  "reason": "Unqualified or retired Property lexeme",
+  "roundTrip": "Protected at admission; original retained byte for byte.",
+  "missingLocalDependencies": [],
+  "unresolvedSemanticTargetOccurrences": 74
+}

@@ -124,6 +124,10 @@ The architect accepted candidate `c64c472f60e104fa613360e9fe9a8880f328c4b5` as t
 
 The architect approved the refined coherence principle and a bounded implementation of C1–C5, P1, minimal P2 and P3. Cabinet replaces Cavern and Vault. Media integration, ordinary filesystem stewardship, the existing Desktop and basic Flint precede speculative scale work. Human acceptance of the resulting implementation is a separate review. [Authoritative sequence](../specifications/chrysalis-i/roadmap.md)
 
+### Final Chrysalis accepted and Emergence I-A implemented · 9 December 2026
+
+The architect accepted Final Chrysalis and authorised Cabinet and Media Integration. I-A uses one rooted resolver per Cabinet, explicit local selection and verified copy or conversion before the destination acquires write authority. Existing leases retain their original bindings across a switch. Unknown wire semantics protect the source. The revised roadmap places the instrument decision in a separate I-B brief. [Implementation](../verification/emergence-ia/report.md) · [Roadmap](../specifications/chrysalis-i/roadmap.md)
+
 ## Glossary
 
 - [Character / Cell / SPAN](../ontology/glossary.md#concept-character) — A character in authored text, its working Cell identity, or its mounted DOM representation, according to the layer.

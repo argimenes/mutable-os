@@ -12,12 +12,16 @@
     "./html": "./html.ts",
     "./foundation/html": "./extensions/foundation-html.ts",
     "./application": "./application/index.mjs",
+    "./cabinet": "./host/cabinet.mjs",
+    "./media": "./media/convert.mjs",
+    "./media/providers": "./media/legacy-providers.mjs",
     "./folder": "./host/folder.mjs",
     "./navigation": "./navigation.ts",
     "./topology": "./extensions/topology.ts",
     "./topology/html": "./extensions/topology-html.ts"
   },
   "scripts": {
+    "media": "node --experimental-strip-types media/cli.mjs",
     "check": "tsc -p tsconfig.json",
     "test": "node --experimental-strip-types --test test/*.test.mjs",
     "bench": "node --expose-gc --experimental-strip-types test/benchmark.mjs",

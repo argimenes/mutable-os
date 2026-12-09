@@ -1,0 +1,304 @@
+{
+  "path": "vaults/imported/Key People and Places in Michelangelo\u2019s Life.ink",
+  "sha256": "a22cf6a094ca34b894a47de80c8a5cdf9a637f0a91c7af069baded152739200b",
+  "format": "portable",
+  "version": 1,
+  "encoding": "codex-authored-value-v1",
+  "counts": {
+    "block": {
+      "container-block": 18,
+      "standoff-editor-block": 72,
+      "image-block": 3,
+      "indented-list-block": 2,
+      "document-block": 1
+    },
+    "blockProperty": {
+      "block/font/size": 12
+    },
+    "standoff": {
+      "style/bold": 57,
+      "dialectic/qualification": 9,
+      "dialectic/range-anchor": 60,
+      "mutable/entity-reference": 65,
+      "dialectic/claim": 18,
+      "mutable/gloss": 5,
+      "style/italics": 21
+    },
+    "relationship": {
+      "children/owned/local": 95
+    },
+    "inline": {
+      "text": 70
+    },
+    "feature": {
+      "Block field inline": 72,
+      "Block field children": 25,
+      "authored metadata": 24,
+      "authored linkedAnnotations": 1,
+      "authored value tag": 7
+    }
+  },
+  "assets": [
+    {
+      "field": "url",
+      "kind": "remote",
+      "locator": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Michelangelo_Daniele_da_Volterra_%28dettaglio%29.jpg/330px-Michelangelo_Daniele_da_Volterra_%28dettaglio%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+      "field": "url",
+      "kind": "remote",
+      "locator": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Pala_degli_innocenti%2C_ghirlandaio%2C_autoritratto%2C_dettaglio.jpg/330px-Pala_degli_innocenti%2C_ghirlandaio%2C_autoritratto%2C_dettaglio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+      "field": "url",
+      "kind": "remote",
+      "locator": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Pala_degli_innocenti%2C_ghirlandaio%2C_autoritratto%2C_dettaglio.jpg/330px-Pala_degli_innocenti%2C_ghirlandaio%2C_autoritratto%2C_dettaglio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+      "field": "url",
+      "kind": "remote",
+      "locator": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/%28Venice%29_Bust_of_Sebastiano_del_Piombo_by_Lorenzo_Moretti_Larese_-_gallerie_Accademia_Venice.jpg/330px-%28Venice%29_Bust_of_Sebastiano_del_Piombo_by_Lorenzo_Moretti_Larese_-_gallerie_Accademia_Venice.jpg"
+    },
+    {
+      "field": "url",
+      "kind": "remote",
+      "locator": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/%28Venice%29_Bust_of_Sebastiano_del_Piombo_by_Lorenzo_Moretti_Larese_-_gallerie_Accademia_Venice.jpg/330px-%28Venice%29_Bust_of_Sebastiano_del_Piombo_by_Lorenzo_Moretti_Larese_-_gallerie_Accademia_Venice.jpg"
+    },
+    {
+      "field": "url",
+      "kind": "remote",
+      "locator": "https://upload.wikimedia.org/wikipedia/commons/7/73/151_le_vite%2C_danilo_ricciarelli_da_volterra.jpg"
+    },
+    {
+      "field": "url",
+      "kind": "remote",
+      "locator": "https://upload.wikimedia.org/wikipedia/commons/7/73/151_le_vite%2C_danilo_ricciarelli_da_volterra.jpg"
+    },
+    {
+      "field": "url",
+      "kind": "remote",
+      "locator": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Michelangelo_Daniele_da_Volterra_%28dettaglio%29.jpg/330px-Michelangelo_Daniele_da_Volterra_%28dettaglio%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+      "field": "url",
+      "kind": "remote",
+      "locator": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Michelangelo_Daniele_da_Volterra_%28dettaglio%29.jpg/330px-Michelangelo_Daniele_da_Volterra_%28dettaglio%29.jpg"
+    },
+    {
+      "field": "url",
+      "kind": "remote",
+      "locator": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Michelangelo_Daniele_da_Volterra_%28dettaglio%29.jpg/330px-Michelangelo_Daniele_da_Volterra_%28dettaglio%29.jpg"
+    },
+    {
+      "field": "url",
+      "kind": "remote",
+      "locator": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Michelangelo_Daniele_da_Volterra_%28dettaglio%29.jpg/330px-Michelangelo_Daniele_da_Volterra_%28dettaglio%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+      "field": "url",
+      "kind": "remote",
+      "locator": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Francesco_Melzi_-_Portrait_of_Leonardo.png/330px-Francesco_Melzi_-_Portrait_of_Leonardo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+      "field": "url",
+      "kind": "remote",
+      "locator": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Francesco_Melzi_-_Portrait_of_Leonardo.png/330px-Francesco_Melzi_-_Portrait_of_Leonardo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+      "field": "url",
+      "kind": "remote",
+      "locator": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/%28Venice%29_Bust_of_Sebastiano_del_Piombo_by_Lorenzo_Moretti_Larese_-_gallerie_Accademia_Venice.jpg/330px-%28Venice%29_Bust_of_Sebastiano_del_Piombo_by_Lorenzo_Moretti_Larese_-_gallerie_Accademia_Venice.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+      "field": "url",
+      "kind": "remote",
+      "locator": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Michelangelo_Daniele_da_Volterra_%28dettaglio%29.jpg/330px-Michelangelo_Daniele_da_Volterra_%28dettaglio%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+      "field": "url",
+      "kind": "remote",
+      "locator": "https://www.wikidata.org/wiki/Q5592"
+    },
+    {
+      "field": "url",
+      "kind": "remote",
+      "locator": "https://upload.wikimedia.org/wikipedia/commons/7/73/151_le_vite%2C_danilo_ricciarelli_da_volterra.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+      "field": "url",
+      "kind": "remote",
+      "locator": "https://www.wikidata.org/wiki/Q540489"
+    },
+    {
+      "field": "url",
+      "kind": "remote",
+      "locator": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/%28Venice%29_Bust_of_Sebastiano_del_Piombo_by_Lorenzo_Moretti_Larese_-_gallerie_Accademia_Venice.jpg/330px-%28Venice%29_Bust_of_Sebastiano_del_Piombo_by_Lorenzo_Moretti_Larese_-_gallerie_Accademia_Venice.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+      "field": "url",
+      "kind": "remote",
+      "locator": "https://www.wikidata.org/wiki/Q285423"
+    },
+    {
+      "field": "url",
+      "kind": "remote",
+      "locator": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Michelangelo_Daniele_da_Volterra_%28dettaglio%29.jpg/330px-Michelangelo_Daniele_da_Volterra_%28dettaglio%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+      "field": "url",
+      "kind": "remote",
+      "locator": "https://www.wikidata.org/wiki/Q5592"
+    },
+    {
+      "field": "url",
+      "kind": "remote",
+      "locator": "https://upload.wikimedia.org/wikipedia/commons/7/73/151_le_vite%2C_danilo_ricciarelli_da_volterra.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+      "field": "url",
+      "kind": "remote",
+      "locator": "https://www.wikidata.org/wiki/Q540489"
+    },
+    {
+      "field": "url",
+      "kind": "remote",
+      "locator": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/%28Venice%29_Bust_of_Sebastiano_del_Piombo_by_Lorenzo_Moretti_Larese_-_gallerie_Accademia_Venice.jpg/330px-%28Venice%29_Bust_of_Sebastiano_del_Piombo_by_Lorenzo_Moretti_Larese_-_gallerie_Accademia_Venice.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+      "field": "url",
+      "kind": "remote",
+      "locator": "https://www.wikidata.org/wiki/Q285423"
+    },
+    {
+      "field": "path",
+      "kind": "relative",
+      "locator": "$",
+      "existsBesideSource": false
+    },
+    {
+      "field": "path",
+      "kind": "relative",
+      "locator": "$",
+      "existsBesideSource": false
+    },
+    {
+      "field": "url",
+      "kind": "remote",
+      "locator": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Michelangelo_Daniele_da_Volterra_%28dettaglio%29.jpg/330px-Michelangelo_Daniele_da_Volterra_%28dettaglio%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+      "field": "url",
+      "kind": "remote",
+      "locator": "https://www.wikidata.org/wiki/Q5592"
+    },
+    {
+      "field": "url",
+      "kind": "remote",
+      "locator": "https://upload.wikimedia.org/wikipedia/commons/7/73/151_le_vite%2C_danilo_ricciarelli_da_volterra.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+      "field": "url",
+      "kind": "remote",
+      "locator": "https://www.wikidata.org/wiki/Q540489"
+    },
+    {
+      "field": "url",
+      "kind": "remote",
+      "locator": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/%28Venice%29_Bust_of_Sebastiano_del_Piombo_by_Lorenzo_Moretti_Larese_-_gallerie_Accademia_Venice.jpg/330px-%28Venice%29_Bust_of_Sebastiano_del_Piombo_by_Lorenzo_Moretti_Larese_-_gallerie_Accademia_Venice.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+      "field": "url",
+      "kind": "remote",
+      "locator": "https://www.wikidata.org/wiki/Q285423"
+    },
+    {
+      "field": "url",
+      "kind": "remote",
+      "locator": "https://www.wikidata.org/wiki/Q354507"
+    },
+    {
+      "field": "path",
+      "kind": "relative",
+      "locator": "$.glosses[2]",
+      "existsBesideSource": false
+    },
+    {
+      "field": "url",
+      "kind": "remote",
+      "locator": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Michelangelo_Daniele_da_Volterra_%28dettaglio%29.jpg/330px-Michelangelo_Daniele_da_Volterra_%28dettaglio%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+      "field": "url",
+      "kind": "remote",
+      "locator": "https://www.wikidata.org/wiki/Q5592"
+    },
+    {
+      "field": "url",
+      "kind": "remote",
+      "locator": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Michelangelo_Daniele_da_Volterra_%28dettaglio%29.jpg/330px-Michelangelo_Daniele_da_Volterra_%28dettaglio%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+      "field": "url",
+      "kind": "remote",
+      "locator": "https://www.wikidata.org/wiki/Q5592"
+    },
+    {
+      "field": "url",
+      "kind": "remote",
+      "locator": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Pala_degli_innocenti%2C_ghirlandaio%2C_autoritratto%2C_dettaglio.jpg/330px-Pala_degli_innocenti%2C_ghirlandaio%2C_autoritratto%2C_dettaglio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+      "field": "url",
+      "kind": "remote",
+      "locator": "https://www.wikidata.org/wiki/Q191423"
+    },
+    {
+      "field": "url",
+      "kind": "remote",
+      "locator": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Francesco_Melzi_-_Portrait_of_Leonardo.png/330px-Francesco_Melzi_-_Portrait_of_Leonardo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+      "field": "url",
+      "kind": "remote",
+      "locator": "https://www.wikidata.org/wiki/Q762"
+    },
+    {
+      "field": "url",
+      "kind": "remote",
+      "locator": "https://www.wikidata.org/wiki/Q828363"
+    },
+    {
+      "field": "url",
+      "kind": "remote",
+      "locator": "https://www.wikidata.org/wiki/Q717097"
+    },
+    {
+      "field": "url",
+      "kind": "remote",
+      "locator": "https://upload.wikimedia.org/wikipedia/commons/7/73/151_le_vite%2C_danilo_ricciarelli_da_volterra.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+      "field": "filename",
+      "kind": "relative",
+      "locator": "michelangelo-life-and-relationships.png",
+      "existsBesideSource": false
+    }
+  ],
+  "issues": [],
+  "blockCount": 96,
+  "textScalars": 12706,
+  "longestBlock": 409,
+  "maxDepth": 4,
+  "maxOverlap": 5,
+  "density": 0.0185,
+  "status": "protected",
+  "reason": "Tagged authored value requires an explicit value provider",
+  "roundTrip": "Protected at admission; original retained byte for byte.",
+  "missingLocalDependencies": [
+    "$",
+    "$",
+    "$.glosses[2]",
+    "michelangelo-life-and-relationships.png"
+  ],
+  "unresolvedSemanticTargetOccurrences": 65
+}

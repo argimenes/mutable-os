@@ -165,6 +165,7 @@ test('I2 desktop, local adapter and independent fixtures use public semantic, ad
       '@metamorphosis/chrysalis-i1/navigation',
       '@metamorphosis/chrysalis-i1/topology',
       '@metamorphosis/chrysalis-i1/topology/html',
+      '@metamorphosis/chrysalis-i1/media',
       '../application/storage.mjs',
       'solid-js',
       'solid-js/web',

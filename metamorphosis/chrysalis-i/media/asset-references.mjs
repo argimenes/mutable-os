@@ -1,0 +1,105 @@
+/** Inspect supported Document wire fields during Adoption. Generic binary access
+ * never interprets bytes. An unqualified provider may own hidden relative references,
+ * so relocation of its content requires an explicit future provider contract.
+ *
+ * Glossary
+ * [Adoption](../../ontology/glossary.md#concept-adoption) — verified transfer into Cabinet stewardship.
+ * [Block](../../ontology/glossary.md#concept-block) — provider-owned authored content.
+ */
+import { types } from '../extensions/foundation.ts';
+import { legacyTypes } from './legacy-providers.mjs';
+const understoodHeaders = new Set([
+  ...Object.values(legacyTypes),
+  types.italic,
+  types.bold,
+  types.red,
+  types.blue,
+  types.underlineRed,
+  types.underlineBlue,
+]);
+/** List local file dependencies relative to the source Document. HTTP(S) targets remain
+ * remote locators. Unknown payloads refuse relocation while the source remains readable. */
+export function documentAssetReferences(file) {
+  const local = new Set(),
+    remote = new Set();
+  /** Find locator fields in admitted metadata and file-valued Property payloads.
+   * Scalar semantic IDs remain ordinary values. A historical file-valued reference
+   * uses the same explicit-grant rule as an Image Block. */
+  function collectMetadataLocators(value, field = '') {
+    if (typeof value === 'string') {
+      const addressField = /^(url|src|href|path|filename|uri|imageurl|sourceurl)$/i.test(field);
+      const fileValue =
+        field === 'value' &&
+        /\.(?:png|jpe?g|gif|svg|webp|pdf|mp[34]|wav|ink)(?:[?#].*)?$/i.test(value);
+      if (value && (addressField || fileValue)) {
+        if (/^https?:\/\//i.test(value)) remote.add(value);
+        else local.add(value);
+      }
+      return;
+    }
+    if (!value || typeof value !== 'object') return;
+    for (const [name, data] of Object.entries(value)) collectMetadataLocators(data, name);
+  }
+  function requireKnownFields(record, keys) {
+    if (Object.keys(record).some((key) => !keys.includes(key)))
+      throw Error('Unqualified provider dependency field');
+  }
+  requireKnownFields(file, [
+    'format',
+    'kind',
+    'schema',
+    'owner',
+    'root',
+    'rev',
+    'blocks',
+    'relations',
+    'standoff',
+  ]);
+  for (const edge of file.relations) {
+    requireKnownFields(edge, ['id', 'kind', 'role', 'subject', 'object', 'order']);
+    requireKnownFields(edge.object, ['owner', 'id']);
+  }
+  for (const block of file.blocks) {
+    requireKnownFields(block, ['id', 'type', 'rev', 'data', 'properties']);
+    const keys = Object.keys(block.data);
+    if (block.type === 'legacy/image@1') {
+      if (keys.some((k) => !['url', 'alt', 'title'].includes(k)))
+        throw Error('Unknown image dependency');
+      const url = block.data.url;
+      if (typeof url !== 'string' || !url) throw Error('Image needs a source');
+      if (/^https?:\/\//i.test(url)) remote.add(url);
+      else local.add(url);
+    } else if (
+      ![types.document, types.text].includes(block.type) ||
+      keys.some((k) => !['text', 'title', 'legacyRootType', 'legacyRootPlacement'].includes(k))
+    )
+      throw Error('Provider asset dependencies are unqualified for ' + block.type);
+    for (const p of block.properties) {
+      if (Object.keys(p).some((key) => !['id', 'type', 'value', 'meta', 'order'].includes(key)))
+        throw Error('Unqualified Block Property payload');
+      collectMetadataLocators(p.value, 'value');
+      collectMetadataLocators(p.meta);
+    }
+    if (block.properties.some((p) => !Object.values(types).includes(p.type)))
+      throw Error('Unknown Block Property dependency');
+  }
+  for (const mark of file.standoff) {
+    if (!understoodHeaders.has(mark.type)) throw Error('Unknown Standoff dependency ' + mark.type);
+    // Provider metadata can itself describe a linked asset. Preserve the locator
+    // and require an independent grant for its bytes, even on otherwise known marks.
+    if (
+      Object.keys(mark).some(
+        (key) => !['id', 'type', 'value', 'meta', 'owner', 'order', 'segments'].includes(key),
+      )
+    )
+      throw Error('Unqualified Standoff payload');
+    for (const segment of mark.segments) {
+      requireKnownFields(segment, ['id', 'block', 'order', 'anchor']);
+      requireKnownFields(segment.anchor, ['kind', 'start', 'end', 'at', 'affinity']);
+    }
+    if (mark.owner) requireKnownFields(mark.owner, ['kind', 'block']);
+    collectMetadataLocators(mark.meta);
+    collectMetadataLocators(mark.value, 'value');
+  }
+  return { local: [...local], remote: [...remote] };
+}

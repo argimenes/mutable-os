@@ -1,0 +1,37 @@
+[
+  {
+    "command": "npm --prefix metamorphosis/chrysalis-i run --silent media -- create $SCRATCH/Collection",
+    "exitCode": 0,
+    "result": "/private$SCRATCH/Collection"
+  },
+  {
+    "command": "npm --prefix metamorphosis/chrysalis-i run --silent media -- inspect $SCRATCH/Letter.ink",
+    "exitCode": 0,
+    "result": "success"
+  },
+  {
+    "command": "npm --prefix metamorphosis/chrysalis-i run --silent media -- convert $SCRATCH/Collection First.ink $SCRATCH/Letter.ink",
+    "exitCode": 0,
+    "result": "success"
+  },
+  {
+    "command": "npm --prefix metamorphosis/chrysalis-i run --silent media -- batch $SCRATCH/Collection $SCRATCH/Letter.ink $SCRATCH/Diary.ink",
+    "exitCode": 0,
+    "result": "success"
+  },
+  {
+    "command": "npm --prefix metamorphosis/chrysalis-i run --silent media -- list $SCRATCH/Collection",
+    "exitCode": 0,
+    "result": "[\n  {\n    \"name\": \"Diary.chrysalis.ink\",\n    \"kind\": \"file\"\n  },\n  {\n    \"name\": \"First.ink\",\n    \"kind\": \"file\"\n  },\n  {\n    \"name\": \"Letter.chrysalis.ink\",\n    \"kind\": \"file\"\n  }\n]"
+  },
+  {
+    "command": "npm --prefix metamorphosis/chrysalis-i run --silent media -- receipts $SCRATCH/Collection",
+    "exitCode": 0,
+    "result": "[]"
+  },
+  {
+    "command": "npm --prefix metamorphosis/chrysalis-i run --silent media -- convert $SCRATCH/Collection First.ink $SCRATCH/Letter.ink",
+    "exitCode": 1,
+    "result": "Document filename already exists"
+  }
+]

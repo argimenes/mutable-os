@@ -142,6 +142,10 @@ A host can build a private edition with `indexSavedBlocks(bytes, registry, write
 
 Each revision-pinned namespace derives its context from the same source bytes as its textual pages. An ancestor edit can affect multiple saved descendants, and a full rebuild constructs a new edition before publication. Older pinned snapshots retain their original values. A mixed set of row generations refuses. The current implementation writes this context in descriptors. Production incremental refresh, storage growth and mixed-workload performance remain part of the storage qualification obligation. [Independent qualification](../../chrysalis-i/test/block-property-persistence.test.mjs)
 
+## Emergence I-A filesystem binding
+
+The host now supplies the local Cabinet, external selection and Adoption boundary. The resolver captures a resident wire image explicitly for transfer. The ordinary conditional file adapter still owns generation validation, installation and Save acknowledgement. An external draft cannot save to its source. [Identity, failure and recovery policy](../../verification/emergence-ia/report.md)
+
 ## Glossary
 
 - [Filesystem directory](../../ontology/glossary.md#term-folder) — A folder containing named filesystem entries.

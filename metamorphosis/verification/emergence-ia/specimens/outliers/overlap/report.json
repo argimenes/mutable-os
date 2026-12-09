@@ -1,0 +1,45 @@
+{
+  "path": "data/siena.json",
+  "sha256": "8a474548e269b98b6f768d0b3b6dde880c1766aca8002cd36174df00477178b2",
+  "format": "nested DTO",
+  "version": null,
+  "encoding": "plain or unspecified",
+  "counts": {
+    "block": {
+      "main-list-block": 1,
+      "standoff-editor-block": 19
+    },
+    "blockProperty": {
+      "block/alignment/left ": 14,
+      "block/font/size/h4": 2,
+      "block/alignment/center": 3,
+      "block/font/size/h2": 1
+    },
+    "standoff": {
+      "unknown": 426,
+      "style/bold": 15,
+      "line-break": 39,
+      "style/italics": 81,
+      "codex/entity-reference": 20,
+      "heading": 3
+    },
+    "relationship": {
+      "nested child": 19
+    },
+    "inline": {},
+    "feature": {}
+  },
+  "assets": [],
+  "issues": [],
+  "blockCount": 20,
+  "textScalars": 2065,
+  "longestBlock": 564,
+  "maxDepth": 1,
+  "maxOverlap": 56,
+  "density": 0.28281,
+  "status": "protected",
+  "reason": "Unrecognised Document format",
+  "roundTrip": "Protected at admission; original retained byte for byte.",
+  "missingLocalDependencies": [],
+  "unresolvedSemanticTargetOccurrences": 20
+}

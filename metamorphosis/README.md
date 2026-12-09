@@ -1,6 +1,6 @@
 # Project Metamorphosis
 
-**Current milestone · Final Chrysalis consolidation, 9 December 2026.** Review the implementation, qualification and independent reading. The next milestone brings Cabinet, the existing Desktop, basic Flint and real Mutable media together. [Delivery report](verification/final-chrysalis/report.md) · [Qualification](verification/final-chrysalis/qualification.md) · [Emergence I roadmap](specifications/chrysalis-i/roadmap.md) · [Computational coherence atlas](atlas/computational-coherence.md)
+**Current milestone · Emergence I-A, 9 December 2026.** Final Chrysalis is the accepted baseline. Cabinet and Media Integration delivers the host, verified Adoption, the Media Census and editable native Michelangelo and Landucci witnesses. [Review and specimens](verification/emergence-ia/report.md) · [Qualification and I-B readiness](verification/emergence-ia/qualification.md) · [Authoritative roadmap](specifications/chrysalis-i/roadmap.md)
 
 **Earlier foundational assurance.** The architect accepted the foundation and authorised I5 construction. [Design assurance report](verification/design-assurance/report.md) · [Engineering standard](constitution/human-legibility.md)
 

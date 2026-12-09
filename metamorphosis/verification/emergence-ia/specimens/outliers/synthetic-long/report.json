@@ -1,0 +1,46 @@
+{
+  "path": "artifacts/cell-qualification/100000-20-resident-address-control-large/fixture.ink",
+  "sha256": "db7f122b796e3322913a0ac7af520433c118ac974f62f8c3232ec00ba69f892e",
+  "format": "portable",
+  "version": 1,
+  "encoding": "codex-authored-value-v1",
+  "counts": {
+    "block": {
+      "standoff-editor-block": 8,
+      "main-list-block": 1
+    },
+    "blockProperty": {},
+    "standoff": {
+      "style/bold": 4,
+      "style/italics": 4,
+      "style/rectangle": 4,
+      "codex/entity-reference": 4,
+      "qualification/opaque": 4
+    },
+    "relationship": {
+      "children/owned/local": 8
+    },
+    "inline": {
+      "text": 8
+    },
+    "feature": {
+      "Block field children": 9,
+      "authored metadata": 1,
+      "Block field relations": 8,
+      "Block field inline": 8
+    }
+  },
+  "assets": [],
+  "issues": [],
+  "blockCount": 9,
+  "textScalars": 100147,
+  "longestBlock": 100000,
+  "maxDepth": 1,
+  "maxOverlap": 1,
+  "density": 0.0002,
+  "status": "protected",
+  "reason": "Unsupported root properties field metadata",
+  "roundTrip": "Protected at admission; original retained byte for byte.",
+  "missingLocalDependencies": [],
+  "unresolvedSemanticTargetOccurrences": 4
+}

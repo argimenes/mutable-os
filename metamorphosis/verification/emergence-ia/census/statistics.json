@@ -1,0 +1,41 @@
+{
+  "allCandidatePaths": 12257,
+  "documentPaths": 5141,
+  "providerAndFeatureRows": 243,
+  "assets": {
+    "relative absent": 178,
+    "embedded": 27,
+    "remote": 274,
+    "absolute or other scheme": 145,
+    "relative present": 102
+  },
+  "parseFailures": 19,
+  "recordWarnings": 2755,
+  "missingPropertyIDs": 549,
+  "companionFormats": {
+    "media or companion": 5113,
+    "other JSON object": 1728,
+    "other JSON": 243,
+    "fragmented": 3,
+    "large-control": 1,
+    "large-sparse": 1,
+    "large": 1,
+    "sequential": 1,
+    "mutable-document": 2,
+    "speedy-workspace": 1,
+    "mutable-scrollspace": 3
+  },
+  "observedGroups": {
+    "asset": 4,
+    "block": 55,
+    "blockProperty": 50,
+    "feature": 8,
+    "inline": 2,
+    "relationship": 17,
+    "standoff": 107
+  },
+  "encodings": {
+    "codex-authored-value-v1": 2634,
+    "plain or unspecified": 2507
+  }
+}

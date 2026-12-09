@@ -1,0 +1,61 @@
+{
+  "result": {
+    "rawSamples": {
+      "sync": [
+        88.40000009536743,
+        63.200000047683716
+      ],
+      "settled": [
+        89.10000002384186,
+        63.299999952316284
+      ],
+      "frames": [
+        115.70000004768372,
+        101.29999995231628
+      ],
+      "queued": [
+        0.6999999284744263,
+        0.09999990463256836
+      ]
+    },
+    "argumentWork": null,
+    "diagramWork": null,
+    "graphWork": null,
+    "lerOpen": false,
+    "lerReads": 0,
+    "lerSearches": 0,
+    "webViews": 0,
+    "workerStarts": 0,
+    "academicViews": 0,
+    "serviceRequests": 0,
+    "pointerSpotlight": false,
+    "caretMode": "normal",
+    "characters": 2705,
+    "paragraphs": 12,
+    "sync": {
+      "median": 88.40000009536743,
+      "p95": 88.40000009536743,
+      "max": 88.40000009536743
+    },
+    "settled": {
+      "median": 89.10000002384186,
+      "p95": 89.10000002384186,
+      "max": 89.10000002384186
+    },
+    "queuedCaret": {
+      "median": 0.6999999284744263,
+      "p95": 0.6999999284744263,
+      "max": 0.6999999284744263
+    },
+    "frame": {
+      "median": 115.70000004768372,
+      "p95": 115.70000004768372,
+      "max": 115.70000004768372
+    },
+    "snapshots": 0,
+    "statusReads": 0,
+    "vaultRows": 0,
+    "restored": true
+  },
+  "hottest": []
+}

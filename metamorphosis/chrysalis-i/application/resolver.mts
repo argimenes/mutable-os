@@ -95,7 +95,11 @@ export function createResolver({
 
   /** Live actor policy for one action on one target. Omission permits local access. */
   authorize?: LeaseCommandServices['authorize'];
-}): Resolver {
+}): Resolver & {
+  /** Capture a live slot at an explicit host Adoption boundary. Includes current edits;
+   * grants neither write authority nor a save acknowledgement to the old binding. */
+  captureForAdoption(key: string): string;
+} {
   // Both indices point to the same slot. File identity is reserved before I/O, semantic
   // ownership only after admission. They are removed together on the final pin release.
   const slotsByFile = new Map<string, ResidentSlot>();
@@ -231,9 +235,14 @@ export function createResolver({
       }
     }
   }
-  return Object.freeze<Resolver>({
+  return Object.freeze({
+    captureForAdoption(key: string) {
+      const wire = slotsByFile.get(key)?.resident?.wire;
+      requireValue(wire, 'Adoption requires a resident source');
+      return wire.capture().bytes;
+    },
     open: acquireLease,
-    create: (key, options = {}) =>
+    create: (key: string, options: NonNullable<Parameters<Resolver['create']>[1]> = {}) =>
       acquireLease(key, { ...options, seed: options.seed ?? newDocument(undefined, options.text) }),
   });
 }

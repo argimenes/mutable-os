@@ -1,0 +1,273 @@
+{
+  "browser": "158.0.8127.108",
+  "node": "v22.12.0",
+  "geometry": [
+    {
+      "mountId": "first",
+      "compared": 8,
+      "caps": 16,
+      "points": 3,
+      "wrapped": 4,
+      "clipped": 0,
+      "bidi": 1
+    },
+    {
+      "mountId": "second",
+      "compared": 8,
+      "caps": 16,
+      "points": 3,
+      "wrapped": 3,
+      "clipped": 0,
+      "bidi": 1
+    },
+    {
+      "mountId": "excerpt",
+      "compared": 7,
+      "caps": 11,
+      "points": 1,
+      "wrapped": 3,
+      "clipped": 3,
+      "bidi": 1
+    },
+    {
+      "mountId": "other",
+      "compared": 1,
+      "caps": 2,
+      "points": 0,
+      "wrapped": 0,
+      "clipped": 0,
+      "bidi": 0
+    },
+    {
+      "mountId": "empty",
+      "compared": 0,
+      "caps": 0,
+      "points": 1,
+      "wrapped": 0,
+      "clipped": 0,
+      "bidi": 0
+    }
+  ],
+  "temporal": {
+    "phaseTrace": [
+      "layout",
+      "measure",
+      "paint"
+    ],
+    "nativeRequestsForFirstBurst": 1,
+    "firstBurst": {
+      "reactionsSubmitted": 35,
+      "reactionsCoalesced": 29,
+      "reactionsExecuted": 4,
+      "reactionsCancelled": 2,
+      "framesScheduled": 1,
+      "framesFlushed": 1,
+      "layoutOperations": 2,
+      "measureOperations": 1,
+      "paintOperations": 1,
+      "deferredToNextCadence": 0,
+      "synchronousReconciliations": 0,
+      "failedReactions": 1,
+      "pending": 0
+    },
+    "reentrancy": [
+      [
+        "prepare",
+        "layout",
+        1
+      ],
+      [
+        "measure",
+        "measure",
+        1
+      ],
+      [
+        "paint",
+        "paint",
+        1
+      ],
+      [
+        "late-layout",
+        "layout",
+        2
+      ],
+      [
+        "late-paint",
+        "paint",
+        2
+      ]
+    ],
+    "semanticBurst": {
+      "minimap": {
+        "notifications": 1,
+        "paints": 1,
+        "segmentsRead": 2,
+        "visibleSegments": 0
+      },
+      "readout": {
+        "sourceEvents": 3,
+        "geometryEvents": 1,
+        "paints": 1,
+        "revision": 3,
+        "generation": 1
+      },
+      "frames": {
+        "reactionsSubmitted": 11,
+        "reactionsCoalesced": 3,
+        "reactionsExecuted": 8,
+        "reactionsCancelled": 0,
+        "framesScheduled": 1,
+        "framesFlushed": 1,
+        "layoutOperations": 2,
+        "measureOperations": 2,
+        "paintOperations": 4,
+        "deferredToNextCadence": 0,
+        "synchronousReconciliations": 0,
+        "failedReactions": 0,
+        "pending": 0
+      }
+    },
+    "lateStyles": [
+      {
+        "phase": "measure",
+        "winner": 23,
+        "provenance": "occurrence",
+        "style": "18px",
+        "slice": "pending",
+        "after": "23px",
+        "staleDeliveries": 0
+      },
+      {
+        "phase": "paint",
+        "winner": 27,
+        "provenance": "occurrence",
+        "style": "23px",
+        "slice": "pending",
+        "after": "27px",
+        "staleDeliveries": 0
+      }
+    ],
+    "retirementObserved": true,
+    "independentDisposal": true
+  },
+  "lifetimes": {
+    "rendererFailures": 1,
+    "callbacks": 3,
+    "shared": {
+      "measurementPasses": 1,
+      "misses": 1,
+      "hits": 1,
+      "rendererUpdates": 2
+    },
+    "retiredSegmentRestored": true,
+    "staleDrawingRefused": true,
+    "queuedFrameCancelled": true,
+    "closedDuringPublication": true,
+    "otherSavedOccurrenceRetained": true
+  },
+  "localInsert": {
+    "unrelatedBlocks": [
+      0,
+      256
+    ],
+    "first": {
+      "invalidations": 2,
+      "framesScheduled": 1,
+      "framesFlushed": 1,
+      "measurementPasses": 1,
+      "layoutReads": 64,
+      "cacheHits": 2,
+      "cacheMisses": 11,
+      "fragmentsMeasured": 30,
+      "geometryDeltas": 13,
+      "laneClaims": 36,
+      "demandVisits": 13,
+      "gutterWrites": 0,
+      "rendererUpdates": 13,
+      "rendererFailures": 0,
+      "svgCreated": 0,
+      "svgUpdated": 13,
+      "svgRemoved": 0
+    },
+    "second": {
+      "invalidations": 2,
+      "framesScheduled": 1,
+      "framesFlushed": 1,
+      "measurementPasses": 1,
+      "layoutReads": 64,
+      "cacheHits": 2,
+      "cacheMisses": 11,
+      "fragmentsMeasured": 26,
+      "geometryDeltas": 13,
+      "laneClaims": 38,
+      "demandVisits": 13,
+      "gutterWrites": 0,
+      "rendererUpdates": 13,
+      "rendererFailures": 0,
+      "svgCreated": 0,
+      "svgUpdated": 38,
+      "svgRemoved": 6
+    }
+  },
+  "paintOnly": {
+    "invalidations": 1,
+    "framesScheduled": 1,
+    "framesFlushed": 1,
+    "measurementPasses": 0,
+    "layoutReads": 0,
+    "cacheHits": 0,
+    "cacheMisses": 0,
+    "fragmentsMeasured": 0,
+    "geometryDeltas": 0,
+    "laneClaims": 0,
+    "demandVisits": 0,
+    "gutterWrites": 0,
+    "rendererUpdates": 1,
+    "rendererFailures": 0,
+    "svgCreated": 0,
+    "svgUpdated": 5,
+    "svgRemoved": 0
+  },
+  "resize": {
+    "invalidations": 5,
+    "framesScheduled": 2,
+    "framesFlushed": 2,
+    "measurementPasses": 2,
+    "layoutReads": 128,
+    "cacheHits": 4,
+    "cacheMisses": 22,
+    "fragmentsMeasured": 84,
+    "geometryDeltas": 13,
+    "laneClaims": 64,
+    "demandVisits": 26,
+    "gutterWrites": 0,
+    "rendererUpdates": 13,
+    "rendererFailures": 0,
+    "svgCreated": 22,
+    "svgUpdated": 42,
+    "svgRemoved": 2
+  },
+  "transformed": {
+    "invalidations": 0,
+    "framesScheduled": 0,
+    "framesFlushed": 0,
+    "measurementPasses": 0,
+    "layoutReads": 0,
+    "cacheHits": 0,
+    "cacheMisses": 0,
+    "fragmentsMeasured": 0,
+    "geometryDeltas": 0,
+    "laneClaims": 0,
+    "demandVisits": 0,
+    "gutterWrites": 0,
+    "rendererUpdates": 0,
+    "rendererFailures": 0,
+    "svgCreated": 0,
+    "svgUpdated": 0,
+    "svgRemoved": 0
+  },
+  "detached": {
+    "edition": 9,
+    "keyedReads": 12
+  }
+}

@@ -1,0 +1,372 @@
+{
+  "source": "vaults/imported/documents/luca-landucci_diary/1515-11-30-[6b33649b].ink",
+  "sourceSha256": "48f68cda533eb8340e7b72fa07e812e98c3f6bb31a821dafba8896eb944680ee",
+  "convertedSha256": "322e8ea6391347aee90ce9148364449408d730fff5bb48a11699f21570cac505",
+  "editedSha256": "40a510822dea6c12396f89cad935969015c1516d340a9d1dc7ba120ee1c01d40",
+  "fidelity": {
+    "textScalars": 12625,
+    "orderedChildren": 199,
+    "points": 11,
+    "ranges": 141
+  },
+  "conversion": {
+    "status": "editable",
+    "format": "mutable-document",
+    "version": 1,
+    "anchors": {
+      "range": 141,
+      "point": 11
+    },
+    "scalars": 12625,
+    "rules": [
+      "Preserve owner, Block and placement IDs and ordered content edges.",
+      "Join adjacent plain authored text atoms without Unicode or whitespace normalisation.",
+      "Translate inclusive scalar Cells to half-open native segments. Preserve point affinity and source flags.",
+      "Preserve Property ID, payload, metadata and appearance order. Keep optional cached excerpts as historical metadata."
+    ],
+    "unresolvedReferences": [
+      {
+        "property": "cc91bac5-c12e-4c1b-befa-323e8349ca6c",
+        "type": "codex/entity-reference",
+        "target": "671ee7e7-ae1b-4a5a-9591-b40203d5108f"
+      },
+      {
+        "property": "0ab0bfb5-4d62-42e1-98c6-d78113fd31f0",
+        "type": "codex/entity-reference",
+        "target": "b376eddb-66e0-4c3d-b72f-555ff875bd37"
+      },
+      {
+        "property": "468800b8-2ec5-4209-a3cd-6d17c64c48aa",
+        "type": "codex/entity-reference",
+        "target": "bb907e64-e09c-41dc-921b-ddcd07655c05"
+      },
+      {
+        "property": "3e54afed-0752-4763-9bd0-b3440652d8fc",
+        "type": "codex/entity-reference",
+        "target": "2cb89915-8a5c-4669-a80c-bad5bad21c11"
+      },
+      {
+        "property": "1cc9b1a2-5c43-4cdc-98fd-0a7cf3a027c1",
+        "type": "codex/entity-reference",
+        "target": "7e7b9bed-db2e-4342-b37a-f4b34d65668b"
+      },
+      {
+        "property": "86f8eabd-382f-4269-b0de-d5c3db8749a6",
+        "type": "codex/entity-reference",
+        "target": "905c5300-8753-4668-86d4-91a0a355ee23"
+      },
+      {
+        "property": "23574acd-2cd4-411a-9d39-d7907a5ab4e7",
+        "type": "codex/entity-reference",
+        "target": "adb19f53-7984-42c1-b380-592b99bb5654"
+      },
+      {
+        "property": "d58230fa-65a6-42a1-8cdf-1fd2cd419965",
+        "type": "codex/entity-reference",
+        "target": "6c53d90c-0a74-4480-a447-cf14c3ea34e4"
+      },
+      {
+        "property": "4cd2caf0-fd68-49e0-97c1-1a53894dc2dc",
+        "type": "codex/entity-reference",
+        "target": "2f433653-ed44-4bd1-a015-1b4f47c0ead1"
+      },
+      {
+        "property": "394854ff-68ca-4286-982c-9cdd043e3273",
+        "type": "codex/entity-reference",
+        "target": "e7e25450-c79a-4fda-ac86-f59bfa2248f1"
+      },
+      {
+        "property": "c29c0bc3-e65c-4804-b685-999f8c833fca",
+        "type": "codex/entity-reference",
+        "target": "210b0d03-8fb4-410f-9ef3-f1df39e4918f"
+      },
+      {
+        "property": "8a55fe3c-6416-47e1-955b-c070cc784f72",
+        "type": "codex/entity-reference",
+        "target": "5d9cbd12-a35b-4b1c-9130-36c6786145b2"
+      },
+      {
+        "property": "1c68b881-a496-4865-8323-aa892667a871",
+        "type": "codex/entity-reference",
+        "target": "5ebc3f85-972f-4eea-81ba-b44c39dde0ad"
+      },
+      {
+        "property": "3bbc21dc-546d-4e04-b4eb-0bfb3efebb86",
+        "type": "codex/entity-reference",
+        "target": "dd1982d9-b1a5-4429-af68-92d184193bbf"
+      },
+      {
+        "property": "69eb1a05-7bba-4417-975f-76f434ac930f",
+        "type": "codex/entity-reference",
+        "target": "ad074854-8d72-4b44-867b-49e5dec29dff"
+      },
+      {
+        "property": "f3db21e7-2c95-4283-9699-da607e76e046",
+        "type": "codex/entity-reference",
+        "target": "679aa917-f5c8-46f4-afce-119eefc9063c"
+      },
+      {
+        "property": "49e4a4ef-30ad-485b-8400-3ebf796a8818",
+        "type": "codex/entity-reference",
+        "target": "50c43b06-ab4e-4579-a2a4-9979ad124617"
+      },
+      {
+        "property": "7b5429f2-1d80-4493-9716-92a6dfa5a964",
+        "type": "codex/entity-reference",
+        "target": "501a8a32-2c8a-4934-9060-8c7e36339f0f"
+      },
+      {
+        "property": "5c23bfda-5332-48ed-9ff8-ea4bd48435f0",
+        "type": "codex/entity-reference",
+        "target": "7e7b9bed-db2e-4342-b37a-f4b34d65668b"
+      },
+      {
+        "property": "9c8e45fb-9af0-4d68-b6fc-7ee2d8b7a2ac",
+        "type": "codex/entity-reference",
+        "target": "bb907e64-e09c-41dc-921b-ddcd07655c05"
+      },
+      {
+        "property": "2f5cdc06-2efb-4133-a5ae-dcfb57705633",
+        "type": "codex/entity-reference",
+        "target": "c985f489-7eee-4ce3-8e8a-18ff9ca0ec9b"
+      },
+      {
+        "property": "5bc631a6-62f6-47ff-ac8d-21bc7ffc3d22",
+        "type": "codex/entity-reference",
+        "target": "cf16e4e9-e2ac-411d-ab19-b54b8de9b360"
+      },
+      {
+        "property": "cb459ab7-ea9c-4368-a3c3-f55419938fe4",
+        "type": "codex/entity-reference",
+        "target": "a22f7431-30cd-4186-88ec-a00d983e5729"
+      },
+      {
+        "property": "45c98881-8315-42d8-b794-99540c82b196",
+        "type": "codex/entity-reference",
+        "target": "501a8a32-2c8a-4934-9060-8c7e36339f0f"
+      },
+      {
+        "property": "29572bb8-0331-498e-89ab-e2353f6d14e6",
+        "type": "codex/entity-reference",
+        "target": "501a8a32-2c8a-4934-9060-8c7e36339f0f"
+      },
+      {
+        "property": "3c78b3fa-48c2-4704-af5c-1ba845ec623b",
+        "type": "codex/entity-reference",
+        "target": "fb9c5aa5-cb4e-4316-8a34-7c24a2dca7e1"
+      },
+      {
+        "property": "fe1dc7a8-3c66-41d7-a914-ca2d6008c636",
+        "type": "codex/entity-reference",
+        "target": "7e7b9bed-db2e-4342-b37a-f4b34d65668b"
+      },
+      {
+        "property": "762369ef-17aa-4c68-9ff7-2fed9791a296",
+        "type": "codex/entity-reference",
+        "target": "668ab34c-d830-4526-a486-55ad043281b0"
+      },
+      {
+        "property": "ad2283a5-ec42-44d6-a228-ea3408fb122d",
+        "type": "codex/entity-reference",
+        "target": "04f7422c-9393-4d54-8f93-5ae20e3f179d"
+      },
+      {
+        "property": "106b01b9-3384-4747-a4bb-2c768a210a56",
+        "type": "codex/entity-reference",
+        "target": "04f7422c-9393-4d54-8f93-5ae20e3f179d"
+      },
+      {
+        "property": "76218bf9-f708-4360-a3a7-2435e3c54305",
+        "type": "codex/entity-reference",
+        "target": "210b0d03-8fb4-410f-9ef3-f1df39e4918f"
+      },
+      {
+        "property": "996189f3-e0cf-4b28-8773-4817d3b5f281",
+        "type": "codex/entity-reference",
+        "target": "0b57584b-a2e1-434d-aa1f-577d6f6d5d71"
+      },
+      {
+        "property": "f83707a9-6670-4fab-97cf-63a2a6f1bd04",
+        "type": "codex/entity-reference",
+        "target": "de8f59c9-8935-4b66-b5ae-3956379b4610"
+      },
+      {
+        "property": "813e8ca4-ce84-40ad-8b9c-98c1f9366632",
+        "type": "codex/entity-reference",
+        "target": "65c5bdb7-35de-488e-8bf1-297603c1544f"
+      },
+      {
+        "property": "3ae1e420-d74c-4a50-a9fd-9e2cf1d6af4c",
+        "type": "codex/entity-reference",
+        "target": "905c5300-8753-4668-86d4-91a0a355ee23"
+      },
+      {
+        "property": "ae2d0266-ea52-4285-b674-532795a1ec00",
+        "type": "codex/entity-reference",
+        "target": "443ae320-3247-45f2-a2d4-5f74c0498185"
+      },
+      {
+        "property": "7a09189a-d2f1-414b-b336-277ec9e1cfc1",
+        "type": "codex/entity-reference",
+        "target": "2a3e32ed-ecb8-44e0-89e0-33382b7c7fb0"
+      },
+      {
+        "property": "5d4175d0-962c-42cb-9c9d-55cca90f13f0",
+        "type": "codex/entity-reference",
+        "target": "a3fed3ec-1814-4027-a2d5-ac598b2fcb6f"
+      },
+      {
+        "property": "aa204edd-6834-421e-92a1-c93e2c36892e",
+        "type": "codex/entity-reference",
+        "target": "671ee7e7-ae1b-4a5a-9591-b40203d5108f"
+      },
+      {
+        "property": "14a4c294-1f37-4cd3-afeb-c3a46e054ed0",
+        "type": "codex/entity-reference",
+        "target": "c40c3fba-2236-4df0-a43e-22bf23f9f6f8"
+      },
+      {
+        "property": "f1a14e1a-5c5e-44b0-b39c-758576b009d5",
+        "type": "codex/entity-reference",
+        "target": "aeeb6fa8-a9d8-4b47-a02c-0a231de3b52f"
+      },
+      {
+        "property": "6a01ec90-7d9b-4a02-813f-f45010e3dad2",
+        "type": "codex/time-reference",
+        "target": "2ce8e34b-7745-4694-a01d-aaad514c130a"
+      },
+      {
+        "property": "66742801-c278-4236-943b-4d991fc5e28e",
+        "type": "codex/entity-reference",
+        "target": "170eb4b3-d152-4fa2-88e8-c58372d61459"
+      },
+      {
+        "property": "2b13c86d-6e18-4f47-88be-09243e998493",
+        "type": "codex/entity-reference",
+        "target": "076869c8-8709-47e7-bbd8-8ed9a64058dd"
+      },
+      {
+        "property": "4910782a-3886-487c-805b-ccf6b098dce4",
+        "type": "codex/document-reference",
+        "target": "3c06aa33-3cfd-422c-b7b4-a9959422c8f1"
+      },
+      {
+        "property": "dac72d25-9df5-4f8e-b9ac-e52bd64a53ef",
+        "type": "codex/entity-reference",
+        "target": "671ee7e7-ae1b-4a5a-9591-b40203d5108f"
+      },
+      {
+        "property": "1c6ac2a1-a642-46d2-b7e6-4e31cc354780",
+        "type": "codex/entity-reference",
+        "target": "970de9dd-40b2-4fbb-a8b5-aaf08f24a537"
+      },
+      {
+        "property": "34ae6052-cc0b-4464-8843-efbbb7cd741a",
+        "type": "codex/entity-reference",
+        "target": "adb19f53-7984-42c1-b380-592b99bb5654"
+      },
+      {
+        "property": "a8e0a71e-b0c6-45ff-bd1a-4a3815877593",
+        "type": "codex/entity-reference",
+        "target": "905c5300-8753-4668-86d4-91a0a355ee23"
+      },
+      {
+        "property": "69e5506f-46e3-45ed-b815-ed4eca2bd542",
+        "type": "codex/entity-reference",
+        "target": "671ee7e7-ae1b-4a5a-9591-b40203d5108f"
+      },
+      {
+        "property": "41fe4585-caf2-4992-b96e-ee5ffc811adc",
+        "type": "codex/entity-reference",
+        "target": "5ebc3f85-972f-4eea-81ba-b44c39dde0ad"
+      },
+      {
+        "property": "7d6004f5-ac8c-40fe-837c-a13e4fedb292",
+        "type": "codex/entity-reference",
+        "target": "ee6bf7eb-d038-4d0b-b5a0-4cc77d24539f"
+      },
+      {
+        "property": "a2c240ca-8cdd-4d2d-8dbc-a0071c5d7206",
+        "type": "codex/entity-reference",
+        "target": "a28a4d9b-fa03-4f21-a335-cb96d907d8ba"
+      },
+      {
+        "property": "d78a977e-391b-42f0-a360-65137b6dd421",
+        "type": "codex/entity-reference",
+        "target": "c40c3fba-2236-4df0-a43e-22bf23f9f6f8"
+      },
+      {
+        "property": "210fe294-9d73-43b8-b9a4-ae2dd4f3f0d0",
+        "type": "codex/entity-reference",
+        "target": "bb907e64-e09c-41dc-921b-ddcd07655c05"
+      },
+      {
+        "property": "aa874b8d-bd5a-4f7d-b0d7-b49347faabf6",
+        "type": "codex/entity-reference",
+        "target": "adb19f53-7984-42c1-b380-592b99bb5654"
+      },
+      {
+        "property": "de721c90-b484-40f5-af9b-f37bd364f9e9",
+        "type": "codex/entity-reference",
+        "target": "d99fbe1c-14c0-4d70-8d4b-bd3c529a28ab"
+      },
+      {
+        "property": "3400e0b2-fa10-4be1-9975-91c66a1a5604",
+        "type": "codex/entity-reference",
+        "target": "a28a4d9b-fa03-4f21-a335-cb96d907d8ba"
+      },
+      {
+        "property": "c9bc6174-7458-4756-8146-0cd258a1b8ee",
+        "type": "codex/entity-reference",
+        "target": "a62ef680-39d1-4422-9ee0-aefd64aacedd"
+      },
+      {
+        "property": "7d8df003-2a05-4fc3-84b9-119768fc1d0e",
+        "type": "codex/entity-reference",
+        "target": "f2b9417a-647d-40e4-a1e7-eebd4e03e0f0"
+      },
+      {
+        "property": "ef404a72-c84a-4a0c-8279-1d7903c5b211",
+        "type": "codex/entity-reference",
+        "target": "e68fed77-5acf-4d57-aeb6-d646f36b9a2b"
+      },
+      {
+        "property": "70751158-4fa7-4b16-bc56-2aa5e07c981e",
+        "type": "codex/entity-reference",
+        "target": "17efc802-baac-4b80-a4ee-1138c1dd6bb9"
+      },
+      {
+        "property": "f53088b5-90a7-4799-98ae-fe7d8f4dbfab",
+        "type": "codex/entity-reference",
+        "target": "671ee7e7-ae1b-4a5a-9591-b40203d5108f"
+      },
+      {
+        "property": "6b6ab334-b922-4f8d-b7fd-cc2f308c6f72",
+        "type": "codex/entity-reference",
+        "target": "d59eb2cf-a3ed-4f04-8f75-1a2bfd70e257"
+      }
+    ],
+    "unrenderedTypes": [
+      "codex/document-reference",
+      "codex/entity-reference",
+      "codex/time-reference",
+      "hyphen",
+      "language",
+      "manuscript/line",
+      "style/superscript"
+    ],
+    "missingAssets": [],
+    "assetVerification": "Filesystem availability is checked only on explicit Adoption of selected dependencies.",
+    "uncertainties": [],
+    "losses": []
+  },
+  "workflow": {
+    "chrome": "158.0.8127.108",
+    "editedBlock": "abfc43cb-c95b-41bc-b1f2-764ae57e82a8",
+    "action": "Insert supplementary scalar U+1D11E at gap zero; undo, redo, manual Save, close and reopen in a fresh page",
+    "verifiedEveryEditedHeader": true,
+    "sourceUnmodified": true
+  },
+  "assets": "No file dependencies on these two witnesses. Semantic target IDs preserved without knowledge lookup.",
+  "visual": "Native text and registered italic/bold runs. Semantic badges, scholarly markers and original Flint layout remain unrendered."
+}

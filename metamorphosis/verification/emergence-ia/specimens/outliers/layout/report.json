@@ -1,0 +1,91 @@
+{
+  "path": "data/image-right-left.json",
+  "sha256": "bdbf5aec8a03e8548a3db2590e5462adb233f904a6e918dafee60fb4d748d67d",
+  "format": "nested DTO",
+  "version": null,
+  "encoding": "plain or unspecified",
+  "counts": {
+    "block": {
+      "main-list-block": 1,
+      "grid-block": 5,
+      "grid-row-block": 6,
+      "grid-cell-block": 14,
+      "standoff-editor-block": 34,
+      "iframe-block": 1,
+      "tab-row-block": 1,
+      "tab-block": 3,
+      "image-block": 5,
+      "indented-list-block": 5,
+      "right-margin-block": 2,
+      "left-margin-block": 1
+    },
+    "blockProperty": {
+      "block/alignment/left": 22,
+      "block/alignment/centre": 1,
+      "block/marginalia/right": 9,
+      "block/blue-and-white": 1,
+      "block/alignment/right": 1,
+      "block/font-size/three-quarters": 3,
+      "block/marginalia/left": 5
+    },
+    "standoff": {
+      "animation/clock": 1,
+      "style/italics": 2,
+      "style/bold": 2,
+      "animation/spinner": 1,
+      "codex/entity-reference": 1,
+      "codex/block-reference": 1
+    },
+    "relationship": {
+      "nested child": 74,
+      "relation/rightMargin": 2,
+      "relation/leftMargin": 1
+    },
+    "inline": {},
+    "feature": {}
+  },
+  "assets": [
+    {
+      "field": "url",
+      "kind": "remote",
+      "locator": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg/440px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg"
+    },
+    {
+      "field": "url",
+      "kind": "remote",
+      "locator": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg/440px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg"
+    },
+    {
+      "field": "url",
+      "kind": "remote",
+      "locator": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg/440px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg"
+    },
+    {
+      "field": "url",
+      "kind": "remote",
+      "locator": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg/440px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg"
+    },
+    {
+      "field": "url",
+      "kind": "remote",
+      "locator": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Leonardo_da_Vinci_%281452-1519%29_-_The_Last_Supper_%281495-1498%29.jpg/1024px-Leonardo_da_Vinci_%281452-1519%29_-_The_Last_Supper_%281495-1498%29.jpg"
+    },
+    {
+      "field": "url",
+      "kind": "remote",
+      "locator": "https://en.wikipedia.org/wiki/Leonardo_da_Vinci"
+    }
+  ],
+  "issues": [],
+  "blockCount": 78,
+  "textScalars": 523,
+  "longestBlock": 54,
+  "maxDepth": 16,
+  "maxOverlap": 5,
+  "density": 0.0153,
+  "status": "protected",
+  "reason": "Unrecognised Document format",
+  "roundTrip": "Protected at admission; original retained byte for byte.",
+  "missingLocalDependencies": [],
+  "unresolvedSemanticTargetOccurrences": 2
+}

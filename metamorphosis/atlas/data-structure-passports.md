@@ -376,6 +376,10 @@ A scope owns its live children and pending keys. Failure or disposal closes its 
 
 [Shared directory](../chrysalis-i/html/range-demand-directory.ts) · [Owner and subscription boundaries](computational-coherence.md) · [Independent traces](../verification/final-chrysalis/legibility.md)
 
+## Emergence I-A · filesystem residency and publication
+
+The host owns separate indices for roots, selection tokens, external drafts and destination reservations. One Cabinet resolver owns resident slots by ordinary file key and a second index by semantic owner. A switch changes the host’s active pointer. An accepted save retains its original slot and storage token. Private receipts on disk contain only the destination key, its expected digest and staged asset keys/digests. On recovery, byte equality verifies a completed publication and inode equality identifies which unpublished links can be removed. No typing callback reads these indices or the filesystem. [Ownership and failure breakpoints](../verification/emergence-ia/report.md) · [Bounded work and independent review](../verification/emergence-ia/qualification.md)
+
 ## Glossary
 
 - [Nexus](../ontology/glossary.md#term-nexus) — An operation whose simplicity, correctness or cost disproportionately affects surrounding code.

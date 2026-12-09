@@ -1,0 +1,24 @@
+[
+  {
+    "source": "vaults/imported/documents/michelangelo-letters/1524-01-[dede44d6].ink",
+    "orderedChildren": 12,
+    "scalars": 6232,
+    "points": 3,
+    "ranges": 252,
+    "checkedProperties": 255,
+    "editUndoRedo": true,
+    "coldReopen": true,
+    "retiredEditor": true
+  },
+  {
+    "source": "vaults/imported/documents/luca-landucci_diary/1515-11-30-[6b33649b].ink",
+    "orderedChildren": 199,
+    "scalars": 12625,
+    "points": 11,
+    "ranges": 141,
+    "checkedProperties": 152,
+    "editUndoRedo": true,
+    "coldReopen": true,
+    "retiredEditor": true
+  }
+]

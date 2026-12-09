@@ -56,7 +56,7 @@ function normaliseDecimalForComparison(text: string) {
 }
 /** Reject lexical information the parsed object can no longer reveal: repeated keys
  * and numeric spellings that would change value on a round trip through a JS number. */
-function requireLosslessJson(bytes: string) {
+export function requireLosslessJson(bytes: string) {
   const objectKeyStack: Set<string>[] = [];
   visit(bytes, {
     onObjectBegin() {

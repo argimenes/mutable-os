@@ -1,0 +1,7 @@
+(node:85777) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+  'Other paths': { editable: 5, protected: 2874 },
+  Landucci: { editable: 489, protected: 1537 },
+  Michelangelo: { editable: 50, protected: 186 }
+}
