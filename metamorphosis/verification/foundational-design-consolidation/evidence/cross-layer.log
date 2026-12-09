@@ -1,0 +1,3 @@
+(node:45441) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"boundedReads":[[0,256],[512,516],[0,256]],"editorCloses":1,"finalProjectionLength":0,"savedRevision":3,"coldBlocks":["doc","caption"]}

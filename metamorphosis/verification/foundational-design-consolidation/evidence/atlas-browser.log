@@ -1,0 +1,9 @@
+
+> metamorphosis-atlas-viewer@1.0.0 test:browser
+> npm run build && node test/browser.mjs
+
+
+> metamorphosis-atlas-viewer@1.0.0 build
+> node build.mjs
+
+Browser checks passed for the local workspace, hierarchy, maturity, full-text search, preview, both source repositories, split resizing, restored reading positions, a persistent draggable board, Mermaid, graph exploration and mobile navigation.

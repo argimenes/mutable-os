@@ -1,0 +1,44 @@
+[
+  {
+    "file": "application/lease.mts",
+    "line": 237,
+    "name": "callback",
+    "parameters": [
+      "ref",
+      "key",
+      "args",
+      "expected",
+      "origin",
+      "input",
+      "current"
+    ]
+  },
+  {
+    "file": "application/profile.mts",
+    "line": 167,
+    "name": "relation",
+    "parameters": [
+      "id",
+      "kind",
+      "role",
+      "subject",
+      "owner",
+      "target",
+      "order"
+    ]
+  },
+  {
+    "file": "application/resource-contracts.mts",
+    "line": 128,
+    "name": "dispatch",
+    "parameters": [
+      "ref",
+      "key",
+      "args",
+      "expected",
+      "origin",
+      "input",
+      "current"
+    ]
+  }
+]

@@ -1,0 +1,3532 @@
+{
+  "cpu": "Apple M1",
+  "node": "v22.12.0",
+  "text": [
+    {
+      "kind": "flat",
+      "n": 1000,
+      "buildMs": 0.5076249999999902,
+      "memory": 10496,
+      "retained": 126536,
+      "digest": "bcc48e423ec8d67526ed58e2c70d9ecb16c1431e188708e76a79b24e2ddce404",
+      "work": {
+        "coordinateSteps": 18323,
+        "pairWrites": 57205
+      },
+      "fragments": 1,
+      "latency": {
+        "typing": {
+          "n": 20,
+          "median": 0.01,
+          "p95": 0.04429,
+          "max": 0.23087
+        },
+        "undo": {
+          "n": 120,
+          "median": 0.01092,
+          "p95": 0.03825,
+          "max": 0.13383
+        },
+        "redo": {
+          "n": 120,
+          "median": 0.00854,
+          "p95": 0.04071,
+          "max": 0.42158
+        },
+        "coordinate": {
+          "n": 120,
+          "median": 0.00133,
+          "p95": 0.00542,
+          "max": 0.22742
+        },
+        "slice": {
+          "n": 120,
+          "median": 0.00133,
+          "p95": 0.00404,
+          "max": 0.03258
+        },
+        "fullRead": {
+          "n": 120,
+          "median": 0.00071,
+          "p95": 0.00246,
+          "max": 0.11558
+        },
+        "randomInsert": {
+          "n": 20,
+          "median": 0.006,
+          "p95": 0.01475,
+          "max": 0.02804
+        },
+        "randomDelete": {
+          "n": 20,
+          "median": 0.00675,
+          "p95": 0.03192,
+          "max": 0.04238
+        },
+        "replace": {
+          "n": 20,
+          "median": 0.00621,
+          "p95": 0.01337,
+          "max": 0.02142
+        },
+        "largePaste": {
+          "n": 20,
+          "median": 0.02642,
+          "p95": 0.05629,
+          "max": 0.18967
+        },
+        "largeDelete": {
+          "n": 20,
+          "median": 0.00838,
+          "p95": 0.02096,
+          "max": 0.36367
+        }
+      }
+    },
+    {
+      "kind": "chunk",
+      "n": 1000,
+      "buildMs": 0.46795799999998167,
+      "memory": 8720,
+      "retained": 47240,
+      "digest": "bcc48e423ec8d67526ed58e2c70d9ecb16c1431e188708e76a79b24e2ddce404",
+      "work": {
+        "coordinateSteps": 14646,
+        "pairWrites": 33223,
+        "chunksMade": 117,
+        "unitsIndexed": 91833,
+        "directoryWrites": 816,
+        "lookups": 1847,
+        "unitsJoined": 138740
+      },
+      "fragments": 2,
+      "latency": {
+        "typing": {
+          "n": 20,
+          "median": 0.00762,
+          "p95": 0.06425,
+          "max": 0.53158
+        },
+        "undo": {
+          "n": 120,
+          "median": 0.00708,
+          "p95": 0.05925,
+          "max": 0.261
+        },
+        "redo": {
+          "n": 120,
+          "median": 0.00642,
+          "p95": 0.01808,
+          "max": 0.26296
+        },
+        "coordinate": {
+          "n": 120,
+          "median": 0.00183,
+          "p95": 0.00479,
+          "max": 0.11838
+        },
+        "slice": {
+          "n": 120,
+          "median": 0.00183,
+          "p95": 0.00446,
+          "max": 0.01592
+        },
+        "fullRead": {
+          "n": 120,
+          "median": 0.00171,
+          "p95": 0.0045,
+          "max": 0.05171
+        },
+        "randomInsert": {
+          "n": 20,
+          "median": 0.00529,
+          "p95": 0.007,
+          "max": 0.05013
+        },
+        "randomDelete": {
+          "n": 20,
+          "median": 0.00542,
+          "p95": 0.01188,
+          "max": 0.05354
+        },
+        "replace": {
+          "n": 20,
+          "median": 0.00592,
+          "p95": 0.06163,
+          "max": 0.22833
+        },
+        "largePaste": {
+          "n": 20,
+          "median": 0.01125,
+          "p95": 0.01462,
+          "max": 0.0315
+        },
+        "largeDelete": {
+          "n": 20,
+          "median": 0.01837,
+          "p95": 0.02642,
+          "max": 0.04492
+        }
+      }
+    },
+    {
+      "kind": "piece",
+      "n": 1000,
+      "buildMs": 0.3398329999999987,
+      "memory": 8568,
+      "retained": 172256,
+      "bufferUnits": 26295,
+      "compactMs": 0.22166699999996808,
+      "afterCompact": 68488,
+      "digest": "bcc48e423ec8d67526ed58e2c70d9ecb16c1431e188708e76a79b24e2ddce404",
+      "work": {
+        "coordinateSteps": 47869,
+        "pairWrites": 2980,
+        "nodesMade": 554,
+        "visits": 17706,
+        "aggregates": 9481
+      },
+      "fragments": 57,
+      "latency": {
+        "typing": {
+          "n": 20,
+          "median": 0.00925,
+          "p95": 0.02521,
+          "max": 0.25387
+        },
+        "undo": {
+          "n": 120,
+          "median": 0.00746,
+          "p95": 0.01633,
+          "max": 0.12154
+        },
+        "redo": {
+          "n": 120,
+          "median": 0.00733,
+          "p95": 0.02429,
+          "max": 0.13117
+        },
+        "coordinate": {
+          "n": 120,
+          "median": 0.00296,
+          "p95": 0.00788,
+          "max": 0.24562
+        },
+        "slice": {
+          "n": 120,
+          "median": 0.00313,
+          "p95": 0.00929,
+          "max": 0.1005
+        },
+        "fullRead": {
+          "n": 120,
+          "median": 0.03121,
+          "p95": 0.08246,
+          "max": 0.20754
+        },
+        "randomInsert": {
+          "n": 20,
+          "median": 0.01204,
+          "p95": 0.03896,
+          "max": 0.05379
+        },
+        "randomDelete": {
+          "n": 20,
+          "median": 0.01187,
+          "p95": 0.03333,
+          "max": 0.07096
+        },
+        "replace": {
+          "n": 20,
+          "median": 0.01817,
+          "p95": 0.03583,
+          "max": 0.04962
+        },
+        "largePaste": {
+          "n": 20,
+          "median": 0.01071,
+          "p95": 0.02171,
+          "max": 0.02196
+        },
+        "largeDelete": {
+          "n": 20,
+          "median": 0.00813,
+          "p95": 0.03279,
+          "max": 0.35667
+        }
+      }
+    },
+    {
+      "kind": "flat",
+      "n": 10000,
+      "buildMs": 0.16791699999998855,
+      "memory": 33688,
+      "retained": 90712,
+      "digest": "da6c5e6a0c5208267cbc45c37ff1eb8ee811aa924cdfbdf16e6d41676b34e96b",
+      "work": {
+        "coordinateSteps": 27084,
+        "pairWrites": 571330
+      },
+      "fragments": 1,
+      "latency": {
+        "typing": {
+          "n": 20,
+          "median": 0.00813,
+          "p95": 0.06858,
+          "max": 0.07092
+        },
+        "undo": {
+          "n": 120,
+          "median": 0.01275,
+          "p95": 0.09442,
+          "max": 0.14183
+        },
+        "redo": {
+          "n": 120,
+          "median": 0.01867,
+          "p95": 0.1065,
+          "max": 0.26308
+        },
+        "coordinate": {
+          "n": 120,
+          "median": 0.00113,
+          "p95": 0.00233,
+          "max": 0.00487
+        },
+        "slice": {
+          "n": 120,
+          "median": 0.00196,
+          "p95": 0.00421,
+          "max": 0.11129
+        },
+        "fullRead": {
+          "n": 120,
+          "median": 0.00042,
+          "p95": 0.00075,
+          "max": 0.00233
+        },
+        "randomInsert": {
+          "n": 20,
+          "median": 0.00717,
+          "p95": 0.04475,
+          "max": 0.05267
+        },
+        "randomDelete": {
+          "n": 20,
+          "median": 0.00825,
+          "p95": 0.05271,
+          "max": 0.05296
+        },
+        "replace": {
+          "n": 20,
+          "median": 0.00725,
+          "p95": 0.05338,
+          "max": 0.08937
+        },
+        "largePaste": {
+          "n": 20,
+          "median": 0.03213,
+          "p95": 0.105,
+          "max": 0.185
+        },
+        "largeDelete": {
+          "n": 20,
+          "median": 0.00733,
+          "p95": 0.04617,
+          "max": 0.07325
+        }
+      }
+    },
+    {
+      "kind": "chunk",
+      "n": 10000,
+      "buildMs": 0.5800419999999917,
+      "memory": 41344,
+      "retained": 38640,
+      "digest": "da6c5e6a0c5208267cbc45c37ff1eb8ee811aa924cdfbdf16e6d41676b34e96b",
+      "work": {
+        "coordinateSteps": 13709,
+        "pairWrites": 58373,
+        "chunksMade": 469,
+        "unitsIndexed": 387493,
+        "directoryWrites": 5362,
+        "lookups": 6945,
+        "unitsJoined": 1353740
+      },
+      "fragments": 17,
+      "latency": {
+        "typing": {
+          "n": 20,
+          "median": 0.04942,
+          "p95": 0.08396,
+          "max": 0.12008
+        },
+        "undo": {
+          "n": 120,
+          "median": 0.00579,
+          "p95": 0.16454,
+          "max": 0.66746
+        },
+        "redo": {
+          "n": 120,
+          "median": 0.00429,
+          "p95": 0.12621,
+          "max": 0.31346
+        },
+        "coordinate": {
+          "n": 120,
+          "median": 0.00146,
+          "p95": 0.00342,
+          "max": 0.00858
+        },
+        "slice": {
+          "n": 120,
+          "median": 0.00133,
+          "p95": 0.00296,
+          "max": 0.00442
+        },
+        "fullRead": {
+          "n": 120,
+          "median": 0.0035,
+          "p95": 0.00575,
+          "max": 0.17267
+        },
+        "randomInsert": {
+          "n": 20,
+          "median": 0.00446,
+          "p95": 0.05158,
+          "max": 0.05258
+        },
+        "randomDelete": {
+          "n": 20,
+          "median": 0.00371,
+          "p95": 0.00504,
+          "max": 0.00521
+        },
+        "replace": {
+          "n": 20,
+          "median": 0.00467,
+          "p95": 0.01963,
+          "max": 0.02104
+        },
+        "largePaste": {
+          "n": 20,
+          "median": 0.12913,
+          "p95": 0.17046,
+          "max": 0.36475
+        },
+        "largeDelete": {
+          "n": 20,
+          "median": 0.01567,
+          "p95": 0.01917,
+          "max": 0.03029
+        }
+      }
+    },
+    {
+      "kind": "piece",
+      "n": 10000,
+      "buildMs": 0.21262500000000273,
+      "memory": 3552,
+      "retained": 373664,
+      "bufferUnits": 218690,
+      "compactMs": 0.2592920000000163,
+      "afterCompact": -20136,
+      "digest": "da6c5e6a0c5208267cbc45c37ff1eb8ee811aa924cdfbdf16e6d41676b34e96b",
+      "work": {
+        "coordinateSteps": 104780,
+        "pairWrites": 25500,
+        "nodesMade": 566,
+        "visits": 21463,
+        "aggregates": 10965
+      },
+      "fragments": 100,
+      "latency": {
+        "typing": {
+          "n": 20,
+          "median": 0.00975,
+          "p95": 0.03583,
+          "max": 0.07792
+        },
+        "undo": {
+          "n": 120,
+          "median": 0.00667,
+          "p95": 0.03542,
+          "max": 0.05475
+        },
+        "redo": {
+          "n": 120,
+          "median": 0.00629,
+          "p95": 0.03483,
+          "max": 0.07071
+        },
+        "coordinate": {
+          "n": 120,
+          "median": 0.00292,
+          "p95": 0.00763,
+          "max": 0.01829
+        },
+        "slice": {
+          "n": 120,
+          "median": 0.00254,
+          "p95": 0.00433,
+          "max": 0.01796
+        },
+        "fullRead": {
+          "n": 120,
+          "median": 0.03696,
+          "p95": 0.06567,
+          "max": 0.54417
+        },
+        "randomInsert": {
+          "n": 20,
+          "median": 0.00942,
+          "p95": 0.01679,
+          "max": 0.02304
+        },
+        "randomDelete": {
+          "n": 20,
+          "median": 0.00954,
+          "p95": 0.01325,
+          "max": 0.06304
+        },
+        "replace": {
+          "n": 20,
+          "median": 0.012,
+          "p95": 0.02317,
+          "max": 0.02433
+        },
+        "largePaste": {
+          "n": 20,
+          "median": 0.02988,
+          "p95": 0.06646,
+          "max": 0.34367
+        },
+        "largeDelete": {
+          "n": 20,
+          "median": 0.00667,
+          "p95": 0.01179,
+          "max": 0.01237
+        }
+      }
+    },
+    {
+      "kind": "flat",
+      "n": 100000,
+      "buildMs": 1.5642500000000155,
+      "memory": 342704,
+      "retained": 776528,
+      "digest": "948abf32e074212f2ee35cc16fd2de254c37d9836949b03946d680a3b66e5202",
+      "work": {
+        "coordinateSteps": 35923,
+        "pairWrites": 5712580
+      },
+      "fragments": 1,
+      "latency": {
+        "typing": {
+          "n": 20,
+          "median": 0.072,
+          "p95": 0.12975,
+          "max": 0.18371
+        },
+        "undo": {
+          "n": 120,
+          "median": 0.13592,
+          "p95": 0.61354,
+          "max": 1.30388
+        },
+        "redo": {
+          "n": 120,
+          "median": 0.11779,
+          "p95": 0.44396,
+          "max": 1.88038
+        },
+        "coordinate": {
+          "n": 120,
+          "median": 0.002,
+          "p95": 0.00546,
+          "max": 0.02263
+        },
+        "slice": {
+          "n": 120,
+          "median": 0.04688,
+          "p95": 0.09108,
+          "max": 0.43225
+        },
+        "fullRead": {
+          "n": 120,
+          "median": 0.00063,
+          "p95": 0.00162,
+          "max": 0.03567
+        },
+        "randomInsert": {
+          "n": 20,
+          "median": 0.05613,
+          "p95": 0.07583,
+          "max": 0.16946
+        },
+        "randomDelete": {
+          "n": 20,
+          "median": 0.061,
+          "p95": 0.08883,
+          "max": 0.09788
+        },
+        "replace": {
+          "n": 20,
+          "median": 0.06875,
+          "p95": 0.45154,
+          "max": 1.14596
+        },
+        "largePaste": {
+          "n": 20,
+          "median": 0.30521,
+          "p95": 0.44942,
+          "max": 1.251
+        },
+        "largeDelete": {
+          "n": 20,
+          "median": 0.05133,
+          "p95": 0.07942,
+          "max": 0.07958
+        }
+      }
+    },
+    {
+      "kind": "chunk",
+      "n": 100000,
+      "buildMs": 5.032666000000006,
+      "memory": 363944,
+      "retained": 94024,
+      "digest": "948abf32e074212f2ee35cc16fd2de254c37d9836949b03946d680a3b66e5202",
+      "work": {
+        "coordinateSteps": 20031,
+        "pairWrites": 274031,
+        "chunksMade": 2418,
+        "unitsIndexed": 2338165,
+        "directoryWrites": 40580,
+        "lookups": 12008,
+        "unitsJoined": 13503740
+      },
+      "fragments": 126,
+      "latency": {
+        "typing": {
+          "n": 20,
+          "median": 0.05621,
+          "p95": 0.11979,
+          "max": 0.16833
+        },
+        "undo": {
+          "n": 120,
+          "median": 0.01058,
+          "p95": 1.35413,
+          "max": 2.15071
+        },
+        "redo": {
+          "n": 120,
+          "median": 0.00754,
+          "p95": 1.08142,
+          "max": 1.20433
+        },
+        "coordinate": {
+          "n": 120,
+          "median": 0.00192,
+          "p95": 0.00529,
+          "max": 0.01046
+        },
+        "slice": {
+          "n": 120,
+          "median": 0.00142,
+          "p95": 0.00325,
+          "max": 0.00508
+        },
+        "fullRead": {
+          "n": 120,
+          "median": 0.07071,
+          "p95": 0.1205,
+          "max": 0.15875
+        },
+        "randomInsert": {
+          "n": 20,
+          "median": 0.05037,
+          "p95": 0.07529,
+          "max": 0.07596
+        },
+        "randomDelete": {
+          "n": 20,
+          "median": 0.00417,
+          "p95": 0.00638,
+          "max": 0.01054
+        },
+        "replace": {
+          "n": 20,
+          "median": 0.01729,
+          "p95": 0.08483,
+          "max": 0.0855
+        },
+        "largePaste": {
+          "n": 20,
+          "median": 1.03275,
+          "p95": 1.19654,
+          "max": 1.85829
+        },
+        "largeDelete": {
+          "n": 20,
+          "median": 0.01467,
+          "p95": 0.01792,
+          "max": 0.02371
+        }
+      }
+    },
+    {
+      "kind": "piece",
+      "n": 100000,
+      "buildMs": 1.4672079999999141,
+      "memory": 115192,
+      "retained": 3238640,
+      "bufferUnits": 2142422,
+      "compactMs": 1.1119169999999485,
+      "afterCompact": -262568,
+      "digest": "948abf32e074212f2ee35cc16fd2de254c37d9836949b03946d680a3b66e5202",
+      "work": {
+        "coordinateSteps": 146350,
+        "pairWrites": 250482,
+        "nodesMade": 566,
+        "visits": 21811,
+        "aggregates": 11041
+      },
+      "fragments": 107,
+      "latency": {
+        "typing": {
+          "n": 20,
+          "median": 0.00758,
+          "p95": 0.03242,
+          "max": 0.04683
+        },
+        "undo": {
+          "n": 120,
+          "median": 0.00575,
+          "p95": 0.28604,
+          "max": 0.31367
+        },
+        "redo": {
+          "n": 120,
+          "median": 0.00554,
+          "p95": 0.29721,
+          "max": 0.35921
+        },
+        "coordinate": {
+          "n": 120,
+          "median": 0.00258,
+          "p95": 0.00725,
+          "max": 0.02212
+        },
+        "slice": {
+          "n": 120,
+          "median": 0.00179,
+          "p95": 0.00404,
+          "max": 0.00679
+        },
+        "fullRead": {
+          "n": 120,
+          "median": 0.07304,
+          "p95": 0.13767,
+          "max": 1.94675
+        },
+        "randomInsert": {
+          "n": 20,
+          "median": 0.00892,
+          "p95": 0.01725,
+          "max": 0.02008
+        },
+        "randomDelete": {
+          "n": 20,
+          "median": 0.00929,
+          "p95": 0.02413,
+          "max": 0.03783
+        },
+        "replace": {
+          "n": 20,
+          "median": 0.00996,
+          "p95": 0.01825,
+          "max": 0.01954
+        },
+        "largePaste": {
+          "n": 20,
+          "median": 0.29279,
+          "p95": 0.34779,
+          "max": 0.35817
+        },
+        "largeDelete": {
+          "n": 20,
+          "median": 0.00692,
+          "p95": 0.014,
+          "max": 0.0285
+        }
+      }
+    },
+    {
+      "kind": "flat",
+      "n": 1000000,
+      "buildMs": 13.370750000000044,
+      "memory": 3623664,
+      "retained": 3521904,
+      "digest": "61ef0799f0e06ef7b11028c0cf84fa92c64bc8e9b317796ee59819be0c53fb75",
+      "work": {
+        "coordinateSteps": 44177,
+        "pairWrites": 57125080
+      },
+      "fragments": 1,
+      "latency": {
+        "typing": {
+          "n": 20,
+          "median": 1.66096,
+          "p95": 6.48463,
+          "max": 8.43067
+        },
+        "undo": {
+          "n": 120,
+          "median": 2.48933,
+          "p95": 10.82038,
+          "max": 22.16667
+        },
+        "redo": {
+          "n": 120,
+          "median": 2.03096,
+          "p95": 8.26171,
+          "max": 79.25396
+        },
+        "coordinate": {
+          "n": 120,
+          "median": 0.00808,
+          "p95": 0.01812,
+          "max": 0.10946
+        },
+        "slice": {
+          "n": 120,
+          "median": 0.48613,
+          "p95": 4.58263,
+          "max": 13.90137
+        },
+        "fullRead": {
+          "n": 120,
+          "median": 0.00275,
+          "p95": 0.01192,
+          "max": 0.05971
+        },
+        "randomInsert": {
+          "n": 20,
+          "median": 0.77825,
+          "p95": 2.38658,
+          "max": 11.65746
+        },
+        "randomDelete": {
+          "n": 20,
+          "median": 0.86513,
+          "p95": 4.34379,
+          "max": 13.33746
+        },
+        "replace": {
+          "n": 20,
+          "median": 0.90271,
+          "p95": 5.47338,
+          "max": 5.918
+        },
+        "largePaste": {
+          "n": 20,
+          "median": 5.50854,
+          "p95": 10.25362,
+          "max": 27.81042
+        },
+        "largeDelete": {
+          "n": 20,
+          "median": 0.95721,
+          "p95": 1.68421,
+          "max": 2.00179
+        }
+      }
+    },
+    {
+      "kind": "chunk",
+      "n": 1000000,
+      "buildMs": 50.33816700000034,
+      "memory": 3673032,
+      "retained": 602416,
+      "digest": "61ef0799f0e06ef7b11028c0cf84fa92c64bc8e9b317796ee59819be0c53fb75",
+      "work": {
+        "coordinateSteps": 84473,
+        "pairWrites": 2409665,
+        "chunksMade": 21215,
+        "unitsIndexed": 21559448,
+        "directoryWrites": 374928,
+        "lookups": 17753,
+        "unitsJoined": 135003740
+      },
+      "fragments": 1117,
+      "latency": {
+        "typing": {
+          "n": 20,
+          "median": 0.06908,
+          "p95": 0.17996,
+          "max": 0.33538
+        },
+        "undo": {
+          "n": 120,
+          "median": 0.01971,
+          "p95": 14.71238,
+          "max": 19.52333
+        },
+        "redo": {
+          "n": 120,
+          "median": 0.01492,
+          "p95": 12.89171,
+          "max": 21.40333
+        },
+        "coordinate": {
+          "n": 120,
+          "median": 0.00325,
+          "p95": 0.01117,
+          "max": 0.09392
+        },
+        "slice": {
+          "n": 120,
+          "median": 0.00192,
+          "p95": 0.00662,
+          "max": 0.04725
+        },
+        "fullRead": {
+          "n": 120,
+          "median": 0.48404,
+          "p95": 1.06642,
+          "max": 2.92617
+        },
+        "randomInsert": {
+          "n": 20,
+          "median": 0.05283,
+          "p95": 0.15025,
+          "max": 0.2905
+        },
+        "randomDelete": {
+          "n": 20,
+          "median": 0.01546,
+          "p95": 0.08379,
+          "max": 0.15679
+        },
+        "replace": {
+          "n": 20,
+          "median": 0.0275,
+          "p95": 0.10037,
+          "max": 0.10683
+        },
+        "largePaste": {
+          "n": 20,
+          "median": 10.13917,
+          "p95": 16.01292,
+          "max": 25.94862
+        },
+        "largeDelete": {
+          "n": 20,
+          "median": 0.02538,
+          "p95": 0.07579,
+          "max": 0.07721
+        }
+      }
+    },
+    {
+      "kind": "piece",
+      "n": 1000000,
+      "buildMs": 11.745707999999922,
+      "memory": 1370160,
+      "retained": 30146336,
+      "bufferUnits": 21379928,
+      "compactMs": 9.04404199999999,
+      "afterCompact": -2303080,
+      "digest": "61ef0799f0e06ef7b11028c0cf84fa92c64bc8e9b317796ee59819be0c53fb75",
+      "work": {
+        "coordinateSteps": 179800,
+        "pairWrites": 2500488,
+        "nodesMade": 566,
+        "visits": 21795,
+        "aggregates": 11041
+      },
+      "fragments": 107,
+      "latency": {
+        "typing": {
+          "n": 20,
+          "median": 0.00508,
+          "p95": 0.01442,
+          "max": 0.04742
+        },
+        "undo": {
+          "n": 120,
+          "median": 0.00271,
+          "p95": 2.15079,
+          "max": 6.99358
+        },
+        "redo": {
+          "n": 120,
+          "median": 0.00204,
+          "p95": 1.74925,
+          "max": 2.25825
+        },
+        "coordinate": {
+          "n": 120,
+          "median": 0.00296,
+          "p95": 0.00967,
+          "max": 0.01492
+        },
+        "slice": {
+          "n": 120,
+          "median": 0.00187,
+          "p95": 0.00583,
+          "max": 0.00825
+        },
+        "fullRead": {
+          "n": 120,
+          "median": 0.31625,
+          "p95": 1.13504,
+          "max": 2.40504
+        },
+        "randomInsert": {
+          "n": 20,
+          "median": 0.00667,
+          "p95": 0.00958,
+          "max": 0.01208
+        },
+        "randomDelete": {
+          "n": 20,
+          "median": 0.00608,
+          "p95": 0.00879,
+          "max": 0.01729
+        },
+        "replace": {
+          "n": 20,
+          "median": 0.00667,
+          "p95": 0.01154,
+          "max": 0.03525
+        },
+        "largePaste": {
+          "n": 20,
+          "median": 1.7275,
+          "p95": 3.89383,
+          "max": 5.15575
+        },
+        "largeDelete": {
+          "n": 20,
+          "median": 0.00492,
+          "p95": 0.00783,
+          "max": 0.01017
+        }
+      }
+    }
+  ],
+  "anchors": [
+    {
+      "kind": "numeric",
+      "n": 1000,
+      "count": 0,
+      "dist": "sparse",
+      "buildMs": 0.1485000000002401,
+      "createMs": 0.014959000000089873,
+      "removeMs": 0.011542000000190455,
+      "retained": -559096,
+      "first": {
+        "examined": 0,
+        "written": 0,
+        "rebound": 0,
+        "relocated": 0,
+        "indexOps": 0,
+        "allocated": 0,
+        "released": 0,
+        "resolutions": 0,
+        "queryVisits": 0,
+        "slotsMoved": 0
+      },
+      "explicit": 0,
+      "queryHits": 0,
+      "queryVisits": 0,
+      "queryResolutions": 0,
+      "projectionResolutions": 0,
+      "edit": {
+        "n": 7,
+        "median": 0.00033,
+        "p95": 0.12742,
+        "max": 0.12742
+      },
+      "numericProjection": {
+        "n": 7,
+        "median": 0.00033,
+        "p95": 0.0015,
+        "max": 0.0015
+      },
+      "explicitDelta": {
+        "n": 7,
+        "median": 0.00025,
+        "p95": 0.02721,
+        "max": 0.02721
+      },
+      "overlapQuery": {
+        "n": 7,
+        "median": 0.0005,
+        "p95": 0.02258,
+        "max": 0.02258
+      },
+      "undo": {
+        "n": 7,
+        "median": 0.00042,
+        "p95": 0.02071,
+        "max": 0.02071
+      }
+    },
+    {
+      "kind": "indexed",
+      "n": 1000,
+      "count": 0,
+      "dist": "sparse",
+      "buildMs": 0.15262500000017099,
+      "createMs": 0.0006249999996725819,
+      "removeMs": 0.00045799999998052954,
+      "retained": 2432,
+      "first": {
+        "examined": 0,
+        "written": 0,
+        "rebound": 0,
+        "relocated": 0,
+        "indexOps": 0,
+        "allocated": 0,
+        "released": 0,
+        "resolutions": 0,
+        "queryVisits": 0,
+        "slotsMoved": 0
+      },
+      "explicit": 0,
+      "queryHits": 0,
+      "queryVisits": 0,
+      "queryResolutions": 0,
+      "projectionResolutions": 0,
+      "edit": {
+        "n": 7,
+        "median": 0.00171,
+        "p95": 0.13712,
+        "max": 0.13712
+      },
+      "numericProjection": {
+        "n": 7,
+        "median": 0.00025,
+        "p95": 0.00183,
+        "max": 0.00183
+      },
+      "explicitDelta": {
+        "n": 7,
+        "median": 0.00025,
+        "p95": 0.001,
+        "max": 0.001
+      },
+      "overlapQuery": {
+        "n": 7,
+        "median": 0.00029,
+        "p95": 0.00154,
+        "max": 0.00154
+      },
+      "undo": {
+        "n": 7,
+        "median": 0.00183,
+        "p95": 0.01179,
+        "max": 0.01179
+      }
+    },
+    {
+      "kind": "sparse",
+      "n": 1000,
+      "count": 0,
+      "dist": "sparse",
+      "buildMs": 0.05583299999989322,
+      "createMs": 0.0016669999999976426,
+      "removeMs": 0.001334000000042579,
+      "retained": 848,
+      "first": {
+        "examined": 0,
+        "written": 0,
+        "rebound": 0,
+        "relocated": 0,
+        "indexOps": 0,
+        "allocated": 0,
+        "released": 0,
+        "resolutions": 0,
+        "queryVisits": 0,
+        "slotsMoved": 0
+      },
+      "explicit": 0,
+      "queryHits": 0,
+      "queryVisits": 0,
+      "queryResolutions": 0,
+      "projectionResolutions": 0,
+      "edit": {
+        "n": 7,
+        "median": 0.00046,
+        "p95": 0.0085,
+        "max": 0.0085
+      },
+      "numericProjection": {
+        "n": 7,
+        "median": 0.00017,
+        "p95": 0.003,
+        "max": 0.003
+      },
+      "explicitDelta": {
+        "n": 7,
+        "median": 0.00013,
+        "p95": 0.00217,
+        "max": 0.00217
+      },
+      "overlapQuery": {
+        "n": 7,
+        "median": 0.00017,
+        "p95": 0.00208,
+        "max": 0.00208
+      },
+      "undo": {
+        "n": 7,
+        "median": 0.00046,
+        "p95": 0.00375,
+        "max": 0.00375
+      }
+    },
+    {
+      "kind": "cells",
+      "n": 1000,
+      "count": 0,
+      "dist": "sparse",
+      "buildMs": 0.1952089999999771,
+      "createMs": 0.0007080000000314612,
+      "removeMs": 0.0004169999997429841,
+      "retained": 42408,
+      "first": {
+        "examined": 0,
+        "written": 0,
+        "rebound": 0,
+        "relocated": 0,
+        "indexOps": 502,
+        "allocated": 1,
+        "released": 0,
+        "resolutions": 0,
+        "queryVisits": 0,
+        "slotsMoved": 2001
+      },
+      "explicit": 0,
+      "queryHits": 0,
+      "queryVisits": 0,
+      "queryResolutions": 0,
+      "projectionResolutions": 0,
+      "edit": {
+        "n": 7,
+        "median": 0.02196,
+        "p95": 0.28829,
+        "max": 0.28829
+      },
+      "numericProjection": {
+        "n": 7,
+        "median": 0.00025,
+        "p95": 0.00204,
+        "max": 0.00204
+      },
+      "explicitDelta": {
+        "n": 7,
+        "median": 0.00013,
+        "p95": 0.00083,
+        "max": 0.00083
+      },
+      "overlapQuery": {
+        "n": 7,
+        "median": 0.00029,
+        "p95": 0.00229,
+        "max": 0.00229
+      },
+      "undo": {
+        "n": 7,
+        "median": 0.02142,
+        "p95": 0.04004,
+        "max": 0.04004
+      }
+    },
+    {
+      "kind": "numeric",
+      "n": 10000,
+      "count": 100,
+      "dist": "sparse",
+      "buildMs": 0.008166999999957625,
+      "createMs": 0.05291699999997945,
+      "removeMs": 0.029292000000168628,
+      "retained": 4928,
+      "first": {
+        "examined": 100,
+        "written": 50,
+        "rebound": 0,
+        "relocated": 0,
+        "indexOps": 0,
+        "allocated": 0,
+        "released": 0,
+        "resolutions": 0,
+        "queryVisits": 0,
+        "slotsMoved": 0
+      },
+      "explicit": 50,
+      "queryHits": 1,
+      "queryVisits": 100,
+      "queryResolutions": 0,
+      "projectionResolutions": 0,
+      "edit": {
+        "n": 7,
+        "median": 0.02696,
+        "p95": 0.16683,
+        "max": 0.16683
+      },
+      "numericProjection": {
+        "n": 7,
+        "median": 0.00342,
+        "p95": 0.00396,
+        "max": 0.00396
+      },
+      "explicitDelta": {
+        "n": 7,
+        "median": 0.009,
+        "p95": 0.05604,
+        "max": 0.05604
+      },
+      "overlapQuery": {
+        "n": 7,
+        "median": 0.00379,
+        "p95": 0.03004,
+        "max": 0.03004
+      },
+      "undo": {
+        "n": 7,
+        "median": 0.02563,
+        "p95": 0.03913,
+        "max": 0.03913
+      }
+    },
+    {
+      "kind": "indexed",
+      "n": 10000,
+      "count": 100,
+      "dist": "sparse",
+      "buildMs": 0.023458000000118773,
+      "createMs": 1.0374589999996715,
+      "removeMs": 0.08416699999997945,
+      "retained": 69104,
+      "first": {
+        "examined": 1,
+        "written": 1,
+        "rebound": 2,
+        "relocated": 26,
+        "indexOps": 257,
+        "allocated": 2,
+        "released": 2,
+        "resolutions": 2,
+        "queryVisits": 0,
+        "slotsMoved": 105
+      },
+      "explicit": 50,
+      "queryHits": 1,
+      "queryVisits": 100,
+      "queryResolutions": 200,
+      "projectionResolutions": 200,
+      "edit": {
+        "n": 7,
+        "median": 0.01458,
+        "p95": 0.11746,
+        "max": 0.11746
+      },
+      "numericProjection": {
+        "n": 7,
+        "median": 0.02683,
+        "p95": 0.03042,
+        "max": 0.03042
+      },
+      "explicitDelta": {
+        "n": 7,
+        "median": 0.00963,
+        "p95": 0.01496,
+        "max": 0.01496
+      },
+      "overlapQuery": {
+        "n": 7,
+        "median": 0.02771,
+        "p95": 0.11362,
+        "max": 0.11362
+      },
+      "undo": {
+        "n": 7,
+        "median": 0.01996,
+        "p95": 0.02942,
+        "max": 0.02942
+      }
+    },
+    {
+      "kind": "sparse",
+      "n": 10000,
+      "count": 100,
+      "dist": "sparse",
+      "buildMs": 0.01620900000034453,
+      "createMs": 0.8586249999998472,
+      "removeMs": 0.08541699999977936,
+      "retained": 58168,
+      "first": {
+        "examined": 1,
+        "written": 1,
+        "rebound": 2,
+        "relocated": 26,
+        "indexOps": 257,
+        "allocated": 2,
+        "released": 2,
+        "resolutions": 2,
+        "queryVisits": 0,
+        "slotsMoved": 105
+      },
+      "explicit": 50,
+      "queryHits": 1,
+      "queryVisits": 100,
+      "queryResolutions": 200,
+      "projectionResolutions": 200,
+      "edit": {
+        "n": 7,
+        "median": 0.01513,
+        "p95": 0.02392,
+        "max": 0.02392
+      },
+      "numericProjection": {
+        "n": 7,
+        "median": 0.00858,
+        "p95": 0.02612,
+        "max": 0.02612
+      },
+      "explicitDelta": {
+        "n": 7,
+        "median": 0.0105,
+        "p95": 0.01337,
+        "max": 0.01337
+      },
+      "overlapQuery": {
+        "n": 7,
+        "median": 0.01071,
+        "p95": 0.02288,
+        "max": 0.02288
+      },
+      "undo": {
+        "n": 7,
+        "median": 0.02046,
+        "p95": 0.02458,
+        "max": 0.02458
+      }
+    },
+    {
+      "kind": "cells",
+      "n": 10000,
+      "count": 100,
+      "dist": "sparse",
+      "buildMs": 0.7198749999997744,
+      "createMs": 0.1483339999999771,
+      "removeMs": 0.04400000000032378,
+      "retained": 431320,
+      "first": {
+        "examined": 1,
+        "written": 1,
+        "rebound": 2,
+        "relocated": 0,
+        "indexOps": 5002,
+        "allocated": 1,
+        "released": 0,
+        "resolutions": 2,
+        "queryVisits": 0,
+        "slotsMoved": 20001
+      },
+      "explicit": 50,
+      "queryHits": 1,
+      "queryVisits": 100,
+      "queryResolutions": 200,
+      "projectionResolutions": 200,
+      "edit": {
+        "n": 7,
+        "median": 0.26083,
+        "p95": 0.35079,
+        "max": 0.35079
+      },
+      "numericProjection": {
+        "n": 7,
+        "median": 0.01588,
+        "p95": 0.02096,
+        "max": 0.02096
+      },
+      "explicitDelta": {
+        "n": 7,
+        "median": 0.01158,
+        "p95": 0.01492,
+        "max": 0.01492
+      },
+      "overlapQuery": {
+        "n": 7,
+        "median": 0.01804,
+        "p95": 0.02288,
+        "max": 0.02288
+      },
+      "undo": {
+        "n": 7,
+        "median": 0.26013,
+        "p95": 0.26913,
+        "max": 0.26913
+      }
+    },
+    {
+      "kind": "numeric",
+      "n": 100000,
+      "count": 1000,
+      "dist": "hot",
+      "buildMs": 0.02404099999967002,
+      "createMs": 0.14687499999990905,
+      "removeMs": 0.13058300000011513,
+      "retained": 29592,
+      "first": {
+        "examined": 1000,
+        "written": 833,
+        "rebound": 0,
+        "relocated": 0,
+        "indexOps": 0,
+        "allocated": 0,
+        "released": 0,
+        "resolutions": 0,
+        "queryVisits": 0,
+        "slotsMoved": 0
+      },
+      "explicit": 833,
+      "queryHits": 458,
+      "queryVisits": 1000,
+      "queryResolutions": 0,
+      "projectionResolutions": 0,
+      "edit": {
+        "n": 7,
+        "median": 0.32367,
+        "p95": 0.40337,
+        "max": 0.40337
+      },
+      "numericProjection": {
+        "n": 7,
+        "median": 0.03783,
+        "p95": 0.04025,
+        "max": 0.04025
+      },
+      "explicitDelta": {
+        "n": 7,
+        "median": 0.04829,
+        "p95": 0.16925,
+        "max": 0.16925
+      },
+      "overlapQuery": {
+        "n": 7,
+        "median": 0.02225,
+        "p95": 0.07446,
+        "max": 0.07446
+      },
+      "undo": {
+        "n": 7,
+        "median": 0.35425,
+        "p95": 0.51767,
+        "max": 0.51767
+      }
+    },
+    {
+      "kind": "indexed",
+      "n": 100000,
+      "count": 1000,
+      "dist": "hot",
+      "buildMs": 0.03537499999993088,
+      "createMs": 4.379500000000007,
+      "removeMs": 0.5392080000001442,
+      "retained": 541824,
+      "first": {
+        "examined": 250,
+        "written": 250,
+        "rebound": 500,
+        "relocated": 0,
+        "indexOps": 15786,
+        "allocated": 500,
+        "released": 500,
+        "resolutions": 500,
+        "queryVisits": 0,
+        "slotsMoved": 63169
+      },
+      "explicit": 833,
+      "queryHits": 458,
+      "queryVisits": 1000,
+      "queryResolutions": 2000,
+      "projectionResolutions": 2000,
+      "edit": {
+        "n": 7,
+        "median": 0.45829,
+        "p95": 0.95146,
+        "max": 0.95146
+      },
+      "numericProjection": {
+        "n": 7,
+        "median": 0.097,
+        "p95": 0.26725,
+        "max": 0.26725
+      },
+      "explicitDelta": {
+        "n": 7,
+        "median": 0.04821,
+        "p95": 0.1545,
+        "max": 0.1545
+      },
+      "overlapQuery": {
+        "n": 7,
+        "median": 0.07004,
+        "p95": 0.24583,
+        "max": 0.24583
+      },
+      "undo": {
+        "n": 7,
+        "median": 0.67254,
+        "p95": 0.96029,
+        "max": 0.96029
+      }
+    },
+    {
+      "kind": "sparse",
+      "n": 100000,
+      "count": 1000,
+      "dist": "hot",
+      "buildMs": 0.022458000000369793,
+      "createMs": 1.8125830000003589,
+      "removeMs": 0.2905839999998534,
+      "retained": 163944,
+      "first": {
+        "examined": 250,
+        "written": 250,
+        "rebound": 500,
+        "relocated": 6,
+        "indexOps": 2854,
+        "allocated": 3,
+        "released": 2,
+        "resolutions": 500,
+        "queryVisits": 0,
+        "slotsMoved": 36
+      },
+      "explicit": 833,
+      "queryHits": 458,
+      "queryVisits": 1000,
+      "queryResolutions": 2000,
+      "projectionResolutions": 2000,
+      "edit": {
+        "n": 7,
+        "median": 0.259,
+        "p95": 0.43996,
+        "max": 0.43996
+      },
+      "numericProjection": {
+        "n": 7,
+        "median": 0.08971,
+        "p95": 0.10767,
+        "max": 0.10767
+      },
+      "explicitDelta": {
+        "n": 7,
+        "median": 0.065,
+        "p95": 0.17987,
+        "max": 0.17987
+      },
+      "overlapQuery": {
+        "n": 7,
+        "median": 0.07117,
+        "p95": 0.13288,
+        "max": 0.13288
+      },
+      "undo": {
+        "n": 7,
+        "median": 0.43346,
+        "p95": 0.79896,
+        "max": 0.79896
+      }
+    },
+    {
+      "kind": "cells",
+      "n": 100000,
+      "count": 1000,
+      "dist": "hot",
+      "buildMs": 7.778166999999939,
+      "createMs": 0.5698750000001382,
+      "removeMs": 0.41604199999983393,
+      "retained": 4160728,
+      "first": {
+        "examined": 500,
+        "written": 500,
+        "rebound": 1000,
+        "relocated": 0,
+        "indexOps": 50002,
+        "allocated": 1,
+        "released": 0,
+        "resolutions": 1000,
+        "queryVisits": 0,
+        "slotsMoved": 200001
+      },
+      "explicit": 833,
+      "queryHits": 458,
+      "queryVisits": 1000,
+      "queryResolutions": 2000,
+      "projectionResolutions": 2000,
+      "edit": {
+        "n": 7,
+        "median": 1.32275,
+        "p95": 4.54038,
+        "max": 4.54038
+      },
+      "numericProjection": {
+        "n": 7,
+        "median": 0.11325,
+        "p95": 0.13325,
+        "max": 0.13325
+      },
+      "explicitDelta": {
+        "n": 7,
+        "median": 0.06063,
+        "p95": 0.21487,
+        "max": 0.21487
+      },
+      "overlapQuery": {
+        "n": 7,
+        "median": 0.0765,
+        "p95": 0.13762,
+        "max": 0.13762
+      },
+      "undo": {
+        "n": 7,
+        "median": 1.28496,
+        "p95": 2.47758,
+        "max": 2.47758
+      }
+    },
+    {
+      "kind": "numeric",
+      "n": 1000000,
+      "count": 100,
+      "dist": "suffix",
+      "buildMs": 0.02083299999958399,
+      "createMs": 0.026458000000275206,
+      "removeMs": 0.03254099999958271,
+      "retained": 22840,
+      "first": {
+        "examined": 100,
+        "written": 100,
+        "rebound": 0,
+        "relocated": 0,
+        "indexOps": 0,
+        "allocated": 0,
+        "released": 0,
+        "resolutions": 0,
+        "queryVisits": 0,
+        "slotsMoved": 0
+      },
+      "explicit": 100,
+      "queryHits": 0,
+      "queryVisits": 100,
+      "queryResolutions": 0,
+      "projectionResolutions": 0,
+      "edit": {
+        "n": 7,
+        "median": 0.057,
+        "p95": 0.094,
+        "max": 0.094
+      },
+      "numericProjection": {
+        "n": 7,
+        "median": 0.00637,
+        "p95": 0.00708,
+        "max": 0.00708
+      },
+      "explicitDelta": {
+        "n": 7,
+        "median": 0.02779,
+        "p95": 0.06358,
+        "max": 0.06358
+      },
+      "overlapQuery": {
+        "n": 7,
+        "median": 0.00796,
+        "p95": 0.02325,
+        "max": 0.02325
+      },
+      "undo": {
+        "n": 7,
+        "median": 0.04783,
+        "p95": 0.09083,
+        "max": 0.09083
+      }
+    },
+    {
+      "kind": "indexed",
+      "n": 1000000,
+      "count": 100,
+      "dist": "suffix",
+      "buildMs": 0.015374999999949068,
+      "createMs": 0.1959999999999127,
+      "removeMs": 0.07820900000024267,
+      "retained": -4015000,
+      "first": {
+        "examined": 0,
+        "written": 0,
+        "rebound": 0,
+        "relocated": 0,
+        "indexOps": 8,
+        "allocated": 0,
+        "released": 0,
+        "resolutions": 0,
+        "queryVisits": 0,
+        "slotsMoved": 0
+      },
+      "explicit": 100,
+      "queryHits": 0,
+      "queryVisits": 100,
+      "queryResolutions": 200,
+      "projectionResolutions": 200,
+      "edit": {
+        "n": 7,
+        "median": 0.00083,
+        "p95": 0.00654,
+        "max": 0.00654
+      },
+      "numericProjection": {
+        "n": 7,
+        "median": 0.01475,
+        "p95": 0.03379,
+        "max": 0.03379
+      },
+      "explicitDelta": {
+        "n": 7,
+        "median": 0.00767,
+        "p95": 0.01508,
+        "max": 0.01508
+      },
+      "overlapQuery": {
+        "n": 7,
+        "median": 0.01725,
+        "p95": 0.05129,
+        "max": 0.05129
+      },
+      "undo": {
+        "n": 7,
+        "median": 0.00108,
+        "p95": 0.00229,
+        "max": 0.00229
+      }
+    },
+    {
+      "kind": "sparse",
+      "n": 1000000,
+      "count": 100,
+      "dist": "suffix",
+      "buildMs": 0.013124999999490683,
+      "createMs": 0.12716699999964476,
+      "removeMs": 0.07233300000007148,
+      "retained": 35560,
+      "first": {
+        "examined": 0,
+        "written": 0,
+        "rebound": 0,
+        "relocated": 0,
+        "indexOps": 4,
+        "allocated": 0,
+        "released": 0,
+        "resolutions": 0,
+        "queryVisits": 0,
+        "slotsMoved": 0
+      },
+      "explicit": 100,
+      "queryHits": 0,
+      "queryVisits": 100,
+      "queryResolutions": 200,
+      "projectionResolutions": 200,
+      "edit": {
+        "n": 7,
+        "median": 0.00071,
+        "p95": 0.00575,
+        "max": 0.00575
+      },
+      "numericProjection": {
+        "n": 7,
+        "median": 0.01479,
+        "p95": 0.01592,
+        "max": 0.01592
+      },
+      "explicitDelta": {
+        "n": 7,
+        "median": 0.02575,
+        "p95": 0.04329,
+        "max": 0.04329
+      },
+      "overlapQuery": {
+        "n": 7,
+        "median": 0.01213,
+        "p95": 0.01454,
+        "max": 0.01454
+      },
+      "undo": {
+        "n": 7,
+        "median": 0.00083,
+        "p95": 0.01333,
+        "max": 0.01333
+      }
+    },
+    {
+      "kind": "cells",
+      "n": 1000000,
+      "count": 100,
+      "dist": "suffix",
+      "buildMs": 106.30429100000038,
+      "createMs": 0.07637499999964348,
+      "removeMs": 0.05683300000055169,
+      "retained": 40004432,
+      "first": {
+        "examined": 0,
+        "written": 0,
+        "rebound": 0,
+        "relocated": 0,
+        "indexOps": 1000001,
+        "allocated": 1,
+        "released": 0,
+        "resolutions": 0,
+        "queryVisits": 0,
+        "slotsMoved": 2000001
+      },
+      "explicit": 100,
+      "queryHits": 0,
+      "queryVisits": 100,
+      "queryResolutions": 200,
+      "projectionResolutions": 200,
+      "edit": {
+        "n": 7,
+        "median": 12.60304,
+        "p95": 17.00463,
+        "max": 17.00463
+      },
+      "numericProjection": {
+        "n": 7,
+        "median": 0.0195,
+        "p95": 0.09663,
+        "max": 0.09663
+      },
+      "explicitDelta": {
+        "n": 7,
+        "median": 0.03571,
+        "p95": 0.18592,
+        "max": 0.18592
+      },
+      "overlapQuery": {
+        "n": 7,
+        "median": 0.01429,
+        "p95": 0.02733,
+        "max": 0.02733
+      },
+      "undo": {
+        "n": 7,
+        "median": 10.17408,
+        "p95": 12.21296,
+        "max": 12.21296
+      }
+    },
+    {
+      "kind": "numeric",
+      "n": 100000,
+      "count": 10000,
+      "dist": "suffix",
+      "buildMs": 0.019416000000092026,
+      "createMs": 1.4278750000003129,
+      "removeMs": 1.62304099999983,
+      "retained": 459488,
+      "first": {
+        "examined": 10000,
+        "written": 10000,
+        "rebound": 0,
+        "relocated": 0,
+        "indexOps": 0,
+        "allocated": 0,
+        "released": 0,
+        "resolutions": 0,
+        "queryVisits": 0,
+        "slotsMoved": 0
+      },
+      "explicit": 10000,
+      "queryHits": 0,
+      "queryVisits": 10000,
+      "queryResolutions": 0,
+      "projectionResolutions": 0,
+      "edit": {
+        "n": 7,
+        "median": 1.0705,
+        "p95": 3.94367,
+        "max": 3.94367
+      },
+      "numericProjection": {
+        "n": 7,
+        "median": 0.26571,
+        "p95": 0.45996,
+        "max": 0.45996
+      },
+      "explicitDelta": {
+        "n": 7,
+        "median": 0.48742,
+        "p95": 1.91442,
+        "max": 1.91442
+      },
+      "overlapQuery": {
+        "n": 7,
+        "median": 0.19954,
+        "p95": 0.60887,
+        "max": 0.60887
+      },
+      "undo": {
+        "n": 7,
+        "median": 1.02546,
+        "p95": 2.35392,
+        "max": 2.35392
+      }
+    },
+    {
+      "kind": "indexed",
+      "n": 100000,
+      "count": 10000,
+      "dist": "suffix",
+      "buildMs": 0.0654580000000351,
+      "createMs": 18.19929200000024,
+      "removeMs": 5.763875000000553,
+      "retained": 5923568,
+      "first": {
+        "examined": 0,
+        "written": 0,
+        "rebound": 0,
+        "relocated": 0,
+        "indexOps": 331,
+        "allocated": 0,
+        "released": 0,
+        "resolutions": 0,
+        "queryVisits": 0,
+        "slotsMoved": 0
+      },
+      "explicit": 10000,
+      "queryHits": 0,
+      "queryVisits": 10000,
+      "queryResolutions": 20000,
+      "projectionResolutions": 20000,
+      "edit": {
+        "n": 7,
+        "median": 0.06812,
+        "p95": 0.20429,
+        "max": 0.20429
+      },
+      "numericProjection": {
+        "n": 7,
+        "median": 1.05542,
+        "p95": 2.13008,
+        "max": 2.13008
+      },
+      "explicitDelta": {
+        "n": 7,
+        "median": 0.41063,
+        "p95": 1.62483,
+        "max": 1.62483
+      },
+      "overlapQuery": {
+        "n": 7,
+        "median": 0.832,
+        "p95": 1.319,
+        "max": 1.319
+      },
+      "undo": {
+        "n": 7,
+        "median": 0.05129,
+        "p95": 0.13217,
+        "max": 0.13217
+      }
+    },
+    {
+      "kind": "sparse",
+      "n": 100000,
+      "count": 10000,
+      "dist": "suffix",
+      "buildMs": 0.021834000000126252,
+      "createMs": 9.619499999999789,
+      "removeMs": 3.9393749999999272,
+      "retained": 3671456,
+      "first": {
+        "examined": 0,
+        "written": 0,
+        "rebound": 0,
+        "relocated": 0,
+        "indexOps": 173,
+        "allocated": 0,
+        "released": 0,
+        "resolutions": 0,
+        "queryVisits": 0,
+        "slotsMoved": 0
+      },
+      "explicit": 10000,
+      "queryHits": 0,
+      "queryVisits": 10000,
+      "queryResolutions": 20000,
+      "projectionResolutions": 20000,
+      "edit": {
+        "n": 7,
+        "median": 0.01075,
+        "p95": 0.01362,
+        "max": 0.01362
+      },
+      "numericProjection": {
+        "n": 7,
+        "median": 0.71496,
+        "p95": 2.04508,
+        "max": 2.04508
+      },
+      "explicitDelta": {
+        "n": 7,
+        "median": 0.46404,
+        "p95": 1.62529,
+        "max": 1.62529
+      },
+      "overlapQuery": {
+        "n": 7,
+        "median": 0.65008,
+        "p95": 0.96096,
+        "max": 0.96096
+      },
+      "undo": {
+        "n": 7,
+        "median": 0.00812,
+        "p95": 0.01996,
+        "max": 0.01996
+      }
+    },
+    {
+      "kind": "cells",
+      "n": 100000,
+      "count": 10000,
+      "dist": "suffix",
+      "buildMs": 7.485541999999441,
+      "createMs": 3.462749999999687,
+      "removeMs": 2.5026669999997466,
+      "retained": 7016296,
+      "first": {
+        "examined": 0,
+        "written": 0,
+        "rebound": 0,
+        "relocated": 0,
+        "indexOps": 100001,
+        "allocated": 1,
+        "released": 0,
+        "resolutions": 0,
+        "queryVisits": 0,
+        "slotsMoved": 200001
+      },
+      "explicit": 10000,
+      "queryHits": 0,
+      "queryVisits": 10000,
+      "queryResolutions": 20000,
+      "projectionResolutions": 20000,
+      "edit": {
+        "n": 7,
+        "median": 0.81812,
+        "p95": 6.17404,
+        "max": 6.17404
+      },
+      "numericProjection": {
+        "n": 7,
+        "median": 0.66712,
+        "p95": 6.57933,
+        "max": 6.57933
+      },
+      "explicitDelta": {
+        "n": 7,
+        "median": 0.45092,
+        "p95": 1.65771,
+        "max": 1.65771
+      },
+      "overlapQuery": {
+        "n": 7,
+        "median": 0.60067,
+        "p95": 1.47071,
+        "max": 1.47071
+      },
+      "undo": {
+        "n": 7,
+        "median": 0.76646,
+        "p95": 1.70254,
+        "max": 1.70254
+      }
+    },
+    {
+      "kind": "numeric",
+      "n": 100000,
+      "count": 10000,
+      "dist": "sparse",
+      "buildMs": 0.018958000000566244,
+      "createMs": 1.5160839999998643,
+      "removeMs": 1.1791670000002341,
+      "retained": 459424,
+      "first": {
+        "examined": 10000,
+        "written": 5000,
+        "rebound": 0,
+        "relocated": 0,
+        "indexOps": 0,
+        "allocated": 0,
+        "released": 0,
+        "resolutions": 0,
+        "queryVisits": 0,
+        "slotsMoved": 0
+      },
+      "explicit": 5000,
+      "queryHits": 1,
+      "queryVisits": 10000,
+      "queryResolutions": 0,
+      "projectionResolutions": 0,
+      "edit": {
+        "n": 7,
+        "median": 0.63425,
+        "p95": 2.93258,
+        "max": 2.93258
+      },
+      "numericProjection": {
+        "n": 7,
+        "median": 0.259,
+        "p95": 0.27054,
+        "max": 0.27054
+      },
+      "explicitDelta": {
+        "n": 7,
+        "median": 0.33108,
+        "p95": 1.13887,
+        "max": 1.13887
+      },
+      "overlapQuery": {
+        "n": 7,
+        "median": 0.19567,
+        "p95": 0.72571,
+        "max": 0.72571
+      },
+      "undo": {
+        "n": 7,
+        "median": 0.63133,
+        "p95": 1.52517,
+        "max": 1.52517
+      }
+    },
+    {
+      "kind": "indexed",
+      "n": 100000,
+      "count": 10000,
+      "dist": "sparse",
+      "buildMs": 0.08220799999980954,
+      "createMs": 16.60041700000056,
+      "removeMs": 6.926749999999629,
+      "retained": 5922944,
+      "first": {
+        "examined": 1,
+        "written": 1,
+        "rebound": 2,
+        "relocated": 46,
+        "indexOps": 335,
+        "allocated": 2,
+        "released": 2,
+        "resolutions": 2,
+        "queryVisits": 0,
+        "slotsMoved": 185
+      },
+      "explicit": 5000,
+      "queryHits": 1,
+      "queryVisits": 10000,
+      "queryResolutions": 20000,
+      "projectionResolutions": 20000,
+      "edit": {
+        "n": 7,
+        "median": 0.05071,
+        "p95": 0.08537,
+        "max": 0.08537
+      },
+      "numericProjection": {
+        "n": 7,
+        "median": 0.80887,
+        "p95": 1.53179,
+        "max": 1.53179
+      },
+      "explicitDelta": {
+        "n": 7,
+        "median": 0.35933,
+        "p95": 1.95346,
+        "max": 1.95346
+      },
+      "overlapQuery": {
+        "n": 7,
+        "median": 0.77483,
+        "p95": 2.26471,
+        "max": 2.26471
+      },
+      "undo": {
+        "n": 7,
+        "median": 0.03246,
+        "p95": 0.11767,
+        "max": 0.11767
+      }
+    },
+    {
+      "kind": "sparse",
+      "n": 100000,
+      "count": 10000,
+      "dist": "sparse",
+      "buildMs": 0.01224999999976717,
+      "createMs": 13.190166999999747,
+      "removeMs": 5.7905409999993935,
+      "retained": 5922480,
+      "first": {
+        "examined": 1,
+        "written": 1,
+        "rebound": 2,
+        "relocated": 46,
+        "indexOps": 335,
+        "allocated": 2,
+        "released": 2,
+        "resolutions": 2,
+        "queryVisits": 0,
+        "slotsMoved": 185
+      },
+      "explicit": 5000,
+      "queryHits": 1,
+      "queryVisits": 10000,
+      "queryResolutions": 20000,
+      "projectionResolutions": 20000,
+      "edit": {
+        "n": 7,
+        "median": 0.03496,
+        "p95": 0.04587,
+        "max": 0.04587
+      },
+      "numericProjection": {
+        "n": 7,
+        "median": 0.927,
+        "p95": 1.15787,
+        "max": 1.15787
+      },
+      "explicitDelta": {
+        "n": 7,
+        "median": 0.41696,
+        "p95": 1.88592,
+        "max": 1.88592
+      },
+      "overlapQuery": {
+        "n": 7,
+        "median": 0.88071,
+        "p95": 1.36933,
+        "max": 1.36933
+      },
+      "undo": {
+        "n": 7,
+        "median": 0.02008,
+        "p95": 0.08817,
+        "max": 0.08817
+      }
+    },
+    {
+      "kind": "cells",
+      "n": 100000,
+      "count": 10000,
+      "dist": "sparse",
+      "buildMs": 7.437624999999571,
+      "createMs": 4.685666999999739,
+      "removeMs": 5.513082999999824,
+      "retained": 7019336,
+      "first": {
+        "examined": 1,
+        "written": 1,
+        "rebound": 2,
+        "relocated": 0,
+        "indexOps": 50002,
+        "allocated": 1,
+        "released": 0,
+        "resolutions": 2,
+        "queryVisits": 0,
+        "slotsMoved": 200001
+      },
+      "explicit": 5000,
+      "queryHits": 1,
+      "queryVisits": 10000,
+      "queryResolutions": 20000,
+      "projectionResolutions": 20000,
+      "edit": {
+        "n": 7,
+        "median": 0.82129,
+        "p95": 5.03196,
+        "max": 5.03196
+      },
+      "numericProjection": {
+        "n": 7,
+        "median": 1.92596,
+        "p95": 3.07687,
+        "max": 3.07687
+      },
+      "explicitDelta": {
+        "n": 7,
+        "median": 0.50692,
+        "p95": 2.41417,
+        "max": 2.41417
+      },
+      "overlapQuery": {
+        "n": 7,
+        "median": 1.34954,
+        "p95": 1.75721,
+        "max": 1.75721
+      },
+      "undo": {
+        "n": 7,
+        "median": 0.79196,
+        "p95": 1.038,
+        "max": 1.038
+      }
+    },
+    {
+      "kind": "numeric",
+      "n": 100000,
+      "count": 10000,
+      "dist": "dense",
+      "buildMs": 0.02045799999996234,
+      "createMs": 1.8330000000005384,
+      "removeMs": 2.141458000000057,
+      "retained": 459336,
+      "first": {
+        "examined": 10000,
+        "written": 10000,
+        "rebound": 0,
+        "relocated": 0,
+        "indexOps": 0,
+        "allocated": 0,
+        "released": 0,
+        "resolutions": 0,
+        "queryVisits": 0,
+        "slotsMoved": 0
+      },
+      "explicit": 10000,
+      "queryHits": 10000,
+      "queryVisits": 10000,
+      "queryResolutions": 0,
+      "projectionResolutions": 0,
+      "edit": {
+        "n": 7,
+        "median": 1.64008,
+        "p95": 6.01875,
+        "max": 6.01875
+      },
+      "numericProjection": {
+        "n": 7,
+        "median": 0.61421,
+        "p95": 0.67625,
+        "max": 0.67625
+      },
+      "explicitDelta": {
+        "n": 7,
+        "median": 0.67538,
+        "p95": 2.8175,
+        "max": 2.8175
+      },
+      "overlapQuery": {
+        "n": 7,
+        "median": 0.36183,
+        "p95": 1.12033,
+        "max": 1.12033
+      },
+      "undo": {
+        "n": 7,
+        "median": 1.93058,
+        "p95": 7.23071,
+        "max": 7.23071
+      }
+    },
+    {
+      "kind": "indexed",
+      "n": 100000,
+      "count": 10000,
+      "dist": "dense",
+      "buildMs": 0.031833000000005995,
+      "createMs": 21.63783400000011,
+      "removeMs": 8.430375000000822,
+      "retained": 5623784,
+      "first": {
+        "examined": 1112,
+        "written": 1112,
+        "rebound": 2224,
+        "relocated": 0,
+        "indexOps": 94360,
+        "allocated": 2224,
+        "released": 2224,
+        "resolutions": 2224,
+        "queryVisits": 0,
+        "slotsMoved": 264567
+      },
+      "explicit": 10000,
+      "queryHits": 10000,
+      "queryVisits": 10000,
+      "queryResolutions": 20000,
+      "projectionResolutions": 20000,
+      "edit": {
+        "n": 7,
+        "median": 2.36267,
+        "p95": 4.2865,
+        "max": 4.2865
+      },
+      "numericProjection": {
+        "n": 7,
+        "median": 1.75746,
+        "p95": 2.90375,
+        "max": 2.90375
+      },
+      "explicitDelta": {
+        "n": 7,
+        "median": 0.66696,
+        "p95": 2.88787,
+        "max": 2.88787
+      },
+      "overlapQuery": {
+        "n": 7,
+        "median": 1.40788,
+        "p95": 5.84404,
+        "max": 5.84404
+      },
+      "undo": {
+        "n": 7,
+        "median": 5.98963,
+        "p95": 7.385,
+        "max": 7.385
+      }
+    },
+    {
+      "kind": "sparse",
+      "n": 100000,
+      "count": 10000,
+      "dist": "dense",
+      "buildMs": 0.013167000000066764,
+      "createMs": 7.507082999999511,
+      "removeMs": 5.843166999999994,
+      "retained": 2015712,
+      "first": {
+        "examined": 1112,
+        "written": 1112,
+        "rebound": 2224,
+        "relocated": 11,
+        "indexOps": 28390,
+        "allocated": 2,
+        "released": 1,
+        "resolutions": 2224,
+        "queryVisits": 0,
+        "slotsMoved": 34
+      },
+      "explicit": 10000,
+      "queryHits": 10000,
+      "queryVisits": 10000,
+      "queryResolutions": 20000,
+      "projectionResolutions": 20000,
+      "edit": {
+        "n": 7,
+        "median": 1.92108,
+        "p95": 2.29121,
+        "max": 2.29121
+      },
+      "numericProjection": {
+        "n": 7,
+        "median": 1.31225,
+        "p95": 1.57096,
+        "max": 1.57096
+      },
+      "explicitDelta": {
+        "n": 7,
+        "median": 1.46483,
+        "p95": 3.58479,
+        "max": 3.58479
+      },
+      "overlapQuery": {
+        "n": 7,
+        "median": 1.00283,
+        "p95": 3.88725,
+        "max": 3.88725
+      },
+      "undo": {
+        "n": 7,
+        "median": 3.02379,
+        "p95": 4.10504,
+        "max": 4.10504
+      }
+    },
+    {
+      "kind": "cells",
+      "n": 100000,
+      "count": 10000,
+      "dist": "dense",
+      "buildMs": 14.83220799999981,
+      "createMs": 6.529666000000361,
+      "removeMs": 3.803291000000172,
+      "retained": 5680320,
+      "first": {
+        "examined": 2930,
+        "written": 2930,
+        "rebound": 5860,
+        "relocated": 0,
+        "indexOps": 50002,
+        "allocated": 1,
+        "released": 0,
+        "resolutions": 5860,
+        "queryVisits": 0,
+        "slotsMoved": 200001
+      },
+      "explicit": 10000,
+      "queryHits": 10000,
+      "queryVisits": 10000,
+      "queryResolutions": 20000,
+      "projectionResolutions": 20000,
+      "edit": {
+        "n": 7,
+        "median": 4.91887,
+        "p95": 12.06042,
+        "max": 12.06042
+      },
+      "numericProjection": {
+        "n": 7,
+        "median": 1.41396,
+        "p95": 4.21304,
+        "max": 4.21304
+      },
+      "explicitDelta": {
+        "n": 7,
+        "median": 0.70425,
+        "p95": 4.9915,
+        "max": 4.9915
+      },
+      "overlapQuery": {
+        "n": 7,
+        "median": 1.15096,
+        "p95": 2.87012,
+        "max": 2.87012
+      },
+      "undo": {
+        "n": 7,
+        "median": 6.95679,
+        "p95": 14.13213,
+        "max": 14.13213
+      }
+    },
+    {
+      "kind": "numeric",
+      "n": 100000,
+      "count": 10000,
+      "dist": "shared",
+      "buildMs": 0.015750000000480213,
+      "createMs": 1.768167000000176,
+      "removeMs": 1.832792000000154,
+      "retained": 459192,
+      "first": {
+        "examined": 10000,
+        "written": 10000,
+        "rebound": 0,
+        "relocated": 0,
+        "indexOps": 0,
+        "allocated": 0,
+        "released": 0,
+        "resolutions": 0,
+        "queryVisits": 0,
+        "slotsMoved": 0
+      },
+      "explicit": 10000,
+      "queryHits": 10000,
+      "queryVisits": 10000,
+      "queryResolutions": 0,
+      "projectionResolutions": 0,
+      "edit": {
+        "n": 7,
+        "median": 1.43646,
+        "p95": 6.67367,
+        "max": 6.67367
+      },
+      "numericProjection": {
+        "n": 7,
+        "median": 0.374,
+        "p95": 1.05479,
+        "max": 1.05479
+      },
+      "explicitDelta": {
+        "n": 7,
+        "median": 0.65633,
+        "p95": 2.83783,
+        "max": 2.83783
+      },
+      "overlapQuery": {
+        "n": 7,
+        "median": 0.4065,
+        "p95": 3.06883,
+        "max": 3.06883
+      },
+      "undo": {
+        "n": 7,
+        "median": 3.69812,
+        "p95": 7.88471,
+        "max": 7.88471
+      }
+    },
+    {
+      "kind": "indexed",
+      "n": 100000,
+      "count": 10000,
+      "dist": "shared",
+      "buildMs": 0.03283400000054826,
+      "createMs": 31.270708999999442,
+      "removeMs": 7.686666999999943,
+      "retained": 5607496,
+      "first": {
+        "examined": 10000,
+        "written": 10000,
+        "rebound": 20000,
+        "relocated": 0,
+        "indexOps": 228159,
+        "allocated": 20000,
+        "released": 20000,
+        "resolutions": 20000,
+        "queryVisits": 0,
+        "slotsMoved": 2609437
+      },
+      "explicit": 10000,
+      "queryHits": 10000,
+      "queryVisits": 10000,
+      "queryResolutions": 20000,
+      "projectionResolutions": 20000,
+      "edit": {
+        "n": 7,
+        "median": 36.16717,
+        "p95": 78.64325,
+        "max": 78.64325
+      },
+      "numericProjection": {
+        "n": 7,
+        "median": 4.02083,
+        "p95": 6.969,
+        "max": 6.969
+      },
+      "explicitDelta": {
+        "n": 7,
+        "median": 1.19471,
+        "p95": 4.74275,
+        "max": 4.74275
+      },
+      "overlapQuery": {
+        "n": 7,
+        "median": 3.70513,
+        "p95": 9.62425,
+        "max": 9.62425
+      },
+      "undo": {
+        "n": 7,
+        "median": 81.23875,
+        "p95": 173.87946,
+        "max": 173.87946
+      }
+    },
+    {
+      "kind": "sparse",
+      "n": 100000,
+      "count": 10000,
+      "dist": "shared",
+      "buildMs": 0.015041999999994005,
+      "createMs": 7.236042000000452,
+      "removeMs": 3.207958000000872,
+      "retained": 2075000,
+      "first": {
+        "examined": 10000,
+        "written": 10000,
+        "rebound": 20000,
+        "relocated": 0,
+        "indexOps": 45003,
+        "allocated": 3,
+        "released": 2,
+        "resolutions": 20000,
+        "queryVisits": 0,
+        "slotsMoved": 3
+      },
+      "explicit": 10000,
+      "queryHits": 10000,
+      "queryVisits": 10000,
+      "queryResolutions": 20000,
+      "projectionResolutions": 20000,
+      "edit": {
+        "n": 7,
+        "median": 13.85808,
+        "p95": 23.12133,
+        "max": 23.12133
+      },
+      "numericProjection": {
+        "n": 7,
+        "median": 1.13496,
+        "p95": 4.72133,
+        "max": 4.72133
+      },
+      "explicitDelta": {
+        "n": 7,
+        "median": 0.84137,
+        "p95": 5.89546,
+        "max": 5.89546
+      },
+      "overlapQuery": {
+        "n": 7,
+        "median": 1.10608,
+        "p95": 2.04933,
+        "max": 2.04933
+      },
+      "undo": {
+        "n": 7,
+        "median": 27.13154,
+        "p95": 137.91604,
+        "max": 137.91604
+      }
+    },
+    {
+      "kind": "cells",
+      "n": 100000,
+      "count": 10000,
+      "dist": "shared",
+      "buildMs": 7.434124999999767,
+      "createMs": 3.492500000000291,
+      "removeMs": 9.398167000001195,
+      "retained": 5755400,
+      "first": {
+        "examined": 10000,
+        "written": 10000,
+        "rebound": 20000,
+        "relocated": 0,
+        "indexOps": 50002,
+        "allocated": 1,
+        "released": 0,
+        "resolutions": 20000,
+        "queryVisits": 0,
+        "slotsMoved": 200001
+      },
+      "explicit": 10000,
+      "queryHits": 10000,
+      "queryVisits": 10000,
+      "queryResolutions": 20000,
+      "projectionResolutions": 20000,
+      "edit": {
+        "n": 7,
+        "median": 9.85387,
+        "p95": 13.27333,
+        "max": 13.27333
+      },
+      "numericProjection": {
+        "n": 7,
+        "median": 0.76462,
+        "p95": 4.27075,
+        "max": 4.27075
+      },
+      "explicitDelta": {
+        "n": 7,
+        "median": 0.54092,
+        "p95": 1.77858,
+        "max": 1.77858
+      },
+      "overlapQuery": {
+        "n": 7,
+        "median": 0.91417,
+        "p95": 3.33025,
+        "max": 3.33025
+      },
+      "undo": {
+        "n": 7,
+        "median": 13.29088,
+        "p95": 38.27817,
+        "max": 38.27817
+      }
+    },
+    {
+      "kind": "numeric",
+      "n": 100000,
+      "count": 10000,
+      "dist": "long",
+      "buildMs": 0.018208000001322944,
+      "createMs": 2.0713340000002063,
+      "removeMs": 2.1132089999991877,
+      "retained": 459424,
+      "first": {
+        "examined": 10000,
+        "written": 10000,
+        "rebound": 0,
+        "relocated": 0,
+        "indexOps": 0,
+        "allocated": 0,
+        "released": 0,
+        "resolutions": 0,
+        "queryVisits": 0,
+        "slotsMoved": 0
+      },
+      "explicit": 10000,
+      "queryHits": 10000,
+      "queryVisits": 10000,
+      "queryResolutions": 0,
+      "projectionResolutions": 0,
+      "edit": {
+        "n": 7,
+        "median": 1.588,
+        "p95": 5.37796,
+        "max": 5.37796
+      },
+      "numericProjection": {
+        "n": 7,
+        "median": 0.36079,
+        "p95": 0.46429,
+        "max": 0.46429
+      },
+      "explicitDelta": {
+        "n": 7,
+        "median": 0.69387,
+        "p95": 2.4325,
+        "max": 2.4325
+      },
+      "overlapQuery": {
+        "n": 7,
+        "median": 0.36288,
+        "p95": 0.97975,
+        "max": 0.97975
+      },
+      "undo": {
+        "n": 7,
+        "median": 1.49271,
+        "p95": 1.88521,
+        "max": 1.88521
+      }
+    },
+    {
+      "kind": "indexed",
+      "n": 100000,
+      "count": 10000,
+      "dist": "long",
+      "buildMs": 0.01300000000082946,
+      "createMs": 18.478084000000308,
+      "removeMs": 8.949916999999914,
+      "retained": 5765536,
+      "first": {
+        "examined": 0,
+        "written": 0,
+        "rebound": 0,
+        "relocated": 55,
+        "indexOps": 260,
+        "allocated": 0,
+        "released": 0,
+        "resolutions": 0,
+        "queryVisits": 0,
+        "slotsMoved": 0
+      },
+      "explicit": 10000,
+      "queryHits": 10000,
+      "queryVisits": 10000,
+      "queryResolutions": 20000,
+      "projectionResolutions": 20000,
+      "edit": {
+        "n": 7,
+        "median": 0.04487,
+        "p95": 0.09683,
+        "max": 0.09683
+      },
+      "numericProjection": {
+        "n": 7,
+        "median": 1.86667,
+        "p95": 2.39221,
+        "max": 2.39221
+      },
+      "explicitDelta": {
+        "n": 7,
+        "median": 0.7615,
+        "p95": 7.61637,
+        "max": 7.61637
+      },
+      "overlapQuery": {
+        "n": 7,
+        "median": 2.27304,
+        "p95": 3.04375,
+        "max": 3.04375
+      },
+      "undo": {
+        "n": 7,
+        "median": 0.03696,
+        "p95": 0.12104,
+        "max": 0.12104
+      }
+    },
+    {
+      "kind": "sparse",
+      "n": 100000,
+      "count": 10000,
+      "dist": "long",
+      "buildMs": 0.015375000000858563,
+      "createMs": 10.842124999999214,
+      "removeMs": 11.155291000000943,
+      "retained": 5766264,
+      "first": {
+        "examined": 0,
+        "written": 0,
+        "rebound": 0,
+        "relocated": 55,
+        "indexOps": 260,
+        "allocated": 0,
+        "released": 0,
+        "resolutions": 0,
+        "queryVisits": 0,
+        "slotsMoved": 0
+      },
+      "explicit": 10000,
+      "queryHits": 10000,
+      "queryVisits": 10000,
+      "queryResolutions": 20000,
+      "projectionResolutions": 20000,
+      "edit": {
+        "n": 7,
+        "median": 0.01413,
+        "p95": 0.02096,
+        "max": 0.02096
+      },
+      "numericProjection": {
+        "n": 7,
+        "median": 1.45862,
+        "p95": 1.79233,
+        "max": 1.79233
+      },
+      "explicitDelta": {
+        "n": 7,
+        "median": 0.70162,
+        "p95": 5.02017,
+        "max": 5.02017
+      },
+      "overlapQuery": {
+        "n": 7,
+        "median": 1.74858,
+        "p95": 1.97767,
+        "max": 1.97767
+      },
+      "undo": {
+        "n": 7,
+        "median": 0.01979,
+        "p95": 0.0515,
+        "max": 0.0515
+      }
+    },
+    {
+      "kind": "cells",
+      "n": 100000,
+      "count": 10000,
+      "dist": "long",
+      "buildMs": 11.598916999999346,
+      "createMs": 5.556915999999546,
+      "removeMs": 6.084875000000466,
+      "retained": 8947952,
+      "first": {
+        "examined": 0,
+        "written": 0,
+        "rebound": 0,
+        "relocated": 0,
+        "indexOps": 50002,
+        "allocated": 1,
+        "released": 0,
+        "resolutions": 0,
+        "queryVisits": 0,
+        "slotsMoved": 200001
+      },
+      "explicit": 10000,
+      "queryHits": 10000,
+      "queryVisits": 10000,
+      "queryResolutions": 20000,
+      "projectionResolutions": 20000,
+      "edit": {
+        "n": 7,
+        "median": 2.19146,
+        "p95": 14.99608,
+        "max": 14.99608
+      },
+      "numericProjection": {
+        "n": 7,
+        "median": 1.62679,
+        "p95": 3.98279,
+        "max": 3.98279
+      },
+      "explicitDelta": {
+        "n": 7,
+        "median": 0.86554,
+        "p95": 4.7005,
+        "max": 4.7005
+      },
+      "overlapQuery": {
+        "n": 7,
+        "median": 2.07017,
+        "p95": 7.14675,
+        "max": 7.14675
+      },
+      "undo": {
+        "n": 7,
+        "median": 0.88204,
+        "p95": 1.28521,
+        "max": 1.28521
+      }
+    },
+    {
+      "kind": "numeric",
+      "n": 100000,
+      "count": 10000,
+      "dist": "crossing",
+      "buildMs": 0.021791000001030625,
+      "createMs": 2.127707999999984,
+      "removeMs": 2.095083000000159,
+      "retained": 459224,
+      "first": {
+        "examined": 10000,
+        "written": 10000,
+        "rebound": 0,
+        "relocated": 0,
+        "indexOps": 0,
+        "allocated": 0,
+        "released": 0,
+        "resolutions": 0,
+        "queryVisits": 0,
+        "slotsMoved": 0
+      },
+      "explicit": 10000,
+      "queryHits": 10000,
+      "queryVisits": 10000,
+      "queryResolutions": 0,
+      "projectionResolutions": 0,
+      "edit": {
+        "n": 7,
+        "median": 1.69967,
+        "p95": 7.07058,
+        "max": 7.07058
+      },
+      "numericProjection": {
+        "n": 7,
+        "median": 0.36637,
+        "p95": 1.55787,
+        "max": 1.55787
+      },
+      "explicitDelta": {
+        "n": 7,
+        "median": 0.90333,
+        "p95": 4.44871,
+        "max": 4.44871
+      },
+      "overlapQuery": {
+        "n": 7,
+        "median": 0.36796,
+        "p95": 2.50458,
+        "max": 2.50458
+      },
+      "undo": {
+        "n": 7,
+        "median": 1.59729,
+        "p95": 2.57533,
+        "max": 2.57533
+      }
+    },
+    {
+      "kind": "indexed",
+      "n": 100000,
+      "count": 10000,
+      "dist": "crossing",
+      "buildMs": 0.028124999998908606,
+      "createMs": 31.937957999998616,
+      "removeMs": 15.204125000000204,
+      "retained": 5620200,
+      "first": {
+        "examined": 0,
+        "written": 0,
+        "rebound": 0,
+        "relocated": 115,
+        "indexOps": 282,
+        "allocated": 0,
+        "released": 0,
+        "resolutions": 0,
+        "queryVisits": 0,
+        "slotsMoved": 0
+      },
+      "explicit": 10000,
+      "queryHits": 10000,
+      "queryVisits": 10000,
+      "queryResolutions": 20000,
+      "projectionResolutions": 20000,
+      "edit": {
+        "n": 7,
+        "median": 0.05971,
+        "p95": 0.10275,
+        "max": 0.10275
+      },
+      "numericProjection": {
+        "n": 7,
+        "median": 1.65971,
+        "p95": 3.83246,
+        "max": 3.83246
+      },
+      "explicitDelta": {
+        "n": 7,
+        "median": 0.80579,
+        "p95": 8.6905,
+        "max": 8.6905
+      },
+      "overlapQuery": {
+        "n": 7,
+        "median": 2.22629,
+        "p95": 3.10958,
+        "max": 3.10958
+      },
+      "undo": {
+        "n": 7,
+        "median": 0.05333,
+        "p95": 0.13371,
+        "max": 0.13371
+      }
+    },
+    {
+      "kind": "sparse",
+      "n": 100000,
+      "count": 10000,
+      "dist": "crossing",
+      "buildMs": 0.008207999999285676,
+      "createMs": 10.134124999998676,
+      "removeMs": 3.9793750000008004,
+      "retained": 1933576,
+      "first": {
+        "examined": 0,
+        "written": 0,
+        "rebound": 0,
+        "relocated": 11,
+        "indexOps": 29,
+        "allocated": 0,
+        "released": 0,
+        "resolutions": 0,
+        "queryVisits": 0,
+        "slotsMoved": 0
+      },
+      "explicit": 10000,
+      "queryHits": 10000,
+      "queryVisits": 10000,
+      "queryResolutions": 20000,
+      "projectionResolutions": 20000,
+      "edit": {
+        "n": 7,
+        "median": 0.01317,
+        "p95": 0.01579,
+        "max": 0.01579
+      },
+      "numericProjection": {
+        "n": 7,
+        "median": 1.21775,
+        "p95": 2.06887,
+        "max": 2.06887
+      },
+      "explicitDelta": {
+        "n": 7,
+        "median": 1.29504,
+        "p95": 5.08529,
+        "max": 5.08529
+      },
+      "overlapQuery": {
+        "n": 7,
+        "median": 1.43512,
+        "p95": 2.00883,
+        "max": 2.00883
+      },
+      "undo": {
+        "n": 7,
+        "median": 0.01296,
+        "p95": 0.01583,
+        "max": 0.01583
+      }
+    },
+    {
+      "kind": "cells",
+      "n": 100000,
+      "count": 10000,
+      "dist": "crossing",
+      "buildMs": 14.86004199999843,
+      "createMs": 6.9792080000006536,
+      "removeMs": 10.063540999999532,
+      "retained": 5613952,
+      "first": {
+        "examined": 0,
+        "written": 0,
+        "rebound": 0,
+        "relocated": 0,
+        "indexOps": 50002,
+        "allocated": 1,
+        "released": 0,
+        "resolutions": 0,
+        "queryVisits": 0,
+        "slotsMoved": 200001
+      },
+      "explicit": 10000,
+      "queryHits": 10000,
+      "queryVisits": 10000,
+      "queryResolutions": 20000,
+      "projectionResolutions": 20000,
+      "edit": {
+        "n": 7,
+        "median": 0.87546,
+        "p95": 5.83975,
+        "max": 5.83975
+      },
+      "numericProjection": {
+        "n": 7,
+        "median": 1.3045,
+        "p95": 2.42642,
+        "max": 2.42642
+      },
+      "explicitDelta": {
+        "n": 7,
+        "median": 0.73917,
+        "p95": 3.86325,
+        "max": 3.86325
+      },
+      "overlapQuery": {
+        "n": 7,
+        "median": 1.13246,
+        "p95": 7.79646,
+        "max": 7.79646
+      },
+      "undo": {
+        "n": 7,
+        "median": 0.99417,
+        "p95": 4.36533,
+        "max": 4.36533
+      }
+    },
+    {
+      "kind": "numeric",
+      "n": 100000,
+      "count": 10000,
+      "dist": "hot",
+      "buildMs": 0.01654200000120909,
+      "createMs": 5.236417000000074,
+      "removeMs": 2.543290999999954,
+      "retained": 457072,
+      "first": {
+        "examined": 10000,
+        "written": 8333,
+        "rebound": 0,
+        "relocated": 0,
+        "indexOps": 0,
+        "allocated": 0,
+        "released": 0,
+        "resolutions": 0,
+        "queryVisits": 0,
+        "slotsMoved": 0
+      },
+      "explicit": 8333,
+      "queryHits": 4583,
+      "queryVisits": 10000,
+      "queryResolutions": 0,
+      "projectionResolutions": 0,
+      "edit": {
+        "n": 7,
+        "median": 2.069,
+        "p95": 20.63692,
+        "max": 20.63692
+      },
+      "numericProjection": {
+        "n": 7,
+        "median": 0.80442,
+        "p95": 1.97946,
+        "max": 1.97946
+      },
+      "explicitDelta": {
+        "n": 7,
+        "median": 1.79321,
+        "p95": 6.16804,
+        "max": 6.16804
+      },
+      "overlapQuery": {
+        "n": 7,
+        "median": 0.49571,
+        "p95": 2.13033,
+        "max": 2.13033
+      },
+      "undo": {
+        "n": 7,
+        "median": 4.28808,
+        "p95": 7.67117,
+        "max": 7.67117
+      }
+    },
+    {
+      "kind": "indexed",
+      "n": 100000,
+      "count": 10000,
+      "dist": "hot",
+      "buildMs": 0.06570800000008603,
+      "createMs": 36.333042000000205,
+      "removeMs": 31.287959000001138,
+      "retained": 5617536,
+      "first": {
+        "examined": 2500,
+        "written": 2500,
+        "rebound": 5000,
+        "relocated": 0,
+        "indexOps": 130633,
+        "allocated": 5000,
+        "released": 5000,
+        "resolutions": 5000,
+        "queryVisits": 0,
+        "slotsMoved": 628304
+      },
+      "explicit": 8333,
+      "queryHits": 4583,
+      "queryVisits": 10000,
+      "queryResolutions": 20000,
+      "projectionResolutions": 20000,
+      "edit": {
+        "n": 7,
+        "median": 14.57929,
+        "p95": 25.53071,
+        "max": 25.53071
+      },
+      "numericProjection": {
+        "n": 7,
+        "median": 3.13338,
+        "p95": 15.44579,
+        "max": 15.44579
+      },
+      "explicitDelta": {
+        "n": 7,
+        "median": 0.87875,
+        "p95": 3.31575,
+        "max": 3.31575
+      },
+      "overlapQuery": {
+        "n": 7,
+        "median": 4.33542,
+        "p95": 9.93575,
+        "max": 9.93575
+      },
+      "undo": {
+        "n": 7,
+        "median": 16.38858,
+        "p95": 22.47417,
+        "max": 22.47417
+      }
+    },
+    {
+      "kind": "sparse",
+      "n": 100000,
+      "count": 10000,
+      "dist": "hot",
+      "buildMs": 0.014583000000129687,
+      "createMs": 72.39154199999939,
+      "removeMs": 13.992750000001251,
+      "retained": 2076080,
+      "first": {
+        "examined": 2500,
+        "written": 2500,
+        "rebound": 5000,
+        "relocated": 6,
+        "indexOps": 28354,
+        "allocated": 3,
+        "released": 2,
+        "resolutions": 5000,
+        "queryVisits": 0,
+        "slotsMoved": 36
+      },
+      "explicit": 8333,
+      "queryHits": 4583,
+      "queryVisits": 10000,
+      "queryResolutions": 20000,
+      "projectionResolutions": 20000,
+      "edit": {
+        "n": 7,
+        "median": 4.5745,
+        "p95": 11.47938,
+        "max": 11.47938
+      },
+      "numericProjection": {
+        "n": 7,
+        "median": 1.68929,
+        "p95": 16.64229,
+        "max": 16.64229
+      },
+      "explicitDelta": {
+        "n": 7,
+        "median": 0.89233,
+        "p95": 11.59996,
+        "max": 11.59996
+      },
+      "overlapQuery": {
+        "n": 7,
+        "median": 1.19288,
+        "p95": 7.77417,
+        "max": 7.77417
+      },
+      "undo": {
+        "n": 7,
+        "median": 40.57533,
+        "p95": 99.68679,
+        "max": 99.68679
+      }
+    },
+    {
+      "kind": "cells",
+      "n": 100000,
+      "count": 10000,
+      "dist": "hot",
+      "buildMs": 11.149458000001687,
+      "createMs": 5.892791999998735,
+      "removeMs": 9.338916000000609,
+      "retained": 5756192,
+      "first": {
+        "examined": 5000,
+        "written": 5000,
+        "rebound": 10000,
+        "relocated": 0,
+        "indexOps": 50002,
+        "allocated": 1,
+        "released": 0,
+        "resolutions": 10000,
+        "queryVisits": 0,
+        "slotsMoved": 200001
+      },
+      "explicit": 8333,
+      "queryHits": 4583,
+      "queryVisits": 10000,
+      "queryResolutions": 20000,
+      "projectionResolutions": 20000,
+      "edit": {
+        "n": 7,
+        "median": 7.20508,
+        "p95": 15.49883,
+        "max": 15.49883
+      },
+      "numericProjection": {
+        "n": 7,
+        "median": 2.05313,
+        "p95": 4.90233,
+        "max": 4.90233
+      },
+      "explicitDelta": {
+        "n": 7,
+        "median": 1.07246,
+        "p95": 3.90333,
+        "max": 3.90333
+      },
+      "overlapQuery": {
+        "n": 7,
+        "median": 1.3335,
+        "p95": 9.364,
+        "max": 9.364
+      },
+      "undo": {
+        "n": 7,
+        "median": 18.12033,
+        "p95": 40.17771,
+        "max": 40.17771
+      }
+    }
+  ]
+}

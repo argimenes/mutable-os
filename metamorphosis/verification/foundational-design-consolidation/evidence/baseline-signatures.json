@@ -1,0 +1,72 @@
+[
+  {
+    "file": "application/commands.mjs",
+    "line": 184,
+    "name": "dispatch",
+    "parameters": [
+      "key",
+      "args",
+      "expected",
+      "context",
+      "origin",
+      "input",
+      "current"
+    ]
+  },
+  {
+    "file": "application/index.d.mts",
+    "line": 391,
+    "name": "dispatch",
+    "parameters": [
+      "ref",
+      "key",
+      "args",
+      "expected",
+      "origin",
+      "input",
+      "current"
+    ]
+  },
+  {
+    "file": "application/index.d.mts",
+    "line": 650,
+    "name": "relation",
+    "parameters": [
+      "id",
+      "kind",
+      "role",
+      "subject",
+      "owner",
+      "target",
+      "order"
+    ]
+  },
+  {
+    "file": "application/lease.mjs",
+    "line": 160,
+    "name": "dispatchLeaseCommand",
+    "parameters": [
+      "ref",
+      "key",
+      "args",
+      "expected",
+      "origin",
+      "input",
+      "current"
+    ]
+  },
+  {
+    "file": "application/profile.mjs",
+    "line": 145,
+    "name": "relation",
+    "parameters": [
+      "id",
+      "kind",
+      "role",
+      "subject",
+      "owner",
+      "target",
+      "order"
+    ]
+  }
+]

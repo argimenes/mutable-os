@@ -1,0 +1,8 @@
+check 0
+tests 0
+desktop-build 0
+native 0
+i2 0
+i3 0
+i4 0
+hybrid 0

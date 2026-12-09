@@ -1,0 +1,6 @@
+benchmark deterministic observations match
+i1c-walkthroughs deterministic observations match
+i1d-compare deterministic observations match
+i1c-pair deterministic observations match
+i1c-compare deterministic observations match
+Both Flint runs restored the original text and performed zero unrelated measured work

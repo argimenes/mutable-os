@@ -1,0 +1,294 @@
+
+> test
+> node --experimental-strip-types --test test/*.test.mjs
+
+(node:38629) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:38630) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: resolved module edges respect the SDK, including re-exports and dynamic imports
+ok 1 - resolved module edges respect the SDK, including re-exports and dynamic imports
+  ---
+  duration_ms: 245.058458
+  ...
+# Subtest: semantic SDK and all registered foundation types compile without DOM or Node globals
+ok 2 - semantic SDK and all registered foundation types compile without DOM or Node globals
+  ---
+  duration_ms: 1002.7175
+  ...
+# Subtest: Solid fixture and independent browser workload import only public host and semantic entries
+ok 3 - Solid fixture and independent browser workload import only public host and semantic entries
+  ---
+  duration_ms: 14.42425
+  ...
+# Subtest: I2 desktop, local adapter and independent fixtures use public semantic, admission and lifecycle entries
+ok 4 - I2 desktop, local adapter and independent fixtures use public semantic, admission and lifecycle entries
+  ---
+  duration_ms: 81.511917
+  ...
+# Subtest: physical input and semantic authority have no concrete composite dispatch
+ok 5 - physical input and semantic authority have no concrete composite dispatch
+  ---
+  duration_ms: 1.909209
+  ...
+# Subtest: the headless arbiter is independent of gesture vocabulary, native events and providers
+ok 6 - the headless arbiter is independent of gesture vocabulary, native events and providers
+  ---
+  duration_ms: 0.485958
+  ...
+# (node:38631) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: reject runtime disposal atomically throughout block and owner publication, continue after failure
+ok 7 - reject runtime disposal atomically throughout block and owner publication, continue after failure
+  ---
+  duration_ms: 99.625291
+  ...
+# Subtest: owner metadata is filtered by dependency, content is local, no-op and rejection are quiet
+ok 8 - owner metadata is filtered by dependency, content is local, no-op and rejection are quiet
+  ---
+  duration_ms: 2.815375
+  ...
+# Subtest: large text splices and Unicode conversions match an independent scalar-array oracle
+ok 9 - large text splices and Unicode conversions match an independent scalar-array oracle
+  ---
+  duration_ms: 703.376625
+  ...
+# Subtest: candidate queries, affinities, consumption and exact inverse match reconstructed membership
+ok 10 - candidate queries, affinities, consumption and exact inverse match reconstructed membership
+  ---
+  duration_ms: 432.817
+  ...
+# Subtest: shared sparse handles survive disjoint prefix insertion and are reclaimed at retirement
+ok 11 - shared sparse handles survive disjoint prefix insertion and are reclaimed at retirement
+  ---
+  duration_ms: 41.189416
+  ...
+# Subtest: history preimage units survive Undo and release on divergent edits or disposal
+ok 12 - history preimage units survive Undo and release on divergent edits or disposal
+  ---
+  duration_ms: 2.336375
+  ...
+# Subtest: large prefix edit bounds reindexing and sparse Cell demand to the active Block
+ok 13 - large prefix edit bounds reindexing and sparse Cell demand to the active Block
+  ---
+  duration_ms: 84.485916
+  ...
+# Subtest: lazy Cell reads within an earlier subscriber observe one coherent accepted generation
+ok 14 - lazy Cell reads within an earlier subscriber observe one coherent accepted generation
+  ---
+  duration_ms: 1.270375
+  ...
+# Subtest: continuous prefix typing keeps text and optional Cell directories bounded
+ok 15 - continuous prefix typing keeps text and optional Cell directories bounded
+  ---
+  duration_ms: 30.628875
+  ...
+# (node:38632) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: overlapping replacements, explicit retirement, exact inverses and divergent history
+ok 16 - overlapping replacements, explicit retirement, exact inverses and divergent history
+  ---
+  duration_ms: 28.84325
+  ...
+# Subtest: registration is atomic, graph validates both ends, ownership and minimum counts
+ok 17 - registration is atomic, graph validates both ends, ownership and minimum counts
+  ---
+  duration_ms: 9.76025
+  ...
+# Subtest: outside types exercise the same accepted and rejected mutation paths as built-ins
+ok 18 - outside types exercise the same accepted and rejected mutation paths as built-ins
+  ---
+  duration_ms: 8.021167
+  ...
+# Subtest: only the edited bucket and subscribers participate with 1 or 1000 unrelated clients
+ok 19 - only the edited bucket and subscribers participate with 1 or 1000 unrelated clients
+  ---
+  duration_ms: 216.973792
+  ...
+# Subtest: generated scalar edits agree with independent string, coordinate and Cell oracles
+ok 20 - generated scalar edits agree with independent string, coordinate and Cell oracles
+  ---
+  duration_ms: 198.974542
+  ...
+# Subtest: post-commit delivery is isolated, immutable, non-reentrant and disposable
+ok 21 - post-commit delivery is isolated, immutable, non-reentrant and disposable
+  ---
+  duration_ms: 2.292917
+  ...
+# Subtest: seeded range changes and local queries agree with a per-character membership oracle
+ok 22 - seeded range changes and local queries agree with a per-character membership oracle
+  ---
+  duration_ms: 143.0245
+  ...
+# Subtest: partially read caller arguments cannot cause a nested mutation during admission
+ok 23 - partially read caller arguments cannot cause a nested mutation during admission
+  ---
+  duration_ms: 1.331834
+  ...
+# Subtest: a refused move reads no destination index when its source has no movable parent
+ok 24 - a refused move reads no destination index when its source has no movable parent
+  ---
+  duration_ms: 2.397625
+  ...
+# Subtest: move, assembly and text history restore sibling order and the same text editor
+ok 25 - move, assembly and text history restore sibling order and the same text editor
+  ---
+  duration_ms: 15.272875
+  ...
+# (node:38633) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: compact forward, inverse and redo preserve suffix IDs with bounded directory and overlap work
+ok 26 - compact forward, inverse and redo preserve suffix IDs with bounded directory and overlap work
+  ---
+  duration_ms: 513.764958
+  ...
+# Subtest: a shared gap splits by affinity once, spares an adjacent deletion and releases divergent preimages
+ok 27 - a shared gap splits by affinity once, spares an adjacent deletion and releases divergent preimages
+  ---
+  duration_ms: 70.626459
+  ...
+# Subtest: external revision-specific details survive later commits and reject a delayed lookup
+ok 28 - external revision-specific details survive later commits and reject a delayed lookup
+  ---
+  duration_ms: 16.951417
+  ...
+# Subtest: generated production splices and both history directions agree with scalar membership for every affinity
+ok 29 - generated production splices and both history directions agree with scalar membership for every affinity
+  ---
+  duration_ms: 247.430958
+  ...
+# Subtest: surviving handles and subtree maxima remain ordered through page splits, merges and inverse replay
+ok 30 - surviving handles and subtree maxima remain ordered through page splits, merges and inverse replay
+  ---
+  duration_ms: 89.739667
+  ...
+# (node:38634) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: large pasted spans remain lazy and preserve both boundary Cell identities
+ok 31 - large pasted spans remain lazy and preserve both boundary Cell identities
+  ---
+  duration_ms: 310.056334
+  ...
+# Subtest: Cell work distinguishes new identities from transferred and dropped references
+ok 32 - Cell work distinguishes new identities from transferred and dropped references
+  ---
+  duration_ms: 1.75775
+  ...
+# Subtest: one valid lookup can compare several page ends and an invalid index compares none
+ok 33 - one valid lookup can compare several page ends and an invalid index compares none
+  ---
+  duration_ms: 0.599
+  ...
+# (node:38635) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a third-party presentation registers through the exported host SDK and loses its lease at unmount
+ok 34 - a third-party presentation registers through the exported host SDK and loses its lease at unmount
+  ---
+  duration_ms: 51.075125
+  ...
+# Subtest: the public semantic entry point exposes factories and a disposable materialisation only
+ok 35 - the public semantic entry point exposes factories and a disposable materialisation only
+  ---
+  duration_ms: 0.568167
+  ...
+# (node:38636) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a repeat launch discovers the live writer and checks its Workspace
+ok 36 - a repeat launch discovers the live writer and checks its Workspace
+  ---
+  duration_ms: 1916.234667
+  ...
+# (node:38638) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# node:internal/modules/esm/resolve:857
+#   throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);
+#         ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'ajv' imported from /private/tmp/fdc-control/metamorphosis/chrysalis-i/application/commands.mjs
+#     at packageResolve (node:internal/modules/esm/resolve:857:9)
+#     at moduleResolve (node:internal/modules/esm/resolve:926:18)
+#     at defaultResolve (node:internal/modules/esm/resolve:1056:11)
+#     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:654:12)
+#     at \#cachedDefaultResolve (node:internal/modules/esm/loader:603:25)
+#     at ModuleLoader.resolve (node:internal/modules/esm/loader:586:38)
+#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:242:38)
+#     at ModuleJob._link (node:internal/modules/esm/module_job:135:49) {
+#   code: 'ERR_MODULE_NOT_FOUND'
+# }
+# Node.js v22.12.0
+# Subtest: test/i2.test.mjs
+not ok 8 - test/i2.test.mjs
+  ---
+  duration_ms: 601.362875
+  location: '/private/tmp/fdc-control/metamorphosis/chrysalis-i/test/i2.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:38644) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# node:internal/modules/esm/resolve:857
+#   throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);
+#         ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'ajv' imported from /private/tmp/fdc-control/metamorphosis/chrysalis-i/application/commands.mjs
+#     at packageResolve (node:internal/modules/esm/resolve:857:9)
+#     at moduleResolve (node:internal/modules/esm/resolve:926:18)
+#     at defaultResolve (node:internal/modules/esm/resolve:1056:11)
+#     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:654:12)
+#     at \#cachedDefaultResolve (node:internal/modules/esm/loader:603:25)
+#     at ModuleLoader.resolve (node:internal/modules/esm/loader:586:38)
+#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:242:38)
+#     at ModuleJob._link (node:internal/modules/esm/module_job:135:49) {
+#   code: 'ERR_MODULE_NOT_FOUND'
+# }
+# Node.js v22.12.0
+# Subtest: test/i3.test.mjs
+not ok 9 - test/i3.test.mjs
+  ---
+  duration_ms: 689.6485
+  location: '/private/tmp/fdc-control/metamorphosis/chrysalis-i/test/i3.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:38646) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# node:internal/modules/esm/resolve:857
+#   throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);
+#         ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'ajv' imported from /private/tmp/fdc-control/metamorphosis/chrysalis-i/application/commands.mjs
+#     at packageResolve (node:internal/modules/esm/resolve:857:9)
+#     at moduleResolve (node:internal/modules/esm/resolve:926:18)
+#     at defaultResolve (node:internal/modules/esm/resolve:1056:11)
+#     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:654:12)
+#     at \#cachedDefaultResolve (node:internal/modules/esm/loader:603:25)
+#     at ModuleLoader.resolve (node:internal/modules/esm/loader:586:38)
+#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:242:38)
+#     at ModuleJob._link (node:internal/modules/esm/module_job:135:49) {
+#   code: 'ERR_MODULE_NOT_FOUND'
+# }
+# Node.js v22.12.0
+# Subtest: test/i4.test.mjs
+not ok 10 - test/i4.test.mjs
+  ---
+  duration_ms: 485.318125
+  location: '/private/tmp/fdc-control/metamorphosis/chrysalis-i/test/i4.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..39
+# tests 39
+# suites 0
+# pass 36
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2889.910708
