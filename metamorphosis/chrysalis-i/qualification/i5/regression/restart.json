@@ -1,0 +1,274 @@
+{
+  "chrome": "158.0.8127.108",
+  "platform": "darwin",
+  "document": {
+    "format": "mutable.chrysalis",
+    "schema": 1,
+    "kind": "document",
+    "owner": "8445ba49-6080-40a5-9d52-55d5d68431ac",
+    "root": "doc",
+    "rev": 24,
+    "blocks": [
+      {
+        "id": "doc",
+        "type": "core/document@1",
+        "rev": 0,
+        "data": {},
+        "properties": []
+      },
+      {
+        "id": "text",
+        "type": "core/text@1",
+        "rev": 24,
+        "data": {
+          "text": "Field notes\nSecond line!"
+        },
+        "properties": []
+      }
+    ],
+    "relations": [
+      {
+        "id": "content",
+        "kind": "owned",
+        "role": "core/content@1",
+        "subject": "doc",
+        "object": {
+          "owner": "8445ba49-6080-40a5-9d52-55d5d68431ac",
+          "id": "text"
+        },
+        "order": 0
+      }
+    ],
+    "standoff": [
+      {
+        "id": "p1",
+        "type": "trial/red@1",
+        "value": true,
+        "meta": {},
+        "segments": [
+          {
+            "id": "s1",
+            "block": "text",
+            "anchor": {
+              "kind": "range",
+              "start": 0,
+              "end": 5
+            }
+          }
+        ]
+      },
+      {
+        "id": "p2",
+        "type": "trial/blue@1",
+        "value": true,
+        "meta": {},
+        "segments": [
+          {
+            "id": "s2",
+            "block": "text",
+            "anchor": {
+              "kind": "range",
+              "start": 6,
+              "end": 11
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "workspace": {
+    "format": "mutable.chrysalis",
+    "schema": 1,
+    "kind": "workspace",
+    "owner": "2d2ff332-e78c-4cca-8fbe-3d65bb10e4a6",
+    "root": "ws",
+    "rev": 13,
+    "blocks": [
+      {
+        "id": "ws",
+        "type": "core/workspace@1",
+        "rev": 0,
+        "data": {},
+        "properties": []
+      },
+      {
+        "id": "e2a8086b-0b30-471c-b05e-a9fe09373a56",
+        "type": "core/application@1",
+        "rev": 0,
+        "data": {
+          "definition": "core/editor@1"
+        },
+        "properties": []
+      },
+      {
+        "id": "b8237eb4-6524-4985-81c1-50f9d28a51b3",
+        "type": "core/window@1",
+        "rev": 0,
+        "data": {},
+        "properties": []
+      },
+      {
+        "id": "14e505b8-2932-44e9-a55a-02f50bac2c20",
+        "type": "core/window@1",
+        "rev": 0,
+        "data": {},
+        "properties": []
+      }
+    ],
+    "relations": [
+      {
+        "id": "6203d0f0-f92d-4afc-9f3e-dde8c41d5883",
+        "kind": "owned",
+        "role": "core/application@1",
+        "subject": "ws",
+        "object": {
+          "owner": "2d2ff332-e78c-4cca-8fbe-3d65bb10e4a6",
+          "id": "e2a8086b-0b30-471c-b05e-a9fe09373a56"
+        },
+        "order": 0
+      },
+      {
+        "id": "f3c1633a-5729-4afc-88fe-eebedbe0535a",
+        "kind": "reference",
+        "role": "core/opens@1",
+        "subject": "e2a8086b-0b30-471c-b05e-a9fe09373a56",
+        "object": {
+          "owner": "8445ba49-6080-40a5-9d52-55d5d68431ac",
+          "id": "doc"
+        },
+        "order": 0
+      },
+      {
+        "id": "60f9f1fd-e794-44fd-8580-ded1f16cd615",
+        "kind": "owned",
+        "role": "core/window@1",
+        "subject": "ws",
+        "object": {
+          "owner": "2d2ff332-e78c-4cca-8fbe-3d65bb10e4a6",
+          "id": "b8237eb4-6524-4985-81c1-50f9d28a51b3"
+        },
+        "order": 1
+      },
+      {
+        "id": "1ff12f5f-83a0-4120-9e79-9dba9b3e5418",
+        "kind": "reference",
+        "role": "core/presents@1",
+        "subject": "b8237eb4-6524-4985-81c1-50f9d28a51b3",
+        "object": {
+          "owner": "2d2ff332-e78c-4cca-8fbe-3d65bb10e4a6",
+          "id": "e2a8086b-0b30-471c-b05e-a9fe09373a56"
+        },
+        "order": 0
+      },
+      {
+        "id": "a6e63f3a-7a9e-4504-95d2-67f3d529f083",
+        "kind": "owned",
+        "role": "core/window@1",
+        "subject": "ws",
+        "object": {
+          "owner": "2d2ff332-e78c-4cca-8fbe-3d65bb10e4a6",
+          "id": "14e505b8-2932-44e9-a55a-02f50bac2c20"
+        },
+        "order": 2
+      },
+      {
+        "id": "dc639d12-5405-4bc7-85b8-bd316c525d8c",
+        "kind": "reference",
+        "role": "core/presents@1",
+        "subject": "14e505b8-2932-44e9-a55a-02f50bac2c20",
+        "object": {
+          "owner": "2d2ff332-e78c-4cca-8fbe-3d65bb10e4a6",
+          "id": "e2a8086b-0b30-471c-b05e-a9fe09373a56"
+        },
+        "order": 0
+      }
+    ],
+    "locations": [
+      {
+        "owner": "8445ba49-6080-40a5-9d52-55d5d68431ac",
+        "path": "folio.ink"
+      }
+    ],
+    "placements": [
+      {
+        "client": "edefa9d5-302c-4db4-8c2a-cdacb2f3f2b5",
+        "parent": null,
+        "via": "60f9f1fd-e794-44fd-8580-ded1f16cd615",
+        "target": {
+          "owner": "2d2ff332-e78c-4cca-8fbe-3d65bb10e4a6",
+          "id": "b8237eb4-6524-4985-81c1-50f9d28a51b3"
+        },
+        "overrides": [],
+        "bounds": {
+          "x": 594,
+          "y": 89,
+          "width": 445,
+          "height": 470,
+          "z": 3
+        }
+      },
+      {
+        "client": "31dfbde7-d5b5-42e8-b357-f3f95d18fd11",
+        "parent": "edefa9d5-302c-4db4-8c2a-cdacb2f3f2b5",
+        "via": "1ff12f5f-83a0-4120-9e79-9dba9b3e5418",
+        "target": {
+          "owner": "2d2ff332-e78c-4cca-8fbe-3d65bb10e4a6",
+          "id": "e2a8086b-0b30-471c-b05e-a9fe09373a56"
+        },
+        "overrides": []
+      },
+      {
+        "client": "c016cb8b-fe3f-4f76-b6f1-461967761fb6",
+        "parent": "31dfbde7-d5b5-42e8-b357-f3f95d18fd11",
+        "via": "f3c1633a-5729-4afc-88fe-eebedbe0535a",
+        "target": {
+          "owner": "8445ba49-6080-40a5-9d52-55d5d68431ac",
+          "id": "doc"
+        },
+        "overrides": []
+      },
+      {
+        "client": "a78114f2-398d-4548-a0c4-999bb67cc4dd",
+        "parent": null,
+        "via": "a6e63f3a-7a9e-4504-95d2-67f3d529f083",
+        "target": {
+          "owner": "2d2ff332-e78c-4cca-8fbe-3d65bb10e4a6",
+          "id": "14e505b8-2932-44e9-a55a-02f50bac2c20"
+        },
+        "overrides": [],
+        "bounds": {
+          "x": 44,
+          "y": 44,
+          "width": 600,
+          "height": 430,
+          "z": 4
+        }
+      },
+      {
+        "client": "cf21ff46-14ee-443f-b053-a42a37a6c789",
+        "parent": "a78114f2-398d-4548-a0c4-999bb67cc4dd",
+        "via": "dc639d12-5405-4bc7-85b8-bd316c525d8c",
+        "target": {
+          "owner": "2d2ff332-e78c-4cca-8fbe-3d65bb10e4a6",
+          "id": "e2a8086b-0b30-471c-b05e-a9fe09373a56"
+        },
+        "overrides": []
+      },
+      {
+        "client": "50310e72-6a90-429f-a2cb-57e655a36e4c",
+        "parent": "cf21ff46-14ee-443f-b053-a42a37a6c789",
+        "via": "f3c1633a-5729-4afc-88fe-eebedbe0535a",
+        "target": {
+          "owner": "8445ba49-6080-40a5-9d52-55d5d68431ac",
+          "id": "doc"
+        },
+        "overrides": []
+      }
+    ]
+  },
+  "restartedBothProcesses": true,
+  "unrelatedWindowMutations": 0,
+  "typingFileRequests": 0,
+  "recoveredMovedDocument": true,
+  "browserErrors": []
+}

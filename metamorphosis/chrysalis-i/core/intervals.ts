@@ -84,6 +84,10 @@ function rebalanceIntervalSubtree(node: IntervalNode) {
 export class Intervals {
   /** Root of this Block's endpoint-pair tree, absent when it contains no memberships. */
   #root?: IntervalNode;
+  /** Current count of indexed intentional point segments in this Block. Each
+   * attach/detach of an equal-handle pair adds/subtracts one. Range-only
+   * Blocks can skip the two exact point lookups at a query's left edge. */
+  #pointMemberships = 0;
   /** Borrowed runtime diagnostics used to charge visited interval nodes during searches and
    * maintenance. */
   #work: Diagnostics;
@@ -150,6 +154,7 @@ export class Intervals {
       return rebalanceIntervalSubtree(node);
     }
     this.#root = updateMembership(this.#root);
+    if (start === end) this.#pointMemberships += action === 'attach' ? 1 : -1;
   }
 
   /** Borrow IDs for an exact encoded pair, including affinity. Called while
@@ -168,9 +173,8 @@ export class Intervals {
     return [];
   }
 
-  /** Invoke hit once per membership overlapping a nonempty half-open scalar
-   * range. Queries only update diagnostics. Worst case visits every node when
-   * the query intersects all ranges. Touching endpoints alone do not overlap. */
+  /** Invoke hit once per range sharing a scalar with [startScalar,endScalar)
+   * or point in that interval. The caller admits a nonempty interval. */
   visitOverlappingPropertyIds(startScalar: number, endScalar: number, hit: (id: number) => void) {
     const work = this.#work;
     // Skip a whole branch whose furthest end has already been passed. After
@@ -195,8 +199,36 @@ export class Intervals {
       visitOverlappingSubtree(node.right);
     }
     visitOverlappingSubtree(this.#root);
+    // The strict end comparison above visits interior points. Only a point
+    // exactly at the left edge can match after its subtree was pruned.
+    if (this.#pointMemberships) {
+      for (const key of [2 * startScalar, 2 * startScalar + 1]) {
+        for (const id of this.findIdsWithExactEndpoints(key, key)) hit(id);
+      }
+    }
+  }
+
+  /** Visit only memberships fully contained in a nonempty Block-local scalar
+   * interval. Prune by start before examining the end of an endpoint pair,
+   * so even thousands of identical ranges crossing both edges cost one
+   * comparison at their node. Points at the exclusive end do not qualify. */
+  visitContainedSegmentIds(startGap: number, endGap: number, hit: (id: number) => void) {
+    const work = this.#work;
+    function visitStartsWithinInterval(node: Branch) {
+      if (!node) return;
+      work.intervalIndexSteps++;
+      const start = readAnchorScalarGap(node.start);
+      if (start >= startGap) visitStartsWithinInterval(node.left);
+      if (start >= endGap) return;
+      if (start >= startGap && readAnchorScalarGap(node.end) <= endGap) {
+        for (const id of node.ids) hit(id);
+      }
+      visitStartsWithinInterval(node.right);
+    }
+    visitStartsWithinInterval(this.#root);
   }
   discardIntervalTree() {
     this.#root = undefined;
+    this.#pointMemberships = 0;
   }
 }

@@ -134,6 +134,7 @@ export function createRuntime(
     revision: options.revision,
     unsaved: options.unsaved,
     historyLimit: options.historyLimit,
+    semanticAuthoring: options.semanticAuthoring,
   };
   // Active membership controls lookup. Retirement removes only this entry.
   const nodes = new Map<string, GraphNode>();
@@ -152,6 +153,9 @@ export function createRuntime(
     listenerFailures: 0,
   };
   const detail: Diagnostics = {
+    semanticInventories: 0,
+    semanticHits: 0,
+    semanticHistoryUnits: 0,
     coordinateSteps: 0,
     pairWrites: 0,
     chunksMade: 0,
@@ -258,7 +262,10 @@ export function createRuntime(
         if (writers.has(node.ref.owner)) {
           throw Error('duplicate owner root');
         }
-        writers.set(node.ref.owner, new DocumentWriter(registry, work, detail, baseline));
+        writers.set(
+          node.ref.owner,
+          new DocumentWriter(node.ref.owner, registry, work, detail, baseline),
+        );
       }
       activateNodeIdentity(node);
     }
@@ -334,6 +341,15 @@ export function createRuntime(
   admitInitialRelationships(graph.edges, requireActiveNode);
   validateOwnershipForest(nodes.values());
   for (const node of nodes.values()) bindNodeContent(node, writers.get(node.ref.owner)!);
+  const standoff = graph.standoff ?? [];
+  for (const property of standoff) {
+    const writer = writers.get(property.document);
+    if (!writer) throw Error('Unknown semantic Document');
+    writer.reserveRestoredIdentity(property.id);
+    for (const segment of property.segments) writer.reserveRestoredIdentity(segment.id);
+  }
+  for (const property of standoff)
+    writers.get(property.document)!.restoreSemanticProperty(property);
   for (const writer of writers.values()) {
     writer.releaseRestoredIdChecks();
   }
@@ -379,30 +395,75 @@ export function createRuntime(
       const { owner } = requireOwnerRoot(root).ref;
       const writer = writers.get(owner)!;
       let truncatedBlock: GraphNode | undefined;
-      return writer.commitStructuralEdit(
-        revision,
-        () =>
-          prepareOwnershipAssembly(
-            plan,
-            {
-              getLiveBlock: (id) => requireActiveNode({ owner, id }),
-              createDetachedBlock: (block) => buildDetachedNode({ ...block, owner }, 'create'),
-              lifetime,
-              countListenerFailure,
+      let destinationId: string | undefined;
+      let destination: GraphNode | undefined;
+      function prepareTruncation() {
+        const truncate = plan.truncate;
+        if (!truncate) return;
+        const { block, at, toNewBlock } = truncate;
+        truncatedBlock = requireActiveNode({ owner, id: block });
+        if (truncatedBlock.content.kind !== 'editor') throw Error('truncate requires a text Block');
+        destinationId = toNewBlock;
+        if (toNewBlock !== undefined && (typeof toNewBlock !== 'string' || !toNewBlock)) {
+          throw Error('Invalid split destination');
+        }
+        return {
+          editor: truncatedBlock.content.editor,
+          at,
+          prepareSplitDestination: toNewBlock === undefined ? undefined : prepareSplitDestination,
+        };
+      }
+      /** Bind only the named new text seed after successful structural staging.
+       * The node stays outside live lookup until graph installation. The writer
+       * receives the exact destination state for preparing segment arrivals. */
+      function prepareSplitDestination(suffix: string) {
+        if (destination?.content.kind !== 'seed' || destination.content.text !== suffix) {
+          throw Error('Split destination must be a new Text Block containing the exact suffix');
+        }
+        const editor = writer.bindTextBlockEditor(destination.ref, suffix);
+        destination.content = { kind: 'editor', editor };
+        writer.setEditorActive(editor, false);
+        return editor;
+      }
+      function prepareMemberships() {
+        return prepareOwnershipAssembly(
+          plan,
+          {
+            getLiveBlock: (id) => requireActiveNode({ owner, id }),
+            createDetachedBlock(block) {
+              const node = buildDetachedNode({ ...block, owner }, 'create');
+              if (node.ref.id === destinationId) destination = node;
+              return node;
             },
-            truncatedBlock,
-          ),
-        () => {
-          const truncate = plan.truncate;
-          if (!truncate) return;
-          truncatedBlock = requireActiveNode({ owner, id: truncate.block });
-          if (truncatedBlock.content.kind !== 'editor')
-            throw Error('truncate requires a text Block');
-          return { editor: truncatedBlock.content.editor, at: truncate.at };
-        },
-        origin,
-        admit,
-      );
+            requireRetirableBlock(node) {
+              if (node.content.kind !== 'editor') return;
+              const hits = writer.authority.semantics.query(node.ref.id, { kind: 'block' });
+              if (hits.some((hit) => hit.header.owner.kind === 'document')) {
+                throw Error(
+                  'Move or remove the Document-owned segments before retiring this Block',
+                );
+              }
+            },
+            lifetime,
+            countListenerFailure,
+          },
+          truncatedBlock,
+        );
+      }
+      try {
+        return writer.commitStructuralEdit(
+          revision,
+          prepareMemberships,
+          prepareTruncation,
+          origin,
+          admit,
+        );
+      } finally {
+        // A rejected split has no history hold. Successful installation made
+        // the new editor active and this release is then a no-op.
+        if (destination?.content.kind === 'editor')
+          writer.closeInactiveEditor(destination.content.editor);
+      }
     },
     /** Validate one move against the post-detachment destination index and net endpoint counts. The writer consumes the reversible installer. The caller receives the owner revision and whether the move changed it. */
     move(root, args, revision) {

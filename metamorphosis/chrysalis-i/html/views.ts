@@ -17,6 +17,7 @@ import type {
   Editor,
   NavigationIntent,
   Ref,
+  RetrievedBlock,
   RelationshipChange,
   Runtime,
   Topology,
@@ -31,6 +32,8 @@ export interface ViewPort {
   occurrence: HTMLElement;
   /** Semantic Block presented by this port, qualified by owner. */
   readonly ref: Ref;
+  /** Detached source snapshot for a read-only occurrence. Live views acquire editor() instead. */
+  readonly retrieved?: RetrievedBlock;
   /** Read the Block’s immutable provider configuration while the occurrence is live. */
   settings(): Readonly<Record<string, unknown>>;
   /** Get ordered children in one declared role for this occurrence’s Block. */
@@ -142,7 +145,7 @@ export function createViews(
 ) {
   const views = new Map<string, View>();
   const styles = new Map<string, MarkStyle>();
-  return {
+  const registry = {
     /** Copy the annotation descriptor at installation so later provider mutations cannot change
      * the style applied to existing occurrences. */
     registerMark(style: MarkStyle) {
@@ -160,11 +163,31 @@ export function createViews(
       }
       views.set(type, view);
     },
+    /** Present a retrieved passage through its ordinary registered Block view. A read-only
+     * port supplies the captured settings and source extents. No editor, child graph or
+     * navigation session is acquired. Releasing this occurrence only removes its own effects. */
+    mountRetrieved(snapshot: RetrievedBlock, surface: HTMLElement): () => void {
+      return registry.mount(
+        {
+          retrieved: snapshot,
+          type: () => snapshot.type,
+          settings: () => snapshot.settings,
+          targets: () => [],
+          editor() {
+            throw Error('Retrieved Block is read-only');
+          },
+        },
+        snapshot.ref,
+        surface,
+      );
+    },
     /** Mount a root reference into a supplied surface. Return a disposer. Failed installation
      * unwinds acquired resources; a later projection failure invalidates this surface. */
     mount(
       runtime: Pick<Runtime, 'editor' | 'targets' | 'type'> &
         Partial<Pick<Runtime, 'parent' | 'settings' | 'subscribeStructure'>> & {
+          /** Present this immutable Block independently of a live Document or input session. */
+          readonly retrieved?: RetrievedBlock;
           /** Optional owner lifetime hook. The returned unregister releases the mount’s callback. */
           onClose?(dispose: () => void): () => void;
           /** Optional owner revision for remembering and revalidating navigation carets. */
@@ -178,12 +201,14 @@ export function createViews(
       let live = true;
       let staleNotice: HTMLElement | undefined;
       const cleanups = new Set<() => void>();
-      if (solver && (!runtime.parent || !runtime.settings)) {
+      if (!runtime.retrieved && solver && (!runtime.parent || !runtime.settings)) {
         throw Error('Navigation requires a topology provider');
       }
       const graph = runtime as Topology;
       const navigationSession =
-        solver && mountNavigation(graph, solver(graph, root), surface, disposeFailedSurface);
+        !runtime.retrieved && solver
+          ? mountNavigation(graph, solver(graph, root), surface, disposeFailedSurface)
+          : undefined;
       if (navigationSession) {
         cleanups.add(navigationSession.dispose);
       }
@@ -228,7 +253,7 @@ export function createViews(
           release(occurrenceCleanups);
         }
         parentScope.add(unmount);
-        if (mountedBlock) {
+        if (mountedBlock && !runtime.retrieved) {
           onClose(mountedBlock(host, surface, ref));
         }
         let cachedEditor: Editor | undefined;
@@ -317,6 +342,7 @@ export function createViews(
           host,
           occurrence: surface,
           ref,
+          retrieved: runtime.retrieved,
           targets,
           onStructure: (fn) => {
             structureListeners().observers.add(fn);
@@ -505,6 +531,7 @@ export function createViews(
       return dispose;
     },
   };
+  return registry;
 }
 
 // A captured command or subscription expires with its originating view.

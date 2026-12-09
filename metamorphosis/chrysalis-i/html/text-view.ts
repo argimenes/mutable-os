@@ -11,7 +11,8 @@
  * [Preview](../../ontology/glossary.md#term-preview) — caller-owned temporary ranges.
  * [Frame](../../ontology/glossary.md#term-animation-frame) — one animation-frame repair of queued IDs.
  */
-import type { AnnotationType, BlockScalarGap, PropertySegmentSnapshot } from '../sdk.ts';
+import type { AnnotationType, BlockScalarGap, PropertySegmentSnapshot, RetrievedBlock } from '../sdk.ts';
+import { createMarkHighlight, reconcileHighlightEndpoints } from './mark-highlight.ts';
 import type { ViewPort } from './views.ts';
 import { inspector as mountRangeInspector } from './inspector.ts';
 import { bindNativeEditingGateway } from './gateway.ts';
@@ -72,6 +73,44 @@ export interface TextViewOptions {
   /** Optional plain-text clipboard adapter for asynchronous native clipboard operations. */
   clipboard?: Pick<Clipboard, 'readText' | 'writeText'>;
 }
+/** Present a saved Block interval as native read-only text. Its single text node preserves
+ * shaping across overlapping effects. Resolve visible scalar gaps to native offsets once,
+ * and use the same registered highlight allocator as the live Text view. Cleanup is registered
+ * before binding effects so a failed mount releases the ranges installed so far. */
+function mountRetrievedText(port: ViewPort, snapshot: RetrievedBlock, styles: readonly MarkStyle[]) {
+  const element = port.host.ownerDocument.createElement('div');
+  element.className = 'flow';
+  const node = port.host.ownerDocument.createTextNode(snapshot.text);
+  element.append(node);
+  port.host.append(element);
+  const byType = new Map(styles.map((style) => [style.type.key, style.highlight]));
+  const contributions: { name: string; range: Range; group: Highlight }[] = [];
+  port.onClose(() => {
+    for (const { name, range, group } of contributions) {
+      group.delete(range);
+      if (!group.size && CSS.highlights.get(name) === group) CSS.highlights.delete(name);
+    }
+  });
+  if (!snapshot.segments.length || !globalThis.CSS?.highlights) return;
+  const offsets = [0];
+  let units = 0;
+  for (const scalar of snapshot.text) {
+    units += scalar.length;
+    offsets.push(units);
+  }
+  for (const { header, segment } of snapshot.segments) {
+    const { anchor } = segment;
+    const name = byType.get(header.type);
+    if (!name || anchor.kind === 'point') continue;
+    const effect = createMarkHighlight(name);
+    if (!effect) continue;
+    contributions.push({ name, ...effect });
+    const start = Math.max(snapshot.interval.start, anchor.start) - snapshot.interval.start;
+    const end = Math.min(snapshot.interval.end, anchor.end) - snapshot.interval.start;
+    reconcileHighlightEndpoints(effect.range, node, offsets[start], offsets[end]);
+  }
+}
+
 /** Install editing, highlights and inspector for this port. Read the whole Block once on
  * mount. Subscribe to synchronous text deltas and coalesce range repair within one frame. */
 export function mountText(
@@ -79,6 +118,7 @@ export function mountText(
   styles: readonly MarkStyle[] = port.markStyles(),
   options: TextViewOptions = {},
 ) {
+  if (port.retrieved) return mountRetrievedText(port, port.retrieved, styles);
   const editor = port.editor();
   const initialText = editor.read();
   const article = document.createElement('section');
@@ -121,28 +161,12 @@ export function mountText(
     let entry = highlightsByMark.get(mark.id);
     if (!entry) {
       const style = styleByType.get(mark.type);
-      if (!style || !globalThis.CSS?.highlights) {
-        return;
-      }
-      let group = CSS.highlights.get(style.highlight);
-      if (!group) {
-        group = new Highlight();
-        CSS.highlights.set(style.highlight, group);
-      }
-      const range = new Range();
-      group.add(range);
-      entry = { range, group };
+      if (!style) return;
+      entry = createMarkHighlight(style.highlight);
+      if (!entry) return;
       highlightsByMark.set(mark.id, entry);
     }
-    const { range } = entry;
-    const start = editor.unitAt(mark.start);
-    const end = editor.unitAt(mark.end);
-    if (range.startContainer !== node || range.startOffset !== start) {
-      range.setStart(node, start);
-    }
-    if (range.endContainer !== node || range.endOffset !== end) {
-      range.setEnd(node, end);
-    }
+    reconcileHighlightEndpoints(entry.range, node, editor.unitAt(mark.start), editor.unitAt(mark.end));
   }
   /** Recreate all known ranges and inspector membership after mount or native projection
    * recovery. Normal committed typing uses the incremental subscriber below. */

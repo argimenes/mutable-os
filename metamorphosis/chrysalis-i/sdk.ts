@@ -29,3 +29,5 @@ export type * from './sdk/runtime.ts';
 export type * from './sdk/diagnostics.ts';
 export type * from './sdk/text-coordinates.ts';
 export type * from './sdk/cell-projection.ts';
+export type * from './sdk/standoff.ts';
+export type * from './sdk/retrieval.ts';

@@ -8,7 +8,14 @@
  * [Registration](../../ontology/glossary.md#term-registration) — A particular listener or extension entry installed with an owner.
  * [Admission](../../ontology/glossary.md#term-admission) — The boundary at which an owner checks a requested change or declaration against its current constraints.
  */
-import type { AnnotationType, BlockType, Registry, Role } from '../sdk.ts';
+import type {
+  AnnotationType,
+  BlockType,
+  JsonValue,
+  Registry,
+  Role,
+  StandoffAnchor,
+} from '../sdk.ts';
 
 /** Require a namespaced name and positive major version. Return the validated original string for lookup. */
 function validateTypeKey(key: string) {
@@ -24,6 +31,21 @@ function requireRegistrationList<T>(value: readonly T[], field: string): readonl
 }
 function isNonemptyName(value: unknown): value is string {
   return typeof value === 'string' && value.length > 0;
+}
+/** Check a captured anchor discriminant before the writer stages a local Mark.
+ * Registration has already validated the policy list and any range-to-point
+ * conversion, so text editing and inverse installation need no policy calls. */
+export function requireAdmittedAnchorKind(policy: AnnotationType, kind: StandoffAnchor['kind']) {
+  if (policy.anchorKinds && !policy.anchorKinds.includes(kind)) {
+    throw Error('Anchor kind ' + kind + ' rejected by ' + policy.key);
+  }
+}
+/** Apply the registered value schema during admission. The caller supplies
+ * immutable JSON. A throwing or declining provider leaves the candidate uninstalled. */
+export function requireAdmittedPropertyValue(policy: AnnotationType, value: JsonValue) {
+  if (policy.validateValue && policy.validateValue(value) !== true) {
+    throw Error('Property value rejected by ' + policy.key);
+  }
 }
 /** Validate relationship direction, kind and cardinality. Freeze a copy so a later caller mutation cannot alter the installed rule. */
 function validateAndFreezeRole(rule: Role) {
@@ -59,65 +81,123 @@ export function createRegistry(): Registry {
         batchKeys.add(key);
       }
       /** Admit owned-child declarations and traversal callbacks together so hosts cannot see a partially checked Block contract. */
-      const admittedBlocks = Array.from(requireRegistrationList(batch.blocks ?? [], 'blocks'), (provider) => {
-        const {
-          key, roles: offeredRoles, navigation: offeredNavigation,
-          validateData, capabilities, movableRoles,
-        } = provider;
-        const navigation = offeredNavigation && Object.freeze({
-          enter: offeredNavigation.enter,
-          step: offeredNavigation.step,
-          verticalTraversal: offeredNavigation.verticalTraversal,
-        });
-        const movable = Object.freeze([...requireRegistrationList(movableRoles ?? [], 'movable roles')]);
-        const admittedCapabilities = Object.freeze([...requireRegistrationList(capabilities, 'capabilities')]);
-        if (!admittedCapabilities.every(isNonemptyName)) throw Error('invalid capability name');
-        if (validateData !== undefined && typeof validateData !== 'function') {
-          throw Error('invalid data validator');
-        }
-        const roles = Array.from(requireRegistrationList(offeredRoles, 'roles'), validateAndFreezeRole);
-        if (new Set(roles.map((role) => role.end + '/' + role.name)).size !== roles.length) {
-          throw Error('ambiguous role');
-        }
-        if (
-          navigation &&
-          (typeof navigation.enter !== 'function' ||
-            typeof navigation.step !== 'function' ||
-            (navigation.verticalTraversal !== undefined &&
-              !['sequential', 'directional'].includes(navigation.verticalTraversal)))
-        ) {
-          throw Error('invalid navigation policy');
-        }
-        for (const name of movable) {
-          if (
-            !roles.some(
-              (role) => role.name === name && role.end === 'subject' && role.kind === 'owned',
-            )
-          ) {
-            throw Error('movable role must declare owned children');
+      const admittedBlocks = Array.from(
+        requireRegistrationList(batch.blocks ?? [], 'blocks'),
+        (provider) => {
+          const {
+            key,
+            roles: offeredRoles,
+            navigation: offeredNavigation,
+            validateData,
+            capabilities,
+            movableRoles,
+          } = provider;
+          const navigation =
+            offeredNavigation &&
+            Object.freeze({
+              enter: offeredNavigation.enter,
+              step: offeredNavigation.step,
+              verticalTraversal: offeredNavigation.verticalTraversal,
+            });
+          const movable = Object.freeze([
+            ...requireRegistrationList(movableRoles ?? [], 'movable roles'),
+          ]);
+          const admittedCapabilities = Object.freeze([
+            ...requireRegistrationList(capabilities, 'capabilities'),
+          ]);
+          if (!admittedCapabilities.every(isNonemptyName)) throw Error('invalid capability name');
+          if (validateData !== undefined && typeof validateData !== 'function') {
+            throw Error('invalid data validator');
           }
-        }
-        return Object.freeze({
-          key,
-          navigation,
-          movableRoles: movable,
-          validateData,
-          roles: Object.freeze(roles),
-          capabilities: admittedCapabilities,
-        });
-      });
-      const admittedAnnotations = Array.from(requireRegistrationList(batch.annotations ?? [], 'annotations'), (provider) => {
-        const { key, label, includeStart, includeEnd } = provider;
-        const definition = Object.freeze({ key, label, includeStart, includeEnd });
-        if (
-          !isNonemptyName(label) ||
-          typeof includeStart !== 'boolean' ||
-          typeof includeEnd !== 'boolean'
-        ) {
-          throw Error('invalid range policy');
-        }
-        return definition;
-      });
+          const roles = Array.from(
+            requireRegistrationList(offeredRoles, 'roles'),
+            validateAndFreezeRole,
+          );
+          if (new Set(roles.map((role) => role.end + '/' + role.name)).size !== roles.length) {
+            throw Error('ambiguous role');
+          }
+          if (
+            navigation &&
+            (typeof navigation.enter !== 'function' ||
+              typeof navigation.step !== 'function' ||
+              (navigation.verticalTraversal !== undefined &&
+                !['sequential', 'directional'].includes(navigation.verticalTraversal)))
+          ) {
+            throw Error('invalid navigation policy');
+          }
+          for (const name of movable) {
+            if (
+              !roles.some(
+                (role) => role.name === name && role.end === 'subject' && role.kind === 'owned',
+              )
+            ) {
+              throw Error('movable role must declare owned children');
+            }
+          }
+          return Object.freeze({
+            key,
+            navigation,
+            movableRoles: movable,
+            validateData,
+            roles: Object.freeze(roles),
+            capabilities: admittedCapabilities,
+          });
+        },
+      );
+      const admittedAnnotations = Array.from(
+        requireRegistrationList(batch.annotations ?? [], 'annotations'),
+        (provider) => {
+          const {
+            key,
+            label,
+            includeStart,
+            includeEnd,
+            replaced,
+            deleted,
+            finalSegment,
+            anchorKinds: suppliedKinds,
+            validateValue,
+          } = provider;
+          const anchorKinds = Object.freeze(
+            suppliedKinds === undefined
+              ? (['range', 'point'] as const)
+              : Array.from(requireRegistrationList(suppliedKinds, 'anchor kinds')),
+          );
+          const convertsRangeToPoint = deleted === 'pointBefore' || deleted === 'pointAfter';
+          if (
+            !anchorKinds.length ||
+            anchorKinds.some((kind) => kind !== 'range' && kind !== 'point') ||
+            new Set(anchorKinds).size !== anchorKinds.length ||
+            (convertsRangeToPoint && anchorKinds.length !== 2)
+          ) {
+            throw Error('Invalid anchor kinds for annotation policy');
+          }
+          if (
+            !isNonemptyName(label) ||
+            typeof includeStart !== 'boolean' ||
+            typeof includeEnd !== 'boolean' ||
+            (validateValue !== undefined && typeof validateValue !== 'function') ||
+            (replaced !== undefined && !['coverReplacement', 'retireSegment'].includes(replaced)) ||
+            (deleted !== undefined &&
+              !['removeSegment', 'pointBefore', 'pointAfter'].includes(deleted)) ||
+            (finalSegment !== undefined &&
+              !['retireProperty', 'refuseRemoval'].includes(finalSegment))
+          ) {
+            throw Error('invalid range policy');
+          }
+          return Object.freeze({
+            key,
+            label,
+            includeStart,
+            includeEnd,
+            replaced,
+            deleted,
+            finalSegment,
+            anchorKinds,
+            validateValue,
+          });
+        },
+      );
       // A provider getter may have installed an independent definition while its inputs were
       // being copied. Check all captured keys after the last provider call and before publishing.
       for (const definition of admittedBlocks) reserveTypeKey(definition.key);

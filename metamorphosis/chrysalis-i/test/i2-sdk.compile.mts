@@ -114,3 +114,23 @@ export function contributeMenu(commands: CommandRegistry, resource: Resource, si
     },
   };
 }
+
+/** Register a semantic edit using the actor's contextual command port. The explicit
+ * Property ID permits two coincident Properties to remain independently selectable. */
+export function registerRetireProperty(commands: CommandRegistry) {
+  return commands.register<{ property: number }>({
+    key: 'example/retire-proof@1',
+    action: 'edit',
+    args: argumentsOf({ property: { type: 'integer', minimum: 1 } }),
+    prepare: ({ property }) => ({ kind: 'standoff', command: { kind: 'removeProperty', property } }),
+  });
+}
+
+/** A Resource actor can supply an edit at a revision. Overriding the writer's final
+ * participant admission from an application client must fail type checking. */
+export function checkActorSemanticAdmission(resource: Resource, property: number) {
+  const edit = { kind: 'updateProperty', property, value: 'revised' } as const;
+  resource.semantics.dispatch(edit, resource.revision);
+  // @ts-expect-error Only the lease, acting for the host, supplies final participant grants.
+  resource.semantics.dispatch(edit, resource.revision, () => true);
+}

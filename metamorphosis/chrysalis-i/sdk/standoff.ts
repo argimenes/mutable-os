@@ -1,0 +1,147 @@
+/** Authored Standoff identities, their current extents and the owner-versioned writer port.
+ * Readers can carry detached semantic data into an independent Block presentation.
+ *
+ * Glossary
+ * [Standoff Property](../../ontology/glossary.md#term-property) — one authored meaning with identified extents.
+ * [Scalar gap](../../ontology/glossary.md#term-text-gap) — Unicode scalar boundary measured from the start of one Block.
+ */
+import type { Receipt } from './editing.ts';
+import type { BlockScalarGap } from './text-coordinates.ts';
+
+export type JsonValue =
+  | null
+  | boolean
+  | number
+  | string
+  | readonly JsonValue[]
+  | { readonly [key: string]: JsonValue };
+/** Ownership is relative to the issuing Document. A Block owner confines every target to that Block. */
+export type PropertyOwner =
+  | { /** Authored identity belongs to the enclosing Document. */ readonly kind: 'document' }
+  | {
+      /** All extents belong to the same authored Block. */ readonly kind: 'block';
+      /** Local Block ID within the transaction's Document. */ readonly block: string;
+    };
+/** A range covers [start,end). A point remains at one gap, following its affinity on insertion. */
+export type StandoffAnchor =
+  | {
+      /** Nonempty covered text. */ readonly kind: 'range';
+      /** Inclusive source scalar gap. */ readonly start: BlockScalarGap;
+      /** Exclusive source scalar gap. */ readonly end: BlockScalarGap;
+    }
+  | {
+      /** Intentional zero-width annotation. */ readonly kind: 'point';
+      /** Source scalar gap including gap zero and EOF. */ readonly at: BlockScalarGap;
+      /** Side of text inserted exactly at the point. */ readonly affinity: 'before' | 'after';
+    };
+export interface StandoffSegment<Identity extends string | number = number> {
+  /** Stable numeric handle in a live Document or an opaque persisted ID in a retrieved edition. */
+  readonly id: Identity;
+  /** Current target's local Block ID in this Document. */
+  readonly block: string;
+  /** Authored ordering key within this Property, independent of position. */
+  readonly order: number;
+  /** Numeric snapshot valid at the revision read. */
+  readonly anchor: StandoffAnchor;
+}
+export interface StandoffHeader<Identity extends string | number = number> {
+  /** Transaction authority's Document ID. */
+  readonly document: string;
+  /** Stable numeric handle in a live Document or an opaque persisted ID in a retrieved edition. */
+  readonly id: Identity;
+  /** Authored owner determining eligible target Blocks. */
+  readonly owner: PropertyOwner;
+  /** Registered semantic policy key. */
+  readonly type: string;
+  /** Detached, recursively immutable semantic payload. */
+  readonly value: JsonValue;
+  /** Detached authored metadata, shared by all segments. */
+  readonly meta: Readonly<Record<string, JsonValue>>;
+  /** Authored order independent of traversal and numerical endpoints. */
+  readonly order: number;
+}
+export interface StandoffProperty extends StandoffHeader {
+  /** All active segments in authored order at the same revision. */
+  readonly segments: readonly StandoffSegment[];
+}
+export type SegmentPlacement = Pick<StandoffSegment, 'block' | 'anchor'>;
+/** New IDs and authored order are assigned by the writer. Restoration has its own admission record. */
+export type SemanticCommand =
+  | (Pick<StandoffHeader, 'owner' | 'type' | 'value'> & {
+      /** Allocate a header and ordered segment identities in one transaction. */
+      kind: 'createProperty';
+      /** Optional authored metadata. Defaults to an empty object. */
+      meta?: StandoffHeader['meta'];
+      /** Nonempty list of initial placements in authored order. */
+      segments: readonly SegmentPlacement[];
+    })
+  | (PropertyTarget & {
+      /** Replace the supplied header fields for every segment. */ kind: 'updateProperty';
+      /** New JSON value. Omission preserves the current value. */ value?: JsonValue;
+      /** New metadata object. Omission preserves the current metadata. */ meta?: StandoffHeader['meta'];
+    })
+  | (PropertyTarget & {
+      /** Retire this identity and all of its extents. */ kind: 'removeProperty';
+    })
+  | (PropertyTarget &
+      SegmentPlacement & { /** Append an identified extent to this header. */ kind: 'addSegment' })
+  | (SegmentTarget & {
+      /** Retire one extent subject to its final-segment policy. */ kind: 'removeSegment';
+    })
+  | (SegmentTarget &
+      SegmentPlacement & {
+        /** Rebind the extent, possibly to another eligible Block. */ kind: 'setAnchor';
+      });
+interface PropertyTarget {
+  /** Live Property handle in this Document's session. */
+  property: number;
+}
+interface SegmentTarget extends PropertyTarget {
+  /** Live segment handle; the writer verifies its membership in the supplied Property. */
+  segment: number;
+}
+/** A Block query returns each matching segment and its current header. */
+export interface SegmentHit<Identity extends string | number = number> {
+  /** Shared, immutable header at the revision read. */
+  readonly header: StandoffHeader<Identity>;
+  /** Detached placement in its original Block coordinates. */
+  readonly segment: StandoffSegment<Identity>;
+}
+export type SegmentQuery =
+  | { /** All segments presently targeting one Block. */ kind: 'block' }
+  | {
+      /** At tests range coverage or coincident points. Boundary tests either endpoint. */ kind:
+        | 'at'
+        | 'boundary';
+      /** Exact scalar gap, including EOF. */ at: BlockScalarGap;
+    }
+  | {
+      /** Intersect tests overlap; contained requires the entire extent inside the query. */ kind:
+        | 'intersect'
+        | 'contained';
+      /** Inclusive lower scalar gap. */ start: BlockScalarGap;
+      /** Exclusive upper scalar gap for point membership. A range ending here can be contained. */ end: BlockScalarGap;
+    };
+export interface StandoffAuthority {
+  /** Active immutable headers in authored order for this registered key. Reads no segment extents. */
+  headers(type: string): readonly StandoffHeader[];
+  /** Resolve one live segment and its header without enumerating sibling extents. */
+  segment(id: number): SegmentHit | undefined;
+  /** Read one header and all its active extents in authored order. */
+  property(id: number): StandoffProperty | undefined;
+  /** Explicit inventory, restricted to the type index when a key is supplied. */
+  properties(type?: string): readonly StandoffProperty[];
+  /** Read local matches with their headers, in Property and Segment authored order. */
+  query(block: string, query: SegmentQuery): readonly SegmentHit[];
+  /** Commit once against the expected owner revision. An actor adapter may check the complete
+   * participant list under the writer guard as its final admission step. Throwing refuses
+   * the entire change. The receipt identifies the affected Property. */
+  dispatch(
+    command: SemanticCommand,
+    revision: number,
+    admitTargets?: (blocks: readonly string[]) => void,
+  ): Receipt & {
+    /** Authored Property handle of the accepted request, including an unchanged request. */
+    readonly property: number;
+  };
+}

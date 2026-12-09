@@ -5,8 +5,14 @@
  * [Delta](../../ontology/glossary.md#term-delta) — Changes published for one accepted revision.
  */
 
-/** Measure detailed work across the runtime. Most fields accumulate; liveAnchors, historyUnits and historyPropertyChanges instead report retained state and may decrease. Compare snapshots at the same lifecycle point. */
+/** Measure detailed work across the runtime. Most fields accumulate; liveAnchors, historyUnits, semanticHistoryUnits and historyPropertyChanges instead report retained state and may decrease. Compare snapshots at the same lifecycle point. */
 export interface Diagnostics {
+  /** Current UTF-16 units charged for serialized header value/metadata images retained in both owner history stacks. */
+  semanticHistoryUnits: number;
+  /** Cumulative calls to enumerate a semantic Property inventory, with or without a type filter. Local segment queries add zero. */
+  semanticInventories: number;
+  /** Cumulative joined segment/header pairs returned by semantic queries or Property inspection. Local endpoint translation adds zero. */
+  semanticHits: number;
   /** Count each binary-search probe of supplementary positions in a text leaf, including preparation. A lookup in an empty position index adds zero. */
   coordinateSteps: number;
   /** Supplementary-position entries charged for initial indices, incoming text and any replacement index built during preparation. */
@@ -23,7 +29,7 @@ export interface Diagnostics {
   unitsJoined: number;
   /** Current retained UTF-16 units of inserted and removed text across undo and redo. Eviction, discarded redo and disposal subtract units. */
   historyUnits: number;
-  /** Current number of retained explicit Property-change records across undo and redo. Eviction or disposal releases them. */
+  /** Current number of retained explicit segment-change records and per-target header damage IDs across undo and redo. Eviction or disposal releases them. */
   historyPropertyChanges: number;
   /** Calls to the editor’s single-ID mark lookup after its live-target and optional revision checks pass, including misses. */
   propertyLookups: number;

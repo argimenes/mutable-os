@@ -86,6 +86,46 @@ A Cell identifies one scalar occurrence inside one projection. Independent proje
 
 The bilateral tests exercise independent semantic and HTML providers, targeted command rejection, generic lookup substitution, withdrawal and retained menu actions. The headless compile excludes DOM and Node globals. [Public semantic tests](test/external.test.mjs) · [Headless compiler and import checks](test/boundaries.test.mjs) · [Application and lookup providers](test/i4.test.mjs) · [Nested lookup withdrawal](test/lookup-result-menu.test.mjs)
 
+## Independent annotated results
+
+A storage provider can explicitly build an immutable retrieval edition from saved Mutable JSON using `indexSavedTextBlocks`. A result consumer uses `retrieveAnnotatedBlock` with a Block reference and an optional half-open source interval, then `views.mountRetrieved` with its ordinary view registry. This supplies the original semantic headers, full source anchors and clipped text independently of a resident Document. [SDK example, storage contract and qualification](../verification/i5/independent-retrieval.md)
+
+## Author a discontinuous Property
+
+Given an active text Block `letter` and another named `note` in the same `resource`, this command makes one shared assertion. Install the annotation definition in the registry before acquiring the resource. Both target Blocks use local Unicode scalar gaps.
+
+```ts
+registry.install({ annotations: [{
+  key: 'edition/reference@1', label: 'Reference', includeStart: false, includeEnd: false,
+  anchorKinds: ['range', 'point'],
+  validateValue: value => value !== null && typeof value === 'object' &&
+    'person' in value && typeof value.person === 'string',
+}] });
+
+const semantics = resource.semantics;
+const receipt = semantics.dispatch({
+  kind: 'createProperty', type: 'edition/reference@1', owner: { kind: 'document' },
+  value: { person: 'Ada' },
+  segments: [
+    { block: 'letter', anchor: { kind: 'range', start: 0, end: 3 } },
+    { block: 'note', anchor: { kind: 'point', at: 0, affinity: 'after' } },
+  ],
+}, resource.revision);
+
+const property = receipt.property;
+semantics.dispatch({ kind: 'updateProperty', property, value: { person: 'Ada Lovelace' } },
+  resource.revision);
+const hit = semantics.query('note', { kind: 'at', at: 0 })[0];
+semantics.dispatch({ kind: 'setAnchor', property, segment: hit.segment.id,
+  block: 'letter', anchor: { kind: 'point', at: 3, affinity: 'before' } }, resource.revision);
+```
+
+Use `owner: { kind: 'block', block: 'letter' }` to confine all placements to that authored Block. A second occurrence of the same Block sees the same Property. The Document writer checks each affected target through the lease and records one reversible operation. The `headers(type)` query examines only registered-type membership. The `segment(id)` query resolves one extent and its shared header. Use `properties()` when a full authored inventory is required. An application save remains explicit.
+
+The value predicate receives immutable JSON during creation, value replacement and cold admission. Endpoint movement and replay reuse the admitted value. Narrow `anchorKinds` to one shape for a type that admits only ranges or only points. The default admits both. [Provider qualification](test/semantic-policy.test.mjs)
+
+The runtime option `semanticAuthoring: false` disables enriched admission and semantic writes. The historical editor's range commands remain available. [Public package examples](test/semantic-authority.test.mjs) · [Independent read-only results](../verification/i5/independent-retrieval.md)
+
 ## Glossary
 
 - [Document](../ontology/glossary.md#concept-document) — Owns the active revision, history and saved content identity.

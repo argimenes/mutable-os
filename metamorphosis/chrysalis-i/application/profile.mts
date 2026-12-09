@@ -101,7 +101,7 @@ export function parseFile(bytes: string, kind: 'document' | 'workspace') {
     fileRecord &&
       typeof fileRecord === 'object' &&
       'schema' in fileRecord &&
-      fileRecord.schema === 1,
+      (fileRecord.schema === 1 || fileRecord.schema === 2),
     'Unsupported Mutable JSON version',
   );
   requireValue(

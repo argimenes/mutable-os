@@ -24,6 +24,7 @@ import type {
   Grant,
   InvocationInput,
   SavedReceipt,
+  StandoffPlan,
   Version,
 } from './command-contracts.mts';
 
@@ -39,6 +40,7 @@ type AssemblyPlan = Assembly & {
   };
 };
 type PreparedPlan =
+  | StandoffPlan
   | Command
   | (Move & {
       /** Request one validated ownership move. */
@@ -102,6 +104,10 @@ export interface ResolvedCommandTarget {
     revalidate: () => void,
   ): Receipt;
 
+  /** Submit a semantic plan, checking the concrete participants and captured invocation
+   * once the owner has prepared the complete atomic edit. */
+  applyStandoff(command: StandoffPlan['command'], revision: number, revalidate: () => void): Receipt;
+
   /** Install an admitted ownership move at the supplied owner revision. */
   move(plan: Move, revision: number): Receipt;
 
@@ -133,6 +139,7 @@ const primitiveActions: Record<PreparedPlan['kind'], Grant> = {
   move: 'structure',
   assemble: 'structure',
   annotateMany: 'edit',
+  standoff: 'edit',
 };
 const argumentCompiler = new Ajv2020({ strict: true });
 const nonnegativeInteger = { type: 'integer', minimum: 0, maximum: Number.MAX_SAFE_INTEGER };
@@ -351,7 +358,7 @@ function createCommandCatalogue() {
       }
       const prepared = command.prepare(args, context, input);
       const plan =
-        prepared.kind === 'assemble' || prepared.kind === 'annotateMany'
+        prepared.kind === 'assemble' || prepared.kind === 'annotateMany' || prepared.kind === 'standoff'
           ? structuredClone(prepared)
           : { ...prepared };
       const action = primitiveActions[plan.kind];
@@ -393,6 +400,9 @@ function createCommandCatalogue() {
         return context.save();
       }
       try {
+        if (plan.kind === 'standoff') {
+          return context.applyStandoff(plan.command, expectedRevision, requireCurrentCommandAdmission);
+        }
         if (plan.kind === 'assemble') {
           return context.assemble(plan, expectedRevision, origin, requireCurrentCommandAdmission);
         }
@@ -403,6 +413,11 @@ function createCommandCatalogue() {
           return context.replay(plan.kind, expectedRevision, origin);
         }
         if (!context.editor) throw refusal('inapplicable', 'Command requires a Text Block');
+        if (plan.kind === 'annotate' || plan.kind === 'annotateMany') {
+          // A registered value schema can run external code for the legacy
+          // implicit value. Revalidate this captured invocation afterwards.
+          return context.editor.dispatch(plan, expectedRevision, origin, requireCurrentCommandAdmission);
+        }
         return context.editor.dispatch(plan, expectedRevision, origin);
       } catch (e) {
         if (e && typeof e === 'object' && 'code' in e) {

@@ -69,6 +69,8 @@ export interface Runtime extends Topology {
 
 /** Starting revision, saved state and retention policy shared by owners in a newly admitted graph. */
 export interface RuntimeAdmissionBaseline {
+  /** Enable I5 Standoff authoring and enriched graph admission. Defaults to true. */
+  readonly semanticAuthoring?: boolean;
   /** Initial owner publication number. A restored revision must be a nonnegative safe integer. Omission starts at zero. */
   readonly revision?: number;
   /** True when initial content requires an explicit Save. Omission marks the admitted baseline as saved. */

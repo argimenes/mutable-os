@@ -106,6 +106,10 @@ A Data Structure Passport should link the cadence that establishes each relevant
 
 **Chrysalis I qualification of CC01/CC02.** Establish segment identity, Block membership, inverses and peer deltas at the Document commit. Establish exact visual lines and fragments only after visible demand, input pins and layout dependencies agree. Share that generation with viewport correction, bracket rendering, line tint and navigation. Obsolete search stamps or evicted renderer bindings cannot publish work. [Cadences](../specifications/chrysalis-i/algorithms.md)
 
+## CC01 · I5-A multi-Block observation
+
+On a semantic transfer from A to B, the writer admits A's departure and B's arrival at one base revision. It installs both Block indexes, the header membership, the current target and both content stamps. Once history and the content token agree, both deltas become available. The first A callback can read B’s arrival. The final owner callback has the same entitlement. On return, saved deltas cease to grant access to historical detail. Updating a shared header stamps each distinct live target once. [Earliest and latest observer witness](../chrysalis-i/test/semantic-authority.test.mjs)
+
 ## Glossary
 
 - [Nexus](../ontology/glossary.md#term-nexus) — An operation whose simplicity, correctness or cost disproportionately affects surrounding code.

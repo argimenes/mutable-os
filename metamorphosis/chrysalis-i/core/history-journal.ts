@@ -6,6 +6,7 @@
  * [Text splice](../../ontology/glossary.md#term-splice) — Reversible replacement in one Block.
  */
 import type { Command, Diagnostics, EditOrigin } from '../sdk.ts';
+import { retainedHeaderUnits } from './standoff.ts';
 import type { Edit, Entry, RelationshipEdit } from './document-edit.ts';
 // Host typing groups can merge adjacent insertions during this time window.
 // Finite-history owners also cap retained UTF-16 payload and Property preimages.
@@ -41,13 +42,17 @@ export class HistoryJournal {
   #undoStack: Entry[] = [];
   /** Undone entries retained for forward replay. A new non-history edit discards this branch. */
   #redoStack: Entry[] = [];
-  /** Retained size of inserted plus removed strings in both history stacks, measured in UTF-16
+  /** Retained size of inserted and removed text in both history stacks, measured in UTF-16
    * units. */
   #retainedUnits = 0;
+  /** Current charged UTF-16 units of immutable semantic header values/metadata across both stacks. */
+  #semanticUnits = 0;
+  /** Portion of the header charge on the redo branch, released in constant time at a new commit. */
+  #redoSemanticUnits = 0;
   /** Subset of retained UTF-16 payload owned by redo entries, subtracted when a new edit abandons
    * that branch. */
   #redoUnits = 0;
-  /** Count of exceptional Property change records retained across both stacks. Ordinary endpoint
+  /** Count of exceptional segment records and target-specific header damage IDs retained across both stacks. Ordinary endpoint
    * translation adds no record. */
   #retainedChanges = 0;
   /** Number of retained Property change records in redo entries, used to charge branch discard
@@ -75,7 +80,9 @@ export class HistoryJournal {
    * runtime-wide gauges. The signed units count UTF-16 payload, the signed
    * changes count exceptional Property images by change record. Moving an
    * entry between stacks retains its payload and never calls this operation. */
-  #adjustRetainedHistory(units: number, changes: number) {
+  #adjustRetainedHistory(units: number, changes: number, semanticUnits: number) {
+    this.#semanticUnits += semanticUnits;
+    this.#detail.semanticHistoryUnits += semanticUnits;
     this.#retainedUnits += units;
     this.#detail.historyUnits += units;
     this.#retainedChanges += changes;
@@ -86,10 +93,26 @@ export class HistoryJournal {
   /** Retained totals include both stacks. The redo counters measure the subset
    * that a new edit will discard. Replay transfers ownership without changing
    * total retention. A new edit may coalesce typing, then evict old undo entries. */
-  recordCommit(edit: Edit, kind: Command['kind'] | 'move', after: number, origin?: EditOrigin) {
+  recordCommit(
+    edit: Edit,
+    kind: Command['kind'] | 'move' | 'semantic',
+    after: number,
+    origin?: EditOrigin,
+  ) {
     const splice = edit.text?.splice;
-    const changes = edit.text?.properties.length ?? 0;
+    // Each binding change accompanies a bounded number of local segment records. A header
+    // update can touch many Blocks with zero endpoint changes, so charge each target's
+    // retained damage ID explicitly against the same finite record budget.
+    let changes = (edit.text?.properties.length ?? 0) + (edit.text?.headers?.length ?? 0);
+    if (edit.participants)
+      for (const block of edit.participants)
+        changes += block.properties.length + (block.headers?.length ?? 0);
     const units = (splice?.removed.length ?? 0) + (splice?.inserted.length ?? 0);
+    let semanticUnits = 0;
+    if (edit.semantics)
+      for (const { before, after } of edit.semantics.headers) {
+        semanticUnits += retainedHeaderUnits(before) + retainedHeaderUnits(after);
+      }
     const previous = this.#undoStack.at(-1);
     const typing =
       kind === 'replace' && !changes && splice && !splice.removed && splice.inserted
@@ -97,6 +120,7 @@ export class HistoryJournal {
         : undefined;
     if (kind === 'undo') {
       this.#redoUnits += units;
+      this.#redoSemanticUnits += semanticUnits;
       this.#redoChanges += changes;
       const entry = this.#undoStack.pop()!;
       this.#contentToken = entry.before;
@@ -104,6 +128,7 @@ export class HistoryJournal {
       if (entry.relationship?.releaseFromHistory) this.#redoObligations.add(entry.relationship);
     } else if (kind === 'redo') {
       this.#redoUnits -= units;
+      this.#redoSemanticUnits -= semanticUnits;
       this.#redoChanges -= changes;
       const entry = this.#redoStack.pop()!;
       this.#contentToken = entry.after;
@@ -112,7 +137,12 @@ export class HistoryJournal {
     } else {
       // Starting a branch discards all undone entries. Their retained sizes
       // were charged as each entry crossed the stack boundary during replay.
-      this.#adjustRetainedHistory(units - this.#redoUnits, changes - this.#redoChanges);
+      this.#adjustRetainedHistory(
+        units - this.#redoUnits,
+        changes - this.#redoChanges,
+        semanticUnits - this.#redoSemanticUnits,
+      );
+      this.#redoSemanticUnits = 0;
       this.#redoUnits = 0;
       this.#redoChanges = 0;
       // Sequential typing has no abandoned structural branch. Preserve the empty
@@ -139,10 +169,19 @@ export class HistoryJournal {
           inserted: priorSplice.inserted + splice.inserted,
           insertedScalars: priorSplice.insertedScalars + splice.insertedScalars,
         };
+        previous.retainedUnits += units;
         previous.after = after;
         previous.origin = { ...origin!, before: previous.origin?.before };
       } else {
-        this.#undoStack.push({ ...edit, before: this.#contentToken, after, origin });
+        this.#undoStack.push({
+          ...edit,
+          before: this.#contentToken,
+          after,
+          origin,
+          retainedUnits: units,
+          retainedChanges: changes,
+          semanticUnits,
+        });
       }
       this.#contentToken = after;
       this.#redoStack.length = 0;
@@ -150,16 +189,17 @@ export class HistoryJournal {
         this.#undoStack.length > this.#historyLimit ||
         (Number.isFinite(this.#historyLimit) &&
           this.#undoStack.length &&
-          (this.#retainedUnits > HISTORY_UNIT_BUDGET ||
+          (this.#retainedUnits + this.#semanticUnits > HISTORY_UNIT_BUDGET ||
             this.#retainedChanges > HISTORY_PROPERTY_CHANGE_BUDGET))
       ) {
         const evictedEntry = this.#undoStack.shift()!;
         if (evictedEntry.relationship?.releaseFromHistory)
           this.#pendingReleases.push(evictedEntry.relationship);
-        const evictedUnits =
-          (evictedEntry.text?.splice?.removed.length ?? 0) +
-          (evictedEntry.text?.splice?.inserted.length ?? 0);
-        this.#adjustRetainedHistory(-evictedUnits, -(evictedEntry.text?.properties.length ?? 0));
+        this.#adjustRetainedHistory(
+          -evictedEntry.retainedUnits,
+          -evictedEntry.retainedChanges,
+          -evictedEntry.semanticUnits,
+        );
       }
     }
     this.#typingGroup = typing;
@@ -182,7 +222,7 @@ export class HistoryJournal {
       stack.length = 0;
     }
     this.#redoObligations.clear();
-    this.#adjustRetainedHistory(-this.#retainedUnits, -this.#retainedChanges);
+    this.#adjustRetainedHistory(-this.#retainedUnits, -this.#retainedChanges, -this.#semanticUnits);
     this.endTypingGroup();
   }
 }

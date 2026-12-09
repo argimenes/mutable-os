@@ -13,7 +13,7 @@
  * [Placement](../../ontology/glossary.md#term-placement) — Window, Application or Document occurrence in the shell.
  * [Scalar gap](../../ontology/glossary.md#term-text-gap) — Block-local position between Unicode scalars.
  */
-import type { Assembly, Command, Editor, Move, Receipt, Ref, Topology } from '../sdk.ts';
+import type { Assembly, Command, Editor, Move, Receipt, Ref, SegmentHit, SegmentQuery, SemanticCommand, Topology } from '../sdk.ts';
 import type { AnySchema } from 'ajv';
 
 /** Capture these fields together. Reopening the same filename may start a different epoch
@@ -64,6 +64,9 @@ export interface CommandState extends Pick<Topology, 'parent' | 'targets' | 'typ
   /** Get current Property images overlapping the scalar interval in the context’s selected editor. */
   intersect(start: number, end: number): ReturnType<Editor['intersect']>;
 
+  /** Query identified segments and their shared headers in this target’s scalar coordinates. */
+  queryStandoff(query: SegmentQuery): readonly SegmentHit[];
+
   /** Reference against which the command’s applicability and preparation are evaluated. */
   readonly target: Ref;
   /** Owner revision observed when this context snapshot was built. */
@@ -112,6 +115,14 @@ type Preparation<A, P> =
       /** Return a primitive under the registration’s declared grant. The registry rechecks the target and authority before installation. */
       prepare(args: A): P;
     };
+/** A registered edit provider requests one semantic operation. The writer prepares
+ * all participating Blocks, and the lease checks their edit grants before installation. */
+export interface StandoffPlan {
+  /** Route this prepared edit to the shared Standoff authority. */
+  kind: 'standoff';
+  /** Typed operation expressed in the target Document’s identity and scalar coordinate spaces. */
+  command: SemanticCommand;
+}
 /** Extensions prepare a primitive under their declared grant. Preparation sees
  * read-only context when contextual is enabled. The host checks arguments,
  * authority, target freshness and registration before admitting the result. */
@@ -122,7 +133,7 @@ export type CommandDefinition<A extends object> = CommandMetadata &
         action: 'edit';
       } & Preparation<
         A,
-        Exclude<
+        StandoffPlan | Exclude<
           Command,
           {
             /** Writer operation selected by the prepared candidate. It must agree with the declared action. */

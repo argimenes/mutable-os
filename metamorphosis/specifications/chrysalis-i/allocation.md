@@ -29,7 +29,7 @@ status: revised-for-review
 | CI-F18 · manual Document Save | I2 | I2 | Verified opened filename and captured token. Confirm only the saved generation after replacement. Test edit during Save, failure and retry. |
 | CI-F19 · independent Workspace restore | I2 | I2 | Separate owner, placements and locators. Preserve unresolved IDs and allow repair while unaffected Windows remain usable. |
 | CI-F20 · independent extension and withdrawal | I5 | I3 composite → I4 binding → I5 complete three-type witness | I2 opaque round-trip, versioned registration and scoped lease. Cold reopen after withdrawal, edit an eligible sibling, reinstall and verify original values. |
-| CI-F21 · Document header and multiple segments | I3 | I5 | Stable Property/Segment IDs, owner atomicity and per-Block subscriptions. A header fans out to all participating Blocks. Local reanchoring stays local. |
+| CI-F21 · Property ownership and multiple segments | I3 | I5 | Block-owned or Document-owned identity, stable Property/Segment IDs, Document transactions and per-Block subscriptions. Header changes reach distinct target Blocks. Local reanchoring stays local. [I5-A qualification](../../verification/i5/construction.md) |
 | CI-F22 · intentional points (contract) | I3 | I5 | Explicit point and affinity grammar. Exercise both edges and EOF, including round-trip. Keep retirement of a consumed extent distinct. |
 | CI-F23 · segment queries | I3 | I1-D intersection → I5 full query set | Extend Block and ID lookup to containment, ordered discontinuous segments, points and registered types. |
 | CI-F24 · independent bracket/input binding | I5 | I4 modal claim → I5 bracket | One gateway winner, typed contextual action and cached fragments. Close mid-frame and recover ordinary editing. |

@@ -116,6 +116,10 @@ The architect authorised design changes and correction of DF01/DF02 while retain
 
 The human architect endorsed the consolidated architecture and requested narrower acceptance qualification. The candidate restricts Block provider validation to immutable settings and checks captured invocation lifetime after external authorization. Multi-Block editing remains a design exercise for I5/I7. Human implementation acceptance remains open. [Acceptance package](../verification/final-foundational-acceptance/report.md)
 
+### Foundational acceptance and I5 construction · 9 December 2026
+
+The architect accepted candidate `c64c472f60e104fa613360e9fe9a8880f328c4b5` as the design and regression baseline. The Document writer coordinates transactions for both Block-owned and Document-owned Standoff identities. A caller may retrieve and present an annotated Block or fragment independently. Rich search results qualify the ordinary SDK path. Earlier findings retain their recorded scope. [Construction record](../verification/i5/construction.md)
+
 ## Glossary
 
 - [Character / Cell / SPAN](../ontology/glossary.md#concept-character) — A character in authored text, its working Cell identity, or its mounted DOM representation, according to the layer.

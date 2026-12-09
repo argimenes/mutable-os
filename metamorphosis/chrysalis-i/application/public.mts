@@ -33,3 +33,5 @@ export { newDocument, makeBlock, relation } from './profile.mts';
 export { inputGateway, lookupRegistry } from './input.ts';
 export { captureInvocation } from './invocation.mts';
 export type { InputGateway, LookupRegistry, Disposition } from './input.ts';
+export { indexSavedTextBlocks, retrieveAnnotatedBlock } from './block-index.mts';
+export type { BlockIndexReader, BlockIndexWriter } from './block-index.mts';

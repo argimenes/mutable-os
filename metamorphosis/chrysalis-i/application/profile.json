@@ -11,8 +11,8 @@
       "const": "mutable.chrysalis"
     },
     "schema": {
-      "description": "Version of the Mutable Chrysalis wire profile.",
-      "const": 1
+      "description": "Generation 1 stores the accepted trial profile. Generation 2 records explicit Standoff ownership on Documents.",
+      "enum": [1, 2]
     },
     "kind": {
       "description": "Selects the Workspace or Document record set.",
@@ -90,6 +90,7 @@
   "then": {
     "required": ["placements", "locations"],
     "properties": {
+      "schema": { "const": 1 },
       "standoff": false
     }
   },
@@ -98,7 +99,34 @@
       "placements": false,
       "locations": false
     },
-    "required": ["standoff"]
+    "required": ["standoff"],
+    "if": { "properties": { "schema": { "const": 2 } } },
+    "then": {
+      "properties": {
+        "standoff": {
+          "items": {
+            "required": ["owner"],
+            "properties": {
+              "owner": {
+                "description": "Semantic owner of the header within this Document. A Block-owned header can target only its own Block.",
+                "oneOf": [
+                  { "type": "object", "required": ["kind"], "additionalProperties": false, "properties": { "kind": { "const": "document" } } },
+                  { "type": "object", "required": ["kind", "block"], "additionalProperties": false, "properties": { "kind": { "const": "block" }, "block": { "$ref": "#/$defs/id" } } }
+                ]
+              },
+              "order": { "$ref": "#/$defs/n", "description": "Stable authored header rank. Absence denotes this header’s array index." }
+            }
+          }
+        }
+      }
+    },
+    "else": {
+      "properties": {
+        "standoff": {
+          "items": { "properties": { "segments": { "items": { "properties": { "order": false } } } } }
+        }
+      }
+    }
   },
   "$defs": {
     "id": {
@@ -364,7 +392,7 @@
       }
     },
     "segment": {
-      "description": "An anchor local to one named Text Block. Multi-segment properties may require recovery in this version.",
+      "description": "An identified point or range in the named Text Block. Generation 2 admits several segments under a header.",
       "type": "object",
       "additionalProperties": false,
       "required": ["id", "block", "anchor"],
@@ -374,9 +402,10 @@
           "$ref": "#/$defs/id"
         },
         "block": {
-          "description": "Owner-local ID of the Text Block containing this segment.",
+          "description": "Owner-local ID of the Text Block currently containing this segment.",
           "$ref": "#/$defs/id"
         },
+        "order": { "$ref": "#/$defs/n", "description": "Generation 2 authored rank within its Property. Absence denotes the segment’s array index." },
         "anchor": {
           "description": "Point or range in the coordinate space of this segment’s Text Block.",
           "oneOf": [

@@ -122,6 +122,12 @@ The local host reserves one writer per folder and admits one connected desktop. 
 
 **Foundation consolidation, 9 December 2026.** A file may contain a Document with no editable Block when the registered graph satisfies its role minima. Save captures the owner’s revision and checkpoint directly. Content and relationship edits carry their own runtime clocks. The current wire format stores a combined Block revision, so a cold load can establish a conservative revision floor without recovering a separate historical edit timeline. The captured bytes and the opaque provider token determine the outcome of an interrupted HTTP response. [Cold reconstruction](../../chrysalis-i/test/application-authority.test.mjs) · [Interrupted response](../../chrysalis-i/test/folder-transport.test.mjs)
 
+## I5-A Standoff records
+
+The schema 2 Document envelope gives each Standoff header an explicit semantic owner. The owner is either `{"kind":"document"}` or `{"kind":"block","block":"t"}`. The latter confines every segment to Block `t`. Both use the same header and segment records, public writer and owner checkpoint. The optional nonnegative `order` on a header or segment preserves its authored rank. An omitted rank uses array position. A segment's `block` always names its current target. The file stores each header once, including value, metadata and opaque extension fields. Workspace files continue to use schema 1. [Wire grammar](../../chrysalis-i/application/profile.json)
+
+A previously admitted schema 1 header denotes one Block-owned range. A schema 1 Document can continue to save in that generation while its authored records fit the historical single-range profile. A Document-owned header, an intentional point, a sparse authored rank or additional segments require schema 2 on capture. Once reopened from schema 2, saves retain that generation. If upgrading an older opaque header would collide with its new `owner` or `order` fields, the original colliding fields move under `legacyFields`, including any original value of that name. Original string IDs survive session handle allocation, segment movement and cold reconstruction. [Codec](../../chrysalis-i/application/standoff-codec.mts) · [Headless qualification](../../chrysalis-i/test/standoff-persistence.test.mjs)
+
 ## Glossary
 
 - [Filesystem directory](../../ontology/glossary.md#term-folder) — A folder containing named filesystem entries.

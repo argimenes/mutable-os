@@ -157,7 +157,9 @@ L5 · Parent [TEXT](#text) · Constituents [RANGE](#range) · Operations [bind, 
 
 Phase V · [Typed endpoint, affinity and validity policies](../specifications/core-editor.md) · [Overlapping and nested example](../atlas/microarchitecture/core-mutation-traces.md#et04).
 
-For resident containment, the Text Block owns the collection, each nonempty Property segment references its boundary Cells, and each Cell lists the Properties starting or ending there. [Lookup and index maintenance](../specifications/core-editor.md#containment)
+In the Phase V resident-containment proposal, the Text Block owns the collection, each nonempty Property segment references its boundary Cells, and each Cell lists the Properties starting or ending there. [Lookup and index maintenance](../specifications/core-editor.md#containment)
+
+**I5-A · AS-IS.** A Block-owned header can identify several extents of its Block. A Document-owned header can identify extents in multiple Blocks of that Document. Each target maintains its own indexed anchor handles. The Document writer installs both kinds under one revision. A saved fragment exposes the same semantic fields with persistent string IDs. [Semantic authority and retrieval](../verification/i5/construction.md)
 
 Associates typed meaning or behaviour with an extent or point. Create/transform/retire → authored type, metadata, target and endpoints. A renderer consumes a projection. **Witness.** Crossing ranges, duplicate legacy IDs and linked definitions must retain distinctions after Undo.
 

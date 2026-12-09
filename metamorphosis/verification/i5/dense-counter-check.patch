@@ -1,0 +1,15 @@
+--- compare-work.mjs
++++ compare-work.mjs
+@@ -58,7 +58,11 @@
+     for (const name of order)
+       samples[name].push((name === 'control' ? control : candidate).measure(250));
+   }
+-  assert.deepEqual(candidate.counters(), control.counters());
++  const {semanticInventories,semanticHits,semanticHistoryUnits,...common}=candidate.counters();
++  assert.equal(semanticInventories,0);
++  assert.equal(semanticHits,0);
++  assert.equal(semanticHistoryUnits,512*JSON.stringify([true,{}]).length);
++  assert.deepEqual(common,control.counters());
+   pairs.push({ samples, counters: candidate.counters() });
+   control.dispose();
+   candidate.dispose();

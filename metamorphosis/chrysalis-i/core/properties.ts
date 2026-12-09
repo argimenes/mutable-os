@@ -1,8 +1,8 @@
 /**
- * Store one Text Block's standoff Properties. The ID table owns logical records,
- * Anchors owns shared mutable endpoints and Intervals indexes pairs for overlap
- * queries. Snapshots expose scalar gaps without exposing movable handles. The
- * writer plans exceptional boundary changes before installing its text edit.
+ * Maintain segment anchorage for one Text Block. This index records the
+ * segment's local handle, type policy and live endpoints. The Document writer
+ * owns semantic transactions and resolves each segment's Property header.
+ * Snapshots expose scalar gaps without exposing movable handles.
  *
  * Glossary
  * [Standoff Property](../../ontology/glossary.md#term-property) — A typed annotation recorded separately from its text.
@@ -27,13 +27,15 @@ import { projectMarkAcrossReplacement } from './ranges.ts';
 
 /** A live record retains its segment identity and admitted affinity policy across edits. */
 interface Entry {
-  /** Owner-local Property identity, stable across endpoint rebinding and history replay. */
+  /** Owner-local lookup handle for this segment's Mark projection, stable across rebinding and replay. */
   id: number;
   /** Identity of this extent in the Block, distinct from its logical Property ID in restored data. */
   segment: number;
   /** Admitted annotation type, retained so replacement and replay use the same endpoint inclusion
    * rules. */
   policy: AnnotationType;
+  /** Intentional points bind both endpoints to the same handle. A range omits this tag. */
+  pointAffinity?: Mark['pointAffinity'];
   /** Shared anchor for the first Block-local scalar gap. Its left/right affinity follows the type's
    * start policy. */
   start: Anchor;
@@ -42,13 +44,14 @@ interface Entry {
 }
 /** Resolve both block-local gaps now. The immutable result can outlive the handles. */
 function snapshotMark(entry: Entry): Mark {
-  return Object.freeze({
+  const mark = {
     id: entry.id,
     segment: entry.segment,
     type: entry.policy.key,
     start: readAnchorScalarGap(entry.start),
     end: readAnchorScalarGap(entry.end),
-  });
+  };
+  return Object.freeze(entry.pointAffinity ? { ...mark, pointAffinity: entry.pointAffinity } : mark);
 }
 const sortByPropertyId = (marks: Mark[]) => marks.sort((a, b) => a.id - b.id);
 
@@ -77,15 +80,38 @@ export class Properties {
     const entry = this.#records.get(id);
     return entry && snapshotMark(entry);
   }
+  /** Lend segment IDs to the owner releasing this Block's final replay claim. The catalogue
+   * drops only these bindings. Teardown does not resolve scalar gaps or sort a dying inventory. */
+  *segmentIdsForRetirement() {
+    for (const entry of this.#records.values()) yield entry.segment;
+  }
   /** Explicit full inventory. Ordinary edit planning has no reason to enumerate it. */
   snapshotAllProperties() {
     return sortByPropertyId(Array.from(this.#records.values(), snapshotMark));
   }
-  /** Return ID-ordered snapshots sharing at least one scalar with the half-open query interval. */
+  /** Return ID-ordered snapshots of overlapping ranges and points inside [startGap,endGap). */
   snapshotOverlappingProperties(startGap: number, endGap: number) {
     const hits: Mark[] = [];
     if (startGap < endGap) {
       this.#intervals.visitOverlappingPropertyIds(startGap, endGap, (id) => {
+        this.#work.segmentVisits++;
+        hits.push(this.snapshotPropertyById(id)!);
+      });
+    }
+    return sortByPropertyId(hits);
+  }
+  /** Resolve ranges covering the scalar after this gap and points exactly at
+   * the gap. The internal upper bound is a search key, so EOF can match points
+   * without treating the gap as an existing character. */
+  snapshotPropertiesAtPosition(gap: number) {
+    return this.snapshotOverlappingProperties(gap, gap + 1);
+  }
+  /** Return local ID-ordered snapshots of whole segments inside the requested
+   * scalar interval. An empty interval contains no ranges or points. */
+  snapshotContainedProperties(startGap: number, endGap: number) {
+    const hits: Mark[] = [];
+    if (startGap < endGap) {
+      this.#intervals.visitContainedSegmentIds(startGap, endGap, (id) => {
         this.#work.segmentVisits++;
         hits.push(this.snapshotPropertyById(id)!);
       });
@@ -163,8 +189,11 @@ export class Properties {
         const shift = anchorKey > 2 * end ? splice.insertedScalars - splice.removedScalars : 0;
         return proposedGap !== readAnchorScalarGap(anchor) + shift;
       };
-      const startRebound = requiresNewHandle(entry.start, after.start);
-      const endRebound = requiresNewHandle(entry.end, after.end);
+      // Conversion gives both point endpoints one insertion affinity. Even
+      // an old gap that survives numerically may use the opposite handle.
+      const changedAnchorKind = before.pointAffinity !== after.pointAffinity;
+      const startRebound = changedAnchorKind || requiresNewHandle(entry.start, after.start);
+      const endRebound = changedAnchorKind || requiresNewHandle(entry.end, after.end);
       if (startRebound || endRebound) {
         let boundary: 'start' | 'end' | 'both' = 'both';
         if (!startRebound) {
@@ -242,9 +271,13 @@ export class Properties {
           mark.id,
         );
       };
-      const start = reuseOrAttachEndpoint('start', !policy.includeStart);
-      const end = reuseOrAttachEndpoint('end', policy.includeEnd);
-      this.#records.set(mark.id, { id: mark.id, segment: mark.segment, policy, start, end });
+      // An intentional point uses the same gap and affinity for both borrowed
+      // handles. The existing suffix translation then moves it once, including
+      // when many points coincide. Its range type's edge rules do not apply.
+      const pointAffinity = mark.pointAffinity;
+      const start = reuseOrAttachEndpoint('start', pointAffinity ? pointAffinity === 'after' : !policy.includeStart);
+      const end = reuseOrAttachEndpoint('end', pointAffinity ? pointAffinity === 'after' : policy.includeEnd);
+      this.#records.set(mark.id, { id: mark.id, segment: mark.segment, policy, pointAffinity, start, end });
       this.#intervals.setPropertyIntervalMembership(start, end, mark.id, 'attach');
     }
   }
@@ -275,7 +308,7 @@ export class Properties {
       });
     }
     const overlapsChangedText = (mark: Mark | undefined, count: number) =>
-      !!mark && count > 0 && mark.start < splice!.at + count && mark.end > splice!.at;
+      !!mark && !mark.pointAffinity && count > 0 && mark.start < splice!.at + count && mark.end > splice!.at;
     const membershipChanged =
       !!splice &&
       (overlapsChangedText(before, splice.removedScalars) ||

@@ -124,7 +124,7 @@ A shared mutable endpoint owned by a Block’s anchor directory. It identifies a
 
 ### Standoff Property
 
-A typed annotation recorded separately from its text. The logical Property has an ID. Its segment identifies an extent in one Block. Snapshots express its endpoints as scalar gaps at a particular state.
+A typed semantic identity recorded separately from its text. In Chrysalis its header belongs to a Block or a Document. Each identified segment targets one Block and carries a nonempty range or an intentional point. The Document writer coordinates edits across the participating Blocks.
 
 <a id="term-interval-tree"></a>
 
@@ -777,7 +777,7 @@ These identifiers resolve the short definitions beside the code. The component n
 |---|---|
 | <a id="term-scry"></a>Scry | The panel that searches entities and publication text from a captured selection and binds selected mentions. |
 | <a id="term-sdk"></a>SDK | Public contracts shared by the runtime and independent providers. |
-| <a id="term-segment"></a>Segment | One extent of a standoff Property in a particular Text Block. Its start and end are scalar gaps. A Property ID identifies the annotation across its segments. |
+| <a id="term-segment"></a>Segment | One identified extent of a Standoff Property in a particular Text Block. It is a range or an intentional point in Block-local scalar gaps. A Property ID identifies the annotation across its segments. |
 | <a id="term-sequence"></a>Sequence | A text representation with the same scalar-gap edit and lookup operations as its peers. |
 | <a id="term-sequential"></a>Sequential | Vertical movement follows ordered children. |
 | <a id="term-session"></a>Session | Running application ID bound to one resource lease. |

@@ -315,6 +315,18 @@ This record describes the implementation examined against control `ea93f22c`. DS
 
 The preceding table records the earlier implementation under review. In the consolidation candidate, a root establishes DOC independently of DS03 text. DS07 owns the stacks and retention gauges, and an entry that can activate a node owns a [replay hold](../ontology/glossary.md#term-replay-hold). DS08 derives dirty state from the current and acknowledged identities. DS09 keeps content and relationship modification stamps separately at installation. NP03 publishes the resulting state and expires its target-scoped detail before terminal release. DS01 reads refuse reversible retirement, resume on restoration and end at final closure. The [updated topology table and diagrams](../verification/foundational-design-consolidation/architecture.md) name each writer, borrower, invalidation and failure boundary. The [controlled graph comparison](../verification/foundational-design-consolidation/graph.md) reproduces the previous discrepancies.
 
+## I5-A · Standoff header and segment indexes
+
+| State | Owner and lifetime | Maintenance and observable guarantee |
+|---|---|---|
+| Immutable header and authored rank | A Block or its Document owns the identity. Its writer retains the header while live or referenced by replay. | One table holds the current header. A type index yields active headers without reading extents. |
+| Segment binding, header membership and distinct target counts | Writer catalogue for one residency | A move preserves the segment ID and changes its current target. Counts for Document-owned headers make header damage proportional to distinct target Blocks. Block ownership supplies its target directly. |
+| Range or point at a Block-local scalar gap | Target Block's anchor and interval indexes | A splice translates the surviving suffix. Only lifecycle exceptions change membership. The catalogue joins a hit to its header by ID. |
+| Reversible header/binding images and Block-local changes | Document journal across both replay stacks | One inverse restores membership, anchors and content token. Payload size is captured at header admission. Dropping an entry releases its charge. |
+| Saved Block projection | Derived index edition owned by its storage host | A reader pins an edition and fetches a descriptor, relevant text and annotation rows, and distinct headers. The mounted occurrence owns its browser ranges. |
+
+At NP03 the installer updates every participant, stamps content, journals the inverse and exposes all target deltas before a listener runs. The exceptional detail index is built separately on first demand for each delta. Owner closure clears the catalogue and revokes its reads. [Writer and compound publication](../chrysalis-i/core/document.ts) · [Index implementation](../chrysalis-i/core/standoff.ts) · [Independent qualification](../verification/i5/anchorage-review.md)
+
 ## Glossary
 
 - [Nexus](../ontology/glossary.md#term-nexus) — An operation whose simplicity, correctness or cost disproportionately affects surrounding code.

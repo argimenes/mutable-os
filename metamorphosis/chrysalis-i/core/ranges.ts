@@ -11,12 +11,13 @@
  */
 import type { AnnotationType, Mark } from '../sdk.ts';
 
-/** Project one live half-open Block-local scalar range across replacement of
+/** Project one live Block-local scalar range or intentional point across replacement of
  * [cutStart, cutEnd) with insertedScalars. The caller supplies valid gaps and
  * the registered edge affinities. Pure calculation: return the original Mark
  * when both gaps survive unchanged, a frozen new image if they move, or
- * undefined when deletion consumes the whole segment. A completely replaced
- * segment takes the extent of the nonempty replacement. */
+ * undefined on registered retirement. A completely replaced segment covers
+ * the nonempty replacement by default. Only explicit deletion policy can
+ * turn a consumed range into an intentional point. */
 export function projectMarkAcrossReplacement(
   mark: Mark,
   cutStart: number,
@@ -28,7 +29,15 @@ export function projectMarkAcrossReplacement(
   let nextEnd = mark.end;
   const scalarDelta = insertedScalars - (cutEnd - cutStart);
 
-  if (cutStart === cutEnd) {
+  if (mark.pointAffinity) {
+    // A point has no covered characters to consume. Inside the closed cut,
+    // its affinity selects an edge even when the cut is the entire Block.
+    if (mark.start > cutEnd) nextStart += scalarDelta;
+    else if (mark.start >= cutStart) {
+      nextStart = cutStart + (mark.pointAffinity === 'after' ? insertedScalars : 0);
+    }
+    nextEnd = nextStart;
+  } else if (cutStart === cutEnd) {
     // At a shared insertion gap, start and end afford different choices.
     // Including the insertion holds a start fixed and moves an end right.
     if (nextStart > cutStart || (nextStart === cutStart && !policy.includeStart)) {
@@ -44,8 +53,15 @@ export function projectMarkAcrossReplacement(
     const fullyConsumed = nextStart >= cutStart && nextEnd <= cutEnd;
     if (fullyConsumed) {
       if (!insertedScalars) {
+        if (policy.deleted === 'pointBefore' || policy.deleted === 'pointAfter') {
+          return Object.freeze({
+            ...mark, start: cutStart, end: cutStart,
+            pointAffinity: policy.deleted === 'pointBefore' ? 'before' : 'after',
+          });
+        }
         return undefined;
       }
+      if (policy.replaced === 'retireSegment') return undefined;
       nextStart = cutStart;
       nextEnd = cutStart + insertedScalars;
     } else {

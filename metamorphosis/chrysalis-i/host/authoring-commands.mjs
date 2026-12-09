@@ -228,12 +228,34 @@ function planSplit(context, selectionGroup, gap) {
     selectionGroup.firstSiblingIndex + 1,
   );
   appendPlannedPlacement(plan, text, item, 'content', 0);
-  plan.truncate = { block: context.target.id, at: gap };
+  plan.truncate = { block: context.target.id, at: gap, toNewBlock: text };
   plan.focus = { id: text, gap: 0 };
   return plan;
 }
 const hasCollapsedSelection = (input) =>
   input?.anchor === input?.head && Number.isSafeInteger(input?.head);
+/** Tell command discovery whether splitting this list item can preserve its
+ * anchored content. Inspect only the suffix of the selected Block. An empty
+ * item that promotes or exits keeps its Text Block and all its local points. */
+function canSplitListItem(context, selectionGroup, input) {
+  const end = context.length();
+  if (!hasCollapsedSelection(input) || input.head < 0 || input.head > end ||
+      selectionGroup.selectedSiblings.length !== 1) return 'Choose one caret position in a list item';
+  if (end === 0) {
+    if (isNestedList(context, selectionGroup)) return canPromote(context, selectionGroup);
+    if (canExitList(context, selectionGroup)) return true;
+  }
+  const cut = input.head;
+  const needsAnotherOwner = ({ header, segment }) =>
+    header.owner.kind === 'block' && !(segment.anchor.kind === 'point' &&
+      segment.anchor.at === cut && segment.anchor.affinity === 'before');
+  const suffix = context.queryStandoff({ kind: 'intersect', start: cut, end });
+  if (suffix.some(needsAnotherOwner) ||
+      context.queryStandoff({ kind: 'at', at: end }).some(needsAnotherOwner)) {
+    return 'A Block-owned annotation must stay in its original Block';
+  }
+  return true;
+}
 /** Install definitions and descriptive contributions together. Return a reverse-order
  * withdrawal for the installed provider vocabulary and commands. */
 export function installAuthoring(commands) {
@@ -293,16 +315,7 @@ export function installAuthoring(commands) {
   registerListCommand(
     'list/split@1',
     'Split item',
-    (context, selectionGroup, input) =>
-      (hasCollapsedSelection(input) &&
-        input.head <= context.length() &&
-        input.head >= 0 &&
-        selectionGroup.selectedSiblings.length === 1 &&
-        (context.length() > 0 ||
-          !isNestedList(context, selectionGroup) ||
-          canPromote(context, selectionGroup) === true) &&
-        !context.intersect(input.head, context.length()).length) ||
-      'Choose an unannotated split point',
+    canSplitListItem,
     (context, selectionGroup, input) => planSplit(context, selectionGroup, input.head),
   );
   registerListCommand(
@@ -427,26 +440,32 @@ export function installAuthoring(commands) {
     }),
   });
   contributeVocabulary('text/delete@1', ['selection'], ['Text editing'], ['delete']);
-  const marksAtHit = (context, input) =>
-    Number.isSafeInteger(input?.hit) && input.hit < context.length()
-      ? context.intersect(input.hit, input.hit + 1)
-      : [];
+  /** Resolve each authored identity once, including coincident points at EOF. A
+   * discontinuous Property can contribute several matching segments to the same hit. */
+  function findPropertiesAtHit(context, input) {
+    if (!Number.isSafeInteger(input?.hit) || input.hit < 0 || input.hit > context.length()) return [];
+    const byProperty = new Map();
+    for (const { header } of context.queryStandoff({ kind: 'at', at: input.hit })) {
+      byProperty.set(header.id, header);
+    }
+    return [...byProperty.values()];
+  }
   registerTextCommand({
     key: 'annotation/retire@1',
     title: 'Remove annotation',
     action: 'edit',
-    applicable: (context, input) => marksAtHit(context, input).length > 0 || 'irrelevant',
+    applicable: (context, input) => findPropertiesAtHit(context, input).length > 0 || 'irrelevant',
     prepare: ({ id }, context, input) => {
-      if (!marksAtHit(context, input).some((m) => m.id === id)) {
+      if (!findPropertiesAtHit(context, input).some((property) => property.id === id)) {
         throw Error('Choose an annotation at the invocation point');
       }
-      return { kind: 'remove', id };
+      return { kind: 'standoff', command: { kind: 'removeProperty', property: id } };
     },
     fields: { id: { type: 'integer', minimum: 1 } },
     choices: (context, input) =>
-      marksAtHit(context, input).map((m) => ({
-        label: m.type + ' #' + m.id,
-        args: { id: m.id },
+      findPropertiesAtHit(context, input).map((property) => ({
+        label: property.type + ' #' + property.id,
+        args: { id: property.id },
       })),
   });
   contributeVocabulary('annotation/retire@1', ['annotation'], ['Annotations'], ['delete']);

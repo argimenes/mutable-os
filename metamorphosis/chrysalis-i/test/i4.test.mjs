@@ -268,6 +268,24 @@ test('split and list exit preserve scalar gaps, content, empty-container retirem
   assert.equal(lease.parent(ref(newText)).parent.id, newItem);
   lease.close({ discard: true });
 });
+test('the registered list command transfers a crossing Document Property and saves both active targets', async () => {
+  const { lease, invoke, save } = await openAuthoringFixture();
+  const source = 'estuary-text';
+  const { property } = lease.semantics.dispatch({
+    kind: 'createProperty', owner: { kind: 'document' }, type: 'trial/red@1', value: 'crossing',
+    segments: [{ block: source, anchor: { kind: 'range', start: 0, end: 3 } }],
+  }, lease.revision);
+  const before = lease.semantics.property(property);
+  const receipt = invoke('list/split@1', source, { anchor: 1, head: 1 });
+  const saved = (await save()).standoff.find(header => header.value === 'crossing');
+  assert.deepEqual(saved.segments.map(segment => [segment.block, segment.anchor]), [
+    [source, { kind: 'range', start: 0, end: 1 }],
+    [receipt.focus.id, { kind: 'range', start: 0, end: 2 }],
+  ]);
+  invoke('core/undo@1', 'opening');
+  assert.deepEqual(lease.semantics.property(property), before);
+  lease.close({ discard: true });
+});
 test('compound refusal leaves previous graph, dirty and revision intact including a late invalid edge or annotated split', async () => {
   let canEdit = true;
   const { commands, lease, ref, invoke, save } = await openAuthoringFixture(
@@ -696,4 +714,26 @@ test('a final grant can release the lease, withdraw a command or commit a peer e
     if (!lease.closed) lease.close();
     peer.close({ discard: true });
   }
+});
+
+test('a legacy annotation validator expiring its invocation refuses before the writer commits', async () => {
+  const { registry, lease, capture } = await openAuthoringFixture();
+  const lifetime = new AbortController();
+  let validations = 0;
+  const key = 'review/legacy-schema@1';
+  registry.install({ annotations: [{
+    key, label: 'Legacy schema', includeStart: false, includeEnd: false,
+    validateValue(value) {
+      validations++;
+      lifetime.abort();
+      return value === true;
+    },
+  }] });
+  const version = lease.revision;
+  const target = capture('reeds-text', { anchor: 1, head: 2 }, lifetime.signal);
+  assert.throws(() => target.invoke('core/annotate@1', { type: key, start: 1, end: 2 }), { code: 'stale' });
+  assert.equal(validations, 1);
+  assert.equal(lease.revision, version);
+  assert.deepEqual(lease.semantics.headers(key), []);
+  lease.close({ discard: true });
 });

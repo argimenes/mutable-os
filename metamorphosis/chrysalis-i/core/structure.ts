@@ -41,6 +41,9 @@ interface AssemblyMembershipStore {
   getLiveBlock(id: string): GraphNode;
   /** Validate a candidate and allocate its graph node without installing it into live membership. */
   createDetachedBlock(block: NonNullable<Assembly['create']>[number]): GraphNode;
+  /** Check semantic dependencies of this particular retiring node while the
+   * existing ownership links and the Document's segment catalogue agree. */
+  requireRetirableBlock(node: GraphNode): void;
   /** Installation and terminal release operations retained by reversible membership entries. */
   lifetime: MembershipLifetime;
   /** Charge one failed structural delivery or failing failure callback to the shared runtime
@@ -164,6 +167,7 @@ export function prepareOwnershipAssembly(
   for (const id of plan.retire ?? []) {
     const node = resolveStagedOrLiveBlock(id);
     if (node === truncatedBlock) throw Error('cannot truncate and retire the same Block');
+    store.requireRetirableBlock(node);
     if (changes.has(node) || !readStagedOrLiveLinks(node).membership) {
       throw Error('only attached, unplaced Blocks can retire');
     }

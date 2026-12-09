@@ -6,6 +6,7 @@
  * [Role](../../ontology/glossary.md#term-role) — A named, constrained relationship endpoint.
  */
 import type { BlockReference } from './records.ts';
+import type { JsonValue, StandoffAnchor } from './standoff.ts';
 
 /** One endpoint of a relationship declared by a Block type. The peer must expose the named
  * capability; min and max count matching relationships at this endpoint. */
@@ -58,7 +59,12 @@ export interface NavigationPolicy {
   enter(context: NavigationContext, advance: boolean): readonly BlockReference[];
   /** Given the child being left and its role, decide whether to ascend, stop or enter another
    * child. */
-  step(context: NavigationContext, child: BlockReference, role: string, intent: NavigationIntent): NavigationStep;
+  step(
+    context: NavigationContext,
+    child: BlockReference,
+    role: string,
+    intent: NavigationIntent,
+  ): NavigationStep;
 }
 /** Declare the semantic capabilities and relationship obligations shared by instances of one Block type. The registry checks and retains this provider declaration before instances are admitted. */
 export interface BlockType {
@@ -89,6 +95,23 @@ export interface AnnotationType {
   readonly includeStart: boolean;
   /** True when text inserted at the end boundary joins the annotated range. */
   readonly includeEnd: boolean;
+  /** Admitted anchorage shapes. Omission permits both nonempty ranges and
+   * intentional points. The registry freezes a checked copy of this list. */
+  readonly anchorKinds?: readonly StandoffAnchor['kind'][];
+  /** Deterministic schema predicate for the detached, recursively immutable
+   * JSON value. False or an exception refuses creation, value replacement or
+   * reconstruction. The legacy annotate primitive supplies the value true.
+   * Endpoint maintenance and replay reuse admitted images. */
+  readonly validateValue?: (value: JsonValue) => boolean;
+  /** Disposition of a range fully consumed by a nonempty replacement. The default
+   * keeps its identities and covers all inserted text. */
+  readonly replaced?: 'coverReplacement' | 'retireSegment';
+  /** Disposition of a range fully consumed by pure deletion. Removal is the
+   * default. Explicit conversion preserves its segment identity at the cut. */
+  readonly deleted?: 'removeSegment' | 'pointBefore' | 'pointAfter';
+  /** Owner admission rule when the requested edit would retire the last
+   * segment. The default retires the header in the same transaction. */
+  readonly finalSegment?: 'retireProperty' | 'refuseRemoval';
 }
 /** Offer a set of type definitions for atomic installation into one registry. Both families share the namespace of versioned type keys. */
 export interface RegistrationBatch {

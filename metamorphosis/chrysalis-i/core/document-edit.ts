@@ -6,6 +6,7 @@
  * [Text splice](../../ontology/glossary.md#term-splice) — Reversible replacement in one Block.
  */
 import type { Delta, EditOrigin, PropertyChange, Ref, Splice } from '../sdk.ts';
+import type { SemanticPatch } from './standoff.ts';
 import type { Channel } from './subscriptions.ts';
 import type { TextBuffer } from './text-buffer.ts';
 import type { Properties } from './properties.ts';
@@ -47,6 +48,8 @@ export interface RelationshipEdit {
 }
 /** Block-local component shared by pure semantic edits and structural truncations. */
 export interface BlockEdit {
+  /** Semantic header IDs whose value or metadata changed for this target. */
+  headers?: readonly number[];
   /** Resident Text Block whose buffer or Property indexes will change. */
   state: TextState;
   /** Text replacement in pre-edit coordinates. Absent for edits that only change relationships or
@@ -56,7 +59,12 @@ export interface BlockEdit {
   properties: readonly PropertyChange[];
 }
 /** Pure relationship edits have no arbitrary Block context. A mixed edit names the actual truncated Block. */
-export type Edit =
+export type Edit = {
+  /** Additional semantic targets installed before any publication. Only the primary target may splice text. */
+  readonly participants?: readonly BlockEdit[];
+  /** Header and membership images installed under the same revision as endpoint changes. */
+  readonly semantics?: SemanticPatch;
+} & (
   | {
       /** The affected editor and its accepted local mutations. */
       readonly text: BlockEdit;
@@ -68,9 +76,16 @@ export type Edit =
       readonly text?: undefined;
       /** Validated graph changes retained for forward and reverse replay. */
       readonly relationship: RelationshipEdit;
-    };
+    }
+);
 /** History keeps content tokens on either side of the edit and optional occurrence-specific selection history. */
 export type Entry = Edit & {
+  /** Serialized UTF-16 charge for changed header value and metadata images. */
+  semanticUnits: number;
+  /** UTF-16 units of changed text retained by this entry. */
+  retainedUnits: number;
+  /** Count of retained Block-local segment changes and header damage IDs across all participating Blocks. */
+  retainedChanges: number;
   /** Content token restored by undoing this entry, used to compare with the acknowledged save
    * checkpoint. */
   before: number;
@@ -91,27 +106,35 @@ export function invertEditForUndo(edit: Edit): Edit {
     notifyRelationshipListeners: original.notifyRelationshipListeners,
   };
   if (!edit.text) return { relationship: relationship! };
-  const { state, splice, properties } = edit.text;
+  const invertBlock = ({ state, splice, properties, headers }: BlockEdit): BlockEdit => ({
+    state,
+    headers,
+    splice: splice && {
+      ...splice,
+      removed: splice.inserted,
+      inserted: splice.removed,
+      removedScalars: splice.insertedScalars,
+      insertedScalars: splice.removedScalars,
+    },
+    properties: properties.map((change): PropertyChange => {
+      if (change.kind === 'created') {
+        return { kind: 'retired', before: change.after };
+      }
+      if (change.kind === 'retired') {
+        return { kind: 'created', after: change.before };
+      }
+      return { ...change, before: change.after, after: change.before };
+    }),
+  });
+  const reverseImages = <T>(images: readonly { before?: T; after?: T }[]) =>
+    [...images].reverse().map(({ before, after }) => ({ before: after, after: before }));
   return {
     relationship,
-    text: {
-      state,
-      splice: splice && {
-        ...splice,
-        removed: splice.inserted,
-        inserted: splice.removed,
-        removedScalars: splice.insertedScalars,
-        insertedScalars: splice.removedScalars,
-      },
-      properties: properties.map((change): PropertyChange => {
-        if (change.kind === 'created') {
-          return { kind: 'retired', before: change.after };
-        }
-        if (change.kind === 'retired') {
-          return { kind: 'created', after: change.before };
-        }
-        return { ...change, before: change.after, after: change.before };
-      }),
+    text: invertBlock(edit.text),
+    participants: edit.participants?.map(invertBlock),
+    semantics: edit.semantics && {
+      headers: reverseImages(edit.semantics.headers),
+      bindings: reverseImages(edit.semantics.bindings),
     },
   };
 }

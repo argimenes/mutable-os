@@ -48,6 +48,8 @@ export interface RelationshipAdmissionRecord {
 /** Cold-admission input. Ordered edges describe membership and references; the runtime
  * validates them against both endpoint definitions. */
 export interface GraphAdmissionRecord {
+  /** Authored headers and their identified segments, admitted after Block identities resolve. */
+  standoff?: readonly import('./standoff.ts').StandoffProperty[];
   /** Initial Block records for all owners being admitted together. */
   blocks: readonly BlockAdmissionRecord[];
   /** Initial relationships. Array order establishes the order of targets within each subject role. */
@@ -56,7 +58,7 @@ export interface GraphAdmissionRecord {
 /** Immutable numeric image of a half-open, block-local scalar range. Resolve
  * the ID again after editing when current positions are required. */
 export interface PropertySegmentSnapshot {
-  /** Numeric Property handle within this owner, usable for a fresh lookup after editing. */
+  /** Local Mark handle for Editor.mark and Delta detail. For historical single-extent Properties it equals the header ID. Resolve the semantic header from a Standoff query for discontinuous Properties. */
   readonly id: number;
   /** Numeric identity of the particular segment represented by this range. */
   readonly segment: number;
@@ -66,6 +68,9 @@ export interface PropertySegmentSnapshot {
   readonly start: BlockScalarGap;
   /** Exclusive end gap in the same Block-local scalar coordinate space. */
   readonly end: BlockScalarGap;
+  /** Present only for an intentional point. Both gaps then locate one boundary,
+   * and insertion there leaves it before or after the inserted scalars. */
+  readonly pointAffinity?: 'before' | 'after';
 }
 /** A move supplies old and new indexed roles. A compound assembly instead releases and
  * mounts affected role lists in two phases to preserve occurrence identity. */
@@ -111,7 +116,10 @@ export interface Move {
  * placements, retire Blocks and optionally truncate text from a scalar gap. */
 export interface Assembly {
   /** New Block records staged in this owner before resolving placements. */
-  create?: readonly Omit<BlockAdmissionRecord, 'owner' | 'marks' | 'contentRevision' | 'relationshipRevision'>[];
+  create?: readonly Omit<
+    BlockAdmissionRecord,
+    'owner' | 'marks' | 'contentRevision' | 'relationshipRevision'
+  >[];
   /** Ordered ownership changes to apply as one reversible structural operation. */
   place: readonly Move[];
   /** IDs of Blocks to deactivate as part of this assembly. */
@@ -122,6 +130,9 @@ export interface Assembly {
     block: string;
     /** Scalar gap at which the removed suffix begins, measured in the original Block. */
     at: BlockScalarGap;
+    /** Optional newly created Text Block containing the exact suffix. Naming
+     * it permits same-Document segment transfer in this structural edit. */
+    toNewBlock?: string;
   };
 }
 

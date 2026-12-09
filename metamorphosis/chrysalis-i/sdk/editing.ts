@@ -60,6 +60,8 @@ export interface Splice {
  * properties lists exceptions requiring explicit images, including creation and
  * retirement. A subscriber can resolve exact images during synchronous delivery. */
 export interface Delta {
+  /** Changed semantic headers applicable to this target. Absence means no header damage. */
+  readonly headers?: readonly number[];
   /** Owner-qualified Block that received this text or Property change. */
   readonly target: BlockReference;
   /** Owner revision after the change was installed. */
@@ -204,7 +206,14 @@ export interface Editor {
   unitAt(scalar: BlockScalarGap): BlockUtf16Gap;
   /** Admit against the expected owner revision, install accepted changes and publish coherent
    * deltas before returning the receipt. */
-  dispatch(command: WriterPrimitive, expectedRevision: number, origin?: EditOrigin): Receipt;
+  dispatch(
+    command: WriterPrimitive,
+    expectedRevision: number,
+    origin?: EditOrigin,
+    /** An actor adapter rechecks the originating grant here if the type's
+     * external value validator ran during legacy annotation admission. */
+    revalidateAnnotation?: () => void,
+  ): Receipt;
   /** Receive this Block’s edits synchronously after installation. Retain the returned
    * unsubscribe handle; the optional callbacks report closure and observer failure. */
   subscribe(
@@ -236,6 +245,8 @@ export interface History {
 
 /** Observe and replay one resident Document without borrowing a text Block. Every live Block in that owner resolves to the same authority. Closure revokes it. */
 export interface DocumentAuthority extends OwnerState {
+  /** Revision-checked authoring and indexed reads for both Property owner scopes. */
+  readonly semantics: import('./standoff.ts').StandoffAuthority;
   /** Inspect the owner's shared undo history and capture a token for manual save acknowledgement. */
   readonly history: History;
   /** Replay the next retained owner history entry at the expected current revision. The origin restricts focus restoration to its initiating occurrence or scope. */

@@ -10,11 +10,11 @@
  * [Grant](../../ontology/glossary.md#term-grant) — permission checked for an action and target.
  * [Pin](../../ontology/glossary.md#term-pin) — a claim keeping the resident alive through cleanup or I/O.
  */
-import type { Editor, Ref, Receipt } from '../sdk.ts';
+import type { Editor, Ref, Receipt, SemanticCommand } from '../sdk.ts';
 import type { ResidentDocument } from './document.mts';
 import type { LeaseCommandServices, LeaseResidency } from './resolver.mts';
 import type { SavedReceipt } from './command-contracts.mts';
-import type { Resource } from './resource-contracts.mts';
+import type { LeasedStandoff, Resource } from './resource-contracts.mts';
 import type { ResolvedCommandTarget } from './commands.mts';
 import { commandKey, refusal } from './commands.mts';
 
@@ -130,6 +130,60 @@ export function createResidentLease(
     if (typeof id !== 'string') throw refusal('invalid', 'Expected a Block ID');
     return id === root.id ? root : { owner, id };
   }
+  /** Admit a detached semantic candidate under this actor’s lease. The writer supplies its
+   * prepared participants inside the revision guard, so a move checks both its old and
+   * new target. Header changes check every active target sharing the meaning. An external
+   * authorizer can expire the lease or a captured tool even on the last successful grant. */
+  function dispatchLeasedStandoff(
+    command: SemanticCommand,
+    revision: number,
+    revalidate?: () => void,
+  ) {
+    requireLiveLease();
+    return resident.authority.semantics.dispatch(command, revision, (participants) => {
+      requireLiveLease();
+      for (const id of participants) {
+        const allowed = authorize({ actor, action: 'edit', target: { owner: resident.owner, id } });
+        requireLiveLease();
+        if (!allowed) throw refusal('forbidden', 'Semantic editing authority required on ' + id);
+      }
+      revalidate?.();
+    });
+  }
+
+  // Keep this allow-list independent of the owner writer. A future authority method gains
+  // actor access only after its grant and lifetime semantics have been defined here.
+  const semantics = Object.freeze<LeasedStandoff>({
+    headers(type) {
+      requireLiveLease();
+      return resident.authority.semantics.headers(type);
+    },
+    segment(id) {
+      requireLiveLease();
+      return resident.authority.semantics.segment(id);
+    },
+    property(id) {
+      requireLiveLease();
+      return resident.authority.semantics.property(id);
+    },
+    properties(type) {
+      requireLiveLease();
+      return resident.authority.semantics.properties(type);
+    },
+    query(block, query) {
+      requireLiveLease();
+      const detached = structuredClone(query);
+      requireLiveLease();
+      return resident.authority.semantics.query(block, detached);
+    },
+    dispatch(command, revision) {
+      requireLiveLease();
+      const detached = structuredClone(command);
+      requireLiveLease();
+      return dispatchLeasedStandoff(detached, revision);
+    },
+  });
+
   /** Resolve one active target under this lease. Only a text target receives a local editor.
    * All targets reach the same owner version, history, checkpoint and save authority. */
   function createLeaseCommandContext(reference: Ref): ResolvedCommandTarget {
@@ -190,6 +244,7 @@ export function createResidentLease(
           textEditor().readRange(startScalarGap, endScalarGap),
         intersect: (startScalarGap, endScalarGap) =>
           textEditor().intersect(startScalarGap, endScalarGap),
+        queryStandoff: (query) => semantics.query(textEditor().target.id, query),
         canUndo: resident.authority.history.canUndo,
         canRedo: resident.authority.history.canRedo,
       }),
@@ -222,6 +277,7 @@ export function createResidentLease(
         );
         return focus ? { ...receipt, focus } : receipt;
       },
+      applyStandoff: dispatchLeasedStandoff,
       move: (args, revision) => runtime.move(root, args, revision),
       save: () => residency.save(),
       /** Ask the external authorizer about this actor and action, routing edits to text and
@@ -373,6 +429,7 @@ export function createResidentLease(
     return view;
   }
   return Object.freeze<Resource>({
+    semantics,
     key: residency.key,
     owner: resident.owner,
     root,

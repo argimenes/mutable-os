@@ -13,7 +13,7 @@
  * [Placement](../../ontology/glossary.md#term-placement) — Window, Application or Document occurrence in the shell.
  * [Scalar gap](../../ontology/glossary.md#term-text-gap) — Block-local position between Unicode scalars.
  */
-import type { Ref } from '../sdk.ts';
+import type { Ref, StandoffProperty } from '../sdk.ts';
 import type { Bounds } from './resource-contracts.mts';
 
 export interface WireBlock {
@@ -50,8 +50,6 @@ export interface WireRelation {
 interface WireOwner {
   /** Versioned Mutable file discriminator. */
   format: 'mutable.chrysalis';
-  /** Supported schema generation. */
-  schema: 1;
   /** Persistent owner identity. */
   owner: string;
   /** Local ID of the root Block. */
@@ -68,7 +66,9 @@ export interface WireSegment {
   id: string;
   /** Owner-local text Block ID. */
   block: string;
-  /** Block-local scalar gaps; point anchors are recognised by the profile and rejected by the trial reader. */
+  /** Stable position in this header’s authored sequence in schema 2. Defaults to its array index. */
+  order?: number;
+  /** Block-local scalar gaps, measured in the current target at the captured revision. */
   anchor:
     | {
         /** Serialized nonempty extent with two Block-local scalar gaps. */
@@ -93,13 +93,19 @@ export interface WireProperty {
   /** Registered Standoff type. */
   type: string;
   /** Extension-owned payload preserved without interpretation. */
-  value: unknown;
+  value: StandoffProperty['value'];
   /** Additional authored metadata kept on save. */
-  meta: object;
-  /** Authored segments. The trial admits one range per property. */
+  meta: StandoffProperty['meta'];
+  /** Authored header rank under schema 2. Defaults to its array index. */
+  order?: number;
+  /** Explicit semantic owner under schema 2. Under schema 1 any like-named extension field is opaque. */
+  owner?: StandoffProperty['owner'];
+  /** Authored segments in order. Schema 1 admission preserves the historical single-range contract. */
   segments: WireSegment[];
 }
 export interface DocumentFile extends WireOwner {
+  /** Schema 2 distinguishes ownership independently of the Document transaction boundary. */
+  schema: 1 | 2;
   /** Selects Document reconstruction. */
   kind: 'document';
   /** Authored Standoff inventory in appearance order. */
@@ -120,6 +126,8 @@ export interface WirePlacement {
   bounds?: Bounds;
 }
 export interface WorkspaceFile extends WireOwner {
+  /** The Workspace placement profile retains its original generation. */
+  schema: 1;
   /** Selects shell reconstruction. */
   kind: 'workspace';
   /** External owner to relative storage binding hints. */

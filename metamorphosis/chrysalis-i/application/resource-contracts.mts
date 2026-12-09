@@ -19,6 +19,8 @@ import type {
   Receipt,
   Ref,
   RelationshipChange,
+  SemanticCommand,
+  StandoffAuthority,
   Topology,
   Work,
 } from '../sdk.ts';
@@ -52,11 +54,20 @@ export interface StorageProvider {
   /** Install bytes only if the destination still has the expected token. Null requires an absent file. Return the installed token and durability. */
   replace(key: string, expected: string | null, bytes: string): Promise<StoredReceipt>;
 }
+/** The actor may inspect this Document’s semantics and request edits. Only the resident
+ * writer determines which Blocks participate. The lease rechecks a grant on each one. */
+export interface LeasedStandoff extends Pick<StandoffAuthority, 'property' | 'properties' | 'headers' | 'segment' | 'query'> {
+  /** Submit a detached semantic candidate against this live load at the stated revision.
+   * Closing the lease during any target grant refuses the complete command. */
+  dispatch(command: SemanticCommand, revision: number): ReturnType<StandoffAuthority['dispatch']>;
+}
 /** One client lease on a resident Document. Sibling leases share writer and
  * history. Keep epoch and revision together for invocation. close expires this
  * client and releases owned subscriptions. The last client of a dirty Document may need
  * an explicit discard decision. Save captures its bytes before asynchronous I/O. */
 export interface Resource extends Topology {
+  /** Explicitly restricted semantic reader and actor-authorised writer for this load. */
+  readonly semantics: LeasedStandoff;
   /** Move an owned child within the current owner under the structure grant. Index is the zero-based post-detachment destination position. */
   moveChild(parent: Ref, role: string, child: Ref, index: number): Receipt;
   /** Listen for committed parent relationship changes. The returned unsubscribe and lease close both release the listener. */
