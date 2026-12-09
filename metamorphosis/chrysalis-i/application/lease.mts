@@ -18,6 +18,11 @@ import type { Resource } from './resource-contracts.mts';
 import type { ResolvedCommandTarget } from './commands.mts';
 import { commandKey, refusal } from './commands.mts';
 
+/** An interrupted internal installation seals the owner. Preserve that recovery reason
+ * through target resolution and let the final client choose an explicit discard. */
+function isInstallationFailure(reason: unknown) {
+  return !!reason && typeof reason === 'object' && 'code' in reason && reason.code === 'installation-failed';
+}
 /** Give one actor a live handle for a verified target. Its editor wrappers, subscriptions
  * and mount callbacks expire together. Closing a sibling lease leaves this one usable. */
 export function createResidentLease(
@@ -43,7 +48,8 @@ export function createResidentLease(
     if (!resident.first) return;
     try {
       return runtime.editorIfAvailable(resident.first)?.target;
-    } catch {
+    } catch (error) {
+      if (isInstallationFailure(error)) throw error;
       return undefined;
     }
   }
@@ -101,6 +107,7 @@ export function createResidentLease(
     try {
       if (!isRoot) editor = runtime.editorIfAvailable(ref);
     } catch (error) {
+      if (isInstallationFailure(error)) throw error;
       throw refusal('inapplicable', error instanceof Error ? error.message : String(error));
     }
     /** Recheck lease lifetime on each provider query. Text-only reads refuse a non-text target. */
@@ -343,7 +350,13 @@ export function createResidentLease(
     },
     get needsCloseDecision() {
       requireLiveLease();
-      return residency.isFinalClient() && resident.authority.dirty;
+      if (!residency.isFinalClient()) return false;
+      try {
+        return resident.authority.dirty;
+      } catch (error) {
+        if (isInstallationFailure(error)) return true;
+        throw error;
+      }
     },
     get dirty() {
       requireLiveLease();

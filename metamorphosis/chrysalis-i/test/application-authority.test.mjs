@@ -384,7 +384,8 @@ test('an installation fault preserves the stored image and explicitly discarding
   await lease.save();
   const durable = await storage.read('recovery.ink');
   const epoch = lease.epoch;
-  const source = lease.editor(lease.first);
+  const ref = lease.first;
+  const source = lease.editor(ref);
   let notifications = 0;
   lease.subscribeOwner('revision', () => notifications++);
   const original = Properties.prototype.installPropertyChanges;
