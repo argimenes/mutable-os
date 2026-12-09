@@ -70,8 +70,11 @@ export interface BlockType {
   readonly key: string;
   /** Named abilities used to admit relationship peers, select views and identify editable text. */
   readonly capabilities: readonly string[];
-  /** Optional cold-admission check for extension-owned authored data. */
-  readonly validateData?: (data: Readonly<Record<string, unknown>>) => boolean;
+  /** Decide whether this Block can use its detached, deeply frozen JSON settings on
+   * creation or restoration. Return true for the same settings under the same provider
+   * version. False or an exception refuses admission. Editable text has a separate
+   * representation and never enters this callback. Editing and history do not call it. */
+  readonly validateData?: (settings: Readonly<Record<string, unknown>>) => boolean;
   /** Endpoint constraints used to validate owned and reference relationships for this Block type. */
   readonly roles: readonly Role[];
 }

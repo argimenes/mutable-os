@@ -57,13 +57,11 @@ export function captureInvocation(
     /** Execute a command for the captured target, input and owner version. An optional preparation signal expires asynchronous tool results.
      * Repeat the same check at writer admission to catch expiry during provider callbacks. */
     invoke(key: string, args: object = {}, origin?: EditOrigin, preparation?: AbortSignal) {
-      /** Combine invocation lifetime with optional provider-result lifetime and pass the same
-       * check to the writer boundary. */
-      function requireCurrentPreparation() {
-        requireCurrentSource();
-        preparation?.throwIfAborted();
-      }
-      requireCurrentPreparation();
+      requireCurrentSource();
+      preparation?.throwIfAborted();
+      // Closing either source invalidates this request even if the Document stays
+      // live at the same revision. A separate tool can still target this occurrence.
+      const lifetime = preparation ? AbortSignal.any([signal, preparation]) : signal;
       return resource.dispatch(
         targetRef,
         key,
@@ -71,7 +69,7 @@ export function captureInvocation(
         expected,
         origin,
         capturedInput,
-        requireCurrentPreparation,
+        lifetime,
       );
     },
   };

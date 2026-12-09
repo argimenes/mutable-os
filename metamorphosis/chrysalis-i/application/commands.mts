@@ -67,8 +67,9 @@ export interface InvocationSource {
   origin?: EditOrigin;
   /** Detached provider input from the invoking occurrence. */
   input?: InvocationInput;
-  /** Recheck the source mount and asynchronous preparation immediately before admission. */
-  current?: () => void;
+  /** A caller callback may refuse before the final grant. A captured invocation instead
+   * lends a platform signal whose cancellation remains observable after the grant. */
+  current?: (() => void) | AbortSignal;
 }
 /** Capabilities for one resolved target. A command provider only receives state(), never this port. */
 export interface ResolvedCommandTarget {
@@ -313,6 +314,10 @@ function createCommandCatalogue() {
       source?: InvocationSource,
     ) {
       const { origin: suppliedOrigin, input, current } = source ?? {};
+      // Own the signal we inspect after authorization. Its state follows the source
+      // synchronously without calling a provider-supplied check at that boundary.
+      const lifetime =
+        current && typeof current !== 'function' ? AbortSignal.any([current]) : undefined;
       const command = definitions.get(key);
       if (!command) {
         throw refusal('unsupported', 'Unknown command: ' + key);
@@ -369,9 +374,12 @@ function createCommandCatalogue() {
       // authority and version again at the writer boundary.
       /** Revalidate authority, target version, registration and optional source lifetime immediately before installing a candidate. */
       function requireCurrentCommandAdmission() {
-        current?.();
+        if (typeof current === 'function') current();
         if (!context.permits(action)) {
           throw refusal('forbidden', 'Primitive action unavailable');
+        }
+        if (lifetime?.aborted) {
+          throw refusal('stale', 'Invoking occurrence closed or preparation expired');
         }
         if (expectedEpoch !== context.epoch || expectedRevision !== context.revision) {
           throw refusal('stale', 'Target changed during command preparation');

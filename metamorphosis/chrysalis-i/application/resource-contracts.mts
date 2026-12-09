@@ -123,7 +123,8 @@ export interface Resource extends Topology {
   /** Get detached command descriptors with availability evaluated for the supplied target or lease default. */
   describe(ref?: Ref): CommandDescription[];
   /** Execute the registered command for the chosen target at the captured epoch and revision.
-   * The optional current callback rechecks the caller’s preparation lifetime before admission.
+   * A caller callback may refuse before the final grant. A platform AbortSignal can
+   * expire through that grant and still prevent installation.
    * Admission can refuse with an Error carrying code (including invalid,
    * unsupported, forbidden, stale or inapplicable). Inspect the code before
    * retrying. Saving returns a promise and may also report a storage failure. */
@@ -134,7 +135,7 @@ export interface Resource extends Topology {
     expected: Version,
     origin?: EditOrigin,
     input?: InvocationInput,
-    current?: () => void,
+    current?: (() => void) | AbortSignal,
   ): Receipt | Promise<SavedReceipt>;
   /** Capture and save this resident Document to its bound key. The receipt names the captured
    * revision, which may already precede live edits. */

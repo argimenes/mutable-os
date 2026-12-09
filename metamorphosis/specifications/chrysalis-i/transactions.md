@@ -146,6 +146,10 @@ An accepted transaction installs the target text, Property consequences and hist
 
 The trial implements one active owner guard for replacement, annotation, assembly, movement and replay. It offers `documentAuthority(ref)` to headless callers and keeps editor dispatch for Block-targeted work and occurrence-specific replay. All touched metadata is readable during the first callback. A receipt follows synchronous notification. Owner or listener closure has its own terminal semantics. The broader command, identity and multi-owner models above retain their stated roadmap status. [Protocol and failure boundaries](../../verification/foundational-design-consolidation/architecture.md)
 
+### Final foundational candidate · AS-IS
+
+The graph checks provider configuration at detached Block creation and restoration. Editable text and ranges remain under writer admission. A captured application operation checks its platform lifetime after the final executable authorization and before writer installation. Structural assembly repeats that boundary after staging its new Blocks. The prospective passage-move trace identifies the changes to Block detail, replay and persistence that I5 and I7 will require. [Validation](../../verification/final-foundational-acceptance/validation.md) · [Captured invocation](../../verification/final-foundational-acceptance/invocation.md) · [Multi-Block design](../../verification/final-foundational-acceptance/multi-block.md)
+
 ## Glossary
 
 - [Text splice](../../ontology/glossary.md#term-splice) — One replacement described by its starting gap, the removed text and the inserted text.

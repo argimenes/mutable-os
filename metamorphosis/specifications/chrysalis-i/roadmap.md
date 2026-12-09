@@ -66,6 +66,8 @@ Future presentation qualification includes circular and polygonal areas, text ar
 
 Foundation consolidation requalifies the one-owner transaction, actor lease, projection and provider contracts before I5. The next feature increment requires independent architectural qualification and explicit human acceptance. I5–I9 remain future consumers. [Consolidation package](../../verification/foundational-design-consolidation/report.md)
 
+**I5 provider lifecycle obligation.** Identify which capability is missing when a file opens. A missing view should ordinarily leave authored data accessible through another presentation. A missing optional behaviour should disable its actions. Missing semantic interpretation requires an explicit policy for opaque preservation, identifiers, relationships and reattachment. Missing mutation capability may allow reading under a compatible representation. An unavailable or incompatible representation requires a separate version/recovery decision before writing. Qualify reopen, safe edits to unaffected siblings, resave and provider return before offering those behaviours. Today semantic registrations are static per registry, unknown types fail admission and individual view providers have no withdrawal handle. I7 passage transfer also depends on the I5 durable segment and cross-Block publication decisions. [Passage move](../../verification/final-foundational-acceptance/multi-block.md)
+
 ## Glossary
 
 - [Portal](../../ontology/glossary.md#concept-portal) — Material providing access to another target such as a block, section or passage.

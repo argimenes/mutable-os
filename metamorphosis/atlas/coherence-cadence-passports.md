@@ -29,6 +29,8 @@ A researcher replaces one annotated letter in a passage open in two panes. Both 
 | Permissible deferral and exclusions | Preserve immediate text, caret and composition feedback in the active editor. Other paints can wait. Manual Save, vault discovery, unrelated subscriber work and geometry reads have no role in establishing this guarantee. |
 | Cost and verification | This pass spends input latency directly. Count unique affected records, repeated validations, suffix visits, bytes copied for long strings, notifications and input-handler time. Pause frames, insert a non-BMP scalar, delete an endpoint, Undo and try a stale edit. Check each publication against an independent reference outside the timing path. Vary the number of unrelated Blocks. [Phase VI handoff](../specifications/block-synchronisation.md#presentation-timing) |
 
+**Chrysalis implementation.** The graph’s detached-node admission owns provider settings checks. The writer checks local text representation for every accepted replacement. Delete, Undo and Redo can pass through an empty draft without calling the provider or reading all text. The application reads captured tool cancellation after the final grant. [Validation witness](../verification/final-foundational-acceptance/validation.md) · [Invocation witness](../verification/final-foundational-acceptance/invocation.md)
+
 <a id="cc02"></a>
 ## CC02 · Occurrence geometry after reflow
 

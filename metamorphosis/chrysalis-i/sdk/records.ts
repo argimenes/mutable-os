@@ -33,7 +33,7 @@ export interface BlockAdmissionRecord extends BlockReference {
   readonly text?: string;
   /** Initial numeric Property images for the supplied text, in Block-local scalar gaps. */
   readonly marks?: readonly PropertySegmentSnapshot[];
-  /** Provider-owned admission input. The runtime clones and freezes these values before exposing them to views or policies. */
+  /** Provider configuration cloned and deeply frozen on admission. A text-bearing Block supplies editable content only in the sibling text field. Its settings must omit the reserved key 'text'. */
   readonly settings?: Readonly<Record<string, unknown>>;
 }
 /** Connect two named Blocks in the graph admission input. The declarations at both ends determine whether the relationship conveys ownership or a reference. */

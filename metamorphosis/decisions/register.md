@@ -112,6 +112,10 @@ On 8 December 2026 the architect recorded I1, I1-C and I1-D as complete and auth
 
 The architect authorised design changes and correction of DF01/DF02 while retaining the human acceptance gate. DOC now owns its writer from root admission. NP03 establishes text, membership, stamps, journal and content identity before publishing. Inactive members remain restorable only while their history entries retain them. Application storage consumes the graph’s committed metadata and keeps its own durable acknowledgement. A restricted actor port explicitly grants each operation. The implementation rationale and rejected alternatives are recorded with the revision and executable witnesses. [Decisions and boundary changes](../verification/foundational-design-consolidation/decisions.md)
 
+### Final foundational candidate · 9 December 2026
+
+The human architect endorsed the consolidated architecture and requested narrower acceptance qualification. The candidate restricts Block provider validation to immutable settings and checks captured invocation lifetime after external authorization. Multi-Block editing remains a design exercise for I5/I7. Human implementation acceptance remains open. [Acceptance package](../verification/final-foundational-acceptance/report.md)
+
 ## Glossary
 
 - [Character / Cell / SPAN](../ontology/glossary.md#concept-character) — A character in authored text, its working Cell identity, or its mounted DOM representation, according to the layer.

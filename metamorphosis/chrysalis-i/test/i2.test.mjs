@@ -22,9 +22,10 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { createRegistry } from '@metamorphosis/chrysalis-i1';
+import { createRegistry, createRuntime } from '@metamorphosis/chrysalis-i1';
 import { installFoundation, types } from '@metamorphosis/chrysalis-i1/foundation';
 import {
+  newDocument,
   applicationRegistry,
   installEditorApplication,
   createResolver,
@@ -860,4 +861,114 @@ test('prepared action must match discovery even when both grants are held', asyn
   assert.equal(writes, 1);
   assert(!doc.describe().find((d) => d.key === commandKey('undo')).available);
   doc.close();
+});
+
+test('provider settings agree across core creation, application save and cold admission of an empty draft', async () => {
+  const key = 'sample/configured-text@1';
+  const store = memoryStorage();
+  const registry = createRegistry();
+  installFoundation(registry);
+  const settingsSeen = [];
+  let duringPreparation;
+  // This independent provider requires a language setting. The draft can be
+  // incomplete. Observations also distinguish admission from per-edit work.
+  registry.install({
+    blocks: [
+      {
+        ...registry.block(types.text),
+        key,
+        validateData(settings) {
+          settingsSeen.push(settings);
+          duringPreparation?.();
+          if (settings.language === 'throw') throw Error('provider unavailable');
+          return Object.isFrozen(settings) && settings.language === 'grc';
+        },
+      },
+    ],
+  });
+  const root = { owner: 'edition', id: 'doc' };
+  const ref = { owner: root.owner, id: 'line' };
+  const block = { ...ref, type: key, settings: { language: 'grc' }, text: 'x' };
+  const first = { owner: root.owner, id: 'first' };
+  const runtime = createRuntime(registry, {
+    blocks: [
+      { ...root, type: types.document },
+      { ...first, type: types.text, text: '' },
+    ],
+    edges: [{ from: root, to: first, role: 'content' }],
+  });
+  const authority = runtime.documentAuthority(root);
+  const place = [{ child: ref.id, parent: root.id, role: 'content', index: 0 }];
+  // Each failed preparation retries the same ID and owner revision.
+  const createLine = (overrides) =>
+    runtime.assemble(root, { create: [{ ...block, ...overrides }], place }, 0);
+  assert.throws(() => createLine({ text: 1 }), /invalid text/);
+  assert.throws(() => createLine({ settings: { text: 'x', language: 'grc' } }), /reserve text/);
+  assert.throws(() => createLine({ settings: {} }), /invalid settings/);
+  assert.throws(() => createLine({ settings: { language: 'throw' } }), /provider unavailable/);
+  duringPreparation = () => authority.replay('undo', 0);
+  assert.throws(() => createLine({}), /during admission/);
+  assert.equal(authority.revision, 0);
+  assert.deepEqual(runtime.targets(root, 'content'), [first]);
+  duringPreparation = undefined;
+  createLine({});
+  assert.deepEqual(runtime.settings(ref), { language: 'grc' });
+  runtime.dispose();
+
+  const commands = commandRegistry();
+  installCommands(commands);
+  const resolver = createResolver({ storage: store, commands, registry });
+  const seed = newDocument('edition', 'x');
+  seed.blocks[1].type = key;
+  await assert.rejects(resolver.create('edition.ink', { seed }), /invalid settings/);
+  seed.blocks[1].data.language = 'grc';
+  const lease = await resolver.create('edition.ink', { seed });
+  const ed = lease.editor(lease.first);
+  const admissions = settingsSeen.length;
+  assert.throws(() =>
+    ed.dispatch({ kind: 'replace', start: 0, end: 1, text: '\uD800' }, ed.revision),
+  );
+  assert.equal(lease.revision, 0);
+  const before = lease.work();
+  ed.dispatch({ kind: 'replace', start: 0, end: 1, text: '' }, ed.revision);
+  assert.equal(ed.length, 0);
+  ed.dispatch({ kind: 'undo' }, ed.revision);
+  assert.equal(ed.readRange(0, 1), 'x');
+  ed.dispatch({ kind: 'redo' }, ed.revision);
+  const after = lease.work();
+  assert.equal(after.transactions - before.transactions, 3);
+  for (const field of ['textReads', 'markReads', 'blockReads', 'segmentVisits'])
+    assert.equal(after[field], before[field], field);
+  assert.equal(ed.read(), '');
+  await lease.save();
+  assert.equal(settingsSeen.length, admissions);
+  lease.close();
+  const saved = JSON.parse((await store.read('edition.ink')).bytes);
+  assert.deepEqual(saved.blocks[1].data, { text: '', language: 'grc' });
+  const reopened = await createResolver({ storage: store, commands, registry }).open('edition.ink');
+  assert.equal(reopened.editor(reopened.first).read(), '');
+  assert.equal(reopened.revision, 3);
+  assert.equal(settingsSeen.length, admissions + 1);
+  commands.register({
+    key: 'sample/add-line@1',
+    action: 'structure',
+    args: argumentsOf(),
+    prepare: () => ({ kind: 'assemble', create: [block], place }),
+  });
+  reopened.dispatch(
+    reopened.root,
+    'sample/add-line@1',
+    {},
+    {
+      epoch: reopened.epoch,
+      revision: reopened.revision,
+    },
+  );
+  await reopened.save();
+  reopened.close();
+  const expanded = await resolver.open('edition.ink');
+  assert.equal(expanded.editor(ref).read(), 'x');
+  assert.deepEqual(expanded.settings(ref), { language: 'grc' });
+  assert(settingsSeen.every((settings) => !Object.hasOwn(settings, 'text')));
+  expanded.close();
 });

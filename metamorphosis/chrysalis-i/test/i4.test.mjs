@@ -621,3 +621,79 @@ test('generated membership IDs cannot collide with arbitrary original relation o
   assert.equal(lease.route('membership1/opening'), undefined);
   lease.close();
 });
+
+test('final authorization observes cancellation of either captured lifetime on a still-live Document', async () => {
+  for (const cancel of ['interaction', 'preparation', 'neither']) {
+    const interaction = new AbortController();
+    const preparation = new AbortController();
+    let prepared = false;
+    const { commands, lease, capture } = await openAuthoringFixture(() => {
+      if (prepared && cancel === 'interaction') interaction.abort();
+      if (prepared && cancel === 'preparation') preparation.abort();
+      return true;
+    });
+    const key = 'review/captured-edit@1';
+    commands.register({
+      key,
+      args: argumentsOf(),
+      action: 'edit',
+      prepare() {
+        prepared = true;
+        return { kind: 'replace', start: 0, end: 0, text: 'x' };
+      },
+    });
+    const editor = lease.editor({ owner: lease.owner, id: 'opening' });
+    const textBefore = editor.read();
+    const revision = lease.revision;
+    const invocation = capture('opening', {}, interaction.signal);
+    const invoke = () => invocation.invoke(key, {}, undefined, preparation.signal);
+    if (cancel === 'neither') {
+      assert.equal(invoke().revision, revision + 1);
+      assert.equal(editor.read(), 'x' + textBefore);
+    } else {
+      assert.throws(invoke, (error) => error.code === 'stale');
+      assert.equal(lease.revision, revision);
+      assert.equal(editor.read(), textBefore);
+    }
+    lease.close({ discard: true });
+  }
+});
+
+test('a final grant can release the lease, withdraw a command or commit a peer edit before admission', async () => {
+  for (const expected of ['disposed', 'unsupported', 'stale']) {
+    let duringGrant;
+    const { lease, resolver, commands, capture, ref } = await openAuthoringFixture(() => {
+      // Consume the hook before the peer edit requests its own authorization.
+      const change = duringGrant;
+      duringGrant = undefined;
+      change?.();
+      return true;
+    });
+    const peer = await resolver.open('trial.ink');
+    const editor = peer.editor(ref('opening'));
+    const textBefore = editor.read();
+    const revision = peer.revision;
+    const key = 'review/live-command@1';
+    const releaseCommand = commands.register({
+      key,
+      args: argumentsOf(),
+      action: 'edit',
+      prepare() {
+        if (expected === 'disposed') duringGrant = () => lease.close();
+        if (expected === 'unsupported') duringGrant = releaseCommand;
+        if (expected === 'stale')
+          duringGrant = () =>
+            editor.dispatch({ kind: 'replace', start: 0, end: 0, text: 'p' }, revision);
+        return { kind: 'replace', start: 0, end: 0, text: 'z' };
+      },
+    });
+    assert.throws(
+      () => capture('opening').invoke(key),
+      (error) => error.code === expected,
+    );
+    assert.equal(peer.revision, revision + Number(expected === 'stale'));
+    assert.equal(editor.read(), (expected === 'stale' ? 'p' : '') + textBefore);
+    if (!lease.closed) lease.close();
+    peer.close({ discard: true });
+  }
+});

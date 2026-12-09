@@ -227,11 +227,13 @@ export function createRuntime(
     }
     if (!hasText && contentRevision !== undefined) throw Error('content revision requires text');
     const settings = cloneAndFreezeSettings(block.settings);
-    if (
-      definition.validateData &&
-      !definition.validateData(text === undefined ? settings : { ...settings, text })
-    ) {
-      throw Error('Block data rejected by ' + definition.key);
+    // Mutable JSON stores editable text at data.text. A second setting with that
+    // name could pass core admission and then disappear when the editor saves.
+    if (hasText && Object.hasOwn(settings, 'text')) {
+      throw Error('Text Block settings reserve text for editable content');
+    }
+    if (definition.validateData && definition.validateData(settings) !== true) {
+      throw Error('Block data rejected by ' + definition.key + ' (invalid settings)');
     }
     return {
       ref: Object.freeze({ owner, id }),

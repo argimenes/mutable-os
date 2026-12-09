@@ -44,6 +44,14 @@ try {
 
 This host owns the runtime. A tool operating through an application lease uses command discovery and a captured invocation so execution rechecks its grants. A discovered command can be unavailable or withdrawn before activation. A direct Editor is already an authority-bearing port. [Provider definitions](sdk/registration.ts) · [Command contracts](application/command-contracts.mts) · [Captured tool example](host/interaction-lab.mjs)
 
+### Admit provider settings and edit a draft
+
+A Block type can declare `validateData: settings => settings.language === 'grc'`. Creation and cold restoration pass the same deeply frozen JSON configuration. Return the same Boolean for equal configuration under the same provider version. A false result or exception refuses the Block before publication. A Text Block supplies its editable string in the admission record’s separate `text` field. The application maps that field to and from `data.text` on disk. A structural Block can use a setting named `text`.
+
+A provider that previously inspected editable text in `validateData` must migrate its rule. The writer enforces well-formed Unicode and valid scalar gaps at edit admission. A completeness or spelling rule can report a diagnostic to its consumer while an empty draft remains editable and saveable. The present SDK offers no continuing provider-defined text invariant or diagnostic registration through this hook. A future hard rule needs an explicit owner, a bounded dependency set and a defined commitment point. [Validation contract](../verification/final-foundational-acceptance/validation.md)
+
+Use `captureInvocation` for a separately presented tool. Supply the preparation signal to `invoke` when a lookup result can expire. Either source can cancel through the final synchronous grant, including while a structural plan is prepared. For direct Resource dispatch an optional callback can refuse during preparation. A platform AbortSignal expresses a lifetime that must survive the final grant. [Invocation qualification](../verification/final-foundational-acceptance/invocation.md)
+
 ## Records, authority and events
 
 | Value | Meaning and lifetime |
