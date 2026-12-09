@@ -32,18 +32,24 @@ export function createResidentLease(
   // Callbacks owned by this lease, removed on explicit release or drained by close.
   const leaseCleanups = new Set<() => void>();
   // One restricted port per Block ID. A re-created editor with the same ID replaces the entry.
-  const editorViews = new Map<string, { source: Editor; view: Editor }>();
+  const editorViews = new Map<
+    string,
+    {
+      /** Semantic editor identity checked before a cached actor view is reused. */
+      source: Editor;
+      /** Restricted editor exposed to this lease and revoked on its release. */
+      view: Editor;
+    }
+  >();
   const root = Object.freeze({ owner: resident.owner, id: resident.root });
   let live = true;
-  const initialText = resident.first && runtime.editor(resident.first);
   /** Return this load's original text suggestion while its source is active. A structural
    * retirement removes the hint. Undo may reactivate it. Owner operations always use root. */
   function currentInitialText() {
     requireLiveLease();
-    if (!initialText) return;
+    if (!resident.first) return;
     try {
-      void initialText.revision;
-      return initialText.target;
+      return runtime.editorIfAvailable(resident.first)?.target;
     } catch {
       return undefined;
     }
@@ -65,7 +71,7 @@ export function createResidentLease(
       }
     }
     leaseCleanups.clear();
-    editorViews.clear();
+    editorViews = new WeakMap();
     if (failures.length) {
       throw new AggregateError(failures, 'Resource cleanup failed');
     }
@@ -229,8 +235,8 @@ export function createResidentLease(
     const context = createLeaseCommandContext(ref);
     const source = context.editor;
     if (!source) throw refusal('inapplicable', 'Target has no text editor');
-    const cached = editorViews.get(ref.id);
-    if (cached?.source === source) return cached.view;
+    const cached = editorViews.get(source);
+    if (cached) return cached;
     /** A guarded source revision read also refuses a structurally retired editor. */
     function requireLiveTarget() {
       requireLiveLease();
@@ -327,7 +333,7 @@ export function createResidentLease(
         );
       },
     });
-    editorViews.set(ref.id, { source, view });
+    editorViews.set(source, view);
     return view;
   }
   return Object.freeze<Resource>({

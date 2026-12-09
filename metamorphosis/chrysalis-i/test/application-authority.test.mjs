@@ -309,10 +309,15 @@ test('retiring the initial editor removes its discovery hint until structural un
   assert.equal(doc.first.id, 'text');
   invokeRoot(doc, 'sample/retire-initial@1');
   assert.equal(doc.first, undefined);
+  const sibling = await resolver.open('retire.ink');
+  assert.equal(sibling.first, undefined);
+  assert(sibling.describe().find((d) => d.key === commandKey('undo')).available);
   assert(doc.describe().find((d) => d.key === commandKey('undo')).available);
   assert(!doc.describe().find((d) => d.key === commandKey('replace')).available);
   invokeRoot(doc, commandKey('undo'));
   assert.equal(doc.first.id, 'text');
+  assert.deepEqual(sibling.first, doc.first);
+  sibling.close();
   assert(doc.describe().find((d) => d.key === commandKey('replace')).available);
   doc.close({ discard: true });
 });
