@@ -14,7 +14,7 @@
 import type { AnnotationType, Mark } from '../sdk.ts';
 import type { ViewPort } from './views.ts';
 import { inspector as mountRangeInspector } from './inspector.ts';
-import { bindInput as bindNativeEditingGateway } from './gateway.ts';
+import { bindNativeEditingGateway } from './gateway.ts';
 
 export interface MarkStyle {
   /** Annotation definition whose key selects this presentation style. */
@@ -193,14 +193,16 @@ export function mountText(
       status.textContent = message;
     },
     rebuildHighlightsAndInspector,
-    options.clipboard,
-    port.navigation,
-    !!options.keyScope,
-    options.restoreFocus &&
-      options.keyScope && {
-        scope: options.keyScope(port.occurrence),
-        restore: (b) => options.restoreFocus!(port.occurrence, b),
-      },
+    {
+      clipboard: options.clipboard,
+      navigation: port.navigation,
+      externalKeys: !!options.keyScope,
+      historyFocus: options.restoreFocus &&
+        options.keyScope && {
+          scope: options.keyScope(port.occurrence),
+          restore: (bookmark) => options.restoreFocus!(port.occurrence, bookmark),
+        },
+    },
   );
   port.navigation?.target(input);
   options.surface?.({

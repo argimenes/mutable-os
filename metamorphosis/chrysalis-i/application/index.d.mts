@@ -281,8 +281,26 @@ export interface DiscoveredCommand
     args: object;
   }[];
 }
-/** Each registration returns its withdrawal. Removing a vocabulary contribution
- * changes discovery independently of the underlying command implementation. */
+/** Extension-facing catalogue of named actions that can be offered to an application user.
+ * A definition checks arguments and prepares one primitive. A Resource checks the invoking
+ * actor, target and version before routing that primitive to its writer or storage binding.
+ * Removing a vocabulary contribution changes discovery independently of the executable.
+ *
+ * This editor extension installs an insertion at scalar gap zero.
+ * @example
+ * const withdraw = commands.register<{ value: string }>({
+ *   key: 'example/insert@1', action: 'edit',
+ *   args: argumentsOf({ value: { type: 'string' } }),
+ *   prepare: ({ value }) => ({ kind: 'replace', start: 0, end: 0, text: value }),
+ * });
+ * // The host supplies the Resource and the signal for this mounted editor.
+ * const invocation = captureInvocation(resource, resource.first, { anchor: 0, head: 0 }, signal);
+ * try {
+ *   invocation.invoke('example/insert@1', { value: 'Hello' });
+ * } finally {
+ *   withdraw();
+ * }
+ */
 export interface CommandRegistry {
   /** Install one executable definition and return its identity-specific withdrawal. A duplicate or invalid key fails. */
   register<A extends object>(definition: CommandDefinition<A>): () => void;

@@ -67,6 +67,72 @@ export interface ViewPort {
   /** Attach cleanup to this particular Block occurrence. */
   onClose(dispose: () => void): void;
 }
+/** One role's retained DOM and child lifetime. Reordering keeps both identities. */
+interface MountedChild {
+  /** Parent-local DOM wrapper which moves when this child changes sibling position. */
+  element: HTMLElement;
+  /** Expire the child view and its descendants. The owner of the wrapper removes it. */
+  releaseOccurrence: () => void;
+}
+
+/** Own the DOM ordering for one live role of one mounted parent. A release notification
+ * detaches departing occurrences before another parent can mount them. A mount notification
+ * reconciles the remaining sequence against its end marker. Parent lifetime and recursive
+ * view construction stay with the caller. Initialisation and each update read this role once. */
+function mountOrderedRoleChildren(
+  role: string,
+  element: HTMLElement,
+  readChildren: () => readonly Ref[],
+  mountChildWrapper: (ref: Ref) => MountedChild,
+) {
+  const roleEnd = element.ownerDocument.createComment(role);
+  element.append(roleEnd);
+  const mountedChildren = new Map<string, MountedChild>();
+  /** Reconcile one role in its runtime order. Release departing children first; in the mount
+   * phase reuse retained wrappers and insert missing ones backwards from the role-end
+   * sentinel. */
+  function reconcileRoleChildren(change?: RelationshipChange) {
+    const children = readChildren();
+    const next = new Set(children.map((r) => JSON.stringify([r.owner, r.id])));
+    for (const [id, item] of mountedChildren) {
+      if (!next.has(id)) {
+        item.releaseOccurrence();
+        item.element.remove();
+        mountedChildren.delete(id);
+      }
+    }
+    // Finish releasing moved children everywhere before creating new
+    // occurrences. A retained child keeps its wrapper and local state.
+    if (change?.phase === 'release') {
+      return;
+    }
+    let before: ChildNode = roleEnd;
+    for (const child of [...children].reverse()) {
+      const identity = JSON.stringify([child.owner, child.id]);
+      let item = mountedChildren.get(identity);
+      if (!item) {
+        item = mountChildWrapper(child);
+        mountedChildren.set(identity, item);
+      }
+      if (item.element.nextSibling !== before) {
+        // A connected move preserves native focus, IME and the Text node's selection.
+        if (
+          element.isConnected &&
+          'moveBefore' in element &&
+          typeof element.moveBefore === 'function'
+        ) {
+          element.moveBefore(item.element, before);
+        } else {
+          element.insertBefore(item.element, before);
+        }
+      }
+      before = item.element;
+    }
+  }
+  reconcileRoleChildren();
+  return reconcileRoleChildren;
+}
+
 type View = (port: ViewPort) => void;
 /** Create a host-local registry of Block views and highlight styles. An optional solver
  * enables navigation for mounts with a topology provider. */
@@ -170,19 +236,15 @@ export function createViews(
           requireMounted();
           return runtime.targets(ref, role);
         };
-        /** Allocate a child-labelled wrapper for an explicitly presented child. The caller receives
-         * ownership of its detachment. */
+        /** Mount one child in a labelled wrapper. The parent scope owns occurrence cleanup.
+         * The requesting role or individual presenter controls placement and detachment. */
         function mountChildInNewWrapper(child: Ref, element: HTMLElement) {
           const wrapper = host.ownerDocument.createElement('div');
           wrapper.dataset.block = child.id;
           element.append(wrapper);
-          const unmountChild = mount(child, wrapper, childAncestors, occurrenceCleanups);
-          return () => {
-            try {
-              unmountChild();
-            } finally {
-              wrapper.remove();
-            }
+          return {
+            element: wrapper,
+            releaseOccurrence: mount(child, wrapper, childAncestors, occurrenceCleanups),
           };
         }
         // One subscription coordinates all role lists of this parent occurrence.
@@ -311,7 +373,14 @@ export function createViews(
             if (!targets(role).some((r) => r.id === child.id && r.owner === child.owner)) {
               throw Error('Child outside declared role');
             }
-            const releaseChild = mountChildInNewWrapper(child, element);
+            const mountedChild = mountChildInNewWrapper(child, element);
+            function releaseChild() {
+              try {
+                mountedChild.releaseOccurrence();
+              } finally {
+                mountedChild.element.remove();
+              }
+            }
             if (!runtime.subscribeStructure) {
               return releaseChild;
             }
@@ -366,65 +435,12 @@ export function createViews(
               }
               return;
             }
-            const roleEnd = element.ownerDocument.createComment(role);
-            element.append(roleEnd);
-            const mountedChildren = new Map<
-              string,
-              {
-                /** Wrapper retained for the child across sibling reordering in this mounted role. */
-                element: HTMLElement;
-                /** Disposer for this child’s occurrence tree, called when it leaves the displayed role. */
-                releaseOccurrence: () => void;
-              }
-            >();
-            /** Reconcile one role in its runtime order. Release departing children first; in the mount
-             * phase reuse retained wrappers and insert missing ones backwards from the role-end
-             * sentinel. */
-            function reconcileRoleChildren(change?: RelationshipChange) {
-              const children = targets(role);
-              const next = new Set(children.map((r) => JSON.stringify([r.owner, r.id])));
-              for (const [id, item] of mountedChildren) {
-                if (!next.has(id)) {
-                  item.releaseOccurrence();
-                  item.element.remove();
-                  mountedChildren.delete(id);
-                }
-              }
-              // Finish releasing moved children everywhere before creating new
-              // occurrences. A retained child keeps its wrapper and local state.
-              if (change?.phase === 'release') {
-                return;
-              }
-              let before: ChildNode = roleEnd;
-              for (const child of [...children].reverse()) {
-                const identity = JSON.stringify([child.owner, child.id]);
-                let item = mountedChildren.get(identity);
-                if (!item) {
-                  const wrapper = host.ownerDocument.createElement('div');
-                  wrapper.dataset.block = child.id;
-                  element.append(wrapper);
-                  item = {
-                    element: wrapper,
-                    releaseOccurrence: mount(child, wrapper, childAncestors, occurrenceCleanups),
-                  };
-                  mountedChildren.set(identity, item);
-                }
-                if (item.element.nextSibling !== before) {
-                  // A connected move preserves native focus, IME and the Text node's selection.
-                  if (
-                    element.isConnected &&
-                    'moveBefore' in element &&
-                    typeof element.moveBefore === 'function'
-                  ) {
-                    element.moveBefore(item.element, before);
-                  } else {
-                    element.insertBefore(item.element, before);
-                  }
-                }
-                before = item.element;
-              }
-            }
-            reconcileRoleChildren();
+            const reconcileRoleChildren = mountOrderedRoleChildren(
+              role,
+              element,
+              () => targets(role),
+              (child) => mountChildInNewWrapper(child, element),
+            );
             subscribeRole(role, reconcileRoleChildren);
           },
         });

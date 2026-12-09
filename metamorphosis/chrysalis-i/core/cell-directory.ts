@@ -3,7 +3,7 @@
  * preserves materialised identities when an edit moves their scalars.
  *
  * Glossary
- * [Chrysalis Cell](../../ontology/glossary.md#term-cell) — A frozen object representing one materialised scalar in a particular projection.
+ * [Chrysalis Cell](../../ontology/glossary.md#term-cell) — A working identity for one scalar occurrence, retained when edits move that scalar within the projection.
  * [Cell page](../../ontology/glossary.md#term-cell-page) — A bounded group of consecutive scalar slots materialised together on demand.
  * [Directory](../../ontology/glossary.md#term-directory) — Ordered index that identifies which bounded part contains a requested position.
  * [Unicode scalar](../../ontology/glossary.md#term-unicode-scalar) — A Unicode code point other than a surrogate (U+D800–U+DFFF).
@@ -22,7 +22,11 @@ const CELLS_PER_PAGE = 256;
 /** One contiguous span [endScalarGap - scalarCount, endScalarGap) in the Block.
  * The directory can represent a large unseen insertion using only spans.
  * After reconciliation a page can contain both surviving Cells and empty
- * slots for newly inserted scalars. Its first read of an empty slot fills the gaps. */
+ * slots for newly inserted scalars. Its first read of an empty slot fills the gaps.
+ * A present slot array has exactly scalarCount positions. For example [A, hole, B]
+ * retains both neighbours of an insertion. Replacing a page transfers references
+ * before recomputing cumulative ends through the suffix. At the end of the splice
+ * the previous page ends exactly where this page begins, including at zero. */
 interface CellPage {
   /** Exclusive Block-local scalar gap after this page. Reconciliation recomputes this cumulative
    * end through the suffix. */

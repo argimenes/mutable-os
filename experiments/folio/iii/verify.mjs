@@ -160,6 +160,16 @@ const saveEvidenceScreenshot = (name) =>
   });
 try {
   await openAndAwaitPublication('bert.ink');
+  observations.frameSliceReads = await page.evaluate(async () => {
+    const { measureDecoratedFrameReads } = await import('./geometry-work.fixture.mjs');
+    return measureDecoratedFrameReads();
+  });
+  assert.deepEqual(observations.frameSliceReads, [
+    { decorations: 0, distinctIntervals: 0, sliceReads: 0, rangeReads: 0 },
+    { decorations: 1, distinctIntervals: 1, sliceReads: 1, rangeReads: 1 },
+    { decorations: 128, distinctIntervals: 1, sliceReads: 1, rangeReads: 1 },
+    { decorations: 128, distinctIntervals: 2, sliceReads: 1, rangeReads: 2 },
+  ]);
   observations.openMs = await page.evaluate(() => folioIII.metrics.openMs);
   assert.equal(await page.locator('.folio-pdf').count(), 0);
   await saveEvidenceScreenshot('reader');

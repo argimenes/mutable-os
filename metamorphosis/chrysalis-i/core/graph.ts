@@ -15,62 +15,19 @@
 import type {
   Diagnostics,
   Block,
-  BlockType,
-  Editor,
   Graph,
   Ref,
-  RelationshipChange,
   Registry,
   Role,
   Runtime,
   Work,
 } from '../sdk.ts';
+import { requireCompatibleRole, type GraphNode } from './graph-node.ts';
+import { prepareOwnershipMove } from './ownership-move.ts';
 import { prepareOwnershipAssembly } from './structure.ts';
 import { Channel } from './subscriptions.ts';
 import { DocumentWriter, type WriterBaseline } from './document.ts';
 
-/** Stable live identity and relationship indices. Initial text and marks transfer to an editor on binding. The graph retains incoming ownership, ordered outgoing targets, and counts for both role ends. */
-export interface GraphNode {
-  /** Frozen lookup identity combining owner and local Block ID. Graph membership can change while
-   * this reference survives. */
-  ref: Ref;
-  /** Installed Block type definition that governs capabilities, data validation and compatible role
-   * ends. */
-  def: BlockType;
-  /** Initial text payload accepted for a text-capable Block. Removed from the node after transfer
-   * into its bound editor. */
-  text?: string;
-  /** Restored standoff records awaiting initial editor binding. Discarded from the node once
-   * installed. */
-  marks?: Block['marks'];
-  /** Stable editor bound to this text-capable node. Absent for other capabilities and before first
-   * binding. */
-  editor?: Editor;
-  /** The unique owning parent for an attached non-root node. Absence represents an ownership root
-   * or a detached candidate. */
-  parent?: GraphNode;
-  /** Name of the parent's ordered role containing this node. Set and cleared with parent. */
-  parentRole?: string;
-  /** Deep-frozen JSON configuration copied at admission, shared by readers without granting
-   * mutation authority. */
-  settings: Readonly<Record<string, unknown>>;
-  /** Last revision explicitly stamped by a structural operation on this node. Undefined until a
-   * structural edit stamps it. */
-  relationshipRevision?: number;
-  /** Last revision observed by the subscription installed when a new structural text node is
-   * activated. Undefined while no such delivery has been observed. */
-  editorRevision?: number;
-  /** Node-owned channel for structural observers. A release or mount can affect several child roles
-   * at the same revision. */
-  changes: Channel<RelationshipChange>;
-  /** Ordered target references by role name. Order is local to a subject and role and changes on
-   * structural installation. */
-  outgoing: Map<string, Ref[]>;
-  /** Incidence totals for the node's admitted role declarations, including incoming incidences
-   * whose targets do not appear in outgoing. */
-  counts: Map<Role, number>;
-}
-type Node = GraphNode;
 // Configuration crosses the graph boundary as Mutable JSON. Freeze once at admission.
 function cloneAndFreezeSettings(value: Record<string, unknown>) {
   /** Freeze the detached JSON tree bottom-up, including nested arrays, before returning settings to callers. */
@@ -90,21 +47,8 @@ function cloneAndFreezeSettings(value: Record<string, unknown>) {
 function encodeBlockIdentity(ref: Ref) {
   return JSON.stringify([ref.owner, ref.id]);
 }
-/** Find the declared role for this end, name and peer capability. Admission rejects an unmatched edge. */
-function requireCompatibleRole(node: Node, end: Role['end'], name: string, peer: Node) {
-  const rule = node.def.roles.find(
-    (roleRule) =>
-      roleRule.end === end &&
-      roleRule.name === name &&
-      peer.def.capabilities.includes(roleRule.peer),
-  );
-  if (!rule) {
-    throw Error('unmatched role: ' + name);
-  }
-  return rule;
-}
 /** Charge the matching endpoint during initial admission, rejecting its maximum immediately. Minimums require the completed graph. */
-function countAdmittedRoleEndpoint(node: Node, end: Role['end'], name: string, peer: Node) {
+function countAdmittedRoleEndpoint(node: GraphNode, end: Role['end'], name: string, peer: GraphNode) {
   const rule = requireCompatibleRole(node, end, name, peer);
   const count = (node.counts.get(rule) ?? 0) + 1;
   if (count > rule.max) {
@@ -114,8 +58,8 @@ function countAdmittedRoleEndpoint(node: Node, end: Role['end'], name: string, p
   return rule;
 }
 /** After all edges exist, require minimum role counts and a single-parent chain ending at a declared root. Memoize verified ancestry across starts. */
-function validateOwnershipForest(nodes: Iterable<Node>) {
-  const verifiedAncestors = new Set<Node>();
+function validateOwnershipForest(nodes: Iterable<GraphNode>) {
+  const verifiedAncestors = new Set<GraphNode>();
   for (const node of nodes) {
     for (const rule of node.def.roles) {
       if ((node.counts.get(rule) ?? 0) < rule.min) {
@@ -125,9 +69,9 @@ function validateOwnershipForest(nodes: Iterable<Node>) {
     if (node.def.capabilities.includes('owner.root') === Boolean(node.parent)) {
       throw Error('invalid ownership root');
     }
-    const path = new Set<Node>();
+    const path = new Set<GraphNode>();
     for (
-      let cursor: Node | undefined = node;
+      let cursor: GraphNode | undefined = node;
       cursor && !verifiedAncestors.has(cursor);
       cursor = cursor.parent
     ) {
@@ -141,15 +85,40 @@ function validateOwnershipForest(nodes: Iterable<Node>) {
     }
   }
 }
+/** Install initial edges in input order while the graph is private. Both ends
+ * must agree on kind. Defer minima and ancestry checks until all edges exist. */
+function admitInitialRelationships(edges: Graph['edges'], requireActiveNode: (ref: Ref) => GraphNode) {
+  for (const edge of edges) {
+    const from = requireActiveNode(edge.from);
+    const to = requireActiveNode(edge.to);
+    const subject = countAdmittedRoleEndpoint(from, 'subject', edge.role, to);
+    const object = countAdmittedRoleEndpoint(to, 'object', edge.role, from);
+    if (subject.kind !== object.kind) {
+      throw Error('relationship kind mismatch');
+    }
+    if (subject.kind === 'owned') {
+      if (from.ref.owner !== to.ref.owner || to.parent) {
+        throw Error('invalid owned edge');
+      }
+      to.parent = from;
+      to.parentRole = edge.role;
+    }
+    const targets = from.outgoing.get(edge.role) ?? [];
+    targets.push(to.ref);
+    from.outgoing.set(edge.role, targets);
+  }
+}
 /** Admit identities, then edges, then ownership invariants before binding editors. Return the frozen runtime only when those stages succeed. */
 export function createRuntime(
   registry: Registry,
   graph: Graph,
   baseline: WriterBaseline = {},
 ): Runtime {
-  const nodes = new Map<string, Node>();
+  // Active membership controls lookup. Retirement removes only this entry.
+  const nodes = new Map<string, GraphNode>();
+  // A text-bearing owner has one writer shared by all its bound editors.
   const writers = new Map<string, DocumentWriter>();
-  const roots = new Set<string>();
+  // First admission reserves the ID and its enumeration rank until disposal.
   const admittedIds = new Map<string, number>();
   const work: Work = {
     blockReads: 0,
@@ -195,7 +164,7 @@ export function createRuntime(
     return node;
   }
   /** Validate identity, text capability and settings into an unlinked node. Registration and editor binding belong to later admission stages. */
-  function buildDetachedNode(block: Block): Node {
+  function buildDetachedNode(block: Block): GraphNode {
     const { owner, id, type, text } = block;
     const definition = registry.block(type);
     if (
@@ -228,36 +197,37 @@ export function createRuntime(
       counts: new Map(),
     };
   }
-  for (const block of graph.blocks) {
-    const node = buildDetachedNode(block);
-    if (node.def.capabilities.includes('owner.root')) {
-      if (roots.has(block.owner)) {
-        throw Error('duplicate owner root');
+  /** Restore nodes before resolving edges so a reference can target a later record.
+   * Duplicate-root detection is scratch state for this admission pass alone. */
+  function admitInitialBlocks() {
+    const roots = new Set<string>();
+    for (const block of graph.blocks) {
+      const node = buildDetachedNode(block);
+      if (node.def.capabilities.includes('owner.root')) {
+        if (roots.has(block.owner)) {
+          throw Error('duplicate owner root');
+        }
+        roots.add(block.owner);
       }
-      roots.add(block.owner);
+      activateNodeIdentity(node);
     }
-    nodes.set(encodeBlockIdentity(block), node);
-    admittedIds.set(encodeBlockIdentity(block), admittedIds.size);
   }
-  for (const edge of graph.edges) {
-    const from = requireActiveNode(edge.from);
-    const to = requireActiveNode(edge.to);
-    const subject = countAdmittedRoleEndpoint(from, 'subject', edge.role, to);
-    const object = countAdmittedRoleEndpoint(to, 'object', edge.role, from);
-    if (subject.kind !== object.kind) {
-      throw Error('relationship kind mismatch');
+  /** Restore this node to live lookup. History retains the node and its Ref.
+   * The reservation prevents ID reuse and preserves its original save order. */
+  function activateNodeIdentity(node: GraphNode) {
+    const identity = encodeBlockIdentity(node.ref);
+    nodes.set(identity, node);
+    if (!admittedIds.has(identity)) {
+      admittedIds.set(identity, admittedIds.size);
     }
-    if (subject.kind === 'owned') {
-      if (from.ref.owner !== to.ref.owner || to.parent) {
-        throw Error('invalid owned edge');
-      }
-      to.parent = from;
-      to.parentRole = edge.role;
-    }
-    const targets = from.outgoing.get(edge.role) ?? [];
-    targets.push(to.ref);
-    from.outgoing.set(edge.role, targets);
   }
+  /** Charge one throwing receiver, failure callback or close callback across runtime-owned channels. */
+  function countListenerFailure() {
+    work.listenerFailures++;
+  }
+
+  admitInitialBlocks();
+  admitInitialRelationships(graph.edges, requireActiveNode);
   validateOwnershipForest(nodes.values());
   for (const node of nodes.values()) {
     if (node.text === undefined) {
@@ -329,10 +299,7 @@ export function createRuntime(
                   });
                   delete node.text;
                 }
-                nodes.set(encodeBlockIdentity(node.ref), node);
-                if (!admittedIds.has(encodeBlockIdentity(node.ref))) {
-                  admittedIds.set(encodeBlockIdentity(node.ref), admittedIds.size);
-                }
+                activateNodeIdentity(node);
               } else {
                 nodes.delete(encodeBlockIdentity(node.ref));
               }
@@ -340,9 +307,7 @@ export function createRuntime(
                 writer.setEditorActive(node.editor, active);
               }
             },
-            countListenerFailure: () => {
-              work.listenerFailures++;
-            },
+            countListenerFailure,
           }),
         truncate,
         origin,
@@ -358,119 +323,7 @@ export function createRuntime(
       return writer.commitStructuralEdit(revision, () => {
         const child = requireActiveNode({ owner: root.owner, id: args.child });
         const destination = requireActiveNode({ owner: root.owner, id: args.parent });
-        const source = child.parent;
-        const oldRole = child.parentRole;
-        if (
-          !source ||
-          !oldRole ||
-          !source.def.movableRoles?.includes(oldRole) ||
-          !destination.def.movableRoles?.includes(args.role)
-        ) {
-          throw Error('fixed structural boundary');
-        }
-        /** Look up a role on this peer pair and require ownership for a mutable placement. */
-        const requireOwnedRole = (node: Node, end: Role['end'], name: string, peer: Node) => {
-          const match = requireCompatibleRole(node, end, name, peer);
-          if (match.kind !== 'owned') {
-            throw Error('move requires owned membership');
-          }
-          return match;
-        };
-        const deltas = new Map<Node, Map<Role, number>>();
-        /** Stage signed changes per node and rule so moving within one role validates the net cardinality. */
-        function accumulateRoleDelta(node: Node, roleRule: Role, amount: number) {
-          const counts = deltas.get(node) ?? new Map<Role, number>();
-          counts.set(roleRule, (counts.get(roleRule) ?? 0) + amount);
-          deltas.set(node, counts);
-        }
-        accumulateRoleDelta(source, requireOwnedRole(source, 'subject', oldRole, child), -1);
-        accumulateRoleDelta(child, requireOwnedRole(child, 'object', oldRole, source), -1);
-        accumulateRoleDelta(
-          destination,
-          requireOwnedRole(destination, 'subject', args.role, child),
-          1,
-        );
-        accumulateRoleDelta(child, requireOwnedRole(child, 'object', args.role, destination), 1);
-        for (const [node, counts] of deltas) {
-          for (const [roleRule, amount] of counts) {
-            const count = (node.counts.get(roleRule) ?? 0) + amount;
-            if (count < roleRule.min || count > roleRule.max) {
-              throw Error('move violates role cardinality');
-            }
-          }
-        }
-        for (let node: Node | undefined = destination; node; node = node.parent) {
-          if (node === child) {
-            throw Error('cyclic move');
-          }
-        }
-        const from = source.outgoing.get(oldRole)!;
-        const to = destination.outgoing.get(args.role) ?? [];
-        const sourceIndex = from.indexOf(child.ref);
-        const destinationIndex = args.index;
-        if (
-          !Number.isSafeInteger(destinationIndex) ||
-          destinationIndex < 0 ||
-          destinationIndex > to.length - Number(from === to)
-        ) {
-          throw Error('invalid move index');
-        }
-        if (from === to && sourceIndex === destinationIndex) {
-          return;
-        }
-        const newRole = args.role;
-        const original = Object.freeze({ parent: source.ref, role: oldRole, index: sourceIndex });
-        const moved = Object.freeze({
-          parent: destination.ref,
-          role: newRole,
-          index: destinationIndex,
-        });
-        let advancing = true;
-        /** Splice the saved child reference between its two sequences in the chosen replay direction. Update parent pointers and the same cardinality counters. */
-        function installMoveDirection(forward: boolean) {
-          advancing = forward;
-          const departure = forward ? from : to;
-          const arrival = forward ? to : from;
-          departure.splice(forward ? sourceIndex : destinationIndex, 1);
-          arrival.splice(forward ? destinationIndex : sourceIndex, 0, child.ref);
-          destination.outgoing.set(newRole, to);
-          child.parent = forward ? destination : source;
-          child.parentRole = forward ? newRole : oldRole;
-          for (const [node, counts] of deltas) {
-            for (const [roleRule, amount] of counts) {
-              node.counts.set(
-                roleRule,
-                (node.counts.get(roleRule) ?? 0) + (forward ? amount : -amount),
-              );
-            }
-          }
-        }
-        return {
-          installMembershipChange: () => installMoveDirection(true),
-          restorePreviousMembership: () => installMoveDirection(false),
-          /** Stamp affected nodes with the owner revision and notify the releasing parent before the receiving parent, once for a shared parent. */
-          notifyRelationshipListeners(revision) {
-            destination.relationshipRevision = revision;
-            source.relationshipRevision = revision;
-            child.relationshipRevision = revision;
-            const event = Object.freeze({
-              revision,
-              child: child.ref,
-              from: advancing ? original : moved,
-              to: advancing ? moved : original,
-            });
-            // Retire the old occurrence before mounting a new one for the same Block.
-            for (const node of new Set(advancing ? [source, destination] : [destination, source])) {
-              node.changes.notifyEligibleListeners(
-                event,
-                () => {},
-                () => {
-                  work.listenerFailures++;
-                },
-              );
-            }
-          },
-        };
+        return prepareOwnershipMove(child, destination, args, countListenerFailure);
       });
     },
     editor(ref) {
@@ -505,9 +358,7 @@ export function createRuntime(
       }
       writers.clear();
       for (const node of nodes.values()) {
-        node.changes.withdrawAndCloseListeners(() => {
-          work.listenerFailures++;
-        });
+        node.changes.withdrawAndCloseListeners(countListenerFailure);
       }
       nodes.clear();
       admittedIds.clear();

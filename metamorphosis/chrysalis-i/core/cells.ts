@@ -1,10 +1,12 @@
 /**
  * Adapt an authoritative Editor to the optional, identity-bearing Cell view.
  * A projection subscribes once and asks CellDirectory for objects only on demand.
- * Its lifetime ends on explicit disposal, owner closure or subscription failure.
+ * Explicit disposal releases every projection. Active editors also close their
+ * projections on owner closure or subscription failure. A retired editor can
+ * miss the owner-close callback (DF02 in the qualification register).
  *
  * Glossary
- * [Chrysalis Cell](../../ontology/glossary.md#term-cell) — A frozen object representing one materialised scalar in a particular projection.
+ * [Chrysalis Cell](../../ontology/glossary.md#term-cell) — A working identity for one scalar occurrence, retained when edits move that scalar within the projection.
  * [Projection](../../ontology/glossary.md#term-projection) — A derived representation of authoritative state for a consumer, such as a sequence of Cells or an on-screen occurrence.
  * [Unicode scalar](../../ontology/glossary.md#term-unicode-scalar) — A Unicode code point other than a surrogate (U+D800–U+DFFF).
  * [Committed delta](../../ontology/glossary.md#term-delta) — The change published for one accepted revision.
@@ -15,7 +17,11 @@
 import type { Delta, Editor } from '../sdk.ts';
 import { CellDirectory } from './cell-directory.ts';
 
-/** One frozen identity for a surviving Unicode scalar in this projection. */
+/** Identify a particular character occurrence while editing its surrounding text.
+ * Two equal scalars at different indices have distinct Cells. The editor counts
+ * Unicode scalars, so a single visible grapheme can occupy several Cells. Each
+ * projection materialises its own frozen objects. An existing reference follows
+ * its scalar across insertions, and deletion removes it from that projection. */
 export interface Cell {
   /** Text of this single Unicode scalar, frozen at materialisation. A supplementary scalar occupies
    * two JavaScript string units. */

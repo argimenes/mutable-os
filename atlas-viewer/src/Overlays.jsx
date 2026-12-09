@@ -17,6 +17,69 @@ import {
   titleOf as resolveTargetTitle,
 } from './model';
 /**
+ * Give the shell one delayed citation preview for all its panes. The waiting
+ * link belongs to this mounted hook and the visible target retains its origin
+ * pane for beside-navigation. Leaving a link starts a grace period so the
+ * pointer can reach the popover. Unmounting releases both pending timeouts.
+ */
+export function useCitationPreview() {
+  // Both delays are inherited interaction policy in milliseconds. A 320 ms
+  // dwell suppresses previews during incidental passes. The 230 ms grace
+  // lets a reader cross the gap to the popover. No calibration is recorded.
+  const [preview, setPreview] = useState(null);
+  const showTimer = useRef();
+  const hideTimer = useRef();
+  const hovered = useRef();
+
+  useEffect(() => () => {
+    clearTimeout(showTimer.current);
+    clearTimeout(hideTimer.current);
+  }, []);
+  /**
+   * Cancel a scheduled preview and dismiss the visible popover immediately or after its grace period.
+   */
+  function dismissLinkPreview(now = false) {
+    clearTimeout(showTimer.current);
+    clearTimeout(hideTimer.current);
+    hovered.current = null;
+    if (now) {
+      setPreview(null);
+    } else {
+      hideTimer.current = setTimeout(() => setPreview(null), 230);
+    }
+  }
+  /**
+   * Schedule a link popover for this origin pane.
+   * Another hovered link or a dismissed preview cancels pending work.
+   */
+  function scheduleCitationPreview(link, target, pane) {
+    clearTimeout(hideTimer.current);
+    if (hovered.current === link) {
+      return;
+    }
+    clearTimeout(showTimer.current);
+    hovered.current = link;
+    showTimer.current = setTimeout(() => {
+      const box = link.getBoundingClientRect();
+      // Fixed-position CSS pixels from the viewport origin. The width allowance
+      // is 340 px for the card plus 16 px of edge space; keep at least 8 px at
+      // the left. The inherited 258/249 px height allowances estimate room for
+      // the content below/above the link, with a 7 px gap below. No measured
+      // height or calibration underlies these vertical placement estimates.
+      setPreview({
+        target,
+        pane,
+        x: Math.max(8, Math.min(innerWidth - 356, box.left)),
+        y: box.bottom + 258 < innerHeight ? box.bottom + 7 : Math.max(8, box.top - 249),
+      });
+    }, 320);
+  }
+  /** Keep the current preview open while the pointer is over its own controls. */
+  const holdCitationPreview = () => clearTimeout(hideTimer.current);
+  return { preview, scheduleCitationPreview, dismissLinkPreview, holdCitationPreview };
+}
+
+/**
  * Choose a target and an excerpt inside an already-ranked document.
  * Prefer an explicit anchor, then a title match, then the heading preceding the matching body line.
  */

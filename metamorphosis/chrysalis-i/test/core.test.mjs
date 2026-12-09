@@ -304,3 +304,61 @@ test('partially read caller arguments cannot cause a nested mutation during admi
   assert.equal(editor.read(), 'abcde');
   assert.equal(editor.revision, 0);
 });
+
+test('a refused move reads no destination index when its source has no movable parent', () => {
+  const { runtime, editor } = createEditorFixture();
+  // Direct SDK callers can supply getters. Earlier structural refusals must still win,
+  // and the writer must be usable after rejecting the request.
+  let indexReads = 0;
+  const move = {
+    child: refs.document.id,
+    parent: refs.document.id,
+    role: 'content',
+    get index() {
+      indexReads++;
+      throw Error('unexpected destination index read');
+    },
+  };
+  assert.throws(() => runtime.move(refs.document, move, editor.revision), /fixed structural boundary/);
+  assert.equal(indexReads, 0);
+  assert.equal(editor.revision, 0);
+  replaceEditorText(editor, 0, 0, 'A');
+  assert.equal(editor.revision, 1);
+  runtime.dispose();
+});
+
+test('move, assembly and text history restore sibling order and the same text editor', () => {
+  const { runtime, editor } = createEditorFixture('old', 1);
+  const newChild = { owner: refs.document.owner, id: 'new-text' };
+  const originalRefs = runtime.targets(refs.document, 'content');
+  const move = { child: refs.text.id, parent: refs.document.id, role: 'content', index: 1 };
+  runtime.move(refs.document, move, editor.revision);
+  runtime.assemble(refs.document, {
+    create: [{ id: newChild.id, type: types.text, text: 'new' }],
+    place: [{ ...move, child: newChild.id }],
+  }, editor.revision);
+  const newEditor = runtime.editor(newChild);
+  replaceEditorText(newEditor, 3, 3, '!');
+  const currentIds = () => runtime.targets(refs.document, 'content').map((child) => child.id);
+  assert.deepEqual(currentIds(), ['unrelated0', 'new-text', 'text']);
+
+  // Assembly copied the role list that the earlier move retained for replay. Undo must
+  // reinstall the predecessor's exact list before applying that move's inverse splice.
+  dispatchAtCurrentRevision(editor, { kind: 'undo' });
+  assert.equal(newEditor.read(), 'new');
+  dispatchAtCurrentRevision(editor, { kind: 'undo' });
+  assert.throws(() => runtime.editor(newChild), /unknown block/);
+  assert.deepEqual(currentIds(), ['unrelated0', 'text']);
+  dispatchAtCurrentRevision(editor, { kind: 'undo' });
+  const restoredRefs = runtime.targets(refs.document, 'content');
+  assert.equal(restoredRefs[0], originalRefs[0]);
+  assert.equal(restoredRefs[1], originalRefs[1]);
+
+  dispatchAtCurrentRevision(editor, { kind: 'redo' });
+  dispatchAtCurrentRevision(editor, { kind: 'redo' });
+  assert.equal(runtime.editor(newChild), newEditor);
+  dispatchAtCurrentRevision(editor, { kind: 'redo' });
+  assert.equal(newEditor.read(), 'new!');
+  assert.deepEqual(currentIds(), ['unrelated0', 'new-text', 'text']);
+  runtime.dispose();
+});

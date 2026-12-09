@@ -34,7 +34,7 @@ import {
 import { DocumentReader, SourceReader } from './Reader';
 import Entities from './Entities';
 import Board, { pinDocument } from './Board';
-import { Finder, Preview } from './Overlays';
+import { Finder, Preview, useCitationPreview } from './Overlays';
 import { GraphView, Library, Maturity, Overview } from './Views';
 import {
   deepLink as encodeTargetHash,
@@ -154,31 +154,15 @@ function Shell({ docs, onReload }) {
   const { panes, active } = workspace;
   const [finder, setFinder] = useState(false);
   const [mobile, setMobile] = useState(false);
-  const [preview, setPreview] = useState(null);
+  const { preview, scheduleCitationPreview, dismissLinkPreview, holdCitationPreview } = useCitationPreview();
   const [vertical, setVertical] = useState(() => matchMedia('(max-width: 800px)').matches);
   const splitHost = useRef(null);
-  const showTimer = useRef();
-  const hideTimer = useRef();
-  const hovered = useRef();
   const byId = useMemo(() => new Map(docs.map((d) => [d.id, d])), [docs]);
   const index = useMemo(() => createCatalogueSearchIndex(docs), [docs]);
   const [board, setBoard] = useState(() => readBrowserPreference('board', []));
   useEffect(() => persistBrowserPreference('board', board), [board]);
   const selection = panes[active].selected;
   const selectedDoc = byId.get(selection);
-  /**
-   * Cancel a scheduled preview and dismiss the visible popover immediately or after its grace period.
-   */
-  function dismissLinkPreview(now = false) {
-    clearTimeout(showTimer.current);
-    clearTimeout(hideTimer.current);
-    hovered.current = null;
-    if (now) {
-      setPreview(null);
-    } else {
-      hideTimer.current = setTimeout(() => setPreview(null), 230);
-    }
-  }
   /**
    * Resolve the destination pane from the originating pane and beside flag.
    * Update route history when requested, then select or create the tab.
@@ -340,27 +324,6 @@ function Shell({ docs, onReload }) {
       active: 0,
     });
     dismissLinkPreview(true);
-  }
-  /**
-   * Schedule a link popover for this origin pane.
-   * Another hovered link or a dismissed preview cancels pending work.
-   */
-  function scheduleCitationPreview(link, target, pane) {
-    clearTimeout(hideTimer.current);
-    if (hovered.current === link) {
-      return;
-    }
-    clearTimeout(showTimer.current);
-    hovered.current = link;
-    showTimer.current = setTimeout(() => {
-      const box = link.getBoundingClientRect();
-      setPreview({
-        target,
-        pane,
-        x: Math.max(8, Math.min(innerWidth - 356, box.left)),
-        y: box.bottom + 258 < innerHeight ? box.bottom + 7 : Math.max(8, box.top - 249),
-      });
-    }, 320);
   }
   useEffect(() => {
     persistBrowserPreference('workspace', {
@@ -705,7 +668,7 @@ function Shell({ docs, onReload }) {
           preview={preview}
           byId={byId}
           onOpen={(t, beside) => openTargetInPane(t, beside, preview.pane)}
-          hold={() => clearTimeout(hideTimer.current)}
+          hold={holdCitationPreview}
           onHide={dismissLinkPreview}
         />
       )}

@@ -1,5 +1,7 @@
 # Chrysalis I
 
+**Current milestone · Human Legibility and Design Assurance.** The trial increments below are available for inspection. Feature work is frozen until independent review and explicit human acceptance of the design assurance milestone. [Report and verification](../verification/design-assurance/report.md)
+
 **I4 · Input Modalities and Command Infrastructure.** Open **Interaction Laboratory** for nested List authoring, slash commands, the Context Menu and the source-bound semantic tool. [Launch, contracts and qualification](I4.md)
 
 **I3 · Block Capabilities and Topology.** Launch the existing desktop and choose **Block Topology Laboratory** to evaluate nested composition, scoped navigation and reversible moves. [Laboratory and review guide](I3.md)

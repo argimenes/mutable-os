@@ -10,13 +10,15 @@ Read the [mandate](constitution/foundational-directive.md), [Phase II directive]
 - Preserve user terminology. Record collisions in the glossary. Add a layer only when a concrete responsibility and a caller justify it.
 - Reserve approval for a recorded human decision. When scope, compatibility or interaction policy is unresolved, state the alternatives, consequences and evidence required.
 
-Apply the [Human Legibility Engineering Standard](constitution/human-legibility.md) throughout Chrysalis. The first audit was returned for comprehensive reform. The HLA II gate requires source-level qualification and explicit human acceptance before feature work resumes.
+Apply the [Human Legibility and Design Assurance standard](constitution/human-legibility.md) throughout Chrysalis. The first audit was returned for comprehensive reform. The Chrysalis I design assurance gate requires source-level qualification and explicit human acceptance before feature work resumes.
 
 Include a Glossary in each human-maintained file. Explain specialised terms briefly in their local context and link their stable identifiers in the [project glossary](ontology/glossary.md). Explain the coordinate unit, origin and lifetime wherever a term has several meanings. Keep schema-valid documentation in configuration files and preserve generated artifacts as evidence. Check glossary references alongside function contracts.
 
 A significant function’s name must identify its action and the object or unit it acts on. Test the name and signature before reading the comment. For example, getOrMaterialiseCell signals a possible allocation, and reconcileCellsAfterTextReplacement identifies a projection update after a committed edit. Keep established SDK entry points compatible and give their internal implementations descriptive names.
 
 Check real callers as well as definitions. Start significant function documentation with what the operation does for its caller. Follow with conditional work, units, effects, lifetime and rationale. Document each nontrivial data member at its declaration, including private state, union branches, SDK descriptors, event and persistence fields. A counter must identify the event and unit it charges, its exclusions, and whether it is cumulative or a current quantity. Verify these statements against the writer of the field.
+
+Apply Design Inspectability and Cumulative Engineering Intelligence at each increment. Use the [consolidated standard](constitution/human-legibility.md) to examine responsibilities, dependencies, state topology and mutation flow before changing implementation. Document invariants, failure boundaries and meaningful breakpoints at the owning code. Review every signature above six parameters and smaller signatures with broad captures. Maintain foundational passports, compare behaviour and measured work, and record independent findings. Chrysalis I feature work remains frozen until independent review and explicit human acceptance.
 
 ## Glossary
 

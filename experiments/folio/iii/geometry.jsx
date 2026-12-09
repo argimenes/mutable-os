@@ -20,6 +20,10 @@ import { resolveThreads as projectVisibleThreadPaths } from '../../../src/featur
 /**
  * Intersect a canonical scalar interval with each mounted text span.
  * Convert only the intersecting offsets to DOM UTF-16 units and return frame-local rectangles with viewport zoom removed.
+ * The frame start places the span stream in its block. The two selection gaps
+ * describe the already-clipped interval. Bounds and zoom come from this frame’s
+ * current layout pass. Keeping those values separate avoids allocating a
+ * per-decoration coordinate record. Charge one rangeReads per getClientRects call.
  */
 function measureFrameLocalFragments(
   spans,
@@ -71,6 +75,43 @@ function measureFrameLocalFragments(
   return fragments;
 }
 
+/**
+ * Project decorations into one dirty mounted occurrence. Its slice, span
+ * order, viewport origin and zoom remain fixed during this synchronous read.
+ * Two decorations clipped to the same half-open scalar interval therefore
+ * share fragments. Keep their keys, fills, original ranges and order separate.
+ * The temporary index only exists for multiple decorations and expires at
+ * return, so changing layout or mounting the block again cannot reuse it.
+ */
+function measureDecoratedFrameParts(entry, decorations, origin, scale, instrument) {
+  const spans = [...entry.el.querySelectorAll(':scope > .folio-ink > span')];
+  const frameSlice = entry.slice();
+  const fragmentsByInterval = decorations.length > 1 ? new Map() : undefined;
+  const parts = [];
+  for (const decoration of decorations) {
+    const start = Math.max(frameSlice.start, decoration.range.start);
+    const end = Math.min(frameSlice.end, decoration.range.end);
+    if (start >= end) continue;
+    // Both gaps are integers. A separator preserves the pair without assuming
+    // a maximum scalar index or risking collisions from numeric packing.
+    const intervalKey = fragmentsByInterval && start + ':' + end;
+    let fragments = fragmentsByInterval?.get(intervalKey);
+    if (!fragments) {
+      fragments = measureFrameLocalFragments(
+        spans, frameSlice.start, start, end, origin, scale, instrument,
+      );
+      fragmentsByInterval?.set(intervalKey, fragments);
+    }
+    parts.push({
+      key: decoration.runtimeKey,
+      fill: decoration.fill,
+      fragments,
+      range: decoration.range,
+    });
+  }
+  return parts;
+}
+
 // The Solid owner owns observers and one queued frame. Read invalidated
 // geometry first, then publish invalidated overlays together after all layout reads.
 /**
@@ -115,34 +156,12 @@ function createMountedFrameGeometry(editor, nodeKeys, zoom, enabled, focus, inst
       if (entry.dirty) {
         entry.dirty = false;
         const rangeDecorations = editor.decorations.nodes[nodeKeys().get(entry.id)] ?? [];
-        const parts = [];
+        let parts = [];
         const scale = zoom();
         if (rangeDecorations.length) {
           const origin = el.getBoundingClientRect();
           origins.set(el, origin);
-          const spans = [...el.querySelectorAll(':scope > .folio-ink > span')];
-          for (const d of rangeDecorations) {
-            const start = Math.max(entry.slice().start, d.range.start);
-            const end = Math.min(entry.slice().end, d.range.end);
-            if (start >= end) {
-              continue;
-            }
-            const fragments = measureFrameLocalFragments(
-              spans,
-              entry.slice().start,
-              start,
-              end,
-              origin,
-              scale,
-              instrument,
-            );
-            parts.push({
-              key: d.runtimeKey,
-              fill: d.fill,
-              fragments,
-              range: d.range,
-            });
-          }
+          parts = measureDecoratedFrameParts(entry, rangeDecorations, origin, scale, instrument);
         }
         entry.cache = parts;
         dirtyOccurrences.push(entry);

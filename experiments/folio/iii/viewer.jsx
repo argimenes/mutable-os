@@ -38,6 +38,7 @@ import {
   pdfLeaf as createPdfLeafComponent,
 } from '../ii/leaves';
 import {
+  createPublicationFrameLookup,
   legalBreak as findGraphemeSafePageBreak,
   spatialSelection as captureCanonicalPageSelection,
 } from './ranges.mjs';
@@ -247,23 +248,11 @@ async function openAndMountPublication(imported) {
     const findContentKeyForBlock = (id) =>
       projection.state.nodes[nodeKeyByBlockId().get(id)]?.contentKey;
     const readCanonicalBlockText = (k) => inlineText(logicalInline(state, state.contents[k]));
-    const index = createMemo(() => {
-      const m = new Map();
-      for (const p of getPublicationPages()) {
-        for (const f of p.frames) {
-          if (!m.has(f.id)) {
-            m.set(f.id, []);
-          }
-          m.get(f.id).push({
-            page: p.number,
-            f,
-          });
-        }
-      }
-      return m;
-    });
+    // Page metadata owns placement. Building this memo must not subscribe to
+    // text revisions. A continuation query reads the current block only on demand.
+    const frameLookup = createMemo(() => createPublicationFrameLookup(getPublicationPages()));
     const unplaced = createMemo(() =>
-      [...nodeKeyByBlockId().keys()].filter((id) => !index().has(id)),
+      [...nodeKeyByBlockId().keys()].filter((id) => !frameLookup().hasBlock(id)),
     );
     const inventory = new DocumentEntityList(api, async (ids, signal) =>
       Promise.all(
@@ -304,27 +293,7 @@ async function openAndMountPublication(imported) {
     function findComposedRangeLocations(range) {
       const content = state.contents[range.contentKey];
       if (!content) return [];
-      const frames = index().get(content.payload.id) ?? [];
-      const intersectingFrames = [];
-      let blockText;
-      for (const { f: frame, page } of frames) {
-        const frameStart = frame.start
-          ? findGraphemeSafePageBreak(
-              (blockText ??= readCanonicalBlockText(content.key)),
-              frame.start,
-            )
-          : 0;
-        const frameEnd =
-          frame.end === undefined
-            ? Infinity
-            : findGraphemeSafePageBreak(
-                (blockText ??= readCanonicalBlockText(content.key)),
-                frame.end,
-              );
-        if (range.start < frameEnd && range.end > frameStart)
-          intersectingFrames.push({ page, f: frame });
-      }
-      return intersectingFrames;
+      return frameLookup().findRangeLocations(content.payload.id, range, readCanonicalBlockText);
     }
     /** Resolve a durable Property ID at the instant a caller needs its location.
      * The native end includes its last scalar. Navigation and decoration snapshots
@@ -351,7 +320,7 @@ async function openAndMountPublication(imported) {
         const locations = createMemo(
           () =>
             segments.flatMap((segment) => {
-              const frames = index().get(state.contents[segment.contentKey]?.payload.id) ?? [];
+              const frames = frameLookup().locationsForBlock(state.contents[segment.contentKey]?.payload.id);
               // A frame without cuts displays the whole block. No scalar edit can
               // move this occurrence to another page while its frame stays in place.
               if (frames.length === 1 && !frames[0].f.start && frames[0].f.end === undefined)
@@ -602,7 +571,7 @@ async function openAndMountPublication(imported) {
       setGalleryStart(Math.floor((pageNumber - 1) / 8) * 8);
     }
     const [openedFile, setOpenedFile] = createSignal(file);
-    const getVisibleThumbnails = () =>
+    const getPublicationFilenames = () =>
       settings.files.includes(openedFile()) ? settings.files : [...settings.files, openedFile()];
     /**
      * Save the open native document on explicit request.
@@ -705,7 +674,7 @@ async function openAndMountPublication(imported) {
               location.href = '?file=' + encodeURIComponent(e.currentTarget.value);
             }}
           >
-            <For each={getVisibleThumbnails()}>
+            <For each={getPublicationFilenames()}>
               {(f) => (
                 <option value={f} selected={openedFile() === f}>
                   {f}

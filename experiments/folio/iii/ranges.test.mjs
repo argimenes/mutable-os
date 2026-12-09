@@ -9,7 +9,7 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { legalBreak as findGraphemeSafePageBreak } from './ranges.mjs';
+import { createPublicationFrameLookup, legalBreak as findGraphemeSafePageBreak } from './ranges.mjs';
 test('edited continuations preserve every grapheme once in canonical order', () => {
   const continuationCases = [
     'One 👩🏽‍🔬 words e\u0301 and another',
@@ -43,4 +43,34 @@ test('edited continuations preserve every grapheme once in canonical order', () 
     );
   }
   assert.equal(findGraphemeSafePageBreak('one two three', 7), 8);
+});
+
+test('page lookups visit the chosen block and read current text only for continuations', () => {
+  const first = { id: 'continued', end: 2 };
+  const second = { id: 'continued', start: 2 };
+  const whole = { id: 'whole' };
+  let unrelatedCutReads = 0;
+  const unrelated = Array.from({ length: 1024 }, (_, index) => ({
+    id: 'other-' + index,
+    get start() { unrelatedCutReads++; return 1; },
+  }));
+  const locations = createPublicationFrameLookup([
+    { number: 1, frames: [first, ...unrelated] },
+    { number: 2, frames: [whole, second] },
+  ]);
+  let textReads = 0;
+  const readText = (key) => {
+    assert.equal(key, 'continued-content');
+    textReads++;
+    return 'abcdef';
+  };
+  const range = { contentKey: 'continued-content', start: 2, end: 3 };
+  assert.deepEqual(locations.findRangeLocations('missing', range, readText), []);
+  assert.deepEqual(locations.findRangeLocations('whole', range, readText), [{ page: 2, f: whole }]);
+  assert.equal(textReads, 0);
+  assert.deepEqual(locations.findRangeLocations('continued', range, readText), [{ page: 2, f: second }]);
+  assert.equal(textReads, 1);
+  assert.equal(unrelatedCutReads, 0);
+  assert.deepEqual(locations.locationsForBlock('continued').map(({ page }) => page), [1, 2]);
+  assert.equal(locations.hasBlock('missing'), false);
 });

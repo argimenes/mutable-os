@@ -94,7 +94,7 @@ One bounded string in the TextBuffer directory, with its own index of supplement
 
 ### Chrysalis Cell
 
-A frozen object representing one materialised scalar in a particular projection. Reading a missing slot creates the remaining missing objects in its bounded page. After an edit the same page can contain old identities and unmaterialised slots. A surviving scalar keeps its Cell across edits in that projection. Separate projections may give it different objects.
+A Cell gives a reader a stable way to refer to one occurrence of a Unicode scalar as surrounding text changes. For example, the two equal letters in “aa” have separate identities. A projection represents each requested identity with a frozen object. Reading a missing slot creates the remaining missing objects in its bounded page. After an edit the same page can contain old identities and unmaterialised slots. A surviving scalar keeps its Cell across edits in that projection. Separate projections may give it different objects.
 
 <a id="term-page"></a>
 
@@ -413,6 +413,18 @@ The principle that source should preserve the engineering knowledge needed by su
 ### Ephemeral Property layer
 
 A proposed SDK lease groups temporary highlights, tokens or other annotation effects for a client or Document session. Each feature can replace its own groups and release their drawing handles. A group can refer to an existing Property or a managed range. The lease owns the presentation and its lifetime. [SDK ownership and invalidation](../specifications/chrysalis-i/sdk.md#ephemeral-property-layers)
+
+<a id="term-state-topology"></a>
+
+### State topology
+
+The relationships among the pieces of state that make a component work. For each group, identify the authority, dependencies, readers, writers, lifetime and coherence boundary. A graph's current membership and its reservation of a Block identity for the runtime’s lifetime answer different questions after retirement. [Foundational passports](../atlas/data-structure-passports.md)
+
+<a id="term-design-inspectability"></a>
+
+### Design Inspectability
+
+The ability to assess the engineering choices behind behaviour from the organisation of the implementation and the reasoning kept with it. A reader can locate where a guarantee is established, trace how collaborators depend on it and judge the cost and consequences of changing it. [Engineering standard](../constitution/human-legibility.md)
 
 ## Implementation verbs
 

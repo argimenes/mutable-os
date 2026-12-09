@@ -11,7 +11,7 @@
  * [Publication](../../ontology/glossary.md#term-publication) — The point at which consumers can observe an installed change.
  */
 import type { Assembly, Position, Role } from '../sdk.ts';
-import type { GraphNode } from './graph.ts';
+import type { GraphNode } from './graph-node.ts';
 import type { RelationshipEdit } from './document.ts';
 
 /** A child’s position in an ordered parent role, indexed from zero after detachment. */
@@ -28,8 +28,16 @@ interface MembershipTransition {
 }
 /** Replaceable ownership state. The node itself is the stable history identity. */
 type Links = Pick<GraphNode, 'parent' | 'parentRole' | 'outgoing' | 'counts'>;
+/** One touched node's two reversible ownership images. Both share the stable
+ * node, immutable role declarations and untouched outgoing lists. */
+interface MembershipImages {
+  /** Installed references at preparation time. Retain for undo. */
+  original: Links;
+  /** Copy-on-write maps and role sequences installed by commit or redo. */
+  proposed: Links;
+}
 /** The graph supplies owner-scoped lookup, creation of detached nodes, and reversible activation inside the writer transaction. */
-interface Store {
+interface AssemblyMembershipStore {
   /** Resolve an existing active local ID in this assembly's owner; a missing or retired Block
    * rejects admission. */
   getLiveBlock(id: string): GraphNode;
@@ -48,31 +56,37 @@ interface Store {
 /** Allocate proposed nodes off-graph and copy touched role sequences before
  * checking ancestry and final cardinality. Each child may be placed only once.
  * Invalid plans throw before activation. Return a replayable relationship edit
- * or undefined when no membership changed. */
+ * or undefined when the plan records no placement or retirement. An explicit
+ * same-slot placement still records a transition for the two notification phases. */
 export function prepareOwnershipAssembly(
   plan: Assembly,
-  store: Store,
+  store: AssemblyMembershipStore,
 ): RelationshipEdit | undefined {
   const created = new Map<string, GraphNode>();
   const retired = new Set<GraphNode>();
-  const before = new Map<GraphNode, Links>();
-  const after = new Map<GraphNode, Links>();
+  const memberships = new Map<GraphNode, MembershipImages>();
   const changes = new Map<GraphNode, MembershipTransition>();
   const resolveStagedOrLiveBlock = (id: string) => created.get(id) ?? store.getLiveBlock(id);
-  const readStagedOrLiveLinks = (node: GraphNode) => after.get(node) ?? node;
+  const readStagedOrLiveLinks = (node: GraphNode) => memberships.get(node)?.proposed ?? node;
   /** On first write retain the original references for undo. Stage fresh maps, sharing role arrays until a sequence actually changes. */
   function stageWritableLinks(node: GraphNode) {
-    if (!after.has(node)) {
-      const old = {
-        parent: node.parent,
-        parentRole: node.parentRole,
-        outgoing: node.outgoing,
-        counts: node.counts,
-      };
-      before.set(node, old);
-      after.set(node, { ...old, outgoing: new Map(old.outgoing), counts: new Map(old.counts) });
+    const existing = memberships.get(node);
+    if (existing) {
+      return existing.proposed;
     }
-    return after.get(node)!;
+    const original = {
+      parent: node.parent,
+      parentRole: node.parentRole,
+      outgoing: node.outgoing,
+      counts: node.counts,
+    };
+    const proposed = {
+      ...original,
+      outgoing: new Map(original.outgoing),
+      counts: new Map(original.counts),
+    };
+    memberships.set(node, { original, proposed });
+    return proposed;
   }
   /** Apply a signed incidence count to a staged role. Validate the rule now and its final cardinality after all placements. */
   function adjustRoleCount(
@@ -174,7 +188,7 @@ export function prepareOwnershipAssembly(
     retired.add(node);
     changes.set(node, { from });
   }
-  for (const [node, links] of after) {
+  for (const [node, { proposed: links }] of memberships) {
     if (retired.has(node)) {
       continue;
     }
@@ -213,18 +227,42 @@ export function prepareOwnershipAssembly(
       affected.set(node, roles.add(slot.role));
     }
   }
+  // Everything retained below belongs to history. Child transitions, the
+  // public plan and its live lookup/creation ports are needed only for staging.
+  return createAssemblyReplay(
+    memberships,
+    created,
+    retired,
+    affected,
+    store.setBlockActive,
+    store.countListenerFailure,
+  );
+}
+
+/** Retain exactly the ownership images and activation/notification operations
+ * needed by the writer's history entry. Install all reciprocal links before
+ * toggling membership. After the writer advances its revision, release all old
+ * occurrences before mounting replacements, including in reverse replay. */
+function createAssemblyReplay(
+  memberships: Map<GraphNode, MembershipImages>,
+  created: Map<string, GraphNode>,
+  retired: Set<GraphNode>,
+  affected: Map<GraphNode, Set<string>>,
+  setBlockActive: AssemblyMembershipStore['setBlockActive'],
+  countListenerFailure: AssemblyMembershipStore['countListenerFailure'],
+): RelationshipEdit {
   let forward = true;
   /** Install staged or original links and activate the matching set of created and retired nodes. Record replay direction for later notification. */
   function installMemberships(direction: 'forward' | 'reverse') {
     forward = direction === 'forward';
-    for (const [node, links] of forward ? after : before) {
-      Object.assign(node, links);
+    for (const [node, images] of memberships) {
+      Object.assign(node, forward ? images.proposed : images.original);
     }
     for (const node of created.values()) {
-      store.setBlockActive(node, forward);
+      setBlockActive(node, forward);
     }
     for (const node of retired) {
-      store.setBlockActive(node, !forward);
+      setBlockActive(node, !forward);
     }
   }
   return {
@@ -232,7 +270,7 @@ export function prepareOwnershipAssembly(
     restorePreviousMembership: () => installMemberships('reverse'),
     /** Stamp touched relationships, then notify active old and new parents in separate release and mount passes at this revision. */
     notifyRelationshipListeners(revision) {
-      for (const node of after.keys()) {
+      for (const node of memberships.keys()) {
         node.relationshipRevision = revision;
       }
       // Every old parent must relinquish its occurrence before a new parent
@@ -245,7 +283,7 @@ export function prepareOwnershipAssembly(
           node.changes.notifyEligibleListeners(
             Object.freeze({ revision, phase, roles: Object.freeze([...roles]) }),
             () => {},
-            store.countListenerFailure,
+            countListenerFailure,
           );
         }
       }

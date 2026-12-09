@@ -148,7 +148,16 @@ function invertEditForUndo(edit: Edit): Edit {
   };
 }
 
-// One writer, Property ID allocator and history per owner.
+/** Admit mutations for all text ports of one Document and issue one coherent
+ * revision per commit. Block states own the buffers, Properties and local
+ * listeners. The writer owns replay, save checkpoints and delivery order. A
+ * revision orders deliveries while the saved/current content tokens answer the
+ * dirty question. The two stacks and their retained-size gauges share one
+ * transition. Restored-ID sets are needed only at admission, while the
+ * publishing delta and its lazy ID index serve synchronous detail requests.
+ * [State topology](../../atlas/data-structure-passports.md#chrysalis-state-topology).
+ * A receipt is issued after synchronous delivery. All ordinary reads and writes
+ * through a bound editor must first establish that its owner and Block are live. */
 export class DocumentWriter {
   /** Borrowed type registry used to admit annotation policies before the writer installs ranges. */
   #registry: Registry;
@@ -217,14 +226,6 @@ export class DocumentWriter {
   #undoStack: Entry[] = [];
   /** Undone entries retained for forward replay. A new non-history edit discards this branch. */
   #redoStack: Entry[] = [];
-  /** Currently active Text Block states closed on owner disposal. A retired editor can still be
-   * retained by structural history (DF02). */
-  #states = new Set<TextState>();
-  /** Weak lookup associating each bound editor with its Block state through deactivation and
-   * replay. */
-  #byEditor = new WeakMap<Editor, TextState>();
-  /** Borrowed runtime diagnostics for indexing, history retention and subscriber eligibility. */
-  #detail: Diagnostics;
   /** Retained size of inserted plus removed strings in both history stacks, measured in UTF-16
    * units. */
   #retainedUnits = 0;
@@ -237,6 +238,14 @@ export class DocumentWriter {
   /** Number of retained Property change records in redo entries, used to charge branch discard
    * without scanning history. */
   #redoChanges = 0;
+  /** Currently active Text Block states closed on owner disposal. A retired editor can still be
+   * retained by structural history (DF02). */
+  #states = new Set<TextState>();
+  /** Weak lookup associating each bound editor with its Block state through deactivation and
+   * replay. */
+  #byEditor = new WeakMap<Editor, TextState>();
+  /** Borrowed runtime diagnostics for indexing, history retention and subscriber eligibility. */
+  #detail: Diagnostics;
   /** Frozen owner-scoped view for querying replay availability and capturing manual-save
    * acknowledgements. */
   readonly history: History;
@@ -335,7 +344,7 @@ export class DocumentWriter {
       listeners: new Channel(),
     };
     for (const mark of marks) {
-      this.#validateAndConvertScalarRange(state, mark.start, mark.end);
+      this.#requireOrderedScalarRange(state, mark.start, mark.end);
       if (
         mark.start === mark.end ||
         !Number.isSafeInteger(mark.id) ||
@@ -432,7 +441,7 @@ export class DocumentWriter {
       },
       intersect: (start, end) => {
         requireActiveBlock();
-        this.#validateAndConvertScalarRange(state, start, end);
+        this.#requireOrderedScalarRange(state, start, end);
         return state.properties.snapshotOverlappingProperties(start, end);
       },
       unitAt: (gap) => {
@@ -473,13 +482,12 @@ export class DocumentWriter {
     this.#segments.clear();
   }
   /** Validate an ordered pair of block-local scalar gaps by translating each into a UTF-16 gap. Conversion performs end checks. */
-  #validateAndConvertScalarRange(state: TextState, start: number, end: number) {
+  #requireOrderedScalarRange(state: TextState, start: number, end: number) {
     const startUnit = state.buffer.blockScalarGapToUtf16Gap(start);
     const endUnit = state.buffer.blockScalarGapToUtf16Gap(end);
     if (endUnit < startUnit) {
       throw Error('reversed range');
     }
-    return [startUnit, endUnit];
   }
   /** Require the caller’s base revision and a live idle owner. Guard admission and publication until all observers have returned. */
   #dispatchEditorCommand(
@@ -564,6 +572,7 @@ export class DocumentWriter {
   #resolveAndCommitCommand(state: TextState, command: Command, origin?: EditOrigin) {
     this.#requireLiveOwner();
     let edit: Edit | undefined;
+    let traversed: Entry | undefined;
     let prepared: ReturnType<TextBuffer['prepareTextReplacement']> | undefined;
     if (command.kind === 'replace') {
       const plan = this.#planTextReplacement(state, command);
@@ -576,7 +585,7 @@ export class DocumentWriter {
         throw Error('Expected at least one range');
       }
       for (const range of ranges) {
-        this.#validateAndConvertScalarRange(state, range.start, range.end);
+        this.#requireOrderedScalarRange(state, range.start, range.end);
         if (range.start === range.end) {
           throw Error('range must contain text');
         }
@@ -600,25 +609,19 @@ export class DocumentWriter {
       }
       edit = { state, properties: [{ kind: 'retired', before }] };
     } else if (command.kind === 'undo') {
-      const original = this.#undoStack.at(-1);
-      if (original) {
-        edit = invertEditForUndo(original);
+      traversed = this.#undoStack.at(-1);
+      if (traversed) {
+        edit = invertEditForUndo(traversed);
       }
     } else if (command.kind === 'redo') {
-      edit = this.#redoStack.at(-1);
+      traversed = this.#redoStack.at(-1);
+      edit = traversed;
     } else {
       throw Error('unknown command');
     }
 
     if (!edit) {
       return { revision: this.#revision, changed: false };
-    }
-    let traversed: Entry | undefined;
-    if (command.kind === 'undo') {
-      traversed = this.#undoStack.at(-1);
-    }
-    if (command.kind === 'redo') {
-      traversed = this.#redoStack.at(-1);
     }
     const selection =
       traversed?.origin &&
@@ -673,6 +676,16 @@ export class DocumentWriter {
       };
     }
   }
+  /** Apply one change in retained history to this owner's budgets and the
+   * runtime-wide gauges. The signed units count UTF-16 payload, the signed
+   * changes count exceptional Property images by change record. Moving an
+   * entry between stacks retains its payload and never calls this operation. */
+  #adjustRetainedHistory(units: number, changes: number) {
+    this.#retainedUnits += units;
+    this.#detail.historyUnits += units;
+    this.#retainedChanges += changes;
+    this.#detail.historyPropertyChanges += changes;
+  }
   // History tokens identify content states across undo and redo. Revision
   // counts publications even when replay returns to a previously saved state.
   /** Retained totals include both stacks. The redo counters measure the subset
@@ -681,34 +694,29 @@ export class DocumentWriter {
   #updateHistoryForCommit(edit: Edit, kind: Command['kind'] | 'move', origin?: EditOrigin) {
     const { state, splice, properties } = edit;
     const units = (splice?.removed.length ?? 0) + (splice?.inserted.length ?? 0);
-    if (kind === 'undo') {
-      this.#redoUnits += units;
-      this.#redoChanges += properties.length;
-    } else if (kind === 'redo') {
-      this.#redoUnits -= units;
-      this.#redoChanges -= properties.length;
-    } else {
-      this.#retainedChanges += properties.length - this.#redoChanges;
-      this.#detail.historyPropertyChanges += properties.length - this.#redoChanges;
-      this.#redoChanges = 0;
-      this.#retainedUnits += units - this.#redoUnits;
-      this.#detail.historyUnits += units - this.#redoUnits;
-      this.#redoUnits = 0;
-    }
     const previous = this.#undoStack.at(-1);
     const typing =
       kind === 'replace' && !properties.length && splice && !splice.removed && splice.inserted
         ? origin?.typingGroup
         : undefined;
     if (kind === 'undo') {
+      this.#redoUnits += units;
+      this.#redoChanges += properties.length;
       const entry = this.#undoStack.pop()!;
       this.#contentToken = entry.before;
       this.#redoStack.push(entry);
     } else if (kind === 'redo') {
+      this.#redoUnits -= units;
+      this.#redoChanges -= properties.length;
       const entry = this.#redoStack.pop()!;
       this.#contentToken = entry.after;
       this.#undoStack.push(entry);
     } else {
+      // Starting a branch discards all undone entries. Their retained sizes
+      // were charged as each entry crossed the stack boundary during replay.
+      this.#adjustRetainedHistory(units - this.#redoUnits, properties.length - this.#redoChanges);
+      this.#redoUnits = 0;
+      this.#redoChanges = 0;
       const after = this.#revision + 1;
       const priorSplice = previous?.splice;
       if (
@@ -743,10 +751,7 @@ export class DocumentWriter {
         const evictedEntry = this.#undoStack.shift()!;
         const evictedUnits =
           (evictedEntry.splice?.removed.length ?? 0) + (evictedEntry.splice?.inserted.length ?? 0);
-        this.#retainedUnits -= evictedUnits;
-        this.#detail.historyUnits -= evictedUnits;
-        this.#retainedChanges -= evictedEntry.properties.length;
-        this.#detail.historyPropertyChanges -= evictedEntry.properties.length;
+        this.#adjustRetainedHistory(-evictedUnits, -evictedEntry.properties.length);
       }
     }
     this.#typingGroup = typing;
@@ -853,11 +858,10 @@ export class DocumentWriter {
       state.properties.discardPropertiesAndIndices();
       state.buffer = new TextBuffer('');
     }
-    this.#detail.historyUnits -= this.#retainedUnits;
+    this.#adjustRetainedHistory(-this.#retainedUnits, -this.#retainedChanges);
     this.#states.clear();
     this.#ids.clear();
     this.#segments.clear();
-    this.#detail.historyPropertyChanges -= this.#retainedChanges;
     this.#policies.clear();
     this.#undoStack.length = 0;
     this.#redoStack.length = 0;

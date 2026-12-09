@@ -240,7 +240,7 @@ export function installAuthoring(commands) {
   const cleanups = [];
   /** Register the plan builder and its argument contract. Fields with a declared default
    * can be omitted by slash/menu consumers. Track withdrawal for provider shutdown. */
-  function registerCommand(key, title, action, applicable, prepare, fields = {}, choices) {
+  function registerTextCommand({ key, title, action, applicable, prepare, fields = {}, choices }) {
     cleanups.push(
       commands.register({
         key,
@@ -271,16 +271,16 @@ export function installAuthoring(commands) {
   /** Run discovery and plan building against a freshly resolved contiguous sibling run. Command
    * descriptors also receive list-specific keyboard exposure. */
   const registerListCommand = (key, title, allowed, build) => {
-    registerCommand(
+    registerTextCommand({
       key,
       title,
-      'structure',
-      (context, input) => {
+      action: 'structure',
+      applicable: (context, input) => {
         const selectionGroup = findSelectedListSiblings(context, input);
         return selectionGroup ? allowed(context, selectionGroup, input) : 'irrelevant';
       },
-      (_, context, input) => build(context, findSelectedListSiblings(context, input), input),
-    );
+      prepare: (_, context, input) => build(context, findSelectedListSiblings(context, input), input),
+    });
     contributeVocabulary(key, ['hierarchy'], ['List editing'], [key.split('/')[1].split('@')[0]]);
   };
   registerListCommand(
@@ -331,18 +331,18 @@ export function installAuthoring(commands) {
       relations: [{ kind: 'antonym', key: 'list/indent@1' }],
     }),
   );
-  registerCommand(
-    'block/grid@1',
-    'Insert Grid',
-    'structure',
-    (context) => {
+  registerTextCommand({
+    key: 'block/grid@1',
+    title: 'Insert Grid',
+    action: 'structure',
+    applicable: (context) => {
       const position = context.parent(context.target);
       return (position && context.movable(position.parent, position.role)) || 'irrelevant';
     },
     /** Create a Grid after the active Block and seed one empty Text Block per column. This
      * authoring UI offers one to eight columns and defaults to two, within the broader schema
      * range for loaded grids. */
-    ({ columns = 2 }, context) => {
+    prepare: ({ columns = 2 }, context) => {
       const plan = createAssemblyPlan();
       const position = context.parent(context.target);
       const grid = appendPlannedBlock(plan, composite.grid, { settings: { columns } });
@@ -364,8 +364,8 @@ export function installAuthoring(commands) {
       }
       return plan;
     },
-    { columns: { type: 'integer', minimum: 1, maximum: 8, default: 2 } },
-  );
+    fields: { columns: { type: 'integer', minimum: 1, maximum: 8, default: 2 } },
+  });
   cleanups.push(
     commands.register({
       key: 'block/append-text@1',
@@ -392,18 +392,18 @@ export function installAuthoring(commands) {
     }),
   );
   contributeVocabulary('block/append-text@1', ['composition'], ['Structure'], ['append'], ['menu']);
-  registerCommand(
-    'grid/mark-cell@1',
-    'Mark cell text',
-    'edit',
-    (context) => {
+  registerTextCommand({
+    key: 'grid/mark-cell@1',
+    title: 'Mark cell text',
+    action: 'edit',
+    applicable: (context) => {
       const parent = context.parent(context.target)?.parent;
       return parent && context.type(parent) === composite.grid
         ? context.length() > 0 || 'Cell is empty'
         : 'irrelevant';
     },
-    (_, context) => ({ kind: 'annotate', type: 'trial/blue@1', start: 0, end: context.length() }),
-  );
+    prepare: (_, context) => ({ kind: 'annotate', type: 'trial/blue@1', start: 0, end: context.length() }),
+  });
   contributeVocabulary('grid/mark-cell@1', ['annotation'], ['Grid'], ['mark cell'], ['menu']);
   contributeVocabulary('core/save@1', ['persistence'], ['Persistence'], ['save'], ['menu']);
   contributeVocabulary('core/undo@1', ['history'], ['History'], ['undo'], ['menu']);
@@ -414,50 +414,50 @@ export function installAuthoring(commands) {
     input.anchor !== input.head &&
     Math.min(input.anchor, input.head) >= 0 &&
     Math.max(input.anchor, input.head) <= context.length();
-  registerCommand(
-    'text/delete@1',
-    'Delete selected text',
-    'edit',
-    (context, input) => selected(context, input) || 'irrelevant',
-    (_, context, input) => ({
+  registerTextCommand({
+    key: 'text/delete@1',
+    title: 'Delete selected text',
+    action: 'edit',
+    applicable: (context, input) => selected(context, input) || 'irrelevant',
+    prepare: (_, context, input) => ({
       kind: 'replace',
       start: Math.min(input.anchor, input.head),
       end: Math.max(input.anchor, input.head),
       text: '',
     }),
-  );
+  });
   contributeVocabulary('text/delete@1', ['selection'], ['Text editing'], ['delete']);
   const marksAtHit = (context, input) =>
     Number.isSafeInteger(input?.hit) && input.hit < context.length()
       ? context.intersect(input.hit, input.hit + 1)
       : [];
-  registerCommand(
-    'annotation/retire@1',
-    'Remove annotation',
-    'edit',
-    (context, input) => marksAtHit(context, input).length > 0 || 'irrelevant',
-    ({ id }, context, input) => {
+  registerTextCommand({
+    key: 'annotation/retire@1',
+    title: 'Remove annotation',
+    action: 'edit',
+    applicable: (context, input) => marksAtHit(context, input).length > 0 || 'irrelevant',
+    prepare: ({ id }, context, input) => {
       if (!marksAtHit(context, input).some((m) => m.id === id)) {
         throw Error('Choose an annotation at the invocation point');
       }
       return { kind: 'remove', id };
     },
-    { id: { type: 'integer', minimum: 1 } },
-    (context, input) =>
+    fields: { id: { type: 'integer', minimum: 1 } },
+    choices: (context, input) =>
       marksAtHit(context, input).map((m) => ({
         label: m.type + ' #' + m.id,
         args: { id: m.id },
       })),
-  );
+  });
   contributeVocabulary('annotation/retire@1', ['annotation'], ['Annotations'], ['delete']);
-  registerCommand(
-    'annotation/collect@1',
-    'Mark matching passages',
-    'edit',
-    (_, input) => input?.ranges?.length > 0 || 'irrelevant',
-    ({ type }, _, input) => ({ kind: 'annotateMany', type, ranges: input.ranges }),
-    { type: { enum: ['trial/red@1', 'trial/blue@1'] } },
-  );
+  registerTextCommand({
+    key: 'annotation/collect@1',
+    title: 'Mark matching passages',
+    action: 'edit',
+    applicable: (_, input) => input?.ranges?.length > 0 || 'irrelevant',
+    prepare: ({ type }, _, input) => ({ kind: 'annotateMany', type, ranges: input.ranges }),
+    fields: { type: { enum: ['trial/red@1', 'trial/blue@1'] } },
+  });
   contributeVocabulary(
     'annotation/collect@1',
     ['annotation'],

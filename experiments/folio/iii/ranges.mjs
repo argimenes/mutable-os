@@ -55,6 +55,63 @@ function findGraphemeSafePageBreak(text, preferredScalarGap) {
   return breakDistance < Infinity ? preferredBreakGap : nearestGraphemeGap;
 }
 /**
+ * Index authored frame placements in publication order for page navigation and
+ * mention summaries. The reader rebuilds this index when page membership,
+ * frame IDs or page numbers change. It borrows the frame descriptors so callers
+ * can compare their identities. Building it never reads canonical block text.
+ */
+export function createPublicationFrameLookup(pages) {
+  const locationsByBlockId = new Map();
+  for (const page of pages) {
+    for (const frame of page.frames) {
+      let locations = locationsByBlockId.get(frame.id);
+      if (!locations) {
+        locations = [];
+        locationsByBlockId.set(frame.id, locations);
+      }
+      locations.push({
+        /** One-based authored page number, used by the composition navigator. */
+        page: page.number,
+        /** Borrowed frame descriptor. The study's mention inspector exposes the existing key f. */
+        f: frame,
+      });
+    }
+  }
+
+  return {
+    /** Does this canonical block have any placement, including an unmounted page? */
+    hasBlock(blockId) {
+      return locationsByBlockId.has(blockId);
+    },
+    /** Borrow the ordered placements for this block, or return an empty list. */
+    locationsForBlock(blockId) {
+      return locationsByBlockId.get(blockId) ?? [];
+    },
+    /**
+     * Find placements intersecting the current half-open block-local scalar range.
+     * A continuation cut is a preferred gap which may shift to a grapheme boundary
+     * after edits. Supply the reader for the range’s canonical content key.
+     * It runs once only if a cut requires current text. Whole-block
+     * frames need no text. Unpositioned blocks and disjoint ranges give no matches.
+     */
+    findRangeLocations(blockId, range, readCanonicalBlockText) {
+      const matches = [];
+      let text;
+      for (const { page, f: frame } of locationsByBlockId.get(blockId) ?? []) {
+        const start = frame.start
+          ? findGraphemeSafePageBreak((text ??= readCanonicalBlockText(range.contentKey)), frame.start)
+          : 0;
+        const end = frame.end === undefined
+          ? Infinity
+          : findGraphemeSafePageBreak((text ??= readCanonicalBlockText(range.contentKey)), frame.end);
+        if (range.start < end && range.end > start) matches.push({ page, f: frame });
+      }
+      return matches;
+    },
+  };
+}
+
+/**
  * Capture one noncollapsed selection on a single sheet.
  * Check complete graphemes per frame, translate DOM offsets to block-local scalar gaps and merge adjacent slices of the same content.
  * Return undefined for an absent or collapsed selection, endpoints outside the same sheet, or no selected text fragments. A stale frame or partial grapheme throws.

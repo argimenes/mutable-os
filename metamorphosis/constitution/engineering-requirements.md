@@ -9,7 +9,7 @@
 
 These are constraints for eventual engineering. The original Speedy geometry pass is a design reference. The current renderer has a different measurement path. [Repository conventions](../../AGENTS.md) · [Geometry investigation](../atlas/microarchitecture/rendering.md)
 
-Apply the [Human Legibility Engineering Standard](human-legibility.md) to implementation, extensions, experiments and qualification code. Keep rationale at the decision site and verify its claimed invariants.
+Apply the [Human Legibility and Design Assurance standard](human-legibility.md) to implementation, extensions, experiments and qualification code. Review responsibility, authority and state relationships before reform. Keep the rationale and failure boundary at the decision site, maintain the matching passport, and qualify behaviour, incremental work and independent comprehension.
 
 ## Glossary
 

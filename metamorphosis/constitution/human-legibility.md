@@ -1,6 +1,30 @@
-# Human Legibility and Preservation of Rationale
+# Human Legibility and Design Assurance
 
 Mutable source communicates a working theory to the next developer. A qualified implementation preserves the mechanism, the reason for choosing it, the assumptions that make it correct and the guarantees its callers depend on. A developer with the repository and a debugger must be able to understand, maintain and extend it independently. Prefer clarity to brevity subject to demonstrated runtime requirements. This standard applies from Chrysalis through Mutable, including experimental hosts and qualification code.
+
+## Design Inspectability
+
+A competent developer must be able to evaluate the suitability of a design from the repository. Start with the caller's problem and the component's responsibilities. Distinguish complexity inherent in the domain, work required to meet a measured bound, and complexity introduced by the organisation of the implementation. Remove the last where behaviour, identity and cost can be preserved. Record redesigns that would change an established contract for an architectural decision.
+
+Define a concept by what it represents and why a caller needs it. Its definition should remain meaningful if the representation changes. Then identify the admission record, live handle, cached index, numeric snapshot, wire value or mounted view used at a particular boundary. Introduce the caller’s purpose before explaining encoding, data structure or optimisation.
+
+Qualify nine dimensions together. Lexical and terminological review covers names and shared vocabulary. Semantic review checks what each concept and contract promises. Algorithmic and structural review tests the reasoning and placement of each responsibility. State, dependency and data-flow review traces who owns, borrows, changes and observes each representation. Design review judges whether these choices fit the caller and the workload.
+
+### State topology and coherence
+
+For each foundational component, keep a concise table or diagram in its Architectural Atlas passport. Identify authoritative and derived values, borrowed and cached references, history and preparation-only data. Trace the readers, writers, invalidation and release of each group. At the declaration or maintenance site describe which invariants hold continuously and which hold at a named coherence cadence. Show permitted intermediate states and the boundary that hides them. Explain why an inverse index, cached total or duplicate address earns its maintenance cost. Include a small example when index origin, identity or replay direction changes.
+
+### Dependency and parameter review
+
+Review every constructor, function, method and substantial callback with more than six parameters. Follow the caller and count dependencies hidden in closures, object fields and pass-through services even for short signatures. Ask which arguments describe one domain value, which grant authority and which exist only for one transition. Narrow a dependency at its consumer or extract the responsibility that actually owns it. Retain a larger signature when independent, necessary inputs are clearest there and record that judgment. Test a change with real callers, including extension authors.
+
+### Flow, failure and debugging
+
+Follow a successful operation from admission through installation, index maintenance, history and first observation. Trace refusal, replay and release separately. Place breakpoints at the earliest decision that can distinguish invalid input, stale state and an inconsistent projection. Preserve meaningful error and publication contracts. Keep optimisations with their workload, units and evidence, identifying uncalibrated thresholds. For SDKs give a representative extension and distinguish a provider's obligations from a consumer's lifetime and revision requirements.
+
+### Qualification evidence
+
+Reopen the inventory at the actual source revision. For each substantive file record applicable design axes, parameter and capture decisions, references and outstanding defects. Justify exceptions separately. Preserve generated evidence. Establish a control before reform, compare oracles and deterministic work, and report timing variability and incomplete checks. Independent readers inspect both selected and reproducibly sampled files using only repository material, identify a caller, failure breakpoint and extension boundary, then revisit deficiencies after reform. Distinguish examination, verification, independent review and human acceptance in the ledger.
 
 ## Writing a change
 
@@ -57,6 +81,9 @@ Inspect significant fields individually in interfaces, type aliases, union varia
 Test counter names against a real increment and a case that contributes zero. Record whether the number measures operations, elements, references, comparisons, bytes or live resources and when it decreases or resets. For a compatibility key whose name is less precise, keep the wire or SDK name and document its exact charge. Include member-level evidence with the call-site and behavioural checks.
 
 ## Glossary
+
+- [State topology](../ontology/glossary.md#term-state-topology) — the relationships among a component’s authoritative, derived, historical and transient values, including who maintains them and when they must agree.
+- [Design Inspectability](../ontology/glossary.md#term-design-inspectability) — the ability to evaluate a design from its source, evidence and associated architectural records.
 
 - [Correctness oracle](../ontology/glossary.md#term-oracle) — An independent way to compute an expected result, such as applying scalar edits to a plain array.
 - [Text leaf](../ontology/glossary.md#term-leaf) — One bounded string in the TextBuffer directory, with its own index of supplementary scalar positions.

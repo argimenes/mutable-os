@@ -36,38 +36,54 @@ function rebaseUtf16Gap(gap: number, at: number, removed: number, inserted: numb
   }
   return at + inserted;
 }
+/** Optional host integrations borrowed for the lifetime of a single native text surface.
+ * A standalone view installs its own keyboard listener and can use event clipboard data. */
+interface NativeInputHost {
+  /** Optional host clipboard used while the captured revision, focus and selection remain current. */
+  clipboard?: Pick<Clipboard, 'readText' | 'writeText'>;
+  /** Occurrence-local navigation hooks for crossing or remembering a text boundary. */
+  navigation?: {
+    /** Offer a native boundary crossing at the supplied scalar gap to the navigation host. True claims the key. */
+    move(intent: NavigationIntent, gap: number): boolean;
+    /** Record the collapsed Block-local scalar gap for later re-entry into this occurrence. */
+    remember(gap: number): void;
+  };
+  /** True when the host routes keyboard events and needs a selection bookmark on blur. */
+  externalKeys?: boolean;
+  /** Owner of structural history bookmarks for the invoking window, when supplied. */
+  historyFocus?: {
+    /** Identity used to confine a structural history bookmark to this mounted presentation. */
+    scope: object;
+    /** Return focus and a directed scalar selection to the bookmark’s mounted Block after history replay. */
+    restore(bookmark: import('../sdk.ts').FocusBookmark): void;
+  };
+}
+
+/** The browser owns provisional composition until cancellation or commit. Both values
+ * describe the same compositionstart event and expire together before a writer dispatch. */
+interface NativeComposition {
+  /** Directed native endpoints in this Text node's UTF-16 units, absent if it held no selection. */
+  selection: SelectionUnits | undefined;
+  /** Shared owner revision at compositionstart, required for installing the final replacement. */
+  revision: number;
+}
 // All DOM/native input translation lives at the occurrence. One Text node lets
 // the browser shape runs, maintain bidi order and supply grapheme deletion ranges.
 // One mounted occurrence owns this native selection and composition session.
 // Convert native UTF-16 offsets at the command boundary. The Document writer
 // owns committed text and history across all occurrences.
 /** Bind native editing for this occurrence to the Document writer. Convert UTF-16 selections at the command boundary and return handles for accepted deltas, focus, composition and disposal. */
-export function bindInput(
+export function bindNativeEditingGateway(
   surface: HTMLElement,
   node: Text,
   editor: Editor,
   report: (error: string) => void,
   refreshRanges: () => void,
-  clipboard?: Pick<Clipboard, 'readText' | 'writeText'>,
-  navigation?: {
-    /** Offer a native boundary crossing at the supplied scalar gap to the navigation host. True claims the key. */
-    move(intent: NavigationIntent, gap: number): boolean;
-    /** Record the collapsed Block-local scalar gap for later re-entry into this occurrence. */
-    remember(gap: number): void;
-  },
-  externalKeys = false,
-  historyFocus?: {
-    /** Identity used to confine a structural history bookmark to this mounted presentation. */
-    scope: object;
-    /** Return focus and a directed scalar selection to the bookmark’s mounted Block after history replay. */
-    restore(bookmark: import('../sdk.ts').FocusBookmark): void;
-  },
+  { clipboard, navigation, externalKeys = false, historyFocus }: NativeInputHost,
 ) {
   const events = new AbortController();
   const options = { signal: events.signal };
-  let composing = false;
-  let compositionRevision = 0;
-  let compositionSelection: SelectionUnits | undefined;
+  let composition: NativeComposition | undefined;
   let dispatchingHere = false;
   let mounted = true;
   const occurrence = {};
@@ -198,9 +214,8 @@ export function bindInput(
    * caller positions its own caret. A concurrent edit invalidates an active native
    * composition draft. */
   function reconcileNativeTextWithDelta(delta: Delta) {
-    if (composing) {
-      composing = false;
-      compositionSelection = undefined;
+    if (composition) {
+      composition = undefined;
       // The native composition may have split or replaced the Text node.
       restoreSurfaceFromEditor();
       surface.blur();
@@ -237,7 +252,7 @@ export function bindInput(
   /** Keep provisional composition native. For committed input, use the browser target range or directed selection and dispatch one admitted text or history command. */
   function handleBeforeInput(event: Event) {
     const eventData = event as InputEvent;
-    if (eventData.defaultPrevented || (composing && eventData.isComposing)) {
+    if (eventData.defaultPrevented || (composition && eventData.isComposing)) {
       return;
     }
     eventData.preventDefault();
@@ -303,7 +318,7 @@ export function bindInput(
   surface.addEventListener(
     'input',
     () => {
-      if (!composing) {
+      if (!composition) {
         restoreSurfaceFromEditor();
       } // recover an uncancellable browser edit
     },
@@ -317,7 +332,7 @@ export function bindInput(
   function tryBoundaryNavigation(eventData: KeyboardEvent) {
     if (
       !navigation ||
-      composing ||
+      composition ||
       eventData.isComposing ||
       eventData.shiftKey ||
       eventData.ctrlKey ||
@@ -401,7 +416,7 @@ export function bindInput(
       'blur',
       () => {
         const directedSelection = readDirectedUtf16Selection();
-        if (!mounted || composing || !directedSelection) {
+        if (!mounted || composition || !directedSelection) {
           return;
         }
         const head = editor.scalarAt(directedSelection.head);
@@ -434,7 +449,7 @@ export function bindInput(
       tryBoundaryNavigation(eventData);
     }
     if (
-      composing ||
+      composition ||
       eventData.isComposing ||
       !(eventData.ctrlKey || eventData.metaKey) ||
       eventData.key.toLowerCase() !== 'z'
@@ -449,7 +464,7 @@ export function bindInput(
   }
   /** Write a nonempty native selection to the event clipboard. Leave browser behavior intact when data cannot be supplied. */
   function copySelectedText(eventData: ClipboardEvent) {
-    if (eventData.defaultPrevented || composing || !eventData.clipboardData) {
+    if (eventData.defaultPrevented || composition || !eventData.clipboardData) {
       return;
     }
     const bounds = readOrderedUtf16Range();
@@ -487,7 +502,7 @@ export function bindInput(
       }
       if (
         !mounted ||
-        composing ||
+        composition ||
         generation !== clipboardGeneration ||
         editor.revision !== base ||
         surface.ownerDocument.activeElement !== surface
@@ -511,7 +526,7 @@ export function bindInput(
     }
     eventData.preventDefault();
     const bounds = readOrderedUtf16Range();
-    if (!bounds || bounds[0] === bounds[1] || composing) {
+    if (!bounds || bounds[0] === bounds[1] || composition) {
       return;
     }
     if (clipboard && (eventData.isTrusted || !eventData.clipboardData)) {
@@ -539,7 +554,7 @@ export function bindInput(
     }
     eventData.preventDefault();
     const bounds = readOrderedUtf16Range();
-    if (!bounds || composing) {
+    if (!bounds || composition) {
       return;
     }
     if (!eventData.clipboardData) {
@@ -557,20 +572,17 @@ export function bindInput(
   surface.addEventListener(
     'compositionstart',
     () => {
-      compositionSelection = readDirectedUtf16Selection();
-      composing = true;
-      compositionRevision = editor.revision;
+      composition = { selection: readDirectedUtf16Selection(), revision: editor.revision };
     },
     options,
   );
   /** Discard the provisional DOM, restore the captured direction and submit committed composition text at its initial revision. A concurrent delta already cancels this session. */
   function commitComposition(eventData: CompositionEvent) {
-    if (!composing || !mounted) {
+    if (!composition || !mounted) {
       return;
     }
-    composing = false;
-    const directedUnits = compositionSelection;
-    compositionSelection = undefined;
+    const { selection: directedUnits, revision } = composition;
+    composition = undefined;
     restoreSurfaceFromEditor();
     if (!directedUnits) {
       return;
@@ -581,7 +593,7 @@ export function bindInput(
         Math.min(directedUnits.anchor, directedUnits.head),
         Math.max(directedUnits.anchor, directedUnits.head),
         eventData.data,
-        compositionRevision,
+        revision,
       );
     }
   }
@@ -631,7 +643,7 @@ export function bindInput(
     },
     history: dispatchHistoryAndRestoreSelection,
     get composing() {
-      return composing;
+      return composition !== undefined;
     },
     dispose() {
       mounted = false;

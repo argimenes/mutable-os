@@ -1,0 +1,25 @@
+# Parameter and dependency review
+
+A TypeScript syntax-tree walk of every JavaScript, JSX, TypeScript and declaration file in the preceding inventory included constructors, nested callbacks and function-like signatures. The control had nine declarations with more than six formal parameters. The candidate has six. Declaration and implementation each count as a site. Python, launcher and declarative files were checked in the outer review. A destructured parameter counts as one formal parameter even when it conveys several capabilities.
+
+| Declaration and caller | Decision and observable consequence |
+|---|---|
+| Registry `dispatch` in application/commands.mjs; public `Resource.dispatch` in application/index.d.mts; `dispatchLeaseCommand` moved from resolver to lease | Retain all three seven-argument boundaries. The resource takes an owner-qualified ref. The internal registry gets the actor-checked target authority. The expected epoch/revision, provider input, view-specific undo metadata and preparation-lifetime check serve distinct consumers. Discovery and permission must be checked again after arbitrary provider code. An editor wrapper already holds its target. [Application review](application-review.md) |
+| Exported `relation` and its declaration | Retain both seven-argument sites for wire-constructor compatibility. Subject ID is local to the containing owner. The target carries an explicit owner and local ID. The role and sibling order describe the incidence. The implementation performs no graph lookup. [Constructor](../../chrysalis-i/application/profile.mjs) |
+| Gateway created by the native text view | Nine parameters combined the required editing surface with four optional host integrations. The mount now supplies those integrations by name. The composition draft owns the original revision and directed selection together. No draft is allocated during ordinary typing. [Gateway and caller](application-review.md) |
+| Authoring command registration | Seven positional arguments encoded which callback controls eligibility, which prepares an action and which values are captured. Registration now takes the descriptor used by its actual callers. The command registry still owns admission. [Registration](../../chrysalis-i/host/authoring-commands.mjs) |
+| Atlas overview node creation | Removed the seven-argument wrapper that rearranged ID, label, role, position, colour and action into a Cytoscape element. Callers now construct the representation the graph consumes. Source and target ordering still govern the sampled edges. [Network](../../../atlas-viewer/src/Network.jsx) |
+| Folio frame fragment measurement | Retain seven inputs. Two scalar gaps bound the selected interval, a third locates the mounted spans in the Block, and the viewport bounds and zoom convert DOM rectangles into frame-local CSS pixels. Instrumentation charges the actual DOM read. Sharing the result within one frame's measurement pass is safe across equivalent clipped ranges. [Geometry and evidence](outer-review.md) |
+
+## Short signatures with substantial captures
+
+- The graph factory's three parameters formerly enclosed both runtime routing and the algorithm to relocate a child. The move now receives resolved endpoints, the request and one failure counter callback. The owner writer alone admits and publishes. A prepared compound operation retains the two membership images per touched node and only the activation and failure callbacks it needs for replay. Distinct notification protocols justify separate planners. [Core review](core-review.md)
+- The writer's install path touches text, relationships, Property indexes, history and three kinds of subscriber. These steps must agree at publication. Per-Block data stays in its buffer and Property store. The small operation that charges retained payload now keeps local budgets and shared gauges in agreement for branch replacement, eviction and disposal. [State topology](../../atlas/data-structure-passports.md#chrysalis-state-topology)
+- The resolver previously supplied file bindings, storage and runtime details throughout the lease closure. A lease now receives a resident, actor, target, command services and narrow residency operations. Its caller releases the client count before external cleanup, and releases its pin afterwards even on failure. Filename and owner maps stay inside the resolver. [Lease and resolver](application-review.md)
+- Atlas delayed preview publication belongs with its timers and cancellation. Folio occurrence-local measurements belong with the dirty frame, its zoom and current content. The outer review follows both ownership changes to their respective cleanup sites and records remaining large closures. [Outer review](outer-review.md)
+
+## Glossary
+
+- [Lease](../../ontology/glossary.md#term-lease) — an actor's revocable access to a resident Document.
+- [Admission](../../ontology/glossary.md#term-admission) — the owner's check that a request may proceed against its current state.
+- [Occurrence](../../ontology/glossary.md#term-occurrence) — one mounted presentation of a resource, with its own input and layout state.

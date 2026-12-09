@@ -1,6 +1,7 @@
 /**
  * Check the mechanical parts of the audit against the checked-out source.
- * Run with Node from any working directory. Human review supplies the semantic
+ * Run with Node from any working directory. Optional repository-relative paths
+ * extend the pinned inventory for later increments. Human review supplies the semantic
  * judgement that a link or declaration comment alone cannot establish.
  *
  * Glossary
@@ -31,6 +32,11 @@ for (const name of [
   'check-source-contracts.mjs',
 ]) {
   sourceFiles.push(relative(repository, resolve(auditDirectory, name)));
+}
+// Keep the historical default population reproducible. A new qualification
+// can supply its additional maintained files without rewriting earlier evidence.
+for (const path of process.argv.slice(2)) {
+  if (!sourceFiles.includes(path)) sourceFiles.push(path);
 }
 const findings = [];
 const identifiers = new Set();

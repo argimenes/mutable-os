@@ -1,6 +1,6 @@
 # Project Metamorphosis
 
-**Current milestone · Human Legibility Audit II.** The first audit was returned for comprehensive implementation reform. Feature work remains suspended until the developer accepts this audit. [HLA II qualification ledger](verification/human-legibility-ii/ledger.md) · [First audit record](verification/human-legibility/report.md) · [Engineering standard](constitution/human-legibility.md)
+**Current milestone · Chrysalis I Human Legibility and Design Assurance.** Feature development is frozen pending independent review and explicit human acceptance. [Design assurance report](verification/design-assurance/report.md) · [File ledger](verification/design-assurance/ledger.md) · [Consolidated engineering standard](constitution/human-legibility.md) · [Previous audit](verification/human-legibility-ii/supplement.md)
 
 **I2 application evaluation record.** The authoritative roadmap allocates each subsequent increment by the capability it establishes. [I1–I9 roadmap](specifications/chrysalis-i/roadmap.md) · [Launch, test and review I2](chrysalis-i/I2.md) · [I1-D baseline](chrysalis-i/DELTA-AND-ANCHORAGE.md).
 

@@ -3,7 +3,13 @@
  * Ref identifies a semantic Block inside its owner. Mutation is versioned at Document
  * scope. Text commands use Block-local Unicode scalar gaps; native selection images use
  * UTF-16. The runtime owns mutable state and exposes read ports and subscription
- * lifetimes.
+ * lifetimes. For a semantic extension, install an AnnotationType in the registry
+ * supplied to createRuntime, then dispatch through the target editor, for example
+ * `editor.dispatch({kind: 'annotate', type: 'notes/citation@1', start: 0, end: 1}, editor.revision)`.
+ * The range must exist and contain text. Keep the unsubscribe function returned
+ * by editor.subscribe when projecting subsequent changes. For a complete
+ * separately registered text Block and HTML view, see [the provider qualification](./test/external.test.mjs).
+ * [Topology providers](./extensions/topology.ts) demonstrate traversal policies.
  *
  * Glossary
  * [Ref](../ontology/glossary.md#term-ref) — owner and Block ID together.
@@ -15,6 +21,7 @@
  * [History checkpoint](../ontology/glossary.md#term-checkpoint) — saved content identity captured before I/O.
  */
 // Contracts shared by built-in and independently registered types.
+/** Name one authored Block within its owner. The same pair can be stored and resolved on a later opening. Availability depends on current graph membership. */
 export interface Ref {
   /** Persistent identity of the Document or Workspace containing the Block. */
   readonly owner: string;
@@ -64,6 +71,7 @@ export interface NavigationContext {
 /** An ordered list nominates immediate children to enter. stop claims a boundary; delegate
  * asks an enclosing policy. */
 export type Step = readonly Ref[] | 'stop' | 'delegate';
+/** A provider decides how to enter a composition or leave one of its children. The navigator resolves each nominated child inside the mounted focus scope. */
 export interface NavigationPolicy {
   /** How nested ordered sequences handle Up/Down at native line boundaries. Inherits when omitted. */
   readonly verticalTraversal?: VerticalTraversal;
@@ -73,12 +81,14 @@ export interface NavigationPolicy {
    * child. */
   step(context: NavigationContext, child: Ref, role: string, intent: NavigationIntent): Step;
 }
+/** Locate an ownership relationship by its parent and role. An ordered placement also needs the child’s index within that role. */
 export interface Position {
   /** Owner-qualified reference to the parent that currently owns the child. */
   readonly parent: Ref;
   /** Name of the parent’s relationship under which the child appears. */
   readonly role: string;
 }
+/** Declare the semantic capabilities and relationship obligations shared by instances of one Block type. The registry checks and retains this provider declaration before instances are admitted. */
 export interface BlockType {
   /** Policy that nominates or orders focus destinations for this type. Omission leaves traversal to the enclosing domain. */
   readonly navigation?: NavigationPolicy;
@@ -105,6 +115,7 @@ export interface AnnotationType {
   /** True when text inserted at the end boundary joins the annotated range. */
   readonly includeEnd: boolean;
 }
+/** Offer a set of type definitions for atomic installation into one registry. Both families share the namespace of versioned type keys. */
 export interface Batch {
   /** Block types proposed together for installation. Omit when contributing only annotation types. */
   blocks?: readonly BlockType[];
@@ -121,6 +132,7 @@ export interface Registry {
   /** Get the installed annotation definition for the exact key. An unknown key raises an error. */
   annotation(key: string): AnnotationType;
 }
+/** Supply the initial record for one identifiable unit of authored content or composition. Admission resolves its declared type and builds a live node. The Document writer binds a text port to its Block-local buffer. */
 export interface Block extends Ref {
   /** Registry key providing the Block’s capabilities and relationship roles. */
   readonly type: string;
@@ -131,6 +143,7 @@ export interface Block extends Ref {
   /** Provider-owned admission input. The runtime clones and freezes these values before exposing them to views or policies. */
   readonly settings?: Readonly<Record<string, unknown>>;
 }
+/** Connect two named Blocks in the graph admission input. The declarations at both ends determine whether the relationship conveys ownership or a reference. */
 export interface Edge {
   /** Relationship subject, identified within its semantic owner. */
   readonly from: Ref;
@@ -225,6 +238,7 @@ export interface Delta {
   /** Explicit Property creations, retirements and boundary rebindings. Consumers rebase ordinary surviving ranges from the splice. */
   readonly properties: readonly PropertyChange[];
 }
+/** Request a primitive operation from a Block’s Document writer. Application command providers resolve actions and permissions before using this port. Undo and redo traverse the history shared by all Blocks in the owner. */
 export type Command =
   | {
       /** Selects the writer primitive and therefore the arguments admitted for this request. */
@@ -269,6 +283,7 @@ export type Command =
       /** Selects the writer primitive and therefore the arguments admitted for this request. */
       kind: 'undo' | 'redo';
     };
+/** Identify a structural focus destination that the initiating presentation can restore after replay. */
 export interface FocusBookmark {
   /** Block ID within the originating owner whose occurrence should regain focus. */
   readonly id: string;
@@ -296,6 +311,7 @@ export interface EditOrigin {
   /** Directed native anchor and head after the edit, in UTF-16 gaps within the installed Block text. */
   readonly after?: readonly [number, number];
 }
+/** Report the result of a synchronous writer request to its initiator, including any selection or focus restoration applicable to that occurrence. */
 export interface Receipt {
   /** Optional structural focus destination for the initiating scope, expressed in Block-local scalar gaps. */
   readonly focus?: FocusBookmark;
@@ -306,6 +322,7 @@ export interface Receipt {
   /** Whether the operation installed a change in canonical owner state. */
   readonly changed: boolean;
 }
+/** A snapshot delivered to a Document observer after installation or acknowledgement of a save. */
 export interface OwnerState {
   /** Monotonic owner version observed by this delivery. */
   readonly revision: number;
@@ -333,7 +350,9 @@ export interface Editor {
   read(): string;
   /** Current numeric snapshot. A supplied owner revision must still be current. */
   mark(id: number, expectedRevision?: number): Mark | undefined;
-  /** Resolve exact pre/post images during this target's synchronous delivery. */
+  /** Resolve the before/after image for one ID during this target's synchronous delivery.
+   * The first request indexes all exceptional changes in this delta. Further requests
+   * reuse that index. A noncurrent delta or another target fails the publication check. */
   detail(delta: Delta, id: number): MarkDetail;
   /** Current IDs with either endpoint at this scalar gap. */
   boundaries(gap: number): readonly number[];
@@ -379,6 +398,7 @@ export interface History {
   /** Capture the current history identity. Acknowledge only after verified storage. */
   checkpoint(): () => void;
 }
+/** Inspect the live composition through a read port. Navigation and renderers can depend on these four queries without receiving edit, history or lifetime authority. */
 export interface Topology {
   /** Resolve an active Block reference to its registered type key. */
   type(ref: Ref): string;
@@ -418,6 +438,7 @@ export type RelationshipChange =
       /** Names of the affected roles at this notification’s parent. Each occurrence can update only its subscribed roles. */
       readonly roles: readonly string[];
     };
+/** Propose one indexed change of ownership within a Document. The runtime validates both roles and the destination ancestry before publication. */
 export interface Move {
   /** ID of the existing Block to move within the named owner. */
   child: string;
@@ -445,6 +466,7 @@ export interface Assembly {
     at: number;
   };
 }
+/** Access admitted Blocks and their shared Document writers. The creator owns disposal. Views can borrow narrower topology or editor ports for their own lifetimes. */
 export interface Runtime extends Topology {
   /** Validate the candidate under the owner root and revision. The optional admission
    * callback can refuse before installation. Success produces one history operation and
@@ -474,10 +496,6 @@ export interface Runtime extends Topology {
   ): () => void;
   /** Get the shared Document history for the owner identified by this reference. */
   history(ref: Ref): History;
-  /** Look up the active Block’s registered type key. */
-  type(ref: Ref): string;
-  /** Get the current ordered targets under this active subject and role. */
-  targets(ref: Ref, role: string): readonly Ref[];
   /** Get the text port for an active text-bearing Block. Structural Blocks cannot supply this port. */
   editor(ref: Ref): Editor;
   /** Close resident writers and release graph state. Disposal during admission or publication

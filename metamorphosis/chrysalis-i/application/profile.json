@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Mutable Workspace and Document file profile",
-  "$comment": "Glossary. [Owner](../../ontology/glossary.md#term-owner) — persistent identity of a Workspace or Document. [Block](../../ontology/glossary.md#concept-block) — record local to one owner. [Edge](../../ontology/glossary.md#term-edge) — ordered relationship from a subject to a qualified target. [Placement](../../ontology/glossary.md#term-placement) — an occurrence identified by its client ID and route. [Segment](../../ontology/glossary.md#term-segment) — one extent of a standoff Property anchored in a Text Block. [Range endpoints](../../ontology/glossary.md#term-range-endpoints) — Block-local scalar gaps.",
+  "$comment": "Glossary. [Owner](../../ontology/glossary.md#term-owner) — persistent identity of a Workspace or Document. [Block](../../ontology/glossary.md#concept-block) — identifiable part of an authored composition. Its stored Block record carries the owner-local identity, type and provider payload. [Edge](../../ontology/glossary.md#term-edge) — ordered relationship from a subject to a qualified target. [Placement](../../ontology/glossary.md#term-placement) — an occurrence identified by its client ID and route. [Segment](../../ontology/glossary.md#term-segment) — one extent of a standoff Property anchored in a Text Block. [Range endpoints](../../ontology/glossary.md#term-range-endpoints) — Block-local scalar gaps.",
   "type": "object",
   "additionalProperties": false,
   "required": ["format", "schema", "kind", "owner", "root", "rev", "blocks", "relations"],

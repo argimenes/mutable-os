@@ -22,7 +22,7 @@
 
 # Human legibility qualification
 
-Read and apply the [Human Legibility Engineering Standard](metamorphosis/constitution/human-legibility.md) before modifying implementation, tests, experiments or executable infrastructure. Preserve the reasoning in existing source. When behaviour changes, update its explanation at the same decision site.
+Read and apply the [Human Legibility and Design Assurance standard](metamorphosis/constitution/human-legibility.md) before modifying implementation, tests, experiments or executable infrastructure. Preserve the reasoning in existing source. When behaviour changes, update its explanation at the same decision site.
 
 Give substantive modules, data structures and significant functions contracts an incoming developer can understand before reading their bodies. Name the owner, coordinate space, return value, important side effects and failure boundary. Explain policies, optimisations, workload limits and unknown tuning provenance. Avoid the compressed, context-dependent style called Astra Assembly. Include a human-legibility check and evidence of preserved behaviour and bounded work in each implementation assignment.
 
@@ -31,6 +31,8 @@ Include a Glossary in each human-maintained file. Explain specialised terms brie
 A significant function’s name must identify its action and the object or unit it acts on. Test the name and signature before reading the comment. For example, getOrMaterialiseCell signals a possible allocation, and reconcileCellsAfterTextReplacement identifies a projection update after a committed edit. Keep established SDK entry points compatible and give their internal implementations descriptive names.
 
 Check real callers as well as definitions. Start significant function documentation with what the operation does for its caller. Follow with conditional work, units, effects, lifetime and rationale. Document each nontrivial data member at its declaration, including private state, union branches, SDK descriptors, event and persistence fields. A counter must identify the event and unit it charges, its exclusions, and whether it is cumulative or a current quantity. Verify these statements against the writer of the field.
+
+Apply Design Inspectability and Cumulative Engineering Intelligence at each increment. Use the [consolidated standard](metamorphosis/constitution/human-legibility.md) to examine responsibilities, dependencies, state topology and mutation flow before changing implementation. Document invariants, failure boundaries and meaningful breakpoints at the owning code. Review every signature above six parameters and smaller signatures with broad captures. Maintain foundational passports, compare behaviour and measured work, and record independent findings. Chrysalis I feature work remains frozen until independent review and explicit human acceptance.
 
 ## Glossary
 

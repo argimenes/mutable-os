@@ -23,23 +23,18 @@ function collectionOverviewElements(docs) {
   const collectionByDocument = new Map();
   const nodes = [];
   const edges = [];
-  const appendOverviewNode = (id, label, role, x, y, ink, action) =>
-    nodes.push({
-      data: {
-        id,
-        label,
-        role,
-        ink,
-        action,
-      },
-      position: {
-        x,
-        y,
-      },
-    });
   const root = 'root';
-  appendOverviewNode(root, 'Metamorphosis', 'root', 320, 130, '#e7f4d7', {
-    id: 'metamorphosis/README.md',
+  // Cytoscape keeps navigational metadata separate from the model-space
+  // position. These overview positions are authored layout, in graph units.
+  nodes.push({
+    data: {
+      id: root,
+      label: 'Metamorphosis',
+      role: 'root',
+      ink: '#e7f4d7',
+      action: { id: 'metamorphosis/README.md' },
+    },
+    position: { x: 320, y: 130 },
   });
   const collectionPositions = {
     atlas: [166, 46],
@@ -59,17 +54,16 @@ function collectionOverviewElements(docs) {
     }
     const [x, y] = point;
     const [label] = getCollectionPresentation(group);
-    appendOverviewNode(
-      group,
-      label === 'Architecture Atlas' ? 'Atlas' : label,
-      'branch',
-      x,
-      y,
-      '#b8d9ad',
-      {
-        id: 'group:' + group,
+    nodes.push({
+      data: {
+        id: group,
+        label: label === 'Architecture Atlas' ? 'Atlas' : label,
+        role: 'branch',
+        ink: '#b8d9ad',
+        action: { id: 'group:' + group },
       },
-    );
+      position: { x, y },
+    });
     edges.push({
       data: {
         source: root,
@@ -78,19 +72,23 @@ function collectionOverviewElements(docs) {
       },
     });
     files.forEach((doc, i) => {
-      const a = (2 * Math.PI * i) / files.length + (group.length % 3) * 0.5;
-      const r = 24 + (i % 3) * 12;
-      appendOverviewNode(
-        doc.id,
-        '',
-        'leaf',
-        x + Math.cos(a) * r * 1.3,
-        y + Math.sin(a) * r,
-        '#80ae99',
-        {
+      // Stagger adjacent nodes over three rings. The phase and horizontal
+      // stretch are visual layout choices without a recorded calibration.
+      const angleRadians = (2 * Math.PI * i) / files.length + (group.length % 3) * 0.5;
+      const radius = 24 + (i % 3) * 12;
+      nodes.push({
+        data: {
           id: doc.id,
+          label: '',
+          role: 'leaf',
+          ink: '#80ae99',
+          action: { id: doc.id },
         },
-      );
+        position: {
+          x: x + Math.cos(angleRadians) * radius * 1.3,
+          y: y + Math.sin(angleRadians) * radius,
+        },
+      });
       edges.push({
         data: {
           source: group,
