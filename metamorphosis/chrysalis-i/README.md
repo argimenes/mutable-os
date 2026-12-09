@@ -58,6 +58,10 @@ trial.dispose();
 
 The source audit follows that replace from the public command to the sole writer and the mounted subscriber. It also records which behaviours remain assigned to later increments. [Review guide](REVIEW.md)
 
+## Foundation consolidation review
+
+Root-owned Document history, reversible graph membership, actor-scoped editor ports and synchronous publication have an integrated qualification package. Start with the owner diagram to trace an ordinary or mixed edit. Use the SDK guide to choose the right extension contract. [Consolidation report](../verification/foundational-design-consolidation/report.md) · [SDK guide](SDK-GUIDE.md)
+
 ## Glossary
 
 - [Command](../ontology/glossary.md#term-command) — A request to perform an operation.

@@ -156,6 +156,18 @@ The change published for one accepted revision. It identifies the target Block a
 
 In Chrysalis the number of an accepted owner publication. Undoing an edit advances the revision even when the resulting content matches an earlier checkpoint.
 
+<a id="term-document-authority"></a>
+
+### Document authority
+
+A resident owner’s right to admit and replay changes and its live view of revision, history and dirty state. A Text Block editor addresses a particular member through this authority. An actor lease restricts which operations its holder can invoke.
+
+<a id="term-replay-hold"></a>
+
+### Replay hold
+
+An obligation owned by a reversible membership change to keep a node restorable. Undo and redo transfer an entry between stacks with the same hold. Releasing its last hold permanently closes an inactive editor.
+
 <a id="term-checkpoint"></a>
 
 ### Save checkpoint

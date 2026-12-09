@@ -97,6 +97,10 @@ Integrate this doctrine into the Metamorphosis Engineering Constitution and Arch
 
 No production implementation is authorised.
 
+### Establishing an observable owner revision
+
+For a locally reversible change, identify the first reader that can observe it. Install the affected canonical records, their indexes and modification stamps, the inverse and the owner’s content identity before invoking that reader. An observer can synchronously query other records even when it subscribes to only one Block. Preserve the prepared delta through the documented final observer, then release temporary lookup state on every exit path. Terminal release can itself call user code and needs a defined observation boundary. [Chrysalis mixed-transaction witness](../chrysalis-i/test/owner-transaction.test.mjs)
+
 ## Glossary
 
 - [Nexus](../ontology/glossary.md#term-nexus) — An operation whose simplicity, correctness or cost disproportionately affects surrounding code.

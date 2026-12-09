@@ -94,6 +94,8 @@ Manual Save fixes the exact captured Document generation and destination. Succes
 
 Measure lookups on pointer movement within one slot, work when the target changes, commit latency for large affected structures, retained bytes after exit and unrelated reads during typing. Discovery must fit the interaction budget measured on target hardware. Keep structural integrity synchronous with acceptance. Geometry and decoration follow their existing presentation cadence. [Admission cases](../specifications/relational-contracts.md#admission) · [Structure passport](data-structure-passports.md#ds13)
 
+**Chrysalis implementation of CC01 and CC08, 9 December 2026.** At NP03 the prepared Block replacement and all membership changes have already established their local revision stamps. DS07 has advanced and DS08 can answer whether the new content differs from the saved checkpoint. The earliest Block subscriber can read both ends of an edge. A structural-only change skips Block delivery. At the end of owner notification the writer expires detail before releasing any discarded structural holds. [Owner timeline and adversarial trace](../verification/foundational-design-consolidation/architecture.md)
+
 ### Reviewing a candidate cadence
 
 Trace the event through its consumers. For each consumer, identify the smallest region it needs, the earliest time its inputs exist and the latest time its answer can arrive. Group operations only where these constraints are compatible. Compare the work eliminated with the extra work advanced, memory retained and delay imposed on the first reader. A single direct operation can satisfy a cadence. Add a passport when the choice of timing or shared work materially changes a guarantee or cost.

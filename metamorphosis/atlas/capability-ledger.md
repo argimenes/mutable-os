@@ -28,6 +28,10 @@ status: initial-register
 
 For an I9 tool, cite the rows its workflow actually consumes. Add a row only when a concrete caller exposes a distinct reusable responsibility. Record any workaround attempted, the missing public guarantee and the replacement-provider result at the relevant row.
 
+## Foundational revision under review
+
+A Document authority is available from any active member of its owner, including a structural root with no editable children. A provider may introduce its first Text Block through existing registered roles. A consumer can use owner replay and a manual storage binding after its last Text Block retires. The independent semantic entry and actor-scoped application entry exercise different permissions. The following fixtures cover both sides. [Headless topology](../chrysalis-i/test/document-graph.test.mjs) · [Application persistence and denied grants](../chrysalis-i/test/application-authority.test.mjs)
+
 ## Glossary
 
 - [Portal](../ontology/glossary.md#concept-portal) — Material providing access to another target such as a block, section or passage.

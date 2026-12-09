@@ -14,5 +14,5 @@ The baseline's algorithm passports and file-by-file source examinations remain a
 
 ## Glossary
 
-- [Publication](../../ontology/glossary.md#term-publication) is the synchronous observation of an installed owner change.
-- [State topology](../../ontology/glossary.md#term-state-topology) identifies which state must agree before that observation.
+- [Publication](../../ontology/glossary.md#term-publication) — The synchronous observation of an installed owner change.
+- [State topology](../../ontology/glossary.md#term-state-topology) — Which state must agree before that observation.

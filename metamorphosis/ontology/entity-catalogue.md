@@ -95,6 +95,8 @@ Owns authored composition independently of the hosting application. Open, edit, 
 
 informational / temporal · [Map](resource-model.md#containment) · [Contract / lifecycle](identity-lifecycle.md) · [DIR-002](../constitution/design-intents.md#dir-002) · [Related ADR](../decisions/register.md#adr-002) · [Maturity and verification](../progress/entity-coverage.md#document) · [Question](../progress/open-questions.md#q1) · [A24](../archaeology/reference-anchors/INDEX.md#a24)
 
+**Chrysalis implementation witness for DOC.** Root admission creates the owner authority, including a Document whose registered children offer no text capability. It survives withdrawal of its first text editor and can still checkpoint and replay structural history. [Owner contract](../verification/foundational-design-consolidation/architecture.md)
+
 <a id="block"></a>
 ### BLOCK · Block
 

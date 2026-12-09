@@ -20,6 +20,8 @@ Check real callers as well as definitions. Start significant function documentat
 
 Apply Design Inspectability and Cumulative Engineering Intelligence at each increment. Use the [consolidated standard](constitution/human-legibility.md) to examine responsibilities, dependencies, state topology and mutation flow before changing implementation. Document invariants, failure boundaries and meaningful breakpoints at the owning code. Review every signature above six parameters and smaller signatures with broad captures. Maintain foundational passports, compare behaviour and measured work, and record independent findings. Chrysalis I feature work remains frozen until independent review and explicit human acceptance.
 
+When changing a Chrysalis mutation, inspect the earliest observer, the last legal synchronous detail lookup, and terminal resource callbacks. Exercise a structural-only owner and a replay-retained editor when their lifetimes are affected. Maintain the actor port’s explicit allow-list and run the implementation type check plus the independent package consumer. [Consolidation contract](verification/foundational-design-consolidation/architecture.md)
+
 ## Glossary
 
 - [Qualification](ontology/glossary.md#term-qualification) — Checks and evidence used to judge whether the stated requirements were met.

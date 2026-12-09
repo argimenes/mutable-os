@@ -108,6 +108,10 @@ The Contract Refinement brief §3 approves a Cell-free headless Text Block with 
 
 On 8 December 2026 the architect recorded I1, I1-C and I1-D as complete and authorised roadmap, methodology and requirements reallocation. Development Through Architectural Leverage and Bilateral Contract Qualification govern selection and acceptance of subsequent capabilities. The architect subsequently approved the roadmap and brief and authorised I2 construction. Human application evaluation and independent source review remain the I2 acceptance gate. [I2 delivery](../chrysalis-i/I2.md) I7–I9 retain provisional sequencing. [Policy](../constitution/architectural-leverage.md) · [Roadmap and decisions](../specifications/chrysalis-i/roadmap.md) · [I2 brief](../specifications/chrysalis-i/i2-brief.md)
 
+### Foundational consolidation · implemented candidate, 9 December 2026
+
+The architect authorised design changes and correction of DF01/DF02 while retaining the human acceptance gate. DOC now owns its writer from root admission. NP03 establishes text, membership, stamps, journal and content identity before publishing. Inactive members remain restorable only while their history entries retain them. Application storage consumes the graph’s committed metadata and keeps its own durable acknowledgement. A restricted actor port explicitly grants each operation. The implementation rationale and rejected alternatives are recorded with the revision and executable witnesses. [Decisions and boundary changes](../verification/foundational-design-consolidation/decisions.md)
+
 ## Glossary
 
 - [Character / Cell / SPAN](../ontology/glossary.md#concept-character) — A character in authored text, its working Cell identity, or its mounted DOM representation, according to the layer.

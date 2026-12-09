@@ -59,7 +59,7 @@ export interface CommandState extends Pick<Topology, 'parent' | 'targets' | 'typ
   movable(ref: Ref, role: string): boolean;
   /** Get the scalar length of the target editor. A non-text target refuses this query. */
   length(): number;
-  /** Read the half-open scalar interval from the context’s selected editor,; a target without text refuses this query. */
+  /** Read the half-open scalar interval from the context’s selected editor. A target without text refuses this query. */
   readRange(start: number, end: number): string;
   /** Get current Property images overlapping the scalar interval in the context’s selected editor. */
   intersect(start: number, end: number): ReturnType<Editor['intersect']>;

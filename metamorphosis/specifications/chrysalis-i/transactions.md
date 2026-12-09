@@ -142,6 +142,10 @@ New owners start with an explicit baseline. Save, reconstruction, mount, queries
 
 An accepted transaction installs the target text, Property consequences and history before delivering the immutable delta to the target Block. Owner revision subscribers observe every accepted change across siblings. Dirty subscribers observe transitions. The owner stays live throughout publication. A runtime disposal request while any writer is busy rejects atomically and can be retried after dispatch. A throwing observer is detached and reported, and remaining eligible observers continue. An affected mounted occurrence releases its leases and exposes a stale status until dismissal or remount. Synchronous derived projections may consult the target’s publishing delta for read-after-commit consistency. The Cell materialisation remembers the owner revision of the last accepted target Delta it applied. A read during publication catches up before raising a page. Its later callback skips that same revision. Sibling edits do not advance the local text representation. [Cell implementation](../../chrysalis-i/core/cells.ts) · [I1-D qualification](../../chrysalis-i/DELTA-AND-ANCHORAGE.md)
 
+### Implemented local protocol · 9 December 2026
+
+The trial implements one active owner guard for replacement, annotation, assembly, movement and replay. It offers `documentAuthority(ref)` to headless callers and keeps editor dispatch for Block-targeted work and occurrence-specific replay. All touched metadata is readable during the first callback. A receipt follows synchronous notification. Owner or listener closure has its own terminal semantics. The broader command, identity and multi-owner models above retain their stated roadmap status. [Protocol and failure boundaries](../../verification/foundational-design-consolidation/architecture.md)
+
 ## Glossary
 
 - [Text splice](../../ontology/glossary.md#term-splice) — One replacement described by its starting gap, the removed text and the inserted text.

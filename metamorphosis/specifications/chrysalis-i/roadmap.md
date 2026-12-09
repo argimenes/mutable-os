@@ -62,6 +62,10 @@ At each exit, trace one native and one independent caller through public admissi
 
 Future presentation qualification includes circular and polygonal areas, text around irregular objects, multiple columns, alternative writing directions and rotated or transformed surfaces. I3 resolves navigation through registered relationships. Physical geometry and visual-line adapters can evolve independently.
 
+### Gate after I4 · 9 December 2026
+
+Foundation consolidation requalifies the one-owner transaction, actor lease, projection and provider contracts before I5. The next feature increment requires independent architectural qualification and explicit human acceptance. I5–I9 remain future consumers. [Consolidation package](../../verification/foundational-design-consolidation/report.md)
+
 ## Glossary
 
 - [Portal](../../ontology/glossary.md#concept-portal) — Material providing access to another target such as a block, section or passage.
