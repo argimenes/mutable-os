@@ -11,6 +11,7 @@
  * [Panel frame](../../ontology/glossary.md#term-panel-frame) — active mode controlling a popup.
  * [Candidate lifetime](../../ontology/glossary.md#term-candidate-lifetime) — validity of a lookup result through commit.
  */
+import { openLookupResultMenu } from './lookup-result-menu.mjs';
 import { installMockLookups } from './mock-lookups.mjs';
 import {
   inputGateway as createScopedInputGateway,
@@ -393,35 +394,10 @@ export function interactionLab(notice) {
       if (!row || !matchInvocation) {
         return;
       }
-      // A result menu may remain visible while the query changes. Keep its
-      // original invocation and candidate lifetime together through acceptance.
-      const captured = matchInvocation;
-      const candidateLifetime = resultLifetime;
-      const section = document.createElement('div');
-      section.setAttribute('role', 'menu');
-      const menu = { accept: () => section.querySelector('button:not(:disabled)')?.click() };
-      for (const cmd of captured.discover({ modality: 'tool-menu' })) {
-        const button = document.createElement('button');
-        button.textContent = cmd.title;
-        button.disabled = cmd.status !== 'available';
-        button.onclick = () => {
-          try {
-            captured.invoke(cmd.key, { type: row.type }, undefined, candidateLifetime);
-          } catch (error) {
-            setMessage(error.message);
-          }
-          menu.close();
-        };
-        section.append(button);
-      }
-      element.append(section);
-      menu.close = gateway.enter(panel, 'result-menu', menu, (reason) => {
-        section.remove();
-        if (reason !== 'parent closed') {
-          field.focus();
-        }
-      });
-      section.querySelector('button')?.focus();
+      openLookupResultMenu(
+        { element, field, scope: panel, gateway, report: setMessage },
+        { invocation: matchInvocation, lifetime: resultLifetime, type: row.type },
+      );
     };
     /** A second slash in the empty command field commits one literal slash at the captured gap. */
     panel.literal = () => {
