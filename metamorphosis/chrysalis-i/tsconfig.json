@@ -18,6 +18,7 @@
     "allowImportingTsExtensions": true,
     "strict": true,
     "allowJs": true,
+    "resolveJsonModule": true,
     // Type checking produces no runtime artefacts. The desktop bundle is built separately.
     "noEmit": true,
     "skipLibCheck": true,
@@ -30,8 +31,7 @@
     "extensions/*.ts",
     "html/*.ts",
     "application/*.mts",
-    "application/applications.mjs",
-    "application/invocation.mjs",
+    "application/storage.mjs",
     "host/*.mts",
     "test/i2-sdk.compile.mts"
   ]

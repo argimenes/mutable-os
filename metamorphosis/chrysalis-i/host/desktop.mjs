@@ -39,30 +39,10 @@ import {
   installEditorApplication,
 } from '@metamorphosis/chrysalis-i1/application';
 
+import { createFolderTransport } from './folder-transport.mts';
+
 let sessionToken;
-/** Call the bound local storage endpoint. Losing the connection during replacement is
- * uncertain because the host may already have installed the bytes. */
-async function requestFolderOperation(operation, data) {
-  let response;
-  try {
-    response = await fetch('/' + operation, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'X-Chrysalis-Session': sessionToken },
-      body: JSON.stringify(data),
-    });
-  } catch (e) {
-    throw Object.assign(e, { code: operation === 'replace' ? 'uncertain' : 'offline' });
-  }
-  const result = await response.json();
-  if (!response.ok) {
-    throw Object.assign(Error(result.error), { code: result.code });
-  }
-  return result;
-}
-const storage = {
-  read: (key) => requestFolderOperation('read', { key }),
-  replace: (key, expected, bytes) => requestFolderOperation('replace', { key, expected, bytes }),
-};
+const storage = createFolderTransport(() => sessionToken);
 const root = document.getElementById('app');
 
 /** Compose registries and enabled features, open the manual-save Workspace, then restore
@@ -234,7 +214,6 @@ async function mountDesktop(config) {
         session.mount(windowView.content, lease.root);
       }
       windowView.releaseDirty = lease
-        .editor(lease.first)
         .subscribeOwner('dirty', (s) => windowView.setDirty(s.dirty));
       windowView.setDirty(lease.dirty);
       windowView.lease = lease;

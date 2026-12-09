@@ -1,4 +1,3 @@
-// @ts-check
 /**
  * Connect application definitions to resident Documents and presentation providers. A
  * definition may serve many session IDs. Each started session owns a lease, and each mount
@@ -9,17 +8,20 @@
  * [Session](../../ontology/glossary.md#term-session) — running application ID bound to one resource lease.
  * [Mount](../../ontology/glossary.md#term-mount) — one presentation attached to a host surface.
  */
-import { refusal } from './commands.mjs';
+import type {
+  Applications,
+  ApplicationSession,
+  Resolver,
+  Resource,
+} from './resource-contracts.mts';
+import type { Ref } from '../sdk.ts';
+import { refusal } from './commands.mts';
 
 /** Create a definition registry with independent per-start resource and mount lifetimes.
- * @template H
- * @returns {import('./index.mjs').Applications<H>}
  */
-export function applicationRegistry() {
-  /** @type {Map<string, Parameters<import('./index.mjs').Applications<H>['register']>[1]>} */
-  const startersByKey = new Map();
-  /** @type {import('./index.mjs').Applications<H>} */
-  const registry = {
+export function applicationRegistry<H>(): Applications<H> {
+  const startersByKey = new Map<string, Parameters<Applications<H>['register']>[1]>();
+  const registry: Applications<H> = {
     /** Register the starter under a unique, nonempty application definition key. Multiple runtime
      * sessions may start from a single registration. */
     register(key, start) {
@@ -48,8 +50,7 @@ export function applicationRegistry() {
         ...config,
         applicationId,
       });
-      /** @type {import('./index.mjs').ApplicationSession<H>} */
-      const session = {
+      const session: ApplicationSession<H> = {
         id: applicationId,
         definition: key,
         resource,
@@ -93,8 +94,12 @@ export function applicationRegistry() {
 
 /** Register the editor starter. Creation seeds a new Document; opening borrows an existing
  * resource, with both paths presenting the resolved target through the supplied host.
- * @type {typeof import('./index.mjs').installEditorApplication} */
-export function installEditorApplication(applications, resolver, views) {
+ */
+export function installEditorApplication<H>(
+  applications: Applications<H>,
+  resolver: Resolver,
+  views: { mount(resource: Resource, ref: Ref, surface: H): () => void },
+) {
   applications.register('core/editor@1', async ({ key, create, applicationId, ...options }) => ({
     resource: await (create ? resolver.create(key, options) : resolver.open(key, options)),
     present: (resource, target, surface) => views.mount(resource, target, surface),

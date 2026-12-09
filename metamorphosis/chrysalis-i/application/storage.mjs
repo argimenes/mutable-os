@@ -1,3 +1,4 @@
+// @ts-check
 /**
  * Provide the filename and replacement contracts shared by memory and folder storage. A
  * binding remembers the last acknowledged token for a filename. Explicit saves queue in
@@ -11,6 +12,7 @@
  */
 /** Validate a relative .ink or .json binding. Reject empty components, traversal, drive
  * separators and control characters before handing a key to a provider. */
+/** @param {string} key */
 export function fileKey(key) {
   if (
     typeof key !== 'string' ||
@@ -22,6 +24,7 @@ export function fileKey(key) {
   return key;
 }
 /** Create a provider failure whose code distinguishes a conflict, an uncertain installation or another storage refusal. */
+/** @param {string} code @param {string} message */
 export function storageError(code, message) {
   return Object.assign(new Error(message), { code });
 }
@@ -29,8 +32,10 @@ export function storageError(code, message) {
 /** Return a per-key scheduler. Give the caller the original result, but retain a settled
  * tail so a failed operation cannot strand future saves or delete a newer queue entry. */
 export function bindingQueue() {
+  /** @type {Map<string, Promise<unknown>>} Settled writer tails by filename. */
   const tailByKey = new Map();
-  return (key, work) => {
+  /** @template T @param {string} key @param {() => Promise<T>} work */
+  return function enqueueBindingWork(key, work) {
     const queuedResult = (tailByKey.get(key) ?? Promise.resolve()).then(work);
     const settledTail = queuedResult.catch(() => {});
     tailByKey.set(key, settledTail);
@@ -44,13 +49,16 @@ export function bindingQueue() {
 }
 /** Bind one key to its current token (null means absence). The acknowledgement covers the
  * captured bytes even when newer edits arrive before I/O completes. */
+/** @param {import('./resource-contracts.mts').StorageProvider} storage @param {string} key @param {string|null} initialToken */
 export function boundFile(storage, key, initialToken) {
   const enqueueBoundWrite = bindingQueue();
   let token = initialToken;
+  /** @type {{bytes:string, acknowledge:()=>void}|undefined} Last replacement awaiting read-back. */
   let unconfirmedWrite;
   /** Read back a possibly installed replacement. Exact bytes acknowledge its checkpoint, an
    * unrelated token signals conflict, and the original token lets the caller retry. */
-  async function reconcileUnconfirmedReplacement() {
+  /** @param {{bytes:string, acknowledge:()=>void}} pendingWrite */
+  async function reconcileUnconfirmedReplacement(pendingWrite) {
     let storedRecord;
     try {
       storedRecord = await storage.read(key);
@@ -60,7 +68,6 @@ export function boundFile(storage, key, initialToken) {
         'Read-back unavailable. Retry Save to verify the previous replacement.',
       );
     }
-    const pendingWrite = unconfirmedWrite;
     if (storedRecord?.bytes === pendingWrite.bytes) {
       token = storedRecord.token;
       unconfirmedWrite = undefined;
@@ -78,16 +85,22 @@ export function boundFile(storage, key, initialToken) {
     },
     /** Serialize save attempts and reconcile any earlier uncertain write before replacing the
      * file. Ordinary provider failures propagate without advancing the checkpoint. */
+    /** @param {string} bytes @param {()=>void} acknowledge */
     write(bytes, acknowledge) {
       return enqueueBoundWrite(key, async () => {
         if (unconfirmedWrite) {
-          await reconcileUnconfirmedReplacement();
+          await reconcileUnconfirmedReplacement(unconfirmedWrite);
         }
         let result;
         try {
           result = await storage.replace(key, token, bytes);
         } catch (error) {
-          if (error.code !== 'uncertain') {
+          if (
+            !error ||
+            typeof error !== 'object' ||
+            !('code' in error) ||
+            error.code !== 'uncertain'
+          ) {
             throw error;
           }
           unconfirmedWrite = {
@@ -96,7 +109,7 @@ export function boundFile(storage, key, initialToken) {
             /** Checkpoint captured with these bytes; invoke only if read-back matches. */
             acknowledge,
           };
-          const checked = await reconcileUnconfirmedReplacement();
+          const checked = await reconcileUnconfirmedReplacement(unconfirmedWrite);
           if (checked) {
             return checked;
           }
@@ -112,7 +125,10 @@ export function boundFile(storage, key, initialToken) {
 /** Create an isolated provider with monotonically allocated string tokens. Optional stage
  * hooks expose the same conflict and lost-acknowledgement boundaries used in storage
  * qualification. */
+/** @param {(stage:'read'|'flush'|'replace'|'ack',key:string)=>void|Promise<void>} [atStage]
+ * @returns {import('./resource-contracts.mts').StorageProvider} */
 export function memoryStorage(atStage = async () => {}) {
+  /** @type {Map<string, import('./resource-contracts.mts').StoredFile>} */
   const files = new Map();
   const enqueueFileReplacement = bindingQueue();
   let token = 0;

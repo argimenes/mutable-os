@@ -82,7 +82,7 @@ export function contributeMenu(commands: CommandRegistry, resource: Resource, si
   // independent contributions.
   const menuInvocation = captureInvocation(
     resource,
-    resource.first,
+    resource.target,
     { anchor: 0, head: 0 },
     signal,
   );

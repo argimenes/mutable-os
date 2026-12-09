@@ -10,21 +10,24 @@
  * [Reference edge](../../ontology/glossary.md#term-reference-edge) — link that need not confer ownership.
  * [Order](../../ontology/glossary.md#term-order) — sibling position within a subject and role.
  */
-import Ajv from 'ajv/dist/2020.js';
+import { Ajv2020 } from 'ajv/dist/2020.js';
+import type { DocumentFile, WorkspaceFile, WireBlock, WireRelation } from './wire.mts';
 import { visit } from 'jsonc-parser';
 import schema from './profile.json' with { type: 'json' };
 
-const validateProfile = new Ajv({ strict: false }).compile(schema);
+const validateProfile = new Ajv2020({ strict: false }).compile<DocumentFile | WorkspaceFile>(
+  schema,
+);
 /** Reject an unadmitted wire record with the supplied diagnostic when its invariant fails. */
-export function requireValue(condition, reason) {
+export function requireValue(condition: unknown, reason: string): asserts condition {
   if (!condition) {
     throw Error(reason);
   }
 }
 /** Index admitted records by identity or order, rejecting collisions instead of silently
  * replacing an earlier record. */
-export function indexBy(items, key) {
-  const map = new Map();
+export function indexBy<T, K>(items: readonly T[], key: (item: T) => K): Map<K, T> {
+  const map = new Map<K, T>();
   for (const item of items) {
     const id = key(item);
     requireValue(!map.has(id), 'Duplicate identity or order: ' + id);
@@ -36,7 +39,7 @@ export function indexBy(items, key) {
 // This catches precision loss even inside an opaque extension value.
 /** Normalise decimal spelling without rounding the significand. Removing leading/trailing
  * zeros and shifting the decimal exponent makes 1.230e1 comparable to 12.3. */
-function normaliseDecimalForComparison(text) {
+function normaliseDecimalForComparison(text: string) {
   const [mantissa, power = '0'] = text.toLowerCase().split('e');
   const [whole, fraction = ''] = mantissa.replace('-', '').split('.');
   const digits = (whole + fraction).replace(/^0+/, '');
@@ -53,14 +56,14 @@ function normaliseDecimalForComparison(text) {
 }
 /** Reject lexical information the parsed object can no longer reveal: repeated keys
  * and numeric spellings that would change value on a round trip through a JS number. */
-function requireLosslessJson(bytes) {
-  const objectKeyStack = [];
+function requireLosslessJson(bytes: string) {
+  const objectKeyStack: Set<string>[] = [];
   visit(bytes, {
     onObjectBegin() {
       objectKeyStack.push(new Set());
     },
     onObjectProperty(key) {
-      const keys = objectKeyStack.at(-1);
+      const keys = objectKeyStack.at(-1)!;
       requireValue(!keys.has(key), 'Duplicate JSON field: ' + key);
       keys.add(key);
     },
@@ -89,20 +92,33 @@ function requireLosslessJson(bytes) {
 /** Parse and verify a complete Document or Workspace at cold admission. Return its original
  * payload records on success. Invalid schema, duplicate fields or identities, lossy
  * numbers and broken ownership throw. */
-export function parseFile(bytes, kind) {
-  const fileRecord = JSON.parse(bytes);
+export function parseFile(bytes: string, kind: 'document'): DocumentFile;
+export function parseFile(bytes: string, kind: 'workspace'): WorkspaceFile;
+export function parseFile(bytes: string, kind: 'document' | 'workspace') {
+  const fileRecord: unknown = JSON.parse(bytes);
   requireLosslessJson(bytes);
-  requireValue(fileRecord?.schema === 1, 'Unsupported Mutable JSON version');
+  requireValue(
+    fileRecord &&
+      typeof fileRecord === 'object' &&
+      'schema' in fileRecord &&
+      fileRecord.schema === 1,
+    'Unsupported Mutable JSON version',
+  );
   requireValue(
     validateProfile(fileRecord),
     'Invalid Mutable JSON: ' + JSON.stringify(validateProfile.errors),
   );
   requireValue(fileRecord.kind === kind, 'Expected a ' + kind);
-  const blocks = indexBy(fileRecord.blocks, (block) => block.id);
+  const blocks = indexBy(fileRecord.blocks, (block) => {
+    // A Block's durable revision records an event in this owner's past. A future
+    // floor could hide later live edits until the owner happened to catch up.
+    requireValue(block.rev <= fileRecord.rev, 'Block revision exceeds owner revision');
+    return block.id;
+  });
   requireValue(blocks.get(fileRecord.root)?.type === 'core/' + kind + '@1', 'Invalid root');
   indexBy(fileRecord.relations, (edge) => edge.id);
   indexBy(fileRecord.relations, (edge) => JSON.stringify([edge.subject, edge.role, edge.order]));
-  const parentByChild = new Map();
+  const parentByChild = new Map<string, string>();
   for (const edge of fileRecord.relations) {
     requireValue(blocks.has(edge.subject), 'Unknown subject');
     if (edge.object.owner === fileRecord.owner) {
@@ -122,27 +138,41 @@ export function parseFile(bytes, kind) {
    * cycle. */
   const connectedToRoot = new Set([fileRecord.root]);
   for (const block of blocks.values()) {
-    const path = new Set();
+    const path = new Set<string>();
     let id = block.id;
     while (!connectedToRoot.has(id)) {
       requireValue(parentByChild.has(id) && !path.has(id), 'Disconnected or cyclic ownership');
       path.add(id);
-      id = parentByChild.get(id);
+      id = parentByChild.get(id)!;
     }
     for (const item of path) {
       connectedToRoot.add(item);
     }
-    indexBy(block.properties, (property) => property.id);
+    indexBy(block.properties, (property) => {
+      requireValue(
+        property && typeof property === 'object' && 'id' in property,
+        'Invalid Block property',
+      );
+      return property.id;
+    });
   }
   return fileRecord;
 }
 /** Construct a new wire Block at revision zero with the supplied provider data and an empty attached-Property list. */
-export function makeBlock(id, type, data = {}) {
+export function makeBlock(id: string, type: string, data: Record<string, unknown> = {}): WireBlock {
   return { id, type, rev: 0, data, properties: [] };
 }
 /** Construct a relationship in wire form. A short role is a core role, while namespaced
  * spellings pass through unchanged. */
-export function relation(id, kind, role, subject, owner, target, order = 0) {
+export function relation(
+  id: string,
+  kind: WireRelation['kind'],
+  role: string,
+  subject: string,
+  owner: string,
+  target: string,
+  order = 0,
+): WireRelation {
   return {
     id,
     kind,
@@ -154,7 +184,7 @@ export function relation(id, kind, role, subject, owner, target, order = 0) {
 }
 /** Seed a Document with one editable Text Block and its owned content edge. The caller
  * chooses when to persist it. */
-export function newDocument(owner = crypto.randomUUID(), text = '') {
+export function newDocument(owner: string = crypto.randomUUID(), text = ''): DocumentFile {
   return {
     format: 'mutable.chrysalis',
     schema: 1,

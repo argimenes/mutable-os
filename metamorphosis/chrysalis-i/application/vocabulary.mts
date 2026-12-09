@@ -9,15 +9,20 @@
  * [Alias](../../ontology/glossary.md#term-alias) — searchable alternate name for a command.
  * [Relation](../../ontology/glossary.md#term-relation) — typed link to another registered command.
  */
+import type { DiscoveryQuery, Vocabulary } from './command-contracts.mts';
+
+type Contribution = Vocabulary & { owner: string };
 // Descriptive contributions are separate from executable definitions. Removing a
 // definition also invalidates every contribution to that registration.
-export function vocabulary(definitions) {
-  const contributionsByKey = new Map();
-  const keysByModality = new Map();
+export function vocabulary<C extends { descriptor: { title: string } }>(
+  definitions: ReadonlyMap<string, C>,
+) {
+  const contributionsByKey = new Map<string, Set<Contribution>>();
+  const keysByModality = new Map<string, Set<string>>();
   /** Validate and clone the contribution before indexing it. The returned withdrawal affects
    * this contribution alone, and only removes modality exposure when its last contributor
    * leaves. */
-  function contribute(owner, key, fields) {
+  function contribute(owner: string, key: string, fields: Vocabulary) {
     if (!owner || !definitions.has(key)) {
       throw Error('Unknown command or contributor');
     }
@@ -26,8 +31,8 @@ export function vocabulary(definitions) {
         throw Error('Unsupported descriptive metadata');
       }
     }
-    const record = structuredClone(fields);
-    for (const [field, fieldValues] of Object.entries(record)) {
+    const detached = structuredClone(fields);
+    for (const [field, fieldValues] of Object.entries(detached)) {
       if (
         !Array.isArray(fieldValues) ||
         !fieldValues.every((v) =>
@@ -41,12 +46,12 @@ export function vocabulary(definitions) {
         throw Error('Invalid vocabulary contribution');
       }
     }
-    record.owner = owner;
-    const records = contributionsByKey.get(key) ?? new Set();
+    const record: Contribution = { ...detached, owner };
+    const records = contributionsByKey.get(key) ?? new Set<Contribution>();
     contributionsByKey.set(key, records);
     records.add(record);
     for (const mode of record.modalities ?? []) {
-      const keys = keysByModality.get(mode) ?? new Set();
+      const keys = keysByModality.get(mode) ?? new Set<string>();
       keys.add(key);
       keysByModality.set(mode, keys);
     }
@@ -62,7 +67,7 @@ export function vocabulary(definitions) {
     };
   }
   /** Forget all descriptive records and modality memberships for a withdrawn command key. */
-  function remove(key) {
+  function remove(key: string) {
     contributionsByKey.delete(key);
     for (const keys of keysByModality.values()) {
       keys.delete(key);
@@ -70,9 +75,9 @@ export function vocabulary(definitions) {
   }
   /** Merge currently contributed fields. Drop relationships whose target command has
    * disappeared before returning detached relation descriptions. */
-  function collectCommandMetadata(key) {
+  function collectCommandMetadata(key: string) {
     const records = [...(contributionsByKey.get(key) ?? [])];
-    const fieldValues = (field) => [
+    const fieldValues = (field: 'aliases' | 'tags' | 'categories') => [
       ...new Set(records.flatMap((contribution) => contribution[field] ?? [])),
     ];
     return {
@@ -81,13 +86,22 @@ export function vocabulary(definitions) {
       categories: fieldValues('categories'),
       tags: fieldValues('tags'),
       relations: structuredClone(
-        fieldValues('relations').filter((contribution) => definitions.has(contribution.key)),
+        [...new Set(records.flatMap((record) => record.relations ?? []))].filter((contribution) =>
+          definitions.has(contribution.key),
+        ),
       ),
     };
   }
   /** Start with the modality index when supplied. Apply the query to command keys, titles and
    * aliases after tag, category and relationship filtering. */
-  function entries({ modality, query = '', tag, category, related, sharesTags } = {}) {
+  function entries({
+    modality,
+    query = '',
+    tag,
+    category,
+    related,
+    sharesTags,
+  }: DiscoveryQuery = {}) {
     const keys = modality ? (keysByModality.get(modality) ?? []) : definitions.keys();
     const term = query.trim().toLowerCase();
     const tags = sharesTags && collectCommandMetadata(sharesTags).tags;
@@ -98,7 +112,7 @@ export function vocabulary(definitions) {
       );
     const result = [];
     for (const key of keys) {
-      const command = definitions.get(key);
+      const command = definitions.get(key)!;
       const description = collectCommandMetadata(key);
       if (
         (tag && !description.tags.includes(tag)) ||

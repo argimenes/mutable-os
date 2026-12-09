@@ -1,4 +1,3 @@
-// @ts-check
 /**
  * Capture the source of a menu, keyboard command or semantic lookup at invocation time. A
  * capture borrows an occurrence lifetime and lease, owns a detached selection and retains
@@ -10,11 +9,14 @@
  * [Directed selection](../../ontology/glossary.md#concept-selection) — anchor and head scalar gaps in the target Block.
  * [Preparation lifetime](../../ontology/glossary.md#term-preparation-lifetime) — optional expiry of a lookup result.
  */
+import type { Resource } from './resource-contracts.mts';
+import type { DiscoveryQuery, InvocationInput } from './command-contracts.mts';
+import type { EditOrigin, Ref } from '../sdk.ts';
 // The resource and mount are deliberately captured separately. Every consumer
 // uses the same revision, directed logical selection, and admission path.
 /** Freeze the detached command input and its descendants so providers cannot change what the user selected.
- * @template T @param {T} value @returns {T} */
-function freezeDetachedInputTree(value) {
+ */
+function freezeDetachedInputTree<T>(value: T): T {
   if (value && typeof value === 'object') {
     for (const child of Object.values(value)) {
       freezeDetachedInputTree(child);
@@ -25,8 +27,13 @@ function freezeDetachedInputTree(value) {
 }
 /** Freeze a detached source selection and version. Discovery and dispatch both expire when
  * the occurrence closes or the owner changes.
- * @type {typeof import('./index.mjs').captureInvocation} */
-export const captureInvocation = function (resource, target, input, signal) {
+ */
+export function captureInvocation(
+  resource: Resource,
+  target: Ref,
+  input: InvocationInput,
+  signal: AbortSignal,
+) {
   const expected = { epoch: resource.epoch, revision: resource.revision };
   const targetRef = Object.freeze({ ...target });
   const capturedInput = freezeDetachedInputTree(structuredClone(input));
@@ -40,17 +47,16 @@ export const captureInvocation = function (resource, target, input, signal) {
       throw Error('Source changed. Reopen the interaction.');
     }
   }
-  /** @type {ReturnType<typeof captureInvocation>} */
   const captured = {
     ref: targetRef,
     expected: Object.freeze(expected),
-    discover(filters) {
+    discover(filters?: DiscoveryQuery) {
       requireCurrentSource();
       return resource.discover(targetRef, filters, capturedInput);
     },
     /** Execute a command for the captured target, input and owner version. An optional preparation signal expires asynchronous tool results.
      * Repeat the same check at writer admission to catch expiry during provider callbacks. */
-    invoke(key, args = {}, origin, preparation) {
+    invoke(key: string, args: object = {}, origin?: EditOrigin, preparation?: AbortSignal) {
       /** Combine invocation lifetime with optional provider-result lifetime and pass the same
        * check to the writer boundary. */
       function requireCurrentPreparation() {
@@ -70,4 +76,4 @@ export const captureInvocation = function (resource, target, input, signal) {
     },
   };
   return Object.freeze(captured);
-};
+}

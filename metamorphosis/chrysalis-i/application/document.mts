@@ -11,22 +11,47 @@
  * [Membership](../../ontology/glossary.md#term-ownership-membership) — owned edge placing a child in a parent role.
  * [Checkpoint](../../ontology/glossary.md#term-checkpoint) — acknowledgement bound to captured content.
  */
+import type { Block, DocumentAuthority, Mark, Ref, Registry, Runtime } from '../sdk.ts';
+import type { DocumentFile, WireProperty, WireRelation } from './wire.mts';
 import { createRuntime } from '../index.ts';
 import {
   indexBy as indexUniqueRecords,
   requireValue,
   makeBlock,
   relation as createWireRelation,
-} from './profile.mjs';
+} from './profile.mts';
 
 // Wire identifiers are arbitrary strings. Session handles are positive integers.
 // Preserve the original strings and payload when the corresponding mark survives.
+/** One admitted Document. The resolver drops the wire adapter on eviction so a closed
+ * lease retained by its caller cannot keep the original file and mark payloads alive. */
+export interface ResidentDocument {
+  /** Owner-qualified topology and text ports, disposed on final eviction. */
+  runtime: Runtime;
+  /** Stable writer port independent of active text membership. */
+  authority: DocumentAuthority;
+  /** Persistent semantic Document ID. */
+  owner: string;
+  /** Owner-local root Block ID. */
+  root: string;
+  /** Optional initial text suggestion for presentation. */
+  first?: Ref;
+  /** Load identity renewed on reopening. */
+  epoch: string;
+  /** Resident-only access to the original wire template for routes and manual snapshots. */
+  wire?: {
+    /** Current edge for a surviving authored or generated membership. */
+    route(id: string): WireRelation | undefined;
+    /** Capture the version, complete bytes and matching save acknowledgement together. */
+    capture(): { revision: number; bytes: string; acknowledge: () => void };
+  };
+}
 /** Assign a unique numeric session handle to each wire ID. Reserve canonical positive numeric suffixes (for example p7) first. Assign remaining
  * wire IDs unused positive handles so arbitrary authored IDs can coexist with runtime
  * allocations. */
-function allocateSessionHandles(keys, prefix) {
-  const ids = new Map();
-  const used = new Set();
+function allocateSessionHandles(keys: string[], prefix: string) {
+  const ids = new Map<string, number>();
+  const used = new Set<number>();
   for (const key of keys) {
     const number = Number(key.slice(1));
     if (Number.isSafeInteger(number) && number > 0 && key === prefix + number) {
@@ -46,14 +71,14 @@ function allocateSessionHandles(keys, prefix) {
   }
   return ids;
 }
-const decodeWireRoleName = (wire) => wire.replace(/^core\/(.+)@1$/, '$1');
+const decodeWireRoleName = (wire: string) => wire.replace(/^core\/(.+)@1$/, '$1');
 /** Decode wire IDs, scalar annotations, Block payloads and ordered relations for cold
  * admission. Retain the original property payload by handle so a later save can round-trip
  * unfamiliar extension fields. No runtime exists until these checks succeed. */
-function decodeDocumentGraph(registry, file) {
+function decodeDocumentGraph(registry: Registry, file: DocumentFile) {
   const { owner } = file;
-  const marksByBlock = new Map();
-  const wirePropertyByHandle = new Map();
+  const marksByBlock = new Map<string, Mark[]>();
+  const wirePropertyByHandle = new Map<number, WireProperty>();
   indexUniqueRecords(file.standoff, (property) => property.id);
   indexUniqueRecords(
     file.standoff.flatMap((property) => property.segments),
@@ -74,12 +99,12 @@ function decodeDocumentGraph(registry, file) {
     registry.annotation(property.type);
     const [segment] = property.segments;
     requireValue(segment.anchor.kind === 'range', 'Point property requires recovery');
-    const id = propertyHandles.get(property.id);
+    const id = propertyHandles.get(property.id)!;
     wirePropertyByHandle.set(id, property);
     const marks = marksByBlock.get(segment.block) ?? [];
     marks.push({
       id,
-      segment: segmentHandles.get(segment.id),
+      segment: segmentHandles.get(segment.id)!,
       type: property.type,
       start: segment.anchor.start,
       end: segment.anchor.end,
@@ -88,19 +113,20 @@ function decodeDocumentGraph(registry, file) {
   }
   /** Consume each Block’s grouped marks once. Text Blocks pass content separately from
    * settings; a non-text target carrying marks fails admission. */
-  const blocks = file.blocks.map((block) => {
+  const blocks: Block[] = file.blocks.map((block) => {
     const type = registry.block(block.type);
     const textBearing = type.capabilities.includes('standoff.text');
     const marks = marksByBlock.get(block.id);
     requireValue(!marks || textBearing, 'Annotation target lacks text');
     marksByBlock.delete(block.id);
     const { text, ...settings } = block.data;
+    requireValue(!textBearing || typeof text === 'string', 'Text Block requires a string');
     return {
       owner,
       id: block.id,
       type: block.type,
       settings: textBearing ? settings : block.data,
-      text: textBearing ? text : undefined,
+      text: textBearing && typeof text === 'string' ? text : undefined,
       marks,
     };
   });
@@ -115,7 +141,7 @@ function decodeDocumentGraph(registry, file) {
       const role = decodeWireRoleName(edge.role);
       requireValue(
         blockTypesById
-          .get(edge.subject)
+          .get(edge.subject)!
           .roles.some(
             (relationRecord) =>
               relationRecord.end === 'subject' &&
@@ -132,10 +158,13 @@ function decodeDocumentGraph(registry, file) {
 /** Build live Blocks, marks and ordered relationships for one file and assign a new epoch.
  * Unsupported shapes fail admission. Capture, route lookup and first-editor access all
  * refer to this same runtime. */
-export function reconstruct(registry, file, unsaved) {
+export function reconstruct(
+  registry: Registry,
+  file: DocumentFile,
+  unsaved: boolean,
+): ResidentDocument {
   const { owner } = file;
   const { blocks, edges, wirePropertyByHandle } = decodeDocumentGraph(registry, file);
-  const textRevisionByBlock = new Map();
   const runtime = createRuntime(
     registry,
     { blocks, edges },
@@ -143,17 +172,8 @@ export function reconstruct(registry, file, unsaved) {
     // This is a retention policy, independent of the saved file revision.
     { revision: file.rev, unsaved, historyLimit: 512 },
   );
-  const textBlocks = blocks.filter((block) => typeof block.text === 'string');
-  if (!textBlocks.length) {
-    runtime.dispose();
-    throw Error('Document has no editable Text Block');
-  }
-  const firstEditor = runtime.editor(textBlocks[0]);
-  const history = runtime.history(firstEditor.target);
-  for (const block of textBlocks) {
-    textRevisionByBlock.set(block.id, undefined);
-    runtime.editor(block).subscribe((delta) => textRevisionByBlock.set(block.id, delta.revision));
-  }
+  const authority = runtime.documentAuthority({ owner, id: file.root });
+  const firstText = blocks.find((block) => block.text !== undefined);
   const propertyOrder = new Map(file.standoff.map((property, i) => [property.id, i]));
   const wireBlockById = new Map(file.blocks.map((block) => [block.id, block]));
   const wireMembershipByChild = new Map(
@@ -171,17 +191,18 @@ export function reconstruct(registry, file, unsaved) {
   const wirePrefix = prefix + '/';
   /** Create a wire record for a child introduced after admission. The generated prefix is
    * chosen outside all admitted relation ID families. */
-  function createOwnedWireRelation(ref) {
+  function createOwnedWireRelation(ref: Ref) {
     const id = wirePrefix + ref.id;
     const position = runtime.parent(ref);
+    requireValue(position, 'Missing owned membership');
     return createWireRelation(id, 'owned', position.role, position.parent.id, owner, ref.id);
   }
   // Manual save boundary. Merge current membership, text and ranges into the
   // admitted wire records so authored IDs and opaque payload fields survive.
   // Full traversal and serialisation belong here, outside writer notification.
   function captureDocumentForSave() {
-    const standoff = [];
-    const siblingOrderByRole = new Map();
+    const standoff: WireProperty[] = [];
+    const siblingOrderByRole = new Map<string, Map<string, number> | null>();
     const members = new Map(runtime.members(owner).map((ref) => [ref.id, ref]));
     const relations = file.relations
       .filter((edge) => edge.kind !== 'owned' || members.has(edge.object.id))
@@ -204,7 +225,7 @@ export function reconstruct(registry, file, unsaved) {
       const relationshipRevision = runtime.relationshipRevision({ owner, id: block.id });
       const rev = Math.max(
         block.rev,
-        textRevisionByBlock.get(block.id) ?? runtime.editorRevision({ owner, id: block.id }) ?? 0,
+        runtime.editorRevision({ owner, id: block.id }) ?? 0,
         relationshipRevision ?? 0,
       );
       if (!registry.block(block.type).capabilities.includes('standoff.text')) {
@@ -219,7 +240,13 @@ export function reconstruct(registry, file, unsaved) {
             type: mark.type,
             value: true,
             meta: {},
-            segments: [{ id: 's' + mark.segment, block: block.id }],
+            segments: [
+              {
+                id: 's' + mark.segment,
+                block: block.id,
+                anchor: { kind: 'range', start: mark.start, end: mark.end },
+              },
+            ],
           };
         }
         standoff.push({
@@ -255,16 +282,17 @@ export function reconstruct(registry, file, unsaved) {
     return {
       bytes:
         JSON.stringify(
-          { ...file, rev: firstEditor.revision, blocks: currentBlocks, relations, standoff },
+          { ...file, rev: authority.revision, blocks: currentBlocks, relations, standoff },
           null,
           2,
         ) + '\n',
       /** Advance the checkpoint for these captured bytes only after storage confirms installation. */
-      acknowledge: history.checkpoint(),
+      revision: authority.revision,
+      acknowledge: authority.history.checkpoint(),
     };
   }
   const wireRelationsById = new Map(file.relations.map((edge) => [edge.id, edge]));
-  const authoredSiblingGroups = new Map();
+  const authoredSiblingGroups = new Map<string, { ids: string[]; wireRole: string }>();
   for (const edge of file.relations
     .filter((edge) => edge.kind === 'owned')
     .sort((leftEdge, rightEdge) => leftEdge.order - rightEdge.order)) {
@@ -276,7 +304,10 @@ export function reconstruct(registry, file, unsaved) {
   /** Project an owned relation through its current parent. Keep authored order numbers if the
    * sibling sequence still matches. Group orders are memoised for one capture or lookup. A
    * missing runtime parent makes the route unavailable. */
-  function projectCurrentWireRelation(edge, siblingOrderByRole) {
+  function projectCurrentWireRelation(
+    edge: WireRelation,
+    siblingOrderByRole: Map<string, Map<string, number> | null>,
+  ) {
     if (!edge || edge.kind !== 'owned') {
       return edge;
     }
@@ -286,6 +317,7 @@ export function reconstruct(registry, file, unsaved) {
     } catch {
       return undefined;
     }
+    if (!position) return undefined;
     const subject = position.parent.id;
     const key = JSON.stringify([subject, position.role]);
     const group = authoredSiblingGroups.get(key);
@@ -306,12 +338,13 @@ export function reconstruct(registry, file, unsaved) {
     const siblingOrder = siblingOrderByRole.get(key)?.get(edge.object.id) ?? edge.order;
     return { ...edge, subject, role, order: siblingOrder };
   }
-  return {
+  const wire = {
+    capture: captureDocumentForSave,
     /** Resolve an authored relation or a newly generated membership ID. A retired or unknown
      * child yields no route. */
-    route(id) {
+    route(id: string) {
       if (wireRelationsById.has(id)) {
-        return projectCurrentWireRelation(wireRelationsById.get(id), new Map());
+        return projectCurrentWireRelation(wireRelationsById.get(id)!, new Map());
       }
       if (!id.startsWith(wirePrefix)) {
         return;
@@ -326,27 +359,20 @@ export function reconstruct(registry, file, unsaved) {
         return undefined;
       }
     },
+  };
+  return {
+    wire,
     /** Resident runtime owned and disposed by the resolver when its final pin is released. */
     runtime,
-    /** Check whether this ID was text-bearing at initial admission. Structurally created Blocks require a current identity check. */
-
-    admittedText: (id) => textRevisionByBlock.has(id),
-    /** First admitted text editor, used for owner-wide revision and history queries. */
-    head: firstEditor,
-    /** Writer history supplying version-specific acknowledgements for manual saves. */
-    history,
-    /** Capture the current wire bytes and their matching history checkpoint together on explicit Save. */
-
-    capture: captureDocumentForSave,
-    /** Original wire relationships retained for route resolution and released on eviction. */
-    routes: wireRelationsById,
+    /** Independent owner authority, including revision, dirty state and history for empty Documents. */
+    authority,
     /** Owner-local ID of the admitted Document root. */
     root: file.root,
     /** Stable semantic identity read from the bound file. */
     owner,
     /** Owner-qualified reference to the first admitted editable Text Block. */
 
-    first: firstEditor.target,
+    first: firstText && Object.freeze({ owner, id: firstText.id }),
     /** Fresh identity of this resident load; it changes when a later acquisition reconstructs the owner. */
     epoch: crypto.randomUUID(),
   };

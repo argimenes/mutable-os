@@ -1,0 +1,468 @@
+/**
+ * Give an application scoped access to one resident Document. A lease mediates queries,
+ * grants and subscriptions for one actor. Sibling leases share the writer and revision,
+ * each with independent revocation. The resolver supplies operations on the slot so a
+ * lease can save or close without access to the filename and owner indexes.
+ *
+ * Glossary
+ * [Lease](../../ontology/glossary.md#term-lease) — one actor's revocable access to a resident Document.
+ * [Epoch](../../ontology/glossary.md#term-epoch) — identity of this resident load.
+ * [Grant](../../ontology/glossary.md#term-grant) — permission checked for an action and target.
+ * [Pin](../../ontology/glossary.md#term-pin) — a claim keeping the resident alive through cleanup or I/O.
+ */
+import type { Editor, Ref, Receipt } from '../sdk.ts';
+import type { ResidentDocument } from './document.mts';
+import type { LeaseCommandServices, LeaseResidency } from './resolver.mts';
+import type { SavedReceipt } from './command-contracts.mts';
+import type { Resource } from './resource-contracts.mts';
+import type { ResolvedCommandTarget } from './commands.mts';
+import { commandKey, refusal } from './commands.mts';
+
+/** Give one actor a live handle for a verified target. Its editor wrappers, subscriptions
+ * and mount callbacks expire together. Closing a sibling lease leaves this one usable. */
+export function createResidentLease(
+  resident: ResidentDocument,
+  target: Ref,
+  actor: unknown,
+  residency: LeaseResidency,
+  commandServices: LeaseCommandServices,
+): Resource {
+  const { registry, commands, authorize } = commandServices;
+  const runtime = resident.runtime;
+  // Callbacks owned by this lease, removed on explicit release or drained by close.
+  const leaseCleanups = new Set<() => void>();
+  // One restricted port per Block ID. A re-created editor with the same ID replaces the entry.
+  const editorViews = new Map<string, { source: Editor; view: Editor }>();
+  const root = Object.freeze({ owner: resident.owner, id: resident.root });
+  let live = true;
+  const initialText = resident.first && runtime.editor(resident.first);
+  /** Return this load's original text suggestion while its source is active. A structural
+   * retirement removes the hint. Undo may reactivate it. Owner operations always use root. */
+  function currentInitialText() {
+    requireLiveLease();
+    if (!initialText) return;
+    try {
+      void initialText.revision;
+      return initialText.target;
+    } catch {
+      return undefined;
+    }
+  }
+  function requireLiveLease() {
+    if (!live) {
+      throw refusal('disposed', 'Resource lease expired');
+    }
+  }
+  /** Drain this lease's callbacks in registration order. Attempt them all even if one fails,
+   * then clear retained editor wrappers before reporting failures to the synchronous closer. */
+  function releaseLeaseResources() {
+    const failures = [];
+    for (const unsubscribe of leaseCleanups) {
+      try {
+        unsubscribe();
+      } catch (e) {
+        failures.push(e);
+      }
+    }
+    leaseCleanups.clear();
+    editorViews.clear();
+    if (failures.length) {
+      throw new AggregateError(failures, 'Resource cleanup failed');
+    }
+  }
+  /** Attach one synchronous reader. Explicit withdrawal is silent. Terminal source or lease
+   * closure notifies the reader exactly once, so a retained projection can release its pages.
+   * A failed observer is already detached by its source before its failure handler runs. */
+  function trackLeaseSubscription(
+    register: (closed: () => void, failed: (reason: unknown) => void) => () => void,
+    closed?: () => void,
+    failed?: (reason: unknown) => void,
+  ) {
+    const withdraw = register(endSubscription, (reason) => {
+      if (leaseCleanups.delete(endSubscription)) failed?.(reason);
+    });
+    function endSubscription() {
+      if (!leaseCleanups.delete(endSubscription)) return;
+      withdraw();
+      closed?.();
+    }
+    leaseCleanups.add(endSubscription);
+    return () => {
+      if (leaseCleanups.delete(endSubscription)) withdraw();
+    };
+  }
+  /** Resolve one active target under this lease. Only a text target receives a local editor.
+   * All targets reach the same owner version, history, checkpoint and save authority. */
+  function createLeaseCommandContext(ref: Ref): ResolvedCommandTarget {
+    requireLiveLease();
+    if (ref.owner !== resident.owner)
+      throw refusal('forbidden', 'Target belongs to another Document');
+    const isRoot = ref.id === root.id;
+    let editor: Editor | undefined;
+    try {
+      if (!isRoot) editor = runtime.editorIfAvailable(ref);
+    } catch (error) {
+      throw refusal('inapplicable', error instanceof Error ? error.message : String(error));
+    }
+    /** Recheck lease lifetime on each provider query. Text-only reads refuse a non-text target. */
+    function textEditor(): Editor {
+      requireLiveLease();
+      if (!editor) throw refusal('inapplicable', 'Command requires a Text Block');
+      return editor;
+    }
+    function queryThroughLiveLease<P extends unknown[], T>(fn: (...args: P) => T, ...args: P): T {
+      requireLiveLease();
+      return fn(...args);
+    }
+    return {
+      epoch: resident.epoch,
+      get revision() {
+        requireLiveLease();
+        return resident.authority.revision;
+      },
+      rootTarget: isRoot,
+      editor,
+      replay(direction, revision, origin) {
+        // A replay initiated by a mounted text occurrence can restore its directed UTF-16
+        // selection. Headless and non-text requests use only the owner history.
+        return editor && origin
+          ? editor.dispatch({ kind: direction }, revision, origin)
+          : resident.authority.replay(direction, revision, origin);
+      },
+      /** Construct the read-only provider context on demand. Revision and history flags are
+       * captured now, while traversal and text query methods recheck lease liveness when
+       * used. */
+      state: () => ({
+        target: ref,
+        revision: resident.authority.revision,
+        root,
+        parent: (r) => queryThroughLiveLease(runtime.parent, r),
+        targets: (r, role) => queryThroughLiveLease(runtime.targets, r, role),
+        type: (r) => queryThroughLiveLease(runtime.type, r),
+        capabilities: (ref) =>
+          registry.block(queryThroughLiveLease(runtime.type, ref)).capabilities,
+        movable: (ref, role) =>
+          !!registry.block(queryThroughLiveLease(runtime.type, ref)).movableRoles?.includes(role),
+        length: () => {
+          return textEditor().length;
+        },
+        readRange: (startScalarGap, endScalarGap) =>
+          textEditor().readRange(startScalarGap, endScalarGap),
+        intersect: (startScalarGap, endScalarGap) =>
+          textEditor().intersect(startScalarGap, endScalarGap),
+        canUndo: resident.authority.history.canUndo,
+        canRedo: resident.authority.history.canRedo,
+      }),
+      /** Translate a prepared structural plan into one owner revision. Truncation needs
+       * authority on its particular Text Block; a successful split may carry a scalar focus
+       * bookmark in its receipt. */
+      assemble: (plan, revision, origin, revalidate) => {
+        /** An assembly with a text truncation consumes edit authority as well as the structural
+         * grant. Recheck both immediately before installation. */
+        function requireCurrentAssemblyGrants() {
+          if (
+            plan.truncate &&
+            !createLeaseCommandContext({ owner: root.owner, id: plan.truncate.block }).permits(
+              'edit',
+            )
+          ) {
+            throw refusal('forbidden', 'Text editing authority required');
+          }
+          revalidate();
+        }
+        const focus = plan.focus
+          ? { id: plan.focus.id, anchor: plan.focus.gap, head: plan.focus.gap }
+          : origin?.beforeFocus;
+        const receipt = runtime.assemble(
+          root,
+          plan,
+          revision,
+          origin && { ...origin, afterFocus: focus },
+          requireCurrentAssemblyGrants,
+        );
+        return focus ? { ...receipt, focus } : receipt;
+      },
+      move: (args, revision) => runtime.move(root, args, revision),
+      save: () => residency.save(),
+      /** Ask the external authorizer about this actor and action, routing edits to text and
+       * other actions to the Document root. Recheck liveness afterward because the callback
+       * can close the lease. */
+      permits: (action) => {
+        requireLiveLease();
+        if (action === 'edit' && !editor) return false;
+        const allowed = authorize({
+          actor,
+          action,
+          target: action === 'edit' ? textEditor().target : root,
+        });
+        requireLiveLease();
+        return allowed;
+      },
+    };
+  }
+  /** Implement Resource.dispatch's public positional contract. Resolve authority for ref,
+   * then forward the caller's origin (history), captured input (provider facts) and current
+   * check (optional preparation lifetime) unchanged. Save returns a promise for its revision. */
+  const dispatchLeaseCommand: Resource['dispatch'] = (
+    ref,
+    key,
+    args,
+    expected,
+    origin,
+    input,
+    current,
+  ) =>
+    commands.dispatch({ key, args, expected }, createLeaseCommandContext(ref), {
+      origin,
+      input,
+      current,
+    });
+  /** Editor and move dispatch are synchronous SDK contracts. Refuse a misregistered Save
+   * command rather than expose a promise as a writer receipt. */
+  function requireWriterReceipt(receipt: Receipt | Promise<SavedReceipt>): Receipt {
+    if (receipt instanceof Promise) throw refusal('invalid', 'Expected synchronous writer command');
+    return receipt;
+  }
+  /** Resolve once per acquired Block port. Later operations check the lease and the source's
+   * own active-state bit. They require no membership traversal or stable-first-Block exception. */
+  function createOrReuseLeaseEditor(ref: Ref): Editor {
+    const context = createLeaseCommandContext(ref);
+    const source = context.editor;
+    if (!source) throw refusal('inapplicable', 'Target has no text editor');
+    const cached = editorViews.get(ref.id);
+    if (cached?.source === source) return cached.view;
+    /** A guarded source revision read also refuses a structurally retired editor. */
+    function requireLiveTarget() {
+      requireLiveLease();
+      void source!.revision;
+    }
+    // Each read and subscription has an explicit lifetime rule. A new SDK capability requires
+    // an explicit mapping here. It cannot become available by being enumerable on a provider.
+    const view = Object.freeze<Editor>({
+      get target() {
+        requireLiveTarget();
+        return source.target;
+      },
+      get revision() {
+        requireLiveLease();
+        return source.revision;
+      },
+      get dirty() {
+        requireLiveLease();
+        return source.dirty;
+      },
+      get publishing() {
+        requireLiveLease();
+        return source.publishing;
+      },
+      get length() {
+        requireLiveLease();
+        return source.length;
+      },
+      read() {
+        requireLiveLease();
+        return source.read();
+      },
+      readRange(start, end) {
+        requireLiveLease();
+        return source.readRange(start, end);
+      },
+      boundaries(gap) {
+        requireLiveLease();
+        return source.boundaries(gap);
+      },
+      detail(delta, id) {
+        requireLiveLease();
+        return source.detail(delta, id);
+      },
+      intersect(start, end) {
+        requireLiveLease();
+        return source.intersect(start, end);
+      },
+      mark(id, revision) {
+        requireLiveLease();
+        return source.mark(id, revision);
+      },
+      marks() {
+        requireLiveLease();
+        return source.marks();
+      },
+      scalarAt(unit) {
+        requireLiveLease();
+        return source.scalarAt(unit);
+      },
+      unitAt(gap) {
+        requireLiveLease();
+        return source.unitAt(gap);
+      },
+      dispatch({ kind, ...args }, revision, origin) {
+        requireLiveTarget();
+        return requireWriterReceipt(
+          commands.dispatch(
+            {
+              key: commandKey(kind),
+              primitive: kind,
+              args,
+              expected: { epoch: resident.epoch, revision },
+            },
+            context,
+            { origin },
+          ),
+        );
+      },
+      subscribe(receive, close, failed) {
+        requireLiveTarget();
+        return trackLeaseSubscription(
+          (end, fail) => source.subscribe(receive, end, fail),
+          close,
+          failed,
+        );
+      },
+      subscribeOwner(field, receive, close, failed) {
+        requireLiveTarget();
+        return trackLeaseSubscription(
+          (end, fail) => source.subscribeOwner(field, receive, end, fail),
+          close,
+          failed,
+        );
+      },
+    });
+    editorViews.set(ref.id, { source, view });
+    return view;
+  }
+  return Object.freeze<Resource>({
+    key: residency.key,
+    owner: resident.owner,
+    root,
+    target,
+    get first() {
+      return currentInitialText();
+    },
+    epoch: resident.epoch,
+    get closed() {
+      return !live;
+    },
+    get needsCloseDecision() {
+      requireLiveLease();
+      return residency.isFinalClient() && resident.authority.dirty;
+    },
+    get dirty() {
+      requireLiveLease();
+      return resident.authority.dirty;
+    },
+    get stored() {
+      requireLiveLease();
+      return residency.stored();
+    },
+    get revision() {
+      requireLiveLease();
+      return resident.authority.revision;
+    },
+    route(id) {
+      requireLiveLease();
+      return structuredClone(resident.wire!.route(id));
+    },
+    editor: createOrReuseLeaseEditor,
+    subscribeOwner(field, receive, close, failed) {
+      requireLiveLease();
+      return trackLeaseSubscription(
+        (end, fail) => resident.authority.subscribeOwner(field, receive, end, fail),
+        close,
+        failed,
+      );
+    },
+    /** Wrap a root-authorised move request with the current lease epoch and owner revision.
+     * Reject foreign endpoints before command preparation. */
+    moveChild(parent, role, child, index) {
+      requireLiveLease();
+      if (parent.owner !== root.owner || child.owner !== root.owner) {
+        throw refusal('forbidden', 'Foreign structural target');
+      }
+      return requireWriterReceipt(
+        commands.dispatch(
+          {
+            key: commandKey('move'),
+            primitive: 'move',
+            args: { parent: parent.id, role, child: child.id, index },
+            expected: { epoch: resident.epoch, revision: resident.authority.revision },
+          },
+          createLeaseCommandContext(root),
+        ),
+      );
+    },
+    parent(ref) {
+      requireLiveLease();
+      return runtime.parent(ref);
+    },
+    settings(ref) {
+      requireLiveLease();
+      return runtime.settings(ref);
+    },
+    /** Track the unsubscribe handle for this parent on the lease. Explicit withdrawal removes
+     * it from the lease cleanup set as well. */
+    subscribeStructure(ref, changed, failed) {
+      requireLiveLease();
+      return trackLeaseSubscription(
+        (_, fail) => runtime.subscribeStructure(ref, changed, fail),
+        undefined,
+        failed,
+      );
+    },
+    type(ref) {
+      requireLiveLease();
+      return runtime.type(ref);
+    },
+    targets(ref, role) {
+      requireLiveLease();
+      return runtime.targets(ref, role);
+    },
+    get oldestUndoableRevision() {
+      requireLiveLease();
+      return resident.authority.history.oldestUndoableRevision;
+    },
+    discover(ref, filters, input) {
+      return commands.discover(createLeaseCommandContext(ref), filters, input);
+    },
+    describe(ref = currentInitialText() ?? root) {
+      return commands.describe(createLeaseCommandContext(ref));
+    },
+    dispatch: dispatchLeaseCommand,
+    /** Dispatch the manual-save command against this lease’s root so ordinary authorization,
+     * version checking and snapshot rules all apply. */
+    save() {
+      const receipt = commands.dispatch(
+        {
+          key: commandKey('save'),
+          primitive: 'save',
+          args: {},
+          expected: { epoch: resident.epoch, revision: resident.authority.revision },
+        },
+        createLeaseCommandContext(root),
+      );
+      if (!(receipt instanceof Promise))
+        throw refusal('invalid', 'Expected storage acknowledgement');
+      return receipt;
+    },
+    work() {
+      requireLiveLease();
+      return runtime.work();
+    },
+    onClose(dispose) {
+      requireLiveLease();
+      leaseCleanups.add(dispose);
+      return () => leaseCleanups.delete(dispose);
+    },
+    /** Refuse an implicit discard by the final client. Once accepted, mark the lease expired
+     * before callbacks, release all owned resources and report accumulated cleanup failures. */
+    close({ discard = false } = {}) {
+      if (!live) {
+        return;
+      }
+      if (residency.isFinalClient() && resident.authority.dirty && !discard) {
+        throw refusal('dirty', 'Save or explicitly discard the last dirty Document');
+      }
+      live = false;
+      residency.releaseClient(releaseLeaseResources);
+    },
+  });
+}

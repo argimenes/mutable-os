@@ -10,13 +10,15 @@
  * [Location](../../ontology/glossary.md#term-location) — association of a semantic Document owner with a storage filename.
  * [Bounds](../../ontology/glossary.md#term-bounds) — CSS-pixel rectangle plus stacking order.
  */
+import type { Bounds, StorageProvider, WindowRecord, Workspace } from './resource-contracts.mts';
+import type { WireRelation, WirePlacement, WorkspaceFile } from './wire.mts';
 import {
   parseFile,
   makeBlock,
   relation,
   indexBy as indexUniqueRecords,
   requireValue,
-} from './profile.mjs';
+} from './profile.mts';
 import {
   fileKey as validateStorageKey,
   boundFile as bindFileForConditionalSave,
@@ -24,7 +26,7 @@ import {
 
 /** Seed one Workspace root with empty shell relationships and no Window placements. Persistence
  * occurs on explicit save. */
-function newWorkspaceFile() {
+function newWorkspaceFile(): WorkspaceFile {
   return {
     format: 'mutable.chrysalis',
     schema: 1,
@@ -41,7 +43,7 @@ function newWorkspaceFile() {
 /** Validate shell ownership, application references, presentation paths and unique z
  * positions. Return records rooted in complete Window → Application → Document placement
  * chains. Reject unused placements. */
-function deriveAndValidateWindowRecords(file) {
+function deriveAndValidateWindowRecords(file: WorkspaceFile): WindowRecord[] {
   const { owner, root } = file;
   const blocks = indexUniqueRecords(file.blocks, (block) => block.id);
   const edges = indexUniqueRecords(file.relations, (edge) => edge.id);
@@ -52,12 +54,12 @@ function deriveAndValidateWindowRecords(file) {
     file.relations.filter((edge) => edge.kind === 'owned'),
     (edge) => edge.object.id,
   );
-  const openEdgeByApp = new Map();
-  const presentationByWindow = new Map();
+  const openEdgeByApp = new Map<string, WireRelation>();
+  const presentationByWindow = new Map<string, WireRelation>();
   for (const edge of edges.values()) {
-    const type = blocks.get(edge.subject).type;
+    const type = blocks.get(edge.subject)!.type;
     if (edge.kind === 'owned') {
-      const child = blocks.get(edge.object.id).type;
+      const child = blocks.get(edge.object.id)!.type;
       requireValue(
         edge.subject === root &&
           ['core/window@1', 'core/application@1'].includes(child) &&
@@ -94,18 +96,19 @@ function deriveAndValidateWindowRecords(file) {
       requireValue(openEdgeByApp.has(block.id), 'Application lacks Document');
     }
   }
-  const windows = [];
-  const placementsByParent = new Map();
+  const windows: WindowRecord[] = [];
+  const placementsByParent = new Map<string | null, WirePlacement[]>();
   for (const placement of file.placements) {
     const children = placementsByParent.get(placement.parent) ?? [];
     children.push(placement);
     placementsByParent.set(placement.parent, children);
   }
-  const visited = new Set();
+  const visited = new Set<string>();
   for (const placement of file.placements.filter((placement) => placement.parent === null)) {
     const windowId = placement.target.id;
     const presentation = presentationByWindow.get(windowId);
     const app = presentation?.object.id;
+    requireValue(app, 'Invalid Window route');
     const open = openEdgeByApp.get(app);
     requireValue(
       placement.target.owner === owner &&
@@ -134,12 +137,14 @@ function deriveAndValidateWindowRecords(file) {
       requireValue(surface.target.owner === open.object.owner, 'Invalid source placement');
       visited.add(surface.client);
     }
+    const definition = blocks.get(app)?.data.definition;
+    requireValue(typeof definition === 'string', 'Missing Application definition');
     windows.push({
-      surfaces,
+      surfaces: surfaces.map((surface) => ({ ...surface, parent: documentPlacement.client })),
       id: windowId,
       client: placement.client,
       application: app,
-      definition: blocks.get(app).data.definition,
+      definition,
       document: open.object,
       key: locations.get(open.object.owner)?.path,
       bounds: { ...placement.bounds },
@@ -153,7 +158,7 @@ function deriveAndValidateWindowRecords(file) {
 }
 /** Read a persisted shell or create a new empty one for an absent filename. Retain the
  * storage token so manual saves can detect concurrent replacement. */
-export async function openWorkspace(storage, key) {
+export async function openWorkspace(storage: StorageProvider, key: string): Promise<Workspace> {
   validateStorageKey(key);
   const record = await storage.read(key);
   let file = record ? parseFile(record.bytes, 'workspace') : newWorkspaceFile();
@@ -162,25 +167,26 @@ export async function openWorkspace(storage, key) {
   const binding = bindFileForConditionalSave(storage, key, record?.token ?? null);
   /** Derive and validate the candidate Window inventory before replacing either live
    * representation and advancing the shell revision. */
-  function validateAndInstallWorkspace(next) {
+  function validateAndInstallWorkspace(next: WorkspaceFile) {
     const checked = deriveAndValidateWindowRecords(next);
     file = { ...next, rev: file.rev + 1 };
     windows = checked;
   }
   /** Accept finite CSS-pixel bounds and a nonnegative integer z position. An identical
    * rectangle leaves the revision and dirty state unchanged. */
-  function updateWindowPlacement(id, bounds) {
+  function updateWindowPlacement(id: string, bounds: Bounds) {
+    const boundFields = ['x', 'y', 'width', 'height', 'z'] as const;
     const windowRecord = windows.find((windowRecord) => windowRecord.id === id);
     requireValue(
       windowRecord &&
-        ['x', 'y', 'width', 'height', 'z'].every((k) => Number.isFinite(bounds[k])) &&
+        boundFields.every((k) => Number.isFinite(bounds[k])) &&
         bounds.width > 0 &&
         bounds.height > 0 &&
         Number.isSafeInteger(bounds.z) &&
         bounds.z >= 0,
       'Invalid Window bounds',
     );
-    if (Object.keys(windowRecord.bounds).every((k) => windowRecord.bounds[k] === bounds[k])) {
+    if (boundFields.every((k) => windowRecord.bounds[k] === bounds[k])) {
       return;
     }
     validateAndInstallWorkspace({
@@ -240,7 +246,7 @@ export async function openWorkspace(storage, key) {
       };
       /** Append an owned Window or Application in the candidate shell, following the last
        * authored order number for that root role. */
-      function appendOwnedShellBlock(child, type, data) {
+      function appendOwnedShellBlock(child: string, type: string, data: Record<string, unknown>) {
         next.blocks.push(makeBlock(child, 'core/' + type + '@1', data));
         const orders = next.relations
           .filter((edge) => edge.subject === root && edge.role === 'core/' + type + '@1')
@@ -320,7 +326,7 @@ export async function openWorkspace(storage, key) {
       const descendantLevels = 3;
       for (let level = 0; level < descendantLevels; level++) {
         for (const placement of file.placements) {
-          if (removedPlacementIds.has(placement.parent)) {
+          if (placement.parent !== null && removedPlacementIds.has(placement.parent)) {
             removedPlacementIds.add(placement.client);
           }
         }

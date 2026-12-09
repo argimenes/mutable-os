@@ -1,0 +1,115 @@
+/**
+ * Public contracts for application providers and desktop hosts. Storage keys name files,
+ * Ref values name semantic Blocks, epochs distinguish resident instances and Window client
+ * IDs distinguish presentations. Command providers receive a read context and produce
+ * candidate primitives; the resource lease controls admission and ownership.
+ *
+ * Glossary
+ * [Resource](../../ontology/glossary.md#term-resource) — actor’s lease on a resident Document.
+ * [Epoch](../../ontology/glossary.md#term-epoch) — identity of one load.
+ * [Revision](../../ontology/glossary.md#term-revision) — owner-wide version.
+ * [Grant](../../ontology/glossary.md#term-grant) — permitted command action family.
+ * [Binding](../../ontology/glossary.md#term-binding) — filename and token for compare-and-replace storage.
+ * [Placement](../../ontology/glossary.md#term-placement) — Window, Application or Document occurrence in the shell.
+ * [Scalar gap](../../ontology/glossary.md#term-text-gap) — Block-local position between Unicode scalars.
+ */
+import type { Ref } from '../sdk.ts';
+import type { Bounds } from './resource-contracts.mts';
+
+export interface WireBlock {
+  /** Persistent Block identifier local to this wire owner. */
+  id: string;
+  /** Registered provider type that interprets the data payload. */
+  type: string;
+  /** Most recent stored revision of this Block record. */
+  rev: number;
+  /** Provider-owned JSON payload, including the canonical text field for a text-bearing Block. */
+  data: Record<string, unknown>;
+  /** Attached extension-authored Block properties preserved through file round trips. */
+  properties: unknown[];
+}
+/** Stored relationship identity and authored role spelling. order ranks siblings under the
+ * same subject and role. */
+export interface WireRelation {
+  /** Persistent relation identity used by presentation routes. */
+  id: string;
+  /** Owned edges establish parentage; reference edges link without adopting the target. */
+  kind: 'owned' | 'reference';
+  /** Versioned wire role spelling used for validation and reconstruction. */
+  role: string;
+  /** Source Block ID in the owner storing this edge. */
+  subject: string;
+  /** Owner-qualified target, allowing cross-owner references where the profile supports them. */
+  object: Ref;
+  /** Nonnegative sibling ordering value scoped to the subject and role. */
+  order: number;
+}
+
+/** The persisted Block revision is a floor covering both authored text and membership.
+ * A file has one semantic owner; all local IDs and scalar bounds are relative to it. */
+interface WireOwner {
+  /** Versioned Mutable file discriminator. */
+  format: 'mutable.chrysalis';
+  /** Supported schema generation. */
+  schema: 1;
+  /** Persistent owner identity. */
+  owner: string;
+  /** Local ID of the root Block. */
+  root: string;
+  /** Document or Workspace revision at save. */
+  rev: number;
+  /** Authored Block records in original wire order. */
+  blocks: WireBlock[];
+  /** Ordered ownership and reference edges. */
+  relations: WireRelation[];
+}
+export interface WireSegment {
+  /** Preserved wire identity of this segment. */
+  id: string;
+  /** Owner-local text Block ID. */
+  block: string;
+  /** Block-local scalar gaps; point anchors are recognised by the profile and rejected by the trial reader. */
+  anchor:
+    | { kind: 'range'; start: number; end: number }
+    | { kind: 'point'; at: number; affinity: 'before' | 'after' };
+}
+export interface WireProperty {
+  /** Authored identity independent of the runtime numeric handle. */
+  id: string;
+  /** Registered Standoff type. */
+  type: string;
+  /** Extension-owned payload preserved without interpretation. */
+  value: unknown;
+  /** Additional authored metadata kept on save. */
+  meta: object;
+  /** Authored segments. The trial admits one range per property. */
+  segments: WireSegment[];
+}
+export interface DocumentFile extends WireOwner {
+  /** Selects Document reconstruction. */
+  kind: 'document';
+  /** Authored Standoff inventory in appearance order. */
+  standoff: WireProperty[];
+}
+export interface WirePlacement {
+  /** ID of this persisted occurrence. */
+  client: string;
+  /** Parent placement ID, null for a top-level Window. */
+  parent: string | null;
+  /** Relationship ID followed by this placement. */
+  via: string;
+  /** Qualified Block being presented. */
+  target: Ref;
+  /** Opaque per-occurrence display choices. */
+  overrides: unknown[];
+  /** Desktop CSS-pixel rectangle and stack order on Window placements. */
+  bounds?: Bounds;
+}
+export interface WorkspaceFile extends WireOwner {
+  /** Selects shell reconstruction. */
+  kind: 'workspace';
+  /** External owner to relative storage binding hints. */
+  locations: { owner: string; path: string }[];
+  /** Presentation tree independent of semantic ownership. */
+  placements: WirePlacement[];
+}
