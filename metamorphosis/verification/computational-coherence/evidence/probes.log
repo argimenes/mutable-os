@@ -1,0 +1,2 @@
+Paint observed [authoritative value, slice value, geometry status]: [ 'blue', 'red', 'exact' ]
+Two registry clock requests. One lane for a no-op renderer. Late subscriber silent. Pending read charged one invalidation and zero layout reads. Failed Minimap received another notification. Async trace: [ 'layout', 'measure', 'idle' ]

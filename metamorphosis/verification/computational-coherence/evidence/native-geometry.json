@@ -1,0 +1,49 @@
+{
+  "browser": "158.0.8127.108",
+  "oracleCounts": [
+    8,
+    7
+  ],
+  "measuredCases": [
+    "wrapped",
+    "coincident",
+    "supplementary",
+    "combining",
+    "RTL",
+    "point",
+    "empty",
+    "font",
+    "resize",
+    "translate",
+    "scale",
+    "scroll"
+  ],
+  "left": {
+    "invalidations": 2,
+    "framesScheduled": 3,
+    "framesFlushed": 3,
+    "measurementPasses": 3,
+    "layoutReads": 72,
+    "cacheHits": 3,
+    "cacheMisses": 12,
+    "fragmentsMeasured": 36,
+    "geometryDeltas": 14,
+    "laneClaims": 62,
+    "demandVisits": 15,
+    "gutterWrites": 0
+  },
+  "right": {
+    "invalidations": 0,
+    "framesScheduled": 1,
+    "framesFlushed": 1,
+    "measurementPasses": 1,
+    "layoutReads": 24,
+    "cacheHits": 1,
+    "cacheMisses": 4,
+    "fragmentsMeasured": 10,
+    "geometryDeltas": 5,
+    "laneClaims": 17,
+    "demandVisits": 5,
+    "gutterWrites": 0
+  }
+}
