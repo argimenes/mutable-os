@@ -17,13 +17,18 @@ export interface SelectionUnits {
  * selection images in the surface's own Document. These operations cannot edit authored
  * content, start a composition or restore selection in a different occurrence. */
 export function bindOccurrenceSelection(surface: HTMLElement, node: Text) {
+  /** Browser composition or an uncancellable native edit may temporarily replace or wrap our Text node. Only this exact layout has a direct mapping to the Block. */
+  function hasCanonicalTextNode() {
+    return surface.firstChild === node && surface.lastChild === node;
+  }
   /** Convert a node-relative DOM selection boundary to a UTF-16 gap in the occurrence’s single Text node. Container boundaries
    * map to the start or end of the only Text node. */
   function convertDomBoundaryToTextOffset(container: Node | null, unit: number): BlockUtf16Gap {
-    if (container === node) {
+    if (!hasCanonicalTextNode()) throw Error('native text shape changed');
+    if (container === node && Number.isInteger(unit) && unit >= 0 && unit <= node.length) {
       return unit;
     }
-    if (container === surface) {
+    if (container === surface && (unit === 0 || unit === 1)) {
       return unit ? node.length : 0;
     }
     throw Error('selection outside the editor');
@@ -34,6 +39,7 @@ export function bindOccurrenceSelection(surface: HTMLElement, node: Text) {
     const nativeSelection = surface.ownerDocument.getSelection();
     if (
       !nativeSelection ||
+      !hasCanonicalTextNode() ||
       !surface.contains(nativeSelection.anchorNode) ||
       !surface.contains(nativeSelection.focusNode)
     ) {

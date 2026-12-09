@@ -84,8 +84,9 @@ export function createCellProjection(editor: CellProjectionSource): CellProjecti
     at: readOrMaterialiseCurrentCell,
     /** Withdraw this projection and release its directory. Repeated calls are safe. */
     dispose() {
-      unsubscribe?.();
+      const withdraw = unsubscribe;
       releaseCellProjection();
+      withdraw?.();
     },
   });
 }

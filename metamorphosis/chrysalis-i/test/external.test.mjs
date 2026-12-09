@@ -165,3 +165,22 @@ test('a projection releases even a source that ends inside subscription registra
   cells.dispose();
   assert.equal(withdrawals, 1);
 });
+
+test('JavaScript providers cannot retain mutable values through installed string declarations', () => {
+  const registry = createRegistry();
+  const block = { key: 'sample/shape@1', roles: [], capabilities: ['sample'] };
+  const role = { end: 'subject', kind: 'reference', name: 'related', peer: 'sample', min: 0, max: 1 };
+  for (const proposal of [
+    { ...block, capabilities: 'sample' },
+    { ...block, capabilities: [{}] },
+    { ...block, roles: [{ ...role, name: 3 }] },
+    { ...block, roles: [{ ...role, peer: {} }] },
+    { ...block, roles: {} },
+  ]) {
+    assert.throws(() => registry.install({ blocks: [proposal] }));
+    assert.throws(() => registry.block(block.key), /unknown block/);
+  }
+  assert.throws(() => registry.install({ annotations: [{
+    key: 'sample/bad@1', label: {}, includeStart: false, includeEnd: false,
+  }] }), /invalid range policy/);
+});

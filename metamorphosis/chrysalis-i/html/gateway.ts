@@ -211,12 +211,20 @@ export function bindNativeEditingGateway(
     }
     eventData.preventDefault();
     const range = eventData.getTargetRanges()[0];
-    let bounds = range
-      ? [
-          convertDomBoundaryToTextOffset(range.startContainer, range.startOffset),
-          convertDomBoundaryToTextOffset(range.endContainer, range.endOffset),
-        ]
-      : readOrderedUtf16Range();
+    let bounds;
+    try {
+      bounds = range
+        ? [
+            convertDomBoundaryToTextOffset(range.startContainer, range.startOffset),
+            convertDomBoundaryToTextOffset(range.endContainer, range.endOffset),
+          ]
+        : readOrderedUtf16Range();
+    } catch (error) {
+      // Provisional descendants do not carry canonical Block coordinates. Refuse
+      // a stale target range without dispatching a partial replacement.
+      report(String(error));
+      return;
+    }
     if (!bounds) {
       return;
     }

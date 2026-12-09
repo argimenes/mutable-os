@@ -17,13 +17,21 @@ function validateTypeKey(key: string) {
   }
   return key;
 }
+/** Require an actual array at the JavaScript SDK boundary before copying provider declarations. A string iterable cannot stand in for a list of capability names. */
+function requireRegistrationList<T>(value: readonly T[], field: string): readonly T[] {
+  if (!Array.isArray(value)) throw Error('expected array for ' + field);
+  return value;
+}
+function isNonemptyName(value: unknown): value is string {
+  return typeof value === 'string' && value.length > 0;
+}
 /** Validate relationship direction, kind and cardinality. Freeze a copy so a later caller mutation cannot alter the installed rule. */
 function validateAndFreezeRole(rule: Role) {
   const { name, peer, end, kind, min, max } = rule;
   const ruleImage = Object.freeze({ name, peer, end, kind, min, max });
   if (
-    !ruleImage.name ||
-    !ruleImage.peer ||
+    !isNonemptyName(ruleImage.name) ||
+    !isNonemptyName(ruleImage.peer) ||
     !['subject', 'object'].includes(ruleImage.end) ||
     !['owned', 'reference'].includes(ruleImage.kind) ||
     !Number.isSafeInteger(ruleImage.min) ||
@@ -51,7 +59,7 @@ export function createRegistry(): Registry {
         batchKeys.add(key);
       }
       /** Admit owned-child declarations and traversal callbacks together so hosts cannot see a partially checked Block contract. */
-      const admittedBlocks = Array.from(batch.blocks ?? [], (provider) => {
+      const admittedBlocks = Array.from(requireRegistrationList(batch.blocks ?? [], 'blocks'), (provider) => {
         const {
           key, roles: offeredRoles, navigation: offeredNavigation,
           validateData, capabilities, movableRoles,
@@ -61,11 +69,13 @@ export function createRegistry(): Registry {
           step: offeredNavigation.step,
           verticalTraversal: offeredNavigation.verticalTraversal,
         });
-        const movable = Object.freeze([...(movableRoles ?? [])]);
+        const movable = Object.freeze([...requireRegistrationList(movableRoles ?? [], 'movable roles')]);
+        const admittedCapabilities = Object.freeze([...requireRegistrationList(capabilities, 'capabilities')]);
+        if (!admittedCapabilities.every(isNonemptyName)) throw Error('invalid capability name');
         if (validateData !== undefined && typeof validateData !== 'function') {
           throw Error('invalid data validator');
         }
-        const roles = Array.from(offeredRoles, validateAndFreezeRole);
+        const roles = Array.from(requireRegistrationList(offeredRoles, 'roles'), validateAndFreezeRole);
         if (new Set(roles.map((role) => role.end + '/' + role.name)).size !== roles.length) {
           throw Error('ambiguous role');
         }
@@ -93,14 +103,14 @@ export function createRegistry(): Registry {
           movableRoles: movable,
           validateData,
           roles: Object.freeze(roles),
-          capabilities: Object.freeze([...capabilities]),
+          capabilities: admittedCapabilities,
         });
       });
-      const admittedAnnotations = Array.from(batch.annotations ?? [], (provider) => {
+      const admittedAnnotations = Array.from(requireRegistrationList(batch.annotations ?? [], 'annotations'), (provider) => {
         const { key, label, includeStart, includeEnd } = provider;
         const definition = Object.freeze({ key, label, includeStart, includeEnd });
         if (
-          !label ||
+          !isNonemptyName(label) ||
           typeof includeStart !== 'boolean' ||
           typeof includeEnd !== 'boolean'
         ) {
