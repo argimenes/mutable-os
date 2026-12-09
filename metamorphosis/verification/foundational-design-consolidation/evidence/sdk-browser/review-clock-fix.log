@@ -1,0 +1,6 @@
+(node:41031) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+  reads: 1,
+  result: 'rejected without exposing an impossible component clock'
+}

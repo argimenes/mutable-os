@@ -1,0 +1,56 @@
+(node:44402) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:44403) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a third-party presentation registers through the exported host SDK and loses its lease at unmount
+ok 1 - a third-party presentation registers through the exported host SDK and loses its lease at unmount
+  ---
+  duration_ms: 19.519959
+  ...
+# Subtest: the public semantic entry point exposes factories and a disposable materialisation only
+ok 2 - the public semantic entry point exposes factories and a disposable materialisation only
+  ---
+  duration_ms: 1.084
+  ...
+# Subtest: a bounded-read consumer can construct independent lazy projections through public contracts
+ok 3 - a bounded-read consumer can construct independent lazy projections through public contracts
+  ---
+  duration_ms: 10.369667
+  ...
+# Subtest: atomic registration reserves the exact detached provider keys after all callbacks return
+ok 4 - atomic registration reserves the exact detached provider keys after all callbacks return
+  ---
+  duration_ms: 0.751709
+  ...
+# Subtest: a projection releases even a source that ends inside subscription registration
+ok 5 - a projection releases even a source that ends inside subscription registration
+  ---
+  duration_ms: 0.395417
+  ...
+# Subtest: JavaScript providers cannot retain mutable values through installed string declarations
+ok 6 - JavaScript providers cannot retain mutable values through installed string declarations
+  ---
+  duration_ms: 0.712083
+  ...
+# (node:44404) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: withdrawal closes the result frame and DOM, resumes parent input and revokes retained buttons
+ok 7 - withdrawal closes the result frame and DOM, resumes parent input and revokes retained buttons
+  ---
+  duration_ms: 59.065417
+  ...
+# Subtest: a provisional descendant and its parent offsets have no canonical Block selection
+ok 8 - a provisional descendant and its parent offsets have no canonical Block selection
+  ---
+  duration_ms: 10.389334
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1184.171334

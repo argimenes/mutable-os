@@ -1,0 +1,46 @@
+Browser state: Chrysalis
+New Document
+Open Document
+Block Topology Laboratory
+Interaction Laboratory
+Save Workspace
+/var/folders/q0/2ktlxrj54ygdjxkg2vx_b30r0000gn/T/chrysalis-restart-NMfPKG /workspace.ink · Modified
+scratch.ink · Modified
+New view
+Save
+Close
+Mark Red
+Mark Blue
+Undo
+Redo
+One
+Two
+Three
+Standoff ranges
+Error: clipboard refused
+◢ []
+node:internal/modules/run_main:122
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
+    3,
++   3,
+-   0,
+    true
+  ]
+
+    at qualifyNativeTextInput (file:///private/tmp/fdc-sdk.V2KIcl/candidate/metamorphosis/chrysalis-i/test/i2-browser.mjs:175:10)
+    at async qualifyI2 (file:///private/tmp/fdc-sdk.V2KIcl/candidate/metamorphosis/chrysalis-i/test/i2-browser.mjs:202:3)
+    at async file:///private/tmp/fdc-sdk.V2KIcl/candidate/metamorphosis/chrysalis-i/test/i2-browser.mjs:416:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [ 3, 3, true ],
+  expected: [ 3, 0, true ],
+  operator: 'deepStrictEqual'
+}
+
+Node.js v22.12.0

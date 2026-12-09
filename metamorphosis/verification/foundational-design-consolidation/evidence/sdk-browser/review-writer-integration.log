@@ -1,0 +1,81 @@
+(node:41009) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:41010) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a root with no text owns creation, removal, stable replay and dirty identity
+ok 1 - a root with no text owns creation, removal, stable replay and dirty identity
+  ---
+  duration_ms: 14.062708
+  ...
+# Subtest: the first text subscriber sees stamped ownership, text metadata and coherent history on commit and replay
+ok 2 - the first text subscriber sees stamped ownership, text metadata and coherent history on commit and replay
+  ---
+  duration_ms: 7.563209
+  ...
+# Subtest: admission rejects ill-formed candidates, false restored clocks and retirement of referenced targets without changing the graph
+ok 3 - admission rejects ill-formed candidates, false restored clocks and retirement of referenced targets without changing the graph
+  ---
+  duration_ms: 2.5265
+  ...
+# Subtest: the last inactive history hold closes after observer delivery and finalisation
+ok 4 - the last inactive history hold closes after observer delivery and finalisation
+  ---
+  duration_ms: 2.242125
+  ...
+# Subtest: runtime disposes two headless owners before an editor-close callback can mutate the other
+ok 5 - runtime disposes two headless owners before an editor-close callback can mutate the other
+  ---
+  duration_ms: 1.055167
+  ...
+# Subtest: text and Property revision maintenance stays bounded as unrelated Blocks grow
+ok 6 - text and Property revision maintenance stays bounded as unrelated Blocks grow
+  ---
+  duration_ms: 21.785084
+  ...
+# Subtest: restored and created text use the same metadata rule for ordinary edits and replay
+ok 7 - restored and created text use the same metadata rule for ordinary edits and replay
+  ---
+  duration_ms: 2.670041
+  ...
+# Subtest: cold admission checks restored components and every owner against one captured baseline
+ok 8 - cold admission checks restored components and every owner against one captured baseline
+  ---
+  duration_ms: 1.139416
+  ...
+# (node:41011) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: the earliest observer sees coherent content, ownership, revisions, history and checkpoint identity on commit and replay
+ok 9 - the earliest observer sees coherent content, ownership, revisions, history and checkpoint identity on commit and replay
+  ---
+  duration_ms: 16.713583
+  ...
+# Subtest: branch divergence and finite history release the last inactive editor exactly once
+ok 10 - branch divergence and finite history release the last inactive editor exactly once
+  ---
+  duration_ms: 12.197958
+  ...
+# Subtest: failed view capture and throwing range accessors preserve revision, allocated IDs and history
+ok 11 - failed view capture and throwing range accessors preserve revision, allocated IDs and history
+  ---
+  duration_ms: 2.390666
+  ...
+# Subtest: an unexpected installer fault revokes the affected owner and permits clean disposal
+ok 12 - an unexpected installer fault revokes the affected owner and permits clean disposal
+  ---
+  duration_ms: 1.415583
+  ...
+# Subtest: one local edit and owner replay have constant measured work across unrelated Block subscribers
+ok 13 - one local edit and owner replay have constant measured work across unrelated Block subscribers
+  ---
+  duration_ms: 24.141458
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 485.236917

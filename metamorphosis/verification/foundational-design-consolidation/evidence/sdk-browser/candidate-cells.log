@@ -1,0 +1,468 @@
+(node:45030) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[
+  {
+    "kind": "array",
+    "n": 1000,
+    "buildMs": 0.38666700000000276,
+    "initialBytes": 56384,
+    "sequentialMs": 0.24279200000000856,
+    "index": {
+      "n": 20,
+      "median": 0.00029,
+      "p95": 0.00971,
+      "max": 0.01083
+    },
+    "insert": {
+      "n": 20,
+      "median": 0.00379,
+      "p95": 0.0065,
+      "max": 0.04175
+    },
+    "retained": 116600,
+    "afterClose": 68152,
+    "releaseMs": 0.045708000000004745,
+    "work": {
+      "allocated": 1020,
+      "copied": 40020,
+      "released": 20,
+      "indexWrites": 0,
+      "lookups": 0
+    }
+  },
+  {
+    "kind": "linked",
+    "n": 1000,
+    "buildMs": 0.4410829999999919,
+    "initialBytes": 92592,
+    "sequentialMs": 0.2204590000000053,
+    "index": {
+      "n": 20,
+      "median": 0.01679,
+      "p95": 0.02533,
+      "max": 0.03704
+    },
+    "insert": {
+      "n": 20,
+      "median": 0.00071,
+      "p95": 0.00496,
+      "max": 0.06712
+    },
+    "retained": 87920,
+    "afterClose": 88280,
+    "releaseMs": 0.02462500000000034,
+    "work": {
+      "allocated": 1020,
+      "copied": 0,
+      "released": 20,
+      "indexWrites": 0,
+      "lookups": 9519
+    }
+  },
+  {
+    "kind": "runs",
+    "n": 1000,
+    "buildMs": 0.06570800000000077,
+    "initialBytes": 3248,
+    "sequentialMs": 0.8441660000000013,
+    "index": {
+      "n": 20,
+      "median": 0.00063,
+      "p95": 0.00096,
+      "max": 0.01292
+    },
+    "insert": {
+      "n": 20,
+      "median": 0.01421,
+      "p95": 0.04321,
+      "max": 0.22629
+    },
+    "retained": -9144,
+    "afterClose": -48432,
+    "releaseMs": 0.06795799999997598,
+    "work": {
+      "allocated": 1000,
+      "copied": 6760,
+      "released": 0,
+      "indexWrites": 148,
+      "lookups": 2476
+    }
+  },
+  {
+    "kind": "sparse",
+    "n": 1000,
+    "buildMs": 0.0037499999999965894,
+    "initialBytes": 11000,
+    "sequentialMs": 1.4448749999999961,
+    "index": {
+      "n": 20,
+      "median": 0.00029,
+      "p95": 0.00054,
+      "max": 0.00075
+    },
+    "insert": {
+      "n": 20,
+      "median": 0.06512,
+      "p95": 0.35262,
+      "max": 0.38204
+    },
+    "retained": 72464,
+    "afterClose": 3288,
+    "releaseMs": 0.06774999999998954,
+    "work": {
+      "allocated": 1000,
+      "copied": 0,
+      "released": 0,
+      "indexWrites": 0,
+      "lookups": 40000
+    }
+  },
+  {
+    "kind": "array",
+    "n": 10000,
+    "buildMs": 0.3391249999999957,
+    "initialBytes": 499848,
+    "sequentialMs": 0.0907500000000141,
+    "index": {
+      "n": 20,
+      "median": 0.00017,
+      "p95": 0.00037,
+      "max": 0.00054
+    },
+    "insert": {
+      "n": 20,
+      "median": 0.00921,
+      "p95": 0.01379,
+      "max": 0.125
+    },
+    "retained": 468560,
+    "afterClose": -21256,
+    "releaseMs": 0.001207999999991216,
+    "work": {
+      "allocated": 10020,
+      "copied": 400020,
+      "released": 20,
+      "indexWrites": 0,
+      "lookups": 0
+    }
+  },
+  {
+    "kind": "linked",
+    "n": 10000,
+    "buildMs": 1.0481670000000065,
+    "initialBytes": 811392,
+    "sequentialMs": 0.18058300000001282,
+    "index": {
+      "n": 20,
+      "median": 0.06158,
+      "p95": 0.11204,
+      "max": 0.12996
+    },
+    "insert": {
+      "n": 20,
+      "median": 0.00063,
+      "p95": 0.01108,
+      "max": 0.03596
+    },
+    "retained": 749712,
+    "afterClose": 757056,
+    "releaseMs": 0.0022919999999828633,
+    "work": {
+      "allocated": 10020,
+      "copied": 0,
+      "released": 20,
+      "indexWrites": 0,
+      "lookups": 82487
+    }
+  },
+  {
+    "kind": "runs",
+    "n": 10000,
+    "buildMs": 0.031334000000015294,
+    "initialBytes": 3496,
+    "sequentialMs": 1.381292000000002,
+    "index": {
+      "n": 20,
+      "median": 0.00083,
+      "p95": 0.03654,
+      "max": 0.038
+    },
+    "insert": {
+      "n": 20,
+      "median": 0.02508,
+      "p95": 0.028,
+      "max": 0.06675
+    },
+    "retained": -652248,
+    "afterClose": -856248,
+    "releaseMs": 0.005416999999994232,
+    "work": {
+      "allocated": 4352,
+      "copied": 6521,
+      "released": 0,
+      "indexWrites": 989,
+      "lookups": 12250
+    }
+  },
+  {
+    "kind": "sparse",
+    "n": 10000,
+    "buildMs": 0.0038749999999936335,
+    "initialBytes": 12392,
+    "sequentialMs": 1.518917000000016,
+    "index": {
+      "n": 20,
+      "median": 0.00137,
+      "p95": 0.00529,
+      "max": 0.03142
+    },
+    "insert": {
+      "n": 20,
+      "median": 0.13192,
+      "p95": 0.48646,
+      "max": 0.69671
+    },
+    "retained": 174208,
+    "afterClose": -25328,
+    "releaseMs": 0.00304199999999355,
+    "work": {
+      "allocated": 2080,
+      "copied": 0,
+      "released": 0,
+      "indexWrites": 0,
+      "lookups": 82568
+    }
+  },
+  {
+    "kind": "array",
+    "n": 100000,
+    "buildMs": 7.975999999999999,
+    "initialBytes": 5121840,
+    "sequentialMs": 0.1115000000000066,
+    "index": {
+      "n": 20,
+      "median": 0.00025,
+      "p95": 0.00042,
+      "max": 0.00058
+    },
+    "insert": {
+      "n": 20,
+      "median": 0.25708,
+      "p95": 1.06021,
+      "max": 1.07138
+    },
+    "retained": 4622568,
+    "afterClose": -277272,
+    "releaseMs": 0.004541999999986501,
+    "work": {
+      "allocated": 100020,
+      "copied": 4000020,
+      "released": 20,
+      "indexWrites": 0,
+      "lookups": 0
+    }
+  },
+  {
+    "kind": "linked",
+    "n": 100000,
+    "buildMs": 5.805707999999981,
+    "initialBytes": 8108960,
+    "sequentialMs": 0.15712500000000773,
+    "index": {
+      "n": 20,
+      "median": 0.22933,
+      "p95": 0.77137,
+      "max": 0.98863
+    },
+    "insert": {
+      "n": 20,
+      "median": 0.00071,
+      "p95": 0.00321,
+      "max": 0.05246
+    },
+    "retained": 7514864,
+    "afterClose": 7514976,
+    "releaseMs": 0.0060409999999819775,
+    "work": {
+      "allocated": 100020,
+      "copied": 0,
+      "released": 20,
+      "indexWrites": 0,
+      "lookups": 823230
+    }
+  },
+  {
+    "kind": "runs",
+    "n": 100000,
+    "buildMs": 0.12087500000001228,
+    "initialBytes": 21496,
+    "sequentialMs": 1.8372499999999832,
+    "index": {
+      "n": 20,
+      "median": 0.03558,
+      "p95": 0.03704,
+      "max": 0.03792
+    },
+    "insert": {
+      "n": 20,
+      "median": 0.04287,
+      "p95": 0.05042,
+      "max": 0.06017
+    },
+    "retained": -7939664,
+    "afterClose": -8287768,
+    "releaseMs": 0.0072079999999914435,
+    "work": {
+      "allocated": 7168,
+      "copied": 7673,
+      "released": 0,
+      "indexWrites": 8371,
+      "lookups": 19732
+    }
+  },
+  {
+    "kind": "sparse",
+    "n": 100000,
+    "buildMs": 0.005040999999948781,
+    "initialBytes": 728,
+    "sequentialMs": 0.9390409999999747,
+    "index": {
+      "n": 20,
+      "median": 0.00121,
+      "p95": 0.00529,
+      "max": 0.03963
+    },
+    "insert": {
+      "n": 20,
+      "median": 0.15508,
+      "p95": 0.40238,
+      "max": 0.53204
+    },
+    "retained": -387080,
+    "afterClose": -587392,
+    "releaseMs": 0.005625000000009095,
+    "work": {
+      "allocated": 2088,
+      "copied": 0,
+      "released": 0,
+      "indexWrites": 0,
+      "lookups": 82760
+    }
+  },
+  {
+    "kind": "array",
+    "n": 1000000,
+    "buildMs": 100.818375,
+    "initialBytes": 52636504,
+    "sequentialMs": 0.1024169999999458,
+    "index": {
+      "n": 20,
+      "median": 0.00087,
+      "p95": 0.00133,
+      "max": 0.00142
+    },
+    "insert": {
+      "n": 20,
+      "median": 4.74338,
+      "p95": 17.92792,
+      "max": 19.664
+    },
+    "retained": 46376712,
+    "afterClose": -2623056,
+    "releaseMs": 0.005291999999940344,
+    "work": {
+      "allocated": 1000020,
+      "copied": 40000020,
+      "released": 20,
+      "indexWrites": 0,
+      "lookups": 0
+    }
+  },
+  {
+    "kind": "linked",
+    "n": 1000000,
+    "buildMs": 168.777333,
+    "initialBytes": 81004592,
+    "sequentialMs": 0.3658339999999498,
+    "index": {
+      "n": 20,
+      "median": 2.76679,
+      "p95": 4.43396,
+      "max": 9.95783
+    },
+    "insert": {
+      "n": 20,
+      "median": 0.00271,
+      "p95": 0.00867,
+      "max": 0.09254
+    },
+    "retained": 75078512,
+    "afterClose": 75078624,
+    "releaseMs": 0.0071250000000873115,
+    "work": {
+      "allocated": 1000020,
+      "copied": 0,
+      "released": 20,
+      "indexWrites": 0,
+      "lookups": 8230593
+    }
+  },
+  {
+    "kind": "runs",
+    "n": 1000000,
+    "buildMs": 0.5329580000000078,
+    "initialBytes": 192888,
+    "sequentialMs": 2.2353749999999764,
+    "index": {
+      "n": 20,
+      "median": 0.03713,
+      "p95": 0.04008,
+      "max": 0.04163
+    },
+    "insert": {
+      "n": 20,
+      "median": 0.16892,
+      "p95": 0.25892,
+      "max": 0.268
+    },
+    "retained": -82675048,
+    "afterClose": -83232144,
+    "releaseMs": 0.007749999999987267,
+    "work": {
+      "allocated": 7168,
+      "copied": 7668,
+      "released": 0,
+      "indexWrites": 81670,
+      "lookups": 26727
+    }
+  },
+  {
+    "kind": "sparse",
+    "n": 1000000,
+    "buildMs": 0.0039159999998901185,
+    "initialBytes": 632,
+    "sequentialMs": 0.9032500000000709,
+    "index": {
+      "n": 20,
+      "median": 0.00133,
+      "p95": 0.00579,
+      "max": 0.04121
+    },
+    "insert": {
+      "n": 20,
+      "median": 0.12108,
+      "p95": 0.36871,
+      "max": 0.39137
+    },
+    "retained": -5723904,
+    "afterClose": -5924144,
+    "releaseMs": 0.006041999999979453,
+    "work": {
+      "allocated": 2088,
+      "copied": 0,
+      "released": 0,
+      "indexWrites": 0,
+      "lookups": 82760
+    }
+  }
+]

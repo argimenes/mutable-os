@@ -1,0 +1,214 @@
+(node:42596) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+  "chrome": "158.0.8127.108",
+  "lifecycle": {
+    "open": [
+      1,
+      2
+    ],
+    "closed": [
+      0,
+      1
+    ],
+    "children": 0
+  },
+  "projection": {
+    "occurrences": 2,
+    "endpointPairsChecked": 48
+  },
+  "rows": [
+    {
+      "n": 10000,
+      "marks": 64,
+      "clients": 0,
+      "mountMs": 0,
+      "samples": 24,
+      "median": 0.10000002384185791,
+      "p95": 0.2999999523162842,
+      "max": 0.30000007152557373,
+      "totals": {
+        "nativeText": 0,
+        "selection": 0,
+        "rangeWrites": 0,
+        "frame": 0
+      },
+      "count": {
+        "nativeText": 0,
+        "selection": 0,
+        "rangeWrites": 0,
+        "frame": 0,
+        "captionWrites": 0
+      },
+      "propertyLookups": 0,
+      "eligibleMarkUpdates": 0,
+      "detail": {
+        "coordinateSteps": 0,
+        "pairWrites": 0,
+        "chunksMade": 12,
+        "unitsIndexed": 11039,
+        "directoryWrites": 191,
+        "lookups": 888,
+        "unitsJoined": 0,
+        "historyUnits": 30,
+        "historyPropertyChanges": 64,
+        "propertyLookups": 0,
+        "liveAnchors": 128,
+        "anchorsRelocated": 1890,
+        "boundaryWrites": 128,
+        "anchorIndexSteps": 1309,
+        "intervalIndexSteps": 475,
+        "ownerDeliveries": 0,
+        "eligibleBlockListeners": 30,
+        "eligibleOwnerListeners": 0
+      },
+      "coherent": true,
+      "retainedBytes": 280676,
+      "afterRelease": 254088
+    },
+    {
+      "n": 10000,
+      "marks": 64,
+      "clients": 1,
+      "mountMs": 3,
+      "samples": 24,
+      "median": 0.30000007152557373,
+      "p95": 1.2000000476837158,
+      "max": 1.3000000715255737,
+      "totals": {
+        "nativeText": 4.399999976158142,
+        "selection": 13.099999904632568,
+        "rangeWrites": 0,
+        "frame": 0
+      },
+      "count": {
+        "nativeText": 30,
+        "selection": 15,
+        "rangeWrites": 0,
+        "frame": 0,
+        "captionWrites": 0
+      },
+      "propertyLookups": 0,
+      "eligibleMarkUpdates": 0,
+      "detail": {
+        "coordinateSteps": 0,
+        "pairWrites": 0,
+        "chunksMade": 12,
+        "unitsIndexed": 11039,
+        "directoryWrites": 191,
+        "lookups": 1371,
+        "unitsJoined": 0,
+        "historyUnits": 30,
+        "historyPropertyChanges": 64,
+        "propertyLookups": 20,
+        "liveAnchors": 128,
+        "anchorsRelocated": 1890,
+        "boundaryWrites": 128,
+        "anchorIndexSteps": 1444,
+        "intervalIndexSteps": 475,
+        "ownerDeliveries": 30,
+        "eligibleBlockListeners": 60,
+        "eligibleOwnerListeners": 30
+      },
+      "coherent": true,
+      "retainedBytes": 201080,
+      "afterRelease": 111864
+    },
+    {
+      "n": 10000,
+      "marks": 64,
+      "clients": 2,
+      "mountMs": 1.2000000476837158,
+      "samples": 24,
+      "median": 0.5,
+      "p95": 1.2000000476837158,
+      "max": 1.399999976158142,
+      "totals": {
+        "nativeText": 7.9999998807907104,
+        "selection": 12.899999856948853,
+        "rangeWrites": 0,
+        "frame": 0
+      },
+      "count": {
+        "nativeText": 60,
+        "selection": 15,
+        "rangeWrites": 0,
+        "frame": 0,
+        "captionWrites": 0
+      },
+      "propertyLookups": 0,
+      "eligibleMarkUpdates": 0,
+      "detail": {
+        "coordinateSteps": 0,
+        "pairWrites": 0,
+        "chunksMade": 12,
+        "unitsIndexed": 11039,
+        "directoryWrites": 191,
+        "lookups": 1854,
+        "unitsJoined": 0,
+        "historyUnits": 30,
+        "historyPropertyChanges": 64,
+        "propertyLookups": 40,
+        "liveAnchors": 128,
+        "anchorsRelocated": 1890,
+        "boundaryWrites": 128,
+        "anchorIndexSteps": 1579,
+        "intervalIndexSteps": 475,
+        "ownerDeliveries": 60,
+        "eligibleBlockListeners": 90,
+        "eligibleOwnerListeners": 60
+      },
+      "coherent": true,
+      "retainedBytes": 135996,
+      "afterRelease": 13144
+    },
+    {
+      "n": 100000,
+      "marks": 10000,
+      "clients": 1,
+      "mountMs": 27.600000023841858,
+      "samples": 6,
+      "median": 2.3000000715255737,
+      "p95": 23.5,
+      "max": 23.5,
+      "totals": {
+        "nativeText": 10.300000190734863,
+        "selection": 62.39999985694885,
+        "rangeWrites": 0,
+        "frame": 16.299999833106995
+      },
+      "count": {
+        "nativeText": 6,
+        "selection": 3,
+        "rangeWrites": 0,
+        "frame": 6,
+        "captionWrites": 120
+      },
+      "propertyLookups": 120,
+      "eligibleMarkUpdates": 0,
+      "detail": {
+        "coordinateSteps": 0,
+        "pairWrites": 0,
+        "chunksMade": 100,
+        "unitsIndexed": 101027,
+        "directoryWrites": 692,
+        "lookups": 268099,
+        "unitsJoined": 0,
+        "historyUnits": 6,
+        "historyPropertyChanges": 10000,
+        "propertyLookups": 140,
+        "liveAnchors": 20000,
+        "anchorsRelocated": 0,
+        "boundaryWrites": 20000,
+        "anchorIndexSteps": 350180,
+        "intervalIndexSteps": 133656,
+        "ownerDeliveries": 6,
+        "eligibleBlockListeners": 12,
+        "eligibleOwnerListeners": 6
+      },
+      "coherent": true,
+      "retainedBytes": 8609176,
+      "afterRelease": 975452
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+
+> test:browser
+> npm run build && node test/browser.mjs
+
+
+> build
+> npm --prefix ../../atlas-viewer run build
+
+
+> metamorphosis-atlas-viewer@1.0.0 build
+> node build.mjs
+
+▲ [WARNING] Cannot find base config file "../../tsconfig.reactive.json" [tsconfig.json]
+
+    ../scripts/compact-canonical/tsconfig.json:1:12:
+      1 │ {"extends": "../../tsconfig.reactive.json", "include": ["./*.ts"]}
+        ╵             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+✘ [ERROR] Could not resolve "../../src/persistence/native-resource"
+
+    ../scripts/compact-canonical/model.ts:2:69:
+      2 │ ... type NativeDocument} from '../../src/persistence/native-resource';
+        ╵                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+✘ [ERROR] Could not resolve "../../src/rendering/direct-character-cells"
+
+    ../scripts/compact-canonical/presentation.ts:2:66:
+      2 │ ...ellPresentation} from '../../src/rendering/direct-character-cells';
+        ╵                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+✘ [ERROR] Could not resolve "../../src/history/stage-c-gates/portable"
+
+    ../scripts/compact-canonical/model.ts:3:37:
+      3 │ ...ateNativeTextSpan} from '../../src/history/stage-c-gates/portable';
+        ╵                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+✘ [ERROR] Could not resolve "../../src/history/preplan-spike/wire"
+
+    ../scripts/compact-canonical/model.ts:4:55:
+      4 │ ..., decodeAuthoredValue} from '../../src/history/preplan-spike/wire';
+        ╵                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+✘ [ERROR] Could not resolve "../../src/block-tree/external-reference"
+
+    ../scripts/compact-canonical/model.ts:5:56:
+      5 │ ... externalAssetLink} from '../../src/block-tree/external-reference';
+        ╵                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+✘ [ERROR] Could not resolve "../../src/block-tree/clone"
+
+    ../scripts/compact-canonical/model.ts:6:20:
+      6 │ import {clone} from '../../src/block-tree/clone';
+        ╵                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+✘ [ERROR] Could not resolve "../../src/block-tree/commit-capture"
+
+    ../scripts/compact-canonical/model.ts:7:21:
+      7 │ import {freeze} from '../../src/block-tree/commit-capture';
+        ╵                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+✘ [ERROR] Could not resolve "../../src/interchange/ranges"
+
+    ../scripts/compact-canonical/model.ts:8:95:
+      8 │ ... clipProperties, replacePoint} from '../../src/interchange/ranges';
+        ╵                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+✘ [ERROR] Could not resolve "../../src/block-tree/mode-editing"
+
+    ../scripts/compact-canonical/model.ts:9:51:
+      9 │ ...tionError, modeJoinError} from '../../src/block-tree/mode-editing';
+        ╵                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+✘ [ERROR] Could not resolve "../../src/rendering/standoff-styles"
+
+    ../scripts/compact-canonical/presentation.ts:3:67:
+      3 │ ...At,standoffStyleSchema} from '../../src/rendering/standoff-styles';
+        ╵                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+✘ [ERROR] Could not resolve "../../src/block-tree/position-map"
+
+    ../scripts/compact-canonical/presentation.ts:4:33:
+      4 │ import {ReplacePositionMap} from '../../src/block-tree/position-map';
+        ╵                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+✘ [ERROR] Could not resolve "../../src/input/graphemes"
+
+    ../scripts/compact-canonical/editing-index.ts:2:33:
+      2 │ import {graphemeBoundaries} from '../../src/input/graphemes';
+        ╵                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+/Users/iianneill/Documents/GitHub/speedy-ts-reactive/atlas-viewer/node_modules/esbuild/lib/main.js:1467
+  let error = new Error(text);
+              ^
+
+Error: Build failed with 12 errors:
+../scripts/compact-canonical/editing-index.ts:2:33: ERROR: Could not resolve "../../src/input/graphemes"
+../scripts/compact-canonical/model.ts:2:69: ERROR: Could not resolve "../../src/persistence/native-resource"
+../scripts/compact-canonical/model.ts:3:37: ERROR: Could not resolve "../../src/history/stage-c-gates/portable"
+../scripts/compact-canonical/model.ts:4:55: ERROR: Could not resolve "../../src/history/preplan-spike/wire"
+../scripts/compact-canonical/model.ts:5:56: ERROR: Could not resolve "../../src/block-tree/external-reference"
+...
+    at failureErrorWithLog (/Users/iianneill/Documents/GitHub/speedy-ts-reactive/atlas-viewer/node_modules/esbuild/lib/main.js:1467:15)
+    at /Users/iianneill/Documents/GitHub/speedy-ts-reactive/atlas-viewer/node_modules/esbuild/lib/main.js:926:25
+    at /Users/iianneill/Documents/GitHub/speedy-ts-reactive/atlas-viewer/node_modules/esbuild/lib/main.js:878:52
+    at buildResponseToResult (/Users/iianneill/Documents/GitHub/speedy-ts-reactive/atlas-viewer/node_modules/esbuild/lib/main.js:924:7)
+    at /Users/iianneill/Documents/GitHub/speedy-ts-reactive/atlas-viewer/node_modules/esbuild/lib/main.js:951:16
+    at responseCallbacks.<computed> (/Users/iianneill/Documents/GitHub/speedy-ts-reactive/atlas-viewer/node_modules/esbuild/lib/main.js:603:9)
+    at handleIncomingPacket (/Users/iianneill/Documents/GitHub/speedy-ts-reactive/atlas-viewer/node_modules/esbuild/lib/main.js:658:12)
+    at Socket.readFromStdout (/Users/iianneill/Documents/GitHub/speedy-ts-reactive/atlas-viewer/node_modules/esbuild/lib/main.js:581:7)
+    at Socket.emit (node:events:524:28)
+    at addChunk (node:internal/streams/readable:561:12) {
+  errors: [Getter/Setter],
+  warnings: [Getter/Setter]
+}
+
+Node.js v22.12.0

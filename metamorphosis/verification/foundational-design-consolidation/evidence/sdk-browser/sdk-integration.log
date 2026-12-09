@@ -1,0 +1,68 @@
+(node:40004) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:40005) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: resolved module edges respect the SDK, including re-exports and dynamic imports
+ok 1 - resolved module edges respect the SDK, including re-exports and dynamic imports
+  ---
+  duration_ms: 138.742541
+  ...
+# Subtest: semantic SDK and all registered foundation types compile without DOM or Node globals
+ok 2 - semantic SDK and all registered foundation types compile without DOM or Node globals
+  ---
+  duration_ms: 807.897125
+  ...
+# Subtest: Solid fixture and independent browser workload import only public host and semantic entries
+ok 3 - Solid fixture and independent browser workload import only public host and semantic entries
+  ---
+  duration_ms: 13.105042
+  ...
+# Subtest: I2 desktop, local adapter and independent fixtures use public semantic, admission and lifecycle entries
+ok 4 - I2 desktop, local adapter and independent fixtures use public semantic, admission and lifecycle entries
+  ---
+  duration_ms: 80.06125
+  ...
+# Subtest: physical input and semantic authority have no concrete composite dispatch
+ok 5 - physical input and semantic authority have no concrete composite dispatch
+  ---
+  duration_ms: 1.530083
+  ...
+# Subtest: the headless arbiter is independent of gesture vocabulary, native events and providers
+ok 6 - the headless arbiter is independent of gesture vocabulary, native events and providers
+  ---
+  duration_ms: 0.405
+  ...
+# (node:40006) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a third-party presentation registers through the exported host SDK and loses its lease at unmount
+ok 7 - a third-party presentation registers through the exported host SDK and loses its lease at unmount
+  ---
+  duration_ms: 10.147375
+  ...
+# Subtest: the public semantic entry point exposes factories and a disposable materialisation only
+ok 8 - the public semantic entry point exposes factories and a disposable materialisation only
+  ---
+  duration_ms: 0.354916
+  ...
+# Subtest: a bounded-read consumer can construct independent lazy projections through public contracts
+ok 9 - a bounded-read consumer can construct independent lazy projections through public contracts
+  ---
+  duration_ms: 12.268125
+  ...
+# (node:40007) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: withdrawal closes the result frame and DOM, resumes parent input and revokes retained buttons
+ok 10 - withdrawal closes the result frame and DOM, resumes parent input and revokes retained buttons
+  ---
+  duration_ms: 84.291083
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1737.785542

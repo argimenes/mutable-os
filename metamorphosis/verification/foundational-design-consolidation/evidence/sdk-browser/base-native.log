@@ -1,0 +1,60 @@
+
+> test:browser
+> npm run build && node test/browser.mjs
+
+
+> build
+> npm --prefix ../../atlas-viewer run build
+
+
+> metamorphosis-atlas-viewer@1.0.0 build
+> node build.mjs
+
+✘ [ERROR] Could not resolve "../../experiments/lightweight-cells/cells.mjs"
+
+    prototypes/chrysalis.js:13:25:
+      13 │ ...{ CellText } from '../../experiments/lightweight-cells/cells.mjs';
+         ╵                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+✘ [ERROR] Could not resolve "../../scripts/compact-canonical/model"
+
+    prototypes/chrysalis.js:14:32:
+      14 │ ... { CompactDocument } from '../../scripts/compact-canonical/model';
+         ╵                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+✘ [ERROR] Could not resolve "../../scripts/compact-canonical/presentation"
+
+    prototypes/chrysalis.js:15:34:
+      15 │ ...gOccurrence } from '../../scripts/compact-canonical/presentation';
+         ╵                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+✘ [ERROR] Could not resolve "../../scripts/compact-canonical/fixture"
+
+    prototypes/chrysalis.js:16:29:
+      16 │ ...t { fixtureBytes } from '../../scripts/compact-canonical/fixture';
+         ╵                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+/Users/iianneill/Documents/GitHub/speedy-ts-reactive/atlas-viewer/node_modules/esbuild/lib/main.js:1467
+  let error = new Error(text);
+              ^
+
+Error: Build failed with 4 errors:
+prototypes/chrysalis.js:13:25: ERROR: Could not resolve "../../experiments/lightweight-cells/cells.mjs"
+prototypes/chrysalis.js:14:32: ERROR: Could not resolve "../../scripts/compact-canonical/model"
+prototypes/chrysalis.js:15:34: ERROR: Could not resolve "../../scripts/compact-canonical/presentation"
+prototypes/chrysalis.js:16:29: ERROR: Could not resolve "../../scripts/compact-canonical/fixture"
+    at failureErrorWithLog (/Users/iianneill/Documents/GitHub/speedy-ts-reactive/atlas-viewer/node_modules/esbuild/lib/main.js:1467:15)
+    at /Users/iianneill/Documents/GitHub/speedy-ts-reactive/atlas-viewer/node_modules/esbuild/lib/main.js:926:25
+    at /Users/iianneill/Documents/GitHub/speedy-ts-reactive/atlas-viewer/node_modules/esbuild/lib/main.js:878:52
+    at buildResponseToResult (/Users/iianneill/Documents/GitHub/speedy-ts-reactive/atlas-viewer/node_modules/esbuild/lib/main.js:924:7)
+    at /Users/iianneill/Documents/GitHub/speedy-ts-reactive/atlas-viewer/node_modules/esbuild/lib/main.js:951:16
+    at responseCallbacks.<computed> (/Users/iianneill/Documents/GitHub/speedy-ts-reactive/atlas-viewer/node_modules/esbuild/lib/main.js:603:9)
+    at handleIncomingPacket (/Users/iianneill/Documents/GitHub/speedy-ts-reactive/atlas-viewer/node_modules/esbuild/lib/main.js:658:12)
+    at Socket.readFromStdout (/Users/iianneill/Documents/GitHub/speedy-ts-reactive/atlas-viewer/node_modules/esbuild/lib/main.js:581:7)
+    at Socket.emit (node:events:524:28)
+    at addChunk (node:internal/streams/readable:561:12) {
+  errors: [Getter/Setter],
+  warnings: [Getter/Setter]
+}
+
+Node.js v22.12.0
