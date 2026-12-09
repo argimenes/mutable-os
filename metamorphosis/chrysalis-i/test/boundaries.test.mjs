@@ -77,7 +77,7 @@ test('resolved module edges respect the SDK, including re-exports and dynamic im
         (sourceDirectory !== '.' && path.dirname(dependencyPath) === sourceDirectory) ||
         (file === 'index.ts' && dependencyPath.startsWith('core/')) ||
         (file === 'html/block-presentation.ts' && dependencyPath === 'index.ts') ||
-        (file === 'html.ts' && ['html/views.ts', 'html/text-view.ts', 'html/block-presentation.ts', 'html/standoff-rendering.ts', 'html/frame-coordinator.ts'].includes(dependencyPath)) ||
+        (file === 'html.ts' && ['html/views.ts', 'html/text-view.ts', 'html/block-presentation.ts', 'html/standoff-rendering.ts', 'html/frame-coordinator.ts', 'html/geometry-observation.ts'].includes(dependencyPath)) ||
         (['extensions/foundation-html.ts', 'extensions/topology-html.ts'].includes(file) &&
           dependencyPath === 'html.ts') ||
         (['html/views.ts', 'html/navigation.ts'].includes(file) &&

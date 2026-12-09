@@ -137,3 +137,16 @@ export function checkActorSemanticAdmission(resource: Resource, property: number
   // @ts-expect-error Only the lease, acting for the host, supplies final participant grants.
   resource.semantics.dispatch(edit, resource.revision, () => true);
 }
+
+/** Exercise callback declarations at the public scheduling boundary without running them. */
+export function checkSynchronousReactions(scope: import('@metamorphosis/chrysalis-i1/html').FrameScope) {
+  const namedVoid = (): void => {};
+  const namedNumber = () => 3;
+  scope.enqueue('layout', {}, namedVoid);
+  scope.enqueue('measure', {}, namedNumber);
+  // @ts-expect-error An async function cannot install a synchronous layout reaction.
+  scope.enqueue('layout', {}, async () => {});
+  const sometimesAsync = (): number | Promise<number> => Promise.resolve(1);
+  // @ts-expect-error A possibly deferred result also requires a separate acquisition step.
+  scope.enqueue('paint', {}, sometimesAsync);
+}

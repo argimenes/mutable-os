@@ -14,9 +14,17 @@ export function mountAnnotationMinimap(presentation, svg) {
   let paints = 0;
   let notifications = 0;
   let segmentsRead = 0;
-  const unsubscribe = presentation.observeGeometry((changes) => {
+  frame.own(() => {
+    damaged.clear();
+    for (const { node } of paths.values()) node.remove();
+    paths.clear();
+  });
+  presentation.observeCurrent(frame, (notice) => {
     notifications++;
-    for (const segment of changes) damaged.add(segment);
+    // A reset can also remove paths, including after a subscriber cursor gap.
+    for (const id of notice.kind === 'reset' ? paths.keys() : notice.removed) damaged.add(id);
+    for (const row of notice.rows) damaged.add(row.id);
+    if (!damaged.size) return;
     frame.enqueue('paint', paintKey, paintDamagedSilhouettes);
   });
   /** Reconcile only changed silhouettes. Coordinates and identity come from the owning
@@ -73,12 +81,6 @@ export function mountAnnotationMinimap(presentation, svg) {
   return {
     /** Lifetime-local totals for notifications, executed paints and individual consumed slices. */
     work: () => ({ notifications, paints, segmentsRead, visibleSegments: paths.size }),
-    dispose() {
-      unsubscribe();
-      frame.dispose();
-      damaged.clear();
-      for (const { node } of paths.values()) node.remove();
-      paths.clear();
-    },
+    dispose: frame.dispose,
   };
 }

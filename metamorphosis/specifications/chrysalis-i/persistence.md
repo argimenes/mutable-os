@@ -9,6 +9,10 @@ The proposed Chrysalis profile of Mutable JSON stores Blocks and edges as flat c
 
 A host may also create a transient Document without binding it to storage. Its field value is an explicit projection of authored text and Standoff records. Opening, editing, committing and disposing that field perform zero file operations. [SemanticInput](semantic-input.md)
 
+## Emergence I · approved storage boundary
+
+The Cabinet and Adoption contract governs the next storage increment. The current folder adapter uses relative binding names and explicit version-checked replacement. It can host the existing Chrysalis profile. Emergence adds external viewing, safe adoption of files and dependent assets, Cabinet selection and portability checks. Legacy media needs version-aware admission or conversion. Unknown or unsafe material stays preserved or explicitly read-only. [Cabinet and adoption contract](roadmap.md#cabinet-and-adoption-contract) · [Readiness evidence](../../verification/final-chrysalis/readiness.md)
+
 ## Two files from the same session
 
 The short IDs are distinct within their declared scopes. The folder contains the Workspace and a Document at `Letters/folio.ink`. Reopen either independently. The Workspace's root provides the implicit parent for P1. The Document's owned content role is the route to P4. Bounds describe the spatial Window. Other placements use host layout.

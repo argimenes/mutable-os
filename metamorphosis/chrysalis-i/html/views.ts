@@ -17,7 +17,7 @@ import {
   type BlockEffectSurface,
   type VisualPropertyParent,
 } from './block-presentation.ts';
-import { browserFrameClock, createFrameCoordinator, type FrameScope } from './frame-coordinator.ts';
+import { createRenderingEnvironments, type FrameScope } from './frame-coordinator.ts';
 import {
   StandoffRenderers,
   type RenderRegistration,
@@ -173,13 +173,15 @@ export function createViews(
   options: {
     /** Enable registered semantic drawing and native run styles. Defaults to true. */
     semanticPresentation?: boolean;
+    /** Host-owned Window cadences shared with independently configured registries. */
+    environments?: ReturnType<typeof createRenderingEnvironments>;
   } = {},
 ) {
   const views = new Map<string, View>();
   const styles = new Map<string, MarkStyle>();
   // Two registries can represent independent applications in one browsing context.
   // Within this registry every live or detached mount in a Window shares a clock.
-  const environments = new WeakMap<Window, ReturnType<typeof createFrameCoordinator>>();
+  const environments = options.environments ?? createRenderingEnvironments();
   const renderers = new StandoffRenderers();
   const effects = new Map<string, BlockPropertyEffect>();
   let semantics: Registry | undefined;
@@ -337,12 +339,7 @@ export function createViews(
           if (!localFrame) {
             const window = host.ownerDocument?.defaultView;
             if (!window) throw Error('Deferred presentation requires a mounted browser Window');
-            let environment = environments.get(window);
-            if (!environment) {
-              environment = createFrameCoordinator(browserFrameClock(window));
-              environments.set(window, environment);
-            }
-            localFrame = environment.scope(disposeFailedSurface);
+            localFrame = environments.scope(window, disposeFailedSurface);
           }
           return localFrame;
         }
@@ -363,8 +360,7 @@ export function createViews(
                   ref,
                   parent: visualParent,
                   deferLateLayout(apply) {
-                    const environment = environments.get(host.ownerDocument.defaultView!);
-                    const phase = environment?.phase();
+                    const phase = environments.phase(host.ownerDocument.defaultView!);
                     if (phase !== 'measure' && phase !== 'paint') return false;
                     acquireFrameScope().enqueue('layout', propertyLayoutKey, apply);
                     return true;

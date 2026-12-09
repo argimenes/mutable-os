@@ -8,8 +8,10 @@
  * [Fragment](../../ontology/glossary.md#term-fragment) — Measured, clipped piece in occurrence CSS pixels.
  * [Occurrence](../../ontology/glossary.md#term-occurrence) — Scope of the cache, drawing keys and run styles.
  */
+import { createGeometryObservation, type GeometryRow } from './geometry-observation.ts';
+import type { FrameScope } from './frame-coordinator.ts';
 import { Channel } from '../shared/publication.ts';
-import type { Editor, PropertySegmentSnapshot, SegmentHit } from '../sdk.ts';
+import type { Editor, PropertySegmentSnapshot, SegmentHit, SourceInterval } from '../sdk.ts';
 import type { ViewPort } from './views.ts';
 import type { RenderRegistration, RenderSlice } from './standoff-rendering.ts';
 import { createOwnedDrawing, svgNamespace, type DrawingWork } from './owned-drawing.ts';
@@ -52,6 +54,8 @@ interface TextOccurrence {
   editor?: Editor;
   /** Reconcile pending semantic and native projections before geometry reads. */
   prepare(): void;
+  /** Live headers awaiting join in Layout, local to this mount's received delta. */
+  pendingHeader?(id: number): boolean;
   /** Host diagnostic for a rendering provider. Its exceptions are isolated. */
   failed?(key: string, reason: unknown): void;
 }
@@ -72,10 +76,35 @@ export function mountSegmentPresentation(source: TextOccurrence) {
     svgRemoved: 0,
   };
   const publications = new Channel<readonly (string | number)[]>();
+  // Retirements from one source installation travel with its other measured rows.
+  const retiredRows: (string | number)[] = [];
+  const origin = Object.freeze({
+    kind: saved ? ('saved' as const) : ('live' as const),
+    block: Object.freeze({ ...port.ref }),
+    occurrence: Symbol('Text occurrence'),
+  });
+  // An observer can join from an earlier writer listener, before this mount receives
+  // the delta. Reissue its inventory once the local damage fences have been installed.
+  let joinedBeforeInstall = false;
+  let appliedRevision = sourceRevision();
+  const feed = createGeometryObservation(
+    origin.occurrence,
+    () => {
+      const rows: GeometryRow[] = [];
+      for (const binding of bindings.values()) {
+        const row = readGeometryRow(binding.id);
+        if (row) rows.push(row);
+      }
+      return rows;
+    },
+    readGeometryRow,
+  );
   // Geometry observers see installed slices together. Each observer chooses
   // whether to act immediately or enqueue its own keyed presentation reaction.
   function publishChanges(ids: readonly (string | number)[]) {
-    if (!closed && ids.length && publications.size)
+    if (closed) return;
+    feed.publish(ids);
+    if (ids.length && publications.size)
       publications.notifyEligibleListeners(
         Object.freeze(ids),
         () => {},
@@ -114,6 +143,7 @@ export function mountSegmentPresentation(source: TextOccurrence) {
     overlay,
     frame,
     measured: publishMeasuredSegments,
+    hasRetirements: () => retiredRows.length > 0,
     prepare() {
       const apply = pendingEffects;
       pendingEffects = undefined;
@@ -160,8 +190,42 @@ export function mountSegmentPresentation(source: TextOccurrence) {
       }
     );
   }
+  /** Read only an eligible join. A writer observer may run before this projection's
+   * own subscriber during CC01. Refuse that interval and the deferred header repair
+   * without traversing sibling bindings or scheduling any recovery from the reader. */
+  function readCurrentSlice(id: string | number) {
+    if (closed || frame.closed || source.provisional?.()) return;
+    const key = String(id);
+    const binding = bindings.get(key);
+    if (!binding?.slice) return;
+    const publishing = editor?.publishing;
+    if (publishing && publishing.revision !== appliedRevision) {
+      // Header-only transactions identify all touched headers. A splice or a run
+      // change may still reshape this row before the mount installs its local damage.
+      if (
+        publishing.splice ||
+        publishing.properties.length ||
+        (typeof binding.property === 'number' && publishing.headers?.includes(binding.property))
+      )
+        return;
+    }
+    if (typeof binding.property === 'number' && source.pendingHeader?.(binding.property)) return;
+    if (binding.slice.header !== binding.hit.header) return;
+    const physical = geometry.read(key);
+    if (
+      physical.status !== binding.slice.status ||
+      physical.generation !== binding.slice.generation
+    )
+      return;
+    return binding.slice;
+  }
+  function readGeometryRow(id: string | number): GeometryRow | undefined {
+    const binding = bindings.get(String(id));
+    if (!binding || !('render' in binding.registration.provider)) return;
+    return Object.freeze({ id: binding.id, slice: readCurrentSlice(id) });
+  }
   /** Release all collaborators for one binding. Late notifications cannot revive it. */
-  function removeSegment(id: string | number) {
+  function removeSegment(id: string | number, batch?: (string | number)[]) {
     const key = String(id),
       binding = bindings.get(key);
     if (!binding) return;
@@ -177,7 +241,8 @@ export function mountSegmentPresentation(source: TextOccurrence) {
     } else {
       geometry.remove(key);
       binding.drawing?.dispose();
-      publishChanges([binding.id]);
+      if (batch) batch.push(binding.id);
+      else publishChanges([binding.id]);
     }
   }
   /** Install or refresh a single joined hit. Header-only changes reuse the
@@ -218,13 +283,13 @@ export function mountSegmentPresentation(source: TextOccurrence) {
     } else if (headerOnly) geometry.invalidateOverlay(key);
     else {
       const active = binding;
-      geometry.stage(key, () => currentSpan(active));
+      geometry.stage(key, () => currentSpan(active), registration.provider.placement !== 'none');
     }
   }
   /** Publish a geometry delta only after all shared reads are complete. Renderer failure
    * releases that binding's drawing and subscription. Other providers keep their resources. */
-  function publishMeasuredSegments(changed: readonly string[], generation: number) {
-    const published: (string | number)[] = [];
+  function publishMeasuredSegments(changed: readonly string[]) {
+    const published = retiredRows.splice(0);
     for (const key of changed) {
       if (closed) break;
       const binding = bindings.get(key);
@@ -232,7 +297,7 @@ export function mountSegmentPresentation(source: TextOccurrence) {
       const hit = currentHit(binding);
       const coverage = hit && visibleCoverage(hit);
       if (!hit || !coverage) {
-        removeSegment(key);
+        removeSegment(key, published);
         continue;
       }
       const result = geometry.read(key);
@@ -251,7 +316,9 @@ export function mountSegmentPresentation(source: TextOccurrence) {
         header: hit.header,
         segment: Object.freeze({ ...hit.segment, anchor: Object.freeze({ ...anchor }) }),
         coverage: Object.freeze(coverage),
-        generation,
+        source: origin,
+        revision: binding.revision,
+        generation: result.generation,
         status: result.status,
         fragments: Object.freeze(
           result.fragments.map((box) =>
@@ -277,10 +344,7 @@ export function mountSegmentPresentation(source: TextOccurrence) {
       if (closed) break;
       const binding = bindings.get(key);
       if (!binding?.slice || !('render' in binding.registration.provider)) continue;
-      if (geometry.read(key).status === 'pending') {
-        geometry.invalidateOverlay(key);
-        continue;
-      }
+      if (!readCurrentSlice(binding.id)) continue;
       try {
         binding.drawing ??= createOwnedDrawing(overlay, binding.hit, work);
         binding.drawing.render(binding.slice, binding.registration.provider.render);
@@ -297,14 +361,150 @@ export function mountSegmentPresentation(source: TextOccurrence) {
   }
   port.onClose(() => {
     closed = true;
+    feed.dispose();
     publications.withdrawAndCloseListeners(() => {});
     for (const key of bindings.keys()) removeSegment(key);
     geometry.dispose();
     overlay.remove();
     if (needsPosition) container.style.position = previousPosition;
   });
+  /** Lease raw boxes for an interval of the current source revision. Update explicitly
+   * to adopt a new interval/revision. A pinned interval can never silently follow an edit.
+   * Either lifetime can retire the demand. Only the source adapter converts scalar gaps. */
+  function requestFragments(owner: FrameScope, interval: SourceInterval, changed?: () => void) {
+    const key = Symbol('raw geometry');
+    const paintKey = {};
+    let live = true;
+    let revision: number;
+    let releaseMount: () => void = () => {};
+    let releaseOwner: () => void = () => {};
+    function release() {
+      if (!live) return;
+      live = false;
+      owner.cancel('paint', paintKey);
+      geometry.remove(key);
+      releaseMount();
+      releaseOwner();
+    }
+    function update(next: SourceInterval) {
+      const { start, end } = next;
+      if (!live || closed || frame.closed || owner.closed) throw Error('Expired geometry demand');
+      const lower = saved?.interval.start ?? 0;
+      const upper = saved?.interval.end ?? editor!.length;
+      if (
+        !Number.isSafeInteger(start) ||
+        !Number.isSafeInteger(end) ||
+        start < lower ||
+        end < start ||
+        end > upper
+      )
+        throw RangeError('Outside mounted scalar interval');
+      revision = sourceRevision();
+      geometry.stage(
+        key,
+        () => {
+          if (!live || revision !== sourceRevision() || source.provisional?.()) return;
+          return {
+            start: source.unitAt(start),
+            end: source.unitAt(end),
+            sourceStart: start,
+            sourceEnd: end,
+          };
+        },
+        false,
+        changed && notifyWhenMeasured,
+      );
+    }
+    /** Late offers wait for this lease’s actual physical installation. A peer may still
+     * rebind, release or edit it before the queued component Paint gets its turn. */
+    function notifyWhenMeasured() {
+      owner.enqueue('paint', paintKey, () => {
+        if (
+          live &&
+          !closed &&
+          revision === sourceRevision() &&
+          geometry.read(key).status !== 'pending'
+        )
+          return changed?.();
+      });
+    }
+    try {
+      update(interval);
+      releaseMount = frame.own(release);
+      releaseOwner = owner.own(release);
+    } catch (reason) {
+      release();
+      throw reason;
+    }
+    return {
+      update,
+      release,
+      read() {
+        if (
+          !live ||
+          owner.closed ||
+          frame.closed ||
+          closed ||
+          revision !== sourceRevision() ||
+          source.provisional?.()
+        )
+          return;
+        return geometry.read(key);
+      },
+    };
+  }
   return {
     geometry,
+    inspection: {
+      surface,
+      frame: frame.reactions(),
+      slice: readCurrentSlice,
+      observeCurrent(owner: FrameScope, receive: Parameters<typeof feed.observe>[1]) {
+        if (closed || frame.closed || owner.closed) return () => {};
+        const publishing = editor?.publishing;
+        if (
+          publishing &&
+          publishing.revision !== appliedRevision &&
+          (publishing.splice || publishing.properties.length)
+        )
+          joinedBeforeInstall = true;
+        return feed.observe(owner, (notice) => {
+          // An active join/reset that encounters an owed physical repair needs an
+          // eventual row even when the replacement boxes compare equal. Charge only
+          // those pending rows. Ordinary passive peeks never create this obligation.
+          for (const row of notice.rows) {
+            const key = String(row.id);
+            if (!row.slice && bindings.get(key)?.slice && geometry.read(key).status === 'pending')
+              geometry.requestRecoveryNotice(key);
+          }
+          return receive(notice);
+        });
+      },
+      requestCurrent(id: string | number) {
+        if (closed || frame.closed) return;
+        const key = String(id);
+        if (geometry.read(key).status === 'pending') geometry.requestRecoveryNotice(key);
+      },
+      snapshot: feed.snapshot,
+      requestFragments,
+      observeGeometry,
+      overflowSegments: () => Object.freeze([...overflow]),
+      metrics: () => Object.freeze({ ...geometry.work(), ...work }),
+      invalidateLayout: geometry.invalidateLayout,
+    },
+    acknowledgeRevision(revision: number) {
+      appliedRevision = revision;
+      if (joinedBeforeInstall) {
+        joinedBeforeInstall = false;
+        feed.resetAfterSourceInstall();
+      }
+    },
+    /** Native run installation can reshape neighbouring drawing demands. Declare that
+     * physical damage on source delivery, even if the eventual Layout runs next frame. */
+    invalidateRunChange(type: string) {
+      const provider = rendererPort.lookup(type)?.provider;
+      if (provider && 'run' in provider) geometry.invalidateLayout();
+    },
     /** A Block effect may be triggered by an observer mid-measurement. Reconcile
      * its latest winners in the same layout key that exact caret requests can pull forward. */
     deferLateLayout(apply: () => void) {
@@ -314,7 +514,9 @@ export function mountSegmentPresentation(source: TextOccurrence) {
       return true;
     },
     stageHit,
-    removeSegment,
+    retireSourceSegment(id: number) {
+      removeSegment(id, retiredRows);
+    },
     /** Mark an already visible extent pending immediately when its authoritative
      * endpoints change. A read between commit and the queued frame cannot see stale ink as exact. */
     invalidateAnchor(id: number) {
@@ -331,29 +533,16 @@ export function mountSegmentPresentation(source: TextOccurrence) {
       for (const key of headerMembers.get(id) ?? [])
         stageHit(rendererPort.segment(bindings.get(key)!.id as number), true);
     },
-    slice: (id: string | number) => {
-      const binding = bindings.get(String(id));
-      if (!binding?.slice) return;
-      if (geometry.read(String(id)).status === 'pending') {
-        // An observer may hide pending ink. Owe it a coherent refresh even if
-        // remeasurement later returns exactly the old physical rectangles.
-        if (publications.size) geometry.invalidateOverlay(String(id));
-        return;
-      }
-      return binding.slice;
-    },
-    observeGeometry(
-      receive: (changed: readonly (string | number)[]) => void,
-      failed?: (reason: unknown) => void,
-    ) {
-      if (closed) return () => {};
-      return publications.registerListener(
-        receive,
-        undefined,
-        failed ?? ((reason) => console.error('Geometry observer failed', reason)),
-      );
-    },
-    overflowSegments: () => Object.freeze([...overflow]),
-    metrics: () => Object.freeze({ ...geometry.work(), ...work }),
   };
+  function observeGeometry(
+    receive: (changed: readonly (string | number)[]) => void,
+    failed?: (reason: unknown) => void,
+  ) {
+    if (closed) return () => {};
+    return publications.registerListener(
+      receive,
+      undefined,
+      failed ?? ((reason) => console.error('Geometry observer failed', reason)),
+    );
+  }
 }

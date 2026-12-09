@@ -56,6 +56,8 @@ Accessibility needs real keyboard, assistive technology and IME traces before an
 
 **CI-F33 · contract only.** DOC/TEXT/OCC/INPUT/EXT support an independently hosted compact editor. Qualification covers private ownership, annotation admission, service portability, value extraction, accessible input and disposal across twenty fields. [Assessment](../specifications/chrysalis-i/semantic-input.md) · [CX17](../specifications/chrysalis-i/experiments.md#cx17) · [Q55](open-questions.md#q55)
 
+**Final Chrysalis / Emergence I.** OCC/GEOM/EXT implement the mounted geometry, resource and observation contracts on the existing host. STORE/SHELL/WIN/APP/DOC enter the Cabinet, interoperability and basic Flint sequence. I5-D/E and V1–V4 dispositions, review evidence and deferred product requirements are recorded in the [authoritative roadmap](../specifications/chrysalis-i/roadmap.md).
+
 ## Glossary
 
 - [Qualification](../ontology/glossary.md#term-qualification) — Checks and evidence used to judge whether the stated requirements were met.

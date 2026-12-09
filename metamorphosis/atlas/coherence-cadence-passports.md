@@ -112,7 +112,7 @@ On a semantic transfer from A to B, the writer admits A's departure and B's arri
 
 ## CC02 · Temporal Coherence through Deferred Reactions
 
-A notification can synchronously update the consumer’s damage set and enqueue a keyed callback in its own scope. All mounted consumers sharing a registry and browser Window use one cadence. Layout reconciles writes affecting metrics, Measure installs coherent geometry by occurrence, and Paint consumes those generations. The registry owns scheduling, the occurrence owns validity, and the caller owns damage. A failure cancels the failing scope's pending work. Exact navigation reconciles only the relevant occurrence's layout while the environment is idle. [Flow diagram](../specifications/chrysalis-i/services.md#temporal-coherence-through-deferred-reactions) · [Operation trace and independent controls](../chrysalis-i/test/frame-coordinator.test.mjs)
+A notification can synchronously update the consumer’s damage set and enqueue a keyed callback in its own scope. All consumers sharing a host rendering environment and Window use one cadence, including consumers with distinct view registries. Layout reconciles writes affecting metrics, Measure installs coherent geometry by occurrence, and Paint consumes those generations. The host environment owns scheduling, the occurrence owns validity, and the caller owns damage. A failure cancels the failing scope's pending work. Exact navigation reconciles only the relevant occurrence's layout while the environment is idle. [Flow diagram](../specifications/chrysalis-i/services.md#temporal-coherence-through-deferred-reactions) · [Operation trace and independent controls](../chrysalis-i/test/frame-coordinator.test.mjs)
 
 ## Glossary
 

@@ -6,6 +6,7 @@
  * [Occurrence](../../ontology/glossary.md#term-occurrence) — One local presentation.
  * [Segment](../../ontology/glossary.md#term-segment) — One extent with a scoped drawing namespace.
  */
+import { requireSynchronousResult } from './frame-coordinator.ts';
 import type { OwnedDrawing, RenderSlice } from './standoff-rendering.ts';
 
 export const svgNamespace = 'http://www.w3.org/2000/svg';
@@ -88,24 +89,26 @@ export function createOwnedDrawing(
       }
       try {
         work.rendererUpdates++;
-        draw(
-          slice,
-          Object.freeze<OwnedDrawing>({
-            path(key, d, stroke) {
-              if (typeof d !== 'string' || typeof stroke !== 'string' || /url\s*\(/i.test(stroke))
-                throw Error('Invalid drawing path or colour');
-              put(key, 'path', { d, stroke, fill: 'none' });
-            },
-            label(key, at, text) {
-              if (!Number.isFinite(at.x) || !Number.isFinite(at.y) || typeof text !== 'string')
-                throw Error('Invalid drawing label');
-              put(key, 'text', { x: String(at.x), y: String(at.y) }, text);
-            },
-            remove(key) {
-              requireActive();
-              remove(key);
-            },
-          }),
+        requireSynchronousResult(
+          draw(
+            slice,
+            Object.freeze<OwnedDrawing>({
+              path(key, d, stroke) {
+                if (typeof d !== 'string' || typeof stroke !== 'string' || /url\s*\(/i.test(stroke))
+                  throw Error('Invalid drawing path or colour');
+                put(key, 'path', { d, stroke, fill: 'none' });
+              },
+              label(key, at, text) {
+                if (!Number.isFinite(at.x) || !Number.isFinite(at.y) || typeof text !== 'string')
+                  throw Error('Invalid drawing label');
+                put(key, 'text', { x: String(at.x), y: String(at.y) }, text);
+              },
+              remove(key) {
+                requireActive();
+                remove(key);
+              },
+            }),
+          ),
         );
         for (const key of elements.keys()) if (!retained.has(key)) remove(key);
       } finally {

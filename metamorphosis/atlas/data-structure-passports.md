@@ -365,6 +365,17 @@ One eligible callback set is captured at the beginning of each phase. Layout cha
 
 A scope owns its live children and pending keys. Failure or disposal closes its descendants and unlinks its pending work. A throwing diagnostic cannot interrupt sibling scopes. Enqueuing and withdrawing a key operate on indexed local entries. Frame execution follows captured eligible work. Subtree disposal visits the retiring scopes and their pending entries. The deterministic qualification checks this lifetime and contrasts 32 independently coalesced native requests with one shared request for equivalent work. Scheduler counts describe callback activity. Native geometry reads and browser layout require separate observations. [Scheduler qualification](../chrysalis-i/test/frame-coordinator.test.mjs)
 
+## Final Chrysalis · DS02 demand directory, joined images and observation
+
+| State and writer | Borrowers and validity | Release and work |
+|---|---|---|
+| Host environment maps each Window weakly to one coordinator | Independent registries inspect and acquire through the same capability. Root and child scopes have private keys and cleanup registrations. | Lazy clock creation. Subtree revocation cancels captured keys before invoking external cleanup. |
+| Occurrence demand directory indexes end buckets and reference counts for projected UTF-16 gap pairs | One physical image can serve private raw leases and registered strokes. Only strokes claim lanes. The mount owns the native transform and reflow boundary. | Update transfers one reference. Final departure releases the image. A known prefix incurs a binary lookup followed by affected suffix traversal. |
+| Segment binding retains a joined source image and demand generation | Header-only damage fences its members immediately. Source revision records when a join was established. Unrelated revisions can retain a proven image. A raw numeric lease instead requires an explicit repin on source change. | Measure publishes after installation. Paint checks current eligibility. A pending explicit observer can recover equal boxes without a provider redraw. |
+| One Channel and sequence per occurrence, one seen cursor per observing component | Cold reset enumerates mounted drawing rows. Delta carries changed rows and retired IDs. Multiple nested pending changes collapse into a fresh reset. | Withdrawal and failure revoke the component subscription. Disposal clears mount rows. Hot publication visits changed IDs and actual subscribers. |
+
+[Shared directory](../chrysalis-i/html/range-demand-directory.ts) · [Owner and subscription boundaries](computational-coherence.md) · [Independent traces](../verification/final-chrysalis/legibility.md)
+
 ## Glossary
 
 - [Nexus](../ontology/glossary.md#term-nexus) — An operation whose simplicity, correctness or cost disproportionately affects surrounding code.

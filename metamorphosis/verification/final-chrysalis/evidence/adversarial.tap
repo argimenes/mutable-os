@@ -1,0 +1,72 @@
+TAP version 13
+# (node:80130) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: independent registries share one host phase order and retain private provider, scope and cancellation
+ok 1 - independent registries share one host phase order and retain private provider, scope and cancellation
+  ---
+  duration_ms: 64.491333
+  ...
+# Subtest: revocation precedes callbacks across the entire subtree, including cleanup and diagnostics
+ok 2 - revocation precedes callbacks across the entire subtree, including cleanup and diagnostics
+  ---
+  duration_ms: 4.516292
+  ...
+# Subtest: async, foreign and hostile thenables fail once in scheduled and reconciled Layout
+ok 3 - async, foreign and hostile thenables fail once in scheduled and reconciled Layout
+  ---
+  duration_ms: 5.342417
+  ...
+# Subtest: late Minimap initializes without a new measurement and failed Paint retires its subscription
+ok 4 - late Minimap initializes without a new measurement and failed Paint retires its subscription
+  ---
+  duration_ms: 13.621208
+  ...
+# Subtest: snapshot cursor, withdrawal and bounded reset survive nested mutations during initialization and delivery
+ok 5 - snapshot cursor, withdrawal and bounded reset survive nested mutations during initialization and delivery
+  ---
+  duration_ms: 4.52675
+  ...
+# Subtest: coincident raw leases share stroke measurements, rebind independently and expire with either owner
+ok 6 - coincident raw leases share stroke measurements, rebind independently and expire with either owner
+  ---
+  duration_ms: 7.463584
+  ...
+# Subtest: writer fences, batched retirement and selected-passage readout use current semantic and physical dependencies
+ok 7 - writer fences, batched retirement and selected-passage readout use current semantic and physical dependencies
+  ---
+  duration_ms: 21.430041
+  ...
+# Subtest: a thenable drawing loses its capability and leaves another mount eligible
+ok 8 - a thenable drawing loses its capability and leaves another mount eligible
+  ---
+  duration_ms: 8.709792
+  ...
+# Subtest: equal remeasurement with 1 or 64 observed rows performs one cache miss and zero unnecessary paints
+ok 9 - equal remeasurement with 1 or 64 observed rows performs one cache miss and zero unnecessary paints
+  ---
+  duration_ms: 19.44025
+  ...
+# Subtest: releasing one raw reader during a native range read cancels its image and installation callback
+ok 10 - releasing one raw reader during a native range read cancels its image and installation callback
+  ---
+  duration_ms: 9.080875
+  ...
+# Subtest: a lazily mounted second registry defers its metric effect during the first registry’s Measure
+ok 11 - a lazily mounted second registry defers its metric effect during the first registry’s Measure
+  ---
+  duration_ms: 6.468583
+  ...
+# Subtest: the final stroke releases its measured gutter while a coincident raw consumer stays mounted
+ok 12 - the final stroke releases its measured gutter while a coincident raw consumer stays mounted
+  ---
+  duration_ms: 10.06925
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 754.974083

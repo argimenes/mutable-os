@@ -198,6 +198,10 @@ flowchart TD
 
 The source observer owns the union of damage. The frame service orders callbacks without interpreting that damage. The Geometry service owns the cache, browser observations, lane assignments and validity checks. A mounted observer can borrow the same cadence directly to update a readout. The next independent uses can include a Spotlight or a Portal connector when their owning phases acquire those capabilities. [Frame Coordinator](../../chrysalis-i/html/frame-coordinator.ts) · [Geometry service](../../chrysalis-i/html/occurrence-geometry.ts) · [Measured browser witnesses](../../verification/i5c/qualification.md)
 
+## Final Chrysalis · implemented presentation cadence
+
+A host can inject its rendering environment into independent registries. Phase inspection and scope acquisition must use that same capability. Idle synchronous Layout reconciliation remains confined to one identified pending key. Scheduled callbacks and forced Layout complete synchronously. Rejection, throw or a returned thenable retires the relevant component and reports a diagnostic. A component enrolls owned resources with its scope. The whole retiring subtree loses reaction eligibility before external releases can reenter. Mutable input, source validation and history keep their authoritative cadence. [Public examples](../../chrysalis-i/SDK-GUIDE.md#coordinate-independent-deferred-reactions) · [Geometry and observation](../../atlas/computational-coherence.md)
+
 ## Glossary
 
 - [Owner revision](../../ontology/glossary.md#term-revision) — In Chrysalis the number of an accepted owner publication.

@@ -52,6 +52,10 @@ The Stage A delivery above records the historical candidate. Its authored-order 
 
 The original I5-B comparison records remain historical. The source-only cascade correction and intrinsic admission gate precede construction of registered run/SVG presentation. I5-C adds shared frame scheduling, occurrence-local geometry, independently rendered saved text and public temporal consumers. The deliverable awaits independent review and human architectural assessment. I5-D, I5-E and I6 retain their separate authorisations. [Delivery and remaining concerns](../i5c/delivery.md) · [Qualification records](../i5c/qualification.md)
 
+## Revised disposition for Emergence I
+
+The final coherence candidate and the architect’s new sequence supersede earlier scheduling statements on this page. I5-D retains a narrow laboratory qualification and I5-E preservation moves into media interoperability. The roadmap preserves later work and its original outcomes. [Authoritative roadmap](../../specifications/chrysalis-i/roadmap.md)
+
 ## Glossary
 
 - [Standoff Property](../../ontology/glossary.md#term-property) — an identified annotation with one semantic header and separately anchored extents.

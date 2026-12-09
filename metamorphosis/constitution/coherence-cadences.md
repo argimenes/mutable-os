@@ -14,6 +14,12 @@ There exist moments within the execution of a system at which the coordinated pe
 
 Identify and exploit these moments.
 
+### Approved principle of derived work
+
+> At an owner's coherence cadence, repair a derived result only for a live use, at its required fidelity, from the smallest dependency set for which validity can be proved.
+
+Authoritative installation, validation, transactional history and immediate input retain their unconditional obligations. A passive read may report pending. An active demand names the result and lifetime that justify repair. [Mounted example](../atlas/computational-coherence.md)
+
 ### Architectural vocabulary
 
 Distinguish:

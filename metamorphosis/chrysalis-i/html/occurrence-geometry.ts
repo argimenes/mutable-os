@@ -14,19 +14,17 @@ import {
   type BrowserGeometryHost,
   type LocalRangeBox,
 } from './browser-range-geometry.ts';
-import { FragmentLanes, lowerBound, type LaneClaim } from './fragment-lanes.ts';
+import { FragmentLanes, type LaneClaim } from './fragment-lanes.ts';
 import { browserFrameClock, createFrameCoordinator, type FrameScope } from './frame-coordinator.ts';
+import {
+  createDemandDirectory,
+  type IndexedDemand,
+  type DemandKey,
+  type Span,
+} from './range-demand-directory.ts';
 import type { RenderFragment } from './standoff-rendering.ts';
 
-interface Span {
-  /** Inclusive projected UTF-16 gap. */ start: number;
-  /** Exclusive projected UTF-16 gap, equal to start for a point. */ end: number;
-  /** Source scalar gap, when the projection covers a saved fragment or mixed-width edits. */
-  sourceStart?: number;
-  /** Exclusive source scalar gap; it may change independently of the projected UTF-16 end. */
-  sourceEnd?: number;
-}
-interface GeometrySnapshot {
+export interface GeometrySnapshot {
   /** A dirty demand has no usable rectangles until coherent measurement succeeds. */
   readonly status: 'exact' | 'pending' | 'unavailable';
   /** Occurrence generation of this particular image. */
@@ -34,13 +32,13 @@ interface GeometrySnapshot {
   /** Immutable coordinates, in this occurrence's unscaled SVG user space. */
   readonly fragments: readonly RenderFragment[];
 }
-interface Demand {
+interface Demand extends IndexedDemand {
+  /** Only stroke demands participate in collision resolution and gutter high-water spacing. */
+  stroke: boolean;
+  /** Offer a private lease’s changed image to its owning component after installation. */
+  installed?: () => void;
   /** Resolve current clipped coordinates after semantic/projection reconciliation. */
   readSpan: () => Span | undefined;
-  /** Last installed demand, used to locate affected suffixes without polling prior ranges. */
-  span?: Span;
-  /** Cache key shared by active coincident intervals. */
-  cacheKey?: string;
   /** Unmodified fragment measurements from the last installation. */
   raw: readonly LocalRangeBox[];
   /** Owned placements in physical-line lanes, in the same order as raw rectangles. */
@@ -48,17 +46,13 @@ interface Demand {
   /** Last published coverage and geometry generation. */
   snapshot: GeometrySnapshot;
 }
-interface SharedMeasurement {
-  /** Current demand count for this pair of projected boundaries; remove at zero. */
-  users: number;
-  /** Browser measurements if still valid. Geometry invalidation clears this field before reuse. */
-  boxes?: readonly LocalRangeBox[];
-}
 interface GeometryHost extends BrowserGeometryHost {
   /** Host-owned scheduling capability shared with other presentations in this environment. */
   frame?: FrameScope;
   /** Invalidate this occurrence's dependent consumers after a preparation or measurement failure. */
   failed?(reason: unknown): void;
+  /** Whether the owner has retired rows to publish even if no surviving geometry changed. */
+  hasRetirements?(): boolean;
   /** Finish layout-affecting changes, including current style run boundaries. */
   prepare?(): void;
   /** Notify subscribers of the installed immutable geometry in the measure phase. Such
@@ -68,7 +62,7 @@ interface GeometryHost extends BrowserGeometryHost {
   present(keys: readonly string[], generation: number): void;
 }
 const emptyBoxes: readonly never[] = Object.freeze([]);
-const numbers = (value: number) => value;
+
 // Two CSS pixels between strokes and up to four visible strokes are presentation policy
 // for this laboratory, not browser metric constants. Deeper lanes retain their true
 // assignments and expose overflow at the fourth position.
@@ -105,18 +99,21 @@ export function createOccurrenceGeometry(host: GeometryHost) {
   const frame = host.frame ? clockScope.reactions(host.failed) : clockScope;
   const reactionKey = {};
   const readyToPaint = new Set<string>();
+  // Pending observer requests for an existing renderer demand. Equal geometry
+  // satisfies these requests without resubmitting the provider’s drawing callback.
+  const recoveryNotices = new Set<string>();
   let needsLayout = false;
   let failed = false;
-  const demands = new Map<string, Demand>();
-  const shared = new Map<string, SharedMeasurement>();
+  const demands = new Map<DemandKey, Demand>();
+  const directory = createDemandDirectory();
   const lanes = new FragmentLanes();
-  const ends: number[] = [];
-  const byEnd = new Map<number, Set<string>>();
+  // Current stroke demands, including pending/unavailable ones. Raw readers never retain a gutter.
+  let strokeUsers = 0;
   const families = new Set<string>();
   const carets = new Map<number, LocalRangeBox>();
-  let pending = new Set<string>(),
-    repaint = new Set<string>();
-  let inFlight: Set<string> | undefined;
+  let pending = new Set<DemandKey>(),
+    repaint = new Set<DemandKey>();
+  let inFlight: Set<DemandKey> | undefined;
   let damagedFrom = Infinity,
     generation = 0,
     damageSerial = 0;
@@ -202,47 +199,6 @@ export function createOccurrenceGeometry(host: GeometryHost) {
       phase = 'idle';
     }
   }
-  /** Keep a sorted directory of distinct ends. An unchanged prefix incurs one binary
-   * lookup at flush, and no mark joins or layout reads for its earlier demands. */
-  function setSpan(key: string, demand: Demand, span: Span | undefined) {
-    const end = demand.span?.end;
-    if (end !== span?.end) {
-      if (end !== undefined) {
-        const group = byEnd.get(end)!;
-        group.delete(key);
-        if (!group.size) {
-          byEnd.delete(end);
-          ends.splice(lowerBound(ends, end, numbers), 1);
-        }
-      }
-      if (span) {
-        let group = byEnd.get(span.end);
-        if (!group) {
-          group = new Set();
-          byEnd.set(span.end, group);
-          ends.splice(lowerBound(ends, span.end, numbers), 0, span.end);
-        }
-        group.add(key);
-      }
-    }
-    demand.span = span;
-    const cacheKey = span ? span.start + ':' + span.end : undefined;
-    if (demand.cacheKey !== cacheKey) {
-      if (demand.cacheKey) {
-        const prior = shared.get(demand.cacheKey)!;
-        if (!--prior.users) shared.delete(demand.cacheKey);
-      }
-      demand.cacheKey = cacheKey;
-      if (cacheKey) {
-        let image = shared.get(cacheKey);
-        if (!image) {
-          image = { users: 0 };
-          shared.set(cacheKey, image);
-        }
-        image.users++;
-      }
-    }
-  }
   function invalidateText(from: number) {
     if (closed) return;
     counts.invalidations++;
@@ -285,7 +241,9 @@ export function createOccurrenceGeometry(host: GeometryHost) {
   }
   function applyGutter() {
     if (gutter === nextGutter) return;
-    if (ownedLineHeight !== undefined && host.surface.style.lineHeight !== ownedLineHeight)
+    // A host may have set inline typography since mount or since our last write.
+    // Capture its current value when first taking ownership and restore it on release.
+    if (ownedLineHeight === undefined || host.surface.style.lineHeight !== ownedLineHeight)
       originalLineHeight = host.surface.style.lineHeight;
     gutter = nextGutter;
     ownedLineHeight = gutter ? 'calc(' + lineHeightRatio + 'em + ' + gutter + 'px)' : undefined;
@@ -307,12 +265,11 @@ export function createOccurrenceGeometry(host: GeometryHost) {
       pending = new Set();
       repaint = new Set();
       if (damagedFrom !== Infinity) {
-        for (let i = lowerBound(ends, damagedFrom, numbers); i < ends.length; i++)
-          for (const key of byEnd.get(ends[i])!) {
-            work.add(key);
-            const tag = demands.get(key)?.cacheKey;
-            if (tag) shared.get(tag)!.boxes = undefined;
-          }
+        for (const key of directory.affectedFrom(damagedFrom)) {
+          work.add(key);
+          const tag = demands.get(key)?.cacheKey;
+          if (tag) directory.image(tag)!.boxes = undefined;
+        }
         damagedFrom = Infinity;
       }
       phase = 'read';
@@ -320,9 +277,9 @@ export function createOccurrenceGeometry(host: GeometryHost) {
       const serial = damageSerial;
       let browser: ReturnType<typeof openRead>,
         opened = false;
-      const replacements = new Map<string, readonly LocalRangeBox[]>();
-      const previousLanes = new Map<string, number[]>();
-      const rebased = new Set<string>();
+      const replacements = new Map<DemandKey, readonly LocalRangeBox[]>();
+      const previousLanes = new Map<DemandKey, number[]>();
+      const rebased = new Set<DemandKey>();
       for (const key of work) {
         const demand = demands.get(key);
         if (!demand) continue;
@@ -344,10 +301,10 @@ export function createOccurrenceGeometry(host: GeometryHost) {
           demand.span?.sourceEnd !== (valid ? span.sourceEnd : undefined)
         )
           rebased.add(key);
-        setSpan(key, demand, valid ? span : undefined);
+        directory.reindexDemandSpan(key, demand, valid ? span : undefined);
         let boxes: readonly LocalRangeBox[] = emptyBoxes;
         if (valid && demand.cacheKey) {
-          const image = shared.get(demand.cacheKey)!;
+          const image = directory.image(demand.cacheKey)!;
           if (image.boxes) {
             counts.cacheHits++;
             boxes = image.boxes;
@@ -410,6 +367,13 @@ export function createOccurrenceGeometry(host: GeometryHost) {
         const demand = demands.get(key)!;
         demand.raw = boxes;
         const fragments = boxes.map((box, index) => {
+          if (!demand.stroke)
+            return Object.freeze({
+              ...box,
+              key: String(index),
+              lane: -1,
+              laneY: box.y + box.height,
+            });
           const claim = lanes.claim(box, previousLanes.get(key)?.[index]);
           demand.claims.push(claim);
           counts.laneClaims++;
@@ -451,9 +415,21 @@ export function createOccurrenceGeometry(host: GeometryHost) {
         }
       }
       inFlight = undefined;
-      const installed = [...changed].filter((key) => demands.has(key));
+      // Private leases expose their installed image by passive read. They never enter
+      // the registered Segment publisher or the stroke renderer's Paint queue.
+      const installed: string[] = [];
+      for (const key of changed) {
+        const demand = demands.get(key);
+        if (!demand) continue;
+        if (typeof key === 'string') installed.push(key);
+        else demand.installed?.();
+      }
       for (const key of installed) readyToPaint.add(key);
-      if (installed.length) host.measured?.(installed, generation);
+      for (const key of recoveryNotices) {
+        if (!changed.has(key)) installed.push(key);
+      }
+      recoveryNotices.clear();
+      if (installed.length || host.hasRetirements?.()) host.measured?.(installed, generation);
       if (!closed && readyToPaint.size)
         frame.enqueue('paint', reactionKey, publishOccurrenceGeometry);
     } catch (reason) {
@@ -505,37 +481,50 @@ export function createOccurrenceGeometry(host: GeometryHost) {
      * measurement. A pending global layout change conservatively disables the LF shortcut. */
     preservesHardBreaks: () => preservesBreaks,
     /** Request current projected coverage for a new or semantically rebound slice. */
-    stage(key: string, readSpan: () => Span | undefined) {
+    stage(key: DemandKey, readSpan: () => Span | undefined, stroke = true, installed?: () => void) {
       if (closed) return;
       if (phase === 'read') damageSerial++;
       observeBrowserLayout();
       const existing = demands.get(key);
       if (existing) existing.readSpan = readSpan;
-      else
+      else {
+        if (stroke) strokeUsers++;
         demands.set(key, {
+          stroke,
+          installed,
           readSpan,
           raw: emptyBoxes,
           claims: [],
           snapshot: pendingSnapshot('pending'),
         });
+      }
       pending.add(key);
       repaint.add(key);
       requestFrame();
     },
-    remove(key: string) {
+    remove(key: DemandKey) {
       const demand = demands.get(key);
       if (!demand) return;
       if (phase === 'read') damageSerial++;
       for (const claim of demand.claims) lanes.release(claim);
-      setSpan(key, demand, undefined);
+      directory.reindexDemandSpan(key, demand, undefined);
       demands.delete(key);
       pending.delete(key);
       repaint.delete(key);
-      readyToPaint.delete(key);
-      if (!demands.size && nextGutter) {
+      if (typeof key === 'string') {
+        readyToPaint.delete(key);
+        recoveryNotices.delete(key);
+      }
+      if (demand.stroke) strokeUsers--;
+      if (!strokeUsers && nextGutter) {
         nextGutter = 0;
         requestFrame();
       }
+    },
+    /** Ask for publication when this existing demand recovers, including when its
+     * remeasured rectangles compare equal. The dirty demand already owns the frame. */
+    requestRecoveryNotice(key: string) {
+      if (!closed && demands.has(key)) recoveryNotices.add(key);
     },
     /** Repaint this changed semantic header without invalidating its physical rectangles. */
     invalidateOverlay(key: string) {
@@ -546,7 +535,7 @@ export function createOccurrenceGeometry(host: GeometryHost) {
       }
     },
     /** Exact applies to this demand only. Pending/unavailable reads expose no old boxes. */
-    read(key: string): GeometrySnapshot {
+    read(key: DemandKey): GeometrySnapshot {
       const demand = demands.get(key);
       if (!demand || closed || failed) return pendingSnapshot('unavailable');
       if (inFlight?.has(key) || pending.has(key) || (demand.span && demand.span.end >= damagedFrom))
@@ -578,7 +567,8 @@ export function createOccurrenceGeometry(host: GeometryHost) {
         width = currentWidth;
       }
       let box =
-        carets.get(at) ?? (at < damagedFrom ? shared.get(at + ':' + at)?.boxes?.[0] : undefined);
+        carets.get(at) ??
+        (at < damagedFrom ? directory.image(at + ':' + at)?.boxes?.[0] : undefined);
       if (box) counts.cacheHits++;
       else {
         counts.cacheMisses++;
@@ -597,6 +587,7 @@ export function createOccurrenceGeometry(host: GeometryHost) {
       closed = true;
       frame.dispose();
       readyToPaint.clear();
+      recoveryNotices.clear();
       resize?.disconnect();
       const fonts = host.surface.ownerDocument.fonts;
       fonts?.removeEventListener('loadingdone', fontChanged);
@@ -606,9 +597,7 @@ export function createOccurrenceGeometry(host: GeometryHost) {
       for (const demand of demands.values())
         for (const claim of demand.claims) lanes.release(claim);
       demands.clear();
-      shared.clear();
-      byEnd.clear();
-      ends.length = 0;
+      directory.clear();
       carets.clear();
       pending.clear();
       repaint.clear();

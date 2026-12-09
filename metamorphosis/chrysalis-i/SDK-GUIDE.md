@@ -142,27 +142,20 @@ Install a semantic type in the semantic registry and its visual interpretation i
 
 A registered view has `port.frame`. A Text host can acquire the same scheduling environment in its `presentation` callback. Acquire a child scope for each independently removable consumer. Enqueue into Layout to change metrics, Measure to read layout, or Paint to draw. A geometry consumer can use the already measured fragments and skip its own native reads.
 
+For two registries in the same Desktop, create one `const environments = createRenderingEnvironments()` from the public HTML package and pass `{ environments }` as the third argument to both `createViews` calls. Standalone registries still provision their own environment. The geometry port exposes `observeCurrent` for an initial mounted inventory followed by ordered changed rows and removals.
+
 ```ts
-function observePassage(presentation: PresentationInspection, update: (ids: readonly (string | number)[]) => void) {
-  const frame = presentation.frame.reactions();
-  const paintKey = {};
-  const damage = new Set<string | number>();
-  const unsubscribe = presentation.observeGeometry(ids => {
-    for (const id of ids) damage.add(id);
-    frame.enqueue('paint', paintKey, () => {
-      const affected = [...damage];
-      damage.clear();
-      update(affected);
-    });
-  });
-  return () => {
-    unsubscribe();
-    frame.dispose();
-  };
+// Keep this standalone component's view of the mounted source current.
+function observePassage(presentation: PresentationInspection, show: (notice: GeometryNotice) => void) {
+  const component = presentation.frame.reactions();
+  presentation.observeCurrent(component, show);
+  return component.dispose;
 }
 ```
 
-Re-enqueueing a key replaces its pending callback. The damage set keeps every affected ID. Withdrawal before the callback's turn makes it ineligible. A failing reaction cancels the consumer’s child scope and reports the error. The geometry port returns no exact slice while a demanded entry is stale. Close the consumer with its host or dispose it independently. The worked Minimap draws silhouettes from shared fragments. The revision readout combines two separate synchronous publications into one Paint reaction. [Minimap](qualification/i5c/minimap.mjs) · [Readout](qualification/i5c/source-readout.mjs)
+A reset replaces the consumer’s inventory. Deltas name the preceding sequence and the same occurrence. A delayed Paint should recheck `presentation.slice(id)` before drawing. `requestCurrent(id)` asks for a recovery notice when physical repair is pending and the new rectangles may compare equal. `snapshot()` and `slice(id)` only read. A component that needs an arbitrary point or interval calls `requestFragments(component, {start, end}, changed)`. Supply half-open scalar gaps within the visible source Block. Its `read()` returns local boxes, `update(interval)` pins it to the current revision, and `release()` ends it. Its optional synchronous callback runs in Paint after installation. The readout exercises this case. [Minimap](qualification/i5c/minimap.mjs) · [Readout](qualification/i5c/source-readout.mjs)
+
+Use `component.own(unsubscribe)` for owned subscriptions and disposable resources. A failed callback retires the same resources as ordinary disposal. Async acquisition can happen outside the phases. Before installing its result, check the owning lifetime and source revision, then offer a synchronous callback. A returned Promise or thenable is diagnosed. Detached work, raw DOM references and capabilities obtained elsewhere remain the caller’s responsibility.
 
 Start the desktop with `npm run start:i2` in this package and open `/geometry-lab`. The registry option `semanticPresentation: false` and desktop setting `CHRYSALIS_I5C_ENABLED=0` disable the new semantic renderer bindings. The ordinary editor's text and existing Highlight presentation remain available. The lab uses an in-memory resource and captures its next saved edition only when requested.
 

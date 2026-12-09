@@ -32,3 +32,6 @@ export type {
 } from './html/standoff-rendering.ts';
 
 export type { FrameScope, FramePhase } from './html/frame-coordinator.ts';
+
+export { createRenderingEnvironments } from './html/frame-coordinator.ts';
+export type { GeometryNotice, GeometryRow } from './html/geometry-observation.ts';

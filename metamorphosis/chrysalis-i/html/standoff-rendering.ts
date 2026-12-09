@@ -21,9 +21,9 @@ export interface RenderFragment {
   readonly width: number;
   /** Native text rectangle height in local CSS pixels. */
   readonly height: number;
-  /** Zero-based assigned overlap lane and its stroke position in local CSS pixels. */
+  /** Zero-based stroke lane, or -1 when this provider requested raw boxes. */
   readonly lane: number;
-  /** Assigned horizontal stroke ordinate in local CSS pixels. */
+  /** Stroke ordinate in local CSS pixels. Raw boxes expose their bottom edge here. */
   readonly laneY: number;
   /** True when the component exceeds the reserved lane capacity. */
   readonly overflow?: boolean;
@@ -35,6 +35,17 @@ export interface RenderFragment {
 export interface RenderSlice extends SegmentHit<string | number> {
   /** Intersection of the complete anchor with this occurrence, in source scalar gaps. */
   readonly coverage: SourceInterval;
+  /** Source revision used to join this header and anchor. Comparable only within source. */
+  readonly revision: number;
+  /** Mount-bound identity of the live or pinned saved source and its Block. */
+  readonly source: {
+    /** A live writer can advance. A saved edition remains pinned throughout the mount. */
+    readonly kind: 'live' | 'saved';
+    /** Unique presentation origin, renewed at every remount. */
+    readonly occurrence: symbol;
+    /** Owner-qualified identity of the Block supplying scalar coverage. */
+    readonly block: import('../sdk.ts').Ref;
+  };
   /** Monotonic occurrence measurement generation for this immutable snapshot. */
   readonly generation: number;
   /** Exact geometry is available only inside the measured occurrence coverage. */
@@ -64,6 +75,8 @@ export type StandoffRenderer =
       };
     }
   | {
+      /** Stroke placement is the compatible default. Raw boxes reserve no lane or line spacing. */
+      readonly placement?: 'none' | 'stroke';
       /** Present one affected Segment after the coordinator has finished reading layout. */
       render(slice: RenderSlice, drawing: OwnedDrawing): void;
     };
@@ -102,7 +115,9 @@ export class StandoffRenderers {
     } else {
       const render = offered.render;
       if (typeof render !== 'function') throw Error('Expected Standoff render callback');
-      provider = Object.freeze({ render });
+      const placement = offered.placement ?? 'stroke';
+      if (placement !== 'stroke' && placement !== 'none') throw Error('Unknown fragment placement');
+      provider = Object.freeze({ render, placement });
     }
     const lifetime = new Channel<never>();
     const entry = Object.freeze({

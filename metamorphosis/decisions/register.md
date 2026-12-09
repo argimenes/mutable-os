@@ -120,6 +120,10 @@ The human architect endorsed the consolidated architecture and requested narrowe
 
 The architect accepted candidate `c64c472f60e104fa613360e9fe9a8880f328c4b5` as the design and regression baseline. The Document writer coordinates transactions for both Block-owned and Document-owned Standoff identities. A caller may retrieve and present an annotated Block or fragment independently. Rich search results qualify the ordinary SDK path. Earlier findings retain their recorded scope. [Construction record](../verification/i5/construction.md)
 
+### Final Chrysalis and Emergence I · architectural direction approved, 9 December 2026
+
+The architect approved the refined coherence principle and a bounded implementation of C1–C5, P1, minimal P2 and P3. Cabinet replaces Cavern and Vault. Media integration, ordinary filesystem stewardship, the existing Desktop and basic Flint precede speculative scale work. Human acceptance of the resulting implementation is a separate review. [Authoritative sequence](../specifications/chrysalis-i/roadmap.md)
+
 ## Glossary
 
 - [Character / Cell / SPAN](../ontology/glossary.md#concept-character) — A character in authored text, its working Cell identity, or its mounted DOM representation, according to the layer.

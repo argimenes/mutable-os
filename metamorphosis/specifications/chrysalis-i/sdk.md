@@ -282,6 +282,10 @@ This callable profile implements the earlier RenderPort proposal with one immuta
 
 A registered view acquires a scheduling scope through `port.frame`. A consumer obtains an independent lifetime through `frame.reactions(onFailure)`. Scheduling identity is the triple of scope, phase and object key. Re-offering that triple replaces the callback. The consumer keeps the damage that callback must drain. Disposal cancels its scope tree, and a failed reaction expires its own scope tree before the diagnostic runs. The HTML text inspection port also exposes committed geometry identity changes, a read-only slice lookup and cumulative work. A reader can subscribe before the first measurement, release its subscription and cancel its child scope separately. [SDK examples and lifecycle](../../chrysalis-i/SDK-GUIDE.md#coordinate-independent-deferred-reactions)
 
+## Implemented HTML extension boundary · Final Chrysalis
+
+A registered renderer declares native run styling or drawing, optionally choosing raw placement. The drawing handle expires on callback exit. A component may pass its reaction scope to the occurrence’s observation and raw-demand APIs. Row identity and source scalar coverage belong to the mounted source. Physical fragments use local SVG CSS pixels. Source revision, mount identity, physical generation and publication sequence answer different validity questions. [SDK guide](../../chrysalis-i/SDK-GUIDE.md#coordinate-independent-deferred-reactions) · [Executable consumer](../../chrysalis-i/test/final-coherence.test.mjs)
+
 ## Glossary
 
 - [Unicode scalar](../../ontology/glossary.md#term-unicode-scalar) — A Unicode code point other than a surrogate (U+D800–U+DFFF).

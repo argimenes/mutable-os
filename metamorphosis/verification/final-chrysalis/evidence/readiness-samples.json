@@ -1,0 +1,64 @@
+[
+  {
+    "path": "vaults/imported/documents/michelangelo-letters/1524-01-[dede44d6].ink",
+    "sha256": "6622a84266d2e96277093d8356781ad312cd307e3b003d4f15c18ec8b61beeaf",
+    "bytes": 95030,
+    "directInkFileCount": 236,
+    "format": "mutable-document",
+    "version": 1,
+    "valueEncoding": "codex-authored-value-v1",
+    "documentFields": [
+      "blocks",
+      "format",
+      "resourceId",
+      "root",
+      "version"
+    ],
+    "blockTypes": {
+      "standoff-editor-block": 12,
+      "main-list-block": 1
+    },
+    "blockPropertyTypes": {},
+    "standoffTypes": {
+      "codex/entity-reference": 241,
+      "style/italics": 3,
+      "language": 2,
+      "codex/claim-reference": 2,
+      "page": 2,
+      "codex/document-reference": 3,
+      "codex/time-reference": 1,
+      "style/uppercase": 1
+    }
+  },
+  {
+    "path": "vaults/imported/documents/luca-landucci_diary/1515-11-30-[6b33649b].ink",
+    "sha256": "48f68cda533eb8340e7b72fa07e812e98c3f6bb31a821dafba8896eb944680ee",
+    "bytes": 184618,
+    "directInkFileCount": 2026,
+    "format": "mutable-document",
+    "version": 1,
+    "valueEncoding": "codex-authored-value-v1",
+    "documentFields": [
+      "blocks",
+      "format",
+      "resourceId",
+      "root",
+      "version"
+    ],
+    "blockTypes": {
+      "standoff-editor-block": 199,
+      "main-list-block": 1
+    },
+    "blockPropertyTypes": {},
+    "standoffTypes": {
+      "manuscript/line": 41,
+      "codex/entity-reference": 62,
+      "hyphen": 10,
+      "language": 12,
+      "style/italics": 12,
+      "style/superscript": 13,
+      "codex/time-reference": 1,
+      "codex/document-reference": 1
+    }
+  }
+]

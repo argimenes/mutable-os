@@ -44,7 +44,18 @@ export function browserFrameClock(view: Window): FrameClock {
 export interface FrameScope {
   /** Coalesce this key in this phase and scope. The newest callback must consume
    * all outstanding damage its subscriber has accumulated. Closed scopes ignore offers. */
-  enqueue(phase: FramePhase, key: object, callback: () => void): void;
+  enqueue<F extends () => unknown>(
+    phase: FramePhase,
+    key: object,
+    callback: F & (Extract<ReturnType<F>, PromiseLike<unknown>> extends never ? unknown : never),
+  ): void;
+  /** Adopt one cleanup. The returned handle releases early and unlinks it. Late acquisitions
+   * release immediately. Borrowed authorities must never be enrolled by their readers. */
+  own(release: () => void): () => void;
+  /** True after normal disposal or terminal failure. */
+  readonly closed: boolean;
+  /** Retire this component and its owned resources before invoking its isolated diagnostic. */
+  fail(reason: unknown): void;
   /** Withdraw just this key in this phase, even if captured for an imminent turn. */
   cancel(phase: FramePhase, key: object): void;
   /** While idle, apply only this scope's pending layout key for an exact native
@@ -83,7 +94,7 @@ interface FrameWork {
   deferredToNextCadence: number;
   /** Cumulative pending layout keys executed on an immediate exact request. */
   synchronousReconciliations: number;
-  /** Cumulative callbacks which threw. Diagnostic failures do not increment this count. */
+  /** Cumulative reactions which threw or returned a thenable. Diagnostic failures do not increment this count. */
   failedReactions: number;
   /** Current eligible keys, including captured callbacks awaiting their turn. */
   pending: number;
@@ -99,6 +110,42 @@ const freshQueues = () => ({
   measure: new Set<PendingReaction>(),
   paint: new Set<PendingReaction>(),
 });
+
+/** A desktop host passes this capability to its independent view registries. Looking up
+ * a phase costs a weak lookup. Only acquiring a mount scope creates the Window clock. */
+export function createRenderingEnvironments() {
+  const windows = new WeakMap<Window, ReturnType<typeof createFrameCoordinator>>();
+  return {
+    phase(view: Window) {
+      return windows.get(view)?.phase() ?? 'idle';
+    },
+    scope(view: Window, failed: FailureReporter) {
+      let environment = windows.get(view);
+      if (!environment) {
+        environment = createFrameCoordinator(browserFrameClock(view));
+        windows.set(view, environment);
+      }
+      return environment.scope(failed);
+    },
+  };
+}
+
+/** Check a callback at its actual execution boundary, including an immediate Layout.
+ * Read a foreign thenable's getter once. Attach terminal handlers after retiring the
+ * component on this stack. JavaScript continuations can still use independently held APIs. */
+export function requireSynchronousResult(value: unknown) {
+  if (!value || (typeof value !== 'object' && typeof value !== 'function')) return;
+  const then = Reflect.get(value, 'then');
+  if (typeof then !== 'function') return;
+  queueMicrotask(() => {
+    try {
+      Reflect.apply(then, value, [() => {}, () => {}]);
+    } catch {
+      /* The contract failure was reported synchronously. */
+    }
+  });
+  throw Error('Presentation callbacks must complete synchronously');
+}
 
 /** Create one three-phase cadence for the supplied clock. Independent roots and
  * their children share phase queues. Starting a phase snapshots its eligible set;
@@ -157,27 +204,83 @@ export function createFrameCoordinator(clock: FrameClock) {
   }
   /** Give each subscriber a private key namespace and a terminal lifetime.
    * The parent retains only live children, and pending callbacks are unlinked on retirement. */
-  function makeScope(failed: FailureReporter, detach?: () => void): FrameScope {
-    const children = new Set<FrameScope>();
+  function makeScope(
+    failed: FailureReporter,
+    detach?: () => void,
+  ): {
+    /** Component capability exposed to its caller. */
+    scope: FrameScope;
+    /** Parent-only operation that cancels pending keys before collecting external release hooks. */
+    revokeSubtree(retired: (() => void)[]): void;
+  } {
+    // A child contributes its revocation operation, which invokes no component code.
+    const children = new Set<(retired: (() => void)[]) => void>();
     const pending = {
       layout: new Map<object, PendingReaction>(),
       measure: new Map<object, PendingReaction>(),
       paint: new Map<object, PendingReaction>(),
     };
+    // Each registration has a distinct identity even for repeated cleanup functions.
+    const releases = new Set<() => void>();
     let closed = false;
-    function dispose() {
+    function report(reason: unknown) {
+      try {
+        failed(reason);
+      } catch {
+        /* A diagnostic cannot interrupt a sibling. */
+      }
+    }
+    function own(release: () => void) {
+      let cleanup: (() => void) | undefined = release;
+      function releaseOnce() {
+        if (!cleanup) return;
+        releases.delete(releaseOnce);
+        const run = cleanup;
+        cleanup = undefined;
+        try {
+          run();
+        } catch (reason) {
+          report(reason);
+        }
+      }
+      releases.add(releaseOnce);
+      if (closed) releaseOnce();
+      return releaseOnce;
+    }
+    /** Revoke every descendant and queued key before the first component cleanup runs.
+     * Children contribute their cleanup in postorder. A sibling's synchronous request
+     * during cleanup therefore cannot revive work from the retiring subtree. */
+    function revokeSubtree(retired: (() => void)[]) {
       if (closed) return;
       closed = true;
-      for (const child of children) child.dispose();
+
       for (const queue of Object.values(pending))
         for (const reaction of queue.values()) {
           work.reactionsCancelled++;
           reaction.finish(false);
         }
       detach?.();
+      for (const revokeChild of children) revokeChild(retired);
+      for (const release of [...releases].reverse()) retired.push(release);
+    }
+    function dispose() {
+      if (closed) return;
+      const retired: (() => void)[] = [];
+      revokeSubtree(retired);
       updateFrameRequest();
+      for (const release of retired) release();
+    }
+    function fail(reason: unknown) {
+      if (closed) return;
+      dispose();
+      report(reason);
     }
     const scope: FrameScope = {
+      own,
+      fail,
+      get closed() {
+        return closed;
+      },
       enqueue(target, key, callback) {
         if (closed) return;
         if (
@@ -210,16 +313,11 @@ export function createFrameCoordinator(clock: FrameClock) {
             else if (target === 'measure') work.measureOperations++;
             else work.paintOperations++;
             try {
-              callback();
+              requireSynchronousResult(callback());
               return true;
             } catch (reason) {
               work.failedReactions++;
-              dispose();
-              try {
-                failed(reason);
-              } catch {
-                /* Diagnostics cannot interrupt an unrelated scope. */
-              }
+              fail(reason);
               return false;
             }
           },
@@ -250,22 +348,22 @@ export function createFrameCoordinator(clock: FrameClock) {
         }
       },
       reactions(report = defaultFailure) {
-        const child = makeScope(report, () => children.delete(child));
-        if (closed) child.dispose();
-        else children.add(child);
-        return child;
+        const child = makeScope(report, () => children.delete(child.revokeSubtree));
+        if (closed) child.scope.dispose();
+        else children.add(child.revokeSubtree);
+        return child.scope;
       },
       dispose,
       phase: () => phase,
       work: () => Object.freeze({ ...work }),
     };
-    return scope;
+    return { scope, revokeSubtree };
   }
   function defaultFailure(reason: unknown) {
     console.error('Deferred presentation reaction failed', reason);
   }
   return {
     phase: () => phase,
-    scope: (failed: FailureReporter = defaultFailure) => makeScope(failed),
+    scope: (failed: FailureReporter = defaultFailure) => makeScope(failed).scope,
   };
 }

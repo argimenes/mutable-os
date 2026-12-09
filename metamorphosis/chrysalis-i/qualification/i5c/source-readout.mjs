@@ -9,6 +9,9 @@
 export function mountSourceReadout(presentation, editor, output) {
   const frame = presentation.frame.reactions();
   const paintKey = {};
+  // An optional inspection pins a selected source interval. It shares the proof
+  // renderer’s rectangles without contributing a stroke or keeping the source alive.
+  let passage;
   const damaged = new Set();
   let revision = editor.revision,
     generation = 0,
@@ -20,28 +23,36 @@ export function mountSourceReadout(presentation, editor, output) {
       generation = Math.max(generation, presentation.slice(id)?.generation ?? 0);
     damaged.clear();
     paints++;
-    output.textContent = `Source revision ${revision} · measured generation ${generation}`;
+    const image = passage?.read();
+    output.textContent =
+      `Source revision ${revision} · measured generation ${generation}` +
+      (image?.status === 'exact' ? ` · passage fragments ${image.fragments.length}` : '');
   }
-  const stopSource = editor.subscribeOwner('revision', (state) => {
-    revision = state.revision;
-    sourceEvents++;
-    frame.enqueue('paint', paintKey, paintReadout);
-  });
-  const stopGeometry = presentation.observeGeometry((ids) => {
-    for (const id of ids) damaged.add(id);
+  frame.own(
+    editor.subscribeOwner('revision', (state) => {
+      revision = state.revision;
+      sourceEvents++;
+      frame.enqueue('paint', paintKey, paintReadout);
+    }),
+  );
+  presentation.observeCurrent(frame, (notice) => {
+    for (const row of notice.rows) damaged.add(row.id);
     geometryEvents++;
     frame.enqueue('paint', paintKey, paintReadout);
   });
+  frame.own(() => {
+    damaged.clear();
+    output.textContent = '';
+  });
   frame.enqueue('paint', paintKey, paintReadout);
   return {
+    /** Pin or move an explicitly inspected passage in Block-local scalar gaps. */
+    inspectPassage(interval) {
+      if (passage) passage.update(interval);
+      else passage = presentation.requestFragments(frame, interval, paintReadout);
+    },
     /** Count received source/geometry publications and executed keyed readout reactions. */
     work: () => ({ sourceEvents, geometryEvents, paints, revision, generation }),
-    dispose() {
-      stopSource();
-      stopGeometry();
-      frame.dispose();
-      damaged.clear();
-      output.textContent = '';
-    },
+    dispose: frame.dispose,
   };
 }

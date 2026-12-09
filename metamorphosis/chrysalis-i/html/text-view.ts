@@ -16,6 +16,7 @@ import type {
   BlockScalarGap,
   PropertySegmentSnapshot,
   RetrievedBlock,
+  SourceInterval,
 } from '../sdk.ts';
 import { createMarkHighlight, reconcileHighlightEndpoints } from './mark-highlight.ts';
 import type { ViewPort } from './views.ts';
@@ -30,6 +31,32 @@ import type { RenderSlice } from './standoff-rendering.ts';
 /** Inspection of one mounted occurrence. Reading the latest published slice or
  * counters does not measure layout. Hosts can report layout changes they own. */
 export interface PresentationInspection {
+  /** Receive the mounted inventory and ordered immutable changes until release. Rows capture
+   * the image at publication. Deferred consumers recheck slice(id) for present eligibility. */
+  observeCurrent(
+    owner: FrameScope,
+    receive: (notice: import('./geometry-observation.ts').GeometryNotice) => void,
+  ): () => void;
+  /** Ask for a publication on recovery of this pending drawing, even for equal boxes.
+   * The existing demand owns the measurement. Ordinary peeks subscribe to nothing. */
+  requestCurrent(segment: string | number): void;
+  /** Passive, cold enumeration for explicit cursor recovery. Cost follows mounted drawing bindings. */
+  snapshot(): import('./geometry-observation.ts').GeometryNotice;
+  /** Acquire raw physical fragments for a half-open source scalar interval at this revision.
+   * A point uses equal gaps. Update repins. Optional changed runs in the owner’s Paint
+   * after installation. Both component and occurrence retire the handle. */
+  requestFragments(
+    owner: FrameScope,
+    interval: SourceInterval,
+    changed?: () => void,
+  ): {
+    /** Replace the demand with current source coordinates. */ update(
+      interval: SourceInterval,
+    ): void;
+    /** End this demand without affecting coincident consumers. */ release(): void;
+    /** Passive latest measurement, absent after expiry or source revision change. */
+    read(): import('./occurrence-geometry.ts').GeometrySnapshot | undefined;
+  };
   /** A scheduling lifetime for host consumers, independent of the geometry writer. */
   frame: FrameScope;
   /** Observe changed or removed Segment identities. Subscribe before initial
@@ -153,16 +180,7 @@ function mountRetrievedText(
     deferLateLayout: bridge?.deferLateLayout,
   });
   for (const hit of snapshot.segments) bridge?.stageHit(hit);
-  if (bridge)
-    options.presentation?.({
-      surface: element,
-      frame: port.frame.reactions(),
-      observeGeometry: bridge.observeGeometry,
-      metrics: bridge.metrics,
-      slice: bridge.slice,
-      overflowSegments: bridge.overflowSegments,
-      invalidateLayout: bridge.geometry.invalidateLayout,
-    });
+  if (bridge) options.presentation?.(bridge.inspection);
   const byType = new Map(styles.map((style) => [style.type.key, style.highlight]));
   const contributions: (PositionedHighlight & {
     /** Registry key under which this saved mark contributes its Range. */
@@ -289,7 +307,7 @@ export function mountText(
     if (input.composing) {
       return;
     }
-    for (const segment of retiredSegments) bridge?.removeSegment(segment);
+    for (const segment of retiredSegments) bridge?.retireSourceSegment(segment);
     for (const id of changedMarks) {
       const mark = editor.mark(id);
       if (mark) bridge?.refreshMark(mark);
@@ -326,6 +344,7 @@ export function mountText(
       projection,
       editor,
       provisional: () => nativeDraft,
+      pendingHeader: (id) => changedHeaders.has(id),
       unitAt: (gap) => editor.unitAt(gap),
       prepare: flushPendingMarkProjections,
       failed: options.rendererFailed,
@@ -384,16 +403,7 @@ export function mountText(
     const newline = projection.substringData(start, unit - start).lastIndexOf('\n');
     return newline < 0 ? 0 : start + newline + 1;
   }
-  if (bridge)
-    options.presentation?.({
-      surface: editableSurface,
-      frame: port.frame.reactions(),
-      observeGeometry: bridge.observeGeometry,
-      metrics: bridge.metrics,
-      slice: bridge.slice,
-      overflowSegments: bridge.overflowSegments,
-      invalidateLayout: bridge.geometry.invalidateLayout,
-    });
+  if (bridge) options.presentation?.(bridge.inspection);
   port.navigation?.target(input);
   options.surface?.({
     keydown: input.keydown,
@@ -535,6 +545,7 @@ export function mountText(
       const id = 'before' in change ? change.before.id : change.after.id;
       pendingMarkIds.add(id);
       if (bridge) {
+        bridge.invalidateRunChange(('before' in change ? change.before : change.after).type);
         if ('before' in change) bridge.invalidateAnchor(change.before.segment);
         if (change.kind === 'retired') retiredSegments.add(change.before.segment);
         else changedMarks.add(id);
@@ -553,6 +564,7 @@ export function mountText(
     }
     captionsDirty ||=
       delta.properties.length > 0 || (!!splice && rangeInspector.affected(splice.at));
+    bridge?.acknowledgeRevision(delta.revision);
     if (pendingMarkIds.size || changedHeaders.size || captionsDirty) scheduleRepair();
   });
   /** The feature-off presenter also uses the host cadence for its legacy

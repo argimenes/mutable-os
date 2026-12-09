@@ -113,6 +113,10 @@ The human decisions on local authority, the scope of the workspace graph, Mutabi
 
 <a id="q56"></a>**Q56 · resolved for the completed I1 baseline.** A prefix edit communicates a single splice. Native and independent consumers can request guarded numeric detail. Sparse anchor and overlap indexes support exact reversal, and inspector work is bounded by the selected page. The architect approved the [I2 brief](../specifications/chrysalis-i/i2-brief.md) after roadmap review. [Comparative results and limitations](../chrysalis-i/DELTA-AND-ANCHORAGE.md)
 
+### Emergence I decisions awaiting evidence
+
+The first-edit versus first-save Adoption prompt remains a product decision. The Media Census must establish legacy anchor units and lossless treatment of provider-owned bytes and linked assets. Record a read-only state where safe editing has no proof. Human use and representative measurements determine the first V1 workload. [Roadmap](../specifications/chrysalis-i/roadmap.md) · [Two inspected sources](../verification/final-chrysalis/readiness.md)
+
 ## Glossary
 
 - [Dossier](../ontology/glossary.md#concept-dossier) — The early archaeology treats a Dossier as a candidate collection of research material. The later proposal gives it an authored composition, navigation and revision of its own.

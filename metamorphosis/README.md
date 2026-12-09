@@ -1,6 +1,8 @@
 # Project Metamorphosis
 
-**Current milestone · Chrysalis I Human Legibility and Design Assurance.** Feature development is frozen pending independent review and explicit human acceptance. [Design assurance report](verification/design-assurance/report.md) · [File ledger](verification/design-assurance/ledger.md) · [Consolidated engineering standard](constitution/human-legibility.md) · [Previous audit](verification/human-legibility-ii/supplement.md)
+**Current milestone · Final Chrysalis consolidation, 9 December 2026.** Review the implementation, qualification and independent reading. The next milestone brings Cabinet, the existing Desktop, basic Flint and real Mutable media together. [Delivery report](verification/final-chrysalis/report.md) · [Qualification](verification/final-chrysalis/qualification.md) · [Emergence I roadmap](specifications/chrysalis-i/roadmap.md) · [Computational coherence atlas](atlas/computational-coherence.md)
+
+**Earlier foundational assurance.** The architect accepted the foundation and authorised I5 construction. [Design assurance report](verification/design-assurance/report.md) · [Engineering standard](constitution/human-legibility.md)
 
 **I2 application evaluation record.** The authoritative roadmap allocates each subsequent increment by the capability it establishes. [I1–I9 roadmap](specifications/chrysalis-i/roadmap.md) · [Launch, test and review I2](chrysalis-i/I2.md) · [I1-D baseline](chrysalis-i/DELTA-AND-ANCHORAGE.md).
 

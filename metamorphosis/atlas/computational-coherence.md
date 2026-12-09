@@ -1,6 +1,18 @@
 # Computational coherence across a mounted passage
 
-**TO-BE · proposed atlas amendment · 9 December 2026.** An application can borrow a passage’s published geometry, request greater precision for a particular interval, and release both interests independently of another application. The passage retains its physical state. The Document retains its mutation authority. Names in the TypeScript sketches describe proposed capabilities. See the [source inventory](../verification/computational-coherence/report.md) for the AS-IS boundaries and the [roadmap](../verification/computational-coherence/qualification.md) for adoption gates.
+**IMPLEMENTED · Final Chrysalis candidate, 9 December 2026.** Each participating registry can receive the same `createRenderingEnvironments()` instance. That capability owns Window-to-clock identity. Separate registries retain providers and mount lifetimes. A FrameScope owns cleanup and synchronous work. Live/saved Text occurrences publish their mounted inventory and current geometry through the public HTML entry. [Implementation report](../verification/final-chrysalis/report.md) · [Qualification](../verification/final-chrysalis/qualification.md)
+
+| Caller’s operation | Current contract |
+|---|---|
+| Join a mounted passage | `observeCurrent(scope, receive)` installs withdrawal before delivering a reset. Subsequent deltas carry their predecessor. Reset replaces the inventory, including removals. A remount has a new identity. |
+| Read or repaint later | `slice(id)` checks the installed source header and physical demand image. `snapshot()` enumerates mounted rows on explicit inspection. A captured notice retains its historical meaning. Pending peeks schedule zero work. `requestCurrent(id)` asks for recovery of an existing pending row even for identical boxes. |
+| Inspect a separate physical interval | `requestFragments(scope, interval, changed?)` issues a private raw demand pinned to source scalar gaps and revision. The component can update, read or release it. Installation can notify the component in Paint. The range directory shares a physical image by projected UTF-16 endpoints within this occurrence. |
+| Place a stroke | A registered drawing defaults to stroke placement. A provider declaring `placement: 'none'` receives raw boxes without consuming lanes or gutter. Saved clipping still suppresses false logical endpoint caps. |
+| Retire a component | `scope.dispose()` revokes the subtree first. Owned resources then release. A failing reaction uses the same lifetime boundary. The writer, history and independent roots keep their respective owners. |
+
+### Reading the earlier design
+
+The remaining diagrams and sketches below are the **9 December pre-implementation proposal**. They preserve the alternatives and vocabulary considered at review. The table above names the delivered API. General precision negotiation, representation changes, spatial indexing and background scheduling remain proposals. The investigation records the old AS-IS observations against its pinned source. [Baseline investigation](../verification/computational-coherence/report.md)
 
 ## Responsibilities and dependency direction
 
@@ -252,9 +264,9 @@ An overview can instead publish partial coverage if its contract labels the exte
 
 ## Glossary
 
-- [Coherence](../ontology/glossary.md#term-coherence) identifies the instant at which related values are safe to consume together.
-- [Epoch](../ontology/glossary.md#term-epoch) distinguishes a live load from another load of the same Document.
-- [Occurrence](../ontology/glossary.md#term-occurrence) is the mounted identity bounding the lifetime and origin of local CSS-pixel coordinates.
-- [Lease](../ontology/glossary.md#term-lease) is one revocable consumer interest in a resource.
-- [Publication](../ontology/glossary.md#term-publication) delivers an installed value to eligible observers. A cursor in this proposal is scoped to one publisher and mount.
-- [Segment](../ontology/glossary.md#term-segment) names a point or range within a source Block. [Fragments](../ontology/glossary.md#term-fragment) are its measured pieces in one occurrence.
+- [Coherence](../ontology/glossary.md#term-coherence) — identifies the instant at which related values are safe to consume together.
+- [Epoch](../ontology/glossary.md#term-epoch) — distinguishes a live load from another load of the same Document.
+- [Occurrence](../ontology/glossary.md#term-occurrence) — is the mounted identity bounding the lifetime and origin of local CSS-pixel coordinates.
+- [Lease](../ontology/glossary.md#term-lease) — is one revocable consumer interest in a resource.
+- [Publication](../ontology/glossary.md#term-publication) — delivers an installed value to eligible observers. A cursor in this proposal is scoped to one publisher and mount.
+- [Segment](../ontology/glossary.md#term-segment) — names a point or range within a source Block. [Fragments](../ontology/glossary.md#term-fragment) — are its measured pieces in one occurrence.

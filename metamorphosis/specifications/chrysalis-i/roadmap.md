@@ -5,13 +5,49 @@ status: authoritative-roadmap
 ---
 # J · Chrysalis development roadmap
 
-**Current gate · 9 December 2026.** The human architect accepted foundational candidate `c64c472f60e104fa613360e9fe9a8880f328c4b5` following independent review and authorised I5 construction. I5-A begins with both Property ownership scopes and headless qualification. I6 requires separate I5 review and human acceptance. [Construction stages](../../verification/i5/construction.md)
+## Current sequence · Final Chrysalis to Emergence I
+
+**Architectural decision, 9 December 2026.** The computational-coherence direction is approved. Final Chrysalis implements C1–C5, raw geometry, restricted demand ownership and the legibility gate. The candidate awaits human review. Emergence I brings a basic Mutable II Desktop, Flint and real media integration forward. The preserved I1–I9 table below identifies outcomes and dependencies. This sequence governs their priority. [Implementation and evidence](../../verification/final-chrysalis/report.md) · [Readiness](../../verification/final-chrysalis/readiness.md)
+
+| Order | Delivery | Evidence required at exit |
+|---|---|---|
+| 1 | Review final Chrysalis on the existing host and editor. | Shared cadence, scoped retirement, exact joined images, late observation and independent raw demands qualify on live and saved passages. |
+| 2 | Establish Cabinet and Adoption on the local folder adapter. | Open and switch ordinary directories with a `.mutable` system directory. Open supported external files in place. Adopt safely before saving them. Verify collisions, assets, failure recovery, manual Save and relocation. |
+| 3 | Conduct the Media Census, beginning with the accessible Michelangelo and Landucci collections. | Inventory formats/versions, Block and Property types, nesting, identities/relationships, coordinate units and endpoints, styles, semantic references, assets, sizes, density and provider dependencies. Record representative specimens and outliers. |
+| 4 | Establish version-aware legacy interoperability and the preservation subset of I5-E. | Compare source and recovered structure and presentation. Preserve unknown data and identify every uncertain or lossy mapping. Refuse unsafe writes. Verify availability, withdrawal and restoration. |
+| 5 | Evolve the existing Desktop and recover basic Flint as a public SDK Application. | Movable, focusable and resizable Windows, Cabinet switching, folder browsing, open/close/switch Documents, scroll/navigate/select/edit, manual Load/Save, restore essential Workspace state. Identify a real missing SDK contract before extending it. |
+| 6 | Supply missing independent Block and Property providers in census order. | Classify requirements as directly supported, straightforward conversion, independent provider, new SDK capability, changed contract or unresolved. For each delivery record its extension, SDK, contract and authoritative-core costs and investigate unexpected core changes. |
+| 7 | Qualify real media end to end. | **Convert → Load → View → Edit → Save → Close → Reopen → Compare.** Check text, identities, relationships, endpoints, precedence, styling, metadata and assets. Inspect partially supported media under explicit capability limits. Preserve the source original. |
+| 8 | Put real letters and diary entries in the hands of the human evaluator. | Record the passage, task, visible discrepancy, usability and fidelity in navigation, editing and reopening. |
+| 9 | Measure and address bottlenecks observed in Mutable II. | Record wall time alongside work counters for representative load, typing, navigation, dense annotation, resizing and multiple occurrences. Use actual Flint in the recovered host for its latency baseline. |
+| 10 | Complete outstanding architectural and functional qualification. | Bring the remaining I5-D/E and I6 onward guarantees back to their review gates. Keep the existing deterministic and native controls throughout. |
+
+The census, interoperability and basic Flint may overlap when the next specimen needs an interactive presentation. Production Scry, LER, Cardex, Pivot, Scroll and Folio are outside this milestone. Narrow I5-D fixtures retain invocation, semantic targeting, preview, cancellation and reversible acceptance. I5-E brings provider availability, withdrawal, restoration and opaque preservation forward for interoperability. Remaining lifecycle and independent extension qualification stays open. V1 Block windowing follows measured real-media need. V2 intra-Block virtualisation and V3 representation transitions are deferred. V4 scheduling requires a demonstrated bottleneck. Existing I6 oracle, selection, pinning and eviction requirements remain recorded. I7 collective operations, I8 knowledge integration and the remaining I9 applications keep their distinct obligations. SQLite and a substitute semantic database are deferred. Identifiers for unresolved references survive manual save and reopen.
+
+### Cabinet and adoption contract
+
+A **Cabinet** is an ordinary local filesystem directory containing a `.mutable` system directory. Cavern and Vault are retired storage concepts. Authored media stays visible in the user’s files and folders. Start with only necessary Mutable system resources under `.mutable`. Distinguish authored bytes from regenerable indexes and caches. Enumeration and opening work directly from the filesystem. Prefer relative references where appropriate and qualify moving or copying the whole directory.
+
+Opening an external file grants viewing and navigation in place. To save through Mutable, first copy or convert the content and required assets into the active Cabinet. Preserve the external original. Resolve filename collisions explicitly, verify asset references and the complete result before installing an authoritative binding. A failed adoption leaves no partially adopted authoritative Document. When there is no active Cabinet, the user selects a destination Cabinet before saving. In-Cabinet media follows ordinary manual Save. The first-edit versus first-save prompt and the visible command name, such as *Copy to Cabinet*, remain UX decisions.
+
+| Responsibility | Owner |
+|---|---|
+| Persistent filesystem home for media and system resources | Cabinet |
+| Working context and arrangement of applications and occurrences | Workspace |
+| Two-dimensional presentation and interaction for that arrangement | Desktop |
+| Tool through which a user interacts with media | Application |
+| Authoritative authored resource composed of Blocks and associated information | Document |
+| Independently presented manifestation with local interaction and geometry | Occurrence |
+
+These responsibilities can vary independently. Reopening the same file in two Windows creates two occurrences with separate presentation lifetimes and one authoritative content owner.
+
+**Earlier foundational gate · 9 December 2026.** The human architect accepted foundational candidate `c64c472f60e104fa613360e9fe9a8880f328c4b5` following independent review and authorised I5 construction. I5-A begins with both Property ownership scopes and headless qualification. I6 requires separate I5 review and human acceptance. [Construction stages](../../verification/i5/construction.md)
 
 **8 December 2026.** I1, including I1-C and I1-D, is complete. The managerial directive adopts Development Through Architectural Leverage for subsequent increments. The reviewed I2 implementation is the I3 development baseline. I3 construction was authorised and the laboratory is ready for interactive evaluation. [Launch and qualification record](../../chrysalis-i/I2.md) I7–I9 are a provisional sequence. The original A–I specifications retain their outcome IDs and detailed acceptance examples. This page governs sequencing. [I1 qualification record](../../chrysalis-i/DELTA-AND-ANCHORAGE.md) · [Allocation matrix](allocation.md) · [I2 review brief](i2-brief.md)
 
 A phase establishes a public capability, qualifies it through a representative consumer, and records what an independent consumer can now do. Full product recovery can follow later. Apply the bilateral qualification policy at every new boundary and examine actual source, work counters and recovery behaviour at exit. In the tables below, tests for I5 onward are planned evidence. Record discovered deficiencies against their owning contracts when those tests run. [Managerial principle](../../constitution/architectural-leverage.md) · [Capability Ledger](../../atlas/capability-ledger.md) · [Block recovery register](../../atlas/block-recovery.md)
 
-## Phase acceptance
+## Retained phase outcomes and qualification
 
 | Increment | Functional delivery and public boundary | Qualifying implementation and automated exit evidence | Architectural question, next use and deferral |
 |---|---|---|---|

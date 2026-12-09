@@ -38,7 +38,7 @@ Apply Design Inspectability and Cumulative Engineering Intelligence at each incr
 
 - [Bounded-work check](metamorphosis/ontology/glossary.md#term-bounded-work) — A check that measures the work caused by an operation as unrelated data grows.
 - [Document](metamorphosis/ontology/glossary.md#concept-document) — Identifiable authored content with a live revision, bindings and views.
-- [Vault / Cavern / Space](metamorphosis/ontology/glossary.md#concept-vault) — A Vault establishes storage and knowledge scope. Cavern startup selects a folder and session. A Scroll Space is an authored arrangement with its own binding and history.
+- [Cabinet](metamorphosis/ontology/glossary.md#concept-cabinet) — An ordinary local directory containing a `.mutable` system directory. Vault and Cavern are historical terminology. A Scroll Space is an authored arrangement with its own binding and history.
 - [Position / Range](metamorphosis/ontology/glossary.md#concept-position) — A boundary or extent whose unit, origin and endpoint rules must be specified.
 - [Character / Cell / SPAN](metamorphosis/ontology/glossary.md#concept-character) — A character in authored text, its working Cell identity, or its mounted DOM representation, according to the layer.
 - [Viewport](metamorphosis/ontology/glossary.md#term-viewport) — The visible area of a mounted presentation.
