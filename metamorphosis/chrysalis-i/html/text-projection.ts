@@ -143,10 +143,15 @@ export function createTextProjection(surface: HTMLElement, source: string | Text
     const span = run.shell as HTMLElement;
     let weight = '';
     let face = '';
+    let align = '';
     for (const style of run.styles.values()) {
       if (style.fontWeight) weight = style.fontWeight;
       if (style.fontStyle) face = style.fontStyle;
+      if(style.verticalAlign)align=style.verticalAlign;
     }
+    if(span.style.verticalAlign!==align)span.style.verticalAlign=align;
+    const size=align?'0.78em':'';
+    if(span.style.fontSize!==size)span.style.fontSize=size;
     if (span.style.fontWeight !== weight) span.style.fontWeight = weight;
     if (span.style.fontStyle !== face) span.style.fontStyle = face;
   }
@@ -260,7 +265,7 @@ export function createTextProjection(surface: HTMLElement, source: string | Text
         prior.delete(run);
         if (
           previous?.fontWeight === style.fontWeight &&
-          previous?.fontStyle === style.fontStyle &&
+          previous?.fontStyle === style.fontStyle && previous?.verticalAlign===style.verticalAlign &&
           previous
         )
           continue;

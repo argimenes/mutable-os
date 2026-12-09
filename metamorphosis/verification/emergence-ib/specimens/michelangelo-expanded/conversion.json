@@ -1,0 +1,111 @@
+{
+  "path": "vaults/imported/documents/michelangelo-letters/1508-06-note-[3b0ca9ef].ink",
+  "report": {
+    "status": "editable",
+    "format": "mutable-document",
+    "version": 1,
+    "anchors": {
+      "range": 18,
+      "point": 0
+    },
+    "scalars": 294,
+    "rules": [
+      "Preserve owner, Block and placement IDs and ordered content edges.",
+      "Join adjacent plain authored text atoms without Unicode or whitespace normalisation.",
+      "Translate inclusive scalar Cells to half-open native segments. Preserve point affinity and source flags.",
+      "Preserve Property ID, payload, metadata and appearance order. Keep optional cached excerpts as historical metadata."
+    ],
+    "unresolvedReferences": [
+      {
+        "property": "321dd209-719b-4698-9491-7c66b8359d4d",
+        "type": "codex/entity-reference",
+        "target": "0506a75d-a6a0-499f-9721-8261ae330277"
+      },
+      {
+        "property": "01f398b2-b1a6-4d46-9003-eff89571e951",
+        "type": "codex/entity-reference",
+        "target": "add92e01-cefe-4f13-94dd-f00eb82155b0"
+      },
+      {
+        "property": "fc3225bd-852b-4fb6-b7d9-4ec2b23ce07f",
+        "type": "codex/entity-reference",
+        "target": "003aed34-39bf-415f-92ee-8896668d8ce1"
+      },
+      {
+        "property": "2b314c7f-da2b-477d-884f-0e3db2ecbafa",
+        "type": "codex/entity-reference",
+        "target": "003aed34-39bf-415f-92ee-8896668d8ce1"
+      },
+      {
+        "property": "e89515b3-f8fa-4f8a-9c38-200ab73e4f6d",
+        "type": "codex/entity-reference",
+        "target": "003aed34-39bf-415f-92ee-8896668d8ce1"
+      },
+      {
+        "property": "7d8d442e-f5a4-4301-b64b-4a18c613a219",
+        "type": "codex/time-reference",
+        "target": "3de9700e-9a48-476c-bb9a-8ae3a4228168"
+      },
+      {
+        "property": "a4607122-6173-4e40-a88f-d3975e528864",
+        "type": "codex/entity-reference",
+        "target": "0506a75d-a6a0-499f-9721-8261ae330277"
+      },
+      {
+        "property": "bb1a008b-c807-40d0-9170-28e6c0cfb8c8",
+        "type": "codex/entity-reference",
+        "target": "0506a75d-a6a0-499f-9721-8261ae330277"
+      },
+      {
+        "property": "2f3ba0ec-d7b7-40d6-8384-f5487c52d090",
+        "type": "codex/entity-reference",
+        "target": "21671569-3eea-412b-85cc-08f659f58019"
+      },
+      {
+        "property": "4d1b0d05-a7cb-437a-a4e7-0ef0aaf49980",
+        "type": "codex/entity-reference",
+        "target": "21671569-3eea-412b-85cc-08f659f58019"
+      },
+      {
+        "property": "7d22c9ee-8778-4daf-ac1a-b35916ff4347",
+        "type": "codex/entity-reference",
+        "target": "21671569-3eea-412b-85cc-08f659f58019"
+      },
+      {
+        "property": "5f0b87b9-9537-482f-b9f0-876bed647661",
+        "type": "codex/entity-reference",
+        "target": "188d4ac5-7425-410e-a5b9-a00a3f17907d"
+      },
+      {
+        "property": "0c920f07-dc26-4f19-8ec5-7ab28422c25c",
+        "type": "codex/entity-reference",
+        "target": "0506a75d-a6a0-499f-9721-8261ae330277"
+      },
+      {
+        "property": "8b9dff10-8fef-439f-9579-7efa98f47999",
+        "type": "codex/entity-reference",
+        "target": "873648f2-fc75-4fae-8937-8d189a4d7ae5"
+      },
+      {
+        "property": "dee806bf-b456-4fd7-af20-2b4d2be65080",
+        "type": "codex/entity-reference",
+        "target": "188d4ac5-7425-410e-a5b9-a00a3f17907d"
+      },
+      {
+        "property": "08b42d19-e662-4596-a7cf-5bbef633e114",
+        "type": "codex/entity-reference",
+        "target": "873648f2-fc75-4fae-8937-8d189a4d7ae5"
+      }
+    ],
+    "unrenderedTypes": [
+      "codex/entity-reference",
+      "codex/time-reference",
+      "page",
+      "style/superscript"
+    ],
+    "missingAssets": [],
+    "assetVerification": "Filesystem availability is checked only on explicit Adoption of selected dependencies.",
+    "uncertainties": [],
+    "losses": []
+  }
+}

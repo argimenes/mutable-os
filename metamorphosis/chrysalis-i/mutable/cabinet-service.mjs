@@ -1,0 +1,180 @@
+/** Local filesystem side of the Desktop. The browser owns all editable residents.
+ * A selection is an opaque token issued by the launch arguments or the native picker.
+ * Only explicit Save and Adoption send a complete authored image to this host.
+ *
+ * Glossary
+ * [Cabinet](../../ontology/glossary.md#concept-cabinet) — selected directory and system resources.
+ * [Adoption](../../ontology/glossary.md#concept-adoption) — exclusive verified publication of a working image.
+ */
+import path from 'node:path';
+import * as fs from 'node:fs/promises';
+import { createHash, randomUUID } from 'node:crypto';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import { localFolder } from '../host/folder.mjs';
+import {
+  openCabinetDirectory,
+  relativeMediaName,
+  selectLocalFile,
+} from '../host/cabinet-files.mjs';
+import {
+  publishAdoptedImage,
+  requireVerifiedBinding,
+  selectedDependencies,
+} from '../host/cabinet-adoption.mjs';
+import { parseFile } from '../application/profile.mts';
+import { parseMediaJson, mediaServices, requireMediaProviders } from '../media/convert.mjs';
+const execute = promisify(execFile);
+const systemKeys = new Set(['workspace.json', 'desktop.json']);
+/** Hold only selected paths and pinned file adapters. No editable Document exists here. */
+export function createDesktopFileService(choices = []) {
+  const { registry } = mediaServices();
+  const grants = new Map(),
+    roots = new Map(),
+    sources = new Map();
+  function addChoice(kind, location) {
+    // A stable label lets this browser remember which re-granted choice it used.
+    // Only entries in this host's explicit grants map can be selected.
+    const resolved = path.resolve(location);
+    const id = createHash('sha256')
+      .update(JSON.stringify([kind, resolved]))
+      .digest('hex');
+    grants.set(id, { kind, location: resolved });
+    return id;
+  }
+  for (const choice of choices) addChoice(choice.kind, choice.location);
+  const list = () =>
+    [...grants].map(([id, g]) => ({ id, kind: g.kind, name: path.basename(g.location) }));
+  async function chooseNative(kind) {
+    if (process.platform !== 'darwin')
+      throw Error('Supply --cabinet, --folder or --external on the host command line.');
+    const script =
+      kind === 'external'
+        ? 'POSIX path of (choose file)'
+        : kind === 'create'
+          ? 'POSIX path of (choose file name with prompt "Create Cabinet directory")'
+          : 'POSIX path of (choose folder)';
+    const result = await execute('/usr/bin/osascript', ['-e', script]);
+    return addChoice(kind, result.stdout.trimEnd());
+  }
+  async function dispatchFileRequest(body) {
+    const { op, choice, key, bytes, expected } = body;
+    if (op === 'choices') return list();
+    if (op === 'pick') return chooseNative(body.kind);
+    const g = grants.get(choice);
+    if (op === 'activate') {
+      if (!g || !['cabinet', 'folder', 'create'].includes(g.kind))
+        throw Error('Choose a directory');
+      let mode = body.mode;
+      if (
+        !['open', 'initialise', 'create'].includes(mode) ||
+        (mode === 'initialise' && body.consent !== true)
+      )
+        throw Error('Explicit consent required');
+      let dir = g.location;
+      if (mode === 'create' && g.kind !== 'create') {
+        relativeMediaName(body.name);
+        if (body.name.includes('/')) throw Error('Choose one directory name');
+        dir = path.join(dir, body.name);
+      }
+      const folder = await openCabinetDirectory(dir, mode);
+      // Every activation owns a fresh, revocable route, even when the directory
+      // aliases the previous Cabinet. The folder adapter checks the pinned inodes.
+      const id = randomUUID();
+      const disk = await localFolder(folder.root, (_, k) => folder.resolve(k, true));
+      const system = await localFolder(folder.marker, () => folder.verifyRoot());
+      roots.set(id, { folder, disk, system });
+      let restoreChoice = choice;
+      if (g.kind !== 'cabinet' || dir !== g.location) restoreChoice = addChoice('cabinet', dir);
+      return { id, name: path.basename(dir), choice: restoreChoice };
+    }
+    if (op === 'external') {
+      if (g?.kind !== 'external') throw Error('Choose an external file');
+      const file = await selectLocalFile(g.location);
+      const source = randomUUID();
+      sources.set(source, file);
+      return {
+        source,
+        name: path.basename(file.location),
+        text: new TextDecoder('utf-8', { fatal: true }).decode(file.bytes),
+        token: file.token,
+      };
+    }
+    if (op === 'release-source') {
+      sources.delete(body.source);
+      return true;
+    }
+    if (op === 'release-root') return roots.delete(body.root);
+    const root = roots.get(body.root);
+    if (!root) throw Error('Choose a Cabinet');
+    const { folder, disk, system } = root;
+    await folder.verifyRoot();
+    if (op === 'list') return folder.enumerate(key ?? '');
+    if (op === 'reveal') {
+      if (process.platform !== 'darwin') throw Error('Reveal requires Finder on this host');
+      await execute('/usr/bin/open', ['-R', key ? await folder.resolve(key) : folder.root]);
+      return true;
+    }
+    if (op === 'system-read' || op === 'system-write') {
+      if (!systemKeys.has(key)) throw Error('Unknown Workspace resource');
+      return op === 'system-read'
+        ? ((await system.read(key)) ?? null)
+        : system.replace(key, expected, bytes);
+    }
+    await requireVerifiedBinding(folder, key);
+    const location = await folder.resolve(key, true);
+    if (op === 'read') {
+      const image = await disk.read(key);
+      if (image) {
+        parseMediaJson(image.bytes);
+        requireMediaProviders(parseFile(image.bytes, 'document'), registry);
+      }
+      return image ?? null;
+    }
+    if (op === 'inspect') {
+      const file = await selectLocalFile(location),
+        source = randomUUID();
+      sources.set(source, file);
+      return {
+        source,
+        name: path.basename(key),
+        text: new TextDecoder('utf-8', { fatal: true }).decode(file.bytes),
+        token: file.token,
+      };
+    }
+    if (!['replace', 'adopt'].includes(op)) throw Error('Unknown file operation');
+    parseMediaJson(bytes);
+    const native = parseFile(bytes, 'document');
+    requireMediaProviders(native, registry);
+    if (op === 'replace') {
+      // A generation from a historical file cannot authorise native overwrite.
+      const current = await disk.read(key);
+      if (current) {
+        parseMediaJson(current.bytes);
+        const original = parseFile(current.bytes, 'document');
+        requireMediaProviders(original, registry);
+        if (original.owner !== native.owner) throw Error('Destination Document identity changed');
+      }
+      return disk.replace(key, expected, bytes);
+    }
+    const selected = sources.get(body.source);
+    if (!selected) throw Error('Source selection expired');
+    if (await disk.read(key)) throw Error('Destination exists; choose another filename');
+    const assets = new Map();
+    for (const [locator, id] of body.assets ?? []) {
+      const asset = grants.get(id);
+      if (asset?.kind !== 'external') throw Error('Choose each dependency');
+      assets.set(locator, await selectLocalFile(asset.location));
+    }
+    const dependencies = selectedDependencies(native, selected.location, key, assets);
+    return publishAdoptedImage(folder, key, bytes, dependencies, () =>
+      disk.replace(key, null, bytes),
+    ).then(() => true);
+  }
+  return Object.assign(dispatchFileRequest, {
+    releaseSession() {
+      sources.clear();
+      roots.clear();
+    },
+  });
+}

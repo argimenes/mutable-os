@@ -1,0 +1,45 @@
+/** Small DOM controls shared by independently mounted application panels.
+ * Glossary
+ * [Occurrence](../../ontology/glossary.md#term-occurrence) — one mounted presentation.
+ */
+export function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+export function action(label, run, cls = '') {
+  const b = el('button', cls, label);
+  b.type = 'button';
+  b.addEventListener('click', () => Promise.resolve().then(run).catch(report));
+  return b;
+}
+export function report(error) {
+  const n = document.querySelector('#notice');
+  if (n) n.textContent = error?.message ?? String(error);
+}
+export function input(label, value = '') {
+  const n = el('input');
+  n.setAttribute('aria-label', label);
+  n.placeholder = label;
+  n.value = value;
+  return n;
+}
+/** Cancel pending lookup on query replacement or panel close. Late results never
+ * replace newer choices even when an underlying provider ignores cancellation. */
+export function latestQuery(lifetime) {
+  let current;
+  lifetime.addEventListener('abort', () => current?.abort(), { once: true });
+  return async (query, show) => {
+    current?.abort();
+    const request = new AbortController();
+    current = request;
+    if (lifetime.aborted) return;
+    try {
+      const value = await query(request.signal);
+      if (!request.signal.aborted) show(value);
+    } catch (error) {
+      if (!request.signal.aborted) report(error);
+    }
+  };
+}

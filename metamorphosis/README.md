@@ -1,6 +1,6 @@
 # Project Metamorphosis
 
-**Current milestone · Emergence I-A, 9 December 2026.** Final Chrysalis is the accepted baseline. Cabinet and Media Integration delivers the host, verified Adoption, the Media Census and editable native Michelangelo and Landucci witnesses. [Review and specimens](verification/emergence-ia/report.md) · [Qualification and I-B readiness](verification/emergence-ia/qualification.md) · [Authoritative roadmap](specifications/chrysalis-i/roadmap.md)
+**Current milestone · Emergence I-B, 9 December 2026.** Mutable II now runs a local Cabinet Desktop with Flint, LER, Scry, a Document Minimap and Cardex. [Launch the Desktop and read the implementation report](verification/emergence-ib/report.md) · [Qualification and recording](verification/emergence-ib/qualification.md) · [Earlier I-A specimens](verification/emergence-ia/report.md) · [Roadmap](specifications/chrysalis-i/roadmap.md)
 
 **Earlier foundational assurance.** The architect accepted the foundation and authorised I5 construction. [Design assurance report](verification/design-assurance/report.md) · [Engineering standard](constitution/human-legibility.md)
 

@@ -159,11 +159,24 @@ export async function adoptDocument(cabinet, key, file, assets) {
   const { directory, resolver } = cabinet;
   await directory.resolve(key, true);
   const lease = await resolver.create(key, { seed: file });
+  try {
+    await publishAdoptedImage(directory, key, resolver.captureForAdoption(key), assets, () =>
+      lease.save(),
+    );
+    return lease;
+  } catch (error) {
+    lease.close({ discard: true });
+    throw error;
+  }
+}
+/** Publish bytes captured by the caller's one authoritative writer. The supplied
+ * conditional install must exclusively create the destination. Independent browser
+ * and Node callers use the same asset journal and final read-back. */
+export async function publishAdoptedImage(directory, key, expected, assets, install) {
   let stage,
     manifestWritten = false,
     saveStarted = false;
   try {
-    const expected = resolver.captureForAdoption(key);
     stage = await fs.mkdtemp(path.join(directory.marker, 'adoption-p' + process.pid + '-'));
     publishingStages.add(stage);
     const receipt = {
@@ -181,24 +194,33 @@ export async function adoptDocument(cabinet, key, file, assets) {
     for (const [i, asset] of assets.entries()) {
       await prepareAssetParent(directory, asset.key);
       const target = await directory.resolve(asset.key);
-      await fs.link(path.join(stage, String(i)), target);
+      try {
+        await fs.link(path.join(stage, String(i)), target);
+      } catch (error) {
+        if (error.code !== 'EEXIST') throw error;
+        if ((await fs.lstat(target)).nlink !== 1)
+          throw Error('Existing asset is linked or another Adoption is in progress: ' + asset.key);
+        if ((await selectLocalFile(target)).token !== receipt.assets[i].digest)
+          throw Error('Existing asset has different content: ' + asset.key);
+        // Reused files have another inode; rollback may unlink only our staged inode.
+      }
       await syncDirectory(path.dirname(target));
       if ((await selectLocalFile(target)).token !== receipt.assets[i].digest)
         throw Error('Asset verification failed');
     }
     saveStarted = true;
-    await lease.save();
+    await install();
     if ((await reconcileStagedAdoption(directory, path.basename(stage))) !== 'verified')
       throw Error('Destination absent after Save');
-    return lease;
   } catch (reason) {
-    lease.close({ discard: true });
     if (stage) {
       // A conflict during first Save belongs to someone else. Never remove their document.
       // Recovery may leave an explicit receipt when the final name cannot be identified.
       try {
-        if (manifestWritten) await reconcileStagedAdoption(directory, path.basename(stage));
-        else await fs.rm(stage, { recursive: true });
+        if (manifestWritten) {
+          const outcome = await reconcileStagedAdoption(directory, path.basename(stage));
+          if (reason.code === 'uncertain' && outcome === 'verified') return;
+        } else await fs.rm(stage, { recursive: true });
       } catch (recovery) {
         throw new AggregateError(
           [reason, recovery],

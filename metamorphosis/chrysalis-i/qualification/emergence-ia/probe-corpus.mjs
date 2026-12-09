@@ -12,8 +12,9 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { interpretDocument, mediaServices } from '@metamorphosis/chrysalis-i1/media';
 const repo = fileURLToPath(new URL('../../../../', import.meta.url));
-const output = path.join(repo, 'metamorphosis/verification/emergence-ia/census');
-const inventory = gunzipSync(await fs.readFile(path.join(output, 'files.jsonl.gz')))
+const baseline=path.join(repo,'metamorphosis/verification/emergence-ia/census');
+const output=process.argv[2]??baseline;
+const inventory = gunzipSync(await fs.readFile(path.join(baseline, 'files.jsonl.gz')))
   .toString()
   .trimEnd()
   .split('\n');

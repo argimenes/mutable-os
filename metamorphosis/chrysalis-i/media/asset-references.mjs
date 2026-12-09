@@ -7,9 +7,11 @@
  * [Block](../../ontology/glossary.md#concept-block) — provider-owned authored content.
  */
 import { types } from '../extensions/foundation.ts';
-import { legacyTypes } from './legacy-providers.mjs';
+import { blockMeanings } from './scholarly.mjs';
+import { legacyTypes, scholarlyTypes } from './legacy-providers.mjs';
 const understoodHeaders = new Set([
   ...Object.values(legacyTypes),
+  ...Object.values(scholarlyTypes),
   types.italic,
   types.bold,
   types.red,
@@ -80,7 +82,11 @@ export function documentAssetReferences(file) {
       collectMetadataLocators(p.value, 'value');
       collectMetadataLocators(p.meta);
     }
-    if (block.properties.some((p) => !Object.values(types).includes(p.type)))
+    if (
+      block.properties.some(
+        (p) => ![...Object.values(types), ...Object.values(blockMeanings)].includes(p.type),
+      )
+    )
       throw Error('Unknown Block Property dependency');
   }
   for (const mark of file.standoff) {

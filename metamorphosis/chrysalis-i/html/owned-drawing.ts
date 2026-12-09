@@ -35,6 +35,8 @@ export function createOwnedDrawing(
   group.dataset.property = String(hit.header.id);
   group.dataset.segment = String(hit.segment.id);
   const elements = new Map<string, SVGElement>();
+  // Installed once per Segment, released with the drawing even on renderer failure.
+  let releaseEmphasis: (() => void) | undefined;
   let closed = false;
   function remove(key: string) {
     const el = elements.get(key);
@@ -98,6 +100,33 @@ export function createOwnedDrawing(
                   throw Error('Invalid drawing path or colour');
                 put(key, 'path', { d, stroke, fill: 'none' });
               },
+              ink(key, d, stroke, observe, reveal) {
+                requireActive();
+                if (typeof stroke !== 'string' || /url\s*\(/i.test(stroke))
+                  throw Error('Invalid ink colour');
+                put('base/' + key, 'path', { d, stroke, fill: 'none', class: 'ink-base' });
+                put('active/' + key, 'path', {
+                  d,
+                  stroke,
+                  fill: 'none',
+                  class: 'ink-active',
+                  ...(reveal &&
+                  Object.values(reveal).every((n) => Number.isFinite(n) && n >= 0 && n <= 1)
+                    ? {
+                        style:
+                          '--origin:' +
+                          reveal.origin * 100 +
+                          '%;--wait:' +
+                          reveal.delay +
+                          ';--span:' +
+                          reveal.duration,
+                      }
+                    : {}),
+                });
+                releaseEmphasis ??= observe((active) =>
+                  group.classList.toggle('ink-emphasised', active),
+                );
+              },
               label(key, at, text) {
                 if (!Number.isFinite(at.x) || !Number.isFinite(at.y) || typeof text !== 'string')
                   throw Error('Invalid drawing label');
@@ -117,6 +146,7 @@ export function createOwnedDrawing(
     },
     dispose() {
       closed = true;
+      releaseEmphasis?.();
       for (const key of elements.keys()) remove(key);
       group.remove();
     },

@@ -1,0 +1,83 @@
+/** Session-local knowledge provider shared by independent applications. Queries
+ * return detached records asynchronously. Durable source IDs survive rename and
+ * soft deletion. Newly created IDs are marked session-only at the mutation boundary.
+ *
+ * Glossary
+ * [Provider](../../ontology/glossary.md#term-provider) — replaceable source for queries.
+ */
+import fixture from './knowledge-fixture.json' with { type: 'json' };
+const kinds = ['entities', 'relationships', 'claims'];
+/** Construct a provider for one Desktop lifetime. Query callers receive detached rows.
+ * Tests can supply a delayed transport; rejected requests publish no partial records. */
+export function createKnowledgeService(seed = fixture, wait = () => Promise.resolve()) {
+  const tables = new Map(
+    kinds.map((kind) => [
+      kind,
+      new Map(seed[kind].map((record) => [record.id, structuredClone(record)])),
+    ]),
+  );
+  const listeners = new Set();
+  async function check(signal) {
+    signal?.throwIfAborted();
+    await wait(signal);
+    signal?.throwIfAborted();
+  }
+  const reader = {
+    async resolve(ids, signal) {
+      await check(signal);
+      return new Map([...ids].map((id) => [id, structuredClone(tables.get('entities').get(id))]));
+    },
+    async search(
+      kind,
+      { term = '', deleted = false, sort = 'name', offset = 0, limit = 30 } = {},
+      signal,
+    ) {
+      await check(signal);
+      const q = term.trim().toLocaleLowerCase();
+      const rows = [...tables.get(kind).values()].filter(
+        (r) =>
+          !!r.deleted === deleted &&
+          [r.name, r.type, r.id, ...(r.aliases ?? [])].some((s) =>
+            String(s ?? '')
+              .toLocaleLowerCase()
+              .includes(q),
+          ),
+      );
+      rows.sort(
+        (a, b) =>
+          String(a[sort] ?? '').localeCompare(String(b[sort] ?? '')) || a.id.localeCompare(b.id),
+      );
+      return { total: rows.length, rows: structuredClone(rows.slice(offset, offset + limit)) };
+    },
+    observe(fn) {
+      listeners.add(fn);
+      return () => listeners.delete(fn);
+    },
+  };
+  return {
+    reader,
+    write(kind, patch) {
+      const table = tables.get(kind);
+      if (!table) throw Error('Unknown record family');
+      const old = patch.id ? table.get(patch.id) : undefined;
+      if (patch.id && !old) throw Error('Record unavailable');
+      const r = {
+        ...old,
+        ...structuredClone(patch),
+        id: old?.id ?? 'session:' + crypto.randomUUID(),
+        temporary: old?.temporary ?? !old,
+      };
+      if (!r.name?.trim()) throw Error('A name is required');
+      if (
+        kind === 'relationships' &&
+        ![r.subject, r.object].every((id) => tables.get('entities').has(id))
+      )
+        throw Error('Choose known entity endpoints');
+      if (kind === 'claims' && !Array.isArray(r.qualifiers ?? []))
+        throw Error('Expected a list of qualifiers');
+      table.set(r.id, r);
+      for (const fn of [...listeners]) fn({ kind, id: r.id });
+      return structuredClone(r);
+    },
+  };
+}

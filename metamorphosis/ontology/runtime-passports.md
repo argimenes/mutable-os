@@ -90,6 +90,17 @@ The Workspace owns authored WIN and Application configuration Blocks. APP remain
 
 **CI-F33 · transient host.** DOC can own TEXT and its Standoff records for the lifetime of a form. The form binds OCC and INPUT directly and grants each service a scoped lease. Releasing the host retires its private DOC independently of desktop or storage lifetimes. [SemanticInput](../specifications/chrysalis-i/semantic-input.md)
 
+## I-B Desktop, persistence and knowledge
+
+| Boundary | State and invariant | Review breakpoint |
+|---|---|---|
+| Cabinet binding | Host activation pins the root and marker. Browser resolver owns the native writer, revision and history. Each occurrence owns one revocable lease. A root change retires its routes. | Inspect the browser Save capture and the host folder reservation before comparing expected generation. |
+| Application session and presentation | A tab has one SDK application and Workspace route. Several routes may share physical bounds. The SDK route depth remains unique. The Desktop owns pane grouping and front-to-back order. | Compare both restored owners before mounting a returned file and release source-bound instruments before changing tabs. |
+| Ink and Minimap | Each mount projects its own local CSS pixels through the shared host frame environment. Ink requests identify Properties. Animation and diagram paint reuse measured fragments. | Inspect drawing retirement, current slices and subscription closure when one of two differently wrapped panes closes. |
+| Semantic query and local inventory | A source capture identifies a lease epoch, revision, direction and lifetime. LER caches header membership and resolves present coordinates on demand. Session knowledge mutations publish stable IDs. | Check cancellation before installing an async result and the exact expected revision before committing a multi-segment Property. |
+
+[Source and design decisions](../verification/emergence-ib/report.md) · [Measured work and independent findings](../verification/emergence-ib/qualification.md)
+
 ## Glossary
 
 - [Surface / Face](glossary.md#concept-surface) — A surface presents material. A face is a selectable side of a reversible presentation; a managed runtime surface can instead be a dialog or tool.

@@ -1,0 +1,112 @@
+/** Serve the Mutable II local application with an exclusive live browser session.
+ * The loopback origin and unguessable launch credential restrict filesystem grants
+ * to the launched Desktop. Accepted operations retain their original root through shutdown.
+ *
+ * Glossary
+ * [Session token](../../ontology/glossary.md#term-session-token) — credential scoped to a live browser session.
+ */
+import http from 'node:http';
+import path from 'node:path';
+import * as fs from 'node:fs/promises';
+import { randomUUID } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+import { createDesktopFileService } from './cabinet-service.mjs';
+if (process.env.CHRYSALIS_EMERGENCE_IB_ENABLED === '0')
+  throw Error('Mutable II disabled. Use npm run start:i2 for the previous Desktop.');
+const dir = fileURLToPath(new URL('../dist/mutable/', import.meta.url)),
+  launch = randomUUID();
+const choices = [];
+for (let i = 2; i < process.argv.length; i += 2) {
+  const kind = { '--cabinet': 'cabinet', '--folder': 'folder', '--external': 'external' }[
+    process.argv[i]
+  ];
+  if (!kind || !process.argv[i + 1])
+    throw Error('Expected --cabinet DIR, --folder DIR or --external FILE');
+  choices.push({ kind, location: process.argv[i + 1] });
+}
+let files = createDesktopFileService(choices);
+// Discard private selected bytes after the final accepted request for a disconnected session.
+function retireSessionGrants() {
+  if (!session && !operations) files.releaseSession();
+}
+let session,
+  operations = 0;
+const server = http.createServer(async (req, res) => {
+  const json = (code, data) => {
+    res.writeHead(code, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify(data));
+  };
+  try {
+    const host = '127.0.0.1:' + server.address().port;
+    if (
+      req.headers.host !== host ||
+      (req.headers.origin && req.headers.origin !== 'http://' + host)
+    )
+      return json(403, 'Local Desktop only');
+    res.setHeader('Cache-Control', 'no-store');
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader(
+      'Content-Security-Policy',
+      "default-src 'self'; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
+    );
+    const asset = {
+      '/': 'index.html',
+      '/app.js': 'app.js',
+      '/style.css': 'style.css',
+      '/flint.png': 'flint.png',
+      '/cardex.png': 'cardex.png',
+      '/browse.png': 'browse.png',
+      '/search.png': 'search.png',
+    }[req.url];
+    if (req.method === 'GET' && typeof asset === 'string') {
+      const data = await fs.readFile(path.join(dir, asset));
+      res.writeHead(200, {
+        'Content-Type': {
+          html: 'text/html',
+          js: 'text/javascript',
+          css: 'text/css',
+          png: 'image/png',
+        }[asset.split('.').pop()],
+      });
+      return res.end(data);
+    }
+    if (req.method !== 'POST' || req.headers['x-launch'] !== launch)
+      return json(403, 'Open the launch URL printed by the host');
+    if (req.url === '/session') {
+      if (session || operations) return json(409, 'Another Desktop is still connected');
+      const id = randomUUID();
+      session = id;
+      res.writeHead(200, { 'Content-Type': 'application/octet-stream' });
+      res.write(id + '\n');
+      res.on('close', () => {
+        if (session === id) {
+          session = undefined;
+          retireSessionGrants();
+        }
+      });
+      return;
+    }
+    if (req.url !== '/file' || !session || req.headers['x-session'] !== session)
+      return json(403, 'Expired session');
+    const chunks = [];
+    let size = 0;
+    for await (const b of req) {
+      size += b.length;
+      if (size > 64 * 1024 * 1024) throw Error('Local request exceeds 64 MiB');
+      chunks.push(b);
+    }
+    if (req.headers['x-session'] !== session) return json(403, 'Expired session');
+    operations++;
+    try {
+      json(200, await files(JSON.parse(Buffer.concat(chunks))));
+    } finally {
+      operations--;
+      retireSessionGrants();
+    }
+  } catch (e) {
+    json(e.code === 'conflict' ? 409 : 400, { error: e.message, code: e.code });
+  }
+});
+server.listen(Number(process.env.MUTABLE_PORT ?? 4322), '127.0.0.1', () =>
+  console.log('Mutable II · http://127.0.0.1:' + server.address().port + '/#' + launch),
+);

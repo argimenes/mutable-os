@@ -18,8 +18,9 @@ import {
   relation,
 } from '../application/index.mjs';
 import { requireLosslessJson, parseFile } from '../application/profile.mts';
-import { legacyTypes, installLegacyMediaProviders } from './legacy-providers.mjs';
+import { scholarlyTypes, installLegacyMediaProviders } from './legacy-providers.mjs';
 
+import { mapScholarlyBlockProperties } from './scholarly.mjs';
 export { documentAssetReferences } from './asset-references.mjs';
 
 function requireMedia(condition, reason) {
@@ -90,11 +91,7 @@ function convertTextBlock(block, native, report) {
     })
     .join('');
   const length = [...text].length;
-  requireMedia(
-    block.properties.blockProperties === undefined ||
-      (Array.isArray(block.properties.blockProperties) && !block.properties.blockProperties.length),
-    'Unqualified Block Property semantics',
-  );
+  const blockProperties = mapScholarlyBlockProperties(block);
   const marks = block.properties.standoffProperties ?? [];
   requireMedia(Array.isArray(marks), 'Invalid Standoff collection');
   for (const mark of marks) {
@@ -116,7 +113,7 @@ function convertTextBlock(block, native, report) {
       'Standoff Property',
     );
     requireMedia(
-      !mark.isDeleted && Object.hasOwn(legacyTypes, mark.type),
+      !mark.isDeleted && Object.hasOwn(scholarlyTypes, mark.type),
       'Unqualified or retired Property ' + mark.type,
     );
     for (const name of ['zeroPoint', 'isZeroWidth', 'isDeleted'])
@@ -126,7 +123,7 @@ function convertTextBlock(block, native, report) {
     const anchor = convertLegacyAnchor(mark, length);
     native.standoff.push({
       id,
-      type: legacyTypes[type],
+      type: scholarlyTypes[type],
       owner: { kind: 'block', block: block.id },
       order: native.standoff.length,
       value: value ?? null,
@@ -138,7 +135,7 @@ function convertTextBlock(block, native, report) {
     if (!['style/italics', 'style/bold'].includes(type)) report.unrenderedTypes.add(type);
     report.anchors[anchor.kind]++;
   }
-  native.blocks.push(makeBlock(block.id, types.text, { text }));
+  native.blocks.push({ ...makeBlock(block.id, types.text, { text }), properties: blockProperties });
   report.scalars += length;
 }
 /** Produce ordinary native wire records, preserving definition order separately from

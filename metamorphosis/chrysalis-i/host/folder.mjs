@@ -13,6 +13,7 @@
  */
 import * as fs from 'node:fs/promises';
 import path from 'node:path';
+import { reserveFileReplacement } from './write-reservation.mjs';
 import { createHash, randomUUID } from 'node:crypto';
 import {
   fileKey as validateStorageKey,
@@ -73,6 +74,7 @@ export async function localFolder(directory, atStage = async () => {}) {
         const directory = path.dirname(target);
         const temporaryFile = path.join(directory, '.chrysalis-' + randomUUID() + '.tmp');
         let installed = false;
+        let releaseReservation;
         try {
           const handle = await fs.open(temporaryFile, 'wx', 0o600);
           try {
@@ -82,6 +84,7 @@ export async function localFolder(directory, atStage = async () => {}) {
           } finally {
             await handle.close();
           }
+          releaseReservation = await reserveFileReplacement(target);
           const existing = await readBoundFile(key);
           if ((existing?.token ?? null) !== expected) {
             throw storageError('conflict', 'Destination changed on disk');
@@ -119,7 +122,11 @@ export async function localFolder(directory, atStage = async () => {}) {
           }
           throw error;
         } finally {
-          await fs.rm(temporaryFile, { force: true });
+          try {
+            await fs.rm(temporaryFile, { force: true });
+          } finally {
+            await releaseReservation?.();
+          }
         }
       });
     },

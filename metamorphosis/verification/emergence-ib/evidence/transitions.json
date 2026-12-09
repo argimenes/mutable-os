@@ -1,0 +1,53 @@
+{
+  "changes": {
+    "michelangelo": {
+      "newlyAdmitted": 21,
+      "lost": 0
+    },
+    "landucci": {
+      "newlyAdmitted": 851,
+      "lost": 0
+    }
+  },
+  "transitions": {
+    "Unsupported Text Block field children → Unsupported Text Block field children": 66,
+    "editable → editable": 539,
+    "Unqualified or retired Property codex/trait-reference → Unqualified or retired Property codex/trait-reference": 101,
+    "Unqualified or retired Property salutation → Unqualified or retired Property salutation": 1,
+    "Unsupported root properties field metadata → Unsupported root properties field metadata": 13,
+    "Unqualified Block Property semantics → editable": 872,
+    "Unqualified or retired Property codex/meta-relation-reference → Unqualified or retired Property codex/meta-relation-reference": 31,
+    "Unsupported root properties field blockProperties → Unsupported root properties field blockProperties": 6,
+    "Unqualified Block Property semantics → Unqualified or retired Property block/font/size": 76,
+    "Unsupported Block document-tab-block → Unsupported Block document-tab-block": 1,
+    "Unqualified Block Property semantics → Unqualified or retired Property block/alignment/right": 6,
+    "Unqualified or retired Property attitude/admonition → Unqualified or retired Property attitude/admonition": 2,
+    "Unqualified or retired Property attitude/thanks → Unqualified or retired Property attitude/thanks": 1,
+    "Unqualified or retired Property attitude/explanation → Unqualified or retired Property attitude/explanation": 1,
+    "Unqualified or retired Property subject → Unqualified or retired Property subject": 5,
+    "Unqualified Block Property semantics → Unqualified or retired Property alignment/justify": 1,
+    "Unqualified or retired Property valediction → Unqualified or retired Property valediction": 1,
+    "Unqualified or retired Property attitude/grief → Unqualified or retired Property attitude/grief": 1,
+    "Unqualified Block Property semantics → Unqualified or retired Property subject": 6,
+    "Unqualified Block Property semantics → Unqualified or retired Property concept": 2,
+    "Unqualified Block Property semantics → Unqualified or retired Property tei/core/date": 229,
+    "Unqualified Block Property semantics → Unqualified or retired Property codex/meta-relation-reference": 24,
+    "Unqualified Block Property semantics → Unqualified Block Property codex/claim-reference": 3,
+    "Unqualified or retired Property lexeme → Unqualified or retired Property lexeme": 22,
+    "Unqualified or retired Property dataPoint → Unqualified or retired Property dataPoint": 6,
+    "Unqualified Block Property semantics → Unqualified or retired Property lexeme": 6,
+    "Unqualified Block Property semantics → Unqualified or retired Property codex/trait-reference": 102,
+    "Unqualified Block Property semantics → Unqualified or retired Property dataPoint": 6,
+    "Unqualified or retired Property lemma → Unqualified or retired Property lemma": 9,
+    "Unqualified Block Property semantics → Unqualified or retired Property lemma": 3,
+    "Unqualified or retired Property tei/core/date → Unqualified or retired Property tei/core/date": 108,
+    "Unqualified or retired Property tei/core/num → Unqualified or retired Property tei/core/num": 1,
+    "Unqualified or retired Property tei/textstructure/dateline → Unqualified or retired Property tei/textstructure/dateline": 1,
+    "Unqualified Block Property semantics → Conflicting Block Property group mutable/page-number@1": 4,
+    "Unqualified or retired Property named-entity/agent → Unqualified or retired Property named-entity/agent": 2,
+    "Unqualified or retired Property tei/core/quote → Unqualified or retired Property tei/core/quote": 1,
+    "Unqualified or retired Property concept → Unqualified or retired Property concept": 1,
+    "Unqualified or retired Property tei/core/item → Unqualified or retired Property tei/core/item": 1,
+    "Unqualified Block Property semantics → Unqualified or retired Property named-entity/agent": 1
+  }
+}

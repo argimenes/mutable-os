@@ -1,0 +1,1109 @@
+{
+  "provenance": "Bounded extracts of codex-data/graph/nodes and edges, matched by original Guid against I-A specimens. Role qualifiers come from acted_in_claim. Absent fields are unknown.",
+  "entities": [
+    {
+      "id": "01ee54c6-821a-4cdf-9488-b2ed48fef50b",
+      "name": "Franz Liszt - The Virtuoso Years 1811-1847 - Revised Edition",
+      "type": "Artefact",
+      "aliases": []
+    },
+    {
+      "id": "04f7422c-9393-4d54-8f93-5ae20e3f179d",
+      "name": "Via Maggio",
+      "type": "Place",
+      "aliases": []
+    },
+    {
+      "id": "069086b6-cf3f-4ea9-a6a4-ff98e33240f8",
+      "name": "Atalante di Manetto Migliorotti",
+      "type": "Person",
+      "aliases": []
+    },
+    {
+      "id": "076869c8-8709-47e7-bbd8-8ed9a64058dd",
+      "name": "Pope Leo X (b. 1475/12/11 – d. 1521/12/01)",
+      "type": "Person",
+      "aliases": []
+    },
+    {
+      "id": "091c8bb0-b0b0-439b-af1c-01849ca5992b",
+      "name": "Agostino Chigi (b. 1466/11/29 – d. 1520/04/11)",
+      "type": "Person",
+      "aliases": []
+    },
+    {
+      "id": "0b57584b-a2e1-434d-aa1f-577d6f6d5d71",
+      "name": "Badia",
+      "type": "Artefact",
+      "aliases": []
+    },
+    {
+      "id": "0c28be85-82e4-479e-aa3e-feab5e2f4b4f",
+      "name": "From Florence",
+      "type": "Person",
+      "aliases": []
+    },
+    {
+      "id": "0c663cc2-dd9f-40ce-b17b-734e41b369ef",
+      "name": "In Florence",
+      "type": "Place",
+      "aliases": []
+    },
+    {
+      "id": "0fd8291e-9bd6-4a73-a653-1a3327d8af02",
+      "name": "Leonardo da Vinci",
+      "type": "Person",
+      "aliases": []
+    },
+    {
+      "id": "13148238-af99-4f06-96c8-886f35be49b4",
+      "name": "Chopin",
+      "type": "Person",
+      "aliases": []
+    },
+    {
+      "id": "1532813c-9589-4019-898f-f87bd42cea57",
+      "name": "A (lost) bronze figure of Pope Julius II by Michelangelo ",
+      "type": "Artefact",
+      "aliases": []
+    },
+    {
+      "id": "170eb4b3-d152-4fa2-88e8-c58372d61459",
+      "name": "Sant' Andrea",
+      "type": "Person",
+      "aliases": []
+    },
+    {
+      "id": "17efc802-baac-4b80-a4ee-1138c1dd6bb9",
+      "name": "San Michele Berteldi",
+      "type": "Place",
+      "aliases": []
+    },
+    {
+      "id": "19c867c5-e13e-42c9-91b8-123a70b28dce",
+      "name": "To Rome",
+      "type": "Place",
+      "aliases": []
+    },
+    {
+      "id": "1be82fd7-237d-4e68-b23a-6d6276dec8c6",
+      "name": "Bernardo and Attalante [1524/01]",
+      "type": "Collective",
+      "aliases": []
+    },
+    {
+      "id": "1f8ee3c6-b08d-4c11-aea4-24ca9f187305",
+      "name": "Piazza di San Pietro",
+      "type": "Place",
+      "aliases": []
+    },
+    {
+      "id": "1ffdc2be-4fcb-4157-a9b6-d9f3ba5feb31",
+      "name": "Benedetto Varchi",
+      "type": "Person",
+      "aliases": []
+    },
+    {
+      "id": "210b0d03-8fb4-410f-9ef3-f1df39e4918f",
+      "name": "San Lorenzo",
+      "type": "Artefact",
+      "aliases": []
+    },
+    {
+      "id": "21671569-3eea-412b-85cc-08f659f58019",
+      "name": "Lodovico di Leonardo Buonarroti Simoni (b. 1444/06/11 - d. 1534)",
+      "type": "Person",
+      "aliases": []
+    },
+    {
+      "id": "217ba3d2-c3dd-4e1b-a081-192f2975b716",
+      "name": "Il Draghetto (horse of Gostanzo Landucci)",
+      "type": "Object",
+      "aliases": []
+    },
+    {
+      "id": "2a3e32ed-ecb8-44e0-89e0-33382b7c7fb0",
+      "name": "Mercato Nuovo",
+      "type": "Place",
+      "aliases": []
+    },
+    {
+      "id": "2b47f94c-1029-43ae-a7db-49eec5ca29d3",
+      "name": "Two of the pieces of the marble Michelangelo collected for the tomb of Pope Julius II",
+      "type": "Object",
+      "aliases": []
+    },
+    {
+      "id": "2cb89915-8a5c-4669-a80c-bad5bad21c11",
+      "name": "Ponte di Santa Trinita",
+      "type": "Place",
+      "aliases": []
+    },
+    {
+      "id": "2e03f91b-fcf2-4e6e-a9a8-308743bd23ec",
+      "name": "Ripa",
+      "type": "Place",
+      "aliases": []
+    },
+    {
+      "id": "2f433653-ed44-4bd1-a015-1b4f47c0ead1",
+      "name": "San Piero Gattolino",
+      "type": "Place",
+      "aliases": []
+    },
+    {
+      "id": "35312d71-1f53-4093-8933-176b3b570315",
+      "name": "[Luca Landucci's mother-in-law]",
+      "type": "Person",
+      "aliases": []
+    },
+    {
+      "id": "3aab6f16-0fdb-4454-af19-c0edcbfff094",
+      "name": "Domenico Ghirlandaio",
+      "type": "Person",
+      "aliases": []
+    },
+    {
+      "id": "3b331be0-230c-4f53-a0c9-7da91310b896",
+      "name": "Fifty ducats for Attalante [1524/01]",
+      "type": "Object",
+      "aliases": []
+    },
+    {
+      "id": "3e2f7564-9390-497e-8d6f-e4f0c425650a",
+      "name": "The end walls of the Sistine Chapel",
+      "type": "Place",
+      "aliases": []
+    },
+    {
+      "id": "41884edb-f515-46f5-8329-8485167274d8",
+      "name": "King of France, Charles VIII (b. 1470/06/30 - d. 1498/04/07; active from 1483)",
+      "type": "Person",
+      "aliases": []
+    },
+    {
+      "id": "43ebc8f6-53ac-4fa3-8ce6-93509492c5ac",
+      "name": "Carrara",
+      "type": "Place",
+      "aliases": []
+    },
+    {
+      "id": "443ae320-3247-45f2-a2d4-5f74c0498185",
+      "name": "Canto de' Carnesecchi",
+      "type": "Place",
+      "aliases": []
+    },
+    {
+      "id": "4491dacc-bde7-463f-b0c3-e254cb5e0612",
+      "name": "Fifty gold ducats [1524/01]",
+      "type": "Object",
+      "aliases": []
+    },
+    {
+      "id": "456e10ff-626f-45da-98b0-16577f329fd4",
+      "name": "Sala del Consiglio",
+      "type": "Place",
+      "aliases": []
+    },
+    {
+      "id": "45c1d8cc-0bd0-4e27-bd7d-524150f7b59a",
+      "name": "The sides of the Sistine Chapel",
+      "type": "Place",
+      "aliases": []
+    },
+    {
+      "id": "4606430a-a2f2-485a-b236-8aaa57fb4443",
+      "name": "Bernardo da Bibbiena",
+      "type": "Person",
+      "aliases": []
+    },
+    {
+      "id": "46f0f7c0-fcea-4c4b-9cc7-952992ceb099",
+      "name": "Salvestra (daughter of Domenico)",
+      "type": "Person",
+      "aliases": []
+    },
+    {
+      "id": "4ff3782b-3842-4177-bd02-3b3d5582ed61",
+      "name": "The Pope's chamber",
+      "type": "Place",
+      "aliases": []
+    },
+    {
+      "id": "4ff802f5-7f19-48e5-a192-0d935fe1c165",
+      "name": "A hundred ducats for Bernardo [1524/01]",
+      "type": "Object",
+      "aliases": []
+    },
+    {
+      "id": "501a8a32-2c8a-4934-9060-8c7e36339f0f",
+      "name": "Rome",
+      "type": "Place",
+      "aliases": []
+    },
+    {
+      "id": "50c43b06-ab4e-4579-a2a4-9979ad124617",
+      "name": "Canto de' Bischeri",
+      "type": "Place",
+      "aliases": []
+    },
+    {
+      "id": "52bc6d40-6316-43a0-86cb-30a07dbc28e2",
+      "name": "A thousand ducats (for the bronze statue of Pope Julius II) [1524/01]",
+      "type": "Speculative",
+      "aliases": []
+    },
+    {
+      "id": "57d7d95a-df6d-46aa-957d-6f43ed76db61",
+      "name": "Anna Liszt",
+      "type": "Person",
+      "aliases": []
+    },
+    {
+      "id": "584d555a-0304-447a-bf58-745fa3b004c7",
+      "name": "Adam Liszt",
+      "type": "Person",
+      "aliases": []
+    },
+    {
+      "id": "58a67366-d926-4302-8d54-95e72cb8348e",
+      "name": "Carl Tausig",
+      "type": "Person",
+      "aliases": []
+    },
+    {
+      "id": "58b5cd3c-f2f2-4078-9651-cc9e4d2609b4",
+      "name": "Cartoons for the Sistine Chapel ceiling",
+      "type": "Object",
+      "aliases": []
+    },
+    {
+      "id": "5b5e2657-b1db-4499-8f0f-436fc0e1d975",
+      "name": "Benedetto Landucci",
+      "type": "Person",
+      "aliases": []
+    },
+    {
+      "id": "5d9cbd12-a35b-4b1c-9130-36c6786145b2",
+      "name": "Luca Landucci (b.1436 - d. 1516; apothecary)",
+      "type": "Person",
+      "aliases": []
+    },
+    {
+      "id": "5ebc3f85-972f-4eea-81ba-b44c39dde0ad",
+      "name": "Via Porta Rossa",
+      "type": "Place",
+      "aliases": []
+    },
+    {
+      "id": "65c5bdb7-35de-488e-8bf1-297603c1544f",
+      "name": "The centre of the choir of Santa Maria del Fiore",
+      "type": "Place",
+      "aliases": []
+    },
+    {
+      "id": "668ab34c-d830-4526-a486-55ad043281b0",
+      "name": "San Felice in Piazza",
+      "type": "Place",
+      "aliases": []
+    },
+    {
+      "id": "671ee7e7-ae1b-4a5a-9591-b40203d5108f",
+      "name": "Florence",
+      "type": "Place",
+      "aliases": []
+    },
+    {
+      "id": "674647e5-9db3-4ad1-9337-ddc1e6a1bdaa",
+      "name": "The marble for the Twelve Apostles to have been carved by Michelangelo",
+      "type": "Object",
+      "aliases": []
+    },
+    {
+      "id": "679aa917-f5c8-46f4-afce-119eefc9063c",
+      "name": "Virgin Mary",
+      "type": "Person",
+      "aliases": []
+    },
+    {
+      "id": "6b70a7e2-7397-4e76-baf1-98f0c7619516",
+      "name": "Cardinal Lionardo Grosso Delia Rovere",
+      "type": "Person",
+      "aliases": []
+    },
+    {
+      "id": "6c53d90c-0a74-4480-a447-cf14c3ea34e4",
+      "name": "Porta di San Piero Gattolino",
+      "type": "Place",
+      "aliases": []
+    },
+    {
+      "id": "6c8c53ba-6ed3-4f0f-bc61-d9a7102ca037",
+      "name": "Antonio da Legnia",
+      "type": "Person",
+      "aliases": []
+    },
+    {
+      "id": "75ffacec-89b8-467e-af7c-02b0209981c9",
+      "name": "Four ducats and a half [1524/01]",
+      "type": "Object",
+      "aliases": []
+    },
+    {
+      "id": "7bd59856-83c3-4f0a-a5b3-889e2bb5c103",
+      "name": "To Bologna",
+      "type": "Person",
+      "aliases": []
+    },
+    {
+      "id": "7d2b05e7-5651-496c-9d2b-0d2a30125c8c",
+      "name": "The Tomb of Pope Julius II by Michelangelo",
+      "type": "Artefact",
+      "aliases": []
+    },
+    {
+      "id": "7e7b9bed-db2e-4342-b37a-f4b34d65668b",
+      "name": "Santa Trinita",
+      "type": "Place",
+      "aliases": []
+    },
+    {
+      "id": "813ec377-98ca-48cd-8ce7-33722687acbe",
+      "name": "Left Rome",
+      "type": "Person",
+      "aliases": []
+    },
+    {
+      "id": "904933d8-0da9-4345-a3cc-46bd180dd661",
+      "name": "All of Florence",
+      "type": "Collective",
+      "aliases": []
+    },
+    {
+      "id": "905c5300-8753-4668-86d4-91a0a355ee23",
+      "name": "The choir of Santa Maria del Fiore",
+      "type": "Place",
+      "aliases": []
+    },
+    {
+      "id": "91588660-3de5-4e05-9e70-3d0313b4d16d",
+      "name": "Orto Sa' Michele",
+      "type": "Place",
+      "aliases": []
+    },
+    {
+      "id": "918d0da3-5f45-4984-977f-3c1abbec8874",
+      "name": "Tens of ducats [1524/01]",
+      "type": "Object",
+      "aliases": []
+    },
+    {
+      "id": "93be7921-625c-4ddd-82f1-f09f1128a090",
+      "name": "Lunettes of the Sistine Chapel vault",
+      "type": "Object",
+      "aliases": []
+    },
+    {
+      "id": "970de9dd-40b2-4fbb-a8b5-aaf08f24a537",
+      "name": "Via della Scala (place)",
+      "type": "Artefact",
+      "aliases": []
+    },
+    {
+      "id": "9d7aeed3-630a-4b57-ab39-3e2a310d49ca",
+      "name": "Camera Apostolica",
+      "type": "Collective",
+      "aliases": []
+    },
+    {
+      "id": "a22f7431-30cd-4186-88ec-a00d983e5729",
+      "name": "The High Altar of Santa Maria del Fiore",
+      "type": "Place",
+      "aliases": []
+    },
+    {
+      "id": "a28a4d9b-fa03-4f21-a335-cb96d907d8ba",
+      "name": "Palagio del Podesta (place)",
+      "type": "Artefact",
+      "aliases": []
+    },
+    {
+      "id": "a3fed3ec-1814-4027-a2d5-ac598b2fcb6f",
+      "name": "God",
+      "type": "Person",
+      "aliases": []
+    },
+    {
+      "id": "a4393234-2745-42ec-ba3e-42e4c52edb0c",
+      "name": "Giovanni Francesco Fattucci",
+      "type": "Person",
+      "aliases": []
+    },
+    {
+      "id": "a62ef680-39d1-4422-9ee0-aefd64aacedd",
+      "name": "The Studio",
+      "type": "Collective",
+      "aliases": []
+    },
+    {
+      "id": "aba1d057-d3b6-488d-9751-474513c1347d",
+      "name": "Franz Liszt",
+      "type": "Person",
+      "aliases": []
+    },
+    {
+      "id": "ac502c23-dee5-44e2-b9d7-063d8bd0f205",
+      "name": "Michelangelo's furniture",
+      "type": "Object",
+      "aliases": []
+    },
+    {
+      "id": "ad074854-8d72-4b44-867b-49e5dec29dff",
+      "name": "Marzocco",
+      "type": "Artefact",
+      "aliases": []
+    },
+    {
+      "id": "adb19f53-7984-42c1-b380-592b99bb5654",
+      "name": "Santo Spirito",
+      "type": "Artefact",
+      "aliases": []
+    },
+    {
+      "id": "add92e01-cefe-4f13-94dd-f00eb82155b0",
+      "name": "Michelangelo Buonarroti (b. 1475/03/06 - d. 1564/02/18)",
+      "type": "Person",
+      "aliases": []
+    },
+    {
+      "id": "aeeb6fa8-a9d8-4b47-a02c-0a231de3b52f",
+      "name": "Loggia de' Signori",
+      "type": "Place",
+      "aliases": []
+    },
+    {
+      "id": "b376eddb-66e0-4c3d-b72f-555ff875bd37",
+      "name": "Palagio de' Signori",
+      "type": "Place",
+      "aliases": []
+    },
+    {
+      "id": "b550dd36-e67b-4a8e-ac47-cc74dbacdf5e",
+      "name": "The marble for the tomb of Pope Julius II",
+      "type": "Object",
+      "aliases": []
+    },
+    {
+      "id": "b7e80c59-b6e1-44e8-ab1b-4d7a6d7bdca6",
+      "name": "Antonio Landucci",
+      "type": "Person",
+      "aliases": []
+    },
+    {
+      "id": "b90edea1-7b6d-4e08-b2fe-69458347d439",
+      "name": "Two thousand ducats of the Camera [1524/01]",
+      "type": "Object",
+      "aliases": []
+    },
+    {
+      "id": "b9d4dd96-b071-4bbe-8659-178281f66c24",
+      "name": "Gostanzo Landucci",
+      "type": "Person",
+      "aliases": []
+    },
+    {
+      "id": "bb7442f5-5676-46c0-922c-6c9ac97f1392",
+      "name": "Three thousand ducats (price for work on the Sistine Chapel ceiling vault) [1524/01]",
+      "type": "Object",
+      "aliases": []
+    },
+    {
+      "id": "bb907e64-e09c-41dc-921b-ddcd07655c05",
+      "name": "Santa Maria Novella",
+      "type": "Artefact",
+      "aliases": []
+    },
+    {
+      "id": "bbb3e2f1-cf2f-4b24-90b2-ce92a6b9dbf9",
+      "name": "The Apostles within the lunettes of the Sistine Chapel by Michelangelo",
+      "type": "Object",
+      "aliases": []
+    },
+    {
+      "id": "c40c3fba-2236-4df0-a43e-22bf23f9f6f8",
+      "name": "Santa Maria del Fiore",
+      "type": "Artefact",
+      "aliases": []
+    },
+    {
+      "id": "c4f9c55e-8244-4a59-995c-95a1a4625e8d",
+      "name": "Sculpture of Twelve Apostles by Michelangelo",
+      "type": "Object",
+      "aliases": []
+    },
+    {
+      "id": "c69676fc-9d0b-44b4-ad82-1287c17e1621",
+      "name": "Diary of a Florentine",
+      "type": "Artefact",
+      "aliases": []
+    },
+    {
+      "id": "c8102ebc-3fb5-4919-975a-c0db203bcf85",
+      "name": "Bologna",
+      "type": "Place",
+      "aliases": []
+    },
+    {
+      "id": "c88ceee1-612a-423b-ae92-72d89cbf925d",
+      "name": "Matteo Palmieri",
+      "type": "Person",
+      "aliases": []
+    },
+    {
+      "id": "c985f489-7eee-4ce3-8e8a-18ff9ca0ec9b",
+      "name": "Ponte della Carraia",
+      "type": "Person",
+      "aliases": []
+    },
+    {
+      "id": "cf16e4e9-e2ac-411d-ab19-b54b8de9b360",
+      "name": "The streets of Florence",
+      "type": "Place",
+      "aliases": []
+    },
+    {
+      "id": "cf9a418f-8405-4506-b3f5-938c7691f528",
+      "name": "The vault of the Sistine Chapel",
+      "type": "Place",
+      "aliases": []
+    },
+    {
+      "id": "d3548dbb-80cc-4f50-8f50-94ce2b669faa",
+      "name": "To Carrara",
+      "type": "Person",
+      "aliases": []
+    },
+    {
+      "id": "d59eb2cf-a3ed-4f04-8f75-1a2bfd70e257",
+      "name": "Cupola of Santa Maria del Fiore",
+      "type": "Artefact",
+      "aliases": []
+    },
+    {
+      "id": "d6ca4bc9-bdba-4041-88c6-493ce2795163",
+      "name": "A thousand ducats [1524/01]",
+      "type": "Object",
+      "aliases": []
+    },
+    {
+      "id": "d752bb36-8910-4b7f-94c4-7f51b6b20943",
+      "name": "Benedetti Varchi's little book",
+      "type": "Object",
+      "aliases": []
+    },
+    {
+      "id": "d760a49f-ce11-415d-a7e8-43305a563a0e",
+      "name": "Pope Julius II, born Giuliano della Rovere (b.1443/12/05 - d.1513/02/21; active 1503/11/01)",
+      "type": "Person",
+      "aliases": []
+    },
+    {
+      "id": "d99fbe1c-14c0-4d70-8d4b-bd3c529a28ab",
+      "name": "Santa Croce",
+      "type": "Artefact",
+      "aliases": []
+    },
+    {
+      "id": "dd1982d9-b1a5-4429-af68-92d184193bbf",
+      "name": "Piazza della Seignoria",
+      "type": "Place",
+      "aliases": []
+    },
+    {
+      "id": "de8f59c9-8935-4b66-b5ae-3956379b4610",
+      "name": "Over the centre of the choir of Santa Maria del Fiore",
+      "type": "Place",
+      "aliases": []
+    },
+    {
+      "id": "dff2c1ab-d1ae-4f82-bf93-9937cfbe6c6a",
+      "name": "Michelangelo's beds",
+      "type": "Object",
+      "aliases": []
+    },
+    {
+      "id": "e68fed77-5acf-4d57-aeb6-d646f36b9a2b",
+      "name": "San Michele Addomini",
+      "type": "Place",
+      "aliases": []
+    },
+    {
+      "id": "e73c9b74-33d4-44a5-bfe7-d6f92e984eaf",
+      "name": "The Sistine Chapel",
+      "type": "Place",
+      "aliases": []
+    },
+    {
+      "id": "e7e25450-c79a-4fda-ac86-f59bfa2248f1",
+      "name": "Signoria",
+      "type": "Collective",
+      "aliases": []
+    },
+    {
+      "id": "e956210d-9e81-4b0d-b9d6-4209e2c12d5e",
+      "name": "San Petronio",
+      "type": "Place",
+      "aliases": []
+    },
+    {
+      "id": "eb5c2755-f869-4ca7-8733-1c39b95bc7a0",
+      "name": "Buonarroto Buonarroti Simoni (b. 1477/03/26 - d. 1528/07/02)",
+      "type": "Person",
+      "aliases": []
+    },
+    {
+      "id": "ee6bf7eb-d038-4d0b-b5a0-4cc77d24539f",
+      "name": "San Piero",
+      "type": "Person",
+      "aliases": []
+    },
+    {
+      "id": "f2b9417a-647d-40e4-a1e7-eebd4e03e0f0",
+      "name": "The Studio [University] of Bologna",
+      "type": "Place",
+      "aliases": []
+    },
+    {
+      "id": "f75a1589-f4dd-4fcf-9245-58f38b59fbde",
+      "name": "The house Michelangelo had in the Piazza di San Pietro",
+      "type": "Place",
+      "aliases": []
+    },
+    {
+      "id": "fb9c5aa5-cb4e-4316-8a34-7c24a2dca7e1",
+      "name": "Piazza di Santa Trinita",
+      "type": "Place",
+      "aliases": []
+    },
+    {
+      "id": "fc28ad84-1f9a-4556-a0f9-a231c91e268a",
+      "name": "Lionardo Buonarroti Simoni (b. 1473/11/16)",
+      "type": "Person",
+      "aliases": []
+    },
+    {
+      "id": "fc85c091-9291-4e4a-9b6c-89e92f23858c",
+      "name": "Workmen Michelangelo summoned to work on the tomb of Pope Julius II",
+      "type": "Collective",
+      "aliases": []
+    }
+  ],
+  "relationships": [
+    {
+      "id": "c05c5541-0691-4cc2-b5a4-6bd5a0c699d5",
+      "name": "parent / child",
+      "subject": "57d7d95a-df6d-46aa-957d-6f43ed76db61",
+      "object": "aba1d057-d3b6-488d-9751-474513c1347d"
+    },
+    {
+      "id": "2b09b416-b8be-41c6-8abf-c97cc22d3d20",
+      "name": "friend",
+      "subject": "58a67366-d926-4302-8d54-95e72cb8348e",
+      "object": "aba1d057-d3b6-488d-9751-474513c1347d"
+    },
+    {
+      "id": "f02f4b36-85e1-438b-87c2-1f598e459321",
+      "name": "parent / child",
+      "subject": "584d555a-0304-447a-bf58-745fa3b004c7",
+      "object": "aba1d057-d3b6-488d-9751-474513c1347d"
+    },
+    {
+      "id": "18556adf-7592-4d27-9c84-ca5178d1cba2",
+      "name": "Is About / Subject of",
+      "subject": "01ee54c6-821a-4cdf-9488-b2ed48fef50b",
+      "object": "aba1d057-d3b6-488d-9751-474513c1347d"
+    },
+    {
+      "id": "26a4d59e-15f3-4ce8-a652-482cb9e088ef",
+      "name": "parent / child",
+      "subject": "b7e80c59-b6e1-44e8-ab1b-4d7a6d7bdca6",
+      "object": "5d9cbd12-a35b-4b1c-9130-36c6786145b2"
+    },
+    {
+      "id": "bde58f0d-5f61-44b6-8a92-96dccc412565",
+      "name": "writer / text",
+      "subject": "5d9cbd12-a35b-4b1c-9130-36c6786145b2",
+      "object": "c69676fc-9d0b-44b4-ad82-1287c17e1621"
+    },
+    {
+      "id": "1551d7de-fafa-49e9-b569-9f33c907132b",
+      "name": "godfather / godson",
+      "subject": "c88ceee1-612a-423b-ae92-72d89cbf925d",
+      "object": "5d9cbd12-a35b-4b1c-9130-36c6786145b2"
+    },
+    {
+      "id": "6c078b28-8ce2-43c0-b0f5-b1740ddecbea",
+      "name": "Intimate friend",
+      "subject": "c88ceee1-612a-423b-ae92-72d89cbf925d",
+      "object": "b7e80c59-b6e1-44e8-ab1b-4d7a6d7bdca6"
+    },
+    {
+      "id": "33ed864b-8251-4e04-9d0a-3391587a7fee",
+      "name": "Married to",
+      "subject": "46f0f7c0-fcea-4c4b-9cc7-952992ceb099",
+      "object": "5d9cbd12-a35b-4b1c-9130-36c6786145b2"
+    },
+    {
+      "id": "1e3d1109-6329-4456-bd9c-43038f692b6e",
+      "name": "parent / child",
+      "subject": "35312d71-1f53-4093-8933-176b3b570315",
+      "object": "46f0f7c0-fcea-4c4b-9cc7-952992ceb099"
+    },
+    {
+      "id": "a16b16c9-2f5f-4298-8c38-ec0943fa7425",
+      "name": "teacher / student",
+      "subject": "aba1d057-d3b6-488d-9751-474513c1347d",
+      "object": "58a67366-d926-4302-8d54-95e72cb8348e"
+    },
+    {
+      "id": "e8204f4a-dd1f-44b5-94c0-260eb4b58abe",
+      "name": "friend",
+      "subject": "13148238-af99-4f06-96c8-886f35be49b4",
+      "object": "aba1d057-d3b6-488d-9751-474513c1347d"
+    },
+    {
+      "id": "ed667486-7650-4c1c-98d0-edd733e15496",
+      "name": "Married to",
+      "subject": "584d555a-0304-447a-bf58-745fa3b004c7",
+      "object": "57d7d95a-df6d-46aa-957d-6f43ed76db61"
+    },
+    {
+      "id": "901c74f8-53f3-4a26-97bd-d04563793161",
+      "name": "Rival of",
+      "subject": "0fd8291e-9bd6-4a73-a653-1a3327d8af02",
+      "object": "add92e01-cefe-4f13-94dd-f00eb82155b0"
+    },
+    {
+      "id": "6785a720-1337-40f5-b71e-1c71d7f2d16b",
+      "name": "brother",
+      "subject": "5d9cbd12-a35b-4b1c-9130-36c6786145b2",
+      "object": "b9d4dd96-b071-4bbe-8659-178281f66c24"
+    },
+    {
+      "id": "811fce06-a6f2-40e2-aa3d-3a757bd84855",
+      "name": "owner / possession",
+      "subject": "b9d4dd96-b071-4bbe-8659-178281f66c24",
+      "object": "217ba3d2-c3dd-4e1b-a081-192f2975b716"
+    },
+    {
+      "id": "51051f07-5fae-449d-9ccb-f8668291d50b",
+      "name": "friend",
+      "subject": "671ee7e7-ae1b-4a5a-9591-b40203d5108f",
+      "object": "41884edb-f515-46f5-8329-8485167274d8"
+    },
+    {
+      "id": "3140b45b-f94c-4a25-9b1a-e480dd8ea2cc",
+      "name": "parent / child",
+      "subject": "5d9cbd12-a35b-4b1c-9130-36c6786145b2",
+      "object": "5b5e2657-b1db-4499-8f0f-436fc0e1d975"
+    },
+    {
+      "id": "71df5783-f390-4653-9fc7-b8ae50c7ec16",
+      "name": "parent / child",
+      "subject": "21671569-3eea-412b-85cc-08f659f58019",
+      "object": "add92e01-cefe-4f13-94dd-f00eb82155b0"
+    },
+    {
+      "id": "781090b3-f890-4f43-9126-fa0f3a322824",
+      "name": "brother",
+      "subject": "add92e01-cefe-4f13-94dd-f00eb82155b0",
+      "object": "fc28ad84-1f9a-4556-a0f9-a231c91e268a"
+    },
+    {
+      "id": "d2d8f6d7-2628-45bd-9bed-3574afe4f1b3",
+      "name": "parent / child",
+      "subject": "21671569-3eea-412b-85cc-08f659f58019",
+      "object": "fc28ad84-1f9a-4556-a0f9-a231c91e268a"
+    },
+    {
+      "id": "fabd30cb-5224-4178-9c06-ecbc6b3ad1c8",
+      "name": "parent / child",
+      "subject": "21671569-3eea-412b-85cc-08f659f58019",
+      "object": "eb5c2755-f869-4ca7-8733-1c39b95bc7a0"
+    },
+    {
+      "id": "c7e015d9-83b3-45a6-9439-b7a937dc2e84",
+      "name": "brother",
+      "subject": "add92e01-cefe-4f13-94dd-f00eb82155b0",
+      "object": "eb5c2755-f869-4ca7-8733-1c39b95bc7a0"
+    },
+    {
+      "id": "67462203-cb73-4649-b7a9-11ac7cfafa33",
+      "name": "brother",
+      "subject": "eb5c2755-f869-4ca7-8733-1c39b95bc7a0",
+      "object": "fc28ad84-1f9a-4556-a0f9-a231c91e268a"
+    },
+    {
+      "id": "5a1935b2-ef3d-4be3-ac8b-321af65872e3",
+      "name": "container / contained",
+      "subject": "671ee7e7-ae1b-4a5a-9591-b40203d5108f",
+      "object": "91588660-3de5-4e05-9e70-3d0313b4d16d"
+    },
+    {
+      "id": "dd875343-4b3b-4e02-8ef7-9226e3e435ca",
+      "name": "correspondant",
+      "subject": "1ffdc2be-4fcb-4157-a9b6-d9f3ba5feb31",
+      "object": "add92e01-cefe-4f13-94dd-f00eb82155b0"
+    },
+    {
+      "id": "c29330c2-9557-40f7-b148-89fb04a3b4af",
+      "name": "writer / text",
+      "subject": "1ffdc2be-4fcb-4157-a9b6-d9f3ba5feb31",
+      "object": "d752bb36-8910-4b7f-94c4-7f51b6b20943"
+    },
+    {
+      "id": "f1c75fd9-cae3-4965-b446-a9d46a1b6a65",
+      "name": "master / apprentice",
+      "subject": "3aab6f16-0fdb-4454-af19-c0edcbfff094",
+      "object": "add92e01-cefe-4f13-94dd-f00eb82155b0"
+    }
+  ],
+  "claims": [
+    {
+      "id": "f541d7a2-0758-4858-8c18-46e56a319af3",
+      "name": "Test",
+      "type": "claim-role-event",
+      "qualifiers": [
+        {
+          "role": "Object",
+          "entity": "aba1d057-d3b6-488d-9751-474513c1347d"
+        }
+      ]
+    },
+    {
+      "id": "c7a21d85-e92b-4867-8ca9-7697f56ba4ee",
+      "name": "Adam presented his son to the public for the first time",
+      "type": "claim-role-event",
+      "qualifiers": [
+        {
+          "role": "Subject",
+          "entity": "584d555a-0304-447a-bf58-745fa3b004c7"
+        },
+        {
+          "role": "Object",
+          "entity": "aba1d057-d3b6-488d-9751-474513c1347d"
+        }
+      ]
+    },
+    {
+      "id": "589af824-84c6-4d2b-9621-7b37c065b470",
+      "name": "[and he extemporized a fantasy on popular melodies]",
+      "type": "claim-role-event",
+      "qualifiers": [
+        {
+          "role": "Subject",
+          "entity": "aba1d057-d3b6-488d-9751-474513c1347d"
+        }
+      ]
+    },
+    {
+      "id": "5beb2833-966b-4e1b-90e1-ea72819a3d91",
+      "name": "Liszt played before local nobility and connoisseurs in the home of Count Michael Esterházy",
+      "type": "claim-role-event",
+      "qualifiers": [
+        {
+          "role": "Subject",
+          "entity": "aba1d057-d3b6-488d-9751-474513c1347d"
+        }
+      ]
+    },
+    {
+      "id": "f8754721-0a3a-40f4-b0b1-adbf92a2103f",
+      "name": "[His extraordinary skill and his ability to decipher the most difficult scores]",
+      "type": "claim-role-opinion",
+      "qualifiers": [
+        {
+          "role": "Object",
+          "entity": "aba1d057-d3b6-488d-9751-474513c1347d"
+        }
+      ]
+    },
+    {
+      "id": "708f0246-383a-4056-9464-7a776a6c4391",
+      "name": "Liszt played the Concerto in E-flat major by Ries",
+      "type": "claim-role-event",
+      "qualifiers": [
+        {
+          "role": "Subject",
+          "entity": "aba1d057-d3b6-488d-9751-474513c1347d"
+        }
+      ]
+    },
+    {
+      "id": "2b8c8a87-b3cd-42b0-8020-e06f23d31b08",
+      "name": "[His success was overwhelming.]",
+      "type": "claim-role-opinion",
+      "qualifiers": [
+        {
+          "role": "Subject",
+          "entity": "aba1d057-d3b6-488d-9751-474513c1347d"
+        }
+      ]
+    },
+    {
+      "id": "616d6895-970b-4828-809b-7744e0a4dac0",
+      "name": "Franz Liszt was born in Raiding",
+      "type": "claim-role-event",
+      "qualifiers": [
+        {
+          "role": "Subject",
+          "entity": "57d7d95a-df6d-46aa-957d-6f43ed76db61"
+        },
+        {
+          "role": "Object",
+          "entity": "aba1d057-d3b6-488d-9751-474513c1347d"
+        }
+      ]
+    },
+    {
+      "id": "4a46a057-0dcc-4c7d-a893-f4466e027c7e",
+      "name": "Franz Liszt died in Bayreuth",
+      "type": "claim-role-event",
+      "qualifiers": [
+        {
+          "role": "Subject",
+          "entity": "aba1d057-d3b6-488d-9751-474513c1347d"
+        }
+      ]
+    },
+    {
+      "id": "91f84662-7ed4-4d04-b47f-e733e45e0fa9",
+      "name": "[went to learn book-keeping]",
+      "type": "claim-role-event",
+      "qualifiers": [
+        {
+          "role": "Subject",
+          "entity": "5d9cbd12-a35b-4b1c-9130-36c6786145b2"
+        }
+      ]
+    },
+    {
+      "id": "95697720-39ac-4746-86a8-59abb9eeb61a",
+      "name": "Test123",
+      "type": null,
+      "qualifiers": [
+        {
+          "role": "Object",
+          "entity": "13148238-af99-4f06-96c8-886f35be49b4"
+        },
+        {
+          "role": "Subject",
+          "entity": "add92e01-cefe-4f13-94dd-f00eb82155b0"
+        }
+      ]
+    },
+    {
+      "id": "0896a20c-b3a2-48db-b599-ec6fe68eac4e",
+      "name": "Test",
+      "type": null,
+      "qualifiers": [
+        {
+          "role": null,
+          "entity": "13148238-af99-4f06-96c8-886f35be49b4"
+        },
+        {
+          "role": null,
+          "entity": "add92e01-cefe-4f13-94dd-f00eb82155b0"
+        }
+      ]
+    },
+    {
+      "id": "7aaadaa3-b731-4925-8900-04d947219c9c",
+      "name": "Test",
+      "type": null,
+      "qualifiers": [
+        {
+          "role": "Object",
+          "entity": "0b57584b-a2e1-434d-aa1f-577d6f6d5d71"
+        }
+      ]
+    },
+    {
+      "id": "f2330c43-7050-4eb4-89ec-04dc49bd0360",
+      "name": "Test",
+      "type": null,
+      "qualifiers": [
+        {
+          "role": "Subject",
+          "entity": "5d9cbd12-a35b-4b1c-9130-36c6786145b2"
+        }
+      ]
+    },
+    {
+      "id": "b4e19dab-92ed-4c90-8a11-b7a0938a139e",
+      "name": "Test",
+      "type": null,
+      "qualifiers": [
+        {
+          "role": "Object",
+          "entity": "210b0d03-8fb4-410f-9ef3-f1df39e4918f"
+        }
+      ]
+    },
+    {
+      "id": "1e22765c-a2b7-4e2e-857d-f6515d8e0bb1",
+      "name": "Test",
+      "type": null,
+      "qualifiers": [
+        {
+          "role": "Subject",
+          "entity": "5d9cbd12-a35b-4b1c-9130-36c6786145b2"
+        }
+      ]
+    },
+    {
+      "id": "c48bb367-ef9e-4d04-a8b0-ddcc63bae52e",
+      "name": "Test",
+      "type": null,
+      "qualifiers": [
+        {
+          "role": "Subject",
+          "entity": "5d9cbd12-a35b-4b1c-9130-36c6786145b2"
+        }
+      ]
+    },
+    {
+      "id": "1df69e8d-dad2-4d99-9ac7-98932522fec2",
+      "name": "Test",
+      "type": null,
+      "qualifiers": [
+        {
+          "role": "Subject",
+          "entity": "5d9cbd12-a35b-4b1c-9130-36c6786145b2"
+        }
+      ]
+    },
+    {
+      "id": "e395846a-4951-486e-b9ec-199cb1ba951e",
+      "name": "Test",
+      "type": null,
+      "qualifiers": [
+        {
+          "role": "Object",
+          "entity": "adb19f53-7984-42c1-b380-592b99bb5654"
+        }
+      ]
+    },
+    {
+      "id": "6f8458d4-e329-4220-b341-bb7e562ec682",
+      "name": "Test",
+      "type": null,
+      "qualifiers": [
+        {
+          "role": "Subject",
+          "entity": "5d9cbd12-a35b-4b1c-9130-36c6786145b2"
+        }
+      ]
+    }
+  ]
+}

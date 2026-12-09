@@ -131,7 +131,7 @@ export interface TextSurface {
 }
 export interface TextViewOptions {
   /** Observe the same scoped presentation capability for live and retrieved occurrences. */
-  presentation?(inspection: PresentationInspection): void;
+  presentation?(inspection: PresentationInspection, block: string): void;
   /** Report an isolated drawing provider failure to the host. */
   rendererFailed?(type: string, reason: unknown): void;
   /** Return the opaque history and input scope for this mount root. */
@@ -180,7 +180,7 @@ function mountRetrievedText(
     deferLateLayout: bridge?.deferLateLayout,
   });
   for (const hit of snapshot.segments) bridge?.stageHit(hit);
-  if (bridge) options.presentation?.(bridge.inspection);
+  if (bridge) options.presentation?.(bridge.inspection, port.ref.id);
   const byType = new Map(styles.map((style) => [style.type.key, style.highlight]));
   const contributions: (PositionedHighlight & {
     /** Registry key under which this saved mark contributes its Range. */
@@ -403,7 +403,7 @@ export function mountText(
     const newline = projection.substringData(start, unit - start).lastIndexOf('\n');
     return newline < 0 ? 0 : start + newline + 1;
   }
-  if (bridge) options.presentation?.(bridge.inspection);
+  if (bridge) options.presentation?.(bridge.inspection, port.ref.id);
   port.navigation?.target(input);
   options.surface?.({
     keydown: input.keydown,

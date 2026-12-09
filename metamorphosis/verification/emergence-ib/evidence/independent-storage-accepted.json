@@ -1,0 +1,31 @@
+{
+  "mode": "43c35271fe0301bef529bcae90a53dfd191e2d5c",
+  "node": "v22.12.0",
+  "os": "darwin 27.2.0 arm64",
+  "sameProcess": {
+    "results": [
+      {
+        "addition": "A",
+        "outcome": "acknowledged"
+      },
+      {
+        "addition": "B",
+        "outcome": "conflict"
+      }
+    ],
+    "installed": "AOriginal"
+  },
+  "crossProcess": {
+    "results": [
+      {
+        "addition": "A",
+        "outcome": "acknowledged"
+      },
+      {
+        "addition": "B",
+        "outcome": "acknowledged"
+      }
+    ],
+    "installed": "BOriginal"
+  }
+}

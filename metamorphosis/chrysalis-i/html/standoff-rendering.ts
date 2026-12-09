@@ -59,6 +59,22 @@ export interface RenderSlice extends SegmentHit<string | number> {
 export interface OwnedDrawing {
   /** Set one open, unfilled path in the assigned layer. Stroke is a CSS colour. */
   path(key: string, localPath: string, stroke: string): void;
+  /** Register a retained underline and a browser-interpolated emphasis stroke for this
+   * Segment. The source subscribes once per owned drawing and returns its disposer. */
+  ink?(
+    key: string,
+    localPath: string,
+    stroke: string,
+    observe: (set: (active: boolean) => void) => () => void,
+    reveal?: {
+      /** Fraction across this physical stroke from which colour spreads, measured left to right. */
+      origin: number;
+      /** Fraction of the theme activation time before this stroke joins the reveal. */
+      delay: number;
+      /** Fraction of the theme activation time spent revealing this stroke. */
+      duration: number;
+    },
+  ): void;
   /** Put plain text at a local SVG baseline. */
   label(key: string, at: Pick<RenderFragment, 'x' | 'y'>, text: string): void;
   /** Retire a previously owned key immediately. */
@@ -72,6 +88,8 @@ export type StandoffRenderer =
         readonly fontWeight?: 'bold';
         /** Request italic face throughout the covered native runs. */
         readonly fontStyle?: 'italic';
+        /** Raise the run for a scholarly superscript without altering authored text. */
+        readonly verticalAlign?: 'super';
       };
     }
   | {
@@ -104,14 +122,15 @@ export class StandoffRenderers {
       throw Error('Invalid or duplicate Standoff renderer');
     let provider: StandoffRenderer;
     if ('run' in offered) {
-      const { fontWeight, fontStyle } = offered.run;
+      const { fontWeight, fontStyle, verticalAlign } = offered.run;
       if (
-        (!fontWeight && !fontStyle) ||
+        (!fontWeight && !fontStyle && !verticalAlign) ||
+        (verticalAlign !== undefined && verticalAlign !== 'super') ||
         (fontWeight !== undefined && fontWeight !== 'bold') ||
         (fontStyle !== undefined && fontStyle !== 'italic')
       )
         throw Error('Invalid Standoff run style');
-      provider = Object.freeze({ run: Object.freeze({ fontWeight, fontStyle }) });
+      provider = Object.freeze({ run: Object.freeze({ fontWeight, fontStyle, verticalAlign }) });
     } else {
       const render = offered.render;
       if (typeof render !== 'function') throw Error('Expected Standoff render callback');

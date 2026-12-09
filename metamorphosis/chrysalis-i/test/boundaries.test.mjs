@@ -137,6 +137,7 @@ test('Solid fixture and independent browser workload import only public host and
           ts.isStringLiteral(specifier) &&
           [
             ...(file === 'test/delta.test.mjs' ? ['node:test', 'node:assert/strict'] : []),
+            ...(file === 'qualification/i5c/minimap.mjs' ? ['@metamorphosis/chrysalis-i1/instruments/minimap'] : []),
             'solid-js',
             'solid-js/web',
             '@metamorphosis/chrysalis-i1',

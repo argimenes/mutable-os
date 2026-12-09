@@ -18,7 +18,7 @@ import { createCabinetHost } from '@metamorphosis/chrysalis-i1/cabinet';
 import { localFolder } from '@metamorphosis/chrysalis-i1/folder';
 const pkg = fileURLToPath(new URL('../../', import.meta.url)),
   repo = path.resolve(pkg, '../..');
-const output = path.join(repo, 'metamorphosis/verification/emergence-ia/specimens');
+const output = process.argv[2] ?? path.join(repo, 'metamorphosis/verification/emergence-ia/specimens');
 const { chromium } = createRequire(path.join(repo, 'atlas-viewer/package.json'))('playwright-core');
 const sources = {
   michelangelo: 'michelangelo-letters/1524-01-[dede44d6].ink',

@@ -12,6 +12,8 @@ export interface RunStyle {
   readonly fontWeight?: 'bold';
   /** Add italic face to the covered run. */
   readonly fontStyle?: 'italic';
+  /** Semantic superscript shaping on this native run. */
+  readonly verticalAlign?: 'super';
 }
 
 /** One contiguous sequence with the same active contributions, independent of its current offset. */

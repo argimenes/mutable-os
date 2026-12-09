@@ -13,7 +13,7 @@ status: authoritative-roadmap
 |---|---|---|
 | Final Chrysalis | Accepted architectural baseline | Computational coherence, geometry, demand ownership and legibility. |
 | Emergence I-A | Cabinet and Media Integration | Real directories, external access, verified Adoption, Media Census and versioned interoperability. Edit, save and reopen actual Michelangelo and Landucci Documents. |
-| Emergence I-B | Desktop and Flint recovery, including selected existing instruments and application frontends | Recover the basic shell, browsing, editing and manual Save. A separate brief will select instruments such as Scry, Linked Entity References Window, Minimap and Cardex. A temporary knowledge provider is an option for that brief. |
+| Emergence I-B | Desktop and Flint recovery, including selected existing instruments and application frontends | Two-dimensional shell, browsing, editing and manual Save. I-B delivered these workflows, LER, Scry, Minimap and Cardex with a session knowledge provider. Awaiting human review. [Run the Desktop and inspect the evidence](../../verification/emergence-ib/report.md) |
 | Emergence I-C | Corpus-driven extension and expanded media compatibility | Prioritise missing providers, structures and representations against census frequency, scholarly need and risk. |
 | Emergence I-D | Human qualification through actual use | Record passages, observed fidelity, editing tasks and usability under sustained use. |
 | Subsequent development | Targeted performance engineering, knowledge services, SQLite, DAL and remaining functionality | Measure actual workloads and qualify the outstanding architectural obligations, including broader provider lifecycle and virtualisation. |

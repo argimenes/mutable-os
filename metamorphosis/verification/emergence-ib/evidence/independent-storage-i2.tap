@@ -1,0 +1,87 @@
+TAP version 13
+# (node:87526) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: memory provider qualifies capture, conflict, failure, uncertainty, restart and independent Workspace
+ok 1 - memory provider qualifies capture, conflict, failure, uncertainty, restart and independent Workspace
+  ---
+  duration_ms: 58.24025
+  ...
+# Subtest: folder provider qualifies capture, conflict, failure, uncertainty, restart and independent Workspace
+ok 2 - folder provider qualifies capture, conflict, failure, uncertainty, restart and independent Workspace
+  ---
+  duration_ms: 97.565917
+  ...
+# Subtest: resolver coalesces sibling, root and child requests; cancels individual and abandoned acquisitions
+ok 3 - resolver coalesces sibling, root and child requests; cancels individual and abandoned acquisitions
+  ---
+  duration_ms: 13.364333
+  ...
+# Subtest: registered commands admit native and independent edits with the same refusal and capability checks
+ok 4 - registered commands admit native and independent edits with the same refusal and capability checks
+  ---
+  duration_ms: 10.578875
+  ...
+# Subtest: opaque data and sparse identities survive a registered, absent and restored extension
+ok 5 - opaque data and sparse identities survive a registered, absent and restored extension
+  ---
+  duration_ms: 44.435834
+  ...
+# Subtest: typing cost is independent of unrelated files and Blocks, history stays bounded, Save cuts groups
+ok 6 - typing cost is independent of unrelated files and Blocks, history stays bounded, Save cuts groups
+  ---
+  duration_ms: 21.334625
+  ...
+# Subtest: process death at either side of replacement leaves a complete readable file
+ok 7 - process death at either side of replacement leaves a complete readable file
+  ---
+  duration_ms: 235.550208
+  ...
+# Subtest: application registration serves a headless caller and two disposable surfaces during Save
+ok 8 - application registration serves a headless caller and two disposable surfaces during Save
+  ---
+  duration_ms: 5.843459
+  ...
+# Subtest: Workspace admission preserves opaque fields and external placement identity or refuses a corrupt shell
+ok 9 - Workspace admission preserves opaque fields and external placement identity or refuses a corrupt shell
+  ---
+  duration_ms: 9.014166
+  ...
+# Subtest: a later explicit Save verifies an earlier uncertain replacement before writing new edits
+ok 10 - a later explicit Save verifies an earlier uncertain replacement before writing new edits
+  ---
+  duration_ms: 4.878334
+  ...
+# Subtest: Workspace round-trips independent Application instances and explicitly shared placements
+ok 11 - Workspace round-trips independent Application instances and explicitly shared placements
+  ---
+  duration_ms: 10.117041
+  ...
+# Subtest: dirty veto preserves mounts; accepted close revokes before callbacks and releases despite failures
+ok 12 - dirty veto preserves mounts; accepted close revokes before callbacks and releases despite failures
+  ---
+  duration_ms: 4.742417
+  ...
+# Subtest: closing inside present disposes the returned surface and leaves an independent peer usable
+ok 13 - closing inside present disposes the returned surface and leaves an independent peer usable
+  ---
+  duration_ms: 3.957042
+  ...
+# Subtest: prepared action must match discovery even when both grants are held
+ok 14 - prepared action must match discovery even when both grants are held
+  ---
+  duration_ms: 5.369125
+  ...
+# Subtest: provider settings agree across core creation, application save and cold admission of an empty draft
+ok 15 - provider settings agree across core creation, application save and cold admission of an empty draft
+  ---
+  duration_ms: 7.205834
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1059.662958
