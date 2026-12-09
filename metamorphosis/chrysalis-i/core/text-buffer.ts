@@ -153,6 +153,7 @@ export class TextBuffer {
     let upper = this.#leaves.length - 1;
     while (lower < upper) {
       if (this.#work) {
+        // Charge the leaf-end comparison below. The public diagnostics key is named lookups.
         this.#work.lookups++;
       }
       const mid = (lower + upper) >>> 1;
