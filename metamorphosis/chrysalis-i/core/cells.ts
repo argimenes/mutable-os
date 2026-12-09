@@ -20,8 +20,10 @@ import { CellDirectory } from './cell-directory.ts';
  * earlier listener during publication, before our subscription receives the
  * delta. Both paths advance the same revision cursor exactly once. */
 export function createCellProjection(editor: CellProjectionSource): CellProjection {
+  // Clear the source itself at closure. A consumer can keep the empty projection indefinitely.
+  let source: CellProjectionSource | undefined = editor;
   const cellDirectory = new CellDirectory(editor.length, (startScalarGap, endScalarGap) =>
-    editor.readRange(startScalarGap, endScalarGap),
+    source!.readRange(startScalarGap, endScalarGap),
   );
   // Last owner revision already reflected in the directory, including revisions without text edits.
   let projectedRevision = editor.revision;
@@ -47,6 +49,7 @@ export function createCellProjection(editor: CellProjectionSource): CellProjecti
 
   /** Release the page directory and its editor read callback after withdrawal. */
   function releaseCellProjection() {
+    source = undefined;
     unsubscribe = undefined;
     cellDirectory.releasePagesAndReader();
   }
@@ -54,22 +57,26 @@ export function createCellProjection(editor: CellProjectionSource): CellProjecti
   /** Retrieve the Cell at this zero-based Block scalar index, or undefined after release or outside the text.
    * A request from an earlier publication listener can reconcile the pending revision and materialise a page. */
   function readOrMaterialiseCurrentCell(scalarIndex: BlockScalarIndex) {
-    if (unsubscribe) {
-      advanceCellsToPublishedRevision(editor.publishing);
+    if (source) {
+      advanceCellsToPublishedRevision(source.publishing);
     }
     return cellDirectory.getOrMaterialiseCell(scalarIndex);
   }
 
-  unsubscribe = editor.subscribe(
+  const withdraw = editor.subscribe(
     advanceCellsToPublishedRevision,
     releaseCellProjection,
     releaseCellProjection,
   );
+  // A substituted source may already have ended while registering. Do not retain its
+  // returned withdrawal function if the terminal notification ran synchronously.
+  if (source) unsubscribe = withdraw;
+  else withdraw();
   return Object.freeze({
     /** Current number of scalar slots, including positions with no allocated Cell. Release resets this to zero. */
     get length() {
-      if (unsubscribe) {
-        advanceCellsToPublishedRevision(editor.publishing);
+      if (source) {
+        advanceCellsToPublishedRevision(source.publishing);
       }
       return cellDirectory.scalarLength;
     },

@@ -148,3 +148,20 @@ test('atomic registration reserves the exact detached provider keys after all ca
   assert.equal(registry.annotation(nested.key).label, 'Original');
   assert.throws(() => registry.annotation(outer.key), /unknown annotation/);
 });
+
+test('a projection releases even a source that ends inside subscription registration', async () => {
+  const { createCellProjection } = await import('@metamorphosis/chrysalis-i1');
+  let withdrawals = 0;
+  const cells = createCellProjection({
+    length: 1,
+    revision: 0,
+    get publishing() { assert.fail('released source was read'); },
+    readRange() { assert.fail('released text was read'); },
+    subscribe(receive, closed) { closed(); return () => { withdrawals++; }; },
+  });
+  assert.equal(withdrawals, 1);
+  assert.equal(cells.length, 0);
+  assert.equal(cells.at(0), undefined);
+  cells.dispose();
+  assert.equal(withdrawals, 1);
+});
