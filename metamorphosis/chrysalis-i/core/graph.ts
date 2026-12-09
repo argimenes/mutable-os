@@ -1,10 +1,10 @@
 /** Admit a graph of typed Blocks and expose its live Runtime. The graph owns
  * identity, settings and ordered relationships. Each owner’s DocumentWriter owns
- * text and history. Initial admission checks the complete graph. Later structural
+ * transaction authority and history, even with no text. Initial admission checks the complete graph. Later structural
  * commands stage their affected memberships and replay them through the writer.
  *
  * Glossary
- * [Document owner](../../ontology/glossary.md#term-owner) — The scope used to resolve local Block IDs and share a writer, revision and history among that Document’s text editors.
+ * [Document owner](../../ontology/glossary.md#term-owner) — The scope used to resolve local Block IDs and locate the writer, revision and history of that Document.
  * [Relationship role](../../ontology/glossary.md#term-role) — The declaration governing one end of a named edge.
  * [Capability](../../ontology/glossary.md#term-capability) — A named behaviour or participation a type offers.
  * [Placement](../../ontology/glossary.md#term-placement) — In the Chrysalis structural writer, a child membership at an index in a parent’s ordered role.
@@ -14,19 +14,20 @@
  */
 import type {
   Diagnostics,
-  Block,
+  BlockAdmissionRecord,
   Graph,
   Ref,
   Registry,
   Role,
   Runtime,
+  RuntimeAdmissionBaseline,
   Work,
 } from '../sdk.ts';
 import { requireCompatibleRole, type GraphNode } from './graph-node.ts';
 import { prepareOwnershipMove } from './ownership-move.ts';
 import { prepareOwnershipAssembly } from './structure.ts';
 import { Channel } from './subscriptions.ts';
-import { DocumentWriter, type WriterBaseline } from './document.ts';
+import { DocumentWriter } from './document.ts';
 
 // Configuration crosses the graph boundary as Mutable JSON. Freeze once at admission.
 function cloneAndFreezeSettings(value: Record<string, unknown>) {
@@ -44,17 +45,22 @@ function cloneAndFreezeSettings(value: Record<string, unknown>) {
   return copy as Readonly<Record<string, unknown>>;
 }
 /** Encode both strings as a JSON tuple so owner and local ID can themselves contain delimiters. */
-function encodeBlockIdentity(ref: Ref) {
-  return JSON.stringify([ref.owner, ref.id]);
+function encodeBlockIdentity(owner: string, id: string) {
+  return JSON.stringify([owner, id]);
 }
 /** Charge the matching endpoint during initial admission, rejecting its maximum immediately. Minimums require the completed graph. */
-function countAdmittedRoleEndpoint(node: GraphNode, end: Role['end'], name: string, peer: GraphNode) {
+function countAdmittedRoleEndpoint(
+  node: GraphNode,
+  end: Role['end'],
+  name: string,
+  peer: GraphNode,
+) {
   const rule = requireCompatibleRole(node, end, name, peer);
-  const count = (node.counts.get(rule) ?? 0) + 1;
+  const count = (node.links.counts.get(rule) ?? 0) + 1;
   if (count > rule.max) {
     throw Error('role maximum: ' + name);
   }
-  node.counts.set(rule, count);
+  node.links.counts.set(rule, count);
   return rule;
 }
 /** After all edges exist, require minimum role counts and a single-parent chain ending at a declared root. Memoize verified ancestry across starts. */
@@ -62,18 +68,18 @@ function validateOwnershipForest(nodes: Iterable<GraphNode>) {
   const verifiedAncestors = new Set<GraphNode>();
   for (const node of nodes) {
     for (const rule of node.def.roles) {
-      if ((node.counts.get(rule) ?? 0) < rule.min) {
+      if ((node.links.counts.get(rule) ?? 0) < rule.min) {
         throw Error('missing role: ' + rule.name);
       }
     }
-    if (node.def.capabilities.includes('owner.root') === Boolean(node.parent)) {
+    if (node.def.capabilities.includes('owner.root') === Boolean(node.links.membership)) {
       throw Error('invalid ownership root');
     }
     const path = new Set<GraphNode>();
     for (
       let cursor: GraphNode | undefined = node;
       cursor && !verifiedAncestors.has(cursor);
-      cursor = cursor.parent
+      cursor = cursor.links.membership?.parent
     ) {
       if (path.has(cursor)) {
         throw Error('ownership cycle');
@@ -87,36 +93,46 @@ function validateOwnershipForest(nodes: Iterable<GraphNode>) {
 }
 /** Install initial edges in input order while the graph is private. Both ends
  * must agree on kind. Defer minima and ancestry checks until all edges exist. */
-function admitInitialRelationships(edges: Graph['edges'], requireActiveNode: (ref: Ref) => GraphNode) {
+function admitInitialRelationships(
+  edges: Graph['edges'],
+  requireActiveNode: (ref: Ref) => GraphNode,
+) {
   for (const edge of edges) {
+    const role = edge.role;
     const from = requireActiveNode(edge.from);
     const to = requireActiveNode(edge.to);
-    const subject = countAdmittedRoleEndpoint(from, 'subject', edge.role, to);
-    const object = countAdmittedRoleEndpoint(to, 'object', edge.role, from);
+    const subject = countAdmittedRoleEndpoint(from, 'subject', role, to);
+    const object = countAdmittedRoleEndpoint(to, 'object', role, from);
     if (subject.kind !== object.kind) {
       throw Error('relationship kind mismatch');
     }
     if (subject.kind === 'owned') {
-      if (from.ref.owner !== to.ref.owner || to.parent) {
+      if (from.ref.owner !== to.ref.owner || to.links.membership) {
         throw Error('invalid owned edge');
       }
-      to.parent = from;
-      to.parentRole = edge.role;
+      to.links.membership = { parent: from, role };
     }
-    const targets = from.outgoing.get(edge.role) ?? [];
+    const targets = from.links.outgoing.get(role) ?? [];
     targets.push(to.ref);
-    from.outgoing.set(edge.role, targets);
+    from.links.outgoing.set(role, targets);
   }
 }
 /** Admit identities, then edges, then ownership invariants before binding editors. Return the frozen runtime only when those stages succeed. */
 export function createRuntime(
   registry: Registry,
   graph: Graph,
-  baseline: WriterBaseline = {},
+  options: RuntimeAdmissionBaseline = {},
 ): Runtime {
+  // SDK input can have accessors. Every owner and restored component must be
+  // checked against the same captured values before any provider callback runs.
+  const baseline: RuntimeAdmissionBaseline = {
+    revision: options.revision,
+    unsaved: options.unsaved,
+    historyLimit: options.historyLimit,
+  };
   // Active membership controls lookup. Retirement removes only this entry.
   const nodes = new Map<string, GraphNode>();
-  // A text-bearing owner has one writer shared by all its bound editors.
+  // Every admitted root establishes one writer. Optional text editors borrow its authority.
   const writers = new Map<string, DocumentWriter>();
   // First admission reserves the ID and its enumeration rank until disposal.
   const admittedIds = new Map<string, number>();
@@ -157,28 +173,51 @@ export function createRuntime(
       throw Error('disposed runtime');
     }
     work.blockReads++;
-    const node = nodes.get(encodeBlockIdentity(ref));
+    const owner = ref.owner;
+    writers.get(owner)?.assertReadable();
+    const node = nodes.get(encodeBlockIdentity(owner, ref.id));
     if (!node) {
       throw Error('unknown block');
     }
     return node;
   }
   /** Validate identity, text capability and settings into an unlinked node. Registration and editor binding belong to later admission stages. */
-  function buildDetachedNode(block: Block): GraphNode {
-    const { owner, id, type, text } = block;
+  function buildDetachedNode(
+    block: BlockAdmissionRecord,
+    admission: 'restore' | 'create',
+  ): GraphNode {
+    const { owner, id, type, text, marks, contentRevision, relationshipRevision } = block;
     const definition = registry.block(type);
     if (
       typeof owner !== 'string' ||
       typeof id !== 'string' ||
       !id ||
       !owner ||
-      admittedIds.has(encodeBlockIdentity(block))
+      admittedIds.has(encodeBlockIdentity(owner, id))
     ) {
       throw Error('invalid or duplicate identity');
     }
-    if (definition.capabilities.includes('standoff.text') !== (typeof text === 'string')) {
+    // Restored marks and component clocks describe an existing resource. A dynamic
+    // creation starts with the requested text; later Property changes use its writer.
+    const hasText = definition.capabilities.includes('standoff.text');
+    if (hasText ? typeof text !== 'string' || !text.isWellFormed() : text !== undefined) {
       throw Error('invalid text component');
     }
+    if (marks !== undefined && (admission !== 'restore' || !hasText || !Array.isArray(marks))) {
+      throw Error('marks require a restored text component');
+    }
+    for (const revision of [contentRevision, relationshipRevision]) {
+      if (
+        revision !== undefined &&
+        (admission !== 'restore' ||
+          !Number.isSafeInteger(revision) ||
+          revision < 0 ||
+          revision > (baseline.revision ?? 0))
+      ) {
+        throw Error('invalid restored Block revision');
+      }
+    }
+    if (!hasText && contentRevision !== undefined) throw Error('content revision requires text');
     const settings = cloneAndFreezeSettings(block.settings ?? {});
     if (
       definition.validateData &&
@@ -189,25 +228,27 @@ export function createRuntime(
     return {
       ref: Object.freeze({ owner, id }),
       def: definition,
-      text,
-      marks: block.marks,
+      content:
+        text === undefined
+          ? { kind: 'structural' }
+          : { kind: 'seed', text, marks, revision: contentRevision },
+      relationshipRevision,
+      membershipHolds: 0,
       settings,
       changes: new Channel(),
-      outgoing: new Map(),
-      counts: new Map(),
+      links: { outgoing: new Map(), counts: new Map() },
     };
   }
   /** Restore nodes before resolving edges so a reference can target a later record.
-   * Duplicate-root detection is scratch state for this admission pass alone. */
+   * Root admission establishes the writer independently of node order or text capability. */
   function admitInitialBlocks() {
-    const roots = new Set<string>();
     for (const block of graph.blocks) {
-      const node = buildDetachedNode(block);
+      const node = buildDetachedNode(block, 'restore');
       if (node.def.capabilities.includes('owner.root')) {
-        if (roots.has(block.owner)) {
+        if (writers.has(node.ref.owner)) {
           throw Error('duplicate owner root');
         }
-        roots.add(block.owner);
+        writers.set(node.ref.owner, new DocumentWriter(registry, work, detail, baseline));
       }
       activateNodeIdentity(node);
     }
@@ -215,7 +256,7 @@ export function createRuntime(
   /** Restore this node to live lookup. History retains the node and its Ref.
    * The reservation prevents ID reuse and preserves its original save order. */
   function activateNodeIdentity(node: GraphNode) {
-    const identity = encodeBlockIdentity(node.ref);
+    const identity = encodeBlockIdentity(node.ref.owner, node.ref.id);
     nodes.set(identity, node);
     if (!admittedIds.has(identity)) {
       admittedIds.set(identity, admittedIds.size);
@@ -226,31 +267,65 @@ export function createRuntime(
     work.listenerFailures++;
   }
 
+  /** Transfer an admitted text seed to its writer. The bound port survives reversible
+   * retirement. Assembly seeds cannot carry marks or restored revision numbers, so their
+   * remaining binding work is internal TextBuffer allocation with validated scalar input. */
+  function bindNodeContent(node: GraphNode, writer: DocumentWriter) {
+    const content = node.content;
+    if (content.kind === 'seed') {
+      const editor = writer.bindTextBlockEditor(
+        node.ref,
+        content.text,
+        content.marks,
+        content.revision,
+      );
+      node.content = { kind: 'editor', editor };
+    }
+  }
+  /** Installation toggles live lookup and the writer's matching text capability together.
+   * A first activation reserves the original enumeration slot; replay reuses it. */
+  function setBlockActive(node: GraphNode, active: boolean) {
+    const writer = writers.get(node.ref.owner)!;
+    if (active) {
+      bindNodeContent(node, writer);
+      activateNodeIdentity(node);
+    } else {
+      nodes.delete(encodeBlockIdentity(node.ref.owner, node.ref.id));
+    }
+    if (node.content.kind === 'editor') writer.setEditorActive(node.content.editor, active);
+  }
+  /** One retained entry lost its ability to revive this node. Withdraw an inactive
+   * node's structural subscriptions and close its editor after the final hold. */
+  function releaseMembershipHold(node: GraphNode) {
+    node.membershipHolds--;
+    if (node.membershipHolds || nodes.has(encodeBlockIdentity(node.ref.owner, node.ref.id))) return;
+    node.changes.withdrawAndCloseListeners(countListenerFailure);
+    if (node.content.kind === 'editor') {
+      writers.get(node.ref.owner)!.closeInactiveEditor(node.content.editor);
+    }
+  }
+  const lifetime = { setBlockActive, releaseMembershipHold };
+  /** Resolve a structural command's root once, then use its admitted owner for every
+   * local lookup. An arbitrary child cannot initiate root-only topology mutations. */
+  function requireOwnerRoot(ref: Ref) {
+    const node = requireActiveNode(ref);
+    if (!node.def.capabilities.includes('owner.root')) throw Error('expected owner root');
+    return node;
+  }
+
   admitInitialBlocks();
   admitInitialRelationships(graph.edges, requireActiveNode);
   validateOwnershipForest(nodes.values());
-  for (const node of nodes.values()) {
-    if (node.text === undefined) {
-      continue;
-    }
-    let writer = writers.get(node.ref.owner);
-    if (!writer) {
-      writer = new DocumentWriter(registry, work, detail, baseline);
-      writers.set(node.ref.owner, writer);
-    }
-    node.editor = writer.bindTextBlockEditor(node.ref, node.text, node.marks);
-    delete node.marks;
-    delete node.text;
-  }
+  for (const node of nodes.values()) bindNodeContent(node, writers.get(node.ref.owner)!);
   for (const writer of writers.values()) {
     writer.releaseRestoredIdChecks();
   }
   return Object.freeze<Runtime>({
     type: (ref) => requireActiveNode(ref).def.key,
-    targets: (ref, name) => [...(requireActiveNode(ref).outgoing.get(name) ?? [])],
+    targets: (ref, name) => [...(requireActiveNode(ref).links.outgoing.get(name) ?? [])],
     parent(ref) {
-      const node = requireActiveNode(ref);
-      return node.parent && { parent: node.parent.ref, role: node.parentRole! };
+      const membership = requireActiveNode(ref).links.membership;
+      return membership && { parent: membership.parent.ref, role: membership.role };
     },
     settings(ref) {
       return requireActiveNode(ref).settings;
@@ -259,86 +334,78 @@ export function createRuntime(
     subscribeStructure(ref, receive, fail) {
       return requireActiveNode(ref).changes.registerListener(receive, undefined, fail);
     },
-    editorRevision: (ref) => requireActiveNode(ref).editorRevision,
+    editorRevision(ref) {
+      const node = requireActiveNode(ref);
+      return node.content.kind === 'editor'
+        ? writers.get(node.ref.owner)!.getEditorRevision(node.content.editor)
+        : undefined;
+    },
+    documentAuthority(ref) {
+      return writers.get(requireActiveNode(ref).ref.owner)!.authority;
+    },
     /** Enumerate active references in original admission order, including reactivated members. This is a full enumeration. */
     members(owner) {
       if (closed) {
         throw Error('disposed runtime');
       }
+      writers.get(owner)?.assertReadable();
       return Array.from(nodes.values(), (node) => node.ref)
         .filter((ref) => ref.owner === owner)
         .sort(
           (left, right) =>
-            admittedIds.get(encodeBlockIdentity(left))! -
-            admittedIds.get(encodeBlockIdentity(right))!,
+            admittedIds.get(encodeBlockIdentity(left.owner, left.id))! -
+            admittedIds.get(encodeBlockIdentity(right.owner, right.id))!,
         );
     },
     /** Route an owner-relative plan through its writer. Structural history retains node identity, including editors that will reactivate on replay. */
     assemble(root, plan, revision, origin, admit) {
-      const writer = writers.get(root.owner);
-      if (!writer || !requireActiveNode(root).def.capabilities.includes('owner.root')) {
-        throw Error('expected owner root');
-      }
-      const truncate = plan.truncate && {
-        editor: requireActiveNode({ owner: root.owner, id: plan.truncate.block }).editor!,
-        at: plan.truncate.at,
-      };
+      const { owner } = requireOwnerRoot(root).ref;
+      const writer = writers.get(owner)!;
+      let truncatedBlock: GraphNode | undefined;
       return writer.commitStructuralEdit(
         revision,
         () =>
-          prepareOwnershipAssembly(plan, {
-            getLiveBlock: (id) => requireActiveNode({ owner: root.owner, id }),
-            createDetachedBlock: (block) => buildDetachedNode({ ...block, owner: root.owner }),
-            /** Insert or remove the same node in the live map. First activation binds staged text. Admission order survives retirement. */
-            setBlockActive(node, active) {
-              if (active) {
-                if (node.text !== undefined && !node.editor) {
-                  node.editor = writer.bindTextBlockEditor(node.ref, node.text);
-                  node.editor.subscribe((delta) => {
-                    node.editorRevision = delta.revision;
-                  });
-                  delete node.text;
-                }
-                activateNodeIdentity(node);
-              } else {
-                nodes.delete(encodeBlockIdentity(node.ref));
-              }
-              if (node.editor) {
-                writer.setEditorActive(node.editor, active);
-              }
+          prepareOwnershipAssembly(
+            plan,
+            {
+              getLiveBlock: (id) => requireActiveNode({ owner, id }),
+              createDetachedBlock: (block) => buildDetachedNode({ ...block, owner }, 'create'),
+              lifetime,
+              countListenerFailure,
             },
-            countListenerFailure,
-          }),
-        truncate,
+            truncatedBlock,
+          ),
+        () => {
+          const truncate = plan.truncate;
+          if (!truncate) return;
+          truncatedBlock = requireActiveNode({ owner, id: truncate.block });
+          if (truncatedBlock.content.kind !== 'editor')
+            throw Error('truncate requires a text Block');
+          return { editor: truncatedBlock.content.editor, at: truncate.at };
+        },
         origin,
         admit,
       );
     },
     /** Validate one move against the post-detachment destination index and net endpoint counts. The writer consumes the reversible installer. The caller receives the owner revision and whether the move changed it. */
     move(root, args, revision) {
-      const writer = writers.get(root.owner);
-      if (!writer || !requireActiveNode(root).def.capabilities.includes('owner.root')) {
-        throw Error('expected owner root');
-      }
+      const { owner } = requireOwnerRoot(root).ref;
+      const writer = writers.get(owner)!;
       return writer.commitStructuralEdit(revision, () => {
-        const child = requireActiveNode({ owner: root.owner, id: args.child });
-        const destination = requireActiveNode({ owner: root.owner, id: args.parent });
+        const child = requireActiveNode({ owner, id: args.child });
+        const destination = requireActiveNode({ owner, id: args.parent });
         return prepareOwnershipMove(child, destination, args, countListenerFailure);
       });
     },
     editor(ref) {
-      const editor = requireActiveNode(ref).editor;
-      if (!editor) {
+      const content = requireActiveNode(ref).content;
+      if (content.kind !== 'editor') {
         throw Error('target lacks text capability');
       }
-      return editor;
+      return content.editor;
     },
     history(ref) {
-      const writer = writers.get(requireActiveNode(ref).ref.owner);
-      if (!writer) {
-        throw Error('owner lacks text history');
-      }
-      return writer.history;
+      return writers.get(requireActiveNode(ref).ref.owner)!.history;
     },
     diagnostics: () => ({ ...detail }),
     work: () => ({ ...work }),
@@ -353,6 +420,9 @@ export function createRuntime(
         }
       }
       closed = true;
+      // Close callbacks may hold ports to another owner in this same runtime.
+      // Seal all of them before any terminal notification can invoke client code.
+      for (const writer of writers.values()) writer.beginOwnerClosure();
       for (const writer of writers.values()) {
         writer.disposeOwnerState();
       }

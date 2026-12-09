@@ -10,9 +10,9 @@
  * [Admission](../../ontology/glossary.md#term-admission) — The boundary at which an owner checks a requested change or declaration against its current constraints.
  * [Publication](../../ontology/glossary.md#term-publication) — The point at which consumers can observe an installed change.
  */
-import type { Assembly, Position, Role } from '../sdk.ts';
-import type { GraphNode } from './graph-node.ts';
-import type { RelationshipEdit } from './document.ts';
+import type { Assembly, Position } from '../sdk.ts';
+import { requireOwnedRoles, type GraphLinks, type GraphNode } from './graph-node.ts';
+import type { RelationshipEdit } from './document-edit.ts';
 
 /** A child’s position in an ordered parent role, indexed from zero after detachment. */
 type Slot = Position & {
@@ -26,15 +26,13 @@ interface MembershipTransition {
   /** Proposed parent and sibling position. Absence records detachment from the old role. */
   to?: Slot;
 }
-/** Replaceable ownership state. The node itself is the stable history identity. */
-type Links = Pick<GraphNode, 'parent' | 'parentRole' | 'outgoing' | 'counts'>;
 /** One touched node's two reversible ownership images. Both share the stable
  * node, immutable role declarations and untouched outgoing lists. */
 interface MembershipImages {
   /** Installed references at preparation time. Retain for undo. */
-  original: Links;
+  original: GraphLinks;
   /** Copy-on-write maps and role sequences installed by commit or redo. */
-  proposed: Links;
+  proposed: GraphLinks;
 }
 /** The graph supplies owner-scoped lookup, creation of detached nodes, and reversible activation inside the writer transaction. */
 interface AssemblyMembershipStore {
@@ -43,12 +41,20 @@ interface AssemblyMembershipStore {
   getLiveBlock(id: string): GraphNode;
   /** Validate a candidate and allocate its graph node without installing it into live membership. */
   createDetachedBlock(block: NonNullable<Assembly['create']>[number]): GraphNode;
-  /** Publish or withdraw the node from the live identity map during installation. Reactivation
-   * preserves previously bound editor identity. */
-  setBlockActive(node: GraphNode, active: boolean): void;
+  /** Installation and terminal release operations retained by reversible membership entries. */
+  lifetime: MembershipLifetime;
   /** Charge one failed structural delivery or failing failure callback to the shared runtime
    * diagnostics. */
   countListenerFailure(): void;
+}
+
+/** The graph alone mutates active lookup or permanently releases an inactive
+ * node. An entry acquires one hold per created or retired node while in history. */
+interface MembershipLifetime {
+  /** Activate or withdraw a stable node during installation, retaining identity across replay. */
+  setBlockActive(node: GraphNode, active: boolean): void;
+  /** Discard one history hold. Close an inactive node only when its last hold is gone. */
+  releaseMembershipHold(node: GraphNode): void;
 }
 
 // Plan against private copies of touched memberships. Published references and
@@ -61,25 +67,21 @@ interface AssemblyMembershipStore {
 export function prepareOwnershipAssembly(
   plan: Assembly,
   store: AssemblyMembershipStore,
+  truncatedBlock?: GraphNode,
 ): RelationshipEdit | undefined {
   const created = new Map<string, GraphNode>();
   const retired = new Set<GraphNode>();
   const memberships = new Map<GraphNode, MembershipImages>();
   const changes = new Map<GraphNode, MembershipTransition>();
   const resolveStagedOrLiveBlock = (id: string) => created.get(id) ?? store.getLiveBlock(id);
-  const readStagedOrLiveLinks = (node: GraphNode) => memberships.get(node)?.proposed ?? node;
+  const readStagedOrLiveLinks = (node: GraphNode) => memberships.get(node)?.proposed ?? node.links;
   /** On first write retain the original references for undo. Stage fresh maps, sharing role arrays until a sequence actually changes. */
   function stageWritableLinks(node: GraphNode) {
     const existing = memberships.get(node);
     if (existing) {
       return existing.proposed;
     }
-    const original = {
-      parent: node.parent,
-      parentRole: node.parentRole,
-      outgoing: node.outgoing,
-      counts: node.counts,
-    };
+    const original = node.links;
     const proposed = {
       ...original,
       outgoing: new Map(original.outgoing),
@@ -88,40 +90,26 @@ export function prepareOwnershipAssembly(
     memberships.set(node, { original, proposed });
     return proposed;
   }
-  /** Apply a signed incidence count to a staged role. Validate the rule now and its final cardinality after all placements. */
-  function adjustRoleCount(
-    node: GraphNode,
-    peer: GraphNode,
-    name: string,
-    end: Role['end'],
+  /** Update both incidence counters against the same admitted rule pair. Minimum
+   * and maximum are checked on the complete plan, so a legal exchange need not pass mid-plan. */
+  function adjustOwnedEdgeCounts(
+    parent: GraphNode,
+    role: string,
+    child: GraphNode,
     amount: number,
   ) {
-    const rule = node.def.roles.find(
-      (roleRule) =>
-        roleRule.end === end &&
-        roleRule.name === name &&
-        roleRule.kind === 'owned' &&
-        peer.def.capabilities.includes(roleRule.peer),
-    );
-    if (!rule) {
-      throw Error('incompatible owned role ' + name);
-    }
-    const counts = stageWritableLinks(node).counts;
-    counts.set(rule, (counts.get(rule) ?? 0) + amount);
+    const { subject, object } = requireOwnedRoles(parent, role, child);
+    const outgoing = stageWritableLinks(parent).counts;
+    const incoming = stageWritableLinks(child).counts;
+    outgoing.set(subject, (outgoing.get(subject) ?? 0) + amount);
+    incoming.set(object, (incoming.get(object) ?? 0) + amount);
   }
   for (const block of plan.create ?? []) {
-    if (created.has(block.id)) {
-      throw Error('duplicate new Block');
-    }
     const node = store.createDetachedBlock(block);
-    if (
-      node.def.capabilities.includes('owner.root') ||
-      node.marks ||
-      (node.text !== undefined && !node.text.isWellFormed())
-    ) {
-      throw Error('invalid new Block');
+    if (created.has(node.ref.id) || node.def.capabilities.includes('owner.root')) {
+      throw Error('invalid or duplicate new Block');
     }
-    created.set(block.id, node);
+    created.set(node.ref.id, node);
     stageWritableLinks(node);
   }
   // Clone each touched role array once. Undo retains the original array and
@@ -131,7 +119,7 @@ export function prepareOwnershipAssembly(
       throw Error('fixed structural boundary');
     }
     const links = stageWritableLinks(parent);
-    if (!links.outgoing.has(role) || links.outgoing.get(role) === parent.outgoing.get(role)) {
+    if (!links.outgoing.has(role) || links.outgoing.get(role) === parent.links.outgoing.get(role)) {
       links.outgoing.set(role, [...(links.outgoing.get(role) ?? [])]);
     }
     return links.outgoing.get(role)!;
@@ -139,21 +127,19 @@ export function prepareOwnershipAssembly(
   /** Remove the child’s current staged ownership, adjusting both endpoint counts. Return its prior slot for reversal, or undefined for a new unattached child. */
   function detachFromParent(node: GraphNode) {
     const links = stageWritableLinks(node);
-    const parent = links.parent;
-    if (!parent) {
+    const membership = links.membership;
+    if (!membership) {
       return;
     }
-    const role = links.parentRole!;
+    const { parent, role } = membership;
     const list = stageWritableChildSequence(parent, role);
     const index = list.indexOf(node.ref);
     if (index < 0) {
       throw Error('inconsistent ownership');
     }
     list.splice(index, 1);
-    adjustRoleCount(parent, node, role, 'subject', -1);
-    adjustRoleCount(node, parent, role, 'object', -1);
-    links.parent = undefined;
-    links.parentRole = undefined;
+    adjustOwnedEdgeCounts(parent, role, node, -1);
+    links.membership = undefined;
     return { parent: parent.ref, role, index };
   }
   // Each index addresses the staged sequence after detaching this child,
@@ -171,15 +157,15 @@ export function prepareOwnershipAssembly(
       throw Error('invalid placement index');
     }
     list.splice(index, 0, child.ref);
-    adjustRoleCount(parent, child, role, 'subject', 1);
-    adjustRoleCount(child, parent, role, 'object', 1);
-    Object.assign(stageWritableLinks(child), { parent, parentRole: role });
+    adjustOwnedEdgeCounts(parent, role, child, 1);
+    stageWritableLinks(child).membership = { parent, role };
     changes.set(child, { from, to: { parent: parent.ref, role, index } });
   }
   for (const id of plan.retire ?? []) {
     const node = resolveStagedOrLiveBlock(id);
-    if (changes.has(node) || node.editor || !readStagedOrLiveLinks(node).parent) {
-      throw Error('only emptied compositions can retire');
+    if (node === truncatedBlock) throw Error('cannot truncate and retire the same Block');
+    if (changes.has(node) || !readStagedOrLiveLinks(node).membership) {
+      throw Error('only attached, unplaced Blocks can retire');
     }
     const from = detachFromParent(node);
     if ([...readStagedOrLiveLinks(node).counts.values()].some(Boolean)) {
@@ -192,7 +178,7 @@ export function prepareOwnershipAssembly(
     if (retired.has(node)) {
       continue;
     }
-    if (node.def.capabilities.includes('owner.root') === Boolean(links.parent)) {
+    if (node.def.capabilities.includes('owner.root') === Boolean(links.membership)) {
       throw Error('invalid ownership root');
     }
     for (const roleRule of node.def.roles) {
@@ -205,7 +191,7 @@ export function prepareOwnershipAssembly(
     for (
       let ancestor: GraphNode | undefined = node;
       ancestor;
-      ancestor = readStagedOrLiveLinks(ancestor).parent
+      ancestor = readStagedOrLiveLinks(ancestor).membership?.parent
     ) {
       if (seen.has(ancestor)) {
         throw Error('cyclic placement');
@@ -234,7 +220,7 @@ export function prepareOwnershipAssembly(
     created,
     retired,
     affected,
-    store.setBlockActive,
+    store.lifetime,
     store.countListenerFailure,
   );
 }
@@ -248,7 +234,7 @@ function createAssemblyReplay(
   created: Map<string, GraphNode>,
   retired: Set<GraphNode>,
   affected: Map<GraphNode, Set<string>>,
-  setBlockActive: AssemblyMembershipStore['setBlockActive'],
+  lifetime: MembershipLifetime,
   countListenerFailure: AssemblyMembershipStore['countListenerFailure'],
 ): RelationshipEdit {
   let forward = true;
@@ -256,23 +242,26 @@ function createAssemblyReplay(
   function installMemberships(direction: 'forward' | 'reverse') {
     forward = direction === 'forward';
     for (const [node, images] of memberships) {
-      Object.assign(node, forward ? images.proposed : images.original);
+      node.links = forward ? images.proposed : images.original;
     }
     for (const node of created.values()) {
-      setBlockActive(node, forward);
+      lifetime.setBlockActive(node, forward);
     }
     for (const node of retired) {
-      setBlockActive(node, !forward);
+      lifetime.setBlockActive(node, !forward);
     }
   }
-  return {
+  const edit: RelationshipEdit = {
     installMembershipChange: () => installMemberships('forward'),
     restorePreviousMembership: () => installMemberships('reverse'),
-    /** Stamp touched relationships, then notify active old and new parents in separate release and mount passes at this revision. */
-    notifyRelationshipListeners(revision) {
+    /** Establish all touched revisions before the earliest Block, graph or owner observer. */
+    establishRelationshipRevision(revision) {
       for (const node of memberships.keys()) {
         node.relationshipRevision = revision;
       }
+    },
+    /** Deliver to active old and new parents in separate release and mount passes. */
+    notifyRelationshipListeners(revision) {
       // Every old parent must relinquish its occurrence before a new parent
       // tries to mount the same Block, in either replay direction.
       for (const phase of ['release', 'mount'] as const) {
@@ -289,4 +278,17 @@ function createAssemblyReplay(
       }
     },
   };
+  // A pure placement never crosses active membership, so it creates no
+  // terminal-release obligation when the journal later discards its redo branch.
+  if (created.size || retired.size) {
+    edit.retainForHistory = () => {
+      for (const node of created.values()) node.membershipHolds++;
+      for (const node of retired) node.membershipHolds++;
+    };
+    edit.releaseFromHistory = () => {
+      for (const node of created.values()) lifetime.releaseMembershipHold(node);
+      for (const node of retired) lifetime.releaseMembershipHold(node);
+    };
+  }
+  return edit;
 }
