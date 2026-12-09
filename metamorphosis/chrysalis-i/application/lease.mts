@@ -31,16 +31,9 @@ export function createResidentLease(
   const runtime = resident.runtime;
   // Callbacks owned by this lease, removed on explicit release or drained by close.
   const leaseCleanups = new Set<() => void>();
-  // One restricted port per Block ID. A re-created editor with the same ID replaces the entry.
-  const editorViews = new Map<
-    string,
-    {
-      /** Semantic editor identity checked before a cached actor view is reused. */
-      source: Editor;
-      /** Restricted editor exposed to this lease and revoked on its release. */
-      view: Editor;
-    }
-  >();
+  // Source identity owns wrapper reuse. A cache entry alone cannot keep a permanently
+  // retired editor and its captured command context alive until this client closes.
+  let editorViews = new WeakMap<Editor, Editor>();
   const root = Object.freeze({ owner: resident.owner, id: resident.root });
   let live = true;
   /** Return this load's original text suggestion while its source is active. A structural
