@@ -12,9 +12,9 @@ import type { Properties } from './properties.ts';
 
 /** One bound editor’s authority. Retirement disables the view while structural history may still hold its state. */
 export interface TextState {
-  /** Whether the editor participates in the live graph. Structural retirement disables it; replay
-   * can restore the same editor. */
-  active: boolean;
+  /** Active membership permits reads and writes. History can restore a retained state.
+   * Closed means the final retention claim or owner ended and its dependants were released. */
+  lifetime: 'active' | 'retained' | 'closed';
   /** Last installed text or Property revision, or the admitted durable value. Untouched new text has no value. */
   contentRevision?: number;
   /** Owner-field subscriptions made through this editor. Terminal retirement withdraws them with their close hooks. */
@@ -57,8 +57,18 @@ export interface BlockEdit {
 }
 /** Pure relationship edits have no arbitrary Block context. A mixed edit names the actual truncated Block. */
 export type Edit =
-  | { readonly text: BlockEdit; readonly relationship?: RelationshipEdit }
-  | { readonly text?: undefined; readonly relationship: RelationshipEdit };
+  | {
+      /** The affected editor and its accepted local mutations. */
+      readonly text: BlockEdit;
+      /** Present when structural assembly truncates this Block in the same revision. */
+      readonly relationship?: RelationshipEdit;
+    }
+  | {
+      /** A topology-only edit has no text target or Block delivery. */
+      readonly text?: undefined;
+      /** Validated graph changes retained for forward and reverse replay. */
+      readonly relationship: RelationshipEdit;
+    };
 /** History keeps content tokens on either side of the edit and optional occurrence-specific selection history. */
 export type Entry = Edit & {
   /** Content token restored by undoing this entry, used to compare with the acknowledged save

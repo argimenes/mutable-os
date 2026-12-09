@@ -288,3 +288,18 @@ test('one local edit and owner replay have constant measured work across unrelat
   }
   assert.deepEqual(run(500), local);
 });
+
+test('owner eligibility counts each channel when it takes its delivery snapshot', () => {
+  const { runtime, editor, owner } = openDocument();
+  const events = [];
+  owner.subscribeOwner('revision', () => {
+    events.push('revision');
+    owner.subscribeOwner('dirty', (metadata) => events.push(metadata.dirty));
+  });
+  editor.dispatch({ kind: 'replace', start: 0, end: 0, text: '!' }, 0);
+  owner.history.checkpoint()();
+  assert.deepEqual(events, ['revision', true, false]);
+  assert.equal(runtime.diagnostics().eligibleOwnerListeners, 3);
+  assert.equal(runtime.diagnostics().ownerDeliveries, 3);
+  runtime.dispose();
+});

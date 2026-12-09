@@ -28,6 +28,7 @@ import type {
   PropertyChange,
   Ref,
   Registry,
+  RuntimeAdmissionBaseline,
   Splice,
   Work,
 } from '../sdk.ts';
@@ -46,16 +47,6 @@ import {
 } from './document-edit.ts';
 export type { RelationshipEdit } from './document-edit.ts';
 
-/** Initial owner state supplied when the graph creates its writer. */
-export interface WriterBaseline {
-  /** Initial publication revision. Omission starts at zero. A restored value must be a nonnegative safe integer. */
-  revision?: number;
-  /** True when the starting content already owes a save. Omission establishes the starting content as saved. */
-  unsaved?: boolean;
-  /** Positive undo-entry ceiling. Setting it also enables the retained payload budgets. Omission leaves history unbounded. */
-  historyLimit?: number;
-}
-
 interface TextTruncation {
   /** Bound editor supplying the text that is shortened as part of the ownership transaction. */
   editor: Editor;
@@ -71,6 +62,13 @@ interface PlannedTextEdit {
   };
   /** Single-use buffer action that makes the described replacement visible to the writer. */
   prepared: ReturnType<TextBuffer['prepareTextReplacement']>;
+}
+
+/** Check a retained handle at the point of use. Only history can restore a temporarily
+ * inactive Block. Terminal release keeps its handle revoked even if callers retain it. */
+function requireActiveTextState(state: TextState) {
+  if (state.lifetime === 'closed') throw Error('Permanently retired Text Block');
+  if (state.lifetime === 'retained') throw Error('Retired Text Block');
 }
 
 /** Admit mutations for all text ports of one Document and issue one coherent
@@ -151,7 +149,12 @@ export class DocumentWriter {
   /** Public owner port, stable through all changes in Block membership. */
   readonly authority: DocumentAuthority;
   /** Admit the initial publication revision and history policy. Counters are borrowed from the runtime. A restored unsaved owner starts with a distinct saved token. */
-  constructor(registry: Registry, work: Work, detail: Diagnostics, baseline: WriterBaseline) {
+  constructor(
+    registry: Registry,
+    work: Work,
+    detail: Diagnostics,
+    baseline: RuntimeAdmissionBaseline,
+  ) {
     this.#journal = new HistoryJournal(detail, baseline.historyLimit);
     this.#revision = baseline.revision ?? 0;
     if (!Number.isSafeInteger(this.#revision) || this.#revision < 0) {
@@ -239,6 +242,7 @@ export class DocumentWriter {
   }
   /** Deliver the current revision and dirty bit on a save transition without issuing a content revision. */
   #notifyDirtyStateListeners() {
+    this.#detail.eligibleOwnerListeners += this.#meta.dirty.size;
     this.#meta.dirty.notifyEligibleListeners(
       Object.freeze({ revision: this.#revision, dirty: this.#hasUnsavedChanges() }),
       () => {
@@ -257,7 +261,7 @@ export class DocumentWriter {
     contentRevision?: number,
   ): Editor {
     const state: TextState = {
-      active: true,
+      lifetime: 'active',
       ownerSubscriptions: new Set(),
       contentRevision,
       ref,
@@ -295,9 +299,7 @@ export class DocumentWriter {
     /** Reject both a disposed owner and a structurally retired editor. Undo can reactivate the latter. */
     function requireActiveBlock() {
       owner.assertReadable();
-      if (!state.active) {
-        throw Error('Retired Text Block');
-      }
+      requireActiveTextState(state);
     }
     const editor = Object.freeze<Editor>({
       target: ref,
@@ -406,7 +408,8 @@ export class DocumentWriter {
   /** Switch a bound editor between live membership and history retention without changing its object identity. */
   setEditorActive(editor: Editor, active: boolean) {
     const state = this.#byEditor.get(editor)!;
-    state.active = active;
+    if (state.lifetime === 'closed') throw Error('Cannot restore permanently retired Text Block');
+    state.lifetime = active ? 'active' : 'retained';
   }
   /** Return the authoritative last content change without subscribing to publication. */
   getEditorRevision(editor: Editor) {
@@ -416,13 +419,13 @@ export class DocumentWriter {
   /** A structural history entry released its last claim on an inactive editor. */
   closeInactiveEditor(editor: Editor) {
     const state = this.#byEditor.get(editor);
-    if (state && !state.active) this.#closeBlockState(state);
+    if (state?.lifetime === 'retained') this.#closeBlockState(state);
   }
 
   /** Detach before running close hooks so reentrant release is idempotent. */
   #closeBlockState(state: TextState) {
     if (!this.#states.delete(state)) return;
-    state.active = false;
+    state.lifetime = 'closed';
     state.listeners.withdrawAndCloseListeners(() => {
       this.#work.listenerFailures++;
     });
@@ -457,7 +460,7 @@ export class DocumentWriter {
     origin?: EditOrigin,
   ) {
     return this.#atRevision(expectedRevision, () => {
-      if (!state.active) throw Error('Retired Text Block');
+      requireActiveTextState(state);
       const request = { ...command };
       const captured = this.#captureOrigin(origin);
       if (request.kind === 'undo' || request.kind === 'redo') {
@@ -517,7 +520,7 @@ export class DocumentWriter {
       let textEdit;
       if (truncate) {
         const source = this.#byEditor.get(truncate.editor);
-        if (!source?.active) {
+        if (source?.lifetime !== 'active') {
           throw Error('foreign text target');
         }
         const end = source.buffer.scalarLength;
@@ -732,8 +735,7 @@ export class DocumentWriter {
       );
     }
     edit.relationship?.notifyRelationshipListeners(revision);
-    this.#detail.eligibleOwnerListeners +=
-      this.#meta.revision.size + (metadata.dirty !== wasDirty ? this.#meta.dirty.size : 0);
+    this.#detail.eligibleOwnerListeners += this.#meta.revision.size;
     this.#meta.revision.notifyEligibleListeners(
       metadata,
       () => {
@@ -742,6 +744,7 @@ export class DocumentWriter {
       countListenerFailure,
     );
     if (metadata.dirty !== wasDirty) {
+      this.#detail.eligibleOwnerListeners += this.#meta.dirty.size;
       this.#meta.dirty.notifyEligibleListeners(
         metadata,
         () => {
