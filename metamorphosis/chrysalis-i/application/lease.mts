@@ -457,7 +457,8 @@ export function createResidentLease(
       if (!live) {
         return;
       }
-      if (residency.isFinalClient() && resident.authority.dirty && !discard) {
+      // Explicit discard must also release a sealed owner whose dirty state is unreadable.
+      if (!discard && residency.isFinalClient() && resident.authority.dirty) {
         throw refusal('dirty', 'Save or explicitly discard the last dirty Document');
       }
       live = false;

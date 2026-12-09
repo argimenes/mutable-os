@@ -374,3 +374,40 @@ test('a misregistered primitive cannot use a restricted Editor method to save', 
   assert(lease.dirty);
   lease.close({ discard: true });
 });
+
+test('an installation fault preserves the stored image and explicitly discarding the final lease permits recovery', async () => {
+  // Deliberately break one private installation boundary after the buffer accepted its
+  // change. The remaining operations and observations use only the public application API.
+  const { Properties } = await import('../core/properties.ts');
+  const { resolver, storage } = createFixture();
+  const lease = await resolver.create('recovery.ink', { text: 'checkpoint' });
+  await lease.save();
+  const durable = await storage.read('recovery.ink');
+  const epoch = lease.epoch;
+  const source = lease.editor(lease.first);
+  let notifications = 0;
+  lease.subscribeOwner('revision', () => notifications++);
+  const original = Properties.prototype.installPropertyChanges;
+  Properties.prototype.installPropertyChanges = () => {
+    throw Error('index fault');
+  };
+  try {
+    assert.throws(
+      () => source.dispatch({ kind: 'replace', start: 0, end: 1, text: 'X' }, 0),
+      (e) => e.code === 'installation-failed' && e.cause?.message === 'index fault',
+    );
+  } finally {
+    Properties.prototype.installPropertyChanges = original;
+  }
+  assert.equal(notifications, 0);
+  assert.throws(
+    () => lease.save(),
+    (e) => e.code === 'installation-failed',
+  );
+  assert.deepEqual(await storage.read('recovery.ink'), durable);
+  lease.close({ discard: true });
+  const reopened = await resolver.open('recovery.ink');
+  assert.notEqual(reopened.epoch, epoch);
+  assert.equal(reopened.editor(reopened.first).read(), 'checkpoint');
+  reopened.close();
+});
