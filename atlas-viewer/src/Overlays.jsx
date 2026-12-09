@@ -4,14 +4,18 @@
  * A popover reads rendered Markdown locally or requests a bounded source excerpt for a cited file.
  *
  * Glossary
- * Finder — The search dialog that ranks catalogue documents and resolves matches to navigation targets.
- * Anchor — A named destination inside a document, such as a heading ID or an explicit reference marker.
- * Cited source — A repository path linked by a catalogue document, inspected through the local source API.
+ * [Finder](../../metamorphosis/ontology/glossary.md#term-finder) — The search dialog that ranks catalogue documents and resolves matches to navigation targets.
+ * [Anchor](../../metamorphosis/ontology/glossary.md#term-document-link-anchor) — A named destination inside a document, such as a heading ID or an explicit reference marker.
+ * [Cited source](../../metamorphosis/ontology/glossary.md#term-cited-source) — A repository path linked by a catalogue document, inspected through the local source API.
  */
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowDownLeft, ArrowUpRight, Columns2, FileText, Search, X } from 'lucide-react';
-import { fetchSource } from './Reader';
-import { groupFor, sourceLabel, titleOf } from './model';
+import { fetchSource as fetchCitedSource } from './Reader';
+import {
+  groupFor as getCollectionPresentation,
+  sourceLabel as getSourceRepositoryLabel,
+  titleOf as resolveTargetTitle,
+} from './model';
 /**
  * Choose a target and an excerpt inside an already-ranked document.
  * Prefer an explicit anchor, then a title match, then the heading preceding the matching body line.
@@ -44,14 +48,14 @@ function describeSearchHit(doc, query) {
     const precedingHeading = doc.headings.filter((heading) => heading.line <= matchedLine).at(-1);
     anchor = titleMatches ? '' : precedingHeading?.anchor;
   }
-  const clean = (line) =>
+  const extractPlainExcerpt = (line) =>
     (line || '')
       .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
       .replace(/<a [^>]+><\/a>|[*|#]/g, '')
       .trim();
-  let excerpt = clean(lines[matchedLine]);
+  let excerpt = extractPlainExcerpt(lines[matchedLine]);
   if (!excerpt && matchedLine >= 0) {
-    excerpt = clean(lines.slice(matchedLine + 1).find((l) => l.trim()));
+    excerpt = extractPlainExcerpt(lines.slice(matchedLine + 1).find((l) => l.trim()));
   }
   // The popover reserves a short prefix before the first match within its 155-unit excerpt.
   const firstMatch = excerpt.toLowerCase().indexOf(words[0]);
@@ -98,7 +102,7 @@ export function Finder({ docs, index, onOpen, onClose }) {
   /**
    * Close the search dialog and route to the hit’s document and optional heading.
    */
-  function choose(hit) {
+  function openFinderHit(hit) {
     if (hit) {
       onClose();
       onOpen({
@@ -139,7 +143,7 @@ export function Finder({ docs, index, onOpen, onClose }) {
                 );
               }
               if (e.key === 'Enter') {
-                choose(results[cursor]);
+                openFinderHit(results[cursor]);
               }
             }}
           />
@@ -155,11 +159,11 @@ export function Finder({ docs, index, onOpen, onClose }) {
               <button
                 key={d.id}
                 className={i === cursor ? 'current' : ''}
-                onClick={() => choose(hit)}
+                onClick={() => openFinderHit(hit)}
               >
                 <FileText size={16} />
                 <span>
-                  <small>{groupFor(d.collection)[0]}</small>
+                  <small>{getCollectionPresentation(d.collection)[0]}</small>
                   <strong>{d.title}</strong>
                   {sample && <p>{sample}</p>}
                 </span>
@@ -199,7 +203,7 @@ export function Preview({ preview, byId, onOpen, hold, onHide }) {
         doc.summary;
       setContent(excerpt.trim().slice(0, 420));
     } else {
-      fetchSource(id, abort.signal, line || 1)
+      fetchCitedSource(id, abort.signal, line || 1)
         .then((result) =>
           setContent(
             result.text !== undefined
@@ -233,10 +237,10 @@ export function Preview({ preview, byId, onOpen, hold, onHide }) {
       }}
     >
       <small>
-        {doc ? groupFor(doc.collection)[0] : sourceLabel(id)}
+        {doc ? getCollectionPresentation(doc.collection)[0] : getSourceRepositoryLabel(id)}
         {line ? ' · Line ' + line : ''}
       </small>
-      <h3>{titleOf(id, byId)}</h3>
+      <h3>{resolveTargetTitle(id, byId)}</h3>
       {doc ? <p>{content}</p> : <pre>{content || 'Loading…'}</pre>}
       <footer>
         <button onClick={() => onOpen(preview.target)}>

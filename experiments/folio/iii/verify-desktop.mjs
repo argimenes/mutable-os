@@ -3,9 +3,9 @@
  * Verify source import, explicit native save, close handling and vault identity on a Cavern switch.
  *
  * Glossary
- * Cavern identity — The identifier that scopes managed asset references and the active vault session.
- * Vault — The filesystem collection in which the native store opens and explicitly saves documents.
- * Native .ink file — A serialized Mutable document containing canonical blocks and their placements.
+ * [Cavern identity](../../../metamorphosis/ontology/glossary.md#term-cavern-identity) — The identifier that scopes managed asset references and the active vault session.
+ * [Vault](../../../metamorphosis/ontology/glossary.md#concept-vault) — The filesystem collection in which the native store opens and explicitly saves documents.
+ * [Native .ink file](../../../metamorphosis/ontology/glossary.md#term-native-ink-file) — A serialized Mutable document containing canonical blocks and their placements.
  */
 import assert from 'node:assert/strict';
 import { mkdtemp, mkdir, readFile, readdir, rm } from 'node:fs/promises';
@@ -56,7 +56,7 @@ try {
   await vite.listen();
   const origin = 'http://127.0.0.1:' + vite.httpServer.address().port;
   /** Select or create the fixture Cavern through the live host. Return the admitted identity used to check the managed source after Save. */
-  const establish = async (folder) => {
+  const openAndSelectStudyCavern = async (folder) => {
     const r = await fetch(origin + '/api/cavern/establish', {
       method: 'POST',
       headers: {
@@ -72,7 +72,7 @@ try {
     assert.ok(value.Success, value.Error);
     return value.Data.current;
   };
-  const selected = await establish(vault);
+  const selected = await openAndSelectStudyCavern(vault);
   browser = await chromium.launch({
     channel: 'chrome',
   });
@@ -201,7 +201,7 @@ try {
     ),
   );
   const other = path.join(temp, 'Second');
-  await establish(other);
+  await openAndSelectStudyCavern(other);
   const stale = await page.evaluate(
     async () =>
       (

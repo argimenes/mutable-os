@@ -4,21 +4,29 @@
  * Diagram rendering, source reads and syntax colouring can finish after navigation, so their results are scoped to the effect that requested them.
  *
  * Glossary
- * Pane — One independently selected and scrolled set of tabs in the Atlas browser.
- * Anchor — A named destination inside a document, such as a heading ID or an explicit reference marker.
- * Cited source — A repository path linked by a catalogue document, inspected through the local source API.
- * Route — The file, optional anchor and optional one-based line interval encoded in the browser hash.
+ * [Pane](../../metamorphosis/ontology/glossary.md#term-atlas-pane) — One independently selected and scrolled set of tabs in the Atlas browser.
+ * [Anchor](../../metamorphosis/ontology/glossary.md#term-document-link-anchor) — A named destination inside a document, such as a heading ID or an explicit reference marker.
+ * [Cited source](../../metamorphosis/ontology/glossary.md#term-cited-source) — A repository path linked by a catalogue document, inspected through the local source API.
+ * [Route](../../metamorphosis/ontology/glossary.md#term-route) — The file, optional anchor and optional one-based line interval encoded in the browser hash.
  */
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { AlignLeft, ArrowUpRight, Braces, FileCode2, ListTree, Pin } from 'lucide-react';
-import { basename, deepLink, groupFor, loadSaved, save, sourceLabel, targetOf } from './model';
+import {
+  basename,
+  deepLink as encodeTargetHash,
+  groupFor as getCollectionPresentation,
+  loadSaved as readBrowserPreference,
+  save as persistBrowserPreference,
+  sourceLabel as getSourceRepositoryLabel,
+  targetOf as readCitationTarget,
+} from './model';
 let mermaidLoadPromise;
 let diagramSequence = 0;
 /**
  * Load the bundled diagram renderer once per page.
  * Reset the shared promise after a script-load failure so another document can retry.
  */
-function getMermaid() {
+function loadOrReuseMermaidRenderer() {
   if (!mermaidLoadPromise) {
     mermaidLoadPromise = new Promise((resolve, reject) => {
       const tag = document.createElement('script');
@@ -45,7 +53,7 @@ function getMermaid() {
 /**
  * Look up an escaped document heading, explicit Atlas anchor or one-based source line within this pane.
  */
-function findAnchor(root, anchor) {
+function findPaneAnchor(root, anchor) {
   if (!anchor) {
     return;
   }
@@ -58,11 +66,11 @@ function findAnchor(root, anchor) {
  * An optional one-based preview line requests a bounded excerpt.
  * Forward the caller’s cancellation signal.
  */
-export async function fetchSource(id, signal, previewLine) {
+async function fetchCitedSource(repositoryPath, signal, previewLineNumber) {
   const response = await fetch(
     '/api/source?file=' +
-      encodeURIComponent(id) +
-      (previewLine ? '&previewLine=' + previewLine : ''),
+      encodeURIComponent(repositoryPath) +
+      (previewLineNumber ? '&previewLine=' + previewLineNumber : ''),
     {
       signal,
     },
@@ -86,7 +94,7 @@ function useReadingPosition(ref, target, pane, ready) {
       return;
     }
     const key = 'reading:' + pane + ':' + target.id;
-    const initial = loadSaved(key, {
+    const initial = readBrowserPreference(key, {
       top: 0,
     });
     let userMoved = false;
@@ -100,7 +108,7 @@ function useReadingPosition(ref, target, pane, ready) {
         return;
       }
       const explicit = target.line ? 'L' + target.line : target.anchor;
-      const dest = findAnchor(node, explicit || initial.anchor);
+      const dest = findPaneAnchor(node, explicit || initial.anchor);
       if (dest) {
         const top =
           node.scrollTop + dest.getBoundingClientRect().top - node.getBoundingClientRect().top;
@@ -121,7 +129,7 @@ function useReadingPosition(ref, target, pane, ready) {
         }
         marker = h;
       }
-      save(key, {
+      persistBrowserPreference(key, {
         top: node.scrollTop,
         anchor: marker?.id,
         offset: marker ? top - marker.getBoundingClientRect().top : 0,
@@ -202,7 +210,7 @@ export function DocumentReader({ doc, target, pane, onOpen, onPreview, onHide, p
         const details = figure.querySelector('details');
         const output = figure.querySelector('.diagram-output');
         try {
-          const mermaid = await getMermaid();
+          const mermaid = await loadOrReuseMermaidRenderer();
           if (!live) {
             return;
           }
@@ -236,7 +244,7 @@ export function DocumentReader({ doc, target, pane, onOpen, onPreview, onHide, p
    * Open an ordinary citation within this pane, preview on hover or focus, and allow Alt+Enter to open beside it.
    * Leave modified browser clicks to the browser.
    */
-  function linkEvent(e) {
+  function handleCitationInteraction(e) {
     const link = e.target.closest?.('a[data-file]');
     if (!link) {
       return;
@@ -245,7 +253,7 @@ export function DocumentReader({ doc, target, pane, onOpen, onPreview, onHide, p
       if (e.altKey && e.key === 'Enter') {
         e.preventDefault();
         onHide(true);
-        onOpen(targetOf(link), true);
+        onOpen(readCitationTarget(link), true);
       }
       return;
     }
@@ -255,9 +263,9 @@ export function DocumentReader({ doc, target, pane, onOpen, onPreview, onHide, p
       }
       e.preventDefault();
       onHide(true);
-      onOpen(targetOf(link));
+      onOpen(readCitationTarget(link));
     } else {
-      onPreview(link, targetOf(link));
+      onPreview(link, readCitationTarget(link));
     }
   }
   const meta = Object.entries(doc.metadata);
@@ -273,7 +281,7 @@ export function DocumentReader({ doc, target, pane, onOpen, onPreview, onHide, p
       <div className="reader-tools">
         <span>
           <AlignLeft size={14} />
-          {groupFor(doc.collection)[0]}
+          {getCollectionPresentation(doc.collection)[0]}
         </span>
         <button
           className="pin-action"
@@ -326,10 +334,10 @@ export function DocumentReader({ doc, target, pane, onOpen, onPreview, onHide, p
           className="markdown"
           ref={article}
           dangerouslySetInnerHTML={markup}
-          onClick={linkEvent}
-          onKeyDown={linkEvent}
-          onMouseOver={linkEvent}
-          onFocus={linkEvent}
+          onClick={handleCitationInteraction}
+          onKeyDown={handleCitationInteraction}
+          onMouseOver={handleCitationInteraction}
+          onFocus={handleCitationInteraction}
           onMouseOut={(e) => {
             if (e.target.closest('a[data-file]') !== e.relatedTarget?.closest?.('a[data-file]')) {
               onHide();
@@ -352,7 +360,7 @@ export function SourceReader({ target, pane, onOpen }) {
   useEffect(() => {
     const abort = new AbortController();
     setState({});
-    fetchSource(target.id, abort.signal)
+    fetchCitedSource(target.id, abort.signal)
       .then((result) =>
         setState({
           result,
@@ -376,8 +384,8 @@ export function SourceReader({ target, pane, onOpen }) {
     // Cap optional colouring work by UTF-16 input length. Plain rendering stays available above this policy limit.
     if (state.result?.text && state.result.text.length < 350000) {
       import('./highlight')
-        .then((m) => {
-          const result = m.highlightLines(target.id, state.result.text);
+        .then(({ highlightLines: highlightSourceByLine }) => {
+          const result = highlightSourceByLine(target.id, state.result.text);
           if (active) {
             setHighlight(result);
           }
@@ -393,7 +401,7 @@ export function SourceReader({ target, pane, onOpen }) {
       <div className="reader-tools">
         <span>
           <FileCode2 size={15} />
-          {sourceLabel(target.id)} / Source
+          {getSourceRepositoryLabel(target.id)} / Source
         </span>
         {lines.length > 0 && (
           <form
@@ -459,7 +467,7 @@ export function SourceReader({ target, pane, onOpen }) {
                 }
               >
                 <a
-                  href={deepLink({
+                  href={encodeTargetHash({
                     id: target.id,
                     line: i + 1,
                   })}
@@ -490,3 +498,6 @@ export function SourceReader({ target, pane, onOpen }) {
     </>
   );
 }
+
+// Retain the established module names used by external consumers.
+export { fetchCitedSource as fetchSource };

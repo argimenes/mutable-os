@@ -4,9 +4,9 @@
  * Browser-local settings use a versioned key prefix.
  *
  * Glossary
- * Route — The file, optional anchor and optional one-based line interval encoded in the browser hash.
- * Collection — A group of documents derived from their directory under metamorphosis.
- * Catalogue — A read-only projection of the Markdown documents in the selected checkout, including their headings, links and collections.
+ * [Route](../../metamorphosis/ontology/glossary.md#term-route) — The file, optional anchor and optional one-based line interval encoded in the browser hash.
+ * [Collection](../../metamorphosis/ontology/glossary.md#term-collection) — A group of documents derived from their directory under metamorphosis.
+ * [Catalogue](../../metamorphosis/ontology/glossary.md#term-catalogue) — A read-only projection of the Markdown documents in the selected checkout, including their headings, links and collections.
  */
 import {
   BookMarked,
@@ -42,7 +42,7 @@ export const groups = {
   verification: ['Verification', ScanLine, '#648553', 'Workloads, traces and verification plans.'],
   workspace: ['Workspace', Layers3, '#6d7973', 'Project entry points and working conventions.'],
 };
-export const groupFor = (key) => groups[key] || [key, BookMarked, '#667670', ''];
+const getCollectionPresentation = (key) => groups[key] || [key, BookMarked, '#667670', ''];
 export const views = {
   overview: 'Overview',
   board: 'Reading board',
@@ -66,16 +66,18 @@ export const basename = (id) => id?.split('/').pop() || '';
 /**
  * Resolve a built-in view, collection or document target to its display name, falling back to the filename for linked sources.
  */
-export function titleOf(id, byId) {
+function resolveTargetTitle(id, byId) {
   return (
     views[id] ||
-    (id?.startsWith('group:') ? groupFor(id.slice(6))[0] : byId.get(id)?.title || basename(id))
+    (id?.startsWith('group:')
+      ? getCollectionPresentation(id.slice(6))[0]
+      : byId.get(id)?.title || basename(id))
   );
 }
 /**
  * Encode a target in the location hash, omitting absent anchors and line bounds.
  */
-export function deepLink(target) {
+function encodeTargetHash(target) {
   const routeParameters = new URLSearchParams({
     file: target.id,
   });
@@ -94,11 +96,15 @@ export function deepLink(target) {
  * Reconstruct a navigation target from attributes written by the catalogue link renderer.
  * Zero denotes an unspecified source line.
  */
-export function targetOf(link) {
+function readCitationTarget(link) {
   return {
+    /** Repository-relative file identity written by the catalogue renderer. */
     id: link.dataset.file,
+    /** HTML fragment id; empty string when the citation has no anchor. */
     anchor: link.dataset.fragment || '',
+    /** One-based first cited source line; zero means unspecified. */
     line: Number(link.dataset.line) || 0,
+    /** One-based inclusive last cited source line; zero means unspecified. */
     end: Number(link.dataset.end) || 0,
   };
 }
@@ -106,7 +112,7 @@ export function targetOf(link) {
  * Decode a browser-local preference.
  * Unavailable storage, invalid JSON and null all return the caller’s fallback.
  */
-export function loadSaved(key, fallback) {
+function readBrowserPreference(key, fallback) {
   try {
     return JSON.parse(localStorage.getItem('atlas-v1:' + key)) ?? fallback;
   } catch {
@@ -117,7 +123,7 @@ export function loadSaved(key, fallback) {
  * Persist disposable view state.
  * Browsing continues when storage is disabled or full.
  */
-export function save(key, value) {
+function persistBrowserPreference(key, value) {
   try {
     localStorage.setItem('atlas-v1:' + key, JSON.stringify(value));
   } catch {}
@@ -126,7 +132,7 @@ export function save(key, value) {
  * Build an in-memory full-text index for one catalogue.
  * Prefix matches must include all query terms; title and path boosts favor navigational searches.
  */
-export function searchIndex(docs) {
+function createCatalogueSearchIndex(docs) {
   const index = new MiniSearch({
     fields: ['title', 'path', 'text'],
     idField: 'id',
@@ -151,6 +157,18 @@ export function searchIndex(docs) {
   );
   return index;
 }
-export function sourceLabel(id) {
+function getSourceRepositoryLabel(id) {
   return id.startsWith('codex.netcore-master/') ? 'Academic Codex' : 'Mutable';
 }
+
+// Retain the established module names used by external consumers.
+export {
+  getCollectionPresentation as groupFor,
+  resolveTargetTitle as titleOf,
+  encodeTargetHash as deepLink,
+  readCitationTarget as targetOf,
+  readBrowserPreference as loadSaved,
+  persistBrowserPreference as save,
+  createCatalogueSearchIndex as searchIndex,
+  getSourceRepositoryLabel as sourceLabel,
+};

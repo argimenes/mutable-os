@@ -3,9 +3,9 @@
  * The composition leaf and Flint share publication content; the spread editor owns the two leaf placements and their bindings.
  *
  * Glossary
- * Spread — A presentation block arranging two reader leaves and their navigation bindings.
- * Leaf — One occupant of a Folio spread, showing the original or the composed publication.
- * Flint — The continuous authoring view of the canonical document used alongside the spatial reader.
+ * [Spread](../../../metamorphosis/ontology/glossary.md#term-spread) — A presentation block arranging two reader leaves and their navigation bindings.
+ * [Leaf](../../../metamorphosis/ontology/glossary.md#term-folio-leaf) — One occupant of a Folio spread, showing the original or the composed publication.
+ * [Flint](../../../metamorphosis/ontology/glossary.md#term-flint) — The continuous authoring view of the canonical document used alongside the spatial reader.
  */
 import { createSignal, For, Show } from 'solid-js';
 import { render } from 'solid-js/web';
@@ -16,7 +16,10 @@ import { ReactiveViewProvider } from '../../../src/reactive-editor/context';
 import { BlockOutlet } from '../../../src/rendering/block-outlet';
 import { nativeDocumentSession } from '../../../src/persistence/native-session';
 import { chooseEntity } from '../../../src/features/entity-references/entity-search';
-import { compositionLeaf, pdfLeaf } from './leaves';
+import {
+  compositionLeaf as createCompositionLeafComponent,
+  pdfLeaf as createPdfLeafComponent,
+} from './leaves';
 import { corpus } from '../corpus.mjs';
 import '../../../src/index.css';
 import '../../../src/demo/workspace-demo.css';
@@ -26,12 +29,12 @@ const host = document.querySelector('#folio');
 /**
  * Open the publication and its paired spread, register their leaf projections, mount the spread shell and install manual saving for the current documents.
  */
-async function start() {
+async function openAndMountSpread() {
   const started = performance.now();
   const settings = await fetch('./session.json').then((r) => r.json());
   const paper =
     corpus.find((p) => p.id === new URLSearchParams(location.search).get('paper')) ?? corpus[2];
-  const workspace = () =>
+  const createStudyWorkspaceSession = () =>
     new WorkspaceSession(
       materializeLocalWorkspace({
         type: 'workspace-block',
@@ -54,8 +57,8 @@ async function start() {
         },
       },
     );
-  const publication = workspace();
-  const layout = workspace();
+  const publication = createStudyWorkspaceSession();
+  const layout = createStudyWorkspaceSession();
   const editor = publication.editor;
   editor.setAssetContext(() => settings);
   const nativePublicationSession = nativeDocumentSession(editor);
@@ -76,21 +79,27 @@ async function start() {
   );
   const root = state.contents[byId.get(id)];
   const metrics = {
+    /** Enable collection of per-frame read and derived-summary work during the measured interval. */
     record: false,
+    /** Append the canonical content key on every recorded frame text projection; repeated keys count repeated work. */
     frameReads: [],
+    /** Navigation events delivered to a registered leaf, counted before applying page or progress. */
     received: 0,
+    /** Owned scroll progress events submitted for publication, excluding applied-scroll echoes and page changes. */
     published: 0,
+    /** Cumulative synchronous elapsed milliseconds inside received navigation handlers. */
     deliveryMs: 0,
+    /** Currently mounted leaf navigation instances; increment at mount and decrement at cleanup. */
     live: 0,
   };
   layout.editor.registry.register({
     type: 'folio/pdf-leaf',
-    view: pdfLeaf(metrics),
+    view: createPdfLeafComponent(metrics),
     capabilities: ['opaque-widget'],
   });
   layout.editor.registry.register({
     type: 'folio/composition-leaf',
-    view: compositionLeaf(
+    view: createCompositionLeafComponent(
       {
         state,
         root,
@@ -110,7 +119,7 @@ async function start() {
   /**
    * Open Flint on first use, then toggle visibility of that publication occurrence.
    */
-  async function toggle() {
+  async function toggleFlintOccurrence() {
     if (!opened) {
       await editor.commandRegistry.execute('flint.open', {
         targetKey: publication.projection.state.rootKey,
@@ -123,7 +132,7 @@ async function start() {
   /**
    * Capture the current Flint scalar selection and bind the fixture entity supplied by the study host, reporting a stale or missing selection to the view.
    */
-  function bind() {
+  function bindSelectedPassageToFixtureEntity() {
     try {
       const mount = editor.mounts.resolveElement(document.activeElement);
       const selection = mount?.handle.captureInlineSelection?.();
@@ -152,7 +161,7 @@ async function start() {
     }
   }
   const releaseGateway = editor.installGateway(document);
-  const shortcut = (e) => {
+  const handleManualSaveShortcut = (e) => {
     if (
       (e.metaKey || e.ctrlKey) &&
       e.key.toLowerCase() === 's' &&
@@ -164,14 +173,14 @@ async function start() {
       void nativeLayoutSession.save(layoutId).catch((error) => setNotice(error.message));
     }
   };
-  window.addEventListener('keydown', shortcut, true);
-  const beforeUnload = (e) => {
+  window.addEventListener('keydown', handleManualSaveShortcut, true);
+  const guardUnsavedSpread = (e) => {
     if (nativePublicationSession.isDirty(id) || nativeLayoutSession.isDirty(layoutId)) {
       e.preventDefault();
       e.returnValue = '';
     }
   };
-  window.addEventListener('beforeunload', beforeUnload);
+  window.addEventListener('beforeunload', guardUnsavedSpread);
   const beforeMount = performance.now();
   const dispose = render(
     () => (
@@ -196,11 +205,14 @@ async function start() {
             >
               Import notes
             </a>
-            <button aria-pressed={flint()} onClick={toggle}>
+            <button aria-pressed={flint()} onClick={toggleFlintOccurrence}>
               {flint() ? 'Close Flint' : 'Open Flint'}
             </button>
             <Show when={flint()}>
-              <button onPointerDown={(e) => e.preventDefault()} onClick={bind}>
+              <button
+                onPointerDown={(e) => e.preventDefault()}
+                onClick={bindSelectedPassageToFixtureEntity}
+              >
                 Bind selection to BERT
               </button>
             </Show>
@@ -240,6 +252,7 @@ async function start() {
   metrics.mountMs = performance.now() - beforeMount;
   requestAnimationFrame(() =>
     requestAnimationFrame(() => {
+      // Elapsed milliseconds from the start of opening to the reader’s scheduled ready sample.
       metrics.openMs = performance.now() - started;
     }),
   );
@@ -260,15 +273,15 @@ async function start() {
       releaseGateway();
       publication.dispose();
       layout.dispose();
-      window.removeEventListener('keydown', shortcut, true);
-      window.removeEventListener('beforeunload', beforeUnload);
+      window.removeEventListener('keydown', handleManualSaveShortcut, true);
+      window.removeEventListener('beforeunload', guardUnsavedSpread);
     },
     {
       once: true,
     },
   );
 }
-start().catch((error) => {
+openAndMountSpread().catch((error) => {
   host.textContent = 'Could not open publication. ' + error.message;
   console.error(error);
 });

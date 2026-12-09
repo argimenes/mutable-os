@@ -3,9 +3,9 @@
  * The managed window owns activation and close requests; the reader inside the iframe owns the native document and its dirty state.
  *
  * Glossary
- * Opaque widget — A mounted block whose internal input is handled by its own reader view.
- * Cavern identity — The identifier that scopes managed asset references and the active vault session.
- * Occurrence — One mounted presentation of content that can also appear in another place.
+ * [Opaque widget](../../metamorphosis/ontology/glossary.md#term-opaque-widget) — A mounted block whose internal input is handled by its own reader view.
+ * [Cavern identity](../../metamorphosis/ontology/glossary.md#term-cavern-identity) — The identifier that scopes managed asset references and the active vault session.
+ * [Occurrence](../../metamorphosis/ontology/glossary.md#term-occurrence) — One mounted presentation of content that can also appear in another place.
  */
 import { onCleanup, onMount } from 'solid-js';
 import type { CodexFeature } from '../feature-api';
@@ -22,11 +22,14 @@ export function createFolioFeature(editor: ReactiveEditor): CodexFeature {
     id: 'folio',
     activate(scope) {
       /** Mount an opaque iframe occurrence. Its managed window receives focus activation from inside the frame and asks the reader to veto closing unsaved work. Unmount releases the mount, document listeners and guard. */
-      const Reader = (props: { nodeKey: string }) => {
+      const Reader = (props: {
+        /** Mounted block occurrence key used to register the iframe with this editor. */
+        nodeKey: string;
+      }) => {
         const owner = useManagedWindowOwner();
         let readerFrame!: HTMLIFrameElement;
         let activeReaderDocument: Document | null = null;
-        const activate = () => {
+        const activateOwningWindow = () => {
           if (owner && owner.manager.registry.activeWindowId !== owner.windowId) {
             owner.manager.lifecycle.activate(owner.windowId, false);
           }
@@ -36,18 +39,22 @@ export function createFolioFeature(editor: ReactiveEditor): CodexFeature {
          * Passing null releases listeners during unmount.
          */
         function bindReaderDocument(doc: Document | null) {
-          activeReaderDocument?.removeEventListener('pointerdown', activate, true);
-          activeReaderDocument?.removeEventListener('focusin', activate, true);
+          activeReaderDocument?.removeEventListener('pointerdown', activateOwningWindow, true);
+          activeReaderDocument?.removeEventListener('focusin', activateOwningWindow, true);
           activeReaderDocument = doc;
-          activeReaderDocument?.addEventListener('pointerdown', activate, true);
-          activeReaderDocument?.addEventListener('focusin', activate, true);
+          activeReaderDocument?.addEventListener('pointerdown', activateOwningWindow, true);
+          activeReaderDocument?.addEventListener('focusin', activateOwningWindow, true);
         }
         onMount(() => {
           onCleanup(
             editor.mounts.register(props.nodeKey, {
+              /** Mounted iframe owned by this block occurrence. */
               root: readerFrame,
+              /** The host transfers keyboard focus to this frame before its inner reader receives input. */
               focusElement: readerFrame,
+              /** Keep editing gestures inside the nested browsing context. */
               inputPolicy: 'opaque-widget',
+              /** Activate browser focus without opening another reader occurrence. */
               focus: () => readerFrame.focus(),
             }),
           );

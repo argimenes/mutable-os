@@ -4,10 +4,10 @@
  * All durable ranges use scalar gaps, while DOM selection APIs address UTF-16 units.
  *
  * Glossary
- * Grapheme — A user-perceived character, possibly made of several Unicode scalars; continuation cuts must preserve it.
- * Continuation — A second or subsequent frame displaying another slice of the same canonical text block.
- * Scalar gap — A text position between Unicode scalar values. A supplementary character advances it by one.
- * UTF-16 offset — A JavaScript string or DOM text position measured in 16-bit code units. A supplementary character advances it by two.
+ * [Grapheme](../../../metamorphosis/ontology/glossary.md#term-grapheme) — A user-perceived character, possibly made of several Unicode scalars; continuation cuts must preserve it.
+ * [Continuation](../../../metamorphosis/ontology/glossary.md#term-continuation) — A second or subsequent frame displaying another slice of the same canonical text block.
+ * [Scalar gap](../../../metamorphosis/ontology/glossary.md#term-text-gap) — A text position between Unicode scalar values. A supplementary character advances it by one.
+ * [UTF-16 offset](../../../metamorphosis/ontology/glossary.md#term-utf16-unit) — A JavaScript string or DOM text position measured in 16-bit code units. A supplementary character advances it by two.
  */
 const graphemes = new Intl.Segmenter(undefined, {
   granularity: 'grapheme',
@@ -19,13 +19,13 @@ const BREAK_SEARCH_SCALARS = 32;
 /**
  * Choose a grapheme boundary near the preferred scalar cut.
  * Prefer nearby whitespace or a hyphen, then the nearest grapheme boundary.
- * Zero and an omitted end preserve their special endpoint meanings.
+ * A preferred gap of zero selects the start. Undefined selects the current scalar length of the text.
  */
-export function legalBreak(text, preferred) {
-  if (preferred === 0) {
+function findGraphemeSafePageBreak(text, preferredScalarGap) {
+  if (preferredScalarGap === 0) {
     return 0;
   }
-  if (preferred === undefined) {
+  if (preferredScalarGap === undefined) {
     return Array.from(text).length;
   }
   let scalarGap = 0;
@@ -35,16 +35,20 @@ export function legalBreak(text, preferred) {
   let graphemeDistance = Infinity;
   for (const { segment } of graphemes.segment(text)) {
     scalarGap += Array.from(segment).length;
-    const delta = Math.abs(scalarGap - preferred);
-    if (delta < graphemeDistance) {
+    const distanceInScalars = Math.abs(scalarGap - preferredScalarGap);
+    if (distanceInScalars < graphemeDistance) {
       nearestGraphemeGap = scalarGap;
-      graphemeDistance = delta;
+      graphemeDistance = distanceInScalars;
     }
-    if (delta <= BREAK_SEARCH_SCALARS && delta < breakDistance && /[\s\-\u2010]/u.test(segment)) {
+    if (
+      distanceInScalars <= BREAK_SEARCH_SCALARS &&
+      distanceInScalars < breakDistance &&
+      /[\s\-\u2010]/u.test(segment)
+    ) {
       preferredBreakGap = scalarGap;
-      breakDistance = delta;
+      breakDistance = distanceInScalars;
     }
-    if (scalarGap > preferred + BREAK_SEARCH_SCALARS) {
+    if (scalarGap > preferredScalarGap + BREAK_SEARCH_SCALARS) {
       break;
     }
   }
@@ -53,16 +57,16 @@ export function legalBreak(text, preferred) {
 /**
  * Capture one noncollapsed selection on a single sheet.
  * Check complete graphemes per frame, translate DOM offsets to block-local scalar gaps and merge adjacent slices of the same content.
- * Throw for stale frames or partial graphemes.
+ * Return undefined for an absent or collapsed selection, endpoints outside the same sheet, or no selected text fragments. A stale frame or partial grapheme throws.
  */
-export function spatialSelection(selection, editor, byId) {
+function captureCanonicalPageSelection(selection, editor, byId) {
   if (!selection?.rangeCount || selection.isCollapsed) {
     return;
   }
   const range = selection.getRangeAt(0);
-  const element = (n) => (n.nodeType === 1 ? n : n.parentElement);
-  const start = element(range.startContainer)?.closest('.folio-ink');
-  const end = element(range.endContainer)?.closest('.folio-ink');
+  const getBoundaryElement = (n) => (n.nodeType === 1 ? n : n.parentElement);
+  const start = getBoundaryElement(range.startContainer)?.closest('.folio-ink');
+  const end = getBoundaryElement(range.endContainer)?.closest('.folio-ink');
   if (!start || !end || start.closest('.folio-sheet') !== end.closest('.folio-sheet')) {
     return;
   }
@@ -72,36 +76,36 @@ export function spatialSelection(selection, editor, byId) {
       continue;
     }
     const frame = ink.closest('[data-frame]');
-    const key = byId().get(frame.dataset.frame);
-    if (!key) {
+    const frameNodeKey = byId().get(frame.dataset.frame);
+    if (!frameNodeKey) {
       throw Error('This passage is unavailable.');
     }
-    const piece = range.cloneRange();
+    const selectedFrameRange = range.cloneRange();
     if (ink !== start) {
-      piece.setStart(ink, 0);
+      selectedFrameRange.setStart(ink, 0);
     }
     if (ink !== end) {
-      piece.setEnd(ink, ink.childNodes.length);
+      selectedFrameRange.setEnd(ink, ink.childNodes.length);
     }
     const prefix = document.createRange();
     prefix.selectNodeContents(ink);
-    prefix.setEnd(piece.startContainer, piece.startOffset);
+    prefix.setEnd(selectedFrameRange.startContainer, selectedFrameRange.startOffset);
     // DOM ranges count UTF-16 units. Reject a partial grapheme before
     // projecting this mounted continuation into the canonical Block.
-    const startUnit = prefix.toString().length;
-    const endUnit = startUnit + piece.toString().length;
-    if (startUnit === endUnit) {
+    const startUtf16Offset = prefix.toString().length;
+    const endUtf16Offset = startUtf16Offset + selectedFrameRange.toString().length;
+    if (startUtf16Offset === endUtf16Offset) {
       continue;
     }
     const text = ink.textContent;
     const edges = new Set([0, text.length, ...Array.from(graphemes.segment(text), (s) => s.index)]);
-    if (!edges.has(startUnit) || !edges.has(endUnit)) {
+    if (!edges.has(startUtf16Offset) || !edges.has(endUtf16Offset)) {
       throw Error('Select complete characters.');
     }
     const frameStartScalar = Number(frame.dataset.start);
-    const startScalar = frameStartScalar + Array.from(text.slice(0, startUnit)).length;
-    const endScalar = frameStartScalar + Array.from(text.slice(0, endUnit)).length;
-    const snapshot = editor.textRanges.snapshot(key, startScalar, endScalar);
+    const startScalar = frameStartScalar + Array.from(text.slice(0, startUtf16Offset)).length;
+    const endScalar = frameStartScalar + Array.from(text.slice(0, endUtf16Offset)).length;
+    const snapshot = editor.textRanges.snapshot(frameNodeKey, startScalar, endScalar);
     const previous = fragments.at(-1);
     if (previous?.contentKey === snapshot.contentKey && previous.end === startScalar) {
       previous.end = endScalar;
@@ -111,9 +115,18 @@ export function spatialSelection(selection, editor, byId) {
   }
   return fragments.length
     ? {
+        /** Current canonical half-open scalar ranges in DOM order, with adjacent segments merged. */
         ranges: fragments,
+        /** Visible browser selection string, including text across frame boundaries. */
         text: range.toString(),
+        /** Borrowed mounted element at the selection start for positioning transient UI. */
         anchor: start,
       }
     : undefined;
 }
+
+// Retain the established module names used by external consumers.
+export {
+  findGraphemeSafePageBreak as legalBreak,
+  captureCanonicalPageSelection as spatialSelection,
+};

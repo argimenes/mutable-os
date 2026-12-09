@@ -4,10 +4,20 @@
  * samplePage is one-based and selects only the visual comparison page.
  *
  * Glossary
- * Source PDF — The exact publication bytes from which the reader’s original placement and pagination were derived.
- * SHA-256 digest — An identifier computed from exact bytes. A changed PDF or evidence file has a different identity.
- * PDF point — A page geometry unit equal to one seventy-second of an inch.
+ * [Source PDF](../../metamorphosis/ontology/glossary.md#term-source-pdf) — The exact publication bytes from which the reader’s original placement and pagination were derived.
+ * [SHA-256 digest](../../metamorphosis/ontology/glossary.md#term-digest) — An identifier computed from exact bytes. A changed PDF or evidence file has a different identity.
+ * [PDF point](../../metamorphosis/ontology/glossary.md#term-pdf-point) — A page geometry unit equal to one seventy-second of an inch.
  */
+/**
+ * @typedef {object} PinnedPaper
+ * @property {string} id Stable study key used in fixture and evidence filenames.
+ * @property {string} title Publication title recorded in the imported document.
+ * @property {string} authors Display attribution for this version of the source.
+ * @property {string} url Acquisition address for the exact PDF pinned by sha256.
+ * @property {string} sha256 Lowercase hexadecimal SHA-256 of original PDF bytes, before extraction.
+ * @property {number} samplePage One-based source page selected for the visual comparison.
+ */
+/** @type {PinnedPaper[]} */
 export const corpus = [
   {
     id: 'corner',

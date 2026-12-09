@@ -4,8 +4,8 @@
  * Mermaid is copied separately because the reader loads it only for documents with diagrams.
  *
  * Glossary
- * Trial entry — A separately loadable browser example for one of the historical or Chrysalis editor models.
- * Chunk — An emitted JavaScript module shared by browser entry points.
+ * [Trial entry](../metamorphosis/ontology/glossary.md#term-trial-entry) — A separately loadable browser example for one of the historical or Chrysalis editor models.
+ * [Chunk](../metamorphosis/ontology/glossary.md#term-chunk) — An emitted JavaScript module shared by browser entry points.
  */
 import { build } from 'esbuild';
 import { mkdir, copyFile } from 'node:fs/promises';
@@ -16,23 +16,29 @@ await mkdir('dist', {
   recursive: true,
 });
 await build({
+  /** Keys become output paths; the shell and three independent prototype pages each load their own bundle. */
   entryPoints: {
     main: 'src/main.jsx',
     'prototypes/chrysalis': 'prototypes/chrysalis.js',
     'prototypes/i1': '../metamorphosis/chrysalis-i/html/demo.ts',
     'prototypes/i1-solid': '../metamorphosis/chrysalis-i/qualification/i1c/hybrid.mjs',
   },
+  /** Resolve shared browser dependencies from the Atlas package even for sibling prototype sources. */
   nodePaths: [path.resolve('node_modules')],
   bundle: true,
   format: 'esm',
+  /** Allow ES-module entry points to share dependency chunks. */
   splitting: true,
   outdir: 'dist',
   minify: true,
+  /** Emit bundled font files as assets referenced by the generated stylesheets. */
   loader: {
     '.woff2': 'file',
     '.woff': 'file',
   },
+  /** Keep file content hashes in font URLs so changed bytes acquire distinct cache keys. */
   assetNames: 'assets/[name]-[hash]',
+  /** Keep content hashes in shared module names so companion entry points load matching code. */
   chunkNames: 'assets/[name]-[hash]',
   define: {
     'process.env.NODE_ENV': '"production"',

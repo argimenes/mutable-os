@@ -3,9 +3,9 @@
  * Reuse reviewed edition II frames for the original corpus; unseen papers go through the desktop publication parser under the same native format.
  *
  * Glossary
- * Managed asset — Bytes retained by the asset store and referenced by cavern identity and content digest.
- * Reviewed crop — The manually identified rectangle enclosing the diagram on page three of the pinned BERT paper.
- * SHA-256 digest — An identifier computed from exact bytes. A changed PDF or evidence file has a different identity.
+ * [Managed asset](../../../metamorphosis/ontology/glossary.md#term-managed-asset) — Bytes retained by the asset store and referenced by cavern identity and content digest.
+ * [Reviewed crop](../../../metamorphosis/ontology/glossary.md#term-reviewed-crop) — The manually identified rectangle enclosing the diagram on page three of the pinned BERT paper.
+ * [SHA-256 digest](../../../metamorphosis/ontology/glossary.md#term-digest) — An identifier computed from exact bytes. A changed PDF or evidence file has a different identity.
  */
 // Run from repository root. Source/derivative bytes are admitted by the ordinary managed store on first launch.
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
@@ -17,10 +17,10 @@ import { build } from 'esbuild';
 import sharp from 'sharp';
 import { LiteParse } from '@llamaindex/liteparse';
 import {
-  publicationParser,
-  extractPublication,
-  publicationDocument,
-  encodePublication,
+  publicationParser as createPublicationParser,
+  extractPublication as extractPublicationContentAndFrames,
+  publicationDocument as createPublicationDocument,
+  encodePublication as encodeAndValidatePublication,
 } from '../../../server/folio-publication.mjs';
 import { corpus } from '../corpus.mjs';
 export const here = fileURLToPath(new URL('.', import.meta.url));
@@ -65,12 +65,12 @@ const unseenPapers = [
   sha256,
   unseen: true,
 }));
-const hash = (b) => createHash('sha256').update(b).digest('hex');
+const computeSha256 = (b) => createHash('sha256').update(b).digest('hex');
 /**
  * Verify source digests, assemble one native publication per paper and write the asset manifest consumed during study-vault seeding.
  * The reviewed BERT crop is defined in 72-point PDF geometry before raster scaling.
  */
-export async function importAll() {
+async function importPublicationFixtures() {
   await Promise.all(
     [work, path.join(here, 'generated'), path.join(here, 'evidence')].map((d) =>
       mkdir(d, {
@@ -93,17 +93,17 @@ export async function importAll() {
   const { decodeBlockTree, nativeEnvelope, decodeNative, captureNative } = await import(native);
   const assetManifest = new Map();
   const results = [];
-  const parser = publicationParser();
+  const parser = createPublicationParser();
   /**
    * Record the digest, media type and relative path needed for subsequent managed-store admission.
    * Return the corresponding reference embedded in the native fixture.
    */
-  async function asset(file, type) {
-    const bytes = await readFile(file);
-    const digest = hash(bytes);
+  async function registerSourceFileInAssetManifest(sourcePath, mediaType) {
+    const bytes = await readFile(sourcePath);
+    const digest = computeSha256(bytes);
     assetManifest.set(digest, {
-      file: path.relative(base, file),
-      type,
+      file: path.relative(base, sourcePath),
+      type: mediaType,
     });
     return {
       kind: 'managed',
@@ -114,11 +114,11 @@ export async function importAll() {
   /**
    * Encode supplied image bytes as PNG in scratch storage and register the resulting digest in this run’s asset manifest.
    */
-  async function image(bytes) {
+  async function storeFigureImage(bytes) {
     const png = await sharp(bytes).png().toBuffer();
-    const file = path.join(work, hash(png) + '.png');
+    const file = path.join(work, computeSha256(png) + '.png');
     await writeFile(file, png);
-    return asset(file, 'image/png');
+    return registerSourceFileInAssetManifest(file, 'image/png');
   }
   for (const paper of [...corpus, ...unseenPapers]) {
     const source = path.join(paper.unseen ? work : path.join(base, 'sources'), paper.id + '.pdf');
@@ -127,7 +127,7 @@ export async function importAll() {
     } catch {
       execFileSync('curl', ['-fLsS', '--retry', '2', paper.url, '-o', source]);
     }
-    const original = await asset(source, 'application/pdf');
+    const original = await registerSourceFileInAssetManifest(source, 'application/pdf');
     if (original.assetId !== 'sha256:' + paper.sha256) {
       throw Error('Source changed ' + paper.id);
     }
@@ -136,7 +136,12 @@ export async function importAll() {
     let metrics = {};
     const id = 'folio-' + paper.sha256.slice(0, 20) + '-ii';
     if (paper.unseen) {
-      ({ children, pages, metrics } = await extractPublication(parser, source, paper, image));
+      ({ children, pages, metrics } = await extractPublicationContentAndFrames(
+        parser,
+        source,
+        paper,
+        storeFigureImage,
+      ));
     } else {
       const editionTwoBlocks = JSON.parse(
         await readFile(path.join(base, 'ii/generated/' + paper.id + '.ink')),
@@ -181,14 +186,14 @@ export async function importAll() {
               })
               .png()
               .toBuffer();
-            block.asset = await image(bytes);
+            block.asset = await storeFigureImage(bytes);
             metrics.reviewedFigure = {
               dpi,
               bytes: bytes.length,
               renderAndStoreMs: performance.now() - t,
             };
           } else {
-            block.asset = await image(
+            block.asset = await storeFigureImage(
               await readFile(path.resolve(base, '../..', '.' + block.metadata.url)),
             );
           }
@@ -197,8 +202,8 @@ export async function importAll() {
         children.push(block);
       }
     }
-    const dto = publicationDocument(id, paper, original, pages, children);
-    const wire = encodePublication(dto, {
+    const dto = createPublicationDocument(id, paper, original, pages, children);
+    const wire = encodeAndValidatePublication(dto, {
       decodeBlockTree,
       nativeEnvelope,
       captureNative,
@@ -222,5 +227,8 @@ export async function importAll() {
   return results;
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  console.table(await importAll());
+  console.table(await importPublicationFixtures());
 }
+
+// Retain the established module names used by external consumers.
+export { importPublicationFixtures as importAll };

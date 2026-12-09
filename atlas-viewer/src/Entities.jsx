@@ -3,12 +3,12 @@
  * Parsed records retain document targets so readers can inspect the authoritative Markdown for any displayed entity.
  *
  * Glossary
- * Passport — An Atlas catalogue entry describing one named entity or runtime structure.
- * Anchor — A named destination inside a document, such as a heading ID or an explicit reference marker.
+ * [Passport](../../metamorphosis/ontology/glossary.md#term-passport) — An Atlas catalogue entry describing one named entity or runtime structure.
+ * [Anchor](../../metamorphosis/ontology/glossary.md#term-document-link-anchor) — A named destination inside a document, such as a heading ID or an explicit reference marker.
  */
 import React, { useMemo, useState } from 'react';
 import { ArrowRight, ArrowUpRight, BookOpen, ChevronRight, GitBranch } from 'lucide-react';
-import { targetOf } from './model';
+import { targetOf as readCitationTarget } from './model';
 const entityCatalogueId = 'metamorphosis/ontology/entity-catalogue.md';
 const runtimePassportsId = 'metamorphosis/ontology/runtime-passports.md';
 const relationshipsId = 'metamorphosis/ontology/runtime-relationships.md';
@@ -18,9 +18,10 @@ const relationshipsId = 'metamorphosis/ontology/runtime-relationships.md';
  * Unmatched runtime rows remain navigable in their own right.
  */
 function readPassportHierarchy(byId) {
-  const page = (id) => new DOMParser().parseFromString(byId.get(id)?.html || '', 'text/html');
+  const parsePassportPage = (id) =>
+    new DOMParser().parseFromString(byId.get(id)?.html || '', 'text/html');
   const entities = new Map();
-  for (const h of page(entityCatalogueId).querySelectorAll('h3')) {
+  for (const h of parsePassportPage(entityCatalogueId).querySelectorAll('h3')) {
     const match = h.textContent.match(/^(\w+) · (.+)$/);
     if (!match) {
       continue;
@@ -57,7 +58,7 @@ function readPassportHierarchy(byId) {
       },
     });
   }
-  for (const row of page(runtimePassportsId).querySelectorAll('tbody tr')) {
+  for (const row of parsePassportPage(runtimePassportsId).querySelectorAll('tbody tr')) {
     const id = row.querySelector('[data-anchor]')?.dataset.anchor;
     if (!id) {
       continue;
@@ -81,18 +82,20 @@ function readPassportHierarchy(byId) {
       target,
     });
   }
-  const edges = Array.from(page(relationshipsId).querySelectorAll('tbody tr')).map((row) => ({
-    title: row.cells[0].textContent,
-    definition: row.cells[1].textContent,
-    target: {
-      id: relationshipsId,
-      anchor: row.querySelector('[data-anchor]')?.dataset.anchor,
-    },
-    witnesses: Array.from(row.querySelectorAll('td:last-child a[data-file]')).map((a) => ({
-      label: a.textContent,
-      target: targetOf(a),
-    })),
-  }));
+  const edges = Array.from(parsePassportPage(relationshipsId).querySelectorAll('tbody tr')).map(
+    (row) => ({
+      title: row.cells[0].textContent,
+      definition: row.cells[1].textContent,
+      target: {
+        id: relationshipsId,
+        anchor: row.querySelector('[data-anchor]')?.dataset.anchor,
+      },
+      witnesses: Array.from(row.querySelectorAll('td:last-child a[data-file]')).map((a) => ({
+        label: a.textContent,
+        target: readCitationTarget(a),
+      })),
+    }),
+  );
   return {
     entities,
     edges,

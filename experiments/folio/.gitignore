@@ -1,5 +1,6 @@
 # Glossary
-# Fixture — A specified input document or temporary workspace used to reproduce the test.
-# Vault — The filesystem collection in which the native store opens and explicitly saves documents.
+# [Fixture](../../metamorphosis/ontology/glossary.md#term-fixture) — A specified input document or temporary workspace used to reproduce the test.
+# [Vault](../../metamorphosis/ontology/glossary.md#concept-vault) — The filesystem collection in which the native store opens and explicitly saves documents.
 node_modules/
+# Local parser bundles, benchmark trials and disposable study vaults are recreated under work/.
 work/

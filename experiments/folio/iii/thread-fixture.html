@@ -1,9 +1,9 @@
 <!doctype html>
 <!--
 Glossary
-Thread — A transient SVG connector between mounted endpoints of a logical relationship.
-Stage — The overlay container whose origin defines thread path coordinates in CSS pixels.
-Scalar gap — A text position between Unicode scalar values. A supplementary character advances it by one.
+[Thread](../../../metamorphosis/ontology/glossary.md#term-thread) — A transient SVG connector between mounted endpoints of a logical relationship.
+[Stage](../../../metamorphosis/ontology/glossary.md#term-stage) — The overlay container whose origin defines thread path coordinates in CSS pixels.
+[Scalar gap](../../../metamorphosis/ontology/glossary.md#term-text-gap) — A text position between Unicode scalar values. A supplementary character advances it by one.
 -->
 <html lang="en">
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width" /><title>
@@ -80,7 +80,7 @@ Scalar gap — A text position between Unicode scalar values. A supplementary ch
     <output></output>
   </main>
   <script type="module">
-    import { resolveThreads } from '/src/features/folio/threads';
+    import { resolveThreads as projectVisibleThreadPaths } from '/src/features/folio/threads';
     const wire = await fetch('./generated/bert.ink').then((r) => r.json());
     const block = wire.document.blocks.find((b) =>
       b.inline?.some((atom) => atom.text?.includes('We introduce a new')),
@@ -102,14 +102,14 @@ Scalar gap — A text position between Unicode scalar values. A supplementary ch
     };
     const stage = document.querySelector('section');
     // Measure both endpoints in viewport pixels before replacing the stage-local SVG path.
-    function redrawAttribution() {
+    function measureEndpointsAndDrawAttribution() {
       const bounds = stage.getBoundingClientRect();
-      const map = new Map();
+      const mountedEndpoints = new Map();
       for (const [key, id] of [
         [from, 'contribution'],
         [to, 'passage'],
       ])
-        map.set(key, [
+        mountedEndpoints.set(key, [
           {
             occurrence: id,
             rects: [document.getElementById(id).getBoundingClientRect()],
@@ -118,8 +118,8 @@ Scalar gap — A text position between Unicode scalar values. A supplementary ch
         ]);
       document
         .querySelector('path')
-        .setAttribute('d', resolveThreads([link], map, bounds)[0]?.path ?? '');
+        .setAttribute('d', projectVisibleThreadPaths([link], mountedEndpoints, bounds)[0]?.path ?? '');
     }
-    new ResizeObserver(redrawAttribution).observe(stage);
+    new ResizeObserver(measureEndpointsAndDrawAttribution).observe(stage);
   </script>
 </html>

@@ -3,9 +3,9 @@
  * Flint and the spatial frames share the same editor; the evidence file is read only when tracing a selection back to PDF items.
  *
  * Glossary
- * Source run — A standoff Property connecting reconstructed text to one item in the PDF extraction evidence.
- * Frame — One placed image, text slice or rule within an imported page layout.
- * Flint — The continuous authoring view of the canonical document used alongside the spatial reader.
+ * [Source run](../../metamorphosis/ontology/glossary.md#term-source-run) — A standoff Property connecting reconstructed text to one item in the PDF extraction evidence.
+ * [Frame](../../metamorphosis/ontology/glossary.md#term-layout-frame) — One placed image, text slice or rule within an imported page layout.
+ * [Flint](../../metamorphosis/ontology/glossary.md#term-flint) — The continuous authoring view of the canonical document used alongside the spatial reader.
  */
 import { For, Show, createMemo, createSignal } from 'solid-js';
 import { render } from 'solid-js/web';
@@ -14,14 +14,17 @@ import { WorkspacePresentationView } from '../../src/application/workspace-prese
 import { nativeDocumentSession } from '../../src/persistence/native-session';
 import { materializeLocalWorkspace } from '../../src/reactive-editor/workspace-manifest';
 import { inlineText, logicalInline } from '../../src/block-tree/inline-sequence';
-import { selectionInFrame, readSource } from './selection.mjs';
+import {
+  selectionInFrame as captureFrameSelection,
+  readSource as loadVerifiedSourceEvidence,
+} from './selection.mjs';
 import { corpus } from './corpus.mjs';
 import '../../src/index.css';
 import '../../src/demo/workspace-demo.css';
 import './viewer.css';
 const params = new URLSearchParams(location.search);
 const paper = corpus.find((p) => p.id === params.get('paper')) ?? corpus[0];
-const px = (v) => v + 'px';
+const formatCssPixels = (v) => v + 'px';
 const metrics = {
   frameReads: new Map(),
 };
@@ -56,7 +59,7 @@ const started = performance.now();
  * Partition the canonical block’s scalar text at inclusive style endpoints.
  * Count frame reads and resolve live gloss annotations for the emitted text spans.
  */
-function frameTextRuns(content) {
+function projectFrameTextRuns(content) {
   metrics.frameReads.set(content.key, (metrics.frameReads.get(content.key) ?? 0) + 1);
   // Subscribe to just this canonical block, including resident-backed splices.
   void content.revision;
@@ -89,44 +92,44 @@ function frameTextRuns(content) {
  * Text runs depend on this content record and its annotations.
  */
 function Frame(props) {
-  const content = () => state.contents[props.contentKey];
-  const meta = () => content()?.payload.metadata;
-  const layout = () => meta()?.folio;
-  const style = () => {
+  const getFrameContent = () => state.contents[props.contentKey];
+  const getFrameMetadata = () => getFrameContent()?.payload.metadata;
+  const layout = () => getFrameMetadata()?.folio;
+  const composeFrameStyle = () => {
     const f = layout().frame;
     return {
-      left: px(f.x),
-      top: px(f.y),
-      width: px(f.width + 0.8),
+      left: formatCssPixels(f.x),
+      top: formatCssPixels(f.y),
+      width: formatCssPixels(f.width + 0.8),
       'white-space': layout().lineCount === 1 ? 'nowrap' : 'normal',
       'font-family': layout().family,
-      'font-size': px(layout().fontSize),
+      'font-size': formatCssPixels(layout().fontSize),
       'text-align': layout().align,
-      'line-height': px(layout().leading),
+      'line-height': formatCssPixels(layout().leading),
     };
   };
-  if (content().viewType === 'image-block') {
+  if (getFrameContent().viewType === 'image-block') {
     return (
       <img
         class="folio-image"
         style={{
-          ...style(),
-          height: px(layout().frame.height),
+          ...composeFrameStyle(),
+          height: formatCssPixels(layout().frame.height),
         }}
-        src={meta().url}
-        alt={meta().alt}
+        src={getFrameMetadata().url}
+        alt={getFrameMetadata().alt}
       />
     );
   }
-  const styledSegments = createMemo(() => frameTextRuns(content()));
+  const styledSegments = createMemo(() => projectFrameTextRuns(getFrameContent()));
   return (
     <div
       class="folio-frame"
-      data-content={content().key}
-      data-frame={content().payload.id}
+      data-content={getFrameContent().key}
+      data-frame={getFrameContent().payload.id}
       data-kind={layout().kind}
       data-height={layout().frame.height}
-      style={style()}
+      style={composeFrameStyle()}
     >
       <For each={styledSegments()}>
         {(run) => (
@@ -149,7 +152,7 @@ function Frame(props) {
  * Open the selected native document, attach the input gateway and mount page, source and Flint views.
  * The pagehide handler disposes the Solid tree and editor session.
  */
-async function start() {
+async function openAndMountReconstruction() {
   const native = nativeDocumentSession(editor);
   const id = await native.open({
     folder: '.',
@@ -166,14 +169,14 @@ async function start() {
   );
   const [view, setView] = createSignal('Folio');
   const [flint, setFlint] = createSignal(false);
-  const spatial = () => view() === 'Folio' || view() === 'Compare';
-  const page = () => state.contents[pages()[number() - 1] ?? pages()[0]];
-  const layout = () => page()?.payload.metadata.folio;
+  const isSpatialViewVisible = () => view() === 'Folio' || view() === 'Compare';
+  const getCurrentPageContent = () => state.contents[pages()[number() - 1] ?? pages()[0]];
+  const layout = () => getCurrentPageContent()?.payload.metadata.folio;
   const [selection, setSelection] = createSignal();
   const [notice, setNotice] = createSignal('');
   let evidence;
-  const capture = () => {
-    const picked = selectionInFrame(window.getSelection());
+  const captureSelectedPassage = () => {
+    const picked = captureFrameSelection(window.getSelection());
     setSelection(picked);
     setNotice('');
   };
@@ -181,7 +184,7 @@ async function start() {
    * Resolve a saved frame selection against immutable source items.
    * After awaiting evidence, recheck the page, selection and current text before showing PDF point coordinates.
    */
-  async function trace() {
+  async function revealSourceEvidence() {
     const picked = selection();
     if (!picked) {
       return;
@@ -189,7 +192,10 @@ async function start() {
     const pageNumber = number();
     const provenance = root.payload.metadata.folio;
     try {
-      evidence ??= await readSource('generated/' + provenance.evidence, provenance.evidenceSha256);
+      evidence ??= await loadVerifiedSourceEvidence(
+        'generated/' + provenance.evidence,
+        provenance.evidenceSha256,
+      );
       if (picked !== selection() || pageNumber !== number()) {
         return;
       }
@@ -226,9 +232,9 @@ async function start() {
       setNotice(error.message);
     }
   }
-  const source = () => 'sources/' + paper.id + '.pdf#page=' + number();
+  const getOriginalPdfPageUrl = () => 'sources/' + paper.id + '.pdf#page=' + number();
   const gateway = editor.installGateway(document);
-  const openFlint = async (mode) => {
+  const openFlintOccurrence = async (mode) => {
     if (!flint()) {
       await editor.commandRegistry.execute('flint.open', {
         targetKey: session.projection.state.rootKey,
@@ -241,12 +247,12 @@ async function start() {
   /**
    * Open Flint beside the spatial view, find its occurrence by block ID and verify the saved scalar slice before moving the caret.
    */
-  async function reveal() {
+  async function revealSelectionInFlint() {
     const picked = selection();
     if (!picked) {
       return;
     }
-    await openFlint('Compare');
+    await openFlintOccurrence('Compare');
     const block = document.querySelector(
       '.folio-flint [data-block-id="' + CSS.escape(picked.id) + '"] .reactive-standoff-flow',
     );
@@ -303,7 +309,9 @@ async function start() {
               {(v) => (
                 <button
                   aria-pressed={view() === v}
-                  onClick={() => (v === 'Flint' || v === 'Compare' ? openFlint(v) : setView(v))}
+                  onClick={() =>
+                    v === 'Flint' || v === 'Compare' ? openFlintOccurrence(v) : setView(v)
+                  }
                 >
                   {v}
                 </button>
@@ -311,26 +319,26 @@ async function start() {
             </For>
           </nav>
         </header>
-        <Show when={spatial() && page()}>
+        <Show when={isSpatialViewVisible() && getCurrentPageContent()}>
           <section
             class="folio-stage"
             classList={{
               split: view() === 'Compare',
             }}
-            onPointerUp={capture}
-            onKeyUp={capture}
+            onPointerUp={captureSelectedPassage}
+            onKeyUp={captureSelectedPassage}
           >
             <Show when={selection()}>
               <aside class="folio-selection">
-                <button onClick={reveal}>Select in Flint</button>
-                <button onClick={trace}>Trace to source</button>
+                <button onClick={revealSelectionInFlint}>Select in Flint</button>
+                <button onClick={revealSourceEvidence}>Trace to source</button>
               </aside>
             </Show>
             <article
               aria-label={'Composed page ' + number()}
               style={{
-                width: px(layout().width),
-                height: px(layout().height),
+                width: formatCssPixels(layout().width),
+                height: formatCssPixels(layout().height),
               }}
             >
               <For each={layout().rules}>
@@ -338,14 +346,14 @@ async function start() {
                   <div
                     class="folio-rule"
                     style={{
-                      left: px(box.x),
-                      top: px(box.y),
-                      width: px(box.width),
+                      left: formatCssPixels(box.x),
+                      top: formatCssPixels(box.y),
+                      width: formatCssPixels(box.width),
                     }}
                   />
                 )}
               </For>
-              <For each={page().children}>
+              <For each={getCurrentPageContent().children}>
                 {(placement) => (
                   <Show
                     when={
@@ -376,7 +384,7 @@ async function start() {
           <output class="folio-notice">{notice()}</output>
         </Show>
         <Show when={view() === 'Source PDF'}>
-          <iframe class="folio-source" title="Original publication" src={source()} />
+          <iframe class="folio-source" title="Original publication" src={getOriginalPdfPageUrl()} />
         </Show>
       </>
     ),
@@ -415,7 +423,7 @@ async function start() {
     },
   );
 }
-start().catch((error) => {
+openAndMountReconstruction().catch((error) => {
   host.textContent = 'Unable to open publication. ' + error.message;
   console.error(error);
 });

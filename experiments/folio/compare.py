@@ -4,8 +4,8 @@ The source PDFs and native documents belong to the import study. This script
 reads three passages and writes the passage-level comparison to evidence.
 
 Glossary
-Reference passage — The identified author or publisher text compared with the first-page reconstruction.
-Native .ink file — A serialized Mutable document containing canonical blocks and their placements.
+[Reference passage](../../metamorphosis/ontology/glossary.md#term-reference-passage) — The identified author or publisher text compared with the first-page reconstruction.
+[Native .ink file](../../metamorphosis/ontology/glossary.md#term-native-ink-file) — A serialized Mutable document containing canonical blocks and their placements.
 """
 import difflib
 import json
@@ -20,13 +20,13 @@ ACL = 'https://raw.githubusercontent.com/acl-org/acl-anthology/373054444ad4af794
 JOSS = 'https://raw.githubusercontent.com/dfm/corner.py/88054ae759391ad463fd6fdec557999d34638f8e/paper/paper.md'
 
 
-def tokens(text):
+def tokenize_for_comparison(text):
     """Fold compatibility characters and case, retaining punctuation as separate tokens."""
     normalized = unicodedata.normalize('NFKC', text).casefold()
     return re.findall(r"[^\W_]+|[^\w\s]", normalized)
 
 
-def first_page_texts(paper_id):
+def read_first_page_paragraphs(paper_id):
     """Follow native placement targets in reading order and join each block’s inline runs."""
     native = json.loads((ROOT / 'generated' / (paper_id + '.ink')).read_text())['document']
     blocks = {block['id']: block for block in native['blocks']}
@@ -40,10 +40,10 @@ def first_page_texts(paper_id):
     return texts
 
 
-def compare(paper_id, url):
+def compare_reconstructed_passage(paper_id, url):
     """Find the independently published passage and report every non-equal token span."""
     source = subprocess.check_output(['curl', '--fail', '--silent', '--show-error', '--location', url]).decode()
-    texts = first_page_texts(paper_id)
+    texts = read_first_page_paragraphs(paper_id)
     if paper_id == 'corner':
         expected = source.split('# Summary', 1)[1].strip().split('\n\n', 1)[0]
         # The manuscript carries a citation key; the published PDF prints its author and year.
@@ -55,8 +55,8 @@ def compare(paper_id, url):
         expected = next(abstract for abstract in abstracts if abstract.startswith(prefix))
         actual = ' '.join(texts[texts.index('Abstract') + 1:texts.index('1 Introduction')])
 
-    reference = tokens(expected)
-    reconstruction = tokens(actual)
+    reference = tokenize_for_comparison(expected)
+    reconstruction = tokenize_for_comparison(actual)
     changes = difflib.SequenceMatcher(None, reference, reconstruction, autojunk=False)
     differences = []
     for operation, ref_start, ref_end, native_start, native_end in changes.get_opcodes():
@@ -67,6 +67,6 @@ def compare(paper_id, url):
                 exactTokenSequence=reference == reconstruction, differences=differences)
 
 
-results = [compare('corner', JOSS), compare('style', ACL + 'C18.xml'), compare('bert', ACL + 'N19.xml')]
+results = [compare_reconstructed_passage('corner', JOSS), compare_reconstructed_passage('style', ACL + 'C18.xml'), compare_reconstructed_passage('bert', ACL + 'N19.xml')]
 (ROOT / 'evidence' / 'passages.json').write_text(json.dumps(results, ensure_ascii=False, indent=2) + '\n')
 print(json.dumps(results, ensure_ascii=False, indent=2))

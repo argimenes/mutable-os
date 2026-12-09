@@ -4,9 +4,9 @@
  * It needs the cited Academic Codex archive for its source inspection step.
  *
  * Glossary
- * Pane — One independently selected and scrolled set of tabs in the Atlas browser.
- * Cited source — A repository path linked by a catalogue document, inspected through the local source API.
- * Fixture — A specified input document or temporary workspace used to reproduce the test.
+ * [Pane](../../metamorphosis/ontology/glossary.md#term-atlas-pane) — One independently selected and scrolled set of tabs in the Atlas browser.
+ * [Cited source](../../metamorphosis/ontology/glossary.md#term-cited-source) — A repository path linked by a catalogue document, inspected through the local source API.
+ * [Fixture](../../metamorphosis/ontology/glossary.md#term-fixture) — A specified input document or temporary workspace used to reproduce the test.
  */
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
@@ -38,13 +38,13 @@ try {
   page.setDefaultTimeout(10000);
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  const openCitation = async (id, frag = '') => {
+  const openCitation = async (documentId, anchor = '') => {
     await page.goto(
       serverOrigin +
         '/#' +
         new URLSearchParams({
-          file: id,
-          anchor: frag,
+          file: documentId,
+          anchor: anchor,
         }),
     );
   };

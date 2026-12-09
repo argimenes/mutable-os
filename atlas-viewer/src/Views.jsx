@@ -3,9 +3,9 @@
  * Each view derives navigation targets from the supplied documents or the specification matrix and delegates opening those targets to the shell.
  *
  * Glossary
- * Specification matrix — The authoritative Markdown table of architectural structures and their coverage statuses.
- * Collection — A group of documents derived from their directory under metamorphosis.
- * Neighbour — Another document that cites the focus document, or is cited by it.
+ * [Specification matrix](../../metamorphosis/ontology/glossary.md#term-specification-matrix) — The authoritative Markdown table of architectural structures and their coverage statuses.
+ * [Collection](../../metamorphosis/ontology/glossary.md#term-collection) — A group of documents derived from their directory under metamorphosis.
+ * [Neighbour](../../metamorphosis/ontology/glossary.md#term-neighbour) — Another document that cites the focus document, or is cited by it.
  */
 import React, { useMemo, useState } from 'react';
 import {
@@ -22,7 +22,7 @@ import {
   ScrollText,
 } from 'lucide-react';
 import Network from './Network';
-import { groupFor, groups, matrixId, statuses } from './model';
+import { groupFor as getCollectionPresentation, groups, matrixId, statuses } from './model';
 function Heading({ section, title, description }) {
   return (
     <header className="page-heading">
@@ -146,7 +146,7 @@ export function Overview({ docs, onOpen }) {
       </div>
       <div className="collections">
         {collections.map((g) => {
-          const [label, Icon, color, desc] = groupFor(g);
+          const [label, Icon, color, desc] = getCollectionPresentation(g);
           const n = docs.filter((d) => d.collection === g).length;
           return (
             <button
@@ -190,7 +190,7 @@ export function Library({ docs, group, onOpen }) {
       (!filter || (d.title + ' ' + d.id).toLowerCase().includes(filter.toLowerCase())),
   );
   const [title, , , desc] = group
-    ? groupFor(group)
+    ? getCollectionPresentation(group)
     : ['Document library', null, null, 'Browse the full collection of architectural documents.'];
   return (
     <div className="view-scroll">

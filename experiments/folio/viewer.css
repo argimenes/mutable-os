@@ -1,8 +1,8 @@
 /*
  * Glossary
- * Frame — One placed image, text slice or rule within an imported page layout.
- * PDF point — A page geometry unit equal to one seventy-second of an inch.
- * Flint — The continuous authoring view of the canonical document used alongside the spatial reader.
+ * [Frame](../../metamorphosis/ontology/glossary.md#term-layout-frame) — One placed image, text slice or rule within an imported page layout.
+ * [PDF point](../../metamorphosis/ontology/glossary.md#term-pdf-point) — A page geometry unit equal to one seventy-second of an inch.
+ * [Flint](../../metamorphosis/ontology/glossary.md#term-flint) — The continuous authoring view of the canonical document used alongside the spatial reader.
  */
 /* Edition I places source frames absolutely within a single sheet. The toolbar, source PDF and split Flint view share the same viewport inset. */
 #folio {
@@ -73,6 +73,7 @@ body,
   color: black;
   text-align: left;
 }
+/* Imported offsets refer to the page article above, the containing block for all three placement types. */
 .folio-frame,
 .folio-image,
 .folio-rule {

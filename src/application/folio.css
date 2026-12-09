@@ -1,9 +1,9 @@
 /*
  * Glossary
- * Opaque widget — A mounted block whose internal input is handled by its own reader view.
- * Occurrence — One mounted presentation of content that can also appear in another place.
+ * [Opaque widget](../../metamorphosis/ontology/glossary.md#term-opaque-widget) — A mounted block whose internal input is handled by its own reader view.
+ * [Occurrence](../../metamorphosis/ontology/glossary.md#term-occurrence) — One mounted presentation of content that can also appear in another place.
  */
-/* The iframe owns scrolling; the window body supplies its containing height. */
+/* The window body gives the reader frame its height, while its inner document owns scrolling and reports focus to the managed window. */
 .reactive-window:has(.folio-window-reader) .reactive-window__content {
   padding: 0;
   overflow: hidden;

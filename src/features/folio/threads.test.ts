@@ -2,12 +2,12 @@
  * Use one synthetic contribution, one mounted passage and one unmounted occurrence to check that SVG projection preserves the logical attribution and clips invisible endpoint pairs.
  *
  * Glossary
- * Thread — A transient SVG connector between mounted endpoints of a logical relationship.
- * Occurrence — One mounted presentation of content that can also appear in another place.
- * Stage — The overlay container whose origin defines thread path coordinates in CSS pixels.
+ * [Thread](../../../metamorphosis/ontology/glossary.md#term-thread) — A transient SVG connector between mounted endpoints of a logical relationship.
+ * [Occurrence](../../../metamorphosis/ontology/glossary.md#term-occurrence) — One mounted presentation of content that can also appear in another place.
+ * [Stage](../../../metamorphosis/ontology/glossary.md#term-stage) — The overlay container whose origin defines thread path coordinates in CSS pixels.
  */
 import { expect, it } from 'vitest';
-import { resolveThreads, type ThreadLink } from './threads';
+import { resolveThreads as projectVisibleThreadPaths, type ThreadLink } from './threads';
 it('resolves a synthetic Dialectic contribution and canonical Folio passage without promoting attribution to reviewed evidence', () => {
   const viewportBounds = {
     left: 0,
@@ -66,7 +66,7 @@ it('resolves a synthetic Dialectic contribution and canonical Folio passage with
     origin: 'ai-attributed',
     review: 'unverified',
   };
-  expect(resolveThreads([link], endpoints, viewportBounds)).toEqual([
+  expect(projectVisibleThreadPaths([link], endpoints, viewportBounds)).toEqual([
     {
       ...link,
       occurrences: ['answer', 'page-3'],
@@ -74,7 +74,7 @@ it('resolves a synthetic Dialectic contribution and canonical Folio passage with
     },
   ]);
   expect(
-    resolveThreads([link], endpoints, {
+    projectVisibleThreadPaths([link], endpoints, {
       ...viewportBounds,
       right: 200,
     }),

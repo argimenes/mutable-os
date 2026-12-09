@@ -5,10 +5,10 @@
  * Manual save is the persistence boundary.
  *
  * Glossary
- * Mention — An occurrence of an entity reference in canonical text, potentially spanning multiple ranges.
- * Continuation — A second or subsequent frame displaying another slice of the same canonical text block.
- * Scry — The panel that searches entities and publication text from a captured selection and binds selected mentions.
- * Flint — The continuous authoring view of the canonical document used alongside the spatial reader.
+ * [Mention](../../../metamorphosis/ontology/glossary.md#concept-entity) — An occurrence of an entity reference in canonical text, potentially spanning multiple ranges.
+ * [Continuation](../../../metamorphosis/ontology/glossary.md#term-continuation) — A second or subsequent frame displaying another slice of the same canonical text block.
+ * [Scry](../../../metamorphosis/ontology/glossary.md#term-scry) — The panel that searches entities and publication text from a captured selection and binds selected mentions.
+ * [Flint](../../../metamorphosis/ontology/glossary.md#term-flint) — The continuous authoring view of the canonical document used alongside the spatial reader.
  */
 import {
   createEffect,
@@ -33,10 +33,16 @@ import { SpreadBlockView } from '../../../src/rendering/spread-block';
 import { annotationCapabilities } from '../../../src/application/annotation-capabilities';
 import { DocumentEntityList } from '../../../src/features/entity-references/document-entity-list';
 import { inlineText, logicalInline } from '../../../src/block-tree/inline-sequence';
-import { compositionLeaf, pdfLeaf } from '../ii/leaves';
-import { legalBreak, spatialSelection } from './ranges.mjs';
-import { spatialGeometry } from './geometry';
-import { Scry, lookup } from './scry';
+import {
+  compositionLeaf as createCompositionLeafComponent,
+  pdfLeaf as createPdfLeafComponent,
+} from '../ii/leaves';
+import {
+  legalBreak as findGraphemeSafePageBreak,
+  spatialSelection as captureCanonicalPageSelection,
+} from './ranges.mjs';
+import { spatialGeometry as createMountedFrameGeometry } from './geometry';
+import { Scry, lookup as requestScopedEntityOperation } from './scry';
 import '../../../src/index.css';
 import '../../../src/demo/workspace-demo.css';
 import '../viewer.css';
@@ -52,7 +58,7 @@ window.addEventListener('pagehide', () => disposeReader(), {
  * Propose a case-insensitively unused .ink filename in the supplied vault listing.
  * Limit the sanitized title stem to 55 code points before adding collision suffixes.
  */
-function availableName(title, files) {
+function findAvailablePublicationFilename(title, files) {
   const base =
     Array.from(title.replace(/[\x00-\x1f/\\:*?"<>|]/g, '-').replace(/^[.\s]+|[.\s]+$/g, ''))
       .slice(0, 55)
@@ -67,14 +73,14 @@ function availableName(title, files) {
 /**
  * Dispose the prior view and mount the PDF chooser and list of available files in the shared host.
  */
-function landing(message, files = []) {
+function mountPublicationChooser(message, files = []) {
   disposeReader();
   disposeReader = render(
     () => (
       <div class="folio-app">
         <header class="folio-top">
           <strong>Folio</strong>
-          <PdfActions open={start} />
+          <PdfActions open={openAndMountPublication} />
         </header>
         <main class="folio-landing">
           <p>{message}</p>
@@ -95,10 +101,10 @@ function landing(message, files = []) {
  * Resolve settings, admit an imported candidate or open a saved native document, locate the publication and create its reader projection.
  * Replace the prior mount after preparing the session and install its cleanup.
  */
-async function start(imported) {
+async function openAndMountPublication(imported) {
   const settings = await readVaultSettings();
   const file = imported
-    ? availableName(imported.title, settings.files)
+    ? findAvailablePublicationFilename(imported.title, settings.files)
     : (new URLSearchParams(location.search).get('file') ??
       (settings.vaultName
         ? undefined
@@ -106,7 +112,7 @@ async function start(imported) {
           ? 'bert.ink'
           : settings.files[0]));
   if (!imported && !settings.files.includes(file)) {
-    landing(
+    mountPublicationChooser(
       settings.vaultName
         ? 'Open a PDF or choose a saved publication in ' + settings.vaultName + '.'
         : 'Choose a PDF or open a saved publication.',
@@ -175,17 +181,28 @@ async function start(imported) {
     .find((n) => n.viewType === 'folio-publication-block');
   if (!pub) {
     session.dispose();
-    landing('This file has no Folio publication. Choose another file.', settings.files);
+    mountPublicationChooser(
+      'This file has no Folio publication. Choose another file.',
+      settings.files,
+    );
     return;
   }
   const metrics = {
+    /** Append the canonical content key on every recorded frame text projection; repeated keys count repeated work. */
     frameReads: [],
+    /** Enable collection of per-frame read and derived-summary work during the measured interval. */
     record: false,
+    /** Currently mounted leaf navigation instances; increment at mount and decrement at cleanup. */
     live: 0,
+    /** Owned scroll progress events submitted for publication, excluding applied-scroll echoes and page changes. */
     published: 0,
+    /** Navigation events delivered to a registered leaf, counted before applying page or progress. */
     received: 0,
+    /** Cumulative synchronous elapsed milliseconds inside received navigation handlers. */
     deliveryMs: 0,
+    /** Geometry frames that evaluated focused thread endpoints against the current stage. */
     threadFrames: 0,
+    /** DOM Range.getClientRects calls for intersecting spans during fragment measurement. */
     rangeReads: 0,
   };
   let api;
@@ -216,8 +233,8 @@ async function start(imported) {
     const [minimap, setMinimap] = createSignal(true);
     const [flint, setFlint] = createSignal(false);
     const [nav, setNav] = createSignal();
-    const pages = () => root.payload.metadata.folio.pages;
-    const number = () => nav()?.page() ?? 1;
+    const getPublicationPages = () => root.payload.metadata.folio.pages;
+    const getCurrentPageNumber = () => nav()?.page() ?? 1;
     const nodeKeyByBlockId = createMemo(
       () =>
         new Map(
@@ -227,11 +244,12 @@ async function start(imported) {
           ]),
         ),
     );
-    const contentKey = (id) => projection.state.nodes[nodeKeyByBlockId().get(id)]?.contentKey;
-    const text = (k) => inlineText(logicalInline(state, state.contents[k]));
+    const findContentKeyForBlock = (id) =>
+      projection.state.nodes[nodeKeyByBlockId().get(id)]?.contentKey;
+    const readCanonicalBlockText = (k) => inlineText(logicalInline(state, state.contents[k]));
     const index = createMemo(() => {
       const m = new Map();
-      for (const p of pages()) {
+      for (const p of getPublicationPages()) {
         for (const f of p.frames) {
           if (!m.has(f.id)) {
             m.set(f.id, []);
@@ -250,7 +268,7 @@ async function start(imported) {
     const inventory = new DocumentEntityList(api, async (ids, signal) =>
       Promise.all(
         ids.map(async (id) => {
-          const { entity } = await lookup(
+          const { entity } = await requestScopedEntityOperation(
             {
               op: 'get',
               id,
@@ -266,9 +284,16 @@ async function start(imported) {
     );
     onMount(() => inventory.open(pub.key, true));
     onCleanup(() => inventory.close(false));
-    const geometry = spatialGeometry(editor, nodeKeyByBlockId, zoom, threads, focus, metrics);
-    const row = () => inventory.state.rows.find((r) => r.id === focus());
-    const property = (r) =>
+    const geometry = createMountedFrameGeometry(
+      editor,
+      nodeKeyByBlockId,
+      zoom,
+      threads,
+      focus,
+      metrics,
+    );
+    const findFocusedEntityRow = () => inventory.state.rows.find((r) => r.id === focus());
+    const findCurrentMentionProperty = (r) =>
       state.contents[r.contentKey]?.payload.standoffProperties?.find(
         (p) => p.id === r.propertyId && !p.isDeleted,
       );
@@ -276,7 +301,7 @@ async function start(imported) {
      * Find page frames that intersect a current half-open scalar range.
      * Read the block text lazily only if a continuation boundary requires a grapheme-safe cut.
      */
-    function occurrences(range) {
+    function findComposedRangeLocations(range) {
       const content = state.contents[range.contentKey];
       if (!content) return [];
       const frames = index().get(content.payload.id) ?? [];
@@ -284,12 +309,18 @@ async function start(imported) {
       let blockText;
       for (const { f: frame, page } of frames) {
         const frameStart = frame.start
-          ? legalBreak((blockText ??= text(content.key)), frame.start)
+          ? findGraphemeSafePageBreak(
+              (blockText ??= readCanonicalBlockText(content.key)),
+              frame.start,
+            )
           : 0;
         const frameEnd =
           frame.end === undefined
             ? Infinity
-            : legalBreak((blockText ??= text(content.key)), frame.end);
+            : findGraphemeSafePageBreak(
+                (blockText ??= readCanonicalBlockText(content.key)),
+                frame.end,
+              );
         if (range.start < frameEnd && range.end > frameStart)
           intersectingFrames.push({ page, f: frame });
       }
@@ -298,8 +329,8 @@ async function start(imported) {
     /** Resolve a durable Property ID at the instant a caller needs its location.
      * The native end includes its last scalar. Navigation and decoration snapshots
      * use a half-open range and carry the block's current inline revision. */
-    function currentRange(inventoryRange) {
-      const liveProperty = property(inventoryRange);
+    function resolveCurrentMentionRange(inventoryRange) {
+      const liveProperty = findCurrentMentionProperty(inventoryRange);
       if (!liveProperty) return liveProperty;
       return {
         ...inventoryRange,
@@ -312,7 +343,7 @@ async function start(imported) {
     // offsets should affect its on-demand location, without rebuilding these groups.
     const mentions = createMemo(() => {
       const rangesByMentionId = new Map();
-      for (const range of row()?.ranges ?? []) {
+      for (const range of findFocusedEntityRow()?.ranges ?? []) {
         if (!rangesByMentionId.has(range.mentionId)) rangesByMentionId.set(range.mentionId, []);
         rangesByMentionId.get(range.mentionId).push(range);
       }
@@ -325,8 +356,8 @@ async function start(imported) {
               // move this occurrence to another page while its frame stays in place.
               if (frames.length === 1 && !frames[0].f.start && frames[0].f.end === undefined)
                 return frames;
-              const range = currentRange(segment);
-              return range ? occurrences(range) : [];
+              const range = resolveCurrentMentionRange(segment);
+              return range ? findComposedRangeLocations(range) : [];
             }),
           [],
           {
@@ -338,7 +369,7 @@ async function start(imported) {
         return {
           id,
           get ranges() {
-            return segments.map(currentRange).filter(Boolean);
+            return segments.map(resolveCurrentMentionRange).filter(Boolean);
           },
           get locations() {
             return locations();
@@ -348,6 +379,7 @@ async function start(imported) {
     });
     const counts = createMemo(() => {
       if (metrics.record) {
+        // Count each recorded recomputation of the per-page entity-mention totals.
         metrics.summaryBuilds++;
       }
       const result = new Map();
@@ -358,11 +390,11 @@ async function start(imported) {
       }
       return result;
     });
-    const currentIndex = () => mentions().findIndex((m) => m.id === active());
+    const findActiveMentionIndex = () => mentions().findIndex((m) => m.id === active());
     /**
      * Focus an entity and clear the active mention so navigation starts afresh for that entity.
      */
-    function pin(id) {
+    function focusEntityAndResetMention(id) {
       setFocus(id);
       setActive('');
     }
@@ -370,33 +402,33 @@ async function start(imported) {
      * Send a one-based page choice to the current composition navigator.
      * A collapsed leaf has no mounted navigator.
      */
-    function pageGo(n) {
+    function selectCompositionPage(pageNumber) {
       if (!nav()) {
         setNotice('Reveal the Mutable Leaf to navigate.');
         return;
       }
-      nav().choose(n);
+      nav().choose(pageNumber);
     }
     let navigationPreviewPage;
     /**
      * Validate the current snapshot, select its first composed page and paint a transient navigation range.
      * Scroll the mounted frame into view after rendering.
      */
-    function navigate(r) {
+    function revealAndHighlightRange(currentRangeSnapshot) {
       try {
-        editor.textRanges.validate([r]);
-        const loc = occurrences(r)[0];
-        if (!loc) {
+        editor.textRanges.validate([currentRangeSnapshot]);
+        const firstFrameLocation = findComposedRangeLocations(currentRangeSnapshot)[0];
+        if (!firstFrameLocation) {
           throw Error('This passage needs a composition frame. Open it in Flint.');
         }
-        navigationPreviewPage = loc.page;
-        pageGo(loc.page);
-        editor.decorations.attachRanges('folio-navigation', [r], {
+        navigationPreviewPage = firstFrameLocation.page;
+        selectCompositionPage(firstFrameLocation.page);
+        editor.decorations.attachRanges('folio-navigation', [currentRangeSnapshot], {
           fill: '#edb74c',
         });
         requestAnimationFrame(() =>
           host
-            .querySelector('[data-frame="' + CSS.escape(loc.f.id) + '"][data-start]')
+            .querySelector('[data-frame="' + CSS.escape(firstFrameLocation.f.id) + '"][data-start]')
             ?.scrollIntoView({
               block: 'center',
               inline: 'nearest',
@@ -410,19 +442,26 @@ async function start(imported) {
      * Delete a shared annotation through its owner or remove a standalone Property with the editor command.
      * Clear the active occurrence only after the mutation.
      */
-    function removeMention() {
-      const mention = mentions()[currentIndex()];
-      const r = mention?.ranges[0];
-      const p = r && property(r);
-      if (!p) {
+    function deleteActiveMention() {
+      const mention = mentions()[findActiveMentionIndex()];
+      const mentionRange = mention?.ranges[0];
+      const liveProperty = mentionRange && findCurrentMentionProperty(mentionRange);
+      if (!liveProperty) {
         return;
       }
       try {
-        if (p.annotationId) {
-          editor.linkedAnnotations.deleteAll(p.annotationId, p, r.contentKey);
+        if (liveProperty.annotationId) {
+          editor.linkedAnnotations.deleteAll(
+            liveProperty.annotationId,
+            liveProperty,
+            mentionRange.contentKey,
+          );
         } else {
-          const index = state.contents[r.contentKey].payload.standoffProperties.indexOf(p);
-          editor.commands.editStandoffProperty(r.nodeKey, index, p, 'delete');
+          const index =
+            state.contents[mentionRange.contentKey].payload.standoffProperties.indexOf(
+              liveProperty,
+            );
+          editor.commands.editStandoffProperty(mentionRange.nodeKey, index, liveProperty, 'delete');
         }
         setActive('');
       } catch (e) {
@@ -432,21 +471,28 @@ async function start(imported) {
     /**
      * Activate an existing mention and navigate to its first current range.
      */
-    function visit(m) {
-      if (!m) {
+    function activateAndRevealMention(mention) {
+      if (!mention) {
         return;
       }
-      setActive(m.id);
-      navigate(m.ranges[0]);
+      setActive(mention.id);
+      revealAndHighlightRange(mention.ranges[0]);
     }
-    const step = (d) => {
-      const ms = mentions();
-      if (ms.length) {
-        visit(ms[(Math.max(d < 0 ? 0 : -1, currentIndex()) + d + ms.length) % ms.length]);
+    const cycleActiveMention = (direction) => {
+      const entityMentions = mentions();
+      if (entityMentions.length) {
+        activateAndRevealMention(
+          entityMentions[
+            (Math.max(direction < 0 ? 0 : -1, findActiveMentionIndex()) +
+              direction +
+              entityMentions.length) %
+              entityMentions.length
+          ],
+        );
       }
     };
     createEffect(() => {
-      const n = number();
+      const n = getCurrentPageNumber();
       const rs = mentions().flatMap((m) => (m.locations.some((l) => l.page === n) ? m.ranges : []));
       untrack(() =>
         editor.decorations.attachRanges('folio-focus', rs, {
@@ -455,13 +501,13 @@ async function start(imported) {
       );
     });
     createEffect(() => {
-      if (number() !== navigationPreviewPage) {
+      if (getCurrentPageNumber() !== navigationPreviewPage) {
         untrack(() => editor.decorations.clearHighlights('folio-navigation'));
       }
     });
     const interaction = {
       ...geometry,
-      cut: legalBreak,
+      cut: findGraphemeSafePageBreak,
       zoom,
       connect: (n) => setNav(n),
       disconnect: (n) => {
@@ -471,29 +517,33 @@ async function start(imported) {
       },
     };
     const readers = {
-      publication: compositionLeaf(
+      publication: createCompositionLeafComponent(
         {
           state,
           root,
           byId: {
-            get: contentKey,
+            get: findContentKeyForBlock,
           },
           editor,
           interaction,
         },
         metrics,
       ),
-      original: pdfLeaf(metrics, {
+      original: createPdfLeafComponent(metrics, {
         cacheBytes: 8 * 1024 * 1024,
       }),
     };
     /**
      * Convert the browser selection to current scalar snapshots, clearing an invalid selection and showing its error.
      */
-    function capture() {
+    function captureCurrentPageSelection() {
       try {
-        const s = spatialSelection(getSelection(), editor, nodeKeyByBlockId);
-        setSelection(s);
+        const capturedSelection = captureCanonicalPageSelection(
+          getSelection(),
+          editor,
+          nodeKeyByBlockId,
+        );
+        setSelection(capturedSelection);
         setNotice('');
       } catch (e) {
         setSelection();
@@ -503,24 +553,24 @@ async function start(imported) {
     /**
      * Validate the captured selection before opening Scry or a single-paragraph gloss, or committing a highlight.
      */
-    function annotate(action) {
+    function applySelectionAction(action) {
       try {
-        const s = selection();
-        if (!s) {
+        const capturedSelection = selection();
+        if (!capturedSelection) {
           throw Error('Select a passage on the Mutable page.');
         }
-        editor.textRanges.validate(s.ranges, 'cell');
+        editor.textRanges.validate(capturedSelection.ranges, 'cell');
         if (action === 'Scry') {
-          setScry(s);
+          setScry(capturedSelection);
         } else if (action === 'Gloss') {
-          if (s.ranges.length !== 1) {
+          if (capturedSelection.ranges.length !== 1) {
             throw Error('Select one logical paragraph for a Gloss.');
           }
-          if (!editor.gloss.openSpatial(s.ranges[0], s.anchor)) {
+          if (!editor.gloss.openSpatial(capturedSelection.ranges[0], capturedSelection.anchor)) {
             throw Error('Finish the open Gloss first.');
           }
         } else {
-          editor.rangeAnnotations.apply(s.ranges, 'style/highlight', '#ffe69b');
+          editor.rangeAnnotations.apply(capturedSelection.ranges, 'style/highlight', '#ffe69b');
         }
       } catch (e) {
         setNotice(e.message);
@@ -529,7 +579,7 @@ async function start(imported) {
     /**
      * Open the authoring view through the editor command on first activation and toggle its displayed state.
      */
-    async function toggleFlint() {
+    async function toggleFlintOccurrence() {
       if (!flint()) {
         await editor.commandRegistry.execute('flint.open', {
           targetKey: session.projection.state.rootKey,
@@ -540,25 +590,27 @@ async function start(imported) {
     }
     const [galleryStart, setGalleryStart] = createSignal(0);
     const galleryPages = createMemo(() =>
-      filtered() ? pages().filter((p) => counts().has(p.number)) : pages(),
+      filtered()
+        ? getPublicationPages().filter((p) => counts().has(p.number))
+        : getPublicationPages(),
     );
     /**
      * Select the one-based page and bring its group of eight thumbnails into the gallery window.
      */
-    function jumpToPage(n) {
-      pageGo(n);
-      setGalleryStart(Math.floor((n - 1) / 8) * 8);
+    function jumpToPage(pageNumber) {
+      selectCompositionPage(pageNumber);
+      setGalleryStart(Math.floor((pageNumber - 1) / 8) * 8);
     }
     const [openedFile, setOpenedFile] = createSignal(file);
-    const listed = () =>
+    const getVisibleThumbnails = () =>
       settings.files.includes(openedFile()) ? settings.files : [...settings.files, openedFile()];
     /**
      * Save the open native document on explicit request.
      * Prompt an imported unsaved candidate for its destination, then update the address only after the native save succeeds.
      */
-    async function save() {
+    async function savePublication() {
       try {
-        let dest;
+        let destinationFilename;
         if (imported && native.needsSaveDestination(id)) {
           const choice = window
             .prompt(
@@ -571,12 +623,12 @@ async function start(imported) {
           if (!choice) {
             return;
           }
-          dest = {
+          destinationFilename = {
             folder: settings.folder ?? '.',
             filename: /\.ink$/i.test(choice) ? choice : choice + '.ink',
           };
         }
-        const result = await native.save(id, dest);
+        const result = await native.save(id, destinationFilename);
         if (result?.phase !== 'saved') {
           throw Error(result?.error ?? native.notice ?? 'Check the save status.');
         }
@@ -593,34 +645,34 @@ async function start(imported) {
     /**
      * Resolve a dirty-document prompt before starting another imported publication.
      */
-    async function openPdf(candidate) {
+    async function confirmAndOpenImportedPdf(candidate) {
       if (native.isDirty(id) && !window.confirm('Discard unsaved changes and open the PDF?')) {
         return;
       }
-      await start(candidate);
+      await openAndMountPublication(candidate);
     }
     /**
      * Handle the reader’s save shortcut and prevent the browser default for that command.
      */
-    function keys(e) {
+    function handleManualSaveShortcut(e) {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 's') {
         e.preventDefault();
         e.stopImmediatePropagation();
-        void save();
+        void savePublication();
       }
     }
     /**
      * Consult the dirty-state prompt when the parent window requests closure.
      */
-    function closing(e) {
+    function guardUnsavedPublication(e) {
       if (native.isDirty(id) && !window.confirm('Discard unsaved changes and close Folio?')) {
         e.preventDefault();
       }
     }
-    document.addEventListener('folio-request-close', closing);
-    onCleanup(() => document.removeEventListener('folio-request-close', closing));
-    window.addEventListener('keydown', keys, true);
-    onCleanup(() => window.removeEventListener('keydown', keys, true));
+    document.addEventListener('folio-request-close', guardUnsavedPublication);
+    onCleanup(() => document.removeEventListener('folio-request-close', guardUnsavedPublication));
+    window.addEventListener('keydown', handleManualSaveShortcut, true);
+    onCleanup(() => window.removeEventListener('keydown', handleManualSaveShortcut, true));
     window.folioIII = {
       editor,
       native,
@@ -631,11 +683,12 @@ async function start(imported) {
       selection,
       mentions,
       nav,
-      save,
+      save: savePublication,
       file,
     };
     requestAnimationFrame(() =>
       requestAnimationFrame(() => {
+        // Elapsed milliseconds from the start of opening to the reader’s scheduled ready sample.
         metrics.openMs = performance.now() - openStartedAt;
       }),
     );
@@ -644,7 +697,7 @@ async function start(imported) {
         <header class="folio-top">
           <strong>Folio</strong>
           <h1>{root.payload.metadata.title ?? root.payload.metadata.name}</h1>
-          <PdfActions open={openPdf} />
+          <PdfActions open={confirmAndOpenImportedPdf} />
           <select
             aria-label="Open publication"
             value={openedFile()}
@@ -652,7 +705,7 @@ async function start(imported) {
               location.href = '?file=' + encodeURIComponent(e.currentTarget.value);
             }}
           >
-            <For each={listed()}>
+            <For each={getVisibleThumbnails()}>
               {(f) => (
                 <option value={f} selected={openedFile() === f}>
                   {f}
@@ -660,24 +713,26 @@ async function start(imported) {
               )}
             </For>
           </select>
-          <button onClick={save}>Save{native.isDirty(id) ? ' *' : ''}</button>
-          <button onClick={toggleFlint}>{flint() ? 'Close Flint' : 'Open in Flint'}</button>
+          <button onClick={savePublication}>Save{native.isDirty(id) ? ' *' : ''}</button>
+          <button onClick={toggleFlintOccurrence}>
+            {flint() ? 'Close Flint' : 'Open in Flint'}
+          </button>
         </header>
         <nav class="reading-tools">
           <For each={['Bind entity', 'Scry', 'Gloss', 'Highlight']}>
             {(label) => (
               <button
                 onPointerDown={(e) => e.preventDefault()}
-                onClick={() => annotate(label === 'Bind entity' ? 'Scry' : label)}
+                onClick={() => applySelectionAction(label === 'Bind entity' ? 'Scry' : label)}
               >
                 {label}
               </button>
             )}
           </For>
-          <button disabled={!mentions().length} onClick={() => step(-1)}>
+          <button disabled={!mentions().length} onClick={() => cycleActiveMention(-1)}>
             Previous reference
           </button>
-          <button disabled={!mentions().length} onClick={() => step(1)}>
+          <button disabled={!mentions().length} onClick={() => cycleActiveMention(1)}>
             Next reference
           </button>
           <label>
@@ -730,8 +785,8 @@ async function start(imported) {
                 {(p) => (
                   <button
                     aria-label={'Gallery page ' + p.number}
-                    aria-current={p.number === number() ? 'page' : undefined}
-                    onClick={() => pageGo(p.number)}
+                    aria-current={p.number === getCurrentPageNumber() ? 'page' : undefined}
+                    onClick={() => selectCompositionPage(p.number)}
                   >
                     <svg viewBox={'0 0 ' + p.width + ' ' + p.height} aria-hidden="true">
                       <For each={p.frames}>
@@ -770,12 +825,12 @@ async function start(imported) {
           </Show>
           <div
             class="reader-spread"
-            onPointerUp={capture}
-            onKeyUp={capture}
+            onPointerUp={captureCurrentPageSelection}
+            onKeyUp={captureCurrentPageSelection}
             onClick={(e) => {
               const id = e.target.closest('[data-entity]')?.dataset.entity;
               if (id) {
-                pin(id);
+                focusEntityAndResetMention(id);
               }
             }}
           >
@@ -786,13 +841,13 @@ async function start(imported) {
             </ReactiveViewProvider>
           </div>
           <nav class="semantic-spine" aria-label="Semantic spine">
-            <For each={pages()}>
+            <For each={getPublicationPages()}>
               {(p) => (
                 <button
                   title={'Page ' + p.number + ' · ' + (counts().get(p.number) ?? 0) + ' mentions'}
                   aria-label={'Spine page ' + p.number}
                   data-marked={counts().has(p.number)}
-                  aria-current={number() === p.number ? 'page' : undefined}
+                  aria-current={getCurrentPageNumber() === p.number ? 'page' : undefined}
                   onClick={() => jumpToPage(p.number)}
                 >
                   {p.number}
@@ -821,22 +876,22 @@ async function start(imported) {
                   <button
                     class="entity-row"
                     aria-pressed={focus() === r.id}
-                    onClick={() => pin(r.id)}
+                    onClick={() => focusEntityAndResetMention(r.id)}
                   >
                     {r.name}
                     <b>{r.documentMentions}</b>
                   </button>
                 )}
               </For>
-              <Show when={row()}>
+              <Show when={findFocusedEntityRow()}>
                 {(r) => (
                   <>
                     <h3 ref={geometry.setInspector}>{r().name}</h3>
                     <p>
-                      {currentIndex() + 1} / {mentions().length} references
+                      {findActiveMentionIndex() + 1} / {mentions().length} references
                     </p>
-                    <button onClick={() => pin('')}>Clear focus</button>
-                    <button disabled={currentIndex() < 0} onClick={removeMention}>
+                    <button onClick={() => focusEntityAndResetMention('')}>Clear focus</button>
+                    <button disabled={findActiveMentionIndex() < 0} onClick={deleteActiveMention}>
                       Remove reference
                     </button>
                   </>
@@ -846,18 +901,22 @@ async function start(imported) {
                 <h3>On this page</h3>
                 <div class="page-markers">
                   <For
-                    each={mentions().filter((m) => m.locations.some((l) => l.page === number()))}
+                    each={mentions().filter((m) =>
+                      m.locations.some((l) => l.page === getCurrentPageNumber()),
+                    )}
                   >
                     {(m) => (
                       <button
                         title={'Reference ' + (mentions().indexOf(m) + 1)}
                         style={{
                           top:
-                            (100 * m.locations.find((l) => l.page === number()).f.frame.y) /
-                              pages()[number() - 1].height +
+                            (100 *
+                              m.locations.find((l) => l.page === getCurrentPageNumber()).f.frame
+                                .y) /
+                              getPublicationPages()[getCurrentPageNumber() - 1].height +
                             '%',
                         }}
-                        onClick={() => visit(m)}
+                        onClick={() => activateAndRevealMention(m)}
                       >
                         {mentions().indexOf(m) + 1}
                       </button>
@@ -882,12 +941,13 @@ async function start(imported) {
           </div>
         </Show>
         <footer>
-          Page {number()} of {pages().length} · {row()?.name ?? 'No entity focused'}{' '}
+          Page {getCurrentPageNumber()} of {getPublicationPages().length} ·{' '}
+          {findFocusedEntityRow()?.name ?? 'No entity focused'}{' '}
           <Show when={selection()}> · Passage selected</Show>
           <Show when={unplaced().length}>
             {' '}
             · {unplaced().length} blocks need frames{' '}
-            <button onClick={() => !flint() && toggleFlint()}>
+            <button onClick={() => !flint() && toggleFlintOccurrence()}>
               Read unplaced content in Flint
             </button>
           </Show>
@@ -900,10 +960,10 @@ async function start(imported) {
               editor={editor}
               api={api}
               inventory={inventory}
-              text={text}
-              property={property}
-              navigate={navigate}
-              focus={pin}
+              text={readCanonicalBlockText}
+              property={findCurrentMentionProperty}
+              navigate={revealAndHighlightRange}
+              focus={focusEntityAndResetMention}
               close={() => setScry()}
             />
           )}
@@ -916,15 +976,15 @@ async function start(imported) {
     history.replaceState(null, '', location.pathname);
   }
   const dispose = render(App, host);
-  const guard = (e) => {
+  const guardBrowserUnload = (e) => {
     if (native.isDirty(id)) {
       e.preventDefault();
       e.returnValue = '';
     }
   };
-  window.addEventListener('beforeunload', guard);
+  window.addEventListener('beforeunload', guardBrowserUnload);
   disposeReader = () => {
-    window.removeEventListener('beforeunload', guard);
+    window.removeEventListener('beforeunload', guardBrowserUnload);
     dispose();
     disposeFeature();
     gateway();
@@ -937,8 +997,8 @@ async function start(imported) {
 export function mountFolio(element, settings) {
   host = element;
   readVaultSettings = settings;
-  start().catch((e) => {
-    landing(e.message);
+  openAndMountPublication().catch((e) => {
+    mountPublicationChooser(e.message);
     console.error(e);
   });
   return () => disposeReader();

@@ -4,9 +4,9 @@
  * The import response leaves document naming and saving to the reader.
  *
  * Glossary
- * Asset lease — A managed-store transaction used to stage, publish and finish retained bytes or abort on failure.
- * Cavern identity — The identifier that scopes managed asset references and the active vault session.
- * Native wire — The serialized document envelope loaded or saved by Mutable’s persistence codec.
+ * [Asset lease](../metamorphosis/ontology/glossary.md#term-asset-lease) — A managed-store transaction used to stage, publish and finish retained bytes or abort on failure.
+ * [Cavern identity](../metamorphosis/ontology/glossary.md#term-cavern-identity) — The identifier that scopes managed asset references and the active vault session.
+ * [Native wire](../metamorphosis/ontology/glossary.md#term-native-wire) — The serialized document envelope loaded or saved by Mutable’s persistence codec.
  */
 import express from 'express';
 import sharp from 'sharp';
@@ -14,10 +14,10 @@ import { createHash, randomUUID } from 'node:crypto';
 import path from 'node:path';
 import { acquirePdf } from './asset-remote.mjs';
 import {
-  publicationParser,
-  extractPublication,
-  publicationDocument,
-  encodePublication,
+  publicationParser as createPublicationParser,
+  extractPublication as extractPublicationContentAndFrames,
+  publicationDocument as createPublicationDocument,
+  encodePublication as encodeAndValidatePublication,
 } from './folio-publication.mjs';
 import { PDF_LIMITS } from '../src/pdf/model';
 import { decodeBlockTree } from '../src/block-tree/codecs';
@@ -59,13 +59,13 @@ async function readImportSource(req, signal) {
  * Local bytes or a remotely acquired PDF pass through the same parser and native encoder.
  * A concurrent import receives 409; import resources are released when the request finishes.
  */
-export function folioRouter({ cavernId, store, knowledge, scope }) {
+function createFolioRouter({ cavernId, store, knowledge, scope }) {
   const router = express.Router();
   /**
    * Reuse existing digest-addressed bytes, otherwise stage and publish them under a lease.
    * Abort the lease and propagate failures to the importing request.
    */
-  async function retainManagedBytes(bytes, mediaType, assetId) {
+  async function storeOrReuseAssetBytes(bytes, mediaType, assetId) {
     const assets = store();
     if (!assets) {
       throw Error('The current vault has no managed asset store.');
@@ -111,12 +111,12 @@ export function folioRouter({ cavernId, store, knowledge, scope }) {
       }
       importing = true;
       const abort = new AbortController();
-      const cancel = () => {
+      const abortImportOnDisconnect = () => {
         if (!res.writableEnded) {
           abort.abort();
         }
       };
-      res.once('close', cancel);
+      res.once('close', abortImportOnDisconnect);
       let pdfParser;
       try {
         const { bytes, name, url } = await readImportSource(req, abort.signal);
@@ -141,31 +141,38 @@ export function folioRouter({ cavernId, store, knowledge, scope }) {
             : {}),
         };
         // Named assets can survive a later document admission failure; their IDs remain content-addressed.
-        const manageImportAsset = async (data, type) => {
+        const storeAndReferenceImportAsset = async (data, type) => {
           abort.signal.throwIfAborted();
           const assetId = 'sha256:' + createHash('sha256').update(data).digest('hex');
-          await retainManagedBytes(data, type, assetId);
+          await storeOrReuseAssetBytes(data, type, assetId);
           return {
+            /** Managed reference discriminator used by the native asset codec. */
             kind: 'managed',
+            /** Identity of the active Cavern that owns this asset. */
             cavernId,
+            /** Content address, formatted as sha256 followed by the lowercase hex digest. */
             assetId,
           };
         };
-        pdfParser = publicationParser({
+        pdfParser = createPublicationParser({
+          /** Single parsing worker per admitted HTTP import. */
           poolSize: 1,
+          /** Maximum parser time in milliseconds. */
           parseTimeoutMs: 120000,
+          /** Maximum number of pages allowed by the shared PDF policy. */
           maxPages: PDF_LIMITS.pages,
         });
-        const { pages, children } = await extractPublication(
+        const { pages, children } = await extractPublicationContentAndFrames(
           pdfParser,
           bytes,
           paper,
-          async (image) => manageImportAsset(await sharp(image).png().toBuffer(), 'image/png'),
+          async (image) =>
+            storeAndReferenceImportAsset(await sharp(image).png().toBuffer(), 'image/png'),
           id,
         );
-        const original = await manageImportAsset(bytes, 'application/pdf');
-        const wire = encodePublication(
-          publicationDocument(id, paper, original, pages, children),
+        const original = await storeAndReferenceImportAsset(bytes, 'application/pdf');
+        const wire = encodeAndValidatePublication(
+          createPublicationDocument(id, paper, original, pages, children),
           codec,
         );
         // Apply the native document size policy to UTF-8 bytes, independently of the source PDF budget.
@@ -173,8 +180,11 @@ export function folioRouter({ cavernId, store, knowledge, scope }) {
           throw Error('This publication exceeds the native document size limit.');
         }
         res.json({
+          /** New durable publication identifier carried inside the candidate wire. */
           id,
+          /** Display title derived from the PDF filename. */
           title,
+          /** Validated serialized native document. The browser admits this candidate before a manual save. */
           wire,
         });
       } catch (error) {
@@ -185,7 +195,7 @@ export function folioRouter({ cavernId, store, knowledge, scope }) {
         }
       } finally {
         pdfParser?.close();
-        res.off('close', cancel);
+        res.off('close', abortImportOnDisconnect);
         importing = false;
       }
     },
@@ -222,3 +232,6 @@ export function folioRouter({ cavernId, store, knowledge, scope }) {
   });
   return router;
 }
+
+// Retain the established module names used by external consumers.
+export { createFolioRouter as folioRouter };

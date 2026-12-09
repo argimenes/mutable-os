@@ -1,8 +1,8 @@
 /*
  * Glossary
- * Leaf — One occupant of a Folio spread, showing the original or the composed publication.
- * Frame — One placed image, text slice or rule within an imported page layout.
- * Continuation — A second or subsequent frame displaying another slice of the same canonical text block.
+ * [Leaf](../../../metamorphosis/ontology/glossary.md#term-folio-leaf) — One occupant of a Folio spread, showing the original or the composed publication.
+ * [Frame](../../../metamorphosis/ontology/glossary.md#term-layout-frame) — One placed image, text slice or rule within an imported page layout.
+ * [Continuation](../../../metamorphosis/ontology/glossary.md#term-continuation) — A second or subsequent frame displaying another slice of the same canonical text block.
  */
 /* Edition II composes frames in normal flow within independently scrolling spread leaves. The header inset is inherited from the base Folio study. */
 .folio-spread-host {
@@ -74,7 +74,7 @@
 .folio-pdf .mutable-pdf-page {
   margin: 0;
 }
-/* bands() assigns frames to these equal-width lanes and emits the minimum vertical gaps. */
+/* groupFramesIntoFlowBands assigns the two page lanes. Their CSS grid keeps imported gaps as minima when live text grows. */
 .folio-band {
   display: grid;
   grid-template-columns: 50% 50%;

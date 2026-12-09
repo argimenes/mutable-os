@@ -3,17 +3,17 @@
  * Wait for the PDF text layer and managed figures before recording overflow, sampled text and a resized review image.
  *
  * Glossary
- * Frame — One placed image, text slice or rule within an imported page layout.
- * Source PDF — The exact publication bytes from which the reader’s original placement and pagination were derived.
- * Fixture — A specified input document or temporary workspace used to reproduce the test.
+ * [Frame](../../../metamorphosis/ontology/glossary.md#term-layout-frame) — One placed image, text slice or rule within an imported page layout.
+ * [Source PDF](../../../metamorphosis/ontology/glossary.md#term-source-pdf) — The exact publication bytes from which the reader’s original placement and pagination were derived.
+ * [Fixture](../../../metamorphosis/ontology/glossary.md#term-fixture) — A specified input document or temporary workspace used to reproduce the test.
  */
 import { chromium } from 'playwright-core';
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import sharp from 'sharp';
-const here = fileURLToPath(new URL('.', import.meta.url));
-const evidence = path.join(here, 'evidence');
+const studyDirectory = fileURLToPath(new URL('.', import.meta.url));
+const evidence = path.join(studyDirectory, 'evidence');
 const url = process.env.FOLIO_TEST_URL ?? 'http://127.0.0.1:4176/experiments/folio/iii/';
 const browser = await chromium.launch(
   process.env.CHROME_BIN
@@ -40,7 +40,7 @@ try {
     ['newspapers', 2],
   ]) {
     const { blocks } = JSON.parse(
-      await readFile(path.join(here, 'generated', id + '.ink')),
+      await readFile(path.join(studyDirectory, 'generated', id + '.ink')),
     ).document;
     const sourcePages = blocks[0].properties.metadata.folio.pages;
     await page.goto(url + '?file=' + id + '.ink', {
@@ -75,10 +75,15 @@ try {
     const details = await page.evaluate(() => {
       const frames = [...document.querySelectorAll('.composed-frame')];
       return {
+        /** Number of mounted composed frames on the sample page. */
         frames: frames.length,
+        /** Mounted frames whose scroll width exceeds their client width by over two CSS pixels. */
         horizontalOverflow: frames.filter((e) => e.scrollWidth > e.clientWidth + 2).length,
+        /** Excerpts of at most 110 UTF-16 code units from the first four composed frames. */
         text: frames.slice(0, 4).map((e) => e.innerText.slice(0, 110)),
+        /** First 160 UTF-16 code units from the PDF text layer. */
         sourceSample: document.querySelector('.textLayer').textContent.slice(0, 160),
+        /** Rounded visible sheet height in viewport CSS pixels. */
         sheetHeight: Math.round(
           document.querySelector('.folio-sheet').getBoundingClientRect().height,
         ),

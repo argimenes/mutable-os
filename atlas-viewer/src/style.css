@@ -1,7 +1,7 @@
 /*
  * Glossary
- * Pane — One independently selected and scrolled set of tabs in the Atlas browser.
- * Board card — A pinned document identified by its repository path, positioned in integer grid cells.
+ * [Pane](../../metamorphosis/ontology/glossary.md#term-atlas-pane) — One independently selected and scrolled set of tabs in the Atlas browser.
+ * [Board card](../../metamorphosis/ontology/glossary.md#term-board-card) — A pinned document identified by its repository path, positioned in integer grid cells.
  */
 /* The Atlas shell owns the viewport height. Tabs, reading panes, board cards and graph canvases provide their own overflow and focus targets. Reader scroll restoration measures within each pane. */
 :root {
@@ -415,6 +415,7 @@ main {
 .scrim {
   display: none;
 }
+/* The reader saves scrollTop on this pane-local element; each split pane has its own scroll origin. */
 .view-scroll,
 .reading-scroll {
   overflow: auto;

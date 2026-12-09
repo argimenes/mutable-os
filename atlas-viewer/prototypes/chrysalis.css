@@ -1,7 +1,7 @@
 /*
  * Glossary
- * Cell — The historical model’s individually addressable representation of a scalar in an editing occurrence or passage.
- * Half-open range — Two gap positions bounding content, including the start and excluding the end.
+ * [Cell](../../metamorphosis/ontology/glossary.md#concept-character) — The historical model’s individually addressable representation of a scalar in an editing occurrence or passage.
+ * [Half-open range](../../metamorphosis/ontology/glossary.md#term-half-open-range) — Two gap positions bounding content, including the start and excluding the end.
  */
 /* Styles for the two disposable text experiments. Each historical Cell range owns a separate underline track so overlap remains visible in either colour scheme. */
 :root {
@@ -82,6 +82,7 @@ output {
   background-repeat: no-repeat;
   box-decoration-break: clone;
 }
+/* A span may carry both classes. Each writes one track so overlaps remain visible. */
 .range-red {
   --red-range-track: #ba233c;
 }

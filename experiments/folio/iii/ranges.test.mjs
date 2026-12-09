@@ -3,13 +3,13 @@
  * Concatenating the split halves must preserve the original scalar sequence exactly.
  *
  * Glossary
- * Grapheme — A user-perceived character, possibly made of several Unicode scalars; continuation cuts must preserve it.
- * Scalar gap — A text position between Unicode scalar values. A supplementary character advances it by one.
- * Continuation — A second or subsequent frame displaying another slice of the same canonical text block.
+ * [Grapheme](../../../metamorphosis/ontology/glossary.md#term-grapheme) — A user-perceived character, possibly made of several Unicode scalars; continuation cuts must preserve it.
+ * [Scalar gap](../../../metamorphosis/ontology/glossary.md#term-text-gap) — A text position between Unicode scalar values. A supplementary character advances it by one.
+ * [Continuation](../../../metamorphosis/ontology/glossary.md#term-continuation) — A second or subsequent frame displaying another slice of the same canonical text block.
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { legalBreak } from './ranges.mjs';
+import { legalBreak as findGraphemeSafePageBreak } from './ranges.mjs';
 test('edited continuations preserve every grapheme once in canonical order', () => {
   const continuationCases = [
     'One 👩🏽‍🔬 words e\u0301 and another',
@@ -26,7 +26,9 @@ test('edited continuations preserve every grapheme once in canonical order', () 
         (s) => [...text.slice(0, s.index + s.segment.length)].length,
       ),
     ]);
-    const selectedCuts = [0, 3, 8, 10, 64, undefined].map((n) => legalBreak(text, n));
+    const selectedCuts = [0, 3, 8, 10, 64, undefined].map((n) =>
+      findGraphemeSafePageBreak(text, n),
+    );
     assert.deepEqual(
       selectedCuts,
       [...selectedCuts].sort((a, b) => a - b),
@@ -40,5 +42,5 @@ test('edited continuations preserve every grapheme once in canonical order', () 
       text,
     );
   }
-  assert.equal(legalBreak('one two three', 7), 8);
+  assert.equal(findGraphemeSafePageBreak('one two three', 7), 8);
 });

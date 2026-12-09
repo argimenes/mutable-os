@@ -4,9 +4,9 @@
  * Each observation records work counters alongside timing and uses a scratch copy for the stripped document.
  *
  * Glossary
- * Source run — A standoff Property connecting reconstructed text to one item in the PDF extraction evidence.
- * Snapshot counter — The number of full document snapshots observed during the typing workload.
- * Baseline — A comparison input or measurement recorded before changing the condition under study.
+ * [Source run](../../metamorphosis/ontology/glossary.md#term-source-run) — A standoff Property connecting reconstructed text to one item in the PDF extraction evidence.
+ * [Snapshot counter](../../metamorphosis/ontology/glossary.md#term-snapshot-counter) — The number of full document snapshots observed during the typing workload.
+ * [Baseline](../../metamorphosis/ontology/glossary.md#term-baseline) — A comparison input or measurement recorded before changing the condition under study.
  */
 // Paired trials with the repository's standard Flint benchmark and identical native text.
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
@@ -64,14 +64,23 @@ for (const [trial, fixture] of [
   } = result;
   results.push({
     trial,
+    /** Dispatch-to-return milliseconds per beforeinput event, summarized as median, p95 and maximum. */
     sync,
+    /** Dispatch-to-first-microtask milliseconds, summarized as median, p95 and maximum. */
     settled,
+    /** Dispatch-to-next-animation-frame milliseconds, summarized as median, p95 and maximum. */
     frame,
+    /** Full repository snapshot calls counted during the typing sample. */
     snapshots,
+    /** Fetches targeting /api/services/ during the typing sample. */
     serviceRequests,
+    /** Worker constructor calls during the typing sample. */
     workerStarts,
+    /** True when the final mounted text equals the text captured before alternating insert/delete events. */
     restored,
+    /** Mounted reactive text flows counted at the end of the browser trial. */
     paragraphs,
+    /** Initial sampled mount text length in UTF-16 code units. */
     characters,
   });
 }

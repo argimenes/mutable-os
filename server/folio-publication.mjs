@@ -4,18 +4,18 @@
  * Parser item evidence is used at import and does not become a live text dependency.
  *
  * Glossary
- * Document DTO — The in-memory block tree passed to the native codec before serialization.
- * Native wire — The serialized document envelope loaded or saved by Mutable’s persistence codec.
- * Managed asset — Bytes retained by the asset store and referenced by cavern identity and content digest.
- * Frame — One placed image, text slice or rule within an imported page layout.
+ * [Document DTO](../metamorphosis/ontology/glossary.md#term-document-dto) — The in-memory block tree passed to the native codec before serialization.
+ * [Native wire](../metamorphosis/ontology/glossary.md#term-native-wire) — The serialized document envelope loaded or saved by Mutable’s persistence codec.
+ * [Managed asset](../metamorphosis/ontology/glossary.md#term-managed-asset) — Bytes retained by the asset store and referenced by cavern identity and content digest.
+ * [Frame](../metamorphosis/ontology/glossary.md#term-layout-frame) — One placed image, text slice or rule within an imported page layout.
  */
 import { LiteParse } from '@llamaindex/liteparse';
-import { reconstruct } from '../experiments/folio/reconstruct.mjs';
+import { reconstruct as reconstructPageDocument } from '../experiments/folio/reconstruct.mjs';
 /**
  * Configure extraction of images, geometry and text needed by reconstruction.
  * Callers may override parser options and own the returned parser’s lifetime.
  */
-export function publicationParser(options = {}) {
+function createPublicationParser(options = {}) {
   return new LiteParse({
     ocrEnabled: false,
     extractImages: true,
@@ -37,7 +37,7 @@ export function publicationParser(options = {}) {
  * Require a complete parse, register embedded images through the supplied asynchronous image writer, then project page children into a flat canonical reading order plus per-page frame descriptors.
  * The returned metrics include import heuristics, not audited semantic classifications.
  */
-export async function extractPublication(parser, source, paper, image, documentId) {
+async function extractPublicationContentAndFrames(parser, source, paper, image, documentId) {
   const start = performance.now();
   const parsed = await parser.parse(source);
   if (
@@ -51,7 +51,7 @@ export async function extractPublication(parser, source, paper, image, documentI
   for (const imageRecord of parsed.images) {
     assetsByImageName.set(imageRecord.name, await image(imageRecord.bytes));
   }
-  const { doc, counts, evidence } = reconstruct(paper, parsed, new Map(), {
+  const { doc, counts, evidence } = reconstructPageDocument(paper, parsed, new Map(), {
     retainHyphens: true,
     documentId,
   });
@@ -91,8 +91,11 @@ export async function extractPublication(parser, source, paper, image, documentI
   });
   const metrics = {
     ...counts,
+    /** Elapsed wall-clock milliseconds including parsing, image writes and frame construction. */
     ms: Math.round(performance.now() - start),
+    /** Frames whose import classifier assigned the caption kind. */
     captions: pages.flatMap((p) => p.frames).filter((f) => f.kind === 'caption').length,
+    /** Frames whose top is below 80% of page height and whose font size is under nine PDF points. */
     footnoteCandidates: pages.flatMap((p) =>
       p.frames.filter((f) => f.frame.y > p.height * 0.8 && f.fontSize < 9),
     ).length,
@@ -107,7 +110,7 @@ export async function extractPublication(parser, source, paper, image, documentI
  * Wrap the managed original and reading blocks in opposite leaves of one spread.
  * Pagination identity is the PDF digest, shared by both leaves; the collapsed original remains available on demand.
  */
-export function publicationDocument(id, paper, original, pages, children) {
+function createPublicationDocument(id, paper, original, pages, children) {
   const originalBlockId = id + '-pdf';
   const compositionId = id + '-composition';
   const sourceBlock = {
@@ -115,8 +118,11 @@ export function publicationDocument(id, paper, original, pages, children) {
     type: 'folio-original-block',
     asset: original,
     metadata: {
+      /** Managed reference to the original PDF bytes in this Cavern. */
       original,
+      /** SHA-256 of the source PDF. Only leaves sharing this domain can exchange page numbers. */
       pagination: paper.sha256,
+      /** Number of pages in the source; page navigation is one-based. */
       pages: pages.length,
     },
   };
@@ -150,8 +156,11 @@ export function publicationDocument(id, paper, original, pages, children) {
         metadata: {
           spread: {
             version: 3,
+            /** Durable id of the composed leaf traversed by the continuous projection. */
             continuousLeafId: id + '-b',
+            /** Initial share of available spread space allocated to the first leaf, from zero to one. */
             ratio: 0.5,
+            /** Saved navigation bindings, initially empty for this imported spread. */
             bindings: [],
           },
         },
@@ -177,7 +186,7 @@ export function publicationDocument(id, paper, original, pages, children) {
 /**
  * Decode the DTO with the supplied native codecs, assign deterministic placement identities and validate the exact UTF-8 bytes before returning the serialized wire string.
  */
-export function encodePublication(
+function encodeAndValidatePublication(
   dto,
   { decodeBlockTree, nativeEnvelope, captureNative, decodeNative },
 ) {
@@ -189,3 +198,11 @@ export function encodePublication(
   decodeNative(new TextEncoder().encode(wire), undefined, true);
   return wire;
 }
+
+// Retain the established module names used by external consumers.
+export {
+  createPublicationParser as publicationParser,
+  extractPublicationContentAndFrames as extractPublication,
+  createPublicationDocument as publicationDocument,
+  encodeAndValidatePublication as encodePublication,
+};

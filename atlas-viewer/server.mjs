@@ -4,15 +4,18 @@
  * The catalogue decides which repository paths are cited and the filesystem check below enforces their direct binding.
  *
  * Glossary
- * Cited source — A repository path linked by a catalogue document, inspected through the local source API.
- * Catalogue — A read-only projection of the Markdown documents in the selected checkout, including their headings, links and collections.
- * Listen port — The local TCP port assigned to the HTTP server. Zero asks the operating system to allocate one.
+ * [Cited source](../metamorphosis/ontology/glossary.md#term-cited-source) — A repository path linked by a catalogue document, inspected through the local source API.
+ * [Catalogue](../metamorphosis/ontology/glossary.md#term-catalogue) — A read-only projection of the Markdown documents in the selected checkout, including their headings, links and collections.
+ * [Listen port](../metamorphosis/ontology/glossary.md#term-listen-port) — The local TCP port assigned to the HTTP server. Zero asks the operating system to allocate one.
  */
 import http from 'node:http';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { allowed, catalogueReader } from './catalogue.mjs';
+import {
+  allowed as isAllowedCataloguePath,
+  catalogueReader as createCatalogueReader,
+} from './catalogue.mjs';
 if (process.env.ATLAS_VIEWER_ENABLED === '0') {
   console.log('Architecture Atlas is disabled by ATLAS_VIEWER_ENABLED.');
   process.exit(0);
@@ -22,7 +25,7 @@ const repositoryRoot = await fs.realpath(
   process.env.ATLAS_REPO || path.join(viewerDirectory, '..'),
 );
 const atlasDirectory = path.join(repositoryRoot, 'metamorphosis');
-const readCatalogue = catalogueReader(repositoryRoot, atlasDirectory);
+const readCatalogue = createCatalogueReader(repositoryRoot, atlasDirectory);
 const inspectableTextExtension =
   /\.(?:md|txt|cs|cshtml|[cm]?[jt]sx?|jsonl?|sql|xml|ya?ml|toml|css|html|py|ps1|sh|bat|razor|sln|csproj)$/i;
 const mime = {
@@ -36,7 +39,7 @@ const mime = {
  * Carry an HTTP status through asynchronous route handling.
  * The response boundary translates filesystem errors separately.
  */
-function reject(status, message) {
+function rejectRequestWithStatus(status, message) {
   throw Object.assign(new Error(message), {
     status,
   });
@@ -47,16 +50,16 @@ function reject(status, message) {
  * Fail with the route-specific status if access is outside this contract.
  */
 async function inspectCitedSource(id) {
-  if (!allowed(id)) {
-    reject(403, 'Outside the source catalogue.');
+  if (!isAllowedCataloguePath(id)) {
+    rejectRequestWithStatus(403, 'Outside the source catalogue.');
   }
   const { sources } = await readCatalogue();
   if (!sources.has(id) && !sources.has(path.posix.dirname(id))) {
-    reject(403, 'This file has no source reference in the Atlas.');
+    rejectRequestWithStatus(403, 'This file has no source reference in the Atlas.');
   }
   const target = await fs.realpath(path.join(repositoryRoot, id));
   if (path.relative(repositoryRoot, target).split(path.sep).join('/') !== id) {
-    reject(403, 'Source references must resolve directly inside the workspace.');
+    rejectRequestWithStatus(403, 'Source references must resolve directly inside the workspace.');
   }
   const stat = await fs.stat(target);
   if (stat.isDirectory() && sources.has(id)) {
@@ -64,17 +67,19 @@ async function inspectCitedSource(id) {
       await fs.readdir(target, {
         withFileTypes: true,
       })
-    ).filter((e) => e.isFile() && allowed(e.name) && inspectableTextExtension.test(e.name));
+    ).filter(
+      (e) => e.isFile() && isAllowedCataloguePath(e.name) && inspectableTextExtension.test(e.name),
+    );
     return {
       id,
       files: entries.map((e) => id + '/' + e.name).sort(),
     };
   }
   if (!stat.isFile() || !inspectableTextExtension.test(id)) {
-    reject(415, 'This reference is not a supported text source.');
+    rejectRequestWithStatus(415, 'This reference is not a supported text source.');
   }
   if (stat.size > 5_000_000) {
-    reject(413, 'This source exceeds the 5 MB inspection limit.');
+    rejectRequestWithStatus(413, 'This source exceeds the 5 MB inspection limit.');
   }
   return {
     id,
@@ -84,10 +89,10 @@ async function inspectCitedSource(id) {
 const server = http.createServer(async (req, res) => {
   try {
     if (req.method !== 'GET' && req.method !== 'HEAD') {
-      reject(405, 'Read-only viewer.');
+      rejectRequestWithStatus(405, 'Read-only viewer.');
     }
     if (!/^(localhost|127\.0\.0\.1)(:\d+)?$/.test(req.headers.host || '')) {
-      reject(403, 'Local requests only.');
+      rejectRequestWithStatus(403, 'Local requests only.');
     }
     const url = new URL(req.url, 'http://localhost');
     res.setHeader('X-Content-Type-Options', 'nosniff');
@@ -113,7 +118,7 @@ const server = http.createServer(async (req, res) => {
             .slice(0, 4000);
         }
       } else {
-        reject(404, 'Endpoint unavailable.');
+        rejectRequestWithStatus(404, 'Endpoint unavailable.');
       }
       res.setHeader('Content-Type', 'application/json; charset=utf-8');
       res.setHeader('Cache-Control', 'no-store');
@@ -121,8 +126,8 @@ const server = http.createServer(async (req, res) => {
       return;
     }
     const asset = decodeURIComponent(url.pathname.slice(1)) || 'index.html';
-    if (!allowed(asset)) {
-      reject(404, 'Asset unavailable.');
+    if (!isAllowedCataloguePath(asset)) {
+      rejectRequestWithStatus(404, 'Asset unavailable.');
     }
     const data = await fs.readFile(path.join(viewerDirectory, 'dist', asset));
     res.setHeader('Content-Type', mime[path.extname(asset)] || 'application/octet-stream');

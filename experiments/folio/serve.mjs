@@ -3,9 +3,9 @@
  * Give the reader the ordinary native store while leaving original study fixtures untouched on subsequent launches.
  *
  * Glossary
- * Vault — The filesystem collection in which the native store opens and explicitly saves documents.
- * Native .ink file — A serialized Mutable document containing canonical blocks and their placements.
- * Listen port — The local TCP port assigned to the HTTP server. Zero asks the operating system to allocate one.
+ * [Vault](../../metamorphosis/ontology/glossary.md#concept-vault) — The filesystem collection in which the native store opens and explicitly saves documents.
+ * [Native .ink file](../../metamorphosis/ontology/glossary.md#term-native-ink-file) — A serialized Mutable document containing canonical blocks and their placements.
+ * [Listen port](../../metamorphosis/ontology/glossary.md#term-listen-port) — The local TCP port assigned to the HTTP server. Zero asks the operating system to allocate one.
  */
 import { createServer } from 'vite';
 import express from 'express';
@@ -18,7 +18,7 @@ import { corpus } from './corpus.mjs';
  * Copy missing documents with exclusive create, mount a vault-scoped native API and listen on loopback.
  * Return the Vite handle to the caller for shutdown.
  */
-export async function serve({ port = 4174, vault } = {}) {
+async function startReconstructionStudyServer({ port = 4174, vault } = {}) {
   if (process.env.FOLIO_EXPERIMENT === '0') {
     throw Error('Folio experiment disabled');
   }
@@ -87,11 +87,16 @@ export async function serve({ port = 4174, vault } = {}) {
   );
   await vite.listen();
   return {
+    /** Caller-owned Vite server; its close method ends this study instance. */
     vite,
+    /** Loopback URL with the actual port assigned by the listener. */
     url: 'http://127.0.0.1:' + vite.httpServer.address().port + '/experiments/folio/',
   };
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const { url } = await serve();
+  const { url } = await startReconstructionStudyServer();
   console.log(url);
 }
+
+// Retain the established module names used by external consumers.
+export { startReconstructionStudyServer as serve };

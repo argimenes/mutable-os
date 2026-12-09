@@ -4,9 +4,9 @@
  * Report observations only after the individual assertions pass.
  *
  * Glossary
- * Scry — The panel that searches entities and publication text from a captured selection and binds selected mentions.
- * Thread — A transient SVG connector between mounted endpoints of a logical relationship.
- * Snapshot counter — The number of full document snapshots observed during the typing workload.
+ * [Scry](../../../metamorphosis/ontology/glossary.md#term-scry) — The panel that searches entities and publication text from a captured selection and binds selected mentions.
+ * [Thread](../../../metamorphosis/ontology/glossary.md#term-thread) — A transient SVG connector between mounted endpoints of a logical relationship.
+ * [Snapshot counter](../../../metamorphosis/ontology/glossary.md#term-snapshot-counter) — The number of full document snapshots observed during the typing workload.
  */
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright-core';
@@ -14,7 +14,7 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { serve } from './serve.mjs';
+import { serve as startPublicationStudyServer } from './serve.mjs';
 const evidence = fileURLToPath(new URL('./evidence/', import.meta.url));
 const vault = await mkdtemp(path.join(tmpdir(), 'folio-semantic-'));
 const server = process.env.FOLIO_TEST_URL
@@ -22,7 +22,7 @@ const server = process.env.FOLIO_TEST_URL
       url: process.env.FOLIO_TEST_URL,
       close: async () => {},
     }
-  : await serve({
+  : await startPublicationStudyServer({
       port: 0,
       vault,
     });
@@ -57,30 +57,30 @@ page.on('dialog', (d) => d.accept());
 const observations = {
   browser: browser.version(),
 };
-const button = (name) =>
+const findButtonByName = (name) =>
   page.getByRole('button', {
     name,
     exact: true,
   });
-const wait = (f, arg) =>
+const waitForReaderCondition = (f, arg) =>
   page.waitForFunction(f, arg, {
     timeout: 25000,
   });
-const paint = () =>
+const waitForTwoAnimationFrames = () =>
   page.evaluate(() => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok))));
 /**
  * Record elapsed driver milliseconds for the named journey step while awaiting its actual completion.
  */
-async function timed(name, work) {
+async function measureJourneyStep(name, work) {
   const start = performance.now();
   await work();
-  await paint();
+  await waitForTwoAnimationFrames();
   observations[name] = Math.round(performance.now() - start);
 }
 /**
  * Navigate to a native filename and wait for the edition III reader’s instrumentation to become ready.
  */
-async function open(file) {
+async function openAndAwaitPublication(file) {
   await page.goto(server.url + '?file=' + file, {
     waitUntil: 'commit',
   });
@@ -118,8 +118,8 @@ async function selectTerm(term) {
 /**
  * Measure mounted fragment and inspector bounds in the browser and check that the rendered SVG path endpoints fall inside their visible targets.
  */
-async function verifyEndpoints() {
-  await paint();
+async function assertThreadEndpointPositions() {
+  await waitForTwoAnimationFrames();
   assert.ok(
     await page.evaluate(() => {
       const svg = document.querySelector('.folio-threads');
@@ -128,51 +128,53 @@ async function verifyEndpoints() {
       const rects = [...document.querySelectorAll('.folio-range-layer path[fill="#79a889"]')].map(
         (p) => p.getBoundingClientRect(),
       );
-      const inside = (p, r) =>
-        p.x + stage.left >= r.left - 2 &&
-        p.x + stage.left <= r.right + 2 &&
-        p.y + stage.top >= r.top - 2 &&
-        p.y + stage.top <= r.bottom + 2;
+      const isPointWithinEndpointTolerance = (pathEndpoint, viewportBounds) =>
+        pathEndpoint.x + stage.left >= viewportBounds.left - 2 &&
+        pathEndpoint.x + stage.left <= viewportBounds.right + 2 &&
+        pathEndpoint.y + stage.top >= viewportBounds.top - 2 &&
+        pathEndpoint.y + stage.top <= viewportBounds.bottom + 2;
       const paths = [...svg.querySelectorAll('path')];
       return (
         paths.length > 0 &&
         paths.every(
           (path) =>
-            inside(path.getPointAtLength(0), heading) &&
-            rects.some((r) => inside(path.getPointAtLength(path.getTotalLength()), r)),
+            isPointWithinEndpointTolerance(path.getPointAtLength(0), heading) &&
+            rects.some((r) =>
+              isPointWithinEndpointTolerance(path.getPointAtLength(path.getTotalLength()), r),
+            ),
         )
       );
     }),
     'Thread endpoints align with the mounted inspector and highlight',
   );
 }
-const pdf = () =>
-  wait(
+const waitForOriginalTextLayer = () =>
+  waitForReaderCondition(
     () =>
       document.querySelector('.textLayer span') &&
       !document.querySelector('.folio-pdf')?.parentElement.querySelector('output'),
   );
-const snap = (name) =>
+const saveEvidenceScreenshot = (name) =>
   page.screenshot({
     path: path.join(evidence, name + '.png'),
   });
 try {
-  await open('bert.ink');
+  await openAndAwaitPublication('bert.ink');
   observations.openMs = await page.evaluate(() => folioIII.metrics.openMs);
   assert.equal(await page.locator('.folio-pdf').count(), 0);
-  await snap('reader');
+  await saveEvidenceScreenshot('reader');
   await selectTerm('BERT');
-  await button('Gloss').click();
+  await findButtonByName('Gloss').click();
   const gloss = page.getByRole('textbox', {
     name: 'Gloss',
   });
   await gloss.fill('note: Spatial annotation qualification');
   await gloss.press('Enter');
-  await wait(() => document.querySelector('[data-gloss]'));
+  await waitForReaderCondition(() => document.querySelector('[data-gloss]'));
   await selectTerm('BERT');
-  await button('Scry').click();
+  await findButtonByName('Scry').click();
   const query = page.getByLabel('Scry query');
-  const create = button('Create entity from search term');
+  const create = findButtonByName('Create entity from search term');
   const name = 'Scry verification ' + crypto.randomUUID();
   await query.fill('   ');
   assert.ok(await create.isDisabled());
@@ -202,42 +204,44 @@ try {
     [name],
   );
   await query.fill('Transformers');
-  await wait(() => document.querySelector('.folio-scry li'));
+  await waitForReaderCondition(() => document.querySelector('.folio-scry li'));
   assert.equal(await page.locator('blockquote').innerText(), 'BERT');
   await query.fill('BERT');
-  await wait(
+  await waitForReaderCondition(
     () =>
       !Array.from(document.querySelectorAll('button')).find(
         (b) => b.textContent === 'Bind original selection',
       )?.disabled,
   );
-  await snap('scry');
-  await timed('singleBindMs', () => button('Bind original selection').click());
-  await wait(() => folioIII.mentions().length === 1);
+  await saveEvidenceScreenshot('scry');
+  await measureJourneyStep('singleBindMs', () =>
+    findButtonByName('Bind original selection').click(),
+  );
+  await waitForReaderCondition(() => folioIII.mentions().length === 1);
   await page.evaluate(() => folioIII.editor.repository.undo());
-  await wait(() => folioIII.inventory.state.rows.length === 0);
+  await waitForReaderCondition(() => folioIII.inventory.state.rows.length === 0);
   await selectTerm('BERT');
-  await button('Scry').click();
-  await button('Select all matches').click();
-  await timed('multiBindMs', () => button('Bind selected mentions').click());
-  await wait(() => folioIII.mentions().length > 2);
+  await findButtonByName('Scry').click();
+  await findButtonByName('Select all matches').click();
+  await measureJourneyStep('multiBindMs', () => findButtonByName('Bind selected mentions').click());
+  await waitForReaderCondition(() => folioIII.mentions().length > 2);
   observations.references = await page.evaluate(() => folioIII.mentions().length);
-  await timed('manualSaveMs', async () => {
+  await measureJourneyStep('manualSaveMs', async () => {
     await page
       .getByRole('button', {
         name: /^Save/,
       })
       .click();
-    await wait(() => !folioIII.native.isDirty(folioIII.id));
+    await waitForReaderCondition(() => !folioIII.native.isDirty(folioIII.id));
   });
-  await timed('sourceRevealMs', async () => {
-    await button('Reveal left leaf').click();
-    await pdf();
+  await measureJourneyStep('sourceRevealMs', async () => {
+    await findButtonByName('Reveal left leaf').click();
+    await waitForOriginalTextLayer();
   });
-  await button('Collapse left leaf').click();
-  await timed('repeatRevealMs', async () => {
-    await button('Reveal left leaf').click();
-    await pdf();
+  await findButtonByName('Collapse left leaf').click();
+  await measureJourneyStep('repeatRevealMs', async () => {
+    await findButtonByName('Reveal left leaf').click();
+    await waitForOriginalTextLayer();
   });
   await page.getByLabel('Navigation binding').selectOption('navigation/page');
   await page.evaluate(() => {
@@ -245,7 +249,7 @@ try {
     window.sourceCanvas = document.querySelector('.folio-pdf canvas');
     window.sheet = document.querySelector('.folio-sheet');
   });
-  await timed('swapMs', () => button('Swap Leaves').click());
+  await measureJourneyStep('swapMs', () => findButtonByName('Swap Leaves').click());
   assert.ok(
     await page.evaluate(
       () =>
@@ -258,7 +262,7 @@ try {
   await page.evaluate(() => folioIII.editor.repository.undo());
   assert.equal(await page.locator('.spread-leaf').first().getAttribute('data-leaf'), 'left');
   await page.evaluate(() => folioIII.editor.repository.redo());
-  await button('Swap Leaves').click();
+  await findButtonByName('Swap Leaves').click();
   assert.ok(
     await page.evaluate(() => sourceCanvas === document.querySelector('.folio-pdf canvas')),
   );
@@ -273,16 +277,16 @@ try {
     width: 1480,
     height: 670,
   });
-  await paint();
+  await waitForTwoAnimationFrames();
   const workStart = await page.evaluate(() => ({
     ...folioIII.metrics,
   }));
   await page.locator('[data-leaf=left] .folio-viewport').hover();
-  await timed('linkedScrollMs', async () => {
+  await measureJourneyStep('linkedScrollMs', async () => {
     for (let i = 0; i < 24; i++) {
       await page.mouse.wheel(0, i % 12 < 6 ? 18 : -18);
     }
-    await paint();
+    await waitForTwoAnimationFrames();
   });
   observations.scrollDeliveries = await page.evaluate(
     (n) => folioIII.metrics.received - n,
@@ -306,65 +310,71 @@ try {
       name: /^Save/,
     })
     .click();
-  await wait(() => !folioIII.native.isDirty(folioIII.id));
+  await waitForReaderCondition(() => !folioIII.native.isDirty(folioIII.id));
   const revision = await page.evaluate(() => folioIII.editor.repository.state.revision);
   const networkStart = requests.length;
-  await button('Clear focus').click();
-  await timed('focusSpineMinimapMs', () => page.locator('.entity-row').first().click());
-  await timed('referenceMs', () => button('Next reference').click());
-  await timed('galleryMs', () => button('Gallery').click());
+  await findButtonByName('Clear focus').click();
+  await measureJourneyStep('focusSpineMinimapMs', () =>
+    page.locator('.entity-row').first().click(),
+  );
+  await measureJourneyStep('referenceMs', () => findButtonByName('Next reference').click());
+  await measureJourneyStep('galleryMs', () => findButtonByName('Gallery').click());
   assert.ok((await page.locator('.page-gallery svg').count()) <= 8);
-  await button('Gallery page 3').click();
-  await wait(() => document.querySelector('[aria-label="Original PDF page"]').value === '3');
-  await timed('threadsMs', () => button('Threads').click());
-  await button('Spotlight').click();
-  await wait(() => document.querySelector('.folio-sheet img')?.naturalWidth > 0);
-  await snap('semantic-spread');
+  await findButtonByName('Gallery page 3').click();
+  await waitForReaderCondition(
+    () => document.querySelector('[aria-label="Original PDF page"]').value === '3',
+  );
+  await measureJourneyStep('threadsMs', () => findButtonByName('Threads').click());
+  await findButtonByName('Spotlight').click();
+  await waitForReaderCondition(() => document.querySelector('.folio-sheet img')?.naturalWidth > 0);
+  await saveEvidenceScreenshot('semantic-spread');
   await page.getByLabel('Zoom').selectOption('1.25');
   await page.setViewportSize({
     width: 1420,
     height: 920,
   });
-  await paint();
-  await button('Spine page 1').click();
-  await button('Gallery').click();
-  await button('Next reference').click();
-  await paint();
-  await wait(() => document.querySelector('.folio-threads path'));
-  await verifyEndpoints();
+  await waitForTwoAnimationFrames();
+  await findButtonByName('Spine page 1').click();
+  await findButtonByName('Gallery').click();
+  await findButtonByName('Next reference').click();
+  await waitForTwoAnimationFrames();
+  await waitForReaderCondition(() => document.querySelector('.folio-threads path'));
+  await assertThreadEndpointPositions();
   observations.visibleThreads = await page.locator('.folio-threads path').count();
   assert.equal(await page.evaluate(() => folioIII.editor.repository.state.revision), revision);
   observations.transientWrites = requests.slice(networkStart).filter((p) => p.includes('save'));
   assert.equal(observations.transientWrites.length, 0);
-  await button('Swap Leaves').click();
-  await verifyEndpoints();
+  await findButtonByName('Swap Leaves').click();
+  await assertThreadEndpointPositions();
   await page.evaluate(() => folioIII.editor.repository.undo());
-  await verifyEndpoints();
+  await assertThreadEndpointPositions();
   await page
     .getByRole('button', {
       name: /^Save/,
     })
     .click();
-  await wait(() => !folioIII.native.isDirty(folioIII.id));
+  await waitForReaderCondition(() => !folioIII.native.isDirty(folioIII.id));
   const transientRevision = await page.evaluate(() => folioIII.editor.repository.state.revision);
-  await button('Threads').click();
-  await paint();
+  await findButtonByName('Threads').click();
+  await waitForTwoAnimationFrames();
   const before = await page.evaluate(() => folioIII.metrics.threadFrames);
   await page.locator('.folio-sheet').hover();
   await page.mouse.wheel(0, 80);
-  await paint();
+  await waitForTwoAnimationFrames();
   assert.equal(await page.evaluate(() => folioIII.metrics.threadFrames), before);
   assert.equal(
     await page.evaluate(() => folioIII.editor.repository.state.revision),
     transientRevision,
   );
   assert.equal(await page.evaluate(() => folioIII.native.isDirty(folioIII.id)), false);
-  await button('Open in Flint').click();
-  await wait(() => document.querySelector('.folio-flint .reactive-standoff-flow'));
+  await findButtonByName('Open in Flint').click();
+  await waitForReaderCondition(() =>
+    document.querySelector('.folio-flint .reactive-standoff-flow'),
+  );
   observations.flintGloss = await page.locator('.folio-flint .mutable-gloss-anchor').count();
   assert.ok(observations.flintGloss > 0);
   assert.ok((await page.locator('.folio-flint svg [stroke="purple"]').count()) > 0);
-  await button('Spine page 1').click();
+  await findButtonByName('Spine page 1').click();
   const titleId = await page.locator('.composed-frame').first().getAttribute('data-frame');
   const flow = page.locator(
     '.folio-flint [data-block-id="' + titleId + '"] .reactive-standoff-flow',
@@ -379,7 +389,7 @@ try {
       head: 0,
     });
   });
-  await paint();
+  await waitForTwoAnimationFrames();
   await page.evaluate(() => {
     const { editor, metrics } = folioIII;
     metrics.record = true;
@@ -399,7 +409,7 @@ try {
     }
   });
   const requestCountBeforeTyping = requests.length;
-  await timed('flintEditsMs', async () => {
+  await measureJourneyStep('flintEditsMs', async () => {
     for (const ch of 'folio') {
       await page.keyboard.insertText(ch);
     }
@@ -440,13 +450,13 @@ try {
     .waitFor();
   await page.evaluate(([a, b]) => folioIII.editor.commands.joinStandoff(a, b), parts);
   assert.equal(await flow.textContent(), original);
-  await button('Close Flint').click();
+  await findButtonByName('Close Flint').click();
   await page
     .getByRole('button', {
       name: /^Save/,
     })
     .click();
-  await wait(() => !folioIII.native.isDirty(folioIII.id));
+  await waitForReaderCondition(() => !folioIII.native.isDirty(folioIII.id));
   assert.equal(
     await page.evaluate(async () => {
       const { native, id, file } = folioIII;
@@ -474,7 +484,7 @@ try {
       .map((m) => m.id)
       .sort(),
   );
-  await open('relocated-reading.ink');
+  await openAndAwaitPublication('relocated-reading.ink');
   await page.locator('.entity-row').first().click();
   assert.equal(await page.evaluate(() => folioIII.mentions().length), observations.references);
   assert.deepEqual(
@@ -487,10 +497,10 @@ try {
     beforeMove,
   );
   assert.ok((await page.locator('[data-gloss]').count()) > 0);
-  await button('Reveal left leaf').click();
-  await pdf();
-  await button('Spine page 3').click();
-  await wait(() => document.querySelector('.folio-sheet img')?.naturalWidth > 0);
+  await findButtonByName('Reveal left leaf').click();
+  await waitForOriginalTextLayer();
+  await findButtonByName('Spine page 3').click();
+  await waitForReaderCondition(() => document.querySelector('.folio-sheet img')?.naturalWidth > 0);
   observations.managedFigureWidth = await page
     .locator('.folio-sheet img')
     .first()

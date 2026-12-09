@@ -4,10 +4,10 @@
  * Binding validates current scalar ranges before creating canonical entity-reference Properties.
  *
  * Glossary
- * Scry — The panel that searches entities and publication text from a captured selection and binds selected mentions.
- * Mention — An occurrence of an entity reference in canonical text, potentially spanning multiple ranges.
- * Half-open range — Two gap positions bounding content, including the start and excluding the end.
- * Standoff Property — A typed annotation stored apart from inline text. The native imported range includes its final scalar.
+ * [Scry](../../../metamorphosis/ontology/glossary.md#term-scry) — The panel that searches entities and publication text from a captured selection and binds selected mentions.
+ * [Mention](../../../metamorphosis/ontology/glossary.md#concept-entity) — An occurrence of an entity reference in canonical text, potentially spanning multiple ranges.
+ * [Half-open range](../../../metamorphosis/ontology/glossary.md#term-half-open-range) — Two gap positions bounding content, including the start and excluding the end.
+ * [Standoff Property](../../../metamorphosis/ontology/glossary.md#term-property) — A typed annotation stored apart from inline text. The native imported range includes its final scalar.
  */
 import { createEffect, createSignal, For, Show, onCleanup } from 'solid-js';
 import { LerSession } from '../../../src/features/entity-references/ler-session';
@@ -17,14 +17,14 @@ import { TextSearch } from '../../../src/runtime/text-search';
 /**
  * Post a knowledge request to the current Folio host, forwarding cancellation and surfacing a server error message on failure.
  */
-export async function lookup(body, signal) {
+async function requestScopedEntityOperation(operationRequest, signal) {
   const r = await fetch('/api/folio/entity', {
     method: 'POST',
     signal,
     headers: {
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify(body),
+    body: JSON.stringify(operationRequest),
   });
   const v = await r.json();
   if (!r.ok) {
@@ -61,14 +61,15 @@ export function Scry(panel) {
   const [busy, setBusy] = createSignal(false);
   const [creating, setCreating] = createSignal(false);
   const [createdName, setCreatedName] = createSignal('');
-  const queryName = () => session.query().trim();
-  const canCreate = () => queryName() && queryName() !== createdName() && !busy() && !creating();
+  const getTrimmedEntityQuery = () => session.query().trim();
+  const canCreate = () =>
+    getTrimmedEntityQuery() && getTrimmedEntityQuery() !== createdName() && !busy() && !creating();
   let searchContext;
   let createAttempt;
   const reader = {
     /** Collect remote matches by entity ID, preserving each item of evidence, then augment the requested mention streams with current publication matches. The caller’s signal guards asynchronous lookup and the result’s final freshness check. */
     async search(query, signal) {
-      const output = await lookup(
+      const output = await requestScopedEntityOperation(
         {
           op: 'search',
           query: query.query,
@@ -195,7 +196,7 @@ export function Scry(panel) {
     if (!canCreate()) {
       return;
     }
-    const name = queryName();
+    const name = getTrimmedEntityQuery();
     const context = searchContext;
     if (createAttempt?.name !== name) {
       createAttempt = {
@@ -207,7 +208,7 @@ export function Scry(panel) {
     setCreating(true);
     setError('');
     try {
-      const { entity: created } = await lookup(createAttempt);
+      const { entity: created } = await requestScopedEntityOperation(createAttempt);
       setCreatedName(name);
       if (context.aborted) {
         return;
@@ -242,7 +243,7 @@ export function Scry(panel) {
           .join(',');
         groupsByRange.set(key, group);
       }
-      const alreadyLinked = (range) =>
+      const isRangeAlreadyLinked = (range) =>
         linked.some((existing) => {
           const property = panel.property(existing);
           // Native Properties include their last scalar. Snapshots exclude it.
@@ -252,7 +253,9 @@ export function Scry(panel) {
             property.end + 1 === range.end
           );
         });
-      const distinct = [...groupsByRange.values()].filter((group) => !group.every(alreadyLinked));
+      const distinct = [...groupsByRange.values()].filter(
+        (group) => !group.every(isRangeAlreadyLinked),
+      );
       for (const group of distinct) {
         editor.textRanges.validate(group, 'cell');
       }
@@ -372,7 +375,7 @@ export function Scry(panel) {
         <button
           type="button"
           aria-label="Create entity from search term"
-          title={'Create entity “' + queryName() + '”'}
+          title={'Create entity “' + getTrimmedEntityQuery() + '”'}
           disabled={!canCreate()}
           onClick={createEntity}
         >
@@ -432,3 +435,6 @@ export function Scry(panel) {
     </section>
   );
 }
+
+// Retain the established module names used by external consumers.
+export { requestScopedEntityOperation as lookup };

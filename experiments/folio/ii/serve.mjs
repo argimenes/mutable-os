@@ -4,9 +4,9 @@
  * Native stores and knowledge services remain scoped to this vault.
  *
  * Glossary
- * Asset lease — A managed-store transaction used to stage, publish and finish retained bytes or abort on failure.
- * Cavern identity — The identifier that scopes managed asset references and the active vault session.
- * Vault — The filesystem collection in which the native store opens and explicitly saves documents.
+ * [Asset lease](../../../metamorphosis/ontology/glossary.md#term-asset-lease) — A managed-store transaction used to stage, publish and finish retained bytes or abort on failure.
+ * [Cavern identity](../../../metamorphosis/ontology/glossary.md#term-cavern-identity) — The identifier that scopes managed asset references and the active vault session.
+ * [Vault](../../../metamorphosis/ontology/glossary.md#concept-vault) — The filesystem collection in which the native store opens and explicitly saves documents.
  */
 import { createServer } from 'vite';
 import express from 'express';
@@ -24,8 +24,11 @@ const root = path.resolve(studyDirectory, '../../..');
 /**
  * Prepare the study services before listening.
  * Return the bound URL and a close operation that releases Vite, knowledge, managed assets and filesystem workers.
+ * @param {object} [options] Settings for this server instance.
+ * @param {number} [options.port] TCP listen port; zero requests a free loopback port.
+ * @param {string} [options.vault] Directory used for native documents and managed assets.
  */
-export async function serve({
+async function startSpreadStudyServer({
   port = 4175,
   vault = path.resolve(studyDirectory, '../work/folio-ii'),
 } = {}) {
@@ -44,7 +47,7 @@ export async function serve({
    * Check the supplied bytes against the expected digest and reuse an existing asset.
    * For missing bytes, publish a store lease and abort that lease when staging or finishing fails.
    */
-  async function retainManagedAsset(bytes, mediaType, expected) {
+  async function storeManagedFixtureAsset(bytes, mediaType, expected) {
     const assetDigest = createHash('sha256').update(bytes).digest('hex');
     if (expected && assetDigest !== expected) {
       throw Error('Original hash mismatch');
@@ -124,13 +127,13 @@ export async function serve({
         }
       }
     }
-    await retainManagedAsset(
+    await storeManagedFixtureAsset(
       await readFile(path.resolve(studyDirectory, '../sources', paper.id + '.pdf')),
       'application/pdf',
       paper.sha256,
     );
   }
-  await retainManagedAsset(
+  await storeManagedFixtureAsset(
     await readFile(path.join(studyDirectory, 'generated/bert-figure-1.png')),
     'image/png',
   );
@@ -160,8 +163,11 @@ export async function serve({
   );
   await vite.listen();
   return {
+    /** Loopback URL with the actual port assigned by the listener. */
     url: 'http://127.0.0.1:' + vite.httpServer.address().port + '/experiments/folio/ii/',
+    /** Knowledge service owned by this study server. */
     knowledge,
+    /** Release Vite, knowledge, asset resources and filesystem workers for this instance. */
     close: async () => {
       await vite.close();
       await knowledge.close();
@@ -171,5 +177,8 @@ export async function serve({
   };
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  console.log((await serve()).url);
+  console.log((await startSpreadStudyServer()).url);
 }
+
+// Retain the established module names used by external consumers.
+export { startSpreadStudyServer as serve };

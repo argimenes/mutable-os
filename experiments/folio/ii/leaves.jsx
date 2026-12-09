@@ -5,18 +5,18 @@
  * Edition III adds its interactions through the supplied publication adapter.
  *
  * Glossary
- * Continuation — A second or subsequent frame displaying another slice of the same canonical text block.
- * Leaf — One occupant of a Folio spread, showing the original or the composed publication.
- * Navigation intent — Permission for the leaf handling a user gesture to publish navigation updates to its partner.
- * Page progress — The scroll offset as a fraction of the currently displayed page’s scrollable viewport height.
+ * [Continuation](../../../metamorphosis/ontology/glossary.md#term-continuation) — A second or subsequent frame displaying another slice of the same canonical text block.
+ * [Leaf](../../../metamorphosis/ontology/glossary.md#term-folio-leaf) — One occupant of a Folio spread, showing the original or the composed publication.
+ * [Navigation intent](../../../metamorphosis/ontology/glossary.md#term-navigation-intent) — Permission for the leaf handling a user gesture to publish navigation updates to its partner.
+ * [Page progress](../../../metamorphosis/ontology/glossary.md#term-page-progress) — The scroll offset as a fraction of the currently displayed page’s scrollable viewport height.
  */
 import { createEffect, createMemo, createSignal, For, onCleanup, onMount, Show } from 'solid-js';
 import { useReactiveView } from '../../../src/reactive-editor/context';
 import { useSpreadLeaf } from '../../../src/rendering/spread-block';
 import { mountPdfViewer } from '../../../src/pdf/viewer';
 import { inlineText, logicalInline } from '../../../src/block-tree/inline-sequence';
-const px = (value) => value + 'px';
-const assetURL = (asset) =>
+const formatCssPixels = (value) => value + 'px';
+const resolveAssetUrl = (asset) =>
   '/api/assets/' +
   encodeURIComponent(asset.assetId) +
   '/content?cavernId=' +
@@ -47,7 +47,7 @@ function mountLeafNavigation(props, metrics, composition) {
   const metadata = node.payload.metadata;
   const scope = useSpreadLeaf(props.nodeKey);
   const memory = scope?.memory ?? new Map();
-  const count = () => (composition ? composition().pages.length : metadata.pages);
+  const getPageCount = () => (composition ? composition().pages.length : metadata.pages);
   const pageDomain = createMemo(() => {
     if (!composition) {
       return metadata.original.assetId === 'sha256:' + metadata.pagination
@@ -63,7 +63,7 @@ function mountLeafNavigation(props, metrics, composition) {
       return metadata.pagination;
     }
   });
-  const [page, setPage] = createSignal(Math.min(count(), memory.get('page') ?? 1));
+  const [page, setPage] = createSignal(Math.min(getPageCount(), memory.get('page') ?? 1));
   let viewport;
   let hasLocalIntent = false;
   let position = memory.get('position') ?? 0;
@@ -71,14 +71,14 @@ function mountLeafNavigation(props, metrics, composition) {
   let appliedTop;
   let root;
   let live = true;
-  const scrollableHeight = () => Math.max(0, viewport.scrollHeight - viewport.clientHeight);
+  const getScrollableHeightPx = () => Math.max(0, viewport.scrollHeight - viewport.clientHeight);
   /** Apply the saved fractional position to the current viewport. Record its actual clamped pixel offset so the resulting browser scroll event cannot echo to the partner. */
   const restoreViewportProgress = () => {
     if (!live || !viewport) {
       return;
     }
     hasLocalIntent = false;
-    viewport.scrollTop = position * scrollableHeight();
+    viewport.scrollTop = position * getScrollableHeightPx();
     appliedTop = viewport.scrollTop;
     awaitingPageLayout = false;
   };
@@ -86,14 +86,14 @@ function mountLeafNavigation(props, metrics, composition) {
    * Change the one-based page and reset local progress.
    * Defer applying scrollTop until the new page has rendered.
    */
-  function select(value) {
-    if (value === page()) {
+  function selectLocalPage(pageNumber) {
+    if (pageNumber === page()) {
       return;
     }
     hasLocalIntent = false;
     position = 0;
     awaitingPageLayout = true;
-    setPage(value);
+    setPage(pageNumber);
   }
   let lease;
   createEffect(() => {
@@ -109,7 +109,7 @@ function mountLeafNavigation(props, metrics, composition) {
         metrics.received++;
         hasLocalIntent = false;
         if (event.type === 'navigation/page') {
-          select(Math.min(count(), event.page));
+          selectLocalPage(Math.min(getPageCount(), event.page));
         } else {
           position = event.position;
           if (!awaitingPageLayout) {
@@ -121,31 +121,31 @@ function mountLeafNavigation(props, metrics, composition) {
     });
   });
   createEffect(() => {
-    if (page() > count()) {
-      select(Math.max(1, count()));
+    if (page() > getPageCount()) {
+      selectLocalPage(Math.max(1, getPageCount()));
     }
   });
   const claimNavigationIntent = () => {
     lease?.intent();
     hasLocalIntent = true;
   };
-  const choose = (value) => {
+  const selectAndPublishPage = (pageNumber) => {
     claimNavigationIntent();
-    select(value);
+    selectLocalPage(pageNumber);
     lease?.publish({
       type: 'navigation/page',
-      page: value,
+      page: pageNumber,
     });
   };
   /** Publish page-relative progress only while this leaf owns the user gesture. Ignore a scroll echo at the last programmatically applied offset. */
-  const scroll = () => {
+  const publishOwnedScrollProgress = () => {
     if (!awaitingPageLayout && hasLocalIntent && lease?.currentIntent()) {
       const top = viewport.scrollTop;
       if (top === appliedTop) {
         return;
       }
       appliedTop = undefined;
-      const extent = scrollableHeight();
+      const extent = getScrollableHeightPx();
       position = extent ? top / extent : 0;
       metrics.published++;
       lease.publish({
@@ -172,10 +172,15 @@ function mountLeafNavigation(props, metrics, composition) {
     memory.set('position', position);
   });
   return {
+    /** Reactive current one-based page number, local to this mounted leaf. */
     page,
-    choose,
+    /** Claim user intent, select this page and publish it to compatible leaves. */
+    choose: selectAndPublishPage,
+    /** Canonical metadata of this leaf’s occupant, borrowed from the projection. */
     metadata,
+    /** Apply stored progress after the new page has rendered and has a scrollable extent. */
     ready: restoreViewportProgress,
+    /** Render the owned page selector and viewport around the supplied leaf contents. */
     view: (title, contents) => (
       <div
         class="folio-reader"
@@ -190,12 +195,12 @@ function mountLeafNavigation(props, metrics, composition) {
             <select
               aria-label={title + ' page'}
               value={page()}
-              onChange={(e) => choose(+e.currentTarget.value)}
+              onChange={(e) => selectAndPublishPage(+e.currentTarget.value)}
             >
               <For
                 each={Array.from(
                   {
-                    length: count(),
+                    length: getPageCount(),
                   },
                   (_, i) => i + 1,
                 )}
@@ -203,7 +208,7 @@ function mountLeafNavigation(props, metrics, composition) {
                 {(n) => <option value={n}>{n}</option>}
               </For>
             </select>{' '}
-            / {count()}
+            / {getPageCount()}
           </label>
         </header>
         <div
@@ -220,7 +225,7 @@ function mountLeafNavigation(props, metrics, composition) {
               claimNavigationIntent();
             }
           }}
-          onScroll={scroll}
+          onScroll={publishOwnedScrollProgress}
         >
           {contents}
         </div>
@@ -232,7 +237,7 @@ function mountLeafNavigation(props, metrics, composition) {
  * Create an original-source component factory.
  * Its optional byte budget controls a single verified source cache shared across mounts of this reader.
  */
-export function pdfLeaf(metrics, { cacheBytes = 0 } = {}) {
+function createPdfLeafComponent(metrics, { cacheBytes = 0 } = {}) {
   let cached; // One verified source per publication reader. PDF.js takes ownership of its input.
   /**
    * Load source bytes for this occurrence, cancel loading on unmount and pass a disposable copy of cached bytes to PDF.js.
@@ -248,7 +253,7 @@ export function pdfLeaf(metrics, { cacheBytes = 0 } = {}) {
     onMount(async () => {
       try {
         const asset = n.metadata.original;
-        const url = assetURL(asset);
+        const url = resolveAssetUrl(asset);
         let bytes;
         if (cached?.url === url) {
           bytes = cached.bytes.slice();
@@ -326,7 +331,7 @@ export function pdfLeaf(metrics, { cacheBytes = 0 } = {}) {
  * A frame crossing the page midpoint owns a band.
  * Original gaps are minima so growing text pushes subsequent content down.
  */
-function bands(page) {
+function groupFramesIntoFlowBands(page) {
   const rules = page.rules
     .filter((r) => r.width > 0)
     .map((frame) => ({
@@ -380,7 +385,7 @@ function bands(page) {
  * Create the composition reader and its per-publication serialized image queue.
  * The caller supplies canonical block access and optional spatial interactions.
  */
-export function compositionLeaf(publication, metrics) {
+function createCompositionLeafComponent(publication, metrics) {
   // Keep managed figure reads within the store's foreground concurrency limit alongside the PDF.
   let imageQueue = Promise.resolve();
   /**
@@ -396,14 +401,14 @@ export function compositionLeaf(publication, metrics) {
      * Queue the figure fetch or retry.
      * Check cancellation before starting and before publishing the object URL.
      */
-    function load() {
+    function loadFigureImage() {
       setError('');
       imageQueue = imageQueue.then(async () => {
         if (abort.signal.aborted) {
           return;
         }
         try {
-          const response = await fetch(assetURL(props.c.payload.asset), {
+          const response = await fetch(resolveAssetUrl(props.c.payload.asset), {
             signal: abort.signal,
           });
           if (!response.ok) {
@@ -420,7 +425,7 @@ export function compositionLeaf(publication, metrics) {
         }
       });
     }
-    onMount(load);
+    onMount(loadFigureImage);
     onCleanup(() => {
       abort.abort();
       if (url) {
@@ -428,7 +433,7 @@ export function compositionLeaf(publication, metrics) {
       }
     });
     return (
-      <Show when={!error()} fallback={<button onClick={load}>{error()} · Retry</button>}>
+      <Show when={!error()} fallback={<button onClick={loadFigureImage}>{error()} · Retry</button>}>
         <img
           width={props.box.width}
           height={props.box.height}
@@ -448,12 +453,18 @@ export function compositionLeaf(publication, metrics) {
       throw Error('Unknown publication identity');
     }
     const interaction = publication.interaction;
+    // The publication adapter owns the geometry observer and chooses legal scalar cuts.
+    const {
+      mount: registerFrameGeometry,
+      overlay: renderFrameRangeOverlay,
+      cut: findGraphemeSafeBoundary,
+    } = interaction ?? {};
     if (interaction) {
       interaction.connect(nav);
       onCleanup(() => interaction.disconnect(nav));
     }
     const current = createMemo(() => root.payload.metadata.folio.pages[nav.page() - 1]);
-    const groups = createMemo(() => (current() ? bands(current()) : []));
+    const groups = createMemo(() => (current() ? groupFramesIntoFlowBands(current()) : []));
     createEffect(() => {
       current();
       queueMicrotask(nav.ready);
@@ -463,29 +474,29 @@ export function compositionLeaf(publication, metrics) {
      * The frame may instead be a horizontal rule.
      */
     function Frame({ item, side }) {
-      const { f, gap } = item;
-      const b = f.frame;
+      const { f: frameDescriptor, gap } = item;
+      const b = frameDescriptor.frame;
       const style = {
-        'margin-top': px(gap),
-        'margin-left': px(b.x - (side * current().width) / 2),
-        width: px(b.width + 1),
-        'min-height': px(b.height),
-        'font-family': f.family,
-        'font-size': px(f.fontSize ?? 12),
-        'line-height': px(f.leading ?? 14),
-        'text-align': f.align,
+        'margin-top': formatCssPixels(gap),
+        'margin-left': formatCssPixels(b.x - (side * current().width) / 2),
+        width: formatCssPixels(b.width + 1),
+        'min-height': formatCssPixels(b.height),
+        'font-family': frameDescriptor.family,
+        'font-size': formatCssPixels(frameDescriptor.fontSize ?? 12),
+        'line-height': formatCssPixels(frameDescriptor.leading ?? 14),
+        'text-align': frameDescriptor.align,
       };
-      if (f.kind === 'rule') {
+      if (frameDescriptor.kind === 'rule') {
         return <hr class="composed-rule" style={style} />;
       }
-      const key = () => byId.get(f.id);
+      const findFrameContentKey = () => byId.get(frameDescriptor.id);
       return (
         <Show
-          when={state.contents[key()]}
+          when={state.contents[findFrameContentKey()]}
           keyed
           fallback={<aside style={style}>Frame content unavailable</aside>}
         >
-          {(c) => <ContentFrame c={c} f={f} style={style} />}
+          {(c) => <ContentFrame c={c} f={frameDescriptor} style={style} />}
         </Show>
       );
     }
@@ -493,61 +504,67 @@ export function compositionLeaf(publication, metrics) {
      * Render this canonical block through one frame’s half-open scalar slice.
      * Partition text at inclusive Property boundaries and register the resulting span geometry for this occurrence when interactions are enabled.
      */
-    function ContentFrame({ c, f, style }) {
-      const b = f.frame;
-      if (c.viewType === 'image-block') {
+    function ContentFrame({ c: canonicalContent, f: frameDescriptor, style }) {
+      const frameBounds = frameDescriptor.frame;
+      if (canonicalContent.viewType === 'image-block') {
         return (
           <figure class="composed-figure" style={style}>
             <Show
-              when={interaction && c.payload.asset}
+              when={interaction && canonicalContent.payload.asset}
               fallback={
                 <img
-                  width={b.width}
-                  height={b.height}
+                  width={frameBounds.width}
+                  height={frameBounds.height}
                   src={
                     interaction
                       ? undefined
-                      : c.payload.asset
-                        ? assetURL(c.payload.asset)
-                        : c.payload.metadata.url
+                      : canonicalContent.payload.asset
+                        ? resolveAssetUrl(canonicalContent.payload.asset)
+                        : canonicalContent.payload.metadata.url
                   }
-                  alt={c.payload.metadata.alt}
+                  alt={canonicalContent.payload.metadata.alt}
                 />
               }
             >
-              <FigureImage c={c} box={b} />
+              <FigureImage c={canonicalContent} box={frameBounds} />
             </Show>
-            <Show when={c.payload.metadata.labels}>
+            <Show when={canonicalContent.payload.metadata.labels}>
               <details>
                 <summary>Figure labels</summary>
-                <For each={c.payload.metadata.labels}>{(label) => <p>{label}</p>}</For>
+                <For each={canonicalContent.payload.metadata.labels}>
+                  {(label) => <p>{label}</p>}
+                </For>
               </details>
             </Show>
           </figure>
         );
       }
       const slice = createMemo(() => {
-        void c.revision;
-        const text = inlineText(logicalInline(state, c));
+        void canonicalContent.revision;
+        const text = inlineText(logicalInline(state, canonicalContent));
         const chars = Array.from(text);
-        const cut = (value) =>
+        const resolveSliceBoundary = (value) =>
           interaction
-            ? interaction.cut(text, value)
+            ? findGraphemeSafeBoundary.call(interaction, text, value)
             : Math.min(chars.length, value ?? chars.length);
         return {
           chars,
-          start: cut(f.start ?? 0),
-          end: cut(f.end),
+          start: resolveSliceBoundary(frameDescriptor.start ?? 0),
+          end: resolveSliceBoundary(frameDescriptor.end),
         };
       });
       const runs = createMemo(() => {
         if (metrics.record) {
-          metrics.frameReads.push(c.key);
+          metrics.frameReads.push(canonicalContent.key);
         }
         const { chars, start, end } = slice();
-        const properties = (c.payload.standoffProperties ?? [])
+        const properties = (canonicalContent.payload.standoffProperties ?? [])
           .filter((p) => !p.isDeleted && p.end >= start && p.start < end)
-          .map((p) => (p.annotationId ? publication.editor.linkedAnnotations.resolve(p, c.key) : p))
+          .map((p) =>
+            p.annotationId
+              ? publication.editor.linkedAnnotations.resolve(p, canonicalContent.key)
+              : p,
+          )
           .filter((p) => !p.isDeleted);
         // Native Property ends are inclusive. Partition this half-open slice at
         // every style transition. Each output run becomes one span with one text
@@ -573,15 +590,25 @@ export function compositionLeaf(publication, metrics) {
       });
       let frame;
       if (interaction) {
-        onMount(() => onCleanup(interaction.mount(frame, c, f, slice)));
+        onMount(() =>
+          onCleanup(
+            registerFrameGeometry.call(
+              interaction,
+              frame,
+              canonicalContent,
+              frameDescriptor,
+              slice,
+            ),
+          ),
+        );
       }
       return (
         <div
           ref={frame}
           class="composed-frame"
           style={style}
-          data-frame={f.id}
-          data-content={c.key}
+          data-frame={frameDescriptor.id}
+          data-content={canonicalContent.key}
           data-start={slice().start}
         >
           <span class="folio-ink">
@@ -603,7 +630,9 @@ export function compositionLeaf(publication, metrics) {
               )}
             </For>
           </span>
-          <Show when={interaction}>{(i) => i().overlay(c, slice)}</Show>
+          <Show when={interaction}>
+            {(adapter) => renderFrameRangeOverlay.call(adapter(), canonicalContent, slice)}
+          </Show>
         </div>
       );
     }
@@ -613,8 +642,8 @@ export function compositionLeaf(publication, metrics) {
         class="folio-sheet"
         style={{
           zoom: interaction?.zoom(),
-          width: px(current()?.width ?? 0),
-          'min-height': px(current()?.height ?? 0),
+          width: formatCssPixels(current()?.width ?? 0),
+          'min-height': formatCssPixels(current()?.height ?? 0),
         }}
       >
         <For each={groups()}>
@@ -622,7 +651,7 @@ export function compositionLeaf(publication, metrics) {
             <div
               class="folio-band"
               style={{
-                'padding-top': px(g.gap),
+                'padding-top': formatCssPixels(g.gap),
               }}
             >
               <For each={g.lanes}>
@@ -639,3 +668,6 @@ export function compositionLeaf(publication, metrics) {
     );
   };
 }
+
+// Retain the established module names used by external consumers.
+export { createPdfLeafComponent as pdfLeaf, createCompositionLeafComponent as compositionLeaf };

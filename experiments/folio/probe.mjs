@@ -4,9 +4,9 @@
  * This offline probe writes evidence and a page-three raster.
  *
  * Glossary
- * Structure tree — The PDF’s tagged logical hierarchy, distinct from the parser’s geometrically inferred text groups.
- * Source PDF — The exact publication bytes from which the reader’s original placement and pagination were derived.
- * Fixture — A specified input document or temporary workspace used to reproduce the test.
+ * [Structure tree](../../metamorphosis/ontology/glossary.md#term-structure-tree) — The PDF’s tagged logical hierarchy, distinct from the parser’s geometrically inferred text groups.
+ * [Source PDF](../../metamorphosis/ontology/glossary.md#term-source-pdf) — The exact publication bytes from which the reader’s original placement and pagination were derived.
+ * [Fixture](../../metamorphosis/ontology/glossary.md#term-fixture) — A specified input document or temporary workspace used to reproduce the test.
  */
 // Two concrete gaps found on the corpus: missing layout blocks in CLI JSON
 // and graphics that did not yield an embedded image in LiteParse.
@@ -87,6 +87,7 @@ try {
     operatorCounts[op] = pageOperators.fnArray.filter((x) => x === OPS[op]).length;
   }
   const facts = {
+    /** Structure and text extracted from the deliberately tagged control PDF. */
     taggedControl: {
       tree: tagged.structureTree,
       items: tagged.textItems.map(({ text, mcid }) => ({
@@ -94,9 +95,13 @@ try {
         mcid,
       })),
     },
+    /** Field names present on the first CLI JSON page. */
     cliPageKeys: Object.keys(cliOutput.pages[0]),
+    /** Parser block count on the first API page; absent when blocks were not returned. */
     apiJsonBlockCount: firstApiPage.blocks?.length,
+    /** First parser block classified as a table, if present. */
     firstTable: firstApiPage.blocks.find((b) => b.kind === 'table'),
+    /** Independent PDF.js observations for the selected input page. */
     pdfjs: {
       version: '5.4.624',
       page: 3,

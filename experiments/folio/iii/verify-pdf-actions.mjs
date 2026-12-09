@@ -3,9 +3,9 @@
  * The URL case requires access to its external PDF fixture.
  *
  * Glossary
- * Managed asset — Bytes retained by the asset store and referenced by cavern identity and content digest.
- * Source PDF — The exact publication bytes from which the reader’s original placement and pagination were derived.
- * Native .ink file — A serialized Mutable document containing canonical blocks and their placements.
+ * [Managed asset](../../../metamorphosis/ontology/glossary.md#term-managed-asset) — Bytes retained by the asset store and referenced by cavern identity and content digest.
+ * [Source PDF](../../../metamorphosis/ontology/glossary.md#term-source-pdf) — The exact publication bytes from which the reader’s original placement and pagination were derived.
+ * [Native .ink file](../../../metamorphosis/ontology/glossary.md#term-native-ink-file) — A serialized Mutable document containing canonical blocks and their placements.
  */
 import assert from 'node:assert/strict';
 import { mkdtemp, readdir, readFile, rm } from 'node:fs/promises';
@@ -13,9 +13,9 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
-import { serve } from './serve.mjs';
+import { serve as startPublicationStudyServer } from './serve.mjs';
 const vault = await mkdtemp(path.join(tmpdir(), 'folio-pdf-actions-'));
-const server = await serve({
+const server = await startPublicationStudyServer({
   port: 0,
   vault,
   seed: false,
@@ -33,7 +33,8 @@ try {
   const page = await browser.newPage();
   page.on('pageerror', console.error);
   page.on('dialog', (d) => d.accept(d.type() === 'prompt' ? d.defaultValue() : undefined));
-  const nativeFilenames = async () => (await readdir(vault)).filter((n) => n.endsWith('.ink'));
+  const listNativeDocumentNames = async () =>
+    (await readdir(vault)).filter((n) => n.endsWith('.ink'));
   await page.goto(server.url, {
     waitUntil: 'commit',
   });
@@ -60,7 +61,7 @@ try {
   /**
    * Wait for the imported publication’s expected title and composed page, and assert that the import status is clear.
    */
-  async function ready(title) {
+  async function waitForPublicationReader(title) {
     await page.waitForFunction(
       (expected) =>
         document.querySelector('.folio-top h1')?.textContent === expected ||
@@ -76,8 +77,8 @@ try {
     assert.equal(await page.locator('.folio-top h1').innerText(), title);
     assert.ok(await page.locator('.folio-sheet').innerText());
   }
-  await ready('corner');
-  assert.deepEqual(await nativeFilenames(), []);
+  await waitForPublicationReader('corner');
+  assert.deepEqual(await listNativeDocumentNames(), []);
   await page
     .getByRole('button', {
       name: 'Reveal left leaf',
@@ -96,7 +97,7 @@ try {
   await page.reload({
     waitUntil: 'commit',
   });
-  await ready('corner');
+  await waitForPublicationReader('corner');
   await page
     .getByRole('button', {
       name: 'Import PDF from URL',
@@ -111,8 +112,8 @@ try {
       exact: true,
     })
     .click();
-  await ready('dummy');
-  assert.deepEqual(await nativeFilenames(), ['corner.ink']);
+  await waitForPublicationReader('dummy');
+  assert.deepEqual(await listNativeDocumentNames(), ['corner.ink']);
   assert.match(await page.locator('.folio-sheet').innerText(), /Dummy PDF file/i);
   await page.keyboard.press(process.platform === 'darwin' ? 'Meta+s' : 'Control+s');
   await page.waitForURL('**/?file=dummy.ink');

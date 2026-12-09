@@ -4,9 +4,9 @@
  * Native stores and knowledge services remain scoped to this vault.
  *
  * Glossary
- * Cavern identity — The identifier that scopes managed asset references and the active vault session.
- * Managed asset — Bytes retained by the asset store and referenced by cavern identity and content digest.
- * Vault — The filesystem collection in which the native store opens and explicitly saves documents.
+ * [Cavern identity](../../../metamorphosis/ontology/glossary.md#term-cavern-identity) — The identifier that scopes managed asset references and the active vault session.
+ * [Managed asset](../../../metamorphosis/ontology/glossary.md#term-managed-asset) — Bytes retained by the asset store and referenced by cavern identity and content digest.
+ * [Vault](../../../metamorphosis/ontology/glossary.md#concept-vault) — The filesystem collection in which the native store opens and explicitly saves documents.
  */
 import { createServer } from 'vite';
 import express from 'express';
@@ -15,7 +15,12 @@ import { constants } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
-import { cavernId as studyCavern, importAll, work, base } from './import.mjs';
+import {
+  cavernId as studyCavern,
+  importAll as importPublicationFixtures,
+  work,
+  base,
+} from './import.mjs';
 import { closeFilesystemWorkers } from '../../../scripts/stage-c-gates/filesystem.mjs';
 import { createManagedAssetService } from '../../../server/managed-assets-router.mjs';
 const studyDirectory = fileURLToPath(new URL('.', import.meta.url));
@@ -23,8 +28,13 @@ const root = path.resolve(studyDirectory, '../../..');
 /**
  * Prepare the study services before listening.
  * Return the bound URL and a close operation that releases Vite, knowledge, managed assets and filesystem workers.
+ * @param {object} [options] Settings for this server instance.
+ * @param {number} [options.port] TCP listen port; zero requests a free loopback port.
+ * @param {string} [options.vault] Directory used for native documents and managed assets.
+ * @param {boolean} [options.seed] Copy the study corpus when true; an external vault may supply its own documents.
+ * @param {string} [options.cavernId] Identity of the Cavern owning the managed assets and knowledge index.
  */
-export async function serve({
+async function startPublicationStudyServer({
   port = 4176,
   vault = path.resolve(studyDirectory, '../work/folio-semantic'),
   seed = true,
@@ -45,7 +55,7 @@ export async function serve({
    * Check the supplied bytes against the expected digest and reuse an existing asset.
    * For missing bytes, publish a store lease and abort that lease when staging or finishing fails.
    */
-  async function retainManagedAsset(bytes, mediaType, expected) {
+  async function storeManagedFixtureAsset(bytes, mediaType, expected) {
     const assetDigest = createHash('sha256').update(bytes).digest('hex');
     if (expected && assetDigest !== expected) {
       throw Error('Original hash mismatch');
@@ -119,7 +129,7 @@ export async function serve({
       if (e.code !== 'ENOENT') {
         throw e;
       }
-      await importAll();
+      await importPublicationFixtures();
       inventory = JSON.parse(await readFile(manifest));
     }
     for (const name of await readdir(path.join(studyDirectory, 'generated'))) {
@@ -139,7 +149,7 @@ export async function serve({
       }
     }
     for (const [digest, { file, type }] of Object.entries(inventory)) {
-      await retainManagedAsset(await readFile(path.resolve(base, file)), type, digest);
+      await storeManagedFixtureAsset(await readFile(path.resolve(base, file)), type, digest);
     }
   }
   await knowledge.acquire(scope);
@@ -180,8 +190,11 @@ export async function serve({
   );
   await vite.listen();
   return {
+    /** Loopback URL with the actual port assigned by the listener. */
     url: 'http://127.0.0.1:' + vite.httpServer.address().port + '/experiments/folio/iii/',
+    /** Knowledge service owned by this study server. */
     knowledge,
+    /** Release Vite, knowledge, asset resources and filesystem workers for this instance. */
     close: async () => {
       await vite.close();
       await knowledge.close();
@@ -197,7 +210,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   }
   console.log(
     (
-      await serve(
+      await startPublicationStudyServer(
         external
           ? {
               vault: path.resolve(external),
@@ -209,3 +222,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     ).url,
   );
 }
+
+// Retain the established module names used by external consumers.
+export { startPublicationStudyServer as serve };

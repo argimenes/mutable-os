@@ -3,16 +3,20 @@
  * The lexical path checks use the same relative IDs that the renderer passes to the inspection policy.
  *
  * Glossary
- * File stamp — Modification time plus byte count, used to decide whether a parsed catalogue entry can be reused.
- * Cited source — A repository path linked by a catalogue document, inspected through the local source API.
- * Anchor — A named destination inside a document, such as a heading ID or an explicit reference marker.
+ * [File stamp](../../metamorphosis/ontology/glossary.md#term-file-stamp) — Modification time plus byte count, used to decide whether a parsed catalogue entry can be reused.
+ * [Cited source](../../metamorphosis/ontology/glossary.md#term-cited-source) — A repository path linked by a catalogue document, inspected through the local source API.
+ * [Anchor](../../metamorphosis/ontology/glossary.md#term-document-link-anchor) — A named destination inside a document, such as a heading ID or an explicit reference marker.
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { catalogueReader, resolveLink, allowed } from '../catalogue.mjs';
+import {
+  catalogueReader as createCatalogueReader,
+  resolveLink as resolveCatalogueCitation,
+  allowed as isAllowedCataloguePath,
+} from '../catalogue.mjs';
 test('file-backed catalogue retains explicit reference anchors, metadata, edges and safe rendering', async (t) => {
   const repositoryRoot = await fs.mkdtemp(path.join(os.tmpdir(), 'atlas-test-'));
   t.after(() =>
@@ -30,7 +34,7 @@ test('file-backed catalogue retains explicit reference anchors, metadata, edges 
   await fs.writeFile(path.join(atlas, 'Two.md'), '# Two\n');
   await fs.mkdir(path.join(atlas, 'node_modules'));
   await fs.writeFile(path.join(atlas, 'node_modules', 'README.md'), '# Dependency guide');
-  const readCatalogue = catalogueReader(repositoryRoot, atlas);
+  const readCatalogue = createCatalogueReader(repositoryRoot, atlas);
   const initialCatalogue = await readCatalogue();
   const firstDocument = initialCatalogue.docs[0];
   assert.equal(firstDocument.title, 'Recorded title');
@@ -47,7 +51,10 @@ test('file-backed catalogue retains explicit reference anchors, metadata, edges 
 });
 test('source resolution is relative to the citing document and confined to the workspace', () => {
   assert.deepEqual(
-    resolveLink('metamorphosis/atlas/INDEX.md', '../../codex.netcore-master/A%20B.cs#L8'),
+    resolveCatalogueCitation(
+      'metamorphosis/atlas/INDEX.md',
+      '../../codex.netcore-master/A%20B.cs#L8',
+    ),
     {
       id: 'codex.netcore-master/A B.cs',
       anchor: 'L8',
@@ -60,7 +67,7 @@ test('source resolution is relative to the citing document and confined to the w
     'https://example.org',
     '%2e%2e/%2e%2e/.git/config',
   ]) {
-    assert.equal(resolveLink('metamorphosis/atlas/INDEX.md', href), null);
+    assert.equal(resolveCatalogueCitation('metamorphosis/atlas/INDEX.md', href), null);
   }
-  assert.equal(allowed('src/../.git'), false);
+  assert.equal(isAllowedCataloguePath('src/../.git'), false);
 });

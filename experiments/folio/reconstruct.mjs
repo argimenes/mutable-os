@@ -4,10 +4,10 @@
  * The native text owns scalar-indexed Properties; the evidence maps each reconstructed span back to its original page item.
  *
  * Glossary
- * Source run — A standoff Property connecting reconstructed text to one item in the PDF extraction evidence.
- * PDF point — A page geometry unit equal to one seventy-second of an inch.
- * Standoff Property — A typed annotation stored apart from inline text. The native imported range includes its final scalar.
- * Half-open range — Two gap positions bounding content, including the start and excluding the end.
+ * [Source run](../../metamorphosis/ontology/glossary.md#term-source-run) — A standoff Property connecting reconstructed text to one item in the PDF extraction evidence.
+ * [PDF point](../../metamorphosis/ontology/glossary.md#term-pdf-point) — A page geometry unit equal to one seventy-second of an inch.
+ * [Standoff Property](../../metamorphosis/ontology/glossary.md#term-property) — A typed annotation stored apart from inline text. The native imported range includes its final scalar.
+ * [Half-open range](../../metamorphosis/ontology/glossary.md#term-half-open-range) — Two gap positions bounding content, including the start and excluding the end.
  */
 // All geometry here is import-time PDFium viewport geometry in points. The
 // renderer receives a separate initial frame and is free to compose it differently.
@@ -178,7 +178,7 @@ function composeParagraph(lines, id, page, region, options) {
    * Advance the canonical text and its scalar cursor together.
    * Supplementary characters occupy two UTF-16 units but only one scalar.
    */
-  function append(value) {
+  function appendCanonicalText(value) {
     text += value;
     scalarOffset += scalarCount(value);
   }
@@ -209,10 +209,10 @@ function composeParagraph(lines, id, page, region, options) {
         item.x - (line.items[column - 1].x + line.items[column - 1].width) < item.fontSize * 0.12;
       if (scalarOffset && !prev.noSpaceAfter && !adjacent) {
         insertedSpaceOffsets.push(scalarOffset);
-        append(' ');
+        appendCanonicalText(' ');
       }
       const start = scalarOffset;
-      append(value);
+      appendCanonicalText(value);
       const key = 'p' + page + '-i' + item.index;
       const noSpaceAfter = !!(
         last &&
@@ -271,7 +271,7 @@ function composeParagraph(lines, id, page, region, options) {
  * Classify frames and pictures in source order before moving bottom-margin furniture after body text.
  * This conversion runs only at import.
  */
-export function reconstruct(paper, result, imageUrls, options = {}) {
+function reconstructPageDocument(paper, result, imageUrls, options = {}) {
   const docId = options.documentId ?? 'folio-' + paper.sha256.slice(0, 20);
   const doc = {
     type: 'document-block',
@@ -291,26 +291,45 @@ export function reconstruct(paper, result, imageUrls, options = {}) {
     children: [],
   };
   const evidence = {
+    /** Evidence format revision; capture offsets and page records use this schema. */
     version: 1,
+    /** Lowercase SHA-256 of the original PDF bytes. */
     source: paper.sha256,
+    /** Pinned extractor package and version that produced source item indices. */
     parser: '@llamaindex/liteparse@2.21.3',
+    /** Indexing convention at import; later text edits do not rewrite the evidence. */
     offsets: 'Unicode code points, half-open at import',
+    /** Source-order original-page evidence records, independent of editable text. */
     pages: [],
   };
   const counts = {
+    /** Source pages visited by reconstruction. */
     pages: 0,
+    /** All parser text items reported across visited pages, including empty items. */
     items: 0,
+    /** Emitted source-item-to-text mappings across accepted canonical text blocks. */
     mapped: 0,
+    /** Assigned items discarded from text composition because they contain no ink. */
     empty: 0,
+    /** Previously unassigned parser items associated with a reconstructed source block. */
     recovered: 0,
+    /** Items assigned to the unclassified fallback group. */
     unclassified: 0,
+    /** Canonical text blocks appended after composition. */
     textBlocks: 0,
+    /** Figure blocks appended with a source placement. */
     images: 0,
+    /** Reconstructed source groups classified as tables. */
     tables: 0,
+    /** Parser cells reported by reconstructed tables. */
     tableCells: 0,
+    /** Table cells with at least one source text-item index. */
     tableCellsWithLinks: 0,
+    /** Structure-tree roots summed across source pages. */
     tagRoots: 0,
+    /** Vector shape records reported across source pages. */
     shapes: 0,
+    /** Vector line records reported across source pages. */
     lines: 0,
   };
   for (const page of result.pages) {
@@ -321,9 +340,13 @@ export function reconstruct(paper, result, imageUrls, options = {}) {
       id,
       metadata: {
         folio: {
+          /** One-based source page number. */
           number,
+          /** Original page width in PDF points. */
           width,
+          /** Original page height in PDF points. */
           height,
+          /** Horizontal/vertical rule placements retained in page coordinates. */
           rules: [],
         },
       },
@@ -365,7 +388,7 @@ export function reconstruct(paper, result, imageUrls, options = {}) {
     /**
      * Install a figure and its independent source placement once; deleting the pending entry prevents the trailing unplaced-image pass from duplicating it.
      */
-    function imageBlock(image) {
+    function appendFigureBlockAndFrame(image) {
       const { bbox, rotation, name, id: imageId } = image;
       snapshot.images.push({
         imageId,
@@ -402,7 +425,7 @@ export function reconstruct(paper, result, imageUrls, options = {}) {
     for (const group of assignPageItems(page)) {
       const { block, items, index, recovered } = group;
       if (block.kind === 'figure' && pendingImages.has(block.id)) {
-        imageBlock(pendingImages.get(block.id));
+        appendFigureBlockAndFrame(pendingImages.get(block.id));
       }
       if (block.kind === 'rule' && block.bbox) {
         pageDto.metadata.folio.rules.push({
@@ -504,11 +527,11 @@ export function reconstruct(paper, result, imageUrls, options = {}) {
       }
     }
     for (const image of pendingImages.values()) {
-      imageBlock(image);
+      appendFigureBlockAndFrame(image);
     }
     // Put bottom-margin publication furniture after both columns in Flint.
-    const isFooter = (b) => b.metadata.folio.frame.y > height * 0.92;
-    pageDto.children.sort((a, b) => Number(isFooter(a)) - Number(isFooter(b)));
+    const isRunningFooter = (b) => b.metadata.folio.frame.y > height * 0.92;
+    pageDto.children.sort((a, b) => Number(isRunningFooter(a)) - Number(isRunningFooter(b)));
   }
   return {
     doc,
@@ -516,3 +539,6 @@ export function reconstruct(paper, result, imageUrls, options = {}) {
     counts,
   };
 }
+
+// Retain the established module names used by external consumers.
+export { reconstructPageDocument as reconstruct };

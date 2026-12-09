@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Glossary
-# Listen port — The local TCP port assigned to the HTTP server. Zero asks the operating system to allocate one.
-# Catalogue — A read-only projection of the Markdown documents in the selected checkout, including their headings, links and collections.
+# [Listen port](metamorphosis/ontology/glossary.md#term-listen-port) — The local TCP port assigned to the HTTP server. Zero asks the operating system to allocate one.
+# [Catalogue](metamorphosis/ontology/glossary.md#term-catalogue) — A read-only projection of the Markdown documents in the selected checkout, including their headings, links and collections.
 # Launch the local read-only viewer from a shell or Finder. Reuse a confirmed Atlas process; a listener on the requested port can belong to another application.
 set -eo pipefail
 
@@ -11,7 +11,7 @@ if [[ ${ATLAS_VIEWER_ENABLED:-1} == 0 ]]; then
   exit 0
 fi
 
-open_atlas() {
+open_atlas_url_in_browser() {
   local url=$1
   case "$(uname -s)" in
     Darwin) open "$url" || echo "Open $url in your browser." ;;
@@ -27,13 +27,13 @@ if ! [[ $port =~ ^[0-9]{1,5}$ ]] || (( 10#$port > 65535 )); then
   exit 1
 fi
 url="http://127.0.0.1:$((10#$port))"
-atlas_is_listening() {
+responds_with_atlas_title() {
   local candidate_url=$1
   curl --noproxy '*' --silent --fail --max-time 2 "$candidate_url/" | grep -Fq '<title>Architecture Atlas · Metamorphosis</title>'
 }
-if atlas_is_listening "$url"; then
+if responds_with_atlas_title "$url"; then
   echo "Architecture Atlas is already running at $url"
-  open_atlas "$url"
+  open_atlas_url_in_browser "$url"
   exit 0
 fi
 
@@ -57,6 +57,6 @@ node build.mjs
 exec node server.mjs > >(while IFS= read -r line; do
   printf '%s\n' "$line"
   if [[ $line == 'Architecture Atlas · http://127.0.0.1:'* ]]; then
-    open_atlas "${line##* }"
+    open_atlas_url_in_browser "${line##* }"
   fi
 done)

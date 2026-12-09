@@ -4,9 +4,9 @@
  * Screenshots and counters are written as study evidence.
  *
  * Glossary
- * Source run — A standoff Property connecting reconstructed text to one item in the PDF extraction evidence.
- * Flint — The continuous authoring view of the canonical document used alongside the spatial reader.
- * Fixture — A specified input document or temporary workspace used to reproduce the test.
+ * [Source run](../../metamorphosis/ontology/glossary.md#term-source-run) — A standoff Property connecting reconstructed text to one item in the PDF extraction evidence.
+ * [Flint](../../metamorphosis/ontology/glossary.md#term-flint) — The continuous authoring view of the canonical document used alongside the spatial reader.
+ * [Fixture](../../metamorphosis/ontology/glossary.md#term-fixture) — A specified input document or temporary workspace used to reproduce the test.
  */
 import { chromium } from 'playwright-core';
 import assert from 'node:assert/strict';
@@ -15,10 +15,10 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { corpus } from './corpus.mjs';
-import { serve } from './serve.mjs';
+import { serve as startReconstructionStudyServer } from './serve.mjs';
 const here = fileURLToPath(new URL('.', import.meta.url));
 const vault = await mkdtemp(path.join(tmpdir(), 'folio-qualification-'));
-const { vite, url } = await serve({
+const { vite, url } = await startReconstructionStudyServer({
   port: 0,
   vault,
 });

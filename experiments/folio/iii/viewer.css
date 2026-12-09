@@ -1,8 +1,8 @@
 /*
  * Glossary
- * Thread — A transient SVG connector between mounted endpoints of a logical relationship.
- * Fragment — A visible line rectangle from a mounted DOM Range, cached relative to its owning frame.
- * Stage — The overlay container whose origin defines thread path coordinates in CSS pixels.
+ * [Thread](../../../metamorphosis/ontology/glossary.md#term-thread) — A transient SVG connector between mounted endpoints of a logical relationship.
+ * [Fragment](../../../metamorphosis/ontology/glossary.md#term-fragment) — A visible line rectangle from a mounted DOM Range, cached relative to its owning frame.
+ * [Stage](../../../metamorphosis/ontology/glossary.md#term-stage) — The overlay container whose origin defines thread path coordinates in CSS pixels.
  */
 /* Edition III composes an inspector, gallery and semantic navigation around the spread. The stage is the containing block for cross-occurrence threads. */
 .folio-app {
@@ -225,6 +225,7 @@
 .folio-app .composed-frame {
   position: relative;
 }
+/* Range fragments use the mounted frame as their origin; thread paths use the entire reader stage. Both overlays pass input through to the text. */
 .folio-range-layer,
 .folio-threads {
   position: absolute;

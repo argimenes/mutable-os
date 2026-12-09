@@ -4,10 +4,10 @@
  * Diagnostics preserve cases where a caption, table or hyphen has ambiguous meaning.
  *
  * Glossary
- * Continuation — A second or subsequent frame displaying another slice of the same canonical text block.
- * Reviewed crop — The manually identified rectangle enclosing the diagram on page three of the pinned BERT paper.
- * Spread — A presentation block arranging two reader leaves and their navigation bindings.
- * Native .ink file — A serialized Mutable document containing canonical blocks and their placements.
+ * [Continuation](../../../metamorphosis/ontology/glossary.md#term-continuation) — A second or subsequent frame displaying another slice of the same canonical text block.
+ * [Reviewed crop](../../../metamorphosis/ontology/glossary.md#term-reviewed-crop) — The manually identified rectangle enclosing the diagram on page three of the pinned BERT paper.
+ * [Spread](../../../metamorphosis/ontology/glossary.md#term-spread) — A presentation block arranging two reader leaves and their navigation bindings.
+ * [Native .ink file](../../../metamorphosis/ontology/glossary.md#term-native-ink-file) — A serialized Mutable document containing canonical blocks and their placements.
  */
 // Second edition consumes the complete, immutable first-pass capture. It never needs that capture at edit time.
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
@@ -22,12 +22,12 @@ import { build } from 'esbuild';
 import { corpus } from '../corpus.mjs';
 const here = fileURLToPath(new URL('.', import.meta.url));
 const base = path.resolve(here, '..');
-const hash = (b) => createHash('sha256').update(b).digest('hex');
+const computeSha256 = (b) => createHash('sha256').update(b).digest('hex');
 export const cavernId = 'folio-ii-study';
-export const ref = (sha) => ({
+const createManagedAssetReference = (digestHex) => ({
   kind: 'managed',
   cavernId,
-  assetId: 'sha256:' + sha,
+  assetId: 'sha256:' + digestHex,
 });
 const out = path.join(here, 'generated');
 const nativeModule = path.join(base, 'work/native-ii.mjs');
@@ -81,8 +81,14 @@ async function buildSpreadCorpus() {
     const evidenceBytes = gunzipSync(
       await readFile(path.join(base, 'generated', paper.id + '.source.json.gz')),
     );
-    assert.equal(hash(evidenceBytes), sourceBlocks[0].properties.metadata.folio.evidenceSha256);
-    assert.equal(hash(await readFile(path.join(base, 'sources', paper.id + '.pdf'))), paper.sha256);
+    assert.equal(
+      computeSha256(evidenceBytes),
+      sourceBlocks[0].properties.metadata.folio.evidenceSha256,
+    );
+    assert.equal(
+      computeSha256(await readFile(path.join(base, 'sources', paper.id + '.pdf'))),
+      paper.sha256,
+    );
     const evidence = JSON.parse(evidenceBytes);
     const pages = [];
     const diagnostics = [];
@@ -97,7 +103,7 @@ async function buildSpreadCorpus() {
           ...provenance,
           evidence: '../../generated/' + provenance.evidence,
           version: 2,
-          original: ref(paper.sha256),
+          original: createManagedAssetReference(paper.sha256),
           pages,
         },
       },
@@ -174,7 +180,7 @@ async function buildSpreadCorpus() {
             const figure = {
               id: id + '-figure-1',
               type: 'image-block',
-              asset: ref(hash(png)),
+              asset: createManagedAssetReference(computeSha256(png)),
               metadata: {
                 alt: 'BERT pre-training and fine-tuning architectures',
                 captionId: sourceBlocks[0].id + '-p3-b2-0-ii',
@@ -233,7 +239,7 @@ async function buildSpreadCorpus() {
           let scalarOffset = 0;
           const styles = [];
           const mappings = new Map(binding.mappings.map((m) => [m.item, m]));
-          const append = (s) => {
+          const appendTextRun = (s) => {
             text += s;
             scalarOffset += scalarCount(s);
           };
@@ -245,7 +251,7 @@ async function buildSpreadCorpus() {
               continue;
             }
             if (prior && m.start > prior.end) {
-              append(' ');
+              appendTextRun(' ');
             }
             let value = m.normalized ?? item.text;
             if (item.text.trimEnd().endsWith('-') && !value.endsWith('-')) {
@@ -258,7 +264,7 @@ async function buildSpreadCorpus() {
               });
             }
             const start = scalarOffset;
-            append(value);
+            appendTextRun(value);
             for (const [test, type] of [
               [/bold|demibold/i, 'style/bold'],
               [/italic|oblique/i, 'style/italics'],
@@ -446,7 +452,7 @@ async function buildSpreadCorpus() {
           id: id + '-source',
           type: 'folio/pdf-leaf',
           metadata: {
-            original: ref(paper.sha256),
+            original: createManagedAssetReference(paper.sha256),
             pagination: paper.sha256,
             pages: pages.length,
           },
@@ -485,3 +491,6 @@ async function buildSpreadCorpus() {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   await buildSpreadCorpus();
 }
+
+// Retain the established module names used by external consumers.
+export { createManagedAssetReference as ref };

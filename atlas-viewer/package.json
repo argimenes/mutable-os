@@ -36,7 +36,7 @@
     "playwright-core": "1.56.1"
   },
   "glossary": {
-    "Catalogue": "A read-only projection of the Markdown documents in the selected checkout, including their headings, links and collections.",
-    "Trial entry": "A separately loadable browser example for one of the historical or Chrysalis editor models."
+    "Catalogue": "A read-only projection of the Markdown documents in the selected checkout, including their headings, links and collections. [Central definition](../metamorphosis/ontology/glossary.md#term-catalogue)",
+    "Trial entry": "A separately loadable browser example for one of the historical or Chrysalis editor models. [Central definition](../metamorphosis/ontology/glossary.md#term-trial-entry)"
   }
 }

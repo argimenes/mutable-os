@@ -5,15 +5,15 @@
  * One animation frame reads geometry before publishing SVG updates.
  *
  * Glossary
- * Fragment — A visible line rectangle from a mounted DOM Range, cached relative to its owning frame.
- * Stage — The overlay container whose origin defines thread path coordinates in CSS pixels.
- * Thread — A transient SVG connector between mounted endpoints of a logical relationship.
- * Scalar gap — A text position between Unicode scalar values. A supplementary character advances it by one.
- * UTF-16 offset — A JavaScript string or DOM text position measured in 16-bit code units. A supplementary character advances it by two.
+ * [Fragment](../../../metamorphosis/ontology/glossary.md#term-fragment) — A visible line rectangle from a mounted DOM Range, cached relative to its owning frame.
+ * [Stage](../../../metamorphosis/ontology/glossary.md#term-stage) — The overlay container whose origin defines thread path coordinates in CSS pixels.
+ * [Thread](../../../metamorphosis/ontology/glossary.md#term-thread) — A transient SVG connector between mounted endpoints of a logical relationship.
+ * [Scalar gap](../../../metamorphosis/ontology/glossary.md#term-text-gap) — A text position between Unicode scalar values. A supplementary character advances it by one.
+ * [UTF-16 offset](../../../metamorphosis/ontology/glossary.md#term-utf16-unit) — A JavaScript string or DOM text position measured in 16-bit code units. A supplementary character advances it by two.
  */
 import { createSignal, createEffect, onCleanup, For, batch } from 'solid-js';
 import { Region } from '../../../src/rendering/visual-effect-renderers';
-import { resolveThreads } from '../../../src/features/folio/threads';
+import { resolveThreads as projectVisibleThreadPaths } from '../../../src/features/folio/threads';
 // Decorations intersect a canonical Block in scalar coordinates. DOM Range
 // takes UTF-16 offsets. Keep the output relative to the mounted frame so
 // scrolling can reuse its fragments and zoom is removed exactly once.
@@ -21,39 +21,50 @@ import { resolveThreads } from '../../../src/features/folio/threads';
  * Intersect a canonical scalar interval with each mounted text span.
  * Convert only the intersecting offsets to DOM UTF-16 units and return frame-local rectangles with viewport zoom removed.
  */
-function measureFragments(
+function measureFrameLocalFragments(
   spans,
-  frameStart,
-  selectionStart,
-  selectionEnd,
-  origin,
-  scale,
+  frameStartScalar,
+  selectionStartScalar,
+  selectionEndScalar,
+  frameViewportBounds,
+  viewportZoom,
   instrument,
 ) {
-  let spanStart = frameStart;
+  let spanStartScalar = frameStartScalar;
   const fragments = [];
   for (const span of spans) {
     const scalars = Array.from(span.textContent);
-    const spanEnd = spanStart + scalars.length;
-    if (spanStart < selectionEnd && spanEnd > selectionStart && span.firstChild) {
+    const spanEndScalar = spanStartScalar + scalars.length;
+    if (
+      spanStartScalar < selectionEndScalar &&
+      spanEndScalar > selectionStartScalar &&
+      span.firstChild
+    ) {
       const range = document.createRange();
       range.setStart(
         span.firstChild,
-        scalars.slice(0, Math.max(0, selectionStart - spanStart)).join('').length,
+        scalars.slice(0, Math.max(0, selectionStartScalar - spanStartScalar)).join('').length,
       );
-      range.setEnd(span.firstChild, scalars.slice(0, selectionEnd - spanStart).join('').length);
+      range.setEnd(
+        span.firstChild,
+        scalars.slice(0, selectionEndScalar - spanStartScalar).join('').length,
+      );
       instrument.rangeReads++;
       for (const bounds of range.getClientRects()) {
         fragments.push({
-          x: (bounds.left - origin.left) / scale,
-          y: (bounds.top - origin.top) / scale,
-          width: bounds.width / scale,
-          height: bounds.height / scale,
+          /** Left edge of this fragment in CSS pixels relative to the unzoomed frame. */
+          x: (bounds.left - frameViewportBounds.left) / viewportZoom,
+          /** Top edge of this fragment in CSS pixels relative to the unzoomed frame. */
+          y: (bounds.top - frameViewportBounds.top) / viewportZoom,
+          /** Fragment width in frame-local CSS pixels after removing viewport zoom. */
+          width: bounds.width / viewportZoom,
+          /** Fragment height in frame-local CSS pixels after removing viewport zoom. */
+          height: bounds.height / viewportZoom,
         });
       }
     }
-    spanStart = spanEnd;
-    if (spanStart >= selectionEnd) {
+    spanStartScalar = spanEndScalar;
+    if (spanStartScalar >= selectionEndScalar) {
       break;
     }
   }
@@ -67,7 +78,7 @@ function measureFragments(
  * Text, decoration, font and size changes dirty shape geometry; focus, placement and scroll can require thread endpoint projection.
  * Dispose listeners and observers with the owner.
  */
-export function spatialGeometry(editor, nodeKeys, zoom, enabled, focus, instrument) {
+function createMountedFrameGeometry(editor, nodeKeys, zoom, enabled, focus, instrument) {
   const mounted = new Map();
   const [paths, setPaths] = createSignal([]);
   const [version, notifyMountChange] = createSignal(0);
@@ -79,7 +90,7 @@ export function spatialGeometry(editor, nodeKeys, zoom, enabled, focus, instrume
    * Queue at most one geometry frame for the live owner.
    * Multiple notifications before repaint share its reads.
    */
-  function invalidate() {
+  function scheduleGeometryFrame() {
     if (!closed && !pendingAnimationFrame) {
       pendingAnimationFrame = requestAnimationFrame(measureAndPublishFrame);
     }
@@ -116,7 +127,7 @@ export function spatialGeometry(editor, nodeKeys, zoom, enabled, focus, instrume
             if (start >= end) {
               continue;
             }
-            const fragments = measureFragments(
+            const fragments = measureFrameLocalFragments(
               spans,
               entry.slice().start,
               start,
@@ -184,7 +195,7 @@ export function spatialGeometry(editor, nodeKeys, zoom, enabled, focus, instrume
           rects: [inspector.getBoundingClientRect()],
         },
       ]);
-      next = resolveThreads(links, endpoints, bounds);
+      next = projectVisibleThreadPaths(links, endpoints, bounds);
     }
     batch(() => {
       for (const e of dirtyOccurrences) {
@@ -195,7 +206,7 @@ export function spatialGeometry(editor, nodeKeys, zoom, enabled, focus, instrume
   }
   const placement = new MutationObserver(() => {
     if (enabled()) {
-      invalidate();
+      scheduleGeometryFrame();
     }
   });
   const resize = new ResizeObserver((entries) => {
@@ -205,7 +216,7 @@ export function spatialGeometry(editor, nodeKeys, zoom, enabled, focus, instrume
         item.dirty = true;
       }
     }
-    invalidate();
+    scheduleGeometryFrame();
   });
   /**
    * Mark every currently mounted occurrence dirty after a shared zoom or font change.
@@ -214,17 +225,17 @@ export function spatialGeometry(editor, nodeKeys, zoom, enabled, focus, instrume
     for (const e of mounted.values()) {
       e.dirty = true;
     }
-    invalidate();
+    scheduleGeometryFrame();
   }
   /**
    * Schedule endpoint reprojection only when the thread overlay is enabled.
    */
-  function scroll() {
+  function scheduleThreadProjectionOnScroll() {
     if (enabled()) {
-      invalidate();
+      scheduleGeometryFrame();
     }
   }
-  document.addEventListener('scroll', scroll, true);
+  document.addEventListener('scroll', scheduleThreadProjectionOnScroll, true);
   document.fonts?.addEventListener('loadingdone', invalidateMountedFragments);
   createEffect(() => {
     zoom();
@@ -233,19 +244,19 @@ export function spatialGeometry(editor, nodeKeys, zoom, enabled, focus, instrume
   createEffect(() => {
     enabled();
     focus();
-    invalidate();
+    scheduleGeometryFrame();
   });
   onCleanup(() => {
     closed = true;
     cancelAnimationFrame(pendingAnimationFrame);
     resize.disconnect();
     placement.disconnect();
-    document.removeEventListener('scroll', scroll, true);
+    document.removeEventListener('scroll', scheduleThreadProjectionOnScroll, true);
     document.fonts?.removeEventListener('loadingdone', invalidateMountedFragments);
   });
   return {
     paths,
-    invalidate,
+    invalidate: scheduleGeometryFrame,
     /** Bind the SVG coordinate origin and watch leaf swaps that can move endpoints without changing their own dimensions. */
     setStage(el) {
       stage = el;
@@ -259,18 +270,25 @@ export function spatialGeometry(editor, nodeKeys, zoom, enabled, focus, instrume
     /** Keep the mounted inspector heading as the source of focus threads; a new heading invalidates stage paths. */
     setInspector(el) {
       inspector = el;
-      invalidate();
+      scheduleGeometryFrame();
     },
     /** Register one physical frame element. Its slice accessor returns canonical half-open scalar bounds; content revision, decoration changes and resizing dirty this occurrence. The caller owns the returned unregister callback and the Solid effect scope. */
     mount(element, content, frameDescriptor, slice) {
       const [shapes, set] = createSignal([]);
       const entry = {
+        /** Mounted frame DOM element; identity in the geometry cache. */
         el: element,
+        /** Durable canonical block id, shared by its continuation frames. */
         id: frameDescriptor.id,
+        /** Live accessor for the half-open canonical scalar range shown by this mount. */
         slice,
+        /** Solid accessor for the geometry last published to this frame. */
         shapes,
+        /** Publisher for this mount’s SVG shape signal. */
         set,
+        /** True until the next successful measurement pass begins processing this occurrence. */
         dirty: true,
+        /** Most recently computed overlay fragments in unscaled, frame-local CSS pixels. */
         cache: [],
       };
       mounted.set(element, entry);
@@ -280,12 +298,12 @@ export function spatialGeometry(editor, nodeKeys, zoom, enabled, focus, instrume
         content.revision;
         editor.decorations.nodes[nodeKeys().get(frameDescriptor.id)];
         entry.dirty = true;
-        invalidate();
+        scheduleGeometryFrame();
       });
       return () => {
         mounted.delete(element);
         resize.unobserve(element);
-        invalidate();
+        scheduleGeometryFrame();
       };
     },
     /** Render cached, frame-local SVG fragments for the content and this particular slice accessor. The same block may have several simultaneous continuation frames. */
@@ -321,3 +339,6 @@ export function spatialGeometry(editor, nodeKeys, zoom, enabled, focus, instrume
     },
   };
 }
+
+// Retain the established module names used by external consumers.
+export { createMountedFrameGeometry as spatialGeometry };

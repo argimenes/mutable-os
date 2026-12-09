@@ -4,13 +4,17 @@
  * Focused graphs restore dragged positions by document ID, while edges always come from the current catalogue.
  *
  * Glossary
- * Collection — A group of documents derived from their directory under metamorphosis.
- * Neighbour — Another document that cites the focus document, or is cited by it.
+ * [Collection](../../metamorphosis/ontology/glossary.md#term-collection) — A group of documents derived from their directory under metamorphosis.
+ * [Neighbour](../../metamorphosis/ontology/glossary.md#term-neighbour) — Another document that cites the focus document, or is cited by it.
  */
 import React, { useEffect, useRef, useState } from 'react';
 import cytoscape from 'cytoscape';
 import { Maximize, Plus, Minus } from 'lucide-react';
-import { groupFor, loadSaved, save } from './model';
+import {
+  groupFor as getCollectionPresentation,
+  loadSaved as readBrowserPreference,
+  save as persistBrowserPreference,
+} from './model';
 /**
  * Place collection branches at fixed overview positions and their documents on short rings.
  * Include at most one real citation per directed collection pair to keep the overview readable.
@@ -19,7 +23,7 @@ function collectionOverviewElements(docs) {
   const collectionByDocument = new Map();
   const nodes = [];
   const edges = [];
-  const add = (id, label, role, x, y, ink, action) =>
+  const appendOverviewNode = (id, label, role, x, y, ink, action) =>
     nodes.push({
       data: {
         id,
@@ -34,7 +38,7 @@ function collectionOverviewElements(docs) {
       },
     });
   const root = 'root';
-  add(root, 'Metamorphosis', 'root', 320, 130, '#e7f4d7', {
+  appendOverviewNode(root, 'Metamorphosis', 'root', 320, 130, '#e7f4d7', {
     id: 'metamorphosis/README.md',
   });
   const collectionPositions = {
@@ -54,10 +58,18 @@ function collectionOverviewElements(docs) {
       continue;
     }
     const [x, y] = point;
-    const [label] = groupFor(group);
-    add(group, label === 'Architecture Atlas' ? 'Atlas' : label, 'branch', x, y, '#b8d9ad', {
-      id: 'group:' + group,
-    });
+    const [label] = getCollectionPresentation(group);
+    appendOverviewNode(
+      group,
+      label === 'Architecture Atlas' ? 'Atlas' : label,
+      'branch',
+      x,
+      y,
+      '#b8d9ad',
+      {
+        id: 'group:' + group,
+      },
+    );
     edges.push({
       data: {
         source: root,
@@ -68,9 +80,17 @@ function collectionOverviewElements(docs) {
     files.forEach((doc, i) => {
       const a = (2 * Math.PI * i) / files.length + (group.length % 3) * 0.5;
       const r = 24 + (i % 3) * 12;
-      add(doc.id, '', 'leaf', x + Math.cos(a) * r * 1.3, y + Math.sin(a) * r, '#80ae99', {
-        id: doc.id,
-      });
+      appendOverviewNode(
+        doc.id,
+        '',
+        'leaf',
+        x + Math.cos(a) * r * 1.3,
+        y + Math.sin(a) * r,
+        '#80ae99',
+        {
+          id: doc.id,
+        },
+      );
       edges.push({
         data: {
           source: group,
@@ -120,42 +140,46 @@ function documentNeighbourhoodElements(docs, focus) {
     (d) => d.id !== focus && (doc.links.includes(d.id) || d.links.includes(focus)),
   );
   const elements = [];
-  const saved = loadSaved('layout:' + focus, {});
+  const saved = readBrowserPreference('layout:' + focus, {});
   /**
    * Append one labelled node.
    * Index -1 denotes the centre; other nodes start in successive rings of up to fourteen, unless the reader saved a dragged position.
    */
-  function node(d, i) {
-    const ring = Math.floor(i / 14);
-    const angle =
-      (2 * Math.PI * (i % 14)) / Math.min(14, neighbours.length - ring * 14) + ring * 0.25;
-    const pos =
-      i < 0
+  function appendNeighbourhoodNode(documentRecord, neighbourIndex) {
+    const ring = Math.floor(neighbourIndex / 14);
+    const angleRadians =
+      (2 * Math.PI * (neighbourIndex % 14)) / Math.min(14, neighbours.length - ring * 14) +
+      ring * 0.25;
+    const initialPosition =
+      neighbourIndex < 0
         ? {
             x: 0,
             y: 0,
           }
         : {
-            x: Math.cos(angle) * (255 + ring * 245),
-            y: Math.sin(angle) * (210 + ring * 205),
+            x: Math.cos(angleRadians) * (255 + ring * 245),
+            y: Math.sin(angleRadians) * (210 + ring * 205),
           };
-    const label = d.title.length > 40 ? d.title.slice(0, 38) + '…' : d.title;
+    const label =
+      documentRecord.title.length > 40
+        ? documentRecord.title.slice(0, 38) + '…'
+        : documentRecord.title;
     elements.push({
       data: {
-        id: d.id,
+        id: documentRecord.id,
         label,
-        role: i < 0 ? 'root' : 'doc',
-        ink: i < 0 ? '#e1f2cd' : '#a8d5be',
+        role: neighbourIndex < 0 ? 'root' : 'doc',
+        ink: neighbourIndex < 0 ? '#e1f2cd' : '#a8d5be',
         action: {
-          id: d.id,
+          id: documentRecord.id,
         },
       },
-      position: saved[d.id] || pos,
+      position: saved[documentRecord.id] || initialPosition,
     });
   }
-  node(doc, -1);
+  appendNeighbourhoodNode(doc, -1);
   neighbours.forEach((d, i) => {
-    node(d, i);
+    appendNeighbourhoodNode(d, i);
     if (doc.links.includes(d.id)) {
       elements.push({
         data: {
@@ -274,17 +298,20 @@ export default function Network({ docs, focus, onPick, compact = false }) {
       ],
     });
     graph.current = cy;
-    const fit = () => {
+    const fitVisibleGraph = () => {
       cy.resize();
       cy.fit(undefined, compact ? 12 : 48);
     };
-    fit();
-    const resizeObserver = new ResizeObserver(fit);
+    fitVisibleGraph();
+    const resizeObserver = new ResizeObserver(fitVisibleGraph);
     resizeObserver.observe(canvas);
     cy.on('tap', 'node', (e) => action.current(e.target.data('action')));
     if (focus) {
       cy.on('dragfree', 'node', () =>
-        save('layout:' + focus, Object.fromEntries(cy.nodes().map((n) => [n.id(), n.position()]))),
+        persistBrowserPreference(
+          'layout:' + focus,
+          Object.fromEntries(cy.nodes().map((n) => [n.id(), n.position()])),
+        ),
       );
     }
     ready(true);

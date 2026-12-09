@@ -3,9 +3,9 @@
  * The journey checks page-domain agreement, progress feedback, canonical selection, manual save and bounded work while Flint edits a visible frame.
  *
  * Glossary
- * Navigation intent — Permission for the leaf handling a user gesture to publish navigation updates to its partner.
- * Page progress — The scroll offset as a fraction of the currently displayed page’s scrollable viewport height.
- * Snapshot counter — The number of full document snapshots observed during the typing workload.
+ * [Navigation intent](../../../metamorphosis/ontology/glossary.md#term-navigation-intent) — Permission for the leaf handling a user gesture to publish navigation updates to its partner.
+ * [Page progress](../../../metamorphosis/ontology/glossary.md#term-page-progress) — The scroll offset as a fraction of the currently displayed page’s scrollable viewport height.
+ * [Snapshot counter](../../../metamorphosis/ontology/glossary.md#term-snapshot-counter) — The number of full document snapshots observed during the typing workload.
  */
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright-core';
@@ -14,12 +14,12 @@ import { tmpdir } from 'node:os';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { serve } from './serve.mjs';
+import { serve as startSpreadStudyServer } from './serve.mjs';
 import { corpus } from '../corpus.mjs';
 const here = fileURLToPath(new URL('.', import.meta.url));
 const evidence = path.join(here, 'evidence');
 const vault = await mkdtemp(path.join(tmpdir(), 'folio-ii-check-'));
-const server = await serve({
+const server = await startSpreadStudyServer({
   port: 0,
   vault,
 });
@@ -50,9 +50,9 @@ page.on('request', (r) => {
 const observations = {
   browser: browser.version(),
 };
-const frames = () =>
+const waitForTwoAnimationFrames = () =>
   page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
-const button = (name) =>
+const findButtonByName = (name) =>
   page.getByRole('button', {
     name,
     exact: true,
@@ -60,7 +60,7 @@ const button = (name) =>
 const mode = page.getByLabel('Navigation binding');
 const left = page.getByLabel('Original PDF page');
 const right = page.getByLabel('Mutable Folio page');
-const pdfReady = () =>
+const waitForOriginalTextLayer = () =>
   page.waitForFunction(
     () =>
       document.querySelector('[data-leaf=left] .textLayer span') &&
@@ -69,7 +69,7 @@ const pdfReady = () =>
 /**
  * Navigate to the requested paper and wait until both the publication session and composed page are observable.
  */
-async function open(paper = 'bert') {
+async function openAndAwaitSpread(paper = 'bert') {
   await page.goto(server.url + '?paper=' + paper, {
     waitUntil: 'commit',
   });
@@ -77,7 +77,7 @@ async function open(paper = 'bert') {
     timeout: 120000,
   });
 }
-const revision = () =>
+const readDocumentRevisions = () =>
   page.evaluate(() =>
     [folioII.publication, folioII.layout].map((s) => s.editor.repository.state.revision),
   );
@@ -86,22 +86,22 @@ const revision = () =>
  */
 async function selectPage(widget, number) {
   await widget.selectOption(String(number));
-  await frames();
+  await waitForTwoAnimationFrames();
 }
 /**
  * Wait for a specific control value after navigation delivery.
  */
-async function untilValue(widget, value) {
+async function waitForSelectedValue(widgetLabel, value) {
   await page.waitForFunction(
     ({ name, value }) =>
       document.querySelector('select[aria-label="' + name + '"]')?.value === value,
     {
-      name: await widget.getAttribute('aria-label'),
+      name: await widgetLabel.getAttribute('aria-label'),
       value: String(value),
     },
   );
 }
-const saveSpread = async () => {
+const clickSaveSpread = async () => {
   await page
     .getByRole('button', {
       name: /^Save spread/,
@@ -118,9 +118,13 @@ async function installWorkCounters() {
       return;
     }
     const work = (folioII.work = {
+      /** Calls to the wrapped repository snapshot methods on either document. */
       snapshots: 0,
+      /** Calls to build on a wrapped projection of either document. */
       builds: 0,
+      /** Invocations of the wrapped repository commit methods. */
       commits: 0,
+      /** Number of MutationRecords delivered for observed Explorer row subtrees. */
       explorerMutations: 0,
     });
     for (const s of [folioII.layout, folioII.publication]) {
@@ -158,12 +162,12 @@ const work = () =>
   page.evaluate(() => ({
     ...folioII.work,
   }));
-const viewport = (side) => page.locator('[data-leaf=' + side + '] .folio-viewport');
-const ratio = (side) =>
-  viewport(side).evaluate((el) => el.scrollTop / (el.scrollHeight - el.clientHeight));
-const pause = (ms) => new Promise((r) => setTimeout(r, ms));
+const findLeafViewport = (side) => page.locator('[data-leaf=' + side + '] .folio-viewport');
+const readLeafScrollFraction = (side) =>
+  findLeafViewport(side).evaluate((el) => el.scrollTop / (el.scrollHeight - el.clientHeight));
+const waitMilliseconds = (ms) => new Promise((r) => setTimeout(r, ms));
 try {
-  await open();
+  await openAndAwaitSpread();
   observations.mount = await page.evaluate(() => ({
     renderMs: folioII.metrics.mountMs,
     openToSecondFrameMs: folioII.metrics.openMs,
@@ -177,19 +181,19 @@ try {
     path: path.join(evidence, 'initial.png'),
   });
   let t = performance.now();
-  await button('Reveal left leaf').click();
-  await pdfReady();
+  await findButtonByName('Reveal left leaf').click();
+  await waitForOriginalTextLayer();
   observations.firstRevealMs = performance.now() - t;
   assert.equal(await page.evaluate(() => folioII.metrics.live), 2);
   await mode.selectOption('navigation/page');
-  await saveSpread();
+  await clickSaveSpread();
   await installWorkCounters();
-  let before = await revision();
+  let before = await readDocumentRevisions();
   apiRequests.length = 0;
   const sweep = server.knowledge.metrics.sweeps;
   await selectPage(left, 3);
-  await untilValue(right, 3);
-  await pdfReady();
+  await waitForSelectedValue(right, 3);
+  await waitForOriginalTextLayer();
   await page.locator('.folio-sheet img').evaluate((img) => img.decode());
   await page.screenshot({
     path: path.join(evidence, 'figure-spread.png'),
@@ -214,18 +218,18 @@ try {
     })
     .click();
   await selectPage(right, 2);
-  await untilValue(left, 2);
-  await pdfReady();
+  await waitForSelectedValue(left, 2);
+  await waitForOriginalTextLayer();
   const continued = await page.locator('[data-frame*="p1-b15-0-ii-part1"]').textContent();
   assert.match(continued, /^word based only/);
   await selectPage(right, 1);
-  await untilValue(left, 1);
-  await pdfReady();
+  await waitForSelectedValue(left, 1);
+  await waitForOriginalTextLayer();
   assert.match(
     await page.locator('[data-frame*="p1-b15-0-ii-part1"]').textContent(),
     /of the masked\s*$/,
   );
-  assert.deepEqual(await revision(), before);
+  assert.deepEqual(await readDocumentRevisions(), before);
   assert.deepEqual(await work(), {
     snapshots: 0,
     builds: 0,
@@ -239,27 +243,27 @@ try {
   observations.pageAssetReads = apiRequests.length;
   assert.equal(server.knowledge.metrics.sweeps, sweep);
   await mode.selectOption('');
-  await saveSpread();
+  await clickSaveSpread();
   await selectPage(left, 3);
-  await pdfReady();
+  await waitForOriginalTextLayer();
   assert.equal(await right.inputValue(), '1');
   await mode.selectOption('navigation/progress');
-  await saveSpread();
-  before = await revision();
+  await clickSaveSpread();
+  before = await readDocumentRevisions();
   const baseWork = await work();
   apiRequests.length = 0;
   const base = await page.evaluate(() => ({
     ...folioII.metrics,
   }));
   // Use real Chromium wheel input. Reverse before hitting either end of the independent scroll ranges.
-  await viewport('left').hover();
+  await findLeafViewport('left').hover();
   t = performance.now();
   for (let i = 0; i < 48; i++) {
     await page.mouse.wheel(0, i % 16 < 8 ? 11 : -11);
   }
-  await frames();
-  await pause(100);
-  await frames();
+  await waitForTwoAnimationFrames();
+  await waitMilliseconds(100);
+  await waitForTwoAnimationFrames();
   const after = await page.evaluate(() => ({
     ...folioII.metrics,
   }));
@@ -275,7 +279,10 @@ try {
     observations.scroll.received <= observations.scroll.published &&
       observations.scroll.published <= observations.scroll.wheels,
   );
-  assert.ok(Math.abs((await ratio('right')) - (await ratio('left'))) < 0.025);
+  assert.ok(
+    Math.abs((await readLeafScrollFraction('right')) - (await readLeafScrollFraction('left'))) <
+      0.025,
+  );
   // Race gestures within a frame. A delayed scroll event from the previous side must lose ownership.
   await page.evaluate(() => {
     const l = document.querySelector('[data-leaf=left] .folio-viewport');
@@ -295,14 +302,14 @@ try {
     r.scrollTop = (r.scrollHeight - r.clientHeight) * 0.72;
     r.dispatchEvent(new Event('scroll'));
   });
-  await frames();
-  await pause(90);
-  assert.ok(Math.abs((await ratio('left')) - 0.72) < 0.025);
+  await waitForTwoAnimationFrames();
+  await waitMilliseconds(90);
+  assert.ok(Math.abs((await readLeafScrollFraction('left')) - 0.72) < 0.025);
   const settled = await page.evaluate(() => folioII.metrics.received);
-  await pause(100);
+  await waitMilliseconds(100);
   assert.equal(await page.evaluate(() => folioII.metrics.received), settled);
   assert.deepEqual(await work(), baseWork);
-  assert.deepEqual(await revision(), before);
+  assert.deepEqual(await readDocumentRevisions(), before);
   assert.deepEqual(apiRequests, []);
   assert.equal(server.knowledge.metrics.sweeps, sweep);
   assert.deepEqual(
@@ -320,19 +327,19 @@ try {
     graphSweeps: 0,
     delayedEchoes: 0,
   };
-  const prior = await ratio('left');
-  await button('Collapse left leaf').click();
+  const prior = await readLeafScrollFraction('left');
+  await findButtonByName('Collapse left leaf').click();
   assert.equal(await left.count(), 0);
   assert.equal(await page.evaluate(() => folioII.metrics.live), 1);
   t = performance.now();
-  await button('Reveal left leaf').click();
-  await pdfReady();
+  await findButtonByName('Reveal left leaf').click();
+  await waitForOriginalTextLayer();
   observations.repeatRevealMs = performance.now() - t;
   assert.equal(await left.inputValue(), '3');
-  assert.ok(Math.abs((await ratio('left')) - prior) < 0.025);
-  await button('Collapse right leaf').click();
+  assert.ok(Math.abs((await readLeafScrollFraction('left')) - prior) < 0.025);
+  await findButtonByName('Collapse right leaf').click();
   assert.equal(await right.count(), 0);
-  await button('Reveal right leaf').click();
+  await findButtonByName('Reveal right leaf').click();
   const gutter = page.getByRole('separator', {
     name: 'Leaf width',
   });
@@ -349,11 +356,11 @@ try {
   await page.keyboard.press('ArrowRight');
   const authored = Number(await gutter.getAttribute('aria-valuenow'));
   assert.equal(authored, dragged + 5);
-  await button('Remember open leaves').click();
+  await findButtonByName('Remember open leaves').click();
   await gutter.focus();
   await page.keyboard.press(process.platform === 'darwin' ? 'Meta+s' : 'Control+s');
   await page.waitForFunction(() => !folioII.layouts.isDirty(folioII.layoutId));
-  await button('Open Flint').click();
+  await findButtonByName('Open Flint').click();
   const titleId = await page.locator('.composed-frame').first().getAttribute('data-frame');
   const block = page.locator('.folio-flint [data-block-id="' + titleId + '"]');
   const flow = block.locator('.reactive-standoff-flow');
@@ -364,9 +371,9 @@ try {
   observations.explorerRows = await page.evaluate(() => folioII.observeExplorer());
   assert.ok(observations.explorerRows > 0);
   const withExplorer = await work();
-  await viewport('right').hover();
+  await findLeafViewport('right').hover();
   await page.mouse.wheel(0, 40);
-  await frames();
+  await waitForTwoAnimationFrames();
   assert.deepEqual(await work(), withExplorer);
   /**
    * Focus the mounted Flint flow and set its scalar selection before dispatching real input.
@@ -390,7 +397,7 @@ try {
   const following = page.locator('.composed-frame').nth(1);
   const top = await following.evaluate((e) => e.offsetTop);
   await page.keyboard.insertText('Longer publication heading '.repeat(16));
-  await frames();
+  await waitForTwoAnimationFrames();
   const moved = await following.evaluate((e) => e.offsetTop);
   const gap = await page
     .locator('.composed-frame')
@@ -423,7 +430,7 @@ try {
     });
   });
   await page.keyboard.insertText('Edited: ');
-  await frames();
+  await waitForTwoAnimationFrames();
   const firstHalf = await page.locator('[data-frame="' + continuedId + '"]').textContent();
   await selectPage(right, 2);
   const secondHalf = await page.locator('[data-frame="' + continuedId + '"]').textContent();
@@ -432,19 +439,19 @@ try {
   await page.evaluate(() => folioII.publication.editor.repository.undo());
   await selectPage(right, 1);
   await selection(0, 4);
-  await button('Bind selection to BERT').click();
+  await findButtonByName('Bind selection to BERT').click();
   await page.waitForFunction(() => document.querySelector('.composed-frame [data-entity]'));
   const bound = await page.locator('.composed-frame [data-entity]').innerText();
   assert.equal(bound, 'BERT');
   await block.locator('svg [stroke="purple"]').first().waitFor({
     state: 'attached',
   });
-  await button('Collapse left leaf').click();
+  await findButtonByName('Collapse left leaf').click();
   await page.screenshot({
     path: path.join(evidence, 'entity-flint-folio.png'),
   });
-  await button('Reveal left leaf').click();
-  await pdfReady();
+  await findButtonByName('Reveal left leaf').click();
+  await waitForOriginalTextLayer();
   observations.entity = {
     name: bound,
     id: await page.locator('.composed-frame [data-entity]').getAttribute('data-entity'),
@@ -452,10 +459,10 @@ try {
   observations.typing = [];
   for (const pdf of ['expanded', 'collapsed']) {
     if (pdf === 'collapsed') {
-      await button('Collapse left leaf').click();
+      await findButtonByName('Collapse left leaf').click();
     }
     await selection(4, 4);
-    await frames();
+    await waitForTwoAnimationFrames();
     const w = await work();
     apiRequests.length = 0;
     await page.evaluate(() => {
@@ -468,7 +475,7 @@ try {
       await page.keyboard.insertText(letter);
       times.push(performance.now() - t);
     }
-    await frames();
+    await waitForTwoAnimationFrames();
     assert.ok(
       (await page.locator('[data-frame="' + titleId + '"]').textContent()).startsWith(
         'BERTabcdefghijkl',
@@ -538,8 +545,8 @@ try {
       .digest('hex'),
     corpus[2].sha256,
   );
-  await open();
-  await pdfReady();
+  await openAndAwaitSpread();
+  await waitForOriginalTextLayer();
   assert.equal(Number(await gutter.getAttribute('aria-valuenow')), authored);
   assert.equal(await mode.inputValue(), 'navigation/progress');
   assert.equal(await left.inputValue(), '1');
@@ -548,7 +555,7 @@ try {
     await page.locator('.composed-frame [data-entity]').getAttribute('data-entity'),
     observations.entity.id,
   );
-  await button('Open Flint').click();
+  await findButtonByName('Open Flint').click();
   await block.locator('svg [stroke="purple"]').first().waitFor({
     state: 'attached',
   });
@@ -585,15 +592,15 @@ try {
   await page.evaluate(() => folioII.publication.editor.repository.undo());
   assert.ok(await mode.locator('option[value="navigation/page"]').evaluate((o) => !o.disabled));
   observations.divergentPagination = true;
-  await button('Collapse left leaf').click();
-  await button('Reveal left leaf').click();
-  await button('Collapse left leaf').click();
-  await pause(120);
+  await findButtonByName('Collapse left leaf').click();
+  await findButtonByName('Reveal left leaf').click();
+  await findButtonByName('Collapse left leaf').click();
+  await waitMilliseconds(120);
   assert.equal(await page.locator('[data-leaf=left] canvas').count(), 0);
   assert.equal(await page.evaluate(() => folioII.metrics.live), 1);
   observations.abortOnCollapse = true;
   for (const paper of corpus.slice(0, 2)) {
-    await open(paper.id);
+    await openAndAwaitSpread(paper.id);
     assert.equal(await right.locator('option').count(), paper.id === 'corner' ? 2 : 9);
     assert.ok((await page.locator('.composed-frame').count()) > 0);
   }

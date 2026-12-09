@@ -4,10 +4,10 @@
  * Rendered links feed both the navigation graph and the set of cited sources that the server will inspect.
  *
  * Glossary
- * Catalogue — A read-only projection of the Markdown documents in the selected checkout, including their headings, links and collections.
- * File stamp — Modification time plus byte count, used to decide whether a parsed catalogue entry can be reused.
- * Cited source — A repository path linked by a catalogue document, inspected through the local source API.
- * Anchor — A named destination inside a document, such as a heading ID or an explicit reference marker.
+ * [Catalogue](../metamorphosis/ontology/glossary.md#term-catalogue) — A read-only projection of the Markdown documents in the selected checkout, including their headings, links and collections.
+ * [File stamp](../metamorphosis/ontology/glossary.md#term-file-stamp) — Modification time plus byte count, used to decide whether a parsed catalogue entry can be reused.
+ * [Cited source](../metamorphosis/ontology/glossary.md#term-cited-source) — A repository path linked by a catalogue document, inspected through the local source API.
+ * [Anchor](../metamorphosis/ontology/glossary.md#term-document-link-anchor) — A named destination inside a document, such as a heading ID or an explicit reference marker.
  */
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -19,13 +19,13 @@ const markdown = new MarkdownIt({
   linkify: false,
 });
 const escape = markdown.utils.escapeHtml;
-const headingSlug = (s) =>
+const createHeadingSlug = (s) =>
   s
     .toLowerCase()
     .replace(/[^\p{L}\p{N}_\s-]/gu, '')
     .replace(/ /g, '-');
 markdown.use(anchor, {
-  slugify: headingSlug,
+  slugify: createHeadingSlug,
   tabIndex: false,
 });
 
@@ -48,7 +48,7 @@ markdown.renderer.rules.atlas_anchor = (tokens, i) =>
  * Check the lexical form of a repository-relative identifier.
  * Filesystem containment and citation membership are checked separately at read time.
  */
-export function allowed(id) {
+function isAllowedCataloguePath(id) {
   return (
     typeof id === 'string' &&
     id.length > 0 &&
@@ -61,7 +61,7 @@ export function allowed(id) {
  * Resolve a Markdown href against the citing document, decoding the filename and fragment separately.
  * Return null for external URLs, disallowed paths and malformed escapes.
  */
-export function resolveLink(from, raw) {
+function resolveCatalogueCitation(from, raw) {
   if (/^([a-z][\w+.-]*:|\/\/)/i.test(raw)) {
     return null;
   }
@@ -69,7 +69,7 @@ export function resolveLink(from, raw) {
     const [part, fragment = ''] = raw.split('#');
     const file = decodeURIComponent(part);
     const id = file ? path.posix.normalize(path.posix.join(path.posix.dirname(from), file)) : from;
-    return !file.startsWith('/') && allowed(id)
+    return !file.startsWith('/') && isAllowedCataloguePath(id)
       ? {
           id,
           anchor: decodeURIComponent(fragment),
@@ -87,7 +87,7 @@ const defaultLink = markdown.renderer.rules.link_open;
 markdown.renderer.rules.link_open = (tokens, i, options, env, self) => {
   const token = tokens[i];
   const raw = token.attrGet('href');
-  const target = resolveLink(env.id, raw);
+  const target = resolveCatalogueCitation(env.id, raw);
   if (target) {
     const close = tokens.findIndex((t, index) => index > i && t.type === 'link_close');
     const label = tokens
@@ -214,7 +214,7 @@ function inlineLabel(tokens = []) {
  * Capture zero-based heading lines and citation targets during rendering.
  * Only the specification matrix exposes table rows to catalogue clients.
  */
-function parseDocument(id, text, docs) {
+function parseCatalogueDocument(id, text, docs) {
   const { body, metadata, warning } = splitFrontMatter(text);
   const env = {
     id,
@@ -229,32 +229,36 @@ function parseDocument(id, text, docs) {
   let cell;
   let summary = '';
   for (let i = 0; i < tokens.length; i++) {
-    const t = tokens[i];
-    if (t.type === 'heading_open') {
+    const token = tokens[i];
+    if (token.type === 'heading_open') {
       headings.push({
+        /** Visible heading text; excludes inline HTML and explicit anchor markup. */
         label: inlineLabel(tokens[i + 1].children),
-        level: +t.tag[1],
-        line: t.map[0],
-        anchor: t.attrGet('id'),
+        /** HTML heading rank from one through six. */
+        level: +token.tag[1],
+        /** Zero-based line in Markdown body after front matter removal. */
+        line: token.map[0],
+        /** HTML id assigned to this heading by the renderer. */
+        anchor: token.attrGet('id'),
       });
     }
-    if (!summary && t.type === 'paragraph_open') {
+    if (!summary && token.type === 'paragraph_open') {
       summary = inlineLabel(tokens[i + 1]?.children).trim();
     }
-    if (t.type === 'table_open') {
+    if (token.type === 'table_open') {
       table = [];
       tables.push(table);
     }
-    if (t.type === 'tr_open') {
+    if (token.type === 'tr_open') {
       row = [];
       table.push(row);
     }
-    if (t.type === 'th_open' || t.type === 'td_open') {
+    if (token.type === 'th_open' || token.type === 'td_open') {
       const inline = tokens[i + 1];
       const link = inline.children?.find((child) => child.type === 'link_open');
       cell = {
         text: inlineLabel(inline.children).trim(),
-        target: link ? resolveLink(id, link.attrGet('href')) : null,
+        target: link ? resolveCatalogueCitation(id, link.attrGet('href')) : null,
       };
       row.push(cell);
     }
@@ -272,18 +276,31 @@ function parseDocument(id, text, docs) {
     .join(' ');
   const model = [...new Set(openingParagraphs.match(/\b(?:AS-IS|TO-BE|TRANSITION)\b/g) || [])];
   return {
+    /** Repository-relative path serving as catalogue document identity. */
     id,
+    /** Preferred front-matter title, first heading or filename. */
     title,
+    /** Directory-derived collection key, or workspace for top-level documents. */
     collection,
+    /** First nonempty paragraph extracted from inline Markdown tokens. */
     summary,
+    /** Source-order heading targets for reader navigation. */
     headings,
+    /** Parsed front-matter fields; empty object if absent or unusable. */
     metadata,
+    /** Distinct architecture-stage markers in the opening prose. */
     model,
+    /** Message for unusable front matter; absent for clean input. */
     warning,
+    /** Rendered document with catalogue citation metadata on its links. */
     html,
+    /** Markdown body used by full-text search. */
     text: body,
+    /** Unique resolved citation ids collected in first-seen order. */
     links: [...env.links],
+    /** Matrix rows and cells for the specification matrix, otherwise empty. */
     tables: id.endsWith('/specification-matrix.md') ? tables : [],
+    /** Count of fenced code blocks explicitly labeled mermaid. */
     diagrams: tokens.filter((t) => t.type === 'fence' && t.info.trim() === 'mermaid').length,
   };
 }
@@ -292,7 +309,7 @@ function parseDocument(id, text, docs) {
  * Each call rechecks names and file stamps.
  * A membership change reparses all documents because links distinguish documents from external source references.
  */
-export function catalogueReader(repo, atlas) {
+function createCatalogueReader(repo, atlas) {
   const documentsById = new Map();
   let catalogue;
   /**
@@ -316,7 +333,7 @@ export function catalogueReader(repo, atlas) {
         if (!membershipChanged && documentsById.get(id)?.stamp === stamp) {
           return documentsById.get(id).doc;
         }
-        const doc = parseDocument(id, await fs.readFile(file, 'utf8'), ids);
+        const doc = parseCatalogueDocument(id, await fs.readFile(file, 'utf8'), ids);
         documentsById.set(id, {
           stamp,
           doc,
@@ -340,3 +357,10 @@ export function catalogueReader(repo, atlas) {
     return catalogue;
   };
 }
+
+// Retain the established module names used by external consumers.
+export {
+  isAllowedCataloguePath as allowed,
+  resolveCatalogueCitation as resolveLink,
+  createCatalogueReader as catalogueReader,
+};

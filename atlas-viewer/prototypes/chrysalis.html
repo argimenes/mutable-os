@@ -1,10 +1,10 @@
 <!doctype html>
 <!--
 Glossary
-Occurrence — One mounted presentation of content that can also appear in another place.
-Scalar gap — A text position between Unicode scalar values. A supplementary character advances it by one.
-Half-open range — Two gap positions bounding content, including the start and excluding the end.
-Cell — The historical model’s individually addressable representation of a scalar in an editing occurrence or passage.
+[Occurrence](../../metamorphosis/ontology/glossary.md#term-occurrence) — One mounted presentation of content that can also appear in another place.
+[Scalar gap](../../metamorphosis/ontology/glossary.md#term-text-gap) — A text position between Unicode scalar values. A supplementary character advances it by one.
+[Half-open range](../../metamorphosis/ontology/glossary.md#term-half-open-range) — Two gap positions bounding content, including the start and excluding the end.
+[Cell](../../metamorphosis/ontology/glossary.md#concept-character) — The historical model’s individually addressable representation of a scalar in an editing occurrence or passage.
 -->
 <html lang="en">
   <head>
@@ -31,7 +31,8 @@ Cell — The historical model’s individually addressable representation of a s
           occurrences subscribe to the same compact Document and maintain their own Cells. Close the
           first occurrence, then undo from the remaining view.
         </p>
-        <form id="compact">
+        <!-- The submission handler reads start and end as half-open scalar gaps in the current fixture. -->
+    <form id="compact">
           <label>Start <input name="start" type="number" min="0" value="0" required /></label
           ><label
             >End (exclusive) <input name="end" type="number" min="0" value="6" required /></label

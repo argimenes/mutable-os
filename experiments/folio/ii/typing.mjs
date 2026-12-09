@@ -4,9 +4,9 @@
  * Reject lost text restoration or any snapshot, worker start or service request before emitting timing samples.
  *
  * Glossary
- * Flint — The continuous authoring view of the canonical document used alongside the spatial reader.
- * Fixture — A specified input document or temporary workspace used to reproduce the test.
- * Snapshot counter — The number of full document snapshots observed during the typing workload.
+ * [Flint](../../../metamorphosis/ontology/glossary.md#term-flint) — The continuous authoring view of the canonical document used alongside the spatial reader.
+ * [Fixture](../../../metamorphosis/ontology/glossary.md#term-fixture) — A specified input document or temporary workspace used to reproduce the test.
+ * [Snapshot counter](../../../metamorphosis/ontology/glossary.md#term-snapshot-counter) — The number of full document snapshots observed during the typing workload.
  */
 // Run from the repository root. Both fixtures use the same real Flint benchmark and Chrome.
 import { execFileSync } from 'node:child_process';
@@ -51,14 +51,23 @@ for (const [trialIndex, edition] of ['I', 'II', 'II', 'I'].entries()) {
   }
   trials.push({
     edition,
+    /** Dispatch-to-return milliseconds per beforeinput event, summarized as median, p95 and maximum. */
     sync,
+    /** Dispatch-to-first-microtask milliseconds, summarized as median, p95 and maximum. */
     settled,
+    /** Dispatch-to-next-animation-frame milliseconds, summarized as median, p95 and maximum. */
     frame,
+    /** True when the final mounted text equals the text captured before alternating insert/delete events. */
     restored,
+    /** Mounted reactive text flows counted at the end of the browser trial. */
     paragraphs,
+    /** Initial sampled mount text length in UTF-16 code units. */
     characters,
+    /** Full repository snapshot calls counted during the typing sample. */
     snapshots,
+    /** Fetches targeting /api/services/ during the typing sample. */
     serviceRequests,
+    /** Worker constructor calls during the typing sample. */
     workerStarts,
   });
 }

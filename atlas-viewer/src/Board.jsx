@@ -4,13 +4,13 @@
  * The shell retains the layout while document text stays in the catalogue.
  *
  * Glossary
- * Board card — A pinned document identified by its repository path, positioned in integer grid cells.
- * Pane — One independently selected and scrolled set of tabs in the Atlas browser.
+ * [Board card](../../metamorphosis/ontology/glossary.md#term-board-card) — A pinned document identified by its repository path, positioned in integer grid cells.
+ * [Pane](../../metamorphosis/ontology/glossary.md#term-atlas-pane) — One independently selected and scrolled set of tabs in the Atlas browser.
  */
 import React, { useState } from 'react';
 import ReactGridLayout, { WidthProvider } from 'react-grid-layout';
 import { ArrowUpRight, Columns2, GripHorizontal, Pin, Plus, X } from 'lucide-react';
-import { groupFor } from './model';
+import { groupFor as getCollectionPresentation } from './model';
 import 'react-grid-layout/css/styles.css';
 import 'react-resizable/css/styles.css';
 const Grid = WidthProvider(ReactGridLayout);
@@ -25,12 +25,19 @@ export function pinDocument(items, id) {
     return items;
   }
   const item = {
+    /** Stable document path used as the board card identity. */
     i: id,
+    /** Left edge measured in zero-based grid columns. */
     x: 0,
+    /** Top edge measured in zero-based grid rows. */
     y: 0,
+    /** Card width in grid columns. */
     w: 3,
+    /** Card height in grid rows. */
     h: 2,
+    /** Minimum width accepted by the resize handle, in columns. */
     minW: 2,
+    /** Minimum height accepted by the resize handle, in rows. */
     minH: 2,
   };
   while (items.some((other) => cardsOverlap(item, other))) {
@@ -53,7 +60,7 @@ export default function Board({ docs, byId, items, setItems, onOpen }) {
   /**
    * Keep the grid library’s updated positions and dimensions together with the board’s two-unit minimum size.
    */
-  function storeLayout(layout) {
+  function publishCardLayoutToShell(layout) {
     setItems(
       layout.map(({ i, x, y, w, h }) => ({
         i,
@@ -71,30 +78,30 @@ export default function Board({ docs, byId, items, setItems, onOpen }) {
    * Preserve other cards and reject placements outside the six-column width or intersecting another card.
    */
   function moveCardByKeyboard(e, item) {
-    const step = {
+    const gridStep = {
       ArrowLeft: [-1, 0],
       ArrowRight: [1, 0],
       ArrowUp: [0, -1],
       ArrowDown: [0, 1],
     }[e.key];
-    if (!step) {
+    if (!gridStep) {
       return;
     }
     e.preventDefault();
-    const next = {
+    const proposedCard = {
       ...item,
-      x: item.x + step[0],
-      y: item.y + step[1],
+      x: item.x + gridStep[0],
+      y: item.y + gridStep[1],
     };
     if (
-      next.x < 0 ||
-      next.y < 0 ||
-      next.x + next.w > 6 ||
-      items.some((t) => t.i !== item.i && cardsOverlap(next, t))
+      proposedCard.x < 0 ||
+      proposedCard.y < 0 ||
+      proposedCard.x + proposedCard.w > 6 ||
+      items.some((t) => t.i !== item.i && cardsOverlap(proposedCard, t))
     ) {
       return;
     }
-    setItems(items.map((t) => (t.i === item.i ? next : t)));
+    setItems(items.map((t) => (t.i === item.i ? proposedCard : t)));
   }
   return (
     <div className="view-scroll">
@@ -154,12 +161,14 @@ export default function Board({ docs, byId, items, setItems, onOpen }) {
               compactType={null}
               preventCollision
               draggableHandle=".card-handle"
-              onDragStop={storeLayout}
-              onResizeStop={storeLayout}
+              onDragStop={publishCardLayoutToShell}
+              onResizeStop={publishCardLayoutToShell}
             >
               {items.map((item) => {
                 const doc = byId.get(item.i);
-                const [label, Icon, color] = groupFor(doc?.collection || 'workspace');
+                const [label, Icon, color] = getCollectionPresentation(
+                  doc?.collection || 'workspace',
+                );
                 return (
                   <section
                     key={item.i}

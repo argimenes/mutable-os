@@ -23,6 +23,8 @@ Fonts, scripts, the search index and diagram rendering are local during use. `PO
 5. Open **Specification maturity**, select a status, and follow a domain to the underlying evidence. The coverage cells come from the Markdown matrix. The constituent ledger supplies the later phase-specific qualifications.
 6. Pin a document to the **Reading board**. Arrange and resize its card or use the keyboard arrows on its move handle. Read two pinned documents in separate panes.
 
+A source citation can include a one-based inclusive line range. Opening the link beside the current document keeps the citing passage visible while the source pane highlights those lines.
+
 The browser remembers tabs, reading positions, splits, board cards and graph arrangements in local storage for this address. Use **Reload Atlas from disk** at the foot of the sidebar after editing source Markdown. If referenced code or the academic archive is absent, the source pane identifies the missing file.
 
 ## Try the Chrysalis reference prototypes
@@ -44,7 +46,7 @@ The browser check uses an installed Google Chrome, a temporary local server and 
 
 ## Glossary
 
-- **Catalogue**. A read-only projection of the Markdown documents in the selected checkout, including their headings, links and collections.
-- **Cited source**. A repository path linked by a catalogue document, inspected through the local source API.
-- **Pane**. One independently selected and scrolled set of tabs in the Atlas browser.
-- **Board card**. A pinned document identified by its repository path, positioned in integer grid cells.
+- [Catalogue](../metamorphosis/ontology/glossary.md#term-catalogue) — A read-only projection of the Markdown documents in the selected checkout, including their headings, links and collections.
+- [Cited source](../metamorphosis/ontology/glossary.md#term-cited-source) — A repository path linked by a catalogue document, inspected through the local source API.
+- [Pane](../metamorphosis/ontology/glossary.md#term-atlas-pane) — One independently selected and scrolled set of tabs in the Atlas browser.
+- [Board card](../metamorphosis/ontology/glossary.md#term-board-card) — A pinned document identified by its repository path, positioned in integer grid cells.

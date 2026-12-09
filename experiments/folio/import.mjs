@@ -3,10 +3,10 @@
  * The offline writer exercises the application codec and checks every item and inserted space before persisting the native document.
  *
  * Glossary
- * Source run — A standoff Property connecting reconstructed text to one item in the PDF extraction evidence.
- * PDF point — A page geometry unit equal to one seventy-second of an inch.
- * Native wire — The serialized document envelope loaded or saved by Mutable’s persistence codec.
- * SHA-256 digest — An identifier computed from exact bytes. A changed PDF or evidence file has a different identity.
+ * [Source run](../../metamorphosis/ontology/glossary.md#term-source-run) — A standoff Property connecting reconstructed text to one item in the PDF extraction evidence.
+ * [PDF point](../../metamorphosis/ontology/glossary.md#term-pdf-point) — A page geometry unit equal to one seventy-second of an inch.
+ * [Native wire](../../metamorphosis/ontology/glossary.md#term-native-wire) — The serialized document envelope loaded or saved by Mutable’s persistence codec.
+ * [SHA-256 digest](../../metamorphosis/ontology/glossary.md#term-digest) — An identifier computed from exact bytes. A changed PDF or evidence file has a different identity.
  */
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
 import { LiteParse } from '@llamaindex/liteparse';
 import { corpus } from './corpus.mjs';
-import { reconstruct } from './reconstruct.mjs';
+import { reconstruct as reconstructPageDocument } from './reconstruct.mjs';
 process.chdir(fileURLToPath(new URL('.', import.meta.url)));
 await Promise.all(
   ['generated', 'evidence', 'work', 'sources'].map((dir) =>
@@ -25,8 +25,8 @@ await Promise.all(
     }),
   ),
 );
-const digest = (b) => createHash('sha256').update(b).digest('hex');
-const json = (data) => JSON.stringify(data, null, 2) + '\n';
+const computeSha256 = (b) => createHash('sha256').update(b).digest('hex');
+const encodeEvidenceJson = (data) => JSON.stringify(data, null, 2) + '\n';
 // Bundle the repository's actual native writer and validator for this offline Node process.
 await build({
   stdin: {
@@ -71,24 +71,24 @@ for (const paper of corpus) {
       throw Error(response.status + ' ' + paper.url);
     }
     bytes = Buffer.from(await response.arrayBuffer());
-    assert.equal(digest(bytes), paper.sha256);
+    assert.equal(computeSha256(bytes), paper.sha256);
     await writeFile(sourcePath, bytes);
   }
-  assert.equal(digest(bytes), paper.sha256, 'Source PDF version changed');
+  assert.equal(computeSha256(bytes), paper.sha256, 'Source PDF version changed');
   const start = performance.now();
   const parsedPublication = await parser.parse(bytes);
   const parseFinishedAt = performance.now();
   assert.equal(parsedPublication.pageErrors.length, 0);
   const imageUrls = new Map();
   for (const image of parsedPublication.images) {
-    const name = digest(image.bytes) + '.' + image.format;
+    const name = computeSha256(image.bytes) + '.' + image.format;
     await mkdir('generated/images', {
       recursive: true,
     });
     await writeFile('generated/images/' + name, image.bytes);
     imageUrls.set(image.name, '/experiments/folio/generated/images/' + name);
   }
-  const { doc, evidence, counts } = reconstruct(paper, parsedPublication, imageUrls);
+  const { doc, evidence, counts } = reconstructPageDocument(paper, parsedPublication, imageUrls);
   // Prove source item coverage and the unit conversion at the actual output boundary.
   for (const [p, page] of evidence.pages.entries()) {
     const nonemptyItemIndices = page.items.flatMap((v, i) => (v.text.trim() ? [i] : []));
@@ -128,7 +128,7 @@ for (const paper of corpus) {
   const compressed = gzipSync(evidenceJson, {
     level: 9,
   });
-  doc.metadata.folio.evidenceSha256 = digest(evidenceJson);
+  doc.metadata.folio.evidenceSha256 = computeSha256(evidenceJson);
   await writeFile('generated/' + doc.metadata.folio.evidence, compressed);
   const { state } = decodeBlockTree(doc);
   for (const placement of Object.values(state.placements)) {
@@ -146,7 +146,7 @@ for (const paper of corpus) {
   const page = evidence.pages[0];
   await writeFile(
     'evidence/' + paper.id + '-sample.json',
-    json({
+    encodeEvidenceJson({
       pdfSha256: paper.sha256,
       page: page.number,
       classified: page.blocks[example.group],
@@ -171,7 +171,7 @@ for (const paper of corpus) {
 parser.close();
 await writeFile(
   'evidence/import.json',
-  json({
+  encodeEvidenceJson({
     node: process.version,
     platform: process.platform,
     arch: process.arch,

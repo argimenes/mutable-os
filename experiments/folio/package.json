@@ -7,7 +7,7 @@
     "playwright-core": "1.56.1"
   },
   "glossary": {
-    "Source PDF": "The exact publication bytes from which the reader’s original placement and pagination were derived.",
-    "Fixture": "A specified input document or temporary workspace used to reproduce the test."
+    "Source PDF": "The exact publication bytes from which the reader’s original placement and pagination were derived. [Central definition](../../metamorphosis/ontology/glossary.md#term-source-pdf)",
+    "Fixture": "A specified input document or temporary workspace used to reproduce the test. [Central definition](../../metamorphosis/ontology/glossary.md#term-fixture)"
   }
 }
