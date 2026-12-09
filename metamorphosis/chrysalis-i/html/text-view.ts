@@ -1,3 +1,16 @@
+/**
+ * Project a Text Block into one browser Text node with CSS Highlight ranges and an
+ * inspector. Text and mark IDs come from the writer. DOM ranges, caption rows, event
+ * handlers and frame requests belong to this occurrence. Only changed IDs and a visible
+ * inspector band participate in ordinary typing.
+ *
+ * Glossary
+ * Mark — one semantic annotation range in Block-local scalar gaps.
+ * Highlight — named browser set of DOM ranges in UTF-16 offsets.
+ * Inspector — paged caption list for annotation IDs.
+ * Preview — caller-owned temporary ranges.
+ * Frame — one animation-frame repair of queued IDs.
+ */
 import type { AnnotationType, Mark } from '../sdk.ts';
 import type { ViewPort } from './views.ts';
 import { inspector } from './inspector.ts';
@@ -7,6 +20,8 @@ export interface MarkStyle {
   type: AnnotationType;
   highlight: string;
 }
+/** Host access to one mounted editor. Selection, restore and preview use Block-local scalar
+ * gaps. hit accepts viewport CSS pixels. signal expires all occurrence-owned interactions. */
 export interface TextSurface {
   element: HTMLElement;
   occurrence: HTMLElement;
@@ -15,7 +30,7 @@ export interface TextSurface {
   selection(): { anchor: number; head: number } | undefined;
   hit(x: number, y: number): number | undefined;
   restore(anchor: number, head: number): void;
-  preview(ranges: readonly { start: number; end: number }[]): () => void;
+  preview(scalarRanges: readonly { start: number; end: number }[]): () => void;
   composing(): boolean;
   keydown(event: KeyboardEvent): void;
 }
@@ -26,43 +41,50 @@ export interface TextViewOptions {
   showOwnerStatus?: boolean;
   clipboard?: Pick<Clipboard, 'readText' | 'writeText'>;
 }
+/** Install editing, highlights and inspector for this port. Read the whole Block once on
+ * mount. Subscribe to synchronous text deltas and coalesce range repair within one frame. */
 export function mountText(
   port: ViewPort,
   styles: readonly MarkStyle[] = port.markStyles(),
   options: TextViewOptions = {},
 ) {
-  const editor = port.editor(),
-    initial = editor.read();
+  const editor = port.editor();
+  const initialText = editor.read();
   const article = document.createElement('section');
   article.innerHTML =
     '<div class="tools"></div><div class="flow" role="textbox" aria-label="Passage" aria-multiline="true" contenteditable="plaintext-only" spellcheck="false"></div><aside><h3>Standoff ranges</h3><ul></ul></aside><output aria-live="polite"></output>';
   port.host.append(article);
-  const flow = article.querySelector<HTMLElement>('.flow')!,
-    node = document.createTextNode(initial);
-  flow.append(node);
-  const tools = article.querySelector('.tools')!,
-    list = article.querySelector('ul')!,
-    status = article.querySelector('output')!;
+  // The static template above creates these four elements before any provider callback.
+  const editableSurface = article.querySelector<HTMLElement>('.flow')!;
+  const node = document.createTextNode(initialText);
+  editableSurface.append(node);
+  const toolbar = article.querySelector('.tools')!;
+  const list = article.querySelector('ul')!;
+  const status = article.querySelector('output')!;
   const events = new AbortController();
-  const formats = new Map(styles.map((style) => [style.type.key, style]));
-  const captions = inspector(list, editor, formats, events.signal);
-  const ranges = new Map<number, { range: Range; group: Highlight }>();
-  const pending = new Set<number>(),
-    lifecycle = new Set<number>();
+  const styleByType = new Map(styles.map((style) => [style.type.key, style]));
+  const rangeInspector = inspector(list, editor, styleByType, events.signal);
+  const highlightsByMark = new Map<number, { range: Range; group: Highlight }>();
+  const pendingMarkIds = new Set<number>();
+  const membershipChanges = new Set<number>();
   let frame: number | undefined;
   let captionsDirty = false;
-  function remove(id: number) {
-    const entry = ranges.get(id);
+  function removeHighlight(id: number) {
+    const entry = highlightsByMark.get(id);
     if (entry) {
       entry.group.delete(entry.range);
-      ranges.delete(id);
+      highlightsByMark.delete(id);
     }
   }
-  function project(mark: Mark) {
-    let entry = ranges.get(mark.id);
+  /** Maintain one live DOM Range for the mark ID in its shared style group. Convert current
+   * scalar endpoints to native offsets and write only changed endpoints. */
+  function projectMark(mark: Mark) {
+    let entry = highlightsByMark.get(mark.id);
     if (!entry) {
-      const style = formats.get(mark.type);
-      if (!style || !globalThis.CSS?.highlights) return;
+      const style = styleByType.get(mark.type);
+      if (!style || !globalThis.CSS?.highlights) {
+        return;
+      }
       let group = CSS.highlights.get(style.highlight);
       if (!group) {
         group = new Highlight();
@@ -70,48 +92,68 @@ export function mountText(
       }
       const range = new Range();
       group.add(range);
-      ranges.set(mark.id, (entry = { range, group }));
+      entry = { range, group };
+      highlightsByMark.set(mark.id, entry);
     }
-    const { range } = entry,
-      start = editor.unitAt(mark.start),
-      end = editor.unitAt(mark.end);
-    if (range.startContainer !== node || range.startOffset !== start) range.setStart(node, start);
-    if (range.endContainer !== node || range.endOffset !== end) range.setEnd(node, end);
+    const { range } = entry;
+    const start = editor.unitAt(mark.start);
+    const end = editor.unitAt(mark.end);
+    if (range.startContainer !== node || range.startOffset !== start) {
+      range.setStart(node, start);
+    }
+    if (range.endContainer !== node || range.endOffset !== end) {
+      range.setEnd(node, end);
+    }
   }
-  function reset() {
-    pending.clear();
-    lifecycle.clear();
-    for (const id of ranges.keys()) remove(id);
+  /** Recreate all known ranges and inspector membership after mount or native projection
+   * recovery. Normal committed typing uses the incremental subscriber below. */
+  function rebuildProjection() {
+    pendingMarkIds.clear();
+    membershipChanges.clear();
+    for (const id of highlightsByMark.keys()) {
+      removeHighlight(id);
+    }
     const marks = editor.marks();
-    for (const mark of marks) project(mark);
-    captions.reset(marks);
+    for (const mark of marks) {
+      projectMark(mark);
+    }
+    rangeInspector.reset(marks);
     captionsDirty = false;
   }
   // One frame repairs live DOM range endpoints and inspector membership.
   // The accepted text patch itself happens synchronously in input.apply.
-  function flush() {
+  function flushMarkChanges() {
     frame = undefined;
-    if (input.composing) return;
-    for (const id of pending) {
+    if (input.composing) {
+      return;
+    }
+    for (const id of pendingMarkIds) {
       // A later splice may have translated this ID since the frame was queued.
       const mark = editor.mark(id);
-      if (mark) project(mark);
-      else remove(id);
-      if (lifecycle.has(id)) captions.member(id, !!mark);
+      if (mark) {
+        projectMark(mark);
+      } else {
+        removeHighlight(id);
+      }
+      if (membershipChanges.has(id)) {
+        rangeInspector.member(id, !!mark);
+      }
     }
-    pending.clear();
-    lifecycle.clear();
-    if (captionsDirty) captions.render();
+    pendingMarkIds.clear();
+    membershipChanges.clear();
+    if (captionsDirty) {
+      rangeInspector.render();
+    }
     captionsDirty = false;
   }
   const input = bindInput(
-    flow,
+    editableSurface,
     node,
     editor,
     (message) => {
       status.textContent = message;
     },
-    reset,
+    rebuildProjection,
     options.clipboard,
     port.navigation,
     !!options.keyScope,
@@ -124,7 +166,7 @@ export function mountText(
   port.navigation?.target(input);
   options.surface?.({
     keydown: input.keydown,
-    element: flow,
+    element: editableSurface,
     occurrence: port.occurrence,
     editor,
     signal: events.signal,
@@ -132,9 +174,13 @@ export function mountText(
     restore: input.restoreSelection,
     composing: () => input.composing,
     hit(x, y) {
-      const caret = flow.ownerDocument.caretRangeFromPoint(x, y);
-      if (caret?.startContainer === node) return editor.scalarAt(caret.startOffset);
+      const caret = editableSurface.ownerDocument.caretRangeFromPoint(x, y);
+      if (caret?.startContainer === node) {
+        return editor.scalarAt(caret.startOffset);
+      }
     },
+    /** Borrow the shared transient highlight group. Own only this call’s Range objects and
+     * remove them on explicit release or occurrence abort. */
     preview(spans) {
       const name = 'chrysalis-preview';
       const group = CSS.highlights.get(name) ?? new Highlight();
@@ -145,16 +191,26 @@ export function mountText(
         return range;
       });
       CSS.highlights.set(name, group);
-      for (const range of owned) group.add(range);
+      for (const range of owned) {
+        group.add(range);
+      }
+      /** Delete only the temporary ranges created by this preview. Remove an empty group only
+       * if the shared registry still points to the same group. */
       function clear() {
-        for (const range of owned) group.delete(range);
-        if (!group.size && CSS.highlights.get(name) === group) CSS.highlights.delete(name);
+        for (const range of owned) {
+          group.delete(range);
+        }
+        if (!group.size && CSS.highlights.get(name) === group) {
+          CSS.highlights.delete(name);
+        }
         events.signal.removeEventListener('abort', clear);
       }
       events.signal.addEventListener('abort', clear, { once: true });
       return clear;
     },
   });
+  /** Keep focus in the passage during toolbar presses so the action reads its selection.
+   * Report command refusals in the occurrence output. */
   function button(label: string, action: () => void) {
     const el = document.createElement('button');
     el.textContent = label;
@@ -170,13 +226,15 @@ export function mountText(
       },
       { signal: events.signal },
     );
-    tools.append(el);
+    toolbar.append(el);
   }
   list.addEventListener(
     'click',
     (event) => {
       const target = event.target;
-      if (!(target instanceof HTMLButtonElement)) return;
+      if (!(target instanceof HTMLButtonElement)) {
+        return;
+      }
       const id = Number(target.closest('li')?.dataset.id);
       try {
         editor.dispatch({ kind: 'remove', id }, editor.revision);
@@ -186,10 +244,12 @@ export function mountText(
     },
     { signal: events.signal },
   );
-  for (const style of styles)
+  for (const style of styles) {
     button('Mark ' + style.type.label, () => {
       const b = input.selected();
-      if (!b || b[0] === b[1]) throw Error('Select text in the passage first.');
+      if (!b || b[0] === b[1]) {
+        throw Error('Select text in the passage first.');
+      }
       editor.dispatch(
         {
           kind: 'annotate',
@@ -200,49 +260,69 @@ export function mountText(
         editor.revision,
       );
     });
-  for (const kind of ['undo', 'redo'] as const)
+  }
+  for (const kind of ['undo', 'redo'] as const) {
     button(kind === 'undo' ? 'Undo' : 'Redo', () => input.history(kind));
-  reset();
-  function showState() {
+  }
+  rebuildProjection();
+  function renderOwnerStatus() {
     status.textContent =
       'Revision ' + editor.revision + ' · ' + (editor.dirty ? 'Modified' : 'Unmodified');
   }
+  /** Patch the text first. Queue property IDs with explicit changes and surviving boundaries
+   * collapsed by the DOM splice. Current positions are resolved on the eventual frame. */
   const release = editor.subscribe((delta) => {
     input.apply(delta);
-    for (const c of delta.properties) {
-      const id = 'before' in c ? c.before.id : c.after.id;
-      pending.add(id);
-      if (c.kind !== 'reanchored') lifecycle.add(id);
+    for (const change of delta.properties) {
+      const id = 'before' in change ? change.before.id : change.after.id;
+      pendingMarkIds.add(id);
+      if (change.kind !== 'reanchored') {
+        membershipChanges.add(id);
+      }
     }
     // replaceData collapses endpoints in the cut onto its left edge. Surviving
     // logical endpoints following the insertion at its right edge need repair.
-    const s = delta.splice;
-    if (s?.insertedScalars)
-      for (const id of editor.boundaries(s.at + s.insertedScalars)) pending.add(id);
-    captionsDirty ||= delta.properties.length > 0 || (!!s && captions.affected(s.at));
-    if ((pending.size || captionsDirty) && frame === undefined)
+    const splice = delta.splice;
+    if (splice?.insertedScalars) {
+      for (const id of editor.boundaries(splice.at + splice.insertedScalars)) {
+        pendingMarkIds.add(id);
+      }
+    }
+    captionsDirty ||=
+      delta.properties.length > 0 || (!!splice && rangeInspector.affected(splice.at));
+    if ((pendingMarkIds.size || captionsDirty) && frame === undefined) {
       frame = requestAnimationFrame(() => {
         try {
-          flush();
+          flushMarkChanges();
         } catch (reason) {
           port.invalidate(reason);
         }
       });
+    }
   });
   if (options.showOwnerStatus !== false) {
-    showState();
-    editor.subscribeOwner('revision', showState);
-    editor.subscribeOwner('dirty', showState);
+    renderOwnerStatus();
+    editor.subscribeOwner('revision', renderOwnerStatus);
+    editor.subscribeOwner('dirty', renderOwnerStatus);
   }
+  /** Cancel pending visual work before releasing editor subscriptions, input listeners and
+   * highlights. A highlight style group can also be in use by another occurrence. */
   port.onClose(() => {
-    if (frame !== undefined) cancelAnimationFrame(frame);
-    pending.clear();
-    lifecycle.clear();
+    if (frame !== undefined) {
+      cancelAnimationFrame(frame);
+    }
+    pendingMarkIds.clear();
+    membershipChanges.clear();
     events.abort();
     release();
     input.dispose();
-    for (const id of ranges.keys()) remove(id);
-    for (const { highlight } of styles)
-      if (globalThis.CSS?.highlights?.get(highlight)?.size === 0) CSS.highlights.delete(highlight);
+    for (const id of highlightsByMark.keys()) {
+      removeHighlight(id);
+    }
+    for (const { highlight } of styles) {
+      if (globalThis.CSS?.highlights?.get(highlight)?.size === 0) {
+        CSS.highlights.delete(highlight);
+      }
+    }
   });
 }

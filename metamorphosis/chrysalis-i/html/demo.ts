@@ -1,8 +1,21 @@
+/**
+ * Wire the in-memory I1 trial to the public runtime and HTML ports. All mounts share one
+ * Document writer and its initial overlapping annotations. Each mount has a separate
+ * disposal handle and its own browser selection.
+ *
+ * Glossary
+ * Trial graph — in-memory Workspace and Document joined through the Application.
+ * Occurrence — one independently mounted editor for that graph.
+ * Standoff — annotation ranges stored separately from text.
+ * Persisted pagehide — page entering browser back/forward cache.
+ */
 import { createRegistry, createRuntime } from '../index.ts';
 import { installFoundation, refs, trialGraph, types } from '../extensions/foundation.ts';
 import { createViews } from '../html.ts';
 import { installFoundationViews } from '../extensions/foundation-html.ts';
 
+/** Create the trial runtime and mount the initial surface. Return the editor, an additional
+ * mount function, and a disposer owning all occurrences and the runtime. */
 export function start(surface: HTMLElement) {
   const registry = createRegistry();
   installFoundation(registry);
@@ -12,14 +25,16 @@ export function start(surface: HTMLElement) {
   editor.dispatch({ kind: 'annotate', start: 13, end: 25, type: types.blue }, editor.revision);
   const views = createViews();
   installFoundationViews(views, registry);
-  const mounts = new Set<() => void>();
+  const mountedOccurrences = new Set<() => void>();
+  /** Attach one presentation to the shared runtime and remove its handle from the session
+   * when manually closed. */
   function mount(host: HTMLElement) {
     const release = views.mount(runtime, refs.workspace, host);
     const close = () => {
       release();
-      mounts.delete(close);
+      mountedOccurrences.delete(close);
     };
-    mounts.add(close);
+    mountedOccurrences.add(close);
     return close;
   }
   mount(surface);
@@ -29,18 +44,22 @@ export function start(surface: HTMLElement) {
     mount,
     dispose() {
       runtime.dispose();
-      for (const close of mounts) close();
+      for (const close of mountedOccurrences) {
+        close();
+      }
     },
   };
 }
 const surface = document.querySelector<HTMLElement>('#workspace');
 if (surface) {
-  if (new URLSearchParams(location.search).get('i1') === '0')
+  if (new URLSearchParams(location.search).get('i1') === '0') {
     surface.textContent = 'Chrysalis I1 is disabled.';
-  else {
-    const trial = start(surface);
+  } else {
+    const demoSession = start(surface);
     window.addEventListener('pagehide', (event) => {
-      if (!event.persisted) trial.dispose();
+      if (!event.persisted) {
+        demoSession.dispose();
+      }
     });
   }
 }

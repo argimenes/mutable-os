@@ -1,5 +1,6 @@
 {
   "name": "@metamorphosis/chrysalis-i1",
+  "description": "Chrysalis trial runtime, extension SDK and local desktop. Glossary. Entry point — supported package import path. Foundation — built-in Block vocabulary. Topology — composite Block and navigation providers. I2 — local desktop host. I3 — topology laboratory. I4 — scoped interaction laboratory.",
   "private": true,
   "type": "module",
   "exports": {

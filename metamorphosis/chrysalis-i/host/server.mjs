@@ -1,3 +1,15 @@
+/**
+ * Serve one local desktop for a canonical storage folder. A kernel-owned reservation
+ * listener advertises the HTTP port. The HTTP server exposes static assets and one
+ * streaming desktop session, then authenticates that session’s file operations against the
+ * local folder provider.
+ *
+ * Glossary
+ * Reservation port — per-folder discovery listener on loopback.
+ * Desktop session — open HTTP response carrying the capability token for file requests.
+ * In-flight write — accepted replacement still awaiting completion.
+ * Guard collision — two paths mapping to the same reservation port.
+ */
 import http from 'node:http';
 import { once } from 'node:events';
 import { createHash, randomUUID } from 'node:crypto';
@@ -16,137 +28,171 @@ const folder = await localFolder(directory);
 // The kernel releases this per-folder listener even after an unclean process exit.
 const root = await realpath(directory);
 const folderHash = createHash('sha256').update(root).digest().readUInt32BE();
-const guardPort = 20000 + (folderHash % 18000);
-const requestedPort = Number(process.env.CHRYSALIS_PORT ?? 4318);
+/** Map the canonical path hash into a stable local reservation range (20000–37999). A
+ * collision only indicates a possible existing host; discovery verifies its advertised
+ * directory. */
+const reservationPort = 20000 + (folderHash % 18000);
+const desktopPort = Number(process.env.CHRYSALIS_PORT ?? 4318);
 const loopback = '127.0.0.1';
-let desktopToken,
-  writes = 0;
+let activeSessionToken;
+let inFlightWrites = 0;
 const assets = new Map([
   ['/', ['index.html', 'text/html']],
   ['/desktop.js', ['desktop.js', 'text/javascript']],
   ['/desktop.css', ['desktop.css', 'text/css']],
 ]);
-const server = http.createServer(async (req, res) => {
+/** Serve public shell assets/config and negotiate a desktop session before accepting
+ * storage requests. The session owns an open response stream; disconnection removes its
+ * token. In-flight writes pin exclusive access. */
+const server = http.createServer(async (request, response) => {
   function json(status, value) {
-    res.writeHead(status, { 'Content-Type': 'application/json' });
-    res.end(JSON.stringify(value));
+    response.writeHead(status, { 'Content-Type': 'application/json' });
+    response.end(JSON.stringify(value));
   }
   try {
     const host = '127.0.0.1:' + server.address().port;
     if (
-      req.headers.host !== host ||
-      (req.headers.origin && req.headers.origin !== 'http://' + host)
-    )
+      request.headers.host !== host ||
+      (request.headers.origin && request.headers.origin !== 'http://' + host)
+    ) {
       return json(403, { error: 'Local application only' });
-    res.setHeader('Cache-Control', 'no-store');
-    res.setHeader('X-Content-Type-Options', 'nosniff');
-    res.setHeader(
+    }
+    response.setHeader('Cache-Control', 'no-store');
+    response.setHeader('X-Content-Type-Options', 'nosniff');
+    response.setHeader(
       'Content-Security-Policy',
       "default-src 'self'; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'",
     );
-    const asset = assets.get(req.url);
-    if (req.method === 'GET' && asset) {
+    const asset = assets.get(request.url);
+    if (request.method === 'GET' && asset) {
       const data = await readFile(new URL('../dist/i2/' + asset[0], import.meta.url));
-      res.writeHead(200, { 'Content-Type': asset[1] + '; charset=utf-8' });
-      res.end(data);
+      response.writeHead(200, { 'Content-Type': asset[1] + '; charset=utf-8' });
+      response.end(data);
       return;
     }
-    if (req.method === 'GET' && req.url === '/config')
+    if (request.method === 'GET' && request.url === '/config') {
       return json(200, {
         workspace,
         directory,
         interactions: process.env.CHRYSALIS_I4_ENABLED !== '0',
         topology: process.env.CHRYSALIS_I3_ENABLED !== '0',
       });
+    }
     if (
-      req.url === '/session' &&
-      req.method === 'POST' &&
-      req.headers['content-type'] === 'application/json'
+      request.url === '/session' &&
+      request.method === 'POST' &&
+      request.headers['content-type'] === 'application/json'
     ) {
-      if (desktopToken || writes)
+      if (activeSessionToken || inFlightWrites) {
         return json(409, {
           error: 'This folder already has an active application. Close it and retry.',
         });
+      }
       const token = randomUUID();
-      desktopToken = token;
-      res.writeHead(200, { 'Content-Type': 'application/octet-stream' });
-      res.write(token + '\n');
-      res.on('close', () => {
-        if (desktopToken === token) desktopToken = undefined;
+      activeSessionToken = token;
+      response.writeHead(200, { 'Content-Type': 'application/octet-stream' });
+      response.write(token + '\n');
+      response.on('close', () => {
+        if (activeSessionToken === token) {
+          activeSessionToken = undefined;
+        }
       });
       return;
     }
-    if (!desktopToken || req.headers['x-chrysalis-session'] !== desktopToken)
+    if (!activeSessionToken || request.headers['x-chrysalis-session'] !== activeSessionToken) {
       return json(403, { error: 'Application session expired' });
-    if (
-      !['/read', '/replace'].includes(req.url) ||
-      req.method !== 'POST' ||
-      req.headers['content-type'] !== 'application/json'
-    )
-      return json(404, { error: 'Unknown operation' });
-    let size = 0;
-    const chunks = [];
-    for await (const chunk of req) {
-      size += chunk.length;
-      if (size > 64 * 1024 * 1024) return json(413, { error: 'Request exceeds local host limit' });
-      chunks.push(chunk);
     }
-    const { key, expected, bytes } = JSON.parse(Buffer.concat(chunks).toString());
-    if (req.url === '/read') return json(200, (await folder.read(key)) ?? null);
-    if (typeof bytes !== 'string' || !(expected === null || typeof expected === 'string'))
+    if (
+      !['/read', '/replace'].includes(request.url) ||
+      request.method !== 'POST' ||
+      request.headers['content-type'] !== 'application/json'
+    ) {
+      return json(404, { error: 'Unknown operation' });
+    }
+    /** The 64 MiB HTTP body cap applies to encoded JSON transport bytes, including escaped file
+     * contents. It bounds buffered input in this local host; it is separate from file-format
+     * validity. */
+    let requestBytes = 0;
+    const bodyChunks = [];
+    for await (const chunk of request) {
+      requestBytes += chunk.length;
+      if (requestBytes > 64 * 1024 * 1024) {
+        return json(413, { error: 'Request exceeds local host limit' });
+      }
+      bodyChunks.push(chunk);
+    }
+    const { key, expected, bytes } = JSON.parse(Buffer.concat(bodyChunks).toString());
+    if (request.url === '/read') {
+      return json(200, (await folder.read(key)) ?? null);
+    }
+    if (typeof bytes !== 'string' || !(expected === null || typeof expected === 'string')) {
       throw Error('Invalid replacement');
-    if (req.headers['x-chrysalis-session'] !== desktopToken)
+    }
+    if (request.headers['x-chrysalis-session'] !== activeSessionToken) {
       return json(403, { error: 'Application session expired' });
-    writes++;
+    }
+    inFlightWrites++;
     try {
       const delay = Number(process.env.CHRYSALIS_SAVE_DELAY_MS || 0);
-      if (delay > 0) await new Promise((resolve) => setTimeout(resolve, delay));
+      if (delay > 0) {
+        await new Promise((resolve) => setTimeout(resolve, delay));
+      }
       json(200, await folder.replace(key, expected, bytes));
     } finally {
-      writes--;
+      inFlightWrites--;
     }
   } catch (e) {
     json(e.code === 'conflict' ? 409 : 400, { error: e.message, code: e.code });
   }
 });
 // Publish the actual HTTP port, including one assigned by the OS for port 0.
-const guard = http.createServer((req, res) => {
+const reservationServer = http.createServer((request, response) => {
   if (
-    req.method !== 'GET' ||
-    req.url !== '/host' ||
-    req.headers.host !== loopback + ':' + guardPort
+    request.method !== 'GET' ||
+    request.url !== '/host' ||
+    request.headers.host !== loopback + ':' + reservationPort
   ) {
-    res.writeHead(404).end();
+    response.writeHead(404).end();
     return;
   }
-  res.writeHead(200, { 'Content-Type': 'application/json' });
-  res.end(JSON.stringify({ chrysalisPort: server.address()?.port }));
+  response.writeHead(200, { 'Content-Type': 'application/json' });
+  response.end(JSON.stringify({ chrysalisPort: server.address()?.port }));
 });
 
+/** Probe a loopback discovery endpoint with redirects disabled. The 1.2-second discovery
+ * timeout bounds startup delay from an unrelated or legacy listener. */
 async function readLocal(port, route) {
   try {
     const response = await fetch('http://' + loopback + ':' + port + route, {
       redirect: 'error',
       signal: AbortSignal.timeout(1200),
     });
-    if (response.ok) return await response.json();
+    if (response.ok) {
+      return await response.json();
+    }
   } catch {
     /* Older reservation listeners simply close the connection. */
   }
 }
 
-async function reportExisting() {
-  const advertised = await readLocal(guardPort, '/host');
+/** Verify the advertised server serves this canonical directory, then report its URL or
+ * flag a different active Workspace. An unknown listener does not count as a matching
+ * host. */
+async function reportExistingHost() {
+  const advertised = await readLocal(reservationPort, '/host');
   // I2 hosts from before discovery was introduced can be identified at their configured port.
-  const port = advertised?.chrysalisPort ?? requestedPort;
-  if (!Number.isInteger(port) || port < 1 || port > 65535) return false;
+  const port = advertised?.chrysalisPort ?? desktopPort;
+  if (!Number.isInteger(port) || port < 1 || port > 65535) {
+    return false;
+  }
   const config = await readLocal(port, '/config');
   if (
     typeof config?.directory !== 'string' ||
     typeof config.workspace !== 'string' ||
     (await realpath(config.directory).catch(() => undefined)) !== root
-  )
+  ) {
     return false;
+  }
   const url = 'http://' + loopback + ':' + port;
   if (config.workspace !== workspace) {
     console.error(
@@ -159,34 +205,40 @@ async function reportExisting() {
         '.',
     );
     process.exitCode = 1;
-  } else console.log('Chrysalis is already running · ' + url + ' · ' + directory);
+  } else {
+    console.log('Chrysalis is already running · ' + url + ' · ' + directory);
+  }
   return true;
 }
 
-async function start() {
+/** Acquire the per-folder reservation before binding the desktop HTTP server. Release it if
+ * the second listen fails. */
+async function startHost() {
   try {
-    guard.listen(guardPort, loopback);
-    await once(guard, 'listening');
+    reservationServer.listen(reservationPort, loopback);
+    await once(reservationServer, 'listening');
   } catch (error) {
-    if (error.code === 'EADDRINUSE' && (await reportExisting())) return;
+    if (error.code === 'EADDRINUSE' && (await reportExistingHost())) {
+      return;
+    }
     throw Error(
       'Cannot reserve ' +
         root +
         ' on local port ' +
-        guardPort +
+        reservationPort +
         ' (' +
         (error.code ?? error.message) +
         '). Check which process holds that port.',
     );
   }
   try {
-    server.listen(requestedPort, loopback);
+    server.listen(desktopPort, loopback);
     await once(server, 'listening');
   } catch (error) {
-    guard.close();
+    reservationServer.close();
     throw Error(
       'Cannot start the application on port ' +
-        requestedPort +
+        desktopPort +
         ' (' +
         (error.code ?? error.message) +
         '). Choose another CHRYSALIS_PORT.',
@@ -195,7 +247,7 @@ async function start() {
   console.log('Chrysalis · http://' + loopback + ':' + server.address().port + ' · ' + directory);
 }
 try {
-  await start();
+  await startHost();
 } catch (error) {
   console.error(error.message);
   process.exitCode = 1;

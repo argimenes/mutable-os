@@ -1,31 +1,53 @@
 // @ts-check
+/**
+ * Connect application definitions to resident Documents and presentation providers. A
+ * definition may serve many session IDs. Each started session owns a lease, and each mount
+ * belongs to that lease until explicitly unmounted or the resource closes.
+ *
+ * Glossary
+ * Definition — reusable application starter keyed by a versioned name.
+ * Session — running application ID bound to one resource lease.
+ * Mount — one presentation attached to a host surface.
+ */
 import { refusal } from './commands.mjs';
 
-/** @template H
+/** Create a definition registry with independent per-start resource and mount lifetimes.
+ * @template H
  * @returns {import('./index.mjs').Applications<H>}
  */
 export function applicationRegistry() {
   /** @type {Map<string, Parameters<import('./index.mjs').Applications<H>['register']>[1]>} */
-  const definitions = new Map();
+  const startersByKey = new Map();
   /** @type {import('./index.mjs').Applications<H>} */
   const registry = {
+    /** Require a unique nonempty definition key and a callable starter. Multiple runtime
+     * sessions may start from a single registration. */
     register(key, start) {
       if (
         typeof key !== 'string' ||
         !key.trim() ||
-        definitions.has(key) ||
+        startersByKey.has(key) ||
         typeof start !== 'function'
-      )
+      ) {
         throw Error('Invalid application registration');
-      definitions.set(key, start);
+      }
+      startersByKey.set(key, start);
     },
+    /** Resolve the definition before allocating a session. A rejected provider promise
+     * propagates to the caller without publishing a session. */
     async start(key, config) {
-      const definition = definitions.get(key);
-      if (!definition) throw refusal('unsupported', 'Unavailable Application: ' + key);
+      const startApplication = startersByKey.get(key);
+      if (!startApplication) {
+        throw refusal('unsupported', 'Unavailable Application: ' + key);
+      }
       const { applicationId = crypto.randomUUID() } = config;
-      if (typeof applicationId !== 'string' || !applicationId.trim())
+      if (typeof applicationId !== 'string' || !applicationId.trim()) {
         throw refusal('invalid', 'Application ID must be a nonempty string');
-      const { resource, present } = await definition({ ...config, applicationId });
+      }
+      const { resource, present: presentResource } = await startApplication({
+        ...config,
+        applicationId,
+      });
       /** @type {import('./index.mjs').ApplicationSession<H>} */
       const session = {
         id: applicationId,
@@ -37,21 +59,29 @@ export function applicationRegistry() {
         close(options) {
           resource.close(options);
         },
+        /** Recheck liveness after calling the presenter because it may close the resource
+         * synchronously. A successful mount returns an idempotent release. */
         mount(surface, target = resource.target) {
-          if (resource.closed) throw refusal('disposed', 'Application is closed');
-          const dispose = present(resource, target, surface);
+          if (resource.closed) {
+            throw refusal('disposed', 'Application is closed');
+          }
+          const disposeSurface = presentResource(resource, target, surface);
           // A provider can synchronously close the Application while creating its surface.
           if (resource.closed) {
-            dispose();
+            disposeSurface();
             throw refusal('disposed', 'Application closed during mount');
           }
           let mounted = true;
-          const forget = resource.onClose(unmount);
+          const unregisterClose = resource.onClose(unmount);
+          /** Detach the lease listener before running provider cleanup, which may itself close the
+           * lease. */
           function unmount() {
-            if (!mounted) return;
+            if (!mounted) {
+              return;
+            }
             mounted = false;
-            forget();
-            dispose();
+            unregisterClose();
+            disposeSurface();
           }
           return unmount;
         },
@@ -62,7 +92,9 @@ export function applicationRegistry() {
   return Object.freeze(registry);
 }
 
-/** @type {typeof import('./index.mjs').installEditorApplication} */
+/** Register the editor starter. Creation seeds a new Document; opening borrows an existing
+ * resource, with both paths presenting the resolved target through the supplied host.
+ * @type {typeof import('./index.mjs').installEditorApplication} */
 export function installEditorApplication(applications, resolver, views) {
   applications.register('core/editor@1', async ({ key, create, applicationId, ...options }) => ({
     resource: await (create ? resolver.create(key, options) : resolver.open(key, options)),

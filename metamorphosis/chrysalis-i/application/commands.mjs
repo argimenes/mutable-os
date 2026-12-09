@@ -1,3 +1,16 @@
+/**
+ * Admission boundary between versioned extension commands and the Document writer. The
+ * registry owns executable definitions, compiled argument validators and discovery
+ * metadata. Discovery is advisory. Dispatch repeats authority, applicability and freshness
+ * checks around extension preparation before a primitive reaches the writer.
+ *
+ * Glossary
+ * Grant — permission for an action family.
+ * Primitive — concrete writer or storage operation returned by a command provider.
+ * Epoch — identity of this resident Document.
+ * Revision — version within its writer.
+ * Receipt — outcome of an admitted command.
+ */
 import { vocabulary } from './vocabulary.mjs';
 import Ajv from 'ajv/dist/2020.js';
 const primitiveActions = new Map([
@@ -11,18 +24,20 @@ const primitiveActions = new Map([
   ['assemble', 'structure'],
   ['annotateMany', 'edit'],
 ]);
-const schema = new Ajv({ strict: true });
-const gap = { type: 'integer', minimum: 0, maximum: Number.MAX_SAFE_INTEGER };
+const argumentCompiler = new Ajv({ strict: true });
+const nonnegativeInteger = { type: 'integer', minimum: 0, maximum: Number.MAX_SAFE_INTEGER };
 export const receiptSchema = {
   type: 'object',
   required: ['revision', 'changed'],
   properties: {
-    revision: gap,
+    revision: nonnegativeInteger,
     changed: { type: 'boolean' },
-    selection: { type: 'array', items: gap },
+    selection: { type: 'array', items: nonnegativeInteger },
     durability: { type: 'string' },
   },
 };
+/** Build a closed JSON object schema. Every supplied field is required until a command
+ * explicitly overrides required. */
 export function argumentsOf(properties = {}) {
   return {
     type: 'object',
@@ -36,49 +51,76 @@ export function refusal(code, message) {
 }
 export const commandKey = (kind) => 'core/' + kind + '@1';
 
-function applicable(cmd, context, kind, input) {
-  if (!cmd.applicable && cmd.descriptor.action !== 'history') return true;
-  const state = context.state();
-  if (cmd.descriptor.action === 'history') {
-    if (!state.canUndo && !state.canRedo) return false;
-    if (kind === 'undo' && !state.canUndo) return false;
-    if (kind === 'redo' && !state.canRedo) return false;
+/** Check history state only when history or a provider predicate needs it. A prepared undo
+ * or redo must also be possible in that specific direction. */
+function commandCanRun(command, context, kind, input) {
+  if (!command.applicable && command.descriptor.action !== 'history') {
+    return true;
   }
-  return !cmd.applicable || cmd.applicable(state, input) === true;
+  const state = context.state();
+  if (command.descriptor.action === 'history') {
+    if (!state.canUndo && !state.canRedo) {
+      return false;
+    }
+    if (kind === 'undo' && !state.canUndo) {
+      return false;
+    }
+    if (kind === 'redo' && !state.canRedo) {
+      return false;
+    }
+  }
+  return !command.applicable || command.applicable(state, input) === true;
 }
 
+/** Create isolated command and vocabulary tables. A withdrawal removes contributions only
+ * if the same registration still occupies its key. */
 export function commandRegistry() {
   const definitions = new Map();
   const catalog = vocabulary(definitions);
-  function status(cmd, context, input) {
+  /** Classify a candidate for discovery. Hide irrelevant target kinds, distinguish denied
+   * authority and preserve a descriptive refusal from the provider. */
+  function discoveryStatus(command, context, input) {
     if (
-      (cmd.descriptor.targetKind === 'standoff.text' && !context.textTarget) ||
-      (cmd.descriptor.action === 'structure' &&
-        cmd.descriptor.targetKind === 'document' &&
+      (command.descriptor.targetKind === 'standoff.text' && !context.textTarget) ||
+      (command.descriptor.action === 'structure' &&
+        command.descriptor.targetKind === 'document' &&
         !context.rootTarget)
-    )
+    ) {
       return 'irrelevant';
-    if (!context.permits(cmd.descriptor.action)) return 'forbidden';
-    if (!cmd.applicable && !applicable(cmd, context, undefined, input)) return 'unavailable';
-    if (cmd.applicable) {
-      const result = cmd.applicable(context.state(), input);
-      if (result !== true) return typeof result === 'string' ? result : 'unavailable';
+    }
+    if (!context.permits(command.descriptor.action)) {
+      return 'forbidden';
+    }
+    if (!command.applicable && !commandCanRun(command, context, undefined, input)) {
+      return 'unavailable';
+    }
+    if (command.applicable) {
+      const result = command.applicable(context.state(), input);
+      if (result !== true) {
+        return typeof result === 'string' ? result : 'unavailable';
+      }
     }
     return 'available';
   }
   return {
     contribute: catalog.contribute,
+    /** Return detached descriptors and choices for this request. Choice enumeration may query
+     * the Document and runs only for available commands. */
     discover(context, filters, input) {
-      return catalog.entries(filters).flatMap(({ cmd, meta }) => {
-        const availability = status(cmd, context, input);
-        if (availability === 'irrelevant') return [];
+      return catalog.entries(filters).flatMap(({ cmd: command, meta }) => {
+        const availability = discoveryStatus(command, context, input);
+        if (availability === 'irrelevant') {
+          return [];
+        }
         const choices =
-          availability === 'available' && cmd.choices
-            ? structuredClone(cmd.choices(context.state(), input))
+          availability === 'available' && command.choices
+            ? structuredClone(command.choices(context.state(), input))
             : undefined;
-        return [{ ...structuredClone(cmd.descriptor), ...meta, status: availability, choices }];
+        return [{ ...structuredClone(command.descriptor), ...meta, status: availability, choices }];
       });
     },
+    /** Validate the provider contract and compile its argument schema before installing the
+     * definition. Return a withdrawal bound to this exact installation. */
     register({
       key,
       args,
@@ -100,8 +142,9 @@ export function commandRegistry() {
         (action === 'edit' && targetKind !== undefined && targetKind !== 'standoff.text') ||
         typeof title !== 'string' ||
         typeof prepare !== 'function'
-      )
+      ) {
         throw Error('Invalid or duplicate command registration');
+      }
       const descriptor = structuredClone({
         key,
         args,
@@ -112,7 +155,7 @@ export function commandRegistry() {
       });
       definitions.set(key, {
         descriptor,
-        validate: schema.compile(descriptor.args),
+        validate: argumentCompiler.compile(descriptor.args),
         applicable,
         contextual,
         choices,
@@ -120,110 +163,155 @@ export function commandRegistry() {
       });
       const registration = definitions.get(key);
       return () => {
-        if (definitions.get(key) !== registration) return;
+        if (definitions.get(key) !== registration) {
+          return;
+        }
         catalog.remove(key);
         definitions.delete(key);
       };
     },
     describe(context) {
-      return [...definitions.values()].map((cmd) => ({
-        ...structuredClone(cmd.descriptor),
-        available: status(cmd, context) === 'available',
+      return [...definitions.values()].map((command) => ({
+        ...structuredClone(command.descriptor),
+        available: discoveryStatus(command, context) === 'available',
       }));
     },
+    /** Require the captured owner epoch/revision and declared grant, then prepare without
+     * exposing a writer. Copy mutable compound plans before rechecking the registration and
+     * routing the primitive. Save may continue asynchronously. */
     dispatch(key, args, expected, context, origin, input, current) {
-      const cmd = definitions.get(key);
-      if (!cmd) throw refusal('unsupported', 'Unknown command: ' + key);
+      const command = definitions.get(key);
+      if (!command) {
+        throw refusal('unsupported', 'Unknown command: ' + key);
+      }
       if (
         !expected ||
         typeof expected.epoch !== 'string' ||
         !Number.isSafeInteger(expected.revision)
-      )
+      ) {
         throw refusal('invalid', 'Expected target epoch and integer revision');
-      if (cmd.descriptor.targetKind === 'standoff.text' && !context.textTarget)
+      }
+      if (command.descriptor.targetKind === 'standoff.text' && !context.textTarget) {
         throw refusal('inapplicable', 'Command requires a Text Block');
+      }
       if (
-        cmd.descriptor.action === 'structure' &&
-        cmd.descriptor.targetKind === 'document' &&
+        command.descriptor.action === 'structure' &&
+        command.descriptor.targetKind === 'document' &&
         !context.rootTarget
-      )
+      ) {
         throw refusal('inapplicable', 'Structure requires a Document target');
-      if (!cmd.validate(args)) throw refusal('invalid', 'Invalid arguments for ' + key);
-      if (!context.permits(cmd.descriptor.action))
+      }
+      if (!command.validate(args)) {
+        throw refusal('invalid', 'Invalid arguments for ' + key);
+      }
+      if (!context.permits(command.descriptor.action)) {
         throw refusal('forbidden', 'Action unavailable to this caller');
-      if (expected.epoch !== context.epoch || expected.revision !== context.editor.revision)
+      }
+      if (expected.epoch !== context.epoch || expected.revision !== context.editor.revision) {
         throw refusal('stale', 'Target epoch or revision has changed');
-      if (!applicable(cmd, context, undefined, input))
+      }
+      if (!commandCanRun(command, context, undefined, input)) {
         throw refusal('inapplicable', 'Command unavailable at this target');
-      const prepared = cmd.prepare(args, cmd.contextual ? context.state() : undefined, input);
+      }
+      const prepared = command.prepare(
+        args,
+        command.contextual ? context.state() : undefined,
+        input,
+      );
       const plan =
         prepared.kind === 'assemble' || prepared.kind === 'annotateMany'
           ? structuredClone(prepared)
           : { ...prepared };
       const action = primitiveActions.get(plan.kind);
-      if (action !== cmd.descriptor.action)
+      if (action !== command.descriptor.action) {
         throw refusal('invalid', 'Prepared primitive must match the declared action of ' + key);
-      if (definitions.get(key) !== cmd || !applicable(cmd, context, plan.kind, input))
+      }
+      if (definitions.get(key) !== command || !commandCanRun(command, context, plan.kind, input)) {
         throw refusal('inapplicable', 'Prepared command is unavailable at this target');
+      }
       // Extension preparation can call other code. Check the same registration,
       // authority and version again at the writer boundary.
       function revalidate() {
-        if (!context.permits(action)) throw refusal('forbidden', 'Primitive action unavailable');
-        if (expected.epoch !== context.epoch || expected.revision !== context.editor.revision)
+        if (!context.permits(action)) {
+          throw refusal('forbidden', 'Primitive action unavailable');
+        }
+        if (expected.epoch !== context.epoch || expected.revision !== context.editor.revision) {
           throw refusal('stale', 'Target changed during command preparation');
-        if (definitions.get(key) !== cmd) throw refusal('unsupported', 'Command withdrawn');
+        }
+        if (definitions.get(key) !== command) {
+          throw refusal('unsupported', 'Command withdrawn');
+        }
         current?.();
       }
       revalidate();
-      if (action === 'save') return context.save();
+      if (action === 'save') {
+        return context.save();
+      }
       try {
-        if (plan.kind === 'assemble')
+        if (plan.kind === 'assemble') {
           return context.assemble(plan, expected.revision, origin, revalidate);
-        if (action === 'structure') return context.move(plan, expected.revision);
+        }
+        if (action === 'structure') {
+          return context.move(plan, expected.revision);
+        }
         return context.editor.dispatch(plan, expected.revision, origin);
       } catch (e) {
-        if (e.code) throw e;
+        if (e.code) {
+          throw e;
+        }
         throw refusal('inapplicable', e.message);
       }
     },
   };
 }
+/** Install the standard text, history and manual save vocabulary. The collective flag
+ * controls the optional multiple-range annotation primitive. */
 export function installCommands(commands, collective = true) {
   const fields = {
-    replace: { start: gap, end: gap, text: { type: 'string' } },
+    replace: { start: nonnegativeInteger, end: nonnegativeInteger, text: { type: 'string' } },
     ...(collective
       ? {
           annotateMany: {
-            ranges: { type: 'array', minItems: 1, items: argumentsOf({ start: gap, end: gap }) },
+            ranges: {
+              type: 'array',
+              minItems: 1,
+              items: argumentsOf({ start: nonnegativeInteger, end: nonnegativeInteger }),
+            },
             type: { type: 'string' },
           },
         }
       : {}),
-    annotate: { start: gap, end: gap, type: { type: 'string' } },
-    remove: { id: gap },
+    annotate: { start: nonnegativeInteger, end: nonnegativeInteger, type: { type: 'string' } },
+    remove: { id: nonnegativeInteger },
     undo: {},
     redo: {},
     save: {},
   };
-  for (const [kind, props] of Object.entries(fields)) {
+  for (const [kind, argumentFields] of Object.entries(fields)) {
     const action = primitiveActions.get(kind);
     commands.register({
       key: commandKey(kind),
-      args: argumentsOf(props),
+      args: argumentsOf(argumentFields),
       action,
       applicable:
-        kind === 'undo' ? (ctx) => ctx.canUndo : kind === 'redo' ? (ctx) => ctx.canRedo : undefined,
+        kind === 'undo'
+          ? (state) => state.canUndo
+          : kind === 'redo'
+            ? (state) => state.canRedo
+            : undefined,
       prepare: (args) => ({ ...args, kind }),
     });
   }
 }
 
+/** Expose a single owned-child placement under the structure grant. Its index is the
+ * desired final sibling index. */
 export function installMoveCommand(commands) {
   const id = { type: 'string', minLength: 1 };
   commands.register({
     key: commandKey('move'),
     action: 'structure',
-    args: argumentsOf({ child: id, parent: id, role: id, index: gap }),
+    args: argumentsOf({ child: id, parent: id, role: id, index: nonnegativeInteger }),
     prepare: (args) => ({ ...args, kind: 'move' }),
   });
 }

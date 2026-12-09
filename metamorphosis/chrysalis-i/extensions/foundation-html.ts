@@ -1,25 +1,37 @@
+/**
+ * Bind the foundation vocabulary to HTML presentation. Window owns visible chrome;
+ * Workspace, Application and Document views delegate to their declared roles. Text mounts
+ * its own editor using style descriptors resolved from the registry.
+ *
+ * Glossary
+ * Presentation role — relationship a view follows to mount children.
+ * Port — capabilities scoped to one mounted Block.
+ * Highlight key — CSS Highlight registry name that connects an annotation type to paint.
+ */
 import type { Registry } from '../sdk.ts';
 import { mountText, type createViews, type TextViewOptions } from '../html.ts';
 import { types } from './foundation.ts';
 
+/** Register each foundation view and both annotation styles in the supplied view registry.
+ * Text view options belong to the embedding host. */
 export function installFoundationViews(
   views: Pick<ReturnType<typeof createViews>, 'register' | 'registerMark'>,
   registry: Pick<Registry, 'annotation'>,
   options: TextViewOptions = {},
 ) {
-  views.register(types.workspace, (p) => p.children('window', p.host));
-  views.register(types.window, (p) => {
-    const frame = document.createElement('section');
-    frame.className = 'window';
+  views.register(types.workspace, (port) => port.children('window', port.host));
+  views.register(types.window, (port) => {
+    const windowFrame = document.createElement('section');
+    windowFrame.className = 'window';
     const heading = document.createElement('h2');
     heading.textContent = 'Document';
-    frame.append(heading);
-    p.host.append(frame);
-    p.children('presents', frame);
+    windowFrame.append(heading);
+    port.host.append(windowFrame);
+    port.children('presents', windowFrame);
   });
-  views.register(types.application, (p) => p.children('opens', p.host));
-  views.register(types.document, (p) => p.children('content', p.host));
+  views.register(types.application, (port) => port.children('opens', port.host));
+  views.register(types.document, (port) => port.children('content', port.host));
   views.registerMark({ type: registry.annotation(types.red), highlight: 'trial-red' });
   views.registerMark({ type: registry.annotation(types.blue), highlight: 'trial-blue' });
-  views.register(types.text, (p) => mountText(p, p.markStyles(), options));
+  views.register(types.text, (port) => mountText(port, port.markStyles(), options));
 }

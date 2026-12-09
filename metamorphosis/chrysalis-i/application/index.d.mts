@@ -1,3 +1,18 @@
+/**
+ * Public contracts for application providers and desktop hosts. Storage keys name files,
+ * Ref values name semantic Blocks, epochs distinguish resident instances and Window client
+ * IDs distinguish presentations. Command providers receive a read context and produce
+ * candidate primitives; the resource lease controls admission and ownership.
+ *
+ * Glossary
+ * Resource — actor’s lease on a resident Document.
+ * Epoch — identity of one load.
+ * Revision — owner-wide version.
+ * Grant — permitted command action family.
+ * Binding — filename and token for compare-and-replace storage.
+ * Placement — Window, Application or Document occurrence in the shell.
+ * Scalar gap — Block-local position between Unicode scalars.
+ */
 import type {
   RelationshipChange,
   Move,
@@ -28,6 +43,8 @@ export interface StorageProvider {
   read(key: string): Promise<StoredFile | null | undefined>;
   replace(key: string, expected: string | null, bytes: string): Promise<StoredReceipt>;
 }
+/** Capture these fields together. Reopening the same filename may start a different epoch
+ * even if its file revision is unchanged. */
 export interface Version {
   epoch: string;
   revision: number;
@@ -36,6 +53,8 @@ export interface SavedReceipt extends Receipt {
   durability: string;
 }
 export type Grant = 'structure' | 'save' | 'history' | 'edit';
+/** Captured occurrence input. Directed anchor/head, hit and range boundaries are Block-
+ * local scalar gaps; items carries selected sibling IDs in order. */
 export interface InvocationInput {
   anchor?: number;
   head?: number;
@@ -43,6 +62,8 @@ export interface InvocationInput {
   items?: readonly string[];
   ranges?: readonly { start: number; end: number }[];
 }
+/** Live read-only target queries available to a command provider during preparation.
+ * Retained methods are lease-checked; they supply no mutation authority. */
 export interface CommandState extends Pick<Topology, 'parent' | 'targets' | 'type'> {
   readonly root: Ref;
   capabilities(ref: Ref): readonly string[];
@@ -68,6 +89,8 @@ type CommandMetadata = {
   ): readonly { label: string; args: object }[];
   applicable?(context: CommandState, input?: InvocationInput): boolean | string;
 };
+/** Only a contextual registration receives Document state and invocation input during
+ * preparation. All registrations produce a plan for later admission. */
 type Preparation<A, P> =
   | { contextual: true; prepare(args: A, state: CommandState, input?: InvocationInput): P }
   | { contextual?: false; prepare(args: A): P };
@@ -94,6 +117,8 @@ export interface CommandDescription {
   action: Grant;
   available: boolean;
 }
+/** Descriptive contributions belong to their contributor. Modalities choose discovery
+ * surfaces; relationships point to other command keys. */
 export interface Vocabulary {
   aliases?: readonly string[];
   tags?: readonly string[];
@@ -101,6 +126,8 @@ export interface Vocabulary {
   modalities?: readonly string[];
   relations?: readonly { kind: 'antonym' | 'alternative' | 'prerequisite'; key: string }[];
 }
+/** Combine exact tag/category/modality or relation filters with a case-insensitive
+ * key/title/alias search. */
 export interface DiscoveryQuery {
   modality?: string;
   query?: string;
@@ -109,6 +136,8 @@ export interface DiscoveryQuery {
   sharesTags?: string;
   related?: { key: string; kind: 'antonym' | 'alternative' | 'prerequisite' };
 }
+/** Detached description at discovery time. Status may contain a provider refusal. Choices
+ * supply explicit label/argument pairs for overlapping or ambiguous targets. */
 export interface DiscoveredCommand
   extends Omit<CommandDescription, 'available'>,
     Required<Omit<Vocabulary, 'modalities'>> {
@@ -153,6 +182,8 @@ export interface Resource extends Topology {
   editor(ref: Ref): Editor;
   type(ref: Ref): string;
   targets(ref: Ref, role: string): readonly Ref[];
+  /** Resolve the current wire relation for an authored or generated route ID. Retired
+   * relationships may be absent. */
   route(id: string):
     | {
         id: string;
@@ -163,6 +194,8 @@ export interface Resource extends Topology {
         order: number;
       }
     | undefined;
+  /** Query descriptors against this target and captured input. Returned availability can
+   * change before invocation. */
   discover(ref: Ref, filters?: DiscoveryQuery, input?: InvocationInput): DiscoveredCommand[];
   describe(ref?: Ref): CommandDescription[];
   /** Admission can refuse with an Error carrying code (including invalid,
@@ -177,9 +210,13 @@ export interface Resource extends Topology {
     input?: InvocationInput,
     current?: () => void,
   ): Receipt | Promise<SavedReceipt>;
+  /** Capture and save this resident Document to its bound key. The receipt names the captured
+   * revision, which may already precede live edits. */
   save(): Promise<SavedReceipt>;
   work(): Readonly<Work>;
   onClose(dispose: () => void): () => void;
+  /** Expire the lease and release its subscriptions. The last client of a dirty owner
+   * requires an explicit discard or a successful save. */
   close(options?: { discard?: boolean }): void;
 }
 export interface OpenOptions {
@@ -188,6 +225,8 @@ export interface OpenOptions {
   signal?: AbortSignal;
   actor?: unknown;
 }
+/** Acquisitions for an existing key share a resident owner but receive independent leases.
+ * A new Document remains dirty until its first manual save. */
 export interface Resolver {
   open(key: string, options?: OpenOptions): Promise<Resource>;
   create(key: string, options?: OpenOptions & { text?: string }): Promise<Resource>;
@@ -201,6 +240,7 @@ export function createResolver(options: {
 export function memoryStorage(
   before?: (stage: 'read' | 'flush' | 'replace' | 'ack', key: string) => void | Promise<void>,
 ): StorageProvider;
+/** Workspace placement in CSS pixels with a distinct nonnegative integer stacking order. */
 export interface Bounds {
   x: number;
   y: number;
@@ -208,6 +248,9 @@ export interface Bounds {
   height: number;
   z: number;
 }
+/** Detached shell projection. client identifies this placement; application and document
+ * identify reusable semantic objects. Surface routes can target selected parts of the
+ * Document. */
 export interface WindowRecord {
   id: string;
   client: string;
@@ -224,6 +267,8 @@ export interface WindowRecord {
     overrides: readonly unknown[];
   }>;
 }
+/** Own shell membership, placement and file locations. Shell edits advance its own
+ * revision. Save writes the shell independently of Documents displayed within it. */
 export interface Workspace {
   readonly dirty: boolean;
   readonly windows: WindowRecord[];
@@ -241,6 +286,8 @@ export interface ApplicationConfig extends OpenOptions {
   create?: boolean;
   text?: string;
 }
+/** One started definition bound to a resource. Each mount has its own release and expires
+ * with the resource; closing the session closes the resource lease. */
 export interface ApplicationSession<H> {
   readonly id: string;
   readonly definition: string;
@@ -249,6 +296,8 @@ export interface ApplicationSession<H> {
   close(options?: { discard?: boolean }): void;
   mount(host: H, target?: Ref): () => void;
 }
+/** Install named application starters. A starter supplies a live resource and a presenter
+ * that returns cleanup for each mounted target. */
 export interface Applications<H> {
   register(
     key: string,
@@ -275,6 +324,8 @@ export interface WireBlock {
   data: Record<string, unknown>;
   properties: unknown[];
 }
+/** Stored relationship identity and authored role spelling. order ranks siblings under the
+ * same subject and role. */
 export interface WireRelation {
   id: string;
   kind: 'owned' | 'reference';
@@ -315,6 +366,8 @@ export {
   type LookupRegistry,
   type Disposition,
 } from './input.ts';
+/** Detach a target, directed input and owner version for a mounted occurrence. Discovery
+ * and invocation recheck the lease, occurrence signal and version before use. */
 export function captureInvocation(
   resource: Resource,
   ref: Ref,

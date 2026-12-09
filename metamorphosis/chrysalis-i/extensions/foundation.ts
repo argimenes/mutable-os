@@ -1,3 +1,16 @@
+/**
+ * Register the minimum Workspace → Window → Application → Document → Text vocabulary.
+ * Ownership and reference roles are bilateral capability constraints. The small in-memory
+ * graph uses separate Workspace and Document owners and exercises the same provider
+ * registrations as the desktop host.
+ *
+ * Glossary
+ * Subject/object — declaring and receiving endpoints of a role.
+ * Peer capability — requirement on the Block at the opposite endpoint.
+ * Cardinality — minimum and maximum relationship count.
+ * Content — ordered Document membership.
+ * Standoff text — ability to own text with separately anchored annotations.
+ */
 import { membership, sequence } from './topology.ts';
 import type { Block, BlockType, Graph, Ref, Registry, Role } from '../sdk.ts';
 
@@ -10,34 +23,51 @@ export const types = Object.freeze({
   red: 'trial/red@1',
   blue: 'trial/blue@1',
 });
-function subject(name: string, kind: Role['kind'], peer: string, min = 0, max = Infinity): Role {
-  return { name, kind, peer, min, max, end: 'subject' };
+function subjectRole(
+  name: string,
+  kind: Role['kind'],
+  requiredPeerCapability: string,
+  min = 0,
+  max = Infinity,
+): Role {
+  return { name, kind, peer: requiredPeerCapability, min, max, end: 'subject' };
 }
-function object(name: string, kind: Role['kind'], peer: string, min = 0, max = Infinity): Role {
-  return { name, kind, peer, min, max, end: 'object' };
+function objectRole(
+  name: string,
+  kind: Role['kind'],
+  requiredPeerCapability: string,
+  min = 0,
+  max = Infinity,
+): Role {
+  return { name, kind, peer: requiredPeerCapability, min, max, end: 'object' };
 }
+/** Install the built-in types in one batch. The authoring switch controls movement within
+ * Document content; the two range styles exclude text inserted at either boundary. */
 export function installFoundation(registry: Registry, authoring = true) {
   const blocks: BlockType[] = [
     {
       key: types.workspace,
       capabilities: ['owner.root', 'workspace'],
-      roles: [subject('window', 'owned', 'window'), subject('application', 'owned', 'application')],
+      roles: [
+        subjectRole('window', 'owned', 'window'),
+        subjectRole('application', 'owned', 'application'),
+      ],
     },
     {
       key: types.window,
       capabilities: ['window'],
       roles: [
-        object('window', 'owned', 'workspace', 1, 1),
-        subject('presents', 'reference', 'application', 1, 1),
+        objectRole('window', 'owned', 'workspace', 1, 1),
+        subjectRole('presents', 'reference', 'application', 1, 1),
       ],
     },
     {
       key: types.application,
       capabilities: ['application'],
       roles: [
-        object('application', 'owned', 'workspace', 1, 1),
-        object('presents', 'reference', 'window'),
-        subject('opens', 'reference', 'document', 1, 1),
+        objectRole('application', 'owned', 'workspace', 1, 1),
+        objectRole('presents', 'reference', 'window'),
+        subjectRole('opens', 'reference', 'document', 1, 1),
       ],
     },
     {
@@ -46,8 +76,8 @@ export function installFoundation(registry: Registry, authoring = true) {
       navigation: { ...sequence('content'), verticalTraversal: 'sequential' },
       movableRoles: authoring ? ['content'] : [],
       roles: [
-        object('opens', 'reference', 'application'),
-        subject('content', 'owned', 'document.content', 1),
+        objectRole('opens', 'reference', 'application'),
+        subjectRole('content', 'owned', 'document.content', 1),
       ],
     },
     {
@@ -71,23 +101,25 @@ export const refs = Object.freeze({
   document: Object.freeze({ owner: 'document', id: 'root' }),
   text: Object.freeze({ owner: 'document', id: 'text' }),
 });
+/** Build fresh initial graph records around stable trial references. Only the text Block
+ * carries the caller’s source string. */
 export function trialGraph(text: string): Graph {
-  const r = refs;
+  const trialRefs = refs;
   const block = (ref: Ref, type: string): Block => ({ ...ref, type });
   return {
     blocks: [
-      block(r.workspace, types.workspace),
-      block(r.window, types.window),
-      block(r.application, types.application),
-      block(r.document, types.document),
-      { ...r.text, type: types.text, text },
+      block(trialRefs.workspace, types.workspace),
+      block(trialRefs.window, types.window),
+      block(trialRefs.application, types.application),
+      block(trialRefs.document, types.document),
+      { ...trialRefs.text, type: types.text, text },
     ],
     edges: [
-      { from: r.workspace, role: 'window', to: r.window },
-      { from: r.workspace, role: 'application', to: r.application },
-      { from: r.window, role: 'presents', to: r.application },
-      { from: r.application, role: 'opens', to: r.document },
-      { from: r.document, role: 'content', to: r.text },
+      { from: trialRefs.workspace, role: 'window', to: trialRefs.window },
+      { from: trialRefs.workspace, role: 'application', to: trialRefs.application },
+      { from: trialRefs.window, role: 'presents', to: trialRefs.application },
+      { from: trialRefs.application, role: 'opens', to: trialRefs.document },
+      { from: trialRefs.document, role: 'content', to: trialRefs.text },
     ],
   };
 }

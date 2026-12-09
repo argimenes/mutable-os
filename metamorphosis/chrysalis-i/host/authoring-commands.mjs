@@ -1,120 +1,194 @@
+/**
+ * Contribute structural and annotation commands for the Interaction Laboratory using only
+ * the public application API. Preparation reads the captured Block and selection, builds a
+ * reversible primitive plan, then returns it to the command registry for admission.
+ * Discovery and preparation never install edits themselves.
+ *
+ * Glossary
+ * Assembly — candidate create/place/retire operations submitted together.
+ * Split gap — Block-local scalar boundary dividing a list item’s text.
+ * Promotion — outdent a selected run by one list level.
+ * Modality — interaction surface that exposes a command.
+ */
 import { argumentsOf } from '@metamorphosis/chrysalis-i1/application';
 import { composite } from '@metamorphosis/chrysalis-i1/topology';
 
-const listType = 'example/list@1',
-  itemType = 'example/list-item@1',
-  textType = 'core/text@1';
+const listType = 'example/list@1';
+const itemType = 'example/list-item@1';
+const textType = 'core/text@1';
 const id = () => crypto.randomUUID();
-const index = (refs, ref) => refs.findIndex((r) => r.id === ref.id);
-function siblings(ctx, input) {
-  const item = ctx.parent(ctx.target)?.parent;
-  if (!item || ctx.type(item) !== itemType) return;
-  if (ctx.targets(item, 'content')[0]?.id !== ctx.target.id) return;
-  const list = ctx.parent(item)?.parent;
-  if (!list || ctx.type(list) !== listType) return;
-  const members = ctx.targets(list, 'items'),
-    first = index(members, item);
+const indexOfBlock = (refs, ref) => refs.findIndex((r) => r.id === ref.id);
+/** Resolve the active text as the first content child of a list item. With a multi-item
+ * invocation, require exactly the contiguous sibling IDs captured from that item;
+ * otherwise the command is irrelevant. */
+function selectedListSiblings(context, input) {
+  const item = context.parent(context.target)?.parent;
+  if (!item || context.type(item) !== itemType) {
+    return;
+  }
+  if (context.targets(item, 'content')[0]?.id !== context.target.id) {
+    return;
+  }
+  const list = context.parent(item)?.parent;
+  if (!list || context.type(list) !== listType) {
+    return;
+  }
+  const members = context.targets(list, 'items');
+  const first = indexOfBlock(members, item);
   const count = input?.items?.length ?? 1;
   const selected = members.slice(first, first + count);
-  if (!count || selected.length !== count || input?.items?.some((id, i) => id !== selected[i].id))
+  if (
+    !count ||
+    selected.length !== count ||
+    input?.items?.some((id, input) => id !== selected[input].id)
+  ) {
     return;
-  return { item, list, members, selected, first };
+  }
+  return { item, list, members, selected: selected, first };
 }
-function level(ctx, list) {
-  const position = ctx.parent(list);
-  if (!position) return;
+/** Find the list’s owning role and sibling index. These identify the insertion point for
+ * promoting items or leaving the list. */
+function locateListInParent(context, list) {
+  const position = context.parent(list);
+  if (!position) {
+    return;
+  }
   const { parent, role } = position;
-  return { parent, role, at: index(ctx.targets(parent, role), list) };
+  return { parent, role, at: indexOfBlock(context.targets(parent, role), list) };
 }
-function assembly() {
+function emptyAssembly() {
   return { kind: 'assemble', create: [], place: [], retire: [] };
 }
-function add(plan, type, props = {}) {
+function planBlock(plan, type, props = {}) {
   const block = { id: id(), type, ...props };
   plan.create.push(block);
   return block.id;
 }
-function place(plan, child, parent, role, index) {
-  plan.place.push({ child, parent, role, index });
+function planPlacement(plan, child, parent, role, siblingIndex) {
+  plan.place.push({ child, parent, role, index: siblingIndex });
 }
-function sublist(ctx, plan, parent) {
-  const content = ctx.targets(parent, 'content');
+/** Reuse a trailing list beneath the destination item, or append a new list to the
+ * candidate plan. Return the placement cursor after its existing members. */
+function destinationSublist(context, plan, parent) {
+  const content = context.targets(parent, 'content');
   const list = content.at(-1);
-  if (list && ctx.type(list) === listType)
-    return { id: list.id, at: ctx.targets(list, 'items').length };
-  const nested = add(plan, listType);
-  place(plan, nested, parent.id, 'content', content.length);
-  return { id: nested, at: 0 };
+  if (list && context.type(list) === listType) {
+    return { id: list.id, at: context.targets(list, 'items').length };
+  }
+  const isNestedList = planBlock(plan, listType);
+  planPlacement(plan, isNestedList, parent.id, 'content', content.length);
+  return { id: isNestedList, at: 0 };
 }
-function indent(ctx, group) {
-  const plan = assembly(),
-    dest = sublist(ctx, plan, group.members[group.first - 1]);
-  for (const child of group.selected) place(plan, child.id, dest.id, 'items', dest.at++);
+/** Move the selected sibling run into the preceding sibling’s trailing list in reading
+ * order. Applicability guarantees a preceding item. */
+function planIndent(context, selectionGroup) {
+  const plan = emptyAssembly();
+  const destination = destinationSublist(
+    context,
+    plan,
+    selectionGroup.members[selectionGroup.first - 1],
+  );
+  for (const child of selectionGroup.selected) {
+    planPlacement(plan, child.id, destination.id, 'items', destination.at);
+    destination.at++;
+  }
   return plan;
 }
-function outdent(ctx, group) {
-  const plan = assembly(),
-    enclosing = level(ctx, group.list).parent;
-  const outer = ctx.parent(enclosing).parent;
-  let at = index(ctx.targets(outer, 'items'), enclosing) + 1;
-  for (const child of group.selected) place(plan, child.id, outer.id, 'items', at++);
+/** Promote the selected run immediately after its enclosing item. Transfer trailing
+ * siblings beneath the last promoted item and retire the emptied inner list where
+ * required. */
+function planOutdent(context, selectionGroup) {
+  const plan = emptyAssembly();
+  const enclosing = locateListInParent(context, selectionGroup.list).parent;
+  const outer = context.parent(enclosing).parent;
+  let at = indexOfBlock(context.targets(outer, 'items'), enclosing) + 1;
+  for (const child of selectionGroup.selected) {
+    planPlacement(plan, child.id, outer.id, 'items', at);
+    at++;
+  }
   // Siblings following the promoted group must still read after that group
   // and before the next outer sibling. Nest them under its last item.
-  const tail = group.members.slice(group.first + group.selected.length);
+  const tail = selectionGroup.members.slice(selectionGroup.first + selectionGroup.selected.length);
   if (tail.length) {
-    const dest = sublist(ctx, plan, group.selected.at(-1));
-    for (const child of tail) place(plan, child.id, dest.id, 'items', dest.at++);
+    const destination = destinationSublist(context, plan, selectionGroup.selected.at(-1));
+    for (const child of tail) {
+      planPlacement(plan, child.id, destination.id, 'items', destination.at);
+      destination.at++;
+    }
   }
-  if (group.first === 0) plan.retire.push(group.list.id);
+  if (selectionGroup.first === 0) {
+    plan.retire.push(selectionGroup.list.id);
+  }
   return plan;
 }
-function exit(ctx, group) {
-  const plan = assembly(),
-    outer = level(ctx, group.list);
-  place(plan, ctx.target.id, outer.parent.id, outer.role, outer.at + 1);
-  plan.retire.push(group.item.id);
-  if (group.members.length === 1) plan.retire.push(group.list.id);
+/** Unwrap the last leaf item of a movable outer list. Preserve the editable Text Block
+ * identity by placing it after the list. */
+function planListExit(context, selectionGroup) {
+  const plan = emptyAssembly();
+  const outer = locateListInParent(context, selectionGroup.list);
+  planPlacement(plan, context.target.id, outer.parent.id, outer.role, outer.at + 1);
+  plan.retire.push(selectionGroup.item.id);
+  if (selectionGroup.members.length === 1) {
+    plan.retire.push(selectionGroup.list.id);
+  }
   return plan;
 }
-function exitAllowed(ctx, group) {
-  const outer = level(ctx, group.list);
+/** Unwrapping preserves reading order only for a final simple item in a movable outer role.
+ * Leave nested lists to the promotion path. */
+function canExitList(context, selectionGroup) {
+  const outer = locateListInParent(context, selectionGroup.list);
   return (
     outer &&
-    ctx.type(outer.parent) !== itemType &&
-    ctx.movable(outer.parent, outer.role) &&
-    group.first === group.members.length - 1 &&
-    ctx.targets(group.item, 'content').length === 1
+    context.type(outer.parent) !== itemType &&
+    context.movable(outer.parent, outer.role) &&
+    selectionGroup.first === selectionGroup.members.length - 1 &&
+    context.targets(selectionGroup.item, 'content').length === 1
   );
 }
-function nested(ctx, group) {
-  return ctx.type(level(ctx, group.list).parent) === itemType;
+function isNestedList(context, selectionGroup) {
+  return context.type(locateListInParent(context, selectionGroup.list).parent) === itemType;
 }
-function promotion(ctx, group) {
-  const parent = ctx.parent(group.list).parent;
-  if (ctx.type(parent) !== itemType) return 'Already at the outer level';
+/** Protect reading order on promotion. A nested list can be promoted only when the parent
+ * has no content following it. */
+function canPromote(context, selectionGroup) {
+  const parent = context.parent(selectionGroup.list).parent;
+  if (context.type(parent) !== itemType) {
+    return 'Already at the outer level';
+  }
   return (
-    ctx.targets(parent, 'content').at(-1)?.id === group.list.id ||
+    context.targets(parent, 'content').at(-1)?.id === selectionGroup.list.id ||
     'Later parent content would change reading order'
   );
 }
-function split(ctx, group, gap) {
-  if (ctx.length() === 0) {
-    if (nested(ctx, group)) return outdent(ctx, group);
-    if (exitAllowed(ctx, group)) return exit(ctx, group);
+/** At an admitted scalar gap, move the suffix into a new sibling item and truncate the
+ * original in one assembly. Empty items instead promote or exit when allowed. */
+function planSplit(context, selectionGroup, gap) {
+  if (context.length() === 0) {
+    if (isNestedList(context, selectionGroup)) {
+      return planOutdent(context, selectionGroup);
+    }
+    if (canExitList(context, selectionGroup)) {
+      return planListExit(context, selectionGroup);
+    }
   }
-  const plan = assembly(),
-    item = add(plan, itemType);
-  const text = add(plan, textType, { text: ctx.readRange(gap, ctx.length()) });
-  place(plan, item, group.list.id, 'items', group.first + 1);
-  place(plan, text, item, 'content', 0);
-  plan.truncate = { block: ctx.target.id, at: gap };
+  const plan = emptyAssembly();
+  const item = planBlock(plan, itemType);
+  const text = planBlock(plan, textType, { text: context.readRange(gap, context.length()) });
+  planPlacement(plan, item, selectionGroup.list.id, 'items', selectionGroup.first + 1);
+  planPlacement(plan, text, item, 'content', 0);
+  plan.truncate = { block: context.target.id, at: gap };
   plan.focus = { id: text, gap: 0 };
   return plan;
 }
-const collapsed = (input) => input?.anchor === input?.head && Number.isSafeInteger(input?.head);
+const hasCollapsedSelection = (input) =>
+  input?.anchor === input?.head && Number.isSafeInteger(input?.head);
+/** Install definitions and descriptive contributions together. Return a reverse-order
+ * withdrawal for the installed provider vocabulary and commands. */
 export function installAuthoring(commands) {
   const cleanups = [];
-  function define(key, title, action, applicable, prepare, fields = {}, choices) {
+  /** Register the plan builder and its argument contract. Fields with a declared default
+   * can be omitted by slash/menu consumers. Track withdrawal for provider shutdown. */
+  function registerCommand(key, title, action, applicable, prepare, fields = {}, choices) {
     cleanups.push(
       commands.register({
         key,
@@ -132,7 +206,7 @@ export function installAuthoring(commands) {
       }),
     );
   }
-  function expose(key, tags, categories, aliases, modalities = ['menu', 'slash']) {
+  function contributeVocabulary(key, tags, categories, aliases, modalities = ['menu', 'slash']) {
     cleanups.push(
       commands.contribute('interaction-lab', key, {
         tags,
@@ -142,46 +216,55 @@ export function installAuthoring(commands) {
       }),
     );
   }
-  const structural = (key, title, allowed, build) => {
-    define(
+  /** Run discovery and plan building against a freshly resolved contiguous sibling run. Command
+   * descriptors also receive list-specific keyboard exposure. */
+  const registerListCommand = (key, title, allowed, build) => {
+    registerCommand(
       key,
       title,
       'structure',
-      (ctx, input) => {
-        const group = siblings(ctx, input);
-        return group ? allowed(ctx, group, input) : 'irrelevant';
+      (context, input) => {
+        const selectionGroup = selectedListSiblings(context, input);
+        return selectionGroup ? allowed(context, selectionGroup, input) : 'irrelevant';
       },
-      (_, ctx, input) => build(ctx, siblings(ctx, input), input),
+      (_, context, input) => build(context, selectedListSiblings(context, input), input),
     );
-    expose(key, ['hierarchy'], ['List editing'], [key.split('/')[1].split('@')[0]]);
+    contributeVocabulary(key, ['hierarchy'], ['List editing'], [key.split('/')[1].split('@')[0]]);
   };
-  structural(
+  registerListCommand(
     'list/indent@1',
     'Indent items',
-    (_, g) => g.first > 0 || 'Requires a preceding sibling',
-    indent,
+    (_, selectionGroup) => selectionGroup.first > 0 || 'Requires a preceding sibling',
+    planIndent,
   );
-  structural('list/outdent@1', 'Outdent items', promotion, outdent);
-  structural(
+  registerListCommand('list/outdent@1', 'Outdent items', canPromote, planOutdent);
+  registerListCommand(
     'list/split@1',
     'Split item',
-    (c, g, i) =>
-      (collapsed(i) &&
-        i.head <= c.length() &&
-        i.head >= 0 &&
-        g.selected.length === 1 &&
-        (c.length() > 0 || !nested(c, g) || promotion(c, g) === true) &&
-        !c.intersect(i.head, c.length()).length) ||
+    (context, selectionGroup, input) =>
+      (hasCollapsedSelection(input) &&
+        input.head <= context.length() &&
+        input.head >= 0 &&
+        selectionGroup.selected.length === 1 &&
+        (context.length() > 0 ||
+          !isNestedList(context, selectionGroup) ||
+          canPromote(context, selectionGroup) === true) &&
+        !context.intersect(input.head, context.length()).length) ||
       'Choose an unannotated split point',
-    (c, g, i) => split(c, g, i.head),
+    (context, selectionGroup, input) => planSplit(context, selectionGroup, input.head),
   );
-  structural(
+  registerListCommand(
     'list/boundary@1',
     'Promote at item start',
-    (c, g, i) =>
-      (collapsed(i) && i.head === 0 && (promotion(c, g) === true || exitAllowed(c, g))) ||
+    (context, selectionGroup, input) =>
+      (hasCollapsedSelection(input) &&
+        input.head === 0 &&
+        (canPromote(context, selectionGroup) === true || canExitList(context, selectionGroup))) ||
       'Requires a promotable item start',
-    (c, g) => (nested(c, g) ? outdent(c, g) : exit(c, g)),
+    (context, selectionGroup) =>
+      isNestedList(context, selectionGroup)
+        ? planOutdent(context, selectionGroup)
+        : planListExit(context, selectionGroup),
   );
   cleanups.push(
     commands.contribute('outliner', 'list/indent@1', {
@@ -196,27 +279,31 @@ export function installAuthoring(commands) {
       relations: [{ kind: 'antonym', key: 'list/indent@1' }],
     }),
   );
-  define(
+  registerCommand(
     'block/grid@1',
     'Insert Grid',
     'structure',
-    (ctx) => {
-      const pos = ctx.parent(ctx.target);
-      return (pos && ctx.movable(pos.parent, pos.role)) || 'irrelevant';
+    (context) => {
+      const position = context.parent(context.target);
+      return (position && context.movable(position.parent, position.role)) || 'irrelevant';
     },
-    ({ columns = 2 }, ctx) => {
-      const plan = assembly(),
-        pos = ctx.parent(ctx.target);
-      const grid = add(plan, composite.grid, { settings: { columns } });
-      place(
+    /** Create a Grid after the active Block and seed one empty Text Block per column. This
+     * authoring UI offers one to eight columns and defaults to two, within the broader schema
+     * range for loaded grids. */
+    ({ columns = 2 }, context) => {
+      const plan = emptyAssembly();
+      const position = context.parent(context.target);
+      const grid = planBlock(plan, composite.grid, { settings: { columns } });
+      planPlacement(
         plan,
         grid,
-        pos.parent.id,
-        pos.role,
-        index(ctx.targets(pos.parent, pos.role), ctx.target) + 1,
+        position.parent.id,
+        position.role,
+        indexOfBlock(context.targets(position.parent, position.role), context.target) + 1,
       );
-      for (let i = 0; i < columns; i++)
-        place(plan, add(plan, textType, { text: '' }), grid, 'content', i);
+      for (let columnIndex = 0; columnIndex < columns; columnIndex++) {
+        planPlacement(plan, planBlock(plan, textType, { text: '' }), grid, 'content', columnIndex);
+      }
       return plan;
     },
     { columns: { type: 'integer', minimum: 1, maximum: 8, default: 2 } },
@@ -229,88 +316,91 @@ export function installAuthoring(commands) {
       action: 'structure',
       targetKind: 'block',
       contextual: true,
-      applicable: (ctx) =>
-        (ctx.capabilities(ctx.target).includes('composition.host') &&
-          ctx.movable(ctx.target, 'content')) ||
+      applicable: (context) =>
+        (context.capabilities(context.target).includes('composition.host') &&
+          context.movable(context.target, 'content')) ||
         'irrelevant',
-      prepare: (_, ctx) => {
-        const plan = assembly();
-        place(
+      prepare: (_, context) => {
+        const plan = emptyAssembly();
+        planPlacement(
           plan,
-          add(plan, textType, { text: '' }),
-          ctx.target.id,
+          planBlock(plan, textType, { text: '' }),
+          context.target.id,
           'content',
-          ctx.targets(ctx.target, 'content').length,
+          context.targets(context.target, 'content').length,
         );
         return plan;
       },
     }),
   );
-  expose('block/append-text@1', ['composition'], ['Structure'], ['append'], ['menu']);
-  define(
+  contributeVocabulary('block/append-text@1', ['composition'], ['Structure'], ['append'], ['menu']);
+  registerCommand(
     'grid/mark-cell@1',
     'Mark cell text',
     'edit',
-    (ctx) => {
-      const parent = ctx.parent(ctx.target)?.parent;
-      return parent && ctx.type(parent) === composite.grid
-        ? ctx.length() > 0 || 'Cell is empty'
+    (context) => {
+      const parent = context.parent(context.target)?.parent;
+      return parent && context.type(parent) === composite.grid
+        ? context.length() > 0 || 'Cell is empty'
         : 'irrelevant';
     },
-    (_, ctx) => ({ kind: 'annotate', type: 'trial/blue@1', start: 0, end: ctx.length() }),
+    (_, context) => ({ kind: 'annotate', type: 'trial/blue@1', start: 0, end: context.length() }),
   );
-  expose('grid/mark-cell@1', ['annotation'], ['Grid'], ['mark cell'], ['menu']);
-  expose('core/save@1', ['persistence'], ['Persistence'], ['save'], ['menu']);
-  expose('core/undo@1', ['history'], ['History'], ['undo'], ['menu']);
-  expose('core/redo@1', ['history'], ['History'], ['redo'], ['menu']);
-  expose('block/grid@1', ['composition'], ['Structure'], ['grid']);
-  const selected = (ctx, i) =>
-    i &&
-    i.anchor !== i.head &&
-    Math.min(i.anchor, i.head) >= 0 &&
-    Math.max(i.anchor, i.head) <= ctx.length();
-  define(
+  contributeVocabulary('grid/mark-cell@1', ['annotation'], ['Grid'], ['mark cell'], ['menu']);
+  contributeVocabulary('core/save@1', ['persistence'], ['Persistence'], ['save'], ['menu']);
+  contributeVocabulary('core/undo@1', ['history'], ['History'], ['undo'], ['menu']);
+  contributeVocabulary('core/redo@1', ['history'], ['History'], ['redo'], ['menu']);
+  contributeVocabulary('block/grid@1', ['composition'], ['Structure'], ['grid']);
+  const selected = (context, input) =>
+    input &&
+    input.anchor !== input.head &&
+    Math.min(input.anchor, input.head) >= 0 &&
+    Math.max(input.anchor, input.head) <= context.length();
+  registerCommand(
     'text/delete@1',
     'Delete selected text',
     'edit',
-    (c, i) => selected(c, i) || 'irrelevant',
-    (_, c, i) => ({
+    (context, input) => selected(context, input) || 'irrelevant',
+    (_, context, input) => ({
       kind: 'replace',
-      start: Math.min(i.anchor, i.head),
-      end: Math.max(i.anchor, i.head),
+      start: Math.min(input.anchor, input.head),
+      end: Math.max(input.anchor, input.head),
       text: '',
     }),
   );
-  expose('text/delete@1', ['selection'], ['Text editing'], ['delete']);
-  const hitMarks = (c, i) =>
-    Number.isSafeInteger(i?.hit) && i.hit < c.length() ? c.intersect(i.hit, i.hit + 1) : [];
-  define(
+  contributeVocabulary('text/delete@1', ['selection'], ['Text editing'], ['delete']);
+  const marksAtHit = (context, input) =>
+    Number.isSafeInteger(input?.hit) && input.hit < context.length()
+      ? context.intersect(input.hit, input.hit + 1)
+      : [];
+  registerCommand(
     'annotation/retire@1',
     'Remove annotation',
     'edit',
-    (c, i) => hitMarks(c, i).length > 0 || 'irrelevant',
-    ({ id }, c, i) => {
-      if (!hitMarks(c, i).some((m) => m.id === id))
+    (context, input) => marksAtHit(context, input).length > 0 || 'irrelevant',
+    ({ id }, context, input) => {
+      if (!marksAtHit(context, input).some((m) => m.id === id)) {
         throw Error('Choose an annotation at the invocation point');
+      }
       return { kind: 'remove', id };
     },
     { id: { type: 'integer', minimum: 1 } },
-    (c, i) =>
-      hitMarks(c, i).map((m) => ({
+    (context, input) =>
+      marksAtHit(context, input).map((m) => ({
         label: m.type + ' #' + m.id,
         args: { id: m.id },
       })),
   );
-  expose('annotation/retire@1', ['annotation'], ['Annotations'], ['delete']);
-  define(
+  contributeVocabulary('annotation/retire@1', ['annotation'], ['Annotations'], ['delete']);
+  registerCommand(
     'annotation/collect@1',
     'Mark matching passages',
     'edit',
-    (_, i) => i?.ranges?.length > 0 || 'irrelevant',
-    ({ type }, _, i) => ({ kind: 'annotateMany', type, ranges: i.ranges }),
+    (_, input) => input?.ranges?.length > 0 || 'irrelevant',
+    ({ type }, _, input) => ({ kind: 'annotateMany', type, ranges: input.ranges }),
     { type: { enum: ['trial/red@1', 'trial/blue@1'] } },
   );
-  expose(
+  contributeVocabulary(
     'annotation/collect@1',
     ['annotation'],
     ['Annotations'],

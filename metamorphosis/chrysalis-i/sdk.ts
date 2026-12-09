@@ -1,8 +1,26 @@
+/**
+ * Public contracts between the graph runtime, Block providers and editor projections. A
+ * Ref identifies a semantic Block inside its owner. Mutation is versioned at Document
+ * scope. Text commands use Block-local Unicode scalar gaps; native selection images use
+ * UTF-16. The runtime owns mutable state and exposes read ports and subscription
+ * lifetimes.
+ *
+ * Glossary
+ * Ref — owner and Block ID together.
+ * Role — declared relationship endpoint.
+ * Scalar gap — position between Unicode scalars in one Block.
+ * UTF-16 gap — DOM/string offset in code units.
+ * Delta — changes published for one accepted revision.
+ * Standoff — annotations stored outside the text.
+ * History checkpoint — saved content identity captured before I/O.
+ */
 // Contracts shared by built-in and independently registered types.
 export interface Ref {
   readonly owner: string;
   readonly id: string;
 }
+/** One endpoint of a relationship declared by a Block type. The peer must expose the named
+ * capability; min and max count matching relationships at this endpoint. */
 export interface Role {
   readonly name: string;
   readonly end: 'subject' | 'object';
@@ -17,6 +35,8 @@ export interface NavigationIntent {
   readonly advance: boolean; // logical text order, independent of the physical key
 }
 export type VerticalTraversal = 'sequential' | 'directional';
+/** Read-only view of the current policy domain while resolving a request. origin is the
+ * initiating Block and scope is the presentation root. */
 export interface NavigationContext {
   /** Nearest domain's policy for an Up/Down step, including this domain. */
   readonly verticalTraversal?: VerticalTraversal;
@@ -26,11 +46,16 @@ export interface NavigationContext {
   children(role: string): readonly Ref[];
   readonly settings: Readonly<Record<string, unknown>>;
 }
+/** An ordered list nominates immediate children to enter. stop claims a boundary; delegate
+ * asks an enclosing policy. */
 export type Step = readonly Ref[] | 'stop' | 'delegate';
 export interface NavigationPolicy {
   /** How nested ordered sequences handle Up/Down at native line boundaries. Inherits when omitted. */
   readonly verticalTraversal?: VerticalTraversal;
+  /** Nominate direct children to enter in priority order, using logical traversal direction. */
   enter(context: NavigationContext, advance: boolean): readonly Ref[];
+  /** Given the child being left and its role, decide whether to ascend, stop or enter another
+   * child. */
   step(context: NavigationContext, child: Ref, role: string, intent: NavigationIntent): Step;
 }
 export interface Position {
@@ -47,6 +72,8 @@ export interface BlockType {
   readonly validateData?: (data: Readonly<Record<string, unknown>>) => boolean;
   readonly roles: readonly Role[];
 }
+/** Endpoint affinity for inserted text. includeStart/includeEnd determine whether insertion
+ * at the respective scalar gap becomes part of the range. */
 export interface AnnotationType {
   readonly key: string;
   readonly label: string;
@@ -75,6 +102,8 @@ export interface Edge {
   readonly to: Ref;
   readonly role: string;
 }
+/** Cold-admission input. Ordered edges describe membership and references; the runtime
+ * validates them against both endpoint definitions. */
 export interface Graph {
   blocks: readonly Block[];
   edges: readonly Edge[];
@@ -102,6 +131,8 @@ export interface MarkDetail {
   readonly after?: Mark;
   readonly membershipChanged: boolean;
 }
+/** One reversible text replacement. at and unit both denote its start in the preimage.
+ * Scalar counts drive model rebasing; strings supply the native patch and history payload. */
 export interface Splice {
   readonly at: number; // scalar gap
   readonly unit: number; // corresponding UTF-16 gap in the preimage
@@ -132,6 +163,9 @@ export interface FocusBookmark {
   readonly anchor: number;
   readonly head: number;
 }
+/** Occurrence identity controls restoration of directed UTF-16 selections. typingGroup
+ * groups compatible typing. Structural focus bookmarks instead name a Block and scalar
+ * selection within a focus scope. */
 export interface EditOrigin {
   readonly scope?: object;
   readonly beforeFocus?: FocusBookmark;
@@ -161,6 +195,8 @@ export interface Editor {
   readonly revision: number; // owner version
   readonly dirty: boolean;
   readonly length: number;
+  /** Read the half-open scalar interval. Use this for a local slice when a full Block read
+   * would materialise unrelated text. */
   readRange(start: number, end: number): string;
   read(): string;
   /** Current numeric snapshot. A supplied owner revision must still be current. */
@@ -169,16 +205,29 @@ export interface Editor {
   detail(delta: Delta, id: number): MarkDetail;
   /** Current IDs with either endpoint at this scalar gap. */
   boundaries(gap: number): readonly number[];
+  /** Materialise the current complete mark inventory for this Block. Incremental consumers
+   * normally resolve individual IDs from deltas. */
   marks(): readonly Mark[];
+  /** Return marks overlapping this half-open Block-local scalar range. */
   intersect(start: number, end: number): readonly Mark[];
+  /** Convert a Block-local UTF-16 gap to a scalar gap. An offset inside a surrogate pair is
+   * invalid. */
   scalarAt(unit: number): number;
+  /** Convert a Block-local scalar gap to the UTF-16 offset used by DOM Text and JavaScript
+   * strings. */
   unitAt(scalar: number): number;
+  /** Admit against the expected owner revision, install accepted changes and publish coherent
+   * deltas before returning the receipt. */
   dispatch(command: Command, expectedRevision: number, origin?: EditOrigin): Receipt;
+  /** Receive this Block’s edits synchronously after installation. Retain the returned
+   * unsubscribe handle; the optional callbacks report closure and observer failure. */
   subscribe(
     receive: (delta: Delta) => void,
     onOwnerClose?: () => void,
     onFailure?: (reason: unknown) => void,
   ): () => void;
+  /** Listen to one owner field independently of local text delivery. Subscribe to dirty for
+   * save indicators. */
   subscribeOwner(
     field: keyof OwnerState,
     receive: (state: OwnerState) => void,
@@ -201,6 +250,8 @@ export interface Topology {
   parent(ref: Ref): Position | undefined;
   settings(ref: Ref): Readonly<Record<string, unknown>>;
 }
+/** A move supplies old and new indexed roles. A compound assembly instead releases and
+ * mounts affected role lists in two phases to preserve occurrence identity. */
 export type RelationshipChange =
   | {
       readonly phase?: undefined;
@@ -220,6 +271,8 @@ export interface Move {
   role: string;
   index: number;
 }
+/** A structural command candidate for one owner: allocate Blocks, apply ordered child
+ * placements, retire Blocks and optionally truncate text from a scalar gap. */
 export interface Assembly {
   create?: readonly Omit<Block, 'owner' | 'marks'>[];
   place: readonly Move[];
@@ -227,6 +280,9 @@ export interface Assembly {
   truncate?: { block: string; at: number };
 }
 export interface Runtime extends Topology {
+  /** Validate the candidate under the owner root and revision. The optional admission
+   * callback can refuse before installation. Success produces one history operation and
+   * coherent publication. */
   assemble(
     root: Ref,
     plan: Assembly,
@@ -234,9 +290,14 @@ export interface Runtime extends Topology {
     origin?: EditOrigin,
     admit?: () => void,
   ): Receipt;
+  /** Return the available edit revision for the referenced text or absence. File capture uses
+   * it for runtime-created Blocks. */
   editorRevision(ref: Ref): number | undefined;
+  /** Enumerate all current Blocks of an owner for cold operations such as saving. */
   members(owner: string): readonly Ref[];
   relationshipRevision(ref: Ref): number | undefined;
+  /** Reposition an owned child at its final sibling index under this root. The owner revision
+   * must match and both roles must permit movement. */
   move(root: Ref, args: Move, revision: number): Receipt;
   subscribeStructure(
     parent: Ref,
@@ -247,10 +308,14 @@ export interface Runtime extends Topology {
   type(ref: Ref): string;
   targets(ref: Ref, role: string): readonly Ref[];
   editor(ref: Ref): Editor;
+  /** Close resident writers and release graph state. Disposal during admission or publication
+   * is rejected. */
   dispose(): void;
   work(): Readonly<Work>;
   diagnostics(): Readonly<Diagnostics>;
 }
+/** Cumulative implementation work counters for qualification. Reading a snapshot permits
+ * before/after deltas without timing layout, storage or command execution. */
 export interface Diagnostics {
   coordinateSteps: number;
   pairWrites: number;
@@ -271,6 +336,8 @@ export interface Diagnostics {
   eligibleBlockListeners: number;
   eligibleOwnerListeners: number;
 }
+/** Cumulative externally observable work categories for bounded-work checks. These counters
+ * describe graph/runtime activity rather than elapsed time. */
 export interface Work {
   blockReads: number;
   textReads: number;

@@ -1,6 +1,19 @@
+/**
+ * Provide desktop modal prompts and pointer-driven Window movement/resizing. Gestures
+ * preview CSS-pixel bounds locally. Only primary pointer release commits Workspace
+ * placement; capture loss, Escape or blur restores the original rectangle.
+ *
+ * Glossary
+ * Preview bounds — temporary rectangle in desktop CSS pixels.
+ * Commit — transfer the accepted rectangle to Workspace state.
+ * Pointer capture — browser routing of subsequent events back to the drag handle.
+ * Modal choice — value of the button that closed the native dialog.
+ */
+/** Mount a native modal form. Resolve with the chosen button value and trimmed text on
+ * close, then remove the dialog. */
 export function dialog(label, choices, initial) {
-  const el = document.createElement('dialog'),
-    form = document.createElement('form');
+  const dialogElement = document.createElement('dialog');
+  const form = document.createElement('form');
   form.method = 'dialog';
   const title = document.createElement('label');
   title.textContent = label;
@@ -11,94 +24,119 @@ export function dialog(label, choices, initial) {
   }
   form.append(title);
   for (const value of choices) {
-    const b = document.createElement('button');
-    b.textContent = value;
-    b.value = value;
-    form.append(b);
+    const button = document.createElement('button');
+    button.textContent = value;
+    button.value = value;
+    form.append(button);
   }
-  el.append(form);
-  document.body.append(el);
-  el.showModal();
-  if (initial !== undefined) input.select();
+  dialogElement.append(form);
+  document.body.append(dialogElement);
+  dialogElement.showModal();
+  if (initial !== undefined) {
+    input.select();
+  }
   return new Promise((resolve) =>
-    el.addEventListener(
+    dialogElement.addEventListener(
       'close',
       () => {
-        const result = { choice: el.returnValue, value: input.value.trim() };
-        el.remove();
+        const result = { choice: dialogElement.returnValue, value: input.value.trim() };
+        dialogElement.remove();
         resolve(result);
       },
       { once: true },
     ),
   );
 }
+/** Return the submitted field only after Continue. Cancellation yields a falsey result. */
 export async function filename(label, initial) {
   const answer = await dialog(label, ['Continue', 'Cancel'], initial);
   return answer.choice === 'Continue' && answer.value;
 }
-export function styleBounds(pane, b) {
+export function styleBounds(pane, bounds) {
   Object.assign(pane.style, {
-    left: b.x + 'px',
-    top: b.y + 'px',
-    width: b.width + 'px',
-    height: b.height + 'px',
-    zIndex: b.z,
+    left: bounds.x + 'px',
+    top: bounds.y + 'px',
+    width: bounds.width + 'px',
+    height: bounds.height + 'px',
+    zIndex: bounds.z,
   });
 }
+/** Bind a primary pointer gesture. Hold capture and temporary listeners for one attempt,
+ * including the optional host Escape-mode registration. */
 export function gesture(handle, pane, readBounds, commit, resize, captureEscape) {
-  handle.addEventListener('pointerdown', (e) => {
-    if (e.button !== 0 || !e.isPrimary) return;
-    e.preventDefault();
-    const start = readBounds(),
-      x = e.clientX,
-      y = e.clientY,
-      id = e.pointerId;
-    let preview = start;
-    const events = new AbortController(),
-      options = { signal: events.signal };
-    handle.setPointerCapture(id);
-    function move(e) {
-      if (e.pointerId !== id) return;
-      const dx = e.clientX - x,
-        dy = e.clientY - y;
+  handle.addEventListener('pointerdown', (event) => {
+    if (event.button !== 0 || !event.isPrimary) {
+      return;
+    }
+    event.preventDefault();
+    const initialBounds = readBounds();
+    const startX = event.clientX;
+    const startY = event.clientY;
+    const pointerId = event.pointerId;
+    let preview = initialBounds;
+    const events = new AbortController();
+    const options = { signal: events.signal };
+    handle.setPointerCapture(pointerId);
+    /** Calculate from the original rectangle and pointer delta. The desktop limits the minimum
+     * preview size to 260 × 180 CSS pixels and keeps the origin on the desk. */
+    function previewPointerPosition(event) {
+      if (event.pointerId !== pointerId) {
+        return;
+      }
+      const dx = event.clientX - startX;
+      const dy = event.clientY - startY;
       preview = resize
         ? {
-            ...start,
-            width: Math.max(260, start.width + dx),
-            height: Math.max(180, start.height + dy),
+            ...initialBounds,
+            width: Math.max(260, initialBounds.width + dx),
+            height: Math.max(180, initialBounds.height + dy),
           }
-        : { ...start, x: Math.max(0, start.x + dx), y: Math.max(0, start.y + dy) };
+        : {
+            ...initialBounds,
+            x: Math.max(0, initialBounds.x + dx),
+            y: Math.max(0, initialBounds.y + dy),
+          };
       styleBounds(pane, preview);
     }
-    function end(accept) {
+    /** Abort gesture listeners before releasing pointer capture, which can itself fire a
+     * cancellation event. Commit the preview only on acceptance. */
+    function finishGesture(accept) {
       events.abort();
-      if (handle.hasPointerCapture(id)) handle.releasePointerCapture(id);
-      if (accept) commit(preview);
-      else styleBounds(pane, start);
+      if (handle.hasPointerCapture(pointerId)) {
+        handle.releasePointerCapture(pointerId);
+      }
+      if (accept) {
+        commit(preview);
+      } else {
+        styleBounds(pane, initialBounds);
+      }
     }
-    handle.addEventListener('pointermove', move, options);
+    handle.addEventListener('pointermove', previewPointerPosition, options);
     handle.addEventListener(
       'pointerup',
-      (e) => {
-        if (e.pointerId === id) {
-          move(e);
-          end(true);
+      (event) => {
+        if (event.pointerId === pointerId) {
+          previewPointerPosition(event);
+          finishGesture(true);
         }
       },
       options,
     );
-    handle.addEventListener('lostpointercapture', () => end(false), options);
+    handle.addEventListener('lostpointercapture', () => finishGesture(false), options);
     if (captureEscape) {
-      const release = captureEscape(() => end(false));
+      const release = captureEscape(() => finishGesture(false));
       events.signal.addEventListener('abort', release, { once: true });
-    } else
+    } else {
       window.addEventListener(
         'keydown',
-        (e) => {
-          if (e.key === 'Escape') end(false);
+        (event) => {
+          if (event.key === 'Escape') {
+            finishGesture(false);
+          }
         },
         options,
       );
-    window.addEventListener('blur', () => end(false), options);
+    }
+    window.addEventListener('blur', () => finishGesture(false), options);
   });
 }

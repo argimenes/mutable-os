@@ -1,44 +1,76 @@
+/**
+ * Implement the local-folder storage provider. Relative filenames resolve directly beneath
+ * a canonical root, and content hashes serve as compare-and-replace tokens. Per-key writes
+ * install a synchronised temporary file before acknowledging the directory entry. A
+ * failure after installation is reported as uncertain.
+ *
+ * Glossary
+ * Canonical root — folder after filesystem link resolution.
+ * Binding — validated relative filename.
+ * Content token — SHA-256 of stored bytes.
+ * Installation — link or rename exposing the replacement.
+ * Acknowledgement — confirmed file and directory sync.
+ */
 import * as fs from 'node:fs/promises';
 import path from 'node:path';
 import { createHash, randomUUID } from 'node:crypto';
 import { fileKey, storageError, bindingQueue } from '../application/storage.mjs';
 
+/** Create the root if needed and return an adapter for direct file bindings. Optional stage
+ * hooks exercise failures around flush, replacement and acknowledgement. */
 export async function localFolder(directory, atStage = async () => {}) {
   await fs.mkdir(directory, { recursive: true });
-  const root = await fs.realpath(directory);
+  const canonicalRoot = await fs.realpath(directory);
   const queue = bindingQueue();
-  async function resolve(key) {
-    const target = path.join(root, fileKey(key));
-    if ((await fs.realpath(path.dirname(target))) !== path.dirname(target))
+  /** Require an existing direct parent and reject existing non-regular targets. Absence of
+   * the final file is valid for first save. */
+  async function resolveRegularFile(key) {
+    const target = path.join(canonicalRoot, fileKey(key));
+    if ((await fs.realpath(path.dirname(target))) !== path.dirname(target)) {
       throw Error('Indirect folder binding');
+    }
     try {
       const stat = await fs.lstat(target);
-      if (!stat.isFile()) throw Error('Expected a directly bound regular file');
+      if (!stat.isFile()) {
+        throw Error('Expected a directly bound regular file');
+      }
     } catch (e) {
-      if (e.code !== 'ENOENT') throw e;
+      if (e.code !== 'ENOENT') {
+        throw e;
+      }
     }
     return target;
   }
-  const token = (bytes) => createHash('sha256').update(bytes).digest('hex');
+  const contentToken = (bytes) => createHash('sha256').update(bytes).digest('hex');
+  /** Read bytes once for UTF-8 decoding and the content token. Missing files yield absence,
+   * while malformed UTF-8 or I/O failures propagate. */
   async function read(key) {
-    const target = await resolve(key);
+    const target = await resolveRegularFile(key);
     try {
-      const data = await fs.readFile(target);
-      return { bytes: new TextDecoder('utf-8', { fatal: true }).decode(data), token: token(data) };
+      const fileBytes = await fs.readFile(target);
+      return {
+        bytes: new TextDecoder('utf-8', { fatal: true }).decode(fileBytes),
+        token: contentToken(fileBytes),
+      };
     } catch (e) {
-      if (e.code !== 'ENOENT') throw e;
+      if (e.code !== 'ENOENT') {
+        throw e;
+      }
     }
   }
   return {
     read,
+    /** Serialize same-key replacements. Sync a private temporary file, compare the destination
+     * token, then link for exclusive creation or rename for replacement. Acknowledge only
+     * after syncing the parent directory. */
     replace(key, expected, bytes) {
       return queue(key, async () => {
-        const target = await resolve(key);
+        const target = await resolveRegularFile(key);
         const directory = path.dirname(target);
-        const temp = path.join(directory, '.chrysalis-' + randomUUID() + '.tmp');
+        const temporaryFile = path.join(directory, '.chrysalis-' + randomUUID() + '.tmp');
         let installed = false;
         try {
-          const handle = await fs.open(temp, 'wx', 0o600);
+          const handle = await fs.open(temporaryFile, 'wx', 0o600);
           try {
             await handle.writeFile(bytes, 'utf8');
             await atStage('flush', key);
@@ -47,39 +79,43 @@ export async function localFolder(directory, atStage = async () => {}) {
             await handle.close();
           }
           const existing = await read(key);
-          if ((existing?.token ?? null) !== expected)
+          if ((existing?.token ?? null) !== expected) {
             throw storageError('conflict', 'Destination changed on disk');
+          }
           await atStage('replace', key);
           if (expected === null) {
             try {
-              await fs.link(temp, target);
+              await fs.link(temporaryFile, target);
             } catch (e) {
-              if (e.code === 'EEXIST') throw storageError('conflict', 'Destination already exists');
+              if (e.code === 'EEXIST') {
+                throw storageError('conflict', 'Destination already exists');
+              }
               throw e;
             }
             installed = true;
-            await fs.unlink(temp);
+            await fs.unlink(temporaryFile);
           } else {
-            await fs.rename(temp, target);
+            await fs.rename(temporaryFile, target);
             installed = true;
           }
           await atStage('ack', key);
-          const dir = await fs.open(directory, 'r');
+          const directoryHandle = await fs.open(directory, 'r');
           try {
-            await dir.sync();
+            await directoryHandle.sync();
           } finally {
-            await dir.close();
+            await directoryHandle.close();
           }
-          return { token: token(bytes), durability: 'file-and-directory-sync' };
+          return { token: contentToken(bytes), durability: 'file-and-directory-sync' };
         } catch (error) {
-          if (installed)
+          if (installed) {
             throw storageError(
               'uncertain',
               'Replacement completed, durability acknowledgment unavailable',
             );
+          }
           throw error;
         } finally {
-          await fs.rm(temp, { force: true });
+          await fs.rm(temporaryFile, { force: true });
         }
       });
     },

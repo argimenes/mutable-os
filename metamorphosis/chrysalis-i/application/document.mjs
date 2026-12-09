@@ -1,11 +1,27 @@
+/**
+ * Translate an admitted Mutable Document file into a live runtime and back at explicit
+ * save. The runtime owns current text, marks, membership and history. The admitted records
+ * retain wire identity, extension payloads and authored ordering for reconstruction. Only
+ * capture materialises the complete current Document.
+ *
+ * Glossary
+ * Wire record — object in a persisted Mutable file.
+ * Handle — positive numeric identity used by the runtime for a property or segment.
+ * Mark — scalar interval for one property in a Text Block.
+ * Membership — owned edge placing a child in a parent role.
+ * Checkpoint — acknowledgement bound to captured content.
+ */
 import { createRuntime } from '../index.ts';
 import { indexBy, requireValue, makeBlock, relation } from './profile.mjs';
 
 // Wire identifiers are arbitrary strings. Session handles are positive integers.
 // Preserve the original strings and payload when the corresponding mark survives.
-function handles(keys, prefix) {
-  const ids = new Map(),
-    used = new Set();
+/** Reserve canonical positive numeric suffixes (for example p7) first. Assign remaining
+ * wire IDs unused positive handles so arbitrary authored IDs can coexist with runtime
+ * allocations. */
+function assignSessionHandles(keys, prefix) {
+  const ids = new Map();
+  const used = new Set();
   for (const key of keys) {
     const number = Number(key.slice(1));
     if (Number.isSafeInteger(number) && number > 0 && key === prefix + number) {
@@ -14,30 +30,38 @@ function handles(keys, prefix) {
     }
   }
   let next = 1;
-  for (const key of keys)
+  for (const key of keys) {
     if (!ids.has(key)) {
-      while (used.has(next)) next++;
-      ids.set(key, next++);
+      while (used.has(next)) {
+        next++;
+      }
+      ids.set(key, next);
+      next++;
     }
+  }
   return ids;
 }
-const localRole = (wire) => wire.replace(/^core\/(.+)@1$/, '$1');
-export function reconstruct(registry, file, unsaved) {
+const runtimeRole = (wire) => wire.replace(/^core\/(.+)@1$/, '$1');
+/** Decode wire IDs, scalar annotations, Block payloads and ordered relations for cold
+ * admission. Retain the original property payload by handle so a later save can round-trip
+ * unfamiliar extension fields. No runtime exists until these checks succeed. */
+function decodeDocumentGraph(registry, file) {
   const { owner } = file;
-  const byBlock = new Map();
-  const originals = new Map();
-  const blockRevisions = new Map();
-  indexBy(file.standoff, (p) => p.id);
+  const marksByBlock = new Map();
+  const wirePropertyByHandle = new Map();
+  indexBy(file.standoff, (property) => property.id);
   indexBy(
-    file.standoff.flatMap((p) => p.segments),
-    (s) => s.id,
+    file.standoff.flatMap((property) => property.segments),
+    (segment) => segment.id,
   );
-  const propertyHandles = handles(
-    file.standoff.map((p) => p.id),
+  /** Check uniqueness before converting wire IDs. Property and segment IDs occupy separate
+   * namespaces. */
+  const propertyHandles = assignSessionHandles(
+    file.standoff.map((property) => property.id),
     'p',
   );
-  const segmentHandles = handles(
-    file.standoff.flatMap((p) => p.segments.map((s) => s.id)),
+  const segmentHandles = assignSessionHandles(
+    file.standoff.flatMap((property) => property.segments.map((segment) => segment.id)),
     's',
   );
   for (const property of file.standoff) {
@@ -46,8 +70,8 @@ export function reconstruct(registry, file, unsaved) {
     const [segment] = property.segments;
     requireValue(segment.anchor.kind === 'range', 'Point property requires recovery');
     const id = propertyHandles.get(property.id);
-    originals.set(id, property);
-    const marks = byBlock.get(segment.block) ?? [];
+    wirePropertyByHandle.set(id, property);
+    const marks = marksByBlock.get(segment.block) ?? [];
     marks.push({
       id,
       segment: segmentHandles.get(segment.id),
@@ -55,152 +79,199 @@ export function reconstruct(registry, file, unsaved) {
       start: segment.anchor.start,
       end: segment.anchor.end,
     });
-    byBlock.set(segment.block, marks);
+    marksByBlock.set(segment.block, marks);
   }
-  const blocks = file.blocks.map((b) => {
-    const type = registry.block(b.type);
+  /** Consume each Block’s grouped marks once. Text Blocks pass content separately from
+   * settings; a non-text target carrying marks fails admission. */
+  const blocks = file.blocks.map((block) => {
+    const type = registry.block(block.type);
     const textBearing = type.capabilities.includes('standoff.text');
-    const marks = byBlock.get(b.id);
+    const marks = marksByBlock.get(block.id);
     requireValue(!marks || textBearing, 'Annotation target lacks text');
-    byBlock.delete(b.id);
-    const { text: payload, ...settings } = b.data;
+    marksByBlock.delete(block.id);
+    const { text, ...settings } = block.data;
     return {
       owner,
-      id: b.id,
-      type: b.type,
-      settings: textBearing ? settings : b.data,
-      text: textBearing ? b.data.text : undefined,
+      id: block.id,
+      type: block.type,
+      settings: textBearing ? settings : block.data,
+      text: textBearing ? text : undefined,
       marks,
     };
   });
-  requireValue(byBlock.size === 0, 'Unknown annotation target');
-  const definitions = new Map(blocks.map((b) => [b.id, registry.block(b.type)]));
+  requireValue(marksByBlock.size === 0, 'Unknown annotation target');
+  /** Resolve each relationship against its subject definition. Sorting on wire order
+   * establishes sibling order before the runtime installs its graph. */
+  const blockTypesById = new Map(blocks.map((block) => [block.id, registry.block(block.type)]));
   const edges = [...file.relations]
-    .sort((a, b) => a.order - b.order)
-    .map((e) => {
-      requireValue(e.object.owner === owner, 'External Document relation requires recovery');
-      const role = localRole(e.role);
+    .sort((leftEdge, rightEdge) => leftEdge.order - rightEdge.order)
+    .map((edge) => {
+      requireValue(edge.object.owner === owner, 'External Document relation requires recovery');
+      const role = runtimeRole(edge.role);
       requireValue(
-        definitions
-          .get(e.subject)
-          .roles.some((r) => r.end === 'subject' && r.name === role && r.kind === e.kind),
+        blockTypesById
+          .get(edge.subject)
+          .roles.some(
+            (relationRecord) =>
+              relationRecord.end === 'subject' &&
+              relationRecord.name === role &&
+              relationRecord.kind === edge.kind,
+          ),
         'Invalid relation kind',
       );
-      return { from: { owner, id: e.subject }, to: e.object, role };
+      return { from: { owner, id: edge.subject }, to: edge.object, role };
     });
+  return { blocks, edges, wirePropertyByHandle };
+}
+
+/** Build live Blocks, marks and ordered relationships for one file and assign a new epoch.
+ * Unsupported shapes fail admission. Capture, route lookup and first-editor access all
+ * refer to this same runtime. */
+export function reconstruct(registry, file, unsaved) {
+  const { owner } = file;
+  const { blocks, edges, wirePropertyByHandle } = decodeDocumentGraph(registry, file);
+  const textRevisionByBlock = new Map();
   const runtime = createRuntime(
     registry,
     { blocks, edges },
+    // Retain up to 512 owner history entries in the interactive application.
+    // This is a retention policy, independent of the saved file revision.
     { revision: file.rev, unsaved, historyLimit: 512 },
   );
-  const texts = blocks.filter((b) => typeof b.text === 'string');
-  if (!texts.length) {
+  const textBlocks = blocks.filter((block) => typeof block.text === 'string');
+  if (!textBlocks.length) {
     runtime.dispose();
     throw Error('Document has no editable Text Block');
   }
-  const head = runtime.editor(texts[0]);
-  const history = runtime.history(head.target);
-  for (const b of texts) {
-    blockRevisions.set(b.id, undefined);
-    runtime.editor(b).subscribe((d) => blockRevisions.set(b.id, d.revision));
+  const firstEditor = runtime.editor(textBlocks[0]);
+  const history = runtime.history(firstEditor.target);
+  for (const block of textBlocks) {
+    textRevisionByBlock.set(block.id, undefined);
+    runtime.editor(block).subscribe((d) => textRevisionByBlock.set(block.id, d.revision));
   }
-  const order = new Map(file.standoff.map((p, i) => [p.id, i]));
-  const originalsById = new Map(file.blocks.map((b) => [b.id, b]));
-  const memberships = new Map(
-    file.relations.filter((r) => r.kind === 'owned').map((r) => [r.object.id, r]),
+  const propertyOrder = new Map(file.standoff.map((property, i) => [property.id, i]));
+  const wireBlockById = new Map(file.blocks.map((block) => [block.id, block]));
+  const wireMembershipByChild = new Map(
+    file.relations
+      .filter((relationRecord) => relationRecord.kind === 'owned')
+      .map((relationRecord) => [relationRecord.object.id, relationRecord]),
   );
-  const prefixes = new Set(file.relations.map((edge) => edge.id.split('/', 1)[0]));
-  let generation = 0,
-    prefix = 'membership';
-  while (prefixes.has(prefix)) prefix = 'membership' + ++generation;
+  const occupiedPrefixes = new Set(file.relations.map((edge) => edge.id.split('/', 1)[0]));
+  let prefixSuffix = 0;
+  let prefix = 'membership';
+  while (occupiedPrefixes.has(prefix)) {
+    prefixSuffix++;
+    prefix = 'membership' + prefixSuffix;
+  }
   const wirePrefix = prefix + '/';
+  /** Create a wire record for a child introduced after admission. The generated prefix is
+   * chosen outside all admitted relation ID families. */
   function newMembership(ref) {
     const id = wirePrefix + ref.id;
-    const pos = runtime.parent(ref);
-    return relation(id, 'owned', pos.role, pos.parent.id, owner, ref.id);
+    const position = runtime.parent(ref);
+    return relation(id, 'owned', position.role, position.parent.id, owner, ref.id);
   }
   // Manual save boundary. Merge current membership, text and ranges into the
   // admitted wire records so authored IDs and opaque payload fields survive.
   // Full traversal and serialisation belong here, outside writer notification.
   function capture() {
     const standoff = [];
-    const groups = new Map();
+    const siblingOrderByRole = new Map();
     const members = new Map(runtime.members(owner).map((ref) => [ref.id, ref]));
     const relations = file.relations
       .filter((edge) => edge.kind !== 'owned' || members.has(edge.object.id))
-      .map((edge) => currentRoute(edge, groups));
-    const records = file.blocks.filter((b) => members.has(b.id));
+      .map((edge) => currentRoute(edge, siblingOrderByRole));
+    const records = file.blocks.filter((block) => members.has(block.id));
     for (const ref of members.values()) {
-      if (!originalsById.has(ref.id))
+      if (!wireBlockById.has(ref.id)) {
         records.push(makeBlock(ref.id, runtime.type(ref), runtime.settings(ref)));
-      if (ref.id !== file.root && !memberships.has(ref.id))
-        relations.push(currentRoute(newMembership(ref), groups));
+      }
+      if (ref.id !== file.root && !wireMembershipByChild.has(ref.id)) {
+        relations.push(currentRoute(newMembership(ref), siblingOrderByRole));
+      }
     }
-    const nextBlocks = records.map((b) => {
-      const relationshipRevision = runtime.relationshipRevision({ owner, id: b.id });
+    /** Refresh each surviving wire record. Preserve opaque authored fields, choose the latest
+     * relevant revision and rebuild Text Block payloads plus scalar mark anchors from the
+     * current editor. */
+    const currentBlocks = records.map((block) => {
+      const relationshipRevision = runtime.relationshipRevision({ owner, id: block.id });
       const rev = Math.max(
-        b.rev,
-        blockRevisions.get(b.id) ?? runtime.editorRevision({ owner, id: b.id }) ?? 0,
+        block.rev,
+        textRevisionByBlock.get(block.id) ?? runtime.editorRevision({ owner, id: block.id }) ?? 0,
         relationshipRevision ?? 0,
       );
-      if (!registry.block(b.type).capabilities.includes('standoff.text'))
-        return rev === b.rev ? b : { ...b, rev };
-      const editor = runtime.editor({ owner, id: b.id });
-      for (const m of editor.marks()) {
-        let record = originals.get(m.id);
+      if (!registry.block(block.type).capabilities.includes('standoff.text')) {
+        return rev === block.rev ? block : { ...block, rev };
+      }
+      const editor = runtime.editor({ owner, id: block.id });
+      for (const mark of editor.marks()) {
+        let record = wirePropertyByHandle.get(mark.id);
         if (!record) {
           record = {
-            id: 'p' + m.id,
-            type: m.type,
+            id: 'p' + mark.id,
+            type: mark.type,
             value: true,
             meta: {},
-            segments: [{ id: 's' + m.segment, block: b.id }],
+            segments: [{ id: 's' + mark.segment, block: block.id }],
           };
         }
         standoff.push({
           ...record,
           segments: [
-            { ...record.segments[0], anchor: { kind: 'range', start: m.start, end: m.end } },
+            { ...record.segments[0], anchor: { kind: 'range', start: mark.start, end: mark.end } },
           ],
         });
       }
       return {
-        ...b,
+        ...block,
         rev,
-        data: { ...b.data, text: editor.read() },
+        data: { ...block.data, text: editor.read() },
       };
     });
     // Grouping by Block must never change authored appearance order on restart.
-    standoff.sort((a, b) => {
-      const left = order.get(a.id),
-        right = order.get(b.id);
-      if (left !== undefined && right !== undefined) return left - right;
-      if (left !== undefined) return -1;
-      if (right !== undefined) return 1;
-      return Number(a.id.slice(1)) - Number(b.id.slice(1));
+    /** Merge the original author order with newly allocated numeric property IDs. This ordering
+     * is independent of the Block traversal above. */
+    standoff.sort((leftProperty, rightProperty) => {
+      const left = propertyOrder.get(leftProperty.id);
+      const right = propertyOrder.get(rightProperty.id);
+      if (left !== undefined && right !== undefined) {
+        return left - right;
+      }
+      if (left !== undefined) {
+        return -1;
+      }
+      if (right !== undefined) {
+        return 1;
+      }
+      return Number(leftProperty.id.slice(1)) - Number(rightProperty.id.slice(1));
     });
     return {
       bytes:
         JSON.stringify(
-          { ...file, rev: head.revision, blocks: nextBlocks, relations, standoff },
+          { ...file, rev: firstEditor.revision, blocks: currentBlocks, relations, standoff },
           null,
           2,
         ) + '\n',
       acknowledge: history.checkpoint(),
     };
   }
-  const routes = new Map(file.relations.map((e) => [e.id, e]));
-  const originalGroups = new Map();
+  const wireRelationsById = new Map(file.relations.map((edge) => [edge.id, edge]));
+  const authoredSiblingGroups = new Map();
   for (const edge of file.relations
-    .filter((e) => e.kind === 'owned')
-    .sort((a, b) => a.order - b.order)) {
-    const group = JSON.stringify([edge.subject, localRole(edge.role)]);
-    const previous = originalGroups.get(group) ?? { ids: [], wireRole: edge.role };
+    .filter((edge) => edge.kind === 'owned')
+    .sort((leftEdge, rightEdge) => leftEdge.order - rightEdge.order)) {
+    const group = JSON.stringify([edge.subject, runtimeRole(edge.role)]);
+    const previous = authoredSiblingGroups.get(group) ?? { ids: [], wireRole: edge.role };
     previous.ids.push(edge.object.id);
-    originalGroups.set(group, previous);
+    authoredSiblingGroups.set(group, previous);
   }
-  function currentRoute(edge, groups) {
-    if (!edge || edge.kind !== 'owned') return edge;
+  /** Project an owned relation through its current parent. Keep authored order numbers if the
+   * sibling sequence still matches. Group orders are memoised for one capture or lookup. A
+   * missing runtime parent makes the route unavailable. */
+  function currentRoute(edge, siblingOrderByRole) {
+    if (!edge || edge.kind !== 'owned') {
+      return edge;
+    }
     let position;
     try {
       position = runtime.parent(edge.object);
@@ -209,28 +280,38 @@ export function reconstruct(registry, file, unsaved) {
     }
     const subject = position.parent.id;
     const key = JSON.stringify([subject, position.role]);
-    const group = originalGroups.get(key);
+    const group = authoredSiblingGroups.get(key);
     let role = edge.role;
-    if (position.role !== localRole(edge.role)) {
+    if (position.role !== runtimeRole(edge.role)) {
       role =
         group?.wireRole ??
         (position.role.includes('/') ? position.role : 'core/' + position.role + '@1');
     }
-    if (!groups.has(key)) {
-      const ids = runtime.targets(position.parent, position.role).map((r) => r.id);
+    if (!siblingOrderByRole.has(key)) {
+      const ids = runtime
+        .targets(position.parent, position.role)
+        .map((relationRecord) => relationRecord.id);
       const previous = group?.ids;
       const identical = previous?.length === ids.length && previous.every((id, i) => id === ids[i]);
-      groups.set(key, identical ? null : new Map(ids.map((id, i) => [id, i])));
+      siblingOrderByRole.set(key, identical ? null : new Map(ids.map((id, i) => [id, i])));
     }
-    const order = groups.get(key)?.get(edge.object.id) ?? edge.order;
-    return { ...edge, subject, role, order };
+    const siblingOrder = siblingOrderByRole.get(key)?.get(edge.object.id) ?? edge.order;
+    return { ...edge, subject, role, order: siblingOrder };
   }
   return {
+    /** Resolve an authored relation or a newly generated membership ID. A retired or unknown
+     * child yields no route. */
     route(id) {
-      if (routes.has(id)) return currentRoute(routes.get(id), new Map());
-      if (!id.startsWith(wirePrefix)) return;
+      if (wireRelationsById.has(id)) {
+        return currentRoute(wireRelationsById.get(id), new Map());
+      }
+      if (!id.startsWith(wirePrefix)) {
+        return;
+      }
       const child = id.slice(wirePrefix.length);
-      if (originalsById.has(child)) return;
+      if (wireBlockById.has(child)) {
+        return;
+      }
       try {
         return currentRoute(newMembership({ owner, id: child }), new Map());
       } catch {
@@ -238,14 +319,14 @@ export function reconstruct(registry, file, unsaved) {
       }
     },
     runtime,
-    admittedText: (id) => blockRevisions.has(id),
-    head,
+    admittedText: (id) => textRevisionByBlock.has(id),
+    head: firstEditor,
     history,
     capture,
-    routes,
+    routes: wireRelationsById,
     root: file.root,
     owner,
-    first: head.target,
+    first: firstEditor.target,
     epoch: crypto.randomUUID(),
   };
 }

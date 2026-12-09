@@ -1,3 +1,11 @@
+/* Type-check the SDK, browser adapters and the external declaration contract.
+ *
+ * Glossary
+ * NodeNext — module resolution matching modern Node ESM.
+ * Declaration fixture — independent SDK consumer checked at compile time. noEmit — validate
+ * types while the runtime/bundler consumes the source.
+ * DOM — browser interfaces needed by HTML projections.
+ */
 {
   "compilerOptions": {
     "target": "ES2023",
@@ -11,5 +19,15 @@
     "skipLibCheck": true,
     "types": []
   },
-  "include": ["*.ts", "core/*.ts", "extensions/*.ts", "html/*.ts", "application/*.mts", "application/applications.mjs", "application/invocation.mjs", "host/*.mts", "test/i2-sdk.compile.mts"]
+  "include": [
+    "*.ts",
+    "core/*.ts",
+    "extensions/*.ts",
+    "html/*.ts",
+    "application/*.mts",
+    "application/applications.mjs",
+    "application/invocation.mjs",
+    "host/*.mts",
+    "test/i2-sdk.compile.mts"
+  ]
 }

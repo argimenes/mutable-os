@@ -1,3 +1,14 @@
+/**
+ * Render the composite Block types through the public ViewPort. Role children and
+ * structural order belong to the runtime. The tabs view owns just the active child signal
+ * and mounts a single child occurrence at a time.
+ *
+ * Glossary
+ * Gate — activation hook that reveals a requested child.
+ * Role list — ordered children obtained through a ViewPort.
+ * Reactive root — Solid owner collecting effects and child cleanup.
+ * Active tab — occurrence-local choice of which child to mount.
+ */
 import type { createViews, ViewPort } from '../html.ts';
 import { createRoot, createRenderEffect, createSignal, onCleanup } from 'solid-js';
 import { composite } from './topology.ts';
@@ -7,46 +18,54 @@ function element<K extends keyof HTMLElementTagNameMap>(
   parent: HTMLElement,
   text?: string,
 ) {
-  const el = parent.ownerDocument.createElement(tag);
-  if (text) el.textContent = text;
-  parent.append(el);
-  return el;
+  const elementNode = parent.ownerDocument.createElement(tag);
+  if (text) {
+    elementNode.textContent = text;
+  }
+  parent.append(elementNode);
+  return elementNode;
 }
-function frame(p: ViewPort, fallback: string) {
-  const section = element('section', p.host);
+function compositeFrame(port: ViewPort, fallback: string) {
+  const section = element('section', port.host);
   section.className = 'composite';
-  element('h3', section, String(p.settings().label ?? fallback));
+  element('h3', section, String(port.settings().label ?? fallback));
   return section;
 }
 function button(parent: HTMLElement, label: string, run: () => void) {
-  const b = element('button', parent, label);
-  b.onclick = run;
-  return b;
+  const control = element('button', parent, label);
+  control.onclick = run;
+  return control;
 }
+/** Install container, margin, grid and tab-row views; each reads only its declared roles
+ * and routes editing or entry requests back through its port. */
 export function installTopologyViews(views: ReturnType<typeof createViews>) {
-  views.register(composite.container, (p) => {
-    const section = frame(p, 'Container');
+  /** A container presents its current content role. Only a structural notification can change
+   * whether there are enough children to offer a reorder. */
+  views.register(composite.container, (port) => {
+    const section = compositeFrame(port, 'Container');
     const list = element('div', section);
-    p.children('content', list);
+    port.children('content', list);
     const move = button(section, 'Move first Block to end', () => {
-      const children = p.targets('content');
+      const children = port.targets('content');
       try {
-        p.moveChild('content', children[0], children.length - 1);
+        port.moveChild('content', children[0], children.length - 1);
         status.textContent = '';
       } catch (error) {
         status.textContent = String(error);
       }
     });
     const status = element('output', section);
-    function update() {
-      move.hidden = p.targets('content').length < 2;
+    function refreshMoveButton() {
+      move.hidden = port.targets('content').length < 2;
     }
-    update();
-    p.onStructure(update);
+    refreshMoveButton();
+    port.onStructure(refreshMoveButton);
   });
-  views.register(composite.margin, (p) => {
-    const section = frame(p, 'Margins'),
-      lanes = element('div', section);
+  /** Each lane exposes its own children and an explicit entry control. Labels select the lane’s
+   * first child without altering its membership. */
+  views.register(composite.margin, (port) => {
+    const section = compositeFrame(port, 'Margins');
+    const lanes = element('div', section);
     lanes.className = 'margin-lanes';
     for (const [role, label] of [
       ['left', 'Left margin'],
@@ -55,38 +74,48 @@ export function installTopologyViews(views: ReturnType<typeof createViews>) {
     ]) {
       const lane = element('section', lanes);
       button(lane, label, () => {
-        const first = p.targets(role)[0];
-        if (first) p.navigation?.enter(first);
+        const first = port.targets(role)[0];
+        if (first) {
+          port.navigation?.enter(first);
+        }
       });
-      p.children(role, element('div', lane));
+      port.children(role, element('div', lane));
     }
   });
-  views.register(composite.grid, (p) => {
-    const section = frame(p, 'Grid'),
-      cells = element('div', section);
+  views.register(composite.grid, (port) => {
+    const section = compositeFrame(port, 'Grid');
+    const cells = element('div', section);
     cells.className = 'grid-cells';
-    cells.style.gridTemplateColumns = 'repeat(' + Number(p.settings().columns) + ',minmax(0,1fr))';
-    p.children('content', cells);
-    button(section, 'Previous area', () => p.navigation?.leave(false));
-    button(section, 'Next area', () => p.navigation?.leave(true));
+    cells.style.gridTemplateColumns =
+      'repeat(' + Number(port.settings().columns) + ',minmax(0,1fr))';
+    port.children('content', cells);
+    button(section, 'Previous area', () => port.navigation?.leave(false));
+    button(section, 'Next area', () => port.navigation?.leave(true));
   });
-  views.register(composite.tabs, (p) => {
-    const section = frame(p, 'Tabs'),
-      bar = element('div', section),
-      body = element('div', section);
+  /** Each mount owns an independent active tab. The navigation gate reveals the requested
+   * target before focus transfers; changes dispose the previously active child occurrence. */
+  views.register(composite.tabs, (port) => {
+    const section = compositeFrame(port, 'Tabs');
+    const bar = element('div', section);
+    const body = element('div', section);
     bar.setAttribute('role', 'group');
     bar.setAttribute('aria-label', 'Surfaces');
+    /** Give the tab strip an occurrence-owned reactive root. Switching tabs disposes the
+     * previous child mount before presenting the selected child; a navigation gate can select
+     * the same tab programmatically. */
     createRoot((dispose) => {
-      p.onClose(dispose);
-      const children = p.targets('content');
-      const [active, setActive] = createSignal(children[0], { equals: (a, b) => a?.id === b?.id });
-      const labels = p.settings().labels;
+      port.onClose(dispose);
+      const children = port.targets('content');
+      const [active, setActive] = createSignal(children[0], {
+        equals: (a, control) => a?.id === control?.id,
+      });
+      const labels = port.settings().labels;
       for (const [i, child] of children.entries()) {
         const label =
           Array.isArray(labels) && typeof labels[i] === 'string' ? labels[i] : 'Surface ' + (i + 1);
         const tab = button(bar, label, () => {
           setActive(child);
-          p.navigation?.enter(child);
+          port.navigation?.enter(child);
         });
         createRenderEffect(() =>
           tab.setAttribute('aria-pressed', String(active()?.id === child.id)),
@@ -94,10 +123,14 @@ export function installTopologyViews(views: ReturnType<typeof createViews>) {
       }
       createRenderEffect(() => {
         const child = active();
-        if (child) onCleanup(p.mountChild('content', child, body));
+        if (child) {
+          onCleanup(port.mountChild('content', child, body));
+        }
       });
-      p.navigation?.gate((child, signal) => {
-        if (!signal.aborted) setActive(child);
+      port.navigation?.gate((child, signal) => {
+        if (!signal.aborted) {
+          setActive(child);
+        }
       });
     });
   });

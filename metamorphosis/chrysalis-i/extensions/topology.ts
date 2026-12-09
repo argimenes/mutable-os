@@ -1,3 +1,15 @@
+/**
+ * Supply the composite Block vocabulary and its logical navigation policies. Ordered
+ * containers and tabs follow declared role order, margin traversal stays within its lane,
+ * and grids use row-major positions and an admitted authored column count.
+ *
+ * Glossary
+ * Composite — Block owning document content.
+ * Lane — one margin role with independent reading order.
+ * Sequential — vertical movement follows ordered children.
+ * Directional — vertical movement follows grid rows.
+ * Bounded — navigation stops at the domain edge.
+ */
 import type { NavigationPolicy, Ref, Registry, Role } from '../sdk.ts';
 
 export const composite = {
@@ -6,7 +18,9 @@ export const composite = {
   grid: 'core/grid@1',
   tabs: 'core/tab-row@1',
 } as const;
-const lanes = ['left', 'center', 'right'] as const;
+const marginRoles = ['left', 'center', 'right'] as const;
+/** Declare one endpoint of an owned relation. Individual membership roles admit at most one
+ * parent; subjects can own multiple children. */
 export const owned = (name: string, peer: string, end: Role['end']): Role => ({
   name,
   peer,
@@ -15,66 +29,89 @@ export const owned = (name: string, peer: string, end: Role['end']): Role => ({
   min: 0,
   max: end === 'object' ? 1 : Infinity,
 });
+/** List the ownership endpoints supported by a Block that may appear in ordinary content or
+ * any margin lane. */
 export const membership = () => [
   owned('content', 'composition.host', 'object'),
-  ...lanes.map((lane) => owned(lane, 'composition.margin', 'object')),
+  ...marginRoles.map((lane) => owned(lane, 'composition.margin', 'object')),
 ];
 function ordered(children: readonly Ref[], advance: boolean) {
   return advance ? children : [...children].reverse();
 }
+/** Traverse children in role order (reversed when moving backward). A bounded domain
+ * consumes its edge, while an unbounded one allows traversal to ascend. */
 export function sequence(role: string, bounded = false): NavigationPolicy {
   return {
-    enter: (ctx, advance) => ordered(ctx.children(role), advance),
-    step(ctx, child, childRole, intent) {
-      if (childRole !== role) return 'delegate';
+    enter: (context, advance) => ordered(context.children(role), advance),
+    step(context, child, childRole, intent) {
+      if (childRole !== role) {
+        return 'delegate';
+      }
       if (
         (intent.direction === 'up' || intent.direction === 'down') &&
-        ctx.verticalTraversal !== 'sequential'
-      )
+        context.verticalTraversal !== 'sequential'
+      ) {
         return bounded ? 'stop' : 'delegate';
-      const list = ordered(ctx.children(role), intent.advance);
-      const remaining = list.slice(list.findIndex((r) => r.id === child.id) + 1);
-      return remaining.length ? remaining : bounded ? 'stop' : 'delegate';
+      }
+      const list = ordered(context.children(role), intent.advance);
+      const followingChildren = list.slice(list.findIndex((r) => r.id === child.id) + 1);
+      if (followingChildren.length) return followingChildren;
+      return bounded ? 'stop' : 'delegate';
     },
   };
 }
+/** Enter the center lane by default. Once inside a lane, stop at its edge so arrows cannot
+ * jump across independent textual flows. */
 const margin: NavigationPolicy = {
   verticalTraversal: 'sequential',
-  enter: (ctx, advance) => ordered(ctx.children('center'), advance),
-  step: (ctx, child, role, intent) => sequence(role, true).step(ctx, child, role, intent),
+  enter: (context, advance) => ordered(context.children('center'), advance),
+  step: (context, child, role, intent) => sequence(role, true).step(context, child, role, intent),
 };
+/** Use declared column count to translate a physical direction into a row-major sibling
+ * index. A missing final-row cell or horizontal row boundary consumes movement. */
 const grid: NavigationPolicy = {
   verticalTraversal: 'directional',
-  enter: (ctx, advance) => ordered(ctx.children('content'), advance),
-  step(ctx, child, role, { direction }) {
-    if (role !== 'content') return 'delegate';
-    const cells = ctx.children(role),
-      columns = Number(ctx.settings.columns);
+  enter: (context, advance) => ordered(context.children('content'), advance),
+  step(context, child, role, { direction }) {
+    if (role !== 'content') {
+      return 'delegate';
+    }
+    const cells = context.children(role);
+    const columns = Number(context.settings.columns);
     const index = cells.findIndex((r) => r.id === child.id);
-    const row = Math.floor(index / columns),
-      col = index % columns;
+    const row = Math.floor(index / columns);
+    const column = index % columns;
     // Horizontal steps stop at row edges. A vertical step can land beyond
     // the final partial row, in which case the same absence check stops it.
-    let next: number;
+    let destinationIndex: number;
     switch (direction) {
       case 'left':
-        if (!col) return 'stop';
-        next = index - 1;
+        if (!column) {
+          return 'stop';
+        }
+        destinationIndex = index - 1;
         break;
       case 'right':
-        if (!(col + 1 < columns)) return 'stop';
-        next = index + 1;
+        if (!(column + 1 < columns)) {
+          return 'stop';
+        }
+        destinationIndex = index + 1;
         break;
       case 'up':
-        if (!row) return 'stop';
-        next = index - columns;
+        if (!row) {
+          return 'stop';
+        }
+        destinationIndex = index - columns;
         break;
       default:
-        next = index + columns;
+        destinationIndex = index + columns;
     }
-    return cells[next] ? [cells[next]] : 'stop';
+    return cells[destinationIndex] ? [cells[destinationIndex]] : 'stop';
   },
 };
+/** Register four composite definitions together. Grid admission limits columns to integers
+ * from 1 through 64, the supported trial layout range; containers alone expose movable
+ * content. */
 export function installTopology(registry: Registry) {
   const blocks = Object.entries(composite).map(([kind, key]) => {
     const isMargin = kind === 'margin';
@@ -87,7 +124,7 @@ export function installTopology(registry: Registry) {
       ],
       roles: [
         ...membership(),
-        ...(isMargin ? lanes : ['content']).map((name) =>
+        ...(isMargin ? marginRoles : ['content']).map((name) =>
           owned(name, 'document.content', 'subject'),
         ),
       ],

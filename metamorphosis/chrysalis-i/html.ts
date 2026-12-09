@@ -1,3 +1,13 @@
+/**
+ * Public HTML presentation entry point. A host creates a view registry here and registers
+ * providers such as the Text view. Occurrence ports carry DOM and lifecycle access while
+ * the underlying runtime retains content ownership.
+ *
+ * Glossary
+ * View registry — host mapping from Block types to presenters.
+ * ViewPort — capabilities scoped to one mounted Block.
+ * TextSurface — occurrence-local access to native selection, focus and temporary highlights.
+ */
 export { createViews } from './html/views.ts';
 export type { ViewPort } from './html/views.ts';
 export { mountText } from './html/text-view.ts';

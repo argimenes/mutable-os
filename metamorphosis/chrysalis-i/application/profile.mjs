@@ -1,11 +1,27 @@
+/**
+ * Admit Mutable JSON before constructing a runtime or shell. Schema validation checks
+ * record shapes; a lexical pass catches fields and numbers JSON.parse would silently
+ * collapse. Graph checks establish unique identity, local references and connected
+ * ownership.
+ *
+ * Glossary
+ * Profile — admitted version of the Mutable JSON file format.
+ * Owned edge — unique parent relationship for a non-root Block.
+ * Reference edge — link that need not confer ownership.
+ * Order — sibling position within a subject and role.
+ */
 import Ajv from 'ajv/dist/2020.js';
 import { visit } from 'jsonc-parser';
 import schema from './profile.json' with { type: 'json' };
 
-const validate = new Ajv({ strict: false }).compile(schema);
+const validateProfile = new Ajv({ strict: false }).compile(schema);
 export function requireValue(condition, reason) {
-  if (!condition) throw Error(reason);
+  if (!condition) {
+    throw Error(reason);
+  }
 }
+/** Index admitted records by identity or order, rejecting collisions instead of silently
+ * replacing an earlier record. */
 export function indexBy(items, key) {
   const map = new Map();
   for (const item of items) {
@@ -17,11 +33,15 @@ export function indexBy(items, key) {
 }
 // Compare decimal values after removing only redundant zeros and exponent spelling.
 // This catches precision loss even inside an opaque extension value.
+/** Normalise decimal spelling without rounding the significand. Removing leading/trailing
+ * zeros and shifting the decimal exponent makes 1.230e1 comparable to 12.3. */
 function decimalKey(text) {
   const [mantissa, power = '0'] = text.toLowerCase().split('e');
   const [whole, fraction = ''] = mantissa.replace('-', '').split('.');
   const digits = (whole + fraction).replace(/^0+/, '');
-  if (!digits) return '0';
+  if (!digits) {
+    return '0';
+  }
   const significant = digits.replace(/0+$/, '');
   return (
     (text.startsWith('-') ? '-' : '') +
@@ -30,69 +50,95 @@ function decimalKey(text) {
     (Number(power) - fraction.length + digits.length - significant.length)
   );
 }
-export function parseFile(bytes, kind) {
-  const value = JSON.parse(bytes);
-  const objects = [];
+/** Reject lexical information the parsed object can no longer reveal: repeated keys
+ * and numeric spellings that would change value on a round trip through a JS number. */
+function requireLosslessJson(bytes) {
+  const objectKeyStack = [];
   visit(bytes, {
     onObjectBegin() {
-      objects.push(new Set());
+      objectKeyStack.push(new Set());
     },
     onObjectProperty(key) {
-      const keys = objects.at(-1);
+      const keys = objectKeyStack.at(-1);
       requireValue(!keys.has(key), 'Duplicate JSON field: ' + key);
       keys.add(key);
     },
     onObjectEnd() {
-      objects.pop();
+      objectKeyStack.pop();
     },
-    onLiteralValue(v, offset, length) {
-      if (typeof v !== 'number') return;
+    /** Check the source spelling as well as the parsed value. A finite but rounded integer or
+     * decimal inside opaque extension data cannot safely round-trip. */
+    onLiteralValue(literalValue, offset, length) {
+      if (typeof literalValue !== 'number') {
+        return;
+      }
       const literal = bytes.slice(offset, offset + length);
       requireValue(
-        Number.isFinite(v) &&
-          (!Number.isInteger(v) || Number.isSafeInteger(v)) &&
-          (literal === String(v) || decimalKey(literal) === decimalKey(String(v))),
+        Number.isFinite(literalValue) &&
+          (!Number.isInteger(literalValue) || Number.isSafeInteger(literalValue)) &&
+          (literal === String(literalValue) ||
+            decimalKey(literal) === decimalKey(String(literalValue))),
         'Nonrepresentable JSON number',
       );
     },
   });
-  requireValue(value?.schema === 1, 'Unsupported Mutable JSON version');
-  requireValue(validate(value), 'Invalid Mutable JSON: ' + JSON.stringify(validate.errors));
-  requireValue(value.kind === kind, 'Expected a ' + kind);
-  const blocks = indexBy(value.blocks, (b) => b.id);
-  requireValue(blocks.get(value.root)?.type === 'core/' + kind + '@1', 'Invalid root');
-  indexBy(value.relations, (e) => e.id);
-  indexBy(value.relations, (e) => JSON.stringify([e.subject, e.role, e.order]));
-  const parents = new Map();
-  for (const edge of value.relations) {
+}
+
+/** Parse and verify a complete Document or Workspace at cold admission. Return its original
+ * payload records on success. Invalid schema, duplicate fields or identities, lossy
+ * numbers and broken ownership throw. */
+export function parseFile(bytes, kind) {
+  const fileRecord = JSON.parse(bytes);
+  requireLosslessJson(bytes);
+  requireValue(fileRecord?.schema === 1, 'Unsupported Mutable JSON version');
+  requireValue(
+    validateProfile(fileRecord),
+    'Invalid Mutable JSON: ' + JSON.stringify(validateProfile.errors),
+  );
+  requireValue(fileRecord.kind === kind, 'Expected a ' + kind);
+  const blocks = indexBy(fileRecord.blocks, (block) => block.id);
+  requireValue(blocks.get(fileRecord.root)?.type === 'core/' + kind + '@1', 'Invalid root');
+  indexBy(fileRecord.relations, (edge) => edge.id);
+  indexBy(fileRecord.relations, (edge) => JSON.stringify([edge.subject, edge.role, edge.order]));
+  const parentByChild = new Map();
+  for (const edge of fileRecord.relations) {
     requireValue(blocks.has(edge.subject), 'Unknown subject');
-    if (edge.object.owner === value.owner)
+    if (edge.object.owner === fileRecord.owner) {
       requireValue(blocks.has(edge.object.id), 'Unknown target');
-    if (edge.kind !== 'owned') continue;
+    }
+    if (edge.kind !== 'owned') {
+      continue;
+    }
     requireValue(
-      edge.object.owner === value.owner && !parents.has(edge.object.id),
+      edge.object.owner === fileRecord.owner && !parentByChild.has(edge.object.id),
       'Invalid owned edge',
     );
-    parents.set(edge.object.id, edge.subject);
+    parentByChild.set(edge.object.id, edge.subject);
   }
-  requireValue(!parents.has(value.root), 'Root has a parent');
-  const reachable = new Set([value.root]);
+  requireValue(!parentByChild.has(fileRecord.root), 'Root has a parent');
+  /** Memoise paths already proven to reach root. A second visit on the current path denotes a
+   * cycle. */
+  const connectedToRoot = new Set([fileRecord.root]);
   for (const block of blocks.values()) {
     const path = new Set();
     let id = block.id;
-    while (!reachable.has(id)) {
-      requireValue(parents.has(id) && !path.has(id), 'Disconnected or cyclic ownership');
+    while (!connectedToRoot.has(id)) {
+      requireValue(parentByChild.has(id) && !path.has(id), 'Disconnected or cyclic ownership');
       path.add(id);
-      id = parents.get(id);
+      id = parentByChild.get(id);
     }
-    for (const item of path) reachable.add(item);
-    indexBy(block.properties, (p) => p.id);
+    for (const item of path) {
+      connectedToRoot.add(item);
+    }
+    indexBy(block.properties, (property) => property.id);
   }
-  return value;
+  return fileRecord;
 }
 export function makeBlock(id, type, data = {}) {
   return { id, type, rev: 0, data, properties: [] };
 }
+/** Construct a relationship in wire form. A short role is a core role, while namespaced
+ * spellings pass through unchanged. */
 export function relation(id, kind, role, subject, owner, target, order = 0) {
   return {
     id,
@@ -103,6 +149,8 @@ export function relation(id, kind, role, subject, owner, target, order = 0) {
     order,
   };
 }
+/** Seed a Document with one editable Text Block and its owned content edge. The caller
+ * chooses when to persist it. */
 export function newDocument(owner = crypto.randomUUID(), text = '') {
   return {
     format: 'mutable.chrysalis',
