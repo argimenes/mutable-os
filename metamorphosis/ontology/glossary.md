@@ -1,6 +1,6 @@
-# Provisional glossary
+# Mutable glossary
 
-Phase II expands these terms into [resource and representation passports](resource-model.md) and an [identity matrix](identity-lifecycle.md). CELL, DOC and BLOCK carry the approved constraints in [ADR-001–003](../decisions/register.md).
+The implementation terminology and operation verbs below govern current source. The dated architectural proposals retain their original status. Phase II expands these terms into [resource and representation passports](resource-model.md) and an [identity matrix](identity-lifecycle.md). CELL, DOC and BLOCK carry the approved constraints in [ADR-001–003](../decisions/register.md).
 
 **TO-BE vocabulary for review.** “Primitive” means a distinction needed to describe these behaviours, without implying a class or storage table. Composite objects have their own identity or lifecycle. A role is contextual. An implementation form describes a mechanism recovered from the code.
 
@@ -94,13 +94,13 @@ One bounded string in the TextBuffer directory, with its own index of supplement
 
 ### Chrysalis Cell
 
-A frozen object representing one materialised scalar in a particular projection. Reading a cold page creates missing objects. A surviving scalar keeps its Cell across edits in that projection. Separate projections may give it different objects.
+A frozen object representing one materialised scalar in a particular projection. Reading a missing slot creates the remaining missing objects in its bounded page. After an edit the same page can contain old identities and unmaterialised slots. A surviving scalar keeps its Cell across edits in that projection. Separate projections may give it different objects.
 
 <a id="term-page"></a>
 
 ### Directory page
 
-A grouping used to bound local work. In CellRuns a page covers consecutive scalar slots. In Anchors it groups ordered endpoint handles with a shared base. Their capacity policies and units differ.
+A grouping used to bound local work. In CellDirectory a page covers consecutive scalar slots. Earlier code called this same partition a Cell run. A PDF source run instead identifies reconstructed text from an extraction item. In Anchors it groups ordered endpoint handles with a shared base. Their capacity policies and units differ.
 
 <a id="term-directory"></a>
 
@@ -413,3 +413,417 @@ The principle that source should preserve the engineering knowledge needed by su
 ### Ephemeral Property layer
 
 A proposed SDK lease groups temporary highlights, tokens or other annotation effects for a client or Document session. Each feature can replace its own groups and release their drawing handles. A group can refer to an existing Property or a managed range. The lease owns the presentation and its lifetime. [SDK ownership and invalidation](../specifications/chrysalis-i/sdk.md#ephemeral-property-layers)
+
+## Implementation verbs
+
+Use these verbs at the point where the named effect actually occurs. A compound name can make a conditional effect explicit, as in getOrMaterialiseCell. The Result column describes the guarantee a reader can reasonably infer at a call site.
+
+| Preferred verb | Result and boundary | Mutable example |
+|---|---|---|
+| <a id="verb-get"></a>Get | Retrieve an existing value. Say when absence is possible. Name any materialisation or acquisition the read can trigger. | getOrMaterialiseCell distinguishes a retained identity from filling a missing slot. |
+| <a id="verb-find"></a>Find | Locate a value or a position using a search. State the missing-value result or insertion position. | A page-index search returns a directory position; a search for authored content can miss. |
+| <a id="verb-create"></a>Create | Construct a new resource, object or identity. Specify its owner and whether it has been installed. | A detached graph node awaits admission. |
+| <a id="verb-materialise"></a>Materialise | Give an implicit value a concrete representation, potentially allocating objects that will be reused. | A Cell page materialises previously empty scalar slots. |
+| <a id="verb-prepare"></a>Prepare | Build a proposed change against specified current state. Readers still observe the installed state. Preparation can allocate and charge diagnostics. | Preparing a text replacement returns its inserted scalar count and an installer. |
+| <a id="verb-install"></a>Install | Make a prepared or admitted change effective at its owner. Describe the generation and ordering requirements. | Install the text and matching coordinate index before notifying observers. |
+| <a id="verb-reconcile"></a>Reconcile | Bring dependent state into agreement with its authority. Name the authority or triggering change and the identities that must survive. | Reconcile Cell pages after the editor commits a text replacement. |
+| <a id="verb-acquire"></a>Acquire | Obtain a resource, lease or entitlement with a lifetime obligation. Name the release path and sharing rules. | Acquiring an editor lease can keep an already resident Document alive. |
+| <a id="verb-release"></a>Release | Relinquish a reference, lease or subscription owned by the caller. Other holders can remain. | Releasing Cell pages drops directory ownership; external Cell references remain usable. |
+| <a id="verb-dispose"></a>Dispose | End the named object's usable lifetime and perform its owned cleanup. Specify subsequent access and repeated-call behaviour. | Disposing an owner closes its active views and channels. |
+| <a id="verb-convert"></a>Convert | Express the same value in another representation. Name both units or use a sourceToDestination name. | Convert a scalar gap into a UTF-16 gap using the leaf's supplementary positions. |
+| <a id="verb-translate"></a>Translate | Move coordinates by an offset or map them between declared frames. Name the source, destination or displacement. | Translating an anchor suffix shifts encoded endpoint keys while preserving handles. |
+| <a id="verb-invalidate"></a>Invalidate | Mark derived information unusable after its assumptions changed. Describe what must happen before reuse. | Invalidate retained geometry after a change of layout. |
+| <a id="verb-publish"></a>Publish | Make a result or an installed change visible to its consumers. Specify audience, ordering and synchronous access window. | The writer publishes the new owner revision after installing a mutation. |
+| <a id="verb-require"></a>Require | Resolve a dependency or verify a precondition, rejecting the operation on failure. | Resolving a live Block rejects a retired reference. |
+| <a id="verb-notify"></a>Notify | Deliver an event to eligible registered listeners. Specify withdrawal and callback failure behaviour. | A Channel iterates the eligible registrations for one publication. |
+
+## Coordinates, identities and ownership
+
+<a id="term-scalar-index"></a>
+
+### Scalar index
+
+The zero-based index of an existing Unicode scalar. A Block with n scalars admits element indices 0 through n−1 and gap positions 0 through n. An offset measures a displacement from a declared origin in a declared unit. A Cell slot is a page-local array index. A rendered grapheme may contain multiple scalars. [Text gaps](#term-text-gap) · [UTF-16 units](#term-utf16-unit)
+
+<a id="term-grapheme"></a>
+
+### Grapheme cluster
+
+One user-perceived text element, potentially composed of several Unicode scalars, such as a base letter and combining accent. Browser editing and layout may operate on these clusters while canonical range arithmetic counts scalars.
+
+<a id="term-cell-page"></a>
+
+### Cell page
+
+A bounded interval of consecutive scalar slots in one derived Cell directory. The historical CellRuns class used “run” and “page” for this same partition. The current implementation uses “page”. An optional slot array can contain retained Cell identities and holes after an insertion. When a reader requests a missing Cell, the directory reads the page's authoritative text once and fills the missing slots. The I1-C comparison assessed sequential and random reads, reference copies and allocation across four representations. [Cell directory](../chrysalis-i/core/cell-directory.ts) · [I1-C comparison](../chrysalis-i/CONSOLIDATION.md)
+
+<a id="term-object-identity"></a>
+
+### Object identity and handles
+
+Two references can designate the same live object even after its address within an ordered sequence changes. A handle gives a consumer a way to refer to an object or capability over its specified lifetime. An authored numeric ID can survive serialization. A Cell reference lives in one projection. An Anchor handle is shared by live endpoints and must be detached when its final borrower leaves. A standoff segment identifies an annotation extent in a Block; a text leaf owns a bounded string and its conversion index. [Standoff Property](#term-property) · [Text leaf](#term-leaf) · [Anchor handle](#term-anchor-handle)
+
+<a id="term-render"></a>
+
+### Rendering and presentation
+
+Rendering produces a visible representation, for example DOM text and highlights. Presentation includes the occurrence, selection, mounting and input context in which rendering takes place. Materialising a Cell produces an addressable scalar identity and has no obligation to render anything.
+
+## Additional implementation terminology
+
+These identifiers resolve the short definitions beside the code. The component name qualifies terms that have different meanings in the desktop, Folio and measurement tools.
+
+### A
+
+| Term | Meaning in this implementation |
+|---|---|
+| <a id="term-abort-signal"></a>Abort signal | Request lifetime checked by the lookup registry. |
+| <a id="term-acknowledgement"></a>Acknowledgement | The storage adapter’s report that an accepted replacement reached its durability boundary. The folder adapter acknowledges after synchronising both the new file and its directory entry. |
+| <a id="term-active-tab"></a>Active tab | Occurrence-local choice of which child to mount. |
+| <a id="term-advance"></a>Advance | Move in logical reading order. |
+| <a id="term-aggregate"></a>Aggregate | In the qualification piece tree, a cached total over a node and its descendants. Separate totals in Unicode scalars and UTF-16 code units allow conversion without reading the intervening text. |
+| <a id="term-alias"></a>Alias | Searchable alternate name for a command. |
+| <a id="term-ambient-type"></a>Ambient type | A declaration supplied by the compiler environment, such as DOM or Node globals. |
+| <a id="term-app-root"></a>App root | Mount point for the desktop shell. |
+| <a id="term-application-session"></a>Application session | Running provider instance for a Document. |
+| <a id="term-asset-lease"></a>Asset lease | A managed-store transaction used to stage, publish and finish retained bytes or abort on failure. |
+| <a id="term-animation-frame"></a>Animation frame | A browser rendering opportunity. Chrysalis uses a requestAnimationFrame callback to coalesce repairs for queued annotation IDs before painting. |
+| <a id="term-annotation-id"></a>Annotation handle | Positive numeric identity used by the runtime for a property or segment. |
+| <a id="term-annotation-membership"></a>Annotation membership | A scalar contributes to a mark exactly when its membership set contains that ID. |
+| <a id="term-atlas-pane"></a>Atlas pane | One independently selected and scrolled set of tabs in the Atlas browser. |
+
+### B
+
+| Term | Meaning in this implementation |
+|---|---|
+| <a id="term-band"></a>Band | In the Chrysalis range inspector, a display group spanning twenty consecutive positive mark IDs. Empty ID slots still belong to the same band. |
+| <a id="term-baseline"></a>Baseline | A comparison input or measurement recorded before changing the condition under study. |
+| <a id="term-binding"></a>Binding | Filename and token for compare-and-replace storage. |
+| <a id="term-board-card"></a>Board card | A pinned document identified by its repository path, positioned in integer grid cells. |
+| <a id="term-bounds"></a>Bounds | CSS-pixel rectangle plus stacking order. |
+| <a id="term-browser-condition"></a>Browser condition | Package export variant used by the desktop (including Solid). |
+| <a id="term-browser-entry"></a>Browser entry | Desktop module from which the bundler follows imports. |
+| <a id="term-burst"></a>Burst | Repeated synchronous insert/delete cycles without waiting between calls. |
+
+### C
+
+| Term | Meaning in this implementation |
+|---|---|
+| <a id="term-candidate"></a>Candidate | Display label and annotation type returned for a query. |
+| <a id="term-candidate-lifetime"></a>Candidate lifetime | Validity of a lookup result through commit. |
+| <a id="term-caption-write"></a>Caption write | One instrumented assignment to CharacterData.data on a node whose grandparent is LI in the I1-C mounted workload. It counts assignments regardless of whether the string changed. |
+| <a id="term-capture"></a>Capture | Detached selection, target and version for one invocation. |
+| <a id="term-captured-invocation"></a>Captured invocation | The target and selection against which a tool was opened. |
+| <a id="term-cardex"></a>CARDex | The research workbench used to inspect scholarly entities and claims. |
+| <a id="term-cardinality"></a>Cardinality | Minimum and maximum relationship count. |
+| <a id="term-caret-target"></a>Caret target | Mounted participant that accepts focus. |
+| <a id="term-catalogue"></a>Catalogue | A read-only projection of the Markdown documents in the selected checkout, including their headings, links and collections. |
+| <a id="term-cavern-identity"></a>Cavern identity | The identifier that scopes managed asset references and the active vault session. |
+| <a id="term-cdp"></a>CDP | Chrome DevTools Protocol. The browser qualification client uses it to request garbage collection, inspect measured heap bytes and deliver browser input events. |
+| <a id="term-chunk"></a>Chunk | In the Atlas build, an emitted JavaScript module containing shared or separately loaded code. TextBuffer’s historical chunksMade counter uses “chunk” for a newly allocated text leaf. |
+| <a id="term-citation-neighbourhood"></a>Citation neighbourhood | The documents linked to or from the selected document. |
+| <a id="term-cited-source"></a>Cited source | A repository path linked by a catalogue document, inspected through the local source API. |
+| <a id="term-cold-restart"></a>Cold restart | A new server process and browser session reading the same temporary folder. |
+| <a id="term-collection"></a>Collection | A group of documents derived from their directory under metamorphosis. |
+| <a id="term-commit"></a>Commit | An accepted change becomes effective at its owner. In the desktop drag handler this transfers the final rectangle from preview into Workspace state; storage acknowledgement is a separate event. |
+| <a id="term-compaction"></a>Compaction | Build a fresh buffer from the current text, releasing references to previously retained edits. |
+| <a id="term-composite"></a>Composite | Mounted Block containing role children. |
+| <a id="term-compound-edit"></a>Compound edit | Multiple coordinated primitives admitted as one reversible change. |
+| <a id="term-content"></a>Content | Ordered Document membership. |
+| <a id="term-content-delivery"></a>Content delivery | Notification of a committed edit to a Block subscriber. |
+| <a id="term-continuation"></a>Continuation | A second or subsequent frame displaying another slice of the same canonical text block. |
+| <a id="term-contribution"></a>Contribution | Descriptive fields owned by one provider. |
+| <a id="term-control"></a>Control | A reference condition held fixed for a comparison. The I1-C archive harness loads the pinned original I1 package as its control. |
+| <a id="term-cycle"></a>Cycle | In the public editor benchmark, one insertion, the deletion that reverses it, and one intersection query spanning ten scalars. The work denominator includes all three operations. |
+
+### D
+
+| Term | Meaning in this implementation |
+|---|---|
+| <a id="term-document-link-anchor"></a>Document link anchor | A named destination inside a document, such as a heading ID or an explicit reference marker. |
+| <a id="term-declaration-fixture"></a>Declaration fixture | Independent SDK consumer checked at compile time. |
+| <a id="term-definition"></a>Definition | Reusable application starter keyed by a versioned name. |
+| <a id="term-delegate"></a>Delegate | Request an enclosing decision. |
+| <a id="term-delivery"></a>Delivery | A committed notification passed to a subscriber. |
+| <a id="term-dense-distribution"></a>Dense distribution | Marks placed across a small central region, forcing many overlaps at the edit gap. |
+| <a id="term-descriptor"></a>Descriptor | A registered command’s argument and action contract. |
+| <a id="term-desk"></a>Desk | Relative coordinate frame for Window panes. |
+| <a id="term-desktop"></a>Desktop | Browser client of the local Workspace host. |
+| <a id="term-desktop-session"></a>Desktop session | Open HTTP response carrying the capability token for file requests. |
+| <a id="term-directional"></a>Directional | In the topology laboratory, the directional grid policy chooses neighbours by physical row and column. A logical reading direction may instead follow authored order. |
+| <a id="term-disposition"></a>Disposition | A synchronous routing result. |
+| <a id="term-dist-i2"></a>dist/i2 | Static directory served by the local host. |
+| <a id="term-divergent-edit"></a>Divergent edit | A new edit after Undo that abandons the prior redo branch. |
+| <a id="term-document-dto"></a>Document DTO | The in-memory block tree passed to the native codec before serialization. |
+| <a id="term-dom"></a>DOM | Browser interfaces needed by HTML projections. |
+| <a id="term-domain"></a>Domain | Block whose navigation policy is deciding a step. |
+| <a id="term-durable-bytes"></a>Durable bytes | File contents read independently from disk after an explicit Save. |
+| <a id="term-window-pane"></a>Desktop pane | Absolutely positioned Window occurrence. |
+| <a id="term-digest"></a>Digest | An identifier computed from exact bytes. A changed PDF or evidence file has a different identity. |
+
+### E
+
+| Term | Meaning in this implementation |
+|---|---|
+| <a id="term-edge"></a>Edge | Ordered relationship from a subject Block to a qualified target in a persisted graph. A module dependency edge instead records an import between source files. |
+| <a id="term-module-dependency"></a>Module dependency edge | A directed import, re-export or supported dynamic import from one program module to another. The boundary test follows these edges from public entry points. |
+| <a id="term-eligible-update"></a>Eligible update | In the I1-C browser fixture, explicit Property changes (or predecessor mark changes and touches) observed across the edit stream, multiplied by the number of mounted clients. This is an eligibility estimate; DOM calls are measured independently. |
+| <a id="term-entry"></a>Entry | Descending a policy-nominated child path. |
+| <a id="term-entry-point"></a>Entry point | Supported package import path. |
+| <a id="term-ephemeral-port"></a>Ephemeral port | A local port allocated by the OS for this launch. |
+| <a id="term-epoch"></a>Epoch | Identity of one load. |
+| <a id="term-esm"></a>ESM | Browser JavaScript module output. |
+| <a id="term-excerpt"></a>Excerpt | One-child citation Block. |
+| <a id="term-explicit-change"></a>Explicit change | An entry in the published properties or predecessor marks collection. |
+| <a id="term-extraction"></a>Extraction | A temporary tree holding a Git archive, owned by the caller until close(). |
+
+### F
+
+| Term | Meaning in this implementation |
+|---|---|
+| <a id="term-file-stamp"></a>File stamp | Modification time plus byte count, used to decide whether a parsed catalogue entry can be reused. |
+| <a id="term-finder"></a>Finder | The search dialog that ranks catalogue documents and resolves matches to navigation targets. |
+| <a id="term-finger"></a>Finger | The most recently located linked-list Cell and its scalar position. |
+| <a id="term-fixture"></a>Fixture | A specified input document or temporary workspace used to reproduce the test. |
+| <a id="term-flat-sequence"></a>Flat sequence | One string and one coordinate index for the entire block. |
+| <a id="term-flow"></a>Flow | Native editable text. |
+| <a id="term-flush"></a>Flush | Write buffered bytes to the required storage boundary. In the local folder save path the temporary file is synchronised before installation, then the directory is synchronised before acknowledgement. |
+| <a id="term-foundation"></a>Foundation | Built-in Block vocabulary. |
+| <a id="term-fragment"></a>Fragment | A visible line rectangle from a mounted DOM Range, cached relative to its owning frame. |
+| <a id="term-layout-frame"></a>Folio layout frame | One placed image, text slice or rule within an imported page layout. |
+
+### G
+
+| Term | Meaning in this implementation |
+|---|---|
+| <a id="term-gate"></a>Gate | Activation hook that reveals a requested child. |
+| <a id="term-gateway"></a>Gateway | Synchronous router for translated input. |
+| <a id="term-grammar"></a>Grammar | A bundled set of language-specific lexical rules used to colour source text. |
+| <a id="term-grant"></a>Grant | Permitted command action family. |
+| <a id="term-guard-collision"></a>Guard collision | Two paths mapping to the same reservation port. |
+
+### H
+
+| Term | Meaning in this implementation |
+|---|---|
+| <a id="term-half-open-range"></a>Half-open range | Two gap positions bounding content, including the start and excluding the end. |
+| <a id="term-headless"></a>Headless | Usable without a browser document or Node-specific global API. |
+| <a id="term-headless-editor"></a>Headless editor | A separate runtime handle independent of that occurrence’s lifetime. |
+| <a id="term-highlight"></a>Highlight | Named DOM ranges painted without wrapping text. |
+| <a id="term-highlight-key"></a>Highlight key | CSS Highlight registry name that connects an annotation type to paint. |
+| <a id="term-history-units"></a>History units | UTF-16 code units of inserted and removed text retained across the undo and redo stacks. Replay transfers entries between stacks. Branching, eviction or disposal can reduce the total. |
+| <a id="term-hit"></a>Hit | In the text-surface contract, a pointer location resolved to a Block-local scalar gap. Search-result hits belong to the catalogue or lookup that produced them. |
+| <a id="term-hybrid"></a>Hybrid | A Solid component surrounding a native editor occurrence. |
+
+### I
+
+| Term | Meaning in this implementation |
+|---|---|
+| <a id="term-input-frame"></a>Input frame | An entered mode and its cleanup. |
+| <a id="term-i2"></a>I2 | Local desktop host. |
+| <a id="term-i3"></a>I3 | Topology laboratory. |
+| <a id="term-i4"></a>I4 | Scoped interaction laboratory. |
+| <a id="term-implicit-treap"></a>Implicit treap | A priority-ordered binary tree whose in-order sequence gives the text order; no absolute position is stored on a node. |
+| <a id="term-in-flight-write"></a>In-flight write | Accepted replacement still awaiting completion. |
+| <a id="term-inspector"></a>Inspector | List of numeric range captions. |
+| <a id="term-installation"></a>Installation | The step that makes prepared state effective. In the local folder adapter a link or rename exposes the new bytes; in a Document writer installation updates the admitted in-memory state. |
+| <a id="term-interaction-panel"></a>Interaction panel | Transient command or lookup dialog. |
+| <a id="term-interning"></a>Interning | Reusing one handle for the same eligible endpoint key rather than allocating separate handles for every reference. The numeric comparison can instead allocate an endpoint per use. |
+| <a id="term-inverse-replay"></a>Inverse replay | Undo a measured change, compare to the original state, then redo and check the edited state. |
+| <a id="term-invocation"></a>Invocation | Versioned command request tied to one occurrence. |
+| <a id="term-inspector-band-membership"></a>Inspector band membership | Presence of a live mark ID in its band. |
+| <a id="term-input-scope"></a>Input scope | An owner and activation context that determines which handlers can receive input. In the modal stack API a null owner selects the global stack. |
+
+### L
+
+| Term | Meaning in this implementation |
+|---|---|
+| <a id="term-laboratory"></a>Laboratory | Sample wire Document composed of independent providers. |
+| <a id="term-lane"></a>Lane | One margin role with independent reading order. |
+| <a id="term-lease"></a>Lease | A revocable right to use a resource. A resolver lease gives one actor access to a resident Document. A mounted presentation can separately borrow an editor until its occurrence is released. |
+| <a id="term-listen-port"></a>Listen port | The local TCP port assigned to the HTTP server. Zero asks the operating system to allocate one. |
+| <a id="term-location"></a>Location | Association of a semantic Document owner with a storage filename. |
+| <a id="term-logical-forward"></a>Logical forward | Reading-order progression that may point left on screen in right-to-left text. |
+| <a id="term-lookup-lifetime"></a>Lookup lifetime | Shared abort signal for request, provider and scope. |
+| <a id="term-lost-acknowledgement"></a>Lost acknowledgement | Storage may have replaced bytes even though the Save caller received no confirmation. |
+
+### M
+
+| Term | Meaning in this implementation |
+|---|---|
+| <a id="term-managed-asset"></a>Managed asset | Bytes retained by the asset store and referenced by cavern identity and content digest. |
+| <a id="term-membership-oracle"></a>Membership oracle | Independent sets of mark IDs carried by each scalar. |
+| <a id="term-modal-choice"></a>Modal choice | Value of the button that closed the native dialog. |
+| <a id="term-modality"></a>Modality | Interaction surface that exposes a command. |
+| <a id="term-mount"></a>Mount | One presentation attached to a host surface. |
+
+### N
+
+| Term | Meaning in this implementation |
+|---|---|
+| <a id="term-native-ink-file"></a>Native .ink file | A serialized Mutable document containing canonical blocks and their placements. |
+| <a id="term-native-selection"></a>Native selection | A browser selection retains separate anchor and focus nodes and offsets. Text-node offsets count UTF-16 code units; offsets in an element count child-node boundaries. Chrysalis reads the text-node case for its native editor. |
+| <a id="term-native-wire"></a>Native wire | The serialized document envelope loaded or saved by Mutable’s persistence codec. |
+| <a id="term-navigation-intent"></a>Navigation intent | Permission for the leaf handling a user gesture to publish navigation updates to its partner. |
+| <a id="term-navigation-scope"></a>Navigation scope | The root limiting which Blocks a navigation request can enter. |
+| <a id="term-nearest-rank"></a>Nearest rank | For fraction q and n samples, select the sorted measurement at one-based rank ceil(q × n). |
+| <a id="term-neighbour"></a>Neighbour | Another document that cites the focus document, or is cited by it. |
+| <a id="term-nodenext"></a>NodeNext | Module resolution matching modern Node ESM. |
+| <a id="term-noemit"></a>noEmit | Validate types while the runtime/bundler consumes the source. |
+| <a id="term-notebook"></a>Notebook | Deliberately delayed fixture provider. |
+| <a id="term-numeric-projection"></a>Numeric projection | Resolving all mark handles to explicit start and end gaps. |
+
+### O
+
+| Term | Meaning in this implementation |
+|---|---|
+| <a id="term-ownership-membership"></a>Owned membership | A parent role places a child at a specific position. Admission checks that the child accepts the matching role end. |
+| <a id="term-opaque-widget"></a>Opaque widget | A mounted block whose internal input is handled by its own reader view. |
+| <a id="term-order"></a>Order | Sibling position within a subject and role. |
+| <a id="term-origin"></a>Origin | Block that initiated the intent. |
+| <a id="term-owned-edge"></a>Owned edge | Unique parent relationship for a non-root Block. |
+| <a id="term-owned-role"></a>Owned role | Ordered children whose parent is the declaring Block. |
+| <a id="term-owner-delivery"></a>Owner delivery | Notification of shared metadata such as committed revision. |
+| <a id="term-owner-subscription"></a>Owner subscription | A subscription to the writer’s revision and close events. |
+
+### P
+
+| Term | Meaning in this implementation |
+|---|---|
+| <a id="term-paced-frame"></a>Paced frame | Elapsed milliseconds from starting an edit until the requested animation-frame callback. This timing includes dispatch and scheduling; the callback alone does not measure visible paint completion. |
+| <a id="term-package-export"></a>Package export | An explicitly exposed consumer entry point. |
+| <a id="term-package-root"></a>Package root | The directory containing that version’s semantic and foundation entry points. |
+| <a id="term-packet"></a>Packet | One translated gesture. |
+| <a id="term-page-cache"></a>Page cache | The browser back/forward cache can suspend a page with its live state and later restore it. Its persisted pagehide event lets a host distinguish suspension from an ordinary unload. |
+| <a id="term-page-progress"></a>Page progress | The scroll offset as a fraction of the currently displayed page’s scrollable viewport height. |
+| <a id="term-panel-frame"></a>Panel frame | Active mode controlling a popup. |
+| <a id="term-path"></a>Path | Ordered Blocks from presentation root to destination. |
+| <a id="term-pdf-point"></a>PDF point | A page geometry unit equal to one seventy-second of an inch. |
+| <a id="term-peer"></a>Peer | A second occurrence of the same semantic document. |
+| <a id="term-peer-capability"></a>Peer capability | Requirement on the Block at the opposite endpoint. |
+| <a id="term-persisted-pagehide"></a>Persisted pagehide | Page entering browser back/forward cache. |
+| <a id="term-piece"></a>Piece | An immutable buffer span identified by its two scalar gaps. |
+| <a id="term-pin"></a>Pin | One pending acquisition, live lease or in-flight save keeping a slot alive. |
+| <a id="term-pointer-capture"></a>Pointer capture | Browser routing of subsequent events back to the drag handle. |
+| <a id="term-port"></a>Port | Capabilities scoped to one mounted Block. |
+| <a id="term-preimage"></a>Preimage | Old text or range state needed to reconstruct an edit’s inverse. |
+| <a id="term-preparation-lifetime"></a>Preparation lifetime | Optional expiry of a lookup result. |
+| <a id="term-presentation-role"></a>Presentation role | Relationship a view follows to mount children. |
+| <a id="term-preview"></a>Preview | Caller-owned temporary ranges. |
+| <a id="term-preview-bounds"></a>Preview bounds | Temporary rectangle in desktop CSS pixels. |
+| <a id="term-primitive"></a>Primitive | Concrete writer or storage operation returned by a command provider. |
+| <a id="term-profile"></a>Profile | Admitted version of the Mutable JSON file format. |
+| <a id="term-promotion"></a>Promotion | Outdent a selected run by one list level. |
+| <a id="term-provider"></a>Provider | Named asynchronous source of candidates. |
+| <a id="term-presentation-root"></a>Presentation scope | Root of this presentation. |
+
+### R
+
+| Term | Meaning in this implementation |
+|---|---|
+| <a id="term-range-endpoints"></a>Range endpoints | Block-local scalar gaps. |
+| <a id="term-range-write"></a>Range write | A native Range.setStart or setEnd call recorded by the probe. |
+| <a id="term-reactive-root"></a>Reactive root | Solid owner collecting effects and child cleanup. |
+| <a id="term-read-back"></a>Read-back | Re-read used to establish which bytes reached storage. |
+| <a id="term-reading-order"></a>Reading order | Preorder traversal of the authored hierarchy. |
+| <a id="term-reanchoring"></a>Reanchoring | Moving an existing mark endpoint without changing membership. |
+| <a id="term-receipt"></a>Receipt | Outcome of an admitted command. |
+| <a id="term-ref"></a>Ref | Owner and Block ID together. |
+| <a id="term-reference-edge"></a>Reference edge | Link that need not confer ownership. |
+| <a id="term-reference-passage"></a>Reference passage | The identified author or publisher text compared with the first-page reconstruction. |
+| <a id="term-registry"></a>Registry | Installed provider definitions. |
+| <a id="term-relation"></a>Relation | Typed link to another registered command. |
+| <a id="term-release-phase"></a>Release phase | Remove departed children before the mount phase adds their new occurrences. |
+| <a id="term-remembered-gap"></a>Remembered gap | Block-local scalar position associated with an owner revision. |
+| <a id="term-replace"></a>Replace | Install at the bound filename. |
+| <a id="term-reservation-port"></a>Reservation port | Per-folder discovery listener on loopback. |
+| <a id="term-resident-bytes"></a>Resident bytes | In the Node trial, used heap bytes after constructing a fixture minus the preceding forced-GC reading. This process-wide difference may include changes outside the fixture. |
+| <a id="term-resolver"></a>Resolver | Acquires live Document leases by storage key. |
+| <a id="term-resource"></a>Resource | Actor’s lease on a resident Document. |
+| <a id="term-retention"></a>Retention | The amount a particular owner continues to hold after an operation. Heap comparisons estimate retained JS bytes by subtracting forced-GC samples; changes can be negative and include other live allocations. |
+| <a id="term-retirement"></a>Retirement | A property change that removes an annotation from the live document. |
+| <a id="term-reviewed-crop"></a>Reviewed crop | The manually identified rectangle enclosing the diagram on page three of the pinned BERT paper. |
+| <a id="term-role-list"></a>Role list | Ordered children obtained through a ViewPort. |
+| <a id="term-route"></a>Route | The file, optional anchor and optional one-based line interval encoded in the browser hash. |
+| <a id="term-runtime"></a>Runtime | Admitted graph and owner writers. |
+
+### S
+
+| Term | Meaning in this implementation |
+|---|---|
+| <a id="term-scry"></a>Scry | The panel that searches entities and publication text from a captured selection and binds selected mentions. |
+| <a id="term-sdk"></a>SDK | Public contracts shared by the runtime and independent providers. |
+| <a id="term-segment"></a>Segment | One extent of a standoff Property in a particular Text Block. Its start and end are scalar gaps. A Property ID identifies the annotation across its segments. |
+| <a id="term-sequence"></a>Sequence | A text representation with the same scalar-gap edit and lookup operations as its peers. |
+| <a id="term-sequential"></a>Sequential | Vertical movement follows ordered children. |
+| <a id="term-session"></a>Session | Running application ID bound to one resource lease. |
+| <a id="term-session-token"></a>Session token | Local server credential for this browser desktop. |
+| <a id="term-shared-distribution"></a>Shared distribution | Many marks with the same endpoints. |
+| <a id="term-shell"></a>Shell | Window and Application graph around Documents. |
+| <a id="term-slot"></a>Slot | Residency entry for one storage key. |
+| <a id="term-snapshot-counter"></a>Snapshot counter | The number of full document snapshots observed during the typing workload. |
+| <a id="term-soft-wrap"></a>Soft wrap | A visual line break with no newline in the stored text. |
+| <a id="term-solid-host"></a>Solid host | A second embedding of the same text view. |
+| <a id="term-solid-root"></a>Solid root | The component lifetime that owns reactive effects and their disposal. |
+| <a id="term-source"></a>Source | Mounted Block or Text occurrence from which input originated. |
+| <a id="term-source-pdf"></a>Source PDF | The exact PDF bytes used to recover original pages and placement. The study identifies those bytes by a digest before interpreting coordinates or source-item indexes. |
+| <a id="term-source-run"></a>Source run | A standoff Property connecting reconstructed text to one item in the PDF extraction evidence. |
+| <a id="term-sparse-handle"></a>Sparse handle | A shared reference to an endpoint, independent of the number of unrelated scalar positions. |
+| <a id="term-sparse-model"></a>Sparse model | A map that materialises a Cell only when its position is requested. |
+| <a id="term-specification-matrix"></a>Specification matrix | The authoritative Markdown table of architectural structures and their coverage statuses. |
+| <a id="term-specifier"></a>Specifier | The path or package name on that edge. |
+| <a id="term-split-gap"></a>Split gap | Block-local scalar boundary dividing a list item’s text. |
+| <a id="term-spread"></a>Spread | A presentation block arranging two reader leaves and their navigation bindings. |
+| <a id="term-stage"></a>Stage | The overlay container whose origin defines thread path coordinates in CSS pixels. |
+| <a id="term-stage-hook"></a>Stage hook | Optional observer used for controlled failure injection. |
+| <a id="term-stop"></a>Stop | Refuse to cross the current navigation boundary. |
+| <a id="term-structure-tree"></a>Structure tree | The PDF’s tagged logical hierarchy, distinct from the parser’s geometrically inferred text groups. |
+| <a id="term-subject-object"></a>Subject/object | Declaring and receiving endpoints of a role. |
+| <a id="term-subtree-maximum"></a>Subtree maximum | Largest endpoint in an interval subtree, used to prune intersection queries. |
+| <a id="term-survivor"></a>Survivor | A pre-existing Cell outside the replaced interval whose object identity must remain stable. |
+
+### T
+
+| Term | Meaning in this implementation |
+|---|---|
+| <a id="term-textsurface"></a>TextSurface | Occurrence-local access to native selection, focus and temporary highlights. |
+| <a id="term-thread"></a>Thread | A transient SVG connector between mounted endpoints of a logical relationship. |
+| <a id="term-token"></a>Token | An opaque storage identity used by conditional file replacement. A null expected token requests a new file. The folder adapter derives its token from file bytes; a writer’s content token independently tracks edit history and dirty state. |
+| <a id="term-tool-scope"></a>Tool scope | Temporary input routing for a palette, search or menu. |
+| <a id="term-topology"></a>Topology | Composite Block and navigation providers. |
+| <a id="term-trial-entry"></a>Trial entry | A separately loadable browser example for one of the historical or Chrysalis editor models. |
+| <a id="term-trial-graph"></a>Trial graph | In-memory Workspace and Document joined through the Application. |
+| <a id="term-trial-workspace-mount"></a>Trial workspace mount | Mount point for the in-memory trial graph. |
+
+### U
+
+| Term | Meaning in this implementation |
+|---|---|
+| <a id="term-uncertain-write"></a>Uncertain write | Replacement may have succeeded without an acknowledgement. |
+| <a id="term-unmount"></a>Unmount | Dispose one occurrence and revoke the handles and subscriptions it owns. |
+
+### V
+
+| Term | Meaning in this implementation |
+|---|---|
+| <a id="term-view-registry"></a>View registry | Host mapping from Block types to presenters. |
+| <a id="term-view-port"></a>ViewPort | Capabilities scoped to one mounted Block. |
+| <a id="term-visible-end"></a>Visible end | Greatest scalar end among captions on the selected page. |
+| <a id="term-visit"></a>Visit | A counter-specific observation of a record during an operation. In the semantic benchmark segmentVisits counts inspected Property segments; tree-node visits and directory comparisons have separate meanings. |
+
+### W
+
+| Term | Meaning in this implementation |
+|---|---|
+| <a id="term-window-record"></a>Window record | Persisted Workspace placement and application route. |
+| <a id="term-window-view"></a>Window view | Mounted pane, presentation signals and optional resource lease. |
+| <a id="term-wire-order"></a>Wire order | The persisted order of relationship records. |
+| <a id="term-wire-record"></a>Wire record | Object in a persisted Mutable file. |
+| <a id="term-workspace-layout"></a>Workspace layout | Persisted arrangement of Windows and Application references. |
+| <a id="term-writer"></a>Writer | The folder-backed process serving the local desktop. |
+
+### X
+
+| Term | Meaning in this implementation |
+|---|---|
+| <a id="term-x"></a>X | A specification-maturity label requiring experimental validation. |

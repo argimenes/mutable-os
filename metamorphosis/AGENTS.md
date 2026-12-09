@@ -12,10 +12,19 @@ Read the [mandate](constitution/foundational-directive.md), [Phase II directive]
 
 Apply the [Human Legibility Engineering Standard](constitution/human-legibility.md) throughout Chrysalis. The first audit was returned for comprehensive reform. The HLA II gate requires source-level qualification and explicit human acceptance before feature work resumes.
 
-Include a Glossary in each human-maintained file. Define specialised terms locally or link their stable identifiers in the [project glossary](ontology/glossary.md). Explain the coordinate unit, origin and lifetime wherever a term has several meanings. Keep schema-valid documentation in configuration files and preserve generated artifacts as evidence. Check glossary references alongside function contracts.
+Include a Glossary in each human-maintained file. Explain specialised terms briefly in their local context and link their stable identifiers in the [project glossary](ontology/glossary.md). Explain the coordinate unit, origin and lifetime wherever a term has several meanings. Keep schema-valid documentation in configuration files and preserve generated artifacts as evidence. Check glossary references alongside function contracts.
 
-A significant function’s name must identify its action and the object or unit it acts on. Test the name and signature before reading the comment. For example, getOrMaterialiseCell signals a possible allocation, and remapCellsAfterTextReplacement identifies a projection update after a committed edit. Keep established SDK entry points compatible and give their internal implementations descriptive names.
+A significant function’s name must identify its action and the object or unit it acts on. Test the name and signature before reading the comment. For example, getOrMaterialiseCell signals a possible allocation, and reconcileCellsAfterTextReplacement identifies a projection update after a committed edit. Keep established SDK entry points compatible and give their internal implementations descriptive names.
+
+Check real callers as well as definitions. Start significant function documentation with what the operation does for its caller. Follow with conditional work, units, effects, lifetime and rationale. Document each nontrivial data member at its declaration, including private state, union branches, SDK descriptors, event and persistence fields. A counter must identify the event and unit it charges, its exclusions, and whether it is cumulative or a current quantity. Verify these statements against the writer of the field.
 
 ## Glossary
 
-[Qualification](ontology/glossary.md#term-qualification) · [Folio](ontology/glossary.md#term-folio) · [Capability](ontology/glossary.md#term-capability) · [Block](ontology/glossary.md#concept-block) · [Passport](ontology/glossary.md#term-passport) · [Architectural layer](ontology/glossary.md#term-architecture-layer) · [Astra Assembly](ontology/glossary.md#term-astra-assembly) · [Model status](ontology/glossary.md#term-model-status)
+- [Qualification](ontology/glossary.md#term-qualification) — Checks and evidence used to judge whether the stated requirements were met.
+- [Folio](ontology/glossary.md#term-folio) — A series of source-reading experiments.
+- [Capability](ontology/glossary.md#term-capability) — A named behaviour or participation a type offers.
+- [Block](ontology/glossary.md#concept-block) — Compositional unit encapsulating content, intrinsic behaviour and presentation, with shared infrastructure available through contracts.
+- [Passport](ontology/glossary.md#term-passport) — An architectural record of one concept or structure, naming its identity, authority, lifetime, collaborators and outstanding decisions.
+- [Architectural layer](ontology/glossary.md#term-architecture-layer) — A grouping of responsibilities behind an interface used by other code.
+- [Astra Assembly](ontology/glossary.md#term-astra-assembly) — The project’s name for source whose compressed form conceals a significant operation’s purpose, units, decisions or effects.
+- [Model status](ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

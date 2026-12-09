@@ -32,10 +32,37 @@ Express a substantial algorithm in inspectable stages. Name both sides of a conv
 
 For qualification, give a fresh reader the name, signature, documentation and immediate context before showing the body. Ask them to predict purpose, inputs, result, effects, assumptions and guarantees. Compare their prediction with the body and an executable example. Record affected functions and source references, including a random inspection. Return a failed file for revision, then repeat the reading. A trivial-file exception requires a specific reason and independent agreement.
 
-Include a Glossary in each human-maintained file. Define specialised terms locally or link their stable identifiers in the [project glossary](../ontology/glossary.md). Explain the coordinate unit, origin and lifetime wherever a term has several meanings. Keep schema-valid documentation in configuration files and preserve generated artifacts as evidence. Check glossary references alongside function contracts.
+Include a Glossary in each human-maintained file. Explain specialised terms briefly in their local context and link their stable identifiers in the [project glossary](../ontology/glossary.md). Explain the coordinate unit, origin and lifetime wherever a term has several meanings. Keep schema-valid documentation in configuration files and preserve generated artifacts as evidence. Check glossary references alongside function contracts.
 
-A significant function’s name must identify its action and the object or unit it acts on. Test the name and signature before reading the comment. For example, getOrMaterialiseCell signals a possible allocation, and remapCellsAfterTextReplacement identifies a projection update after a committed edit. Keep established SDK entry points compatible and give their internal implementations descriptive names.
+A significant function’s name must identify its action and the object or unit it acts on. Test the name and signature before reading the comment. For example, getOrMaterialiseCell signals a possible allocation, and reconcileCellsAfterTextReplacement identifies a projection update after a committed edit. Keep established SDK entry points compatible and give their internal implementations descriptive names.
+
+Check real callers as well as definitions. Start significant function documentation with what the operation does for its caller. Follow with conditional work, units, effects, lifetime and rationale. Document each nontrivial data member at its declaration, including private state, union branches, SDK descriptors, event and persistence fields. A counter must identify the event and unit it charges, its exclusions, and whether it is cumulative or a current quantity. Verify these statements against the writer of the field.
+
+## Semantic Transparency of Identifiers
+
+Read a representative caller with the callee's body and comment hidden. The receiver, operation name, arguments and use of the result should reveal what is being requested, who owns the state and whether a significant allocation, mutation, publication or release can occur. Select terms from the [implementation verbs](../ontology/glossary.md#verb-get). Keep compatibility names at public boundaries and explain their specific semantics there. Follow the call through the implementation to verify the prediction.
+
+## Terminological Coherence
+
+Prefer one name for one concept within a subsystem. Investigate apparently interchangeable terms against the representation and its callers. Record a historical alias when it explains existing evidence. Distinguish names used differently by adjacent domains, such as a Cell page, a text leaf and a PDF source run. Give new definitions stable identifiers and check links and duplicate IDs during qualification.
+
+## Local Comprehension, Central Elaboration
+
+Each local Glossary supplies a short, concrete meaning at the point of use and a link to the central definition. The central entry records shared vocabulary, related concepts and distinctions. The function contract explains what this operation does with those concepts and why. For example, the glossary defines scalar indices while the Cell lookup explains when it reads a whole page and returns the exact existing object.
+
+## Interface and data member legibility
+
+Inspect significant fields individually in interfaces, type aliases, union variants, classes and private structures, as well as config, input, output, event, mutation and persistence records. Explain units and coordinate frame, authority and mutability, valid ranges, sentinels and relations to neighbouring fields where applicable. Identify when the producer sets or releases the value and which consumer relies on it. Prefer declaration-site documentation visible in IDE tooltips. A type-level narrative establishes the shared invariant; a member comment must explain what its type alone leaves ambiguous.
+
+Test counter names against a real increment and a case that contributes zero. Record whether the number measures operations, elements, references, comparisons, bytes or live resources and when it decreases or resets. For a compatibility key whose name is less precise, keep the wire or SDK name and document its exact charge. Include member-level evidence with the call-site and behavioural checks.
 
 ## Glossary
 
-[Correctness oracle](../ontology/glossary.md#term-oracle) · [Text leaf](../ontology/glossary.md#term-leaf) · [Qualification](../ontology/glossary.md#term-qualification) · [UTF-16 code unit](../ontology/glossary.md#term-utf16-unit) · [Mutable](../ontology/glossary.md#term-mutable) · [Text gap](../ontology/glossary.md#term-text-gap) · [Astra Assembly](../ontology/glossary.md#term-astra-assembly) · [Cumulative Engineering Intelligence](../ontology/glossary.md#term-cumulative-engineering-intelligence)
+- [Correctness oracle](../ontology/glossary.md#term-oracle) — An independent way to compute an expected result, such as applying scalar edits to a plain array.
+- [Text leaf](../ontology/glossary.md#term-leaf) — One bounded string in the TextBuffer directory, with its own index of supplementary scalar positions.
+- [Qualification](../ontology/glossary.md#term-qualification) — Checks and evidence used to judge whether the stated requirements were met.
+- [UTF-16 code unit](../ontology/glossary.md#term-utf16-unit) — The 16-bit unit used by JavaScript strings and DOM text offsets.
+- [Mutable](../ontology/glossary.md#term-mutable) — The authoring environment and SDK investigated by Project Metamorphosis.
+- [Text gap](../ontology/glossary.md#term-text-gap) — A boundary between scalars, including the two ends of the text.
+- [Astra Assembly](../ontology/glossary.md#term-astra-assembly) — The project’s name for source whose compressed form conceals a significant operation’s purpose, units, decisions or effects.
+- [Cumulative Engineering Intelligence](../ontology/glossary.md#term-cumulative-engineering-intelligence) — The principle that source should preserve the engineering knowledge needed by subsequent developers.
