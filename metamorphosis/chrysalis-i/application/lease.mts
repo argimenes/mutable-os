@@ -21,7 +21,12 @@ import { commandKey, refusal } from './commands.mts';
 /** An interrupted internal installation seals the owner. Preserve that recovery reason
  * through target resolution and let the final client choose an explicit discard. */
 function isInstallationFailure(reason: unknown) {
-  return !!reason && typeof reason === 'object' && 'code' in reason && reason.code === 'installation-failed';
+  return (
+    !!reason &&
+    typeof reason === 'object' &&
+    'code' in reason &&
+    reason.code === 'installation-failed'
+  );
 }
 /** Give one actor a live handle for a verified target. Its editor wrappers, subscriptions
  * and mount callbacks expire together. Closing a sibling lease leaves this one usable. */
@@ -38,7 +43,15 @@ export function createResidentLease(
   const leaseCleanups = new Set<() => void>();
   // Source identity owns wrapper reuse. A cache entry alone cannot keep a permanently
   // retired editor and its captured command context alive until this client closes.
-  let editorViews = new WeakMap<Editor, Editor>();
+  let portsByEditor = new WeakMap<
+    Editor,
+    {
+      /** Resolved routing, independent of any one invocation. Grants and revision are always read live. */
+      context: ResolvedCommandTarget;
+      /** Optional restricted public Editor, created on demand. */
+      view?: Editor;
+    }
+  >();
   const root = Object.freeze({ owner: resident.owner, id: resident.root });
   let live = true;
   /** Return this load's original text suggestion while its source is active. A structural
@@ -70,7 +83,7 @@ export function createResidentLease(
       }
     }
     leaseCleanups.clear();
-    editorViews = new WeakMap();
+    portsByEditor = new WeakMap();
     if (failures.length) {
       throw new AggregateError(failures, 'Resource cleanup failed');
     }
@@ -98,11 +111,11 @@ export function createResidentLease(
   }
   /** Resolve one active target under this lease. Only a text target receives a local editor.
    * All targets reach the same owner version, history, checkpoint and save authority. */
-  function createLeaseCommandContext(ref: Ref): ResolvedCommandTarget {
+  function createLeaseCommandContext({ owner, id }: Ref): ResolvedCommandTarget {
     requireLiveLease();
-    if (ref.owner !== resident.owner)
-      throw refusal('forbidden', 'Target belongs to another Document');
-    const isRoot = ref.id === root.id;
+    if (owner !== resident.owner) throw refusal('forbidden', 'Target belongs to another Document');
+    const isRoot = id === root.id;
+    const ref = isRoot ? root : { owner, id };
     let editor: Editor | undefined;
     try {
       if (!isRoot) editor = runtime.editorIfAvailable(ref);
@@ -110,6 +123,13 @@ export function createResidentLease(
       if (isInstallationFailure(error)) throw error;
       throw refusal('inapplicable', error instanceof Error ? error.message : String(error));
     }
+    if (editor) {
+      const cached = portsByEditor.get(editor);
+      if (cached) return cached.context;
+    }
+    // A reusable context holds canonical reference data. Per-call input, current version
+    // and grants still belong to the individual invocation.
+    const resolvedRef = editor?.target ?? Object.freeze(ref);
     /** Recheck lease lifetime on each provider query. Text-only reads refuse a non-text target. */
     function textEditor(): Editor {
       requireLiveLease();
@@ -120,7 +140,7 @@ export function createResidentLease(
       requireLiveLease();
       return fn(...args);
     }
-    return {
+    const context: ResolvedCommandTarget = {
       epoch: resident.epoch,
       get revision() {
         requireLiveLease();
@@ -139,7 +159,7 @@ export function createResidentLease(
        * captured now, while traversal and text query methods recheck lease liveness when
        * used. */
       state: () => ({
-        target: ref,
+        target: resolvedRef,
         revision: resident.authority.revision,
         root,
         parent: (r) => queryThroughLiveLease(runtime.parent, r),
@@ -205,6 +225,8 @@ export function createResidentLease(
         return allowed;
       },
     };
+    if (editor) portsByEditor.set(editor, { context });
+    return context;
   }
   /** Implement Resource.dispatch's public positional contract. Resolve authority for ref,
    * then forward the caller's origin (history), captured input (provider facts) and current
@@ -235,8 +257,8 @@ export function createResidentLease(
     const context = createLeaseCommandContext(ref);
     const source = context.editor;
     if (!source) throw refusal('inapplicable', 'Target has no text editor');
-    const cached = editorViews.get(source);
-    if (cached) return cached;
+    const ports = portsByEditor.get(source)!;
+    if (ports.view) return ports.view;
     /** A guarded source revision read also refuses a structurally retired editor. */
     function requireLiveTarget() {
       requireLiveLease();
@@ -333,7 +355,7 @@ export function createResidentLease(
         );
       },
     });
-    editorViews.set(source, view);
+    ports.view = view;
     return view;
   }
   return Object.freeze<Resource>({
