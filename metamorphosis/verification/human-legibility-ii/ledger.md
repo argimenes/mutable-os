@@ -1,5 +1,7 @@
 # HLA II file qualification
 
+The original audit below records its findings at revision `1346117`. The subsequent member, naming and call-site review has its own source evidence and measurements. [Supplementary audit](supplement.md)
+
 Baseline `edde6314fb0ef4d44145ea8949408f2150805fd9`. The HLA I ledger is a historical input. Each baseline path was reopened. This ledger also tracks root instructions and the new audit records.
 
 Each axis records **?** for unresolved, **✓** for demonstrated, **R** for revision required, or **—** for inapplicable. The final column identifies the relevant source decision, test or exception. Qualification requires passed applicable axes and a separate reader. The evidence map records each reader’s findings and source digest. The machine-generated evidence files are indexed as outputs. [Per-file records](per-file-evidence.json) · [Independent review](review.md) · [Regression results](regression.md)
@@ -443,6 +445,8 @@ Each axis records **?** for unresolved, **✓** for demonstrated, **R** for revi
 
 ## Glossary
 
-[Qualification](../../ontology/glossary.md#term-qualification) · [Repository revision](../../ontology/glossary.md#term-source-revision) · [Bounded-work check](../../ontology/glossary.md#term-bounded-work)
+- [Qualification](../../ontology/glossary.md#term-qualification) — Checks and evidence used to judge whether the stated requirements were met.
+- [Repository revision](../../ontology/glossary.md#term-source-revision) — The Git commit defining the source tree under examination.
+- [Bounded-work check](../../ontology/glossary.md#term-bounded-work) — A check that measures the work caused by an operation as unrelated data grows.
 
 The [per-file evidence](per-file-evidence.json) uses a repository-relative path as its key. **sourceSHA256** identifies the exact source bytes read. **references** locates a named symbol or passage by line. **prediction** records the expected contract before opening the body. **comprehension** records what the reader established from the implementation. **exception** gives the independent reason for retaining a small declarative structure. For historical baseline documents the review covers their role, applicable terminology and source links.

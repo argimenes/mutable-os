@@ -1,5 +1,7 @@
 # Independent source review
 
+The original audit below records its findings at revision `1346117`. The subsequent member, naming and call-site review has its own source evidence and measurements. [Supplementary audit](supplement.md)
+
 Reviewers first saw signatures, contracts and immediate module context. They then opened the body, checked callers and compared their prediction with the actual data flow. The qualification records identify the inspected symbols and source lines. File hashes identify the version read. The [per-file evidence](per-file-evidence.json) covers the 305 reviewed human-maintained paths, including the root agent instructions. The [ledger](ledger.md) also records the archived, generated and binary exclusions and the audit deliverables.
 
 | Review population | Independent reader and result |
@@ -14,7 +16,7 @@ Reviewers first saw signatures, contracts and immediate module context. They the
 ## Contract predictions checked against the body
 
 - **Coordinate conversion.** A scalar gap before a supplementary scalar excludes the extra UTF-16 unit. In “A😀B”, converting unit gap 2 back to a scalar must fail. The reader traced this decision and independently checked a discarded staged change and its counters. [Leaf coordinates](../../chrysalis-i/core/coordinates.ts)
-- **Cell lookup and replacement.** getOrMaterialiseCell names the possible allocation, and its scalarIndex parameter identifies the addressed element. remapCellsAfterTextReplacement operates on projection pages after the editor has installed the text. The two survivor transfers retain object identity and the inserted region stays unmaterialised. [Cell runs](../../chrysalis-i/core/cell-runs.ts)
+- **Cell lookup and replacement.** getOrMaterialiseCell names the possible allocation, and its scalarIndex parameter identifies the addressed element. remapCellsAfterTextReplacement operates on projection pages after the editor has installed the text. The two survivor transfers retain object identity and the inserted region stays unmaterialised. [Cell runs](../../chrysalis-i/core/cell-directory.ts)
 - **Structural mutation.** A public move returns a receipt. The writer retains the reversible relationship operation. The source now names installation, restoration and notification separately, and explains which parties can observe each phase. [Graph](../../chrysalis-i/core/graph.ts) · [Writer](../../chrysalis-i/core/document.ts)
 - **Temporary meaning.** A Property layer can lease analysis results. A managed Text Layer groups authored ranges. The first drafts used “layer” broadly enough to conflate these responsibilities. Readers checked the final glossary against the SDK specifications. [Project glossary](../../ontology/glossary.md)
 
@@ -22,4 +24,7 @@ Source review established comprehensibility for the recorded responsibilities. E
 
 ## Glossary
 
-[Qualification](../../ontology/glossary.md#term-qualification) · [Correctness oracle](../../ontology/glossary.md#term-oracle) · [Occurrence](../../ontology/glossary.md#term-occurrence) · [Text coordinates](../../ontology/glossary.md#term-coordinates)
+- [Qualification](../../ontology/glossary.md#term-qualification) — Checks and evidence used to judge whether the stated requirements were met.
+- [Correctness oracle](../../ontology/glossary.md#term-oracle) — An independent way to compute an expected result, such as applying scalar edits to a plain array.
+- [Occurrence](../../ontology/glossary.md#term-occurrence) — One appearance of a Block or passage in a particular presentation.
+- [Text coordinates](../../ontology/glossary.md#term-coordinates) — The origin and unit used to interpret an index or gap in text.

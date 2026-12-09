@@ -13,4 +13,7 @@ The six findings from HLA I retain their original identifiers and reproduction g
 
 ## Glossary
 
-[Save checkpoint](../../ontology/glossary.md#term-checkpoint) · [Committed delta](../../ontology/glossary.md#term-delta) · [Publication](../../ontology/glossary.md#term-publication) · [Occurrence](../../ontology/glossary.md#term-occurrence)
+- [Save checkpoint](../../ontology/glossary.md#term-checkpoint) — A captured content identity that can later be acknowledged by the manual-save path.
+- [Committed delta](../../ontology/glossary.md#term-delta) — The change published for one accepted revision.
+- [Publication](../../ontology/glossary.md#term-publication) — The point at which consumers can observe an installed change.
+- [Occurrence](../../ontology/glossary.md#term-occurrence) — One appearance of a Block or passage in a particular presentation.

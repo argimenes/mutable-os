@@ -1,5 +1,7 @@
 # Regression qualification
 
+The original audit below records its findings at revision `1346117`. The subsequent member, naming and call-site review has its own source evidence and measurements. [Supplementary audit](supplement.md)
+
 The control was commit `edde6314fb0ef4d44145ea8949408f2150805fd9`. Initial runs used its clean checkout. Subsequent control runs used copies extracted from that commit. Candidate measurements use the reformed source. The host was an Apple M1 with 8 GiB RAM and Node 22.12.0. Timings below are milliseconds. Machine-readable results include all size and density combinations, repeated trials, deterministic counters and import comparisons. [Measurements](measurements.json)
 
 | Check | Observed result |
@@ -30,4 +32,8 @@ From the Chrysalis package, run `npm ci`, `npm run check`, `npm test`, `npm run 
 
 ## Glossary
 
-[Unicode scalar](../../ontology/glossary.md#term-unicode-scalar) · [UTF-16 code unit](../../ontology/glossary.md#term-utf16-unit) · [Bounded-work check](../../ontology/glossary.md#term-bounded-work) · [Correctness oracle](../../ontology/glossary.md#term-oracle) · [Repository revision](../../ontology/glossary.md#term-source-revision)
+- [Unicode scalar](../../ontology/glossary.md#term-unicode-scalar) — A Unicode code point other than a surrogate (U+D800–U+DFFF).
+- [UTF-16 code unit](../../ontology/glossary.md#term-utf16-unit) — The 16-bit unit used by JavaScript strings and DOM text offsets.
+- [Bounded-work check](../../ontology/glossary.md#term-bounded-work) — A check that measures the work caused by an operation as unrelated data grows.
+- [Correctness oracle](../../ontology/glossary.md#term-oracle) — An independent way to compute an expected result, such as applying scalar edits to a plain array.
+- [Repository revision](../../ontology/glossary.md#term-source-revision) — The Git commit defining the source tree under examination.
