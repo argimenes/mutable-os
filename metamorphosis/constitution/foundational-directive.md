@@ -885,3 +885,7 @@ It is to understand Mutable sufficiently well that its reconstruction can be del
 **Project Metamorphosis**
 
 *Preserve the identity. Transform the architecture.*
+
+## Glossary
+
+[Standoff property](../ontology/glossary.md#concept-standoff-property) · [Mutable](../ontology/glossary.md#term-mutable) · [Waypoint / Trail](../ontology/glossary.md#concept-waypoint) · [Standoff](../ontology/glossary.md#term-standoff) · [Character / Cell / SPAN](../ontology/glossary.md#concept-character) · [Anchor](../ontology/glossary.md#concept-anchor) · [IME composition](../ontology/glossary.md#term-ime) · [Model status](../ontology/glossary.md#term-model-status)

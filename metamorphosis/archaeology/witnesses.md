@@ -96,3 +96,7 @@ Each entry identifies the observed capability or limitation, its AC source group
 | <a id="w57"></a>[W57 · Ghost restoration and provenance](core-editor-lineage.md#w57) | [A113](reference-anchors/INDEX.md#a113) · [ED19](../specifications/core-editor-operations.md#ed19) |
 | <a id="w58"></a>[W58 · Specialist selection and admission](core-editor-lineage.md#w58) | [A114](reference-anchors/INDEX.md#a114) · [EI05](../specifications/core-editor-occurrences.md) |
 | <a id="w59"></a>[W59 · Cost of a related occurrence](core-editor-lineage.md#w59) | [A115](reference-anchors/INDEX.md#a115) · [ED01–19](../specifications/core-editor-operations.md) |
+
+## Glossary
+
+[Witness](../ontology/glossary.md#term-witness) · [Relationship](../ontology/glossary.md#concept-relationship) · [Surface / Face](../ontology/glossary.md#concept-surface) · [Folio](../ontology/glossary.md#term-folio) · [Admission](../ontology/glossary.md#term-admission) · [Registration](../ontology/glossary.md#term-registration) · [Source anchor](../ontology/glossary.md#term-source-anchor) · [Repository revision](../ontology/glossary.md#term-source-revision) · [IME composition](../ontology/glossary.md#term-ime) · [Model status](../ontology/glossary.md#term-model-status)

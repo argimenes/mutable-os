@@ -178,3 +178,7 @@ Cross-check the viewer's card arrangement against [Mutable collection operations
 | <a id="a113"></a>A113 · Ghost restoration and provenance | [commands.ts, line 214](../../../src/features/ghosts/commands.ts#L214) | [W57](../core-editor-lineage.md#w57) |
 | <a id="a114"></a>A114 · Specialist selection and admission | [controller.ts, line 85](../../../src/features/standoff-code-mirror/controller.ts#L85) | [W58](../core-editor-lineage.md#w58) |
 | <a id="a115"></a>A115 · Cost of a related occurrence | [SHARED_OCCURRENCE_PERFORMANCE_QUALIFICATION_REPORT.md, line 50](../../../SHARED_OCCURRENCE_PERFORMANCE_QUALIFICATION_REPORT.md) | [W59](../core-editor-lineage.md#w59) |
+
+## Glossary
+
+[Waypoint / Trail](../../ontology/glossary.md#concept-waypoint) · [Ghost](../../ontology/glossary.md#concept-ghost) · [Mutable](../../ontology/glossary.md#term-mutable) · [Registration](../../ontology/glossary.md#term-registration) · [Character / Cell / SPAN](../../ontology/glossary.md#concept-character) · [Source anchor](../../ontology/glossary.md#term-source-anchor) · [Repository revision](../../ontology/glossary.md#term-source-revision) · [Model status](../../ontology/glossary.md#term-model-status)

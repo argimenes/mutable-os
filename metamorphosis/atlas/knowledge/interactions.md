@@ -126,3 +126,7 @@ sequenceDiagram
 ### Historical research and extended CARDex work
 
 Compare two conflicting attributions, correct a single participant, or stage a cross-owner reconciliation in the proposed workbench. Trace how the available evidence qualifies a count or a point on a map before accepting it into a Dossier. [Workbench interactions](../../specifications/cardex-workbench.md#workbench) · [Historical query traces](research-instruments.md#queries)
+
+## Glossary
+
+[Entity / Mention](../../ontology/glossary.md#concept-entity) · [Claim / Claim Qualifier](../../ontology/glossary.md#concept-claim) · [Selection / caret](../../ontology/glossary.md#concept-selection) · [Command](../../ontology/glossary.md#term-command) · [Document](../../ontology/glossary.md#concept-document) · [Relationship](../../ontology/glossary.md#concept-relationship) · [Model status](../../ontology/glossary.md#term-model-status)

@@ -30,3 +30,7 @@
 | Desktop alternatives and extension | Textual, canvas and spatial presentations, application and block contribution points, registered modes and effects. [Textual parity ledger](../../docs/development/textual-workspace/TEXTUAL_FEATURE_PARITY.md) · [Extension guide](../../docs/development/EXTENSION_ARCHITECTURE.md) |
 
 These are evidenced entry points for later passes. They do not establish complete interaction parity or equal product maturity.
+
+## Glossary
+
+[Registration](../ontology/glossary.md#term-registration) · [Waypoint / Trail](../ontology/glossary.md#concept-waypoint) · [Vault / Cavern / Space](../ontology/glossary.md#concept-vault) · [Dossier](../ontology/glossary.md#concept-dossier) · [Flint](../ontology/glossary.md#term-flint) · [Folio](../ontology/glossary.md#term-folio) · [Model status](../ontology/glossary.md#term-model-status)

@@ -168,3 +168,7 @@ The nine PNGs and HTML gallery supply the recorded Dossier walkthrough. The ZIP 
 | [verification/foundational-data-structure-review.md](../verification/foundational-data-structure-review.md) | Acceptance or measurement evidence · Consolidated foundational data structure review | [EF02](extension-first-audit.md#ef02) · [EF06](extension-first-audit.md#ef06) · [EF13](extension-first-audit.md#ef13) · [EF16](extension-first-audit.md#ef16) |
 | [verification/knowledge-workloads.md](../verification/knowledge-workloads.md) | Acceptance or measurement evidence · Knowledge infrastructure and local-first responsiveness | [EF13](extension-first-audit.md#ef13) |
 | [verification/runtime-traces.md](../verification/runtime-traces.md) | Acceptance or measurement evidence · Phase IV trace index and verification cases | [EF06](extension-first-audit.md#ef06) |
+
+## Glossary
+
+[Witness](../ontology/glossary.md#term-witness) · [Dossier](../ontology/glossary.md#concept-dossier) · [Nexus](../ontology/glossary.md#term-nexus) · [Passport](../ontology/glossary.md#term-passport) · [Capability](../ontology/glossary.md#term-capability) · [Folio](../ontology/glossary.md#term-folio) · [Model status](../ontology/glossary.md#term-model-status)

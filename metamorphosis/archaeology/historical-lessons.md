@@ -16,3 +16,7 @@
 - The resident qualification records a 10,000-command differential against numeric ranges, including retained preimages, Unicode, duplicate IDs, points, undo branches and mount churn. This supplies a behavioural oracle independent of the timings. [Differential test](../../src/block-tree/resident-qualification.test.ts)
 
 None of these runs was repeated in Phase I. A future experiment must keep renderer, fixture density, visible peer count, machine and timing definition attached to each result. [Verification programme](../verification/evidence-plan.md)
+
+## Glossary
+
+[Character / Cell / SPAN](../ontology/glossary.md#concept-character) · [Correctness oracle](../ontology/glossary.md#term-oracle) · [Qualification](../ontology/glossary.md#term-qualification) · [Portal](../ontology/glossary.md#concept-portal) · [Position / Range](../ontology/glossary.md#concept-position) · [Command / Event](../ontology/glossary.md#concept-command) · [Model status](../ontology/glossary.md#term-model-status)

@@ -70,3 +70,7 @@ sequenceDiagram
 **TRANSITION.** Preserve the tested mount boundary and command remapping. Move feature-specific routing decisions behind explicit scoped offers only when precedence and cancellation tests cover them. Route Save by the active resource. A universal dispatcher that imports each application would reproduce the gateway's current coupling. [Review Q3](../../progress/open-questions.md#q3)
 
 **Passports** · [INPUT](../../ontology/entity-catalogue.md#input) · [SEL](../../ontology/entity-catalogue.md#sel) · [HOST](../../ontology/entity-catalogue.md#host)
+
+## Glossary
+
+[Command / Event](../../ontology/glossary.md#concept-command) · [Selection / caret](../../ontology/glossary.md#concept-selection) · [Surface / Face](../../ontology/glossary.md#concept-surface) · [Document](../../ontology/glossary.md#concept-document) · [Block](../../ontology/glossary.md#concept-block) · [Occurrence](../../ontology/glossary.md#term-occurrence) · [IME composition](../../ontology/glossary.md#term-ime) · [Model status](../../ontology/glossary.md#term-model-status)

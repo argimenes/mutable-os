@@ -71,3 +71,7 @@ Restore has an important asymmetry. It inserts text at a chosen boundary in the 
 **TRANSITION.** Preserve explicit retirement, reference resolution, atomic failure and full Undo. Decide which property types deserve durable correction, when a cross-block association has one logical identity, and how cloned definitions differ from copied mentions. [Question Q5](../../progress/open-questions.md#q5)
 
 **Passports** · [RANGE](../../ontology/entity-catalogue.md#range) · [TX](../../ontology/entity-catalogue.md#tx) · [PROP](../../ontology/entity-catalogue.md#prop)
+
+## Glossary
+
+[Ghost](../../ontology/glossary.md#concept-ghost) · [Selection / caret](../../ontology/glossary.md#concept-selection) · [Position / Range](../../ontology/glossary.md#concept-position) · [Endpoint affinity](../../ontology/glossary.md#term-affinity) · [Character / Cell / SPAN](../../ontology/glossary.md#concept-character) · [Anchor](../../ontology/glossary.md#concept-anchor) · [IME composition](../../ontology/glossary.md#term-ime) · [Model status](../../ontology/glossary.md#term-model-status)

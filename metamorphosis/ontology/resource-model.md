@@ -59,3 +59,7 @@ These are conceptual ownership and lifetime contracts. “Owner” identifies wh
 | REV · evidence of a resource state | Comparable within a declared target, lineage and scope. Several views may describe one revision. | Advances on accepted changes. A historical or saved generation may outlive a live session. | Detect an editor based on an older state. A font-load generation invalidates geometry but leaves text current. | [A38](../archaeology/reference-anchors/INDEX.md#a38) · revision scope and durable comparison |
 
 [Identity across operations](identity-lifecycle.md) · [Cell and coordinate detail](../specifications/text-materialisation.md) · [All Atlas entities](../atlas/INDEX.md)
+
+## Glossary
+
+[Placement / occurrence](glossary.md#concept-placement) · [Attachment](glossary.md#concept-attachment) · [Projection](glossary.md#concept-projection) · [Block](glossary.md#concept-block) · [Character / Cell / SPAN](glossary.md#concept-character) · [Folio](glossary.md#term-folio) · [Model status](glossary.md#term-model-status)

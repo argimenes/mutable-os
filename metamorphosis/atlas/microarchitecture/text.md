@@ -37,3 +37,7 @@ Take the text **A😀é** with decomposed final letter (U+0065 U+0301). Its fou
 **TRANSITION.** Preserve precise bidirectional correspondence between logical positions and mounted input. Retain reconstructible character objects. Investigate their correspondence to DOM separately. The historical model provides evidence for stable endpoints and geometric control. Compact admission and resident leases provide independent evidence that different lifetimes work. [Historical lessons](../../archaeology/historical-lessons.md)
 
 **Passports** · [TEXT](../../ontology/entity-catalogue.md#text) · [CELL](../../ontology/entity-catalogue.md#cell) · [SPAN](../../ontology/entity-catalogue.md#span) · [PROP](../../ontology/entity-catalogue.md#prop)
+
+## Glossary
+
+[Character / Cell / SPAN](../../ontology/glossary.md#concept-character) · [UTF-16 code unit](../../ontology/glossary.md#term-utf16-unit) · [Position / Range](../../ontology/glossary.md#concept-position) · [Vault / Cavern / Space](../../ontology/glossary.md#concept-vault) · [Flint](../../ontology/glossary.md#term-flint) · [Admission](../../ontology/glossary.md#term-admission) · [Model status](../../ontology/glossary.md#term-model-status)

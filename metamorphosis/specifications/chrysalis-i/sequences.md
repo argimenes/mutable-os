@@ -691,3 +691,7 @@ sequenceDiagram
 ```
 
 Confirm captured state token only after replacement. A stale token, busy writer or uncertain result leaves later work dirty and has an explicit recovery path.
+
+## Glossary
+
+[Content token](../../ontology/glossary.md#term-content-token) · [Viewport](../../ontology/glossary.md#term-viewport) · [Text splice](../../ontology/glossary.md#term-splice) · [Edge / Layer](../../ontology/glossary.md#concept-edge) · [Command](../../ontology/glossary.md#term-command) · [Document](../../ontology/glossary.md#concept-document) · [IME composition](../../ontology/glossary.md#term-ime) · [Model status](../../ontology/glossary.md#term-model-status) · [Ephemeral Property layer](../../ontology/glossary.md#term-property-layer)

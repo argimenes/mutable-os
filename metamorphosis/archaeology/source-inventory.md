@@ -14,3 +14,7 @@
 | Verification and fixtures | [Browser harnesses](../../scripts), [qualification sources](../../src/qualification), [recorded artifacts](../../artifacts), [tracked data](../../data) | Existing browser scenarios and test oracles can ground a specification. Data fixtures are evidence of wire shapes, not a normative schema. |
 
 The source-reference catalogue selects symbols where changing an assumption could affect persisted material, identity, access to user work or typing cost. The earlier [architecture overview](../../docs/architecture/OVERVIEW.md) is especially helpful for canonical records and projection. Read it alongside the later [Cell qualification](../../RESIDENT_CELL_BOUNDARY_QUALIFICATION_REPORT.md) and [application lifecycle report](../../MUTABLE_APPLICATION_INDEPENDENCE_AND_LIFECYCLE_REPORT.md).
+
+## Glossary
+
+[Character / Cell / SPAN](../ontology/glossary.md#concept-character) · [Qualification](../ontology/glossary.md#term-qualification) · [Registration](../ontology/glossary.md#term-registration) · [Flint](../ontology/glossary.md#term-flint) · [Standoff](../ontology/glossary.md#term-standoff) · [Block](../ontology/glossary.md#concept-block)

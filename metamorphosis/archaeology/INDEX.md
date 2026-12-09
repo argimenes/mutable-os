@@ -21,3 +21,7 @@
 “Observed” means a source path or an existing recorded run supports the claim. This survey did not exercise the application, qualify hardware or inspect every feature flag combination. A missing launcher entry establishes a fact about that catalogue only.
 
 **Dossier investigation.** [Observed Atlas interactions and captures](../atlas/dossier/atlas-witness.md) · [Viewer and cross-repository witnesses](witnesses.md#w37).
+
+## Glossary
+
+[Witness](../ontology/glossary.md#term-witness) · [Relationship](../ontology/glossary.md#concept-relationship) · [Portal](../ontology/glossary.md#concept-portal) · [Dossier](../ontology/glossary.md#concept-dossier) · [Qualification](../ontology/glossary.md#term-qualification) · [Source anchor](../ontology/glossary.md#term-source-anchor) · [Repository revision](../ontology/glossary.md#term-source-revision)

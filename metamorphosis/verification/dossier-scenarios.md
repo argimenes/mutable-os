@@ -37,3 +37,7 @@ scenarios:
 | [AV05 · Board](../atlas/dossier/atlas-witness.md#board) | Separate curated membership, published placement and private arrangement. | DV01, DV02, DV07 |
 | [AV06 · Source inspection](../atlas/dossier/atlas-witness.md#source) and [AV07 · Markdown contracts](../atlas/dossier/atlas-witness.md) | Preserve source proof, declarative input and per-occurrence reading state. | DV02, DV04, DV08 |
 | [AC W29–30](../archaeology/academic-codex-sources.md#w29) and [current operations](../specifications/semantic-operations.md) | A counted coordinate and a dated assertion carry distinct scope, grain and evidence. | DV03, DV04 |
+
+## Glossary
+
+[Witness](../ontology/glossary.md#term-witness) · [Dossier](../ontology/glossary.md#concept-dossier) · [Claim / Claim Qualifier](../ontology/glossary.md#concept-claim) · [Selection / caret](../ontology/glossary.md#concept-selection) · [Vault / Cavern / Space](../ontology/glossary.md#concept-vault) · [Placement / occurrence](../ontology/glossary.md#concept-placement) · [Model status](../ontology/glossary.md#term-model-status)

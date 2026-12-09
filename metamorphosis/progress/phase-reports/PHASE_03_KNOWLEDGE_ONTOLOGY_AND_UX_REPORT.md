@@ -97,3 +97,7 @@ Historical Gloss qualification recorded zero repository snapshots, unrelated pro
 **Evidence boundary.** Current code, SQL migrations and tests establish the traced paths at the stated revision. Historical forms and migration plans supply design history with uneven implementation coverage. The sampled vault and qualification fixtures cannot establish universal data or performance characteristics. An unverified workflow is recorded at the last demonstrated boundary. [Source catalogue](../../archaeology/reference-anchors/INDEX.md#a56)
 
 **Proposed Phase IV.** Study desktop and window lifetimes, application activation and input ownership. Use the transition from a source editor into Scry or Pivot and back as a witness for focus, pending commands, stale responses and retained sessions. Include native text, CodeMirror, keyboard access and IME. Phase III ends here for human architectural review. [Revised programme](../investigation-programme.md)
+
+## Glossary
+
+[Trait](../../ontology/glossary.md#concept-trait) · [Claim / Claim Qualifier](../../ontology/glossary.md#concept-claim) · [Document](../../ontology/glossary.md#concept-document) · [Waypoint / Trail](../../ontology/glossary.md#concept-waypoint) · [Entity / Mention](../../ontology/glossary.md#concept-entity) · [Vault / Cavern / Space](../../ontology/glossary.md#concept-vault) · [Model status](../../ontology/glossary.md#term-model-status)

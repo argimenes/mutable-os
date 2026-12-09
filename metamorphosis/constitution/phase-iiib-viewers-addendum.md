@@ -198,3 +198,7 @@ Do not modify either repository.
 Do not commence implementation.
 
 The objective is to recover not merely how Codex stored knowledge, but how it enabled researchers to interrogate, transform and experience that knowledge.
+
+## Glossary
+
+[Projection](../ontology/glossary.md#concept-projection) · [Dossier](../ontology/glossary.md#concept-dossier) · [Relationship](../ontology/glossary.md#concept-relationship) · [Standoff property](../ontology/glossary.md#concept-standoff-property) · [Entity / Mention](../ontology/glossary.md#concept-entity) · [Annotation or analysis layer](../ontology/glossary.md#term-analysis-layer)

@@ -73,3 +73,7 @@ Read across the two tables using the same **EF** identifier. The first records c
 | [RT06 · Accept an agent proposal](../verification/requirements-readiness.md#rt06) | [EF14](#ef14) |
 | [RT07 · Introduce a native text type](../verification/requirements-readiness.md#rt07) | [EF04](#ef04) |
 | [RT08 · Introduce a plate into an existing Figure](../verification/requirements-readiness.md#rt08) | [EF05](#ef05) · [EF14](#ef14) · [EF15](#ef15) |
+
+## Glossary
+
+[Nexus](../ontology/glossary.md#term-nexus) · [Text splice](../ontology/glossary.md#term-splice) · [Admission](../ontology/glossary.md#term-admission) · [Placement / occurrence](../ontology/glossary.md#concept-placement) · [Container](../ontology/glossary.md#concept-container) · [Capability / permission](../ontology/glossary.md#concept-capability) · [IME composition](../ontology/glossary.md#term-ime) · [Model status](../ontology/glossary.md#term-model-status)

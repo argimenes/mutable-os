@@ -1329,3 +1329,7 @@ We are reconstructing an environment in which textual, semantic, spatial and mat
 **Project Metamorphosis**
 
 *Preserve the identity. Transform the architecture.*
+
+## Glossary
+
+[Trait](../ontology/glossary.md#concept-trait) · [Waypoint / Trail](../ontology/glossary.md#concept-waypoint) · [Relationship](../ontology/glossary.md#concept-relationship) · [Entity / Mention](../ontology/glossary.md#concept-entity) · [Claim / Claim Qualifier](../ontology/glossary.md#concept-claim) · [Mutable](../ontology/glossary.md#term-mutable)

@@ -94,3 +94,7 @@
 | E2 / E3 | SDK owns local focus, popup, composition and selection. Accepted source edits use canonical authority. Release popup affiliation and SDK view at unmount. [W17](../archaeology/witnesses.md#w17) |
 | N1 / N2 | Current Claim inspector displays evidence; source reference owns recorded hash, coordinate and extent. Read-only inspection leaves both resources intact. [W19](../archaeology/witnesses.md#w19) |
 | N3 / N4 | Proposed C03 resolves source proof independent of host; a verified current occurrence owns temporary highlight. CARDex Mentions navigation exists. Direct navigation from an evidence row is an open handoff. Stale proof remains inspectable. [Navigation contract](../specifications/resource-addressability.md) |
+
+## Glossary
+
+[Surface / Face](../ontology/glossary.md#concept-surface) · [Entity / Mention](../ontology/glossary.md#concept-entity) · [Command](../ontology/glossary.md#term-command) · [Placement / occurrence](../ontology/glossary.md#concept-placement) · [Capability](../ontology/glossary.md#term-capability) · [Claim / Claim Qualifier](../ontology/glossary.md#concept-claim) · [Model status](../ontology/glossary.md#term-model-status)

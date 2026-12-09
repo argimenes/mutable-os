@@ -23,3 +23,7 @@ A developer adding a hyperlink extension action should be able to describe its t
 ## Adding a Block composition
 
 Astra can contribute a relation kind, an acceptor’s slots, a participant’s role declaration and an owner command. The descriptor names the form, capability or exact type, ordering, bounds, counterpart restrictions and facts that admission depends on. A domain invariant can qualify the staged result when checking each role independently would be insufficient. The contribution supplies preservation and withdrawal fixtures for its supported native or exchange format. A structurally compatible participant can use the same command from contextual insertion, a drop, a slash command or an accepted AI proposal. Input code supplies the intended operation and target. The owner checks current revisions and permission. Read or discover the descriptor without activating a renderer. [Worked Figure extension](relational-contracts.md#exercise) · [Consumer contracts](relational-contracts.md#admission)
+
+## Glossary
+
+[Command](../ontology/glossary.md#term-command) · [Registration](../ontology/glossary.md#term-registration) · [Capability / permission](../ontology/glossary.md#concept-capability) · [Block](../ontology/glossary.md#concept-block) · [Placement / occurrence](../ontology/glossary.md#concept-placement) · [Position / Range](../ontology/glossary.md#concept-position) · [IME composition](../ontology/glossary.md#term-ime) · [Model status](../ontology/glossary.md#term-model-status)

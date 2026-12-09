@@ -89,3 +89,7 @@ The Workspace owns authored WIN and Application configuration Blocks. APP remain
 **Refinement.** Distinguish authoritative residency, materialisation of a working representation and attachment to a surface. An enclosing presentation can retain compatible geometry after releasing a subordinate mount. Durable Standoff records live at DOC; one or more independently anchored segments target its Text Blocks. Session/client layers have separate leases and expiry. [Types and lifetimes](../specifications/chrysalis-i/types.md)
 
 **CI-F33 · transient host.** DOC can own TEXT and its Standoff records for the lifetime of a form. The form binds OCC and INPUT directly and grants each service a scoped lease. Releasing the host retires its private DOC independently of desktop or storage lifetimes. [SemanticInput](../specifications/chrysalis-i/semantic-input.md)
+
+## Glossary
+
+[Surface / Face](glossary.md#concept-surface) · [Command / Event](glossary.md#concept-command) · [Placement / occurrence](glossary.md#concept-placement) · [Admission](glossary.md#term-admission) · [Registration](glossary.md#term-registration) · [Projection](glossary.md#concept-projection) · [Model status](glossary.md#term-model-status)

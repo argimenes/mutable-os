@@ -10,3 +10,7 @@
 These are constraints for eventual engineering. The original Speedy geometry pass is a design reference. The current renderer has a different measurement path. [Repository conventions](../../AGENTS.md) · [Geometry investigation](../atlas/microarchitecture/rendering.md)
 
 Apply the [Human Legibility Engineering Standard](human-legibility.md) to implementation, extensions, experiments and qualification code. Keep rationale at the decision site and verify its claimed invariants.
+
+## Glossary
+
+[Document](../ontology/glossary.md#concept-document) · [Selection / caret](../ontology/glossary.md#concept-selection) · [Vault / Cavern / Space](../ontology/glossary.md#concept-vault) · [Occurrence](../ontology/glossary.md#term-occurrence) · [Mutable](../ontology/glossary.md#term-mutable) · [Command](../ontology/glossary.md#term-command)

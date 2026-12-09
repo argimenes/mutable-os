@@ -181,3 +181,7 @@ The entries below act as a reverse index: follow an AC file to its proposition, 
 [Academic administration](academic-admin-slices.md) · [Research instruments](../atlas/knowledge/research-instruments.md) · [CARDex comparison](../specifications/cardex-workbench.md) · [Phase V editor leads](academic-speedy.md)
 
 [Source reference index](reference-anchors/INDEX.md) · [Architectural Witness index](witnesses.md)
+
+## Glossary
+
+[Trait](../ontology/glossary.md#concept-trait) · [Witness](../ontology/glossary.md#term-witness) · [Claim / Claim Qualifier](../ontology/glossary.md#concept-claim) · [Mutable](../ontology/glossary.md#term-mutable) · [Position / Range](../ontology/glossary.md#concept-position) · [Edge / Layer](../ontology/glossary.md#concept-edge) · [Model status](../ontology/glossary.md#term-model-status)

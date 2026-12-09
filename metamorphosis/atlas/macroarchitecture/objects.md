@@ -26,3 +26,7 @@ A saved mention is evidence that a reference occurred at a source location at a 
 **TO-BE.** A navigation request should identify the resource, the authored target and any preferred occurrence. Resolve the current range only when a consumer previews or navigates. Surface missing, ambiguous or stale targets. **TRANSITION.** Preserve unknown fields and distinguish copying content with fresh local identities from displaying another reference. The [glossary](../../ontology/glossary.md) records the competing uses of “Edge” and “Cell”.
 
 **Passports** · [PLACE](../../ontology/entity-catalogue.md#place) · [ENTITY](../../ontology/entity-catalogue.md#entity) · [CLAIM](../../ontology/entity-catalogue.md#claim)
+
+## Glossary
+
+[Placement / occurrence](../../ontology/glossary.md#concept-placement) · [Document](../../ontology/glossary.md#concept-document) · [Entity / Mention](../../ontology/glossary.md#concept-entity) · [Claim / Claim Qualifier](../../ontology/glossary.md#concept-claim) · [Block](../../ontology/glossary.md#concept-block) · [Attachment](../../ontology/glossary.md#concept-attachment) · [Model status](../../ontology/glossary.md#term-model-status)

@@ -113,3 +113,7 @@ A tag service may select a lozenge as a unit and submit a registered removal of 
 ## Qualification and open decisions
 
 CX17 specifies the future standalone form, service portability test and twenty-field workload. Use the same engine and registered Text Block as the full editor for all six configurations. Decide tag navigation with keyboard and assistive-technology trials. Compare compact mount and service costs before choosing eager capabilities or memory budgets. Qualify controlled-value reconciliation under IME, including whether to defer or explicitly cancel an active composition on authoritative external replacement. Implementation and qualification are deferred from Chrysalis I.1. [Experiment](experiments.md#cx17) · [Question register](../../progress/open-questions.md#q55)
+
+## Glossary
+
+[Attachment](../../ontology/glossary.md#concept-attachment) · [Managed Text Range / Text Layer](../../ontology/glossary.md#concept-text-layer) · [Command](../../ontology/glossary.md#term-command) · [Standoff](../../ontology/glossary.md#term-standoff) · [Surface / Face](../../ontology/glossary.md#concept-surface) · [Selection / caret](../../ontology/glossary.md#concept-selection) · [SemanticInput](../../ontology/glossary.md#term-semantic-input) · [IME composition](../../ontology/glossary.md#term-ime) · [Model status](../../ontology/glossary.md#term-model-status) · [Ephemeral Property layer](../../ontology/glossary.md#term-property-layer)

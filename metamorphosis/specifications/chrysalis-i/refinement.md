@@ -59,3 +59,7 @@ baseline: cffd8e260f81637e80ba53f175b9b6f5ef6727b7
 - **Readiness.** The contracts define a first construction increment and falsifiable gates. A usable visible editing path can precede advanced indexes, a full interaction framework or any cloud adapter. Correctness, responsiveness and million-character resource bounds remain qualification obligations. Construction awaits human authorisation. [Roadmap](roadmap.md)
 
 **Available experimental evidence.** The Atlas links two executable earlier Mutable prototypes with disposable sample data. One exposes a compact Document across two occurrence-local Cell sequences and retained Undo. The other exposes historical endpoint maintenance and counters. Neither claims conformance to the refined persistence, multi-segment or virtualisation contracts. [Try the prototypes](../../../atlas-viewer/prototypes/chrysalis.html)
+
+## Glossary
+
+[Viewport](../../ontology/glossary.md#term-viewport) · [Correctness oracle](../../ontology/glossary.md#term-oracle) · [Transaction](../../ontology/glossary.md#concept-transaction) · [Block](../../ontology/glossary.md#concept-block) · [Text coordinates](../../ontology/glossary.md#term-coordinates) · [Ephemeral Property layer](../../ontology/glossary.md#term-property-layer) · [Model status](../../ontology/glossary.md#term-model-status)

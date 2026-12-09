@@ -39,3 +39,7 @@ Parent [PROP](../../ontology/entity-catalogue.md#prop). [DIR-001](../../constitu
 | RETIRE · property lifecycle and Ghost provenance | [Retirement and restoration](mutation.md) | Distinguish exact Undo from a new restored historical fragment. |
 
 [Parent Atlas](../INDEX.md) · [Domain and operation coverage](../../progress/entity-coverage.md#text)
+
+## Glossary
+
+[Witness](../../ontology/glossary.md#term-witness) · [Ghost](../../ontology/glossary.md#concept-ghost) · [Endpoint affinity](../../ontology/glossary.md#term-affinity) · [Position / Range](../../ontology/glossary.md#concept-position) · [Passport](../../ontology/glossary.md#term-passport) · [Block](../../ontology/glossary.md#concept-block) · [Model status](../../ontology/glossary.md#term-model-status)

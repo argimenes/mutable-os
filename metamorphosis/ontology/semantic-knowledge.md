@@ -118,3 +118,7 @@ flowchart LR
 The historical Agent, attributed Trait, MetaRelation, Statement and observation each map differently to the present ontology. Claim-specific participation can carry a role, a temporal qualifier can preserve a literal, and an evidence incidence can support two competing assertions. Retain those distinctions when interpreting historical graph labels or simplifying a schema. Historical and current writers differ in how they validate and identify child incidences. [Concept-by-concept comparison](../archaeology/academic-admin-slices.md) · [Capability matrix](../specifications/cardex-workbench.md#matrix)
 
 A researcher can also author a question. A named query (SQUERY), an evaluation (SRESULT), its presentation mapping (SPROJECTION) and the hosted viewer (SVIEWER) are proposed roles with independent lifetimes. A captured answer can remain attributable after the definition changes. OP16 evaluates a query, OP17 aggregates records, OP19 projects results and OP12 attaches reviewed evidence to a Claim. [Query and result passports](../atlas/knowledge/research-instruments.md#projection) · [Operations](../specifications/semantic-operations.md)
+
+## Glossary
+
+[Trait](glossary.md#concept-trait) · [Claim / Claim Qualifier](glossary.md#concept-claim) · [Passport](glossary.md#term-passport) · [Entity / Mention](glossary.md#concept-entity) · [Relationship](glossary.md#concept-relationship) · [Witness](glossary.md#term-witness) · [Model status](glossary.md#term-model-status)

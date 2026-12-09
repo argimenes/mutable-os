@@ -57,3 +57,7 @@ All work used static source. AC identifies the supplied ZIP extract without a Gi
 The review decisions concern when to reify a relationship, what makes a captured answer citable, how a visual mark discloses its unit and source, who can approve a multi-owner reconciliation, and how generated linguistic evidence survives a changed analysis. The hosting decision is whether a particular use needs a live result, durable snapshot or both. These decisions determine which operations and evidence the future workbench must preserve. [Six decision cases](../open-questions.md#q29)
 
 **Documentation checks.** All 67 entries in the AC source catalogue matched their local file, line location, symbol or file entry, and recorded digest. The two archived directives matched the supplied files byte for byte. All 71 Markdown documents were reachable from the project README, all 2,322 local links and their Markdown targets resolved, and all 85 Mermaid diagrams rendered. These checks cover the documentation and its references.
+
+## Glossary
+
+[Trait](../../ontology/glossary.md#concept-trait) · [Capability](../../ontology/glossary.md#term-capability) · [Claim / Claim Qualifier](../../ontology/glossary.md#concept-claim) · [Dossier](../../ontology/glossary.md#concept-dossier) · [Edge / Layer](../../ontology/glossary.md#concept-edge) · [Entity / Mention](../../ontology/glossary.md#concept-entity)

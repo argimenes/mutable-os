@@ -91,3 +91,7 @@ The workflow test creates a temporary Vault. The five-page comparison driver rea
 ## Limits and next steps
 
 Direct spatial typing, automatic pagination, full concertina, cross-Cavern export packaging and live RAG evidence adjudication remain deferred. Word-aware continuation breaks choose nearby legal boundaries and preserve the remaining graphemes in the final frame. A newly inserted logical block without a frame is reported in the reader and available in Flint. Arbitrary layout edits can still need human assignment of frames. A useful next import milestone is a human-labelled sample of footnotes, tables, vector figures and line-end hyphens across unfamiliar publishers. The next integration milestone is an ordinary desktop Open-in-Folio action that supplies the existing Vault and entity services to this reader.
+
+## Glossary
+
+[Folio](metamorphosis/ontology/glossary.md#term-folio) · [Authored publication](metamorphosis/ontology/glossary.md#term-folio-publication) · [Vault / Cavern / Space](metamorphosis/ontology/glossary.md#concept-vault) · [Entity / Mention](metamorphosis/ontology/glossary.md#concept-entity) · [Flint](metamorphosis/ontology/glossary.md#term-flint) · [Qualification](metamorphosis/ontology/glossary.md#term-qualification) · [Folio Leaf](metamorphosis/ontology/glossary.md#term-folio-leaf)

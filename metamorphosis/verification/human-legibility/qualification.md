@@ -90,3 +90,7 @@ node --experimental-strip-types qualification/i1c/walkthroughs.mjs
 Use `npm test` and `npm run test:browser` from `atlas-viewer`. From the repository root, use `node --test experiments/folio/iii/ranges.test.mjs` and `node_modules/.bin/vitest run src/features/folio/threads.test.ts`. For the Flint control, set `BENCHMARK_TYPING_SAMPLES=12`, `BENCHMARK_SKIP_CPU_PROFILE=1`, `BENCHMARK_SKIP_SCREENSHOT=1` and a disposable `BENCHMARK_OUTPUT` before running `node scripts/benchmark-flint-typing-browser.mjs`.
 
 Run Folio's browser and typing drivers in a disposable copy with the same sources, dependencies, corpus and generated inputs. The historical drivers write into their edition's evidence directory. Keep source files under the Vite root. Symlinking the source tree caused a worker allow-list refusal in an initial baseline run and symlinking the root HTML broke Vite's HTML proxy. Both were corrected in the fixture.
+
+## Glossary
+
+[Qualification](../../ontology/glossary.md#term-qualification) · [Folio](../../ontology/glossary.md#term-folio) · [Unicode scalar](../../ontology/glossary.md#term-unicode-scalar) · [Flint](../../ontology/glossary.md#term-flint) · [Directory](../../ontology/glossary.md#term-directory) · [Correctness oracle](../../ontology/glossary.md#term-oracle)

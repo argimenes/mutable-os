@@ -149,3 +149,7 @@ node experiments/folio/typing.mjs
 **The estimate is 6–10 person-weeks**, assuming one engineer familiar with native admission and Flint, access to scholarly reviewers, and reuse of managed assets and existing annotation services. Desktop publishing, historical OCR, exact math reconstruction and PDF export would require separate estimates.
 
 **Recommendation.** Proceed with the mapping and review experiment first. Promote a production import only after a reviewer can trace and correct the demonstrated hyphen, false-table and missing-figure cases on held-out publications, and a dense source map passes the editor's bounded-work checks. The native document and shared annotation model have earned that next experiment. Automatic reconstruction of publication-quality layouts remains unqualified.
+
+## Glossary
+
+[Folio](metamorphosis/ontology/glossary.md#term-folio) · [Standoff](metamorphosis/ontology/glossary.md#term-standoff) · [Flint](metamorphosis/ontology/glossary.md#term-flint) · [Authored publication](metamorphosis/ontology/glossary.md#term-folio-publication) · [Facsimile](metamorphosis/ontology/glossary.md#term-facsimile) · [Viewport](metamorphosis/ontology/glossary.md#term-viewport) · [IME composition](metamorphosis/ontology/glossary.md#term-ime)

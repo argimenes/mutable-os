@@ -55,3 +55,7 @@ Accessibility needs real keyboard, assistive technology and IME traces before an
 **CI-F31/F32 · contract only.** EXT/TEXT/OCC/GEOM now distinguish native text shaping, coexisting augmentations and ordered glyph substitution; the existing Standoff Layer port also admits region patches of typed token ranges. [SDK contracts](../specifications/chrysalis-i/sdk.md#glyph-substitution) · [CX15/CX16](../specifications/chrysalis-i/experiments.md) · [Q54](open-questions.md#q54).
 
 **CI-F33 · contract only.** DOC/TEXT/OCC/INPUT/EXT support an independently hosted compact editor. Qualification covers private ownership, annotation admission, service portability, value extraction, accessible input and disposal across twenty fields. [Assessment](../specifications/chrysalis-i/semantic-input.md) · [CX17](../specifications/chrysalis-i/experiments.md#cx17) · [Q55](open-questions.md#q55)
+
+## Glossary
+
+[Qualification](../ontology/glossary.md#term-qualification) · [Position / Range](../ontology/glossary.md#concept-position) · [Text splice](../ontology/glossary.md#term-splice) · [Capability](../ontology/glossary.md#term-capability) · [Dossier](../ontology/glossary.md#concept-dossier) · [Character / Cell / SPAN](../ontology/glossary.md#concept-character) · [IME composition](../ontology/glossary.md#term-ime) · [Model status](../ontology/glossary.md#term-model-status)

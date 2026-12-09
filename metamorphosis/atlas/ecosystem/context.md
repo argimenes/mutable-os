@@ -42,3 +42,7 @@ flowchart TD
 Transactions and verification cross the branches. The source of truth for an authoring operation belongs with the object it edits. Use the [desktop map](../macroarchitecture/desktop.md) for the entry point, [input map](../macroarchitecture/input.md) for command ownership and [mutation map](../microarchitecture/mutation.md) for the commit.
 
 **Passports** · [OS](../../ontology/entity-catalogue.md#os) · [DOC](../../ontology/entity-catalogue.md#doc) · [STORE](../../ontology/entity-catalogue.md#store)
+
+## Glossary
+
+[Mutable](../../ontology/glossary.md#term-mutable) · [Vault / Cavern / Space](../../ontology/glossary.md#concept-vault) · [Passport](../../ontology/glossary.md#term-passport) · [Document](../../ontology/glossary.md#concept-document) · [Entity / Mention](../../ontology/glossary.md#concept-entity) · [Transaction](../../ontology/glossary.md#concept-transaction) · [Model status](../../ontology/glossary.md#term-model-status)

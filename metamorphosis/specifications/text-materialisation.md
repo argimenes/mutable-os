@@ -72,3 +72,7 @@ Begin each case independently with **abcde** and ordinary annotation **bcd**. Na
 | Serialise and reconstruct | Resolve live bounds at the captured revision, encode the type, flags, target and metadata, release and read back. | Verify text, covered characters, affinity, meaning and revision. Object equality after reopen has no role. |
 
 An empty paragraph admits a gap but has no character Cell to point to. Before/after sentinels or gap anchors are possible resident representations. Legacy Ghost points can carry an end one less than start. Preserve that distinction at the format boundary; choose the internal convention separately. Test full consumption, duplicate IDs, two coincident properties, unknown fields and a split/merge across ownership boundaries before choosing a range codec. [Numeric rules and examples](../atlas/microarchitecture/mutation.md) · [Resident ownership and survivor scan](../archaeology/reference-anchors/INDEX.md#a39) · [Two-occurrence contract](block-synchronisation.md#scenario-b)
+
+## Glossary
+
+[UTF-16 code unit](../ontology/glossary.md#term-utf16-unit) · [Character / Cell / SPAN](../ontology/glossary.md#concept-character) · [Endpoint affinity](../ontology/glossary.md#term-affinity) · [Position / Range](../ontology/glossary.md#concept-position) · [Text coordinates](../ontology/glossary.md#term-coordinates) · [Block](../ontology/glossary.md#concept-block) · [Model status](../ontology/glossary.md#term-model-status)

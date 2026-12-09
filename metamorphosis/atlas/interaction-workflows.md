@@ -120,3 +120,7 @@ sequenceDiagram
 ```
 
 For accepted Document edits, preserve Document history and manual Save. For canonical knowledge, use current revision and operation receipt. Detailed multi-operation Undo, revocation races and authorisation of autonomous changes require human review. [Earlier collaboration decision](../decisions/register.md#adr-005)
+
+## Glossary
+
+[Witness](../ontology/glossary.md#term-witness) · [Command](../ontology/glossary.md#term-command) · [Entity / Mention](../ontology/glossary.md#concept-entity) · [Placement / occurrence](../ontology/glossary.md#concept-placement) · [Claim / Claim Qualifier](../ontology/glossary.md#concept-claim) · [Document](../ontology/glossary.md#concept-document) · [Model status](../ontology/glossary.md#term-model-status)

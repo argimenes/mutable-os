@@ -34,3 +34,7 @@ flowchart LR
 ```
 
 **Review witness.** A reader cites the verso of a Spread. Flip it, transclude it elsewhere, then copy its Leaf and retire the original passage. Which interactions should still navigate to the original? A flip and an extra placement leave the target intact. A copy adds another potential source. Retirement changes availability. Identical visible words alone cannot decide which source the reader cited. [Material Grammar](../specifications/material-grammar.md) · [Source authority](../specifications/text-graph-authority.md)
+
+## Glossary
+
+[Ghost](../ontology/glossary.md#concept-ghost) · [Placement / occurrence](../ontology/glossary.md#concept-placement) · [Passport](../ontology/glossary.md#term-passport) · [Entity / Mention](../ontology/glossary.md#concept-entity) · [Block](../ontology/glossary.md#concept-block) · [Claim / Claim Qualifier](../ontology/glossary.md#concept-claim) · [Model status](../ontology/glossary.md#term-model-status)

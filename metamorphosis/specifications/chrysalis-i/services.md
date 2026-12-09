@@ -174,3 +174,7 @@ ViewportDemand expresses need, including active input pins. Each participating B
 ## I1-C host experiment
 
 A renderer registers its Standoff style independently of semantic type registration. A native Text occurrence snapshots available styles at mount and owns its DOM, selection and highlight handles. SolidJS can own a containing component, subscribe to committed owner metadata, dispatch through the SDK and release the mount through component cleanup. [Experiment and proposed lifecycle contract](../../chrysalis-i/CONSOLIDATION.md)
+
+## Glossary
+
+[Owner revision](../../ontology/glossary.md#term-revision) · [Registration](../../ontology/glossary.md#term-registration) · [Surface / Face](../../ontology/glossary.md#concept-surface) · [Augmented interval tree](../../ontology/glossary.md#term-interval-tree) · [Block](../../ontology/glossary.md#concept-block) · [Command](../../ontology/glossary.md#term-command) · [Model status](../../ontology/glossary.md#term-model-status)

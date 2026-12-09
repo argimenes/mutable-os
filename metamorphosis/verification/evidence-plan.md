@@ -52,3 +52,7 @@ Scope is ordinary committed typing. The control arrow denotes a measurement grou
 | Irrelevant scale | Increase unrelated files, graph entities, open Documents, windows and Explorer rows with fixed affected material. | Count repository-wide planning, validation, snapshots, persistence, vault discovery, service traffic, subscriptions invoked and unrelated UI reads/writes. Equal output with increased unrelated visits fails locality. |
 
 Use paired real Flint runs for native input, plus tests at each alternative renderer's normal entry point. Report cold admission, steady typing, visible delivery, eviction and recovery separately. Count global callbacks that inspect and decline work as well as visible DOM updates. Record failures of coherence alongside cost. Budget thresholds, permitted search staleness and the lifetime of a dormant materialisation require human review. [Candidate change semantics](../specifications/block-synchronisation.md#change)
+
+## Glossary
+
+[Correctness oracle](../ontology/glossary.md#term-oracle) · [Portal](../ontology/glossary.md#concept-portal) · [Character / Cell / SPAN](../ontology/glossary.md#concept-character) · [Position / Range](../ontology/glossary.md#concept-position) · [Text splice](../ontology/glossary.md#term-splice) · [Flint](../ontology/glossary.md#term-flint) · [IME composition](../ontology/glossary.md#term-ime) · [Model status](../ontology/glossary.md#term-model-status)

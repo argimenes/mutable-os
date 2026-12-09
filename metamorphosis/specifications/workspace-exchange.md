@@ -93,3 +93,7 @@ sequenceDiagram
 An agent suggesting a change to revision 8 cannot apply it blindly after the user edits revision 9. Reacquire the passage and show the revised proposal. Record proposal origin, source context, human acceptance or delegated authority and authored result. Document changes follow Document Undo/Redo and manual Save. A canonical semantic change follows its own audited recovery path. A declined suggestion has no authored effect. An unavailable provider leaves local editing and knowledge operations available. No live peer protocol is required by this scenario.
 
 For a worked exchange between a human researcher, an AI participant and a recipient curator, see the [DCP contribution and acceptance contract](dialectic-collaboration.md).
+
+## Glossary
+
+[Waypoint / Trail](../ontology/glossary.md#concept-waypoint) · [Facsimile](../ontology/glossary.md#term-facsimile) · [Claim / Claim Qualifier](../ontology/glossary.md#concept-claim) · [Selection / caret](../ontology/glossary.md#concept-selection) · [Dossier](../ontology/glossary.md#concept-dossier) · [Placement / occurrence](../ontology/glossary.md#concept-placement) · [Model status](../ontology/glossary.md#term-model-status)

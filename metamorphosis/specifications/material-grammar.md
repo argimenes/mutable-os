@@ -23,3 +23,7 @@ Consider removing a sheet from a Stack, removing a Leaf from a Spread, and remov
 ### Which relationships must a material preserve?
 
 In a Spread, verso and recto express named structural roles. In a Stack, ordered placement determines current adjacency. In marginalia, a note can retain its authored passage association after its placement moves. The proposed grammar records which of these facts are owned, referenced or derived. An operation that reorders members recomputes adjacency from the new order and preserves unrelated authored commentary. A Dossier records the instrument’s source binding and result grain while the source owner controls its material. An Envelope profile must state whether each enclosure is owned, captured or linked before dispatch, copy or removal has a predictable meaning. [Material-by-material contracts](relational-contracts.md#examples)
+
+## Glossary
+
+[Ghost](../ontology/glossary.md#concept-ghost) · [Waypoint / Trail](../ontology/glossary.md#concept-waypoint) · [Anchor](../ontology/glossary.md#concept-anchor) · [Placement / occurrence](../ontology/glossary.md#concept-placement) · [Dossier](../ontology/glossary.md#concept-dossier) · [Vault / Cavern / Space](../ontology/glossary.md#concept-vault) · [Model status](../ontology/glossary.md#term-model-status)

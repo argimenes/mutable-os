@@ -423,3 +423,7 @@ Baseline paths are repository-relative. The qualification report identifies the 
 | `metamorphosis/verification/human-legibility/deferred.md` | Evidence and proposed verification for unresolved findings | Added during audit | Introduced for the HLA | Preserve the distinction between reproduced defects and open questions. | Cross-checked against local run outputs and baseline inventory. | Refactored · new audit file | — |
 | `metamorphosis/verification/human-legibility/ledger.md` | Per-file initial assessment and disposition | Added during audit | Introduced for the HLA | Represent each baseline and audit-added file once. | Cross-checked against local run outputs and baseline inventory. | Refactored · new audit file | — |
 | `metamorphosis/verification/human-legibility/measurements.json` | Machine-readable HLA qualification outputs | Added during audit | Introduced for the HLA | Preserve harness measurements, comparison labels and revision grouping. | Cross-checked against local run outputs and baseline inventory. | Excluded · generated evidence | — |
+
+## Glossary
+
+[Audit ledger](../../ontology/glossary.md#term-ledger) · [Folio](../../ontology/glossary.md#term-folio) · [Unicode scalar](../../ontology/glossary.md#term-unicode-scalar) · [Directory](../../ontology/glossary.md#term-directory) · [Qualification](../../ontology/glossary.md#term-qualification) · [Publication](../../ontology/glossary.md#term-publication) · [IME composition](../../ontology/glossary.md#term-ime) · [Model status](../../ontology/glossary.md#term-model-status)

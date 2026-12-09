@@ -55,3 +55,7 @@ trial.dispose();
 ```
 
 The source audit follows that replace from the public command to the sole writer and the mounted subscriber. It also records which behaviours remain assigned to later increments. [Review guide](REVIEW.md)
+
+## Glossary
+
+[Command](../ontology/glossary.md#term-command) · [Block](../ontology/glossary.md#concept-block) · [Filesystem directory](../ontology/glossary.md#term-folder) · [Qualification](../ontology/glossary.md#term-qualification) · [Correctness oracle](../ontology/glossary.md#term-oracle) · [Position / Range](../ontology/glossary.md#concept-position)

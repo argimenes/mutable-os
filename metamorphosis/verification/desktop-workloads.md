@@ -53,3 +53,7 @@ flowchart LR
 | Release last app resource, reopen dirty retained source and restore after restart | Compare heap, mounts, workers and subscriptions before/after, verify resources retained for a reason, distinguish hot session retention from descriptor reconstruction. |
 
 Record hardware, OS/browser, display conditions, settings, fixtures, sample count and cache state. Repeat comparable tasks, report p50/p95 and tails with counters, and test interactive feedback on real hardware alongside headless observations. Keep numerical budgets open for human review. This phase executed no product benchmarks.
+
+## Glossary
+
+[Flint](../ontology/glossary.md#term-flint) · [Selection / caret](../ontology/glossary.md#concept-selection) · [Surface / Face](../ontology/glossary.md#concept-surface) · [Document](../ontology/glossary.md#concept-document) · [Qualification](../ontology/glossary.md#term-qualification) · [Viewport](../ontology/glossary.md#term-viewport) · [Model status](../ontology/glossary.md#term-model-status)

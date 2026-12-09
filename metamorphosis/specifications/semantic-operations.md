@@ -73,3 +73,7 @@ flowchart LR
 | OP22 Reconcile knowledge · X → K/D | Compare incoming identities, lineage, local dirty state and reviewed choices. | Accept, map, fork, retain both, defer or reject. Record source and local acceptance. Recheck affected versions and recover a retry without duplicate mutations. | Proposed import review. [Exchange scenarios](workspace-exchange.md) |
 
 **Shared behaviour and duplication.** Scry bracket entry and Link Entity Reference use the same authoring interface. Pivot reuses CARDex detail components. CARDex and Dialectic reach common canonical write machinery through different entry paths. Source anchoring, local previews and presentation still require context-specific code. A shared React/Solid component is neither necessary nor sufficient for equivalent mutation semantics. Compare identical stale-revision, missing-target and retry outcomes before consolidating any two paths. [A62](../archaeology/reference-anchors/INDEX.md#a62) · [A65](../archaeology/reference-anchors/INDEX.md#a65) · [A67](../archaeology/reference-anchors/INDEX.md#a67)
+
+## Glossary
+
+[Claim / Claim Qualifier](../ontology/glossary.md#concept-claim) · [Entity / Mention](../ontology/glossary.md#concept-entity) · [Relationship](../ontology/glossary.md#concept-relationship) · [Transaction](../ontology/glossary.md#concept-transaction) · [Command](../ontology/glossary.md#term-command) · [Witness](../ontology/glossary.md#term-witness) · [Model status](../ontology/glossary.md#term-model-status)

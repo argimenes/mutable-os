@@ -160,3 +160,7 @@ for each interested mount, reconcile by local coordinates and schedule dirty lay
 ```
 
 Paste, Undo, Redo and committed IME input follow the same rule. A split or merge sets the field on each resulting Text Block before publication. Provisional composition belongs to its occurrence. A rejected edit leaves the published field at its previous value. No endpoint refers to a retired Cell after publication. A retained endpoint can still need textual review, fresh interior geometry or both. Admit only after validation succeeds. Undo restores the previous authored state and applicability at its recorded version, subject to the authority and intervening-history rules. [Operations](core-editor-operations.md) · [Decisions awaiting review](../decisions/register.md#adr-008)
+
+## Glossary
+
+[Unicode scalar](../ontology/glossary.md#term-unicode-scalar) · [UTF-16 code unit](../ontology/glossary.md#term-utf16-unit) · [Character / Cell / SPAN](../ontology/glossary.md#concept-character) · [Text gap](../ontology/glossary.md#term-text-gap) · [Ghost](../ontology/glossary.md#concept-ghost) · [Text splice](../ontology/glossary.md#term-splice) · [IME composition](../ontology/glossary.md#term-ime) · [Model status](../ontology/glossary.md#term-model-status)

@@ -1399,3 +1399,7 @@ The formal modelling and Architectural Witness conventions established during Ph
 **Project Metamorphosis**
 
 *Preserve the identity. Transform the architecture.*
+
+## Glossary
+
+[Relationship](../ontology/glossary.md#concept-relationship) · [Witness](../ontology/glossary.md#term-witness) · [Command](../ontology/glossary.md#term-command) · [Registration](../ontology/glossary.md#term-registration) · [Standoff property](../ontology/glossary.md#concept-standoff-property) · [Capability](../ontology/glossary.md#term-capability) · [IME composition](../ontology/glossary.md#term-ime)

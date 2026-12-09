@@ -118,3 +118,7 @@ Edition / entry → source wording → authored Mention → identified place
 ```
 
 **Domain-specific requirement.** Edition identity, passage coordinates, entry dating, linguistic containment and geographical role determine the meaning. The placement, source navigation, result sharing, optional layer visibility and snapshot mechanisms are common to all three scenarios.
+
+## Glossary
+
+[Dossier](../../ontology/glossary.md#concept-dossier) · [Projection](../../ontology/glossary.md#concept-projection) · [Claim / Claim Qualifier](../../ontology/glossary.md#concept-claim) · [Entity / Mention](../../ontology/glossary.md#concept-entity) · [Annotation or analysis layer](../../ontology/glossary.md#term-analysis-layer) · [Witness](../../ontology/glossary.md#term-witness) · [Model status](../../ontology/glossary.md#term-model-status)

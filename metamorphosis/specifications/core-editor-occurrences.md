@@ -111,3 +111,7 @@ TO-BE. An underline, a temporary preview and vertical navigation can all need th
 | Analysis or source changes independently | Mark the specific run/version dependency stale at its authority. | Re-extraction, graph investigation, tokenisation and Claim review need an explicit source or request. Ordinary typing must not touch unopened resources. |
 
 [Per-operation scope](core-editor-operations.md) · [Two-occurrence and source traces](../atlas/microarchitecture/core-mutation-traces.md) · [Measurement plan](../verification/core-editor-workloads.md)
+
+## Glossary
+
+[Text splice](../ontology/glossary.md#term-splice) · [Viewport](../ontology/glossary.md#term-viewport) · [Placement / occurrence](../ontology/glossary.md#concept-placement) · [Character / Cell / SPAN](../ontology/glossary.md#concept-character) · [Selection / caret](../ontology/glossary.md#concept-selection) · [Position / Range](../ontology/glossary.md#concept-position) · [IME composition](../ontology/glossary.md#term-ime) · [Model status](../ontology/glossary.md#term-model-status)

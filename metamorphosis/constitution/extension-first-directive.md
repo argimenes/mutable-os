@@ -695,3 +695,7 @@ The architecture must remain expressive, performant, mutable, comprehensible and
 The governing criterion is:
 
 **The power of Mutable should grow substantially faster than the complexity of its foundational machinery.**
+
+## Glossary
+
+[Nexus](../ontology/glossary.md#term-nexus) · [Mutable](../ontology/glossary.md#term-mutable) · [Capability](../ontology/glossary.md#term-capability) · [Standoff property](../ontology/glossary.md#concept-standoff-property) · [Block](../ontology/glossary.md#concept-block) · [Standoff](../ontology/glossary.md#term-standoff)

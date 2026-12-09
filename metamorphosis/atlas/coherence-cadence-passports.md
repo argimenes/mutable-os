@@ -101,3 +101,7 @@ Trace the event through its consumers. For each consumer, identify the smallest 
 A Data Structure Passport should link the cadence that establishes each relevant guarantee. For the Cell sequence, compare arrangements by the joint cost of finding the edit gap, repairing endpoints and updating displaced positions. For geometry, compare the cost of producing a fragment set with its reuse before invalidation. Evaluate both under sparse and dense demand. [Data structure review](../verification/foundational-data-structure-review.md)
 
 **Chrysalis I qualification of CC01/CC02.** Establish segment identity, Block membership, inverses and peer deltas at the Document commit. Establish exact visual lines and fragments only after visible demand, input pins and layout dependencies agree. Share that generation with viewport correction, bracket rendering, line tint and navigation. Obsolete search stamps or evicted renderer bindings cannot publish work. [Cadences](../specifications/chrysalis-i/algorithms.md)
+
+## Glossary
+
+[Nexus](../ontology/glossary.md#term-nexus) · [Passport](../ontology/glossary.md#term-passport) · [Unicode scalar](../ontology/glossary.md#term-unicode-scalar) · [Text splice](../ontology/glossary.md#term-splice) · [Publication](../ontology/glossary.md#term-publication) · [Capability / permission](../ontology/glossary.md#concept-capability) · [IME composition](../ontology/glossary.md#term-ime) · [Coherence cadence](../ontology/glossary.md#term-coherence) · [Model status](../ontology/glossary.md#term-model-status)

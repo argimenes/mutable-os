@@ -48,3 +48,7 @@ Integrate the findings into the Architecture Atlas, Engineering Constitution and
 Do not introduce a universal capability framework merely to express this principle.
 
 No production implementation is authorised.
+
+## Glossary
+
+[Capability](../ontology/glossary.md#term-capability) · [Nexus](../ontology/glossary.md#term-nexus) · [Relationship](../ontology/glossary.md#concept-relationship) · [Block](../ontology/glossary.md#concept-block) · [Registration](../ontology/glossary.md#term-registration) · [Dossier](../ontology/glossary.md#concept-dossier)

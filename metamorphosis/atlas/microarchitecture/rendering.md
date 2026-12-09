@@ -34,3 +34,7 @@ flowchart LR
 **Passports** · [VIEW](../../ontology/entity-catalogue.md#view) · [GEOM](../../ontology/entity-catalogue.md#geom) · [SPAN](../../ontology/entity-catalogue.md#span)
 
 **Strategic measurement.** Follow a Cell insertion through Speedy’s cached navigation and decoration paths, then compare the proposed six-stage pass and its phase-specific verification. [Historical trace](../../archaeology/core-editor-lineage.md#strategic-measurement) · [Frame contract](../../specifications/core-editor-occurrences.md#frame-pass) · [Four engineering strengths](../../constitution/principles.md#speedy-strengths) · [Phase VIII measurements](../../verification/core-editor-workloads.md#frame-cost)
+
+## Glossary
+
+[Container](../../ontology/glossary.md#concept-container) · [Occurrence](../../ontology/glossary.md#term-occurrence) · [Position / Range](../../ontology/glossary.md#concept-position) · [Character / Cell / SPAN](../../ontology/glossary.md#concept-character) · [Surface / Face](../../ontology/glossary.md#concept-surface) · [Selection / caret](../../ontology/glossary.md#concept-selection) · [Model status](../../ontology/glossary.md#term-model-status)

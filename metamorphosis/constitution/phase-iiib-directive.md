@@ -306,3 +306,7 @@ Stop upon completion and submit the findings for review.
 Do not commence implementation.
 
 **The objective is to preserve the accumulated design knowledge of Codex and Mutable, not merely the latest expression of that knowledge.**
+
+## Glossary
+
+[Trait](../ontology/glossary.md#concept-trait) · [Filesystem directory](../ontology/glossary.md#term-folder) · [Standoff property](../ontology/glossary.md#concept-standoff-property) · [Capability](../ontology/glossary.md#term-capability) · [Mutable](../ontology/glossary.md#term-mutable) · [Claim / Claim Qualifier](../ontology/glossary.md#concept-claim)

@@ -26,3 +26,7 @@ status: preliminary
 **Selection rule.** Start by trying an arrow at a Margin boundary, visiting a read-only Grid neighbour, or closing a tab before deferred focus completes. Add another Block when it exposes an unqualified guarantee. The remaining historical repertoire stays available through the linked vocabulary survey.
 
 The I3 laboratory and independent-provider tests qualify these four representative Blocks against baseline `9004c63`. [I3 source and qualification guide](../chrysalis-i/I3.md)
+
+## Glossary
+
+[Portal](../ontology/glossary.md#concept-portal) · [Container](../ontology/glossary.md#concept-container) · [Surface / Face](../ontology/glossary.md#concept-surface) · [Block](../ontology/glossary.md#concept-block) · [Capability](../ontology/glossary.md#term-capability) · [IIIF](../ontology/glossary.md#term-iiif) · [Model status](../ontology/glossary.md#term-model-status)

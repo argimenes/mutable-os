@@ -159,3 +159,7 @@ npm --prefix atlas-viewer run test:browser
 BENCHMARK_SKIP_CPU_PROFILE=1 BENCHMARK_SKIP_SCREENSHOT=1 BENCHMARK_TYPING_SAMPLES=12 \
   BENCHMARK_OUTPUT=/tmp/chrysalis-flint-reproduction node scripts/benchmark-flint-typing-browser.mjs
 ```
+
+## Glossary
+
+[Unicode scalar](../ontology/glossary.md#term-unicode-scalar) · [Directory](../ontology/glossary.md#term-directory) · [Qualification](../ontology/glossary.md#term-qualification) · [Owner revision](../ontology/glossary.md#term-revision) · [Anchor](../ontology/glossary.md#concept-anchor) · [Character / Cell / SPAN](../ontology/glossary.md#concept-character) · [Repository revision](../ontology/glossary.md#term-source-revision) · [IME composition](../ontology/glossary.md#term-ime) · [Model status](../ontology/glossary.md#term-model-status)

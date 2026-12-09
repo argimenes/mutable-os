@@ -208,3 +208,7 @@ app manuscript-review: host two-pane; compose source-reader, native-editor, clai
 [Dossier scenarios](../verification/dossier-scenarios.md) · [Atlas routes](dossier/atlas-witness.md) · [Spread hosting](../specifications/block-sovereignty.md) · [EF01](extension-first-audit.md#ef01) · [EF04](extension-first-audit.md#ef04) · [EF05](extension-first-audit.md#ef05) · [EF09](extension-first-audit.md#ef09) · [EF11](extension-first-audit.md#ef11) · [EF12](extension-first-audit.md#ef12) · [EF14](extension-first-audit.md#ef14) · [EF15](extension-first-audit.md#ef15) · [EF16](extension-first-audit.md#ef16)
 
 **Further exercise for E06 and E10.** Astra declares a cited Figure that accepts visual evidence, then introduces a manuscript plate that can participate by reference. Trace a valid placement, a stale target, a full slot, provider withdrawal and reopening. [Construction and contraction exercise](../specifications/relational-contracts.md#exercise)
+
+## Glossary
+
+[Surface / Face](../ontology/glossary.md#concept-surface) · [Dossier](../ontology/glossary.md#concept-dossier) · [Capability](../ontology/glossary.md#term-capability) · [Claim / Claim Qualifier](../ontology/glossary.md#concept-claim) · [Text splice](../ontology/glossary.md#term-splice) · [Admission](../ontology/glossary.md#term-admission) · [IME composition](../ontology/glossary.md#term-ime) · [Model status](../ontology/glossary.md#term-model-status)

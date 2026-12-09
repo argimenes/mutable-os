@@ -86,3 +86,7 @@ The product gate combines F01, F06–F13 and F17–F19 in one cold-restart editi
 ## CI-N06 across subsequent increments
 
 For each increment, an incoming developer must be able to trace the change from public contract to owner, named units, mutation boundary, publication and release. Qualify this with a repository-only walkthrough and an applicable regression oracle. [Engineering standard](../../constitution/human-legibility.md)
+
+## Glossary
+
+[Block](../../ontology/glossary.md#concept-block) · [Correctness oracle](../../ontology/glossary.md#term-oracle) · [Content token](../../ontology/glossary.md#term-content-token) · [Command](../../ontology/glossary.md#term-command) · [Viewport](../../ontology/glossary.md#term-viewport) · [Text gap](../../ontology/glossary.md#term-text-gap) · [IME composition](../../ontology/glossary.md#term-ime) · [Model status](../../ontology/glossary.md#term-model-status) · [Ephemeral Property layer](../../ontology/glossary.md#term-property-layer)

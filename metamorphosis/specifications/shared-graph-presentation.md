@@ -41,3 +41,7 @@ A bounded graph plus a list and inspector is sufficient to try the contract. Sho
 **GCV01 · Same gesture, different authority.** Connect two marks while composing a reply, editing a query and arranging a Dossier. Inspect the proposed operation before acceptance and the receipt afterwards. Verify that each owner changes only the identified record. Repeat with a stale endpoint, a duplicated display label and two parallel edges; ambiguity must remain visible.
 
 **GCV02 · Change the layout, then leave.** Apply automatic layout, drag a node privately and publish a separate arrangement. Open the same resources through a second host and compare default, personal and authored views. Reload with a missing target. Check semantic revisions, authored layout revision, focus and fallback. With the graph hidden, grow unrelated workspace content and count graph queries, layout passes and mounted child editors during typing. The prerequisite is bounded active work; a benchmark has yet to establish a latency budget. [Existing locality constraints](../constitution/engineering-requirements.md)
+
+## Glossary
+
+[Waypoint / Trail](../ontology/glossary.md#concept-waypoint) · [Dossier](../ontology/glossary.md#concept-dossier) · [Edge / Layer](../ontology/glossary.md#concept-edge) · [Relationship](../ontology/glossary.md#concept-relationship) · [Projection](../ontology/glossary.md#concept-projection) · [Claim / Claim Qualifier](../ontology/glossary.md#concept-claim) · [Model status](../ontology/glossary.md#term-model-status)

@@ -48,3 +48,7 @@ status: submitted-for-review
 ## Human legibility at qualification
 
 Record a maintainer walkthrough alongside the behavioural result. Identify assumptions, failure boundaries and allocation or index work. Return unexplained mechanisms for revision. Preserve unsuccessful checks and unresolved calibration questions in the qualification record. [Review exercise](../constitution/human-legibility.md)
+
+## Glossary
+
+[Witness](../ontology/glossary.md#term-witness) · [Qualification](../ontology/glossary.md#term-qualification) · [Folio](../ontology/glossary.md#term-folio) · [Admission](../ontology/glossary.md#term-admission) · [Claim / Claim Qualifier](../ontology/glossary.md#concept-claim) · [Capability / permission](../ontology/glossary.md#concept-capability) · [IME composition](../ontology/glossary.md#term-ime) · [Model status](../ontology/glossary.md#term-model-status)

@@ -106,3 +106,7 @@ Establish which structures are approved, which remain provisional and which requ
 Maintain the resulting records within the Architecture Atlas.
 
 No production implementation is authorised by this directive.
+
+## Glossary
+
+[Nexus](../ontology/glossary.md#term-nexus) · [Passport](../ontology/glossary.md#term-passport) · [Entity / Mention](../ontology/glossary.md#concept-entity) · [Mutable](../ontology/glossary.md#term-mutable) · [Architectural layer](../ontology/glossary.md#term-architecture-layer) · [Block](../ontology/glossary.md#concept-block)

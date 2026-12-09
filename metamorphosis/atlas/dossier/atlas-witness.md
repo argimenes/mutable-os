@@ -96,3 +96,7 @@ Document tab in pane A                     Source occurrence in pane B
 [Return to Dossier investigation](../../specifications/dossier.md) · [Review report](../../progress/phase-reports/DOSSIER_AUTHORABLE_RESEARCH_ENVIRONMENTS_REPORT.md)
 
 [Cross-repository anchor index](../../archaeology/reference-anchors/INDEX.md#a95) · [Architectural Witnesses W37–43](../../archaeology/witnesses.md#w37) · [Acceptance scenarios](../../verification/dossier-scenarios.md)
+
+## Glossary
+
+[Dossier](../../ontology/glossary.md#concept-dossier) · [Witness](../../ontology/glossary.md#term-witness) · [Document](../../ontology/glossary.md#concept-document) · [Relationship](../../ontology/glossary.md#concept-relationship) · [Anchor](../../ontology/glossary.md#concept-anchor) · [Claim / Claim Qualifier](../../ontology/glossary.md#concept-claim) · [Model status](../../ontology/glossary.md#term-model-status)

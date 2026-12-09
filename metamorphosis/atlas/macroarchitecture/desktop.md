@@ -33,3 +33,7 @@ flowchart TD
 **TRANSITION.** Preserve independent launch and the difference between Open and Switch. Test two windows of one application, one object in two applications, and an application-modal dialog inside a background window separately. Decide which arrangement, focus bookmark and application-local draft can be restored after restart. [Application inventory](../../archaeology/feature-inventory.md) · [Question Q2](../../progress/open-questions.md#q2)
 
 **Passports** · [SHELL](../../ontology/entity-catalogue.md#shell) · [WIN](../../ontology/entity-catalogue.md#win) · [HOST](../../ontology/entity-catalogue.md#host) · [APP](../../ontology/entity-catalogue.md#app)
+
+## Glossary
+
+[Flint](../../ontology/glossary.md#term-flint) · [Document](../../ontology/glossary.md#concept-document) · [Command](../../ontology/glossary.md#term-command) · [Vault / Cavern / Space](../../ontology/glossary.md#concept-vault) · [Relationship](../../ontology/glossary.md#concept-relationship) · [Occurrence](../../ontology/glossary.md#term-occurrence) · [Model status](../../ontology/glossary.md#term-model-status)

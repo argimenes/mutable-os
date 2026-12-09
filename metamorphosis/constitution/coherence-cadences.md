@@ -96,3 +96,7 @@ The objective is to identify the most economical arrangement of computation in b
 Integrate this doctrine into the Metamorphosis Engineering Constitution and Architecture Atlas, and apply it particularly during Phase VI and Phase VIII.
 
 No production implementation is authorised.
+
+## Glossary
+
+[Nexus](../ontology/glossary.md#term-nexus) · [Command / Event](../ontology/glossary.md#concept-command) · [Character / Cell / SPAN](../ontology/glossary.md#concept-character) · [Endpoint affinity](../ontology/glossary.md#term-affinity) · [Publication](../ontology/glossary.md#term-publication) · [Witness](../ontology/glossary.md#term-witness) · [Coherence cadence](../ontology/glossary.md#term-coherence)

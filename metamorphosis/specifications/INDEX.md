@@ -30,3 +30,7 @@ The current drafts identify contracts that future specifications must settle. Ea
 The specification matrix records investigation depth and explicitly deferred work. [Coverage](../progress/specification-matrix.md)
 
 **Dossier supplement.** [Formal passport, ownership, cardinality, lifecycle and hosting](dossier.md) · [Authorable navigation](../atlas/dossier/authoring.md) · [Candidate primitives](../atlas/dossier/decomposition.md).
+
+## Glossary
+
+[Standoff](../ontology/glossary.md#term-standoff) · [Placement / occurrence](../ontology/glossary.md#concept-placement) · [Character / Cell / SPAN](../ontology/glossary.md#concept-character) · [Projection](../ontology/glossary.md#concept-projection) · [Folio](../ontology/glossary.md#term-folio) · [Block](../ontology/glossary.md#concept-block)

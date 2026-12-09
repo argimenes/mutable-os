@@ -195,3 +195,7 @@ The earlier inventory covers the first Atlas commit (`ef01e355`) through the Dia
 | Knowledge graph and desktop | `3141057c`, `ca2fd430`, `18ec3c7e` |
 | Academic Codex, local viewer and Dossier | `10567350`, `1ba76d3c`, `60c390d5` |
 | Dialectic and shared graph presentation | `5fb9eabb` |
+
+## Glossary
+
+[Passport](ontology/glossary.md#term-passport) · [Dossier](ontology/glossary.md#concept-dossier) · [Qualification](ontology/glossary.md#term-qualification) · [Folio](ontology/glossary.md#term-folio) · [Nexus](ontology/glossary.md#term-nexus) · [Filesystem directory](ontology/glossary.md#term-folder)

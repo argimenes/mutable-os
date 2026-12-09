@@ -72,3 +72,7 @@ An available capability can offer several interactions. The active user intentio
 ### Capabilities on both sides of a relationship
 
 A Figure may require a stable addressable visual subject. A plate may provide that capability, permit reference from a Figure and forbid transfer into its ownership. Discovery can expose that match within the recipient’s disclosure scope. A renderer’s presence, a declared role and a user’s write grant each establish different facts. Withdrawing the renderer preserves the qualified plate reference and its selector. Withdrawing the headless descriptor can leave new matches unresolved. Restoring it permits the owner to re-evaluate the binding against current versions. [Two-sided contracts](../specifications/relational-contracts.md#contracts) · [Registration and admission cadence](coherence-cadence-passports.md#cc08)
+
+## Glossary
+
+[Capability](../ontology/glossary.md#term-capability) · [Registration](../ontology/glossary.md#term-registration) · [Folio](../ontology/glossary.md#term-folio) · [Dossier](../ontology/glossary.md#concept-dossier) · [Witness](../ontology/glossary.md#term-witness) · [Admission](../ontology/glossary.md#term-admission) · [Model status](../ontology/glossary.md#term-model-status)

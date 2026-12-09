@@ -48,3 +48,7 @@ Three fresh review contexts traced the implementation using repository sources. 
 The data-structure passport now links the linked-Cell candidate to its historical role and the qualified paged implementation to source. The capability ledger's status key now covers its cited I4 rows. The specification matrix now leads to the decision register. Historical reports keep their original results and now identify the revisions at which their fingerprints can be checked.
 
 The independent readers reproduced two structural lifecycle failures and an incomplete save-response recovery path. Folio also has a remaining dependency between Thread identity and presentation styling. The register identifies the observed scope and a discriminating check for each. A green increment suite therefore cannot certify every lifecycle path. For future increments, the engineering standard requires a maintainer walkthrough, an independent behavioural oracle and measured work at the affected boundary.
+
+## Glossary
+
+[Directory](../../ontology/glossary.md#term-directory) · [Folio](../../ontology/glossary.md#term-folio) · [Text leaf](../../ontology/glossary.md#term-leaf) · [Correctness oracle](../../ontology/glossary.md#term-oracle) · [Unicode scalar](../../ontology/glossary.md#term-unicode-scalar) · [Augmented interval tree](../../ontology/glossary.md#term-interval-tree)

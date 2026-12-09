@@ -75,3 +75,7 @@ Original scan S contains a line read by OCR as `rnay`. The retained OCR line car
 Before: `I saw her`. Token T=[2,5) `saw`; POS=verb; dependency arc has T as its head. Insert `d` at excluded end gap 5 → `I sawd| her`. T can still resolve to [2,5) and its exact old slice still matches `saw`. The lexical boundary changed; the tokenisation, POS and incident dependency no longer qualify as current. This demonstrates structural=yes, textual=matches, semantic=requires review. A fresh run might produce different token IDs or a wider parse, and must declare its input span, analyzer/version and relationship to the earlier run. Until then Q's analytical table can show the old run with its revision. Verify no parse invocation on the keystroke and no refresh of unrelated analyses.
 
 [Source witnesses](../../archaeology/core-editor-lineage.md) · [Verification workloads](../../verification/core-editor-workloads.md)
+
+## Glossary
+
+[Ghost](../../ontology/glossary.md#concept-ghost) · [Admission](../../ontology/glossary.md#term-admission) · [Entity / Mention](../../ontology/glossary.md#concept-entity) · [Endpoint affinity](../../ontology/glossary.md#term-affinity) · [Selection / caret](../../ontology/glossary.md#concept-selection) · [Character / Cell / SPAN](../../ontology/glossary.md#concept-character) · [Model status](../../ontology/glossary.md#term-model-status)

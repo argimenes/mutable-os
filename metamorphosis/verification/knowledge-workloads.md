@@ -57,3 +57,7 @@ Compare lexical-only, hybrid and alternative-model configurations on the same ap
 | Workspace growth | Increase unrelated Documents, Blocks, knowledge records, assets, hidden projections and inactive applications one axis at a time. | Distribution of local work at fixed affected material and independently measured growth costs of deliberate global queries. |
 
 Compare equivalent open, type, select, switch and local text-search tasks on the same hardware, data, display settings and application state in Obsidian and Mutable. Record versions, extensions, startup conditions, sample counts and instrumentation overhead. Repeat interleaved runs, report distributions and outliers, and check that each application really completed the same user-visible action. For Mutable, use the real Flint typing benchmark alongside observed browser interaction and bounded-work counters. Headless frame timing alone cannot establish human-perceived latency. Numerical budgets and acceptable contention remain review decisions. [Questions](../progress/open-questions.md)
+
+## Glossary
+
+[Bounded-work check](../ontology/glossary.md#term-bounded-work) · [Mutable](../ontology/glossary.md#term-mutable) · [Capability / permission](../ontology/glossary.md#concept-capability) · [Block](../ontology/glossary.md#concept-block) · [Projection](../ontology/glossary.md#concept-projection) · [Vault / Cavern / Space](../ontology/glossary.md#concept-vault) · [IME composition](../ontology/glossary.md#term-ime)

@@ -61,3 +61,7 @@ Concept 012 shows “The mathematician” staying highlighted while the query ch
 At each exit, trace one native and one independent caller through public admission to the owning writer. Inspect imports and actual call paths, repeat a refusal and cancellation, and measure affected and unrelated work. For a qualified capability, link the reusable automated suite, revision, workload and remaining limits in the ledger. For a deficiency, record the failed guarantee, responsible side and retest. The historical I1 audit and its later qualifications remain the baseline. [Original audit](../../chrysalis-i/REVIEW.md) · [I1-C](../../chrysalis-i/CONSOLIDATION.md) · [I1-D](../../chrysalis-i/DELTA-AND-ANCHORAGE.md)
 
 Future presentation qualification includes circular and polygonal areas, text around irregular objects, multiple columns, alternative writing directions and rotated or transformed surfaces. I3 resolves navigation through registered relationships. Physical geometry and visual-line adapters can evolve independently.
+
+## Glossary
+
+[Portal](../../ontology/glossary.md#concept-portal) · [Command](../../ontology/glossary.md#term-command) · [Qualification](../../ontology/glossary.md#term-qualification) · [Admission](../../ontology/glossary.md#term-admission) · [Block](../../ontology/glossary.md#concept-block) · [Selection / caret](../../ontology/glossary.md#concept-selection) · [IME composition](../../ontology/glossary.md#term-ime) · [Model status](../../ontology/glossary.md#term-model-status)

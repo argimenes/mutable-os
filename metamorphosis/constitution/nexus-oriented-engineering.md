@@ -111,3 +111,7 @@ Arrange data, computation and responsibility so that the most consequential oper
 Maintain the integrity of that arrangement through deliberate, predictable and economical work.
 
 The purpose of architecture is to provide a smooth road for computation.
+
+## Glossary
+
+[Nexus](../ontology/glossary.md#term-nexus) · [Mutable](../ontology/glossary.md#term-mutable) · [Architectural layer](../ontology/glossary.md#term-architecture-layer) · [Bounded-work check](../ontology/glossary.md#term-bounded-work) · [Coherence cadence](../ontology/glossary.md#term-coherence)

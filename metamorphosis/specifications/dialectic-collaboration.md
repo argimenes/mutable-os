@@ -70,3 +70,7 @@ The earlier investigative brief preserves a temporal map, creative carousel, app
 - **DCV03 · Exchange and accept selectively.** Send the Folio example to a second workspace. Test an independent entry, an entry dependent on the deferred Claim, a revoked grant and a repeated delivery after a partial success. Inspect the surviving contribution, per-owner decisions and receipts. No global Undo or all-owner transaction is assumed.
 
 These are proposed acceptance conditions. The investigation used source and prior qualification records. No live provider or reconstructed workflow was exercised.
+
+## Glossary
+
+[Dossier](../ontology/glossary.md#concept-dossier) · [Block](../ontology/glossary.md#concept-block) · [Folio](../ontology/glossary.md#term-folio) · [Claim / Claim Qualifier](../ontology/glossary.md#concept-claim) · [Transaction](../ontology/glossary.md#concept-transaction) · [Capability / permission](../ontology/glossary.md#concept-capability) · [Model status](../ontology/glossary.md#term-model-status)

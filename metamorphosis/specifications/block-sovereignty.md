@@ -79,3 +79,7 @@ flowchart TD
 ### Who admits a placement?
 
 The proposed Block composition contract gives the receiver and the participant independent declarations. A Spread requires two different Leaf sides. A Leaf may accept ordinary content and still require a Spread as its sole structural owner. Moving a Leaf therefore needs the proposed final state of both enclosing Spreads. A marginal note can instead share a non-owning association with a passage in another resource. Each owner checks only changes to facts it owns and the dependencies required by its invariant. A composite may forward selected operations on a participant under the participant’s authority. [Source witnesses and proposed admission](relational-contracts.md) · [Composite export decision](../decisions/register.md#ext-rev-02)
+
+## Glossary
+
+[Flint](../ontology/glossary.md#term-flint) · [Folio](../ontology/glossary.md#term-folio) · [Authored publication](../ontology/glossary.md#term-folio-publication) · [Ghost](../ontology/glossary.md#concept-ghost) · [Block](../ontology/glossary.md#concept-block) · [Capability](../ontology/glossary.md#term-capability) · [IME composition](../ontology/glossary.md#term-ime) · [Model status](../ontology/glossary.md#term-model-status)

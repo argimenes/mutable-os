@@ -125,3 +125,7 @@ flowchart LR
 ```
 
 The two references above can have different addresses within one Document. The Dossier can retain both routes while the timeline is suspended and the table remains open. If the letter moves, the resolver must still establish the scoped resource and version behind the passage. If a new reading changes the date, only a new evaluation can report the revised result. [Capture and rerun case](../verification/dossier-scenarios.md#dv04)
+
+## Glossary
+
+[Dossier](../ontology/glossary.md#concept-dossier) · [Waypoint / Trail](../ontology/glossary.md#concept-waypoint) · [Placement / occurrence](../ontology/glossary.md#concept-placement) · [Authored publication](../ontology/glossary.md#term-folio-publication) · [Vault / Cavern / Space](../ontology/glossary.md#concept-vault) · [Occurrence](../ontology/glossary.md#term-occurrence) · [Model status](../ontology/glossary.md#term-model-status)

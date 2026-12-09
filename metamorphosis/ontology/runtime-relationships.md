@@ -38,3 +38,7 @@ classDiagram
 ```
 
 **Concrete object configuration, proposed witness.** In workspace W, Flint tab F and Scroll paper S are two hosts. Occurrences OF and OS both present Block B of Document D. OF's selection is forward at one word; OS has no caret. Removing S releases OS and its visual state. The remaining occurrence still resolves B, and D retains its dirty state. This witnesses RX04/RX12 without asserting that every host can edit every type. [Host transfer and additional occurrence](../specifications/desktop-runtime.md#hosts)
+
+## Glossary
+
+[Relationship](glossary.md#concept-relationship) · [Surface / Face](glossary.md#concept-surface) · [Waypoint / Trail](glossary.md#concept-waypoint) · [Registration](glossary.md#term-registration) · [Placement / occurrence](glossary.md#concept-placement) · [Block](glossary.md#concept-block) · [Model status](glossary.md#term-model-status)

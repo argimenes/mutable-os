@@ -74,3 +74,7 @@ flowchart LR
 | Cavern | Establishes vault scope and service availability. On a switch, each session must revalidate its targets and invalidate old reads. Cross-vault reconciliation is an explicit exchange decision. |
 
 The reusable unit is the semantic operation with its owner, validation and recovery rules. Browse state, draft comparison, selected chart mark and argument layout belong to their respective surfaces. Open expensive detail or viewer queries on demand. A closed workbench cannot require a scan when a researcher types into an unrelated Document. [Phase III interaction traces](../atlas/knowledge/interactions.md) · [Evidence and locality workloads](../verification/knowledge-workloads.md)
+
+## Glossary
+
+[Trait](../ontology/glossary.md#concept-trait) · [Claim / Claim Qualifier](../ontology/glossary.md#concept-claim) · [Vault / Cavern / Space](../ontology/glossary.md#concept-vault) · [State owner](../ontology/glossary.md#term-authority) · [Capability / permission](../ontology/glossary.md#concept-capability) · [Selection / caret](../ontology/glossary.md#concept-selection)

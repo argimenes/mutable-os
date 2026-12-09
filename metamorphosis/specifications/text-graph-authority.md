@@ -48,3 +48,7 @@ flowchart LR
 **Freshness rule.** Prefer authoritative live source for an open editing context. For a saved-source question consult verified saved facts, then a verified native file where supported. An unavailable or partially indexed source gives an incomplete answer. Carry the distinction through a count, evidence link or retrieval result. [Persistence guidance](../../docs/architecture/PERSISTENCE_AND_HISTORY.md) · [A61](../archaeology/reference-anchors/INDEX.md#a61)
 
 **Open recovery boundary.** A new canonical Claim can outlive an unsaved passage cited from it. A candidate UX could require a saved passage for an exact durable citation, or capture immutable evidence and label the live location provisional. Both require preserving the source version and exposing later verification. A hidden Document save would change the user's workflow. [Manual Save and authority](../constitution/engineering-requirements.md) · [Review questions](../progress/open-questions.md)
+
+## Glossary
+
+[Claim / Claim Qualifier](../ontology/glossary.md#concept-claim) · [Entity / Mention](../ontology/glossary.md#concept-entity) · [Document](../ontology/glossary.md#concept-document) · [State owner](../ontology/glossary.md#term-authority) · [Ghost](../ontology/glossary.md#concept-ghost) · [Placement / occurrence](../ontology/glossary.md#concept-placement) · [Model status](../ontology/glossary.md#term-model-status)

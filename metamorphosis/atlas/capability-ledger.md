@@ -27,3 +27,7 @@ status: initial-register
 | Graph identity, provenance and queries · SEM / graph authority | Graph operations must supply scoped persistent IDs, qualifiers, source proofs and recoverable receipts. Document references resolve independently of graph writes. | I8 sourced Claim and replacement lookup provider → Cardex, Scry, LER and Dossier in I9 | **Planned I8**, sequencing provisional. Rerun I4 suite and prove durability, conflict handling and partial-outcome retry with a real store. A mock establishes interaction only. [Semantic operations](../specifications/semantic-operations.md) |
 
 For an I9 tool, cite the rows its workflow actually consumes. Add a row only when a concrete caller exposes a distinct reusable responsibility. Record any workaround attempted, the missing public guarantee and the replacement-provider result at the relevant row.
+
+## Glossary
+
+[Portal](../ontology/glossary.md#concept-portal) · [Capability](../ontology/glossary.md#term-capability) · [Command](../ontology/glossary.md#term-command) · [Admission](../ontology/glossary.md#term-admission) · [Container](../ontology/glossary.md#concept-container) · [Placement / occurrence](../ontology/glossary.md#concept-placement) · [IME composition](../ontology/glossary.md#term-ime) · [Model status](../ontology/glossary.md#term-model-status) · [Ephemeral Property layer](../ontology/glossary.md#term-property-layer)

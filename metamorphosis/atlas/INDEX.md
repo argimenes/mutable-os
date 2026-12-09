@@ -91,3 +91,7 @@ Choose a row for the dimension and a column for the perspective. Switch back to 
 **Phase III-B reading path.** Follow a historical question about wording, identity and geography into a result, its source and a proposed CARDex interaction. [Semantic viewers and research instruments](knowledge/research-instruments.md#queries) · [Workbench](../specifications/cardex-workbench.md)
 
 **Dossier as an authorable environment.** Follow a [captured Atlas interaction](dossier/atlas-witness.md) to the [capability decomposition](dossier/decomposition.md), [research instruments](dossier/instruments.md), [template and AI authoring](dossier/authoring.md) or [three composed environments](dossier/compositions.md).
+
+## Glossary
+
+[Capability](../ontology/glossary.md#term-capability) · [Waypoint / Trail](../ontology/glossary.md#concept-waypoint) · [Block](../ontology/glossary.md#concept-block) · [Witness](../ontology/glossary.md#term-witness) · [Passport](../ontology/glossary.md#term-passport) · [Character / Cell / SPAN](../ontology/glossary.md#concept-character) · [Model status](../ontology/glossary.md#term-model-status)

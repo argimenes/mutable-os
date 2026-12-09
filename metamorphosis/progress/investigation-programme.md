@@ -61,3 +61,7 @@ The phase table above preserves the original investigation plan. The Extension-F
 | X · integrate continuously and review before production | Use the worked requirements traces rather than waiting for an exhaustive feature inventory. Preserve unsettled alternatives and preserve experimental UIs for later construction. | Approved requirement scope, consolidated structure review, conformance/measurement plan and a fresh explicit authorisation before implementation. |
 
 The shortest responsible sequence is a human decision on the contested promises, bounded functional requirements for the approved workflows, then a separate construction decision. Phase numbering alone cannot authorise implementation.
+
+## Glossary
+
+[Folio](../ontology/glossary.md#term-folio) · [Dossier](../ontology/glossary.md#concept-dossier) · [Waypoint / Trail](../ontology/glossary.md#concept-waypoint) · [Authored publication](../ontology/glossary.md#term-folio-publication) · [Publication](../ontology/glossary.md#term-publication) · [IIIF](../ontology/glossary.md#term-iiif) · [Placement / occurrence](../ontology/glossary.md#concept-placement) · [IME composition](../ontology/glossary.md#term-ime)

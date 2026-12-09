@@ -15,3 +15,7 @@ Read a row left to right from design intent to an observable failure. Starting a
 | Mutability and local AI authority · [ADR-004](../decisions/register.md#adr-004) · [ADR-005](../decisions/register.md#adr-005) | CMD/TX [RX08](../ontology/runtime-relationships.md#rx08), [C09](../specifications/interaction-runtime.md#c09), [AI workflow](../atlas/interaction-workflows.md#complements) | [W22](../archaeology/witnesses.md#w22) | <a id="v09"></a>**V09** Revoke a grant or change source revision after a suggestion. Require fresh acceptance, attributable mutation and appropriate history. |
 
 **Interpreting reverse links.** A witness may support several rows. For example, W21 supports both the host/session separation in V02 and the performance check in V08. The performance plan specifies the conditions under which existing counts can be compared. [Workloads](desktop-workloads.md)
+
+## Glossary
+
+[Witness](../ontology/glossary.md#term-witness) · [Entity / Mention](../ontology/glossary.md#concept-entity) · [Surface / Face](../ontology/glossary.md#concept-surface) · [Command](../ontology/glossary.md#term-command) · [Edge / Layer](../ontology/glossary.md#concept-edge) · [Claim / Claim Qualifier](../ontology/glossary.md#concept-claim)

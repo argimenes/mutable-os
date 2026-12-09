@@ -853,3 +853,7 @@ We are progressively establishing an architectural specification sufficiently co
 **Project Metamorphosis**
 
 *Preserve the identity. Transform the architecture.*
+
+## Glossary
+
+[Standoff property](../ontology/glossary.md#concept-standoff-property) · [Character / Cell / SPAN](../ontology/glossary.md#concept-character) · [Projection](../ontology/glossary.md#concept-projection) · [Block](../ontology/glossary.md#concept-block) · [Folio](../ontology/glossary.md#term-folio) · [Flint](../ontology/glossary.md#term-flint)

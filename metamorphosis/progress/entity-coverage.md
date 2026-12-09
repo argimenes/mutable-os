@@ -132,3 +132,7 @@ Submission records the scope reviewed in source. Architectural approval and meas
 | Folio / CORRESPONDENCE | A · supplementary investigation approved. The ownership and verification options in Q43–44 and the new editor decisions retain their own maturity. [Approval](../decisions/register.md#phase-v-authority) |
 
 **Phase V containment clarification.** I · Speedy’s inclusive comparisons, the imperative Text Block’s master Property scan and current resident suffix maintenance. D · the combined position sweep and separate boundary/containment contracts. X · representative query cost and UTF-16-only write counts. [Evidence](../archaeology/core-editor-lineage.md#containment) · [Verification](../verification/core-editor-workloads.md#containment)
+
+## Glossary
+
+[Trait](../ontology/glossary.md#concept-trait) · [Entity / Mention](../ontology/glossary.md#concept-entity) · [Waypoint / Trail](../ontology/glossary.md#concept-waypoint) · [Dossier](../ontology/glossary.md#concept-dossier) · [Character / Cell / SPAN](../ontology/glossary.md#concept-character) · [Folio](../ontology/glossary.md#term-folio) · [IME composition](../ontology/glossary.md#term-ime)

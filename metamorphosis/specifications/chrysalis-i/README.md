@@ -68,3 +68,7 @@ Baseline for the source witnesses is Mutable checkout `408315f035748c13d7d3e9a64
 The architect approved the dispositions recorded in §3 of the refinement brief. The updated A–J suite gives them concrete wire, command, publication, viewport and extension contracts. The detailed policies for a last segment, future ownership transfer, projection mapping and geometry retention remain scoped to their stated maturity. [Disposition and outstanding decisions](refinement.md) · [Atlas decision register](../../decisions/register.md#chrysalis-refinement)
 
 Locality, extension-first construction, local authority, temporal leverage and human-readable responsibilities govern the slice. Demand-driven materialisation and the independent lifetime of presentation geometry refine those principles. Knowledge-graph persistence, cloud adapters, symbolic rename, full transclusion, distributed editing and Scroll LOD stay with future investigations. [Constitution](../../constitution/principles.md) · [Qualification gates](roadmap.md)
+
+## Glossary
+
+[Correctness oracle](../../ontology/glossary.md#term-oracle) · [Qualification](../../ontology/glossary.md#term-qualification) · [Mutable](../../ontology/glossary.md#term-mutable) · [Block](../../ontology/glossary.md#concept-block) · [Standoff](../../ontology/glossary.md#term-standoff) · [Document](../../ontology/glossary.md#concept-document) · [Model status](../../ontology/glossary.md#term-model-status) · [Ephemeral Property layer](../../ontology/glossary.md#term-property-layer)

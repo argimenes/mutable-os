@@ -48,3 +48,7 @@ BENCHMARK_SKIP_CPU_PROFILE=1 BENCHMARK_SKIP_SCREENSHOT=1 BENCHMARK_TYPING_SAMPLE
 | During final qualification | 15.4 / 57.6 | 394.3 / 1410.6 | 0 / 0 | Yes |
 
 The Flint bundle has no dependency on the trial. Host load varied during construction, the sample size was small, and the large frame-time differences have no established cause. These runs verify the reference editing path and show why the measured timings cannot support a comparative speed or regression claim about Flint. [Raw control samples](qualification/flint.json)
+
+## Glossary
+
+[Unicode scalar](../ontology/glossary.md#term-unicode-scalar) · [Flint](../ontology/glossary.md#term-flint) · [Position / Range](../ontology/glossary.md#concept-position) · [Text splice](../ontology/glossary.md#term-splice) · [Character / Cell / SPAN](../ontology/glossary.md#concept-character) · [Bounded-work check](../ontology/glossary.md#term-bounded-work) · [Model status](../ontology/glossary.md#term-model-status)

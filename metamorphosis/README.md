@@ -1,6 +1,6 @@
 # Project Metamorphosis
 
-**Current milestone · Human Legibility Audit.** Feature development is suspended pending explicit human acceptance. [Audit report](verification/human-legibility/report.md) · [Engineering standard](constitution/human-legibility.md)
+**Current milestone · Human Legibility Audit II.** The first audit was returned for comprehensive implementation reform. Feature work remains suspended until the developer accepts this audit. [HLA II qualification ledger](verification/human-legibility-ii/ledger.md) · [First audit record](verification/human-legibility/report.md) · [Engineering standard](constitution/human-legibility.md)
 
 **I2 application evaluation record.** The authoritative roadmap allocates each subsequent increment by the capability it establishes. [I1–I9 roadmap](specifications/chrysalis-i/roadmap.md) · [Launch, test and review I2](chrysalis-i/I2.md) · [I1-D baseline](chrysalis-i/DELTA-AND-ANCHORAGE.md).
 
@@ -38,3 +38,7 @@ Follow an editing selection into Scry and back, a Document between Flint and Scr
 | [Investigation programme](progress/investigation-programme.md) | Locate the Phase V review gate and the proposed scope of Phase VI |
 
 Phases I–III have received human review and approval at the scope recorded in their directives. [Phase I report](progress/phase-reports/PHASE_01_ARCHITECTURAL_ARCHAEOLOGY_REPORT.md) · [Phase II report](progress/phase-reports/PHASE_02_IDENTITY_OWNERSHIP_AND_ONTOLOGY_REPORT.md) · [Foundational directive](constitution/foundational-directive.md) · [Phase II directive](constitution/phase-ii-directive.md) · [Phase III directive](constitution/phase-iii-directive.md) · [Phase III report](progress/phase-reports/PHASE_03_KNOWLEDGE_ONTOLOGY_AND_UX_REPORT.md) · [Phase IV directive](constitution/phase-iv-directive.md)
+
+## Glossary
+
+[Capability](ontology/glossary.md#term-capability) · [Folio](ontology/glossary.md#term-folio) · [IIIF](ontology/glossary.md#term-iiif) · [Dossier](ontology/glossary.md#concept-dossier) · [Nexus](ontology/glossary.md#term-nexus) · [Passport](ontology/glossary.md#term-passport)

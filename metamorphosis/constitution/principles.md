@@ -86,3 +86,7 @@ A composite declares what each participant must provide. A Block can also declar
 ### Demand-driven materialisation and geometric knowledge
 
 An authoritative entity exists independently of its runtime and visual representations. Each client raises only the content and resources its current work requires. A representation may be partial, incremental, replaceable or disposable. Geometry has its own lifetime: a presentation may retain a measured footprint after releasing Cells and DOM nodes, qualify it as provisional on invalidation, and measure it again when exact placement is needed. These principles refine Representational Independence, Locality and Latent Complexity for Chrysalis I. [Refinement and qualification](../specifications/chrysalis-i/refinement.md)
+
+## Glossary
+
+[Nexus](../ontology/glossary.md#term-nexus) · [Authored publication](../ontology/glossary.md#term-folio-publication) · [Publication](../ontology/glossary.md#term-publication) · [Passport](../ontology/glossary.md#term-passport) · [Capability](../ontology/glossary.md#term-capability) · [Mutable](../ontology/glossary.md#term-mutable) · [Character / Cell / SPAN](../ontology/glossary.md#concept-character)

@@ -73,3 +73,7 @@ Proposal and acceptance have different authors and identities. Inspect the propo
 5. Verify two routes to the same passport, a Claim-source line with an unavailable archive, a maturity row with its evidence, and a captured diagram after export. Compare declared counts and unresolved references; never promote an inferred status to an approval. Record what was omitted by permission or lack of support. [Interchange and scope](../../specifications/workspace-exchange.md) · [Verification](../../verification/dossier-scenarios.md#dv08)
 
 The YAML front matter in this investigation is an example of portable metadata. Each record has a stable ID and explicit scope. Named cross-references connect authoring operations, AV witnesses, DR relationships, review questions and DV cases. The Markdown explains their qualifications. An importer should surface discrepancies between declaration and prose. Existing documents remain valid without front matter.
+
+## Glossary
+
+[Dossier](../../ontology/glossary.md#concept-dossier) · [Waypoint / Trail](../../ontology/glossary.md#concept-waypoint) · [Relationship](../../ontology/glossary.md#concept-relationship) · [Capability / permission](../../ontology/glossary.md#concept-capability) · [Document](../../ontology/glossary.md#concept-document) · [Passport](../../ontology/glossary.md#term-passport) · [Model status](../../ontology/glossary.md#term-model-status)

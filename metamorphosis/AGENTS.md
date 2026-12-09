@@ -9,3 +9,13 @@ Read the [mandate](constitution/foundational-directive.md), [Phase II directive]
 - Label each model AS-IS, TO-BE or TRANSITION. Keep one identifier for each architectural entity across diagrams. Update passports, links, the matrix and question register together when a boundary changes.
 - Preserve user terminology. Record collisions in the glossary. Add a layer only when a concrete responsibility and a caller justify it.
 - Reserve approval for a recorded human decision. When scope, compatibility or interaction policy is unresolved, state the alternatives, consequences and evidence required.
+
+Apply the [Human Legibility Engineering Standard](constitution/human-legibility.md) throughout Chrysalis. The first audit was returned for comprehensive reform. The HLA II gate requires source-level qualification and explicit human acceptance before feature work resumes.
+
+Include a Glossary in each human-maintained file. Define specialised terms locally or link their stable identifiers in the [project glossary](ontology/glossary.md). Explain the coordinate unit, origin and lifetime wherever a term has several meanings. Keep schema-valid documentation in configuration files and preserve generated artifacts as evidence. Check glossary references alongside function contracts.
+
+A significant function’s name must identify its action and the object or unit it acts on. Test the name and signature before reading the comment. For example, getOrMaterialiseCell signals a possible allocation, and remapCellsAfterTextReplacement identifies a projection update after a committed edit. Keep established SDK entry points compatible and give their internal implementations descriptive names.
+
+## Glossary
+
+[Qualification](ontology/glossary.md#term-qualification) · [Folio](ontology/glossary.md#term-folio) · [Capability](ontology/glossary.md#term-capability) · [Block](ontology/glossary.md#concept-block) · [Passport](ontology/glossary.md#term-passport) · [Architectural layer](ontology/glossary.md#term-architecture-layer) · [Astra Assembly](ontology/glossary.md#term-astra-assembly) · [Model status](ontology/glossary.md#term-model-status)

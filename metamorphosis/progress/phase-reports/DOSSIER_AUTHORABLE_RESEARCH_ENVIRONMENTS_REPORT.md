@@ -50,3 +50,7 @@ Human decisions remain on ownership and extraction, portable layout, evidence di
 **Review trail.** [Complete directive](../../constitution/dossier-directive.md) · [Design intents DIR-016–018](../../constitution/design-intents.md#dir-016) · [Source anchors A95–A101](../../archaeology/reference-anchors/INDEX.md#a95) · [Architectural Witnesses W37–W43](../../archaeology/witnesses.md#w37).
 
 **Document verification.** The supplied directive has all 20 sections. Nine original screenshots opened at 1440 × 940 in the offline gallery. The eight structured study documents and three YAML composition examples parsed successfully. All 80 Metamorphosis Markdown documents were reachable from the project README, with 2,555 local links checked. All five new Mermaid diagrams rendered, as did the other 85 in the corpus. The DV cases describe future acceptance conditions.
+
+## Glossary
+
+[Dossier](../../ontology/glossary.md#concept-dossier) · [Waypoint / Trail](../../ontology/glossary.md#concept-waypoint) · [Witness](../../ontology/glossary.md#term-witness) · [Capability](../../ontology/glossary.md#term-capability) · [Relationship](../../ontology/glossary.md#concept-relationship) · [Document](../../ontology/glossary.md#concept-document) · [Model status](../../ontology/glossary.md#term-model-status)

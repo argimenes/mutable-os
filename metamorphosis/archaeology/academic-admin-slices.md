@@ -83,3 +83,7 @@ Set detail                                Observation picker/editor
 | Text/Agent folders, archive and section scope, authority IDs, snapshots and media objects | Preserve discoverable corpus scope and provenance. Physical folder placement and a scholar's curated Dossier membership may evolve independently. |
 
 [Historical nodes and classifications](academic-codex-sources.md#hx06) · [Claim client/controller evidence](academic-codex-sources.md#hx01) · [MU semantic passports](../ontology/semantic-knowledge.md)
+
+## Glossary
+
+[Trait](../ontology/glossary.md#concept-trait) · [Claim / Claim Qualifier](../ontology/glossary.md#concept-claim) · [Relationship](../ontology/glossary.md#concept-relationship) · [Standoff](../ontology/glossary.md#term-standoff) · [Edge / Layer](../ontology/glossary.md#concept-edge) · [Entity / Mention](../ontology/glossary.md#concept-entity) · [Model status](../ontology/glossary.md#term-model-status)

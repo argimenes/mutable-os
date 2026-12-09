@@ -327,3 +327,7 @@ Every operation below inherits the admission and publication rules in this secti
 | Cost | Preserved fragment size + k+e+h+s+b if structural. |
 | Witnesses | [W53](../archaeology/core-editor-lineage.md#w53) · [W56](../archaeology/core-editor-lineage.md#w56) · [W57](../archaeology/core-editor-lineage.md#w57) |
 | Verification | Unwrite half a mentioned name, detach anchor, choose a new gap, restore and undo restoration; inspect origin and retained Ghost. |
+
+## Glossary
+
+[Ghost](../ontology/glossary.md#concept-ghost) · [Standoff property](../ontology/glossary.md#concept-standoff-property) · [Unicode scalar](../ontology/glossary.md#term-unicode-scalar) · [Endpoint affinity](../ontology/glossary.md#term-affinity) · [Text splice](../ontology/glossary.md#term-splice) · [Selection / caret](../ontology/glossary.md#concept-selection) · [Model status](../ontology/glossary.md#term-model-status)

@@ -60,3 +60,7 @@ The Atlas now opens at the entity hierarchy. Each passport links to parent, rele
 Phase II establishes architectural evidence, alternatives and reviewable contracts. The investigation used tracked source, existing tests as witnesses and earlier measured reports. The new diagrams are documentary. Protocols, technology selection, benchmark execution and implementation await subsequent authorisation.
 
 **Documentary verification.** All 40 Markdown documents were reachable from the workspace README, including 38 entity passports in the catalogue. All 1,137 relative links and fragments resolved. Chromium rendered all 27 Mermaid diagrams using the repository's installed distribution. Both recorded directives matched their supplied attachments byte for byte.
+
+## Glossary
+
+[Portal](../../ontology/glossary.md#concept-portal) · [Attachment](../../ontology/glossary.md#concept-attachment) · [Passport](../../ontology/glossary.md#term-passport) · [Folio](../../ontology/glossary.md#term-folio) · [Character / Cell / SPAN](../../ontology/glossary.md#concept-character) · [Block](../../ontology/glossary.md#concept-block) · [IME composition](../../ontology/glossary.md#term-ime) · [Model status](../../ontology/glossary.md#term-model-status)

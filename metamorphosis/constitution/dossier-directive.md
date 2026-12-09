@@ -489,3 +489,7 @@ Stop and submit the findings for review.
 The objective is not to reproduce the Architecture Atlas as another hardcoded application.
 
 The objective is to enable Mutable to author environments like the Architecture Atlas dynamically, using its own compositional and semantic vocabulary.
+
+## Glossary
+
+[Dossier](../ontology/glossary.md#concept-dossier) · [Mutable](../ontology/glossary.md#term-mutable) · [Waypoint / Trail](../ontology/glossary.md#concept-waypoint) · [Relationship](../ontology/glossary.md#concept-relationship) · [Projection](../ontology/glossary.md#concept-projection) · [Block](../ontology/glossary.md#concept-block)

@@ -87,3 +87,7 @@ Do not confuse input ownership with permission to mutate a resource.
 Integrate these findings into the Engineering Constitution, desktop interaction architecture, capability contracts, Data Structure Passports, Coherence Cadence inventory and prospective Mutable SDK.
 
 No production implementation is authorised.
+
+## Glossary
+
+[Nexus](../ontology/glossary.md#term-nexus) · [Capability](../ontology/glossary.md#term-capability) · [Command / Event](../ontology/glossary.md#concept-command) · [Standoff property](../ontology/glossary.md#concept-standoff-property) · [Mutable](../ontology/glossary.md#term-mutable) · [Block](../ontology/glossary.md#concept-block) · [IME composition](../ontology/glossary.md#term-ime)

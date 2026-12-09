@@ -19,3 +19,17 @@
 - Trigger derived UI work from changes to its actual source data, not generic text-edit or document-revision events. Backlinks depend on entity-reference standoff properties: ordinary typing and automatic offset rebasing must not rebuild their inventory or refresh summaries. Resolve current occurrence ranges when previewing/navigating. Debounce or coalesce genuinely necessary burst work only after eliminating irrelevant triggers.
 - When changing work triggered by text edits, add a meaningful regression check for bounded work (such as property reads, layout reads, full-document scans, snapshots, network requests or unrelated DOM updates). Correct output alone is not sufficient. Use the real Flint typing benchmark for before/after measurements when performance is in question; do not treat headless frame timing as guaranteed user-visible latency.
 - Keep persistence, full validation, vault discovery and indexing outside the per-keystroke path. Deferring unnecessary work is not a substitute for removing it; deferred work must retain cancellation and stale-result checks where applicable.
+
+# Human legibility qualification
+
+Read and apply the [Human Legibility Engineering Standard](metamorphosis/constitution/human-legibility.md) before modifying implementation, tests, experiments or executable infrastructure. Preserve the reasoning in existing source. When behaviour changes, update its explanation at the same decision site.
+
+Give substantive modules, data structures and significant functions contracts an incoming developer can understand before reading their bodies. Name the owner, coordinate space, return value, important side effects and failure boundary. Explain policies, optimisations, workload limits and unknown tuning provenance. Avoid the compressed, context-dependent style called Astra Assembly. Include a human-legibility check and evidence of preserved behaviour and bounded work in each implementation assignment.
+
+Include a Glossary in each human-maintained file. Define specialised terms locally or link their stable identifiers in the [project glossary](metamorphosis/ontology/glossary.md). Explain the coordinate unit, origin and lifetime wherever a term has several meanings. Keep schema-valid documentation in configuration files and preserve generated artifacts as evidence. Check glossary references alongside function contracts.
+
+A significant function’s name must identify its action and the object or unit it acts on. Test the name and signature before reading the comment. For example, getOrMaterialiseCell signals a possible allocation, and remapCellsAfterTextReplacement identifies a projection update after a committed edit. Keep established SDK entry points compatible and give their internal implementations descriptive names.
+
+## Glossary
+
+[Bounded-work check](metamorphosis/ontology/glossary.md#term-bounded-work) · [Document](metamorphosis/ontology/glossary.md#concept-document) · [Vault / Cavern / Space](metamorphosis/ontology/glossary.md#concept-vault) · [Position / Range](metamorphosis/ontology/glossary.md#concept-position) · [Character / Cell / SPAN](metamorphosis/ontology/glossary.md#concept-character) · [Viewport](metamorphosis/ontology/glossary.md#term-viewport) · [IME composition](metamorphosis/ontology/glossary.md#term-ime) · [Astra Assembly](metamorphosis/ontology/glossary.md#term-astra-assembly)

@@ -83,3 +83,7 @@ BENCHMARK_SKIP_CPU_PROFILE=1 BENCHMARK_SKIP_SCREENSHOT=1 BENCHMARK_TYPING_SAMPLE
 **Provisional choices.** Page capacity, ID bands and the interval tree are private choices. A suffix translation still costs one base update per affected page. Bulk retirement/restoration and all-hit queries can be significant. Each styled live Property still owns one native Range per mount. Browser results cover the tested Chromium build.
 
 **Later increments.** Session history currently grows with reachable commands. A bounded policy should budget both splice data and explicit Property images, evict whole oldest entries, preserve a saved-state token independently of undo depth, and report the oldest undoable edit. Persistence, multi-segment Properties, deliberate points and payload-update commands retain their planned scope. [History direction](../specifications/chrysalis-i/transactions.md) · [Requirements](../specifications/chrysalis-i/requirements.md)
+
+## Glossary
+
+[Augmented interval tree](../ontology/glossary.md#term-interval-tree) · [Directory](../ontology/glossary.md#term-directory) · [Text splice](../ontology/glossary.md#term-splice) · [Owner revision](../ontology/glossary.md#term-revision) · [Standoff anchor handle](../ontology/glossary.md#term-anchor-handle) · [Unicode scalar](../ontology/glossary.md#term-unicode-scalar) · [IME composition](../ontology/glossary.md#term-ime) · [Model status](../ontology/glossary.md#term-model-status)

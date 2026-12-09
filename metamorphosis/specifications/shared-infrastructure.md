@@ -31,3 +31,7 @@
 | Special-case accretion to decline | An app-specific branch in a shared edit, Save or dispatch path confers no general guarantee. | Adding one model-specific callback to Cell insertion would run on every writer. Bind the retrieval provider after a confirmed source change instead. |
 
 [Audit](../atlas/extension-first-audit.md) · [Proposed revision records](../decisions/register.md#extension-review)
+
+## Glossary
+
+[Vault / Cavern / Space](../ontology/glossary.md#concept-vault) · [Transaction](../ontology/glossary.md#concept-transaction) · [Command / Event](../ontology/glossary.md#concept-command) · [Capability / permission](../ontology/glossary.md#concept-capability) · [Selection / caret](../ontology/glossary.md#concept-selection) · [Document](../ontology/glossary.md#concept-document) · [Model status](../ontology/glossary.md#term-model-status)

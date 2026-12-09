@@ -86,3 +86,7 @@ flowchart LR
 | **FV04 · Check fidelity and locality** | Compare a born-digital two-column PDF, an image-only page and a IIIF Canvas with OCR in a different unit. Include a non-BMP character. Check heading and footnote order, code-point conversion, crop/zoom round-trip and unresolved segments. With viewers closed, count extraction requests, credentialed tile reads and layout work during unrelated typing. |
 
 These are proposed acceptance cases. Source inspection and earlier qualifications establish the current behaviours above. The Phase V directive approved this investigation. The ownership and interchange decisions remain open. [Approval record](../decisions/register.md#phase-v-authority) [Coverage](../progress/entity-coverage.md#folio) · [Review questions](../progress/open-questions.md#q43)
+
+## Glossary
+
+[IIIF](../ontology/glossary.md#term-iiif) · [Folio](../ontology/glossary.md#term-folio) · [Dossier](../ontology/glossary.md#concept-dossier) · [Claim / Claim Qualifier](../ontology/glossary.md#concept-claim) · [Facsimile](../ontology/glossary.md#term-facsimile) · [Witness](../ontology/glossary.md#term-witness) · [Model status](../ontology/glossary.md#term-model-status)

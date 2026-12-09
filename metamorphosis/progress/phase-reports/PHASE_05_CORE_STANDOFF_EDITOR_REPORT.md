@@ -57,3 +57,7 @@ Source observations use Mutable revision `95334c710313e41ccee6e4f91810ba9bca2fcc
 **Handoff.** Phase VI owns full transaction ordering, history retention, cross-owner acceptance and recovery beyond local revision checks. Phase VII owns composition and advanced Ghost presentation. Phase VIII owns measured geometry strategy, advanced rendering and level of detail. Phase IX owns durable encodings, indexing, retrieval and recovery. Phase V ends at this architectural review. [Investigation programme](../investigation-programme.md)
 
 **Subsequent architectural clarification.** The default containment query scans the resident Text Block’s master Property collection against current boundary Cell indexes. Exact boundary lookup uses the Cell’s inverse arrays. The revised contract gives a suffix sweep for character indexes and encoding offsets, with examples where only one coordinate changes. [Containment contract](../../specifications/core-editor.md#containment) · [Review record](../../decisions/register.md#property-containment)
+
+## Glossary
+
+[Ghost](../../ontology/glossary.md#concept-ghost) · [Character / Cell / SPAN](../../ontology/glossary.md#concept-character) · [Standoff](../../ontology/glossary.md#term-standoff) · [Folio](../../ontology/glossary.md#term-folio) · [UTF-16 code unit](../../ontology/glossary.md#term-utf16-unit) · [Endpoint affinity](../../ontology/glossary.md#term-affinity) · [IME composition](../../ontology/glossary.md#term-ime) · [Model status](../../ontology/glossary.md#term-model-status)

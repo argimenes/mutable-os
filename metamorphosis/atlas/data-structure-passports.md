@@ -289,3 +289,7 @@ DS03 owns authoritative text and Document Standoff records with independently id
 **Managed text proposal.** DS03 holds participating text. A layer owns addressable contributions and view mappings; DS01 Cells can be absent. DS04/07 describe the canonical splice and binding transition at promotion or demotion. DS02 also qualifies geometry against the presentation generation when a label or delimiter changes wrapping without a text revision. [CI-F30 contract](../specifications/chrysalis-i/text-layers.md)
 
 **CI-F31/F32 · proposed rendering inputs.** DS01 retains logical character addresses even when an occurrence hosts an alternative inline graphic. DS02 publishes measured glyph/line fragments once for navigation and overlays. Compact, revision-qualified token groups belong to ephemeral layers and can release graphics independently of source text. [Types and cache lifetimes](../specifications/chrysalis-i/types.md#glyph-units) · [Damage and release](../specifications/chrysalis-i/algorithms.md#glyph-damage)
+
+## Glossary
+
+[Nexus](../ontology/glossary.md#term-nexus) · [Passport](../ontology/glossary.md#term-passport) · [Text splice](../ontology/glossary.md#term-splice) · [Publication](../ontology/glossary.md#term-publication) · [Unicode scalar](../ontology/glossary.md#term-unicode-scalar) · [Registration](../ontology/glossary.md#term-registration) · [IME composition](../ontology/glossary.md#term-ime) · [Model status](../ontology/glossary.md#term-model-status) · [Ephemeral Property layer](../ontology/glossary.md#term-property-layer)

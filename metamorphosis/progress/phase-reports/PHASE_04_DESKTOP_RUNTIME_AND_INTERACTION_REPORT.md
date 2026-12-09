@@ -99,3 +99,7 @@ This was documentation verification. The evidence for product behaviour consists
 ### Proposed Phase V
 
 Investigate the core standoff text editor. Follow one character through logical text, resident Cell, mounted SPAN, selection and annotation endpoints, mutation, layout invalidation and incremental rendering. Reuse the witness convention to compare historical implementation, current authority, different occurrences, consumers and bounded-work tests. Carry forward unresolved coordinate, affinity, IME and history questions. Phase IV stops here for human review. [Investigation programme](../investigation-programme.md)
+
+## Glossary
+
+[Registration](../../ontology/glossary.md#term-registration) · [Relationship](../../ontology/glossary.md#concept-relationship) · [Witness](../../ontology/glossary.md#term-witness) · [Command / Event](../../ontology/glossary.md#concept-command) · [Anchor](../../ontology/glossary.md#concept-anchor) · [Qualification](../../ontology/glossary.md#term-qualification) · [IME composition](../../ontology/glossary.md#term-ime) · [Model status](../../ontology/glossary.md#term-model-status)

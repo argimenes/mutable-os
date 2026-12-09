@@ -1227,3 +1227,7 @@ Phase V succeeds when the human architect and a future implementation agent can 
 The resulting architecture should preserve the expressive power of Speedy while making its essential machinery easier to understand, implement, verify and maintain.
 
 **The objective is not to invent a more elaborate editor architecture. It is to recover and formalise the smallest coherent architecture capable of delivering Mutable's distinctive text and standoff capabilities.**
+
+## Glossary
+
+[Standoff property](../ontology/glossary.md#concept-standoff-property) · [Folio](../ontology/glossary.md#term-folio) · [Text coordinates](../ontology/glossary.md#term-coordinates) · [Ghost](../ontology/glossary.md#concept-ghost) · [Standoff](../ontology/glossary.md#term-standoff) · [Character / Cell / SPAN](../ontology/glossary.md#concept-character) · [IME composition](../ontology/glossary.md#term-ime)

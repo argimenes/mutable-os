@@ -81,3 +81,7 @@ The Phase V directive gives ordinary local editing, precise scholarly boundaries
 ### DIR-022 · First-party construction through extension
 
 The architect intends Astra to build substantial new Mutable functionality through the same expressive contracts that define the prospective SDK. Review the construction cost, withdrawal behaviour and effect on existing Nexus Points before widening a foundation. Scope any generalisation to a demonstrated need and retain the counterexample that justified it. [Authorisation](extension-first-directive.md) · [Exercises and construction evidence](../atlas/extension-first-exercises.md)
+
+## Glossary
+
+[Folio](../ontology/glossary.md#term-folio) · [Character / Cell / SPAN](../ontology/glossary.md#concept-character) · [Dossier](../ontology/glossary.md#concept-dossier) · [Block](../ontology/glossary.md#concept-block) · [Vault / Cavern / Space](../ontology/glossary.md#concept-vault) · [Witness](../ontology/glossary.md#term-witness)

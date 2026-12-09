@@ -397,3 +397,7 @@ An attributable contribution in a conversation Document has its own native conta
 L3 · Parent [RESOURCE](#resource) · Related [DOC](#doc), [BLOCK](#block), [SEM](#sem).
 
 TO-BE. An identifiable, revisioned scholarly alignment groups one or more versioned source selectors with one or more versioned counterpart passages. Its owner records relation kind, grouping, method and review. Survival can be tested by closing Folio and following the same alignment from a Claim in Dossier. Physical storage ownership and portable interchange remain open. [Contract and multiplicity](../specifications/folio-source-correspondence.md#contract) · [Maturity](../progress/entity-coverage.md#folio) · [Q43](../progress/open-questions.md#q43)
+
+## Glossary
+
+[Waypoint / Trail](glossary.md#concept-waypoint) · [Entity / Mention](glossary.md#concept-entity) · [Passport](glossary.md#term-passport) · [Witness](glossary.md#term-witness) · [Portal](glossary.md#concept-portal) · [Character / Cell / SPAN](glossary.md#concept-character) · [IME composition](glossary.md#term-ime) · [Model status](glossary.md#term-model-status)

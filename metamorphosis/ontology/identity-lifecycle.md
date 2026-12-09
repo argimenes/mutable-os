@@ -63,3 +63,7 @@ Arrows indicate how one can locate or realise the next item, conditional on the 
 **Open for human decision.** Cross-owner moves, archival retention, entity merge redirects, the continuation of a cross-block annotation, pinned-version availability and Dossier identity. These differ from routine recreation of local Cells and DOM, which requires no persistent identity. [Question register](../progress/open-questions.md)
 
 The [Dossier lifecycle proposal](../specifications/dossier.md) supplies review expectations for the two Dossier rows. Cross-owner transfer, package closure and purge remain open. [Dossier cases](../verification/dossier-scenarios.md)
+
+## Glossary
+
+[Portal](glossary.md#concept-portal) · [Waypoint / Trail](glossary.md#concept-waypoint) · [Attachment](glossary.md#concept-attachment) · [Dossier](glossary.md#concept-dossier) · [Character / Cell / SPAN](glossary.md#concept-character) · [Standoff property](glossary.md#concept-standoff-property) · [Model status](glossary.md#term-model-status)

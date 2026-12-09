@@ -190,3 +190,7 @@ sequenceDiagram
  end
  L->>S: Request focus if still eligible
 ```
+
+## Glossary
+
+[Registration](../ontology/glossary.md#term-registration) · [Admission](../ontology/glossary.md#term-admission) · [Flint](../ontology/glossary.md#term-flint) · [Capability](../ontology/glossary.md#term-capability) · [Vault / Cavern / Space](../ontology/glossary.md#concept-vault) · [Portal](../ontology/glossary.md#concept-portal) · [Model status](../ontology/glossary.md#term-model-status)
