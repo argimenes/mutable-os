@@ -72,8 +72,79 @@ test('a third-party presentation registers through the exported host SDK and los
 test('the public semantic entry point exposes factories and a disposable materialisation only', async () => {
   const sdk = await import('@metamorphosis/chrysalis-i1');
   assert.deepEqual(Object.keys(sdk).sort(), [
+    'createCellProjection',
     'createRegistry',
     'createRuntime',
     'materialiseCells',
   ]);
+});
+
+test('a bounded-read consumer can construct independent lazy projections through public contracts', async () => {
+  const { createCellProjection, materialiseCells } = await import('@metamorphosis/chrysalis-i1');
+  assert.equal(materialiseCells, createCellProjection);
+  const registry = createRegistry();
+  installFoundation(registry);
+  const runtime = createRuntime(registry, trialGraph('🙂' + 'x'.repeat(32_768)));
+  const editor = runtime.editor(refs.text);
+  const readWidths = [];
+  const source = {
+    get length() { return editor.length; },
+    get publishing() { return editor.publishing; },
+    get revision() { return editor.revision; },
+    subscribe: editor.subscribe,
+    readRange(start, end) {
+      readWidths.push(end - start);
+      return editor.readRange(start, end);
+    },
+  };
+  const left = createCellProjection(source);
+  const right = createCellProjection(source);
+  assert.equal(left.length, 32_769);
+  assert.equal(left.at(left.length), undefined);
+  assert.equal(left.at(0.5), undefined);
+  assert.deepEqual(readWidths, []);
+  const smile = left.at(0);
+  assert.equal(smile.scalar, '🙂');
+  assert.equal(left.at(0), smile);
+  assert.notEqual(right.at(0), smile);
+  assert.equal(readWidths.length, 2);
+  assert.ok(readWidths.every((count) => count > 0 && count < editor.length));
+  const replace = (start, end, text) => editor.dispatch({ kind: 'replace', start, end, text }, editor.revision);
+  replace(0, 0, 'a');
+  assert.equal(left.at(1), smile);
+  replace(1, 2, '');
+  editor.dispatch({ kind: 'undo' }, editor.revision);
+  assert.equal(left.at(1).scalar, '🙂');
+  assert.notEqual(left.at(1), smile);
+  left.dispose();
+  left.dispose();
+  assert.equal(left.at(0), undefined);
+  runtime.dispose();
+  assert.equal(right.length, 0);
+  assert.equal(right.at(1), undefined);
+});
+
+test('atomic registration reserves the exact detached provider keys after all callbacks return', () => {
+  const registry = createRegistry();
+  const annotation = { key: 'sample/existing@1', label: 'Original', includeStart: false, includeEnd: false };
+  registry.install({ annotations: [annotation] });
+  let reads = 0;
+  registry.install({ annotations: [{
+    ...annotation, label: 'Independent',
+    get key() { return ++reads === 1 ? 'sample/other@1' : annotation.key; },
+  }] });
+  assert.equal(reads, 1);
+  assert.equal(registry.annotation(annotation.key).label, 'Original');
+  assert.equal(registry.annotation('sample/other@1').label, 'Independent');
+  const nested = { ...annotation, key: 'sample/nested@1' };
+  const outer = { ...annotation, key: 'sample/outer@1' };
+  assert.throws(() => registry.install({ annotations: [outer, {
+    ...nested,
+    get label() {
+      registry.install({ annotations: [nested] });
+      return 'Conflicting outer definition';
+    },
+  }] }), /duplicate type/);
+  assert.equal(registry.annotation(nested.key).label, 'Original');
+  assert.throws(() => registry.annotation(outer.key), /unknown annotation/);
 });

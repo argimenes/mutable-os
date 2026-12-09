@@ -19,19 +19,21 @@ function validateTypeKey(key: string) {
 }
 /** Validate relationship direction, kind and cardinality. Freeze a copy so a later caller mutation cannot alter the installed rule. */
 function validateAndFreezeRole(rule: Role) {
+  const { name, peer, end, kind, min, max } = rule;
+  const ruleImage = Object.freeze({ name, peer, end, kind, min, max });
   if (
-    !rule.name ||
-    !rule.peer ||
-    !['subject', 'object'].includes(rule.end) ||
-    !['owned', 'reference'].includes(rule.kind) ||
-    !Number.isSafeInteger(rule.min) ||
-    rule.min < 0 ||
-    !(rule.max === Infinity || Number.isSafeInteger(rule.max)) ||
-    rule.max < rule.min
+    !ruleImage.name ||
+    !ruleImage.peer ||
+    !['subject', 'object'].includes(ruleImage.end) ||
+    !['owned', 'reference'].includes(ruleImage.kind) ||
+    !Number.isSafeInteger(ruleImage.min) ||
+    ruleImage.min < 0 ||
+    !(ruleImage.max === Infinity || Number.isSafeInteger(ruleImage.max)) ||
+    ruleImage.max < ruleImage.min
   ) {
     throw Error('invalid relationship declaration');
   }
-  return Object.freeze({ ...rule });
+  return ruleImage;
 }
 /** Create an isolated type namespace shared by graphs that receive this registry. */
 export function createRegistry(): Registry {
@@ -49,19 +51,24 @@ export function createRegistry(): Registry {
         batchKeys.add(key);
       }
       /** Admit owned-child declarations and traversal callbacks together so hosts cannot see a partially checked Block contract. */
-      const admittedBlocks = (batch.blocks ?? []).map((definition) => {
-        reserveTypeKey(definition.key);
-        if (
-          definition.validateData !== undefined &&
-          typeof definition.validateData !== 'function'
-        ) {
+      const admittedBlocks = Array.from(batch.blocks ?? [], (provider) => {
+        const {
+          key, roles: offeredRoles, navigation: offeredNavigation,
+          validateData, capabilities, movableRoles,
+        } = provider;
+        const navigation = offeredNavigation && Object.freeze({
+          enter: offeredNavigation.enter,
+          step: offeredNavigation.step,
+          verticalTraversal: offeredNavigation.verticalTraversal,
+        });
+        const movable = Object.freeze([...(movableRoles ?? [])]);
+        if (validateData !== undefined && typeof validateData !== 'function') {
           throw Error('invalid data validator');
         }
-        const roles = definition.roles.map(validateAndFreezeRole);
+        const roles = Array.from(offeredRoles, validateAndFreezeRole);
         if (new Set(roles.map((role) => role.end + '/' + role.name)).size !== roles.length) {
           throw Error('ambiguous role');
         }
-        const navigation = definition.navigation;
         if (
           navigation &&
           (typeof navigation.enter !== 'function' ||
@@ -71,7 +78,7 @@ export function createRegistry(): Registry {
         ) {
           throw Error('invalid navigation policy');
         }
-        for (const name of definition.movableRoles ?? []) {
+        for (const name of movable) {
           if (
             !roles.some(
               (role) => role.name === name && role.end === 'subject' && role.kind === 'owned',
@@ -81,31 +88,30 @@ export function createRegistry(): Registry {
           }
         }
         return Object.freeze({
-          key: definition.key,
-          navigation:
-            navigation &&
-            Object.freeze({
-              enter: navigation.enter,
-              step: navigation.step,
-              verticalTraversal: navigation.verticalTraversal,
-            }),
-          movableRoles: Object.freeze([...(definition.movableRoles ?? [])]),
-          validateData: definition.validateData,
+          key,
+          navigation,
+          movableRoles: movable,
+          validateData,
           roles: Object.freeze(roles),
-          capabilities: Object.freeze([...definition.capabilities]),
+          capabilities: Object.freeze([...capabilities]),
         });
       });
-      const admittedAnnotations = (batch.annotations ?? []).map((definition) => {
-        reserveTypeKey(definition.key);
+      const admittedAnnotations = Array.from(batch.annotations ?? [], (provider) => {
+        const { key, label, includeStart, includeEnd } = provider;
+        const definition = Object.freeze({ key, label, includeStart, includeEnd });
         if (
-          !definition.label ||
-          typeof definition.includeStart !== 'boolean' ||
-          typeof definition.includeEnd !== 'boolean'
+          !label ||
+          typeof includeStart !== 'boolean' ||
+          typeof includeEnd !== 'boolean'
         ) {
           throw Error('invalid range policy');
         }
-        return Object.freeze({ ...definition });
+        return definition;
       });
+      // A provider getter may have installed an independent definition while its inputs were
+      // being copied. Check all captured keys after the last provider call and before publishing.
+      for (const definition of admittedBlocks) reserveTypeKey(definition.key);
+      for (const definition of admittedAnnotations) reserveTypeKey(definition.key);
       for (const definition of admittedBlocks) {
         blocks.set(definition.key, definition);
       }

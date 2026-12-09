@@ -1,0 +1,112 @@
+/** Install provider declarations and nominate navigable children inside a mounted scope.
+ *
+ * Glossary
+ * [Registry](../../ontology/glossary.md#term-registry) — Installed definitions against which instances are admitted.
+ * [Ref](../../ontology/glossary.md#term-ref) — Identifies one Block by its owner and local ID.
+ * [Role](../../ontology/glossary.md#term-role) — A named, constrained relationship endpoint.
+ */
+import type { BlockReference } from './records.ts';
+
+/** One endpoint of a relationship declared by a Block type. The peer must expose the named
+ * capability; min and max count matching relationships at this endpoint. */
+export interface Role {
+  /** Relationship name exposed by this endpoint for traversal and validation. */
+  readonly name: string;
+  /** Which participant declares the constraint: the subject initiates the relationship and the object receives it. */
+  readonly end: 'subject' | 'object';
+  /** An owned relationship gives its child a parent. A reference can target a Block that already has a parent. */
+  readonly kind: 'owned' | 'reference';
+  /** Capability required of the Block at the opposite endpoint. */
+  readonly peer: string; // required capability on the other end
+  /** Fewest matching relationships this endpoint can have in an admitted graph. */
+  readonly min: number;
+  /** Greatest allowed matching count. Infinity permits any number. */
+  readonly max: number;
+}
+export type Direction = 'left' | 'right' | 'up' | 'down';
+export interface NavigationIntent {
+  /** Physical arrow direction supplied by the browser adapter. */
+  readonly direction: Direction;
+  /** True when moving forward in logical reading order, including across bidirectional text. */
+  readonly advance: boolean; // logical text order, independent of the physical key
+}
+export type VerticalTraversal = 'sequential' | 'directional';
+/** Read-only view of the current policy domain while resolving a request. origin is the
+ * initiating Block and scope is the presentation root. */
+export interface NavigationContext {
+  /** Nearest domain's policy for an Up/Down step, including this domain. */
+  readonly verticalTraversal?: VerticalTraversal;
+  /** Block whose navigation policy is deciding which child to enter or leave. */
+  readonly domain: BlockReference;
+  /** Block where this navigation request began. */
+  readonly origin: BlockReference;
+  /** Root of the mounted presentation within which a destination must remain reachable. */
+  readonly scope: BlockReference;
+  /** Read the domain’s current children in traversal order for the supplied role. */
+  children(role: string): readonly BlockReference[];
+  /** Frozen authored configuration exposed to this policy by the domain. */
+  readonly settings: Readonly<Record<string, unknown>>;
+}
+/** An ordered list nominates immediate children to enter. stop claims a boundary; delegate
+ * asks an enclosing policy. */
+export type NavigationStep = readonly BlockReference[] | 'stop' | 'delegate';
+/** A provider decides how to enter a composition or leave one of its children. The navigator resolves each nominated child inside the mounted focus scope. */
+export interface NavigationPolicy {
+  /** How nested ordered sequences handle Up/Down at native line boundaries. Inherits when omitted. */
+  readonly verticalTraversal?: VerticalTraversal;
+  /** Nominate direct children to enter in priority order, using logical traversal direction. */
+  enter(context: NavigationContext, advance: boolean): readonly BlockReference[];
+  /** Given the child being left and its role, decide whether to ascend, stop or enter another
+   * child. */
+  step(context: NavigationContext, child: BlockReference, role: string, intent: NavigationIntent): NavigationStep;
+}
+/** Declare the semantic capabilities and relationship obligations shared by instances of one Block type. The registry checks and retains this provider declaration before instances are admitted. */
+export interface BlockType {
+  /** Policy that nominates or orders focus destinations for this type. Omission leaves traversal to the enclosing domain. */
+  readonly navigation?: NavigationPolicy;
+  /** Owned sequences this provider permits structural commands to modify. */
+  readonly movableRoles?: readonly string[];
+  /** Registered type identifier stored in Block records. */
+  readonly key: string;
+  /** Named abilities used to admit relationship peers, select views and identify editable text. */
+  readonly capabilities: readonly string[];
+  /** Optional cold-admission check for extension-owned authored data. */
+  readonly validateData?: (data: Readonly<Record<string, unknown>>) => boolean;
+  /** Endpoint constraints used to validate owned and reference relationships for this Block type. */
+  readonly roles: readonly Role[];
+}
+/** Endpoint affinity for inserted text. includeStart/includeEnd determine whether insertion
+ * at the respective scalar gap becomes part of the range. */
+export interface AnnotationType {
+  /** Registry key recorded as the type of each Property of this kind. */
+  readonly key: string;
+  /** Presentation name exposed to inspectors and annotation controls. */
+  readonly label: string;
+  /** True when text inserted at the start boundary joins the annotated range. */
+  readonly includeStart: boolean;
+  /** True when text inserted at the end boundary joins the annotated range. */
+  readonly includeEnd: boolean;
+}
+/** Offer a set of type definitions for atomic installation into one registry. Both families share the namespace of versioned type keys. */
+export interface RegistrationBatch {
+  /** Block types proposed together for installation. Omit when contributing only annotation types. */
+  blocks?: readonly BlockType[];
+  /** Annotation types proposed together for installation. Omit when contributing only Block types. */
+  annotations?: readonly AnnotationType[];
+}
+/** Install the complete batch before admitting its instances. Failed admission
+ * leaves previously installed definitions available. Lookups reject unknown keys. */
+export interface Registry {
+  /** Validate both type families and publish the entire batch together. Invalid or duplicate definitions fail before publication. */
+  install(batch: RegistrationBatch): void;
+  /** Get the installed Block definition for the exact key. An unknown key raises an error. */
+  block(key: string): BlockType;
+  /** Get the installed annotation definition for the exact key. An unknown key raises an error. */
+  annotation(key: string): AnnotationType;
+}
+
+/** Compatibility spelling for RegistrationBatch. */
+export type Batch = RegistrationBatch;
+
+/** Compatibility spelling for NavigationStep. */
+export type Step = NavigationStep;

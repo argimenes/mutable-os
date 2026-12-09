@@ -15,7 +15,7 @@ import {
   membership as createContentMembershipRoles,
   sequence as createSequenceNavigationPolicy,
 } from './topology.ts';
-import type { Block, BlockType, Graph, Ref, Registry, Role } from '../sdk.ts';
+import type { BlockAdmissionRecord, BlockType, GraphAdmissionRecord, BlockReference, Registry, Role } from '../sdk.ts';
 
 export const types = Object.freeze({
   workspace: 'core/workspace@1',
@@ -106,9 +106,9 @@ export const refs = Object.freeze({
 });
 /** Build fresh initial graph records around stable trial references. Only the text Block
  * carries the caller’s source string. */
-export function trialGraph(text: string): Graph {
+export function trialGraph(text: string): GraphAdmissionRecord {
   const trialRefs = refs;
-  const createTrialBlock = (ref: Ref, type: string): Block => ({ ...ref, type });
+  const createTrialBlock = (ref: BlockReference, type: string): BlockAdmissionRecord => ({ ...ref, type });
   return {
     blocks: [
       createTrialBlock(trialRefs.workspace, types.workspace),

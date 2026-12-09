@@ -11,7 +11,8 @@
  * [Anchor/head](../../ontology/glossary.md#concept-selection) — fixed and moving ends of a directed selection.
  * [IME draft](../../ontology/glossary.md#term-ime) — browser-owned provisional composition before commit.
  */
-import type { Delta, Direction, Editor, NavigationIntent } from '../sdk.ts';
+import { bindOccurrenceSelection, type SelectionUnits } from './occurrence-selection.ts';
+import type { BlockScalarGap, BlockUtf16Gap, Delta, Direction, Editor, NavigationIntent } from '../sdk.ts';
 
 const arrows: Readonly<Record<string, Direction | undefined>> = {
   ArrowLeft: 'left',
@@ -19,15 +20,9 @@ const arrows: Readonly<Record<string, Direction | undefined>> = {
   ArrowUp: 'up',
   ArrowDown: 'down',
 };
-interface SelectionUnits {
-  /** Fixed native selection endpoint in UTF-16 code units from the occurrence Text node’s start. */
-  anchor: number;
-  /** Moving native endpoint measured in the same Text node’s UTF-16 code units. */
-  head: number;
-}
 /** Map a selection endpoint through a committed splice. Gaps inside or touching the
  * replacement land at its right edge; later gaps shift by the change in UTF-16 length. */
-function rebaseUtf16Gap(gap: number, at: number, removed: number, inserted: number) {
+function rebaseUtf16Gap(gap: BlockUtf16Gap, at: BlockUtf16Gap, removed: number, inserted: number): BlockUtf16Gap {
   if (gap < at) {
     return gap;
   }
@@ -44,9 +39,9 @@ interface NativeInputHost {
   /** Occurrence-local navigation hooks for crossing or remembering a text boundary. */
   navigation?: {
     /** Offer a native boundary crossing at the supplied scalar gap to the navigation host. True claims the key. */
-    move(intent: NavigationIntent, gap: number): boolean;
+    move(intent: NavigationIntent, gap: BlockScalarGap): boolean;
     /** Record the collapsed Block-local scalar gap for later re-entry into this occurrence. */
-    remember(gap: number): void;
+    remember(gap: BlockScalarGap): void;
   };
   /** True when the host routes keyboard events and needs a selection bookmark on blur. */
   externalKeys?: boolean;
@@ -81,6 +76,8 @@ export function bindNativeEditingGateway(
   refreshRanges: () => void,
   { clipboard, navigation, externalKeys = false, historyFocus }: NativeInputHost,
 ) {
+  const { convertDomBoundaryToTextOffset, readDirectedUtf16Selection, setDirectedUtf16Selection } =
+    bindOccurrenceSelection(surface, node);
   const events = new AbortController();
   const options = { signal: events.signal };
   let composition: NativeComposition | undefined;
@@ -113,49 +110,6 @@ export function bindNativeEditingGateway(
     } catch (error) {
       report(String(error));
     }
-  }
-  /** Convert a node-relative DOM selection boundary to a UTF-16 gap in the occurrence’s single Text node. Container boundaries
-   * map to the start or end of the only Text node. */
-  function convertDomBoundaryToTextOffset(container: Node | null, unit: number) {
-    if (container === node) {
-      return unit;
-    }
-    if (container === surface) {
-      return unit ? node.length : 0;
-    }
-    throw Error('selection outside the editor');
-  }
-  /** Read both directed endpoints only when this occurrence contains them. Return UTF-16
-   * units as supplied by the DOM. */
-  function readDirectedUtf16Selection(): SelectionUnits | undefined {
-    const nativeSelection = window.getSelection();
-    if (
-      !nativeSelection ||
-      !surface.contains(nativeSelection.anchorNode) ||
-      !surface.contains(nativeSelection.focusNode)
-    ) {
-      return;
-    }
-    return {
-      anchor: convertDomBoundaryToTextOffset(
-        nativeSelection.anchorNode,
-        nativeSelection.anchorOffset,
-      ),
-      head: convertDomBoundaryToTextOffset(nativeSelection.focusNode, nativeSelection.focusOffset),
-    };
-  }
-  /** Install a directed native selection using Block-local UTF-16 gaps. An already matching selection stays untouched to preserve the browser caret. */
-  function setDirectedUtf16Selection(anchor: number, head: number) {
-    const nativeSelection = window.getSelection();
-    if (
-      nativeSelection?.anchorNode === node &&
-      nativeSelection.focusNode === node &&
-      nativeSelection.anchorOffset === anchor &&
-      nativeSelection.focusOffset === head
-    ) {
-      return;
-    }
-    nativeSelection?.setBaseAndExtent(node, anchor, node, head);
   }
   /** Submit an ordered UTF-16 selection as a Block-local scalar replacement. The synchronous
    * delta patches text before this call positions the caret. Record both native selections
@@ -278,7 +232,7 @@ export function bindNativeEditingGateway(
       if ((backward && at === 0) || (!backward && at === node.length)) {
         return;
       }
-      const sel = window.getSelection()!;
+      const sel = surface.ownerDocument.getSelection()!;
       sel.modify(
         'extend',
         backward ? 'backward' : 'forward',
@@ -362,7 +316,7 @@ export function bindNativeEditingGateway(
     if (horizontal && node.length) {
       // At a logical endpoint a bidi run can still have a native visual neighbour.
       // Consult the browser's shaped caret before offering a Block transition.
-      const sel = window.getSelection()!;
+      const sel = surface.ownerDocument.getSelection()!;
       sel.modify('move', direction as 'left' | 'right', 'character');
       const nativeMoved =
         surface.contains(sel.focusNode) && readDirectedUtf16Selection()?.head !== unit;
@@ -621,7 +575,7 @@ export function bindNativeEditingGateway(
     },
     /** Restore a structural bookmark in scalar gaps, clamped to the current Block length before
      * converting to DOM offsets. */
-    restoreSelection(anchor: number, head: number) {
+    restoreSelection(anchor: BlockScalarGap, head: BlockScalarGap) {
       surface.focus();
       setDirectedUtf16Selection(
         editor.unitAt(Math.min(anchor, editor.length)),

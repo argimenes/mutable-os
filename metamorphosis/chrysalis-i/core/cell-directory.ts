@@ -12,7 +12,7 @@
  * [Scalar index](../../ontology/glossary.md#term-scalar-index) — Zero-based position of an existing Unicode scalar inside its Block.
  * [Object identity](../../ontology/glossary.md#term-object-identity) — Two references can designate the same live object even after its address within an ordered sequence changes.
  */
-import type { Cell } from './cells.ts';
+import type { Cell } from '../sdk.ts';
 import { replaceDirectoryPageSpan } from './directory.ts';
 
 // I1-C compared neighbouring and random reads, allocations and reference copies.

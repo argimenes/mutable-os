@@ -1,0 +1,90 @@
+# Using the Chrysalis SDK
+
+A Document owns its revision, history and authored content. A Block reference identifies a target within that owner. A mounted view supplies presentation and receives only the capabilities its host lends to it. An independently written semantic client can run with no DOM. An HTML provider can receive an editor that expires at unmount. [Public entry](index.ts) · [Independent provider test](test/external.test.mjs)
+
+## Choose an entry point
+
+| Package entry | Caller and contract |
+|---|---|
+| `@metamorphosis/chrysalis-i1` | A host creates a registry, admits a graph and owns its disposal. An independent headless consumer can use a narrower editor, Document authority, topology reader or Cell projection. |
+| `/foundation` and `/topology` | Built-in providers install Block definitions through the same registry and navigation callbacks available to external providers. |
+| `/navigation` | Resolves traversal within the presentation root through registered policies and topology reads. A policy nominates immediate children or delegates. The host decides actual focus. |
+| `/html`, `/foundation/html` and `/topology/html` | Register and mount presentation providers. A provider's ViewPort scopes access to one occurrence. Use its onClose hook for locally owned resources. |
+| `/application` | Acquire a Resource lease, discover command offerings and capture invocations. Providers contribute definitions, vocabulary, input modes or lookups. The Resource checks identity, epoch, revision and grants at dispatch. |
+| `/folder` | Local storage adapter for explicit reads, creation and verified replacement. Manual save captures a content identity before I/O. |
+
+The package export map is the supported import surface. The domain links below lead to the definitions that explain it. Implementation files in core, html and application can evolve independently of these imports. Historical proposals in the [extension specification](../specifications/chrysalis-i/sdk.md) identify additional contracts for later increments. [Export map](package.json) · [Import boundary tests](test/boundaries.test.mjs)
+
+## Register and use a capability
+
+```ts
+import { createRegistry, createRuntime, createCellProjection } from '@metamorphosis/chrysalis-i1';
+import { installFoundation, trialGraph, refs } from '@metamorphosis/chrysalis-i1/foundation';
+
+const registry = createRegistry();
+installFoundation(registry);
+registry.install({
+  annotations: [{ key: 'notes/source@1', label: 'Source', includeStart: false, includeEnd: false }],
+});
+const runtime = createRuntime(registry, trialGraph('A🌱B'));
+const editor = runtime.editor(refs.text);
+const owner = runtime.documentAuthority(refs.document);
+const cells = createCellProjection(editor);
+try {
+  const end = editor.scalarAt(3); // UTF-16 gap after 🌱 maps to scalar gap 2.
+  editor.dispatch({ kind: 'annotate', type: 'notes/source@1', start: 1, end }, owner.revision);
+  const identity = cells.at(1); // First demand can materialise the containing page.
+  owner.replay('undo', owner.revision);
+  if (identity !== cells.at(1)) throw Error('Scalar occurrence unexpectedly changed');
+} finally {
+  cells.dispose();
+  runtime.dispose();
+}
+```
+
+This host owns the runtime. A tool operating through an application lease uses command discovery and a captured invocation so execution rechecks its grants. A discovered command can be unavailable or withdrawn before activation. A direct Editor is already an authority-bearing port. [Provider definitions](sdk/registration.ts) · [Command contracts](application/command-contracts.mts) · [Captured tool example](host/interaction-lab.mjs)
+
+## Records, authority and events
+
+| Value | Meaning and lifetime |
+|---|---|
+| BlockReference | Owner and local ID, valid to persist. Resolution requires current membership. Reopening can produce a different resident object for the same reference. |
+| GraphAdmissionRecord, BlockAdmissionRecord, RelationshipAdmissionRecord | Input to admission. Block types and endpoint rules validate membership. Settings are copied. Independently known content and relationship clocks may be supplied at or below the initial owner revision. Unknown clocks remain absent. Durable file envelopes have their own schema and compatibility floor. |
+| RegistrationBatch, NavigationStep | A proposed set of type declarations, or an outcome returned to a navigation caller. Installed semantic types live for their registry's lifetime. Duplicate type keys reject atomically across both families. |
+| Runtime, DocumentAuthority, Editor | A runtime manages graph residency. Its Document authority serves every active Block of that owner, including a root with no text. An editor addresses one active text-bearing Block. Reversible retirement suspends that editor until replay. Permanent retirement and disposal end subscriptions. |
+| WriterPrimitive, Receipt, Delta | A revision-checked request, its synchronous outcome and a published Block change. A no-op can return an unchanged receipt. One owner commit can affect both relationships and a text Block. Block, structure and owner observers see installed state. Delta detail is available through the last synchronous owner observer, then expires. |
+| PropertySegmentSnapshot | Numerical image of a particular nonempty Block-local, half-open scalar interval at one revision. Query the editor again by ID to resolve current bounds. Ordinary suffix movement is implied by the splice. Explicit exceptions carry reversible images. |
+| RuntimeWork and Diagnostics | Snapshot of cumulative work and current retention gauges. Consult each field's charging point. Read them around the operation being qualified. |
+
+Legacy type names Ref, Block, Graph, Edge, Batch, Step, Command, Mark and Work remain exported. The public materialiseCells spelling names the same factory as createCellProjection. Imports remain source-compatible. [Records](sdk/records.ts) · [Authority](sdk/runtime.ts) · [Editing and history](sdk/editing.ts) · [Diagnostics](sdk/diagnostics.ts)
+
+## Choose coordinates and projection lifetime
+
+Use a BlockScalarGap for an insertion boundary or Property endpoint. Both zero and the final gap are valid. A BlockScalarIndex addresses an existing scalar and excludes the final gap. BlockUtf16Gap describes a native offset. A supplementary scalar occupies two UTF-16 units. Converting the middle of a surrogate pair fails. A combining sequence may have several scalars and one perceived grapheme. Native selection stores anchor and moving head in order, including backward selections. Viewport hits enter in CSS pixels and the mounted surface resolves them to Block-local gaps. The SDK has no universal Document-wide text offset. [Coordinate types](sdk/text-coordinates.ts) · [Static oracle](test/semantic-sdk.compile.mts) · [Occurrence selection adapter](html/occurrence-selection.ts)
+
+The type distinctions are erased at runtime. Existing raw numeric callers and arithmetic results still require an explicit choice of unit. Conversion and range admission validate the position against the current Block. Persist a semantic reference and a suitable revision when a delayed operation depends on these positions. [Buffer conversions](core/text-buffer.ts) · [Gap and interval qualification](test/delta.test.mjs)
+
+A Cell identifies one scalar occurrence inside one projection. Independent projections have independent identities. A surviving scalar keeps its Cell across offset shifts. Undo of deleted text can produce the same value with a new Cell identity. Reading length allocates no Cells. A first index read may fill nearby slots from one bounded slice. A retained, reversibly retired editor rejects projection reads until it revives. Permanent writer closure, failed subscription or explicit disposal releases the directory. Thereafter length is zero and at returns undefined. When borrowing a mounted editor, call `port.onClose(cells.dispose)` so unmount releases the consumer-owned directory even if its writer remains resident. No persistent Cell ID or reverse-position index is part of this contract. [Cell contracts](sdk/cell-projection.ts) · [Projection implementation](core/cells.ts) · [Page allocation measurements](qualification/i1c/cell-compare.mjs)
+
+## Provider ownership and withdrawal
+
+| Provider | Discovery and activation | Conflict, replacement and release |
+|---|---|---|
+| Semantic type and navigation policy | Host installs definitions, a Block names its registered key, admission checks its type and bilateral role capabilities. The navigator uses the policy in scope. | Static within this registry. Create a fresh registry for different semantics. Unknown types fail admission. Live semantic provider replacement, opaque cold reopen and missing-provider recovery need an explicit compatibility policy in I5. |
+| View and annotation style | Host registers a presenter or style by type. Mount supplies a scoped ViewPort. A headless editor needs no presenter. | Duplicate keys reject. Disposing an occurrence tears down DOM and borrowed port subscriptions. A separately constructed view registry can present the same authored resource differently. Current view registration has no per-provider uninstall. |
+| Command, vocabulary and input mode | A descriptor supplies action and applicability. Discovery consults vocabulary. Dispatch resolves a versioned target, actor and current grant. A mode handles physical input in its own scope. | Versioned command/gesture registration and withdrawal apply to the installing handle. Closing a parent unwinds its nested frames. Revalidate at execution, including after async discovery. |
+| Lookup | Register a keyed async provider, open a scope-bound session, choose a provider and publish detached rows with the request signal. | Withdrawal, supersession and scope closure invalidate the row. A nested menu releases its frame, DOM and action listeners on that signal. A new provider can reuse the same key with a fresh lifetime. |
+| Cell projection | A consumer lends a bounded reader and subscription for one text Block. A renderer can use the structural CellProjection interface or work directly with text. | Disposal affects that projection alone. Canonical text and other projections survive. There is no global projection registry or durable Cell format. |
+
+The bilateral tests exercise independent semantic and HTML providers, targeted command rejection, generic lookup substitution, withdrawal and retained menu actions. The headless compile excludes DOM and Node globals. [Public semantic tests](test/external.test.mjs) · [Headless compiler and import checks](test/boundaries.test.mjs) · [Application and lookup providers](test/i4.test.mjs) · [Nested lookup withdrawal](test/lookup-result-menu.test.mjs)
+
+## Glossary
+
+- [Document](../ontology/glossary.md#concept-document) — Owns the active revision, history and saved content identity.
+- [Ref](../ontology/glossary.md#term-ref) — Qualifies a Block ID by its semantic owner.
+- [Projection](../ontology/glossary.md#term-projection) — Is a consumer-owned representation of authoritative state.
+- [Occurrence](../ontology/glossary.md#term-occurrence) — Is one mounted presentation with its own selection and lifetime.
+- [Cell](../ontology/glossary.md#term-cell) — Identifies one scalar occurrence in one ephemeral projection.
+- [Scalar gap](../ontology/glossary.md#term-text-gap) — Is a boundary between Unicode scalars within a Block.
+- [UTF-16 gap](../ontology/glossary.md#term-utf16-unit) — Is a boundary measured in native code units.
+- [Invocation](../ontology/glossary.md#term-invocation) — Carries a scoped, revision-checked command target.

@@ -72,6 +72,7 @@ test('resolved module edges respect the SDK, including re-exports and dynamic im
       const sourceDirectory = path.dirname(file);
       const allowed =
         dependencyPath === 'sdk.ts' ||
+        (file === 'sdk.ts' && dependencyPath.startsWith('sdk/')) ||
         (sourceDirectory !== '.' && path.dirname(dependencyPath) === sourceDirectory) ||
         (file === 'index.ts' && dependencyPath.startsWith('core/')) ||
         (file === 'html.ts' && ['html/views.ts', 'html/text-view.ts'].includes(dependencyPath)) ||
@@ -94,6 +95,7 @@ test('resolved module edges respect the SDK, including re-exports and dynamic im
 test('semantic SDK and all registered foundation types compile without DOM or Node globals', () => {
   const files = [
     'index.ts',
+    'test/semantic-sdk.compile.mts',
     'navigation.ts',
     'extensions/foundation.ts',
     'extensions/topology.ts',
@@ -148,7 +150,7 @@ test('I2 desktop, local adapter and independent fixtures use public semantic, ad
   // module specifiers. The scanner compares literal import text, including package subpaths.
   // It does not query a runtime registry.
   const layers = {
-    application: new Set(['./input.ts', '../index.ts', 'ajv/dist/2020.js', 'jsonc-parser']),
+    application: new Set(['./input.ts', '../index.ts', '../sdk.ts', 'ajv', 'ajv/dist/2020.js', 'jsonc-parser']),
     host: new Set([
       '@metamorphosis/chrysalis-i1',
       '@metamorphosis/chrysalis-i1/html',
@@ -176,13 +178,13 @@ test('I2 desktop, local adapter and independent fixtures use public semantic, ad
     const files =
       layer === 'test'
         ? ['i2.test.mjs']
-        : fs.readdirSync(path.join(root, layer)).filter((f) => f.endsWith('.mjs'));
+        : fs.readdirSync(path.join(root, layer)).filter((f) => f.endsWith('.mjs') || f.endsWith('.mts'));
     for (const file of files) {
       const source = parseModuleSource(path.join(layer, file));
       inspectModuleDependencies(source, false, (specifier) => {
         assert(ts.isStringLiteral(specifier), file);
         const id = specifier.text;
-        const sibling = /^\.\/[\w-]+\.(mjs|json)$/.test(id);
+        const sibling = /^\.\/[\w-]+\.(mjs|json)$/.test(id) || /^\.\/[\w-]+\.mts$/.test(id);
         assert(
           allowed.has(id) || sibling || (layer !== 'application' && id.startsWith('node:')),
           file + ' → ' + id,

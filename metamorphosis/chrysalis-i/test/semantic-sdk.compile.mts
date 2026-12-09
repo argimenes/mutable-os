@@ -1,0 +1,24 @@
+/** Independent compile-time client of the package's semantic boundaries.
+ *
+ * Glossary
+ * [Scalar gap](../../ontology/glossary.md#term-text-gap) — Block-local boundary between Unicode scalars.
+ * [Scalar index](../../ontology/glossary.md#term-scalar-index) — Position of an existing scalar in one projection.
+ * [UTF-16 gap](../../ontology/glossary.md#term-utf16-unit) — Code-unit boundary from the start of the Block's native Text.
+ */
+import type { BlockScalarIndex, CellProjection, Editor, Runtime, BlockReference } from '@metamorphosis/chrysalis-i1';
+
+/** Check that converted positions carry their units across package boundaries. No runtime call or allocation is emitted. */
+export function qualifyScalarCoordinates(runtime: Runtime, ref: BlockReference, cells: CellProjection, index: BlockScalarIndex) {
+  const editor: Editor = runtime.editor(ref);
+  const nativeGap = editor.unitAt(1);
+  const modelGap = editor.scalarAt(nativeGap);
+  editor.readRange(0, modelGap);
+  cells.at(index);
+  // @ts-expect-error A native code-unit offset cannot be used as a scalar gap.
+  editor.readRange(0, nativeGap);
+  // @ts-expect-error A final scalar gap is valid for insertion and invalid as a Cell index.
+  cells.at(modelGap);
+  // @ts-expect-error Re-converting an already converted offset is a unit error.
+  editor.unitAt(nativeGap);
+  return runtime.documentAuthority(ref).history.canUndo;
+}

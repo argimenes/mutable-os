@@ -11,7 +11,7 @@
  * [Replace](../../ontology/glossary.md#term-replace) — install at the bound filename.
  * [Ack](../../ontology/glossary.md#term-acknowledgement) — complete the durability acknowledgement.
  */
-import type { StorageProvider } from '../application/index.mjs';
+import type { StorageProvider } from '@metamorphosis/chrysalis-i1/application';
 /** Resolve a filesystem root and return a provider for direct relative filenames. Optional
  * stage hooks run before the indicated operation; failures after installation are reported as
  * uncertain.

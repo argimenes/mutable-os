@@ -11,7 +11,7 @@
  * [Preview](../../ontology/glossary.md#term-preview) — caller-owned temporary ranges.
  * [Frame](../../ontology/glossary.md#term-animation-frame) — one animation-frame repair of queued IDs.
  */
-import type { AnnotationType, Mark } from '../sdk.ts';
+import type { AnnotationType, BlockScalarGap, PropertySegmentSnapshot } from '../sdk.ts';
 import type { ViewPort } from './views.ts';
 import { inspector as mountRangeInspector } from './inspector.ts';
 import { bindNativeEditingGateway } from './gateway.ts';
@@ -37,22 +37,22 @@ export interface TextSurface {
   selection():
     | {
         /** Fixed Block-local scalar gap in the directed selection. */
-        anchor: number;
+        anchor: BlockScalarGap;
         /** Moving Block-local scalar gap, which may precede the anchor. */
-        head: number;
+        head: BlockScalarGap;
       }
     | undefined;
   /** Convert a viewport point in CSS pixels into a Block-local scalar gap; undefined when the point is outside this text. */
-  hit(x: number, y: number): number | undefined;
+  hit(x: number, y: number): BlockScalarGap | undefined;
   /** Focus this occurrence and restore the supplied directed scalar gaps, clamped to the current text length. */
-  restore(anchor: number, head: number): void;
+  restore(anchor: BlockScalarGap, head: BlockScalarGap): void;
   /** Add temporary CSS Highlight ranges for these scalar intervals. Return the cleanup for just this preview. */
   preview(
     scalarRanges: readonly {
       /** Inclusive start scalar gap of this temporary interval. */
-      start: number;
+      start: BlockScalarGap;
       /** Exclusive end scalar gap of this temporary interval. */
-      end: number;
+      end: BlockScalarGap;
     }[],
   ): () => void;
   /** True while native IME owns a provisional draft in this occurrence. */
@@ -117,7 +117,7 @@ export function mountText(
   }
   /** Maintain one live DOM Range for the mark ID in its shared style group. Convert current
    * scalar endpoints to native offsets and write only changed endpoints. */
-  function reconcileMarkHighlight(mark: Mark) {
+  function reconcileMarkHighlight(mark: PropertySegmentSnapshot) {
     let entry = highlightsByMark.get(mark.id);
     if (!entry) {
       const style = styleByType.get(mark.type);
