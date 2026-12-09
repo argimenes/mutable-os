@@ -1,0 +1,18 @@
+# Foundational investigation
+
+AS-IS at `4db9aa6f17e42bf0e0af0dd1760a4beae7cd7450`. The accessible Git revision contains the preceding implementation, reviewed inventory, historical raw workloads and returned findings. The current baseline can be reproduced by running the trial package's tests and benchmark in a detached checkout. The [preceding source review](../design-assurance/core-review.md) traces the index algorithms, dependencies and costs. The following decisions concern the coupling at their edges.
+
+| Baseline owner and consumers | Invariant at risk and failure breakpoint | Alternatives and selected boundary |
+|---|---|---|
+| Graph creates the writer while binding its first editor. Desktop borrows a head editor. Structural admission selects the first active TextState. | Structure and persisted revision outlive any selected text. Empty owners have no history. | A hidden text record contaminates membership and persistence. Give the root a writer and issue a small Document port. Structural-only entries need only a reversible relationship operation. |
+| The writer maintains guarded editor and structural entry paths. Both call install, history and delivery. The structural planner stamps relationship metadata while delivering. | Earliest Block listener can see a new parent and an old revision. One exit path leaves the Block delta live. | A new event queue changes synchronous detail and Cell semantics. Share admission guard and finalisation, stamp all touched records inside installation, and preserve the established Block, graph, owner publication order. |
+| Owner has undo/redo stacks, typing group and redo/total gauges. Graph keeps inactive nodes through captured replay operations. | Stack removal is the only point knowing whether a future replay can restore an inactive member. Active-only disposal skips inactive listeners. | Keeping every editor would retain all historical text. Give reversible activation entries retention obligations and release them after coherent publication. A separate journal owns stack movement and sizing. |
+| TextBuffer owns leaf strings and sparse conversions. Properties owns live endpoint and interval indexes. CellDirectory borrows a range reader per projection. | Copying these structures for atomicity would make ordinary typing depend on unrelated content. Geometry and projection state must never drive canonical history. | Retain the staged local edits and independent scalar/interval oracles. Put fallible caller work before installation. Lifecycle release belongs at the editor or occurrence that owns the dependent resource. |
+| Registry supplies validated definitions. Move and assembly borrow graph nodes and return replay closures. Channel snapshots only eligible listeners. | Type imports cross between planner and owner. The runtime dependency must point from owner to the prepared operation, with no dependency on extension implementations. | Keep internal reversible operations and public read/write ports separate. Preserve the inexpensive single-move algorithm and compound release-before-mount contract. |
+
+The baseline's algorithm passports and file-by-file source examinations remain applicable to unchanged mechanisms. This consolidation reopens their caller, coherence and lifetime assumptions. Application, graph and SDK investigations are recorded with their implementation decisions.
+
+## Glossary
+
+- [Publication](../../ontology/glossary.md#term-publication) is the synchronous observation of an installed owner change.
+- [State topology](../../ontology/glossary.md#term-state-topology) identifies which state must agree before that observation.

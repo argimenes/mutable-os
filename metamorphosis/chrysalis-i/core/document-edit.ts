@@ -1,0 +1,107 @@
+/** Internal reversible values shared by Document admission, graph planning and history.
+ *
+ * Glossary
+ * [Content token](../../ontology/glossary.md#term-content-token) — Identity of the content restored by replay.
+ * [Publication](../../ontology/glossary.md#term-publication) — Synchronous observation after all touched records agree.
+ * [Text splice](../../ontology/glossary.md#term-splice) — Reversible replacement in one Block.
+ */
+import type { Delta, EditOrigin, PropertyChange, Ref, Splice } from '../sdk.ts';
+import type { Channel } from './subscriptions.ts';
+import type { TextBuffer } from './text-buffer.ts';
+import type { Properties } from './properties.ts';
+
+/** One bound editor’s authority. Retirement disables the view while structural history may still hold its state. */
+export interface TextState {
+  /** Whether the editor participates in the live graph. Structural retirement disables it; replay
+   * can restore the same editor. */
+  active: boolean;
+  /** Last installed text or Property revision, or the admitted durable value. Untouched new text has no value. */
+  contentRevision?: number;
+  /** Owner-field subscriptions made through this editor. Terminal retirement withdraws them with their close hooks. */
+  ownerSubscriptions: Set<() => void>;
+  /** Stable owner and local Block identity used to target published changes. */
+  ref: Ref;
+  /** Authoritative text and coordinate directory for this bound Block. */
+  buffer: TextBuffer;
+  /** Authoritative live standoff records and their indices for this Block, updated with its text
+   * before delivery. */
+  properties: Properties;
+  /** Block-specific subscribers eligible for text or Property deltas affecting this state. */
+  listeners: Channel<Delta>;
+}
+// Only the graph owner constructs these validated, reversible relationship edits.
+export interface RelationshipEdit {
+  /** Install the graph-owned relationship state for the forward history direction. Notification is
+   * a later operation. */
+  installMembershipChange(): void;
+  /** Reinstall the prior memberships and identities when undoing this edit. */
+  restorePreviousMembership(): void;
+  /** Stamp every touched graph record after installation and before the earliest public callback. */
+  establishRelationshipRevision(revision: number): void;
+  /** Acquire the replay entry's claims on activation-changing nodes, once on first commit. */
+  retainForHistory?(): void;
+  /** Release those claims once at eviction, branch abandonment or owner disposal. */
+  releaseFromHistory?(): void;
+  /** Deliver the installed relationship change at the newly committed owner revision. */
+  notifyRelationshipListeners(revision: number): void;
+}
+/** Block-local component shared by pure semantic edits and structural truncations. */
+export interface BlockEdit {
+  /** Resident Text Block whose buffer or Property indexes will change. */
+  state: TextState;
+  /** Text replacement in pre-edit coordinates. Absent for edits that only change relationships or
+   * Properties. */
+  splice?: Splice;
+  /** Exceptional creations, retirements or endpoint changes retained for publication and replay. May be empty for ordinary text edits. */
+  properties: readonly PropertyChange[];
+}
+/** Pure relationship edits have no arbitrary Block context. A mixed edit names the actual truncated Block. */
+export type Edit =
+  | { readonly text: BlockEdit; readonly relationship?: RelationshipEdit }
+  | { readonly text?: undefined; readonly relationship: RelationshipEdit };
+/** History keeps content tokens on either side of the edit and optional occurrence-specific selection history. */
+export type Entry = Edit & {
+  /** Content token restored by undoing this entry, used to compare with the acknowledged save
+   * checkpoint. */
+  before: number;
+  /** Content token restored by redo. Adjacent coalesced typing updates this token to its latest
+   * content state. */
+  after: number;
+  /** Optional host routing, selection and focus metadata retained for replay in the originating
+   * occurrence. */
+  origin?: EditOrigin;
+};
+/** Construct the inverse for undo. Exchange text payloads, Property images and relationship actions without changing the original entry. */
+export function invertEditForUndo(edit: Edit): Edit {
+  const original = edit.relationship;
+  const relationship = original && {
+    installMembershipChange: original.restorePreviousMembership,
+    restorePreviousMembership: original.installMembershipChange,
+    establishRelationshipRevision: original.establishRelationshipRevision,
+    notifyRelationshipListeners: original.notifyRelationshipListeners,
+  };
+  if (!edit.text) return { relationship: relationship! };
+  const { state, splice, properties } = edit.text;
+  return {
+    relationship,
+    text: {
+      state,
+      splice: splice && {
+        ...splice,
+        removed: splice.inserted,
+        inserted: splice.removed,
+        removedScalars: splice.insertedScalars,
+        insertedScalars: splice.removedScalars,
+      },
+      properties: properties.map((change): PropertyChange => {
+        if (change.kind === 'created') {
+          return { kind: 'retired', before: change.after };
+        }
+        if (change.kind === 'retired') {
+          return { kind: 'created', after: change.before };
+        }
+        return { ...change, before: change.after, after: change.before };
+      }),
+    },
+  };
+}
