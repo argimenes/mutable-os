@@ -5,12 +5,12 @@
 
 /**
  * Glossary
- * Role — The named relationship through which a composite owns a constituent Block.
- * Navigation scope — The root limiting which Blocks a navigation request can enter.
- * Delegate — Return control to an enclosing navigator.
- * Stop — Refuse to cross the current navigation boundary.
- * Occurrence — One mounted presentation with its own focus and release lifetime.
- * Wire order — The persisted order of relationship records.
+ * [Role](../../ontology/glossary.md#term-role) — The named relationship through which a composite owns a constituent Block.
+ * [Navigation scope](../../ontology/glossary.md#term-navigation-scope) — The root limiting which Blocks a navigation request can enter.
+ * [Delegate](../../ontology/glossary.md#term-delegate) — Return control to an enclosing navigator.
+ * [Stop](../../ontology/glossary.md#term-stop) — Refuse to cross the current navigation boundary.
+ * [Occurrence](../../ontology/glossary.md#term-occurrence) — One mounted presentation with its own focus and release lifetime.
+ * [Wire order](../../ontology/glossary.md#term-wire-order) — The persisted order of relationship records.
  */
 
 import test from 'node:test';
@@ -42,14 +42,21 @@ function createTopologyFixture(authorize, storage = memoryStorage()) {
   installCommands(commands);
   installMoveCommand(commands);
   const resolver = createResolver({ storage, registry, commands, authorize });
-  return { registry, storage, resolver };
+  return {
+    /** Fixture registry containing the admitted foundation and lab Block and topology definitions. */
+    registry,
+    /** Storage instance supplied to the resolver. Reuse it in a fresh fixture to simulate a cold reopen. */
+    storage,
+    /** Fixture-owned resolver for opening Document leases against this registry and storage. */
+    resolver,
+  };
 }
 /** Create the named document from its seeded graph and expose the live lease and navigator.
  * The step helper reports a final focused Block ID or the nonfocus outcome. */
 async function openLaboratory(fixture, seed = laboratory('lab')) {
   const lease = await fixture.resolver.create('lab.ink', { seed });
   const navigator = navigatorFor(fixture.registry, lease, lease.root);
-  const ref = (id) => ({ owner: lease.owner, id });
+  const createOwnerRef = (id) => ({ owner: lease.owner, id });
   /** Translate a physical direction and optional logical advance flag into the navigator
    * request; retain delegate/stop outcomes so a test can distinguish boundary policy from
    * focus. */
@@ -58,10 +65,22 @@ async function openLaboratory(fixture, seed = laboratory('lab')) {
     direction,
     advance = direction === 'right' || direction === 'down',
   ) {
-    const result = navigator.resolve(ref(id), { direction, advance });
+    // direction is the physical input. advance expresses the intended logical direction,
+    // which may differ in an RTL lane. Only a focus result has a target path; delegate and
+    // stop are terminal outcomes observed by the test.
+    const result = navigator.resolve(createOwnerRef(id), { direction, advance });
     return result.kind === 'focus' ? result.path.at(-1).id : result.kind;
   }
-  return { lease, navigator, ref, navigationOutcome };
+  return {
+    /** Document lease for the admitted lab.ink seed. */
+    lease,
+    /** Navigator bound to the opened lab Document’s root and provider registry. */
+    navigator,
+    /** Qualify a Block ID with the opened lease’s owner. */
+    ref: createOwnerRef,
+    /** Resolve a physical direction and optional logical advance flag, yielding a focused Block ID or the terminal outcome kind. */
+    navigationOutcome,
+  };
 }
 /** Route a structural or text command through the Document writer with the target, current
  * epoch and supplied expected revision. */
@@ -168,10 +187,11 @@ test('the Document writer interleaves reversible relationship and text edits and
     peer.subscribeStructure(ref(id), () => changed.push(id));
   peer.editor(peer.first).subscribe(() => unexpected.push('unrelated text'));
   const args = { child: 'quote', parent: 'notes', role: 'content', index: 1 };
-  const view = () => peer.targets(ref('notes'), 'content').map((r) => r.id);
+  const getPeerContentIds = () =>
+    peer.targets(ref('notes'), 'content').map((targetRef) => targetRef.id);
   const original = lease.revision;
   dispatchCommand(lease, 'move', args);
-  assert.deepEqual(view(), ['note-a', 'quote', 'note-b']);
+  assert.deepEqual(getPeerContentIds(), ['note-a', 'quote', 'note-b']);
   assert.deepEqual(changed, ['sequence', 'notes']);
   assert.deepEqual(unexpected, []);
   assert.equal(peer.route('owns-quote').subject, 'notes');
@@ -187,7 +207,7 @@ test('the Document writer interleaves reversible relationship and text edits and
   dispatchCommand(peer, 'undo');
   dispatchCommand(peer, 'undo');
   assert.equal(peer.dirty, false);
-  assert.deepEqual(view(), ['note-a', 'note-b']);
+  assert.deepEqual(getPeerContentIds(), ['note-a', 'note-b']);
   dispatchCommand(peer, 'redo');
   dispatchCommand(peer, 'redo');
   await peer.save();
@@ -419,7 +439,7 @@ test('transfer to an independent qualified role preserves its wire name and orde
   const store = memoryStorage();
   /** Register an independent parent and child with matching qualified roles. Restart
    * repeats registration against the same durable data to check wire role identity. */
-  function providers() {
+  function createNavigationProviders() {
     const fixture = createTopologyFixture(undefined, store);
     const box = fixture.registry.block(composite.container);
     const text = fixture.registry.block('core/text@1');
@@ -440,7 +460,7 @@ test('transfer to an independent qualified role preserves its wire name and orde
     });
     return fixture;
   }
-  const fixture = providers();
+  const fixture = createNavigationProviders();
   const seed = laboratory('lab');
   seed.blocks.find((b) => b.id === 'opening').type = 'sample/item@1';
   seed.blocks.find((b) => b.id === 'notes').type = 'sample/box@1';
@@ -459,7 +479,7 @@ test('transfer to an independent qualified role preserves its wire name and orde
   assert.equal(saved.relations.find((e) => e.id === 'owns-opening').role, role);
   for (const id of ['opening', 'sequence', 'notes'])
     assert.equal(saved.blocks.find((b) => b.id === id).rev, saved.rev);
-  const cold = await providers().resolver.open('lab.ink');
+  const cold = await createNavigationProviders().resolver.open('lab.ink');
   assert.deepEqual(cold.targets(ref('notes'), role), [ref('opening')]);
   cold.close();
 });

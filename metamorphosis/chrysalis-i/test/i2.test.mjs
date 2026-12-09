@@ -6,13 +6,13 @@
 
 /**
  * Glossary
- * Lease — One consumer’s revocable resource handle from the resolver.
- * Epoch — An identity for a particular opening of a resource, paired with a revision for
+ * [Lease](../../ontology/glossary.md#term-lease) — One consumer’s revocable resource handle from the resolver.
+ * [Epoch](../../ontology/glossary.md#term-epoch) — An identity for a particular opening of a resource, paired with a revision for
  * admission.
- * Token — Storage’s witness of the previously read file, required for conditional
+ * [Token](../../ontology/glossary.md#term-token) — Storage’s witness of the previously read file, required for conditional
  * replacement.
- * Placement — A persisted Workspace window referring to an Application instance.
- * Lost acknowledgement — Storage may have replaced bytes even though the Save caller
+ * [Placement](../../ontology/glossary.md#term-placement) — A persisted Workspace window referring to an Application instance.
+ * [Lost acknowledgement](../../ontology/glossary.md#term-lost-acknowledgement) — Storage may have replaced bytes even though the Save caller
  * received no confirmation.
  */
 
@@ -58,7 +58,7 @@ function createEditorApplications(resolver) {
 }
 /** Dispatch a registered primitive using the target lease’s epoch and revision unless the
  * test supplies an older witness to exercise refusal. */
-const send = (
+const dispatchLeaseCommand = (
   lease,
   kind,
   args = {},
@@ -67,14 +67,22 @@ const send = (
 ) => lease.dispatch(target, commandKey(kind), args, expected);
 const appendText = (lease, text) => {
   const appendGap = lease.editor(lease.first).length;
-  return send(lease, 'replace', { start: appendGap, end: appendGap, text });
+  return dispatchLeaseCommand(lease, 'replace', { start: appendGap, end: appendGap, text });
 };
 /** Return a gate and its resolving callback. Tests hold specific stages of admission or I/O
  * open until their concurrent assertions have observed the intermediate state. */
-function promiseWithRelease() {
+function createDeferredGate() {
   let resolve;
+  // The test owns resolve. Calling it releases only this pending stage. Separate gates let
+  // storage, authorization or delivery complete out of order without sharing state across
+  // tests.
   const promise = new Promise((r) => (resolve = r));
-  return { promise, resolve };
+  return {
+    /** Pending stage awaited by the fixture until the test releases it. */
+    promise,
+    /** Test-owned callback that completes this gate’s promise, independently of other concurrent gates. */
+    resolve,
+  };
 }
 for (const adapter of ['memory', 'folder'])
   test(
@@ -110,9 +118,9 @@ for (const adapter of ['memory', 'folder'])
       assert.equal(await storage.read('folio.ink'), undefined);
       const dirty = [];
       doc.editor(doc.first).subscribeOwner('dirty', (s) => dirty.push(s.dirty));
-      send(doc, 'annotate', { start: 0, end: 3, type: types.red });
-      const entered = promiseWithRelease();
-      const resume = promiseWithRelease();
+      dispatchLeaseCommand(doc, 'annotate', { start: 0, end: 3, type: types.red });
+      const entered = createDeferredGate();
+      const resume = createDeferredGate();
       fault = async (stage) => {
         if (stage === 'flush') {
           entered.resolve();
@@ -142,7 +150,7 @@ for (const adapter of ['memory', 'folder'])
         await assert.rejects(doc.save(), /injected/);
         assert.deepEqual(await storage.read('folio.ink'), previous);
         assert.equal(doc.dirty, true);
-        send(other, 'undo');
+        dispatchLeaseCommand(other, 'undo');
         assert.equal(doc.dirty, false);
       }
       fault = (s) => {
@@ -158,7 +166,7 @@ for (const adapter of ['memory', 'folder'])
       appendText(doc, 'x');
       await assert.rejects(doc.save(), (e) => e.code === 'conflict');
       assert.equal(doc.dirty, true);
-      send(doc, 'undo');
+      dispatchLeaseCommand(doc, 'undo');
       assert.equal(doc.dirty, false);
       const id = doc.owner;
       const expired = doc.editor(doc.first);
@@ -171,7 +179,7 @@ for (const adapter of ['memory', 'folder'])
       assert.equal(cold.editor(cold.first).marks()[0].end, 3);
       assert.equal(cold.oldestUndoableRevision, undefined);
       assert.throws(
-        () => send(cold, 'undo'),
+        () => dispatchLeaseCommand(cold, 'undo'),
         (e) => e.code === 'inapplicable',
       );
       assert(dirty.includes(true) && dirty.includes(false));
@@ -206,7 +214,7 @@ test('resolver coalesces sibling, root and child requests; cancels individual an
   await base.replace('a.ink', value.token, JSON.stringify(file));
   let reads = 0;
   let fail = true;
-  let gate = promiseWithRelease();
+  let gate = createDeferredGate();
   const storage = {
     ...base,
     async read(k) {
@@ -222,7 +230,7 @@ test('resolver coalesces sibling, root and child requests; cancels individual an
   gate.resolve();
   await assert.rejects(failed, /offline/);
   fail = false;
-  gate = promiseWithRelease();
+  gate = createDeferredGate();
   const abandoned = new AbortController();
   const gone = resolver.open('a.ink', { signal: abandoned.signal });
   abandoned.abort();
@@ -272,19 +280,19 @@ test('registered commands admit native and independent edits with the same refus
           prepare: ({ value }) => ({ kind: 'replace', start: 0, end: 0, text: value }),
         }),
     });
-    const a = await resolver.create('a.ink', { actor: 'writer' });
-    const b = await resolver.open('a.ink', { actor: 'reader' });
-    await a.save();
-    const state = { epoch: a.epoch, revision: 0 };
-    const ed = a.editor(a.first);
-    assert(a.describe().find((d) => d.key === key).available);
-    assert(!a.describe(a.root).find((d) => d.key === key).available);
-    await a.dispatch(a.root, commandKey('save'), {}, state);
+    const writerLease = await resolver.create('a.ink', { actor: 'writer' });
+    const readerLease = await resolver.open('a.ink', { actor: 'reader' });
+    await writerLease.save();
+    const state = { epoch: writerLease.epoch, revision: 0 };
+    const ed = writerLease.editor(writerLease.first);
+    assert(writerLease.describe().find((d) => d.key === key).available);
+    assert(!writerLease.describe(writerLease.root).find((d) => d.key === key).available);
+    await writerLease.dispatch(writerLease.root, commandKey('save'), {}, state);
     assert.throws(
-      () => a.dispatch(a.root, key, { value: 'x' }, state),
+      () => writerLease.dispatch(writerLease.root, key, { value: 'x' }, state),
       (e) => e.code === 'inapplicable',
     );
-    assert(!b.describe().find((d) => d.key === key).available);
+    assert(!readerLease.describe().find((d) => d.key === key).available);
     for (const [name, args, version, code] of [
       [key, {}, state, 'invalid'],
       ['x/missing@1', {}, state, 'unsupported'],
@@ -292,7 +300,7 @@ test('registered commands admit native and independent edits with the same refus
       [commandKey('undo'), {}, state, 'inapplicable'],
     ]) {
       assert.throws(
-        () => a.dispatch(a.first, name, args, version),
+        () => writerLease.dispatch(writerLease.first, name, args, version),
         (e) => e.code === code,
       );
     }
@@ -301,25 +309,25 @@ test('registered commands admit native and independent edits with the same refus
       () => ed.dispatch({ kind: 'replace', start: 0, end: 0, text: 'x' }, 0),
       (e) => e.code === 'forbidden',
     );
-    assert.equal(a.revision, 0);
-    assert.equal(a.dirty, false);
+    assert.equal(writerLease.revision, 0);
+    assert.equal(writerLease.dirty, false);
     writable = true;
-    a.dispatch(a.first, key, { value: 'A' }, state);
+    writerLease.dispatch(writerLease.first, key, { value: 'A' }, state);
     ed.dispatch({ kind: 'replace', start: 1, end: 1, text: 'B' }, 1);
-    assert.equal(b.editor(b.first).read(), 'AB');
+    assert.equal(readerLease.editor(readerLease.first).read(), 'AB');
     assert.throws(
-      () => a.dispatch(a.first, key, { value: 'x' }, state),
+      () => writerLease.dispatch(writerLease.first, key, { value: 'x' }, state),
       (e) => e.code === 'stale',
     );
-    a.close();
-    b.close({ discard: true });
+    writerLease.close();
+    readerLease.close({ discard: true });
   }
 });
 
 test('opaque data and sparse identities survive a registered, absent and restored extension', async () => {
   const store = memoryStorage();
   const author = await createTestResolver(store).create('extension.ink', { text: 'a🦋bc' });
-  send(author, 'annotate', { start: 1, end: 2, type: types.blue });
+  dispatchLeaseCommand(author, 'annotate', { start: 1, end: 2, type: types.blue });
   await author.save();
   author.close();
   const saved = await store.read('extension.ink');
@@ -345,7 +353,7 @@ test('opaque data and sparse identities survive a registered, absent and restore
   const known = await createTestResolver(store, { install }).open('extension.ink');
   const mark = known.editor(known.first).mark(71);
   assert.equal(mark.segment, 99);
-  send(known, 'annotate', { start: 0, end: 1, type: types.red });
+  dispatchLeaseCommand(known, 'annotate', { start: 0, end: 1, type: types.red });
   await known.save();
   known.close();
   const bytes = (await store.read('extension.ink')).bytes;
@@ -411,36 +419,36 @@ test('typing cost is independent of unrelated files and Blocks, history stays bo
       return storage.replace(...args);
     },
   });
-  const l = await env.open('local.ink');
-  const ed = l.editor(l.first);
-  for (const ref of l.targets(l.root, 'content').slice(1))
-    l.editor(ref).subscribe(() => unrelated++);
-  const before = l.work();
+  const documentLease = await env.open('local.ink');
+  const ed = documentLease.editor(documentLease.first);
+  for (const ref of documentLease.targets(documentLease.root, 'content').slice(1))
+    documentLease.editor(ref).subscribe(() => unrelated++);
+  const before = documentLease.work();
   const origin = { occurrence: {}, typingGroup: {} };
   for (let i = 0; i < 30; i++)
     ed.dispatch({ kind: 'replace', start: 2 + i, end: 2 + i, text: 'x' }, ed.revision, origin);
-  const after = l.work();
+  const after = documentLease.work();
   for (const f of ['blockReads', 'textReads', 'markReads', 'segmentVisits'])
     assert.equal(after[f], before[f], f);
   assert.equal(unrelated, 0);
   assert.equal(reads, 1);
   assert.equal(writes, 0);
-  const pending = l.save();
+  const pending = documentLease.save();
   ed.dispatch({ kind: 'replace', start: 32, end: 32, text: 'y' }, ed.revision, origin);
   await pending;
-  assert(l.dirty);
-  send(l, 'undo');
-  assert.equal(l.dirty, false);
-  send(l, 'undo');
+  assert(documentLease.dirty);
+  dispatchLeaseCommand(documentLease, 'undo');
+  assert.equal(documentLease.dirty, false);
+  dispatchLeaseCommand(documentLease, 'undo');
   assert.equal(ed.read(), 'hi');
-  appendText(l, 'diverge');
+  appendText(documentLease, 'diverge');
   assert.throws(
-    () => send(l, 'redo'),
+    () => dispatchLeaseCommand(documentLease, 'redo'),
     (e) => e.code === 'inapplicable',
   );
-  for (let i = 0; i < 520; i++) appendText(l, 'z');
-  assert(l.oldestUndoableRevision > 1);
-  l.close({ discard: true });
+  for (let i = 0; i < 520; i++) appendText(documentLease, 'z');
+  assert(documentLease.oldestUndoableRevision > 1);
+  documentLease.close({ discard: true });
 });
 
 test('process death at either side of replacement leaves a complete readable file', async (t) => {
@@ -482,8 +490,8 @@ test('application registration serves a headless caller and two disposable surfa
   const { applicationRegistry, installEditorApplication } = await import(
     '@metamorphosis/chrysalis-i1/application'
   );
-  const hold = promiseWithRelease();
-  const entered = promiseWithRelease();
+  const hold = createDeferredGate();
+  const entered = createDeferredGate();
   const storage = memoryStorage(async (stage) => {
     if (stage === 'flush') {
       entered.resolve();
@@ -515,10 +523,10 @@ test('application registration serves a headless caller and two disposable surfa
     text: 'one',
   });
   const peer = await apps.start('external/reader@1', { key: 'lifecycle.ink' });
-  const a = {};
-  const b = {};
-  const unmount = origin.mount(a);
-  peer.mount(b);
+  const firstHost = {};
+  const secondHost = {};
+  const unmount = origin.mount(firstHost);
+  peer.mount(secondHost);
   assert.equal(active, 2);
   unmount();
   unmount();
@@ -528,7 +536,7 @@ test('application registration serves a headless caller and two disposable surfa
   await entered.promise;
   origin.close();
   assert.throws(() => editor.read(), /expired/);
-  assert.equal(b.open, true);
+  assert.equal(secondHost.open, true);
   appendText(peer.resource, ' two');
   peer.close({ discard: true });
   const later = await resolver.open('lifecycle.ink');
@@ -638,7 +646,7 @@ test('Workspace round-trips independent Application instances and explicitly sha
   /** Recreate the application providers against the same storage. Starting applications
    * from this fresh registry makes restoration independent of the prior in-memory
    * sessions. */
-  function host() {
+  function createPresentationHost() {
     const resolver = createTestResolver(storage);
     const apps = createEditorApplications(resolver);
     apps.register('test/custom@1', async ({ key, ref, applicationId }) => ({
@@ -650,7 +658,7 @@ test('Workspace round-trips independent Application instances and explicitly sha
     }));
     return apps;
   }
-  const apps = host();
+  const apps = createPresentationHost();
   const workspace = await openWorkspace(storage, 'layout.ink');
   const editor = await apps.start('core/editor@1', { key, create: true });
   await editor.resource.save();
@@ -685,7 +693,7 @@ test('Workspace round-trips independent Application instances and explicitly sha
   assert.throws(() => workspace.add(first), /live Application session/);
 
   const restored = await openWorkspace(storage, 'layout.ink');
-  const coldApps = host();
+  const coldApps = createPresentationHost();
   assert.deepEqual(
     restored.windows.map((w) => [w.application, w.definition]),
     [

@@ -5,10 +5,10 @@
 
 /**
  * Glossary
- * Descriptor — A registered command’s argument and action contract.
- * Primitive — The operation returned by prepare for admission by the writer.
- * Session — An instantiated Application using a resource.
- * Invocation — A captured target, selection and cancellation lifetime used for command
+ * [Descriptor](../../ontology/glossary.md#term-descriptor) — A registered command’s argument and action contract.
+ * [Primitive](../../ontology/glossary.md#term-primitive) — The operation returned by prepare for admission by the writer.
+ * [Session](../../ontology/glossary.md#term-session) — An instantiated Application using a resource.
+ * [Invocation](../../ontology/glossary.md#term-invocation) — A captured target, selection and cancellation lifetime used for command
  * discovery.
  */
 
@@ -26,8 +26,11 @@ import {
 
 /** Register an edit whose validated argument schema supplies the string used in a
  * replacement primitive. */
-export function installInsert(commands: CommandRegistry) {
-  commands.register<{ value: string }>({
+export function registerInsertTextCommand(commands: CommandRegistry) {
+  commands.register<{
+    /** Incoming text validated by the command schema and inserted at the start of the Block. */
+    value: string;
+  }>({
     key: 'example/insert@1',
     action: 'edit',
     args: argumentsOf({ value: { type: 'string' } }),
@@ -74,6 +77,9 @@ export function contributeMenu(commands: CommandRegistry, resource: Resource, si
     aliases: ['promote'],
     modalities: ['menu'],
   });
+  // The capture binds the target, directed anchor/head scalar gaps and cancellation signal.
+  // The returned disposer ends the tool scope, unregisters the handler and withdraws the
+  // independent contributions.
   const menuInvocation = captureInvocation(
     resource,
     resource.first,
@@ -81,13 +87,25 @@ export function contributeMenu(commands: CommandRegistry, resource: Resource, si
     signal,
   );
   const candidates = menuInvocation.discover({ modality: 'menu', tag: 'hierarchy' });
-  const input = inputGateway<{ gesture: string }, string>();
+  const input = inputGateway<
+    {
+      /** Caller-defined gesture label delivered to the active tool handler. */
+      gesture: string;
+    },
+    string
+  >();
   const removeHandler = input.register('results', () => 'native');
   const leaveResultsScope = input.enter('tool', 'results', {});
-  const providers = lookupRegistry<{ name: string }>();
+  const providers = lookupRegistry<{
+    /** Display label returned by the example provider for a matching query. */
+    name: string;
+  }>();
   const withdrawLookup = providers.register('names', async (query) => [{ name: query }]);
   return {
+    /** Menu candidates discovered at the captured first Block, filtered by the hierarchy tag. */
     candidates,
+
+    /** Leave the example tool scope, remove its handler, and withdraw both the external menu contribution and the lookup provider. */
     dispose() {
       leaveResultsScope();
       removeHandler();

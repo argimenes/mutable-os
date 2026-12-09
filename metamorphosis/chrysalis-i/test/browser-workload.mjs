@@ -5,10 +5,10 @@
 
 /**
  * Glossary
- * Occurrence — One mounted view of the shared trial editor.
- * Burst — Repeated synchronous insert/delete cycles without waiting between calls.
- * Paced frame — Elapsed time from dispatch until the next animation-frame callback.
- * Delivery — A committed notification passed to a subscriber.
+ * [Occurrence](../../ontology/glossary.md#term-occurrence) — One mounted view of the shared trial editor.
+ * [Burst](../../ontology/glossary.md#term-burst) — Repeated synchronous insert/delete cycles without waiting between calls.
+ * [Paced frame](../../ontology/glossary.md#term-paced-frame) — Elapsed time from dispatch until the next animation-frame callback.
+ * [Delivery](../../ontology/glossary.md#term-delivery) — A committed notification passed to a subscriber.
  */
 
 /** Create and dispose one trial per size/mark-count pair. Return a row per occurrence count
@@ -16,7 +16,7 @@
  * serve the bundled editor. */
 export async function browserWorkload() {
   const { start } = await import('/prototypes/i1.js');
-  const nextFrame = () => new Promise(requestAnimationFrame);
+  const waitForNextFrame = () => new Promise(requestAnimationFrame);
   const rows = [];
   for (const [size, count] of [
     [1000, 8],
@@ -26,9 +26,9 @@ export async function browserWorkload() {
     document.body.append(host);
     const trial = start(host);
     const editor = trial.editor;
-    const dispatch = (cmd) => editor.dispatch(cmd, editor.revision);
-    for (const m of editor.marks()) dispatch({ kind: 'remove', id: m.id });
-    dispatch({
+    const dispatchAtCurrentRevision = (command) => editor.dispatch(command, editor.revision);
+    for (const m of editor.marks()) dispatchAtCurrentRevision({ kind: 'remove', id: m.id });
+    dispatchAtCurrentRevision({
       kind: 'replace',
       start: 0,
       end: editor.scalarAt(editor.read().length),
@@ -36,26 +36,26 @@ export async function browserWorkload() {
     });
     for (let i = 0; i < count; i++) {
       const start = Math.floor((i * (size - 25)) / count);
-      dispatch({ kind: 'annotate', start, end: start + 25, type: 'trial/red@1' });
+      dispatchAtCurrentRevision({ kind: 'annotate', start, end: start + 25, type: 'trial/red@1' });
     }
-    const peer = document.createElement('div');
-    document.body.append(peer);
+    const peerHost = document.createElement('div');
+    document.body.append(peerHost);
     for (const clients of [1, 2]) {
       const mountStart = performance.now();
-      if (clients === 2) trial.mount(peer);
-      await nextFrame();
+      if (clients === 2) trial.mount(peerHost);
+      await waitForNextFrame();
       const readyFrameMs = performance.now() - mountStart;
       const syncInsertSamples = [];
       const workBeforeBurst = trial.runtime.work();
       for (let i = 0; i < 50; i++) {
         const start = Math.floor(size / 2);
         const insertStart = performance.now();
-        dispatch({ kind: 'replace', start, end: start, text: 'x' });
+        dispatchAtCurrentRevision({ kind: 'replace', start, end: start, text: 'x' });
         const inserted = performance.now() - insertStart;
-        dispatch({ kind: 'replace', start, end: start + 1, text: '' });
+        dispatchAtCurrentRevision({ kind: 'replace', start, end: start + 1, text: '' });
         if (i >= 10) syncInsertSamples.push(inserted);
       }
-      await nextFrame(); // include all queued projection work in locality counters
+      await waitForNextFrame(); // include all queued projection work in locality counters
       const workAfterBurst = trial.runtime.work();
       /** Pace the second trial at frame boundaries so its samples include scheduling and
        * rendering opportunity. These elapsed times are separate from dispatch cost. */
@@ -63,33 +63,46 @@ export async function browserWorkload() {
       for (let i = 0; i < 12; i++) {
         const start = Math.floor(size / 2);
         const insertStart = performance.now();
-        dispatch({ kind: 'replace', start, end: start, text: 'x' });
-        await nextFrame();
+        dispatchAtCurrentRevision({ kind: 'replace', start, end: start, text: 'x' });
+        await waitForNextFrame();
         pacedFrameSamples.push(performance.now() - insertStart);
-        dispatch({ kind: 'replace', start, end: start + 1, text: '' });
-        await nextFrame();
+        dispatchAtCurrentRevision({ kind: 'replace', start, end: start + 1, text: '' });
+        await waitForNextFrame();
       }
       pacedFrameSamples.sort((a, b) => a - b);
       syncInsertSamples.sort((a, b) => a - b);
       rows.push({
+        /** Number of Unicode scalars in the fixture before the measured edits. */
         size,
+        /** Number of 25-scalar Properties created before mounting the peer. */
         count,
+        /** Number of simultaneously mounted occurrences of the shared editor. */
         clients,
+        /** Milliseconds from the start of this occurrence configuration until the first frame, including peer mount when clients is two. */
         readyFrameMs: readyFrameMs,
+        /** Sixth of twelve sorted insertion-to-next-frame measurements, in milliseconds. */
         pacedFrameMedianMs: pacedFrameSamples[5],
+        /** Longest of twelve insertion-to-next-frame measurements, in milliseconds. */
         pacedFrameMaxMs: pacedFrameSamples[11],
+        /** Twentieth of forty sorted synchronous insertion measurements retained after warmup, in milliseconds. */
         medianMs: syncInsertSamples[19],
+        /** Thirty-eighth of forty sorted synchronous insertion measurements retained after warmup, in milliseconds. */
         p95Ms: syncInsertSamples[37],
+        /** Longest retained synchronous insertion time across the forty post-warmup samples, in milliseconds. */
         maxMs: syncInsertSamples.at(-1),
+        /** Property segment visits during all fifty burst pairs and their final frame. */
         segmentVisits: workAfterBurst.segmentVisits - workBeforeBurst.segmentVisits,
+        /** Committed delta deliveries to Block subscribers across all fifty burst pairs and their final frame. */
         deliveries: workAfterBurst.deliveries - workBeforeBurst.deliveries,
+        /** Whole-text reads across all fifty burst pairs and their final frame. */
         fullTextReads: workAfterBurst.textReads - workBeforeBurst.textReads,
+        /** Whole-Property-inventory reads across all fifty burst pairs and their final frame. */
         fullMarkReads: workAfterBurst.markReads - workBeforeBurst.markReads,
       });
     }
     trial.dispose();
     host.remove();
-    peer.remove();
+    peerHost.remove();
   }
   return rows;
 }

@@ -5,10 +5,10 @@
 
 /**
  * Glossary
- * Occurrence — One mount of the registry-provided native view.
- * Owner subscription — A subscription to the writer’s revision and close events.
- * Solid root — The component lifetime that owns reactive effects and their disposal.
- * Page cache — A persisted pagehide event can mean a suspended page that will resume with
+ * [Occurrence](../../../ontology/glossary.md#term-occurrence) — One mount of the registry-provided native view.
+ * [Owner subscription](../../../ontology/glossary.md#term-owner-subscription) — A subscription to the writer’s revision and close events.
+ * [Solid root](../../../ontology/glossary.md#term-solid-root) — The component lifetime that owns reactive effects and their disposal.
+ * [Page cache](../../../ontology/glossary.md#term-page-cache) — A persisted pagehide event can mean a suspended page that will resume with
  * its runtime.
  */
 
@@ -24,23 +24,37 @@ import { installFoundationViews } from '@metamorphosis/chrysalis-i1/foundation/h
 export function mountHybrid(host) {
   const registry = createRegistry();
   installFoundation(registry);
-  const name = { key: 'example/name@1', label: 'Name', includeStart: false, includeEnd: false };
-  registry.install({ annotations: [name] });
+  const nameAnnotationType = {
+    key: 'example/name@1',
+    label: 'Name',
+    includeStart: false,
+    includeEnd: false,
+  };
+  registry.install({ annotations: [nameAnnotationType] });
   const views = createViews();
   installFoundationViews(views, registry);
-  views.registerMark({ type: registry.annotation(name.key), highlight: 'example-name' });
+  views.registerMark({
+    type: registry.annotation(nameAnnotationType.key),
+    highlight: 'example-name',
+  });
   const runtime = createRuntime(registry, trialGraph('Leonardo da Vinci'));
   const editor = runtime.editor(refs.text);
-  editor.dispatch({ kind: 'annotate', type: name.key, start: 0, end: 8 }, editor.revision);
+  editor.dispatch(
+    { kind: 'annotate', type: nameAnnotationType.key, start: 0, end: 8 },
+    editor.revision,
+  );
   /** Subscribe to committed owner state while the component lives. The visibility effect
    * acquires a native occurrence only while shown and registers cleanup on that specific
    * effect. */
-  function Hybrid() {
+  function HybridEditorFixture() {
     const section = document.createElement('section');
     section.innerHTML =
       '<button class="toggle"></button> <button class="append">Append punctuation</button><p class="revision"></p><div class="native"></div>';
     const nativeHost = section.querySelector('.native');
-    const toggle = section.querySelector('.toggle');
+    const visibilityButton = section.querySelector('.toggle');
+    // visible requests a native textbox mount. open reflects the independent owner
+    // subscription until Document disposal; hiding a textbox leaves that owner subscription
+    // active. revision is the last published owner revision received by this component.
     const [visible, setVisible] = createSignal(true);
     const [revision, setRevision] = createSignal(editor.revision);
     const [open, setOpen] = createSignal(true);
@@ -50,7 +64,7 @@ export function mountHybrid(host) {
       () => setOpen(false),
     );
     onCleanup(unsubscribeOwner);
-    toggle.onclick = () => setVisible((v) => !v);
+    visibilityButton.onclick = () => setVisible((v) => !v);
     section.querySelector('.append').onclick = () =>
       editor.dispatch(
         { kind: 'replace', start: editor.length, end: editor.length, text: '.' },
@@ -60,21 +74,24 @@ export function mountHybrid(host) {
       section.querySelector('.revision').textContent = open()
         ? 'Committed revision ' + revision()
         : 'Document closed';
-      toggle.disabled = !open();
+      visibilityButton.disabled = !open();
       section.querySelector('.append').disabled = !open();
     });
     onMount(() =>
       createEffect(() => {
-        toggle.textContent = visible() ? 'Close editor' : 'Open editor';
+        visibilityButton.textContent = visible() ? 'Close editor' : 'Open editor';
         if (visible()) onCleanup(views.mount(runtime, refs.text, nativeHost));
       }),
     );
     return section;
   }
-  const disposeComponent = render(() => createComponent(Hybrid, {}), host);
+  const disposeComponent = render(() => createComponent(HybridEditorFixture, {}), host);
   return {
+    /** Runtime owned by this mount, available to the qualification caller for counter snapshots. */
     runtime,
+    /** Writer for the fixture’s text Block, valid until the mount is disposed. */
     editor,
+    /** Release the runtime and Solid root, including mounted view subscriptions and host content. */
     dispose() {
       runtime.dispose();
       disposeComponent();

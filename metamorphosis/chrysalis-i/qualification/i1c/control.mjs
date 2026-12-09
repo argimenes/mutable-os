@@ -4,10 +4,10 @@
 
 /**
  * Glossary
- * Control — The historical package extracted from the requested Git commit.
- * Package root — The directory containing that version’s semantic and foundation entry
+ * [Control](../../../ontology/glossary.md#term-control) — The historical package extracted from the requested Git commit.
+ * [Package root](../../../ontology/glossary.md#term-package-root) — The directory containing that version’s semantic and foundation entry
  * points.
- * Extraction — A temporary tree holding a Git archive, owned by the caller until close().
+ * [Extraction](../../../ontology/glossary.md#term-extraction) — A temporary tree holding a Git archive, owned by the caller until close().
  */
 
 import { execFileSync } from 'node:child_process';
@@ -20,7 +20,7 @@ export const current = fileURLToPath(new URL('../../', import.meta.url));
 /** Extract the named commit, defaulting to the recorded I1 control. A successful caller
  * owns close(); failure before handoff removes the partial extraction and propagates the
  * Git or tar error. */
-export function control(commit = revision) {
+export function extractRevisionPackage(commit = revision) {
   const temporaryRoot = mkdtempSync(join(tmpdir(), 'chrysalis-control-'));
   const removeExtraction = () => rmSync(temporaryRoot, { recursive: true, force: true });
   try {
@@ -29,7 +29,10 @@ export function control(commit = revision) {
     });
     execFileSync('tar', ['-xf', '-', '-C', temporaryRoot], { input: archiveBytes });
     return {
+
+      /** Absolute extracted package directory for all imports and subprocesses using this revision. */
       path: join(temporaryRoot, 'metamorphosis/chrysalis-i'),
+      /** Remove the temporary extraction tree after its consumers finish. The caller owns this release. */
       close: removeExtraction,
     };
   } catch (e) {
@@ -39,7 +42,7 @@ export function control(commit = revision) {
 }
 /** Import the two entry points from the supplied package root. The absolute file URLs keep
  * different archived revisions distinct in the module cache. */
-export async function load(packageRoot) {
+export async function loadPackageEntryPoints(packageRoot) {
   return {
     ...(await import(pathToFileURL(join(packageRoot, 'index.ts')))),
     ...(await import(pathToFileURL(join(packageRoot, 'extensions/foundation.ts')))),

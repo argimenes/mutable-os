@@ -6,17 +6,30 @@
 
 /**
  * Glossary
- * Piece — An immutable buffer span identified by its two scalar gaps.
- * Implicit treap — A priority-ordered binary tree whose in-order sequence gives the text
+ * [Piece](../../../ontology/glossary.md#term-piece) — An immutable buffer span identified by its two scalar gaps.
+ * [Implicit treap](../../../ontology/glossary.md#term-implicit-treap) — A priority-ordered binary tree whose in-order sequence gives the text
  * order; no absolute position is stored on a node.
- * Aggregate — Cached length of a subtree, in either Unicode scalars or UTF-16 units.
- * Compaction — Build a fresh buffer from the current text, releasing references to
+ * [Aggregate](../../../ontology/glossary.md#term-aggregate) — Cached length of a subtree, in either Unicode scalars or UTF-16 units.
+ * [Compaction](../../../ontology/glossary.md#term-compaction) — Build a fresh buffer from the current text, releasing references to
  * previously retained edits.
  */
 
 import { LeafTextCoordinates } from '../../core/coordinates.ts';
-const size = (node) => node?.subtreeScalars ?? 0;
-const units = (node) => node?.subtreeUnits ?? 0;
+/**
+ * @typedef {object} TextPiece
+ * @property {{ text: string, coordinates: LeafTextCoordinates }} buffer Immutable backing string and its scalar/UTF-16 index. Multiple pieces can borrow it.
+ * @property {number} start Inclusive scalar gap within the backing string.
+ * @property {number} end Exclusive scalar gap within the backing string.
+ * @property {number} scalarLength Scalar width of this piece alone.
+ * @property {number} utf16Length UTF-16 width of this piece alone.
+ * @property {number} rank Deterministic heap priority used for tree joins.
+ * @property {TextPiece | null} left Preceding subtree, or null when empty.
+ * @property {TextPiece | null} right Following subtree, or null when empty.
+ * @property {number} [subtreeScalars] Total Unicode scalars beneath and including this node. First installed by refreshSubtreeLengths.
+ * @property {number} [subtreeUnits] Total UTF-16 units beneath and including this node. Refreshed after either child changes.
+ */
+const getSubtreeScalarLength = (node) => node?.subtreeScalars ?? 0;
+const getSubtreeUtf16Length = (node) => node?.subtreeUnits ?? 0;
 /** An implicit treap orders pieces by their position in the sequence and balances by
  * deterministic pseudo-random rank. Splices mutate links and aggregates, retaining old
  * buffers until explicit compaction. */
@@ -24,9 +37,24 @@ export class PieceTree {
   /** Start an independent trial with the same priority seed so fragmentation and tree visit
    * counts remain reproducible across runs. */
   constructor(text) {
+    /** Unsigned 32-bit generator state for reproducible piece priority. The initial value is identical for each trial. */
     this.seed = 17;
+    /** Backing strings and their coordinate indices retained by this trial until compaction. Multiple pieces can share a buffer. */
     this.buffers = [];
-    this.work = { coordinateSteps: 0, pairWrites: 0, nodesMade: 0, visits: 0, aggregates: 0 };
+    /** Cumulative counts shared by this model and all its retained backing indices. */
+    this.work = {
+      /** Binary-search iterations in the backing buffers' supplementary-scalar indices. */
+      coordinateSteps: 0,
+      /** Supplementary-coordinate entries installed or prepared by the backing indices. */
+      pairWrites: 0,
+      /** New piece nodes created by construction, interior splits, insertion or compaction. */
+      nodesMade: 0,
+      /** Nonempty split nodes, joins with two roots, lookup nodes and intersecting nodes visited while reading ranges. */
+      visits: 0,
+      /** Calls that recompute both scalar and UTF-16 totals on a piece node. */
+      aggregates: 0,
+    };
+    /** Current sequence root. Null denotes empty text; replacement installs a new root while untouched subtrees can be reused. */
     this.root = this.retainBuffer(text);
   }
   /** Create a piece over [start, end) scalar gaps of one backing buffer. Compute its UTF-16
@@ -34,23 +62,36 @@ export class PieceTree {
   createPiece(buffer, start, end) {
     this.seed = (Math.imul(this.seed, 1664525) + 1013904223) >>> 0;
     this.work.nodesMade++;
-    return this.refreshTotals({
+    return this.refreshSubtreeLengths({
+      /** Backing string and coordinate index shared by pieces that refer to this immutable text. */
       buffer,
+      /** Inclusive scalar gap relative to this backing buffer, independent of the piece’s eventual tree position. */
       start,
+      /** Exclusive scalar gap in this backing buffer. */
       end,
+      /** Scalar width of this piece alone; descendants are counted in subtreeScalars. */
       scalarLength: end - start,
+      /** UTF-16 code-unit width of this piece alone. */
       utf16Length:
         buffer.coordinates.scalarGapToUtf16Gap(end) - buffer.coordinates.scalarGapToUtf16Gap(start),
+      /** Deterministic treap priority used when joining two ordered subtrees. */
       rank: this.seed,
+      /** Subtree preceding this piece in sequence order. Null means empty. */
       left: null,
+      /** Subtree following this piece in sequence order. Null means empty. */
       right: null,
     });
   }
   /** Refresh both subtree totals after a child link changes. Return the same node so
-   * recursive callers can reconnect it without losing identity. */
-  refreshTotals(node) {
-    node.subtreeScalars = size(node.left) + node.scalarLength + size(node.right);
-    node.subtreeUnits = units(node.left) + node.utf16Length + units(node.right);
+   * recursive callers can reconnect it without losing identity.
+   * @param {TextPiece} node Piece whose links or scalar interval have changed. */
+  refreshSubtreeLengths(node) {
+    /** Number of Unicode scalars in this piece plus both child subtrees after refreshing their links. */
+    node.subtreeScalars =
+      getSubtreeScalarLength(node.left) + node.scalarLength + getSubtreeScalarLength(node.right);
+    /** Number of UTF-16 code units in the same subtree. A supplementary scalar contributes two. */
+    node.subtreeUnits =
+      getSubtreeUtf16Length(node.left) + node.utf16Length + getSubtreeUtf16Length(node.right);
     this.work.aggregates++;
     return node;
   }
@@ -64,89 +105,101 @@ export class PieceTree {
   }
   /** Consume two ordered piece trees, with every left piece preceding every right piece.
    * The higher rank owns the join; repair each changed ancestor’s aggregates on return. */
-  merge(leftRoot, rightRoot) {
+  joinOrderedSubtrees(leftRoot, rightRoot) {
     if (!leftRoot || !rightRoot) return leftRoot ?? rightRoot;
     this.work.visits++;
     if (leftRoot.rank > rightRoot.rank) {
-      leftRoot.right = this.merge(leftRoot.right, rightRoot);
-      return this.refreshTotals(leftRoot);
+      leftRoot.right = this.joinOrderedSubtrees(leftRoot.right, rightRoot);
+      return this.refreshSubtreeLengths(leftRoot);
     }
-    rightRoot.left = this.merge(leftRoot, rightRoot.left);
-    return this.refreshTotals(rightRoot);
+    rightRoot.left = this.joinOrderedSubtrees(leftRoot, rightRoot.left);
+    return this.refreshSubtreeLengths(rightRoot);
   }
   /** Partition this subtree at a relative scalar gap, returning the prefix and suffix
    * roots. Cutting at a boundary detaches children; an interior cut makes two spans
    * sharing the same backing buffer. */
-  split(node, scalarGap) {
+  splitSubtreeAtScalarGap(node, scalarGap) {
     if (!node) return [null, null];
     this.work.visits++;
-    const pieceGap = scalarGap - size(node.left);
+    const pieceGap = scalarGap - getSubtreeScalarLength(node.left);
     if (pieceGap < 0) {
-      const [beforeCut, afterCut] = this.split(node.left, scalarGap);
+      const [beforeCut, afterCut] = this.splitSubtreeAtScalarGap(node.left, scalarGap);
       node.left = null;
-      return [beforeCut, this.merge(afterCut, this.refreshTotals(node))];
+      return [beforeCut, this.joinOrderedSubtrees(afterCut, this.refreshSubtreeLengths(node))];
     }
     if (pieceGap > node.scalarLength) {
-      const [beforeCut, afterCut] = this.split(node.right, pieceGap - node.scalarLength);
+      const [beforeCut, afterCut] = this.splitSubtreeAtScalarGap(
+        node.right,
+        pieceGap - node.scalarLength,
+      );
       node.right = null;
-      return [this.merge(this.refreshTotals(node), beforeCut), afterCut];
+      return [this.joinOrderedSubtrees(this.refreshSubtreeLengths(node), beforeCut), afterCut];
     }
     if (pieceGap === 0) {
       const leftSubtree = node.left;
       node.left = null;
-      return [leftSubtree, this.refreshTotals(node)];
+      return [leftSubtree, this.refreshSubtreeLengths(node)];
     }
     if (pieceGap === node.scalarLength) {
       const rightSubtree = node.right;
       node.right = null;
-      return [this.refreshTotals(node), rightSubtree];
+      return [this.refreshSubtreeLengths(node), rightSubtree];
     }
     const bufferScalarCut = node.start + pieceGap;
     return [
-      this.merge(node.left, this.createPiece(node.buffer, node.start, bufferScalarCut)),
-      this.merge(this.createPiece(node.buffer, bufferScalarCut, node.end), node.right),
+      this.joinOrderedSubtrees(
+        node.left,
+        this.createPiece(node.buffer, node.start, bufferScalarCut),
+      ),
+      this.joinOrderedSubtrees(
+        this.createPiece(node.buffer, bufferScalarCut, node.end),
+        node.right,
+      ),
     ];
   }
   /** Count pieces by traversing the complete tree. The comparison requests fragmentation
    * separately from timed coordinate lookups. */
   get pieceCount() {
-    const count = (node) => (node ? 1 + count(node.left) + count(node.right) : 0);
-    return count(this.root);
+    const countSubtreePieces = (node) =>
+      node ? 1 + countSubtreePieces(node.left) + countSubtreePieces(node.right) : 0;
+    return countSubtreePieces(this.root);
   }
   get scalarLength() {
-    return size(this.root);
+    return getSubtreeScalarLength(this.root);
   }
-  /** Translate a whole-sequence gap. fromUtf16 selects UTF-16 as input and scalars as
+  /** Translate a whole-sequence gap. inputUsesUtf16 selects UTF-16 as input and scalars as
    * output; otherwise units are reversed. Skip subtrees using both totals, then translate
    * within the selected backing buffer. Invalid gaps, including surrogate interiors, fail. */
-  translateGap(inputGap, fromUtf16) {
-    const total = fromUtf16 ? units : size;
-    if (!Number.isInteger(inputGap) || inputGap < 0 || inputGap > total(this.root))
+  translateGap(inputGap, inputUsesUtf16) {
+    const getSubtreeInputLength = inputUsesUtf16 ? getSubtreeUtf16Length : getSubtreeScalarLength;
+    if (!Number.isInteger(inputGap) || inputGap < 0 || inputGap > getSubtreeInputLength(this.root))
       throw Error('invalid gap');
     let node = this.root;
     let outputPrefixLength = 0;
     while (node) {
       this.work.visits++;
-      const left = total(node.left);
-      const width = fromUtf16 ? node.utf16Length : node.scalarLength;
-      if (inputGap < left) {
+      const leftSubtreeInputLength = getSubtreeInputLength(node.left);
+      const pieceInputLength = inputUsesUtf16 ? node.utf16Length : node.scalarLength;
+      if (inputGap < leftSubtreeInputLength) {
         node = node.left;
         continue;
       }
-      outputPrefixLength += fromUtf16 ? size(node.left) : units(node.left);
-      inputGap -= left;
-      if (inputGap <= width) {
+      outputPrefixLength += inputUsesUtf16
+        ? getSubtreeScalarLength(node.left)
+        : getSubtreeUtf16Length(node.left);
+      inputGap -= leftSubtreeInputLength;
+      if (inputGap <= pieceInputLength) {
         const coordinates = node.buffer.coordinates;
         const pieceStartUnit = coordinates.scalarGapToUtf16Gap(node.start);
-        if (fromUtf16) {
+        if (inputUsesUtf16) {
           const bufferScalarGap = coordinates.utf16GapToScalarGap(pieceStartUnit + inputGap);
           return outputPrefixLength + (bufferScalarGap - node.start);
         }
         const bufferUnitGap = coordinates.scalarGapToUtf16Gap(node.start + inputGap);
         return outputPrefixLength + (bufferUnitGap - pieceStartUnit);
       }
-      inputGap -= width;
-      outputPrefixLength += fromUtf16 ? node.scalarLength : node.utf16Length;
+      inputGap -= pieceInputLength;
+      outputPrefixLength += inputUsesUtf16 ? node.scalarLength : node.utf16Length;
       node = node.right;
     }
     return outputPrefixLength;
@@ -171,7 +224,7 @@ export class PieceTree {
         return;
       this.work.visits++;
       visit(node.left, subtreeScalarStart);
-      const pos = subtreeScalarStart + size(node.left);
+      const pos = subtreeScalarStart + getSubtreeScalarLength(node.left);
       const left = Math.max(0, startGap - pos);
       const right = Math.min(node.scalarLength, endGap - pos);
       if (left < right) {
@@ -193,18 +246,18 @@ export class PieceTree {
   prepareTextReplacement(startGap, endGap, text) {
     const piece = this.retainBuffer(text);
     return {
-      insertedScalarCount: size(piece),
+      insertedScalarCount: getSubtreeScalarLength(piece),
       installTextReplacement: () => {
-        const [left, rest] = this.split(this.root, startGap);
-        const [, right] = this.split(rest, endGap - startGap);
-        this.root = this.merge(this.merge(left, piece), right);
+        const [left, rest] = this.splitSubtreeAtScalarGap(this.root, startGap);
+        const [, right] = this.splitSubtreeAtScalarGap(rest, endGap - startGap);
+        this.root = this.joinOrderedSubtrees(this.joinOrderedSubtrees(left, piece), right);
       },
     };
   }
   /** Materialise the current sequence and rebuild it as one backing buffer for a nonempty
    * tree. The benchmark measures this separately because it traverses the whole document
    * and releases obsolete buffers. */
-  compact() {
+  compactBackingBuffers() {
     const text = this.readWholeText();
     this.buffers = [];
     this.root = this.retainBuffer(text);

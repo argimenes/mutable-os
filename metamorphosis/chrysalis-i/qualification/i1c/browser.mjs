@@ -5,10 +5,10 @@
 
 /**
  * Glossary
- * Hybrid — A Solid component surrounding a native editor occurrence.
- * Owner delivery — Notification of shared metadata such as committed revision.
- * Content delivery — Notification of a committed edit to a Block subscriber.
- * CDP — Chrome DevTools Protocol, used here to force GC and read heap bytes.
+ * [Hybrid](../../../ontology/glossary.md#term-hybrid) — A Solid component surrounding a native editor occurrence.
+ * [Owner delivery](../../../ontology/glossary.md#term-owner-delivery) — Notification of shared metadata such as committed revision.
+ * [Content delivery](../../../ontology/glossary.md#term-content-delivery) — Notification of a committed edit to a Block subscriber.
+ * [CDP](../../../ontology/glossary.md#term-cdp) — Chrome DevTools Protocol, used here to force GC and read heap bytes.
  */
 
 import { createRequire } from 'node:module';
@@ -20,7 +20,7 @@ const atlas = new URL('../../../../atlas-viewer/', import.meta.url);
 const require = createRequire(new URL('package.json', atlas));
 const { chromium } = require('playwright-core');
 const { build } = require('esbuild');
-const bundle = await build({
+const fixtureBundle = await build({
   entryPoints: [fileURLToPath(new URL('browser-fixture.mjs', import.meta.url))],
   format: 'esm',
   bundle: true,
@@ -46,7 +46,10 @@ try {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.route('**/probe.js', (route) =>
-    route.fulfill({ contentType: 'application/javascript', body: bundle.outputFiles[0].text }),
+    route.fulfill({
+      contentType: 'application/javascript',
+      body: fixtureBundle.outputFiles[0].text,
+    }),
   );
   await page.route('**/projection.js', (route) =>
     route.fulfill({
@@ -96,8 +99,10 @@ try {
     document.body.append(host);
     const trial = mountHybrid(host);
     const deliveryCounts = () => ({
-      d: trial.runtime.work().deliveries,
-      o: trial.runtime.diagnostics().ownerDeliveries,
+      /** Cumulative Block delta subscriber callbacks attempted by this runtime. */
+      blockCallbacks: trial.runtime.work().deliveries,
+      /** Cumulative owner-level subscriber callbacks attempted by this runtime. */
+      ownerCallbacks: trial.runtime.diagnostics().ownerDeliveries,
     });
     const before = deliveryCounts();
     host.querySelector('.append').click();
@@ -108,20 +113,34 @@ try {
     trial.dispose();
     host.remove();
     return {
-      open: [opened.d - before.d, opened.o - before.o],
-      closed: [closed.d - opened.d, closed.o - opened.o],
+      /** Callback increments for one append with the native occurrence mounted, ordered as Block and owner callbacks. */
+      open: [
+        opened.blockCallbacks - before.blockCallbacks,
+        opened.ownerCallbacks - before.ownerCallbacks,
+      ],
+      /** Callback increments across closing the native occurrence and appending again, ordered as Block and owner callbacks. */
+      closed: [
+        closed.blockCallbacks - opened.blockCallbacks,
+        closed.ownerCallbacks - opened.ownerCallbacks,
+      ],
+      /** Child nodes remaining in the host after trial disposal. */
       children: host.childNodes.length,
     };
   });
   assert.deepEqual(lifecycle, { open: [1, 2], closed: [0, 1], children: 0 });
   await page.goto(serverUrl + '/prototypes/i1.html?i1=0');
-  const projection = await page.evaluate(async () => (await import('/projection.js')).projection());
+  const projection = await page.evaluate(async () =>
+    (await import('/projection.js')).verifyIndependentNativeHighlights(),
+  );
+  // The browser owns these measurement totals. Collecting the heap samples below is
+  // explicitly requested over CDP. A baseline-relative byte difference can be negative and
+  // does not count allocated Cell objects.
   const debugSession = await page.context().newCDPSession(page);
   await debugSession.send('Performance.enable');
   /** Force browser GC, then read JSHeapUsedSize from the debug session in bytes.
    * Differences between mount, baseline and release are heap samples, not deterministic
    * allocation counts. */
-  async function heap() {
+  async function collectBrowserHeapBytes() {
     await debugSession.send('HeapProfiler.collectGarbage');
     const { metrics } = await debugSession.send('Performance.getMetrics');
     return metrics.find((m) => m.name === 'JSHeapUsedSize').value;
@@ -133,15 +152,15 @@ try {
     [10000, 64, 2],
     [100000, 10000, 1],
   ]) {
-    const before = await heap();
+    const before = await collectBrowserHeapBytes();
     await page.evaluate(
       async (args) => {
-        window.probe = (await import('/probe.js')).fixture(...args);
+        window.probe = (await import('/probe.js')).mountComparisonFixture(...args);
       },
       [scalarLength, marks, clients],
     );
-    const mounted = await heap();
-    const row = await page.evaluate(() => window.probe.measure());
+    const mounted = await collectBrowserHeapBytes();
+    const row = await page.evaluate(() => window.probe.measureProjectedEdits());
     assert(row.coherent);
     const edits = marks === 10000 ? 6 : 30;
     assert.equal(row.count.nativeText, edits * clients);
@@ -163,11 +182,32 @@ try {
       window.probe.close();
       delete window.probe;
     });
-    const released = await heap();
-    rows.push({ ...row, retainedBytes: mounted - before, afterRelease: released - before });
+    const released = await collectBrowserHeapBytes();
+    rows.push({
+      ...row,
+      /** Signed change in forced-GC browser used heap bytes between the pre-mount baseline and the mounted fixture. */
+      retainedBytes: mounted - before,
+      /** Signed change in forced-GC browser used heap bytes between the same baseline and disposal. */
+      afterRelease: released - before,
+    });
   }
   assert.deepEqual(errors, []);
-  console.log(JSON.stringify({ chrome: browser.version(), lifecycle, projection, rows }, null, 2));
+  console.log(
+    JSON.stringify(
+      {
+        /** Chrome version used to run this qualification. */
+        chrome: browser.version(),
+        /** Callback increments with an occurrence mounted or closed and remaining host children after disposal. */
+        lifecycle,
+        /** Independent native highlight endpoint assertions across mounted occurrences. */
+        projection,
+        /** Per-fixture browser dispatch measurements and signed heap samples. */
+        rows,
+      },
+      null,
+      2,
+    ),
+  );
 } finally {
   await browser?.close();
   server.kill();

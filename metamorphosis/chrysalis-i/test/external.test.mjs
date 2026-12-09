@@ -4,10 +4,10 @@
 
 /**
  * Glossary
- * Lease — The editor handle granted to a mounted third-party presentation.
- * Headless editor — A separate runtime handle independent of that occurrence’s lifetime.
- * Package export — An explicitly exposed consumer entry point.
- * Unmount — Dispose one occurrence and revoke the handles and subscriptions it owns.
+ * [Lease](../../ontology/glossary.md#term-lease) — The editor handle granted to a mounted third-party presentation.
+ * [Headless editor](../../ontology/glossary.md#term-headless-editor) — A separate runtime handle independent of that occurrence’s lifetime.
+ * [Package export](../../ontology/glossary.md#term-package-export) — An explicitly exposed consumer entry point.
+ * [Unmount](../../ontology/glossary.md#term-unmount) — Dispose one occurrence and revoke the handles and subscriptions it owns.
  */
 
 import test from 'node:test';
@@ -25,14 +25,16 @@ test('a third-party presentation registers through the exported host SDK and los
   const runtime = createRuntime(registry, graph);
   const views = createViews();
   let mountedEditor;
-  let deliveries = 0;
+  // One increment means this exact mounted editor subscription ran. The headless editor
+  // obtained after unmount must undo without advancing this count.
+  let observedDeliveryCount = 0;
   /** Capture the editor supplied to this occurrence. Check both delivery before unmount and
    * the failure of that exact handle afterward; asking the runtime for a new handle would
    * hide a lease leak. */
-  views.register('sample/line@1', (view) => {
-    mountedEditor = view.editor();
+  views.register('sample/line@1', (mountedOccurrence) => {
+    mountedEditor = mountedOccurrence.editor();
     mountedEditor.subscribe((delta) => {
-      deliveries++;
+      observedDeliveryCount++;
       assert.equal(mountedEditor.detail(delta, 999).before, undefined);
       assert.deepEqual(mountedEditor.boundaries(1), []);
       assert.equal(mountedEditor.mark(999, delta.revision), undefined);
@@ -42,13 +44,13 @@ test('a third-party presentation registers through the exported host SDK and los
       mountedEditor.revision,
     );
   });
-  const unmount = views.mount(runtime, refs.text, { replaceChildren() {} });
+  const unmountPresentation = views.mount(runtime, refs.text, { replaceChildren() {} });
   assert.equal(mountedEditor.read(), 'aZc');
-  assert.equal(deliveries, 1);
+  assert.equal(observedDeliveryCount, 1);
   assert.throws(() =>
     mountedEditor.dispatch({ kind: 'replace', start: 0, end: 4, text: '' }, mountedEditor.revision),
   );
-  unmount();
+  unmountPresentation();
   const headlessEditor = runtime.editor(refs.text);
   assert.throws(
     () => mountedEditor.dispatch({ kind: 'undo' }, headlessEditor.revision),
@@ -56,7 +58,7 @@ test('a third-party presentation registers through the exported host SDK and los
   );
   headlessEditor.dispatch({ kind: 'undo' }, headlessEditor.revision);
   assert.equal(headlessEditor.read(), 'abc');
-  assert.equal(deliveries, 1);
+  assert.equal(observedDeliveryCount, 1);
   assert.equal(runtime.work().listenerFailures, 0);
   assert.throws(() => mountedEditor.boundaries(0), /unmounted/);
   assert.throws(() => mountedEditor.mark(1), /unmounted/);

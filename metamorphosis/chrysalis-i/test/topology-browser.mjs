@@ -4,10 +4,10 @@
 
 /**
  * Glossary
- * Lane — A particular role of a composite, such as one side of a margin layout.
- * Peer — A second occurrence of the same semantic document.
- * Soft wrap — A visual line break with no newline in the stored text.
- * Logical forward — Reading-order progression that may point left on screen in right-to-left
+ * [Lane](../../ontology/glossary.md#term-lane) — A particular role of a composite, such as one side of a margin layout.
+ * [Peer](../../ontology/glossary.md#term-peer) — A second occurrence of the same semantic document.
+ * [Soft wrap](../../ontology/glossary.md#term-soft-wrap) — A visual line break with no newline in the stored text.
+ * [Logical forward](../../ontology/glossary.md#term-logical-forward) — Reading-order progression that may point left on screen in right-to-left
  * text.
  */
 
@@ -16,15 +16,22 @@ import assert from 'node:assert/strict';
 /** Create the topology fixture through the desktop, drive physical key navigation and
  * edits, inspect both occurrences, then reconstruct the saved document. Helper offsets are
  * native UTF-16 gaps. */
-export async function qualifyTopology({ getPage, named, select, disk, restart }) {
-  await named('Block Topology Laboratory', 'Topology.ink');
-  const pane = () => getPage().locator('.pane').first();
-  const block = (id) => pane().locator('[data-block="' + id + '"]');
-  const field = (id) => block(id).locator('.flow');
-  const click = (label) => pane().getByRole('button', { name: label, exact: true }).click();
+export async function qualifyTopology({
+  getPage,
+  submitFilenameDialog,
+  setDirectedUtf16Selection,
+  readSavedJson,
+  restart,
+}) {
+  await submitFilenameDialog('Block Topology Laboratory', 'Topology.ink');
+  const getActivePane = () => getPage().locator('.pane').first();
+  const locateBlock = (id) => getActivePane().locator('[data-block="' + id + '"]');
+  const locateBlockTextbox = (id) => locateBlock(id).locator('.flow');
+  const clickPaneButton = (label) =>
+    getActivePane().getByRole('button', { name: label, exact: true }).click();
   /** Wait for the focused Block and optional DOM focus offset. An ID check alone would miss
    * a lost desired column or a caret placed inside the wrong scalar. */
-  const assertCaret = async (id, unitGap) => {
+  const assertCaretAtUtf16Gap = async (id, unitGap) => {
     await getPage().waitForFunction(
       ({ id, gap: unitGap }) =>
         document.activeElement?.closest('[data-block]')?.dataset.block === id &&
@@ -33,55 +40,58 @@ export async function qualifyTopology({ getPage, named, select, disk, restart })
       { timeout: 2500 },
     );
   };
-  const key = (key) => getPage().keyboard.press(key);
-  const placeCaret = async (id, unit) => {
-    const textbox = field(id);
+  const pressKey = (keystroke) => getPage().keyboard.press(keystroke);
+  // The optional unit is a native UTF-16 gap. Omitting it selects the end of the current
+  // textbox. Resolve the pane and field from the current browser page, including after a
+  // cold restart.
+  const setCaretAtUtf16Gap = async (id, unit) => {
+    const textbox = locateBlockTextbox(id);
     const unitGap = unit ?? (await textbox.textContent()).length;
-    await select(textbox, unitGap, unitGap);
+    await setDirectedUtf16Selection(textbox, unitGap, unitGap);
   };
   /** Read immediate rendered sequence children in DOM order, providing a presentation-side
    * check separate from persisted relationship ordering. */
-  const visibleOrder = () =>
-    block('sequence')
+  const readVisibleBlockIds = () =>
+    locateBlock('sequence')
       .locator(':scope > section > div:first-of-type > [data-block]')
       .evaluateAll((els) => els.map((e) => e.dataset.block));
-  await placeCaret('opening');
-  await key('ArrowRight');
-  await assertCaret('excerpt-text', 0);
-  await placeCaret('tab-intro');
-  assert.equal(await block('grid').count(), 0);
-  await key('ArrowRight');
-  await assertCaret('north-west', 0);
-  assert.equal(await block('tab-intro').count(), 0);
-  await placeCaret('north-west');
-  await key('ArrowRight');
-  await assertCaret('upper', 0);
-  await placeCaret('upper', 3);
-  await key('ArrowDown');
-  await assertCaret('south-east', 3);
-  await key('ArrowUp');
-  await assertCaret('lower', 3);
-  await placeCaret('lower');
-  await key('ArrowRight');
-  await assertCaret('lower');
-  await click('Next area');
-  await assertCaret('central-a', 0);
-  await click('Left margin');
-  await assertCaret('note-a', 0);
-  await key('ArrowLeft');
-  await assertCaret('note-a', 0);
+  await setCaretAtUtf16Gap('opening');
+  await pressKey('ArrowRight');
+  await assertCaretAtUtf16Gap('excerpt-text', 0);
+  await setCaretAtUtf16Gap('tab-intro');
+  assert.equal(await locateBlock('grid').count(), 0);
+  await pressKey('ArrowRight');
+  await assertCaretAtUtf16Gap('north-west', 0);
+  assert.equal(await locateBlock('tab-intro').count(), 0);
+  await setCaretAtUtf16Gap('north-west');
+  await pressKey('ArrowRight');
+  await assertCaretAtUtf16Gap('upper', 0);
+  await setCaretAtUtf16Gap('upper', 3);
+  await pressKey('ArrowDown');
+  await assertCaretAtUtf16Gap('south-east', 3);
+  await pressKey('ArrowUp');
+  await assertCaretAtUtf16Gap('lower', 3);
+  await setCaretAtUtf16Gap('lower');
+  await pressKey('ArrowRight');
+  await assertCaretAtUtf16Gap('lower');
+  await clickPaneButton('Next area');
+  await assertCaretAtUtf16Gap('central-a', 0);
+  await clickPaneButton('Left margin');
+  await assertCaretAtUtf16Gap('note-a', 0);
+  await pressKey('ArrowLeft');
+  await assertCaretAtUtf16Gap('note-a', 0);
   // Force a soft wrap in existing text. The first Down stays native on the Text;
   // only the second Down, on the last visual line, transfers to the next Block.
-  const note = field('note-a');
+  const note = locateBlockTextbox('note-a');
   const originalStyle = await note.evaluate((el) => {
     const style = el.style.cssText;
     el.style.font = '16px/20px monospace';
     el.style.inlineSize = '5ch';
     return style;
   });
-  await placeCaret('note-a', 1);
-  await key('ArrowDown');
-  await assertCaret('note-a');
+  await setCaretAtUtf16Gap('note-a', 1);
+  await pressKey('ArrowDown');
+  await assertCaretAtUtf16Gap('note-a');
   const secondLine = await note.evaluate((el) => {
     const selection = getSelection();
     const start = document.createRange();
@@ -91,37 +101,37 @@ export async function qualifyTopology({ getPage, named, select, disk, restart })
       throw Error('Down did not reach the wrapped line');
     return selection.focusOffset;
   });
-  await key('ArrowDown');
-  await assertCaret('note-b', secondLine);
-  await placeCaret('note-b', 1);
-  await key('ArrowUp');
-  await assertCaret('note-a', 1);
-  await key('ArrowUp');
-  await assertCaret('note-a', 1);
+  await pressKey('ArrowDown');
+  await assertCaretAtUtf16Gap('note-b', secondLine);
+  await setCaretAtUtf16Gap('note-b', 1);
+  await pressKey('ArrowUp');
+  await assertCaretAtUtf16Gap('note-a', 1);
+  await pressKey('ArrowUp');
+  await assertCaretAtUtf16Gap('note-a', 1);
   await note.evaluate((el, style) => {
     el.style.cssText = style;
   }, originalStyle);
-  await placeCaret('note-b');
-  await key('ArrowDown');
-  await assertCaret('note-b', 'Reeds visible'.length);
-  await placeCaret('note-a');
-  await key('ArrowRight');
-  await assertCaret('note-b', 0);
-  await placeCaret('note-b');
-  await key('ArrowRight');
-  await assertCaret('note-b');
-  await placeCaret('shell-text');
-  await key('ArrowRight');
-  await assertCaret('shell-text', 'Shell fragments'.length);
-  await click('Central Document');
-  await assertCaret('central-a', 0);
-  await placeCaret('central-a', 3);
-  await click('Grid');
-  await assertCaret('lower');
-  await click('Margins');
-  await assertCaret('central-a', 3);
-  await click('Passage');
-  await assertCaret('tab-intro');
+  await setCaretAtUtf16Gap('note-b');
+  await pressKey('ArrowDown');
+  await assertCaretAtUtf16Gap('note-b', 'Reeds visible'.length);
+  await setCaretAtUtf16Gap('note-a');
+  await pressKey('ArrowRight');
+  await assertCaretAtUtf16Gap('note-b', 0);
+  await setCaretAtUtf16Gap('note-b');
+  await pressKey('ArrowRight');
+  await assertCaretAtUtf16Gap('note-b');
+  await setCaretAtUtf16Gap('shell-text');
+  await pressKey('ArrowRight');
+  await assertCaretAtUtf16Gap('shell-text', 'Shell fragments'.length);
+  await clickPaneButton('Central Document');
+  await assertCaretAtUtf16Gap('central-a', 0);
+  await setCaretAtUtf16Gap('central-a', 3);
+  await clickPaneButton('Grid');
+  await assertCaretAtUtf16Gap('lower');
+  await clickPaneButton('Margins');
+  await assertCaretAtUtf16Gap('central-a', 3);
+  await clickPaneButton('Passage');
+  await assertCaretAtUtf16Gap('tab-intro');
   const itinerary = [
     'list-before',
     'bank-text',
@@ -132,32 +142,35 @@ export async function qualifyTopology({ getPage, named, select, disk, restart })
     'list-after',
   ];
   for (const [i, id] of itinerary.slice(0, -1).entries()) {
-    await placeCaret(id);
-    await key('ArrowRight');
-    await assertCaret(itinerary[i + 1], 0);
+    await setCaretAtUtf16Gap(id);
+    await pressKey('ArrowRight');
+    await assertCaretAtUtf16Gap(itinerary[i + 1], 0);
   }
   for (let i = itinerary.length - 1; i > 0; i--) {
-    await placeCaret(itinerary[i], 0);
-    await key('ArrowLeft');
-    await assertCaret(itinerary[i - 1], (await field(itinerary[i - 1]).textContent()).length);
+    await setCaretAtUtf16Gap(itinerary[i], 0);
+    await pressKey('ArrowLeft');
+    await assertCaretAtUtf16Gap(
+      itinerary[i - 1],
+      (await locateBlockTextbox(itinerary[i - 1]).textContent()).length,
+    );
   }
-  await block('sequence').getByRole('button', { name: 'Move first Block to end' }).click();
-  assert.deepEqual(await visibleOrder(), ['quote', 'opening']);
-  await placeCaret('opening', 0);
+  await locateBlock('sequence').getByRole('button', { name: 'Move first Block to end' }).click();
+  assert.deepEqual(await readVisibleBlockIds(), ['quote', 'opening']);
+  await setCaretAtUtf16Gap('opening', 0);
   const modifier = process.platform === 'darwin' ? 'Meta' : 'Control';
-  await key(modifier + '+z');
-  assert.deepEqual(await visibleOrder(), ['opening', 'quote']);
-  await key(modifier + '+Shift+z');
-  assert.deepEqual(await visibleOrder(), ['quote', 'opening']);
+  await pressKey(modifier + '+z');
+  assert.deepEqual(await readVisibleBlockIds(), ['opening', 'quote']);
+  await pressKey(modifier + '+Shift+z');
+  assert.deepEqual(await readVisibleBlockIds(), ['quote', 'opening']);
   // A peer occurrence has its own active tab.
-  await click('New view');
+  await clickPaneButton('New view');
   const peer = getPage().locator('.pane').last();
   await peer.getByRole('button', { name: 'Grid', exact: true }).click();
-  assert.equal(await block('grid').count(), 0);
+  assert.equal(await locateBlock('grid').count(), 0);
   assert.equal(await peer.locator('[data-block="grid"]').count(), 1);
   await peer.getByRole('button', { name: 'Close', exact: true }).click();
-  await placeCaret('opening');
-  await block('tabs').evaluate((el) => {
+  await setCaretAtUtf16Gap('opening');
+  await locateBlock('tabs').evaluate((el) => {
     let changes = 0;
     const counted = new MutationObserver((records) => {
       changes += records.length;
@@ -171,37 +184,37 @@ export async function qualifyTopology({ getPage, named, select, disk, restart })
   });
   await getPage().keyboard.insertText(' 🌊');
   assert.equal(await getPage().evaluate(() => window.topologyChanges()), 0);
-  await key(modifier + '+s');
+  await pressKey(modifier + '+s');
   await getPage()
     .getByText(/Saved Topology.ink at revision/)
     .waitFor();
   await getPage().getByRole('button', { name: 'Save Workspace', exact: true }).click();
   await getPage().getByText('Workspace saved.', { exact: true }).waitFor();
-  const saved = await disk('Topology.ink');
+  const saved = await readSavedJson('Topology.ink');
   assert.equal(saved.blocks.find((b) => b.id === 'opening').data.text, 'At the river mouth 🌊');
   assert.equal(saved.relations.find((e) => e.id === 'owns-opening').order, 1);
   await restart();
-  await field('opening').waitFor();
+  await locateBlockTextbox('opening').waitFor();
   assert.equal(
-    await block('samples').locator('[data-block="stem-text"] .flow').textContent(),
+    await locateBlock('samples').locator('[data-block="stem-text"] .flow').textContent(),
     'Stem sample',
   );
-  await placeCaret('stem-text');
-  await key('ArrowRight');
-  await assertCaret('silt-text', 0);
-  assert.deepEqual(await visibleOrder(), ['quote', 'opening']);
-  assert.equal(await field('opening').textContent(), 'At the river mouth 🌊');
-  assert.equal(await block('grid').count(), 0);
-  await click('Grid');
-  await assertCaret('north-west');
+  await setCaretAtUtf16Gap('stem-text');
+  await pressKey('ArrowRight');
+  await assertCaretAtUtf16Gap('silt-text', 0);
+  assert.deepEqual(await readVisibleBlockIds(), ['quote', 'opening']);
+  assert.equal(await locateBlockTextbox('opening').textContent(), 'At the river mouth 🌊');
+  assert.equal(await locateBlock('grid').count(), 0);
+  await clickPaneButton('Grid');
+  await assertCaretAtUtf16Gap('north-west');
   // Logical forward is physical left for this Hebrew passage. The emoji occupies two UTF-16 units.
-  await field('excerpt-text').evaluate((el) => {
+  await locateBlockTextbox('excerpt-text').evaluate((el) => {
     el.dir = 'rtl';
   });
-  await field('excerpt-text').fill('אב🙂ג');
-  await placeCaret('excerpt-text');
-  await key('ArrowLeft');
-  await assertCaret('opening', 0);
+  await locateBlockTextbox('excerpt-text').fill('אב🙂ג');
+  await setCaretAtUtf16Gap('excerpt-text');
+  await pressKey('ArrowLeft');
+  await assertCaretAtUtf16Gap('opening', 0);
   console.log(
     'Topology laboratory passed in Chrome, including mounted focus, isolated margins, peer tabs, structural history and a cold host/browser restart.',
   );

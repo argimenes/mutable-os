@@ -5,12 +5,12 @@
 
 /**
  * Glossary
- * Invocation — An occurrence, target, selection and revision captured for discovery or
+ * [Invocation](../../ontology/glossary.md#term-invocation) — An occurrence, target, selection and revision captured for discovery or
  * command execution.
- * Scope — A temporary input mode in a stack with an owning occurrence.
- * Provider — An independently registered lookup or command contribution.
- * Reading order — Preorder traversal of the authored hierarchy.
- * Compound edit — Multiple coordinated primitives admitted as one reversible change.
+ * [Scope](../../ontology/glossary.md#term-input-scope) — A temporary input mode in a stack with an owning occurrence.
+ * [Provider](../../ontology/glossary.md#term-provider) — An independently registered lookup or command contribution.
+ * [Reading order](../../ontology/glossary.md#term-reading-order) — Preorder traversal of the authored hierarchy.
+ * [Compound edit](../../ontology/glossary.md#term-compound-edit) — Multiple coordinated primitives admitted as one reversible change.
  */
 
 import test from 'node:test';
@@ -50,23 +50,61 @@ async function openAuthoringFixture(authorize, modify) {
   const seed = laboratory('trial');
   modify?.(seed);
   const lease = await resolver.create('trial.ink', { seed });
-  const ref = (id) => ({ owner: lease.owner, id });
+  const createOwnerRef = (id) => ({ owner: lease.owner, id });
   const capture = (id, input = { anchor: 0, head: 0 }, signal = new AbortController().signal) =>
-    captureInvocation(lease, ref(id), input, signal);
+    captureInvocation(lease, createOwnerRef(id), input, signal);
   const invoke = (cmd, id, input, args) => capture(id, input).invoke(cmd, args);
-  const children = (id, role) => lease.targets(ref(id), role).map((r) => r.id);
+  const children = (id, role) => lease.targets(createOwnerRef(id), role).map((r) => r.id);
+  // The lease acknowledges the manual save before the fixture reads the bytes. Returning
+  // parsed file content keeps persistent Block and relationship checks independent of live
+  // navigation indexes.
   const save = async () => {
     await lease.save();
     return JSON.parse((await storage.read('trial.ink')).bytes);
   };
-  return { lease, registry, commands, storage, resolver, ref, capture, invoke, children, save };
+  return {
+    /** Live lease for the trial.ink Document admitted from the optionally modified seed. */
+    lease,
+
+    /** Definition registry used to admit the trial and resolve its Block and topology policies. */
+    registry,
+
+    /** Command registry with foundation, move and authoring actions installed. */
+    commands,
+
+    /** In-memory storage holding the saved trial.ink envelope. */
+    storage,
+
+    /** Document resolver for this fixture’s registry, storage, commands and authorization callback. */
+    resolver,
+
+    /** Qualify a Block ID with the opened lease’s owner. */
+    ref: createOwnerRef,
+
+    /** Capture a command invocation at a Block with directed scalar gaps and the supplied cancellation signal. */
+    capture,
+
+    /** Capture the target and selection, then invoke the registered command with its arguments. */
+    invoke,
+
+    /** Return ordered target Block IDs for a Block and relationship role. */
+    children,
+
+    /** Manually save the live lease, read back trial.ink and return its parsed durable envelope. */
+    save,
+  };
 }
 /** Project persisted graph content for equality checks across revisions. Revision metadata
  * is intentionally omitted while relationships and standoff records remain in the
  * comparison. */
 const authoredContent = (file) => ({
+  /** Persisted Block records with each revision field omitted for cross-revision content comparison. */
   blocks: file.blocks.map(({ rev, ...b }) => b),
+
+  /** Persisted relationships compared in their original order. */
   relations: file.relations,
+
+  /** Persisted standoff Property records compared across the captured files. */
   standoff: file.standoff,
 });
 test('scope stack suspends and resumes parents, delegates by priority, expires with its provider', () => {
@@ -329,13 +367,13 @@ test('collective annotation validates the last scalar range before any publicati
   ];
   const events = [];
   editor.subscribe((d) => events.push(d.properties.length));
-  const run = (ranges) =>
+  const dispatchSelectionCommand = (ranges) =>
     capture('opening', { ranges }).invoke('annotation/collect@1', { type: 'trial/blue@1' });
   const rev = lease.revision;
-  assert.throws(() => run([...ranges, { start: 8, end: 1000 }]));
+  assert.throws(() => dispatchSelectionCommand([...ranges, { start: 8, end: 1000 }]));
   assert.equal(lease.revision, rev);
   assert.deepEqual(events, []);
-  run(ranges);
+  dispatchSelectionCommand(ranges);
   assert.deepEqual(events, [2]);
   assert.equal(editor.marks().length, 2);
   editor.dispatch({ kind: 'undo' }, lease.revision);
@@ -577,8 +615,8 @@ test('generated membership IDs cannot collide with arbitrary original relation o
   });
   invoke('fixture/create@1', 'doc');
   const file = await save();
-  const ids = file.relations.map((r) => r.id);
-  assert.equal(new Set(ids).size, ids.length);
+  const relationIds = file.relations.map((r) => r.id);
+  assert.equal(new Set(relationIds).size, relationIds.length);
   for (const r of file.relations) assert.deepEqual(lease.route(r.id), r);
   assert.equal(lease.route('membership1/opening'), undefined);
   lease.close();

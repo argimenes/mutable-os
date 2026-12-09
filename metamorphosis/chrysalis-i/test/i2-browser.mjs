@@ -5,11 +5,11 @@
 
 /**
  * Glossary
- * Writer — The folder-backed process serving the local desktop.
- * Peer — Another mounted occurrence of a shared document.
- * Durable bytes — File contents read independently from disk after an explicit Save.
- * Native selection — Browser anchor and focus positions measured in UTF-16 units.
- * Cold restart — A new server process and browser session reading the same temporary folder.
+ * [Writer](../../ontology/glossary.md#term-writer) — The folder-backed process serving the local desktop.
+ * [Peer](../../ontology/glossary.md#term-peer) — Another mounted occurrence of a shared document.
+ * [Durable bytes](../../ontology/glossary.md#term-durable-bytes) — File contents read independently from disk after an explicit Save.
+ * [Native selection](../../ontology/glossary.md#term-native-selection) — Browser anchor and focus positions measured in UTF-16 units.
+ * [Cold restart](../../ontology/glossary.md#term-cold-restart) — A new server process and browser session reading the same temporary folder.
  */
 
 import assert from 'node:assert/strict';
@@ -32,7 +32,7 @@ let serverUrl;
 const errors = [];
 /** Start a writer on an ephemeral port, connect a clean Chromium page and wait until the
  * desktop is ready. The fixture’s delayed Save creates an observable in-flight window. */
-async function launch() {
+async function launchDesktopSession() {
   server = spawn(process.execPath, ['host/server.mjs', workspaceFolder], {
     cwd: packageRoot,
     env: { ...process.env, CHRYSALIS_PORT: '0', CHRYSALIS_SAVE_DELAY_MS: '200' },
@@ -49,7 +49,7 @@ async function launch() {
 }
 /** Close this browser and stop the writer, awaiting process exit before another launch may
  * reuse the folder. Durable files survive between launches. */
-async function stop() {
+async function closeDesktopSession() {
   if (browser) {
     await browser.close();
     browser = undefined;
@@ -63,14 +63,14 @@ async function stop() {
 }
 /** Invoke the named desktop action and complete its filename dialog, so creation and
  * opening pass through normal UI admission. */
-async function named(action, name) {
+async function submitFilenameDialog(action, name) {
   await page.getByRole('button', { name: action, exact: true }).click();
   await page.locator('dialog input').fill(name);
   await page.getByRole('button', { name: 'Continue' }).click();
 }
 /** Focus the supplied occurrence and set a directed DOM selection using UTF-16 anchor and
  * focus gaps. */
-async function select(field, anchorUnit, focusUnit) {
+async function setDirectedUtf16Selection(field, anchorUnit, focusUnit) {
   await field.evaluate(
     (el, [anchorUnit, focusUnit]) => {
       el.focus();
@@ -81,17 +81,18 @@ async function select(field, anchorUnit, focusUnit) {
 }
 /** Drag a handle from its center by CSS pixel deltas. Escape before mouseup simulates
  * cancellation during a captured drag. */
-async function drag(handle, deltaX, deltaY, cancel = false) {
-  const box = await handle.boundingBox();
-  const x = box.x + box.width / 2;
-  const y = box.y + box.height / 2;
-  await page.mouse.move(x, y);
+async function dragHandleByCssPixels(handle, deltaX, deltaY, cancel = false) {
+  const handleBounds = await handle.boundingBox();
+  const centerX = handleBounds.x + handleBounds.width / 2;
+  const centerY = handleBounds.y + handleBounds.height / 2;
+  await page.mouse.move(centerX, centerY);
   await page.mouse.down();
-  await page.mouse.move(x + deltaX, y + deltaY, { steps: 3 });
+  await page.mouse.move(centerX + deltaX, centerY + deltaY, { steps: 3 });
   if (cancel) await page.keyboard.press('Escape');
   await page.mouse.up();
 }
-const disk = async (key) => JSON.parse(await readFile(path.join(workspaceFolder, key), 'utf8'));
+const readSavedJson = async (key) =>
+  JSON.parse(await readFile(path.join(workspaceFolder, key), 'utf8'));
 /** Verify single-writer exclusion, then exercise native multiline, selection, clipboard
  * and IME paths in a disposable scratch document. Closing with Discard must leave the
  * workspace folder empty. */
@@ -101,11 +102,11 @@ async function qualifyNativeTextInput() {
   await secondPage.goto(serverUrl);
   await secondPage.getByText(/already has an active application/).waitFor();
   await secondContext.close();
-  await named('New Document', 'scratch.ink');
+  await submitFilenameDialog('New Document', 'scratch.ink');
   const scratch = page.getByRole('textbox');
   const passage = 'A first line\n' + 'wrapped words '.repeat(12) + 'end';
   await scratch.fill(passage);
-  await select(scratch, 10, 2);
+  await setDirectedUtf16Selection(scratch, 10, 2);
   const selection = () =>
     scratch.evaluate((el) => {
       const s = getSelection();
@@ -118,7 +119,7 @@ async function qualifyNativeTextInput() {
   await page.keyboard.press('Home');
   await page.keyboard.press('Shift+End');
   assert((await selection())[1] > (await selection())[0]);
-  await select(scratch, 20, 20);
+  await setDirectedUtf16Selection(scratch, 20, 20);
   await page.keyboard.press('ArrowDown');
   const down = await selection();
   assert(down[1] > 20 && down[2]);
@@ -161,12 +162,12 @@ async function qualifyNativeTextInput() {
   assert.equal(await scratch.textContent(), '');
   await page.keyboard.press('Meta+Shift+z');
   assert.equal(await scratch.textContent(), 'One\nTwo\nThree');
-  await select(scratch, 3, 0);
+  await setDirectedUtf16Selection(scratch, 3, 0);
   const cdp = await page.context().newCDPSession(page);
   await cdp.send('Input.imeSetComposition', { text: 'に', selectionStart: 1, selectionEnd: 1 });
   await cdp.send('Input.imeSetComposition', { text: '', selectionStart: 0, selectionEnd: 0 });
   assert.equal(await scratch.textContent(), 'One\nTwo\nThree');
-  await select(scratch, 3, 0);
+  await setDirectedUtf16Selection(scratch, 3, 0);
   await cdp.send('Input.imeSetComposition', { text: '日本', selectionStart: 2, selectionEnd: 2 });
   await cdp.send('Input.insertText', { text: '日本' });
   assert.equal(await scratch.textContent(), '日本\nTwo\nThree');
@@ -199,13 +200,13 @@ async function qualifyNativeTextInput() {
  * explicit saves, independent placements and reopen against the same real folder. */
 async function qualifyI2() {
   await qualifyNativeTextInput();
-  await named('New Document', 'folio.ink');
+  await submitFilenameDialog('New Document', 'folio.ink');
   const pane = page.locator('.pane');
   const field = pane.first().getByRole('textbox');
-  await named('New Document', 'unrelated.ink');
+  await submitFilenameDialog('New Document', 'unrelated.ink');
   const other = pane.nth(1);
   await other.getByRole('textbox').waitFor();
-  await select(field, 0, 0);
+  await setDirectedUtf16Selection(field, 0, 0);
   await other.evaluate((el) => {
     window.unrelatedMutations = 0;
     const observer = new MutationObserver(
@@ -213,6 +214,9 @@ async function qualifyI2() {
     );
     observer.observe(el, { subtree: true, attributes: true, characterData: true, childList: true });
   });
+  // Count only requests whose path ends in /read or /replace during ordinary typing and two
+  // subsequent frames. The separate MutationObserver counts records from the unrelated pane
+  // subtree over the same observation window.
   let fileRequests = 0;
   const observe = (req) => {
     if (/\/(read|replace)$/.test(new URL(req.url()).pathname)) fileRequests++;
@@ -236,7 +240,7 @@ async function qualifyI2() {
     ['Red', 0, 5, 'Field', 'rgb(156, 41, 42)'],
     ['Blue', 6, 11, 'notes', 'rgb(36, 86, 149)'],
   ]) {
-    await select(field, start, end);
+    await setDirectedUtf16Selection(field, start, end);
     await pane
       .first()
       .getByRole('button', { name: 'Mark ' + name })
@@ -257,17 +261,17 @@ async function qualifyI2() {
     }, key);
     assert.deepEqual(paint, [word, 'underline', colour, 'rgba(0, 0, 0, 0)']);
   }
-  await select(field, 11, 11);
+  await setDirectedUtf16Selection(field, 11, 11);
   await field.focus();
   await page.keyboard.press('Control+s');
   await page.getByText(/Saved folio.ink at revision/).waitFor();
   await pane.first().getByRole('button', { name: 'New view' }).click();
   await pane.nth(1).getByRole('textbox').waitFor();
   const peer = pane.nth(1);
-  await drag(peer.locator('.bar b'), 550, 45);
+  await dragHandleByCssPixels(peer.locator('.bar b'), 550, 45);
   const unchanged = await pane.first().boundingBox();
-  await select(peer.getByRole('textbox'), 8, 2);
-  await drag(peer.getByRole('button', { name: 'Resize Window' }), -155, 40);
+  await setDirectedUtf16Selection(peer.getByRole('textbox'), 8, 2);
+  await dragHandleByCssPixels(peer.getByRole('button', { name: 'Resize Window' }), -155, 40);
   assert.deepEqual(
     await peer
       .getByRole('textbox')
@@ -280,15 +284,15 @@ async function qualifyI2() {
   );
   assert.deepEqual(await pane.first().boundingBox(), unchanged);
   const arranged = await peer.boundingBox();
-  await drag(peer.locator('.bar b'), 50, 22, true);
+  await dragHandleByCssPixels(peer.locator('.bar b'), 50, 22, true);
   assert.deepEqual(await peer.boundingBox(), arranged);
-  await select(field, 11, 11);
+  await setDirectedUtf16Selection(field, 11, 11);
   await page.keyboard.type('abc');
   assert.equal(await peer.getByRole('textbox').textContent(), 'Field notesabc');
   await pane.first().getByRole('button', { name: 'Close', exact: true }).click();
   await pane.first().getByRole('button', { name: 'Undo', exact: true }).click();
   assert.equal(await field.textContent(), 'Field notes');
-  await select(field, 11, 11);
+  await setDirectedUtf16Selection(field, 11, 11);
   await page.keyboard.press('Enter');
   await page.keyboard.insertText('Second line');
   const captured = await field.textContent();
@@ -297,7 +301,7 @@ async function qualifyI2() {
   await page.keyboard.insertText('!');
   await page.getByText(/Saved folio.ink at revision/).waitFor();
   assert.match(await pane.locator('.bar b').textContent(), /Modified/);
-  assert.equal((await disk('folio.ink')).blocks[1].data.text, captured);
+  assert.equal((await readSavedJson('folio.ink')).blocks[1].data.text, captured);
   await page.keyboard.press('Control+s');
   await page.waitForFunction(
     () => !document.querySelector('.bar b').textContent.includes('Modified'),
@@ -306,8 +310,8 @@ async function qualifyI2() {
   await pane.nth(1).getByRole('textbox').waitFor();
   await page.getByRole('button', { name: 'Save Workspace', exact: true }).click();
   await page.getByText('Workspace saved.', { exact: true }).waitFor();
-  const saved = await disk('workspace.ink');
-  const doc = await disk('folio.ink');
+  const saved = await readSavedJson('workspace.ink');
+  const doc = await readSavedJson('folio.ink');
   const bounds = saved.placements.filter((p) => p.bounds).map((p) => p.bounds);
   const applications = saved.relations.filter(
     (e) => e.role === 'core/opens@1' && e.object.owner === doc.owner,
@@ -323,8 +327,8 @@ async function qualifyI2() {
   assert.notEqual(bounds[0].width, bounds[1].width);
   assert.equal(doc.standoff.length, 2);
   assert.equal(doc.blocks[1].data.text, captured + '!');
-  await stop();
-  await launch();
+  await closeDesktopSession();
+  await launchDesktopSession();
   const fields = page.getByRole('textbox');
   await fields.nth(1).waitFor();
   for (const f of await fields.all()) assert.equal(await f.textContent(), captured + '!');
@@ -342,9 +346,9 @@ async function qualifyI2() {
   );
   assert.equal(await page.locator('li.trial-red').count(), 2);
   assert.equal(await page.locator('li.trial-blue').count(), 2);
-  await stop();
+  await closeDesktopSession();
   await rename(path.join(workspaceFolder, 'folio.ink'), path.join(workspaceFolder, 'moved.ink'));
-  await launch();
+  await launchDesktopSession();
   await page.getByText('Document file is missing', { exact: false }).first().waitFor();
   assert.equal(await page.getByRole('textbox').count(), 0);
   await page.locator('.pane').last().getByRole('button', { name: 'Locate / retry' }).click();
@@ -355,14 +359,23 @@ async function qualifyI2() {
   assert.deepEqual((await readdir(workspaceFolder)).sort(), ['moved.ink', 'workspace.ink']);
   assert.deepEqual(errors, []);
   const evidence = {
+    /** Chrome version used for the restarted desktop session. */
     chrome: browser.version(),
+    /** Node.js platform name for the local-folder host. */
     platform: process.platform,
+    /** Parsed saved folio.ink Document envelope used in the restart check. */
     document: doc,
+    /** Parsed saved workspace.ink envelope used in the restart check. */
     workspace: saved,
+    /** True after the browser and local-folder server have restarted and persisted state has been checked. */
     restartedBothProcesses: true,
+    /** MutationObserver records observed in the unrelated pane during the typing check. The harness asserts zero before reporting. */
     unrelatedWindowMutations: 0,
+    /** Read or replace HTTP requests observed during the typing check and subsequent frames. */
     typingFileRequests: fileRequests,
+    /** True after reopening the moved Document and checking the recovered text and workspace files. */
     recoveredMovedDocument: true,
+    /** Captured browser errors for the session. Emission follows an assertion that this array is empty. */
     browserErrors: errors,
   };
   if (process.env.CHRYSALIS_EVIDENCE) {
@@ -377,21 +390,26 @@ async function qualifyI2() {
   );
 }
 try {
-  await launch();
+  await launchDesktopSession();
   if (process.argv.includes('--interactions')) {
     const { qualifyInteractions } = await import('./interaction-browser.mjs');
-    await qualifyInteractions({ page, named, select, disk });
+    await qualifyInteractions({
+      page,
+      submitFilenameDialog,
+      setDirectedUtf16Selection,
+      readSavedJson,
+    });
     assert.deepEqual(errors, []);
   } else if (process.argv.includes('--topology')) {
     const { qualifyTopology } = await import('./topology-browser.mjs');
     await qualifyTopology({
       getPage: () => page,
-      named,
-      select,
-      disk,
+      submitFilenameDialog,
+      setDirectedUtf16Selection,
+      readSavedJson,
       restart: async () => {
-        await stop();
-        await launch();
+        await closeDesktopSession();
+        await launchDesktopSession();
       },
     });
     assert.deepEqual(errors, []);
@@ -407,6 +425,6 @@ try {
   );
   throw e;
 } finally {
-  await stop();
+  await closeDesktopSession();
   await rm(workspaceFolder, { recursive: true, force: true });
 }

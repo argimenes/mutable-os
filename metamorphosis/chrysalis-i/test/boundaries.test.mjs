@@ -5,12 +5,12 @@
 
 /**
  * Glossary
- * Edge — An import, re-export or supported dynamic module load from one source module to
+ * [Edge](../../ontology/glossary.md#term-module-dependency) — An import, re-export or supported dynamic module load from one source module to
  * another.
- * Specifier — The path or package name on that edge.
- * Ambient type — A declaration supplied by the compiler environment, such as DOM or Node
+ * [Specifier](../../ontology/glossary.md#term-specifier) — The path or package name on that edge.
+ * [Ambient type](../../ontology/glossary.md#term-ambient-type) — A declaration supplied by the compiler environment, such as DOM or Node
  * globals.
- * Headless — Usable without a browser document or Node-specific global API.
+ * [Headless](../../ontology/glossary.md#term-headless) — Usable without a browser document or Node-specific global API.
  */
 
 import test from 'node:test';
@@ -24,7 +24,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 
 /** Read the actual source so re-exports and dynamically loaded modules are visible to the
  * same boundary tests as static imports. All paths are relative to the package root. */
-function parseModule(relativePath) {
+function parseModuleSource(relativePath) {
   const sourceText = fs.readFileSync(path.join(root, relativePath), 'utf8');
   return ts.createSourceFile(relativePath, sourceText, ts.ScriptTarget.Latest, true);
 }
@@ -32,34 +32,36 @@ function parseModule(relativePath) {
 /** Visit static import/export specifiers, import() expressions and optionally require().
  * The SDK boundary checks inspect even calls with a missing argument so their assertions
  * can reject unresolvable edges. The host-layer check retains its narrower AST policy. */
-function inspectDependencies(source, includeRequire, inspect) {
-  function visit(node) {
+function inspectModuleDependencies(source, includeRequire, inspectSpecifier) {
+  function visitSyntaxNode(node) {
     const dynamicLoad =
       ts.isCallExpression(node) &&
       (node.expression.kind === ts.SyntaxKind.ImportKeyword ||
         (includeRequire && node.expression.getText(source) === 'require'));
     const specifier = dynamicLoad ? node.arguments[0] : node.moduleSpecifier;
-    if (specifier || (includeRequire && dynamicLoad)) inspect(specifier);
-    ts.forEachChild(node, visit);
+    if (specifier || (includeRequire && dynamicLoad)) inspectSpecifier(specifier);
+    ts.forEachChild(node, visitSyntaxNode);
   }
-  visit(source);
+  visitSyntaxNode(source);
 }
 
 test('resolved module edges respect the SDK, including re-exports and dynamic imports', () => {
   /** Collect repository-relative TypeScript source paths, excluding built and installed
    * copies. Relative paths are the identities checked by the edge policy. */
-  function collectTypeScriptPaths(dir) {
-    return fs.readdirSync(path.join(root, dir), { withFileTypes: true }).flatMap((entry) => {
-      const name = path.join(dir, entry.name);
-      if (entry.isDirectory())
-        return ['dist', 'node_modules'].includes(entry.name) ? [] : collectTypeScriptPaths(name);
-      return name.endsWith('.ts') ? [name] : [];
-    });
+  function collectTypeScriptPaths(sourceDirectory) {
+    return fs
+      .readdirSync(path.join(root, sourceDirectory), { withFileTypes: true })
+      .flatMap((entry) => {
+        const name = path.join(sourceDirectory, entry.name);
+        if (entry.isDirectory())
+          return ['dist', 'node_modules'].includes(entry.name) ? [] : collectTypeScriptPaths(name);
+        return name.endsWith('.ts') ? [name] : [];
+      });
   }
   const files = collectTypeScriptPaths('');
   assert(files.includes('core/document.ts') && files.includes('html/gateway.ts'));
   for (const file of files) {
-    inspectDependencies(parseModule(file), true, (specifier) => {
+    inspectModuleDependencies(parseModuleSource(file), true, (specifier) => {
       assert(specifier && ts.isStringLiteral(specifier), file + ' has an unauditable dependency');
       if (file === 'extensions/topology-html.ts' && specifier.text === 'solid-js') return;
       const dependencyPath = path.normalize(path.join(path.dirname(file), specifier.text));
@@ -122,7 +124,7 @@ test('Solid fixture and independent browser workload import only public host and
     'qualification/i1d/projection.mjs',
     'test/delta.test.mjs',
   ]) {
-    inspectDependencies(parseModule(file), true, (specifier) => {
+    inspectModuleDependencies(parseModuleSource(file), true, (specifier) => {
       assert(
         specifier &&
           ts.isStringLiteral(specifier) &&
@@ -142,6 +144,9 @@ test('Solid fixture and independent browser workload import only public host and
 });
 
 test('I2 desktop, local adapter and independent fixtures use public semantic, admission and lifecycle entries', () => {
+  // Each key names the layer owning an importing file; its Set contains explicitly permitted
+  // module specifiers. The scanner compares literal import text, including package subpaths.
+  // It does not query a runtime registry.
   const layers = {
     application: new Set(['./input.ts', '../index.ts', 'ajv/dist/2020.js', 'jsonc-parser']),
     host: new Set([
@@ -173,8 +178,8 @@ test('I2 desktop, local adapter and independent fixtures use public semantic, ad
         ? ['i2.test.mjs']
         : fs.readdirSync(path.join(root, layer)).filter((f) => f.endsWith('.mjs'));
     for (const file of files) {
-      const source = parseModule(path.join(layer, file));
-      inspectDependencies(source, false, (specifier) => {
+      const source = parseModuleSource(path.join(layer, file));
+      inspectModuleDependencies(source, false, (specifier) => {
         assert(ts.isStringLiteral(specifier), file);
         const id = specifier.text;
         const sibling = /^\.\/[\w-]+\.(mjs|json)$/.test(id);

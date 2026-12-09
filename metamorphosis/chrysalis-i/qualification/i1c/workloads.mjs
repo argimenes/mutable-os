@@ -5,11 +5,11 @@
 
 /**
  * Glossary
- * Scalar gap — A position between Unicode scalars; a supplementary scalar counts once.
- * Unit gap — A JavaScript string offset; a supplementary scalar occupies two UTF-16 units.
- * Nearest rank — For fraction q and n samples, select the sorted measurement at one-based
+ * [Scalar gap](../../../ontology/glossary.md#term-text-gap) — A position between Unicode scalars; a supplementary scalar counts once.
+ * [Unit gap](../../../ontology/glossary.md#term-utf16-unit) — A JavaScript string offset; a supplementary scalar occupies two UTF-16 units.
+ * [Nearest rank](../../../ontology/glossary.md#term-nearest-rank) — For fraction q and n samples, select the sorted measurement at one-based
  * rank ceil(q × n).
- * Flat sequence — One string and one coordinate index for the entire block.
+ * [Flat sequence](../../../ontology/glossary.md#term-flat-sequence) — One string and one coordinate index for the entire block.
  */
 
 import { performance } from 'node:perf_hooks';
@@ -19,21 +19,31 @@ import { PieceTree } from './piece-tree.mjs';
 export const now = () => performance.now();
 /** Sort a nonempty disposable sample array in place. Report nearest-rank percentiles and
  * maximum, rounded to five decimal places in the input unit. */
-export function stats(samples) {
+export function summarizeSampleDistribution(samples) {
   samples.sort((a, b) => a - b);
-  const percentile = (fraction) => +samples[Math.ceil(fraction * samples.length) - 1].toFixed(5);
-  return { n: samples.length, median: percentile(0.5), p95: percentile(0.95), max: percentile(1) };
+  const getNearestRankPercentile = (fraction) =>
+    +samples[Math.ceil(fraction * samples.length) - 1].toFixed(5);
+  return {
+    /** Number of observations ranked in this distribution. */
+    n: samples.length,
+    /** Nearest-rank 50th percentile in the input unit, rounded to five decimal places. */
+    median: getNearestRankPercentile(0.5),
+    /** Nearest-rank 95th percentile in the input unit, rounded to five decimal places. */
+    p95: getNearestRankPercentile(0.95),
+    /** Largest observation in the input unit, rounded to five decimal places. */
+    max: getNearestRankPercentile(1),
+  };
 }
 /** Execute a synchronous operation once. Return elapsed milliseconds followed by its actual
  * result so callers can check semantics outside the timing interval. */
-export function timed(operation) {
+export function measureOperationAndResult(operation) {
   const startedAt = now();
   const value = operation();
   return [now() - startedAt, value];
 }
 /** Return a repeatable integer sampler for [0, exclusiveUpperBound). Fixed 32-bit LCG
  * parameters preserve the historical command sequence across compared representations. */
-export function rng(seed) {
+export function createSeededIndexSampler(seed) {
   return (exclusiveUpperBound) => {
     seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
     return Math.floor((seed / 2 ** 32) * exclusiveUpperBound);
@@ -41,7 +51,7 @@ export function rng(seed) {
 }
 /** Produce exactly scalarCount Unicode scalars. The eight-scalar pattern occupies nine
  * UTF-16 units and exercises supplementary, combining and right-to-left text. */
-export function source(scalarCount) {
+export function createMixedScalarText(scalarCount) {
   const pattern = 'a🦋éب\nxy';
   const scalarsPerPattern = 8;
   const completePatterns = Math.floor(scalarCount / scalarsPerPattern);
@@ -55,8 +65,16 @@ export function source(scalarCount) {
  * piece-tree alternatives. */
 class Flat {
   constructor(text) {
+    /** Whole installed sequence as one string, replaced only by the staged text installer. */
     this.text = text;
-    this.work = { coordinateSteps: 0, pairWrites: 0 };
+    /** Owned cumulative search-iteration and supplementary-index-entry write counts for the flat coordinate implementation. */
+    this.work = {
+      /** Binary-search iterations in the complete string's supplementary-scalar index. */
+      coordinateSteps: 0,
+      /** Supplementary positions charged for building an index or preparing its replacement. */
+      pairWrites: 0,
+    };
+    /** Single coordinate index for the entire installed string; updated in the same installer as text. */
     this.coordinates = new LeafTextCoordinates(text, this.work);
   }
   get scalarLength() {
@@ -69,7 +87,10 @@ class Flat {
     return this.coordinates.utf16GapToScalarGap(utf16Gap);
   }
   readScalarRange(startGap, endGap) {
-    return this.text.slice(this.blockScalarGapToUtf16Gap(startGap), this.blockScalarGapToUtf16Gap(endGap));
+    return this.text.slice(
+      this.blockScalarGapToUtf16Gap(startGap),
+      this.blockScalarGapToUtf16Gap(endGap),
+    );
   }
   readWholeText() {
     return this.text;
@@ -91,9 +112,9 @@ class Flat {
   }
 }
 export const sequences = {
-  flat: (s) => new Flat(s),
-  chunk: (s) =>
-    new TextBuffer(s, {
+  flat: (initialText) => new Flat(initialText),
+  chunk: (initialText) =>
+    new TextBuffer(initialText, {
       coordinateSteps: 0,
       pairWrites: 0,
       chunksMade: 0,
@@ -102,5 +123,5 @@ export const sequences = {
       lookups: 0,
       unitsJoined: 0,
     }),
-  piece: (s) => new PieceTree(s),
+  piece: (initialText) => new PieceTree(initialText),
 };

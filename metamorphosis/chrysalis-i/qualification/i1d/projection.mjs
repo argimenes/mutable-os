@@ -4,10 +4,10 @@
 
 /**
  * Glossary
- * Projection — Native Range objects representing the semantic marks in one mounted view.
- * Affinity — Whether text inserted at the start or end joins a mark.
- * Occurrence — One mount with its own text node and Range objects.
- * DOM offset — A UTF-16 code-unit gap in a native text node.
+ * [Projection](../../../ontology/glossary.md#term-projection) — Native Range objects representing the semantic marks in one mounted view.
+ * [Affinity](../../../ontology/glossary.md#term-affinity) — Whether text inserted at the start or end joins a mark.
+ * [Occurrence](../../../ontology/glossary.md#term-occurrence) — One mount with its own text node and Range objects.
+ * [DOM offset](../../../ontology/glossary.md#term-utf16-unit) — A UTF-16 code-unit gap in a native text node.
  */
 
 import { createRegistry, createRuntime } from '@metamorphosis/chrysalis-i1';
@@ -18,27 +18,28 @@ import { installFoundationViews } from '@metamorphosis/chrysalis-i1/foundation/h
 /** Exercise four boundary-affinity combinations, a backward selection, consecutive edits
  * before paint and history. Return the number of endpoint pairs compared, then unmount
  * both occurrences and dispose the runtime. */
-export async function projection() {
+export async function verifyIndependentNativeHighlights() {
   const registry = createRegistry();
   const views = createViews();
   installFoundation(registry);
   installFoundationViews(views, registry);
   const runtime = createRuntime(registry, trialGraph('ab🦋defghijkl'));
   const editor = runtime.editor(refs.text);
-  const send = (command) => editor.dispatch(command, editor.revision);
-  const replace = (start, end, text) => send({ kind: 'replace', start, end, text });
+  const dispatchAtCurrentRevision = (command) => editor.dispatch(command, editor.revision);
+  const replaceEditorText = (start, end, text) =>
+    dispatchAtCurrentRevision({ kind: 'replace', start, end, text });
   for (let i = 0; i < 4; i++) {
     const key = 'outside/affinity' + i + '@1';
     registry.install({
       annotations: [{ key, label: 'Witness', includeStart: !!(i & 1), includeEnd: !!(i & 2) }],
     });
     views.registerMark({ type: registry.annotation(key), highlight: 'affinity' + i });
-    send({ kind: 'annotate', start: 2, end: 7, type: key });
+    dispatchAtCurrentRevision({ kind: 'annotate', start: 2, end: 7, type: key });
   }
   const hosts = Array.from({ length: 2 }, () =>
     document.body.appendChild(document.createElement('div')),
   );
-  const unmountOccurrences = hosts.map((h) => views.mount(runtime, refs.text, h));
+  const unmountOccurrences = hosts.map((host) => views.mount(runtime, refs.text, host));
   let checks = 0;
   /** Wait for queued repairs, then inspect the native Range for every live mark in each
    * occurrence. Retired marks must have zero registered ranges; a stale endpoint
@@ -52,10 +53,10 @@ export async function projection() {
       if (ranges.length !== (mark ? 2 : 0)) throw Error('Wrong live range count');
       if (mark)
         for (const host of hosts) {
-          const node = host.querySelector('.flow').firstChild;
-          const range = ranges.find((r) => r.startContainer === node);
+          const occurrenceTextNode = host.querySelector('.flow').firstChild;
+          const range = ranges.find((r) => r.startContainer === occurrenceTextNode);
           if (
-            range?.endContainer !== node ||
+            range?.endContainer !== occurrenceTextNode ||
             range.startOffset !== editor.unitAt(mark.start) ||
             range.endOffset !== editor.unitAt(mark.end)
           )
@@ -66,27 +67,32 @@ export async function projection() {
   }
   try {
     await verifyNativeRanges();
-    const node = hosts[0].querySelector('.flow').firstChild;
-    getSelection().setBaseAndExtent(node, 9, node, 4);
-    replace(2, 2, 'Q');
+    const firstOccurrenceText = hosts[0].querySelector('.flow').firstChild;
+    getSelection().setBaseAndExtent(firstOccurrenceText, 9, firstOccurrenceText, 4);
+    replaceEditorText(2, 2, 'Q');
     if (getSelection().anchorOffset !== 10 || getSelection().focusOffset !== 5)
       throw Error('Backward selection lost');
     await verifyNativeRanges();
-    replace(8, 8, '🦋');
+    replaceEditorText(8, 8, '🦋');
     await verifyNativeRanges();
     // Shift twice before the adapter can paint an endpoint repair.
-    replace(2, 5, 'xx');
-    replace(0, 0, 'Z');
-    replace(0, 0, 'Z');
+    replaceEditorText(2, 5, 'xx');
+    replaceEditorText(0, 0, 'Z');
+    replaceEditorText(0, 0, 'Z');
     await verifyNativeRanges();
-    replace(0, editor.length, '');
+    replaceEditorText(0, editor.length, '');
     await verifyNativeRanges();
-    send({ kind: 'undo' });
+    dispatchAtCurrentRevision({ kind: 'undo' });
     await verifyNativeRanges();
-    send({ kind: 'redo' });
-    send({ kind: 'undo' });
+    dispatchAtCurrentRevision({ kind: 'redo' });
+    dispatchAtCurrentRevision({ kind: 'undo' });
     await verifyNativeRanges();
-    return { occurrences: hosts.length, endpointPairsChecked: checks };
+    return {
+      /** Independently mounted views checked against the same Block. */
+      occurrences: hosts.length,
+      /** Matching native start/end pairs verified for individual live marks in each mount across checked frames. Retired marks add zero. */
+      endpointPairsChecked: checks,
+    };
   } finally {
     for (const release of unmountOccurrences) release();
     for (const host of hosts) host.remove();
