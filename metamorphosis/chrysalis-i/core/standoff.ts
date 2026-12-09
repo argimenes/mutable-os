@@ -7,10 +7,10 @@
  * [Scalar gap](../../ontology/glossary.md#term-text-gap) — a boundary in the target Block's Unicode scalar sequence.
  * [Content token](../../ontology/glossary.md#term-content-token) — the owner history identity restored by replay.
  */
+import { captureSemanticValue, equalSemanticValues } from './semantic-json.ts';
 import type {
   Diagnostics,
   AnnotationType,
-  JsonValue,
   Mark,
   PropertyChange,
   SegmentHit,
@@ -50,15 +50,35 @@ export function retainedHeaderUnits(header?: StandoffHeader): number {
 /** Identity and authored placement of an extent. Its authoritative coordinates remain in Properties. */
 export interface SegmentBinding {
   /** Header handle in this Document's Property namespace. */
-  property: number;
+  readonly property: number;
   /** Stable segment handle used in semantic commands. */
-  id: number;
+  readonly id: number;
   /** Key of its local Mark, preserved for existing Editor consumers. */
-  key: number;
+  readonly key: number;
   /** Target within the writer's Document. */
-  block: string;
+  readonly block: string;
   /** Authored segment order, independent of current scalar position. */
-  order: number;
+  readonly order: number;
+  /** Cold position in this Property's segment array. Only equal ranks consult it.
+   * Existing extents retain this position when they transfer between Blocks. */
+  readonly sourceIndex?: number;
+}
+/** Allocate an address in the legacy Editor's per-Block Mark index. The initially
+ * admitted extent can be found by its header handle. Other extents use the
+ * disjoint negative segment namespace. Semantic clients use explicit IDs. */
+function localMarkKey(segment: number, initialHeader?: number): number {
+  return initialHeader ?? -segment;
+}
+
+/** Read and stage a single affected extent during structural admission. These
+ * operations expose no live index or installation capability to the planner. */
+export interface SplitPlanning {
+  /** First unused authored rank at the start of this admission. */
+  readonly nextOrder: number;
+  /** Read a transferable extent. Refuse if the split would violate Block ownership. */
+  requireTransferableBinding(id: number): Readonly<SegmentBinding>;
+  /** Stage a fresh extent for the right half of a crossing Document-owned segment. */
+  prepareAdditionalBinding(source: SegmentBinding, block: string, order: number): SegmentBinding;
 }
 interface Images<T> {
   /** Installed value before commit, absent on creation. */
@@ -72,61 +92,11 @@ export interface SemanticPatch {
   /** Segment membership changes. Simple text rebasing produces none. */
   bindings: Images<SegmentBinding>[];
 }
-/** Capture JSON without invoking toJSON, dropping undefined fields, or retaining writable caller objects. */
-function captureSemanticValue(value: unknown, ancestors = new Set<object>()): JsonValue {
-  if (value === null || typeof value === 'boolean' || typeof value === 'string') return value;
-  if (
-    typeof value === 'number' &&
-    Number.isFinite(value) &&
-    (!Number.isInteger(value) || Number.isSafeInteger(value))
-  )
-    return value;
-  if (!value || typeof value !== 'object' || ancestors.has(value))
-    throw Error('Expected acyclic semantic JSON');
-  ancestors.add(value);
-  let result: JsonValue;
-  if (Array.isArray(value)) {
-    result = Object.freeze(Array.from(value, (child) => captureSemanticValue(child, ancestors)));
-  } else {
-    const proto = Object.getPrototypeOf(value);
-    if (proto !== Object.prototype && proto !== null) throw Error('Expected semantic JSON object');
-    result = Object.freeze(
-      Object.fromEntries(
-        Object.entries(value).map(([key, child]) => [key, captureSemanticValue(child, ancestors)]),
-      ),
-    );
-  }
-  ancestors.delete(value);
-  return result;
-}
-/** Compare already captured JSON trees. Authoring the same object with a different key order
- * leaves the revision and save checkpoint intact. Omitted fields share identity and return immediately. */
-function equalSemanticValues(left: JsonValue, right: JsonValue): boolean {
-  if (left === right) return true;
-  if (!left || !right || typeof left !== 'object' || typeof right !== 'object') return false;
-  if (Array.isArray(left) || Array.isArray(right)) {
-    return (
-      Array.isArray(left) &&
-      Array.isArray(right) &&
-      left.length === right.length &&
-      left.every((value, index) => equalSemanticValues(value, right[index]))
-    );
-  }
-  const a = left as StandoffHeader['meta'];
-  const b = right as StandoffHeader['meta'];
-  const keys = Object.keys(a);
-  return (
-    keys.length === Object.keys(b).length &&
-    keys.every((key) => Object.hasOwn(b, key) && equalSemanticValues(a[key], b[key]))
-  );
-}
 function captureMetadata(meta: unknown): StandoffHeader['meta'] {
   if (!meta || typeof meta !== 'object' || Array.isArray(meta))
     throw Error('Expected metadata object');
   return captureSemanticValue(meta) as StandoffHeader['meta'];
 }
-const authoredOrder = (a: { order: number; id: number }, b: { order: number; id: number }) =>
-  a.order - b.order || a.id - b.id;
 
 /** Expose current Block scalar gaps as a tagged anchor, including intentional points at EOF. */
 export function anchorFromMark(mark: Mark): StandoffAnchor {
@@ -216,38 +186,66 @@ export class StandoffCatalogue {
   /** Stable owner of transaction authority. Headers declare their own semantic owner. */
   readonly document: string;
   /** Writer services borrowed for preparation and indexed reads. */
-  readonly host: CatalogueHost;
+  readonly #host: CatalogueHost;
   /** Sole header by Property handle. Header changes replace this immutable value. */
-  readonly headers = new Map<number, StandoffHeader>();
+  readonly #headers = new Map<number, StandoffHeader>();
   /** Segment-to-header and current target lookup. */
-  readonly bindings = new Map<number, SegmentBinding>();
+  readonly #bindings = new Map<number, SegmentBinding>();
   /** Segment handles per header, retained independently of endpoints. */
-  readonly members = new Map<number, Set<number>>();
+  readonly #members = new Map<number, Set<number>>();
   /** Property handles by registered type, updated with header changes. */
-  readonly byType = new Map<string, Set<number>>();
+  readonly #byType = new Map<string, Set<number>>();
   /** Document-owned headers need one delivery per distinct target even when thousands of their
    * segments share a Block. Counts remove the target at its last departure. A Block-owned header
    * already identifies its only target; allocating this index for it would duplicate that fact. */
   #documentTargets = new Map<number, Map<string, number>>();
+  /** Cold array position of each restored immutable header. Only ties consult this map.
+   * History retains the same images on undo and redo. Retired images can be collected. */
+  readonly #headerSourceIndexes = new WeakMap<StandoffHeader, number>();
   /** High-water mark for authored order, preserved across removal and replay. */
   #nextOrder = 0;
-  get nextOrder() {
-    return this.#nextOrder;
+  /** Only the writer installs semantic changes. The structural planner borrows this limited port. */
+  readonly splitPlanning: SplitPlanning;
+
+  /** Legacy local removal represents a whole Property only for one Block-owned extent. */
+  permitsLegacyRemoval(segment: number): boolean {
+    const binding = this.#bindings.get(segment);
+    return (
+      !!binding &&
+      this.#headers.get(binding.property)?.owner.kind === 'block' &&
+      this.#members.get(binding.property)?.size === 1
+    );
   }
   /** Borrowed runtime counters. Inventory and joined hits have distinct charges so local work is measurable. */
   #diagnostics: Diagnostics;
   constructor(document: string, host: CatalogueHost, diagnostics: Diagnostics) {
     this.document = document;
-    this.host = host;
+    this.#host = host;
+    const catalogue = this;
+    this.splitPlanning = Object.freeze<SplitPlanning>({
+      get nextOrder() {
+        return catalogue.#nextOrder;
+      },
+      requireTransferableBinding(id) {
+        const binding = catalogue.#bindings.get(id)!;
+        if (catalogue.#headers.get(binding.property)!.owner.kind === 'block')
+          throw Error('Split would move an annotated range outside its owning Block');
+        return binding;
+      },
+      prepareAdditionalBinding(source, block, order) {
+        const id = host.allocateSemanticId();
+        return { ...source, block, id, key: localMarkKey(id), order };
+      },
+    });
     this.#diagnostics = diagnostics;
   }
 
   /** Resolve a local hit without reading sibling extents. Both returned values survive later mutation. */
   resolveSegmentHit(mark: Mark): SegmentHit {
     this.#diagnostics.semanticHits++;
-    const binding = this.bindings.get(mark.segment)!;
+    const binding = this.#bindings.get(mark.segment)!;
     return {
-      header: this.headers.get(binding.property)!,
+      header: this.#headers.get(binding.property)!,
       segment: {
         id: binding.id,
         block: binding.block,
@@ -259,48 +257,66 @@ export class StandoffCatalogue {
   /** Resolve one stable Segment ID and its header using its current Block-local mark key.
    * A retired segment or replay-retained Block is absent from the active semantic view. */
   resolveActiveSegment(id: number): SegmentHit | undefined {
-    const binding = this.bindings.get(id);
-    if (!binding || !this.host.isTextBlockActive(binding.block)) return;
-    const mark = this.host
+    const binding = this.#bindings.get(id);
+    if (!binding || !this.#host.isTextBlockActive(binding.block)) return;
+    const mark = this.#host
       .requireActiveTextBlock(binding.block)
       .properties.snapshotPropertyById(binding.key)!;
     return this.resolveSegmentHit(mark);
   }
+  /** Compare two active headers by authored rank, breaking ties by their original sequence
+   * in this Document. Legacy local marks are admitted first and have unique ranks among
+   * themselves. A later authored header always receives a new rank. */
+  #comparePropertyOrder = (left: StandoffHeader, right: StandoffHeader) => {
+    if (left.id === right.id) return 0;
+    return (
+      left.order - right.order ||
+      (this.#headerSourceIndexes.get(this.#headers.get(left.id)!) ?? -1) -
+        (this.#headerSourceIndexes.get(this.#headers.get(right.id)!) ?? -1)
+    );
+  };
+  /** Compare sibling extents by rank and original position in their Property. Rebinding
+   * an anchor can change Block or traversal order while its authored precedence endures. */
+  #compareSegmentOrder = (left: StandoffSegment, right: StandoffSegment) =>
+    left.order - right.order ||
+    (this.#bindings.get(left.id)!.sourceIndex ?? 0) -
+      (this.#bindings.get(right.id)!.sourceIndex ?? 0);
+
   /** Return only the active immutable headers registered under this key. Does no anchor lookups. */
   listHeadersOfType(type: string) {
     const headers: StandoffHeader[] = [];
-    for (const id of this.byType.get(type) ?? []) {
-      const header = this.headers.get(id)!;
-      if (header.owner.kind === 'document' || this.host.isTextBlockActive(header.owner.block))
+    for (const id of this.#byType.get(type) ?? []) {
+      const header = this.#headers.get(id)!;
+      if (header.owner.kind === 'document' || this.#host.isTextBlockActive(header.owner.block))
         headers.push(header);
     }
-    return headers.sort(authoredOrder);
+    return headers.sort(this.#comparePropertyOrder);
   }
   /** Materialise one complete Property for explicit semantic inspection or manual capture. */
   property(id: number): StandoffProperty | undefined {
-    const header = this.headers.get(id);
+    const header = this.#headers.get(id);
     if (
       !header ||
-      (header.owner.kind === 'block' && !this.host.isTextBlockActive(header.owner.block))
+      (header.owner.kind === 'block' && !this.#host.isTextBlockActive(header.owner.block))
     )
       return;
     const segments: StandoffSegment[] = [];
-    for (const member of this.members.get(id)!) {
-      const link = this.bindings.get(member)!;
-      const mark = this.host
+    for (const member of this.#members.get(id)!) {
+      const link = this.#bindings.get(member)!;
+      const mark = this.#host
         .requireActiveTextBlock(link.block)
         .properties.snapshotPropertyById(link.key)!;
       segments.push(this.resolveSegmentHit(mark).segment);
     }
-    return { ...header, segments: segments.sort(authoredOrder) };
+    return { ...header, segments: segments.sort(this.#compareSegmentOrder) };
   }
   /** Enumerate active headers and current anchors for manual capture, optionally using the type index. */
   properties(type?: string) {
     this.#diagnostics.semanticInventories++;
-    const ids = type === undefined ? this.headers.keys() : (this.byType.get(type) ?? []);
+    const ids = type === undefined ? this.#headers.keys() : (this.#byType.get(type) ?? []);
     return Array.from(ids, (id) => this.property(id))
       .filter((p): p is StandoffProperty => !!p)
-      .sort(authoredOrder);
+      .sort(this.#comparePropertyOrder);
   }
   /** Read only the target Block and its indexed hits. Half-open range queries exclude a point
    * at the end; an exact position query includes all points at that gap, including EOF. */
@@ -308,7 +324,7 @@ export class StandoffCatalogue {
     // A getter on a caller-supplied interval may release this owner. Finish capturing it
     // before resolving the active target for the final read.
     const query = captureSegmentQuery(supplied);
-    const { properties, buffer } = this.host.requireActiveTextBlock(block);
+    const { properties, buffer } = this.#host.requireActiveTextBlock(block);
     let marks: Mark[];
     switch (query.kind) {
       case 'block':
@@ -343,7 +359,11 @@ export class StandoffCatalogue {
     }
     return marks
       .map((mark) => this.resolveSegmentHit(mark))
-      .sort((a, b) => authoredOrder(a.header, b.header) || authoredOrder(a.segment, b.segment));
+      .sort(
+        (a, b) =>
+          this.#comparePropertyOrder(a.header, b.header) ||
+          this.#compareSegmentOrder(a.segment, b.segment),
+      );
   }
   /** Install both directions of membership together. Coordinates install under the same writer guard.
    * Every index is coherent before the first observer; no user callbacks run here. */
@@ -355,25 +375,25 @@ export class StandoffCatalogue {
     }
     for (const { before, after } of patch.bindings) {
       if (before) {
-        this.bindings.delete(before.id);
+        this.#bindings.delete(before.id);
         const counts = this.#documentTargets.get(before.property);
         if (counts) {
           const remaining = counts.get(before.block)! - 1;
           if (remaining) counts.set(before.block, remaining);
           else counts.delete(before.block);
         }
-        const group = this.members.get(before.property)!;
+        const group = this.#members.get(before.property)!;
         group.delete(before.id);
-        if (!group.size) this.members.delete(before.property);
+        if (!group.size) this.#members.delete(before.property);
       }
       if (after) {
-        this.bindings.set(after.id, after);
+        this.#bindings.set(after.id, Object.freeze(after));
         const counts = this.#documentTargets.get(after.property);
         if (counts) counts.set(after.block, (counts.get(after.block) ?? 0) + 1);
-        let group = this.members.get(after.property);
+        let group = this.#members.get(after.property);
         if (!group) {
           group = new Set();
-          this.members.set(after.property, group);
+          this.#members.set(after.property, group);
         }
         group.add(after.id);
         this.#nextOrder = Math.max(this.#nextOrder, after.order + 1);
@@ -381,18 +401,18 @@ export class StandoffCatalogue {
     }
     for (const { before, after } of patch.headers) {
       if (before && !after) {
-        this.headers.delete(before.id);
+        this.#headers.delete(before.id);
         this.#documentTargets.delete(before.id);
-        const ids = this.byType.get(before.type)!;
+        const ids = this.#byType.get(before.type)!;
         ids.delete(before.id);
-        if (!ids.size) this.byType.delete(before.type);
+        if (!ids.size) this.#byType.delete(before.type);
       }
       if (after) {
-        this.headers.set(after.id, after);
-        let ids = this.byType.get(after.type);
+        this.#headers.set(after.id, after);
+        let ids = this.#byType.get(after.type);
         if (!ids) {
           ids = new Set();
-          this.byType.set(after.type, ids);
+          this.#byType.set(after.type, ids);
         }
         ids.add(after.id);
         this.#nextOrder = Math.max(this.#nextOrder, after.order + 1);
@@ -429,12 +449,12 @@ export class StandoffCatalogue {
           after: { id: mark.segment, property: mark.id, key: mark.id, block, order: 0 },
         });
       } else {
-        const binding = this.bindings.get(change.before.segment)!;
+        const binding = this.#bindings.get(change.before.segment)!;
         patch.bindings.push({ before: binding });
         const count = (retiring.get(binding.property) ?? 0) + 1;
         retiring.set(binding.property, count);
-        if (count === this.members.get(binding.property)!.size) {
-          const header = this.headers.get(binding.property)!;
+        if (count === this.#members.get(binding.property)!.size) {
+          const header = this.#headers.get(binding.property)!;
           this.requireFinalSegmentRemovalPolicy(header);
           patch.headers.push({ before: header });
         }
@@ -444,16 +464,19 @@ export class StandoffCatalogue {
   }
   /** Refuse automatic or explicit segment retirement when policy requires a surviving anchor. */
   requireFinalSegmentRemovalPolicy(header: StandoffHeader) {
-    if (this.host.resolveAnnotationPolicy(header.type).finalSegment === 'refuseRemoval')
+    if (this.#host.resolveAnnotationPolicy(header.type).finalSegment === 'refuseRemoval')
       throw Error('Final segment is required by its policy');
   }
   /** Plan both fresh authoring and cold reconstruction through the same scope, schema and coordinate checks. */
-  preparePropertyCreation(record: StandoffProperty): Edit {
+  preparePropertyCreation(
+    record: StandoffProperty,
+    source: 'authoring' | 'restoration' = 'authoring',
+  ): Edit {
     const { id, type, order, document } = record;
-    if (document !== this.document || !Number.isSafeInteger(id) || id < 1 || this.headers.has(id))
+    if (document !== this.document || !Number.isSafeInteger(id) || id < 1 || this.#headers.has(id))
       throw Error('Invalid Property identity');
     if (!Number.isSafeInteger(order) || order < 0) throw Error('Invalid Property order');
-    const policy = this.host.resolveAnnotationPolicy(type);
+    const policy = this.#host.resolveAnnotationPolicy(type);
     const supplied = record.owner;
     const owner =
       supplied.kind === 'block'
@@ -461,7 +484,7 @@ export class StandoffCatalogue {
         : { kind: supplied.kind };
     if (Object.keys(supplied).some((key) => !Object.hasOwn(owner, key)))
       throw Error('Invalid Property owner fields');
-    if (owner.kind === 'block') this.host.requireActiveTextBlock(owner.block);
+    if (owner.kind === 'block') this.#host.requireActiveTextBlock(owner.block);
     else if (owner.kind !== 'document') throw Error('Invalid Property owner');
     const header: StandoffHeader = captureHeaderForHistory({
       id,
@@ -472,20 +495,21 @@ export class StandoffCatalogue {
       value: captureSemanticValue(record.value),
       meta: captureMetadata(record.meta),
     });
+    if (source === 'restoration') this.#headerSourceIndexes.set(header, this.#headers.size);
     requireAdmittedPropertyValue(policy, header.value);
     const plan = new SemanticPlan();
     plan.patch.headers.push({ after: header });
     const seen = new Set<number>();
     for (const segment of record.segments) {
       const { id, block, order, anchor } = segment;
-      if (!Number.isSafeInteger(id) || id < 1 || seen.has(id) || this.bindings.has(id))
+      if (!Number.isSafeInteger(id) || id < 1 || seen.has(id) || this.#bindings.has(id))
         throw Error('Invalid segment identity');
       if (!Number.isSafeInteger(order) || order < 0) throw Error('Invalid segment order');
       // Preserve the historical mark lookup for the first extent. Other extents need distinct local keys.
       // Negative keys address additional extents in the existing numeric Mark index. Durable
       // Property and Segment IDs stay positive, including at the maximum safe wire handle.
-      const key = seen.size ? -id : header.id;
-      const binding = { id, property: header.id, key, order, block };
+      const key = localMarkKey(id, seen.size ? undefined : header.id);
+      const binding = { id, property: header.id, key, order, block, sourceIndex: seen.size };
       this.#prepareSegmentCreation(plan, header, binding, anchor, policy);
       seen.add(id);
     }
@@ -497,9 +521,9 @@ export class StandoffCatalogue {
     header: StandoffHeader,
     binding: SegmentBinding,
     anchor: StandoffAnchor,
-    policy = this.host.resolveAnnotationPolicy(header.type),
+    policy = this.#host.resolveAnnotationPolicy(header.type),
   ) {
-    const state = this.host.requireActiveTextBlock(binding.block);
+    const state = this.#host.requireActiveTextBlock(binding.block);
     const after = prepareLocalMark(header, binding, anchor, state, policy);
     plan.patch.bindings.push({ after: binding });
     plan.getOrAddBlockParticipant(state).properties.push({ kind: 'created', after });
@@ -508,10 +532,10 @@ export class StandoffCatalogue {
    * Failure leaves the header table, Block indexes, revision and history unchanged. */
   prepareSemanticCommand(command: SemanticCommand) {
     if (command.kind === 'createProperty') {
-      const property = this.host.allocateSemanticId();
+      const property = this.#host.allocateSemanticId();
       const segments = command.segments.map((placement, index) => ({
         ...placement,
-        id: index ? this.host.allocateSemanticId() : property,
+        id: index ? this.#host.allocateSemanticId() : property,
         order: index,
       }));
       const edit = this.preparePropertyCreation({
@@ -527,7 +551,7 @@ export class StandoffCatalogue {
       return { property, edit, changed: true };
     }
     const property = command.property;
-    const header = this.headers.get(property);
+    const header = this.#headers.get(property);
     if (!header) throw Error('Unknown Property');
     const plan = new SemanticPlan();
     let changed = true;
@@ -538,42 +562,43 @@ export class StandoffCatalogue {
       const value =
         suppliedValue === undefined ? header.value : captureSemanticValue(suppliedValue);
       if (suppliedValue !== undefined) {
-        requireAdmittedPropertyValue(this.host.resolveAnnotationPolicy(header.type), value);
+        requireAdmittedPropertyValue(this.#host.resolveAnnotationPolicy(header.type), value);
       }
       const meta = suppliedMeta === undefined ? header.meta : captureMetadata(suppliedMeta);
       changed =
         !equalSemanticValues(value, header.value) || !equalSemanticValues(meta, header.meta);
-      if (changed)
-        plan.patch.headers.push({
-          before: header,
-          after: captureHeaderForHistory({ ...header, value, meta }),
-        });
+      if (changed) {
+        const after = captureHeaderForHistory({ ...header, value, meta });
+        const sourceIndex = this.#headerSourceIndexes.get(header);
+        if (sourceIndex !== undefined) this.#headerSourceIndexes.set(after, sourceIndex);
+        plan.patch.headers.push({ before: header, after });
+      }
       const targets =
         header.owner.kind === 'block'
           ? [header.owner.block]
           : this.#documentTargets.get(property)!.keys();
       for (const block of targets) {
-        const state = this.host.requireActiveTextBlock(block);
+        const state = this.#host.requireActiveTextBlock(block);
         plan.getOrAddBlockParticipant(state).headers = [property];
       }
     } else if (command.kind === 'addSegment') {
       if (!Number.isSafeInteger(this.#nextOrder)) throw Error('Segment order exhausted');
-      const id = this.host.allocateSemanticId();
+      const id = this.#host.allocateSemanticId();
       this.#prepareSegmentCreation(
         plan,
         header,
-        { id, property, key: -id, block: command.block, order: this.#nextOrder },
+        { id, property, key: localMarkKey(id), block: command.block, order: this.#nextOrder },
         command.anchor,
       );
     } else if (command.kind === 'removeProperty') {
       plan.patch.headers.push({ before: header });
-      for (const id of this.members.get(property)!)
-        this.#prepareSegmentRemoval(plan, this.bindings.get(id)!);
+      for (const id of this.#members.get(property)!)
+        this.#prepareSegmentRemoval(plan, this.#bindings.get(id)!);
     } else if (command.kind === 'setAnchor' || command.kind === 'removeSegment') {
-      const binding = this.bindings.get(command.segment);
+      const binding = this.#bindings.get(command.segment);
       if (!binding || binding.property !== property) throw Error('Unknown segment of Property');
       if (command.kind === 'removeSegment') {
-        if (this.members.get(property)!.size === 1) {
+        if (this.#members.get(property)!.size === 1) {
           this.requireFinalSegmentRemovalPolicy(header);
           plan.patch.headers.push({ before: header });
         }
@@ -586,7 +611,7 @@ export class StandoffCatalogue {
   }
   /** Capture the current scalar preimage and binding before removing this segment from its Block. */
   #prepareSegmentRemoval(plan: SemanticPlan, binding: SegmentBinding) {
-    const state = this.host.requireActiveTextBlock(binding.block);
+    const state = this.#host.requireActiveTextBlock(binding.block);
     const before = state.properties.snapshotPropertyById(binding.key)!;
     plan.getOrAddBlockParticipant(state).properties.push({ kind: 'retired', before });
     plan.patch.bindings.push({ before: binding });
@@ -600,8 +625,8 @@ export class StandoffCatalogue {
     placement: SegmentPlacement,
   ) {
     const next = { ...binding, block: placement.block };
-    const state = this.host.requireActiveTextBlock(next.block);
-    const policy = this.host.resolveAnnotationPolicy(header.type);
+    const state = this.#host.requireActiveTextBlock(next.block);
+    const policy = this.#host.resolveAnnotationPolicy(header.type);
     const after = prepareLocalMark(header, next, placement.anchor, state, policy);
     if (next.block === binding.block) {
       const before = state.properties.snapshotPropertyById(binding.key)!;
@@ -624,24 +649,24 @@ export class StandoffCatalogue {
   discardRetiredBlockBindings(state: TextState) {
     const patch: SemanticPatch = { headers: [], bindings: [] };
     for (const id of state.properties.segmentIdsForRetirement()) {
-      const binding = this.bindings.get(id);
+      const binding = this.#bindings.get(id);
       if (!binding) continue;
       patch.bindings.push({ before: binding });
     }
     this.installSemanticPatch(patch);
     for (const { before } of patch.bindings) {
-      if (!this.members.has(before!.property)) {
-        const header = this.headers.get(before!.property);
+      if (!this.#members.has(before!.property)) {
+        const header = this.#headers.get(before!.property);
         if (header) this.installSemanticPatch({ headers: [{ before: header }], bindings: [] });
       }
     }
   }
   /** Release all authored indexes when the containing owner is terminally closed. */
   dispose() {
-    this.headers.clear();
-    this.bindings.clear();
-    this.members.clear();
-    this.byType.clear();
+    this.#headers.clear();
+    this.#bindings.clear();
+    this.#members.clear();
+    this.#byType.clear();
     this.#documentTargets.clear();
   }
 }

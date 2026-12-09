@@ -10,7 +10,7 @@
  */
 import type { PropertyChange } from '../sdk.ts';
 import type { BlockEdit, Edit, TextState } from './document-edit.ts';
-import type { SemanticPatch, StandoffCatalogue } from './standoff.ts';
+import type { SemanticPatch, SplitPlanning } from './standoff.ts';
 
 /** Prepare both Block-local deltas for splitting at a checked gap in left.state.
  * Visit suffix hits and points at EOF, retaining left-side splice exceptions
@@ -18,11 +18,11 @@ import type { SemanticPatch, StandoffCatalogue } from './standoff.ts';
  * Block-owned segment that would leave its owner before any installation.
  * Undefined means this split has no semantic transfer. */
 export function prepareSplitSegmentEdits(
-  catalogue: StandoffCatalogue,
+  catalogue: SplitPlanning,
   left: BlockEdit,
   right: TextState | undefined,
   cut: number,
-): Edit | undefined {
+): Extract<Edit, { readonly text: BlockEdit }> | undefined {
   const { properties, buffer } = left.state;
   const end = buffer.scalarLength;
   const hits = properties.snapshotOverlappingProperties(cut, end);
@@ -44,19 +44,14 @@ export function prepareSplitSegmentEdits(
   const semantics: SemanticPatch = { headers: [], bindings: [] };
   let nextOrder = catalogue.nextOrder;
   for (const before of moving) {
-    const binding = catalogue.bindings.get(before.segment)!;
-    const header = catalogue.headers.get(binding.property)!;
-    if (header.owner.kind === 'block')
-      throw Error('Split would move an annotated range outside its owning Block');
-
+    const binding = catalogue.requireTransferableBinding(before.segment);
     const crossing = before.start < cut;
     let destinationBinding = { ...binding, block: right.ref.id };
     if (crossing) {
       // Keep the left segment and append a newly authored right extent to
       // the same Property. Existing siblings keep their order and identities.
       if (!Number.isSafeInteger(nextOrder)) throw Error('Segment order exhausted');
-      const id = catalogue.host.allocateSemanticId();
-      destinationBinding = { ...destinationBinding, key: -id, id, order: nextOrder++ };
+      destinationBinding = catalogue.prepareAdditionalBinding(binding, right.ref.id, nextOrder++);
       const after = Object.freeze({ ...before, end: cut });
       sourceChanges.set(binding.id, { kind: 'reanchored', before, after, boundary: 'both' });
       semantics.bindings.push({ after: destinationBinding });

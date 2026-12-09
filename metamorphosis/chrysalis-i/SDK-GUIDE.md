@@ -126,6 +126,14 @@ The value predicate receives immutable JSON during creation, value replacement a
 
 The runtime option `semanticAuthoring: false` disables enriched admission and semantic writes. The historical editor's range commands remain available. [Public package examples](test/semantic-authority.test.mjs) · [Independent read-only results](../verification/i5/independent-retrieval.md)
 
+## Whole-Block Properties
+
+Install a versioned definition with `registry.install({blockProperties:[definition]})`. The definition supplies the group, eligible Block capabilities, permitted scopes, inheritance and a JSON validator. Supply an HTML effect through `views.registerBlockEffect` to interpret the same resolved value wherever the Block is presented. Return a disposer restoring the previous presentation. [Complete independent registration and retrieval example](qualification/i5b/reading-status.mjs)
+
+Use `resource.changeBlockProperty(ref, {kind:'set', type:'core/heading@1', value:2}, resource.revision)` to author through a lease. `resource.blockProperties(ref)` returns the direct records. The stable descriptor ID can be passed to a remove command. A headless host can call `resolveBlockProperties` with the target, Block type, direct descriptors, applicable visual-parent winners and an optional occurrence. Read each winning contribution's provenance to identify the layer, source Block, descriptor and placement where available. [Public contracts](sdk/block-properties.ts)
+
+Workspace hosts use `changePlacementProperties` and `subscribePlacementProperties` with the placement's client ID. The Workspace owns replay and explicit save of this durable override. A transient view can supply its own occurrence context to `mount` or `mountRetrieved`. The local desktop enables this capability by default. Set `CHRYSALIS_I5B_ENABLED=0` to disable it. Headless runtime and resolver construction accept `blockProperties: false`. [Workspace](application/workspace.mts) · [Actor-scoped authoring](application/lease.mts)
+
 ## Glossary
 
 - [Document](../ontology/glossary.md#concept-document) — Owns the active revision, history and saved content identity.

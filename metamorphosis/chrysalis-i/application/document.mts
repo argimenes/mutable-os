@@ -14,12 +14,13 @@
 import type { Block, DocumentAuthority, Ref, Registry, Runtime } from '../sdk.ts';
 import type { DocumentFile, WireRelation } from './wire.mts';
 import { decodeWireStandoff, captureWireStandoff } from './standoff-codec.mts';
-import { createRuntime } from '../index.ts';
 import {
-  requireValue,
-  makeBlock,
-  relation as createWireRelation,
-} from './profile.mts';
+  registeredWireBlockProperties,
+  captureWireBlockProperties,
+  requireDistinctWirePropertyGroups,
+} from './block-property-codec.mts';
+import { createRuntime } from '../index.ts';
+import { requireValue, makeBlock, relation as createWireRelation } from './profile.mts';
 
 // Wire identifiers are arbitrary strings. Session handles are positive integers.
 // Preserve the original strings and payload when the corresponding mark survives.
@@ -40,6 +41,9 @@ export interface ResidentDocument {
   epoch: string;
   /** Resident-only access to the original wire template for routes and manual snapshots. */
   wire?: {
+    /** Check the target's previously opaque slots after the actor and schema checks. A
+     * newly installed provider can claim the candidate's group and require re-admission. */
+    requireAvailablePropertyGroup(block: string, type: string): void;
     /** Current edge for a surviving authored or generated membership. */
     route(id: string): WireRelation | undefined;
     /** Capture the version, complete bytes and matching save acknowledgement together. */
@@ -57,21 +61,41 @@ const decodeWireRoleName = (wire: string) => wire.replace(/^core\/(.+)@1$/, '$1'
 /** Decode wire IDs, scalar annotations, Block payloads and ordered relations for cold
  * admission. Retain the original property payload by handle so a later save can round-trip
  * unfamiliar extension fields. No runtime exists until these checks succeed. */
-function decodeDocumentGraph(registry: Registry, file: DocumentFile) {
+function decodeDocumentGraph(
+  registry: Registry,
+  file: DocumentFile,
+  blockPropertiesEnabled: boolean,
+) {
   const { owner } = file;
   // The runtime admits header ownership and all target-local anchor bounds together after
   // creating the text buffers. The wire adapter maps persistent IDs to session handles once.
   const standoff = decodeWireStandoff(file);
+  const admittedPropertyIds = new Map<string, ReadonlySet<string>>();
+  // Only Blocks retaining opaque slots need a final lookup on a later group edit.
+  const opaqueTypesByBlock = new Map<string, readonly string[]>();
   const blocks: Block[] = file.blocks.map((block) => {
     const type = registry.block(block.type);
     const textBearing = type.capabilities.includes('standoff.text');
     const { text, ...settings } = block.data;
     requireValue(!textBearing || typeof text === 'string', 'Text Block requires a string');
+    const properties = blockPropertiesEnabled
+      ? registeredWireBlockProperties(registry, block.properties)
+      : undefined;
+    if (properties?.length)
+      admittedPropertyIds.set(block.id, new Set(properties.map((property) => property.id)));
+    if (properties && properties.length < block.properties.length) {
+      const admitted = admittedPropertyIds.get(block.id);
+      opaqueTypesByBlock.set(
+        block.id,
+        block.properties.filter((row) => !admitted?.has(row.id)).map((row) => row.type),
+      );
+    }
     return {
       owner,
       id: block.id,
       type: block.type,
       settings: textBearing ? settings : block.data,
+      properties,
       text: textBearing && typeof text === 'string' ? text : undefined,
     };
   });
@@ -96,7 +120,7 @@ function decodeDocumentGraph(registry: Registry, file: DocumentFile) {
       );
       return { from: { owner, id: edge.subject }, to: edge.object, role };
     });
-  return { blocks, edges, standoff };
+  return { blocks, edges, standoff, admittedPropertyIds, opaqueTypesByBlock };
 }
 
 /** Build live Blocks, marks and ordered relationships for one file and assign a new epoch.
@@ -106,15 +130,20 @@ export function reconstruct(
   registry: Registry,
   file: DocumentFile,
   unsaved: boolean,
+  blockPropertiesEnabled = true,
 ): ResidentDocument {
   const { owner } = file;
-  const { blocks, edges, standoff } = decodeDocumentGraph(registry, file);
+  const { blocks, edges, standoff, admittedPropertyIds, opaqueTypesByBlock } = decodeDocumentGraph(
+    registry,
+    file,
+    blockPropertiesEnabled,
+  );
   const runtime = createRuntime(
     registry,
     { blocks, edges, standoff: standoff.properties },
     // Retain up to 512 owner history entries in the interactive application.
     // This is a retention policy, independent of the saved file revision.
-    { revision: file.rev, unsaved, historyLimit: 512 },
+    { revision: file.rev, unsaved, historyLimit: 512, blockProperties: blockPropertiesEnabled },
   );
   const authority = runtime.documentAuthority({ owner, id: file.root });
   const firstText = blocks.find((block) => block.text !== undefined);
@@ -166,19 +195,30 @@ export function reconstruct(
      * relevant revision and rebuild Text Block payloads from the current editor. Semantic ownership and segments
      * were captured from the same owner revision above. */
     const currentBlocks = records.map((block) => {
-      const relationshipRevision = runtime.relationshipRevision({ owner, id: block.id });
+      const ref = { owner, id: block.id };
+      const relationshipRevision = runtime.relationshipRevision(ref);
+      const properties = blockPropertiesEnabled
+        ? captureWireBlockProperties(
+            block.properties,
+            admittedPropertyIds.get(block.id),
+            runtime.blockProperties(ref),
+          )
+        : block.properties;
+      if (opaqueTypesByBlock.has(block.id)) requireDistinctWirePropertyGroups(registry, properties);
       const rev = Math.max(
         block.rev,
-        runtime.editorRevision({ owner, id: block.id }) ?? 0,
+        runtime.editorRevision(ref) ?? 0,
+        blockPropertiesEnabled ? (runtime.blockPropertyRevision(ref) ?? 0) : 0,
         relationshipRevision ?? 0,
       );
       if (!registry.block(block.type).capabilities.includes('standoff.text')) {
-        return rev === block.rev ? block : { ...block, rev };
+        return { ...block, rev, properties };
       }
-      const editor = runtime.editor({ owner, id: block.id });
+      const editor = runtime.editor(ref);
       return {
         ...block,
         rev,
+        properties,
         data: { ...block.data, text: editor.read() },
       };
     });
@@ -251,6 +291,13 @@ export function reconstruct(
   }
   const wire = {
     capture: captureDocumentForSave,
+    requireAvailablePropertyGroup(block: string, type: string) {
+      const opaque = opaqueTypesByBlock.get(block);
+      if (!opaque) return;
+      const group = registry.blockProperty(type)!.group;
+      if (opaque.some((key) => registry.blockProperty(key)?.group === group))
+        throw Error('Reopen the Document to admit the installed Block Property group ' + group);
+    },
     /** Resolve an authored relation or a newly generated membership ID. A retired or unknown
      * child yields no route. */
     route(id: string) {

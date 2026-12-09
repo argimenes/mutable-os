@@ -58,6 +58,19 @@ export interface BlockEdit {
   /** Exceptional creations, retirements or endpoint changes retained for publication and replay. May be empty for ordinary text edits. */
   properties: readonly PropertyChange[];
 }
+/** One reversible component image of an existing owner. Plan and capture both
+ * directions before handing it to the journal. Installation and replay only
+ * assign admitted state. Notification waits for a coherent owner revision. */
+export interface OwnerComponentEdit {
+  /** Install previously prepared forward state and stamp the affected component. */
+  install(revision: number): void;
+  /** Restore the admitted prior image under the new replay revision. */
+  restore(revision: number): void;
+  /** Notify this component's subscribers after all owner state agrees. */
+  publish(revision: number): void;
+  /** UTF-16 serialized payload units retained by this entry across both directions. */
+  readonly retainedUnits: number;
+}
 /** Pure relationship edits have no arbitrary Block context. A mixed edit names the actual truncated Block. */
 export type Edit = {
   /** Additional semantic targets installed before any publication. Only the primary target may splice text. */
@@ -68,6 +81,8 @@ export type Edit = {
   | {
       /** The affected editor and its accepted local mutations. */
       readonly text: BlockEdit;
+      /** Text components can combine with topology and Standoff changes. */
+      readonly component?: undefined;
       /** Present when structural assembly truncates this Block in the same revision. */
       readonly relationship?: RelationshipEdit;
     }
@@ -76,11 +91,21 @@ export type Edit = {
       readonly text?: undefined;
       /** Validated graph changes retained for forward and reverse replay. */
       readonly relationship: RelationshipEdit;
+      /** Topology-only operation. */
+      readonly component?: undefined;
+    }
+  | {
+      /** A whole-component operation has neither a text splice nor a relationship edit. */
+      readonly text?: undefined;
+      /** Component installation leaves ownership topology intact. */
+      readonly relationship?: undefined;
+      /** Validated forward and prior images plus a local publication. */
+      readonly component: OwnerComponentEdit;
     }
 );
 /** History keeps content tokens on either side of the edit and optional occurrence-specific selection history. */
 export type Entry = Edit & {
-  /** Serialized UTF-16 charge for changed header value and metadata images. */
+  /** Serialized UTF-16 charge for retained semantic header payloads and whole-component images. */
   semanticUnits: number;
   /** UTF-16 units of changed text retained by this entry. */
   retainedUnits: number;
@@ -98,6 +123,10 @@ export type Entry = Edit & {
 };
 /** Construct the inverse for undo. Exchange text payloads, Property images and relationship actions without changing the original entry. */
 export function invertEditForUndo(edit: Edit): Edit {
+  if (edit.component) {
+    const { install, restore, publish, retainedUnits } = edit.component;
+    return { component: { install: restore, restore: install, publish, retainedUnits } };
+  }
   const original = edit.relationship;
   const relationship = original && {
     installMembershipChange: original.restorePreviousMembership,

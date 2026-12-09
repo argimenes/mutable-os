@@ -22,7 +22,6 @@ import type {
   History,
   OwnerState,
   Command,
-  Delta,
   Editor,
   AnnotationType,
   PropertyChange,
@@ -32,6 +31,7 @@ import type {
   Splice,
   Work,
 } from '../sdk.ts';
+import { BlockPublication } from './block-publication.ts';
 import { Channel } from './subscriptions.ts';
 import { TextBuffer } from './text-buffer.ts';
 import { StandoffCatalogue } from './standoff.ts';
@@ -45,11 +45,14 @@ import { HistoryJournal } from './history-journal.ts';
 import {
   invertEditForUndo,
   type Edit,
+  type OwnerComponentEdit,
   type BlockEdit,
   type RelationshipEdit,
   type TextState,
 } from './document-edit.ts';
 export type { RelationshipEdit } from './document-edit.ts';
+
+type CommitKind = Command['kind'] | 'move' | 'semantic' | 'component';
 
 interface TextTruncation {
   /** Bound editor supplying the text that is shortened as part of the ownership transaction. */
@@ -101,10 +104,8 @@ export class DocumentWriter {
   /** True during admission, installation or synchronous delivery, including save acknowledgements;
    * blocks reentrant writes. */
   #busy = false;
-  /** Target delta from first Block delivery through the final owner callback of the same commit. */
-  #publishing?: Delta;
-  /** Additional target deltas, installed as a set before the first observer and cleared together. */
-  #participantDeltas?: Map<TextState, Delta>;
+  /** All Block delta and detail state expires together after owner publication. */
+  #publication: BlockPublication;
   /** Target lookup scoped to this writer; retained states are rejected at the public read boundary. */
   #statesById = new Map<string, TextState>();
   /** Canonical semantic headers and membership shared by both ownership scopes. */
@@ -131,20 +132,17 @@ export class DocumentWriter {
   /** Admitted annotation type policies retained by key for creating or reinstating endpoints during
    * history replay. */
   #policies = new Map<string, AnnotationType>();
-  /** Lazy lookup of exceptional Property changes for detail requests during a publication.
-   * Undefined until built; every transaction clears it. */
-  #changesByPublication?: Map<Delta, Map<number, PropertyChange>>;
   /** Replay and content identity of this Document, shared by every editor and headless caller. */
   #journal: HistoryJournal;
-  /** Token acknowledged by the newest confirmed save. A restored unsaved Document starts at -1,
-   * distinct from its initial content token. */
-  #savedContentToken = 0;
-  /** Increasing order of save captures, used to decide which acknowledgements may still affect the
-   * dirty bit. */
-  #captureSequence = 0;
-  /** Highest acknowledged capture sequence. Acknowledgements at or below it cannot replace the
-   * saved token. */
-  #confirmedSequence = 0;
+  /** Manual-save state. Acknowledging an older disk write cannot displace a newer checkpoint. */
+  #save = {
+    /** Content token of the last confirmed capture, or -1 for an initially unsaved owner. */
+    contentToken: 0,
+    /** Highest issued capture sequence, including pending and failed writes. */
+    issued: 0,
+    /** Highest successfully confirmed capture sequence. */
+    confirmed: 0,
+  };
   /** Restored Property IDs seen during graph admission. Cleared after initial duplicate checks
    * finish. */
   #ids = new Set<number>();
@@ -171,16 +169,26 @@ export class DocumentWriter {
     detail: Diagnostics,
     baseline: RuntimeAdmissionBaseline,
   ) {
+    this.#publication = new BlockPublication(work, detail);
     this.#journal = new HistoryJournal(detail, baseline.historyLimit);
     this.#revision = baseline.revision ?? 0;
     if (!Number.isSafeInteger(this.#revision) || this.#revision < 0) {
       throw Error('invalid revision');
     }
     if (baseline.unsaved) {
-      this.#savedContentToken = -1;
+      this.#save.contentToken = -1;
     }
     this.#semanticAuthoring = baseline.semanticAuthoring ?? true;
-    this.#catalogue = new StandoffCatalogue(
+    this.#detail = detail;
+    this.#registry = registry;
+    this.#work = work;
+    this.#catalogue = this.#createSemanticCatalogue(document);
+    this.history = this.#createHistoryPort();
+    this.authority = this.#createDocumentAuthority();
+  }
+  /** Bind indexed Block lookup, ID reservation and registered type policy to this writer's catalogue. */
+  #createSemanticCatalogue(document: string) {
+    return new StandoffCatalogue(
       document,
       {
         requireActiveTextBlock: (block) => {
@@ -196,15 +204,18 @@ export class DocumentWriter {
           return this.#nextId++;
         },
         resolveAnnotationPolicy: (type) => {
-          const policy = registry.annotation(type);
+          const policy = this.#registry.annotation(type);
           this.#policies.set(type, policy);
           return policy;
         },
       },
-      detail,
+      this.#detail,
     );
+  }
+  /** Expose replay availability and manual-save checkpoints for this owner residency. */
+  #createHistoryPort(): History {
     const owner = this;
-    this.history = Object.freeze({
+    return Object.freeze({
       get oldestUndoableRevision() {
         owner.assertReadable();
         return owner.#journal.oldestUndoableRevision;
@@ -221,12 +232,12 @@ export class DocumentWriter {
       checkpoint() {
         owner.assertReadable();
         const token = owner.#journal.contentToken;
-        const sequence = ++owner.#captureSequence;
+        const sequence = ++owner.#save.issued;
         owner.#journal.endTypingGroup();
         /** Acknowledge this capture under the publication guard. Only a transition of the dirty flag wakes dirty observers. */
         return () => {
           owner.assertReadable();
-          if (sequence <= owner.#confirmedSequence) {
+          if (sequence <= owner.#save.confirmed) {
             return;
           }
           if (owner.#busy) {
@@ -235,8 +246,8 @@ export class DocumentWriter {
           owner.#busy = true;
           try {
             const wasDirty = owner.#hasUnsavedChanges();
-            owner.#savedContentToken = token;
-            owner.#confirmedSequence = sequence;
+            owner.#save.contentToken = token;
+            owner.#save.confirmed = sequence;
             if (owner.#hasUnsavedChanges() !== wasDirty) {
               owner.#notifyDirtyStateListeners();
             }
@@ -246,7 +257,11 @@ export class DocumentWriter {
         };
       },
     });
-    this.authority = Object.freeze<DocumentAuthority>({
+  }
+  /** Expose the revision-checked command and query ports shared by every Block under this owner. */
+  #createDocumentAuthority(): DocumentAuthority {
+    const owner = this;
+    return Object.freeze<DocumentAuthority>({
       get revision() {
         owner.assertReadable();
         return owner.#revision;
@@ -301,9 +316,6 @@ export class DocumentWriter {
         return this.#meta[field].registerListener(receive, close, fail);
       },
     });
-    this.#detail = detail;
-    this.#registry = registry;
-    this.#work = work;
   }
   /** Reject a request made through a retained public view after its owner has been disposed. */
   assertReadable() {
@@ -314,7 +326,7 @@ export class DocumentWriter {
   }
   /** Compare the current content identity with the most recently acknowledged save, including after undo. */
   #hasUnsavedChanges() {
-    return this.#journal.contentToken !== this.#savedContentToken;
+    return this.#journal.contentToken !== this.#save.contentToken;
   }
   /** Deliver the current revision and dirty bit on a save transition without issuing a content revision. */
   #notifyDirtyStateListeners() {
@@ -389,9 +401,7 @@ export class DocumentWriter {
       target: ref,
       get publishing() {
         requireActiveBlock();
-        return owner.#publishing?.target === ref
-          ? owner.#publishing
-          : owner.#participantDeltas?.get(state);
+        return owner.#publication.currentDeltaForBlock(state);
       },
       get revision() {
         requireActiveBlock();
@@ -430,29 +440,7 @@ export class DocumentWriter {
       /** Only the current target publication can supply a reversible per-ID detail. Index changed IDs lazily on the first request. */
       detail: (delta, id) => {
         requireActiveBlock();
-        if (
-          !delta ||
-          (delta !== this.#publishing && delta !== this.#participantDeltas?.get(state)) ||
-          delta.target !== ref
-        ) {
-          throw Error('outside target publication');
-        }
-        this.#changesByPublication ??= new Map();
-        let changes = this.#changesByPublication.get(delta);
-        if (!changes) {
-          changes = new Map(
-            delta.properties.map((change) => [
-              'before' in change ? change.before.id : change.after.id,
-              change,
-            ]),
-          );
-          this.#changesByPublication.set(delta, changes);
-        }
-        return state.properties.describePropertyDuringPublication(
-          id,
-          delta.splice,
-          changes.get(id),
-        );
+        return this.#publication.describePublishedMark(state, delta, id);
       },
       boundaries: (at) => {
         requireActiveBlock();
@@ -544,7 +532,7 @@ export class DocumentWriter {
   /** Rebuild cold indexes without recording history or publishing a revision. Graph admission is private. */
   restoreSemanticProperty(record: StandoffProperty) {
     if (!this.#semanticAuthoring) throw Error('Semantic authoring disabled');
-    const edit = this.#catalogue.preparePropertyCreation(record);
+    const edit = this.#catalogue.preparePropertyCreation(record, 'restoration');
     for (const block of [edit.text!, ...(edit.participants ?? [])]) {
       block.state.properties.installPropertyChanges(block.properties, undefined, this.#policies);
     }
@@ -614,15 +602,28 @@ export class DocumentWriter {
       if (this.#revision === expected && !this.#installationFault) this.#nextId = nextAvailableId;
       throw error;
     } finally {
-      this.#publishing = undefined;
-      this.#participantDeltas = undefined;
-      this.#changesByPublication = undefined;
+      this.#publication.expireBlockDetails();
       try {
         this.#journal.releaseDiscardedEntries();
       } finally {
         this.#busy = false;
       }
     }
+  }
+  /** Admit a reversible owner component under the same revision guard as text and
+   * structural edits. A caller's final grant may refuse after schema validation
+   * and before the journal or any observable descriptor is changed. */
+  commitComponentEdit(
+    revision: number,
+    prepare: () => OwnerComponentEdit | undefined,
+    admit?: () => void,
+  ) {
+    return this.#atRevision(revision, () => {
+      const component = prepare();
+      admit?.();
+      if (component) this.#installAndPublishEdit({ component }, 'component');
+      return { revision: this.#revision, changed: !!component };
+    });
   }
   /** Admit a graph-owned relationship edit against the owner revision. A split may also truncate a Text Block. Plan both halves before installing either. */
   commitStructuralEdit(
@@ -650,7 +651,7 @@ export class DocumentWriter {
         const destination = truncate.prepareSplitDestination?.(plan?.edit.splice.removed ?? '');
         const right = destination && this.#byEditor.get(destination);
         const transfers = prepareSplitSegmentEdits(
-          this.#catalogue,
+          this.#catalogue.splitPlanning,
           plan?.edit ?? { state: source, properties: [] },
           right,
           truncate.at,
@@ -720,11 +721,7 @@ export class DocumentWriter {
       if (!before) {
         throw Error('unknown local property');
       }
-      const binding = this.#catalogue.bindings.get(before.segment)!;
-      if (
-        this.#catalogue.headers.get(binding.property)!.owner.kind !== 'block' ||
-        this.#catalogue.members.get(binding.property)!.size !== 1
-      )
+      if (!this.#catalogue.permitsLegacyRemoval(before.segment))
         throw Error('Use identified semantic removal for a shared Property');
       edit = { state, properties: [{ kind: 'retired', before }] };
     } else {
@@ -804,7 +801,7 @@ export class DocumentWriter {
    * and owner observers. A combined edit first notifies the affected Text Block. */
   #installAndPublishEdit(
     edit: Edit,
-    kind: Command['kind'] | 'move' | 'semantic',
+    kind: CommitKind,
     prepared?: ReturnType<TextBuffer['prepareTextReplacement']>,
     origin?: EditOrigin,
   ) {
@@ -828,11 +825,30 @@ export class DocumentWriter {
       if (semantics) edit = { ...edit, semantics };
     }
     const revision = baseRevision + 1;
+    this.#installPreparedEdit(edit, kind, revision, prepared, origin);
+    const metadata = Object.freeze({ revision, dirty: this.#hasUnsavedChanges() });
+    this.#publication.publishBlockChanges(edit, baseRevision, metadata);
+    edit.component?.publish(revision);
+    edit.relationship?.notifyRelationshipListeners(revision);
+    this.#publishOwnerChange(metadata, wasDirty);
+  }
+  /** Install the prepared images without callbacks. History, participant revisions and
+   * content identity become coherent before returning. A partial internal failure seals the owner. */
+  #installPreparedEdit(
+    edit: Edit,
+    kind: CommitKind,
+    revision: number,
+    prepared?: PlannedTextEdit['prepared'],
+    origin?: EditOrigin,
+  ) {
+    const { text } = edit;
+    const splice = text?.splice;
     // No provider or caller callbacks are admitted in this interval. An internal
     // invariant failure here can follow a canonical write. Seal the owner and report
     // a fatal condition instead of returning a retryable refusal or publishing a prefix.
     try {
       prepared?.installTextReplacement();
+      edit.component?.install(revision);
       edit.relationship?.installMembershipChange();
       if (text) {
         text.state.properties.installPropertyChanges(text.properties, splice, this.#policies);
@@ -861,52 +877,13 @@ export class DocumentWriter {
       );
       throw this.#installationFault;
     }
+  }
+  /** Publish the coherent revision to owner observers last. A dirty observer
+   * receives only transitions, including replay across a manual save checkpoint. */
+  #publishOwnerChange(metadata: OwnerState, wasDirty: boolean) {
     const countListenerFailure = () => {
       this.#work.listenerFailures++;
     };
-    const metadata = Object.freeze({ revision, dirty: this.#hasUnsavedChanges() });
-    /** Capture this target's immutable publication before any observer may request another target's detail. */
-    const makeDelta = (block: BlockEdit): Delta => {
-      const { state, properties, splice, headers } = block;
-      this.#work.changedSegments += properties.length;
-      if (!Object.isFrozen(properties)) {
-        for (const change of properties) Object.freeze(change);
-        Object.freeze(properties);
-      }
-      return Object.freeze({
-        target: state.ref,
-        baseRevision,
-        revision,
-        dirty: metadata.dirty,
-        splice: splice && Object.freeze(splice),
-        properties,
-        ...(headers && { headers: Object.freeze(headers) }),
-      });
-    };
-    const notifyBlock = (state: TextState, delta: Delta) => {
-      this.#detail.eligibleBlockListeners += state.listeners.size;
-      state.listeners.notifyEligibleListeners(
-        delta,
-        () => {
-          this.#work.deliveries++;
-        },
-        countListenerFailure,
-      );
-    };
-    if (text) {
-      this.#publishing = makeDelta(text);
-      if (edit.participants?.length) {
-        this.#participantDeltas = new Map();
-        for (const block of edit.participants) {
-          if (block.state.lifetime === 'active')
-            this.#participantDeltas.set(block.state, makeDelta(block));
-        }
-      }
-      notifyBlock(text.state, this.#publishing);
-      if (this.#participantDeltas)
-        for (const [state, delta] of this.#participantDeltas) notifyBlock(state, delta);
-    }
-    edit.relationship?.notifyRelationshipListeners(revision);
     this.#detail.eligibleOwnerListeners += this.#meta.revision.size;
     this.#meta.revision.notifyEligibleListeners(
       metadata,

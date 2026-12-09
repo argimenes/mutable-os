@@ -13,3 +13,7 @@ export type * from './sdk.ts';
 export { createRegistry } from './core/registry.ts';
 export { createRuntime } from './core/graph.ts';
 export { createCellProjection, createCellProjection as materialiseCells } from './core/cells.ts';
+export { resolveBlockProperties } from './core/block-property-resolution.ts';
+export { admitBlockProperties, prepareBlockPropertyChange } from './core/block-properties.ts';
+
+export { equalSemanticValues } from './core/semantic-json.ts';

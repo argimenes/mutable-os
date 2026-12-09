@@ -14,6 +14,11 @@
  * [Scalar gap](../../ontology/glossary.md#term-text-gap) — Block-local position between Unicode scalars.
  */
 import type {
+  BlockPropertyDescriptor,
+  RetrievedBlock,
+  BlockPropertyReader,
+  BlockPresentationContext,
+  BlockPropertyCommand,
   EditOrigin,
   Editor,
   Receipt,
@@ -65,7 +70,9 @@ export interface LeasedStandoff extends Pick<StandoffAuthority, 'property' | 'pr
  * history. Keep epoch and revision together for invocation. close expires this
  * client and releases owned subscriptions. The last client of a dirty Document may need
  * an explicit discard decision. Save captures its bytes before asynchronous I/O. */
-export interface Resource extends Topology {
+export interface Resource extends Topology, BlockPropertyReader {
+  /** Request a single durable Block Property change under the actor's edit grant for this Block. */
+  changeBlockProperty(ref: Ref, command: BlockPropertyCommand, revision: number): Receipt;
   /** Explicitly restricted semantic reader and actor-authorised writer for this load. */
   readonly semantics: LeasedStandoff;
   /** Move an owned child within the current owner under the structure grant. Index is the zero-based post-detachment destination position. */
@@ -211,6 +218,8 @@ export interface WindowRecord {
   application: string;
   /** Registered starter key used to reconstruct the associated Application session. */
   definition: string;
+  /** Workspace placement ID of the default Document presentation in this Window. */
+  documentClient: string;
   /** Semantic Document reference to recover independently of its filename. */
   document: Ref;
   /** Last known storage path for the Document owner, absent when unlocated. */
@@ -233,7 +242,18 @@ export interface WindowRecord {
 }
 /** Own shell membership, placement and file locations. Shell edits advance its own
  * revision. Save writes the shell independently of Documents displayed within it. */
+export type PlacementSource = Pick<Topology, 'type'> | Pick<RetrievedBlock, 'ref' | 'type'>;
 export interface Workspace {
+  /** Monotonic publication revision of this shell, including Undo and Redo. */
+  readonly revision: number;
+  /** Return the admitted overrides for this occurrence after checking the actual source type. */
+  placementProperties(client: string, source: PlacementSource): readonly BlockPropertyDescriptor[];
+  /** Set or remove a descriptor through the Workspace writer. Source content is borrowed for capability checks. */
+  changePlacementProperties(client: string, source: PlacementSource, command: BlockPropertyCommand, expectedRevision: number): Receipt;
+  /** Observe only this placement's override edits. Removal closes this registration. */
+  subscribePlacementProperties(client: string, changed: (revision: number) => void, closed?: () => void): () => void;
+  /** Replay the latest eligible shell entry against its current revision. */
+  replay(direction: 'undo' | 'redo', expectedRevision: number): Receipt;
   /** True when shell revision differs from the last acknowledged shell save. */
   readonly dirty: boolean;
   /** Detached Window projections derived from shell membership, routes and placements. */
@@ -284,7 +304,7 @@ export interface ApplicationSession<H> {
     discard?: boolean;
   }): void;
   /** Present a target into the supplied host, returning the release for this occurrence; defaults to the resource target. */
-  mount(host: H, target?: Ref): () => void;
+  mount(host: H, target?: Ref, context?: BlockPresentationContext): () => void;
 }
 /** Install named application starters. A starter supplies a live resource and a presenter
  * that returns cleanup for each mounted target. */
@@ -301,7 +321,7 @@ export interface Applications<H> {
       /** Lease owned by this started session; its close event expires every presentation. */
       resource: Resource;
       /** Install one target into the supplied host and return the cleanup for that mount. */
-      present: (resource: Resource, target: Ref, host: H) => () => void;
+      present: (resource: Resource, target: Ref, host: H, context?: BlockPresentationContext) => () => void;
     }>,
   ): void;
   /** Resolve the provider, acquire its resource and return a session with independent mount lifetimes. */

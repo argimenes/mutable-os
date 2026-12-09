@@ -1,0 +1,1507 @@
+diff --git a/metamorphosis/chrysalis-i/application/block-index.mts b/metamorphosis/chrysalis-i/application/block-index.mts
+index 8e4fb3cd..1587dc02 100644
+--- a/metamorphosis/chrysalis-i/application/block-index.mts
++++ b/metamorphosis/chrysalis-i/application/block-index.mts
+@@ -34,8 +34,8 @@ interface SegmentPosting {
+   property: string;
+   /** Complete source anchor; endpoints remain meaningful when only one page was read. */
+   anchor: StandoffAnchor;
+-  /** Authored ranks and the same tie-break handles as cold live queries. The positions are
+-   * header rank, header handle, segment rank and segment handle. Only wire IDs escape. */
++  /** Authored Property rank, position in the saved header array, Segment rank and position
++   * in its header's segment array. Source positions break equal ranks without a live owner. */
+   order: readonly [number, number, number, number];
+ }
+ 
+@@ -49,6 +49,9 @@ interface IndexPage {
+ }
+ 
+ interface BlockDescriptor {
++  /** Identifies the source-position tie rule. Earlier derived rows used runtime handles
++   * and need rebuilding from their authored edition before serving ordered results. */
++  orderFormat: 2;
+   /** Registered type to dispatch when mounting this snapshot. */
+   type: string;
+   /** Document revision from which this edition was built. */
+@@ -129,13 +132,14 @@ export async function indexSavedTextBlocks(
+     if (!pages.length) pages.push({ text: '', postings: [] });
+     pagesByBlock.set(block.id, pages);
+     descriptors.set(block.id, {
++      orderFormat: 2,
+       type: block.type,
+       revision: file.rev,
+       length: scalars.length,
+       settings,
+     });
+   }
+-  for (const property of properties) {
++  for (const [propertyIndex, property] of properties.entries()) {
+     const { owner, order } = property;
+     const propertyId = identity.headers.get(property.id)!.id;
+     await writeRow(rowKey(file.owner, 'property', propertyId), {
+@@ -147,7 +151,7 @@ export async function indexSavedTextBlocks(
+       owner,
+       order,
+     });
+-    for (const segment of property.segments) {
++    for (const [segmentIndex, segment] of property.segments.entries()) {
+       const pages = pagesByBlock.get(segment.block);
+       const descriptor = descriptors.get(segment.block);
+       if (!pages || !descriptor) throw Error('Segment target is not an indexed Text Block');
+@@ -172,7 +176,7 @@ export async function indexSavedTextBlocks(
+         id: identity.segments.get(segment.id)!,
+         property: propertyId,
+         anchor,
+-        order: [order, property.id, segment.order, segment.id],
++        order: [order, propertyIndex, segment.order, segmentIndex],
+       };
+       for (let i = firstPage; i <= lastPage; i++) pages[i].postings.push(posting);
+     }
+@@ -239,6 +243,7 @@ export async function retrieveAnnotatedBlock(
+   const record = await readRow('block', target.id);
+   if (!record) return undefined;
+   const descriptor = record as unknown as BlockDescriptor;
++  requireValue(descriptor.orderFormat === 2, 'Rebuild the saved Block index for authored order');
+   requireValue(
+     typeof descriptor.type === 'string' &&
+       Number.isSafeInteger(descriptor.revision) &&
+diff --git a/metamorphosis/chrysalis-i/application/standoff-codec.mts b/metamorphosis/chrysalis-i/application/standoff-codec.mts
+index d853182d..195260c9 100644
+--- a/metamorphosis/chrysalis-i/application/standoff-codec.mts
++++ b/metamorphosis/chrysalis-i/application/standoff-codec.mts
+@@ -26,7 +26,7 @@ interface WireIdentity {
+ 
+ /** Assign a unique numeric session handle to each wire ID. Reserve canonical positive numeric suffixes (for example p7) first. Assign remaining
+  * wire IDs unused positive handles so arbitrary authored IDs can coexist with runtime
+- * allocations. */
++ * allocations. These handles identify live records only. Authored ties use array order. */
+ function allocateSessionHandles(keys: string[], prefix: string) {
+   const ids = new Map<string, number>();
+   const used = new Set<number>();
+@@ -130,7 +130,9 @@ function preserveHeaderTemplate(template: WireProperty | undefined, upgrading: b
+ /** Encode the live authored inventory once for a manual save. A reassigned segment uses
+  * its current target even when its original string ID came from another Block. Version 1
+  * Documents stay readable by the accepted baseline while all headers fit its semantics.
+- * Version 2 stores stable authored ranks and explicitly states ownership for every header. */
++ * Version 2 stores stable authored ranks and explicitly states ownership for every header.
++ * The live inventory arrives in rank and source order; emitting it in that sequence
++ * preserves the relative positions of equal-ranked records on the next admission. */
+ export function captureWireStandoff(
+   properties: readonly StandoffProperty[],
+   identity: WireIdentity,
+diff --git a/metamorphosis/chrysalis-i/application/wire.mts b/metamorphosis/chrysalis-i/application/wire.mts
+index 278bb72e..d53bb4ba 100644
+--- a/metamorphosis/chrysalis-i/application/wire.mts
++++ b/metamorphosis/chrysalis-i/application/wire.mts
+@@ -66,7 +66,7 @@ export interface WireSegment {
+   id: string;
+   /** Owner-local text Block ID. */
+   block: string;
+-  /** Stable position in this header’s authored sequence in schema 2. Defaults to its array index. */
++  /** Schema 2 rank, defaulting to array index. Segments with equal ranks keep array order. */
+   order?: number;
+   /** Block-local scalar gaps, measured in the current target at the captured revision. */
+   anchor:
+@@ -96,7 +96,7 @@ export interface WireProperty {
+   value: StandoffProperty['value'];
+   /** Additional authored metadata kept on save. */
+   meta: StandoffProperty['meta'];
+-  /** Authored header rank under schema 2. Defaults to its array index. */
++  /** Schema 2 rank, defaulting to array index. Headers with equal ranks keep array order. */
+   order?: number;
+   /** Explicit semantic owner under schema 2. Under schema 1 any like-named extension field is opaque. */
+   owner?: StandoffProperty['owner'];
+diff --git a/metamorphosis/chrysalis-i/core/block-publication.ts b/metamorphosis/chrysalis-i/core/block-publication.ts
+new file mode 100644
+index 00000000..d7280cba
+--- /dev/null
++++ b/metamorphosis/chrysalis-i/core/block-publication.ts
+@@ -0,0 +1,111 @@
++/** Synchronous Block deliveries for one Document writer. The writer opens the
++ * publication after all participants and history are coherent and expires it
++ * before releasing discarded history. Retaining a delta does not extend its
++ * detail lookup lifetime.
++ *
++ * Glossary
++ * [Document](../../ontology/glossary.md#concept-document) — Transaction owner.
++ * [Delta](../../ontology/glossary.md#term-delta) — A committed Block-local change.
++ */
++import type { Delta, Diagnostics, OwnerState, PropertyChange, Work } from '../sdk.ts';
++import type { BlockEdit, Edit, TextState } from './document-edit.ts';
++
++export class BlockPublication {
++  /** Primary participant gets a direct slot on the ordinary single-Block typing path. */
++  #publishing?: Delta;
++  /** Allocated only for additional participating Blocks. */
++  #participantDeltas?: Map<TextState, Delta>;
++  /** Exceptional Mark changes indexed only on the first detail request for that delta. */
++  #changesByPublication?: Map<Delta, Map<number, PropertyChange>>;
++  /** Borrowed cumulative action and delivery counters. */
++  #work: Work;
++  /** Borrowed cumulative eligibility counters. */
++  #detail: Diagnostics;
++
++  constructor(work: Work, detail: Diagnostics) {
++    this.#work = work;
++    this.#detail = detail;
++  }
++  /** Read a Block's installed delta during synchronous delivery. */
++  currentDeltaForBlock(state: TextState) {
++    return this.#publishing?.target === state.ref
++      ? this.#publishing
++      : this.#participantDeltas?.get(state);
++  }
++  /** Resolve a local Mark at this revision only while its own Block is publishing. */
++  describePublishedMark(state: TextState, delta: Delta, id: number) {
++    if (
++      !delta ||
++      (delta !== this.#publishing && delta !== this.#participantDeltas?.get(state)) ||
++      delta.target !== state.ref
++    ) {
++      throw Error('outside target publication');
++    }
++    this.#changesByPublication ??= new Map();
++    let changes = this.#changesByPublication.get(delta);
++    if (!changes) {
++      changes = new Map(
++        delta.properties.map((change) => [
++          'before' in change ? change.before.id : change.after.id,
++          change,
++        ]),
++      );
++      this.#changesByPublication.set(delta, changes);
++    }
++    return state.properties.describePropertyDuringPublication(id, delta.splice, changes.get(id));
++  }
++  /** Install every active participant's delta before the first listener can ask
++   * for another Block's detail. Primary listeners precede additional participants. */
++  publishBlockChanges(edit: Edit, baseRevision: number, metadata: OwnerState) {
++    const { text } = edit;
++    if (!text) return;
++    const revision = metadata.revision;
++    /** Capture this target's immutable publication before any observer may request another target's detail. */
++    const makeDelta = (block: BlockEdit): Delta => {
++      const { state, properties, splice, headers } = block;
++      this.#work.changedSegments += properties.length;
++      if (!Object.isFrozen(properties)) {
++        for (const change of properties) Object.freeze(change);
++        Object.freeze(properties);
++      }
++      return Object.freeze({
++        target: state.ref,
++        baseRevision,
++        revision,
++        dirty: metadata.dirty,
++        splice: splice && Object.freeze(splice),
++        properties,
++        ...(headers && { headers: Object.freeze(headers) }),
++      });
++    };
++    const notifyBlock = (state: TextState, delta: Delta) => {
++      this.#detail.eligibleBlockListeners += state.listeners.size;
++      state.listeners.notifyEligibleListeners(
++        delta,
++        () => {
++          this.#work.deliveries++;
++        },
++        () => {
++          this.#work.listenerFailures++;
++        },
++      );
++    };
++    this.#publishing = makeDelta(text);
++    if (edit.participants?.length) {
++      this.#participantDeltas = new Map();
++      for (const block of edit.participants) {
++        if (block.state.lifetime === 'active')
++          this.#participantDeltas.set(block.state, makeDelta(block));
++      }
++    }
++    notifyBlock(text.state, this.#publishing);
++    if (this.#participantDeltas)
++      for (const [state, delta] of this.#participantDeltas) notifyBlock(state, delta);
++  }
++  /** End detail access for every target, including publications whose listeners threw. */
++  expireBlockDetails() {
++    this.#publishing = undefined;
++    this.#participantDeltas = undefined;
++    this.#changesByPublication = undefined;
++  }
++}
+diff --git a/metamorphosis/chrysalis-i/core/document.ts b/metamorphosis/chrysalis-i/core/document.ts
+index 9861dc64..8ca97f66 100644
+--- a/metamorphosis/chrysalis-i/core/document.ts
++++ b/metamorphosis/chrysalis-i/core/document.ts
+@@ -22,7 +22,6 @@ import type {
+   History,
+   OwnerState,
+   Command,
+-  Delta,
+   Editor,
+   AnnotationType,
+   PropertyChange,
+@@ -32,6 +31,7 @@ import type {
+   Splice,
+   Work,
+ } from '../sdk.ts';
++import { BlockPublication } from './block-publication.ts';
+ import { Channel } from './subscriptions.ts';
+ import { TextBuffer } from './text-buffer.ts';
+ import { StandoffCatalogue } from './standoff.ts';
+@@ -51,6 +51,8 @@ import {
+ } from './document-edit.ts';
+ export type { RelationshipEdit } from './document-edit.ts';
+ 
++type CommitKind = Command['kind'] | 'move' | 'semantic';
++
+ interface TextTruncation {
+   /** Bound editor supplying the text that is shortened as part of the ownership transaction. */
+   editor: Editor;
+@@ -101,10 +103,8 @@ export class DocumentWriter {
+   /** True during admission, installation or synchronous delivery, including save acknowledgements;
+    * blocks reentrant writes. */
+   #busy = false;
+-  /** Target delta from first Block delivery through the final owner callback of the same commit. */
+-  #publishing?: Delta;
+-  /** Additional target deltas, installed as a set before the first observer and cleared together. */
+-  #participantDeltas?: Map<TextState, Delta>;
++  /** All Block delta and detail state expires together after owner publication. */
++  #publication: BlockPublication;
+   /** Target lookup scoped to this writer; retained states are rejected at the public read boundary. */
+   #statesById = new Map<string, TextState>();
+   /** Canonical semantic headers and membership shared by both ownership scopes. */
+@@ -131,20 +131,17 @@ export class DocumentWriter {
+   /** Admitted annotation type policies retained by key for creating or reinstating endpoints during
+    * history replay. */
+   #policies = new Map<string, AnnotationType>();
+-  /** Lazy lookup of exceptional Property changes for detail requests during a publication.
+-   * Undefined until built; every transaction clears it. */
+-  #changesByPublication?: Map<Delta, Map<number, PropertyChange>>;
+   /** Replay and content identity of this Document, shared by every editor and headless caller. */
+   #journal: HistoryJournal;
+-  /** Token acknowledged by the newest confirmed save. A restored unsaved Document starts at -1,
+-   * distinct from its initial content token. */
+-  #savedContentToken = 0;
+-  /** Increasing order of save captures, used to decide which acknowledgements may still affect the
+-   * dirty bit. */
+-  #captureSequence = 0;
+-  /** Highest acknowledged capture sequence. Acknowledgements at or below it cannot replace the
+-   * saved token. */
+-  #confirmedSequence = 0;
++  /** Manual-save state. Acknowledging an older disk write cannot displace a newer checkpoint. */
++  #save = {
++    /** Content token of the last confirmed capture, or -1 for an initially unsaved owner. */
++    contentToken: 0,
++    /** Highest issued capture sequence, including pending and failed writes. */
++    issued: 0,
++    /** Highest successfully confirmed capture sequence. */
++    confirmed: 0,
++  };
+   /** Restored Property IDs seen during graph admission. Cleared after initial duplicate checks
+    * finish. */
+   #ids = new Set<number>();
+@@ -171,16 +168,26 @@ export class DocumentWriter {
+     detail: Diagnostics,
+     baseline: RuntimeAdmissionBaseline,
+   ) {
++    this.#publication = new BlockPublication(work, detail);
+     this.#journal = new HistoryJournal(detail, baseline.historyLimit);
+     this.#revision = baseline.revision ?? 0;
+     if (!Number.isSafeInteger(this.#revision) || this.#revision < 0) {
+       throw Error('invalid revision');
+     }
+     if (baseline.unsaved) {
+-      this.#savedContentToken = -1;
++      this.#save.contentToken = -1;
+     }
+     this.#semanticAuthoring = baseline.semanticAuthoring ?? true;
+-    this.#catalogue = new StandoffCatalogue(
++    this.#detail = detail;
++    this.#registry = registry;
++    this.#work = work;
++    this.#catalogue = this.#createSemanticCatalogue(document);
++    this.history = this.#createHistoryPort();
++    this.authority = this.#createDocumentAuthority();
++  }
++  /** Bind indexed Block lookup, ID reservation and registered type policy to this writer's catalogue. */
++  #createSemanticCatalogue(document: string) {
++    return new StandoffCatalogue(
+       document,
+       {
+         requireActiveTextBlock: (block) => {
+@@ -196,15 +203,18 @@ export class DocumentWriter {
+           return this.#nextId++;
+         },
+         resolveAnnotationPolicy: (type) => {
+-          const policy = registry.annotation(type);
++          const policy = this.#registry.annotation(type);
+           this.#policies.set(type, policy);
+           return policy;
+         },
+       },
+-      detail,
++      this.#detail,
+     );
++  }
++  /** Expose replay availability and manual-save checkpoints for this owner residency. */
++  #createHistoryPort(): History {
+     const owner = this;
+-    this.history = Object.freeze({
++    return Object.freeze({
+       get oldestUndoableRevision() {
+         owner.assertReadable();
+         return owner.#journal.oldestUndoableRevision;
+@@ -221,12 +231,12 @@ export class DocumentWriter {
+       checkpoint() {
+         owner.assertReadable();
+         const token = owner.#journal.contentToken;
+-        const sequence = ++owner.#captureSequence;
++        const sequence = ++owner.#save.issued;
+         owner.#journal.endTypingGroup();
+         /** Acknowledge this capture under the publication guard. Only a transition of the dirty flag wakes dirty observers. */
+         return () => {
+           owner.assertReadable();
+-          if (sequence <= owner.#confirmedSequence) {
++          if (sequence <= owner.#save.confirmed) {
+             return;
+           }
+           if (owner.#busy) {
+@@ -235,8 +245,8 @@ export class DocumentWriter {
+           owner.#busy = true;
+           try {
+             const wasDirty = owner.#hasUnsavedChanges();
+-            owner.#savedContentToken = token;
+-            owner.#confirmedSequence = sequence;
++            owner.#save.contentToken = token;
++            owner.#save.confirmed = sequence;
+             if (owner.#hasUnsavedChanges() !== wasDirty) {
+               owner.#notifyDirtyStateListeners();
+             }
+@@ -246,7 +256,11 @@ export class DocumentWriter {
+         };
+       },
+     });
+-    this.authority = Object.freeze<DocumentAuthority>({
++  }
++  /** Expose the revision-checked command and query ports shared by every Block under this owner. */
++  #createDocumentAuthority(): DocumentAuthority {
++    const owner = this;
++    return Object.freeze<DocumentAuthority>({
+       get revision() {
+         owner.assertReadable();
+         return owner.#revision;
+@@ -301,9 +315,6 @@ export class DocumentWriter {
+         return this.#meta[field].registerListener(receive, close, fail);
+       },
+     });
+-    this.#detail = detail;
+-    this.#registry = registry;
+-    this.#work = work;
+   }
+   /** Reject a request made through a retained public view after its owner has been disposed. */
+   assertReadable() {
+@@ -314,7 +325,7 @@ export class DocumentWriter {
+   }
+   /** Compare the current content identity with the most recently acknowledged save, including after undo. */
+   #hasUnsavedChanges() {
+-    return this.#journal.contentToken !== this.#savedContentToken;
++    return this.#journal.contentToken !== this.#save.contentToken;
+   }
+   /** Deliver the current revision and dirty bit on a save transition without issuing a content revision. */
+   #notifyDirtyStateListeners() {
+@@ -389,9 +400,7 @@ export class DocumentWriter {
+       target: ref,
+       get publishing() {
+         requireActiveBlock();
+-        return owner.#publishing?.target === ref
+-          ? owner.#publishing
+-          : owner.#participantDeltas?.get(state);
++        return owner.#publication.currentDeltaForBlock(state);
+       },
+       get revision() {
+         requireActiveBlock();
+@@ -430,29 +439,7 @@ export class DocumentWriter {
+       /** Only the current target publication can supply a reversible per-ID detail. Index changed IDs lazily on the first request. */
+       detail: (delta, id) => {
+         requireActiveBlock();
+-        if (
+-          !delta ||
+-          (delta !== this.#publishing && delta !== this.#participantDeltas?.get(state)) ||
+-          delta.target !== ref
+-        ) {
+-          throw Error('outside target publication');
+-        }
+-        this.#changesByPublication ??= new Map();
+-        let changes = this.#changesByPublication.get(delta);
+-        if (!changes) {
+-          changes = new Map(
+-            delta.properties.map((change) => [
+-              'before' in change ? change.before.id : change.after.id,
+-              change,
+-            ]),
+-          );
+-          this.#changesByPublication.set(delta, changes);
+-        }
+-        return state.properties.describePropertyDuringPublication(
+-          id,
+-          delta.splice,
+-          changes.get(id),
+-        );
++        return this.#publication.describePublishedMark(state, delta, id);
+       },
+       boundaries: (at) => {
+         requireActiveBlock();
+@@ -544,7 +531,7 @@ export class DocumentWriter {
+   /** Rebuild cold indexes without recording history or publishing a revision. Graph admission is private. */
+   restoreSemanticProperty(record: StandoffProperty) {
+     if (!this.#semanticAuthoring) throw Error('Semantic authoring disabled');
+-    const edit = this.#catalogue.preparePropertyCreation(record);
++    const edit = this.#catalogue.preparePropertyCreation(record, 'restoration');
+     for (const block of [edit.text!, ...(edit.participants ?? [])]) {
+       block.state.properties.installPropertyChanges(block.properties, undefined, this.#policies);
+     }
+@@ -614,9 +601,7 @@ export class DocumentWriter {
+       if (this.#revision === expected && !this.#installationFault) this.#nextId = nextAvailableId;
+       throw error;
+     } finally {
+-      this.#publishing = undefined;
+-      this.#participantDeltas = undefined;
+-      this.#changesByPublication = undefined;
++      this.#publication.expireBlockDetails();
+       try {
+         this.#journal.releaseDiscardedEntries();
+       } finally {
+@@ -650,7 +635,7 @@ export class DocumentWriter {
+         const destination = truncate.prepareSplitDestination?.(plan?.edit.splice.removed ?? '');
+         const right = destination && this.#byEditor.get(destination);
+         const transfers = prepareSplitSegmentEdits(
+-          this.#catalogue,
++          this.#catalogue.splitPlanning,
+           plan?.edit ?? { state: source, properties: [] },
+           right,
+           truncate.at,
+@@ -720,11 +705,7 @@ export class DocumentWriter {
+       if (!before) {
+         throw Error('unknown local property');
+       }
+-      const binding = this.#catalogue.bindings.get(before.segment)!;
+-      if (
+-        this.#catalogue.headers.get(binding.property)!.owner.kind !== 'block' ||
+-        this.#catalogue.members.get(binding.property)!.size !== 1
+-      )
++      if (!this.#catalogue.permitsLegacyRemoval(before.segment))
+         throw Error('Use identified semantic removal for a shared Property');
+       edit = { state, properties: [{ kind: 'retired', before }] };
+     } else {
+@@ -804,7 +785,7 @@ export class DocumentWriter {
+    * and owner observers. A combined edit first notifies the affected Text Block. */
+   #installAndPublishEdit(
+     edit: Edit,
+-    kind: Command['kind'] | 'move' | 'semantic',
++    kind: CommitKind,
+     prepared?: ReturnType<TextBuffer['prepareTextReplacement']>,
+     origin?: EditOrigin,
+   ) {
+@@ -828,6 +809,23 @@ export class DocumentWriter {
+       if (semantics) edit = { ...edit, semantics };
+     }
+     const revision = baseRevision + 1;
++    this.#installPreparedEdit(edit, kind, revision, prepared, origin);
++    const metadata = Object.freeze({ revision, dirty: this.#hasUnsavedChanges() });
++    this.#publication.publishBlockChanges(edit, baseRevision, metadata);
++    edit.relationship?.notifyRelationshipListeners(revision);
++    this.#publishOwnerChange(metadata, wasDirty);
++  }
++  /** Install the prepared images without callbacks. History, participant revisions and
++   * content identity become coherent before returning. A partial internal failure seals the owner. */
++  #installPreparedEdit(
++    edit: Edit,
++    kind: CommitKind,
++    revision: number,
++    prepared?: PlannedTextEdit['prepared'],
++    origin?: EditOrigin,
++  ) {
++    const { text } = edit;
++    const splice = text?.splice;
+     // No provider or caller callbacks are admitted in this interval. An internal
+     // invariant failure here can follow a canonical write. Seal the owner and report
+     // a fatal condition instead of returning a retryable refusal or publishing a prefix.
+@@ -861,52 +859,13 @@ export class DocumentWriter {
+       );
+       throw this.#installationFault;
+     }
++  }
++  /** Publish the coherent revision to owner observers last. A dirty observer
++   * receives only transitions, including replay across a manual save checkpoint. */
++  #publishOwnerChange(metadata: OwnerState, wasDirty: boolean) {
+     const countListenerFailure = () => {
+       this.#work.listenerFailures++;
+     };
+-    const metadata = Object.freeze({ revision, dirty: this.#hasUnsavedChanges() });
+-    /** Capture this target's immutable publication before any observer may request another target's detail. */
+-    const makeDelta = (block: BlockEdit): Delta => {
+-      const { state, properties, splice, headers } = block;
+-      this.#work.changedSegments += properties.length;
+-      if (!Object.isFrozen(properties)) {
+-        for (const change of properties) Object.freeze(change);
+-        Object.freeze(properties);
+-      }
+-      return Object.freeze({
+-        target: state.ref,
+-        baseRevision,
+-        revision,
+-        dirty: metadata.dirty,
+-        splice: splice && Object.freeze(splice),
+-        properties,
+-        ...(headers && { headers: Object.freeze(headers) }),
+-      });
+-    };
+-    const notifyBlock = (state: TextState, delta: Delta) => {
+-      this.#detail.eligibleBlockListeners += state.listeners.size;
+-      state.listeners.notifyEligibleListeners(
+-        delta,
+-        () => {
+-          this.#work.deliveries++;
+-        },
+-        countListenerFailure,
+-      );
+-    };
+-    if (text) {
+-      this.#publishing = makeDelta(text);
+-      if (edit.participants?.length) {
+-        this.#participantDeltas = new Map();
+-        for (const block of edit.participants) {
+-          if (block.state.lifetime === 'active')
+-            this.#participantDeltas.set(block.state, makeDelta(block));
+-        }
+-      }
+-      notifyBlock(text.state, this.#publishing);
+-      if (this.#participantDeltas)
+-        for (const [state, delta] of this.#participantDeltas) notifyBlock(state, delta);
+-    }
+-    edit.relationship?.notifyRelationshipListeners(revision);
+     this.#detail.eligibleOwnerListeners += this.#meta.revision.size;
+     this.#meta.revision.notifyEligibleListeners(
+       metadata,
+diff --git a/metamorphosis/chrysalis-i/core/semantic-split.ts b/metamorphosis/chrysalis-i/core/semantic-split.ts
+index 83e5bdb0..f1068e97 100644
+--- a/metamorphosis/chrysalis-i/core/semantic-split.ts
++++ b/metamorphosis/chrysalis-i/core/semantic-split.ts
+@@ -10,7 +10,7 @@
+  */
+ import type { PropertyChange } from '../sdk.ts';
+ import type { BlockEdit, Edit, TextState } from './document-edit.ts';
+-import type { SemanticPatch, StandoffCatalogue } from './standoff.ts';
++import type { SemanticPatch, SplitPlanning } from './standoff.ts';
+ 
+ /** Prepare both Block-local deltas for splitting at a checked gap in left.state.
+  * Visit suffix hits and points at EOF, retaining left-side splice exceptions
+@@ -18,7 +18,7 @@ import type { SemanticPatch, StandoffCatalogue } from './standoff.ts';
+  * Block-owned segment that would leave its owner before any installation.
+  * Undefined means this split has no semantic transfer. */
+ export function prepareSplitSegmentEdits(
+-  catalogue: StandoffCatalogue,
++  catalogue: SplitPlanning,
+   left: BlockEdit,
+   right: TextState | undefined,
+   cut: number,
+@@ -44,19 +44,14 @@ export function prepareSplitSegmentEdits(
+   const semantics: SemanticPatch = { headers: [], bindings: [] };
+   let nextOrder = catalogue.nextOrder;
+   for (const before of moving) {
+-    const binding = catalogue.bindings.get(before.segment)!;
+-    const header = catalogue.headers.get(binding.property)!;
+-    if (header.owner.kind === 'block')
+-      throw Error('Split would move an annotated range outside its owning Block');
+-
++    const binding = catalogue.requireTransferableBinding(before.segment);
+     const crossing = before.start < cut;
+     let destinationBinding = { ...binding, block: right.ref.id };
+     if (crossing) {
+       // Keep the left segment and append a newly authored right extent to
+       // the same Property. Existing siblings keep their order and identities.
+       if (!Number.isSafeInteger(nextOrder)) throw Error('Segment order exhausted');
+-      const id = catalogue.host.allocateSemanticId();
+-      destinationBinding = { ...destinationBinding, key: -id, id, order: nextOrder++ };
++      destinationBinding = catalogue.prepareAdditionalBinding(binding, right.ref.id, nextOrder++);
+       const after = Object.freeze({ ...before, end: cut });
+       sourceChanges.set(binding.id, { kind: 'reanchored', before, after, boundary: 'both' });
+       semantics.bindings.push({ after: destinationBinding });
+diff --git a/metamorphosis/chrysalis-i/core/standoff.ts b/metamorphosis/chrysalis-i/core/standoff.ts
+index 1ba5bcbd..b2ac17a3 100644
+--- a/metamorphosis/chrysalis-i/core/standoff.ts
++++ b/metamorphosis/chrysalis-i/core/standoff.ts
+@@ -50,15 +50,35 @@ export function retainedHeaderUnits(header?: StandoffHeader): number {
+ /** Identity and authored placement of an extent. Its authoritative coordinates remain in Properties. */
+ export interface SegmentBinding {
+   /** Header handle in this Document's Property namespace. */
+-  property: number;
++  readonly property: number;
+   /** Stable segment handle used in semantic commands. */
+-  id: number;
++  readonly id: number;
+   /** Key of its local Mark, preserved for existing Editor consumers. */
+-  key: number;
++  readonly key: number;
+   /** Target within the writer's Document. */
+-  block: string;
++  readonly block: string;
+   /** Authored segment order, independent of current scalar position. */
+-  order: number;
++  readonly order: number;
++  /** Cold position in this Property's segment array. Only equal ranks consult it.
++   * Existing extents retain this position when they transfer between Blocks. */
++  readonly sourceIndex?: number;
++}
++/** Allocate an address in the legacy Editor's per-Block Mark index. The initially
++ * admitted extent can be found by its header handle. Other extents use the
++ * disjoint negative segment namespace. Semantic clients use explicit IDs. */
++function localMarkKey(segment: number, initialHeader?: number): number {
++  return initialHeader ?? -segment;
++}
++
++/** Read and stage a single affected extent during structural admission. These
++ * operations expose no live index or installation capability to the planner. */
++export interface SplitPlanning {
++  /** First unused authored rank at the start of this admission. */
++  readonly nextOrder: number;
++  /** Read a transferable extent. Refuse if the split would violate Block ownership. */
++  requireTransferableBinding(id: number): Readonly<SegmentBinding>;
++  /** Stage a fresh extent for the right half of a crossing Document-owned segment. */
++  prepareAdditionalBinding(source: SegmentBinding, block: string, order: number): SegmentBinding;
+ }
+ interface Images<T> {
+   /** Installed value before commit, absent on creation. */
+@@ -125,8 +145,6 @@ function captureMetadata(meta: unknown): StandoffHeader['meta'] {
+     throw Error('Expected metadata object');
+   return captureSemanticValue(meta) as StandoffHeader['meta'];
+ }
+-const authoredOrder = (a: { order: number; id: number }, b: { order: number; id: number }) =>
+-  a.order - b.order || a.id - b.id;
+ 
+ /** Expose current Block scalar gaps as a tagged anchor, including intentional points at EOF. */
+ export function anchorFromMark(mark: Mark): StandoffAnchor {
+@@ -216,38 +234,66 @@ export class StandoffCatalogue {
+   /** Stable owner of transaction authority. Headers declare their own semantic owner. */
+   readonly document: string;
+   /** Writer services borrowed for preparation and indexed reads. */
+-  readonly host: CatalogueHost;
++  readonly #host: CatalogueHost;
+   /** Sole header by Property handle. Header changes replace this immutable value. */
+-  readonly headers = new Map<number, StandoffHeader>();
++  readonly #headers = new Map<number, StandoffHeader>();
+   /** Segment-to-header and current target lookup. */
+-  readonly bindings = new Map<number, SegmentBinding>();
++  readonly #bindings = new Map<number, SegmentBinding>();
+   /** Segment handles per header, retained independently of endpoints. */
+-  readonly members = new Map<number, Set<number>>();
++  readonly #members = new Map<number, Set<number>>();
+   /** Property handles by registered type, updated with header changes. */
+-  readonly byType = new Map<string, Set<number>>();
++  readonly #byType = new Map<string, Set<number>>();
+   /** Document-owned headers need one delivery per distinct target even when thousands of their
+    * segments share a Block. Counts remove the target at its last departure. A Block-owned header
+    * already identifies its only target; allocating this index for it would duplicate that fact. */
+   #documentTargets = new Map<number, Map<string, number>>();
++  /** Cold array position of each restored immutable header. Only ties consult this map.
++   * History retains the same images on undo and redo. Retired images can be collected. */
++  readonly #headerSourceIndexes = new WeakMap<StandoffHeader, number>();
+   /** High-water mark for authored order, preserved across removal and replay. */
+   #nextOrder = 0;
+-  get nextOrder() {
+-    return this.#nextOrder;
++  /** Only the writer installs semantic changes. The structural planner borrows this limited port. */
++  readonly splitPlanning: SplitPlanning;
++
++  /** Legacy local removal represents a whole Property only for one Block-owned extent. */
++  permitsLegacyRemoval(segment: number): boolean {
++    const binding = this.#bindings.get(segment);
++    return (
++      !!binding &&
++      this.#headers.get(binding.property)?.owner.kind === 'block' &&
++      this.#members.get(binding.property)?.size === 1
++    );
+   }
+   /** Borrowed runtime counters. Inventory and joined hits have distinct charges so local work is measurable. */
+   #diagnostics: Diagnostics;
+   constructor(document: string, host: CatalogueHost, diagnostics: Diagnostics) {
+     this.document = document;
+-    this.host = host;
++    this.#host = host;
++    const catalogue = this;
++    this.splitPlanning = Object.freeze<SplitPlanning>({
++      get nextOrder() {
++        return catalogue.#nextOrder;
++      },
++      requireTransferableBinding(id) {
++        const binding = catalogue.#bindings.get(id)!;
++        if (catalogue.#headers.get(binding.property)!.owner.kind === 'block')
++          throw Error('Split would move an annotated range outside its owning Block');
++        return binding;
++      },
++      prepareAdditionalBinding(source, block, order) {
++        const id = host.allocateSemanticId();
++        return { ...source, block, id, key: localMarkKey(id), order };
++      },
++    });
+     this.#diagnostics = diagnostics;
+   }
+ 
+   /** Resolve a local hit without reading sibling extents. Both returned values survive later mutation. */
+   resolveSegmentHit(mark: Mark): SegmentHit {
+     this.#diagnostics.semanticHits++;
+-    const binding = this.bindings.get(mark.segment)!;
++    const binding = this.#bindings.get(mark.segment)!;
+     return {
+-      header: this.headers.get(binding.property)!,
++      header: this.#headers.get(binding.property)!,
+       segment: {
+         id: binding.id,
+         block: binding.block,
+@@ -259,48 +305,66 @@ export class StandoffCatalogue {
+   /** Resolve one stable Segment ID and its header using its current Block-local mark key.
+    * A retired segment or replay-retained Block is absent from the active semantic view. */
+   resolveActiveSegment(id: number): SegmentHit | undefined {
+-    const binding = this.bindings.get(id);
+-    if (!binding || !this.host.isTextBlockActive(binding.block)) return;
+-    const mark = this.host
++    const binding = this.#bindings.get(id);
++    if (!binding || !this.#host.isTextBlockActive(binding.block)) return;
++    const mark = this.#host
+       .requireActiveTextBlock(binding.block)
+       .properties.snapshotPropertyById(binding.key)!;
+     return this.resolveSegmentHit(mark);
+   }
++  /** Compare two active headers by authored rank, breaking ties by their original sequence
++   * in this Document. Legacy local marks are admitted first and have unique ranks among
++   * themselves. A later authored header always receives a new rank. */
++  #comparePropertyOrder = (left: StandoffHeader, right: StandoffHeader) => {
++    if (left.id === right.id) return 0;
++    return (
++      left.order - right.order ||
++      (this.#headerSourceIndexes.get(this.#headers.get(left.id)!) ?? -1) -
++        (this.#headerSourceIndexes.get(this.#headers.get(right.id)!) ?? -1)
++    );
++  };
++  /** Compare sibling extents by rank and original position in their Property. Rebinding
++   * an anchor can change Block or traversal order while its authored precedence endures. */
++  #compareSegmentOrder = (left: StandoffSegment, right: StandoffSegment) =>
++    left.order - right.order ||
++    (this.#bindings.get(left.id)!.sourceIndex ?? 0) -
++      (this.#bindings.get(right.id)!.sourceIndex ?? 0);
++
+   /** Return only the active immutable headers registered under this key. Does no anchor lookups. */
+   listHeadersOfType(type: string) {
+     const headers: StandoffHeader[] = [];
+-    for (const id of this.byType.get(type) ?? []) {
+-      const header = this.headers.get(id)!;
+-      if (header.owner.kind === 'document' || this.host.isTextBlockActive(header.owner.block))
++    for (const id of this.#byType.get(type) ?? []) {
++      const header = this.#headers.get(id)!;
++      if (header.owner.kind === 'document' || this.#host.isTextBlockActive(header.owner.block))
+         headers.push(header);
+     }
+-    return headers.sort(authoredOrder);
++    return headers.sort(this.#comparePropertyOrder);
+   }
+   /** Materialise one complete Property for explicit semantic inspection or manual capture. */
+   property(id: number): StandoffProperty | undefined {
+-    const header = this.headers.get(id);
++    const header = this.#headers.get(id);
+     if (
+       !header ||
+-      (header.owner.kind === 'block' && !this.host.isTextBlockActive(header.owner.block))
++      (header.owner.kind === 'block' && !this.#host.isTextBlockActive(header.owner.block))
+     )
+       return;
+     const segments: StandoffSegment[] = [];
+-    for (const member of this.members.get(id)!) {
+-      const link = this.bindings.get(member)!;
+-      const mark = this.host
++    for (const member of this.#members.get(id)!) {
++      const link = this.#bindings.get(member)!;
++      const mark = this.#host
+         .requireActiveTextBlock(link.block)
+         .properties.snapshotPropertyById(link.key)!;
+       segments.push(this.resolveSegmentHit(mark).segment);
+     }
+-    return { ...header, segments: segments.sort(authoredOrder) };
++    return { ...header, segments: segments.sort(this.#compareSegmentOrder) };
+   }
+   /** Enumerate active headers and current anchors for manual capture, optionally using the type index. */
+   properties(type?: string) {
+     this.#diagnostics.semanticInventories++;
+-    const ids = type === undefined ? this.headers.keys() : (this.byType.get(type) ?? []);
++    const ids = type === undefined ? this.#headers.keys() : (this.#byType.get(type) ?? []);
+     return Array.from(ids, (id) => this.property(id))
+       .filter((p): p is StandoffProperty => !!p)
+-      .sort(authoredOrder);
++      .sort(this.#comparePropertyOrder);
+   }
+   /** Read only the target Block and its indexed hits. Half-open range queries exclude a point
+    * at the end; an exact position query includes all points at that gap, including EOF. */
+@@ -308,7 +372,7 @@ export class StandoffCatalogue {
+     // A getter on a caller-supplied interval may release this owner. Finish capturing it
+     // before resolving the active target for the final read.
+     const query = captureSegmentQuery(supplied);
+-    const { properties, buffer } = this.host.requireActiveTextBlock(block);
++    const { properties, buffer } = this.#host.requireActiveTextBlock(block);
+     let marks: Mark[];
+     switch (query.kind) {
+       case 'block':
+@@ -343,7 +407,11 @@ export class StandoffCatalogue {
+     }
+     return marks
+       .map((mark) => this.resolveSegmentHit(mark))
+-      .sort((a, b) => authoredOrder(a.header, b.header) || authoredOrder(a.segment, b.segment));
++      .sort(
++        (a, b) =>
++          this.#comparePropertyOrder(a.header, b.header) ||
++          this.#compareSegmentOrder(a.segment, b.segment),
++      );
+   }
+   /** Install both directions of membership together. Coordinates install under the same writer guard.
+    * Every index is coherent before the first observer; no user callbacks run here. */
+@@ -355,25 +423,25 @@ export class StandoffCatalogue {
+     }
+     for (const { before, after } of patch.bindings) {
+       if (before) {
+-        this.bindings.delete(before.id);
++        this.#bindings.delete(before.id);
+         const counts = this.#documentTargets.get(before.property);
+         if (counts) {
+           const remaining = counts.get(before.block)! - 1;
+           if (remaining) counts.set(before.block, remaining);
+           else counts.delete(before.block);
+         }
+-        const group = this.members.get(before.property)!;
++        const group = this.#members.get(before.property)!;
+         group.delete(before.id);
+-        if (!group.size) this.members.delete(before.property);
++        if (!group.size) this.#members.delete(before.property);
+       }
+       if (after) {
+-        this.bindings.set(after.id, after);
++        this.#bindings.set(after.id, Object.freeze(after));
+         const counts = this.#documentTargets.get(after.property);
+         if (counts) counts.set(after.block, (counts.get(after.block) ?? 0) + 1);
+-        let group = this.members.get(after.property);
++        let group = this.#members.get(after.property);
+         if (!group) {
+           group = new Set();
+-          this.members.set(after.property, group);
++          this.#members.set(after.property, group);
+         }
+         group.add(after.id);
+         this.#nextOrder = Math.max(this.#nextOrder, after.order + 1);
+@@ -381,18 +449,18 @@ export class StandoffCatalogue {
+     }
+     for (const { before, after } of patch.headers) {
+       if (before && !after) {
+-        this.headers.delete(before.id);
++        this.#headers.delete(before.id);
+         this.#documentTargets.delete(before.id);
+-        const ids = this.byType.get(before.type)!;
++        const ids = this.#byType.get(before.type)!;
+         ids.delete(before.id);
+-        if (!ids.size) this.byType.delete(before.type);
++        if (!ids.size) this.#byType.delete(before.type);
+       }
+       if (after) {
+-        this.headers.set(after.id, after);
+-        let ids = this.byType.get(after.type);
++        this.#headers.set(after.id, after);
++        let ids = this.#byType.get(after.type);
+         if (!ids) {
+           ids = new Set();
+-          this.byType.set(after.type, ids);
++          this.#byType.set(after.type, ids);
+         }
+         ids.add(after.id);
+         this.#nextOrder = Math.max(this.#nextOrder, after.order + 1);
+@@ -429,12 +497,12 @@ export class StandoffCatalogue {
+           after: { id: mark.segment, property: mark.id, key: mark.id, block, order: 0 },
+         });
+       } else {
+-        const binding = this.bindings.get(change.before.segment)!;
++        const binding = this.#bindings.get(change.before.segment)!;
+         patch.bindings.push({ before: binding });
+         const count = (retiring.get(binding.property) ?? 0) + 1;
+         retiring.set(binding.property, count);
+-        if (count === this.members.get(binding.property)!.size) {
+-          const header = this.headers.get(binding.property)!;
++        if (count === this.#members.get(binding.property)!.size) {
++          const header = this.#headers.get(binding.property)!;
+           this.requireFinalSegmentRemovalPolicy(header);
+           patch.headers.push({ before: header });
+         }
+@@ -444,16 +512,19 @@ export class StandoffCatalogue {
+   }
+   /** Refuse automatic or explicit segment retirement when policy requires a surviving anchor. */
+   requireFinalSegmentRemovalPolicy(header: StandoffHeader) {
+-    if (this.host.resolveAnnotationPolicy(header.type).finalSegment === 'refuseRemoval')
++    if (this.#host.resolveAnnotationPolicy(header.type).finalSegment === 'refuseRemoval')
+       throw Error('Final segment is required by its policy');
+   }
+   /** Plan both fresh authoring and cold reconstruction through the same scope, schema and coordinate checks. */
+-  preparePropertyCreation(record: StandoffProperty): Edit {
++  preparePropertyCreation(
++    record: StandoffProperty,
++    source: 'authoring' | 'restoration' = 'authoring',
++  ): Edit {
+     const { id, type, order, document } = record;
+-    if (document !== this.document || !Number.isSafeInteger(id) || id < 1 || this.headers.has(id))
++    if (document !== this.document || !Number.isSafeInteger(id) || id < 1 || this.#headers.has(id))
+       throw Error('Invalid Property identity');
+     if (!Number.isSafeInteger(order) || order < 0) throw Error('Invalid Property order');
+-    const policy = this.host.resolveAnnotationPolicy(type);
++    const policy = this.#host.resolveAnnotationPolicy(type);
+     const supplied = record.owner;
+     const owner =
+       supplied.kind === 'block'
+@@ -461,7 +532,7 @@ export class StandoffCatalogue {
+         : { kind: supplied.kind };
+     if (Object.keys(supplied).some((key) => !Object.hasOwn(owner, key)))
+       throw Error('Invalid Property owner fields');
+-    if (owner.kind === 'block') this.host.requireActiveTextBlock(owner.block);
++    if (owner.kind === 'block') this.#host.requireActiveTextBlock(owner.block);
+     else if (owner.kind !== 'document') throw Error('Invalid Property owner');
+     const header: StandoffHeader = captureHeaderForHistory({
+       id,
+@@ -472,20 +543,21 @@ export class StandoffCatalogue {
+       value: captureSemanticValue(record.value),
+       meta: captureMetadata(record.meta),
+     });
++    if (source === 'restoration') this.#headerSourceIndexes.set(header, this.#headers.size);
+     requireAdmittedPropertyValue(policy, header.value);
+     const plan = new SemanticPlan();
+     plan.patch.headers.push({ after: header });
+     const seen = new Set<number>();
+     for (const segment of record.segments) {
+       const { id, block, order, anchor } = segment;
+-      if (!Number.isSafeInteger(id) || id < 1 || seen.has(id) || this.bindings.has(id))
++      if (!Number.isSafeInteger(id) || id < 1 || seen.has(id) || this.#bindings.has(id))
+         throw Error('Invalid segment identity');
+       if (!Number.isSafeInteger(order) || order < 0) throw Error('Invalid segment order');
+       // Preserve the historical mark lookup for the first extent. Other extents need distinct local keys.
+       // Negative keys address additional extents in the existing numeric Mark index. Durable
+       // Property and Segment IDs stay positive, including at the maximum safe wire handle.
+-      const key = seen.size ? -id : header.id;
+-      const binding = { id, property: header.id, key, order, block };
++      const key = localMarkKey(id, seen.size ? undefined : header.id);
++      const binding = { id, property: header.id, key, order, block, sourceIndex: seen.size };
+       this.#prepareSegmentCreation(plan, header, binding, anchor, policy);
+       seen.add(id);
+     }
+@@ -497,9 +569,9 @@ export class StandoffCatalogue {
+     header: StandoffHeader,
+     binding: SegmentBinding,
+     anchor: StandoffAnchor,
+-    policy = this.host.resolveAnnotationPolicy(header.type),
++    policy = this.#host.resolveAnnotationPolicy(header.type),
+   ) {
+-    const state = this.host.requireActiveTextBlock(binding.block);
++    const state = this.#host.requireActiveTextBlock(binding.block);
+     const after = prepareLocalMark(header, binding, anchor, state, policy);
+     plan.patch.bindings.push({ after: binding });
+     plan.getOrAddBlockParticipant(state).properties.push({ kind: 'created', after });
+@@ -508,10 +580,10 @@ export class StandoffCatalogue {
+    * Failure leaves the header table, Block indexes, revision and history unchanged. */
+   prepareSemanticCommand(command: SemanticCommand) {
+     if (command.kind === 'createProperty') {
+-      const property = this.host.allocateSemanticId();
++      const property = this.#host.allocateSemanticId();
+       const segments = command.segments.map((placement, index) => ({
+         ...placement,
+-        id: index ? this.host.allocateSemanticId() : property,
++        id: index ? this.#host.allocateSemanticId() : property,
+         order: index,
+       }));
+       const edit = this.preparePropertyCreation({
+@@ -527,7 +599,7 @@ export class StandoffCatalogue {
+       return { property, edit, changed: true };
+     }
+     const property = command.property;
+-    const header = this.headers.get(property);
++    const header = this.#headers.get(property);
+     if (!header) throw Error('Unknown Property');
+     const plan = new SemanticPlan();
+     let changed = true;
+@@ -538,42 +610,43 @@ export class StandoffCatalogue {
+       const value =
+         suppliedValue === undefined ? header.value : captureSemanticValue(suppliedValue);
+       if (suppliedValue !== undefined) {
+-        requireAdmittedPropertyValue(this.host.resolveAnnotationPolicy(header.type), value);
++        requireAdmittedPropertyValue(this.#host.resolveAnnotationPolicy(header.type), value);
+       }
+       const meta = suppliedMeta === undefined ? header.meta : captureMetadata(suppliedMeta);
+       changed =
+         !equalSemanticValues(value, header.value) || !equalSemanticValues(meta, header.meta);
+-      if (changed)
+-        plan.patch.headers.push({
+-          before: header,
+-          after: captureHeaderForHistory({ ...header, value, meta }),
+-        });
++      if (changed) {
++        const after = captureHeaderForHistory({ ...header, value, meta });
++        const sourceIndex = this.#headerSourceIndexes.get(header);
++        if (sourceIndex !== undefined) this.#headerSourceIndexes.set(after, sourceIndex);
++        plan.patch.headers.push({ before: header, after });
++      }
+       const targets =
+         header.owner.kind === 'block'
+           ? [header.owner.block]
+           : this.#documentTargets.get(property)!.keys();
+       for (const block of targets) {
+-        const state = this.host.requireActiveTextBlock(block);
++        const state = this.#host.requireActiveTextBlock(block);
+         plan.getOrAddBlockParticipant(state).headers = [property];
+       }
+     } else if (command.kind === 'addSegment') {
+       if (!Number.isSafeInteger(this.#nextOrder)) throw Error('Segment order exhausted');
+-      const id = this.host.allocateSemanticId();
++      const id = this.#host.allocateSemanticId();
+       this.#prepareSegmentCreation(
+         plan,
+         header,
+-        { id, property, key: -id, block: command.block, order: this.#nextOrder },
++        { id, property, key: localMarkKey(id), block: command.block, order: this.#nextOrder },
+         command.anchor,
+       );
+     } else if (command.kind === 'removeProperty') {
+       plan.patch.headers.push({ before: header });
+-      for (const id of this.members.get(property)!)
+-        this.#prepareSegmentRemoval(plan, this.bindings.get(id)!);
++      for (const id of this.#members.get(property)!)
++        this.#prepareSegmentRemoval(plan, this.#bindings.get(id)!);
+     } else if (command.kind === 'setAnchor' || command.kind === 'removeSegment') {
+-      const binding = this.bindings.get(command.segment);
++      const binding = this.#bindings.get(command.segment);
+       if (!binding || binding.property !== property) throw Error('Unknown segment of Property');
+       if (command.kind === 'removeSegment') {
+-        if (this.members.get(property)!.size === 1) {
++        if (this.#members.get(property)!.size === 1) {
+           this.requireFinalSegmentRemovalPolicy(header);
+           plan.patch.headers.push({ before: header });
+         }
+@@ -586,7 +659,7 @@ export class StandoffCatalogue {
+   }
+   /** Capture the current scalar preimage and binding before removing this segment from its Block. */
+   #prepareSegmentRemoval(plan: SemanticPlan, binding: SegmentBinding) {
+-    const state = this.host.requireActiveTextBlock(binding.block);
++    const state = this.#host.requireActiveTextBlock(binding.block);
+     const before = state.properties.snapshotPropertyById(binding.key)!;
+     plan.getOrAddBlockParticipant(state).properties.push({ kind: 'retired', before });
+     plan.patch.bindings.push({ before: binding });
+@@ -600,8 +673,8 @@ export class StandoffCatalogue {
+     placement: SegmentPlacement,
+   ) {
+     const next = { ...binding, block: placement.block };
+-    const state = this.host.requireActiveTextBlock(next.block);
+-    const policy = this.host.resolveAnnotationPolicy(header.type);
++    const state = this.#host.requireActiveTextBlock(next.block);
++    const policy = this.#host.resolveAnnotationPolicy(header.type);
+     const after = prepareLocalMark(header, next, placement.anchor, state, policy);
+     if (next.block === binding.block) {
+       const before = state.properties.snapshotPropertyById(binding.key)!;
+@@ -624,24 +697,24 @@ export class StandoffCatalogue {
+   discardRetiredBlockBindings(state: TextState) {
+     const patch: SemanticPatch = { headers: [], bindings: [] };
+     for (const id of state.properties.segmentIdsForRetirement()) {
+-      const binding = this.bindings.get(id);
++      const binding = this.#bindings.get(id);
+       if (!binding) continue;
+       patch.bindings.push({ before: binding });
+     }
+     this.installSemanticPatch(patch);
+     for (const { before } of patch.bindings) {
+-      if (!this.members.has(before!.property)) {
+-        const header = this.headers.get(before!.property);
++      if (!this.#members.has(before!.property)) {
++        const header = this.#headers.get(before!.property);
+         if (header) this.installSemanticPatch({ headers: [{ before: header }], bindings: [] });
+       }
+     }
+   }
+   /** Release all authored indexes when the containing owner is terminally closed. */
+   dispose() {
+-    this.headers.clear();
+-    this.bindings.clear();
+-    this.members.clear();
+-    this.byType.clear();
++    this.#headers.clear();
++    this.#bindings.clear();
++    this.#members.clear();
++    this.#byType.clear();
+     this.#documentTargets.clear();
+   }
+ }
+diff --git a/metamorphosis/chrysalis-i/sdk/standoff.ts b/metamorphosis/chrysalis-i/sdk/standoff.ts
+index 909cdd16..c2919beb 100644
+--- a/metamorphosis/chrysalis-i/sdk/standoff.ts
++++ b/metamorphosis/chrysalis-i/sdk/standoff.ts
+@@ -39,7 +39,8 @@ export interface StandoffSegment<Identity extends string | number = number> {
+   readonly id: Identity;
+   /** Current target's local Block ID in this Document. */
+   readonly block: string;
+-  /** Authored ordering key within this Property, independent of position. */
++  /** Authored rank within this Property. Equal ranks retain their relative order in the
++   * admitted segment array across mutation, replay, capture and reconstruction. */
+   readonly order: number;
+   /** Numeric snapshot valid at the revision read. */
+   readonly anchor: StandoffAnchor;
+@@ -57,7 +58,8 @@ export interface StandoffHeader<Identity extends string | number = number> {
+   readonly value: JsonValue;
+   /** Detached authored metadata, shared by all segments. */
+   readonly meta: Readonly<Record<string, JsonValue>>;
+-  /** Authored order independent of traversal and numerical endpoints. */
++  /** Authored Property rank in its Document. Equal ranks preserve their relative order in
++   * the admitted Property array. Session handles have no ordering meaning. */
+   readonly order: number;
+ }
+ export interface StandoffProperty extends StandoffHeader {
+diff --git a/metamorphosis/chrysalis-i/test/independent-block-retrieval.test.mjs b/metamorphosis/chrysalis-i/test/independent-block-retrieval.test.mjs
+index c409ba91..39a82cf7 100644
+--- a/metamorphosis/chrysalis-i/test/independent-block-retrieval.test.mjs
++++ b/metamorphosis/chrysalis-i/test/independent-block-retrieval.test.mjs
+@@ -259,6 +259,22 @@ test('cold reader refuses missing, misaddressed, corrupt and mixed-edition pages
+   }
+   const a = await buildEdition();
+   const b = await buildEdition();
++  // The former index stored session handles in the two tie columns. It lacks the
++  // original array positions and must be rebuilt from the authored edition.
++  await assert.rejects(
++    retrieveAnnotatedBlock(
++      {
++        async read(key) {
++          const row = JSON.parse(a.get(key));
++          assert.equal(JSON.parse(key)[1], 'block');
++          delete row.data.orderFormat;
++          return JSON.stringify(row);
++        },
++      },
++      ref,
++    ),
++    /Rebuild the saved Block index for authored order/,
++  );
+   // Both builds use the same Document revision; comparing just that number would admit mixing.
+   function readWithPage(replace) {
+     return retrieveAnnotatedBlock(
+@@ -381,10 +397,10 @@ test('equal authored ranks have the same header and segment order after live or
+     ref,
+   );
+   assert.deepEqual(live, [
+-    ['p2', 's4'],
+-    ['p2', 's6'],
+-    ['p99', 's3'],
+     ['p99', 's8'],
++    ['p99', 's3'],
++    ['p2', 's6'],
++    ['p2', 's4'],
+   ]);
+   assert.deepEqual(
+     result.segments.map(({ header, segment }) => [header.id, segment.id]),
+diff --git a/metamorphosis/chrysalis-i/test/standoff-persistence.test.mjs b/metamorphosis/chrysalis-i/test/standoff-persistence.test.mjs
+index 5344dba2..5117e6a6 100644
+--- a/metamorphosis/chrysalis-i/test/standoff-persistence.test.mjs
++++ b/metamorphosis/chrysalis-i/test/standoff-persistence.test.mjs
+@@ -485,3 +485,176 @@ test('a discontinuous saved header at the numeric limit recovers all admitted se
+   assert.deepEqual(JSON.parse(resident.wire.capture().bytes).standoff, file.standoff);
+   resident.runtime.dispose();
+ });
++
++test('a local Mark key cannot alias a different Property sharing its segment handle during transfer or reopen', () => {
++  const file = makeEdition();
++  // Header p91 and segment s91 deliberately share a number, target and point gap.
++  file.standoff[0].id = 'p91';
++  const resident = reopenFile(file);
++  const editor = resident.runtime.editor(resident.first);
++  const { authority } = resident;
++  const { semantics } = authority;
++  const first = semantics.property(52).segments[0].id;
++  const anchor = { kind: 'point', at: 4, affinity: 'before' };
++  semantics.dispatch(
++    { kind: 'setAnchor', property: 52, segment: 91, block: 'text', anchor },
++    authority.revision,
++  );
++
++  // Resolve identity through each SDK, never by comparing the two numeric namespaces.
++  function inspectLocalKeys(editor, semantics) {
++    const marks = editor.marks();
++    assert.equal(new Set(marks.map((mark) => mark.id)).size, marks.length);
++    for (const mark of marks) assert.equal(editor.mark(mark.id).segment, mark.segment);
++    assert.deepEqual(semantics.segment(91).segment.anchor, anchor);
++    assert.equal(semantics.segment(91).header.id, 52);
++    assert.equal(semantics.property(91).type, types.blue);
++    return marks.find((mark) => mark.segment === 91).id;
++  }
++  const key = inspectLocalKeys(editor, semantics);
++  assert.throws(
++    () => editor.dispatch({ kind: 'remove', id: key }, authority.revision),
++    /identified semantic removal/,
++  );
++  semantics.dispatch({ kind: 'removeSegment', property: 52, segment: first }, authority.revision);
++  assert.equal(inspectLocalKeys(editor, semantics), key);
++  authority.replay('undo', authority.revision);
++  assert.equal(inspectLocalKeys(editor, semantics), key);
++  authority.replay('redo', authority.revision);
++  assert.equal(inspectLocalKeys(editor, semantics), key);
++  const saved = JSON.parse(resident.wire.capture().bytes);
++  resident.runtime.dispose();
++
++  // Reacquire local keys after reconstruction. Only the explicitly identified records
++  // survive this boundary, even when a former additional extent is now the first one.
++  const reopened = reopenFile(saved);
++  inspectLocalKeys(reopened.runtime.editor(reopened.first), reopened.authority.semantics);
++  reopened.runtime.dispose();
++});
++
++/** Admit coincident ranks in deliberately unsorted arrays. Values and scalar end gaps name
++ * the hits independently of both the cold codec and the session's numeric handles. */
++function equalRankEdition() {
++  const file = newDocument('tied-order', 'abcdef');
++  file.schema = 2;
++  function segment(id, order, end) {
++    return { id, order, block: 'text', anchor: { kind: 'range', start: 0, end } };
++  }
++  function property(id, order, segments) {
++    return {
++      id,
++      order,
++      value: id,
++      segments,
++      meta: {},
++      type: types.red,
++      owner: { kind: 'document' },
++      foreign: { id },
++    };
++  }
++  file.standoff = [
++    property('alpha', 1, [segment('first', 1, 1), segment('early', 0, 2), segment('s2', 1, 3)]),
++    property('beta', 0, [segment('beta-only', 0, 4)]),
++    property('p2', 1, [segment('p2-only', 0, 5)]),
++  ];
++  return file;
++}
++
++test('authored Property and Segment ties survive changing runtime handles and repeated captures', async () => {
++  let file = equalRankEdition();
++  const expectedHeaders = ['beta', 'alpha', 'p2'];
++  const expectedSegments = ['beta-only', 'early', 'first', 's2', 'p2-only'];
++  const expectedHits = [
++    ['beta', 4],
++    ['alpha', 2],
++    ['alpha', 1],
++    ['alpha', 3],
++    ['p2', 5],
++  ];
++  const registry = createRegistry();
++  installFoundation(registry);
++  const allocations = [];
++  for (let cycle = 0; cycle < 4; cycle++) {
++    const resident = reopenFile(file);
++    try {
++      const { semantics } = resident.authority;
++      const headers = semantics.headers(types.red);
++      const alpha = headers.find((header) => header.value === 'alpha');
++      allocations.push([
++        alpha.id,
++        semantics.property(alpha.id).segments.find((s) => s.anchor.end === 1).id,
++      ]);
++      const live = semantics.query('text', { kind: 'block' });
++      assert.deepEqual(
++        {
++          headers: headers.map((h) => h.value),
++          segments: semantics.property(alpha.id).segments.map((s) => s.anchor.end),
++          hits: live.map(({ header, segment }) => [header.value, segment.anchor.end]),
++        },
++        { headers: expectedHeaders, segments: [2, 1, 3], hits: expectedHits },
++        'live cycle ' + cycle,
++      );
++
++      const rows = new Map();
++      await indexSavedTextBlocks(JSON.stringify(file), registry, {
++        write: async (key, bytes) => rows.set(key, bytes),
++      });
++      for (const options of [undefined, { interval: { start: 0, end: 1 } }]) {
++        const retrieved = await retrieveAnnotatedBlock(
++          { read: async (key) => rows.get(key) },
++          { owner: file.owner, id: 'text' },
++          options,
++        );
++        assert.deepEqual(
++          retrieved.segments.map((hit) => hit.segment.id),
++          expectedSegments,
++        );
++        assert.deepEqual(
++          retrieved.segments.map(({ header, segment }) => [header.id, segment.anchor.end]),
++          expectedHits,
++        );
++      }
++      file = JSON.parse(resident.wire.capture().bytes);
++      assert.deepEqual(
++        file.standoff.map((p) => [p.id, p.foreign.id]),
++        expectedHeaders.map((id) => [id, id]),
++      );
++      assert.deepEqual(
++        file.standoff.flatMap((p) => p.segments.map((s) => s.id)),
++        expectedSegments,
++      );
++    } finally {
++      resident.runtime.dispose();
++    }
++  }
++  assert.notDeepEqual(allocations[0][0], allocations[1][0], 'Property handle changes on reopen');
++  assert.notDeepEqual(allocations[0][1], allocations[1][1], 'Segment handle changes on reopen');
++});
++
++test('retiring and replaying tied Properties and Segments preserves authored precedence', () => {
++  const resident = reopenFile(equalRankEdition());
++  try {
++    const { authority } = resident;
++    const { semantics } = authority;
++    const alpha = semantics.headers(types.red).find((h) => h.value === 'alpha').id;
++    const first = semantics.property(alpha).segments.find((s) => s.anchor.end === 1).id;
++    const read = () =>
++      semantics.query('text', { kind: 'block' }).map((hit) => hit.segment.anchor.end);
++    const complete = [4, 2, 1, 3, 5];
++    for (const [command, remaining] of [
++      [{ kind: 'removeProperty', property: alpha }, [4, 5]],
++      [{ kind: 'removeSegment', property: alpha, segment: first }, [4, 2, 3, 5]],
++      [{ kind: 'updateProperty', property: alpha, meta: { updated: true } }, complete],
++    ]) {
++      semantics.dispatch(command, authority.revision);
++      assert.deepEqual(read(), remaining);
++      authority.replay('undo', authority.revision);
++      assert.deepEqual(read(), complete);
++      authority.replay('redo', authority.revision);
++      assert.deepEqual(read(), remaining);
++      authority.replay('undo', authority.revision);
++    }
++  } finally {
++    resident.runtime.dispose();
++  }
++});
+diff --git a/metamorphosis/verification/i5-consolidation/check-measurements.mjs b/metamorphosis/verification/i5-consolidation/check-measurements.mjs
+new file mode 100644
+index 00000000..2b2c4a4c
+--- /dev/null
++++ b/metamorphosis/verification/i5-consolidation/check-measurements.mjs
+@@ -0,0 +1,54 @@
++/**
++ * Check the candidate's deterministic measurements and summarise elapsed observations.
++ * Usage arguments are the fresh evidence directory and the accepted I1-D JSON.
++ * Any mismatch throws before a summary is emitted. The paired drivers compare the
++ * underlying dense and application counters themselves.
++ *
++ * Glossary
++ * [Bounded work](../../ontology/glossary.md#term-bounded-work) — observed owner operations per workload.
++ * [Control](../../ontology/glossary.md#term-control) — pinned implementation receiving the identical command stream.
++ */
++import assert from 'node:assert/strict';
++import { readFileSync } from 'node:fs';
++import { join } from 'node:path';
++
++const [directory, acceptedI1d] = process.argv.slice(2);
++const readJson = path => JSON.parse(readFileSync(path, 'utf8'));
++
++/** Compare every I1-D field except the two elapsed observations, across identical rows. */
++function deterministicRows(file) {
++  return readJson(file).rows.map(({ ms, medianMs, ...work }) => work);
++}
++
++/** Return the median of the supplied finite batch times in their original unit. */
++function median(samples) {
++  assert(samples.length && samples.every(Number.isFinite));
++  const ordered = [...samples].sort((a, b) => a - b);
++  const middle = Math.floor(ordered.length / 2);
++  return ordered.length % 2 ? ordered[middle] : (ordered[middle - 1] + ordered[middle]) / 2;
++}
++
++const measured = deterministicRows(join(directory, 'i1d.json'));
++assert.deepEqual(measured, deterministicRows(acceptedI1d));
++const timings = {};
++for (const predecessor of ['foundational', 'previous']) {
++  const dense = readJson(join(directory, 'dense-vs-' + predecessor + '.json'));
++  const dispatch = readJson(join(directory, 'dispatch-vs-' + predecessor + '.json'));
++  const denseMicroseconds = {};
++  for (const side of ['control', 'candidate']) {
++    denseMicroseconds[side] = 1000 * median(dense.pairs.flatMap(pair => pair.samples[side]));
++  }
++  const dispatchMillisecondsPerBatch = {};
++  for (const [route, sides] of Object.entries(dispatch.routes)) {
++    assert.deepEqual(sides[0].counters, sides[1].counters);
++    assert.equal(sides[0].counters.transactions, dispatch.rounds * dispatch.batch);
++    for (const key of ['textReads', 'markReads', 'segmentVisits']) assert.equal(sides[0].counters[key], 0);
++    dispatchMillisecondsPerBatch[route] = Object.fromEntries(sides.map(side => [side.side, median(side.batchMs)]));
++  }
++  timings[predecessor] = { denseMicroseconds, dispatchMillisecondsPerBatch };
++}
++const flint = readJson(join(directory, 'flint.json')).result;
++for (const field of ['statusReads', 'snapshots', 'vaultRows', 'serviceRequests', 'workerStarts']) assert.equal(flint[field], 0);
++assert.equal(flint.restored, true);
++assert.equal(flint.rawSamples.sync.length, 12);
++console.log(JSON.stringify({ matchedI1dRows: measured.length, timings, flintSyncMs: flint.sync.median, flintFrameMs: flint.frame.median }, null, 2));
+diff --git a/metamorphosis/verification/i5-consolidation/qualify.sh b/metamorphosis/verification/i5-consolidation/qualify.sh
+new file mode 100755
+index 00000000..e8e68dd1
+--- /dev/null
++++ b/metamorphosis/verification/i5-consolidation/qualify.sh
+@@ -0,0 +1,57 @@
++#!/bin/sh
++# Exercise one candidate checkout against two pinned controls. Supply complete checkout
++# paths and an evidence directory outside them. The caller owns those directories.
++# The candidate must have installed dependencies and Git history for the I1-D archive.
++# Tests own their temporary storage and browser processes. A nonzero exit leaves the
++# individual raw results available and prevents a successful checkpoint report.
++#
++# Glossary
++# [Control](../../ontology/glossary.md#term-control) — pinned implementation receiving the same operations.
++# [Bounded work](../../ontology/glossary.md#term-bounded-work) — operation counts compared independently of elapsed time.
++# [Cold restart](../../ontology/glossary.md#term-cold-restart) — a fresh host reopens manually saved bytes.
++set -eu
++test "$#" -eq 4 || { echo 'Usage: qualify.sh CANDIDATE_ROOT FOUNDATION_ROOT PREVIOUS_ROOT OUTPUT_DIR' >&2; exit 2; }
++candidate=$(cd "$1" && pwd)
++foundation=$(cd "$2" && pwd)
++previous=$(cd "$3" && pwd)
++mkdir -p "$4"
++output=$(cd "$4" && pwd)
++cd "$candidate"
++package=metamorphosis/chrysalis-i
++verification=metamorphosis/verification
++drivers=$verification/foundational-design-consolidation
++temporary=$(mktemp -d)
++trap 'rm -rf "$temporary"' EXIT
++
++# Preserve chronological TAP and actual browser results. Compiled bundles are local
++# build products. Rebuilding before launch makes the native journey use this candidate.
++(
++  cd "$package"
++  npm run check > "$output/strict.log"
++  node --experimental-strip-types --test test/*.test.mjs > "$output/runtime.tap"
++  npm run build > "$output/i1-build.log" 2>&1
++  node test/browser.mjs > "$output/i1-browser.json"
++  npm run build:i2 > "$output/i2-build.log" 2>&1
++  CHRYSALIS_EVIDENCE="$output" node test/i2-browser.mjs > "$output/i2-browser.log"
++  node test/i2-browser.mjs --topology > "$output/i3-browser.log"
++  node test/i2-browser.mjs --interactions > "$output/i4-browser.log"
++  node --experimental-strip-types test/independent-block-browser.mjs > "$output/rich-result.json"
++)
++node --experimental-strip-types "$drivers/check-cross-layer.mjs" > "$output/consumer.json"
++node --experimental-strip-types --expose-gc "$package/qualification/i1d/compare.mjs" > "$output/i1d.json"
++
++# The original work driver expects every key to match. Only the foundation predates
++# the semantic counters. The historical patch checks each such field independently.
++cp "$drivers/compare-work.mjs" "$temporary/compare-work.mjs"
++patch "$temporary/compare-work.mjs" "$verification/i5/dense-counter-check.patch"
++node --experimental-strip-types --expose-gc "$temporary/compare-work.mjs" "$foundation" "$candidate" > "$output/dense-vs-foundational.json"
++node --experimental-strip-types --expose-gc "$drivers/compare-work.mjs" "$previous" "$candidate" > "$output/dense-vs-previous.json"
++for control in foundational previous; do
++  control_root=$foundation
++  if test "$control" = previous; then control_root=$previous; fi
++  node --experimental-strip-types "$drivers/compare-application-dispatch.mjs" "$control_root/$package" "$candidate/$package" > "$output/dispatch-vs-$control.json"
++done
++BENCHMARK_TYPING_SAMPLES=12 BENCHMARK_SKIP_SCREENSHOT=1 BENCHMARK_SKIP_CPU_PROFILE=1 BENCHMARK_OUTPUT="$temporary/flint" \
++  node scripts/benchmark-flint-typing-browser.mjs > "$output/flint.log" 2>&1
++cp "$temporary/flint/results.json" "$output/flint.json"
++node "$verification/i5-consolidation/check-measurements.mjs" "$output" "$verification/final-foundational-acceptance/evidence/i1d-compare.json" > "$output/comparison.json"

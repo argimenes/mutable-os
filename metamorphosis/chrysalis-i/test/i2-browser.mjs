@@ -347,6 +347,19 @@ async function qualifyI2() {
   assert.equal(await page.locator('li.trial-red').count(), 2);
   assert.equal(await page.locator('li.trial-blue').count(), 2);
   await closeDesktopSession();
+  // An external saved edition gives the source a foreground and just one
+  // Document placement a different foreground. Cold route repair below must
+  // mount each colour through the ordinary desktop Application presenter.
+  const presentedEdition = structuredClone(doc);
+  const sourceRoot = presentedEdition.blocks.find((block) => block.id === doc.root);
+  sourceRoot.properties.push({id: 'source-ink', type: 'core/text-colour@1', value: '#224466', meta: {}});
+  const presentedWorkspace = structuredClone(saved);
+  const documentPlacement = presentedWorkspace.placements.find(
+    (placement) => placement.target.owner === doc.owner && placement.target.id === doc.root,
+  );
+  documentPlacement.overrides.push({id: 'reader-ink', type: 'core/text-colour@1', value: '#664422', meta: {}});
+  await writeFile(path.join(workspaceFolder, 'folio.ink'), JSON.stringify(presentedEdition));
+  await writeFile(path.join(workspaceFolder, 'workspace.ink'), JSON.stringify(presentedWorkspace));
   await rename(path.join(workspaceFolder, 'folio.ink'), path.join(workspaceFolder, 'moved.ink'));
   await launchDesktopSession();
   await page.getByText('Document file is missing', { exact: false }).first().waitFor();
@@ -356,6 +369,10 @@ async function qualifyI2() {
   await page.getByRole('button', { name: 'Continue', exact: true }).click();
   await page.getByRole('textbox').nth(1).waitFor();
   assert.equal(await page.getByRole('textbox').first().textContent(), captured + '!');
+  const occurrenceColours = await page.getByRole('textbox').evaluateAll(
+    fields => fields.map(field => getComputedStyle(field).color).sort(),
+  );
+  assert.deepEqual(occurrenceColours, ['rgb(102, 68, 34)', 'rgb(34, 68, 102)']);
   assert.deepEqual((await readdir(workspaceFolder)).sort(), ['moved.ink', 'workspace.ink']);
   assert.deepEqual(errors, []);
   const evidence = {
@@ -375,6 +392,8 @@ async function qualifyI2() {
     typingFileRequests: fileRequests,
     /** True after reopening the moved Document and checking the recovered text and workspace files. */
     recoveredMovedDocument: true,
+    /** Computed source and Workspace override colours in two reopened desktop Windows. */
+    occurrenceColours,
     /** Captured browser errors for the session. Emission follows an assertion that this array is empty. */
     browserErrors: errors,
   };

@@ -17,7 +17,10 @@ import {
 } from './topology.ts';
 import type { BlockAdmissionRecord, BlockType, GraphAdmissionRecord, BlockReference, Registry, Role } from '../sdk.ts';
 
+import { foundationBlockProperties, foundationBlockPropertyKeys } from './foundation-block-properties.ts';
+
 export const types = Object.freeze({
+  ...foundationBlockPropertyKeys,
   workspace: 'core/workspace@1',
   window: 'core/window@1',
   application: 'core/application@1',
@@ -75,7 +78,7 @@ export function installFoundation(registry: Registry, authoring = true) {
     },
     {
       key: types.document,
-      capabilities: ['owner.root', 'document', 'composition.host'],
+      capabilities: ['owner.root', 'document', 'composition.host', 'visual.surface', 'text.composite'],
       navigation: { ...createSequenceNavigationPolicy('content'), verticalTraversal: 'sequential' },
       movableRoles: authoring ? ['content'] : [],
       roles: [
@@ -85,12 +88,13 @@ export function installFoundation(registry: Registry, authoring = true) {
     },
     {
       key: types.text,
-      capabilities: ['standoff.text', 'document.content'],
+      capabilities: ['standoff.text', 'document.content', 'text.layout', 'visual.surface'],
       roles: createContentMembershipRoles(),
     },
   ];
   registry.install({
     blocks,
+    blockProperties: foundationBlockProperties(),
     annotations: [
       { key: types.red, label: 'Red', includeStart: false, includeEnd: false },
       { key: types.blue, label: 'Blue', includeStart: false, includeEnd: false },

@@ -1,6 +1,6 @@
 /** Admit extension-defined Block types and annotation policies before graphs use
- * them. Both families share one namespace. Each batch validates into private
- * frozen definitions before either lookup table is changed.
+ * them. All three families share one namespace. Each batch validates into private
+ * frozen definitions before the registry publishes any key.
  *
  * Glossary
  * [Capability](../../ontology/glossary.md#term-capability) — A named behaviour or participation a type offers.
@@ -11,11 +11,14 @@
 import type {
   AnnotationType,
   BlockType,
+  BlockPropertyType,
+  BlockPropertyScope,
   JsonValue,
   Registry,
   Role,
   StandoffAnchor,
 } from '../sdk.ts';
+import { captureSemanticValue } from './semantic-json.ts';
 
 /** Require a namespaced name and positive major version. Return the validated original string for lookup. */
 function validateTypeKey(key: string) {
@@ -65,17 +68,101 @@ function validateAndFreezeRole(rule: Role) {
   }
   return ruleImage;
 }
+/** Admit a whole-Block definition before any member of the provider batch becomes visible.
+ * Capture arrays and default JSON before invoking the extension's schema. Later caller
+ * mutations cannot change the registry, including during re-entrant installation. */
+function captureBlockPropertyDefinition(provider: BlockPropertyType): BlockPropertyType {
+  const {
+    key,
+    group,
+    appliesTo,
+    scopes,
+    inherit,
+    validateValue,
+    defaultValue,
+    intrinsic,
+    invalidates,
+    multiplicity,
+  } = provider;
+  const capabilities = Object.freeze([
+    ...requireRegistrationList(appliesTo, 'applicable capabilities'),
+  ]);
+  const owners = Object.freeze([...requireRegistrationList(scopes, 'Block Property scopes')]);
+  const damage = Object.freeze([
+    ...requireRegistrationList(invalidates ?? [], 'presentation damage'),
+  ]);
+  if (
+    (multiplicity !== undefined && multiplicity !== 'onePerGroup') ||
+    !isNonemptyName(group) ||
+    !capabilities.every(isNonemptyName) ||
+    !owners.length ||
+    owners.some((scope) => scope !== 'entity' && scope !== 'occurrence') ||
+    new Set(owners).size !== owners.length ||
+    typeof inherit !== 'boolean' ||
+    typeof validateValue !== 'function' ||
+    (intrinsic !== undefined && typeof intrinsic !== 'function') ||
+    damage.some((kind) => !['style', 'geometry', 'overlay'].includes(kind))
+  ) {
+    throw Error('Invalid Block Property declaration: ' + key);
+  }
+  const capturedDefault =
+    defaultValue === undefined ? undefined : captureSemanticValue(defaultValue);
+  if (capturedDefault !== undefined && validateValue(capturedDefault) !== true) {
+    throw Error('Invalid registered Block Property default: ' + key);
+  }
+  return Object.freeze({
+    key,
+    group,
+    multiplicity: 'onePerGroup' as const,
+    appliesTo: capabilities,
+    scopes: owners,
+    inherit,
+    validateValue,
+    defaultValue: capturedDefault,
+    intrinsic,
+    invalidates: damage,
+  });
+}
+
+/** Return the installed definition eligible for this owner's write. Fail before the caller
+ * invokes its value schema if the type is unknown, scoped elsewhere or inapplicable.
+ * Capability matching uses alternatives, with an empty declaration declining every Block. */
+export function requireBlockPropertyType(
+  registry: Registry,
+  capabilities: readonly string[],
+  type: string,
+  scope: BlockPropertyScope,
+): BlockPropertyType {
+  const definition = registry.blockProperty(type);
+  if (!definition) throw Error('Unknown Block Property: ' + type);
+  if (!definition.scopes.includes(scope)) {
+    throw Error('Block Property disallowed in ' + scope + ' scope: ' + type);
+  }
+  if (!definition.appliesTo.some((capability) => capabilities.includes(capability))) {
+    throw Error('Block Property inapplicable to target capabilities: ' + type);
+  }
+  return definition;
+}
 /** Create an isolated type namespace shared by graphs that receive this registry. */
 export function createRegistry(): Registry {
   const blocks = new Map<string, BlockType>();
   const annotations = new Map<string, AnnotationType>();
+  const blockProperties = new Map<string, BlockPropertyType>();
+  // Registration maintains this projection. A local resolver consults defaults for
+  // capabilities its Block actually offers, independent of other registered types.
+  const defaultsByCapability = new Map<string, BlockPropertyType[]>();
   return Object.freeze<Registry>({
     /** Prepare every declaration before publishing any. Freeze policy data while preserving executable extension callbacks by reference. */
     install(batch) {
       const batchKeys = new Set<string>();
-      /** Reserve a validated key in this tentative batch. Reject collisions with earlier entries of either type family. */
+      /** Reserve a validated key in this tentative batch. Reject collisions with earlier entries in the shared namespace. */
       function reserveTypeKey(key: string) {
-        if (batchKeys.has(validateTypeKey(key)) || blocks.has(key) || annotations.has(key)) {
+        if (
+          batchKeys.has(validateTypeKey(key)) ||
+          blocks.has(key) ||
+          annotations.has(key) ||
+          blockProperties.has(key)
+        ) {
           throw Error('duplicate type: ' + key);
         }
         batchKeys.add(key);
@@ -198,10 +285,25 @@ export function createRegistry(): Registry {
           });
         },
       );
+      const admittedProperties = Array.from(
+        requireRegistrationList(batch.blockProperties ?? [], 'Block Properties'),
+        captureBlockPropertyDefinition,
+      );
       // A provider getter may have installed an independent definition while its inputs were
       // being copied. Check all captured keys after the last provider call and before publishing.
       for (const definition of admittedBlocks) reserveTypeKey(definition.key);
       for (const definition of admittedAnnotations) reserveTypeKey(definition.key);
+      for (const definition of admittedProperties) reserveTypeKey(definition.key);
+      for (const definition of admittedProperties) {
+        blockProperties.set(definition.key, definition);
+        if (definition.defaultValue !== undefined) {
+          for (const capability of new Set(definition.appliesTo)) {
+            const entries = defaultsByCapability.get(capability) ?? [];
+            entries.push(definition);
+            defaultsByCapability.set(capability, entries);
+          }
+        }
+      }
       for (const definition of admittedBlocks) {
         blocks.set(definition.key, definition);
       }
@@ -216,6 +318,19 @@ export function createRegistry(): Registry {
         throw Error('unknown block type: ' + key);
       }
       return definition;
+    },
+    blockProperty(key) {
+      return blockProperties.get(key);
+    },
+    blockPropertyDefaults(capabilities) {
+      const matching = new Set<BlockPropertyType>();
+      for (const capability of capabilities) {
+        for (const definition of defaultsByCapability.get(capability) ?? [])
+          matching.add(definition);
+      }
+      return Object.freeze(
+        [...matching].sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0)),
+      );
     },
     /** Resolve the range policy captured when a Property is admitted. Unknown types fail before edits install. */
     annotation(key) {

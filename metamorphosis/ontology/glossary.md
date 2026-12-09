@@ -126,6 +126,12 @@ A shared mutable endpoint owned by a Block’s anchor directory. It identifies a
 
 A typed semantic identity recorded separately from its text. In Chrysalis its header belongs to a Block or a Document. Each identified segment targets one Block and carries a nonempty range or an intentional point. The Document writer coordinates edits across the participating Blocks.
 
+<a id="term-block-property"></a>
+
+### Block Property
+
+A registered descriptor attached to a whole Block. Its stable instance ID belongs to the Block's direct descriptor sequence, and its versioned type defines its value and eligible scopes. A Workspace placement can own a separate override. The registered cascade identifies which contribution wins for one occurrence and where it came from. Its units depend on the registered value, such as CSS pixels for font size. [SDK contract](../specifications/chrysalis-i/sdk.md)
+
 <a id="term-interval-tree"></a>
 
 ### Augmented interval tree

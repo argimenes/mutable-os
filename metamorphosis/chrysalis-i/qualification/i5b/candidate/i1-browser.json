@@ -1,0 +1,88 @@
+{
+  "chrome": "158.0.8127.108",
+  "oracle": "The marginal note crosses the fold.",
+  "after": {
+    "value": "The 1234567890123 crosses the fold.",
+    "other": "The 1234567890123 crosses the fold.",
+    "node": true
+  },
+  "highlighted": [
+    "1234567890123",
+    "1234567890123"
+  ],
+  "detached": true,
+  "restored": true,
+  "sameNode": true,
+  "deliveries": 240,
+  "textReads": 0,
+  "markReads": 0,
+  "firstMountMs": 1.6999999284744263,
+  "frameWait": 4.199999928474426,
+  "medianMs": 0,
+  "p95Ms": 0.10000002384185791,
+  "maxMs": 0.20000004768371582,
+  "highlightGroups": 0,
+  "stale": true,
+  "workload": [
+    {
+      "size": 1000,
+      "count": 8,
+      "clients": 1,
+      "readyFrameMs": 12.199999928474426,
+      "pacedFrameMedianMs": 16.59999990463257,
+      "pacedFrameMaxMs": 17.300000071525574,
+      "medianMs": 0.10000002384185791,
+      "p95Ms": 0.10000002384185791,
+      "maxMs": 0.20000004768371582,
+      "segmentVisits": 0,
+      "deliveries": 100,
+      "fullTextReads": 0,
+      "fullMarkReads": 0
+    },
+    {
+      "size": 1000,
+      "count": 8,
+      "clients": 2,
+      "readyFrameMs": 16.399999976158142,
+      "pacedFrameMedianMs": 16.399999976158142,
+      "pacedFrameMaxMs": 17.600000023841858,
+      "medianMs": 0.20000004768371582,
+      "p95Ms": 0.30000007152557373,
+      "maxMs": 0.30000007152557373,
+      "segmentVisits": 0,
+      "deliveries": 200,
+      "fullTextReads": 0,
+      "fullMarkReads": 0
+    },
+    {
+      "size": 10000,
+      "count": 64,
+      "clients": 1,
+      "readyFrameMs": 9.899999976158142,
+      "pacedFrameMedianMs": 16.799999952316284,
+      "pacedFrameMaxMs": 18.300000071525574,
+      "medianMs": 1.0999999046325684,
+      "p95Ms": 1.100000023841858,
+      "maxMs": 4.100000023841858,
+      "segmentVisits": 0,
+      "deliveries": 100,
+      "fullTextReads": 0,
+      "fullMarkReads": 0
+    },
+    {
+      "size": 10000,
+      "count": 64,
+      "clients": 2,
+      "readyFrameMs": 17.90000009536743,
+      "pacedFrameMedianMs": 16.40000009536743,
+      "pacedFrameMaxMs": 18.100000023841858,
+      "medianMs": 2,
+      "p95Ms": 2.700000047683716,
+      "maxMs": 4.399999976158142,
+      "segmentVisits": 0,
+      "deliveries": 200,
+      "fullTextReads": 0,
+      "fullMarkReads": 0
+    }
+  ]
+}

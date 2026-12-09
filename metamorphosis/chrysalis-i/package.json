@@ -3,6 +3,9 @@
   "description": "Chrysalis trial runtime, extension SDK and local desktop. Glossary. [Entry point](../ontology/glossary.md#term-entry-point) — supported package import path. [Foundation](../ontology/glossary.md#term-foundation) — built-in Block vocabulary. [Topology](../ontology/glossary.md#term-topology) — composite Block and navigation providers. [I2](../ontology/glossary.md#term-i2) — local desktop host. [I3](../ontology/glossary.md#term-i3) — topology laboratory. [I4](../ontology/glossary.md#term-i4) — scoped interaction laboratory.",
   "private": true,
   "type": "module",
+  "imports": {
+    "#workspace-authority": "./core/workspace-authority.ts"
+  },
   "exports": {
     ".": "./index.ts",
     "./foundation": "./extensions/foundation.ts",

@@ -31,3 +31,4 @@ export type * from './sdk/text-coordinates.ts';
 export type * from './sdk/cell-projection.ts';
 export type * from './sdk/standoff.ts';
 export type * from './sdk/retrieval.ts';
+export type * from './sdk/block-properties.ts';

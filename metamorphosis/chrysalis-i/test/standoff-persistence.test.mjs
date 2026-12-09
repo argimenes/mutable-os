@@ -485,3 +485,176 @@ test('a discontinuous saved header at the numeric limit recovers all admitted se
   assert.deepEqual(JSON.parse(resident.wire.capture().bytes).standoff, file.standoff);
   resident.runtime.dispose();
 });
+
+test('a local Mark key cannot alias a different Property sharing its segment handle during transfer or reopen', () => {
+  const file = makeEdition();
+  // Header p91 and segment s91 deliberately share a number, target and point gap.
+  file.standoff[0].id = 'p91';
+  const resident = reopenFile(file);
+  const editor = resident.runtime.editor(resident.first);
+  const { authority } = resident;
+  const { semantics } = authority;
+  const first = semantics.property(52).segments[0].id;
+  const anchor = { kind: 'point', at: 4, affinity: 'before' };
+  semantics.dispatch(
+    { kind: 'setAnchor', property: 52, segment: 91, block: 'text', anchor },
+    authority.revision,
+  );
+
+  // Resolve identity through each SDK, never by comparing the two numeric namespaces.
+  function inspectLocalKeys(editor, semantics) {
+    const marks = editor.marks();
+    assert.equal(new Set(marks.map((mark) => mark.id)).size, marks.length);
+    for (const mark of marks) assert.equal(editor.mark(mark.id).segment, mark.segment);
+    assert.deepEqual(semantics.segment(91).segment.anchor, anchor);
+    assert.equal(semantics.segment(91).header.id, 52);
+    assert.equal(semantics.property(91).type, types.blue);
+    return marks.find((mark) => mark.segment === 91).id;
+  }
+  const key = inspectLocalKeys(editor, semantics);
+  assert.throws(
+    () => editor.dispatch({ kind: 'remove', id: key }, authority.revision),
+    /identified semantic removal/,
+  );
+  semantics.dispatch({ kind: 'removeSegment', property: 52, segment: first }, authority.revision);
+  assert.equal(inspectLocalKeys(editor, semantics), key);
+  authority.replay('undo', authority.revision);
+  assert.equal(inspectLocalKeys(editor, semantics), key);
+  authority.replay('redo', authority.revision);
+  assert.equal(inspectLocalKeys(editor, semantics), key);
+  const saved = JSON.parse(resident.wire.capture().bytes);
+  resident.runtime.dispose();
+
+  // Reacquire local keys after reconstruction. Only the explicitly identified records
+  // survive this boundary, even when a former additional extent is now the first one.
+  const reopened = reopenFile(saved);
+  inspectLocalKeys(reopened.runtime.editor(reopened.first), reopened.authority.semantics);
+  reopened.runtime.dispose();
+});
+
+/** Admit coincident ranks in deliberately unsorted arrays. Values and scalar end gaps name
+ * the hits independently of both the cold codec and the session's numeric handles. */
+function equalRankEdition() {
+  const file = newDocument('tied-order', 'abcdef');
+  file.schema = 2;
+  function segment(id, order, end) {
+    return { id, order, block: 'text', anchor: { kind: 'range', start: 0, end } };
+  }
+  function property(id, order, segments) {
+    return {
+      id,
+      order,
+      value: id,
+      segments,
+      meta: {},
+      type: types.red,
+      owner: { kind: 'document' },
+      foreign: { id },
+    };
+  }
+  file.standoff = [
+    property('alpha', 1, [segment('first', 1, 1), segment('early', 0, 2), segment('s2', 1, 3)]),
+    property('beta', 0, [segment('beta-only', 0, 4)]),
+    property('p2', 1, [segment('p2-only', 0, 5)]),
+  ];
+  return file;
+}
+
+test('authored Property and Segment ties survive changing runtime handles and repeated captures', async () => {
+  let file = equalRankEdition();
+  const expectedHeaders = ['beta', 'alpha', 'p2'];
+  const expectedSegments = ['beta-only', 'early', 'first', 's2', 'p2-only'];
+  const expectedHits = [
+    ['beta', 4],
+    ['alpha', 2],
+    ['alpha', 1],
+    ['alpha', 3],
+    ['p2', 5],
+  ];
+  const registry = createRegistry();
+  installFoundation(registry);
+  const allocations = [];
+  for (let cycle = 0; cycle < 4; cycle++) {
+    const resident = reopenFile(file);
+    try {
+      const { semantics } = resident.authority;
+      const headers = semantics.headers(types.red);
+      const alpha = headers.find((header) => header.value === 'alpha');
+      allocations.push([
+        alpha.id,
+        semantics.property(alpha.id).segments.find((s) => s.anchor.end === 1).id,
+      ]);
+      const live = semantics.query('text', { kind: 'block' });
+      assert.deepEqual(
+        {
+          headers: headers.map((h) => h.value),
+          segments: semantics.property(alpha.id).segments.map((s) => s.anchor.end),
+          hits: live.map(({ header, segment }) => [header.value, segment.anchor.end]),
+        },
+        { headers: expectedHeaders, segments: [2, 1, 3], hits: expectedHits },
+        'live cycle ' + cycle,
+      );
+
+      const rows = new Map();
+      await indexSavedTextBlocks(JSON.stringify(file), registry, {
+        write: async (key, bytes) => rows.set(key, bytes),
+      });
+      for (const options of [undefined, { interval: { start: 0, end: 1 } }]) {
+        const retrieved = await retrieveAnnotatedBlock(
+          { read: async (key) => rows.get(key) },
+          { owner: file.owner, id: 'text' },
+          options,
+        );
+        assert.deepEqual(
+          retrieved.segments.map((hit) => hit.segment.id),
+          expectedSegments,
+        );
+        assert.deepEqual(
+          retrieved.segments.map(({ header, segment }) => [header.id, segment.anchor.end]),
+          expectedHits,
+        );
+      }
+      file = JSON.parse(resident.wire.capture().bytes);
+      assert.deepEqual(
+        file.standoff.map((p) => [p.id, p.foreign.id]),
+        expectedHeaders.map((id) => [id, id]),
+      );
+      assert.deepEqual(
+        file.standoff.flatMap((p) => p.segments.map((s) => s.id)),
+        expectedSegments,
+      );
+    } finally {
+      resident.runtime.dispose();
+    }
+  }
+  assert.notDeepEqual(allocations[0][0], allocations[1][0], 'Property handle changes on reopen');
+  assert.notDeepEqual(allocations[0][1], allocations[1][1], 'Segment handle changes on reopen');
+});
+
+test('retiring and replaying tied Properties and Segments preserves authored precedence', () => {
+  const resident = reopenFile(equalRankEdition());
+  try {
+    const { authority } = resident;
+    const { semantics } = authority;
+    const alpha = semantics.headers(types.red).find((h) => h.value === 'alpha').id;
+    const first = semantics.property(alpha).segments.find((s) => s.anchor.end === 1).id;
+    const read = () =>
+      semantics.query('text', { kind: 'block' }).map((hit) => hit.segment.anchor.end);
+    const complete = [4, 2, 1, 3, 5];
+    for (const [command, remaining] of [
+      [{ kind: 'removeProperty', property: alpha }, [4, 5]],
+      [{ kind: 'removeSegment', property: alpha, segment: first }, [4, 2, 3, 5]],
+      [{ kind: 'updateProperty', property: alpha, meta: { updated: true } }, complete],
+    ]) {
+      semantics.dispatch(command, authority.revision);
+      assert.deepEqual(read(), remaining);
+      authority.replay('undo', authority.revision);
+      assert.deepEqual(read(), complete);
+      authority.replay('redo', authority.revision);
+      assert.deepEqual(read(), remaining);
+      authority.replay('undo', authority.revision);
+    }
+  } finally {
+    resident.runtime.dispose();
+  }
+});

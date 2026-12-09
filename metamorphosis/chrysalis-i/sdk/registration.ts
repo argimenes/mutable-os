@@ -5,6 +5,7 @@
  * [Ref](../../ontology/glossary.md#term-ref) — Identifies one Block by its owner and local ID.
  * [Role](../../ontology/glossary.md#term-role) — A named, constrained relationship endpoint.
  */
+import type { BlockPropertyType } from './block-properties.ts';
 import type { BlockReference } from './records.ts';
 import type { JsonValue, StandoffAnchor } from './standoff.ts';
 
@@ -113,8 +114,10 @@ export interface AnnotationType {
    * segment. The default retires the header in the same transaction. */
   readonly finalSegment?: 'retireProperty' | 'refuseRemoval';
 }
-/** Offer a set of type definitions for atomic installation into one registry. Both families share the namespace of versioned type keys. */
+/** Offer a set of type definitions for atomic installation into one registry. All three families share the namespace of versioned type keys. */
 export interface RegistrationBatch {
+  /** Whole-Block semantic types installed atomically alongside other provider families. */
+  readonly blockProperties?: readonly BlockPropertyType[];
   /** Block types proposed together for installation. Omit when contributing only annotation types. */
   blocks?: readonly BlockType[];
   /** Annotation types proposed together for installation. Omit when contributing only Block types. */
@@ -123,10 +126,14 @@ export interface RegistrationBatch {
 /** Install the complete batch before admitting its instances. Failed admission
  * leaves previously installed definitions available. Lookups reject unknown keys. */
 export interface Registry {
-  /** Validate both type families and publish the entire batch together. Invalid or duplicate definitions fail before publication. */
+  /** Validate all three type families and publish the entire batch together. Invalid or duplicate definitions fail before publication. */
   install(batch: RegistrationBatch): void;
   /** Get the installed Block definition for the exact key. An unknown key raises an error. */
   block(key: string): BlockType;
+  /** Look up an available whole-Block meaning. Missing support is explicit to opaque-data readers. */
+  blockProperty(key: string): BlockPropertyType | undefined;
+  /** Return default-bearing types applicable to these capabilities in code-unit key order. */
+  blockPropertyDefaults(capabilities: readonly string[]): readonly BlockPropertyType[];
   /** Get the installed annotation definition for the exact key. An unknown key raises an error. */
   annotation(key: string): AnnotationType;
 }

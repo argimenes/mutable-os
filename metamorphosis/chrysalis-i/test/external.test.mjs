@@ -69,13 +69,17 @@ test('a third-party presentation registers through the exported host SDK and los
   runtime.dispose();
 });
 
-test('the public semantic entry point exposes factories and a disposable materialisation only', async () => {
+test('the semantic entry point exposes factories, Cell projection and pure Block Property operations', async () => {
   const sdk = await import('@metamorphosis/chrysalis-i1');
   assert.deepEqual(Object.keys(sdk).sort(), [
+    'admitBlockProperties',
     'createCellProjection',
     'createRegistry',
     'createRuntime',
+    'equalSemanticValues',
     'materialiseCells',
+    'prepareBlockPropertyChange',
+    'resolveBlockProperties',
   ]);
 });
 

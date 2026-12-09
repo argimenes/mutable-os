@@ -12,6 +12,7 @@ import type {
   Registry,
   Ref,
   RetrievedBlock,
+  RetrievedBlockDescriptor,
   SegmentHit,
   StandoffAnchor,
   StandoffHeader,
@@ -19,6 +20,10 @@ import type {
 } from '../sdk.ts';
 import { parseFile, requireValue } from './profile.mts';
 import { decodeWireStandoff } from './standoff-codec.mts';
+import {
+  deriveSavedBlockPropertyContexts,
+  type SavedBlockPropertyContext,
+} from './saved-block-properties.mts';
 
 import {
   PAGE_SCALARS,
@@ -34,8 +39,8 @@ interface SegmentPosting {
   property: string;
   /** Complete source anchor; endpoints remain meaningful when only one page was read. */
   anchor: StandoffAnchor;
-  /** Authored ranks and the same tie-break handles as cold live queries. The positions are
-   * header rank, header handle, segment rank and segment handle. Only wire IDs escape. */
+  /** Authored Property rank, position in the saved header array, Segment rank and position
+   * in its header's segment array. Source positions break equal ranks without a live owner. */
   order: readonly [number, number, number, number];
 }
 
@@ -48,17 +53,34 @@ interface IndexPage {
   buckets?: number[];
 }
 
-interface BlockDescriptor {
+interface IndexedBlockPresentation extends SavedBlockPropertyContext {
+  /** Whether this edition incorporated registered whole-Block semantics and defaults. */
+  blockPropertiesEnabled: boolean;
+  /** Identifies the source-position tie rule. Earlier derived rows used runtime handles
+   * and need rebuilding from their authored edition before serving ordered results. */
+  orderFormat: 2;
   /** Registered type to dispatch when mounting this snapshot. */
   type: string;
   /** Document revision from which this edition was built. */
   revision: number;
-  /** Number of Unicode scalars in the complete source Block. */
-  length: number;
   /** Immutable wire settings apart from the separately paged text. */
   settings: Readonly<Record<string, unknown>>;
 }
 
+/** A structural provider may own a data field named text. Only the registered Text capability
+ * gives a descriptor source-scalar coordinates and permits reading lexical pages. */
+type BlockDescriptor = IndexedBlockPresentation &
+  (
+    | { kind: 'structural' }
+    | {
+        kind: 'text';
+        /** Number of Unicode scalars from the start of this Block. */ length: number;
+      }
+  );
+interface BlockIndexOptions {
+  /** Include registered whole-Block semantics in this edition, enabled by default. */
+  blockProperties?: boolean;
+}
 /** Keyed byte storage for one immutable index edition. The host owns the generation and
  * publishes a fresh, completely built namespace atomically. Readers pin that namespace
  * for all calls. Missing rows return undefined. A failed build's namespace is discarded. */
@@ -101,8 +123,30 @@ function decodeIndexRow(bytes: string, key: string, edition?: string) {
  * pages and per-covered-page postings until writing finishes, and never acquires a live owner. */
 export async function indexSavedTextBlocks(
   bytes: string,
-  registry: Pick<Registry, 'block'>,
+  registry: Registry | Pick<Registry, 'block'>,
   target: BlockIndexWriter,
+  options: BlockIndexOptions = {},
+) {
+  return buildSavedBlockIndex(bytes, registry, target, options, false);
+}
+/** Build an edition containing all whole-Block descriptors as well as Text pages. Structural
+ * settings and group descriptors remain addressable without fabricating an editor or anchor. */
+export function indexSavedBlocks(
+  bytes: string,
+  registry: Registry,
+  target: BlockIndexWriter,
+  options: BlockIndexOptions = {},
+) {
+  return buildSavedBlockIndex(bytes, registry, target, options, true);
+}
+/** Build one unpublished namespace. Both public builders use the same edition, Property
+ * admission, text fragmentation and posting logic. Only descriptor coverage differs. */
+async function buildSavedBlockIndex(
+  bytes: string,
+  registry: Registry | Pick<Registry, 'block'>,
+  target: BlockIndexWriter,
+  options: BlockIndexOptions,
+  includeStructural: boolean,
 ) {
   const file = parseFile(bytes, 'document');
   const edition = crypto.randomUUID();
@@ -112,12 +156,32 @@ export async function indexSavedTextBlocks(
     return target.write(key, JSON.stringify({ key, edition, data }));
   }
   const { properties, identity } = decodeWireStandoff(file);
+  const contexts =
+    options.blockProperties !== false && 'blockProperty' in registry
+      ? deriveSavedBlockPropertyContexts(registry, file)
+      : undefined;
   const pagesByBlock = new Map<string, IndexPage[]>();
-  const descriptors = new Map<string, BlockDescriptor>();
+  const descriptors = new Map<string, BlockDescriptor & { kind: 'text' }>();
   for (const block of file.blocks) {
     // A structural provider may use a setting named text. Only a registered text
     // capability grants that wire slot its canonical editable meaning.
-    if (!registry.block(block.type).capabilities.includes('standoff.text')) continue;
+    const presentation = {
+      orderFormat: 2 as const,
+      blockPropertiesEnabled: !!contexts,
+      ...(contexts?.get(block.id) ?? { blockProperties: [], inheritedBlockProperties: [] }),
+      type: block.type,
+      revision: file.rev,
+    };
+    if (!registry.block(block.type).capabilities.includes('standoff.text')) {
+      if (includeStructural) {
+        await writeRow(rowKey(file.owner, 'block', block.id), {
+          ...presentation,
+          kind: 'structural',
+          settings: block.data,
+        });
+      }
+      continue;
+    }
     const { text, ...settings } = block.data;
     if (typeof text !== 'string' || !text.isWellFormed()) throw Error('Invalid indexed text');
     const pages: IndexPage[] = [];
@@ -129,13 +193,13 @@ export async function indexSavedTextBlocks(
     if (!pages.length) pages.push({ text: '', postings: [] });
     pagesByBlock.set(block.id, pages);
     descriptors.set(block.id, {
-      type: block.type,
-      revision: file.rev,
+      ...presentation,
+      kind: 'text',
       length: scalars.length,
       settings,
     });
   }
-  for (const property of properties) {
+  for (const [propertyIndex, property] of properties.entries()) {
     const { owner, order } = property;
     const propertyId = identity.headers.get(property.id)!.id;
     await writeRow(rowKey(file.owner, 'property', propertyId), {
@@ -147,7 +211,7 @@ export async function indexSavedTextBlocks(
       owner,
       order,
     });
-    for (const segment of property.segments) {
+    for (const [segmentIndex, segment] of property.segments.entries()) {
       const pages = pagesByBlock.get(segment.block);
       const descriptor = descriptors.get(segment.block);
       if (!pages || !descriptor) throw Error('Segment target is not an indexed Text Block');
@@ -172,7 +236,7 @@ export async function indexSavedTextBlocks(
         id: identity.segments.get(segment.id)!,
         property: propertyId,
         anchor,
-        order: [order, property.id, segment.order, segment.id],
+        order: [order, propertyIndex, segment.order, segmentIndex],
       };
       for (let i = firstPage; i <= lastPage; i++) pages[i].postings.push(posting);
     }
@@ -200,6 +264,106 @@ function freezeSnapshot<T>(value: T): T {
     Object.freeze(value);
   }
   return value;
+}
+
+/** Admit the addressed descriptor after verifying its storage key and edition. The row
+ * boundary independently rejects malformed provenance or an incompatible older index. */
+function admitIndexedBlockDescriptor(
+  record: Record<string, unknown>,
+  target: Ref,
+  expectedRevision?: number,
+) {
+  const descriptor = record as unknown as BlockDescriptor;
+  requireValue(descriptor.orderFormat === 2, 'Rebuild the saved Block index for authored order');
+  requireValue(
+    typeof descriptor.type === 'string' &&
+      Number.isSafeInteger(descriptor.revision) &&
+      descriptor.revision >= 0 &&
+      (descriptor.kind === 'structural' ||
+        (descriptor.kind === 'text' &&
+          Number.isSafeInteger(descriptor.length) &&
+          descriptor.length >= 0)) &&
+      descriptor.settings &&
+      typeof descriptor.settings === 'object' &&
+      !Array.isArray(descriptor.settings),
+    'Invalid indexed Block descriptor',
+  );
+  requireValue(
+    typeof descriptor.blockPropertiesEnabled === 'boolean' &&
+      Array.isArray(descriptor.blockProperties) &&
+      Array.isArray(descriptor.inheritedBlockProperties),
+    'Rebuild the saved Block index for Block Property context',
+  );
+  if (expectedRevision !== undefined && descriptor.revision !== expectedRevision)
+    throw Error('Stale indexed revision');
+  for (const property of descriptor.blockProperties) {
+    requireValue(
+      property &&
+        typeof property.id === 'string' &&
+        typeof property.type === 'string' &&
+        Object.hasOwn(property, 'value'),
+      'Invalid indexed Block Property',
+    );
+  }
+  for (const row of descriptor.inheritedBlockProperties) {
+    const origin = row?.provenance;
+    requireValue(
+      row &&
+        typeof row.type === 'string' &&
+        typeof row.group === 'string' &&
+        Object.hasOwn(row, 'value') &&
+        origin &&
+        ['default', 'intrinsic', 'entity', 'inherited'].includes(origin.layer) &&
+        (!origin.block ||
+          (origin.block.owner === target.owner && typeof origin.block.id === 'string')),
+      'Invalid indexed ancestor contribution',
+    );
+  }
+  return descriptor;
+}
+
+/** Return only public, editor-independent fields. Data from structural providers retains
+ * its original settings names, including text. The caller freezes the returned snapshot. */
+function projectSavedBlockDescriptor(
+  ref: Ref,
+  descriptor: BlockDescriptor,
+): RetrievedBlockDescriptor {
+  return {
+    ref,
+    type: descriptor.type,
+    revision: descriptor.revision,
+    settings: descriptor.settings,
+    blockPropertiesEnabled: descriptor.blockPropertiesEnabled,
+    blockProperties: descriptor.blockProperties,
+    inheritedBlockProperties: descriptor.inheritedBlockProperties,
+  };
+}
+
+/** Read one Block's type, settings, direct descriptors and saved parent context by identity.
+ * One storage read suffices for Text and non-text Blocks. A missing descriptor returns
+ * absence; a mismatched address, revision, interrupted read or malformed record refuses. */
+export async function retrieveSavedBlockDescriptor(
+  source: BlockIndexReader,
+  ref: Ref,
+  request: {
+    /** Require the saved owner revision, when supplied. */ expectedRevision?: number;
+    /** Abort this single storage lookup. */ signal?: AbortSignal;
+  } = {},
+): Promise<RetrievedBlockDescriptor | undefined> {
+  const target = { owner: ref.owner, id: ref.id };
+  const { expectedRevision, signal } = request;
+  const key = rowKey(target.owner, 'block', target.id);
+  signal?.throwIfAborted();
+  const bytes = await source.read(key, signal);
+  signal?.throwIfAborted();
+  if (bytes === undefined) return;
+  const row = decodeIndexRow(bytes, key);
+  return freezeSnapshot(
+    projectSavedBlockDescriptor(
+      target,
+      admitIndexedBlockDescriptor(row.data, target, expectedRevision),
+    ),
+  );
 }
 
 /** Retrieve a whole Block or half-open source interval from one immutable index edition.
@@ -238,35 +402,24 @@ export async function retrieveAnnotatedBlock(
   }
   const record = await readRow('block', target.id);
   if (!record) return undefined;
-  const descriptor = record as unknown as BlockDescriptor;
-  requireValue(
-    typeof descriptor.type === 'string' &&
-      Number.isSafeInteger(descriptor.revision) &&
-      descriptor.revision >= 0 &&
-      Number.isSafeInteger(descriptor.length) &&
-      descriptor.length >= 0 &&
-      descriptor.settings &&
-      typeof descriptor.settings === 'object' &&
-      !Array.isArray(descriptor.settings),
-    'Invalid indexed Block descriptor',
-  );
-  if (expectedRevision !== undefined && descriptor.revision !== expectedRevision)
-    throw Error('Stale indexed revision');
-  const interval = requested ?? { start: 0, end: descriptor.length };
+  const descriptor = admitIndexedBlockDescriptor(record, target, expectedRevision);
+  if (descriptor.kind === 'structural') return;
+  const scalarLength = descriptor.length;
+  const interval = requested ?? { start: 0, end: scalarLength };
   const { start, end } = interval;
   if (
     !Number.isSafeInteger(start) ||
     !Number.isSafeInteger(end) ||
     start < 0 ||
     end < start ||
-    end > descriptor.length
+    end > scalarLength
   ) {
     throw Error('Invalid fragment scalar interval');
   }
   // Whole-Block reads expose an EOF point. An explicitly clipped half-open interval
   // excludes its right edge. Requesting a single gap selects just its coincident points.
   const includesEndPoint = !requested || start === end;
-  const finalPage = Math.max(0, Math.ceil(descriptor.length / PAGE_SCALARS) - 1);
+  const finalPage = Math.max(0, Math.ceil(scalarLength / PAGE_SCALARS) - 1);
   const firstPage = Math.min(finalPage, Math.floor(start / PAGE_SCALARS));
   const lastPage = Math.max(firstPage, Math.floor((end - 1) / PAGE_SCALARS));
   const hits = new Map<string, SegmentPosting>();
@@ -290,11 +443,11 @@ export async function retrieveAnnotatedBlock(
               Number.isSafeInteger(a.end) &&
               a.start >= 0 &&
               a.start < a.end &&
-              a.end <= descriptor.length
+              a.end <= scalarLength
           : a?.kind === 'point' &&
               Number.isSafeInteger(a.at) &&
               a.at >= 0 &&
-              a.at <= descriptor.length &&
+              a.at <= scalarLength &&
               (a.affinity === 'before' || a.affinity === 'after'),
         'Invalid indexed anchor',
       );
@@ -316,7 +469,7 @@ export async function retrieveAnnotatedBlock(
     );
     const pageScalars = Array.from(page.text);
     requireValue(
-      pageScalars.length === Math.min(PAGE_SCALARS, descriptor.length - origin),
+      pageScalars.length === Math.min(PAGE_SCALARS, scalarLength - origin),
       'Incorrect indexed text length',
     );
     pieces.push(pageScalars.slice(Math.max(0, start - origin), end - origin).join(''));
@@ -378,10 +531,7 @@ export async function retrieveAnnotatedBlock(
     });
   }
   return freezeSnapshot({
-    ref: target,
-    type: descriptor.type,
-    revision: descriptor.revision,
-    settings: descriptor.settings,
+    ...projectSavedBlockDescriptor(target, descriptor),
     interval,
     text: pieces.join(''),
     segments,

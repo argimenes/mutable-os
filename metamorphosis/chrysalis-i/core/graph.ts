@@ -13,19 +13,25 @@
  * [Occurrence](../../ontology/glossary.md#term-occurrence) — One appearance of a Block or passage in a particular presentation.
  */
 import type {
-  Diagnostics,
   BlockAdmissionRecord,
+  BlockPropertyDescriptor,
   Graph,
   Ref,
   Registry,
   Role,
   Runtime,
   RuntimeAdmissionBaseline,
-  Work,
 } from '../sdk.ts';
+import {
+  admitBlockProperties,
+  prepareBlockPropertyChange,
+  emptyBlockProperties,
+} from './block-properties.ts';
+import type { OwnerComponentEdit } from './document-edit.ts';
 import { requireCompatibleRole, type GraphNode } from './graph-node.ts';
 import { prepareOwnershipMove } from './ownership-move.ts';
 import { prepareOwnershipAssembly } from './structure.ts';
+import { createRuntimeCounters } from './runtime-counters.ts';
 import { Channel } from './subscriptions.ts';
 import { DocumentWriter } from './document.ts';
 
@@ -48,6 +54,27 @@ function cloneAndFreezeSettings(value: Readonly<Record<string, unknown>> = {}) {
   }
   freezeDescendants(copy);
   return copy as Readonly<Record<string, unknown>>;
+}
+/** Keep only admitted images and the node in reversible history. The property
+ * listener sees the new revision after all owner state is coherent. History
+ * charges the serialized sizes of both images, including their array structure. */
+function prepareDescriptorReplay(
+  node: GraphNode,
+  after: readonly BlockPropertyDescriptor[],
+  countListenerFailure: () => void,
+): OwnerComponentEdit {
+  const before = node.properties;
+  function installDescriptors(image: readonly BlockPropertyDescriptor[], revision: number) {
+    node.properties = image;
+    node.propertyRevision = revision;
+  }
+  return {
+    retainedUnits: JSON.stringify(before).length + JSON.stringify(after).length,
+    install: (revision) => installDescriptors(after, revision),
+    restore: (revision) => installDescriptors(before, revision),
+    publish: (revision) =>
+      node.propertyChanges?.notifyEligibleListeners(revision, () => {}, countListenerFailure),
+  };
 }
 /** Encode both strings as a JSON tuple so owner and local ID can themselves contain delimiters. */
 function encodeBlockIdentity(owner: string, id: string) {
@@ -135,6 +162,7 @@ export function createRuntime(
     unsaved: options.unsaved,
     historyLimit: options.historyLimit,
     semanticAuthoring: options.semanticAuthoring,
+    blockProperties: options.blockProperties ?? true,
   };
   // Active membership controls lookup. Retirement removes only this entry.
   const nodes = new Map<string, GraphNode>();
@@ -142,39 +170,7 @@ export function createRuntime(
   const writers = new Map<string, DocumentWriter>();
   // First admission reserves the ID and its enumeration rank until disposal.
   const admittedIds = new Map<string, number>();
-  const work: Work = {
-    blockReads: 0,
-    textReads: 0,
-    markReads: 0,
-    segmentVisits: 0,
-    changedSegments: 0,
-    transactions: 0,
-    deliveries: 0,
-    listenerFailures: 0,
-  };
-  const detail: Diagnostics = {
-    semanticInventories: 0,
-    semanticHits: 0,
-    semanticHistoryUnits: 0,
-    coordinateSteps: 0,
-    pairWrites: 0,
-    chunksMade: 0,
-    unitsIndexed: 0,
-    directoryWrites: 0,
-    lookups: 0,
-    unitsJoined: 0,
-    historyUnits: 0,
-    historyPropertyChanges: 0,
-    propertyLookups: 0,
-    liveAnchors: 0,
-    anchorsRelocated: 0,
-    boundaryWrites: 0,
-    anchorIndexSteps: 0,
-    intervalIndexSteps: 0,
-    ownerDeliveries: 0,
-    eligibleBlockListeners: 0,
-    eligibleOwnerListeners: 0,
-  };
+  const { work, detail } = createRuntimeCounters();
   let closed = false;
   /** Resolve a currently active owner/local pair and charge one graph lookup. Retired and unknown IDs are unavailable. */
   function requireActiveNode(ref: Ref) {
@@ -230,6 +226,10 @@ export function createRuntime(
       }
     }
     if (!hasText && contentRevision !== undefined) throw Error('content revision requires text');
+    const descriptors = block.properties;
+    if (admission === 'create' && descriptors !== undefined)
+      throw Error('Author Block Properties through the Document edit authority after creation');
+    if (!baseline.blockProperties && descriptors?.length) throw Error('Block Properties disabled');
     const settings = cloneAndFreezeSettings(block.settings);
     // Mutable JSON stores editable text at data.text. A second setting with that
     // name could pass core admission and then disappear when the editor saves.
@@ -247,6 +247,10 @@ export function createRuntime(
           ? { kind: 'structural' }
           : { kind: 'seed', text, marks, revision: contentRevision },
       relationshipRevision,
+      properties:
+        descriptors === undefined
+          ? emptyBlockProperties
+          : admitBlockProperties(registry, definition.capabilities, 'entity', descriptors),
       membershipHolds: 0,
       settings,
       changes: new Channel(),
@@ -317,6 +321,7 @@ export function createRuntime(
     node.membershipHolds--;
     if (node.membershipHolds || nodes.has(encodeBlockIdentity(node.ref.owner, node.ref.id))) return;
     node.changes.withdrawAndCloseListeners(countListenerFailure);
+    node.propertyChanges?.withdrawAndCloseListeners(countListenerFailure);
     if (node.content.kind === 'editor') {
       writers.get(node.ref.owner)!.closeInactiveEditor(node.content.editor);
     }
@@ -362,6 +367,34 @@ export function createRuntime(
     },
     settings(ref) {
       return requireActiveNode(ref).settings;
+    },
+    blockPropertiesEnabled: baseline.blockProperties!,
+    blockProperties: (ref) => requireActiveNode(ref).properties,
+    blockPropertyRevision: (ref) => requireActiveNode(ref).propertyRevision,
+    subscribeBlockProperties(ref, changed, failed, closed) {
+      const node = requireActiveNode(ref);
+      node.propertyChanges ??= new Channel();
+      return node.propertyChanges.registerListener(changed, closed, failed);
+    },
+    changeBlockProperty(ref, command, revision, admit) {
+      const node = requireActiveNode(ref);
+      if (!baseline.blockProperties) throw Error('Block Properties disabled');
+      return writers.get(node.ref.owner)!.commitComponentEdit(
+        revision,
+        () => {
+          const after = prepareBlockPropertyChange(
+            registry,
+            node.def.capabilities,
+            'entity',
+            node.properties,
+            command,
+          );
+          return after === node.properties
+            ? undefined
+            : prepareDescriptorReplay(node, after, countListenerFailure);
+        },
+        admit,
+      );
     },
     relationshipRevision: (ref) => requireActiveNode(ref).relationshipRevision,
     subscribeStructure(ref, receive, fail, close) {
@@ -506,6 +539,7 @@ export function createRuntime(
       writers.clear();
       for (const node of nodes.values()) {
         node.changes.withdrawAndCloseListeners(countListenerFailure);
+        node.propertyChanges?.withdrawAndCloseListeners(countListenerFailure);
       }
       nodes.clear();
       admittedIds.clear();

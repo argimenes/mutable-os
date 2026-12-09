@@ -1,0 +1,280 @@
+{
+  "unit": "milliseconds per cycle",
+  "pairs": [
+    {
+      "samples": {
+        "control": [
+          0.02035050000000001,
+          0.01952099999999996,
+          0.01945600000000013,
+          0.020746331999999937,
+          0.014786499999999933,
+          0.013942999999999983,
+          0.014002163999999994,
+          0.013719499999999926
+        ],
+        "candidate": [
+          0.02164016800000013,
+          0.024788831999999955,
+          0.020577667999999903,
+          0.020371000000000094,
+          0.015621167999999897,
+          0.014757499999999936,
+          0.013838000000000192,
+          0.01631216799999993
+        ]
+      },
+      "counters": {
+        "blockReads": 11,
+        "textReads": 0,
+        "markReads": 0,
+        "segmentVisits": 2500,
+        "changedSegments": 512,
+        "transactions": 5512,
+        "deliveries": 0,
+        "listenerFailures": 0,
+        "semanticInventories": 0,
+        "semanticHits": 0,
+        "semanticHistoryUnits": 4608,
+        "coordinateSteps": 220180,
+        "pairWrites": 625085,
+        "chunksMade": 1174,
+        "unitsIndexed": 1203524,
+        "directoryWrites": 2936173,
+        "lookups": 310521,
+        "unitsJoined": 0,
+        "historyUnits": 5000,
+        "historyPropertyChanges": 512,
+        "propertyLookups": 0,
+        "liveAnchors": 1024,
+        "anchorsRelocated": 315000,
+        "boundaryWrites": 1024,
+        "anchorIndexSteps": 130493,
+        "intervalIndexSteps": 52109,
+        "ownerDeliveries": 0,
+        "eligibleBlockListeners": 0,
+        "eligibleOwnerListeners": 0
+      }
+    },
+    {
+      "samples": {
+        "control": [
+          0.020533500000000003,
+          0.017332167999999912,
+          0.018088999999999942,
+          0.013276499999999941,
+          0.012757832000000234,
+          0.012601835999999821,
+          0.012861499999999979,
+          0.01275033200000007
+        ],
+        "candidate": [
+          0.04169933200000014,
+          0.015976668000000246,
+          0.0148063360000001,
+          0.01314300000000003,
+          0.01321366399999988,
+          0.012724663999999847,
+          0.014905999999999949,
+          0.012846835999999712
+        ]
+      },
+      "counters": {
+        "blockReads": 11,
+        "textReads": 0,
+        "markReads": 0,
+        "segmentVisits": 2500,
+        "changedSegments": 512,
+        "transactions": 5512,
+        "deliveries": 0,
+        "listenerFailures": 0,
+        "semanticInventories": 0,
+        "semanticHits": 0,
+        "semanticHistoryUnits": 4608,
+        "coordinateSteps": 220180,
+        "pairWrites": 625085,
+        "chunksMade": 1174,
+        "unitsIndexed": 1203524,
+        "directoryWrites": 2936173,
+        "lookups": 310521,
+        "unitsJoined": 0,
+        "historyUnits": 5000,
+        "historyPropertyChanges": 512,
+        "propertyLookups": 0,
+        "liveAnchors": 1024,
+        "anchorsRelocated": 315000,
+        "boundaryWrites": 1024,
+        "anchorIndexSteps": 130493,
+        "intervalIndexSteps": 52109,
+        "ownerDeliveries": 0,
+        "eligibleBlockListeners": 0,
+        "eligibleOwnerListeners": 0
+      }
+    },
+    {
+      "samples": {
+        "control": [
+          0.026615499999999882,
+          0.017945164000000204,
+          0.0190553359999999,
+          0.02474833200000012,
+          0.021550000000000184,
+          0.01821199999999999,
+          0.017459832000000005,
+          0.01802966800000013
+        ],
+        "candidate": [
+          0.023971668000000137,
+          0.018514500000000225,
+          0.021353168000000096,
+          0.04060799999999972,
+          0.020156831999999666,
+          0.01832400000000007,
+          0.021520832000000156,
+          0.017313335999999707
+        ]
+      },
+      "counters": {
+        "blockReads": 11,
+        "textReads": 0,
+        "markReads": 0,
+        "segmentVisits": 2500,
+        "changedSegments": 512,
+        "transactions": 5512,
+        "deliveries": 0,
+        "listenerFailures": 0,
+        "semanticInventories": 0,
+        "semanticHits": 0,
+        "semanticHistoryUnits": 4608,
+        "coordinateSteps": 220180,
+        "pairWrites": 625085,
+        "chunksMade": 1174,
+        "unitsIndexed": 1203524,
+        "directoryWrites": 2936173,
+        "lookups": 310521,
+        "unitsJoined": 0,
+        "historyUnits": 5000,
+        "historyPropertyChanges": 512,
+        "propertyLookups": 0,
+        "liveAnchors": 1024,
+        "anchorsRelocated": 315000,
+        "boundaryWrites": 1024,
+        "anchorIndexSteps": 130493,
+        "intervalIndexSteps": 52109,
+        "ownerDeliveries": 0,
+        "eligibleBlockListeners": 0,
+        "eligibleOwnerListeners": 0
+      }
+    },
+    {
+      "samples": {
+        "control": [
+          0.033473999999999705,
+          0.020235000000000128,
+          0.019092999999999846,
+          0.017927500000000235,
+          0.01545183599999973,
+          0.015015331999999944,
+          0.015084167999999409,
+          0.016072831999999836
+        ],
+        "candidate": [
+          0.01946383199999991,
+          0.015552999999999883,
+          0.015933168000000022,
+          0.01987483199999997,
+          0.014889835999999832,
+          0.014953332000000047,
+          0.01500933200000054,
+          0.013018831999999748
+        ]
+      },
+      "counters": {
+        "blockReads": 11,
+        "textReads": 0,
+        "markReads": 0,
+        "segmentVisits": 2500,
+        "changedSegments": 512,
+        "transactions": 5512,
+        "deliveries": 0,
+        "listenerFailures": 0,
+        "semanticInventories": 0,
+        "semanticHits": 0,
+        "semanticHistoryUnits": 4608,
+        "coordinateSteps": 220180,
+        "pairWrites": 625085,
+        "chunksMade": 1174,
+        "unitsIndexed": 1203524,
+        "directoryWrites": 2936173,
+        "lookups": 310521,
+        "unitsJoined": 0,
+        "historyUnits": 5000,
+        "historyPropertyChanges": 512,
+        "propertyLookups": 0,
+        "liveAnchors": 1024,
+        "anchorsRelocated": 315000,
+        "boundaryWrites": 1024,
+        "anchorIndexSteps": 130493,
+        "intervalIndexSteps": 52109,
+        "ownerDeliveries": 0,
+        "eligibleBlockListeners": 0,
+        "eligibleOwnerListeners": 0
+      }
+    },
+    {
+      "samples": {
+        "control": [
+          0.02571350000000075,
+          0.01529283200000009,
+          0.014644500000000334,
+          0.013061000000000603,
+          0.012820168000000194,
+          0.013138831999999639,
+          0.012843167999999423,
+          0.012868167999999968
+        ],
+        "candidate": [
+          0.01810766800000056,
+          0.027154168000000027,
+          0.015037000000000262,
+          0.01962866800000029,
+          0.014291831999999886,
+          0.014183500000000095,
+          0.015132332000000134,
+          0.012759667999999693
+        ]
+      },
+      "counters": {
+        "blockReads": 11,
+        "textReads": 0,
+        "markReads": 0,
+        "segmentVisits": 2500,
+        "changedSegments": 512,
+        "transactions": 5512,
+        "deliveries": 0,
+        "listenerFailures": 0,
+        "semanticInventories": 0,
+        "semanticHits": 0,
+        "semanticHistoryUnits": 4608,
+        "coordinateSteps": 220180,
+        "pairWrites": 625085,
+        "chunksMade": 1174,
+        "unitsIndexed": 1203524,
+        "directoryWrites": 2936173,
+        "lookups": 310521,
+        "unitsJoined": 0,
+        "historyUnits": 5000,
+        "historyPropertyChanges": 512,
+        "propertyLookups": 0,
+        "liveAnchors": 1024,
+        "anchorsRelocated": 315000,
+        "boundaryWrites": 1024,
+        "anchorIndexSteps": 130493,
+        "intervalIndexSteps": 52109,
+        "ownerDeliveries": 0,
+        "eligibleBlockListeners": 0,
+        "eligibleOwnerListeners": 0
+      }
+    }
+  ]
+}

@@ -127,6 +127,8 @@ export function installTopology(registry: Registry) {
       capabilities: [
         'document.content',
         'composition.host',
+        'visual.surface',
+        'text.composite',
         ...(isMargin ? ['composition.margin'] : []),
       ],
       roles: [

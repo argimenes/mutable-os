@@ -10,6 +10,13 @@
  * [Role](../../ontology/glossary.md#term-role) — named relationship ordering the children to present.
  * [Release phase](../../ontology/glossary.md#term-release-phase) — remove departed children before the mount phase adds their new occurrences.
  */
+import {
+  mountPropertyPresentation,
+  type BlockPresentationContext,
+  type BlockPropertyEffect,
+  type BlockEffectSurface,
+  type VisualPropertyParent,
+} from './block-presentation.ts';
 import type { MarkStyle } from './text-view.ts';
 import { mountNavigation, type Activate, type CaretTarget } from './navigation.ts';
 import type { navigatorFor } from '../navigation.ts';
@@ -18,6 +25,7 @@ import type {
   NavigationIntent,
   Ref,
   RetrievedBlock,
+  Registry,
   RelationshipChange,
   Runtime,
   Topology,
@@ -34,6 +42,9 @@ export interface ViewPort {
   readonly ref: Ref;
   /** Detached source snapshot for a read-only occurrence. Live views acquire editor() instead. */
   readonly retrieved?: RetrievedBlock;
+  /** Choose the direct content and accessible semantic elements for Block Property effects.
+   * Views that omit this use their occurrence wrapper. */
+  presentBlockProperties?(surface: BlockEffectSurface): void;
   /** Read the Block’s immutable provider configuration while the occurrence is live. */
   settings(): Readonly<Record<string, unknown>>;
   /** Get ordered children in one declared role for this occurrence’s Block. */
@@ -145,7 +156,18 @@ export function createViews(
 ) {
   const views = new Map<string, View>();
   const styles = new Map<string, MarkStyle>();
+  const effects = new Map<string, BlockPropertyEffect>();
+  let semantics: Registry | undefined;
   const registry = {
+    /** Bind a registered semantic type to one HTML effect used for live and retrieved occurrences.
+     * One view registry shares one semantic registry, preventing conflicting type interpretations. */
+    registerBlockEffect(provider: Registry, type: string, effect: BlockPropertyEffect) {
+      if (!provider.blockProperty(type)) throw Error('Unknown Block Property type: ' + type);
+      if (semantics && semantics !== provider) throw Error('Conflicting Block Property registry');
+      if (effects.has(type)) throw Error('Duplicate Block Property effect: ' + type);
+      semantics = provider;
+      effects.set(type, effect);
+    },
     /** Copy the annotation descriptor at installation so later provider mutations cannot change
      * the style applied to existing occurrences. */
     registerMark(style: MarkStyle) {
@@ -166,7 +188,11 @@ export function createViews(
     /** Present a retrieved passage through its ordinary registered Block view. A read-only
      * port supplies the captured settings and source extents. No editor, child graph or
      * navigation session is acquired. Releasing this occurrence only removes its own effects. */
-    mountRetrieved(snapshot: RetrievedBlock, surface: HTMLElement): () => void {
+    mountRetrieved(
+      snapshot: RetrievedBlock,
+      surface: HTMLElement,
+      context?: BlockPresentationContext,
+    ): () => void {
       return registry.mount(
         {
           retrieved: snapshot,
@@ -179,13 +205,24 @@ export function createViews(
         },
         snapshot.ref,
         surface,
+        context,
       );
     },
     /** Mount a root reference into a supplied surface. Return a disposer. Failed installation
      * unwinds acquired resources; a later projection failure invalidates this surface. */
     mount(
       runtime: Pick<Runtime, 'editor' | 'targets' | 'type'> &
-        Partial<Pick<Runtime, 'parent' | 'settings' | 'subscribeStructure'>> & {
+        Partial<
+          Pick<
+            Runtime,
+            | 'parent'
+            | 'settings'
+            | 'subscribeStructure'
+            | 'blockProperties'
+            | 'subscribeBlockProperties'
+            | 'blockPropertiesEnabled'
+          >
+        > & {
           /** Present this immutable Block independently of a live Document or input session. */
           readonly retrieved?: RetrievedBlock;
           /** Optional owner lifetime hook. The returned unregister releases the mount’s callback. */
@@ -197,6 +234,7 @@ export function createViews(
         },
       root: Ref,
       surface: HTMLElement,
+      context?: BlockPresentationContext,
     ) {
       let live = true;
       let staleNotice: HTMLElement | undefined;
@@ -220,6 +258,7 @@ export function createViews(
         host: HTMLElement,
         ancestors: ReadonlySet<string>,
         parentScope: Set<() => void>,
+        visualParent?: VisualPropertyParent,
       ) {
         const key = JSON.stringify([ref.owner, ref.id]);
         if (ancestors.has(key)) {
@@ -256,6 +295,28 @@ export function createViews(
         if (mountedBlock && !runtime.retrieved) {
           onClose(mountedBlock(host, surface, ref));
         }
+        const overrideTarget = context?.occurrence?.target ?? root;
+        const useOverride = ref.id === overrideTarget.id && ref.owner === overrideTarget.owner;
+        const properties =
+          semantics &&
+          host.ownerDocument &&
+          runtime.blockPropertiesEnabled !== false &&
+          runtime.retrieved?.blockPropertiesEnabled !== false &&
+          (runtime.retrieved || runtime.blockProperties)
+            ? mountPropertyPresentation(
+                semantics,
+                effects,
+                {
+                  runtime,
+                  ref,
+                  parent: visualParent,
+                  context: useOverride ? context : { defaults: context?.defaults },
+                },
+                onClose,
+                disposeFailedSurface,
+              )
+            : undefined;
+        let hasPresentationSurface = false;
         let cachedEditor: Editor | undefined;
         const targets = (role: string) => {
           requireMounted();
@@ -269,7 +330,13 @@ export function createViews(
           element.append(wrapper);
           return {
             element: wrapper,
-            releaseOccurrence: mount(child, wrapper, childAncestors, occurrenceCleanups),
+            releaseOccurrence: mount(
+              child,
+              wrapper,
+              childAncestors,
+              occurrenceCleanups,
+              properties?.descendants,
+            ),
           };
         }
         // One subscription coordinates all role lists of this parent occurrence.
@@ -341,6 +408,11 @@ export function createViews(
         view({
           host,
           occurrence: surface,
+          presentBlockProperties(target) {
+            requireMounted();
+            properties?.present(target);
+            hasPresentationSurface = true;
+          },
           ref,
           retrieved: runtime.retrieved,
           targets,
@@ -457,7 +529,7 @@ export function createViews(
             // Keep the established stripped-down host contract for static I1 views.
             if (!runtime.subscribeStructure || !element.ownerDocument) {
               for (const child of targets(role)) {
-                mount(child, element, childAncestors, occurrenceCleanups);
+                mount(child, element, childAncestors, occurrenceCleanups, properties?.descendants);
               }
               return;
             }
@@ -470,6 +542,8 @@ export function createViews(
             subscribeRole(role, reconcileRoleChildren);
           },
         });
+        if (properties && !hasPresentationSurface)
+          properties.present({ content: host, semantics: host });
         return unmount;
       }
       /** Unwind acquired resources in reverse order. Attempt all disposals and aggregate failures

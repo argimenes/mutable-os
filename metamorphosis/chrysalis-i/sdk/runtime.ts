@@ -20,8 +20,34 @@ export interface Topology {
   /** Read the cloned, frozen provider settings for an active Block reference. */
   settings(ref: BlockReference): Readonly<Record<string, unknown>>;
 }
+/** Read immutable authored values and observe only committed changes on the requested Block. */
+export interface BlockPropertyReader {
+  /** Host feature flag for Block Property authoring and presentation in this residency. */
+  readonly blockPropertiesEnabled: boolean;
+  /** Direct authored descriptors in source order. Inheritance is evaluated by the presentation reader. */
+  blockProperties(
+    ref: BlockReference,
+  ): readonly import('./block-properties.ts').BlockPropertyDescriptor[];
+  /** Subscribe to this Block's coherent owner revision on a descriptor edit or replay. */
+  subscribeBlockProperties(
+    ref: BlockReference,
+    changed: (revision: number) => void,
+    failed?: (reason: unknown) => void,
+    closed?: () => void,
+  ): () => void;
+}
 /** Access admitted Blocks and their shared Document writers. The creator owns disposal. Views can borrow narrower topology or editor ports for their own lifetimes. */
-export interface Runtime extends Topology {
+export interface Runtime extends Topology, BlockPropertyReader {
+  /** Admit an authored descriptor edit under the Document revision guard. The optional
+   * final check lets the actor lease verify its grant after extension validation. */
+  changeBlockProperty(
+    ref: BlockReference,
+    command: import('./records.ts').BlockPropertyCommand,
+    revision: number,
+    admit?: () => void,
+  ): Receipt;
+  /** Last owner revision installing direct descriptors on this Block during its residency. */
+  blockPropertyRevision(ref: BlockReference): number | undefined;
   /** Validate the candidate under the owner root and revision. The optional admission
    * callback can refuse before installation. Success produces one history operation and
    * coherent publication. */
@@ -69,6 +95,8 @@ export interface Runtime extends Topology {
 
 /** Starting revision, saved state and retention policy shared by owners in a newly admitted graph. */
 export interface RuntimeAdmissionBaseline {
+  /** Enable whole-Block descriptor admission, authoring and presentation. Default true. */
+  readonly blockProperties?: boolean;
   /** Enable I5 Standoff authoring and enriched graph admission. Defaults to true. */
   readonly semanticAuthoring?: boolean;
   /** Initial owner publication number. A restored revision must be a nonnegative safe integer. Omission starts at zero. */

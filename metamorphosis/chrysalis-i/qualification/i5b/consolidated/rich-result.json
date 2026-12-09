@@ -1,0 +1,20 @@
+{
+  "browser": "158.0.8127.108",
+  "node": "v22.12.0",
+  "rowReads": 6,
+  "rendered": [
+    "A🌿 scholarly passage.",
+    "🌿 sc"
+  ],
+  "nativeRanges": [
+    "A🌿 scholar",
+    "🌿 sc"
+  ],
+  "visible": true,
+  "colour": "rgb(200, 100, 10)",
+  "editable": false,
+  "remaining": [
+    "🌿 sc"
+  ],
+  "released": true
+}

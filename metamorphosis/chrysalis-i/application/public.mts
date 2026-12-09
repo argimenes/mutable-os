@@ -21,6 +21,7 @@ export { openWorkspace } from './workspace.mts';
 export {
   commandRegistry,
   installCommands,
+  installBlockPropertyCommands,
   installMoveCommand,
   commandKey,
   argumentsOf,
@@ -33,5 +34,5 @@ export { newDocument, makeBlock, relation } from './profile.mts';
 export { inputGateway, lookupRegistry } from './input.ts';
 export { captureInvocation } from './invocation.mts';
 export type { InputGateway, LookupRegistry, Disposition } from './input.ts';
-export { indexSavedTextBlocks, retrieveAnnotatedBlock } from './block-index.mts';
+export { indexSavedTextBlocks, indexSavedBlocks, retrieveSavedBlockDescriptor, retrieveAnnotatedBlock } from './block-index.mts';
 export type { BlockIndexReader, BlockIndexWriter } from './block-index.mts';

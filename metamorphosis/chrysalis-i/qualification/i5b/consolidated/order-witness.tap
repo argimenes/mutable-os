@@ -1,0 +1,104 @@
+TAP version 13
+# (node:63801) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: cold fragment reads scale with its pages and distinct headers across unrelated Blocks
+ok 1 - cold fragment reads scale with its pages and distinct headers across unrelated Blocks
+  ---
+  duration_ms: 168.492959
+  ...
+# Subtest: ordinary registered Text presentation paints read-only rich results and releases one occurrence
+ok 2 - ordinary registered Text presentation paints read-only rich results and releases one occurrence
+  ---
+  duration_ms: 66.121042
+  ...
+# Subtest: cancellation during descriptor I/O starts no page reads or presentation
+ok 3 - cancellation during descriptor I/O starts no page reads or presentation
+  ---
+  duration_ms: 0.513584
+  ...
+# Subtest: cold reader refuses missing, misaddressed, corrupt and mixed-edition pages
+ok 4 - cold reader refuses missing, misaddressed, corrupt and mixed-edition pages
+  ---
+  duration_ms: 2.0025
+  ...
+# Subtest: whole and clipped reads distinguish EOF points and version-one ownership
+ok 5 - whole and clipped reads distinguish EOF points and version-one ownership
+  ---
+  duration_ms: 0.776
+  ...
+# Subtest: equal authored ranks have the same header and segment order after live or detached cold admission
+ok 6 - equal authored ranks have the same header and segment order after live or detached cold admission
+  ---
+  duration_ms: 5.7705
+  ...
+# Subtest: dense-page fragment I/O depends on intersecting extents even at one-scalar separation
+ok 7 - dense-page fragment I/O depends on intersecting extents even at one-scalar separation
+  ---
+  duration_ms: 105.2275
+  ...
+# (node:63802) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: save records the current target, semantic header, opaque IDs and authored ranks after replay
+ok 8 - save records the current target, semantic header, opaque IDs and authored ranks after replay
+  ---
+  duration_ms: 18.720083
+  ...
+# Subtest: legacy single-range ownership and colliding opaque fields survive explicit profile promotion
+ok 9 - legacy single-range ownership and colliding opaque fields survive explicit profile promotion
+  ---
+  duration_ms: 3.992167
+  ...
+# Subtest: unsupported versions, ambiguous identities and invalid owner, point or range refuse cold admission
+ok 10 - unsupported versions, ambiguous identities and invalid owner, point or range refuse cold admission
+  ---
+  duration_ms: 5.13675
+  ...
+# Subtest: lease grants cover every header target and both sides of reassignment before mutation
+ok 11 - lease grants cover every header target and both sides of reassignment before mutation
+  ---
+  duration_ms: 35.699833
+  ...
+# Subtest: a header update checks and publishes to the same two participants as unrelated saved content grows
+ok 12 - a header update checks and publishes to the same two participants as unrelated saved content grows
+  ---
+  duration_ms: 25.826167
+  ...
+# Subtest: writer admission guarantees serializable semantic payloads and a reconstructible ownership shape
+ok 13 - writer admission guarantees serializable semantic payloads and a reconstructible ownership shape
+  ---
+  duration_ms: 1.550167
+  ...
+# Subtest: an exhausted legacy identity namespace can still reopen, edit its text and save existing marks
+ok 14 - an exhausted legacy identity namespace can still reopen, edit its text and save existing marks
+  ---
+  duration_ms: 1.386917
+  ...
+# Subtest: a discontinuous saved header at the numeric limit recovers all admitted segments
+ok 15 - a discontinuous saved header at the numeric limit recovers all admitted segments
+  ---
+  duration_ms: 0.751
+  ...
+# Subtest: a local Mark key cannot alias a different Property sharing its segment handle during transfer or reopen
+ok 16 - a local Mark key cannot alias a different Property sharing its segment handle during transfer or reopen
+  ---
+  duration_ms: 1.457708
+  ...
+# Subtest: authored Property and Segment ties survive changing runtime handles and repeated captures
+ok 17 - authored Property and Segment ties survive changing runtime handles and repeated captures
+  ---
+  duration_ms: 4.994708
+  ...
+# Subtest: retiring and replaying tied Properties and Segments preserves authored precedence
+ok 18 - retiring and replaying tied Properties and Segments preserves authored precedence
+  ---
+  duration_ms: 1.101958
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1248.471708

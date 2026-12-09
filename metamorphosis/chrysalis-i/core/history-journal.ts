@@ -95,7 +95,7 @@ export class HistoryJournal {
    * total retention. A new edit may coalesce typing, then evict old undo entries. */
   recordCommit(
     edit: Edit,
-    kind: Command['kind'] | 'move' | 'semantic',
+    kind: Command['kind'] | 'move' | 'semantic' | 'component',
     after: number,
     origin?: EditOrigin,
   ) {
@@ -108,7 +108,8 @@ export class HistoryJournal {
       for (const block of edit.participants)
         changes += block.properties.length + (block.headers?.length ?? 0);
     const units = (splice?.removed.length ?? 0) + (splice?.inserted.length ?? 0);
-    let semanticUnits = 0;
+    let semanticUnits = edit.component?.retainedUnits ?? 0;
+    if (edit.component) changes++;
     if (edit.semantics)
       for (const { before, after } of edit.semantics.headers) {
         semanticUnits += retainedHeaderUnits(before) + retainedHeaderUnits(after);

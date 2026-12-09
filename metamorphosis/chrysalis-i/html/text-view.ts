@@ -83,6 +83,7 @@ function mountRetrievedText(port: ViewPort, snapshot: RetrievedBlock, styles: re
   const node = port.host.ownerDocument.createTextNode(snapshot.text);
   element.append(node);
   port.host.append(element);
+  port.presentBlockProperties?.({ content: element, semantics: element });
   const byType = new Map(styles.map((style) => [style.type.key, style.highlight]));
   const contributions: { name: string; range: Range; group: Highlight }[] = [];
   port.onClose(() => {
@@ -123,10 +124,11 @@ export function mountText(
   const initialText = editor.read();
   const article = document.createElement('section');
   article.innerHTML =
-    '<div class="tools"></div><div class="flow" role="textbox" aria-label="Passage" aria-multiline="true" contenteditable="plaintext-only" spellcheck="false"></div><aside><h3>Standoff ranges</h3><ul></ul></aside><output aria-live="polite"></output>';
+    '<div class="tools"></div><div class="passage"><div class="flow" role="textbox" aria-label="Passage" aria-multiline="true" contenteditable="plaintext-only" spellcheck="false"></div></div><aside><h3>Standoff ranges</h3><ul></ul></aside><output aria-live="polite"></output>';
   port.host.append(article);
-  // The static template above creates these four elements before any provider callback.
+  // The semantic wrapper contains only the passage. Toolbar/inspector text stays outside its accessible heading.
   const editableSurface = article.querySelector<HTMLElement>('.flow')!;
+  port.presentBlockProperties?.({ content: editableSurface, semantics: editableSurface.parentElement! });
   const node = document.createTextNode(initialText);
   editableSurface.append(node);
   const toolbar = article.querySelector('.tools')!;

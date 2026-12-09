@@ -1,0 +1,122 @@
+TAP version 13
+# (node:63702) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: authored Property and Segment ties survive changing runtime handles and repeated captures
+not ok 1 - authored Property and Segment ties survive changing runtime handles and repeated captures
+  ---
+  duration_ms: 19.904458
+  location: '/private/tmp/chrysalis-order-control.wHXTmt/metamorphosis/chrysalis-i/test/standoff-persistence.test.mjs:551:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    live cycle 1
+    + actual - expected
+    
+      {
+        headers: [
+          'beta',
+    +     'p2',
+          'alpha',
+    -     'p2'
+        ],
+        hits: [
+          [
+            'beta',
+            4
+          ],
+          [
+    +       'p2',
+    +       5
+    -       'alpha',
+    -       2
+          ],
+          [
+            'alpha',
+    +       2
+    -       1
+          ],
+          [
+            'alpha',
+            3
+          ],
+          [
+    +       'alpha',
+    +       1
+    -       'p2',
+    -       5
+          ]
+        ],
+        segments: [
+          2,
+    +     3,
+          1,
+    -     3
+        ]
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    headers:
+      0: 'beta'
+      1: 'alpha'
+      2: 'p2'
+    segments:
+      0: 2
+      1: 1
+      2: 3
+    hits:
+      0:
+        0: 'beta'
+        1: 4
+      1:
+        0: 'alpha'
+        1: 2
+      2:
+        0: 'alpha'
+        1: 1
+      3:
+        0: 'alpha'
+        1: 3
+      4:
+        0: 'p2'
+        1: 5
+  actual:
+    headers:
+      0: 'beta'
+      1: 'p2'
+      2: 'alpha'
+    segments:
+      0: 2
+      1: 3
+      2: 1
+    hits:
+      0:
+        0: 'beta'
+        1: 4
+      1:
+        0: 'p2'
+        1: 5
+      2:
+        0: 'alpha'
+        1: 2
+      3:
+        0: 'alpha'
+        1: 3
+      4:
+        0: 'alpha'
+        1: 1
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/chrysalis-order-control.wHXTmt/metamorphosis/chrysalis-i/test/standoff-persistence.test.mjs:567:14)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 427.768208

@@ -16,6 +16,7 @@ import { Ajv2020 } from 'ajv/dist/2020.js';
 import type { AnySchema } from 'ajv';
 import type { Assembly, Command, EditOrigin, Editor, Move, Receipt } from '../sdk.ts';
 import type {
+  BlockPropertyPlan,
   CommandDefinition,
   CommandDescription,
   CommandRegistry,
@@ -41,6 +42,7 @@ type AssemblyPlan = Assembly & {
 };
 type PreparedPlan =
   | StandoffPlan
+  | BlockPropertyPlan
   | Command
   | (Move & {
       /** Request one validated ownership move. */
@@ -106,7 +108,18 @@ export interface ResolvedCommandTarget {
 
   /** Submit a semantic plan, checking the concrete participants and captured invocation
    * once the owner has prepared the complete atomic edit. */
-  applyStandoff(command: StandoffPlan['command'], revision: number, revalidate: () => void): Receipt;
+  applyStandoff(
+    command: StandoffPlan['command'],
+    revision: number,
+    revalidate: () => void,
+  ): Receipt;
+
+  /** Submit a descriptor change for the invocation target and revalidate after provider callbacks. */
+  applyBlockProperty(
+    command: BlockPropertyPlan['command'],
+    revision: number,
+    revalidate: () => void,
+  ): Receipt;
 
   /** Install an admitted ownership move at the supplied owner revision. */
   move(plan: Move, revision: number): Receipt;
@@ -140,6 +153,7 @@ const primitiveActions: Record<PreparedPlan['kind'], Grant> = {
   assemble: 'structure',
   annotateMany: 'edit',
   standoff: 'edit',
+  blockProperty: 'edit',
 };
 const argumentCompiler = new Ajv2020({ strict: true });
 const nonnegativeInteger = { type: 'integer', minimum: 0, maximum: Number.MAX_SAFE_INTEGER };
@@ -273,7 +287,7 @@ function createCommandCatalogue() {
         (applicable !== undefined && typeof applicable !== 'function') ||
         (targetKind !== undefined &&
           !['document', 'standoff.text', 'block'].includes(targetKind)) ||
-        (action === 'edit' && targetKind !== undefined && targetKind !== 'standoff.text') ||
+        (action === 'edit' && targetKind === 'document') ||
         typeof title !== 'string' ||
         typeof definition.prepare !== 'function'
       ) {
@@ -358,10 +372,19 @@ function createCommandCatalogue() {
       }
       const prepared = command.prepare(args, context, input);
       const plan =
-        prepared.kind === 'assemble' || prepared.kind === 'annotateMany' || prepared.kind === 'standoff'
+        prepared.kind === 'blockProperty' ||
+        prepared.kind === 'assemble' ||
+        prepared.kind === 'annotateMany' ||
+        prepared.kind === 'standoff'
           ? structuredClone(prepared)
           : { ...prepared };
       const action = primitiveActions[plan.kind];
+      if (
+        action === 'edit' &&
+        command.descriptor.targetKind === 'block' &&
+        plan.kind !== 'blockProperty'
+      )
+        throw refusal('invalid', 'Block-targeted edit must prepare a Block Property operation');
       if (primitive !== undefined && plan.kind !== primitive) {
         throw refusal('invalid', 'Restricted operation requires ' + primitive);
       }
@@ -400,8 +423,19 @@ function createCommandCatalogue() {
         return context.save();
       }
       try {
+        if (plan.kind === 'blockProperty') {
+          return context.applyBlockProperty(
+            plan.command,
+            expectedRevision,
+            requireCurrentCommandAdmission,
+          );
+        }
         if (plan.kind === 'standoff') {
-          return context.applyStandoff(plan.command, expectedRevision, requireCurrentCommandAdmission);
+          return context.applyStandoff(
+            plan.command,
+            expectedRevision,
+            requireCurrentCommandAdmission,
+          );
         }
         if (plan.kind === 'assemble') {
           return context.assemble(plan, expectedRevision, origin, requireCurrentCommandAdmission);
@@ -416,7 +450,12 @@ function createCommandCatalogue() {
         if (plan.kind === 'annotate' || plan.kind === 'annotateMany') {
           // A registered value schema can run external code for the legacy
           // implicit value. Revalidate this captured invocation afterwards.
-          return context.editor.dispatch(plan, expectedRevision, origin, requireCurrentCommandAdmission);
+          return context.editor.dispatch(
+            plan,
+            expectedRevision,
+            origin,
+            requireCurrentCommandAdmission,
+          );
         }
         return context.editor.dispatch(plan, expectedRevision, origin);
       } catch (e) {
@@ -525,6 +564,29 @@ export function installCommands(commands: CommandRegistry, collective = true) {
     args: argumentsOf(),
     action: 'save',
     prepare: () => ({ kind: 'save' }),
+  });
+}
+
+/** Offer generic, discoverable authoring on structural and text Blocks. Registered
+ * types validate their own values and target capabilities inside the owner guard. */
+export function installBlockPropertyCommands(commands: CommandRegistry) {
+  const name = { type: 'string', minLength: 1 };
+  commands.register<{ type: string; value: import('../sdk.ts').JsonValue }>({
+    key: 'core/set-block-property@1',
+    targetKind: 'block',
+    action: 'edit',
+    args: argumentsOf({ type: name, value: {} }),
+    prepare: ({ type, value }) => ({
+      kind: 'blockProperty',
+      command: { kind: 'set', type, value },
+    }),
+  });
+  commands.register<{ id: string }>({
+    key: 'core/remove-block-property@1',
+    targetKind: 'block',
+    action: 'edit',
+    args: argumentsOf({ id: name }),
+    prepare: ({ id }) => ({ kind: 'blockProperty', command: { kind: 'remove', id } }),
   });
 }
 

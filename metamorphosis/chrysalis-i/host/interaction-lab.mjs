@@ -148,7 +148,7 @@ export function interactionLab(notice) {
     };
   }
   /** Publish the occurrence context before mounting; child surface callbacks run synchronously. */
-  function mountInteractionOccurrence(views, lease, ref, element) {
+  function mountInteractionOccurrence(views, lease, ref, element, context) {
     mountsByOccurrence.set(element, {
       /** Document lease borrowed by the occurrences inside this mount. */
       lease,
@@ -157,7 +157,7 @@ export function interactionLab(notice) {
       /** Currently mounted text sources by owner-local Block ID; unmount removes the source. */
       fields: new Map(),
     });
-    return views.mount(lease, ref, element);
+    return views.mount(lease, ref, element, context);
   }
   /** Capture the current revision, directed scalar selection and pointer hit. A context menu
    * may reuse the pre-pointer selection only for the same pointer and revision. */

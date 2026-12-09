@@ -75,7 +75,8 @@ test('resolved module edges respect the SDK, including re-exports and dynamic im
         (file === 'sdk.ts' && dependencyPath.startsWith('sdk/')) ||
         (sourceDirectory !== '.' && path.dirname(dependencyPath) === sourceDirectory) ||
         (file === 'index.ts' && dependencyPath.startsWith('core/')) ||
-        (file === 'html.ts' && ['html/views.ts', 'html/text-view.ts'].includes(dependencyPath)) ||
+        (file === 'html/block-presentation.ts' && dependencyPath === 'index.ts') ||
+        (file === 'html.ts' && ['html/views.ts', 'html/text-view.ts', 'html/block-presentation.ts'].includes(dependencyPath)) ||
         (['extensions/foundation-html.ts', 'extensions/topology-html.ts'].includes(file) &&
           dependencyPath === 'html.ts') ||
         (['html/views.ts', 'html/navigation.ts'].includes(file) &&
@@ -184,9 +185,13 @@ test('I2 desktop, local adapter and independent fixtures use public semantic, ad
       inspectModuleDependencies(source, false, (specifier) => {
         assert(ts.isStringLiteral(specifier), file);
         const id = specifier.text;
+        // Only the built-in Workspace owns this internal writer capability. Block
+        // extensions and host tools still reach the actor-bound public API.
+        const shellAuthority = layer === 'application' && file === 'workspace.mts' &&
+          (id === '#workspace-authority' || id === '@metamorphosis/chrysalis-i1/foundation');
         const sibling = /^\.\/[\w-]+\.(mjs|json)$/.test(id) || /^\.\/[\w-]+\.mts$/.test(id);
         assert(
-          allowed.has(id) || sibling || (layer !== 'application' && id.startsWith('node:')),
+          shellAuthority || allowed.has(id) || sibling || (layer !== 'application' && id.startsWith('node:')),
           file + ' → ' + id,
         );
         if (file === 'desktop.mjs') assert(!id.startsWith('node:') && !id.startsWith('..'), id);

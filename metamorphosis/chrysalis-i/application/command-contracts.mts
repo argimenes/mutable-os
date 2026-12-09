@@ -13,7 +13,18 @@
  * [Placement](../../ontology/glossary.md#term-placement) — Window, Application or Document occurrence in the shell.
  * [Scalar gap](../../ontology/glossary.md#term-text-gap) — Block-local position between Unicode scalars.
  */
-import type { Assembly, Command, Editor, Move, Receipt, Ref, SegmentHit, SegmentQuery, SemanticCommand, Topology } from '../sdk.ts';
+import type {
+  Assembly,
+  Command,
+  Editor,
+  Move,
+  Receipt,
+  Ref,
+  SegmentHit,
+  SegmentQuery,
+  SemanticCommand,
+  Topology,
+} from '../sdk.ts';
 import type { AnySchema } from 'ajv';
 
 /** Capture these fields together. Reopening the same filename may start a different epoch
@@ -63,6 +74,9 @@ export interface CommandState extends Pick<Topology, 'parent' | 'targets' | 'typ
   readRange(start: number, end: number): string;
   /** Get current Property images overlapping the scalar interval in the context’s selected editor. */
   intersect(start: number, end: number): ReturnType<Editor['intersect']>;
+
+  /** Direct descriptors on the invocation target. Readable for structural and text Blocks alike. */
+  blockProperties(): readonly import('../sdk.ts').BlockPropertyDescriptor[];
 
   /** Query identified segments and their shared headers in this target’s scalar coordinates. */
   queryStandoff(query: SegmentQuery): readonly SegmentHit[];
@@ -123,6 +137,13 @@ export interface StandoffPlan {
   /** Typed operation expressed in the target Document’s identity and scalar coordinate spaces. */
   command: SemanticCommand;
 }
+/** Author a whole-Block descriptor on the invocation target under its edit grant. */
+export interface BlockPropertyPlan {
+  /** Distinguishes this candidate from text-local or Standoff editing. */
+  kind: 'blockProperty';
+  /** Candidate in the target Block's direct descriptor scope. */
+  command: import('../sdk.ts').BlockPropertyCommand;
+}
 /** Extensions prepare a primitive under their declared grant. Preparation sees
  * read-only context when contextual is enabled. The host checks arguments,
  * authority, target freshness and registration before admitting the result. */
@@ -133,13 +154,15 @@ export type CommandDefinition<A extends object> = CommandMetadata &
         action: 'edit';
       } & Preparation<
         A,
-        StandoffPlan | Exclude<
-          Command,
-          {
-            /** Writer operation selected by the prepared candidate. It must agree with the declared action. */
-            kind: 'undo' | 'redo';
-          }
-        >
+        | BlockPropertyPlan
+        | StandoffPlan
+        | Exclude<
+            Command,
+            {
+              /** Writer operation selected by the prepared candidate. It must agree with the declared action. */
+              kind: 'undo' | 'redo';
+            }
+          >
       >)
     | ({
         /** Authority required for this family of prepared primitive, checked at discovery and dispatch. */

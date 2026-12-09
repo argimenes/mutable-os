@@ -13,6 +13,8 @@ import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
 import { createRegistry } from '@metamorphosis/chrysalis-i1';
 import { installFoundation, types } from '@metamorphosis/chrysalis-i1/foundation';
+import { createViews } from '@metamorphosis/chrysalis-i1/html';
+import { installReadingStatus, readingStatus } from '../qualification/i5b/reading-status.mjs';
 import { indexSavedTextBlocks, newDocument } from '@metamorphosis/chrysalis-i1/application';
 
 const packageRoot = fileURLToPath(new URL('../', import.meta.url));
@@ -21,7 +23,15 @@ const { chromium } = createRequire(new URL('../../../atlas-viewer/package.json',
 );
 const registry = createRegistry();
 installFoundation(registry);
+installReadingStatus(registry, createViews());
 const saved = newDocument('scholar', 'A🌿 scholarly passage.');
+saved.blocks.find((block) => block.id === 'doc').properties = [
+  { id: 'review', type: readingStatus, value: 'reviewed', meta: {} },
+  { id: 'ink', type: types.textColour, value: '#703214', meta: {} },
+];
+saved.blocks.find((block) => block.id === 'text').properties = [
+  { id: 'title', type: types.heading, value: 2, meta: {} },
+];
 saved.standoff.push({
   id: 'citation',
   type: types.red,
@@ -44,10 +54,12 @@ const bundle = await build({
     import { installFoundation } from '@metamorphosis/chrysalis-i1/foundation';
     import { installFoundationViews } from '@metamorphosis/chrysalis-i1/foundation/html';
     import { presentSearchResult } from './qualification/i5/rich-result.mjs';
+    import { installReadingStatus } from './qualification/i5b/reading-status.mjs';
     const registry = createRegistry();
     installFoundation(registry);
     const views = createViews();
     installFoundationViews(views, registry);
+    installReadingStatus(registry, views);
     window.present = (host, interval) => presentSearchResult({
       reader: {read: window.readRow}, views, hit: { ref: {owner:'scholar', id:'text'}, revision: 0, interval },
       host, signal: new AbortController().signal,
@@ -84,6 +96,11 @@ try {
       visible: [...group].every((range) => range.getBoundingClientRect().width > 0),
       colour: getComputedStyle(second.firstChild, '::highlight(trial-red)').backgroundColor,
       editable: second.firstChild.isContentEditable,
+      accessibleHeading:
+        second.firstChild.getAttribute('role') + ' ' + second.firstChild.getAttribute('aria-level'),
+      headingSize: getComputedStyle(second.firstChild).fontSize,
+      inheritedInk: getComputedStyle(second.firstChild).color,
+      readingStatus: second.firstChild.dataset.readingStatus,
     };
     releaseFirst();
     seen.remaining = [...group].map((range) => range.toString());
@@ -98,6 +115,10 @@ try {
     colour: 'rgb(200, 100, 10)',
     visible: true,
     editable: false,
+    accessibleHeading: 'heading 2',
+    headingSize: '24px',
+    inheritedInk: 'rgb(112, 50, 20)',
+    readingStatus: 'reviewed',
     remaining: ['🌿 sc'],
     released: true,
   });

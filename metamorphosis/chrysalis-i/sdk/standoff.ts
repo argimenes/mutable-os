@@ -39,7 +39,8 @@ export interface StandoffSegment<Identity extends string | number = number> {
   readonly id: Identity;
   /** Current target's local Block ID in this Document. */
   readonly block: string;
-  /** Authored ordering key within this Property, independent of position. */
+  /** Authored rank within this Property. Equal ranks retain their relative order in the
+   * admitted segment array across mutation, replay, capture and reconstruction. */
   readonly order: number;
   /** Numeric snapshot valid at the revision read. */
   readonly anchor: StandoffAnchor;
@@ -57,7 +58,8 @@ export interface StandoffHeader<Identity extends string | number = number> {
   readonly value: JsonValue;
   /** Detached authored metadata, shared by all segments. */
   readonly meta: Readonly<Record<string, JsonValue>>;
-  /** Authored order independent of traversal and numerical endpoints. */
+  /** Authored Property rank in its Document. Equal ranks preserve their relative order in
+   * the admitted Property array. Session handles have no ordering meaning. */
   readonly order: number;
 }
 export interface StandoffProperty extends StandoffHeader {

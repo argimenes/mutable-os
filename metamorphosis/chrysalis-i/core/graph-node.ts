@@ -16,6 +16,7 @@
 import type {
   BlockAdmissionRecord,
   BlockType,
+  BlockPropertyDescriptor,
   Editor,
   Ref,
   RelationshipChange,
@@ -73,6 +74,12 @@ export interface GraphNode {
   readonly def: BlockType;
   /** Validated presentation and provider settings, cloned and frozen at admission. */
   readonly settings: Readonly<Record<string, unknown>>;
+  /** Directly authored descriptors, replaced atomically. Every empty Block shares an immutable array. */
+  properties: readonly BlockPropertyDescriptor[];
+  /** Most recent owner revision installing descriptors in this residency, including replay. */
+  propertyRevision?: number;
+  /** Allocated on first observation and closed on final retirement or disposal. Ordinary text edits skip it. */
+  propertyChanges?: Channel<number>;
   /** Structural or text-specific state. Restored text inputs cease to be retained on binding. */
   content: NodeContent;
   /** Reversible ownership image shared by move, assembly, admission and lookup. */

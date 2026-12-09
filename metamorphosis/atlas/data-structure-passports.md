@@ -327,6 +327,21 @@ The preceding table records the earlier implementation under review. In the cons
 
 At NP03 the installer updates every participant, stamps content, journals the inverse and exposes all target deltas before a listener runs. The exceptional detail index is built separately on first demand for each delta. Owner closure clears the catalogue and revokes its reads. [Writer and compound publication](../chrysalis-i/core/document.ts) · [Index implementation](../chrysalis-i/core/standoff.ts) · [Independent qualification](../verification/i5/anchorage-review.md)
 
+During I5-A consolidation the split planner lost its references to the authoritative Maps. Its port checks the header's ownership and returns a frozen binding for a touched extent. It can stage a new extent using the writer's allocator. Only catalogue installation changes membership. The authored rank orders headers and sibling Segments. For tied ranks the admitted array position survives mutation, history replay and manual capture. A derived index built with the former tie rule requires a rebuild. [Identity review](../verification/i5-consolidation/review.md) · [Split planner](../chrysalis-i/core/semantic-split.ts)
+
+The writer prepares a fresh edit or replay before entering its callback-free installation. After the journal, participant revisions and owner revision agree, BlockPublication establishes all target deltas before delivering any. The primary participant has a direct slot. Additional participants share a transaction-local map, and a detail request indexes only the exceptional changes for its delta. Owner delivery can still inspect Block detail. The writer expires those slots before releasing discarded history. [Publication](../chrysalis-i/core/block-publication.ts) · [Writer](../chrysalis-i/core/document.ts)
+
+## I5-B · whole-Block descriptors and occurrence results
+
+| State | Owner and lifetime | Mutation, reads and invalidation |
+|---|---|---|
+| Direct descriptor image | One graph node, including structural nodes. IDs are local to that source. | The Document writer validates group, value and capability, then installs the prepared immutable image and component revision. A local channel publishes after journalling. Undo restores the original image. |
+| Placement overrides | One Workspace placement and the Workspace writer's history | A change addresses its placement slot, uses the Workspace checkpoint and wakes that placement's subscribers. The shell's wire representation retains opaque fields. |
+| Effective groups and provenance | One mounted occurrence or one explicit headless query | The reader combines applicable sources in precedence order. The mount owns dependency subscriptions and effect releases. A text splice does not invalidate direct descriptors. |
+| Saved parent contributions | An immutable derived index edition | The builder resolves owned parent relationships while it has the saved file. A reader fetches direct and derived values by source identity. The indexed edition also pins the text and Standoff postings used by a retrieved fragment. |
+
+Inspect `prepareBlockPropertyChange` to distinguish refusal, identity-preserving replacement and a genuine no-op. After `commitComponentEdit`, stop in the Block observer to inspect the installed revision and checkpoint before owner delivery. For a detached result, inspect the descriptor row and its provenance before any DOM effect is installed. [Authoring](../chrysalis-i/core/block-properties.ts) · [Resolution](../chrysalis-i/core/block-property-resolution.ts) · [Saved projection](../chrysalis-i/application/saved-block-properties.mts)
+
 ## Glossary
 
 - [Nexus](../ontology/glossary.md#term-nexus) — An operation whose simplicity, correctness or cost disproportionately affects surrounding code.

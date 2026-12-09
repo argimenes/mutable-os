@@ -26,7 +26,7 @@ interface WireIdentity {
 
 /** Assign a unique numeric session handle to each wire ID. Reserve canonical positive numeric suffixes (for example p7) first. Assign remaining
  * wire IDs unused positive handles so arbitrary authored IDs can coexist with runtime
- * allocations. */
+ * allocations. These handles identify live records only. Authored ties use array order. */
 function allocateSessionHandles(keys: string[], prefix: string) {
   const ids = new Map<string, number>();
   const used = new Set<number>();
@@ -130,7 +130,9 @@ function preserveHeaderTemplate(template: WireProperty | undefined, upgrading: b
 /** Encode the live authored inventory once for a manual save. A reassigned segment uses
  * its current target even when its original string ID came from another Block. Version 1
  * Documents stay readable by the accepted baseline while all headers fit its semantics.
- * Version 2 stores stable authored ranks and explicitly states ownership for every header. */
+ * Version 2 stores stable authored ranks and explicitly states ownership for every header.
+ * The live inventory arrives in rank and source order; emitting it in that sequence
+ * preserves the relative positions of equal-ranked records on the next admission. */
 export function captureWireStandoff(
   properties: readonly StandoffProperty[],
   identity: WireIdentity,

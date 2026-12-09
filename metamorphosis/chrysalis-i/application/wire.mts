@@ -13,9 +13,15 @@
  * [Placement](../../ontology/glossary.md#term-placement) — Window, Application or Document occurrence in the shell.
  * [Scalar gap](../../ontology/glossary.md#term-text-gap) — Block-local position between Unicode scalars.
  */
-import type { Ref, StandoffProperty } from '../sdk.ts';
+import type { BlockPropertyDescriptor, Ref, StandoffProperty } from '../sdk.ts';
 import type { Bounds } from './resource-contracts.mts';
 
+/** Identified direct or placement Property in the existing Mutable file profile.
+ * Unknown provider keys and additional fields remain opaque to this application. */
+export interface WireBlockProperty extends BlockPropertyDescriptor {
+  /** Extension metadata retained when the descriptor value or group member changes. */
+  readonly meta: Record<string, unknown>;
+}
 export interface WireBlock {
   /** Persistent Block identifier local to this wire owner. */
   id: string;
@@ -26,7 +32,7 @@ export interface WireBlock {
   /** Provider-owned JSON payload, including the canonical text field for a text-bearing Block. */
   data: Record<string, unknown>;
   /** Attached extension-authored Block properties preserved through file round trips. */
-  properties: unknown[];
+  properties: WireBlockProperty[];
 }
 /** Stored relationship identity and authored role spelling. order ranks siblings under the
  * same subject and role. */
@@ -66,7 +72,7 @@ export interface WireSegment {
   id: string;
   /** Owner-local text Block ID. */
   block: string;
-  /** Stable position in this header’s authored sequence in schema 2. Defaults to its array index. */
+  /** Schema 2 rank, defaulting to array index. Segments with equal ranks keep array order. */
   order?: number;
   /** Block-local scalar gaps, measured in the current target at the captured revision. */
   anchor:
@@ -96,7 +102,7 @@ export interface WireProperty {
   value: StandoffProperty['value'];
   /** Additional authored metadata kept on save. */
   meta: StandoffProperty['meta'];
-  /** Authored header rank under schema 2. Defaults to its array index. */
+  /** Schema 2 rank, defaulting to array index. Headers with equal ranks keep array order. */
   order?: number;
   /** Explicit semantic owner under schema 2. Under schema 1 any like-named extension field is opaque. */
   owner?: StandoffProperty['owner'];
@@ -121,7 +127,7 @@ export interface WirePlacement {
   /** Qualified Block being presented. */
   target: Ref;
   /** Opaque per-occurrence display choices. */
-  overrides: unknown[];
+  overrides: WireBlockProperty[];
   /** Desktop CSS-pixel rectangle and stack order on Window placements. */
   bounds?: Bounds;
 }

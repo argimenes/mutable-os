@@ -9,16 +9,53 @@
  * [Highlight key](../../ontology/glossary.md#term-highlight-key) — CSS Highlight registry name that connects an annotation type to paint.
  */
 import type { Registry } from '../sdk.ts';
-import { mountText, type createViews, type TextViewOptions } from '../html.ts';
+import {
+  mountText,
+  type BlockPropertyEffect,
+  type createViews,
+  type TextViewOptions,
+} from '../html.ts';
 import { types } from './foundation.ts';
+
+/** Paint one resolved CSS value on the direct content element. Restore the inline value
+ * and priority owned by the embedding view when this occurrence replaces or releases it. */
+function paintContentStyle(name: string, unit = ''): BlockPropertyEffect {
+  return ({ content }, { value }) => {
+    const style = content.style;
+    const original = style.getPropertyValue(name);
+    const priority = style.getPropertyPriority(name);
+    style.setProperty(name, String(value) + unit);
+    return () => style.setProperty(name, original, priority);
+  };
+}
+
+/** Give a heading an accessible level independently of any explicit font-size override.
+ * The live content retains its textbox role. The saved occurrence needs only one element. */
+const presentHeading: BlockPropertyEffect = ({ semantics }, { value }) => {
+  const role = semantics.getAttribute('role');
+  const level = semantics.getAttribute('aria-level');
+  semantics.setAttribute('role', 'heading');
+  semantics.setAttribute('aria-level', String(value));
+  return () => {
+    if (role === null) semantics.removeAttribute('role');
+    else semantics.setAttribute('role', role);
+    if (level === null) semantics.removeAttribute('aria-level');
+    else semantics.setAttribute('aria-level', level);
+  };
+};
 
 /** Register each foundation view and both annotation styles in the supplied view registry.
  * Text view options belong to the embedding host. */
 export function installFoundationViews(
-  views: Pick<ReturnType<typeof createViews>, 'register' | 'registerMark'>,
-  registry: Pick<Registry, 'annotation'>,
+  views: Pick<ReturnType<typeof createViews>, 'register' | 'registerMark' | 'registerBlockEffect'>,
+  registry: Registry,
   options: TextViewOptions = {},
 ) {
+  views.registerBlockEffect(registry, types.heading, presentHeading);
+  views.registerBlockEffect(registry, types.background, paintContentStyle('background-color'));
+  views.registerBlockEffect(registry, types.textColour, paintContentStyle('color'));
+  views.registerBlockEffect(registry, types.fontSize, paintContentStyle('font-size', 'px'));
+  views.registerBlockEffect(registry, types.align, paintContentStyle('text-align'));
   views.register(types.workspace, (port) => port.children('window', port.host));
   views.register(types.window, function mountWindowPresentation(port) {
     const windowFrame = document.createElement('section');

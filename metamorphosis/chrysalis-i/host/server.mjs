@@ -81,6 +81,7 @@ const server = http.createServer(async (request, response) => {
         /** Enables scoped command, menu and lookup routing unless I4 was disabled by the host. */
 
         interactions: process.env.CHRYSALIS_I4_ENABLED !== '0',
+        blockProperties: process.env.CHRYSALIS_I5B_ENABLED !== '0',
         /** Enables topology laboratory views and navigation unless I3 was disabled by the host. */
         topology: process.env.CHRYSALIS_I3_ENABLED !== '0',
       });

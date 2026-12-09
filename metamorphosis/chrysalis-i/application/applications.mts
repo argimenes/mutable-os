@@ -14,7 +14,7 @@ import type {
   Resolver,
   Resource,
 } from './resource-contracts.mts';
-import type { Ref } from '../sdk.ts';
+import type { Ref, BlockPresentationContext } from '../sdk.ts';
 import { refusal } from './commands.mts';
 
 /** Create a definition registry with independent per-start resource and mount lifetimes.
@@ -61,11 +61,11 @@ export function applicationRegistry<H>(): Applications<H> {
           resource.close(options);
         },
         /** Mount one presentation of the session’s target and return its idempotent release. Recheck liveness after the presenter returns because it can close the resource synchronously. */
-        mount(surface, target = resource.target) {
+        mount(surface, target = resource.target, context) {
           if (resource.closed) {
             throw refusal('disposed', 'Application is closed');
           }
-          const disposeSurface = presentResource(resource, target, surface);
+          const disposeSurface = presentResource(resource, target, surface, context);
           // A provider can synchronously close the Application while creating its surface.
           if (resource.closed) {
             disposeSurface();
@@ -100,11 +100,12 @@ export function installEditorApplication<H>(
   resolver: Resolver,
   views: {
     /** Attach this resource target to one host surface. The returned function releases that presentation. */
-    mount(resource: Resource, ref: Ref, surface: H): () => void;
+    mount(resource: Resource, ref: Ref, surface: H, context?: BlockPresentationContext): () => void;
   },
 ) {
   applications.register('core/editor@1', async ({ key, create, applicationId, ...options }) => ({
     resource: await (create ? resolver.create(key, options) : resolver.open(key, options)),
-    present: (resource, target, surface) => views.mount(resource, target, surface),
+    present: (resource, target, surface, context) =>
+      views.mount(resource, target, surface, context),
   }));
 }

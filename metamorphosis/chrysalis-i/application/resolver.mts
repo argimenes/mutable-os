@@ -80,7 +80,10 @@ export function createResolver({
   registry,
   commands,
   authorize = () => true,
+  blockProperties = true,
 }: {
+  /** Enable whole-Block authoring and presentation for this resolver's resident Documents. */
+  blockProperties?: boolean;
   /** Registered semantic types used to admit this resolver’s files. */
   registry: Registry;
 
@@ -140,7 +143,7 @@ export function createResolver({
     if (slotByOwner.has(file.owner)) {
       throw refusal('conflict', 'Document ID already bound to another filename');
     }
-    const resident = reconstructResidentDocument(registry, file, !!seed);
+    const resident = reconstructResidentDocument(registry, file, !!seed, blockProperties);
     /** Compare-and-replace token and save queue attached to this filename. */
     const binding = bindFileForConditionalSave(storage, slot.key, record?.token ?? null);
     /** Reconstructed graph, epoch and captured wire state shared by this slot’s leases. */

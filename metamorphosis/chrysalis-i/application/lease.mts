@@ -10,7 +10,7 @@
  * [Grant](../../ontology/glossary.md#term-grant) — permission checked for an action and target.
  * [Pin](../../ontology/glossary.md#term-pin) — a claim keeping the resident alive through cleanup or I/O.
  */
-import type { Editor, Ref, Receipt, SemanticCommand } from '../sdk.ts';
+import type { BlockPropertyCommand, Editor, Ref, Receipt, SemanticCommand } from '../sdk.ts';
 import type { ResidentDocument } from './document.mts';
 import type { LeaseCommandServices, LeaseResidency } from './resolver.mts';
 import type { SavedReceipt } from './command-contracts.mts';
@@ -39,6 +39,20 @@ export function createResidentLease(
 ): Resource {
   const { registry, commands, authorize } = commandServices;
   const runtime = resident.runtime;
+  /** Complete actor admission before checking the wire groups a newly installed provider
+   * might now claim. Both the direct Resource method and registered commands use this
+   * boundary while the writer is guarded and before an undo entry exists. */
+  function dispatchLeasedBlockProperty(
+    ref: Ref,
+    command: BlockPropertyCommand,
+    revision: number,
+    admit: () => void,
+  ) {
+    return runtime.changeBlockProperty(ref, command, revision, () => {
+      admit();
+      if (command.kind === 'set') resident.wire!.requireAvailablePropertyGroup(ref.id, command.type);
+    });
+  }
   // Callbacks owned by this lease, removed on explicit release or drained by close.
   const leaseCleanups = new Set<() => void>();
   // Source identity owns wrapper reuse. A cache entry alone cannot keep a permanently
@@ -244,6 +258,7 @@ export function createResidentLease(
           textEditor().readRange(startScalarGap, endScalarGap),
         intersect: (startScalarGap, endScalarGap) =>
           textEditor().intersect(startScalarGap, endScalarGap),
+        blockProperties: () => runtime.blockProperties(captureLiveReference(resolvedRef)),
         queryStandoff: (query) => semantics.query(textEditor().target.id, query),
         canUndo: resident.authority.history.canUndo,
         canRedo: resident.authority.history.canRedo,
@@ -278,6 +293,8 @@ export function createResidentLease(
         return focus ? { ...receipt, focus } : receipt;
       },
       applyStandoff: dispatchLeasedStandoff,
+      applyBlockProperty: (command, revision, revalidate) =>
+        dispatchLeasedBlockProperty(resolvedRef, command, revision, revalidate),
       move: (args, revision) => runtime.move(root, args, revision),
       save: () => residency.save(),
       /** Ask the external authorizer about this actor and action, routing edits to text and
@@ -285,11 +302,10 @@ export function createResidentLease(
        * can close the lease. */
       permits: (action) => {
         requireLiveLease();
-        if (action === 'edit' && !editor) return false;
         const allowed = authorize({
           actor,
           action,
-          target: action === 'edit' ? textEditor().target : root,
+          target: action === 'edit' ? resolvedRef : root,
         });
         requireLiveLease();
         return allowed;
@@ -430,6 +446,33 @@ export function createResidentLease(
   }
   return Object.freeze<Resource>({
     semantics,
+    get blockPropertiesEnabled() {
+      requireLiveLease();
+      return runtime.blockPropertiesEnabled;
+    },
+    blockProperties(ref) {
+      return runtime.blockProperties(captureLiveReference(ref));
+    },
+    subscribeBlockProperties(ref, changed, failed, closed) {
+      const target = captureLiveReference(ref);
+      return trackLeaseSubscription(
+        (end, fail) => runtime.subscribeBlockProperties(target, changed, fail, end),
+        closed,
+        failed,
+      );
+    },
+    changeBlockProperty(ref, command, revision) {
+      const target = Object.freeze(captureLiveReference(ref));
+      const detached = structuredClone(command);
+      const checkGrant = () => {
+        requireLiveLease();
+        const permitted = authorize({ actor, action: 'edit', target });
+        requireLiveLease();
+        if (!permitted) throw refusal('forbidden', 'Block Property edit authority required');
+      };
+      checkGrant();
+      return dispatchLeasedBlockProperty(target, detached, revision, checkGrant);
+    },
     key: residency.key,
     owner: resident.owner,
     root,

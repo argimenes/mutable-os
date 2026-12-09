@@ -23,6 +23,8 @@ export interface Position {
 }
 /** Supply the initial record for one identifiable unit of authored content or composition. Admission resolves its declared type and builds a live node. The Document writer binds a text port to its Block-local buffer. */
 export interface BlockAdmissionRecord extends BlockReference {
+  /** Directly authored whole-Block descriptors. Array order is preserved during admission. */
+  readonly properties?: readonly import('./block-properties.ts').BlockPropertyDescriptor[];
   /** Registry key providing the Block’s capabilities and relationship roles. */
   readonly type: string;
   /** Last independently known revision affecting this Block’s text or Properties, bounded by the restored owner revision. Omit when unknown. */
@@ -118,7 +120,7 @@ export interface Assembly {
   /** New Block records staged in this owner before resolving placements. */
   create?: readonly Omit<
     BlockAdmissionRecord,
-    'owner' | 'marks' | 'contentRevision' | 'relationshipRevision'
+    'owner' | 'marks' | 'properties' | 'contentRevision' | 'relationshipRevision'
   >[];
   /** Ordered ownership changes to apply as one reversible structural operation. */
   place: readonly Move[];
@@ -150,3 +152,21 @@ export type Edge = RelationshipAdmissionRecord;
 
 /** Compatibility spelling for PropertySegmentSnapshot. */
 export type Mark = PropertySegmentSnapshot;
+
+/** Request a mutation of one Block's direct descriptors or one placement's overrides.
+ * A set preserves the installed identity of the member it replaces in the same group. */
+export type BlockPropertyCommand =
+  | {
+      /** Author or replace the registered group member. */
+      readonly kind: 'set';
+      /** Versioned registered type key. */
+      readonly type: string;
+      /** JSON detached and validated by the receiving authority. */
+      readonly value: import('./standoff.ts').JsonValue;
+    }
+  | {
+      /** Remove one installed descriptor by its durable ID within this scope. */
+      readonly kind: 'remove';
+      /** Existing local descriptor identity. */
+      readonly id: string;
+    };

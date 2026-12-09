@@ -259,6 +259,22 @@ test('cold reader refuses missing, misaddressed, corrupt and mixed-edition pages
   }
   const a = await buildEdition();
   const b = await buildEdition();
+  // The former index stored session handles in the two tie columns. It lacks the
+  // original array positions and must be rebuilt from the authored edition.
+  await assert.rejects(
+    retrieveAnnotatedBlock(
+      {
+        async read(key) {
+          const row = JSON.parse(a.get(key));
+          assert.equal(JSON.parse(key)[1], 'block');
+          delete row.data.orderFormat;
+          return JSON.stringify(row);
+        },
+      },
+      ref,
+    ),
+    /Rebuild the saved Block index for authored order/,
+  );
   // Both builds use the same Document revision; comparing just that number would admit mixing.
   function readWithPage(replace) {
     return retrieveAnnotatedBlock(
@@ -381,10 +397,10 @@ test('equal authored ranks have the same header and segment order after live or 
     ref,
   );
   assert.deepEqual(live, [
-    ['p2', 's4'],
-    ['p2', 's6'],
-    ['p99', 's3'],
     ['p99', 's8'],
+    ['p99', 's3'],
+    ['p2', 's6'],
+    ['p2', 's4'],
   ]);
   assert.deepEqual(
     result.segments.map(({ header, segment }) => [header.id, segment.id]),

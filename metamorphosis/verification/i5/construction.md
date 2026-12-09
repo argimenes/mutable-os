@@ -44,6 +44,10 @@ From `metamorphosis/chrysalis-i` under Node 22, run `npm ci --include=optional`,
 
 For the dense comparison, copy the historical [paired driver](../foundational-design-consolidation/compare-work.mjs) to a temporary directory and apply [the additional counter assertions](dense-counter-check.patch) there. Run it with `node --expose-gc --experimental-strip-types` and the absolute baseline and candidate repository roots. The patch keeps equality for every original counter and checks the three I5 counters independently. The [application driver](../foundational-design-consolidation/compare-application-dispatch.mjs) takes the two package directories. From the repository root, verify the measured source files with `shasum -a 256 -c metamorphosis/chrysalis-i/qualification/i5/sources.sha256`.
 
+## Stage B submission and consolidated A checkpoint
+
+The Stage A delivery above records the historical candidate. Its authored-order correction and new gate precede the Stage B construction. Stage B adds whole-Block authoring on text and structural Blocks, placement overrides under Workspace history, headless provenance and independently presented saved results. The independent consumer registers an editorial property through the public SDK. I5-C through I5-E and human architectural acceptance remain pending. [A–H delivery report](../i5-consolidation/delivery.md) · [Qualification and checksums](../i5-consolidation/qualification.md)
+
 ## Glossary
 
 - [Standoff Property](../../ontology/glossary.md#term-property) — an identified annotation with one semantic header and separately anchored extents.

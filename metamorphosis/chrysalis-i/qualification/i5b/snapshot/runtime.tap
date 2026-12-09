@@ -1,0 +1,896 @@
+(node:62819) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:62827) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: non-text Document survives first and last text, structural replay, manual save and cold load
+ok 1 - non-text Document survives first and last text, structural replay, manual save and cold load
+  ---
+  duration_ms: 368.738792
+  ...
+# Subtest: a future own Editor member stays behind the restricted lease port
+ok 2 - a future own Editor member stays behind the restricted lease port
+  ---
+  duration_ms: 28.55675
+  ...
+# Subtest: lease closure ends dependent readers once and leaves a sibling editor active
+ok 3 - lease closure ends dependent readers once and leaves a sibling editor active
+  ---
+  duration_ms: 53.756458
+  ...
+# Subtest: source checks, origin accessors and expected version cannot reauthorize withdrawn work
+ok 4 - source checks, origin accessors and expected version cannot reauthorize withdrawn work
+  ---
+  duration_ms: 38.40375
+  ...
+# Subtest: cold admission rejects a Block revision beyond its owner before publishing a filename
+ok 5 - cold admission rejects a Block revision beyond its owner before publishing a filename
+  ---
+  duration_ms: 61.736666
+  ...
+# Subtest: retiring the initial editor removes its discovery hint until structural undo
+ok 6 - retiring the initial editor removes its discovery hint until structural undo
+  ---
+  duration_ms: 58.201
+  ...
+# Subtest: permanent editor retirement ends its owner listener while the lease keeps observing
+ok 7 - permanent editor retirement ends its owner listener while the lease keeps observing
+  ---
+  duration_ms: 67.938917
+  ...
+# Subtest: a misregistered primitive cannot use a restricted Editor method to save
+ok 8 - a misregistered primitive cannot use a restricted Editor method to save
+  ---
+  duration_ms: 3.101333
+  ...
+# Subtest: an installation fault preserves the stored image and explicitly discarding the final lease permits recovery
+ok 9 - an installation fault preserves the stored image and explicitly discarding the final lease permits recovery
+  ---
+  duration_ms: 68.397208
+  ...
+# Subtest: reference accessors can revoke an actor before graph reads or observer registration
+ok 10 - reference accessors can revoke an actor before graph reads or observer registration
+  ---
+  duration_ms: 183.170125
+  ...
+# Subtest: temporary registration handles are withdrawn once on synchronous close, failure or lease withdrawal
+ok 11 - temporary registration handles are withdrawn once on synchronous close, failure or lease withdrawal
+  ---
+  duration_ms: 135.919875
+  ...
+# (node:62828) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: resolved module edges respect the SDK, including re-exports and dynamic imports
+ok 12 - resolved module edges respect the SDK, including re-exports and dynamic imports
+  ---
+  duration_ms: 1235.296458
+  ...
+# Subtest: semantic SDK and all registered foundation types compile without DOM or Node globals
+ok 13 - semantic SDK and all registered foundation types compile without DOM or Node globals
+  ---
+  duration_ms: 5242.346292
+  ...
+# Subtest: Solid fixture and independent browser workload import only public host and semantic entries
+ok 14 - Solid fixture and independent browser workload import only public host and semantic entries
+  ---
+  duration_ms: 77.754041
+  ...
+# Subtest: I2 desktop, local adapter and independent fixtures use public semantic, admission and lifecycle entries
+ok 15 - I2 desktop, local adapter and independent fixtures use public semantic, admission and lifecycle entries
+  ---
+  duration_ms: 326.384209
+  ...
+# Subtest: physical input and semantic authority have no concrete composite dispatch
+ok 16 - physical input and semantic authority have no concrete composite dispatch
+  ---
+  duration_ms: 2.025833
+  ...
+# Subtest: the headless arbiter is independent of gesture vocabulary, native events and providers
+ok 17 - the headless arbiter is independent of gesture vocabulary, native events and providers
+  ---
+  duration_ms: 0.771
+  ...
+# (node:62829) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: reject runtime disposal atomically throughout block and owner publication, continue after failure
+ok 18 - reject runtime disposal atomically throughout block and owner publication, continue after failure
+  ---
+  duration_ms: 12.980375
+  ...
+# Subtest: owner metadata is filtered by dependency, content is local, no-op and rejection are quiet
+ok 19 - owner metadata is filtered by dependency, content is local, no-op and rejection are quiet
+  ---
+  duration_ms: 32.906917
+  ...
+# Subtest: large text splices and Unicode conversions match an independent scalar-array oracle
+ok 20 - large text splices and Unicode conversions match an independent scalar-array oracle
+  ---
+  duration_ms: 958.253666
+  ...
+# Subtest: candidate queries, affinities, consumption and exact inverse match reconstructed membership
+ok 21 - candidate queries, affinities, consumption and exact inverse match reconstructed membership
+  ---
+  duration_ms: 943.189625
+  ...
+# Subtest: shared sparse handles survive disjoint prefix insertion and are reclaimed at retirement
+ok 22 - shared sparse handles survive disjoint prefix insertion and are reclaimed at retirement
+  ---
+  duration_ms: 118.724667
+  ...
+# Subtest: history preimage units survive Undo and release on divergent edits or disposal
+ok 23 - history preimage units survive Undo and release on divergent edits or disposal
+  ---
+  duration_ms: 2.121
+  ...
+# Subtest: large prefix edit bounds reindexing and sparse Cell demand to the active Block
+ok 24 - large prefix edit bounds reindexing and sparse Cell demand to the active Block
+  ---
+  duration_ms: 407.634125
+  ...
+# Subtest: lazy Cell reads within an earlier subscriber observe one coherent accepted generation
+ok 25 - lazy Cell reads within an earlier subscriber observe one coherent accepted generation
+  ---
+  duration_ms: 1.878209
+  ...
+# Subtest: continuous prefix typing keeps text and optional Cell directories bounded
+ok 26 - continuous prefix typing keeps text and optional Cell directories bounded
+  ---
+  duration_ms: 175.913583
+  ...
+# (node:62830) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: overlapping replacements, explicit retirement, exact inverses and divergent history
+ok 27 - overlapping replacements, explicit retirement, exact inverses and divergent history
+  ---
+  duration_ms: 34.57875
+  ...
+# Subtest: registration is atomic, graph validates both ends, ownership and minimum counts
+ok 28 - registration is atomic, graph validates both ends, ownership and minimum counts
+  ---
+  duration_ms: 3.265667
+  ...
+# Subtest: outside types exercise the same accepted and rejected mutation paths as built-ins
+ok 29 - outside types exercise the same accepted and rejected mutation paths as built-ins
+  ---
+  duration_ms: 52.239167
+  ...
+# Subtest: only the edited bucket and subscribers participate with 1 or 1000 unrelated clients
+ok 30 - only the edited bucket and subscribers participate with 1 or 1000 unrelated clients
+  ---
+  duration_ms: 336.136958
+  ...
+# Subtest: generated scalar edits agree with independent string, coordinate and Cell oracles
+ok 31 - generated scalar edits agree with independent string, coordinate and Cell oracles
+  ---
+  duration_ms: 202.484875
+  ...
+# Subtest: post-commit delivery is isolated, immutable, non-reentrant and disposable
+ok 32 - post-commit delivery is isolated, immutable, non-reentrant and disposable
+  ---
+  duration_ms: 28.783834
+  ...
+# Subtest: seeded range changes and local queries agree with a per-character membership oracle
+ok 33 - seeded range changes and local queries agree with a per-character membership oracle
+  ---
+  duration_ms: 275.964
+  ...
+# Subtest: partially read caller arguments cannot cause a nested mutation during admission
+ok 34 - partially read caller arguments cannot cause a nested mutation during admission
+  ---
+  duration_ms: 20.407666
+  ...
+# Subtest: a refused move reads no destination index when its source has no movable parent
+ok 35 - a refused move reads no destination index when its source has no movable parent
+  ---
+  duration_ms: 25.380542
+  ...
+# Subtest: move, assembly and text history restore sibling order and the same text editor
+ok 36 - move, assembly and text history restore sibling order and the same text editor
+  ---
+  duration_ms: 14.439584
+  ...
+# (node:62831) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: compact forward, inverse and redo preserve suffix IDs with bounded directory and overlap work
+ok 37 - compact forward, inverse and redo preserve suffix IDs with bounded directory and overlap work
+  ---
+  duration_ms: 1044.985
+  ...
+# Subtest: a shared gap splits by affinity once, spares an adjacent deletion and releases divergent preimages
+ok 38 - a shared gap splits by affinity once, spares an adjacent deletion and releases divergent preimages
+  ---
+  duration_ms: 220.660083
+  ...
+# Subtest: external revision-specific details survive later commits and reject a delayed lookup
+ok 39 - external revision-specific details survive later commits and reject a delayed lookup
+  ---
+  duration_ms: 49.10075
+  ...
+# Subtest: generated production splices and both history directions agree with scalar membership for every affinity
+ok 40 - generated production splices and both history directions agree with scalar membership for every affinity
+  ---
+  duration_ms: 421.559709
+  ...
+# Subtest: surviving handles and subtree maxima remain ordered through page splits, merges and inverse replay
+ok 41 - surviving handles and subtree maxima remain ordered through page splits, merges and inverse replay
+  ---
+  duration_ms: 499.953209
+  ...
+# (node:62832) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: large pasted spans remain lazy and preserve both boundary Cell identities
+ok 42 - large pasted spans remain lazy and preserve both boundary Cell identities
+  ---
+  duration_ms: 73.183542
+  ...
+# Subtest: Cell work distinguishes new identities from transferred and dropped references
+ok 43 - Cell work distinguishes new identities from transferred and dropped references
+  ---
+  duration_ms: 2.507
+  ...
+# Subtest: one valid lookup can compare several page ends and an invalid index compares none
+ok 44 - one valid lookup can compare several page ends and an invalid index compares none
+  ---
+  duration_ms: 0.756083
+  ...
+# (node:62833) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a root with no text owns creation, removal, stable replay and dirty identity
+ok 45 - a root with no text owns creation, removal, stable replay and dirty identity
+  ---
+  duration_ms: 77.725875
+  ...
+# Subtest: the first text subscriber sees stamped ownership, text metadata and coherent history on commit and replay
+ok 46 - the first text subscriber sees stamped ownership, text metadata and coherent history on commit and replay
+  ---
+  duration_ms: 120.1275
+  ...
+# Subtest: admission rejects ill-formed candidates, false restored clocks and retirement of referenced targets without changing the graph
+ok 47 - admission rejects ill-formed candidates, false restored clocks and retirement of referenced targets without changing the graph
+  ---
+  duration_ms: 7.60275
+  ...
+# Subtest: the last inactive history hold closes after observer delivery and finalisation
+ok 48 - the last inactive history hold closes after observer delivery and finalisation
+  ---
+  duration_ms: 2.309958
+  ...
+# Subtest: runtime disposes two headless owners before an editor-close callback can mutate the other
+ok 49 - runtime disposes two headless owners before an editor-close callback can mutate the other
+  ---
+  duration_ms: 0.85075
+  ...
+# Subtest: text and Property revision maintenance stays bounded as unrelated Blocks grow
+ok 50 - text and Property revision maintenance stays bounded as unrelated Blocks grow
+  ---
+  duration_ms: 70.137917
+  ...
+# Subtest: restored and created text use the same metadata rule for ordinary edits and replay
+ok 51 - restored and created text use the same metadata rule for ordinary edits and replay
+  ---
+  duration_ms: 17.439959
+  ...
+# Subtest: cold admission checks restored components and every owner against one captured baseline
+ok 52 - cold admission checks restored components and every owner against one captured baseline
+  ---
+  duration_ms: 1.861125
+  ...
+# Subtest: a reference getter cannot observe a sealed owner after a failed installation
+ok 53 - a reference getter cannot observe a sealed owner after a failed installation
+  ---
+  duration_ms: 7.306125
+  ...
+# (node:62835) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: mixed finite owner history agrees with an independent snapshot model across save, eviction, replay and branch replacement
+ok 54 - mixed finite owner history agrees with an independent snapshot model across save, eviction, replay and branch replacement
+  ---
+  duration_ms: 101.901333
+  ...
+# (node:62837) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a third-party presentation registers through the exported host SDK and loses its lease at unmount
+ok 55 - a third-party presentation registers through the exported host SDK and loses its lease at unmount
+  ---
+  duration_ms: 41.768042
+  ...
+# Subtest: the public semantic entry point exposes factories and a disposable materialisation only
+ok 56 - the public semantic entry point exposes factories and a disposable materialisation only
+  ---
+  duration_ms: 31.084208
+  ...
+# Subtest: a bounded-read consumer can construct independent lazy projections through public contracts
+ok 57 - a bounded-read consumer can construct independent lazy projections through public contracts
+  ---
+  duration_ms: 105.897041
+  ...
+# Subtest: atomic registration reserves the exact detached provider keys after all callbacks return
+ok 58 - atomic registration reserves the exact detached provider keys after all callbacks return
+  ---
+  duration_ms: 1.087625
+  ...
+# Subtest: a projection releases even a source that ends inside subscription registration
+ok 59 - a projection releases even a source that ends inside subscription registration
+  ---
+  duration_ms: 0.734791
+  ...
+# Subtest: JavaScript providers cannot retain mutable values through installed string declarations
+ok 60 - JavaScript providers cannot retain mutable values through installed string declarations
+  ---
+  duration_ms: 0.725416
+  ...
+# (node:62850) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: truncated or incomplete successful HTTP receipts verify bytes or report a competing replacement
+ok 61 - truncated or incomplete successful HTTP receipts verify bytes or report a competing replacement
+  ---
+  duration_ms: 246.88575
+  ...
+# (node:62855) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a repeat launch discovers the live writer and checks its Workspace
+ok 62 - a repeat launch discovers the live writer and checks its Workspace
+  ---
+  duration_ms: 3103.077042
+  ...
+# (node:62870) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: memory provider qualifies capture, conflict, failure, uncertainty, restart and independent Workspace
+ok 63 - memory provider qualifies capture, conflict, failure, uncertainty, restart and independent Workspace
+  ---
+  duration_ms: 445.790625
+  ...
+# Subtest: folder provider qualifies capture, conflict, failure, uncertainty, restart and independent Workspace
+ok 64 - folder provider qualifies capture, conflict, failure, uncertainty, restart and independent Workspace
+  ---
+  duration_ms: 214.627958
+  ...
+# Subtest: resolver coalesces sibling, root and child requests; cancels individual and abandoned acquisitions
+ok 65 - resolver coalesces sibling, root and child requests; cancels individual and abandoned acquisitions
+  ---
+  duration_ms: 62.397958
+  ...
+# Subtest: registered commands admit native and independent edits with the same refusal and capability checks
+ok 66 - registered commands admit native and independent edits with the same refusal and capability checks
+  ---
+  duration_ms: 88.735542
+  ...
+# Subtest: opaque data and sparse identities survive a registered, absent and restored extension
+ok 67 - opaque data and sparse identities survive a registered, absent and restored extension
+  ---
+  duration_ms: 307.920917
+  ...
+# Subtest: typing cost is independent of unrelated files and Blocks, history stays bounded, Save cuts groups
+ok 68 - typing cost is independent of unrelated files and Blocks, history stays bounded, Save cuts groups
+  ---
+  duration_ms: 171.700416
+  ...
+# Subtest: process death at either side of replacement leaves a complete readable file
+ok 69 - process death at either side of replacement leaves a complete readable file
+  ---
+  duration_ms: 425.058625
+  ...
+# Subtest: application registration serves a headless caller and two disposable surfaces during Save
+ok 70 - application registration serves a headless caller and two disposable surfaces during Save
+  ---
+  duration_ms: 11.259917
+  ...
+# Subtest: Workspace admission preserves opaque fields and external placement identity or refuses a corrupt shell
+ok 71 - Workspace admission preserves opaque fields and external placement identity or refuses a corrupt shell
+  ---
+  duration_ms: 10.519542
+  ...
+# Subtest: a later explicit Save verifies an earlier uncertain replacement before writing new edits
+ok 72 - a later explicit Save verifies an earlier uncertain replacement before writing new edits
+  ---
+  duration_ms: 15.280209
+  ...
+# Subtest: Workspace round-trips independent Application instances and explicitly shared placements
+ok 73 - Workspace round-trips independent Application instances and explicitly shared placements
+  ---
+  duration_ms: 21.220166
+  ...
+# Subtest: dirty veto preserves mounts; accepted close revokes before callbacks and releases despite failures
+ok 74 - dirty veto preserves mounts; accepted close revokes before callbacks and releases despite failures
+  ---
+  duration_ms: 7.703834
+  ...
+# Subtest: closing inside present disposes the returned surface and leaves an independent peer usable
+ok 75 - closing inside present disposes the returned surface and leaves an independent peer usable
+  ---
+  duration_ms: 7.74275
+  ...
+# Subtest: prepared action must match discovery even when both grants are held
+ok 76 - prepared action must match discovery even when both grants are held
+  ---
+  duration_ms: 14.621125
+  ...
+# Subtest: provider settings agree across core creation, application save and cold admission of an empty draft
+ok 77 - provider settings agree across core creation, application save and cold admission of an empty draft
+  ---
+  duration_ms: 13.624417
+  ...
+# (node:62871) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a nested navigation request preserves role boundaries, physical direction and scope
+ok 78 - a nested navigation request preserves role boundaries, physical direction and scope
+  ---
+  duration_ms: 336.37375
+  ...
+# Subtest: vertical arrows follow the active margin lane through nested sequences
+ok 79 - vertical arrows follow the active margin lane through nested sequences
+  ---
+  duration_ms: 52.110709
+  ...
+# Subtest: navigation discovery snapshots provider behaviour and rejects invalid peers and configurations
+ok 80 - navigation discovery snapshots provider behaviour and rejects invalid peers and configurations
+  ---
+  duration_ms: 254.065833
+  ...
+# Subtest: the Document writer interleaves reversible relationship and text edits and reconstructs stable identities
+ok 81 - the Document writer interleaves reversible relationship and text edits and reconstructs stable identities
+  ---
+  duration_ms: 104.315709
+  ...
+# Subtest: structural admission refuses invalid indices, cycles, fixed boundaries and missing grants atomically
+ok 82 - structural admission refuses invalid indices, cycles, fixed boundaries and missing grants atomically
+  ---
+  duration_ms: 115.709292
+  ...
+# Subtest: entry skips ineligible children and a host can restrict navigation independently of editing
+ok 83 - entry skips ineligible children and a host can restrict navigation independently of editing
+  ---
+  duration_ms: 78.97225
+  ...
+# Subtest: independent deferred surface provider handles none
+ok 84 - independent deferred surface provider handles none
+  ---
+  duration_ms: 50.807125
+  ...
+# Subtest: independent deferred surface provider handles new input
+ok 85 - independent deferred surface provider handles new input
+  ---
+  duration_ms: 93.012458
+  ...
+# Subtest: independent deferred surface provider handles unmount
+ok 86 - independent deferred surface provider handles unmount
+  ---
+  duration_ms: 31.480416
+  ...
+# Subtest: independent deferred surface provider handles close
+ok 87 - independent deferred surface provider handles close
+  ---
+  duration_ms: 35.155083
+  ...
+# Subtest: independent deferred surface provider handles withdrawn entry grant
+ok 88 - independent deferred surface provider handles withdrawn entry grant
+  ---
+  duration_ms: 61.7555
+  ...
+# Subtest: independent deferred surface provider handles provider failure
+ok 89 - independent deferred surface provider handles provider failure
+  ---
+  duration_ms: 37.264292
+  ...
+# Subtest: a movable independent parent can impose cardinality and undo preserves the original sparse wire order
+ok 90 - a movable independent parent can impose cardinality and undo preserves the original sparse wire order
+  ---
+  duration_ms: 22.887416
+  ...
+# Subtest: a passive focus target and an empty Container participate through independent entry policies
+ok 91 - a passive focus target and an empty Container participate through independent entry policies
+  ---
+  duration_ms: 39.994125
+  ...
+# Subtest: transfer to an independent qualified role preserves its wire name and order on restart
+ok 92 - transfer to an independent qualified role preserves its wire name and order on restart
+  ---
+  duration_ms: 52.683792
+  ...
+# Subtest: origin, enclosing domains and destination obey the same live navigation grant
+ok 93 - origin, enclosing domains and destination obey the same live navigation grant
+  ---
+  duration_ms: 26.967458
+  ...
+# Subtest: view entry accepts an immediate constituent and refuses unrelated nominations
+ok 94 - view entry accepts an immediate constituent and refuses unrelated nominations
+  ---
+  duration_ms: 39.412666
+  ...
+# Subtest: same-parent role transfer retires the listed source before mounting the new focus provider
+ok 95 - same-parent role transfer retires the listed source before mounting the new focus provider
+  ---
+  duration_ms: 1606.354542
+  ...
+# Subtest: same-parent role transfer retires the individually mounted source before mounting the new focus provider
+ok 96 - same-parent role transfer retires the individually mounted source before mounting the new focus provider
+  ---
+  duration_ms: 48.500084
+  ...
+# Subtest: recursively nested Lists traverse in both directions and retain their tree across cold reconstruction
+ok 97 - recursively nested Lists traverse in both directions and retain their tree across cold reconstruction
+  ---
+  duration_ms: 191.544833
+  ...
+# Subtest: I3 enters a directly editable host at its own caret and delegates its boundary to its parent
+ok 98 - I3 enters a directly editable host at its own caret and delegates its boundary to its parent
+  ---
+  duration_ms: 40.520417
+  ...
+# (node:62872) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: scope stack suspends and resumes parents, delegates by priority, expires with its provider
+ok 99 - scope stack suspends and resumes parents, delegates by priority, expires with its provider
+  ---
+  duration_ms: 3.821459
+  ...
+# Subtest: independent lookup providers obey the same cancellation, failure, withdrawal and ordering contract
+ok 100 - independent lookup providers obey the same cancellation, failure, withdrawal and ordering contract
+  ---
+  duration_ms: 6.107917
+  ...
+# Subtest: reading-order promotion preserves a subtree, following siblings, identity and opaque data through exact history and restart
+ok 101 - reading-order promotion preserves a subtree, following siblings, identity and opaque data through exact history and restart
+  ---
+  duration_ms: 465.213541
+  ...
+# Subtest: selected consecutive sibling moves use one transaction and preserve individual children
+ok 102 - selected consecutive sibling moves use one transaction and preserve individual children
+  ---
+  duration_ms: 71.745958
+  ...
+# Subtest: split and list exit preserve scalar gaps, content, empty-container retirement and reversible placement
+ok 103 - split and list exit preserve scalar gaps, content, empty-container retirement and reversible placement
+  ---
+  duration_ms: 120.692084
+  ...
+# Subtest: the registered list command transfers a crossing Document Property and saves both active targets
+ok 104 - the registered list command transfers a crossing Document Property and saves both active targets
+  ---
+  duration_ms: 89.155625
+  ...
+# Subtest: compound refusal leaves previous graph, dirty and revision intact including a late invalid edge or annotated split
+ok 105 - compound refusal leaves previous graph, dirty and revision intact including a late invalid edge or annotated split
+  ---
+  duration_ms: 94.235125
+  ...
+# Subtest: one registry supports exposures, independent metadata, aliases, tag and relation queries, revalidation and withdrawal
+ok 106 - one registry supports exposures, independent metadata, aliases, tag and relation queries, revalidation and withdrawal
+  ---
+  duration_ms: 103.404083
+  ...
+# Subtest: collective annotation validates the last scalar range before any publication
+ok 107 - collective annotation validates the last scalar range before any publication
+  ---
+  duration_ms: 40.675542
+  ...
+# Subtest: ordinary input visits no discovery predicates, unrelated bindings, text snapshots or topology projections
+ok 108 - ordinary input visits no discovery predicates, unrelated bindings, text snapshots or topology projections
+  ---
+  duration_ms: 978.150333
+  ...
+# Subtest: both laboratory lookup implementations can replace each other without a change to the session
+ok 109 - both laboratory lookup implementations can replace each other without a change to the session
+  ---
+  duration_ms: 772.658417
+  ...
+# Subtest: disposal during command preparation cancels admission and an independent context query expires with its lease
+ok 110 - disposal during command preparation cancels admission and an independent context query expires with its lease
+  ---
+  duration_ms: 25.149209
+  ...
+# Subtest: a created Grid accepts edits, sparse original wire identities survive and reconstruction restores new content and ranges
+ok 111 - a created Grid accepts edits, sparse original wire identities survive and reconstruction restores new content and ranges
+  ---
+  duration_ms: 32.325667
+  ...
+# Subtest: List traversal inside a Grid exhausts the List before the outer spatial step
+ok 112 - List traversal inside a Grid exhausts the List before the outer spatial step
+  ---
+  duration_ms: 27.487542
+  ...
+# Subtest: withdrawing a nested mode releases other participants even if one disposer fails
+ok 113 - withdrawing a nested mode releases other participants even if one disposer fails
+  ---
+  duration_ms: 0.443667
+  ...
+# Subtest: a withdrawn lookup result expires even while its source revision remains current
+ok 114 - a withdrawn lookup result expires even while its source revision remains current
+  ---
+  duration_ms: 31.3725
+  ...
+# Subtest: generated indent and outdent sequences preserve independently traversed wire reading order
+ok 115 - generated indent and outdent sequences preserve independently traversed wire reading order
+  ---
+  duration_ms: 114.717958
+  ...
+# Subtest: generated membership IDs cannot collide with arbitrary original relation or new Block IDs
+ok 116 - generated membership IDs cannot collide with arbitrary original relation or new Block IDs
+  ---
+  duration_ms: 78.051375
+  ...
+# Subtest: final authorization observes cancellation of either captured lifetime on a still-live Document
+ok 117 - final authorization observes cancellation of either captured lifetime on a still-live Document
+  ---
+  duration_ms: 248.612
+  ...
+# Subtest: a final grant can release the lease, withdraw a command or commit a peer edit before admission
+ok 118 - a final grant can release the lease, withdraw a command or commit a peer edit before admission
+  ---
+  duration_ms: 211.607083
+  ...
+# Subtest: a legacy annotation validator expiring its invocation refuses before the writer commits
+ok 119 - a legacy annotation validator expiring its invocation refuses before the writer commits
+  ---
+  duration_ms: 32.443083
+  ...
+# (node:62873) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: cold fragment reads scale with its pages and distinct headers across unrelated Blocks
+ok 120 - cold fragment reads scale with its pages and distinct headers across unrelated Blocks
+  ---
+  duration_ms: 687.207542
+  ...
+# Subtest: ordinary registered Text presentation paints read-only rich results and releases one occurrence
+ok 121 - ordinary registered Text presentation paints read-only rich results and releases one occurrence
+  ---
+  duration_ms: 355.350125
+  ...
+# Subtest: cancellation during descriptor I/O starts no page reads or presentation
+ok 122 - cancellation during descriptor I/O starts no page reads or presentation
+  ---
+  duration_ms: 6.19025
+  ...
+# Subtest: cold reader refuses missing, misaddressed, corrupt and mixed-edition pages
+ok 123 - cold reader refuses missing, misaddressed, corrupt and mixed-edition pages
+  ---
+  duration_ms: 3.4005
+  ...
+# Subtest: whole and clipped reads distinguish EOF points and version-one ownership
+ok 124 - whole and clipped reads distinguish EOF points and version-one ownership
+  ---
+  duration_ms: 1.215916
+  ...
+# Subtest: equal authored ranks have the same header and segment order after live or detached cold admission
+ok 125 - equal authored ranks have the same header and segment order after live or detached cold admission
+  ---
+  duration_ms: 34.113708
+  ...
+# Subtest: dense-page fragment I/O depends on intersecting extents even at one-scalar separation
+ok 126 - dense-page fragment I/O depends on intersecting extents even at one-scalar separation
+  ---
+  duration_ms: 172.105542
+  ...
+# (node:62885) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: withdrawal closes the result frame and DOM, resumes parent input and revokes retained buttons
+ok 127 - withdrawal closes the result frame and DOM, resumes parent input and revokes retained buttons
+  ---
+  duration_ms: 231.339875
+  ...
+# (node:62904) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a provisional descendant and its parent offsets have no canonical Block selection
+ok 128 - a provisional descendant and its parent offsets have no canonical Block selection
+  ---
+  duration_ms: 543.355375
+  ...
+# (node:62913) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: the earliest observer sees coherent content, ownership, revisions, history and checkpoint identity on commit and replay
+ok 129 - the earliest observer sees coherent content, ownership, revisions, history and checkpoint identity on commit and replay
+  ---
+  duration_ms: 17.159084
+  ...
+# Subtest: branch divergence and finite history release the last inactive editor exactly once
+ok 130 - branch divergence and finite history release the last inactive editor exactly once
+  ---
+  duration_ms: 14.655916
+  ...
+# Subtest: failed view capture and throwing range accessors preserve revision, allocated IDs and history
+ok 131 - failed view capture and throwing range accessors preserve revision, allocated IDs and history
+  ---
+  duration_ms: 63.200541
+  ...
+# Subtest: an unexpected installer fault revokes the affected owner and permits clean disposal
+ok 132 - an unexpected installer fault revokes the affected owner and permits clean disposal
+  ---
+  duration_ms: 3.531834
+  ...
+# Subtest: one local edit and owner replay have constant measured work across unrelated Block subscribers
+ok 133 - one local edit and owner replay have constant measured work across unrelated Block subscribers
+  ---
+  duration_ms: 26.921583
+  ...
+# Subtest: owner eligibility counts each channel when it takes its delivery snapshot
+ok 134 - owner eligibility counts each channel when it takes its delivery snapshot
+  ---
+  duration_ms: 1.4685
+  ...
+# (node:62914) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: both point affinities at every cut boundary agree with numerical images in both history directions
+ok 135 - both point affinities at every cut boundary agree with numerical images in both history directions
+  ---
+  duration_ms: 51.329291
+  ...
+# Subtest: coincident points, shared range endpoints and enclosing ranges agree with flat query predicates
+ok 136 - coincident points, shared range endpoints and enclosing ranges agree with flat query predicates
+  ---
+  duration_ms: 26.610333
+  ...
+# Subtest: pure insertion translates coincident points without visiting or rebinding their memberships
+ok 137 - pure insertion translates coincident points without visiting or rebinding their memberships
+  ---
+  duration_ms: 80.532583
+  ...
+# Subtest: conversion of a consumed range preserves identity, selected affinity and the exact undo image
+ok 138 - conversion of a consumed range preserves identity, selected affinity and the exact undo image
+  ---
+  duration_ms: 0.594375
+  ...
+# Subtest: a type can retire a fully replaced range while a partially consumed range survives
+ok 139 - a type can retire a fully replaced range while a partially consumed range survives
+  ---
+  duration_ms: 0.577125
+  ...
+# (node:62925) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: earliest and final observers can inspect both participants of the same transfer; detail expires on return
+ok 140 - earliest and final observers can inspect both participants of the same transfer; detail expires on return
+  ---
+  duration_ms: 48.151417
+  ...
+# Subtest: both ownership scopes use the same mutation vocabulary and mixed text/segment replay
+ok 141 - both ownership scopes use the same mutation vocabulary and mixed text/segment replay
+  ---
+  duration_ms: 23.203084
+  ...
+# Subtest: typing and header publication have identical measured work beside 1 and 2048 unrelated Blocks and annotations
+ok 142 - typing and header publication have identical measured work beside 1 and 2048 unrelated Blocks and annotations
+  ---
+  duration_ms: 278.969666
+  ...
+# Subtest: disabling semantic construction retains ordinary range authoring and rejects enriched writes
+ok 143 - disabling semantic construction retains ordinary range authoring and rejects enriched writes
+  ---
+  duration_ms: 1.1445
+  ...
+# Subtest: identical anchor or JSON updates still check participants and preserve the saved revision
+ok 144 - identical anchor or JSON updates still check participants and preserve the saved revision
+  ---
+  duration_ms: 7.578208
+  ...
+# Subtest: protected final segment refuses a text deletion atomically and still permits explicit Property removal
+ok 145 - protected final segment refuses a text deletion atomically and still permits explicit Property removal
+  ---
+  duration_ms: 1.367958
+  ...
+# Subtest: semantic payload is charged across replay, branch abandonment and finite history eviction
+ok 146 - semantic payload is charged across replay, branch abandonment and finite history eviction
+  ---
+  duration_ms: 1.116042
+  ...
+# (node:62926) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a caller-supplied accessor ending the owner lifetime also expires the in-flight semantic read
+ok 147 - a caller-supplied accessor ending the owner lifetime also expires the in-flight semantic read
+  ---
+  duration_ms: 10.800834
+  ...
+# Subtest: retiring a Block with Document-owned semantics refuses atomically and an unrelated sibling remains editable
+ok 148 - retiring a Block with Document-owned semantics refuses atomically and an unrelated sibling remains editable
+  ---
+  duration_ms: 24.440709
+  ...
+# Subtest: an empty header update produces no authored revision or dirty transition
+ok 149 - an empty header update produces no authored revision or dirty transition
+  ---
+  duration_ms: 30.749875
+  ...
+# Subtest: cold editor binding admits intentional points and refuses mismatched tags before publication
+ok 150 - cold editor binding admits intentional points and refuses mismatched tags before publication
+  ---
+  duration_ms: 5.031083
+  ...
+# Subtest: by-type header lookup across 1,000 coincident segments performs zero semantic joins
+ok 151 - by-type header lookup across 1,000 coincident segments performs zero semantic joins
+  ---
+  duration_ms: 51.273708
+  ...
+# (node:62927) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: type admission freezes the anchor vocabulary and refuses incompatible policy batches atomically
+ok 152 - type admission freezes the anchor vocabulary and refuses incompatible policy batches atomically
+  ---
+  duration_ms: 4.904334
+  ...
+# Subtest: semantic creation, addition, rebinding and legacy authoring all enforce registered anchor kinds
+ok 153 - semantic creation, addition, rebinding and legacy authoring all enforce registered anchor kinds
+  ---
+  duration_ms: 16.656042
+  ...
+# Subtest: registered value schema sees detached immutable values only on value admission
+ok 154 - registered value schema sees detached immutable values only on value admission
+  ---
+  duration_ms: 42.749292
+  ...
+# Subtest: cold admission checks wire-decoded header values and anchors as well as legacy Mark seeds
+ok 155 - cold admission checks wire-decoded header values and anchors as well as legacy Mark seeds
+  ---
+  duration_ms: 11.914334
+  ...
+# (node:62928) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a split preserves shared meaning, rebinds points by affinity and replays the same right segment
+ok 156 - a split preserves shared meaning, rebinds points by affinity and replays the same right segment
+  ---
+  duration_ms: 68.612208
+  ...
+# Subtest: EOF split moves only after-affinity points to gap zero of the empty new Block
+ok 157 - EOF split moves only after-affinity points to gap zero of the empty new Block
+  ---
+  duration_ms: 3.263291
+  ...
+# Subtest: seed mismatch, final grant withdrawal and Block-owner refusal discard the prepared split
+ok 158 - seed mismatch, final grant withdrawal and Block-owner refusal discard the prepared split
+  ---
+  duration_ms: 9.96625
+  ...
+# Subtest: crossing-range split and inverse visit the same records with 0 and 1,000 unrelated annotated Blocks
+ok 159 - crossing-range split and inverse visit the same records with 0 and 1,000 unrelated annotated Blocks
+  ---
+  duration_ms: 69.072917
+  ...
+# {"blockReads":4,"textReads":0,"markReads":0,"segmentVisits":4,"changedSegments":6,"deliveries":0,"ownerDeliveries":0,"boundaryWrites":20,"anchorIndexSteps":49,"intervalIndexSteps":26}
+# (node:62930) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: save records the current target, semantic header, opaque IDs and authored ranks after replay
+ok 160 - save records the current target, semantic header, opaque IDs and authored ranks after replay
+  ---
+  duration_ms: 24.943375
+  ...
+# Subtest: legacy single-range ownership and colliding opaque fields survive explicit profile promotion
+ok 161 - legacy single-range ownership and colliding opaque fields survive explicit profile promotion
+  ---
+  duration_ms: 4.644875
+  ...
+# Subtest: unsupported versions, ambiguous identities and invalid owner, point or range refuse cold admission
+ok 162 - unsupported versions, ambiguous identities and invalid owner, point or range refuse cold admission
+  ---
+  duration_ms: 7.644083
+  ...
+# Subtest: lease grants cover every header target and both sides of reassignment before mutation
+ok 163 - lease grants cover every header target and both sides of reassignment before mutation
+  ---
+  duration_ms: 39.691166
+  ...
+# Subtest: a header update checks and publishes to the same two participants as unrelated saved content grows
+ok 164 - a header update checks and publishes to the same two participants as unrelated saved content grows
+  ---
+  duration_ms: 24.2695
+  ...
+# Subtest: writer admission guarantees serializable semantic payloads and a reconstructible ownership shape
+ok 165 - writer admission guarantees serializable semantic payloads and a reconstructible ownership shape
+  ---
+  duration_ms: 1.730458
+  ...
+# Subtest: an exhausted legacy identity namespace can still reopen, edit its text and save existing marks
+ok 166 - an exhausted legacy identity namespace can still reopen, edit its text and save existing marks
+  ---
+  duration_ms: 1.603541
+  ...
+# Subtest: a discontinuous saved header at the numeric limit recovers all admitted segments
+ok 167 - a discontinuous saved header at the numeric limit recovers all admitted segments
+  ---
+  duration_ms: 0.768834
+  ...
+1..167
+# tests 167
+# suites 0
+# pass 167
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10506.255167

@@ -33,6 +33,7 @@ import {
   createResolver,
   commandRegistry as createCommandRegistry,
   installCommands,
+  installBlockPropertyCommands,
   installMoveCommand,
   openWorkspace,
   applicationRegistry as createApplicationRegistry,
@@ -53,7 +54,9 @@ async function mountDesktop(config) {
   installFoundation(registry, config.topology !== false && config.interactions !== false);
   const commands = createCommandRegistry();
   installCommands(commands, config.topology !== false && config.interactions !== false);
-  const resolver = createResolver({ registry, commands, storage });
+  const blockProperties = config.blockProperties !== false;
+  if (blockProperties) installBlockPropertyCommands(commands);
+  const resolver = createResolver({ registry, commands, storage, blockProperties });
   const topology = config.topology !== false;
   const [notice, setNotice] = createSignal('');
   const interactions =
@@ -91,7 +94,7 @@ async function mountDesktop(config) {
     resolver,
     interactions ? { mount: (...args) => interactions.mount(views, ...args) } : views,
   );
-  const workspace = await openWorkspace(storage, config.workspace);
+  const workspace = await openWorkspace(storage, config.workspace, { registry, blockProperties: config.blockProperties });
   const windowsById = new Map();
   const [workspaceDirty, setWorkspaceDirty] = createSignal(workspace.dirty);
   const [empty, setEmpty] = createSignal(!workspace.windows.length);
@@ -196,6 +199,16 @@ async function mountDesktop(config) {
       ) {
         throw Error('Application session does not match the saved Window target');
       }
+      /** Bind this one Workspace placement to its mounted source. Reads and
+       * subscriptions end with the mount. A Document save only captures source values. */
+      function placementContext(client, target) {
+        if (!blockProperties) return undefined;
+        return { occurrence: {
+          id: client, target,
+          properties: () => workspace.placementProperties(client, lease),
+          subscribe: changed => workspace.subscribePlacementProperties(client, changed),
+        }};
+      }
       if (windowView.windowRecord.surfaces.length) {
         for (const placement of windowView.windowRecord.surfaces) {
           const edge = lease.route(placement.via);
@@ -208,10 +221,10 @@ async function mountDesktop(config) {
           }
           const surface = document.createElement('div');
           windowView.content.append(surface);
-          session.mount(surface, placement.target);
+          session.mount(surface, placement.target, placementContext(placement.client, placement.target));
         }
       } else {
-        session.mount(windowView.content, lease.root);
+        session.mount(windowView.content, lease.root, placementContext(windowView.windowRecord.documentClient, lease.root));
       }
       windowView.releaseDirty = lease
         .subscribeOwner('dirty', (s) => windowView.setDirty(s.dirty));
