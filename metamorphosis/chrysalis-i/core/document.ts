@@ -722,7 +722,8 @@ export class DocumentWriter {
       const delta: Delta = Object.freeze({
         target: state.ref,
         baseRevision,
-        ...metadata,
+        revision,
+        dirty: metadata.dirty,
         splice: splice && Object.freeze(splice),
         properties,
       });

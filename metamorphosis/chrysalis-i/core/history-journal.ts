@@ -115,8 +115,12 @@ export class HistoryJournal {
       this.#adjustRetainedHistory(units - this.#redoUnits, changes - this.#redoChanges);
       this.#redoUnits = 0;
       this.#redoChanges = 0;
-      for (const relationship of this.#redoObligations) this.#pendingReleases.push(relationship);
-      this.#redoObligations.clear();
+      // Sequential typing has no abandoned structural branch. Preserve the empty
+      // retention index instead of iterating and clearing it on each character.
+      if (this.#redoObligations.size) {
+        for (const relationship of this.#redoObligations) this.#pendingReleases.push(relationship);
+        this.#redoObligations.clear();
+      }
       edit.relationship?.retainForHistory?.();
       const priorSplice = previous?.text?.splice;
       if (
@@ -166,6 +170,7 @@ export class HistoryJournal {
 
   /** Close resources whose final replay obligation ended in this transaction. */
   releaseDiscardedEntries() {
+    if (!this.#pendingReleases.length) return;
     for (const relationship of this.#pendingReleases) relationship.releaseFromHistory!();
     this.#pendingReleases.length = 0;
   }
