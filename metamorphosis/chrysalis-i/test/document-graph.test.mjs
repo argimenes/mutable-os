@@ -82,6 +82,10 @@ test('a root with no text owns creation, removal, stable replay and dirty identi
   assert.deepEqual(runtime.targets(root, 'body'), []);
   runtime.assemble(root, createParagraph(paragraph, 'first', 0), 0);
   const editor = runtime.editor(paragraph);
+  const lookups = runtime.work().blockReads;
+  assert.equal(runtime.editorIfAvailable(root), undefined);
+  assert.equal(runtime.editorIfAvailable(paragraph), editor);
+  assert.equal(runtime.work().blockReads - lookups, 2);
   const [ref] = runtime.targets(root, 'body');
   let closes = 0;
   editor.subscribe(
@@ -96,6 +100,7 @@ test('a root with no text owns creation, removal, stable replay and dirty identi
   assert.deepEqual(runtime.members(owner), [root]);
   assert.equal(document.dirty, true);
   assert.throws(() => editor.read());
+  assert.throws(() => runtime.editorIfAvailable(paragraph), /unknown block/);
   document.replay('undo', 2);
   assert.equal(runtime.targets(root, 'body')[0], ref);
   assert.equal(runtime.editor(paragraph), editor);

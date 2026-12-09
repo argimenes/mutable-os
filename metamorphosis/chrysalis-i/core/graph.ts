@@ -313,6 +313,13 @@ export function createRuntime(
     return node;
   }
 
+  /** Resolve the optional bound capability in one live lookup for command routing.
+   * An unknown or inactive target fails before the capability is inspected. */
+  function editorIfAvailable(ref: Ref) {
+    const content = requireActiveNode(ref).content;
+    return content.kind === 'editor' ? content.editor : undefined;
+  }
+
   admitInitialBlocks();
   admitInitialRelationships(graph.edges, requireActiveNode);
   validateOwnershipForest(nodes.values());
@@ -397,12 +404,11 @@ export function createRuntime(
         return prepareOwnershipMove(child, destination, args, countListenerFailure);
       });
     },
+    editorIfAvailable,
     editor(ref) {
-      const content = requireActiveNode(ref).content;
-      if (content.kind !== 'editor') {
-        throw Error('target lacks text capability');
-      }
-      return content.editor;
+      const editor = editorIfAvailable(ref);
+      if (!editor) throw Error('target lacks text capability');
+      return editor;
     },
     history(ref) {
       return writers.get(requireActiveNode(ref).ref.owner)!.history;
