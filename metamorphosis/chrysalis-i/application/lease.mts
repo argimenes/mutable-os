@@ -111,7 +111,10 @@ export function createResidentLease(
   }
   /** Resolve one active target under this lease. Only a text target receives a local editor.
    * All targets reach the same owner version, history, checkpoint and save authority. */
-  function createLeaseCommandContext({ owner, id }: Ref): ResolvedCommandTarget {
+  function createLeaseCommandContext(reference: Ref): ResolvedCommandTarget {
+    requireLiveLease();
+    const { owner, id } = reference;
+    // Reading a caller-supplied reference may synchronously release this lease.
     requireLiveLease();
     if (owner !== resident.owner) throw refusal('forbidden', 'Target belongs to another Document');
     const isRoot = id === root.id;
