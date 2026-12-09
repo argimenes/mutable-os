@@ -1,0 +1,4 @@
+
+> build:i2
+> node host/build.mjs
+
