@@ -82,4 +82,11 @@ The proposed Block composition contract gives the receiver and the participant i
 
 ## Glossary
 
-[Flint](../ontology/glossary.md#term-flint) · [Folio](../ontology/glossary.md#term-folio) · [Authored publication](../ontology/glossary.md#term-folio-publication) · [Ghost](../ontology/glossary.md#concept-ghost) · [Block](../ontology/glossary.md#concept-block) · [Capability](../ontology/glossary.md#term-capability) · [IME composition](../ontology/glossary.md#term-ime) · [Model status](../ontology/glossary.md#term-model-status)
+- [Flint](../ontology/glossary.md#term-flint) — The text editing application used as an editor-performance witness.
+- [Folio](../ontology/glossary.md#term-folio) — A series of source-reading experiments.
+- [Authored publication](../ontology/glossary.md#term-folio-publication) — An authored work or edition read through Folio.
+- [Ghost](../ontology/glossary.md#concept-ghost) — Retired text or material with source provenance and optional anchors.
+- [Block](../ontology/glossary.md#concept-block) — Compositional unit encapsulating content, intrinsic behaviour and presentation, with shared infrastructure available through contracts.
+- [Capability](../ontology/glossary.md#term-capability) — A named behaviour or participation a type offers.
+- [IME composition](../ontology/glossary.md#term-ime) — During input method editor composition, the browser or platform maintains a provisional sequence while the user chooses the intended text.
+- [Model status](../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

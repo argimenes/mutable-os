@@ -34,4 +34,10 @@
 
 ## Glossary
 
-[Vault / Cavern / Space](../ontology/glossary.md#concept-vault) · [Transaction](../ontology/glossary.md#concept-transaction) · [Command / Event](../ontology/glossary.md#concept-command) · [Capability / permission](../ontology/glossary.md#concept-capability) · [Selection / caret](../ontology/glossary.md#concept-selection) · [Document](../ontology/glossary.md#concept-document) · [Model status](../ontology/glossary.md#term-model-status)
+- [Vault / Cavern / Space](../ontology/glossary.md#concept-vault) — A Vault establishes storage and knowledge scope. Cavern startup selects a folder and session. A Scroll Space is an authored arrangement with its own binding and history.
+- [Transaction](../ontology/glossary.md#concept-transaction) — A set of validated changes with an atomic publication boundary.
+- [Command / Event](../ontology/glossary.md#concept-command) — A command requests an operation that an owner can refuse. An event reports input or something that occurred.
+- [Capability / permission](../ontology/glossary.md#concept-capability) — A capability makes an operation available for a target. Permission determines whether the current caller may invoke it.
+- [Selection / caret](../ontology/glossary.md#concept-selection) — A selection records an anchor and head in an occurrence, including direction. A caret denotes the insertion boundary of a collapsed selection.
+- [Document](../ontology/glossary.md#concept-document) — Identifiable authored content with a live revision, bindings and views.
+- [Model status](../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

@@ -152,4 +152,10 @@ node experiments/folio/typing.mjs
 
 ## Glossary
 
-[Folio](metamorphosis/ontology/glossary.md#term-folio) · [Standoff](metamorphosis/ontology/glossary.md#term-standoff) · [Flint](metamorphosis/ontology/glossary.md#term-flint) · [Authored publication](metamorphosis/ontology/glossary.md#term-folio-publication) · [Facsimile](metamorphosis/ontology/glossary.md#term-facsimile) · [Viewport](metamorphosis/ontology/glossary.md#term-viewport) · [IME composition](metamorphosis/ontology/glossary.md#term-ime)
+- [Folio](metamorphosis/ontology/glossary.md#term-folio) — A series of source-reading experiments.
+- [Standoff](metamorphosis/ontology/glossary.md#term-standoff) — Storing an annotation separately from its source text and tying it to a range or point.
+- [Flint](metamorphosis/ontology/glossary.md#term-flint) — The text editing application used as an editor-performance witness.
+- [Authored publication](metamorphosis/ontology/glossary.md#term-folio-publication) — An authored work or edition read through Folio.
+- [Facsimile](metamorphosis/ontology/glossary.md#term-facsimile) — An image of a source page.
+- [Viewport](metamorphosis/ontology/glossary.md#term-viewport) — The visible area of a mounted presentation.
+- [IME composition](metamorphosis/ontology/glossary.md#term-ime) — During input method editor composition, the browser or platform maintains a provisional sequence while the user chooses the intended text.

@@ -203,4 +203,10 @@ TokenBatch is a compact illustrative transport at the sizes qualified by the sli
 
 ## Glossary
 
-[Unicode scalar](../../ontology/glossary.md#term-unicode-scalar) · [Text gap](../../ontology/glossary.md#term-text-gap) · [Endpoint affinity](../../ontology/glossary.md#term-affinity) · [Standoff](../../ontology/glossary.md#term-standoff) · [Placement / occurrence](../../ontology/glossary.md#concept-placement) · [Document](../../ontology/glossary.md#concept-document) · [Model status](../../ontology/glossary.md#term-model-status)
+- [Unicode scalar](../../ontology/glossary.md#term-unicode-scalar) — A Unicode code point other than a surrogate (U+D800–U+DFFF).
+- [Text gap](../../ontology/glossary.md#term-text-gap) — A boundary between scalars, including the two ends of the text.
+- [Endpoint affinity](../../ontology/glossary.md#term-affinity) — The side of a gap an endpoint follows when text is inserted exactly there.
+- [Standoff](../../ontology/glossary.md#term-standoff) — Storing an annotation separately from its source text and tying it to a range or point.
+- [Placement / occurrence](../../ontology/glossary.md#concept-placement) — A placement records participation in an authored arrangement. An occurrence is one appearance of content in a presentation and has its own mounting lifetime.
+- [Document](../../ontology/glossary.md#concept-document) — Identifiable authored content with a live revision, bindings and views.
+- [Model status](../../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

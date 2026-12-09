@@ -99,4 +99,13 @@ Each entry identifies the observed capability or limitation, its AC source group
 
 ## Glossary
 
-[Witness](../ontology/glossary.md#term-witness) · [Relationship](../ontology/glossary.md#concept-relationship) · [Surface / Face](../ontology/glossary.md#concept-surface) · [Folio](../ontology/glossary.md#term-folio) · [Admission](../ontology/glossary.md#term-admission) · [Registration](../ontology/glossary.md#term-registration) · [Source anchor](../ontology/glossary.md#term-source-anchor) · [Repository revision](../ontology/glossary.md#term-source-revision) · [IME composition](../ontology/glossary.md#term-ime) · [Model status](../ontology/glossary.md#term-model-status)
+- [Witness](../ontology/glossary.md#term-witness) — In the archaeology records, a witness states what a cited artifact demonstrates and where that inference stops.
+- [Relationship](../ontology/glossary.md#concept-relationship) — Explicit, scoped connection among referents.
+- [Surface / Face](../ontology/glossary.md#concept-surface) — A surface presents material. A face is a selectable side of a reversible presentation; a managed runtime surface can instead be a dialog or tool.
+- [Folio](../ontology/glossary.md#term-folio) — A series of source-reading experiments.
+- [Admission](../ontology/glossary.md#term-admission) — The boundary at which an owner checks a requested change or declaration against its current constraints.
+- [Registration](../ontology/glossary.md#term-registration) — A particular listener or extension entry installed with an owner.
+- [Source anchor](../ontology/glossary.md#term-source-anchor) — An A-number identifying an exact repository path and symbol at the recorded revision.
+- [Repository revision](../ontology/glossary.md#term-source-revision) — The Git commit defining the source tree under examination.
+- [IME composition](../ontology/glossary.md#term-ime) — During input method editor composition, the browser or platform maintains a provisional sequence while the user chooses the intended text.
+- [Model status](../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

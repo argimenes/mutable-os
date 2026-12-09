@@ -76,4 +76,11 @@ Read across the two tables using the same **EF** identifier. The first records c
 
 ## Glossary
 
-[Nexus](../ontology/glossary.md#term-nexus) · [Text splice](../ontology/glossary.md#term-splice) · [Admission](../ontology/glossary.md#term-admission) · [Placement / occurrence](../ontology/glossary.md#concept-placement) · [Container](../ontology/glossary.md#concept-container) · [Capability / permission](../ontology/glossary.md#concept-capability) · [IME composition](../ontology/glossary.md#term-ime) · [Model status](../ontology/glossary.md#term-model-status)
+- [Nexus](../ontology/glossary.md#term-nexus) — An operation whose simplicity, correctness or cost disproportionately affects surrounding code.
+- [Text splice](../ontology/glossary.md#term-splice) — One replacement described by its starting gap, the removed text and the inserted text.
+- [Admission](../ontology/glossary.md#term-admission) — The boundary at which an owner checks a requested change or declaration against its current constraints.
+- [Placement / occurrence](../ontology/glossary.md#concept-placement) — A placement records participation in an authored arrangement. An occurrence is one appearance of content in a presentation and has its own mounting lifetime.
+- [Container](../ontology/glossary.md#concept-container) — A Block or arrangement that holds members under stated ownership rules.
+- [Capability / permission](../ontology/glossary.md#concept-capability) — A capability makes an operation available for a target. Permission determines whether the current caller may invoke it.
+- [IME composition](../ontology/glossary.md#term-ime) — During input method editor composition, the browser or platform maintains a provisional sequence while the user chooses the intended text.
+- [Model status](../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

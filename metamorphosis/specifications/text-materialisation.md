@@ -75,4 +75,10 @@ An empty paragraph admits a gap but has no character Cell to point to. Before/af
 
 ## Glossary
 
-[UTF-16 code unit](../ontology/glossary.md#term-utf16-unit) · [Character / Cell / SPAN](../ontology/glossary.md#concept-character) · [Endpoint affinity](../ontology/glossary.md#term-affinity) · [Position / Range](../ontology/glossary.md#concept-position) · [Text coordinates](../ontology/glossary.md#term-coordinates) · [Block](../ontology/glossary.md#concept-block) · [Model status](../ontology/glossary.md#term-model-status)
+- [UTF-16 code unit](../ontology/glossary.md#term-utf16-unit) — The 16-bit unit used by JavaScript strings and DOM text offsets.
+- [Character / Cell / SPAN](../ontology/glossary.md#concept-character) — A character in authored text, its working Cell identity, or its mounted DOM representation, according to the layer.
+- [Endpoint affinity](../ontology/glossary.md#term-affinity) — The side of a gap an endpoint follows when text is inserted exactly there.
+- [Position / Range](../ontology/glossary.md#concept-position) — A boundary or extent whose unit, origin and endpoint rules must be specified.
+- [Text coordinates](../ontology/glossary.md#term-coordinates) — The origin and unit used to interpret an index or gap in text.
+- [Block](../ontology/glossary.md#concept-block) — Compositional unit encapsulating content, intrinsic behaviour and presentation, with shared infrastructure available through contracts.
+- [Model status](../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

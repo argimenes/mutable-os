@@ -63,4 +63,11 @@ For the Phase VIII cadence comparison, log the causal chain from accepted edit t
 
 ## Glossary
 
-[Unicode scalar](../ontology/glossary.md#term-unicode-scalar) · [Character / Cell / SPAN](../ontology/glossary.md#concept-character) · [Portal](../ontology/glossary.md#concept-portal) · [Flint](../ontology/glossary.md#term-flint) · [UTF-16 code unit](../ontology/glossary.md#term-utf16-unit) · [Block](../ontology/glossary.md#concept-block) · [IME composition](../ontology/glossary.md#term-ime) · [Model status](../ontology/glossary.md#term-model-status)
+- [Unicode scalar](../ontology/glossary.md#term-unicode-scalar) — A Unicode code point other than a surrogate (U+D800–U+DFFF).
+- [Character / Cell / SPAN](../ontology/glossary.md#concept-character) — A character in authored text, its working Cell identity, or its mounted DOM representation, according to the layer.
+- [Portal](../ontology/glossary.md#concept-portal) — Material providing access to another target such as a block, section or passage.
+- [Flint](../ontology/glossary.md#term-flint) — The text editing application used as an editor-performance witness.
+- [UTF-16 code unit](../ontology/glossary.md#term-utf16-unit) — The 16-bit unit used by JavaScript strings and DOM text offsets.
+- [Block](../ontology/glossary.md#concept-block) — Compositional unit encapsulating content, intrinsic behaviour and presentation, with shared infrastructure available through contracts.
+- [IME composition](../ontology/glossary.md#term-ime) — During input method editor composition, the browser or platform maintains a provisional sequence while the user chooses the intended text.
+- [Model status](../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

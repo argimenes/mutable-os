@@ -99,4 +99,10 @@ Document tab in pane A                     Source occurrence in pane B
 
 ## Glossary
 
-[Dossier](../../ontology/glossary.md#concept-dossier) · [Witness](../../ontology/glossary.md#term-witness) · [Document](../../ontology/glossary.md#concept-document) · [Relationship](../../ontology/glossary.md#concept-relationship) · [Anchor](../../ontology/glossary.md#concept-anchor) · [Claim / Claim Qualifier](../../ontology/glossary.md#concept-claim) · [Model status](../../ontology/glossary.md#term-model-status)
+- [Dossier](../../ontology/glossary.md#concept-dossier) — The early archaeology treats a Dossier as a candidate collection of research material. The later proposal gives it an authored composition, navigation and revision of its own.
+- [Witness](../../ontology/glossary.md#term-witness) — In the archaeology records, a witness states what a cited artifact demonstrates and where that inference stops.
+- [Document](../../ontology/glossary.md#concept-document) — Identifiable authored content with a live revision, bindings and views.
+- [Relationship](../../ontology/glossary.md#concept-relationship) — Explicit, scoped connection among referents.
+- [Anchor](../../ontology/glossary.md#concept-anchor) — A position with affinity, or a durable locator of an object/passage.
+- [Claim / Claim Qualifier](../../ontology/glossary.md#concept-claim) — A Claim is an authored assertion. A Claim Qualifier connects that assertion with a qualifying Entity and its role.
+- [Model status](../../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

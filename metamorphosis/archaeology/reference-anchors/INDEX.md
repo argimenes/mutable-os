@@ -181,4 +181,11 @@ Cross-check the viewer's card arrangement against [Mutable collection operations
 
 ## Glossary
 
-[Waypoint / Trail](../../ontology/glossary.md#concept-waypoint) · [Ghost](../../ontology/glossary.md#concept-ghost) · [Mutable](../../ontology/glossary.md#term-mutable) · [Registration](../../ontology/glossary.md#term-registration) · [Character / Cell / SPAN](../../ontology/glossary.md#concept-character) · [Source anchor](../../ontology/glossary.md#term-source-anchor) · [Repository revision](../../ontology/glossary.md#term-source-revision) · [Model status](../../ontology/glossary.md#term-model-status)
+- [Waypoint / Trail](../../ontology/glossary.md#concept-waypoint) — A Waypoint identifies a navigable target. A Trail orders stops that reference Waypoints and can carry notes between them.
+- [Ghost](../../ontology/glossary.md#concept-ghost) — Retired text or material with source provenance and optional anchors.
+- [Mutable](../../ontology/glossary.md#term-mutable) — The authoring environment and SDK investigated by Project Metamorphosis.
+- [Registration](../../ontology/glossary.md#term-registration) — A particular listener or extension entry installed with an owner.
+- [Character / Cell / SPAN](../../ontology/glossary.md#concept-character) — A character in authored text, its working Cell identity, or its mounted DOM representation, according to the layer.
+- [Source anchor](../../ontology/glossary.md#term-source-anchor) — An A-number identifying an exact repository path and symbol at the recorded revision.
+- [Repository revision](../../ontology/glossary.md#term-source-revision) — The Git commit defining the source tree under examination.
+- [Model status](../../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

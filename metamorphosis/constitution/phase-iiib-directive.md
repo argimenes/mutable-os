@@ -309,4 +309,9 @@ Do not commence implementation.
 
 ## Glossary
 
-[Trait](../ontology/glossary.md#concept-trait) · [Filesystem directory](../ontology/glossary.md#term-folder) · [Standoff property](../ontology/glossary.md#concept-standoff-property) · [Capability](../ontology/glossary.md#term-capability) · [Mutable](../ontology/glossary.md#term-mutable) · [Claim / Claim Qualifier](../ontology/glossary.md#concept-claim)
+- [Trait](../ontology/glossary.md#concept-trait) — CARDex counts distinct participated Claims whose typename is Trait.
+- [Filesystem directory](../ontology/glossary.md#term-folder) — A folder containing named filesystem entries.
+- [Standoff property](../ontology/glossary.md#concept-standoff-property) — Typed meaning, value and metadata attached to an extent or point.
+- [Capability](../ontology/glossary.md#term-capability) — A named behaviour or participation a type offers.
+- [Mutable](../ontology/glossary.md#term-mutable) — The authoring environment and SDK investigated by Project Metamorphosis.
+- [Claim / Claim Qualifier](../ontology/glossary.md#concept-claim) — A Claim is an authored assertion. A Claim Qualifier connects that assertion with a qualifying Entity and its role.

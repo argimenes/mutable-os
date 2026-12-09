@@ -76,4 +76,10 @@ The YAML front matter in this investigation is an example of portable metadata. 
 
 ## Glossary
 
-[Dossier](../../ontology/glossary.md#concept-dossier) · [Waypoint / Trail](../../ontology/glossary.md#concept-waypoint) · [Relationship](../../ontology/glossary.md#concept-relationship) · [Capability / permission](../../ontology/glossary.md#concept-capability) · [Document](../../ontology/glossary.md#concept-document) · [Passport](../../ontology/glossary.md#term-passport) · [Model status](../../ontology/glossary.md#term-model-status)
+- [Dossier](../../ontology/glossary.md#concept-dossier) — The early archaeology treats a Dossier as a candidate collection of research material. The later proposal gives it an authored composition, navigation and revision of its own.
+- [Waypoint / Trail](../../ontology/glossary.md#concept-waypoint) — A Waypoint identifies a navigable target. A Trail orders stops that reference Waypoints and can carry notes between them.
+- [Relationship](../../ontology/glossary.md#concept-relationship) — Explicit, scoped connection among referents.
+- [Capability / permission](../../ontology/glossary.md#concept-capability) — A capability makes an operation available for a target. Permission determines whether the current caller may invoke it.
+- [Document](../../ontology/glossary.md#concept-document) — Identifiable authored content with a live revision, bindings and views.
+- [Passport](../../ontology/glossary.md#term-passport) — An architectural record of one concept or structure, naming its identity, authority, lifetime, collaborators and outstanding decisions.
+- [Model status](../../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

@@ -82,4 +82,10 @@ Astra can already specify outcomes for independent resource opening, single-owne
 
 ## Glossary
 
-[IIIF](../../ontology/glossary.md#term-iiif) · [Waypoint / Trail](../../ontology/glossary.md#concept-waypoint) · [Dossier](../../ontology/glossary.md#concept-dossier) · [Folio](../../ontology/glossary.md#term-folio) · [Flint](../../ontology/glossary.md#term-flint) · [Admission](../../ontology/glossary.md#term-admission) · [Model status](../../ontology/glossary.md#term-model-status)
+- [IIIF](../../ontology/glossary.md#term-iiif) — The International Image Interoperability Framework. Its Presentation Manifest describes Canvases and their painted resources; the Folio proposal relates them to native pages and passages.
+- [Waypoint / Trail](../../ontology/glossary.md#concept-waypoint) — A Waypoint identifies a navigable target. A Trail orders stops that reference Waypoints and can carry notes between them.
+- [Dossier](../../ontology/glossary.md#concept-dossier) — The early archaeology treats a Dossier as a candidate collection of research material. The later proposal gives it an authored composition, navigation and revision of its own.
+- [Folio](../../ontology/glossary.md#term-folio) — A series of source-reading experiments.
+- [Flint](../../ontology/glossary.md#term-flint) — The text editing application used as an editor-performance witness.
+- [Admission](../../ontology/glossary.md#term-admission) — The boundary at which an owner checks a requested change or declaration against its current constraints.
+- [Model status](../../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

@@ -121,4 +121,10 @@ Edition / entry → source wording → authored Mention → identified place
 
 ## Glossary
 
-[Dossier](../../ontology/glossary.md#concept-dossier) · [Projection](../../ontology/glossary.md#concept-projection) · [Claim / Claim Qualifier](../../ontology/glossary.md#concept-claim) · [Entity / Mention](../../ontology/glossary.md#concept-entity) · [Annotation or analysis layer](../../ontology/glossary.md#term-analysis-layer) · [Witness](../../ontology/glossary.md#term-witness) · [Model status](../../ontology/glossary.md#term-model-status)
+- [Dossier](../../ontology/glossary.md#concept-dossier) — The early archaeology treats a Dossier as a candidate collection of research material. The later proposal gives it an authored composition, navigation and revision of its own.
+- [Projection](../../ontology/glossary.md#concept-projection) — A representation derived from a specified source for a view or other consumer. A saved fact projection also records the evidence behind the derivation.
+- [Claim / Claim Qualifier](../../ontology/glossary.md#concept-claim) — A Claim is an authored assertion. A Claim Qualifier connects that assertion with a qualifying Entity and its role.
+- [Entity / Mention](../../ontology/glossary.md#concept-entity) — An Entity is an identified referent. A Mention is source evidence that particular wording or an authored range refers to it.
+- [Annotation or analysis layer](../../ontology/glossary.md#term-analysis-layer) — A separately identifiable group of annotations or analyses that a view can expose, hide or compare.
+- [Witness](../../ontology/glossary.md#term-witness) — In the archaeology records, a witness states what a cited artifact demonstrates and where that inference stops.
+- [Model status](../../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

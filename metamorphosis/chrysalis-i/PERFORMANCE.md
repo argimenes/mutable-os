@@ -51,4 +51,10 @@ The Flint bundle has no dependency on the trial. Host load varied during constru
 
 ## Glossary
 
-[Unicode scalar](../ontology/glossary.md#term-unicode-scalar) · [Flint](../ontology/glossary.md#term-flint) · [Position / Range](../ontology/glossary.md#concept-position) · [Text splice](../ontology/glossary.md#term-splice) · [Character / Cell / SPAN](../ontology/glossary.md#concept-character) · [Bounded-work check](../ontology/glossary.md#term-bounded-work) · [Model status](../ontology/glossary.md#term-model-status)
+- [Unicode scalar](../ontology/glossary.md#term-unicode-scalar) — A Unicode code point other than a surrogate (U+D800–U+DFFF).
+- [Flint](../ontology/glossary.md#term-flint) — The text editing application used as an editor-performance witness.
+- [Position / Range](../ontology/glossary.md#concept-position) — A boundary or extent whose unit, origin and endpoint rules must be specified.
+- [Text splice](../ontology/glossary.md#term-splice) — One replacement described by its starting gap, the removed text and the inserted text.
+- [Character / Cell / SPAN](../ontology/glossary.md#concept-character) — A character in authored text, its working Cell identity, or its mounted DOM representation, according to the layer.
+- [Bounded-work check](../ontology/glossary.md#term-bounded-work) — A check that measures the work caused by an operation as unrelated data grows.
+- [Model status](../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

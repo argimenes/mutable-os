@@ -171,4 +171,10 @@ The nine PNGs and HTML gallery supply the recorded Dossier walkthrough. The ZIP 
 
 ## Glossary
 
-[Witness](../ontology/glossary.md#term-witness) · [Dossier](../ontology/glossary.md#concept-dossier) · [Nexus](../ontology/glossary.md#term-nexus) · [Passport](../ontology/glossary.md#term-passport) · [Capability](../ontology/glossary.md#term-capability) · [Folio](../ontology/glossary.md#term-folio) · [Model status](../ontology/glossary.md#term-model-status)
+- [Witness](../ontology/glossary.md#term-witness) — In the archaeology records, a witness states what a cited artifact demonstrates and where that inference stops.
+- [Dossier](../ontology/glossary.md#concept-dossier) — The early archaeology treats a Dossier as a candidate collection of research material. The later proposal gives it an authored composition, navigation and revision of its own.
+- [Nexus](../ontology/glossary.md#term-nexus) — An operation whose simplicity, correctness or cost disproportionately affects surrounding code.
+- [Passport](../ontology/glossary.md#term-passport) — An architectural record of one concept or structure, naming its identity, authority, lifetime, collaborators and outstanding decisions.
+- [Capability](../ontology/glossary.md#term-capability) — A named behaviour or participation a type offers.
+- [Folio](../ontology/glossary.md#term-folio) — A series of source-reading experiments.
+- [Model status](../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

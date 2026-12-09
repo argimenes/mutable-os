@@ -42,4 +42,10 @@ Parent [PROP](../../ontology/entity-catalogue.md#prop). [DIR-001](../../constitu
 
 ## Glossary
 
-[Witness](../../ontology/glossary.md#term-witness) · [Ghost](../../ontology/glossary.md#concept-ghost) · [Endpoint affinity](../../ontology/glossary.md#term-affinity) · [Position / Range](../../ontology/glossary.md#concept-position) · [Passport](../../ontology/glossary.md#term-passport) · [Block](../../ontology/glossary.md#concept-block) · [Model status](../../ontology/glossary.md#term-model-status)
+- [Witness](../../ontology/glossary.md#term-witness) — In the archaeology records, a witness states what a cited artifact demonstrates and where that inference stops.
+- [Ghost](../../ontology/glossary.md#concept-ghost) — Retired text or material with source provenance and optional anchors.
+- [Endpoint affinity](../../ontology/glossary.md#term-affinity) — The side of a gap an endpoint follows when text is inserted exactly there.
+- [Position / Range](../../ontology/glossary.md#concept-position) — A boundary or extent whose unit, origin and endpoint rules must be specified.
+- [Passport](../../ontology/glossary.md#term-passport) — An architectural record of one concept or structure, naming its identity, authority, lifetime, collaborators and outstanding decisions.
+- [Block](../../ontology/glossary.md#concept-block) — Compositional unit encapsulating content, intrinsic behaviour and presentation, with shared infrastructure available through contracts.
+- [Model status](../../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

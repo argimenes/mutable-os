@@ -37,4 +37,10 @@ flowchart LR
 
 ## Glossary
 
-[Container](../../ontology/glossary.md#concept-container) · [Occurrence](../../ontology/glossary.md#term-occurrence) · [Position / Range](../../ontology/glossary.md#concept-position) · [Character / Cell / SPAN](../../ontology/glossary.md#concept-character) · [Surface / Face](../../ontology/glossary.md#concept-surface) · [Selection / caret](../../ontology/glossary.md#concept-selection) · [Model status](../../ontology/glossary.md#term-model-status)
+- [Container](../../ontology/glossary.md#concept-container) — A Block or arrangement that holds members under stated ownership rules.
+- [Occurrence](../../ontology/glossary.md#term-occurrence) — One appearance of a Block or passage in a particular presentation.
+- [Position / Range](../../ontology/glossary.md#concept-position) — A boundary or extent whose unit, origin and endpoint rules must be specified.
+- [Character / Cell / SPAN](../../ontology/glossary.md#concept-character) — A character in authored text, its working Cell identity, or its mounted DOM representation, according to the layer.
+- [Surface / Face](../../ontology/glossary.md#concept-surface) — A surface presents material. A face is a selectable side of a reversible presentation; a managed runtime surface can instead be a dialog or tool.
+- [Selection / caret](../../ontology/glossary.md#concept-selection) — A selection records an anchor and head in an occurrence, including direction. A caret denotes the insertion boundary of a collapsed selection.
+- [Model status](../../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

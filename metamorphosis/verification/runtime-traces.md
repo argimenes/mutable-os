@@ -18,4 +18,9 @@ Read a row left to right from design intent to an observable failure. Starting a
 
 ## Glossary
 
-[Witness](../ontology/glossary.md#term-witness) · [Entity / Mention](../ontology/glossary.md#concept-entity) · [Surface / Face](../ontology/glossary.md#concept-surface) · [Command](../ontology/glossary.md#term-command) · [Edge / Layer](../ontology/glossary.md#concept-edge) · [Claim / Claim Qualifier](../ontology/glossary.md#concept-claim)
+- [Witness](../ontology/glossary.md#term-witness) — In the archaeology records, a witness states what a cited artifact demonstrates and where that inference stops.
+- [Entity / Mention](../ontology/glossary.md#concept-entity) — An Entity is an identified referent. A Mention is source evidence that particular wording or an authored range refers to it.
+- [Surface / Face](../ontology/glossary.md#concept-surface) — A surface presents material. A face is a selectable side of a reversible presentation; a managed runtime surface can instead be a dialog or tool.
+- [Command](../ontology/glossary.md#term-command) — A request to perform an operation.
+- [Edge / Layer](../ontology/glossary.md#concept-edge) — A material edge is a side available for attachment.
+- [Claim / Claim Qualifier](../ontology/glossary.md#concept-claim) — A Claim is an authored assertion. A Claim Qualifier connects that assertion with a qualifying Entity and its role.

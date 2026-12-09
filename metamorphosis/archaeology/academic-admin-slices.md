@@ -86,4 +86,10 @@ Set detail                                Observation picker/editor
 
 ## Glossary
 
-[Trait](../ontology/glossary.md#concept-trait) · [Claim / Claim Qualifier](../ontology/glossary.md#concept-claim) · [Relationship](../ontology/glossary.md#concept-relationship) · [Standoff](../ontology/glossary.md#term-standoff) · [Edge / Layer](../ontology/glossary.md#concept-edge) · [Entity / Mention](../ontology/glossary.md#concept-entity) · [Model status](../ontology/glossary.md#term-model-status)
+- [Trait](../ontology/glossary.md#concept-trait) — CARDex counts distinct participated Claims whose typename is Trait.
+- [Claim / Claim Qualifier](../ontology/glossary.md#concept-claim) — A Claim is an authored assertion. A Claim Qualifier connects that assertion with a qualifying Entity and its role.
+- [Relationship](../ontology/glossary.md#concept-relationship) — Explicit, scoped connection among referents.
+- [Standoff](../ontology/glossary.md#term-standoff) — Storing an annotation separately from its source text and tying it to a range or point.
+- [Edge / Layer](../ontology/glossary.md#concept-edge) — A material edge is a side available for attachment.
+- [Entity / Mention](../ontology/glossary.md#concept-entity) — An Entity is an identified referent. A Mention is source evidence that particular wording or an authored range refers to it.
+- [Model status](../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

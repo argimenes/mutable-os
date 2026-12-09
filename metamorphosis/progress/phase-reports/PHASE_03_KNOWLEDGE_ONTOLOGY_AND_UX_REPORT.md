@@ -100,4 +100,10 @@ Historical Gloss qualification recorded zero repository snapshots, unrelated pro
 
 ## Glossary
 
-[Trait](../../ontology/glossary.md#concept-trait) · [Claim / Claim Qualifier](../../ontology/glossary.md#concept-claim) · [Document](../../ontology/glossary.md#concept-document) · [Waypoint / Trail](../../ontology/glossary.md#concept-waypoint) · [Entity / Mention](../../ontology/glossary.md#concept-entity) · [Vault / Cavern / Space](../../ontology/glossary.md#concept-vault) · [Model status](../../ontology/glossary.md#term-model-status)
+- [Trait](../../ontology/glossary.md#concept-trait) — CARDex counts distinct participated Claims whose typename is Trait.
+- [Claim / Claim Qualifier](../../ontology/glossary.md#concept-claim) — A Claim is an authored assertion. A Claim Qualifier connects that assertion with a qualifying Entity and its role.
+- [Document](../../ontology/glossary.md#concept-document) — Identifiable authored content with a live revision, bindings and views.
+- [Waypoint / Trail](../../ontology/glossary.md#concept-waypoint) — A Waypoint identifies a navigable target. A Trail orders stops that reference Waypoints and can carry notes between them.
+- [Entity / Mention](../../ontology/glossary.md#concept-entity) — An Entity is an identified referent. A Mention is source evidence that particular wording or an authored range refers to it.
+- [Vault / Cavern / Space](../../ontology/glossary.md#concept-vault) — A Vault establishes storage and knowledge scope. Cavern startup selects a folder and session. A Scroll Space is an authored arrangement with its own binding and history.
+- [Model status](../../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

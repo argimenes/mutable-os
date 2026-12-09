@@ -121,4 +121,10 @@ A researcher can also author a question. A named query (SQUERY), an evaluation (
 
 ## Glossary
 
-[Trait](glossary.md#concept-trait) · [Claim / Claim Qualifier](glossary.md#concept-claim) · [Passport](glossary.md#term-passport) · [Entity / Mention](glossary.md#concept-entity) · [Relationship](glossary.md#concept-relationship) · [Witness](glossary.md#term-witness) · [Model status](glossary.md#term-model-status)
+- [Trait](glossary.md#concept-trait) — CARDex counts distinct participated Claims whose typename is Trait.
+- [Claim / Claim Qualifier](glossary.md#concept-claim) — A Claim is an authored assertion. A Claim Qualifier connects that assertion with a qualifying Entity and its role.
+- [Passport](glossary.md#term-passport) — An architectural record of one concept or structure, naming its identity, authority, lifetime, collaborators and outstanding decisions.
+- [Entity / Mention](glossary.md#concept-entity) — An Entity is an identified referent. A Mention is source evidence that particular wording or an authored range refers to it.
+- [Relationship](glossary.md#concept-relationship) — Explicit, scoped connection among referents.
+- [Witness](glossary.md#term-witness) — In the archaeology records, a witness states what a cited artifact demonstrates and where that inference stops.
+- [Model status](glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

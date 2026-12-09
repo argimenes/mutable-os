@@ -92,4 +92,10 @@ The Workspace owns authored WIN and Application configuration Blocks. APP remain
 
 ## Glossary
 
-[Surface / Face](glossary.md#concept-surface) · [Command / Event](glossary.md#concept-command) · [Placement / occurrence](glossary.md#concept-placement) · [Admission](glossary.md#term-admission) · [Registration](glossary.md#term-registration) · [Projection](glossary.md#concept-projection) · [Model status](glossary.md#term-model-status)
+- [Surface / Face](glossary.md#concept-surface) — A surface presents material. A face is a selectable side of a reversible presentation; a managed runtime surface can instead be a dialog or tool.
+- [Command / Event](glossary.md#concept-command) — A command requests an operation that an owner can refuse. An event reports input or something that occurred.
+- [Placement / occurrence](glossary.md#concept-placement) — A placement records participation in an authored arrangement. An occurrence is one appearance of content in a presentation and has its own mounting lifetime.
+- [Admission](glossary.md#term-admission) — The boundary at which an owner checks a requested change or declaration against its current constraints.
+- [Registration](glossary.md#term-registration) — A particular listener or extension entry installed with an owner.
+- [Projection](glossary.md#concept-projection) — A representation derived from a specified source for a view or other consumer. A saved fact projection also records the evidence behind the derivation.
+- [Model status](glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

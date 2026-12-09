@@ -177,4 +177,10 @@ A renderer registers its Standoff style independently of semantic type registrat
 
 ## Glossary
 
-[Owner revision](../../ontology/glossary.md#term-revision) · [Registration](../../ontology/glossary.md#term-registration) · [Surface / Face](../../ontology/glossary.md#concept-surface) · [Augmented interval tree](../../ontology/glossary.md#term-interval-tree) · [Block](../../ontology/glossary.md#concept-block) · [Command](../../ontology/glossary.md#term-command) · [Model status](../../ontology/glossary.md#term-model-status)
+- [Owner revision](../../ontology/glossary.md#term-revision) — In Chrysalis the number of an accepted owner publication.
+- [Registration](../../ontology/glossary.md#term-registration) — A particular listener or extension entry installed with an owner.
+- [Surface / Face](../../ontology/glossary.md#concept-surface) — A surface presents material. A face is a selectable side of a reversible presentation; a managed runtime surface can instead be a dialog or tool.
+- [Augmented interval tree](../../ontology/glossary.md#term-interval-tree) — An ordered tree of endpoint pairs and their Property IDs. A cached maximum end lets an intersection query skip subtrees outside its scalar range.
+- [Block](../../ontology/glossary.md#concept-block) — Compositional unit encapsulating content, intrinsic behaviour and presentation, with shared infrastructure available through contracts.
+- [Command](../../ontology/glossary.md#term-command) — A request to perform an operation.
+- [Model status](../../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

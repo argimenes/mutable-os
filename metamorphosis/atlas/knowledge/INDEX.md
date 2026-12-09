@@ -69,4 +69,10 @@ The four coordinated views answer different questions. The [conceptual and logic
 
 ## Glossary
 
-[Waypoint / Trail](../../ontology/glossary.md#concept-waypoint) · [Trait](../../ontology/glossary.md#concept-trait) · [Passport](../../ontology/glossary.md#term-passport) · [Entity / Mention](../../ontology/glossary.md#concept-entity) · [Document](../../ontology/glossary.md#concept-document) · [Portal](../../ontology/glossary.md#concept-portal) · [Model status](../../ontology/glossary.md#term-model-status)
+- [Waypoint / Trail](../../ontology/glossary.md#concept-waypoint) — A Waypoint identifies a navigable target. A Trail orders stops that reference Waypoints and can carry notes between them.
+- [Trait](../../ontology/glossary.md#concept-trait) — CARDex counts distinct participated Claims whose typename is Trait.
+- [Passport](../../ontology/glossary.md#term-passport) — An architectural record of one concept or structure, naming its identity, authority, lifetime, collaborators and outstanding decisions.
+- [Entity / Mention](../../ontology/glossary.md#concept-entity) — An Entity is an identified referent. A Mention is source evidence that particular wording or an authored range refers to it.
+- [Document](../../ontology/glossary.md#concept-document) — Identifiable authored content with a live revision, bindings and views.
+- [Portal](../../ontology/glossary.md#concept-portal) — Material providing access to another target such as a block, section or passage.
+- [Model status](../../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

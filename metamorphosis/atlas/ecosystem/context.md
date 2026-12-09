@@ -45,4 +45,10 @@ Transactions and verification cross the branches. The source of truth for an aut
 
 ## Glossary
 
-[Mutable](../../ontology/glossary.md#term-mutable) · [Vault / Cavern / Space](../../ontology/glossary.md#concept-vault) · [Passport](../../ontology/glossary.md#term-passport) · [Document](../../ontology/glossary.md#concept-document) · [Entity / Mention](../../ontology/glossary.md#concept-entity) · [Transaction](../../ontology/glossary.md#concept-transaction) · [Model status](../../ontology/glossary.md#term-model-status)
+- [Mutable](../../ontology/glossary.md#term-mutable) — The authoring environment and SDK investigated by Project Metamorphosis.
+- [Vault / Cavern / Space](../../ontology/glossary.md#concept-vault) — A Vault establishes storage and knowledge scope. Cavern startup selects a folder and session. A Scroll Space is an authored arrangement with its own binding and history.
+- [Passport](../../ontology/glossary.md#term-passport) — An architectural record of one concept or structure, naming its identity, authority, lifetime, collaborators and outstanding decisions.
+- [Document](../../ontology/glossary.md#concept-document) — Identifiable authored content with a live revision, bindings and views.
+- [Entity / Mention](../../ontology/glossary.md#concept-entity) — An Entity is an identified referent. A Mention is source evidence that particular wording or an authored range refers to it.
+- [Transaction](../../ontology/glossary.md#concept-transaction) — A set of validated changes with an atomic publication boundary.
+- [Model status](../../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

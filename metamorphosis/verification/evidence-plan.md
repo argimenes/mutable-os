@@ -55,4 +55,11 @@ Use paired real Flint runs for native input, plus tests at each alternative rend
 
 ## Glossary
 
-[Correctness oracle](../ontology/glossary.md#term-oracle) · [Portal](../ontology/glossary.md#concept-portal) · [Character / Cell / SPAN](../ontology/glossary.md#concept-character) · [Position / Range](../ontology/glossary.md#concept-position) · [Text splice](../ontology/glossary.md#term-splice) · [Flint](../ontology/glossary.md#term-flint) · [IME composition](../ontology/glossary.md#term-ime) · [Model status](../ontology/glossary.md#term-model-status)
+- [Correctness oracle](../ontology/glossary.md#term-oracle) — An independent way to compute an expected result, such as applying scalar edits to a plain array.
+- [Portal](../ontology/glossary.md#concept-portal) — Material providing access to another target such as a block, section or passage.
+- [Character / Cell / SPAN](../ontology/glossary.md#concept-character) — A character in authored text, its working Cell identity, or its mounted DOM representation, according to the layer.
+- [Position / Range](../ontology/glossary.md#concept-position) — A boundary or extent whose unit, origin and endpoint rules must be specified.
+- [Text splice](../ontology/glossary.md#term-splice) — One replacement described by its starting gap, the removed text and the inserted text.
+- [Flint](../ontology/glossary.md#term-flint) — The text editing application used as an editor-performance witness.
+- [IME composition](../ontology/glossary.md#term-ime) — During input method editor composition, the browser or platform maintains a provisional sequence while the user chooses the intended text.
+- [Model status](../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

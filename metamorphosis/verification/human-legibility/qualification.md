@@ -93,4 +93,9 @@ Run Folio's browser and typing drivers in a disposable copy with the same source
 
 ## Glossary
 
-[Qualification](../../ontology/glossary.md#term-qualification) · [Folio](../../ontology/glossary.md#term-folio) · [Unicode scalar](../../ontology/glossary.md#term-unicode-scalar) · [Flint](../../ontology/glossary.md#term-flint) · [Directory](../../ontology/glossary.md#term-directory) · [Correctness oracle](../../ontology/glossary.md#term-oracle)
+- [Qualification](../../ontology/glossary.md#term-qualification) — Checks and evidence used to judge whether the stated requirements were met.
+- [Folio](../../ontology/glossary.md#term-folio) — A series of source-reading experiments.
+- [Unicode scalar](../../ontology/glossary.md#term-unicode-scalar) — A Unicode code point other than a surrogate (U+D800–U+DFFF).
+- [Flint](../../ontology/glossary.md#term-flint) — The text editing application used as an editor-performance witness.
+- [Directory](../../ontology/glossary.md#term-directory) — Ordered index that identifies which bounded part contains a requested position.
+- [Correctness oracle](../../ontology/glossary.md#term-oracle) — An independent way to compute an expected result, such as applying scalar edits to a plain array.

@@ -119,4 +119,11 @@ npm run typecheck
 
 ## Glossary
 
-[Folio](metamorphosis/ontology/glossary.md#term-folio) · [Authored publication](metamorphosis/ontology/glossary.md#term-folio-publication) · [Flint](metamorphosis/ontology/glossary.md#term-flint) · [Mutable](metamorphosis/ontology/glossary.md#term-mutable) · [Vault / Cavern / Space](metamorphosis/ontology/glossary.md#concept-vault) · [Block](metamorphosis/ontology/glossary.md#concept-block) · [Folio Leaf](metamorphosis/ontology/glossary.md#term-folio-leaf) · [IME composition](metamorphosis/ontology/glossary.md#term-ime)
+- [Folio](metamorphosis/ontology/glossary.md#term-folio) — A series of source-reading experiments.
+- [Authored publication](metamorphosis/ontology/glossary.md#term-folio-publication) — An authored work or edition read through Folio.
+- [Flint](metamorphosis/ontology/glossary.md#term-flint) — The text editing application used as an editor-performance witness.
+- [Mutable](metamorphosis/ontology/glossary.md#term-mutable) — The authoring environment and SDK investigated by Project Metamorphosis.
+- [Vault / Cavern / Space](metamorphosis/ontology/glossary.md#concept-vault) — A Vault establishes storage and knowledge scope. Cavern startup selects a folder and session. A Scroll Space is an authored arrangement with its own binding and history.
+- [Block](metamorphosis/ontology/glossary.md#concept-block) — Compositional unit encapsulating content, intrinsic behaviour and presentation, with shared infrastructure available through contracts.
+- [Folio Leaf](metamorphosis/ontology/glossary.md#term-folio-leaf) — One side of a Folio spread occupied by a source, editable publication, or other admitted material.
+- [IME composition](metamorphosis/ontology/glossary.md#term-ime) — During input method editor composition, the browser or platform maintains a provisional sequence while the user chooses the intended text.

@@ -66,4 +66,11 @@ Report separate samples for cold materialisation, incremental scroll, geometry r
 
 ## Glossary
 
-[Unicode scalar](../../ontology/glossary.md#term-unicode-scalar) · [Viewport](../../ontology/glossary.md#term-viewport) · [Correctness oracle](../../ontology/glossary.md#term-oracle) · [Publication](../../ontology/glossary.md#term-publication) · [Qualification](../../ontology/glossary.md#term-qualification) · [Character / Cell / SPAN](../../ontology/glossary.md#concept-character) · [IME composition](../../ontology/glossary.md#term-ime) · [Model status](../../ontology/glossary.md#term-model-status)
+- [Unicode scalar](../../ontology/glossary.md#term-unicode-scalar) — A Unicode code point other than a surrogate (U+D800–U+DFFF).
+- [Viewport](../../ontology/glossary.md#term-viewport) — The visible area of a mounted presentation.
+- [Correctness oracle](../../ontology/glossary.md#term-oracle) — An independent way to compute an expected result, such as applying scalar edits to a plain array.
+- [Publication](../../ontology/glossary.md#term-publication) — The point at which consumers can observe an installed change.
+- [Qualification](../../ontology/glossary.md#term-qualification) — Checks and evidence used to judge whether the stated requirements were met.
+- [Character / Cell / SPAN](../../ontology/glossary.md#concept-character) — A character in authored text, its working Cell identity, or its mounted DOM representation, according to the layer.
+- [IME composition](../../ontology/glossary.md#term-ime) — During input method editor composition, the browser or platform maintains a provisional sequence while the user chooses the intended text.
+- [Model status](../../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

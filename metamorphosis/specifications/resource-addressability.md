@@ -84,4 +84,10 @@ For PDF pages, IIIF Canvases and passages across competing editions, see [Folio 
 
 ## Glossary
 
-[Waypoint / Trail](../ontology/glossary.md#concept-waypoint) · [Claim / Claim Qualifier](../ontology/glossary.md#concept-claim) · [Flint](../ontology/glossary.md#term-flint) · [IIIF](../ontology/glossary.md#term-iiif) · [Entity / Mention](../ontology/glossary.md#concept-entity) · [Placement / occurrence](../ontology/glossary.md#concept-placement) · [Model status](../ontology/glossary.md#term-model-status)
+- [Waypoint / Trail](../ontology/glossary.md#concept-waypoint) — A Waypoint identifies a navigable target. A Trail orders stops that reference Waypoints and can carry notes between them.
+- [Claim / Claim Qualifier](../ontology/glossary.md#concept-claim) — A Claim is an authored assertion. A Claim Qualifier connects that assertion with a qualifying Entity and its role.
+- [Flint](../ontology/glossary.md#term-flint) — The text editing application used as an editor-performance witness.
+- [IIIF](../ontology/glossary.md#term-iiif) — The International Image Interoperability Framework. Its Presentation Manifest describes Canvases and their painted resources; the Folio proposal relates them to native pages and passages.
+- [Entity / Mention](../ontology/glossary.md#concept-entity) — An Entity is an identified referent. A Mention is source evidence that particular wording or an authored range refers to it.
+- [Placement / occurrence](../ontology/glossary.md#concept-placement) — A placement records participation in an authored arrangement. An occurrence is one appearance of content in a presentation and has its own mounting lifetime.
+- [Model status](../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

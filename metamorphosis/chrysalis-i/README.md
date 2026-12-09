@@ -58,4 +58,9 @@ The source audit follows that replace from the public command to the sole writer
 
 ## Glossary
 
-[Command](../ontology/glossary.md#term-command) · [Block](../ontology/glossary.md#concept-block) · [Filesystem directory](../ontology/glossary.md#term-folder) · [Qualification](../ontology/glossary.md#term-qualification) · [Correctness oracle](../ontology/glossary.md#term-oracle) · [Position / Range](../ontology/glossary.md#concept-position)
+- [Command](../ontology/glossary.md#term-command) — A request to perform an operation.
+- [Block](../ontology/glossary.md#concept-block) — Compositional unit encapsulating content, intrinsic behaviour and presentation, with shared infrastructure available through contracts.
+- [Filesystem directory](../ontology/glossary.md#term-folder) — A folder containing named filesystem entries.
+- [Qualification](../ontology/glossary.md#term-qualification) — Checks and evidence used to judge whether the stated requirements were met.
+- [Correctness oracle](../ontology/glossary.md#term-oracle) — An independent way to compute an expected result, such as applying scalar edits to a plain array.
+- [Position / Range](../ontology/glossary.md#concept-position) — A boundary or extent whose unit, origin and endpoint rules must be specified.

@@ -65,4 +65,11 @@ To extend the catalogue, link a stable structure ID to its Entity and Nexus Poin
 
 ## Glossary
 
-[Nexus](../ontology/glossary.md#term-nexus) · [Passport](../ontology/glossary.md#term-passport) · [Endpoint affinity](../ontology/glossary.md#term-affinity) · [Entity / Mention](../ontology/glossary.md#concept-entity) · [Relationship](../ontology/glossary.md#concept-relationship) · [Character / Cell / SPAN](../ontology/glossary.md#concept-character) · [IME composition](../ontology/glossary.md#term-ime) · [Model status](../ontology/glossary.md#term-model-status)
+- [Nexus](../ontology/glossary.md#term-nexus) — An operation whose simplicity, correctness or cost disproportionately affects surrounding code.
+- [Passport](../ontology/glossary.md#term-passport) — An architectural record of one concept or structure, naming its identity, authority, lifetime, collaborators and outstanding decisions.
+- [Endpoint affinity](../ontology/glossary.md#term-affinity) — The side of a gap an endpoint follows when text is inserted exactly there.
+- [Entity / Mention](../ontology/glossary.md#concept-entity) — An Entity is an identified referent. A Mention is source evidence that particular wording or an authored range refers to it.
+- [Relationship](../ontology/glossary.md#concept-relationship) — Explicit, scoped connection among referents.
+- [Character / Cell / SPAN](../ontology/glossary.md#concept-character) — A character in authored text, its working Cell identity, or its mounted DOM representation, according to the layer.
+- [IME composition](../ontology/glossary.md#term-ime) — During input method editor composition, the browser or platform maintains a provisional sequence while the user chooses the intended text.
+- [Model status](../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

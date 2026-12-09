@@ -64,4 +64,11 @@ The shortest responsible sequence is a human decision on the contested promises,
 
 ## Glossary
 
-[Folio](../ontology/glossary.md#term-folio) · [Dossier](../ontology/glossary.md#concept-dossier) · [Waypoint / Trail](../ontology/glossary.md#concept-waypoint) · [Authored publication](../ontology/glossary.md#term-folio-publication) · [Publication](../ontology/glossary.md#term-publication) · [IIIF](../ontology/glossary.md#term-iiif) · [Placement / occurrence](../ontology/glossary.md#concept-placement) · [IME composition](../ontology/glossary.md#term-ime)
+- [Folio](../ontology/glossary.md#term-folio) — A series of source-reading experiments.
+- [Dossier](../ontology/glossary.md#concept-dossier) — The early archaeology treats a Dossier as a candidate collection of research material. The later proposal gives it an authored composition, navigation and revision of its own.
+- [Waypoint / Trail](../ontology/glossary.md#concept-waypoint) — A Waypoint identifies a navigable target. A Trail orders stops that reference Waypoints and can carry notes between them.
+- [Authored publication](../ontology/glossary.md#term-folio-publication) — An authored work or edition read through Folio.
+- [Publication](../ontology/glossary.md#term-publication) — The point at which consumers can observe an installed change.
+- [IIIF](../ontology/glossary.md#term-iiif) — The International Image Interoperability Framework. Its Presentation Manifest describes Canvases and their painted resources; the Folio proposal relates them to native pages and passages.
+- [Placement / occurrence](../ontology/glossary.md#concept-placement) — A placement records participation in an authored arrangement. An occurrence is one appearance of content in a presentation and has its own mounting lifetime.
+- [IME composition](../ontology/glossary.md#term-ime) — During input method editor composition, the browser or platform maintains a provisional sequence while the user chooses the intended text.

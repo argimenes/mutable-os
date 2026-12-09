@@ -104,4 +104,12 @@ A Data Structure Passport should link the cadence that establishes each relevant
 
 ## Glossary
 
-[Nexus](../ontology/glossary.md#term-nexus) · [Passport](../ontology/glossary.md#term-passport) · [Unicode scalar](../ontology/glossary.md#term-unicode-scalar) · [Text splice](../ontology/glossary.md#term-splice) · [Publication](../ontology/glossary.md#term-publication) · [Capability / permission](../ontology/glossary.md#concept-capability) · [IME composition](../ontology/glossary.md#term-ime) · [Coherence cadence](../ontology/glossary.md#term-coherence) · [Model status](../ontology/glossary.md#term-model-status)
+- [Nexus](../ontology/glossary.md#term-nexus) — An operation whose simplicity, correctness or cost disproportionately affects surrounding code.
+- [Passport](../ontology/glossary.md#term-passport) — An architectural record of one concept or structure, naming its identity, authority, lifetime, collaborators and outstanding decisions.
+- [Unicode scalar](../ontology/glossary.md#term-unicode-scalar) — A Unicode code point other than a surrogate (U+D800–U+DFFF).
+- [Text splice](../ontology/glossary.md#term-splice) — One replacement described by its starting gap, the removed text and the inserted text.
+- [Publication](../ontology/glossary.md#term-publication) — The point at which consumers can observe an installed change.
+- [Capability / permission](../ontology/glossary.md#concept-capability) — A capability makes an operation available for a target. Permission determines whether the current caller may invoke it.
+- [IME composition](../ontology/glossary.md#term-ime) — During input method editor composition, the browser or platform maintains a provisional sequence while the user chooses the intended text.
+- [Coherence cadence](../ontology/glossary.md#term-coherence) — The stage or frequency at which particular derived state must agree with its authority.
+- [Model status](../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

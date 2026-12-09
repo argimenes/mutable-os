@@ -41,4 +41,9 @@ Phases I–III have received human review and approval at the scope recorded in 
 
 ## Glossary
 
-[Capability](ontology/glossary.md#term-capability) · [Folio](ontology/glossary.md#term-folio) · [IIIF](ontology/glossary.md#term-iiif) · [Dossier](ontology/glossary.md#concept-dossier) · [Nexus](ontology/glossary.md#term-nexus) · [Passport](ontology/glossary.md#term-passport)
+- [Capability](ontology/glossary.md#term-capability) — A named behaviour or participation a type offers.
+- [Folio](ontology/glossary.md#term-folio) — A series of source-reading experiments.
+- [IIIF](ontology/glossary.md#term-iiif) — The International Image Interoperability Framework. Its Presentation Manifest describes Canvases and their painted resources; the Folio proposal relates them to native pages and passages.
+- [Dossier](ontology/glossary.md#concept-dossier) — The early archaeology treats a Dossier as a candidate collection of research material. The later proposal gives it an authored composition, navigation and revision of its own.
+- [Nexus](ontology/glossary.md#term-nexus) — An operation whose simplicity, correctness or cost disproportionately affects surrounding code.
+- [Passport](ontology/glossary.md#term-passport) — An architectural record of one concept or structure, naming its identity, authority, lifetime, collaborators and outstanding decisions.

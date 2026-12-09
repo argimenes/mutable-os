@@ -26,4 +26,10 @@ In a Spread, verso and recto express named structural roles. In a Stack, ordered
 
 ## Glossary
 
-[Ghost](../ontology/glossary.md#concept-ghost) · [Waypoint / Trail](../ontology/glossary.md#concept-waypoint) · [Anchor](../ontology/glossary.md#concept-anchor) · [Placement / occurrence](../ontology/glossary.md#concept-placement) · [Dossier](../ontology/glossary.md#concept-dossier) · [Vault / Cavern / Space](../ontology/glossary.md#concept-vault) · [Model status](../ontology/glossary.md#term-model-status)
+- [Ghost](../ontology/glossary.md#concept-ghost) — Retired text or material with source provenance and optional anchors.
+- [Waypoint / Trail](../ontology/glossary.md#concept-waypoint) — A Waypoint identifies a navigable target. A Trail orders stops that reference Waypoints and can carry notes between them.
+- [Anchor](../ontology/glossary.md#concept-anchor) — A position with affinity, or a durable locator of an object/passage.
+- [Placement / occurrence](../ontology/glossary.md#concept-placement) — A placement records participation in an authored arrangement. An occurrence is one appearance of content in a presentation and has its own mounting lifetime.
+- [Dossier](../ontology/glossary.md#concept-dossier) — The early archaeology treats a Dossier as a candidate collection of research material. The later proposal gives it an authored composition, navigation and revision of its own.
+- [Vault / Cavern / Space](../ontology/glossary.md#concept-vault) — A Vault establishes storage and knowledge scope. Cavern startup selects a folder and session. A Scroll Space is an authored arrangement with its own binding and history.
+- [Model status](../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

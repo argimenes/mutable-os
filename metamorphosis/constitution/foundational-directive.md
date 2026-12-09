@@ -888,4 +888,11 @@ It is to understand Mutable sufficiently well that its reconstruction can be del
 
 ## Glossary
 
-[Standoff property](../ontology/glossary.md#concept-standoff-property) · [Mutable](../ontology/glossary.md#term-mutable) · [Waypoint / Trail](../ontology/glossary.md#concept-waypoint) · [Standoff](../ontology/glossary.md#term-standoff) · [Character / Cell / SPAN](../ontology/glossary.md#concept-character) · [Anchor](../ontology/glossary.md#concept-anchor) · [IME composition](../ontology/glossary.md#term-ime) · [Model status](../ontology/glossary.md#term-model-status)
+- [Standoff property](../ontology/glossary.md#concept-standoff-property) — Typed meaning, value and metadata attached to an extent or point.
+- [Mutable](../ontology/glossary.md#term-mutable) — The authoring environment and SDK investigated by Project Metamorphosis.
+- [Waypoint / Trail](../ontology/glossary.md#concept-waypoint) — A Waypoint identifies a navigable target. A Trail orders stops that reference Waypoints and can carry notes between them.
+- [Standoff](../ontology/glossary.md#term-standoff) — Storing an annotation separately from its source text and tying it to a range or point.
+- [Character / Cell / SPAN](../ontology/glossary.md#concept-character) — A character in authored text, its working Cell identity, or its mounted DOM representation, according to the layer.
+- [Anchor](../ontology/glossary.md#concept-anchor) — A position with affinity, or a durable locator of an object/passage.
+- [IME composition](../ontology/glossary.md#term-ime) — During input method editor composition, the browser or platform maintains a provisional sequence while the user chooses the intended text.
+- [Model status](../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

@@ -64,4 +64,11 @@ Future presentation qualification includes circular and polygonal areas, text ar
 
 ## Glossary
 
-[Portal](../../ontology/glossary.md#concept-portal) · [Command](../../ontology/glossary.md#term-command) · [Qualification](../../ontology/glossary.md#term-qualification) · [Admission](../../ontology/glossary.md#term-admission) · [Block](../../ontology/glossary.md#concept-block) · [Selection / caret](../../ontology/glossary.md#concept-selection) · [IME composition](../../ontology/glossary.md#term-ime) · [Model status](../../ontology/glossary.md#term-model-status)
+- [Portal](../../ontology/glossary.md#concept-portal) — Material providing access to another target such as a block, section or passage.
+- [Command](../../ontology/glossary.md#term-command) — A request to perform an operation.
+- [Qualification](../../ontology/glossary.md#term-qualification) — Checks and evidence used to judge whether the stated requirements were met.
+- [Admission](../../ontology/glossary.md#term-admission) — The boundary at which an owner checks a requested change or declaration against its current constraints.
+- [Block](../../ontology/glossary.md#concept-block) — Compositional unit encapsulating content, intrinsic behaviour and presentation, with shared infrastructure available through contracts.
+- [Selection / caret](../../ontology/glossary.md#concept-selection) — A selection records an anchor and head in an occurrence, including direction. A caret denotes the insertion boundary of a collapsed selection.
+- [IME composition](../../ontology/glossary.md#term-ime) — During input method editor composition, the browser or platform maintains a provisional sequence while the user chooses the intended text.
+- [Model status](../../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

@@ -30,4 +30,12 @@ For an I9 tool, cite the rows its workflow actually consumes. Add a row only whe
 
 ## Glossary
 
-[Portal](../ontology/glossary.md#concept-portal) · [Capability](../ontology/glossary.md#term-capability) · [Command](../ontology/glossary.md#term-command) · [Admission](../ontology/glossary.md#term-admission) · [Container](../ontology/glossary.md#concept-container) · [Placement / occurrence](../ontology/glossary.md#concept-placement) · [IME composition](../ontology/glossary.md#term-ime) · [Model status](../ontology/glossary.md#term-model-status) · [Ephemeral Property layer](../ontology/glossary.md#term-property-layer)
+- [Portal](../ontology/glossary.md#concept-portal) — Material providing access to another target such as a block, section or passage.
+- [Capability](../ontology/glossary.md#term-capability) — A named behaviour or participation a type offers.
+- [Command](../ontology/glossary.md#term-command) — A request to perform an operation.
+- [Admission](../ontology/glossary.md#term-admission) — The boundary at which an owner checks a requested change or declaration against its current constraints.
+- [Container](../ontology/glossary.md#concept-container) — A Block or arrangement that holds members under stated ownership rules.
+- [Placement / occurrence](../ontology/glossary.md#concept-placement) — A placement records participation in an authored arrangement. An occurrence is one appearance of content in a presentation and has its own mounting lifetime.
+- [IME composition](../ontology/glossary.md#term-ime) — During input method editor composition, the browser or platform maintains a provisional sequence while the user chooses the intended text.
+- [Model status](../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.
+- [Ephemeral Property layer](../ontology/glossary.md#term-property-layer) — A proposed SDK lease groups temporary highlights, tokens or other annotation effects for a client or Document session.

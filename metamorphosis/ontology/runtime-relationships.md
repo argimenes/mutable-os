@@ -41,4 +41,10 @@ classDiagram
 
 ## Glossary
 
-[Relationship](glossary.md#concept-relationship) · [Surface / Face](glossary.md#concept-surface) · [Waypoint / Trail](glossary.md#concept-waypoint) · [Registration](glossary.md#term-registration) · [Placement / occurrence](glossary.md#concept-placement) · [Block](glossary.md#concept-block) · [Model status](glossary.md#term-model-status)
+- [Relationship](glossary.md#concept-relationship) — Explicit, scoped connection among referents.
+- [Surface / Face](glossary.md#concept-surface) — A surface presents material. A face is a selectable side of a reversible presentation; a managed runtime surface can instead be a dialog or tool.
+- [Waypoint / Trail](glossary.md#concept-waypoint) — A Waypoint identifies a navigable target. A Trail orders stops that reference Waypoints and can carry notes between them.
+- [Registration](glossary.md#term-registration) — A particular listener or extension entry installed with an owner.
+- [Placement / occurrence](glossary.md#concept-placement) — A placement records participation in an authored arrangement. An occurrence is one appearance of content in a presentation and has its own mounting lifetime.
+- [Block](glossary.md#concept-block) — Compositional unit encapsulating content, intrinsic behaviour and presentation, with shared infrastructure available through contracts.
+- [Model status](glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

@@ -60,4 +60,11 @@ Source observations use Mutable revision `95334c710313e41ccee6e4f91810ba9bca2fcc
 
 ## Glossary
 
-[Ghost](../../ontology/glossary.md#concept-ghost) · [Character / Cell / SPAN](../../ontology/glossary.md#concept-character) · [Standoff](../../ontology/glossary.md#term-standoff) · [Folio](../../ontology/glossary.md#term-folio) · [UTF-16 code unit](../../ontology/glossary.md#term-utf16-unit) · [Endpoint affinity](../../ontology/glossary.md#term-affinity) · [IME composition](../../ontology/glossary.md#term-ime) · [Model status](../../ontology/glossary.md#term-model-status)
+- [Ghost](../../ontology/glossary.md#concept-ghost) — Retired text or material with source provenance and optional anchors.
+- [Character / Cell / SPAN](../../ontology/glossary.md#concept-character) — A character in authored text, its working Cell identity, or its mounted DOM representation, according to the layer.
+- [Standoff](../../ontology/glossary.md#term-standoff) — Storing an annotation separately from its source text and tying it to a range or point.
+- [Folio](../../ontology/glossary.md#term-folio) — A series of source-reading experiments.
+- [UTF-16 code unit](../../ontology/glossary.md#term-utf16-unit) — The 16-bit unit used by JavaScript strings and DOM text offsets.
+- [Endpoint affinity](../../ontology/glossary.md#term-affinity) — The side of a gap an endpoint follows when text is inserted exactly there.
+- [IME composition](../../ontology/glossary.md#term-ime) — During input method editor composition, the browser or platform maintains a provisional sequence while the user chooses the intended text.
+- [Model status](../../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

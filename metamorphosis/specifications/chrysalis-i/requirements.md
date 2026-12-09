@@ -89,4 +89,12 @@ For each increment, an incoming developer must be able to trace the change from 
 
 ## Glossary
 
-[Block](../../ontology/glossary.md#concept-block) · [Correctness oracle](../../ontology/glossary.md#term-oracle) · [Content token](../../ontology/glossary.md#term-content-token) · [Command](../../ontology/glossary.md#term-command) · [Viewport](../../ontology/glossary.md#term-viewport) · [Text gap](../../ontology/glossary.md#term-text-gap) · [IME composition](../../ontology/glossary.md#term-ime) · [Model status](../../ontology/glossary.md#term-model-status) · [Ephemeral Property layer](../../ontology/glossary.md#term-property-layer)
+- [Block](../../ontology/glossary.md#concept-block) — Compositional unit encapsulating content, intrinsic behaviour and presentation, with shared infrastructure available through contracts.
+- [Correctness oracle](../../ontology/glossary.md#term-oracle) — An independent way to compute an expected result, such as applying scalar edits to a plain array.
+- [Content token](../../ontology/glossary.md#term-content-token) — The writer’s identity for a content state.
+- [Command](../../ontology/glossary.md#term-command) — A request to perform an operation.
+- [Viewport](../../ontology/glossary.md#term-viewport) — The visible area of a mounted presentation.
+- [Text gap](../../ontology/glossary.md#term-text-gap) — A boundary between scalars, including the two ends of the text.
+- [IME composition](../../ontology/glossary.md#term-ime) — During input method editor composition, the browser or platform maintains a provisional sequence while the user chooses the intended text.
+- [Model status](../../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.
+- [Ephemeral Property layer](../../ontology/glossary.md#term-property-layer) — A proposed SDK lease groups temporary highlights, tokens or other annotation effects for a client or Document session.

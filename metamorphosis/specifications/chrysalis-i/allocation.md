@@ -74,4 +74,12 @@ I3 qualifies CI-F04 for same-owner movement between opted-in owned roles and CI-
 
 ## Glossary
 
-[Correctness oracle](../../ontology/glossary.md#term-oracle) · [Viewport](../../ontology/glossary.md#term-viewport) · [Text gap](../../ontology/glossary.md#term-text-gap) · [Registration](../../ontology/glossary.md#term-registration) · [Block](../../ontology/glossary.md#concept-block) · [Endpoint affinity](../../ontology/glossary.md#term-affinity) · [IME composition](../../ontology/glossary.md#term-ime) · [Model status](../../ontology/glossary.md#term-model-status) · [Ephemeral Property layer](../../ontology/glossary.md#term-property-layer)
+- [Correctness oracle](../../ontology/glossary.md#term-oracle) — An independent way to compute an expected result, such as applying scalar edits to a plain array.
+- [Viewport](../../ontology/glossary.md#term-viewport) — The visible area of a mounted presentation.
+- [Text gap](../../ontology/glossary.md#term-text-gap) — A boundary between scalars, including the two ends of the text.
+- [Registration](../../ontology/glossary.md#term-registration) — A particular listener or extension entry installed with an owner.
+- [Block](../../ontology/glossary.md#concept-block) — Compositional unit encapsulating content, intrinsic behaviour and presentation, with shared infrastructure available through contracts.
+- [Endpoint affinity](../../ontology/glossary.md#term-affinity) — The side of a gap an endpoint follows when text is inserted exactly there.
+- [IME composition](../../ontology/glossary.md#term-ime) — During input method editor composition, the browser or platform maintains a provisional sequence while the user chooses the intended text.
+- [Model status](../../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.
+- [Ephemeral Property layer](../../ontology/glossary.md#term-property-layer) — A proposed SDK lease groups temporary highlights, tokens or other annotation effects for a client or Document session.

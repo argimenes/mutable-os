@@ -65,4 +65,10 @@ Current Mutable supplies another partial witness. Its native view has a per-meas
 
 ## Glossary
 
-[Container](../ontology/glossary.md#concept-container) · [UTF-16 code unit](../ontology/glossary.md#term-utf16-unit) · [Correctness oracle](../ontology/glossary.md#term-oracle) · [Character / Cell / SPAN](../ontology/glossary.md#concept-character) · [Ghost](../ontology/glossary.md#concept-ghost) · [Selection / caret](../ontology/glossary.md#concept-selection) · [Model status](../ontology/glossary.md#term-model-status)
+- [Container](../ontology/glossary.md#concept-container) — A Block or arrangement that holds members under stated ownership rules.
+- [UTF-16 code unit](../ontology/glossary.md#term-utf16-unit) — The 16-bit unit used by JavaScript strings and DOM text offsets.
+- [Correctness oracle](../ontology/glossary.md#term-oracle) — An independent way to compute an expected result, such as applying scalar edits to a plain array.
+- [Character / Cell / SPAN](../ontology/glossary.md#concept-character) — A character in authored text, its working Cell identity, or its mounted DOM representation, according to the layer.
+- [Ghost](../ontology/glossary.md#concept-ghost) — Retired text or material with source provenance and optional anchors.
+- [Selection / caret](../ontology/glossary.md#concept-selection) — A selection records an anchor and head in an occurrence, including direction. A caret denotes the insertion boundary of a collapsed selection.
+- [Model status](../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

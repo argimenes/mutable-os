@@ -1230,4 +1230,10 @@ The resulting architecture should preserve the expressive power of Speedy while 
 
 ## Glossary
 
-[Standoff property](../ontology/glossary.md#concept-standoff-property) · [Folio](../ontology/glossary.md#term-folio) · [Text coordinates](../ontology/glossary.md#term-coordinates) · [Ghost](../ontology/glossary.md#concept-ghost) · [Standoff](../ontology/glossary.md#term-standoff) · [Character / Cell / SPAN](../ontology/glossary.md#concept-character) · [IME composition](../ontology/glossary.md#term-ime)
+- [Standoff property](../ontology/glossary.md#concept-standoff-property) — Typed meaning, value and metadata attached to an extent or point.
+- [Folio](../ontology/glossary.md#term-folio) — A series of source-reading experiments.
+- [Text coordinates](../ontology/glossary.md#term-coordinates) — The origin and unit used to interpret an index or gap in text.
+- [Ghost](../ontology/glossary.md#concept-ghost) — Retired text or material with source provenance and optional anchors.
+- [Standoff](../ontology/glossary.md#term-standoff) — Storing an annotation separately from its source text and tying it to a range or point.
+- [Character / Cell / SPAN](../ontology/glossary.md#concept-character) — A character in authored text, its working Cell identity, or its mounted DOM representation, according to the layer.
+- [IME composition](../ontology/glossary.md#term-ime) — During input method editor composition, the browser or platform maintains a provisional sequence while the user chooses the intended text.

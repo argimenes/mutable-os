@@ -94,4 +94,10 @@ Direct spatial typing, automatic pagination, full concertina, cross-Cavern expor
 
 ## Glossary
 
-[Folio](metamorphosis/ontology/glossary.md#term-folio) · [Authored publication](metamorphosis/ontology/glossary.md#term-folio-publication) · [Vault / Cavern / Space](metamorphosis/ontology/glossary.md#concept-vault) · [Entity / Mention](metamorphosis/ontology/glossary.md#concept-entity) · [Flint](metamorphosis/ontology/glossary.md#term-flint) · [Qualification](metamorphosis/ontology/glossary.md#term-qualification) · [Folio Leaf](metamorphosis/ontology/glossary.md#term-folio-leaf)
+- [Folio](metamorphosis/ontology/glossary.md#term-folio) — A series of source-reading experiments.
+- [Authored publication](metamorphosis/ontology/glossary.md#term-folio-publication) — An authored work or edition read through Folio.
+- [Vault / Cavern / Space](metamorphosis/ontology/glossary.md#concept-vault) — A Vault establishes storage and knowledge scope. Cavern startup selects a folder and session. A Scroll Space is an authored arrangement with its own binding and history.
+- [Entity / Mention](metamorphosis/ontology/glossary.md#concept-entity) — An Entity is an identified referent. A Mention is source evidence that particular wording or an authored range refers to it.
+- [Flint](metamorphosis/ontology/glossary.md#term-flint) — The text editing application used as an editor-performance witness.
+- [Qualification](metamorphosis/ontology/glossary.md#term-qualification) — Checks and evidence used to judge whether the stated requirements were met.
+- [Folio Leaf](metamorphosis/ontology/glossary.md#term-folio-leaf) — One side of a Folio spread occupied by a source, editable publication, or other admitted material.

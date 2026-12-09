@@ -78,4 +78,10 @@ Before: `I saw her`. Token T=[2,5) `saw`; POS=verb; dependency arc has T as its 
 
 ## Glossary
 
-[Ghost](../../ontology/glossary.md#concept-ghost) · [Admission](../../ontology/glossary.md#term-admission) · [Entity / Mention](../../ontology/glossary.md#concept-entity) · [Endpoint affinity](../../ontology/glossary.md#term-affinity) · [Selection / caret](../../ontology/glossary.md#concept-selection) · [Character / Cell / SPAN](../../ontology/glossary.md#concept-character) · [Model status](../../ontology/glossary.md#term-model-status)
+- [Ghost](../../ontology/glossary.md#concept-ghost) — Retired text or material with source provenance and optional anchors.
+- [Admission](../../ontology/glossary.md#term-admission) — The boundary at which an owner checks a requested change or declaration against its current constraints.
+- [Entity / Mention](../../ontology/glossary.md#concept-entity) — An Entity is an identified referent. A Mention is source evidence that particular wording or an authored range refers to it.
+- [Endpoint affinity](../../ontology/glossary.md#term-affinity) — The side of a gap an endpoint follows when text is inserted exactly there.
+- [Selection / caret](../../ontology/glossary.md#concept-selection) — A selection records an anchor and head in an occurrence, including direction. A caret denotes the insertion boundary of a collapsed selection.
+- [Character / Cell / SPAN](../../ontology/glossary.md#concept-character) — A character in authored text, its working Cell identity, or its mounted DOM representation, according to the layer.
+- [Model status](../../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

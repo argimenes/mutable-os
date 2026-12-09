@@ -63,4 +63,11 @@ Phase II establishes architectural evidence, alternatives and reviewable contrac
 
 ## Glossary
 
-[Portal](../../ontology/glossary.md#concept-portal) · [Attachment](../../ontology/glossary.md#concept-attachment) · [Passport](../../ontology/glossary.md#term-passport) · [Folio](../../ontology/glossary.md#term-folio) · [Character / Cell / SPAN](../../ontology/glossary.md#concept-character) · [Block](../../ontology/glossary.md#concept-block) · [IME composition](../../ontology/glossary.md#term-ime) · [Model status](../../ontology/glossary.md#term-model-status)
+- [Portal](../../ontology/glossary.md#concept-portal) — Material providing access to another target such as a block, section or passage.
+- [Attachment](../../ontology/glossary.md#concept-attachment) — Bind a thing to a declared owner or target.
+- [Passport](../../ontology/glossary.md#term-passport) — An architectural record of one concept or structure, naming its identity, authority, lifetime, collaborators and outstanding decisions.
+- [Folio](../../ontology/glossary.md#term-folio) — A series of source-reading experiments.
+- [Character / Cell / SPAN](../../ontology/glossary.md#concept-character) — A character in authored text, its working Cell identity, or its mounted DOM representation, according to the layer.
+- [Block](../../ontology/glossary.md#concept-block) — Compositional unit encapsulating content, intrinsic behaviour and presentation, with shared infrastructure available through contracts.
+- [IME composition](../../ontology/glossary.md#term-ime) — During input method editor composition, the browser or platform maintains a provisional sequence while the user chooses the intended text.
+- [Model status](../../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

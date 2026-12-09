@@ -29,4 +29,10 @@ The I3 laboratory and independent-provider tests qualify these four representati
 
 ## Glossary
 
-[Portal](../ontology/glossary.md#concept-portal) · [Container](../ontology/glossary.md#concept-container) · [Surface / Face](../ontology/glossary.md#concept-surface) · [Block](../ontology/glossary.md#concept-block) · [Capability](../ontology/glossary.md#term-capability) · [IIIF](../ontology/glossary.md#term-iiif) · [Model status](../ontology/glossary.md#term-model-status)
+- [Portal](../ontology/glossary.md#concept-portal) — Material providing access to another target such as a block, section or passage.
+- [Container](../ontology/glossary.md#concept-container) — A Block or arrangement that holds members under stated ownership rules.
+- [Surface / Face](../ontology/glossary.md#concept-surface) — A surface presents material. A face is a selectable side of a reversible presentation; a managed runtime surface can instead be a dialog or tool.
+- [Block](../ontology/glossary.md#concept-block) — Compositional unit encapsulating content, intrinsic behaviour and presentation, with shared infrastructure available through contracts.
+- [Capability](../ontology/glossary.md#term-capability) — A named behaviour or participation a type offers.
+- [IIIF](../ontology/glossary.md#term-iiif) — The International Image Interoperability Framework. Its Presentation Manifest describes Canvases and their painted resources; the Folio proposal relates them to native pages and passages.
+- [Model status](../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

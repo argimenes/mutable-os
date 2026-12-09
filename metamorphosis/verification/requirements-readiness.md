@@ -51,4 +51,11 @@ Record a maintainer walkthrough alongside the behavioural result. Identify assum
 
 ## Glossary
 
-[Witness](../ontology/glossary.md#term-witness) · [Qualification](../ontology/glossary.md#term-qualification) · [Folio](../ontology/glossary.md#term-folio) · [Admission](../ontology/glossary.md#term-admission) · [Claim / Claim Qualifier](../ontology/glossary.md#concept-claim) · [Capability / permission](../ontology/glossary.md#concept-capability) · [IME composition](../ontology/glossary.md#term-ime) · [Model status](../ontology/glossary.md#term-model-status)
+- [Witness](../ontology/glossary.md#term-witness) — In the archaeology records, a witness states what a cited artifact demonstrates and where that inference stops.
+- [Qualification](../ontology/glossary.md#term-qualification) — Checks and evidence used to judge whether the stated requirements were met.
+- [Folio](../ontology/glossary.md#term-folio) — A series of source-reading experiments.
+- [Admission](../ontology/glossary.md#term-admission) — The boundary at which an owner checks a requested change or declaration against its current constraints.
+- [Claim / Claim Qualifier](../ontology/glossary.md#concept-claim) — A Claim is an authored assertion. A Claim Qualifier connects that assertion with a qualifying Entity and its role.
+- [Capability / permission](../ontology/glossary.md#concept-capability) — A capability makes an operation available for a target. Permission determines whether the current caller may invoke it.
+- [IME composition](../ontology/glossary.md#term-ime) — During input method editor composition, the browser or platform maintains a provisional sequence while the user chooses the intended text.
+- [Model status](../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

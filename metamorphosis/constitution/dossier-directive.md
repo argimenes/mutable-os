@@ -492,4 +492,9 @@ The objective is to enable Mutable to author environments like the Architecture 
 
 ## Glossary
 
-[Dossier](../ontology/glossary.md#concept-dossier) · [Mutable](../ontology/glossary.md#term-mutable) · [Waypoint / Trail](../ontology/glossary.md#concept-waypoint) · [Relationship](../ontology/glossary.md#concept-relationship) · [Projection](../ontology/glossary.md#concept-projection) · [Block](../ontology/glossary.md#concept-block)
+- [Dossier](../ontology/glossary.md#concept-dossier) — The early archaeology treats a Dossier as a candidate collection of research material. The later proposal gives it an authored composition, navigation and revision of its own.
+- [Mutable](../ontology/glossary.md#term-mutable) — The authoring environment and SDK investigated by Project Metamorphosis.
+- [Waypoint / Trail](../ontology/glossary.md#concept-waypoint) — A Waypoint identifies a navigable target. A Trail orders stops that reference Waypoints and can carry notes between them.
+- [Relationship](../ontology/glossary.md#concept-relationship) — Explicit, scoped connection among referents.
+- [Projection](../ontology/glossary.md#concept-projection) — A representation derived from a specified source for a view or other consumer. A saved fact projection also records the evidence behind the derivation.
+- [Block](../ontology/glossary.md#concept-block) — Compositional unit encapsulating content, intrinsic behaviour and presentation, with shared infrastructure available through contracts.

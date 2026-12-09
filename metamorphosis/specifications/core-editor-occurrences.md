@@ -114,4 +114,11 @@ TO-BE. An underline, a temporary preview and vertical navigation can all need th
 
 ## Glossary
 
-[Text splice](../ontology/glossary.md#term-splice) · [Viewport](../ontology/glossary.md#term-viewport) · [Placement / occurrence](../ontology/glossary.md#concept-placement) · [Character / Cell / SPAN](../ontology/glossary.md#concept-character) · [Selection / caret](../ontology/glossary.md#concept-selection) · [Position / Range](../ontology/glossary.md#concept-position) · [IME composition](../ontology/glossary.md#term-ime) · [Model status](../ontology/glossary.md#term-model-status)
+- [Text splice](../ontology/glossary.md#term-splice) — One replacement described by its starting gap, the removed text and the inserted text.
+- [Viewport](../ontology/glossary.md#term-viewport) — The visible area of a mounted presentation.
+- [Placement / occurrence](../ontology/glossary.md#concept-placement) — A placement records participation in an authored arrangement. An occurrence is one appearance of content in a presentation and has its own mounting lifetime.
+- [Character / Cell / SPAN](../ontology/glossary.md#concept-character) — A character in authored text, its working Cell identity, or its mounted DOM representation, according to the layer.
+- [Selection / caret](../ontology/glossary.md#concept-selection) — A selection records an anchor and head in an occurrence, including direction. A caret denotes the insertion boundary of a collapsed selection.
+- [Position / Range](../ontology/glossary.md#concept-position) — A boundary or extent whose unit, origin and endpoint rules must be specified.
+- [IME composition](../ontology/glossary.md#term-ime) — During input method editor composition, the browser or platform maintains a provisional sequence while the user chooses the intended text.
+- [Model status](../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

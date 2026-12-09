@@ -123,4 +123,10 @@ For accepted Document edits, preserve Document history and manual Save. For cano
 
 ## Glossary
 
-[Witness](../ontology/glossary.md#term-witness) · [Command](../ontology/glossary.md#term-command) · [Entity / Mention](../ontology/glossary.md#concept-entity) · [Placement / occurrence](../ontology/glossary.md#concept-placement) · [Claim / Claim Qualifier](../ontology/glossary.md#concept-claim) · [Document](../ontology/glossary.md#concept-document) · [Model status](../ontology/glossary.md#term-model-status)
+- [Witness](../ontology/glossary.md#term-witness) — In the archaeology records, a witness states what a cited artifact demonstrates and where that inference stops.
+- [Command](../ontology/glossary.md#term-command) — A request to perform an operation.
+- [Entity / Mention](../ontology/glossary.md#concept-entity) — An Entity is an identified referent. A Mention is source evidence that particular wording or an authored range refers to it.
+- [Placement / occurrence](../ontology/glossary.md#concept-placement) — A placement records participation in an authored arrangement. An occurrence is one appearance of content in a presentation and has its own mounting lifetime.
+- [Claim / Claim Qualifier](../ontology/glossary.md#concept-claim) — A Claim is an authored assertion. A Claim Qualifier connects that assertion with a qualifying Entity and its role.
+- [Document](../ontology/glossary.md#concept-document) — Identifiable authored content with a live revision, bindings and views.
+- [Model status](../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

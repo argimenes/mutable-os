@@ -110,4 +110,9 @@ On 8 December 2026 the architect recorded I1, I1-C and I1-D as complete and auth
 
 ## Glossary
 
-[Character / Cell / SPAN](../ontology/glossary.md#concept-character) · [Text coordinates](../ontology/glossary.md#term-coordinates) · [Folio](../ontology/glossary.md#term-folio) · [Dossier](../ontology/glossary.md#concept-dossier) · [Block](../ontology/glossary.md#concept-block) · [Transaction](../ontology/glossary.md#concept-transaction)
+- [Character / Cell / SPAN](../ontology/glossary.md#concept-character) — A character in authored text, its working Cell identity, or its mounted DOM representation, according to the layer.
+- [Text coordinates](../ontology/glossary.md#term-coordinates) — The origin and unit used to interpret an index or gap in text.
+- [Folio](../ontology/glossary.md#term-folio) — A series of source-reading experiments.
+- [Dossier](../ontology/glossary.md#concept-dossier) — The early archaeology treats a Dossier as a candidate collection of research material. The later proposal gives it an authored composition, navigation and revision of its own.
+- [Block](../ontology/glossary.md#concept-block) — Compositional unit encapsulating content, intrinsic behaviour and presentation, with shared infrastructure available through contracts.
+- [Transaction](../ontology/glossary.md#concept-transaction) — A set of validated changes with an atomic publication boundary.

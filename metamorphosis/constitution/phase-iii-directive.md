@@ -1332,4 +1332,9 @@ We are reconstructing an environment in which textual, semantic, spatial and mat
 
 ## Glossary
 
-[Trait](../ontology/glossary.md#concept-trait) · [Waypoint / Trail](../ontology/glossary.md#concept-waypoint) · [Relationship](../ontology/glossary.md#concept-relationship) · [Entity / Mention](../ontology/glossary.md#concept-entity) · [Claim / Claim Qualifier](../ontology/glossary.md#concept-claim) · [Mutable](../ontology/glossary.md#term-mutable)
+- [Trait](../ontology/glossary.md#concept-trait) — CARDex counts distinct participated Claims whose typename is Trait.
+- [Waypoint / Trail](../ontology/glossary.md#concept-waypoint) — A Waypoint identifies a navigable target. A Trail orders stops that reference Waypoints and can carry notes between them.
+- [Relationship](../ontology/glossary.md#concept-relationship) — Explicit, scoped connection among referents.
+- [Entity / Mention](../ontology/glossary.md#concept-entity) — An Entity is an identified referent. A Mention is source evidence that particular wording or an authored range refers to it.
+- [Claim / Claim Qualifier](../ontology/glossary.md#concept-claim) — A Claim is an authored assertion. A Claim Qualifier connects that assertion with a qualifying Entity and its role.
+- [Mutable](../ontology/glossary.md#term-mutable) — The authoring environment and SDK investigated by Project Metamorphosis.

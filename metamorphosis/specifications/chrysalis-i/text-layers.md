@@ -118,4 +118,12 @@ For qualification, repeat with unrelated Documents and layers growing independen
 
 ## Glossary
 
-[Managed Text Range / Text Layer](../../ontology/glossary.md#concept-text-layer) · [Text gap](../../ontology/glossary.md#term-text-gap) · [Standoff property](../../ontology/glossary.md#concept-standoff-property) · [Unicode scalar](../../ontology/glossary.md#term-unicode-scalar) · [Position / Range](../../ontology/glossary.md#concept-position) · [Endpoint affinity](../../ontology/glossary.md#term-affinity) · [IME composition](../../ontology/glossary.md#term-ime) · [Model status](../../ontology/glossary.md#term-model-status) · [Ephemeral Property layer](../../ontology/glossary.md#term-property-layer)
+- [Managed Text Range / Text Layer](../../ontology/glossary.md#concept-text-layer) — A managed range can contribute characters at a mutable placement. A Text Layer groups those ranges for bulk changes to their text or presentation.
+- [Text gap](../../ontology/glossary.md#term-text-gap) — A boundary between scalars, including the two ends of the text.
+- [Standoff property](../../ontology/glossary.md#concept-standoff-property) — Typed meaning, value and metadata attached to an extent or point.
+- [Unicode scalar](../../ontology/glossary.md#term-unicode-scalar) — A Unicode code point other than a surrogate (U+D800–U+DFFF).
+- [Position / Range](../../ontology/glossary.md#concept-position) — A boundary or extent whose unit, origin and endpoint rules must be specified.
+- [Endpoint affinity](../../ontology/glossary.md#term-affinity) — The side of a gap an endpoint follows when text is inserted exactly there.
+- [IME composition](../../ontology/glossary.md#term-ime) — During input method editor composition, the browser or platform maintains a provisional sequence while the user chooses the intended text.
+- [Model status](../../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.
+- [Ephemeral Property layer](../../ontology/glossary.md#term-property-layer) — A proposed SDK lease groups temporary highlights, tokens or other annotation effects for a client or Document session.

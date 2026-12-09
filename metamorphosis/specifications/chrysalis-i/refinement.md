@@ -62,4 +62,10 @@ baseline: cffd8e260f81637e80ba53f175b9b6f5ef6727b7
 
 ## Glossary
 
-[Viewport](../../ontology/glossary.md#term-viewport) · [Correctness oracle](../../ontology/glossary.md#term-oracle) · [Transaction](../../ontology/glossary.md#concept-transaction) · [Block](../../ontology/glossary.md#concept-block) · [Text coordinates](../../ontology/glossary.md#term-coordinates) · [Ephemeral Property layer](../../ontology/glossary.md#term-property-layer) · [Model status](../../ontology/glossary.md#term-model-status)
+- [Viewport](../../ontology/glossary.md#term-viewport) — The visible area of a mounted presentation.
+- [Correctness oracle](../../ontology/glossary.md#term-oracle) — An independent way to compute an expected result, such as applying scalar edits to a plain array.
+- [Transaction](../../ontology/glossary.md#concept-transaction) — A set of validated changes with an atomic publication boundary.
+- [Block](../../ontology/glossary.md#concept-block) — Compositional unit encapsulating content, intrinsic behaviour and presentation, with shared infrastructure available through contracts.
+- [Text coordinates](../../ontology/glossary.md#term-coordinates) — The origin and unit used to interpret an index or gap in text.
+- [Ephemeral Property layer](../../ontology/glossary.md#term-property-layer) — A proposed SDK lease groups temporary highlights, tokens or other annotation effects for a client or Document session.
+- [Model status](../../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

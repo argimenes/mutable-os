@@ -90,4 +90,10 @@ No production implementation is authorised.
 
 ## Glossary
 
-[Nexus](../ontology/glossary.md#term-nexus) · [Capability](../ontology/glossary.md#term-capability) · [Command / Event](../ontology/glossary.md#concept-command) · [Standoff property](../ontology/glossary.md#concept-standoff-property) · [Mutable](../ontology/glossary.md#term-mutable) · [Block](../ontology/glossary.md#concept-block) · [IME composition](../ontology/glossary.md#term-ime)
+- [Nexus](../ontology/glossary.md#term-nexus) — An operation whose simplicity, correctness or cost disproportionately affects surrounding code.
+- [Capability](../ontology/glossary.md#term-capability) — A named behaviour or participation a type offers.
+- [Command / Event](../ontology/glossary.md#concept-command) — A command requests an operation that an owner can refuse. An event reports input or something that occurred.
+- [Standoff property](../ontology/glossary.md#concept-standoff-property) — Typed meaning, value and metadata attached to an extent or point.
+- [Mutable](../ontology/glossary.md#term-mutable) — The authoring environment and SDK investigated by Project Metamorphosis.
+- [Block](../ontology/glossary.md#concept-block) — Compositional unit encapsulating content, intrinsic behaviour and presentation, with shared infrastructure available through contracts.
+- [IME composition](../ontology/glossary.md#term-ime) — During input method editor composition, the browser or platform maintains a provisional sequence while the user chooses the intended text.

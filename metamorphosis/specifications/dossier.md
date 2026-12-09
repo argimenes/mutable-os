@@ -128,4 +128,10 @@ The two references above can have different addresses within one Document. The D
 
 ## Glossary
 
-[Dossier](../ontology/glossary.md#concept-dossier) · [Waypoint / Trail](../ontology/glossary.md#concept-waypoint) · [Placement / occurrence](../ontology/glossary.md#concept-placement) · [Authored publication](../ontology/glossary.md#term-folio-publication) · [Vault / Cavern / Space](../ontology/glossary.md#concept-vault) · [Occurrence](../ontology/glossary.md#term-occurrence) · [Model status](../ontology/glossary.md#term-model-status)
+- [Dossier](../ontology/glossary.md#concept-dossier) — The early archaeology treats a Dossier as a candidate collection of research material. The later proposal gives it an authored composition, navigation and revision of its own.
+- [Waypoint / Trail](../ontology/glossary.md#concept-waypoint) — A Waypoint identifies a navigable target. A Trail orders stops that reference Waypoints and can carry notes between them.
+- [Placement / occurrence](../ontology/glossary.md#concept-placement) — A placement records participation in an authored arrangement. An occurrence is one appearance of content in a presentation and has its own mounting lifetime.
+- [Authored publication](../ontology/glossary.md#term-folio-publication) — An authored work or edition read through Folio.
+- [Vault / Cavern / Space](../ontology/glossary.md#concept-vault) — A Vault establishes storage and knowledge scope. Cavern startup selects a folder and session. A Scroll Space is an authored arrangement with its own binding and history.
+- [Occurrence](../ontology/glossary.md#term-occurrence) — One appearance of a Block or passage in a particular presentation.
+- [Model status](../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

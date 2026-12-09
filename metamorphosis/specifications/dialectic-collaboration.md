@@ -73,4 +73,10 @@ These are proposed acceptance conditions. The investigation used source and prio
 
 ## Glossary
 
-[Dossier](../ontology/glossary.md#concept-dossier) · [Block](../ontology/glossary.md#concept-block) · [Folio](../ontology/glossary.md#term-folio) · [Claim / Claim Qualifier](../ontology/glossary.md#concept-claim) · [Transaction](../ontology/glossary.md#concept-transaction) · [Capability / permission](../ontology/glossary.md#concept-capability) · [Model status](../ontology/glossary.md#term-model-status)
+- [Dossier](../ontology/glossary.md#concept-dossier) — The early archaeology treats a Dossier as a candidate collection of research material. The later proposal gives it an authored composition, navigation and revision of its own.
+- [Block](../ontology/glossary.md#concept-block) — Compositional unit encapsulating content, intrinsic behaviour and presentation, with shared infrastructure available through contracts.
+- [Folio](../ontology/glossary.md#term-folio) — A series of source-reading experiments.
+- [Claim / Claim Qualifier](../ontology/glossary.md#concept-claim) — A Claim is an authored assertion. A Claim Qualifier connects that assertion with a qualifying Entity and its role.
+- [Transaction](../ontology/glossary.md#concept-transaction) — A set of validated changes with an atomic publication boundary.
+- [Capability / permission](../ontology/glossary.md#concept-capability) — A capability makes an operation available for a target. Permission determines whether the current caller may invoke it.
+- [Model status](../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

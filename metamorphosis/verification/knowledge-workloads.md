@@ -60,4 +60,10 @@ Compare equivalent open, type, select, switch and local text-search tasks on the
 
 ## Glossary
 
-[Bounded-work check](../ontology/glossary.md#term-bounded-work) · [Mutable](../ontology/glossary.md#term-mutable) · [Capability / permission](../ontology/glossary.md#concept-capability) · [Block](../ontology/glossary.md#concept-block) · [Projection](../ontology/glossary.md#concept-projection) · [Vault / Cavern / Space](../ontology/glossary.md#concept-vault) · [IME composition](../ontology/glossary.md#term-ime)
+- [Bounded-work check](../ontology/glossary.md#term-bounded-work) — A check that measures the work caused by an operation as unrelated data grows.
+- [Mutable](../ontology/glossary.md#term-mutable) — The authoring environment and SDK investigated by Project Metamorphosis.
+- [Capability / permission](../ontology/glossary.md#concept-capability) — A capability makes an operation available for a target. Permission determines whether the current caller may invoke it.
+- [Block](../ontology/glossary.md#concept-block) — Compositional unit encapsulating content, intrinsic behaviour and presentation, with shared infrastructure available through contracts.
+- [Projection](../ontology/glossary.md#concept-projection) — A representation derived from a specified source for a view or other consumer. A saved fact projection also records the evidence behind the derivation.
+- [Vault / Cavern / Space](../ontology/glossary.md#concept-vault) — A Vault establishes storage and knowledge scope. Cavern startup selects a folder and session. A Scroll Space is an authored arrangement with its own binding and history.
+- [IME composition](../ontology/glossary.md#term-ime) — During input method editor composition, the browser or platform maintains a provisional sequence while the user chooses the intended text.

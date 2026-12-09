@@ -44,4 +44,10 @@ A bounded graph plus a list and inspector is sufficient to try the contract. Sho
 
 ## Glossary
 
-[Waypoint / Trail](../ontology/glossary.md#concept-waypoint) · [Dossier](../ontology/glossary.md#concept-dossier) · [Edge / Layer](../ontology/glossary.md#concept-edge) · [Relationship](../ontology/glossary.md#concept-relationship) · [Projection](../ontology/glossary.md#concept-projection) · [Claim / Claim Qualifier](../ontology/glossary.md#concept-claim) · [Model status](../ontology/glossary.md#term-model-status)
+- [Waypoint / Trail](../ontology/glossary.md#concept-waypoint) — A Waypoint identifies a navigable target. A Trail orders stops that reference Waypoints and can carry notes between them.
+- [Dossier](../ontology/glossary.md#concept-dossier) — The early archaeology treats a Dossier as a candidate collection of research material. The later proposal gives it an authored composition, navigation and revision of its own.
+- [Edge / Layer](../ontology/glossary.md#concept-edge) — A material edge is a side available for attachment.
+- [Relationship](../ontology/glossary.md#concept-relationship) — Explicit, scoped connection among referents.
+- [Projection](../ontology/glossary.md#concept-projection) — A representation derived from a specified source for a view or other consumer. A saved fact projection also records the evidence behind the derivation.
+- [Claim / Claim Qualifier](../ontology/glossary.md#concept-claim) — A Claim is an authored assertion. A Claim Qualifier connects that assertion with a qualifying Entity and its role.
+- [Model status](../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

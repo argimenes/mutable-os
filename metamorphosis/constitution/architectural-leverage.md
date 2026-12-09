@@ -25,4 +25,10 @@ status: authorised
 
 ## Glossary
 
-[Owner revision](../ontology/glossary.md#term-revision) · [Capability](../ontology/glossary.md#term-capability) · [Correctness oracle](../ontology/glossary.md#term-oracle) · [Qualification](../ontology/glossary.md#term-qualification) · [Command](../ontology/glossary.md#term-command) · [Entity / Mention](../ontology/glossary.md#concept-entity) · [Model status](../ontology/glossary.md#term-model-status)
+- [Owner revision](../ontology/glossary.md#term-revision) — In Chrysalis the number of an accepted owner publication.
+- [Capability](../ontology/glossary.md#term-capability) — A named behaviour or participation a type offers.
+- [Correctness oracle](../ontology/glossary.md#term-oracle) — An independent way to compute an expected result, such as applying scalar edits to a plain array.
+- [Qualification](../ontology/glossary.md#term-qualification) — Checks and evidence used to judge whether the stated requirements were met.
+- [Command](../ontology/glossary.md#term-command) — A request to perform an operation.
+- [Entity / Mention](../ontology/glossary.md#concept-entity) — An Entity is an identified referent. A Mention is source evidence that particular wording or an authored range refers to it.
+- [Model status](../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

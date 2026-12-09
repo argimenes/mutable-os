@@ -33,4 +33,9 @@ The specification matrix records investigation depth and explicitly deferred wor
 
 ## Glossary
 
-[Standoff](../ontology/glossary.md#term-standoff) · [Placement / occurrence](../ontology/glossary.md#concept-placement) · [Character / Cell / SPAN](../ontology/glossary.md#concept-character) · [Projection](../ontology/glossary.md#concept-projection) · [Folio](../ontology/glossary.md#term-folio) · [Block](../ontology/glossary.md#concept-block)
+- [Standoff](../ontology/glossary.md#term-standoff) — Storing an annotation separately from its source text and tying it to a range or point.
+- [Placement / occurrence](../ontology/glossary.md#concept-placement) — A placement records participation in an authored arrangement. An occurrence is one appearance of content in a presentation and has its own mounting lifetime.
+- [Character / Cell / SPAN](../ontology/glossary.md#concept-character) — A character in authored text, its working Cell identity, or its mounted DOM representation, according to the layer.
+- [Projection](../ontology/glossary.md#concept-projection) — A representation derived from a specified source for a view or other consumer. A saved fact projection also records the evidence behind the derivation.
+- [Folio](../ontology/glossary.md#term-folio) — A series of source-reading experiments.
+- [Block](../ontology/glossary.md#concept-block) — Compositional unit encapsulating content, intrinsic behaviour and presentation, with shared infrastructure available through contracts.

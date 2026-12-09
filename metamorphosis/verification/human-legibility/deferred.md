@@ -13,4 +13,9 @@ These findings are submitted for architectural triage. The audit preserves the o
 
 ## Glossary
 
-[Save checkpoint](../../ontology/glossary.md#term-checkpoint) · [Folio](../../ontology/glossary.md#term-folio) · [Projection](../../ontology/glossary.md#concept-projection) · [Correctness oracle](../../ontology/glossary.md#term-oracle) · [Vault / Cavern / Space](../../ontology/glossary.md#concept-vault) · [Block](../../ontology/glossary.md#concept-block)
+- [Save checkpoint](../../ontology/glossary.md#term-checkpoint) — A captured content identity that can later be acknowledged by the manual-save path.
+- [Folio](../../ontology/glossary.md#term-folio) — A series of source-reading experiments.
+- [Projection](../../ontology/glossary.md#concept-projection) — A representation derived from a specified source for a view or other consumer. A saved fact projection also records the evidence behind the derivation.
+- [Correctness oracle](../../ontology/glossary.md#term-oracle) — An independent way to compute an expected result, such as applying scalar edits to a plain array.
+- [Vault / Cavern / Space](../../ontology/glossary.md#concept-vault) — A Vault establishes storage and knowledge scope. Cavern startup selects a folder and session. A Scroll Space is an authored arrangement with its own binding and history.
+- [Block](../../ontology/glossary.md#concept-block) — Compositional unit encapsulating content, intrinsic behaviour and presentation, with shared infrastructure available through contracts.

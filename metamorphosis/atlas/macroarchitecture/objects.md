@@ -29,4 +29,10 @@ A saved mention is evidence that a reference occurred at a source location at a 
 
 ## Glossary
 
-[Placement / occurrence](../../ontology/glossary.md#concept-placement) · [Document](../../ontology/glossary.md#concept-document) · [Entity / Mention](../../ontology/glossary.md#concept-entity) · [Claim / Claim Qualifier](../../ontology/glossary.md#concept-claim) · [Block](../../ontology/glossary.md#concept-block) · [Attachment](../../ontology/glossary.md#concept-attachment) · [Model status](../../ontology/glossary.md#term-model-status)
+- [Placement / occurrence](../../ontology/glossary.md#concept-placement) — A placement records participation in an authored arrangement. An occurrence is one appearance of content in a presentation and has its own mounting lifetime.
+- [Document](../../ontology/glossary.md#concept-document) — Identifiable authored content with a live revision, bindings and views.
+- [Entity / Mention](../../ontology/glossary.md#concept-entity) — An Entity is an identified referent. A Mention is source evidence that particular wording or an authored range refers to it.
+- [Claim / Claim Qualifier](../../ontology/glossary.md#concept-claim) — A Claim is an authored assertion. A Claim Qualifier connects that assertion with a qualifying Entity and its role.
+- [Block](../../ontology/glossary.md#concept-block) — Compositional unit encapsulating content, intrinsic behaviour and presentation, with shared infrastructure available through contracts.
+- [Attachment](../../ontology/glossary.md#concept-attachment) — Bind a thing to a declared owner or target.
+- [Model status](../../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

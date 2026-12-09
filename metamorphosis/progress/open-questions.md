@@ -115,4 +115,10 @@ The human decisions on local authority, the scope of the workspace graph, Mutabi
 
 ## Glossary
 
-[Dossier](../ontology/glossary.md#concept-dossier) · [Block](../ontology/glossary.md#concept-block) · [Claim / Claim Qualifier](../ontology/glossary.md#concept-claim) · [Viewport](../ontology/glossary.md#term-viewport) · [Flint](../ontology/glossary.md#term-flint) · [Container](../ontology/glossary.md#concept-container) · [IME composition](../ontology/glossary.md#term-ime)
+- [Dossier](../ontology/glossary.md#concept-dossier) — The early archaeology treats a Dossier as a candidate collection of research material. The later proposal gives it an authored composition, navigation and revision of its own.
+- [Block](../ontology/glossary.md#concept-block) — Compositional unit encapsulating content, intrinsic behaviour and presentation, with shared infrastructure available through contracts.
+- [Claim / Claim Qualifier](../ontology/glossary.md#concept-claim) — A Claim is an authored assertion. A Claim Qualifier connects that assertion with a qualifying Entity and its role.
+- [Viewport](../ontology/glossary.md#term-viewport) — The visible area of a mounted presentation.
+- [Flint](../ontology/glossary.md#term-flint) — The text editing application used as an editor-performance witness.
+- [Container](../ontology/glossary.md#concept-container) — A Block or arrangement that holds members under stated ownership rules.
+- [IME composition](../ontology/glossary.md#term-ime) — During input method editor composition, the browser or platform maintains a provisional sequence while the user chooses the intended text.

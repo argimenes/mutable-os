@@ -96,4 +96,11 @@ At CC01 the Document supplies the same text and Standoff outcomes to every clien
 
 ## Glossary
 
-[Viewport](../../ontology/glossary.md#term-viewport) · [Unicode scalar](../../ontology/glossary.md#term-unicode-scalar) · [Augmented interval tree](../../ontology/glossary.md#term-interval-tree) · [UTF-16 code unit](../../ontology/glossary.md#term-utf16-unit) · [Correctness oracle](../../ontology/glossary.md#term-oracle) · [Text gap](../../ontology/glossary.md#term-text-gap) · [IME composition](../../ontology/glossary.md#term-ime) · [Model status](../../ontology/glossary.md#term-model-status)
+- [Viewport](../../ontology/glossary.md#term-viewport) — The visible area of a mounted presentation.
+- [Unicode scalar](../../ontology/glossary.md#term-unicode-scalar) — A Unicode code point other than a surrogate (U+D800–U+DFFF).
+- [Augmented interval tree](../../ontology/glossary.md#term-interval-tree) — An ordered tree of endpoint pairs and their Property IDs. A cached maximum end lets an intersection query skip subtrees outside its scalar range.
+- [UTF-16 code unit](../../ontology/glossary.md#term-utf16-unit) — The 16-bit unit used by JavaScript strings and DOM text offsets.
+- [Correctness oracle](../../ontology/glossary.md#term-oracle) — An independent way to compute an expected result, such as applying scalar edits to a plain array.
+- [Text gap](../../ontology/glossary.md#term-text-gap) — A boundary between scalars, including the two ends of the text.
+- [IME composition](../../ontology/glossary.md#term-ime) — During input method editor composition, the browser or platform maintains a provisional sequence while the user chooses the intended text.
+- [Model status](../../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

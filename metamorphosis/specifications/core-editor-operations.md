@@ -330,4 +330,10 @@ Every operation below inherits the admission and publication rules in this secti
 
 ## Glossary
 
-[Ghost](../ontology/glossary.md#concept-ghost) · [Standoff property](../ontology/glossary.md#concept-standoff-property) · [Unicode scalar](../ontology/glossary.md#term-unicode-scalar) · [Endpoint affinity](../ontology/glossary.md#term-affinity) · [Text splice](../ontology/glossary.md#term-splice) · [Selection / caret](../ontology/glossary.md#concept-selection) · [Model status](../ontology/glossary.md#term-model-status)
+- [Ghost](../ontology/glossary.md#concept-ghost) — Retired text or material with source provenance and optional anchors.
+- [Standoff property](../ontology/glossary.md#concept-standoff-property) — Typed meaning, value and metadata attached to an extent or point.
+- [Unicode scalar](../ontology/glossary.md#term-unicode-scalar) — A Unicode code point other than a surrogate (U+D800–U+DFFF).
+- [Endpoint affinity](../ontology/glossary.md#term-affinity) — The side of a gap an endpoint follows when text is inserted exactly there.
+- [Text splice](../ontology/glossary.md#term-splice) — One replacement described by its starting gap, the removed text and the inserted text.
+- [Selection / caret](../ontology/glossary.md#concept-selection) — A selection records an anchor and head in an occurrence, including direction. A caret denotes the insertion boundary of a collapsed selection.
+- [Model status](../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

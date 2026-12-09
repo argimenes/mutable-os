@@ -86,4 +86,11 @@ BENCHMARK_SKIP_CPU_PROFILE=1 BENCHMARK_SKIP_SCREENSHOT=1 BENCHMARK_TYPING_SAMPLE
 
 ## Glossary
 
-[Augmented interval tree](../ontology/glossary.md#term-interval-tree) · [Directory](../ontology/glossary.md#term-directory) · [Text splice](../ontology/glossary.md#term-splice) · [Owner revision](../ontology/glossary.md#term-revision) · [Standoff anchor handle](../ontology/glossary.md#term-anchor-handle) · [Unicode scalar](../ontology/glossary.md#term-unicode-scalar) · [IME composition](../ontology/glossary.md#term-ime) · [Model status](../ontology/glossary.md#term-model-status)
+- [Augmented interval tree](../ontology/glossary.md#term-interval-tree) — An ordered tree of endpoint pairs and their Property IDs. A cached maximum end lets an intersection query skip subtrees outside its scalar range.
+- [Directory](../ontology/glossary.md#term-directory) — Ordered index that identifies which bounded part contains a requested position.
+- [Text splice](../ontology/glossary.md#term-splice) — One replacement described by its starting gap, the removed text and the inserted text.
+- [Owner revision](../ontology/glossary.md#term-revision) — In Chrysalis the number of an accepted owner publication.
+- [Standoff anchor handle](../ontology/glossary.md#term-anchor-handle) — A shared mutable endpoint owned by a Block’s anchor directory.
+- [Unicode scalar](../ontology/glossary.md#term-unicode-scalar) — A Unicode code point other than a surrogate (U+D800–U+DFFF).
+- [IME composition](../ontology/glossary.md#term-ime) — During input method editor composition, the browser or platform maintains a provisional sequence while the user chooses the intended text.
+- [Model status](../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

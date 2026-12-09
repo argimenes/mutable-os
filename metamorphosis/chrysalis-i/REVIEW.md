@@ -67,4 +67,11 @@ Here B and E are Blocks and edges, R is the number of segments in the edited Blo
 
 ## Glossary
 
-[Unicode scalar](../ontology/glossary.md#term-unicode-scalar) · [Text splice](../ontology/glossary.md#term-splice) · [Registration](../ontology/glossary.md#term-registration) · [Transaction](../ontology/glossary.md#concept-transaction) · [Correctness oracle](../ontology/glossary.md#term-oracle) · [Block](../ontology/glossary.md#concept-block) · [IME composition](../ontology/glossary.md#term-ime) · [Model status](../ontology/glossary.md#term-model-status)
+- [Unicode scalar](../ontology/glossary.md#term-unicode-scalar) — A Unicode code point other than a surrogate (U+D800–U+DFFF).
+- [Text splice](../ontology/glossary.md#term-splice) — One replacement described by its starting gap, the removed text and the inserted text.
+- [Registration](../ontology/glossary.md#term-registration) — A particular listener or extension entry installed with an owner.
+- [Transaction](../ontology/glossary.md#concept-transaction) — A set of validated changes with an atomic publication boundary.
+- [Correctness oracle](../ontology/glossary.md#term-oracle) — An independent way to compute an expected result, such as applying scalar edits to a plain array.
+- [Block](../ontology/glossary.md#concept-block) — Compositional unit encapsulating content, intrinsic behaviour and presentation, with shared infrastructure available through contracts.
+- [IME composition](../ontology/glossary.md#term-ime) — During input method editor composition, the browser or platform maintains a provisional sequence while the user chooses the intended text.
+- [Model status](../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

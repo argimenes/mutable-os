@@ -109,4 +109,9 @@ No production implementation is authorised by this directive.
 
 ## Glossary
 
-[Nexus](../ontology/glossary.md#term-nexus) · [Passport](../ontology/glossary.md#term-passport) · [Entity / Mention](../ontology/glossary.md#concept-entity) · [Mutable](../ontology/glossary.md#term-mutable) · [Architectural layer](../ontology/glossary.md#term-architecture-layer) · [Block](../ontology/glossary.md#concept-block)
+- [Nexus](../ontology/glossary.md#term-nexus) — An operation whose simplicity, correctness or cost disproportionately affects surrounding code.
+- [Passport](../ontology/glossary.md#term-passport) — An architectural record of one concept or structure, naming its identity, authority, lifetime, collaborators and outstanding decisions.
+- [Entity / Mention](../ontology/glossary.md#concept-entity) — An Entity is an identified referent. A Mention is source evidence that particular wording or an authored range refers to it.
+- [Mutable](../ontology/glossary.md#term-mutable) — The authoring environment and SDK investigated by Project Metamorphosis.
+- [Architectural layer](../ontology/glossary.md#term-architecture-layer) — A grouping of responsibilities behind an interface used by other code.
+- [Block](../ontology/glossary.md#concept-block) — Compositional unit encapsulating content, intrinsic behaviour and presentation, with shared infrastructure available through contracts.

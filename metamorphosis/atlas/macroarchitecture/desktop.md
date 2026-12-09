@@ -36,4 +36,10 @@ flowchart TD
 
 ## Glossary
 
-[Flint](../../ontology/glossary.md#term-flint) · [Document](../../ontology/glossary.md#concept-document) · [Command](../../ontology/glossary.md#term-command) · [Vault / Cavern / Space](../../ontology/glossary.md#concept-vault) · [Relationship](../../ontology/glossary.md#concept-relationship) · [Occurrence](../../ontology/glossary.md#term-occurrence) · [Model status](../../ontology/glossary.md#term-model-status)
+- [Flint](../../ontology/glossary.md#term-flint) — The text editing application used as an editor-performance witness.
+- [Document](../../ontology/glossary.md#concept-document) — Identifiable authored content with a live revision, bindings and views.
+- [Command](../../ontology/glossary.md#term-command) — A request to perform an operation.
+- [Vault / Cavern / Space](../../ontology/glossary.md#concept-vault) — A Vault establishes storage and knowledge scope. Cavern startup selects a folder and session. A Scroll Space is an authored arrangement with its own binding and history.
+- [Relationship](../../ontology/glossary.md#concept-relationship) — Explicit, scoped connection among referents.
+- [Occurrence](../../ontology/glossary.md#term-occurrence) — One appearance of a Block or passage in a particular presentation.
+- [Model status](../../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

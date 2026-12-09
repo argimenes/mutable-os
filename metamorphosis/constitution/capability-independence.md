@@ -51,4 +51,9 @@ No production implementation is authorised.
 
 ## Glossary
 
-[Capability](../ontology/glossary.md#term-capability) · [Nexus](../ontology/glossary.md#term-nexus) · [Relationship](../ontology/glossary.md#concept-relationship) · [Block](../ontology/glossary.md#concept-block) · [Registration](../ontology/glossary.md#term-registration) · [Dossier](../ontology/glossary.md#concept-dossier)
+- [Capability](../ontology/glossary.md#term-capability) — A named behaviour or participation a type offers.
+- [Nexus](../ontology/glossary.md#term-nexus) — An operation whose simplicity, correctness or cost disproportionately affects surrounding code.
+- [Relationship](../ontology/glossary.md#concept-relationship) — Explicit, scoped connection among referents.
+- [Block](../ontology/glossary.md#concept-block) — Compositional unit encapsulating content, intrinsic behaviour and presentation, with shared infrastructure available through contracts.
+- [Registration](../ontology/glossary.md#term-registration) — A particular listener or extension entry installed with an owner.
+- [Dossier](../ontology/glossary.md#concept-dossier) — The early archaeology treats a Dossier as a candidate collection of research material. The later proposal gives it an authored composition, navigation and revision of its own.

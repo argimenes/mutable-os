@@ -132,4 +132,11 @@ The following contract IDs identify reviewable behaviour. Existing command IDs a
 
 ## Glossary
 
-[Command](../ontology/glossary.md#term-command) · [Document](../ontology/glossary.md#concept-document) · [Selection / caret](../ontology/glossary.md#concept-selection) · [Capability / permission](../ontology/glossary.md#concept-capability) · [Standoff](../ontology/glossary.md#term-standoff) · [Entity / Mention](../ontology/glossary.md#concept-entity) · [IME composition](../ontology/glossary.md#term-ime) · [Model status](../ontology/glossary.md#term-model-status)
+- [Command](../ontology/glossary.md#term-command) — A request to perform an operation.
+- [Document](../ontology/glossary.md#concept-document) — Identifiable authored content with a live revision, bindings and views.
+- [Selection / caret](../ontology/glossary.md#concept-selection) — A selection records an anchor and head in an occurrence, including direction. A caret denotes the insertion boundary of a collapsed selection.
+- [Capability / permission](../ontology/glossary.md#concept-capability) — A capability makes an operation available for a target. Permission determines whether the current caller may invoke it.
+- [Standoff](../ontology/glossary.md#term-standoff) — Storing an annotation separately from its source text and tying it to a range or point.
+- [Entity / Mention](../ontology/glossary.md#concept-entity) — An Entity is an identified referent. A Mention is source evidence that particular wording or an authored range refers to it.
+- [IME composition](../ontology/glossary.md#term-ime) — During input method editor composition, the browser or platform maintains a provisional sequence while the user chooses the intended text.
+- [Model status](../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

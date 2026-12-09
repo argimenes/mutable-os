@@ -68,4 +68,10 @@ Share work only when the definition revision, bound values, source scope, effect
 
 ## Glossary
 
-[Dossier](../../ontology/glossary.md#concept-dossier) · [State owner](../../ontology/glossary.md#term-authority) · [Capability / permission](../../ontology/glossary.md#concept-capability) · [Placement / occurrence](../../ontology/glossary.md#concept-placement) · [Entity / Mention](../../ontology/glossary.md#concept-entity) · [Relationship](../../ontology/glossary.md#concept-relationship) · [Model status](../../ontology/glossary.md#term-model-status)
+- [Dossier](../../ontology/glossary.md#concept-dossier) — The early archaeology treats a Dossier as a candidate collection of research material. The later proposal gives it an authored composition, navigation and revision of its own.
+- [State owner](../../ontology/glossary.md#term-authority) — The participant responsible for the authoritative version of a particular resource and for admitting changes to it.
+- [Capability / permission](../../ontology/glossary.md#concept-capability) — A capability makes an operation available for a target. Permission determines whether the current caller may invoke it.
+- [Placement / occurrence](../../ontology/glossary.md#concept-placement) — A placement records participation in an authored arrangement. An occurrence is one appearance of content in a presentation and has its own mounting lifetime.
+- [Entity / Mention](../../ontology/glossary.md#concept-entity) — An Entity is an identified referent. A Mention is source evidence that particular wording or an authored range refers to it.
+- [Relationship](../../ontology/glossary.md#concept-relationship) — Explicit, scoped connection among referents.
+- [Model status](../../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

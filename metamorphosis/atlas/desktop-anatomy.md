@@ -97,4 +97,10 @@
 
 ## Glossary
 
-[Surface / Face](../ontology/glossary.md#concept-surface) · [Entity / Mention](../ontology/glossary.md#concept-entity) · [Command](../ontology/glossary.md#term-command) · [Placement / occurrence](../ontology/glossary.md#concept-placement) · [Capability](../ontology/glossary.md#term-capability) · [Claim / Claim Qualifier](../ontology/glossary.md#concept-claim) · [Model status](../ontology/glossary.md#term-model-status)
+- [Surface / Face](../ontology/glossary.md#concept-surface) — A surface presents material. A face is a selectable side of a reversible presentation; a managed runtime surface can instead be a dialog or tool.
+- [Entity / Mention](../ontology/glossary.md#concept-entity) — An Entity is an identified referent. A Mention is source evidence that particular wording or an authored range refers to it.
+- [Command](../ontology/glossary.md#term-command) — A request to perform an operation.
+- [Placement / occurrence](../ontology/glossary.md#concept-placement) — A placement records participation in an authored arrangement. An occurrence is one appearance of content in a presentation and has its own mounting lifetime.
+- [Capability](../ontology/glossary.md#term-capability) — A named behaviour or participation a type offers.
+- [Claim / Claim Qualifier](../ontology/glossary.md#concept-claim) — A Claim is an authored assertion. A Claim Qualifier connects that assertion with a qualifying Entity and its role.
+- [Model status](../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

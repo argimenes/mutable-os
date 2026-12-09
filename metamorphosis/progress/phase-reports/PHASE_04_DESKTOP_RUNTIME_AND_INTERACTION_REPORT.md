@@ -102,4 +102,11 @@ Investigate the core standoff text editor. Follow one character through logical 
 
 ## Glossary
 
-[Registration](../../ontology/glossary.md#term-registration) · [Relationship](../../ontology/glossary.md#concept-relationship) · [Witness](../../ontology/glossary.md#term-witness) · [Command / Event](../../ontology/glossary.md#concept-command) · [Anchor](../../ontology/glossary.md#concept-anchor) · [Qualification](../../ontology/glossary.md#term-qualification) · [IME composition](../../ontology/glossary.md#term-ime) · [Model status](../../ontology/glossary.md#term-model-status)
+- [Registration](../../ontology/glossary.md#term-registration) — A particular listener or extension entry installed with an owner.
+- [Relationship](../../ontology/glossary.md#concept-relationship) — Explicit, scoped connection among referents.
+- [Witness](../../ontology/glossary.md#term-witness) — In the archaeology records, a witness states what a cited artifact demonstrates and where that inference stops.
+- [Command / Event](../../ontology/glossary.md#concept-command) — A command requests an operation that an owner can refuse. An event reports input or something that occurred.
+- [Anchor](../../ontology/glossary.md#concept-anchor) — A position with affinity, or a durable locator of an object/passage.
+- [Qualification](../../ontology/glossary.md#term-qualification) — Checks and evidence used to judge whether the stated requirements were met.
+- [IME composition](../../ontology/glossary.md#term-ime) — During input method editor composition, the browser or platform maintains a provisional sequence while the user chooses the intended text.
+- [Model status](../../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

@@ -1,5 +1,9 @@
 # Metamorphosis file changelog
 
+## Human legibility of operations and data members
+
+The engineering standard now requires meaningful declaration-site explanations, real caller review and linked local glossaries. The supplementary audit records the Cell directory counter contracts, SDK and persistence field checks, independent readings and behavioural comparisons. [Standard](constitution/human-legibility.md) · [Audit](verification/human-legibility-ii/supplement.md)
+
 ## I2 application and persistence
 
 Added the independently launchable local application, public resource and command ports, manual Document and Workspace Save, restart evidence and bounded native editing checks. [Launch and qualification](chrysalis-i/I2.md)
@@ -198,4 +202,9 @@ The earlier inventory covers the first Atlas commit (`ef01e355`) through the Dia
 
 ## Glossary
 
-[Passport](ontology/glossary.md#term-passport) · [Dossier](ontology/glossary.md#concept-dossier) · [Qualification](ontology/glossary.md#term-qualification) · [Folio](ontology/glossary.md#term-folio) · [Nexus](ontology/glossary.md#term-nexus) · [Filesystem directory](ontology/glossary.md#term-folder)
+- [Passport](ontology/glossary.md#term-passport) — An architectural record of one concept or structure, naming its identity, authority, lifetime, collaborators and outstanding decisions.
+- [Dossier](ontology/glossary.md#concept-dossier) — The early archaeology treats a Dossier as a candidate collection of research material. The later proposal gives it an authored composition, navigation and revision of its own.
+- [Qualification](ontology/glossary.md#term-qualification) — Checks and evidence used to judge whether the stated requirements were met.
+- [Folio](ontology/glossary.md#term-folio) — A series of source-reading experiments.
+- [Nexus](ontology/glossary.md#term-nexus) — An operation whose simplicity, correctness or cost disproportionately affects surrounding code.
+- [Filesystem directory](ontology/glossary.md#term-folder) — A folder containing named filesystem entries.

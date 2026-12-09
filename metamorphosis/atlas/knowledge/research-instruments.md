@@ -120,4 +120,10 @@ The [Dossier instrument investigation](../dossier/instruments.md) extends these 
 
 ## Glossary
 
-[Claim / Claim Qualifier](../../ontology/glossary.md#concept-claim) · [Entity / Mention](../../ontology/glossary.md#concept-entity) · [Edge / Layer](../../ontology/glossary.md#concept-edge) · [Standoff](../../ontology/glossary.md#term-standoff) · [Projection](../../ontology/glossary.md#concept-projection) · [Capability / permission](../../ontology/glossary.md#concept-capability) · [Model status](../../ontology/glossary.md#term-model-status)
+- [Claim / Claim Qualifier](../../ontology/glossary.md#concept-claim) — A Claim is an authored assertion. A Claim Qualifier connects that assertion with a qualifying Entity and its role.
+- [Entity / Mention](../../ontology/glossary.md#concept-entity) — An Entity is an identified referent. A Mention is source evidence that particular wording or an authored range refers to it.
+- [Edge / Layer](../../ontology/glossary.md#concept-edge) — A material edge is a side available for attachment.
+- [Standoff](../../ontology/glossary.md#term-standoff) — Storing an annotation separately from its source text and tying it to a range or point.
+- [Projection](../../ontology/glossary.md#concept-projection) — A representation derived from a specified source for a view or other consumer. A saved fact projection also records the evidence behind the derivation.
+- [Capability / permission](../../ontology/glossary.md#concept-capability) — A capability makes an operation available for a target. Permission determines whether the current caller may invoke it.
+- [Model status](../../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

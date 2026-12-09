@@ -66,4 +66,10 @@ The [Dossier lifecycle proposal](../specifications/dossier.md) supplies review e
 
 ## Glossary
 
-[Portal](glossary.md#concept-portal) · [Waypoint / Trail](glossary.md#concept-waypoint) · [Attachment](glossary.md#concept-attachment) · [Dossier](glossary.md#concept-dossier) · [Character / Cell / SPAN](glossary.md#concept-character) · [Standoff property](glossary.md#concept-standoff-property) · [Model status](glossary.md#term-model-status)
+- [Portal](glossary.md#concept-portal) — Material providing access to another target such as a block, section or passage.
+- [Waypoint / Trail](glossary.md#concept-waypoint) — A Waypoint identifies a navigable target. A Trail orders stops that reference Waypoints and can carry notes between them.
+- [Attachment](glossary.md#concept-attachment) — Bind a thing to a declared owner or target.
+- [Dossier](glossary.md#concept-dossier) — The early archaeology treats a Dossier as a candidate collection of research material. The later proposal gives it an authored composition, navigation and revision of its own.
+- [Character / Cell / SPAN](glossary.md#concept-character) — A character in authored text, its working Cell identity, or its mounted DOM representation, according to the layer.
+- [Standoff property](glossary.md#concept-standoff-property) — Typed meaning, value and metadata attached to an extent or point.
+- [Model status](glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

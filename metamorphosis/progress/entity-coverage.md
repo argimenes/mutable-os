@@ -135,4 +135,10 @@ Submission records the scope reviewed in source. Architectural approval and meas
 
 ## Glossary
 
-[Trait](../ontology/glossary.md#concept-trait) · [Entity / Mention](../ontology/glossary.md#concept-entity) · [Waypoint / Trail](../ontology/glossary.md#concept-waypoint) · [Dossier](../ontology/glossary.md#concept-dossier) · [Character / Cell / SPAN](../ontology/glossary.md#concept-character) · [Folio](../ontology/glossary.md#term-folio) · [IME composition](../ontology/glossary.md#term-ime)
+- [Trait](../ontology/glossary.md#concept-trait) — CARDex counts distinct participated Claims whose typename is Trait.
+- [Entity / Mention](../ontology/glossary.md#concept-entity) — An Entity is an identified referent. A Mention is source evidence that particular wording or an authored range refers to it.
+- [Waypoint / Trail](../ontology/glossary.md#concept-waypoint) — A Waypoint identifies a navigable target. A Trail orders stops that reference Waypoints and can carry notes between them.
+- [Dossier](../ontology/glossary.md#concept-dossier) — The early archaeology treats a Dossier as a candidate collection of research material. The later proposal gives it an authored composition, navigation and revision of its own.
+- [Character / Cell / SPAN](../ontology/glossary.md#concept-character) — A character in authored text, its working Cell identity, or its mounted DOM representation, according to the layer.
+- [Folio](../ontology/glossary.md#term-folio) — A series of source-reading experiments.
+- [IME composition](../ontology/glossary.md#term-ime) — During input method editor composition, the browser or platform maintains a provisional sequence while the user chooses the intended text.

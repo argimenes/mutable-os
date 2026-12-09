@@ -184,4 +184,10 @@ The entries below act as a reverse index: follow an AC file to its proposition, 
 
 ## Glossary
 
-[Trait](../ontology/glossary.md#concept-trait) · [Witness](../ontology/glossary.md#term-witness) · [Claim / Claim Qualifier](../ontology/glossary.md#concept-claim) · [Mutable](../ontology/glossary.md#term-mutable) · [Position / Range](../ontology/glossary.md#concept-position) · [Edge / Layer](../ontology/glossary.md#concept-edge) · [Model status](../ontology/glossary.md#term-model-status)
+- [Trait](../ontology/glossary.md#concept-trait) — CARDex counts distinct participated Claims whose typename is Trait.
+- [Witness](../ontology/glossary.md#term-witness) — In the archaeology records, a witness states what a cited artifact demonstrates and where that inference stops.
+- [Claim / Claim Qualifier](../ontology/glossary.md#concept-claim) — A Claim is an authored assertion. A Claim Qualifier connects that assertion with a qualifying Entity and its role.
+- [Mutable](../ontology/glossary.md#term-mutable) — The authoring environment and SDK investigated by Project Metamorphosis.
+- [Position / Range](../ontology/glossary.md#concept-position) — A boundary or extent whose unit, origin and endpoint rules must be specified.
+- [Edge / Layer](../ontology/glossary.md#concept-edge) — A material edge is a side available for attachment.
+- [Model status](../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

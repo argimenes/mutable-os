@@ -24,4 +24,10 @@
 
 ## Glossary
 
-[Witness](../ontology/glossary.md#term-witness) · [Relationship](../ontology/glossary.md#concept-relationship) · [Portal](../ontology/glossary.md#concept-portal) · [Dossier](../ontology/glossary.md#concept-dossier) · [Qualification](../ontology/glossary.md#term-qualification) · [Source anchor](../ontology/glossary.md#term-source-anchor) · [Repository revision](../ontology/glossary.md#term-source-revision)
+- [Witness](../ontology/glossary.md#term-witness) — In the archaeology records, a witness states what a cited artifact demonstrates and where that inference stops.
+- [Relationship](../ontology/glossary.md#concept-relationship) — Explicit, scoped connection among referents.
+- [Portal](../ontology/glossary.md#concept-portal) — Material providing access to another target such as a block, section or passage.
+- [Dossier](../ontology/glossary.md#concept-dossier) — The early archaeology treats a Dossier as a candidate collection of research material. The later proposal gives it an authored composition, navigation and revision of its own.
+- [Qualification](../ontology/glossary.md#term-qualification) — Checks and evidence used to judge whether the stated requirements were met.
+- [Source anchor](../ontology/glossary.md#term-source-anchor) — An A-number identifying an exact repository path and symbol at the recorded revision.
+- [Repository revision](../ontology/glossary.md#term-source-revision) — The Git commit defining the source tree under examination.

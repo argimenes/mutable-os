@@ -33,4 +33,10 @@ These are evidenced entry points for later passes. They do not establish complet
 
 ## Glossary
 
-[Registration](../ontology/glossary.md#term-registration) · [Waypoint / Trail](../ontology/glossary.md#concept-waypoint) · [Vault / Cavern / Space](../ontology/glossary.md#concept-vault) · [Dossier](../ontology/glossary.md#concept-dossier) · [Flint](../ontology/glossary.md#term-flint) · [Folio](../ontology/glossary.md#term-folio) · [Model status](../ontology/glossary.md#term-model-status)
+- [Registration](../ontology/glossary.md#term-registration) — A particular listener or extension entry installed with an owner.
+- [Waypoint / Trail](../ontology/glossary.md#concept-waypoint) — A Waypoint identifies a navigable target. A Trail orders stops that reference Waypoints and can carry notes between them.
+- [Vault / Cavern / Space](../ontology/glossary.md#concept-vault) — A Vault establishes storage and knowledge scope. Cavern startup selects a folder and session. A Scroll Space is an authored arrangement with its own binding and history.
+- [Dossier](../ontology/glossary.md#concept-dossier) — The early archaeology treats a Dossier as a candidate collection of research material. The later proposal gives it an authored composition, navigation and revision of its own.
+- [Flint](../ontology/glossary.md#term-flint) — The text editing application used as an editor-performance witness.
+- [Folio](../ontology/glossary.md#term-folio) — A series of source-reading experiments.
+- [Model status](../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

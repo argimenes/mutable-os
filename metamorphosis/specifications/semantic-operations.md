@@ -76,4 +76,10 @@ flowchart LR
 
 ## Glossary
 
-[Claim / Claim Qualifier](../ontology/glossary.md#concept-claim) · [Entity / Mention](../ontology/glossary.md#concept-entity) · [Relationship](../ontology/glossary.md#concept-relationship) · [Transaction](../ontology/glossary.md#concept-transaction) · [Command](../ontology/glossary.md#term-command) · [Witness](../ontology/glossary.md#term-witness) · [Model status](../ontology/glossary.md#term-model-status)
+- [Claim / Claim Qualifier](../ontology/glossary.md#concept-claim) — A Claim is an authored assertion. A Claim Qualifier connects that assertion with a qualifying Entity and its role.
+- [Entity / Mention](../ontology/glossary.md#concept-entity) — An Entity is an identified referent. A Mention is source evidence that particular wording or an authored range refers to it.
+- [Relationship](../ontology/glossary.md#concept-relationship) — Explicit, scoped connection among referents.
+- [Transaction](../ontology/glossary.md#concept-transaction) — A set of validated changes with an atomic publication boundary.
+- [Command](../ontology/glossary.md#term-command) — A request to perform an operation.
+- [Witness](../ontology/glossary.md#term-witness) — In the archaeology records, a witness states what a cited artifact demonstrates and where that inference stops.
+- [Model status](../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

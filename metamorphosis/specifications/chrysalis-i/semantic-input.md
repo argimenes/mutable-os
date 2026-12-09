@@ -116,4 +116,13 @@ CX17 specifies the future standalone form, service portability test and twenty-f
 
 ## Glossary
 
-[Attachment](../../ontology/glossary.md#concept-attachment) · [Managed Text Range / Text Layer](../../ontology/glossary.md#concept-text-layer) · [Command](../../ontology/glossary.md#term-command) · [Standoff](../../ontology/glossary.md#term-standoff) · [Surface / Face](../../ontology/glossary.md#concept-surface) · [Selection / caret](../../ontology/glossary.md#concept-selection) · [SemanticInput](../../ontology/glossary.md#term-semantic-input) · [IME composition](../../ontology/glossary.md#term-ime) · [Model status](../../ontology/glossary.md#term-model-status) · [Ephemeral Property layer](../../ontology/glossary.md#term-property-layer)
+- [Managed Text Range / Text Layer](../../ontology/glossary.md#concept-text-layer) — A managed range can contribute characters at a mutable placement. A Text Layer groups those ranges for bulk changes to their text or presentation.
+- [Attachment](../../ontology/glossary.md#concept-attachment) — Bind a thing to a declared owner or target.
+- [Command](../../ontology/glossary.md#term-command) — A request to perform an operation.
+- [Standoff](../../ontology/glossary.md#term-standoff) — Storing an annotation separately from its source text and tying it to a range or point.
+- [Surface / Face](../../ontology/glossary.md#concept-surface) — A surface presents material. A face is a selectable side of a reversible presentation; a managed runtime surface can instead be a dialog or tool.
+- [Selection / caret](../../ontology/glossary.md#concept-selection) — A selection records an anchor and head in an occurrence, including direction. A caret denotes the insertion boundary of a collapsed selection.
+- [SemanticInput](../../ontology/glossary.md#term-semantic-input) — The proposed field for editing a single expression as plain or annotated text.
+- [IME composition](../../ontology/glossary.md#term-ime) — During input method editor composition, the browser or platform maintains a provisional sequence while the user chooses the intended text.
+- [Model status](../../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.
+- [Ephemeral Property layer](../../ontology/glossary.md#term-property-layer) — A proposed SDK lease groups temporary highlights, tokens or other annotation effects for a client or Document session.

@@ -122,4 +122,10 @@ The local host reserves one writer per folder and admits one connected desktop. 
 
 ## Glossary
 
-[Filesystem directory](../../ontology/glossary.md#term-folder) · [Standoff](../../ontology/glossary.md#term-standoff) · [Endpoint affinity](../../ontology/glossary.md#term-affinity) · [Unicode scalar](../../ontology/glossary.md#term-unicode-scalar) · [Placement / occurrence](../../ontology/glossary.md#concept-placement) · [Block](../../ontology/glossary.md#concept-block) · [Model status](../../ontology/glossary.md#term-model-status)
+- [Filesystem directory](../../ontology/glossary.md#term-folder) — A folder containing named filesystem entries.
+- [Standoff](../../ontology/glossary.md#term-standoff) — Storing an annotation separately from its source text and tying it to a range or point.
+- [Endpoint affinity](../../ontology/glossary.md#term-affinity) — The side of a gap an endpoint follows when text is inserted exactly there.
+- [Unicode scalar](../../ontology/glossary.md#term-unicode-scalar) — A Unicode code point other than a surrogate (U+D800–U+DFFF).
+- [Placement / occurrence](../../ontology/glossary.md#concept-placement) — A placement records participation in an authored arrangement. An occurrence is one appearance of content in a presentation and has its own mounting lifetime.
+- [Block](../../ontology/glossary.md#concept-block) — Compositional unit encapsulating content, intrinsic behaviour and presentation, with shared infrastructure available through contracts.
+- [Model status](../../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

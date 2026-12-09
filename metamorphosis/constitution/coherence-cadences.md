@@ -99,4 +99,10 @@ No production implementation is authorised.
 
 ## Glossary
 
-[Nexus](../ontology/glossary.md#term-nexus) · [Command / Event](../ontology/glossary.md#concept-command) · [Character / Cell / SPAN](../ontology/glossary.md#concept-character) · [Endpoint affinity](../ontology/glossary.md#term-affinity) · [Publication](../ontology/glossary.md#term-publication) · [Witness](../ontology/glossary.md#term-witness) · [Coherence cadence](../ontology/glossary.md#term-coherence)
+- [Nexus](../ontology/glossary.md#term-nexus) — An operation whose simplicity, correctness or cost disproportionately affects surrounding code.
+- [Command / Event](../ontology/glossary.md#concept-command) — A command requests an operation that an owner can refuse. An event reports input or something that occurred.
+- [Character / Cell / SPAN](../ontology/glossary.md#concept-character) — A character in authored text, its working Cell identity, or its mounted DOM representation, according to the layer.
+- [Endpoint affinity](../ontology/glossary.md#term-affinity) — The side of a gap an endpoint follows when text is inserted exactly there.
+- [Publication](../ontology/glossary.md#term-publication) — The point at which consumers can observe an installed change.
+- [Witness](../ontology/glossary.md#term-witness) — In the archaeology records, a witness states what a cited artifact demonstrates and where that inference stops.
+- [Coherence cadence](../ontology/glossary.md#term-coherence) — The stage or frequency at which particular derived state must agree with its authority.

@@ -19,4 +19,10 @@ None of these runs was repeated in Phase I. A future experiment must keep render
 
 ## Glossary
 
-[Character / Cell / SPAN](../ontology/glossary.md#concept-character) · [Correctness oracle](../ontology/glossary.md#term-oracle) · [Qualification](../ontology/glossary.md#term-qualification) · [Portal](../ontology/glossary.md#concept-portal) · [Position / Range](../ontology/glossary.md#concept-position) · [Command / Event](../ontology/glossary.md#concept-command) · [Model status](../ontology/glossary.md#term-model-status)
+- [Character / Cell / SPAN](../ontology/glossary.md#concept-character) — A character in authored text, its working Cell identity, or its mounted DOM representation, according to the layer.
+- [Correctness oracle](../ontology/glossary.md#term-oracle) — An independent way to compute an expected result, such as applying scalar edits to a plain array.
+- [Qualification](../ontology/glossary.md#term-qualification) — Checks and evidence used to judge whether the stated requirements were met.
+- [Portal](../ontology/glossary.md#concept-portal) — Material providing access to another target such as a block, section or passage.
+- [Position / Range](../ontology/glossary.md#concept-position) — A boundary or extent whose unit, origin and endpoint rules must be specified.
+- [Command / Event](../ontology/glossary.md#concept-command) — A command requests an operation that an owner can refuse. An event reports input or something that occurred.
+- [Model status](../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

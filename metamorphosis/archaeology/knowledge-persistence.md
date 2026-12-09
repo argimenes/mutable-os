@@ -56,4 +56,10 @@ flowchart TD
 
 ## Glossary
 
-[Vault / Cavern / Space](../ontology/glossary.md#concept-vault) · [Entity / Mention](../ontology/glossary.md#concept-entity) · [Mutable](../ontology/glossary.md#term-mutable) · [Claim / Claim Qualifier](../ontology/glossary.md#concept-claim) · [Character / Cell / SPAN](../ontology/glossary.md#concept-character) · [Surface / Face](../ontology/glossary.md#concept-surface) · [Model status](../ontology/glossary.md#term-model-status)
+- [Vault / Cavern / Space](../ontology/glossary.md#concept-vault) — A Vault establishes storage and knowledge scope. Cavern startup selects a folder and session. A Scroll Space is an authored arrangement with its own binding and history.
+- [Entity / Mention](../ontology/glossary.md#concept-entity) — An Entity is an identified referent. A Mention is source evidence that particular wording or an authored range refers to it.
+- [Mutable](../ontology/glossary.md#term-mutable) — The authoring environment and SDK investigated by Project Metamorphosis.
+- [Claim / Claim Qualifier](../ontology/glossary.md#concept-claim) — A Claim is an authored assertion. A Claim Qualifier connects that assertion with a qualifying Entity and its role.
+- [Character / Cell / SPAN](../ontology/glossary.md#concept-character) — A character in authored text, its working Cell identity, or its mounted DOM representation, according to the layer.
+- [Surface / Face](../ontology/glossary.md#concept-surface) — A surface presents material. A face is a selectable side of a reversible presentation; a managed runtime surface can instead be a dialog or tool.
+- [Model status](../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

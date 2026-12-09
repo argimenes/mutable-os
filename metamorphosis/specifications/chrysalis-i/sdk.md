@@ -270,4 +270,11 @@ The analyser subscribes to text deltas for its enabled target Blocks. Selection 
 
 ## Glossary
 
-[Unicode scalar](../../ontology/glossary.md#term-unicode-scalar) · [Text splice](../../ontology/glossary.md#term-splice) · [Edge / Layer](../../ontology/glossary.md#concept-edge) · [Owner revision](../../ontology/glossary.md#term-revision) · [Committed delta](../../ontology/glossary.md#term-delta) · [Text gap](../../ontology/glossary.md#term-text-gap) · [Model status](../../ontology/glossary.md#term-model-status) · [Ephemeral Property layer](../../ontology/glossary.md#term-property-layer)
+- [Unicode scalar](../../ontology/glossary.md#term-unicode-scalar) — A Unicode code point other than a surrogate (U+D800–U+DFFF).
+- [Text splice](../../ontology/glossary.md#term-splice) — One replacement described by its starting gap, the removed text and the inserted text.
+- [Edge / Layer](../../ontology/glossary.md#concept-edge) — A material edge is a side available for attachment.
+- [Owner revision](../../ontology/glossary.md#term-revision) — In Chrysalis the number of an accepted owner publication.
+- [Committed delta](../../ontology/glossary.md#term-delta) — The change published for one accepted revision.
+- [Text gap](../../ontology/glossary.md#term-text-gap) — A boundary between scalars, including the two ends of the text.
+- [Model status](../../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.
+- [Ephemeral Property layer](../../ontology/glossary.md#term-property-layer) — A proposed SDK lease groups temporary highlights, tokens or other annotation effects for a client or Document session.

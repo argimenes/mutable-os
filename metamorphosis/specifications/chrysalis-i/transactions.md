@@ -144,4 +144,10 @@ An accepted transaction installs the target text, Property consequences and hist
 
 ## Glossary
 
-[Text splice](../../ontology/glossary.md#term-splice) · [Unicode scalar](../../ontology/glossary.md#term-unicode-scalar) · [Owner revision](../../ontology/glossary.md#term-revision) · [Transaction](../../ontology/glossary.md#concept-transaction) · [Publication](../../ontology/glossary.md#term-publication) · [Block](../../ontology/glossary.md#concept-block) · [Model status](../../ontology/glossary.md#term-model-status)
+- [Text splice](../../ontology/glossary.md#term-splice) — One replacement described by its starting gap, the removed text and the inserted text.
+- [Unicode scalar](../../ontology/glossary.md#term-unicode-scalar) — A Unicode code point other than a surrogate (U+D800–U+DFFF).
+- [Owner revision](../../ontology/glossary.md#term-revision) — In Chrysalis the number of an accepted owner publication.
+- [Transaction](../../ontology/glossary.md#concept-transaction) — A set of validated changes with an atomic publication boundary.
+- [Publication](../../ontology/glossary.md#term-publication) — The point at which consumers can observe an installed change.
+- [Block](../../ontology/glossary.md#concept-block) — Compositional unit encapsulating content, intrinsic behaviour and presentation, with shared infrastructure available through contracts.
+- [Model status](../../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

@@ -282,7 +282,7 @@ Phase VI candidate. [NP05](#np05) · [OCC](../ontology/entity-catalogue.md#occ) 
 
 ### Chrysalis I · refined DS01–10 profile
 
-For the trial implementation of DS01, follow the [optional Cell directory](../chrysalis-i/core/cell-runs.ts) from lazy lookup through the accepted splice and release. For DS03, follow [text preparation and installation](../chrysalis-i/core/text-buffer.ts) and [Property index maintenance](../chrysalis-i/core/properties.ts) into [Document publication](../chrysalis-i/core/document.ts). The linked-Cell candidate above remains a historical comparison.
+For the trial implementation of DS01, follow the [optional Cell directory](../chrysalis-i/core/cell-directory.ts) from lazy lookup through the accepted splice and release. For DS03, follow [text preparation and installation](../chrysalis-i/core/text-buffer.ts) and [Property index maintenance](../chrysalis-i/core/properties.ts) into [Document publication](../chrysalis-i/core/document.ts). The linked-Cell candidate above remains a historical comparison.
 
 DS03 owns authoritative text and Document Standoff records with independently identified Block-local segments. I1-D indexes each Block’s ranges by ID, by affinity-bearing gap and by overlap. DS04 publishes the splice with explicit creation, retirement or referent changes. DS07 retains the splice and numeric exception images across client disposal. DS04 and DS07 share immutable records. [I1-D ownership and qualification](../chrysalis-i/DELTA-AND-ANCHORAGE.md) DS08 compares saved and current history tokens. DS01 can be complete or partial per OCC. DS02 retains compatible coordinate-only footprints in the presentation after subordinate DOM/Cell release. A provisional extent can guide scrolling but cannot answer a caret hit. [Reference and alternatives](../specifications/chrysalis-i/algorithms.md) · [Evidence gates](../specifications/chrysalis-i/experiments.md)
 
@@ -292,4 +292,12 @@ DS03 owns authoritative text and Document Standoff records with independently id
 
 ## Glossary
 
-[Nexus](../ontology/glossary.md#term-nexus) · [Passport](../ontology/glossary.md#term-passport) · [Text splice](../ontology/glossary.md#term-splice) · [Publication](../ontology/glossary.md#term-publication) · [Unicode scalar](../ontology/glossary.md#term-unicode-scalar) · [Registration](../ontology/glossary.md#term-registration) · [IME composition](../ontology/glossary.md#term-ime) · [Model status](../ontology/glossary.md#term-model-status) · [Ephemeral Property layer](../ontology/glossary.md#term-property-layer)
+- [Nexus](../ontology/glossary.md#term-nexus) — An operation whose simplicity, correctness or cost disproportionately affects surrounding code.
+- [Passport](../ontology/glossary.md#term-passport) — An architectural record of one concept or structure, naming its identity, authority, lifetime, collaborators and outstanding decisions.
+- [Text splice](../ontology/glossary.md#term-splice) — One replacement described by its starting gap, the removed text and the inserted text.
+- [Publication](../ontology/glossary.md#term-publication) — The point at which consumers can observe an installed change.
+- [Unicode scalar](../ontology/glossary.md#term-unicode-scalar) — A Unicode code point other than a surrogate (U+D800–U+DFFF).
+- [Registration](../ontology/glossary.md#term-registration) — A particular listener or extension entry installed with an owner.
+- [IME composition](../ontology/glossary.md#term-ime) — During input method editor composition, the browser or platform maintains a provisional sequence while the user chooses the intended text.
+- [Model status](../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.
+- [Ephemeral Property layer](../ontology/glossary.md#term-property-layer) — A proposed SDK lease groups temporary highlights, tokens or other annotation effects for a client or Document session.

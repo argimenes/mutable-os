@@ -75,4 +75,10 @@ A Figure may require a stable addressable visual subject. A plate may provide th
 
 ## Glossary
 
-[Capability](../ontology/glossary.md#term-capability) · [Registration](../ontology/glossary.md#term-registration) · [Folio](../ontology/glossary.md#term-folio) · [Dossier](../ontology/glossary.md#concept-dossier) · [Witness](../ontology/glossary.md#term-witness) · [Admission](../ontology/glossary.md#term-admission) · [Model status](../ontology/glossary.md#term-model-status)
+- [Capability](../ontology/glossary.md#term-capability) — A named behaviour or participation a type offers.
+- [Registration](../ontology/glossary.md#term-registration) — A particular listener or extension entry installed with an owner.
+- [Folio](../ontology/glossary.md#term-folio) — A series of source-reading experiments.
+- [Dossier](../ontology/glossary.md#concept-dossier) — The early archaeology treats a Dossier as a candidate collection of research material. The later proposal gives it an authored composition, navigation and revision of its own.
+- [Witness](../ontology/glossary.md#term-witness) — In the archaeology records, a witness states what a cited artifact demonstrates and where that inference stops.
+- [Admission](../ontology/glossary.md#term-admission) — The boundary at which an owner checks a requested change or declaration against its current constraints.
+- [Model status](../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

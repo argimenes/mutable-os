@@ -856,4 +856,9 @@ We are progressively establishing an architectural specification sufficiently co
 
 ## Glossary
 
-[Standoff property](../ontology/glossary.md#concept-standoff-property) · [Character / Cell / SPAN](../ontology/glossary.md#concept-character) · [Projection](../ontology/glossary.md#concept-projection) · [Block](../ontology/glossary.md#concept-block) · [Folio](../ontology/glossary.md#term-folio) · [Flint](../ontology/glossary.md#term-flint)
+- [Standoff property](../ontology/glossary.md#concept-standoff-property) — Typed meaning, value and metadata attached to an extent or point.
+- [Character / Cell / SPAN](../ontology/glossary.md#concept-character) — A character in authored text, its working Cell identity, or its mounted DOM representation, according to the layer.
+- [Projection](../ontology/glossary.md#concept-projection) — A representation derived from a specified source for a view or other consumer. A saved fact projection also records the evidence behind the derivation.
+- [Block](../ontology/glossary.md#concept-block) — Compositional unit encapsulating content, intrinsic behaviour and presentation, with shared infrastructure available through contracts.
+- [Folio](../ontology/glossary.md#term-folio) — A series of source-reading experiments.
+- [Flint](../ontology/glossary.md#term-flint) — The text editing application used as an editor-performance witness.

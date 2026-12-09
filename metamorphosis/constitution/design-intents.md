@@ -84,4 +84,9 @@ The architect intends Astra to build substantial new Mutable functionality throu
 
 ## Glossary
 
-[Folio](../ontology/glossary.md#term-folio) · [Character / Cell / SPAN](../ontology/glossary.md#concept-character) · [Dossier](../ontology/glossary.md#concept-dossier) · [Block](../ontology/glossary.md#concept-block) · [Vault / Cavern / Space](../ontology/glossary.md#concept-vault) · [Witness](../ontology/glossary.md#term-witness)
+- [Folio](../ontology/glossary.md#term-folio) — A series of source-reading experiments.
+- [Character / Cell / SPAN](../ontology/glossary.md#concept-character) — A character in authored text, its working Cell identity, or its mounted DOM representation, according to the layer.
+- [Dossier](../ontology/glossary.md#concept-dossier) — The early archaeology treats a Dossier as a candidate collection of research material. The later proposal gives it an authored composition, navigation and revision of its own.
+- [Block](../ontology/glossary.md#concept-block) — Compositional unit encapsulating content, intrinsic behaviour and presentation, with shared infrastructure available through contracts.
+- [Vault / Cavern / Space](../ontology/glossary.md#concept-vault) — A Vault establishes storage and knowledge scope. Cavern startup selects a folder and session. A Scroll Space is an authored arrangement with its own binding and history.
+- [Witness](../ontology/glossary.md#term-witness) — In the archaeology records, a witness states what a cited artifact demonstrates and where that inference stops.

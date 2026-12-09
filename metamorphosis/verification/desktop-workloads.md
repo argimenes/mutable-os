@@ -56,4 +56,10 @@ Record hardware, OS/browser, display conditions, settings, fixtures, sample coun
 
 ## Glossary
 
-[Flint](../ontology/glossary.md#term-flint) · [Selection / caret](../ontology/glossary.md#concept-selection) · [Surface / Face](../ontology/glossary.md#concept-surface) · [Document](../ontology/glossary.md#concept-document) · [Qualification](../ontology/glossary.md#term-qualification) · [Viewport](../ontology/glossary.md#term-viewport) · [Model status](../ontology/glossary.md#term-model-status)
+- [Flint](../ontology/glossary.md#term-flint) — The text editing application used as an editor-performance witness.
+- [Selection / caret](../ontology/glossary.md#concept-selection) — A selection records an anchor and head in an occurrence, including direction. A caret denotes the insertion boundary of a collapsed selection.
+- [Surface / Face](../ontology/glossary.md#concept-surface) — A surface presents material. A face is a selectable side of a reversible presentation; a managed runtime surface can instead be a dialog or tool.
+- [Document](../ontology/glossary.md#concept-document) — Identifiable authored content with a live revision, bindings and views.
+- [Qualification](../ontology/glossary.md#term-qualification) — Checks and evidence used to judge whether the stated requirements were met.
+- [Viewport](../ontology/glossary.md#term-viewport) — The visible area of a mounted presentation.
+- [Model status](../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

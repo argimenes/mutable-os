@@ -694,4 +694,12 @@ Confirm captured state token only after replacement. A stale token, busy writer 
 
 ## Glossary
 
-[Content token](../../ontology/glossary.md#term-content-token) · [Viewport](../../ontology/glossary.md#term-viewport) · [Text splice](../../ontology/glossary.md#term-splice) · [Edge / Layer](../../ontology/glossary.md#concept-edge) · [Command](../../ontology/glossary.md#term-command) · [Document](../../ontology/glossary.md#concept-document) · [IME composition](../../ontology/glossary.md#term-ime) · [Model status](../../ontology/glossary.md#term-model-status) · [Ephemeral Property layer](../../ontology/glossary.md#term-property-layer)
+- [Content token](../../ontology/glossary.md#term-content-token) — The writer’s identity for a content state.
+- [Viewport](../../ontology/glossary.md#term-viewport) — The visible area of a mounted presentation.
+- [Text splice](../../ontology/glossary.md#term-splice) — One replacement described by its starting gap, the removed text and the inserted text.
+- [Edge / Layer](../../ontology/glossary.md#concept-edge) — A material edge is a side available for attachment.
+- [Command](../../ontology/glossary.md#term-command) — A request to perform an operation.
+- [Document](../../ontology/glossary.md#concept-document) — Identifiable authored content with a live revision, bindings and views.
+- [IME composition](../../ontology/glossary.md#term-ime) — During input method editor composition, the browser or platform maintains a provisional sequence while the user chooses the intended text.
+- [Model status](../../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.
+- [Ephemeral Property layer](../../ontology/glossary.md#term-property-layer) — A proposed SDK lease groups temporary highlights, tokens or other annotation effects for a client or Document session.

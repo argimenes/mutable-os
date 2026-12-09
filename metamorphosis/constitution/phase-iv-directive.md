@@ -1402,4 +1402,10 @@ The formal modelling and Architectural Witness conventions established during Ph
 
 ## Glossary
 
-[Relationship](../ontology/glossary.md#concept-relationship) · [Witness](../ontology/glossary.md#term-witness) · [Command](../ontology/glossary.md#term-command) · [Registration](../ontology/glossary.md#term-registration) · [Standoff property](../ontology/glossary.md#concept-standoff-property) · [Capability](../ontology/glossary.md#term-capability) · [IME composition](../ontology/glossary.md#term-ime)
+- [Relationship](../ontology/glossary.md#concept-relationship) — Explicit, scoped connection among referents.
+- [Witness](../ontology/glossary.md#term-witness) — In the archaeology records, a witness states what a cited artifact demonstrates and where that inference stops.
+- [Command](../ontology/glossary.md#term-command) — A request to perform an operation.
+- [Registration](../ontology/glossary.md#term-registration) — A particular listener or extension entry installed with an owner.
+- [Standoff property](../ontology/glossary.md#concept-standoff-property) — Typed meaning, value and metadata attached to an extent or point.
+- [Capability](../ontology/glossary.md#term-capability) — A named behaviour or participation a type offers.
+- [IME composition](../ontology/glossary.md#term-ime) — During input method editor composition, the browser or platform maintains a provisional sequence while the user chooses the intended text.

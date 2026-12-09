@@ -40,4 +40,10 @@ Take the text **A😀é** with decomposed final letter (U+0065 U+0301). Its fou
 
 ## Glossary
 
-[Character / Cell / SPAN](../../ontology/glossary.md#concept-character) · [UTF-16 code unit](../../ontology/glossary.md#term-utf16-unit) · [Position / Range](../../ontology/glossary.md#concept-position) · [Vault / Cavern / Space](../../ontology/glossary.md#concept-vault) · [Flint](../../ontology/glossary.md#term-flint) · [Admission](../../ontology/glossary.md#term-admission) · [Model status](../../ontology/glossary.md#term-model-status)
+- [Character / Cell / SPAN](../../ontology/glossary.md#concept-character) — A character in authored text, its working Cell identity, or its mounted DOM representation, according to the layer.
+- [UTF-16 code unit](../../ontology/glossary.md#term-utf16-unit) — The 16-bit unit used by JavaScript strings and DOM text offsets.
+- [Position / Range](../../ontology/glossary.md#concept-position) — A boundary or extent whose unit, origin and endpoint rules must be specified.
+- [Vault / Cavern / Space](../../ontology/glossary.md#concept-vault) — A Vault establishes storage and knowledge scope. Cavern startup selects a folder and session. A Scroll Space is an authored arrangement with its own binding and history.
+- [Flint](../../ontology/glossary.md#term-flint) — The text editing application used as an editor-performance witness.
+- [Admission](../../ontology/glossary.md#term-admission) — The boundary at which an owner checks a requested change or declaration against its current constraints.
+- [Model status](../../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

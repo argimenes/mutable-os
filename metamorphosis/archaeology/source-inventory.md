@@ -17,4 +17,9 @@ The source-reference catalogue selects symbols where changing an assumption coul
 
 ## Glossary
 
-[Character / Cell / SPAN](../ontology/glossary.md#concept-character) · [Qualification](../ontology/glossary.md#term-qualification) · [Registration](../ontology/glossary.md#term-registration) · [Flint](../ontology/glossary.md#term-flint) · [Standoff](../ontology/glossary.md#term-standoff) · [Block](../ontology/glossary.md#concept-block)
+- [Character / Cell / SPAN](../ontology/glossary.md#concept-character) — A character in authored text, its working Cell identity, or its mounted DOM representation, according to the layer.
+- [Qualification](../ontology/glossary.md#term-qualification) — Checks and evidence used to judge whether the stated requirements were met.
+- [Registration](../ontology/glossary.md#term-registration) — A particular listener or extension entry installed with an owner.
+- [Flint](../ontology/glossary.md#term-flint) — The text editing application used as an editor-performance witness.
+- [Standoff](../ontology/glossary.md#term-standoff) — Storing an annotation separately from its source text and tying it to a range or point.
+- [Block](../ontology/glossary.md#concept-block) — Compositional unit encapsulating content, intrinsic behaviour and presentation, with shared infrastructure available through contracts.

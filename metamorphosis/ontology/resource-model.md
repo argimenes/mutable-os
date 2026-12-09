@@ -62,4 +62,10 @@ These are conceptual ownership and lifetime contracts. “Owner” identifies wh
 
 ## Glossary
 
-[Placement / occurrence](glossary.md#concept-placement) · [Attachment](glossary.md#concept-attachment) · [Projection](glossary.md#concept-projection) · [Block](glossary.md#concept-block) · [Character / Cell / SPAN](glossary.md#concept-character) · [Folio](glossary.md#term-folio) · [Model status](glossary.md#term-model-status)
+- [Placement / occurrence](glossary.md#concept-placement) — A placement records participation in an authored arrangement. An occurrence is one appearance of content in a presentation and has its own mounting lifetime.
+- [Attachment](glossary.md#concept-attachment) — Bind a thing to a declared owner or target.
+- [Projection](glossary.md#concept-projection) — A representation derived from a specified source for a view or other consumer. A saved fact projection also records the evidence behind the derivation.
+- [Block](glossary.md#concept-block) — Compositional unit encapsulating content, intrinsic behaviour and presentation, with shared infrastructure available through contracts.
+- [Character / Cell / SPAN](glossary.md#concept-character) — A character in authored text, its working Cell identity, or its mounted DOM representation, according to the layer.
+- [Folio](glossary.md#term-folio) — A series of source-reading experiments.
+- [Model status](glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

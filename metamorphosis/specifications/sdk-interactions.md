@@ -26,4 +26,11 @@ Astra can contribute a relation kind, an acceptor’s slots, a participant’s r
 
 ## Glossary
 
-[Command](../ontology/glossary.md#term-command) · [Registration](../ontology/glossary.md#term-registration) · [Capability / permission](../ontology/glossary.md#concept-capability) · [Block](../ontology/glossary.md#concept-block) · [Placement / occurrence](../ontology/glossary.md#concept-placement) · [Position / Range](../ontology/glossary.md#concept-position) · [IME composition](../ontology/glossary.md#term-ime) · [Model status](../ontology/glossary.md#term-model-status)
+- [Command](../ontology/glossary.md#term-command) — A request to perform an operation.
+- [Registration](../ontology/glossary.md#term-registration) — A particular listener or extension entry installed with an owner.
+- [Capability / permission](../ontology/glossary.md#concept-capability) — A capability makes an operation available for a target. Permission determines whether the current caller may invoke it.
+- [Block](../ontology/glossary.md#concept-block) — Compositional unit encapsulating content, intrinsic behaviour and presentation, with shared infrastructure available through contracts.
+- [Placement / occurrence](../ontology/glossary.md#concept-placement) — A placement records participation in an authored arrangement. An occurrence is one appearance of content in a presentation and has its own mounting lifetime.
+- [Position / Range](../ontology/glossary.md#concept-position) — A boundary or extent whose unit, origin and endpoint rules must be specified.
+- [IME composition](../ontology/glossary.md#term-ime) — During input method editor composition, the browser or platform maintains a provisional sequence while the user chooses the intended text.
+- [Model status](../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

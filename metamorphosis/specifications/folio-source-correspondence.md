@@ -89,4 +89,10 @@ These are proposed acceptance cases. Source inspection and earlier qualification
 
 ## Glossary
 
-[IIIF](../ontology/glossary.md#term-iiif) · [Folio](../ontology/glossary.md#term-folio) · [Dossier](../ontology/glossary.md#concept-dossier) · [Claim / Claim Qualifier](../ontology/glossary.md#concept-claim) · [Facsimile](../ontology/glossary.md#term-facsimile) · [Witness](../ontology/glossary.md#term-witness) · [Model status](../ontology/glossary.md#term-model-status)
+- [IIIF](../ontology/glossary.md#term-iiif) — The International Image Interoperability Framework. Its Presentation Manifest describes Canvases and their painted resources; the Folio proposal relates them to native pages and passages.
+- [Folio](../ontology/glossary.md#term-folio) — A series of source-reading experiments.
+- [Dossier](../ontology/glossary.md#concept-dossier) — The early archaeology treats a Dossier as a candidate collection of research material. The later proposal gives it an authored composition, navigation and revision of its own.
+- [Claim / Claim Qualifier](../ontology/glossary.md#concept-claim) — A Claim is an authored assertion. A Claim Qualifier connects that assertion with a qualifying Entity and its role.
+- [Facsimile](../ontology/glossary.md#term-facsimile) — An image of a source page.
+- [Witness](../ontology/glossary.md#term-witness) — In the archaeology records, a witness states what a cited artifact demonstrates and where that inference stops.
+- [Model status](../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

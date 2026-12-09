@@ -6,4 +6,10 @@ Compatibility includes scalar gaps and surrogate-interior rejection, half-open r
 
 ## Glossary
 
-[Owner revision](../../../ontology/glossary.md#term-revision) · [Text gap](../../../ontology/glossary.md#term-text-gap) · [Unicode scalar](../../../ontology/glossary.md#term-unicode-scalar) · [Qualification](../../../ontology/glossary.md#term-qualification) · [Character / Cell / SPAN](../../../ontology/glossary.md#concept-character) · [Position / Range](../../../ontology/glossary.md#concept-position) · [Repository revision](../../../ontology/glossary.md#term-source-revision)
+- [Owner revision](../../../ontology/glossary.md#term-revision) — In Chrysalis the number of an accepted owner publication.
+- [Text gap](../../../ontology/glossary.md#term-text-gap) — A boundary between scalars, including the two ends of the text.
+- [Unicode scalar](../../../ontology/glossary.md#term-unicode-scalar) — A Unicode code point other than a surrogate (U+D800–U+DFFF).
+- [Qualification](../../../ontology/glossary.md#term-qualification) — Checks and evidence used to judge whether the stated requirements were met.
+- [Character / Cell / SPAN](../../../ontology/glossary.md#concept-character) — A character in authored text, its working Cell identity, or its mounted DOM representation, according to the layer.
+- [Position / Range](../../../ontology/glossary.md#concept-position) — A boundary or extent whose unit, origin and endpoint rules must be specified.
+- [Repository revision](../../../ontology/glossary.md#term-source-revision) — The Git commit defining the source tree under examination.

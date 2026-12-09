@@ -114,4 +114,8 @@ The purpose of architecture is to provide a smooth road for computation.
 
 ## Glossary
 
-[Nexus](../ontology/glossary.md#term-nexus) · [Mutable](../ontology/glossary.md#term-mutable) · [Architectural layer](../ontology/glossary.md#term-architecture-layer) · [Bounded-work check](../ontology/glossary.md#term-bounded-work) · [Coherence cadence](../ontology/glossary.md#term-coherence)
+- [Nexus](../ontology/glossary.md#term-nexus) — An operation whose simplicity, correctness or cost disproportionately affects surrounding code.
+- [Mutable](../ontology/glossary.md#term-mutable) — The authoring environment and SDK investigated by Project Metamorphosis.
+- [Architectural layer](../ontology/glossary.md#term-architecture-layer) — A grouping of responsibilities behind an interface used by other code.
+- [Bounded-work check](../ontology/glossary.md#term-bounded-work) — A check that measures the work caused by an operation as unrelated data grows.
+- [Coherence cadence](../ontology/glossary.md#term-coherence) — The stage or frequency at which particular derived state must agree with its authority.

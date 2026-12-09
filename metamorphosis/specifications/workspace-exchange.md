@@ -96,4 +96,10 @@ For a worked exchange between a human researcher, an AI participant and a recipi
 
 ## Glossary
 
-[Waypoint / Trail](../ontology/glossary.md#concept-waypoint) · [Facsimile](../ontology/glossary.md#term-facsimile) · [Claim / Claim Qualifier](../ontology/glossary.md#concept-claim) · [Selection / caret](../ontology/glossary.md#concept-selection) · [Dossier](../ontology/glossary.md#concept-dossier) · [Placement / occurrence](../ontology/glossary.md#concept-placement) · [Model status](../ontology/glossary.md#term-model-status)
+- [Waypoint / Trail](../ontology/glossary.md#concept-waypoint) — A Waypoint identifies a navigable target. A Trail orders stops that reference Waypoints and can carry notes between them.
+- [Facsimile](../ontology/glossary.md#term-facsimile) — An image of a source page.
+- [Claim / Claim Qualifier](../ontology/glossary.md#concept-claim) — A Claim is an authored assertion. A Claim Qualifier connects that assertion with a qualifying Entity and its role.
+- [Selection / caret](../ontology/glossary.md#concept-selection) — A selection records an anchor and head in an occurrence, including direction. A caret denotes the insertion boundary of a collapsed selection.
+- [Dossier](../ontology/glossary.md#concept-dossier) — The early archaeology treats a Dossier as a candidate collection of research material. The later proposal gives it an authored composition, navigation and revision of its own.
+- [Placement / occurrence](../ontology/glossary.md#concept-placement) — A placement records participation in an authored arrangement. An occurrence is one appearance of content in a presentation and has its own mounting lifetime.
+- [Model status](../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

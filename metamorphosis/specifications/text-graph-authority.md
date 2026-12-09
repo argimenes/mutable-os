@@ -51,4 +51,10 @@ flowchart LR
 
 ## Glossary
 
-[Claim / Claim Qualifier](../ontology/glossary.md#concept-claim) · [Entity / Mention](../ontology/glossary.md#concept-entity) · [Document](../ontology/glossary.md#concept-document) · [State owner](../ontology/glossary.md#term-authority) · [Ghost](../ontology/glossary.md#concept-ghost) · [Placement / occurrence](../ontology/glossary.md#concept-placement) · [Model status](../ontology/glossary.md#term-model-status)
+- [Claim / Claim Qualifier](../ontology/glossary.md#concept-claim) — A Claim is an authored assertion. A Claim Qualifier connects that assertion with a qualifying Entity and its role.
+- [Entity / Mention](../ontology/glossary.md#concept-entity) — An Entity is an identified referent. A Mention is source evidence that particular wording or an authored range refers to it.
+- [Document](../ontology/glossary.md#concept-document) — Identifiable authored content with a live revision, bindings and views.
+- [State owner](../ontology/glossary.md#term-authority) — The participant responsible for the authoritative version of a particular resource and for admitting changes to it.
+- [Ghost](../ontology/glossary.md#concept-ghost) — Retired text or material with source provenance and optional anchors.
+- [Placement / occurrence](../ontology/glossary.md#concept-placement) — A placement records participation in an authored arrangement. An occurrence is one appearance of content in a presentation and has its own mounting lifetime.
+- [Model status](../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

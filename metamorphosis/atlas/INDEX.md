@@ -94,4 +94,10 @@ Choose a row for the dimension and a column for the perspective. Switch back to 
 
 ## Glossary
 
-[Capability](../ontology/glossary.md#term-capability) · [Waypoint / Trail](../ontology/glossary.md#concept-waypoint) · [Block](../ontology/glossary.md#concept-block) · [Witness](../ontology/glossary.md#term-witness) · [Passport](../ontology/glossary.md#term-passport) · [Character / Cell / SPAN](../ontology/glossary.md#concept-character) · [Model status](../ontology/glossary.md#term-model-status)
+- [Capability](../ontology/glossary.md#term-capability) — A named behaviour or participation a type offers.
+- [Waypoint / Trail](../ontology/glossary.md#concept-waypoint) — A Waypoint identifies a navigable target. A Trail orders stops that reference Waypoints and can carry notes between them.
+- [Block](../ontology/glossary.md#concept-block) — Compositional unit encapsulating content, intrinsic behaviour and presentation, with shared infrastructure available through contracts.
+- [Witness](../ontology/glossary.md#term-witness) — In the archaeology records, a witness states what a cited artifact demonstrates and where that inference stops.
+- [Passport](../ontology/glossary.md#term-passport) — An architectural record of one concept or structure, naming its identity, authority, lifetime, collaborators and outstanding decisions.
+- [Character / Cell / SPAN](../ontology/glossary.md#concept-character) — A character in authored text, its working Cell identity, or its mounted DOM representation, according to the layer.
+- [Model status](../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

@@ -31,4 +31,10 @@ Review DS13 alongside the category registries and the owner’s existing placeme
 
 ## Glossary
 
-[Text splice](../ontology/glossary.md#term-splice) · [Placement / occurrence](../ontology/glossary.md#concept-placement) · [Nexus](../ontology/glossary.md#term-nexus) · [Character / Cell / SPAN](../ontology/glossary.md#concept-character) · [Block](../ontology/glossary.md#concept-block) · [Selection / caret](../ontology/glossary.md#concept-selection) · [Model status](../ontology/glossary.md#term-model-status)
+- [Text splice](../ontology/glossary.md#term-splice) — One replacement described by its starting gap, the removed text and the inserted text.
+- [Placement / occurrence](../ontology/glossary.md#concept-placement) — A placement records participation in an authored arrangement. An occurrence is one appearance of content in a presentation and has its own mounting lifetime.
+- [Nexus](../ontology/glossary.md#term-nexus) — An operation whose simplicity, correctness or cost disproportionately affects surrounding code.
+- [Character / Cell / SPAN](../ontology/glossary.md#concept-character) — A character in authored text, its working Cell identity, or its mounted DOM representation, according to the layer.
+- [Block](../ontology/glossary.md#concept-block) — Compositional unit encapsulating content, intrinsic behaviour and presentation, with shared infrastructure available through contracts.
+- [Selection / caret](../ontology/glossary.md#concept-selection) — A selection records an anchor and head in an occurrence, including direction. A caret denotes the insertion boundary of a collapsed selection.
+- [Model status](../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

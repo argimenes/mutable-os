@@ -400,4 +400,11 @@ TO-BE. An identifiable, revisioned scholarly alignment groups one or more versio
 
 ## Glossary
 
-[Waypoint / Trail](glossary.md#concept-waypoint) · [Entity / Mention](glossary.md#concept-entity) · [Passport](glossary.md#term-passport) · [Witness](glossary.md#term-witness) · [Portal](glossary.md#concept-portal) · [Character / Cell / SPAN](glossary.md#concept-character) · [IME composition](glossary.md#term-ime) · [Model status](glossary.md#term-model-status)
+- [Waypoint / Trail](glossary.md#concept-waypoint) — A Waypoint identifies a navigable target. A Trail orders stops that reference Waypoints and can carry notes between them.
+- [Entity / Mention](glossary.md#concept-entity) — An Entity is an identified referent. A Mention is source evidence that particular wording or an authored range refers to it.
+- [Passport](glossary.md#term-passport) — An architectural record of one concept or structure, naming its identity, authority, lifetime, collaborators and outstanding decisions.
+- [Witness](glossary.md#term-witness) — In the archaeology records, a witness states what a cited artifact demonstrates and where that inference stops.
+- [Portal](glossary.md#concept-portal) — Material providing access to another target such as a block, section or passage.
+- [Character / Cell / SPAN](glossary.md#concept-character) — A character in authored text, its working Cell identity, or its mounted DOM representation, according to the layer.
+- [IME composition](glossary.md#term-ime) — During input method editor composition, the browser or platform maintains a provisional sequence while the user chooses the intended text.
+- [Model status](glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

@@ -51,4 +51,9 @@ The independent readers reproduced two structural lifecycle failures and an inco
 
 ## Glossary
 
-[Directory](../../ontology/glossary.md#term-directory) · [Folio](../../ontology/glossary.md#term-folio) · [Text leaf](../../ontology/glossary.md#term-leaf) · [Correctness oracle](../../ontology/glossary.md#term-oracle) · [Unicode scalar](../../ontology/glossary.md#term-unicode-scalar) · [Augmented interval tree](../../ontology/glossary.md#term-interval-tree)
+- [Directory](../../ontology/glossary.md#term-directory) — Ordered index that identifies which bounded part contains a requested position.
+- [Folio](../../ontology/glossary.md#term-folio) — A series of source-reading experiments.
+- [Text leaf](../../ontology/glossary.md#term-leaf) — One bounded string in the TextBuffer directory, with its own index of supplementary scalar positions.
+- [Correctness oracle](../../ontology/glossary.md#term-oracle) — An independent way to compute an expected result, such as applying scalar edits to a plain array.
+- [Unicode scalar](../../ontology/glossary.md#term-unicode-scalar) — A Unicode code point other than a surrogate (U+D800–U+DFFF).
+- [Augmented interval tree](../../ontology/glossary.md#term-interval-tree) — An ordered tree of endpoint pairs and their Property IDs. A cached maximum end lets an intersection query skip subtrees outside its scalar range.

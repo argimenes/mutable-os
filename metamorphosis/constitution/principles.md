@@ -89,4 +89,10 @@ An authoritative entity exists independently of its runtime and visual represent
 
 ## Glossary
 
-[Nexus](../ontology/glossary.md#term-nexus) · [Authored publication](../ontology/glossary.md#term-folio-publication) · [Publication](../ontology/glossary.md#term-publication) · [Passport](../ontology/glossary.md#term-passport) · [Capability](../ontology/glossary.md#term-capability) · [Mutable](../ontology/glossary.md#term-mutable) · [Character / Cell / SPAN](../ontology/glossary.md#concept-character)
+- [Nexus](../ontology/glossary.md#term-nexus) — An operation whose simplicity, correctness or cost disproportionately affects surrounding code.
+- [Authored publication](../ontology/glossary.md#term-folio-publication) — An authored work or edition read through Folio.
+- [Publication](../ontology/glossary.md#term-publication) — The point at which consumers can observe an installed change.
+- [Passport](../ontology/glossary.md#term-passport) — An architectural record of one concept or structure, naming its identity, authority, lifetime, collaborators and outstanding decisions.
+- [Capability](../ontology/glossary.md#term-capability) — A named behaviour or participation a type offers.
+- [Mutable](../ontology/glossary.md#term-mutable) — The authoring environment and SDK investigated by Project Metamorphosis.
+- [Character / Cell / SPAN](../ontology/glossary.md#concept-character) — A character in authored text, its working Cell identity, or its mounted DOM representation, according to the layer.

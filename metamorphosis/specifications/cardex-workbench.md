@@ -77,4 +77,9 @@ The reusable unit is the semantic operation with its owner, validation and recov
 
 ## Glossary
 
-[Trait](../ontology/glossary.md#concept-trait) · [Claim / Claim Qualifier](../ontology/glossary.md#concept-claim) · [Vault / Cavern / Space](../ontology/glossary.md#concept-vault) · [State owner](../ontology/glossary.md#term-authority) · [Capability / permission](../ontology/glossary.md#concept-capability) · [Selection / caret](../ontology/glossary.md#concept-selection)
+- [Trait](../ontology/glossary.md#concept-trait) — CARDex counts distinct participated Claims whose typename is Trait.
+- [Claim / Claim Qualifier](../ontology/glossary.md#concept-claim) — A Claim is an authored assertion. A Claim Qualifier connects that assertion with a qualifying Entity and its role.
+- [Vault / Cavern / Space](../ontology/glossary.md#concept-vault) — A Vault establishes storage and knowledge scope. Cavern startup selects a folder and session. A Scroll Space is an authored arrangement with its own binding and history.
+- [State owner](../ontology/glossary.md#term-authority) — The participant responsible for the authoritative version of a particular resource and for admitting changes to it.
+- [Capability / permission](../ontology/glossary.md#concept-capability) — A capability makes an operation available for a target. Permission determines whether the current caller may invoke it.
+- [Selection / caret](../ontology/glossary.md#concept-selection) — A selection records an anchor and head in an occurrence, including direction. A caret denotes the insertion boundary of a collapsed selection.

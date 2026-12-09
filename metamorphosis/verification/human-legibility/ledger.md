@@ -426,4 +426,11 @@ Baseline paths are repository-relative. The qualification report identifies the 
 
 ## Glossary
 
-[Audit ledger](../../ontology/glossary.md#term-ledger) · [Folio](../../ontology/glossary.md#term-folio) · [Unicode scalar](../../ontology/glossary.md#term-unicode-scalar) · [Directory](../../ontology/glossary.md#term-directory) · [Qualification](../../ontology/glossary.md#term-qualification) · [Publication](../../ontology/glossary.md#term-publication) · [IME composition](../../ontology/glossary.md#term-ime) · [Model status](../../ontology/glossary.md#term-model-status)
+- [Audit ledger](../../ontology/glossary.md#term-ledger) — The per-file record of applicable criteria, review state, verification and remaining issues for an audit.
+- [Folio](../../ontology/glossary.md#term-folio) — A series of source-reading experiments.
+- [Unicode scalar](../../ontology/glossary.md#term-unicode-scalar) — A Unicode code point other than a surrogate (U+D800–U+DFFF).
+- [Directory](../../ontology/glossary.md#term-directory) — Ordered index that identifies which bounded part contains a requested position.
+- [Qualification](../../ontology/glossary.md#term-qualification) — Checks and evidence used to judge whether the stated requirements were met.
+- [Publication](../../ontology/glossary.md#term-publication) — The point at which consumers can observe an installed change.
+- [IME composition](../../ontology/glossary.md#term-ime) — During input method editor composition, the browser or platform maintains a provisional sequence while the user chooses the intended text.
+- [Model status](../../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

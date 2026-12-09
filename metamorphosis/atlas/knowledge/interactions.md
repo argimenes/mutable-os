@@ -129,4 +129,10 @@ Compare two conflicting attributions, correct a single participant, or stage a c
 
 ## Glossary
 
-[Entity / Mention](../../ontology/glossary.md#concept-entity) · [Claim / Claim Qualifier](../../ontology/glossary.md#concept-claim) · [Selection / caret](../../ontology/glossary.md#concept-selection) · [Command](../../ontology/glossary.md#term-command) · [Document](../../ontology/glossary.md#concept-document) · [Relationship](../../ontology/glossary.md#concept-relationship) · [Model status](../../ontology/glossary.md#term-model-status)
+- [Entity / Mention](../../ontology/glossary.md#concept-entity) — An Entity is an identified referent. A Mention is source evidence that particular wording or an authored range refers to it.
+- [Claim / Claim Qualifier](../../ontology/glossary.md#concept-claim) — A Claim is an authored assertion. A Claim Qualifier connects that assertion with a qualifying Entity and its role.
+- [Selection / caret](../../ontology/glossary.md#concept-selection) — A selection records an anchor and head in an occurrence, including direction. A caret denotes the insertion boundary of a collapsed selection.
+- [Command](../../ontology/glossary.md#term-command) — A request to perform an operation.
+- [Document](../../ontology/glossary.md#concept-document) — Identifiable authored content with a live revision, bindings and views.
+- [Relationship](../../ontology/glossary.md#concept-relationship) — Explicit, scoped connection among referents.
+- [Model status](../../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

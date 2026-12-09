@@ -13,4 +13,9 @@ Apply the [Human Legibility Engineering Standard](human-legibility.md) to implem
 
 ## Glossary
 
-[Document](../ontology/glossary.md#concept-document) · [Selection / caret](../ontology/glossary.md#concept-selection) · [Vault / Cavern / Space](../ontology/glossary.md#concept-vault) · [Occurrence](../ontology/glossary.md#term-occurrence) · [Mutable](../ontology/glossary.md#term-mutable) · [Command](../ontology/glossary.md#term-command)
+- [Document](../ontology/glossary.md#concept-document) — Identifiable authored content with a live revision, bindings and views.
+- [Selection / caret](../ontology/glossary.md#concept-selection) — A selection records an anchor and head in an occurrence, including direction. A caret denotes the insertion boundary of a collapsed selection.
+- [Vault / Cavern / Space](../ontology/glossary.md#concept-vault) — A Vault establishes storage and knowledge scope. Cavern startup selects a folder and session. A Scroll Space is an authored arrangement with its own binding and history.
+- [Occurrence](../ontology/glossary.md#term-occurrence) — One appearance of a Block or passage in a particular presentation.
+- [Mutable](../ontology/glossary.md#term-mutable) — The authoring environment and SDK investigated by Project Metamorphosis.
+- [Command](../ontology/glossary.md#term-command) — A request to perform an operation.

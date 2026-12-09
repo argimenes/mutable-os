@@ -201,4 +201,9 @@ The objective is to recover not merely how Codex stored knowledge, but how it en
 
 ## Glossary
 
-[Projection](../ontology/glossary.md#concept-projection) · [Dossier](../ontology/glossary.md#concept-dossier) · [Relationship](../ontology/glossary.md#concept-relationship) · [Standoff property](../ontology/glossary.md#concept-standoff-property) · [Entity / Mention](../ontology/glossary.md#concept-entity) · [Annotation or analysis layer](../ontology/glossary.md#term-analysis-layer)
+- [Projection](../ontology/glossary.md#concept-projection) — A representation derived from a specified source for a view or other consumer. A saved fact projection also records the evidence behind the derivation.
+- [Dossier](../ontology/glossary.md#concept-dossier) — The early archaeology treats a Dossier as a candidate collection of research material. The later proposal gives it an authored composition, navigation and revision of its own.
+- [Relationship](../ontology/glossary.md#concept-relationship) — Explicit, scoped connection among referents.
+- [Standoff property](../ontology/glossary.md#concept-standoff-property) — Typed meaning, value and metadata attached to an extent or point.
+- [Entity / Mention](../ontology/glossary.md#concept-entity) — An Entity is an identified referent. A Mention is source evidence that particular wording or an authored range refers to it.
+- [Annotation or analysis layer](../ontology/glossary.md#term-analysis-layer) — A separately identifiable group of annotations or analyses that a view can expose, hide or compare.

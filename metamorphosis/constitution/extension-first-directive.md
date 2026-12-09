@@ -698,4 +698,9 @@ The governing criterion is:
 
 ## Glossary
 
-[Nexus](../ontology/glossary.md#term-nexus) · [Mutable](../ontology/glossary.md#term-mutable) · [Capability](../ontology/glossary.md#term-capability) · [Standoff property](../ontology/glossary.md#concept-standoff-property) · [Block](../ontology/glossary.md#concept-block) · [Standoff](../ontology/glossary.md#term-standoff)
+- [Nexus](../ontology/glossary.md#term-nexus) — An operation whose simplicity, correctness or cost disproportionately affects surrounding code.
+- [Mutable](../ontology/glossary.md#term-mutable) — The authoring environment and SDK investigated by Project Metamorphosis.
+- [Capability](../ontology/glossary.md#term-capability) — A named behaviour or participation a type offers.
+- [Standoff property](../ontology/glossary.md#concept-standoff-property) — Typed meaning, value and metadata attached to an extent or point.
+- [Block](../ontology/glossary.md#concept-block) — Compositional unit encapsulating content, intrinsic behaviour and presentation, with shared infrastructure available through contracts.
+- [Standoff](../ontology/glossary.md#term-standoff) — Storing an annotation separately from its source text and tying it to a range or point.

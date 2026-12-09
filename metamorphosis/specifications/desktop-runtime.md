@@ -193,4 +193,10 @@ sequenceDiagram
 
 ## Glossary
 
-[Registration](../ontology/glossary.md#term-registration) · [Admission](../ontology/glossary.md#term-admission) · [Flint](../ontology/glossary.md#term-flint) · [Capability](../ontology/glossary.md#term-capability) · [Vault / Cavern / Space](../ontology/glossary.md#concept-vault) · [Portal](../ontology/glossary.md#concept-portal) · [Model status](../ontology/glossary.md#term-model-status)
+- [Registration](../ontology/glossary.md#term-registration) — A particular listener or extension entry installed with an owner.
+- [Admission](../ontology/glossary.md#term-admission) — The boundary at which an owner checks a requested change or declaration against its current constraints.
+- [Flint](../ontology/glossary.md#term-flint) — The text editing application used as an editor-performance witness.
+- [Capability](../ontology/glossary.md#term-capability) — A named behaviour or participation a type offers.
+- [Vault / Cavern / Space](../ontology/glossary.md#concept-vault) — A Vault establishes storage and knowledge scope. Cavern startup selects a folder and session. A Scroll Space is an authored arrangement with its own binding and history.
+- [Portal](../ontology/glossary.md#concept-portal) — Material providing access to another target such as a block, section or passage.
+- [Model status](../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

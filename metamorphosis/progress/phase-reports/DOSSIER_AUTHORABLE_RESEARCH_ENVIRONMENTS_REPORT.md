@@ -53,4 +53,10 @@ Human decisions remain on ownership and extraction, portable layout, evidence di
 
 ## Glossary
 
-[Dossier](../../ontology/glossary.md#concept-dossier) · [Waypoint / Trail](../../ontology/glossary.md#concept-waypoint) · [Witness](../../ontology/glossary.md#term-witness) · [Capability](../../ontology/glossary.md#term-capability) · [Relationship](../../ontology/glossary.md#concept-relationship) · [Document](../../ontology/glossary.md#concept-document) · [Model status](../../ontology/glossary.md#term-model-status)
+- [Dossier](../../ontology/glossary.md#concept-dossier) — The early archaeology treats a Dossier as a candidate collection of research material. The later proposal gives it an authored composition, navigation and revision of its own.
+- [Waypoint / Trail](../../ontology/glossary.md#concept-waypoint) — A Waypoint identifies a navigable target. A Trail orders stops that reference Waypoints and can carry notes between them.
+- [Witness](../../ontology/glossary.md#term-witness) — In the archaeology records, a witness states what a cited artifact demonstrates and where that inference stops.
+- [Capability](../../ontology/glossary.md#term-capability) — A named behaviour or participation a type offers.
+- [Relationship](../../ontology/glossary.md#concept-relationship) — Explicit, scoped connection among referents.
+- [Document](../../ontology/glossary.md#concept-document) — Identifiable authored content with a live revision, bindings and views.
+- [Model status](../../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

@@ -41,4 +41,11 @@ Run the same public provider suite with a deterministic fault-injected adapter a
 
 ## Glossary
 
-[Unicode scalar](../../ontology/glossary.md#term-unicode-scalar) · [Command](../../ontology/glossary.md#term-command) · [Surface / Face](../../ontology/glossary.md#concept-surface) · [Document](../../ontology/glossary.md#concept-document) · [Placement / occurrence](../../ontology/glossary.md#concept-placement) · [Bounded-work check](../../ontology/glossary.md#term-bounded-work) · [IME composition](../../ontology/glossary.md#term-ime) · [Model status](../../ontology/glossary.md#term-model-status)
+- [Unicode scalar](../../ontology/glossary.md#term-unicode-scalar) — A Unicode code point other than a surrogate (U+D800–U+DFFF).
+- [Command](../../ontology/glossary.md#term-command) — A request to perform an operation.
+- [Surface / Face](../../ontology/glossary.md#concept-surface) — A surface presents material. A face is a selectable side of a reversible presentation; a managed runtime surface can instead be a dialog or tool.
+- [Document](../../ontology/glossary.md#concept-document) — Identifiable authored content with a live revision, bindings and views.
+- [Placement / occurrence](../../ontology/glossary.md#concept-placement) — A placement records participation in an authored arrangement. An occurrence is one appearance of content in a presentation and has its own mounting lifetime.
+- [Bounded-work check](../../ontology/glossary.md#term-bounded-work) — A check that measures the work caused by an operation as unrelated data grows.
+- [IME composition](../../ontology/glossary.md#term-ime) — During input method editor composition, the browser or platform maintains a provisional sequence while the user chooses the intended text.
+- [Model status](../../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

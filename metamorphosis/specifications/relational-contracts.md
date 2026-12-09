@@ -121,4 +121,10 @@ Instrument candidate discovery separately from structural admission. Count descr
 
 ## Glossary
 
-[Placement / occurrence](../ontology/glossary.md#concept-placement) · [Admission](../ontology/glossary.md#term-admission) · [Block](../ontology/glossary.md#concept-block) · [Container](../ontology/glossary.md#concept-container) · [Relationship](../ontology/glossary.md#concept-relationship) · [Dossier](../ontology/glossary.md#concept-dossier) · [Model status](../ontology/glossary.md#term-model-status)
+- [Placement / occurrence](../ontology/glossary.md#concept-placement) — A placement records participation in an authored arrangement. An occurrence is one appearance of content in a presentation and has its own mounting lifetime.
+- [Admission](../ontology/glossary.md#term-admission) — The boundary at which an owner checks a requested change or declaration against its current constraints.
+- [Block](../ontology/glossary.md#concept-block) — Compositional unit encapsulating content, intrinsic behaviour and presentation, with shared infrastructure available through contracts.
+- [Container](../ontology/glossary.md#concept-container) — A Block or arrangement that holds members under stated ownership rules.
+- [Relationship](../ontology/glossary.md#concept-relationship) — Explicit, scoped connection among referents.
+- [Dossier](../ontology/glossary.md#concept-dossier) — The early archaeology treats a Dossier as a candidate collection of research material. The later proposal gives it an authored composition, navigation and revision of its own.
+- [Model status](../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

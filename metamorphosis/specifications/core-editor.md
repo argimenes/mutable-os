@@ -163,4 +163,11 @@ Paste, Undo, Redo and committed IME input follow the same rule. A split or merge
 
 ## Glossary
 
-[Unicode scalar](../ontology/glossary.md#term-unicode-scalar) · [UTF-16 code unit](../ontology/glossary.md#term-utf16-unit) · [Character / Cell / SPAN](../ontology/glossary.md#concept-character) · [Text gap](../ontology/glossary.md#term-text-gap) · [Ghost](../ontology/glossary.md#concept-ghost) · [Text splice](../ontology/glossary.md#term-splice) · [IME composition](../ontology/glossary.md#term-ime) · [Model status](../ontology/glossary.md#term-model-status)
+- [Unicode scalar](../ontology/glossary.md#term-unicode-scalar) — A Unicode code point other than a surrogate (U+D800–U+DFFF).
+- [UTF-16 code unit](../ontology/glossary.md#term-utf16-unit) — The 16-bit unit used by JavaScript strings and DOM text offsets.
+- [Character / Cell / SPAN](../ontology/glossary.md#concept-character) — A character in authored text, its working Cell identity, or its mounted DOM representation, according to the layer.
+- [Text gap](../ontology/glossary.md#term-text-gap) — A boundary between scalars, including the two ends of the text.
+- [Ghost](../ontology/glossary.md#concept-ghost) — Retired text or material with source provenance and optional anchors.
+- [Text splice](../ontology/glossary.md#term-splice) — One replacement described by its starting gap, the removed text and the inserted text.
+- [IME composition](../ontology/glossary.md#term-ime) — During input method editor composition, the browser or platform maintains a provisional sequence while the user chooses the intended text.
+- [Model status](../ontology/glossary.md#term-model-status) — AS-IS identifies traced behaviour at a stated baseline, TO-BE describes a proposed design, and TRANSITION relates an existing mechanism to the outcome under review.

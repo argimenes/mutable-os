@@ -60,4 +60,9 @@ The review decisions concern when to reify a relationship, what makes a captured
 
 ## Glossary
 
-[Trait](../../ontology/glossary.md#concept-trait) · [Capability](../../ontology/glossary.md#term-capability) · [Claim / Claim Qualifier](../../ontology/glossary.md#concept-claim) · [Dossier](../../ontology/glossary.md#concept-dossier) · [Edge / Layer](../../ontology/glossary.md#concept-edge) · [Entity / Mention](../../ontology/glossary.md#concept-entity)
+- [Trait](../../ontology/glossary.md#concept-trait) — CARDex counts distinct participated Claims whose typename is Trait.
+- [Capability](../../ontology/glossary.md#term-capability) — A named behaviour or participation a type offers.
+- [Claim / Claim Qualifier](../../ontology/glossary.md#concept-claim) — A Claim is an authored assertion. A Claim Qualifier connects that assertion with a qualifying Entity and its role.
+- [Dossier](../../ontology/glossary.md#concept-dossier) — The early archaeology treats a Dossier as a candidate collection of research material. The later proposal gives it an authored composition, navigation and revision of its own.
+- [Edge / Layer](../../ontology/glossary.md#concept-edge) — A material edge is a side available for attachment.
+- [Entity / Mention](../../ontology/glossary.md#concept-entity) — An Entity is an identified referent. A Mention is source evidence that particular wording or an authored range refers to it.
