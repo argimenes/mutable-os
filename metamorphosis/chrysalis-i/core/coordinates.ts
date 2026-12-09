@@ -8,15 +8,22 @@
  * Unit gap 2 splits the emoji. Combining marks are separate scalars here.
  *
  * Glossary
- * [Unicode scalar](../../ontology/glossary.md#term-unicode-scalar), [UTF-16 code unit](../../ontology/glossary.md#term-utf16-unit)
- * [Text gap](../../ontology/glossary.md#term-text-gap), [Text coordinates](../../ontology/glossary.md#term-coordinates)
- * [Text leaf](../../ontology/glossary.md#term-leaf), [Text splice](../../ontology/glossary.md#term-splice)
+ * [Unicode scalar](../../ontology/glossary.md#term-unicode-scalar) — A Unicode code point other than a surrogate (U+D800–U+DFFF).
+ * [UTF-16 code unit](../../ontology/glossary.md#term-utf16-unit) — The 16-bit unit used by JavaScript strings and DOM text offsets.
+ * [Text gap](../../ontology/glossary.md#term-text-gap) — A boundary between scalars, including the two ends of the text.
+ * [Text coordinates](../../ontology/glossary.md#term-coordinates) — The origin and unit used to interpret an index or gap in text.
+ * [Text leaf](../../ontology/glossary.md#term-leaf) — One bounded string in the TextBuffer directory, with its own index of supplementary scalar positions.
+ * [Text splice](../../ontology/glossary.md#term-splice) — One replacement described by its starting gap, the removed text and the inserted text.
  */
 
 /** Diagnostic counters accumulated across the owning buffer's coordinate indexes. */
 export interface CoordinateWork {
-  coordinateSteps: number; // Binary-search probes, including queries during edit preparation.
-  pairWrites: number; // Positions written by scans and by construction of replacement indexes.
+  /** Cumulative binary-search probes of supplementary positions, including probes made while
+   * staging a replacement. Direct checks and UTF-16 scanning add zero. */
+  coordinateSteps: number;
+  /** Supplementary positions produced by scanning initial or inserted text, plus entries stored
+   * when rebuilding the replacement index. Reusing or installing an existing array adds zero. */
+  pairWrites: number;
 }
 
 /**
@@ -48,10 +55,24 @@ function countSupplementaryStartsBefore(
   return lower;
 }
 
+interface IndexedText {
+  /** Number of Unicode scalars in the entire validated input, including BMP scalars. */
+  scalarLength: number;
+  /** Ascending, zero-based scalar indices that occupy two UTF-16 code units in this input. */
+  positions: number[];
+}
+
+interface PreparedCoordinateReplacement {
+  /** Scalar length of the incoming text alone, used by the buffer to update its directory. */
+  insertedScalarCount: number;
+  /** Install the staged positions and scalar length together. The writer calls this once against the original leaf. */
+  installCoordinateReplacement(): void;
+}
+
 /** Validate newly supplied text, then count its scalars and collect the
  * positions of supplementary scalars in ascending order. Isolated surrogates
  * fail before installation. BMP-only input returns an empty position array. */
-function indexSupplementaryScalars(text: string) {
+function indexSupplementaryScalars(text: string): IndexedText {
   if (typeof text !== 'string' || !text.isWellFormed()) {
     throw Error('invalid Unicode text');
   }
@@ -71,8 +92,14 @@ function indexSupplementaryScalars(text: string) {
  * allocates no map. TextBuffer installs the new text and its matching index
  * together before readers can observe a committed edit. */
 export class LeafTextCoordinates {
+  /** Ascending leaf-local scalar indices of supplementary scalars in the installed text. A prepared
+   * edit can retain this array or replace it. */
   #supplementaryPositions: number[];
+  /** Number of Unicode scalars in the installed leaf, also its last valid scalar gap. Changes only
+   * with installation. */
   scalarLength: number;
+  /** Optional borrowed counters; preparing an abandoned change still contributes its search and
+   * index construction work. */
   #work?: CoordinateWork;
 
   /** Build the initial index from well-formed leaf text. The optional counters
@@ -87,7 +114,7 @@ export class LeafTextCoordinates {
     }
   }
 
-  /** Each pair strictly before a valid leaf-local scalar gap contributes one
+  /** Convert a leaf-local scalar gap into a UTF-16 gap. Each pair strictly before a valid leaf-local scalar gap contributes one
    * extra unit. Reject fractional or out-of-range gaps. Only diagnostics change. */
   scalarGapToUtf16Gap(scalarGap: number) {
     if (!Number.isSafeInteger(scalarGap) || scalarGap < 0 || scalarGap > this.scalarLength) {
@@ -125,7 +152,11 @@ export class LeafTextCoordinates {
    * Returns the inserted scalar count and a constant-time installer. Invalid
    * Unicode throws during preparation. Rebuilding may copy every surviving
    * indexed position in this leaf, irrespective of the insertion length. */
-  prepareCoordinateReplacement(startScalar: number, endScalar: number, insertedText: string) {
+  prepareCoordinateReplacement(
+    startScalar: number,
+    endScalar: number,
+    insertedText: string,
+  ): PreparedCoordinateReplacement {
     const inserted = indexSupplementaryScalars(insertedText);
     const scalarDelta = inserted.scalarLength - (endScalar - startScalar);
     const current = this.#supplementaryPositions;

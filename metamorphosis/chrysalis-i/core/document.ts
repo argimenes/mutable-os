@@ -4,11 +4,16 @@
  * delta. No whole-document snapshot is required to test the dirty state.
  *
  * Glossary
- * [Document owner](../../ontology/glossary.md#term-owner), [Owner revision](../../ontology/glossary.md#term-revision)
- * [Content token](../../ontology/glossary.md#term-content-token), [Save checkpoint](../../ontology/glossary.md#term-checkpoint)
- * [Committed delta](../../ontology/glossary.md#term-delta), [Text splice](../../ontology/glossary.md#term-splice)
- * [Unicode scalar](../../ontology/glossary.md#term-unicode-scalar), [UTF-16 code unit](../../ontology/glossary.md#term-utf16-unit)
- * [Admission](../../ontology/glossary.md#term-admission), [Publication](../../ontology/glossary.md#term-publication)
+ * [Document owner](../../ontology/glossary.md#term-owner) — The scope used to resolve local Block IDs and share a writer, revision and history among that Document’s text editors.
+ * [Owner revision](../../ontology/glossary.md#term-revision) — In Chrysalis the number of an accepted owner publication.
+ * [Content token](../../ontology/glossary.md#term-content-token) — The writer’s identity for a content state.
+ * [Save checkpoint](../../ontology/glossary.md#term-checkpoint) — A captured content identity that can later be acknowledged by the manual-save path.
+ * [Committed delta](../../ontology/glossary.md#term-delta) — The change published for one accepted revision.
+ * [Text splice](../../ontology/glossary.md#term-splice) — One replacement described by its starting gap, the removed text and the inserted text.
+ * [Unicode scalar](../../ontology/glossary.md#term-unicode-scalar) — A Unicode code point other than a surrogate (U+D800–U+DFFF).
+ * [UTF-16 code unit](../../ontology/glossary.md#term-utf16-unit) — The 16-bit unit used by JavaScript strings and DOM text offsets.
+ * [Admission](../../ontology/glossary.md#term-admission) — The boundary at which an owner checks a requested change or declaration against its current constraints.
+ * [Publication](../../ontology/glossary.md#term-publication) — The point at which consumers can observe an installed change.
  */
 import type {
   Diagnostics,
@@ -37,31 +42,80 @@ const TYPING_GROUP_WINDOW_MS = 750;
 const HISTORY_UNIT_BUDGET = 4_000_000;
 const HISTORY_PROPERTY_CHANGE_BUDGET = 65_536;
 
+/** Initial owner state supplied when the graph creates its writer. */
+export interface WriterBaseline {
+  /** Initial publication revision. Omission starts at zero. A restored value must be a nonnegative safe integer. */
+  revision?: number;
+  /** True when the starting content already owes a save. Omission establishes the starting content as saved. */
+  unsaved?: boolean;
+  /** Positive undo-entry ceiling. Setting it also enables the retained payload budgets. Omission leaves history unbounded. */
+  historyLimit?: number;
+}
+
+interface TextTruncation {
+  /** Bound editor supplying the text that is shortened as part of the ownership transaction. */
+  editor: Editor;
+  /** Block-local scalar gap after the last surviving scalar. The suffix beginning here is removed. */
+  at: number;
+}
+
+interface PlannedTextEdit {
+  /** Reversible change description for history and publication, measured against the installed text. */
+  edit: Edit & {
+    /** Required here because this planning path records a change to authoritative text. */
+    splice: Splice;
+  };
+  /** Single-use buffer action that makes the described replacement visible to the writer. */
+  prepared: ReturnType<TextBuffer['prepareTextReplacement']>;
+}
+
 /** One bound editor’s authority. Retirement disables the view while structural history may still hold its state. */
 interface TextState {
+  /** Whether the editor participates in the live graph. Structural retirement disables it; replay
+   * can restore the same editor. */
   active: boolean;
+  /** Stable owner and local Block identity used to target published changes. */
   ref: Ref;
+  /** Authoritative text and coordinate directory for this bound Block. */
   buffer: TextBuffer;
+  /** Authoritative live standoff records and their indices for this Block, updated with its text
+   * before delivery. */
   properties: Properties;
+  /** Block-specific subscribers eligible for text or Property deltas affecting this state. */
   listeners: Channel<Delta>;
 }
 // Only the graph owner constructs these validated, reversible relationship edits.
 export interface RelationshipEdit {
+  /** Install the graph-owned relationship state for the forward history direction. Notification is
+   * a later operation. */
   installMembershipChange(): void;
+  /** Reinstall the prior memberships and identities when undoing this edit. */
   restorePreviousMembership(): void;
+  /** Deliver the installed relationship change at the newly committed owner revision. */
   notifyRelationshipListeners(revision: number): void;
 }
 /** Replayable change to one owner, with a TextState for dispatch and an optional graph-owned relationship operation. */
 interface Edit {
+  /** Optional graph-supplied change. A structural operation may also include text truncation. */
   relationship?: RelationshipEdit;
+  /** Block context for an edit, including an owner-bound state for a relationship-only command. */
   state: TextState;
+  /** Text replacement in pre-edit coordinates. Absent for edits that only change relationships or
+   * Properties. */
   splice?: Splice;
+  /** Exceptional creations, retirements or endpoint changes retained for publication and replay. May be empty for ordinary text edits. */
   properties: readonly PropertyChange[];
 }
 /** History keeps content tokens on either side of the edit and optional occurrence-specific selection history. */
 interface Entry extends Edit {
+  /** Content token restored by undoing this entry, used to compare with the acknowledged save
+   * checkpoint. */
   before: number;
+  /** Content token restored by redo. Adjacent coalesced typing updates this token to its latest
+   * content state. */
   after: number;
+  /** Optional host routing, selection and focus metadata retained for replay in the originating
+   * occurrence. */
   origin?: EditOrigin;
 }
 /** Construct the inverse for undo. Exchange text payloads, Property images and relationship actions without changing the original entry. */
@@ -96,45 +150,98 @@ function invertEditForUndo(edit: Edit): Edit {
 
 // One writer, Property ID allocator and history per owner.
 export class DocumentWriter {
+  /** Borrowed type registry used to admit annotation policies before the writer installs ranges. */
   #registry: Registry;
+  /** Runtime-wide action and delivery counters shared by all its Document writers. */
   #work: Work;
+  /** Monotonic owner publication number; replay increments it even when returning to previously
+   * saved content. */
   #revision = 0;
+  /** Next owner-local numeric identity for a new Property and its segment. Restored identities
+   * advance the allocator past their maximum. */
   #nextId = 1;
+  /** True during admission, installation or synchronous delivery, including save acknowledgements;
+   * blocks reentrant writes. */
   #busy = false;
+  /** Most recent Block delta exposed to readers during delivery. Ordinary dispatch clears it on
+   * exit. The structural truncation path can retain it (DF01). */
   #publishing?: Delta;
+  /** Permanent disposal flag checked by retained editor and history handles before they access the
+   * owner. */
   #closed = false;
-  #meta = { revision: new Channel<OwnerState>(), dirty: new Channel<OwnerState>() };
+  /** Separate owner channels for every committed revision and for changes of the dirty bit. */
+  #meta = {
+    /** Every installed owner edit publishes its new revision to these subscribers. */
+    revision: new Channel<OwnerState>(),
+    /** A content edit, replay or acknowledged save delivers here when the owner's dirty bit changes. */
+    dirty: new Channel<OwnerState>(),
+  };
+  /** True while the owner is admitting or publishing a change. Graph disposal consults this guard. */
   get busy() {
     return this.#busy;
   }
+  /** Admitted annotation type policies retained by key for creating or reinstating endpoints during
+   * history replay. */
   #policies = new Map<string, AnnotationType>();
+  /** Lazy lookup of exceptional Property changes for detail requests during a publication.
+   * Undefined until built; ordinary dispatch clears it. */
   #publishedChangesById?: Map<number, PropertyChange>;
+  /** Identity of the currently installed content. A new edit assigns a token; undo and redo restore
+   * a token from history. */
   #contentToken = 0;
+  /** Token acknowledged by the newest confirmed save. A restored unsaved Document starts at -1,
+   * distinct from its initial content token. */
   #savedContentToken = 0;
+  /** Increasing order of save captures, used to decide which acknowledgements may still affect the
+   * dirty bit. */
   #captureSequence = 0;
+  /** Highest acknowledged capture sequence. Acknowledgements at or below it cannot replace the
+   * saved token. */
   #confirmedSequence = 0;
+  /** Host-supplied identity for the last coalescible typing group. A checkpoint or ineligible edit
+   * breaks the group. */
   #typingGroup?: object;
+  /** Wall-clock time in milliseconds of the last eligible typing edit, used with the occurrence and
+   * group identity. */
   #lastTypingTimeMs = 0;
+  /** Maximum retained undo entries for a finite-history owner. Infinity selects the unbounded
+   * history policy. */
   #historyLimit: number;
+  /** Restored Property IDs seen during graph admission. Cleared after initial duplicate checks
+   * finish. */
   #ids = new Set<number>();
+  /** Restored segment IDs seen during graph admission, checked separately from Property IDs and
+   * cleared after admission. */
   #segments = new Set<number>();
+  /** Applied reversible entries, oldest first; the last entry is the next undo target. */
   #undoStack: Entry[] = [];
+  /** Undone entries retained for forward replay. A new non-history edit discards this branch. */
   #redoStack: Entry[] = [];
+  /** Currently active Text Block states closed on owner disposal. A retired editor can still be
+   * retained by structural history (DF02). */
   #states = new Set<TextState>();
+  /** Weak lookup associating each bound editor with its Block state through deactivation and
+   * replay. */
   #byEditor = new WeakMap<Editor, TextState>();
+  /** Borrowed runtime diagnostics for indexing, history retention and subscriber eligibility. */
   #detail: Diagnostics;
+  /** Retained size of inserted plus removed strings in both history stacks, measured in UTF-16
+   * units. */
   #retainedUnits = 0;
+  /** Subset of retained UTF-16 payload owned by redo entries, subtracted when a new edit abandons
+   * that branch. */
   #redoUnits = 0;
+  /** Count of exceptional Property change records retained across both stacks. Ordinary endpoint
+   * translation adds no record. */
   #retainedChanges = 0;
+  /** Number of retained Property change records in redo entries, used to charge branch discard
+   * without scanning history. */
   #redoChanges = 0;
+  /** Frozen owner-scoped view for querying replay availability and capturing manual-save
+   * acknowledgements. */
   readonly history: History;
   /** Admit the initial publication revision and history policy. Counters are borrowed from the runtime. A restored unsaved owner starts with a distinct saved token. */
-  constructor(
-    registry: Registry,
-    work: Work,
-    detail: Diagnostics,
-    baseline: { revision?: number; unsaved?: boolean; historyLimit?: number },
-  ) {
+  constructor(registry: Registry, work: Work, detail: Diagnostics, baseline: WriterBaseline) {
     this.#historyLimit = baseline.historyLimit ?? Infinity;
     if (
       baseline.historyLimit !== undefined &&
@@ -196,12 +303,13 @@ export class DocumentWriter {
     this.#registry = registry;
     this.#work = work;
   }
-  /** Every retained public view checks the owner lifetime before accessing live state. */
+  /** Reject a request made through a retained public view after its owner has been disposed. */
   #requireLiveOwner() {
     if (this.#closed) {
       throw Error('disposed owner');
     }
   }
+  /** Compare the current content identity with the most recently acknowledged save, including after undo. */
   #hasUnsavedChanges() {
     return this.#contentToken !== this.#savedContentToken;
   }
@@ -406,7 +514,7 @@ export class DocumentWriter {
   commitStructuralEdit(
     revision: number,
     prepareRelationshipEdit: () => RelationshipEdit | undefined,
-    truncate?: { editor: Editor; at: number },
+    truncate?: TextTruncation,
     origin?: EditOrigin,
     validateAdmission?: () => void,
   ) {
@@ -532,7 +640,16 @@ export class DocumentWriter {
     return { revision: this.#revision, changed: true };
   }
   /** Compare the requested scalar slice, retaining removed text for undo. Stage new text coordinates and exceptional Property images against the same old state. */
-  #planTextReplacement(state: TextState, command: Extract<Command, { kind: 'replace' }>) {
+  #planTextReplacement(
+    state: TextState,
+    command: Extract<
+      Command,
+      {
+        /** Select the SDK command carrying a half-open scalar range and replacement text. */
+        kind: 'replace';
+      }
+    >,
+  ): PlannedTextEdit | undefined {
     const { start, end, text } = command;
     const startUnit = state.buffer.blockScalarGapToUtf16Gap(start);
     const removed = state.buffer.readScalarRange(start, end);

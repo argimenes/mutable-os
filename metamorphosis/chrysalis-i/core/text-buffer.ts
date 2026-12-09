@@ -4,12 +4,23 @@
  * can admit Property changes against the old text before installing the edit.
  *
  * Glossary
- * [Text leaf](../../ontology/glossary.md#term-leaf), [Directory](../../ontology/glossary.md#term-directory)
- * [Text coordinates](../../ontology/glossary.md#term-coordinates), [Unicode scalar](../../ontology/glossary.md#term-unicode-scalar)
- * [UTF-16 code unit](../../ontology/glossary.md#term-utf16-unit), [Text gap](../../ontology/glossary.md#term-text-gap)
- * [Text splice](../../ontology/glossary.md#term-splice)
+ * [Text leaf](../../ontology/glossary.md#term-leaf) — One bounded string in the TextBuffer directory, with its own index of supplementary scalar positions.
+ * [Directory](../../ontology/glossary.md#term-directory) — Ordered index that identifies which bounded part contains a requested position.
+ * [Text coordinates](../../ontology/glossary.md#term-coordinates) — The origin and unit used to interpret an index or gap in text.
+ * [Unicode scalar](../../ontology/glossary.md#term-unicode-scalar) — A Unicode code point other than a surrogate (U+D800–U+DFFF).
+ * [UTF-16 code unit](../../ontology/glossary.md#term-utf16-unit) — The 16-bit unit used by JavaScript strings and DOM text offsets.
+ * [Text gap](../../ontology/glossary.md#term-text-gap) — A boundary between scalars, including the two ends of the text.
+ * [Text splice](../../ontology/glossary.md#term-splice) — One replacement described by its starting gap, the removed text and the inserted text.
  */
 import { LeafTextCoordinates, type CoordinateWork } from './coordinates.ts';
+
+/** An admitted proposal belongs to the buffer and text version from which it was prepared. */
+export interface PreparedTextReplacement {
+  /** Count of incoming Unicode scalars. Deleted scalars and surviving neighbours do not contribute. */
+  insertedScalarCount: number;
+  /** Apply the staged text, coordinate index and directory updates once, before the writer publishes. */
+  installTextReplacement(): void;
+}
 
 import { replaceDirectoryPageSpan } from './directory.ts';
 
@@ -22,17 +33,35 @@ const MIN_EDITED_LEAF_UNITS = LEAF_UNIT_CAPACITY / 3;
 const BALANCED_SPLIT_BELOW_UNITS = 1.5 * LEAF_UNIT_CAPACITY;
 /** One directory entry. Both cumulative ends are block-local and exclusive. The coordinate index is relative to this leaf’s string. */
 interface TextLeaf {
+  /** Immutable string contents of this installed leaf. A local edit replaces the string and its
+   * matching coordinate state together. */
   text: string;
+  /** Owned index for converting gaps within this leaf's current string. Directory lookup supplies
+   * the Block-to-leaf origin. */
   coordinates: LeafTextCoordinates;
-  scalarEnd: number; // Exclusive cumulative block-local scalar gap.
-  unitEnd: number; // Same boundary measured in UTF-16 code units.
+  /** Exclusive cumulative Block-local scalar gap following this leaf. Recomputed when a replacement
+   * changes the prefix length. */
+  scalarEnd: number;
+  /** The same exclusive boundary in UTF-16 code units from the start of the Block; supplementary
+   * scalars make it diverge from scalarEnd. */
+  unitEnd: number;
 }
 /** Optional diagnostic charges distinguish constructing leaf indices, searching or updating directory entries, and materialising the entire string. */
 export interface BufferWork extends CoordinateWork {
+  /** One per new leaf constructed by partitioning initial or repacked text. Editing an existing
+   * leaf in place adds zero. */
   chunksMade: number;
+  /** UTF-16 length of each newly partitioned leaf, or just the inserted string on the local-edit
+   * path. Measures input charged to indexing, independent of search probes. */
   unitsIndexed: number;
+  /** One per leaf whose cumulative ends are rewritten by the suffix pass, including initial
+   * indexing. Writing its two coordinate fields counts once. */
   directoryWrites: number;
+  /** One per binary-search comparison of a queried gap with a cumulative leaf end. This historical
+   * diagnostic key counts comparisons rather than requests. */
   lookups: number;
+  /** UTF-16 units in a newly joined whole-Block string on a cache miss. Cached reads and range
+   * slices contribute zero. */
   unitsJoined: number;
 }
 /** Validate well-formed input and build owned leaves without splitting surrogate pairs. Local repacking balances a small overflow. Cumulative ends are filled after installation. */
@@ -74,8 +103,13 @@ function buildLeavesFromText(text: string, work?: BufferWork, editing = false): 
 // Prefix ends index bounded leaves. Numeric conversions search the directory
 // then the leaf's supplementary positions. Whole text is assembled on demand.
 export class TextBuffer {
+  /** Ordered owners of text and leaf-local indices. Their final cumulative ends give the Block
+   * lengths; the initial empty Block can have no leaves. */
   #leaves: TextLeaf[];
+  /** Whole installed Block string if already available. Undefined after an edit until a whole-text
+   * read populates it; an empty string is a valid cached value. */
   #cache: string | undefined;
+  /** Optional runtime or benchmark diagnostics shared by this directory and its leaf indices. */
   #work?: BufferWork;
   /** Build the initial directory and retain the supplied whole string for readWholeText(). Empty text starts with no leaves. */
   constructor(text: string, work?: BufferWork) {
@@ -193,7 +227,7 @@ export class TextBuffer {
    * inserted scalar count and an installer. Only diagnostics change during
    * preparation. The writer must install once against the same directory state.
    * The closure itself has no single-use or generation guard. */
-  prepareTextReplacement(start: number, end: number, inserted: string) {
+  prepareTextReplacement(start: number, end: number, inserted: string): PreparedTextReplacement {
     const firstLeaf = this.#findLeafIndexForGap(start, 'scalarEnd');
     let lastLeaf = this.#findLeafIndexForGap(end, 'scalarEnd');
     if (end < start || typeof inserted !== 'string' || !inserted.isWellFormed()) {

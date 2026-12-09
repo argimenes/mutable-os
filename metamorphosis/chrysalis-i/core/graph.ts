@@ -4,10 +4,13 @@
  * commands stage their affected memberships and replay them through the writer.
  *
  * Glossary
- * [Document owner](../../ontology/glossary.md#term-owner), [Relationship role](../../ontology/glossary.md#term-role)
- * [Capability](../../ontology/glossary.md#term-capability), [Placement](../../ontology/glossary.md#term-placement)
- * [Admission](../../ontology/glossary.md#term-admission), [Structural assembly](../../ontology/glossary.md#term-assembly)
- * [Occurrence](../../ontology/glossary.md#term-occurrence)
+ * [Document owner](../../ontology/glossary.md#term-owner) — The scope used to resolve local Block IDs and share a writer, revision and history among that Document’s text editors.
+ * [Relationship role](../../ontology/glossary.md#term-role) — The declaration governing one end of a named edge.
+ * [Capability](../../ontology/glossary.md#term-capability) — A named behaviour or participation a type offers.
+ * [Placement](../../ontology/glossary.md#term-placement) — In the Chrysalis structural writer, a child membership at an index in a parent’s ordered role.
+ * [Admission](../../ontology/glossary.md#term-admission) — The boundary at which an owner checks a requested change or declaration against its current constraints.
+ * [Structural assembly](../../ontology/glossary.md#term-assembly) — A plan that may create, place or retire Blocks together.
+ * [Occurrence](../../ontology/glossary.md#term-occurrence) — One appearance of a Block or passage in a particular presentation.
  */
 import type {
   Diagnostics,
@@ -24,22 +27,47 @@ import type {
 } from '../sdk.ts';
 import { prepareOwnershipAssembly } from './structure.ts';
 import { Channel } from './subscriptions.ts';
-import { DocumentWriter } from './document.ts';
+import { DocumentWriter, type WriterBaseline } from './document.ts';
 
 /** Stable live identity and relationship indices. Initial text and marks transfer to an editor on binding. The graph retains incoming ownership, ordered outgoing targets, and counts for both role ends. */
 export interface GraphNode {
+  /** Frozen lookup identity combining owner and local Block ID. Graph membership can change while
+   * this reference survives. */
   ref: Ref;
+  /** Installed Block type definition that governs capabilities, data validation and compatible role
+   * ends. */
   def: BlockType;
+  /** Initial text payload accepted for a text-capable Block. Removed from the node after transfer
+   * into its bound editor. */
   text?: string;
+  /** Restored standoff records awaiting initial editor binding. Discarded from the node once
+   * installed. */
   marks?: Block['marks'];
+  /** Stable editor bound to this text-capable node. Absent for other capabilities and before first
+   * binding. */
   editor?: Editor;
+  /** The unique owning parent for an attached non-root node. Absence represents an ownership root
+   * or a detached candidate. */
   parent?: GraphNode;
+  /** Name of the parent's ordered role containing this node. Set and cleared with parent. */
   parentRole?: string;
+  /** Deep-frozen JSON configuration copied at admission, shared by readers without granting
+   * mutation authority. */
   settings: Readonly<Record<string, unknown>>;
+  /** Last revision explicitly stamped by a structural operation on this node. Undefined until a
+   * structural edit stamps it. */
   relationshipRevision?: number;
+  /** Last revision observed by the subscription installed when a new structural text node is
+   * activated. Undefined while no such delivery has been observed. */
   editorRevision?: number;
+  /** Node-owned channel for structural observers. A release or mount can affect several child roles
+   * at the same revision. */
   changes: Channel<RelationshipChange>;
+  /** Ordered target references by role name. Order is local to a subject and role and changes on
+   * structural installation. */
   outgoing: Map<string, Ref[]>;
+  /** Incidence totals for the node's admitted role declarations, including incoming incidences
+   * whose targets do not appear in outgoing. */
   counts: Map<Role, number>;
 }
 type Node = GraphNode;
@@ -117,7 +145,7 @@ function validateOwnershipForest(nodes: Iterable<Node>) {
 export function createRuntime(
   registry: Registry,
   graph: Graph,
-  baseline: { revision?: number; unsaved?: boolean; historyLimit?: number } = {},
+  baseline: WriterBaseline = {},
 ): Runtime {
   const nodes = new Map<string, Node>();
   const writers = new Map<string, DocumentWriter>();

@@ -3,8 +3,10 @@
  * frozen definitions before either lookup table is changed.
  *
  * Glossary
- * [Capability](../../ontology/glossary.md#term-capability), [Relationship role](../../ontology/glossary.md#term-role)
- * [Registration](../../ontology/glossary.md#term-registration), [Admission](../../ontology/glossary.md#term-admission)
+ * [Capability](../../ontology/glossary.md#term-capability) — A named behaviour or participation a type offers.
+ * [Relationship role](../../ontology/glossary.md#term-role) — The declaration governing one end of a named edge.
+ * [Registration](../../ontology/glossary.md#term-registration) — A particular listener or extension entry installed with an owner.
+ * [Admission](../../ontology/glossary.md#term-admission) — The boundary at which an owner checks a requested change or declaration against its current constraints.
  */
 import type { AnnotationType, BlockType, Registry, Role } from '../sdk.ts';
 

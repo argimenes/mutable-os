@@ -3,8 +3,9 @@
  * of surviving page objects on both the small-edit and large-paste paths.
  *
  * Glossary
- * [Directory](../../ontology/glossary.md#term-directory), [Directory page](../../ontology/glossary.md#term-page)
- * [Text leaf](../../ontology/glossary.md#term-leaf)
+ * [Directory](../../ontology/glossary.md#term-directory) — Ordered index that identifies which bounded part contains a requested position.
+ * [Cell page](../../ontology/glossary.md#term-cell-page) — One scalar-slot partition in the Cell directory. This array helper also replaces text leaves and never interprets a page’s contents.
+ * [Text leaf](../../ontology/glossary.md#term-leaf) — One bounded string in the TextBuffer directory, with its own index of supplementary scalar positions.
  */
 // Shared by scalar Cell pages and UTF-16 text leaves. The unit here is the
 // number of function arguments, independent of either structure's page size.

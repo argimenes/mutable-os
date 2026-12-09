@@ -5,30 +5,41 @@
  * One AVL node represents one distinct pair of affinity-encoded endpoints.
  *
  * Glossary
- * [Augmented interval tree](../../ontology/glossary.md#term-interval-tree), [AVL balance](../../ontology/glossary.md#term-avl)
- * [Standoff anchor handle](../../ontology/glossary.md#term-anchor-handle), [Endpoint affinity](../../ontology/glossary.md#term-affinity)
- * [Standoff Property](../../ontology/glossary.md#term-property), [Text gap](../../ontology/glossary.md#term-text-gap)
+ * [Augmented interval tree](../../ontology/glossary.md#term-interval-tree) — An ordered tree of endpoint pairs, each with its matching Property IDs.
+ * [AVL balance](../../ontology/glossary.md#term-avl) — A binary search tree invariant requiring the heights of the two children to differ by at most one.
+ * [Standoff anchor handle](../../ontology/glossary.md#term-anchor-handle) — A shared mutable endpoint owned by a Block’s anchor directory.
+ * [Endpoint affinity](../../ontology/glossary.md#term-affinity) — The side of a gap an endpoint follows when text is inserted exactly there.
+ * [Standoff Property](../../ontology/glossary.md#term-property) — A typed annotation recorded separately from its text.
+ * [Text gap](../../ontology/glossary.md#term-text-gap) — A boundary between scalars, including the two ends of the text.
  */
 import { readAnchorScalarGap, readEncodedAnchorKey, type Anchor } from './anchors.ts';
 import type { Diagnostics } from '../sdk.ts';
 
 type Branch = IntervalNode | undefined;
 interface IntervalNode {
+  /** Borrowed handle at the range start. Its affinity-encoded key is the primary tree ordering key. */
   start: Anchor;
+  /** Borrowed range end, the tie-breaker when starts share an encoded key. */
   end: Anchor;
   /** Furthest end in this subtree, held by reference so translating a
    * surviving suffix preserves the maximum without rebuilding the tree. */
   furthestEnd: Anchor;
+  /** All live Property IDs with this exact endpoint pair. Removing its last ID permits removal of
+   * the node. */
   ids: Set<number>;
-  height: number; // Empty branch has height zero, a leaf has height one.
+  /** Cached subtree height in nodes. A leaf has height one, an absent child has height zero. */
+  height: number;
+  /** Subtree of strictly earlier endpoint pairs. Undefined means no lower child. */
   left?: IntervalNode;
+  /** Subtree of strictly later endpoint pairs. Undefined means no higher child. */
   right?: IntervalNode;
 }
 
 const height = (branch: Branch) => branch?.height ?? 0;
 
-/** After replacing a child, restore this node's summaries from the two
- * already coherent children. Return the same node for subtree reattachment. */
+/** Recompute this subtree’s height and greatest endpoint after a child changes.
+ * Both children must already have current summaries. Return the same node for
+ * reattachment; furthestEnd retains the winning endpoint handle by reference. */
 function recomputeHeightAndFurthestEnd(node: IntervalNode) {
   node.height = 1 + Math.max(height(node.left), height(node.right));
   node.furthestEnd = node.end;
@@ -71,7 +82,10 @@ function rebalanceIntervalSubtree(node: IntervalNode) {
  * logarithmic in distinct pairs. Co-located Properties share the node.
  * The owner removes consumed handles before translating the remaining keys. */
 export class Intervals {
+  /** Root of this Block's endpoint-pair tree, absent when it contains no memberships. */
   #root?: IntervalNode;
+  /** Borrowed runtime diagnostics used to charge visited interval nodes during searches and
+   * maintenance. */
   #work: Diagnostics;
   constructor(work: Diagnostics) {
     this.#work = work;

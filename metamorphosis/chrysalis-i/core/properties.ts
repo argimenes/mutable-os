@@ -5,9 +5,12 @@
  * writer plans exceptional boundary changes before installing its text edit.
  *
  * Glossary
- * [Standoff Property](../../ontology/glossary.md#term-property), [Standoff anchor handle](../../ontology/glossary.md#term-anchor-handle)
- * [Endpoint affinity](../../ontology/glossary.md#term-affinity), [Augmented interval tree](../../ontology/glossary.md#term-interval-tree)
- * [Text splice](../../ontology/glossary.md#term-splice), [Unicode scalar](../../ontology/glossary.md#term-unicode-scalar)
+ * [Standoff Property](../../ontology/glossary.md#term-property) — A typed annotation recorded separately from its text.
+ * [Standoff anchor handle](../../ontology/glossary.md#term-anchor-handle) — A shared mutable endpoint owned by a Block’s anchor directory.
+ * [Endpoint affinity](../../ontology/glossary.md#term-affinity) — The side of a gap an endpoint follows when text is inserted exactly there.
+ * [Augmented interval tree](../../ontology/glossary.md#term-interval-tree) — An ordered tree of endpoint pairs, each with its matching Property IDs.
+ * [Text splice](../../ontology/glossary.md#term-splice) — One replacement described by its starting gap, the removed text and the inserted text.
+ * [Unicode scalar](../../ontology/glossary.md#term-unicode-scalar) — A Unicode code point other than a surrogate (U+D800–U+DFFF).
  */
 import type {
   AnnotationType,
@@ -24,10 +27,17 @@ import { projectMarkAcrossReplacement } from './ranges.ts';
 
 /** A live record retains its segment identity and admitted affinity policy across edits. */
 interface Entry {
+  /** Owner-local Property identity, stable across endpoint rebinding and history replay. */
   id: number;
+  /** Identity of this extent in the Block, distinct from its logical Property ID in restored data. */
   segment: number;
+  /** Admitted annotation type, retained so replacement and replay use the same endpoint inclusion
+   * rules. */
   policy: AnnotationType;
+  /** Shared anchor for the first Block-local scalar gap. Its left/right affinity follows the type's
+   * start policy. */
   start: Anchor;
+  /** Shared anchor for the exclusive end gap. Its affinity follows the type's end policy. */
   end: Anchor;
 }
 /** Resolve both block-local gaps now. The immutable result can outlive the handles. */
@@ -45,10 +55,16 @@ const sortByPropertyId = (marks: Mark[]) => marks.sort((a, b) => a.id - b.id);
 // Logical order and intersection maxima reference the same sparse gap handles.
 // Only irreversible referent changes need numerical pre/post images in history.
 export class Properties {
+  /** Live Property records keyed by owner-local ID within this Block. Retirement removes a record. */
   #records = new Map<number, Entry>();
+  /** Owned index interning endpoint handles shared by records and by the overlap tree. */
   #anchors: Anchors;
+  /** Derived overlap index maintained against the same live endpoint handles as the record table. */
   #intervals: Intervals;
+  /** Borrowed owner/runtime work totals charged when candidate records or query hits are visited. */
   #work: Work;
+  /** Borrowed fine-grained index and boundary diagnostics. Preparing a proposal can charge visits
+   * before installation. */
   #diag: Diagnostics;
   constructor(work: Work, diag: Diagnostics) {
     this.#anchors = new Anchors(diag);

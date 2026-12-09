@@ -3,9 +3,11 @@
  * exceptions that its cheaper suffix translation cannot represent.
  *
  * Glossary
- * [Standoff Property](../../ontology/glossary.md#term-property), [Endpoint affinity](../../ontology/glossary.md#term-affinity)
- * [Text gap](../../ontology/glossary.md#term-text-gap), [Unicode scalar](../../ontology/glossary.md#term-unicode-scalar)
- * [Text splice](../../ontology/glossary.md#term-splice)
+ * [Standoff Property](../../ontology/glossary.md#term-property) — A typed annotation recorded separately from its text.
+ * [Endpoint affinity](../../ontology/glossary.md#term-affinity) — The side of a gap an endpoint follows when text is inserted exactly there.
+ * [Text gap](../../ontology/glossary.md#term-text-gap) — A boundary between scalars, including the two ends of the text.
+ * [Unicode scalar](../../ontology/glossary.md#term-unicode-scalar) — A Unicode code point other than a surrogate (U+D800–U+DFFF).
+ * [Text splice](../../ontology/glossary.md#term-splice) — One replacement described by its starting gap, the removed text and the inserted text.
  */
 import type { AnnotationType, Mark } from '../sdk.ts';
 

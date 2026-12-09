@@ -3,23 +3,43 @@
  * after admission. Existing node and editor identities survive undo and redo.
  *
  * Glossary
- * [Relationship role](../../ontology/glossary.md#term-role), [Placement](../../ontology/glossary.md#term-placement)
- * [Structural assembly](../../ontology/glossary.md#term-assembly), [Document owner](../../ontology/glossary.md#term-owner)
- * [Admission](../../ontology/glossary.md#term-admission), [Publication](../../ontology/glossary.md#term-publication)
+ * [Relationship role](../../ontology/glossary.md#term-role) — The declaration governing one end of a named edge.
+ * [Placement](../../ontology/glossary.md#term-placement) — In the Chrysalis structural writer, a child membership at an index in a parent’s ordered role.
+ * [Structural assembly](../../ontology/glossary.md#term-assembly) — A plan that may create, place or retire Blocks together.
+ * [Document owner](../../ontology/glossary.md#term-owner) — The scope used to resolve local Block IDs and share a writer, revision and history among that Document’s text editors.
+ * [Admission](../../ontology/glossary.md#term-admission) — The boundary at which an owner checks a requested change or declaration against its current constraints.
+ * [Publication](../../ontology/glossary.md#term-publication) — The point at which consumers can observe an installed change.
  */
 import type { Assembly, Position, Role } from '../sdk.ts';
 import type { GraphNode } from './graph.ts';
 import type { RelationshipEdit } from './document.ts';
 
 /** A child’s position in an ordered parent role, indexed from zero after detachment. */
-type Slot = Position & { index: number };
+type Slot = Position & {
+  /** Zero-based position in the owning role sequence, retained so undo can restore sibling order. */
+  index: number;
+};
+
+interface MembershipTransition {
+  /** Original parent and sibling position. Absent when a newly placed node had no parent. */
+  from?: Slot;
+  /** Proposed parent and sibling position. Absence records detachment from the old role. */
+  to?: Slot;
+}
 /** Replaceable ownership state. The node itself is the stable history identity. */
 type Links = Pick<GraphNode, 'parent' | 'parentRole' | 'outgoing' | 'counts'>;
 /** The graph supplies owner-scoped lookup, creation of detached nodes, and reversible activation inside the writer transaction. */
 interface Store {
+  /** Resolve an existing active local ID in this assembly's owner; a missing or retired Block
+   * rejects admission. */
   getLiveBlock(id: string): GraphNode;
+  /** Validate a candidate and allocate its graph node without installing it into live membership. */
   createDetachedBlock(block: NonNullable<Assembly['create']>[number]): GraphNode;
+  /** Publish or withdraw the node from the live identity map during installation. Reactivation
+   * preserves previously bound editor identity. */
   setBlockActive(node: GraphNode, active: boolean): void;
+  /** Charge one failed structural delivery or failing failure callback to the shared runtime
+   * diagnostics. */
   countListenerFailure(): void;
 }
 
@@ -37,7 +57,7 @@ export function prepareOwnershipAssembly(
   const retired = new Set<GraphNode>();
   const before = new Map<GraphNode, Links>();
   const after = new Map<GraphNode, Links>();
-  const changes = new Map<GraphNode, { from?: Slot; to?: Slot }>();
+  const changes = new Map<GraphNode, MembershipTransition>();
   const resolveStagedOrLiveBlock = (id: string) => created.get(id) ?? store.getLiveBlock(id);
   const readStagedOrLiveLinks = (node: GraphNode) => after.get(node) ?? node;
   /** On first write retain the original references for undo. Stage fresh maps, sharing role arrays until a sequence actually changes. */
@@ -195,21 +215,21 @@ export function prepareOwnershipAssembly(
   }
   let forward = true;
   /** Install staged or original links and activate the matching set of created and retired nodes. Record replay direction for later notification. */
-  function installStagedOrPriorMemberships(next: boolean) {
-    forward = next;
-    for (const [node, links] of next ? after : before) {
+  function installMemberships(direction: 'forward' | 'reverse') {
+    forward = direction === 'forward';
+    for (const [node, links] of forward ? after : before) {
       Object.assign(node, links);
     }
     for (const node of created.values()) {
-      store.setBlockActive(node, next);
+      store.setBlockActive(node, forward);
     }
     for (const node of retired) {
-      store.setBlockActive(node, !next);
+      store.setBlockActive(node, !forward);
     }
   }
   return {
-    installMembershipChange: () => installStagedOrPriorMemberships(true),
-    restorePreviousMembership: () => installStagedOrPriorMemberships(false),
+    installMembershipChange: () => installMemberships('forward'),
+    restorePreviousMembership: () => installMemberships('reverse'),
     /** Stamp touched relationships, then notify active old and new parents in separate release and mount passes at this revision. */
     notifyRelationshipListeners(revision) {
       for (const node of after.keys()) {

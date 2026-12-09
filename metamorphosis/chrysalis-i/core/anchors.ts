@@ -10,9 +10,12 @@
  * to 11. Empty-text boundaries use the same encoding.
  *
  * Glossary
- * [Standoff anchor handle](../../ontology/glossary.md#term-anchor-handle), [Endpoint affinity](../../ontology/glossary.md#term-affinity)
- * [Text gap](../../ontology/glossary.md#term-text-gap), [Text coordinates](../../ontology/glossary.md#term-coordinates)
- * [Directory page](../../ontology/glossary.md#term-page), [Unicode scalar](../../ontology/glossary.md#term-unicode-scalar)
+ * [Standoff anchor handle](../../ontology/glossary.md#term-anchor-handle) — A shared mutable endpoint owned by a Block’s anchor directory.
+ * [Endpoint affinity](../../ontology/glossary.md#term-affinity) — The side of a gap an endpoint follows when text is inserted exactly there.
+ * [Text gap](../../ontology/glossary.md#term-text-gap) — A boundary between scalars, including the two ends of the text.
+ * [Text coordinates](../../ontology/glossary.md#term-coordinates) — The origin and unit used to interpret an index or gap in text.
+ * [Directory page](../../ontology/glossary.md#term-page) — Grouping of ordered endpoint handles that share one base.
+ * [Unicode scalar](../../ontology/glossary.md#term-unicode-scalar) — A Unicode code point other than a surrogate (U+D800–U+DFFF).
  */
 import type { Diagnostics } from '../sdk.ts';
 
@@ -27,16 +30,28 @@ const MERGE_BELOW = PAGE_CAPACITY / 4;
  * to the current page base. The sets identify start/end users independently
  * of the encoded left/right affinity. Final release unlinks the handle. */
 export interface Anchor {
+  /** Page whose base currently participates in this handle's key. Reassigned when pages split or
+   * merge; borrowers keep the same Anchor. */
   page: Page;
+  /** Distance in encoded-key units from page.base. Their sum encodes both the scalar gap and the
+   * endpoint's insertion affinity. */
   offset: number;
+  /** Property IDs currently borrowing this handle for a range start. The same handle can also have
+   * end users. */
   start: Set<number>;
+  /** Property IDs borrowing this handle for a range end. Final detachment from both sets makes the
+   * handle reclaimable. */
   end: Set<number>;
 }
 
 /** Nonempty directory pages are globally ordered. Within one page moving
  * base translates all keys, preserving intra-page offsets and identity. */
 interface Page {
+  /** Shared origin in encoded-key units. Moving a whole suffix page changes this origin once for
+   * all its handles. */
   base: number;
+  /** Distinct handles in ascending encoded-key order. A live page is nonempty and its last key
+   * precedes the next page's first. */
   items: Anchor[];
 }
 
@@ -68,7 +83,11 @@ function findFirstNonPrecedingIndex(length: number, precedes: (index: number) =>
  * consumed endpoints before requesting suffix movement, so the keys of
  * remaining handles stay distinct and ordered through forward and undo. */
 export class Anchors {
+  /** Ordered nonempty pages owned by this Block's anchor index. An empty directory has no live
+   * endpoints. */
   #pages: Page[] = [];
+  /** Borrowed runtime diagnostics for handle lifetime, search and relocation; shared with the
+   * writer. */
   #work: Diagnostics;
   constructor(work: Diagnostics) {
     this.#work = work;
