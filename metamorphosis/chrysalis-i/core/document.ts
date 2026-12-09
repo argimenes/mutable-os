@@ -700,9 +700,11 @@ export class DocumentWriter {
       this.#revision = revision;
       this.#work.transactions++;
     } catch (cause) {
-      this.#installationFault = new Error(
-        'Document installation failed; reopen from persisted content',
-        { cause },
+      // Application command admission propagates coded failures so a caller can
+      // distinguish a sealed owner from an ordinary, retryable target refusal.
+      this.#installationFault = Object.assign(
+        new Error('Document installation failed; reopen from persisted content', { cause }),
+        { code: 'installation-failed' },
       );
       throw this.#installationFault;
     }
