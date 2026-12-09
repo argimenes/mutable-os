@@ -15,7 +15,7 @@ import { once } from 'node:events';
 import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
 const pkg = fileURLToPath(new URL('../../', import.meta.url)),
-  evidence = fileURLToPath(
+  evidence = process.env.MUTABLE_EVIDENCE ?? fileURLToPath(
     new URL('../../../verification/emergence-ib/evidence/', import.meta.url),
   );
 const { chromium } = createRequire(path.join(pkg, '../../atlas-viewer/package.json'))(
@@ -24,7 +24,7 @@ const { chromium } = createRequire(path.join(pkg, '../../atlas-viewer/package.js
 const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'reading-'));
 await fs.mkdir(path.join(temp, '.mutable'));
 await fs.copyFile(
-  path.join(evidence, '../specimens/michelangelo-primary/native.ink'),
+  new URL('../../../verification/emergence-ib/specimens/michelangelo-primary/native.ink', import.meta.url),
   path.join(temp, 'Michelangelo · 1524.ink'),
 );
 const host = spawn(

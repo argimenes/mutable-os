@@ -1,4 +1,6 @@
 ---
+
+**Application hosting, I-B correction.** Both bundled and independently authored Applications exercise the public instance, command, presentation, source and recovery contracts. Their release gate includes substitution, withdrawal, real Cabinet switching and stale-state refusal. Human architectural acceptance remains outstanding. [Qualification](../verification/application-sovereignty/report.md)
 id: CHR-CAPABILITY-LEDGER
 model: TRANSITION
 status: initial-register

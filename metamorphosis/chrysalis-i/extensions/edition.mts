@@ -1,44 +1,79 @@
-/** Mount an ordinary Flint occurrence over its resource lease. Each independent view
+/** Mount a shared scholarly edition for any publishing application. Each independent view
  * registry shares the desktop rendering environment and owns its text/focus/ink handles.
  *
  * Glossary
  * [Occurrence](../../ontology/glossary.md#term-occurrence) — lifetime of one mounted editor and selection.
  */
-import { createViews } from '@metamorphosis/chrysalis-i1/html';
+import {
+  createViews,
+  type PresentationInspection,
+  type TextSurface,
+  type createRenderingEnvironments,
+} from '../html.ts';
+import type { Registry, Ref } from '../sdk.ts';
+import type { Resource } from '../application/public.mts';
+import { editionCapabilities, type EditionSource } from './edition-context.mts';
+export * from './edition-ports.mts';
 import { installFoundationViews } from '@metamorphosis/chrysalis-i1/foundation/html';
 import { installLegacyMediaViews } from '../media/legacy-providers.mjs';
 import { installScholarlyBlockViews } from '../media/scholarly.mjs';
-import { createInkEmphasis, installEditionInk } from './ink.mjs';
-import { entityTypes } from './mentions.mjs';
+import { createInkEmphasis, installEditionInk } from './edition-ink.mjs';
+import { entityTypes } from './edition-mentions.mjs';
 /** Expose only source-local selection, live semantic reads, navigation and presentation
  * emphasis to instruments. Physical pointer hit testing uses the editing occurrence's port. */
-export function mountFlintOccurrence(lease, scroll, context) {
+export interface EditionOptions {
+  /** Installed Document vocabulary. */
+  registry: Registry;
+  /** Frame scheduling environment shared by all presenters in one host. */
+  environment: ReturnType<typeof createRenderingEnvironments>;
+  /** Permit session-local entity targets in this unsavable demonstration. */
+  demo?: boolean;
+  /** Withhold the passage annotation capability from instrument borrowers. */
+  readOnly?: boolean;
+  /** Name presented by the optional document-summary capability. */
+  title?: string;
+}
+export interface MountedEdition {
+  /** Contracts offered by this source to independent applications. */
+  capabilities: ReadonlyMap<string, unknown>;
+  /** Release the projection, geometry and all derived capabilities. The caller still owns its lease. */
+  close(): void;
+  /** Last focused text Block for owner-authorised commands. */
+  activeTarget(): Ref | undefined;
+}
+/** Mount the edition into an application's own scrolling surface and issue its
+ * public cooperation contracts. Failed mount and close retire owned scopes. */
+export function mountEditionOccurrence(
+  lease: Resource,
+  scroll: HTMLElement,
+  context: EditionOptions,
+): MountedEdition {
   const ink = createInkEmphasis(),
-    surfaces = new Map(),
-    presentations = new Map(),
-    order = new Map(),
+    surfaces = new Map<string, TextSurface>(),
+    presentations = new Map<string, PresentationInspection>(),
+    order = new Map<string, number>(),
     pointer = Symbol(),
-    navigation = Symbol();
-  const view = {
+    lifetime = new AbortController();
+  let selected: TextSurface | undefined;
+  const view: EditionSource = {
     lease,
     scroll,
-    ink,
     surfaces,
-    presentations,
     order,
+    presentations,
+    signal: lifetime.signal,
+    selected: () => selected ?? surfaces.values().next().value,
     environment: context.environment,
-    demo: context.demo,
+    title: context.title ?? lease.key,
+    demonstration: !!context.demo,
+    authoring: !context.readOnly,
     resonance: false,
-    navigate(block, anchor, property) {
-      const s = surfaces.get(block);
-      if (!s) return;
-      s.element.scrollIntoView({ block: 'center' });
-      s.restore(anchor.start ?? anchor.at, anchor.end ?? anchor.at);
-      ink.request(navigation, [property]);
+    emphasise(owner, properties) {
+      ink.request(owner, properties ? [...properties] : []);
     },
   };
-  let previousPointer;
-  function explore(surface, gap) {
+  let previousPointer: string | undefined;
+  function explore(surface: TextSurface, gap: number | undefined) {
     if (gap === undefined) {
       previousPointer = undefined;
       ink.request(pointer);
@@ -66,15 +101,22 @@ export function mountFlintOccurrence(lease, scroll, context) {
     surface(s) {
       surfaces.set(s.editor.target.id, s);
       order.set(s.editor.target.id, order.size);
-      const on = (name, fn) => s.element.addEventListener(name, fn, { signal: s.signal });
+      function on<K extends keyof HTMLElementEventMap>(
+        name: K,
+        fn: (event: HTMLElementEventMap[K]) => void,
+      ) {
+        s.element.addEventListener(name, fn, { signal: s.signal });
+      }
       on('focus', () => {
-        view.activeSurface = s;
+        selected = s;
       });
       on('pointermove', (e) => {
         if (e.pointerType !== 'touch') explore(s, s.hit(e.clientX, e.clientY));
       });
       // A touchscreen releases pointer capture after each tap. Keep explicit inspection until the next tap or blur.
-      on('pointerleave', e => {if(e.pointerType!=='touch')explore(s,undefined);});
+      on('pointerleave', (e) => {
+        if (e.pointerType !== 'touch') explore(s, undefined);
+      });
       on('pointerup', (e) => {
         if (e.pointerType === 'touch')
           explore(s, s.hit(e.clientX, e.clientY) ?? s.selection()?.head);
@@ -90,6 +132,7 @@ export function mountFlintOccurrence(lease, scroll, context) {
       s.signal.addEventListener(
         'abort',
         () => {
+          if (selected === s) selected = undefined;
           surfaces.delete(id);
           presentations.delete(id);
         },
@@ -116,5 +159,16 @@ export function mountFlintOccurrence(lease, scroll, context) {
     surfaces.set(id, s);
     order.set(id, order.size);
   }
-  return Object.assign(view, { close: release });
+  const stop = lease.onClose(closeOccurrence);
+  function closeOccurrence() {
+    if (lifetime.signal.aborted) return;
+    lifetime.abort();
+    stop();
+    release();
+  }
+  return {
+    capabilities: editionCapabilities(view),
+    activeTarget: () => selected?.editor.target,
+    close: closeOccurrence,
+  };
 }

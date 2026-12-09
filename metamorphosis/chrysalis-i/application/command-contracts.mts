@@ -282,6 +282,13 @@ export interface DiscoveredCommand
     args: object;
   }[];
 }
+/** Action owned by one running Application. The resource writer independently admits edits. */
+export interface ApplicationOperation {
+  /** Check the current contextual authority just before dispatch. */
+  available?(): boolean;
+  /** Enter the registered operation and return the provider's synchronous or asynchronous result. */
+  run(): unknown;
+}
 /** Extension-facing catalogue of named actions that can be offered to an application user.
  * A definition checks arguments and prepares one primitive. A Resource checks the invoking
  * actor, target and version before routing that primitive to its writer or storage binding.
@@ -303,6 +310,15 @@ export interface DiscoveredCommand
  * }
  */
 export interface CommandRegistry {
+  /** Create an instance-local catalogue for lifecycle and UI actions. Resource mutation still uses Document dispatch. */
+  applicationScope(): {
+    /** Register one provider action and return its exact withdrawal. */
+    register(key: string, action: ApplicationOperation): () => void;
+    /** Resolve advisory applicability for input routing. */
+    available(key:string):boolean;
+    /** Recheck applicability and invoke within this instance only. */
+    execute(key:string):unknown;
+  };
   /** Install one executable definition and return its identity-specific withdrawal. A duplicate or invalid key fails. */
   register<A extends object>(definition: CommandDefinition<A>): () => void;
   /** Attach detached descriptive metadata from the named contributor to an existing key; return the withdrawal for this contribution. */

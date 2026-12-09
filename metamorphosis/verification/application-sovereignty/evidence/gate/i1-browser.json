@@ -1,0 +1,95 @@
+{
+  "chrome": "158.0.8127.108",
+  "oracle": "The marginal note crosses the fold.",
+  "after": {
+    "value": "The 1234567890123 crosses the fold.",
+    "other": "The 1234567890123 crosses the fold.",
+    "node": true
+  },
+  "highlighted": [
+    "1234567890123",
+    "1234567890123"
+  ],
+  "detached": true,
+  "restored": true,
+  "sameNode": true,
+  "deliveries": 240,
+  "textReads": 0,
+  "markReads": 0,
+  "firstMountMs": 1.6999999284744263,
+  "frameWait": 5.900000095367432,
+  "medianMs": 0,
+  "p95Ms": 0.10000002384185791,
+  "maxMs": 0.20000004768371582,
+  "highlightGroups": 0,
+  "stale": true,
+  "styledNative": {
+    "crossingFontStyles": true,
+    "legacyRange": "marginal note",
+    "clipboard": "marginal n",
+    "imeCommit": "The margi日本nal note crosses the fold.",
+    "undoRestored": true
+  },
+  "workload": [
+    {
+      "size": 1000,
+      "count": 8,
+      "clients": 1,
+      "readyFrameMs": 12,
+      "pacedFrameMedianMs": 16.5,
+      "pacedFrameMaxMs": 18.40000009536743,
+      "medianMs": 0.10000002384185791,
+      "p95Ms": 0.20000004768371582,
+      "maxMs": 0.20000004768371582,
+      "segmentVisits": 0,
+      "deliveries": 100,
+      "fullTextReads": 0,
+      "fullMarkReads": 0
+    },
+    {
+      "size": 1000,
+      "count": 8,
+      "clients": 2,
+      "readyFrameMs": 16.600000023841858,
+      "pacedFrameMedianMs": 16.600000023841858,
+      "pacedFrameMaxMs": 18.699999928474426,
+      "medianMs": 0.20000004768371582,
+      "p95Ms": 0.30000007152557373,
+      "maxMs": 0.30000007152557373,
+      "segmentVisits": 0,
+      "deliveries": 200,
+      "fullTextReads": 0,
+      "fullMarkReads": 0
+    },
+    {
+      "size": 10000,
+      "count": 64,
+      "clients": 1,
+      "readyFrameMs": 14.5,
+      "pacedFrameMedianMs": 15.600000023841858,
+      "pacedFrameMaxMs": 18.5,
+      "medianMs": 0.6999999284744263,
+      "p95Ms": 0.7999999523162842,
+      "maxMs": 1,
+      "segmentVisits": 0,
+      "deliveries": 100,
+      "fullTextReads": 0,
+      "fullMarkReads": 0
+    },
+    {
+      "size": 10000,
+      "count": 64,
+      "clients": 2,
+      "readyFrameMs": 18.600000023841858,
+      "pacedFrameMedianMs": 16.600000023841858,
+      "pacedFrameMaxMs": 18.200000047683716,
+      "medianMs": 1.2999999523162842,
+      "p95Ms": 1.600000023841858,
+      "maxMs": 2.899999976158142,
+      "segmentVisits": 0,
+      "deliveries": 200,
+      "fullTextReads": 0,
+      "fullMarkReads": 0
+    }
+  ]
+}

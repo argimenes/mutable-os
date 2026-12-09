@@ -1,5 +1,7 @@
 # Runtime entities and behavioural contracts
 
+**Application host and resource presentation.** A definition has a registration lifetime. Each running instance has its own cancellation scope and optional primary Window. A lease and mounted Occurrence have independent release boundaries. The host owns focus, publication and arrangement identity. The provider owns the internal state of its instances. [Responsibility map and failure boundaries](../verification/application-sovereignty/architecture.md)
+
 **L1–L5 · TRANSITION.** These definitions refine the existing architectural IDs. APPSESSION, SURFACE, INPUTCTX, CMD, NOTICE and REF name roles newly formalised here. A role need not acquire an independently allocated service, persistent identity or class. Cardinalities and assumptions belong to the [relationship catalogue](runtime-relationships.md). The [trace index](../verification/runtime-traces.md) ties contracts to witnesses and falsifying cases.
 
 | Entity, level, category and parent | Identity, state, ownership and lifetime | Contract, constraints and failure |

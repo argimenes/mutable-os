@@ -63,8 +63,8 @@ export interface StorageProvider {
  * writer determines which Blocks participate. The lease rechecks a grant on each one. */
 export interface LeasedStandoff extends Pick<StandoffAuthority, 'property' | 'properties' | 'headers' | 'segment' | 'query'> {
   /** Submit a detached semantic candidate against this live load at the stated revision.
-   * Closing the lease during any target grant refuses the complete command. */
-  dispatch(command: SemanticCommand, revision: number): ReturnType<StandoffAuthority['dispatch']>;
+   * Expiry of the lease or optional borrowing interaction during a target grant refuses the complete command. */
+  dispatch(command: SemanticCommand, revision: number, lifetime?:AbortSignal): ReturnType<StandoffAuthority['dispatch']>;
 }
 /** One client lease on a resident Document. Sibling leases share writer and
  * history. Keep epoch and revision together for invocation. close expires this

@@ -1,0 +1,66 @@
+(node:768) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:769) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ a registered class provider retains its private receiver and a detached declaration (2.809291ms)
+  TypeError [Error]: definition.start is not a function
+      at startApplication (file:///Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/desktop/host.mts:323:41)
+      at Object.launch (file:///Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/desktop/host.mts:174:12)
+      at TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/test/sovereignty-lifecycle-review.test.mjs:469:25)
+      at Test.runInAsyncScope (node:async_hooks:211:14)
+      at Test.run (node:internal/test_runner/test:934:25)
+      at Test.start (node:internal/test_runner/test:833:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+
+✖ cold restoration cannot replay an in-memory-only launch argument (0.73325ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/test/sovereignty-lifecycle-review.test.mjs:500:10)
+      at async Test.run (node:internal/test_runner/test:935:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:633:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual'
+  }
+
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 169.796125
+
+✖ failing tests:
+
+test at test/sovereignty-lifecycle-review.test.mjs:447:1
+✖ a registered class provider retains its private receiver and a detached declaration (2.809291ms)
+  TypeError [Error]: definition.start is not a function
+      at startApplication (file:///Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/desktop/host.mts:323:41)
+      at Object.launch (file:///Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/desktop/host.mts:174:12)
+      at TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/test/sovereignty-lifecycle-review.test.mjs:469:25)
+      at Test.runInAsyncScope (node:async_hooks:211:14)
+      at Test.run (node:internal/test_runner/test:934:25)
+      at Test.start (node:internal/test_runner/test:833:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+
+test at test/sovereignty-lifecycle-review.test.mjs:476:1
+✖ cold restoration cannot replay an in-memory-only launch argument (0.73325ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/test/sovereignty-lifecycle-review.test.mjs:500:10)
+      at async Test.run (node:internal/test_runner/test:935:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:633:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual'
+  }

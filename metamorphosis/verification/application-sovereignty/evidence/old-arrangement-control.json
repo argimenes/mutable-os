@@ -1,0 +1,16 @@
+{
+  "pages": [
+    {
+      "exceptions": []
+    }
+  ],
+  "controls": [
+    {
+      "legacyVisible": [
+        "Listed.ink"
+      ],
+      "canonicalRoutes": 2
+    }
+  ],
+  "browser": "158.0.8127.108"
+}

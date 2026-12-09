@@ -1,0 +1,86 @@
+(node:98085) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:98088) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ an expired instance cannot close a new occupant of its restored identity (1.127ms)
+✔ an unavailable provider keeps its saved identity against a fresh launch (1.105584ms)
+✔ a registration release handle only withdraws the registration that issued it (1.120083ms)
+✔ withdrawal and close ask a dependent with pending work before any release (0.338958ms)
+✔ failed starter publication preserves the previous source and its pinned peer (0.6645ms)
+✔ a focused gesture wins over a source action with a different command key (0.377583ms)
+✔ source replacement expires borrowed authority while preserving an unsaved independent draft (0.327917ms)
+✔ restoring presentation depth preserves the borrower and the independent contextual source (0.35625ms)
+✔ optional source inspection expires the exact publication borrowed by an independent participant (0.569334ms)
+✔ changing the caller-owned Map cannot mutate an already published generation (0.404ms)
+✔ edits admitted during Workspace publication retain dirty state and their guarded instance (0.238916ms)
+✖ failed provider migrations and detached snapshot consumers cannot mutate dormant records (0.913458ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      {
+        definition: 'review/future@1',
+        id: 'future-state',
+  +     routes: [],
+  -     routes: [
+  -       'claim'
+  -     ],
+        state: {
+  +       text: 'changed in a detached export',
+  -       text: 'unsaved private annotations',
+          version: 20
+        }
+      }
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/test/sovereignty-lifecycle-review.test.mjs:418:10)
+      at async Test.run (node:internal/test_runner/test:935:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:633:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { id: 'future-state', definition: 'review/future@1', state: [Object], routes: [] } ],
+    expected: [ { id: 'future-state', definition: 'review/future@1', state: [Object], routes: [Array] } ],
+    operator: 'deepStrictEqual'
+  }
+
+ℹ tests 12
+ℹ suites 0
+ℹ pass 11
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 189.089333
+
+✖ failing tests:
+
+test at test/sovereignty-lifecycle-review.test.mjs:406:1
+✖ failed provider migrations and detached snapshot consumers cannot mutate dormant records (0.913458ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      {
+        definition: 'review/future@1',
+        id: 'future-state',
+  +     routes: [],
+  -     routes: [
+  -       'claim'
+  -     ],
+        state: {
+  +       text: 'changed in a detached export',
+  -       text: 'unsaved private annotations',
+          version: 20
+        }
+      }
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/test/sovereignty-lifecycle-review.test.mjs:418:10)
+      at async Test.run (node:internal/test_runner/test:935:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:633:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { id: 'future-state', definition: 'review/future@1', state: [Object], routes: [] } ],
+    expected: [ { id: 'future-state', definition: 'review/future@1', state: [Object], routes: [Array] } ],
+    operator: 'deepStrictEqual'
+  }

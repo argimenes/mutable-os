@@ -1,4 +1,6 @@
 ---
+
+**Current Emergence gate, 10 December 2026.** The architect returned I-B for the Application Sovereignty correction. I-C is suspended pending human acceptance of the corrected host, independent Applications and qualification evidence. [Review package](../../verification/application-sovereignty/report.md)
 id: CHR-I-J
 model: TO-BE
 status: authoritative-roadmap

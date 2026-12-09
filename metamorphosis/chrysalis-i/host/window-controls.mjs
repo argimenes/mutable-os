@@ -10,7 +10,12 @@
  * [Modal choice](../../ontology/glossary.md#term-modal-choice) — value of the button that closed the native dialog.
  */
 /** Mount a native modal form. Resolve with the chosen button value and trimmed text on
- * close, then remove the dialog. */
+ * close, then remove the dialog.
+ * @param {string} label
+ * @param {string[]} choices
+ * @param {string} [initial]
+ * @returns {Promise<{choice:string,value:string}>} The selected action and trimmed field.
+ */
 export function dialog(label, choices, initial) {
   const dialogElement = document.createElement('dialog');
   const form = document.createElement('form');

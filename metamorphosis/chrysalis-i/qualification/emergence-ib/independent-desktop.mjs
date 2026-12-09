@@ -19,7 +19,7 @@ import os from 'node:os';
 
 const repo = fileURLToPath(new URL('../../../../', import.meta.url));
 const pkg = path.join(repo,'metamorphosis/chrysalis-i');
-const evidence = path.join(repo,'metamorphosis/verification/emergence-ib/evidence');
+const evidence = process.env.MUTABLE_EVIDENCE ?? path.join(repo,'metamorphosis/verification/emergence-ib/evidence');
 const sources = path.join(repo,'metamorphosis/verification/emergence-ia/specimens');
 const {chromium} = createRequire(path.join(repo,'atlas-viewer/package.json'))('playwright-core');
 const temp = await fs.mkdtemp(path.join(os.tmpdir(),'independent-desktop-'));

@@ -15,15 +15,19 @@ export function createWindowManager(desk) {
       body = el('div', 'pane-body'),
       resize = el('div', 'resize'),
       image = el('img');
-    image.src = '/' + icon + '.png';
+    if (icon) image.src = '/' + icon + '.png';
+    else image.hidden = true;
     image.alt = '';
     const label = el('strong', '', title),
       w = {
         element,
+        /** Closure request supplied by the owning host after the frame is mounted. */
+        onClose: /** @type {(() => void) | undefined} */ (undefined),
         body,
         bounds: () => ({ ...bounds }),
         label,
         setDepth(z) {
+          front = Math.max(front, z);
           bounds = { ...bounds, z };
           styleBounds(element, bounds);
         },
@@ -55,21 +59,9 @@ export function createWindowManager(desk) {
     gesture(bar, element, () => bounds, setBounds, false);
     gesture(resize, element, () => bounds, setBounds, true);
     element.addEventListener('pointerdown', () => w.activate(), true);
+    element.addEventListener('focusin', () => w.activate());
     styleBounds(element, bounds);
-    w.activate();
     return w;
   }
-  /** Reapply saved front-to-back order after all actors have mounted. This sets
-   * presentation depth only; activating each pane would replace its source tools. */
-  function restoreStack(records) {
-    const sorted = records
-      .filter((r) => Number.isFinite(r.depth))
-      .sort((a, b) => a.depth - b.depth);
-    for (const { window: w } of sorted) {
-      w.setDepth(++front);
-      w.element.dataset.active = 'false';
-    }
-    if (sorted.length) sorted.at(-1).window.element.dataset.active = 'true';
-  }
-  return { mount, restoreStack };
+  return { mount };
 }

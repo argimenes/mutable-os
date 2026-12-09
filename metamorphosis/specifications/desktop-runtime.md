@@ -1,5 +1,9 @@
 # Desktop, Window and application runtime
 
+## Current I-B hosting contract
+
+The Desktop hosts registered Application instances. A provider may request a Window and may lease any number of resources. The I2 presentation registry continues to manage resource sessions and Occurrences. First-party and independent Applications use the same command scope, input gateway, contextual publication, persistence and closure interfaces. The host treats each provider's saved state as opaque. Its recovery obligation extends to canonical Workspace routes absent from an older arrangement. [Responsibilities and lifetimes](../verification/application-sovereignty/architecture.md) · [Type definitions](../chrysalis-i/desktop/contracts.mts) · [Architectural gate](../verification/application-sovereignty/report.md)
+
 **SHELL → WIN / APP / HOST · L1–L5.** Desktop controls can reveal two presentations of one resource. The shell decides where an interaction may take place. The host admits a resource and a representation. The resource's own authority decides what the accepted operation changes. [Formal passports](../ontology/runtime-passports.md) · [UX anatomy](../atlas/desktop-anatomy.md)
 
 <a id="shell"></a>

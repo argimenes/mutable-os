@@ -1,4 +1,6 @@
 # PROJECT METAMORPHOSIS
+
+Application construction is governed by the [Application Sovereignty principle](application-sovereignty.md).
 ## Comprehensive Architectural Review — Extension-First Construction
 
 ### 1. Authorisation and purpose

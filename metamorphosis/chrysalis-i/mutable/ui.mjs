@@ -2,6 +2,13 @@
  * Glossary
  * [Occurrence](../../ontology/glossary.md#term-occurrence) — one mounted presentation.
  */
+/** Create the requested standard DOM element with an optional CSS class and label.
+ * @template {keyof HTMLElementTagNameMap} K
+ * @param {K} tag
+ * @param {string} [cls]
+ * @param {string} [text]
+ * @returns {HTMLElementTagNameMap[K]}
+ */
 export function el(tag, cls, text) {
   const n = document.createElement(tag);
   if (cls) n.className = cls;

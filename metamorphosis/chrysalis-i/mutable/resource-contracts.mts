@@ -1,0 +1,172 @@
+/** Declare the browser resource client's Cabinet and lease boundaries. Transport choices are
+ * opaque grants. Acquisition owns one registered Document session even for a headless client.
+ *
+ * Glossary
+ * [Cabinet](../../ontology/glossary.md#concept-cabinet) — selected directory granting access to native files.
+ * [Lease](../../ontology/glossary.md#term-lease) — access to one shared writer during a client's lifetime.
+ */
+import type {
+  ApplicationSession,
+  createResolver,
+  Resource,
+  StorageProvider,
+  WindowRecord,
+  Workspace,
+} from '@metamorphosis/chrysalis-i1/application';
+import type { Ref } from '../sdk.ts';
+import type { Arrangement } from '@metamorphosis/chrysalis-i1/desktop';
+import type { mediaServices } from '@metamorphosis/chrysalis-i1/media';
+
+export type ChoiceKind = 'cabinet' | 'folder' | 'create' | 'external';
+export type CabinetMode = 'open' | 'initialise' | 'create';
+interface Choice {
+  /** Opaque command-line or native picker grant. */ id: string;
+  /** Requested filesystem operation family. */ kind: ChoiceKind;
+  /** Human-readable filename. */ name: string;
+}
+interface RootGrant {
+  /** Revocable authority for this activation only. */ id: string;
+  /** Repeatable selection used on a later launch. */ choice: string;
+  /** Directory label. */ name: string;
+}
+export interface SelectedFile {
+  /** Original user-authorised selection, when obtained externally. */ choice?: string;
+  /** Authority relinquished after conversion or final Adoption. */ source: string;
+  /** Selected filename. */ name: string;
+  /** Original text interpreted before granting edit access. */ text: string;
+  /** Observed file generation. */ token: string;
+}
+export interface CabinetEntry {
+  /** Cabinet-local filename without parent components. */ name: string;
+  /** Directory entries can be expanded. */ kind: string;
+}
+interface CabinetReplies {
+  /** Available authorised selections. */ choices: Choice[];
+  /** Single picker grant. */ pick: string;
+  /** Newly verified Cabinet activation. */ activate: RootGrant;
+  /** Release acknowledgement. */ 'release-root': unknown;
+  /** Release acknowledgement. */ 'release-source': unknown;
+  /** Borrowed contents of an external selection. */ external: SelectedFile;
+  /** Borrowed contents of a Cabinet file. */ inspect: SelectedFile;
+  /** Result of a native reveal request. */ reveal: unknown;
+  /** Successful exclusive publication. */ adopt: unknown;
+  /** Immediate children of one folder. */ list: CabinetEntry[];
+}
+export interface CabinetTransport {
+  /** Send an ordinary Cabinet operation and receive its operation-specific reply. */ call<
+    K extends keyof CabinetReplies,
+  >(
+    op: K,
+    body?: Record<string, unknown>,
+  ): Promise<CabinetReplies[K]>;
+  /** Bind conditional reads and replacements to one root and namespace. */ storage(
+    root: string,
+    system?: boolean,
+  ): StorageProvider;
+}
+export interface PreparedCabinet extends RootGrant {
+  /** Authoritative Workspace routes, loaded before publishing an incoming Cabinet. */ workspace: Workspace;
+  /** Access to application-independent arrangement storage. */ system: StorageProvider;
+  /** Native resource authority for this activation. */ resolver: ReturnType<typeof createResolver>;
+  /** Open-time visual fidelity notices keyed by relative filename. */ fidelity: Map<
+    string,
+    string
+  >;
+  /** Untrusted arrangement bytes parsed by the migration or host boundary. */ layout?: unknown;
+  /** Token last acknowledged for the Desktop arrangement. */ token: string | null;
+  /** Serialises explicit Workspace publication. */ queue: Promise<void>;
+}
+export interface SessionSeed {
+  /** Provider-chosen display name. */ name: string;
+  /** In-memory resolver binding. */ key: string;
+  /** Initial editable text. */ text: string;
+  /** Provider's explanation of this temporary binding. */ notice: string;
+}
+export interface Draft {
+  /** Resource identity for reuse during one session. */ identity: string;
+  /** Number of currently acquiring or live client leases. */ count: number;
+  /** In-memory binding. */ key: string;
+  /** Human-readable title. */ name: string;
+  /** Explanation of local-only persistence or conversion. */ fidelity: string;
+  /** External selection authority, absent for temporary provider seeds. */ source?: string;
+  /** Prevent concurrent Adoption of an external selection. */ busy?: boolean;
+  /** Resident resource authority for this draft only. */ resolver: ReturnType<
+    typeof createResolver
+  >;
+}
+export interface ResourceClient {
+  /** ID of the Application that acquired this lease. */ owner: string;
+  /** Resource session that can mount zero or more presentations. */ session: ApplicationSession<HTMLElement>;
+  /** Revocable resource authority. */ lease: Resource;
+  /** Persistence status of an in-memory working copy. Its resolver and external file grant stay private. */ draft?: {
+    /** True when exclusive publication into a Cabinet is available. */ readonly adoptable: boolean;
+  };
+  /** Optional canonical Workspace route ID. */ route?: string;
+  /** Relative key of the Cabinet file, absent for external resources. */ key?: string;
+  /** Current title. */ name: string;
+  /** Media fidelity notice for this resource. */ fidelity?: string;
+  /** Close this client once, optionally retaining its canonical route for restoration. */ release(
+    keepRoute?: boolean,
+  ): void;
+}
+export interface ResourceRequest {
+  /** Join an existing resource without revealing its resolver. */ duplicate?: ResourceClient;
+  /** Open an independent session-only working image. */ seed?: SessionSeed;
+  /** Selected external file authority. */ external?: string;
+  /** Open a previously saved Workspace route. */ route?: string;
+  /** Create this relative binding if it does not exist. */ create?: boolean;
+  /** Cabinet-relative filename. */ key?: string;
+}
+export interface ResourceAcquisition {
+  /** Application instance owning the new lease. */ owner: string;
+  /** Definition retained in the canonical Workspace. */ definition: string;
+  /** How to acquire the Document. */ request: ResourceRequest;
+  /** Owner cancellation, rechecked after asynchronous acquisition. */ signal: AbortSignal;
+  /** Mount one occurrence on demand and return its release. */ present(
+    resource: Resource,
+    ref: Ref,
+    element: HTMLElement,
+  ): () => void;
+}
+export interface ResourceService {
+  /** Cabinet grant transport. */ transport: CabinetTransport;
+  /** Installed media vocabulary and command descriptors. */ media: ReturnType<
+    typeof mediaServices
+  >;
+  /** Cabinet selected for file acquisition. */ readonly current: PreparedCabinet | undefined;
+  /** True during explicit Save or Adoption. */ readonly busy: boolean;
+  /** Verify a proposed duplication target belongs to this service and is live. */ isClient(
+    value: unknown,
+  ): value is ResourceClient;
+  /** Acquire and pin one client. */ acquire(options: ResourceAcquisition): Promise<ResourceClient>;
+  /** Whether closing this group would discard a dirty writer. */ wouldDiscard(
+    client: ResourceClient,
+    closing: ReadonlySet<string>,
+  ): boolean;
+  /** Save one native binding. */ save(client: ResourceClient): Promise<void>;
+  /** Publish a new verified binding for an external working copy. */ adopt(
+    client: ResourceClient,
+    key: string,
+    chooseAsset: (locator: string) => Promise<string>,
+  ): Promise<void>;
+  /** Verify a root and read incoming generations. */ prepare(
+    choice: string,
+    mode: CabinetMode,
+    name?: string,
+  ): Promise<PreparedCabinet>;
+  /** Revoke the prepared or previously active root. */ release(
+    cabinet?: PreparedCabinet,
+  ): Promise<void>;
+  /** Activate a previously prepared Cabinet. */ use(cabinet?: PreparedCabinet): void;
+  /** Serialise explicit publication, preserving the canonical Workspace first. */ saveArrangement(
+    capture: () => Arrangement,
+  ): Promise<void>;
+  /** Enumerate a single directory. */ list(key?: string): Promise<CabinetEntry[]>;
+}
+export interface ResolvedModel {
+  /** Cabinet-relative file or draft-specific binding. */ key?: string;
+  /** Live external or temporary working image. */ draft?: Draft;
+  /** Authorisation to create an unbound native file or temporary image. */ create?: boolean;
+  /** Optional text for a newly created temporary image. */ text?: string;
+  /** Verified canonical Workspace reference. */ route?: WindowRecord;
+}

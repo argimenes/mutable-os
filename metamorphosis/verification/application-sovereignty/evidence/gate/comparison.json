@@ -1,0 +1,39 @@
+{
+  "matchedI1dRows": 40,
+  "timings": {
+    "foundational": {
+      "denseMicroseconds": {
+        "control": 8.439834000000019,
+        "candidate": 9.077499999999986
+      },
+      "dispatchMillisecondsPerBatch": {
+        "editor": {
+          "control": 2.020916500000027,
+          "candidate": 2.031938000000025
+        },
+        "resource": {
+          "control": 1.961208499999998,
+          "candidate": 1.9641459999999995
+        }
+      }
+    },
+    "previous": {
+      "denseMicroseconds": {
+        "control": 8.952416000000085,
+        "candidate": 9.11116600000014
+      },
+      "dispatchMillisecondsPerBatch": {
+        "editor": {
+          "control": 2.119270499999999,
+          "candidate": 2.1114584999999977
+        },
+        "resource": {
+          "control": 2.047499999999985,
+          "candidate": 2.0412709999999947
+        }
+      }
+    }
+  },
+  "flintSyncMs": 7.600000023841858,
+  "flintFrameMs": 22.899999976158142
+}

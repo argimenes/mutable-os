@@ -28,3 +28,5 @@ node test/geometry-browser.mjs > "$output/geometry-oracle.json"
 I5C_SCREENSHOT="$output/laboratory.png" node test/i5c-browser.mjs > "$output/laboratory.json"
 CHRYSALIS_I5C_ENABLED=0 CHRYSALIS_EVIDENCE="$output/feature-off" node test/i2-browser.mjs > "$output/feature-off-i2.log"
 CHRYSALIS_I5C_ENABLED=0 node test/i2-browser.mjs --interactions > "$output/feature-off-i4.log"
+# Current Desktop milestones must also pass live extension, contraction and recovery.
+sh qualification/sovereignty/qualify.sh "$output/sovereignty"

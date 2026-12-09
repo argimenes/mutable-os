@@ -6,6 +6,7 @@ The implementation terminology and operation verbs below govern current source. 
 
 | Term | Kind | Working definition and collision to avoid |
 |---|---|---|
+| <a id="concept-application"></a>Application | Runtime participant | A definition registers a starter. Each running instance owns its own lifetime, optional Window, operations and private state. Resources and their presentations have separate identities and may be shared by several instances. |
 | <a id="concept-document"></a>Document | Composite resource | Identifiable authored content with a live revision, bindings and views. A filename locates a saved representation. A tab hosts a working presentation. |
 | <a id="concept-block"></a>Block | Primitive authored unit | Compositional unit encapsulating content, intrinsic behaviour and presentation, with shared infrastructure available through contracts. “Block” in older code can also mean a mounted imperative object. |
 | <a id="concept-container"></a>Container | Role | A Block or arrangement that holds members under stated ownership rules. Membership alone does not imply deletion rights. |

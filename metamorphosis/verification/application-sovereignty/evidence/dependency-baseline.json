@@ -1,0 +1,15 @@
+{
+  "baseline": "f02886b3",
+  "examined": "mutable/app.mjs",
+  "violationCount": 94,
+  "examples": [
+    "mutable/app.mjs:93 dispatches by concrete Application: Cardex",
+    "mutable/app.mjs:95 dispatches by concrete Application: Minimap",
+    "mutable/app.mjs:98 dispatches by concrete Application: Scry",
+    "mutable/app.mjs:104 dispatches by concrete Application: Cardex",
+    "mutable/app.mjs:104 dispatches by concrete Application: Scry",
+    "mutable/app.mjs:111 dispatches by concrete Application: Cardex",
+    "mutable/app.mjs:123 dispatches by concrete Application: LER",
+    "mutable/app.mjs:124 dispatches by concrete Application: Minimap"
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "name": "@metamorphosis/chrysalis-i1",
-  "description": "Chrysalis trial runtime, extension SDK and local desktop. Glossary. [Entry point](../ontology/glossary.md#term-entry-point) \u2014 supported package import path. [Foundation](../ontology/glossary.md#term-foundation) \u2014 built-in Block vocabulary. [Topology](../ontology/glossary.md#term-topology) \u2014 composite Block and navigation providers. [I2](../ontology/glossary.md#term-i2) \u2014 local desktop host. [I3](../ontology/glossary.md#term-i3) \u2014 topology laboratory. [I4](../ontology/glossary.md#term-i4) \u2014 scoped interaction laboratory.",
+  "description": "Chrysalis trial runtime, extension SDK and local desktop. Glossary. [Entry point](../ontology/glossary.md#term-entry-point) — supported package import path. [Foundation](../ontology/glossary.md#term-foundation) — built-in Block vocabulary. [Topology](../ontology/glossary.md#term-topology) — composite Block and navigation providers. [I2](../ontology/glossary.md#term-i2) — local desktop host. [I3](../ontology/glossary.md#term-i3) — topology laboratory. [I4](../ontology/glossary.md#term-i4) — scoped interaction laboratory.",
   "private": true,
   "type": "module",
   "imports": {
@@ -11,6 +11,11 @@
     "./foundation": "./extensions/foundation.ts",
     "./html": "./html.ts",
     "./foundation/html": "./extensions/foundation-html.ts",
+    "./desktop": "./desktop/host.mts",
+    "./desktop/browser": "./mutable/shell.mjs",
+    "./edition": "./extensions/edition.mts",
+    "./instruments": "./mutable/providers/instruments.mts",
+    "./desktop/resources": "./mutable/resources.mjs",
     "./application": "./application/index.mjs",
     "./cabinet": "./host/cabinet.mjs",
     "./media": "./media/convert.mjs",
@@ -31,6 +36,7 @@
     "test:browser": "npm run build && node test/browser.mjs",
     "build:i2": "node host/build.mjs",
     "start:i2": "npm run build:i2 && node host/server.mjs",
+    "test:mutable": "sh qualification/sovereignty/qualify.sh",
     "test:i3:browser": "npm run build:i2 && node test/i2-browser.mjs --topology",
     "test:i2:browser": "npm run build:i2 && node test/i2-browser.mjs",
     "test:i4:browser": "npm run build:i2 && node test/i2-browser.mjs --interactions",
@@ -45,6 +51,7 @@
     "solid-js": "^1.9.20"
   },
   "devDependencies": {
-    "jsdom": "^25.0.1"
+    "jsdom": "^25.0.1",
+    "typescript": "5.9.3"
   }
 }

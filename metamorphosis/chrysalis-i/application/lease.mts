@@ -190,11 +190,12 @@ export function createResidentLease(
       requireLiveLease();
       return resident.authority.semantics.query(block, detached);
     },
-    dispatch(command, revision) {
+    dispatch(command, revision, lifetime) {
       requireLiveLease();
+      lifetime?.throwIfAborted();
       const detached = structuredClone(command);
       requireLiveLease();
-      return dispatchLeasedStandoff(detached, revision);
+      return dispatchLeasedStandoff(detached, revision, () => lifetime?.throwIfAborted());
     },
   });
 

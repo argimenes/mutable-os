@@ -6,17 +6,13 @@
  * [Occurrence](../../ontology/glossary.md#term-occurrence) — source pane owning input and previews.
  * [Text gap](../../ontology/glossary.md#term-text-gap) — scalar position inside a specific Block.
  */
-import {
-  captureInvocation,
-  lookupRegistry,
-  inputGateway,
-} from '@metamorphosis/chrysalis-i1/application';
+import { lookupRegistry, inputGateway } from '@metamorphosis/chrysalis-i1/application';
 import { mountAnnotationMinimap } from '@metamorphosis/chrysalis-i1/instruments/minimap';
 import { action, el, input, latestQuery, report } from './ui.mjs';
-import { observeMentions, entityTypes } from './mentions.mjs';
-import { editionProperties } from '../media/vocabulary.mjs';
 /** Resolve current positions only on expansion/navigation. One enrichment request handles
- * the distinct referenced identifiers. Changes to unrelated knowledge do no work here. */
+ * the distinct referenced identifiers. Changes to unrelated knowledge do no work here.
+ * @param {HTMLElement} panel @param {import('@metamorphosis/chrysalis-i1/edition').MentionSource} view
+ * @param {import('./knowledge-contracts.mts').KnowledgeReader} knowledge @param {AbortSignal} signal */
 export function mountLER(panel, view, knowledge, signal) {
   const filter = input('Filter entities'),
     sort = el('select'),
@@ -36,11 +32,11 @@ export function mountLER(panel, view, knowledge, signal) {
     lookup = latestQuery(signal);
   let names = new Map();
   // Only expanded rows own snippet subscriptions. A pure shift never changes the displayed text.
-  let snippetReleases = [];
-  const index = observeMentions(view, refresh);
+  let excerpts = new AbortController();
+  const groups = view.observe(refresh, signal);
   function refresh() {
     lookup(
-      (s) => knowledge.resolve(index.groups.keys(), s),
+      (s) => knowledge.resolve(groups.keys(), s),
       (values) => {
         names = values;
         paint();
@@ -48,12 +44,12 @@ export function mountLER(panel, view, knowledge, signal) {
     );
   }
   function paint() {
-    view.ink.request(owner);
-    for (const release of snippetReleases) release();
-    snippetReleases = [];
+    view.emphasise(owner);
+    excerpts.abort();
+    excerpts = new AbortController();
     const openBlocks = new Map();
     list.replaceChildren();
-    let rows = [...index.groups].map(([id, props]) => ({
+    let rows = [...groups].map(([id, props]) => ({
       id,
       props,
       name: names.get(id)?.name ?? id,
@@ -77,8 +73,8 @@ export function mountLER(panel, view, knowledge, signal) {
         );
       group.append(toggle);
       toggle.setAttribute('aria-expanded', expanded.has(r.id));
-      group.onpointerenter = () => view.ink.request(owner, r.props.keys());
-      group.onpointerleave = () => view.ink.request(owner);
+      group.onpointerenter = () => view.emphasise(owner, r.props.keys());
+      group.onpointerleave = () => view.emphasise(owner);
       toggle.onfocus = group.onpointerenter;
       toggle.onblur = group.onpointerleave;
       if (expanded.has(r.id)) {
@@ -97,115 +93,51 @@ export function mountLER(panel, view, knowledge, signal) {
               .join(' · ') || 'Unresolved or untyped in this fixture',
           ),
         );
-        const hits = [...r.props.values()]
-          .flat()
-          .map((id) => view.lease.semantics.segment(id))
-          .filter(Boolean);
-        hits.sort(
-          (a, b) =>
-            view.order.get(a.segment.block) - view.order.get(b.segment.block) ||
-            (a.segment.anchor.start ?? a.segment.anchor.at) -
-              (b.segment.anchor.start ?? b.segment.anchor.at),
-        );
-        for (const hit of hits) {
-          const { segment } = hit,
-            s = view.surfaces.get(segment.block);
-          if (!s) continue;
-          const a = segment.anchor;
-          const label = a.kind === 'range' ? s.editor.readRange(a.start, a.end) : 'Point';
-          const mention = action(
-            label || 'Mention',
-            () => {
-              const h = view.lease.semantics.segment(segment.id);
-              if (h) view.navigate(h.segment.block, h.segment.anchor, h.header.id);
-            },
-            'mention',
-          );
+        for (const row of view.rows([...r.props.values()].flat())) {
+          const mention = action(row.text || 'Mention', () => view.navigate(row.id), 'mention');
           group.append(mention);
-          const snippets = openBlocks.get(s) ?? new Map();
-          snippets.set(segment.id, mention);
-          openBlocks.set(s, snippets);
+          const snippets = openBlocks.get(row.block) ?? new Map();
+          snippets.set(row.id, mention);
+          openBlocks.set(row.block, snippets);
         }
       }
       list.append(group);
     }
-    for (const [surface, buttons] of openBlocks)
-      snippetReleases.push(
-        surface.editor.subscribe((delta) => {
-          const splice = delta.splice;
-          if (!splice) return;
-          const affected = new Set(
-            delta.properties.flatMap((change) => (change.after ? [change.after.segment] : [])),
-          );
-          for (const hit of view.lease.semantics.query(surface.editor.target.id, {
-            kind: 'at',
-            at: splice.at,
-          }))
-            affected.add(hit.segment.id);
-          if (splice.insertedScalars)
-            for (const mark of surface.editor.intersect(
-              splice.at,
-              splice.at + splice.insertedScalars,
-            ))
-              affected.add(mark.segment);
-          for (const id of affected) {
-            const button = buttons.get(id);
-            if (!button) continue;
-            const anchor = view.lease.semantics.segment(id)?.segment.anchor;
-            if (anchor?.kind === 'range') {
-              const text = surface.editor.readRange(anchor.start, anchor.end);
-              if (button.textContent !== text) button.textContent = text;
-            }
-          }
-        }),
+    for (const [block, buttons] of openBlocks)
+      view.excerpts(
+        block,
+        new Set(buttons.keys()),
+        (id, text) => {
+          const button = buttons.get(id);
+          if (button && button.textContent !== text) button.textContent = text;
+        },
+        excerpts.signal,
       );
   }
   filter.oninput = paint;
   sort.onchange = paint;
   const stop = knowledge.observe((e) => {
-    if (e.kind === 'entities' && index.groups.has(e.id)) refresh();
+    if (e.kind === 'entities' && groups.has(e.id)) refresh();
   });
   signal.addEventListener(
     'abort',
     () => {
       stop();
-      index.close();
-      for (const release of snippetReleases) release();
-      view.ink.request(owner);
+      excerpts.abort();
+      view.emphasise(owner);
     },
     { once: true },
   );
   refresh();
 }
-/** Literal source search returns half-open scalar boundaries; DOM offsets never enter a command. */
-export function findPassages(surfaces, term) {
-  if (!term) return [];
-  const hits = [];
-  for (const [block, s] of surfaces) {
-    const text = s.editor.read();
-    let from = 0;
-    while (true) {
-      const at = text.indexOf(term, from);
-      if (at < 0) break;
-      const end = at + term.length;
-      hits.push({ block, start: s.editor.scalarAt(at), end: s.editor.scalarAt(end) });
-      from = end;
-    }
-  }
-  return hits;
-}
 /** Keep a captured occurrence and revision while the query receives input. One native
- * multi-segment Property makes collective linking reversible in one Undo. */
+ * multi-segment Property makes collective linking reversible in one Undo.
+ * @param {HTMLElement} panel @param {import('@metamorphosis/chrysalis-i1/edition').PassageSource} view
+ * @param {import('./knowledge-contracts.mts').KnowledgeReader} knowledge @param {AbortSignal} signal
+ * @param {()=>unknown} dismiss */
 export function mountScry(panel, view, knowledge, signal, dismiss) {
-  const source = view.activeSurface ?? view.surfaces.values().next().value;
-  if (!source) throw Error('Select a text passage');
-  const captured = source.selection() ?? { anchor: 0, head: 0 },
-    invocation = captureInvocation(view.lease, source.editor.target, captured, signal),
-    rev = invocation.expected.revision;
-  let restoredRevision = rev;
-  const start = Math.min(captured.anchor, captured.head),
-    end = Math.max(captured.anchor, captured.head);
-  const initial = source.editor.readRange(start, end),
+  const source = view.capture(signal),
+    initial = source.initial,
     query = input('Scry command', initial ? '*' + initial : '*'),
     status = el('small'),
     results = el('div', 'query-results');
@@ -214,31 +146,23 @@ export function mountScry(panel, view, knowledge, signal, dismiss) {
     'entities',
     async (q, s) => (await knowledge.search('entities', { term: q }, s)).rows,
   );
-  providers.register('passages', async (q) => findPassages(view.surfaces, q));
+  providers.register('passages', async (q) => source.find(q));
   providers.register('actions', async (q) =>
-    ['Expand to all matching passages', 'Find entity', 'Link passages'].filter((name) =>
-      name.toLowerCase().includes(q.toLowerCase()),
-    ),
+    [
+      'Expand to all matching passages',
+      'Find entity',
+      ...(source.link ? ['Link passages'] : []),
+    ].filter((name) => name.toLowerCase().includes(q.toLowerCase())),
   );
   const lookup = providers.session(signal);
-  let selected = start < end ? [{ block: source.editor.target.id, start, end }] : [],
-    previews = [],
+  let selected = source.selection ? [source.selection] : [],
+    clear = () => {},
     choices = [],
     cursor = 0,
     target;
-  const clear = () => {
-    for (const release of previews) release();
-    previews = [];
-  };
   function preview() {
     clear();
-    const blocks = new Map();
-    for (const hit of selected) {
-      const ranges = blocks.get(hit.block) ?? [];
-      ranges.push(hit);
-      blocks.set(hit.block, ranges);
-    }
-    for (const [id, ranges] of blocks) previews.push(view.surfaces.get(id).preview(ranges));
+    clear = source.preview(selected);
     status.textContent = selected.length + ' passage(s)' + (target ? ' · ' + target.name : '');
   }
   function paint() {
@@ -267,11 +191,7 @@ export function mountScry(panel, view, knowledge, signal, dismiss) {
         if (key === 'passages')
           choices = data.map((h) => ({
             hit: h,
-            name:
-              '¶ ' +
-              (view.order.get(h.block) + 1) +
-              ' · ' +
-              view.surfaces.get(h.block).editor.readRange(h.start, h.end),
+            name: source.label(h),
             choose() {
               lifetime.throwIfAborted();
               selected = [h];
@@ -288,7 +208,7 @@ export function mountScry(panel, view, knowledge, signal, dismiss) {
                 search();
               } else if (name === 'Link passages') return bind();
               else {
-                selected = findPassages(view.surfaces, initial);
+                selected = source.find(initial);
                 preview();
               }
             },
@@ -303,24 +223,10 @@ export function mountScry(panel, view, knowledge, signal, dismiss) {
     if (!target || !selected.length) throw Error('Select passages and an entity');
     const resolved = (await knowledge.resolve([target.id], signal)).get(target.id);
     if (!resolved || resolved.deleted) throw Error('Entity is unavailable. Choose another target.');
-    if (target.temporary && !view.demo)
-      throw Error('Session-only targets can be linked only in a demonstration Document.');
-    if (view.lease.revision !== rev)
-      throw Error('Source changed. Reinvoke Scry to capture fresh ranges.');
-    view.lease.semantics.dispatch(
-      {
-        kind: 'createProperty',
-        owner: { kind: 'document' },
-        type: editionProperties.entityReference,
-        value: target.id,
-        segments: selected.map(({ block, start, end }) => ({
-          block,
-          anchor: { kind: 'range', start, end },
-        })),
-      },
-      rev,
-    );
-    restoredRevision = view.lease.revision;
+    signal.throwIfAborted();
+    if (!source.link) throw Error('This source permits passage inspection only');
+    source.link(resolved, selected);
+    source.restore();
     dismiss();
   }
   panel.append(
@@ -336,12 +242,13 @@ export function mountScry(panel, view, knowledge, signal, dismiss) {
       query.focus();
       search();
     }),
-    action('Link passages', bind),
+    ...(source.link ? [action('Link passages', bind)] : []),
     status,
   );
   query.oninput = search;
   const keys = inputGateway();
   keys.bind('Escape', () => {
+    source.restore();
     dismiss();
     return 'consume';
   });
@@ -372,8 +279,6 @@ export function mountScry(panel, view, knowledge, signal, dismiss) {
     () => {
       stop();
       clear();
-      if (!source.signal.aborted && view.lease.revision === restoredRevision)
-        source.restore(captured.anchor, captured.head);
     },
     { once: true },
   );
@@ -382,69 +287,42 @@ export function mountScry(panel, view, knowledge, signal, dismiss) {
   search();
 }
 /** Draw one coarse row per mounted Text Block. ResizeObserver supplies sizes. Scroll
- * changes only the viewport indicator; text geometry stays with the native occurrence. */
+ * changes only the viewport indicator; text geometry stays with the native occurrence.
+ * @param {HTMLElement} panel @param {import('@metamorphosis/chrysalis-i1/edition').OverviewSource} view
+ * @param {AbortSignal} signal */
 export function mountMinimap(panel, view, signal) {
   const map = el('div', 'minimap'),
     indicator = el('div', 'viewport-indicator');
   panel.append(map);
   map.append(indicator);
-  const rows = new Map(),
-    frame = view.environment.scope(window, report),
-    viewportKey = {},
-    paintKey = {};
-  // The map and source can overlap on a small Desktop. Change only the source
-  // scroller. Browser scrollIntoView would also move the surrounding Desktop.
-  function updateViewport() {
-    frame.enqueue('measure', viewportKey, () => {
-      const e = view.scroll,
-        full = Math.max(1, e.scrollHeight),
-        top = (100 * e.scrollTop) / full,
-        height = Math.min(100, (100 * e.clientHeight) / full);
-      frame.enqueue('paint', paintKey, () => {
-        indicator.style.top = top + '%';
-        indicator.style.height = height + '%';
-      });
-    });
-  }
-  const resize = new ResizeObserver((entries) => {
-    for (const e of entries) {
-      const row = rows.get(e.target);
-      if (row) row.style.flexGrow = String(Math.max(1, e.contentRect.height));
-    }
-    updateViewport();
-  });
-  for (const [id, s] of view.surfaces) {
+  const rows = new Map();
+  for (const [ordinal, id] of view.blocks().entries()) {
     const row = el('button', 'map-row');
     row.type = 'button';
-    row.setAttribute('aria-label', 'Go to paragraph ' + (view.order.get(id) + 1));
+    row.setAttribute('aria-label', 'Go to paragraph ' + (ordinal + 1));
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svg.setAttribute('preserveAspectRatio', 'none');
     row.append(svg);
-    const presentation = view.presentations.get(id);
-    if (presentation) {
-      const diagram = mountAnnotationMinimap(presentation, svg);
+    const geometry = view.geometry(id);
+    if (geometry) {
+      const diagram = mountAnnotationMinimap(geometry, svg);
       signal.addEventListener('abort', diagram.dispose, { once: true });
     }
-    rows.set(s.element, row);
+    rows.set(id, row);
     map.append(row);
-    resize.observe(s.element);
-    row.onclick = () => {
-      const source = view.scroll,
-        box = s.element.getBoundingClientRect();
-      source.scrollTop +=
-        box.top - source.getBoundingClientRect().top - (source.clientHeight - box.height) / 2;
-      updateViewport();
-    };
+    row.onclick = () => view.navigate(id);
   }
-  resize.observe(view.scroll);
-  view.scroll.addEventListener('scroll', updateViewport, { signal, passive: true });
-  updateViewport();
-  signal.addEventListener(
-    'abort',
-    () => {
-      resize.disconnect();
-      frame.dispose();
+  view.observe(
+    {
+      block(id, height) {
+        const row = rows.get(id);
+        if (row) row.style.flexGrow = String(Math.max(1, height));
+      },
+      viewport(top, height) {
+        indicator.style.top = 100 * top + '%';
+        indicator.style.height = 100 * height + '%';
+      },
     },
-    { once: true },
+    signal,
   );
 }

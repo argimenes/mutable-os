@@ -1,0 +1,161 @@
+/** Public contract between an independently supplied Application and its host. A process
+ * can run with no presentation adapter. Providers publish only selected capabilities.
+ *
+ * Glossary
+ * [Application](../../ontology/glossary.md#concept-application) — a provider-defined participant with its own running lifetime.
+ * [Window](../../ontology/glossary.md#term-window-pane) — optional mounted surface owned by an instance.
+ */
+import type { Bounds } from '../application/resource-contracts.mts';
+export type { Bounds };
+export type EndReason = 'close' | 'shutdown' | 'withdraw' | 'source' | 'failed';
+export interface HostedWindow {
+  /** Container for this provider's internal components. */
+  body: HTMLElement;
+  /** Current bounds in Desktop CSS pixels, including stacking depth. */
+  bounds(): Bounds;
+  /** Bring this surface to the front. */
+  activate(): void;
+  /** Restore Desktop-local stacking depth without emitting physical focus. */
+  restoreDepth?(z: number): void;
+  /** Detach the surface and its input listeners. The instance can continue headless. */
+  close(): void;
+}
+export interface PresentationRequest {
+  /** Host instance requesting this presentation. */
+  id: string;
+  /** Provider-defined title. */
+  title: string;
+  /** Optional launcher artwork name. */
+  icon?: string;
+  /** Preferred or restored Desktop-local bounds. */
+  bounds?: Bounds;
+  /** Report physical activation independently of the pinned context. */
+  focus(): void;
+  /** Ask the instance guard before closing. */
+  close(): void;
+}
+export interface ApplicationCommand {
+  /** Scoped action identifier. Several instances can provide the same action. */
+  key: string;
+  /** Optional normalised physical input such as Mod+s. */
+  gesture?: string;
+  /** Rechecked immediately before entry. */
+  available?(): boolean;
+  /** Provider behaviour, subject to the resource's own authority checks. */
+  run(): unknown;
+}
+export interface LaunchInput {
+  /** Persisted instance ID; omitted for a fresh instance. */
+  id?: string;
+  /** Opaque, provider-versioned JSON state. */
+  state?: unknown;
+  /** Valid Workspace resource route IDs assigned to the instance. */
+  routes?: readonly string[];
+  /** Host-owned presentation geometry. */
+  bounds?: Bounds;
+  /** Identity of the instance lending the contextual source. */
+  sourceId?: string;
+  /** True when an independently retained borrower lost its original publication before capture. */
+  sourceExpired?: boolean;
+  /** In-memory payload for explicit provider-to-provider launch; never persisted by host. */
+  argument?: unknown;
+}
+export interface OpenRequest {
+  /** Media handler category published by the provider. */
+  kind: string;
+  /** Typed by the resource service handling this category. */
+  value: unknown;
+}
+export interface ApplicationContext {
+  /** Stable identity independent of presenters and resources. */
+  readonly id: string;
+  /** Expires before provider cleanup, also on failed initialisation. */
+  readonly signal: AbortSignal;
+  /** Borrowed operations must honour this signal at admission and publication. Source replacement expires it before instance cleanup. */
+  readonly sourceSignal: AbortSignal;
+  /** Allocate or raise this instance's optional primary surface. */
+  window(bounds?: Bounds): HostedWindow;
+  /** Take ownership of synchronous cleanup immediately, including during startup. */
+  own(release: () => void): void;
+  /** Register an action for this instance's command scope. */
+  bind(command: ApplicationCommand): void;
+  /** Execute this instance's action after checking availability. */
+  execute(key: string): Promise<unknown>;
+  /** Publish a new source generation, expiring borrowers of the previous one. */
+  publish(capabilities: ReadonlyMap<string, unknown> | undefined): void;
+  /** Borrow a named port from the captured source, or the current source for an independent inspector. */
+  capability(key: string): unknown;
+  /** Request another registered definition. */
+  launch(key: string, input?: LaunchInput): Promise<string>;
+  /** Inspect registered definitions for controls that should follow extension availability. */
+  discover(): readonly ApplicationDefinition[];
+  /** Offer a resource to an installed handler. */
+  open(request: OpenRequest): Promise<void>;
+  /** Request closure with the instance's own guard. */
+  close(): Promise<boolean>;
+}
+export interface ApplicationInstance {
+  /** Capture JSON state only on an explicit persistence or withdrawal boundary. */
+  capture?(): unknown;
+  /** Retain ownership of any canonical Workspace routes even if a member is offline. */
+  routes?(): readonly string[];
+  /** Cheap synchronous unload protection. */
+  dirty?(): boolean;
+  /** Identify the current discard decision, including edits while already dirty. Queried only at lifecycle boundaries. Stateful providers change this token whenever a previous decision becomes stale. */
+  closeRevision?(): string | number;
+  /** Return false to veto prior to retirement. The set contains all instances in this close operation. */
+  canClose?(closing: ReadonlySet<string>): boolean | Promise<boolean>;
+  /** Receive resource offers accepted by this definition. */
+  open?(request: OpenRequest): void | Promise<void>;
+  /** Release intrinsic state after abort. Group shutdown preserves Workspace routes. */
+  dispose?(reason: EndReason): void;
+}
+export interface ApplicationDefinition {
+  /** Stable provider identifier. */
+  key: string;
+  /** Human-readable Application name. */
+  title: string;
+  /** Optional bundled surface/launcher image. */
+  icon?: string;
+  /** False hides the launcher shortcut while retaining discovery. */
+  launcher?: boolean;
+  /** Offer this shortcut to the universal input gateway. */
+  launchGesture?: string;
+  /** Reuse one running instance when explicitly launching again. */
+  singleton?: boolean;
+  /** False for transient dialogs and captured interactions. */
+  persistent?: boolean;
+  /** Pin this instance to a source generation exporting every listed port. */
+  requires?: readonly string[];
+  /** Resource categories for which this provider accepts offers. */
+  handles?: readonly string[];
+  /** Construct provider state using only this instance's granted host capabilities. */
+  start(
+    context: ApplicationContext,
+    input: LaunchInput,
+  ): ApplicationInstance | Promise<ApplicationInstance>;
+}
+export interface SavedInstance extends Omit<LaunchInput, 'argument'> {
+  /** Stable persisted instance ID. */
+  id: string;
+  /** Provider that owns interpretation of the opaque state. */
+  definition: string;
+}
+export interface Arrangement {
+  /** Host wire profile version, separate from provider state versions. */
+  schema: 2;
+  /** Live or dormant participants. */
+  instances: SavedInstance[];
+  /** Last focused instance, which may borrow another source. */
+  focused?: string;
+  /** Last logical source publisher, retained independently of keyboard focus. */
+  sourceId?: string;
+}
+export interface HostOptions {
+  /** Optional browser adapter. Headless participants never need this port. */
+  present?(request: PresentationRequest): HostedWindow;
+  /** Report contained asynchronous cleanup and input errors. */
+  report?(reason: unknown): void;
+  /** Notify launcher on provider registration changes. */
+  changed?(): void;
+}

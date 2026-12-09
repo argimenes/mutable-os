@@ -1,0 +1,5 @@
+{
+  "check": "check-source-contracts.mjs",
+  "result": "367 files, 366 glossary identifiers, 1828 local links, 785 documented type or class members, 13 documented constructor fields, 44 documented wire fields.",
+  "exitCode": 0
+}

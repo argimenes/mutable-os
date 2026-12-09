@@ -1,0 +1,148 @@
+/** Typed cooperation between a Document presentation and independent readers. Each
+ * capability borrows one occurrence. The publishing Application owns the lease.
+ * Consumers have no access to that lease, the DOM selection, or a sibling's window.
+ *
+ * Glossary
+ * [Occurrence](../../ontology/glossary.md#term-occurrence) — mounted source with its own wrapping, selection and lifetime.
+ * [Segment](../../ontology/glossary.md#term-segment) — an identified anchored extent of a Property.
+ * [Scalar gap](../../ontology/glossary.md#term-text-gap) — boundary counted in Unicode scalars from one Block's beginning.
+ */
+import type { BlockScalarGap } from '../sdk.ts';
+import type { PresentationInspection } from '../html.ts';
+
+import { defineScopedCapability } from '@metamorphosis/chrysalis-i1/desktop';
+
+/** Check callable members at the untyped installation boundary without invoking the port. */
+function hasMethods(value: unknown, names: readonly string[]): boolean {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    names.every((name) => typeof Reflect.get(value, name) === 'function')
+  );
+}
+/** Independently installable Document roles. A publisher may implement any subset. */
+export const editionPorts = Object.freeze({
+  /** Entity-reference membership and navigation. */ mentions: defineScopedCapability(
+    'mutable/mention-navigation@1',
+    (v): v is MentionSource =>
+      hasMethods(v, ['observe', 'rows', 'excerpts', 'navigate', 'emphasise']) &&
+      typeof Reflect.get(v as object, 'resonance') === 'boolean',
+  ),
+  /** Selection, literal search and optional authorship. */ passages: defineScopedCapability(
+    'mutable/passage-selection@1',
+    (v): v is PassageSource => hasMethods(v, ['capture']),
+  ),
+  /** Native occurrence geometry and navigation. */ overview: defineScopedCapability(
+    'mutable/occurrence-overview@1',
+    (v): v is OverviewSource => hasMethods(v, ['blocks', 'geometry', 'observe', 'navigate']),
+  ),
+  /** Explicit title and reference-count query. */ summary: defineScopedCapability(
+    'mutable/document-summary@1',
+    (v): v is DocumentSummarySource => hasMethods(v, ['inspect']),
+  ),
+});
+
+export interface MentionRow {
+  /** Numeric Segment handle; it is meaningful only in this source. */
+  id: number;
+  /** Stable local target Block identity. */
+  block: string;
+  /** Source text at the current revision or the point marker label. */
+  text: string;
+}
+export interface MentionSource {
+  /** Listen for membership changes. The returned live index groups Segment IDs by entity and Property IDs. */
+  observe(
+    changed: () => void,
+    signal: AbortSignal,
+  ): ReadonlyMap<string, ReadonlyMap<number, readonly number[]>>;
+  /** Read current text and sort requested Segment handles in this occurrence's reading order. */
+  rows(ids: Iterable<number>): MentionRow[];
+  /** Listen only to affected excerpts in this one expanded Block until the caller closes or collapses it. */
+  excerpts(
+    block: string,
+    ids: ReadonlySet<number>,
+    changed: (id: number, text: string) => void,
+    signal: AbortSignal,
+  ): void;
+  /** Resolve present anchors and focus the source occurrence. */
+  navigate(segment: number): void;
+  /** Apply or remove one borrower's independent emphasis request. */
+  emphasise(owner: symbol, properties?: Iterable<number>): void;
+  /** Whether pointer inspection emphasises other references to the same entity in this occurrence. */
+  resonance: boolean;
+}
+
+export interface Passage {
+  /** Origin Block of the half-open interval. */
+  block: string;
+  /** Inclusive Block-local scalar gap at capture time. */
+  start: BlockScalarGap;
+  /** Exclusive Block-local scalar gap at capture time. */
+  end: BlockScalarGap;
+}
+export interface PassageCapture {
+  /** Text of the source selection at invocation. */
+  initial: string;
+  /** Original selection interval, absent for a caret. */
+  selection?: Passage;
+  /** Return literal matches at the captured revision in presentation reading order. */
+  find(term: string): Passage[];
+  /** Human-readable location and current text of a match, refused after a stale capture. */
+  label(hit: Passage): string;
+  /** Create temporary highlights until withdrawn or source disposal. */
+  preview(hits: readonly Passage[]): () => void;
+  /** Restore focus and directed selection if the original occurrence and revision survive. */
+  restore(): void;
+  /** Optional authoring grant creates one collective reference after checking captured revision and target lifetime. */
+  link?(
+    target: {
+      /** Knowledge record to reference from the selected passages. */
+      id: string;
+      /** True for a target whose identity exists only in this demonstration session. */
+      temporary?: boolean;
+    },
+    hits: readonly Passage[],
+  ): void;
+}
+export interface PassageSource {
+  /** Pin the current selection, lease epoch and Document revision for this borrower's interaction. */
+  capture(signal: AbortSignal): PassageCapture;
+}
+export interface OverviewSource {
+  /** Ordered IDs of currently mounted Text Blocks. Allocation occurs on instrument open. */
+  blocks(): readonly string[];
+  /** Borrow published fragment geometry for one mounted Block, with no independent native measurement. */
+  geometry(id: string):
+    | (Pick<PresentationInspection, 'observeCurrent' | 'slice'> & {
+        /** Borrow this occurrence's coordinated reaction queue. */
+        frame: Pick<PresentationInspection['frame'], 'reactions'>;
+      })
+    | undefined;
+  /** Observe Block heights in CSS pixels and viewport fractions in [0,1]; release both at scope expiry. */
+  observe(
+    changed: {
+      /** Publish the mounted Block height in occurrence-local CSS pixels. */
+      block: (id: string, height: number) => void;
+      /** Publish top and extent as fractions of this occurrence’s scrollable content. */
+      viewport: (top: number, height: number) => void;
+    },
+    signal: AbortSignal,
+  ): void;
+  /** Navigate this occurrence's own scroll container to a currently mounted Block. */
+  navigate(id: string): void;
+}
+export interface DocumentSummarySource {
+  /** Compute current Document-local mention counts only at the inspector's explicit request. */
+  inspect(): {
+    /** Name of the inspected Document. */
+    title: string;
+    /** Current entity references grouped by knowledge record. */
+    rows: {
+      /** Referenced knowledge identity. */
+      id: string;
+      /** Current number of Segments across this Document's matching reference Properties. */
+      count: number;
+    }[];
+  };
+}

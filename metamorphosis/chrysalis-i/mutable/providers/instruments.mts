@@ -1,0 +1,110 @@
+/** Independently installable scholarly applications. A composition supplies its knowledge
+ * provider to readers and editors separately. Each instance obtains only the source role
+ * declared by its definition. Cardex runs with just its session knowledge service.
+ *
+ * Glossary
+ * [Application](../../../ontology/glossary.md#term-definition) — independently installed provider with its own lifetime.
+ * [Occurrence](../../../ontology/glossary.md#term-occurrence) — source presentation pinned while an instrument is open.
+ */
+import type {
+  ApplicationDefinition,
+  ApplicationContext,
+} from '@metamorphosis/chrysalis-i1/desktop';
+import { editionPorts } from '@metamorphosis/chrysalis-i1/edition';
+import { mountLER, mountScry, mountMinimap } from '../instruments.mjs';
+import { mountCardex } from '../cardex.mjs';
+import { createKnowledgeService } from '../knowledge.mjs';
+export { createKnowledgeService };
+import type { KnowledgeReader, KnowledgeService } from '../knowledge-contracts.mts';
+export type * from '../knowledge-contracts.mts';
+
+/** Mount a right-aligned panel in CSS pixels. Restored placement belongs to the host. */
+function instrumentPanel(context: ApplicationContext, width = 375, top = 44) {
+  const fitted = Math.min(width, innerWidth - 20);
+  const { body } = context.window({
+    x: Math.max(12, innerWidth - fitted - 18),
+    y: top,
+    width: fitted,
+    height: Math.min(550, innerHeight - 130),
+    z: 0,
+  });
+  body.classList.add('instrument');
+  return body;
+}
+/** LER needs reference membership, local navigation and a query-only knowledge reader. */
+export function createLERDefinition(reader: KnowledgeReader): ApplicationDefinition {
+  return {
+    key: 'mutable/ler@1',
+    title: 'LER',
+    icon: 'browse',
+    singleton: true,
+    requires: [editionPorts.mentions.key],
+    start(context) {
+      const source = editionPorts.mentions.read(context);
+      if (!source) throw Error('Reference index unavailable');
+      mountLER(instrumentPanel(context), source, reader, context.sourceSignal);
+      return {};
+    },
+  };
+}
+/** Scry pins the current passage before focusing its query. Read-only sources support search and previews. */
+export function createScryDefinition(reader: KnowledgeReader): ApplicationDefinition {
+  return {
+    key: 'mutable/scry@1',
+    title: 'Scry',
+    icon: 'search',
+    launchGesture: 'Mod+k',
+    singleton: true,
+    persistent: false,
+    requires: [editionPorts.passages.key],
+    start(context) {
+      const source = editionPorts.passages.read(context);
+      if (!source) throw Error('Passage selection unavailable');
+      mountScry(instrumentPanel(context, 375, 98), source, reader, context.sourceSignal, () =>
+        context.close(),
+      );
+      return {};
+    },
+  };
+}
+/** Minimap consumes published occurrence geometry and viewport navigation. */
+export function createMinimapDefinition(): ApplicationDefinition {
+  return {
+    key: 'mutable/minimap@1',
+    title: 'Minimap',
+    icon: 'browse',
+    singleton: true,
+    requires: [editionPorts.overview.key],
+    start(context) {
+      const source = editionPorts.overview.read(context);
+      if (!source) throw Error('Occurrence overview unavailable');
+      mountMinimap(instrumentPanel(context, 125), source, context.sourceSignal);
+      return {};
+    },
+  };
+}
+/** Cardex's own reader and writer support record administration without a Document.
+ * Only an explicit inspection resolves the current optional source. */
+export function createCardexDefinition(knowledge: KnowledgeService): ApplicationDefinition {
+  return {
+    key: 'mutable/cardex@1',
+    title: 'Cardex',
+    icon: 'cardex',
+    singleton: true,
+    start(context) {
+      mountCardex(instrumentPanel(context), knowledge, context.signal, () =>
+        editionPorts.summary.read(context)?.inspect(),
+      );
+      return {};
+    },
+  };
+}
+/** Select the four ordinary providers for the default composition. A host can install each independently. */
+export function createInstrumentDefinitions(knowledge: KnowledgeService): ApplicationDefinition[] {
+  return [
+    createLERDefinition(knowledge.reader),
+    createScryDefinition(knowledge.reader),
+    createMinimapDefinition(),
+    createCardexDefinition(knowledge),
+  ];
+}

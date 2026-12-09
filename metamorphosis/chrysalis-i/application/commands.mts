@@ -16,6 +16,7 @@ import { Ajv2020 } from 'ajv/dist/2020.js';
 import type { AnySchema } from 'ajv';
 import type { Assembly, Command, EditOrigin, Editor, Move, Receipt } from '../sdk.ts';
 import type {
+  ApplicationOperation,
   BlockPropertyPlan,
   CommandDefinition,
   CommandDescription,
@@ -478,7 +479,30 @@ const admissionByRegistry = new WeakMap<CommandRegistry, CommandAdmission>();
 /** Give providers only the registration capabilities of an isolated executable catalogue. */
 export function commandRegistry(): CommandRegistry {
   const { register, contribute, ...admission } = createCommandCatalogue();
-  const registry = Object.freeze({ register, contribute });
+  // Application operations have no Document target or primitive. Give each instance
+  // its own executable scope in this catalogue. Resource commands retain writer admission.
+  function applicationScope() {
+    const actions = new Map<string, ApplicationOperation>();
+    return {
+      register(key: string, action: ApplicationOperation) {
+        if (!key || actions.has(key)) throw Error('Duplicate application command: ' + key);
+        actions.set(key, action);
+        return () => {
+          if (actions.get(key) === action) actions.delete(key);
+        };
+      },
+      available(key: string) {
+        const action = actions.get(key);
+        return !!action && (action.available?.() ?? true);
+      },
+      execute(key: string) {
+        const action = actions.get(key);
+        if (!action || action.available?.() === false) throw Error('Unavailable command: ' + key);
+        return action.run();
+      },
+    };
+  }
+  const registry = Object.freeze({ register, contribute, applicationScope });
   admissionByRegistry.set(registry, admission);
   return registry;
 }

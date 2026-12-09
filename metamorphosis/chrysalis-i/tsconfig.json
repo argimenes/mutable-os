@@ -27,6 +27,10 @@
   },
   "include": [
     "*.ts",
+    "desktop/*.mts",
+    "extensions/*.mts",
+    "mutable/providers/*.mts",
+    "qualification/sovereignty/*.mts",
     "core/*.ts",
     "extensions/*.ts",
     "html/*.ts",

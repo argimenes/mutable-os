@@ -1,0 +1,34 @@
+(node:936) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:937) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ malformed hosting fields and unknown wire versions fail before changing live or saved instances (2.990375ms)
+✔ background recovery retains each explicitly pinned observer across two unrelated source instances (0.981666ms)
+(node:938) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ the shipping Desktop and its dependencies are Application-independent (342.749625ms)
+✔ static controls reject barrels, self-exports, lazy imports and privileged state reads (0.812333ms)
+(node:939) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ an expired instance cannot close a new occupant of its restored identity (1.321583ms)
+✔ an unavailable provider keeps its saved identity against a fresh launch (0.6435ms)
+✔ a registration release handle only withdraws the registration that issued it (1.338042ms)
+✔ withdrawal and close ask a dependent with pending work before any release (0.430084ms)
+✔ failed starter publication preserves the previous source and its pinned peer (0.81825ms)
+✔ a focused gesture wins over a source action with a different command key (0.467875ms)
+✔ source replacement expires borrowed authority while preserving an unsaved independent draft (0.63975ms)
+✔ restoring presentation depth preserves the borrower and the independent contextual source (1.010458ms)
+✔ optional source inspection expires the exact publication borrowed by an independent participant (0.605167ms)
+✔ changing the caller-owned Map cannot mutate an already published generation (0.415167ms)
+✔ edits admitted during Workspace publication retain dirty state and their guarded instance (0.32125ms)
+✔ failed provider migrations and detached snapshot consumers cannot mutate dormant records (0.302875ms)
+✔ a registered class provider retains its private receiver and a detached declaration (0.166042ms)
+✔ cold restoration cannot replay an in-memory-only launch argument (0.175333ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 715.603

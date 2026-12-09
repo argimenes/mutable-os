@@ -24,6 +24,8 @@ export function createInkEmphasis() {
         if (!group.size) observers.delete(id);
       };
     },
+    /** Replace one owner’s current emphasis set, touching only changed Property IDs.
+     * @param {symbol} owner @param {Iterable<number>} ids */
     request(owner, ids = []) {
       const previous = requests.get(owner) ?? new Set(),
         next = new Set(ids);

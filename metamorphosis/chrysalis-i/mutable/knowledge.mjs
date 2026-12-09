@@ -8,7 +8,10 @@
 import fixture from './knowledge-fixture.json' with { type: 'json' };
 const kinds = ['entities', 'relationships', 'claims'];
 /** Construct a provider for one Desktop lifetime. Query callers receive detached rows.
- * Tests can supply a delayed transport; rejected requests publish no partial records. */
+ * Tests can supply a delayed transport; rejected requests publish no partial records.
+ * @param {Record<import('./knowledge-contracts.mts').RecordFamily, readonly import('./knowledge-contracts.mts').KnowledgeRecord[]>} seed
+ * @param {(signal?:AbortSignal)=>Promise<void>} wait
+ * @returns {import('./knowledge-contracts.mts').KnowledgeService} */
 export function createKnowledgeService(seed = fixture, wait = () => Promise.resolve()) {
   const tables = new Map(
     kinds.map((kind) => [

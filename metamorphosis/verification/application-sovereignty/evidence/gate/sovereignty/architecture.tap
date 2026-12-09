@@ -1,0 +1,200 @@
+TAP version 13
+# (node:1685) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: malformed hosting fields and unknown wire versions fail before changing live or saved instances
+ok 1 - malformed hosting fields and unknown wire versions fail before changing live or saved instances
+  ---
+  duration_ms: 9.433083
+  ...
+# Subtest: background recovery retains each explicitly pinned observer across two unrelated source instances
+ok 2 - background recovery retains each explicitly pinned observer across two unrelated source instances
+  ---
+  duration_ms: 1.929458
+  ...
+# (node:1686) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: the shipping Desktop and its dependencies are Application-independent
+ok 3 - the shipping Desktop and its dependencies are Application-independent
+  ---
+  duration_ms: 1108.236
+  ...
+# Subtest: static controls reject barrels, self-exports, lazy imports and privileged state reads
+ok 4 - static controls reject barrels, self-exports, lazy imports and privileged state reads
+  ---
+  duration_ms: 2.935333
+  ...
+# (node:1687) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: public mention observer does no inventory work on pure text rebases and releases its read interests
+ok 5 - public mention observer does no inventory work on pure text rebases and releases its read interests
+  ---
+  duration_ms: 23.3695
+  ...
+# Subtest: retained passage link loses authority inside the final grant without retiring the owning resource
+ok 6 - retained passage link loses authority inside the final grant without retiring the owning resource
+  ---
+  duration_ms: 77.65225
+  ...
+# Subtest: source shape validation refuses a provider advertising a wrong operation
+ok 7 - source shape validation refuses a provider advertising a wrong operation
+  ---
+  duration_ms: 0.384416
+  ...
+# Subtest: a retained optional Document summary expires when a different still-mounted source becomes current
+ok 8 - a retained optional Document summary expires when a different still-mounted source becomes current
+  ---
+  duration_ms: 1.814875
+  ...
+# (node:1688) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: A · an empty Desktop admits no providers and survives shutdown and restore
+ok 9 - A · an empty Desktop admits no providers and survives shutdown and restore
+  ---
+  duration_ms: 15.289542
+  ...
+# Subtest: C/E · an independently registered headless tally owns two focused command and persistence scopes
+ok 10 - C/E · an independently registered headless tally owns two focused command and persistence scopes
+  ---
+  duration_ms: 9.240083
+  ...
+# Subtest: F · a Desktop without a saved provider preserves its identity and opaque state through another save
+ok 11 - F · a Desktop without a saved provider preserves its identity and opaque state through another save
+  ---
+  duration_ms: 3.228209
+  ...
+# Subtest: G · a failing starter relinquishes its owned callbacks and signal but leaves a peer usable
+ok 12 - G · a failing starter relinquishes its owned callbacks and signal but leaves a peer usable
+  ---
+  duration_ms: 2.0055
+  ...
+# Subtest: G · a veto preserves live commands and state until the owning instance accepts closure
+ok 13 - G · a veto preserves live commands and state until the owning instance accepts closure
+  ---
+  duration_ms: 1.682666
+  ...
+# Subtest: G · a focused inspector borrows its source until replacement; delayed results cannot reach its successor
+ok 14 - G · a focused inspector borrows its source until replacement; delayed results cannot reach its successor
+  ---
+  duration_ms: 3.475292
+  ...
+# Subtest: F · live withdrawal preserves the last tally and removes its executable command registration
+ok 15 - F · live withdrawal preserves the last tally and removes its executable command registration
+  ---
+  duration_ms: 1.622959
+  ...
+# Subtest: G · a veto during grouped shutdown preserves every instance, including ones that agreed to close
+ok 16 - G · a veto during grouped shutdown preserves every instance, including ones that agreed to close
+  ---
+  duration_ms: 0.865417
+  ...
+# Subtest: G · a failed restore retains its unsupported state without preventing a compatible sibling from reopening
+ok 17 - G · a failed restore retains its unsupported state without preventing a compatible sibling from reopening
+  ---
+  duration_ms: 2.95125
+  ...
+# Subtest: C · independently declared handlers receive typed resource offers without requiring a Document session
+ok 18 - C · independently declared handlers receive typed resource offers without requiring a Document session
+  ---
+  duration_ms: 1.723542
+  ...
+# Subtest: C/G · a focused input charges no capture or applicability queries to unrelated running Applications
+ok 19 - C/G · a focused input charges no capture or applicability queries to unrelated running Applications
+  ---
+  duration_ms: 31.215041
+  ...
+# Subtest: G · retired provider authority expires across reuse of its persisted instance ID
+ok 20 - G · retired provider authority expires across reuse of its persisted instance ID
+  ---
+  duration_ms: 0.894458
+  ...
+# Subtest: F · a live unrelated provider cannot claim the dormant identity of a missing definition
+ok 21 - F · a live unrelated provider cannot claim the dormant identity of a missing definition
+  ---
+  duration_ms: 1.348917
+  ...
+# Subtest: G · scope retirement during asynchronous startup releases late acquisitions and prevents resurrection
+ok 22 - G · scope retirement during asynchronous startup releases late acquisitions and prevents resurrection
+  ---
+  duration_ms: 2.894416
+  ...
+# (node:1689) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: an expired instance cannot close a new occupant of its restored identity
+ok 23 - an expired instance cannot close a new occupant of its restored identity
+  ---
+  duration_ms: 10.412417
+  ...
+# Subtest: an unavailable provider keeps its saved identity against a fresh launch
+ok 24 - an unavailable provider keeps its saved identity against a fresh launch
+  ---
+  duration_ms: 5.268333
+  ...
+# Subtest: a registration release handle only withdraws the registration that issued it
+ok 25 - a registration release handle only withdraws the registration that issued it
+  ---
+  duration_ms: 27.317333
+  ...
+# Subtest: withdrawal and close ask a dependent with pending work before any release
+ok 26 - withdrawal and close ask a dependent with pending work before any release
+  ---
+  duration_ms: 2.229458
+  ...
+# Subtest: failed starter publication preserves the previous source and its pinned peer
+ok 27 - failed starter publication preserves the previous source and its pinned peer
+  ---
+  duration_ms: 4.779083
+  ...
+# Subtest: a focused gesture wins over a source action with a different command key
+ok 28 - a focused gesture wins over a source action with a different command key
+  ---
+  duration_ms: 4.629083
+  ...
+# Subtest: source replacement expires borrowed authority while preserving an unsaved independent draft
+ok 29 - source replacement expires borrowed authority while preserving an unsaved independent draft
+  ---
+  duration_ms: 1.36425
+  ...
+# Subtest: restoring presentation depth preserves the borrower and the independent contextual source
+ok 30 - restoring presentation depth preserves the borrower and the independent contextual source
+  ---
+  duration_ms: 3.520625
+  ...
+# Subtest: optional source inspection expires the exact publication borrowed by an independent participant
+ok 31 - optional source inspection expires the exact publication borrowed by an independent participant
+  ---
+  duration_ms: 1.659667
+  ...
+# Subtest: changing the caller-owned Map cannot mutate an already published generation
+ok 32 - changing the caller-owned Map cannot mutate an already published generation
+  ---
+  duration_ms: 1.629208
+  ...
+# Subtest: edits admitted during Workspace publication retain dirty state and their guarded instance
+ok 33 - edits admitted during Workspace publication retain dirty state and their guarded instance
+  ---
+  duration_ms: 1.051083
+  ...
+# Subtest: failed provider migrations and detached snapshot consumers cannot mutate dormant records
+ok 34 - failed provider migrations and detached snapshot consumers cannot mutate dormant records
+  ---
+  duration_ms: 0.862083
+  ...
+# Subtest: a registered class provider retains its private receiver and a detached declaration
+ok 35 - a registered class provider retains its private receiver and a detached declaration
+  ---
+  duration_ms: 0.945417
+  ...
+# Subtest: cold restoration cannot replay an in-memory-only launch argument
+ok 36 - cold restoration cannot replay an in-memory-only launch argument
+  ---
+  duration_ms: 1.306917
+  ...
+1..36
+# tests 36
+# suites 0
+# pass 36
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2493.027

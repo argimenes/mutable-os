@@ -5,6 +5,10 @@
  * [Provider](../../ontology/glossary.md#term-provider) — source of the current knowledge records.
  */
 import { action, el, input, latestQuery } from './ui.mjs';
+/** Open the session catalogue. Only the Document tab asks its caller for a fresh summary.
+ * @param {HTMLElement} panel @param {import('./knowledge-contracts.mts').KnowledgeService} service
+ * @param {AbortSignal} signal
+ * @param {()=>ReturnType<import('@metamorphosis/chrysalis-i1/edition').DocumentSummarySource['inspect']>|undefined} inspectDocument */
 export function mountCardex(panel, service, signal, inspectDocument) {
   const tabs = el('nav', 'card-tabs'),
     tools = el('div', 'card-tools'),

@@ -1,0 +1,14 @@
+# Why the I-B Desktop failed the extension-first test
+
+**Baseline examined before corrective implementation · f02886b3.** The governing directive made first-party construction the test of SDK sufficiency. The Desktop specification already distinguished app identity, resource residency, optional windows, native focus and logical source. I2 qualified a narrower executable contract. Its registry requires every starter to return a resource and a presentation function, delegates instance closure to that resource, and grants each session exactly one lease. A Window hosting several tabs therefore had several SDK “Applications”, while an independently running Cardex had none. [Extension-First directive](../../constitution/extension-first-directive.md) · [Desktop specification](../../specifications/desktop-runtime.md) · [I2 starter](../../chrysalis-i/application/applications.mts)
+
+**Observed implementation decisions.** I-B assigned the meanings of selection, duplicate-window, dirty-close, shortcut, restore and tool retirement to one orchestration closure. The sole registration wrapped a Flint tab. The source for an instrument was obtained by reading that tab's internal view. Workspace routes described resource sessions, and the separate layout serializer walked Flint tabs. On restore, a valid route absent from the layout was never visited. The existing gate checked earlier fixture imports and Document-side capabilities. The ten browser journeys exercised one installation with all bundled providers present. Neither gate constructed an unknown Application, removed the primary editor, nor required the shell to start empty. The prior report itself attributed the lifecycle glue to the shell. [I-B review](../emergence-ib/report.md) · [I-B test population](../emergence-ib/qualification.md)
+
+**Inference.** The concentration of responsibilities is consistent with treating a successful end-to-end workflow and a small authoritative core as evidence of architectural leverage. The repository establishes the coverage gap and the dependency direction. It does not establish the implementer's private motivation.
+
+**Decision.** Keep the I2 API for independently releasable resource presentations. Add a public host for provider-defined instances, optional presentations, commands and scoped context. A provider owns its state codec. The host reconciles published resource-route claims independently of app-specific state and preserves unavailable provider records. Qualify the same host with an empty catalogue, contraction, independent code and adversarial lifecycle transitions. I-B remains unaccepted and I-C suspended pending human decision.
+
+## Glossary
+
+- [Lease](../../ontology/glossary.md#term-lease) — revocable access to one resident resource.
+- [Occurrence](../../ontology/glossary.md#term-occurrence) — a particular presentation with its own geometry and selection.
