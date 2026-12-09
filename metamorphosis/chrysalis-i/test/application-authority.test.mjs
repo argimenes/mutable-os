@@ -328,6 +328,13 @@ test('permanent editor retirement ends its owner listener while the lease keeps 
   invokeRoot(doc, 'sample/add-text@1');
   const created = doc.editor({ owner: doc.owner, id: 'line' });
   let editorEnded = 0;
+  let structureEnded = 0;
+  doc.subscribeStructure(
+    { owner: doc.owner, id: 'line' },
+    () => {},
+    undefined,
+    () => structureEnded++,
+  );
   let leaseEnded = 0;
   const delivered = [];
   created.subscribeOwner(
@@ -346,10 +353,12 @@ test('permanent editor retirement ends its owner listener while the lease keeps 
     .editor(doc.first)
     .dispatch({ kind: 'replace', start: 0, end: 0, text: 'alternate' }, doc.revision);
   assert.equal(editorEnded, 1);
+  assert.equal(structureEnded, 1);
   assert.equal(leaseEnded, 0);
   assert.deepEqual(delivered, [2, 3]);
   doc.close({ discard: true });
   assert.equal(editorEnded, 1);
+  assert.equal(structureEnded, 1);
   assert.equal(leaseEnded, 1);
 });
 
@@ -411,4 +420,109 @@ test('an installation fault preserves the stored image and explicitly discarding
   assert.notEqual(reopened.epoch, epoch);
   assert.equal(reopened.editor(reopened.first).read(), 'checkpoint');
   reopened.close();
+});
+
+test('reference accessors can revoke an actor before graph reads or observer registration', async () => {
+  const { resolver, commands } = createFixture();
+  const peer = await resolver.create('getter.ink');
+  let state;
+  commands.register({
+    key: 'sample/read@1',
+    action: 'edit',
+    args: argumentsOf(),
+    contextual: true,
+    prepare: (_, context) => {
+      state = context;
+      return { kind: 'replace', start: 0, end: 0, text: '' };
+    },
+  });
+  let delivered = 0;
+  for (const read of [
+    (lease, ref) => lease.subscribeStructure(ref, () => delivered++),
+    (lease, ref) => lease.parent(ref),
+    (lease, ref) => lease.settings(ref),
+    (lease, ref) => lease.type(ref),
+    (lease, ref) => lease.targets(ref, 'content'),
+    (_, ref) => state.parent(ref),
+    (_, ref) => state.targets(ref, 'content'),
+    (_, ref) => state.type(ref),
+    (_, ref) => state.capabilities(ref),
+    (_, ref) => state.movable(ref, 'content'),
+  ]) {
+    const lease = await resolver.open('getter.ink');
+    lease.dispatch(
+      lease.first,
+      'sample/read@1',
+      {},
+      { epoch: lease.epoch, revision: lease.revision },
+    );
+    const ref = {
+      owner: lease.owner,
+      get id() {
+        lease.close();
+        return peer.root.id;
+      },
+    };
+    assert.throws(
+      () => read(lease, ref),
+      (e) => e.code === 'disposed',
+    );
+  }
+  invokeRoot(peer, 'sample/add-text@1');
+  assert.equal(delivered, 0);
+  peer.close({ discard: true });
+});
+
+test('temporary registration handles are withdrawn once on synchronous close, failure or lease withdrawal', () => {
+  for (const exit of ['source', 'failure', 'lease']) {
+    const { registry, commands } = createFixture();
+    const resident = reconstruct(registry, newDocument('registration'), false);
+    const runtime = resident.runtime;
+    const real = runtime.editor(resident.first);
+    const replaced = Object.create(null, Object.getOwnPropertyDescriptors(real));
+    let releases = 0,
+      failures = 0,
+      closes = 0;
+    const terminalSource = {
+      ...replaced,
+      subscribe(_, close, fail) {
+        if (exit === 'source') close();
+        else if (exit === 'failure') fail(Error('terminal'));
+        else lease.close();
+        return () => releases++;
+      },
+    };
+    resident.runtime = { ...runtime, editorIfAvailable: () => terminalSource };
+    const lease = createResidentLease(
+      resident,
+      resident.first,
+      undefined,
+      {
+        key: 'registration.ink',
+        stored: () => true,
+        isFinalClient: () => true,
+        releaseClient: (cleanup) => cleanup(),
+      },
+      { registry, commands: commandAdmission(commands), authorize: () => true },
+    );
+    try {
+      const subscribe = () =>
+        lease.editor(lease.first).subscribe(
+          () => {},
+          () => closes++,
+          () => failures++,
+        );
+      if (exit === 'lease') assert.throws(subscribe, (e) => e.code === 'disposed');
+      else {
+        const stop = subscribe();
+        stop();
+      }
+      assert.equal(releases, 1);
+      assert.equal(closes, exit === 'failure' ? 0 : 1);
+      assert.equal(failures, exit === 'failure' ? 1 : 0);
+    } finally {
+      lease.close({ discard: true });
+      runtime.dispose();
+    }
+  }
 });

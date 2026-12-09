@@ -96,29 +96,45 @@ export function createResidentLease(
     closed?: () => void,
     failed?: (reason: unknown) => void,
   ) {
-    const withdraw = register(endSubscription, (reason) => {
-      if (leaseCleanups.delete(endSubscription)) failed?.(reason);
-    });
+    let withdraw: (() => void) | undefined;
     function endSubscription() {
       if (!leaseCleanups.delete(endSubscription)) return;
-      withdraw();
+      withdraw?.();
       closed?.();
     }
+    // A substituted source can close or fail before returning its unsubscribe handle.
+    // Enrol the terminal hook first, then release a late handle if the claim already ended.
     leaseCleanups.add(endSubscription);
+    try {
+      withdraw = register(endSubscription, (reason) => {
+        if (leaseCleanups.delete(endSubscription)) failed?.(reason);
+      });
+      if (!leaseCleanups.has(endSubscription)) withdraw();
+      requireLiveLease();
+    } catch (reason) {
+      leaseCleanups.delete(endSubscription);
+      throw reason;
+    }
     return () => {
-      if (leaseCleanups.delete(endSubscription)) withdraw();
+      if (leaseCleanups.delete(endSubscription)) withdraw?.();
     };
+  }
+  /** Capture the owner and local ID before borrowing a runtime query or subscription.
+   * A caller's getters can release the lease. Recheck before handing the runtime plain data. */
+  function captureLiveReference(reference: Ref): Ref {
+    requireLiveLease();
+    if (reference === root) return root;
+    const { owner, id } = reference;
+    requireLiveLease();
+    if (owner !== resident.owner) throw refusal('forbidden', 'Target belongs to another Document');
+    if (typeof id !== 'string') throw refusal('invalid', 'Expected a Block ID');
+    return id === root.id ? root : { owner, id };
   }
   /** Resolve one active target under this lease. Only a text target receives a local editor.
    * All targets reach the same owner version, history, checkpoint and save authority. */
   function createLeaseCommandContext(reference: Ref): ResolvedCommandTarget {
-    requireLiveLease();
-    const { owner, id } = reference;
-    // Reading a caller-supplied reference may synchronously release this lease.
-    requireLiveLease();
-    if (owner !== resident.owner) throw refusal('forbidden', 'Target belongs to another Document');
-    const isRoot = id === root.id;
-    const ref = isRoot ? root : { owner, id };
+    const ref = captureLiveReference(reference);
+    const isRoot = ref === root;
     let editor: Editor | undefined;
     try {
       if (!isRoot) editor = runtime.editorIfAvailable(ref);
@@ -138,10 +154,6 @@ export function createResidentLease(
       requireLiveLease();
       if (!editor) throw refusal('inapplicable', 'Command requires a Text Block');
       return editor;
-    }
-    function queryThroughLiveLease<P extends unknown[], T>(fn: (...args: P) => T, ...args: P): T {
-      requireLiveLease();
-      return fn(...args);
     }
     const context: ResolvedCommandTarget = {
       epoch: resident.epoch,
@@ -165,13 +177,12 @@ export function createResidentLease(
         target: resolvedRef,
         revision: resident.authority.revision,
         root,
-        parent: (r) => queryThroughLiveLease(runtime.parent, r),
-        targets: (r, role) => queryThroughLiveLease(runtime.targets, r, role),
-        type: (r) => queryThroughLiveLease(runtime.type, r),
-        capabilities: (ref) =>
-          registry.block(queryThroughLiveLease(runtime.type, ref)).capabilities,
+        parent: (r) => runtime.parent(captureLiveReference(r)),
+        targets: (r, role) => runtime.targets(captureLiveReference(r), role),
+        type: (r) => runtime.type(captureLiveReference(r)),
+        capabilities: (ref) => registry.block(runtime.type(captureLiveReference(ref))).capabilities,
         movable: (ref, role) =>
-          !!registry.block(queryThroughLiveLease(runtime.type, ref)).movableRoles?.includes(role),
+          !!registry.block(runtime.type(captureLiveReference(ref))).movableRoles?.includes(role),
         length: () => {
           return textEditor().length;
         },
@@ -428,30 +439,26 @@ export function createResidentLease(
       );
     },
     parent(ref) {
-      requireLiveLease();
-      return runtime.parent(ref);
+      return runtime.parent(captureLiveReference(ref));
     },
     settings(ref) {
-      requireLiveLease();
-      return runtime.settings(ref);
+      return runtime.settings(captureLiveReference(ref));
     },
     /** Track the unsubscribe handle for this parent on the lease. Explicit withdrawal removes
      * it from the lease cleanup set as well. */
-    subscribeStructure(ref, changed, failed) {
-      requireLiveLease();
+    subscribeStructure(ref, changed, failed, closed) {
+      const parent = captureLiveReference(ref);
       return trackLeaseSubscription(
-        (_, fail) => runtime.subscribeStructure(ref, changed, fail),
-        undefined,
+        (end, fail) => runtime.subscribeStructure(parent, changed, fail, end),
+        closed,
         failed,
       );
     },
     type(ref) {
-      requireLiveLease();
-      return runtime.type(ref);
+      return runtime.type(captureLiveReference(ref));
     },
     targets(ref, role) {
-      requireLiveLease();
-      return runtime.targets(ref, role);
+      return runtime.targets(captureLiveReference(ref), role);
     },
     get oldestUndoableRevision() {
       requireLiveLease();

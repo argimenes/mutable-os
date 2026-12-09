@@ -64,6 +64,8 @@ export interface Resource extends Topology {
     ref: Ref,
     changed: (event: RelationshipChange) => void,
     failed?: (reason: unknown) => void,
+    /** Called once at permanent target retirement or lease closure. Explicit withdrawal is silent. */
+    closed?: () => void,
   ): () => void;
   /** True once this client lease has expired, even if sibling leases remain active. */
   readonly closed: boolean;

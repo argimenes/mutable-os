@@ -346,8 +346,8 @@ export function createRuntime(
       return requireActiveNode(ref).settings;
     },
     relationshipRevision: (ref) => requireActiveNode(ref).relationshipRevision,
-    subscribeStructure(ref, receive, fail) {
-      return requireActiveNode(ref).changes.registerListener(receive, undefined, fail);
+    subscribeStructure(ref, receive, fail, close) {
+      return requireActiveNode(ref).changes.registerListener(receive, close, fail);
     },
     editorRevision(ref) {
       const node = requireActiveNode(ref);

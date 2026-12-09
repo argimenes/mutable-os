@@ -47,6 +47,8 @@ export interface Runtime extends Topology {
     parent: BlockReference,
     changed: (event: RelationshipChange) => void,
     failed?: (reason: unknown) => void,
+    /** Terminal channel closure or permanent retirement. Explicit withdrawal is silent. */
+    closed?: () => void,
   ): () => void;
   /** Resolve an active Block of any type to the authority retained for this Document residency. Unknown or inactive references fail. */
   documentAuthority(ref: BlockReference): DocumentAuthority;
