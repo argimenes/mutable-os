@@ -7,7 +7,12 @@
  * [Occurrence](../../ontology/glossary.md#term-occurrence) — one mounted presentation with its own overrides.
  * [Publication](../../ontology/glossary.md#term-publication) — observers read a coherent revision after installation.
  */
-import { equalSemanticValues, resolveBlockProperties } from '../index.ts';
+import { Channel } from '../shared/publication.ts';
+import {
+  equalSemanticValues,
+  resolveBlockProperties,
+  selectInheritableBlockProperties,
+} from '../index.ts';
 import type {
   BlockPresentationContext,
   Ref,
@@ -24,6 +29,11 @@ export type { BlockPresentationContext } from '../sdk.ts';
 export interface BlockEffectSurface {
   /** Actual content element, including the .flow element of the Text presenter. */
   readonly content: HTMLElement;
+  /** Report a layout-affecting visual change to the owning Text occurrence after the effect writes. */
+  invalidateLayout?(): void;
+  /** If another consumer is measuring or painting, retain this effect update for
+   * the next layout phase. False permits the existing immediate update. */
+  deferLateLayout?(apply: () => void): boolean;
   /** Accessible wrapper for this occurrence. May equal content for a structural Block. */
   readonly semantics: HTMLElement;
 }
@@ -44,7 +54,10 @@ type PropertySource = Pick<Runtime, 'type'> &
       | 'parent'
       | 'subscribeStructure'
     >
-  > & { readonly retrieved?: RetrievedBlock };
+  > & {
+    /** Pinned saved source available only in an independently mounted occurrence. */
+    readonly retrieved?: RetrievedBlock;
+  };
 type InheritedChange = (changed: readonly ResolvedBlockProperty[]) => void;
 type Own = (release: () => void) => void;
 
@@ -59,16 +72,13 @@ export class VisualPropertyParent {
   /** Only inheritable results are retained, in canonical group order. */
   #slots: readonly ResolvedBlockProperty[] = [];
   /** Only mounted immediate children or a direct source mount are listening. */
-  #listeners = new Set<InheritedChange>();
+  #listeners = new Channel<readonly ResolvedBlockProperty[]>();
   /** Read the immutable, applicable contributions retained for visual children at this revision. */
   readInheritedProperties() {
     return this.#slots;
   }
   subscribeInheritedChanges(changed: InheritedChange) {
-    this.#listeners.add(changed);
-    return () => {
-      this.#listeners.delete(changed);
-    };
+    return this.#listeners.registerListener(changed);
   }
   /** Notify mounted children only when meaning, value or provenance changes in an inheritable slot. */
   publishInheritedChanges(next: readonly ResolvedBlockProperty[]) {
@@ -87,7 +97,12 @@ export class VisualPropertyParent {
     }
     changed.push(...previous.values());
     this.#slots = next;
-    if (changed.length) for (const receive of this.#listeners) receive(changed);
+    if (changed.length)
+      this.#listeners.notifyEligibleListeners(
+        changed,
+        () => {},
+        () => {},
+      );
   }
 }
 
@@ -106,6 +121,8 @@ function releasePresentationResources(releases: (() => void)[]) {
 }
 
 interface MountPropertySource {
+  /** Shared layout-phase safeguard for structural views without a Text coordinator. */
+  deferLateLayout?(apply: () => void): boolean;
   /** Borrow only while the parent view's lifetime is live. */
   readonly runtime: PropertySource;
   /** Source being presented, possibly as an isolated root. */
@@ -150,6 +167,7 @@ function observeEffectiveProperties(
       entity,
       inherited: parent?.readInheritedProperties() ?? runtime.retrieved?.inheritedBlockProperties,
       defaults: context?.defaults,
+      onIntrinsicFailure: context?.onProviderFailure,
       occurrence: placement && { id: placement.id, properties: placement.properties() },
     });
     if (!live) return;
@@ -160,9 +178,7 @@ function observeEffectiveProperties(
     );
     receive(winners);
     if (live)
-      descendants.publishInheritedChanges(
-        winners.filter((winner) => registry.blockProperty(winner.type)?.inherit),
-      );
+      descendants.publishInheritedChanges(selectInheritableBlockProperties(registry, winners));
   }
   function refreshObservedSource() {
     try {
@@ -281,18 +297,38 @@ export function mountPropertyPresentation(
   onClose: Own,
   fail: (reason: unknown) => void,
 ) {
-  const installed = new Map<string, { property: ResolvedBlockProperty; release: () => void }>();
+  const installed = new Map<
+    string,
+    {
+      /** Latest offered value, retained after provider failure to avoid unrelated retries. */
+      property: ResolvedBlockProperty;
+      /** Cleanup of a successfully installed binding. */
+      release?: () => void;
+    }
+  >();
   let winners: readonly ResolvedBlockProperty[] = [];
   let surface: BlockEffectSurface | undefined;
   let closed = false;
   onClose(() => {
     closed = true;
-    const all = Array.from(installed.values(), (entry) => entry.release);
+    const all = Array.from(installed.values(), (entry) => () => entry.release?.());
     installed.clear();
     releasePresentationResources(all);
   });
+  /** Diagnostics observe a retired or uninstalled effect. They cannot dispose an unrelated view. */
+  function reportEffectFailure(type: string, error: unknown) {
+    try {
+      source.context?.onProviderFailure?.(type, error);
+    } catch {
+      // The diagnostic hook is an observer of this provider-local failure.
+    }
+  }
   function paintWinners() {
     if (!surface || closed) return;
+    function signalMetricDamage(key: string) {
+      if (registry.blockProperty(key)?.invalidates?.includes('geometry'))
+        surface?.invalidateLayout?.();
+    }
     const remaining = new Set(installed.keys());
     for (const winner of winners) {
       const effect = effects.get(winner.type);
@@ -301,9 +337,24 @@ export function mountPropertyPresentation(
       const previous = installed.get(winner.group);
       if (sameVisualValue(previous?.property, winner)) continue;
       installed.delete(winner.group);
-      previous?.release();
+      if (previous) signalMetricDamage(previous.property.type);
+      signalMetricDamage(winner.type);
+      try {
+        previous?.release?.();
+      } catch (error) {
+        reportEffectFailure(previous!.property.type, error);
+      }
       if (closed) return;
-      const release = effect(surface, winner);
+      let release: () => void;
+      try {
+        release = effect(surface, winner);
+      } catch (error) {
+        // Retain the failed value as a comparison key. Unrelated refreshes do not
+        // retry it. A different value or a new occurrence gets a fresh binding.
+        if (!closed) installed.set(winner.group, { property: winner });
+        reportEffectFailure(winner.type, error);
+        continue;
+      }
       if (closed) {
         release();
         return;
@@ -313,8 +364,41 @@ export function mountPropertyPresentation(
     for (const group of remaining) {
       const prior = installed.get(group)!;
       installed.delete(group);
-      prior.release();
+      signalMetricDamage(prior.property.type);
+      try {
+        prior.release?.();
+      } catch (error) {
+        reportEffectFailure(prior.property.type, error);
+      }
     }
+  }
+  /** Preserve the synchronous visual contract outside a running read/paint phase.
+   * During either phase, declare metric damage before deferring the DOM writes so
+   * another consumer cannot mistake the superseded projection for current geometry. */
+  function reconcileWinnerEffects() {
+    if (!surface || closed) return;
+    if (!(surface.deferLateLayout ?? source.deferLateLayout)?.(paintWinners)) {
+      paintWinners();
+      return;
+    }
+    if (!surface.invalidateLayout) return;
+    const contributesMetrics = (type: string) =>
+      effects.has(type) && registry.blockProperty(type)?.invalidates?.includes('geometry');
+    const remaining = new Map(installed);
+    for (const winner of winners) {
+      const previous = remaining.get(winner.group);
+      remaining.delete(winner.group);
+      if (
+        !sameVisualValue(previous?.property, winner) &&
+        (contributesMetrics(winner.type) ||
+          (previous && contributesMetrics(previous.property.type)))
+      ) {
+        surface.invalidateLayout();
+        return;
+      }
+    }
+    if ([...remaining.values()].some((entry) => contributesMetrics(entry.property.type)))
+      surface.invalidateLayout();
   }
   const parent =
     source.parent ??
@@ -326,7 +410,7 @@ export function mountPropertyPresentation(
     { ...source, parent },
     (next) => {
       winners = next;
-      paintWinners();
+      reconcileWinnerEffects();
     },
     onClose,
     fail,
@@ -337,7 +421,7 @@ export function mountPropertyPresentation(
     present(target: BlockEffectSurface) {
       if (surface) throw Error('Block Property surface already selected');
       surface = target;
-      paintWinners();
+      reconcileWinnerEffects();
     },
   };
 }

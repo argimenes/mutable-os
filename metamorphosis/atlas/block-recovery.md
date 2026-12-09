@@ -29,6 +29,8 @@ The I3 laboratory and independent-provider tests qualify these four representati
 
 **Whole-Block presentation.** A structural provider can advertise a visual surface and author a background without a text buffer. A text-bearing composite can contribute foreground or size to its mounted children. The independent reading-status provider adds an editorial meaning and one disposable effect shared by live and retrieved occurrences. Rich search consumes the saved source edition through the ordinary registered view. Dossier and Portal hosts can reuse these contracts as their own behaviour is recovered. [Independent consumer](../chrysalis-i/qualification/i5b/reading-status.mjs) · [Construction and qualification](../verification/i5-consolidation/delivery.md)
 
+**Annotated Text and result fragments.** The Text Block now presents independent native run and SVG contributions across wrapping, including discontinuous and cross-Block Properties. The registered proof bracket mounts on either an editable Block or a clipped immutable result. The Minimap and source readout subscribe independently through the same presentation cadence. Future reading instruments can reuse that capability with their own lifetimes. [Independent consumers](../chrysalis-i/qualification/i5c/minimap.mjs) · [I5-C submission](../verification/i5c/delivery.md)
+
 ## Glossary
 
 - [Portal](../ontology/glossary.md#concept-portal) — Material providing access to another target such as a block, section or passage.

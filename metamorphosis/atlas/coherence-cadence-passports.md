@@ -110,6 +110,10 @@ A Data Structure Passport should link the cadence that establishes each relevant
 
 On a semantic transfer from A to B, the writer admits A's departure and B's arrival at one base revision. It installs both Block indexes, the header membership, the current target and both content stamps. Once history and the content token agree, both deltas become available. The first A callback can read B’s arrival. The final owner callback has the same entitlement. On return, saved deltas cease to grant access to historical detail. Updating a shared header stamps each distinct live target once. [Earliest and latest observer witness](../chrysalis-i/test/semantic-authority.test.mjs)
 
+## CC02 · Temporal Coherence through Deferred Reactions
+
+A notification can synchronously update the consumer’s damage set and enqueue a keyed callback in its own scope. All mounted consumers sharing a registry and browser Window use one cadence. Layout reconciles writes affecting metrics, Measure installs coherent geometry by occurrence, and Paint consumes those generations. The registry owns scheduling, the occurrence owns validity, and the caller owns damage. A failure cancels the failing scope's pending work. Exact navigation reconciles only the relevant occurrence's layout while the environment is idle. [Flow diagram](../specifications/chrysalis-i/services.md#temporal-coherence-through-deferred-reactions) · [Operation trace and independent controls](../chrysalis-i/test/frame-coordinator.test.mjs)
+
 ## Glossary
 
 - [Nexus](../ontology/glossary.md#term-nexus) — An operation whose simplicity, correctness or cost disproportionately affects surrounding code.

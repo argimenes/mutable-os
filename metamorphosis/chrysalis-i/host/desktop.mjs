@@ -74,6 +74,7 @@ async function mountDesktop(config) {
   const views = createViews(
     topology ? (graph, root) => createNavigationResolver(registry, graph, root) : undefined,
     interactions?.block,
+    {semanticPresentation: config.semanticPresentation !== false},
   );
   if (topology) {
     installMoveCommand(commands);

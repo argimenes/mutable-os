@@ -7,7 +7,14 @@
  * [Occurrence](../../ontology/glossary.md#term-occurrence) — One placement with its own eligible overrides.
  * [Admission](../../ontology/glossary.md#term-admission) — Capture and validate before authoritative mutation.
  */
-import type { BlockPropertyCommand, BlockPropertyDescriptor, JsonValue, Registry } from '../sdk.ts';
+import type {
+  BlockPropertyCommand,
+  BlockPropertyDescriptor,
+  BlockPropertyType,
+  BlockPropertyValue,
+  JsonValue,
+  Registry,
+} from '../sdk.ts';
 import { requireBlockPropertyType } from './registry.ts';
 import { captureSemanticValue, equalSemanticValues } from './semantic-json.ts';
 
@@ -17,7 +24,13 @@ type Scope = 'entity' | 'occurrence';
  * hosts supply Web Crypto. This small capability declaration keeps the SDK
  * usable by a headless consumer without browser DOM type declarations. */
 function allocateDescriptorId(): string {
-  const host = globalThis as typeof globalThis & { crypto?: { randomUUID(): string } };
+  const host = globalThis as typeof globalThis & {
+    /** Optional platform entropy source. Allocation refuses in an unsupported host. */
+    crypto?: {
+      /** Generate one opaque persistent descriptor identity. */
+      randomUUID(): string
+    }
+  };
   if (!host.crypto?.randomUUID) throw Error('Block Property authoring requires a UUID source');
   return host.crypto.randomUUID();
 }
@@ -36,10 +49,50 @@ function capturePropertyValue(
   return captured;
 }
 
+/** Capture one entity's complete locally implied slot list before installation or presentation.
+ * Intrinsic outputs are terminal defaults. They do not recursively invoke another intrinsic.
+ * An absent target, forbidden entity scope or invalid JSON/value refuses the whole list.
+ * A known well-formed slot for a different Block capability simply does not apply here. */
+export function captureIntrinsicContributions(
+  registry: Registry,
+  capabilities: readonly string[],
+  definition: BlockPropertyType,
+  value: JsonValue,
+): readonly BlockPropertyValue[] {
+  if (!definition.intrinsic) return [];
+  const offered = definition.intrinsic(value);
+  if (!Array.isArray(offered))
+    throw Error('Invalid intrinsic contribution list for ' + definition.key);
+  const applicable: BlockPropertyValue[] = [];
+  for (const { type, value: implied } of offered) {
+    const target = registry.blockProperty(type);
+    if (!target || !target.scopes.includes('entity'))
+      throw Error('Unavailable intrinsic entity type: ' + type);
+    const validated = capturePropertyValue(target, implied);
+    if (target.appliesTo.some((capability) => capabilities.includes(capability))) {
+      applicable.push(Object.freeze({ type, value: validated }));
+    }
+  }
+  return Object.freeze(applicable);
+}
+
+/** A descriptor's immutable value was accepted by this exact installed definition.
+ * The weak key lives only as long as a caller or a history image retains that descriptor.
+ * New wire objects and other registries still perform full admission. This permits
+ * reading or replaying a valid descriptor after its provider breaks its purity promise. */
+const admittedDefinitions = new WeakMap<BlockPropertyDescriptor, BlockPropertyType>();
+
+/** Capture an identity and bind its frozen value to the versioned schema that admitted it. */
+function makeAdmittedDescriptor(id: string, definition: BlockPropertyType, value: JsonValue) {
+  const descriptor = Object.freeze({ id, type: definition.key, value });
+  admittedDefinitions.set(descriptor, definition);
+  return descriptor;
+}
+
 /** Admit a saved scope in array order. Identity is unique within the Block or
  * placement. Duplicate group membership refuses the whole candidate. The wire
  * adapter owns opaque records and supplies the registered subset here. */
-export function admitBlockProperties(
+export function captureDirectBlockProperties(
   registry: Registry,
   capabilities: readonly string[],
   scope: Scope,
@@ -50,7 +103,8 @@ export function admitBlockProperties(
   const ids = new Set<string>();
   const groups = new Set<string>();
   return Object.freeze(
-    Array.from(descriptors, ({ id, type, value }) => {
+    Array.from(descriptors, (descriptor) => {
+      const { id, type, value } = descriptor;
       const definition = requireBlockPropertyType(registry, capabilities, type, scope);
       if (typeof id !== 'string' || !id || ids.has(id))
         throw Error('Invalid or duplicate Block Property identity');
@@ -58,9 +112,30 @@ export function admitBlockProperties(
         throw Error('Conflicting Block Property group ' + definition.group);
       ids.add(id);
       groups.add(definition.group);
-      return Object.freeze({ id, type, value: capturePropertyValue(definition, value) });
+      if (admittedDefinitions.get(descriptor) === definition) return descriptor;
+      return makeAdmittedDescriptor(id, definition, capturePropertyValue(definition, value));
     }),
   );
+}
+
+/** Admit a complete cold scope before a Document, Workspace or derived edition is published.
+ * Only entities produce intrinsic defaults. Occurrence overrides are terminal explicit
+ * presentation values, even for a type that also offers entity-derived defaults. */
+export function admitBlockProperties(
+  registry: Registry,
+  capabilities: readonly string[],
+  scope: Scope,
+  descriptors: readonly BlockPropertyDescriptor[],
+): readonly BlockPropertyDescriptor[] {
+  const direct = captureDirectBlockProperties(registry, capabilities, scope, descriptors);
+  if (scope === 'entity') {
+    for (const descriptor of direct) {
+      const definition = registry.blockProperty(descriptor.type)!;
+      if (definition.intrinsic)
+        captureIntrinsicContributions(registry, capabilities, definition, descriptor.value);
+    }
+  }
+  return direct;
 }
 
 /** Prepare one edit against an admitted scope. A group replacement occupies the
@@ -84,16 +159,19 @@ export function prepareBlockPropertyChange(
   const { type, value } = command;
   const definition = requireBlockPropertyType(registry, capabilities, type, scope);
   const captured = capturePropertyValue(definition, value);
+  if (scope === 'entity' && definition.intrinsic) {
+    captureIntrinsicContributions(registry, capabilities, definition, captured);
+  }
   const index = existing.findIndex(
     (property) => registry.blockProperty(property.type)?.group === definition.group,
   );
   const previous = existing[index];
   if (previous?.type === type && equalSemanticValues(previous.value, captured)) return existing;
-  const descriptor = Object.freeze({
-    id: previous?.id ?? allocateDescriptorId(),
-    type,
-    value: captured,
-  });
+  const descriptor = makeAdmittedDescriptor(
+    previous?.id ?? allocateDescriptorId(),
+    definition,
+    captured,
+  );
   return Object.freeze(
     previous ? existing.toSpliced(index, 1, descriptor) : [...existing, descriptor],
   );

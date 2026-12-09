@@ -44,13 +44,30 @@ const presentHeading: BlockPropertyEffect = ({ semantics }, { value }) => {
   };
 };
 
+/** Use the same local fragment and keyed path capability as any registered provider.
+ * The coordinator has already placed overlapping strokes into shared lanes. */
+function underlineRenderer(stroke: string): import('../html.ts').StandoffRenderer {
+  return {
+    render(slice, drawing) {
+      for (const box of slice.fragments)
+        drawing.path(box.key, 'M ' + box.x + ' ' + box.laneY + ' h ' + box.width, stroke);
+    },
+  };
+}
 /** Register each foundation view and both annotation styles in the supplied view registry.
  * Text view options belong to the embedding host. */
 export function installFoundationViews(
-  views: Pick<ReturnType<typeof createViews>, 'register' | 'registerMark' | 'registerBlockEffect'>,
+  views: Pick<
+    ReturnType<typeof createViews>,
+    'register' | 'registerMark' | 'registerBlockEffect' | 'registerStandoffRenderer'
+  >,
   registry: Registry,
   options: TextViewOptions = {},
 ) {
+  views.registerStandoffRenderer(types.bold, { run: { fontWeight: 'bold' } });
+  views.registerStandoffRenderer(types.italic, { run: { fontStyle: 'italic' } });
+  views.registerStandoffRenderer(types.underlineRed, underlineRenderer('red'));
+  views.registerStandoffRenderer(types.underlineBlue, underlineRenderer('blue'));
   views.registerBlockEffect(registry, types.heading, presentHeading);
   views.registerBlockEffect(registry, types.background, paintContentStyle('background-color'));
   views.registerBlockEffect(registry, types.textColour, paintContentStyle('color'));

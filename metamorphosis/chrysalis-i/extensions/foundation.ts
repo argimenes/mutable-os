@@ -15,9 +15,19 @@ import {
   membership as createContentMembershipRoles,
   sequence as createSequenceNavigationPolicy,
 } from './topology.ts';
-import type { BlockAdmissionRecord, BlockType, GraphAdmissionRecord, BlockReference, Registry, Role } from '../sdk.ts';
+import type {
+  BlockAdmissionRecord,
+  BlockType,
+  GraphAdmissionRecord,
+  BlockReference,
+  Registry,
+  Role,
+} from '../sdk.ts';
 
-import { foundationBlockProperties, foundationBlockPropertyKeys } from './foundation-block-properties.ts';
+import {
+  foundationBlockProperties,
+  foundationBlockPropertyKeys,
+} from './foundation-block-properties.ts';
 
 export const types = Object.freeze({
   ...foundationBlockPropertyKeys,
@@ -26,6 +36,10 @@ export const types = Object.freeze({
   application: 'core/application@1',
   document: 'core/document@1',
   text: 'core/text@1',
+  bold: 'core/bold@1',
+  italic: 'core/italic@1',
+  underlineRed: 'core/underline-red@1',
+  underlineBlue: 'core/underline-blue@1',
   red: 'trial/red@1',
   blue: 'trial/blue@1',
 });
@@ -78,7 +92,13 @@ export function installFoundation(registry: Registry, authoring = true) {
     },
     {
       key: types.document,
-      capabilities: ['owner.root', 'document', 'composition.host', 'visual.surface', 'text.composite'],
+      capabilities: [
+        'owner.root',
+        'document',
+        'composition.host',
+        'visual.surface',
+        'text.composite',
+      ],
       navigation: { ...createSequenceNavigationPolicy('content'), verticalTraversal: 'sequential' },
       movableRoles: authoring ? ['content'] : [],
       roles: [
@@ -96,6 +116,21 @@ export function installFoundation(registry: Registry, authoring = true) {
     blocks,
     blockProperties: foundationBlockProperties(),
     annotations: [
+      ...(
+        [
+          ['Bold', types.bold],
+          ['Italic', types.italic],
+          ['Red underline', types.underlineRed],
+          ['Blue underline', types.underlineBlue],
+        ] as const
+      ).map(([label, key]) => ({
+        key,
+        label,
+        includeStart: false,
+        includeEnd: false,
+        anchorKinds: ['range'] as const,
+        validateValue: (value: unknown) => value === true,
+      })),
       { key: types.red, label: 'Red', includeStart: false, includeEnd: false },
       { key: types.blue, label: 'Blue', includeStart: false, includeEnd: false },
     ],
@@ -112,7 +147,10 @@ export const refs = Object.freeze({
  * carries the caller’s source string. */
 export function trialGraph(text: string): GraphAdmissionRecord {
   const trialRefs = refs;
-  const createTrialBlock = (ref: BlockReference, type: string): BlockAdmissionRecord => ({ ...ref, type });
+  const createTrialBlock = (ref: BlockReference, type: string): BlockAdmissionRecord => ({
+    ...ref,
+    type,
+  });
   return {
     blocks: [
       createTrialBlock(trialRefs.workspace, types.workspace),

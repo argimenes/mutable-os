@@ -80,6 +80,7 @@ test('the semantic entry point exposes factories, Cell projection and pure Block
     'materialiseCells',
     'prepareBlockPropertyChange',
     'resolveBlockProperties',
+    'selectInheritableBlockProperties',
   ]);
 });
 

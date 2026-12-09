@@ -11,6 +11,24 @@
 export { createViews } from './html/views.ts';
 export type { ViewPort } from './html/views.ts';
 export { mountText } from './html/text-view.ts';
-export type { MarkStyle, TextViewOptions, TextSurface } from './html/text-view.ts';
+export type {
+  MarkStyle,
+  TextViewOptions,
+  TextSurface,
+  PresentationInspection,
+} from './html/text-view.ts';
 
-export type { BlockPresentationContext, BlockEffectSurface, BlockPropertyEffect } from './html/block-presentation.ts';
+export type {
+  BlockPresentationContext,
+  BlockEffectSurface,
+  BlockPropertyEffect,
+} from './html/block-presentation.ts';
+
+export type {
+  RenderSlice,
+  RenderFragment,
+  OwnedDrawing,
+  StandoffRenderer,
+} from './html/standoff-rendering.ts';
+
+export type { FrameScope, FramePhase } from './html/frame-coordinator.ts';

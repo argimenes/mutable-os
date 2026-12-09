@@ -1,0 +1,83 @@
+(node:70197) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:70198) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: source defaults retain their presentation layer across depth, reconstruction, refresh and override removal
+not ok 1 - source defaults retain their presentation layer across depth, reconstruction, refresh and override removal
+  ---
+  duration_ms: 59.200083
+  location: '/private/tmp/chrysalis-i5c.Ms5ByG/control/metamorphosis/chrysalis-i/test/cascade-editions.test.mjs:41:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+        'host',
+    +   'provider'
+    -   'host'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'host'
+    1: 'host'
+  actual:
+    0: 'host'
+    1: 'provider'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/chrysalis-i5c.Ms5ByG/control/metamorphosis/chrysalis-i/test/cascade-editions.test.mjs:89:14)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# (node:70199) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: invalid or throwing intrinsic refuses the authority atomically and rejects cold editions before any row write
+not ok 2 - invalid or throwing intrinsic refuses the authority atomically and rejects cold editions before any row write
+  ---
+  duration_ms: 13.6595
+  location: '/private/tmp/chrysalis-i5c.Ms5ByG/control/metamorphosis/chrysalis-i/test/intrinsic-admission.test.mjs:41:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/chrysalis-i5c.Ms5ByG/control/metamorphosis/chrysalis-i/test/intrinsic-admission.test.mjs:59:12)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:934:25)
+    Test.start (node:internal/test_runner/test:833:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: a late provider fault loses only its entire derived list; text edits and replay never run the provider
+not ok 3 - a late provider fault loses only its entire derived list; text edits and replay never run the provider
+  ---
+  duration_ms: 6.746
+  location: '/private/tmp/chrysalis-i5c.Ms5ByG/control/metamorphosis/chrysalis-i/test/intrinsic-admission.test.mjs:90:1'
+  failureType: 'testCodeFailure'
+  error: 'Invalid resolved Block Property: core/font-size@1'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    placeContribution (file:///private/tmp/chrysalis-i5c.Ms5ByG/control/metamorphosis/chrysalis-i/core/block-property-resolution.ts:66:13)
+    resolveBlockProperties (file:///private/tmp/chrysalis-i5c.Ms5ByG/control/metamorphosis/chrysalis-i/core/block-property-resolution.ts:108:9)
+    read (file:///private/tmp/chrysalis-i5c.Ms5ByG/control/metamorphosis/chrysalis-i/test/intrinsic-admission.test.mjs:110:5)
+    TestContext.<anonymous> (file:///private/tmp/chrysalis-i5c.Ms5ByG/control/metamorphosis/chrysalis-i/test/intrinsic-admission.test.mjs:124:19)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:934:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:633:18)
+    Test.postRun (node:internal/test_runner/test:1045:19)
+    Test.run (node:internal/test_runner/test:973:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 0
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 872.89625

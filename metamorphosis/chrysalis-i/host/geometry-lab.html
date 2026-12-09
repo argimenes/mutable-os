@@ -1,0 +1,75 @@
+<!doctype html>
+<!--
+Glossary
+[Occurrence](../../ontology/glossary.md#term-occurrence) — a separately mounted view of a single source.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Semantic presentation · Chrysalis</title>
+    <link rel="stylesheet" href="/geometry-lab.css" />
+  </head>
+  <body>
+    <header>
+      <a href="/">Chrysalis desktop</a>
+      <h1>Semantic presentation laboratory</h1>
+    </header>
+    <main>
+      <section aria-label="Presentation controls" class="controls">
+        <label
+          >First view width <output id="width-value">480 px</output
+          ><input id="width" type="range" min="180" max="700" value="480"
+        /></label>
+        <label
+          >First view type size <output id="size-value">18 px</output
+          ><input id="size" type="range" min="12" max="34" value="18"
+        /></label>
+        <label>Proof ink <input id="ink" type="color" value="#28564b" /></label>
+        <button id="retire">Remove proof mark</button>
+        <button id="undo">Undo</button><button id="redo">Redo</button
+        ><button id="inspect">Refresh counters</button
+        ><button id="refresh">Save and refresh excerpt</button>
+      </section>
+      <div class="columns">
+        <section>
+          <h2>First live occurrence</h2>
+          <div class="mount" id="first"></div>
+          <output id="first-counts"></output>
+        </section>
+        <section>
+          <h2>Second live occurrence</h2>
+          <div class="mount" id="second"></div>
+          <output id="second-counts"></output>
+        </section>
+      </div>
+      <div class="columns">
+        <section>
+          <h2>Saved excerpt</h2>
+          <div class="mount" id="excerpt"></div>
+          <output id="edition"></output>
+        </section>
+        <section>
+          <h2>Related source Block</h2>
+          <div class="mount" id="other"></div>
+        </section>
+      </div>
+      <section aria-label="First occurrence annotation overview" class="overview">
+        <h2>Annotation overview</h2>
+        <svg
+          id="minimap"
+          aria-label="Minimap of the first occurrence"
+          role="img"
+          preserveAspectRatio="xMinYMid meet"
+        ></svg>
+        <output id="readout"></output>
+      </section>
+      <details open>
+        <summary>Empty source and point anchor</summary>
+        <div class="mount" id="empty"></div>
+      </details>
+      <p role="status" id="status"></p>
+    </main>
+    <script type="module" src="/geometry-lab.js"></script>
+  </body>
+</html>

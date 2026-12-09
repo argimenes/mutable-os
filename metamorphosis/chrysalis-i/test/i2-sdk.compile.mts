@@ -118,7 +118,10 @@ export function contributeMenu(commands: CommandRegistry, resource: Resource, si
 /** Register a semantic edit using the actor's contextual command port. The explicit
  * Property ID permits two coincident Properties to remain independently selectable. */
 export function registerRetireProperty(commands: CommandRegistry) {
-  return commands.register<{ property: number }>({
+  return commands.register<{
+    /** Authored Property identity to retire in the actor's Document. */
+    property: number
+  }>({
     key: 'example/retire-proof@1',
     action: 'edit',
     args: argumentsOf({ property: { type: 'integer', minimum: 1 } }),

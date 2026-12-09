@@ -19,7 +19,15 @@ import type {
   ResolvedBlockProperty,
 } from '../sdk.ts';
 import { captureSemanticValue } from './semantic-json.ts';
-import { admitBlockProperties } from './block-properties.ts';
+import { captureDirectBlockProperties, captureIntrinsicContributions } from './block-properties.ts';
+
+/** Select meanings allowed to cross a visual parent edge. Entity and intrinsic values
+ * refer to a descriptor. An actual parent occurrence can supply its own identified
+ * override. Defaults belong to each eligible consumer's presentation policy.
+ * Saving or passing a default through a parent cannot give it inherited precedence. */
+export function selectInheritableBlockProperties(registry: Registry, winners: readonly ResolvedBlockProperty[]) {
+  return winners.filter((row) => row.provenance.property !== undefined && registry.blockProperty(row.type)?.inherit);
+}
 
 /** Compute one winner per group using host defaults, parent, intrinsic, entity and occurrence
  * precedence. Authored descriptors retain their stable source identity through inheritance.
@@ -40,7 +48,7 @@ export function resolveBlockProperties(
     descriptors: readonly BlockPropertyDescriptor[],
     scope: BlockPropertyScope,
   ) {
-    return admitBlockProperties(
+    return captureDirectBlockProperties(
       registry,
       capabilities,
       scope,
@@ -76,15 +84,15 @@ export function resolveBlockProperties(
   }
 
   for (const type of registry.blockPropertyDefaults(capabilities)) {
-    placeContribution(type, type.defaultValue!, { layer: 'default', block: target });
+    placeContribution(type, type.defaultValue!, { layer: 'default', block: target, defaultSource: 'registered' });
   }
   for (const supplied of input.defaults ?? []) {
     const type = findApplicableDefinition(supplied.type);
-    if (type) placeContribution(type, supplied.value, { layer: 'default', block: target });
+    if (type) placeContribution(type, supplied.value, { layer: 'default', block: target, defaultSource: 'host' });
   }
   for (const parent of input.inherited ?? []) {
     const type = findApplicableDefinition(parent.type);
-    if (type?.inherit)
+    if (type?.inherit && parent.provenance.property !== undefined)
       placeContribution(type, parent.value, { ...parent.provenance, layer: 'inherited' });
   }
 
@@ -102,10 +110,27 @@ export function resolveBlockProperties(
     entityWinners.push(
       Object.freeze({ group: type.group, type: type.key, value, provenance: origin }),
     );
-    for (const implied of type.intrinsic?.(value) ?? []) {
-      const impliedType = findApplicableDefinition(implied.type);
-      if (impliedType)
-        placeContribution(impliedType, implied.value, { ...origin, layer: 'intrinsic' });
+    if (type.intrinsic) {
+      // Validate the entire provider output before publishing its first result. An extension
+      // breaking its determinism promise after admission loses only its implied slots.
+      let contributions: readonly BlockPropertyValue[];
+      try {
+        contributions = captureIntrinsicContributions(registry, capabilities, type, value);
+      } catch (error) {
+        try {
+          input.onIntrinsicFailure?.(type.key, error);
+        } catch {
+          // A diagnostic observer has no authority over the surviving winners.
+        }
+        continue;
+      }
+      for (const implied of contributions) {
+        const impliedType = registry.blockProperty(implied.type)!;
+        slots.set(impliedType.group, Object.freeze({
+          group: impliedType.group, type: implied.type, value: implied.value,
+          provenance: Object.freeze({ ...origin, layer: 'intrinsic' as const, intrinsicOf: type.key }),
+        }));
+      }
     }
   }
   for (const winner of entityWinners) slots.set(winner.group, winner);

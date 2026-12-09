@@ -134,6 +134,38 @@ Use `resource.changeBlockProperty(ref, {kind:'set', type:'core/heading@1', value
 
 Workspace hosts use `changePlacementProperties` and `subscribePlacementProperties` with the placement's client ID. The Workspace owns replay and explicit save of this durable override. A transient view can supply its own occurrence context to `mount` or `mountRetrieved`. The local desktop enables this capability by default. Set `CHRYSALIS_I5B_ENABLED=0` to disable it. Headless runtime and resolver construction accept `blockProperties: false`. [Workspace](application/workspace.mts) · [Actor-scoped authoring](application/lease.mts)
 
+## Present a Standoff Segment
+
+Install a semantic type in the semantic registry and its visual interpretation in the HTML view registry. A drawn provider receives the same `RenderSlice` for a live or independently retrieved occurrence. Its Segment uses full source coordinates. Its `coverage` uses the visible source interval. Each fragment supplies local geometry and its shared stroke lane. For clipped ranges, `startX` and `endX` appear only on fragments containing a true logical endpoint. A provider uses `drawing.path(key, d, colour)` or `drawing.label(key, at, text)` inside its callback. The runtime retains matching keys, removes omitted keys and withdraws all resources on retirement. For native weight or emphasis, register `{run: {fontWeight: 'bold'}}` or `{run: {fontStyle: 'italic'}}`. [Complete independent bracket](qualification/i5c/proof-bracket.mjs) · [Four foundation registrations](extensions/foundation-html.ts)
+
+## Coordinate independent deferred reactions
+
+A registered view has `port.frame`. A Text host can acquire the same scheduling environment in its `presentation` callback. Acquire a child scope for each independently removable consumer. Enqueue into Layout to change metrics, Measure to read layout, or Paint to draw. A geometry consumer can use the already measured fragments and skip its own native reads.
+
+```ts
+function observePassage(presentation: PresentationInspection, update: (ids: readonly (string | number)[]) => void) {
+  const frame = presentation.frame.reactions();
+  const paintKey = {};
+  const damage = new Set<string | number>();
+  const unsubscribe = presentation.observeGeometry(ids => {
+    for (const id of ids) damage.add(id);
+    frame.enqueue('paint', paintKey, () => {
+      const affected = [...damage];
+      damage.clear();
+      update(affected);
+    });
+  });
+  return () => {
+    unsubscribe();
+    frame.dispose();
+  };
+}
+```
+
+Re-enqueueing a key replaces its pending callback. The damage set keeps every affected ID. Withdrawal before the callback's turn makes it ineligible. A failing reaction cancels the consumer’s child scope and reports the error. The geometry port returns no exact slice while a demanded entry is stale. Close the consumer with its host or dispose it independently. The worked Minimap draws silhouettes from shared fragments. The revision readout combines two separate synchronous publications into one Paint reaction. [Minimap](qualification/i5c/minimap.mjs) · [Readout](qualification/i5c/source-readout.mjs)
+
+Start the desktop with `npm run start:i2` in this package and open `/geometry-lab`. The registry option `semanticPresentation: false` and desktop setting `CHRYSALIS_I5C_ENABLED=0` disable the new semantic renderer bindings. The ordinary editor's text and existing Highlight presentation remain available. The lab uses an in-memory resource and captures its next saved edition only when requested.
+
 ## Glossary
 
 - [Document](../ontology/glossary.md#concept-document) — Owns the active revision, history and saved content identity.

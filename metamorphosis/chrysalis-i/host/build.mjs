@@ -16,7 +16,7 @@ const packageDirectory = fileURLToPath(new URL('../', import.meta.url));
 await mkdir(packageDirectory + 'dist/i2', { recursive: true });
 await build({
   absWorkingDir: packageDirectory,
-  entryPoints: ['host/desktop.mjs'],
+  entryPoints: ['host/desktop.mjs', 'host/geometry-lab.mjs'],
   bundle: true,
   platform: 'browser',
   format: 'esm',
@@ -24,10 +24,10 @@ await build({
   conditions: ['browser'],
   define: { 'process.env.NODE_ENV': '"production"' },
   /** Fixed ES module URL requested by host/index.html and served from the desktop asset table. */
-  outfile: 'dist/i2/desktop.js',
+  outdir: 'dist/i2',
 });
 await Promise.all(
-  ['index.html', 'desktop.css'].map((assetFilename) =>
+  ['index.html', 'desktop.css', 'geometry-lab.html', 'geometry-lab.css'].map((assetFilename) =>
     copyFile(
       packageDirectory + 'host/' + assetFilename,
       packageDirectory + 'dist/i2/' + assetFilename,

@@ -17,6 +17,13 @@ import {
   type BlockEffectSurface,
   type VisualPropertyParent,
 } from './block-presentation.ts';
+import { browserFrameClock, createFrameCoordinator, type FrameScope } from './frame-coordinator.ts';
+import {
+  StandoffRenderers,
+  type RenderRegistration,
+  type StandoffRenderer,
+} from './standoff-rendering.ts';
+import type { StandoffAuthority } from '../sdk.ts';
 import type { MarkStyle } from './text-view.ts';
 import { mountNavigation, type Activate, type CaretTarget } from './navigation.ts';
 import type { navigatorFor } from '../navigation.ts';
@@ -34,6 +41,9 @@ import type {
 // The HTML host binds a registered type to its view. A view receives only its
 // own surface, text capability (on request), role traversal and disposal.
 export interface ViewPort {
+  /** Lazy scheduling capability owned by this mounted view. Child bindings acquire
+   * independent reaction scopes in the same host registry and browser Window. */
+  readonly frame: FrameScope;
   /** DOM element into which this particular Block occurrence renders. */
   host: HTMLElement;
   /** Root surface for this entire mounted occurrence tree, shared with descendant presenters. */
@@ -72,6 +82,13 @@ export interface ViewPort {
   };
   /** Read the styles installed by the host for use with this Block’s Property presentation. */
   markStyles(): readonly MarkStyle[];
+  /** Renderer lookup and identified semantic reads scoped to this mount. Omitted when I5-C is disabled. */
+  readonly standoffPresentation?: {
+    /** Read this host’s current binding for the semantic type. */
+    lookup(type: string): RenderRegistration | undefined;
+    /** Join one active numeric Segment with its header inside this Block. */
+    segment(id: number): ReturnType<StandoffAuthority['segment']>;
+  };
   /** Dispose this stale surface and report a presentation failure after a committed change. */
   invalidate(reason: unknown): void;
   /** Present and reconcile this role’s ordered child occurrences under a host element. */
@@ -153,12 +170,25 @@ type View = (port: ViewPort) => void;
 export function createViews(
   solver?: (graph: Topology, root: Ref) => ReturnType<typeof navigatorFor>,
   mountedBlock?: (host: HTMLElement, occurrence: HTMLElement, ref: Ref) => () => void,
+  options: {
+    /** Enable registered semantic drawing and native run styles. Defaults to true. */
+    semanticPresentation?: boolean;
+  } = {},
 ) {
   const views = new Map<string, View>();
   const styles = new Map<string, MarkStyle>();
+  // Two registries can represent independent applications in one browsing context.
+  // Within this registry every live or detached mount in a Window shares a clock.
+  const environments = new WeakMap<Window, ReturnType<typeof createFrameCoordinator>>();
+  const renderers = new StandoffRenderers();
   const effects = new Map<string, BlockPropertyEffect>();
   let semantics: Registry | undefined;
   const registry = {
+    /** Register one semantic presentation under its versioned type. The returned
+     * operation retires this provider's active drawing and run bindings. */
+    registerStandoffRenderer(type: string, provider: StandoffRenderer) {
+      return renderers.register(type, provider);
+    },
     /** Bind a registered semantic type to one HTML effect used for live and retrieved occurrences.
      * One view registry shares one semantic registry, preventing conflicting type interpretations. */
     registerBlockEffect(provider: Registry, type: string, effect: BlockPropertyEffect) {
@@ -221,10 +251,13 @@ export function createViews(
             | 'blockProperties'
             | 'subscribeBlockProperties'
             | 'blockPropertiesEnabled'
+            | 'documentAuthority'
           >
         > & {
           /** Present this immutable Block independently of a live Document or input session. */
           readonly retrieved?: RetrievedBlock;
+          /** A resource lease supplies the same identified reads under its own lifetime. */
+          readonly semantics?: Pick<StandoffAuthority, 'segment'>;
           /** Optional owner lifetime hook. The returned unregister releases the mount’s callback. */
           onClose?(dispose: () => void): () => void;
           /** Optional owner revision for remembering and revalidating navigation carets. */
@@ -271,6 +304,7 @@ export function createViews(
         }
         const occurrenceCleanups = new Set<() => void>();
         let mounted = true;
+        let localFrame: FrameScope | undefined;
         function requireMounted() {
           if (!live || !mounted) {
             throw Error('unmounted editor');
@@ -288,6 +322,8 @@ export function createViews(
             return;
           }
           mounted = false;
+          // Revoke scheduled and exact reactions before any provider cleanup can re-enter.
+          localFrame?.dispose();
           parentScope.delete(unmount);
           release(occurrenceCleanups);
         }
@@ -295,6 +331,22 @@ export function createViews(
         if (mountedBlock && !runtime.retrieved) {
           onClose(mountedBlock(host, surface, ref));
         }
+        /** Obtain this occurrence's share of the registry/Window frame only on demand. */
+        function acquireFrameScope() {
+          requireMounted();
+          if (!localFrame) {
+            const window = host.ownerDocument?.defaultView;
+            if (!window) throw Error('Deferred presentation requires a mounted browser Window');
+            let environment = environments.get(window);
+            if (!environment) {
+              environment = createFrameCoordinator(browserFrameClock(window));
+              environments.set(window, environment);
+            }
+            localFrame = environment.scope(disposeFailedSurface);
+          }
+          return localFrame;
+        }
+        const propertyLayoutKey = {};
         const overrideTarget = context?.occurrence?.target ?? root;
         const useOverride = ref.id === overrideTarget.id && ref.owner === overrideTarget.owner;
         const properties =
@@ -310,6 +362,13 @@ export function createViews(
                   runtime,
                   ref,
                   parent: visualParent,
+                  deferLateLayout(apply) {
+                    const environment = environments.get(host.ownerDocument.defaultView!);
+                    const phase = environment?.phase();
+                    if (phase !== 'measure' && phase !== 'paint') return false;
+                    acquireFrameScope().enqueue('layout', propertyLayoutKey, apply);
+                    return true;
+                  },
                   context: useOverride ? context : { defaults: context?.defaults },
                 },
                 onClose,
@@ -406,6 +465,9 @@ export function createViews(
           return () => listeners.delete(receive);
         }
         view({
+          get frame() {
+            return acquireFrameScope();
+          },
           host,
           occurrence: surface,
           presentBlockProperties(target) {
@@ -504,6 +566,22 @@ export function createViews(
             return detach;
           },
           markStyles: () => [...styles.values()],
+          standoffPresentation:
+            options.semanticPresentation === false
+              ? undefined
+              : {
+                  lookup(type) {
+                    requireMounted();
+                    return renderers.lookup(type);
+                  },
+                  segment(id) {
+                    requireMounted();
+                    const semantic =
+                      runtime.semantics ?? runtime.documentAuthority?.(ref).semantics;
+                    const hit = semantic?.segment(id);
+                    return hit?.segment.block === ref.id ? hit : undefined;
+                  },
+                },
           invalidate: (reason) => {
             if (mounted) {
               disposeFailedSurface(reason);

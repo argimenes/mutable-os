@@ -571,7 +571,12 @@ export function installCommands(commands: CommandRegistry, collective = true) {
  * types validate their own values and target capabilities inside the owner guard. */
 export function installBlockPropertyCommands(commands: CommandRegistry) {
   const name = { type: 'string', minLength: 1 };
-  commands.register<{ type: string; value: import('../sdk.ts').JsonValue }>({
+  commands.register<{
+    /** Registered whole-Block Property type. */
+    type: string;
+    /** Proposed authored JSON value, checked by that type. */
+    value: import('../sdk.ts').JsonValue;
+  }>({
     key: 'core/set-block-property@1',
     targetKind: 'block',
     action: 'edit',
@@ -581,7 +586,10 @@ export function installBlockPropertyCommands(commands: CommandRegistry) {
       command: { kind: 'set', type, value },
     }),
   });
-  commands.register<{ id: string }>({
+  commands.register<{
+    /** Durable direct descriptor to remove from this Block. */
+    id: string
+  }>({
     key: 'core/remove-block-property@1',
     targetKind: 'block',
     action: 'edit',

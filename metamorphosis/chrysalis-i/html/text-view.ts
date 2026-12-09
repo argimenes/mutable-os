@@ -1,5 +1,5 @@
 /**
- * Project a Text Block into one browser Text node with CSS Highlight ranges and an
+ * Project a Text Block into native text runs with registered drawing, CSS Highlights and an
  * inspector. Text and mark IDs come from the writer. DOM ranges, caption rows, event
  * handlers and frame requests belong to this occurrence. Only changed IDs and a visible
  * inspector band participate in ordinary typing.
@@ -11,12 +11,53 @@
  * [Preview](../../ontology/glossary.md#term-preview) — caller-owned temporary ranges.
  * [Frame](../../ontology/glossary.md#term-animation-frame) — one animation-frame repair of queued IDs.
  */
-import type { AnnotationType, BlockScalarGap, PropertySegmentSnapshot, RetrievedBlock } from '../sdk.ts';
+import type {
+  AnnotationType,
+  BlockScalarGap,
+  PropertySegmentSnapshot,
+  RetrievedBlock,
+} from '../sdk.ts';
 import { createMarkHighlight, reconcileHighlightEndpoints } from './mark-highlight.ts';
 import type { ViewPort } from './views.ts';
 import { inspector as mountRangeInspector } from './inspector.ts';
 import { bindNativeEditingGateway } from './gateway.ts';
 
+import { createTextProjection } from './text-projection.ts';
+import { mountSegmentPresentation } from './segment-presentation.ts';
+import type { FrameScope } from './frame-coordinator.ts';
+import type { RenderSlice } from './standoff-rendering.ts';
+
+/** Inspection of one mounted occurrence. Reading the latest published slice or
+ * counters does not measure layout. Hosts can report layout changes they own. */
+export interface PresentationInspection {
+  /** A scheduling lifetime for host consumers, independent of the geometry writer. */
+  frame: FrameScope;
+  /** Observe changed or removed Segment identities. Subscribe before initial
+   * measurement to observe the first generation. Returns this observer's withdrawal. */
+  observeGeometry(
+    receive: (changed: readonly (string | number)[]) => void,
+    failed?: (reason: unknown) => void,
+  ): () => void;
+  /** Native content surface, uniquely scoped to this mount. */
+  surface: HTMLElement;
+  /** Cumulative work since this mount was created. */
+  metrics(): Readonly<Record<string, number>>;
+  /** Latest coherent drawing for a source Segment, absent until measured or after disposal. */
+  slice(segment: string | number): RenderSlice | undefined;
+  /** Source Segment IDs with fragments sharing the final visible stroke lane. */
+  overflowSegments(): readonly (string | number)[];
+  /** Request a new generation when the host changes local layout. */
+  invalidateLayout(): void;
+}
+/** One borrowed browser Range plus its current native endpoints in this occurrence. */
+interface PositionedHighlight {
+  /** Inclusive UTF-16 gap in the occurrence's concatenated Text nodes. */
+  start: number;
+  /** Exclusive UTF-16 gap in the same occurrence. */
+  end: number;
+  /** The browser object contributed by this preview or saved mark. */
+  range: Range;
+}
 export interface MarkStyle {
   /** Annotation definition whose key selects this presentation style. */
   type: AnnotationType;
@@ -62,6 +103,10 @@ export interface TextSurface {
   keydown(event: KeyboardEvent): void;
 }
 export interface TextViewOptions {
+  /** Observe the same scoped presentation capability for live and retrieved occurrences. */
+  presentation?(inspection: PresentationInspection): void;
+  /** Report an isolated drawing provider failure to the host. */
+  rendererFailed?(type: string, reason: unknown): void;
   /** Return the opaque history and input scope for this mount root. */
   keyScope?(occurrence: HTMLElement): object;
   /** Restore a structural bookmark through this occurrence’s host after history replay. */
@@ -73,42 +118,82 @@ export interface TextViewOptions {
   /** Optional plain-text clipboard adapter for asynchronous native clipboard operations. */
   clipboard?: Pick<Clipboard, 'readText' | 'writeText'>;
 }
-/** Present a saved Block interval as native read-only text. Its single text node preserves
- * shaping across overlapping effects. Resolve visible scalar gaps to native offsets once,
- * and use the same registered highlight allocator as the live Text view. Cleanup is registered
- * before binding effects so a failed mount releases the ranges installed so far. */
-function mountRetrievedText(port: ViewPort, snapshot: RetrievedBlock, styles: readonly MarkStyle[]) {
+/** Install native runs and registered drawings on an immutable saved interval.
+ * Build the scalar-to-native gap table once for the visible text. The snapshot
+ * supplies semantics throughout the occurrence lifetime, including after source edits. */
+function mountRetrievedText(
+  port: ViewPort,
+  snapshot: RetrievedBlock,
+  styles: readonly MarkStyle[],
+  options: TextViewOptions,
+) {
   const element = port.host.ownerDocument.createElement('div');
   element.className = 'flow';
-  const node = port.host.ownerDocument.createTextNode(snapshot.text);
-  element.append(node);
   port.host.append(element);
-  port.presentBlockProperties?.({ content: element, semantics: element });
+  const projection = createTextProjection(element, snapshot.text);
+  port.onClose(() => projection.dispose());
+  const offsets = [0];
+  for (const scalar of snapshot.text) offsets.push(offsets[offsets.length - 1] + scalar.length);
+  const unitAt = (gap: number) => offsets[gap - snapshot.interval.start];
+  const bridge =
+    port.standoffPresentation &&
+    mountSegmentPresentation({
+      port,
+      surface: element,
+      container: port.host,
+      projection,
+      unitAt,
+      prepare: () => {},
+      failed: options.rendererFailed,
+    });
+  port.presentBlockProperties?.({
+    content: element,
+    semantics: element,
+    invalidateLayout: bridge?.geometry.invalidateLayout,
+    deferLateLayout: bridge?.deferLateLayout,
+  });
+  for (const hit of snapshot.segments) bridge?.stageHit(hit);
+  if (bridge)
+    options.presentation?.({
+      surface: element,
+      frame: port.frame.reactions(),
+      observeGeometry: bridge.observeGeometry,
+      metrics: bridge.metrics,
+      slice: bridge.slice,
+      overflowSegments: bridge.overflowSegments,
+      invalidateLayout: bridge.geometry.invalidateLayout,
+    });
   const byType = new Map(styles.map((style) => [style.type.key, style.highlight]));
-  const contributions: { name: string; range: Range; group: Highlight }[] = [];
+  const contributions: (PositionedHighlight & {
+    /** Registry key under which this saved mark contributes its Range. */
+    name: string;
+    /** Shared style group. Teardown removes only this contribution. */
+    group: Highlight;
+  })[] = [];
+  const stop = projection.subscribeRepartition((from, to) => {
+    bridge?.geometry.invalidateText(from);
+    for (const entry of contributions) {
+      if (entry.end >= from && entry.start <= to)
+        reconcileHighlightEndpoints(entry.range, projection, entry.start, entry.end);
+    }
+  });
   port.onClose(() => {
+    stop();
     for (const { name, range, group } of contributions) {
       group.delete(range);
       if (!group.size && CSS.highlights.get(name) === group) CSS.highlights.delete(name);
     }
   });
-  if (!snapshot.segments.length || !globalThis.CSS?.highlights) return;
-  const offsets = [0];
-  let units = 0;
-  for (const scalar of snapshot.text) {
-    units += scalar.length;
-    offsets.push(units);
-  }
   for (const { header, segment } of snapshot.segments) {
     const { anchor } = segment;
     const name = byType.get(header.type);
     if (!name || anchor.kind === 'point') continue;
     const effect = createMarkHighlight(name);
     if (!effect) continue;
-    contributions.push({ name, ...effect });
-    const start = Math.max(snapshot.interval.start, anchor.start) - snapshot.interval.start;
-    const end = Math.min(snapshot.interval.end, anchor.end) - snapshot.interval.start;
-    reconcileHighlightEndpoints(effect.range, node, offsets[start], offsets[end]);
+    const start = unitAt(Math.max(snapshot.interval.start, anchor.start));
+    const end = unitAt(Math.min(snapshot.interval.end, anchor.end));
+    contributions.push({ name, ...effect, start, end });
+    reconcileHighlightEndpoints(effect.range, projection, start, end);
   }
 }
 
@@ -119,7 +204,7 @@ export function mountText(
   styles: readonly MarkStyle[] = port.markStyles(),
   options: TextViewOptions = {},
 ) {
-  if (port.retrieved) return mountRetrievedText(port, port.retrieved, styles);
+  if (port.retrieved) return mountRetrievedText(port, port.retrieved, styles, options);
   const editor = port.editor();
   const initialText = editor.read();
   const article = document.createElement('section');
@@ -128,9 +213,8 @@ export function mountText(
   port.host.append(article);
   // The semantic wrapper contains only the passage. Toolbar/inspector text stays outside its accessible heading.
   const editableSurface = article.querySelector<HTMLElement>('.flow')!;
-  port.presentBlockProperties?.({ content: editableSurface, semantics: editableSurface.parentElement! });
-  const node = document.createTextNode(initialText);
-  editableSurface.append(node);
+  const projection = createTextProjection(editableSurface, initialText);
+  port.onClose(() => projection.dispose());
   const toolbar = article.querySelector('.tools')!;
   const list = article.querySelector('ul')!;
   const status = article.querySelector('output')!;
@@ -146,9 +230,17 @@ export function mountText(
       group: Highlight;
     }
   >();
+  // Preview endpoints retain their own native-gap positions across a style run
+  // split. Only currently acquired previews participate in a text replacement.
+  const previews = new Set<PositionedHighlight>();
+  let nativeDraft = false;
   const pendingMarkIds = new Set<number>();
+  const retiredSegments = new Set<number>();
+  const changedMarks = new Set<number>();
+  const changedHeaders = new Set<number>();
   const membershipChanges = new Set<number>();
-  let frame: number | undefined;
+  const legacyFrameKey = {};
+
   let captionsDirty = false;
   function removeHighlight(id: number) {
     const entry = highlightsByMark.get(id);
@@ -168,7 +260,12 @@ export function mountText(
       if (!entry) return;
       highlightsByMark.set(mark.id, entry);
     }
-    reconcileHighlightEndpoints(entry.range, node, editor.unitAt(mark.start), editor.unitAt(mark.end));
+    reconcileHighlightEndpoints(
+      entry.range,
+      projection,
+      editor.unitAt(mark.start),
+      editor.unitAt(mark.end),
+    );
   }
   /** Recreate all known ranges and inspector membership after mount or native projection
    * recovery. Normal committed typing uses the incremental subscriber below. */
@@ -179,6 +276,7 @@ export function mountText(
       removeHighlight(id);
     }
     const marks = editor.marks();
+    for (const mark of marks) bridge?.refreshMark(mark);
     for (const mark of marks) {
       reconcileMarkHighlight(mark);
     }
@@ -188,10 +286,18 @@ export function mountText(
   // One frame repairs live DOM range endpoints and inspector membership.
   // The accepted text patch itself happens synchronously in input.apply.
   function flushPendingMarkProjections() {
-    frame = undefined;
     if (input.composing) {
       return;
     }
+    for (const segment of retiredSegments) bridge?.removeSegment(segment);
+    for (const id of changedMarks) {
+      const mark = editor.mark(id);
+      if (mark) bridge?.refreshMark(mark);
+    }
+    for (const id of changedHeaders) bridge?.refreshHeader(id);
+    retiredSegments.clear();
+    changedMarks.clear();
+    changedHeaders.clear();
     for (const id of pendingMarkIds) {
       // A later splice may have translated this ID since the frame was queued.
       const mark = editor.mark(id);
@@ -211,15 +317,39 @@ export function mountText(
     }
     captionsDirty = false;
   }
+  const bridge =
+    port.standoffPresentation &&
+    mountSegmentPresentation({
+      port,
+      surface: editableSurface,
+      container: editableSurface.parentElement!,
+      projection,
+      editor,
+      provisional: () => nativeDraft,
+      unitAt: (gap) => editor.unitAt(gap),
+      prepare: flushPendingMarkProjections,
+      failed: options.rendererFailed,
+    });
+  port.presentBlockProperties?.({
+    content: editableSurface,
+    semantics: editableSurface.parentElement!,
+    invalidateLayout: bridge?.geometry.invalidateLayout,
+    deferLateLayout: bridge?.deferLateLayout,
+  });
   const input = bindNativeEditingGateway(
     editableSurface,
-    node,
+    projection,
     editor,
     (message) => {
       status.textContent = message;
     },
     rebuildHighlightsAndInspector,
     {
+      compositionChanged(active: boolean) {
+        nativeDraft = active;
+        bridge?.geometry.invalidateLayout();
+      },
+      exactCaret: bridge?.geometry.caretViewportRect,
       clipboard: options.clipboard,
       navigation: port.navigation,
       externalKeys: !!options.keyScope,
@@ -230,6 +360,40 @@ export function mountText(
         },
     },
   );
+  // A run split or join may detach both native endpoints of a prior highlight.
+  // Repair the affected native interval using the writer's local interval index.
+  const stopRepartition = projection.subscribeRepartition((from, to) => {
+    if (bridge)
+      bridge.geometry.invalidateText(bridge.geometry.hasDemand() ? paragraphStartBefore(from) : 0);
+    for (const preview of previews) {
+      if (preview.start <= to && preview.end >= from && preview.end <= projection.length())
+        reconcileHighlightEndpoints(preview.range, projection, preview.start, preview.end);
+    }
+    if (!highlightsByMark.size) return;
+    const start = editor.scalarAt(from),
+      end = editor.scalarAt(to);
+    for (const mark of editor.intersect(start, end)) pendingMarkIds.add(mark.id);
+    for (const gap of [start, end]) for (const id of editor.boundaries(gap)) pendingMarkIds.add(id);
+    scheduleRepair();
+  });
+  /** A hard line break proves the preceding paragraph cannot reflow. Probe at
+   * most 1024 UTF-16 units; without a proved break the safe damage origin is zero. */
+  function paragraphStartBefore(unit: number) {
+    if (!bridge?.geometry.preservesHardBreaks()) return 0;
+    const start = Math.max(0, unit - 1024);
+    const newline = projection.substringData(start, unit - start).lastIndexOf('\n');
+    return newline < 0 ? 0 : start + newline + 1;
+  }
+  if (bridge)
+    options.presentation?.({
+      surface: editableSurface,
+      frame: port.frame.reactions(),
+      observeGeometry: bridge.observeGeometry,
+      metrics: bridge.metrics,
+      slice: bridge.slice,
+      overflowSegments: bridge.overflowSegments,
+      invalidateLayout: bridge.geometry.invalidateLayout,
+    });
   port.navigation?.target(input);
   options.surface?.({
     keydown: input.keydown,
@@ -242,8 +406,12 @@ export function mountText(
     composing: () => input.composing,
     hit(x, y) {
       const caret = editableSurface.ownerDocument.caretRangeFromPoint(x, y);
-      if (caret?.startContainer === node) {
-        return editor.scalarAt(caret.startOffset);
+      if (caret && editableSurface.contains(caret.startContainer)) {
+        try {
+          return editor.scalarAt(projection.offsetAt(caret.startContainer, caret.startOffset));
+        } catch {
+          return undefined;
+        }
       }
     },
     /** Borrow the shared transient highlight group. Own only this call’s Range objects and
@@ -252,20 +420,23 @@ export function mountText(
       const name = 'chrysalis-preview';
       const group = CSS.highlights.get(name) ?? new Highlight();
       const owned = spans.map((span) => {
-        const range = new Range();
-        range.setStart(node, editor.unitAt(span.start));
-        range.setEnd(node, editor.unitAt(span.end));
-        return range;
+        const entry = {
+          range: new Range(),
+          start: editor.unitAt(span.start),
+          end: editor.unitAt(span.end),
+        };
+        reconcileHighlightEndpoints(entry.range, projection, entry.start, entry.end);
+        previews.add(entry);
+        group.add(entry.range);
+        return entry;
       });
       CSS.highlights.set(name, group);
-      for (const range of owned) {
-        group.add(range);
-      }
       /** Delete only the temporary ranges created by this preview. Remove an empty group only
        * if the shared registry still points to the same group. */
       function clear() {
-        for (const range of owned) {
-          group.delete(range);
+        for (const entry of owned) {
+          previews.delete(entry);
+          group.delete(entry.range);
         }
         if (!group.size && CSS.highlights.get(name) === group) {
           CSS.highlights.delete(name);
@@ -339,10 +510,35 @@ export function mountText(
   /** Patch the text first. Queue property IDs with explicit changes and surviving boundaries
    * collapsed by the DOM splice. Current positions are resolved on the eventual frame. */
   const release = editor.subscribe((delta) => {
+    if (bridge && delta.splice)
+      bridge.geometry.invalidateText(
+        bridge.geometry.hasDemand() ? paragraphStartBefore(delta.splice.unit) : 0,
+      );
+    if (delta.splice && previews.size) {
+      const { unit, removed, inserted } = delta.splice;
+      // Match the native Range replacement rule. A gap in the deleted text
+      // collapses to its left edge. A later gap follows the UTF-16 length change.
+      const rebase = (gap: number) =>
+        gap <= unit
+          ? gap
+          : gap <= unit + removed.length
+            ? unit
+            : gap + inserted.length - removed.length;
+      for (const preview of previews) {
+        preview.start = rebase(preview.start);
+        preview.end = rebase(preview.end);
+      }
+    }
     input.apply(delta);
+    for (const header of delta.headers ?? []) changedHeaders.add(header);
     for (const change of delta.properties) {
       const id = 'before' in change ? change.before.id : change.after.id;
       pendingMarkIds.add(id);
+      if (bridge) {
+        if ('before' in change) bridge.invalidateAnchor(change.before.segment);
+        if (change.kind === 'retired') retiredSegments.add(change.before.segment);
+        else changedMarks.add(id);
+      }
       if (change.kind !== 'reanchored') {
         membershipChanges.add(id);
       }
@@ -357,16 +553,14 @@ export function mountText(
     }
     captionsDirty ||=
       delta.properties.length > 0 || (!!splice && rangeInspector.affected(splice.at));
-    if ((pendingMarkIds.size || captionsDirty) && frame === undefined) {
-      frame = requestAnimationFrame(() => {
-        try {
-          flushPendingMarkProjections();
-        } catch (reason) {
-          port.invalidate(reason);
-        }
-      });
-    }
+    if (pendingMarkIds.size || changedHeaders.size || captionsDirty) scheduleRepair();
   });
+  /** The feature-off presenter also uses the host cadence for its legacy
+   * highlight and inspector repairs. Only the enabled presenter requests geometry. */
+  function scheduleRepair() {
+    if (bridge) bridge.geometry.requestFrame();
+    else port.frame.enqueue('layout', legacyFrameKey, flushPendingMarkProjections);
+  }
   if (options.showOwnerStatus !== false) {
     refreshHistoryAndDirtyIndicators();
     editor.subscribeOwner('revision', refreshHistoryAndDirtyIndicators);
@@ -375,11 +569,9 @@ export function mountText(
   /** Cancel pending visual work before releasing editor subscriptions, input listeners and
    * highlights. A highlight style group can also be in use by another occurrence. */
   port.onClose(() => {
-    if (frame !== undefined) {
-      cancelAnimationFrame(frame);
-    }
     pendingMarkIds.clear();
     membershipChanges.clear();
+    stopRepartition();
     events.abort();
     release();
     input.dispose();

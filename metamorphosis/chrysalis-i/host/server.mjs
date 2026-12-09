@@ -40,6 +40,9 @@ const assets = new Map([
   ['/', ['index.html', 'text/html']],
   ['/desktop.js', ['desktop.js', 'text/javascript']],
   ['/desktop.css', ['desktop.css', 'text/css']],
+  ['/geometry-lab', ['geometry-lab.html', 'text/html']],
+  ['/geometry-lab.js', ['geometry-lab.js', 'text/javascript']],
+  ['/geometry-lab.css', ['geometry-lab.css', 'text/css']],
 ]);
 /** Serve public shell assets/config and negotiate a desktop session before accepting
  * storage requests. The session owns an open response stream; disconnection removes its
@@ -63,7 +66,7 @@ const server = http.createServer(async (request, response) => {
       'Content-Security-Policy',
       "default-src 'self'; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'",
     );
-    const asset = assets.get(request.url);
+    const asset = assets.get(new URL(request.url, 'http://' + host).pathname);
     if (request.method === 'GET' && asset) {
       const data = await readFile(new URL('../dist/i2/' + asset[0], import.meta.url));
       response.writeHead(200, { 'Content-Type': asset[1] + '; charset=utf-8' });
@@ -82,6 +85,7 @@ const server = http.createServer(async (request, response) => {
 
         interactions: process.env.CHRYSALIS_I4_ENABLED !== '0',
         blockProperties: process.env.CHRYSALIS_I5B_ENABLED !== '0',
+        semanticPresentation: process.env.CHRYSALIS_I5C_ENABLED !== '0',
         /** Enables topology laboratory views and navigation unless I3 was disabled by the host. */
         topology: process.env.CHRYSALIS_I3_ENABLED !== '0',
       });

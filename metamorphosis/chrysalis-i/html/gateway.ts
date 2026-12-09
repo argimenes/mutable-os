@@ -11,6 +11,7 @@
  * [Anchor/head](../../ontology/glossary.md#concept-selection) — fixed and moving ends of a directed selection.
  * [IME draft](../../ontology/glossary.md#term-ime) — browser-owned provisional composition before commit.
  */
+import { createTextProjection, type TextProjection } from './text-projection.ts';
 import { bindOccurrenceSelection, type SelectionUnits } from './occurrence-selection.ts';
 import type { BlockScalarGap, BlockUtf16Gap, Delta, Direction, Editor, NavigationIntent } from '../sdk.ts';
 
@@ -34,6 +35,12 @@ function rebaseUtf16Gap(gap: BlockUtf16Gap, at: BlockUtf16Gap, removed: number, 
 /** Optional host integrations borrowed for the lifetime of a single native text surface.
  * A standalone view installs its own keyboard listener and can use event clipboard data. */
 interface NativeInputHost {
+  /** Return a current viewport caret rectangle for this occurrence, in CSS pixels.
+   * Undefined leaves native navigation in charge until a coherent measurement exists. */
+  exactCaret?: (unit: number) => Pick<DOMRect, 'top' | 'bottom'> | undefined;
+  /** Suspend exact geometry while the native IME owns provisional DOM. A false transition
+   * follows canonical recovery or terminal disposal, including when the eventual write refuses. */
+  compositionChanged?: (active: boolean) => void;
   /** Optional host clipboard used while the captured revision, focus and selection remain current. */
   clipboard?: Pick<Clipboard, 'readText' | 'writeText'>;
   /** Occurrence-local navigation hooks for crossing or remembering a text boundary. */
@@ -62,22 +69,23 @@ interface NativeComposition {
   /** Shared owner revision at compositionstart, required for installing the final replacement. */
   revision: number;
 }
-// All DOM/native input translation lives at the occurrence. One Text node lets
-// the browser shape runs, maintain bidi order and supply grapheme deletion ranges.
+// The occurrence projects one logical passage over native inline runs. The browser
+// remains responsible for shaping, bidi navigation and grapheme deletion ranges.
 // One mounted occurrence owns this native selection and composition session.
 // Convert native UTF-16 offsets at the command boundary. The Document writer
 // owns committed text and history across all occurrences.
 /** Bind native editing for this occurrence to the Document writer. Convert UTF-16 selections at the command boundary and return handles for accepted deltas, focus, composition and disposal. */
 export function bindNativeEditingGateway(
   surface: HTMLElement,
-  node: Text,
+  source: Text | TextProjection,
   editor: Editor,
   report: (error: string) => void,
   refreshRanges: () => void,
-  { clipboard, navigation, externalKeys = false, historyFocus }: NativeInputHost,
+  { clipboard, navigation, externalKeys = false, historyFocus, exactCaret, compositionChanged }: NativeInputHost,
 ) {
+  const projection = 'boundaryAt' in source ? source : createTextProjection(surface, source);
   const { convertDomBoundaryToTextOffset, readDirectedUtf16Selection, setDirectedUtf16Selection } =
-    bindOccurrenceSelection(surface, node);
+    bindOccurrenceSelection(surface, projection);
   const events = new AbortController();
   const options = { signal: events.signal };
   let composition: NativeComposition | undefined;
@@ -159,9 +167,15 @@ export function bindNativeEditingGateway(
   }
   /** Rebuild the native projection after provisional composition or an uncancellable native
    * edit. Full text and highlight recovery is confined to this boundary. */
-  function restoreSurfaceFromEditor() {
-    node.data = editor.read();
-    surface.replaceChildren(node);
+  function restoreSurfaceFromEditor(splice?: Delta['splice']) {
+    const committed = editor.read();
+    if (splice) {
+      const before = committed.slice(0, splice.unit) + splice.removed + committed.slice(splice.unit + splice.inserted.length);
+      projection.recover(before);
+      projection.replaceData(splice.unit, splice.removed.length, splice.inserted);
+    } else {
+      projection.recover(committed);
+    }
     refreshRanges();
   }
   /** Patch accepted UTF-16 text synchronously. Rebase a remote selection, while a local
@@ -169,9 +183,7 @@ export function bindNativeEditingGateway(
    * composition draft. */
   function reconcileNativeTextWithDelta(delta: Delta) {
     if (composition) {
-      composition = undefined;
-      // The native composition may have split or replaced the Text node.
-      restoreSurfaceFromEditor();
+      endCompositionAndRestoreProjection(delta.splice);
       surface.blur();
       report('Composition cancelled after a concurrent edit.');
       return;
@@ -181,7 +193,7 @@ export function bindNativeEditingGateway(
       return;
     }
     const directedSelection = dispatchingHere ? undefined : readDirectedUtf16Selection();
-    node.replaceData(
+    projection.replaceData(
       textReplacement.unit,
       textReplacement.removed.length,
       textReplacement.inserted,
@@ -237,7 +249,7 @@ export function bindNativeEditingGateway(
       // caret engine for the neighbouring grapheme/word, including shaped runs.
       const at = bounds[0];
       const backward = eventData.inputType.endsWith('Backward');
-      if ((backward && at === 0) || (!backward && at === node.length)) {
+      if ((backward && at === 0) || (!backward && at === projection.length())) {
         return;
       }
       const sel = surface.ownerDocument.getSelection()!;
@@ -313,7 +325,7 @@ export function bindNativeEditingGateway(
     }
     const unit = directedSelection.head;
     const horizontal = direction === 'left' || direction === 'right';
-    if (horizontal && unit !== 0 && unit !== node.length) {
+    if (horizontal && unit !== 0 && unit !== projection.length()) {
       return;
     }
     const style = getComputedStyle(surface);
@@ -321,7 +333,7 @@ export function bindNativeEditingGateway(
       return;
     }
     let advance = direction === 'down' || (direction === 'right') !== (style.direction === 'rtl');
-    if (horizontal && node.length) {
+    if (horizontal && projection.length()) {
       // At a logical endpoint a bidi run can still have a native visual neighbour.
       // Consult the browser's shaped caret before offering a Block transition.
       const sel = surface.ownerDocument.getSelection()!;
@@ -332,14 +344,16 @@ export function bindNativeEditingGateway(
       if (nativeMoved) {
         return;
       }
-      advance = unit === node.length;
+      advance = unit === projection.length();
     } else if (!horizontal) {
       advance = direction === 'down';
-      if (node.length && unit !== (advance ? node.length : 0)) {
+      if (projection.length() && unit !== (advance ? projection.length() : 0)) {
         // A collapsed range gives the browser-shaped line box for one UTF-16 gap.
         const caretRect = (unitOffset: number) => {
-          const range = new Range();
-          range.setStart(node, unitOffset);
+          if (exactCaret) return exactCaret(unitOffset);
+          const boundary = projection.boundaryAt(unitOffset);
+          const range = surface.ownerDocument.createRange();
+          range.setStart(boundary.node, boundary.offset);
           range.collapse(true);
           return range.getBoundingClientRect();
         };
@@ -347,10 +361,9 @@ export function bindNativeEditingGateway(
         // One CSS pixel is the existing comparison tolerance, not a line-height assumption.
         const sameLineTolerancePx = 1;
         const current = caretRect(unit);
-        const edge = caretRect(advance ? node.length : 0);
+        const edge = caretRect(advance ? projection.length() : 0);
         if (
-          !current.height ||
-          !edge.height ||
+          !current || !edge || current.bottom <= current.top || edge.bottom <= edge.top ||
           Math.abs(current.top - edge.top) > sameLineTolerancePx
         ) {
           return;
@@ -436,7 +449,7 @@ export function bindNativeEditingGateway(
     try {
       eventData.clipboardData.setData(
         'text/plain',
-        node.substringData(bounds[0], bounds[1] - bounds[0]),
+        projection.substringData(bounds[0], bounds[1] - bounds[0]),
       );
       eventData.preventDefault();
     } catch (error) {
@@ -460,7 +473,7 @@ export function bindNativeEditingGateway(
     try {
       const text = kind === 'paste' ? await clipboard.readText() : '';
       if (kind === 'cut') {
-        await clipboard.writeText(node.substringData(bounds[0], bounds[1] - bounds[0]));
+        await clipboard.writeText(projection.substringData(bounds[0], bounds[1] - bounds[0]));
       }
       if (
         !mounted ||
@@ -501,7 +514,7 @@ export function bindNativeEditingGateway(
     try {
       eventData.clipboardData.setData(
         'text/plain',
-        node.substringData(bounds[0], bounds[1] - bounds[0]),
+        projection.substringData(bounds[0], bounds[1] - bounds[0]),
       );
       dispatchUtf16RangeReplacement(...bounds, '');
     } catch (error) {
@@ -535,17 +548,28 @@ export function bindNativeEditingGateway(
     'compositionstart',
     () => {
       composition = { selection: readDirectedUtf16Selection(), revision: editor.revision };
+      projection.suspendStyles();
+      compositionChanged?.(true);
     },
     options,
   );
+  /** Restore admissible native boundaries before announcing the IME handoff. The session
+   * expires even if recovery throws. Subsequent committed edits follow the regular writer path. */
+  function endCompositionAndRestoreProjection(splice?: Delta['splice']) {
+    composition = undefined;
+    try {
+      restoreSurfaceFromEditor(splice);
+    } finally {
+      compositionChanged?.(false);
+    }
+  }
   /** Discard the provisional DOM, restore the captured direction and submit committed composition text at its initial revision. A concurrent delta already cancels this session. */
   function commitComposition(eventData: CompositionEvent) {
     if (!composition || !mounted) {
       return;
     }
     const { selection: directedUnits, revision } = composition;
-    composition = undefined;
-    restoreSurfaceFromEditor();
+    endCompositionAndRestoreProjection();
     if (!directedUnits) {
       return;
     }
@@ -610,6 +634,10 @@ export function bindNativeEditingGateway(
     dispose() {
       mounted = false;
       events.abort();
+      if (composition) {
+        composition = undefined;
+        compositionChanged?.(false);
+      }
     },
   };
 }

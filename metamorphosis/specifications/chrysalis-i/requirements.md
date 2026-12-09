@@ -87,6 +87,10 @@ The product gate combines F01, F06–F13 and F17–F19 in one cold-restart editi
 
 For each increment, an incoming developer must be able to trace the change from public contract to owner, named units, mutation boundary, publication and release. Qualify this with a repository-only walkthrough and an applicable regression oracle. [Engineering standard](../../constitution/human-legibility.md)
 
+## I5-C qualification surface
+
+CI-F10 and CI-F17 use registered bold, italic and independent red/blue underline identities on the same native projection. A third-party bracket, a Minimap and a revision readout exercise the public geometry and scheduling ports. The lab presents two editable occurrences and a separately retrieved saved fragment. Its width, font, stroke and history controls exercise the same registered mechanisms used for ordinary Block presentation. The acceptance evidence distinguishes application phases, native API reads, actual DOM contributions and elapsed time. [Laboratory](../../chrysalis-i/host/geometry-lab.html) · [I5-C delivery](../../verification/i5c/delivery.md)
+
 ## Glossary
 
 - [Block](../../ontology/glossary.md#concept-block) — Compositional unit encapsulating content, intrinsic behaviour and presentation, with shared infrastructure available through contracts.

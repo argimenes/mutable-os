@@ -13,6 +13,7 @@
  */
 
 import assert from 'node:assert/strict';
+import { qualifyStyledNativeEditing } from './styled-native-browser.mjs';
 import { browserWorkload } from './browser-workload.mjs';
 import { once } from 'node:events';
 import { spawn } from 'node:child_process';
@@ -204,12 +205,15 @@ try {
     assert(row.segmentVisits <= 100, 'only local deletion endpoints are candidates');
     assert.equal(row.deliveries, 100 * row.clients);
   }
+  const styledNative = await qualifyStyledNativeEditing(page, serverUrl);
+  assert.deepEqual(errors, []);
   console.log(
     JSON.stringify(
       {
         /** Chrome version that drove the native editor and workload. */
         chrome: browser.version(),
         ...evidence,
+        styledNative,
         /** Per-fixture measurements of synchronous edits, drained frames and bounded runtime work. */
         workload,
       },

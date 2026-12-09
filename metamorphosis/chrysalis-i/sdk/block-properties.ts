@@ -50,7 +50,11 @@ export interface BlockPropertyType {
   /** Lowest-priority default for eligible Blocks. Absence leaves host presentation untouched. */
   readonly defaultValue?: JsonValue;
   /** Lower-priority defaults implied by this entity meaning, such as heading metrics.
-   * Return contributions in order. A later contribution to one group wins at this layer. */
+   * The provider must be pure and deterministic for a given validated value and installed
+   * type version. Every target must be installed for entity use and accept the emitted JSON.
+   * Known slots whose capabilities do not apply are omitted. Outputs are terminal and
+   * ordered. Only entity descriptors derive defaults. A later interpretation failure
+   * suppresses this provider's entire implied list and preserves its direct meaning. */
   readonly intrinsic?: (value: JsonValue) => readonly BlockPropertyValue[];
   /** Presentation work warranted when the effective value changes. Absence declares no geometry work. */
   readonly invalidates?: readonly BlockPropertyDamage[];
@@ -59,6 +63,10 @@ export interface BlockPropertyType {
 export interface BlockPropertyProvenance {
   /** Cascade layer at the inspected occurrence. Inheritance retains the originating owner below. */
   readonly layer: 'default' | 'inherited' | 'intrinsic' | 'entity' | 'occurrence';
+  /** For a local default, identify the registration or consuming host that supplied it. */
+  readonly defaultSource?: 'registered' | 'host';
+  /** Authored descriptor type that implied an intrinsic value, preserved through further inheritance. */
+  readonly intrinsicOf?: string;
   /** Block where the originating descriptor or locally applied default supplied the value. */
   readonly block?: BlockReference;
   /** Opaque authored descriptor or placement override that contributed this value. */
@@ -86,6 +94,10 @@ export interface BlockPropertyResolutionInput {
   readonly inherited?: readonly ResolvedBlockProperty[];
   /** Host defaults override a provider's registered default within the lowest layer. */
   readonly defaults?: readonly BlockPropertyValue[];
+  /** Optional read-side diagnostic when an admitted entity's intrinsic interpretation fails.
+   * Its own direct descriptor and other providers continue to resolve. The callback belongs
+   * to the reader. An exception from it is contained. */
+  readonly onIntrinsicFailure?: (type: string, error: unknown) => void;
   /** Optional values owned by this presentation alone. */
   readonly occurrence?: {
     /** Identity within the caller's presentation resource. */
@@ -98,6 +110,10 @@ export interface BlockPropertyResolutionInput {
 /** A contributing placement may be backed by a Workspace record or by temporary UI state.
  * The host supplies the current descriptor list and signals only changes to this placement. */
 export interface BlockPresentationContext {
+  /** Optional occurrence diagnostic for a failed intrinsic or effect. The provider must
+   * release partially acquired effects before throwing. The view preserves other slots.
+   * An exception from this diagnostic is contained. */
+  readonly onProviderFailure?: (type: string, error: unknown) => void;
   /** Host defaults applied where applicable to this root and visual descendants. */
   readonly defaults?: readonly BlockPropertyValue[];
   /** Identifies the placement target within this mount. Descendants can inherit eligible results. */

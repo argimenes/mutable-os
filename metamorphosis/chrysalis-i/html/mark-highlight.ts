@@ -7,6 +7,8 @@
  * [UTF-16 gap](../../ontology/glossary.md#term-utf16-unit) — native offset from the beginning of this Text node.
  */
 
+import type { TextProjection } from './text-projection.ts';
+
 /** Allocate one occurrence-owned Range in the registered style group. Returns undefined
  * when the host cannot paint CSS Custom Highlights. Disposal must remove only this Range. */
 export function createMarkHighlight(name: string) {
@@ -22,7 +24,16 @@ export function createMarkHighlight(name: string) {
 }
 
 /** Move an existing range to its current UTF-16 endpoints, avoiding writes to unchanged ends. */
-export function reconcileHighlightEndpoints(range: Range, node: Text, start: number, end: number) {
-  if (range.startContainer !== node || range.startOffset !== start) range.setStart(node, start);
-  if (range.endContainer !== node || range.endOffset !== end) range.setEnd(node, end);
+export function reconcileHighlightEndpoints(
+  range: Range,
+  projection: TextProjection,
+  start: number,
+  end: number,
+) {
+  const first = projection.boundaryAt(start);
+  const last = projection.boundaryAt(end);
+  if (range.startContainer !== first.node || range.startOffset !== first.offset)
+    range.setStart(first.node, first.offset);
+  if (range.endContainer !== last.node || range.endOffset !== last.offset)
+    range.setEnd(last.node, last.offset);
 }

@@ -414,6 +414,12 @@ A separately identifiable group of annotations or analyses that a view can expos
 
 The stage or frequency at which particular derived state must agree with its authority. A writer may need coherent indexes before publishing a mutation, while geometry may wait for a frame. [Coherence Cadences](../constitution/coherence-cadences.md)
 
+<a id="term-deferred-reaction"></a>
+
+### Deferred reaction
+
+A consumer-owned callback offered to a shared scheduling scope for Layout, Measure or Paint. The consumer retains the accumulated damage. Its scope, phase and key identify equivalent pending work. Temporal Coherence through Deferred Reactions coordinates these callbacks across independent consumers. [CC02 service contract](../specifications/chrysalis-i/services.md#temporal-coherence-through-deferred-reactions)
+
 <a id="term-astra-assembly"></a>
 
 ### Astra Assembly

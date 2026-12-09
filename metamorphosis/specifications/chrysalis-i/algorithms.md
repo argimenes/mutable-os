@@ -94,6 +94,12 @@ At CC01 the Document supplies the same text and Standoff outcomes to every clien
 
 **Worked analysis check.** In a two-line code Block, insert a comment opener before an identifier on the first line and leave the comment unclosed. The text edit dirties the Document once. The extension invalidates affected coverage, restarts at its verified checkpoint and recolours through the second line. No highlight publication adds a history entry. With colour-only categories reuse both lines' boxes. If comments also use a wider italic face, request a shared reflow of affected visible lines and update the existing underline overlay. Undo the text edit while analysis is pending; discard the late result and compare the accepted highlighting to a fresh full parse.
 
+## CC02 implementation in I5-C
+
+One registry/Window frame runs all eligible Layout work before Measure and all eligible Measure work before Paint. Starting each phase captures its pending keys. A later phase can accept work within this frame. Work offered to the current or an earlier phase waits for the next frame, including a replacement of a captured callback awaiting its turn. Withdrawal is rechecked before each invocation. A stable environment has zero pending keys and no requested frame.
+
+A geometry service accumulates demand and the earliest proved reflow dependency. In a hard-break-preserving native surface it can skip the stable prefix before a nearby preceding newline. Without that proof it revisits the demanded suffix from zero. It compares source-scalar coverage as well as native geometry. Equal UTF-16 positions can still represent a changed anchor. Metric effects triggered during Measure or Paint declare damage synchronously and run their DOM changes at the next Layout. An exact native caret request while idle can reconcile its own pending layout key before a current local measurement. Other occurrences and deferred observers keep their scheduled turns. [Geometry passport](../../verification/i5c/geometry.md) · [Phase and lifetime qualification](../../chrysalis-i/test/frame-coordinator.test.mjs)
+
 ## Glossary
 
 - [Viewport](../../ontology/glossary.md#term-viewport) — The visible area of a mounted presentation.

@@ -1,0 +1,144 @@
+/* Styles for the I5-C qualification surface.
+ *
+ * Glossary
+ * [Occurrence](../../ontology/glossary.md#term-occurrence) — a distinct source presentation.
+ */
+:root {
+  color: #273835;
+  background: #f6f4ec;
+  font-family: Arial, sans-serif;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  max-width: 98rem;
+  margin: 0 auto;
+  padding: 1.5rem 3vw 3rem;
+}
+header {
+  border-bottom: 1px solid #bdc4b6;
+  padding-bottom: 0.8rem;
+}
+a {
+  color: #355f52;
+}
+h1,
+h2 {
+  font-family: Georgia, serif;
+  font-weight: normal;
+}
+h1 {
+  font-size: 2.3rem;
+  letter-spacing: -0.035em;
+  margin: 0.55rem 0;
+}
+h2 {
+  font-size: 1.4rem;
+  margin: 1.15rem 0 0.6rem;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  align-items: center;
+  padding: 1rem 0;
+  border-bottom: 1px solid #cbd1c7;
+}
+.controls label {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.82rem;
+}
+.controls label output {
+  display: inline;
+  color: #436358;
+}
+button {
+  color: inherit;
+  background: #fbfcf7;
+  border: 1px solid #aeb8ae;
+  border-radius: 4px;
+  padding: 0.42rem 0.62rem;
+  cursor: pointer;
+}
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+.columns > section {
+  min-width: 0;
+  overflow: auto;
+  padding: 0 0.4rem 0.35rem 0;
+}
+.mount {
+  padding: 9px;
+  border: 1px solid #b4beb3;
+  background: #fffef9;
+  border-radius: 5px;
+}
+#first {
+  width: 480px;
+}
+#second {
+  width: 310px;
+}
+#excerpt {
+  width: 350px;
+}
+.flow {
+  position: relative;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: Georgia, serif;
+  font-size: 18px;
+  line-height: 1.85;
+  min-height: 2em;
+  color: #242b27;
+}
+.flow:focus-visible {
+  outline: 2px solid #659780;
+  outline-offset: 2px;
+}
+.mount aside,
+.mount .tools,
+.mount output {
+  display: none;
+}
+output,
+#status,
+summary {
+  font: 0.8rem/1.4 monospace;
+}
+details {
+  margin: 1.25rem 0;
+}
+@media (max-width: 720px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.overview {
+  display: grid;
+  align-items: center;
+  grid-template-columns: max-content minmax(8rem, 18rem) minmax(10rem, 1fr);
+  gap: 1.25rem;
+  border-block: 1px solid #cbd1c7;
+  margin-top: 1rem;
+  padding: 0.6rem 0;
+}
+.overview h2 {
+  margin: 0;
+}
+#minimap {
+  width: 100%;
+  height: 4rem;
+}
+@media (max-width: 720px) {
+  .overview {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+}

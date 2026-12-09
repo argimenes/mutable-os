@@ -274,6 +274,14 @@ The analyser subscribes to text deltas for its enabled target Blocks. Selection 
 
 Use `DocumentAuthority.semantics` for headless authoring or the revocable `Resource.semantics` through an application lease. Both Property owner scopes use `createProperty`, `updateProperty`, `removeProperty`, `addSegment`, `removeSegment` and `setAnchor`. Header-only type lookup, identified segment lookup and Block-local queries have separate costs. Live hits carry numeric handles. Saved Block and fragment hits use the same header and segment fields with persistent string identities. Independent presentation uses the registered view for the source Block type. [Implemented contract](../../chrysalis-i/sdk/standoff.ts) · [Independent example](../../verification/i5/independent-retrieval.md)
 
+## Implemented I5-C presentation contracts
+
+A host registers a versioned semantic type with `registerStandoffRenderer`. A provider supplies either a native run style or a `render(slice, drawing)` callback. At Paint the callback receives the authored header, the complete Segment anchor in source scalar gaps, its visible intersection and immutable occurrence-local fragments. Fragments carry stable drawing keys within the Segment, assigned lanes, overflow and optional physical X coordinates for its true endpoints. A point has its own anchor kind. A renderer can update or remove its keyed paths or plain-text labels synchronously. Omitted keys expire at callback return. Failure clears partial drawings for that binding.
+
+This callable profile implements the earlier RenderPort proposal with one immutable slice and a synchronous owned drawing capability. The host performs the batch, joint measurement, subscription routing and binding release. An independent bracket needs one callback for both live and saved text. The bulk layer and substitution proposals retain their later allocations. [Public contracts](../../chrysalis-i/html/standoff-rendering.ts) · [Independent bracket](../../chrysalis-i/qualification/i5c/proof-bracket.mjs)
+
+A registered view acquires a scheduling scope through `port.frame`. A consumer obtains an independent lifetime through `frame.reactions(onFailure)`. Scheduling identity is the triple of scope, phase and object key. Re-offering that triple replaces the callback. The consumer keeps the damage that callback must drain. Disposal cancels its scope tree, and a failed reaction expires its own scope tree before the diagnostic runs. The HTML text inspection port also exposes committed geometry identity changes, a read-only slice lookup and cumulative work. A reader can subscribe before the first measurement, release its subscription and cancel its child scope separately. [SDK examples and lifecycle](../../chrysalis-i/SDK-GUIDE.md#coordinate-independent-deferred-reactions)
+
 ## Glossary
 
 - [Unicode scalar](../../ontology/glossary.md#term-unicode-scalar) — A Unicode code point other than a surrogate (U+D800–U+DFFF).

@@ -35,6 +35,10 @@ flowchart LR
 
 **Strategic measurement.** Follow a Cell insertion through Speedy’s cached navigation and decoration paths, then compare the proposed six-stage pass and its phase-specific verification. [Historical trace](../../archaeology/core-editor-lineage.md#strategic-measurement) · [Frame contract](../../specifications/core-editor-occurrences.md#frame-pass) · [Four engineering strengths](../../constitution/principles.md#speedy-strengths) · [Phase VIII measurements](../../verification/core-editor-workloads.md#frame-cost)
 
+## Chrysalis I5-C · live and retrieved text
+
+One mounted Text occurrence has a native run directory, demanded physical fragments and a lane directory. A saved occurrence owns equivalent presentation state over its pinned source interval. The geometry generation qualifies the rectangles in the mount's local SVG space. Source ownership, the authority to commit, and the identity of a presentation each have separate lifetimes. Multiple occurrences in one view registry and browser Window acquire independent scopes in a shared three-phase Frame Coordinator. [Service flow](../../specifications/chrysalis-i/services.md#temporal-coherence-through-deferred-reactions) · [Implemented geometry passport](../../verification/i5c/geometry.md)
+
 ## Glossary
 
 - [Container](../../ontology/glossary.md#concept-container) — A Block or arrangement that holds members under stated ownership rules.

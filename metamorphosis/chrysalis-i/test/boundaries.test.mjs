@@ -72,11 +72,12 @@ test('resolved module edges respect the SDK, including re-exports and dynamic im
       const sourceDirectory = path.dirname(file);
       const allowed =
         dependencyPath === 'sdk.ts' ||
+        (dependencyPath === 'shared/publication.ts' && ['html','core'].includes(sourceDirectory)) ||
         (file === 'sdk.ts' && dependencyPath.startsWith('sdk/')) ||
         (sourceDirectory !== '.' && path.dirname(dependencyPath) === sourceDirectory) ||
         (file === 'index.ts' && dependencyPath.startsWith('core/')) ||
         (file === 'html/block-presentation.ts' && dependencyPath === 'index.ts') ||
-        (file === 'html.ts' && ['html/views.ts', 'html/text-view.ts', 'html/block-presentation.ts'].includes(dependencyPath)) ||
+        (file === 'html.ts' && ['html/views.ts', 'html/text-view.ts', 'html/block-presentation.ts', 'html/standoff-rendering.ts', 'html/frame-coordinator.ts'].includes(dependencyPath)) ||
         (['extensions/foundation-html.ts', 'extensions/topology-html.ts'].includes(file) &&
           dependencyPath === 'html.ts') ||
         (['html/views.ts', 'html/navigation.ts'].includes(file) &&
@@ -122,6 +123,9 @@ test('semantic SDK and all registered foundation types compile without DOM or No
 
 test('Solid fixture and independent browser workload import only public host and semantic entries', () => {
   for (const file of [
+    'qualification/i5c/proof-bracket.mjs',
+    'qualification/i5c/minimap.mjs',
+    'qualification/i5c/source-readout.mjs',
     'qualification/i1c/hybrid.mjs',
     'qualification/i1c/browser-fixture.mjs',
     'qualification/i1d/projection.mjs',
@@ -191,6 +195,7 @@ test('I2 desktop, local adapter and independent fixtures use public semantic, ad
           (id === '#workspace-authority' || id === '@metamorphosis/chrysalis-i1/foundation');
         const sibling = /^\.\/[\w-]+\.(mjs|json)$/.test(id) || /^\.\/[\w-]+\.mts$/.test(id);
         assert(
+          (file === 'geometry-lab.mjs' && ['../qualification/i5c/proof-bracket.mjs','../qualification/i5c/passage.mjs','../qualification/i5c/minimap.mjs','../qualification/i5c/source-readout.mjs'].includes(id)) ||
           shellAuthority || allowed.has(id) || sibling || (layer !== 'application' && id.startsWith('node:')),
           file + ' → ' + id,
         );

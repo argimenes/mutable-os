@@ -7,7 +7,11 @@
  * [Wire record](../../ontology/glossary.md#term-wire-record) — source of direct authored descriptors.
  * [Placement](../../ontology/glossary.md#term-placement) — occurrence-specific configuration which a reader supplies locally.
  */
-import { admitBlockProperties, resolveBlockProperties } from '../index.ts';
+import {
+  admitBlockProperties,
+  resolveBlockProperties,
+  selectInheritableBlockProperties,
+} from '../index.ts';
 import type { BlockPropertyDescriptor, Registry, ResolvedBlockProperty } from '../sdk.ts';
 import type { DocumentFile } from './wire.mts';
 import { registeredWireBlockProperties } from './block-property-codec.mts';
@@ -35,7 +39,12 @@ export function deriveSavedBlockPropertyContexts(registry: Registry, file: Docum
     else children.set(edge.subject, [edge.object.id]);
   }
   const contexts = new Map<string, SavedBlockPropertyContext>();
-  const queue: { id: string; inherited: readonly ResolvedBlockProperty[] }[] = [
+  const queue: {
+    /** Source Block reached through the saved ownership graph. */
+    id: string;
+    /** Applicable authored ancestor contributions available at this edge. */
+    inherited: readonly ResolvedBlockProperty[];
+  }[] = [
     { id: file.root, inherited: [] },
   ];
   for (let index = 0; index < queue.length; index++) {
@@ -56,7 +65,7 @@ export function deriveSavedBlockPropertyContexts(registry: Registry, file: Docum
       entity: blockProperties,
       inherited,
     });
-    const inheritable = resolved.filter((winner) => registry.blockProperty(winner.type)!.inherit);
+    const inheritable = selectInheritableBlockProperties(registry, resolved);
     for (const child of descendants) queue.push({ id: child, inherited: inheritable });
   }
   return contexts;

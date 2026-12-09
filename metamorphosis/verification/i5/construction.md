@@ -48,6 +48,10 @@ For the dense comparison, copy the historical [paired driver](../foundational-de
 
 The Stage A delivery above records the historical candidate. Its authored-order correction and new gate precede the Stage B construction. Stage B adds whole-Block authoring on text and structural Blocks, placement overrides under Workspace history, headless provenance and independently presented saved results. The independent consumer registers an editorial property through the public SDK. I5-C through I5-E and human architectural acceptance remain pending. [A–H delivery report](../i5-consolidation/delivery.md) · [Qualification and checksums](../i5-consolidation/qualification.md)
 
+## I5-C · submitted candidate
+
+The original I5-B comparison records remain historical. The source-only cascade correction and intrinsic admission gate precede construction of registered run/SVG presentation. I5-C adds shared frame scheduling, occurrence-local geometry, independently rendered saved text and public temporal consumers. The deliverable awaits independent review and human architectural assessment. I5-D, I5-E and I6 retain their separate authorisations. [Delivery and remaining concerns](../i5c/delivery.md) · [Qualification records](../i5c/qualification.md)
+
 ## Glossary
 
 - [Standoff Property](../../ontology/glossary.md#term-property) — an identified annotation with one semantic header and separately anchored extents.

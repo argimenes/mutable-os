@@ -1,0 +1,37 @@
+(node:70200) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:70201) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a failed HTML effect releases its previous contribution and retains the passage and healthy slots
+not ok 1 - a failed HTML effect releases its previous contribution and retains the passage and healthy slots
+  ---
+  duration_ms: 99.516792
+  location: '/private/tmp/chrysalis-i5c.Ms5ByG/control/metamorphosis/chrysalis-i/test/late-effect.test.mjs:335:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + ''
+    - 'rgb(18, 52, 86)'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'rgb(18, 52, 86)'
+  actual: ''
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/chrysalis-i5c.Ms5ByG/control/metamorphosis/chrysalis-i/test/late-effect.test.mjs:383:10)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 716.476375

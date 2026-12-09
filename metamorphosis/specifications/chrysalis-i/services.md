@@ -175,6 +175,29 @@ ViewportDemand expresses need, including active input pins. Each participating B
 
 A renderer registers its Standoff style independently of semantic type registration. A native Text occurrence snapshots available styles at mount and owns its DOM, selection and highlight handles. SolidJS can own a containing component, subscribe to committed owner metadata, dispatch through the SDK and release the mount through component cleanup. [Experiment and proposed lifecycle contract](../../chrysalis-i/CONSOLIDATION.md)
 
+## Temporal Coherence through Deferred Reactions
+
+The HTML view registry owns one Frame Coordinator per browser Window, acquired on the first scheduling request. Live roots, their children and independently mounted saved results in that environment share its cadence. Each mount owns a private scheduling scope. Consumers can acquire child scopes with separate cancellation and failure handling. A Window in another registry has its own cadence. A headless Document has neither a clock nor a geometry service.
+
+```mermaid
+flowchart TD
+    Writer["Document writer · CC01"] -->|committed Block delta| Occ["Text occurrence · accumulate affected extents"]
+    Context["Visual parent / placement / registered effects"] -->|changed effective metrics| Occ
+    Browser["Width / relevant fonts / mount coverage"] -->|local layout damage| Occ
+    Writer -->|revision channel| Readout["Independent source readout"]
+    Occ -->|private layout key| Layout["Shared frame · Layout"]
+    Layout -->|reconcile native runs and gutter| Measure["Measure · demanded local rectangles"]
+    Measure --> Cache["Per-occurrence cache and lanes · install generation"]
+    Cache -->|changed Segment IDs| Mini["Independent Minimap"]
+    Cache -->|eligible drawing bindings| Render["Underline and bracket providers"]
+    Mini --> Paint["Shared frame · Paint"]
+    Readout --> Paint
+    Render --> Paint
+    Close["Close mount / withdraw binding"] -->|revoke scopes, subscriptions and owned drawings| Occ
+```
+
+The source observer owns the union of damage. The frame service orders callbacks without interpreting that damage. The Geometry service owns the cache, browser observations, lane assignments and validity checks. A mounted observer can borrow the same cadence directly to update a readout. The next independent uses can include a Spotlight or a Portal connector when their owning phases acquire those capabilities. [Frame Coordinator](../../chrysalis-i/html/frame-coordinator.ts) · [Geometry service](../../chrysalis-i/html/occurrence-geometry.ts) · [Measured browser witnesses](../../verification/i5c/qualification.md)
+
 ## Glossary
 
 - [Owner revision](../../ontology/glossary.md#term-revision) — In Chrysalis the number of an accepted owner publication.

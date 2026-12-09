@@ -1,0 +1,927 @@
+diff --git a/metamorphosis/chrysalis-i/application/block-index.mts b/metamorphosis/chrysalis-i/application/block-index.mts
+index 3b44ba67..4aee303b 100644
+--- a/metamorphosis/chrysalis-i/application/block-index.mts
++++ b/metamorphosis/chrysalis-i/application/block-index.mts
+@@ -59,6 +59,9 @@ interface IndexedBlockPresentation extends SavedBlockPropertyContext {
+   /** Identifies the source-position tie rule. Earlier derived rows used runtime handles
+    * and need rebuilding from their authored edition before serving ordered results. */
+   orderFormat: 2;
++  /** First source-only context profile. Prior rows could promote defaults and lacked
++   * the originating authored type on inherited intrinsic contributions. */
++  inheritanceFormat: 1;
+   /** Registered type to dispatch when mounting this snapshot. */
+   type: string;
+   /** Document revision from which this edition was built. */
+@@ -167,6 +170,7 @@ async function buildSavedBlockIndex(
+     // capability grants that wire slot its canonical editable meaning.
+     const presentation = {
+       orderFormat: 2 as const,
++      inheritanceFormat: 1 as const,
+       blockPropertiesEnabled: !!contexts,
+       ...(contexts?.get(block.id) ?? { blockProperties: [], inheritedBlockProperties: [] }),
+       type: block.type,
+@@ -275,6 +279,7 @@ function admitIndexedBlockDescriptor(
+ ) {
+   const descriptor = record as unknown as BlockDescriptor;
+   requireValue(descriptor.orderFormat === 2, 'Rebuild the saved Block index for authored order');
++  requireValue(descriptor.inheritanceFormat === 1, 'Rebuild the saved Block index for inherited context');
+   requireValue(
+     typeof descriptor.type === 'string' &&
+       Number.isSafeInteger(descriptor.revision) &&
+@@ -313,7 +318,8 @@ function admitIndexedBlockDescriptor(
+         typeof row.group === 'string' &&
+         Object.hasOwn(row, 'value') &&
+         origin &&
+-        ['default', 'intrinsic', 'entity', 'inherited'].includes(origin.layer) &&
++        ['intrinsic', 'entity', 'inherited'].includes(origin.layer) &&
++        typeof origin.property === 'string' &&
+         (!origin.block ||
+           (origin.block.owner === target.owner && typeof origin.block.id === 'string')),
+       'Invalid indexed ancestor contribution',
+diff --git a/metamorphosis/chrysalis-i/application/saved-block-properties.mts b/metamorphosis/chrysalis-i/application/saved-block-properties.mts
+index cbc84c75..2062ea2c 100644
+--- a/metamorphosis/chrysalis-i/application/saved-block-properties.mts
++++ b/metamorphosis/chrysalis-i/application/saved-block-properties.mts
+@@ -7,7 +7,11 @@
+  * [Wire record](../../ontology/glossary.md#term-wire-record) — source of direct authored descriptors.
+  * [Placement](../../ontology/glossary.md#term-placement) — occurrence-specific configuration which a reader supplies locally.
+  */
+-import { admitBlockProperties, resolveBlockProperties } from '../index.ts';
++import {
++  admitBlockProperties,
++  resolveBlockProperties,
++  selectInheritableBlockProperties,
++} from '../index.ts';
+ import type { BlockPropertyDescriptor, Registry, ResolvedBlockProperty } from '../sdk.ts';
+ import type { DocumentFile } from './wire.mts';
+ import { registeredWireBlockProperties } from './block-property-codec.mts';
+@@ -56,7 +60,7 @@ export function deriveSavedBlockPropertyContexts(registry: Registry, file: Docum
+       entity: blockProperties,
+       inherited,
+     });
+-    const inheritable = resolved.filter((winner) => registry.blockProperty(winner.type)!.inherit);
++    const inheritable = selectInheritableBlockProperties(registry, resolved);
+     for (const child of descendants) queue.push({ id: child, inherited: inheritable });
+   }
+   return contexts;
+diff --git a/metamorphosis/chrysalis-i/core/block-properties.ts b/metamorphosis/chrysalis-i/core/block-properties.ts
+index 464d04a2..9972073e 100644
+--- a/metamorphosis/chrysalis-i/core/block-properties.ts
++++ b/metamorphosis/chrysalis-i/core/block-properties.ts
+@@ -7,7 +7,14 @@
+  * [Occurrence](../../ontology/glossary.md#term-occurrence) — One placement with its own eligible overrides.
+  * [Admission](../../ontology/glossary.md#term-admission) — Capture and validate before authoritative mutation.
+  */
+-import type { BlockPropertyCommand, BlockPropertyDescriptor, JsonValue, Registry } from '../sdk.ts';
++import type {
++  BlockPropertyCommand,
++  BlockPropertyDescriptor,
++  BlockPropertyType,
++  BlockPropertyValue,
++  JsonValue,
++  Registry,
++} from '../sdk.ts';
+ import { requireBlockPropertyType } from './registry.ts';
+ import { captureSemanticValue, equalSemanticValues } from './semantic-json.ts';
+ 
+@@ -36,10 +43,50 @@ function capturePropertyValue(
+   return captured;
+ }
+ 
++/** Capture one entity's complete locally implied slot list before installation or presentation.
++ * Intrinsic outputs are terminal defaults. They do not recursively invoke another intrinsic.
++ * An absent target, forbidden entity scope or invalid JSON/value refuses the whole list.
++ * A known well-formed slot for a different Block capability simply does not apply here. */
++export function captureIntrinsicContributions(
++  registry: Registry,
++  capabilities: readonly string[],
++  definition: BlockPropertyType,
++  value: JsonValue,
++): readonly BlockPropertyValue[] {
++  if (!definition.intrinsic) return [];
++  const offered = definition.intrinsic(value);
++  if (!Array.isArray(offered))
++    throw Error('Invalid intrinsic contribution list for ' + definition.key);
++  const applicable: BlockPropertyValue[] = [];
++  for (const { type, value: implied } of offered) {
++    const target = registry.blockProperty(type);
++    if (!target || !target.scopes.includes('entity'))
++      throw Error('Unavailable intrinsic entity type: ' + type);
++    const validated = capturePropertyValue(target, implied);
++    if (target.appliesTo.some((capability) => capabilities.includes(capability))) {
++      applicable.push(Object.freeze({ type, value: validated }));
++    }
++  }
++  return Object.freeze(applicable);
++}
++
++/** A descriptor's immutable value was accepted by this exact installed definition.
++ * The weak key lives only as long as a caller or a history image retains that descriptor.
++ * New wire objects and other registries still perform full admission. This permits
++ * reading or replaying a valid descriptor after its provider breaks its purity promise. */
++const admittedDefinitions = new WeakMap<BlockPropertyDescriptor, BlockPropertyType>();
++
++/** Capture an identity and bind its frozen value to the versioned schema that admitted it. */
++function makeAdmittedDescriptor(id: string, definition: BlockPropertyType, value: JsonValue) {
++  const descriptor = Object.freeze({ id, type: definition.key, value });
++  admittedDefinitions.set(descriptor, definition);
++  return descriptor;
++}
++
+ /** Admit a saved scope in array order. Identity is unique within the Block or
+  * placement. Duplicate group membership refuses the whole candidate. The wire
+  * adapter owns opaque records and supplies the registered subset here. */
+-export function admitBlockProperties(
++export function captureDirectBlockProperties(
+   registry: Registry,
+   capabilities: readonly string[],
+   scope: Scope,
+@@ -50,7 +97,8 @@ export function admitBlockProperties(
+   const ids = new Set<string>();
+   const groups = new Set<string>();
+   return Object.freeze(
+-    Array.from(descriptors, ({ id, type, value }) => {
++    Array.from(descriptors, (descriptor) => {
++      const { id, type, value } = descriptor;
+       const definition = requireBlockPropertyType(registry, capabilities, type, scope);
+       if (typeof id !== 'string' || !id || ids.has(id))
+         throw Error('Invalid or duplicate Block Property identity');
+@@ -58,11 +106,32 @@ export function admitBlockProperties(
+         throw Error('Conflicting Block Property group ' + definition.group);
+       ids.add(id);
+       groups.add(definition.group);
+-      return Object.freeze({ id, type, value: capturePropertyValue(definition, value) });
++      if (admittedDefinitions.get(descriptor) === definition) return descriptor;
++      return makeAdmittedDescriptor(id, definition, capturePropertyValue(definition, value));
+     }),
+   );
+ }
+ 
++/** Admit a complete cold scope before a Document, Workspace or derived edition is published.
++ * Only entities produce intrinsic defaults. Occurrence overrides are terminal explicit
++ * presentation values, even for a type that also offers entity-derived defaults. */
++export function admitBlockProperties(
++  registry: Registry,
++  capabilities: readonly string[],
++  scope: Scope,
++  descriptors: readonly BlockPropertyDescriptor[],
++): readonly BlockPropertyDescriptor[] {
++  const direct = captureDirectBlockProperties(registry, capabilities, scope, descriptors);
++  if (scope === 'entity') {
++    for (const descriptor of direct) {
++      const definition = registry.blockProperty(descriptor.type)!;
++      if (definition.intrinsic)
++        captureIntrinsicContributions(registry, capabilities, definition, descriptor.value);
++    }
++  }
++  return direct;
++}
++
+ /** Prepare one edit against an admitted scope. A group replacement occupies the
+  * prior slot and keeps its identity. Return the original image for equal values.
+  * Work follows this scope's direct descriptors. Ancestors and descendants are
+@@ -84,16 +153,19 @@ export function prepareBlockPropertyChange(
+   const { type, value } = command;
+   const definition = requireBlockPropertyType(registry, capabilities, type, scope);
+   const captured = capturePropertyValue(definition, value);
++  if (scope === 'entity' && definition.intrinsic) {
++    captureIntrinsicContributions(registry, capabilities, definition, captured);
++  }
+   const index = existing.findIndex(
+     (property) => registry.blockProperty(property.type)?.group === definition.group,
+   );
+   const previous = existing[index];
+   if (previous?.type === type && equalSemanticValues(previous.value, captured)) return existing;
+-  const descriptor = Object.freeze({
+-    id: previous?.id ?? allocateDescriptorId(),
+-    type,
+-    value: captured,
+-  });
++  const descriptor = makeAdmittedDescriptor(
++    previous?.id ?? allocateDescriptorId(),
++    definition,
++    captured,
++  );
+   return Object.freeze(
+     previous ? existing.toSpliced(index, 1, descriptor) : [...existing, descriptor],
+   );
+diff --git a/metamorphosis/chrysalis-i/core/block-property-resolution.ts b/metamorphosis/chrysalis-i/core/block-property-resolution.ts
+index b31c3a4a..85ac0e53 100644
+--- a/metamorphosis/chrysalis-i/core/block-property-resolution.ts
++++ b/metamorphosis/chrysalis-i/core/block-property-resolution.ts
+@@ -19,7 +19,15 @@ import type {
+   ResolvedBlockProperty,
+ } from '../sdk.ts';
+ import { captureSemanticValue } from './semantic-json.ts';
+-import { admitBlockProperties } from './block-properties.ts';
++import { captureDirectBlockProperties, captureIntrinsicContributions } from './block-properties.ts';
++
++/** Select meanings allowed to cross a visual parent edge. Entity and intrinsic values
++ * refer to a descriptor. An actual parent occurrence can supply its own identified
++ * override. Defaults belong to each eligible consumer's presentation policy.
++ * Saving or passing a default through a parent cannot give it inherited precedence. */
++export function selectInheritableBlockProperties(registry: Registry, winners: readonly ResolvedBlockProperty[]) {
++  return winners.filter((row) => row.provenance.property !== undefined && registry.blockProperty(row.type)?.inherit);
++}
+ 
+ /** Compute one winner per group using host defaults, parent, intrinsic, entity and occurrence
+  * precedence. Authored descriptors retain their stable source identity through inheritance.
+@@ -40,7 +48,7 @@ export function resolveBlockProperties(
+     descriptors: readonly BlockPropertyDescriptor[],
+     scope: BlockPropertyScope,
+   ) {
+-    return admitBlockProperties(
++    return captureDirectBlockProperties(
+       registry,
+       capabilities,
+       scope,
+@@ -76,15 +84,15 @@ export function resolveBlockProperties(
+   }
+ 
+   for (const type of registry.blockPropertyDefaults(capabilities)) {
+-    placeContribution(type, type.defaultValue!, { layer: 'default', block: target });
++    placeContribution(type, type.defaultValue!, { layer: 'default', block: target, defaultSource: 'registered' });
+   }
+   for (const supplied of input.defaults ?? []) {
+     const type = findApplicableDefinition(supplied.type);
+-    if (type) placeContribution(type, supplied.value, { layer: 'default', block: target });
++    if (type) placeContribution(type, supplied.value, { layer: 'default', block: target, defaultSource: 'host' });
+   }
+   for (const parent of input.inherited ?? []) {
+     const type = findApplicableDefinition(parent.type);
+-    if (type?.inherit)
++    if (type?.inherit && parent.provenance.property !== undefined)
+       placeContribution(type, parent.value, { ...parent.provenance, layer: 'inherited' });
+   }
+ 
+@@ -102,10 +110,27 @@ export function resolveBlockProperties(
+     entityWinners.push(
+       Object.freeze({ group: type.group, type: type.key, value, provenance: origin }),
+     );
+-    for (const implied of type.intrinsic?.(value) ?? []) {
+-      const impliedType = findApplicableDefinition(implied.type);
+-      if (impliedType)
+-        placeContribution(impliedType, implied.value, { ...origin, layer: 'intrinsic' });
++    if (type.intrinsic) {
++      // Validate the entire provider output before publishing its first result. An extension
++      // breaking its determinism promise after admission loses only its implied slots.
++      let contributions: readonly BlockPropertyValue[];
++      try {
++        contributions = captureIntrinsicContributions(registry, capabilities, type, value);
++      } catch (error) {
++        try {
++          input.onIntrinsicFailure?.(type.key, error);
++        } catch {
++          // A diagnostic observer has no authority over the surviving winners.
++        }
++        continue;
++      }
++      for (const implied of contributions) {
++        const impliedType = registry.blockProperty(implied.type)!;
++        slots.set(impliedType.group, Object.freeze({
++          group: impliedType.group, type: implied.type, value: implied.value,
++          provenance: Object.freeze({ ...origin, layer: 'intrinsic' as const, intrinsicOf: type.key }),
++        }));
++      }
+     }
+   }
+   for (const winner of entityWinners) slots.set(winner.group, winner);
+diff --git a/metamorphosis/chrysalis-i/html/block-presentation.ts b/metamorphosis/chrysalis-i/html/block-presentation.ts
+index bc2f70b2..f6e17108 100644
+--- a/metamorphosis/chrysalis-i/html/block-presentation.ts
++++ b/metamorphosis/chrysalis-i/html/block-presentation.ts
+@@ -7,7 +7,7 @@
+  * [Occurrence](../../ontology/glossary.md#term-occurrence) — one mounted presentation with its own overrides.
+  * [Publication](../../ontology/glossary.md#term-publication) — observers read a coherent revision after installation.
+  */
+-import { equalSemanticValues, resolveBlockProperties } from '../index.ts';
++import { equalSemanticValues, resolveBlockProperties, selectInheritableBlockProperties } from '../index.ts';
+ import type {
+   BlockPresentationContext,
+   Ref,
+@@ -150,6 +150,7 @@ function observeEffectiveProperties(
+       entity,
+       inherited: parent?.readInheritedProperties() ?? runtime.retrieved?.inheritedBlockProperties,
+       defaults: context?.defaults,
++      onIntrinsicFailure: context?.onProviderFailure,
+       occurrence: placement && { id: placement.id, properties: placement.properties() },
+     });
+     if (!live) return;
+@@ -161,7 +162,7 @@ function observeEffectiveProperties(
+     receive(winners);
+     if (live)
+       descendants.publishInheritedChanges(
+-        winners.filter((winner) => registry.blockProperty(winner.type)?.inherit),
++        selectInheritableBlockProperties(registry, winners),
+       );
+   }
+   function refreshObservedSource() {
+@@ -281,16 +282,24 @@ export function mountPropertyPresentation(
+   onClose: Own,
+   fail: (reason: unknown) => void,
+ ) {
+-  const installed = new Map<string, { property: ResolvedBlockProperty; release: () => void }>();
++  const installed = new Map<string, { property: ResolvedBlockProperty; release?: () => void }>();
+   let winners: readonly ResolvedBlockProperty[] = [];
+   let surface: BlockEffectSurface | undefined;
+   let closed = false;
+   onClose(() => {
+     closed = true;
+-    const all = Array.from(installed.values(), (entry) => entry.release);
++    const all = Array.from(installed.values(), entry => () => entry.release?.());
+     installed.clear();
+     releasePresentationResources(all);
+   });
++  /** Diagnostics observe a retired or uninstalled effect. They cannot dispose an unrelated view. */
++  function reportEffectFailure(type: string, error: unknown) {
++    try {
++      source.context?.onProviderFailure?.(type, error);
++    } catch {
++      // The diagnostic hook is an observer of this provider-local failure.
++    }
++  }
+   function paintWinners() {
+     if (!surface || closed) return;
+     const remaining = new Set(installed.keys());
+@@ -301,9 +310,22 @@ export function mountPropertyPresentation(
+       const previous = installed.get(winner.group);
+       if (sameVisualValue(previous?.property, winner)) continue;
+       installed.delete(winner.group);
+-      previous?.release();
++      try {
++        previous?.release?.();
++      } catch (error) {
++        reportEffectFailure(previous!.property.type, error);
++      }
+       if (closed) return;
+-      const release = effect(surface, winner);
++      let release: () => void;
++      try {
++        release = effect(surface, winner);
++      } catch (error) {
++        // Retain the failed value as a comparison key. Unrelated refreshes do not
++        // retry it. A different value or a new occurrence gets a fresh binding.
++        if (!closed) installed.set(winner.group, {property: winner});
++        reportEffectFailure(winner.type, error);
++        continue;
++      }
+       if (closed) {
+         release();
+         return;
+@@ -313,7 +335,11 @@ export function mountPropertyPresentation(
+     for (const group of remaining) {
+       const prior = installed.get(group)!;
+       installed.delete(group);
+-      prior.release();
++      try {
++        prior.release?.();
++      } catch (error) {
++        reportEffectFailure(prior.property.type, error);
++      }
+     }
+   }
+   const parent =
+diff --git a/metamorphosis/chrysalis-i/index.ts b/metamorphosis/chrysalis-i/index.ts
+index 7f6bf289..162f993e 100644
+--- a/metamorphosis/chrysalis-i/index.ts
++++ b/metamorphosis/chrysalis-i/index.ts
+@@ -13,7 +13,7 @@ export type * from './sdk.ts';
+ export { createRegistry } from './core/registry.ts';
+ export { createRuntime } from './core/graph.ts';
+ export { createCellProjection, createCellProjection as materialiseCells } from './core/cells.ts';
+-export { resolveBlockProperties } from './core/block-property-resolution.ts';
++export { resolveBlockProperties, selectInheritableBlockProperties } from './core/block-property-resolution.ts';
+ export { admitBlockProperties, prepareBlockPropertyChange } from './core/block-properties.ts';
+ 
+ export { equalSemanticValues } from './core/semantic-json.ts';
+diff --git a/metamorphosis/chrysalis-i/sdk/block-properties.ts b/metamorphosis/chrysalis-i/sdk/block-properties.ts
+index 52f7fe51..cdf8d8a6 100644
+--- a/metamorphosis/chrysalis-i/sdk/block-properties.ts
++++ b/metamorphosis/chrysalis-i/sdk/block-properties.ts
+@@ -50,7 +50,11 @@ export interface BlockPropertyType {
+   /** Lowest-priority default for eligible Blocks. Absence leaves host presentation untouched. */
+   readonly defaultValue?: JsonValue;
+   /** Lower-priority defaults implied by this entity meaning, such as heading metrics.
+-   * Return contributions in order. A later contribution to one group wins at this layer. */
++   * The provider must be pure and deterministic for a given validated value and installed
++   * type version. Every target must be installed for entity use and accept the emitted JSON.
++   * Known slots whose capabilities do not apply are omitted. Outputs are terminal and
++   * ordered. Only entity descriptors derive defaults. A later interpretation failure
++   * suppresses this provider's entire implied list and preserves its direct meaning. */
+   readonly intrinsic?: (value: JsonValue) => readonly BlockPropertyValue[];
+   /** Presentation work warranted when the effective value changes. Absence declares no geometry work. */
+   readonly invalidates?: readonly BlockPropertyDamage[];
+@@ -59,6 +63,10 @@ export interface BlockPropertyType {
+ export interface BlockPropertyProvenance {
+   /** Cascade layer at the inspected occurrence. Inheritance retains the originating owner below. */
+   readonly layer: 'default' | 'inherited' | 'intrinsic' | 'entity' | 'occurrence';
++  /** For a local default, identify the registration or consuming host that supplied it. */
++  readonly defaultSource?: 'registered' | 'host';
++  /** Authored descriptor type that implied an intrinsic value, preserved through further inheritance. */
++  readonly intrinsicOf?: string;
+   /** Block where the originating descriptor or locally applied default supplied the value. */
+   readonly block?: BlockReference;
+   /** Opaque authored descriptor or placement override that contributed this value. */
+@@ -86,6 +94,10 @@ export interface BlockPropertyResolutionInput {
+   readonly inherited?: readonly ResolvedBlockProperty[];
+   /** Host defaults override a provider's registered default within the lowest layer. */
+   readonly defaults?: readonly BlockPropertyValue[];
++  /** Optional read-side diagnostic when an admitted entity's intrinsic interpretation fails.
++   * Its own direct descriptor and other providers continue to resolve. The callback belongs
++   * to the reader. An exception from it is contained. */
++  readonly onIntrinsicFailure?: (type: string, error: unknown) => void;
+   /** Optional values owned by this presentation alone. */
+   readonly occurrence?: {
+     /** Identity within the caller's presentation resource. */
+@@ -98,6 +110,10 @@ export interface BlockPropertyResolutionInput {
+ /** A contributing placement may be backed by a Workspace record or by temporary UI state.
+  * The host supplies the current descriptor list and signals only changes to this placement. */
+ export interface BlockPresentationContext {
++  /** Optional occurrence diagnostic for a failed intrinsic or effect. The provider must
++   * release partially acquired effects before throwing. The view preserves other slots.
++   * An exception from this diagnostic is contained. */
++  readonly onProviderFailure?: (type: string, error: unknown) => void;
+   /** Host defaults applied where applicable to this root and visual descendants. */
+   readonly defaults?: readonly BlockPropertyValue[];
+   /** Identifies the placement target within this mount. Descendants can inherit eligible results. */
+diff --git a/metamorphosis/chrysalis-i/test/block-property-presentation.test.mjs b/metamorphosis/chrysalis-i/test/block-property-presentation.test.mjs
+index cc398bad..23ac3fc1 100644
+--- a/metamorphosis/chrysalis-i/test/block-property-presentation.test.mjs
++++ b/metamorphosis/chrysalis-i/test/block-property-presentation.test.mjs
+@@ -331,3 +331,68 @@ test('a wrapped placement targets its own Block and only inherited changes reach
+   assert.equal(wrapper.style.backgroundColor, '');
+   await resource.close({ discard: true });
+ });
++
++test('a failed HTML effect releases its previous contribution and retains the passage and healthy slots', async (t) => {
++  const [host] = createPresentationRealm(t);
++  const registry = createRegistry();
++  installFoundation(registry);
++  const views = createViews();
++  installFoundationViews(views, registry);
++  const key = 'review/fallible@1';
++  registry.install({
++    blockProperties: [
++      {
++        key,
++        group: 'fallible',
++        appliesTo: ['standoff.text'],
++        scopes: ['entity'],
++        inherit: false,
++        validateValue: (v) => typeof v === 'string',
++      },
++    ],
++  });
++  let attempts = 0;
++  views.registerBlockEffect(registry, key, ({ content }, { value }) => {
++    attempts++;
++    if (value === 'fails') throw Error('broken drawing');
++    content.dataset.review = value;
++    return () => {
++      delete content.dataset.review;
++    };
++  });
++  const commands = commandRegistry();
++  installCommands(commands);
++  const resolver = createResolver({ registry, commands, storage: memoryStorage() });
++  const resource = await resolver.create('passage.ink', {
++    seed: newDocument('owner', 'still readable'),
++  });
++  const ref = resource.first;
++  const set = (type, value) =>
++    resource.changeBlockProperty(ref, { kind: 'set', type, value }, resource.revision);
++  set(key, 'healthy');
++  set(types.textColour, '#123456');
++  const failures = [];
++  const release = views.mount(resource, ref, host, {
++    onProviderFailure: (type, error) => {
++      failures.push([type, String(error)]);
++      throw Error('diagnostic also failed');
++    },
++  });
++  const content = host.querySelector('.flow');
++  assert.equal(content.dataset.review, 'healthy');
++  set(key, 'fails');
++  assert.equal(content.dataset.review, undefined);
++  assert.equal(content.textContent, 'still readable');
++  assert.equal(content.style.color, 'rgb(18, 52, 86)');
++  set(types.background, '#334455');
++  assert.equal(attempts, 2);
++  assert.deepEqual(
++    failures.map(([type]) => type),
++    [key],
++  );
++  set(key, 'recovered');
++  assert.equal(content.dataset.review, 'recovered');
++  release();
++  await resource.save();
++  await resource.close();
++});
+diff --git a/metamorphosis/chrysalis-i/test/cascade-editions.test.mjs b/metamorphosis/chrysalis-i/test/cascade-editions.test.mjs
+new file mode 100644
+index 00000000..646381d5
+--- /dev/null
++++ b/metamorphosis/chrysalis-i/test/cascade-editions.test.mjs
+@@ -0,0 +1,204 @@
++/**
++ * Compare the consuming host's ordinary live/saved view and semantic resolver across
++ * two owned edges. The reader can fetch only the selected row and one lexical page.
++ *
++ * Glossary
++ * [Block](../../ontology/glossary.md#concept-block) — an identifiable source entity.
++ * [Occurrence](../../ontology/glossary.md#term-occurrence) — one host's interpretation of a Block.
++ * [Bounded work](../../ontology/glossary.md#term-bounded-work) — independent retrieval performs the same two reads across editions.
++ */
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { JSDOM } from 'jsdom';
++import { createRegistry, resolveBlockProperties } from '@metamorphosis/chrysalis-i1';
++import { createViews } from '@metamorphosis/chrysalis-i1/html';
++import { installFoundation, types } from '@metamorphosis/chrysalis-i1/foundation';
++import { installTopology, composite } from '@metamorphosis/chrysalis-i1/topology';
++import {
++  commandRegistry,
++  createResolver,
++  indexSavedTextBlocks,
++  makeBlock,
++  memoryStorage,
++  newDocument,
++  relation,
++  retrieveAnnotatedBlock,
++} from '@metamorphosis/chrysalis-i1/application';
++
++const tone = 'review/tone@1';
++const origin = 'review/convention@1';
++const parentOnly = 'review/parent-only@1';
++const ref = { owner: 'witness', id: 'text' };
++const root = { owner: ref.owner, id: 'doc' };
++const descriptor = (id, type, value) => ({ id, type, value, meta: {} });
++
++/** Rebuild a private namespace from exactly one edition. Retain its rows for the legacy
++ * descriptor check, which asserts that refusal occurs before a page or ancestor read. */
++async function indexEdition(file, registry) {
++  const rows = new Map();
++  await indexSavedTextBlocks(JSON.stringify(file), registry, {
++    write: async (key, value) => rows.set(key, value),
++  });
++  const reads = [];
++  const reader = {
++    read: async (key) => {
++      reads.push(JSON.parse(key)[1]);
++      return rows.get(key);
++    },
++  };
++  const snapshot = await retrieveAnnotatedBlock(reader, ref, { expectedRevision: file.rev });
++  assert.deepEqual(reads, ['block', 'page']);
++  return { snapshot, rows, reader, reads };
++}
++
++test('source defaults retain their presentation layer across depth, reconstruction, refresh and override removal', async (t) => {
++  const registry = createRegistry();
++  installFoundation(registry);
++  installTopology(registry);
++  const common = {
++    appliesTo: ['visual.surface'],
++    scopes: ['entity', 'occurrence'],
++    inherit: true,
++    validateValue: (v) => typeof v === 'string',
++  };
++  registry.install({
++    blockProperties: [
++      { ...common, key: tone, group: 'tone', defaultValue: 'provider' },
++      {
++        ...common,
++        key: origin,
++        group: 'convention',
++        scopes: ['entity'],
++        intrinsic: (v) => [{ type: tone, value: v }],
++      },
++      {
++        ...common,
++        key: parentOnly,
++        group: 'owner-default',
++        defaultValue: 'parent',
++        appliesTo: ['document'],
++      },
++    ],
++  });
++  const seed = newDocument(ref.owner, 'ink');
++  seed.blocks.push(makeBlock('middle', composite.container));
++  seed.relations[0].subject = 'middle';
++  seed.relations.push(relation('edge-middle', 'owned', 'content', root.id, ref.owner, 'middle', 0));
++  const storage = memoryStorage();
++  const resolver = createResolver({ registry, storage, commands: commandRegistry() });
++  const dom = new JSDOM('<main><div></div><div></div></main>');
++  t.after(() => dom.window.close());
++  const globalDocument = Object.getOwnPropertyDescriptor(globalThis, 'document');
++  Object.defineProperty(globalThis, 'document', { configurable: true, value: dom.window.document });
++  t.after(() =>
++    globalDocument
++      ? Object.defineProperty(globalThis, 'document', globalDocument)
++      : delete globalThis.document,
++  );
++  const [liveSurface, coldSurface] = dom.window.document.querySelectorAll('div');
++  const views = createViews();
++  views.register(types.text, (port) =>
++    port.presentBlockProperties({ content: port.host, semantics: port.host }),
++  );
++  views.registerBlockEffect(registry, tone, ({ content }, winner) => {
++    content.dataset.tone = winner.value;
++    return () => delete content.dataset.tone;
++  });
++  let first;
++  for (const [revision, properties, expected, provenance] of [
++    [0, [], 'host', { layer: 'default', block: ref, defaultSource: 'host' }],
++    [
++      1,
++      [descriptor('convention', origin, 'derived')],
++      'derived',
++      { layer: 'inherited', property: 'convention', block: root, intrinsicOf: origin },
++    ],
++    [
++      2,
++      [descriptor('convention', origin, 'derived'), descriptor('authored', tone, 'source')],
++      'source',
++      { layer: 'inherited', property: 'authored', block: root },
++    ],
++  ]) {
++    const file = structuredClone(seed);
++    file.rev = revision;
++    file.blocks[0].properties = properties;
++    await storage.replace('edition-' + revision + '.ink', null, JSON.stringify(file));
++    const resource = await resolver.open('edition-' + revision + '.ink');
++    const { snapshot, rows, reader, reads } = await indexEdition(file, registry);
++    const defaults = [{ type: tone, value: 'host' }];
++    let overrides = [];
++    const listeners = new Set();
++    const occurrence = {
++      id: 'reader',
++      properties: () => overrides,
++      subscribe: (fn) => {
++        listeners.add(fn);
++        return () => listeners.delete(fn);
++      },
++    };
++    const context = { defaults, occurrence };
++    const releaseLive = views.mount(resource, ref, liveSurface, context);
++    const releaseCold = views.mountRetrieved(snapshot, coldSurface, context);
++    try {
++      assert.deepEqual([liveSurface.dataset.tone, coldSurface.dataset.tone], [expected, expected]);
++      const resolve = (source, hostDefaults, properties) =>
++        resolveBlockProperties(registry, {
++          target: ref,
++          blockType: types.text,
++          entity: source.blockProperties,
++          inherited: source.inheritedBlockProperties,
++          defaults: hostDefaults,
++          occurrence: { id: 'reader', properties },
++        });
++      const read = (source, defaults, properties) =>
++        resolve(source, defaults, properties).find((w) => w.type === tone);
++      assert.deepEqual(read(snapshot, defaults, overrides).provenance, provenance);
++      assert.equal(
++        resolve(snapshot, defaults, []).find((w) => w.type === parentOnly),
++        undefined,
++      );
++      overrides = [descriptor('local', tone, 'preview')];
++      for (const fn of listeners) fn();
++      assert.deepEqual(
++        [liveSurface.dataset.tone, coldSurface.dataset.tone],
++        ['preview', 'preview'],
++      );
++      assert.deepEqual(read(snapshot, defaults, overrides).provenance, {
++        layer: 'occurrence',
++        block: ref,
++        property: 'local',
++        occurrence: 'reader',
++      });
++      overrides = [];
++      for (const fn of listeners) fn();
++      assert.deepEqual([liveSurface.dataset.tone, coldSurface.dataset.tone], [expected, expected]);
++      if (revision === 0) {
++        first = snapshot;
++        assert.deepEqual(read(snapshot, [], []), {
++          group: 'tone',
++          type: tone,
++          value: 'provider',
++          provenance: { layer: 'default', block: ref, defaultSource: 'registered' },
++        });
++        assert.deepEqual(snapshot.inheritedBlockProperties, []);
++        const descriptorKey = [...rows.keys()].find(
++          (k) => JSON.parse(k)[1] === 'block' && JSON.parse(k)[2] === ref.id,
++        );
++        const old = JSON.parse(rows.get(descriptorKey));
++        delete old.data.inheritanceFormat;
++        rows.set(descriptorKey, JSON.stringify(old));
++        reads.length = 0;
++        await assert.rejects(retrieveAnnotatedBlock(reader, ref), /Rebuild.*inherit/);
++        assert.deepEqual(reads, ['block']);
++      } else {
++        assert.equal(read(first, defaults, []).value, 'host');
++        assert.equal(read(snapshot, [{ type: tone, value: 'different host' }], []).value, expected);
++      }
++    } finally {
++      releaseCold();
++      releaseLive();
++      resource.close();
++    }
++  }
++});
+diff --git a/metamorphosis/chrysalis-i/test/external.test.mjs b/metamorphosis/chrysalis-i/test/external.test.mjs
+index 0b8fe83f..ed8bea2f 100644
+--- a/metamorphosis/chrysalis-i/test/external.test.mjs
++++ b/metamorphosis/chrysalis-i/test/external.test.mjs
+@@ -80,6 +80,7 @@ test('the semantic entry point exposes factories, Cell projection and pure Block
+     'materialiseCells',
+     'prepareBlockPropertyChange',
+     'resolveBlockProperties',
++    'selectInheritableBlockProperties',
+   ]);
+ });
+ 
+diff --git a/metamorphosis/chrysalis-i/test/intrinsic-admission.test.mjs b/metamorphosis/chrysalis-i/test/intrinsic-admission.test.mjs
+new file mode 100644
+index 00000000..7d646c27
+--- /dev/null
++++ b/metamorphosis/chrysalis-i/test/intrinsic-admission.test.mjs
+@@ -0,0 +1,180 @@
++/**
++ * Exercise provider-authored intrinsic defaults at the owner and read boundaries.
++ * The same typed descriptor is also reconstructed independently from saved bytes.
++ *
++ * Glossary
++ * [Admission](../../ontology/glossary.md#term-admission) — validate before a writer publishes.
++ * [Block Property](../../ontology/glossary.md#term-block-property) — a whole-Block descriptor.
++ * [Occurrence](../../ontology/glossary.md#term-occurrence) — a separate presentation of one source.
++ */
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {
++  createRuntime,
++  createRegistry,
++  resolveBlockProperties,
++  admitBlockProperties,
++} from '@metamorphosis/chrysalis-i1';
++import { refs, types, trialGraph, installFoundation } from '@metamorphosis/chrysalis-i1/foundation';
++import { indexSavedTextBlocks, newDocument } from '@metamorphosis/chrysalis-i1/application';
++
++const key = 'review/derived@1';
++function installDerived(intrinsic) {
++  const registry = createRegistry();
++  installFoundation(registry);
++  registry.install({
++    blockProperties: [
++      {
++        key,
++        group: 'derived',
++        scopes: ['entity', 'occurrence'],
++        appliesTo: ['standoff.text'],
++        inherit: false,
++        validateValue: (value) => typeof value === 'string',
++        intrinsic,
++      },
++    ],
++  });
++  return registry;
++}
++
++test('invalid or throwing intrinsic refuses the authority atomically and rejects cold editions before any row write', async () => {
++  const failures = [
++    () => [{ type: types.fontSize, value: 0 }],
++    () => {
++      throw Error('provider exception');
++    },
++    () => [{ type: 'review/uninstalled@1', value: true }],
++    () => ({ type: types.fontSize, value: 12 }),
++  ];
++  for (const intrinsic of failures) {
++    const registry = installDerived(intrinsic);
++    const runtime = createRuntime(registry, trialGraph('text'));
++    const owner = runtime.documentAuthority(refs.text);
++    let notices = 0;
++    runtime.subscribeBlockProperties(refs.text, () => notices++);
++    owner.subscribeOwner('revision', () => notices++);
++    const set = () =>
++      runtime.changeBlockProperty(refs.text, { kind: 'set', type: key, value: 'valid' }, 0);
++    assert.throws(set);
++    assert.deepEqual(
++      [owner.revision, owner.dirty, owner.history.canUndo, notices],
++      [0, false, false, 0],
++    );
++    assert.deepEqual(runtime.blockProperties(refs.text), []);
++    assert.equal(runtime.editor(refs.text).read(), 'text');
++    const descriptor = { id: 'subject', type: key, value: 'valid' };
++    const graph = trialGraph('text');
++    graph.blocks.find((row) => row.id === refs.text.id).properties = [descriptor];
++    assert.throws(() => createRuntime(registry, graph));
++    // This same definition at occurrence scope supplies only its explicit override.
++    assert.deepEqual(
++      admitBlockProperties(registry, ['standoff.text'], 'occurrence', [descriptor]),
++      [descriptor],
++    );
++    const file = newDocument('saved', 'text');
++    file.blocks.find((block) => block.id === 'text').properties = [{ ...descriptor, meta: {} }];
++    let writes = 0;
++    await assert.rejects(
++      indexSavedTextBlocks(JSON.stringify(file), registry, {
++        write: async () => {
++          writes++;
++        },
++      }),
++    );
++    assert.equal(writes, 0);
++    runtime.dispose();
++  }
++});
++
++test('a late provider fault loses only its entire derived list; text edits and replay never run the provider', () => {
++  let calls = 0;
++  let invalid = false;
++  const registry = installDerived(() => {
++    calls++;
++    return [
++      { type: types.textColour, value: '#123456' },
++      { type: types.fontSize, value: invalid ? 0 : 33 },
++    ];
++  });
++  const runtime = createRuntime(registry, trialGraph('text'));
++  const editor = runtime.editor(refs.text);
++  const owner = runtime.documentAuthority(refs.text);
++  const set = (type, value) =>
++    runtime.changeBlockProperty(refs.text, { kind: 'set', type, value }, owner.revision);
++  set(key, 'valid');
++  set(types.heading, 2);
++  set(types.fontSize, 16);
++  const direct = runtime.blockProperties(refs.text);
++  const read = (failures) =>
++    resolveBlockProperties(registry, {
++      target: refs.text,
++      blockType: types.text,
++      entity: direct,
++      onIntrinsicFailure: (type, error) => {
++        failures.push([type, String(error)]);
++        throw Error('diagnostic also failed');
++      },
++    });
++  const failures = [];
++  assert.equal(read(failures).find((w) => w.group === 'size').value, 16);
++  assert.deepEqual(failures, []);
++  const before = calls;
++  invalid = true;
++  editor.dispatch({ kind: 'replace', start: 0, end: 0, text: 'x' }, owner.revision);
++  for (const action of ['undo', 'undo', 'redo', 'redo']) owner.replay(action, owner.revision);
++  assert.equal(calls, before);
++  const winners = read(failures);
++  assert.equal(winners.find((w) => w.type === key).value, 'valid');
++  assert.equal(winners.find((w) => w.group === 'heading').value, 2);
++  assert.equal(winners.find((w) => w.group === 'size').value, 16);
++  assert.equal(
++    winners.find((w) => w.group === 'foreground'),
++    undefined,
++  );
++  assert.deepEqual(
++    failures.map(([type]) => type),
++    [key],
++  );
++  assert.equal(editor.read(), 'xtext');
++  runtime.dispose();
++});
++
++test('replay and reading a retained admitted value survive subsequent schema failure', () => {
++  const registry = createRegistry();
++  installFoundation(registry);
++  let broken = false;
++  registry.install({
++    blockProperties: [
++      {
++        key,
++        group: 'derived',
++        scopes: ['entity'],
++        appliesTo: ['standoff.text'],
++        inherit: false,
++        validateValue(value) {
++          if (broken) throw Error('broken schema');
++          return typeof value === 'string';
++        },
++      },
++    ],
++  });
++  const runtime = createRuntime(registry, trialGraph('retained text'));
++  const owner = runtime.documentAuthority(refs.text);
++  runtime.changeBlockProperty(refs.text, { kind: 'set', type: key, value: 'one' }, 0);
++  runtime.changeBlockProperty(refs.text, { kind: 'set', type: key, value: 'two' }, 1);
++  broken = true;
++  for (const [direction, expected] of [
++    ['undo', 'one'],
++    ['redo', 'two'],
++  ]) {
++    owner.replay(direction, owner.revision);
++    const winners = resolveBlockProperties(registry, {
++      target: refs.text,
++      blockType: types.text,
++      entity: runtime.blockProperties(refs.text),
++    });
++    assert.equal(winners.find((item) => item.type === key).value, expected);
++  }
++  runtime.dispose();
++});

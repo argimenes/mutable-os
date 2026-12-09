@@ -59,6 +59,9 @@ interface IndexedBlockPresentation extends SavedBlockPropertyContext {
   /** Identifies the source-position tie rule. Earlier derived rows used runtime handles
    * and need rebuilding from their authored edition before serving ordered results. */
   orderFormat: 2;
+  /** First source-only context profile. Prior rows could promote defaults and lacked
+   * the originating authored type on inherited intrinsic contributions. */
+  inheritanceFormat: 1;
   /** Registered type to dispatch when mounting this snapshot. */
   type: string;
   /** Document revision from which this edition was built. */
@@ -71,8 +74,12 @@ interface IndexedBlockPresentation extends SavedBlockPropertyContext {
  * gives a descriptor source-scalar coordinates and permits reading lexical pages. */
 type BlockDescriptor = IndexedBlockPresentation &
   (
-    | { kind: 'structural' }
     | {
+        /** Structural snapshots expose settings without lexical pages. */
+        kind: 'structural'
+      }
+    | {
+        /** Text snapshots address lexical pages using source scalar gaps. */
         kind: 'text';
         /** Number of Unicode scalars from the start of this Block. */ length: number;
       }
@@ -115,7 +122,14 @@ function decodeIndexRow(bytes: string, key: string, edition?: string) {
   );
   requireValue(edition === undefined || edition === row.edition, 'Mixed Block index editions');
   requireValue(row.data && typeof row.data === 'object', 'Missing indexed record');
-  return row as { key: string; edition: string; data: Record<string, unknown> };
+  return row as {
+    /** Requested and verified address in the pinned index. */
+    key: string;
+    /** Build identity repeated in every row of this saved edition. */
+    edition: string;
+    /** Row payload checked by the corresponding descriptor or page reader. */
+    data: Record<string, unknown>;
+  };
 }
 
 /** Generate independently addressable projections from saved Mutable JSON bytes. This is
@@ -161,12 +175,16 @@ async function buildSavedBlockIndex(
       ? deriveSavedBlockPropertyContexts(registry, file)
       : undefined;
   const pagesByBlock = new Map<string, IndexPage[]>();
-  const descriptors = new Map<string, BlockDescriptor & { kind: 'text' }>();
+  const descriptors = new Map<string, Extract<BlockDescriptor, {
+    /** Select only descriptor records which admit source-scalar intervals. */
+    kind: 'text'
+  }>>();
   for (const block of file.blocks) {
     // A structural provider may use a setting named text. Only a registered text
     // capability grants that wire slot its canonical editable meaning.
     const presentation = {
       orderFormat: 2 as const,
+      inheritanceFormat: 1 as const,
       blockPropertiesEnabled: !!contexts,
       ...(contexts?.get(block.id) ?? { blockProperties: [], inheritedBlockProperties: [] }),
       type: block.type,
@@ -275,6 +293,7 @@ function admitIndexedBlockDescriptor(
 ) {
   const descriptor = record as unknown as BlockDescriptor;
   requireValue(descriptor.orderFormat === 2, 'Rebuild the saved Block index for authored order');
+  requireValue(descriptor.inheritanceFormat === 1, 'Rebuild the saved Block index for inherited context');
   requireValue(
     typeof descriptor.type === 'string' &&
       Number.isSafeInteger(descriptor.revision) &&
@@ -313,7 +332,8 @@ function admitIndexedBlockDescriptor(
         typeof row.group === 'string' &&
         Object.hasOwn(row, 'value') &&
         origin &&
-        ['default', 'intrinsic', 'entity', 'inherited'].includes(origin.layer) &&
+        ['intrinsic', 'entity', 'inherited'].includes(origin.layer) &&
+        typeof origin.property === 'string' &&
         (!origin.block ||
           (origin.block.owner === target.owner && typeof origin.block.id === 'string')),
       'Invalid indexed ancestor contribution',

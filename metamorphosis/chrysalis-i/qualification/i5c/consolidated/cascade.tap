@@ -1,0 +1,113 @@
+TAP version 13
+# (node:70275) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: manual Document capture preserves mixed registered/opaque slots and actual component revisions
+ok 1 - manual Document capture preserves mixed registered/opaque slots and actual component revisions
+  ---
+  duration_ms: 49.465167
+  ...
+# Subtest: saved Block and fragment carry direct headings and derived ancestor provenance in bounded reads across refreshed editions
+ok 2 - saved Block and fragment carry direct headings and derived ancestor provenance in bounded reads across refreshed editions
+  ---
+  duration_ms: 28.689541
+  ...
+# Subtest: Workspace override edit, structural history, replay and manual save keep independent source and placement identities
+ok 3 - Workspace override edit, structural history, replay and manual save keep independent source and placement identities
+  ---
+  duration_ms: 9.441334
+  ...
+# Subtest: general saved index retrieves a structural Block and its provider settings in one row
+ok 4 - general saved index retrieves a structural Block and its provider settings in one row
+  ---
+  duration_ms: 11.022458
+  ...
+# Subtest: disabled saved edition preserves source bytes and omits registered defaults and descriptors
+ok 5 - disabled saved edition preserves source bytes and omits registered defaults and descriptors
+  ---
+  duration_ms: 1.013125
+  ...
+# Subtest: late provider claims refuse both Document authoring routes or manual capture before storage replacement
+ok 6 - late provider claims refuse both Document authoring routes or manual capture before storage replacement
+  ---
+  duration_ms: 22.10875
+  ...
+# Subtest: Workspace save refuses a newly claimed override group without acquiring its source
+ok 7 - Workspace save refuses a newly claimed override group without acquiring its source
+  ---
+  duration_ms: 2.1495
+  ...
+# Subtest: shell admission guards Window bounds and source getters before a placement candidate exists
+ok 8 - shell admission guards Window bounds and source getters before a placement candidate exists
+  ---
+  duration_ms: 1.41
+  ...
+# Subtest: Workspace-owned Window type governs reads and writes after admission and structural replay
+ok 9 - Workspace-owned Window type governs reads and writes after admission and structural replay
+  ---
+  duration_ms: 1.844417
+  ...
+# (node:70276) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: ordinary live and detached presentations through the public SDK with 0 unrelated Blocks
+ok 10 - ordinary live and detached presentations through the public SDK with 0 unrelated Blocks
+  ---
+  duration_ms: 117.340583
+  ...
+# Subtest: ordinary live and detached presentations through the public SDK with 600 unrelated Blocks
+ok 11 - ordinary live and detached presentations through the public SDK with 600 unrelated Blocks
+  ---
+  duration_ms: 77.40875
+  ...
+# Subtest: a wrapped placement targets its own Block and only inherited changes reach mounted descendants
+ok 12 - a wrapped placement targets its own Block and only inherited changes reach mounted descendants
+  ---
+  duration_ms: 17.538917
+  ...
+# Subtest: a failed HTML effect releases its previous contribution and retains the passage and healthy slots
+ok 13 - a failed HTML effect releases its previous contribution and retains the passage and healthy slots
+  ---
+  duration_ms: 13.090375
+  ...
+# (node:70277) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: headless cascade keeps heading identity independent of metrics through all five layers
+ok 14 - headless cascade keeps heading identity independent of metrics through all five layers
+  ---
+  duration_ms: 38.102125
+  ...
+# Subtest: schemas, target capabilities and scopes govern each foundation registration
+ok 15 - schemas, target capabilities and scopes govern each foundation registration
+  ---
+  duration_ms: 27.784375
+  ...
+# Subtest: unrelated registered defaults never invoke their schema during local resolution
+ok 16 - unrelated registered defaults never invoke their schema during local resolution
+  ---
+  duration_ms: 8.350917
+  ...
+# Subtest: eligible defaults use versioned key order independent of provider installation order
+ok 17 - eligible defaults use versioned key order independent of provider installation order
+  ---
+  duration_ms: 2.073708
+  ...
+# Subtest: a default validator installing the same key cannot overwrite or duplicate its inner registration
+ok 18 - a default validator installing the same key cannot overwrite or duplicate its inner registration
+  ---
+  duration_ms: 0.685833
+  ...
+# (node:70278) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: source defaults retain their presentation layer across depth, reconstruction, refresh and override removal
+ok 19 - source defaults retain their presentation layer across depth, reconstruction, refresh and override removal
+  ---
+  duration_ms: 65.354167
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1527.797292

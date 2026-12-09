@@ -331,3 +331,68 @@ test('a wrapped placement targets its own Block and only inherited changes reach
   assert.equal(wrapper.style.backgroundColor, '');
   await resource.close({ discard: true });
 });
+
+test('a failed HTML effect releases its previous contribution and retains the passage and healthy slots', async (t) => {
+  const [host] = createPresentationRealm(t);
+  const registry = createRegistry();
+  installFoundation(registry);
+  const views = createViews();
+  installFoundationViews(views, registry);
+  const key = 'review/fallible@1';
+  registry.install({
+    blockProperties: [
+      {
+        key,
+        group: 'fallible',
+        appliesTo: ['standoff.text'],
+        scopes: ['entity'],
+        inherit: false,
+        validateValue: (v) => typeof v === 'string',
+      },
+    ],
+  });
+  let attempts = 0;
+  views.registerBlockEffect(registry, key, ({ content }, { value }) => {
+    attempts++;
+    if (value === 'fails') throw Error('broken drawing');
+    content.dataset.review = value;
+    return () => {
+      delete content.dataset.review;
+    };
+  });
+  const commands = commandRegistry();
+  installCommands(commands);
+  const resolver = createResolver({ registry, commands, storage: memoryStorage() });
+  const resource = await resolver.create('passage.ink', {
+    seed: newDocument('owner', 'still readable'),
+  });
+  const ref = resource.first;
+  const set = (type, value) =>
+    resource.changeBlockProperty(ref, { kind: 'set', type, value }, resource.revision);
+  set(key, 'healthy');
+  set(types.textColour, '#123456');
+  const failures = [];
+  const release = views.mount(resource, ref, host, {
+    onProviderFailure: (type, error) => {
+      failures.push([type, String(error)]);
+      throw Error('diagnostic also failed');
+    },
+  });
+  const content = host.querySelector('.flow');
+  assert.equal(content.dataset.review, 'healthy');
+  set(key, 'fails');
+  assert.equal(content.dataset.review, undefined);
+  assert.equal(content.textContent, 'still readable');
+  assert.equal(content.style.color, 'rgb(18, 52, 86)');
+  set(types.background, '#334455');
+  assert.equal(attempts, 2);
+  assert.deepEqual(
+    failures.map(([type]) => type),
+    [key],
+  );
+  set(key, 'recovered');
+  assert.equal(content.dataset.review, 'recovered');
+  release();
+  await resource.save();
+  await resource.close();
+});
