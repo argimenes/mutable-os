@@ -10,6 +10,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createRegistry, createRuntime } from '../index.ts';
+import { Properties } from '../core/properties.ts';
 
 const owner = 'sample';
 const root = { owner, id: 'root' };
@@ -442,4 +443,40 @@ test('cold admission checks restored components and every owner against one capt
   assert.equal(runtime.documentAuthority(second).revision, 5);
   assert.equal(runtime.editorRevision(paragraph), 5);
   runtime.dispose();
+});
+
+test('a reference getter cannot observe a sealed owner after a failed installation', () => {
+  const runtime = createRuntime(registryForHeadlessDocuments(), {
+    blocks: [rootSeed, firstSeed],
+    edges: [bodyEdge],
+  });
+  const editor = runtime.editor(paragraph);
+  // Only the unexpected internal fault is injected. Admission, sealed state and
+  // the outer caller's graph query all pass through the real runtime.
+  const install = Properties.prototype.installPropertyChanges;
+  let fault;
+  try {
+    Properties.prototype.installPropertyChanges = () => {
+      throw Error('simulated installer fault');
+    };
+    const target = {
+      owner,
+      get id() {
+        try {
+          editor.dispatch({ kind: 'replace', start: 0, end: 1, text: 'z' }, 0);
+        } catch (error) {
+          fault = error;
+        }
+        return root.id;
+      },
+    };
+    assert.throws(
+      () => runtime.type(target),
+      (error) => error.code === 'installation-failed',
+    );
+    assert.equal(fault?.code, 'installation-failed');
+  } finally {
+    Properties.prototype.installPropertyChanges = install;
+    runtime.dispose();
+  }
 });

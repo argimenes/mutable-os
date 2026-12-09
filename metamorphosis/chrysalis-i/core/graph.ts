@@ -174,13 +174,16 @@ export function createRuntime(
   let closed = false;
   /** Resolve a currently active owner/local pair and charge one graph lookup. Retired and unknown IDs are unavailable. */
   function requireActiveNode(ref: Ref) {
+    // A caller can supply getters which close the runtime or fault this owner.
+    // Capture their values before the final lifetime check; encode only primitives.
+    const { owner, id } = ref;
     if (closed) {
       throw Error('disposed runtime');
     }
     work.blockReads++;
-    const owner = ref.owner;
+    if (typeof owner !== 'string' || typeof id !== 'string') throw Error('invalid Block reference');
     writers.get(owner)?.assertReadable();
-    const node = nodes.get(encodeBlockIdentity(owner, ref.id));
+    const node = nodes.get(encodeBlockIdentity(owner, id));
     if (!node) {
       throw Error('unknown block');
     }
