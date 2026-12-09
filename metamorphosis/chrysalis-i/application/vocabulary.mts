@@ -11,12 +11,21 @@
  */
 import type { DiscoveryQuery, Vocabulary } from './command-contracts.mts';
 
-type Contribution = Vocabulary & { owner: string };
+type Contribution = Vocabulary & {
+  /** Identity of the provider that contributed these descriptive fields. */
+  owner: string;
+};
 // Descriptive contributions are separate from executable definitions. Removing a
 // definition also invalidates every contribution to that registration.
-export function vocabulary<C extends { descriptor: { title: string } }>(
-  definitions: ReadonlyMap<string, C>,
-) {
+export function vocabulary<
+  C extends {
+    /** Installed metadata displayed alongside independently contributed vocabulary. */
+    descriptor: {
+      /** Provider-supplied display title used for command discovery. */
+      title: string;
+    };
+  },
+>(definitions: ReadonlyMap<string, C>) {
   const contributionsByKey = new Map<string, Set<Contribution>>();
   const keysByModality = new Map<string, Set<string>>();
   /** Validate and clone the contribution before indexing it. The returned withdrawal affects

@@ -70,8 +70,22 @@ export interface WireSegment {
   block: string;
   /** Block-local scalar gaps; point anchors are recognised by the profile and rejected by the trial reader. */
   anchor:
-    | { kind: 'range'; start: number; end: number }
-    | { kind: 'point'; at: number; affinity: 'before' | 'after' };
+    | {
+        /** Serialized nonempty extent with two Block-local scalar gaps. */
+        kind: 'range';
+        /** Inclusive start gap counted in Unicode scalars from the named Block’s start. */
+        start: number;
+        /** Exclusive end gap in the same Block-local scalar coordinates. */
+        end: number;
+      }
+    | {
+        /** Serialized position carrying one insertion affinity. */
+        kind: 'point';
+        /** Scalar gap at which this durable point is anchored. */
+        at: number;
+        /** Which side of coincident insertion the point follows. */
+        affinity: 'before' | 'after';
+      };
 }
 export interface WireProperty {
   /** Authored identity independent of the runtime numeric handle. */
@@ -109,7 +123,12 @@ export interface WorkspaceFile extends WireOwner {
   /** Selects shell reconstruction. */
   kind: 'workspace';
   /** External owner to relative storage binding hints. */
-  locations: { owner: string; path: string }[];
+  locations: {
+    /** Resource owner named by the workspace binding hint. */
+    owner: string;
+    /** Relative application filename used when resolving this owner. */
+    path: string;
+  }[];
   /** Presentation tree independent of semantic ownership. */
   placements: WirePlacement[];
 }

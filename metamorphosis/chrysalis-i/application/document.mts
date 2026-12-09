@@ -43,7 +43,14 @@ export interface ResidentDocument {
     /** Current edge for a surviving authored or generated membership. */
     route(id: string): WireRelation | undefined;
     /** Capture the version, complete bytes and matching save acknowledgement together. */
-    capture(): { revision: number; bytes: string; acknowledge: () => void };
+    capture(): {
+      /** Owner revision serialized in these bytes, before subsequent edits. */
+      revision: number;
+      /** Complete file image including opaque authored payloads. */
+      bytes: string;
+      /** Advance this captured checkpoint only after the binding confirms this file image. */
+      acknowledge: () => void;
+    };
   };
 }
 /** Assign a unique numeric session handle to each wire ID. Reserve canonical positive numeric suffixes (for example p7) first. Assign remaining
@@ -292,7 +299,15 @@ export function reconstruct(
     };
   }
   const wireRelationsById = new Map(file.relations.map((edge) => [edge.id, edge]));
-  const authoredSiblingGroups = new Map<string, { ids: string[]; wireRole: string }>();
+  const authoredSiblingGroups = new Map<
+    string,
+    {
+      /** Child IDs in the originally authored sibling order for this parent and role. */
+      ids: string[];
+      /** Original wire spelling used when projecting the group back to storage. */
+      wireRole: string;
+    }
+  >();
   for (const edge of file.relations
     .filter((edge) => edge.kind === 'owned')
     .sort((leftEdge, rightEdge) => leftEdge.order - rightEdge.order)) {

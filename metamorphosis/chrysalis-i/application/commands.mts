@@ -27,8 +27,28 @@ import type {
   Version,
 } from './command-contracts.mts';
 
-type AssemblyPlan = Assembly & { kind: 'assemble'; focus?: { id: string; gap: number } };
-type PreparedPlan = Command | (Move & { kind: 'move' }) | AssemblyPlan | { kind: 'save' };
+type AssemblyPlan = Assembly & {
+  /** Request one owner-level structural assembly. */
+  kind: 'assemble';
+  /** Optional scalar caret destination for the initiating occurrence after assembly. */
+  focus?: {
+    /** Owner-local Text Block to focus after installation. */
+    id: string;
+    /** Collapsed caret boundary in Unicode scalars from the start of that Block. */
+    gap: number;
+  };
+};
+type PreparedPlan =
+  | Command
+  | (Move & {
+      /** Request one validated ownership move. */
+      kind: 'move';
+    })
+  | AssemblyPlan
+  | {
+      /** Request manual persistence of the resolved owner. */
+      kind: 'save';
+    };
 
 /** A versioned user request. Its target is resolved by the lease separately; UI provenance
  * can expire independently of the Document revision. */
@@ -52,26 +72,52 @@ export interface InvocationSource {
 }
 /** Capabilities for one resolved target. A command provider only receives state(), never this port. */
 export interface ResolvedCommandTarget {
+  /** Identity of this resident load. A reopened resource requires new invocations. */
   readonly epoch: string;
+
+  /** Current owner revision, read again immediately before mutation. */
   readonly revision: number;
+
+  /** Bound semantic port for a text target. A structural target can omit it. */
   readonly editor?: Editor;
+
+  /** Whether the resolved reference identifies this Document root. */
   readonly rootTarget: boolean;
+
+  /** Create the scoped read view used for provider applicability and planning. */
   state(): CommandState;
+
+  /** Ask the live host policy whether this actor may exercise the requested grant. */
   permits(grant: Grant): boolean;
+
+  /** Traverse owner history, carrying native selection only for a matching editor occurrence. */
   replay(direction: 'undo' | 'redo', revision: number, origin?: EditOrigin): Receipt;
+
+  /** Submit one mixed structural plan under the owner guard, rechecking the invocation before installation. */
   assemble(
     plan: AssemblyPlan,
     revision: number,
     origin: EditOrigin | undefined,
     revalidate: () => void,
   ): Receipt;
+
+  /** Install an admitted ownership move at the supplied owner revision. */
   move(plan: Move, revision: number): Receipt;
+
+  /** Pin and capture this resource for a manual storage replacement. */
   save(): Promise<SavedReceipt>;
 }
 interface InstalledCommand<A extends object = object> {
+  /** Installation-owned discovery metadata shared across callers. Availability is resolved per target. */
   descriptor: Omit<CommandDescription, 'available'>;
+
+  /** Validate untrusted arguments with the schema compiled for this particular definition. */
   validate(args: unknown): args is A;
+
+  /** Optional provider predicate over a scoped read view and current input. */
   applicable?: CommandDefinition<A>['applicable'];
+
+  /** Optional argument choices for discovery surfaces using this provider. */
   choices?: CommandDefinition<A>['choices'];
   /** Paired with the schema guard from this installation, before heterogeneous entries share the catalogue. */
   prepare(args: A, context: ResolvedCommandTarget, input?: InvocationInput): PreparedPlan;
@@ -385,13 +431,30 @@ export function commandAdmission(registry: CommandRegistry): CommandAdmission {
 /** Install the standard text, history and manual save vocabulary. The collective flag
  * controls the optional multiple-range annotation primitive. */
 export function installCommands(commands: CommandRegistry, collective = true) {
-  type Edit = Exclude<Command, { kind: 'undo' | 'redo' }>;
+  type Edit = Exclude<
+    Command,
+    {
+      /** Select the writer primitive whose argument schema and preparation callback agree. */
+      kind: 'undo' | 'redo';
+    }
+  >;
   // The key fixes the primitive and its argument type; each caller provides the matching
   // schema. Registration allocates one closure. Ordinary dispatch uses the same admission.
   function registerEdit<K extends Edit['kind']>(
     kind: K,
     fields: Record<string, AnySchema>,
-    prepare: (args: Omit<Extract<Edit, { kind: K }>, 'kind'>) => Edit,
+    prepare: (
+      args: Omit<
+        Extract<
+          Edit,
+          {
+            /** Select the writer primitive whose argument schema and preparation callback agree. */
+            kind: K;
+          }
+        >,
+        'kind'
+      >,
+    ) => Edit,
   ) {
     commands.register({
       key: commandKey(kind),

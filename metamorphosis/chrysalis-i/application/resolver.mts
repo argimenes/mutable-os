@@ -32,7 +32,14 @@ export interface LeaseCommandServices {
   /** Executable catalogue supplying admission and discovery to a lease. */
   commands: ReturnType<typeof commandAdmission>;
   /** Host checks this client and target on each grant request. */
-  authorize(request: { actor: unknown; action: Grant; target: Ref }): boolean;
+  authorize(request: {
+    /** Identity bound to the requesting lease at acquisition. */
+    actor: unknown;
+    /** Requested command grant, such as edit, history or save. */
+    action: Grant;
+    /** Owner-qualified resource reference to which the grant would apply. */
+    target: Ref;
+  }): boolean;
 }
 /** Narrow control over one client's pin. Client detachment precedes external cleanup,
  * the pin survives until cleanup completes, and saved bytes own their own pin during I/O. */
@@ -56,7 +63,12 @@ interface ResidentSlot {
   /** Count live leases only, excluding acquisitions and saves. */
   clients: number;
   /** Bind resident and lifecycle together after successful admission. */
-  ready?: Promise<{ resident: ResidentDocument; residency: LeaseResidency }>;
+  ready?: Promise<{
+    /** Admitted Document and wire state shared by waiters on this filename. */
+    resident: ResidentDocument;
+    /** Pin, close and save operations bound to the same admitted resident. */
+    residency: LeaseResidency;
+  }>;
   /** Loaded Document, available for final eviction. */
   resident?: ResidentDocument;
 }
@@ -69,9 +81,16 @@ export function createResolver({
   commands,
   authorize = () => true,
 }: {
+  /** Registered semantic types used to admit this resolver’s files. */
   registry: Registry;
+
+  /** Executable definitions used to admit requests from client leases. */
   commands: CommandRegistry;
+
+  /** File provider responsible for version-checked replacement and read-back. */
   storage: StorageProvider;
+
+  /** Live actor policy for one action on one target. Omission permits local access. */
   authorize?: LeaseCommandServices['authorize'];
 }): Resolver {
   // Both indices point to the same slot. File identity is reserved before I/O, semantic

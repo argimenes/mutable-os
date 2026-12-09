@@ -98,7 +98,10 @@ export function applicationRegistry<H>(): Applications<H> {
 export function installEditorApplication<H>(
   applications: Applications<H>,
   resolver: Resolver,
-  views: { mount(resource: Resource, ref: Ref, surface: H): () => void },
+  views: {
+    /** Attach this resource target to one host surface. The returned function releases that presentation. */
+    mount(resource: Resource, ref: Ref, surface: H): () => void;
+  },
 ) {
   applications.register('core/editor@1', async ({ key, create, applicationId, ...options }) => ({
     resource: await (create ? resolver.create(key, options) : resolver.open(key, options)),

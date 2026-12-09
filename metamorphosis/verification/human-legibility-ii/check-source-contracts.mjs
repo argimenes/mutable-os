@@ -20,7 +20,8 @@ const evidence = JSON.parse(
   await readFile(resolve(auditDirectory, 'per-file-evidence.json'), 'utf8'),
 );
 const sourceFiles = Object.keys(evidence).map((path) =>
-  path.replace('/cell-runs.ts', '/cell-directory.ts'),
+  path.replace('/cell-runs.ts', '/cell-directory.ts')
+      .replace(/(chrysalis-i\/application\/(?:applications|commands|document|invocation|lease|profile|resolver|vocabulary|workspace))\.mjs$/, '$1.mts'),
 );
 for (const name of [
   'report.md',
