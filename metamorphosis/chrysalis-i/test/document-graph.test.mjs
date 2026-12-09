@@ -198,6 +198,12 @@ test('the first text subscriber sees stamped ownership, text metadata and cohere
 
 test('admission rejects ill-formed candidates, false restored clocks and retirement of referenced targets without changing the graph', () => {
   const registry = registryForHeadlessDocuments();
+  for (const settings of [null, ['unexpected'], { toJSON: () => 4 }]) {
+    assert.throws(
+      () => createRuntime(registry, { blocks: [{ ...rootSeed, settings }], edges: [] }),
+      /settings must be a JSON object/,
+    );
+  }
   assert.throws(
     () => createRuntime(registry, { blocks: [{ ...rootSeed, marks: [] }], edges: [] }),
     /marks/,

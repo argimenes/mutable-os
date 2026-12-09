@@ -30,7 +30,7 @@ import { Channel } from './subscriptions.ts';
 import { DocumentWriter } from './document.ts';
 
 // Configuration crosses the graph boundary as Mutable JSON. Freeze once at admission.
-function cloneAndFreezeSettings(value: Record<string, unknown>) {
+function cloneAndFreezeSettings(value: Readonly<Record<string, unknown>> = {}) {
   /** Freeze the detached JSON tree bottom-up, including nested arrays, before returning settings to callers. */
   function freezeDescendants(item: unknown) {
     if (item && typeof item === 'object') {
@@ -40,7 +40,12 @@ function cloneAndFreezeSettings(value: Record<string, unknown>) {
       Object.freeze(item);
     }
   }
-  const copy = JSON.parse(JSON.stringify(value));
+  const copy: unknown = JSON.parse(JSON.stringify(value));
+  // Check the detached JSON shape. A caller-provided toJSON can change the
+  // root representation, and the persistence schema requires an object payload.
+  if (copy === null || typeof copy !== 'object' || Array.isArray(copy)) {
+    throw Error('Block settings must be a JSON object');
+  }
   freezeDescendants(copy);
   return copy as Readonly<Record<string, unknown>>;
 }
@@ -218,7 +223,7 @@ export function createRuntime(
       }
     }
     if (!hasText && contentRevision !== undefined) throw Error('content revision requires text');
-    const settings = cloneAndFreezeSettings(block.settings ?? {});
+    const settings = cloneAndFreezeSettings(block.settings);
     if (
       definition.validateData &&
       !definition.validateData(text === undefined ? settings : { ...settings, text })
