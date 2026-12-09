@@ -1,0 +1,384 @@
+{
+  "environment": {
+    "os": "Darwin 27.2.0",
+    "arch": "arm64",
+    "cpu": "Apple M1",
+    "ram": 8589934592,
+    "node": "v22.12.0"
+  },
+  "sample": "5 fresh constructions; 20 warmup + 100 timed insert/delete/query cycles; milliseconds",
+  "rows": [
+    {
+      "size": 1000,
+      "marks": 0,
+      "buildMs": {
+        "median": 0.596,
+        "p95": 2.0316,
+        "max": 2.0316
+      },
+      "markMs": 0.07179199999998787,
+      "insertMs": {
+        "median": 0.0152,
+        "p95": 0.017,
+        "max": 0.0204
+      },
+      "deleteMs": {
+        "median": 0.0174,
+        "p95": 0.0198,
+        "max": 0.0517
+      },
+      "queryMs": {
+        "median": 0.0032,
+        "p95": 0.0034,
+        "max": 0.0379
+      },
+      "segmentVisitsPerEdit": 0,
+      "residentBytes": 26376,
+      "cellMountMs": 0.2999580000000037,
+      "cellInsertMs": 0.5887499999999761,
+      "cellDeleteMs": 0.09866600000000858,
+      "cellBytes": 6752
+    },
+    {
+      "size": 1000,
+      "marks": 32,
+      "buildMs": {
+        "median": 0.2422,
+        "p95": 0.4144,
+        "max": 0.4144
+      },
+      "markMs": 2.6486250000000098,
+      "insertMs": {
+        "median": 0.0194,
+        "p95": 0.034,
+        "max": 0.0883
+      },
+      "deleteMs": {
+        "median": 0.0229,
+        "p95": 0.0285,
+        "max": 0.0811
+      },
+      "queryMs": {
+        "median": 0.0054,
+        "p95": 0.0062,
+        "max": 0.0322
+      },
+      "segmentVisitsPerEdit": 0.3333333333333333,
+      "residentBytes": 109024,
+      "cellMountMs": null,
+      "cellInsertMs": null,
+      "cellDeleteMs": null,
+      "cellBytes": null
+    },
+    {
+      "size": 1000,
+      "marks": 512,
+      "buildMs": {
+        "median": 0.1873,
+        "p95": 0.6269,
+        "max": 0.6269
+      },
+      "markMs": 11.626166999999981,
+      "insertMs": {
+        "median": 0.0228,
+        "p95": 0.0288,
+        "max": 0.1002
+      },
+      "deleteMs": {
+        "median": 0.0268,
+        "p95": 0.0297,
+        "max": 0.1053
+      },
+      "queryMs": {
+        "median": 0.026,
+        "p95": 0.0447,
+        "max": 0.4578
+      },
+      "segmentVisitsPerEdit": 5,
+      "residentBytes": 798096,
+      "cellMountMs": null,
+      "cellInsertMs": null,
+      "cellDeleteMs": null,
+      "cellBytes": null
+    },
+    {
+      "size": 10000,
+      "marks": 0,
+      "buildMs": {
+        "median": 1.0516,
+        "p95": 1.8665,
+        "max": 1.8665
+      },
+      "markMs": 0.0008330000000000837,
+      "insertMs": {
+        "median": 0.0168,
+        "p95": 0.018,
+        "max": 0.037
+      },
+      "deleteMs": {
+        "median": 0.0188,
+        "p95": 0.0202,
+        "max": 0.0642
+      },
+      "queryMs": {
+        "median": 0.0035,
+        "p95": 0.0038,
+        "max": 0.0219
+      },
+      "segmentVisitsPerEdit": 0,
+      "residentBytes": 60792,
+      "cellMountMs": 0.20462500000002137,
+      "cellInsertMs": 0.15929199999999355,
+      "cellDeleteMs": 0.3246669999999767,
+      "cellBytes": 8576
+    },
+    {
+      "size": 10000,
+      "marks": 32,
+      "buildMs": {
+        "median": 0.9893,
+        "p95": 1.0627,
+        "max": 1.0627
+      },
+      "markMs": 0.8860000000000241,
+      "insertMs": {
+        "median": 0.014,
+        "p95": 0.0342,
+        "max": 0.1058
+      },
+      "deleteMs": {
+        "median": 0.0172,
+        "p95": 0.0404,
+        "max": 0.1115
+      },
+      "queryMs": {
+        "median": 0.004,
+        "p95": 0.0048,
+        "max": 0.0177
+      },
+      "segmentVisitsPerEdit": 0.3333333333333333,
+      "residentBytes": 87064,
+      "cellMountMs": null,
+      "cellInsertMs": null,
+      "cellDeleteMs": null,
+      "cellBytes": null
+    },
+    {
+      "size": 10000,
+      "marks": 512,
+      "buildMs": {
+        "median": 1.0688,
+        "p95": 1.234,
+        "max": 1.234
+      },
+      "markMs": 13.09720900000002,
+      "insertMs": {
+        "median": 0.0128,
+        "p95": 0.0149,
+        "max": 0.0436
+      },
+      "deleteMs": {
+        "median": 0.016,
+        "p95": 0.0174,
+        "max": 0.0519
+      },
+      "queryMs": {
+        "median": 0.0053,
+        "p95": 0.006,
+        "max": 0.0231
+      },
+      "segmentVisitsPerEdit": 0.6666666666666666,
+      "residentBytes": 802392,
+      "cellMountMs": null,
+      "cellInsertMs": null,
+      "cellDeleteMs": null,
+      "cellBytes": null
+    },
+    {
+      "size": 100000,
+      "marks": 0,
+      "buildMs": {
+        "median": 10.3782,
+        "p95": 10.6718,
+        "max": 10.6718
+      },
+      "markMs": 0.0007079999999746178,
+      "insertMs": {
+        "median": 0.0195,
+        "p95": 0.0629,
+        "max": 0.0967
+      },
+      "deleteMs": {
+        "median": 0.0209,
+        "p95": 0.0712,
+        "max": 0.1556
+      },
+      "queryMs": {
+        "median": 0.0025,
+        "p95": 0.0079,
+        "max": 0.0197
+      },
+      "segmentVisitsPerEdit": 0,
+      "residentBytes": 461864,
+      "cellMountMs": 0.13550000000003593,
+      "cellInsertMs": 0.13433299999996962,
+      "cellDeleteMs": 0.055041999999957625,
+      "cellBytes": 22256
+    },
+    {
+      "size": 100000,
+      "marks": 32,
+      "buildMs": {
+        "median": 7.7525,
+        "p95": 8.16,
+        "max": 8.16
+      },
+      "markMs": 0.6427080000000274,
+      "insertMs": {
+        "median": 0.0168,
+        "p95": 0.0461,
+        "max": 0.8956
+      },
+      "deleteMs": {
+        "median": 0.0188,
+        "p95": 0.0505,
+        "max": 0.1202
+      },
+      "queryMs": {
+        "median": 0.004,
+        "p95": 0.0065,
+        "max": 0.0457
+      },
+      "segmentVisitsPerEdit": 0.3333333333333333,
+      "residentBytes": 268856,
+      "cellMountMs": null,
+      "cellInsertMs": null,
+      "cellDeleteMs": null,
+      "cellBytes": null
+    },
+    {
+      "size": 100000,
+      "marks": 512,
+      "buildMs": {
+        "median": 6.7307,
+        "p95": 7.2332,
+        "max": 7.2332
+      },
+      "markMs": 8.93591600000002,
+      "insertMs": {
+        "median": 0.0298,
+        "p95": 0.0329,
+        "max": 0.0634
+      },
+      "deleteMs": {
+        "median": 0.0326,
+        "p95": 0.0545,
+        "max": 0.2366
+      },
+      "queryMs": {
+        "median": 0.0038,
+        "p95": 0.005,
+        "max": 0.0168
+      },
+      "segmentVisitsPerEdit": 0.3333333333333333,
+      "residentBytes": 1007384,
+      "cellMountMs": null,
+      "cellInsertMs": null,
+      "cellDeleteMs": null,
+      "cellBytes": null
+    },
+    {
+      "size": 1000000,
+      "marks": 0,
+      "buildMs": {
+        "median": 47.3944,
+        "p95": 61.7038,
+        "max": 61.7038
+      },
+      "markMs": 0.00041699999997035775,
+      "insertMs": {
+        "median": 0.0114,
+        "p95": 0.0235,
+        "max": 0.0754
+      },
+      "deleteMs": {
+        "median": 0.0123,
+        "p95": 0.028,
+        "max": 0.0568
+      },
+      "queryMs": {
+        "median": 0.0022,
+        "p95": 0.0044,
+        "max": 0.0076
+      },
+      "segmentVisitsPerEdit": 0,
+      "residentBytes": 4499496,
+      "cellMountMs": 0.32245899999998073,
+      "cellInsertMs": 0.165958000000046,
+      "cellDeleteMs": 0.12604099999998652,
+      "cellBytes": 193616
+    },
+    {
+      "size": 1000000,
+      "marks": 32,
+      "buildMs": {
+        "median": 40.2629,
+        "p95": 42.7118,
+        "max": 42.7118
+      },
+      "markMs": 0.46041699999977936,
+      "insertMs": {
+        "median": 0.0108,
+        "p95": 0.0209,
+        "max": 0.0917
+      },
+      "deleteMs": {
+        "median": 0.0125,
+        "p95": 0.0276,
+        "max": 0.0517
+      },
+      "queryMs": {
+        "median": 0.002,
+        "p95": 0.0039,
+        "max": 0.0068
+      },
+      "segmentVisitsPerEdit": 0.3333333333333333,
+      "residentBytes": 2354336,
+      "cellMountMs": null,
+      "cellInsertMs": null,
+      "cellDeleteMs": null,
+      "cellBytes": null
+    },
+    {
+      "size": 1000000,
+      "marks": 512,
+      "buildMs": {
+        "median": 41.1075,
+        "p95": 41.3401,
+        "max": 41.3401
+      },
+      "markMs": 8.298541999999998,
+      "insertMs": {
+        "median": 0.0227,
+        "p95": 0.0765,
+        "max": 0.1273
+      },
+      "deleteMs": {
+        "median": 0.0304,
+        "p95": 0.0704,
+        "max": 0.0983
+      },
+      "queryMs": {
+        "median": 0.002,
+        "p95": 0.0043,
+        "max": 0.0159
+      },
+      "segmentVisitsPerEdit": 0.3333333333333333,
+      "residentBytes": 3107536,
+      "cellMountMs": null,
+      "cellInsertMs": null,
+      "cellDeleteMs": null,
+      "cellBytes": null
+    }
+  ]
+}

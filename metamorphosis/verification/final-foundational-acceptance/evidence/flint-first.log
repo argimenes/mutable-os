@@ -1,0 +1,11 @@
+Caret presentation: {"mode":"normal","scoped":0,"opacities":["1"],"focus":false,"otherFlows":[]}
+file:///Users/iianneill/Documents/GitHub/speedy-ts-reactive/scripts/benchmark-flint-typing-browser.mjs:126
+ const send=(method,params={},sessionId)=>new Promise((resolve,reject)=>{const n=++id;const timer=setTimeout(()=>{pending.delete(n);reject(Error('CDP timeout '+method));},(occurrence || process.env.BENCHMARK_CELL_QUALIFICATION==='1')?180000:45000);pending.set(n,{resolve:v=>{clearTimeout(timer);resolve(v);},reject:e=>{clearTimeout(timer);reject(e);}});socket.send(JSON.stringify({id:n,method,params,...(sessionId?{sessionId}:{})}));});
+                                                                                                                                           ^
+
+Error: CDP timeout Runtime.evaluate
+    at Timeout._onTimeout (file:///Users/iianneill/Documents/GitHub/speedy-ts-reactive/scripts/benchmark-flint-typing-browser.mjs:126:140)
+    at listOnTimeout (node:internal/timers:594:17)
+    at process.processTimers (node:internal/timers:529:7)
+
+Node.js v22.12.0
