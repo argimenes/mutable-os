@@ -122,11 +122,17 @@ const file = path.join(system, 'desktop.json');
 try {
   const routes = await writeLegacyCabinet();
   await visitDesktop(async (page) => {
-    const labels = await page.locator('.tabbar button').allTextContents();
-    if (baseline) assert.deepEqual(labels, [editionNames[0]]);
-    else
-      for (const title of editionNames)
-        assert.ok(labels.includes(title), 'Valid Workspace route became inaccessible: ' + title);
+    // Tab names identify the opened resources. Route status has its own accessible
+    // description and may also have visible text inside the same button.
+    const expectedTitles = baseline ? [editionNames[0]] : editionNames;
+    const tabbar = page.locator('.tabbar');
+    assert.equal(await tabbar.getByRole('button').count(), expectedTitles.length);
+    const labels = [];
+    for (const title of expectedTitles) {
+      const tab = tabbar.getByRole('button', { name: title, exact: true });
+      assert.equal(await tab.count(), 1, 'Expected one recovered tab for ' + title);
+      labels.push(await tab.innerText());
+    }
     report.controls.push({ legacyVisible: labels, canonicalRoutes: routes.length });
     if (!baseline) await saveWorkspace(page);
   });
