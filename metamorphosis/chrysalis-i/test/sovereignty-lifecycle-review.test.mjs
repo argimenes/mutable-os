@@ -13,6 +13,41 @@ const sourceKey = 'review/colour-source@1';
 const port = 'review/colour@1';
 const colour = defineScopedCapability(port, (value) => typeof value === 'function');
 
+test('independent guards can distinguish forgetting a reading set from temporarily releasing it', async () => {
+  for (const reason of ['close', 'shutdown', 'withdraw']) {
+    const host = createApplicationHost();
+    const observed = [];
+    let lifetime, readerHasConsented = false;
+    host.register({
+      key: sourceKey,
+      title: 'Reader with an unavailable volume',
+      start(ctx) {
+        lifetime = ctx.signal;
+        return {
+          canClose(group, intent) {
+            assert.deepEqual([...group], [ctx.id]);
+            observed.push(intent);
+            return intent !== 'close' || readerHasConsented;
+          },
+        };
+      },
+    });
+    const reader = await host.launch(sourceKey);
+    if (reason === 'close') {
+      assert.equal(await host.close(reader), false);
+      assert.equal(lifetime.aborted, false);
+      readerHasConsented = true;
+      assert.equal(await host.close(reader), true);
+      assert.deepEqual(observed, ['close', 'close']);
+    } else {
+      const released = reason === 'shutdown' ? await host.shutdown() : await host.withdraw(sourceKey);
+      assert.equal(released, true);
+      assert.deepEqual(observed, [reason]);
+    }
+    assert.equal(lifetime.reason, reason);
+  }
+});
+
 /** Register a source offering one synchronous operation to another application.
  * Keep a caller-supplied bind hook for the physical-input precedence witness. */
 function registerColourSource(host, bind) {

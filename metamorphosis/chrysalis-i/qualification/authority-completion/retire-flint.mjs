@@ -24,6 +24,12 @@ import {
 } from '@metamorphosis/chrysalis-i1/application';
 import { localFolder } from '@metamorphosis/chrysalis-i1/folder';
 import { mediaServices } from '@metamorphosis/chrysalis-i1/media';
+import {
+  closeOrdinaryCleanFlint,
+  decideUnresolvedClose,
+  suspendCabinetWithOfflineMembers,
+  witnessUnpublishedClosure,
+} from '../emergence-ic1/application-closure.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const { chromium } = createRequire(path.join(root, '../../atlas-viewer/package.json'))(
@@ -164,13 +170,13 @@ async function readOpenFilenames(page) {
   assert.equal(observed.length, await tabbars.getByRole('button').count(), 'Unrecognised tab');
   return observed.sort();
 }
-/** Exercise both answers to the last dirty writer's Application guard. The first
+/** Exercise both answers to the last dirty writer's Application guard. This
  * visit ends without a further Save Workspace, so the next cold start must recover
  * the last published arrangement and the original manually saved Document. */
 async function checkDirtyFlintClosure(page) {
   // The displayed filename acquires a dirty marker after input.
   const target = page.locator('.pane').filter({
-    has: page.locator('.tabbar').getByRole('button', { name: /^Live\.ink(?: •)?$/ }),
+    has: page.locator('.tabbar').getByRole('button', { name: /^Neighbour\.ink(?: •)?$/ }),
   });
   const flow = target.locator('article.folio:visible .flow').first();
   await flow.press('End');
@@ -185,8 +191,8 @@ async function checkDirtyFlintClosure(page) {
   await close.click();
   await dialog.getByRole('button', { name: 'Discard', exact: true }).click();
   await target.waitFor({ state: 'detached' });
-  assert.deepEqual(await readOpenFilenames(page), ['Neighbour.ink']);
-  assert.deepEqual(await fs.readFile(path.join(cabinet, 'Live.ink')), original.get('Live.ink'));
+  assert.deepEqual(await readOpenFilenames(page), ['Live.ink']);
+  assert.deepEqual(await fs.readFile(path.join(cabinet, 'Neighbour.ink')), original.get('Neighbour.ink'));
   report.dirtyClosure = { keptEditsOnVeto: true, authoredBytesPreservedAfterDiscard: true };
 }
 /** Duplicate the dirty Document, then request Application closure and release the
@@ -197,12 +203,12 @@ async function checkConcurrentSiblingRelease(page, originalPane) {
   await originalPane.getByRole('button', { name: 'New Window', exact: true }).click();
   await page.waitForFunction(() =>
     [...document.querySelectorAll('.tabbar button')].filter((button) =>
-      button.textContent.includes('Live.ink •'),
+      button.textContent.includes('Neighbour.ink •'),
     ).length === 2,
   );
   const released = await page.evaluate(async () => {
     const [original, sibling] = [...document.querySelectorAll('.pane')].filter((pane) =>
-      pane.querySelector('.tabbar button')?.textContent.includes('Live.ink'),
+      pane.querySelector('.tabbar button')?.textContent.includes('Neighbour.ink'),
     );
     original.querySelector('button[aria-label="Close Flint"]').click();
     [...sibling.querySelectorAll('button')].find((button) => button.textContent === 'Close tab').click();
@@ -212,7 +218,7 @@ async function checkConcurrentSiblingRelease(page, originalPane) {
   assert.deepEqual(released, { originalMounted: true, siblingTabCount: 0 },
     'The sibling may relinquish its tab while the original keeps the last dirty writer');
   assert.equal(await page.getByRole('dialog').count(), 0);
-  assert.equal(await page.getByRole('button', { name: 'Live.ink •', exact: true }).count(), 1,
+  assert.equal(await page.getByRole('button', { name: 'Neighbour.ink •', exact: true }).count(), 1,
     'Concurrent closure must preserve the last dirty tab');
   assert.match(await originalPane.locator('article.folio:visible .flow').first().textContent(), / UNSAVED/);
   // The duplicate Window remains in front after closing its tab. Close that clean
@@ -224,21 +230,51 @@ async function checkConcurrentSiblingRelease(page, originalPane) {
   await emptySibling.waitFor({ state: 'detached' });
   report.concurrentSiblingReleaseKeptEdits = true;
 }
+/** Locate the same reader across a dirty-marker change. Each fixture file has one
+ * displayed tab except during the deliberately duplicated-neighbour race above. */
+function paneForFile(page, name) {
+  return page.locator('.pane').filter({ has: page.locator('.tabbar button', { hasText: name }) });
+}
+
 try {
   await createMixedCabinet();
+  const filesDuringClosure = [
+    '.mutable/workspace.json', '.mutable/desktop.json', 'Live.ink', 'Neighbour.ink',
+    'Missing.ink.offline', 'Historical.ink.offline',
+  ];
+  report.decisions = [];
   await visit(async (page) => {
     assert.deepEqual(await readOpenFilenames(page), ['Live.ink', 'Neighbour.ink']);
-    await saveWorkspace(page);
-    report.missing = await canonicalNames();
-    assert.deepEqual(report.missing, [...names].sort());
-    await checkDirtyFlintClosure(page);
+    const target = paneForFile(page, 'Live.ink');
+    report.cleanClosure = await witnessUnpublishedClosure(page, cabinet, filesDuringClosure, async () => {
+      await closeOrdinaryCleanFlint(page, paneForFile(page, 'Neighbour.ink'));
+      report.decisions.push(await decideUnresolvedClose(page, target, { dirty: false, approve: false }));
+    });
   });
   await visit(async (page) => {
-    const pane = page
-      .locator('.pane')
-      .filter({ has: page.locator('.tabbar button', { hasText: 'Live.ink' }) });
-    await pane.getByRole('button', { name: 'Close Flint', exact: true }).click();
-    await pane.waitFor({ state: 'detached' });
+    assert.deepEqual(await readOpenFilenames(page), ['Live.ink', 'Neighbour.ink']);
+    await suspendCabinetWithOfflineMembers(page);
+    report.missing = await canonicalNames();
+    assert.deepEqual(report.missing, [...names].sort());
+  });
+  await visit(async (page) => {
+    await checkDirtyFlintClosure(page);
+    const target = paneForFile(page, 'Live.ink'), flow = target.locator('article.folio:visible .flow').first();
+    await flow.press('End');
+    await page.keyboard.insertText(' UNPUBLISHED');
+    assert.match(await flow.textContent(), / UNPUBLISHED/);
+    report.dirtyAndUnavailable = await witnessUnpublishedClosure(page, cabinet, filesDuringClosure, async () => {
+      report.decisions.push(await decideUnresolvedClose(page, target, { dirty: true, approve: false }));
+      report.decisions.push(await decideUnresolvedClose(page, target, { dirty: true, approve: true }));
+    });
+  });
+  await visit(async (page) => {
+    assert.deepEqual(await readOpenFilenames(page), ['Live.ink', 'Neighbour.ink']);
+    const target = paneForFile(page, 'Live.ink');
+    assert.doesNotMatch(await target.locator('article.folio:visible .flow').first().textContent(), /UNPUBLISHED/);
+    report.approvedCleanClosure = await witnessUnpublishedClosure(page, cabinet, filesDuringClosure, async () => {
+      report.decisions.push(await decideUnresolvedClose(page, target, { dirty: false, approve: true }));
+    });
     await saveWorkspace(page);
     const arrangement = JSON.parse(await fs.readFile(desktopFile, 'utf8'));
     assert.equal(

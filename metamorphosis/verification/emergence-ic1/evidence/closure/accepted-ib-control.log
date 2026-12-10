@@ -1,0 +1,26 @@
+(node:58272) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:58297) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+node:internal/modules/run_main:122
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Closing two unavailable memberships must disclose their loss before retirement
+
+0 !== 1
+
+    at decideUnresolvedClose (file:///private/tmp/emergence-ic1-close.lc2ZMy/metamorphosis/chrysalis-i/qualification/emergence-ic1/application-closure.mjs:64:10)
+    at async file:///private/tmp/emergence-ic1-close.lc2ZMy/metamorphosis/chrysalis-i/qualification/authority-completion/retire-flint.mjs:251:29
+    at async witnessUnpublishedClosure (file:///private/tmp/emergence-ic1-close.lc2ZMy/metamorphosis/chrysalis-i/qualification/emergence-ic1/application-closure.mjs:26:5)
+    at async file:///private/tmp/emergence-ic1-close.lc2ZMy/metamorphosis/chrysalis-i/qualification/authority-completion/retire-flint.mjs:249:27
+    at async visit (file:///private/tmp/emergence-ic1-close.lc2ZMy/metamorphosis/chrysalis-i/qualification/authority-completion/retire-flint.mjs:126:5)
+    at async file:///private/tmp/emergence-ic1-close.lc2ZMy/metamorphosis/chrysalis-i/qualification/authority-completion/retire-flint.mjs:246:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 0,
+  expected: 1,
+  operator: 'strictEqual'
+}
+
+Node.js v22.12.0
