@@ -123,6 +123,95 @@ test('withdrawal and close ask a dependent with pending work before any release'
   await host.shutdown();
 });
 
+test('a later guard cannot approve using a temporary survivor while an earlier guard awaits', async () => {
+  const host = createApplicationHost();
+  const borrowerEntered = Promise.withResolvers(), resumeBorrower = Promise.withResolvers();
+  let survivor = false, sourceGuardEntries = 0, sourceScope, borrowerScope;
+  host.register({
+    key: sourceKey,
+    title: 'Colour source',
+    start(ctx) {
+      sourceScope = ctx;
+      ctx.publish(new Map([colour.provide(() => () => 'ochre')]));
+      return {
+        dirty: () => true,
+        closeRevision: () => survivor ? 'shared' : 'last writer',
+        canClose() {
+          sourceGuardEntries++;
+          const safe = survivor;
+          // The peer may leave after the decision, restoring the original token.
+          // A final comparison alone would now match the pre-group snapshot.
+          queueMicrotask(() => { survivor = false; });
+          return safe;
+        },
+      };
+    },
+  });
+  const source = await host.launch(sourceKey);
+  host.register({
+    key: 'review/swatch@1',
+    title: 'Swatch',
+    requires: [port],
+    start(ctx) {
+      borrowerScope = ctx;
+      return { async canClose() {
+        borrowerEntered.resolve();
+        await resumeBorrower.promise;
+        return true;
+      } };
+    },
+  });
+  await host.launch('review/swatch@1');
+  const attempt = host.close(source);
+  await borrowerEntered.promise;
+  survivor = true;
+  resumeBorrower.resolve();
+  assert.equal(await attempt, false);
+  assert.equal(sourceGuardEntries, 0);
+  assert.equal(sourceScope.signal.aborted, false);
+  assert.equal(borrowerScope.signal.aborted, false);
+});
+
+test('one provider cannot remove a dirty peer from the closing group reported to its guard', async () => {
+  const host = createApplicationHost();
+  const witness = [];
+  host.register({
+    key: sourceKey,
+    title: 'Colour source',
+    start(ctx) {
+      ctx.publish(new Map([colour.provide(() => () => 'ochre')]));
+      return {
+        dirty: () => true,
+        canClose(closing) {
+          witness.push([...closing].sort());
+          return !closing.has(ctx.id); // An affected dirty owner vetoes this operation.
+        },
+      };
+    },
+  });
+  const source = await host.launch(sourceKey);
+  host.register({
+    key: 'review/swatch@1',
+    title: 'Swatch',
+    requires: [port],
+    start() {
+      return {
+        canClose(group) {
+          // Native Set iteration normally hands callbacks the original mutable Set.
+          group.forEach((_value, _key, receiver) => receiver.delete?.(source));
+          group.delete?.(source);
+          return true;
+        },
+      };
+    },
+  });
+  const peer = await host.launch('review/swatch@1');
+  assert.equal(await host.close(source), false);
+  const both = [source, peer].sort();
+  assert.deepEqual(witness, [both]);
+  assert.deepEqual(host.snapshot().instances.map((record) => record.id).sort(), both);
+});
+
 test('failed starter publication preserves the previous source and its pinned peer', async () => {
   // The real DOM manager requests activation while mounting a provider's new window.
   // Exercise the same re-entrant callback before its asynchronous starter commits.

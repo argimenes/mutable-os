@@ -28,6 +28,10 @@ The browser adapter observes native focus on the Component inside a mounted surf
 
 A mount created during startup becomes ready when the starter commits. A later mount becomes ready immediately after the running Application acquires it. Either mount can close while the Application keeps its exact command target, acquired resources and publication. During restoration, the host requests the saved physical owner. Native confirmation establishes the resulting owner. When a host has no presentation adapter, its focus slot instead addresses a logical command recipient. [Window adapter](../chrysalis-i/mutable/windows.mjs) · [Integrated lifecycle](../chrysalis-i/qualification/authority-completion/focus-browser.mjs)
 
+### Approval to retire a group
+
+The host passes the same read-only set of affected instance IDs to each provider's `closeRevision(group)` and `canClose(group)`. A provider whose writer is shared includes whether a dirty writer would survive outside that group in its decision token. The host checks that each decision still matches before the guard and immediately before admitting retirement, including after a Cabinet publication. If a sibling releases the last other lease while approval awaits, the attempt leaves the writer available. A later explicit close can ask for a new decision. Providers whose token depends only on local state may continue to ignore the group argument. [Named guard contracts](../chrysalis-i/desktop/contracts.mts) · [Two-Flint and cold-recovery evidence](../verification/emergence-ib-final/application-closure.md)
+
 ## Addressing a command
 
 | SDK call | Destination |

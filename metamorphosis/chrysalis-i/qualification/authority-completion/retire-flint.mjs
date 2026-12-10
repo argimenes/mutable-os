@@ -151,14 +151,87 @@ async function canonicalNames() {
   );
   return workspace.routes.map((r) => r.key).sort();
 }
+/** Read the known fixture filenames through each tab's accessible name. Flint also
+ * displays route status inside a button, outside its name. Count every button so an
+ * unexpected filename, duplicate occurrence or unexplained tab cannot pass recovery. */
+async function readOpenFilenames(page) {
+  const tabbars = page.locator('.tabbar');
+  const observed = [];
+  for (const filename of names) {
+    const count = await tabbars.getByRole('button', { name: filename, exact: true }).count();
+    for (let index = 0; index < count; index++) observed.push(filename);
+  }
+  assert.equal(observed.length, await tabbars.getByRole('button').count(), 'Unrecognised tab');
+  return observed.sort();
+}
+/** Exercise both answers to the last dirty writer's Application guard. The first
+ * visit ends without a further Save Workspace, so the next cold start must recover
+ * the last published arrangement and the original manually saved Document. */
+async function checkDirtyFlintClosure(page) {
+  // The displayed filename acquires a dirty marker after input.
+  const target = page.locator('.pane').filter({
+    has: page.locator('.tabbar').getByRole('button', { name: /^Live\.ink(?: •)?$/ }),
+  });
+  const flow = target.locator('article.folio:visible .flow').first();
+  await flow.press('End');
+  await page.keyboard.insertText(' UNSAVED');
+  assert.match(await flow.textContent(), / UNSAVED/);
+  await checkConcurrentSiblingRelease(page, target);
+  const close = target.getByRole('button', { name: 'Close Flint', exact: true });
+  await close.click();
+  const dialog = page.getByRole('dialog');
+  await dialog.getByRole('button', { name: 'Keep editing', exact: true }).click();
+  assert.match(await flow.textContent(), / UNSAVED/);
+  await close.click();
+  await dialog.getByRole('button', { name: 'Discard', exact: true }).click();
+  await target.waitFor({ state: 'detached' });
+  assert.deepEqual(await readOpenFilenames(page), ['Neighbour.ink']);
+  assert.deepEqual(await fs.readFile(path.join(cabinet, 'Live.ink')), original.get('Live.ink'));
+  report.dirtyClosure = { keptEditsOnVeto: true, authoredBytesPreservedAfterDiscard: true };
+}
+/** Duplicate the dirty Document, then request Application closure and release the
+ * sibling tab in the same turn. Each button uses the real provider. The host awaits
+ * guard approval between observing the sibling and retiring the original writer.
+ * The surviving pane must still own the edited bytes and be able to veto a retry. */
+async function checkConcurrentSiblingRelease(page, originalPane) {
+  await originalPane.getByRole('button', { name: 'New Window', exact: true }).click();
+  await page.waitForFunction(() =>
+    [...document.querySelectorAll('.tabbar button')].filter((button) =>
+      button.textContent.includes('Live.ink •'),
+    ).length === 2,
+  );
+  const released = await page.evaluate(async () => {
+    const [original, sibling] = [...document.querySelectorAll('.pane')].filter((pane) =>
+      pane.querySelector('.tabbar button')?.textContent.includes('Live.ink'),
+    );
+    original.querySelector('button[aria-label="Close Flint"]').click();
+    [...sibling.querySelectorAll('button')].find((button) => button.textContent === 'Close tab').click();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    return { originalMounted: original.isConnected, siblingTabCount: sibling.querySelectorAll('.tabbar button').length };
+  });
+  assert.deepEqual(released, { originalMounted: true, siblingTabCount: 0 },
+    'The sibling may relinquish its tab while the original keeps the last dirty writer');
+  assert.equal(await page.getByRole('dialog').count(), 0);
+  assert.equal(await page.getByRole('button', { name: 'Live.ink •', exact: true }).count(), 1,
+    'Concurrent closure must preserve the last dirty tab');
+  assert.match(await originalPane.locator('article.folio:visible .flow').first().textContent(), / UNSAVED/);
+  // The duplicate Window remains in front after closing its tab. Close that clean
+  // shell so the next real pointer click reaches the original Window's title bar.
+  const emptySibling = page.locator('.pane').filter({
+    has: page.locator('.tabbar'), hasNot: page.locator('.tabbar button'),
+  });
+  await emptySibling.getByRole('button', { name: 'Close Flint', exact: true }).click();
+  await emptySibling.waitFor({ state: 'detached' });
+  report.concurrentSiblingReleaseKeptEdits = true;
+}
 try {
   await createMixedCabinet();
   await visit(async (page) => {
-    const visible = await page.locator('.tabbar button').allTextContents();
-    assert.deepEqual(visible.sort(), ['Live.ink', 'Neighbour.ink']);
+    assert.deepEqual(await readOpenFilenames(page), ['Live.ink', 'Neighbour.ink']);
     await saveWorkspace(page);
     report.missing = await canonicalNames();
     assert.deepEqual(report.missing, [...names].sort());
+    await checkDirtyFlintClosure(page);
   });
   await visit(async (page) => {
     const pane = page
@@ -177,7 +250,7 @@ try {
   for (const name of ['Missing.ink', 'Historical.ink'])
     await fs.rename(path.join(cabinet, name + '.offline'), path.join(cabinet, name));
   await visit(async (page) => {
-    report.afterRecovery = (await page.locator('.tabbar button').allTextContents()).sort();
+    report.afterRecovery = await readOpenFilenames(page);
     await saveWorkspace(page);
     const arrangement = JSON.parse(await fs.readFile(desktopFile, 'utf8'));
     report.recoveredInstances = arrangement.instances.map((r) => r.id).sort();

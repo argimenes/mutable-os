@@ -409,29 +409,50 @@ export function createApplicationHost(options: HostOptions = {}) {
     roots.forEach(visit);
     return ordered;
   }
-  /** Capture guards' decision inputs before awaiting the first participant. Recheck
-   * synchronously at retirement, including after any Workspace publication. A provider
-   * that can change while already dirty supplies its own closeRevision. */
-  async function approve(rows: Resident[]) {
-    const ids = new Set(rows.map((r) => r.id));
+  /** Give every provider the same closing identities without exposing the host's
+   * mutable Set. Build once per lifecycle attempt. Membership checks take one Set
+   * lookup, and iteration (including forEach's receiver) grants read access only. */
+  function describeClosingApplications(rows: readonly Resident[]): ReadonlySet<string> {
+    const ids = new Set(rows.map((row) => row.id));
+    const group: ReadonlySet<string> = {
+      size: ids.size,
+      has: (id) => ids.has(id),
+      keys: () => ids.keys(),
+      values: () => ids.values(),
+      entries: () => ids.entries(),
+      [Symbol.iterator]: () => ids.values(),
+      forEach(callback, receiver) {
+        for (const id of ids) callback.call(receiver, id, id, group);
+      },
+    };
+    return Object.freeze(group);
+  }
+  /** Ask every retiring participant for consent. Return a synchronous eligibility
+   * check for the commit boundary, or undefined after veto or change. The caller
+   * rechecks after any Workspace publication. A provider whose discard risk can
+   * change while dirty identifies that state in its group-aware closeRevision. */
+  /* <site id="host.close-revision" contributes="assertion:DirtyLastOwnerClose"/> */
+  async function prepareRetirementApproval(rows: Resident[]) {
+    const closingGroup = describeClosingApplications(rows);
     const decisions = rows.map((row) => ({
       row,
       instance: row.instance,
       dirty: row.instance?.dirty?.(),
-      revision: row.instance?.closeRevision?.(),
+      revision: row.instance?.closeRevision?.(closingGroup),
     }));
-    for (const row of rows) {
-      const participant = row.instance;
-      if (participant?.canClose ? !(await participant.canClose(ids)) : participant?.dirty?.())
+    const remainsCurrent = ({ row, instance, dirty, revision }: (typeof decisions)[number]) =>
+      row.instance === instance &&
+      instance?.dirty?.() === dirty &&
+      instance?.closeRevision?.(closingGroup) === revision;
+    for (const decision of decisions) {
+      // A preceding guard may have yielded. Refuse a changed decision before this
+      // provider could skip its prompt based on a temporary surviving writer.
+      if (!remainsCurrent(decision)) return undefined;
+      const participant = decision.instance;
+      if (participant?.canClose ? !(await participant.canClose(closingGroup)) : participant?.dirty?.())
         return undefined;
     }
-    return () =>
-      decisions.every(
-        ({ row, instance, dirty, revision }) =>
-          row.instance === instance &&
-          instance?.dirty?.() === dirty &&
-          instance?.closeRevision?.() === revision,
-      );
+    return () => decisions.every(remainsCurrent);
   }
   /** Serialize vetoable group changes. A late cleanup handle cannot participate in a
    * newer generation while a guard or persistence operation awaits external work. */
@@ -449,7 +470,7 @@ export function createApplicationHost(options: HostOptions = {}) {
     closing = true;
     try {
       const rows = dependentClosure([row]);
-      const approved = await approve(rows);
+      const approved = await prepareRetirementApproval(rows);
       if (!approved?.()) return false;
       const lostInput = rows.some((peer) => peer === activation.focused);
       for (const peer of rows) {
@@ -476,7 +497,7 @@ export function createApplicationHost(options: HostOptions = {}) {
     closing = true;
     try {
       const rows = dependentClosure([...live.values()]);
-      const approved = await approve(rows);
+      const approved = await prepareRetirementApproval(rows);
       if (!approved?.()) return false;
       if (beforeRelease) {
         await beforeRelease();
@@ -531,7 +552,7 @@ export function createApplicationHost(options: HostOptions = {}) {
     closing = true;
     try {
       const rows = dependentClosure([...live.values()].filter((r) => r.definition === def));
-      const approved = await approve(rows);
+      const approved = await prepareRetirementApproval(rows);
       if (!approved?.()) return false;
       const retained = rows
         .filter((r) => r.instance && r.definition.persistent !== false)

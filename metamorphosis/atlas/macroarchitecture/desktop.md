@@ -38,6 +38,8 @@ flowchart TD
 
 **AS-IS in the authority-completion candidate.** The private definition catalogue supplies the starter to host admission and descriptive metadata to launchers. A live host generation owns grants, command address and presentation identity. Components acquire native input through the browser adapter. A presentation can retire and remount while the generation and its resources remain live. The Workspace owns membership across suspension, with explicit abandonment admitted at the host and Cabinet boundary. The installed vocabulary has a separate lookup surface for presentation consumers. [Desktop authority](../../specifications/desktop-authority.md) · [Resource authority](../../specifications/resource-route-ownership.md)
 
+**AS-IS in I-B Final.** At group close, the host owns the immutable cohort and decides when a provider's approval is current. The resource service knows which live clients would retain a dirty Document. Flint uses that answer only at closure to detect when the other writer disappears between approval and retirement. A refusal leaves the dirty writer and its route intact. [Decision and counterexample](../../verification/emergence-ib-final/application-closure.md)
+
 ## Glossary
 
 - [Flint](../../ontology/glossary.md#term-flint) — The text editing application used as an editor-performance witness.

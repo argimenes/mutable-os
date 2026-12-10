@@ -131,8 +131,11 @@ export interface ApplicationInstance {
   routes?(): readonly string[];
   /** Cheap synchronous unload protection. */
   dirty?(): boolean;
-  /** Identify the current discard decision, including edits while already dirty. Queried only at lifecycle boundaries. Stateful providers change this token whenever a previous decision becomes stale. */
-  closeRevision?(): string | number;
+  /** Identify the discard decision for a host lifecycle operation. The host supplies
+   * the same closing instance identities as canClose. Include changes to the work
+   * at risk, including loss of a surviving writer while a guard awaits. Omission
+   * remains available to callers taking a provider-local revision. */
+  closeRevision?(closing?: ReadonlySet<string>): string | number;
   /** Return false to veto prior to retirement. The set contains all instances in this close operation. */
   canClose?(closing: ReadonlySet<string>): boolean | Promise<boolean>;
   /** Receive resource offers accepted by this definition. */

@@ -76,9 +76,12 @@ export function createFlintTabs(
       operationRevision++;
     }
   }
-  /** Capture the version a discard decision would authorise. This scan is exclusive
-   * to explicit closure and Cabinet transitions. Typing only updates the lease's revision. */
-  function closeRevision() {
+  /** Identify the work a discard decision covers. Individual tab prompts cover the
+   * local revision. A host close also depends on who would keep each dirty writer
+   * outside the proposed group. Releasing a sibling tab can change that answer
+   * without editing this Document. These reads run only at closure boundaries. */
+  /* <site id="flint.close-revision" contributes="assertion:DirtyLastOwnerClose"/> */
+  function closeRevision(closing?: ReadonlySet<string>) {
     return JSON.stringify([
       operationRevision,
       pending,
@@ -88,6 +91,7 @@ export function createFlintTabs(
         t.file.client.lease.revision,
         t.file.client.lease.dirty,
         t.file.busy,
+        closing ? resources.wouldDiscard(t.file.client, closing) : undefined,
       ]),
     ]);
   }
