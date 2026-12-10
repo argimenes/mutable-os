@@ -116,7 +116,7 @@ export function mountLER(panel, view, knowledge, signal) {
   }
   filter.oninput = paint;
   sort.onchange = paint;
-  /* <site id="ler.observe-entity" observes="concept:KnowledgeRecordCommitted" contributes="assertion:KnowledgeObserverEligibility"/> */
+  /* <site id="ler.observe-entity" consumes="concept:ObserveKnowledgeCommit" contributes="assertion:KnowledgeObserverEligibility"/> */
   const stop = knowledge.observe((e) => {
     if (e.kind === 'entities' && groups.has(e.id)) refresh();
   }, signal);
@@ -272,7 +272,7 @@ export function mountScry(panel, view, knowledge, signal, dismiss) {
   query.onkeydown = (e) => {
     if (!e.isComposing && keys.route({ gesture: e.key }, source) === 'consume') e.preventDefault();
   };
-  /* <site id="scry.observe-record" observes="concept:KnowledgeRecordCommitted" contributes="assertion:KnowledgeObserverEligibility"/> */
+  /* <site id="scry.observe-record" consumes="concept:ObserveKnowledgeCommit" contributes="assertion:KnowledgeObserverEligibility"/> */
   const stop = knowledge.observe(() => {
     if (query.value.startsWith('@')) search();
   }, signal);

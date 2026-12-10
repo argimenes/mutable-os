@@ -159,7 +159,7 @@ export function mountCardex(panel, service, signal, inspectDocument) {
         offset = 0;
         refresh();
       };
-  /* <site id="cardex.observe-record" observes="concept:KnowledgeRecordCommitted" contributes="assertion:KnowledgeObserverEligibility"/> */
+  /* <site id="cardex.observe-record" consumes="concept:ObserveKnowledgeCommit" contributes="assertion:KnowledgeObserverEligibility"/> */
   const stop = service.reader.observe((e) => {
     if (e.kind === kind) refresh();
   }, signal);
