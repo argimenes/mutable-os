@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Engineering revision for I-B Final. Glossary: a registration is one independently
+     revocable observer entry, ../../ontology/glossary.md#term-registration. A commit
+     installs a change at its authority, ../../ontology/glossary.md#term-commit. -->
+<revision id="EmergenceIBFinal" language="Semantica" version="0.2-experimental"
+          intent="architectural-refactor" baseline="a16d8e219d12070d94d8a293ce6c5aa7489e48a5">
+  <introduce>
+    <concept id="CommittedOutcomeIntegrity" kind="invariant">
+      <definition>Once an authority installs an admitted mutation, failure of a downstream observer or its diagnostic cannot change the caller-visible outcome of that mutation.</definition>
+    </concept>
+    <concept id="SessionKnowledgeService" kind="participant">
+      <definition>Desktop-scoped owner of in-memory scholarly records, their mutations and reader notifications.</definition>
+    </concept>
+    <concept id="KnowledgeRecordWrite" kind="operation">
+      <definition>Validate a create or patch, install the session record, publish its family and ID, and return the detached installed version to the caller.</definition>
+    </concept>
+    <concept id="KnowledgeRecordCommitted" kind="event">
+      <definition>One accepted create or patch in this provider. The historical notice contains the record family and stable ID. A query may subsequently see a newer version.</definition>
+    </concept>
+    <concept id="KnowledgeReaderLifetime" kind="lifecycle">
+      <definition>One interest on one session provider. A supplied consumer lifetime ends eligibility on abort. A direct caller without an owner signal explicitly withdraws its registration.</definition>
+    </concept>
+    <concept id="ObserveKnowledgeCommit" kind="contract" conforms="concept:LifetimeScopedObservation"
+             providedBy="concept:SessionKnowledgeService" observes="concept:KnowledgeRecordCommitted" lifetime="concept:KnowledgeReaderLifetime">
+      <policy replay="none" delivery="synchronous entry after installation, nested writes publish on their own stack" cardinality="once per eligible registration per committed write"/>
+    </concept>
+  </introduce>
+  <assertion id="KnowledgeWriteOutcome" concerns="concept:CommittedOutcomeIntegrity concept:KnowledgeRecordWrite" bearer="concept:SessionKnowledgeService" modality="requirement">
+    <scope>One requested write to a session Knowledge table, including a write made by an observer.</scope>
+    <when>The provider admits or refuses a create or patch.</when>
+    <ensures>Refusal installs nothing and publishes nothing. An installed mutation returns its own detached receipt, even if another admitted write supersedes it before return. A receiver or diagnostic failure cannot report a committed write as refused.</ensures>
+  </assertion>
+  <assertion id="KnowledgeObserverEligibility" concerns="concept:ObserveKnowledgeCommit concept:KnowledgeReaderLifetime" bearer="concept:SessionKnowledgeService" modality="requirement">
+    <scope>One registration in a captured cohort for one installed Knowledge record.</scope>
+    <when>A commit is published, an observer enters, fails, is withdrawn or its owner expires.</when>
+    <ensures>Initial registration has no replay. Admit repeated registrations of one function independently. Recheck membership and owner at each entry. Withdrawal is idempotent, a replacement inherits no old interest, and abort before entry suppresses delivery including during abort cleanup. A late join may enter a nested or later publication.</ensures>
+    <ensures>Deliver only record family and ID. A synchronous throw or observed asynchronous rejection retires the failed registration before reporting the failure. Contain diagnostic failures. Asynchronous completion is never awaited by the writer. Previously entered work may finish.</ensures>
+  </assertion>
+  <amend ref="assertion:AdmissionDeliveryIsolation">
+    <requires>A throwing diagnostic or its rejected asynchronous result cannot interrupt peer delivery, cleanup or admission, including when reporting an observer rejection.</requires>
+  </amend>
+  <preserve refs="concept:ApplicationSovereignty concept:LifetimeScopedObservation concept:ObserveEditionInkEmphasis concept:ObserveRouteAdmission assertion:AdmissionEventBoundary assertion:ContinuousActivationIsolation assertion:HeadlessNoManufacturedWindow"/>
+  <qualify>
+    <scenario id="KnowledgeReceipts">Use the public provider and Cardex Apply changes. Distinguish refusal, installed receipt, reentrant overwrite, throwing observer, throwing diagnostic and asynchronous rejection. Query independently and count identities.</scenario>
+    <scenario id="KnowledgeLifetimes">Exercise duplicate callback, stale revoker, withdrawal and replacement during a captured cohort, owner abort before its cleanup listener, late join in a nested write, delayed observer rejection and reactivation.</scenario>
+    <scenario id="RouteDiagnostics">Replay the historical diagnostic counterexample. Exercise both synchronous throws and asynchronous observer rejection through real service Save and preserve headless and activation witnesses.</scenario>
+    <scenario id="Preservation">Run the complete package, external contract checks and real Chrome journeys. Compare fixed target work with increasing unrelated data and run paired historical Flint specimens.</scenario>
+  </qualify>
+</revision>

@@ -1,0 +1,301 @@
+(node:53822) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:53823) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: refused Knowledge writes install nothing and successful receipts are detached
+ok 1 - refused Knowledge writes install nothing and successful receipts are detached
+  ---
+  duration_ms: 2.632083
+  ...
+# Subtest: Cardex Apply receives the installed record despite a failed reader and diagnostic
+not ok 2 - Cardex Apply receives the installed record despite a failed reader and diagnostic
+  ---
+  duration_ms: 78.821041
+  location: '/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/test/knowledge-commit.test.mjs:34:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + undefined
+    - {
+    -   aliases: [],
+    -   description: '',
+    -   id: 'session:9c8e9ce9-e650-4629-b951-8339c3d4c937',
+    -   name: 'Independent receipt',
+    -   temporary: true,
+    -   type: ''
+    - }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    name: 'Independent receipt'
+    type: ''
+    aliases:
+    description: ''
+    id: 'session:9c8e9ce9-e650-4629-b951-8339c3d4c937'
+    temporary: true
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/test/knowledge-commit.test.mjs:61:10)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: Knowledge registrations have no replay and duplicate callbacks withdraw independently
+not ok 3 - Knowledge registrations have no replay and duplicate callbacks withdraw independently
+  ---
+  duration_ms: 0.934875
+  location: '/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/test/knowledge-commit.test.mjs:68:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+        'session:03df4495-c2c3-4684-9ee6-49b4bc54dd39',
+    -   'session:03df4495-c2c3-4684-9ee6-49b4bc54dd39',
+    -   'session:12de8182-6c53-422f-b2a1-d53ad0cb57df',
+    -   'session:5c6a30e9-9bba-495a-a94e-18eb9725f6e4'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'session:03df4495-c2c3-4684-9ee6-49b4bc54dd39'
+    1: 'session:03df4495-c2c3-4684-9ee6-49b4bc54dd39'
+    2: 'session:12de8182-6c53-422f-b2a1-d53ad0cb57df'
+    3: 'session:5c6a30e9-9bba-495a-a94e-18eb9725f6e4'
+  actual:
+    0: 'session:03df4495-c2c3-4684-9ee6-49b4bc54dd39'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/test/knowledge-commit.test.mjs:83:10)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:934:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:633:18)
+    Test.postRun (node:internal/test_runner/test:1045:19)
+    Test.run (node:internal/test_runner/test:973:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: reentrant Knowledge withdrawal and replacement respect both publication cohorts and receipts
+not ok 4 - reentrant Knowledge withdrawal and replacement respect both publication cohorts and receipts
+  ---
+  duration_ms: 5.35375
+  location: '/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/test/knowledge-commit.test.mjs:86:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+        'survivor',
+        'replacement',
+    +   'withdrawn',
+        'survivor'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'survivor'
+    1: 'replacement'
+    2: 'survivor'
+  actual:
+    0: 'survivor'
+    1: 'replacement'
+    2: 'withdrawn'
+    3: 'survivor'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/test/knowledge-commit.test.mjs:102:10)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: a retired Knowledge owner cannot enter during abort cleanup or after same-function replacement
+not ok 5 - a retired Knowledge owner cannot enter during abort cleanup or after same-function replacement
+  ---
+  duration_ms: 0.663792
+  location: '/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/test/knowledge-commit.test.mjs:106:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    +   'session:8c7ecd5c-9a27-4dd0-a669-b2000ab767c5'
+    -   'session:82a08f61-59f2-4c7a-8790-57df04b0dba5'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'session:82a08f61-59f2-4c7a-8790-57df04b0dba5'
+  actual:
+    0: 'session:8c7ecd5c-9a27-4dd0-a669-b2000ab767c5'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/test/knowledge-commit.test.mjs:116:10)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:934:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:633:18)
+    Test.postRun (node:internal/test_runner/test:1045:19)
+    Test.run (node:internal/test_runner/test:973:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: Knowledge failure detaches before reentrant diagnosis and asynchronous failure preserves successor
+not ok 6 - Knowledge failure detaches before reentrant diagnosis and asynchronous failure preserves successor
+  ---
+  duration_ms: 0.456416
+  location: '/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/test/knowledge-commit.test.mjs:119:1'
+  failureType: 'testCodeFailure'
+  error: 'broken reader'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    file:///Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/test/knowledge-commit.test.mjs:129:11
+    Object.write (file:///Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/mutable/knowledge.mjs:82:40)
+    TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/test/knowledge-commit.test.mjs:134:27)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:934:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:633:18)
+    Test.postRun (node:internal/test_runner/test:1045:19)
+    Test.run (node:internal/test_runner/test:973:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: a Knowledge commit looks up its target without enumerating unrelated records
+ok 7 - a Knowledge commit looks up its target without enumerating unrelated records
+  ---
+  duration_ms: 8.824958
+  ...
+# {"population":1,"targetLookups":1,"tableEnumerations":0,"entries":1}
+# {"population":4096,"targetLookups":1,"tableEnumerations":0,"entries":1}
+# (node:53824) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:53824) MaxListenersExceededWarning: Possible EventTarget memory leak detected. 11 abort listeners added to [AbortSignal]. MaxListeners is 10. Use events.setMaxListeners() to increase limit
+# Subtest: service Save finalises once for independent registrations and never replays a snapshot
+ok 8 - service Save finalises once for independent registrations and never replays a snapshot
+  ---
+  duration_ms: 166.389125
+  ...
+# Subtest: publication retries refused admission and delivers canonical membership despite Workspace save failure
+ok 9 - publication retries refused admission and delivers canonical membership despite Workspace save failure
+  ---
+  duration_ms: 17.248708
+  ...
+# Subtest: queued delivery respects cancel
+ok 10 - queued delivery respects cancel
+  ---
+  duration_ms: 14.837
+  ...
+# Subtest: queued delivery respects release
+ok 11 - queued delivery respects release
+  ---
+  duration_ms: 44.412375
+  ...
+# Subtest: queued delivery respects owner
+ok 12 - queued delivery respects owner
+  ---
+  duration_ms: 21.154541
+  ...
+# Subtest: queued delivery respects lease
+ok 13 - queued delivery respects lease
+  ---
+  duration_ms: 10.273375
+  ...
+# Subtest: queued delivery respects withdraw-reactivate
+ok 14 - queued delivery respects withdraw-reactivate
+  ---
+  duration_ms: 15.670958
+  ...
+# Subtest: queued delivery respects release-reactivate
+ok 15 - queued delivery respects release-reactivate
+  ---
+  duration_ms: 14.941458
+  ...
+# Subtest: throws, rejection and callback reentry isolate siblings and preserve Save
+ok 16 - throws, rejection and callback reentry isolate siblings and preserve Save
+  ---
+  duration_ms: 13.14375
+  ...
+# Subtest: ordinary typing beside 1 subscribed clients has zero admission work
+ok 17 - ordinary typing beside 1 subscribed clients has zero admission work
+  ---
+  duration_ms: 15.553
+  ...
+# Subtest: ordinary typing beside 32 subscribed clients has zero admission work
+ok 18 - ordinary typing beside 32 subscribed clients has zero admission work
+  ---
+  duration_ms: 27.334542
+  ...
+# Subtest: native clients always expose observation alongside ordinary admission
+ok 19 - native clients always expose observation alongside ordinary admission
+  ---
+  duration_ms: 8.947208
+  ...
+# Subtest: observation starts at live delivery when the same Cabinet was reactivated during acquisition
+ok 20 - observation starts at live delivery when the same Cabinet was reactivated during acquisition
+  ---
+  duration_ms: 8.116875
+  ...
+# Subtest: an entered asynchronous observer can outlive Save and retirement
+ok 21 - an entered asynchronous observer can outlive Save and retirement
+  ---
+  duration_ms: 6.819792
+  ...
+# Subtest: the real Workspace writer refuses its own filename without admitting or notifying
+ok 22 - the real Workspace writer refuses its own filename without admitting or notifying
+  ---
+  duration_ms: 7.405292
+  ...
+# Subtest: reselecting the current Cabinet or releasing a provisional Cabinet preserves the interval
+ok 23 - reselecting the current Cabinet or releasing a provisional Cabinet preserves the interval
+  ---
+  duration_ms: 9.355708
+  ...
+# Subtest: a still-live old client cannot enrol after same-object reactivation
+ok 24 - a still-live old client cannot enrol after same-object reactivation
+  ---
+  duration_ms: 10.230583
+  ...
+# Subtest: initial stored admission can withdraw its Cabinet before observation captures the delivery interval
+ok 25 - initial stored admission can withdraw its Cabinet before observation captures the delivery interval
+  ---
+  duration_ms: 18.646709
+  ...
+# Subtest: throwing and rejecting route diagnostics preserve subsequent callbacks and service Save
+not ok 26 - throwing and rejecting route diagnostics preserve subsequent callbacks and service Save
+  ---
+  duration_ms: 30.744875
+  location: '/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/test/route-admission-observation.test.mjs:392:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + []
+    - [
+    -   'e4dc36b1-7d94-431c-9993-2b7e4d36e345'
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'e4dc36b1-7d94-431c-9993-2b7e4d36e345'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/test/route-admission-observation.test.mjs:405:10)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Error: A resource generated asynchronous activity after the test ended. This activity created the error "Error: diagnostic threw" which triggered an uncaughtException event, caught by the test runner.
+1..26
+# tests 26
+# suites 0
+# pass 20
+# fail 6
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1824.538542

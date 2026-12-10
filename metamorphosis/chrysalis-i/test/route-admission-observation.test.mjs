@@ -388,3 +388,24 @@ test('initial stored admission can withdraw its Cabinet before observation captu
   client.release(true);
   await f.host.shutdown();
 });
+
+test('throwing and rejecting route diagnostics preserve subsequent callbacks and service Save', async t => {
+  const fixture = await openFixture(), client = await fixture.open();
+  const delivered = [], reports = [];
+  t.mock.method(console, 'error', (_label, reason) => {
+    reports.push(reason.message);
+    if (reason.message === 'synchronous') throw Error('diagnostic threw');
+    return Promise.reject(Error('diagnostic rejected'));
+  });
+  client.onRouteAdmitted(() => { throw Error('synchronous'); });
+  client.onRouteAdmitted(async () => { throw Error('asynchronous'); });
+  client.onRouteAdmitted(id => delivered.push(id));
+  await fixture.services.save(client);
+  await new Promise(resolve => setImmediate(resolve));
+  assert.deepEqual(delivered, [client.route]);
+  assert.deepEqual(reports, ['synchronous','asynchronous']);
+  assert.ok(fixture.cabinet.workspace.getResourceRoute(client.route));
+  await fixture.services.save(client);
+  assert.equal(delivered.length, 1);
+  await fixture.host.shutdown();
+});
