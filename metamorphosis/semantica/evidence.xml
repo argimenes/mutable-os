@@ -109,4 +109,43 @@
     <observed>No route before publication; the resulting in-memory route and stored Workspace edge matched the client.</observed>
     <limitations>Direct lease Save on this binding only. The test does not force a Desktop write failure.</limitations>
   </record>
+  <record id="AdmissionFinalisationQualification" kind="reported-execution" revision="38951405f41cc4abd8239d8d500491f7d232f544" producer="Codex, local qualification" locator="qualification/route-admission-observation/suite.tap" result="pass">
+    <supports ref="assertion:AdmissionEventBoundary" />
+    <supports ref="assertion:FirstSaveAdmission" />
+    <procedure>Exercise service Save, direct lease Save, deferred publication, writer refusal, retry and a competing conditional Workspace write.</procedure>
+    <expected>Exactly one route transition. No notification on direct lease Save or refusal. A failed storage write cannot erase the in-memory event.</expected>
+    <observed>The Workspace writer refused its own filename. A transient refusal kept registration eligible for retry. After successful retry both the canonical route and event survived a real storage conflict, and the competing file bytes remained intact.</observed>
+    <limitations>Native in-memory fixtures and real policy decisions. No file durability or recovery guarantee.</limitations>
+  </record>
+  <record id="AdmissionLifetimeQualification" kind="reported-execution" revision="38951405f41cc4abd8239d8d500491f7d232f544" producer="Codex, local qualification" locator="qualification/route-admission-observation/suite.tap" result="pass">
+    <supports ref="assertion:AdmissionSubscriptionLifetime" />
+    <procedure>Cancel duplicate registrations independently, hold a queued delivery, withdraw and reactivate the exact same Cabinet, retire the owner or lease, and reacquire.</procedure>
+    <expected>Callback entry respects revocation and the precise activation. A successor starts with fresh observations.</expected>
+    <observed>All boundary cases passed. A client acquired across same-object reactivation accepted observation in its live activation.</observed>
+    <limitations>Single JavaScript execution domain with deterministic suspension of the delivery microtask in selected cases.</limitations>
+  </record>
+  <record id="AdmissionIsolationQualification" kind="reported-execution" revision="38951405f41cc4abd8239d8d500491f7d232f544" producer="Codex, local qualification" locator="qualification/route-admission-observation/suite.tap" result="pass">
+    <supports ref="assertion:AdmissionDeliveryIsolation" />
+    <procedure>Inject synchronous and asynchronous observer failures, hold an unfinished observer, and cancel or release during dispatch. Measure unrelated editing beside 1 and 32 observed clients.</procedure>
+    <expected>Healthy callbacks continue, Save and publication stay independent, and unrelated editing incurs zero admission work in the measured counters.</expected>
+    <observed>Both failures were diagnosed. A callback outlived Save and retirement. The edit fixtures recorded zero notifications, microtasks, Workspace inventory reads and storage operations.</observed>
+    <limitations>Counts cover these operations only. No physical typing latency or multithreaded ordering claim.</limitations>
+  </record>
+  <record id="AdmissionTwoConsumerChrome" kind="reported-execution" revision="42bc443bdb79865464aecee54ca093b432a94fbd" producer="Codex, local qualification" locator="qualification/route-admission-observation/chrome.json" result="pass">
+    <supports ref="assertion:AdmissionSubscriptionLifetime" />
+    <supports ref="assertion:AdmissionEventBoundary" />
+    <supports ref="assertion:HeadlessNoManufacturedWindow" />
+    <procedure>Run a real Chrome Desktop with Flint and an independently registered headless Application using public participant capabilities.</procedure>
+    <expected>Three correct Flint states, isolated background updates, clean retirement and rollback. One route for the headless client, no presentation or persistent Window.</expected>
+    <observed>All DOM, cancellation, partial failure, dirty-state, focus, selection and headless checks passed. No page faults.</observed>
+    <limitations>The composition uses an in-memory backing provider and an injected context-publication refusal. No physical disk or crash recovery witness.</limitations>
+  </record>
+  <record id="AdmissionWitnessSensitivity" kind="reported-execution" revision="42bc443bdb79865464aecee54ca093b432a94fbd" producer="Codex, local qualification" locator="qualification/route-admission-observation/defect-checks.json" result="pass">
+    <supports ref="assertion:AdmissionSubscriptionLifetime" />
+    <supports ref="assertion:AdmissionDeliveryIsolation" />
+    <procedure>Apply six disposable changes separately to the pinned service. Run the named focused oracle against each one.</procedure>
+    <expected>The targeted test fails for each altered behavior.</expected>
+    <observed>Six defects were detected: synchronous delivery, ineffective cancellation, stale iteration after reentrant cancellation, replay, empty dispatch, and propagated synchronous observer failure.</observed>
+    <limitations>Selected defects only. No exhaustive mutation or equivalence claim.</limitations>
+  </record>
 </evidence>

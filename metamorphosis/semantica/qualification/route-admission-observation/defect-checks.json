@@ -1,0 +1,48 @@
+{
+  "revision": "42bc443bdb79865464aecee54ca093b432a94fbd",
+  "changedFile": "metamorphosis/chrysalis-i/mutable/resources.mts",
+  "independentTemporaryChanges": [
+    {
+      "defect": "dispatch synchronously",
+      "search": "queueMicrotask(() => {",
+      "replacement": "((run: () => void) => run())(() => {",
+      "test": "publication retries refused admission and delivers canonical membership despite Workspace save failure",
+      "exit": 1
+    },
+    {
+      "defect": "keep cancelled entries",
+      "search": "  registrations.delete(token);",
+      "replacement": "  void token;",
+      "test": "service Save finalises once for independent registrations and never replays a snapshot",
+      "exit": 1
+    },
+    {
+      "defect": "iterate stale copies after reentrant cancellation",
+      "search": "of cohort) {",
+      "replacement": "of [...cohort]) {",
+      "test": "throws, rejection and callback reentry isolate siblings and preserve Save",
+      "exit": 1
+    },
+    {
+      "defect": "replay the snapshot",
+      "search": "if (claim.id || draft) return cancelInertRegistration;",
+      "replacement": "if (claim.id) observer(claim.id);\n        if (claim.id || draft) return cancelInertRegistration;",
+      "test": "service Save finalises once for independent registrations and never replays a snapshot",
+      "exit": 1
+    },
+    {
+      "defect": "schedule without subscribers",
+      "search": "const cohort = registrations;\n        if (!route || !cohort?.size) return;",
+      "replacement": "const cohort = registrations ?? new Map();\n        if (!route) return;",
+      "test": "ordinary typing beside 1 subscribed clients has zero admission work",
+      "exit": 1
+    },
+    {
+      "defect": "propagate synchronous observer errors",
+      "search": "              console.error('Route admission observer failed', error);",
+      "replacement": "              throw error;",
+      "test": "throws, rejection and callback reentry isolate siblings and preserve Save",
+      "exit": 1
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "browser": "158.0.8127.108",
+  "headless": {
+    "mounts": 0,
+    "routes": [
+      "2063a9f4-4f3e-4886-a3dd-c8a1c6051a8a"
+    ]
+  },
+  "headlessPanes": 0,
+  "windowBlocks": 0,
+  "before": [
+    "Awaiting route",
+    "Awaiting route"
+  ],
+  "pendingAfterSave": "Awaiting route",
+  "background": {
+    "first": "Route assigned",
+    "second": "Awaiting route",
+    "current": true,
+    "focus": true,
+    "selection": true,
+    "dirtyBefore": true,
+    "dirtyAfter": true
+  },
+  "partial": {
+    "error": "Fixture refused context",
+    "cancellations": 1,
+    "closed": true,
+    "restored": true,
+    "buttons": 1
+  },
+  "draftStatus": "Session only",
+  "initialAssigned": "Route assigned",
+  "held": 1,
+  "retired": true,
+  "retiredStatus": "Awaiting route",
+  "faults": []
+}
