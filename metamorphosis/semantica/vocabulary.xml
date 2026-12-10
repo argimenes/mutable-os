@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<vocabulary version="0.2" status="experimental">
+  <conceptKinds>
+    <kind name="principle">Normative governing proposition.</kind>
+    <kind name="concern">Cross-cutting architectural subject.</kind>
+    <kind name="authority">Canonical owner of a decision or responsibility.</kind>
+    <kind name="participant">A role that participates in a contract or operation.</kind>
+    <kind name="contract">A provider-independent interface or obligation-bearing interaction.</kind>
+    <kind name="state">A meaningful state or collection.</kind>
+    <kind name="identity">A referent with a stated identity domain.</kind>
+    <kind name="event">An occurrence that may trigger a reaction.</kind>
+    <kind name="lifecycle">Related states and conditional transitions, not necessarily a total order.</kind>
+    <kind name="operation">An identifiable architectural operation.</kind>
+    <kind name="transition">A change between relevant states.</kind>
+    <kind name="invariant">Family of conditions that must hold, subject to independently scoped assertions.</kind>
+    <kind name="cadence">Temporal organisation of a particular unit of computational work.</kind>
+  </conceptKinds>
+  <siteRoles>
+    <role name="implements" targets="concept">Declares a primary implementation of a concept.</role>
+    <role name="contributes" targets="concept assertion">Participates in the realisation of a concept or assertion; not sufficient evidence.</role>
+    <role name="checks" targets="assertion">Implements a decision that checks part of the assertion; not proof of the entire assertion.</role>
+    <role name="declares" targets="concept assertion">Source site expresses a public or normative contract, including possibly inconsistent wording.</role>
+    <role name="consumes" targets="concept">Uses a declared contract/capability.</role>
+    <role name="represents" targets="concept">Stores or denotes part of a concept, not necessarily every state of it.</role>
+  </siteRoles>
+  <predicates>
+    <predicate name="governs" inverse="governedBy" subjects="concept" objects="concept">Normative governance; not compliance.</predicate>
+    <predicate name="owns" inverse="ownedBy" subjects="concept" objects="concept">Canonical decision or state ownership within declared scope.</predicate>
+    <predicate name="provides" inverse="providedBy" subjects="concept" objects="concept">Provider offers contract.</predicate>
+    <predicate name="consumes" inverse="consumedBy" subjects="concept" objects="concept">Consumer uses contract.</predicate>
+    <predicate name="calls" inverse="calledBy" subjects="anchor" objects="anchor concept">May invoke directly or via declared callback; not unconditional or ordered.</predicate>
+    <predicate name="reads" inverse="readBy" subjects="anchor" objects="anchor">May inspect state.</predicate>
+    <predicate name="writes" inverse="writtenBy" subjects="anchor" objects="anchor">May mutate state; not guaranteed on every exit.</predicate>
+    <predicate name="uses" inverse="usedBy" subjects="anchor concept" objects="anchor concept">Depends on identity or operation; no implied call or ownership.</predicate>
+    <predicate name="creates" inverse="createdBy" subjects="anchor" objects="anchor">May allocate the identified value.</predicate>
+    <predicate name="partOf" inverse="hasPart" subjects="concept" objects="concept">Semantic grouping, not lifecycle sequencing.</predicate>
+    <predicate name="observes" inverse="observedBy" subjects="anchor" objects="concept">Registers or responds to an event.</predicate>
+    <predicate name="retires" inverse="retiredBy" subjects="anchor" objects="anchor">Terminates or detaches the identified reaction on the stated path.</predicate>
+  </predicates>
+  <assertionSemantics modalities="requirement observation question">Each assertion has a stable ID, concerns, bearer, origin, scope, when, outcome or question, and optional before/exception/note. Scope and conditions are controlled prose, not executable predicates. A before edge means within the same scoped occurrence, on a path where both events occur; it does not require both events on every exit. A question is unresolved until adjudicated.</assertionSemantics>
+  <identitySemantics>Use typed references concept:ID, anchor:ID, assertion:ID and evidence:ID. IDs are unique in their kind, stable across equivalent moves/renames. Record splits/merges explicitly. A site describes an implementation node, not the conceptual type. A semantic change can invalidate evidence without changing an ID.</identitySemantics>
+  <evidenceSemantics kinds="reported-execution historical-reported-execution source-observation" results="pass fail conflict observed">Record producer, revision, procedure, expected and actual outcomes and limits. Supports/contradicts are scenario-scoped links, never a universal proof. addresses associates evidence with an unresolved question. Absence of evidence is unknown, not false. Historical evidence is not current qualification.</evidenceSemantics>
+  <coverageSemantics>Open-world pilot. Missing edges and unrepresented roles must not be interpreted as negative facts or an exhaustive impact set. Declared relationships and source bindings need independent checking.</coverageSemantics>
+</vocabulary>

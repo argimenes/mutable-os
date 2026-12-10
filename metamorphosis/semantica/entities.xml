@@ -1,43 +1,55 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<entities version="0.1" status="provisional">
-  <!-- Architectural concepts; not evidence that the implementation satisfies their definitions. -->
-  <principle id="ApplicationSovereignty" definition="Applications have identities and lifetimes independent of their presentations; their operations pass through the appropriate authority boundaries."/>
-  <principle id="NexusOrientedEngineering" definition="Establish responsibilities and their associated invariants at designated canonical points rather than duplicating enforcement across consumers."/>
-
-  <concern id="ResourceOwnership" definition="The authority, identity, admission, and relinquishment of acquired resources and their enduring membership."/>
-
-  <authority id="ApplicationHost" definition="Authenticates Application grants and owns Application admission and instance lifecycle."/>
-  <authority id="RouteOwnership" definition="Coordinates reservation, admission, and release of canonical resource routes for one resource service."/>
-  <authority id="Workspace" definition="Owns the durable record of Application resource-route membership."/>
-
-  <participant id="ResourceService" definition="Orchestrates resource acquisition and resolution, invoking the route coordinator and managing live client cleanup."/>
-  <participant id="TrustedComposition" definition="The trusted assembly of services that installs the Application Host verifier."/>
-
-  <contract id="GrantVerifier" definition="The callable host authentication contract used to resolve an Application grant to its current identity."/>
-
-  <state id="GrantScopedMembership" definition="Route identities recorded as admitted through an exact Application grant, distinct from durable Workspace membership."/>
-
-  <identity id="AcquisitionGeneration" definition="One particular reservation or acquisition of a route, distinct from its enduring route identity."/>
-
-  <event id="ApplicationGrantAbort" definition="Cancellation of the lifetime signal associated with an Application grant."/>
-
-  <lifecycle id="AcquisitionLifecycle" definition="The progression of a resource acquisition through reservation, admission, live use and relinquishment; some paths are session-only."/>
-
-  <operation id="VerifierInstallation" definition="Binding the resource coordinator to a host authentication contract."/>
-  <operation id="ResourceAcquisition" definition="Initiating acquisition of a resource, including authentication and reservation of an existing route where applicable."/>
-  <operation id="ResourceAdmission" definition="Admitting a resolved resource into the canonical route model where applicable."/>
-  <operation id="AcquisitionRetirement" definition="Relinquishing an acquisition; an explicit removal may also retire durable route membership."/>
-  <operation id="DurableRouteCreation" definition="Creation of new enduring resource-route membership in the Workspace."/>
-  <operation id="ExplicitRouteRemoval" definition="Deliberate retirement of an enduring resource-route membership."/>
-  <operation id="ReservationRelinquishment" definition="Releasing the occupied reservation for a route without necessarily removing durable membership."/>
-
-  <transition id="AcquisitionLifecycleHandoff" definition="Transfer of abort-cleanup responsibility from pending acquisition to the live resource client."/>
-  <transition id="LegacyRouteClaim" definition="Attributing a restored legacy route to its admitted Application owner."/>
-
-  <invariant id="LiveGrantAdmission" definition="Admission requires an authenticated Application grant whose lifetime has not been aborted."/>
-  <invariant id="CanonicalRouteOwnership" definition="A restored route must belong to the admitted Application, including the applicable instance and route-membership checks."/>
-  <invariant id="ExclusiveRouteReservation" definition="A named canonical route has at most one current reservation within a prepared Cabinet activation."/>
-  <invariant id="PostIORevalidation" definition="After asynchronous resolution, validate the relevant captured identity and reservation against the current state before admission."/>
-  <invariant id="DocumentIdentityContinuity" definition="A restored resource must identify the same Document owner and ID as the stored route."/>
-  <invariant id="GenerationSensitiveRelease" definition="An obsolete reservation must not relinquish a newer acquisition merely because their enduring route identities are equal."/>
+<entities version="0.2" status="provisional" domain="Mutable-Chrysalis">
+  <principle id="ApplicationSovereignty" definition="Applications have identities and lifetimes independent of their presentations; their operations pass through the appropriate authority boundaries." />
+  <principle id="NexusOrientedEngineering" definition="Establish responsibilities and their associated invariants at designated canonical points rather than duplicating enforcement across consumers." />
+  <concern id="ResourceOwnership" definition="The authority, identity, admission, and relinquishment of acquired resources and their enduring membership." />
+  <authority id="ApplicationHost" definition="Authenticates Application grants and owns Application admission and instance lifecycle." />
+  <authority id="RouteOwnership" definition="Coordinates occupation, admission bookkeeping and release of canonical resource routes for one resource service; calls the host and Workspace contracts without owning those authorities." />
+  <authority id="Workspace" definition="Owns canonical in-memory resource membership and its validation; acknowledgement in storage is a separate event." />
+  <participant id="ResourceService" definition="Orchestrates resource acquisition and resolution, invoking the route coordinator and managing live client cleanup." />
+  <participant id="TrustedComposition" definition="The trusted assembly of services that installs the Application Host verifier." />
+  <contract id="GrantVerifier" definition="The callable host authentication contract used to resolve an Application grant to its current identity." />
+  <state id="GrantScopedMembership" definition="Set of canonical route IDs admitted through one exact live grant, separate from Workspace membership and host restoration permission." />
+  <identity id="AcquisitionGeneration" definition="One fresh reservation token, compared by identity within its coordinator; not a grant, enduring route or Document ID." />
+  <event id="ApplicationGrantAbort" definition="Cancellation of the lifetime signal associated with an Application grant." />
+  <lifecycle id="AcquisitionLifecycle" definition="Related but independent reservation/client and membership lifecycles. A live session may have no route. Canonical membership is not itself a storage acknowledgement." />
+  <operation id="VerifierInstallation" definition="Binding the resource coordinator to a host authentication contract." />
+  <operation id="ResourceAcquisition" definition="The overall resource acquisition operation, including authentication, optional named reservation, resolution, session and live delivery." />
+  <operation id="ResourceAdmission" definition="Admitting a resolved resource into the canonical route model where applicable." />
+  <operation id="AcquisitionRetirement" definition="Relinquishing an acquisition; an explicit removal may also retire durable route membership." />
+  <operation id="DurableRouteCreation" definition="Creation of canonical Workspace membership eligible for later publication, not acknowledgement of Workspace storage." />
+  <operation id="ExplicitRouteRemoval" definition="Deliberate retirement of an enduring resource-route membership." />
+  <operation id="ReservationRelinquishment" definition="Releasing the occupied reservation for a route without necessarily removing durable membership." />
+  <transition id="AcquisitionLifecycleHandoff" definition="Transfer of abort-cleanup responsibility from pending acquisition to the live resource client." />
+  <transition id="LegacyRouteClaim" definition="Attributing a restored legacy route to its admitted Application owner." />
+  <invariant id="LiveGrantAdmission" definition="Admission requires an authenticated Application grant whose lifetime has not been aborted." />
+  <invariant id="CanonicalRouteOwnership" definition="A restored route must belong to the admitted Application, including the applicable instance and route-membership checks." />
+  <invariant id="ExclusiveRouteReservation" definition="At most one token occupies a named route per coordinator instance and prepared Cabinet object." />
+  <invariant id="PostIORevalidation" definition="After asynchronous resolution, revalidate grant, current Cabinet and, on a restored route, captured token, record fields and resolved Document before admission." />
+  <invariant id="DocumentIdentityContinuity" definition="A restored resource must identify the same Document owner and ID as the stored route." />
+  <invariant id="GenerationSensitiveRelease" definition="The family of reservation-release requirements: obsolete cleanup must preserve a successor; eligible current cleanup must relinquish its token even when removal fails." />
+  <state id="CurrentReservationAssignment" definition="Mapping (coordinator instance, prepared Cabinet object, named route ID) to current reservation token; empty maps may exist." />
+  <identity id="CabinetActivation" definition="Prepared Cabinet object identity, distinct from enduring Cabinet directory or transport ID." />
+  <identity id="CanonicalRoute" definition="Enduring Workspace route ID in its Cabinet; separate routes can address the same Document." />
+  <identity id="ApplicationGrant" definition="Opaque host-issued live generation object, distinct from enduring instance ID." />
+  <identity id="DocumentIdentity" definition="Qualified pair of Document owner and root ID; filename is a locator." />
+  <contract id="AcquireClient" definition="Public resource acquisition contract returns a revocable client and may return no canonical route or presentation." />
+  <contract id="ResourceClient" definition="Public client carrying a lease and session with optional canonical route membership." />
+  <contract id="ClientRelease" definition="Public release(keepRoute=false) retires one live client; true retains canonical membership." />
+  <operation id="ParticipantAbandonment" definition="Deliberate removal of one route belonging to an authenticated participant, requiring no current acquisition." />
+  <operation id="HostAbandonment" definition="Trusted approved host retirement removes owned retained and live-grant-admitted routes without a per-route vacancy test." />
+  <operation id="WorkspaceRouteRemoval" definition="Workspace writer checks recorded owner and removes canonical route membership; storage publication is separate." />
+  <operation id="ArrangementPublication" definition="Admit eligible stored bindings, capture arrangement, acknowledge Workspace, then conditionally publish Desktop." />
+  <participant id="CabinetPersistence" definition="Cabinet service authority for activation and explicit arrangement publication." />
+  <participant id="Flint" definition="One installed resource consumer that mounts its acquired client on demand." />
+  <invariant id="PresentationIndependentAcquisition" definition="Resource participation need not manufacture a Window or mount a presentation." />
+  <concern id="ComputationalCoherence" definition="Organisation of computation so observations see coherent results at appropriate cadences." />
+  <authority id="FrameCoordinator" definition="Owns pending reactions, their lifetimes, coalescing and ordering for one rendering environment." />
+  <cadence id="AnimationFrameCadence" definition="A particular scheduled rendering pass through layout, measure and paint, using the supplied clock." />
+  <contract id="FrameScopeContract" definition="Scoped presentation reaction API with enqueue, cancel, retirement and exact idle reconciliation." />
+  <operation id="FrameSubmission" definition="Offer one synchronous reaction keyed by scope, phase and identity key." />
+  <operation id="ExactLayoutReconciliation" definition="While idle, run only the exact pending layout key in the requesting scope, without a full frame." />
+  <identity id="ReactionKey" definition="Object identity interpreted within one scope and phase; not a global key." />
+  <lifecycle id="ResourceClientLifecycle" definition="Pending, live, closed; independent of route existence and storage acknowledgement." />
+  <lifecycle id="WorkspaceMembershipLifecycle" definition="Absent, canonical in memory, acknowledged in storage, removed or retained; separate from a live client." />
 </entities>

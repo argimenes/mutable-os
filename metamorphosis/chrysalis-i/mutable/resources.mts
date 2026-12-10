@@ -36,6 +36,7 @@ export function createResourceService(
   const ownership = createRouteOwnership(),
     working = createWorkingImages(transport, media);
   const cabinets = createCabinetPersistence(transport, media, () => {
+    /* <site id="resources.admit-pending" contributes="assertion:FirstSaveAdmission"/> */
     for (const ensure of pendingRoutes.values()) ensure();
   });
   // Current accepted Save and Adoption operations. Reads, mounts and background queries do not change this count.
@@ -61,22 +62,26 @@ export function createResourceService(
   }
   /** Allocate a leased resource session for the supplied provider. The caller owns presentation
    * and decides when to release the live client; route retention is independent of mount lifetime. */
+  /* <site id="resources.acquire" implements="concept:AcquireClient" contributes="concept:ResourceAcquisition assertion:HeadlessNoManufacturedWindow"/> */
   async function acquire({
     grant,
     request,
     present,
   }: Parameters<ResourceService['acquire']>[0]): Promise<ResourceClient> {
+    /* <site id="resources.reserve-before-open" contributes="assertion:ReserveBeforeIO"/> */
     const cabinet = cabinets.current,
       claim = ownership.reserve(grant, cabinet, request.route);
     const { definition, id: owner, signal } = claim.owner;
     let session: ApplicationSession<HTMLElement> | undefined, draft: Draft | undefined;
     try {
+      /* <site id="resources.resolve-model" contributes="concept:ResourceAcquisition"/> */
       const model: ResolvedModel = claim.record
         ? { key: claim.record.key, route: claim.record }
         : await resolveModel(request, cabinet);
       draft = model.draft;
       if (draft) draft.count++;
       signal.throwIfAborted();
+      /* <site id="resources.after-model-io" contributes="assertion:RestoreRevalidation"/> */
       if (cabinet !== cabinets.current) throw Error('Cabinet changed');
       const resolver = draft?.resolver ?? cabinet?.resolver,
         key = draft?.key ?? model.key;
@@ -90,14 +95,18 @@ export function createResourceService(
           : resolver.open(key)),
         present,
       }));
+      /* <site id="resources.open-session" contributes="concept:ResourceAcquisition"/> */
       const opened = await sessions.start(definition, {
         key,
       });
       session = opened;
       signal.throwIfAborted();
+      /* <site id="resources.after-session-io" contributes="assertion:RestoreRevalidation"/> */
       if (cabinet !== cabinets.current) throw Error('Cabinet changed');
       const lease = session.resource;
+      /* <site id="resources.admit-stored" contributes="assertion:FirstSaveAdmission"/> */
       if (!draft && lease.stored) claim.commit(lease);
+      /* <site id="resources.retire-live" contributes="assertion:ReleasePolarity"/> */
       const retireWithOwner = () => client.release(signal.reason !== 'close');
       const client: ResourceClient = {
         owner,
@@ -110,14 +119,17 @@ export function createResourceService(
         key: model.key,
         name: draft?.name ?? key.split('/').at(-1) ?? key,
         fidelity: draft?.fidelity ?? cabinet?.fidelity.get(key),
+        /* <site id="resources.release-client" implements="concept:ClientRelease"/> */
         release(keepRoute = false) {
           if (!clients.delete(client)) return;
           signal.removeEventListener('abort', retireWithOwner);
           clientDrafts.delete(client);
           pendingRoutes.delete(client);
           try {
+            /* <site id="resources.release-polarity" contributes="assertion:ReleasePolarity"/> */
             claim.release(!keepRoute);
           } finally {
+            /* <site id="resources.close-session" contributes="assertion:ReleasePolarity"/> */
             opened.close({ discard: true });
             if (draft) {
               draft.count--;
@@ -127,6 +139,7 @@ export function createResourceService(
         },
       };
       if (!draft && !claim.id)
+        /* <site id="resources.pending-first-save" contributes="assertion:FirstSaveAdmission"/> */
         pendingRoutes.set(client, () => {
           if (!lease.stored) return;
           claim.commit(lease);
@@ -134,12 +147,17 @@ export function createResourceService(
         });
       if (draft) clientDrafts.set(client, draft);
       Object.freeze(client);
+      /* <site id="resources.register-client" contributes="assertion:InstallLiveCleanup"/> */
       clients.add(client);
+      /* <site id="resources.install-live-abort" contributes="assertion:InstallLiveCleanup"/> */
       signal.addEventListener('abort', retireWithOwner, { once: true });
+      /* <site id="resources.install-lease-close" contributes="assertion:InstallLiveCleanup assertion:ReleasePolarity"/> */
       lease.onClose(() => client.release(true));
       claim.markLive();
+      /* <site id="resources.deliver-client" contributes="assertion:InstallLiveCleanup assertion:FirstSaveAdmission"/> */
       return client;
     } catch (error) {
+      /* <site id="resources.failed-acquire" contributes="assertion:PendingAbortRetention"/> */
       claim.release(false);
       session?.close({ discard: true });
       if (draft) {
@@ -168,7 +186,9 @@ export function createResourceService(
     if (client.draft) throw Error('This Document requires Adoption');
     operations++;
     try {
+      /* <site id="resources.save-lease" contributes="assertion:FirstSaveAdmission"/> */
       await client.lease.save();
+      /* <site id="resources.save-admit" contributes="assertion:FirstSaveAdmission"/> */
       pendingRoutes.get(client)?.();
     } finally {
       operations--;
@@ -212,6 +232,7 @@ export function createResourceService(
     media: Object.freeze({
       registry: Object.freeze({ block, blockProperty, blockPropertyDefaults, annotation }),
     }),
+    /* <site id="resources.abandon-one" contributes="concept:ParticipantAbandonment"/> */
     abandonRoute(grant: ResourceAcquisition['grant'], routeId: string) {
       ownership.abandonRoute(grant, cabinets.root(), routeId);
     },
@@ -241,6 +262,7 @@ export function createResourceService(
     transport,
     media,
     bindHost: ownership.bindHost,
+    /* <site id="resources.abandon-host" contributes="concept:HostAbandonment"/> */
     abandonRoutes(owner, restoredRoutes) {
       if (cabinets.current) ownership.abandonRoutes(cabinets.current, owner, restoredRoutes);
     },

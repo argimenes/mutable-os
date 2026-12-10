@@ -98,6 +98,7 @@ export interface Draft {
     typeof createResolver
   >;
 }
+/* <site id="sdk.client" declares="concept:ResourceClient"/> */
 export interface ResourceClient {
   /** ID of the Application that acquired this lease. */ owner: string;
   /** Resource session that can mount zero or more presentations. */ session: ApplicationSession<HTMLElement>;
@@ -105,10 +106,12 @@ export interface ResourceClient {
   /** Persistence status of an in-memory working copy. Its resolver and external file grant stay private. */ draft?: {
     /** True when exclusive publication into a Cabinet is available. */ readonly adoptable: boolean;
   };
+  /* <site id="sdk.optional-route" declares="assertion:FirstSaveAdmission"/> */
   /** Optional canonical Workspace route ID. */ route?: string;
   /** Relative key of the Cabinet file, absent for external resources. */ key?: string;
   /** Current title. */ name: string;
   /** Media fidelity notice for this resource. */ fidelity?: string;
+  /* <site id="sdk.release" declares="concept:ClientRelease assertion:ReleasePolarity"/> */
   /** Close this client once, optionally retaining its canonical route for restoration. */ release(
     keepRoute?: boolean,
   ): void;
@@ -143,6 +146,7 @@ export interface ParticipantResources
     /** Live resolution of installed Block, property and annotation types for a participant. */
     readonly registry: InstalledVocabulary;
   };
+  /* <site id="sdk.abandon-one" declares="concept:ParticipantAbandonment"/> */
   /** Deliberately forget one unresolved route admitted to this generation. */
   abandonRoute(grant: ApplicationGrant, routeId: string): void;
   /** Display identity of the active Cabinet, never its Workspace writer or storage. */ readonly current:
@@ -158,6 +162,7 @@ export interface ParticipantResources
   };
 }
 export interface ResourceService {
+  /* <site id="sdk.abandon-host" declares="concept:HostAbandonment"/> */
   /** Remove enduring memberships at the host's approved explicit close boundary. */
   abandonRoutes: NonNullable<import('../desktop/contracts.mts').HostOptions['abandonRoutes']>;
   /** Separate runtime object suitable for delegation to installed providers. */ readonly participants: ParticipantResources;
@@ -173,6 +178,7 @@ export interface ResourceService {
   /** Verify a proposed duplication target belongs to this service and is live. */ isClient(
     value: unknown,
   ): value is ResourceClient;
+  /* <site id="sdk.acquire" declares="concept:AcquireClient"/> */
   /** Acquire and pin one client. */ acquire(options: ResourceAcquisition): Promise<ResourceClient>;
   /** Whether closing this group would discard a dirty writer. */ wouldDiscard(
     client: ResourceClient,

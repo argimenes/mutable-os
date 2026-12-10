@@ -8,6 +8,7 @@
  * [Publication](../../ontology/glossary.md#term-publication) — synchronous observation can enqueue later work.
  */
 export type FramePhase = 'layout' | 'measure' | 'paint';
+/* <site id="frame.phase-order" contributes="assertion:FramePhaseOrder"/> */
 const phases = ['layout', 'measure', 'paint'] as const;
 type FailureReporter = (reason: unknown) => void;
 
@@ -41,6 +42,7 @@ export function browserFrameClock(view: Window): FrameClock {
   return { request: (cb) => view.setTimeout(cb, 16), cancel: (id) => view.clearTimeout(id) };
 }
 
+/* <site id="sdk.frame-scope" declares="concept:FrameScopeContract"/> */
 export interface FrameScope {
   /** Coalesce this key in this phase and scope. The newest callback must consume
    * all outstanding damage its subscriber has accumulated. Closed scopes ignore offers. */
@@ -150,6 +152,7 @@ export function requireSynchronousResult(value: unknown) {
 /** Create one three-phase cadence for the supplied clock. Independent roots and
  * their children share phase queues. Starting a phase snapshots its eligible set;
  * newly scheduled same/earlier-phase entries wait for a future frame. */
+/* <site id="frame.authority" implements="concept:FrameCoordinator"/> */
 export function createFrameCoordinator(clock: FrameClock) {
   const queues = freshQueues();
   const work: FrameWork = {
@@ -192,8 +195,11 @@ export function createFrameCoordinator(clock: FrameClock) {
       try {
         for (const current of phases) {
           phase = current;
+          /* <site id="frame.snapshot-phase" contributes="assertion:FramePhaseOrder assertion:FrameReentryEligibility"/> */
           const eligible = queues[current];
+          /* <site id="frame.replace-queue" contributes="assertion:FrameReentryEligibility"/> */
           queues[current] = new Set();
+          /* <site id="frame.run-eligible" contributes="assertion:FramePhaseOrder assertion:FrameReentryEligibility"/> */
           for (const reaction of eligible) if (reaction.eligible) reaction.finish(true);
         }
       } finally {
@@ -281,6 +287,7 @@ export function createFrameCoordinator(clock: FrameClock) {
       get closed() {
         return closed;
       },
+      /* <site id="frame.enqueue" implements="concept:FrameSubmission"/> */
       enqueue(target, key, callback) {
         if (closed) return;
         if (
@@ -291,9 +298,11 @@ export function createFrameCoordinator(clock: FrameClock) {
         )
           throw Error('Expected a frame phase, an identity key and a reaction');
         work.reactionsSubmitted++;
+        /* <site id="frame.defer-counter" contributes="assertion:FrameReentryEligibility"/> */
         if (phase !== 'idle' && phases.indexOf(target) <= phases.indexOf(phase))
           work.deferredToNextCadence++;
         const local = pending[target];
+        /* <site id="frame.coalesce" contributes="assertion:FrameCoalescing"/> */
         const previous = local.get(key);
         if (previous) {
           work.reactionsCoalesced++;
@@ -323,6 +332,7 @@ export function createFrameCoordinator(clock: FrameClock) {
           },
         };
         local.set(key, reaction);
+        /* <site id="frame.queue-offer" contributes="assertion:FrameReentryEligibility"/> */
         queues[target].add(reaction);
         work.pending++;
         updateFrameRequest();
@@ -335,8 +345,10 @@ export function createFrameCoordinator(clock: FrameClock) {
           updateFrameRequest();
         }
       },
+      /* <site id="frame.reconcile-exact" implements="concept:ExactLayoutReconciliation" contributes="assertion:IdleLayoutException"/> */
       reconcileLayout(key) {
         const reaction = pending.layout.get(key);
+        /* <site id="frame.reconcile-guard" checks="assertion:IdleLayoutException"/> */
         if (phase !== 'idle' || !reaction) return false;
         work.synchronousReconciliations++;
         phase = 'layout';

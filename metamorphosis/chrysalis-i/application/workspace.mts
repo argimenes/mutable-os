@@ -476,6 +476,7 @@ export async function openWorkspace(
     getResourceRoute(id) {
       return structuredClone(routes.get(id));
     },
+    /* <site id="workspace.add-route" implements="concept:DurableRouteCreation" contributes="assertion:FirstSaveAdmission assertion:HeadlessNoManufacturedWindow"/> */
     addResourceRoute(owner, lease) {
       requireValue(
         lease.stored && !lease.closed && lease.key !== key,
@@ -504,6 +505,7 @@ export async function openWorkspace(
           ),
         }));
     },
+    /* <site id="workspace.remove-route" implements="concept:WorkspaceRouteRemoval" contributes="assertion:WorkspaceRemovalOrder"/> */
     removeResourceRoute(id, owner) {
       const route = routes.get(id);
       requireValue(

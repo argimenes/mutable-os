@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<evidence version="0.2" baseline="f78e4e84fe246f5262562087985384c2f5452db3">
+  <record id="AstraDirectStaleRelease" kind="reported-execution" revision="f78e4e84fe246f5262562087985384c2f5452db3" producer="Astra" locator="SEMANTICA_I_ONTOLOGICAL_QUALIFICATION.md:217" result="pass">
+    <supports ref="assertion:StaleReleaseIsolation" />
+    <procedure>Controlled coordinator: reserve A, release retaining membership, reserve B for same route, invoke obsolete A release(true), then attempt a third reservation.</procedure>
+    <expected>Zero removal calls and competitor refused.</expected>
+    <observed>Removal calls remained zero; third reservation was refused.</observed>
+    <limitations>Shaped verifier and Workspace writer double; no public client duplicate-release guard or storage proof.</limitations>
+  </record>
+  <record id="AstraDirectThrowingRelease" kind="reported-execution" revision="f78e4e84fe246f5262562087985384c2f5452db3" producer="Astra" locator="SEMANTICA_I_ONTOLOGICAL_QUALIFICATION.md:217" result="pass">
+    <supports ref="assertion:CurrentReleaseCleanup" />
+    <procedure>Continue direct coordinator fixture: B requests removal while writer throws, then attempt new reservation.</procedure>
+    <expected>Writer refusal propagates and next reservation succeeds.</expected>
+    <observed>Refusal propagated; new reservation succeeded.</observed>
+    <limitations>Writer double; does not assert persisted membership or all failure modes.</limitations>
+  </record>
+  <record id="AstraFirstSave" kind="reported-execution" revision="f78e4e84fe246f5262562087985384c2f5452db3" producer="Astra" locator="SEMANTICA_I_ONTOLOGICAL_QUALIFICATION.md:218" result="pass">
+    <supports ref="assertion:FirstSaveAdmission" />
+    <procedure>Real service and headless host, in-memory Cabinet; acquire new native binding, direct lease save, explicit arrangement publication.</procedure>
+    <expected>(has route, lease stored, route count): (false,false,0); (false,true,0); (true,true,1).</expected>
+    <observed>All three triples matched; no presenter ran.</observed>
+    <limitations>Direct lease save branch and controlled storage only; no native filesystem crash recovery.</limitations>
+  </record>
+  <record id="AstraRouteSuite" kind="reported-execution" revision="f78e4e84fe246f5262562087985384c2f5452db3" producer="Astra" locator="chrysalis-i/test/resource-route-authority.test.mjs; report:213" result="pass">
+    <supports ref="assertion:ReserveBeforeIO" />
+    <supports ref="assertion:RestoreRevalidation" />
+    <procedure>8 public route-authority cases including delayed open, contention, cancellation and successor paths.</procedure>
+    <expected>Restored routes cannot be resurrected by an obsolete pending operation; competition refused.</expected>
+    <observed>Astra reports all 8 passing; no route inventory/save work during tested ordinary edit.</observed>
+    <limitations>Suite-level evidence, not a proof of every interleaving or Cabinet revalidation branch.</limitations>
+  </record>
+  <record id="AstraResourceRetirement" kind="reported-execution" revision="f78e4e84fe246f5262562087985384c2f5452db3" producer="Astra" locator="chrysalis-i/test/authority-completion-resources.test.mjs; test/authority-resource-review.test.mjs; report:214" result="pass">
+    <supports ref="assertion:ReleasePolarity" />
+    <supports ref="assertion:AbandonmentDistinction" />
+    <procedure>7 retirement cases and 3 independent resource review cases using public SDK consumers.</procedure>
+    <expected>Distinguish refusal, deliberate close, retained bytes, absent provider and current-grant membership.</expected>
+    <observed>Astra reports 10 passing cases.</observed>
+    <limitations>In-memory storage; suite-level only. Does not directly qualify listener installation order.</limitations>
+  </record>
+  <record id="AstraFrameSuite" kind="reported-execution" revision="f78e4e84fe246f5262562087985384c2f5452db3" producer="Astra" locator="chrysalis-i/test/frame-coordinator.test.mjs; report:216" result="pass">
+    <supports ref="assertion:FramePhaseOrder" />
+    <supports ref="assertion:FrameReentryEligibility" />
+    <supports ref="assertion:FrameCoalescing" />
+    <supports ref="assertion:IdleLayoutException" />
+    <procedure>7 frame coordinator cases; explicit later-phase eligibility, coalescing, cancellation and idle exact reconciliation tests.</procedure>
+    <expected>Correct phase order, conditional same-frame eligibility, coalescing and exact idle work.</expected>
+    <observed>Astra reports 7 cases passing; 256 offers, 224 coalescences, 32 executions in one frame in subscriber fixture.</observed>
+    <limitations>Controlled clock; not user-visible browser latency.</limitations>
+  </record>
+  <record id="HistoricalHeadlessWindowFailure" kind="historical-reported-execution" revision="0834fead" producer="Prior qualification, inspected by Astra" locator="verification/authority-coherence/evidence/route-authority-0834fead.tap; report:180" result="fail">
+    <contradicts ref="assertion:HeadlessNoManufacturedWindow" />
+    <procedure>Historical public headless acquisition then publication.</procedure>
+    <expected>Zero Window Blocks.</expected>
+    <observed>Found a core/window@1 Block.</observed>
+    <limitations>Historical evidence at another revision; do not apply the failure to current source.</limitations>
+  </record>
+  <record id="AstraHeadlessCurrent" kind="reported-execution" revision="f78e4e84fe246f5262562087985384c2f5452db3" producer="Astra" locator="chrysalis-i/test/resource-route-authority.test.mjs:117; report:180" result="pass">
+    <supports ref="assertion:HeadlessNoManufacturedWindow" />
+    <procedure>Run corresponding public headless route test at pilot revision.</procedure>
+    <expected>Headless publication has no Window Blocks.</expected>
+    <observed>Astra reports the test passed.</observed>
+    <limitations>Only exercised fixture; no claim about every provider or other revisions.</limitations>
+  </record>
+  <record id="WorkspaceOrderSourceConflict" kind="source-observation" revision="f78e4e84fe246f5262562087985384c2f5452db3" producer="Astra; source comparison by ChatGPT" locator="chrysalis-i/application/resource-contracts.mts:274; mutable/route-ownership.mts:103-117; report:46" result="conflict">
+    <procedure>Compare SDK wording with release and host abandonment implementation.</procedure>
+    <expected>No adjudicated outcome; determine intended authority versus sequencing.</expected>
+    <observed>SDK says removal after relinquishment; current release requests removal before token deletion in finally.</observed>
+    <limitations>Source discrepancy, not a failing runtime test or architectural verdict.</limitations>
+    <addresses ref="assertion:WorkspaceRemovalOrder" />
+  </record>
+</evidence>

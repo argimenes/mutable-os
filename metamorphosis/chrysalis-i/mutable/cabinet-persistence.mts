@@ -70,16 +70,20 @@ export function createCabinetPersistence(
   }
   /** Save the canonical Workspace first. Recovery enumerates all valid routes, including
    * ones absent from a previous arrangement if the second conditional write failed. */
+  /* <site id="persistence.publish" implements="concept:ArrangementPublication"/> */
   function saveArrangement(capture: Parameters<ResourceService['saveArrangement']>[0]) {
     const cabinet = current;
     if (!cabinet) return Promise.resolve();
     const task = cabinet.queue.then(async () => {
       // An independent actor may save its lease directly. Admit only acknowledged
       // bindings before asking providers which routes they want the layout to retain.
+      /* <site id="persistence.admit-stored" contributes="assertion:FirstSaveAdmission"/> */
       admitStoredRoutes();
       const image = JSON.stringify(capture());
       const workspaceSave = cabinet.workspace.save();
+      /* <site id="persistence.workspace-ack" contributes="assertion:WorkspaceBeforeDesktop"/> */
       await workspaceSave;
+      /* <site id="persistence.desktop-write" contributes="assertion:WorkspaceBeforeDesktop"/> */
       const ack = await cabinet.system.replace('desktop.json', cabinet.token, image);
       cabinet.token = ack.token;
     });

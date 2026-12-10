@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<relationships version="0.2" baseline="f78e4e84fe246f5262562087985384c2f5452db3" status="declared">
+  <relation subject="concept:ApplicationSovereignty" predicate="governs" object="concept:RouteOwnership" />
+  <relation subject="concept:ApplicationSovereignty" predicate="governs" object="concept:AcquireClient" />
+  <relation subject="concept:ApplicationSovereignty" predicate="governs" object="concept:PresentationIndependentAcquisition" />
+  <relation subject="concept:NexusOrientedEngineering" predicate="governs" object="concept:RouteOwnership" />
+  <relation subject="concept:NexusOrientedEngineering" predicate="governs" object="concept:FrameCoordinator" />
+  <relation subject="concept:ComputationalCoherence" predicate="governs" object="concept:FrameCoordinator" />
+  <relation subject="concept:ComputationalCoherence" predicate="governs" object="concept:AnimationFrameCadence" />
+  <relation subject="concept:ApplicationHost" predicate="provides" object="concept:GrantVerifier" />
+  <relation subject="concept:ApplicationHost" predicate="owns" object="concept:ApplicationGrant" />
+  <relation subject="concept:ResourceService" predicate="consumes" object="concept:GrantVerifier" />
+  <relation subject="concept:ResourceService" predicate="provides" object="concept:AcquireClient" />
+  <relation subject="concept:ResourceService" predicate="provides" object="concept:ClientRelease" />
+  <relation subject="concept:Flint" predicate="consumes" object="concept:AcquireClient" />
+  <relation subject="concept:Flint" predicate="consumes" object="concept:ClientRelease" />
+  <relation subject="concept:Workspace" predicate="owns" object="concept:WorkspaceMembershipLifecycle" />
+  <relation subject="concept:Workspace" predicate="owns" object="concept:CanonicalRoute" />
+  <relation subject="concept:RouteOwnership" predicate="owns" object="concept:CurrentReservationAssignment" />
+  <relation subject="concept:RouteOwnership" predicate="owns" object="concept:GrantScopedMembership" />
+  <relation subject="concept:CurrentReservationAssignment" predicate="uses" object="concept:CabinetActivation" />
+  <relation subject="concept:CurrentReservationAssignment" predicate="uses" object="concept:CanonicalRoute" />
+  <relation subject="concept:CurrentReservationAssignment" predicate="uses" object="concept:AcquisitionGeneration" />
+  <relation subject="concept:GrantScopedMembership" predicate="uses" object="concept:ApplicationGrant" />
+  <relation subject="concept:GrantScopedMembership" predicate="uses" object="concept:CanonicalRoute" />
+  <relation subject="concept:ResourceService" predicate="owns" object="concept:ResourceClientLifecycle" />
+  <relation subject="concept:ResourceClientLifecycle" predicate="partOf" object="concept:AcquisitionLifecycle" />
+  <relation subject="concept:WorkspaceMembershipLifecycle" predicate="partOf" object="concept:AcquisitionLifecycle" />
+  <relation subject="concept:FrameCoordinator" predicate="provides" object="concept:FrameScopeContract" />
+  <relation subject="concept:FrameCoordinator" predicate="owns" object="concept:AnimationFrameCadence" />
+  <relation subject="concept:FrameSubmission" predicate="uses" object="concept:ReactionKey" />
+  <relation subject="anchor:route.bind-host" predicate="writes" object="anchor:route.verifier" />
+  <relation subject="anchor:route.authenticate" predicate="reads" object="anchor:route.verifier" />
+  <relation subject="anchor:route.reserve" predicate="calls" object="anchor:route.authenticate" />
+  <relation subject="anchor:route.reserve" predicate="creates" object="anchor:route.token" />
+  <relation subject="anchor:route.install-occupation-map" predicate="writes" object="anchor:route.occupied" />
+  <relation subject="anchor:route.restore-admission" predicate="reads" object="anchor:route.admitted" />
+  <relation subject="anchor:route.reserve-existing" predicate="reads" object="anchor:route.occupied" />
+  <relation subject="anchor:route.reserve-existing" predicate="writes" object="anchor:route.occupied" />
+  <relation subject="anchor:route.reserve-existing" predicate="uses" object="anchor:route.token" />
+  <relation subject="anchor:route.pending-abort" predicate="observes" object="concept:ApplicationGrantAbort" />
+  <relation subject="anchor:route.pending-abort" predicate="calls" object="anchor:route.release" />
+  <relation subject="anchor:route.commit" predicate="calls" object="anchor:route.authenticate" />
+  <relation subject="anchor:route.commit-restored" predicate="reads" object="anchor:route.occupied" />
+  <relation subject="anchor:route.commit-restored" predicate="uses" object="anchor:route.token" />
+  <relation subject="anchor:route.commit-restored" predicate="uses" object="concept:DocumentIdentity" />
+  <relation subject="anchor:route.document-identity" predicate="uses" object="concept:DocumentIdentity" />
+  <relation subject="anchor:route.claim-legacy" predicate="calls" object="concept:LegacyRouteClaim" />
+  <relation subject="anchor:route.commit-new" predicate="calls" object="anchor:workspace.add-route" />
+  <relation subject="anchor:route.commit-new" predicate="writes" object="anchor:route.occupied" />
+  <relation subject="anchor:route.commit-new" predicate="uses" object="anchor:route.token" />
+  <relation subject="anchor:route.remember-admission" predicate="writes" object="anchor:route.admitted" />
+  <relation subject="anchor:route.release-generation-guard" predicate="reads" object="anchor:route.occupied" />
+  <relation subject="anchor:route.release-generation-guard" predicate="uses" object="anchor:route.token" />
+  <relation subject="anchor:route.remove-membership" predicate="calls" object="anchor:workspace.remove-route" />
+  <relation subject="anchor:route.remove-membership" predicate="writes" object="anchor:route.admitted" />
+  <relation subject="anchor:route.relinquish-token" predicate="writes" object="anchor:route.occupied" />
+  <relation subject="anchor:route.mark-live" predicate="retires" object="anchor:route.pending-abort" />
+  <relation subject="anchor:route.abandon-one" predicate="calls" object="anchor:route.authenticate" />
+  <relation subject="anchor:route.abandon-one" predicate="calls" object="anchor:workspace.remove-route" />
+  <relation subject="anchor:route.abandon-one" predicate="reads" object="anchor:route.admitted" />
+  <relation subject="anchor:route.abandon-vacancy" predicate="reads" object="anchor:route.occupied" />
+  <relation subject="anchor:route.abandon-forget" predicate="writes" object="anchor:route.admitted" />
+  <relation subject="anchor:route.abandon-host" predicate="calls" object="anchor:route.authenticate" />
+  <relation subject="anchor:route.abandon-host" predicate="calls" object="anchor:workspace.remove-route" />
+  <relation subject="anchor:route.abandon-host" predicate="reads" object="anchor:route.admitted" />
+  <relation subject="anchor:resources.reserve-before-open" predicate="calls" object="anchor:route.reserve" />
+  <relation subject="anchor:resources.admit-stored" predicate="calls" object="anchor:route.commit" />
+  <relation subject="anchor:resources.pending-first-save" predicate="calls" object="anchor:route.commit" />
+  <relation subject="anchor:resources.release-polarity" predicate="calls" object="anchor:route.release" />
+  <relation subject="anchor:resources.failed-acquire" predicate="calls" object="anchor:route.release" />
+  <relation subject="anchor:resources.install-live-abort" predicate="uses" object="anchor:resources.retire-live" />
+  <relation subject="anchor:resources.retire-live" predicate="calls" object="anchor:resources.release-client" />
+  <relation subject="anchor:resources.install-lease-close" predicate="uses" object="anchor:resources.release-client" />
+  <relation subject="anchor:resources.abandon-one" predicate="calls" object="anchor:route.abandon-one" />
+  <relation subject="anchor:resources.abandon-host" predicate="calls" object="anchor:route.abandon-host" />
+  <relation subject="anchor:resources.admit-pending" predicate="calls" object="anchor:resources.pending-first-save" />
+  <relation subject="anchor:resources.save-admit" predicate="calls" object="anchor:resources.pending-first-save" />
+  <relation subject="anchor:persistence.admit-stored" predicate="calls" object="anchor:resources.admit-pending" />
+  <relation subject="anchor:flint.acquire-tab" predicate="calls" object="anchor:resources.acquire" />
+  <relation subject="anchor:frame.enqueue" predicate="uses" object="concept:ReactionKey" />
+  <relation subject="anchor:route.authenticate" predicate="calls" object="concept:GrantVerifier" />
+  <coverage status="partial">
+    <unrepresented target="concept:GrantVerifier" role="provider" locator="chrysalis-i/desktop/host.mts:86">Host authentication is traced by Astra but has no inline site in this bounded slice.</unrepresented>
+    <unrepresented target="concept:HostAbandonment" role="trusted approval and retirement" locator="chrysalis-i/desktop/host.mts:439">Not all host close paths annotated; preserve the admitted host authority.</unrepresented>
+    <unrepresented target="assertion:RestoreRevalidation" role="Cabinet switching and late pending callback" locator="chrysalis-i/mutable/shell.mts:121">Current-root discipline beyond the immediate acquire path needs further coverage.</unrepresented>
+    <unrepresented target="assertion:InstallLiveCleanup" role="dedicated executed ordering witness" locator="SEMANTICA_I_ONTOLOGICAL_QUALIFICATION.md#Qualification-ledger">No dedicated ordering oracle attached; do not infer proof from broad lifecycle suite.</unrepresented>
+    <unrepresented target="concept:ComputationalCoherence" role="geometry consumers and damage validity" locator="chrysalis-i/html/occurrence-geometry.ts">Only the frame-ordering slice is mapped, not all presentation effects.</unrepresented>
+  </coverage>
+</relationships>

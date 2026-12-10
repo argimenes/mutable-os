@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<assertions version="0.2" baseline="f78e4e84fe246f5262562087985384c2f5452db3" status="provisional">
+  <assertion id="StaleReleaseIsolation" concerns="concept:GenerationSensitiveRelease concept:ResourceOwnership" bearer="concept:RouteOwnership" modality="requirement" origin="specifications/resource-route-ownership.md#Acquisition-and-retirement">
+    <scope>One coordinator, same prepared Cabinet object and named route; reservation A is obsolete and B is current. Only the private reservation release path.</scope>
+    <when>A calls release (including remove=true) after B occupies the same route.</when>
+    <ensures>The successor token remains current; a competing reservation is still refused.</ensures>
+    <ensures>A does not invoke Workspace membership removal through its obsolete release.</ensures>
+    <exception>Privileged host abandonment and authenticated vacant-route abandonment are distinct operations; no global ban on route removal.</exception>
+    <exception>The obsolete release may detach its own pending abort listener.</exception>
+  </assertion>
+  <assertion id="CurrentReleaseCleanup" concerns="concept:GenerationSensitiveRelease concept:ReservationRelinquishment" bearer="concept:RouteOwnership" modality="requirement" origin="SEMANTICA_I_ONTOLOGICAL_QUALIFICATION.md#A.-The-22-anchors-against-their-callers (proposed refinement)">
+    <scope>One coordinator, Cabinet and route; captured token is current on entry to eligible release.</scope>
+    <when>Release passes the generation guard, whether retaining membership or attempting removal.</when>
+    <ensures>Occupation is relinquished at exit, including an exception thrown by the Workspace writer.</ensures>
+    <ensures>No claim that removal succeeded or that authored bytes were rolled back.</ensures>
+    <exception>If the generation guard fails, do not delete occupation.</exception>
+  </assertion>
+  <assertion id="ReleasePolarity" concerns="concept:AcquisitionRetirement concept:ResourceOwnership" bearer="concept:ResourceService" modality="requirement" origin="specifications/resource-route-ownership.md#Acquisition-and-retirement">
+    <scope>One live public client and its associated private claim.</scope>
+    <when>Client release is accepted for the first time.</when>
+    <ensures>Default keepRoute=false requests removal; keepRoute=true requests retention.</ensures>
+    <ensures>Live client and its session close even if attempted membership removal throws.</ensures>
+    <ensures>Owner abort with reason close selects removal; other abort reasons and lease closure select retention.</ensures>
+    <exception>A repeated client release does not repeat effects.</exception>
+    <exception>Retention does not mean an independent host abandonment cannot remove membership.</exception>
+  </assertion>
+  <assertion id="ReserveBeforeIO" concerns="concept:ExclusiveRouteReservation concept:ResourceAcquisition" bearer="concept:ResourceService concept:RouteOwnership" modality="requirement" origin="specifications/resource-route-ownership.md#Acquisition-and-retirement">
+    <scope>Same acquisition of an existing named route in one prepared Cabinet.</scope>
+    <when>A valid unoccupied named route is acquired.</when>
+    <ensures>Authentication and exclusive token installation occur before asynchronous model resolution or session opening.</ensures>
+    <ensures>A competing claim cannot open that occupied route.</ensures>
+    <before first="anchor:route.reserve-existing" second="anchor:resources.open-session" />
+    <exception>A draft or new binding may have no canonical route to reserve.</exception>
+    <exception>A rejected claim need not perform I/O.</exception>
+  </assertion>
+  <assertion id="RestoreRevalidation" concerns="concept:PostIORevalidation concept:DocumentIdentityContinuity" bearer="concept:ResourceService concept:RouteOwnership" modality="requirement" origin="specifications/resource-route-ownership.md#Acquisition-and-retirement">
+    <scope>Restoration of a named route after asynchronous resolution, before canonical admission.</scope>
+    <when>The acquisition resumes after I/O.</when>
+    <ensures>The service checks grant cancellation and current Cabinet after model resolution and session start.</ensures>
+    <ensures>Commit reauthenticates and compares the current token and selected canonical record fields with the captured record.</ensures>
+    <ensures>The lease root owner and ID must agree with the stored Document pair.</ensures>
+    <exception>For a first-save pending callback, current-Cabinet discipline also depends on retirement and Cabinet switching; this assertion does not prove that path.</exception>
+  </assertion>
+  <assertion id="PendingAbortRetention" concerns="concept:AcquisitionLifecycle concept:AcquisitionRetirement" bearer="concept:RouteOwnership concept:ResourceService" modality="requirement" origin="specifications/resource-route-ownership.md#Acquisition-and-retirement">
+    <scope>Pending acquisition and acquisition failure cleanup.</scope>
+    <when>Pending grant abort or acquisition error triggers release.</when>
+    <ensures>The private claim is released with remove=false.</ensures>
+    <ensures>Previously acknowledged membership is not intentionally removed by this cleanup; session cleanup is handled by the service.</ensures>
+    <exception>An independent removal by another authorised path is outside this assertion.</exception>
+  </assertion>
+  <assertion id="InstallLiveCleanup" concerns="concept:AcquisitionLifecycleHandoff" bearer="concept:ResourceService" modality="requirement" origin="SEMANTICA_I_ONTOLOGICAL_QUALIFICATION.md#D.-Joining-independently-annotated-modules (proposed obligation)">
+    <scope>Same acquisition, successful live delivery only.</scope>
+    <when>A pending acquisition is converted into a returned live client.</when>
+    <ensures>Register the client and install live owner-abort and lease-close handlers before detaching pending abort cleanup.</ensures>
+    <ensures>Only then return that client.</ensures>
+    <before first="anchor:resources.register-client" second="anchor:resources.install-live-abort" />
+    <before first="anchor:resources.install-live-abort" second="anchor:route.mark-live" />
+    <before first="anchor:resources.install-lease-close" second="anchor:route.mark-live" />
+    <before first="anchor:route.mark-live" second="anchor:resources.deliver-client" />
+    <exception>Failure and pending abort can terminate the acquisition without live delivery.</exception>
+    <exception>markLive is listener detachment, not route admission; route creation may happen later.</exception>
+    <note>Exact ordering is observable in source but no dedicated executed ordering witness is attached in this slice.</note>
+  </assertion>
+  <assertion id="FirstSaveAdmission" concerns="concept:AcquisitionLifecycle concept:DurableRouteCreation concept:PresentationIndependentAcquisition" bearer="concept:ResourceService concept:Workspace concept:CabinetPersistence" modality="requirement" origin="specifications/resource-route-ownership.md#Acquisition-and-retirement">
+    <scope>New native, non-draft binding created through the public SDK with no existing canonical route.</scope>
+    <when>A client becomes live and the Document is later acknowledged by direct lease Save.</when>
+    <ensures>Live delivery may occur while lease.stored=false and the route is absent.</ensures>
+    <ensures>Direct lease Save may acknowledge the Document while the route is still absent.</ensures>
+    <ensures>The next explicit arrangement publication admits eligible stored pending bindings before capture.</ensures>
+    <ensures>Workspace canonical membership does not itself establish Workspace storage acknowledgement.</ensures>
+    <exception>Service Save invokes pending admission after lease Save; do not conflate it with direct lease Save.</exception>
+    <exception>Session-only drafts need not ever acquire a route.</exception>
+    <exception>Stored native bindings can be admitted before live delivery.</exception>
+  </assertion>
+  <assertion id="AbandonmentDistinction" concerns="concept:ExplicitRouteRemoval concept:ResourceOwnership" bearer="concept:RouteOwnership concept:ApplicationHost" modality="observation" origin="SEMANTICA_I_ONTOLOGICAL_QUALIFICATION.md#A.-The-22-anchors-against-their-callers">
+    <scope>Distinguish private reservation release, public single-route abandonment and trusted host batch retirement.</scope>
+    <when>A route membership is deliberately removed outside ordinary client release.</when>
+    <ensures>Single-route abandonment checks live grant, recorded ownership and membership, and refuses an occupied route.</ensures>
+    <ensures>Trusted host abandonment combines retained routes with admissions of an authenticated live grant when supplied; validates canonical owner; does not test per-route vacancy.</ensures>
+    <exception>No global rule says every membership removal must pass the private token guard.</exception>
+    <exception>Host admission and close approval remain separate trusted obligations; host internals are outside the inline slice.</exception>
+  </assertion>
+  <assertion id="WorkspaceRemovalOrder" concerns="concept:ExplicitRouteRemoval concept:ResourceOwnership" bearer="concept:Workspace concept:RouteOwnership concept:ApplicationHost" modality="question" origin="SEMANTICA_I_ONTOLOGICAL_QUALIFICATION.md#Risks,-open-decisions-and-next-experiment">
+    <scope>Public Workspace removal contract versus normal current client release and trusted batch abandonment.</scope>
+    <when>Compare the SDK comment with implemented paths at baseline.</when>
+    <question>Should the SDK contract describe caller authority at removal or require a prior temporal relinquishment event?</question>
+    <note>SDK comment says remove after relinquishment. Current release attempts removal while token remains current, then relinquishes in finally. Host abandonment has a different path. Unresolved architectural decision; do not repair silently.</note>
+  </assertion>
+  <assertion id="WorkspaceBeforeDesktop" concerns="concept:ResourceOwnership" bearer="concept:CabinetPersistence" modality="requirement" origin="specifications/resource-route-ownership.md#Wire-representation-and-compatibility">
+    <scope>One queued explicit arrangement publication.</scope>
+    <when>Workspace and Desktop writes are attempted for that publication.</when>
+    <ensures>Await Workspace save before conditional Desktop replacement.</ensures>
+    <ensures>A Workspace success and Desktop failure can diverge; recovery is separate.</ensures>
+    <before first="anchor:persistence.workspace-ack" second="anchor:persistence.desktop-write" />
+  </assertion>
+  <assertion id="FramePhaseOrder" concerns="concept:ComputationalCoherence concept:AnimationFrameCadence" bearer="concept:FrameCoordinator" modality="requirement" origin="constitution/coherence-cadences.md; html/frame-coordinator.ts (contract at baseline)">
+    <scope>One scheduled frame pass; only reactions still eligible when entered.</scope>
+    <when>A scheduled host callback flushes shared queues.</when>
+    <ensures>Visit layout then measure then paint; each phase captures its queue on entry.</ensures>
+    <ensures>A reaction cancelled or superseded before entry must not run.</ensures>
+    <exception>Exact idle reconciliation is a separate path, not a three-phase frame.</exception>
+  </assertion>
+  <assertion id="FrameReentryEligibility" concerns="concept:ComputationalCoherence concept:AnimationFrameCadence" bearer="concept:FrameCoordinator" modality="requirement" origin="html/frame-coordinator.ts (documented contract at baseline); SEMANTICA_I_ONTOLOGICAL_QUALIFICATION.md#Computational-Coherence">
+    <scope>One scheduled frame, offer made during a phase flush; compare ordered phase positions in the same coordinator.</scope>
+    <when>A live scope offers work while a phase is executing.</when>
+    <ensures>Strictly later target phases may run in this frame if the reaction remains eligible.</ensures>
+    <ensures>Current or earlier phase submissions cannot run in this scheduled frame; they await a future eligible pass.</ensures>
+    <ensures>Queue snapshot and replacement, not the deferred counter alone, establish the ordering.</ensures>
+    <exception>Cancellation, supersession and scope failure may prevent any eventual entry.</exception>
+    <exception>Synchronous idle reconciliation is separate from the scheduled-frame eligibility rule.</exception>
+  </assertion>
+  <assertion id="FrameCoalescing" concerns="concept:ComputationalCoherence" bearer="concept:FrameCoordinator" modality="requirement" origin="html/frame-coordinator.ts (FrameScope contract at baseline)">
+    <scope>One scope and phase, same object key; reaction has not entered.</scope>
+    <when>A newer accepted offer supersedes a pending reaction.</when>
+    <ensures>Only the newest eligible reaction for the key enters.</ensures>
+    <ensures>Other scopes and phases retain independent key namespaces.</ensures>
+    <exception>A callback already entered cannot be undone.</exception>
+    <exception>Consumer must accumulate all damage; coordinator does not own damage.</exception>
+  </assertion>
+  <assertion id="IdleLayoutException" concerns="concept:ComputationalCoherence concept:ExactLayoutReconciliation" bearer="concept:FrameCoordinator" modality="requirement" origin="html/frame-coordinator.ts (FrameScope contract at baseline)">
+    <scope>Exact reconciliation request in one scope; not an ordinary full-frame flush.</scope>
+    <when>reconcileLayout(key) is called.</when>
+    <ensures>Only the exact pending layout reaction in that scope may run synchronously, and only while idle.</ensures>
+    <ensures>If not idle or no matching pending layout exists, return false without running the requested work.</ensures>
+    <exception>Success means completion of that reaction, not execution of a full frame or another scope.</exception>
+  </assertion>
+  <assertion id="HeadlessNoManufacturedWindow" concerns="concept:ApplicationSovereignty concept:PresentationIndependentAcquisition" bearer="concept:ApplicationHost concept:ResourceService" modality="requirement" origin="specifications/resource-route-ownership.md#Wire-representation-and-compatibility">
+    <scope>Headless resource acquisition and publication without any explicit presentation choice.</scope>
+    <when>A headless provider opens a native resource and publishes arrangement.</when>
+    <ensures>Canonical resource participation does not manufacture Window Blocks or placements.</ensures>
+  </assertion>
+</assertions>

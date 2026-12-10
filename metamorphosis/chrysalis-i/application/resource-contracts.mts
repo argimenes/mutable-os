@@ -271,6 +271,7 @@ export interface Workspace {
     id: string,
     owner: import('./workspace-routes.mts').ParticipantIdentity,
   ): void;
+  /* <site id="sdk.workspace-remove" declares="concept:WorkspaceRouteRemoval assertion:WorkspaceRemovalOrder"/> */
   /** Remove this owner's reference only after its acquisition generation has relinquished it. */ removeResourceRoute(
     id: string,
     owner: import('./workspace-routes.mts').ParticipantIdentity,

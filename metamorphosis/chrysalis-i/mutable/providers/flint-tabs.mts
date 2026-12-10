@@ -110,6 +110,7 @@ export function createFlintTabs(
     return performFileWork(() => acquireTab(request, scroll, requestedSelection));
   }
   /** Mount only after acquisition succeeds; a failed presenter releases its partially opened client. */
+  /* <site id="flint.acquire-tab" consumes="concept:AcquireClient"/> */
   async function acquireTab(request: ResourceRequest, scroll: number, requestedSelection: number) {
     let client: ResourceClient | undefined, view: MountedEdition | undefined;
     const pane = el('article', 'folio');
@@ -133,6 +134,7 @@ export function createFlintTabs(
       });
       ctx.signal.throwIfAborted();
       reading.append(pane);
+      /* <site id="flint.mount-client" contributes="concept:PresentationIndependentAcquisition"/> */
       client.session.mount(pane, client.lease.root);
       if (!view) throw Error('Edition presenter did not mount');
       const tab: FlintTab = {
