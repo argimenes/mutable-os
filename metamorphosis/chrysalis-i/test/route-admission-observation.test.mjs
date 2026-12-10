@@ -62,7 +62,7 @@ async function openFixture(features) {
         throw Error('Unexpected mount');
       },
     });
-  return { services, host, cabinet, owner, open, io: () => io };
+  return { services, host, cabinet, owner, open, system, io: () => io };
 }
 
 test('service Save finalises once for independent registrations and never replays a snapshot', async () => {
@@ -125,9 +125,9 @@ test('publication retries refused admission and delivers canonical membership de
   await assert.rejects(f.services.saveArrangement(f.host.snapshot), /admission refused/);
   assert.deepEqual([c.route, seen.length], [undefined, 0]);
   workspace.addResourceRoute = add;
-  workspace.save = async () => {
-    throw Error('persistence refused');
-  };
+  // A competing writer wins the system file before this Workspace's first replace.
+  const competing = '{"independent":"writer"}';
+  await f.system.replace('workspace.json', null, competing);
   let captured = false;
   await assert.rejects(
     f.services.saveArrangement(() => {
@@ -137,8 +137,9 @@ test('publication retries refused admission and delivers canonical membership de
       captured = true;
       return f.host.snapshot();
     }),
-    /persistence refused/,
+    (error) => error.code === 'conflict',
   );
+  assert.equal((await f.system.read('workspace.json')).bytes, competing);
   assert.ok(captured);
   await delivered.promise;
   assert.deepEqual(seen, [c.route]);
@@ -305,5 +306,20 @@ test('an entered asynchronous observer can outlive Save and retirement', async (
   c.release(true);
   finish.resolve();
   await completed.promise;
+  await f.host.shutdown();
+});
+
+test('the real Workspace writer refuses its own filename without admitting or notifying', async () => {
+  const f = await openFixture();
+  const client = await f.open({ key: 'workspace.json', create: true });
+  const seen = [];
+  client.onRouteAdmitted(route => seen.push(route));
+  await client.lease.save();
+  assert.ok(client.lease.stored);
+  await assert.rejects(f.services.saveArrangement(f.host.snapshot), /acknowledged native binding/);
+  assert.equal(client.route, undefined);
+  assert.deepEqual(f.cabinet.workspace.routes, []);
+  assert.deepEqual(seen, []);
+  client.release(true);
   await f.host.shutdown();
 });
