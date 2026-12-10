@@ -1,0 +1,106 @@
+(node:58957) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:58958) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Landucci footnote preserves its two Trait Claim targets, extents and detached source metadata
+not ok 1 - Landucci footnote preserves its two Trait Claim targets, extents and detached source metadata
+  ---
+  duration_ms: 36.738458
+  location: '/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/test/emergence-trait.test.mjs:33:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Unqualified or retired Property codex/trait-reference
+    + actual - expected
+    
+    + 'protected'
+    - 'editable'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'editable'
+  actual: 'protected'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/test/emergence-trait.test.mjs:36:10)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: a malformed portable Trait target stays protected while a well-formed unknown identity survives
+not ok 2 - a malformed portable Trait target stays protected while a well-formed unknown identity survives
+  ---
+  duration_ms: 8.469125
+  location: '/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/test/emergence-trait.test.mjs:65:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Unqualified or retired Property codex/trait-reference
+    + actual - expected
+    
+    + 'protected'
+    - 'editable'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'editable'
+  actual: 'protected'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/test/emergence-trait.test.mjs:72:10)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: overlapping Trait edits, replay and cold Save retain durable identities with no Knowledge provider
+not ok 3 - overlapping Trait edits, replay and cold Save retain durable identities with no Knowledge provider
+  ---
+  duration_ms: 5.956375
+  location: '/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/test/emergence-trait.test.mjs:87:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Unqualified or retired Property codex/trait-reference
+    + actual - expected
+    
+    + 'protected'
+    - 'editable'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'editable'
+  actual: 'protected'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/test/emergence-trait.test.mjs:99:10)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: an independent Trait inspector resolves only the exact attribution and retains unavailable targets
+not ok 4 - an independent Trait inspector resolves only the exact attribution and retains unavailable targets
+  ---
+  duration_ms: 9.678292
+  location: '/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/test/emergence-trait.test.mjs:147:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'undefined'
+    - 'function'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'function'
+  actual: 'undefined'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/test/emergence-trait.test.mjs:168:10)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 0
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 554.1275

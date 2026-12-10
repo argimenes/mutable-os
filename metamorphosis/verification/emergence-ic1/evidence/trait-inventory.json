@@ -1,0 +1,39 @@
+{
+  "distinct_authored_annotation_ids": 1249,
+  "distinct_lowercase_non_nil_GUID_targets": 983,
+  "distinct_nonempty_labels_on_multiple_referenced_claims": 139,
+  "distinct_source_file_digests": 608,
+  "frozen_inventory": "metamorphosis/verification/emergence-ia/census/files.jsonl.gz",
+  "graph_file_sha256": {
+    "agents": "4c83e5d495a66b8bb2eb5a437e8953ed20ee8f8df70a245a77f18bcde98838aa",
+    "claims": "36ddccc275c74b28f573dbfe23103abe12ff9d951bc5a7bcc360759701a48949",
+    "concepts": "8aa00573e4b62c2bb2dff46c711f4cf28e3f0bdee0a931a35d31c6b56894ded1"
+  },
+  "matched_claim_role_and_deleted": {
+    "('Trait', False)": 983
+  },
+  "metadata_shapes": {
+    "[]": 1866,
+    "{\"offsetY\": 0}": 147,
+    "{\"offsetY\": 2}": 10,
+    "{\"offsetY\": 4}": 8,
+    "{}": 205
+  },
+  "paths_with_traits_by_format": {
+    "nested DTO": 328,
+    "portable": 282
+  },
+  "point_flags_zeroPoint_isZeroWidth": {
+    "(False, None)": 1866,
+    "(None, None)": 370
+  },
+  "referents_matched_by_exact_GUID": {
+    "agents": 0,
+    "claims": 983,
+    "concepts": 0
+  },
+  "trait_annotations_by_format": {
+    "nested DTO": 1369,
+    "portable": 867
+  }
+}
