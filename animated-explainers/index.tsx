@@ -1,3 +1,7 @@
+/** Studio catalogue. Each composition registers its own deterministic frame clock.
+ * Glossary: qualification checks a deliverable against its stated requirements.
+ * ../metamorphosis/ontology/glossary.md#term-qualification
+ */
 import React from 'react';
 import {Composition, registerRoot} from 'remotion';
 import {StandoffProperties} from './episodes/001-standoff-properties/scene';
@@ -35,6 +39,9 @@ import mutability from './episodes/014-mutability/metadata.json';
 
 import {SpeculativeInstruments} from './episodes/016-speculative-instruments/scene';
 import instruments from './episodes/016-speculative-instruments/metadata.json';
+
+import {Semantica, durationInFrames as semanticaFrames} from './episodes/017-semantica/scene';
+import semantica from './episodes/017-semantica/metadata.json';
 
 function MutableConcepts() {
   return <>
@@ -83,6 +90,8 @@ function MutableConcepts() {
       durationInFrames={shape.durationSeconds * shape.fps} />
     <Composition id={instruments.id} component={SpeculativeInstruments} width={instruments.width} height={instruments.height} fps={instruments.fps}
       durationInFrames={instruments.durationSeconds * instruments.fps} />
+    <Composition id={semantica.id} component={Semantica} width={semantica.width} height={semantica.height}
+      fps={semantica.fps} durationInFrames={semanticaFrames} />
   </>;
 }
 

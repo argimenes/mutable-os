@@ -1,0 +1,16 @@
+{
+  "id": "017-semantica",
+  "number": "017",
+  "volume": "IV — From Text to Intelligence",
+  "title": "What if code could remember why?",
+  "subtitle": "Semantica",
+  "width": 1080,
+  "height": 1080,
+  "fps": 30,
+  "glossary": {
+    "retirementDisposition": {
+      "meaning": "The private caller's choice of how retirement treats route membership.",
+      "reference": "../../../metamorphosis/ontology/glossary.md#concept-retirement-disposition"
+    }
+  }
+}

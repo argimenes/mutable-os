@@ -201,3 +201,13 @@ One drawing notebook moves from a vertical sequence into facing pages. Follow th
 A reader folds two passages together, opens the evidence around Aristotle, and brings five live sources alongside an essay. At 02:38 three reading notes come into alignment. Select `016-speculative-instruments` in Studio for the 3:30 narrated film.
 
 [Narrated film](renders/016-speculative-instruments.mp4) · [Review package](renders/016-speculative-instruments.zip) · [Scene sheet](renders/016-stages.png) · [Timed script](episodes/016-speculative-instruments/script.md) · [Production notes](episodes/016-speculative-instruments/production.md)
+
+### Concept 017 · What if code could remember why?
+
+One failed acquisition gives a Boolean argument a name. Follow the obligation that protects the next occupant through the guard, its test and three revisions of the architectural catalogue. Open `017-semantica` in Studio for the 90-second film.
+
+[Narrated film](renders/017-semantica.mp4) · [Captions](renders/017-semantica.srt) · [Title card](renders/017-title.png) · [Script](episodes/017-semantica/script.md) · [Production and sources](episodes/017-semantica/production.md)
+
+## Glossary
+
+A [witness](../metamorphosis/ontology/glossary.md#term-witness) is an observation with a stated scope. Concept 017 shows one such witness in its folded-corner test record.

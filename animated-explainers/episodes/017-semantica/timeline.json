@@ -1,0 +1,150 @@
+[
+  {
+    "start": 0,
+    "frames": 240,
+    "cues": [
+      {
+        "text": "We can read what software does.",
+        "start": 0.75,
+        "end": 2.56333
+      },
+      {
+        "text": "But where does it remember why it was built that way?",
+        "start": 3.28333,
+        "end": 5.694
+      }
+    ]
+  },
+  {
+    "start": 8.0,
+    "frames": 390,
+    "cues": [
+      {
+        "text": "Imagine giving that knowledge an identity.",
+        "start": 8.5,
+        "end": 10.88933
+      },
+      {
+        "text": "A responsibility. An authority. A guarantee.",
+        "start": 11.60933,
+        "end": 14.33612
+      },
+      {
+        "text": "Each can be named, linked to code, and examined independently.",
+        "start": 15.05612,
+        "end": 18.51212
+      }
+    ]
+  },
+  {
+    "start": 21.0,
+    "frames": 390,
+    "cues": [
+      {
+        "text": "Now describe a change in architectural terms:",
+        "start": 21.42,
+        "end": 24.12846
+      },
+      {
+        "text": "replace an ambiguous Boolean with explicit retirement choices.",
+        "start": 24.28846,
+        "end": 27.78712
+      },
+      {
+        "text": "Preserve the guarantees that protect existing work.",
+        "start": 28.50713,
+        "end": 31.30179
+      }
+    ]
+  },
+  {
+    "start": 34.0,
+    "frames": 420,
+    "cues": [
+      {
+        "text": "An AI coding agent realises the change in ordinary source code.",
+        "start": 34.35,
+        "end": 38.53133
+      },
+      {
+        "text": "Tests check the obligations.",
+        "start": 39.25133,
+        "end": 40.958
+      },
+      {
+        "text": "An obsolete acquisition must never remove its successor's reservation.",
+        "start": 41.678,
+        "end": 45.79533
+      }
+    ]
+  },
+  {
+    "start": 48.0,
+    "frames": 390,
+    "cues": [
+      {
+        "text": "The same approach can guide new features, or improve the organisation of existing ones.",
+        "start": 48.45,
+        "end": 53.442
+      },
+      {
+        "text": "Keep what must work together;",
+        "start": 54.162,
+        "end": 55.84733
+      },
+      {
+        "text": "separate what has no reason to remain together.",
+        "start": 56.00733,
+        "end": 58.482
+      }
+    ]
+  },
+  {
+    "start": 61.0,
+    "frames": 390,
+    "cues": [
+      {
+        "text": "Every change can leave behind more than code.",
+        "start": 61.45,
+        "end": 64.07246
+      },
+      {
+        "text": "It can enrich a versioned knowledge base of concepts, relationships, obligations and evidence.",
+        "start": 64.79246,
+        "end": 70.01913
+      }
+    ]
+  },
+  {
+    "start": 74.0,
+    "frames": 300,
+    "cues": [
+      {
+        "text": "Semantica is an experiment in programming against architecture,",
+        "start": 74.45,
+        "end": 78.034
+      },
+      {
+        "text": "rather than against a particular implementation language.",
+        "start": 78.194,
+        "end": 81.24467
+      }
+    ]
+  },
+  {
+    "start": 84.0,
+    "frames": 180,
+    "cues": [
+      {
+        "text": "Software that evolves.",
+        "start": 84.55,
+        "end": 86.086
+      },
+      {
+        "text": "Engineering knowledge that endures.",
+        "start": 86.5095,
+        "end": 88.57646
+      }
+    ]
+  }
+]
