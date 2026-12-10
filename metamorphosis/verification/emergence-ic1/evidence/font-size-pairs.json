@@ -1,0 +1,116 @@
+{
+  "standoffSizePaths": 266,
+  "sameBlockPairs": 258,
+  "coincidentSourceIdPairs": 186,
+  "distinctSourceIdPairs": 72,
+  "rows": [
+    {
+      "identity": "same ID",
+      "extent": "whole text",
+      "standoffValue": "0.8em",
+      "blockValue": "0.8em",
+      "paths": 186,
+      "example": {
+        "path": "vaults/imported/documents/luca-landucci_diary/1507-02-08-[9353314c].ink",
+        "blockId": "cc21fa42-f316-4427-8ddb-b6a32a1d42ff",
+        "standoffId": "be49606c-67ea-4263-85df-331bc2410f10",
+        "blockPropertyId": "be49606c-67ea-4263-85df-331bc2410f10",
+        "inclusiveExtent": [
+          0,
+          11
+        ],
+        "blockScalars": 12
+      }
+    },
+    {
+      "identity": "different IDs",
+      "extent": "all but final carriage return",
+      "standoffValue": "0.8em",
+      "blockValue": "0.8em",
+      "paths": 70,
+      "example": {
+        "path": "data/michelangelo-letters/1506-12-19-[97da187e].json",
+        "blockId": "68f958d7-f7ea-4ef1-b39c-53a1696562d1",
+        "standoffId": "bdaaa6e0-b518-48aa-998e-9ebf090b7da0",
+        "blockPropertyId": "ca034ecc-bd63-4da4-8137-0a1f545d2e14",
+        "inclusiveExtent": [
+          0,
+          21
+        ],
+        "blockScalars": 23
+      }
+    },
+    {
+      "identity": "no whole-Block size",
+      "extent": "partial",
+      "standoffValue": "0.8em",
+      "blockValue": null,
+      "paths": 4,
+      "example": {
+        "path": "vaults/imported/documents/michelangelo-letters/1508-08-to-lodovico-di-buonarrota-simoni-[1e1efdda].ink",
+        "blockId": "e40928a9-03b1-4006-8b1f-1776fa0ce67e",
+        "standoffId": "c5d9e26a-d0c1-4bb8-b987-2de92495f22e",
+        "blockPropertyId": null,
+        "inclusiveExtent": [
+          1,
+          8
+        ],
+        "blockScalars": 9
+      }
+    },
+    {
+      "identity": "no whole-Block size",
+      "extent": "partial",
+      "standoffValue": null,
+      "blockValue": null,
+      "paths": 2,
+      "example": {
+        "path": "vaults/imported/documents/luca-landucci_diary/1541-08-01-[7134c575].ink",
+        "blockId": "29d4016d-58be-443b-807e-326be1bf9779",
+        "standoffId": "16e6cd39-9a91-45ad-9e9d-528c61f5d09d",
+        "blockPropertyId": null,
+        "inclusiveExtent": [
+          54,
+          81
+        ],
+        "blockScalars": 82
+      }
+    },
+    {
+      "identity": "different IDs",
+      "extent": "all but final carriage return",
+      "standoffValue": "2em",
+      "blockValue": "2em",
+      "paths": 2,
+      "example": {
+        "path": "vaults/imported/documents/luca-landucci_diary/frontispiece-[fd5f6e1d].ink",
+        "blockId": "e19bf73e-e356-4c9d-a349-b344df457112",
+        "standoffId": "3b230d2a-293b-4935-a58a-bb237727824d",
+        "blockPropertyId": "7277bb31-793f-44cd-8eef-93a24f0c9c71",
+        "inclusiveExtent": [
+          0,
+          17
+        ],
+        "blockScalars": 19
+      }
+    },
+    {
+      "identity": "no whole-Block size",
+      "extent": "partial",
+      "standoffValue": "2em",
+      "blockValue": null,
+      "paths": 2,
+      "example": {
+        "path": "vaults/imported/documents/luca-landucci_diary/translators-preface-[8576831b].ink",
+        "blockId": "076cbac3-cbbc-4fe5-aac1-b8e965ba57f7",
+        "standoffId": "42b3e0d4-5f32-4525-9799-612131979846",
+        "blockPropertyId": null,
+        "inclusiveExtent": [
+          0,
+          19
+        ],
+        "blockScalars": 22
+      }
+    }
+  ]
+}
