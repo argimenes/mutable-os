@@ -31,6 +31,23 @@ Do not sacrifice expressivity merely to achieve simplicity.
 
 Do not confuse a small apparent core with a genuinely economical architecture.
 
+## Earned Generality
+
+Every addition to the foundational core must earn its place. The public SDK is the primary means of building Mutable and the proving ground for its abstractions. Begin each substantive Block, Property, instrument, Application, representation or behaviour by trying existing public contracts. First-party and independent authors share these boundaries.
+
+| What the investigation establishes | Construction decision |
+|---|---|
+| The SDK expresses the requirement | Build the extension through registration, composition or specialisation. |
+| The SDK expresses it awkwardly | Improve examples, composition or justified ergonomics. |
+| Foundational behaviour exists, but the SDK cannot express it | Consider the smallest coherent public contract. |
+| The capability is absent from the foundation | Investigate a feature-independent capability and submit its admission case. |
+
+A change author proposing foundational work identifies the genuine requirement, contracts tried, and where composition, specialisation, registration and independent implementation fall short. Explain why the missing capability belongs in the core, who owns its state, its lifecycle, failure and preservation duties, costs on unrelated operations, and the smallest implementation and public surfaces. Show how an independent extension could consume it. Qualify a genuine second consumer where practicable. The architect reviews significant SDK and core expansions before construction.
+
+Keep feature names and policy in their owning extensions. Use declared dependencies and public contracts. Preserve identity, lifetime, canonical authority and ordinary typing locality. Architectural recurrence alone provides no justification for generic machinery. Evidence of unreasonable extension contortions belongs in the admission case. Record what changed in the extension, SDK and core and how each cost was qualified. Repairing an existing foundational defect can proceed against the established obligation.
+
+Architectural placement is judged in review. Qualify the behaviour of an admitted capability at its real caller. The normative register records these duties and the decision register identifies their authority. [Scoped assertions](../semantica/assertions.xml) · [Architectural decision](../decisions/register.md) · [Initial extension cost ledger](../verification/emergence-ib-final/emergence-ic.md)
+
 ### 3. Scope of the review
 
 Review the entire Metamorphosis architectural knowledge base, including:
@@ -699,6 +716,8 @@ The governing criterion is:
 **The power of Mutable should grow substantially faster than the complexity of its foundational machinery.**
 
 ## Glossary
+
+- [Earned Generality](../ontology/glossary.md#concept-earned-generality) — the architectural burden of proof for expanding foundational machinery.
 
 - [Nexus](../ontology/glossary.md#term-nexus) — An operation whose simplicity, correctness or cost disproportionately affects surrounding code.
 - [Mutable](../ontology/glossary.md#term-mutable) — The authoring environment and SDK investigated by Project Metamorphosis.

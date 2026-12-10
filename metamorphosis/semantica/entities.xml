@@ -92,4 +92,24 @@
   <contract id="ObserveEditionInkEmphasis" definition="A drawing receives the current Boolean emphasis for one edition-local Property within its drawing and mount lifetimes. Each enrolment owns an independent revoker.">
     <policy replay="current level at registration" delivery="synchronous at join and refresh" cardinality="one initial sample, then once per eligible registration per affected Property refresh" />
   </contract>
+  <principle id="EarnedGenerality" definition="Foundational machinery expands only when a genuine requirement demonstrates an architectural capability that cannot adequately be realised through existing extension contracts.">
+    <requires>Investigate construction through the existing public SDK before proposing additional foundational machinery.</requires>
+    <requires>Justify new foundational capabilities independently of the particular features that motivate them.</requires>
+    <requires>Preserve existing authority boundaries, extension independence and computational locality.</requires>
+    <requires>Qualify new capabilities against their intended meaning, including independent consumption where practicable.</requires>
+  </principle>
+  <principle id="ExtensionFirstConstruction" definition="Construct product functionality through declared extension contracts, composition and specialisation before introducing foundational machinery." />
+  <participant id="ChangeAuthor" definition="The participant responsible for proposing and realising an engineering change." />
+  <participant id="ArchitecturalReviewer" definition="The participant responsible for adjudicating changes to architectural meaning and foundational responsibilities." />
+  <operation id="ExtensionConstruction" definition="Realisation of a functional requirement through declared public extension capabilities." />
+  <operation id="FoundationalCapabilityAdmission" definition="Architectural adjudication of whether a proposed capability belongs in foundational machinery." />
+  <invariant id="CommittedOutcomeIntegrity" definition="Once an authority installs an admitted mutation, failure of a downstream observer or its diagnostic cannot change the caller-visible outcome of that mutation." />
+  <participant id="SessionKnowledgeService" definition="Desktop-scoped owner of in-memory scholarly records, their mutations and reader notifications." />
+  <operation id="KnowledgeRecordWrite" definition="Validate a create or patch, install the session record, publish its family and ID, and return the detached installed version to the caller." />
+  <event id="KnowledgeRecordCommitted" definition="One accepted create or patch in this provider. The historical notice contains the record family and stable ID. A query may subsequently see a newer version." />
+  <lifecycle id="KnowledgeReaderLifetime" definition="One interest on one session provider. A supplied consumer lifetime ends eligibility on abort. A direct caller without an owner signal explicitly withdraws its registration." />
+  <contract id="ObserveKnowledgeCommit" definition="A registration in one session receives the family and stable ID after each committed write while this interest and its owner remain eligible.">
+    <policy replay="none" delivery="synchronous entry after installation, nested writes publish on their own stack" cardinality="once per eligible registration per committed write" />
+  </contract>
+  <contract id="ConditionalFileBinding" definition="One name in a pinned storage namespace and its last acknowledged token. It serialises explicit replacements and reconciles uncertain installation against the captured bytes." />
 </entities>

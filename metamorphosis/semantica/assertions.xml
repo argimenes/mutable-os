@@ -156,6 +156,7 @@
     <ensures>Do not await observers or let their synchronous throws or returned asynchronous failures reject or roll back admission, Save or publication. Contain failures through an appropriate diagnostic boundary; one failed observer must not suppress another still-eligible observer.</ensures>
     <ensures>Cancellation or retirement by one observer suppresses subsequent ineligible invocation. Reentrant public operations remain subject to normal authority and lifetime checks.</ensures>
     <ensures>No notification work on ordinary editing, no polling, new inventory scans, file operations, implicit persistence, presentation, activation or contextual selection. No dispatch scheduled without eligible subscribers.</ensures>
+    <ensures>A throwing diagnostic or its rejected asynchronous result cannot interrupt peer delivery, cleanup or admission, including when reporting an observer rejection.</ensures>
   </assertion>
   <assertion id="CohesiveResponsibilityPlacement" concerns="concept:SemanticCohesion" bearer="concept:ResourceService" modality="requirement" origin="revisions/resource-service-cohesion.xml#CohesiveResponsibilityPlacement">
     <scope>Resource acquisition and admission observation, including their cooperating lifecycle and persistence boundaries.</scope>
@@ -204,5 +205,47 @@
     <when>Interest changes, a drawing retires or an unrelated edit takes place.</when>
     <ensures>Only the Boolean crosses the observer boundary. The caller may use its existing presentation authority. Preserve keyed SVG, native scrolling, CSS animation, shared geometry, canonical mutation and manual save ownership.</ensures>
     <ensures>Bound dispatch by the affected Property groups, their participants and the edition-local requests used to resolve the level. An individual release visits its own registration. Ordinary edits incur no new subscription sweeps, layout reads, indexing, persistence or document-wide work.</ensures>
+  </assertion>
+  <assertion id="SDKFirstConstruction" concerns="concept:EarnedGenerality concept:ExtensionFirstConstruction" bearer="concept:ChangeAuthor" modality="requirement" origin="constitution/extension-first-directive.md">
+    <scope>Introduction or substantive expansion of product functionality, including first-party extensions.</scope>
+    <when>A functional requirement calls for a new representation, behaviour, interaction or semantic capability.</when>
+    <ensures>Investigate the existing public SDK before proposing additional foundational machinery.</ensures>
+    <ensures>Where existing contracts adequately satisfy the requirement, realise it through those contracts without introducing feature-specific knowledge into the core.</ensures>
+    <exception>Correcting an existing foundational defect does not require demonstrating a new functional capability.</exception>
+  </assertion>
+  <assertion id="FoundationalAdditionJustification" concerns="concept:EarnedGenerality concept:FoundationalCapabilityAdmission" bearer="concept:ChangeAuthor concept:ArchitecturalReviewer" modality="requirement" origin="constitution/extension-first-directive.md">
+    <scope>Proposed expansion of foundational responsibilities or capabilities.</scope>
+    <when>Existing public contracts and foundational capabilities are claimed to be insufficient.</when>
+    <ensures>Identify the requirement, investigated alternatives, missing capability and justification for foundational placement before authorising construction.</ensures>
+    <ensures>Distinguish a missing public contract from a missing foundational capability.</ensures>
+    <ensures>The admitted capability has a coherent authority, explicit obligations and a feature-independent meaning.</ensures>
+    <ensures>Preserve unrelated guarantees and qualify the capability through discriminating behavioural witnesses, including independent consumption where practicable.</ensures>
+  </assertion>
+  <assertion id="ExtensionCostAccountability" concerns="concept:EarnedGenerality concept:ComputationalCoherence" bearer="concept:ChangeAuthor" modality="requirement" origin="constitution/extension-first-directive.md">
+    <scope>Substantive extensions and their effects upon shared infrastructure.</scope>
+    <when>An extension is submitted for architectural review.</when>
+    <ensures>Identify whether delivery required extension changes, SDK changes or foundational changes, and justify the latter two.</ensures>
+    <ensures>Establish that specialist functionality does not impose unjustified computational work on unrelated consumers or ordinary foundational operations.</ensures>
+  </assertion>
+  <assertion id="KnowledgeWriteOutcome" concerns="concept:CommittedOutcomeIntegrity concept:KnowledgeRecordWrite" bearer="concept:SessionKnowledgeService" modality="requirement" origin="revisions/emergence-ib-final.xml#KnowledgeWriteOutcome">
+    <scope>One requested write to a session Knowledge table, including a write made by an observer.</scope>
+    <when>The provider admits or refuses a create or patch.</when>
+    <ensures>Refusal installs nothing and publishes nothing. An installed mutation returns its own detached receipt, even if another admitted write supersedes it before return. A receiver or diagnostic failure cannot report a committed write as refused.</ensures>
+  </assertion>
+  <assertion id="KnowledgeObserverEligibility" concerns="concept:ObserveKnowledgeCommit concept:KnowledgeReaderLifetime" bearer="concept:SessionKnowledgeService" modality="requirement" origin="revisions/emergence-ib-final.xml#KnowledgeObserverEligibility">
+    <scope>One registration in a captured cohort for one installed Knowledge record.</scope>
+    <when>A commit is published, an observer enters, fails, is withdrawn or its owner expires.</when>
+    <ensures>Initial registration has no replay. Admit repeated registrations of one function independently. Recheck membership and owner at each entry. Withdrawal is idempotent, a replacement inherits no old interest, and abort before entry suppresses delivery including during abort cleanup. A late join may enter a nested or later publication.</ensures>
+    <ensures>Deliver only record family and ID. A synchronous throw or observed asynchronous rejection retires the failed registration before reporting the failure. Contain diagnostic failures. Asynchronous completion is never awaited by the writer. Previously entered work may finish.</ensures>
+  </assertion>
+  <assertion id="ConditionalReplacementAcknowledgement" concerns="concept:ConditionalFileBinding concept:CommittedOutcomeIntegrity" bearer="concept:ConditionalFileBinding" modality="requirement" origin="revisions/emergence-ib-final.xml#ConditionalReplacementAcknowledgement">
+    <scope>A conditional replacement of a Document or arrangement in the Desktop transport and its bound file. Storage acknowledgement and in-memory membership have separate authorities.</scope>
+    <when>The caller supplies captured bytes for an explicit replacement and the host may have installed them.</when>
+    <ensures>Accept a complete provider receipt or verify exact captured bytes at the pinned filename. An ambiguous response cannot establish failure or advance the checkpoint. Preserve conflicts and keep an unresolved replacement available for a later explicit retry.</ensures>
+  </assertion>
+  <assertion id="DirtyLastOwnerClose" concerns="concept:HostAbandonment concept:ApplicationSovereignty" bearer="concept:ApplicationHost" modality="requirement" origin="revisions/emergence-ib-final.xml#DirtyLastOwnerClose">
+    <scope>Approved explicit Application group close with dirty Document participation shared across Flint instances.</scope>
+    <when>The host awaits close decisions and surviving participation may change before retirement.</when>
+    <ensures>Retire the group only while the consent and surviving participation on which its dirty Document decisions depended remain valid. Withdrawal of the last other participant cannot silently authorise discarding edits.</ensures>
   </assertion>
 </assertions>

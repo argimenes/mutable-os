@@ -22,7 +22,11 @@
     </concept>
     <concept id="ObserveKnowledgeCommit" kind="contract" conforms="concept:LifetimeScopedObservation"
              providedBy="concept:SessionKnowledgeService" observes="concept:KnowledgeRecordCommitted" lifetime="concept:KnowledgeReaderLifetime">
+      <definition>A registration in one session receives the family and stable ID after each committed write while this interest and its owner remain eligible.</definition>
       <policy replay="none" delivery="synchronous entry after installation, nested writes publish on their own stack" cardinality="once per eligible registration per committed write"/>
+    </concept>
+    <concept id="ConditionalFileBinding" kind="contract">
+      <definition>One name in a pinned storage namespace and its last acknowledged token. It serialises explicit replacements and reconciles uncertain installation against the captured bytes.</definition>
     </concept>
   </introduce>
   <assertion id="KnowledgeWriteOutcome" concerns="concept:CommittedOutcomeIntegrity concept:KnowledgeRecordWrite" bearer="concept:SessionKnowledgeService" modality="requirement">
@@ -36,6 +40,16 @@
     <ensures>Initial registration has no replay. Admit repeated registrations of one function independently. Recheck membership and owner at each entry. Withdrawal is idempotent, a replacement inherits no old interest, and abort before entry suppresses delivery including during abort cleanup. A late join may enter a nested or later publication.</ensures>
     <ensures>Deliver only record family and ID. A synchronous throw or observed asynchronous rejection retires the failed registration before reporting the failure. Contain diagnostic failures. Asynchronous completion is never awaited by the writer. Previously entered work may finish.</ensures>
   </assertion>
+  <assertion id="ConditionalReplacementAcknowledgement" concerns="concept:ConditionalFileBinding concept:CommittedOutcomeIntegrity" bearer="concept:ConditionalFileBinding" modality="requirement">
+    <scope>A conditional replacement of a Document or arrangement in the Desktop transport and its bound file. Storage acknowledgement and in-memory membership have separate authorities.</scope>
+    <when>The caller supplies captured bytes for an explicit replacement and the host may have installed them.</when>
+    <ensures>Accept a complete provider receipt or verify exact captured bytes at the pinned filename. An ambiguous response cannot establish failure or advance the checkpoint. Preserve conflicts and keep an unresolved replacement available for a later explicit retry.</ensures>
+  </assertion>
+  <assertion id="DirtyLastOwnerClose" concerns="concept:HostAbandonment concept:ApplicationSovereignty" bearer="concept:ApplicationHost" modality="requirement">
+    <scope>Approved explicit Application group close with dirty Document participation shared across Flint instances.</scope>
+    <when>The host awaits close decisions and surviving participation may change before retirement.</when>
+    <ensures>Retire the group only while the consent and surviving participation on which its dirty Document decisions depended remain valid. Withdrawal of the last other participant cannot silently authorise discarding edits.</ensures>
+  </assertion>
   <amend ref="assertion:AdmissionDeliveryIsolation">
     <requires>A throwing diagnostic or its rejected asynchronous result cannot interrupt peer delivery, cleanup or admission, including when reporting an observer rejection.</requires>
   </amend>
@@ -44,6 +58,8 @@
     <scenario id="KnowledgeReceipts">Use the public provider and Cardex Apply changes. Distinguish refusal, installed receipt, reentrant overwrite, throwing observer, throwing diagnostic and asynchronous rejection. Query independently and count identities.</scenario>
     <scenario id="KnowledgeLifetimes">Exercise duplicate callback, stale revoker, withdrawal and replacement during a captured cohort, owner abort before its cleanup listener, late join in a nested write, delayed observer rejection and reactivation.</scenario>
     <scenario id="RouteDiagnostics">Replay the historical diagnostic counterexample. Exercise both synchronous throws and asynchronous observer rejection through real service Save and preserve headless and activation witnesses.</scenario>
+    <scenario id="AmbiguousReplacement">Interrupt a real successful response after installation. Independently compare bytes on disk, captured edits, conflict and retry for the Document and layout binding.</scenario>
+    <scenario id="LastDirtyOwner">Close one Flint while its peer releases the last other interest in the same dirty Document. Recheck consent before retirement. Preserve both explicit discard and cancellation paths.</scenario>
     <scenario id="Preservation">Run the complete package, external contract checks and real Chrome journeys. Compare fixed target work with increasing unrelated data and run paired historical Flint specimens.</scenario>
   </qualify>
 </revision>

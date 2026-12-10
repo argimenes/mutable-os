@@ -1,5 +1,8 @@
 # Working in Metamorphosis
 
+Apply [Semantica TDD](constitution/semantica.md#development-lifecycle) by default for substantive changes. Derive discriminating tests from scoped meaning before translation. Keep prior contradictory evidence at its tested revision. Follow [Earned Generality](constitution/extension-first-directive.md#earned-generality) when proposing feature work or foundational admission.
+
+
 Read the [mandate](constitution/foundational-directive.md), [Phase II directive](constitution/phase-ii-directive.md), [Phase III directive](constitution/phase-iii-directive.md), [Phase IV directive](constitution/phase-iv-directive.md), [engineering requirements](constitution/engineering-requirements.md) and [decisions](decisions/register.md) before extending this workspace. Keep architectural work here. The human architect approved Phase III and the Folio investigation. The [Phase V directive](constitution/phase-v-directive.md) authorises the core editor investigation. Phase V concludes at human review. Preserve historical reports as dated evidence.
 
 - The roadmap directive records I1 (including I1-C/D) as complete. Apply [Development Through Architectural Leverage and bilateral contract qualification](constitution/architectural-leverage.md) when selecting and qualifying subsequent work. The [I2 brief](specifications/chrysalis-i/i2-brief.md) was approved for construction on 8 December 2026. The reviewed I2 implementation is the authorised baseline for I3. The I3 directive authorises the Block Topology Laboratory and its capability qualification. [I3 delivery](chrysalis-i/I3.md)

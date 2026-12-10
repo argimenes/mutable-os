@@ -798,6 +798,7 @@ These identifiers resolve the short definitions beside the code. The component n
 | Term | Meaning in this implementation |
 |---|---|
 | <a id="term-scry"></a>Scry | The panel that searches entities and publication text from a captured selection and binds selected mentions. |
+| <a id="concept-earned-generality"></a>Earned Generality | Admission of foundational machinery requires a genuine capability gap beyond the existing extension contracts. [Constitutional directive](../constitution/extension-first-directive.md#earned-generality) |
 | <a id="term-sdk"></a>SDK | Public contracts shared by the runtime and independent providers. |
 | <a id="term-segment"></a>Segment | One identified extent of a Standoff Property in a particular Text Block. It is a range or an intentional point in Block-local scalar gaps. A Property ID identifies the annotation across its segments. |
 | <a id="term-sequence"></a>Sequence | A text representation with the same scalar-gap edit and lookup operations as its peers. |

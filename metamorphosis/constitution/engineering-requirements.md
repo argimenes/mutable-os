@@ -2,7 +2,9 @@
 
 Application hosting must satisfy the [Application Sovereignty principle](application-sovereignty.md) and its extension, contraction and lifecycle gates.
 
-Use the [Semantica development lifecycle and definition of done](semantica.md) for substantive changes to Mutable architecture. Apply the engineering requirements below when the affected path exercises them.
+Use the [Semantica development lifecycle and definition of done](semantica.md) for substantive changes to Mutable architecture. Specify scoped outcomes and preservation duties, derive tests before implementation, qualify against adverse cases and enrich the registers. For new features, investigate the public SDK first. Include extension, SDK and core costs in the submission and obtain architectural approval for significant expansion. [Earned Generality](extension-first-directive.md#earned-generality)
+
+Apply the engineering requirements below when the affected path exercises them.
 
 1. **Typing.** Show text immediately and preserve caret direction, selection, composition and history. Gate optional work on the records and fields that actually changed. A mention moving with its text need not rebuild the backlink inventory.
 2. **Commit.** Validate committed edits and structural dependencies, maintain Undo/Redo, publish a coherent change and mark the affected Document dirty. Keep provisional characters and mode switches local. Document the invariant behind any broader validation.
