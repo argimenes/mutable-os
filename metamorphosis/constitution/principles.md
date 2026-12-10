@@ -35,6 +35,14 @@ Extension-first construction, Application and Block Sovereignty, platform indepe
 
 The original mandate, Phase II records and new review witnesses give the reasoning behind these commitments. Implementation choices and unresolved policies remain in the decision register. [Mandate](foundational-directive.md) · [Design Intent Records](design-intents.md) · [Decisions](../decisions/register.md)
 
+### Cohesion and variability
+
+**Semantic Cohesion.** Place responsibilities together when they share authority, mutable state, a lifetime, an invariant or a transition that must complete coherently. Identify which decisions a coordinator owns and which it delegates. When a module grows, or a function gains dependencies or broad captures, trace the independent clusters of state and behaviour before adding to it or splitting it. Lines of code can prompt that examination. The reason to extract is an independently explainable responsibility that can operate with narrower authority.
+
+**Justified Variability.** Identify the product or architectural requirement and caller for every supported behavioural mode, including switches, alternative paths and extension points. A temporary mode needs a purpose and an observable retirement condition. An independently supplied SDK provider can legitimately offer a different capability. Each additional mode inside Mutable's own provider needs its own justification.
+
+Translation III illustrates both duties alongside Nexus-Oriented Engineering. The Resource Service makes the canonical admission decision once. The observer owns cancellable registrations and deferred delivery and can ask whether a registration is still eligible. It needs no power to admit a Route. Flint can handle an older provider that lacks observation, while the native provider exposes the capability consistently. A reviewer can trace each decision to its owner and each variation to a real consumer. [Translation III](../semantica/RESOURCE_SERVICE_COHESION.md) · [Nexus-Oriented Engineering](nexus-oriented-engineering.md)
+
 ### Nexus-Oriented Engineering in the editor
 
 Property containment is a nexus point. A caller can ask whether a Cell lies between two endpoints using three current indexes. The splice that changes Cell order owns the work of repairing endpoint references and updating displaced indexes. Once it publishes the revision, a reader can trust those values. [The architect’s coding praxis](nexus-oriented-engineering.md) · [Containment contract](../specifications/core-editor.md#containment)

@@ -1,5 +1,7 @@
 # Architectural decision register
 
+**10 December 2026 · Semantica adopted for substantive Mutable engineering.** The human architect accepted Translations I–III at the `semantica-v0.2` milestone (`c7b4f077`) and ratified Semantic Cohesion and Justified Variability alongside the existing nexus discipline. This decision adopts a working method at the demonstrated scope. The controlled reader trial retains its recorded negative discovery result. [Standing method](../constitution/semantica.md) · [Engineering principles](../constitution/principles.md#cohesion-and-variability) · [Reader trial](../semantica/SEMANTICA_II_TRIAL_01.md)
+
 **10 December 2026 · I-B architectural correction.** Reserve the I2 Application registry for resource presentations. Use a separate host to instantiate Applications with optional surfaces and zero or more resources. Generic recovery reconciles canonical route references without interpreting the owning provider’s state. The human architect owns milestone acceptance. [Root cause](../verification/application-sovereignty/investigation.md) · [Contract](../specifications/desktop-runtime.md)
 
 **Review authority** · Human architect, Phase II directive §§5–8, 10–12 and 20, received 6 December 2026. Phase I archaeology is approved subject to those refinements. Approval applies to the statements below. Draft diagrams, witnesses and candidate protocols have their own maturity. [Decision source](../constitution/phase-ii-directive.md) · [Design intents](../constitution/design-intents.md)

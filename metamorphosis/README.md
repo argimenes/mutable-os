@@ -30,6 +30,7 @@ Follow an editing selection into Scry and back, a Document between Flint and Scr
 
 | Start here | Review purpose |
 |---|---|
+| [Developing Mutable with Semantica](constitution/semantica.md) | Find the governing lifecycle, decide how much specification a change needs and trace its obligations to evidence |
 | [Desktop and Window contracts](specifications/desktop-runtime.md), [interaction workflows](atlas/interaction-workflows.md) and [UX anatomy](atlas/desktop-anatomy.md) | Trace a user action through ownership, source evidence and failure recovery |
 | [Knowledge Atlas](atlas/knowledge/INDEX.md) | Explore the workspace graph, concepts, operations and research workflows |
 | [Architecture Atlas](atlas/INDEX.md) and [Mutability](atlas/mutability.md) | Examine one resource across transformations, representations and domains |

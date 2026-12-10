@@ -2,6 +2,8 @@
 
 Application hosting must satisfy the [Application Sovereignty principle](application-sovereignty.md) and its extension, contraction and lifecycle gates.
 
+Use the [Semantica development lifecycle and definition of done](semantica.md) for substantive changes to Mutable architecture. Apply the engineering requirements below when the affected path exercises them.
+
 1. **Typing.** Show text immediately and preserve caret direction, selection, composition and history. Gate optional work on the records and fields that actually changed. A mention moving with its text need not rebuild the backlink inventory.
 2. **Commit.** Validate committed edits and structural dependencies, maintain Undo/Redo, publish a coherent change and mark the affected Document dirty. Keep provisional characters and mode switches local. Document the invariant behind any broader validation.
 3. **Save.** Command-S or Control-S saves the active Document as Mutable JSON to its opened filename. A cheap per-Document dirty signal supports tab feedback. Background Document saves and automatic Markdown sidecars fall outside this contract.
