@@ -161,7 +161,8 @@ export function mountCardex(panel, service, signal, inspectDocument) {
       };
   const stop = service.reader.observe((e) => {
     if (e.kind === kind) refresh();
-  });
+  }, signal);
+  // Structural reader providers can still require explicit withdrawal.
   signal.addEventListener('abort', stop, { once: true });
   refresh();
 }

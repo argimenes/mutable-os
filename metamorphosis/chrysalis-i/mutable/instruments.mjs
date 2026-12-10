@@ -118,7 +118,7 @@ export function mountLER(panel, view, knowledge, signal) {
   sort.onchange = paint;
   const stop = knowledge.observe((e) => {
     if (e.kind === 'entities' && groups.has(e.id)) refresh();
-  });
+  }, signal);
   signal.addEventListener(
     'abort',
     () => {
@@ -273,7 +273,7 @@ export function mountScry(panel, view, knowledge, signal, dismiss) {
   };
   const stop = knowledge.observe(() => {
     if (query.value.startsWith('@')) search();
-  });
+  }, signal);
   signal.addEventListener(
     'abort',
     () => {

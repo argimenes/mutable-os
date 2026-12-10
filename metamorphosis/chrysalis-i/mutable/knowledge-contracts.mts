@@ -42,7 +42,12 @@ export interface KnowledgeReader {
     /** Detached records included in this requested page. */
     rows: readonly KnowledgeRecord[];
   }>;
-  /** Subscribe to committed record changes. The returned function withdraws this observer. */
+  /** Subscribe to subsequent commits in this provider. Each call owns an independent,
+   * idempotent withdrawal. The optional signal expires this consumer interval, including
+   * before its abort handlers run. Direct readers may instead own the returned stop.
+   * Entry is synchronous after installation. Nested writes have their own cohort.
+   * The writer does not await returned work. A throw or eventual rejection detaches
+   * only this registration. Already-entered work can finish after withdrawal. */
   observe(
     changed: (event: {
       /** Family of the changed record. */
@@ -50,10 +55,13 @@ export interface KnowledgeReader {
       /** Stable identity of the changed record. */
       id: string;
     }) => void,
+    lifetime?: AbortSignal,
   ): () => void;
 }
 export interface KnowledgeService {
   /** Query-only role shared with readers. */ reader: KnowledgeReader;
-  /** Create a named record or patch an existing identity after checking its family and endpoints. */
+  /** Return the detached version installed by this call. Refusal precedes installation.
+   * A nested write can supersede the installed version before return. Observer or
+   * diagnostic failure cannot turn a committed record into a failed write receipt. */
   write(kind: RecordFamily, patch: Partial<KnowledgeRecord>): KnowledgeRecord;
 }

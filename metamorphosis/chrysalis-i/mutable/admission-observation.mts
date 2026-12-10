@@ -20,6 +20,18 @@ function cancelRegistration(active: Set<Registrations>, registrations: Registrat
   if (!registrations.size) active.delete(registrations);
 }
 
+/** Report one observer failure independently of route delivery. A substituted
+ * diagnostic can throw immediately or return rejected work. Neither outcome can
+ * escape this reporting task or prevent remaining registrations from being cleared. */
+/* <site id="resources.report-observer-failure" contributes="assertion:AdmissionDeliveryIsolation"/> */
+async function reportRouteObserverFailure(reason: unknown) {
+  try {
+    await console.error('Route admission observer failed', reason);
+  } catch {
+    // Admission has committed. There is no further diagnostic authority in this unit.
+  }
+}
+
 /** Create the service's registration index. Only nonempty client maps enter it, so
  * Cabinet withdrawal visits outstanding observers without enumerating all live clients. */
 export function createAdmissionObservations() {
@@ -72,11 +84,9 @@ export function createAdmissionObservations() {
           if (!isEligible()) break;
           cohort.delete(key);
           try {
-            Promise.resolve(notify(route)).catch((error) =>
-              console.error('Route admission observer failed', error),
-            );
+            Promise.resolve(notify(route)).catch(reportRouteObserverFailure);
           } catch (error) {
-            console.error('Route admission observer failed', error);
+            void reportRouteObserverFailure(error);
           }
         }
         clearRegistrations();
