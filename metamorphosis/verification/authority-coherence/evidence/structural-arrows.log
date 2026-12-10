@@ -1,0 +1,9 @@
+
+> test:i3:browser
+> npm run build:i2 && node test/i2-browser.mjs --topology
+
+
+> build:i2
+> node host/build.mjs
+
+Topology laboratory passed in Chrome, including mounted focus, isolated margins, peer tabs, structural history and a cold host/browser restart.

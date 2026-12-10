@@ -46,12 +46,19 @@ export interface NavigationContext {
   readonly scope: BlockReference;
   /** Read the domain’s current children in traversal order for the supplied role. */
   children(role: string): readonly BlockReference[];
+  /** Optional occurrence index for sequential travel. Starting after the supplied child,
+   * yields candidates only as far as the first permitted destination requires. */
+  following?(
+    role: string,
+    child: BlockReference,
+    advance: boolean,
+  ): Iterable<BlockReference> | undefined;
   /** Frozen authored configuration exposed to this policy by the domain. */
   readonly settings: Readonly<Record<string, unknown>>;
 }
 /** An ordered list nominates immediate children to enter. stop claims a boundary; delegate
  * asks an enclosing policy. */
-export type NavigationStep = readonly BlockReference[] | 'stop' | 'delegate';
+export type NavigationStep = Iterable<BlockReference> | 'stop' | 'delegate';
 /** A provider decides how to enter a composition or leave one of its children. The navigator resolves each nominated child inside the mounted focus scope. */
 export interface NavigationPolicy {
   /** How nested ordered sequences handle Up/Down at native line boundaries. Inherits when omitted. */

@@ -58,6 +58,16 @@ export function sequence(role: string, bounded = false): NavigationPolicy {
       ) {
         return bounded ? 'stop' : 'delegate';
       }
+      const indexed = context.following?.(role, child, intent.advance);
+      if (indexed) {
+        const candidates = indexed[Symbol.iterator]();
+        const first = candidates.next();
+        if (first.done) return bounded ? 'stop' : 'delegate';
+        return (function* () {
+          yield first.value;
+          for (let next = candidates.next(); !next.done; next = candidates.next()) yield next.value;
+        })();
+      }
       const list = orderChildrenForTraversal(context.children(role), intent.advance);
       const followingChildren = list.slice(list.findIndex((r) => r.id === child.id) + 1);
       if (followingChildren.length) {

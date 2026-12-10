@@ -11,9 +11,17 @@
  * [Anchor/head](../../ontology/glossary.md#concept-selection) — fixed and moving ends of a directed selection.
  * [IME draft](../../ontology/glossary.md#term-ime) — browser-owned provisional composition before commit.
  */
+import { trackVerticalCaret } from './vertical-caret.ts';
 import { createTextProjection, type TextProjection } from './text-projection.ts';
 import { bindOccurrenceSelection, type SelectionUnits } from './occurrence-selection.ts';
-import type { BlockScalarGap, BlockUtf16Gap, Delta, Direction, Editor, NavigationIntent } from '../sdk.ts';
+import type {
+  BlockScalarGap,
+  BlockUtf16Gap,
+  Delta,
+  Direction,
+  Editor,
+  NavigationIntent,
+} from '../sdk.ts';
 
 const arrows: Readonly<Record<string, Direction | undefined>> = {
   ArrowLeft: 'left',
@@ -23,7 +31,12 @@ const arrows: Readonly<Record<string, Direction | undefined>> = {
 };
 /** Map a selection endpoint through a committed splice. Gaps inside or touching the
  * replacement land at its right edge; later gaps shift by the change in UTF-16 length. */
-function rebaseUtf16Gap(gap: BlockUtf16Gap, at: BlockUtf16Gap, removed: number, inserted: number): BlockUtf16Gap {
+function rebaseUtf16Gap(
+  gap: BlockUtf16Gap,
+  at: BlockUtf16Gap,
+  removed: number,
+  inserted: number,
+): BlockUtf16Gap {
   if (gap < at) {
     return gap;
   }
@@ -37,7 +50,9 @@ function rebaseUtf16Gap(gap: BlockUtf16Gap, at: BlockUtf16Gap, removed: number, 
 interface NativeInputHost {
   /** Return a current viewport caret rectangle for this occurrence, in CSS pixels.
    * Undefined leaves native navigation in charge until a coherent measurement exists. */
-  exactCaret?: (unit: number) => Pick<DOMRect, 'top' | 'bottom'> | undefined;
+  exactCaret?: (unit: number) => Pick<DOMRect, 'top' | 'bottom' | 'left'> | undefined;
+  /** Carry a physical column across vertical transfers when the host selects shaped navigation. */
+  navigationScrollport?: HTMLElement;
   /** Suspend exact geometry while the native IME owns provisional DOM. A false transition
    * follows canonical recovery or terminal disposal, including when the eventual write refuses. */
   compositionChanged?: (active: boolean) => void;
@@ -46,7 +61,7 @@ interface NativeInputHost {
   /** Occurrence-local navigation hooks for crossing or remembering a text boundary. */
   navigation?: {
     /** Offer a native boundary crossing at the supplied scalar gap to the navigation host. True claims the key. */
-    move(intent: NavigationIntent, gap: BlockScalarGap): boolean;
+    move(intent: NavigationIntent, gap: BlockScalarGap, column?: number): boolean;
     /** Record the collapsed Block-local scalar gap for later re-entry into this occurrence. */
     remember(gap: BlockScalarGap): void;
   };
@@ -81,11 +96,20 @@ export function bindNativeEditingGateway(
   editor: Editor,
   report: (error: string) => void,
   refreshRanges: () => void,
-  { clipboard, navigation, externalKeys = false, historyFocus, exactCaret, compositionChanged }: NativeInputHost,
+  {
+    clipboard,
+    navigation,
+    externalKeys = false,
+    historyFocus,
+    exactCaret,
+    compositionChanged,
+    navigationScrollport,
+  }: NativeInputHost,
 ) {
   const projection = 'boundaryAt' in source ? source : createTextProjection(surface, source);
+  const nativeSelection = bindOccurrenceSelection(surface, projection);
   const { convertDomBoundaryToTextOffset, readDirectedUtf16Selection, setDirectedUtf16Selection } =
-    bindOccurrenceSelection(surface, projection);
+    nativeSelection;
   const events = new AbortController();
   const options = { signal: events.signal };
   let composition: NativeComposition | undefined;
@@ -170,7 +194,10 @@ export function bindNativeEditingGateway(
   function restoreSurfaceFromEditor(splice?: Delta['splice']) {
     const committed = editor.read();
     if (splice) {
-      const before = committed.slice(0, splice.unit) + splice.removed + committed.slice(splice.unit + splice.inserted.length);
+      const before =
+        committed.slice(0, splice.unit) +
+        splice.removed +
+        committed.slice(splice.unit + splice.inserted.length);
       projection.recover(before);
       projection.replaceData(splice.unit, splice.removed.length, splice.inserted);
     } else {
@@ -300,6 +327,26 @@ export function bindNativeEditingGateway(
   );
   surface.addEventListener('dragstart', (event) => event.preventDefault(), options);
   surface.addEventListener('drop', (event) => event.preventDefault(), options);
+  const column =
+    navigationScrollport &&
+    trackVerticalCaret(
+      surface,
+      projection,
+      nativeSelection,
+      navigationScrollport,
+      caretRect,
+      events.signal,
+    );
+  /** Read just the requested current UTF-16 gap. A renderer may supply its existing
+   * geometry cache. Standalone native surfaces can measure their own one-point range. */
+  function caretRect(unit: number) {
+    if (exactCaret) return exactCaret(unit);
+    const boundary = projection.boundaryAt(unit),
+      range = surface.ownerDocument.createRange();
+    range.setStart(boundary.node, boundary.offset);
+    range.collapse(true);
+    return range.getBoundingClientRect();
+  }
   /** Offer a collapsed boundary caret to Block navigation only after native shaped-text
    * movement is exhausted. Horizontal bidi and vertical line geometry are consulted only for
    * the relevant arrow. */
@@ -333,6 +380,7 @@ export function bindNativeEditingGateway(
       return;
     }
     let advance = direction === 'down' || (direction === 'right') !== (style.direction === 'rtl');
+    const entryColumn = horizontal ? undefined : column?.preferredAt(unit, eventData.repeat);
     if (horizontal && projection.length()) {
       // At a logical endpoint a bidi run can still have a native visual neighbour.
       // Consult the browser's shaped caret before offering a Block transition.
@@ -349,30 +397,21 @@ export function bindNativeEditingGateway(
       advance = direction === 'down';
       if (projection.length() && unit !== (advance ? projection.length() : 0)) {
         // A collapsed range gives the browser-shaped line box for one UTF-16 gap.
-        const caretRect = (unitOffset: number) => {
-          if (exactCaret) return exactCaret(unitOffset);
-          const boundary = projection.boundaryAt(unitOffset);
-          const range = surface.ownerDocument.createRange();
-          range.setStart(boundary.node, boundary.offset);
-          range.collapse(true);
-          return range.getBoundingClientRect();
-        };
         // Layout can round two caret rectangles on the same line differently.
         // One CSS pixel is the existing comparison tolerance, not a line-height assumption.
         const sameLineTolerancePx = 1;
         const current = caretRect(unit);
         const edge = caretRect(advance ? projection.length() : 0);
-        if (
-          !current || !edge || current.bottom <= current.top || edge.bottom <= edge.top ||
-          Math.abs(current.top - edge.top) > sameLineTolerancePx
-        ) {
+        if (!current || !edge || current.bottom <= current.top || edge.bottom <= edge.top) return;
+        if (Math.abs(current.top - edge.top) > sameLineTolerancePx) {
+          if (column?.resumeClippedColumn(advance, unit)) eventData.preventDefault();
           return;
         }
       }
     }
     const gap = editor.scalarAt(unit);
     navigation.remember(gap);
-    if (navigation.move({ direction, advance }, gap)) {
+    if (navigation.move({ direction, advance }, gap, entryColumn)) {
       eventData.preventDefault();
     }
   }
@@ -420,6 +459,14 @@ export function bindNativeEditingGateway(
     ) {
       breakTypingAndClipboardContinuity();
     }
+    if (
+      !['ArrowUp', 'ArrowDown'].includes(eventData.key) ||
+      eventData.shiftKey ||
+      eventData.altKey ||
+      eventData.ctrlKey ||
+      eventData.metaKey
+    )
+      column?.clear();
     if (arrows[eventData.key]) {
       tryBoundaryNavigation(eventData);
     }
@@ -627,6 +674,7 @@ export function bindNativeEditingGateway(
       const unit = editor.unitAt(gap);
       setDirectedUtf16Selection(unit, unit);
     },
+    focusVertical: column?.enter,
     history: dispatchHistoryAndRestoreSelection,
     get composing() {
       return composition !== undefined;

@@ -1,0 +1,83 @@
+{
+  "chrome": "158.0.8127.108",
+  "control": false,
+  "down": {
+    "block": "empty",
+    "gap": 0,
+    "x": null,
+    "y": null,
+    "selected": ""
+  },
+  "up": {
+    "block": "text",
+    "gap": 11,
+    "x": 105.609375,
+    "y": 3,
+    "selected": ""
+  },
+  "initial": {
+    "block": "text",
+    "gap": 6,
+    "x": 57.609375,
+    "y": 3,
+    "selected": ""
+  },
+  "wrapDown": {
+    "block": "text",
+    "gap": 17,
+    "x": 57.609375,
+    "y": 27,
+    "selected": ""
+  },
+  "short": {
+    "block": "short",
+    "gap": 1,
+    "x": 9.59375,
+    "y": 3,
+    "selected": ""
+  },
+  "empty": {
+    "block": "empty",
+    "gap": 0,
+    "x": null,
+    "y": null,
+    "selected": ""
+  },
+  "restoredX": {
+    "block": "wrapped",
+    "gap": 6,
+    "x": 57.609375,
+    "y": 3,
+    "selected": ""
+  },
+  "raggedRecovery": {
+    "block": "ragged",
+    "gap": 7,
+    "x": 48,
+    "y": 27,
+    "selected": ""
+  },
+  "firstBoundary": {
+    "block": "text",
+    "gap": 0,
+    "x": 0,
+    "y": 3,
+    "selected": ""
+  },
+  "lastBoundary": {
+    "block": "last",
+    "gap": 21,
+    "x": 96.015625,
+    "y": 27,
+    "selected": ""
+  },
+  "composing": {
+    "block": "short",
+    "gap": 2,
+    "x": 25.90625,
+    "y": 3,
+    "selected": ""
+  },
+  "selectedAfterLateOpen": "Arrows.ink",
+  "errors": []
+}

@@ -29,7 +29,7 @@ export interface DesktopOptions {
     | ((shell: DesktopShell) => readonly ApplicationDefinition[]);
   /** Optional Cabinet adapter. Headless filesystem access is unnecessary to present a catalogue. */ services?: Pick<
     ResourceService,
-    'transport' | 'current' | 'busy' | 'release' | 'prepare' | 'use' | 'saveArrangement'
+    'transport' | 'current' | 'busy' | 'release' | 'prepare' | 'use' | 'saveArrangement' | 'bindHost'
   >;
   /** Definition keys to launch when the incoming arrangement is empty. */ startup?: readonly string[];
   /** Composition-owned decoder for a historical arrangement. */ migration?: (
@@ -80,12 +80,13 @@ export async function startDesktop({
         request.title,
         request.icon,
         request.bounds ?? { x: 100, y: 30, width: 460, height: 420 },
-        request.focus,
+        request,
       );
       surface.onClose = request.close;
       return { ...surface, restoreDepth: (z) => surface.setDepth(z) };
     },
   });
+  services?.bindHost(host.authenticate);
   function drawLauncher() {
     launcher.replaceChildren();
     for (const d of host.discover()) {
@@ -137,7 +138,7 @@ export async function startDesktop({
                 throw Error('Unknown saved Desktop format');
               })())
             : { schema: 2, instances: [] },
-        prepared?.workspace.windows ?? [],
+        prepared?.workspace.routes ?? [],
       );
       if (!(await host.shutdown(previous ? saveLayout : undefined))) {
         await services.release(prepared);
@@ -183,7 +184,8 @@ export async function startDesktop({
   document.addEventListener(
     'keydown',
     (event) => {
-      if (event.isComposing) return;
+      // The focused Component's own gateway gets first refusal during bubbling.
+      if (event.isComposing || event.defaultPrevented) return;
       const gesture = [
         event.metaKey || event.ctrlKey ? 'Mod' : '',
         event.altKey ? 'Alt' : '',
@@ -197,7 +199,7 @@ export async function startDesktop({
         event.stopPropagation();
       }
     },
-    { capture: true, signal: events.signal },
+    { signal: events.signal },
   );
   window.addEventListener(
     'beforeunload',

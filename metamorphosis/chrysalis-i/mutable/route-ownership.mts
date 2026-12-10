@@ -1,0 +1,112 @@
+/** Authorise canonical routes for one resource service. The host authenticates the
+ * instance lifetime, the Workspace owns durable membership, and each reservation object
+ * exclusively owns one in-flight or live acquisition generation in its Cabinet.
+ *
+ * Glossary
+ * [Application](../../ontology/glossary.md#concept-application) — participant whose instance retains a route.
+ * [Lease](../../ontology/glossary.md#term-lease) — revocable use of the Document behind that route.
+ */
+import type { ApplicationGrant } from '@metamorphosis/chrysalis-i1/desktop';
+import type { Resource, WorkspaceRoute } from '@metamorphosis/chrysalis-i1/application';
+import type { GrantVerifier, PreparedCabinet } from './resource-contracts.mts';
+
+/** Construct a coordinator without granting any client access. bindHost may install
+ * one verifier once. Foreign hosts and caller-created lookalikes have no authority. */
+export function createRouteOwnership() {
+  let verify: GrantVerifier | undefined;
+  // Current generation for each occupied canonical route, isolated by Cabinet activation.
+  const occupied = new WeakMap<PreparedCabinet, Map<string, symbol>>();
+  // Routes created or restored by this exact grant. Retirement expires the object key.
+  const admitted = new WeakMap<ApplicationGrant, Set<string>>();
+  function bindHost(next: GrantVerifier) {
+    if (verify && verify !== next) throw Error('Resource service is bound to another host');
+    verify = next;
+  }
+  /** Refuse fabricated, foreign and retired bearers before looking up a route. */
+  function authenticate(grant: ApplicationGrant) {
+    const identity = verify?.(grant);
+    if (!identity || identity.signal.aborted)
+      throw Error('Resource acquisition requires a live Application grant');
+    return identity;
+  }
+  /** Reserve a named reference before the first asynchronous read. A new binding receives
+   * an identity only after its Document Save is acknowledged. Failure relinquishes the
+   * reservation. A later generation is protected by identity comparison on every release. */
+  function reserve(grant: ApplicationGrant, cabinet: PreparedCabinet | undefined, id?: string) {
+    const owner = authenticate(grant);
+    const occupiedInRoot = cabinet
+      ? (occupied.get(cabinet) ?? new Map<string, symbol>())
+      : undefined;
+    if (cabinet) occupied.set(cabinet, occupiedInRoot!);
+    const token = Symbol();
+    let record: WorkspaceRoute | undefined;
+    let routeId = id;
+    if (id) {
+      record = cabinet?.workspace.getResourceRoute(id);
+      if (
+        !record?.key ||
+        record.definition !== owner.definition ||
+        (record.instanceId && record.instanceId !== owner.id) ||
+        (!owner.routes.has(id) && !admitted.get(grant)?.has(id))
+      )
+        throw Error('Workspace route does not belong to this Application grant');
+      if (occupiedInRoot!.has(id)) throw Error('Workspace route already acquired');
+      occupiedInRoot!.set(id, token);
+    }
+    const abortPending = () => release(false);
+    owner.signal.addEventListener('abort', abortPending, { once: true });
+    /** Admit the resolved resource only while the reserved membership still matches. */
+    function commit(lease: Resource) {
+      authenticate(grant);
+      if (!cabinet) throw Error('Resource route requires a Cabinet');
+      if (record) {
+        const current = cabinet.workspace.getResourceRoute(record.id);
+        if (
+          occupiedInRoot?.get(record.id) !== token ||
+          !current ||
+          current.definition !== record.definition ||
+          current.instanceId !== record.instanceId ||
+          current.key !== record.key ||
+          current.document.owner !== record.document.owner ||
+          current.document.id !== record.document.id
+        )
+          throw Error('Workspace route changed during acquisition');
+        if (record.document.owner !== lease.root.owner || record.document.id !== lease.root.id)
+          throw Error('The restored filename now identifies another Document');
+        if (record.legacy) cabinet.workspace.claimLegacyRoute(record.id, owner);
+      } else if (!routeId) {
+        routeId = cabinet.workspace.addResourceRoute(owner, lease);
+        occupiedInRoot!.set(routeId, token);
+      }
+      const membership = admitted.get(grant) ?? new Set<string>();
+      membership.add(routeId!);
+      admitted.set(grant, membership);
+    }
+    /** Relinquish only this reservation. Explicit removal also retires its durable membership. */
+    function release(remove: boolean) {
+      owner.signal.removeEventListener('abort', abortPending);
+      if (!routeId || occupiedInRoot?.get(routeId) !== token) return;
+      try {
+        if (remove && cabinet!.workspace.getResourceRoute(routeId)) {
+          cabinet!.workspace.removeResourceRoute(routeId, owner);
+          admitted.get(grant)?.delete(routeId);
+        }
+      } finally {
+        occupiedInRoot.delete(routeId);
+      }
+    }
+    return {
+      owner,
+      record,
+      get id() {
+        return routeId;
+      },
+      commit,
+      release,
+      markLive() {
+        owner.signal.removeEventListener('abort', abortPending);
+      },
+    };
+  }
+  return { bindHost, reserve };
+}

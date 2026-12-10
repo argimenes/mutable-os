@@ -1,0 +1,124 @@
+TAP version 13
+# (node:8744) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: moving between adjacent mounted paragraphs visits one candidate regardless of sibling count
+ok 1 - moving between adjacent mounted paragraphs visits one candidate regardless of sibling count
+  ---
+  duration_ms: 104.922667
+  ...
+# (node:8745) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a nested navigation request preserves role boundaries, physical direction and scope
+ok 2 - a nested navigation request preserves role boundaries, physical direction and scope
+  ---
+  duration_ms: 155.730875
+  ...
+# Subtest: vertical arrows follow the active margin lane through nested sequences
+ok 3 - vertical arrows follow the active margin lane through nested sequences
+  ---
+  duration_ms: 20.1965
+  ...
+# Subtest: navigation discovery snapshots provider behaviour and rejects invalid peers and configurations
+ok 4 - navigation discovery snapshots provider behaviour and rejects invalid peers and configurations
+  ---
+  duration_ms: 202.619375
+  ...
+# Subtest: the Document writer interleaves reversible relationship and text edits and reconstructs stable identities
+ok 5 - the Document writer interleaves reversible relationship and text edits and reconstructs stable identities
+  ---
+  duration_ms: 107.777666
+  ...
+# Subtest: structural admission refuses invalid indices, cycles, fixed boundaries and missing grants atomically
+ok 6 - structural admission refuses invalid indices, cycles, fixed boundaries and missing grants atomically
+  ---
+  duration_ms: 61.393958
+  ...
+# Subtest: entry skips ineligible children and a host can restrict navigation independently of editing
+ok 7 - entry skips ineligible children and a host can restrict navigation independently of editing
+  ---
+  duration_ms: 213.671833
+  ...
+# Subtest: independent deferred surface provider handles none
+ok 8 - independent deferred surface provider handles none
+  ---
+  duration_ms: 92.263375
+  ...
+# Subtest: independent deferred surface provider handles new input
+ok 9 - independent deferred surface provider handles new input
+  ---
+  duration_ms: 116.346625
+  ...
+# Subtest: independent deferred surface provider handles unmount
+ok 10 - independent deferred surface provider handles unmount
+  ---
+  duration_ms: 24.117417
+  ...
+# Subtest: independent deferred surface provider handles close
+ok 11 - independent deferred surface provider handles close
+  ---
+  duration_ms: 90.065875
+  ...
+# Subtest: independent deferred surface provider handles withdrawn entry grant
+ok 12 - independent deferred surface provider handles withdrawn entry grant
+  ---
+  duration_ms: 74.756625
+  ...
+# Subtest: independent deferred surface provider handles provider failure
+ok 13 - independent deferred surface provider handles provider failure
+  ---
+  duration_ms: 89.974584
+  ...
+# Subtest: a movable independent parent can impose cardinality and undo preserves the original sparse wire order
+ok 14 - a movable independent parent can impose cardinality and undo preserves the original sparse wire order
+  ---
+  duration_ms: 52.974667
+  ...
+# Subtest: a passive focus target and an empty Container participate through independent entry policies
+ok 15 - a passive focus target and an empty Container participate through independent entry policies
+  ---
+  duration_ms: 59.853208
+  ...
+# Subtest: transfer to an independent qualified role preserves its wire name and order on restart
+ok 16 - transfer to an independent qualified role preserves its wire name and order on restart
+  ---
+  duration_ms: 103.120125
+  ...
+# Subtest: origin, enclosing domains and destination obey the same live navigation grant
+ok 17 - origin, enclosing domains and destination obey the same live navigation grant
+  ---
+  duration_ms: 40.898709
+  ...
+# Subtest: view entry accepts an immediate constituent and refuses unrelated nominations
+ok 18 - view entry accepts an immediate constituent and refuses unrelated nominations
+  ---
+  duration_ms: 18.48275
+  ...
+# Subtest: same-parent role transfer retires the listed source before mounting the new focus provider
+ok 19 - same-parent role transfer retires the listed source before mounting the new focus provider
+  ---
+  duration_ms: 2441.096875
+  ...
+# Subtest: same-parent role transfer retires the individually mounted source before mounting the new focus provider
+ok 20 - same-parent role transfer retires the individually mounted source before mounting the new focus provider
+  ---
+  duration_ms: 96.184417
+  ...
+# Subtest: recursively nested Lists traverse in both directions and retain their tree across cold reconstruction
+ok 21 - recursively nested Lists traverse in both directions and retain their tree across cold reconstruction
+  ---
+  duration_ms: 131.355333
+  ...
+# Subtest: I3 enters a directly editable host at its own caret and delegates its boundary to its parent
+ok 22 - I3 enters a directly editable host at its own caret and delegates its boundary to its parent
+  ---
+  duration_ms: 58.465041
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6117.382709

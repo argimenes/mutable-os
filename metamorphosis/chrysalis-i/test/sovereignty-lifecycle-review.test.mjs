@@ -7,10 +7,11 @@
  */
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { createApplicationHost } from '@metamorphosis/chrysalis-i1/desktop';
+import { createApplicationHost, defineScopedCapability } from '@metamorphosis/chrysalis-i1/desktop';
 
 const sourceKey = 'review/colour-source@1';
 const port = 'review/colour@1';
+const colour = defineScopedCapability(port, (value) => typeof value === 'function');
 
 /** Register a source offering one synchronous operation to another application.
  * Keep a caller-supplied bind hook for the physical-input precedence witness. */
@@ -20,7 +21,7 @@ function registerColourSource(host, bind) {
     title: 'Colour source',
     start(context) {
       bind?.(context);
-      context.publish(new Map([[port, () => 'ochre']]));
+      context.publish(new Map([colour.provide(() => () => 'ochre')]));
       return {};
     },
   });
@@ -155,7 +156,7 @@ test('failed starter publication preserves the previous source and its pinned pe
     title: 'Broken colour source',
     start(ctx) {
       ctx.window();
-      ctx.publish(new Map([[port, () => 'wrong colour']]));
+      ctx.publish(new Map([colour.provide(() => () => 'wrong colour')]));
       throw Error('unavailable pigment');
     },
   });
@@ -206,7 +207,7 @@ test('source replacement expires borrowed authority while preserving an unsaved 
     title: 'Source',
     start(ctx) {
       publisher = ctx;
-      ctx.publish(new Map([[port, () => 'old']]));
+      ctx.publish(new Map([colour.provide(() => () => 'old')]));
       return {};
     },
   });
@@ -226,7 +227,7 @@ test('source replacement expires borrowed authority while preserving an unsaved 
   });
   await host.launch(sourceKey);
   const id = await host.launch('review/pigment-draft@1');
-  publisher.publish(new Map([[port, () => 'replacement']]));
+  publisher.publish(new Map([colour.provide(() => () => 'replacement')]));
   assert.equal(borrowedScope.aborted, true);
   assert.equal(borrower.signal.aborted, false);
   assert.deepEqual(host.snapshot().instances.find((instance) => instance.id === id)?.state, {
@@ -268,7 +269,7 @@ test('restoring presentation depth preserves the borrower and the independent co
     title: 'Colour source',
     start(ctx) {
       ctx.window();
-      ctx.publish(new Map([[port, () => ctx.id]]));
+      ctx.publish(new Map([colour.provide(() => () => ctx.id)]));
       return {};
     },
   });
@@ -306,13 +307,10 @@ test('optional source inspection expires the exact publication borrowed by an in
     start(ctx, input) {
       ctx.publish(
         new Map([
-          [
-            port,
-            (scope) => () => {
-              scope.throwIfAborted();
-              return input.state;
-            },
-          ],
+          colour.provide((scope) => () => {
+            scope.throwIfAborted();
+            return input.state;
+          }),
         ]),
       );
       return {};
@@ -328,18 +326,18 @@ test('optional source inspection expires the exact publication borrowed by an in
   });
   await host.launch('review/library@1', { state: 'first' });
   await host.launch('review/optional@1');
-  const borrowed = inspector.capability(port)(inspector.sourceSignal);
+  const borrowed = inspector.capability(port);
   assert.equal(borrowed(), 'first');
   await host.launch('review/library@1', { state: 'next' });
   assert.throws(borrowed);
-  assert.equal(inspector.capability(port)(inspector.sourceSignal)(), 'next');
+  assert.equal(inspector.capability(port)(), 'next');
   assert.equal(inspector.signal.aborted, false);
   await host.shutdown();
 });
 
 test('changing the caller-owned Map cannot mutate an already published generation', async () => {
   const host = createApplicationHost();
-  const ports = new Map([[port, () => 'published']]);
+  const ports = new Map([colour.provide(() => () => 'published')]);
   host.register({
     key: sourceKey,
     title: 'Source',

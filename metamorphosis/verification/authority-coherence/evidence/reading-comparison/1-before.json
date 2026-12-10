@@ -1,0 +1,385 @@
+{
+  "chrome": "158.0.8127.108",
+  "errors": [],
+  "mountThroughFirstInkMs": 747,
+  "activation": {
+    "samples": [
+      {
+        "ms": 0,
+        "clip": null,
+        "opacity": null
+      },
+      {
+        "ms": 10,
+        "clip": null,
+        "opacity": null
+      },
+      {
+        "ms": 26,
+        "clip": null,
+        "opacity": null
+      },
+      {
+        "ms": 72,
+        "clip": "inset(-5px 50%)",
+        "opacity": "1"
+      },
+      {
+        "ms": 77,
+        "clip": "inset(-5px 50%)",
+        "opacity": "1"
+      },
+      {
+        "ms": 92,
+        "clip": "inset(-5px 43.8478%)",
+        "opacity": "1"
+      },
+      {
+        "ms": 110,
+        "clip": "inset(-5px 38.1149%)",
+        "opacity": "1"
+      },
+      {
+        "ms": 127,
+        "clip": "inset(-5px 32.6389%)",
+        "opacity": "1"
+      },
+      {
+        "ms": 143,
+        "clip": "inset(-5px 27.5401%)",
+        "opacity": "1"
+      },
+      {
+        "ms": 160,
+        "clip": "inset(-5px 22.7578%)",
+        "opacity": "1"
+      },
+      {
+        "ms": 176,
+        "clip": "inset(-5px 18.257%)",
+        "opacity": "1"
+      },
+      {
+        "ms": 193,
+        "clip": "inset(-5px 14.1698%)",
+        "opacity": "1"
+      },
+      {
+        "ms": 209,
+        "clip": "inset(-5px 10.4745%)",
+        "opacity": "1"
+      },
+      {
+        "ms": 226,
+        "clip": "inset(-5px 7.19691%)",
+        "opacity": "1"
+      },
+      {
+        "ms": 243,
+        "clip": "inset(-5px 4.41959%)",
+        "opacity": "1"
+      },
+      {
+        "ms": 260,
+        "clip": "inset(-5px 2.23171%)",
+        "opacity": "1"
+      },
+      {
+        "ms": 276,
+        "clip": "inset(-5px 0.711623%)",
+        "opacity": "1"
+      },
+      {
+        "ms": 293,
+        "clip": "inset(-5px 0.0212455%)",
+        "opacity": "1"
+      },
+      {
+        "ms": 310,
+        "clip": "inset(-5px 0%)",
+        "opacity": "1"
+      },
+      {
+        "ms": 326,
+        "clip": "inset(-5px 0%)",
+        "opacity": "1"
+      },
+      {
+        "ms": 343,
+        "clip": "inset(-5px 0%)",
+        "opacity": "1"
+      },
+      {
+        "ms": 359,
+        "clip": "inset(-5px 0%)",
+        "opacity": "1"
+      },
+      {
+        "ms": 376,
+        "clip": "inset(-5px 0%)",
+        "opacity": "1"
+      },
+      {
+        "ms": 393,
+        "clip": "inset(-5px 0%)",
+        "opacity": "1"
+      },
+      {
+        "ms": 410,
+        "clip": "inset(-5px 0%)",
+        "opacity": "1"
+      },
+      {
+        "ms": 426,
+        "clip": "inset(-5px 0%)",
+        "opacity": "1"
+      },
+      {
+        "ms": 442,
+        "clip": "inset(-5px 0%)",
+        "opacity": "1"
+      },
+      {
+        "ms": 460,
+        "clip": "inset(-5px 0%)",
+        "opacity": "1"
+      },
+      {
+        "ms": 476,
+        "clip": "inset(-5px 0%)",
+        "opacity": "1"
+      },
+      {
+        "ms": 493,
+        "clip": "inset(-5px 0%)",
+        "opacity": "1"
+      },
+      {
+        "ms": 509,
+        "clip": "inset(-5px 0%)",
+        "opacity": "1"
+      },
+      {
+        "ms": 526,
+        "clip": "inset(-5px 0%)",
+        "opacity": "1"
+      },
+      {
+        "ms": 543,
+        "clip": "inset(-5px 0%)",
+        "opacity": "1"
+      },
+      {
+        "ms": 560,
+        "clip": "inset(-5px 0%)",
+        "opacity": "1"
+      },
+      {
+        "ms": 575,
+        "clip": "inset(-5px 0%)",
+        "opacity": "1"
+      },
+      {
+        "ms": 593,
+        "clip": "inset(-5px 0%)",
+        "opacity": "1"
+      },
+      {
+        "ms": 609,
+        "clip": "inset(-5px 0%)",
+        "opacity": "1"
+      },
+      {
+        "ms": 626,
+        "clip": "inset(-5px 0%)",
+        "opacity": "1"
+      },
+      {
+        "ms": 643,
+        "clip": "inset(-5px 0%)",
+        "opacity": "1"
+      },
+      {
+        "ms": 659,
+        "clip": "inset(-5px 0%)",
+        "opacity": "1"
+      },
+      {
+        "ms": 676,
+        "clip": "inset(-5px 0%)",
+        "opacity": "1"
+      },
+      {
+        "ms": 693,
+        "clip": "inset(-5px 0%)",
+        "opacity": "1"
+      },
+      {
+        "ms": 710,
+        "clip": "inset(-5px 0%)",
+        "opacity": "1"
+      },
+      {
+        "ms": 726,
+        "clip": "inset(-5px 0%)",
+        "opacity": "1"
+      },
+      {
+        "ms": 743,
+        "clip": "inset(-5px 0%)",
+        "opacity": "1"
+      },
+      {
+        "ms": 759,
+        "clip": "inset(-5px 0%)",
+        "opacity": "1"
+      },
+      {
+        "ms": 776,
+        "clip": "inset(-5px 0%)",
+        "opacity": "1"
+      },
+      {
+        "ms": 793,
+        "clip": "inset(-5px 0%)",
+        "opacity": "1"
+      },
+      {
+        "ms": 810,
+        "clip": "inset(-5px 0%)",
+        "opacity": "1"
+      },
+      {
+        "ms": 826,
+        "clip": "inset(-5px 0%)",
+        "opacity": "1"
+      },
+      {
+        "ms": 843,
+        "clip": "inset(-5px 0%)",
+        "opacity": "1"
+      },
+      {
+        "ms": 859,
+        "clip": "inset(-5px 0%)",
+        "opacity": "1"
+      },
+      {
+        "ms": 876,
+        "clip": "inset(-5px 0%)",
+        "opacity": "1"
+      },
+      {
+        "ms": 892,
+        "clip": "inset(-5px 0%)",
+        "opacity": "1"
+      },
+      {
+        "ms": 910,
+        "clip": "inset(-5px 0%)",
+        "opacity": "1"
+      }
+    ],
+    "nativeRangeReads": 0,
+    "retained": true,
+    "paths": 259
+  },
+  "fade": [
+    1,
+    0.908825,
+    0.822721,
+    0.739762,
+    0.660232,
+    0.584517,
+    0.51174,
+    0.442466,
+    0.376844,
+    0.315432,
+    0.257738,
+    0.204757,
+    0.156222,
+    0.113162,
+    0.0756118,
+    0.0445329,
+    0.0207847,
+    0.00546335,
+    9.25847e-9,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "reduced": {
+    "animation": "none",
+    "opacity": "1"
+  },
+  "typing": {
+    "eventMilliseconds": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.10000002384185791,
+      0,
+      0,
+      0,
+      0
+    ],
+    "unrelatedRowMutations": 0,
+    "edited": true,
+    "fileRequests": 0,
+    "driverRoundTripMs": [
+      4.387500000000728,
+      5.8223330000000715,
+      1.3207500000007713,
+      1.0622500000008586,
+      1.0951249999998254,
+      1.1277499999996508,
+      1.1246660000015254,
+      1.69129200000134,
+      1.247624999999971,
+      1.0591249999997672,
+      0.9151249999995343,
+      2.4447500000005675
+    ]
+  },
+  "multiline": [
+    {
+      "path": "M 0 28 h 829",
+      "timing": "--origin:100%;--wait:0.12483504882554763;--span:0.8751649511744524"
+    },
+    {
+      "path": "M 829 26 h 4.34375",
+      "timing": "--origin:100%;--wait:0.12024940617577196;--span:0.004585642649775679"
+    },
+    {
+      "path": "M 0 57 h 829.953125",
+      "timing": "--origin:13.72441967731611%;--wait:0;--span:0.7559217471628399"
+    },
+    {
+      "path": "M 829.953125 55 h 4.34375",
+      "timing": "--origin:0%;--wait:0.7559217471628399;--span:0.004585642649775679"
+    },
+    {
+      "path": "M 0 84 h 226.859375",
+      "timing": "--origin:0%;--wait:0.7605073898126156;--span:0.23949261018738444"
+    }
+  ],
+  "emulatedTouch": "Tap over text activated the multiline Property",
+  "peerWidths": [
+    842,
+    554
+  ],
+  "expandedSnippet": "Relevant text changed in the expanded LER row",
+  "collective": "Two extents, one Undo/Redo, Cardex rename reached LER"
+}

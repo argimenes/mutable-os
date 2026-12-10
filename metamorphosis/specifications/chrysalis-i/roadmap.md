@@ -1,11 +1,12 @@
 ---
-
-**Current Emergence gate, 10 December 2026.** The architect returned I-B for the Application Sovereignty correction. I-C is suspended pending human acceptance of the corrected host, independent Applications and qualification evidence. [Review package](../../verification/application-sovereignty/report.md)
 id: CHR-I-J
 model: TO-BE
 status: authoritative-roadmap
 ---
 # J · Chrysalis development roadmap
+
+**Current Emergence gate, 10 December 2026.** I-B is undergoing human acceptance review after Authority, Coherence and Core Consolidation. I-C remains suspended. [Candidate and qualification](../../verification/authority-coherence/report.md)
+
 
 ## Current sequence · Final Chrysalis to Emergence I
 

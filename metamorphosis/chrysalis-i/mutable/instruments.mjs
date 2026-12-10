@@ -124,7 +124,7 @@ export function mountLER(panel, view, knowledge, signal) {
     () => {
       stop();
       excerpts.abort();
-      view.emphasise(owner);
+      // The source releases this borrower’s emphasis when its scope expires.
     },
     { once: true },
   );
@@ -278,13 +278,13 @@ export function mountScry(panel, view, knowledge, signal, dismiss) {
     'abort',
     () => {
       stop();
-      clear();
+      // Preview reservations belong to the publishing occurrence and expire with its scope.
     },
     { once: true },
   );
-  query.focus();
   preview();
   search();
+  return query;
 }
 /** Draw one coarse row per mounted Text Block. ResizeObserver supplies sizes. Scroll
  * changes only the viewport indicator; text geometry stays with the native occurrence.
@@ -305,8 +305,8 @@ export function mountMinimap(panel, view, signal) {
     row.append(svg);
     const geometry = view.geometry(id);
     if (geometry) {
-      const diagram = mountAnnotationMinimap(geometry, svg);
-      signal.addEventListener('abort', diagram.dispose, { once: true });
+      mountAnnotationMinimap(geometry, svg);
+      // The publishing geometry port owns the frame and releases it at source expiry.
     }
     rows.set(id, row);
     map.append(row);

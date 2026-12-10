@@ -395,9 +395,9 @@ export function editionCapabilities(source: EditionSource): ReadonlyMap<string, 
     };
   }
   return new Map<string, unknown>([
-    editionPorts.mentions.provide((scope) => mentionSource(borrow(scope))),
-    editionPorts.passages.provide((scope) => passageSource(borrow(scope))),
-    editionPorts.overview.provide((scope) => overviewSource(borrow(scope))),
-    editionPorts.summary.provide((scope) => readSummary(borrow(scope))),
+    editionPorts.mentions.provide((scope) => mentionSource(borrow(scope)), source.signal),
+    editionPorts.passages.provide((scope) => passageSource(borrow(scope)), source.signal),
+    editionPorts.overview.provide((scope) => overviewSource(borrow(scope)), source.signal),
+    editionPorts.summary.provide((scope) => readSummary(borrow(scope)), source.signal),
   ]);
 }

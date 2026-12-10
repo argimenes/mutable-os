@@ -1,5 +1,8 @@
 # Using the Chrysalis SDK
 
+For Desktop providers, use the public Application grant for resource acquisition, a captured command target for delayed addressed execution, and a scoped capability for operational cooperation. The hosting and resource specifications include lifetime policies, refusal cases and storage compatibility. [Desktop authority](../specifications/desktop-authority.md) · [Resource participation](../specifications/resource-route-ownership.md)
+
+
 A Document owns its revision, history and authored content. A Block reference identifies a target within that owner. A mounted view supplies presentation and receives only the capabilities its host lends to it. An independently written semantic client can run with no DOM. An HTML provider can receive an editor that expires at unmount. [Public entry](index.ts) · [Independent provider test](test/external.test.mjs)
 
 ## Choose an entry point
@@ -51,6 +54,12 @@ A Block type can declare `validateData: settings => settings.language === 'grc'`
 A provider that previously inspected editable text in `validateData` must migrate its rule. The writer enforces well-formed Unicode and valid scalar gaps at edit admission. A completeness or spelling rule can report a diagnostic to its consumer while an empty draft remains editable and saveable. The present SDK offers no continuing provider-defined text invariant or diagnostic registration through this hook. A future hard rule needs an explicit owner, a bounded dependency set and a defined commitment point. [Validation contract](../verification/final-foundational-acceptance/validation.md)
 
 Use `captureInvocation` for a separately presented tool. Supply the preparation signal to `invoke` when a lookup result can expire. Either source can cancel through the final synchronous grant, including while a structural plan is prepared. For direct Resource dispatch an optional callback can refuse during preparation. A platform AbortSignal expresses a lifetime that must survive the final grant. [Invocation qualification](../verification/final-foundational-acceptance/invocation.md)
+
+## Mount a navigable edition
+
+An Application using `mountEditionOccurrence` receives the default scholarly navigation composition. A custom HTML composition can supply `(graph, root) => navigatorFor(registry, graph, root)` to `createViews` and pass its scrolling element as `navigationScrollport` to `installFoundationViews`. The policy decides which neighbouring Block may receive focus. The native Text gateway decides whether the current shaped line has reached that boundary. The destination reuses its own measured geometry and native hit-testing to place the caret at the preferred horizontal CSS-pixel column. A caller omitting the scrollport keeps the established scalar-gap entry behaviour. [Edition composition](extensions/edition.mts) · [HTML text contracts](html/text-view.ts)
+
+A presenter that mounts only part of a composite can register `port.navigation.gate((child, signal) => ...)`. Materialise the approved child before completing the gate, honour its signal, and register the child’s caret receiver through its own ViewPort. During an async reveal, new input or unmount cancels the pending transfer. The broker rechecks the live ownership path before delivering focus. Ordered role presenters can reuse the mounted role order through the solver’s lazy `following` operation. The ordinary foundation provider obtains this index automatically at structural reconciliation. [Existing gate example](extensions/topology-html.ts) · [Activation and cancellation](html/navigation.ts) · [Integrated witnesses](../verification/authority-coherence/flint.md)
 
 ## Records, authority and events
 

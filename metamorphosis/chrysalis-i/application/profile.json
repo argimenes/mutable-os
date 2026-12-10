@@ -11,7 +11,7 @@
       "const": "mutable.chrysalis"
     },
     "schema": {
-      "description": "Generation 1 stores the accepted trial profile. Generation 2 records explicit Standoff ownership on Documents.",
+      "description": "Generation 1 stores the accepted trial profile. Generation 2 records explicit Standoff ownership on Documents or independent Application participation on Workspaces.",
       "enum": [1, 2]
     },
     "kind": {
@@ -90,7 +90,7 @@
   "then": {
     "required": ["placements", "locations"],
     "properties": {
-      "schema": { "const": 1 },
+      "schema": { "enum": [1, 2] },
       "standoff": false
     }
   },

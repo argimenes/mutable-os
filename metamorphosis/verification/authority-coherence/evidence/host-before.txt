@@ -1,0 +1,404 @@
+(node:7063) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:7064) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ a background publication cannot redirect a focused shelf or a following reader (7.97575ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'f9dfd886-a392-4a63-b93a-75e6ef13c270'
+  - 'bd872927-0abe-4663-b5d3-91c068f8fe6f'
+  
+      at TestContext.<anonymous> (file:///private/tmp/metamorphosis-authority-baseline.ieuxit/metamorphosis/chrysalis-i/test/authority-host-review.test.mjs:48:10)
+      at async Test.run (node:internal/test_runner/test:935:9)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'f9dfd886-a392-4a63-b93a-75e6ef13c270',
+    expected: 'bd872927-0abe-4663-b5d3-91c068f8fe6f',
+    operator: 'strictEqual'
+  }
+
+✖ a slow starter cannot replace a later user activation or selected source (1.450708ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '281c40c8-bb07-49a4-9e2b-eb17aff87930'
+  - 'a3d6cb11-dbac-459b-bc17-5e4f1c1faac9'
+  
+      at TestContext.<anonymous> (file:///private/tmp/metamorphosis-authority-baseline.ieuxit/metamorphosis/chrysalis-i/test/authority-host-review.test.mjs:76:10)
+      at async Test.run (node:internal/test_runner/test:935:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:633:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '281c40c8-bb07-49a4-9e2b-eb17aff87930',
+    expected: 'a3d6cb11-dbac-459b-bc17-5e4f1c1faac9',
+    operator: 'strictEqual'
+  }
+
+✖ restoring one publishing window as focused preserves the other explicit source (2.8785ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      'A',
+  +   'A'
+  -   'B'
+    ]
+  
+      at TestContext.<anonymous> (file:///private/tmp/metamorphosis-authority-baseline.ieuxit/metamorphosis/chrysalis-i/test/authority-host-review.test.mjs:94:10)
+      at async Test.run (node:internal/test_runner/test:935:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:633:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'A', 'A' ],
+    expected: [ 'A', 'B' ],
+    operator: 'deepStrictEqual'
+  }
+
+✖ explicit command execution cannot fall through a missing, unavailable, withdrawn or ambiguous target (4.003459ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      'peer:review/apply',
+      'source:review/apply',
+  +   'source:review/only-source',
+  +   'source:review/apply',
+  +   'source:review/apply',
+  +   'source:review/apply',
+  +   'source:review/apply'
+    ]
+  
+      at TestContext.<anonymous> (file:///private/tmp/metamorphosis-authority-baseline.ieuxit/metamorphosis/chrysalis-i/test/authority-host-review.test.mjs:140:10)
+      at async Test.run (node:internal/test_runner/test:935:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:633:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'peer:review/apply', 'source:review/apply', 'source:review/only-source', 'source:review/apply', 'source:review/apply', 'source:review/apply', 'source:review/apply' ],
+    expected: [ 'peer:review/apply', 'source:review/apply' ],
+    operator: 'deepStrictEqual'
+  }
+
+✖ declarative metadata cannot smuggle a mutable or callable grant through ordinary publication (1.429334ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///private/tmp/metamorphosis-authority-baseline.ieuxit/metamorphosis/chrysalis-i/test/authority-host-review.test.mjs:180:10)
+      at async Test.run (node:internal/test_runner/test:935:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:633:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual'
+  }
+
+✖ a descriptive record is detached from its publisher and consumers (1.281ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'changed without publication'
+  - 'original'
+  
+      at TestContext.<anonymous> (file:///private/tmp/metamorphosis-authority-baseline.ieuxit/metamorphosis/chrysalis-i/test/authority-host-review.test.mjs:212:10)
+      at async Test.run (node:internal/test_runner/test:935:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:633:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'changed without publication',
+    expected: 'original',
+    operator: 'strictEqual'
+  }
+
+✖ explicit focused and contextual commands select separate owners and reject a reused instance grant (0.555458ms)
+  TypeError [Error]: host.selectContext is not a function
+      at TestContext.<anonymous> (file:///private/tmp/metamorphosis-authority-baseline.ieuxit/metamorphosis/chrysalis-i/test/authority-host-review.test.mjs:236:8)
+      at async Test.run (node:internal/test_runner/test:935:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+
+✖ a captured operational callback checks admission and unresolved results after publication replacement (1.200958ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'fulfilled',
+  +   'fulfilled'
+  -   'rejected',
+  -   'rejected'
+    ]
+  
+      at TestContext.<anonymous> (file:///private/tmp/metamorphosis-authority-baseline.ieuxit/metamorphosis/chrysalis-i/test/authority-host-review.test.mjs:313:10)
+      at async Test.run (node:internal/test_runner/test:935:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:633:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'fulfilled', 'fulfilled' ],
+    expected: [ 'rejected', 'rejected' ],
+    operator: 'deepStrictEqual'
+  }
+
+✖ the commit guard refuses provider-owned side effects after borrower closure (3.340542ms)
+  TypeError [Error]: commit is not a function
+      at Object.append (file:///private/tmp/metamorphosis-authority-baseline.ieuxit/metamorphosis/chrysalis-i/test/authority-host-review.test.mjs:339:22)
+      at async TestContext.<anonymous> (file:///private/tmp/metamorphosis-authority-baseline.ieuxit/metamorphosis/chrysalis-i/test/authority-host-review.test.mjs:367:3)
+      at async Test.run (node:internal/test_runner/test:935:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+
+✖ callback delivery and operations received through an observer expire with the borrower (2.523708ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      events: [
+        'active',
+  +     'late'
+      ],
+      mutations: [
+        'active',
+  +     'late'
+      ]
+    }
+  
+      at TestContext.<anonymous> (file:///private/tmp/metamorphosis-authority-baseline.ieuxit/metamorphosis/chrysalis-i/test/authority-host-review.test.mjs:424:10)
+      at async Test.run (node:internal/test_runner/test:935:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:633:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { events: [ 'active', 'late' ], mutations: [ 'active', 'late' ] },
+    expected: { events: [ 'active' ], mutations: [ 'active' ] },
+    operator: 'deepStrictEqual'
+  }
+
+✖ an exceptional capability exit preserves its diagnosis without leaking a retry operation after revocation (1.571667ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'stale retry',
+  +   'stale retry'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///private/tmp/metamorphosis-authority-baseline.ieuxit/metamorphosis/chrysalis-i/test/authority-host-review.test.mjs:489:10)
+      at async Test.run (node:internal/test_runner/test:935:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:633:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'stale retry', 'stale retry' ],
+    expected: [],
+    operator: 'deepStrictEqual'
+  }
+
+✔ an independent operational provider can detach ordinary structured request records (0.560584ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 1
+ℹ fail 11
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 475.801333
+
+✖ failing tests:
+
+test at test/authority-host-review.test.mjs:36:1
+✖ a background publication cannot redirect a focused shelf or a following reader (7.97575ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'f9dfd886-a392-4a63-b93a-75e6ef13c270'
+  - 'bd872927-0abe-4663-b5d3-91c068f8fe6f'
+  
+      at TestContext.<anonymous> (file:///private/tmp/metamorphosis-authority-baseline.ieuxit/metamorphosis/chrysalis-i/test/authority-host-review.test.mjs:48:10)
+      at async Test.run (node:internal/test_runner/test:935:9)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'f9dfd886-a392-4a63-b93a-75e6ef13c270',
+    expected: 'bd872927-0abe-4663-b5d3-91c068f8fe6f',
+    operator: 'strictEqual'
+  }
+
+test at test/authority-host-review.test.mjs:52:1
+✖ a slow starter cannot replace a later user activation or selected source (1.450708ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '281c40c8-bb07-49a4-9e2b-eb17aff87930'
+  - 'a3d6cb11-dbac-459b-bc17-5e4f1c1faac9'
+  
+      at TestContext.<anonymous> (file:///private/tmp/metamorphosis-authority-baseline.ieuxit/metamorphosis/chrysalis-i/test/authority-host-review.test.mjs:76:10)
+      at async Test.run (node:internal/test_runner/test:935:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:633:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '281c40c8-bb07-49a4-9e2b-eb17aff87930',
+    expected: 'a3d6cb11-dbac-459b-bc17-5e4f1c1faac9',
+    operator: 'strictEqual'
+  }
+
+test at test/authority-host-review.test.mjs:81:1
+✖ restoring one publishing window as focused preserves the other explicit source (2.8785ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      'A',
+  +   'A'
+  -   'B'
+    ]
+  
+      at TestContext.<anonymous> (file:///private/tmp/metamorphosis-authority-baseline.ieuxit/metamorphosis/chrysalis-i/test/authority-host-review.test.mjs:94:10)
+      at async Test.run (node:internal/test_runner/test:935:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:633:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'A', 'A' ],
+    expected: [ 'A', 'B' ],
+    operator: 'deepStrictEqual'
+  }
+
+test at test/authority-host-review.test.mjs:98:1
+✖ explicit command execution cannot fall through a missing, unavailable, withdrawn or ambiguous target (4.003459ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      'peer:review/apply',
+      'source:review/apply',
+  +   'source:review/only-source',
+  +   'source:review/apply',
+  +   'source:review/apply',
+  +   'source:review/apply',
+  +   'source:review/apply'
+    ]
+  
+      at TestContext.<anonymous> (file:///private/tmp/metamorphosis-authority-baseline.ieuxit/metamorphosis/chrysalis-i/test/authority-host-review.test.mjs:140:10)
+      at async Test.run (node:internal/test_runner/test:935:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:633:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'peer:review/apply', 'source:review/apply', 'source:review/only-source', 'source:review/apply', 'source:review/apply', 'source:review/apply', 'source:review/apply' ],
+    expected: [ 'peer:review/apply', 'source:review/apply' ],
+    operator: 'deepStrictEqual'
+  }
+
+test at test/authority-host-review.test.mjs:148:1
+✖ declarative metadata cannot smuggle a mutable or callable grant through ordinary publication (1.429334ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///private/tmp/metamorphosis-authority-baseline.ieuxit/metamorphosis/chrysalis-i/test/authority-host-review.test.mjs:180:10)
+      at async Test.run (node:internal/test_runner/test:935:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:633:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual'
+  }
+
+test at test/authority-host-review.test.mjs:183:1
+✖ a descriptive record is detached from its publisher and consumers (1.281ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'changed without publication'
+  - 'original'
+  
+      at TestContext.<anonymous> (file:///private/tmp/metamorphosis-authority-baseline.ieuxit/metamorphosis/chrysalis-i/test/authority-host-review.test.mjs:212:10)
+      at async Test.run (node:internal/test_runner/test:935:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:633:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'changed without publication',
+    expected: 'original',
+    operator: 'strictEqual'
+  }
+
+test at test/authority-host-review.test.mjs:220:1
+✖ explicit focused and contextual commands select separate owners and reject a reused instance grant (0.555458ms)
+  TypeError [Error]: host.selectContext is not a function
+      at TestContext.<anonymous> (file:///private/tmp/metamorphosis-authority-baseline.ieuxit/metamorphosis/chrysalis-i/test/authority-host-review.test.mjs:236:8)
+      at async Test.run (node:internal/test_runner/test:935:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+
+test at test/authority-host-review.test.mjs:259:1
+✖ a captured operational callback checks admission and unresolved results after publication replacement (1.200958ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'fulfilled',
+  +   'fulfilled'
+  -   'rejected',
+  -   'rejected'
+    ]
+  
+      at TestContext.<anonymous> (file:///private/tmp/metamorphosis-authority-baseline.ieuxit/metamorphosis/chrysalis-i/test/authority-host-review.test.mjs:313:10)
+      at async Test.run (node:internal/test_runner/test:935:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:633:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'fulfilled', 'fulfilled' ],
+    expected: [ 'rejected', 'rejected' ],
+    operator: 'deepStrictEqual'
+  }
+
+test at test/authority-host-review.test.mjs:321:1
+✖ the commit guard refuses provider-owned side effects after borrower closure (3.340542ms)
+  TypeError [Error]: commit is not a function
+      at Object.append (file:///private/tmp/metamorphosis-authority-baseline.ieuxit/metamorphosis/chrysalis-i/test/authority-host-review.test.mjs:339:22)
+      at async TestContext.<anonymous> (file:///private/tmp/metamorphosis-authority-baseline.ieuxit/metamorphosis/chrysalis-i/test/authority-host-review.test.mjs:367:3)
+      at async Test.run (node:internal/test_runner/test:935:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+
+test at test/authority-host-review.test.mjs:372:1
+✖ callback delivery and operations received through an observer expire with the borrower (2.523708ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      events: [
+        'active',
+  +     'late'
+      ],
+      mutations: [
+        'active',
+  +     'late'
+      ]
+    }
+  
+      at TestContext.<anonymous> (file:///private/tmp/metamorphosis-authority-baseline.ieuxit/metamorphosis/chrysalis-i/test/authority-host-review.test.mjs:424:10)
+      at async Test.run (node:internal/test_runner/test:935:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:633:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { events: [ 'active', 'late' ], mutations: [ 'active', 'late' ] },
+    expected: { events: [ 'active' ], mutations: [ 'active' ] },
+    operator: 'deepStrictEqual'
+  }
+
+test at test/authority-host-review.test.mjs:428:1
+✖ an exceptional capability exit preserves its diagnosis without leaking a retry operation after revocation (1.571667ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'stale retry',
+  +   'stale retry'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///private/tmp/metamorphosis-authority-baseline.ieuxit/metamorphosis/chrysalis-i/test/authority-host-review.test.mjs:489:10)
+      at async Test.run (node:internal/test_runner/test:935:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:633:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'stale retry', 'stale retry' ],
+    expected: [],
+    operator: 'deepStrictEqual'
+  }

@@ -50,6 +50,7 @@ export function captureWorkspaceStructure(before: WorkspaceFile, after: Workspac
     apply(file: WorkspaceFile, forward: boolean): WorkspaceFile {
       return {
         ...file,
+        schema: forward ? after.schema : before.schema,
         blocks: blocks.apply(file.blocks, forward),
         placements: placements.apply(file.placements, forward),
         relations: relations.apply(file.relations, forward),

@@ -8,7 +8,7 @@ import { el, action } from './ui.mjs';
 export function createWindowManager(desk) {
   let front = 1;
   const windows = new Set();
-  function mount(title, icon, initial, changed = () => {}) {
+  function mount(title, icon, initial, input) {
     let bounds = { ...initial, z: ++front };
     const element = el('section', 'pane'),
       bar = el('header', 'titlebar'),
@@ -18,6 +18,9 @@ export function createWindowManager(desk) {
     if (icon) image.src = '/' + icon + '.png';
     else image.hidden = true;
     image.alt = '';
+    element.inert = true;
+    element.tabIndex = -1;
+    let lastInput;
     const label = el('strong', '', title),
       w = {
         element,
@@ -31,6 +34,23 @@ export function createWindowManager(desk) {
           bounds = { ...bounds, z };
           styleBounds(element, bounds);
         },
+        ready() {
+          element.inert = false;
+        },
+        preferFocus(target) {
+          if (!element.contains(target)) throw Error('Focus target is outside this Window');
+          lastInput = target;
+        },
+        focusInput() {
+          if (!element.contains(element.ownerDocument.activeElement)) {
+            const target = lastInput && element.contains(lastInput) ? lastInput : element;
+            target.focus({ preventScroll: true });
+          }
+        },
+        raise() {
+          bounds = { ...bounds, z: ++front };
+          styleBounds(element, bounds);
+        },
         close() {
           element.remove();
           windows.delete(w);
@@ -41,7 +61,6 @@ export function createWindowManager(desk) {
           element.dataset.active = 'true';
           bounds = { ...bounds, z: ++front };
           styleBounds(element, bounds);
-          changed(w);
         },
       };
     const close = action('×', () => w.onClose?.(), 'close');
@@ -54,12 +73,17 @@ export function createWindowManager(desk) {
     function setBounds(next) {
       bounds = next;
       styleBounds(element, bounds);
-      changed(w);
     }
     gesture(bar, element, () => bounds, setBounds, false);
     gesture(resize, element, () => bounds, setBounds, true);
-    element.addEventListener('pointerdown', () => w.activate(), true);
-    element.addEventListener('focusin', () => w.activate());
+    element.addEventListener('pointerdown', () => input.activate?.(), true);
+    element.addEventListener('focusin', (event) => {
+      if (event.target !== element) lastInput = event.target;
+      input.focus();
+    });
+    element.addEventListener('focusout', (event) => {
+      if (!element.contains(event.relatedTarget)) input.blur?.();
+    });
     styleBounds(element, bounds);
     return w;
   }

@@ -6,13 +6,16 @@
  */
 import { action, el } from '../ui.mjs';
 import { dialog, filename } from '../../host/window-controls.mjs';
-import type { ResourceService, ChoiceKind } from '@metamorphosis/chrysalis-i1/desktop/resources';
+import type {
+  ParticipantResources,
+  ChoiceKind,
+} from '@metamorphosis/chrysalis-i1/desktop/resources';
 import type { DesktopShell } from '@metamorphosis/chrysalis-i1/desktop/browser';
 import type { ApplicationDefinition } from '@metamorphosis/chrysalis-i1/desktop';
 /** Offer directory selection, native grants and the explicitly requested demonstration through the public hosting and resource ports. */
 export function cabinetDefinition(
-  resources: ResourceService,
-  shell: DesktopShell,
+  resources: ParticipantResources,
+  shell: Pick<DesktopShell, 'activate'>,
 ): ApplicationDefinition {
   return {
     key: 'mutable/cabinet@1',

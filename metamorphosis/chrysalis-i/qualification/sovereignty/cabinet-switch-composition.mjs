@@ -30,9 +30,7 @@ const definition = {
    * arrangement until restored. No presentation or authored state is stored by the host. */
   async start(context, input) {
     const client = await resources.acquire({
-      definition: this.key,
-      owner: context.id,
-      signal: context.signal,
+      grant: context.grant,
       request: input.routes?.length
         ? { route: input.routes[0] }
         : { create: true, key: 'sheet.ink' },

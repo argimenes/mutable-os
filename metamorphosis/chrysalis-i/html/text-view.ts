@@ -130,6 +130,9 @@ export interface TextSurface {
   keydown(event: KeyboardEvent): void;
 }
 export interface TextViewOptions {
+  /** Use a shaped horizontal CSS-pixel column for vertical entry into another Text Block.
+   * Older consumers can continue requesting their scalar-gap transfer policy. */
+  navigationScrollport?:HTMLElement;
   /** Observe the same scoped presentation capability for live and retrieved occurrences. */
   presentation?(inspection: PresentationInspection, block: string): void;
   /** Report an isolated drawing provider failure to the host. */
@@ -369,6 +372,7 @@ export function mountText(
         bridge?.geometry.invalidateLayout();
       },
       exactCaret: bridge?.geometry.caretViewportRect,
+      navigationScrollport:options.navigationScrollport,
       clipboard: options.clipboard,
       navigation: port.navigation,
       externalKeys: !!options.keyScope,

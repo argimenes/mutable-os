@@ -1,0 +1,29 @@
+(node:8764) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:8766) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a background publication cannot redirect a focused shelf or a following reader (9.144958ms)
+✔ a slow starter cannot replace a later user activation or selected source (2.274167ms)
+✔ restoring one publishing window as focused preserves the other explicit source (2.349291ms)
+✔ explicit command execution cannot fall through a missing, unavailable, withdrawn or ambiguous target (2.138584ms)
+✔ declarative metadata cannot smuggle a mutable or callable grant through ordinary publication (0.737167ms)
+✔ a descriptive record is detached from its publisher and consumers (1.355583ms)
+✔ explicit focused and contextual commands select separate owners and reject a reused instance grant (2.326083ms)
+✔ a captured operational callback checks admission and unresolved results after publication replacement (21.112083ms)
+✔ the commit guard refuses provider-owned side effects after borrower closure (2.774833ms)
+✔ callback delivery and operations received through an observer expire with the borrower (3.578584ms)
+✔ an exceptional capability exit preserves its diagnosis without leaking a retry operation after revocation (11.306167ms)
+✔ an independent operational provider can detach ordinary structured request records (39.429ms)
+(node:8767) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ two independent providers can share a Document but cannot annex its existing canonical route (290.912125ms)
+✔ headless acquisition retains one canonical route and no persistent Window or geometry (26.543417ms)
+✔ participant service cannot obtain a system writer or replace its Cabinet authenticator (100.804917ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3120.463041

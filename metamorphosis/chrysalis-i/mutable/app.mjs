@@ -25,8 +25,11 @@ async function startBundledDesktop() {
     menu: { cabinet: 'mutable/cabinet@1' },
     migration: migrateBundledArrangement,
     definitions: (shell) => [
-      flintDefinition(resources, environment, shell),
-      cabinetDefinition(resources, shell),
+      flintDefinition(resources.participants, environment, {
+        saveLayout: shell.saveLayout,
+        notice: shell.notice,
+      }),
+      cabinetDefinition(resources.participants, { activate: shell.activate }),
       ...createInstrumentDefinitions(knowledge),
     ],
   });

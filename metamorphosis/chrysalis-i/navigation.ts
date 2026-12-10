@@ -41,6 +41,29 @@ export function navigatorFor(
   root: Ref,
   mayEnter: (candidate: Ref, origin: Ref) => boolean = () => true,
 ) {
+  // Only a mounted role publishes this directory. Acquiring the view or receiving a
+  // structural change already reads its ordered children. Reuse that image for
+  // borrowed traversal instead of rebuilding every sibling on a boundary arrow.
+  type MountedRole = {
+    /** Borrowed role snapshot in the owner’s declared order until structural reconciliation. */
+    children: readonly Ref[];
+    /** Owner/Block identity to zero-based index in that same snapshot for the navigation solver. */
+    ordinals: ReadonlyMap<string, number>;
+  };
+  const mountedRoles = new Map<string, MountedRole>();
+  const roleKey = (parent: Ref, role: string) => JSON.stringify([parent.owner, parent.id, role]);
+  /** Read successive siblings lazily while the navigator tests their entry policies.
+   * A role without a mounted index uses the provider's existing headless fallback. */
+  function following(parent: Ref, role: string, child: Ref, advance: boolean) {
+    const mounted = mountedRoles.get(roleKey(parent, role));
+    const index = mounted?.ordinals.get(JSON.stringify([child.owner, child.id]));
+    if (!mounted || index === undefined) return;
+    const step = advance ? 1 : -1;
+    return (function* () {
+      for (let i = index + step; i >= 0 && i < mounted.children.length; i += step)
+        yield mounted.children[i];
+    })();
+  }
   /** Walk ownership from a candidate back to the occurrence root. A different tree yields no
    * path. */
   function findOwnedPathFromRoot(ref: Ref) {
@@ -77,6 +100,8 @@ export function navigatorFor(
       origin,
       scope: root,
       children: (role: string) => graph.targets(ref, role),
+      following: (role: string, child: Ref, advance: boolean) =>
+        following(ref, role, child, advance),
       settings: graph.settings(ref),
     };
   }
@@ -119,6 +144,21 @@ export function navigatorFor(
     }
   }
   return {
+    /** Replace a role order at view reconciliation. Its release removes only this
+     * image, including when a different occurrence has already replaced its index. */
+    rememberMountedRole(
+      parent: Ref,
+      role: string,
+      children: readonly Ref[],
+      ordinals: ReadonlyMap<string, number>,
+    ) {
+      const key = roleKey(parent, role),
+        image = { children, ordinals };
+      mountedRoles.set(key, image);
+      return () => {
+        if (mountedRoles.get(key) === image) mountedRoles.delete(key);
+      };
+    },
     /** Recompute the permitted live path from its origin and compare every step. Moved,
      * detached or denied destinations cannot complete a stale transfer. */
     current(destination: Destination): boolean {

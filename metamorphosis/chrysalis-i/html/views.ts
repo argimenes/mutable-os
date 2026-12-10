@@ -68,7 +68,7 @@ export interface ViewPort {
   /** Focus broker for this mount, absent if the host supplied no navigation solver. */
   navigation?: {
     /** Resolve a boundary-navigation intent from this Block’s current scalar gap. True means claimed. */
-    move(intent: NavigationIntent, gap: number): boolean;
+    move(intent: NavigationIntent, gap: number, column?: number): boolean;
     /** Enter an immediate owned child using its registered entry policy. */
     enter(child: Ref): boolean;
     /** Offer a logical forward or backward transition from this composite to its enclosing domain. */
@@ -115,6 +115,7 @@ function mountOrderedRoleChildren(
   element: HTMLElement,
   readChildren: () => readonly Ref[],
   mountChildWrapper: (ref: Ref) => MountedChild,
+  publishOrder?: (children: readonly Ref[], ordinals: ReadonlyMap<string, number>) => void,
 ) {
   const roleEnd = element.ownerDocument.createComment(role);
   element.append(roleEnd);
@@ -124,7 +125,12 @@ function mountOrderedRoleChildren(
    * sentinel. */
   function reconcileRoleChildren(change?: RelationshipChange) {
     const children = readChildren();
-    const next = new Set(children.map((r) => JSON.stringify([r.owner, r.id])));
+    const next = new Map<string, number>();
+    for (let i = 0; i < children.length; i++) {
+      const r = children[i];
+      next.set(JSON.stringify([r.owner, r.id]), i);
+    }
+    publishOrder?.(children, next);
     for (const [id, item] of mountedChildren) {
       if (!next.has(id)) {
         item.releaseOccurrence();
@@ -482,9 +488,9 @@ export function createViews(
             return runtime.settings?.(ref) ?? {};
           },
           navigation: navigationSession && {
-            move(intent, gap) {
+            move(intent, gap, column) {
               requireMounted();
-              return navigationSession.move(ref, intent, gap);
+              return navigationSession.move(ref, intent, gap, column);
             },
             leave(advance) {
               requireMounted();
@@ -607,11 +613,24 @@ export function createViews(
               }
               return;
             }
+            let releaseOrder: (() => void) | undefined;
+            onClose(() => releaseOrder?.());
             const reconcileRoleChildren = mountOrderedRoleChildren(
               role,
               element,
               () => targets(role),
               (child) => mountChildInNewWrapper(child, element),
+              navigationSession?.rememberMountedRole
+                ? (children, ordinals) => {
+                    releaseOrder?.();
+                    releaseOrder = navigationSession.rememberMountedRole(
+                      ref,
+                      role,
+                      children,
+                      ordinals,
+                    );
+                  }
+                : undefined,
             );
             subscribeRole(role, reconcileRoleChildren);
           },

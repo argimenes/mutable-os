@@ -14,6 +14,7 @@ import type { Registry, Ref } from '../sdk.ts';
 import type { Resource } from '../application/public.mts';
 import { editionCapabilities, type EditionSource } from './edition-context.mts';
 export * from './edition-ports.mts';
+import { navigatorFor } from '@metamorphosis/chrysalis-i1/navigation';
 import { installFoundationViews } from '@metamorphosis/chrysalis-i1/foundation/html';
 import { installLegacyMediaViews } from '../media/legacy-providers.mjs';
 import { installScholarlyBlockViews } from '../media/scholarly.mjs';
@@ -91,9 +92,14 @@ export function mountEditionOccurrence(
             if (h.value === hit.header.value) ids.push(h.id);
     ink.request(pointer, ids);
   }
-  const views = createViews(undefined, undefined, { environments: context.environment });
+  const views = createViews(
+    (graph, root) => navigatorFor(context.registry, graph, root),
+    undefined,
+    { environments: context.environment },
+  );
   installFoundationViews(views, context.registry, {
     showOwnerStatus: false,
+    navigationScrollport: scroll,
     clipboard: navigator.clipboard,
     presentation(inspection, id) {
       presentations.set(id, inspection);

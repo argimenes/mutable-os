@@ -1,0 +1,19 @@
+{
+  "chrome": "158.0.8127.108",
+  "control": true,
+  "down": {
+    "block": "short",
+    "gap": 1,
+    "x": 9.59375,
+    "y": 3,
+    "selected": ""
+  },
+  "up": {
+    "block": "short",
+    "gap": 0,
+    "x": 0,
+    "y": 3,
+    "selected": ""
+  },
+  "errors": []
+}

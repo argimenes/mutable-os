@@ -2,6 +2,14 @@
 
 **01 · Mutability. Same Thing. Many Forms.** A researcher may rename a person, rearrange a publication or reinterpret a passage while retaining what still identifies it. A quotation, an exchanged contribution or a preserved historical state can owe its meaning to being immutable. The choice of what survives each transformation belongs in the resource's passport. [Phase III directive](phase-iii-directive.md) · [Transformation witnesses](../atlas/mutability.md)
 
+## Authority and coordination
+
+**Identity, ownership, authority, presentation and activation must never be implicitly conflated.** A saved identifier names a participant across launches. Its current grant admits an operation for one lifetime. A Window, an active Application and a contextual publisher can have different owners. Record the relationships and test the refusal when only identity is shared.
+
+**Centralise coordination. Distribute responsibility. Localise state.** The host orders group retirement and Cabinet transitions so a veto preserves coherent state. The route service owns reservations, the publisher owns its offers, and an Application owns its Components. The coordinator uses narrow contracts at the boundary where their decisions must agree. [Desktop specification](../specifications/desktop-authority.md) · [Resource specification](../specifications/resource-route-ownership.md)
+
+Extension-first construction, Application and Block Sovereignty, platform independence and capability-based cooperation require independent providers to exercise the same entry points as bundled providers. Mutability, coherence guarantees and temporal leverage require decisions at the owning operation’s cadence. Human legibility and cumulative engineering intelligence require the callers, adverse controls and measured workloads to remain inspectable in the repository. [Qualification and responsibility map](../verification/authority-coherence/report.md)
+
 | Order and principle | Consequence that a reviewer can inspect |
 |---|---|
 | **Philosophical** | |

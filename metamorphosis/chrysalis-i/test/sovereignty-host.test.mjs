@@ -9,7 +9,7 @@
  */
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { createApplicationHost } from '@metamorphosis/chrysalis-i1/desktop';
+import { createApplicationHost, defineScopedCapability } from '@metamorphosis/chrysalis-i1/desktop';
 import {
   createCollationTally,
   tallyCommandKey,
@@ -159,6 +159,7 @@ test('G · a veto preserves live commands and state until the owning instance ac
 test('G · a focused inspector borrows its source until replacement; delayed results cannot reach its successor', async () => {
   const host = createApplicationHost({});
   const capability = 'collation/read-sheet-label@1';
+  const label = defineScopedCapability(capability, (value) => typeof value === 'function');
   let source;
   let inspector;
   let releaseLookup;
@@ -169,7 +170,7 @@ test('G · a focused inspector borrows its source until replacement; delayed res
     title: 'Sheet source',
     start(context) {
       source = context;
-      context.publish(new Map([[capability, () => 'folio A']]));
+      context.publish(new Map([label.provide(() => () => 'folio A')]));
       return {};
     },
   });
@@ -199,7 +200,7 @@ test('G · a focused inspector borrows its source until replacement; delayed res
   const previousInspector = inspector;
   const finishPreviousLookup = releaseLookup;
   assert.equal(inspector.capability(capability)(), 'folio A');
-  source.publish(new Map([[capability, () => 'folio B']]));
+  source.publish(new Map([label.provide(() => () => 'folio B')]));
   assert.equal(previousInspector.signal.aborted, true);
   assert.deepEqual(released, ['folio A']);
   finishPreviousLookup();

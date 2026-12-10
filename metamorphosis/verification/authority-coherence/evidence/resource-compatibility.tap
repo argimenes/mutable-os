@@ -1,0 +1,160 @@
+(node:8772) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:8773) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: two independent providers can share a Document but cannot annex its existing canonical route
+ok 1 - two independent providers can share a Document but cannot annex its existing canonical route
+  ---
+  duration_ms: 323.79275
+  ...
+# Subtest: headless acquisition retains one canonical route and no persistent Window or geometry
+ok 2 - headless acquisition retains one canonical route and no persistent Window or geometry
+  ---
+  duration_ms: 31.372625
+  ...
+# Subtest: participant service cannot obtain a system writer or replace its Cabinet authenticator
+ok 3 - participant service cannot obtain a system writer or replace its Cabinet authenticator
+  ---
+  duration_ms: 32.961375
+  ...
+# (node:8774) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: memory provider qualifies capture, conflict, failure, uncertainty, restart and independent Workspace
+ok 4 - memory provider qualifies capture, conflict, failure, uncertainty, restart and independent Workspace
+  ---
+  duration_ms: 348.813167
+  ...
+# Subtest: folder provider qualifies capture, conflict, failure, uncertainty, restart and independent Workspace
+ok 5 - folder provider qualifies capture, conflict, failure, uncertainty, restart and independent Workspace
+  ---
+  duration_ms: 228.563834
+  ...
+# Subtest: resolver coalesces sibling, root and child requests; cancels individual and abandoned acquisitions
+ok 6 - resolver coalesces sibling, root and child requests; cancels individual and abandoned acquisitions
+  ---
+  duration_ms: 56.40875
+  ...
+# Subtest: registered commands admit native and independent edits with the same refusal and capability checks
+ok 7 - registered commands admit native and independent edits with the same refusal and capability checks
+  ---
+  duration_ms: 52.08825
+  ...
+# Subtest: opaque data and sparse identities survive a registered, absent and restored extension
+ok 8 - opaque data and sparse identities survive a registered, absent and restored extension
+  ---
+  duration_ms: 172.201834
+  ...
+# Subtest: typing cost is independent of unrelated files and Blocks, history stays bounded, Save cuts groups
+ok 9 - typing cost is independent of unrelated files and Blocks, history stays bounded, Save cuts groups
+  ---
+  duration_ms: 117.497125
+  ...
+# Subtest: process death at either side of replacement leaves a complete readable file
+ok 10 - process death at either side of replacement leaves a complete readable file
+  ---
+  duration_ms: 521.672125
+  ...
+# Subtest: application registration serves a headless caller and two disposable surfaces during Save
+ok 11 - application registration serves a headless caller and two disposable surfaces during Save
+  ---
+  duration_ms: 9.256083
+  ...
+# Subtest: Workspace admission preserves opaque fields and external placement identity or refuses a corrupt shell
+ok 12 - Workspace admission preserves opaque fields and external placement identity or refuses a corrupt shell
+  ---
+  duration_ms: 14.1475
+  ...
+# Subtest: a later explicit Save verifies an earlier uncertain replacement before writing new edits
+ok 13 - a later explicit Save verifies an earlier uncertain replacement before writing new edits
+  ---
+  duration_ms: 11.728875
+  ...
+# Subtest: Workspace round-trips independent Application instances and explicitly shared placements
+ok 14 - Workspace round-trips independent Application instances and explicitly shared placements
+  ---
+  duration_ms: 23.275458
+  ...
+# Subtest: dirty veto preserves mounts; accepted close revokes before callbacks and releases despite failures
+ok 15 - dirty veto preserves mounts; accepted close revokes before callbacks and releases despite failures
+  ---
+  duration_ms: 8.568458
+  ...
+# Subtest: closing inside present disposes the returned surface and leaves an independent peer usable
+ok 16 - closing inside present disposes the returned surface and leaves an independent peer usable
+  ---
+  duration_ms: 8.490292
+  ...
+# Subtest: prepared action must match discovery even when both grants are held
+ok 17 - prepared action must match discovery even when both grants are held
+  ---
+  duration_ms: 11.464417
+  ...
+# Subtest: provider settings agree across core creation, application save and cold admission of an empty draft
+ok 18 - provider settings agree across core creation, application save and cold admission of an empty draft
+  ---
+  duration_ms: 19.975666
+  ...
+# (node:8775) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: headless acquisition persists an Application and a resource reference without creating Window geometry
+ok 19 - headless acquisition persists an Application and a resource reference without creating Window geometry
+  ---
+  duration_ms: 238.697459
+  ...
+# Subtest: another definition, a sibling instance and forged owner strings cannot acquire an existing route
+ok 20 - another definition, a sibling instance and forged owner strings cannot acquire an existing route
+  ---
+  duration_ms: 50.941125
+  ...
+# Subtest: a restored owner reserves its route before an asynchronous open and releases that reservation after failure or cancellation
+ok 21 - a restored owner reserves its route before an asynchronous open and releases that reservation after failure or cancellation
+  ---
+  duration_ms: 29.861417
+  ...
+# Subtest: canonical ownership repairs a stale layout without assigning it to a same-definition sibling
+ok 22 - canonical ownership repairs a stale layout without assigning it to a same-definition sibling
+  ---
+  duration_ms: 67.629375
+  ...
+# Subtest: replaying the owner ID on a fresh launch does not reissue the saved route grant
+ok 23 - replaying the owner ID on a fresh launch does not reissue the saved route grant
+  ---
+  duration_ms: 50.447042
+  ...
+# Subtest: the delegated participant object lacks Cabinet administration and an unrelated host cannot mint a grant
+ok 24 - the delegated participant object lacks Cabinet administration and an unrelated host cannot mint a grant
+  ---
+  duration_ms: 21.599709
+  ...
+# Subtest: removing a canonical route during a pending read cannot resurrect that route
+ok 25 - removing a canonical route during a pending read cannot resurrect that route
+  ---
+  duration_ms: 18.466167
+  ...
+# Subtest: several resource edges share one participant and ordinary resource input bypasses Workspace capture
+ok 26 - several resource edges share one participant and ordinary resource input bypasses Workspace capture
+  ---
+  duration_ms: 89.229125
+  ...
+# (node:8776) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: the shipping Desktop and its dependencies are Application-independent
+ok 27 - the shipping Desktop and its dependencies are Application-independent
+  ---
+  duration_ms: 2369.343792
+  ...
+# Subtest: static controls reject barrels, self-exports, lazy imports and privileged state reads
+ok 28 - static controls reject barrels, self-exports, lazy imports and privileged state reads
+  ---
+  duration_ms: 2.706208
+  ...
+1..28
+# tests 28
+# suites 0
+# pass 28
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5174.27725

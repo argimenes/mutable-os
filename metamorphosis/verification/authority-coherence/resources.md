@@ -1,0 +1,26 @@
+# Canonical route correction and resource responsibility review
+
+At `0834fead`, acquiring a saved route accepted caller-supplied owner and definition strings. The resource service looked up a Window by ID, opened its Document and returned another client entitled to remove the same Window. The Workspace allocated Window, Application and Document placements whenever it acquired a resource. The retained controls reproduced unauthorized acquisition, invented geometry and misdelivery of recovered state. All four initial tests failed. [Baseline output](evidence/route-authority-0834fead.tap) · [Independent review control](evidence/resource-before.txt)
+
+| Responsibility at the rejected revision | Current owner and reason for the boundary |
+| --- | --- |
+| One resource-service closure verified Cabinet selections, held the active root and serialized both files. | The Cabinet persistence coordinator owns prepared and accepted roots, conditional tokens and publication ordering. Its only callback asks the resource service to finish admitting newly saved bindings before Workspace capture. [Cabinet persistence](../../chrysalis-i/mutable/cabinet-persistence.mts) |
+| The same closure interpreted external media and retained shared draft storage and source grants. | The working-image manager owns converted images and their storage. It reconciles concurrent admissions to the same source generation and releases the final external grant. [Working images](../../chrysalis-i/mutable/working-images.mts) |
+| Acquiring a client implicitly assigned a Window and relied on its ID to delete the canonical record. | The route coordinator authenticates a live grant, compares durable ownership, reserves an acquisition token, and releases by token identity. The Workspace writer separately commits and journals the graph changes. [Route ownership](../../chrysalis-i/mutable/route-ownership.mts) · [Workspace graph](../../chrysalis-i/application/workspace-routes.mts) |
+| One client controlled a session, pending first Save, native persistence and last-client discard. | The resource service still coordinates those operations. Acquisition has one place to unwind a partial session, pending binding, reservation and working image. Native clients share a resolver. Each mounted presenter and each released lease belongs to one acquired session. [Resource coordinator](../../chrysalis-i/mutable/resources.mts) |
+| Application providers received the Cabinet controller and the shell object at composition. | The composition injects frozen participant operations, a Cabinet label/ID and selected shell functions. The participant receives no Workspace writer, resolver, conditional storage, lifecycle verifier installer or host-wide command issuer. [Composition](../../chrysalis-i/mutable/app.mjs) |
+
+## Trace and controls
+
+The first useful breakpoint for an unauthorized route is `reserve`, before resolver I/O. `commit` distinguishes an expired grant, a changed stored route and a changed Document. `release` compares the generation token before touching Workspace membership. Saving the Workspace while a Document has never been saved yields no dangling route. During recovery, one addressed route lookup copies only its record. The full inventory is read at reconciliation and the graph projection is replaced at a committed Workspace structure change. None of those operations subscribes to text revisions. [SDK specification](../../specifications/resource-route-ownership.md)
+
+The permanent controls exercise foreign and same-definition claimants, duplicate simultaneous opens, fabricated authority, a failed read, cancellation before a resolver completes, actual restoration, privileged removal during I/O and a stale release after reacquisition. They also verify one participant Block with two independent edges to the same writer, and zero Workspace captures or inventory reads during a real resource edit. The separate Chrome exercise switched and restored real Cabinets and reopened a saved Document after an absent-provider save. [Route controls](../../chrysalis-i/test/resource-route-authority.test.mjs) · [Candidate output](evidence/route-authority.tap) · [Cabinet journey](evidence/resource-browser.json)
+
+The compatibility journey supplied legacy Window graphs and a stale layout that omitted a valid resource, then cold-started the shipped Desktop twice. The application visibly reopened both named Documents. The unavailable provider retained its original payload and single route. The test compared both files byte-for-byte. Historic geometry remains available to consumers that explicitly use the I2 placement contract. [Cold-restoration evidence](evidence/legacy-cabinet.json)
+
+## Glossary
+
+- [Application](../../ontology/glossary.md#concept-application) — enduring participant with independently installed code and its own private state.
+- [Cabinet](../../ontology/glossary.md#concept-cabinet) — verified directory owning the Workspace graph and its conditional storage binding.
+- [Lease](../../ontology/glossary.md#term-lease) — a revocable participant’s access to one shared resource writer.
+- [Workspace](../../ontology/glossary.md#term-workspace-layout) — graph of resource references and historical presentation records.

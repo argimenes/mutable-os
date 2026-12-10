@@ -1,0 +1,32 @@
+{
+  "browser": "158.0.8127.108",
+  "expected": {
+    "explicit": {
+      "physical": "reading",
+      "focused": "reading",
+      "sourceId": "reading"
+    },
+    "background": {
+      "physical": "index",
+      "focused": "index",
+      "sourceId": "reading"
+    }
+  },
+  "observed": {
+    "explicit": {
+      "physical": "writing",
+      "focused": "reading",
+      "sourceId": "reading"
+    },
+    "background": {
+      "physical": "index",
+      "focused": "index",
+      "sourceId": "writing"
+    }
+  },
+  "receivers": [
+    "application",
+    "application"
+  ],
+  "errors": []
+}

@@ -60,9 +60,14 @@ export function createScryDefinition(reader: KnowledgeReader): ApplicationDefini
     start(context) {
       const source = editionPorts.passages.read(context);
       if (!source) throw Error('Passage selection unavailable');
-      mountScry(instrumentPanel(context, 375, 98), source, reader, context.sourceSignal, () =>
-        context.close(),
+      const query = mountScry(
+        instrumentPanel(context, 375, 98),
+        source,
+        reader,
+        context.sourceSignal,
+        () => context.close(),
       );
+      context.window().preferFocus?.(query);
       return {};
     },
   };

@@ -61,10 +61,15 @@ export interface StorageProvider {
 }
 /** The actor may inspect this Document’s semantics and request edits. Only the resident
  * writer determines which Blocks participate. The lease rechecks a grant on each one. */
-export interface LeasedStandoff extends Pick<StandoffAuthority, 'property' | 'properties' | 'headers' | 'segment' | 'query'> {
+export interface LeasedStandoff
+  extends Pick<StandoffAuthority, 'property' | 'properties' | 'headers' | 'segment' | 'query'> {
   /** Submit a detached semantic candidate against this live load at the stated revision.
    * Expiry of the lease or optional borrowing interaction during a target grant refuses the complete command. */
-  dispatch(command: SemanticCommand, revision: number, lifetime?:AbortSignal): ReturnType<StandoffAuthority['dispatch']>;
+  dispatch(
+    command: SemanticCommand,
+    revision: number,
+    lifetime?: AbortSignal,
+  ): ReturnType<StandoffAuthority['dispatch']>;
 }
 /** One client lease on a resident Document. Sibling leases share writer and
  * history. Keep epoch and revision together for invocation. close expires this
@@ -243,15 +248,51 @@ export interface WindowRecord {
 /** Own shell membership, placement and file locations. Shell edits advance its own
  * revision. Save writes the shell independently of Documents displayed within it. */
 export type PlacementSource = Pick<Topology, 'type'> | Pick<RetrievedBlock, 'ref' | 'type'>;
+/** Detached canonical resource reference. Legacy Window routes retain their historical appearance for recovery only. */
+export interface WorkspaceRoute {
+  /** Enduring reference identity. */ id: string;
+  /** Application provider entitled to interpret the reference. */ definition: string;
+  /** Owning running/restorable instance. Absent on unadopted historical Window records. */ instanceId?: string;
+  /** External authored Document identity and target. */ document: Ref;
+  /** Cabinet-relative verified binding hint. */ key?: string;
+  /** Optional legacy Window geometry in Desktop CSS pixels. */ bounds?: Bounds;
+  /** True only for an existing I2 Window chain. */ legacy?: boolean;
+}
 export interface Workspace {
+  /** Read all resource references (with or without presentation) at an explicit recovery boundary. */ readonly routes: readonly WorkspaceRoute[];
+  /** Read one detached canonical route by ID without copying unrelated participants. */ getResourceRoute(
+    id: string,
+  ): WorkspaceRoute | undefined;
+  /** Add a stored native Document reference without mounting a Window. Called by the trusted Cabinet authority. */ addResourceRoute(
+    owner: import('./workspace-routes.mts').ParticipantIdentity,
+    lease: Resource,
+  ): string;
+  /** Adopt one legacy Window route following authenticated arrangement restoration. */ claimLegacyRoute(
+    id: string,
+    owner: import('./workspace-routes.mts').ParticipantIdentity,
+  ): void;
+  /** Remove this owner's reference only after its acquisition generation has relinquished it. */ removeResourceRoute(
+    id: string,
+    owner: import('./workspace-routes.mts').ParticipantIdentity,
+  ): void;
+
   /** Monotonic publication revision of this shell, including Undo and Redo. */
   readonly revision: number;
   /** Return the admitted overrides for this occurrence after checking the actual source type. */
   placementProperties(client: string, source: PlacementSource): readonly BlockPropertyDescriptor[];
   /** Set or remove a descriptor through the Workspace writer. Source content is borrowed for capability checks. */
-  changePlacementProperties(client: string, source: PlacementSource, command: BlockPropertyCommand, expectedRevision: number): Receipt;
+  changePlacementProperties(
+    client: string,
+    source: PlacementSource,
+    command: BlockPropertyCommand,
+    expectedRevision: number,
+  ): Receipt;
   /** Observe only this placement's override edits. Removal closes this registration. */
-  subscribePlacementProperties(client: string, changed: (revision: number) => void, closed?: () => void): () => void;
+  subscribePlacementProperties(
+    client: string,
+    changed: (revision: number) => void,
+    closed?: () => void,
+  ): () => void;
   /** Replay the latest eligible shell entry against its current revision. */
   replay(direction: 'undo' | 'redo', expectedRevision: number): Receipt;
   /** True when shell revision differs from the last acknowledged shell save. */
@@ -321,7 +362,12 @@ export interface Applications<H> {
       /** Lease owned by this started session; its close event expires every presentation. */
       resource: Resource;
       /** Install one target into the supplied host and return the cleanup for that mount. */
-      present: (resource: Resource, target: Ref, host: H, context?: BlockPresentationContext) => () => void;
+      present: (
+        resource: Resource,
+        target: Ref,
+        host: H,
+        context?: BlockPresentationContext,
+      ) => () => void;
     }>,
   ): void;
   /** Resolve the provider, acquire its resource and return a session with independent mount lifetimes. */

@@ -49,16 +49,16 @@ export async function qualifyCabinetSwitch(browser, html, css) {
     const evidence = await page.evaluate(async ([a, b]) => {
       const { shell, resources, scopes, released, definition } = window.cabinetSwitch;
       const id = await shell.host.launch(definition.key);
-      await shell.host.execute('collation/mark-sheet@1');
+      await shell.host.execute('collation/mark-sheet@1', id);
       await shell.saveLayout();
       const noUnstoredRoute =
-        resources.current.workspace.windows.length === 0 &&
+        resources.current.workspace.routes.length === 0 &&
         !(await resources.list()).some((entry) => entry.name === 'sheet.ink');
       const refused = (await shell.activate(b.id)) === false;
       const activeAfterVeto = resources.current.name;
       const old = scopes[0];
       const stillEditable = !(old.signal.aborted || old.lease.closed);
-      await shell.host.execute('collation/file-sheet@1');
+      await shell.host.execute('collation/file-sheet@1', id);
       // The Document is saved but its new Window has never been published. Reading the
       // old on-disk Desktop before publishing must not lose the current arrangement.
       const sameChoiceAccepted = await shell.activate(a.id);
@@ -86,7 +86,7 @@ export async function qualifyCabinetSwitch(browser, html, css) {
         !shell.host.running(definition.key) &&
         dormant.id === id &&
         dormant.routes.includes(savedRoute) &&
-        resources.current.workspace.windows.some((ref) => ref.id === savedRoute);
+        resources.current.workspace.routes.some((ref) => ref.id === savedRoute);
       await shell.activate(b.id);
       shell.host.register(definition);
       await shell.activate(a.id);

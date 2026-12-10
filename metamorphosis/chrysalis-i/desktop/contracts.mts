@@ -7,6 +7,20 @@
  */
 import type { Bounds } from '../application/resource-contracts.mts';
 export type { Bounds };
+declare const grantIdentity: unique symbol;
+/** Opaque authority for one host-admitted instance generation. Services authenticate
+ * object identity against their own host before admitting an acquisition. */
+export interface ApplicationGrant {
+  /** Compile-time brand. The host-local verifier supplies the runtime check. */
+  readonly [grantIdentity]: true;
+}
+declare const commandTargetIdentity: unique symbol;
+/** Exact destination for commands. A palette may keep this handle without gaining
+ * permission to open resources for the participant it addresses. */
+export interface CommandTarget {
+  /** Distinct brand for a host-issued command destination. */
+  readonly [commandTargetIdentity]: true;
+}
 export type EndReason = 'close' | 'shutdown' | 'withdraw' | 'source' | 'failed';
 export interface HostedWindow {
   /** Container for this provider's internal components. */
@@ -15,6 +29,14 @@ export interface HostedWindow {
   bounds(): Bounds;
   /** Bring this surface to the front. */
   activate(): void;
+  /** Remember the provider-selected component for the next explicit physical focus request. */
+  preferFocus?(target: HTMLElement): void;
+  /** Raise this Window without activating or moving keyboard focus. */
+  raise?(): void;
+  /** Ask the surface to focus its last component or its shell-owned focus anchor. */
+  focusInput?(): void;
+  /** Admit physical input once the asynchronous starter has committed. */
+  ready?(): void;
   /** Restore Desktop-local stacking depth without emitting physical focus. */
   restoreDepth?(z: number): void;
   /** Detach the surface and its input listeners. The instance can continue headless. */
@@ -29,8 +51,12 @@ export interface PresentationRequest {
   icon?: string;
   /** Preferred or restored Desktop-local bounds. */
   bounds?: Bounds;
-  /** Report physical activation independently of the pinned context. */
+  /** Report actual keyboard focus entering this surface. */
   focus(): void;
+  /** Report physical focus leaving this surface. */
+  blur?(): void;
+  /** Report user activation without asserting that keyboard focus has moved. */
+  activate?(): void;
   /** Ask the instance guard before closing. */
   close(): void;
 }
@@ -69,6 +95,10 @@ export interface OpenRequest {
 export interface ApplicationContext {
   /** Stable identity independent of presenters and resources. */
   readonly id: string;
+  /** Unforgeable grant tied to this running generation and its admitted restoration routes. */
+  readonly grant: ApplicationGrant;
+  /** Explicitly choose this Application as contextual publisher. */
+  selectContext(): void;
   /** Expires before provider cleanup, also on failed initialisation. */
   readonly signal: AbortSignal;
   /** Borrowed operations must honour this signal at admission and publication. Source replacement expires it before instance cleanup. */
@@ -125,6 +155,8 @@ export interface ApplicationDefinition {
   singleton?: boolean;
   /** False for transient dialogs and captured interactions. */
   persistent?: boolean;
+  /** Accept contextual selection on activation even before the first resource opens. */
+  suppliesContext?: boolean;
   /** Pin this instance to a source generation exporting every listed port. */
   requires?: readonly string[];
   /** Resource categories for which this provider accepts offers. */
@@ -146,6 +178,8 @@ export interface Arrangement {
   schema: 2;
   /** Live or dormant participants. */
   instances: SavedInstance[];
+  /** Last activated Application, independent of physical input and selected publisher. Older profiles restore the focused participant here. */
+  active?: string;
   /** Last focused instance, which may borrow another source. */
   focused?: string;
   /** Last logical source publisher, retained independently of keyboard focus. */

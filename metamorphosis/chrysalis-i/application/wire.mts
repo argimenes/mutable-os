@@ -132,8 +132,8 @@ export interface WirePlacement {
   bounds?: Bounds;
 }
 export interface WorkspaceFile extends WireOwner {
-  /** The Workspace placement profile retains its original generation. */
-  schema: 1;
+  /** Generation 1 stores legacy Window chains. Generation 2 additionally permits independent Application resource edges. */
+  schema: 1 | 2;
   /** Selects shell reconstruction. */
   kind: 'workspace';
   /** External owner to relative storage binding hints. */

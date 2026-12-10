@@ -1,0 +1,285 @@
+/** Own one Window’s tab membership, selection, pending I/O and retirement. The
+ * resource service owns each canonical lease. A tab publishes only its edition capabilities.
+ * Closing a Window evaluates one coherent version across all of its remaining tab leases.
+ *
+ * Glossary
+ * [Occurrence](../../../ontology/glossary.md#term-occurrence) — an independently mounted Document view.
+ * [Workspace](../../../ontology/glossary.md#term-workspace-layout) — owner of durable participation routes.
+ */
+import type {
+  ParticipantResources,
+  ResourceClient,
+  ResourceRequest,
+} from '@metamorphosis/chrysalis-i1/desktop/resources';
+import type {
+  ApplicationContext,
+  LaunchInput,
+  ApplicationInstance,
+} from '@metamorphosis/chrysalis-i1/desktop';
+import {
+  mountEditionOccurrence,
+  type MountedEdition,
+  type EditionOptions,
+} from '@metamorphosis/chrysalis-i1/edition';
+import { dialog } from '../../host/window-controls.mjs';
+import { action, el, report } from '../ui.mjs';
+import type { FlintWindow } from './flint-window.mts';
+import { readFlintState, readResourceOffer } from './flint-state.mts';
+/** One bound file operation. Save/Adoption can borrow this handle without access to
+ * the tab collection, DOM projection or public context publication. */
+interface FlintFile {
+  /** Resource client still owned by the tab. */ client: ResourceClient;
+  /** True during an accepted Save or Adoption request. */ busy: boolean;
+  /** Previously acknowledged native copy awaiting a successful tab handover. */ adopted?: {
+    /** Native binding that accepted the copy. */ key: string;
+    /** Exact source revision copied. Later changes require a new decision. */ revision: number;
+  };
+}
+interface FlintTab {
+  /** Resource and file-operation state. */ file: FlintFile;
+  /** Per-occurrence scrolling container. */ pane: HTMLElement;
+  /** The public presentation and its current logical caret. */ view: MountedEdition;
+  /** This tab's selectable title. */ button: HTMLButtonElement;
+}
+/** Build an empty tab owner. Subsequent restore or open attempts enrol cleanup before
+ * publishing a ready occurrence. Another instance cannot access this private collection. */
+export function createFlintTabs(
+  ctx: ApplicationContext,
+  resources: ParticipantResources,
+  environment: EditionOptions['environment'],
+  window: FlintWindow,
+  initialRoutes: readonly string[] = [],
+) {
+  const { tabbar, reading, title, fidelity } = window;
+  const tabs = new Set<FlintTab>(),
+    unresolved = new Set(initialRoutes ?? []);
+  let active: FlintTab | undefined;
+  // Only explicit tab choices and open requests advance this sequence. A late
+  // acquisition can supply a background tab without reversing a newer user choice.
+  let selectionRequest = 0;
+  // Counts accepted asynchronous operations still owned by this instance, including
+  // file prompts and acquisition. A nested operation has a separate completion.
+  let pending = 0;
+  // Cumulative changes of operation lifetime; asynchronous close guards compare this
+  // with current membership and resource revisions only at lifecycle boundaries.
+  let operationRevision = 0;
+  async function performFileWork<T>(operation: () => Promise<T>): Promise<T> {
+    ctx.signal.throwIfAborted();
+    pending++;
+    operationRevision++;
+    try {
+      return await operation();
+    } finally {
+      pending--;
+      operationRevision++;
+    }
+  }
+  /** Capture the version a discard decision would authorise. This scan is exclusive
+   * to explicit closure and Cabinet transitions. Typing only updates the lease's revision. */
+  function closeRevision() {
+    return JSON.stringify([
+      operationRevision,
+      pending,
+      ...[...tabs].map((t) => [
+        t.file.client.route,
+        t.file.client.lease.epoch,
+        t.file.client.lease.revision,
+        t.file.client.lease.dirty,
+        t.file.busy,
+      ]),
+    ]);
+  }
+  function current() {
+    if (!active) throw Error('Open a Document in Flint first');
+    return active;
+  }
+  /** Move selection within this instance and revoke the old occurrence generation. */
+  function select(tab: FlintTab) {
+    if (active && active !== tab) active.pane.hidden = true;
+    active = tab;
+    tab.pane.hidden = false;
+
+    for (const t of tabs) t.button.classList.toggle('current', t === tab);
+    title.textContent = tab.file.client.name;
+    fidelity.textContent = tab.file.client.fidelity ?? '';
+    ctx.publish(tab.view.capabilities);
+  }
+  /** Acquire first, then mount and publish. Failure releases partially acquired leases. */
+  function openTab(request: ResourceRequest, scroll = 0) {
+    const requestedSelection = ++selectionRequest;
+    return performFileWork(() => acquireTab(request, scroll, requestedSelection));
+  }
+  /** Mount only after acquisition succeeds; a failed presenter releases its partially opened client. */
+  async function acquireTab(request: ResourceRequest, scroll: number, requestedSelection: number) {
+    let client: ResourceClient | undefined, view: MountedEdition | undefined;
+    const pane = el('article', 'folio');
+    pane.hidden = true;
+    try {
+      client = await resources.acquire({
+        grant: ctx.grant,
+        request,
+
+        present(lease, ref, element) {
+          if (!client) throw Error('Resource client unavailable for mounting');
+          const mounted = mountEditionOccurrence(lease, element, {
+            registry: resources.media.registry,
+            environment,
+            demo: !!client.draft && !client.draft.adoptable,
+            title: client.name,
+          });
+          view = mounted;
+          return mounted.close;
+        },
+      });
+      ctx.signal.throwIfAborted();
+      reading.append(pane);
+      client.session.mount(pane, client.lease.root);
+      if (!view) throw Error('Edition presenter did not mount');
+      const tab: FlintTab = {
+        file: { client, busy: false },
+        pane,
+        view,
+        button: action(client.name, () => {
+          selectionRequest++;
+          select(tab);
+          ctx.selectContext();
+        }),
+      };
+      tabbar.append(tab.button);
+      tabs.add(tab);
+      if (client.route) unresolved.delete(client.route);
+      const showDirty = () => {
+        tab.button.textContent = tab.file.client.name + (tab.file.client.lease.dirty ? ' •' : '');
+      };
+      client.lease.subscribeOwner('dirty', showDirty);
+      showDirty();
+      if (!active || selectionRequest === requestedSelection) select(tab);
+      pane.scrollTop = scroll;
+      return tab;
+    } catch (error) {
+      pane.remove();
+      client?.release(!!request.route);
+      if (error instanceof Error && 'code' in error && error.code === 'protected') {
+        await dialog(error.message, ['Close']);
+        return;
+      }
+      throw error;
+    }
+  }
+  function releaseTab(t: FlintTab, keep = false) {
+    if (t === active) {
+      ctx.signal.aborted || ctx.publish(undefined);
+      active = undefined;
+    }
+    tabs.delete(t);
+    t.file.client.release(keep);
+    t.button.remove();
+    t.pane.remove();
+  }
+  async function closeTab(t: FlintTab | undefined, force = false) {
+    if (!t) return;
+    if (t.file.busy) throw Error('Wait for the accepted file operation');
+    if (!force && t.file.client.lease.needsCloseDecision) {
+      const version = closeRevision();
+      if (
+        (
+          await dialog('Discard unsaved changes to ' + t.file.client.name + '?', [
+            'Keep editing',
+            'Discard',
+          ])
+        ).choice !== 'Discard'
+      )
+        return;
+      if (version !== closeRevision()) throw Error('Document changed during the close decision');
+    }
+    if (!tabs.has(t)) return;
+    releaseTab(t);
+    if (!active) {
+      const next = [...tabs].at(-1);
+      if (next) select(next);
+      else {
+        title.textContent = 'Flint';
+        fidelity.textContent = '';
+      }
+    }
+  }
+  // Failed/aborted initialization releases all acquired clients without deleting stored routes.
+  ctx.own(() => {
+    for (const t of [...tabs]) releaseTab(t, true);
+  });
+
+  /** Reacquire each canonical route using the instance grant. Unavailable members stay
+   * in the unresolved set. The provider's saved selection is applied after the opens. */
+  async function restoreTabs(input: LaunchInput) {
+    const saved = readFlintState(input.state);
+    for (const id of [...unresolved])
+      try {
+        await openTab({ route: id }, saved.tabs.find((s) => s.id === id)?.scroll ?? 0);
+      } catch (error) {
+        report(error);
+      }
+    if (input.argument) {
+      const offer = input.argument;
+      if (typeof offer === 'object' && 'duplicate' in offer && resources.isClient(offer.duplicate))
+        await openTab({ duplicate: offer.duplicate });
+      else await openTab(readResourceOffer(offer));
+    }
+    const selected = [...tabs].find((t) => t.file.client.route === saved.active);
+    if (selected) select(selected);
+  }
+  /** Select a successfully mounted native binding when Adoption resumes a handover. */
+  function selectStoredBinding(key: string) {
+    const existing = [...tabs].find((tab) => !tab.file.client.draft && tab.file.client.key === key);
+    if (existing) select(existing);
+    return !!existing;
+  }
+  const instance: ApplicationInstance = {
+    open: async (request) => {
+      await openTab(readResourceOffer(request.value));
+    },
+    routes: () => [
+      ...unresolved,
+      ...[...tabs]
+        .filter((t) => t.file.client.route && t.file.client.lease.stored)
+        .map((t) => t.file.client.route!),
+    ],
+    capture: () => ({
+      version: 1,
+      tabs: [...tabs]
+        .filter((t) => t.file.client.route && t.file.client.lease.stored)
+        .map((t) => ({ id: t.file.client.route, scroll: t.pane.scrollTop })),
+      active: active?.file.client.route,
+    }),
+    dirty: () => pending > 0 || [...tabs].some((t) => t.file.busy || t.file.client.lease.dirty),
+    closeRevision,
+    async canClose(closing) {
+      if (pending || [...tabs].some((t) => t.file.busy) || resources.busy) return false;
+      if (![...tabs].some((t) => resources.wouldDiscard(t.file.client, closing))) return true;
+      return (
+        (await dialog('Discard unsaved changes and close Flint?', ['Keep editing', 'Discard']))
+          .choice === 'Discard'
+      );
+    },
+    dispose(reason) {
+      for (const t of [...tabs]) releaseTab(t, reason !== 'close');
+    },
+  };
+  /** A completed Adoption may close only its original, still-owned file handle. */
+  async function finishAdoption(file: FlintFile) {
+    const tab = [...tabs].find((t) => t.file === file);
+    if (tab) await closeTab(tab, true);
+  }
+  return {
+    instance,
+    restoreTabs,
+    openTab,
+    performFileWork,
+    selectStoredBinding,
+    finishAdoption,
+    currentFile: () => current().file,
+    currentTarget: () => current().view.activeTarget(),
+    hasSelection: () => !!active,
+    closeSelected: () => closeTab(active),
+  };
+}
+export type FlintTabs = ReturnType<typeof createFlintTabs>;

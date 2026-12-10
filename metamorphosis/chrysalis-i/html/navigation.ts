@@ -12,7 +12,13 @@
 import type { NavigationIntent, Ref, Topology } from '../sdk.ts';
 import type { Destination, Resolution, navigatorFor } from '../navigation.ts';
 
+export interface VerticalCaretEntry {
+  /** Destination line approached from the preceding or following Block. */ edge: 'start' | 'end';
+  /** Preferred CSS-pixel x coordinate from the source Text surface’s left edge, retained across short lines. */ column: number;
+}
 export interface CaretTarget {
+  /** Place a caret on the entry line of an activated occurrence using native shaped text. */
+  focusVertical?(entry: VerticalCaretEntry): void;
   /** Place the caret at the Block start, end or a supplied Block-local scalar gap. */
   focus(position: 'start' | 'end' | number): void;
 }
@@ -62,6 +68,7 @@ export function mountNavigation(
     result: Destination,
     position: 'start' | 'end' | number,
     transferLifetime: AbortController,
+    entry?: VerticalCaretEntry,
   ) {
     const { path } = result;
     try {
@@ -91,7 +98,8 @@ export function mountNavigation(
       }
       // The resulting focusin is a consequence of this completed request.
       pendingTransfer = undefined;
-      target.focus(position);
+      if (entry && target.focusVertical) target.focusVertical(entry);
+      else target.focus(position);
     } catch (error) {
       if (!transferLifetime.signal.aborted) {
         failed(error);
@@ -104,7 +112,11 @@ export function mountNavigation(
   }
   /** Cancel prior focus work. A focus path watches user input until completion, a stop
    * consumes the boundary intent, and delegation leaves the event to the caller. */
-  function applyNavigationResolution(result: Resolution, position: 'start' | 'end' | number) {
+  function applyNavigationResolution(
+    result: Resolution,
+    position: 'start' | 'end' | number,
+    entry?: VerticalCaretEntry,
+  ) {
     cancelPendingFocusTransfer();
     if (result.kind === 'focus') {
       requestedPath = result.path;
@@ -129,10 +141,12 @@ export function mountNavigation(
           },
         );
       }
-      void activateAncestorsAndFocusTarget(result, position, transferLifetime).finally(() => {
-        stopWatching();
-        transferLifetime.signal.removeEventListener('abort', stopWatching);
-      });
+      void activateAncestorsAndFocusTarget(result, position, transferLifetime, entry).finally(
+        () => {
+          stopWatching();
+          transferLifetime.signal.removeEventListener('abort', stopWatching);
+        },
+      );
     }
     return result.kind !== 'delegate';
   }
@@ -152,16 +166,20 @@ export function mountNavigation(
   }
   return {
     cancel: cancelPendingFocusTransfer,
+    rememberMountedRole: solver.rememberMountedRole,
     remember: rememberCaretForAncestors,
     target: (ref: Ref, target: CaretTarget) =>
       registerNavigationParticipant(caretTargets, ref, target),
     gate: (ref: Ref, activate: Activate) =>
       registerNavigationParticipant(activationGates, ref, activate),
-    move(ref: Ref, intent: NavigationIntent, gap: number) {
+    move(ref: Ref, intent: NavigationIntent, gap: number, column?: number) {
       const vertical = intent.direction === 'up' || intent.direction === 'down';
       return applyNavigationResolution(
         solver.resolve(ref, intent),
         vertical ? gap : intent.advance ? 'start' : 'end',
+        vertical && column !== undefined
+          ? { edge: intent.advance ? 'start' : 'end', column }
+          : undefined,
       );
     },
     /** Prefer a remembered descendant at the same revision if it still lies under this Block.

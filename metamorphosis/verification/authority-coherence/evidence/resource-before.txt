@@ -1,0 +1,131 @@
+(node:7070) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:7088) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ two independent providers can share a Document but cannot annex its existing canonical route (67.928875ms)
+  AssertionError [ERR_ASSERTION]: An unauthorised join removed the live canonical route
+      at TestContext.<anonymous> (file:///private/tmp/metamorphosis-authority-baseline.ieuxit/metamorphosis/chrysalis-i/test/authority-resource-review.test.mjs:84:10)
+      at async Test.run (node:internal/test_runner/test:935:9)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '=='
+  }
+
+✖ headless acquisition retains one canonical route and no persistent Window or geometry (15.155917ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   bounds: {
+  +     height: 430,
+  +     width: 600,
+  +     x: 16,
+  +     y: 16,
+  +     z: 0
+  +   },
+  +   canonicalInstance: undefined,
+  +   windowCount: 1
+  -   bounds: undefined,
+  -   canonicalInstance: 'headless-writer',
+  -   windowCount: 0
+    }
+  
+      at TestContext.<anonymous> (file:///private/tmp/metamorphosis-authority-baseline.ieuxit/metamorphosis/chrysalis-i/test/authority-resource-review.test.mjs:113:10)
+      at async Test.run (node:internal/test_runner/test:935:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:633:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { canonicalInstance: undefined, bounds: { x: 16, y: 16, width: 600, height: 430, z: 0 }, windowCount: 1 },
+    expected: { canonicalInstance: 'headless-writer', bounds: undefined, windowCount: 0 },
+    operator: 'deepStrictEqual'
+  }
+
+✖ participant service cannot obtain a system writer or replace its Cabinet authenticator (10.595375ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + [Function: storage]
+  - undefined
+  
+      at TestContext.<anonymous> (file:///private/tmp/metamorphosis-authority-baseline.ieuxit/metamorphosis/chrysalis-i/test/authority-resource-review.test.mjs:125:10)
+      at async Test.run (node:internal/test_runner/test:935:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:633:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    expected: undefined,
+    operator: 'strictEqual'
+  }
+
+ℹ tests 3
+ℹ suites 0
+ℹ pass 0
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 757.52675
+
+✖ failing tests:
+
+test at test/authority-resource-review.test.mjs:68:1
+✖ two independent providers can share a Document but cannot annex its existing canonical route (67.928875ms)
+  AssertionError [ERR_ASSERTION]: An unauthorised join removed the live canonical route
+      at TestContext.<anonymous> (file:///private/tmp/metamorphosis-authority-baseline.ieuxit/metamorphosis/chrysalis-i/test/authority-resource-review.test.mjs:84:10)
+      at async Test.run (node:internal/test_runner/test:935:9)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '=='
+  }
+
+test at test/authority-resource-review.test.mjs:101:1
+✖ headless acquisition retains one canonical route and no persistent Window or geometry (15.155917ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   bounds: {
+  +     height: 430,
+  +     width: 600,
+  +     x: 16,
+  +     y: 16,
+  +     z: 0
+  +   },
+  +   canonicalInstance: undefined,
+  +   windowCount: 1
+  -   bounds: undefined,
+  -   canonicalInstance: 'headless-writer',
+  -   windowCount: 0
+    }
+  
+      at TestContext.<anonymous> (file:///private/tmp/metamorphosis-authority-baseline.ieuxit/metamorphosis/chrysalis-i/test/authority-resource-review.test.mjs:113:10)
+      at async Test.run (node:internal/test_runner/test:935:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:633:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { canonicalInstance: undefined, bounds: { x: 16, y: 16, width: 600, height: 430, z: 0 }, windowCount: 1 },
+    expected: { canonicalInstance: 'headless-writer', bounds: undefined, windowCount: 0 },
+    operator: 'deepStrictEqual'
+  }
+
+test at test/authority-resource-review.test.mjs:122:1
+✖ participant service cannot obtain a system writer or replace its Cabinet authenticator (10.595375ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + [Function: storage]
+  - undefined
+  
+      at TestContext.<anonymous> (file:///private/tmp/metamorphosis-authority-baseline.ieuxit/metamorphosis/chrysalis-i/test/authority-resource-review.test.mjs:125:10)
+      at async Test.run (node:internal/test_runner/test:935:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:633:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    expected: undefined,
+    operator: 'strictEqual'
+  }

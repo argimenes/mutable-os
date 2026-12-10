@@ -28,8 +28,11 @@ export async function checkBrowserComposition(transport: CabinetTransport) {
     services: resources,
     definitions(shell: DesktopShell): ApplicationDefinition[] {
       return [
-        flintDefinition(resources, createRenderingEnvironments(), shell),
-        cabinetDefinition(resources, shell),
+        flintDefinition(resources.participants, createRenderingEnvironments(), {
+          saveLayout: shell.saveLayout,
+          notice: shell.notice,
+        }),
+        cabinetDefinition(resources.participants, { activate: shell.activate }),
       ];
     },
   };

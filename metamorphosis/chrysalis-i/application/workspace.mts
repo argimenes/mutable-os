@@ -19,6 +19,11 @@ import {
   registeredWireBlockProperties,
   requireDistinctWirePropertyGroups,
 } from './block-property-codec.mts';
+import {
+  projectResourceRoutes,
+  attachResourceRoute,
+  detachResourceRoute,
+} from './workspace-routes.mts';
 import { captureWorkspaceStructure } from './workspace-history.mts';
 import type {
   Bounds,
@@ -84,7 +89,10 @@ function deriveAndValidateWindowRecords(file: WorkspaceFile): WindowRecord[] {
       );
     } else if (edge.role === 'core/opens@1' && type === 'core/application@1') {
       requireValue(
-        edge.object.owner !== owner && !openEdgeByApp.has(edge.subject),
+        edge.object.owner !== owner &&
+          (!openEdgeByApp.has(edge.subject) ||
+            (file.schema === 2 &&
+              blocks.get(edge.subject)?.data.participation === 'route-owner@1')),
         'Invalid application target',
       );
       openEdgeByApp.set(edge.subject, edge);
@@ -189,6 +197,8 @@ export async function openWorkspace(
   const record = await storage.read(key);
   let file = record ? parseFile(record.bytes, 'workspace') : newWorkspaceFile();
   let windows = deriveAndValidateWindowRecords(file);
+  // Rebuilt with a structural Workspace revision. Individual restored tabs only read their own detached record.
+  let routes = projectResourceRoutes(file, windows);
   const registry = options.registry ?? createRegistry();
   if (!options.registry) installFoundation(registry);
   const enabled = options.blockProperties !== false;
@@ -268,9 +278,14 @@ export async function openWorkspace(
   }
   /** Install already admitted shell membership, then renew derived Window/slot lookups.
    * A placement-only Property edit bypasses this operation and touches its sole slot. */
-  function installShellImage(next: WorkspaceFile, checked = deriveAndValidateWindowRecords(next)) {
+  function installShellImage(
+    next: WorkspaceFile,
+    checked = deriveAndValidateWindowRecords(next),
+    checkedRoutes = projectResourceRoutes(next, checked),
+  ) {
     file = next;
     windows = checked;
+    routes = checkedRoutes;
     localTypes = indexLocalBlockTypes();
     placementSlots = indexPlacementSlots();
     surfaceViews = indexSurfaceViews();
@@ -292,11 +307,14 @@ export async function openWorkspace(
       const next = prepare();
       if (!next) return;
       let checked: WindowRecord[] | undefined = deriveAndValidateWindowRecords(next);
+      let checkedRoutes: ReturnType<typeof projectResourceRoutes> | undefined =
+        projectResourceRoutes(next, checked);
       const change = captureWorkspaceStructure(file, next);
       return {
         retainedUnits: change.retainedUnits,
         install() {
-          installShellImage(change.apply(file, true), checked);
+          installShellImage(change.apply(file, true), checked, checkedRoutes);
+          checkedRoutes = undefined;
           checked = undefined;
         },
         restore() {
@@ -337,6 +355,58 @@ export async function openWorkspace(
         ...file,
         placements: file.placements.map((placement) =>
           placement.client === windowRecord.client ? { ...placement, bounds: captured } : placement,
+        ),
+      };
+    });
+  }
+  /** Remove the Window and its occurrence subtree. Explicit discard of the last Window for an
+   * unstored application also removes its shell records and unshared location. */
+  function closeWindowRecord(id: string, options?: Parameters<Workspace['close']>[1]) {
+    commitWorkspaceStructure(() => {
+      const discardUnstored = options?.discardUnstored ?? false;
+      const windowRecord = windows.find((windowRecord) => windowRecord.id === id);
+      if (!windowRecord) {
+        return;
+      }
+      const removedPlacementIds = new Set([windowRecord.client]);
+      // From the Window, the admitted route has three further levels: Application,
+      // Document and optional source surfaces. Passes also handle unsorted wire placements.
+      const descendantLevels = 3;
+      for (let level = 0; level < descendantLevels; level++) {
+        for (const placement of file.placements) {
+          if (placement.parent !== null && removedPlacementIds.has(placement.parent)) {
+            removedPlacementIds.add(placement.client);
+          }
+        }
+      }
+      const discardedBlockIds = new Set([id]);
+      if (
+        discardUnstored &&
+        !windows.some((other) => other.id !== id && other.application === windowRecord.application)
+      ) {
+        discardedBlockIds.add(windowRecord.application);
+      }
+      const forgetDocumentLocation =
+        discardedBlockIds.has(windowRecord.application) &&
+        !file.relations.some(
+          (edge) =>
+            edge.role === 'core/opens@1' &&
+            !discardedBlockIds.has(edge.subject) &&
+            edge.object.owner === windowRecord.document.owner,
+        );
+      return {
+        ...file,
+        blocks: file.blocks.filter((block) => !discardedBlockIds.has(block.id)),
+        locations: forgetDocumentLocation
+          ? file.locations.filter((location) => location.owner !== windowRecord.document.owner)
+          : file.locations,
+        relations: file.relations.filter(
+          (edge) =>
+            !discardedBlockIds.has(edge.subject) &&
+            !(edge.object.owner === file.owner && discardedBlockIds.has(edge.object.id)),
+        ),
+        placements: file.placements.filter(
+          (placement) => !removedPlacementIds.has(placement.client),
         ),
       };
     });
@@ -399,6 +469,49 @@ export async function openWorkspace(
         withdraw();
         if (!channel.size && listeners.get(client) === channel) listeners.delete(client);
       };
+    },
+    get routes() {
+      return structuredClone([...routes.values()]);
+    },
+    getResourceRoute(id) {
+      return structuredClone(routes.get(id));
+    },
+    addResourceRoute(owner, lease) {
+      requireValue(
+        lease.stored && !lease.closed && lease.key !== key,
+        'Resource route needs an acknowledged native binding',
+      );
+      const id = crypto.randomUUID();
+      commitWorkspaceStructure(() => attachResourceRoute(file, owner, lease, id));
+      return id;
+    },
+    claimLegacyRoute(id, owner) {
+      const route = routes.get(id);
+      requireValue(
+        route?.legacy &&
+          route.definition === owner.definition &&
+          (!route.instanceId || route.instanceId === owner.id),
+        'Legacy Workspace route ownership mismatch',
+      );
+      if (!route.instanceId)
+        commitWorkspaceStructure(() => ({
+          ...file,
+          schema: 2,
+          blocks: file.blocks.map((b) =>
+            b.id === id
+              ? { ...b, data: { ...b.data, participation: 'route-owner@1', instance: owner.id } }
+              : b,
+          ),
+        }));
+    },
+    removeResourceRoute(id, owner) {
+      const route = routes.get(id);
+      requireValue(
+        route && route.definition === owner.definition && route.instanceId === owner.id,
+        'Workspace route ownership mismatch',
+      );
+      if (route.legacy) closeWindowRecord(id, { discardUnstored: true });
+      else commitWorkspaceStructure(() => detachResourceRoute(file, id));
     },
     get windows() {
       return structuredClone(windows);
@@ -520,60 +633,7 @@ export async function openWorkspace(
       });
       return id;
     },
-    /** Remove the Window and its occurrence subtree. Explicit discard of the last Window for an
-     * unstored application also removes its shell records and unshared location. */
-    close(id, options) {
-      commitWorkspaceStructure(() => {
-        const discardUnstored = options?.discardUnstored ?? false;
-        const windowRecord = windows.find((windowRecord) => windowRecord.id === id);
-        if (!windowRecord) {
-          return;
-        }
-        const removedPlacementIds = new Set([windowRecord.client]);
-        // From the Window, the admitted route has three further levels: Application,
-        // Document and optional source surfaces. Passes also handle unsorted wire placements.
-        const descendantLevels = 3;
-        for (let level = 0; level < descendantLevels; level++) {
-          for (const placement of file.placements) {
-            if (placement.parent !== null && removedPlacementIds.has(placement.parent)) {
-              removedPlacementIds.add(placement.client);
-            }
-          }
-        }
-        const discardedBlockIds = new Set([id]);
-        if (
-          discardUnstored &&
-          !windows.some(
-            (other) => other.id !== id && other.application === windowRecord.application,
-          )
-        ) {
-          discardedBlockIds.add(windowRecord.application);
-        }
-        const forgetDocumentLocation =
-          discardedBlockIds.has(windowRecord.application) &&
-          !file.relations.some(
-            (edge) =>
-              edge.role === 'core/opens@1' &&
-              !discardedBlockIds.has(edge.subject) &&
-              edge.object.owner === windowRecord.document.owner,
-          );
-        return {
-          ...file,
-          blocks: file.blocks.filter((block) => !discardedBlockIds.has(block.id)),
-          locations: forgetDocumentLocation
-            ? file.locations.filter((location) => location.owner !== windowRecord.document.owner)
-            : file.locations,
-          relations: file.relations.filter(
-            (edge) =>
-              !discardedBlockIds.has(edge.subject) &&
-              !(edge.object.owner === file.owner && discardedBlockIds.has(edge.object.id)),
-          ),
-          placements: file.placements.filter(
-            (placement) => !removedPlacementIds.has(placement.client),
-          ),
-        };
-      });
-    },
+    close: closeWindowRecord,
     place: updateWindowPlacement,
     raise(id) {
       const windowRecord = windows.find((windowRecord) => windowRecord.id === id);
@@ -590,7 +650,7 @@ export async function openWorkspace(
         const rootId = root.id;
         requireValue(filename !== key, 'Workspace and Document need distinct bindings');
         requireValue(
-          windows.some(
+          [...routes.values()].some(
             (windowRecord) =>
               windowRecord.document.owner === owner && windowRecord.document.id === rootId,
           ),

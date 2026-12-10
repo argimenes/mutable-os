@@ -60,6 +60,15 @@ export async function qualifyTopology({
   await assertCaretAtUtf16Gap('excerpt-text', 0);
   await setCaretAtUtf16Gap('tab-intro');
   assert.equal(await locateBlock('grid').count(), 0);
+  // The registered tabs provider materialises exactly one child at a time. The
+  // virtual destination and its focus target do not exist before this vertical key.
+  await setCaretAtUtf16Gap('tab-intro', 3);
+  await pressKey('ArrowDown');
+  await assertCaretAtUtf16Gap('north-west', 3);
+  assert.equal(await locateBlock('tab-intro').count(), 0);
+  await clickPaneButton('Passage');
+  await setCaretAtUtf16Gap('tab-intro');
+  assert.equal(await locateBlock('grid').count(), 0);
   await pressKey('ArrowRight');
   await assertCaretAtUtf16Gap('north-west', 0);
   assert.equal(await locateBlock('tab-intro').count(), 0);

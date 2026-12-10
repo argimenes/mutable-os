@@ -10,11 +10,15 @@ import type {
   createResolver,
   Resource,
   StorageProvider,
-  WindowRecord,
+  WorkspaceRoute,
   Workspace,
 } from '@metamorphosis/chrysalis-i1/application';
 import type { Ref } from '../sdk.ts';
-import type { Arrangement } from '@metamorphosis/chrysalis-i1/desktop';
+import type {
+  ApplicationGrant,
+  Arrangement,
+  createApplicationHost,
+} from '@metamorphosis/chrysalis-i1/desktop';
 import type { mediaServices } from '@metamorphosis/chrysalis-i1/media';
 
 export type ChoiceKind = 'cabinet' | 'folder' | 'create' | 'external';
@@ -117,18 +121,40 @@ export interface ResourceRequest {
   /** Create this relative binding if it does not exist. */ create?: boolean;
   /** Cabinet-relative filename. */ key?: string;
 }
+export type GrantVerifier = ReturnType<typeof createApplicationHost>['authenticate'];
 export interface ResourceAcquisition {
-  /** Application instance owning the new lease. */ owner: string;
-  /** Definition retained in the canonical Workspace. */ definition: string;
+  /** Opaque lifetime issued by the host bound to this Cabinet service. */ grant: ApplicationGrant;
   /** How to acquire the Document. */ request: ResourceRequest;
-  /** Owner cancellation, rechecked after asynchronous acquisition. */ signal: AbortSignal;
   /** Mount one occurrence on demand and return its release. */ present(
     resource: Resource,
     ref: Ref,
     element: HTMLElement,
   ): () => void;
 }
+/** Public ports for normal Applications. The frozen runtime object omits every root administration,
+ * persistence and authenticator-installation operation. Interactive picker grants require user input. */
+export interface ParticipantResources
+  extends Pick<
+    ResourceService,
+    'media' | 'busy' | 'isClient' | 'acquire' | 'wouldDiscard' | 'save' | 'adopt' | 'list'
+  > {
+  /** Display identity of the active Cabinet, never its Workspace writer or storage. */ readonly current:
+    | Pick<PreparedCabinet, 'id' | 'name'>
+    | undefined;
+  /** User selection and reveal only. Each operation is checked at runtime. */ transport: {
+    /** A participant can list or pick authorised choices and reveal the active Cabinet. */ call<
+      K extends 'choices' | 'pick' | 'reveal',
+    >(
+      op: K,
+      body?: Record<string, unknown>,
+    ): Promise<CabinetReplies[K]>;
+  };
+}
 export interface ResourceService {
+  /** Separate runtime object suitable for delegation to installed providers. */ readonly participants: ParticipantResources;
+  /** Install the composition host verifier once before starting providers. */ bindHost(
+    verifier: GrantVerifier,
+  ): void;
   /** Cabinet grant transport. */ transport: CabinetTransport;
   /** Installed media vocabulary and command descriptors. */ media: ReturnType<
     typeof mediaServices
@@ -168,5 +194,5 @@ export interface ResolvedModel {
   /** Live external or temporary working image. */ draft?: Draft;
   /** Authorisation to create an unbound native file or temporary image. */ create?: boolean;
   /** Optional text for a newly created temporary image. */ text?: string;
-  /** Verified canonical Workspace reference. */ route?: WindowRecord;
+  /** Verified canonical Workspace reference. */ route?: WorkspaceRoute;
 }
