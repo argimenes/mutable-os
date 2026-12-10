@@ -1,0 +1,134 @@
+TAP version 13
+# (node:58684) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: explicit closure retires live and unresolved memberships of exactly one owner, while refusal and temporary suspension retain them
+ok 1 - explicit closure retires live and unresolved memberships of exactly one owner, while refusal and temporary suspension retain them
+  ---
+  duration_ms: 74.755
+  ...
+# Subtest: failed startup, missing provider and withdrawal retain membership for a later reinstallation
+ok 2 - failed startup, missing provider and withdrawal retain membership for a later reinstallation
+  ---
+  duration_ms: 26.321333
+  ...
+# Subtest: an independent consumer can abandon one unavailable membership only with its owning live grant
+ok 3 - an independent consumer can abandon one unavailable membership only with its owning live grant
+  ---
+  duration_ms: 15.303417
+  ...
+# Subtest: a participant consumes trusted vocabulary installed after it acquired the read port, without receiving any installation operations
+ok 4 - a participant consumes trusted vocabulary installed after it acquired the read port, without receiving any installation operations
+  ---
+  duration_ms: 14.676416
+  ...
+# Subtest: a fresh generation cannot abandon inherited memberships by replaying the saved instance ID
+ok 5 - a fresh generation cannot abandon inherited memberships by replaying the saved instance ID
+  ---
+  duration_ms: 15.646125
+  ...
+# Subtest: deliberate dormant retirement uses the retained record while an absent provider cannot supply a live client
+ok 6 - deliberate dormant retirement uses the retained record while an absent provider cannot supply a live client
+  ---
+  duration_ms: 12.336458
+  ...
+# Subtest: an in-flight opening and a locally retained route both obey their original generations
+ok 7 - an in-flight opening and a locally retained route both obey their original generations
+  ---
+  duration_ms: 11.640125
+  ...
+# (node:58685) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: independent guards can distinguish forgetting a reading set from temporarily releasing it
+ok 8 - independent guards can distinguish forgetting a reading set from temporarily releasing it
+  ---
+  duration_ms: 15.199583
+  ...
+# Subtest: an expired instance cannot close a new occupant of its restored identity
+ok 9 - an expired instance cannot close a new occupant of its restored identity
+  ---
+  duration_ms: 2.135625
+  ...
+# Subtest: an unavailable provider keeps its saved identity against a fresh launch
+ok 10 - an unavailable provider keeps its saved identity against a fresh launch
+  ---
+  duration_ms: 3.062208
+  ...
+# Subtest: a registration release handle only withdraws the registration that issued it
+ok 11 - a registration release handle only withdraws the registration that issued it
+  ---
+  duration_ms: 2.305
+  ...
+# Subtest: withdrawal and close ask a dependent with pending work before any release
+ok 12 - withdrawal and close ask a dependent with pending work before any release
+  ---
+  duration_ms: 4.325416
+  ...
+# Subtest: a later guard cannot approve using a temporary survivor while an earlier guard awaits
+ok 13 - a later guard cannot approve using a temporary survivor while an earlier guard awaits
+  ---
+  duration_ms: 2.454625
+  ...
+# Subtest: one provider cannot remove a dirty peer from the closing group reported to its guard
+ok 14 - one provider cannot remove a dirty peer from the closing group reported to its guard
+  ---
+  duration_ms: 2.694083
+  ...
+# Subtest: failed starter publication preserves the previous source and its pinned peer
+ok 15 - failed starter publication preserves the previous source and its pinned peer
+  ---
+  duration_ms: 4.772167
+  ...
+# Subtest: a focused gesture wins over a source action with a different command key
+ok 16 - a focused gesture wins over a source action with a different command key
+  ---
+  duration_ms: 1.442875
+  ...
+# Subtest: source replacement expires borrowed authority while preserving an unsaved independent draft
+ok 17 - source replacement expires borrowed authority while preserving an unsaved independent draft
+  ---
+  duration_ms: 1.99475
+  ...
+# Subtest: restoring presentation depth preserves the borrower and the independent contextual source
+ok 18 - restoring presentation depth preserves the borrower and the independent contextual source
+  ---
+  duration_ms: 2.009542
+  ...
+# Subtest: optional source inspection expires the exact publication borrowed by an independent participant
+ok 19 - optional source inspection expires the exact publication borrowed by an independent participant
+  ---
+  duration_ms: 1.287083
+  ...
+# Subtest: changing the caller-owned Map cannot mutate an already published generation
+ok 20 - changing the caller-owned Map cannot mutate an already published generation
+  ---
+  duration_ms: 0.550833
+  ...
+# Subtest: edits admitted during Workspace publication retain dirty state and their guarded instance
+ok 21 - edits admitted during Workspace publication retain dirty state and their guarded instance
+  ---
+  duration_ms: 0.843708
+  ...
+# Subtest: failed provider migrations and detached snapshot consumers cannot mutate dormant records
+ok 22 - failed provider migrations and detached snapshot consumers cannot mutate dormant records
+  ---
+  duration_ms: 1.380416
+  ...
+# Subtest: a registered class provider retains its private receiver and a detached declaration
+ok 23 - a registered class provider retains its private receiver and a detached declaration
+  ---
+  duration_ms: 1.073417
+  ...
+# Subtest: cold restoration cannot replay an in-memory-only launch argument
+ok 24 - cold restoration cannot replay an in-memory-only launch argument
+  ---
+  duration_ms: 0.809541
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 24
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 885.870792

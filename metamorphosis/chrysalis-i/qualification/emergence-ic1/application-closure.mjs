@@ -61,21 +61,23 @@ export async function closeOrdinaryCleanFlint(page, pane) {
 export async function decideUnresolvedClose(page, pane, { dirty, approve }) {
   const flow = pane.locator('article.folio:visible .flow').first();
   const priorText = await flow.textContent();
+  const closeControl = pane.getByRole('button', { name: 'Close Flint', exact: true });
+  const tooltip = await closeControl.getAttribute('title');
   assert.equal(await clickCloseFlint(page, pane), 1,
     'Closing two unavailable memberships must disclose their loss before retirement');
   const dialog = page.getByRole('dialog');
-  const message = await dialog.innerText();
+  const message = await dialog.getByText(/unavailable|unresolved|offline/i).innerText();
+  assert.match(tooltip, /Close.*Flint.*Application/i);
+  assert.match(message, /\b2\b|\btwo\b/i);
   assert.match(message, /unavailable|unresolved|offline/i);
   assert.match(message, /forget|remov|relinquish|lost|lose/i);
   if (dirty) assert.match(message, /unsaved|discard.*changes/i);
-  const buttons = dialog.getByRole('button');
-  const cancel = buttons.filter({ hasText: /keep|cancel/i });
+  else assert.doesNotMatch(message, /unsaved/i);
+  const cancel = dialog.getByRole('button', { name: 'Keep Flint open', exact: true });
+  const confirm = dialog.getByRole('button', { name: 'Close and forget', exact: true });
   assert.equal(await cancel.count(), 1);
+  assert.equal(await confirm.count(), 1);
   if (approve) {
-    const confirm = dialog.getByRole('button', { name: /close|forget|discard/i }).filter({
-      hasNotText: /cancel|keep/i,
-    });
-    assert.equal(await confirm.count(), 1);
     await confirm.click();
     await pane.waitFor({ state: 'detached' });
   } else {
