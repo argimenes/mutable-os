@@ -9,6 +9,17 @@
  */
 import fixture from './knowledge-fixture.json' with { type: 'json' };
 const kinds = ['entities', 'relationships', 'claims'];
+/** Give one Knowledge reader a stop handle it can safely keep after withdrawal.
+ * Once used, the handle releases its only link to the registration, including the
+ * reader, owner signal and provider. Clear it before cleanup to permit reentry. */
+function makeKnowledgeWithdrawal(releaseRegistration) {
+  return function withdrawKnowledgeReader() {
+    const release = releaseRegistration;
+    releaseRegistration = undefined;
+    release?.();
+  };
+}
+
 /** Construct a provider for one Desktop lifetime. Query callers receive detached rows.
  * Tests can supply a delayed transport; rejected requests publish no partial records.
  * @param {Record<import('./knowledge-contracts.mts').RecordFamily, readonly import('./knowledge-contracts.mts').KnowledgeRecord[]>} seed
@@ -61,11 +72,14 @@ export function createKnowledgeService(seed = fixture, wait = () => Promise.reso
       if (lifetime?.aborted) return () => {};
       /** Release this call's entry and abort listener. A stale stop cannot affect a
        * replacement. An async failure can arrive after voluntary withdrawal. */
-      function withdraw() {
-        if (registrations.delete(deliverRecordCommit)) {
-          lifetime?.removeEventListener('abort', withdraw);
-        }
-      }
+      const withdraw = makeKnowledgeWithdrawal(() => {
+        registrations.delete(deliverRecordCommit);
+        lifetime?.removeEventListener('abort', withdraw);
+        // A pending receiver promise may still hold its rejection handler.
+        // It needs its own stop handle, but no longer needs the expired reader.
+        changed = undefined;
+        lifetime = undefined;
+      });
       /** Release before reporting. A diagnostic can write reentrantly or itself
        * throw or reject. Its completion has no authority over the installed receipt. */
       async function reportReaderFailure(reason) {
