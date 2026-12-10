@@ -1,0 +1,276 @@
+[
+  {
+    "copy": "bracket.ink",
+    "sourceSha256": "d5a710710679762322d870dc924bd3f9d4a838d1ec490ff9b1ccf06f50d32464",
+    "nativeSha256": "cfc98773cb8a521660e1bcd29c72fa320184f9f59600b3f2fb78d1a59b7f776e",
+    "comparisons": [
+      {
+        "propertyId": "b3216487-8689-474e-9467-ecaa6313124c",
+        "block": "d8d3fb15-f462-4602-a3b8-c88801f06d6e",
+        "sourceInclusive": [
+          0,
+          11
+        ],
+        "nativeGaps": [
+          0,
+          12
+        ],
+        "sourceWords": "8th December",
+        "reopenedWords": "8th December",
+        "sourceMetadata": [
+          "when|1495-12-08]"
+        ],
+        "reopenedMetadata": [
+          "when|1495-12-08]"
+        ],
+        "dateReading": {
+          "lexical": "1495-12-08]",
+          "diagnostic": "TEI when retained verbatim. Its precision is undetermined."
+        }
+      }
+    ]
+  },
+  {
+    "copy": "clock.ink",
+    "sourceSha256": "6a3154cf8797606685c129fda2fed632375a316cf92455e55421d51804560d20",
+    "nativeSha256": "b84295e48833b177bfce04ad5e58e29c1ecc00f408217327cb2cf389df3046a4",
+    "comparisons": [
+      {
+        "propertyId": "f6be26db-7cb4-4ebe-b307-ca64f98bc52d",
+        "block": "56cb80ef-4121-4f20-9e78-5111a59a7f57",
+        "sourceInclusive": [
+          0,
+          11
+        ],
+        "nativeGaps": [
+          0,
+          12
+        ],
+        "sourceWords": "3rd November",
+        "reopenedWords": "3rd November",
+        "sourceMetadata": [
+          "when|1497-11-03"
+        ],
+        "reopenedMetadata": [
+          "when|1497-11-03"
+        ],
+        "dateReading": {
+          "lexical": "1497-11-03",
+          "precision": "day"
+        }
+      },
+      {
+        "propertyId": "e86e956f-1339-4574-9063-fa4312da3eed",
+        "block": "56cb80ef-4121-4f20-9e78-5111a59a7f57",
+        "sourceInclusive": [
+          109,
+          120
+        ],
+        "nativeGaps": [
+          109,
+          121
+        ],
+        "sourceWords": "29th October",
+        "reopenedWords": "29th October",
+        "sourceMetadata": [
+          "when|1497-10-29"
+        ],
+        "reopenedMetadata": [
+          "when|1497-10-29"
+        ],
+        "dateReading": {
+          "lexical": "1497-10-29",
+          "precision": "day"
+        }
+      },
+      {
+        "propertyId": "8bf7c141-2bf1-4e16-b762-36ceb11f86de",
+        "block": "56cb80ef-4121-4f20-9e78-5111a59a7f57",
+        "sourceInclusive": [
+          126,
+          152
+        ],
+        "nativeGaps": [
+          126,
+          153
+        ],
+        "sourceWords": "14 in the morning (10 a.m.)",
+        "reopenedWords": "14 in the morning (10 a.m.)",
+        "sourceMetadata": [
+          "when|1497-10-29 10:00:00 UTC+1"
+        ],
+        "reopenedMetadata": [
+          "when|1497-10-29 10:00:00 UTC+1"
+        ],
+        "dateReading": {
+          "lexical": "1497-10-29 10:00:00 UTC+1",
+          "diagnostic": "TEI when retained verbatim. Its precision is undetermined."
+        }
+      }
+    ]
+  },
+  {
+    "copy": "month.ink",
+    "sourceSha256": "a8983316ac7c5e8c5ebc78e266181882da01f0fe0db845c8980349361b67a767",
+    "nativeSha256": "315a9966381406eef9ca7d0db5abf8d5b6ec86b8e21e539553e315e7daf0b177",
+    "comparisons": [
+      {
+        "propertyId": "925a7713-33ad-4582-8c35-80dc0bde7c82",
+        "block": "a47f1f95-9149-407f-8d0e-d8caa6d10673",
+        "sourceInclusive": [
+          0,
+          8
+        ],
+        "nativeGaps": [
+          0,
+          9
+        ],
+        "sourceWords": "18th June",
+        "reopenedWords": "18th June",
+        "sourceMetadata": [
+          "when|1497-06-18"
+        ],
+        "reopenedMetadata": [
+          "when|1497-06-18"
+        ],
+        "dateReading": {
+          "lexical": "1497-06-18",
+          "precision": "day"
+        }
+      },
+      {
+        "propertyId": "84c60b2b-f9bf-4073-a87a-b23df02ea1eb",
+        "block": "a47f1f95-9149-407f-8d0e-d8caa6d10673",
+        "sourceInclusive": [
+          523,
+          538
+        ],
+        "nativeGaps": [
+          523,
+          539
+        ],
+        "sourceWords": "November of 1496",
+        "reopenedWords": "November of 1496",
+        "sourceMetadata": [
+          "when|1496-11"
+        ],
+        "reopenedMetadata": [
+          "when|1496-11"
+        ],
+        "dateReading": {
+          "lexical": "1496-11",
+          "precision": "month"
+        }
+      }
+    ]
+  },
+  {
+    "copy": "numbered.ink",
+    "sourceSha256": "7338f77872e47ab646cbabc4d518d9a4fad63b203ebb023bce4452066aa84adb",
+    "nativeSha256": "8c727bddbbba6d01d3c7ac33752e25d797b39049116285e3d46983bd2f52caec",
+    "comparisons": [
+      {
+        "propertyId": "dbca7fd2-30b5-4922-852d-86639ada1502",
+        "block": "8b5fbc9c-c202-46db-9889-ac2205e7c53c",
+        "sourceInclusive": [
+          0,
+          11
+        ],
+        "nativeGaps": [
+          0,
+          12
+        ],
+        "sourceWords": "3rd December",
+        "reopenedWords": "3rd December",
+        "sourceMetadata": [
+          "0|when|1495-12-03"
+        ],
+        "reopenedMetadata": [
+          "0|when|1495-12-03"
+        ],
+        "dateReading": {
+          "diagnostic": "Uninterpreted TEI date attributes retained on the Property."
+        }
+      }
+    ]
+  },
+  {
+    "copy": "overlap.ink",
+    "sourceSha256": "cc14ee0812f95ad9c188b2645e54d757086e5aeb86a24e830e881de202f52340",
+    "nativeSha256": "f1cdee018c3952e5108bbd0d9337233cd3f2707efbddcf3ff3abc378d8e1ee54",
+    "comparisons": [
+      {
+        "propertyId": "618ee428-f42a-4da0-b681-78d021de4a0e",
+        "block": "2e4e9485-9b47-40ca-bf93-eac5c2d6615e",
+        "sourceInclusive": [
+          0,
+          7
+        ],
+        "nativeGaps": [
+          0,
+          8
+        ],
+        "sourceWords": "19th May",
+        "reopenedWords": "19th May",
+        "sourceMetadata": [],
+        "reopenedMetadata": [],
+        "dateReading": {}
+      }
+    ]
+  },
+  {
+    "copy": "year.ink",
+    "sourceSha256": "df1d9c9ddf975f0d7bc8aa860450238a1d6a0f37f8323a3a92f1bf2621f138de",
+    "nativeSha256": "c2899d76e41f58d97a8e3c0687f4ceec0270405700180a938919e91ed6f6dac9",
+    "comparisons": [
+      {
+        "propertyId": "becc75d2-d15a-4a53-853a-015f4445b494",
+        "block": "46fc8b46-f65d-48d6-be56-3a1529c72879",
+        "sourceInclusive": [
+          393,
+          396
+        ],
+        "nativeGaps": [
+          393,
+          397
+        ],
+        "sourceWords": "1421",
+        "reopenedWords": "1421",
+        "sourceMetadata": [
+          "when|1421"
+        ],
+        "reopenedMetadata": [
+          "when|1421"
+        ],
+        "dateReading": {
+          "lexical": "1421",
+          "precision": "year"
+        }
+      },
+      {
+        "propertyId": "db8220d3-3c7c-47f8-b9af-43f80569454b",
+        "block": "46fc8b46-f65d-48d6-be56-3a1529c72879",
+        "sourceInclusive": [
+          858,
+          861
+        ],
+        "nativeGaps": [
+          858,
+          862
+        ],
+        "sourceWords": "1497",
+        "reopenedWords": "1497",
+        "sourceMetadata": [
+          "when|1497"
+        ],
+        "reopenedMetadata": [
+          "when|1497"
+        ],
+        "dateReading": {
+          "lexical": "1497",
+          "precision": "year"
+        }
+      }
+    ]
+  }
+]

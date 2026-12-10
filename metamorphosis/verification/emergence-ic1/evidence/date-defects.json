@@ -1,0 +1,23 @@
+[
+  {
+    "substitution": "A partial month acquires an invented day of precision",
+    "module": "media/tei-date.mjs",
+    "scenario": "historical date readers",
+    "discriminatingOutput": "November of 1496",
+    "failedTests": 1
+  },
+  {
+    "substitution": "A reader quietly strips the editorial closing bracket",
+    "module": "media/tei-date.mjs",
+    "scenario": "historical date readers",
+    "discriminatingOutput": "8th December",
+    "failedTests": 1
+  },
+  {
+    "substitution": "Typing at the date opening boundary enters the annotation",
+    "module": "media/legacy-providers.mjs",
+    "scenario": "overlapping date and Time IDs",
+    "discriminatingOutput": "start: 0",
+    "failedTests": 1
+  }
+]

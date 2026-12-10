@@ -1,0 +1,19 @@
+{
+  "engine": "v22.12.0",
+  "observations": [
+    {
+      "unrelatedDates": 1,
+      "committedCharacters": 16,
+      "temporalReaderEntries": 0,
+      "storageOperations": 0,
+      "explicitReadControl": 1
+    },
+    {
+      "unrelatedDates": 64,
+      "committedCharacters": 16,
+      "temporalReaderEntries": 0,
+      "storageOperations": 0,
+      "explicitReadControl": 1
+    }
+  ]
+}

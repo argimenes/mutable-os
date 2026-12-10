@@ -105,6 +105,36 @@ test('ambiguous calendar interpretations leave the source metadata intact and gi
   }
 });
 
+test('source and cold native reports identify the same undecoded date with a registered presentation', async () => {
+  const original = await fs.readFile(new URL('bracket.ink', originals));
+  const source = await interpretDocument(original);
+  const [{ mark }] = readHistoricalDates(JSON.parse(original));
+  const reopened = await interpretDocument(JSON.stringify(source.file));
+  for (const result of [source, reopened]) {
+    assert.equal(result.report.status, 'editable');
+    assert.ok(!result.report.unrenderedTypes.includes(sourceDate));
+    const note = result.report.interpretationNotes.find(row => row.property === mark.id);
+    assert.match(note.diagnostic, /\S/);
+    assert.deepEqual(result.file.standoff.find(header => header.id === mark.id).meta.authored.metadata, ['when|1495-12-08]']);
+  }
+});
+
+test('an unfamiliar TEI value field remains distinguishable from an unqualified source date', async () => {
+  const source = JSON.parse(await fs.readFile(new URL('overlap.ink', originals)));
+  const [{ mark }] = readHistoricalDates(source);
+  mark.value = 'circa 1490?';
+  const { file, report } = await interpretDocument(JSON.stringify(source));
+  if (report.status === 'protected') {
+    assert.match(report.uncertainties.join(' '), /date|value/i);
+    return;
+  }
+  const header = file.standoff.find(item => item.id === mark.id);
+  assert.equal(header.value, 'circa 1490?');
+  const reading = scholarly.readTeiDate(header);
+  assert.equal(reading.precision, undefined);
+  assert.match(reading.diagnostic, /\S/);
+});
+
 test('overlapping date and Time IDs survive scalar boundary edits, Undo, Redo, manual Save and cold reopen', async t => {
   const source = new URL('overlap.ink', originals);
   const originalBytes = await fs.readFile(source);

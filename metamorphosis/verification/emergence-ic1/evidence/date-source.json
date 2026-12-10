@@ -1,0 +1,262 @@
+{
+  "distinctDatePropertyIds": 385,
+  "distinctFileDigests": 709,
+  "populationByFormat": {
+    "nested DTO": {
+      "bytesAcrossPaths": 1446645,
+      "metadataForms": {
+        "[]": 178,
+        "d|when|dddd-dd-dd": 2,
+        "object:{\"offsetY\": -1}": 11,
+        "object:{}": 4,
+        "when|": 1,
+        "when|dddd": 5,
+        "when|dddd-dd": 3,
+        "when|dddd-dd-dd": 176,
+        "when|dddd-dd-dd dd:dd": 1,
+        "when|dddd-dd-dd dd:dd:dd UTC+d": 1,
+        "when|dddd-dd-dd]": 1,
+        "when|dddd-dd/dd": 1,
+        "when|dddd/dd/dd": 1
+      },
+      "occurrences": 385,
+      "paths": 365,
+      "pointFlags": {
+        "[False, None]": 370,
+        "[None, None]": 15
+      },
+      "valueForms": {
+        "\"\"": 15,
+        "null": 370
+      }
+    },
+    "portable": {
+      "bytesAcrossPaths": 2611399,
+      "metadataForms": {
+        "[]": 178,
+        "d|when|dddd-dd-dd": 2,
+        "object:{\"offsetY\": -1}": 2,
+        "when|": 1,
+        "when|dddd": 3,
+        "when|dddd-dd": 3,
+        "when|dddd-dd-dd": 161,
+        "when|dddd-dd-dd dd:dd:dd UTC+d": 1,
+        "when|dddd-dd-dd]": 1,
+        "when|dddd-dd/dd": 1,
+        "when|dddd/dd/dd": 1
+      },
+      "occurrences": 354,
+      "paths": 344,
+      "pointFlags": {
+        "[False, None]": 352,
+        "[None, None]": 2
+      },
+      "valueForms": {
+        "\"\"": 2,
+        "null": 352
+      }
+    }
+  },
+  "specimens": [
+    {
+      "copy": "bracket.ink",
+      "dates": [
+        {
+          "authored": {
+            "end": 11,
+            "id": "b3216487-8689-474e-9467-ecaa6313124c",
+            "metadata": [
+              "when|1495-12-08]"
+            ],
+            "start": 0,
+            "type": "tei/core/date",
+            "value": null,
+            "zeroPoint": false
+          },
+          "block": "d8d3fb15-f462-4602-a3b8-c88801f06d6e",
+          "coveredWords": "8th December",
+          "sourceOrderInBlock": 0
+        }
+      ],
+      "sha256": "d5a710710679762322d870dc924bd3f9d4a838d1ec490ff9b1ccf06f50d32464",
+      "source": "vaults/imported/documents/luca-landucci_diary/1495-12-08-[41a92042].ink"
+    },
+    {
+      "copy": "clock.ink",
+      "dates": [
+        {
+          "authored": {
+            "end": 11,
+            "id": "f6be26db-7cb4-4ebe-b307-ca64f98bc52d",
+            "metadata": [
+              "when|1497-11-03"
+            ],
+            "start": 0,
+            "type": "tei/core/date",
+            "value": null,
+            "zeroPoint": false
+          },
+          "block": "56cb80ef-4121-4f20-9e78-5111a59a7f57",
+          "coveredWords": "3rd November",
+          "sourceOrderInBlock": 2
+        },
+        {
+          "authored": {
+            "end": 120,
+            "id": "e86e956f-1339-4574-9063-fa4312da3eed",
+            "metadata": [
+              "when|1497-10-29"
+            ],
+            "start": 109,
+            "type": "tei/core/date",
+            "value": null,
+            "zeroPoint": false
+          },
+          "block": "56cb80ef-4121-4f20-9e78-5111a59a7f57",
+          "coveredWords": "29th October",
+          "sourceOrderInBlock": 10
+        },
+        {
+          "authored": {
+            "end": 152,
+            "id": "8bf7c141-2bf1-4e16-b762-36ceb11f86de",
+            "metadata": [
+              "when|1497-10-29 10:00:00 UTC+1"
+            ],
+            "start": 126,
+            "type": "tei/core/date",
+            "value": null,
+            "zeroPoint": false
+          },
+          "block": "56cb80ef-4121-4f20-9e78-5111a59a7f57",
+          "coveredWords": "14 in the morning (10 a.m.)",
+          "sourceOrderInBlock": 13
+        }
+      ],
+      "sha256": "6a3154cf8797606685c129fda2fed632375a316cf92455e55421d51804560d20",
+      "source": "vaults/imported/documents/luca-landucci_diary/1497-11-03-[06a07a09].ink"
+    },
+    {
+      "copy": "month.ink",
+      "dates": [
+        {
+          "authored": {
+            "end": 8,
+            "id": "925a7713-33ad-4582-8c35-80dc0bde7c82",
+            "metadata": [
+              "when|1497-06-18"
+            ],
+            "start": 0,
+            "type": "tei/core/date",
+            "value": null,
+            "zeroPoint": false
+          },
+          "block": "a47f1f95-9149-407f-8d0e-d8caa6d10673",
+          "coveredWords": "18th June",
+          "sourceOrderInBlock": 0
+        },
+        {
+          "authored": {
+            "end": 538,
+            "id": "84c60b2b-f9bf-4073-a87a-b23df02ea1eb",
+            "metadata": [
+              "when|1496-11"
+            ],
+            "start": 523,
+            "type": "tei/core/date",
+            "value": null,
+            "zeroPoint": false
+          },
+          "block": "a47f1f95-9149-407f-8d0e-d8caa6d10673",
+          "coveredWords": "November of 1496",
+          "sourceOrderInBlock": 26
+        }
+      ],
+      "sha256": "a8983316ac7c5e8c5ebc78e266181882da01f0fe0db845c8980349361b67a767",
+      "source": "vaults/imported/documents/luca-landucci_diary/1497-06-18-[ccf023d2].ink"
+    },
+    {
+      "copy": "numbered.ink",
+      "dates": [
+        {
+          "authored": {
+            "end": 11,
+            "id": "dbca7fd2-30b5-4922-852d-86639ada1502",
+            "metadata": [
+              "0|when|1495-12-03"
+            ],
+            "start": 0,
+            "type": "tei/core/date",
+            "value": null,
+            "zeroPoint": false
+          },
+          "block": "8b5fbc9c-c202-46db-9889-ac2205e7c53c",
+          "coveredWords": "3rd December",
+          "sourceOrderInBlock": 1
+        }
+      ],
+      "sha256": "7338f77872e47ab646cbabc4d518d9a4fad63b203ebb023bce4452066aa84adb",
+      "source": "vaults/imported/documents/luca-landucci_diary/1495-12-03-[7e4cf2f3].ink"
+    },
+    {
+      "copy": "overlap.ink",
+      "dates": [
+        {
+          "authored": {
+            "end": 7,
+            "id": "618ee428-f42a-4da0-b681-78d021de4a0e",
+            "metadata": [],
+            "start": 0,
+            "type": "tei/core/date",
+            "value": null,
+            "zeroPoint": false
+          },
+          "block": "2e4e9485-9b47-40ca-bf93-eac5c2d6615e",
+          "coveredWords": "19th May",
+          "sourceOrderInBlock": 0
+        }
+      ],
+      "sha256": "cc14ee0812f95ad9c188b2645e54d757086e5aeb86a24e830e881de202f52340",
+      "source": "vaults/imported/documents/luca-landucci_diary/1478-05-19-[8aa24c7e].ink"
+    },
+    {
+      "copy": "year.ink",
+      "dates": [
+        {
+          "authored": {
+            "end": 396,
+            "id": "becc75d2-d15a-4a53-853a-015f4445b494",
+            "metadata": [
+              "when|1421"
+            ],
+            "start": 393,
+            "type": "tei/core/date",
+            "value": null,
+            "zeroPoint": false
+          },
+          "block": "46fc8b46-f65d-48d6-be56-3a1529c72879",
+          "coveredWords": "1421",
+          "sourceOrderInBlock": 7
+        },
+        {
+          "authored": {
+            "end": 861,
+            "id": "db8220d3-3c7c-47f8-b9af-43f80569454b",
+            "metadata": [
+              "when|1497"
+            ],
+            "start": 858,
+            "type": "tei/core/date",
+            "value": null,
+            "zeroPoint": false
+          },
+          "block": "46fc8b46-f65d-48d6-be56-3a1529c72879",
+          "coveredWords": "1497",
+          "sourceOrderInBlock": 24
+        }
+      ],
+      "sha256": "df1d9c9ddf975f0d7bc8aa860450238a1d6a0f37f8323a3a92f1bf2621f138de",
+      "source": "vaults/imported/documents/luca-landucci_diary/1497-11-09-footnote-3-p-127-128-[fa9d6f57].ink"
+    }
+  ]
+}
