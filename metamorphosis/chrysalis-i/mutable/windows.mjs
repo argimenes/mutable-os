@@ -70,6 +70,7 @@ export function createWindowManager(desk) {
       };
     const close = action('×', () => w.onClose?.(), 'close');
     close.setAttribute('aria-label', 'Close ' + title);
+    close.title = 'Close the ' + title + ' Application';
     close.onpointerdown = (e) => e.stopPropagation();
     bar.append(image, label, close);
     element.append(bar, body, resize);

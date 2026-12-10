@@ -295,9 +295,22 @@ export function createFlintTabs(
     }),
     dirty: () => pending > 0 || [...tabs].some((t) => t.file.busy || t.file.client.lease.dirty),
     closeRevision,
-    async canClose(closing) {
+    async canClose(closing, reason = 'close') {
       if (pending || [...tabs].some((t) => t.file.busy) || resources.busy) return false;
-      if (![...tabs].some((t) => resources.wouldDiscard(t.file.client, closing))) return true;
+      const discardsEdits = [...tabs].some((t) => resources.wouldDiscard(t.file.client, closing));
+      // Only explicit Application retirement abandons its reading set. This count
+      // comes from failed or pending restoration, so no Cabinet listing is needed.
+      /* <site id="flint.confirm-unavailable" checks="assertion:UnavailableMembershipNotice"/> */
+      if (reason === 'close' && unresolved.size) {
+        const members = unresolved.size === 1 ? 'resource' : 'resources';
+        const consequence = 'Closing Flint will forget ' + unresolved.size + ' unavailable ' + members + ' in this reading set.';
+        const decision = await dialog(
+          consequence + (discardsEdits ? ' Unsaved changes will also be discarded.' : ''),
+          ['Keep Flint open', 'Close and forget'],
+        );
+        return decision.choice === 'Close and forget';
+      }
+      if (!discardsEdits) return true;
       return (
         (await dialog('Discard unsaved changes and close Flint?', ['Keep editing', 'Discard']))
           .choice === 'Discard'

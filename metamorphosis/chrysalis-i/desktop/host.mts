@@ -432,7 +432,7 @@ export function createApplicationHost(options: HostOptions = {}) {
    * rechecks after any Workspace publication. A provider whose discard risk can
    * change while dirty identifies that state in its group-aware closeRevision. */
   /* <site id="host.close-revision" contributes="assertion:DirtyLastOwnerClose"/> */
-  async function prepareRetirementApproval(rows: Resident[]) {
+  async function prepareRetirementApproval(rows: Resident[], reason: Extract<EndReason, 'close' | 'shutdown' | 'withdraw'>) {
     const closingGroup = describeClosingApplications(rows);
     const decisions = rows.map((row) => ({
       row,
@@ -449,7 +449,7 @@ export function createApplicationHost(options: HostOptions = {}) {
       // provider could skip its prompt based on a temporary surviving writer.
       if (!remainsCurrent(decision)) return undefined;
       const participant = decision.instance;
-      if (participant?.canClose ? !(await participant.canClose(closingGroup)) : participant?.dirty?.())
+      if (participant?.canClose ? !(await participant.canClose(closingGroup, reason)) : participant?.dirty?.())
         return undefined;
     }
     return () => decisions.every(remainsCurrent);
@@ -470,7 +470,7 @@ export function createApplicationHost(options: HostOptions = {}) {
     closing = true;
     try {
       const rows = dependentClosure([row]);
-      const approved = await prepareRetirementApproval(rows);
+      const approved = await prepareRetirementApproval(rows, 'close');
       if (!approved?.()) return false;
       const lostInput = rows.some((peer) => peer === activation.focused);
       for (const peer of rows) {
@@ -497,7 +497,7 @@ export function createApplicationHost(options: HostOptions = {}) {
     closing = true;
     try {
       const rows = dependentClosure([...live.values()]);
-      const approved = await prepareRetirementApproval(rows);
+      const approved = await prepareRetirementApproval(rows, 'shutdown');
       if (!approved?.()) return false;
       if (beforeRelease) {
         await beforeRelease();
@@ -552,7 +552,7 @@ export function createApplicationHost(options: HostOptions = {}) {
     closing = true;
     try {
       const rows = dependentClosure([...live.values()].filter((r) => r.definition === def));
-      const approved = await prepareRetirementApproval(rows);
+      const approved = await prepareRetirementApproval(rows, 'withdraw');
       if (!approved?.()) return false;
       const retained = rows
         .filter((r) => r.instance && r.definition.persistent !== false)

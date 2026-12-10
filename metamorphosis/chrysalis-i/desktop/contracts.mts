@@ -136,8 +136,8 @@ export interface ApplicationInstance {
    * at risk, including loss of a surviving writer while a guard awaits. Omission
    * remains available to callers taking a provider-local revision. */
   closeRevision?(closing?: ReadonlySet<string>): string | number;
-  /** Return false to veto prior to retirement. The set contains all instances in this close operation. */
-  canClose?(closing: ReadonlySet<string>): boolean | Promise<boolean>;
+  /** Return false to veto prior to retirement. The set contains all retiring instances. The host supplies its existing retirement reason so a provider can distinguish loss of membership from suspension. Older direct callers can omit it. */
+  canClose?(closing: ReadonlySet<string>, reason?: Extract<EndReason, 'close' | 'shutdown' | 'withdraw'>): boolean | Promise<boolean>;
   /** Receive resource offers accepted by this definition. */
   open?(request: OpenRequest): void | Promise<void>;
   /** Release intrinsic state after abort. Group shutdown preserves Workspace routes. */
