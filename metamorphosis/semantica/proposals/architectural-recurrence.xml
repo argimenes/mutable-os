@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Proposed programme IV. Human review precedes translation and catalogue enrichment.
+     Glossary
+     Lifetime-scoped observation: eligibility at entry of each independently revocable registration.
+     See ../../ontology/glossary.md#concept-lifetime-scoped-observation.
+     Occurrence: one mounted edition here. See ../../ontology/glossary.md#term-occurrence.
+     Property: one identified annotation header in this source. See ../../ontology/glossary.md#term-property.
+     Segment: one anchored extent, with a drawing owned by its presentation.
+     See ../../ontology/glossary.md#term-segment. -->
+<revision id="ArchitecturalRecurrence" language="Semantica"
+          version="0.2-experimental" intent="architectural-refactor"
+          baseline="5e1f1111cc0d41df0bcda65c84b6bfaff356dd79">
+  <introduce>
+    <concept id="EditionInkEmphasis" kind="participant">
+      <definition>The mounted edition's provider of transient Property emphasis, shared by the edition's requesters and its registered ink renderer.</definition>
+    </concept>
+    <concept id="EditionInkDrawingLifetime" kind="lifecycle">
+      <definition>The interval in which this exact drawing can receive emphasis from this exact mounted edition. Retirement of either ends eligibility. A replacement drawing can use the same Property and Segment identifiers.</definition>
+    </concept>
+    <concept id="PropertyEmphasisRefresh" kind="event">
+      <definition>After one requester replaces its interest set, refresh each Property whose membership in that request changed. At observer entry its current effective emphasis is true if any live request in the edition includes it.</definition>
+      <note>Overlapping requests can yield successive equal levels. Initial delivery samples the current level when a registration joins.</note>
+    </concept>
+    <concept id="ObserveEditionInkEmphasis" kind="contract"
+             conforms="concept:LifetimeScopedObservation"
+             providedBy="concept:EditionInkEmphasis" observes="concept:PropertyEmphasisRefresh"
+             lifetime="concept:EditionInkDrawingLifetime">
+      <policy replay="current level at registration" delivery="synchronous at join and refresh"
+              cardinality="one initial sample, then once per eligible registration per affected Property refresh"/>
+      <operation name="observe">
+        <input>One edition-local Property header identifier and a synchronous receiver of a Boolean.</input>
+        <output>A revoker specific to this registration. Late admission on the retired native provider returns an inert revoker.</output>
+      </operation>
+    </concept>
+  </introduce>
+
+  <refine ref="concept:ObserveEditionInkEmphasis">
+    <preserve ref="concept:LifetimeScopedObservation"/>
+    <requires>Translate the inherited obligations at the existing edition extension, drawing subscription and occurrence teardown sites. Reuse the mount's existing lifetime and the drawing's existing disposal boundary.</requires>
+    <requires>Keep independent pointer, navigation and instrument requests. Ending a borrow removes that borrower's interests while surviving drawings continue to observe the aggregate level.</requires>
+  </refine>
+  <assertion id="InkRegistrationContinuity" concerns="concept:ObserveEditionInkEmphasis concept:EditionInkDrawingLifetime"
+             bearer="concept:EditionInkEmphasis" modality="requirement">
+    <scope>One registration, one Property, one drawing interval on one mounted edition.</scope>
+    <when>A drawing joins, withdraws, is replaced or retires, including during synchronous initial delivery.</when>
+    <ensures>Bind a fresh registration on each call. Check effective eligibility at entry, including the initial sample. Retire at drawing disposal or edition lifetime expiry, whichever comes first. Release obsolete interests even when disposal occurs before the revoker is returned.</ensures>
+    <ensures>Repeated or late cleanup can affect only its own registration. A new drawing or edition can sample currently applicable requests under its own identity. An old revoker cannot silence it.</ensures>
+    <exception>An entered receiver may finish. Withdrawal of one requester can legitimately refresh surviving drawings.</exception>
+  </assertion>
+  <assertion id="InkLevelDelivery" concerns="concept:ObserveEditionInkEmphasis concept:PropertyEmphasisRefresh"
+             bearer="concept:EditionInkEmphasis" modality="requirement">
+    <scope>Presentation of a single Property within one edition. The payload is its effective Boolean level.</scope>
+    <when>A live registration joins or a request changes its membership for this Property.</when>
+    <ensures>Deliver current state synchronously at join. For a refresh, consider the cohort registered when that Property's delivery starts. A registration joining inside delivery gets its initial sample and can participate in subsequent refreshes.</ensures>
+    <ensures>Install the request before notification. Recheck eligibility and deliver the current aggregate at each entry, including after a nested request. Reentrancy can produce equal samples. An unchanged request produces no refresh.</ensures>
+    <ensures>Detach a failing registration and contain diagnostic failure. Continue eligible peers and preserve installed requests. An initial failure leaves an inert revoker. Receivers are synchronous. Diagnose and contain an unsupported asynchronous return, including its rejection, without awaiting it.</ensures>
+  </assertion>
+  <assertion id="InkObservationLocality" concerns="concept:ObserveEditionInkEmphasis concept:ComputationalCoherence"
+             bearer="concept:EditionInkEmphasis" modality="requirement">
+    <scope>The edition-owned emphasis provider, registration handoff and retained drawing.</scope>
+    <when>Interest changes, a drawing retires or an unrelated edit takes place.</when>
+    <ensures>Only the Boolean crosses the observer boundary. The caller may use its existing presentation authority. Preserve keyed SVG, native scrolling, CSS animation, shared geometry, canonical mutation and manual save ownership.</ensures>
+    <ensures>Bound dispatch by the affected Property groups, their participants and the edition-local requests used to resolve the level. An individual release visits its own registration. Ordinary edits incur no new subscription sweeps, layout reads, indexing, persistence or document-wide work.</ensures>
+  </assertion>
+  <preserve refs="concept:LifetimeScopedObservation concept:ObserveRouteAdmission
+    concept:ApplicationSovereignty concept:SemanticCohesion concept:JustifiedVariability
+    concept:NexusOrientedEngineering concept:FrameScopeContract
+    assertion:AdmissionEventBoundary assertion:AdmissionSubscriptionLifetime
+    assertion:AdmissionDeliveryIsolation assertion:ObservationMechanicsBoundary
+    assertion:ContinuousActivationIsolation assertion:HeadlessNoManufacturedWindow
+    assertion:FramePhaseOrder assertion:FrameReentryEligibility assertion:FrameCoalescing assertion:IdleLayoutException"/>
+  <exclude refs="concept:ResourceAdmission concept:AcquisitionRetirement concept:ContinuousCabinetActivation"/>
+  <constrain>
+    <scope>The extension's existing native emphasis behaviour and the minimum cooperating drawing lifetime boundary.</scope>
+    <forbid>A generic observation service, cross-import with route machinery, additional behavioural mode, alternate renderer, new scheduling authority or new authority over Documents, geometry, applications or persistence.</forbid>
+  </constrain>
+  <qualify>
+    <scenario id="InkIndependentRegistrations">Enrol one callback twice. Both get their initial and first refresh. Stop one twice and require the other to receive the next refresh.</scenario>
+    <scenario id="InkSuccessor">Release the last listener, recreate the same Property group, call the old revoker twice and require the successor to change. Repeat across remount with the same source IDs. The old drawing receives zero entries.</scenario>
+    <scenario id="InkLifetimeAtEntry">Retire a peer or the edition from an earlier callback. Suppress all ineligible entries during the same dispatch and during abort cleanup. Retire in initial registration and require release of the late handle. Hold a pending rendering frame across withdrawal and prove it cannot install or notify the retired drawing.</scenario>
+    <scenario id="InkLevelsAndReentry">Join while another requester already holds emphasis. Exercise two overlapping owners, unchanged membership, nested requests, synchronous join within a refresh, and borrower withdrawal while the edition survives. Compare each entry with the independent current-level oracle.</scenario>
+    <scenario id="InkFailure">Throw on initial sample and on a later update, return a rejected asynchronous result, and fail a diagnostic. Verify surviving registrations, current requests and their subsequent release. Count callback entries and unhandled errors.</scenario>
+    <scenario id="InkIndependentConsumers">Use the native renderer and an independently registered renderer through the drawing contract. Exercise reader hover, close and remount in Flint. Preserve the identity of live SVG paths, selection, dirty state and reduced-motion behaviour.</scenario>
+    <scenario id="InkBoundedWork">Hold the interested group and request owners fixed while growing unrelated Property groups and mounted editions. Count group visits, observer entries, SVG and layout work. Pair real Flint typing runs at baseline and translation and check unrelated I/O, DOM and inventory work.</scenario>
+    <scenario id="InkSemanticContinuity">Resolve both concrete contracts through the same conforms target. Recover their five bindings, governing obligations, source decisions and separate revision-scoped witnesses. Reject a duplicate abstraction, a route-only replay or scheduling assumption, and a claimed implementation without behavioural evidence.</scenario>
+    <scenario id="OriginalAdmissionPreservation">Rerun route and retirement tests, held microtask, native Flint, legacy provider and independent headless Chrome witnesses on the translated revision. Retain earlier results at their original revisions.</scenario>
+  </qualify>
+</revision>
