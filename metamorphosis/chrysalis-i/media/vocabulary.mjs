@@ -3,7 +3,7 @@
  * Glossary
  * [Property](../../ontology/glossary.md#term-property) — an identified meaning with its own anchored extent.
  */
-export const editionProperties = Object.freeze({
+const earlierEditionProperties = Object.freeze({
   entityReference: 'mutable/entity-reference@1',
   documentReference: 'mutable/document-reference@1',
   claimReference: 'mutable/claim-reference@1',
@@ -17,8 +17,14 @@ export const editionProperties = Object.freeze({
   page: 'mutable/page@1',
   hyphen: 'mutable/hyphen@1',
 });
+export const editionProperties = Object.freeze({
+  ...earlierEditionProperties,
+  teiDate: 'mutable/tei-date@1',
+});
+// Only I-A types have earlier native aliases. New historical source mappings
+// acquire a native identity at first admission.
 const previousKeys = new Map(
-  Object.values(editionProperties).map((type) => [type, type.replace('mutable/', 'legacy/')]),
+  Object.values(earlierEditionProperties).map((type) => [type, type.replace('mutable/', 'legacy/')]),
 );
 /** Return the canonical registration first and its I-A native equivalent when known. */
 export function readableTypes(type) {

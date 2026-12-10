@@ -101,6 +101,7 @@ export function installEditionInk(views, emphasis) {
   const meanings = {
     [editionProperties.entityReference]: 'entity',
     [editionProperties.timeReference]: 'time',
+    [editionProperties.teiDate]: 'date',
     [editionProperties.claimReference]: 'claim',
     [editionProperties.documentReference]: 'document',
   };

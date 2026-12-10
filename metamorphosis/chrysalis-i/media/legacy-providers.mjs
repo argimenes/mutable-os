@@ -9,11 +9,13 @@
 import { membership } from '../extensions/topology.ts';
 import { installScholarlyBlocks } from './scholarly.mjs';
 import { editionProperties, readableTypes } from './vocabulary.mjs';
+export { readTeiDate } from './tei-date.mjs';
 // Only the converter translates historical source tags. Consumers speak native meanings.
 export const scholarlyTypes = Object.freeze({
   'codex/entity-reference': editionProperties.entityReference,
   'codex/document-reference': editionProperties.documentReference,
   'codex/claim-reference': editionProperties.claimReference,
+  'tei/core/date': editionProperties.teiDate,
   'codex/time-reference': editionProperties.timeReference,
   'style/italics': editionProperties.italics,
   'style/bold': editionProperties.bold,
@@ -26,7 +28,8 @@ export const scholarlyTypes = Object.freeze({
 });
 export const legacyTypes = Object.freeze(
   Object.fromEntries(
-    Object.entries(scholarlyTypes).map(([source, key]) => [source, readableTypes(key)[1]]),
+    Object.entries(scholarlyTypes).flatMap(([source, key]) =>
+      readableTypes(key).slice(1).map(previous => [source, previous])),
   ),
 );
 /** Admit the mapped headers under the established SDK. Insertions on either outer

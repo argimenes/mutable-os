@@ -20,6 +20,7 @@ import {
 import { requireLosslessJson, parseFile } from '../application/profile.mts';
 import { scholarlyTypes, installLegacyMediaProviders } from './legacy-providers.mjs';
 
+import { readTeiDate } from './tei-date.mjs';
 import { mapScholarlyBlockProperties } from './scholarly.mjs';
 export { documentAssetReferences } from './asset-references.mjs';
 
@@ -121,7 +122,7 @@ function convertTextBlock(block, native, report) {
     const { id, type, start, end, value, ...authored } = mark;
     identifier(id, 'Property');
     const anchor = convertLegacyAnchor(mark, length);
-    native.standoff.push({
+    const header = {
       id,
       type: scholarlyTypes[type],
       owner: { kind: 'block', block: block.id },
@@ -129,7 +130,12 @@ function convertTextBlock(block, native, report) {
       value: value ?? null,
       meta: { legacyType: type, authored, valuePresent: Object.hasOwn(mark, 'value') },
       segments: [{ id: 'segment/' + id, block: block.id, order: 0, anchor }],
-    });
+    };
+    native.standoff.push(header);
+    if (type === 'tei/core/date') {
+      const { diagnostic } = readTeiDate(header);
+      if (diagnostic) report.interpretationNotes.push({ property: id, diagnostic });
+    }
     if (type.startsWith('codex/'))
       report.unresolvedReferences.push({ property: id, type, target: value });
     if (!['style/italics', 'style/bold'].includes(type)) report.unrenderedTypes.add(type);
@@ -293,6 +299,8 @@ export async function interpretDocument(bytes, services = mediaServices()) {
     assetVerification:
       'Filesystem availability is checked only on explicit Adoption of selected dependencies.',
     uncertainties: [],
+    // Advisory findings on carried Properties, separate from the first admission refusal.
+    interpretationNotes: [],
     losses: [],
   };
   try {
