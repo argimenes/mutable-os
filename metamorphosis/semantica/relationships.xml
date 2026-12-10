@@ -128,6 +128,10 @@
   <relation subject="concept:ObserveKnowledgeCommit" predicate="observes" object="concept:KnowledgeRecordCommitted" />
   <relation subject="concept:CabinetPersistence" predicate="uses" object="concept:ConditionalFileBinding" />
   <relation subject="concept:CommittedOutcomeIntegrity" predicate="governs" object="concept:ConditionalFileBinding" />
+  <relation subject="concept:Cardex" predicate="consumes" object="concept:ObserveKnowledgeCommit" />
+  <relation subject="concept:LocalEntityReferences" predicate="consumes" object="concept:ObserveKnowledgeCommit" />
+  <relation subject="concept:Scry" predicate="consumes" object="concept:ObserveKnowledgeCommit" />
+  <relation subject="concept:Cardex" predicate="consumes" object="concept:KnowledgeRecordWrite" />
   <coverage status="partial">
     <unrepresented target="concept:GrantVerifier" role="provider" locator="chrysalis-i/desktop/host.mts:86">Host authentication is traced by Astra but has no inline site in this bounded slice.</unrepresented>
     <unrepresented target="concept:HostAbandonment" role="trusted approval and retirement" locator="chrysalis-i/desktop/host.mts:439">Not all host close paths annotated; preserve the admitted host authority.</unrepresented>

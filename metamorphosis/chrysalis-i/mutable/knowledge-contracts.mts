@@ -48,6 +48,7 @@ export interface KnowledgeReader {
    * Entry is synchronous after installation. Nested writes have their own cohort.
    * The writer does not await returned work. A throw or eventual rejection detaches
    * only this registration. Already-entered work can finish after withdrawal. */
+  /* <site id="knowledge.reader-observe" declares="concept:ObserveKnowledgeCommit"/> */
   observe(
     changed: (event: {
       /** Family of the changed record. */
@@ -63,5 +64,6 @@ export interface KnowledgeService {
   /** Return the detached version installed by this call. Refusal precedes installation.
    * A nested write can supersede the installed version before return. Observer or
    * diagnostic failure cannot turn a committed record into a failed write receipt. */
+  /* <site id="knowledge.writer-contract" declares="assertion:KnowledgeWriteOutcome"/> */
   write(kind: RecordFamily, patch: Partial<KnowledgeRecord>): KnowledgeRecord;
 }

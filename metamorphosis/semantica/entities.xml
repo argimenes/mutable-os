@@ -112,4 +112,7 @@
     <policy replay="none" delivery="synchronous entry after installation, nested writes publish on their own stack" cardinality="once per eligible registration per committed write" />
   </contract>
   <contract id="ConditionalFileBinding" definition="One name in a pinned storage namespace and its last acknowledged token. It serialises explicit replacements and reconciles uncertain installation against the captured bytes." />
+  <participant id="Cardex" definition="The Knowledge editor. Queries and observes through its reader and submits record mutations through its separate writer." />
+  <participant id="LocalEntityReferences" definition="The edition instrument that reads Knowledge records for entity references in its mounted view." />
+  <participant id="Scry" definition="The mounted search instrument that consults the Knowledge reader for entity queries." />
 </entities>
