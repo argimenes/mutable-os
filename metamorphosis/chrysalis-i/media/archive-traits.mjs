@@ -28,6 +28,7 @@ export function indexHistoricalTraits(claims) {
 export function createArchiveTraitReader(loadLabels) {
   let loading;
   return async function readArchivedTrait(id) {
+    /* <site id="media.load-trait-catalogue" contributes="assertion:TraitReferentIntegrity"/> */
     if (!loading) {
       loading = Promise.resolve().then(loadLabels).then(labels => {
         if (!labels || typeof labels !== 'object' || Array.isArray(labels))

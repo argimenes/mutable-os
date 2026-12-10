@@ -16,6 +16,11 @@
     <when>The Desktop requests consent to relinquish the reading set.</when>
     <ensures>Explain the consequence before release and allow the reader to keep the instance. Preserve dirty consent and ordinary clean closure. A presentation release or Cabinet suspension retains its own disposition. Closing alone writes neither the authored files nor the arrangement.</ensures>
   </assertion>
+  <assertion id="ScholarlyInspectionContinuity" concerns="concept:ScholarlyInspection" bearer="concept:ScholarlyMediaExtension" modality="requirement">
+    <scope>One explicit reading in one live text occurrence with independently supplied lookup code.</scope>
+    <when>The user dismisses the reading, its surface ends, or an independent lookup fails, synchronously retires the surface or finishes late.</when>
+    <ensures>Do not enter a later lookup on a retired reading or publish a late result. Contain failure while reading the independent record including its display fields. File opening, painting and ordinary typing do not request the catalogue.</ensures>
+  </assertion>
   <scenario>Compare real scholarly header identities, source-inclusive Unicode scalar extents, lexical metadata and value presence against independently derived native expectations, including overlaps, boundary editing, Undo/Redo and explicit Save/reopen.</scenario>
   <scenario>Distinguish resolved and unresolved Trait identities from missing providers and malformation. Inspect one occurrence without causing unrelated editor processing. Compare the digest-verified source inventory after each capability.</scenario>
   <scenario>Close a live window with unavailable memberships, cancel and confirm. Compare the acknowledged files and cold restoration, dirty and ordinary clean close, and Cabinet suspension.</scenario>

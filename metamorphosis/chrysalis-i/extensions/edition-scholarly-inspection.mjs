@@ -39,6 +39,7 @@ export function openScholarlyInspection(owner, hits, lifetime, readTrait) {
   dialog.append(close);
   owner.append(dialog);
   dialog.showModal();
+  /* <site id="edition.inspect-live-header" checks="assertion:ScholarlyInspectionContinuity"/> */
   for (const header of headers.values()) {
     if (!dialog.open || lifetime.aborted) break;
     const row = document.createElement('p');
