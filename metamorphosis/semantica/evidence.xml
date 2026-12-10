@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary: Retirement disposition is the private membership intent for one release. See ../ontology/glossary.md#concept-retirement-disposition. -->
 <evidence version="0.2" baseline="f78e4e84fe246f5262562087985384c2f5452db3">
   <record id="AstraDirectStaleRelease" kind="reported-execution" revision="f78e4e84fe246f5262562087985384c2f5452db3" producer="Astra" locator="SEMANTICA_I_ONTOLOGICAL_QUALIFICATION.md:217" result="pass">
     <supports ref="assertion:StaleReleaseIsolation" />
@@ -67,5 +68,45 @@
     <observed>SDK says removal after relinquishment; current release requests removal before token deletion in finally.</observed>
     <limitations>Source discrepancy, not a failing runtime test or architectural verdict.</limitations>
     <addresses ref="assertion:WorkspaceRemovalOrder" />
+  </record>
+  <record id="BooleanRetirementControl" kind="reported-execution" revision="0f8ada6dd051573835dd6ebf2d500669acddab04" producer="Codex, local Node 22.12.0" locator="qualification/explicit-retirement/boolean-control.tap" result="pass">
+    <supports ref="assertion:StaleReleaseIsolation" />
+    <supports ref="assertion:CurrentReleaseCleanup" />
+    <supports ref="assertion:ReleasePolarity" />
+    <supports ref="assertion:PendingAbortRetention" />
+    <supports ref="assertion:FirstSaveAdmission" />
+    <procedure>Run the translated twelve-test route suite against the parent TypeScript with the four private test arguments adapted to equivalent removal Booleans.</procedure>
+    <expected>The same route and publication oracles pass before changing representation.</expected>
+    <observed>All 12 passed. Public test calls and expected outcomes were identical.</observed>
+    <limitations>The harness was overlaid in a disposable checkout. No timing or unrestricted equivalence inference.</limitations>
+  </record>
+  <record id="ExplicitRetirementStale" kind="reported-execution" revision="ba2c5bd057f979234697aeeb8b26f7b339ef5bcd" producer="Codex, local Node 22.12.0" locator="qualification/explicit-retirement/translated-suite.tap" result="pass">
+    <supports ref="assertion:StaleReleaseIsolation" />
+    <procedure>Release A retaining membership, reserve B on the same restored route, then request removal through A. Probe writer calls and try a third reservation.</procedure>
+    <expected>Zero stale writer calls, record present, competitor refused, later B removal succeeds once.</expected>
+    <observed>All four observations matched in the obsolete private removal test.</observed>
+    <limitations>One coordinator, Cabinet and route. This tests the private decision beyond the public once-only guard.</limitations>
+  </record>
+  <record id="ExplicitRetirementWriterFailure" kind="reported-execution" revision="ba2c5bd057f979234697aeeb8b26f7b339ef5bcd" producer="Codex, local Node 22.12.0" locator="qualification/explicit-retirement/translated-suite.tap" result="pass">
+    <supports ref="assertion:CurrentReleaseCleanup" />
+    <supports ref="assertion:ReleasePolarity" />
+    <procedure>Retain a live client route; reacquire through the same grant and inject an exception from the Workspace writer on explicit public false. Retry the retired client, reacquire, and request default removal.</procedure>
+    <expected>Identical error propagates, lease closes, one writer attempt, record retained, reacquisition succeeds, default release removes.</expected>
+    <observed>All observations matched in the public release test.</observed>
+    <limitations>The writer throws before mutation. No rollback or disk guarantee.</limitations>
+  </record>
+  <record id="ExplicitPendingRetirement" kind="reported-execution" revision="ba2c5bd057f979234697aeeb8b26f7b339ef5bcd" producer="Codex, local Node 22.12.0" locator="qualification/explicit-retirement/translated-suite.tap" result="pass">
+    <supports ref="assertion:PendingAbortRetention" />
+    <procedure>Abort the owner while the restored reservation is pending; inspect Workspace, restore the owner and reserve through the same coordinator.</procedure>
+    <expected>Record survives, occupation can be acquired, and another contender is refused.</expected>
+    <observed>All checks passed in the pending claim abort test.</observed>
+    <limitations>Does not observe every installation or detachment event on successful live handoff.</limitations>
+  </record>
+  <record id="ExplicitRetirementFirstSave" kind="reported-execution" revision="ba2c5bd057f979234697aeeb8b26f7b339ef5bcd" producer="Codex, local Node 22.12.0" locator="qualification/explicit-retirement/translated-suite.tap" result="pass">
+    <supports ref="assertion:FirstSaveAdmission" />
+    <procedure>Create a live native binding; save directly through the lease then explicitly publish the arrangement.</procedure>
+    <expected>Stored lease may still lack a route; subsequent publication creates and persists the route.</expected>
+    <observed>No route before publication; the resulting in-memory route and stored Workspace edge matched the client.</observed>
+    <limitations>Direct lease Save on this binding only. The test does not force a Desktop write failure.</limitations>
   </record>
 </evidence>

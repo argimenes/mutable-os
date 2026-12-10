@@ -1,0 +1,72 @@
+TAP version 13
+# (node:29196) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: headless acquisition persists an Application and a resource reference without creating Window geometry
+ok 1 - headless acquisition persists an Application and a resource reference without creating Window geometry
+  ---
+  duration_ms: 43.128375
+  ...
+# Subtest: another definition, a sibling instance and forged owner strings cannot acquire an existing route
+ok 2 - another definition, a sibling instance and forged owner strings cannot acquire an existing route
+  ---
+  duration_ms: 9.972875
+  ...
+# Subtest: a restored owner reserves its route before an asynchronous open and releases that reservation after failure or cancellation
+ok 3 - a restored owner reserves its route before an asynchronous open and releases that reservation after failure or cancellation
+  ---
+  duration_ms: 10.163958
+  ...
+# Subtest: canonical ownership repairs a stale layout without assigning it to a same-definition sibling
+ok 4 - canonical ownership repairs a stale layout without assigning it to a same-definition sibling
+  ---
+  duration_ms: 5.71575
+  ...
+# Subtest: replaying the owner ID on a fresh launch does not reissue the saved route grant
+ok 5 - replaying the owner ID on a fresh launch does not reissue the saved route grant
+  ---
+  duration_ms: 7.146459
+  ...
+# Subtest: the delegated participant object lacks Cabinet administration and an unrelated host cannot mint a grant
+ok 6 - the delegated participant object lacks Cabinet administration and an unrelated host cannot mint a grant
+  ---
+  duration_ms: 4.705916
+  ...
+# Subtest: removing a canonical route during a pending read cannot resurrect that route
+ok 7 - removing a canonical route during a pending read cannot resurrect that route
+  ---
+  duration_ms: 6.292166
+  ...
+# Subtest: several resource edges share one participant and ordinary resource input bypasses Workspace capture
+ok 8 - several resource edges share one participant and ordinary resource input bypasses Workspace capture
+  ---
+  duration_ms: 7.217792
+  ...
+# Subtest: obsolete private removal leaves the successor exclusive and never invokes the writer
+ok 9 - obsolete private removal leaves the successor exclusive and never invokes the writer
+  ---
+  duration_ms: 5.840167
+  ...
+# Subtest: aborting a pending claim retains the record and immediately releases occupation
+ok 10 - aborting a pending claim retains the record and immediately releases occupation
+  ---
+  duration_ms: 5.248209
+  ...
+# Subtest: public release retains on true, removes on false or omission, and cleans up after a writer exception
+ok 11 - public release retains on true, removes on false or omission, and cleans up after a writer exception
+  ---
+  duration_ms: 6.301834
+  ...
+# Subtest: direct first Document Save can precede admission of a live client at explicit publication
+ok 12 - direct first Document Save can precede admission of a live client at explicit publication
+  ---
+  duration_ms: 4.998084
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 586.035834

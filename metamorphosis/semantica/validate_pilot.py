@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""A bounded, stdlib-only inventory check, not an architectural proof or compiler."""
+"""Check the pilot inventory and its implementation locators for the coordinator.
+Glossary: a retirement disposition is a locally scoped choice for acquisition release.
+See ../ontology/glossary.md#concept-retirement-disposition.
+"""
 import hashlib
 import re
 import xml.etree.ElementTree as ET
@@ -82,6 +85,11 @@ def refs(value, allowed, context):
 for id, concept in concepts.items():
     check(concept.tag in kinds, f'Unknown kind: {id}/{concept.tag}')
     check(bool(concept.get('definition')), f'Missing definition: {id}')
+    if concept.tag == 'value':
+        # Alternative names belong to this value. They do not become global concepts.
+        alternatives = concept.findall('alternative')
+        check(bool(alternatives), f'Missing alternatives for value: {id}')
+        unique(alternatives, f'{id} alternative')
 for id, a in anchors.items():
     check(len(a.attrib) > 1, f'Unbound anchor: {id}')
     for k, value in a.attrib.items():
