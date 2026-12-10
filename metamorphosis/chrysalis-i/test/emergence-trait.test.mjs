@@ -71,7 +71,7 @@ test('a malformed portable Trait target stays protected while a well-formed unkn
   const { file, report } = await interpretDocument(JSON.stringify(source));
   assert.equal(report.status, 'editable', report.uncertainties.join('; '));
   assert.equal(file.standoff.find((p) => p.id === mark.id).value, unknown);
-  for (const bad of [undefined, null, '', 'Virtuous', {}, 12]) {
+  for (const bad of [undefined, null, '', 'Virtuous', {}, 12, '00000000-0000-0000-0000-000000000000']) {
     if (bad === undefined) delete mark.value;
     else mark.value = bad;
     const result = await interpretDocument(JSON.stringify(source));
@@ -181,6 +181,8 @@ test('an independent Trait inspector resolves only the exact attribution and ret
       assert.equal((await inspect(header, () => misleading)).status, 'unresolved');
     }
     assert.equal((await inspect(header, () => undefined)).status, 'unresolved');
+    const getterFailure = { id, type: 'Trait', get name() { throw Error('Reader expired'); } };
+    assert.equal((await inspect(header, () => getterFailure)).status, 'unavailable');
     for (const reader of [undefined, async () => { throw Error('Cabinet unavailable'); }]) {
       const result = await inspect(header, reader);
       assert.equal(result.status, 'unavailable');
@@ -193,4 +195,66 @@ test('an independent Trait inspector resolves only the exact attribution and ret
   const entityTarget = await inspect({ type: trait, value: matchingEntity.Guid }, readTrait);
   assert.equal(entityTarget.status, 'unresolved');
   assert.deepEqual(reads, [two, one, matchingEntity.Guid]);
+});
+
+test('a public author can create a Trait and change its exact target without a catalogue', async () => {
+  const { source, block, marks } = await readFootnote();
+  const [first, second] = marks.filter((mark) => mark.type === historicalTrait);
+  const { file } = await interpretDocument(JSON.stringify(source));
+  const storage = memoryStorage();
+  const resolver = createResolver({ ...mediaServices(), storage });
+  const lease = await resolver.create('authoring.ink', { seed: file });
+  const apply = (command) => lease.semantics.dispatch(command, lease.revision);
+  const { property } = apply({
+    kind: 'createProperty',
+    type: trait,
+    owner: { kind: 'block', block: block.id },
+    value: first.value,
+    meta: { editorNote: 'Independent reading' },
+    segments: [{ block: block.id, anchor: { kind: 'range', start: 0, end: 8 } }],
+  });
+  const created = lease.semantics.property(property);
+  apply({ kind: 'updateProperty', property, value: second.value });
+  const revised = lease.semantics.property(property);
+  assert.equal(revised.id, created.id);
+  assert.equal(revised.value, second.value);
+  assert.deepEqual(revised.segments, created.segments);
+  assert.deepEqual(revised.meta, created.meta);
+  const editor = lease.editor(lease.first);
+  editor.dispatch({ kind: 'undo' }, lease.revision);
+  assert.equal(lease.semantics.property(property).value, first.value);
+  editor.dispatch({ kind: 'redo' }, lease.revision);
+  await lease.save();
+  lease.close();
+  const reopened = await createResolver({ ...mediaServices(), storage }).open('authoring.ink');
+  const recovered = reopened.semantics.headers(trait).filter((p) => p.meta.editorNote === 'Independent reading');
+  assert.equal(recovered.length, 1);
+  assert.equal(recovered[0].value, second.value);
+  reopened.close();
+});
+
+test('independent editions share a valid archive load and can retry an unavailable catalogue', async () => {
+  const target = '79120191-ed02-4504-8dae-034d3a13ee39';
+  const original = Object.freeze({ type: trait, value: target });
+  const valid = { [target]: null }; // The archive may identify a Trait with no display label.
+  for (const unavailable of [null, [], { [target]: 47 }, new Error('network offline')]) {
+    let loads = 0;
+    const read = providers.createArchiveTraitReader(async () => {
+      loads++;
+      if (loads > 1) return valid;
+      if (unavailable instanceof Error) throw unavailable;
+      return unavailable;
+    });
+    const initial = await Promise.all([
+      providers.inspectTraitReference(original, read), providers.inspectTraitReference(original, read),
+    ]);
+    assert.deepEqual(initial.map((result) => result.status), ['unavailable', 'unavailable']);
+    assert.equal(loads, 1);
+    const retry = await providers.inspectTraitReference(original, read);
+    assert.equal(retry.status, 'resolved');
+    assert.equal(retry.record.id, target);
+    assert.equal(retry.record.name, null);
+    assert.equal((await providers.inspectTraitReference(original, read)).status, 'resolved');
+    assert.equal(loads, 2);
+  }
 });

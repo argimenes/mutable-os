@@ -1,0 +1,25 @@
+{
+  "browser": "158.0.8127.108",
+  "observations": {
+    "attempts": [
+      {
+        "dispose": "close",
+        "duplicateSegmentsShown": 1,
+        "obsoleteAttached": false,
+        "obsoleteChanged": false,
+        "activeOpen": true,
+        "activeLabel": "Trait · current · 79120191-ed02-4504-8dae-034d3a13ee39"
+      },
+      {
+        "dispose": "retire",
+        "duplicateSegmentsShown": 1,
+        "obsoleteAttached": false,
+        "obsoleteChanged": false,
+        "activeOpen": true,
+        "activeLabel": "Trait · current · 79120191-ed02-4504-8dae-034d3a13ee39"
+      }
+    ],
+    "readerEntries": 1,
+    "retainedDialogs": 0
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "engine": "v22.12.0",
+  "samples": [
+    {
+      "unrelatedTraits": 1,
+      "committedScalars": 16,
+      "entries": {
+        "validation": 0,
+        "inspection": 0
+      },
+      "catalogueReads": 0,
+      "storageStages": 0,
+      "explicitInspection": {
+        "validation": 1,
+        "inspection": 1,
+        "catalogueReads": 1
+      }
+    },
+    {
+      "unrelatedTraits": 256,
+      "committedScalars": 16,
+      "entries": {
+        "validation": 0,
+        "inspection": 0
+      },
+      "catalogueReads": 0,
+      "storageStages": 0,
+      "explicitInspection": {
+        "validation": 1,
+        "inspection": 1,
+        "catalogueReads": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "owner": "685b49af-07d4-4b82-9e1d-e669baf1a028",
+  "block": "06d6e1ac-c1d3-43cf-8c59-d9c949012c4b",
+  "sourceBefore": "bdda70b72a6985aa4384d65163f598917027e8db94bb873f95ed413296edcdaa",
+  "sourceAfter": "bdda70b72a6985aa4384d65163f598917027e8db94bb873f95ed413296edcdaa",
+  "savedDurability": "file-and-directory-sync",
+  "reopenedInNewHost": true,
+  "comparison": [
+    {
+      "sourceProperty": "dcfd54bd-4b21-4d5e-bebd-2937aaa81694",
+      "nativeProperty": "dcfd54bd-4b21-4d5e-bebd-2937aaa81694",
+      "target": "c9024345-37db-425e-afd6-8c5f6af060dc",
+      "sourceType": "codex/trait-reference",
+      "coldType": "mutable/trait-reference@1",
+      "sourceInclusive": [
+        31,
+        38
+      ],
+      "coldScalarGaps": [
+        31,
+        39
+      ],
+      "coldPassage": "Milanese",
+      "sourceMetadata": [],
+      "coldMetadata": [],
+      "withoutProvider": "unavailable",
+      "graphReader": {
+        "status": "resolved",
+        "target": "c9024345-37db-425e-afd6-8c5f6af060dc",
+        "record": {
+          "id": "c9024345-37db-425e-afd6-8c5f6af060dc",
+          "type": "Trait",
+          "name": "Milanese"
+        }
+      }
+    },
+    {
+      "sourceProperty": "7a7d828e-7890-4df6-ad28-a203eefed540",
+      "nativeProperty": "7a7d828e-7890-4df6-ad28-a203eefed540",
+      "target": "79120191-ed02-4504-8dae-034d3a13ee39",
+      "sourceType": "codex/trait-reference",
+      "coldType": "mutable/trait-reference@1",
+      "sourceInclusive": [
+        70,
+        77
+      ],
+      "coldScalarGaps": [
+        70,
+        78
+      ],
+      "coldPassage": "cardinal",
+      "sourceMetadata": [],
+      "coldMetadata": [],
+      "withoutProvider": "unavailable",
+      "graphReader": {
+        "status": "resolved",
+        "target": "79120191-ed02-4504-8dae-034d3a13ee39",
+        "record": {
+          "id": "79120191-ed02-4504-8dae-034d3a13ee39",
+          "type": "Trait",
+          "name": "cardinal"
+        }
+      }
+    }
+  ]
+}

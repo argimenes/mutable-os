@@ -1,0 +1,44 @@
+(node:60790) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:60791) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Landucci footnote preserves its two Trait Claim targets, extents and detached source metadata
+ok 1 - Landucci footnote preserves its two Trait Claim targets, extents and detached source metadata
+  ---
+  duration_ms: 53.836958
+  ...
+# Subtest: a malformed portable Trait target stays protected while a well-formed unknown identity survives
+ok 2 - a malformed portable Trait target stays protected while a well-formed unknown identity survives
+  ---
+  duration_ms: 54.93075
+  ...
+# Subtest: overlapping Trait edits, replay and cold Save retain durable identities with no Knowledge provider
+ok 3 - overlapping Trait edits, replay and cold Save retain durable identities with no Knowledge provider
+  ---
+  duration_ms: 27.384375
+  ...
+# Subtest: an independent Trait inspector resolves only the exact attribution and retains unavailable targets
+ok 4 - an independent Trait inspector resolves only the exact attribution and retains unavailable targets
+  ---
+  duration_ms: 12.3665
+  ...
+# Subtest: a public author can create a Trait and change its exact target without a catalogue
+ok 5 - a public author can create a Trait and change its exact target without a catalogue
+  ---
+  duration_ms: 19.697083
+  ...
+# Subtest: independent editions share a valid archive load and can retry an unavailable catalogue
+ok 6 - independent editions share a valid archive load and can retry an unavailable catalogue
+  ---
+  duration_ms: 1.083666
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 930.625
