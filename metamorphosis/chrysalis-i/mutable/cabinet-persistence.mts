@@ -11,6 +11,7 @@ import { createResolver, openWorkspace } from '@metamorphosis/chrysalis-i1/appli
 import type { StorageProvider } from '@metamorphosis/chrysalis-i1/application';
 import type { ResourceService, CabinetTransport, PreparedCabinet } from './resource-contracts.mts';
 import { fidelityForImage } from './working-images.mts';
+import { boundFile } from '../application/storage.mjs';
 /** Keep the accepted root distinct from a provisional selection. Publish the canonical
  * Workspace before its referencing Desktop arrangement under separate conditional writes. */
 export function createCabinetPersistence(
@@ -60,6 +61,7 @@ export function createCabinetPersistence(
       };
       const workspace = await openWorkspace(system, 'workspace.json', { registry: media.registry });
       const layout = await system.read('desktop.json');
+      const layoutBinding = boundFile(system, 'desktop.json', layout?.token ?? null);
       return {
         ...chosen,
         workspace,
@@ -67,7 +69,9 @@ export function createCabinetPersistence(
         resolver: createResolver({ ...media, storage }),
         fidelity,
         layout: layout ? JSON.parse(layout.bytes) : undefined,
-        token: layout?.token ?? null,
+        // Arrangement images have no Document checkpoint. The binding retains the
+        // captured bytes and compares the verified generation before a later Save.
+        saveLayoutImage: (bytes) => layoutBinding.write(bytes, () => {}),
         queue: Promise.resolve(),
       };
     } catch (error) {
@@ -96,8 +100,7 @@ export function createCabinetPersistence(
       /* <site id="persistence.workspace-ack" contributes="assertion:WorkspaceBeforeDesktop"/> */
       await workspaceSave;
       /* <site id="persistence.desktop-write" contributes="assertion:WorkspaceBeforeDesktop"/> */
-      const ack = await cabinet.system.replace('desktop.json', cabinet.token, image);
-      cabinet.token = ack.token;
+      await cabinet.saveLayoutImage(image);
     });
     cabinet.queue = task.catch(() => {});
     return task;

@@ -68,6 +68,7 @@ export function boundFile(storage, key, initialToken) {
         'Read-back unavailable. Retry Save to verify the previous replacement.',
       );
     }
+    /* <site id="storage.reconcile-captured-bytes" contributes="assertion:ConditionalReplacementAcknowledgement"/> */
     if (storedRecord?.bytes === pendingWrite.bytes) {
       token = storedRecord.token;
       unconfirmedWrite = undefined;

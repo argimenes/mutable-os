@@ -11,6 +11,7 @@ import type {
   createResolver,
   Resource,
   StorageProvider,
+  StoredReceipt,
   WorkspaceRoute,
   Workspace,
 } from '@metamorphosis/chrysalis-i1/application';
@@ -78,7 +79,9 @@ export interface PreparedCabinet extends RootGrant {
     string
   >;
   /** Untrusted arrangement bytes parsed by the migration or host boundary. */ layout?: unknown;
-  /** Token last acknowledged for the Desktop arrangement. */ token: string | null;
+  /** Conditionally publish the captured Desktop image at this Cabinet. Verify a pending
+   * lost acknowledgement against its original image before a later replacement. */
+  saveLayoutImage(bytes: string): Promise<StoredReceipt>;
   /** Serialises explicit Workspace publication. */ queue: Promise<void>;
 }
 export interface SessionSeed {

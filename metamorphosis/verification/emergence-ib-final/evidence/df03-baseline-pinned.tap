@@ -1,0 +1,218 @@
+(node:55035) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:55036) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Resource Save checks installed bytes after truncated replacement reply
+not ok 1 - Resource Save checks installed bytes after truncated replacement reply
+  ---
+  duration_ms: 132.328708
+  location: '/private/var/folders/q0/2ktlxrj54ygdjxkg2vx_b30r0000gn/T/ib-final-df03-ztje7q5y/metamorphosis/chrysalis-i/test/mutable-replacement.test.mjs:93:3'
+  failureType: 'testCodeFailure'
+  error: 'terminated'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    Fetch.onAborted (node:internal/deps/undici/undici:11106:53)
+    Fetch.emit (node:events:524:28)
+    Fetch.terminate (node:internal/deps/undici/undici:10264:14)
+    Object.onError (node:internal/deps/undici/undici:11227:38)
+    Request.onError (node:internal/deps/undici/undici:2094:31)
+    Object.errorRequest (node:internal/deps/undici/undici:1591:17)
+    Socket.<anonymous> (node:internal/deps/undici/undici:6312:16)
+    Socket.emit (node:events:536:35)
+    TCP.<anonymous> (node:net:350:12)
+  ...
+# Subtest: Resource Save checks installed bytes after incomplete object replacement reply
+not ok 2 - Resource Save checks installed bytes after incomplete object replacement reply
+  ---
+  duration_ms: 47.300583
+  location: '/private/var/folders/q0/2ktlxrj54ygdjxkg2vx_b30r0000gn/T/ib-final-df03-ztje7q5y/metamorphosis/chrysalis-i/test/mutable-replacement.test.mjs:93:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - 'verified-content'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'verified-content'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/var/folders/q0/2ktlxrj54ygdjxkg2vx_b30r0000gn/T/ib-final-df03-ztje7q5y/metamorphosis/chrysalis-i/test/mutable-replacement.test.mjs:114:14)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: Resource Save checks installed bytes after competing replacement reply
+not ok 3 - Resource Save checks installed bytes after competing replacement reply
+  ---
+  duration_ms: 36.808083
+  location: '/private/var/folders/q0/2ktlxrj54ygdjxkg2vx_b30r0000gn/T/ib-final-df03-ztje7q5y/metamorphosis/chrysalis-i/test/mutable-replacement.test.mjs:93:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + Comparison {}
+    - Comparison {
+    -   code: 'conflict'
+    - }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    code: 'conflict'
+  actual:
+  error: 'terminated'
+  name: 'TypeError'
+  stack: |-
+    Fetch.onAborted (node:internal/deps/undici/undici:11106:53)
+    Fetch.emit (node:events:524:28)
+    Fetch.terminate (node:internal/deps/undici/undici:10264:14)
+    Object.onError (node:internal/deps/undici/undici:11227:38)
+    Request.onError (node:internal/deps/undici/undici:2094:31)
+    Object.errorRequest (node:internal/deps/undici/undici:1591:17)
+    Socket.<anonymous> (node:internal/deps/undici/undici:6312:16)
+    Socket.emit (node:events:536:35)
+    TCP.<anonymous> (node:net:350:12)
+  operator: 'rejects'
+  stack: |-
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async TestContext.<anonymous> (file:///private/var/folders/q0/2ktlxrj54ygdjxkg2vx_b30r0000gn/T/ib-final-df03-ztje7q5y/metamorphosis/chrysalis-i/test/mutable-replacement.test.mjs:107:7)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: uncertain read-back retains the old Resource checkpoint until a later explicit Save
+not ok 4 - uncertain read-back retains the old Resource checkpoint until a later explicit Save
+  ---
+  duration_ms: 33.098417
+  location: '/private/var/folders/q0/2ktlxrj54ygdjxkg2vx_b30r0000gn/T/ib-final-df03-ztje7q5y/metamorphosis/chrysalis-i/test/mutable-replacement.test.mjs:127:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + Comparison {}
+    - Comparison {
+    -   code: 'uncertain'
+    - }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    code: 'uncertain'
+  actual:
+  error: 'terminated'
+  name: 'TypeError'
+  stack: |-
+    Fetch.onAborted (node:internal/deps/undici/undici:11106:53)
+    Fetch.emit (node:events:524:28)
+    Fetch.terminate (node:internal/deps/undici/undici:10264:14)
+    Object.onError (node:internal/deps/undici/undici:11227:38)
+    Request.onError (node:internal/deps/undici/undici:2094:31)
+    Object.errorRequest (node:internal/deps/undici/undici:1591:17)
+    Socket.<anonymous> (node:internal/deps/undici/undici:6312:16)
+    Socket.emit (node:events:536:35)
+    TCP.<anonymous> (node:net:350:12)
+  operator: 'rejects'
+  stack: |-
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async TestContext.<anonymous> (file:///private/var/folders/q0/2ktlxrj54ygdjxkg2vx_b30r0000gn/T/ib-final-df03-ztje7q5y/metamorphosis/chrysalis-i/test/mutable-replacement.test.mjs:133:3)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: intact replacement and authoritative refusal each require one request
+ok 5 - intact replacement and authoritative refusal each require one request
+  ---
+  duration_ms: 42.159833
+  ...
+# Subtest: arrangement retry verifies its previous generation before publishing a new layout
+not ok 6 - arrangement retry verifies its previous generation before publishing a new layout
+  ---
+  duration_ms: 37.920916
+  location: '/private/var/folders/q0/2ktlxrj54ygdjxkg2vx_b30r0000gn/T/ib-final-df03-ztje7q5y/metamorphosis/chrysalis-i/test/mutable-replacement.test.mjs:173:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + Comparison {}
+    - Comparison {
+    -   code: 'uncertain'
+    - }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    code: 'uncertain'
+  actual:
+  error: 'terminated'
+  name: 'TypeError'
+  stack: |-
+    Fetch.onAborted (node:internal/deps/undici/undici:11106:53)
+    Fetch.emit (node:events:524:28)
+    Fetch.terminate (node:internal/deps/undici/undici:10264:14)
+    Object.onError (node:internal/deps/undici/undici:11227:38)
+    Request.onError (node:internal/deps/undici/undici:2094:31)
+    Object.errorRequest (node:internal/deps/undici/undici:1591:17)
+    Socket.<anonymous> (node:internal/deps/undici/undici:6312:16)
+    Socket.emit (node:events:536:35)
+    TCP.<anonymous> (node:net:350:12)
+  operator: 'rejects'
+  stack: |-
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async TestContext.<anonymous> (file:///private/var/folders/q0/2ktlxrj54ygdjxkg2vx_b30r0000gn/T/ib-final-df03-ztje7q5y/metamorphosis/chrysalis-i/test/mutable-replacement.test.mjs:179:3)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: an incomplete Workspace read-back cannot authorise the subsequent Desktop write
+not ok 7 - an incomplete Workspace read-back cannot authorise the subsequent Desktop write
+  ---
+  duration_ms: 29.835917
+  location: '/private/var/folders/q0/2ktlxrj54ygdjxkg2vx_b30r0000gn/T/ib-final-df03-ztje7q5y/metamorphosis/chrysalis-i/test/mutable-replacement.test.mjs:197:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + Comparison {}
+    - Comparison {
+    -   code: 'uncertain'
+    - }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    code: 'uncertain'
+  actual:
+  error: 'terminated'
+  name: 'TypeError'
+  stack: |-
+    Fetch.onAborted (node:internal/deps/undici/undici:11106:53)
+    Fetch.emit (node:events:524:28)
+    Fetch.terminate (node:internal/deps/undici/undici:10264:14)
+    Object.onError (node:internal/deps/undici/undici:11227:38)
+    Request.onError (node:internal/deps/undici/undici:2094:31)
+    Object.errorRequest (node:internal/deps/undici/undici:1591:17)
+    Socket.<anonymous> (node:internal/deps/undici/undici:6312:16)
+    Socket.emit (node:events:536:35)
+    TCP.<anonymous> (node:net:350:12)
+  operator: 'rejects'
+  stack: |-
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async TestContext.<anonymous> (file:///private/var/folders/q0/2ktlxrj54ygdjxkg2vx_b30r0000gn/T/ib-final-df03-ztje7q5y/metamorphosis/chrysalis-i/test/mutable-replacement.test.mjs:202:3)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 1
+# fail 6
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 896.176708
