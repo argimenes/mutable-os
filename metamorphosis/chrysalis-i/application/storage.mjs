@@ -123,6 +123,21 @@ export function boundFile(storage, key, initialToken) {
     },
   };
 }
+/** Give a storage client a conditional writer for a single key in its own provider.
+ * Start at the token from the client's read, or null for known absence. Retain the
+ * returned writer across explicit saves so a lost acknowledgement can be reconciled
+ * before a later capture replaces it. The provider retains authority over the bytes.
+ * This client has no Document checkpoint. The binding alone maintains its generation.
+ * @param {import('./resource-contracts.mts').StorageProvider} storage
+ * @param {string} key
+ * @param {string|null} initialToken
+ * @returns {(capturedBytes: string) => Promise<import('./resource-contracts.mts').StoredReceipt>}
+ */
+export function bindConditionalFileWriter(storage, key, initialToken) {
+  const binding = boundFile(storage, key, initialToken);
+  return (capturedBytes) => binding.write(capturedBytes, () => {});
+}
+
 /** Create an isolated provider with monotonically allocated string tokens. Optional stage
  * hooks expose the same conflict and lost-acknowledgement boundaries used in storage
  * qualification. */

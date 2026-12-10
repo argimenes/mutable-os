@@ -26,7 +26,7 @@ export {
   commandKey,
   argumentsOf,
 } from './commands.mts';
-export { memoryStorage } from './storage.mjs';
+export { bindConditionalFileWriter, memoryStorage } from './storage.mjs';
 
 export { applicationRegistry, installEditorApplication } from './applications.mts';
 

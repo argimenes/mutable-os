@@ -7,11 +7,10 @@
  * [Cabinet](../../ontology/glossary.md#concept-cabinet) — ordinary directory with a verified system marker.
  * [Lease](../../ontology/glossary.md#term-lease) — one client's revocable access to a resident writer.
  */
-import { createResolver, openWorkspace } from '@metamorphosis/chrysalis-i1/application';
+import { bindConditionalFileWriter, createResolver, openWorkspace } from '@metamorphosis/chrysalis-i1/application';
 import type { StorageProvider } from '@metamorphosis/chrysalis-i1/application';
 import type { ResourceService, CabinetTransport, PreparedCabinet } from './resource-contracts.mts';
 import { fidelityForImage } from './working-images.mts';
-import { boundFile } from '../application/storage.mjs';
 /** Keep the accepted root distinct from a provisional selection. Publish the canonical
  * Workspace before its referencing Desktop arrangement under separate conditional writes. */
 export function createCabinetPersistence(
@@ -61,7 +60,6 @@ export function createCabinetPersistence(
       };
       const workspace = await openWorkspace(system, 'workspace.json', { registry: media.registry });
       const layout = await system.read('desktop.json');
-      const layoutBinding = boundFile(system, 'desktop.json', layout?.token ?? null);
       return {
         ...chosen,
         workspace,
@@ -69,9 +67,7 @@ export function createCabinetPersistence(
         resolver: createResolver({ ...media, storage }),
         fidelity,
         layout: layout ? JSON.parse(layout.bytes) : undefined,
-        // Arrangement images have no Document checkpoint. The binding retains the
-        // captured bytes and compares the verified generation before a later Save.
-        saveLayoutImage: (bytes) => layoutBinding.write(bytes, () => {}),
+        saveLayoutImage: bindConditionalFileWriter(system, 'desktop.json', layout?.token ?? null),
         queue: Promise.resolve(),
       };
     } catch (error) {

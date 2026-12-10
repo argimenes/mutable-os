@@ -70,6 +70,26 @@ const appendText = (lease, text) => {
   const appendGap = lease.editor(lease.first).length;
   return dispatchLeaseCommand(lease, 'replace', { start: appendGap, end: appendGap, text });
 };
+
+test('a public package client can save successive captures through a provider it owns', async () => {
+  const { bindConditionalFileWriter } = await import('@metamorphosis/chrysalis-i1/application');
+  let loseReceipt = true;
+  const provider = memoryStorage((stage) => {
+    if (stage === 'ack' && loseReceipt) throw Error('receipt interrupted');
+  });
+  const key = 'layout.json';
+  const write = bindConditionalFileWriter(provider, key, null);
+  const first = await write('first capture');
+  assert.equal(first.durability, 'verified-content');
+  assert.deepEqual(await provider.read(key), { bytes: 'first capture', token: first.token });
+  loseReceipt = false;
+  const next = await write('new capture');
+  assert.deepEqual(await provider.read(key), { bytes: 'new capture', token: next.token });
+  await provider.replace(key, next.token, 'competitor');
+  await assert.rejects(write('stale capture'), { code: 'conflict' });
+  assert.equal((await provider.read(key)).bytes, 'competitor');
+});
+
 /** Return a gate and its resolving callback. Tests hold specific stages of admission or I/O
  * open until their concurrent assertions have observed the intermediate state. */
 function createDeferredGate() {

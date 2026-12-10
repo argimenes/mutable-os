@@ -15,14 +15,26 @@
 import { createViews } from '@metamorphosis/chrysalis-i1/html';
 import {
   argumentsOf,
+  bindConditionalFileWriter,
   captureInvocation,
   inputGateway,
   lookupRegistry,
   type CommandRegistry,
   type Resource,
   type ApplicationSession,
+  type StorageProvider,
+  type StoredReceipt,
   type Workspace,
 } from '@metamorphosis/chrysalis-i1/application';
+
+/** An independent storage client may publish its own captured image and read its
+ * receipt. Its filename writer exposes no mechanism to advance a Document checkpoint. */
+export function saveCapturedLayout(storage: StorageProvider, captured: string): Promise<StoredReceipt> {
+  const write = bindConditionalFileWriter(storage, 'layout.json', null);
+  // @ts-expect-error A client cannot inject a Document checkpoint through this writer.
+  write(captured, () => {});
+  return write(captured);
+}
 
 /** Register an edit whose validated argument schema supplies the string used in a
  * replacement primitive. */
