@@ -1,0 +1,30 @@
+(node:11846) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11859) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11870) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11892) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+node:internal/modules/run_main:122
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
++   'Historical.ink',
++   'Missing.ink',
+    'Neighbour.ink'
+  ]
+
+    at file:///private/var/folders/q0/2ktlxrj54ygdjxkg2vx_b30r0000gn/T/authority-completion-resource.ZrPc76c7Mk/metamorphosis/chrysalis-i/qualification/authority-completion/retire-flint.mjs:113:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [ 'Historical.ink', 'Missing.ink', 'Neighbour.ink' ],
+  expected: [ 'Neighbour.ink' ],
+  operator: 'deepStrictEqual'
+}
+
+Node.js v22.12.0

@@ -34,6 +34,10 @@ flowchart TD
 
 **Passports** · [SHELL](../../ontology/entity-catalogue.md#shell) · [WIN](../../ontology/entity-catalogue.md#win) · [HOST](../../ontology/entity-catalogue.md#host) · [APP](../../ontology/entity-catalogue.md#app)
 
+## Emergence I-B implementation
+
+**AS-IS in the authority-completion candidate.** The private definition catalogue supplies the starter to host admission and descriptive metadata to launchers. A live host generation owns grants, command address and presentation identity. Components acquire native input through the browser adapter. A presentation can retire and remount while the generation and its resources remain live. The Workspace owns membership across suspension, with explicit abandonment admitted at the host and Cabinet boundary. The installed vocabulary has a separate lookup surface for presentation consumers. [Desktop authority](../../specifications/desktop-authority.md) · [Resource authority](../../specifications/resource-route-ownership.md)
+
 ## Glossary
 
 - [Flint](../../ontology/glossary.md#term-flint) — The text editing application used as an editor-performance witness.

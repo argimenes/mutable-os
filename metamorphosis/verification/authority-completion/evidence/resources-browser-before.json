@@ -1,0 +1,36 @@
+{
+  "browser": "158.0.8127.108",
+  "pages": [
+    {
+      "exceptions": []
+    },
+    {
+      "exceptions": []
+    },
+    {
+      "exceptions": []
+    }
+  ],
+  "missing": [
+    "Historical.ink",
+    "Live.ink",
+    "Missing.ink",
+    "Neighbour.ink"
+  ],
+  "afterClose": [
+    "Historical.ink",
+    "Missing.ink",
+    "Neighbour.ink"
+  ],
+  "afterRecovery": [
+    "Historical.ink",
+    "Missing.ink",
+    "Neighbour.ink"
+  ],
+  "recoveredInstances": [
+    "neighbour-instance",
+    "recovered/1314205b-dca3-4193-a118-72fd4a1ad4d3",
+    "retiring-instance"
+  ],
+  "authoredFileCount": 4
+}

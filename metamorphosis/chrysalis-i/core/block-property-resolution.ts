@@ -15,7 +15,7 @@ import type {
   BlockPropertyScope,
   BlockPropertyType,
   BlockPropertyValue,
-  Registry,
+  InstalledVocabulary,
   ResolvedBlockProperty,
 } from '../sdk.ts';
 import { captureSemanticValue } from './semantic-json.ts';
@@ -25,7 +25,7 @@ import { captureDirectBlockProperties, captureIntrinsicContributions } from './b
  * refer to a descriptor. An actual parent occurrence can supply its own identified
  * override. Defaults belong to each eligible consumer's presentation policy.
  * Saving or passing a default through a parent cannot give it inherited precedence. */
-export function selectInheritableBlockProperties(registry: Registry, winners: readonly ResolvedBlockProperty[]) {
+export function selectInheritableBlockProperties(registry: InstalledVocabulary, winners: readonly ResolvedBlockProperty[]) {
   return winners.filter((row) => row.provenance.property !== undefined && registry.blockProperty(row.type)?.inherit);
 }
 
@@ -36,7 +36,7 @@ export function selectInheritableBlockProperties(registry: Registry, winners: re
  * presentation inputs throw before any result escapes. Cost follows local values, parent
  * slots and applicable defaults. No other Blocks or mounted occurrences are consulted. */
 export function resolveBlockProperties(
-  registry: Registry,
+  registry: InstalledVocabulary,
   input: BlockPropertyResolutionInput,
 ): readonly ResolvedBlockProperty[] {
   const capabilities = registry.block(input.blockType).capabilities;

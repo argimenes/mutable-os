@@ -27,6 +27,22 @@ The historical I2 `Workspace.add`, `windows`, placement and close entry points k
 
 The Cabinet publishes `workspace.json` before `desktop.json` using conditional writes and independent acknowledgement tokens. The former owns routes, Document targets and bindings. The latter owns hosted instance state, current Window bounds and focus. Recovery checks the last arrangement against the canonical routes. A missing or misassigned modern route returns to its recorded instance. Additional legacy routes that lack a stored owner receive a recoverable instance. A contradictory provider identity for the same enduring modern instance produces a diagnostic before the old Cabinet is retired. [Publication](../chrysalis-i/mutable/cabinet-persistence.mts) · [Recovery](../chrysalis-i/desktop/arrangement.mts)
 
+## Recovery and intentional abandonment
+
+| Lifecycle boundary | Enduring membership |
+| --- | --- |
+| Failed startup, missing file or missing provider | Retain the admitted reference. A later restoration can reopen the same Document. |
+| Cabinet shutdown, provider withdrawal or presentation release | Retain membership. Shutdown can explicitly persist the outgoing arrangement. A Window can close independently of its Application. |
+| Explicit resource close | A live client can release and remove its own membership. An Application can call `participants.abandonRoute(grant, id)` for an unresolved admitted membership. An occupied route must first relinquish its acquisition. |
+| Guarded explicit Application close | After approval, abandon its admitted restored references and those established by the current grant. This includes unresolved references and unadopted historical routes in its restoration list. An explicit close of a dormant record uses that record's admitted references. |
+| Explicit publication | Write Workspace membership and Desktop arrangement through the existing Cabinet save boundary. The authored files remain on disk. |
+
+The product choice in this candidate is that Close Application ends the participant’s enduring memberships. A user who wants recovery can suspend the Cabinet, or the provider can release only its presentation. Retaining memberships on explicit Close would require a separate user action and persistence policy to prevent an unwanted restart. The Desktop composition wires the trusted host retirement callback to the Cabinet service. Custom resource-backed hosts must supply the same wiring. A fresh launch reusing an instance ID cannot abandon memberships by knowing that ID. [Route authority](../chrysalis-i/mutable/route-ownership.mts) · [Cold restart witness](../chrysalis-i/qualification/authority-completion/retire-flint.mjs)
+
+## Installed vocabulary
+
+The participant resource facade exposes four live registry reads for Block, annotation and whole-Block property resolution, including applicable defaults. Edition rendering and navigation use those reads and invoke admitted policies. The composition root retains installation and shared command-catalogue authority. Independent installers can add types dynamically and existing participant readers see the additions. Applications bind and invoke their own commands through the host. The participant facade carries no shared command catalogue. [SDK type](../chrysalis-i/sdk/registration.ts) · [Participant facade](../chrysalis-i/mutable/resources.mts)
+
 ## Glossary
 
 - [Application](../ontology/glossary.md#concept-application) — the independently supplied participant owning its resource references and private state.

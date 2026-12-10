@@ -1,0 +1,183 @@
+(node:12508) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:12515) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: explicit closure retires live and unresolved memberships of exactly one owner, while refusal and temporary suspension retain them
+not ok 1 - explicit closure retires live and unresolved memberships of exactly one owner, while refusal and temporary suspension retain them
+  ---
+  duration_ms: 1570.987458
+  location: '/private/var/folders/q0/2ktlxrj54ygdjxkg2vx_b30r0000gn/T/authority-completion-resource.ZrPc76c7Mk/metamorphosis/chrysalis-i/test/authority-completion-resources.test.mjs:166:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      {
+        remaining: [
+    +     'd319fc8b-030a-4a8f-9efe-8d1ed3decb42',
+          'eb93c0e5-93e7-4052-8f03-bbf5396f8630'
+        ],
+        restored: [
+          'neighbour',
+    +     'proofreader'
+        ]
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    remaining:
+      0: 'eb93c0e5-93e7-4052-8f03-bbf5396f8630'
+    restored:
+      0: 'neighbour'
+  actual:
+    remaining:
+      0: 'd319fc8b-030a-4a8f-9efe-8d1ed3decb42'
+      1: 'eb93c0e5-93e7-4052-8f03-bbf5396f8630'
+    restored:
+      0: 'neighbour'
+      1: 'proofreader'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/var/folders/q0/2ktlxrj54ygdjxkg2vx_b30r0000gn/T/authority-completion-resource.ZrPc76c7Mk/metamorphosis/chrysalis-i/test/authority-completion-resources.test.mjs:191:10)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: failed startup, missing provider and withdrawal retain membership for a later reinstallation
+ok 2 - failed startup, missing provider and withdrawal retain membership for a later reinstallation
+  ---
+  duration_ms: 551.578459
+  ...
+# Subtest: an independent consumer can abandon one unavailable membership only with its owning live grant
+not ok 3 - an independent consumer can abandon one unavailable membership only with its owning live grant
+  ---
+  duration_ms: 188.974708
+  location: '/private/var/folders/q0/2ktlxrj54ygdjxkg2vx_b30r0000gn/T/authority-completion-resource.ZrPc76c7Mk/metamorphosis/chrysalis-i/test/authority-completion-resources.test.mjs:223:1'
+  failureType: 'testCodeFailure'
+  error: 'world.participant.abandonRoute is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    abandon (file:///private/var/folders/q0/2ktlxrj54ygdjxkg2vx_b30r0000gn/T/authority-completion-resource.ZrPc76c7Mk/metamorphosis/chrysalis-i/test/authority-completion-resources.test.mjs:232:52)
+    TestContext.<anonymous> (file:///private/var/folders/q0/2ktlxrj54ygdjxkg2vx_b30r0000gn/T/authority-completion-resource.ZrPc76c7Mk/metamorphosis/chrysalis-i/test/authority-completion-resources.test.mjs:235:9)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: a participant consumes trusted vocabulary installed after it acquired the read port, without receiving any installation operations
+not ok 4 - a participant consumes trusted vocabulary installed after it acquired the read port, without receiving any installation operations
+  ---
+  duration_ms: 285.586834
+  location: '/private/var/folders/q0/2ktlxrj54ygdjxkg2vx_b30r0000gn/T/authority-completion-resource.ZrPc76c7Mk/metamorphosis/chrysalis-i/test/authority-completion-resources.test.mjs:246:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      {
+    +   contribute: 'function',
+    +   install: 'function',
+    +   register: 'function'
+    -   contribute: 'undefined',
+    -   install: 'undefined',
+    -   register: 'undefined'
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    install: 'undefined'
+    register: 'undefined'
+    contribute: 'undefined'
+  actual:
+    install: 'function'
+    register: 'function'
+    contribute: 'function'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/var/folders/q0/2ktlxrj54ygdjxkg2vx_b30r0000gn/T/authority-completion-resource.ZrPc76c7Mk/metamorphosis/chrysalis-i/test/authority-completion-resources.test.mjs:261:10)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: a fresh generation cannot abandon inherited memberships by replaying the saved instance ID
+ok 5 - a fresh generation cannot abandon inherited memberships by replaying the saved instance ID
+  ---
+  duration_ms: 41.090667
+  ...
+# Subtest: deliberate dormant retirement uses the retained record while an absent provider cannot supply a live client
+not ok 6 - deliberate dormant retirement uses the retained record while an absent provider cannot supply a live client
+  ---
+  duration_ms: 284.73225
+  location: '/private/var/folders/q0/2ktlxrj54ygdjxkg2vx_b30r0000gn/T/authority-completion-resource.ZrPc76c7Mk/metamorphosis/chrysalis-i/test/authority-completion-resources.test.mjs:298:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    +   'page.ink',
+    +   'folio.ink',
+        'sibling.ink'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'sibling.ink'
+  actual:
+    0: 'page.ink'
+    1: 'folio.ink'
+    2: 'sibling.ink'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/var/folders/q0/2ktlxrj54ygdjxkg2vx_b30r0000gn/T/authority-completion-resource.ZrPc76c7Mk/metamorphosis/chrysalis-i/test/authority-completion-resources.test.mjs:304:10)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: an in-flight opening and a locally retained route both obey their original generations
+not ok 7 - an in-flight opening and a locally retained route both obey their original generations
+  ---
+  duration_ms: 260.09125
+  location: '/private/var/folders/q0/2ktlxrj54ygdjxkg2vx_b30r0000gn/T/authority-completion-resource.ZrPc76c7Mk/metamorphosis/chrysalis-i/test/authority-completion-resources.test.mjs:315:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + {
+    +   definition: 'reading-room/proof-table@1',
+    +   document: {
+    +     id: 'doc',
+    +     owner: 'd8c4e73b-ce57-4422-9ab3-e7695aeba6ba'
+    +   },
+    +   id: '8ddf9085-1f4c-4540-a9fd-c0d6d674e2c2',
+    +   instanceId: 'proofreader',
+    +   key: 'folio.ink'
+    + }
+    - undefined
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  actual:
+    id: '8ddf9085-1f4c-4540-a9fd-c0d6d674e2c2'
+    instanceId: 'proofreader'
+    definition: 'reading-room/proof-table@1'
+    key: 'folio.ink'
+    document:
+      owner: 'd8c4e73b-ce57-4422-9ab3-e7695aeba6ba'
+      id: 'doc'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/var/folders/q0/2ktlxrj54ygdjxkg2vx_b30r0000gn/T/authority-completion-resource.ZrPc76c7Mk/metamorphosis/chrysalis-i/test/authority-completion-resources.test.mjs:349:10)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 2
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7651.322375

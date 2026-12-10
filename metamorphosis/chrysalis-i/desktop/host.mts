@@ -47,7 +47,7 @@ export function createApplicationHost(options: HostOptions = {}) {
     /** Independently shareable generation-specific command address. */
     target: CommandTarget;
     /** Routes admitted from a retained record before any provider code ran. */
-    admittedRoutes: Pick<ReadonlySet<string>, 'has'>;
+    admittedRoutes: ReadonlySet<string>;
     /** Instance-owned cleanup in acquisition order. */
     releases: Array<() => void>;
     /** Registry scope grants command entry to this instance only. */
@@ -56,8 +56,10 @@ export function createApplicationHost(options: HostOptions = {}) {
     input: LaunchInput;
     /** Present only after successful startup. */
     instance?: ApplicationInstance;
-    /** One optional primary presentation. */
-    window?: HostedWindow;
+    /** Host-owned identity for this mount. A presenter may reuse its adapter on a later mount. */
+    window?: {
+      /** Adapter operations valid for the lifetime of this mount. */ surface: HostedWindow;
+    };
     /** Exact source generation captured at launch. */
     pinned?: Resident;
   };
@@ -66,7 +68,7 @@ export function createApplicationHost(options: HostOptions = {}) {
   const targets = new WeakMap<CommandTarget | ApplicationGrant, Resident>();
   const publications = createPublications<Resident>();
   const activation = createActivation<Resident>(
-    (row) => row.window,
+    (row) => row.window?.surface,
     (row) => {
       if (row.definition.suppliesContext || publications.publishing(row)) publications.select(row);
     },
@@ -88,7 +90,7 @@ export function createApplicationHost(options: HostOptions = {}) {
       id: row.id,
       definition: row.definition.key,
       signal: row.life.signal,
-      routes: row.admittedRoutes,
+      routes: Object.freeze({ has: (id: string) => row.admittedRoutes.has(id) }),
     });
   }
   function requireLive(row: Resident) {
@@ -104,7 +106,7 @@ export function createApplicationHost(options: HostOptions = {}) {
       definition: row.definition.key,
       state: state === undefined ? undefined : JSON.parse(JSON.stringify(state)),
       routes: [...(row.instance?.routes?.() ?? row.input.routes ?? [])],
-      bounds: row.window?.bounds(),
+      bounds: row.window?.surface.bounds(),
       sourceId: row.pinned?.id ?? row.input.sourceId,
       ...(row.borrowing.signal.aborted ? { sourceExpired: true } : {}),
     };
@@ -144,7 +146,7 @@ export function createApplicationHost(options: HostOptions = {}) {
     activation.activate(requireTarget(id));
   }
   function raise(id: string) {
-    requireTarget(id).window?.raise?.();
+    requireTarget(id).window?.surface.raise?.();
   }
   function own(row: Resident, release: () => void) {
     if (row.life.signal.aborted) release();
@@ -223,7 +225,7 @@ export function createApplicationHost(options: HostOptions = {}) {
       borrowing: new AbortController(),
       grant: Object.freeze({}) as ApplicationGrant,
       target: Object.freeze({}) as CommandTarget,
-      admittedRoutes: Object.freeze({ has: (route: string) => allowedRoutes.has(route) }),
+      admittedRoutes: allowedRoutes,
       releases: [],
       commands: router.scope(),
       pinned,
@@ -246,7 +248,7 @@ export function createApplicationHost(options: HostOptions = {}) {
       pinnedLifetime.addEventListener('abort', expire, { once: true });
       own(row, () => pinnedLifetime.removeEventListener('abort', expire));
     }
-    own(row, () => row.window?.close());
+    own(row, () => row.window?.surface.close());
     const ctx: ApplicationContext = {
       id,
       signal: row.life.signal,
@@ -267,9 +269,9 @@ export function createApplicationHost(options: HostOptions = {}) {
         if (!row.window) {
           // A presenter may synchronously report activation while mounting. Only the
           // published surface of this exact generation may deliver physical events.
-          let mounted: HostedWindow | undefined;
+          let mounted: Resident['window'];
           const isMounted = () => !!mounted && live.get(id) === row && row.window === mounted;
-          mounted = options.present({
+          const surface = options.present({
             id,
             title: definition.title,
             icon: definition.icon,
@@ -287,24 +289,34 @@ export function createApplicationHost(options: HostOptions = {}) {
               if (isMounted()) void close(id).catch(report);
             },
           });
+          // A presenter can synchronously retire its owner while constructing the surface.
+          if (live.get(id) !== row) {
+            surface.close();
+            throw Error('Application expired during presentation');
+          }
+          mounted = { surface };
           row.window = mounted;
+          if (row.instance) surface.ready?.();
+          if (!isMounted()) throw Error('Window expired during presentation');
         }
-        const surface = row.window;
+        const mount = row.window;
+        const { surface } = mount;
         return {
           body: surface.body,
           preferFocus: (target) => {
             requireLive(row);
-            if (row.window !== surface) throw Error('Expired Window');
+            if (row.window !== mount) throw Error('Expired Window');
             surface.preferFocus?.(target);
           },
           bounds: () => surface.bounds(),
           activate() {
             requireLive(row);
-            if (row.instance && row.window === surface) activate(id);
+            if (row.instance && row.window === mount) activate(id);
           },
           close() {
-            if (row.window !== surface) return;
+            if (row.window !== mount) return;
             row.window = undefined;
+            activation.blur(row);
             surface.close();
           },
         };
@@ -349,7 +361,7 @@ export function createApplicationHost(options: HostOptions = {}) {
       }
       row.instance = instance;
       arrangement.forget(id);
-      row.window?.ready?.();
+      row.window?.surface.ready?.();
       if (takeFocus && ticket === activation.intent()) focus(id);
       return id;
     } catch (error) {
@@ -363,7 +375,7 @@ export function createApplicationHost(options: HostOptions = {}) {
     const candidates = discover().filter((d) => d.handles?.includes(request.kind));
     if (!candidates.length) throw Error('No installed handler for ' + request.kind);
     let row = [activation.focused, publications.selected, ...live.values()].find(
-      (r): r is Resident => !!r?.instance && candidates.includes(r.definition),
+      (r): r is Resident => !!r?.instance && !!r.definition.handles?.includes(request.kind),
     );
     if (!row) row = live.get(await launch(candidates[0].key));
     else focus(row.id);
@@ -426,7 +438,14 @@ export function createApplicationHost(options: HostOptions = {}) {
   async function close(id: string) {
     if (closing) throw Error('Host lifecycle operation in progress');
     const row = live.get(id);
-    if (!row) return true;
+    if (!row) {
+      const record = arrangement.retained(id);
+      if (record) {
+        options.abandonRoutes?.({ id, definition: record.definition }, record.routes ?? []);
+        arrangement.forget(id);
+      }
+      return true;
+    }
     closing = true;
     try {
       const rows = dependentClosure([row]);
@@ -434,6 +453,12 @@ export function createApplicationHost(options: HostOptions = {}) {
       if (!approved?.()) return false;
       const lostInput = rows.some((peer) => peer === activation.focused);
       for (const peer of rows) {
+        // A provider may have failed to open some restored files, or never tried.
+        // Only host-admitted restoration data may identify an ownerless legacy route.
+        options.abandonRoutes?.(
+          { id: peer.id, definition: peer.definition.key, grant: peer.grant },
+          [...peer.admittedRoutes],
+        );
         retire(peer, 'close');
         arrangement.forget(peer.id);
       }
@@ -497,7 +522,7 @@ export function createApplicationHost(options: HostOptions = {}) {
       );
       activation.restore(active, input);
     }
-    for (const r of staged) if (r.bounds) live.get(r.id)?.window?.restoreDepth?.(r.bounds.z);
+    for (const r of staged) if (r.bounds) live.get(r.id)?.window?.surface.restoreDepth?.(r.bounds.z);
   }
   async function withdraw(key: string) {
     const def = definitions.get(key);

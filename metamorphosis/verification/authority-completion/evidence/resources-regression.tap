@@ -1,0 +1,108 @@
+(node:12869) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:12876) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: explicit closure retires live and unresolved memberships of exactly one owner, while refusal and temporary suspension retain them
+ok 1 - explicit closure retires live and unresolved memberships of exactly one owner, while refusal and temporary suspension retain them
+  ---
+  duration_ms: 390.218792
+  ...
+# Subtest: failed startup, missing provider and withdrawal retain membership for a later reinstallation
+ok 2 - failed startup, missing provider and withdrawal retain membership for a later reinstallation
+  ---
+  duration_ms: 110.261625
+  ...
+# Subtest: an independent consumer can abandon one unavailable membership only with its owning live grant
+ok 3 - an independent consumer can abandon one unavailable membership only with its owning live grant
+  ---
+  duration_ms: 58.069125
+  ...
+# Subtest: a participant consumes trusted vocabulary installed after it acquired the read port, without receiving any installation operations
+ok 4 - a participant consumes trusted vocabulary installed after it acquired the read port, without receiving any installation operations
+  ---
+  duration_ms: 37.859875
+  ...
+# Subtest: a fresh generation cannot abandon inherited memberships by replaying the saved instance ID
+ok 5 - a fresh generation cannot abandon inherited memberships by replaying the saved instance ID
+  ---
+  duration_ms: 29.396125
+  ...
+# Subtest: deliberate dormant retirement uses the retained record while an absent provider cannot supply a live client
+ok 6 - deliberate dormant retirement uses the retained record while an absent provider cannot supply a live client
+  ---
+  duration_ms: 71.20575
+  ...
+# Subtest: an in-flight opening and a locally retained route both obey their original generations
+ok 7 - an in-flight opening and a locally retained route both obey their original generations
+  ---
+  duration_ms: 40.888542
+  ...
+# (node:12877) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: two independent providers can share a Document but cannot annex its existing canonical route
+ok 8 - two independent providers can share a Document but cannot annex its existing canonical route
+  ---
+  duration_ms: 378.447625
+  ...
+# Subtest: headless acquisition retains one canonical route and no persistent Window or geometry
+ok 9 - headless acquisition retains one canonical route and no persistent Window or geometry
+  ---
+  duration_ms: 47.809542
+  ...
+# Subtest: participant service cannot obtain a system writer or replace its Cabinet authenticator
+ok 10 - participant service cannot obtain a system writer or replace its Cabinet authenticator
+  ---
+  duration_ms: 90.337458
+  ...
+# (node:12878) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: headless acquisition persists an Application and a resource reference without creating Window geometry
+ok 11 - headless acquisition persists an Application and a resource reference without creating Window geometry
+  ---
+  duration_ms: 332.137709
+  ...
+# Subtest: another definition, a sibling instance and forged owner strings cannot acquire an existing route
+ok 12 - another definition, a sibling instance and forged owner strings cannot acquire an existing route
+  ---
+  duration_ms: 84.043292
+  ...
+# Subtest: a restored owner reserves its route before an asynchronous open and releases that reservation after failure or cancellation
+ok 13 - a restored owner reserves its route before an asynchronous open and releases that reservation after failure or cancellation
+  ---
+  duration_ms: 60.321917
+  ...
+# Subtest: canonical ownership repairs a stale layout without assigning it to a same-definition sibling
+ok 14 - canonical ownership repairs a stale layout without assigning it to a same-definition sibling
+  ---
+  duration_ms: 81.749
+  ...
+# Subtest: replaying the owner ID on a fresh launch does not reissue the saved route grant
+ok 15 - replaying the owner ID on a fresh launch does not reissue the saved route grant
+  ---
+  duration_ms: 33.664291
+  ...
+# Subtest: the delegated participant object lacks Cabinet administration and an unrelated host cannot mint a grant
+ok 16 - the delegated participant object lacks Cabinet administration and an unrelated host cannot mint a grant
+  ---
+  duration_ms: 13.053
+  ...
+# Subtest: removing a canonical route during a pending read cannot resurrect that route
+ok 17 - removing a canonical route during a pending read cannot resurrect that route
+  ---
+  duration_ms: 34.132667
+  ...
+# Subtest: several resource edges share one participant and ordinary resource input bypasses Workspace capture
+ok 18 - several resource edges share one participant and ordinary resource input bypasses Workspace capture
+  ---
+  duration_ms: 49.755833
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3165.825834

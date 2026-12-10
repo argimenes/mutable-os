@@ -168,6 +168,12 @@ Use `component.own(unsubscribe)` for owned subscriptions and disposable resource
 
 Start the desktop with `npm run start:i2` in this package and open `/geometry-lab`. The registry option `semanticPresentation: false` and desktop setting `CHRYSALIS_I5C_ENABLED=0` disable the new semantic renderer bindings. The ordinary editor's text and existing Highlight presentation remain available. The lab uses an in-memory resource and captures its next saved edition only when requested.
 
+## Application discovery, input and resource retirement
+
+Build launcher controls from `ctx.discover()` and call `ctx.launch(description.key)` when the user chooses one. Use the host’s exact command target for work that spans an await. A browser Component gains input ownership through confirmed focus. Its Application may release its Window, continue headlessly and mount a ready replacement using the same context. For a scoped capability, prepare asynchronous work first and commit a visible write only while the supplied signal and resource revision permit it. [Desktop authority and delivery contract](../specifications/desktop-authority.md)
+
+A resource-backed shell connects `abandonRoutes: resources.abandonRoutes` when constructing its host and binds the verifier with `resources.bindHost(host.authenticate)`. Delegate `resources.participants` to providers. A provider can consume the installed vocabulary, acquire and release a live resource, or abandon an admitted unresolved reference. The composition root retains installation and Cabinet administration. [Resource lifecycle and installation contract](../specifications/resource-route-ownership.md)
+
 ## Glossary
 
 - [Document](../ontology/glossary.md#concept-document) — Owns the active revision, history and saved content identity.

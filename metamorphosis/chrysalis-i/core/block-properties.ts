@@ -13,7 +13,7 @@ import type {
   BlockPropertyType,
   BlockPropertyValue,
   JsonValue,
-  Registry,
+  InstalledVocabulary,
 } from '../sdk.ts';
 import { requireBlockPropertyType } from './registry.ts';
 import { captureSemanticValue, equalSemanticValues } from './semantic-json.ts';
@@ -40,7 +40,7 @@ export const emptyBlockProperties: readonly BlockPropertyDescriptor[] = Object.f
 /** Detach the JSON payload before a provider sees it. All validation runs before
  * installation. A rejecting or throwing provider leaves the prior image usable. */
 function capturePropertyValue(
-  definition: NonNullable<ReturnType<Registry['blockProperty']>>,
+  definition: NonNullable<ReturnType<InstalledVocabulary['blockProperty']>>,
   value: JsonValue,
 ) {
   const captured = captureSemanticValue(value);
@@ -54,7 +54,7 @@ function capturePropertyValue(
  * An absent target, forbidden entity scope or invalid JSON/value refuses the whole list.
  * A known well-formed slot for a different Block capability simply does not apply here. */
 export function captureIntrinsicContributions(
-  registry: Registry,
+  registry: InstalledVocabulary,
   capabilities: readonly string[],
   definition: BlockPropertyType,
   value: JsonValue,
@@ -93,7 +93,7 @@ function makeAdmittedDescriptor(id: string, definition: BlockPropertyType, value
  * placement. Duplicate group membership refuses the whole candidate. The wire
  * adapter owns opaque records and supplies the registered subset here. */
 export function captureDirectBlockProperties(
-  registry: Registry,
+  registry: InstalledVocabulary,
   capabilities: readonly string[],
   scope: Scope,
   descriptors: readonly BlockPropertyDescriptor[],
@@ -122,7 +122,7 @@ export function captureDirectBlockProperties(
  * Only entities produce intrinsic defaults. Occurrence overrides are terminal explicit
  * presentation values, even for a type that also offers entity-derived defaults. */
 export function admitBlockProperties(
-  registry: Registry,
+  registry: InstalledVocabulary,
   capabilities: readonly string[],
   scope: Scope,
   descriptors: readonly BlockPropertyDescriptor[],
@@ -143,7 +143,7 @@ export function admitBlockProperties(
  * Work follows this scope's direct descriptors. Ancestors and descendants are
  * resolved separately by readers. */
 export function prepareBlockPropertyChange(
-  registry: Registry,
+  registry: InstalledVocabulary,
   capabilities: readonly string[],
   scope: Scope,
   existing: readonly BlockPropertyDescriptor[],

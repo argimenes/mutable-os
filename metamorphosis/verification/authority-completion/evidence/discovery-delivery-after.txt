@@ -1,0 +1,104 @@
+(node:14012) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:14014) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: discovery reveals descriptive facts while only an admitted launch can run a privileged starter
+ok 1 - discovery reveals descriptive facts while only an admitted launch can run a privileged starter
+  ---
+  duration_ms: 38.286833
+  ...
+# Subtest: resource offer matching through metadata still addresses the already-running eligible instance
+ok 2 - resource offer matching through metadata still addresses the already-running eligible instance
+  ---
+  duration_ms: 14.536917
+  ...
+# Subtest: malformed JavaScript metadata cannot deliver a callable under a descriptive field
+ok 3 - malformed JavaScript metadata cannot deliver a callable under a descriptive field
+  ---
+  duration_ms: 0.631458
+  ...
+# Subtest: revocation during getter suppresses delivery and preserves previously committed effects
+ok 4 - revocation during getter suppresses delivery and preserves previously committed effects
+  ---
+  duration_ms: 4.60925
+  ...
+# Subtest: revocation during nested getter suppresses delivery and preserves previously committed effects
+ok 5 - revocation during nested getter suppresses delivery and preserves previously committed effects
+  ---
+  duration_ms: 1.462541
+  ...
+# Subtest: revocation during returned getter suppresses delivery and preserves previously committed effects
+ok 6 - revocation during returned getter suppresses delivery and preserves previously committed effects
+  ---
+  duration_ms: 2.194209
+  ...
+# Subtest: revocation during method suppresses delivery and preserves previously committed effects
+ok 7 - revocation during method suppresses delivery and preserves previously committed effects
+  ---
+  duration_ms: 3.307083
+  ...
+# Subtest: revocation during asynchronous method suppresses delivery and preserves previously committed effects
+ok 8 - revocation during asynchronous method suppresses delivery and preserves previously committed effects
+  ---
+  duration_ms: 1.651792
+  ...
+# Subtest: callbacks receive live data and suppress a return value when revocation happens inside the callback
+ok 9 - callbacks receive live data and suppress a return value when revocation happens inside the callback
+  ---
+  duration_ms: 4.264125
+  ...
+# Subtest: revocation during payload preparation prevents a retained callback receiving that payload
+ok 10 - revocation during payload preparation prevents a retained callback receiving that payload
+  ---
+  duration_ms: 9.552584
+  ...
+# Subtest: a retiring callback cannot deliver its private exception to a publisher
+ok 11 - a retiring callback cannot deliver its private exception to a publisher
+  ---
+  duration_ms: 3.171417
+  ...
+# Subtest: array results stop at expiry while already delivered scalar data remains usable
+ok 12 - array results stop at expiry while already delivered scalar data remains usable
+  ---
+  duration_ms: 5.0615
+  ...
+# Subtest: setters preserve completed effects and check consumer-owned property values on delivery
+ok 13 - setters preserve completed effects and check consumer-owned property values on delivery
+  ---
+  duration_ms: 2.065375
+  ...
+# Subtest: a factory that revokes while failing cannot deliver its stale diagnostic
+ok 14 - a factory that revokes while failing cannot deliver its stale diagnostic
+  ---
+  duration_ms: 8.216
+  ...
+# Subtest: live operational refusals expose portable diagnostics exclusively
+ok 15 - live operational refusals expose portable diagnostics exclusively
+  ---
+  duration_ms: 2.633417
+  ...
+# Subtest: recycling a presenter adapter does not renew an obsolete mount or its close handle
+ok 16 - recycling a presenter adapter does not renew an obsolete mount or its close handle
+  ---
+  duration_ms: 2.828041
+  ...
+# Subtest: a custom resource abort reason stays with its provider during and after a getter
+ok 17 - a custom resource abort reason stays with its provider during and after a getter
+  ---
+  duration_ms: 2.6735
+  ...
+# Subtest: failure projection never invokes diagnostic accessors that can throw another private value
+ok 18 - failure projection never invokes diagnostic accessors that can throw another private value
+  ---
+  duration_ms: 1.918584
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1594.162041

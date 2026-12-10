@@ -1,0 +1,369 @@
+(node:14011) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:14015) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: discovery reveals descriptive facts while only an admitted launch can run a privileged starter
+not ok 1 - discovery reveals descriptive facts while only an admitted launch can run a privileged starter
+  ---
+  duration_ms: 27.347625
+  location: '/private/tmp/authority-completion-review.Z1Glcg/metamorphosis/chrysalis-i/test/authority-completion-review.test.mjs:17:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Discovery invoked a composition-injected privileged closure
+    + actual - expected
+    
+    + [
+    +   {
+    +     id: '9175880a-abd7-4f05-9e77-5475591bec83',
+    +     valid: true
+    +   }
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0:
+      id: '9175880a-abd7-4f05-9e77-5475591bec83'
+      valid: true
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/authority-completion-review.Z1Glcg/metamorphosis/chrysalis-i/test/authority-completion-review.test.mjs:58:12)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: resource offer matching through metadata still addresses the already-running eligible instance
+ok 2 - resource offer matching through metadata still addresses the already-running eligible instance
+  ---
+  duration_ms: 3.226458
+  ...
+# Subtest: malformed JavaScript metadata cannot deliver a callable under a descriptive field
+not ok 3 - malformed JavaScript metadata cannot deliver a callable under a descriptive field
+  ---
+  duration_ms: 16.983166
+  location: '/private/tmp/authority-completion-review.Z1Glcg/metamorphosis/chrysalis-i/test/authority-completion-review.test.mjs:131:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    3 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 3
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/authority-completion-review.Z1Glcg/metamorphosis/chrysalis-i/test/authority-completion-review.test.mjs:159:10)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:934:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:633:18)
+    Test.postRun (node:internal/test_runner/test:1045:19)
+    Test.run (node:internal/test_runner/test:973:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: revocation during getter suppresses delivery and preserves previously committed effects
+not ok 4 - revocation during getter suppresses delivery and preserves previously committed effects
+  ---
+  duration_ms: 8.48375
+  location: '/private/tmp/authority-completion-review.Z1Glcg/metamorphosis/chrysalis-i/test/authority-completion-review.test.mjs:214:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    an expired borrow returned a value
+    + actual - expected
+    
+    + [
+    +   'late information'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'late information'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/authority-completion-review.Z1Glcg/metamorphosis/chrysalis-i/test/authority-completion-review.test.mjs:261:14)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: revocation during nested getter suppresses delivery and preserves previously committed effects
+not ok 5 - revocation during nested getter suppresses delivery and preserves previously committed effects
+  ---
+  duration_ms: 2.24775
+  location: '/private/tmp/authority-completion-review.Z1Glcg/metamorphosis/chrysalis-i/test/authority-completion-review.test.mjs:214:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    an expired borrow returned a value
+    + actual - expected
+    
+    + [
+    +   'late information'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'late information'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/authority-completion-review.Z1Glcg/metamorphosis/chrysalis-i/test/authority-completion-review.test.mjs:261:14)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: revocation during returned getter suppresses delivery and preserves previously committed effects
+not ok 6 - revocation during returned getter suppresses delivery and preserves previously committed effects
+  ---
+  duration_ms: 6.927333
+  location: '/private/tmp/authority-completion-review.Z1Glcg/metamorphosis/chrysalis-i/test/authority-completion-review.test.mjs:214:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    an expired borrow returned a value
+    + actual - expected
+    
+    + [
+    +   'late information'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'late information'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/authority-completion-review.Z1Glcg/metamorphosis/chrysalis-i/test/authority-completion-review.test.mjs:261:14)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: revocation during method suppresses delivery and preserves previously committed effects
+ok 7 - revocation during method suppresses delivery and preserves previously committed effects
+  ---
+  duration_ms: 31.9085
+  ...
+# Subtest: revocation during asynchronous method suppresses delivery and preserves previously committed effects
+ok 8 - revocation during asynchronous method suppresses delivery and preserves previously committed effects
+  ---
+  duration_ms: 123.862833
+  ...
+# Subtest: callbacks receive live data and suppress a return value when revocation happens inside the callback
+not ok 9 - callbacks receive live data and suppress a return value when revocation happens inside the callback
+  ---
+  duration_ms: 99.798542
+  location: '/private/tmp/authority-completion-review.Z1Glcg/metamorphosis/chrysalis-i/test/authority-completion-review.test.mjs:268:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    the callback handed back data after retiring its borrow
+    + actual - expected
+    
+    + [
+    +   'reply after expiry'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'reply after expiry'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/authority-completion-review.Z1Glcg/metamorphosis/chrysalis-i/test/authority-completion-review.test.mjs:289:10)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: revocation during payload preparation prevents a retained callback receiving that payload
+not ok 10 - revocation during payload preparation prevents a retained callback receiving that payload
+  ---
+  duration_ms: 9.432167
+  location: '/private/tmp/authority-completion-review.Z1Glcg/metamorphosis/chrysalis-i/test/authority-completion-review.test.mjs:297:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+        [
+          'live'
+        ],
+    +   [
+    +     'late'
+    +   ]
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0:
+      0: 'live'
+  actual:
+    0:
+      0: 'live'
+    1:
+      0: 'late'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/authority-completion-review.Z1Glcg/metamorphosis/chrysalis-i/test/authority-completion-review.test.mjs:320:10)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: a retiring callback cannot deliver its private exception to a publisher
+not ok 11 - a retiring callback cannot deliver its private exception to a publisher
+  ---
+  duration_ms: 0.976916
+  location: '/private/tmp/authority-completion-review.Z1Glcg/metamorphosis/chrysalis-i/test/authority-completion-review.test.mjs:324:1'
+  failureType: 'testCodeFailure'
+  error: 'expired callback returned its original exception'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  error: 'private after retirement'
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/authority-completion-review.Z1Glcg/metamorphosis/chrysalis-i/test/authority-completion-review.test.mjs:335:40)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  actual:
+  error: 'private after retirement'
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/authority-completion-review.Z1Glcg/metamorphosis/chrysalis-i/test/authority-completion-review.test.mjs:335:40)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  operator: 'notStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/authority-completion-review.Z1Glcg/metamorphosis/chrysalis-i/test/authority-completion-review.test.mjs:342:10)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: array results stop at expiry while already delivered scalar data remains usable
+not ok 12 - array results stop at expiry while already delivered scalar data remains usable
+  ---
+  duration_ms: 1.101208
+  location: '/private/tmp/authority-completion-review.Z1Glcg/metamorphosis/chrysalis-i/test/authority-completion-review.test.mjs:355:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/authority-completion-review.Z1Glcg/metamorphosis/chrysalis-i/test/authority-completion-review.test.mjs:374:10)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: setters preserve completed effects and check consumer-owned property values on delivery
+not ok 13 - setters preserve completed effects and check consumer-owned property values on delivery
+  ---
+  duration_ms: 0.778375
+  location: '/private/tmp/authority-completion-review.Z1Glcg/metamorphosis/chrysalis-i/test/authority-completion-review.test.mjs:379:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/authority-completion-review.Z1Glcg/metamorphosis/chrysalis-i/test/authority-completion-review.test.mjs:388:10)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: a factory that revokes while failing cannot deliver its stale diagnostic
+not ok 14 - a factory that revokes while failing cannot deliver its stale diagnostic
+  ---
+  duration_ms: 0.94625
+  location: '/private/tmp/authority-completion-review.Z1Glcg/metamorphosis/chrysalis-i/test/authority-completion-review.test.mjs:403:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The validation function is expected to return "true". Received false
+    
+    Caught error:
+    
+    Error: failure from expired factory
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  stack: |-
+    async TestContext.<anonymous> (file:///private/tmp/authority-completion-review.Z1Glcg/metamorphosis/chrysalis-i/test/authority-completion-review.test.mjs:405:3)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: live operational refusals expose portable diagnostics exclusively
+not ok 15 - live operational refusals expose portable diagnostics exclusively
+  ---
+  duration_ms: 0.485541
+  location: '/private/tmp/authority-completion-review.Z1Glcg/metamorphosis/chrysalis-i/test/authority-completion-review.test.mjs:414:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The validation function is expected to return "true". Received false
+    
+    Caught error:
+    
+    [object Object]: working failure
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/authority-completion-review.Z1Glcg/metamorphosis/chrysalis-i/test/authority-completion-review.test.mjs:426:10)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: recycling a presenter adapter does not renew an obsolete mount or its close handle
+not ok 16 - recycling a presenter adapter does not renew an obsolete mount or its close handle
+  ---
+  duration_ms: 1.119
+  location: '/private/tmp/authority-completion-review.Z1Glcg/metamorphosis/chrysalis-i/test/authority-completion-review.test.mjs:437:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    late first-mount event gained physical input
+    + actual - expected
+    
+    + 'a448864c-6c14-4558-b3b7-66603dc29132'
+    - undefined
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  actual: 'a448864c-6c14-4558-b3b7-66603dc29132'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/authority-completion-review.Z1Glcg/metamorphosis/chrysalis-i/test/authority-completion-review.test.mjs:470:10)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: a custom resource abort reason stays with its provider during and after a getter
+not ok 17 - a custom resource abort reason stays with its provider during and after a getter
+  ---
+  duration_ms: 2.3435
+  location: '/private/tmp/authority-completion-review.Z1Glcg/metamorphosis/chrysalis-i/test/authority-completion-review.test.mjs:484:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/authority-completion-review.Z1Glcg/metamorphosis/chrysalis-i/test/authority-completion-review.test.mjs:493:12)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: failure projection never invokes diagnostic accessors that can throw another private value
+not ok 18 - failure projection never invokes diagnostic accessors that can throw another private value
+  ---
+  duration_ms: 1.039833
+  location: '/private/tmp/authority-completion-review.Z1Glcg/metamorphosis/chrysalis-i/test/authority-completion-review.test.mjs:504:1'
+  failureType: 'testCodeFailure'
+  error: 'The validation function is expected to return "true". Received false'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/authority-completion-review.Z1Glcg/metamorphosis/chrysalis-i/test/authority-completion-review.test.mjs:521:10)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 3
+# fail 15
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1554.08575

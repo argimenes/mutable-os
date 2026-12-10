@@ -13,34 +13,44 @@ export function createActivation<Owner extends object>(
   selectOnActivation: (owner: Owner) => void,
   logicalInput: boolean,
 ) {
-  let active: Owner | undefined, focused: Owner | undefined;
-  // Programmatic focus may synchronously emit the presenter's own physical events.
-  // Suppress only those echoing this transition, including when restoring distinct owners.
+  // Foreground Application chosen by activation, independently of the actual keyboard recipient.
+  let active: Owner | undefined;
+  // Confirmed Component owner in a presented host, or logical command recipient in a headless host.
+  let focused: Owner | undefined;
+  // A synchronous presenter notification still records physical focus. Recognising its
+  // enclosing request prevents a second activation or contextual selection during restoration.
   let requesting: Owner | undefined;
+  // Monotonic count of user-facing activation, focus and selection decisions in this host.
+  // A foreground launch compares its ticket at completion to avoid superseding later input.
   let intent = 0;
+  /** Let the presenter synchronously confirm input without treating the confirmation
+   * as another activation. Nested requests restore the outer request on return. */
+  function requestPresentation(owner: Owner, request: () => void) {
+    const previous = requesting;
+    requesting = owner;
+    try {
+      request();
+    } finally {
+      requesting = previous;
+    }
+  }
   function activate(owner: Owner) {
     if (requesting === owner) return;
     ++intent;
     active = owner;
     selectOnActivation(owner);
-    requesting = owner;
-    try {
-      surface(owner)?.activate();
-    } finally {
-      requesting = undefined;
-    }
+    requestPresentation(owner, () => surface(owner)?.activate());
+  }
+  /** Physical input changes only on a current adapter's focus/blur observation.
+   * A host created without a presenter instead supplies explicit logical command focus. */
+  function requestInput(owner: Owner) {
+    if (logicalInput) focused = owner;
+    else requestPresentation(owner, () => surface(owner)?.focusInput?.());
   }
   function focus(owner: Owner) {
     if (requesting === owner) return;
     activate(owner);
-    if (!surface(owner) && !logicalInput) return;
-    focused = owner;
-    requesting = owner;
-    try {
-      surface(owner)?.focusInput?.();
-    } finally {
-      requesting = undefined;
-    }
+    if (active === owner) requestInput(owner);
   }
   return {
     activate,
@@ -60,10 +70,10 @@ export function createActivation<Owner extends object>(
       activate(owner);
     },
     physical(owner: Owner) {
+      focused = owner;
       if (requesting === owner) return;
       if (active !== owner) activate(owner);
       else ++intent;
-      focused = owner;
     },
     get active() {
       return active;
@@ -76,19 +86,9 @@ export function createActivation<Owner extends object>(
     restore(activated: Owner | undefined, input: Owner | undefined) {
       ++intent;
       active = activated;
-      focused = input;
-      requesting = activated;
-      try {
-        if (activated) surface(activated)?.activate();
-      } finally {
-        requesting = undefined;
-      }
-      requesting = input;
-      try {
-        if (input) surface(input)?.focusInput?.();
-      } finally {
-        requesting = undefined;
-      }
+      if (logicalInput) focused = input;
+      if (activated) requestPresentation(activated, () => surface(activated)?.activate());
+      if (input) requestInput(input);
     },
     release(owner: Owner) {
       if (active === owner) active = undefined;

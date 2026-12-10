@@ -37,6 +37,11 @@ export async function checkBrowserComposition(transport: CabinetTransport) {
     },
   };
   const browser = await startDesktop(options);
+  const [description] = browser.host.discover();
+  if (description) {
+    // @ts-expect-error a discoverer receives portable metadata, never an executable starter
+    void description.start;
+  }
   await browser.activate();
   await browser.dispose();
   // The host cannot receive an arbitrary callback or malformed Window definition.

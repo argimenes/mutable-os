@@ -1,0 +1,42 @@
+# Emergence I-B authority completion
+
+The control is `ff88a8e52f5118e42f35bd4cb6ba79c024a85fc3`. On that revision, participant discovery returned an executable starter, a browser could retain focus in one Application while the host reported another, and explicit close could leave enough resource membership to resurrect Flint. All three failures have executable witnesses in this checkout. The candidate also closes result-delivery leaks and narrows a participant's installed vocabulary port. I-B remains at human acceptance review. I-C remains suspended.
+
+## Executed qualification
+
+The independent reviewer ran the final runtime suite with the installed locked dependencies. All **331 tests** passed, with zero skipped. The strict TypeScript check, including the external SDK consumer, passed. All 18 discovery, mount-identity and operational-delivery controls passed on the corrected source. Only three of those controls passed on the frozen baseline. The same Chrome focus workload passed 19/44 on the control and 44/44 on the candidate. The resource and vocabulary suite passed 2/7 on the control and 7/7 on the candidate. These counts overlap the final runtime suite. [Final runtime](evidence/independent-runtime.tap) · [Strict build](evidence/independent-strict.log) · [Independent findings and failures](independent-review.md)
+
+The inherited gate ran 328 runtime tests during construction and 85 architecture tests. It completed the package consumer, foundation and dispatch comparisons, real-browser editor and feature-off journeys, geometry, Frame Coordinator, extension substitution, Desktop and Cabinet checks. It ran all ten existing independent Desktop journeys as well as the new focus and retired-route workloads. The coordinator retained the first gate run that exposed a callback exception escaping after expiry. The 331-test final run includes that correction and the final added probes. [First gate failure](evidence/first-gate-runtime.tap) · [Gate runtime](evidence/gate/runtime.tap) · [Architecture](evidence/gate/sovereignty/architecture.tap) · [Desktop journeys](evidence/gate/sovereignty/independent-desktop-result.json) · [Performance, costs and reproduction](qualification.md)
+
+The paired integrated workload measured **596 → 585 ms** median first ink and **5.46 → 5.41 ms** median typing driver round trip. Each side recorded zero unrelated row mutations and zero file requests. The separate repository Flint driver recorded an adverse **1,242.5 ms** candidate frame. The final alternating pair measured maxima of 241.2 ms on the candidate and 864.8 ms on the frozen control. The source of the frame variability remains open. [All performance results](qualification.md)
+
+## Responsibilities and failure boundaries
+
+| Owner | Change and reason |
+| --- | --- |
+| Desktop catalogue and host | Registration retains the executable starter and validates the metadata published to launcher, Flint and Cabinet consumers. Resource offers select an existing handler by declared kind. An admitted launch creates the generation, authenticated grant and exact command target. |
+| Host, activation and browser Window adapter | The host issues a fresh identity per mount, even if the presenter recycles its adapter. The adapter reports confirmed Component focus. Retirement clears only the current mount’s input ownership before invoking cleanup. A running Application can acquire another ready presentation without restarting. |
+| Contextual capability facade | Admission and delivery checks cover calls, accessors, callback arguments and replies, exceptions, promises and returned operational values. Guards protect retained methods. A private abort reason stays at its owner. Earlier effects and already delivered data survive revocation. |
+| Host arrangement, Cabinet service and route authority | Guard approval admits intentional close. Live grants and retained records identify the exact memberships that can be abandoned. Singular abandonment refuses a foreign or occupied route. Synchronous deletion is bounded by the owner's admitted references at the service boundary. The existing Workspace writer still validates its structural edits. |
+| Participant facade, registry consumers and Edition | Four live lookup operations serve Edition rendering, navigation and property effects. The installer retains its registry and command catalogue. Core, navigation and rendering signature changes express the smaller input contract. No typing algorithm changed. |
+| Qualification and Atlas | The browser gate includes both the lifecycle and cold-restart regressions. The Desktop passport, SDK guide and resource specification record the ownership and retirement policies at their public boundaries. |
+
+The host keeps its existing command router, publication store, resource reservation mechanism and platform-independent focus arbiter. A portable provider supplies observations for its own presentation environment. It may run with zero Windows. A script can discover a key, launch through the host, capture a target before awaiting work, and continue using its own resource after giving up its presentation. Each new launch has a distinct grant. [SDK contract](../../specifications/desktop-authority.md) · [Resource contract](../../specifications/resource-route-ownership.md) · [Architectural Atlas](../../atlas/macroarchitecture/desktop.md)
+
+## Constitutional and human-legibility audit
+
+Application Sovereignty and the Component-centric Desktop boundary were tested using foreign participants and the shipped Flint. A focus request, a presentation mount and a resource acquisition have independent lifetimes. Capability Independence and Mutability were checked using a replacement generation, a reused presenter, dynamically installed vocabulary and an expired operational borrow. Platform Independence was checked at the host API and in Chrome. Extension-First Construction is preserved by admitting any provider with the declared metadata and wiring installer authority only at composition.
+
+The route reservation token and exact command target remain architectural green flags. The new mount identity applies the same generation check to presentation notifications. Computational Coherence and its cadences were checked at focus, route closure, Window readiness and Document typing. These transitions have no background save, vault-discovery or Document-snapshot dependency. Approved Application closure visits its admitted references, and a failed focus request queries only the addressed surface. The independent reader examined callers, failure breakpoints, independently sampled Edition and vocabulary contracts, and consumer compatibility. The detailed audit records the first-candidate failures and their corrections. [Independent review](independent-review.md) · [Physical focus](focus.md) · [Resource ownership](resources.md)
+
+## Scope and product decision
+
+Close Application deliberately abandons its admitted enduring references. Suspension, provider absence, failed startup and presentation release preserve recoverability. The cold-restart proof covers a successfully saved Workspace and arrangement. Those files still have separate conditional writes. A crash after only the Workspace write can leave older provider state in the last saved Desktop arrangement. Existing authored files remain intact. Custom Cabinet-backed compositions must connect the retirement callback when they construct the host.
+
+The physical focus evidence covers desktop Chrome on macOS, including top-level tab transfer. Native presenters and other browser engines require their own evidence. Operational capabilities assume cooperating same-realm extensions and use the documented supported value forms. The tests qualify revocation at result delivery and commit admission. A provider's previously started I/O and effects remain its responsibility. No outstanding constitutional violation was identified in the reviewed paths. [Chrome observations](evidence/focus-candidate.json) · [Supported value forms](../../specifications/desktop-authority.md#operational-values-and-delivery)
+
+## Glossary
+
+- [Application](../../ontology/glossary.md#concept-application) — an independently admitted participant with its own lifecycle and resource grants.
+- [Lease](../../ontology/glossary.md#term-lease) — revocable live access to a shared resource.
+- [Bounded work](../../ontology/glossary.md#term-bounded-work) — measured work as unrelated inputs increase.

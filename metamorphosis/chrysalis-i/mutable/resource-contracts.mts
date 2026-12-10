@@ -13,7 +13,7 @@ import type {
   WorkspaceRoute,
   Workspace,
 } from '@metamorphosis/chrysalis-i1/application';
-import type { Ref } from '../sdk.ts';
+import type { Ref, InstalledVocabulary } from '../sdk.ts';
 import type {
   ApplicationGrant,
   Arrangement,
@@ -136,8 +136,15 @@ export interface ResourceAcquisition {
 export interface ParticipantResources
   extends Pick<
     ResourceService,
-    'media' | 'busy' | 'isClient' | 'acquire' | 'wouldDiscard' | 'save' | 'adopt' | 'list'
+    'busy' | 'isClient' | 'acquire' | 'wouldDiscard' | 'save' | 'adopt' | 'list'
   > {
+  /** Resolve installed types for rendering and navigation. Installers keep their own registry. */
+  readonly media: {
+    /** Live resolution of installed Block, property and annotation types for a participant. */
+    readonly registry: InstalledVocabulary;
+  };
+  /** Deliberately forget one unresolved route admitted to this generation. */
+  abandonRoute(grant: ApplicationGrant, routeId: string): void;
   /** Display identity of the active Cabinet, never its Workspace writer or storage. */ readonly current:
     | Pick<PreparedCabinet, 'id' | 'name'>
     | undefined;
@@ -151,6 +158,8 @@ export interface ParticipantResources
   };
 }
 export interface ResourceService {
+  /** Remove enduring memberships at the host's approved explicit close boundary. */
+  abandonRoutes: NonNullable<import('../desktop/contracts.mts').HostOptions['abandonRoutes']>;
   /** Separate runtime object suitable for delegation to installed providers. */ readonly participants: ParticipantResources;
   /** Install the composition host verifier once before starting providers. */ bindHost(
     verifier: GrantVerifier,

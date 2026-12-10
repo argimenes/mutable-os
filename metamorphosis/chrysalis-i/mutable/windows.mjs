@@ -42,10 +42,15 @@ export function createWindowManager(desk) {
           lastInput = target;
         },
         focusInput() {
-          if (!element.contains(element.ownerDocument.activeElement)) {
-            const target = lastInput && element.contains(lastInput) ? lastInput : element;
-            target.focus({ preventScroll: true });
+          // A removed preferred Component cannot authorise a substitute focus target.
+          // Recheck the browser after focus(): it can refuse or synchronously redirect.
+          const doc = element.ownerDocument;
+          if (!element.contains(doc.activeElement)) {
+            const target = lastInput ?? element;
+            if (element.contains(target)) target.focus({ preventScroll: true });
           }
+          if (doc.hasFocus() && element.contains(doc.activeElement)) input.focus();
+          else input.blur?.();
         },
         raise() {
           bounds = { ...bounds, z: ++front };
@@ -78,11 +83,12 @@ export function createWindowManager(desk) {
     gesture(resize, element, () => bounds, setBounds, true);
     element.addEventListener('pointerdown', () => input.activate?.(), true);
     element.addEventListener('focusin', (event) => {
+      if (!event.isTrusted || !element.contains(element.ownerDocument.activeElement)) return;
       if (event.target !== element) lastInput = event.target;
       input.focus();
     });
     element.addEventListener('focusout', (event) => {
-      if (!element.contains(event.relatedTarget)) input.blur?.();
+      if (event.isTrusted && !element.contains(event.relatedTarget)) input.blur?.();
     });
     styleBounds(element, bounds);
     return w;

@@ -12,6 +12,7 @@ import { documentAssetReferences } from '@metamorphosis/chrysalis-i1/media';
 import type {
   ParticipantResources,
   ResourceClient,
+  ResourceAcquisition,
   ResourceRequest,
   ResolvedModel,
   Draft,
@@ -206,8 +207,14 @@ export function createResourceService(
   const list = (key = '') => transport.call('list', { root: cabinets.root().id, key });
   // Applications receive a separate object. A narrowed TypeScript type alone would
   // still expose every administrative method to JavaScript consumers.
+  const { block, blockProperty, blockPropertyDefaults, annotation } = media.registry;
   const participants: ParticipantResources = Object.freeze({
-    media,
+    media: Object.freeze({
+      registry: Object.freeze({ block, blockProperty, blockPropertyDefaults, annotation }),
+    }),
+    abandonRoute(grant: ResourceAcquisition['grant'], routeId: string) {
+      ownership.abandonRoute(grant, cabinets.root(), routeId);
+    },
     acquire,
     isClient,
     wouldDiscard,
@@ -234,6 +241,9 @@ export function createResourceService(
     transport,
     media,
     bindHost: ownership.bindHost,
+    abandonRoutes(owner, restoredRoutes) {
+      if (cabinets.current) ownership.abandonRoutes(cabinets.current, owner, restoredRoutes);
+    },
     isClient,
     acquire,
     wouldDiscard,

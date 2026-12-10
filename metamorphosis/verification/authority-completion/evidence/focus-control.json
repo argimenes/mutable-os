@@ -1,0 +1,650 @@
+{
+  "browser": "158.0.8127.108",
+  "checks": [
+    {
+      "name": "headless writer acquired a lease and handles its addressed command",
+      "observed": {
+        "sameGeneration": true,
+        "applicationLive": true,
+        "resourceLive": true,
+        "receivedAddressedCommand": true
+      },
+      "expected": {
+        "sameGeneration": true,
+        "applicationLive": true,
+        "resourceLive": true,
+        "receivedAddressedCommand": true
+      },
+      "passed": true
+    },
+    {
+      "name": "headless focus request retains actual peer keyboard ownership",
+      "observed": {
+        "physical": "peer",
+        "component": "peer title",
+        "focused": "peer",
+        "active": "writer",
+        "source": "writer"
+      },
+      "expected": {
+        "physical": "peer",
+        "focused": "peer"
+      },
+      "passed": true
+    },
+    {
+      "name": "first late presentation is ready and confirms native input",
+      "observed": {
+        "physical": "peer",
+        "component": "peer title",
+        "focused": "writer",
+        "active": "writer",
+        "source": "writer",
+        "inert": true
+      },
+      "expected": {
+        "inert": false,
+        "physical": "writer",
+        "component": "writer title",
+        "focused": "writer"
+      },
+      "passed": false
+    },
+    {
+      "name": "newly mounted writer receives the physical shortcut",
+      "observed": {
+        "recipients": [
+          "writer"
+        ]
+      },
+      "expected": {
+        "recipients": [
+          "writer"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "native characters enter the mounted writer",
+      "observed": {
+        "value": ""
+      },
+      "expected": {
+        "value": "one"
+      },
+      "passed": false
+    },
+    {
+      "name": "native component transfer preserves the independent source",
+      "observed": {
+        "physical": "peer",
+        "component": "peer title",
+        "focused": "writer",
+        "active": "writer",
+        "source": "peer"
+      },
+      "expected": {
+        "physical": "writer",
+        "focused": "writer",
+        "component": "writer body",
+        "source": "peer"
+      },
+      "passed": false
+    },
+    {
+      "name": "relinquishing the focused presentation releases physical ownership",
+      "observed": {
+        "physical": "peer",
+        "component": "peer title",
+        "focused": "writer",
+        "active": "writer",
+        "source": "peer"
+      },
+      "expected": {
+        "physical": null,
+        "focused": null
+      },
+      "passed": false
+    },
+    {
+      "name": "headless interval retains the original target, generation and resource",
+      "observed": {
+        "sameGeneration": true,
+        "applicationLive": true,
+        "resourceLive": true,
+        "receivedAddressedCommand": true
+      },
+      "expected": {
+        "sameGeneration": true,
+        "applicationLive": true,
+        "resourceLive": true,
+        "receivedAddressedCommand": true
+      },
+      "passed": true
+    },
+    {
+      "name": "retired surface receives no keyboard packet",
+      "observed": {
+        "recipients": [
+          "writer"
+        ]
+      },
+      "expected": {
+        "recipients": []
+      },
+      "passed": false
+    },
+    {
+      "name": "replacement presentation becomes ready in the same generation",
+      "observed": {
+        "physical": "peer",
+        "component": "peer title",
+        "focused": "writer",
+        "active": "writer",
+        "source": "writer",
+        "inert": true
+      },
+      "expected": {
+        "inert": false,
+        "physical": "writer",
+        "component": "writer title",
+        "focused": "writer"
+      },
+      "passed": false
+    },
+    {
+      "name": "replacement uses the same resource and target",
+      "observed": {
+        "sameGeneration": true,
+        "applicationLive": true,
+        "resourceLive": true,
+        "receivedAddressedCommand": true
+      },
+      "expected": {
+        "sameGeneration": true,
+        "applicationLive": true,
+        "resourceLive": true,
+        "receivedAddressedCommand": true
+      },
+      "passed": true
+    },
+    {
+      "name": "stale blur and close cannot clear the replacement",
+      "observed": {
+        "physical": "peer",
+        "component": "peer title",
+        "focused": "writer",
+        "active": "writer",
+        "source": "writer"
+      },
+      "expected": {
+        "physical": "writer",
+        "focused": "writer"
+      },
+      "passed": false
+    },
+    {
+      "name": "replacement receives a native keyboard shortcut",
+      "observed": {
+        "recipients": [
+          "writer"
+        ]
+      },
+      "expected": {
+        "recipients": [
+          "writer"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "stale focus and activation cannot take the peer keyboard",
+      "observed": {
+        "physical": "peer",
+        "component": "peer title",
+        "focused": "writer",
+        "active": "writer",
+        "source": "writer"
+      },
+      "expected": {
+        "physical": "peer",
+        "focused": "peer",
+        "active": "peer"
+      },
+      "passed": false
+    },
+    {
+      "name": "keyboard focus leaves all Application presentations",
+      "observed": {
+        "physical": null,
+        "component": null,
+        "focused": "writer",
+        "active": "writer",
+        "source": "writer"
+      },
+      "expected": {
+        "physical": null,
+        "focused": null
+      },
+      "passed": false
+    },
+    {
+      "name": "old generation cannot blur or close a replacement using the same ID",
+      "observed": {
+        "physical": "reader",
+        "component": "reader title",
+        "focused": "writer",
+        "active": "writer",
+        "source": "writer"
+      },
+      "expected": {
+        "physical": "writer",
+        "focused": "writer"
+      },
+      "passed": false
+    },
+    {
+      "name": "reused identity has distinct resource and command authority",
+      "observed": {
+        "denied": true,
+        "oldLeaseClosed": true,
+        "newLeaseLive": true,
+        "oldDisposals": 1
+      },
+      "expected": {
+        "denied": true,
+        "oldLeaseClosed": true,
+        "newLeaseLive": true,
+        "oldDisposals": 1
+      },
+      "passed": true
+    },
+    {
+      "name": "startup-mounted and physically focused surface relinquishes its keyboard",
+      "observed": {
+        "physical": null,
+        "component": null,
+        "focused": "peer",
+        "active": "peer",
+        "source": "reader"
+      },
+      "expected": {
+        "physical": null,
+        "focused": null,
+        "active": "peer",
+        "source": "reader"
+      },
+      "passed": false
+    },
+    {
+      "name": "dispatched focusin cannot counterfeit physical acquisition",
+      "observed": {
+        "physical": "peer",
+        "component": "peer title",
+        "focused": "reader",
+        "active": "reader",
+        "source": "reader"
+      },
+      "expected": {
+        "physical": "peer",
+        "focused": "peer"
+      },
+      "passed": false
+    },
+    {
+      "name": "dispatched focusout cannot counterfeit physical relinquishment",
+      "observed": {
+        "physical": "peer",
+        "component": "peer title",
+        "focused": "reader",
+        "active": "reader",
+        "source": "reader"
+      },
+      "expected": {
+        "physical": "peer",
+        "focused": "peer"
+      },
+      "passed": false
+    },
+    {
+      "name": "restoring separate activation and source cannot invent physical input",
+      "observed": {
+        "physical": "peer",
+        "component": "peer title",
+        "focused": "reader",
+        "active": "writer",
+        "source": "reader"
+      },
+      "expected": {
+        "focused": "peer",
+        "active": "writer",
+        "source": "reader"
+      },
+      "passed": false
+    },
+    {
+      "name": "focus request to disabled component",
+      "observed": {
+        "physical": "peer",
+        "component": "peer title",
+        "focused": "reader",
+        "active": "reader",
+        "source": "reader"
+      },
+      "expected": {
+        "focused": "peer"
+      },
+      "passed": false
+    },
+    {
+      "name": "actual receiver after disabled component",
+      "observed": {
+        "recipients": [
+          "reader"
+        ]
+      },
+      "expected": {
+        "recipients": [
+          "peer"
+        ]
+      },
+      "passed": false
+    },
+    {
+      "name": "focus request to hidden component",
+      "observed": {
+        "physical": "peer",
+        "component": "peer title",
+        "focused": "reader",
+        "active": "reader",
+        "source": "reader"
+      },
+      "expected": {
+        "focused": "peer"
+      },
+      "passed": false
+    },
+    {
+      "name": "actual receiver after hidden component",
+      "observed": {
+        "recipients": [
+          "reader"
+        ]
+      },
+      "expected": {
+        "recipients": [
+          "peer"
+        ]
+      },
+      "passed": false
+    },
+    {
+      "name": "focus request to detached component",
+      "observed": {
+        "physical": "reader",
+        "component": null,
+        "focused": "reader",
+        "active": "reader",
+        "source": "reader"
+      },
+      "expected": {
+        "focused": "reader"
+      },
+      "passed": true
+    },
+    {
+      "name": "actual receiver after detached component",
+      "observed": {
+        "recipients": [
+          "reader"
+        ]
+      },
+      "expected": {
+        "recipients": [
+          "reader"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "focus request to inert pane",
+      "observed": {
+        "physical": "peer",
+        "component": "peer title",
+        "focused": "reader",
+        "active": "reader",
+        "source": "reader"
+      },
+      "expected": {
+        "focused": "peer"
+      },
+      "passed": false
+    },
+    {
+      "name": "unavailable pane cannot own native focus: inert pane",
+      "observed": {
+        "physical": "peer",
+        "component": "peer title",
+        "focused": "reader",
+        "active": "reader",
+        "source": "reader"
+      },
+      "expected": {
+        "physical": "peer"
+      },
+      "passed": true
+    },
+    {
+      "name": "actual receiver after inert pane",
+      "observed": {
+        "recipients": [
+          "reader"
+        ]
+      },
+      "expected": {
+        "recipients": [
+          "peer"
+        ]
+      },
+      "passed": false
+    },
+    {
+      "name": "focus request to hidden pane",
+      "observed": {
+        "physical": "peer",
+        "component": "peer title",
+        "focused": "reader",
+        "active": "reader",
+        "source": "reader"
+      },
+      "expected": {
+        "focused": "peer"
+      },
+      "passed": false
+    },
+    {
+      "name": "unavailable pane cannot own native focus: hidden pane",
+      "observed": {
+        "physical": "peer",
+        "component": "peer title",
+        "focused": "reader",
+        "active": "reader",
+        "source": "reader"
+      },
+      "expected": {
+        "physical": "peer"
+      },
+      "passed": true
+    },
+    {
+      "name": "actual receiver after hidden pane",
+      "observed": {
+        "recipients": [
+          "reader"
+        ]
+      },
+      "expected": {
+        "recipients": [
+          "peer"
+        ]
+      },
+      "passed": false
+    },
+    {
+      "name": "focus request to detached pane",
+      "observed": {
+        "physical": "peer",
+        "component": "peer title",
+        "focused": "reader",
+        "active": "reader",
+        "source": "reader"
+      },
+      "expected": {
+        "focused": "peer"
+      },
+      "passed": false
+    },
+    {
+      "name": "unavailable pane cannot own native focus: detached pane",
+      "observed": {
+        "physical": "peer",
+        "component": "peer title",
+        "focused": "reader",
+        "active": "reader",
+        "source": "reader"
+      },
+      "expected": {
+        "physical": "peer"
+      },
+      "passed": true
+    },
+    {
+      "name": "actual receiver after detached pane",
+      "observed": {
+        "recipients": [
+          "reader"
+        ]
+      },
+      "expected": {
+        "recipients": [
+          "peer"
+        ]
+      },
+      "passed": false
+    },
+    {
+      "name": "reentrant native focus redirects to another owner",
+      "observed": {
+        "physical": "peer",
+        "component": "peer body",
+        "focused": "peer",
+        "active": "peer",
+        "source": "peer"
+      },
+      "expected": {
+        "physical": "peer",
+        "focused": "peer",
+        "component": "peer body"
+      },
+      "passed": true
+    },
+    {
+      "name": "reentrant native focus routes only to the final owner",
+      "observed": {
+        "recipients": [
+          "peer"
+        ]
+      },
+      "expected": {
+        "recipients": [
+          "peer"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "presentation relinquished during its own native focus request",
+      "observed": {
+        "physical": null,
+        "component": null,
+        "focused": "reader",
+        "active": "reader",
+        "source": "reader"
+      },
+      "expected": {
+        "physical": null,
+        "focused": null
+      },
+      "passed": false
+    },
+    {
+      "name": "application retirement during native focus leaves a coherent owner",
+      "observed": {
+        "physical": null,
+        "component": null,
+        "focused": null,
+        "active": "writer",
+        "source": "writer"
+      },
+      "expected": {
+        "focused": null
+      },
+      "passed": true
+    },
+    {
+      "name": "switching browser tabs relinquishes the Desktop keyboard",
+      "observed": {
+        "physical": null,
+        "component": "peer body",
+        "focused": null,
+        "active": "peer",
+        "source": "peer"
+      },
+      "expected": {
+        "physical": null,
+        "focused": null
+      },
+      "passed": true
+    },
+    {
+      "name": "returning to the browser tab confirms its remembered component",
+      "observed": {
+        "physical": "peer",
+        "component": "peer body",
+        "focused": "peer",
+        "active": "peer",
+        "source": "peer"
+      },
+      "expected": {
+        "physical": "peer",
+        "focused": "peer",
+        "component": "peer body"
+      },
+      "passed": true
+    },
+    {
+      "name": "reactivated browser tab routes to its actual keyboard owner",
+      "observed": {
+        "recipients": [
+          "peer"
+        ]
+      },
+      "expected": {
+        "recipients": [
+          "peer"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "browser exceptions",
+      "observed": {
+        "errors": []
+      },
+      "expected": {
+        "errors": []
+      },
+      "passed": true
+    }
+  ]
+}

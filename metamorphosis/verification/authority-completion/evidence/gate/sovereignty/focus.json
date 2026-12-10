@@ -1,0 +1,61 @@
+{
+  "browser": "158.0.8127.108",
+  "expected": {
+    "explicit": {
+      "physical": "reading",
+      "focused": "reading",
+      "sourceId": "reading"
+    },
+    "background": {
+      "physical": "index",
+      "focused": "index",
+      "sourceId": "reading"
+    }
+  },
+  "observed": {
+    "explicit": {
+      "physical": "reading",
+      "focused": "reading",
+      "sourceId": "reading"
+    },
+    "background": {
+      "physical": "index",
+      "focused": "index",
+      "sourceId": "reading"
+    }
+  },
+  "transitions": {
+    "raised": {
+      "physical": "index",
+      "focused": "index",
+      "sourceId": "reading"
+    },
+    "activated": {
+      "physical": "index",
+      "focused": "index",
+      "sourceId": "writing"
+    },
+    "selected": {
+      "physical": "index",
+      "focused": "index",
+      "sourceId": "reading"
+    }
+  },
+  "withinWindow": {
+    "movedByKeyboard": {
+      "physical": "writing",
+      "focused": "writing",
+      "sourceId": "reading"
+    },
+    "movedByPointer": {
+      "physical": "writing",
+      "focused": "writing",
+      "sourceId": "reading"
+    }
+  },
+  "receivers": [
+    "component",
+    "application"
+  ],
+  "errors": []
+}

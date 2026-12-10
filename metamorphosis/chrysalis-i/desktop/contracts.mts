@@ -117,8 +117,8 @@ export interface ApplicationContext {
   capability(key: string): unknown;
   /** Request another registered definition. */
   launch(key: string, input?: LaunchInput): Promise<string>;
-  /** Inspect registered definitions for controls that should follow extension availability. */
-  discover(): readonly ApplicationDefinition[];
+  /** List detached launcher and handler metadata. Executable starters are private to registration. */
+  discover(): readonly ApplicationDescription[];
   /** Offer a resource to an installed handler. */
   open(request: OpenRequest): Promise<void>;
   /** Request closure with the instance's own guard. */
@@ -140,6 +140,10 @@ export interface ApplicationInstance {
   /** Release intrinsic state after abort. Group shutdown preserves Workspace routes. */
   dispose?(reason: EndReason): void;
 }
+/** Metadata used by launchers, contextual instrument controls and file handlers. */
+export type ApplicationDescription = Readonly<
+  Pick<ApplicationDefinition, 'key' | 'title' | 'icon' | 'launcher' | 'requires' | 'handles'>
+>;
 export interface ApplicationDefinition {
   /** Stable provider identifier. */
   key: string;
@@ -186,6 +190,16 @@ export interface Arrangement {
   sourceId?: string;
 }
 export interface HostOptions {
+  /** Composition releases canonical memberships after close guards accept. Only restored
+   * route IDs may identify historical memberships lacking a stored instance owner. */
+  abandonRoutes?(
+    owner: {
+      /** Persisted participant identity used to verify the referenced records. */ id: string;
+      /** Provider admitted for this identity. */ definition: string;
+      /** Present for a running generation. Allows retirement of routes it created after startup. */ grant?: ApplicationGrant;
+    },
+    restoredRoutes: readonly string[],
+  ): void;
   /** Optional browser adapter. Headless participants never need this port. */
   present?(request: PresentationRequest): HostedWindow;
   /** Report contained asynchronous cleanup and input errors. */

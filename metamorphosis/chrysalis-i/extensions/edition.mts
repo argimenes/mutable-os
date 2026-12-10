@@ -10,7 +10,7 @@ import {
   type TextSurface,
   type createRenderingEnvironments,
 } from '../html.ts';
-import type { Registry, Ref } from '../sdk.ts';
+import type { InstalledVocabulary, Ref } from '../sdk.ts';
 import type { Resource } from '../application/public.mts';
 import { editionCapabilities, type EditionSource } from './edition-context.mts';
 export * from './edition-ports.mts';
@@ -24,7 +24,7 @@ import { entityTypes } from './edition-mentions.mjs';
  * emphasis to instruments. Physical pointer hit testing uses the editing occurrence's port. */
 export interface EditionOptions {
   /** Installed Document vocabulary. */
-  registry: Registry;
+  registry: InstalledVocabulary;
   /** Frame scheduling environment shared by all presenters in one host. */
   environment: ReturnType<typeof createRenderingEnvironments>;
   /** Permit session-local entity targets in this unsavable demonstration. */

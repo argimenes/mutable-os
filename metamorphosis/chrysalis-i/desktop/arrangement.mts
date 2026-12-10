@@ -149,6 +149,8 @@ export function createArrangementStore() {
     retain(record: SavedInstance) {
       records.set(record.id, structuredClone(record));
     },
+    /** Look up a dormant owner only at an explicit close boundary. */
+    retained: (id: string) => records.get(id),
     forget: (id: string) => records.delete(id),
     clear: () => records.clear(),
     snapshot(live: Iterable<SavedInstance>) {

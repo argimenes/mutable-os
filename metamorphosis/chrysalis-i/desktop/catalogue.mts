@@ -4,7 +4,7 @@
  * Glossary
  * [Application](../../ontology/glossary.md#concept-application) — independently registered runtime participant.
  */
-import type { ApplicationDefinition } from './contracts.mts';
+import type { ApplicationDefinition, ApplicationDescription } from './contracts.mts';
 /** Create an empty catalogue for a single host. Stale releases cannot remove later installations. */
 export function createDefinitionCatalogue(
   withdraw: (key: string) => Promise<boolean>,
@@ -13,26 +13,39 @@ export function createDefinitionCatalogue(
   const definitions = new Map<string, ApplicationDefinition>();
   const registrations = new Map<string, symbol>();
   const shortcuts = new Map<string, ApplicationDefinition[]>();
+  /** Copy and validate extension-declared vocabulary before publication to untyped callers. */
+  function copyKeys(keys: readonly string[] | undefined) {
+    if (keys === undefined) return undefined;
+    if (!Array.isArray(keys)) throw Error('Invalid Application vocabulary');
+    const copy = [...keys];
+    if (copy.some((key) => typeof key !== 'string')) throw Error('Invalid Application vocabulary');
+    return Object.freeze(copy);
+  }
   function register(definition: ApplicationDefinition) {
+    const { key, title, icon, launcher, handles, requires, start } = definition;
     if (
-      !definition.key ||
-      !definition.title ||
-      typeof definition.start !== 'function' ||
-      definitions.has(definition.key)
+      typeof key !== 'string' ||
+      typeof title !== 'string' ||
+      (icon !== undefined && typeof icon !== 'string') ||
+      (launcher !== undefined && typeof launcher !== 'boolean') ||
+      !key ||
+      !title ||
+      typeof start !== 'function' ||
+      definitions.has(key)
     )
       throw Error('Invalid Application registration');
     definition = Object.freeze({
-      key: definition.key,
-      title: definition.title,
-      icon: definition.icon,
-      launcher: definition.launcher,
+      key,
+      title,
+      icon,
+      launcher,
       suppliesContext: definition.suppliesContext,
       singleton: definition.singleton,
       persistent: definition.persistent,
       launchGesture: definition.launchGesture,
-      start: definition.start.bind(definition),
-      requires: definition.requires && Object.freeze([...definition.requires]),
-      handles: definition.handles && Object.freeze([...definition.handles]),
+      start: Function.prototype.bind.call(start, definition),
+      requires: copyKeys(requires),
+      handles: copyKeys(handles),
     });
     const generation = Symbol();
     registrations.set(definition.key, generation);
@@ -61,7 +74,12 @@ export function createDefinitionCatalogue(
   return {
     register,
     remove,
-    discover: () => [...definitions.values()],
+    // The admitted arrays contain only frozen strings. Sharing these immutable lists
+    // avoids recopying vocabulary while keeping every executable registration private.
+    discover: (): readonly ApplicationDescription[] =>
+      [...definitions.values()].map(({ key, title, icon, launcher, handles, requires }) =>
+        Object.freeze({ key, title, icon, launcher, handles, requires }),
+      ),
     get: (key: string) => definitions.get(key),
     shortcuts: (gesture: string) => shortcuts.get(gesture) ?? [],
   };

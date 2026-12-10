@@ -12,7 +12,7 @@
  * [Delegate](../ontology/glossary.md#term-delegate) — request an enclosing decision.
  * [Advance](../ontology/glossary.md#term-advance) — move in logical reading order.
  */
-import type { NavigationIntent, Ref, Registry, Topology, VerticalTraversal } from './sdk.ts';
+import type { NavigationIntent, Ref, InstalledVocabulary, Topology, VerticalTraversal } from './sdk.ts';
 
 /** A successful path includes the occurrence root and terminal focusable Block. Retain the
  * invocation origin for rechecking grants after asynchronous activation. */
@@ -36,7 +36,7 @@ const sameBlock = (a: Ref, b: Ref) => a.owner === b.owner && a.id === b.id;
 // The path is relative to one presentation root. Providers may only nominate direct children.
 /** Create a navigation resolver for one presentation root. It nominates permitted focus paths without mounting children, moving a DOM caret or changing ownership. */
 export function navigatorFor(
-  registry: Registry,
+  registry: InstalledVocabulary,
   graph: Topology,
   root: Ref,
   mayEnter: (candidate: Ref, origin: Ref) => boolean = () => true,

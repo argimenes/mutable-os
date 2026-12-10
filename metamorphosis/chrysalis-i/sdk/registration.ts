@@ -145,6 +145,9 @@ export interface Registry {
   annotation(key: string): AnnotationType;
 }
 
+/** The live lookup surface for an installed vocabulary. Only composition holds Registry.install. */
+export type InstalledVocabulary = Pick<Registry, 'block' | 'blockProperty' | 'blockPropertyDefaults' | 'annotation'>;
+
 /** Compatibility spelling for RegistrationBatch. */
 export type Batch = RegistrationBatch;
 

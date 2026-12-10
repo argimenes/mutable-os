@@ -16,7 +16,7 @@ import {
 import type {
   BlockPresentationContext,
   Ref,
-  Registry,
+  InstalledVocabulary,
   ResolvedBlockProperty,
   RetrievedBlock,
   Runtime,
@@ -138,7 +138,7 @@ interface MountPropertySource {
  * occurrence values. Reuse this operation for a mounted view and for an unmounted ancestor
  * on the path of an independently mounted live Block. */
 function observeEffectiveProperties(
-  registry: Registry,
+  registry: InstalledVocabulary,
   source: MountPropertySource,
   receive: (winners: readonly ResolvedBlockProperty[]) => void,
   own: Own,
@@ -223,7 +223,7 @@ function observeEffectiveProperties(
  * context. Replacing an edge rebuilds that path only. Other structural publications do
  * not cause a cascade. An already mounted visual child or saved fragment bypasses this lookup. */
 function observeSourceAncestors(
-  registry: Registry,
+  registry: InstalledVocabulary,
   source: MountPropertySource,
   own: Own,
   fail: (reason: unknown) => void,
@@ -291,7 +291,7 @@ function observeSourceAncestors(
  * content and semantic surface after building its DOM. Acquire cleanup before invoking
  * any external provider so a failing mount relinquishes its previously installed effects. */
 export function mountPropertyPresentation(
-  registry: Registry,
+  registry: InstalledVocabulary,
   effects: ReadonlyMap<string, BlockPropertyEffect>,
   source: MountPropertySource,
   onClose: Own,

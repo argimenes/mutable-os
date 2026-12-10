@@ -32,7 +32,7 @@ import type {
   NavigationIntent,
   Ref,
   RetrievedBlock,
-  Registry,
+  InstalledVocabulary,
   RelationshipChange,
   Runtime,
   Topology,
@@ -190,7 +190,7 @@ export function createViews(
   const environments = options.environments ?? createRenderingEnvironments();
   const renderers = new StandoffRenderers();
   const effects = new Map<string, BlockPropertyEffect>();
-  let semantics: Registry | undefined;
+  let semantics: InstalledVocabulary | undefined;
   const registry = {
     /** Register one semantic presentation under its versioned type. The returned
      * operation retires this provider's active drawing and run bindings. */
@@ -199,7 +199,7 @@ export function createViews(
     },
     /** Bind a registered semantic type to one HTML effect used for live and retrieved occurrences.
      * One view registry shares one semantic registry, preventing conflicting type interpretations. */
-    registerBlockEffect(provider: Registry, type: string, effect: BlockPropertyEffect) {
+    registerBlockEffect(provider: InstalledVocabulary, type: string, effect: BlockPropertyEffect) {
       if (!provider.blockProperty(type)) throw Error('Unknown Block Property type: ' + type);
       if (semantics && semantics !== provider) throw Error('Conflicting Block Property registry');
       if (effects.has(type)) throw Error('Duplicate Block Property effect: ' + type);

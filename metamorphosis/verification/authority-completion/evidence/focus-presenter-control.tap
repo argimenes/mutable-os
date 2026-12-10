@@ -1,0 +1,44 @@
+TAP version 13
+# (node:13691) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: presentation readiness and notification validity belong to one mount generation
+not ok 1 - presentation readiness and notification validity belong to one mount generation
+  ---
+  duration_ms: 23.0365
+  location: '/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/test/authority-completion-focus.test.mjs:50:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Request was never confirmed
+    + actual - expected
+    
+    + '2ffd41cb-75be-4779-bffc-2b3b362636f3'
+    - undefined
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  actual: '2ffd41cb-75be-4779-bffc-2b3b362636f3'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/test/authority-completion-focus.test.mjs:65:10)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: logical command focus remains available in an expressly presentation-free host
+ok 2 - logical command focus remains available in an expressly presentation-free host
+  ---
+  duration_ms: 1.495583
+  ...
+# Subtest: a confirmed keypress checks availability and enters one binding with 1 and 100 live Windows
+ok 3 - a confirmed keypress checks availability and enters one binding with 1 and 100 live Windows
+  ---
+  duration_ms: 13.275875
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 2
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2040.171667

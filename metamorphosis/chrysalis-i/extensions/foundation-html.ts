@@ -8,7 +8,7 @@
  * [Port](../../ontology/glossary.md#term-port) — capabilities scoped to one mounted Block.
  * [Highlight key](../../ontology/glossary.md#term-highlight-key) — CSS Highlight registry name that connects an annotation type to paint.
  */
-import type { Registry } from '../sdk.ts';
+import type { InstalledVocabulary } from '../sdk.ts';
 import {
   mountText,
   type BlockPropertyEffect,
@@ -61,7 +61,7 @@ export function installFoundationViews(
     ReturnType<typeof createViews>,
     'register' | 'registerMark' | 'registerBlockEffect' | 'registerStandoffRenderer'
   >,
-  registry: Registry,
+  registry: InstalledVocabulary,
   options: TextViewOptions = {},
 ) {
   views.registerStandoffRenderer(types.bold, { run: { fontWeight: 'bold' } });

@@ -1,6 +1,6 @@
 # Specification coverage
 
-**APP / SHELL / WIN · I-B corrective gate.** Trace public admission through the independent tally, reading desk and proofreader, then contract the installation and reopen the same Cabinet. [Responsibility map](../verification/application-sovereignty/architecture.md) · [Witnesses and results](../verification/application-sovereignty/report.md)
+**APP / SHELL / WIN · I-B authority completion.** Qualification covers runtime-separated discovery, confirmed physical input, remounting within an admitted generation, operational result delivery and enduring resource abandonment. [Desktop passport](../atlas/macroarchitecture/desktop.md) · [Candidate evidence](../verification/authority-completion/report.md)
 
 **Chrysalis planning.** I1 is complete. I2 now has a runnable local-folder host and a verified cold-restart journey. The revised I1–I9 plan uses bilateral contract qualification at every new provider boundary. [Per-requirement allocations](../specifications/chrysalis-i/allocation.md) · [Capability Ledger](../atlas/capability-ledger.md) · [I2 construction evidence](../chrysalis-i/I2.md)
 

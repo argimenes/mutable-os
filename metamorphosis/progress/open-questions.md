@@ -1,6 +1,6 @@
 # Architectural questions for human review
 
-**I-B acceptance, pending human decision.** Does the corrected host satisfy the Application Sovereignty directive across the independent implementation, alternative edition, recovery and lifecycle witnesses? I-C is suspended at this gate. [Independent review](../verification/application-sovereignty/independent-review.md)
+**I-B acceptance, pending human decision.** The candidate interprets approved Close Application as deliberate abandonment of its admitted memberships, including unavailable files. Cabinet suspension retains them. The alternative requires a separate recovery or abandonment interaction. Human acceptance of the authority-completion evidence and this product policy remains open. [Resource contract](../specifications/resource-route-ownership.md) · [Qualification](../verification/authority-completion/report.md)
 
 Phase I review settled Cell durability, the role of Flint and the intrinsic responsibilities of Blocks. Those decisions are recorded in [ADR-001–003](../decisions/register.md). The remaining questions below are open. Start with Q11–Q12, then use Q4–Q5 to test the answers. They determine what later contracts must preserve. Resolve an entry by recording the decision, date, affected IDs, evidence, alternatives and compatibility impact. An unresolved answer can remain conditional.
 

@@ -16,23 +16,27 @@ type CommitEffect = <R>(
  * retry functions and arbitrary references, just like successful results. Preserve
  * refusal codes and human-readable errors without leaking those references. */
 function portableFailure(reason: unknown) {
-  const message =
-    reason instanceof Error
-      ? reason.message
-      : typeof reason === 'string'
-        ? reason
-        : 'Context operation failed';
-  const error = new Error(message);
-  if (reason instanceof Error) error.name = reason.name;
-  if (
-    reason &&
-    typeof reason === 'object' &&
-    'code' in reason &&
-    (typeof reason.code === 'string' || typeof reason.code === 'number')
-  )
-    Object.assign(error, { code: reason.code });
+  // Diagnostics are data. A thrown object can supply getters that perform operations
+  // or throw another private object while the boundary is trying to report the first.
+  const data = (object: object, key: string) => Object.getOwnPropertyDescriptor(object, key)?.value;
+  const message = reason instanceof Error ? data(reason, 'message') : reason;
+  const error = new Error(typeof message === 'string' ? message : 'Context operation failed');
+  if (reason instanceof Error) {
+    const name = data(reason, 'name') ?? data(Object.getPrototypeOf(reason), 'name');
+    if (typeof name === 'string') error.name = name;
+  }
+  if (reason && typeof reason === 'object') {
+    const code = data(reason, 'code');
+    if (typeof code === 'string' || typeof code === 'number') Object.assign(error, { code });
+  }
   return error;
 }
+/** Report only expiration at the SDK boundary. A provider's custom abort reason may
+ * itself carry executable authority and belongs to the provider. */
+function requireLiveBorrow(signal: AbortSignal) {
+  if (signal.aborted) throw new DOMException('Context capability expired', 'AbortError');
+}
+
 const factories = new WeakMap<object, (signal: AbortSignal) => unknown>();
 
 /** Copy JSON-shaped descriptions at publication. Accessors, class instances and
@@ -80,9 +84,41 @@ export function admitContextOffer(value: unknown) {
  * traversed on admission. Promises recheck the same lifetime at result delivery.
  * Providers use commit() for their own effects following an await. */
 function guardOperations(signal: AbortSignal) {
+  // Stable views of provider-owned ports and live Maps for this borrow only.
   const facades = new WeakMap<object, unknown>();
+  // Passing a borrowed record back to its provider restores its receiver identity.
   const originals = new WeakMap<object, object>();
+  // Preserve consumer callback and request identity across subscription and cleanup pairs.
   const callbacks = new WeakMap<object, unknown>();
+  /** Deliver one result in the requested direction. Preparing a facade, array or
+   * diagnostic can execute user code. Check again after preparation, and at Promise
+   * settlement. A void notification can finish after retiring itself. */
+  function deliver(value: unknown, convert: (value: unknown) => unknown): unknown {
+    if (value instanceof Promise)
+      return value.then(
+        (result) => {
+          requireLiveBorrow(signal);
+          return deliver(result, convert);
+        },
+        (reason) => refuse(reason),
+      );
+    if (value === undefined) return undefined;
+    requireLiveBorrow(signal);
+    try {
+      const converted = convert(value);
+      requireLiveBorrow(signal);
+      return converted;
+    } catch (reason) {
+      return refuse(reason);
+    }
+  }
+  /** Only portable diagnostics observed while both endpoints remain live may cross. */
+  function refuse(reason: unknown): never {
+    requireLiveBorrow(signal);
+    const error = portableFailure(reason);
+    requireLiveBorrow(signal);
+    throw error;
+  }
   /** An operation may retain its consumer's callbacks. Recheck each delivery and
    * guard operational values offered through it exactly as for a return value.
    * Preserve identity for repeated frame keys and unsubscribe pairs. */
@@ -91,7 +127,14 @@ function guardOperations(signal: AbortSignal) {
       const existing = callbacks.get(value);
       if (existing) return existing;
       const delivery = (...args: unknown[]) => {
-        if (!signal.aborted) return value(...args.map(expose));
+        if (signal.aborted) return;
+        try {
+          const payload = args.map(expose);
+          requireLiveBorrow(signal);
+          return deliver(value(...payload), toPublisher);
+        } catch (reason) {
+          return refuse(reason);
+        }
       };
       callbacks.set(value, delivery);
       return delivery;
@@ -115,7 +158,14 @@ function guardOperations(signal: AbortSignal) {
         if (Array.isArray(value) && key === 'length') continue;
         Object.defineProperty(carrier, key, {
           enumerable: Object.prototype.propertyIsEnumerable.call(value, key),
-          get: () => toPublisher(Reflect.get(value, key, value)),
+          get() {
+            requireLiveBorrow(signal);
+            try {
+              return deliver(Reflect.get(value, key, value), toPublisher);
+            } catch (reason) {
+              return refuse(reason);
+            }
+          },
         });
       }
       return carrier;
@@ -125,40 +175,37 @@ function guardOperations(signal: AbortSignal) {
   function expose(value: unknown): unknown {
     if (typeof value === 'function') return (...args: unknown[]) => invoke(value, undefined, args);
     if (value === null || typeof value !== 'object') return value;
-    if (value instanceof Promise)
-      return value.then(
-        (result) => {
-          signal.throwIfAborted();
-          return expose(result);
-        },
-        (reason) => {
-          signal.throwIfAborted();
-          throw portableFailure(reason);
-        },
-      );
+    if (value instanceof Promise) return deliver(value, expose);
     if (facades.has(value)) return facades.get(value);
-    if (Array.isArray(value)) return value.map(expose);
+    if (Array.isArray(value)) return Array.from(value, (item) => deliver(item, expose));
     // The map remains live for a borrower's subscription. Give it only lookup and
     // iteration; callbacks and iterators must not return the publisher's private map.
     if (value instanceof Map) {
+      if (Object.getPrototypeOf(value) !== Map.prototype) throw Error('Expected a native Map');
       function* entries() {
-        for (const [key, item] of value as Map<unknown, unknown>) {
-          signal.throwIfAborted();
-          yield [expose(key), expose(item)] as const;
+        const cursor = Map.prototype.entries.call(value);
+        while (true) {
+          requireLiveBorrow(signal);
+          const next = cursor.next();
+          if (next.done) return;
+          const [key, item] = next.value;
+          const entry = [expose(key), expose(item)] as const;
+          requireLiveBorrow(signal);
+          yield entry;
         }
       }
       const reader = {
         get size() {
-          signal.throwIfAborted();
-          return value.size;
+          requireLiveBorrow(signal);
+          return deliver(value.size, expose);
         },
         has(key: unknown) {
-          signal.throwIfAborted();
-          return value.has(key);
+          requireLiveBorrow(signal);
+          return deliver(value.has(key), expose);
         },
         get(key: unknown) {
-          signal.throwIfAborted();
-          return expose(value.get(key));
+          requireLiveBorrow(signal);
+          return deliver(value.get(key), expose);
         },
         entries,
         [Symbol.iterator]: entries,
@@ -178,68 +225,69 @@ function guardOperations(signal: AbortSignal) {
     // Use a separate object so frozen provider descriptors remain valid and raw
     // methods never escape through a descriptor. Bind methods to their real receiver.
     const facade = Object.create(null);
-    facades.set(value, facade);
-    originals.set(facade, value);
-    for (
-      let prototype: object | null = value;
-      prototype && prototype !== Object.prototype;
-      prototype = Object.getPrototypeOf(prototype)
-    ) {
-      for (const key of Reflect.ownKeys(prototype)) {
-        if (key === 'constructor' || Object.hasOwn(facade, key)) continue;
-        const field = Object.getOwnPropertyDescriptor(prototype, key)!;
-        if (typeof field.value === 'function') {
-          Object.defineProperty(facade, key, {
-            enumerable: field.enumerable,
-            value: (...args: unknown[]) => invoke(field.value, value, args),
-          });
-        } else {
-          Object.defineProperty(facade, key, {
-            enumerable: field.enumerable,
-            get() {
-              signal.throwIfAborted();
-              try {
-                return expose(Reflect.get(value, key, value));
-              } catch (reason) {
-                throw portableFailure(reason);
-              }
-            },
-            set: field.set
-              ? (next: unknown) => {
-                  signal.throwIfAborted();
-                  try {
-                    field.set!.call(value, toPublisher(next));
-                  } catch (reason) {
-                    throw portableFailure(reason);
-                  }
+    const prototype = Object.getPrototypeOf(value);
+    if ((prototype !== null && prototype !== Object.prototype) || 'then' in value)
+      throw Error(
+        'Operational ports require plain records, arrays, Maps, functions or native Promises',
+      );
+    for (const key of Reflect.ownKeys(value)) {
+      const field = Object.getOwnPropertyDescriptor(value, key)!;
+      if (typeof field.value === 'function') {
+        Object.defineProperty(facade, key, {
+          enumerable: field.enumerable,
+          value: (...args: unknown[]) => invoke(field.value, value, args),
+        });
+      } else {
+        Object.defineProperty(facade, key, {
+          enumerable: field.enumerable,
+          get() {
+            requireLiveBorrow(signal);
+            try {
+              return deliver(Reflect.get(value, key, value), expose);
+            } catch (reason) {
+              return refuse(reason);
+            }
+          },
+          set: field.set
+            ? (next: unknown) => {
+                requireLiveBorrow(signal);
+                try {
+                  const argument = toPublisher(next);
+                  requireLiveBorrow(signal);
+                  field.set!.call(value, argument);
+                } catch (reason) {
+                  return refuse(reason);
                 }
-              : undefined,
-          });
-        }
+              }
+            : undefined,
+        });
       }
     }
+    facades.set(value, facade);
+    originals.set(facade, value);
     return Object.freeze(facade);
   }
   function invoke(method: Function, receiver: unknown, args: unknown[]) {
-    signal.throwIfAborted();
+    requireLiveBorrow(signal);
     let result;
     try {
-      result = Reflect.apply(method, receiver, args.map(toPublisher));
+      const inputs = args.map(toPublisher);
+      requireLiveBorrow(signal);
+      result = Reflect.apply(method, receiver, inputs);
     } catch (reason) {
-      throw portableFailure(reason);
+      return refuse(reason);
     }
     // An operation may legitimately retire its own borrow. Only a returned value
     // would carry authority or information across that boundary.
-    if (result !== undefined) signal.throwIfAborted();
-    return expose(result);
+    return deliver(result, expose);
   }
-  return expose;
+  return (port: unknown) => deliver(port, expose);
 }
 
 /** Resolve one granted offer. Descriptions have no executable members. Operations
  * and their descendants use the lifetime supplied by the host, never by the borrower. */
 export function borrowContextOffer(value: unknown, signal: AbortSignal) {
-  signal.throwIfAborted();
+  requireLiveBorrow(signal);
   const open = typeof value === 'object' && value !== null ? factories.get(value) : undefined;
   return open ? open(signal) : value;
 }
@@ -277,11 +325,11 @@ export function defineScopedCapability<T>(key: string, accepts: (value: unknown)
       const handle = Object.freeze({});
       factories.set(handle, (borrower) => {
         const signal = resourceLifetime ? AbortSignal.any([borrower, resourceLifetime]) : borrower;
-        signal.throwIfAborted();
+        requireLiveBorrow(signal);
         let port: T;
         try {
           port = open(signal, (effect) => {
-            signal.throwIfAborted();
+            requireLiveBorrow(signal);
             if (Object.prototype.toString.call(effect) === '[object AsyncFunction]')
               throw Error('Prepare asynchronous work before committing');
             const result = effect();
@@ -289,11 +337,15 @@ export function defineScopedCapability<T>(key: string, accepts: (value: unknown)
               throw Error('An authority commit must complete synchronously');
             return result;
           });
+          requireLiveBorrow(signal);
+          if (!accepts(port)) throw Error('Invalid capability: ' + key);
         } catch (error) {
-          throw portableFailure(error);
+          requireLiveBorrow(signal);
+          const diagnosis = portableFailure(error);
+          requireLiveBorrow(signal);
+          throw diagnosis;
         }
-        signal.throwIfAborted();
-        if (!accepts(port)) throw Error('Invalid capability: ' + key);
+        requireLiveBorrow(signal);
         return guardOperations(signal)(port);
       });
       return [key, handle];

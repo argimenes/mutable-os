@@ -8,7 +8,7 @@
  */
 import type { ApplicationGrant } from '@metamorphosis/chrysalis-i1/desktop';
 import type { Resource, WorkspaceRoute } from '@metamorphosis/chrysalis-i1/application';
-import type { GrantVerifier, PreparedCabinet } from './resource-contracts.mts';
+import type { GrantVerifier, PreparedCabinet, ResourceService } from './resource-contracts.mts';
 
 /** Construct a coordinator without granting any client access. bindHost may install
  * one verifier once. Foreign hosts and caller-created lookalikes have no authority. */
@@ -108,5 +108,49 @@ export function createRouteOwnership() {
       },
     };
   }
-  return { bindHost, reserve };
+  /** Remove one deliberately abandoned membership. The caller must own its live grant
+   * and have no acquisition in flight. Historical ownerless routes require host admission. */
+  function abandonRoute(grant: ApplicationGrant, cabinet: PreparedCabinet, routeId: string) {
+    const owner = authenticate(grant);
+    const route = cabinet.workspace.getResourceRoute(routeId);
+    if (
+      !route ||
+      route.definition !== owner.definition ||
+      (route.instanceId && route.instanceId !== owner.id) ||
+      (!owner.routes.has(routeId) && !admitted.get(grant)?.has(routeId))
+    )
+      throw Error('Workspace route does not belong to this Application grant');
+    if (occupied.get(cabinet)?.has(routeId)) throw Error('Workspace route already acquired');
+    if (!route.instanceId) cabinet.workspace.claimLegacyRoute(routeId, owner);
+    cabinet.workspace.removeResourceRoute(routeId, owner);
+    admitted.get(grant)?.delete(routeId);
+  }
+  /** Forget only the memberships of this admitted close. The trusted host supplies
+   * the original restoration list, even for a dormant instance. A live grant also covers
+   * routes acquired later. A reused instance name alone never authorises removal. */
+  function abandonRoutes(
+    cabinet: PreparedCabinet,
+    owner: Parameters<ResourceService['abandonRoutes']>[0],
+    restoredRoutes: readonly string[],
+  ) {
+    const ids = new Set(restoredRoutes);
+    if (owner.grant) {
+      const generation = authenticate(owner.grant);
+      if (generation.id !== owner.id || generation.definition !== owner.definition)
+        throw Error('Retirement grant belongs to a different Application');
+      for (const route of admitted.get(owner.grant) ?? []) ids.add(route);
+    }
+    for (const id of ids) {
+      const route = cabinet.workspace.getResourceRoute(id);
+      if (
+        !route ||
+        route.definition !== owner.definition ||
+        (route.instanceId && route.instanceId !== owner.id)
+      )
+        continue;
+      if (!route.instanceId) cabinet.workspace.claimLegacyRoute(id, owner);
+      cabinet.workspace.removeResourceRoute(id, owner);
+    }
+  }
+  return { bindHost, reserve, abandonRoute, abandonRoutes };
 }

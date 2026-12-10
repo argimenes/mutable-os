@@ -29,7 +29,7 @@ export interface DesktopOptions {
     | ((shell: DesktopShell) => readonly ApplicationDefinition[]);
   /** Optional Cabinet adapter. Headless filesystem access is unnecessary to present a catalogue. */ services?: Pick<
     ResourceService,
-    'transport' | 'current' | 'busy' | 'release' | 'prepare' | 'use' | 'saveArrangement' | 'bindHost'
+    'transport' | 'current' | 'busy' | 'release' | 'prepare' | 'use' | 'saveArrangement' | 'bindHost' | 'abandonRoutes'
   >;
   /** Definition keys to launch when the incoming arrangement is empty. */ startup?: readonly string[];
   /** Composition-owned decoder for a historical arrangement. */ migration?: (
@@ -75,6 +75,7 @@ export async function startDesktop({
   const host = createApplicationHost({
     report,
     changed: drawLauncher,
+    abandonRoutes: services?.abandonRoutes,
     present(request) {
       const surface = manager.mount(
         request.title,

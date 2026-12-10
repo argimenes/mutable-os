@@ -128,7 +128,7 @@ function captureBlockPropertyDefinition(provider: BlockPropertyType): BlockPrope
  * invokes its value schema if the type is unknown, scoped elsewhere or inapplicable.
  * Capability matching uses alternatives, with an empty declaration declining every Block. */
 export function requireBlockPropertyType(
-  registry: Registry,
+  registry: Pick<Registry, 'blockProperty'>,
   capabilities: readonly string[],
   type: string,
   scope: BlockPropertyScope,
