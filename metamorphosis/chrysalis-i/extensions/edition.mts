@@ -16,14 +16,14 @@ import { editionCapabilities, type EditionSource } from './edition-context.mts';
 export * from './edition-ports.mts';
 import { navigatorFor } from '@metamorphosis/chrysalis-i1/navigation';
 import { installFoundationViews } from '@metamorphosis/chrysalis-i1/foundation/html';
-import { installLegacyMediaViews } from '../media/legacy-providers.mjs';
+import { installLegacyMediaViews } from '@metamorphosis/chrysalis-i1/media/providers';
 import { installScholarlyBlockViews } from '../media/scholarly.mjs';
 import { createInkEmphasis, installEditionInk } from './edition-ink.mjs';
 import { isInspectableScholarlyHeader, openScholarlyInspection } from './edition-scholarly-inspection.mjs';
 import { entityTypes } from './edition-mentions.mjs';
 /** Expose only source-local selection, live semantic reads, navigation and presentation
  * emphasis to instruments. Physical pointer hit testing uses the editing occurrence's port. */
-export interface EditionOptions {
+export interface ScholarlyReaders {
   /** Optional independent exact-ID lookup for a historical Trait attribution. Called
    * on explicit inspection only. A missing reader leaves authored references usable. */
   readTrait?: (id: string) => Promise<{
@@ -31,10 +31,16 @@ export interface EditionOptions {
     /** Catalogue subtype identifying a Trait. */ type: string;
     /** Original label, when present. */ name?: string | null;
   } | undefined>;
-  /** Installed Document vocabulary. */
-  registry: InstalledVocabulary;
+}
+/** Services supplied by the Application that mounts the edition. Flint passes them
+ * through to each occurrence without inspecting or resolving any scholarly type. */
+export interface EditionPresentationServices extends ScholarlyReaders {
   /** Frame scheduling environment shared by all presenters in one host. */
   environment: ReturnType<typeof createRenderingEnvironments>;
+}
+export interface EditionOptions extends EditionPresentationServices {
+  /** Installed Document vocabulary. */
+  registry: InstalledVocabulary;
   /** Permit session-local entity targets in this unsavable demonstration. */
   demo?: boolean;
   /** Withhold the passage annotation capability from instrument borrowers. */

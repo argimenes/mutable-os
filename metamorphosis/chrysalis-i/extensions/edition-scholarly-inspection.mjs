@@ -34,9 +34,15 @@ export function openScholarlyInspection(owner, hits, lifetime, readTrait) {
     dialog.remove();
   }, { once: true });
   lifetime.addEventListener('abort', retire, {once:true});
+  // Transfer ownership to the live surface before invoking any independent reader.
+  // A synchronous provider can retire the surface during its very first lookup.
+  dialog.append(close);
+  owner.append(dialog);
+  dialog.showModal();
   for (const header of headers.values()) {
+    if (!dialog.open || lifetime.aborted) break;
     const row = document.createElement('p');
-    dialog.append(row);
+    close.before(row);
     if (header.type === editionProperties.teiDate) {
       const date = readTeiDate(header);
       const authored = header.meta?.authored?.metadata;
@@ -54,8 +60,5 @@ export function openScholarlyInspection(owner, hits, lifetime, readTrait) {
       });
     }
   }
-  dialog.append(close);
-  owner.append(dialog);
-  dialog.showModal();
   return true;
 }

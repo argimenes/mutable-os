@@ -9,7 +9,7 @@
 import type { ParticipantResources } from '@metamorphosis/chrysalis-i1/desktop/resources';
 import type { DesktopShell } from '@metamorphosis/chrysalis-i1/desktop/browser';
 import type { ApplicationDefinition } from '@metamorphosis/chrysalis-i1/desktop';
-import type { EditionOptions } from '@metamorphosis/chrysalis-i1/edition';
+import type { EditionOptions, ScholarlyReaders } from '@metamorphosis/chrysalis-i1/edition';
 import { commandKey } from '@metamorphosis/chrysalis-i1/application';
 import { filename } from '../../host/window-controls.mjs';
 import { action } from '../ui.mjs';
@@ -23,7 +23,7 @@ export function flintDefinition(
   resources: ParticipantResources,
   environment: EditionOptions['environment'],
   shell: Pick<DesktopShell, 'saveLayout' | 'notice'>,
-  editionOptions: Pick<EditionOptions, 'readTrait'> = {},
+  readers: ScholarlyReaders = {},
 ): ApplicationDefinition {
   return {
     key: definition,
@@ -33,7 +33,7 @@ export function flintDefinition(
     suppliesContext: true,
     async start(ctx, input) {
       const window = mountFlintWindow(ctx, resources);
-      const tabs = createFlintTabs(ctx, resources, environment, window, input.routes, editionOptions);
+      const tabs = createFlintTabs(ctx, resources, { ...readers, environment }, window, input.routes);
       const { save, adopt } = createFlintFileCommands(tabs, resources, shell, ctx.signal);
       const { toolbar } = window;
       const history = (direction: 'undo' | 'redo') => {

@@ -29,7 +29,19 @@ export function createArchiveTraitReader(loadLabels) {
   let loading;
   return async function readArchivedTrait(id) {
     if (!loading) {
-      loading = Promise.resolve().then(loadLabels).catch(error => {
+      loading = Promise.resolve().then(loadLabels).then(labels => {
+        if (!labels || typeof labels !== 'object' || Array.isArray(labels))
+          throw Error('Incomplete historical Trait catalogue');
+        // Validate and detach once per successful load. Subsequent inspections
+        // perform a single key lookup even when the archive grows.
+        const index = Object.create(null);
+        for (const [id, name] of Object.entries(labels)) {
+          if (!isHistoricalTraitId(id) || (name !== null && typeof name !== 'string'))
+            throw Error('Invalid historical Trait label record');
+          index[id] = name;
+        }
+        return index;
+      }).catch(error => {
         loading = undefined;
         throw error;
       });

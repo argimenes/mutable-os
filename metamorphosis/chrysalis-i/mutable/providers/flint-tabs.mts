@@ -20,7 +20,7 @@ import type {
 import {
   mountEditionOccurrence,
   type MountedEdition,
-  type EditionOptions,
+  type EditionPresentationServices,
 } from '@metamorphosis/chrysalis-i1/edition';
 import { dialog } from '../../host/window-controls.mjs';
 import { action, el, report } from '../ui.mjs';
@@ -48,10 +48,9 @@ interface FlintTab {
 export function createFlintTabs(
   ctx: ApplicationContext,
   resources: ParticipantResources,
-  environment: EditionOptions['environment'],
+  presentation: EditionPresentationServices,
   window: FlintWindow,
   initialRoutes: readonly string[] = [],
-  editionOptions: Pick<EditionOptions, 'readTrait'> = {},
 ) {
   const { tabbar, reading, title, fidelity } = window;
   const tabs = new Set<FlintTab>(),
@@ -132,9 +131,8 @@ export function createFlintTabs(
         present(lease, ref, element) {
           if (!client) throw Error('Resource client unavailable for mounting');
           const mounted = mountEditionOccurrence(lease, element, {
-            ...editionOptions,
+            ...presentation,
             registry: resources.media.registry,
-            environment,
             demo: !!client.draft && !client.draft.adoptable,
             title: client.name,
           });

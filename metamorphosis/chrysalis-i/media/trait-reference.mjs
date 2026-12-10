@@ -27,9 +27,12 @@ export async function inspectTraitReference(header, readTrait) {
   if (!readTrait) return { status: 'unavailable', target };
   try {
     const record = await readTrait(target);
-    if (record?.id === target && record.type === 'Trait')
-      return { status: 'resolved', target, record };
-    return { status: 'unresolved', target };
+    if (record?.id !== target || record.type !== 'Trait') return { status: 'unresolved', target };
+    // Read independent provider fields within its failure boundary. No late
+    // getter or mutable catalogue object escapes into the mounted presentation.
+    const name = record.name;
+    if (name != null && typeof name !== 'string') return { status: 'unavailable', target };
+    return { status: 'resolved', target, record: { id: target, type: 'Trait', name } };
   } catch {
     return { status: 'unavailable', target };
   }
