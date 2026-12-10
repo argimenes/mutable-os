@@ -23,6 +23,21 @@ export interface DrawingWork {
   rendererFailures: number;
 }
 
+/** Finish the drawing's half of an external subscription. Withdrawal has no authority
+ * over other Segments or teardown. A provider or diagnostic can throw. Neither may
+ * interrupt the caller's remaining cleanup, including release of a late handle. */
+function releaseDrawingEmphasis(withdraw: () => void) {
+  try {
+    withdraw();
+  } catch (reason) {
+    try {
+      console.error('Drawing emphasis withdrawal failed', reason);
+    } catch {
+      // The owner still finishes teardown when diagnostic reporting is unavailable.
+    }
+  }
+}
+
 /** Keep a provider's group detached until its first drawing pass. An element
  * survives subsequent passes when its key and shape kind still agree. */
 export function createOwnedDrawing(
@@ -145,7 +160,7 @@ export function createOwnedDrawing(
                   releaseEmphasis = () => {};
                   /* <site id="drawing.ink-handoff" contributes="assertion:InkRegistrationContinuity"/> */
                   const withdraw = observe(applyDrawingEmphasis, () => !closed);
-                  if (closed) withdraw();
+                  if (closed) releaseDrawingEmphasis(withdraw);
                   else releaseEmphasis = withdraw;
                 }
               },
@@ -171,9 +186,9 @@ export function createOwnedDrawing(
       closed = true;
       const withdraw = releaseEmphasis;
       releaseEmphasis = undefined;
-      withdraw?.();
       for (const key of elements.keys()) remove(key);
       group.remove();
+      if (withdraw) releaseDrawingEmphasis(withdraw);
     },
   };
 }

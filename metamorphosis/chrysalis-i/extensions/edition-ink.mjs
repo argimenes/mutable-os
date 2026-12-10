@@ -16,13 +16,15 @@ const alwaysLive = () => true;
  * a token and the edition index, without retaining the receiver or a discarded group. */
 function withdrawInkRegistration(groups, propertyId, registration) {
   const group = groups.get(propertyId);
+  /* <site id="ink.withdraw" contributes="assertion:InkRegistrationContinuity"/> */
   if (group?.delete(registration) && !group.size) groups.delete(propertyId);
 }
 
 /** Supply one edition's renderer with current Boolean levels. Requester tokens own sets
  * of Property header IDs. A drawing lends its read-only eligibility check for callback
  * entry. A fresh registration token distinguishes even repeated calls with one receiver.
- * A standalone provider without a mount signal relies on explicit withdrawal. */
+ * A standalone provider without a mount signal relies on explicit withdrawal.
+ * @param {AbortSignal} [mountLifetime] Existing terminal signal for one edition mount. */
 export function createInkEmphasis(mountLifetime) {
   // One nonempty group per observed header on this mount. Only the group's own keys
   // are copied at refresh. The map is consulted live before each receiver is entered.

@@ -719,3 +719,43 @@ test('independently registered ink renderer retires before pending paint and rem
   next.close();
   assert.equal(withdrawals, 2);
 });
+
+
+test('throwing independent ink withdrawal leaves no SVG and permits sibling cleanup', t => {
+  const host = makeHost(t), environments = createRenderingEnvironments();
+  const releases = [], reports = [];
+  t.mock.method(console, 'error', (message, reason) => {
+    reports.push(reason.message);
+    throw Error('diagnostic failed');
+  });
+  const renderer = {
+    render(slice, drawing) {
+      drawing.ink('stroke', 'M0 0h2', 'red', set => {
+        set(true);
+        return () => {
+          releases.push(slice.segment.id);
+          if (releases.length === 1) throw Error('withdrawal failed');
+        };
+      });
+    },
+  };
+  const first = saved.segments[0];
+  const source = { ...saved, segments: [
+    first,
+    { ...first, segment: { ...first.segment, id: 'peer' } },
+  ] };
+  const mounted = mountSaved(host, environments, 'main', renderer, source);
+  host.drain();
+  const groups = [...host.doc.querySelectorAll('g.ink-emphasised')];
+  assert.equal(groups.length, 2);
+  mounted.withdraw();
+  host.drain();
+  assert.deepEqual(new Set(releases), new Set(['s', 'peer']));
+  assert.deepEqual(reports, ['withdrawal failed']);
+  for (const group of groups) {
+    assert.equal(group.isConnected, false);
+    assert.equal(group.children.length, 0);
+  }
+  mounted.close();
+  assert.equal(releases.length, 2);
+});
