@@ -148,4 +148,45 @@
     <observed>Six defects were detected: synchronous delivery, ineffective cancellation, stale iteration after reentrant cancellation, replay, empty dispatch, and propagated synchronous observer failure.</observed>
     <limitations>Selected defects only. No exhaustive mutation or equivalence claim.</limitations>
   </record>
+  <record id="CohesionBoundaryExamination" kind="source-observation" revision="72c87b9c9ab10bd11a4b63e749dec2ed37bbe109" producer="Codex, local source inspection and qualification" locator="RESOURCE_SERVICE_COHESION.md" result="observed">
+    <supports ref="assertion:CohesiveResponsibilityPlacement" />
+    <supports ref="assertion:ObservationMechanicsBoundary" />
+    <procedure>Trace grant, claim, lease, activation and pending-map readers and writers in both revisions; inspect the private module imports, callable interface and failure exits.</procedure>
+    <expected>The service remains the sole deferred admission nexus. Observation operates on registrations with read-only eligibility and a route identifier.</expected>
+    <observed>The private unit has zero runtime imports and no grant, Cabinet, Workspace, transport, session or presenter argument. The service commits and removes the pending entry before its scheduling call.</observed>
+    <limitations>Source inspection plus placement judgment. Lexical captures do not measure transitive authority or prove optimal decomposition.</limitations>
+  </record>
+  <record id="CohesionActivationContinuity" kind="reported-execution" revision="72c87b9c9ab10bd11a4b63e749dec2ed37bbe109" producer="Codex, local source inspection and qualification" locator="qualification/resource-service-cohesion/suite.tap" result="pass">
+    <supports ref="assertion:ContinuousActivationIsolation" />
+    <supports ref="assertion:AdmissionSubscriptionLifetime" />
+    <procedure>Exercise matching and provisional release, same-object re-selection and withdrawal, old-client enrolment, acquisition across reactivation, withdrawal inside stored admission, and retirement during queued dispatch.</procedure>
+    <expected>Both the originating prepared Cabinet and the continuous selection interval must remain eligible for observation.</expected>
+    <observed>All cases passed. The stale live client refused registration; a new client delivered once. Same selection and provisional release preserved registrations.</observed>
+    <limitations>Observed with real resource callbacks and controlled interleavings. No extension to reservation identity or change to the public release contract.</limitations>
+  </record>
+  <record id="CohesionNativeAndLegacyProviders" kind="reported-execution" revision="72c87b9c9ab10bd11a4b63e749dec2ed37bbe109" producer="Codex, local source inspection and qualification" locator="qualification/resource-service-cohesion/chrome.json" result="pass">
+    <supports ref="assertion:JustifiedObservationVariability" />
+    <supports ref="assertion:HeadlessNoManufacturedWindow" />
+    <procedure>Compile the public structural client fixture and run Chrome with actual Flint, an independently admitted headless consumer and a provider double omitting the optional member.</procedure>
+    <expected>Native clients offer observation. Flint using the old provider renders and saves without registration or a membership badge.</expected>
+    <observed>Native background, dirty and selection checks passed. The old provider saved a route and produced zero membership badges. Headless issued one observation and recorded zero mounts and Window Blocks.</observed>
+    <limitations>Compatibility applies to structural clients; prior three-argument construction is deliberately removed.</limitations>
+  </record>
+  <record id="CohesionObservationWork" kind="reported-execution" revision="72c87b9c9ab10bd11a4b63e749dec2ed37bbe109" producer="Codex, local source inspection and qualification" locator="qualification/resource-service-cohesion/suite.tap" result="pass">
+    <supports ref="assertion:ObservationMechanicsBoundary" />
+    <supports ref="assertion:AdmissionEventBoundary" />
+    <supports ref="assertion:AdmissionDeliveryIsolation" />
+    <procedure>Run the complete package regression suite, including duplicate registration, cancellation, failed admission, Workspace conflict, reentry, late registration and deterministic editing counters.</procedure>
+    <expected>Retained behaviour with zero added notification, inventory, microtask or storage counters in the specified ordinary edit fixtures.</expected>
+    <observed>353 tests passed. Both the 1- and 32-subscriber fixtures recorded zero in all four counters. Unsubscribed Save scheduled zero dispatch microtasks.</observed>
+    <limitations>Work counters cover the specified boundaries. Comparative browser and core timings are diagnostics.</limitations>
+  </record>
+  <record id="CohesionDiscriminatingDefects" kind="reported-execution" revision="72c87b9c9ab10bd11a4b63e749dec2ed37bbe109" producer="Codex, local source inspection and qualification" locator="qualification/resource-service-cohesion/defect-checks.json" result="pass">
+    <supports ref="assertion:ObservationMechanicsBoundary" />
+    <supports ref="assertion:ContinuousActivationIsolation" />
+    <procedure>In disposable archives replace one cancellation, dispatch or eligibility decision at a time; run its named witness.</procedure>
+    <expected>Each targeted violation fails its own test.</expected>
+    <observed>Four of four failed: ineffective cancellation, synchronous delivery, ignored interval identity and ignored originating prepared Cabinet.</observed>
+    <limitations>Selected defects only.</limitations>
+  </record>
 </evidence>

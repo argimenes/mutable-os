@@ -1,0 +1,37 @@
+{
+  "revision": "72c87b9c9ab10bd11a4b63e749dec2ed37bbe109",
+  "independentChanges": [
+    {
+      "defect": "ineffective cancellation",
+      "file": "mutable/admission-observation.mts",
+      "original": "  registrations.delete(key);",
+      "replacement": "  void key;",
+      "failedTest": "service Save finalises once for independent registrations and never replays a snapshot",
+      "exit": 1
+    },
+    {
+      "defect": "synchronous delivery",
+      "file": "mutable/admission-observation.mts",
+      "original": "      queueMicrotask(() => {",
+      "replacement": "      ((run: () => void) => run())(() => {",
+      "failedTest": "publication retries refused admission and delivers canonical membership despite Workspace save failure",
+      "exit": 1
+    },
+    {
+      "defect": "ignore interval identity",
+      "file": "mutable/resources.mts",
+      "original": "cabinets.observationInterval === interval",
+      "replacement": "true",
+      "failedTest": "a still-live old client cannot enrol after same-object reactivation",
+      "exit": 1
+    },
+    {
+      "defect": "ignore original prepared Cabinet",
+      "file": "mutable/resources.mts",
+      "original": "cabinets.current === cabinet &&",
+      "replacement": "true &&",
+      "failedTest": "initial stored admission can withdraw its Cabinet before observation captures the delivery interval",
+      "exit": 1
+    }
+  ]
+}

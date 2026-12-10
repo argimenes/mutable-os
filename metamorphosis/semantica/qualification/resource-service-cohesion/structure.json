@@ -1,0 +1,423 @@
+{
+  "method": "Physical source lines including comments. Function spans start at the first syntax token and include nested definitions. Runtime imports count module specifiers, excluding type-only imports. Same-file free value names include runtime imports and enclosing declarations used anywhere in the function body, including nested callbacks. Types, platform globals and property names are excluded.",
+  "revisions": {
+    "31b9866b596da041a9273ea70cf8ae0d6f0bd562": {
+      "resources": {
+        "lines": 388,
+        "runtimeImports": [
+          "@metamorphosis/chrysalis-i1/application",
+          "@metamorphosis/chrysalis-i1/media",
+          "./route-ownership.mts",
+          "./working-images.mts",
+          "./cabinet-persistence.mts"
+        ],
+        "functions": {
+          "registerAdmissionObserver": {
+            "lines": 10,
+            "parameters": 3,
+            "freeValues": [
+              "cancelAdmissionRegistration"
+            ]
+          },
+          "cancelAdmissionRegistration": {
+            "lines": 8,
+            "parameters": 3,
+            "freeValues": []
+          },
+          "createResourceService": {
+            "lines": 330,
+            "parameters": 3,
+            "freeValues": [
+              "applicationRegistry",
+              "cancelInertRegistration",
+              "createCabinetPersistence",
+              "createRouteOwnership",
+              "createWorkingImages",
+              "documentAssetReferences",
+              "registerAdmissionObserver"
+            ]
+          },
+          "endAdmissionActivation": {
+            "lines": 5,
+            "parameters": 0,
+            "freeValues": [
+              "admissionActivation"
+            ]
+          },
+          "resolveModel": {
+            "lines": 19,
+            "parameters": 2,
+            "freeValues": [
+              "clientDrafts",
+              "clients",
+              "transport",
+              "working"
+            ]
+          },
+          "acquire": {
+            "lines": 157,
+            "parameters": 1,
+            "freeValues": [
+              "admissionActivation",
+              "applicationRegistry",
+              "cabinets",
+              "cancelInertRegistration",
+              "clientDrafts",
+              "clients",
+              "observeAdmission",
+              "ownership",
+              "pendingRoutes",
+              "registerAdmissionObserver",
+              "resolveModel",
+              "working"
+            ]
+          },
+          "clearAdmissionObservers": {
+            "lines": 5,
+            "parameters": 0,
+            "freeValues": [
+              "activation",
+              "registrations"
+            ]
+          },
+          "canObserveAdmission": {
+            "lines": 9,
+            "parameters": 0,
+            "freeValues": [
+              "activation",
+              "admissionActivation",
+              "cabinet",
+              "cabinets",
+              "client",
+              "clients",
+              "lease"
+            ]
+          },
+          "onRouteAdmitted": {
+            "lines": 6,
+            "parameters": 1,
+            "freeValues": [
+              "activation",
+              "canObserveAdmission",
+              "cancelInertRegistration",
+              "claim",
+              "draft",
+              "registerAdmissionObserver",
+              "registrations"
+            ]
+          },
+          "admitStoredClientRoute": {
+            "lines": 23,
+            "parameters": 0,
+            "freeValues": [
+              "canObserveAdmission",
+              "claim",
+              "clearAdmissionObservers",
+              "client",
+              "lease",
+              "pendingRoutes",
+              "registrations"
+            ]
+          },
+          "wouldDiscard": {
+            "lines": 12,
+            "parameters": 2,
+            "freeValues": [
+              "clientDrafts",
+              "clients"
+            ]
+          },
+          "save": {
+            "lines": 13,
+            "parameters": 1,
+            "freeValues": [
+              "clients",
+              "operations",
+              "pendingRoutes"
+            ]
+          },
+          "adopt": {
+            "lines": 28,
+            "parameters": 3,
+            "freeValues": [
+              "cabinets",
+              "clientDrafts",
+              "clients",
+              "documentAssetReferences",
+              "operations",
+              "transport"
+            ]
+          }
+        }
+      },
+      "cabinet-persistence": {
+        "lines": 105,
+        "runtimeImports": [
+          "@metamorphosis/chrysalis-i1/application",
+          "./working-images.mts"
+        ],
+        "functions": {
+          "createCabinetPersistence": {
+            "lines": 91,
+            "parameters": 3,
+            "freeValues": [
+              "createResolver",
+              "fidelityForImage",
+              "openWorkspace"
+            ]
+          },
+          "root": {
+            "lines": 4,
+            "parameters": 0,
+            "freeValues": [
+              "current"
+            ]
+          },
+          "prepare": {
+            "lines": 40,
+            "parameters": 3,
+            "freeValues": [
+              "createResolver",
+              "fidelityForImage",
+              "media",
+              "openWorkspace",
+              "transport"
+            ]
+          },
+          "release": {
+            "lines": 5,
+            "parameters": 1,
+            "freeValues": [
+              "current",
+              "transport"
+            ]
+          },
+          "saveArrangement": {
+            "lines": 19,
+            "parameters": 1,
+            "freeValues": [
+              "admitStoredRoutes",
+              "current"
+            ]
+          }
+        }
+      }
+    },
+    "72c87b9c9ab10bd11a4b63e749dec2ed37bbe109": {
+      "resources": {
+        "lines": 316,
+        "runtimeImports": [
+          "@metamorphosis/chrysalis-i1/application",
+          "@metamorphosis/chrysalis-i1/media",
+          "./route-ownership.mts",
+          "./working-images.mts",
+          "./cabinet-persistence.mts",
+          "./admission-observation.mts"
+        ],
+        "functions": {
+          "createResourceService": {
+            "lines": 285,
+            "parameters": 2,
+            "freeValues": [
+              "applicationRegistry",
+              "createAdmissionObservations",
+              "createCabinetPersistence",
+              "createRouteOwnership",
+              "createWorkingImages",
+              "documentAssetReferences"
+            ]
+          },
+          "resolveModel": {
+            "lines": 19,
+            "parameters": 2,
+            "freeValues": [
+              "clientDrafts",
+              "clients",
+              "transport",
+              "working"
+            ]
+          },
+          "acquire": {
+            "lines": 124,
+            "parameters": 1,
+            "freeValues": [
+              "applicationRegistry",
+              "cabinets",
+              "clientDrafts",
+              "clients",
+              "observations",
+              "ownership",
+              "pendingRoutes",
+              "resolveModel",
+              "working"
+            ]
+          },
+          "admitStoredClientRoute": {
+            "lines": 7,
+            "parameters": 0,
+            "freeValues": [
+              "claim",
+              "client",
+              "lease",
+              "observation",
+              "pendingRoutes"
+            ]
+          },
+          "wouldDiscard": {
+            "lines": 12,
+            "parameters": 2,
+            "freeValues": [
+              "clientDrafts",
+              "clients"
+            ]
+          },
+          "save": {
+            "lines": 13,
+            "parameters": 1,
+            "freeValues": [
+              "clients",
+              "operations",
+              "pendingRoutes"
+            ]
+          },
+          "adopt": {
+            "lines": 28,
+            "parameters": 3,
+            "freeValues": [
+              "cabinets",
+              "clientDrafts",
+              "clients",
+              "documentAssetReferences",
+              "operations",
+              "transport"
+            ]
+          }
+        }
+      },
+      "admission-observation": {
+        "lines": 88,
+        "runtimeImports": [],
+        "functions": {
+          "cancelRegistration": {
+            "lines": 4,
+            "parameters": 3,
+            "freeValues": []
+          },
+          "createAdmissionObservations": {
+            "lines": 64,
+            "parameters": 0,
+            "freeValues": [
+              "cancelRegistration",
+              "inertCancellation"
+            ]
+          },
+          "clearWithdrawnObservations": {
+            "lines": 6,
+            "parameters": 0,
+            "freeValues": [
+              "active"
+            ]
+          },
+          "createClientObservation": {
+            "lines": 48,
+            "parameters": 1,
+            "freeValues": [
+              "active",
+              "cancelRegistration",
+              "inertCancellation"
+            ]
+          },
+          "clearRegistrations": {
+            "lines": 5,
+            "parameters": 0,
+            "freeValues": [
+              "index",
+              "registrations"
+            ]
+          },
+          "subscribe": {
+            "lines": 9,
+            "parameters": 2,
+            "freeValues": [
+              "cancelRegistration",
+              "index",
+              "inertCancellation",
+              "isEligible",
+              "registrations"
+            ]
+          },
+          "scheduleAdmission": {
+            "lines": 18,
+            "parameters": 1,
+            "freeValues": [
+              "clearRegistrations",
+              "isEligible",
+              "registrations"
+            ]
+          }
+        }
+      },
+      "cabinet-persistence": {
+        "lines": 119,
+        "runtimeImports": [
+          "@metamorphosis/chrysalis-i1/application",
+          "./working-images.mts"
+        ],
+        "functions": {
+          "createCabinetPersistence": {
+            "lines": 104,
+            "parameters": 4,
+            "freeValues": [
+              "createResolver",
+              "fidelityForImage",
+              "openWorkspace"
+            ]
+          },
+          "selectCabinet": {
+            "lines": 5,
+            "parameters": 1,
+            "freeValues": [
+              "selection",
+              "withdrawObservations"
+            ]
+          },
+          "root": {
+            "lines": 4,
+            "parameters": 0,
+            "freeValues": [
+              "selection"
+            ]
+          },
+          "prepare": {
+            "lines": 40,
+            "parameters": 3,
+            "freeValues": [
+              "createResolver",
+              "fidelityForImage",
+              "media",
+              "openWorkspace",
+              "transport"
+            ]
+          },
+          "release": {
+            "lines": 5,
+            "parameters": 1,
+            "freeValues": [
+              "selectCabinet",
+              "selection",
+              "transport"
+            ]
+          },
+          "saveArrangement": {
+            "lines": 19,
+            "parameters": 1,
+            "freeValues": [
+              "admitStoredRoutes",
+              "selection"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
