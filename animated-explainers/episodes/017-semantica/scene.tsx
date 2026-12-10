@@ -1,79 +1,94 @@
-/** Studio and frame export both enter here. The measured speech timeline is
- * authoritative for scene boundaries, captions and the duration in frames.
- * On a seek only the current plate and its short dissolve neighbour render.
- * Glossary: qualification attaches scoped evidence to an obligation.
+/** Studio and the encoder both request a frame of episode 017 here. The voice
+ * producer owns the absolute cue clock. The textile remains mounted while the
+ * current reading area dissolves into its neighbour. Seeking has no history.
+ * Glossary: qualification checks a claim against evidence with a known scope.
  * ../../../metamorphosis/ontology/glossary.md#term-qualification
  */
 import React from 'react';
 import {AbsoluteFill, Audio, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
-import {Bookend, SeriesPlate} from '../../shared/SeriesPlate';
+import {SeriesPlate} from '../../shared/SeriesPlate';
 import {ease} from '../../shared/motion';
 import {ink, type} from '../../theme';
-import {LanguageRealisations, ObservationOwnership, RevisionHistory} from './knowledge';
+import {ConceptExtract, ExportTimeline, InspectAndTest, MovingAnchor, SourceIndex} from './details';
 import {Letter} from './plate';
-import {RetirementTranslation} from './retirement';
+import {Weave} from './weave';
 import metadata from './metadata.json';
 import timeline from './timeline.json';
 
 export const durationInFrames = timeline.reduce((frames, beat) => frames + beat.frames, 0);
 const cues = timeline.flatMap(beat => beat.cues);
-const volume = 'Volume IV';
 const headings = [
-  'The failed acquisition', 'Give the guarantee a name', 'Introduce. Amend. Preserve.',
-  'Translate → qualify', 'Semantic Cohesion', 'Code + architectural knowledge', 'SEMANTICA',
-];
-const overlines = [
-  'PRIVATE SOURCE', 'ARCHITECTURAL KNOWLEDGE', 'REVISION PROGRAM',
-  'TRANSLATION I', 'TRANSLATION III', 'THREE REVISIONS', 'EXPERIMENTAL v0.2',
+  ['', ''],
+  ['COOPERATIVE CANCELLATION', 'One concept. Many implementation sites.'],
+  ['OVERLAPPING EXPORTS', 'The dropped stitch'],
+  ['REPOSITORY SEARCH', 'Finding code ≠ understanding the system'],
+  ['SEMANTICA', 'Name and weave the meaning'],
+  ['SOURCE AND EVIDENCE', 'Resolve → inspect → change → qualify'],
+  ['PORTABILITY ILLUSTRATION', 'An evolving architectural knowledge base'],
 ];
 
-/** Give each speech cue a separate caption band. CSS balances at most two
- * lines in a fixed box beneath both plates and the bookend's volume line. */
-function SpokenCaption({time}: {time: number}) {
-  const cue = cues.find(item => item.start <= time && time < item.end);
+/** Keep subtitles entirely below the illustration. The same measured phrase
+ * records generate the SRT. No caption is shown during the quiet title hold. */
+function SpokenCaption({time}: {time:number}) {
+  const cue=cues.find(item=>item.start<=time && time<item.end);
   return <g>
     <path d="M76 906H1004" stroke={ink.rule} strokeWidth={1.5}/>
-    {cue && <foreignObject x={78} y={916} width={924} height={137}>
-      <div style={{display:'flex', justifyContent:'center', alignItems:'center', height:'100%',
-        color:ink.cream, textAlign:'center', fontFamily:type.sans, fontSize:36, lineHeight:1.2,
+    {cue && <foreignObject x={78} y={915} width={924} height={139}>
+      <div style={{display:'flex',justifyContent:'center',alignItems:'center',height:'100%',
+        color:ink.cream,textAlign:'center',fontFamily:type.sans,fontSize:36,lineHeight:1.18,
         textWrap:'balance'}}>{cue.text}</div>
     </foreignObject>}
   </g>;
 }
 
-/** Evaluate visual state solely from the requested absolute frame. A common
- * heading and source sheet locate the reader as the catalogue grows above it. */
+/** Keep the exact end-card typography on its own side of the fabric. The
+ * original plate's mark stays visible beside the requested episode imprint. */
+function TitleCard() {
+  return <g>
+    <clipPath id="end-imprint"><rect x="141" y="56" width="845" height="59"/></clipPath>
+    <rect width="1080" height="1080" fill="url(#field)" clipPath="url(#end-imprint)"/>
+    <Letter x={150} y={94} size={27}>MUTABLE OS / CONCEPTS · 017</Letter>
+    <Letter x={540} y={650} size={79} face="serif" anchor="middle">{metadata.title}</Letter>
+    <Letter x={540} y={718} size={38} face="serif" italic color={ink.grammar} anchor="middle">{metadata.subtitle}</Letter>
+    <Letter x={80} y={862} size={22} color={ink.grey}>Volume IV</Letter>
+    <Letter x={1000} y={862} size={25} color={ink.cream} anchor="end">mutable.ink</Letter>
+  </g>;
+}
+
+/** Compose one reading area for a storyboard beat. Adjacent areas overlap only
+ * during a short dissolve. The textile itself is outside this transition. */
+function ReadingArea({beat,time}: {beat:number; time:number}) {
+  if(beat===7) return <TitleCard/>;
+  if(beat===0) return <g>
+    <Letter x={76} y={232} size={62} face="serif">Software is written in parts,</Letter>
+    <Letter x={76} y={301} size={56} face="serif" italic>but must be understood as a whole.</Letter>
+  </g>;
+  const [overline,title]=headings[beat];
+  return <g>
+    <Letter x={76} y={198} size={23} color={ink.grammar}>{overline}</Letter>
+    <Letter x={76} y={263} size={title.length>35?46:55} face="serif">{title}</Letter>
+    {beat===1 && <SourceIndex time={time}/>}
+    {beat===2 && <ExportTimeline time={time}/>}
+    {beat===3 && <SourceIndex time={time} search/>}
+    {beat===4 && <ConceptExtract time={time}/>}
+    {beat===5 && <InspectAndTest time={time}/>}
+    {beat===6 && <MovingAnchor time={time}/>}
+  </g>;
+}
+
+/** Evaluate one frame for preview or export. No SDK, editor state, repository
+ * traversal or asynchronous layout is involved in the episode's drawings. */
 export function Semantica() {
-  const time = useCurrentFrame()/useVideoConfig().fps;
-  const opening = 1-ease(time,2.8,3.55);
-  const closing = ease(time,timeline[7].start-.5,timeline[7].start+.3);
-  const exit = (beat: number) => ease(time,timeline[beat].start-.28,timeline[beat].start+.28);
-  const opacity = [exit(4),exit(5),exit(6)];
-  const heading = Math.min(6,timeline.filter(beat => time>=beat.start).length-1);
-  const headingInk = heading===0 ? 1-opening :
-    (1-ease(time,(timeline[heading+1]?.start??90)-.30,timeline[heading+1]?.start??90)) *
-    ease(time,timeline[heading].start,timeline[heading].start+.28);
+  const time=useCurrentFrame()/useVideoConfig().fps;
   return <AbsoluteFill><SeriesPlate number={metadata.number} productBranding={false} seriesAttribution>
-    {opening>0 && <g transform="translate(86 -8) scale(.84)">
-      <g opacity={opening}><Letter x={540} y={570} size={26} color={ink.grammar} anchor="middle">SEMANTICA</Letter></g>
-      <Bookend lead="What if code could" emphasis="remember why?" leadSize={88} emphasisSize={98}
-        spread={.56+.25*ease(time,0,3)} opacity={opening} volumeLabel={volume}/>
-    </g>}
-    <g opacity={(1-opening)*(1-closing)}>
-      <g opacity={headingInk}>
-        <Letter x={76} y={190} size={20} color={ink.grammar}>{overlines[heading]}</Letter>
-        <Letter x={76} y={257} size={heading===6?68:57} face="serif">{headings[heading]}</Letter>
-      </g>
-      {opacity[0]<1 && <g opacity={1-opacity[0]}><RetirementTranslation time={time}/></g>}
-      {opacity[0]>0 && opacity[1]<1 && <g opacity={opacity[0]*(1-opacity[1])}><ObservationOwnership time={time}/></g>}
-      {opacity[1]>0 && opacity[2]<1 && <g opacity={opacity[1]*(1-opacity[2])}><RevisionHistory time={time}/></g>}
-      {opacity[2]>0 && <g opacity={opacity[2]} transform={`translate(540 560) scale(${1-.12*closing}) translate(-540 -560)`}>
-        <LanguageRealisations time={time}/></g>}
-    </g>
-    {closing>0 && <g opacity={closing} transform="translate(86 -8) scale(.84)">
-      <Bookend lead="Semantica" emphasis="What code remembers" leadSize={105} emphasisSize={61}
-        spread={1-.7*closing} opacity={1} volumeLabel={volume}/>
-    </g>}
+    <Weave time={time}/>
+    {timeline.map((beat,index)=>{
+      const next=timeline[index+1];
+      const entered=index===0?1:ease(time,beat.start-.25,beat.start+.25);
+      const left=next?ease(time,next.start-.25,next.start+.25):0;
+      const opacity=entered*(1-left);
+      return opacity>0 && <g key={index} opacity={opacity}><ReadingArea beat={index} time={time}/></g>;
+    })}
     <SpokenCaption time={time}/>
   </SeriesPlate><Audio src={staticFile(metadata.id+'.m4a')}/></AbsoluteFill>;
 }

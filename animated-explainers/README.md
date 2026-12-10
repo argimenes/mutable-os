@@ -202,12 +202,14 @@ A reader folds two passages together, opens the evidence around Aristotle, and b
 
 [Narrated film](renders/016-speculative-instruments.mp4) · [Review package](renders/016-speculative-instruments.zip) · [Scene sheet](renders/016-stages.png) · [Timed script](episodes/016-speculative-instruments/script.md) · [Production notes](episodes/016-speculative-instruments/production.md)
 
-### Concept 017 · What if code could remember why?
+### Concept 017 · The Thread of Meaning
 
-One failed acquisition gives a Boolean argument a name. Follow the obligation that protects the next occupant through the guard, its test and three revisions of the architectural catalogue. Open `017-semantica` in Studio for the 90-second film.
+*Semantica: a language for thinking architecturally*
 
-[Narrated film](renders/017-semantica.mp4) · [Captions](renders/017-semantica.srt) · [Title card](renders/017-title.png) · [Script](episodes/017-semantica/script.md) · [Production and sources](episodes/017-semantica/production.md)
+A background export finishes after its successor starts. Follow the gold thread from the cancellation request to the controller that accepts results and the worker that releases its resources. Open `017-semantica` in Studio for the 1:44 narrated film.
+
+[Narrated film](renders/017-semantica.mp4) · [Captions](renders/017-semantica.srt) · [Title card](renders/017-title.png) · [Review package](renders/017-semantica.zip) · [Script](episodes/017-semantica/script.md) · [Production and sources](episodes/017-semantica/production.md)
 
 ## Glossary
 
-A [witness](../metamorphosis/ontology/glossary.md#term-witness) is an observation with a stated scope. Concept 017 shows one such witness in its folded-corner test record.
+A [witness](../metamorphosis/ontology/glossary.md#term-witness) is an observation with a stated scope. In episode 017, each tick marks one outcome of the illustrated overlap between two exports.

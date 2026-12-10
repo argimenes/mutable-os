@@ -4,14 +4,9 @@
     "frames": 240,
     "cues": [
       {
-        "text": "We can read what software does.",
+        "text": "Software is written in parts, but must be understood as a whole.",
         "start": 0.75,
-        "end": 2.56333
-      },
-      {
-        "text": "But where does it remember why it was built that way?",
-        "start": 3.28333,
-        "end": 5.694
+        "end": 3.86467
       }
     ]
   },
@@ -20,130 +15,160 @@
     "frames": 390,
     "cues": [
       {
-        "text": "Imagine giving that knowledge an identity.",
+        "text": "Consider cancellation.",
         "start": 8.5,
-        "end": 10.88933
+        "end": 10.05608
       },
       {
-        "text": "A responsibility. An authority. A guarantee.",
-        "start": 11.60933,
-        "end": 14.33612
+        "text": "One simple idea: stop a task safely.",
+        "start": 10.23608,
+        "end": 12.79608
       },
       {
-        "text": "Each can be named, linked to code, and examined independently.",
-        "start": 15.05612,
-        "end": 18.51212
+        "text": "Yet in a real system, that idea must be realised across a user interface,",
+        "start": 12.97608,
+        "end": 17.32808
+      },
+      {
+        "text": "a controller, a worker, state and cleanup.",
+        "start": 17.48808,
+        "end": 19.98408
       }
     ]
   },
   {
     "start": 21.0,
-    "frames": 390,
+    "frames": 480,
     "cues": [
       {
-        "text": "Now describe a change in architectural terms:",
+        "text": "Cancellation is a request, not necessarily an immediate stop.",
         "start": 21.42,
-        "end": 24.12846
+        "end": 25.11067
       },
       {
-        "text": "replace an ambiguous Boolean with explicit retirement choices.",
-        "start": 24.28846,
-        "end": 27.78712
+        "text": "What if the old task finishes after a new one starts?",
+        "start": 25.6465,
+        "end": 28.4625
       },
       {
-        "text": "Preserve the guarantees that protect existing work.",
-        "start": 28.50713,
-        "end": 31.30179
+        "text": "Its result must not replace the new task's result.",
+        "start": 28.99833,
+        "end": 31.921
+      },
+      {
+        "text": "Its cleanup must not release the new task's resources.",
+        "start": 32.45683,
+        "end": 35.46425
       }
     ]
   },
   {
-    "start": 34.0,
-    "frames": 420,
-    "cues": [
-      {
-        "text": "An AI coding agent realises the change in ordinary source code.",
-        "start": 34.35,
-        "end": 38.53133
-      },
-      {
-        "text": "Tests check the obligations.",
-        "start": 39.25133,
-        "end": 40.958
-      },
-      {
-        "text": "An obsolete acquisition must never remove its successor's reservation.",
-        "start": 41.678,
-        "end": 45.79533
-      }
-    ]
-  },
-  {
-    "start": 48.0,
+    "start": 37.0,
     "frames": 390,
     "cues": [
       {
-        "text": "The same approach can guide new features, or improve the organisation of existing ones.",
-        "start": 48.45,
-        "end": 53.442
+        "text": "An engineer learns to recognise these connections, moving between the architecture and the code.",
+        "start": 37.35,
+        "end": 42.44867
       },
       {
-        "text": "Keep what must work together;",
-        "start": 54.162,
-        "end": 55.84733
+        "text": "An AI agent must do the same.",
+        "start": 42.62867,
+        "end": 44.74067
       },
       {
-        "text": "separate what has no reason to remain together.",
-        "start": 56.00733,
-        "end": 58.482
+        "text": "But the relationships it needs are often dispersed through the linear text of files.",
+        "start": 44.92067,
+        "end": 48.99533
       }
     ]
   },
   {
-    "start": 61.0,
-    "frames": 390,
+    "start": 50.0,
+    "frames": 480,
     "cues": [
       {
-        "text": "Every change can leave behind more than code.",
-        "start": 61.45,
-        "end": 64.07246
+        "text": "Semantica gives architectural concepts identities of their own.",
+        "start": 50.45,
+        "end": 54.07667
       },
       {
-        "text": "It can enrich a versioned knowledge base of concepts, relationships, obligations and evidence.",
-        "start": 64.79246,
-        "end": 70.01913
+        "text": "Cancellation, authority, lifecycle and guarantees can be named, related,",
+        "start": 54.2635,
+        "end": 58.7435
+      },
+      {
+        "text": "and anchored to the code that realises them.",
+        "start": 58.9035,
+        "end": 61.18617
+      },
+      {
+        "text": "The agent can follow the threads of meaning through the implementation.",
+        "start": 61.373,
+        "end": 64.78633
       }
     ]
   },
   {
-    "start": 74.0,
-    "frames": 300,
+    "start": 66.0,
+    "frames": 540,
     "cues": [
       {
-        "text": "Semantica is an experiment in programming against architecture,",
-        "start": 74.45,
-        "end": 78.034
+        "text": "Suppose we now allow a second export to start while the first winds down.",
+        "start": 66.45,
+        "end": 70.50333
       },
       {
-        "text": "rather than against a particular implementation language.",
-        "start": 78.194,
-        "end": 81.24467
+        "text": "The agent can trace the obligations, inspect the actual code,",
+        "start": 71.22333,
+        "end": 74.82392
+      },
+      {
+        "text": "make the necessary changes,",
+        "start": 74.98392,
+        "end": 76.77592
+      },
+      {
+        "text": "and test that late results and cleanup cannot interfere with the new task.",
+        "start": 76.93592,
+        "end": 80.64792
       }
     ]
   },
   {
     "start": 84.0,
-    "frames": 180,
+    "frames": 360,
     "cues": [
       {
-        "text": "Software that evolves.",
-        "start": 84.55,
-        "end": 86.086
+        "text": "The implementation may change.",
+        "start": 84.45,
+        "end": 86.34867
       },
       {
-        "text": "Engineering knowledge that endures.",
-        "start": 86.5095,
-        "end": 88.57646
+        "text": "The language may change.",
+        "start": 86.52867,
+        "end": 88.12771
+      },
+      {
+        "text": "The architectural knowledge can endure, evolving with the project.",
+        "start": 88.30771,
+        "end": 91.88929
+      },
+      {
+        "text": "To write the right code, we must first understand the whole.",
+        "start": 92.06929,
+        "end": 95.01329
+      }
+    ]
+  },
+  {
+    "start": 96.0,
+    "frames": 240,
+    "cues": [
+      {
+        "text": "Semantica. A language for thinking architecturally.",
+        "start": 96.55,
+        "end": 99.366
       }
     ]
   }

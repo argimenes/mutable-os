@@ -21,7 +21,7 @@ from narrate import encode_studio_audio, trim_silence
 
 # Preferred durations and quiet leads, in seconds. Reading time belongs mainly
 # after the last cue so the viewer can finish inspecting each demonstration.
-TARGETS = [8, 13, 13, 14, 13, 13, 10, 6]
+TARGETS = [8, 13, 16, 13, 16, 18, 12, 8]
 LEADS = [0.75, 0.50, 0.42, 0.35, 0.45, 0.45, 0.45, 0.55]
 RATE = 24000
 

@@ -1,35 +1,33 @@
-# Concept 017 · What if code could remember why?
+# Concept 017 · The Thread of Meaning
 
-**Semantica** gives a project a way to name a responsibility or guarantee and keep track of where it lives as the code changes. This film follows a failed acquisition that must leave a route available for its successor. The two layers meet at one private call, one test and one later change of ownership. [Film](../../renders/017-semantica.mp4) · [Title card](../../renders/017-title.png) · [Timed subtitles](../../renders/017-semantica.srt) · [PCM narration](../../renders/017-narration.wav)
+*Semantica: a language for thinking architecturally*
 
-## Timed storyboard
+An export can deliver a result after its successor starts. The film follows one cancellation request through its participating source files, then replays that overlap at a serialised controller boundary. The gold thread marks the concept. The two horizontal task lanes carry time. [Film](../../renders/017-semantica.mp4) · [Narration WAV](../../renders/017-narration.wav) · [Timed captions](../../renders/017-semantica.srt) · [Title card](../../renders/017-title.png) · [Scene sheet](../../renders/017-stages.png)
 
-| Film time | What to follow |
-| --- | --- |
-| 0:00–0:08 | The series folios dissolve to the catch block. The amber question sits beside the old private argument. |
-| 0:08–0:21 | The upper sheet lifts. Four entries connect to the operation, generation guard and exceptional cleanup. The two-line guard and cleanup sketch condenses the tagged source. |
-| 0:21–0:34 | The proposed value and its two alternatives enter the upper sheet. The lower sheet carries an abridged XML extract. Both preservation references brighten with the spoken instruction. |
-| 0:34–0:48 | The private argument expands into the retention choice. A separate public adapter shows both polarities. A retires, B reserves the route and A's later request stops at the guard. The folded test record arrives after the observed result. |
-| 0:48–1:01 | The group that registers, cancels and delivers moves with its shared registrations. The admission point stays still. Only eligibility and the route identifier cross the boundary. |
-| 1:01–1:14 | Three pulses replay the translation history. The earlier test keeps its revision. The registration anchor follows its implementation into the private component. A cursor illustrates how a future reader could follow that link. |
-| 1:14–1:24 | The value and alternatives stay fixed above the TypeScript pilot and two hypothetical language representations. Each alternative port carries a visible illustration label. |
-| 1:24–1:30 | The two sheets settle into the series folios. The caption band leaves the title and imprint clear. |
+## Final timing
 
-The latest historical entry was 016, in Volume IV. This episode continues that volume and uses its British-English review narrator, Kokoro `bf_emma`, at speed 1.0. All eight spoken passages follow the supplied wording. Measured phrase durations fit the editorial windows, including the silent holds for reading the XML and the scoped witness. The mix contains speech alone. [Script](script.md) · [Measured cue and frame timeline](timeline.json)
+| Time | Scene | What changes on screen |
+| --- | --- | --- |
+| 0:00–0:08 | The whole | A continuous strand crosses the textile. Five quiet file boundaries emerge after the opening sentence. |
+| 0:08–0:21 | One idea, many parts | A cancel gesture issues a request. Each participating source site appears with its own label and call. |
+| 0:21–0:37 | The dropped stitch | A winds down while B becomes current. A loose loop sits over result acceptance. A's queued result and A's resource cleanup raise separate questions. |
+| 0:37–0:50 | Reconstructing the whole | The search finds two occurrences of “cancel”. The cursor follows the controller call and inspects the result handler. |
+| 0:50–1:06 | Name and weave the meaning | The loop seats in the fabric. Authority, lifecycle and resource ownership become visible. A catalogue identity leads to the source annotation for result acceptance. |
+| 1:06–1:24 | Think architecturally | The controller gates publication by identity and running state within one decision. Two observations qualify this particular late delivery and cleanup. |
+| 1:24–1:36 | An enduring weave | The result anchor moves while its assertion retains its name. A Rust spelling illustrates a possible realisation. A new strand joins the cloth. |
+| 1:36–1:44 | End card | The camera settles on the complete fabric, title and tagline. The last 4.634 seconds are free of narration and subtitles. |
 
-## Sources and scope
+The supplied wording drives all eight scenes. The measured British-English performance at speed 1.0 sets the timing. The edited cut runs five seconds shorter than the storyboard's 1:49 end marker. The opening, ending and caption band retain the series fonts. The archive contains the previous cut and its production files. Its source and Studio voice are preserved in local commit `1d4664fc`. [Revised storyboard](brief.md) · [Narration script](script.md) · [Measured timeline](timeline.json)
 
-The local Git tag `semantica-v0.2` resolves to `c7b4f0770692786f8909784b4f58038faf00cb4b`. The Boolean in the opening was verified in the catch block in the pilot parent. Translation I changes that private call to retention. At the public boundary, true retains membership and false or omission requests removal. [Original failed-acquisition call](https://github.com/argimenes/mutable-os/blob/0f8ada6dd051573835dd6ebf2d500669acddab04/metamorphosis/chrysalis-i/mutable/resources.mts#L159-L162) · [Tagged public adapter and private caller](https://github.com/argimenes/mutable-os/blob/semantica-v0.2/metamorphosis/chrysalis-i/mutable/resources.mts#L158-L192) · [Translation I report](https://github.com/argimenes/mutable-os/blob/semantica-v0.2/metamorphosis/semantica/EXPLICIT_RETIREMENT_TRANSLATION.md)
+## Source and research scope
 
-The tag's stale-release test checks zero writer calls, continued route membership, refusal of a third reservation and a single later removal by B. The film stops with B in possession. Its evidence card names the implementation revision on which the test ran. [Stale-release test](https://github.com/argimenes/mutable-os/blob/semantica-v0.2/metamorphosis/chrysalis-i/test/resource-route-authority.test.mjs#L349-L370) · [Revision extract in context](https://github.com/argimenes/mutable-os/blob/semantica-v0.2/metamorphosis/semantica/revisions/explicit-retirement-disposition.xml)
+The export system is fictional. The episode's replay starts A, accepts cancellation, starts B, receives A's result and releases A's resource. Result admission and publication share a synchronous controller call. A concurrent implementation would need synchronisation around the same decision, including transitions that change task eligibility. The example covers a cooperative worker with a distinct resource for each task. [Illustrative controller and replay](export-example.ts)
 
-Translation III moved registration and delivery sites into a private component with the same anchor identities. A test was the only caller that disabled the native feature. The history sequence uses the implementation revisions from the evidence catalogue. [Translation III report](https://github.com/argimenes/mutable-os/blob/semantica-v0.2/metamorphosis/semantica/RESOURCE_SERVICE_COHESION.md) · [Tagged evidence records](https://github.com/argimenes/mutable-os/blob/semantica-v0.2/metamorphosis/semantica/evidence.xml)
-
-The three translations establish feasibility in a bounded TypeScript pilot. In the controlled reader trial, neither reader with an enriched packet found distinctive semantic material within the retrieval budget. The effect of reading the declarations remains unmeasured. Rust and C# illustrate representations of the same value. [Controlled reader trial](https://github.com/argimenes/mutable-os/blob/semantica-v0.2/metamorphosis/semantica/SEMANTICA_II_TRIAL_01.md) · [Frozen catalogue](https://github.com/argimenes/mutable-os/tree/semantica-v0.2/metamorphosis/semantica)
+Semantica v0.2 used an agent to interpret architectural changes and inspect their TypeScript realisations. Its qualification records pair structural checks with scoped behavioural evidence. The controlled reader trial found a discovery problem under the tested retrieval budget and left comparative benefit open. The XML fragments in the film illustrate a fictional catalogue. The Rust panel illustrates a possible port. [Frozen research catalogue](https://github.com/argimenes/mutable-os/tree/semantica-v0.2/metamorphosis/semantica) · [Translation II](https://github.com/argimenes/mutable-os/blob/semantica-v0.2/metamorphosis/semantica/ROUTE_ADMISSION_OBSERVATION.md) · [Translation III](https://github.com/argimenes/mutable-os/blob/semantica-v0.2/metamorphosis/semantica/RESOURCE_SERVICE_COHESION.md) · [Controlled reader trial](https://github.com/argimenes/mutable-os/blob/semantica-v0.2/metamorphosis/semantica/SEMANTICA_II_TRIAL_01.md)
 
 ## Render and edit
 
-From `animated-explainers`, use the locked Node 22.12.0 workspace. A fresh checkout needs `npm ci`. The Studio audio and measured cue sheet are included.
+From the animation workspace, use Node 22.12.0 and the pinned Remotion installation. A fresh checkout needs `npm ci`. Studio and the CLI load the included voice track. [Scene](scene.tsx) · [Loom geometry](weave.tsx) · [Code and task timeline](details.tsx)
 
 ```sh
 npm run preview
@@ -37,9 +35,7 @@ npm run typecheck
 npm run render -- 017-semantica renders/017-semantica.mp4 --audio-bitrate=192k
 ```
 
-Edit the private mapping and route fixture in `retirement.tsx`. Edit the observer extraction, history and language samples in `knowledge.tsx`. Each uses the measured phrase starts from `timeline.json`. Preview at 00:37, 00:45 and 00:58 to check the changed private call, the guarded removal and the extracted ownership boundary. The scene reads only its twenty cues and eight beats per frame. It has no dependency on an open editor or Cabinet. [Scene source](scene.tsx) · [Drawing vocabulary](plate.tsx)
-
-For a speech change, edit `script.md` and regenerate from the animation workspace with the local Kokoro v1.0 model and voices, `kokoro-onnx==0.6.1`, NumPy, SoundFile and FFmpeg with AAC and loudnorm. The producer writes the Studio M4A, the subtitle sidecar and the measured timeline together. The composition length follows the resulting frame count.
+For a narration change, edit the phrase bullets in the script. Run the existing producer with Kokoro ONNX 0.6.1, the v1.0 model and voices, and FFmpeg with AAC and loudnorm. The producer writes the M4A, subtitle file and measured timeline together. Code reveals follow the new cue starts. Export the title from the final quiet hold and decode the 24-bit PCM narration from the mastered track. [Voice producer](voice.py)
 
 ```sh
 python episodes/017-semantica/voice.py /path/to/kokoro-models --ffmpeg /path/to/ffmpeg
@@ -47,14 +43,19 @@ python episodes/017-semantica/voice.py /path/to/kokoro-models --ffmpeg /path/to/
 
 ## Delivery checks
 
-The encoded picture contains 2,700 H.264 frames at 1080 × 1080, 30 fps, CRF 17 and YUV 4:2:0. Picture duration is 90.000 seconds. The default stereo AAC stream is 48 kHz with a 192 kb/s target and a measured average of 189.4 kb/s. AAC padding brings the reported container duration to 90.005 seconds. Decoded speech measured −16.23 LUFS integrated and −4.96 dBTP. The 24-bit PCM WAV was decoded from that track.
+The master decodes to 3,120 H.264 frames at 1080 × 1080, 30 fps, YUV 4:2:0 and CRF 17. Picture and container both measure 104.000 seconds. The stereo AAC stream is 48 kHz and averages 189.4 kb/s against its 192 kb/s target. Decoded audio measures −16.17 LUFS integrated and −4.96 dBTP.
 
-All twenty spoken cues matched the supplied narration word for word. Each SRT boundary agrees with its measured audio cue within one millisecond. Each encoded cue contained speech and matched the Studio track with a 10 ms amplitude-envelope correlation above 0.9999. Opaque text colours on their plate backgrounds have at least 5.54:1 contrast.
+All 25 cue texts concatenate to the supplied continuous narration. Each SRT start and end agrees with its measured phrase boundary to within one millisecond. Each cue contains speech in the encoded master. The lowest correlation between encoded speech and the Studio track exceeded 0.99999 on 10 ms amplitude envelopes.
 
-A 1080-square browser player ran the complete MP4 at 1×. It reported five dropped presentation frames on this machine. A separate decode read all 2,700 encoded frames. Playback samples every three seconds and detail frames at phone size were inspected for labels, diagram continuity and caption clearance. The evidence wording was shortened to fit its card during review. An independent Studio seek to frame 1,385 reproduced the guard, B's reservation and the scoped witness within a mean RGB difference of 1.91 on a 0–255 scale against the compressed master. The TypeScript workspace passed its type check. [Scene sheet](../../renders/017-stages.png)
+A full-resolution frame from each scene was inspected. The opening proof exposed a file label under the thesis line. The finished cut delays each file name to its spoken cue. Foreground palette checks on the opaque plate and button backgrounds gave a minimum contrast of 5.45:1. Caption bands, reading margins and the title hold were checked against the encoded frames.
+
+A 1080-square browser player ran the complete encoded master at 1×. The player reported five dropped presentation frames on this machine. A separate decode read every encoded frame. All 35 phone-size samples taken at three-second intervals were inspected, including scene dissolves. An independent Studio seek to frame 1,864 reproduced the source-anchor view with a mean absolute RGB difference of 2.19 on a 0–255 scale against the encoded frame.
+
+The source review traced Studio selection through the shared plate to the persistent loom and separate caption band. The 119 warp ends and 28 neutral picks are built once. Each frame evaluates five source regions, four named yarns and one later strand. At most two of the eight reading areas mount during a dissolve. This production works entirely inside the animation workspace.
+
+The TypeScript workspace passed its type check. In the fictional replay, removing the identity guard in memory caused the stale-result observation to fail. Directing cleanup to B instead caused the resource observation to fail. Those checks establish what each of the two evidence marks measures.
 
 ## Glossary
 
-- [Retirement disposition](../../../metamorphosis/ontology/glossary.md#concept-retirement-disposition) names the private caller's requested treatment of route membership.
-- [Semantic cohesion](../../../metamorphosis/ontology/glossary.md#concept-semantic-cohesion) groups responsibilities that share an invariant, lifetime or authority.
-- [Witness](../../../metamorphosis/ontology/glossary.md#term-witness) means an observation with a scoped oracle. Here it distinguishes a refused request from a writer invocation.
+- A [source anchor](../../../metamorphosis/ontology/glossary.md#term-source-anchor) identifies the implementation site associated with a named concept or obligation.
+- A [witness](../../../metamorphosis/ontology/glossary.md#term-witness) records an observation for a stated scenario. Here the two witnesses concern A's late delivery and the ownership of its resources.

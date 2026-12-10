@@ -1,51 +1,56 @@
-# What if code could remember why?
+# The Thread of Meaning
 
-Each numbered section is one visual beat. Each bullet is one naturally spoken cue. The producer measures the trimmed speech before placing any holds. The generated timeline supplies both the on-screen captions and the downloadable subtitles.
+Each bullet is one spoken phrase. The narration producer places the measured clip and its subtitle on the same clock.
 
-## 1. The question
+## 1. The whole
 
-- We can read what software does.
-- But where does it remember why it was built that way?
+- Software is written in parts, but must be understood as a whole.
 
-## 2. Reveal the architecture
+## 2. One idea, many parts
 
-- Imagine giving that knowledge an identity.
-- A responsibility. An authority. A guarantee.
-- Each can be named, linked to code, and examined independently.
+- Consider cancellation.
+- One simple idea: stop a task safely.
+- Yet in a real system, that idea must be realised across a user interface,
+- a controller, a worker, state and cleanup.
 
-## 3. Specify a change
+## 3. The dropped stitch
 
-- Now describe a change in architectural terms:
-- replace an ambiguous Boolean with explicit retirement choices.
-- Preserve the guarantees that protect existing work.
+- Cancellation is a request, not necessarily an immediate stop.
+- What if the old task finishes after a new one starts?
+- Its result must not replace the new task's result.
+- Its cleanup must not release the new task's resources.
 
-## 4. Translate and qualify
+## 4. Reconstructing the whole
 
-- An AI coding agent realises the change in ordinary source code.
-- Tests check the obligations.
-- An obsolete acquisition must never remove its successor's reservation.
+- An engineer learns to recognise these connections, moving between the architecture and the code.
+- An AI agent must do the same.
+- But the relationships it needs are often dispersed through the linear text of files.
 
-## 5. Improve the architecture
+## 5. Name and weave the meaning
 
-- The same approach can guide new features, or improve the organisation of existing ones.
-- Keep what must work together;
-- separate what has no reason to remain together.
+- Semantica gives architectural concepts identities of their own.
+- Cancellation, authority, lifecycle and guarantees can be named, related,
+- and anchored to the code that realises them.
+- The agent can follow the threads of meaning through the implementation.
 
-## 6. Let knowledge accumulate
+## 6. Think architecturally
 
-- Every change can leave behind more than code.
-- It can enrich a versioned knowledge base of concepts, relationships, obligations and evidence.
+- Suppose we now allow a second export to start while the first winds down.
+- The agent can trace the obligations, inspect the actual code,
+- make the necessary changes,
+- and test that late results and cleanup cannot interfere with the new task.
 
-## 7. A language above languages
+## 7. An enduring weave
 
-- Semantica is an experiment in programming against architecture,
-- rather than against a particular implementation language.
+- The implementation may change.
+- The language may change.
+- The architectural knowledge can endure, evolving with the project.
+- To write the right code, we must first understand the whole.
 
 ## 8. End card
 
-- Software that evolves.
-- Engineering knowledge that endures.
+- Semantica. A language for thinking architecturally.
 
 ## Glossary
 
-A [witness](../../../metamorphosis/ontology/glossary.md#term-witness) is an observed test outcome with a stated scope. A [retirement disposition](../../../metamorphosis/ontology/glossary.md#concept-retirement-disposition) names the private caller's requested treatment of route membership.
+A [witness](../../../metamorphosis/ontology/glossary.md#term-witness) is an observation with a stated scope.

@@ -1,127 +1,274 @@
-# Mutable OS / Concepts — Semantica
+# Mutable OS / Concepts · 017
 
-## What if code could remember why?
+# The Thread of Meaning
 
-**Production brief for Astra · 10 December 2026**  
-**Format:** code-driven animated concept explainer; approximately 90 seconds, 1080 × 1080, 30 fps.  
-**Episode:** use the next available Concepts number after inspecting the existing explainer catalogue.  
-**Audience:** curious developers, technical collaborators and viewers unfamiliar with Semantica.  
-**Objective:** make architecture-oriented programming intuitively understandable through one concrete engineering change, then reveal how the project accumulates architectural knowledge.
+**Semantica: a language for thinking architecturally**
 
-The video must be a concept explainer, not a product demo. Use the established Concepts visual identity and production pipeline. Keep Mutable OS attribution in the series header and understated end card; neither the narration nor the central diagrams should depend on familiarity with Mutable, its UI or a particular coding agent. Semantica is the subject, not an application interface.
+**Revised production storyboard for Astra · 10 December 2026**
+**Episode:** 017 — remake of the existing Semantica explainer, not a new episode.
+**Audience:** software engineers, including viewers who have never encountered Mutable OS or Semantica.
+**Format:** code-driven animation using the established Concepts production framework; approximately 100 seconds, 1080 × 1080, 30 fps (retain the existing episode's output conventions if different).
+**Purpose:** explain the problem that motivates Semantica: maintaining a coherent architectural understanding of a software system whose implementation is necessarily distributed. The aim is not better code generation in isolation, but better understanding of the whole system, leading to the right code being written.
 
-## Central visual metaphor
+---
 
-**One changing implementation; an enduring architectural graph.**
+## 1. Remake instructions
 
-Use a persistent lower plane of monospaced code and a lighter upper plane of named semantic objects. The upper plane is not merely a visualisation of the source: it includes intent, independently named obligations, ownership and evidence. Thin connectors bind a concept to its code realisation. When the code changes, the semantic identities remain in place; the anchors travel to their new realisations. New concepts and evidence appear only after the relevant change is introduced and checked.
+This document supersedes the earlier storyboard for episode **017**. Do not allocate 018 or add a second Semantica episode. Inspect the existing Concepts catalogue, episode 017 source, narration and rendering pipeline first. Rework 017 in place using the established project structure, naming, typography, narrator and export workflow. Preserve the previous cut in version history; replace its published/build artifacts only through the normal project workflow. Do not modify other episodes or the Mutable SDK.
 
-Treat this as a single continuous visual argument. Avoid unrelated montage, robot imagery, generic AI imagery, dashboards and screenshots.
+The earlier treatment used Mutable-specific retirement and route-ownership examples. **Discard that narrative.** The new film is a concept explainer with an immediately recognisable, project-independent example: cancellation of a background export task. No Mutable-specific code or product interface is needed.
 
-## Storyboard
+The opening line, title and tagline are fixed:
 
-The timings are editorial targets. Render the narration first and adjust holds and transitions to the actual audio waveform. Use no speed changes that make the narration unnatural.
+> Software is written in parts, but must be understood as a whole.
 
-### 01 · The question (00:00–00:08)
+> The Thread of Meaning
+>
+> Semantica: a language for thinking architecturally
 
-**Narration:** “We can read what software does. But where does it remember why it was built that way?”
+## 2. The intellectual argument
 
-**Visual:** The established Concepts title card dissolves into a few lines of ordinary code on a dark field. The line `claim.release(false)` comes into focus. The surrounding code falls back in contrast. A subtle question mark appears beside `false`.
+Software engineering makes a unified idea executable by decomposing it into collaborating parts. This decomposition is necessary and often desirable. Yet the conceptual relationships between those parts are not always explicit in the linear, hierarchical medium of source files. Engineers learn to move between levels of abstraction, reconstructing the whole from the parts and returning to the parts to make sound changes.
 
-**Screen text:** `What if code could remember why?`  
-**Motion:** Slow push-in; a single amber accent draws attention to the Boolean. Do not suggest that source code is inherently unreadable; the point is that the wider architectural intent is not explicitly addressable here.
+AI coding agents can reason at both levels too, but much of the architectural knowledge they need must repeatedly be recovered from code, tests, documentation and conversation. The challenge is not simply to find a function called `cancel`. It is to understand the relationship among authority, state, lifecycle, temporal ordering and obligations, even when their realisations are distributed across modules.
 
-### 02 · Reveal the architecture (00:08–00:21)
+Semantica proposes a formal, addressable representation of those concepts, their relationships and their obligations, anchored to real implementation sites and qualified by evidence. It can grow alongside the project and guide new changes. The agent can reason about a conceptual whole, traverse its connections into source code, inspect and change the actual implementation, and carry its discoveries back into the model.
 
-**Narration:** “Imagine giving that knowledge an identity. A responsibility. An authority. A guarantee. Each can be named, linked to code, and examined independently.”
+**Integrate meaning without collapsing responsibilities.** The source files remain separate. The architectural connections become visible and usable. Semantica is not a substitute for knowing the code, an automatic proof of conformance, or a replacement for the implementation language.
 
-**Visual:** Lift a translucent semantic plane from the code. Build four typographic nodes, `Acquisition retirement`, `Route ownership`, `Stale release isolation`, and `Current release cleanup`. Link the first to the operation and the others to relevant guard and cleanup sites. The viewer should see why the graph is more than a source map: obligations are named even when they cross functions.
+## 3. The engineering example — cancel an export
 
-**Screen text:** `Responsibility · Authority · Guarantee`  
-**Motion:** An exploded-layer transition, fine connecting strokes, staged reveals in synchrony with narration. Keep at most four active concepts on screen.
+Use one simple, fictional software system throughout. A person starts a background export, cancels it and starts a new export while the earlier worker is winding down. Cancellation is one conceptual operation, realised by several collaborating components.
 
-### 03 · Specify a change (00:21–00:34)
+| Component | Responsibility in the example |
+|---|---|
+| UI | Requests cancellation of a particular task and displays the controller's state. It does not independently declare the worker stopped. |
+| Task controller | Owns task identity, accepts authorised cancellation, records cancellation requested, and controls which generation may publish results. |
+| Worker | Observes a stop signal and cooperatively winds down. It releases resources belonging to its own task. |
+| Result handling | Routes completion through the controller's authority; an old or cancelled task cannot publish as the current task. |
+| Tests | Exercise the relevant interleavings and check the architectural obligations. |
 
-**Narration:** “Now describe a change in architectural terms: replace an ambiguous Boolean with explicit retirement choices. Preserve the guarantees that protect existing work.”
+**The decisive scenario:** export A is running. The controller accepts a cancellation request for A. Export B starts, with a distinct identity. A completes late or delivers a previously queued result. That result must not appear as B's result; A's cleanup must not affect B. The current task remains B. The worker may still be finishing after the cancellation request. Do not suggest cancellation is instantaneous, forcibly kills an arbitrary thread, automatically rolls back committed side effects, or guarantees that every external operation can be stopped.
 
-**Visual:** A compact Semantica fragment unfolds beside the graph. Highlight the value `RetirementDisposition`, its two alternatives, and the preservation references. Dim everything else. The graph resolves the concepts via thin traces toward the code.
+Treat this as a deliberately simplified cooperative-cancellation example, not a comprehensive concurrency design or a real defect in Mutable. For the visual demonstration, use one serialised controller decision boundary for result acceptance and task-state changes. In concurrent environments that boundary needs appropriate synchronisation. Do not show an unsafe check-then-publish race as a correct implementation.
 
-**Screen text:** `Introduce. Amend. Preserve.`  
-**Fragment (abridged from Translation I; label as an extract):**
+The key revelation is that the right change may be outside the obvious `cancel()` function. A search for the word “cancel” need not find the late-result acceptance or resource-cleanup path. Architectural relationships can direct an agent to the relevant sites; it still has to inspect those sites and reason about their actual behaviour.
 
-```xml
-<concept id="RetirementDisposition" kind="value">
-  <alternative id="RetainMembership"/>
-  <alternative id="RemoveMembership"/>
-</concept>
-<preserve refs="assertion:StaleReleaseIsolation
-                assertion:CurrentReleaseCleanup"/>
+## 4. Visual grammar — weaving is the star
+
+Use one continuous woven fabric as the visual argument. Begin with a small, legible weave and progressively reveal its relationship to source code. Use a golden thread for the identity of **Task cancellation**. Introduce only a few additional strands: muted teal for **Authority**, muted lavender for **Lifecycle**, and a restrained pale blue or cream for **Resource ownership**. Neutral warp threads suggest the structural organisation of the implementation. The precise palette should harmonise with the established Concepts aesthetic.
+
+The fabric should be made from actual interlacing paths, not merely a network of straight connecting lines. At crossings, show an over/under relationship with short occlusion masks or a second stroke pass. The same golden strand should be visually traceable from one end of the film to the other. Follow its continuity with a moving highlight, not a large glowing particle cloud.
+
+Each source file is a small, distinct region of the fabric; the highlighted portions of its code are places where a semantic strand is anchored. A strand can cross several files and an individual code site can participate in multiple strands. Different responsibilities should remain spatially distinct. A “dropped stitch” or missed connection is a visual metaphor for architectural meaning that has not been represented or recovered, not necessarily a missing line of executable code. In a woven rather than knitted fabric, depict this as a loose loop or missed interlacing. The repair is a recovered semantic connection, not physically sewing all the modules into one.
+
+**Avoid:** conventional layered-architecture diagram as the dominant motif, robot/brain imagery, generic neural networks, floating walls of code, gratuitous fabric footage, and decorative transitions unrelated to the argument. Weaving must perform explanatory work in every scene. Where code is shown, use short generic pseudocode fragments with large legible text. A formal Semantica extract appears only briefly, after the audience understands what the formalism is for.
+
+## 5. Scene-by-scene storyboard
+
+The timings are editorial targets. Render the narration first and retime the animation to the actual phrase cues. Allow the visual discovery to breathe. A runtime in the region of 95–110 seconds is preferable to accelerating the voice to meet an arbitrary 90-second limit.
+
+### 01 · The whole (00:00–00:09)
+
+**Narration**
+
+> Software is written in parts, but must be understood as a whole.
+
+**Visual:** Open on a finely woven, abstract textile on the established dark Concepts field. A golden thread runs continuously through the weave. The camera draws close to its crossings. Several regions of the fabric resolve into distinct, quiet rectangular source-code panels, but the golden thread remains visible. Let the sentence land before introducing the title.
+
+**On-screen:** the opening sentence, in two lines if needed. Brief series identification: `Mutable OS / Concepts · 017`. The title may be introduced subtly here, but reserve the full title/tagline pairing for the ending.
+
+**Transition:** follow the golden strand into the next scene. No hard cut to an unrelated diagram.
+
+### 02 · One idea, many parts (00:09–00:23)
+
+**Narration**
+
+> Consider cancellation. One simple idea: stop a task safely. Yet in a real system, that idea must be realised across a user interface, a controller, a worker, state and cleanup.
+
+**Visual:** A simple abstract export indicator reads `Exporting…` with a `Cancel` affordance. One gesture creates the conceptual label `Cancellation`. The golden strand unfurls from it, crossing distinct source regions labelled `UI`, `Controller`, `Worker`, `Results` and `Cleanup`. Reveal regions progressively as the voice names them. The worker and cleanup may share a file; do not imply every responsibility requires a separate file.
+
+**Code fragments (illustrative pseudocode, revealed individually):**
+
+```text
+UI           cancel(taskId)
+Controller   requestStop(taskId)
+Worker       checkStopSignal()
+Results      acceptResult(taskId, result)
+Cleanup      release(task.resources)
 ```
 
-Do not imply this extract is a complete executable program or that every preservation condition is shown.
+**On-screen:** `One concept. Many implementation sites.`
 
-### 04 · Translate and qualify (00:34–00:48)
+**Visual proposition:** all these fragments contribute to a single conceptual process, despite their legitimate separation. Do not show this as an unconditional sequence of calls; these are participating sites, some on different branches or at different times.
 
-**Narration:** “An AI coding agent realises the change in ordinary source code. Tests check the obligations. An obsolete acquisition must never remove its successor's reservation.”
+### 03 · The dropped stitch (00:23–00:40)
 
-**Visual:** `claim.release(false)` morphs into `claim.release('RetainMembership')`. The public Boolean-to-disposition mapping remains visible briefly as a separate adapter. Move the camera to an abstract route: acquisition A retires while B takes occupation; an obsolete removal request from A meets the generation guard. B's token remains in place. A new evidence card appears beside `Stale release isolation` only after the test scenario succeeds.
+**Narration**
 
-**Screen text:** `Translate → qualify` then `Stale release isolation`  
-**Motion:** One controlled morph; coral for the rejected obsolete operation; teal for the surviving current reservation. Distinguish an attempted removal from an authorised effect. A passing test supports a scoped obligation; it does not prove every possible execution.
+> Cancellation is a request, not necessarily an immediate stop. What if the old task finishes after a new one starts? Its result must not replace the new task's result. Its cleanup must not release the new task's resources.
 
-### 05 · Improve the architecture (00:48–01:01)
+**Visual:** The weave resolves into a small timeline with two clearly identified strands, `Export A` and `Export B`. A is running; a cancellation request marks it `Winding down`. B starts while A is still winding down. A late result approaches the result-acceptance site; show an amber/coral outline and question mark, not an actual result overwriting B. Another branch of A's strand reaches resource cleanup. The conceptual cancellation thread has a loose loop at the result handler; this is the connection the engineer needs to notice. Keep the code fragments visible behind the timeline.
 
-**Narration:** “The same approach can guide new features, or improve the organisation of existing ones. Keep what must work together; separate what has no reason to remain together.”
+**On-screen, one question at a time:**
 
-**Visual:** Pull back to reveal an acquisition component which also contains observer registration, cancellation and delivery. The three related observation nodes glow as a cluster, then move into a compact private component. A narrow line labelled `eligibility + route ID` remains. The canonical admission point does not move. A small unnecessary feature switch fades out. This abstracts Translation III without requiring viewers to know the Resource Service.
+- `Whose result?`
+- `Whose resources?`
 
-**Screen text:** `Semantic Cohesion` / `Justified Variability`  
-**Motion:** Do not split the code into arbitrary equal boxes. Preserve the shared admission nexus and show why the observation cluster belongs together.
+**Hold:** A and B must remain distinguishable by text as well as colour. Make it obvious that A is old and B is current. The request, actual termination and late result are distinct events. No implication that a cancellation request rolls back work or instantly terminates the worker.
 
-### 06 · Let knowledge accumulate (01:01–01:14)
+### 04 · Reconstructing the whole (00:40–00:53)
 
-**Narration:** “Every change can leave behind more than code. It can enrich a versioned knowledge base of concepts, relationships, obligations and evidence.”
+**Narration**
 
-**Visual:** Three restrained commit pulses travel along the code plane; after each, the semantic graph retains its existing nodes and adds a small number of meaningful ones. Existing links rebind rather than vanish. The evidence cards carry revision markers. A new agent arrives as a neutral cursor, not an avatar, and follows a named concept to the relevant code.
+> An engineer learns to recognise these connections, moving between the architecture and the code. An AI agent must do the same. But the relationships it needs are often dispersed through the linear text of files.
 
-**Screen text:** `Code + architectural knowledge`  
-**Motion:** The accumulated graph should look composed, not like an exploding neural network. Distinguish a requirement node from an evidence card using shape and typography, not colour alone.
+**Visual:** Pull back to five plain code panels. The coloured conceptual strands dim. A restrained cursor represents the agent exploring the repository. Searching `cancel` highlights a few occurrences in UI and controller, but leaves the late-result handler and cleanup fragments unhighlighted. The cursor reads code, follows a call, then pauses at the missing connection. This is not an incompetent agent: the relevant architectural meaning is not exhausted by a lexical match. Show the loom's loose golden loop still waiting to be picked up.
 
-### 07 · A language above languages (01:14–01:24)
+**On-screen:** `Finding code ≠ understanding the system`
 
-**Narration:** “Semantica is an experiment in programming against architecture, rather than against a particular implementation language.”
+**Visual proposition:** ordinary source organisation and lexical search are valuable, but conceptual relations often cross those boundaries. Do not claim that agents cannot infer those relations or that code has no useful structural semantics.
 
-**Visual:** The same two-alternative value node remains fixed while three small code samples change underneath: TypeScript union, Rust enum, C# enum. The upper plane does not move. Label this a portability illustration, not completed experimental evidence. Reveal `SEMANTICA` in the established serif typography.
+### 05 · Name and weave the meaning (00:53–01:12)
 
-**Screen text:** `One architectural intent. Many possible realisations.`  
-**Motion:** Use short cross-fades, with the upper graph persistent. The actual Semantica pilot has targeted TypeScript; the other representations are conceptual illustrations. Do not depict Semantica as a fully automatic or formally verified compiler.
+**Narration**
 
-### 08 · End card (01:24–01:30)
+> Semantica gives architectural concepts identities of their own. Cancellation, authority, lifecycle and guarantees can be named, related, and anchored to the code that realises them. The agent can follow the threads of meaning through the implementation.
 
-**Narration:** “Software that evolves. Engineering knowledge that endures.”
+**Visual:** Pick up the loose golden thread and reweave it through the result handler, worker and cleanup. The other strands become visible as the architectural ideas are named. Use labels attached to the strands, not a screen filled with floating nodes. Show explicit links from a concept to more than one code site. Teal authority strand connects the controller's decision to the result acceptance boundary; lavender lifecycle strand connects request and worker completion; the ownership strand crosses A's own cleanup. Show a small formal declaration emerging directly from the textile, with its identifiers and a matching source annotation highlighted in turn.
 
-**Visual:** Collapse the two planes into a quiet typographic end card. Understated attribution: `Mutable OS / Concepts` and `mutable.ink`. Optional small footer: `Semantica · experimental v0.2`. Hold the card for readability; source links belong in the post description rather than a tiny on-screen URL.
+**Illustrative Semantica-style extract (generic example, not a complete validated revision):**
 
-## Narration and production
+```xml
+<operation id="TaskCancellation" definition="Request safe task retirement."/>
+<relation subject="concept:TaskController"
+          predicate="owns"
+          object="concept:TaskCancellation"/>
+```
 
-- Follow the existing narration skill and voice pipeline. Use the established British-English narrator and consistent mastering; if the inherited voice is `bf_emma` at speed 1.0, keep it. Render the actual narration first, build scene durations from word/phrase cues, and provide an SRT or WebVTT file with accurate punctuation and timing. Target approximately 48 kHz final audio, AAC 192 kbps and −16 LUFS if those match the existing pipeline. Keep music absent or unobtrusive; no sound should compete with speech.
-- Reuse the existing typographic palette, fine borders, muted pastel accents, code styling and transition primitives. Prefer cream/mint text, IBM Plex Mono or inherited mono type, teal for stable meaning, amber for change and coral for a rejected attempt. Maintain contrast and avoid relying on colour alone. Keep minimum safe margins and reserve a separate caption band so captions never obscure code or graph labels.
-- Build the animation in the existing code-driven explainer framework (SVG/Canvas or its established motion library). Scene state must be seekable and deterministic for frame rendering. Use the existing export process; avoid introducing a new video framework, dependency or speculative motion system for this episode.
-- Use a single visual grammar: concept = labelled node, assertion = labelled obligation, source site = anchored code, evidence = revision-marked card. Reuse objects across transitions instead of rebuilding unrelated diagrams. Limit each scene to one visual proposition.
+**Illustrative source anchor:**
 
-## Qualification and acceptance
+```text
+/* <site id="results.accept"
+         contributes="assertion:NoStaleResult"/> */
+acceptResult(taskId, result)
+```
 
-1. Inspect the historical Concepts repository before choosing the episode number, assets, voice and render commands. Preserve its visual conventions unless a demonstrated readability issue requires a small change.
-2. Verify the example against the accepted Git tag `semantica-v0.2`, including the actual public/private retirement mapping and the stale-release test. The line `claim.release(false)` in the earlier implementation occurred in failed-acquisition cleanup; show the corresponding retention mapping, not removal. The XML is an abridged revision extract; title it accordingly.
-3. Review the entire animation at its intended size and playback rate. Check code legibility, caption collision, line/graph continuity, timings, audio peaks, accessible colour contrast and end-card readability. Verify no UI screenshots or product feature rollcall.
-4. Do not claim that Semantica has proved behavioural equivalence, defeated conventional prompting, or been successfully ported to another language. The three accepted translations establish bounded practical feasibility; the controlled reader trial failed at semantic discovery. The narration should present a research direction, not a commercial performance claim.
-5. Deliver the normal project artifacts: scene source, rendered MP4, narration audio, caption file and thumbnail/title card (using the existing naming and directory conventions). Report actual duration, render settings, source links and any departures from the brief. Do not modify the Semantica implementation to produce the video.
+In the actual pilot, `<site>` comments are single-line XML and their placement and formatting are checked by a validator; this film's display wraps the annotation solely for readability. The concept/relationship/anchor fragments are separate glimpses of a fictional catalogue, with declarations omitted. Do not imply that the extract alone constitutes a runnable program.
 
-## Source references for Astra
+**On-screen:** `Concepts · Relationships · Obligations · Code anchors`
 
-- [Frozen Semantica v0.2 catalogue and revision programs](https://github.com/argimenes/mutable-os/tree/semantica-v0.2/metamorphosis/semantica)
-- [Translation I: explicit retirement disposition](https://github.com/argimenes/mutable-os/blob/semantica-v0.2/metamorphosis/semantica/EXPLICIT_RETIREMENT_TRANSLATION.md)
-- [Translation III: semantic cohesion](https://github.com/argimenes/mutable-os/blob/semantica-v0.2/metamorphosis/semantica/RESOURCE_SERVICE_COHESION.md)
-- [Controlled reader trial and its discovery limitation](https://github.com/argimenes/mutable-os/blob/semantica-v0.2/metamorphosis/semantica/SEMANTICA_II_TRIAL_01.md)
+**Visual proposition:** the semantic layer is independently addressable but remains linked to the real source. It is a representation of architectural knowledge, not a claim that a coloured connector proves that code satisfies an invariant.
 
-**The intended intellectual revelation:** Source code need not be the only place a project's meaning lives. An independently addressable architectural layer can survive implementation changes and become a growing resource for the next developer or coding agent.
+### 06 · Think architecturally; act on code (01:12–01:29)
+
+**Narration**
+
+> Suppose we now allow a second export to start while the first winds down. The agent can trace the obligations, inspect the actual code, make the necessary changes, and test that late results and cleanup cannot interfere with the new task.
+
+**Visual:** Introduce the change as a small architectural instruction, not a large code-generation prompt: `Allow a new export during cancellation.` The golden thread leads the cursor to the current-task identity and result acceptance. Highlight an obligation `NoStaleResult` and another `OwnTaskCleanup`. The cursor follows each to its relevant code site. Show a compact illustrative change at the controller's result-acceptance boundary:
+
+```text
+acceptResult(id, result):
+  only if id is current
+      and task is running
+  publish(result)
+```
+
+This is conceptual pseudocode: the condition and publication belong to the same serialised decision boundary, not an independently timed check. Keep `release(task.resources)` visible as a separate responsibility, unchanged if inspection finds it already correct. An agent need not edit every site it examines.
+
+Replay the scenario from scene 03. A's late result is declined at the result-acceptance boundary; B remains current. A's cleanup releases A's resources only. Show two scoped test outcomes: `Late A result rejected` and `B remains unaffected`. A tiny evidence marker appears at each obligation after the illustrative test, rather than a blanket “system verified” stamp. The strands remain interlaced even as the relevant source changes.
+
+**On-screen:** `Resolve → inspect → change → qualify`
+
+**Visual proposition:** understanding the architectural whole guides the engineer/agent toward the right implementation changes and the right tests. Do not suggest that Semantica bypasses code inspection, writes everything deterministically, or has proven all cancellation interleavings safe.
+
+### 07 · An enduring weave (01:29–01:41)
+
+**Narration**
+
+> The implementation may change. The language may change. The architectural knowledge can endure, evolving with the project. To write the right code, we must first understand the whole.
+
+**Visual:** Pull back. A short implementation fragment is refactored or moved to a different code region; the existing thread and assertion identity remain, their anchors relocating with the realisation. Then briefly show the same named architectural concept linked to a different language-shaped source panel. Use restrained labels `TypeScript`, `Rust`, `Python` if appropriate, but no need to show three substantive language listings. This is a portability illustration, not experimental evidence of three translations. Add a new knowledge strand as the next change is understood. The complete fabric now reveals the earlier loose loop recovered, while all implementation regions remain visibly distinct.
+
+**On-screen:** `An evolving architectural knowledge base`
+
+**Visual proposition:** durable meaning and revisable correspondence, not a frozen architecture. The actual project-specific semantic knowledge base changes when the architecture changes. The language-independent engineering vocabulary can be reused.
+
+### 08 · End card (01:41–01:49)
+
+**Narration**
+
+> Semantica. A language for thinking architecturally.
+
+**Visual:** The weave resolves into a calm fabric-like title field. A final trace follows the golden strand from one edge to the other. No triumphant “AI fixed everything” animation. Hold the full title for at least three seconds after the tagline is legible.
+
+**On-screen (exact):**
+
+```text
+MUTABLE OS / CONCEPTS · 017
+
+The Thread of Meaning
+
+Semantica: a language for thinking architecturally
+
+mutable.ink
+```
+
+Optional small `Experimental research · v0.2` footer if consistent with the series. The repository link can appear in the post description rather than an unreadably small URL.
+
+## 6. Continuous narration script
+
+Use this continuous copy as the source for TTS and captions. Punctuation is editorial; do not read the scene labels or code fragments aloud.
+
+Software is written in parts, but must be understood as a whole.
+
+Consider cancellation. One simple idea: stop a task safely. Yet in a real system, that idea must be realised across a user interface, a controller, a worker, state and cleanup.
+
+Cancellation is a request, not necessarily an immediate stop. What if the old task finishes after a new one starts? Its result must not replace the new task's result. Its cleanup must not release the new task's resources.
+
+An engineer learns to recognise these connections, moving between the architecture and the code. An AI agent must do the same. But the relationships it needs are often dispersed through the linear text of files.
+
+Semantica gives architectural concepts identities of their own. Cancellation, authority, lifecycle and guarantees can be named, related, and anchored to the code that realises them. The agent can follow the threads of meaning through the implementation.
+
+Suppose we now allow a second export to start while the first winds down. The agent can trace the obligations, inspect the actual code, make the necessary changes, and test that late results and cleanup cannot interfere with the new task.
+
+The implementation may change. The language may change. The architectural knowledge can endure, evolving with the project. To write the right code, we must first understand the whole.
+
+Semantica. A language for thinking architecturally.
+
+## 7. Production and motion guidance
+
+Reuse the existing episode 017 source and Concepts rendering framework. Follow the existing narration skill/voice pipeline and British-English narrator. If the inherited narrator is `bf_emma` at speed 1.0, retain it. Record/render the narration before finalising scene lengths; maintain natural pauses and phrase emphasis. Match inherited audio mastering and caption/export conventions, rather than inventing new ones. Produce accurate SRT or WebVTT captions in the established separate caption band. No fabric labels or code should sit behind captions.
+
+Build the weave in the existing SVG/Canvas/motion system from persistent strand identities and path segments. Over/under crossings can be rendered with controlled gaps or masks, keeping the identity of each strand independent of its geometry. Animate path length or a small travelling highlight to guide attention; reuse the same strand objects between scenes. Keep motion deterministic and seekable for frame export. Do not introduce a new animation framework merely to implement weaving.
+
+Use readable type, adequate contrast, reserved margins, and a limited number of labels at once. The golden strand represents meaning, not literal execution flow. Use arrows or a separate timeline only where an actual temporal or control-flow relationship is being described. Avoid suggesting that the architectural graph is itself a running program. A viewer who does not read the XML should still understand the entire argument from the narration and the weave.
+
+The image of the loose loop being recovered can echo the poetic idea “What was once lost … has been found.” Do this primarily in motion, not by adding another narrated slogan. The final title and tagline should remain the last words.
+
+## 8. Acceptance and review
+
+1. **Episode identity:** deliver a remake of 017, not 018. Confirm the existing catalogue identifies the revised 017 with the new title and tagline. Preserve the earlier version in history and leave unrelated episodes unchanged.
+2. **Narrative comprehension:** the opening states the problem before introducing Semantica. A developer unfamiliar with Mutable should understand the example, the reason decomposition disperses meaning, the benefit of explicit architectural identities and the necessity of source-code inspection. The film is not a showcase of Mutable's SDK or the historical retirement disposition experiment.
+3. **Technical correctness:** request vs termination, old vs current task identity, authority over result acceptance and per-task cleanup remain distinct. Rejected late results are shown as an obligation tested in the fictional scenario, not an automatically guaranteed consequence of a semantic declaration. The pseudocode is illustrative, not a complete cancellation protocol.
+4. **Visual continuity:** inspect every scene at delivery resolution and at ordinary viewing size. The gold strand must remain identifiable across transitions; weave crossings must read as woven relationships, not an arbitrary tangle. The loose loop is visibly recovered. Files and responsibilities remain separate throughout. Colour is supplementary to labels, not the sole identifier.
+5. **Claims:** Semantica is experimental. Its current pilot translates through an AI coding agent and checks structure plus scoped behavioural evidence. It is not a fully automatic compiler, formal proof of whole-system correctness or demonstrated cross-language superiority. Cross-language examples are prospective. The frozen v0.2 GitHub milestone supports the research context; the export example is fictional and must not be represented as an executed Mutable experiment.
+6. **Deliverables:** updated episode 017 scene source, rendered MP4, narration audio, timed captions, thumbnail/title card and catalogue metadata, using the existing project conventions. Report actual duration, rendering settings, quality checks, and any deviations from this brief. Review the full render for timing, captions, legibility, audio peaks and title hold.
+
+## 9. Reference material for Astra (not required on screen)
+
+- [Semantica experimental v0.2 — frozen catalogue, revision programs and qualification records](https://github.com/argimenes/mutable-os/tree/semantica-v0.2/metamorphosis/semantica)
+- [Translation II — Route admission observation](https://github.com/argimenes/mutable-os/blob/semantica-v0.2/metamorphosis/semantica/ROUTE_ADMISSION_OBSERVATION.md): evidence of the distinction between conceptual event boundaries, delivery, lifetime and persistence.
+- [Translation III — Semantic cohesion](https://github.com/argimenes/mutable-os/blob/semantica-v0.2/metamorphosis/semantica/RESOURCE_SERVICE_COHESION.md): evidence that architectural integration need not mean concentrating independent responsibilities in one module.
+- [Controlled reader trial](https://github.com/argimenes/mutable-os/blob/semantica-v0.2/metamorphosis/semantica/SEMANTICA_II_TRIAL_01.md): negative discovery result; neither enriched reader found distinctive semantic material. Do not imply that the method's comparative benefit has already been established.
+
+## The intended intellectual revelation
+
+**Software is written in parts, but must be understood as a whole.**
+
+The weave is not an additional picture of the software. It is the continuity of its architectural meaning: a language for thinking architecturally while staying connected to the actual code.
+
+## Glossary
+
+A [witness](../../../metamorphosis/ontology/glossary.md#term-witness) is an observation with a stated scope. The two test outcomes in this fictional export scenario illustrate how evidence can qualify an obligation.

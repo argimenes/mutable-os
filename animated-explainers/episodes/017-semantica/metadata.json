@@ -2,15 +2,15 @@
   "id": "017-semantica",
   "number": "017",
   "volume": "IV — From Text to Intelligence",
-  "title": "What if code could remember why?",
-  "subtitle": "Semantica",
+  "title": "The Thread of Meaning",
+  "subtitle": "Semantica: a language for thinking architecturally",
   "width": 1080,
   "height": 1080,
   "fps": 30,
   "glossary": {
-    "retirementDisposition": {
-      "meaning": "The private caller's choice of how retirement treats route membership.",
-      "reference": "../../../metamorphosis/ontology/glossary.md#concept-retirement-disposition"
+    "witness": {
+      "meaning": "A test outcome scoped to the illustrated overlap of exports A and B.",
+      "reference": "../../../metamorphosis/ontology/glossary.md#term-witness"
     }
   }
 }
