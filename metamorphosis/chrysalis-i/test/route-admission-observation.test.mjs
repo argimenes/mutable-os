@@ -109,9 +109,11 @@ test('service Save finalises once for independent registrations and never replay
 test('publication retries refused admission and delivers canonical membership despite Workspace save failure', async () => {
   const f = await openFixture(),
     c = await f.open();
-  const seen = [];
+  const seen = [],
+    delivered = Promise.withResolvers();
   c.onRouteAdmitted((route) => {
     seen.push(route);
+    delivered.resolve();
   });
   await c.lease.save();
   assert.deepEqual([c.route, seen.length], [undefined, 0]);
@@ -138,6 +140,7 @@ test('publication retries refused admission and delivers canonical membership de
     /persistence refused/,
   );
   assert.ok(captured);
+  await delivered.promise;
   assert.deepEqual(seen, [c.route]);
   c.release(true);
   await f.host.shutdown();
@@ -190,7 +193,11 @@ test('throws, rejection and callback reentry isolate siblings and preserve Save'
     c = await f.open();
   const seen = [],
     faults = [];
-  t.mock.method(console, 'error', (_label, error) => faults.push(error.message));
+  const reported = Promise.withResolvers();
+  t.mock.method(console, 'error', (_label, error) => {
+    faults.push(error.message);
+    if (faults.length === 2) reported.resolve();
+  });
   c.onRouteAdmitted(() => {
     throw Error('sync observer');
   });
@@ -206,7 +213,7 @@ test('throws, rejection and callback reentry isolate siblings and preserve Save'
   c.onRouteAdmitted(() => c.release(true));
   c.onRouteAdmitted(() => seen.push('retired'));
   await f.services.save(c);
-  await Promise.resolve();
+  await reported.promise;
   assert.deepEqual(seen, [c.route]);
   assert.deepEqual(faults.sort(), ['async observer', 'sync observer']);
   assert.ok(f.cabinet.workspace.getResourceRoute(c.route));
@@ -270,8 +277,13 @@ test('observation starts at live delivery when the same Cabinet was reactivated 
   f.services.use(f.cabinet);
   const c = await opening,
     seen = [];
-  c.onRouteAdmitted((route) => seen.push(route));
+  const delivered = Promise.withResolvers();
+  c.onRouteAdmitted((route) => {
+    seen.push(route);
+    delivered.resolve();
+  });
   await f.services.save(c);
+  await delivered.promise;
   assert.deepEqual(seen, [c.route]);
   c.release(true);
   await f.host.shutdown();
