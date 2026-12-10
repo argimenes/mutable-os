@@ -3,6 +3,7 @@
  * are independent of client presentation. Only explicit Save captures authored bytes.
  *
  * Glossary
+ * [Continuous Cabinet activation](../../ontology/glossary.md#concept-continuous-cabinet-activation) — uninterrupted selection interval used for observation eligibility.
  * [Lifetime-scoped observation](../../ontology/glossary.md#concept-lifetime-scoped-observation) — independently revocable entry to an observer during one client lifetime.
  * [Retirement disposition](../../ontology/glossary.md#concept-retirement-disposition) — private membership intent for one release.
  * [Cabinet](../../ontology/glossary.md#concept-cabinet) — ordinary directory with a verified system marker.
@@ -25,63 +26,29 @@ import type {
 import { createRouteOwnership } from './route-ownership.mts';
 import { createWorkingImages } from './working-images.mts';
 import { createCabinetPersistence } from './cabinet-persistence.mts';
+import { createAdmissionObservations } from './admission-observation.mts';
 export type * from './resource-contracts.mts';
-type AdmissionObserver = Parameters<NonNullable<ResourceClient['onRouteAdmitted']>>[0];
-// Each map belongs to one client. Duplicate functions receive distinct registration identities.
-type AdmissionRegistrations = Map<symbol, AdmissionObserver>;
-const cancelInertRegistration = () => {};
-
-/** Register one callback and return a revoker independent of the callback and client.
- * The activation indexes only nonempty maps so withdrawal can clear queued callbacks
- * immediately, including when the same prepared Cabinet is later reactivated. */
-function registerAdmissionObserver(
-  registrations: AdmissionRegistrations,
-  activation: Set<AdmissionRegistrations>,
-  observer: AdmissionObserver,
-) {
-  const token = Symbol();
-  registrations.set(token, observer);
-  activation.add(registrations);
-  return cancelAdmissionRegistration.bind(undefined, registrations, activation, token);
-}
-
-/** Drop this registration alone and release an empty client map from the activation index. */
-function cancelAdmissionRegistration(
-  registrations: AdmissionRegistrations,
-  activation: Set<AdmissionRegistrations>,
-  token: symbol,
-) {
-  registrations.delete(token);
-  if (!registrations.size) activation.delete(registrations);
-}
-
 /** Return Cabinet, publication and resource-session capabilities for any registered participant. */
 export function createResourceService(
   transport: CabinetTransport,
   media: ResourceService['media'],
-  features: {
-    /** Expose lifetime-scoped admission observation on newly issued clients. */ routeAdmissionObservation?: boolean;
-  } = {},
 ): ResourceService {
-  const observeAdmission = features.routeAdmissionObservation ?? true;
-  // Identity is one uninterrupted Cabinet activation, including re-selection after withdrawal.
-  let admissionActivation = new Set<AdmissionRegistrations>();
-  /** Invalidate every registration of the withdrawn activation before another Cabinet is visible. */
-  function endAdmissionActivation() {
-    for (const registrations of admissionActivation) registrations.clear();
-    admissionActivation.clear();
-    admissionActivation = new Set();
-  }
+  const observations = createAdmissionObservations();
   const clients = new Set<ResourceClient>(),
     clientDrafts = new WeakMap<ResourceClient, Draft>();
   // New filename bindings have no canonical Workspace reference until the writer acknowledges its first Save.
   const pendingRoutes = new Map<ResourceClient, () => void>();
   const ownership = createRouteOwnership(),
     working = createWorkingImages(transport, media);
-  const cabinets = createCabinetPersistence(transport, media, () => {
-    /* <site id="resources.admit-pending" contributes="assertion:FirstSaveAdmission"/> */
-    for (const ensure of pendingRoutes.values()) ensure();
-  });
+  const cabinets = createCabinetPersistence(
+    transport,
+    media,
+    () => {
+      /* <site id="resources.admit-pending" contributes="assertion:FirstSaveAdmission"/> */
+      for (const ensure of pendingRoutes.values()) ensure();
+    },
+    observations.clearWithdrawnObservations,
+  );
   // Current accepted Save and Adoption operations. Reads, mounts and background queries do not change this count.
   let operations = 0;
   async function resolveModel(
@@ -105,7 +72,7 @@ export function createResourceService(
   }
   /** Allocate a leased resource session for the supplied provider. The caller owns presentation
    * and decides when to release the live client; route retention is independent of mount lifetime. */
-  /* <site id="resources.acquire" implements="concept:AcquireClient" contributes="concept:ResourceAcquisition assertion:HeadlessNoManufacturedWindow"/> */
+  /* <site id="resources.acquire" implements="concept:AcquireClient concept:ResourceAcquisitionOrchestration" contributes="concept:ResourceAcquisition assertion:HeadlessNoManufacturedWindow"/> */
   async function acquire({
     grant,
     request,
@@ -153,63 +120,30 @@ export function createResourceService(
       const retireWithOwner = () => client.release(signal.reason !== 'close');
       // Acquisition has completed its existing Cabinet checks. Observation begins with live
       // delivery, even if the same prepared Cabinet was withdrawn and reused during I/O.
-      const activation = admissionActivation;
-      let registrations: AdmissionRegistrations | undefined;
-      /** Release callback references on retirement or delivery completion. */
-      function clearAdmissionObservers() {
-        if (!registrations) return;
-        registrations.clear();
-        activation.delete(registrations);
-      }
-      /** Check the exact service-issued client, grant, lease and uninterrupted Cabinet activation
-       * before each external callback. Release during one callback retires later observers. */
-      function canObserveAdmission() {
-        return (
+      const interval = cabinets.observationInterval;
+      const observation = observations.createClientObservation(
+        () =>
           clients.has(client) &&
           !signal.aborted &&
           !lease.closed &&
           cabinets.current === cabinet &&
-          activation === admissionActivation
-        );
-      }
-      /** Register only within this live client's observation lifetime. Initial routes never replay
-       * and session-only drafts can never enter the deferred native admission path. */
-      /* <site id="resources.observe-admission" implements="concept:ObserveRouteAdmission" contributes="assertion:AdmissionSubscriptionLifetime"/> */
-      function onRouteAdmitted(observer: AdmissionObserver) {
-        if (!canObserveAdmission()) throw Error('Resource client expired');
-        if (claim.id || draft) return cancelInertRegistration;
-        registrations ??= new Map();
-        return registerAdmissionObserver(registrations, activation, observer);
-      }
+          cabinets.observationInterval === interval,
+      );
       /** Both Save and explicit publication finish deferred admission here. A failed commit
        * keeps subscriptions available for an ordinary retry. Once the route exists, new
-       * registrations are inert, so this map contains exactly the still-eligible cohort. */
+       * registrations are inert. Only the completed transition reaches deferred dispatch. */
       /* <site id="resources.pending-first-save" implements="concept:RouteAdmissionDelivery" contributes="assertion:FirstSaveAdmission assertion:AdmissionEventBoundary"/> */
       function admitStoredClientRoute() {
         if (!lease.stored) return;
         claim.commit(lease);
         pendingRoutes.delete(client);
         const route = claim.id;
-        const cohort = registrations;
-        if (!route || !cohort?.size) return;
-        /* <site id="resources.admission-delivery" contributes="concept:RouteAdmissionDelivery assertion:AdmissionDeliveryIsolation"/> */
-        queueMicrotask(() => {
-          for (const [token, notify] of cohort) {
-            if (!canObserveAdmission()) break;
-            cohort.delete(token);
-            try {
-              Promise.resolve(notify(route)).catch((error) =>
-                console.error('Route admission observer failed', error),
-              );
-            } catch (error) {
-              console.error('Route admission observer failed', error);
-            }
-          }
-          clearAdmissionObservers();
-        });
+        if (route) observation.scheduleAdmission(route);
       }
       const client: ResourceClient = {
-        ...(observeAdmission ? { onRouteAdmitted } : {}),
+        onRouteAdmitted(observer) {
+          return observation.subscribe(observer, !draft && !claim.id);
+        },
         owner,
         session,
         lease,
@@ -223,7 +157,7 @@ export function createResourceService(
         /* <site id="resources.release-client" implements="concept:ClientRelease"/> */
         release(keepRoute = false) {
           if (!clients.delete(client)) return;
-          clearAdmissionObservers();
+          observation.clearRegistrations();
           signal.removeEventListener('abort', retireWithOwner);
           clientDrafts.delete(client);
           pendingRoutes.delete(client);
@@ -368,10 +302,7 @@ export function createResourceService(
     save,
     adopt,
     prepare: cabinets.prepare,
-    release(prepared) {
-      if (prepared && prepared === cabinets.current) endAdmissionActivation();
-      return cabinets.release(prepared);
-    },
+    release: cabinets.release,
     saveArrangement: cabinets.saveArrangement,
     get current() {
       return cabinets.current;
@@ -379,10 +310,7 @@ export function createResourceService(
     get busy() {
       return operations > 0;
     },
-    use(prepared) {
-      if (prepared !== cabinets.current) endAdmissionActivation();
-      cabinets.use(prepared);
-    },
+    use: cabinets.use,
     list,
   };
 }

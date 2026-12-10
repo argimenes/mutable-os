@@ -66,4 +66,17 @@
     <policy replay="none" delivery="deferred" cardinality="once per eligible subscription" />
   </contract>
   <operation id="RouteAdmissionDelivery" definition="Finish existing deferred admission for this live client and schedule eligible observations after the synchronous turn, independently of persistence." />
+  <principle id="SemanticCohesion" definition="Concentrate responsibilities where shared authority, invariants, lifecycle or necessary coordination justify concentration; separate independent responsibilities when that reduces incidental coupling without compromising coherence.">
+    <requires>Judge placement by semantic and implementation dependencies, not line counts, names, or the number of concerns mentioned.</requires>
+  </principle>
+  <principle id="JustifiedVariability" definition="Every supported behavioural variation has an explicit architectural or product requirement. Temporary variation has an identified retirement condition.">
+    <requires>Distinguish optional capabilities of different providers from a single provider's configurable operating modes. Test convenience alone does not justify a permanent operating mode.</requires>
+  </principle>
+  <responsibility id="ResourceAcquisitionOrchestration" definition="Coordinate authorised acquisition, session opening, live delivery and the cleanup handoff through the existing authorities." />
+  <responsibility id="AdmissionObservationMechanics" definition="Manage independent observer registrations, eligibility, cancellation, retirement and deferred delivery for route admission, without deciding or mutating canonical membership." />
+  <identity id="ContinuousCabinetActivation" definition="One uninterrupted activation interval of the selected Cabinet. A withdrawal followed by reactivation is a different interval even if the same prepared Cabinet object is reused.">
+    <scope>Observation eligibility in this revision; other uses require separately reviewed contracts.</scope>
+    <note>Do not silently reinterpret the prepared-object identity used by existing route reservation or admission logic.</note>
+  </identity>
+  <state id="AdmissionObserverRegistrations" definition="Per-client independently revocable registrations and the index of nonempty client maps that must be cleared at withdrawal. This state grants neither selection nor admission authority." />
 </entities>

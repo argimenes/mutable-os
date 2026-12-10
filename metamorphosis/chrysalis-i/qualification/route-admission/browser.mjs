@@ -61,6 +61,11 @@ try {
     [result.draftStatus, result.initialAssigned],
     ['Session only', 'Route assigned'],
   );
+  assert.equal(typeof result.legacy.savedRoute, 'string');
+  assert.deepEqual(
+    [result.legacy.label, result.legacy.labelAfterSave, result.legacy.membershipBadges],
+    [null, null, 0],
+  );
   assert.deepEqual(faults, []);
   console.log(JSON.stringify({ browser: browser.version(), ...result, faults }, null, 2));
 } finally {

@@ -11,7 +11,7 @@ import { mediaServices } from '@metamorphosis/chrysalis-i1/media';
 
 /** Issue native clients to an admitted headless Application. Count physical storage
  * requests independently of observer invocations and grant the driver failure injection. */
-async function openFixture(features) {
+async function openFixture() {
   const disk = memoryStorage(),
     system = memoryStorage();
   let io = 0;
@@ -38,7 +38,6 @@ async function openFixture(features) {
       },
     },
     mediaServices(),
-    features,
   );
   const host = createApplicationHost();
   let grant;
@@ -147,7 +146,14 @@ test('publication retries refused admission and delivers canonical membership de
   await f.host.shutdown();
 });
 
-for (const boundary of ['cancel', 'release', 'owner', 'lease', 'withdraw-reactivate']) {
+for (const boundary of [
+  'cancel',
+  'release',
+  'owner',
+  'lease',
+  'withdraw-reactivate',
+  'release-reactivate',
+]) {
   test('queued delivery respects ' + boundary, async (t) => {
     const f = await openFixture(),
       c = await f.open(),
@@ -168,6 +174,10 @@ for (const boundary of ['cancel', 'release', 'owner', 'lease', 'withdraw-reactiv
       if (boundary === 'release') c.release(true);
       if (boundary === 'owner') closing = f.host.shutdown();
       if (boundary === 'lease') c.lease.close();
+      if (boundary === 'release-reactivate') {
+        closing = f.services.release(f.cabinet);
+        f.services.use(f.cabinet);
+      }
       if (boundary === 'withdraw-reactivate') {
         f.services.use(undefined);
         f.services.use(f.cabinet);
@@ -261,10 +271,10 @@ for (const population of [1, 32])
     },
   );
 
-test('feature-disabled structural client preserves ordinary admission', async () => {
-  const f = await openFixture({ routeAdmissionObservation: false }),
+test('native clients always expose observation alongside ordinary admission', async () => {
+  const f = await openFixture(),
     c = await f.open();
-  assert.equal(c.onRouteAdmitted, undefined);
+  assert.equal(typeof c.onRouteAdmitted, 'function');
   await f.services.save(c);
   assert.ok(c.route);
   c.release();
@@ -313,13 +323,68 @@ test('the real Workspace writer refuses its own filename without admitting or no
   const f = await openFixture();
   const client = await f.open({ key: 'workspace.json', create: true });
   const seen = [];
-  client.onRouteAdmitted(route => seen.push(route));
+  client.onRouteAdmitted((route) => seen.push(route));
   await client.lease.save();
   assert.ok(client.lease.stored);
   await assert.rejects(f.services.saveArrangement(f.host.snapshot), /acknowledged native binding/);
   assert.equal(client.route, undefined);
   assert.deepEqual(f.cabinet.workspace.routes, []);
   assert.deepEqual(seen, []);
+  client.release(true);
+  await f.host.shutdown();
+});
+
+test('reselecting the current Cabinet or releasing a provisional Cabinet preserves the interval', async () => {
+  const f = await openFixture(),
+    client = await f.open();
+  const delivered = Promise.withResolvers();
+  client.onRouteAdmitted((route) => delivered.resolve(route));
+  f.services.use(f.cabinet);
+  const provisional = await f.services.prepare('fixture', 'open');
+  await f.services.release(provisional);
+  await f.services.save(client);
+  assert.equal(await delivered.promise, client.route);
+  client.release(true);
+  await f.host.shutdown();
+});
+
+test('a still-live old client cannot enrol after same-object reactivation', async () => {
+  const f = await openFixture(),
+    old = await f.open(),
+    seen = [];
+  old.onRouteAdmitted((route) => seen.push(route));
+  f.services.use(undefined);
+  f.services.use(f.cabinet);
+  assert.equal(f.services.isClient(old), true);
+  assert.equal(old.lease.closed, false);
+  assert.throws(() => old.onRouteAdmitted(() => {}), /expired/);
+  const fresh = await f.open({ key: 'fresh.ink', create: true });
+  const delivered = Promise.withResolvers();
+  fresh.onRouteAdmitted((route) => delivered.resolve(route));
+  await f.services.save(fresh);
+  assert.equal(await delivered.promise, fresh.route);
+  assert.deepEqual(seen, []);
+  old.release(true);
+  fresh.release(true);
+  await f.host.shutdown();
+});
+
+test('initial stored admission can withdraw its Cabinet before observation captures the delivery interval', async () => {
+  const f = await openFixture(),
+    seed = await f.open();
+  await f.services.save(seed);
+  seed.release(true);
+  const writer = f.cabinet.workspace,
+    add = writer.addResourceRoute.bind(writer);
+  writer.addResourceRoute = (...args) => {
+    const id = add(...args);
+    f.services.use(undefined);
+    return id;
+  };
+  const client = await f.open({ key: 'new.ink' });
+  assert.ok(client.route);
+  assert.equal(f.services.isClient(client), true);
+  assert.throws(() => client.onRouteAdmitted(() => {}), /expired/);
   client.release(true);
   await f.host.shutdown();
 });

@@ -3,6 +3,7 @@
  * are independent of client presentation. Only explicit Save captures authored bytes.
  *
  * Glossary
+ * [Continuous Cabinet activation](../../ontology/glossary.md#concept-continuous-cabinet-activation) — uninterrupted selection interval used for observation eligibility.
  * [Cabinet](../../ontology/glossary.md#concept-cabinet) — ordinary directory with a verified system marker.
  * [Lease](../../ontology/glossary.md#term-lease) — one client's revocable access to a resident writer.
  */
@@ -16,11 +17,22 @@ export function createCabinetPersistence(
   transport: CabinetTransport,
   media: ResourceService['media'],
   admitStoredRoutes: () => void,
+  withdrawObservations: () => void,
 ) {
-  let current: PreparedCabinet | undefined;
+  // This private record is the sole selection. Its identity lasts from one actual
+  // selection change to the next, including an interval with no Cabinet selected.
+  let selection: { readonly cabinet?: PreparedCabinet } = {};
+  /** Install a different selection and retire the previous interval's observations in
+   * one synchronous turn. Reusing the active object without withdrawal keeps its interval. */
+  /* <site id="persistence.select-cabinet" represents="concept:ContinuousCabinetActivation" contributes="assertion:ContinuousActivationIsolation"/> */
+  function selectCabinet(next?: PreparedCabinet) {
+    if (selection.cabinet === next) return;
+    selection = { cabinet: next };
+    withdrawObservations();
+  }
   function root() {
-    if (!current) throw Error('Open a Cabinet first');
-    return current;
+    if (!selection.cabinet) throw Error('Open a Cabinet first');
+    return selection.cabinet;
   }
   /** Verify a new root and read both system generations before closing the previous one. */
   async function prepare(
@@ -65,14 +77,14 @@ export function createCabinetPersistence(
   }
   async function release(prepared?: PreparedCabinet) {
     if (!prepared) return;
-    if (current === prepared) current = undefined;
+    if (selection.cabinet === prepared) selectCabinet(undefined);
     await transport.call('release-root', { root: prepared.id });
   }
   /** Save the canonical Workspace first. Recovery enumerates all valid routes, including
    * ones absent from a previous arrangement if the second conditional write failed. */
   /* <site id="persistence.publish" implements="concept:ArrangementPublication"/> */
   function saveArrangement(capture: Parameters<ResourceService['saveArrangement']>[0]) {
-    const cabinet = current;
+    const cabinet = selection.cabinet;
     if (!cabinet) return Promise.resolve();
     const task = cabinet.queue.then(async () => {
       // An independent actor may save its lease directly. Admit only acknowledged
@@ -96,10 +108,12 @@ export function createCabinetPersistence(
     release,
     saveArrangement,
     get current() {
-      return current;
+      return selection.cabinet;
     },
-    use(next?: PreparedCabinet) {
-      current = next;
+    /** Borrow identity for comparison only. The participant SDK never receives this record. */
+    get observationInterval(): object {
+      return selection;
     },
+    use: selectCabinet,
   };
 }

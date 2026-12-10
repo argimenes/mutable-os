@@ -95,6 +95,20 @@
   <relation subject="concept:RouteAdmitted" predicate="uses" object="concept:CanonicalRoute" />
   <relation subject="concept:Flint" predicate="consumes" object="concept:ObserveRouteAdmission" />
   <relation subject="anchor:resources.pending-first-save" predicate="calls" object="anchor:resources.admission-delivery" />
+  <relation subject="concept:ResourceService" predicate="bears" object="concept:ResourceAcquisitionOrchestration" />
+  <relation subject="concept:ResourceService" predicate="bears" object="concept:AdmissionObservationMechanics" />
+  <relation subject="concept:ResourceAcquisitionOrchestration" predicate="realises" object="concept:ResourceAcquisition" />
+  <relation subject="concept:AdmissionObservationMechanics" predicate="realises" object="concept:ObserveRouteAdmission" />
+  <relation subject="concept:SemanticCohesion" predicate="governs" object="concept:AdmissionObservationMechanics" />
+  <relation subject="concept:SemanticCohesion" predicate="governs" object="concept:ResourceAcquisitionOrchestration" />
+  <relation subject="concept:JustifiedVariability" predicate="governs" object="concept:ObserveRouteAdmission" />
+  <relation subject="concept:AdmissionObservationMechanics" predicate="owns" object="concept:AdmissionObserverRegistrations" />
+  <relation subject="concept:AdmissionObservationMechanics" predicate="boundedBy" object="concept:ResourceClientLifecycle" />
+  <relation subject="concept:ResourceAcquisitionOrchestration" predicate="uses" object="concept:AcquisitionLifecycleHandoff" />
+  <relation subject="concept:ResourceAcquisitionOrchestration" predicate="uses" object="concept:ResourceAdmission" />
+  <relation subject="concept:CabinetPersistence" predicate="owns" object="concept:ContinuousCabinetActivation" />
+  <relation subject="concept:ContinuousCabinetActivation" predicate="distinctFrom" object="concept:CabinetActivation" />
+  <relation subject="concept:AdmissionObservationMechanics" predicate="uses" object="concept:ContinuousCabinetActivation" />
   <coverage status="partial">
     <unrepresented target="concept:GrantVerifier" role="provider" locator="chrysalis-i/desktop/host.mts:86">Host authentication is traced by Astra but has no inline site in this bounded slice.</unrepresented>
     <unrepresented target="concept:HostAbandonment" role="trusted approval and retirement" locator="chrysalis-i/desktop/host.mts:439">Not all host close paths annotated; preserve the admitted host authority.</unrepresented>

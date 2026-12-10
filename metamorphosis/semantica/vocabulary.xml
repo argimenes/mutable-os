@@ -16,6 +16,7 @@
     <kind name="transition">A change between relevant states.</kind>
     <kind name="invariant">Family of conditions that must hold, subject to independently scoped assertions.</kind>
     <kind name="cadence">Temporal organisation of a particular unit of computational work.</kind>
+    <kind name="responsibility">An independently addressable obligation-bearing role. A participant bears it and one or more sites may realise it.</kind>
   </conceptKinds>
   <siteRoles>
     <role name="implements" targets="concept">Declares a primary implementation of a concept.</role>
@@ -42,6 +43,9 @@
     <predicate name="conforms" inverse="specialisedBy" subjects="concept" objects="concept">A concrete contract must satisfy the reusable contract while binding its policies.</predicate>
     <predicate name="boundedBy" inverse="bounds" subjects="concept" objects="concept">Eligibility of this capability ends with the named lifetime.</predicate>
     <predicate name="exposes" inverse="exposedBy" subjects="concept" objects="concept">Public handle makes this capability available without granting its implementation authority.</predicate>
+    <predicate name="bears" inverse="borneBy" subjects="concept" objects="concept">Assigns an obligation-bearing responsibility to its participant. No transfer of adjacent authorities.</predicate>
+    <predicate name="realises" inverse="realisedBy" subjects="concept" objects="concept">The responsibility fulfils the referenced architectural operation or contract.</predicate>
+    <predicate name="distinctFrom" inverse="distinctFrom" subjects="concept" objects="concept">Symmetric distinction of identity domains. Record one canonical direction.</predicate>
   </predicates>
   <assertionSemantics modalities="requirement observation question">Each assertion has a stable ID, concerns, bearer, origin, scope, when, outcome or question, and optional before/exception/note. Scope and conditions are controlled prose, not executable predicates. A before edge means within the same scoped occurrence, on a path where both events occur; it does not require both events on every exit. A question is unresolved until adjudicated.</assertionSemantics>
   <identitySemantics>Use typed references concept:ID, anchor:ID, assertion:ID and evidence:ID. IDs are unique in their kind, stable across equivalent moves/renames. Record splits/merges explicitly. A site describes an implementation node, not the conceptual type. A semantic change can invalidate evidence without changing an ID.</identitySemantics>

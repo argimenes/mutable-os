@@ -58,14 +58,28 @@ export async function runJourney() {
   // Borrow the public Flint clients solely to exercise background direct lease Save.
   let refuseContext = false,
     partialDisposals = 0;
+  const legacyClients = new WeakMap();
   const flintPorts = {
     ...resources.participants,
     get current() {
       return resources.participants.current;
     },
+    save(client) {
+      // The fixture provider resolves its own public handle before calling the native authority.
+      return resources.participants.save(legacyClients.get(client) ?? client);
+    },
     async acquire(request) {
       const c = await resources.participants.acquire(request);
       files.set(c.key, c);
+      if (c.key === 'legacy.ink') {
+        // Model an older structural provider at the public boundary. Copy descriptors
+        // so the live route getter and the original lease/release contract still work.
+        const members = Object.getOwnPropertyDescriptors(c);
+        delete members.onRouteAdmitted;
+        const legacy = Object.freeze(Object.defineProperties({}, members));
+        legacyClients.set(legacy, c);
+        return legacy;
+      }
       if (!refuseContext) return c;
       // Count disposal through the public capability when later tab construction fails.
       return Object.create(c, {
@@ -181,9 +195,19 @@ export async function runJourney() {
   const draftStatus = status(current());
   await host.open({ kind: 'document', value: { key: 'first.ink' } });
   const initialAssigned = status(current());
+  await host.open({ kind: 'document', value: { key: 'legacy.ink', create: true } });
+  const oldProviderTab = current();
+  const legacy = {
+    label: status(oldProviderTab),
+    membershipBadges: oldProviderTab.querySelectorAll('.route-membership').length,
+  };
+  await host.execute('resource.save', flint);
+  legacy.savedRoute = files.get('legacy.ink').route;
+  legacy.labelAfterSave = status(oldProviderTab);
   return {
     headless,
     headlessPanes,
+    legacy,
     windowBlocks,
     before,
     pendingAfterSave,

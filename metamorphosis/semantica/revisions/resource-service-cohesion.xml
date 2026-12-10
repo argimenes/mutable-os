@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<revision id="ResourceServiceCohesion" language="Semantica"
+          version="0.2-experimental" intent="architectural-refactor"
+          baseline="38951405f41cc4abd8239d8d500491f7d232f544"
+          baselineBranch="semantica/route-admission-observation">
+  <!-- The branch tip includes later qualification records. Start there if the
+       Chrysalis package matches the pinned baseline; retain the historical evidence. -->
+  <introduce>
+    <concept id="SemanticCohesion" kind="principle">
+      <definition>Concentrate responsibilities where shared authority, invariants, lifecycle or necessary coordination justify concentration; separate independent responsibilities when that reduces incidental coupling without compromising coherence.</definition>
+      <requires>Judge placement by semantic and implementation dependencies, not line counts, names, or the number of concerns mentioned.</requires>
+    </concept>
+    <concept id="JustifiedVariability" kind="principle">
+      <definition>Every supported behavioural variation has an explicit architectural or product requirement. Temporary variation has an identified retirement condition.</definition>
+      <requires>Distinguish optional capabilities of different providers from a single provider's configurable operating modes. Test convenience alone does not justify a permanent operating mode.</requires>
+    </concept>
+    <kind name="responsibility">
+      <definition>An independently addressable obligation-bearing role, distinct from its bearer, the concerns it serves, and its implementation container. One participant may bear several responsibilities; one responsibility may have several implementation sites.</definition>
+      <note>Introduce only the minimal vocabulary needed to bind responsibility, bearer and realisation. Do not require a responsibility to be a class, service or module.</note>
+    </kind>
+    <concept id="ResourceAcquisitionOrchestration" kind="responsibility" bearer="concept:ResourceService">
+      <definition>Coordinate authorised acquisition, session opening, live delivery and the cleanup handoff through the existing authorities.</definition>
+      <realises ref="concept:ResourceAcquisition"/>
+    </concept>
+    <concept id="AdmissionObservationMechanics" kind="responsibility" bearer="concept:ResourceService">
+      <definition>Manage independent observer registrations, eligibility, cancellation, retirement and deferred delivery for route admission, without deciding or mutating canonical membership.</definition>
+      <realises ref="concept:ObserveRouteAdmission"/>
+    </concept>
+    <concept id="ContinuousCabinetActivation" kind="identity">
+      <definition>One uninterrupted activation interval of the selected Cabinet. A withdrawal followed by reactivation is a different interval even if the same prepared Cabinet object is reused.</definition>
+      <scope>Observation eligibility in this revision; other uses require separately reviewed contracts.</scope>
+      <distinctFrom ref="concept:CabinetActivation"/>
+      <note>Do not silently reinterpret the prepared-object identity used by existing route reservation or admission logic.</note>
+    </concept>
+  </introduce>
+
+  <assertion id="CohesiveResponsibilityPlacement" concerns="concept:SemanticCohesion" bearer="concept:ResourceService" modality="requirement">
+    <scope>Resource acquisition and admission observation, including their cooperating lifecycle and persistence boundaries.</scope>
+    <when>A responsibility is introduced, relocated or concentrated in an implementation unit within this slice.</when>
+    <ensures>Identify the bearer, state owner, decision sites, dependencies and guarantees of each significant responsibility. Explain why responsibilities must be colocated or can be separated.</ensures>
+    <ensures>Keep necessary coordination at the natural nexus. Do not duplicate authority, state or enforcement, split a required synchronous invariant, or replace lexical complexity with cross-module incidental coupling.</ensures>
+    <note>Architectural review obligation, not a decidable proof of optimal decomposition. Metrics and graph clusters are investigation signals, not acceptance thresholds.</note>
+  </assertion>
+  <assertion id="JustifiedObservationVariability" concerns="concept:JustifiedVariability concept:ObserveRouteAdmission" bearer="concept:ResourceService" modality="requirement">
+    <scope>The native ResourceService and the public structural ResourceClient contract.</scope>
+    <when>The service is constructed or issues a client.</when>
+    <ensures>Native clients expose the accepted observation contract without a runtime enable/disable option. Preserve optional SDK-member compatibility for independent older structural providers.</ensures>
+    <ensures>Do not replace the removed switch with a hidden flag, environment check, test-only production branch or alternative admission mechanism.</ensures>
+  </assertion>
+  <assertion id="ObservationMechanicsBoundary" concerns="concept:AdmissionObservationMechanics concept:SemanticCohesion" bearer="concept:ResourceService" modality="requirement">
+    <scope>Private organisation of admission observation and its integration with the canonical admission nexus.</scope>
+    <when>Observation mechanics are factored or invoked.</when>
+    <ensures>Observation mechanics own only their registration and delivery state. They cannot authenticate grants, admit or remove routes, mutate Workspace membership, persist resources, mount presentations or select context.</ensures>
+    <ensures>The existing shared admission path completes commit and pending-entry removal before scheduling delivery. It retains responsibility for the admission decision. A narrow private interface conveys the necessary event, eligibility and retirement information.</ensures>
+    <ensures>Cancellation and lifetime checks remain authoritative at callback entry, and observer failures remain isolated. Preserve the existing deferred delivery boundary; do not introduce polling or a new scheduling authority.</ensures>
+  </assertion>
+  <assertion id="ContinuousActivationIsolation" concerns="concept:ContinuousCabinetActivation concept:ObserveRouteAdmission" bearer="concept:ResourceService" modality="requirement">
+    <scope>One exact live client and its observation activation interval.</scope>
+    <when>Cabinet selection changes, is withdrawn, is reused, or an acquisition completes across a same-object withdrawal/reactivation.</when>
+    <ensures>Old observation registrations cannot enter after withdrawal, including after reuse of the same prepared object. Clear retained callback references. An acquisition that lawfully completes under existing admission rules begins observation at live delivery, not at the initial request.</ensures>
+    <ensures>Establish activation continuity at the actual selection/withdrawal nexus; preserve a single source of truth for Cabinet selection. Avoid independent activation clocks that can drift.</ensures>
+    <exception>Already-entered asynchronous work may complete. Do not change the existing admission policy in order to strengthen observation eligibility.</exception>
+  </assertion>
+
+  <assess ref="concept:ResourceService" mode="SemanticCohesion">
+    <inventory refs="concept:ResourceAcquisition concept:ResourceAdmission concept:AcquisitionRetirement concept:AcquisitionLifecycleHandoff concept:RouteAdmissionDelivery concept:AdmissionObservationMechanics concept:ArrangementPublication"/>
+    <inspect>Trace the acquisition closure, service-owned state, external authorities and public consumers. Check actual state reads/writes, captured dependencies, lifecycle and ordering constraints, exceptional exits, and changes since Translation I. Identify unrepresented responsibilities and relationships rather than treating the semantic index as complete.</inspect>
+    <record fields="responsibility bearer realisation owned-state dependencies lifecycle shared-invariants coordination-reason evidence coverage"/>
+    <compare alternatives="retain extract" criteria="authority cohesion necessary-coordination dependency-width lifecycle-coherence exception-safety implementation-complexity"/>
+    <decision>Prefer a bounded private extraction of observation registration, revocation and dispatch if inspection confirms their cohesive state and narrow interface. Retain acquisition orchestration and the admission nexus together. If extraction would merely move a large closure or require broad shared mutable state, explain that evidence and select the simplest genuinely cohesive alternative.</decision>
+    <forbid>Mechanical file splitting, line-count targets, parameter-object camouflage, passing the entire service into a helper, a competing admission authority, speculative generic frameworks, and unrelated refactors.</forbid>
+  </assess>
+  <refine ref="concept:AdmissionObservationMechanics">
+    <preserve ref="concept:RouteAdmissionDelivery"/>
+    <preserve ref="concept:LifetimeScopedObservation"/>
+    <requires>Keep the existing independent registrations, no replay, once-per-eligible-registration delivery, deferred callback entry and no dispatch without eligible subscribers.</requires>
+    <requires>Document which state and operations move, which are retained, and the narrow private dependency contract; do not move admission or persistence authority into observation mechanics.</requires>
+  </refine>
+  <assess ref="concept:ContinuousCabinetActivation" mode="Ownership">
+    <inspect>Determine whether this identity belongs at the existing Cabinet selection lifecycle boundary or should remain a private observation token derived from that boundary. Record issuer, equality rule, lifetime and consumers. Preserve all current withdrawal and same-object reactivation behavior.</inspect>
+    <decision>Choose a single coherent ownership boundary within the affected slice. Do not introduce a second canonical selection authority or generalise activation handling across the system without a demonstrated need. Report remaining wider adoption questions.</decision>
+  </assess>
+  <amend ref="concept:ObserveRouteAdmission">
+    <removeVariability name="routeAdmissionObservation" provider="concept:ResourceService"/>
+    <requires>Audit callers of the existing optional factory feature configuration. Remove the option and its conditional method exposure; adapt affected internal callers and tests. If a genuine external disabling requirement is discovered, report it before changing that contract.</requires>
+    <preserve>Optional method presence on the public structural client contract. Demonstrate compatibility with an older structural provider or test double rather than retaining a production feature switch.</preserve>
+  </amend>
+
+  <preserve refs="assertion:StaleReleaseIsolation assertion:CurrentReleaseCleanup
+    assertion:ReleasePolarity assertion:ReserveBeforeIO assertion:RestoreRevalidation
+    assertion:PendingAbortRetention assertion:InstallLiveCleanup assertion:FirstSaveAdmission
+    assertion:AbandonmentDistinction assertion:WorkspaceBeforeDesktop
+    assertion:HeadlessNoManufacturedWindow assertion:AdmissionEventBoundary
+    assertion:AdmissionSubscriptionLifetime assertion:AdmissionDeliveryIsolation
+    concept:ApplicationSovereignty concept:NexusOrientedEngineering
+    concept:ComputationalCoherence concept:RetirementDisposition
+    concept:LifetimeScopedObservation"/>
+  <exclude refs="concept:ParticipantAbandonment concept:HostAbandonment assertion:WorkspaceRemovalOrder"/>
+  <constrain>
+    <scope>ResourceService, its necessary private implementation units, affected callers, relevant SDK compatibility and qualification, and incremental Semantica correspondence.</scope>
+    <forbid>New product behaviour, public generic observer framework, persistence-format changes, broad Cabinet lifecycle redesign, changes to admission rules, or unrelated Flint presentation changes.</forbid>
+    <forbid>New work on ordinary editing, new global scans, unnecessary dispatch or storage operations, and new configuration without justified variability.</forbid>
+  </constrain>
+  <qualify>
+    <scenario id="CohesionBeforeAfter">Produce a source-grounded before/after responsibility map, explain why retained coordination is necessary and why any extraction reduces incidental coupling. Trace captured state and actual dependencies; distinguish declared responsibility bindings from observed implementation. Report file/function size and dependency changes as secondary indicators. If extraction is chosen, demonstrate the private observation unit lacks direct admission, persistence or presentation authority.</scenario>
+    <scenario id="VariabilityRemoval">Verify that the native factory no longer exposes or consumes the unnecessary switch and every issued native client exposes observation. Qualify the older structural client contract and its consumer fallback without a disabled production service.</scenario>
+    <scenario id="ActivationContinuity">Preserve cancellation, withdrawal, same-object reactivation and the acquisition-completes-in-new-interval scenario; exercise retirement before scheduled entry and during dispatch. Prove no registration inheritance through these witnesses, not merely object inequality.</scenario>
+    <scenario id="ObservationEquivalence">Re-run all applicable Translation II scenarios, including duplicate callback registration, no replay, idempotent cancellation, re-entrant retirement, synchronous/asynchronous failure isolation, failed admission retry, storage conflict and initial/draft states.</scenario>
+    <scenario id="IndependentConsumers">Repeat the real Flint browser and independent headless SDK journeys; preserve focus, selection, dirty semantics, background-tab updates, partial construction cleanup and absence of manufactured presentations.</scenario>
+    <scenario id="BoundedWork">Repeat the 1- and 32-subscriber ordinary editing counters and unsubscribed Save dispatch check; repeat existing route and typing qualification. Compare representative load/typing timings if the same environment and workload are available; otherwise report that limitation. Demonstrate focused witnesses detect at least an incorrect cancellation or activation check and synchronous delivery.</scenario>
+    <scenario id="SemanticContinuity">Resolve all references, preserve existing anchor identities where meanings survive, update moved locators and changed source fingerprints, retain all old evidence at its original revision, and attach new qualification. Represent the new activation distinction and responsibility placements truthfully. Keep the unresolved Workspace wording and dedicated handoff evidence gap visible.</scenario>
+  </qualify>
+</revision>
