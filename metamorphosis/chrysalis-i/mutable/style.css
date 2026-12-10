@@ -485,3 +485,5 @@ footer {
   font: 11px Georgia;
   color: #687c72;
 }
+
+.tabbar .route-membership { margin-inline-start: .55em; font-size: .78em; }

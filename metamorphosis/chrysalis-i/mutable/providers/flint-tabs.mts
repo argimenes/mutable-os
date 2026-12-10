@@ -3,6 +3,7 @@
  * Closing a Window evaluates one coherent version across all of its remaining tab leases.
  *
  * Glossary
+ * [Lifetime-scoped observation](../../../ontology/glossary.md#concept-lifetime-scoped-observation) — independently revocable entry to an observer during one client lifetime.
  * [Occurrence](../../../ontology/glossary.md#term-occurrence) — an independently mounted Document view.
  * [Workspace](../../../ontology/glossary.md#term-workspace-layout) — owner of durable participation routes.
  */
@@ -39,6 +40,7 @@ interface FlintTab {
   /** Resource and file-operation state. */ file: FlintFile;
   /** Per-occurrence scrolling container. */ pane: HTMLElement;
   /** The public presentation and its current logical caret. */ view: MountedEdition;
+  /** Revokes this tab's admission callback before its client retires. */ cancelAdmission?: () => void;
   /** This tab's selectable title. */ button: HTMLButtonElement;
 }
 /** Build an empty tab owner. Subsequent restore or open attempts enrol cleanup before
@@ -113,6 +115,8 @@ export function createFlintTabs(
   /* <site id="flint.acquire-tab" consumes="concept:AcquireClient"/> */
   async function acquireTab(request: ResourceRequest, scroll: number, requestedSelection: number) {
     let client: ResourceClient | undefined, view: MountedEdition | undefined;
+    let constructing: FlintTab | undefined;
+    let priorSelection: FlintTab | undefined;
     const pane = el('article', 'folio');
     pane.hidden = true;
     try {
@@ -147,18 +151,50 @@ export function createFlintTabs(
           ctx.selectContext();
         }),
       };
+      constructing = tab;
+      const label = el('span');
+      tab.button.replaceChildren(label);
+      if (client.onRouteAdmitted) {
+        const membership = el('small', 'route-membership');
+        membership.setAttribute('aria-hidden', 'true');
+        tab.button.append(membership);
+        function showMembership(text: string) {
+          membership.textContent = text;
+          tab.button.setAttribute('aria-description', text);
+        }
+        showMembership(
+          client.draft ? 'Session only' : client.route ? 'Route assigned' : 'Awaiting route',
+        );
+        /* <site id="flint.observe-admission" consumes="concept:ObserveRouteAdmission"/> */
+        tab.cancelAdmission = client.onRouteAdmitted(() => showMembership('Route assigned'));
+      }
       tabbar.append(tab.button);
       tabs.add(tab);
-      if (client.route) unresolved.delete(client.route);
       const showDirty = () => {
-        tab.button.textContent = tab.file.client.name + (tab.file.client.lease.dirty ? ' •' : '');
+        label.textContent = tab.file.client.name + (tab.file.client.lease.dirty ? ' •' : '');
       };
       client.lease.subscribeOwner('dirty', showDirty);
       showDirty();
-      if (!active || selectionRequest === requestedSelection) select(tab);
       pane.scrollTop = scroll;
+      priorSelection = active;
+      if (!active || selectionRequest === requestedSelection) select(tab);
+      if (client.route) unresolved.delete(client.route);
       return tab;
     } catch (error) {
+      constructing?.cancelAdmission?.();
+      if (constructing) {
+        if (active === constructing) {
+          active = priorSelection;
+          if (active) {
+            active.pane.hidden = false;
+            active.button.classList.add('current');
+          }
+          title.textContent = active?.file.client.name ?? 'Flint';
+          fidelity.textContent = active?.file.client.fidelity ?? '';
+        }
+        tabs.delete(constructing);
+        constructing.button.remove();
+      }
       pane.remove();
       client?.release(!!request.route);
       if (error instanceof Error && 'code' in error && error.code === 'protected') {
@@ -173,6 +209,7 @@ export function createFlintTabs(
       ctx.signal.aborted || ctx.publish(undefined);
       active = undefined;
     }
+    t.cancelAdmission?.();
     tabs.delete(t);
     t.file.client.release(keep);
     t.button.remove();

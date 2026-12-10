@@ -681,6 +681,7 @@ These identifiers resolve the short definitions beside the code. The component n
 |---|---|
 | <a id="term-laboratory"></a>Laboratory | Sample wire Document composed of independent providers. |
 | <a id="term-lane"></a>Lane | One margin role with independent reading order. |
+| <a id="concept-lifetime-scoped-observation"></a>Lifetime-scoped observation | A provider admits independent registrations for an event during an owning lifetime. Each registration can be revoked independently. Callback entry rechecks eligibility, carries only the declared payload and isolates observer failure. Replay and delivery order are policies of each contract instance. |
 | <a id="concept-retirement-disposition"></a>Retirement disposition | The private choice supplied when relinquishing one route acquisition. RetainMembership requests no membership removal. RemoveMembership asks a current claim to invoke the Workspace writer if the record exists. Independent abandonment authority has its own conditions. |
 | <a id="term-lease"></a>Lease | A revocable right to use a resource. A resolver lease gives one actor access to a resident Document. A mounted presentation can separately borrow an editor until its occurrence is released. |
 | <a id="term-listen-port"></a>Listen port | The local TCP port assigned to the HTTP server. Zero asks the operating system to allocate one. |

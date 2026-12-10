@@ -37,8 +37,11 @@
     <predicate name="uses" inverse="usedBy" subjects="anchor concept" objects="anchor concept">Depends on identity or operation; no implied call or ownership.</predicate>
     <predicate name="creates" inverse="createdBy" subjects="anchor" objects="anchor">May allocate the identified value.</predicate>
     <predicate name="partOf" inverse="hasPart" subjects="concept" objects="concept">Semantic grouping, not lifecycle sequencing.</predicate>
-    <predicate name="observes" inverse="observedBy" subjects="anchor" objects="concept">Registers or responds to an event.</predicate>
+    <predicate name="observes" inverse="observedBy" subjects="anchor concept" objects="concept">Registers or responds to an event.</predicate>
     <predicate name="retires" inverse="retiredBy" subjects="anchor" objects="anchor">Terminates or detaches the identified reaction on the stated path.</predicate>
+    <predicate name="conforms" inverse="specialisedBy" subjects="concept" objects="concept">A concrete contract must satisfy the reusable contract while binding its policies.</predicate>
+    <predicate name="boundedBy" inverse="bounds" subjects="concept" objects="concept">Eligibility of this capability ends with the named lifetime.</predicate>
+    <predicate name="exposes" inverse="exposedBy" subjects="concept" objects="concept">Public handle makes this capability available without granting its implementation authority.</predicate>
   </predicates>
   <assertionSemantics modalities="requirement observation question">Each assertion has a stable ID, concerns, bearer, origin, scope, when, outcome or question, and optional before/exception/note. Scope and conditions are controlled prose, not executable predicates. A before edge means within the same scoped occurrence, on a path where both events occur; it does not require both events on every exit. A question is unresolved until adjudicated.</assertionSemantics>
   <identitySemantics>Use typed references concept:ID, anchor:ID, assertion:ID and evidence:ID. IDs are unique in their kind, stable across equivalent moves/renames. Record splits/merges explicitly. A site describes an implementation node, not the conceptual type. A semantic change can invalidate evidence without changing an ID.</identitySemantics>

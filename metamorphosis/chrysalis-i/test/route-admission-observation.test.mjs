@@ -1,0 +1,297 @@
+/** Exercise admission through the real host, public client, resolver and Workspace.
+ * Publication capture is a deterministic point after scheduling and before callback entry.
+ * Glossary: [Workspace](../../ontology/glossary.md#term-workspace-layout) owns the canonical route.
+ */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createApplicationHost } from '@metamorphosis/chrysalis-i1/desktop';
+import { createResourceService } from '@metamorphosis/chrysalis-i1/desktop/resources';
+import { memoryStorage } from '@metamorphosis/chrysalis-i1/application';
+import { mediaServices } from '@metamorphosis/chrysalis-i1/media';
+
+/** Issue native clients to an admitted headless Application. Count physical storage
+ * requests independently of observer invocations and grant the driver failure injection. */
+async function openFixture(features) {
+  const disk = memoryStorage(),
+    system = memoryStorage();
+  let io = 0;
+  const services = createResourceService(
+    {
+      storage(_root, internal) {
+        const store = internal ? system : disk;
+        return {
+          read(key) {
+            io++;
+            return store.read(key);
+          },
+          replace(...args) {
+            io++;
+            return store.replace(...args);
+          },
+        };
+      },
+      async call(op, body) {
+        if (op === 'activate') return { id: 'fixture', choice: 'fixture', name: 'Fixture' };
+        if (op === 'inspect')
+          return { name: body.key, text: (await disk.read(body.key)).bytes, token: 'f' };
+        if (op !== 'release-root' && op !== 'release-source') throw Error(op);
+      },
+    },
+    mediaServices(),
+    features,
+  );
+  const host = createApplicationHost();
+  let grant;
+  host.register({
+    key: 'readers/register@1',
+    title: 'Register',
+    start(ctx) {
+      grant = ctx.grant;
+      return {};
+    },
+  });
+  services.bindHost(host.authenticate);
+  const owner = await host.launch('readers/register@1');
+  const cabinet = await services.prepare('fixture', 'open');
+  services.use(cabinet);
+  const open = (request = { key: 'new.ink', create: true }) =>
+    services.participants.acquire({
+      grant,
+      request,
+      present() {
+        throw Error('Unexpected mount');
+      },
+    });
+  return { services, host, cabinet, owner, open, io: () => io };
+}
+
+test('service Save finalises once for independent registrations and never replays a snapshot', async () => {
+  const f = await openFixture(),
+    c = await f.open();
+  const seen = [];
+  const delivered = Promise.withResolvers();
+  const record = (route) => {
+    assert.equal(route, c.route);
+    seen.push(route);
+    if (seen.length === 2) delivered.resolve();
+  };
+  const cancel = c.onRouteAdmitted(record);
+  c.onRouteAdmitted(record);
+  c.onRouteAdmitted(record);
+  cancel();
+  cancel();
+  await f.services.save(c);
+  await delivered.promise;
+  assert.deepEqual(seen, [c.route, c.route]);
+  c.onRouteAdmitted(record)();
+  await f.services.save(c);
+  await f.services.saveArrangement(f.host.snapshot);
+  assert.equal(seen.length, 2);
+  c.release(true);
+  assert.throws(() => c.onRouteAdmitted(record), /expired/);
+  const restored = await f.open({ route: c.route });
+  const stored = await f.open({ key: 'new.ink' });
+  for (const client of [restored, stored]) {
+    assert.ok(client.route);
+    client.onRouteAdmitted(record);
+  }
+  const draft = await f.open({
+    seed: { key: 'demo.ink', name: 'Sample', text: 'draft', notice: '' },
+  });
+  assert.ok(draft.draft);
+  draft.onRouteAdmitted(record);
+  await f.services.saveArrangement(f.host.snapshot);
+  assert.equal(seen.length, 2);
+  for (const client of [draft, stored, restored]) client.release(true);
+  await f.host.shutdown();
+});
+
+test('publication retries refused admission and delivers canonical membership despite Workspace save failure', async () => {
+  const f = await openFixture(),
+    c = await f.open();
+  const seen = [];
+  c.onRouteAdmitted((route) => {
+    seen.push(route);
+  });
+  await c.lease.save();
+  assert.deepEqual([c.route, seen.length], [undefined, 0]);
+  const workspace = f.cabinet.workspace;
+  const add = workspace.addResourceRoute;
+  workspace.addResourceRoute = () => {
+    throw Error('admission refused');
+  };
+  await assert.rejects(f.services.saveArrangement(f.host.snapshot), /admission refused/);
+  assert.deepEqual([c.route, seen.length], [undefined, 0]);
+  workspace.addResourceRoute = add;
+  workspace.save = async () => {
+    throw Error('persistence refused');
+  };
+  let captured = false;
+  await assert.rejects(
+    f.services.saveArrangement(() => {
+      assert.ok(workspace.getResourceRoute(c.route));
+      assert.deepEqual(seen, []);
+      c.onRouteAdmitted(() => seen.push('late'));
+      captured = true;
+      return f.host.snapshot();
+    }),
+    /persistence refused/,
+  );
+  assert.ok(captured);
+  assert.deepEqual(seen, [c.route]);
+  c.release(true);
+  await f.host.shutdown();
+});
+
+for (const boundary of ['cancel', 'release', 'owner', 'lease', 'withdraw-reactivate']) {
+  test('queued delivery respects ' + boundary, async (t) => {
+    const f = await openFixture(),
+      c = await f.open(),
+      seen = [];
+    const cancel = c.onRouteAdmitted((route) => seen.push(route));
+    await c.lease.save();
+    // Hold the single deferred delivery until the host has finished retiring its grant.
+    const queued = [];
+    const scheduler = t.mock.method(globalThis, 'queueMicrotask', (run) => queued.push(run));
+    let closing;
+    await f.services.saveArrangement(() => {
+      assert.ok(c.route);
+      scheduler.mock.restore();
+      if (boundary === 'cancel') {
+        cancel();
+        cancel();
+      }
+      if (boundary === 'release') c.release(true);
+      if (boundary === 'owner') closing = f.host.shutdown();
+      if (boundary === 'lease') c.lease.close();
+      if (boundary === 'withdraw-reactivate') {
+        f.services.use(undefined);
+        f.services.use(f.cabinet);
+      }
+      return f.host.snapshot();
+    });
+    await closing;
+    assert.equal(queued.length, 1);
+    queued[0]();
+    assert.deepEqual(seen, []);
+    if (boundary === 'release') {
+      const successor = await f.open({ route: c.route });
+      assert.equal(successor.route, c.route);
+      successor.release(true);
+      assert.deepEqual(seen, []);
+    }
+    c.release(true);
+    await f.host.shutdown();
+  });
+}
+
+test('throws, rejection and callback reentry isolate siblings and preserve Save', async (t) => {
+  const f = await openFixture(),
+    c = await f.open();
+  const seen = [],
+    faults = [];
+  t.mock.method(console, 'error', (_label, error) => faults.push(error.message));
+  c.onRouteAdmitted(() => {
+    throw Error('sync observer');
+  });
+  c.onRouteAdmitted(async () => {
+    throw Error('async observer');
+  });
+  c.onRouteAdmitted((route) => {
+    seen.push(route);
+    cancelSibling();
+    c.onRouteAdmitted(() => seen.push('replay'));
+  });
+  const cancelSibling = c.onRouteAdmitted(() => seen.push('cancelled'));
+  c.onRouteAdmitted(() => c.release(true));
+  c.onRouteAdmitted(() => seen.push('retired'));
+  await f.services.save(c);
+  await Promise.resolve();
+  assert.deepEqual(seen, [c.route]);
+  assert.deepEqual(faults.sort(), ['async observer', 'sync observer']);
+  assert.ok(f.cabinet.workspace.getResourceRoute(c.route));
+  await f.host.shutdown();
+});
+
+for (const population of [1, 32])
+  test(
+    'ordinary typing beside ' + population + ' subscribed clients has zero admission work',
+    async (t) => {
+      const f = await openFixture(),
+        pending = [];
+      const other = await f.open({ key: 'other.ink', create: true });
+      let notifications = 0,
+        scans = 0;
+      for (let n = 0; n < population; n++) {
+        const client = await f.open({ key: 'pending-' + n + '.ink', create: true });
+        client.onRouteAdmitted(() => notifications++);
+        pending.push(client);
+      }
+      const workspace = f.cabinet.workspace,
+        descriptor = Object.getOwnPropertyDescriptor(workspace, 'routes');
+      Object.defineProperty(workspace, 'routes', {
+        ...descriptor,
+        get() {
+          scans++;
+          return descriptor.get.call(this);
+        },
+      });
+      const before = f.io();
+      const microtasks = t.mock.method(globalThis, 'queueMicrotask');
+      const editor = other.lease.editor(other.lease.first);
+      editor.dispatch({ kind: 'replace', start: 0, end: 0, text: 'words' }, editor.revision);
+      await Promise.resolve();
+      assert.deepEqual(
+        [notifications, scans, f.io() - before, microtasks.mock.callCount()],
+        [0, 0, 0, 0],
+      );
+      await f.services.save(other);
+      assert.equal(microtasks.mock.callCount(), 0, 'no dispatch without listeners');
+      for (const client of pending) client.release(true);
+      other.release(true);
+      await f.host.shutdown();
+    },
+  );
+
+test('feature-disabled structural client preserves ordinary admission', async () => {
+  const f = await openFixture({ routeAdmissionObservation: false }),
+    c = await f.open();
+  assert.equal(c.onRouteAdmitted, undefined);
+  await f.services.save(c);
+  assert.ok(c.route);
+  c.release();
+  await f.host.shutdown();
+});
+
+test('observation starts at live delivery when the same Cabinet was reactivated during acquisition', async () => {
+  const f = await openFixture(),
+    opening = f.open();
+  f.services.use(undefined);
+  f.services.use(f.cabinet);
+  const c = await opening,
+    seen = [];
+  c.onRouteAdmitted((route) => seen.push(route));
+  await f.services.save(c);
+  assert.deepEqual(seen, [c.route]);
+  c.release(true);
+  await f.host.shutdown();
+});
+
+test('an entered asynchronous observer can outlive Save and retirement', async () => {
+  const f = await openFixture(),
+    c = await f.open();
+  const entered = Promise.withResolvers(),
+    finish = Promise.withResolvers(),
+    completed = Promise.withResolvers();
+  c.onRouteAdmitted(async () => {
+    entered.resolve();
+    await finish.promise;
+    completed.resolve();
+  });
+  await f.services.save(c);
+  await entered.promise;
+  c.release(true);
+  finish.resolve();
+  await completed.promise;
+  await f.host.shutdown();
+});

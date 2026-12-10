@@ -2,6 +2,7 @@
  * opaque grants. Acquisition owns one registered Document session even for a headless client.
  *
  * Glossary
+ * [Lifetime-scoped observation](../../ontology/glossary.md#concept-lifetime-scoped-observation) — independently revocable entry to an observer during one client lifetime.
  * [Cabinet](../../ontology/glossary.md#concept-cabinet) — selected directory granting access to native files.
  * [Lease](../../ontology/glossary.md#term-lease) — access to one shared writer during a client's lifetime.
  */
@@ -100,6 +101,14 @@ export interface Draft {
 }
 /* <site id="sdk.client" declares="concept:ResourceClient"/> */
 export interface ResourceClient {
+  /** Observe the first canonical route assigned after live delivery. Read route then subscribe
+   * in the same turn. Each callback receives only the identifier and runs later, at most once.
+   * Cancellation is idempotent. An assigned route does not replay; a retired client refuses.
+   * The identifier records in-memory admission, independently of storage acknowledgement or
+   * later membership. Observer failure is isolated. Save and publication do not await it.
+   * Presence denotes support, allowing older structural providers to remain compatible. */
+  /* <site id="sdk.observe-admission" declares="concept:ObserveRouteAdmission"/> */
+  onRouteAdmitted?(observer: (route: string) => void | PromiseLike<void>): () => void;
   /** ID of the Application that acquired this lease. */ owner: string;
   /** Resource session that can mount zero or more presentations. */ session: ApplicationSession<HTMLElement>;
   /** Revocable resource authority. */ lease: Resource;

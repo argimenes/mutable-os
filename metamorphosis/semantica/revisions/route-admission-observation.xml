@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<revision id="RouteAdmissionObservation" language="Semantica"
+          version="0.2-experimental" intent="feature"
+          baseline="ba2c5bd057f979234697aeeb8b26f7b339ef5bcd">
+  <introduce>
+    <concept id="LifetimeScopedObservation" kind="contract">
+      <definition>Reusable pattern for observation of an event through independently revocable subscriptions bounded by an owning lifetime.</definition>
+      <parameter name="provider"/>
+      <parameter name="event"/>
+      <parameter name="lifetime"/>
+      <parameter name="replayPolicy"/>
+      <parameter name="deliveryPolicy"/>
+      <requires>Independent subscriptions, idempotent disposal, no callback entry after cancellation or lifetime retirement, isolated observer failure and no transfer of mutation authority.</requires>
+      <note>Register a reusable semantic abstraction, not a generic runtime framework.</note>
+    </concept>
+    <concept id="RouteAdmitted" kind="event" concerns="concept:ResourceOwnership">
+      <definition>Successful transition of an already-live client from no canonical route to an assigned canonical route within its Cabinet activation.</definition>
+      <payload field="route" type="concept:CanonicalRoute" representation="route identifier only"/>
+    </concept>
+    <concept id="ObserveRouteAdmission" kind="contract"
+             conforms="concept:LifetimeScopedObservation"
+             providedBy="concept:ResourceService" observes="concept:RouteAdmitted"
+             lifetime="concept:ResourceClientLifecycle">
+      <policy replay="none" delivery="deferred" cardinality="once per eligible subscription"/>
+      <operation name="onRouteAdmitted">
+        <input>Observer receiving the route identifier; may finish synchronously or asynchronously.</input>
+        <output>Idempotent subscription cancellation operation.</output>
+      </operation>
+    </concept>
+    <concept id="RouteAdmissionDelivery" kind="operation" concerns="concept:ResourceOwnership">
+      <definition>Canonical finalisation and scheduling of admission observation for one live client.</definition>
+    </concept>
+  </introduce>
+
+  <amend ref="concept:ResourceClient">
+    <expose ref="concept:ObserveRouteAdmission"/>
+    <preserve>Existing route snapshot, lease, acquisition and release semantics; existing consumers need not subscribe.</preserve>
+  </amend>
+  <nexus ref="concept:RouteAdmissionDelivery" responsibilityBearer="concept:ResourceService">
+    <mediates ref="concept:ObserveRouteAdmission"/>
+    <observes ref="concept:ResourceAdmission"/>
+    <canonicalImplementation/>
+    <forbid>Separate emission machinery in Save, publication, Workspace or Flint.</forbid>
+  </nexus>
+
+  <assertion id="AdmissionEventBoundary" concerns="concept:RouteAdmitted concept:ResourceAdmission" bearer="concept:ResourceService" modality="requirement">
+    <scope>One exact live client and Cabinet activation, not a Document or enduring route globally.</scope>
+    <when>A previously route-less live client successfully acquires canonical membership through the existing deferred admission path.</when>
+    <ensures>Finish existing admission bookkeeping and remove the pending-admission entry before scheduling delivery. The route was canonical in memory at the event boundary.</ensures>
+    <ensures>Schedule once for this transition. Service Save and explicit arrangement publication reach the same nexus.</ensures>
+    <exception>Stored native acquisitions and restorations already assigned a route at live delivery expose their initial snapshot, not a notification.</exception>
+    <exception>Direct lease Save alone, failed admission, session-only drafts, repeated Save/publication and membership removal produce no admission notification.</exception>
+    <note>Historical admission is not a guarantee of continuing membership, Document cleanliness or storage acknowledgement. Observation must not change admission policy.</note>
+  </assertion>
+
+  <assertion id="AdmissionSubscriptionLifetime" concerns="concept:ObserveRouteAdmission" bearer="concept:ResourceService" modality="requirement">
+    <scope>One registration on one exact service-issued ResourceClient.</scope>
+    <ensures>A live route-less client accepts independent registrations, even of the same observer. A live client already assigned a route returns an inert cancellation operation without replay or retained listener. Refuse subscription on a retired client.</ensures>
+    <ensures>Cancellation is idempotent. Capture the eligible registrations when admission is finalised; later registrations receive no event.</ensures>
+    <ensures>Invoke each eligible registration once unless cancelled or retired before invocation. Recheck cancellation, live client membership, grant cancellation, lease closure and captured Cabinet activation before each invocation.</ensures>
+    <ensures>Client release, owner retirement, lease closure and Cabinet withdrawal prevent subsequent callback entry. Clear obsolete registrations and retained callback references at retirement or completion; a successor never inherits subscriptions.</ensures>
+    <exception>Retirement does not undo an already-entered callback or cancel arbitrary asynchronous work it started.</exception>
+  </assertion>
+
+  <assertion id="AdmissionDeliveryIsolation" concerns="concept:RouteAdmissionDelivery" bearer="concept:ResourceService" modality="requirement">
+    <ensures>Invoke observers asynchronously after the originating synchronous admission/publication turn completes, never within membership mutation or pending-route iteration. No guarantee relative to settlement of Save or publication.</ensures>
+    <ensures>Deliver only a route identifier, not Workspace, host, writer or Cabinet administration authority.</ensures>
+    <ensures>Do not await observers or let their synchronous throws or returned asynchronous failures reject or roll back admission, Save or publication. Contain failures through an appropriate diagnostic boundary; one failed observer must not suppress another still-eligible observer.</ensures>
+    <ensures>Cancellation or retirement by one observer suppresses subsequent ineligible invocation. Reentrant public operations remain subject to normal authority and lifetime checks.</ensures>
+    <ensures>No notification work on ordinary editing, no polling, new inventory scans, file operations, implicit persistence, presentation, activation or contextual selection. No dispatch scheduled without eligible subscribers.</ensures>
+  </assertion>
+
+  <amend ref="concept:Flint">
+    <consumes ref="concept:ObserveRouteAdmission"/>
+    <purpose>Small accessible tab-level distinction between a native client awaiting Workspace membership, a client assigned a route, and a session-only draft.</purpose>
+    <requires>Initialise from the client snapshot and subscribe without an asynchronous gap. Update only the owning live tab, including a background tab. Dispose on tab retirement and partial construction failure.</requires>
+    <forbid>Conflating membership with the dirty marker, claiming persistence acknowledgement, changing selection/focus/publication or reimplementing admission.</forbid>
+  </amend>
+  <qualify consumer="independent headless Application" contract="concept:ObserveRouteAdmission">
+    <requires>Use the same public client contract through normal Application admission; no presenter or Window and no internal notification access.</requires>
+  </qualify>
+
+  <preserve refs="assertion:StaleReleaseIsolation assertion:CurrentReleaseCleanup
+    assertion:ReleasePolarity assertion:ReserveBeforeIO assertion:RestoreRevalidation
+    assertion:PendingAbortRetention assertion:InstallLiveCleanup assertion:FirstSaveAdmission
+    assertion:AbandonmentDistinction assertion:WorkspaceBeforeDesktop
+    assertion:HeadlessNoManufacturedWindow concept:ApplicationSovereignty
+    concept:NexusOrientedEngineering concept:RetirementDisposition"/>
+  <exclude refs="concept:ParticipantAbandonment concept:HostAbandonment assertion:WorkspaceRemovalOrder"/>
+  <qualify>
+    <scenario id="ServiceSaveAdmission">Subscribe two observers on a new live native client. Service Save admits once. Both receive the route after finalisation; repeated Save/publication does not redeliver.</scenario>
+    <scenario id="PublicationAdmission">Direct lease Save stores bytes but supplies neither route nor event. Explicit publication admits once; notification is not acknowledgement of Workspace persistence.</scenario>
+    <scenario id="InitialStateAndDraft">Stored native and restored routes are immediately readable without replay. Session-only draft produces no event.</scenario>
+    <scenario id="CancellationAndRetirement">Cancel before admission and between scheduling and dispatch. Release, owner abort, lease close or Cabinet withdrawal before dispatch suppresses delivery. No inheritance by successor. Use deterministic scheduling control where needed.</scenario>
+    <scenario id="ObserverFailureAndReentry">One observer throws, one rejects asynchronously, healthy observer still runs. Save/publication unaffected. Cancellation or retirement during dispatch suppresses subsequent ineligible observers; late registration does not replay.</scenario>
+    <scenario id="FailedAdmission">Force actual admission refusal: no notification. If ordinary policy permits retry, later successful admission notifies once. Force publication failure after successful admission to distinguish admission from persistence.</scenario>
+    <scenario id="FlintAndHeadless">Browser journey: pending tab updates after admission without changing selection or dirty semantics; retirement suppresses late update. Independent headless consumer observes with zero presentation mounts and manufactured Window Blocks.</scenario>
+    <scenario id="BoundedWork">Run relevant regression suite and ordinary typing fixture: no added admission/notification work, inventory reads or file operations on unrelated edits. Deliberately break selected new guarantees and show the focused witnesses discriminate them.</scenario>
+    <scenario id="Handoff">Keep the existing listener handoff qualified as source-observed unless directly exercised; explicitly report any remaining dedicated evidence gap.</scenario>
+  </qualify>
+</revision>

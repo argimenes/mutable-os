@@ -14,6 +14,7 @@ import {
   createResourceService,
   type CabinetTransport,
   type ResourceService,
+  type ResourceClient,
 } from '@metamorphosis/chrysalis-i1/desktop/resources';
 import { mediaServices } from '@metamorphosis/chrysalis-i1/media';
 import type { ApplicationDefinition } from '@metamorphosis/chrysalis-i1/desktop';
@@ -51,4 +52,15 @@ export async function checkBrowserComposition(transport: CabinetTransport) {
   });
   // @ts-expect-error this resource request does not identify a typed filename
   await resources.acquire({ request: { key: 7 } });
+}
+
+/** Old structural implementations may omit the capability. A new consumer narrows
+ * once, uses only the route identifier, and owns the returned cancellation. */
+export function checkAdmissionCompatibility(legacy: Omit<ResourceClient, 'onRouteAdmitted'>) {
+  const client: ResourceClient = legacy;
+  return client.onRouteAdmitted?.(async (route) => {
+    route.toUpperCase();
+    // @ts-expect-error observing an identifier grants no Workspace writer.
+    route.removeResourceRoute();
+  });
 }

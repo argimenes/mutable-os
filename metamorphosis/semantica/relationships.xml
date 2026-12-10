@@ -85,6 +85,16 @@
   <relation subject="anchor:flint.acquire-tab" predicate="calls" object="anchor:resources.acquire" />
   <relation subject="anchor:frame.enqueue" predicate="uses" object="concept:ReactionKey" />
   <relation subject="anchor:route.authenticate" predicate="calls" object="concept:GrantVerifier" />
+  <relation subject="concept:ObserveRouteAdmission" predicate="conforms" object="concept:LifetimeScopedObservation" />
+  <relation subject="concept:ObserveRouteAdmission" predicate="boundedBy" object="concept:ResourceClientLifecycle" />
+  <relation subject="concept:ObserveRouteAdmission" predicate="observes" object="concept:RouteAdmitted" />
+  <relation subject="concept:ResourceService" predicate="provides" object="concept:ObserveRouteAdmission" />
+  <relation subject="concept:ResourceClient" predicate="exposes" object="concept:ObserveRouteAdmission" />
+  <relation subject="concept:ResourceService" predicate="owns" object="concept:RouteAdmissionDelivery" />
+  <relation subject="concept:RouteAdmissionDelivery" predicate="uses" object="concept:ResourceAdmission" />
+  <relation subject="concept:RouteAdmitted" predicate="uses" object="concept:CanonicalRoute" />
+  <relation subject="concept:Flint" predicate="consumes" object="concept:ObserveRouteAdmission" />
+  <relation subject="anchor:resources.pending-first-save" predicate="calls" object="anchor:resources.admission-delivery" />
   <coverage status="partial">
     <unrepresented target="concept:GrantVerifier" role="provider" locator="chrysalis-i/desktop/host.mts:86">Host authentication is traced by Astra but has no inline site in this bounded slice.</unrepresented>
     <unrepresented target="concept:HostAbandonment" role="trusted approval and retirement" locator="chrysalis-i/desktop/host.mts:439">Not all host close paths annotated; preserve the admitted host authority.</unrepresented>

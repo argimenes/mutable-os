@@ -130,4 +130,31 @@
     <when>A headless provider opens a native resource and publishes arrangement.</when>
     <ensures>Canonical resource participation does not manufacture Window Blocks or placements.</ensures>
   </assertion>
+  <assertion id="AdmissionEventBoundary" concerns="concept:RouteAdmitted concept:ResourceAdmission" bearer="concept:ResourceService" modality="requirement" origin="revisions/route-admission-observation.xml#AdmissionEventBoundary">
+    <scope>One exact live client and Cabinet activation, not a Document or enduring route globally.</scope>
+    <when>A previously route-less live client successfully acquires canonical membership through the existing deferred admission path.</when>
+    <ensures>Finish existing admission bookkeeping and remove the pending-admission entry before scheduling delivery. The route was canonical in memory at the event boundary.</ensures>
+    <ensures>Schedule once for this transition. Service Save and explicit arrangement publication reach the same nexus.</ensures>
+    <exception>Stored native acquisitions and restorations already assigned a route at live delivery expose their initial snapshot, not a notification.</exception>
+    <exception>Direct lease Save alone, failed admission, session-only drafts, repeated Save/publication and membership removal produce no admission notification.</exception>
+    <note>Historical admission is not a guarantee of continuing membership, Document cleanliness or storage acknowledgement. Observation must not change admission policy.</note>
+  </assertion>
+  <assertion id="AdmissionSubscriptionLifetime" concerns="concept:ObserveRouteAdmission" bearer="concept:ResourceService" modality="requirement" origin="revisions/route-admission-observation.xml#AdmissionSubscriptionLifetime">
+    <scope>One registration on one exact service-issued ResourceClient.</scope>
+    <when>A consumer registers, cancels, or becomes eligible for attempted callback entry.</when>
+    <ensures>A live route-less client accepts independent registrations, even of the same observer. A live client already assigned a route returns an inert cancellation operation without replay or retained listener. Refuse subscription on a retired client.</ensures>
+    <ensures>Cancellation is idempotent. Capture the eligible registrations when admission is finalised; later registrations receive no event.</ensures>
+    <ensures>Invoke each eligible registration once unless cancelled or retired before invocation. Recheck cancellation, live client membership, grant cancellation, lease closure and captured Cabinet activation before each invocation.</ensures>
+    <ensures>Client release, owner retirement, lease closure and Cabinet withdrawal prevent subsequent callback entry. Clear obsolete registrations and retained callback references at retirement or completion; a successor never inherits subscriptions.</ensures>
+    <exception>Retirement does not undo an already-entered callback or cancel arbitrary asynchronous work it started.</exception>
+  </assertion>
+  <assertion id="AdmissionDeliveryIsolation" concerns="concept:RouteAdmissionDelivery" bearer="concept:ResourceService" modality="requirement" origin="revisions/route-admission-observation.xml#AdmissionDeliveryIsolation">
+    <scope>Observer scheduling and delivery for one already-live client in its Cabinet activation.</scope>
+    <when>Successful deferred admission has completed and at least one registration is eligible.</when>
+    <ensures>Invoke observers asynchronously after the originating synchronous admission/publication turn completes, never within membership mutation or pending-route iteration. No guarantee relative to settlement of Save or publication.</ensures>
+    <ensures>Deliver only a route identifier, not Workspace, host, writer or Cabinet administration authority.</ensures>
+    <ensures>Do not await observers or let their synchronous throws or returned asynchronous failures reject or roll back admission, Save or publication. Contain failures through an appropriate diagnostic boundary; one failed observer must not suppress another still-eligible observer.</ensures>
+    <ensures>Cancellation or retirement by one observer suppresses subsequent ineligible invocation. Reentrant public operations remain subject to normal authority and lifetime checks.</ensures>
+    <ensures>No notification work on ordinary editing, no polling, new inventory scans, file operations, implicit persistence, presentation, activation or contextual selection. No dispatch scheduled without eligible subscribers.</ensures>
+  </assertion>
 </assertions>

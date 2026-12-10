@@ -57,4 +57,13 @@
   <identity id="ReactionKey" definition="Object identity interpreted within one scope and phase; not a global key." />
   <lifecycle id="ResourceClientLifecycle" definition="Pending, live, closed; independent of route existence and storage acknowledgement." />
   <lifecycle id="WorkspaceMembershipLifecycle" definition="Absent, canonical in memory, acknowledged in storage, removed or retained; separate from a live client." />
+  <contract id="LifetimeScopedObservation" definition="Observation through independent revocable registrations within an owning lifetime. The contract instance binds the provider, event, lifetime, replay policy and delivery policy.">
+    <parameters>provider event lifetime replayPolicy deliveryPolicy</parameters>
+    <requires>Each registration is independent, including duplicate callbacks. Disposal is idempotent. After cancellation or lifetime retirement no callback may begin. Already-entered work may finish. Observer failure is isolated. Delivery conveys no mutation authority.</requires>
+  </contract>
+  <event id="RouteAdmitted" definition="Successful transition of one already-live client without a canonical route to an assigned route in its Cabinet activation. Payload is the route identifier alone." />
+  <contract id="ObserveRouteAdmission" definition="A ResourceClient offers onRouteAdmitted to register a synchronous or asynchronous observer and return its idempotent cancellation.">
+    <policy replay="none" delivery="deferred" cardinality="once per eligible subscription" />
+  </contract>
+  <operation id="RouteAdmissionDelivery" definition="Finish existing deferred admission for this live client and schedule eligible observations after the synchronous turn, independently of persistence." />
 </entities>
