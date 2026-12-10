@@ -1,0 +1,190 @@
+{
+  "inventorySha256": "ce45e4fbf657a750d9b2eca1a1a6daa3c7ee5f31979b9a542e51abd4c319746b",
+  "paths": 5141,
+  "distinctSourceDigests": 4899,
+  "date": {
+    "previouslyAdmitted": 1416,
+    "newlyAdmitted": 301,
+    "distinctNewlyAdmittedSourceDigests": 301,
+    "regressions": [],
+    "nowAdmitted": 1717,
+    "remainingProtected": 3424,
+    "changedFirstReasons": [
+      {
+        "from": "Unqualified or retired Property tei/core/date",
+        "to": "Unqualified or retired Property attitude/admonition",
+        "paths": 1
+      },
+      {
+        "from": "Unqualified or retired Property tei/core/date",
+        "to": "Unqualified or retired Property codex/meta-relation-reference",
+        "paths": 6
+      },
+      {
+        "from": "Unqualified or retired Property tei/core/date",
+        "to": "Unqualified or retired Property codex/trait-reference",
+        "paths": 26
+      },
+      {
+        "from": "Unqualified or retired Property tei/core/date",
+        "to": "Unqualified or retired Property dataPoint",
+        "paths": 1
+      },
+      {
+        "from": "Unqualified or retired Property tei/core/date",
+        "to": "Unqualified or retired Property domain",
+        "paths": 1
+      },
+      {
+        "from": "Unqualified or retired Property tei/core/date",
+        "to": "Unqualified or retired Property underline",
+        "paths": 1
+      },
+      {
+        "from": "Unqualified or retired Property tei/core/date",
+        "to": "editable",
+        "paths": 301
+      }
+    ]
+  },
+  "traitAfterDate": {
+    "previouslyAdmitted": 1717,
+    "newlyAdmitted": 191,
+    "distinctNewlyAdmittedSourceDigests": 191,
+    "regressions": [],
+    "nowAdmitted": 1908,
+    "remainingProtected": 3233,
+    "changedFirstReasons": [
+      {
+        "from": "Unqualified or retired Property codex/trait-reference",
+        "to": "Unqualified or retired Property attitude/consolation",
+        "paths": 1
+      },
+      {
+        "from": "Unqualified or retired Property codex/trait-reference",
+        "to": "Unqualified or retired Property block/font/size",
+        "paths": 6
+      },
+      {
+        "from": "Unqualified or retired Property codex/trait-reference",
+        "to": "Unqualified or retired Property codex/meta-relation-reference",
+        "paths": 25
+      },
+      {
+        "from": "Unqualified or retired Property codex/trait-reference",
+        "to": "Unqualified or retired Property dataPoint",
+        "paths": 1
+      },
+      {
+        "from": "Unqualified or retired Property codex/trait-reference",
+        "to": "Unqualified or retired Property domain",
+        "paths": 1
+      },
+      {
+        "from": "Unqualified or retired Property codex/trait-reference",
+        "to": "Unqualified or retired Property lemma",
+        "paths": 1
+      },
+      {
+        "from": "Unqualified or retired Property codex/trait-reference",
+        "to": "Unqualified or retired Property lexeme",
+        "paths": 2
+      },
+      {
+        "from": "Unqualified or retired Property codex/trait-reference",
+        "to": "Unqualified or retired Property tei/core/unit",
+        "paths": 1
+      },
+      {
+        "from": "Unqualified or retired Property codex/trait-reference",
+        "to": "editable",
+        "paths": 191
+      }
+    ]
+  },
+  "cumulative": {
+    "previouslyAdmitted": 1416,
+    "newlyAdmitted": 492,
+    "distinctNewlyAdmittedSourceDigests": 492,
+    "regressions": [],
+    "nowAdmitted": 1908,
+    "remainingProtected": 3233,
+    "changedFirstReasons": [
+      {
+        "from": "Unqualified or retired Property codex/trait-reference",
+        "to": "Unqualified or retired Property attitude/consolation",
+        "paths": 1
+      },
+      {
+        "from": "Unqualified or retired Property codex/trait-reference",
+        "to": "Unqualified or retired Property block/font/size",
+        "paths": 6
+      },
+      {
+        "from": "Unqualified or retired Property codex/trait-reference",
+        "to": "Unqualified or retired Property codex/meta-relation-reference",
+        "paths": 23
+      },
+      {
+        "from": "Unqualified or retired Property codex/trait-reference",
+        "to": "Unqualified or retired Property dataPoint",
+        "paths": 1
+      },
+      {
+        "from": "Unqualified or retired Property codex/trait-reference",
+        "to": "Unqualified or retired Property domain",
+        "paths": 1
+      },
+      {
+        "from": "Unqualified or retired Property codex/trait-reference",
+        "to": "Unqualified or retired Property lemma",
+        "paths": 1
+      },
+      {
+        "from": "Unqualified or retired Property codex/trait-reference",
+        "to": "Unqualified or retired Property lexeme",
+        "paths": 2
+      },
+      {
+        "from": "Unqualified or retired Property codex/trait-reference",
+        "to": "Unqualified or retired Property tei/core/unit",
+        "paths": 1
+      },
+      {
+        "from": "Unqualified or retired Property codex/trait-reference",
+        "to": "editable",
+        "paths": 167
+      },
+      {
+        "from": "Unqualified or retired Property tei/core/date",
+        "to": "Unqualified or retired Property attitude/admonition",
+        "paths": 1
+      },
+      {
+        "from": "Unqualified or retired Property tei/core/date",
+        "to": "Unqualified or retired Property codex/meta-relation-reference",
+        "paths": 8
+      },
+      {
+        "from": "Unqualified or retired Property tei/core/date",
+        "to": "Unqualified or retired Property dataPoint",
+        "paths": 1
+      },
+      {
+        "from": "Unqualified or retired Property tei/core/date",
+        "to": "Unqualified or retired Property domain",
+        "paths": 1
+      },
+      {
+        "from": "Unqualified or retired Property tei/core/date",
+        "to": "Unqualified or retired Property underline",
+        "paths": 1
+      },
+      {
+        "from": "Unqualified or retired Property tei/core/date",
+        "to": "editable",
+        "paths": 325
+      }
+    ]
+  }
+}

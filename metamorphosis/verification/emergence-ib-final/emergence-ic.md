@@ -8,6 +8,8 @@ The last I-B admission pass checked the identities of 5,141 inventoried paths. I
 
 ## Initial extension cost ledger
 
+The I-C1 delivery records the actual extension, SDK and host changes for dates, Trait references, scholarly inspection and Application closure, alongside the measured admission gains. [I-C1 extension cost ledger](../emergence-ic1/report.md#extension-cost-ledger)
+
 Estimates below are proposals. Before each submission record actual changed surfaces, rejected alternatives, preservation results and any difference from the estimate. Compare cold admission on the same digests, report gains **and losses**, and list newly exposed first refusals. For each admission compare reloaded identities, ranges, lexical values and metadata with the source and verify the protected original's digest. Test refusal on unrecognised variants.
 
 | Capability | Existing SDK reused | Extension changes | SDK changes | Core changes | Justification | Qualification |

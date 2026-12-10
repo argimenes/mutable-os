@@ -1,0 +1,25 @@
+{
+  "paths": 266,
+  "distinctSourceDigests": 263,
+  "byFormat": {
+    "nested DTO": 145,
+    "portable": 121
+  },
+  "literalValuesEncodedAsJson": {
+    "\"0.8em\"": 260,
+    "null": 2,
+    "\"2em\"": 4
+  },
+  "metadataEncodedAsJson": {
+    "{}": 58,
+    "{\"offsetY\": -1}": 18,
+    "[]": 190
+  },
+  "examples": {
+    "\"0.8em\"": "data/michelangelo-letters/1506-12-19-[97da187e].json",
+    "null": "vaults/imported/documents/luca-landucci_diary/1541-08-01-[7134c575].ink",
+    "\"2em\"": "vaults/imported/documents/luca-landucci_diary/frontispiece-[fd5f6e1d].ink"
+  },
+  "intersectingInclusiveNumericRangePairs": 0,
+  "overlapPaths": []
+}

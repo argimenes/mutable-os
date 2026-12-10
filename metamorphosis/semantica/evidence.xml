@@ -367,4 +367,95 @@
     <observed>The sibling departure preserved edits, the Discard choice preserved authored bytes and only the neighbour returned. All four files were intact and no page reported an exception.</observed>
     <limitations>Cold restart uses the last acknowledged Workspace and Desktop. Does not prove atomicity across both files or human consent to the proposed policy.</limitations>
   </record>
+  <record id="UnavailableReadingSetBefore" kind="reported-execution" revision="befe910e25a4ec03e0c609789a9fc8ca6cc5e6c7" producer="I-C1 local and independent qualification" locator="../verification/emergence-ic1/evidence/closure/accepted-ib-control.log" result="conflict">
+    <contradicts ref="assertion:UnavailableMembershipNotice" />
+    <procedure>Close a Flint with two unavailable routes in a real Chrome session.</procedure>
+    <expected>Notice precedes relinquishment.</expected>
+    <observed>Application closed with zero notices.</observed>
+    <limitations>Intentional explicit closure; does not qualify other providers.</limitations>
+  </record>
+  <record id="UnavailableReadingSetQualified" kind="reported-execution" revision="e3f0468fb1400631ecf86f2636a0daca052fc814" producer="I-C1 local and independent qualification" locator="../verification/emergence-ic1/evidence/closure/desktop.json" result="pass">
+    <supports ref="assertion:UnavailableMembershipNotice" />
+    <procedure>Compare ordinary, unavailable, dirty and suspended applications across five real Desktop sessions. Inspect file requests and six files.</procedure>
+    <expected>Consent distinguishes explicit loss from suspension. Closure alone does not save.</expected>
+    <observed>Clean close had no extra dialogue. Veto retained edits; publication determined cold recovery.</observed>
+    <limitations>A trusted caller closing an absent provider without a presentation owns its notice.</limitations>
+  </record>
+  <record id="ScholarlyDateOriginalRefusal" kind="reported-execution" revision="e3f0468fb1400631ecf86f2636a0daca052fc814" producer="I-C1 local and independent qualification" locator="../verification/emergence-ic1/evidence/date-before.tap" result="conflict">
+    <contradicts ref="assertion:ScholarlyDateFidelity" />
+    <procedure>Offer real archived Landucci passages and try cold Save qualification before date registration.</procedure>
+    <expected>An admitted date retains its identity, authored attributes and range.</expected>
+    <observed>The two positive cases failed before registration.</observed>
+    <limitations>This is an extension requirement; historical I-B properly protected an unsupported type.</limitations>
+  </record>
+  <record id="ScholarlyDateUnknownValueBefore" kind="reported-execution" revision="bda93f6558fe2c54ea0ffa6297fe1c5db82e2d86" producer="I-C1 local and independent qualification" locator="../verification/emergence-ic1/evidence/date-value-before.tap" result="conflict">
+    <contradicts ref="assertion:ScholarlyDateFidelity" />
+    <procedure>Supply a previously unseen temporal value to the first date interpretation.</procedure>
+    <expected>The reader identifies an unknown payload as such.</expected>
+    <observed>It returned the same result as an unqualified passage.</observed>
+    <limitations>Controlled variant deliberately outside the observed historical payloads.</limitations>
+  </record>
+  <record id="ScholarlyDateQualified" kind="reported-execution" revision="6d2fe32b3438d46b4605b360dc9d1c3cfc3d8ceb" producer="I-C1 local and independent qualification" locator="../verification/emergence-ic1/evidence/date-after.tap" result="pass">
+    <supports ref="assertion:ScholarlyDateFidelity" />
+    <procedure>Compare named original passages, exact metadata, interval edits and independent cold reopen. Include controlled unknown value and conflicting qualifiers.</procedure>
+    <expected>Carry original distinctions, report ambiguity and retain live anchor behaviour.</expected>
+    <observed>Five checks passed including value diagnostics and native reopening.</observed>
+    <limitations>No inference of historical calendar, exact instant or ambiguous precision.</limitations>
+  </record>
+  <record id="ScholarlyDateBoundedInput" kind="reported-execution" revision="6d2fe32b3438d46b4605b360dc9d1c3cfc3d8ceb" producer="I-C1 local and independent qualification" locator="../verification/emergence-ic1/evidence/date-work.json" result="pass">
+    <supports ref="assertion:ScholarlyDateFidelity" />
+    <procedure>Count interpreter and persistence entries over 16 committed inserts with 1 and 64 unrelated ranges, then explicitly read a date.</procedure>
+    <expected>Typing performs no date interpretation or persistence.</expected>
+    <observed>Zero entries during typing at both populations. The positive control entered the date reader.</observed>
+    <limitations>Calibrated V8 counts on this workload; no screen latency claim.</limitations>
+  </record>
+  <record id="HistoricalTraitOriginalRefusal" kind="reported-execution" revision="e3f0468fb1400631ecf86f2636a0daca052fc814" producer="I-C1 local and independent qualification" locator="../verification/emergence-ic1/evidence/trait-baseline.tap" result="conflict">
+    <contradicts ref="assertion:TraitReferentIntegrity" />
+    <procedure>Offer a Landucci footnote with two distinct Trait Claim references and exercise the reader and storage oracle.</procedure>
+    <expected>Preserve and resolve exact attribution IDs independently of labels.</expected>
+    <observed>Four new checks failed before installation.</observed>
+    <limitations>Protected admission was appropriate under the I-B vocabulary.</limitations>
+  </record>
+  <record id="HistoricalTraitEmptyTargetBefore" kind="reported-execution" revision="6d2fe32b3438d46b4605b360dc9d1c3cfc3d8ceb" producer="I-C1 local and independent qualification" locator="../verification/emergence-ic1/evidence/trait-empty-target-before.tap" result="conflict">
+    <contradicts ref="assertion:TraitReferentIntegrity" />
+    <procedure>Offer the all-zero sentinel as a target in an otherwise admissible portable resource.</procedure>
+    <expected>An absent identity is invalid.</expected>
+    <observed>The first Trait implementation admitted the sentinel.</observed>
+    <limitations>Constructed control; none of the 983 observed target IDs was the sentinel.</limitations>
+  </record>
+  <record id="HistoricalTraitQualified" kind="reported-execution" revision="2e3d7a5eeb762a0134726407cbef315b69d6e813" producer="I-C1 local and independent qualification" locator="../verification/emergence-ic1/evidence/trait-after.tap" result="pass">
+    <supports ref="assertion:TraitReferentIntegrity" />
+    <procedure>Compare source GUIDs with archived Claims, actual cold native files, changes through public writer and independently installed catalogue readers. Exercise malformed catalogue retry.</procedure>
+    <expected>Only the identified Trait Claim resolves. Invalid targets refuse; unavailable storage or catalogue cannot supply identity.</expected>
+    <observed>All six controls passed, including Guid.Empty, same-label collisions, outage and retry.</observed>
+    <limitations>The bundled read-only catalogue supplies historical identity and labels, not the full relationship graph.</limitations>
+  </record>
+  <record id="HistoricalTraitBoundedInput" kind="reported-execution" revision="2e3d7a5eeb762a0134726407cbef315b69d6e813" producer="I-C1 local and independent qualification" locator="../verification/emergence-ic1/evidence/trait-work.json" result="pass">
+    <supports ref="assertion:TraitReferentIntegrity" />
+    <procedure>Count validation, inspection, catalogue and storage work on 16 inserts with 1 and 256 unrelated Traits. Then inspect one.</procedure>
+    <expected>No specialist work on unrelated typing.</expected>
+    <observed>All four counts were zero at both populations. Explicit inspection entered the reader once.</observed>
+    <limitations>One editor workload at two populations; no universal cost bound.</limitations>
+  </record>
+  <record id="ScholarlyInspectionRetirementBefore" kind="reported-execution" revision="bf2fac2a2a597d257ba94b55cc0909099aba113b" producer="I-C1 local and independent qualification" locator="../verification/emergence-ic1/evidence/inspection-lifetime-before.tap" result="conflict">
+    <contradicts ref="assertion:ScholarlyInspectionContinuity" />
+    <procedure>Retire the Text surface in the first independent callback and separately return a throwing label getter.</procedure>
+    <expected>No succeeding lookups or stale dialogs; failed data access is contained.</expected>
+    <observed>Two of four cases failed on the first integrated inspector.</observed>
+    <limitations>Independent controlled readers supplied adversarial but permitted behaviour.</limitations>
+  </record>
+  <record id="ScholarlyInspectionRetirementQualified" kind="reported-execution" revision="2e3d7a5eeb762a0134726407cbef315b69d6e813" producer="I-C1 local and independent qualification" locator="../verification/emergence-ic1/evidence/inspection-lifetime-after.tap" result="pass">
+    <supports ref="assertion:ScholarlyInspectionContinuity" />
+    <procedure>Repeat expiry during first entry, post-dismissal and post-abort completion, throwing getter and literal metadata display.</procedure>
+    <expected>Suppress later entries and output past retirement. Preserve identifiable output on a provider failure.</expected>
+    <observed>All four lifecycle and presentation controls passed.</observed>
+    <limitations>Actual browser and archival label lookup are recorded separately.</limitations>
+  </record>
+  <record id="ScholarlyInspectionTwoOccurrences" kind="reported-execution" revision="2e3d7a5eeb762a0134726407cbef315b69d6e813" producer="I-C1 local and independent qualification" locator="../verification/emergence-ic1/evidence/inspection-browser.json" result="pass">
+    <supports ref="assertion:ScholarlyInspectionContinuity" />
+    <procedure>Mount the actual footnote in two Flint Windows; type, inspect different Traits, then inspect a partial date. Count requests.</procedure>
+    <expected>Unrelated input produces no file or catalogue requests; explicit readers share one load and preserve identities.</expected>
+    <observed>Four retained Trait paths, zero input requests and one catalogue fetch. Date inspection displayed 1496-11 with month precision.</observed>
+    <limitations>Single Chrome build. The source-based comparisons and software counters qualify separate claims.</limitations>
+  </record>
 </evidence>

@@ -116,4 +116,9 @@
   <participant id="LocalEntityReferences" definition="The edition instrument that reads Knowledge records for entity references in its mounted view." />
   <participant id="Scry" definition="The mounted search instrument that consults the Knowledge reader for entity queries." />
   <participant id="FlintApplication" definition="The Application that owns its resource tabs, participant-level discard decision and occurrence lifetimes." />
+  <participant id="ScholarlyMediaExtension" definition="Provider of declared historical source mappings, versioned scholarly annotations and optional occurrence-local interpretation through public contracts." />
+  <contract id="ScholarlyDateAnnotation" definition="Identified passage bearing an authored temporal expression. Its original lexical evidence, qualifiers and interpretation are independent of its current anchor and of any time referent." />
+  <contract id="HistoricalTraitReference" definition="Identified annotation referring in its original namespace to an attributed Trait Claim. Source spelling and extent survive independently of resolution or display label." />
+  <identity id="AttributedTraitClaim" definition="The historical attribution identified by a Claim GUID of subtype Trait. Its subject and characteristic Concept have independent identities." />
+  <operation id="ScholarlyInspection" definition="Explicit occurrence-owned reading of the selected scholarly headers. An independently supplied reader may resolve an attribution without receiving mutation authority." />
 </entities>
