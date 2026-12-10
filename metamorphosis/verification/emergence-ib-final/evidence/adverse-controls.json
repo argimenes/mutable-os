@@ -1,0 +1,86 @@
+[
+  {
+    "source": "588ec294615bb2bf00e356c9e148331b0f5dad7d",
+    "file": "mutable/knowledge.mjs",
+    "replace": "return receipt;",
+    "withText": "return structuredClone(table.get(r.id));",
+    "test": "knowledge-commit",
+    "scenario": "reentrant Knowledge withdrawal",
+    "exit": 1,
+    "failed": [
+      "not ok 1 - reentrant Knowledge withdrawal and replacement respect both publication cohorts and receipts"
+    ]
+  },
+  {
+    "source": "588ec294615bb2bf00e356c9e148331b0f5dad7d",
+    "file": "mutable/knowledge.mjs",
+    "replace": "if (lifetime?.aborted) return;",
+    "withText": "/* Ignore owner until its cleanup listener runs. */",
+    "test": "knowledge-commit",
+    "scenario": "a retired Knowledge owner",
+    "exit": 1,
+    "failed": [
+      "not ok 1 - a retired Knowledge owner cannot enter during abort cleanup or after same-function replacement"
+    ]
+  },
+  {
+    "source": "588ec294615bb2bf00e356c9e148331b0f5dad7d",
+    "file": "mutable/knowledge.mjs",
+    "replace": "void reportReaderFailure(reason);",
+    "withText": "throw reason;",
+    "test": "knowledge-commit",
+    "scenario": "Cardex Apply receives",
+    "exit": 1,
+    "failed": [
+      "not ok 1 - Cardex Apply receives the installed record despite a failed reader and diagnostic"
+    ]
+  },
+  {
+    "source": "588ec294615bb2bf00e356c9e148331b0f5dad7d",
+    "file": "mutable/knowledge.mjs",
+    "replace": "Promise.resolve(result).catch(reportReaderFailure);",
+    "withText": "Promise.resolve(result).catch(() => {});",
+    "test": "knowledge-commit",
+    "scenario": "Knowledge failure detaches",
+    "exit": 1,
+    "failed": [
+      "not ok 1 - Knowledge failure detaches before reentrant diagnosis and asynchronous failure preserves successor"
+    ]
+  },
+  {
+    "source": "588ec294615bb2bf00e356c9e148331b0f5dad7d",
+    "file": "mutable/knowledge.mjs",
+    "replace": "      const old = patch.id",
+    "withText": "      Array.from(table.values());\n      const old = patch.id",
+    "test": "knowledge-commit",
+    "scenario": "a Knowledge commit looks up",
+    "exit": 1,
+    "failed": [
+      "not ok 1 - a Knowledge commit looks up its target without enumerating unrelated records"
+    ]
+  },
+  {
+    "source": "588ec294615bb2bf00e356c9e148331b0f5dad7d",
+    "file": "mutable/admission-observation.mts",
+    "replace": "void reportRouteObserverFailure(error);",
+    "withText": "console.error(error);",
+    "test": "route-admission-observation",
+    "scenario": "throwing and rejecting route diagnostics",
+    "exit": 1,
+    "failed": [
+      "not ok 1 - throwing and rejecting route diagnostics preserve subsequent callbacks and service Save"
+    ]
+  },
+  {
+    "source": "588ec294615bb2bf00e356c9e148331b0f5dad7d",
+    "file": "mutable/admission-observation.mts",
+    "replace": "Promise.resolve(notify(route)).catch(reportRouteObserverFailure);",
+    "withText": "Promise.resolve(notify(route)).catch((reason) => console.error(reason));",
+    "test": "route-admission-observation",
+    "scenario": "throwing and rejecting route diagnostics",
+    "exit": 1,
+    "failed": [
+      "not ok 1 - throwing and rejecting route diagnostics preserve subsequent callbacks and service Save"
+    ]
+  }
+]

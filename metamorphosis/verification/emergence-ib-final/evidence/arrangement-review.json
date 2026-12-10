@@ -1,0 +1,24 @@
+{
+  "pages": [
+    {
+      "exceptions": []
+    },
+    {
+      "exceptions": []
+    }
+  ],
+  "controls": [
+    {
+      "legacyVisible": [
+        "Listed.inkRoute assigned",
+        "Missing-from-layout.inkRoute assigned"
+      ],
+      "canonicalRoutes": 2
+    },
+    {
+      "dormantDefinition": "independent/unknown-window@9",
+      "retainedRouteCount": 1
+    }
+  ],
+  "browser": "158.0.8127.108"
+}

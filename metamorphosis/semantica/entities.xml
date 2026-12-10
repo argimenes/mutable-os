@@ -115,4 +115,5 @@
   <participant id="Cardex" definition="The Knowledge editor. Queries and observes through its reader and submits record mutations through its separate writer." />
   <participant id="LocalEntityReferences" definition="The edition instrument that reads Knowledge records for entity references in its mounted view." />
   <participant id="Scry" definition="The mounted search instrument that consults the Knowledge reader for entity queries." />
+  <participant id="FlintApplication" definition="The Application that owns its resource tabs, participant-level discard decision and occurrence lifetimes." />
 </entities>

@@ -281,4 +281,90 @@
     <observed>The diagnostic error escaped the dispatch task. Healthy entries were zero. Baseline route tests use a working diagnostic and remain qualified at their stated scope.</observed>
     <limitations>Adversarial replacement of the platform diagnostic. No write, save failure or production frequency was demonstrated. The strengthened diagnostic requirement in programme IV applies to ink.</limitations>
   </record>
+  <record id="KnowledgeOriginalWriteAndLifetime" kind="reported-execution" revision="a16d8e219d12070d94d8a293ce6c5aa7489e48a5" producer="I-B Final qualification" locator="../verification/emergence-ib-final/evidence/baseline-commit.tap" result="conflict">
+    <contradicts ref="assertion:KnowledgeWriteOutcome" />
+    <contradicts ref="assertion:KnowledgeObserverEligibility" />
+    <procedure>Run public provider and Cardex scenarios from d187a2e4 against the unmodified a16d8e21 implementation.</procedure>
+    <expected>An installed record has a successful detached receipt and eligible readers remain independent.</expected>
+    <observed>Cardex, duplicate registrations, reentrant cohorts, owner abort and failure handling failed. A refused write and bounded table lookup passed.</observed>
+    <limitations>One in-memory session provider. The baseline had no signal parameter.</limitations>
+  </record>
+  <record id="KnowledgeQualifiedWriteAndLifetime" kind="reported-execution" revision="3aa01395e190c56a4135b7fc72881053077b1efb" producer="I-B Final qualification" locator="../verification/emergence-ib-final/evidence/corrected-commit.tap" result="pass">
+    <supports ref="assertion:KnowledgeWriteOutcome" />
+    <supports ref="assertion:KnowledgeObserverEligibility" />
+    <procedure>Run the same public and mounted Cardex scenarios including synchronous and delayed failure, a reentrant write and independent lookup after return.</procedure>
+    <expected>Return the installed version to its own caller. Enter each eligible interest and preserve healthy peers.</expected>
+    <observed>Seven Knowledge cases passed. At 1 and 4,096 seeded records the target write used one lookup, no table enumeration and one healthy delivery.</observed>
+    <limitations>Synchronous entry only. A pending receiver can finish after revocation. Counts exclude initial seeding and explicit reader searches.</limitations>
+  </record>
+  <record id="KnowledgeRevokerRelease" kind="reported-execution" revision="588ec294615bb2bf00e356c9e148331b0f5dad7d" producer="I-B Final qualification" locator="../verification/emergence-ib-final/independent-review.md" result="pass">
+    <supports ref="assertion:KnowledgeObserverEligibility" />
+    <procedure>Keep only a stopped registration handle and probe a captured receiver object across forced GC turns. Compare with c7712fff and the dropped-handle control.</procedure>
+    <expected>A stopped handle releases its direct link to reader and owning registration.</expected>
+    <observed>The captured object was retained at c7712fff and collectible at 588ec294 while the stopped handle was held.</observed>
+    <limitations>Node 22 collection observation paired with source inspection. No universal garbage collection deadline.</limitations>
+  </record>
+  <record id="RouteDiagnosticAcceptedBaseline" kind="reported-execution" revision="a16d8e219d12070d94d8a293ce6c5aa7489e48a5" producer="I-B Final qualification" locator="../verification/emergence-ib-final/evidence/route-diagnostic-before.json" result="conflict">
+    <contradicts ref="assertion:AdmissionDeliveryIsolation" />
+    <procedure>Replay the Programme IV throwing-diagnostic dispatcher witness.</procedure>
+    <expected>A healthy second receiver can enter.</expected>
+    <observed>Diagnostic failure escaped and healthy entries were zero.</observed>
+    <limitations>Private dispatcher with a held microtask. Historical Programme IV evidence remains at 811f5ff6.</limitations>
+  </record>
+  <record id="RouteDiagnosticRecovered" kind="reported-execution" revision="3aa01395e190c56a4135b7fc72881053077b1efb" producer="I-B Final qualification" locator="../verification/emergence-ib-final/evidence/route-diagnostic-after.json" result="pass">
+    <supports ref="assertion:AdmissionDeliveryIsolation" />
+    <procedure>Repeat the same private dispatcher witness after the correction.</procedure>
+    <expected>One healthy receiver and a completed dispatch.</expected>
+    <observed>One healthy entry, no escaped error.</observed>
+    <limitations>The real Save and asynchronous failure cases are in the separate public run.</limitations>
+  </record>
+  <record id="RouteSaveDiagnosticIsolation" kind="reported-execution" revision="3aa01395e190c56a4135b7fc72881053077b1efb" producer="I-B Final qualification" locator="../verification/emergence-ib-final/evidence/corrected-commit.tap" result="pass">
+    <supports ref="assertion:AdmissionDeliveryIsolation" />
+    <procedure>Exercise the real resource Save with a throwing and a rejecting callback, and throwing and rejecting diagnostics.</procedure>
+    <expected>Healthy receiver, correct route and repeat Save after cleanup.</expected>
+    <observed>All 19 route cases passed, including the new public Save test.</observed>
+    <limitations>Runtime under Node. Chrome headless acquisition and presentation evidence is separate.</limitations>
+  </record>
+  <record id="DesktopInterruptedReceiptBaseline" kind="reported-execution" revision="a16d8e219d12070d94d8a293ce6c5aa7489e48a5" producer="I-B Final qualification" locator="../verification/emergence-ib-final/evidence/df03-baseline-pinned.tap" result="conflict">
+    <contradicts ref="assertion:ConditionalReplacementAcknowledgement" />
+    <procedure>Exercise loopback truncation after actual folder replacement. Check the installed file, captured receipt, competing generation and arrangement ordering.</procedure>
+    <expected>Verified captured bytes or preserved conflict.</expected>
+    <observed>Six adverse scenarios failed. Ordinary success and authoritative refusal passed.</observed>
+    <limitations>Fixture interrupts the response on purpose. Its frequency on real networks is unmeasured.</limitations>
+  </record>
+  <record id="DesktopInterruptedReceiptQualified" kind="reported-execution" revision="e53faf30fcfc2c8c917acf4e3bac66b6cb40c84e" producer="I-B Final qualification" locator="../verification/emergence-ib-final/evidence/df03-qualified.tap" result="pass">
+    <supports ref="assertion:ConditionalReplacementAcknowledgement" />
+    <procedure>Run the seven interrupted and intact controls at the actual Desktop transport plus the independent package client and associated authority witnesses.</procedure>
+    <expected>Only a complete receipt or verified read-back can acknowledge the image. A conflict preserves the competing file.</expected>
+    <observed>72 focused checks passed. Document and arrangement used their own pinned namespace and checkpoint.</observed>
+    <limitations>Exact-byte verification establishes content at read time. Directory durability and attribution to a particular writer require separate evidence.</limitations>
+  </record>
+  <record id="DirtyLastOwnerBaseline" kind="reported-execution" revision="a16d8e219d12070d94d8a293ce6c5aa7489e48a5" producer="I-B Final qualification" locator="../verification/emergence-ib-final/evidence/closure/dirty-guard-before.log" result="conflict">
+    <contradicts ref="assertion:DirtyLastOwnerClose" />
+    <procedure>Use two real Flint controls to request close and withdraw the sibling while the host awaits approval.</procedure>
+    <expected>The last dirty editor needs valid consent to close.</expected>
+    <observed>The sibling closed and the original unmounted. Authored bytes did not contain the edit.</observed>
+    <limitations>Deliberate interleaving in Chrome. No autosave or crash recovery is promised.</limitations>
+  </record>
+  <record id="CloseGroupGuardBaseline" kind="reported-execution" revision="a16d8e219d12070d94d8a293ce6c5aa7489e48a5" producer="I-B Final qualification" locator="../verification/emergence-ib-final/evidence/closure/group-before.tap" result="conflict">
+    <contradicts ref="assertion:DirtyLastOwnerClose" />
+    <procedure>Change surviving participation while an earlier guard waits and attempt to mutate the group passed to another guard.</procedure>
+    <expected>No provider can invalidate a peer decision and then retire on its behalf.</expected>
+    <observed>Both independent host controls failed.</observed>
+    <limitations>Uses public Application providers under Node.</limitations>
+  </record>
+  <record id="CloseGroupGuardQualified" kind="reported-execution" revision="3aa01395e190c56a4135b7fc72881053077b1efb" producer="I-B Final qualification" locator="../verification/emergence-ib-final/evidence/closure/group-after.tap" result="pass">
+    <supports ref="assertion:DirtyLastOwnerClose" />
+    <procedure>Repeat the stale participation and mutable group controls against the corrected host.</procedure>
+    <expected>Recheck the decision at entry and retirement against an immutable cohort.</expected>
+    <observed>Both controls passed.</observed>
+    <limitations>Scoped host behaviour. Policy for explicit abandonment requires human review.</limitations>
+  </record>
+  <record id="DirtyLastOwnerRecovered" kind="reported-execution" revision="3aa01395e190c56a4135b7fc72881053077b1efb" producer="I-B Final qualification" locator="../verification/emergence-ib-final/evidence/closure/retired-routes.json" result="pass">
+    <supports ref="assertion:DirtyLastOwnerClose" />
+    <procedure>Restart three real Cabinet sessions. Concurrently release a sibling tab. Exercise Keep editing, explicit Discard and subsequent Workspace publication.</procedure>
+    <expected>Preserve the last dirty editor on stale approval. Recover the retained neighbour after publication.</expected>
+    <observed>The sibling departure preserved edits, the Discard choice preserved authored bytes and only the neighbour returned. All four files were intact and no page reported an exception.</observed>
+    <limitations>Cold restart uses the last acknowledged Workspace and Desktop. Does not prove atomicity across both files or human consent to the proposed policy.</limitations>
+  </record>
 </evidence>

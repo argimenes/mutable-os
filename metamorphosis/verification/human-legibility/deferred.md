@@ -38,6 +38,10 @@ console.log(peerEntries)
 
 **Disposition.** Open for independent architectural investigation immediately after Programme IV review. Establish who owns each registration and its lifetime, including duplicate callbacks, instrument replacement and direct reader clients. For DF07, require the ordinary writer to return the installed record once despite synchronous, asynchronous and diagnostic failures, then query by its ID and check a healthy peer. Distinguish an actual refused write with zero installations. For DF08, withdraw before a peer's turn, reactivate at the same logical address and require zero withdrawn entries and a functioning new reader. Compare unrelated writes and ordinary Document editing. Any future conformance to lifetime-scoped observation requires its own contextual binding and witnesses.
 
+## I-B Final disposition · 11 December 2026
+
+DF01 and DF02 have qualified corrections. DF03 recurred in the shipping Mutable transport. I-B Final repairs its receipt and read-back boundary. DF04–DF06 retain their separate research or evidence requirements. The final Knowledge repairs address DF07, DF08 and independent duplicate registrations. The historical observations above remain attached to their original revisions. [Deferred triage and pinned HTTP witnesses](../emergence-ib-final/deferred-review.md) · [Final qualification](../emergence-ib-final/report.md)
+
 ## Glossary
 
 - [Save checkpoint](../../ontology/glossary.md#term-checkpoint) — A captured content identity that can later be acknowledged by the manual-save path.

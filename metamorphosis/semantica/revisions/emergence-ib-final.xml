@@ -45,10 +45,10 @@
     <when>The caller supplies captured bytes for an explicit replacement and the host may have installed them.</when>
     <ensures>Accept a complete provider receipt or verify exact captured bytes at the pinned filename. An ambiguous response cannot establish failure or advance the checkpoint. Preserve conflicts and keep an unresolved replacement available for a later explicit retry.</ensures>
   </assertion>
-  <assertion id="DirtyLastOwnerClose" concerns="concept:HostAbandonment concept:ApplicationSovereignty" bearer="concept:ApplicationHost" modality="requirement">
+  <assertion id="DirtyLastOwnerClose" concerns="concept:HostAbandonment concept:ApplicationSovereignty" bearer="concept:ApplicationHost concept:FlintApplication" modality="requirement">
     <scope>Approved explicit Application group close with dirty Document participation shared across Flint instances.</scope>
     <when>The host awaits close decisions and surviving participation may change before retirement.</when>
-    <ensures>Retire the group only while the consent and surviving participation on which its dirty Document decisions depended remain valid. Withdrawal of the last other participant cannot silently authorise discarding edits.</ensures>
+    <ensures>Retire the group only while the consent and surviving participation on which its dirty Document decisions depended remain valid. Withdrawal of the last other participant cannot silently authorise discarding edits. A provider can inspect the closing group without changing the membership used by its peers or the host.</ensures>
   </assertion>
   <amend ref="assertion:AdmissionDeliveryIsolation">
     <requires>A throwing diagnostic or its rejected asynchronous result cannot interrupt peer delivery, cleanup or admission, including when reporting an observer rejection.</requires>

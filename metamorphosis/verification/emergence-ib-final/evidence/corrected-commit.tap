@@ -1,0 +1,147 @@
+TAP version 13
+# (node:56535) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: refused Knowledge writes install nothing and successful receipts are detached
+ok 1 - refused Knowledge writes install nothing and successful receipts are detached
+  ---
+  duration_ms: 4.447125
+  ...
+# Subtest: Cardex Apply receives the installed record despite a failed reader and diagnostic
+ok 2 - Cardex Apply receives the installed record despite a failed reader and diagnostic
+  ---
+  duration_ms: 125.402541
+  ...
+# Subtest: Knowledge registrations have no replay and duplicate callbacks withdraw independently
+ok 3 - Knowledge registrations have no replay and duplicate callbacks withdraw independently
+  ---
+  duration_ms: 1.149625
+  ...
+# Subtest: reentrant Knowledge withdrawal and replacement respect both publication cohorts and receipts
+ok 4 - reentrant Knowledge withdrawal and replacement respect both publication cohorts and receipts
+  ---
+  duration_ms: 7.780083
+  ...
+# Subtest: a retired Knowledge owner cannot enter during abort cleanup or after same-function replacement
+ok 5 - a retired Knowledge owner cannot enter during abort cleanup or after same-function replacement
+  ---
+  duration_ms: 0.779709
+  ...
+# Subtest: Knowledge failure detaches before reentrant diagnosis and asynchronous failure preserves successor
+ok 6 - Knowledge failure detaches before reentrant diagnosis and asynchronous failure preserves successor
+  ---
+  duration_ms: 2.644667
+  ...
+# Subtest: a Knowledge commit looks up its target without enumerating unrelated records
+ok 7 - a Knowledge commit looks up its target without enumerating unrelated records
+  ---
+  duration_ms: 15.260041
+  ...
+# {"population":1,"targetLookups":1,"tableEnumerations":0,"entries":1}
+# {"population":4096,"targetLookups":1,"tableEnumerations":0,"entries":1}
+# (node:56538) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:56538) MaxListenersExceededWarning: Possible EventTarget memory leak detected. 11 abort listeners added to [AbortSignal]. MaxListeners is 10. Use events.setMaxListeners() to increase limit
+# Subtest: service Save finalises once for independent registrations and never replays a snapshot
+ok 8 - service Save finalises once for independent registrations and never replays a snapshot
+  ---
+  duration_ms: 221.1955
+  ...
+# Subtest: publication retries refused admission and delivers canonical membership despite Workspace save failure
+ok 9 - publication retries refused admission and delivers canonical membership despite Workspace save failure
+  ---
+  duration_ms: 40.282834
+  ...
+# Subtest: queued delivery respects cancel
+ok 10 - queued delivery respects cancel
+  ---
+  duration_ms: 32.908125
+  ...
+# Subtest: queued delivery respects release
+ok 11 - queued delivery respects release
+  ---
+  duration_ms: 27.711625
+  ...
+# Subtest: queued delivery respects owner
+ok 12 - queued delivery respects owner
+  ---
+  duration_ms: 40.375666
+  ...
+# Subtest: queued delivery respects lease
+ok 13 - queued delivery respects lease
+  ---
+  duration_ms: 27.65275
+  ...
+# Subtest: queued delivery respects withdraw-reactivate
+ok 14 - queued delivery respects withdraw-reactivate
+  ---
+  duration_ms: 15.147042
+  ...
+# Subtest: queued delivery respects release-reactivate
+ok 15 - queued delivery respects release-reactivate
+  ---
+  duration_ms: 31.141792
+  ...
+# Subtest: throws, rejection and callback reentry isolate siblings and preserve Save
+ok 16 - throws, rejection and callback reentry isolate siblings and preserve Save
+  ---
+  duration_ms: 15.648291
+  ...
+# Subtest: ordinary typing beside 1 subscribed clients has zero admission work
+ok 17 - ordinary typing beside 1 subscribed clients has zero admission work
+  ---
+  duration_ms: 27.829417
+  ...
+# Subtest: ordinary typing beside 32 subscribed clients has zero admission work
+ok 18 - ordinary typing beside 32 subscribed clients has zero admission work
+  ---
+  duration_ms: 79.191292
+  ...
+# Subtest: native clients always expose observation alongside ordinary admission
+ok 19 - native clients always expose observation alongside ordinary admission
+  ---
+  duration_ms: 23.162625
+  ...
+# Subtest: observation starts at live delivery when the same Cabinet was reactivated during acquisition
+ok 20 - observation starts at live delivery when the same Cabinet was reactivated during acquisition
+  ---
+  duration_ms: 14.93875
+  ...
+# Subtest: an entered asynchronous observer can outlive Save and retirement
+ok 21 - an entered asynchronous observer can outlive Save and retirement
+  ---
+  duration_ms: 14.493042
+  ...
+# Subtest: the real Workspace writer refuses its own filename without admitting or notifying
+ok 22 - the real Workspace writer refuses its own filename without admitting or notifying
+  ---
+  duration_ms: 25.866166
+  ...
+# Subtest: reselecting the current Cabinet or releasing a provisional Cabinet preserves the interval
+ok 23 - reselecting the current Cabinet or releasing a provisional Cabinet preserves the interval
+  ---
+  duration_ms: 16.634416
+  ...
+# Subtest: a still-live old client cannot enrol after same-object reactivation
+ok 24 - a still-live old client cannot enrol after same-object reactivation
+  ---
+  duration_ms: 33.725625
+  ...
+# Subtest: initial stored admission can withdraw its Cabinet before observation captures the delivery interval
+ok 25 - initial stored admission can withdraw its Cabinet before observation captures the delivery interval
+  ---
+  duration_ms: 24.463792
+  ...
+# Subtest: throwing and rejecting route diagnostics preserve subsequent callbacks and service Save
+ok 26 - throwing and rejecting route diagnostics preserve subsequent callbacks and service Save
+  ---
+  duration_ms: 65.082916
+  ...
+1..26
+# tests 26
+# suites 0
+# pass 26
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6514.990333

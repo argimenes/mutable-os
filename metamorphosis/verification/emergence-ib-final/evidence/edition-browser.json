@@ -1,0 +1,28 @@
+{
+  "browser": "158.0.8127.108",
+  "empty": {
+    "launchers": 0,
+    "windows": 0
+  },
+  "cardex": {
+    "otherApplications": 0,
+    "createdAndRetrieved": true,
+    "documentInspection": "No open Document"
+  },
+  "alternative": {
+    "paragraphs": 12,
+    "literalHits": 2,
+    "collectiveLinkSegments": 2,
+    "navigatedMention": "Florence",
+    "mapShapes": 2,
+    "lastParagraphScrollCSSPixels": 178,
+    "optionalSummaryCount": 2,
+    "sourceCloseRetiredMap": true
+  },
+  "readOnly": {
+    "literalHits": 2,
+    "authoringActions": 0
+  },
+  "errors": [],
+  "unexpectedRequests": []
+}
