@@ -83,4 +83,13 @@
     <note>Do not silently reinterpret the prepared-object identity used by existing route reservation or admission logic.</note>
   </identity>
   <state id="AdmissionObserverRegistrations" definition="Per-client independently revocable registrations and the index of nonempty client maps that must be cleared at withdrawal. This state grants neither selection nor admission authority." />
+  <participant id="EditionInkEmphasis" definition="The mounted edition's provider of transient Property emphasis, shared by the edition's requesters and its registered ink renderer." />
+  <participant id="EditionInkDrawing" definition="Presentation participant that owns one Segment's retained ink group, its eligibility interval and the coherent application of emphasis to that group." />
+  <lifecycle id="EditionInkDrawingLifetime" definition="The interval in which this exact drawing can receive emphasis from this exact mounted edition. Retirement of either ends eligibility. A replacement drawing can use the same Property and Segment identifiers." />
+  <event id="PropertyEmphasisRefresh" definition="After one requester replaces its interest set, refresh each Property whose membership in that request changed. At observer entry its current effective emphasis is true if any live request in the edition includes it.">
+    <note>Overlapping requests can yield successive equal levels. Initial delivery samples the current level when a registration joins.</note>
+  </event>
+  <contract id="ObserveEditionInkEmphasis" definition="A drawing receives the current Boolean emphasis for one edition-local Property within its drawing and mount lifetimes. Each enrolment owns an independent revoker.">
+    <policy replay="current level at registration" delivery="synchronous at join and refresh" cardinality="one initial sample, then once per eligible registration per affected Property refresh" />
+  </contract>
 </entities>

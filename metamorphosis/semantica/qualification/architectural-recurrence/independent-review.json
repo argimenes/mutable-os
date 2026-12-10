@@ -1,0 +1,28 @@
+{
+  "producer": "Independent repository reader",
+  "reviewed": "658ab957c46527abae793e7490ec3794f7d903b4",
+  "rechecked": "811f5ff606e5efc9abf652f847f1ad193538de0e",
+  "sample": {
+    "rule": "Sort named function declarations in the five changed runtime files by SHA-256 of ArchitecturalRecurrence: plus repository-relative file plus colon plus function name; inspect the lowest hash.",
+    "declaration": "deliverCurrentEmphasis",
+    "firstPopulation": 13,
+    "finalPopulation": 14,
+    "sha256": "194df79a2888932d6bab3485d241df0131c28415559c93715e29732b0579d126",
+    "prediction": "Synchronous Boolean, fresh level and eligibility, failure-local removal before diagnosis.",
+    "observed": "Live map membership at dispatch, mount and drawing check at entry, current union, then receiver. Catch detaches before invoking console."
+  },
+  "firstFinding": {
+    "action": "Independent renderer returns a throwing withdrawal and its owner repeats disposal.",
+    "groupsStillMounted": 1,
+    "pathsStillMounted": 2,
+    "removedPaths": 0,
+    "escaped": "release"
+  },
+  "recheck": {
+    "ordinaryAndLateHandle": "Each attempted withdrawal once. The throwing diagnostic saw zero remaining paths. Repeated disposal was inert.",
+    "pathsRemovedPerDrawing": 2,
+    "finalGroups": 0,
+    "tests": "23 focused tests passed including registered two-Segment cleanup.",
+    "disposition": "No blocking findings in the approved edition observation scope. Human acceptance pending."
+  }
+}

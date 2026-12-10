@@ -1,0 +1,31 @@
+{
+  "sourceRevision": "811f5ff606e5efc9abf652f847f1ad193538de0e",
+  "catalogueBlobs": {
+    "entities.xml": "e4e64f5bd1708a36f4a2a3057d2c1b984462a744",
+    "relationships.xml": "17d8b0e56aad1aa133f7ce3a414b06b3eb594fff",
+    "assertions.xml": "9470120bc923e1065b0223ab74338bf777d51cba",
+    "evidence.xml": "d46822d1d8ac722f705170eb0b3ed322e381377c"
+  },
+  "unchangedCanonicalDefinition": true,
+  "scope": "Read-only comparisons against programme-specific expectations. Structure and presence of passing records do not prove their content.",
+  "checkedConditions": [
+    "Exactly the two named subjects conform to the original parent",
+    "Ink policy declares current replay and synchronous delivery",
+    "Each ink assertion has a passing execution record"
+  ],
+  "unmodifiedCatalogue": "pass",
+  "negativeControls": [
+    {
+      "disposableModelChange": "copied parent concept",
+      "rejection": "expected both contracts at the original abstraction"
+    },
+    {
+      "disposableModelChange": "route replay on ink",
+      "rejection": "incorrect ink policies"
+    },
+    {
+      "disposableModelChange": "claim without behavioural witnesses",
+      "rejection": "missing passing behavioural witness for InkRegistrationContinuity"
+    }
+  ]
+}

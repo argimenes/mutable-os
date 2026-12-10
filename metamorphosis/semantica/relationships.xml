@@ -109,6 +109,11 @@
   <relation subject="concept:CabinetPersistence" predicate="owns" object="concept:ContinuousCabinetActivation" />
   <relation subject="concept:ContinuousCabinetActivation" predicate="distinctFrom" object="concept:CabinetActivation" />
   <relation subject="concept:AdmissionObservationMechanics" predicate="uses" object="concept:ContinuousCabinetActivation" />
+  <relation subject="concept:ObserveEditionInkEmphasis" predicate="conforms" object="concept:LifetimeScopedObservation" />
+  <relation subject="concept:ObserveEditionInkEmphasis" predicate="boundedBy" object="concept:EditionInkDrawingLifetime" />
+  <relation subject="concept:ObserveEditionInkEmphasis" predicate="observes" object="concept:PropertyEmphasisRefresh" />
+  <relation subject="concept:EditionInkEmphasis" predicate="provides" object="concept:ObserveEditionInkEmphasis" />
+  <relation subject="concept:EditionInkDrawing" predicate="consumes" object="concept:ObserveEditionInkEmphasis" />
   <coverage status="partial">
     <unrepresented target="concept:GrantVerifier" role="provider" locator="chrysalis-i/desktop/host.mts:86">Host authentication is traced by Astra but has no inline site in this bounded slice.</unrepresented>
     <unrepresented target="concept:HostAbandonment" role="trusted approval and retirement" locator="chrysalis-i/desktop/host.mts:439">Not all host close paths annotated; preserve the admitted host authority.</unrepresented>

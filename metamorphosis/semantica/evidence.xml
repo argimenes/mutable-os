@@ -189,4 +189,96 @@
     <observed>Four of four failed: ineffective cancellation, synchronous delivery, ignored interval identity and ignored originating prepared Cabinet.</observed>
     <limitations>Selected defects only.</limitations>
   </record>
+  <record id="InkBaselineConflicts" kind="reported-execution" revision="5e1f1111cc0d41df0bcda65c84b6bfaff356dd79" producer="Codex, Programme IV local qualification" locator="qualification/architectural-recurrence/baseline-ink.tap" result="fail">
+    <contradicts ref="assertion:InkRegistrationContinuity" />
+    <contradicts ref="assertion:InkLevelDelivery" />
+    <procedure>Run the translated witness harness against the unmodified Chrysalis baseline in a Git archive.</procedure>
+    <expected>A conforming provider preserves duplicate registrations, successors, replay and entry eligibility.</expected>
+    <observed>Eight adverse scenarios failed on the prior implementation. The local-work fixture already passed.</observed>
+    <limitations>Translation test harness at 811f5ff6 injected into the archived baseline. Failures qualify these fixtures, not their incidence in user sessions.</limitations>
+  </record>
+  <record id="InkRegistrationQualification" kind="reported-execution" revision="811f5ff606e5efc9abf652f847f1ad193538de0e" producer="Codex, Programme IV local qualification" locator="qualification/architectural-recurrence/suite.tap" result="pass">
+    <supports ref="assertion:InkRegistrationContinuity" />
+    <procedure>Exercise duplicate receivers, obsolete revokers, borrower and mount abort, withdrawal, synchronous retirement inside initial enrolment, late handle release and remount.</procedure>
+    <expected>A surviving peer gets subsequent changes. A retired drawing cannot enter while its initial receiver is still on the stack.</expected>
+    <observed>The initial receiver completed once, the late handle released once, and no stale eligibility check ran on the next request. The independent renderer also released each mounted subscription.</observed>
+    <limitations>Single-dispatcher execution. Counters establish removal from delivery, not a heap-retention proof.</limitations>
+  </record>
+  <record id="InkReentryQualification" kind="reported-execution" revision="811f5ff606e5efc9abf652f847f1ad193538de0e" producer="Codex, Programme IV local qualification" locator="qualification/architectural-recurrence/suite.tap" result="pass">
+    <supports ref="assertion:InkLevelDelivery" />
+    <supports ref="assertion:InkObservationLocality" />
+    <procedure>Use the native renderer and a synchronous intercepted DOM write. Compare delivered levels to an independent union of requester interests and inspect the settled SVG class and retained paths. Exercise initial and subsequent throws, rejection and a reentrant throwing diagnostic.</procedure>
+    <expected>Every eligible entry samples the current level, and a superseded outer write cannot leave stale presentation. Failure cannot corrupt requests or peers.</expected>
+    <observed>Native class matched after true/false reentry and after overlap. Joining receiver sampled once. Failed receiver never reentered its diagnostic, and a fresh observer saw the installed level.</observed>
+    <limitations>Adversarial DOM interleaving uses jsdom. An already-entered callback can continue arbitrary independent work.</limitations>
+  </record>
+  <record id="InkWorkQualification" kind="reported-execution" revision="811f5ff606e5efc9abf652f847f1ad193538de0e" producer="Codex, Programme IV local qualification" locator="qualification/architectural-recurrence/suite.tap" result="pass">
+    <supports ref="assertion:InkObservationLocality" />
+    <procedure>Hold one requester and target registration fixed. Increase unrelated editions and Property groups from 1 to 64. Count index access, enumeration and entries.</procedure>
+    <expected>One target group lookup, zero group enumerations, one eligible entry and zero unrelated entries.</expected>
+    <observed>Both scales matched all four counts. The ordinary input, mention rebase, snapshot and route notification bounded-work tests also passed.</observed>
+    <limitations>Counts apply to native Map traversal and these operations. A cold initial mount and whole-edition cleanup have different costs.</limitations>
+  </record>
+  <record id="InkFlintQualification" kind="reported-execution" revision="811f5ff606e5efc9abf652f847f1ad193538de0e" producer="Codex, Programme IV local qualification" locator="qualification/architectural-recurrence/flint-after.json" result="pass">
+    <supports ref="assertion:InkObservationLocality" />
+    <supports ref="assertion:InkLevelDelivery" />
+    <procedure>Drive real Chrome through scholarly reading, hover, reduced motion, typing, independent instruments and Undo/Redo on the Michelangelo specimen.</procedure>
+    <expected>Preserve SVG paths, local rendering and unrelated typing work.</expected>
+    <observed>All 259 paths retained during hover, zero native range reads, zero unrelated row mutations and zero file requests during 12 typed inputs.</observed>
+    <limitations>One paired headless workload. Browser timing is descriptive. Real hover complements the forced reentrant DOM witness.</limitations>
+  </record>
+  <record id="InkControlSensitivity" kind="reported-execution" revision="811f5ff606e5efc9abf652f847f1ad193538de0e" producer="Codex, Programme IV local qualification" locator="qualification/architectural-recurrence/defect-checks.json" result="pass">
+    <supports ref="assertion:InkRegistrationContinuity" />
+    <supports ref="assertion:InkLevelDelivery" />
+    <procedure>Apply one documented defect at a time to a disposable archive. Run its named witness.</procedure>
+    <expected>Each mutation fails the intended behavioural test.</expected>
+    <observed>Ten of ten failed, including delayed eligibility, diagnostic ordering, stale final SVG and transplanting the route no-replay policy.</observed>
+    <limitations>Each entry records its exact replacement, resulting file hash and failed assertion. Selected controls only.</limitations>
+  </record>
+  <record id="AdmissionRecurrencePreservation" kind="reported-execution" revision="811f5ff606e5efc9abf652f847f1ad193538de0e" producer="Codex, Programme IV local qualification" locator="qualification/architectural-recurrence/suite.tap" result="pass">
+    <supports ref="assertion:AdmissionEventBoundary" />
+    <supports ref="assertion:AdmissionSubscriptionLifetime" />
+    <supports ref="assertion:AdmissionDeliveryIsolation" />
+    <supports ref="assertion:ContinuousActivationIsolation" />
+    <procedure>Rerun the complete package including the original admission, release, deferred cancellation, reentry and zero-work fixtures on the ink translation.</procedure>
+    <expected>Route observations retain their own temporal semantics.</expected>
+    <observed>All route tests passed, including same-Cabinet reactivation, pending microtask cancellation and reentry.</observed>
+    <limitations>Dedicated successful acquisition cleanup handoff order remains source-observed.</limitations>
+  </record>
+  <record id="AdmissionRecurrenceChrome" kind="reported-execution" revision="811f5ff606e5efc9abf652f847f1ad193538de0e" producer="Codex, Programme IV local qualification" locator="qualification/architectural-recurrence/route-browser.json" result="pass">
+    <supports ref="assertion:AdmissionDeliveryIsolation" />
+    <supports ref="assertion:HeadlessNoManufacturedWindow" />
+    <procedure>Run the original three-consumer browser journey on the ink translation.</procedure>
+    <expected>Native background state is coherent, older provider remains usable and headless participation creates no UI.</expected>
+    <observed>Zero page faults. One headless route with zero mounts, panes or Window Blocks. Native retained focus, selection and dirty state. The legacy provider saved without membership badges.</observed>
+    <limitations>One browser and the public test providers.</limitations>
+  </record>
+  <record id="InkIndependentTeardownFinding" kind="reported-execution" revision="658ab957c46527abae793e7490ec3794f7d903b4" producer="Independent Programme IV reader" locator="qualification/architectural-recurrence/independent-review.json" result="fail">
+    <contradicts ref="assertion:InkRegistrationContinuity" />
+    <procedure>Independently substitute an extension revoker that throws during ordinary disposal and call dispose a second time.</procedure>
+    <expected>A retired drawing releases its paths.</expected>
+    <observed>A closed drawing retained one group and two paths. No path removals were recorded.</observed>
+    <limitations>Independent reader reproduction on an intermediate revision.</limitations>
+  </record>
+  <record id="InkIndependentTeardownRepair" kind="reported-execution" revision="811f5ff606e5efc9abf652f847f1ad193538de0e" producer="Independent Programme IV reader" locator="qualification/architectural-recurrence/independent-review.json" result="pass">
+    <supports ref="assertion:InkRegistrationContinuity" />
+    <procedure>Recheck ordinary and late revokers with a throwing diagnostic. Also withdraw an independently registered renderer with two Segments.</procedure>
+    <expected>Teardown removes paths and siblings complete, even if extension withdrawal fails.</expected>
+    <observed>Zero remaining groups. Both ordinary and late probes observed one withdrawal and one diagnostic. The two-Segment witness passed.</observed>
+    <limitations>Caller-owned cleanup can finish. Contents of a failing external provider remain its responsibility.</limitations>
+  </record>
+  <record id="InkBrowserRemount" kind="reported-execution" revision="811f5ff606e5efc9abf652f847f1ad193538de0e" producer="Codex, Programme IV local qualification" locator="qualification/architectural-recurrence/flint-remount.json" result="pass">
+    <supports ref="assertion:InkObservationLocality" />
+    <procedure>Open a clean Flint tab and LER. Record DOM selection, dirty marker and retained paths across hover. Close and reopen the same file, then hover from the new LER.</procedure>
+    <expected>Old paths disconnect. Current paths respond, and hover preserves dirty state and selection.</expected>
+    <observed>259 paths remained connected on first hover. All old paths disconnected on close. The remounted drawing gained emphasis. Zero page errors.</observed>
+    <limitations>Clean-tab remount in one Chrome build. Forced reentrant class writes are covered separately.</limitations>
+  </record>
+  <record id="RouteDiagnosticBoundaryLimit" kind="reported-execution" revision="811f5ff606e5efc9abf652f847f1ad193538de0e" producer="Codex, Programme IV local qualification" locator="qualification/architectural-recurrence/route-diagnostic.json" result="conflict">
+    <contradicts ref="assertion:AdmissionDeliveryIsolation" />
+    <procedure>In the existing private route dispatcher hold the scheduled microtask. Subscribe a throwing receiver then a healthy peer. Replace console.error with a throwing diagnostic and run the captured task.</procedure>
+    <expected>Even if reporting throws, another still-eligible peer should be able to enter under the broad isolation reading.</expected>
+    <observed>The diagnostic error escaped the dispatch task. Healthy entries were zero. Baseline route tests use a working diagnostic and remain qualified at their stated scope.</observed>
+    <limitations>Adversarial replacement of the platform diagnostic. No write, save failure or production frequency was demonstrated. The strengthened diagnostic requirement in programme IV applies to ink.</limitations>
+  </record>
 </evidence>

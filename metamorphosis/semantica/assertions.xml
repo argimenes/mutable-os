@@ -184,4 +184,25 @@
     <ensures>Establish activation continuity at the actual selection/withdrawal nexus; preserve a single source of truth for Cabinet selection. Avoid independent activation clocks that can drift.</ensures>
     <exception>Already-entered asynchronous work may complete. Do not change the existing admission policy in order to strengthen observation eligibility.</exception>
   </assertion>
+  <assertion id="InkRegistrationContinuity" concerns="concept:ObserveEditionInkEmphasis concept:EditionInkDrawingLifetime" bearer="concept:EditionInkEmphasis concept:EditionInkDrawing" modality="requirement" origin="revisions/architectural-recurrence.xml#InkRegistrationContinuity">
+    <scope>One registration, one Property, one drawing interval on one mounted edition.</scope>
+    <when>A drawing joins, withdraws, is replaced or retires, including during synchronous initial delivery.</when>
+    <ensures>Bind a fresh registration on each call. Check effective eligibility at entry, including the initial sample. Retire at drawing disposal or edition lifetime expiry, whichever comes first. Establish drawing eligibility before initial entry, independently of revoker handoff. Suppress nested entry immediately after retirement in the initial receiver. Release the late handle once.</ensures>
+    <ensures>Repeated or late cleanup can affect only its own registration. A new drawing or edition can sample currently applicable requests under its own identity. An old revoker cannot silence it.</ensures>
+    <exception>An entered receiver may finish. Withdrawal of one requester can legitimately refresh surviving drawings.</exception>
+  </assertion>
+  <assertion id="InkLevelDelivery" concerns="concept:ObserveEditionInkEmphasis concept:PropertyEmphasisRefresh" bearer="concept:EditionInkEmphasis concept:EditionInkDrawing" modality="requirement" origin="revisions/architectural-recurrence.xml#InkLevelDelivery">
+    <scope>Presentation of a single Property within one edition. The payload is its effective Boolean level.</scope>
+    <when>A live registration joins or a request changes its membership for this Property.</when>
+    <ensures>Deliver current state synchronously at join. For a refresh, consider the cohort registered when that Property's delivery starts. A registration joining inside delivery gets its initial sample and can participate in subsequent refreshes.</ensures>
+    <ensures>Install the request before notification. Recheck eligibility and deliver the current aggregate at each entry, including after a nested request. Reentrancy can produce equal samples. An unchanged request produces no refresh.</ensures>
+    <ensures>Detach a failing registration before calling diagnostics, including on unsupported asynchronous return. A diagnostic may trigger a nested refresh and then throw. Contain the failure. Continue eligible peers and preserve installed requests. An initial failure leaves an inert revoker. Receivers are synchronous. Diagnose and contain an unsupported asynchronous return, including its rejection, without awaiting it. Already initiated asynchronous work can continue.</ensures>
+    <ensures>The provider owes current level at entry. The native receiver owns applying that level to its drawing coherently across reentry. Once synchronous requests settle, the SVG emphasis class agrees with the aggregate.</ensures>
+  </assertion>
+  <assertion id="InkObservationLocality" concerns="concept:ObserveEditionInkEmphasis concept:ComputationalCoherence" bearer="concept:EditionInkEmphasis concept:EditionInkDrawing" modality="requirement" origin="revisions/architectural-recurrence.xml#InkObservationLocality">
+    <scope>The edition-owned emphasis provider, registration handoff and retained drawing.</scope>
+    <when>Interest changes, a drawing retires or an unrelated edit takes place.</when>
+    <ensures>Only the Boolean crosses the observer boundary. The caller may use its existing presentation authority. Preserve keyed SVG, native scrolling, CSS animation, shared geometry, canonical mutation and manual save ownership.</ensures>
+    <ensures>Bound dispatch by the affected Property groups, their participants and the edition-local requests used to resolve the level. An individual release visits its own registration. Ordinary edits incur no new subscription sweeps, layout reads, indexing, persistence or document-wide work.</ensures>
+  </assertion>
 </assertions>

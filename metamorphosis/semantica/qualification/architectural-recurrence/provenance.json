@@ -1,0 +1,36 @@
+{
+  "baseline": "5e1f1111cc0d41df0bcda65c84b6bfaff356dd79",
+  "qualifiedExecutable": "811f5ff606e5efc9abf652f847f1ad193538de0e",
+  "environment": {
+    "os": "Darwin 27.2.0",
+    "arch": "arm64",
+    "cpu": "Apple M1",
+    "ram": 8589934592,
+    "node": "v22.12.0"
+  },
+  "chrome": "158.0.8127.108",
+  "specimen": "metamorphosis/verification/emergence-ib/specimens/michelangelo-primary/native.ink",
+  "artifactSourceRevision": {
+    "flint-before.json": "5e1f1111cc0d41df0bcda65c84b6bfaff356dd79",
+    "editor-before.json": "5e1f1111cc0d41df0bcda65c84b6bfaff356dd79",
+    "baseline-ink.tap": "5e1f1111cc0d41df0bcda65c84b6bfaff356dd79",
+    "flint-after.json": "811f5ff606e5efc9abf652f847f1ad193538de0e",
+    "editor-after.json": "811f5ff606e5efc9abf652f847f1ad193538de0e",
+    "flint-remount.json": "811f5ff606e5efc9abf652f847f1ad193538de0e",
+    "native-browser.json": "811f5ff606e5efc9abf652f847f1ad193538de0e",
+    "route-browser.json": "811f5ff606e5efc9abf652f847f1ad193538de0e",
+    "suite.tap": "811f5ff606e5efc9abf652f847f1ad193538de0e",
+    "defect-checks.json": "811f5ff606e5efc9abf652f847f1ad193538de0e",
+    "route-diagnostic.json": "811f5ff606e5efc9abf652f847f1ad193538de0e"
+  },
+  "baselineInkHarnessRevision": "811f5ff606e5efc9abf652f847f1ad193538de0e",
+  "intermediateIndependentFinding": "658ab957c46527abae793e7490ec3794f7d903b4",
+  "procedure": {
+    "flint": "node mutable/build.mjs, then MUTABLE_EVIDENCE=<private directory> node qualification/emergence-ib/reading.mjs",
+    "editor": "node --expose-gc --experimental-strip-types test/benchmark.mjs",
+    "native": "npm run build, then node test/browser.mjs",
+    "route": "node qualification/route-admission/browser.mjs",
+    "package": "npm run check and npm test",
+    "controls": "Apply the listed replacements individually to the qualified executable in a disposable archive. Run the named Node test and compare its exit and failure."
+  }
+}

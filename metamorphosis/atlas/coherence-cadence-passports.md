@@ -114,6 +114,10 @@ On a semantic transfer from A to B, the writer admits A's departure and B's arri
 
 A notification can synchronously update the consumer’s damage set and enqueue a keyed callback in its own scope. All consumers sharing a host rendering environment and Window use one cadence, including consumers with distinct view registries. Layout reconciles writes affecting metrics, Measure installs coherent geometry by occurrence, and Paint consumes those generations. The host environment owns scheduling, the occurrence owns validity, and the caller owns damage. A failure cancels the failing scope's pending work. Exact navigation reconciles only the relevant occurrence's layout while the environment is idle. [Flow diagram](../specifications/chrysalis-i/services.md#temporal-coherence-through-deferred-reactions) · [Operation trace and independent controls](../chrysalis-i/test/frame-coordinator.test.mjs)
 
+## CC02 · Edition ink emphasis after geometry installation
+
+The occurrence owns measured fragment paths. Its drawing owns the class applied to their group. A requester changes its edition-local set of Property IDs synchronously. The provider samples the effective Boolean at each eligible entry, and the drawing reconciles a superseded class write before the request stack settles. Retiring the mount or drawing immediately ends entry. Revocation of one requester can still refresh a surviving drawing. Hover reuses the installed paths and incurs zero native range reads on the qualified Flint workload. [Programme IV qualification and state ownership](../semantica/ARCHITECTURAL_RECURRENCE_TRANSLATION.md)
+
 ## Glossary
 
 - [Nexus](../ontology/glossary.md#term-nexus) — An operation whose simplicity, correctness or cost disproportionately affects surrounding code.

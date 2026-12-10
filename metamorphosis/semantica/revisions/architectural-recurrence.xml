@@ -14,6 +14,9 @@
     <concept id="EditionInkEmphasis" kind="participant">
       <definition>The mounted edition's provider of transient Property emphasis, shared by the edition's requesters and its registered ink renderer.</definition>
     </concept>
+    <concept id="EditionInkDrawing" kind="participant">
+      <definition>Presentation participant that owns one Segment's retained ink group, its eligibility interval and the coherent application of emphasis to that group.</definition>
+    </concept>
     <concept id="EditionInkDrawingLifetime" kind="lifecycle">
       <definition>The interval in which this exact drawing can receive emphasis from this exact mounted edition. Retirement of either ends eligibility. A replacement drawing can use the same Property and Segment identifiers.</definition>
     </concept>
@@ -40,7 +43,7 @@
     <requires>Keep independent pointer, navigation and instrument requests. Ending a borrow removes that borrower's interests while surviving drawings continue to observe the aggregate level.</requires>
   </refine>
   <assertion id="InkRegistrationContinuity" concerns="concept:ObserveEditionInkEmphasis concept:EditionInkDrawingLifetime"
-             bearer="concept:EditionInkEmphasis" modality="requirement">
+             bearer="concept:EditionInkEmphasis concept:EditionInkDrawing" modality="requirement">
     <scope>One registration, one Property, one drawing interval on one mounted edition.</scope>
     <when>A drawing joins, withdraws, is replaced or retires, including during synchronous initial delivery.</when>
     <ensures>Bind a fresh registration on each call. Check effective eligibility at entry, including the initial sample. Retire at drawing disposal or edition lifetime expiry, whichever comes first. Establish drawing eligibility before initial entry, independently of revoker handoff. Suppress nested entry immediately after retirement in the initial receiver. Release the late handle once.</ensures>
@@ -48,7 +51,7 @@
     <exception>An entered receiver may finish. Withdrawal of one requester can legitimately refresh surviving drawings.</exception>
   </assertion>
   <assertion id="InkLevelDelivery" concerns="concept:ObserveEditionInkEmphasis concept:PropertyEmphasisRefresh"
-             bearer="concept:EditionInkEmphasis" modality="requirement">
+             bearer="concept:EditionInkEmphasis concept:EditionInkDrawing" modality="requirement">
     <scope>Presentation of a single Property within one edition. The payload is its effective Boolean level.</scope>
     <when>A live registration joins or a request changes its membership for this Property.</when>
     <ensures>Deliver current state synchronously at join. For a refresh, consider the cohort registered when that Property's delivery starts. A registration joining inside delivery gets its initial sample and can participate in subsequent refreshes.</ensures>
@@ -57,7 +60,7 @@
     <ensures>The provider owes current level at entry. The native receiver owns applying that level to its drawing coherently across reentry. Once synchronous requests settle, the SVG emphasis class agrees with the aggregate.</ensures>
   </assertion>
   <assertion id="InkObservationLocality" concerns="concept:ObserveEditionInkEmphasis concept:ComputationalCoherence"
-             bearer="concept:EditionInkEmphasis" modality="requirement">
+             bearer="concept:EditionInkEmphasis concept:EditionInkDrawing" modality="requirement">
     <scope>The edition-owned emphasis provider, registration handoff and retained drawing.</scope>
     <when>Interest changes, a drawing retires or an unrelated edit takes place.</when>
     <ensures>Only the Boolean crosses the observer boundary. The caller may use its existing presentation authority. Preserve keyed SVG, native scrolling, CSS animation, shared geometry, canonical mutation and manual save ownership.</ensures>

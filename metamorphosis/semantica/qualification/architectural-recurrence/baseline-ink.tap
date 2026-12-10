@@ -1,0 +1,299 @@
+(node:50214) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:50215) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: duplicate receiver registrations each replay and withdraw independently
+not ok 1 - duplicate receiver registrations each replay and withdraw independently
+  ---
+  duration_ms: 1.147625
+  location: '/private/tmp/semantica-iv.5Pq1Dx/base/metamorphosis/chrysalis-i/test/edition-ink-observation.test.mjs:18:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+        false,
+        false,
+        true,
+    -   true,
+    -   false
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: false
+    1: false
+    2: true
+    3: true
+    4: false
+  actual:
+    0: false
+    1: false
+    2: true
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/semantica-iv.5Pq1Dx/base/metamorphosis/chrysalis-i/test/edition-ink-observation.test.mjs:27:10)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:934:25)
+    Test.start (node:internal/test_runner/test:833:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: last-listener withdrawal and stale revokers preserve a successor on the same Property
+not ok 2 - last-listener withdrawal and stale revokers preserve a successor on the same Property
+  ---
+  duration_ms: 0.365333
+  location: '/private/tmp/semantica-iv.5Pq1Dx/base/metamorphosis/chrysalis-i/test/edition-ink-observation.test.mjs:30:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+        false,
+    -   true
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: false
+    1: true
+  actual:
+    0: false
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/semantica-iv.5Pq1Dx/base/metamorphosis/chrysalis-i/test/edition-ink-observation.test.mjs:37:10)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:934:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:633:18)
+    Test.postRun (node:internal/test_runner/test:1045:19)
+    Test.run (node:internal/test_runner/test:973:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: joining an active Property and reentrant registration sample immediately and once
+not ok 3 - joining an active Property and reentrant registration sample immediately and once
+  ---
+  duration_ms: 0.13225
+  location: '/private/tmp/semantica-iv.5Pq1Dx/base/metamorphosis/chrysalis-i/test/edition-ink-observation.test.mjs:40:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+        true,
+    +   true
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: true
+  actual:
+    0: true
+    1: true
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/semantica-iv.5Pq1Dx/base/metamorphosis/chrysalis-i/test/edition-ink-observation.test.mjs:46:10)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:934:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:633:18)
+    Test.postRun (node:internal/test_runner/test:1045:19)
+    Test.run (node:internal/test_runner/test:973:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: borrow withdrawal refreshes a live drawing but edition abort suppresses cleanup callbacks
+not ok 4 - borrow withdrawal refreshes a live drawing but edition abort suppresses cleanup callbacks
+  ---
+  duration_ms: 7.421333
+  location: '/private/tmp/semantica-iv.5Pq1Dx/base/metamorphosis/chrysalis-i/test/edition-ink-observation.test.mjs:53:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(!levels.includes('late'))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/semantica-iv.5Pq1Dx/base/metamorphosis/chrysalis-i/test/edition-ink-observation.test.mjs:71:12)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:934:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:633:18)
+    Test.postRun (node:internal/test_runner/test:1045:19)
+    Test.run (node:internal/test_runner/test:973:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: withdrawal and mount retirement in a refresh exclude pending peers
+not ok 5 - withdrawal and mount retirement in a refresh exclude pending peers
+  ---
+  duration_ms: 0.302542
+  location: '/private/tmp/semantica-iv.5Pq1Dx/base/metamorphosis/chrysalis-i/test/edition-ink-observation.test.mjs:75:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+        false,
+    +   true
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: false
+  actual:
+    0: false
+    1: true
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/semantica-iv.5Pq1Dx/base/metamorphosis/chrysalis-i/test/edition-ink-observation.test.mjs:84:12)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:934:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:633:18)
+    Test.postRun (node:internal/test_runner/test:1045:19)
+    Test.run (node:internal/test_runner/test:973:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: initial receiver retires its drawing then refreshes before its revoker returns
+not ok 6 - initial receiver retires its drawing then refreshes before its revoker returns
+  ---
+  duration_ms: 34.323292
+  location: '/private/tmp/semantica-iv.5Pq1Dx/base/metamorphosis/chrysalis-i/test/edition-ink-observation.test.mjs:104:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+        [
+          'entered',
+          false
+        ],
+        [
+    +     'entered',
+    +     true
+    +   ],
+    +   [
+          'finished',
+    +     true
+    +   ],
+    +   [
+    +     'finished',
+          false
+        ],
+    +   [
+    +     'entered',
+    +     false
+    +   ],
+    +   [
+    +     'finished',
+    +     false
+    +   ]
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0:
+      0: 'entered'
+      1: false
+    1:
+      0: 'finished'
+      1: false
+  actual:
+    0:
+      0: 'entered'
+      1: false
+    1:
+      0: 'entered'
+      1: true
+    2:
+      0: 'finished'
+      1: true
+    3:
+      0: 'finished'
+      1: false
+    4:
+      0: 'entered'
+      1: false
+    5:
+      0: 'finished'
+      1: false
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/semantica-iv.5Pq1Dx/base/metamorphosis/chrysalis-i/test/edition-ink-observation.test.mjs:123:10)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:934:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:633:18)
+    Test.postRun (node:internal/test_runner/test:1045:19)
+    Test.run (node:internal/test_runner/test:973:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: nested requests match the independent union at entry and on the settled native SVG group
+not ok 7 - nested requests match the independent union at entry and on the settled native SVG group
+  ---
+  duration_ms: 5.412541
+  location: '/private/tmp/semantica-iv.5Pq1Dx/base/metamorphosis/chrysalis-i/test/edition-ink-observation.test.mjs:130:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/semantica-iv.5Pq1Dx/base/metamorphosis/chrysalis-i/test/edition-ink-observation.test.mjs:157:10)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:934:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:633:18)
+    Test.postRun (node:internal/test_runner/test:1045:19)
+    Test.run (node:internal/test_runner/test:973:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: initial and later failures detach before a reentrant throwing diagnostic
+not ok 8 - initial and later failures detach before a reentrant throwing diagnostic
+  ---
+  duration_ms: 0.466375
+  location: '/private/tmp/semantica-iv.5Pq1Dx/base/metamorphosis/chrysalis-i/test/edition-ink-observation.test.mjs:170:1'
+  failureType: 'testCodeFailure'
+  error: 'observer failed'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    file:///private/tmp/semantica-iv.5Pq1Dx/base/metamorphosis/chrysalis-i/test/edition-ink-observation.test.mjs:183:15
+    Object.observe (file:///private/tmp/semantica-iv.5Pq1Dx/base/metamorphosis/chrysalis-i/extensions/edition-ink.mjs:21:7)
+    TestContext.<anonymous> (file:///private/tmp/semantica-iv.5Pq1Dx/base/metamorphosis/chrysalis-i/test/edition-ink-observation.test.mjs:179:22)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:934:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:633:18)
+    Test.postRun (node:internal/test_runner/test:1045:19)
+    Test.run (node:internal/test_runner/test:973:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: one request visits one Property group with 1 or 64 unrelated editions and groups
+ok 9 - one request visits one Property group with 1 or 64 unrelated editions and groups
+  ---
+  duration_ms: 34.189375
+  ...
+# {"population":1,"pointReads":1,"enumerations":0,"affected":1,"peers":0}
+# {"population":64,"pointReads":1,"enumerations":0,"affected":1,"peers":0}
+1..9
+# tests 9
+# suites 0
+# pass 1
+# fail 8
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 694.304459

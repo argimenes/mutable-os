@@ -101,4 +101,18 @@
     <locator ref="anchor:resources.observe-admission" annotationLine="52" followingLine="53" />
     <locator ref="anchor:resources.admission-delivery" annotationLine="66" followingLine="67" />
   </file>
+  <file path="chrysalis-i/extensions/edition-ink.mjs" baselineBlob="02bf7ca93bdf690c9751ce649ef6c10a23c6c4fb" realisationBlob="872382b3f020fe00bc540522c999d874347cd313" executableSourceSha256="2c9d32e4ef321c0b66836be50be7f7763fe45fd7f0f9fcb7700a97bcef909b9b">
+    <locator ref="anchor:ink.withdraw" annotationLine="19" followingLine="20" />
+    <locator ref="anchor:ink.register" annotationLine="49" followingLine="50" />
+    <locator ref="anchor:ink.entry" annotationLine="60" followingLine="61" />
+    <locator ref="anchor:ink.failure" annotationLine="65" followingLine="66" />
+    <locator ref="anchor:ink.refresh" annotationLine="90" followingLine="91" />
+  </file>
+  <file path="chrysalis-i/extensions/edition.mts" baselineBlob="f000354c695bdfbbba23d05a3de5f1b5c314bdcd" realisationBlob="ade364b78ebac7d12f307fce65c826c64a153e6e" executableSourceSha256="27c200fd74c0ead620b9f88763807d35146883fedb931b717fb6eb830e163658">
+    <locator ref="anchor:edition.ink-lifetime" annotationLine="53" followingLine="54" />
+  </file>
+  <file path="chrysalis-i/html/owned-drawing.ts" baselineBlob="1812d1f8356befc8e1db41706f85ca1f43cbba0f" realisationBlob="4b27f85b898159b7919c0c4ceaa2d417e49192ad" executableSourceSha256="f4737489b3ef622305ad4c0082974eef267bdb449cbe31ddbd6e8c82e93a87a7">
+    <locator ref="anchor:drawing.apply-emphasis" annotationLine="68" followingLine="69" />
+    <locator ref="anchor:drawing.ink-handoff" annotationLine="161" followingLine="162" />
+  </file>
 </locations>
