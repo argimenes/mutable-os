@@ -3,12 +3,19 @@
  * exclusively owns one in-flight or live acquisition generation in its Cabinet.
  *
  * Glossary
+ * [Retirement disposition](../../ontology/glossary.md#concept-retirement-disposition) — private membership intent for one release.
  * [Application](../../ontology/glossary.md#concept-application) — participant whose instance retains a route.
  * [Lease](../../ontology/glossary.md#term-lease) — revocable use of the Document behind that route.
  */
 import type { ApplicationGrant } from '@metamorphosis/chrysalis-i1/desktop';
 import type { Resource, WorkspaceRoute } from '@metamorphosis/chrysalis-i1/application';
 import type { GrantVerifier, PreparedCabinet, ResourceService } from './resource-contracts.mts';
+
+/** A private caller chooses what should happen to canonical membership on release.
+ * RetainMembership relinquishes only occupation. RemoveMembership asks for removal;
+ * only a current claim may forward that request to the Workspace writer, which may throw. */
+/* <site id="route.retirement-disposition" represents="concept:RetirementDisposition"/> */
+type RetirementDisposition = 'RetainMembership' | 'RemoveMembership';
 
 /** Construct a coordinator without granting any client access. bindHost may install
  * one verifier once. Foreign hosts and caller-created lookalikes have no authority. */
@@ -65,7 +72,7 @@ export function createRouteOwnership() {
       occupiedInRoot!.set(id, token);
     }
     /* <site id="route.pending-abort" contributes="assertion:PendingAbortRetention"/> */
-    const abortPending = () => release(false);
+    const abortPending = () => release('RetainMembership');
     owner.signal.addEventListener('abort', abortPending, { once: true });
     /** Admit the resolved resource only while the reserved membership still matches. */
     /* <site id="route.commit" implements="concept:ResourceAdmission"/> */
@@ -100,15 +107,17 @@ export function createRouteOwnership() {
       membership.add(routeId!);
       admitted.set(grant, membership);
     }
-    /** Relinquish only this reservation. Explicit removal also retires its durable membership. */
+    /** Release this acquisition's claim. A stale caller can detach its own listener.
+     * A current caller relinquishes occupation even if the Workspace writer throws.
+     * Forget the grant's admission only after an actual removal returns successfully. */
     /* <site id="route.release" implements="concept:AcquisitionRetirement"/> */
-    function release(remove: boolean) {
+    function release(disposition: RetirementDisposition) {
       owner.signal.removeEventListener('abort', abortPending);
       /* <site id="route.release-generation-guard" checks="assertion:StaleReleaseIsolation" contributes="assertion:CurrentReleaseCleanup"/> */
       if (!routeId || occupiedInRoot?.get(routeId) !== token) return;
       try {
         /* <site id="route.remove-membership" contributes="assertion:CurrentReleaseCleanup assertion:ReleasePolarity"/> */
-        if (remove && cabinet!.workspace.getResourceRoute(routeId)) {
+        if (disposition === 'RemoveMembership' && cabinet!.workspace.getResourceRoute(routeId)) {
           cabinet!.workspace.removeResourceRoute(routeId, owner);
           admitted.get(grant)?.delete(routeId);
         }

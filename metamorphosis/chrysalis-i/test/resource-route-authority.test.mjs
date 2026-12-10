@@ -3,9 +3,11 @@
  * The client factory only adapts the published acquisition signature for the control.
  *
  * Glossary
+ * [Retirement disposition](../../ontology/glossary.md#concept-retirement-disposition) — private membership intent for one release.
  * [Lease](../../ontology/glossary.md#term-lease) — authority for one live resource acquisition.
  * [Workspace](../../ontology/glossary.md#term-workspace-layout) — canonical graph published separately from Desktop state.
  */
+import { createRouteOwnership } from '../mutable/route-ownership.mts';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createApplicationHost, reconcileArrangement } from '@metamorphosis/chrysalis-i1/desktop';
@@ -323,5 +325,108 @@ test('several resource edges share one participant and ordinary resource input b
   assert.equal(second.lease.closed, false);
   assert.equal(f.routes().length, 1);
   second.release(true);
+  await f.host.shutdown();
+});
+
+/** Give the private coordinator a real restored Workspace route and authenticated host.
+ * The public setup creates the durable fixture. All contenders thereafter use the same
+ * coordinator and Cabinet so a successful reacquisition observes its occupation map. */
+async function restoreRouteForPrivateRetirement() {
+  const f = await fixture();
+  const owner = await f.host.launch(a);
+  const seed = await f.acquire(owner, a, { key: 'letter.ink' });
+  const id = seed.route;
+  seed.release(true);
+  await f.host.shutdown();
+  const arrangement = { schema: 2, instances: [{ id: owner, definition: a, routes: [id] }] };
+  await f.host.restore(arrangement);
+  const coordinator = createRouteOwnership();
+  coordinator.bindHost(f.host.authenticate);
+  const reserve = () => coordinator.reserve(f.actors.get(owner).grant, f.cabinet, id);
+  return { f, owner, arrangement, reserve, id };
+}
+
+test('obsolete private removal leaves the successor exclusive and never invokes the writer', async () => {
+  const { f, reserve, id } = await restoreRouteForPrivateRetirement();
+  const old = reserve();
+  old.release('RetainMembership');
+  const successor = reserve();
+  const writer = f.cabinet.workspace;
+  const remove = writer.removeResourceRoute.bind(writer);
+  let removals = 0;
+  writer.removeResourceRoute = (...args) => {
+    removals++;
+    return remove(...args);
+  };
+  old.release('RemoveMembership');
+  assert.equal(removals, 0);
+  assert.ok(writer.getResourceRoute(id));
+  assert.throws(reserve, /already acquired/);
+  successor.release('RemoveMembership');
+  assert.equal(removals, 1);
+  assert.equal(writer.getResourceRoute(id), undefined);
+  await f.host.shutdown();
+});
+
+test('aborting a pending claim retains the record and immediately releases occupation', async () => {
+  const { f, owner, arrangement, reserve, id } = await restoreRouteForPrivateRetirement();
+  reserve();
+  await f.host.close(owner);
+  assert.ok(f.cabinet.workspace.getResourceRoute(id));
+  await f.host.restore(arrangement);
+  const successor = reserve();
+  assert.throws(reserve, /already acquired/);
+  successor.release('RemoveMembership');
+  assert.equal(f.cabinet.workspace.getResourceRoute(id), undefined);
+  await f.host.shutdown();
+});
+
+test('public release retains on true, removes on false or omission, and cleans up after a writer exception', async () => {
+  const f = await fixture();
+  const owner = await f.host.launch(a);
+  const writer = f.cabinet.workspace;
+  const first = await f.acquire(owner, a, { key: 'letter.ink' });
+  const id = first.route;
+  first.release(true);
+  assert.ok(writer.getResourceRoute(id));
+
+  const current = await f.acquire(owner, a, { route: id });
+  const remove = writer.removeResourceRoute.bind(writer);
+  const failure = Error('Workspace writer refused removal');
+  let attempts = 0;
+  writer.removeResourceRoute = () => {
+    attempts++;
+    throw failure;
+  };
+  assert.throws(() => current.release(false), (error) => error === failure);
+  assert.equal(current.lease.closed, true);
+  current.release();
+  assert.equal(attempts, 1);
+  assert.ok(writer.getResourceRoute(id));
+  writer.removeResourceRoute = remove;
+  // The newly launched grant had no restoration list. Reacquiring also needs the
+  // previous admission to survive the writer failure as well as the token to be free.
+  const successor = await f.acquire(owner, a, { route: id });
+  successor.release();
+  assert.equal(writer.getResourceRoute(id), undefined);
+  await f.host.shutdown();
+});
+
+test('direct first Document Save can precede admission of a live client at explicit publication', async () => {
+  const f = await fixture();
+  const owner = await f.host.launch(a);
+  const client = await f.acquire(owner, a, { key: 'new.ink', create: true });
+  assert.equal(client.lease.stored, false);
+  assert.equal(client.route, undefined);
+  await client.lease.save();
+  assert.equal(client.lease.stored, true);
+  assert.equal(client.route, undefined);
+  assert.deepEqual(f.routes(), []);
+
+  await f.resources.saveArrangement(f.host.snapshot);
+  assert.equal(f.cabinet.workspace.getResourceRoute(client.route).key, 'new.ink');
+  const saved = JSON.parse((await f.system.read('workspace.json')).bytes);
+  assert.ok(saved.relations.some((edge) => edge.id === client.route));
+  client.release(true);
   await f.host.shutdown();
 });

@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary: Retirement disposition is the private membership intent for one release. See ../ontology/glossary.md#concept-retirement-disposition. -->
 <assertions version="0.2" baseline="f78e4e84fe246f5262562087985384c2f5452db3" status="provisional">
   <assertion id="StaleReleaseIsolation" concerns="concept:GenerationSensitiveRelease concept:ResourceOwnership" bearer="concept:RouteOwnership" modality="requirement" origin="specifications/resource-route-ownership.md#Acquisition-and-retirement">
     <scope>One coordinator, same prepared Cabinet object and named route; reservation A is obsolete and B is current. Only the private reservation release path.</scope>
-    <when>A calls release (including remove=true) after B occupies the same route.</when>
+    <when>A calls release (including a RemoveMembership request) after B occupies the same route.</when>
     <ensures>The successor token remains current; a competing reservation is still refused.</ensures>
     <ensures>A does not invoke Workspace membership removal through its obsolete release.</ensures>
     <exception>Privileged host abandonment and authenticated vacant-route abandonment are distinct operations; no global ban on route removal.</exception>
@@ -18,7 +19,7 @@
   <assertion id="ReleasePolarity" concerns="concept:AcquisitionRetirement concept:ResourceOwnership" bearer="concept:ResourceService" modality="requirement" origin="specifications/resource-route-ownership.md#Acquisition-and-retirement">
     <scope>One live public client and its associated private claim.</scope>
     <when>Client release is accepted for the first time.</when>
-    <ensures>Default keepRoute=false requests removal; keepRoute=true requests retention.</ensures>
+    <ensures>Default or explicit keepRoute=false maps to RemoveMembership; keepRoute=true maps to RetainMembership.</ensures>
     <ensures>Live client and its session close even if attempted membership removal throws.</ensures>
     <ensures>Owner abort with reason close selects removal; other abort reasons and lease closure select retention.</ensures>
     <exception>A repeated client release does not repeat effects.</exception>
@@ -44,7 +45,7 @@
   <assertion id="PendingAbortRetention" concerns="concept:AcquisitionLifecycle concept:AcquisitionRetirement" bearer="concept:RouteOwnership concept:ResourceService" modality="requirement" origin="specifications/resource-route-ownership.md#Acquisition-and-retirement">
     <scope>Pending acquisition and acquisition failure cleanup.</scope>
     <when>Pending grant abort or acquisition error triggers release.</when>
-    <ensures>The private claim is released with remove=false.</ensures>
+    <ensures>The private claim is released with RetainMembership.</ensures>
     <ensures>Previously acknowledged membership is not intentionally removed by this cleanup; session cleanup is handled by the service.</ensures>
     <exception>An independent removal by another authorised path is outside this assertion.</exception>
   </assertion>

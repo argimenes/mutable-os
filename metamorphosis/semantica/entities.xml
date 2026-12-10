@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary: Retirement disposition is the private membership intent for one release. See ../ontology/glossary.md#concept-retirement-disposition. -->
 <entities version="0.2" status="provisional" domain="Mutable-Chrysalis">
   <principle id="ApplicationSovereignty" definition="Applications have identities and lifetimes independent of their presentations; their operations pass through the appropriate authority boundaries." />
   <principle id="NexusOrientedEngineering" definition="Establish responsibilities and their associated invariants at designated canonical points rather than duplicating enforcement across consumers." />
@@ -16,7 +17,11 @@
   <operation id="VerifierInstallation" definition="Binding the resource coordinator to a host authentication contract." />
   <operation id="ResourceAcquisition" definition="The overall resource acquisition operation, including authentication, optional named reservation, resolution, session and live delivery." />
   <operation id="ResourceAdmission" definition="Admitting a resolved resource into the canonical route model where applicable." />
-  <operation id="AcquisitionRetirement" definition="Relinquishing an acquisition; an explicit removal may also retire durable route membership." />
+  <operation id="AcquisitionRetirement" definition="Relinquishing an acquisition; the requested disposition determines whether an eligible current release also attempts durable route removal." />
+  <value id="RetirementDisposition" definition="The private retirement request for one acquisition. RetainMembership keeps canonical membership; RemoveMembership requests removal subject to current generation and Workspace authority.">
+    <alternative id="RetainMembership" />
+    <alternative id="RemoveMembership" />
+  </value>
   <operation id="DurableRouteCreation" definition="Creation of canonical Workspace membership eligible for later publication, not acknowledgement of Workspace storage." />
   <operation id="ExplicitRouteRemoval" definition="Deliberate retirement of an enduring resource-route membership." />
   <operation id="ReservationRelinquishment" definition="Releasing the occupied reservation for a route without necessarily removing durable membership." />

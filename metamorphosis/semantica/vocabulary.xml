@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary: Retirement disposition is the private membership intent for one release. See ../ontology/glossary.md#concept-retirement-disposition. -->
 <vocabulary version="0.2" status="experimental">
   <conceptKinds>
     <kind name="principle">Normative governing proposition.</kind>
@@ -7,6 +8,7 @@
     <kind name="participant">A role that participates in a contract or operation.</kind>
     <kind name="contract">A provider-independent interface or obligation-bearing interaction.</kind>
     <kind name="state">A meaningful state or collection.</kind>
+    <kind name="value">A choice passed to an operation. Named alternatives are scoped to this concept.</kind>
     <kind name="identity">A referent with a stated identity domain.</kind>
     <kind name="event">An occurrence that may trigger a reaction.</kind>
     <kind name="lifecycle">Related states and conditional transitions, not necessarily a total order.</kind>
@@ -31,6 +33,7 @@
     <predicate name="calls" inverse="calledBy" subjects="anchor" objects="anchor concept">May invoke directly or via declared callback; not unconditional or ordered.</predicate>
     <predicate name="reads" inverse="readBy" subjects="anchor" objects="anchor">May inspect state.</predicate>
     <predicate name="writes" inverse="writtenBy" subjects="anchor" objects="anchor">May mutate state; not guaranteed on every exit.</predicate>
+    <predicate name="accepts" inverse="acceptedBy" subjects="concept" objects="concept">An operation takes the specified value as input. Acceptance alone grants no authority.</predicate>
     <predicate name="uses" inverse="usedBy" subjects="anchor concept" objects="anchor concept">Depends on identity or operation; no implied call or ownership.</predicate>
     <predicate name="creates" inverse="createdBy" subjects="anchor" objects="anchor">May allocate the identified value.</predicate>
     <predicate name="partOf" inverse="hasPart" subjects="concept" objects="concept">Semantic grouping, not lifecycle sequencing.</predicate>

@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary: Retirement disposition is the private membership intent for one release. See ../ontology/glossary.md#concept-retirement-disposition. -->
 <relationships version="0.2" baseline="f78e4e84fe246f5262562087985384c2f5452db3" status="declared">
   <relation subject="concept:ApplicationSovereignty" predicate="governs" object="concept:RouteOwnership" />
   <relation subject="concept:ApplicationSovereignty" predicate="governs" object="concept:AcquireClient" />
@@ -12,6 +13,10 @@
   <relation subject="concept:ResourceService" predicate="consumes" object="concept:GrantVerifier" />
   <relation subject="concept:ResourceService" predicate="provides" object="concept:AcquireClient" />
   <relation subject="concept:ResourceService" predicate="provides" object="concept:ClientRelease" />
+  <relation subject="concept:AcquisitionRetirement" predicate="accepts" object="concept:RetirementDisposition" />
+  <relation subject="anchor:resources.release-polarity" predicate="uses" object="concept:RetirementDisposition" />
+  <relation subject="anchor:resources.failed-acquire" predicate="uses" object="concept:RetirementDisposition" />
+  <relation subject="anchor:route.pending-abort" predicate="uses" object="concept:RetirementDisposition" />
   <relation subject="concept:Flint" predicate="consumes" object="concept:AcquireClient" />
   <relation subject="concept:Flint" predicate="consumes" object="concept:ClientRelease" />
   <relation subject="concept:Workspace" predicate="owns" object="concept:WorkspaceMembershipLifecycle" />

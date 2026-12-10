@@ -681,6 +681,7 @@ These identifiers resolve the short definitions beside the code. The component n
 |---|---|
 | <a id="term-laboratory"></a>Laboratory | Sample wire Document composed of independent providers. |
 | <a id="term-lane"></a>Lane | One margin role with independent reading order. |
+| <a id="concept-retirement-disposition"></a>Retirement disposition | The private choice supplied when relinquishing one route acquisition. RetainMembership requests no membership removal. RemoveMembership asks a current claim to invoke the Workspace writer if the record exists. Independent abandonment authority has its own conditions. |
 | <a id="term-lease"></a>Lease | A revocable right to use a resource. A resolver lease gives one actor access to a resident Document. A mounted presentation can separately borrow an editor until its occurrence is released. |
 | <a id="term-listen-port"></a>Listen port | The local TCP port assigned to the HTTP server. Zero asks the operating system to allocate one. |
 | <a id="term-location"></a>Location | Association of a semantic Document owner with a storage filename. |

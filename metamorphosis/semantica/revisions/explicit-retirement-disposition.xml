@@ -1,0 +1,62 @@
+<revision id="ExplicitRetirementDisposition"
+          language="Semantica"
+          version="0.2-experimental"
+          intent="refactor">
+
+  <introduce>
+    <concept id="RetirementDisposition"
+             kind="value"
+             concerns="concept:AcquisitionRetirement">
+
+      <alternative id="RetainMembership"/>
+      <alternative id="RemoveMembership"/>
+
+    </concept>
+  </introduce>
+
+  <amend ref="concept:AcquisitionRetirement">
+    <accepts ref="concept:RetirementDisposition"/>
+    <replace representation="Boolean"
+             with="ExplicitDisposition"/>
+  </amend>
+
+  <mediate authority="concept:ResourceService"
+           between="concept:ClientRelease
+                    concept:AcquisitionRetirement">
+
+    <map from="keepRoute=false"
+         to="RemoveMembership"/>
+
+    <map from="keepRoute=true"
+         to="RetainMembership"/>
+
+  </mediate>
+
+  <constrain ref="concept:RetirementDisposition">
+    <scope>Private acquisition retirement protocol</scope>
+    <forbid>Ambiguous Boolean removal arguments</forbid>
+    <forbid>Changes to public release semantics</forbid>
+  </constrain>
+
+  <preserve refs="
+    assertion:StaleReleaseIsolation
+    assertion:CurrentReleaseCleanup
+    assertion:ReleasePolarity
+    assertion:PendingAbortRetention
+    assertion:InstallLiveCleanup
+    assertion:FirstSaveAdmission
+    assertion:AbandonmentDistinction
+    assertion:WorkspaceBeforeDesktop
+    concept:ApplicationSovereignty
+  "/>
+
+  <exclude refs="
+    concept:ParticipantAbandonment
+    concept:HostAbandonment
+    assertion:WorkspaceRemovalOrder
+  "/>
+
+  <qualify ref="concept:AcquisitionRetirement"
+           mode="BehaviouralEquivalence"/>
+
+</revision>

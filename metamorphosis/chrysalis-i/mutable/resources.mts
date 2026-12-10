@@ -3,6 +3,7 @@
  * are independent of client presentation. Only explicit Save captures authored bytes.
  *
  * Glossary
+ * [Retirement disposition](../../ontology/glossary.md#concept-retirement-disposition) — private membership intent for one release.
  * [Cabinet](../../ontology/glossary.md#concept-cabinet) — ordinary directory with a verified system marker.
  * [Lease](../../ontology/glossary.md#term-lease) — one client's revocable access to a resident writer.
  */
@@ -127,7 +128,7 @@ export function createResourceService(
           pendingRoutes.delete(client);
           try {
             /* <site id="resources.release-polarity" contributes="assertion:ReleasePolarity"/> */
-            claim.release(!keepRoute);
+            claim.release(keepRoute ? 'RetainMembership' : 'RemoveMembership');
           } finally {
             /* <site id="resources.close-session" contributes="assertion:ReleasePolarity"/> */
             opened.close({ discard: true });
@@ -158,7 +159,7 @@ export function createResourceService(
       return client;
     } catch (error) {
       /* <site id="resources.failed-acquire" contributes="assertion:PendingAbortRetention"/> */
-      claim.release(false);
+      claim.release('RetainMembership');
       session?.close({ discard: true });
       if (draft) {
         draft.count--;
