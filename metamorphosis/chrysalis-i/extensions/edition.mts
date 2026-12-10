@@ -49,12 +49,13 @@ export function mountEditionOccurrence(
   scroll: HTMLElement,
   context: EditionOptions,
 ): MountedEdition {
-  const ink = createInkEmphasis(),
+  const lifetime = new AbortController();
+  /* <site id="edition.ink-lifetime" contributes="assertion:InkRegistrationContinuity"/> */
+  const ink = createInkEmphasis(lifetime.signal),
     surfaces = new Map<string, TextSurface>(),
     presentations = new Map<string, PresentationInspection>(),
     order = new Map<string, number>(),
-    pointer = Symbol(),
-    lifetime = new AbortController();
+    pointer = Symbol();
   let selected: TextSurface | undefined;
   const view: EditionSource = {
     lease,

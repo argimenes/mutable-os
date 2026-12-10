@@ -38,6 +38,22 @@ export function createOwnedDrawing(
   // Installed once per Segment, released with the drawing even on renderer failure.
   let releaseEmphasis: (() => void) | undefined;
   let closed = false;
+  // Latest level requested for this exact SVG group. A synchronous nested delivery
+  // can supersede the value an outer DOM write was applying.
+  let desiredEmphasis = false;
+  /** Apply the latest delivered level to this drawing. Normally one DOM call suffices.
+   * If the write itself re-enters, reconcile a superseded outer write before returning.
+   * A retired group can never be revived through a retained setter. */
+  function applyDrawingEmphasis(level: boolean) {
+    if (closed) return;
+    desiredEmphasis = level;
+    let applying: boolean;
+    do {
+      applying = desiredEmphasis;
+      /* <site id="drawing.apply-emphasis" contributes="assertion:InkLevelDelivery assertion:InkObservationLocality"/> */
+      group.classList.toggle('ink-emphasised', applying);
+    } while (!closed && applying !== desiredEmphasis);
+  }
   function remove(key: string) {
     const el = elements.get(key);
     if (el) {
@@ -123,9 +139,15 @@ export function createOwnedDrawing(
                       }
                     : {}),
                 });
-                releaseEmphasis ??= observe((active) =>
-                  group.classList.toggle('ink-emphasised', active),
-                );
+                if (!releaseEmphasis) {
+                  // Reserve the slot before observe can render, retire or refresh synchronously.
+                  // Eligibility reads the same closed bit dispose sets before external cleanup.
+                  releaseEmphasis = () => {};
+                  /* <site id="drawing.ink-handoff" contributes="assertion:InkRegistrationContinuity"/> */
+                  const withdraw = observe(applyDrawingEmphasis, () => !closed);
+                  if (closed) withdraw();
+                  else releaseEmphasis = withdraw;
+                }
               },
               label(key, at, text) {
                 if (!Number.isFinite(at.x) || !Number.isFinite(at.y) || typeof text !== 'string')
@@ -145,8 +167,11 @@ export function createOwnedDrawing(
       }
     },
     dispose() {
+      if (closed) return;
       closed = true;
-      releaseEmphasis?.();
+      const withdraw = releaseEmphasis;
+      releaseEmphasis = undefined;
+      withdraw?.();
       for (const key of elements.keys()) remove(key);
       group.remove();
     },

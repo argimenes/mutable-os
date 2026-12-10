@@ -685,3 +685,37 @@ test('the final stroke releases its measured gutter while a coincident raw consu
   assert.equal(raw.read().status, 'exact');
   a.close();
 });
+
+test('independently registered ink renderer retires before pending paint and remounts on the same Segment', t => {
+  const host = makeHost(t), environments = createRenderingEnvironments();
+  let registrations = 0, withdrawals = 0, currentSetter;
+  const renderer = {
+    render(slice, drawing) {
+      drawing.ink('stroke', 'M0 0h2', 'red', set => {
+        registrations++;
+        currentSetter = set;
+        set(true);
+        return () => { withdrawals++; };
+      });
+    },
+  };
+  const pending = mountSaved(host, environments, 'main', renderer);
+  assert.ok(host.handles.size);
+  pending.close();
+  host.drain();
+  assert.equal(registrations, 0);
+  const mounted = mountSaved(host, environments, 'main', renderer);
+  host.drain();
+  assert.equal(registrations, 1);
+  assert.ok(host.doc.querySelector('g.ink-emphasised'));
+  const retiredSetter = currentSetter;
+  mounted.close();
+  const next = mountSaved(host, environments, 'main', renderer);
+  host.drain();
+  retiredSetter(false);
+  assert.equal(registrations, 2);
+  assert.equal(withdrawals, 1);
+  assert.ok(host.doc.querySelector('g.ink-emphasised'));
+  next.close();
+  assert.equal(withdrawals, 2);
+});

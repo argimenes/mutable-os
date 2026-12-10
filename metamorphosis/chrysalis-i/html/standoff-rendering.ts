@@ -60,12 +60,14 @@ export interface OwnedDrawing {
   /** Set one open, unfilled path in the assigned layer. Stroke is a CSS colour. */
   path(key: string, localPath: string, stroke: string): void;
   /** Register a retained underline and a browser-interpolated emphasis stroke for this
-   * Segment. The source subscribes once per owned drawing and returns its disposer. */
+   * Segment. The source subscribes once per drawing and returns its disposer. The native
+   * host supplies a pure drawing-liveness read before synchronous initial delivery.
+   * Older hosts can omit it. Independent sources may use their own lifetime protocol. */
   ink?(
     key: string,
     localPath: string,
     stroke: string,
-    observe: (set: (active: boolean) => void) => () => void,
+    observe: (set: (active: boolean) => void, isDrawingLive?: () => boolean) => () => void,
     reveal?: {
       /** Fraction across this physical stroke from which colour spreads, measured left to right. */
       origin: number;
