@@ -21,8 +21,8 @@ import { installScholarlyBlockViews } from '../media/scholarly.mjs';
 import { createInkEmphasis, installEditionInk } from './edition-ink.mjs';
 import { isInspectableScholarlyHeader, openScholarlyInspection } from './edition-scholarly-inspection.mjs';
 import { entityTypes } from './edition-mentions.mjs';
-/** Expose only source-local selection, live semantic reads, navigation and presentation
- * emphasis to instruments. Physical pointer hit testing uses the editing occurrence's port. */
+/** Readers a publisher can lend to its edition for explicit inspection. The publisher
+ * owns catalogue access. Each mounted occurrence owns delivery of its reading results. */
 export interface ScholarlyReaders {
   /** Optional independent exact-ID lookup for a historical Trait attribution. Called
    * on explicit inspection only. A missing reader leaves authored references usable. */
