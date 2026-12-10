@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary: a Property header owns its authored payload. See ../../ontology/glossary.md#term-property. -->
+<revision id="EmergenceIC1" language="Semantica" version="0.2-experimental" baseline="befe910e25a4ec03e0c609789a9fc8ca6cc5e6c7">
+  <assertion id="ScholarlyDateFidelity" concerns="concept:ScholarlyDateAnnotation" bearer="concept:ScholarlyMediaExtension" modality="requirement">
+    <scope>Admission and interpretation of supported portable tei/core/date Properties.</scope>
+    <when>A source date is converted, edited, inspected or reopened.</when>
+    <ensures>Preserve its original header ID, lexical metadata and value presence independently of the passage and live anchor. Interpret identifiable precision without deriving an instant or replacing uncertain and unfamiliar expressions. Diagnostic interpretation cannot rewrite the source.</ensures>
+  </assertion>
+  <assertion id="TraitReferentIntegrity" concerns="concept:HistoricalTraitReference" bearer="concept:ScholarlyMediaExtension" modality="requirement">
+    <scope>Portable codex/trait-reference Properties and optional independent resolution.</scope>
+    <when>A reference is admitted, inspected or edited while its target may be unavailable.</when>
+    <ensures>Preserve the exact well-formed attribution identifier, namespace, authored metadata and live extent. Refuse an invalid target. A label match cannot supply identity. Unavailable or unresolved references retain their original meaning. Editing outside the extent performs no catalogue lookup.</ensures>
+  </assertion>
+  <assertion id="UnavailableMembershipNotice" concerns="concept:HostAbandonment concept:ApplicationSovereignty" bearer="concept:FlintApplication concept:ApplicationHost" modality="requirement">
+    <scope>Explicit operator closure of a Flint Application with unavailable resource memberships.</scope>
+    <when>The Desktop requests consent to relinquish the reading set.</when>
+    <ensures>Explain the consequence before release and allow the reader to keep the instance. Preserve dirty consent and ordinary clean closure. A presentation release or Cabinet suspension retains its own disposition. Closing alone writes neither the authored files nor the arrangement.</ensures>
+  </assertion>
+  <scenario>Compare real scholarly header identities, source-inclusive Unicode scalar extents, lexical metadata and value presence against independently derived native expectations, including overlaps, boundary editing, Undo/Redo and explicit Save/reopen.</scenario>
+  <scenario>Distinguish resolved and unresolved Trait identities from missing providers and malformation. Inspect one occurrence without causing unrelated editor processing. Compare the digest-verified source inventory after each capability.</scenario>
+  <scenario>Close a live window with unavailable memberships, cancel and confirm. Compare the acknowledged files and cold restoration, dirty and ordinary clean close, and Cabinet suspension.</scenario>
+</revision>

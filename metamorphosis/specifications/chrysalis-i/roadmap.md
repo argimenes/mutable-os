@@ -5,7 +5,9 @@ status: authoritative-roadmap
 ---
 # J · Chrysalis development roadmap
 
-**Current Emergence gate, 11 December 2026.** I-B Final is submitted for review of committed outcomes, observation lifetime, Save acknowledgement and explicit Application closure. I-C awaits architectural acceptance. Its proposal and cost ledger precede any construction. I-D follows with genuine human reading, research and authoring. Persistent Knowledge services, SQLite and DAL belong to subsequent development. [Final submission](../../verification/emergence-ib-final/report.md) · [I-C proposal](../../verification/emergence-ib-final/emergence-ic.md)
+**Current Emergence gate.** The architect accepted I-B Final at `befe910e` and authorised I-C1, TEI dates and Trait references. I-C2 is a typography investigation. I-C3 and subsequent construction await review. [Decision](../../decisions/register.md) · [I-C1 delivery](../../verification/emergence-ic1/report.md)
+
+**11 December 2026 · Prior submission.** I-B Final was submitted for review of committed outcomes, observation lifetime, Save acknowledgement and explicit Application closure. I-C awaits architectural acceptance. Its proposal and cost ledger precede any construction. I-D follows with genuine human reading, research and authoring. Persistent Knowledge services, SQLite and DAL belong to subsequent development. [Final submission](../../verification/emergence-ib-final/report.md) · [I-C proposal](../../verification/emergence-ib-final/emergence-ic.md)
 
 **10 December 2026.** I-B is undergoing human acceptance review after Authority, Coherence and Core Consolidation. I-C remains suspended. [Candidate and qualification](../../verification/authority-coherence/report.md)
 

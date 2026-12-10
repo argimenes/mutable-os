@@ -1,5 +1,8 @@
 # Application Sovereignty
 
+**Accepted closure policy · 11 December 2026.** Explicit Application closure ends the instance and relinquishes its admitted memberships after valid consent. Explain the loss of unavailable resources. Ordinary clean closure requires no additional dialogue. Presentation-only release preserves the Application. Closing writes neither authored files nor arrangement state. Until the operator publishes the change, cold restart may restore the last acknowledged set. [Architectural decision](../decisions/register.md)
+
+
 The human architect established this requirement in the blocking correction to Emergence I-B. It applies to bundled and independently installed Applications. Acceptance of the corrective implementation requires a separate human decision.
 
 An Application owns its intrinsic behaviour, internal composition, presentation preferences, resource participation and private state. A platform host registers definitions and hosts instances. Its operations depend only on declared contracts. A composition root may choose installed providers, defaults and migrations. All first-party operations enter through the public contracts available to an independent implementer.

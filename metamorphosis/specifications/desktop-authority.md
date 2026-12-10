@@ -1,5 +1,8 @@
 # Desktop authority and lifetime contracts
 
+**Accepted closure policy · 11 December 2026.** Explicit Application closure ends the instance and relinquishes its admitted memberships after valid consent. Explain the loss of unavailable resources. Ordinary clean closure requires no additional dialogue. Presentation-only release preserves the Application. Closing writes neither authored files nor arrangement state. Until the operator publishes the change, cold restart may restore the last acknowledged set. [Architectural decision](../decisions/register.md)
+
+
 The Desktop admits independently supplied Applications. Their Components own local input, their resource services admit resource operations, and the host coordinates changes that affect more than one owner. These contracts apply to the I-B candidate under human review. [Constitutional principles](../constitution/principles.md) · [Public types](../chrysalis-i/desktop/contracts.mts)
 
 ## Discovering and admitting Applications
