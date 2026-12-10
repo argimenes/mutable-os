@@ -23,6 +23,7 @@ export function flintDefinition(
   resources: ParticipantResources,
   environment: EditionOptions['environment'],
   shell: Pick<DesktopShell, 'saveLayout' | 'notice'>,
+  editionOptions: Pick<EditionOptions, 'readTrait'> = {},
 ): ApplicationDefinition {
   return {
     key: definition,
@@ -32,7 +33,7 @@ export function flintDefinition(
     suppliesContext: true,
     async start(ctx, input) {
       const window = mountFlintWindow(ctx, resources);
-      const tabs = createFlintTabs(ctx, resources, environment, window, input.routes);
+      const tabs = createFlintTabs(ctx, resources, environment, window, input.routes, editionOptions);
       const { save, adopt } = createFlintFileCommands(tabs, resources, shell, ctx.signal);
       const { toolbar } = window;
       const history = (direction: 'undo' | 'redo') => {

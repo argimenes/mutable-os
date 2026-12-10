@@ -52,6 +52,7 @@ const server = http.createServer(async (req, res) => {
     const asset = {
       '/': 'index.html',
       '/app.js': 'app.js',
+      '/trait-labels.json': 'trait-labels.json',
       '/style.css': 'style.css',
       '/flint.png': 'flint.png',
       '/cardex.png': 'cardex.png',
@@ -66,6 +67,7 @@ const server = http.createServer(async (req, res) => {
           js: 'text/javascript',
           css: 'text/css',
           png: 'image/png',
+          json: 'application/json',
         }[asset.split('.').pop()],
       });
       return res.end(data);

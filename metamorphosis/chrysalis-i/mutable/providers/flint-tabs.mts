@@ -51,6 +51,7 @@ export function createFlintTabs(
   environment: EditionOptions['environment'],
   window: FlintWindow,
   initialRoutes: readonly string[] = [],
+  editionOptions: Pick<EditionOptions, 'readTrait'> = {},
 ) {
   const { tabbar, reading, title, fidelity } = window;
   const tabs = new Set<FlintTab>(),
@@ -131,6 +132,7 @@ export function createFlintTabs(
         present(lease, ref, element) {
           if (!client) throw Error('Resource client unavailable for mounting');
           const mounted = mountEditionOccurrence(lease, element, {
+            ...editionOptions,
             registry: resources.media.registry,
             environment,
             demo: !!client.draft && !client.draft.adoptable,

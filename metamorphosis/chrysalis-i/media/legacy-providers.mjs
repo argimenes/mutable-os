@@ -12,6 +12,8 @@ import { editionProperties, readableTypes } from './vocabulary.mjs';
 import { registerScholarlyUnderline } from './ink-strokes.mjs';
 export { registerScholarlyUnderline } from './ink-strokes.mjs';
 import { isHistoricalTraitId } from './trait-reference.mjs';
+export { createArchiveTraitReader } from './archive-traits.mjs';
+export { editionProperties } from './vocabulary.mjs';
 export { inspectTraitReference } from './trait-reference.mjs';
 export { readTeiDate } from './tei-date.mjs';
 // Only the converter translates historical source tags. Consumers speak native meanings.
@@ -66,8 +68,8 @@ export function installLegacyMediaProviders(registry) {
   });
 }
 
-/** Install native shaping for the two supported style presentations. Other registered
- * meanings remain inspectable, and can gain a visual provider in an independent registry. */
+/** Install native shaping for the two supported style presentations. TEI dates and Trait references use keyed local underlines. An edition can supply its
+ * emphasis owner for animated ink. Stand-alone views draw the same extents directly. */
 export function installLegacyMediaViews(views, emphasis) {
   registerScholarlyUnderline(views, editionProperties.teiDate, 'var(--ink-date, #70582b)', emphasis);
   registerScholarlyUnderline(views, editionProperties.traitReference, 'var(--ink-trait, blue)', emphasis);

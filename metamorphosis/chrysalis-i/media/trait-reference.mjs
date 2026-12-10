@@ -12,6 +12,7 @@ import { editionProperties } from './vocabulary.mjs';
  * This admission predicate preserves original casing and does no catalogue I/O. */
 export function isHistoricalTraitId(value) {
   return typeof value === 'string' && value.length === 36 &&
+    value !== '00000000-0000-0000-0000-000000000000' &&
     /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value);
 }
 

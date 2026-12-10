@@ -19,10 +19,18 @@ import { installFoundationViews } from '@metamorphosis/chrysalis-i1/foundation/h
 import { installLegacyMediaViews } from '../media/legacy-providers.mjs';
 import { installScholarlyBlockViews } from '../media/scholarly.mjs';
 import { createInkEmphasis, installEditionInk } from './edition-ink.mjs';
+import { isInspectableScholarlyHeader, openScholarlyInspection } from './edition-scholarly-inspection.mjs';
 import { entityTypes } from './edition-mentions.mjs';
 /** Expose only source-local selection, live semantic reads, navigation and presentation
  * emphasis to instruments. Physical pointer hit testing uses the editing occurrence's port. */
 export interface EditionOptions {
+  /** Optional independent exact-ID lookup for a historical Trait attribution. Called
+   * on explicit inspection only. A missing reader leaves authored references usable. */
+  readTrait?: (id: string) => Promise<{
+    /** Stable original Claim ID. */ id: string;
+    /** Catalogue subtype identifying a Trait. */ type: string;
+    /** Original label, when present. */ name?: string | null;
+  } | undefined>;
   /** Installed Document vocabulary. */
   registry: InstalledVocabulary;
   /** Frame scheduling environment shared by all presenters in one host. */
@@ -78,6 +86,7 @@ export function mountEditionOccurrence(
   function explore(surface: TextSurface, gap: number | undefined) {
     if (gap === undefined) {
       previousPointer = undefined;
+      surface.element.removeAttribute('title');
       ink.request(pointer);
       return;
     }
@@ -86,6 +95,9 @@ export function mountEditionOccurrence(
     const key = [lease.revision, surface.editor.target.id, view.resonance, ...ids].join('/');
     if (key === previousPointer) return;
     previousPointer = key;
+    if (hits.some(hit => isInspectableScholarlyHeader(hit.header)))
+      surface.element.title = 'Inspect scholarly annotation (Alt+click or Alt+Enter)';
+    else surface.element.removeAttribute('title');
     if (view.resonance)
       for (const hit of hits.filter((h) => entityTypes.includes(h.header.type)))
         for (const type of entityTypes)
@@ -116,6 +128,23 @@ export function mountEditionOccurrence(
       }
       on('focus', () => {
         selected = s;
+      });
+      /** Inspect only the headers at this occurrence's scalar gap. Ordinary character
+       * keys bypass the query, the catalogue and all dialog construction. */
+      function inspectAt(gap: number | undefined) {
+        if (gap === undefined) return false;
+        const hits = lease.semantics.query(s.editor.target.id, { kind: 'at', at: gap });
+        return openScholarlyInspection(scroll, hits, s.signal, context.readTrait);
+      }
+      s.element.setAttribute('aria-keyshortcuts', 'Alt+Enter');
+      s.element.addEventListener('keydown', e => {
+        if (e.altKey && e.key === 'Enter' && !e.isComposing && inspectAt(s.selection()?.head)) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+        }
+      }, {capture: true, signal: s.signal});
+      on('click', e => {
+        if (e.altKey) inspectAt(s.hit(e.clientX, e.clientY));
       });
       on('pointermove', (e) => {
         if (e.pointerType !== 'touch') explore(s, s.hit(e.clientX, e.clientY));
