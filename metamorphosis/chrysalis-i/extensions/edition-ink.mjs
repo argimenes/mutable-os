@@ -7,6 +7,7 @@
  * [Occurrence](../../ontology/glossary.md#term-occurrence) — mount owning these effect subscriptions.
  */
 import { editionProperties, readableTypes } from '../media/vocabulary.mjs';
+import { registerScholarlyUnderline } from '@metamorphosis/chrysalis-i1/media/providers';
 import { requireSynchronousResult } from '@metamorphosis/chrysalis-i1/html';
 
 const inertRevoker = () => {};
@@ -101,39 +102,12 @@ export function installEditionInk(views, emphasis) {
   const meanings = {
     [editionProperties.entityReference]: 'entity',
     [editionProperties.timeReference]: 'time',
-    [editionProperties.teiDate]: 'date',
     [editionProperties.claimReference]: 'claim',
     [editionProperties.documentReference]: 'document',
   };
   for (const [source, colour] of Object.entries(meanings))
     for (const type of readableTypes(source)) {
-      views.registerStandoffRenderer(type, {
-        render(slice, drawing) {
-          const total = slice.fragments.reduce((sum, b) => sum + Math.max(2, b.width), 0);
-          let offset = 0;
-          // Normalised distances from the centre along the fragment sequence. CSS owns
-          // every intermediate frame; only a new geometry revision changes these numbers.
-          for (const box of slice.fragments) {
-            const width = Math.max(2, box.width),
-              from = offset / total,
-              to = (offset + width) / total;
-            offset += width;
-            const origin = Math.max(0, Math.min(1, (0.5 - from) / (to - from))),
-              delay = 2 * Math.max(0, 0.5 - to, from - 0.5),
-              duration = Math.min(
-                1,
-                2 * Math.max(Math.abs(from - 0.5), Math.abs(to - 0.5)) - delay,
-              );
-            drawing.ink(
-              box.key,
-              'M ' + box.x + ' ' + box.laneY + ' h ' + Math.max(2, box.width),
-              'var(--ink-' + colour + ')',
-              (receive, isDrawingLive) => emphasis.observe(slice.header.id, receive, isDrawingLive),
-              { origin, delay, duration },
-            );
-          }
-        },
-      });
+      registerScholarlyUnderline(views, type, 'var(--ink-' + colour + ')', emphasis);
     }
   for (const type of readableTypes(editionProperties.superscript))
     views.registerStandoffRenderer(type, { run: { verticalAlign: 'super' } });

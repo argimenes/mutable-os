@@ -9,12 +9,17 @@
 import { membership } from '../extensions/topology.ts';
 import { installScholarlyBlocks } from './scholarly.mjs';
 import { editionProperties, readableTypes } from './vocabulary.mjs';
+import { registerScholarlyUnderline } from './ink-strokes.mjs';
+export { registerScholarlyUnderline } from './ink-strokes.mjs';
+import { isHistoricalTraitId } from './trait-reference.mjs';
+export { inspectTraitReference } from './trait-reference.mjs';
 export { readTeiDate } from './tei-date.mjs';
 // Only the converter translates historical source tags. Consumers speak native meanings.
 export const scholarlyTypes = Object.freeze({
   'codex/entity-reference': editionProperties.entityReference,
   'codex/document-reference': editionProperties.documentReference,
   'codex/claim-reference': editionProperties.claimReference,
+  'codex/trait-reference': editionProperties.traitReference,
   'tei/core/date': editionProperties.teiDate,
   'codex/time-reference': editionProperties.timeReference,
   'style/italics': editionProperties.italics,
@@ -55,6 +60,7 @@ export function installLegacyMediaProviders(registry) {
         includeStart: false,
         includeEnd: false,
         anchorKinds: ['range', 'point'],
+        validateValue: key === editionProperties.traitReference ? isHistoricalTraitId : undefined,
       }),
     ),
   });
@@ -62,7 +68,9 @@ export function installLegacyMediaProviders(registry) {
 
 /** Install native shaping for the two supported style presentations. Other registered
  * meanings remain inspectable, and can gain a visual provider in an independent registry. */
-export function installLegacyMediaViews(views) {
+export function installLegacyMediaViews(views, emphasis) {
+  registerScholarlyUnderline(views, editionProperties.teiDate, 'var(--ink-date, #70582b)', emphasis);
+  registerScholarlyUnderline(views, editionProperties.traitReference, 'var(--ink-trait, blue)', emphasis);
   views.register('legacy/image@1', (port) => {
     const { alt, title, url } = port.settings();
     const caption = port.host.ownerDocument.createElement('figcaption');

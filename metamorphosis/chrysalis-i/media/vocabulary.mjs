@@ -19,6 +19,7 @@ const earlierEditionProperties = Object.freeze({
 });
 export const editionProperties = Object.freeze({
   ...earlierEditionProperties,
+  traitReference: 'mutable/trait-reference@1',
   teiDate: 'mutable/tei-date@1',
 });
 // Only I-A types have earlier native aliases. New historical source mappings

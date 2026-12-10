@@ -1,0 +1,218 @@
+{
+  "byCollection": {
+    "Other paths": {
+      "editable": 5,
+      "protected": 2874
+    },
+    "Landucci": {
+      "editable": 1832,
+      "protected": 194
+    },
+    "Michelangelo": {
+      "editable": 71,
+      "protected": 165
+    }
+  },
+  "reasons": {
+    "Unsupported root properties field metadata": {
+      "paths": 199,
+      "example": "artifacts/cell-qualification/1000-1000-numeric-1/fixture.ink"
+    },
+    "Unsupported Text Block field children": {
+      "paths": 108,
+      "example": "artifacts/cell-qualification/letter-dense-numeric-1/fixture.ink"
+    },
+    "Root and Document identity differ without an admitted metadata declaration": {
+      "paths": 44,
+      "example": "artifacts/flint-b1/browser-resaved.mutable.json"
+    },
+    "Invalid portable resource gate": {
+      "paths": 6,
+      "example": "artifacts/flint-b1.2/a.mutable.json"
+    },
+    "Unsupported Block table-block": {
+      "paths": 2,
+      "example": "artifacts/flint-b2/consumed.mutable.json"
+    },
+    "Unqualified or retired Property codex/block-reference": {
+      "paths": 9,
+      "example": "artifacts/flint-c2/browser/source.mutable.json"
+    },
+    "Unsupported Block table-row-block": {
+      "paths": 4,
+      "example": "artifacts/flint-c2/regressions/b2/consumed.mutable.json"
+    },
+    "Unqualified Block Property value block/font/size": {
+      "paths": 1,
+      "example": "artifacts/flint-native-production/b2/consumed.mutable.json"
+    },
+    "Unsupported root properties field linkedAnnotations": {
+      "paths": 16,
+      "example": "artifacts/gloss-autocomplete/typing-fixture.mutable.json"
+    },
+    "Tagged authored value requires an explicit value provider": {
+      "paths": 29,
+      "example": "artifacts/gloss-stage-b/saved-document.ink"
+    },
+    "Unrecognised Document format": {
+      "paths": 2504,
+      "example": "artifacts/spatial-a/study-review.workspace.json"
+    },
+    "Unsupported Block container-block": {
+      "paths": 14,
+      "example": "artifacts/vector-search-milestone-a/symposium.ink"
+    },
+    "Unsupported Block mutable/svg-text-composition-block": {
+      "paths": 1,
+      "example": "experiments/quill/programme-evidence/phase2/raven.ink"
+    },
+    "Unsupported Block table-cell-block": {
+      "paths": 2,
+      "example": "vaults/imported/Comparing Four Major Theories of Consciousness.ink"
+    },
+    "Unqualified or retired Property mutable/entity-reference": {
+      "paths": 2,
+      "example": "vaults/imported/Conversation on November 11, 2026 (7).ink"
+    },
+    "Unsupported Standoff Property field annotationId": {
+      "paths": 3,
+      "example": "vaults/imported/From Medieval Universities to Modern Research Institutions.ink"
+    },
+    "Unqualified Block Property block/font/size": {
+      "paths": 1,
+      "example": "vaults/imported/From Medieval Universities to Modern Research Universities.ink"
+    },
+    "Unsupported Image Block field children": {
+      "paths": 2,
+      "example": "vaults/imported/Images of Alberti and His Circle.ink"
+    },
+    "Unsupported Block grid-cell-block": {
+      "paths": 1,
+      "example": "vaults/imported/test7.ink"
+    },
+    "Unqualified or retired Property codex/meta-relation-reference": {
+      "paths": 86,
+      "example": "vaults/imported/documents/luca-landucci_diary/1462-09-04-[a9d8331f].ink"
+    },
+    "Unqualified or retired Property subject": {
+      "paths": 11,
+      "example": "vaults/imported/documents/luca-landucci_diary/1471-09-23-[4f667994].ink"
+    },
+    "Unqualified or retired Property concept": {
+      "paths": 3,
+      "example": "vaults/imported/documents/luca-landucci_diary/1478-05-03-footnote-1-[ac0bc21c].ink"
+    },
+    "Unqualified Block Property codex/claim-reference": {
+      "paths": 3,
+      "example": "vaults/imported/documents/luca-landucci_diary/1479-12-06-[3e6caa13].ink"
+    },
+    "Unqualified or retired Property lexeme": {
+      "paths": 30,
+      "example": "vaults/imported/documents/luca-landucci_diary/1480-05-07-[8bd7a365].ink"
+    },
+    "Unqualified or retired Property dataPoint": {
+      "paths": 14,
+      "example": "vaults/imported/documents/luca-landucci_diary/1480-06-03-[283092e5].ink"
+    },
+    "Unqualified or retired Property lemma": {
+      "paths": 13,
+      "example": "vaults/imported/documents/luca-landucci_diary/1483-06-21-[f27416a9].ink"
+    },
+    "Unqualified or retired Property tei/core/num": {
+      "paths": 1,
+      "example": "vaults/imported/documents/luca-landucci_diary/1495-03-05-[35dda5b5].ink"
+    },
+    "Unqualified or retired Property tei/textstructure/dateline": {
+      "paths": 1,
+      "example": "vaults/imported/documents/luca-landucci_diary/1495-04-13-[46efd2dc].ink"
+    },
+    "Unqualified or retired Property domain": {
+      "paths": 2,
+      "example": "vaults/imported/documents/luca-landucci_diary/1496-04-24-[ceff72e6].ink"
+    },
+    "Unqualified or retired Property attitude/consolation": {
+      "paths": 1,
+      "example": "vaults/imported/documents/luca-landucci_diary/1497-08-17-[e745c5f8].ink"
+    },
+    "Unqualified or retired Property attitude/admonition": {
+      "paths": 3,
+      "example": "vaults/imported/documents/luca-landucci_diary/1498-03-25-[4fff37ab].ink"
+    },
+    "Conflicting Block Property group mutable/page-number@1": {
+      "paths": 4,
+      "example": "vaults/imported/documents/luca-landucci_diary/1498-09-13-footnote-3-[6a77873b].ink"
+    },
+    "Unqualified or retired Property underline": {
+      "paths": 1,
+      "example": "vaults/imported/documents/luca-landucci_diary/1499-04-26-[e9ebc0f8].ink"
+    },
+    "Unqualified or retired Property named-entity/agent": {
+      "paths": 3,
+      "example": "vaults/imported/documents/luca-landucci_diary/1500-04-25-[77bc80ef].ink"
+    },
+    "Unqualified or retired Property tei/core/quote": {
+      "paths": 1,
+      "example": "vaults/imported/documents/luca-landucci_diary/1505-05-01-footnote-2-[d2d69789].ink"
+    },
+    "Unqualified or retired Property block/font/size": {
+      "paths": 82,
+      "example": "vaults/imported/documents/luca-landucci_diary/1507-02-08-[9353314c].ink"
+    },
+    "Unqualified or retired Property tei/core/item": {
+      "paths": 1,
+      "example": "vaults/imported/documents/luca-landucci_diary/1513-04-08-[f49998d1].ink"
+    },
+    "Unqualified or retired Property salutation": {
+      "paths": 1,
+      "example": "vaults/imported/documents/michelangelo-letters/1497-08-19-domino-lodovico-buonarroti-[6e6af632].ink"
+    },
+    "Unqualified or retired Property tei/core/unit": {
+      "paths": 1,
+      "example": "vaults/imported/documents/michelangelo-letters/1498-08-07-[f3201cc1].ink"
+    },
+    "Unsupported root properties field blockProperties": {
+      "paths": 7,
+      "example": "vaults/imported/documents/michelangelo-letters/1510-01-[0193e16c].ink"
+    },
+    "Unsupported Block document-tab-block": {
+      "paths": 1,
+      "example": "vaults/imported/documents/michelangelo-letters/1524-01-[3f83b0bc].ink"
+    },
+    "Unqualified or retired Property block/alignment/right": {
+      "paths": 6,
+      "example": "vaults/imported/documents/michelangelo-letters/1533-to-giovan-simone-[10fcfb2e].ink"
+    },
+    "Unqualified or retired Property attitude/thanks": {
+      "paths": 1,
+      "example": "vaults/imported/documents/michelangelo-letters/1548-03-to-lionardo-di-buonarroto-simoni-[d969d1f6].ink"
+    },
+    "Unqualified or retired Property attitude/explanation": {
+      "paths": 1,
+      "example": "vaults/imported/documents/michelangelo-letters/1548-04-07-to-lionardo-di-buonarroto-simoni-[73716cae].ink"
+    },
+    "Unqualified or retired Property alignment/justify": {
+      "paths": 1,
+      "example": "vaults/imported/documents/michelangelo-letters/1549-to-messer-benedetto-varchi-[ed6a95bc].ink"
+    },
+    "Unqualified or retired Property valediction": {
+      "paths": 1,
+      "example": "vaults/imported/documents/michelangelo-letters/1554-09-19-to-giorgio-vasari-[0eb2e3ef].ink"
+    },
+    "Unqualified or retired Property attitude/grief": {
+      "paths": 1,
+      "example": "vaults/imported/documents/michelangelo-letters/1555-12-04-to-lionardo-di-buonarroto-simoni-[dd65a9dd].ink"
+    },
+    "Unsupported Text properties field baseIndex": {
+      "paths": 2,
+      "example": "vaults/imported/documents/misc/buzzetti_email_2019-07-16.ink"
+    },
+    "Unsupported Block side-block": {
+      "paths": 1,
+      "example": "vaults/imported/documents/misc/Vincent Price/vincent-price.mutable.json"
+    },
+    "Unsupported Block page-block": {
+      "paths": 1,
+      "example": "vaults/imported/documents/uploads/New Document.ink"
+    }
+  }
+}

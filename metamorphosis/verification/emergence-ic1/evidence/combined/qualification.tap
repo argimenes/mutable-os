@@ -1,0 +1,54 @@
+TAP version 13
+# (node:59356) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Landucci footnote preserves its two Trait Claim targets, extents and detached source metadata
+ok 1 - Landucci footnote preserves its two Trait Claim targets, extents and detached source metadata
+  ---
+  duration_ms: 87.922792
+  ...
+# Subtest: a malformed portable Trait target stays protected while a well-formed unknown identity survives
+ok 2 - a malformed portable Trait target stays protected while a well-formed unknown identity survives
+  ---
+  duration_ms: 66.057083
+  ...
+# Subtest: overlapping Trait edits, replay and cold Save retain durable identities with no Knowledge provider
+ok 3 - overlapping Trait edits, replay and cold Save retain durable identities with no Knowledge provider
+  ---
+  duration_ms: 42.846459
+  ...
+# Subtest: an independent Trait inspector resolves only the exact attribution and retains unavailable targets
+ok 4 - an independent Trait inspector resolves only the exact attribution and retains unavailable targets
+  ---
+  duration_ms: 15.402292
+  ...
+# (node:59357) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: historical date readers preserve original day, month, year and undecoded lexical values
+ok 5 - historical date readers preserve original day, month, year and undecoded lexical values
+  ---
+  duration_ms: 166.6695
+  ...
+# Subtest: ambiguous calendar interpretations leave the source metadata intact and give a diagnostic
+ok 6 - ambiguous calendar interpretations leave the source metadata intact and give a diagnostic
+  ---
+  duration_ms: 40.330417
+  ...
+# Subtest: an unfamiliar TEI value field remains distinguishable from an unqualified source date
+ok 7 - an unfamiliar TEI value field remains distinguishable from an unqualified source date
+  ---
+  duration_ms: 8.053916
+  ...
+# Subtest: overlapping date and Time IDs survive scalar boundary edits, Undo, Redo, manual Save and cold reopen
+ok 8 - overlapping date and Time IDs survive scalar boundary edits, Undo, Redo, manual Save and cold reopen
+  ---
+  duration_ms: 88.232875
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 919.615166

@@ -21,6 +21,8 @@ import { requireLosslessJson, parseFile } from '../application/profile.mts';
 import { scholarlyTypes, installLegacyMediaProviders } from './legacy-providers.mjs';
 
 import { readTeiDate } from './tei-date.mjs';
+import { editionProperties } from './vocabulary.mjs';
+import { isHistoricalTraitId } from './trait-reference.mjs';
 import { mapScholarlyBlockProperties } from './scholarly.mjs';
 export { documentAssetReferences } from './asset-references.mjs';
 
@@ -132,13 +134,15 @@ function convertTextBlock(block, native, report) {
       segments: [{ id: 'segment/' + id, block: block.id, order: 0, anchor }],
     };
     native.standoff.push(header);
-    if (type === 'tei/core/date') {
-      const { diagnostic } = readTeiDate(header);
-      if (diagnostic) report.interpretationNotes.push({ property: id, diagnostic });
-    }
+    if (type === 'codex/trait-reference')
+      requireMedia(isHistoricalTraitId(value), 'Malformed historical Trait attribution ID on ' + id);
+    if (type === 'tei/core/date') recordDateInterpretation(header, report);
     if (type.startsWith('codex/'))
       report.unresolvedReferences.push({ property: id, type, target: value });
-    if (!['style/italics', 'style/bold'].includes(type)) report.unrenderedTypes.add(type);
+    // These four source types have a default media renderer. Other edition providers
+    // can supply more presentations when installed by a particular Application.
+    if (!['style/italics', 'style/bold', 'tei/core/date', 'codex/trait-reference'].includes(type))
+      report.unrenderedTypes.add(type);
     report.anchors[anchor.kind]++;
   }
   native.blocks.push({ ...makeBlock(block.id, types.text, { text }), properties: blockProperties });
@@ -251,6 +255,13 @@ function mapPortableDocument(source, report) {
   }
   return native;
 }
+/** Append a Property-specific advisory on cold conversion or native file inspection.
+ * Keep the first admission refusal independent of notes about other headers. */
+function recordDateInterpretation(header, report) {
+  const { diagnostic } = readTeiDate(header);
+  if (diagnostic) report.interpretationNotes.push({ property: header.id, diagnostic });
+}
+
 /** Build a standard headless extension environment. The returned resolver services
  * have no browser, filesystem or knowledge-service dependency. */
 export function mediaServices() {
@@ -310,8 +321,11 @@ export async function interpretDocument(bytes, services = mediaServices()) {
     report.format = source?.format ?? 'unrecognised';
     report.version = source?.schema ?? source?.version ?? null;
     let file;
-    if (source?.format === 'mutable.chrysalis') file = parseFile(text, 'document');
-    else {
+    if (source?.format === 'mutable.chrysalis') {
+      file = parseFile(text, 'document');
+      for (const header of file.standoff ?? [])
+        if (header.type === editionProperties.teiDate) recordDateInterpretation(header, report);
+    } else {
       requireMedia(source?.format === 'mutable-document', 'Unrecognised Document format');
       // Native authored bags encode values outside JSON with a reserved object tag.
       // Their preservation cannot be inferred by treating that object as ordinary JSON.

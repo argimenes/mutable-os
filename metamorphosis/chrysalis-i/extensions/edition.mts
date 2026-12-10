@@ -147,7 +147,7 @@ export function mountEditionOccurrence(
       );
     },
   });
-  installLegacyMediaViews(views);
+  installLegacyMediaViews(views, ink);
   installScholarlyBlockViews(views, context.registry);
   installEditionInk(views, ink);
   const release = views.mount(lease, lease.root, scroll);

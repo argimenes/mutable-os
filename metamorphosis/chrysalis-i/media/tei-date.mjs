@@ -15,6 +15,9 @@ import { editionProperties } from './vocabulary.mjs';
 /* <site id="media.read-tei-date" contributes="assertion:ScholarlyDateFidelity"/> */
 export function readTeiDate(header) {
   if (header?.type !== editionProperties.teiDate) return { diagnostic: 'Expected a TEI date Property.' };
+  if (header.value !== undefined && header.value !== null && header.value !== '') {
+    return { diagnostic: 'Uninterpreted TEI date value retained on the Property.' };
+  }
   const attributes = header.meta?.authored?.metadata;
   if (attributes === undefined || (Array.isArray(attributes) && !attributes.length)) return {};
   if (!Array.isArray(attributes) || attributes.length !== 1 ||
