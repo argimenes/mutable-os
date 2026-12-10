@@ -1,0 +1,35 @@
+{
+  "browser": "158.0.8127.108",
+  "pages": [
+    {
+      "exceptions": []
+    },
+    {
+      "exceptions": []
+    },
+    {
+      "exceptions": []
+    }
+  ],
+  "missing": [
+    "Historical.ink",
+    "Live.ink",
+    "Missing.ink",
+    "Neighbour.ink"
+  ],
+  "afterClose": [
+    "Neighbour.ink"
+  ],
+  "afterRecovery": [
+    "Neighbour.ink"
+  ],
+  "concurrentSiblingReleaseKeptEdits": true,
+  "dirtyClosure": {
+    "keptEditsOnVeto": true,
+    "authoredBytesPreservedAfterDiscard": true
+  },
+  "recoveredInstances": [
+    "neighbour-instance"
+  ],
+  "authoredFileCount": 4
+}

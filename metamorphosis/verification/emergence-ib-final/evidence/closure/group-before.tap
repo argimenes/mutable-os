@@ -1,0 +1,54 @@
+TAP version 13
+# (node:55689) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a later guard cannot approve using a temporary survivor while an earlier guard awaits
+not ok 1 - a later guard cannot approve using a temporary survivor while an earlier guard awaits
+  ---
+  duration_ms: 6.445291
+  location: '/private/tmp/mutable-closure.CjfC6l/metamorphosis/chrysalis-i/test/sovereignty-lifecycle-review.test.mjs:126:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/mutable-closure.CjfC6l/metamorphosis/chrysalis-i/test/sovereignty-lifecycle-review.test.mjs:169:10)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: one provider cannot remove a dirty peer from the closing group reported to its guard
+not ok 2 - one provider cannot remove a dirty peer from the closing group reported to its guard
+  ---
+  duration_ms: 0.86725
+  location: '/private/tmp/mutable-closure.CjfC6l/metamorphosis/chrysalis-i/test/sovereignty-lifecycle-review.test.mjs:175:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/mutable-closure.CjfC6l/metamorphosis/chrysalis-i/test/sovereignty-lifecycle-review.test.mjs:209:10)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 319.391459

@@ -1,0 +1,30 @@
+(node:55201) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:55213) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+node:internal/modules/run_main:122
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The sibling may relinquish its tab while the original keeps the last dirty writer
++ actual - expected
+
+  {
++   originalMounted: false,
+-   originalMounted: true,
+    siblingTabCount: 0
+  }
+
+    at checkConcurrentSiblingRelease (file:///private/tmp/mutable-closure.CjfC6l/metamorphosis/chrysalis-i/qualification/authority-completion/retire-flint.mjs:212:10)
+    at async checkDirtyFlintClosure (file:///private/tmp/mutable-closure.CjfC6l/metamorphosis/chrysalis-i/qualification/authority-completion/retire-flint.mjs:179:3)
+    at async file:///private/tmp/mutable-closure.CjfC6l/metamorphosis/chrysalis-i/qualification/authority-completion/retire-flint.mjs:227:5
+    at async visit (file:///private/tmp/mutable-closure.CjfC6l/metamorphosis/chrysalis-i/qualification/authority-completion/retire-flint.mjs:120:5)
+    at async file:///private/tmp/mutable-closure.CjfC6l/metamorphosis/chrysalis-i/qualification/authority-completion/retire-flint.mjs:222:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: { originalMounted: false, siblingTabCount: 0 },
+  expected: { originalMounted: true, siblingTabCount: 0 },
+  operator: 'deepStrictEqual'
+}
+
+Node.js v22.12.0

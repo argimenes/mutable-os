@@ -1,0 +1,208 @@
+TAP version 13
+# (node:55806) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: explicit closure retires live and unresolved memberships of exactly one owner, while refusal and temporary suspension retain them
+ok 1 - explicit closure retires live and unresolved memberships of exactly one owner, while refusal and temporary suspension retain them
+  ---
+  duration_ms: 405.751167
+  ...
+# Subtest: failed startup, missing provider and withdrawal retain membership for a later reinstallation
+ok 2 - failed startup, missing provider and withdrawal retain membership for a later reinstallation
+  ---
+  duration_ms: 55.342708
+  ...
+# Subtest: an independent consumer can abandon one unavailable membership only with its owning live grant
+ok 3 - an independent consumer can abandon one unavailable membership only with its owning live grant
+  ---
+  duration_ms: 22.712417
+  ...
+# Subtest: a participant consumes trusted vocabulary installed after it acquired the read port, without receiving any installation operations
+ok 4 - a participant consumes trusted vocabulary installed after it acquired the read port, without receiving any installation operations
+  ---
+  duration_ms: 26.969042
+  ...
+# Subtest: a fresh generation cannot abandon inherited memberships by replaying the saved instance ID
+ok 5 - a fresh generation cannot abandon inherited memberships by replaying the saved instance ID
+  ---
+  duration_ms: 31.082959
+  ...
+# Subtest: deliberate dormant retirement uses the retained record while an absent provider cannot supply a live client
+ok 6 - deliberate dormant retirement uses the retained record while an absent provider cannot supply a live client
+  ---
+  duration_ms: 15.834042
+  ...
+# Subtest: an in-flight opening and a locally retained route both obey their original generations
+ok 7 - an in-flight opening and a locally retained route both obey their original generations
+  ---
+  duration_ms: 23.317458
+  ...
+# (node:55807) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: two independent providers can share a Document but cannot annex its existing canonical route
+ok 8 - two independent providers can share a Document but cannot annex its existing canonical route
+  ---
+  duration_ms: 320.131334
+  ...
+# Subtest: headless acquisition retains one canonical route and no persistent Window or geometry
+ok 9 - headless acquisition retains one canonical route and no persistent Window or geometry
+  ---
+  duration_ms: 38.660208
+  ...
+# Subtest: participant service cannot obtain a system writer or replace its Cabinet authenticator
+ok 10 - participant service cannot obtain a system writer or replace its Cabinet authenticator
+  ---
+  duration_ms: 21.335083
+  ...
+# (node:55808) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: headless acquisition persists an Application and a resource reference without creating Window geometry
+ok 11 - headless acquisition persists an Application and a resource reference without creating Window geometry
+  ---
+  duration_ms: 323.518666
+  ...
+# Subtest: another definition, a sibling instance and forged owner strings cannot acquire an existing route
+ok 12 - another definition, a sibling instance and forged owner strings cannot acquire an existing route
+  ---
+  duration_ms: 31.777042
+  ...
+# Subtest: a restored owner reserves its route before an asynchronous open and releases that reservation after failure or cancellation
+ok 13 - a restored owner reserves its route before an asynchronous open and releases that reservation after failure or cancellation
+  ---
+  duration_ms: 39.2435
+  ...
+# Subtest: canonical ownership repairs a stale layout without assigning it to a same-definition sibling
+ok 14 - canonical ownership repairs a stale layout without assigning it to a same-definition sibling
+  ---
+  duration_ms: 25.991791
+  ...
+# Subtest: replaying the owner ID on a fresh launch does not reissue the saved route grant
+ok 15 - replaying the owner ID on a fresh launch does not reissue the saved route grant
+  ---
+  duration_ms: 22.576667
+  ...
+# Subtest: the delegated participant object lacks Cabinet administration and an unrelated host cannot mint a grant
+ok 16 - the delegated participant object lacks Cabinet administration and an unrelated host cannot mint a grant
+  ---
+  duration_ms: 12.304125
+  ...
+# Subtest: removing a canonical route during a pending read cannot resurrect that route
+ok 17 - removing a canonical route during a pending read cannot resurrect that route
+  ---
+  duration_ms: 19.051541
+  ...
+# Subtest: several resource edges share one participant and ordinary resource input bypasses Workspace capture
+ok 18 - several resource edges share one participant and ordinary resource input bypasses Workspace capture
+  ---
+  duration_ms: 25.31725
+  ...
+# Subtest: obsolete private removal leaves the successor exclusive and never invokes the writer
+ok 19 - obsolete private removal leaves the successor exclusive and never invokes the writer
+  ---
+  duration_ms: 25.801334
+  ...
+# Subtest: aborting a pending claim retains the record and immediately releases occupation
+ok 20 - aborting a pending claim retains the record and immediately releases occupation
+  ---
+  duration_ms: 13.608375
+  ...
+# Subtest: public release retains on true, removes on false or omission, and cleans up after a writer exception
+ok 21 - public release retains on true, removes on false or omission, and cleans up after a writer exception
+  ---
+  duration_ms: 13.757125
+  ...
+# Subtest: direct first Document Save can precede admission of a live client at explicit publication
+ok 22 - direct first Document Save can precede admission of a live client at explicit publication
+  ---
+  duration_ms: 22.888542
+  ...
+# (node:55809) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: an expired instance cannot close a new occupant of its restored identity
+ok 23 - an expired instance cannot close a new occupant of its restored identity
+  ---
+  duration_ms: 11.944417
+  ...
+# Subtest: an unavailable provider keeps its saved identity against a fresh launch
+ok 24 - an unavailable provider keeps its saved identity against a fresh launch
+  ---
+  duration_ms: 26.080292
+  ...
+# Subtest: a registration release handle only withdraws the registration that issued it
+ok 25 - a registration release handle only withdraws the registration that issued it
+  ---
+  duration_ms: 9.948459
+  ...
+# Subtest: withdrawal and close ask a dependent with pending work before any release
+ok 26 - withdrawal and close ask a dependent with pending work before any release
+  ---
+  duration_ms: 2.345667
+  ...
+# Subtest: a later guard cannot approve using a temporary survivor while an earlier guard awaits
+ok 27 - a later guard cannot approve using a temporary survivor while an earlier guard awaits
+  ---
+  duration_ms: 1.164167
+  ...
+# Subtest: one provider cannot remove a dirty peer from the closing group reported to its guard
+ok 28 - one provider cannot remove a dirty peer from the closing group reported to its guard
+  ---
+  duration_ms: 2.676625
+  ...
+# Subtest: failed starter publication preserves the previous source and its pinned peer
+ok 29 - failed starter publication preserves the previous source and its pinned peer
+  ---
+  duration_ms: 5.226042
+  ...
+# Subtest: a focused gesture wins over a source action with a different command key
+ok 30 - a focused gesture wins over a source action with a different command key
+  ---
+  duration_ms: 2.147666
+  ...
+# Subtest: source replacement expires borrowed authority while preserving an unsaved independent draft
+ok 31 - source replacement expires borrowed authority while preserving an unsaved independent draft
+  ---
+  duration_ms: 14.4545
+  ...
+# Subtest: restoring presentation depth preserves the borrower and the independent contextual source
+ok 32 - restoring presentation depth preserves the borrower and the independent contextual source
+  ---
+  duration_ms: 5.904458
+  ...
+# Subtest: optional source inspection expires the exact publication borrowed by an independent participant
+ok 33 - optional source inspection expires the exact publication borrowed by an independent participant
+  ---
+  duration_ms: 1.5105
+  ...
+# Subtest: changing the caller-owned Map cannot mutate an already published generation
+ok 34 - changing the caller-owned Map cannot mutate an already published generation
+  ---
+  duration_ms: 2.142916
+  ...
+# Subtest: edits admitted during Workspace publication retain dirty state and their guarded instance
+ok 35 - edits admitted during Workspace publication retain dirty state and their guarded instance
+  ---
+  duration_ms: 3.789667
+  ...
+# Subtest: failed provider migrations and detached snapshot consumers cannot mutate dormant records
+ok 36 - failed provider migrations and detached snapshot consumers cannot mutate dormant records
+  ---
+  duration_ms: 1.961708
+  ...
+# Subtest: a registered class provider retains its private receiver and a detached declaration
+ok 37 - a registered class provider retains its private receiver and a detached declaration
+  ---
+  duration_ms: 0.825584
+  ...
+# Subtest: cold restoration cannot replay an in-memory-only launch argument
+ok 38 - cold restoration cannot replay an in-memory-only launch argument
+  ---
+  duration_ms: 2.236333
+  ...
+1..38
+# tests 38
+# suites 0
+# pass 38
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1875.105625
