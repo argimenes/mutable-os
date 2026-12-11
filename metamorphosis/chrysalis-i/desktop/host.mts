@@ -11,7 +11,8 @@ import { createDefinitionCatalogue } from './catalogue.mts';
 import { createActivation } from './activation.mts';
 import { createCommandRouter } from './command-routing.mts';
 import { createPublications } from './publications.mts';
-export { defineCapability, defineScopedCapability } from './capabilities.mts';
+import { startServiceBoot } from './service-boot.mts';
+export { defineCapability, defineScopedCapability, defineServiceCapability } from './capabilities.mts';
 import type {
   ApplicationContext,
   ApplicationDefinition,
@@ -19,6 +20,7 @@ import type {
   CommandTarget,
   ApplicationInstance,
   ServiceCapabilityFactory,
+  ServiceStatus,
   Arrangement,
   EndReason,
   HostedWindow,
@@ -57,8 +59,15 @@ export function createApplicationHost(options: HostOptions = {}) {
     input: LaunchInput;
     /** Present only after successful startup. */
     instance?: ApplicationInstance;
-    /** Validated factory snapshot for a successfully started resident generation. */
-    serviceFactories?: ReadonlyMap<string, ServiceCapabilityFactory>;
+    /** Runtime capability eligibility belongs to this exact resident generation. */
+    service?: {
+      /** Required provider generations pinned at admission, by capability key. */
+      dependencies: ReadonlyMap<string, Resident>;
+      /** Expires at retirement or the loss of any pinned required generation. */
+      signal: AbortSignal;
+      /** Validated factory snapshot installed only after successful startup. */
+      factories?: ReadonlyMap<string, ServiceCapabilityFactory>;
+    };
     /** Host-owned identity for this mount. A presenter may reuse its adapter on a later mount. */
     window?: {
       /** Adapter operations valid for the lifetime of this mount. */ surface: HostedWindow;
@@ -67,6 +76,9 @@ export function createApplicationHost(options: HostOptions = {}) {
     pinned?: Resident;
   };
   const live = new Map<string, Resident>();
+  /** Resident generations indexed by declaration for admission and discovery.
+   * Ordinary applications and editor operations never maintain this index. */
+  const serviceGenerations = new Map<ApplicationDefinition, Set<Resident>>();
   const grants = new WeakMap<ApplicationGrant, Resident>();
   const targets = new WeakMap<CommandTarget | ApplicationGrant, Resident>();
   const publications = createPublications<Resident>();
@@ -121,6 +133,8 @@ export function createApplicationHost(options: HostOptions = {}) {
   function retire(row: Resident, reason: EndReason) {
     if (live.get(row.id) !== row) return;
     live.delete(row.id);
+    const services = serviceGenerations.get(row.definition);
+    if (services?.delete(row) && !services.size) serviceGenerations.delete(row.definition);
     grants.delete(row.grant);
     targets.delete(row.target);
     targets.delete(row.grant);
@@ -146,11 +160,11 @@ export function createApplicationHost(options: HostOptions = {}) {
   }
   function focus(id: string) {
     const row = requireTarget(id);
-    if (!row.definition.resident) activation.focus(row);
+    if (row.definition.presentation !== 'headless') activation.focus(row);
   }
   function activate(id: string) {
     const row = requireTarget(id);
-    if (!row.definition.resident) activation.activate(row);
+    if (row.definition.presentation !== 'headless') activation.activate(row);
   }
   function raise(id: string) {
     requireTarget(id).window?.surface.raise?.();
@@ -186,61 +200,66 @@ export function createApplicationHost(options: HostOptions = {}) {
   /** Reserve identity synchronously. Until start returns, publication and focus are staged.
    * A late provider result is disposed without reviving an already cancelled generation. */
   function launch(key: string, input: LaunchInput = {}) {
-    if (definitions.get(key)?.resident) throw Error('Resident Service has no foreground launch');
     return startApplication(key, input, true);
   }
+
+  /** Select the first eligible generation for the registered capability. A
+   * retained borrow keeps that exact generation when other peers start. */
   function readyServiceProvider(capability: string) {
     const definition = definitions.serviceProvider(capability);
-    return definition && [...live.values()].find(row => row.definition === definition && row.serviceFactories?.has(capability));
+    if (!definition) return;
+    for (const row of serviceGenerations.get(definition) ?? [])
+      if (row.service?.factories?.has(capability) && !row.service.signal.aborted) return row;
   }
-  /** Boot independent resident definitions in capability dependency order.
-   * Each failure stays local. A cycle leaves its blocked subgraph unstarted. */
+
+  /** Expose availability separately from installed declarations or live shells. */
+  function serviceStatus(capability: string): ServiceStatus {
+    const definition = definitions.serviceProvider(capability);
+    if (!definition) return 'unregistered';
+    if (readyServiceProvider(capability)) return 'ready';
+    for (const row of serviceGenerations.get(definition) ?? [])
+      if (row.service && !row.service.signal.aborted) return 'starting';
+    if (serviceGenerations.has(definition) ||
+        definition.resident?.requires?.some(key => !readyServiceProvider(key))) return 'blocked';
+    return 'registered';
+  }
+
+  /** Start only boot-activated residents. Concurrent callers share a pass. */
   /* <site id="service.start-runtime-providers" contributes="assertion:ResidentServiceRegistration assertion:ResidentServiceConsumerIndependence"/> */
   function startServices() {
     if (serviceBoot) return serviceBoot.ready;
     const controller = new AbortController();
-    const ready = Promise.resolve().then(() => startServiceDefinitions(controller.signal)).finally(() => {
+    const ready = Promise.resolve().then(() => startServiceBoot({
+      definitions: definitions.residents().filter(definition =>
+        definition.resident?.activation === 'boot' && !serviceGenerations.has(definition)),
+      provider: definitions.serviceProvider,
+      start: async definition => {
+        if (definitions.get(definition.key) === definition) await startApplication(definition.key, {}, false);
+      },
+      report,
+      signal: controller.signal,
+    })).finally(() => {
       if (serviceBoot?.controller === controller) serviceBoot = undefined;
     });
     serviceBoot = { controller, ready };
     return ready;
   }
-  async function startServiceDefinitions(boot: AbortSignal) {
-    const pending = new Set(definitions.residents().filter(definition =>
-      ![...live.values()].some(row => row.definition === definition && row.instance)));
-    while (pending.size && !boot.aborted) {
-      const ready = [...pending].filter(definition => !definition.resident?.requires?.some(key => {
-        const provider = definitions.serviceProvider(key);
-        return provider && pending.has(provider);
-      }));
-      if (!ready.length) {
-        report(Error('Resident Service dependency cycle or blocked dependency: ' + [...pending].map(d => d.key).join(', ')));
-        return;
-      }
-      for (const definition of ready) {
-        if (boot.aborted) return;
-        pending.delete(definition);
-        try { await startApplication(definition.key, {}, false); }
-        catch (error) { if (!boot.aborted) report(error); }
-      }
-    }
-  }
+
   /** Recovery starts all publishers and borrowers in the background, then installs the
    * saved context once. Intermediate presentation order must never expire restored peers. */
   async function startApplication(
     key: string,
     input: LaunchInput,
-    takeFocus: boolean,
+    requestFocus: boolean,
   ): Promise<string> {
     if (closing) throw Error('Application host is closing');
-    const ticket = takeFocus ? activation.beginIntent() : undefined;
     const definition = definitions.get(key);
     if (!definition) throw Error('Unavailable Application: ' + key);
-    for (const required of definition.resident?.requires ?? [])
-      if (!readyServiceProvider(required)) throw Error('Required Service unavailable: ' + required);
+    const takeFocus = requestFocus && definition.presentation !== 'headless';
+    const ticket = takeFocus ? activation.beginIntent() : undefined;
     const id = input.id ?? crypto.randomUUID();
     if (!id) throw Error('Invalid Application identity');
-    const retained = arrangement.claim(id, key);
+    const retained = definition.resident ? undefined : arrangement.claim(id, key);
     if (retained) input = retained;
     const existing =
       definition.singleton && [...live.values()].find((r) => r.definition === definition);
@@ -262,12 +281,28 @@ export function createApplicationHost(options: HostOptions = {}) {
       definition.requires?.some((k) => !pinned?.instance || !publications.available(pinned, k))
     )
       throw Error('Unavailable contextual capabilities: ' + definition.requires.join(', '));
+    const life = new AbortController();
+    let service: Resident['service'];
+    if (definition.resident) {
+      const dependencies = new Map<string, Resident>();
+      for (const required of definition.resident.requires ?? []) {
+        const provider = readyServiceProvider(required);
+        if (!provider) throw Error('Required Service unavailable: ' + required);
+        dependencies.set(required, provider);
+      }
+      /* <site id="service.pin-required-generations" contributes="assertion:ResidentServiceRegistration assertion:ResidentServiceConsumerIndependence"/> */
+      service = {
+        dependencies,
+        signal: AbortSignal.any([life.signal, ...[...dependencies.values()].map(provider => provider.service!.signal)]),
+      };
+    }
     const allowedRoutes = new Set(retained?.routes ?? []);
     const row: Resident = {
       id,
       input,
       definition,
-      life: new AbortController(),
+      life,
+      service,
       borrowing: new AbortController(),
       grant: Object.freeze({}) as ApplicationGrant,
       target: Object.freeze({}) as CommandTarget,
@@ -278,6 +313,11 @@ export function createApplicationHost(options: HostOptions = {}) {
     };
     if (input.sourceExpired) row.borrowing.abort();
     live.set(id, row);
+    if (service) {
+      const generations = serviceGenerations.get(definition) ?? new Set<Resident>();
+      generations.add(row);
+      serviceGenerations.set(definition, generations);
+    }
     grants.set(row.grant, row);
     targets.set(row.target, row);
     targets.set(row.grant, row);
@@ -301,7 +341,6 @@ export function createApplicationHost(options: HostOptions = {}) {
       grant: row.grant,
       selectContext() {
         requireLive(row);
-        if (definition.resident) throw Error('Resident Service has no visual context');
         selectContext(row.id);
       },
       get sourceSignal() {
@@ -312,7 +351,7 @@ export function createApplicationHost(options: HostOptions = {}) {
       discover,
       window(bounds) {
         requireLive(row);
-        if (definition.resident) throw Error('Resident Service is headless');
+        if (definition.presentation === 'headless') throw Error('Application is headless');
         if (!options.present) throw Error('No presentation host');
         if (!row.window) {
           // A presenter may synchronously report activation while mounting. Only the
@@ -382,23 +421,22 @@ export function createApplicationHost(options: HostOptions = {}) {
       },
       publish(ports) {
         requireLive(row);
-        if (definition.resident) throw Error('Resident Service publishes through its declared service factories');
         publications.publish(row, ports);
       },
       capability(name) {
         requireLive(row);
         return publications.read(row.pinned ?? publications.selected, name, ctx.sourceSignal);
       },
-      /** Acquire a ready capability under both generations. The factory owns
-       * the returned port and preserves its acquisition scope at every entry. */
+      /** Acquire a ready port from the pinned required provider or the current
+       * eligible provider. Domain grants remain with the issuing authority. */
       /* <site id="service.borrow-from-live-provider" contributes="assertion:ResidentServiceRegistration assertion:ResidentServiceConsumerIndependence"/> */
       service(name, lifetime) {
         requireLive(row);
         lifetime?.throwIfAborted();
-        const provider = readyServiceProvider(name);
-        if (!provider) return;
-        const signal = AbortSignal.any([row.life.signal, provider.life.signal, ...(lifetime ? [lifetime] : [])]);
-        const acquired = provider.serviceFactories!.get(name)!({ grant: row.grant, signal });
+        const provider = (row.service?.dependencies.get(name) ?? readyServiceProvider(name))?.service;
+        if (!provider?.factories?.has(name) || provider.signal.aborted) return;
+        const signal = AbortSignal.any([row.life.signal, provider.signal, ...(lifetime ? [lifetime] : [])]);
+        const acquired = provider.factories.get(name)!({ grant: row.grant, signal });
         signal.throwIfAborted();
         return acquired;
       },
@@ -415,29 +453,36 @@ export function createApplicationHost(options: HostOptions = {}) {
         return close(id);
       },
     };
+    let instance: ApplicationInstance | undefined;
     try {
-      const instance = await definition.start(ctx, input);
-      if (row.life.signal.aborted) {
-        instance.dispose?.('failed');
-        throw Error('Application startup cancelled');
-      }
-      if (definition.resident) {
+      instance = await definition.start(ctx, input);
+      if (row.life.signal.aborted) throw Error('Application startup cancelled');
+      let factories: Map<string, ServiceCapabilityFactory> | undefined;
+      if (service && definition.resident) {
         const declared = definition.resident.provides;
-        const services = new Map(instance.services);
-        if (services.size !== declared.length || declared.some(name => typeof services.get(name) !== 'function')) {
-          instance.dispose?.('failed');
+        const admittedFactories = new Map(instance.services);
+        if (admittedFactories.size !== declared.length ||
+            declared.some(name => typeof admittedFactories.get(name) !== 'function'))
           throw Error('Service factories differ from the declared capabilities');
-        }
-        row.serviceFactories = services;
+        if (service.signal.aborted) throw Error('Required Service retired during startup');
+        factories = admittedFactories;
       }
       row.instance = instance;
       arrangement.forget(id);
       row.window?.surface.ready?.();
       if (takeFocus && ticket === activation.intent()) focus(id);
+      if (row.life.signal.aborted) throw Error('Application startup cancelled');
+      if (service) {
+        if (service.signal.aborted) throw Error('Required Service retired during startup');
+        /* <site id="service.publish-ready-generation" contributes="assertion:ResidentServiceRegistration"/> */
+        service.factories = factories;
+      }
       return id;
     } catch (error) {
+      const rejected = row.instance ? undefined : instance;
       retire(row, 'failed');
-
+      try { rejected?.dispose?.('failed'); }
+      catch (cleanupError) { report(cleanupError); }
       throw error;
     }
   }
@@ -453,6 +498,10 @@ export function createApplicationHost(options: HostOptions = {}) {
     if (!row?.instance?.open) throw Error('Resource handler unavailable');
     await row.instance.open(request);
   }
+  /** Runtime-resident windows have their own identity outside the Workspace image. */
+  function workspaceIdentity(row: Resident | undefined) {
+    return row?.definition.resident ? undefined : row?.id;
+  }
   function snapshot(): Arrangement {
     const persistent = [...live.values()].filter(
       (row) => row.instance && row.definition.persistent !== false,
@@ -460,9 +509,9 @@ export function createApplicationHost(options: HostOptions = {}) {
     return {
       schema: 2,
       instances: arrangement.snapshot(persistent.map(capture)),
-      focused: activation.focused?.id,
-      active: activation.active?.id,
-      sourceId: publications.selected?.id,
+      focused: workspaceIdentity(activation.focused),
+      active: workspaceIdentity(activation.active),
+      sourceId: workspaceIdentity(publications.selected),
     };
   }
   /** Discover the transitive dependants at a lifecycle boundary. Children retire before
@@ -555,7 +604,7 @@ export function createApplicationHost(options: HostOptions = {}) {
         arrangement.forget(peer.id);
       }
       if (lostInput && !activation.focused) {
-        const fallback = [...live.values()].filter((r) => r.instance && !r.definition.resident).at(-1);
+        const fallback = [...live.values()].filter((r) => r.instance && r.definition.presentation !== 'headless').at(-1);
         if (fallback) focus(fallback.id);
       }
       return true;
@@ -574,7 +623,7 @@ export function createApplicationHost(options: HostOptions = {}) {
       if (seen.has(provider)) return;
       seen.add(provider);
       for (const user of residents)
-        if (user.definition.resident?.requires?.some(key => provider.definition.resident?.provides.includes(key))) visit(user);
+        if ([...(user.service?.dependencies.values() ?? [])].includes(provider)) visit(user);
       applications.push(provider);
     }
     residents.forEach(visit);
@@ -628,7 +677,7 @@ export function createApplicationHost(options: HostOptions = {}) {
     if (ticket === activation.intent()) {
       const visible = (id?: string) => {
         const row = live.get(id ?? '');
-        return row?.definition.resident ? undefined : row;
+        return row?.definition.resident || row?.definition.presentation === 'headless' ? undefined : row;
       };
       const input = visible(layout.focused);
       const active = visible(layout.active) ?? input;
@@ -666,6 +715,7 @@ export function createApplicationHost(options: HostOptions = {}) {
   return {
     register: definitions.register,
     startServices,
+    serviceStatus,
     retireWorkspace: (beforeRelease?: () => Promise<void>) => shutdown(beforeRelease, false),
     authenticate,
     captureTarget: (id: string) => requireTarget(id).target,

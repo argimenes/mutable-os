@@ -23,6 +23,7 @@ export function createDefinitionCatalogue(
     if (copy.some((key) => typeof key !== 'string')) throw Error('Invalid Application vocabulary');
     return Object.freeze(copy);
   }
+  /** Freeze declared policy once. Runtime readiness is maintained by the host. */
   function register(definition: ApplicationDefinition) {
     const { key, title, icon, launcher, handles, requires, start } = definition;
     if (
@@ -37,22 +38,32 @@ export function createDefinitionCatalogue(
     )
       throw Error('Invalid Application registration');
     const resident = definition.resident && Object.freeze({
-      provides: copyKeys(definition.resident.provides) ?? [],
+      activation: definition.resident.activation ?? 'boot',
+      provides: copyKeys(definition.resident.provides) ?? Object.freeze([]),
       requires: copyKeys(definition.resident.requires),
+      optional: copyKeys(definition.resident.optional),
     });
-    if (resident && (
-      !resident.provides.length || new Set(resident.provides).size !== resident.provides.length ||
-      resident.provides.some(name => !name || providers.has(name)) || requires?.length ||
-      handles?.length || definition.suppliesContext || definition.launchGesture
-    )) throw Error('Invalid resident Service registration or capability collision');
+    const presentation = definition.presentation ?? (resident ? 'headless' : undefined);
+    if (presentation !== undefined && presentation !== 'headless' && presentation !== 'optional')
+      throw Error('Invalid Application presentation policy');
+    if (resident) {
+      const dependencies = [...(resident.requires ?? []), ...(resident.optional ?? [])];
+      if ((resident.activation !== 'boot' && resident.activation !== 'explicit') ||
+          new Set(resident.provides).size !== resident.provides.length ||
+          resident.provides.some(name => !name || providers.has(name)) ||
+          dependencies.some(name => !name) || new Set(dependencies).size !== dependencies.length ||
+          requires?.length)
+        throw Error('Invalid resident Service registration, dependency or capability collision');
+    }
     definition = Object.freeze({
       key,
       title,
       icon,
-      launcher: resident ? false : launcher,
+      launcher: resident ? launcher ?? false : launcher,
+      presentation,
       resident,
       suppliesContext: definition.suppliesContext,
-      singleton: resident ? true : definition.singleton,
+      singleton: definition.singleton ?? (resident ? true : undefined),
       persistent: resident ? false : definition.persistent,
       launchGesture: definition.launchGesture,
       start: Function.prototype.bind.call(start, definition),
@@ -91,8 +102,10 @@ export function createDefinitionCatalogue(
     // The admitted arrays contain only frozen strings. Sharing these immutable lists
     // avoids recopying vocabulary while keeping every executable registration private.
     discover: (): readonly ApplicationDescription[] =>
-      [...definitions.values()].map(({ key, title, icon, launcher, handles, requires, resident }) =>
-        Object.freeze({ key, title, icon, launcher, handles, requires, ...(resident ? { resident } : {}) }),
+      [...definitions.values()].map(({ key, title, icon, launcher, handles, requires, resident, presentation, singleton }) =>
+        Object.freeze({ key, title, icon, launcher, handles, requires, ...(resident ? { resident } : {}),
+          ...(presentation === undefined ? {} : { presentation }),
+          ...(singleton === undefined ? {} : { singleton }) }),
       ),
     get: (key: string) => definitions.get(key),
     serviceProvider: (capability: string) => providers.get(capability),

@@ -6,7 +6,7 @@
  * [Capability](../../ontology/glossary.md#term-capability) — explicitly granted behaviour.
  * [Lease](../../ontology/glossary.md#term-lease) — access valid during a particular lifetime.
  */
-import type { ApplicationContext } from './contracts.mts';
+import type { ApplicationContext, ApplicationGrant, ServiceBorrow, ServiceCapabilityFactory } from './contracts.mts';
 
 /** Run a synchronous effect only while the authority that scheduled it survives. */
 type CommitEffect = <R>(
@@ -16,6 +16,17 @@ type CommitEffect = <R>(
  * retry functions and arbitrary references, just like successful results. Preserve
  * refusal codes and human-readable errors without leaking those references. */
 function portableFailure(reason: unknown) {
+  // The platform's AbortError carries its name in an intrinsic getter.
+  // Call that getter directly so neither an overridden name nor a forged
+  // exception can attach provider authority to a cancellation diagnostic.
+  if (reason instanceof DOMException) {
+    const name = Object.getOwnPropertyDescriptor(DOMException.prototype, 'name')?.get;
+    try {
+      if (name?.call(reason) === 'AbortError') return new DOMException('Capability operation cancelled', 'AbortError');
+    } catch {
+      // A forged receiver falls through to detached diagnostics.
+    }
+  }
   // Diagnostics are data. A thrown object can supply getters that perform operations
   // or throw another private object while the boundary is trying to report the first.
   const data = (object: object, key: string) => Object.getOwnPropertyDescriptor(object, key)?.value;
@@ -291,14 +302,56 @@ export function borrowContextOffer(value: unknown, signal: AbortSignal) {
   const open = typeof value === 'object' && value !== null ? factories.get(value) : undefined;
   return open ? open(signal) : value;
 }
+/** Run an admission step and return only portable refusals through the borrow. */
+function admitWhileEligible<T>(signal: AbortSignal, admit: () => T): T {
+  requireLiveBorrow(signal);
+  try {
+    const admitted = admit();
+    requireLiveBorrow(signal);
+    return admitted;
+  } catch (error) {
+    requireLiveBorrow(signal);
+    const diagnosis = portableFailure(error);
+    requireLiveBorrow(signal);
+    throw diagnosis;
+  }
+}
+
+/** Open a declared port and wrap its operations under the same lifetime as
+ * its admission. Authority effects still enter through the synchronous gate. */
+function openScopedPort<T>(
+  key: string,
+  accepts: (value: unknown) => value is T,
+  signal: AbortSignal,
+  open: (commit: CommitEffect) => T,
+) {
+  const port = admitWhileEligible(signal, () => {
+    const offered = open(effect => {
+      requireLiveBorrow(signal);
+      if (Object.prototype.toString.call(effect) === '[object AsyncFunction]')
+        throw Error('Prepare asynchronous work before committing');
+      const result = effect();
+      if (result instanceof Promise) throw Error('An authority commit must complete synchronously');
+      return result;
+    });
+    requireLiveBorrow(signal);
+    if (!accepts(offered)) throw Error('Invalid capability: ' + key);
+    return offered;
+  });
+  return guardOperations(signal)(port);
+}
+
+function checkCapability<T>(key: string, result: unknown, accepts: (value: unknown) => value is T) {
+  if (result === undefined || accepts(result)) return result;
+  throw Error('Invalid capability: ' + key);
+}
+
 function readCapability<T>(
   key: string,
   accepts: (value: unknown) => value is T,
   context: Pick<ApplicationContext, 'capability'>,
 ) {
-  const result = context.capability(key);
-  if (result !== undefined && !accepts(result)) throw Error('Invalid capability: ' + key);
-  return result;
+  return checkCapability(key, context.capability(key), accepts);
 }
 /** Declare a data-only public description. Publication detaches and freezes its fields. */
 export function defineCapability<T>(key: string, accepts: (value: unknown) => value is T) {
@@ -323,32 +376,47 @@ export function defineScopedCapability<T>(key: string, accepts: (value: unknown)
       resourceLifetime?: AbortSignal,
     ): readonly [string, object] {
       const handle = Object.freeze({});
-      factories.set(handle, (borrower) => {
+      factories.set(handle, borrower => {
         const signal = resourceLifetime ? AbortSignal.any([borrower, resourceLifetime]) : borrower;
-        requireLiveBorrow(signal);
-        let port: T;
-        try {
-          port = open(signal, (effect) => {
-            requireLiveBorrow(signal);
-            if (Object.prototype.toString.call(effect) === '[object AsyncFunction]')
-              throw Error('Prepare asynchronous work before committing');
-            const result = effect();
-            if (result instanceof Promise)
-              throw Error('An authority commit must complete synchronously');
-            return result;
-          });
-          requireLiveBorrow(signal);
-          if (!accepts(port)) throw Error('Invalid capability: ' + key);
-        } catch (error) {
-          requireLiveBorrow(signal);
-          const diagnosis = portableFailure(error);
-          requireLiveBorrow(signal);
-          throw diagnosis;
-        }
-        requireLiveBorrow(signal);
-        return guardOperations(signal)(port);
+        return openScopedPort(key, accepts, signal, commit => open(signal, commit));
       });
       return [key, handle];
+    },
+  });
+}
+
+
+/** An executing authority can require a revocable grant for this capability.
+ * The original Application grant is the proof used to resolve that scope. */
+interface ServiceCapabilityEligibility {
+  /** Return the authority's current grant lifetime, or undefined to refuse. */
+  readonly authorize: (grant: ApplicationGrant) => AbortSignal | undefined;
+}
+
+/** Declare typed resident operations using the same guarded boundary as a
+ * contextual port. Composition chooses the provider. Its authority can require
+ * a separate grant whose retirement expires delivery independently of the App. */
+/* <site id="service.guard-scoped-capability-invocation" contributes="assertion:ResidentServiceConsumerIndependence assertion:GatewayParticipationAuthority"/> */
+export function defineServiceCapability<T>(key: string, accepts: (value: unknown) => value is T) {
+  return Object.freeze({
+    key,
+    read(ctx: Pick<ApplicationContext, 'service'>, lifetime?: AbortSignal) {
+      return checkCapability(key, ctx.service(key, lifetime), accepts);
+    },
+    provide(
+      open: (borrow: ServiceBorrow, commit: CommitEffect) => T,
+      eligibility?: ServiceCapabilityEligibility,
+    ): readonly [string, ServiceCapabilityFactory] {
+      const authorize = eligibility?.authorize;
+      return [key, borrow => {
+        const signal = admitWhileEligible(borrow.signal, () => {
+          if (!authorize) return borrow.signal;
+          const grant = authorize(borrow.grant);
+          if (!grant) throw Error('Service capability denied: ' + key);
+          return AbortSignal.any([borrow.signal, grant]);
+        });
+        return openScopedPort(key, accepts, signal, commit => open({ grant: borrow.grant, signal }, commit));
+      }];
     },
   });
 }

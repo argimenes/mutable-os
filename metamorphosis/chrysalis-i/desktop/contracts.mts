@@ -98,10 +98,16 @@ export interface OpenRequest {
 export interface ServiceBorrow {
   /** Original calling Application generation, suitable for authority admission. */
   readonly grant: ApplicationGrant;
-  /** Expires with consumer, provider or an explicitly narrower caller lifetime. */
+  /** Expires with consumer, provider readiness or an explicitly narrower caller lifetime. */
   readonly signal: AbortSignal;
 }
+/** A provider-owned acquisition adapter. Existing resource ports can preserve
+ * their opaque lease identities and enforce this scope in their own operations. */
 export type ServiceCapabilityFactory = (borrow: ServiceBorrow) => unknown;
+
+/** Availability of a declared capability in this host. A failed starter leaves
+ * a registration available for explicit retry and reports its failure separately. */
+export type ServiceStatus = 'unregistered' | 'registered' | 'starting' | 'ready' | 'blocked';
 
 export interface ApplicationContext {
   /** Stable identity independent of presenters and resources. */
@@ -162,7 +168,7 @@ export interface ApplicationInstance {
 }
 /** Metadata used by launchers, contextual instrument controls and file handlers. */
 export type ApplicationDescription = Readonly<
-  Pick<ApplicationDefinition, 'key' | 'title' | 'icon' | 'launcher' | 'requires' | 'handles' | 'resident'>
+  Pick<ApplicationDefinition, 'key' | 'title' | 'icon' | 'launcher' | 'requires' | 'handles' | 'resident' | 'presentation' | 'singleton'>
 >;
 export interface ApplicationDefinition {
   /** Stable provider identifier. */
@@ -175,17 +181,28 @@ export interface ApplicationDefinition {
   launcher?: boolean;
   /** Offer this shortcut to the universal input gateway. */
   launchGesture?: string;
-  /** Reuse one running instance when explicitly launching again. */
+  /** A headless definition cannot request a surface or take presentation focus.
+   * Ordinary definitions default to optional. Earlier resident definitions
+   * default to headless. */
+  presentation?: 'headless' | 'optional';
+  /** Reuse one running instance when explicitly launching again. Existing
+   * resident declarations default to true and may explicitly allow more. */
   singleton?: boolean;
   /** False for transient dialogs and captured interactions. */
   persistent?: boolean;
-  /** A resident generation starts at runtime boot, lives outside Workspace
-   * arrangements and publishes headless capabilities to authenticated callers. */
+  /** Residence lasts across Workspace retirement. Activation, presentation
+   * and instance multiplicity are separate policies. */
   resident?: {
-    /** Capability keys supplied by a ready generation. */
+    /** Boot is the compatibility default. Explicit activation is a normal
+     * Application launch controlled by composition or an authorised caller. */
+    activation?: 'boot' | 'explicit';
+    /** Capability keys supplied by a ready generation. Empty for a participant
+     * that needs runtime residence without offering a port. */
     provides: readonly string[];
-    /** Capability keys which must have ready providers at startup. */
+    /** Required capabilities pin ready generations through provider retirement. */
     requires?: readonly string[];
+    /** Optional capabilities can be absent throughout the generation. */
+    optional?: readonly string[];
   };
   /** Accept contextual selection on activation even before the first resource opens. */
   suppliesContext?: boolean;
