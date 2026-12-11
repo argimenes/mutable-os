@@ -100,6 +100,9 @@ export interface ServiceBorrow {
   readonly grant: ApplicationGrant;
   /** Expires with consumer, provider readiness or an explicitly narrower caller lifetime. */
   readonly signal: AbortSignal;
+  /** When this is a dependant's required borrow, enrol an authority grant in
+   * its startup eligibility. Reacquisitions of the same grant remain valid. */
+  readonly pinRequiredGrant?: (lifetime: AbortSignal) => void;
 }
 /** A provider-owned acquisition adapter. Existing resource ports can preserve
  * their opaque lease identities and enforce this scope in their own operations. */

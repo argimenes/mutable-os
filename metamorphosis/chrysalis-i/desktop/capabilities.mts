@@ -412,7 +412,11 @@ export function defineServiceCapability<T>(key: string, accepts: (value: unknown
         const signal = admitWhileEligible(borrow.signal, () => {
           if (!authorize) return borrow.signal;
           const grant = authorize(borrow.grant);
-          if (!grant) throw Error('Service capability denied: ' + key);
+          if (!grant) {
+            borrow.pinRequiredGrant?.(AbortSignal.abort());
+            throw Error('Service capability denied: ' + key);
+          }
+          borrow.pinRequiredGrant?.(grant);
           return AbortSignal.any([borrow.signal, grant]);
         });
         return openScopedPort(key, accepts, signal, commit => open({ grant: borrow.grant, signal }, commit));

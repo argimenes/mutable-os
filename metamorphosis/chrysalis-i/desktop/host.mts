@@ -63,7 +63,9 @@ export function createApplicationHost(options: HostOptions = {}) {
     service?: {
       /** Required provider generations pinned at admission, by capability key. */
       dependencies: ReadonlyMap<string, Resident>;
-      /** Expires at retirement or the loss of any pinned required generation. */
+      /** Authority grants enrolled by required acquisitions during startup. */
+      requiredGrants: Set<AbortSignal>;
+      /** Expires at retirement, required provider loss or enrolled grant withdrawal. */
       signal: AbortSignal;
       /** Validated factory snapshot installed only after successful startup. */
       factories?: ReadonlyMap<string, ServiceCapabilityFactory>;
@@ -118,14 +120,17 @@ export function createApplicationHost(options: HostOptions = {}) {
   /** Detach one provider's JSON at a publication boundary. The host never interprets it. */
   function capture(row: Resident): SavedInstance {
     const state = row.instance?.capture ? row.instance.capture() : row.input.state;
+    // Runtime identity ends with the host. A Workspace can preserve the
+    // borrower's own state with an expired source, never pin a future runtime.
+    const runtimeSource = row.pinned?.definition.resident !== undefined;
     return {
       id: row.id,
       definition: row.definition.key,
       state: state === undefined ? undefined : JSON.parse(JSON.stringify(state)),
       routes: [...(row.instance?.routes?.() ?? row.input.routes ?? [])],
       bounds: row.window?.surface.bounds(),
-      sourceId: row.pinned?.id ?? row.input.sourceId,
-      ...(row.borrowing.signal.aborted ? { sourceExpired: true } : {}),
+      sourceId: runtimeSource ? undefined : row.pinned?.id ?? row.input.sourceId,
+      ...(runtimeSource || row.borrowing.signal.aborted ? { sourceExpired: true } : {}),
     };
   }
 
@@ -266,7 +271,10 @@ export function createApplicationHost(options: HostOptions = {}) {
     if (existing) {
       if (input.id && input.id !== existing.id)
         throw Error('Conflicting singleton instance identity');
-      if (!existing.instance) throw Error('Application is starting');
+      if (existing.service?.signal.aborted)
+        throw Error('Service is blocked. Close this generation before launching again: ' + key);
+      if (!existing.instance || (existing.service && !existing.service.factories))
+        throw Error('Application is starting');
       if (takeFocus) focus(existing.id);
       return existing.id;
     }
@@ -274,7 +282,7 @@ export function createApplicationHost(options: HostOptions = {}) {
     const pinned = definition.requires?.length
       ? input.sourceId
         ? live.get(input.sourceId)
-        : publications.selected
+        : input.sourceExpired ? undefined : publications.selected
       : undefined;
     if (
       !input.sourceExpired &&
@@ -293,6 +301,7 @@ export function createApplicationHost(options: HostOptions = {}) {
       /* <site id="service.pin-required-generations" contributes="assertion:ResidentServiceRegistration assertion:ResidentServiceConsumerIndependence"/> */
       service = {
         dependencies,
+        requiredGrants: new Set(),
         signal: AbortSignal.any([life.signal, ...[...dependencies.values()].map(provider => provider.service!.signal)]),
       };
     }
@@ -433,10 +442,16 @@ export function createApplicationHost(options: HostOptions = {}) {
       service(name, lifetime) {
         requireLive(row);
         lifetime?.throwIfAborted();
-        const provider = (row.service?.dependencies.get(name) ?? readyServiceProvider(name))?.service;
+        const required = service?.dependencies.get(name);
+        const provider = (required ?? readyServiceProvider(name))?.service;
         if (!provider?.factories?.has(name) || provider.signal.aborted) return;
         const signal = AbortSignal.any([row.life.signal, provider.signal, ...(lifetime ? [lifetime] : [])]);
-        const acquired = provider.factories.get(name)!({ grant: row.grant, signal });
+        const pinRequiredGrant = required && service ? (grant: AbortSignal) => {
+          if (service.factories && !service.requiredGrants.has(grant))
+            throw Error('A required Service grant must be enrolled during startup: ' + name);
+          service.requiredGrants.add(grant);
+        } : undefined;
+        const acquired = provider.factories.get(name)!({ grant: row.grant, signal, pinRequiredGrant });
         signal.throwIfAborted();
         return acquired;
       },
@@ -473,6 +488,8 @@ export function createApplicationHost(options: HostOptions = {}) {
       if (takeFocus && ticket === activation.intent()) focus(id);
       if (row.life.signal.aborted) throw Error('Application startup cancelled');
       if (service) {
+        if (service.requiredGrants.size)
+          service.signal = AbortSignal.any([service.signal, ...service.requiredGrants]);
         if (service.signal.aborted) throw Error('Required Service retired during startup');
         /* <site id="service.publish-ready-generation" contributes="assertion:ResidentServiceRegistration"/> */
         service.factories = factories;

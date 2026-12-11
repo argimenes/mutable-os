@@ -260,6 +260,8 @@ test('Service.RequiredDependencyRetirement', async () => {
   host.register(provision('downstream', 'derived', undefined, ['middle']));
   host.register(provision('unrelated', 'side', 'unrelated'));
   await host.startServices();
+  const middle = await host.launchBackground('dependent');
+  const downstream = await host.launchBackground('downstream');
   const old = consumer.service('derived');
   const side = consumer.service('side');
   assert.equal(old(), 'first');
@@ -274,6 +276,12 @@ test('Service.RequiredDependencyRetirement', async () => {
   await host.startServices();
   assert.equal(consumer.service('upstream')(), 'second');
   assert.equal(consumer.service('derived'), undefined);
+  assert.throws(old, reason => reason === 'withdraw');
+  await assert.rejects(host.launchBackground('dependent'), /blocked/);
+  await host.close(downstream);
+  await host.close(middle);
+  await host.startServices();
+  assert.equal(consumer.service('derived')(), 'second');
   assert.throws(old, reason => reason === 'withdraw');
   await host.shutdown();
 });
@@ -364,5 +372,81 @@ test('Service.IndependentConsumerRetirement', async () => {
   results.get('two').resolve('retained');
   await retired;
   assert.equal(await eligible, 'retained');
+  await host.shutdown();
+});
+
+test('a Workspace round trip expires a contextual borrow of a runtime identity', async () => {
+  const install = () => {
+    const instances = [];
+    const host = desktop.createApplicationHost({ present() {
+      return { body: {}, activate() {}, bounds: () => ({ x:0,y:0,w:10,h:10,z:0 }), close() {} };
+    } });
+    host.register({ key: 'runtime-context', title: 'Runtime context', presentation: 'optional',
+      suppliesContext: true, resident: { provides: [] }, start(ctx) {
+        ctx.window();
+        ctx.publish(new Map([['runtime-context', ctx.id]]));
+        return {};
+      },
+    });
+    host.register({ key: 'workspace-client', title: 'Workspace client', requires: ['runtime-context'],
+      start(ctx) {
+        instances.push({ value: ctx.capability('runtime-context'), expired: ctx.sourceSignal.aborted });
+        return {};
+      },
+    });
+    return { host, instances };
+  };
+
+  const original = install();
+  await original.host.startServices();
+  const previousPublisher = await original.host.launch('runtime-context');
+  const borrower = await original.host.launch('workspace-client');
+  assert.deepEqual(original.instances, [{ value: previousPublisher, expired: false }]);
+  const image = original.host.snapshot();
+  assert.equal(image.sourceId, undefined);
+  assert.equal(image.instances[0].sourceId, undefined);
+  assert.equal(image.instances[0].sourceExpired, true);
+  await original.host.shutdown();
+
+  const restored = install();
+  await restored.host.startServices();
+  assert.notEqual(await restored.host.launch('runtime-context'), previousPublisher);
+  await restored.host.restore(image);
+  assert.equal(restored.host.snapshot().instances[0].id, borrower);
+  assert.deepEqual(restored.instances, [{ value: undefined, expired: true }]);
+  await restored.host.shutdown();
+});
+
+test('withdrawing a composed required grant blocks dependent exports while the provider stays ready', async () => {
+  const reading = contract();
+  const host = desktop.createApplicationHost();
+  const grant = new AbortController();
+  const independentGrant = new AbortController();
+  host.register({ key: 'licensed', title: 'Licensed', resident: { provides: [reading.key] },
+    start: () => ({ services: new Map([reading.provide(() => ({
+      read: () => 'licensed', observe() {},
+    }), { authorize: recipient => host.authenticate(recipient)?.definition === 'admitted-dependent'
+      ? grant.signal : independentGrant.signal })]) }),
+  });
+  host.register({ key: 'admitted-dependent', title: 'Dependent',
+    resident: { provides: ['summary'], requires: [reading.key] }, start(ctx) {
+      const value = reading.read(ctx).read();
+      return { services: new Map([['summary', scope => () => {
+        scope.signal.throwIfAborted();
+        return value;
+      }]]) };
+    },
+  });
+  await host.startServices();
+  const consumer = await registerConsumer(host)();
+  const summary = consumer.service('summary');
+  assert.equal(summary(), 'licensed');
+  grant.abort();
+  assert.equal(host.serviceStatus('summary'), 'blocked');
+  assert.equal(consumer.service('summary'), undefined);
+  assert.throws(summary, { name: 'AbortError' });
+  assert.equal(host.running('admitted-dependent'), true);
+  assert.equal(host.serviceStatus(reading.key), 'ready');
+  assert.equal(reading.read(consumer).read(), 'licensed');
   await host.shutdown();
 });
