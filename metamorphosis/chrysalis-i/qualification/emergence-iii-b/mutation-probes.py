@@ -15,6 +15,16 @@ RUNNER = runpy.run_path(str(HERE.parent / "emergence-iii-a/mutation-probes.py"))
 PACKAGE = RUNNER["PACKAGE"]
 REPO = RUNNER["REPO"]
 Probe = RUNNER["Probe"]
+# The Graph qualification imports the real ledger and its shared validators
+# even when the selected mutation witness only exercises in-flight delivery.
+LEDGER_SOURCES = (
+    "src/knowledge-sqlite",
+    "src/features/cardex/validation.mjs",
+    "src/features/pipelines/identity-contract.mjs",
+    "src/history/preplan-spike/authored-values.mjs",
+    "src/feature-api/entity-enrichment-validation.mjs",
+    "src/interchange/inline-values.mjs",
+)
 QUALIFICATION = Path("qualification")
 WITNESSES = QUALIFICATION / "emergence-iii-b"
 CONTROLS = (
@@ -61,7 +71,7 @@ def main():
         ["git", "rev-parse", "--verify", args.candidate + "^{commit}"], cwd=REPO, text=True
     ).strip()
     archive = subprocess.check_output(
-        ["git", "archive", revision, str(PACKAGE), "src/knowledge-sqlite"], cwd=REPO
+        ["git", "archive", revision, str(PACKAGE), *LEDGER_SOURCES], cwd=REPO
     )
     results = [
         RUNNER["qualify_probe"](archive, probe, PACKAGE / witness, (PACKAGE, Path(".")))

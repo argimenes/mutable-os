@@ -122,6 +122,13 @@ async function graphCabinets(t) {
       t.after(resume.resolve);
       return { captured: captured.promise, release: resume.resolve };
     },
+    holdSearch(family) {
+      const captured = Promise.withResolvers();
+      const resume = Promise.withResolvers();
+      holds.add({ captured, resume, matches: (op, body) => op === 'knowledge-search' && body.kind === family });
+      t.after(resume.resolve);
+      return { captured: captured.promise, release: resume.resolve };
+    },
   };
 }
 
@@ -269,6 +276,26 @@ test('Graph.UnavailableNotMissing and fresh observation of retired and restored 
     assert.equal(observed.record.revision, revision);
     assert.equal(observed.record.id, id);
   }
+});
+
+test('Graph.CacheFillAfterMutation supersedes direct search after an observed SQLite commit', { timeout: 20000 }, async t => {
+  const x = await graphCabinets(t);
+  const id = randomUUID();
+  const writer = writerFrom(x.writer);
+  await write(writer, id, 'A searchable Entity');
+  const reader = x.left.service(graphRead);
+  const held = x.holdSearch('entities');
+  const pending = reader.search('entities', { term: 'searchable' })
+    .then(() => 'delivered', reason => reason.code);
+  const { rows } = await held.captured;
+  assert.equal(rows[0].id, id);
+  assert.equal(rows[0].name, 'A searchable Entity');
+  const changed = await write(writer, id, 'Another Entity', 0);
+  assert.equal(changed.revision, 1);
+  held.release();
+  assert.equal(await pending, 'changed');
+  assert.equal((await reader.search('entities', { term: 'searchable' })).total, 0);
+  assert.equal(await nameOf(reader, id), 'Another Entity');
 });
 
 /** Exercise each microtask boundary between physical settlement and detached

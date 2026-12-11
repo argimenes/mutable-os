@@ -1,0 +1,81 @@
+(node:63478) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:63483) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: DocumentGateway.NarrowNegotiationRetirement
+not ok 1 - DocumentGateway.NarrowNegotiationRetirement
+  ---
+  duration_ms: 55.575583
+  location: '/private/var/folders/q0/2ktlxrj54ygdjxkg2vx_b30r0000gn/T/tmp.RhrCCsJvSJ/metamorphosis/chrysalis-i/qualification/emergence-iii-b/document.test.mjs:109:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    the native resolver constructed a lease after retirement
+
+    1 !== 0
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/var/folders/q0/2ktlxrj54ygdjxkg2vx_b30r0000gn/T/tmp.RhrCCsJvSJ/metamorphosis/chrysalis-i/qualification/emergence-iii-b/document.test.mjs:138:10)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: DocumentGateway.AdoptionRetirementAcrossCommit before
+not ok 2 - DocumentGateway.AdoptionRetirementAcrossCommit before
+  ---
+  duration_ms: 102.548875
+  location: '/private/var/folders/q0/2ktlxrj54ygdjxkg2vx_b30r0000gn/T/tmp.RhrCCsJvSJ/metamorphosis/chrysalis-i/qualification/emergence-iii-b/document.test.mjs:174:3'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected rejection.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    code: 'ENOENT'
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (file:///private/var/folders/q0/2ktlxrj54ygdjxkg2vx_b30r0000gn/T/tmp.RhrCCsJvSJ/metamorphosis/chrysalis-i/qualification/emergence-iii-b/document.test.mjs:209:7)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: DocumentGateway.AdoptionRetirementAcrossCommit after
+ok 3 - DocumentGateway.AdoptionRetirementAcrossCommit after
+  ---
+  duration_ms: 95.870959
+  ...
+# (node:63486) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: MentionProjection.RetireAndReacquireDemand uses current authored identities
+ok 4 - MentionProjection.RetireAndReacquireDemand uses current authored identities
+  ---
+  duration_ms: 28.31675
+  ...
+# Subtest: MentionProjection.RetireAndReacquireDemand refuses retirement during Cabinet establishment
+not ok 5 - MentionProjection.RetireAndReacquireDemand refuses retirement during Cabinet establishment
+  ---
+  duration_ms: 5.937916
+  location: '/private/var/folders/q0/2ktlxrj54ygdjxkg2vx_b30r0000gn/T/tmp.RhrCCsJvSJ/metamorphosis/chrysalis-i/qualification/emergence-iii-b/mentions.test.mjs:94:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception (AbortError).'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    name: 'AbortError'
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///private/var/folders/q0/2ktlxrj54ygdjxkg2vx_b30r0000gn/T/tmp.RhrCCsJvSJ/metamorphosis/chrysalis-i/qualification/emergence-iii-b/mentions.test.mjs:100:10)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 2
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1041.852166
