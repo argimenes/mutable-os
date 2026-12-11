@@ -21,7 +21,8 @@ const bundle = await build({
     contents: [
       "export { createRegistry, createRuntime } from './index.ts'",
       "export { installFoundation, trialGraph, refs, types } from './extensions/foundation.ts'",
-      "export { createViews, mountText } from './html.ts'",
+      "export { createViews, mountText, createRenderingEnvironments } from './html.ts'",
+      "export { createTypographyThemes, mountReadingTypography } from './extensions/reading-typography.mts'",
     ].join('\n'),
     resolveDir: root,
   },
@@ -284,6 +285,10 @@ try {
         'Font completion failed to refresh actual glyph widths',
       );
       const trials = [];
+      const themes = sdk.createTypographyThemes();
+      themes.register({ id: 'probe/local@1', scope: 'typography', rules: '.flow {letter-spacing:1px}' });
+      const policy = sdk.mountReadingTypography(document.querySelector('main'),
+        sdk.createRenderingEnvironments(), themes, {}, port.invalidateLayout);
       for (const population of [1, 64]) {
         for (let i = 1; i < population; i++) mark('size', 1, 3, 0.8);
         await drain();
@@ -297,12 +302,25 @@ try {
           resolveCalls === initial,
           'Typing entered an unrelated resolver at density ' + population,
         );
+        const beforeSwitch = port.metrics();
+        policy.select('probe/local@1');
+        await drain();
+        const switched = port.metrics();
+        await drain();
+        assert(port.metrics().framesFlushed === switched.framesFlushed, 'Idle layout repeated');
+        assert(resolveCalls === initial, 'A reading switch re-resolved authored headers');
+        policy.select();
+        await drain();
         trials.push({
+          switchDemandVisits: switched.demandVisits - beforeSwitch.demandVisits,
+          switchLayoutReads: switched.layoutReads - beforeSwitch.layoutReads,
+          idleLayoutFrames: 0,
           sizeProperties: population,
           committedCharacters: 12,
           unrelatedResolutions: resolveCalls - initial,
         });
       }
+      policy.close();
       close();
       runtime.dispose();
       return {
