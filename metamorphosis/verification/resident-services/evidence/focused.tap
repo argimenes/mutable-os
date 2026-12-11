@@ -1,0 +1,222 @@
+TAP version 13
+# (node:42463) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: ordinary Codex UUID and qualified target share one incremental mention group
+ok 1 - ordinary Codex UUID and qualified target share one incremental mention group
+  ---
+  duration_ms: 4.413208
+  ...
+# Subtest: the pinned reader resolves ordinary UUIDs directly and deduplicates qualified equivalents
+ok 2 - the pinned reader resolves ordinary UUIDs directly and deduplicates qualified equivalents
+  ---
+  duration_ms: 1.6115
+  ...
+# Subtest: Scry refuses an in-flight confirmation after a replacement candidate
+ok 3 - Scry refuses an in-flight confirmation after a replacement candidate
+  ---
+  duration_ms: 109.370667
+  ...
+# Subtest: a recorded interpretation is separate evidence after the ordinary Entity becomes available
+ok 4 - a recorded interpretation is separate evidence after the ordinary Entity becomes available
+  ---
+  duration_ms: 212.081542
+  ...
+# Subtest: one derived LER row follows a retirement event without looking up unrelated groups
+ok 5 - one derived LER row follows a retirement event without looking up unrelated groups
+  ---
+  duration_ms: 49.714334
+  ...
+# Subtest: initial scope refusal keeps an explicitly unavailable lexical projection for the mount
+ok 6 - initial scope refusal keeps an explicitly unavailable lexical projection for the mount
+  ---
+  duration_ms: 10.945167
+  ...
+# Subtest: Document authority can reassign a reference and Undo, Redo and Save without a reader
+ok 7 - Document authority can reassign a reference and Undo, Redo and Save without a reader
+  ---
+  duration_ms: 115.439709
+  ...
+# Subtest: recorded interpretation evidence remains attached to the inspected saved generation
+ok 8 - recorded interpretation evidence remains attached to the inspected saved generation
+  ---
+  duration_ms: 12.798083
+  ...
+# (node:42464) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Knowledge availability exposes absence, establishment, population and retirement
+ok 9 - Knowledge availability exposes absence, establishment, population and retirement
+  ---
+  duration_ms: 188.320917
+  ...
+# (node:42465) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: new mentions in the same Block reuse its existing excerpt subscription
+ok 10 - new mentions in the same Block reuse its existing excerpt subscription
+  ---
+  duration_ms: 82.350542
+  ...
+# {"sameBlockExtraRegistrations":0,"addedBlockRegistrations":1,"retiredBlockReleases":1,"resolutionRequestsAfterPopulation":0}
+# (node:42467) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: reference confirmation is independently attributed, conditional and recoverable
+ok 11 - reference confirmation is independently attributed, conditional and recoverable
+  ---
+  duration_ms: 141.290375
+  ...
+# Subtest: an adverse source predicate admits an association from another Document
+ok 12 - an adverse source predicate admits an association from another Document
+  ---
+  duration_ms: 93.850208
+  ...
+# {"canonical":["SEARCH ReferenceReconciliation USING INDEX IX_ReferenceReconciliation_Source (documentGuid=? AND propertyId=? AND sourceFingerprint=?)","USE TEMP B-TREE FOR ORDER BY"],"adverse":["SCAN ReferenceReconciliation USING INDEX sqlite_autoindex_ReferenceReconciliation_1"],"unrelated":4097,"falseMatches":4097}
+# Subtest: canonical resolution read work follows the requested identities
+ok 13 - canonical resolution read work follows the requested identities
+  ---
+  duration_ms: 145.552792
+  ...
+# {"unrelated":4096,"submittedIdentities":1,"reads":4,"rows":3}
+# (node:42469) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: snapshot admission refuses missing audit and uncheckpointed main-file-only substitution
+ok 14 - snapshot admission refuses missing audit and uncheckpointed main-file-only substitution
+  ---
+  duration_ms: 155.840584
+  ...
+# (node:42470) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Actor.ProfileRename preserves the Actor across durable preference changes and restart
+ok 15 - Actor.ProfileRename preserves the Actor across durable preference changes and restart
+  ---
+  duration_ms: 70.64725
+  ...
+# Subtest: Profile.NoGrantEscalation, Participation.Reselection and Attribution boundaries at real SQLite commit
+ok 16 - Profile.NoGrantEscalation, Participation.Reselection and Attribution boundaries at real SQLite commit
+  ---
+  duration_ms: 184.694083
+  ...
+# Subtest: Historical lookup preserves existing non-v4 IDs and creation still requires v4
+ok 17 - Historical lookup preserves existing non-v4 IDs and creation still requires v4
+  ---
+  duration_ms: 77.141041
+  ...
+# Subtest: Commit-time retirement rolls back the staged Actor, Entity and durable receipt
+ok 18 - Commit-time retirement rolls back the staged Actor, Entity and durable receipt
+  ---
+  duration_ms: 92.418
+  ...
+# Subtest: A colliding local declaration preserves the historical Cabinet Actor and its Entity
+ok 19 - A colliding local declaration preserves the historical Cabinet Actor and its Entity
+  ---
+  duration_ms: 112.480167
+  ...
+# (node:42471) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KnowledgeObservation.ForeignIdentity leaves selected detail and catalogue untouched
+ok 20 - KnowledgeObservation.ForeignIdentity leaves selected detail and catalogue untouched
+  ---
+  duration_ms: 66.906458
+  ...
+# (node:42472) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: between copies, canonical mutation, audit delivery and other database writers are excluded
+ok 21 - between copies, canonical mutation, audit delivery and other database writers are excluded
+  ---
+  duration_ms: 135.589583
+  ...
+# Subtest: refused retirement during backup retains the durable Cabinet identity lease
+ok 22 - refused retirement during backup retains the durable Cabinet identity lease
+  ---
+  duration_ms: 143.106458
+  ...
+# Subtest: same prepared Cabinet cannot revive an old capability while blocked at knowledge-acquire
+ok 23 - same prepared Cabinet cannot revive an old capability while blocked at knowledge-acquire
+  ---
+  duration_ms: 3.793833
+  ...
+# Subtest: same prepared Cabinet cannot revive an old capability while blocked at knowledge-resolve
+ok 24 - same prepared Cabinet cannot revive an old capability while blocked at knowledge-resolve
+  ---
+  duration_ms: 0.961458
+  ...
+# Subtest: same prepared Cabinet cannot revive an old capability while blocked at knowledge-write
+ok 25 - same prepared Cabinet cannot revive an old capability while blocked at knowledge-write
+  ---
+  duration_ms: 0.8065
+  ...
+# Subtest: notice delivery uses the grant admission sequence even when the acknowledgement arrives late
+ok 26 - notice delivery uses the grant admission sequence even when the acknowledgement arrives late
+  ---
+  duration_ms: 0.5655
+  ...
+# (node:42473) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: agent execution only reads eligible choices and rejects late or ungranted proposals
+ok 27 - agent execution only reads eligible choices and rejects late or ungranted proposals
+  ---
+  duration_ms: 8.000792
+  ...
+# (node:42474) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: equal read requests share one backend call and cancel independently
+ok 28 - equal read requests share one backend call and cancel independently
+  ---
+  duration_ms: 9.467042
+  ...
+# Subtest: overlapping qualified Entity requests share eligible identities in bounded batches
+ok 29 - overlapping qualified Entity requests share eligible identities in bounded batches
+  ---
+  duration_ms: 8.4935
+  ...
+# Subtest: a commit invalidates an already resolved identity in an undelivered compound result
+ok 30 - a commit invalidates an already resolved identity in an undelivered compound result
+  ---
+  duration_ms: 2.371209
+  ...
+# Subtest: commits invalidate matching work and reactivation never joins an older scope
+ok 31 - commits invalidate matching work and reactivation never joins an older scope
+  ---
+  duration_ms: 2.587209
+  ...
+# Subtest: committed events ignore a failing subscriber, withdrawal and duplicate delivery
+ok 32 - committed events ignore a failing subscriber, withdrawal and duplicate delivery
+  ---
+  duration_ms: 2.131166
+  ...
+# Subtest: native Document leases share authored work without Graph or Identity and keep dirty decisions
+ok 33 - native Document leases share authored work without Graph or Identity and keep dirty decisions
+  ---
+  duration_ms: 42.999584
+  ...
+# (node:42475) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: resonance maintains scoped membership after LER and a same-Block peer retire
+ok 34 - resonance maintains scoped membership after LER and a same-Block peer retire
+  ---
+  duration_ms: 9.895709
+  ...
+# (node:42476) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: ready service capabilities are independent of Workspace and consumer life
+ok 35 - ready service capabilities are independent of Workspace and consumer life
+  ---
+  duration_ms: 5.8225
+  ...
+# Subtest: dependency cycle and failed startup do not enlist healthy services
+ok 36 - dependency cycle and failed startup do not enlist healthy services
+  ---
+  duration_ms: 0.690709
+  ...
+# Subtest: runtime shutdown cancels a boot pass with a late provider
+ok 37 - runtime shutdown cancels a boot pass with a late provider
+  ---
+  duration_ms: 0.736375
+  ...
+1..37
+# tests 37
+# suites 0
+# pass 37
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6894.290208

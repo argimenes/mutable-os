@@ -1,0 +1,54 @@
+{
+  "chrome": "158.0.8127.108",
+  "research": {
+    "original": "documents/michelangelo-letters/1510-10-03-[31a3f553].ink",
+    "mentions": 2,
+    "ordinaryHistoricalFileRequests": 0,
+    "preservedBytes": 25690
+  },
+  "authoring": {
+    "legacy": 2,
+    "added": 3,
+    "semanticGroups": 1,
+    "undoRedo": true,
+    "noTypingRequests": true,
+    "directAndLinkedCardexId": "671ee7e7-ae1b-4a5a-9591-b40203d5108f",
+    "renameResolutionBatches": [
+      1
+    ],
+    "diskUnaffectedByRename": true,
+    "cardexSemanticSummary": {
+      "groups": 1,
+      "mentions": 5
+    },
+    "resonanceAfterLERClosed": true
+  },
+  "continuity": {
+    "edited": true,
+    "saved": true,
+    "relocated": true,
+    "reopened": true,
+    "retiredAndRestored": true,
+    "authoredBytesAndDirtyStatePreserved": true
+  },
+  "empty": {
+    "openedEditedSavedReopened": true,
+    "lexicalIdsPreserved": true,
+    "diagnostic": "Unresolved reference"
+  },
+  "unavailable": {
+    "openedEditedSavedReopened": true,
+    "lexicalIdsPreserved": true,
+    "diagnostic": "Target unavailable"
+  },
+  "agent": {
+    "origin": "local exact-label provider",
+    "approver": "Human Reviewer",
+    "rejectedWithoutDirtyingOrUndoEntry": true,
+    "staleRefused": true,
+    "undoRedo": true,
+    "persistedOnlyAfterSave": true,
+    "acceptedOnce": true,
+    "reopened": true
+  }
+}

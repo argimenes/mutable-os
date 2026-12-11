@@ -917,4 +917,110 @@
     <observed>The affected target alone made four authoring lookups at both sizes. No unrelated row was recreated. Twelve ordinary edits made no Knowledge requests or LER row mutations.</observed>
     <limitations>Work counts and simulated composition events in Chrome. They do not estimate end-user frame latency.</limitations>
   </record>
+  <record id="ResidentBootBaseline" revision="c7dad5a172283ec3497aa808ec4a18c55703cfb9" kind="reported-execution" producer="Resident Gateways qualification" locator="../verification/resident-services/evidence/baseline.tap" result="conflict">
+    <contradicts ref="scenario:Service.BootHeadless" />
+    <contradicts ref="scenario:Service.DependencyFailure" />
+    <procedure>Run the two host lifecycle cases from 66790342 on archived c7dad5a1 source with ordinary dependencies.</procedure>
+    <expected>The generic Application Host can start declared headless services and isolate failures.</expected>
+    <observed>Both cases failed because the baseline Application Host did not supply startServices.</observed>
+    <limitations>The proposed scenario IDs were assigned after this baseline. The missing boundary prevents admission testing on that revision.</limitations>
+  </record>
+  <record id="ResidentSummaryBaseline" revision="c7dad5a172283ec3497aa808ec4a18c55703cfb9" kind="reported-execution" producer="Resident Gateways qualification" locator="../verification/resident-services/evidence/summary-comparison.json" result="conflict">
+    <contradicts ref="scenario:MentionProjection.CardexLERAgreement" />
+    <procedure>Borrow the public edition summary from a second Application. Supply one scalar and one qualified reference to the same local Entity and inspect with its Cabinet ID.</procedure>
+    <expected>One eligible semantic group contains both mentions.</expected>
+    <observed>The baseline summary returned two groups of one. The comparison at 958ca4f9 returned one group of two.</observed>
+    <limitations>The two-reference fixture measures the borrowed summary contract. Chrome and the separate foreign-reference test exercise the broader supplied scenario.</limitations>
+  </record>
+  <record id="ResidentFocusedContracts" revision="fd0b36d40a50a842ab1b71c81d81778f1ffc1182" kind="reported-execution" producer="Resident Gateways qualification" locator="../verification/resident-services/evidence/focused.tap" result="pass">
+    <supports ref="scenario:Service.BootHeadless" />
+    <supports ref="scenario:Service.DependencyFailure" />
+    <supports ref="scenario:Service.ReplaceProvider" />
+    <supports ref="scenario:Service.IndependentConsumerRetirement" />
+    <supports ref="scenario:Service.WorkspaceAndRuntimeShutdown" />
+    <supports ref="scenario:Service.RetirementIsolation" />
+    <supports ref="scenario:Gateway.EventSubscriberIsolation" />
+    <supports ref="scenario:Graph.SharedEligibleRead" />
+    <supports ref="scenario:Graph.CancelOneWaiter" />
+    <supports ref="scenario:Graph.CacheScopeIsolation" />
+    <supports ref="scenario:DocumentGateway.SharedSession" />
+    <supports ref="scenario:DocumentGateway.ReleaseOneLease" />
+    <supports ref="scenario:DocumentGateway.DirtyEviction" />
+    <supports ref="scenario:Agent.CancelBeforeDelivery" />
+    <supports ref="scenario:IdentificationGateway.NoEscalation" />
+    <supports ref="scenario:Profile.NoGrantEscalation" />
+    <supports ref="scenario:Participation.Reselection" />
+    <supports ref="scenario:KnowledgeReference.EqualGuid" />
+    <supports ref="scenario:KnowledgeCapability.Reselection" />
+    <procedure>Exercise the Application Host, independently registered providers, physical transport calls, native leases, execution grants and existing local identity and SQLite controls.</procedure>
+    <expected>Independent startup, replacement, withdrawal and denial preserve eligible peers. Graph work is shared by exact local identity. A failing subscriber or delayed provider cannot publish beyond its scope.</expected>
+    <observed>All 37 cases passed. Overlapping qualified requests shared identities across pending batches. Batches stayed at or below 100. An Entity commit refused undelivered partial results. A live Document client kept conditional Save after provider withdrawal. Read-only direct mutation was refused.</observed>
+    <limitations>Controlled transport for scheduling, counts and adverse notices. Real native resolver and SQLite authority where specified. The local agent grant checks the provided interface and assumes a trusted in-process provider.</limitations>
+  </record>
+  <record id="ResidentResearchProduction" revision="fd0b36d40a50a842ab1b71c81d81778f1ffc1182" kind="reported-execution" producer="Resident Gateways qualification" locator="../verification/resident-services/evidence/research.json" result="pass">
+    <supports ref="scenario:Graph.CacheFillAfterMutation" />
+    <supports ref="scenario:Graph.UnavailableNotMissing" />
+    <supports ref="scenario:DocumentGateway.OfflineKnowledge" />
+    <supports ref="scenario:MentionProjection.CardexLERAgreement" />
+    <supports ref="scenario:MentionProjection.ResonanceWithoutLER" />
+    <supports ref="scenario:Reference.LegacyDirectResolution" />
+    <supports ref="scenario:Reference.EquivalentRepresentations" />
+    <supports ref="scenario:Reference.SurvivesDocumentEvolution" />
+    <supports ref="scenario:Document.MissingEntity" />
+    <supports ref="scenario:Document.KnowledgeOffline" />
+    <supports ref="scenario:Reference.EntityRename" />
+    <supports ref="scenario:Reference.RetiredAndRestored" />
+    <supports ref="scenario:Authorship.SelectedEntityIdentity" />
+    <supports ref="scenario:LER.ResolvedLegacyAuthoring" />
+    <supports ref="scenario:Agent.ProposalIsNotAuthorship" />
+    <supports ref="scenario:Agent.AcceptAndPersist" />
+    <supports ref="scenario:Agent.StaleOrSubstitutedProposal" />
+    <supports ref="scenario:Agent.ContributionAttribution" />
+    <procedure>Run Chrome against a copy of the populated Research Cabinet and disposable restores. Exercise Cardex, LER, Flint and Research Agent. Combine notice tests in focused.tap with actual Entity lifecycle and mention presentation.</procedure>
+    <expected>Equivalent references converge without changing stored identity. Ordinary editing survives unavailable Knowledge. Rejection and expiry leave the Document alone, and one accepted proposal persists exact intent through ordinary Save.</expected>
+    <observed>Two legacy and three qualified mentions joined one Cardex and LER group. Resonance survived LER closure. Save, relocation and reopen preserved authored references. A repeat approval produced one exact restored extent. A named human and local provider were separately visible. Reject left no Undo entry, stale approval was refused, and Undo, Redo and explicit Save worked.</observed>
+    <limitations>Production Chrome on macOS with disposable settings and files. Agent origin and human approval are review-session information. No durable provenance is asserted. The unavailable-Cabinet device exercises original scalar reference preservation.</limitations>
+  </record>
+  <record id="ResidentProfilesProduction" revision="fd0b36d40a50a842ab1b71c81d81778f1ffc1182" kind="reported-execution" producer="Resident Gateways qualification" locator="../verification/resident-services/evidence/profiles.json" result="pass">
+    <supports ref="scenario:Gateway.EventsAcknowledgedOutcome" />
+    <supports ref="scenario:IdentificationGateway.AdmittedOrigin" />
+    <supports ref="scenario:DocumentGateway.IndependentPresentation" />
+    <supports ref="scenario:Actor.ProfileRename" />
+    <supports ref="scenario:Profile.IndependentReading" />
+    <supports ref="scenario:Attribution.SwitchBeforeCommit" />
+    <supports ref="scenario:Attribution.SwitchAfterCommit" />
+    <supports ref="scenario:ProfileSelection.LostAcknowledgement" />
+    <procedure>Use real Chrome with two Flint presentations of one Document and two Profiles. Lose a committed acknowledgement and switch Profile before an uncommitted write.</procedure>
+    <expected>Effective reading settings may diverge across presentations. Canonical bytes, panes and admitted attribution survive eligible transitions, and a retired origin cannot commit a new operation.</expected>
+    <observed>Typography diverged without rebuilding the panes or performing a Knowledge request. The same operation recovered the first Actor. A pending operation under the retired origin was refused without replacement attribution.</observed>
+    <limitations>Disposable declared Actors, Cabinet and settings. The paired event subscriber and duplicate notice control is in focused.tap. The independent-presentation exercise observes distinct typography records and retained DOM surfaces.</limitations>
+  </record>
+  <record id="ResidentInterpretationRegression" revision="fd0b36d40a50a842ab1b71c81d81778f1ffc1182" kind="reported-execution" producer="Resident Gateways qualification" locator="../verification/resident-services/evidence/explicit.json" result="pass">
+    <supports ref="scenario:Reconciliation.CandidateWithoutCommit" />
+    <supports ref="scenario:Reconciliation.StaleConfirmation" />
+    <supports ref="scenario:Reconciliation.EquivalentRetry" />
+    <procedure>Drive the explicit LER–Scry interpretation path in Chrome with a deliberately unresolved reference, a changed source file and a dropped acknowledgement.</procedure>
+    <expected>Inspection and tentative proposals leave the original Property intact. Stale confirmation is refused and equivalent retry recovers its original outcome.</expected>
+    <observed>The stale source was refused. Dismissal did not write. Equivalent retry recovered the interpretation independently of the original authored value.</observed>
+    <limitations>Disposable single Cabinet with a declared Actor. This path remains a separate interpretation boundary.</limitations>
+  </record>
+  <record id="ResidentBoundedProduction" revision="fd0b36d40a50a842ab1b71c81d81778f1ffc1182" kind="reported-execution" producer="Resident Gateways qualification" locator="../verification/resident-services/evidence/ler-512.json" result="pass">
+    <supports ref="scenario:LER.BoundedMembership" />
+    <supports ref="scenario:LER.LinkAfterFocusTransfer" />
+    <supports ref="scenario:LER.WrongOccurrence" />
+    <supports ref="scenario:SemanticInstruments.UnrelatedTyping" />
+    <supports ref="scenario:SemanticBrush.RepeatedConfirmations" />
+    <supports ref="scenario:SemanticBrush.CancelDuringValidation" />
+    <supports ref="scenario:SemanticBrush.ChangedSelectionWhilePending" />
+    <supports ref="scenario:SemanticBrush.RetiredSource" />
+    <supports ref="scenario:InputMode.OrdinaryBindingRecovery" />
+    <supports ref="scenario:InputMode.IMEConfirmation" />
+    <supports ref="scenario:InputMode.RepeatedEnter" />
+    <supports ref="scenario:LER.QualifiedCardexNavigation" />
+    <supports ref="scenario:Scry.ChangedTermExpansion" />
+    <procedure>Run the 64- and 512-unrelated-group Flint and LER workloads. Count cold batches, changed-reference requests, row mutations and ordinary input requests independently.</procedure>
+    <expected>Committed semantic changes touch affected IDs. Ordinary typing does no Knowledge I/O or row churn.</expected>
+    <observed>Four authoring lookups resolved one identity each at both sizes. No unrelated row was recreated. Twelve ordinary edits incurred zero file requests and zero row changes in each run.</observed>
+    <limitations>Counters from Chrome and native text input simulation. This qualifies operation work, without measuring user-perceived latency or an operating-system IME.</limitations>
+  </record>
 </evidence>

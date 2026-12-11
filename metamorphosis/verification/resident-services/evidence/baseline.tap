@@ -1,0 +1,48 @@
+(node:40971) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:40972) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: ready service capabilities are independent of Workspace and consumer life
+not ok 1 - ready service capabilities are independent of Workspace and consumer life
+  ---
+  duration_ms: 1.363875
+  location: '/private/var/folders/q0/2ktlxrj54ygdjxkg2vx_b30r0000gn/T/mutable-resident-baseline-xb_hi_pe/metamorphosis/chrysalis-i/qualification/resident-services/services.test.mjs:8:1'
+  failureType: 'testCodeFailure'
+  error: 'host.startServices is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///private/var/folders/q0/2ktlxrj54ygdjxkg2vx_b30r0000gn/T/mutable-resident-baseline-xb_hi_pe/metamorphosis/chrysalis-i/qualification/resident-services/services.test.mjs:35:14)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:934:25)
+    Test.start (node:internal/test_runner/test:833:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: dependency cycle and failed startup do not enlist healthy services
+not ok 2 - dependency cycle and failed startup do not enlist healthy services
+  ---
+  duration_ms: 0.26725
+  location: '/private/var/folders/q0/2ktlxrj54ygdjxkg2vx_b30r0000gn/T/mutable-resident-baseline-xb_hi_pe/metamorphosis/chrysalis-i/qualification/resident-services/services.test.mjs:59:1'
+  failureType: 'testCodeFailure'
+  error: 'host.startServices is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///private/var/folders/q0/2ktlxrj54ygdjxkg2vx_b30r0000gn/T/mutable-resident-baseline-xb_hi_pe/metamorphosis/chrysalis-i/qualification/resident-services/services.test.mjs:70:14)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:934:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:633:18)
+    Test.postRun (node:internal/test_runner/test:1045:19)
+    Test.run (node:internal/test_runner/test:973:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 253.095209

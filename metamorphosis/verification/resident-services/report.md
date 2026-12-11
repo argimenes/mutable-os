@@ -65,7 +65,28 @@ SDK contracts are described by the Application and domain entry points. Producti
 
 ## Qualification
 
-Scenario coverage is recorded by exact tested revision in the Semantica evidence register. The browser work uses disposable Research Cabinet copies or restores and transient settings. The original Research Cabinet and database, audit, WAL and Document files are outside mutation tests. [Evidence register](../../semantica/evidence.xml)
+The architectural baseline failed both independent startup cases because the host had no resident admission entry point. The baseline Document summary returned two rows for one scalar and one qualified reference to the same local Entity. The candidate returned one row. [Startup baseline](evidence/baseline.tap) · [Summary comparison](evidence/summary-comparison.json)
+
+TypeScript, 37 focused architectural cases, 404 Chrysalis regression cases and 147 SQLite regression cases passed at fd0b36d4. Browser qualification used Chrome against disposable Research Cabinet copies or restores and transient settings. SHA-256 fingerprints and presence matched for the four original Document, database, audit and WAL files present in the preservation sample. [Focused evidence](evidence/focused.tap) · [Suite and preservation results](evidence/regressions.txt)
+
+| Witness | Observations |
+|---|---|
+| Production Research Cabinet copy and restore | CARDex and LER both counted five Florence mentions across legacy and qualified representations. Resonance after LER closure remained active. The unavailable Knowledge case preserved ordinary open, typing, Undo/Redo, Save and reopen. The focused native authority case separately persisted a qualified reference without a reader. [Chrome results](evidence/research.json) |
+| Named approval in ordinary Ink | The deterministic local provider suggested an exact label in the returned search results. Rejection left no ordinary Undo entry. Stale intent was refused. A repeated approval produced one Property with the selected text and canonical Entity after Undo, Redo, manual Save and reopen. The review displayed the local provider and the named human approval. [Chrome results](evidence/research.json) |
+| Profile and interpretation regressions | Profile switching preserved two independent readings and the original Actor of a recovered receipt. A retired pending origin was refused. The existing historical interpretation path rejected stale saved evidence and recovered an equivalent retry. [Profiles](evidence/profiles.json) · [Explicit interpretation](evidence/explicit.json) |
+| Bounded work | With 64 and 512 additional qualified groups, four authoring lookups requested one Entity each. At both sizes twelve ordinary Flint edits incurred zero file requests and zero LER row changes. Those counts match II-B Final. With 8 and 4,096 unrelated local Properties, a pure rebase read no headers or Properties and a committed removal after LER closed read one Property and no headers. [64 groups](evidence/ler-64.json) · [512 groups](evidence/ler-512.json) · [Prior production counters](../emergence-iib-final/evidence/ler-512.json) · [Focused evidence](evidence/focused.tap) |
+
+For overlapping Graph requests the controlled transport observed three physical batches of 100, 1 and 1 references, with each of 102 distinct local identities queried once. It also exercised an Entity commit after one member's physical batch resolved but before the compound result was deliverable. The operation refused that result. The first 512-group Chrome attempt timed out waiting for the initial Florence row at the witness’s eight-second limit. The isolated retry at the same revision passed. The counters describe requested work and changed presentation rows. Native IME candidate interfaces and user-perceived latency were outside this qualification. [Focused evidence](evidence/focused.tap)
+
+Scenario evidence includes exact tested revisions. The change review retains historical and contradictory observations and identifies coverage gaps. [Evidence register](../../semantica/evidence.xml) · [Change review](evidence/change-review.md)
+
+## Independent design review
+
+The fresh reader examined the host and Gateway contracts and sampled edition.mts and desktop/contracts.mts from sorted changed runtime files. The latter contract led the reader to predict that a borrow resolves a ready provider and expires with either generation. The host checks both at its acquisition breakpoint.
+
+The initial reading identified four issues. Delivered Document clients needed to retain conditional Save when the provider withdrew. Claim and Relationship results depended on Entity commits. First demand needed to see every mounted surface peer. Graph mutation needed to check the initiating Application grant. The corrected boundaries and adverse witnesses are in the Document Gateway, Graph Gateway, edition projection and focused suite. The fresh reader also reproduced two overlapping-read failures using controlled transport. The final read snapshots identities before ticket admission and guards compound results through delivery. The independent rerun confirmed both corrections at fd0b36d4. [Document Gateway](../../chrysalis-i/mutable/document-gateway.mts) · [Graph Gateway](../../chrysalis-i/mutable/graph-gateway.mjs) · [Mention projection](../../chrysalis-i/extensions/edition-mentions.mjs) · [Focused evidence](evidence/focused.tap)
+
+The largest new boundaries pass cohesive descriptors for a provider scope, physical query or agent run. The independent reader followed the actual Flint Save and Research Agent approval callers through cancellation and failure. Generic schema supply, isolation of untrusted providers and durable approval history remain architecture work rather than implications of the existing trial.
 
 ## Scope remaining
 

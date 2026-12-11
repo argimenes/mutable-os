@@ -1,0 +1,6 @@
+Candidate fd0b36d40a50a842ab1b71c81d81778f1ffc1182
+TypeScript SDK check passed.
+Chrysalis regression suite passed 404 of 404.
+Focused architectural cases passed 37 of 37.
+SQLite regression suite passed 147 of 147.
+4 source files fingerprinted before and after. SHA-256 fingerprints and file presence matched.
