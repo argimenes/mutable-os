@@ -2,7 +2,7 @@
  * pins its Cabinet activation. Shared workers own their own read acquisitions.
  * SQLite continues to admit mutations and publish established commit notices.
  * Glossary
- * [Knowledge](../../ontology/glossary.md#concept-knowledge) — canonical records addressed by a Cabinet and family.
+ * [Knowledge](../../ontology/glossary.md#concept-entity) — canonical records addressed by a Cabinet and family.
  * [Continuous Cabinet activation](../../ontology/glossary.md#concept-continuous-cabinet-activation) — one selectable root interval.
  */
 import { createCabinetKnowledgeAccess } from './persistent-knowledge.mjs';
@@ -23,7 +23,9 @@ export function createGraphGateway(transport, current, participationFrom, allowM
     resident: { provides: [graphRead, graphReconcile, graphWrite] },
     start(context) {
       const lifetime = AbortSignal.any([context.signal, transport.signal]);
-      const acquire = createCabinetKnowledgeAccess(transport, current, () => participationFrom(context), lifetime);
+      const acquire = createCabinetKnowledgeAccess(transport, current, () => participationFrom(context), {
+        lifetime, beforeNotice: invalidateAffectedReads,
+      });
       const shared = createSharedKnowledgeReads(lifetime);
       // Each exact interval gets a key independent of its reusable server root.
       const activations = new WeakMap();
@@ -53,7 +55,9 @@ export function createGraphGateway(transport, current, participationFrom, allowM
         return joined.reader;
       }
 
-      const stop = transport.observeKnowledge(event => {
+      /** Refuse stale results before readers react to the accepted notice. */
+      /* <site id="service.invalidate-knowledge-reads" contributes="assertion:GatewayKnowledgeCacheCoherence assertion:SemanticEventOutcomeCoherence"/> */
+      function invalidateAffectedReads(event) {
         const id = String(event.id).toLowerCase();
         shared.invalidate(read => read.root === event.root &&
           (
@@ -61,8 +65,7 @@ export function createGraphGateway(transport, current, participationFrom, allowM
             (event.kind === 'entities' && read.includesEntityEndpoints)
           ),
         Object.assign(Error('Knowledge changed during retrieval. Retry the request.'), { code: 'changed' }));
-      });
-      lifetime.addEventListener('abort', stop, { once: true });
+      }
 
       /** Build a guarded role. The calling Application's acquisition stays
        * independent of any coalesced request, including its observer and writer. */
@@ -85,7 +88,7 @@ export function createGraphGateway(transport, current, participationFrom, allowM
           isCabinetKnowledgeTarget(target, family) ? [target.cabinet, target.family, target.id] : null;
         const affectedIds = targets => new Set(targets.map(target =>
           String(typeof target === 'string' ? target : target?.id).toLowerCase()));
-        /* <site id="service.share-eligible-knowledge-read" contributes="assertion:EligibleSharedKnowledgeWork"/> */
+        /* <site id="service.share-eligible-knowledge-read" contributes="assertion:GatewayKnowledgeReadCoalescence"/> */
         function readShared(descriptor, request) {
           const { method, family, ids, args, keyArgs } = descriptor;
           const interest = request ? AbortSignal.any([scope, request]) : scope;

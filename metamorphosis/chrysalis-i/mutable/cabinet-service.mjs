@@ -176,6 +176,7 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
     }
     if (op !== 'knowledge-write') throw Error('Unknown Knowledge operation');
 
+    /* <site id="service.authorize-knowledge-write" contributes="assertion:GatewayParticipationAuthority"/> */
     if (root.knowledgeTickets.get(ticket) !== 'writer') throw Error('Knowledge writer capability required');
     let result;
     try {
@@ -189,6 +190,7 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
         throw Object.assign(Error('Knowledge commitment could not be confirmed', { cause: error }), { code: 'uncertain' });
       throw error;
     }
+    /* <site id="service.publish-established-knowledge-commit" represents="concept:KnowledgeRecordCommitted" contributes="assertion:SemanticEventOutcomeCoherence"/> */
     if (result.committed) {
       // Failure to deliver a notice cannot change the durable receipt.
       try {

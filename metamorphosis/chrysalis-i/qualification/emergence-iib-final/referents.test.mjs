@@ -32,8 +32,9 @@ test('ordinary Codex UUID and qualified target share one incremental mention gro
   };
   let receive;
   const deltas = [];
-  const surfaces = new Map([['block',{editor:{subscribe(callback) {receive=callback; return () => {};}}}]]);
-  const observed = observeMentions({lease:{semantics},surfaces}, keys => deltas.push(keys), local);
+  const editor = { target: { id: 'block' }, subscribe(callback) { receive = callback; return () => {}; } };
+  const surfaces = new Map([['block', { signal: new AbortController().signal, editor }]]);
+  const observed = observeMentions({ lease: { semantics, editor: () => editor }, surfaces }, keys => deltas.push(keys), local);
   const key = entityReferenceKey(qualified.value);
   assert.deepEqual([...observed.groups.get(key)], [[2,[22]],[1,[11]]]);
   assert.equal(observed.groups.size,2);

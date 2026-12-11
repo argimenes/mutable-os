@@ -226,7 +226,7 @@ function passageSource(source: EditionSource): PassageSource {
       function checkCapture() {
         scope.throwIfAborted();
         if (lease.closed || lease.revision !== rev)
-          throw Error('Source changed. Reinvoke Scry to capture fresh ranges.');
+          throw Error('Source changed. Select the passage again.');
       }
       return {
         current(requireFocus = false) {
@@ -237,6 +237,11 @@ function passageSource(source: EditionSource): PassageSource {
           return now?.anchor === directed.anchor && now?.head === directed.head;
         },
         initial: surface.editor.readRange(start, end),
+        entityReferences() {
+          checkCapture();
+          const hits = lease.semantics.query(surface.editor.target.id, { kind: 'intersect', start, end });
+          return new Set(hits.filter(hit => entityTypes.includes(hit.header.type)).map(hit => hit.header.id)).size;
+        },
         selection: start < end ? { block: surface.editor.target.id, start, end } : undefined,
         find(term) {
           checkCapture();
@@ -443,7 +448,7 @@ export function editionCapabilities(source: EditionSource): ReadonlyMap<string, 
         const groups = source.mentions?.groups;
         const scope = source.mentions?.cabinet ?? cabinet;
         const counts = new Map<string, number>();
-        /* <site id="edition.summary-semantic-referents" contributes="assertion:SemanticReferentIdentity assertion:DemandScopedMentionProjection"/> */
+        /* <site id="edition.summary-semantic-referents" contributes="assertion:SemanticReferentIdentity assertion:MentionProjectionConsumerIndependence"/> */
         if (groups) {
           for (const [key, properties] of groups) {
             let count = 0;

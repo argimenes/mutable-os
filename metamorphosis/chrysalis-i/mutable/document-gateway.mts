@@ -12,7 +12,7 @@ export const documentAccess = 'mutable/document-access@1';
 /** Expose the independently replaceable participant contract under the host's
  * original grant. Explicitly delivered clients retain their established lease. */
 export function createDocumentGateway(resources: ParticipantResources): ApplicationDefinition {
-  /* <site id="service.negotiate-document-lease" contributes="assertion:GatewayAuthoritySeparation"/> */
+  /* <site id="service.negotiate-document-lease" contributes="assertion:GatewayResponsibilityEconomy assertion:DocumentGatewaySharedAcquisition"/> */
   function borrowDocuments({ grant, signal }: ServiceBorrow): ParticipantResources {
     // Delivered clients carry the existing writer authority. The holder can
     // still save or participate in a dirty-close decision during replacement.

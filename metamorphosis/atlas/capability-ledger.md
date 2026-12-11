@@ -38,6 +38,16 @@ A Document authority is available from any active member of its owner, including
 
 Public typed native runs now accept value-dependent relative metrics. The stylesheet environment owns shared installations. The scholarly compatibility extension, two independent reading themes and the native browser oracle exercise these contracts. The extension cost ledger records which changes reached the foundation. [I-C2A qualification](../verification/emergence-ic2a/report.md)
 
+## Resident Gateways and Symbiosis I
+
+| Capability owner | Public boundary and consuming Application | Qualification boundary |
+|---|---|---|
+| Application Host | Registered resident definitions, provider readiness and ApplicationContext.service for a scoped consumer | Independent boot, lifecycle and substitute provider. [Qualification](../verification/resident-services/report.md#qualification) |
+| Graph Gateway | Versioned reader, reference reconciler and Entity writer roles for LER, Scry, CARDex and Ink | Exact overlapping live requests, independently cancellable interests and established commit notices. [Qualification](../verification/resident-services/report.md#qualification) |
+| Document Gateway | Scoped ParticipantResources for Flint and Cabinet and the established client lease | Shared or independent sessions, dirty retention, independent presentations and conditional Save. [Qualification](../verification/resident-services/report.md#qualification) |
+| Identification Gateway | Scoped local consultation and separately delegated write participation | Effective defaults and local declaration at the interface. Original Actor continuity and operation admission remain host responsibilities. [Qualification](../verification/resident-services/report.md#qualification) |
+| Agents Gateway and review Application | Bounded local execution, ephemeral review and existing Ink semantic authoring | Deterministic Entity-reference trial. Generic annotation extension schemas and durable human–agent provenance remain to be qualified. [Qualification](../verification/resident-services/report.md#qualification) |
+
 ## Glossary
 
 - [Portal](../ontology/glossary.md#concept-portal) — Material providing access to another target such as a block, section or passage.

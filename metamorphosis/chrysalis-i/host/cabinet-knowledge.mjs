@@ -143,7 +143,7 @@ export function openCabinetKnowledge(root) {
       /** Admit the opted-in plain fields through canonicalEntities. The ledger
        * checks activation in the transaction and commits the receipt with the
        * record. A retry consults that receipt even after an intervening edit. */
-      /* <site id="persistence.commit-entity" contributes="assertion:PersistentKnowledgeCommit assertion:PersistentKnowledgeAuthority assertion:AttributedKnowledgeCommit"/> */
+      /* <site id="persistence.commit-entity" contributes="assertion:PersistentKnowledgeCommit assertion:PersistentKnowledgeAuthority assertion:AttributedKnowledgeCommit assertion:GatewayParticipationAuthority"/> */
       write({ id, operationId, expected, fields }, eligible = () => {}, participation) {
         guid(operationId);
         if (expected !== null && (!Number.isSafeInteger(expected) || expected < 0))

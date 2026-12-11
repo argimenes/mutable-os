@@ -76,3 +76,33 @@ test('dependency cycle and failed startup do not enlist healthy services', async
   assert.ok(diagnostics.includes('Provider startup failed'));
   await host.shutdown();
 });
+
+test('runtime shutdown cancels a boot pass with a late provider', async () => {
+  const diagnostics = [];
+  const host = createApplicationHost({ report: reason => diagnostics.push(reason) });
+  let releaseStartup;
+  let enteredStartup;
+  const entered = new Promise(resolve => { enteredStartup = resolve; });
+  host.register({
+    key:'first', title:'First', resident:{ provides:['first'] },
+    async start(context) {
+      enteredStartup(context.signal);
+      await new Promise(resolve => { releaseStartup = resolve; });
+      return { services:new Map([['first', () => 'first']]) };
+    },
+  });
+  host.register({
+    key:'second', title:'Second', resident:{ provides:['second'], requires:['first'] },
+    start() { assert.fail('A retired boot pass started a dependant'); },
+  });
+  const boot = host.startServices();
+  assert.equal(boot, host.startServices());
+  const scope = await entered;
+  assert.equal(await host.shutdown(), true);
+  assert.equal(scope.aborted, true);
+  releaseStartup();
+  await boot;
+  assert.equal(host.running('first'), false);
+  assert.equal(host.running('second'), false);
+  assert.deepEqual(diagnostics, []);
+});

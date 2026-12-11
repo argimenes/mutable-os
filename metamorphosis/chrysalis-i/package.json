@@ -21,6 +21,7 @@
     "./desktop/document-access": "./mutable/document-gateway.mts",
     "./desktop/graph-access": "./mutable/graph-gateway.mjs",
     "./desktop/identification": "./mutable/identification-gateway.mjs",
+    "./desktop/agent-execution": "./mutable/agents-gateway.mts",
     "./application": "./application/index.mjs",
     "./cabinet": "./host/cabinet.mjs",
     "./media": "./media/convert.mjs",

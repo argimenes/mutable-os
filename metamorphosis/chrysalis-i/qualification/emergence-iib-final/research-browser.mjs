@@ -84,10 +84,10 @@ const count = (name,n) => group(name).getByRole('button',{name:name+' · '+n,exa
 
 /** Select visible text through native DOM UTF-16 boundaries, including spans
  * split by existing standoff renderers. The ensuing gesture uses real Flint. */
-async function selectText(text) {
-  await flow().evaluate((element, term) => {
+async function selectText(text, last = false) {
+  await flow().evaluate((element, { term, last }) => {
     element.focus();
-    const offset = element.textContent.indexOf(term);
+    const offset = last ? element.textContent.lastIndexOf(term) : element.textContent.indexOf(term);
     if (offset < 0) throw Error('Cannot select ' + term);
     const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
     const texts = [];
@@ -100,7 +100,7 @@ async function selectText(text) {
       throw Error('Selection outside the passage');
     }
     getSelection().setBaseAndExtent(...at(offset), ...at(offset + term.length));
-  },text);
+  }, { term: text, last });
 }
 
 async function saveDraft(location) {
@@ -294,10 +294,79 @@ try {
     await stop();
   }
 
+  const agentFile = path.join(clone,'Agent witness.ink');
+  await fs.writeFile(agentFile,JSON.stringify(native));
+  await start(clone);
+  await file('Agent witness.ink').click();
+  await flow().focus();
+  await page.keyboard.press('End');
+  await page.keyboard.insertText(' Florence witness');
+  const beforeProposal = await saveDraft(agentFile);
+  const agent = panel('Research Agent');
+  const dirty = () => panel('Flint').locator('.tabbar .current').filter({hasText:'•'});
+  async function proposeFlorence() {
+    await selectText('Florence witness', true);
+    await launch('Research Agent');
+    await agent.getByText('Historical reference assistant suggests Florence witness.', { exact:true }).waitFor();
+  }
+
+  await proposeFlorence();
+  await agent.getByRole('button',{name:'Reject suggestion',exact:true}).click();
+  await agent.waitFor({state:'hidden'});
+  assert.equal(await dirty().count(),0);
+  assert.deepEqual(JSON.parse(await fs.readFile(agentFile,'utf8')),beforeProposal);
+  await flow().focus();
+  await page.keyboard.press('Control+z');
+  assert.equal((await flow().textContent()).includes(' Florence witness'), false);
+  await page.keyboard.press('Control+Shift+z');
+  assert.equal((await flow().textContent()).includes(' Florence witness'), true);
+  await dirty().waitFor({state:'hidden'});
+
+  await proposeFlorence();
+  await flow().focus();
+  await page.keyboard.press('End');
+  await page.keyboard.insertText('x');
+  await agent.locator('.titlebar strong').click();
+  await agent.getByRole('button',{name:'Accept reference',exact:true}).click();
+  await agent.getByText(/The passage changed/).waitFor();
+  await agent.getByRole('button',{name:'Close Research Agent',exact:true}).click();
+  await flow().focus();
+  await page.keyboard.press('Control+z');
+  await dirty().waitFor({state:'hidden'});
+
+  await proposeFlorence();
+  // Exercise a repeat gesture on the same control before the graph recheck returns.
+  await agent.getByRole('button',{name:'Accept reference',exact:true}).evaluate(button => {
+    button.click();
+    button.click();
+  });
+  await agent.getByText(/Reference added. Approved by the local reviewer/).waitFor();
+  await dirty().waitFor();
+  assert.deepEqual(JSON.parse(await fs.readFile(agentFile,'utf8')),beforeProposal);
+  await agent.getByRole('button',{name:'Close Research Agent',exact:true}).click();
+  await flow().focus();
+  await page.keyboard.press('Control+z');
+  await dirty().waitFor({state:'hidden'});
+  await page.keyboard.press('Control+Shift+z');
+  await dirty().waitFor();
+  const withProposal = await saveDraft(agentFile);
+  assert.equal(withProposal.standoff.filter(row=>row.value?.id === id).length,1);
+  await panel('Flint').getByRole('button',{name:'Close tab',exact:true}).click();
+  await file('Agent witness.ink').click();
+  await flow().waitFor();
+  await launch('LER');
+  await count('Florence witness',3);
+  evidence.agent = { origin:'local exact-label provider', rejectedWithoutDirtyingOrUndoEntry:true,
+    staleRefused:true, undoRedo:true, persistedOnlyAfterSave:true, acceptedOnce:true, reopened:true };
+  await stop();
+
   assert.deepEqual(await fs.readFile(originalFile),original);
   console.log(JSON.stringify({chrome:browser.version(),...evidence},null,2));
 } finally {
-  await stop();
-  await browser?.close();
-  await fs.rm(temp,{recursive:true,force:true});
+  try {
+    await stop();
+  } finally {
+    await browser?.close();
+    await fs.rm(temp,{recursive:true,force:true});
+  }
 }

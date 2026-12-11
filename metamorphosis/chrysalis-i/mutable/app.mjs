@@ -19,6 +19,8 @@ import { createLERDefinition, createScryDefinition, createMinimapDefinition, cre
 import { flintDefinition } from './providers/flint.mjs';
 import { cabinetDefinition } from './providers/cabinet.mjs';
 import { migrateBundledArrangement } from './providers/ib-migration.mjs';
+import { createAgentsGateway, requireAgentExecution } from './agents-gateway.mts';
+import { literalHistoricalProvider, researchAgentDefinition } from './providers/research-agent.mts';
 import { report } from './ui.mjs';
 /** Borrow a required role only for the requesting Application and its optional source. */
 function requireKnowledge(context, role, source) {
@@ -43,6 +45,7 @@ async function startBundledDesktop() {
     definitions: (shell) => {
       return [
         createDocumentGateway(resources.participants),
+        createAgentsGateway([literalHistoricalProvider], (context, signal) => requireKnowledge(context, graphRead, signal)),
         createIdentificationGateway(transport, themes, palette,
           grant => shell.host.authenticate(grant)?.definition === graphGatewayKey),
         createGraphGateway(transport, () => resources.knowledgeActivation, context => {
@@ -83,6 +86,11 @@ async function startBundledDesktop() {
         }),
         createScryDefinition(context => requireKnowledge(context, graphRead, context.sourceSignal)),
         createMinimapDefinition(),
+        researchAgentDefinition(
+          requireAgentExecution,
+          context => requireKnowledge(context, graphRead, context.sourceSignal),
+          context => context.service(localIdentification)?.declaredActor(),
+        ),
         createCardexDefinition(context => requireKnowledge(context, graphWrite)),
       ];
     },

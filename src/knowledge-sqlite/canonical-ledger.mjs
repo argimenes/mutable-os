@@ -28,7 +28,7 @@ function state(db,table,id){
 const legacyEventId=id=>{const bytes=createHash('sha256').update('mutable-legacy-receipt:'+id).digest().subarray(0,16);bytes[6]=(bytes[6]&15)|64;bytes[8]=(bytes[8]&63)|128;const h=bytes.toString('hex');return `${h.slice(0,8)}-${h.slice(8,12)}-${h.slice(12,16)}-${h.slice(16,20)}-${h.slice(20)}`;};
 /** Install the Cabinet's local declaration record only when a new mutation
  * uses it. An existing historical Actor is preserved even if its GUID collides. */
-/* <site id="identity.bind-cabinet-actor" contributes="assertion:AttributedKnowledgeCommit assertion:ParticipantIdentityIndependence"/> */
+/* <site id="identity.bind-cabinet-actor" contributes="assertion:AttributedKnowledgeCommit assertion:ParticipantIdentityIndependence assertion:GatewayParticipationAuthority"/> */
 function bindDeclaredActor(db, context, actor, actorGuid) {
   if (actor.id !== actorGuid) throw Error('Declared Actor differs from original attribution');
   const attributes = JSON.stringify({ origin: 'local-declaration@1' });

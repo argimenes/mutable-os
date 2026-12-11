@@ -78,6 +78,8 @@ export function createApplicationHost(options: HostOptions = {}) {
     !options.present,
   );
   let closing = false;
+  /** The current boot pass, shared by concurrent callers and revoked by accepted runtime shutdown. */
+  let serviceBoot: { controller: AbortController; ready: Promise<void> } | undefined;
   const discover = definitions.discover;
   function requireTarget(id: string | ApplicationGrant | CommandTarget) {
     const row = typeof id === 'string' ? live.get(id) : targets.get(id);
@@ -193,11 +195,20 @@ export function createApplicationHost(options: HostOptions = {}) {
   }
   /** Boot independent resident definitions in capability dependency order.
    * Each failure stays local. A cycle leaves its blocked subgraph unstarted. */
-  /* <site id="service.start-runtime-providers" contributes="assertion:ResidentServiceAcquisition"/> */
-  async function startServices() {
+  /* <site id="service.start-runtime-providers" contributes="assertion:ResidentServiceRegistration assertion:ResidentServiceConsumerIndependence"/> */
+  function startServices() {
+    if (serviceBoot) return serviceBoot.ready;
+    const controller = new AbortController();
+    const ready = Promise.resolve().then(() => startServiceDefinitions(controller.signal)).finally(() => {
+      if (serviceBoot?.controller === controller) serviceBoot = undefined;
+    });
+    serviceBoot = { controller, ready };
+    return ready;
+  }
+  async function startServiceDefinitions(boot: AbortSignal) {
     const pending = new Set(definitions.residents().filter(definition =>
       ![...live.values()].some(row => row.definition === definition && row.instance)));
-    while (pending.size) {
+    while (pending.size && !boot.aborted) {
       const ready = [...pending].filter(definition => !definition.resident?.requires?.some(key => {
         const provider = definitions.serviceProvider(key);
         return provider && pending.has(provider);
@@ -207,9 +218,10 @@ export function createApplicationHost(options: HostOptions = {}) {
         return;
       }
       for (const definition of ready) {
+        if (boot.aborted) return;
         pending.delete(definition);
         try { await startApplication(definition.key, {}, false); }
-        catch (error) { report(error); }
+        catch (error) { if (!boot.aborted) report(error); }
       }
     }
   }
@@ -379,7 +391,7 @@ export function createApplicationHost(options: HostOptions = {}) {
       },
       /** Acquire a ready capability under both generations. The factory owns
        * the returned port and preserves its acquisition scope at every entry. */
-      /* <site id="service.borrow-from-live-provider" contributes="assertion:ResidentServiceAcquisition"/> */
+      /* <site id="service.borrow-from-live-provider" contributes="assertion:ResidentServiceRegistration assertion:ResidentServiceConsumerIndependence"/> */
       service(name, lifetime) {
         requireLive(row);
         lifetime?.throwIfAborted();
@@ -578,6 +590,10 @@ export function createApplicationHost(options: HostOptions = {}) {
       if (beforeRelease) {
         await beforeRelease();
         if (!approved()) return false;
+      }
+      if (includeServices) {
+        serviceBoot?.controller.abort();
+        serviceBoot = undefined;
       }
       for (const row of rows) retire(row, 'shutdown');
       arrangement.clear();

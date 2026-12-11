@@ -11,10 +11,22 @@ import { createKnowledgeObservation } from './knowledge-observation.mjs';
 
 /** Compose authenticated Application acquisitions with the Cabinet and current
  * participation sources. Only Entity mutation captures participation. */
-export function createCabinetKnowledgeAccess(transport, current, readParticipation = () => undefined, lifetime = transport.signal) {
+export function createCabinetKnowledgeAccess(
+  transport, current, readParticipation = () => undefined,
+  { lifetime = transport.signal, beforeNotice } = {},
+) {
   const notices = createKnowledgeObservation();
+  // The high-water sequence describes the accepted notice stream in this
+  // activation. Each subscriber still checks the sequence of its own admission.
+  const observedSequence = new WeakMap();
+  /* <site id="knowledge.admit-ordered-commit-notice" contributes="assertion:SemanticEventOutcomeCoherence"/> */
   const stop = transport.observeKnowledge(event => {
-    if (event.root === current()?.root) notices.publish(event);
+    const activation = current();
+    if (!activation || activation.root !== event.root || activation.signal.aborted ||
+        !Number.isSafeInteger(event.sequence) || event.sequence <= (observedSequence.get(activation.signal) ?? 0)) return;
+    observedSequence.set(activation.signal, event.sequence);
+    beforeNotice?.(event);
+    notices.publish(event);
   });
   if (lifetime.aborted) stop();
   else lifetime.addEventListener('abort', stop, { once: true });

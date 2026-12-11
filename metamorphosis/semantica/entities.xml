@@ -135,7 +135,29 @@
   <authority id="CabinetKnowledgeAuthority" definition="Owns canonical Cabinet Knowledge records, domain mutation validation, durable revision continuity and publication of committed outcomes." />
   <authority id="LocalIdentityAuthority" definition="Owns declared local Actors, Profile associations and the selected participation interval. Operational grants and Cabinet mutation authority have separate owners." />
   <authority id="InteractionModeAuthority" definition="The input gateway and its scoped publisher binding admit temporary gesture handlers, order active frames and release them at lifetime expiry." />
-  <participant id="ResidentService" definition="A provider Application whose installed runtime generation supplies declared headless capabilities independently of any consumer or Workspace arrangement." />
-  <contract id="ServiceCapabilityAcquisition" definition="A borrow of a declared operation scoped jointly by the provider, the calling Application and any narrower caller lifetime." />
-  <participant id="AgentProposal" definition="A detached requested scholarly change offered by an identified execution for review before entry to Document authority." />
+  <principle id="MinimumNecessaryKnowledge" definition="A participant possesses infrastructure knowledge only as justified by its own responsibilities; shared capability providers conceal unnecessary implementation detail." />
+  <participant id="ResidentService" definition="An independently registered Application that offers capabilities without requiring a presentation and whose residency is independent of consumer acquisitions and Workspace arrangements." />
+  <lifecycle id="ServiceResidency" definition="Host-managed registration, activation, readiness, degraded availability, retirement and shutdown of a resident Service; independent of its consumers and resource leases." />
+  <contract id="ServiceCapabilityAcquisition" definition="Discover and acquire a declared provider capability under an authenticated consumer grant and provider, consumer and any narrower lifetime, without depending on provider identity." />
+  <participant id="GraphGateway" definition="Resident Service negotiating canonical Knowledge access through existing host and Cabinet authorities; may coordinate eligible shared retrieval and derived caches." />
+  <participant id="DocumentGateway" definition="Resident Service negotiating Document acquisition, session reuse and persistence through existing resource and media authorities." />
+  <participant id="IdentificationGateway" definition="Resident Service exposing existing identification, participation and access negotiation; does not replace operational enforcement by resource authorities." />
+  <participant id="AgentsGateway" definition="Resident Service mediating scoped provider-neutral agent execution, capability invocation and structured proposals; residency does not imply continuously running agents." />
+  <contract id="ReadKnowledgeRecords" definition="Provider-independent scoped retrieval of canonical Knowledge identities and descriptive data, including distinguishable availability outcomes." />
+  <state id="KnowledgeReadCache" definition="Discardable derived record projections partitioned by applicable authority, activation, record identity and access eligibility; not authoritative Knowledge." />
+  <operation id="CoalescedKnowledgeRead" definition="Coordination of equivalent eligible retrievals into shared work with independently cancellable and revalidated consumer delivery." />
+  <authority id="DocumentSessionAuthority" definition="Canonical authority of one admitted Document working session for its Blocks, Properties, editing invariants, revisions and history; does not own consumer presentation or route membership." />
+  <state id="SharedDocumentSession" definition="One admitted working session acquired through multiple eligible leases; distinct from each presentation, independent working copy and persistent storage acknowledgement." />
+  <contract id="DocumentPersistenceAccess" definition="Negotiation of existing conditional persistence, conflict and adoption operations on an eligible acquired Document session." />
+  <contract id="DocumentMentionProjection" definition="Demand-scoped incremental projection of authored Entity-reference membership and extents in one Document graph scope; contains no authoritative Knowledge records." />
+  <contract id="ParticipationAccess" definition="Scoped access to existing Actor, Profile, participation and grant negotiation contracts without treating declared identity as authentication." />
+  <contract id="SemanticEventExchange" definition="Scoped publication and observation of meaningful occurrences; neither a command acknowledgement nor an authority grant." />
+  <participant id="AgentProvider" definition="Independently registered provider of declared agent capabilities and scoped execution; provider-specific protocols remain outside core and consuming Applications." />
+  <lifecycle id="AgentExecutionLifetime" definition="Lifetime of one admitted agent task, independent of Gateway residency, bounded by its task, grants, source eligibility and cancellation." />
+  <contract id="AgentTaskInvocation" definition="Provider-independent invocation and cancellation of a scoped agent task with a declared input and result contract." />
+  <contract id="AgentCapabilityAdmission" definition="Admission of structured agent intentions through registered capability schemas, explicit grants and existing authoritative operations." />
+  <state id="AgentAnnotationProposal" definition="A noncanonical suggested annotation with intended source, target, type, extent, provenance and review state; distinct from authored and persisted information." />
+  <operation id="AgentProposalAdmission" definition="Explicit authorised acceptance of a current eligible proposal through the existing Document semantic mutation path." />
+  <contract id="DocumentSemanticAuthoring" definition="Existing authorised Document semantic operation contract, shared by eligible human and agent authoring; owns no presentation or transport policy." />
+  <event id="AgentProposalAvailable" definition="An eligible proposal becomes available for its authorised review context; not an authored mutation." />
 </entities>

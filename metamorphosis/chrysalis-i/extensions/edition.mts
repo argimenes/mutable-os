@@ -152,7 +152,7 @@ export function mountEditionOccurrence(
       ink.request(owner, properties ? [...properties] : []);
     },
   };
-  /* <site id="edition.own-resonance-demand" contributes="assertion:DemandScopedMentionProjection"/> */
+  /* <site id="edition.own-resonance-demand" contributes="assertion:MentionProjectionConsumerIndependence"/> */
   const mentions = createMentionProjection(view);
   view.mentions = mentions;
   let previousPointer: string | undefined;

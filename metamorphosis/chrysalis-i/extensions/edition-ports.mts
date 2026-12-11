@@ -113,6 +113,8 @@ export interface PassageCapture {
   current?(requireFocus?: boolean): boolean;
   /** Text of the source selection at invocation. */
   initial: string;
+  /** Count distinct authored Entity-reference Properties intersecting the captured selection. */
+  entityReferences?(): number;
   /** Original selection interval, absent for a caret. */
   selection?: Passage;
   /** Return literal matches at the captured revision in presentation reading order. */

@@ -128,6 +128,7 @@ export interface ApplicationContext {
   capability(key: string): unknown;
   /** Borrow one ready, declared Service capability independently of focus. Use
    * an optional signal to expire just this acquisition before the Application. */
+  /* <site id="sdk.borrow-resident-capability" declares="concept:ServiceCapabilityAcquisition"/> */
   service(key: string, lifetime?: AbortSignal): unknown;
   /** Request another registered definition. */
   launch(key: string, input?: LaunchInput): Promise<string>;

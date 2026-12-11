@@ -1,0 +1,73 @@
+/** Exercise the independently installed agent Gateway with a controllable local
+ * provider. The adverse provider tries forged choices and late publication.
+ * Glossary. [Agent execution](../../../ontology/glossary.md#concept-agent-execution) is a single bounded interaction.
+ */
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { setImmediate as nextTurn } from 'node:timers/promises';
+import { createApplicationHost } from '@metamorphosis/chrysalis-i1/desktop';
+import { createAgentsGateway, agentExecution } from '@metamorphosis/chrysalis-i1/desktop/agent-execution';
+import { cabinetKnowledgeTarget } from '@metamorphosis/chrysalis-i1/knowledge/identity';
+
+test('agent execution only reads eligible choices and rejects late or ungranted proposals', async () => {
+  const cabinet = 'b6850bc3-715c-4317-a0be-3da0cd37c024';
+  const id = '671ee7e7-ae1b-4a5a-9591-b40203d5108f';
+  const pending = [];
+  const host = createApplicationHost();
+  let searches = 0;
+  const knowledge = {
+    async search(kind, query, signal) {
+      searches++;
+      assert.deepEqual([kind, query], ['entities', { term:'Florence', limit:8 }]);
+      signal.throwIfAborted();
+      return { rows:[{ id, name:'Florence', target:cabinetKnowledgeTarget(cabinet,'entities',id) }] };
+    },
+  };
+  const withdraw = host.register(createAgentsGateway([{
+    id: 'fixture',
+    name: 'Local fixture',
+    async execute(port) {
+      assert.deepEqual(Object.keys(port).sort(), ['existingEntityReferences','searchEntities','signal','text']);
+      assert.equal(Object.isFrozen(port), true);
+      assert.equal(port.text, 'Florence');
+      const evidence = await port.searchEntities('Florence');
+      assert.deepEqual(evidence, [{ choice:0, name:'Florence' }]);
+      return new Promise(resolve => pending.push({ port, resolve }));
+    },
+  }], () => knowledge));
+  let context;
+  host.register({key:'reviewer', title:'Reviewer', start(ctx) { context = ctx; return {}; }});
+  await host.startServices();
+  await host.launch('reviewer');
+  const agent = context.service(agentExecution);
+  const request = {
+    provider:'fixture', passage:{ text:'Florence', existingEntityReferences:0 },
+    signal: new AbortController().signal,
+  };
+  await assert.rejects(agent.run({ ...request, provider:'ambient' }), /Unknown agent provider/);
+  const first = agent.run(request);
+  await nextTurn();
+  await pending[0].port.searchEntities('Florence');
+  await pending[0].port.searchEntities('Florence');
+  await assert.rejects(pending[0].port.searchEntities('Florence'), /exceeds this execution grant/);
+  const second = agent.run(request);
+  await nextTurn();
+  assert.equal(pending[0].port.signal.aborted, true);
+  pending[0].resolve({ choice:0, explanation:'late' });
+  await assert.rejects(first, { name:'AbortError' });
+  pending[1].resolve({ choice:1, explanation:'forged' });
+  await assert.rejects(second, /Invalid agent proposal/);
+
+  const third = agent.run(request);
+  await nextTurn();
+  pending[2].resolve({ choice:0, explanation:'Exact label' });
+  const proposal = await third;
+  assert.equal(proposal.origin.id, 'fixture');
+  assert.equal(proposal.record.id, id);
+  assert.equal(proposal.execution.length, 36);
+  assert.equal(searches, 5);
+  await assert.rejects(pending[2].port.searchEntities('Florence'), { name:'AbortError' });
+  await withdraw();
+  await assert.rejects(agent.run(request), reason => reason === 'withdraw');
+  await host.shutdown();
+});

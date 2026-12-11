@@ -18,7 +18,7 @@ export function createIdentificationGateway(transport, themes, palette, allowWri
     resident: { provides: [localIdentification, writeParticipation] },
     async start(context) {
       const profile = await connectProfileControls(transport, themes, palette, context.signal);
-      /* <site id="service.borrow-local-participation" contributes="assertion:GatewayAuthoritySeparation assertion:ParticipationLifetimeContinuity"/> */
+      /* <site id="service.borrow-local-participation" contributes="assertion:GatewayResponsibilityEconomy assertion:GatewayParticipationAuthority assertion:ParticipationLifetimeContinuity"/> */
       function consultIdentification({ signal }) {
         return Object.freeze({
           declaredActor() {

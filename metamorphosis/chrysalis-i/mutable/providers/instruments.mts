@@ -21,7 +21,7 @@ import type { KnowledgeReader, KnowledgeService, CardexCapabilities } from '../k
 export type * from '../knowledge-contracts.mts';
 
 /** Mount a right-aligned panel in CSS pixels. Restored placement belongs to the host. */
-function instrumentPanel(context: ApplicationContext, width = 375, top = 44) {
+export function instrumentPanel(context: ApplicationContext, width = 375, top = 44) {
   const fitted = Math.min(width, innerWidth - 20);
   const { body } = context.window({
     x: Math.max(12, innerWidth - fitted - 18),

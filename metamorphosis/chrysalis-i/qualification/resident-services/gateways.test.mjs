@@ -130,6 +130,14 @@ test('commits invalidate matching work and reactivation never joins an older sco
   assert.equal((await unaffected).get('two').name, 'unaffected');
   assert.equal((await anotherRole).get('two').name, 'other role');
 
+  const nextRead = reader.resolve(['one']);
+  await nextTurn();
+  graph.publish({ kind: 'entities', id: 'one', sequence: 1 });
+  graph.publish({ kind: 'entities', id: 'one', sequence: 0 });
+  assert.equal(graph.pending[4].signal.aborted, false);
+  graph.pending[4].finish('current');
+  assert.equal((await nextRead).get('one').name, 'current');
+
   const old = reader.resolve(['one']);
   await nextTurn();
   graph.switchCabinet();
@@ -137,10 +145,36 @@ test('commits invalidate matching work and reactivation never joins an older sco
   const fresh = newReader.resolve(['one']);
   await assert.rejects(old, { name: 'AbortError' });
   await nextTurn();
-  assert.notEqual(graph.pending[4].body.ticket, graph.pending[5].body.ticket);
-  graph.pending[4].finish('prior activation');
-  graph.pending[5].finish('fresh activation');
+  assert.notEqual(graph.pending[5].body.ticket, graph.pending[6].body.ticket);
+  graph.pending[5].finish('prior activation');
+  graph.pending[6].finish('fresh activation');
   assert.equal((await fresh).get('one').name, 'fresh activation');
+  await host.shutdown();
+});
+
+test('committed events ignore a failing subscriber, withdrawal and duplicate delivery', async t => {
+  const report = t.mock.method(console, 'error', () => {});
+  const host = createApplicationHost();
+  const graph = createGraphFixture(host);
+  const createConsumer = registerConsumer(host);
+  await host.startServices();
+  const first = await createConsumer();
+  const second = await createConsumer();
+  const stopped = await createConsumer();
+  const changes = [];
+  first.service(graphRead).observe(() => { throw Error('Individual observer failed'); });
+  second.service(graphRead).observe(event => changes.push(event.id));
+  stopped.service(graphRead).observe(() => assert.fail('Retired subscriber received an event'));
+  await nextTurn();
+  await stopped.close();
+  graph.publish({ kind: 'entities', id: 'first', sequence: 3 });
+  await nextTurn();
+  graph.publish({ kind: 'entities', id: 'first', sequence: 3 });
+  graph.publish({ kind: 'entities', id: 'older', sequence: 2 });
+  graph.publish({ kind: 'entities', id: 'second', sequence: 4 });
+  await nextTurn();
+  assert.deepEqual(changes, ['first', 'second']);
+  assert.equal(report.mock.callCount(), 1);
   await host.shutdown();
 });
 
@@ -164,7 +198,7 @@ test('native Document leases share authored work without Graph or Identity and k
   const cabinet = await resources.prepare('fixture', 'open');
   resources.use(cabinet);
   const withdraw = host.register(createDocumentGateway(resources.participants));
-  host.register({
+  const removeFailedGraph = host.register({
     key: 'unavailable/graph@1',
     title: 'Unavailable Knowledge',
     resident: { provides: [graphRead] },
@@ -182,11 +216,27 @@ test('native Document leases share authored work without Graph or Identity and k
   await assert.rejects(acquire(left, second), /different Application/);
   const a = await acquire(left, first);
   const b = await acquire(right, second);
+  const independent = await createConsumer();
+  const copy = await requireDocumentGateway(independent).acquire({
+    grant: independent.grant,
+    request: { seed: { name: 'Detached', key: 'letter.ink', text: 'original' } },
+    present,
+  });
   assert.equal(a.lease.epoch, b.lease.epoch);
   assert.notEqual(a.lease, b.lease);
   const editor = a.lease.editor(a.lease.first);
   editor.dispatch({ kind: 'replace', start: 0, end: 0, text: 'pending ' }, editor.revision);
   assert.equal(b.lease.dirty, true);
+  assert.notEqual(b.lease.epoch, copy.lease.epoch);
+  assert.equal(copy.lease.editor(copy.lease.first).read(), 'original');
+  await removeFailedGraph();
+  const graph = createGraphFixture(host);
+  await host.startServices();
+  const pending = second.service(graphRead).resolve(['one']);
+  await nextTurn();
+  await graph.withdraw();
+  await assert.rejects(pending, reason => reason === 'withdraw');
+  graph.pending[0].finish('obsolete');
   assert.equal(left.wouldDiscard(a, new Set([first.id])), false);
   assert.equal(left.wouldDiscard(a, new Set([first.id, second.id])), true);
   await assert.rejects(left.save(b), /unavailable to this borrower/);

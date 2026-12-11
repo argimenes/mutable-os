@@ -1166,37 +1166,104 @@
       Knowledge integrity checking.
     </ensures>
   </assertion>
-  <assertion id="ResidentServiceAcquisition" bearer="concept:ResidentService concept:ApplicationHost" concerns="concept:ApplicationSovereignty" modality="requirement" origin="revisions/resident-services.xml#ResidentServiceAcquisition">
-    <scope>Registered headless Applications and their declared service capabilities.</scope>
-    <when>A runtime starts, a participant borrows a capability, or a provider retires.</when>
-    <ensures>Install ready providers in dependency order without requiring a presentation. Refuse missing or cyclic startup dependencies.</ensures>
-    <ensures>A replacement definition serving the same declared capability can satisfy a new acquisition.</ensures>
-    <ensures>Scope a borrow to its consumer and its provider. Consumer retirement or Workspace switch does not retire a runtime Service. Full shutdown releases dependants first.</ensures>
+  <assertion id="ResidentServiceRegistration" concerns="concept:ExtensionFirstConstruction concept:EarnedGenerality concept:ApplicationSovereignty" bearer="concept:ApplicationHost concept:ResidentService" modality="requirement" origin="revisions/resident-gateways-symbiosis-i.xml#ResidentServiceRegistration">
+    <scope>Registration and activation of resident capability providers.</scope>
+    <when>A Service definition is registered and selected for activation.</when>
+    <ensures>The host activates it through generic Application machinery without manufacturing a Window.</ensures>
+    <ensures>Residence, presentation, startup policy and instance multiplicity are independent characteristics.</ensures>
+    <ensures>Required dependencies are admitted coherently; cycles or failed dependencies receive explicit outcomes.</ensures>
+    <ensures>Core code contains no Gateway-specific identities, graph, media, authentication or agent policy. An independently registered conforming replacement can serve the same consumer contract.</ensures>
   </assertion>
-  <assertion id="GatewayAuthoritySeparation" bearer="concept:ServiceCapabilityAcquisition concept:CabinetKnowledgeAuthority" concerns="concept:ResourceOwnership" modality="requirement" origin="revisions/resident-services.xml#GatewayAuthoritySeparation">
-    <scope>Graph, Document and Identification gateway participation.</scope>
-    <when>An operation, read or notification crosses a gateway.</when>
-    <ensures>Commands and queries use explicit scoped operations. Notifications announce established outcomes, preserve useful ordering and isolate subscribers.</ensures>
-    <ensures>An independently admitted Document lease owns editing lifetime and persists without Graph or Identity access. Save remains explicit and conditional.</ensures>
-    <ensures>Use existing write authority, audit and receipt boundaries. An eligible retry recovers attribution from the admitted operation.</ensures>
+  <assertion id="ResidentServiceConsumerIndependence" concerns="concept:ApplicationSovereignty concept:ResourceOwnership" bearer="concept:ApplicationHost concept:ResidentService concept:ServiceCapabilityAcquisition" modality="requirement" origin="revisions/resident-gateways-symbiosis-i.xml#ResidentServiceConsumerIndependence">
+    <scope>Service residency and independent consumer acquisitions.</scope>
+    <when>A consumer closes, cancels an acquisition or loses its grant.</when>
+    <ensures>Retire only the affected acquisition and dependent delivery; preserve the resident Service and other eligible consumers.</ensures>
+    <ensures>Service shutdown or retirement withdraws its own capabilities and releases associated resources without invalidating unrelated Services.</ensures>
+    <ensures>Residence does not imply perpetual resource, cache or permission retention.</ensures>
+    <ensures>Workspace retirement preserves runtime residents. Accepted runtime shutdown retires dependants before providers and prevents a late starter from reviving a retired boot pass.</ensures>
   </assertion>
-  <assertion id="EligibleSharedKnowledgeWork" bearer="concept:ResidentService concept:CabinetKnowledgeAuthority" concerns="concept:ComputationalCoherence concept:CabinetKnowledgeAuthority" modality="requirement" origin="revisions/resident-services.xml#EligibleSharedKnowledgeWork">
-    <scope>Concurrent equivalent reads of Cabinet Knowledge.</scope>
-    <when>Multiple eligible borrowers request the same record or an established write invalidates an in-flight read.</when>
-    <ensures>Share eligible requests within one activation, capability scope and exact identity query.</ensures>
-    <ensures>Release demand independently. Invalidation, withdrawal or the final release prevent stale result delivery.</ensures>
+  <assertion id="GatewayResponsibilityEconomy" concerns="concept:MinimumNecessaryKnowledge concept:SemanticCohesion concept:ResourceOwnership" bearer="concept:GraphGateway concept:DocumentGateway concept:IdentificationGateway concept:AgentsGateway" modality="requirement" origin="revisions/resident-gateways-symbiosis-i.xml#GatewayResponsibilityEconomy">
+    <scope>Infrastructure responsibility placement in registered Gateways.</scope>
+    <when>A consumer acquires a domain capability or a Gateway implementation is replaced.</when>
+    <ensures>Consumers depend on declared contracts rather than concrete provider instances, storage technology or transport details.</ensures>
+    <ensures>Migrate existing machinery rather than duplicate it. Domain-specific policy remains with extensions and established authorities.</ensures>
+    <ensures>A Gateway negotiates access; it does not acquire ownership of the canonical resources, route membership or presentation state merely by mediating access.</ensures>
   </assertion>
-  <assertion id="DemandScopedMentionProjection" bearer="concept:OccurrencePresentation concept:LocalEntityReferences" concerns="concept:ComputationalCoherence concept:DocumentIdentity" modality="requirement" origin="revisions/resident-services.xml#DemandScopedMentionProjection">
-    <scope>Derived Entity-reference membership at an edition source.</scope>
-    <when>Ink, LER or an explicit summary inspection needs Entity-reference membership.</when>
-    <ensures>Pin the applicable semantic scope. Count legacy and qualified representations of the same local Entity together.</ensures>
-    <ensures>Maintain membership incrementally while a consumer needs it. A Text Block offset rebase and a pointer gesture need no inventory scan. Release the projection when demand ends.</ensures>
+  <assertion id="SemanticEventOutcomeCoherence" concerns="concept:CommittedOutcomeIntegrity concept:ComputationalCoherence concept:LifetimeScopedObservation" bearer="concept:SemanticEventExchange concept:GraphGateway concept:DocumentGateway concept:IdentificationGateway" modality="requirement" origin="revisions/resident-gateways-symbiosis-i.xml#SemanticEventOutcomeCoherence">
+    <scope>Domain events and operational requests.</scope>
+    <when>An eligible participant invokes a capability or an authoritative outcome becomes established.</when>
+    <ensures>Commands and queries retain explicit outcomes through scoped capability invocation; event delivery does not substitute for acknowledgement, authorisation or lifetime enforcement.</ensures>
+    <ensures>Publish outcome events only for established outcomes, scoped to the applicable identity and authority. Retries, duplicate or delayed notifications must not create duplicate mutations or overwrite a newer observation.</ensures>
+    <ensures>A failing or retired subscriber cannot change an established outcome. UI subscribers may schedule reactions through existing FrameCoordinator contracts. High-frequency streams use appropriate scoped paths.</ensures>
   </assertion>
-  <assertion id="ScopedAgentProposal" bearer="concept:AgentProposal concept:ResidentService" concerns="concept:ApplicationSovereignty concept:ParticipationSession" modality="requirement" origin="revisions/resident-services.xml#ScopedAgentProposal">
-    <scope>Human review of one execution-bound structured agent proposal.</scope>
-    <when>An agent provider runs, submits, cancels or offers a proposal to the authoring authority.</when>
-    <ensures>Expose only the capabilities explicitly granted for the execution. Keep ordinary typing independent of agent activity.</ensures>
-    <ensures>Proposed, authored and persisted states are distinct. A stale, rejected or late proposal installs no annotation.</ensures>
-    <ensures>Accepted proposals use the ordinary Document authoring operation and preserve the distinction between provider origin, approval and installation.</ensures>
+  <assertion id="GatewayKnowledgeReadCoalescence" concerns="concept:ComputationalCoherence concept:ResourceOwnership" bearer="concept:GraphGateway concept:CoalescedKnowledgeRead" modality="requirement" origin="revisions/resident-gateways-symbiosis-i.xml#GatewayKnowledgeReadCoalescence">
+    <scope>Overlapping eligible requests for canonical Knowledge records.</scope>
+    <when>Multiple consumers request equivalent records during overlapping acquisition intervals.</when>
+    <ensures>Share physical work only where the authority, activation and effective access scope permit. Bound physical batches and preserve correct per-consumer results.</ensures>
+    <ensures>Cancellation or retirement of one consumer cannot cancel work required by another eligible consumer; suppress delivery to the retired consumer. When the final consumer withdraws, cancel or retire unnecessary work where supported.</ensures>
+    <ensures>Revalidate each acquisition before delivery, including cache hits and late responses.</ensures>
+  </assertion>
+  <assertion id="GatewayKnowledgeCacheCoherence" concerns="concept:CommittedOutcomeIntegrity concept:ResourceOwnership concept:ComputationalCoherence" bearer="concept:GraphGateway concept:KnowledgeReadCache" modality="requirement" origin="revisions/resident-gateways-symbiosis-i.xml#GatewayKnowledgeCacheCoherence">
+    <scope>Discardable Knowledge cache and observed canonical mutations.</scope>
+    <when>A record is resolved, changed, retired, restored, or its scope is withdrawn.</when>
+    <ensures>Separate complete qualified identities, activation generations, record families and effective access eligibility. Never use cached records to bypass a revoked grant.</ensures>
+    <ensures>Invalidate or refresh affected cached projections on established relevant outcomes; reject superseded fills and do not let an older read overwrite newer known information.</ensures>
+    <ensures>Distinguish missing, retired, unavailable and pending results. Do not promise coherence with unobserved external writes; retain bounded cache lifetime and explicit refresh or re-acquisition policy.</ensures>
+  </assertion>
+  <assertion id="DocumentGatewaySharedAcquisition" concerns="concept:ResourceOwnership concept:ApplicationSovereignty concept:DocumentIdentity" bearer="concept:DocumentGateway concept:DocumentSessionAuthority" modality="requirement" origin="revisions/resident-gateways-symbiosis-i.xml#DocumentGatewaySharedAcquisition">
+    <scope>Eligible acquisition and release of Document working sessions.</scope>
+    <when>Two Applications explicitly acquire the same shareable session, or one requests an independent working copy.</when>
+    <ensures>Reuse the intended admitted session only where identity, working-copy policy and grant permit. Independent copies and distinct Documents remain distinct.</ensures>
+    <ensures>Keep consumer leases, route membership and occurrence presentation independent; closing one consumer does not retire another eligible lease.</ensures>
+    <ensures>Apply existing dirty-last-owner policy. Unpersisted indispensable state cannot be silently evicted; conditional Save, protected-source and explicit Adoption remain authoritative.</ensures>
+  </assertion>
+  <assertion id="GatewayDocumentReferentialAutonomy" concerns="concept:DocumentIdentity concept:ResourceOwnership" bearer="concept:DocumentGateway concept:DocumentSessionAuthority concept:GraphGateway" modality="requirement" origin="revisions/resident-gateways-symbiosis-i.xml#GatewayDocumentReferentialAutonomy">
+    <scope>Ordinary supported Document access and editing without Knowledge.</scope>
+    <when>Graph Gateway or its backend is unavailable, or a referenced Entity is missing or retired.</when>
+    <ensures>Ordinary authorised open, edit, Undo, Redo, render and Save succeed independently of Knowledge availability. Preserve authored reference values and extents except through an authorised Document mutation.</ensures>
+    <ensures>Derived diagnostics distinguish unavailable from missing and create no Document revision, dirty state or history.</ensures>
+    <ensures>No new external authentication or graph lookup prerequisite is imposed on already eligible ordinary offline Document operations.</ensures>
+  </assertion>
+  <assertion id="MentionProjectionConsumerIndependence" concerns="concept:SemanticCohesion concept:ComputationalCoherence concept:DocumentIdentity" bearer="concept:DocumentSessionAuthority concept:DocumentMentionProjection" modality="requirement" origin="revisions/resident-gateways-symbiosis-i.xml#MentionProjectionConsumerIndependence">
+    <scope>Document-local Entity-reference membership and its presentation consumers.</scope>
+    <when>Ink resonance, LER or CARDex requires reference membership, or a consumer withdraws.</when>
+    <ensures>Use one consistent semantic identity policy for equivalent scalar and qualified local references in an established graph scope; preserve genuinely different authorities.</ensures>
+    <ensures>Maintain a demand-scoped incremental projection; Ink resonance does not depend on LER being mounted. Routine pointer interaction must not require a complete reference-header scan while the projection is active.</ensures>
+    <ensures>Unrelated typing does not cause Knowledge I/O or unrelated membership rebuilds. Release unused projection subscriptions without retiring the Document.</ensures>
+  </assertion>
+  <assertion id="GatewayParticipationAuthority" concerns="concept:ActorIdentity concept:ApplicationGrant concept:ParticipationSession" bearer="concept:IdentificationGateway concept:LocalIdentityAuthority concept:ApplicationHost" modality="requirement" origin="revisions/resident-gateways-symbiosis-i.xml#GatewayParticipationAuthority">
+    <scope>Participation, authentication and operational authority negotiation.</scope>
+    <when>A participant declares an Actor, selects a Profile, acquires or invokes a capability.</when>
+    <ensures>Identification, authentication, authorisation and attribution remain distinct; local Actor declaration does not confer verified identity or elevate permissions.</ensures>
+    <ensures>Executing resource authority checks the applicable grant independently of a Gateway or event claim.</ensures>
+    <ensures>Capture original participant at admission; retirement before commitment refuses ineligible work, and acknowledged or recoverable committed outcomes retain original attribution.</ensures>
+  </assertion>
+  <assertion id="AgentCapabilityConfinement" concerns="concept:ApplicationSovereignty concept:ExtensionFirstConstruction concept:ResourceOwnership" bearer="concept:AgentsGateway concept:AgentCapabilityAdmission" modality="requirement" origin="revisions/resident-gateways-symbiosis-i.xml#AgentCapabilityConfinement">
+    <scope>Scoped agent tasks and registered agent-consumable operations.</scope>
+    <when>An agent requests access, transmits content or submits a structured intention.</when>
+    <ensures>Expose only capabilities permitted by the explicit agent grant, registered schema, source identity and task scope. No ambient Cabinet, filesystem, credential, arbitrary code or DOM authority.</ensures>
+    <ensures>External content transmission requires explicit authorisation. Direct invocation and forged messages cannot bypass the executing authority.</ensures>
+    <ensures>Use existing authoring and Knowledge contracts. New registered semantic extensions can offer schema-described intentions without Gateway-specific type branches.</ensures>
+  </assertion>
+  <assertion id="AgentTaskLifetimeIndependence" concerns="concept:ComputationalCoherence concept:ApplicationSovereignty" bearer="concept:AgentsGateway concept:AgentExecutionLifetime" modality="requirement" origin="revisions/resident-gateways-symbiosis-i.xml#AgentTaskLifetimeIndependence">
+    <scope>Execution lifetime, streaming and cancellation of agent tasks.</scope>
+    <when>A task completes, is cancelled, loses access or its source is retired.</when>
+    <ensures>Retire task-scoped grants, streams and observation; reject late delivery and unadmitted mutations. Do not imply rollback of already committed outcomes.</ensures>
+    <ensures>The Gateway remains resident independently of task execution; ordinary typing does not wait for agents or incur agent requests.</ensures>
+    <ensures>Separate high-frequency task streams from meaningful scoped lifecycle notifications.</ensures>
+  </assertion>
+  <assertion id="AgentProposalCanonicalIndependence" concerns="concept:DocumentIdentity concept:ResourceOwnership concept:ContributionProvenance" bearer="concept:AgentsGateway concept:AgentAnnotationProposal concept:DocumentSessionAuthority" modality="requirement" origin="revisions/resident-gateways-symbiosis-i.xml#AgentProposalCanonicalIndependence">
+    <scope>Unadmitted agent proposals rendered or reviewed in ordinary Ink.</scope>
+    <when>An eligible agent proposes or withdraws an annotation, or a researcher rejects it.</when>
+    <ensures>Preserve canonical content, revision, history, dirty state and saved bytes while the suggestion remains unadmitted.</ensures>
+    <ensures>Present suggestions distinctly from authored Properties. Do not represent an agent assertion as verified evidence.</ensures>
+    <ensures>Retain proposal source, intended identity, extent, agent origin and evidence metadata within the permitted proposal scope.</ensures>
+  </assertion>
+  <assertion id="AgentProposalFaithfulAdmission" concerns="concept:DocumentIdentity concept:ActorIdentity concept:ContributionProvenance" bearer="concept:AgentProposalAdmission concept:DocumentSessionAuthority concept:AgentCapabilityAdmission" modality="requirement" origin="revisions/resident-gateways-symbiosis-i.xml#AgentProposalFaithfulAdmission">
+    <scope>Admission of a proposal to authored Document information.</scope>
+    <when>An authorised reviewer explicitly accepts a current proposal, or future policy grants an agent direct authorship.</when>
+    <ensures>Revalidate source Document, revision or trustworthy tracked extent, quoted passage, annotation schema and exact selected target; refuse stale, superseded, misanchored or unauthorised intent.</ensures>
+    <ensures>Invoke the existing semantic mutation authority once with the intended type, value and extent. Accepted annotations behave as ordinary authored Properties with Undo/Redo and conditional Save.</ensures>
+    <ensures>Distinguish proposed, authored and persisted state; distinguish originating agent from approving human and committing authority. If attribution support is incomplete, disclose the gap and do not fabricate persisted provenance.</ensures>
   </assertion>
 </assertions>

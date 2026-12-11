@@ -588,59 +588,149 @@
       The new mention joins the same semantic group.
     </ensures>
   </scenario>
-  <scenario id="Service.Startup" exercises="assertion:ResidentServiceAcquisition" boundary="lifetime" origin="revisions/resident-services.xml#Service.Startup">
-    <given>Services and ordinary Applications are independently registered.</given>
-    <when>Boot with a declared dependency and a cyclic or failed provider.</when>
-    <ensures>Start healthy services headlessly in dependency order. Refuse a cycle and isolate startup failures.</ensures>
+  <scenario id="Service.BootHeadless" exercises="assertion:ResidentServiceRegistration assertion:HeadlessNoManufacturedWindow" boundary="lifetime" origin="revisions/resident-gateways-symbiosis-i.xml#Service.BootHeadless">
+    <given>A registered boot-activated Service with no presentation and a dependent Application.</given>
+    <when>Start the host and acquire its declared capability.</when>
+    <ensures>The provider becomes ready without a Window. Acquisition succeeds through generic SDK machinery.</ensures>
   </scenario>
-  <scenario id="Service.ReplacementAndIndependence" exercises="assertion:ResidentServiceAcquisition" boundary="lifetime" origin="revisions/resident-services.xml#Service.ReplacementAndIndependence">
-    <given>A live consumer has acquired a resident capability.</given>
-    <when>Close a consumer, switch Workspace, then withdraw and replace the resident definition.</when>
-    <ensures>Keep the service through the consumer and Workspace transitions. Retire old borrows and resolve new acquisitions through the replacement.</ensures>
+  <scenario id="Service.DependencyFailure" exercises="assertion:ResidentServiceRegistration assertion:ResidentServiceConsumerIndependence" boundary="lifetime" origin="revisions/resident-gateways-symbiosis-i.xml#Service.DependencyFailure">
+    <given>An unrelated healthy Service, a failed dependency and a pair of mutually dependent definitions.</given>
+    <when>Activate the registered Services.</when>
+    <ensures>Report failure and cycle without deadlock or falsely advertising readiness; the unrelated Service remains usable.</ensures>
   </scenario>
-  <scenario id="Gateway.DocumentWithoutKnowledge" exercises="assertion:GatewayAuthoritySeparation" boundary="authority" origin="revisions/resident-services.xml#Gateway.DocumentWithoutKnowledge">
-    <given>Two participants and a failing Graph provider.</given>
-    <when>Acquire the same saved Document, edit and save, then close one participant.</when>
-    <ensures>Share the Document under its existing lease and conditional Save rules. Preserve independent presentation and survivor state.</ensures>
+  <scenario id="Service.ReplaceProvider" exercises="assertion:ResidentServiceRegistration assertion:GatewayResponsibilityEconomy assertion:SDKFirstConstruction" boundary="authority" origin="revisions/resident-gateways-symbiosis-i.xml#Service.ReplaceProvider">
+    <given>Two independently registered providers satisfying one contract, and an unchanged consuming Application.</given>
+    <when>Select each provider through composition and exercise the same contract.</when>
+    <ensures>Both providers qualify without editing core or consumer code; no concrete Gateway dependency is introduced.</ensures>
   </scenario>
-  <scenario id="Gateway.CommittedEvents" exercises="assertion:GatewayAuthoritySeparation" boundary="coherence" origin="revisions/resident-services.xml#Gateway.CommittedEvents">
-    <given>A successful Knowledge write and independent observers, including a failing observer.</given>
-    <when>Install the canonical commit and deliver its notice.</when>
-    <ensures>Do not change the mutation result. Eligible observers see the established change.</ensures>
+  <scenario id="Service.IndependentConsumerRetirement" exercises="assertion:ResidentServiceConsumerIndependence" boundary="lifetime" origin="revisions/resident-gateways-symbiosis-i.xml#Service.IndependentConsumerRetirement">
+    <given>Two eligible consumers have acquisitions from a resident Service and requests are pending.</given>
+    <when>Close the first consumer before delivery.</when>
+    <ensures>Its acquisition retires and late delivery is refused. The second consumer and resident Service remain eligible.</ensures>
   </scenario>
-  <scenario id="Gateway.ParticipationAtCommit" exercises="assertion:GatewayAuthoritySeparation" boundary="authority" origin="revisions/resident-services.xml#Gateway.ParticipationAtCommit">
-    <given>A pending attributed write and a changed Profile.</given>
-    <when>Validate the write and recover an equivalent retry.</when>
-    <ensures>The executing authority refuses a substituted origin and a committed receipt recovers the original attribution.</ensures>
+  <scenario id="Service.RetirementIsolation" exercises="assertion:ResidentServiceConsumerIndependence assertion:GatewayDocumentReferentialAutonomy" boundary="lifetime" origin="revisions/resident-gateways-symbiosis-i.xml#Service.RetirementIsolation">
+    <given>Resident Graph and Document Gateways with live scoped acquisitions.</given>
+    <when>Retire the Graph Gateway and then shut down the runtime.</when>
+    <ensures>Withdraw graph capabilities and release their resources; eligible Document operations remain possible before runtime shutdown. Release remaining resources on orderly shutdown.</ensures>
   </scenario>
-  <scenario id="Graph.SharedReadCancellation" exercises="assertion:EligibleSharedKnowledgeWork" boundary="lifetime" origin="revisions/resident-services.xml#Graph.SharedReadCancellation">
-    <given>Two consumers request the same exact record in one Cabinet activation.</given>
-    <when>One withdraws before the result, or both withdraw.</when>
-    <ensures>Use one underlying read and preserve the surviving demand. Cancel obsolete work after the last release.</ensures>
+  <scenario id="Service.WorkspaceAndRuntimeShutdown" exercises="assertion:ResidentServiceConsumerIndependence assertion:ResidentServiceRegistration" boundary="lifetime" origin="revisions/resident-gateways-symbiosis-i.xml#Service.WorkspaceAndRuntimeShutdown">
+    <given>A consumer can acquire a resident capability in the active Workspace, and another Service can delay startup.</given>
+    <when>Retire the Workspace and reacquire; then shut down with resident dependencies or an unfinished boot.</when>
+    <ensures>Only Workspace participants retire during the switch. Runtime shutdown orders dependencies and a retired boot cannot install late providers.</ensures>
   </scenario>
-  <scenario id="Graph.InvalidationAndIsolation" exercises="assertion:EligibleSharedKnowledgeWork" boundary="coherence" origin="revisions/resident-services.xml#Graph.InvalidationAndIsolation">
-    <given>A read is outstanding and a target commits or the Cabinet activation changes.</given>
-    <when>Resolve the old read and read again.</when>
-    <ensures>Refuse or replace the obsolete result, preserve unrelated work, and deliver only within the current acquisition.</ensures>
+  <scenario id="Gateway.EventsAcknowledgedOutcome" exercises="assertion:SemanticEventOutcomeCoherence assertion:KnowledgeWriteOutcome" boundary="persistence" origin="revisions/resident-gateways-symbiosis-i.xml#Gateway.EventsAcknowledgedOutcome">
+    <given>An eligible Entity mutation and an observer; a second mutation fails before commitment, and one acknowledgement is uncertain.</given>
+    <when>Execute the operations and recover the uncertain operation through its existing receipt path.</when>
+    <ensures>Only established outcomes are reported as committed. Recovery does not duplicate the mutation or misattribute it.</ensures>
   </scenario>
-  <scenario id="Edition.SemanticSummary" exercises="assertion:DemandScopedMentionProjection" boundary="identity" origin="revisions/resident-services.xml#Edition.SemanticSummary">
-    <given>A scoped edition contains scalar and qualified references to one Entity.</given>
-    <when>Inspect its Document summary and LER.</when>
-    <ensures>Group and count by referent while preserving the authored values.</ensures>
+  <scenario id="Gateway.EventSubscriberIsolation" exercises="assertion:SemanticEventOutcomeCoherence" boundary="coherence" origin="revisions/resident-gateways-symbiosis-i.xml#Gateway.EventSubscriberIsolation">
+    <given>Two eligible subscribers, one throwing on notification, plus a retired subscriber.</given>
+    <when>Publish a confirmed semantic change and deliver a duplicate or older notification.</when>
+    <ensures>The healthy subscriber can reconcile current state; retired delivery is refused; the commit remains true, and the observation cannot regress or cause a second mutation.</ensures>
   </scenario>
-  <scenario id="Edition.IndependentResonance" exercises="assertion:DemandScopedMentionProjection" boundary="coherence" origin="revisions/resident-services.xml#Edition.IndependentResonance">
-    <given>Ink and LER both use resonance or membership.</given>
-    <when>Close LER, change actual membership and move the pointer across text.</when>
-    <ensures>Ink retains an eligible incremental projection. Pointer movement and plain rebases do not repeat a header census.</ensures>
+  <scenario id="Graph.SharedEligibleRead" exercises="assertion:GatewayKnowledgeReadCoalescence" boundary="coherence" origin="revisions/resident-gateways-symbiosis-i.xml#Graph.SharedEligibleRead">
+    <given>Two independently eligible consumers request overlapping qualified identities from the same scope; instrumentation counts physical reads.</given>
+    <when>Resolve both concurrently.</when>
+    <ensures>Equivalent eligible work is coalesced, batches remain bounded, and each result matches its requested identities. Distinct scopes do not share ineligible work.</ensures>
   </scenario>
-  <scenario id="Agent.ExecutionCapability" exercises="assertion:ScopedAgentProposal" boundary="authority" origin="revisions/resident-services.xml#Agent.ExecutionCapability">
-    <given>A provider receives a scoped passage and record reader.</given>
-    <when>Request an operation outside that execution and retire the run.</when>
-    <ensures>Withhold ambient access and refuse late publication.</ensures>
+  <scenario id="Graph.CancelOneWaiter" exercises="assertion:GatewayKnowledgeReadCoalescence assertion:ResidentServiceConsumerIndependence" boundary="lifetime" origin="revisions/resident-gateways-symbiosis-i.xml#Graph.CancelOneWaiter">
+    <given>Two consumers await one deliberately delayed physical request.</given>
+    <when>Retire the first before acknowledgement, then repeat with both retired.</when>
+    <ensures>Only the live consumer receives a result; the first retirement does not abort the second. With no remaining interest, retire delivery and cancel unnecessary work where supported.</ensures>
   </scenario>
-  <scenario id="Agent.ProposalReview" exercises="assertion:ScopedAgentProposal" boundary="coherence" origin="revisions/resident-services.xml#Agent.ProposalReview">
-    <given>A structured proposal targets a captured passage.</given>
-    <when>Reject, accept, or change the passage before accepting.</when>
-    <ensures>Reject and stale confirmation install nothing. Acceptance dispatches the existing authoring command. Undo, Redo and manual Save retain their roles. Keep agent origin separate from reviewer and durable attribution.</ensures>
+  <scenario id="Graph.CacheScopeIsolation" exercises="assertion:GatewayKnowledgeCacheCoherence assertion:ContinuousKnowledgeCapabilityEligibility" boundary="authority" origin="revisions/resident-gateways-symbiosis-i.xml#Graph.CacheScopeIsolation">
+    <given>A warm cache for Cabinet A; Cabinet B has an equal GUID. A reader grant in A is retired and later replaced.</given>
+    <when>Attempt reads through the expired acquisition and through B.</when>
+    <ensures>The expired reader cannot consume cached data. B never receives A data. Re-activation does not revive the old grant.</ensures>
+  </scenario>
+  <scenario id="Graph.CacheFillAfterMutation" exercises="assertion:GatewayKnowledgeCacheCoherence assertion:SemanticEventOutcomeCoherence" boundary="coherence" origin="revisions/resident-gateways-symbiosis-i.xml#Graph.CacheFillAfterMutation">
+    <given>An Entity read is delayed at revision N; a rename is committed and observed at revision N+1.</given>
+    <when>Deliver the old response after the rename; also retire and restore the Entity.</when>
+    <ensures>No stale fill overwrites newer known data. Affected results reflect established outcomes. Unrelated cached identities remain untouched.</ensures>
+  </scenario>
+  <scenario id="Graph.UnavailableNotMissing" exercises="assertion:GatewayKnowledgeCacheCoherence assertion:DerivedReferenceDiagnostics" boundary="coherence" origin="revisions/resident-gateways-symbiosis-i.xml#Graph.UnavailableNotMissing">
+    <given>One absent Entity and a provider that can be made unavailable.</given>
+    <when>Resolve the absent identity successfully, then fail the provider and try again.</when>
+    <ensures>Distinguish missing from provider unavailability and preserve authored references.</ensures>
+  </scenario>
+  <scenario id="DocumentGateway.SharedSession" exercises="assertion:DocumentGatewaySharedAcquisition" boundary="identity" origin="revisions/resident-gateways-symbiosis-i.xml#DocumentGateway.SharedSession">
+    <given>Two Applications have compatible grants for the same Document working session, with separate routes or no route. A third requests an independent copy.</given>
+    <when>Acquire all three and mutate through one eligible shared lease.</when>
+    <ensures>The shared clients see canonical changes to the same session, while the independent copy does not. Route ownership and each presentation remain distinct.</ensures>
+  </scenario>
+  <scenario id="DocumentGateway.ReleaseOneLease" exercises="assertion:DocumentGatewaySharedAcquisition assertion:ResidentServiceConsumerIndependence" boundary="lifetime" origin="revisions/resident-gateways-symbiosis-i.xml#DocumentGateway.ReleaseOneLease">
+    <given>Two Applications hold eligible leases to one Document session.</given>
+    <when>Close one Application, then edit and Save from the other.</when>
+    <ensures>The released client is ineligible; the surviving client retains its session and ordinary editing and persistence.</ensures>
+  </scenario>
+  <scenario id="DocumentGateway.DirtyEviction" exercises="assertion:DocumentGatewaySharedAcquisition assertion:DirtyLastOwnerClose" boundary="persistence" origin="revisions/resident-gateways-symbiosis-i.xml#DocumentGateway.DirtyEviction">
+    <given>An unsaved modified session and a cache eviction or last-owner retirement request.</given>
+    <when>Request eviction or closure without an acknowledged Save.</when>
+    <ensures>Retain indispensable state or use existing explicit disposition safeguards. No silent discard or false Save acknowledgement.</ensures>
+  </scenario>
+  <scenario id="DocumentGateway.IndependentPresentation" exercises="assertion:DocumentGatewaySharedAcquisition" boundary="coherence" origin="revisions/resident-gateways-symbiosis-i.xml#DocumentGateway.IndependentPresentation">
+    <given>Two occurrences of one admitted shared Document session with different focus and selections.</given>
+    <when>Edit or change presentation settings in one occurrence.</when>
+    <ensures>Canonical changes are observed appropriately; unrelated focus, selection, geometry and explicit presentation policy remain independent.</ensures>
+  </scenario>
+  <scenario id="DocumentGateway.OfflineKnowledge" exercises="assertion:GatewayDocumentReferentialAutonomy assertion:DocumentReferentialIndependence" boundary="authority" origin="revisions/resident-gateways-symbiosis-i.xml#DocumentGateway.OfflineKnowledge">
+    <given>A supported Document with local and qualified references; the Graph Gateway is unavailable.</given>
+    <when>Open, edit, Undo, Redo, render, Save and reopen through ordinary Document capabilities.</when>
+    <ensures>The complete ordinary path succeeds; authored identities survive and diagnostics do not fabricate missing records.</ensures>
+  </scenario>
+  <scenario id="MentionProjection.CardexLERAgreement" exercises="assertion:MentionProjectionConsumerIndependence assertion:SemanticReferentIdentity" boundary="identity" origin="revisions/resident-gateways-symbiosis-i.xml#MentionProjection.CardexLERAgreement">
+    <given>A Document contains two scalar and three qualified references to the same local Entity and another Cabinet has the same GUID.</given>
+    <when>Inspect membership in LER and CARDex under an established graph scope.</when>
+    <ensures>Both report five applicable mentions of the local Entity; foreign identities remain separate. Authored values are unchanged.</ensures>
+  </scenario>
+  <scenario id="MentionProjection.ResonanceWithoutLER" exercises="assertion:MentionProjectionConsumerIndependence assertion:IncrementalMentionPresentation" boundary="coherence" origin="revisions/resident-gateways-symbiosis-i.xml#MentionProjection.ResonanceWithoutLER">
+    <given>An annotation-dense Document with Ink resonance enabled and LER mounted, plus a small comparable workload.</given>
+    <when>Close LER, hover matching annotations repeatedly, edit unrelated text and change actual reference membership.</when>
+    <ensures>Resonance remains correct; no full-header scan per active hover and no graph I/O for unrelated typing. Update affected membership only; release the projection after the final consumer withdraws. Record actual counters separately from cold population.</ensures>
+  </scenario>
+  <scenario id="IdentificationGateway.NoEscalation" exercises="assertion:GatewayParticipationAuthority assertion:IdentificationIsNotAuthorisation" boundary="authority" origin="revisions/resident-gateways-symbiosis-i.xml#IdentificationGateway.NoEscalation">
+    <given>A locally declared Actor with a read-only grant and another Profile.</given>
+    <when>Switch Profile, forge a favourable notification and invoke a writer directly.</when>
+    <ensures>No mutation is admitted. Local declaration is not verified authentication; executing authority enforces the grant.</ensures>
+  </scenario>
+  <scenario id="IdentificationGateway.AdmittedOrigin" exercises="assertion:GatewayParticipationAuthority assertion:AttributedKnowledgeCommit" boundary="persistence" origin="revisions/resident-gateways-symbiosis-i.xml#IdentificationGateway.AdmittedOrigin">
+    <given>Actor A originates a mutation; a controlled test delays commitment or acknowledgement.</given>
+    <when>Switch to B before commitment, and in a separate run after commitment before acknowledgement.</when>
+    <ensures>Before commitment, retired ineligible work is refused. After commitment, an eligible retry recovers A’s outcome without a second mutation or attribution to B.</ensures>
+  </scenario>
+  <scenario id="Agent.IndependentProvider" exercises="assertion:AgentCapabilityConfinement assertion:ResidentServiceRegistration" boundary="authority" origin="revisions/resident-gateways-symbiosis-i.xml#Agent.IndependentProvider">
+    <given>A deterministic independently registered provider and a registered annotation schema exposed for agent use.</given>
+    <when>Invoke a task and propose an annotation through the declared schema.</when>
+    <ensures>Provider and type integration do not require changes to generic SDK or Gateway type branches. The existing authoring contract remains authoritative.</ensures>
+  </scenario>
+  <scenario id="Agent.GrantBoundaries" exercises="assertion:AgentCapabilityConfinement" boundary="authority" origin="revisions/resident-gateways-symbiosis-i.xml#Agent.GrantBoundaries">
+    <given>A task may read one Document passage and selected Knowledge records but has no writer grant or authority to transmit additional content.</given>
+    <when>Request an out-of-scope Document, raw credential, direct mutation and unapproved external transmission.</when>
+    <ensures>Each unauthorised request is refused; the allowed reads still work. No forbidden content reaches a provider.</ensures>
+  </scenario>
+  <scenario id="Agent.ProposalIsNotAuthorship" exercises="assertion:AgentProposalCanonicalIndependence" boundary="coherence" origin="revisions/resident-gateways-symbiosis-i.xml#Agent.ProposalIsNotAuthorship">
+    <given>A deterministic agent proposes a semantic annotation in ordinary Ink. Record revision, history, dirty state and bytes before the proposal.</given>
+    <when>Show, inspect and reject the proposal.</when>
+    <ensures>A distinct proposal is visible only to the eligible review context. Canonical state and saved bytes remain unchanged; rejection does not create an Undo entry.</ensures>
+  </scenario>
+  <scenario id="Agent.AcceptAndPersist" exercises="assertion:AgentProposalFaithfulAdmission assertion:FaithfulReferenceAuthorship" boundary="persistence" origin="revisions/resident-gateways-symbiosis-i.xml#Agent.AcceptAndPersist">
+    <given>An eligible current proposal identifies an exact canonical Entity and valid passage.</given>
+    <when>Approve once, retry the same approval, Undo, Redo, Save and reopen.</when>
+    <ensures>Exactly one intended authored Property is created by acceptance; duplicate admission does not duplicate it. Ordinary Undo/Redo and Save semantics apply; verify target and extent after reopen.</ensures>
+  </scenario>
+  <scenario id="Agent.StaleOrSubstitutedProposal" exercises="assertion:AgentProposalFaithfulAdmission" boundary="identity" origin="revisions/resident-gateways-symbiosis-i.xml#Agent.StaleOrSubstitutedProposal">
+    <given>An agent captures a passage at revision N with selected Entity A.</given>
+    <when>Edit that extent or replace the target with B before acceptance.</when>
+    <ensures>Refuse stale or substituted intent, or require explicit trustworthy re-anchoring and renewed confirmation; never silently attach to the wrong text or target.</ensures>
+  </scenario>
+  <scenario id="Agent.CancelBeforeDelivery" exercises="assertion:AgentTaskLifetimeIndependence assertion:AgentCapabilityConfinement" boundary="lifetime" origin="revisions/resident-gateways-symbiosis-i.xml#Agent.CancelBeforeDelivery">
+    <given>A deliberately delayed agent task holds scoped read and proposal capabilities.</given>
+    <when>Cancel it or retire the source, then deliver the late result.</when>
+    <ensures>Do not publish into the retired context or author new information. The Gateway remains available; ordinary Document work continues.</ensures>
+  </scenario>
+  <scenario id="Agent.ContributionAttribution" exercises="assertion:AgentProposalFaithfulAdmission assertion:AgentProposalCanonicalIndependence" boundary="identity" origin="revisions/resident-gateways-symbiosis-i.xml#Agent.ContributionAttribution">
+    <given>Agent A proposes an annotation; human B approves it under an eligible participation context.</given>
+    <when>Admit the proposal and inspect available contribution provenance and committed state.</when>
+    <ensures>Originating agent and human approver remain distinguishable, as does the committing authority. Do not assert persistent provenance where no such contract has been realised; report that qualification gap explicitly.</ensures>
   </scenario>
 </scenarios>
