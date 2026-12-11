@@ -1,0 +1,57 @@
+(node:62553) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:62554) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: DocumentGateway.NarrowNegotiationRetirement
+not ok 1 - DocumentGateway.NarrowNegotiationRetirement
+  ---
+  duration_ms: 41.971416
+  location: '/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/qualification/emergence-iii-b/document.test.mjs:109:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    the native resolver constructed a lease after retirement
+
+    1 !== 0
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/qualification/emergence-iii-b/document.test.mjs:138:10)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: DocumentGateway.AdoptionRetirementAcrossCommit before
+not ok 2 - DocumentGateway.AdoptionRetirementAcrossCommit before
+  ---
+  duration_ms: 66.521125
+  location: '/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/qualification/emergence-iii-b/document.test.mjs:174:3'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected rejection.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    code: 'ENOENT'
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/qualification/emergence-iii-b/document.test.mjs:209:7)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: DocumentGateway.AdoptionRetirementAcrossCommit after
+ok 3 - DocumentGateway.AdoptionRetirementAcrossCommit after
+  ---
+  duration_ms: 64.306875
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 1
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 491.045833

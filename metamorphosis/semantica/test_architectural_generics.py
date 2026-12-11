@@ -151,13 +151,13 @@ class ArchitecturalGenerics(unittest.TestCase):
             (root/'scenarios.xml').write_text(
                 '<scenarios><scenario id="Only" exercises="assertion:ServiceUniversalLifetimeEnforcement"/>'
                 '<scenario id="Required" exercises="assertion:ServiceRequiredAcquisitionReadiness"/>'
-                '<scenario id="Unrelated" exercises="assertion:GatewayKnowledgeCacheCoherence"/></scenarios>')
+                '<scenario id="Unrelated" exercises="assertion:DirtyLastOwnerClose"/></scenarios>')
             (root/'evidence.xml').write_text(
                 '<evidence><record id="Relevant" revision="one"><supports ref="scenario:Only"/></record>'
                 '<record id="Unrelated" revision="two"><supports ref="scenario:Unrelated"/></record></evidence>')
             (root.parent/'runtime.mts').write_text(
                 '/* <site id="one" contributes="assertion:ServiceUniversalLifetimeEnforcement"/> */\n'
-                '/* <site id="two" contributes="assertion:GatewayKnowledgeCacheCoherence"/> */\n')
+                '/* <site id="two" contributes="assertion:DirtyLastOwnerClose"/> */\n')
             (root/'locations.xml').write_text(
                 '<locations><file path="runtime.mts">'
                 '<locator ref="anchor:one" annotationLine="1" followingLine="2"/>'
@@ -168,6 +168,8 @@ class ArchitecturalGenerics(unittest.TestCase):
         self.assertNotIn('RequiredServiceRetirementAcrossCommit.AffectedReadinessOnly', report)
         self.assertIn('requires `assertion:ServiceRequiredAcquisitionReadiness`', report)
         self.assertIn('scenario:Required', report)
+        self.assertIn('GraphReadAcrossActivationAndMutation.SupersededReadIsNotCurrent', report)
+        self.assertIn('DocumentNegotiationVersusNativeAuthority.NegotiationAdmissionAndDelivery', report)
         self.assertIn('Relevant', report)
         self.assertIn('anchor:one', report)
         self.assertNotIn('anchor:two', report)
