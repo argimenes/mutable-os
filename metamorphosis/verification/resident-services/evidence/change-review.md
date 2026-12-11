@@ -1,0 +1,377 @@
+# Semantica change review
+
+Baseline `c7dad5a172283ec3497aa808ec4a18c55703cfb9`
+
+Candidate `96b4847574da6421bcbe802f53b4e5d9d8629545`
+
+## Changed implementation sites
+
+- `anchor:agents.accept-captured-entity-proposal` · absent → `metamorphosis/chrysalis-i/mutable/providers/research-agent.mts:107` `caf35a7bdb3d`
+- `anchor:agents.admit-bounded-execution` · absent → `metamorphosis/chrysalis-i/mutable/agents-gateway.mts:85` `eff700409c5b`
+- `anchor:agents.preview-detached-proposal` · absent → `metamorphosis/chrysalis-i/mutable/providers/research-agent.mts:92` `caf35a7bdb3d`
+- `anchor:cardex.observe-record` · `metamorphosis/chrysalis-i/mutable/cardex.mjs:305` `74b7b43088e3` → `metamorphosis/chrysalis-i/mutable/cardex.mjs:305` `a1883cdffbdf`
+- `anchor:cardex.receive-entity-inspection` · `metamorphosis/chrysalis-i/mutable/providers/instruments.mts:159` `9fd6b6fb165e` → `metamorphosis/chrysalis-i/mutable/providers/instruments.mts:169` `2750aae4332d`
+- `anchor:cardex.retain-uncertain-operation` · `metamorphosis/chrysalis-i/mutable/cardex.mjs:76` `74b7b43088e3` → `metamorphosis/chrysalis-i/mutable/cardex.mjs:76` `a1883cdffbdf`
+- `anchor:edition.author-qualified-entity` · `metamorphosis/chrysalis-i/extensions/edition-context.mts:328` `c55fa2b7f2d5` → `metamorphosis/chrysalis-i/extensions/edition-context.mts:316` `59ac3a72d51f`
+- `anchor:edition.ink-lifetime` · `metamorphosis/chrysalis-i/extensions/edition.mts:112` `ecef6a9bf885` → `metamorphosis/chrysalis-i/extensions/edition.mts:112` `a8f7dce3827e`
+- `anchor:edition.own-resonance-demand` · absent → `metamorphosis/chrysalis-i/extensions/edition.mts:155` `a8f7dce3827e`
+- `anchor:edition.summary-semantic-referents` · absent → `metamorphosis/chrysalis-i/extensions/edition-context.mts:451` `59ac3a72d51f`
+- `anchor:host.close-revision` · `metamorphosis/chrysalis-i/desktop/host.mts:434` `c6966b01842e` → `metamorphosis/chrysalis-i/desktop/host.mts:505` `e8389c22d686`
+- `anchor:identity.bind-cabinet-actor` · `src/knowledge-sqlite/canonical-ledger.mjs:31` `81e3de66bd7b` → `src/knowledge-sqlite/canonical-ledger.mjs:31` `fcd4dc5bdcbe`
+- `anchor:identity.reconcile-selection-acknowledgement` · `metamorphosis/chrysalis-i/mutable/profile-controls.mjs:78` `4dd397dec7e4` → `metamorphosis/chrysalis-i/mutable/profile-controls.mjs:81` `7922043b79a1`
+- `anchor:knowledge.admit-ordered-commit-notice` · absent → `metamorphosis/chrysalis-i/mutable/persistent-knowledge.mjs:25` `c19d15b1fe3f`
+- `anchor:knowledge.discover-capabilities` · `metamorphosis/chrysalis-i/mutable/persistent-knowledge.mjs:63` `997bfd7ea436` → `metamorphosis/chrysalis-i/mutable/persistent-knowledge.mjs:94` `c19d15b1fe3f`
+- `anchor:knowledge.lookup-historical-id` · `src/knowledge-sqlite/canonical-ledger.mjs:8` `81e3de66bd7b` → `src/knowledge-sqlite/canonical-ledger.mjs:8` `fcd4dc5bdcbe`
+- `anchor:knowledge.reader-observe` · `metamorphosis/chrysalis-i/mutable/knowledge-contracts.mts:140` `48efc782b0e5` → `metamorphosis/chrysalis-i/mutable/knowledge-contracts.mts:142` `4edbb63eb816`
+- `anchor:knowledge.resolve-authored-entity-reference` · `metamorphosis/chrysalis-i/mutable/persistent-knowledge.mjs:89` `997bfd7ea436` → `metamorphosis/chrysalis-i/mutable/persistent-knowledge.mjs:120` `c19d15b1fe3f`
+- `anchor:knowledge.writer-contract` · `metamorphosis/chrysalis-i/mutable/knowledge-contracts.mts:158` `48efc782b0e5` → `metamorphosis/chrysalis-i/mutable/knowledge-contracts.mts:160` `4edbb63eb816`
+- `anchor:ledger.read-pending-operation-receipt` · absent → `src/knowledge-sqlite/canonical-ledger.mjs:51` `e0cfdabb617e`
+- `anchor:persistence.acquire-knowledge` · `metamorphosis/chrysalis-i/mutable/persistent-knowledge.mjs:24` `997bfd7ea436` → `metamorphosis/chrysalis-i/mutable/persistent-knowledge.mjs:40` `c19d15b1fe3f`
+- `anchor:persistence.commit-entity` · `metamorphosis/chrysalis-i/host/cabinet-knowledge.mjs:146` `3c3664f466e5` → `metamorphosis/chrysalis-i/host/cabinet-knowledge.mjs:146` `3c3664f466e5`
+- `anchor:persistence.pin-knowledge-interval` · `metamorphosis/chrysalis-i/mutable/persistent-knowledge.mjs:26` `997bfd7ea436` → `metamorphosis/chrysalis-i/mutable/persistent-knowledge.mjs:42` `c19d15b1fe3f`
+- `anchor:sdk.borrow-resident-capability` · absent → `metamorphosis/chrysalis-i/desktop/contracts.mts:131` `c5e5d63103a9`
+- `anchor:service.authorize-knowledge-write` · absent → `metamorphosis/chrysalis-i/mutable/cabinet-service.mjs:179` `6bc787037b49`
+- `anchor:service.borrow-from-live-provider` · absent → `metamorphosis/chrysalis-i/desktop/host.mts:394` `e8389c22d686`
+- `anchor:service.borrow-local-participation` · absent → `metamorphosis/chrysalis-i/mutable/identification-gateway.mjs:21` `198cc736b5aa`
+- `anchor:service.guard-compound-reference-result` · absent → `metamorphosis/chrysalis-i/mutable/shared-knowledge-reads.mjs:121` `25be3b8c2fee`
+- `anchor:service.invalidate-knowledge-reads` · absent → `metamorphosis/chrysalis-i/mutable/graph-gateway.mjs:61` `8a09bf0d98b7`
+- `anchor:service.negotiate-document-lease` · absent → `metamorphosis/chrysalis-i/mutable/document-gateway.mts:15` `6757f21ed33f`
+- `anchor:service.publish-established-knowledge-commit` · absent → `metamorphosis/chrysalis-i/mutable/cabinet-service.mjs:193` `6bc787037b49`
+- `anchor:service.share-eligible-knowledge-read` · absent → `metamorphosis/chrysalis-i/mutable/graph-gateway.mjs:94` `8a09bf0d98b7`
+- `anchor:service.share-overlapping-entity-identities` · absent → `metamorphosis/chrysalis-i/mutable/shared-knowledge-reads.mjs:115` `25be3b8c2fee`
+- `anchor:service.start-runtime-providers` · absent → `metamorphosis/chrysalis-i/desktop/host.mts:198` `e8389c22d686`
+- `anchor:transport.send-cancellable-knowledge-read` · absent → `metamorphosis/chrysalis-i/mutable/transport.mjs:57` `cbcd7e524bbb`
+- `anchor:transport.verify-replacement-receipt` · `metamorphosis/chrysalis-i/mutable/transport.mjs:101` `c3079adfb330` → `metamorphosis/chrysalis-i/mutable/transport.mjs:103` `cbcd7e524bbb`
+
+## Affected assertions and declared relationships
+
+- `AgentCapabilityConfinement`
+- `AgentProposalCanonicalIndependence`
+- `AgentProposalFaithfulAdmission`
+- `AgentTaskLifetimeIndependence`
+- `AttributedKnowledgeCommit`
+- `CabinetKnowledgeActivation`
+- `ConditionalReplacementAcknowledgement`
+- `ContinuousKnowledgeCapabilityEligibility`
+- `DerivedReferenceDiagnostics`
+- `DirtyLastOwnerClose`
+- `DiscoverableKnowledgeCapabilities`
+- `DocumentGatewaySharedAcquisition`
+- `FaithfulReferenceAuthorship`
+- `GatewayDocumentReferentialAutonomy`
+- `GatewayKnowledgeCacheCoherence`
+- `GatewayKnowledgeReadCoalescence`
+- `GatewayParticipationAuthority`
+- `GatewayResponsibilityEconomy`
+- `IndependentKnowledgeNavigation`
+- `InkRegistrationContinuity`
+- `KnowledgeObserverEligibility`
+- `KnowledgeWriteOutcome`
+- `LERSelectionAuthoring`
+- `MentionProjectionConsumerIndependence`
+- `ParticipantIdentityIndependence`
+- `ParticipationLifetimeContinuity`
+- `PersistentKnowledgeAuthority`
+- `PersistentKnowledgeCommit`
+- `PersistentKnowledgeExtensionEconomy`
+- `PersistentKnowledgeObservation`
+- `QualifiedKnowledgeObservation`
+- `QualifiedKnowledgeReferenceContinuity`
+- `ResidentServiceConsumerIndependence`
+- `ResidentServiceRegistration`
+- `SemanticEventOutcomeCoherence`
+- `SemanticReferentIdentity`
+- `UncertainMutationContinuity`
+- `anchor:instruments.commit-confirmed-selection` calls `anchor:edition.author-qualified-entity`
+- `anchor:route.commit-restored` uses `concept:DocumentIdentity`
+- `anchor:route.document-identity` uses `concept:DocumentIdentity`
+- `concept:AdmissionObservationMechanics` uses `concept:ContinuousCabinetActivation`
+- `concept:AgentAnnotationProposal` uses `concept:ContributionProvenance`
+- `concept:AgentAnnotationProposal` uses `concept:DocumentIdentity`
+- `concept:AgentCapabilityAdmission` boundedBy `concept:AgentExecutionLifetime`
+- `concept:AgentCapabilityAdmission` uses `concept:AcquireClient`
+- `concept:AgentCapabilityAdmission` uses `concept:ApplicationGrant`
+- `concept:AgentCapabilityAdmission` uses `concept:DocumentSemanticAuthoring`
+- `concept:AgentCapabilityAdmission` uses `concept:PostIORevalidation`
+- `concept:AgentCapabilityAdmission` uses `concept:ReadKnowledgeRecords`
+- `concept:AgentExecutionLifetime` distinctFrom `concept:ServiceResidency`
+- `concept:AgentProposalAdmission` accepts `concept:AgentAnnotationProposal`
+- `concept:AgentProposalAdmission` uses `concept:DocumentSemanticAuthoring`
+- `concept:AgentProposalAdmission` uses `concept:ParticipationAccess`
+- `concept:AgentProposalAdmission` uses `concept:PostIORevalidation`
+- `concept:AgentProposalAvailable` uses `concept:AgentAnnotationProposal`
+- `concept:AgentTaskInvocation` boundedBy `concept:AgentExecutionLifetime`
+- `concept:AgentsGateway` consumes `concept:ParticipationAccess`
+- `concept:AgentsGateway` consumes `concept:SemanticEventExchange`
+- `concept:AgentsGateway` provides `concept:AgentCapabilityAdmission`
+- `concept:AgentsGateway` provides `concept:AgentTaskInvocation`
+- `concept:AgentsGateway` uses `concept:AgentProvider`
+- `concept:AgentsGateway` uses `concept:ServiceCapabilityAcquisition`
+- `concept:AgentsGateway` uses `concept:ServiceResidency`
+- `concept:ApplicationHost` owns `concept:ApplicationGrant`
+- `concept:ApplicationHost` owns `concept:ServiceResidency`
+- `concept:ApplicationHost` provides `concept:GrantVerifier`
+- `concept:ApplicationSovereignty` governs `concept:AcquireClient`
+- `concept:ApplicationSovereignty` governs `concept:PresentationIndependentAcquisition`
+- `concept:ApplicationSovereignty` governs `concept:RouteOwnership`
+- `concept:ApplicationSovereignty` governs `concept:ServiceCapabilityAcquisition`
+- `concept:CabinetKnowledgeAuthority` uses `concept:CabinetActivation`
+- `concept:CabinetKnowledgeAuthority` uses `concept:ContinuousCabinetActivation`
+- `concept:CabinetKnowledgeAuthority` uses `concept:KnowledgeRecordWrite`
+- `concept:CabinetKnowledgeAuthority` uses `concept:ObserveKnowledgeCommit`
+- `concept:CabinetKnowledgeAuthority` uses `concept:ParticipationSession`
+- `concept:CabinetPersistence` owns `concept:ContinuousCabinetActivation`
+- `concept:CabinetPersistence` uses `concept:ConditionalFileBinding`
+- `concept:Cardex` consumes `concept:DocumentMentionProjection`
+- `concept:Cardex` consumes `concept:KnowledgeRecordWrite`
+- `concept:Cardex` consumes `concept:ObserveKnowledgeCommit`
+- `concept:Cardex` consumes `concept:ReadKnowledgeRecords`
+- `concept:CoalescedKnowledgeRead` uses `concept:KnowledgeReaderLifetime`
+- `concept:CommittedOutcomeIntegrity` governs `concept:ConditionalFileBinding`
+- `concept:CommittedOutcomeIntegrity` governs `concept:GraphGateway`
+- `concept:CommittedOutcomeIntegrity` governs `concept:KnowledgeRecordWrite`
+- `concept:CommittedOutcomeIntegrity` governs `concept:SemanticEventExchange`
+- `concept:ComputationalCoherence` governs `concept:AgentTaskInvocation`
+- `concept:ComputationalCoherence` governs `concept:AnimationFrameCadence`
+- `concept:ComputationalCoherence` governs `concept:DocumentMentionProjection`
+- `concept:ComputationalCoherence` governs `concept:FoundationalCapabilityAdmission`
+- `concept:ComputationalCoherence` governs `concept:FrameCoordinator`
+- `concept:ComputationalCoherence` governs `concept:OccurrencePresentation`
+- `concept:ComputationalCoherence` governs `concept:ScholarlyInspection`
+- `concept:ContinuousCabinetActivation` distinctFrom `concept:CabinetActivation`
+- `concept:ContributionProvenance` uses `concept:ActorIdentity`
+- `concept:CurrentReservationAssignment` uses `concept:CabinetActivation`
+- `concept:DocumentGateway` consumes `concept:SemanticEventExchange`
+- `concept:DocumentGateway` provides `concept:AcquireClient`
+- `concept:DocumentGateway` provides `concept:ClientRelease`
+- `concept:DocumentGateway` provides `concept:DocumentPersistenceAccess`
+- `concept:DocumentGateway` uses `concept:ConditionalFileBinding`
+- `concept:DocumentGateway` uses `concept:ResourceService`
+- `concept:DocumentGateway` uses `concept:RouteOwnership`
+- `concept:DocumentGateway` uses `concept:ServiceCapabilityAcquisition`
+- `concept:DocumentGateway` uses `concept:ServiceResidency`
+- `concept:DocumentGateway` uses `concept:SharedDocumentSession`
+- `concept:DocumentMentionProjection` distinctFrom `concept:KnowledgeReadCache`
+- `concept:DocumentMentionProjection` uses `concept:DocumentIdentity`
+- `concept:DocumentMentionProjection` uses `concept:DocumentSessionAuthority`
+- `concept:DocumentSessionAuthority` provides `concept:DocumentSemanticAuthoring`
+- `concept:EarnedGenerality` governs `concept:FoundationalCapabilityAdmission`
+- `concept:EarnedGenerality` governs `concept:ServiceCapabilityAcquisition`
+- `concept:EarnedGenerality` partOf `concept:ExtensionFirstConstruction`
+- `concept:EditionInkDrawing` consumes `concept:ObserveEditionInkEmphasis`
+- `concept:EditionInkEmphasis` consumes `concept:DocumentMentionProjection`
+- `concept:EditionInkEmphasis` provides `concept:ObserveEditionInkEmphasis`
+- `concept:ExtensionFirstConstruction` governs `concept:AgentCapabilityAdmission`
+- `concept:ExtensionFirstConstruction` governs `concept:ExtensionConstruction`
+- `concept:ExtensionFirstConstruction` governs `concept:ResidentService`
+- `concept:ExtensionFirstConstruction` governs `concept:ScholarlyMediaExtension`
+- `concept:GrantScopedMembership` uses `concept:ApplicationGrant`
+- `concept:GraphGateway` consumes `concept:ParticipationAccess`
+- `concept:GraphGateway` consumes `concept:SemanticEventExchange`
+- `concept:GraphGateway` observes `concept:KnowledgeRecordCommitted`
+- `concept:GraphGateway` owns `concept:KnowledgeReadCache`
+- `concept:GraphGateway` provides `concept:KnowledgeRecordWrite`
+- `concept:GraphGateway` provides `concept:ObserveKnowledgeCommit`
+- `concept:GraphGateway` provides `concept:ReadKnowledgeRecords`
+- `concept:GraphGateway` uses `concept:CabinetKnowledgeAuthority`
+- `concept:GraphGateway` uses `concept:CoalescedKnowledgeRead`
+- `concept:GraphGateway` uses `concept:ServiceCapabilityAcquisition`
+- `concept:GraphGateway` uses `concept:ServiceResidency`
+- `concept:IdentificationGateway` consumes `concept:SemanticEventExchange`
+- `concept:IdentificationGateway` provides `concept:ParticipationAccess`
+- `concept:IdentificationGateway` uses `concept:LocalIdentityAuthority`
+- `concept:IdentificationGateway` uses `concept:ServiceCapabilityAcquisition`
+- `concept:IdentificationGateway` uses `concept:ServiceResidency`
+- `concept:KnowledgeReadCache` uses `concept:ContinuousCabinetActivation`
+- `concept:LocalEntityReferences` consumes `concept:DocumentMentionProjection`
+- `concept:LocalEntityReferences` consumes `concept:InteractionModeAuthority`
+- `concept:LocalEntityReferences` consumes `concept:ObserveKnowledgeCommit`
+- `concept:LocalEntityReferences` consumes `concept:ReadKnowledgeRecords`
+- `concept:LocalIdentityAuthority` owns `concept:ActorIdentity`
+- `concept:LocalIdentityAuthority` owns `concept:ParticipationSession`
+- `concept:LocalIdentityAuthority` owns `concept:UserProfile`
+- `concept:MinimumNecessaryKnowledge` governs `concept:ResidentService`
+- `concept:ObserveEditionInkEmphasis` boundedBy `concept:EditionInkDrawingLifetime`
+- `concept:ObserveEditionInkEmphasis` conforms `concept:LifetimeScopedObservation`
+- `concept:ObserveEditionInkEmphasis` observes `concept:PropertyEmphasisRefresh`
+- `concept:ObserveKnowledgeCommit` boundedBy `concept:KnowledgeReaderLifetime`
+- `concept:ObserveKnowledgeCommit` conforms `concept:LifetimeScopedObservation`
+- `concept:ObserveKnowledgeCommit` observes `concept:KnowledgeRecordCommitted`
+- `concept:ObserveRouteAdmission` conforms `concept:LifetimeScopedObservation`
+- `concept:OccurrencePresentation` observes `concept:AgentProposalAvailable`
+- `concept:OccurrencePresentation` provides `concept:DocumentMentionProjection`
+- `concept:OccurrencePresentation` uses `concept:FrameScopeContract`
+- `concept:OccurrencePresentation` uses `concept:GeometryDependency`
+- `concept:OccurrencePresentation` uses `concept:InteractionModeAuthority`
+- `concept:OccurrencePresentation` uses `concept:PresentationEffect`
+- `concept:OccurrencePresentation` uses `concept:StylesheetEnvironment`
+- `concept:ParticipationAccess` uses `concept:ActorIdentity`
+- `concept:ParticipationAccess` uses `concept:ApplicationGrant`
+- `concept:ParticipationAccess` uses `concept:ParticipationSession`
+- `concept:ResidentService` uses `concept:ServiceResidency`
+- `concept:ScholarlyMediaExtension` provides `concept:HistoricalTraitReference`
+- `concept:ScholarlyMediaExtension` provides `concept:ScholarlyDateAnnotation`
+- `concept:ScholarlyMediaExtension` provides `concept:ScholarlyInspection`
+- `concept:Scry` consumes `concept:ObserveKnowledgeCommit`
+- `concept:Scry` consumes `concept:ReadKnowledgeRecords`
+- `concept:SemanticCohesion` governs `concept:AdmissionObservationMechanics`
+- `concept:SemanticCohesion` governs `concept:FoundationalCapabilityAdmission`
+- `concept:SemanticCohesion` governs `concept:ResourceAcquisitionOrchestration`
+- `concept:SemanticEventExchange` distinctFrom `concept:ServiceCapabilityAcquisition`
+- `concept:SemanticEventExchange` uses `concept:FrameCoordinator`
+- `concept:SemanticEventExchange` uses `concept:LifetimeScopedObservation`
+- `concept:ServiceCapabilityAcquisition` uses `concept:ApplicationGrant`
+- `concept:ServiceCapabilityAcquisition` uses `concept:ServiceResidency`
+- `concept:SessionKnowledgeService` provides `concept:KnowledgeRecordWrite`
+- `concept:SessionKnowledgeService` provides `concept:ObserveKnowledgeCommit`
+- `concept:SharedDocumentSession` distinctFrom `concept:OccurrencePresentation`
+- `concept:SharedDocumentSession` uses `concept:DocumentIdentity`
+- `concept:SharedDocumentSession` uses `concept:DocumentSessionAuthority`
+
+## Scenario witnesses
+
+- `Actor.ProfileRename` (identity) · `ResidentProfilesProduction` at `fd0b36d40a50`
+  - `IdentificationAuthority` at `3e39d6675e31` · potentially stale or inconclusive support
+  - `IdentificationProfilesChrome` at `3e39d6675e31` · potentially stale or inconclusive support
+  - `EmergenceIIAProfileReadback` at `df912edd5bf9` · potentially stale or inconclusive support
+  - `EmergenceIIARetainedAuthority` at `df912edd5bf9` · potentially stale or inconclusive support
+  - `EmergenceIIBRetainedAuthority` at `51516de3cae2` · potentially stale or inconclusive support
+  - `EmergenceIIBRetainedProfiles` at `51516de3cae2` · potentially stale or inconclusive support
+- `Agent.AcceptAndPersist` (persistence) · `ResidentResearchProduction` at `fd0b36d40a50`
+- `Agent.CancelBeforeDelivery` (lifetime) · `ResidentFocusedContracts` at `fd0b36d40a50`
+- `Agent.ContributionAttribution` (identity) · `ResidentResearchProduction` at `fd0b36d40a50`
+- `Agent.GrantBoundaries` (authority) · missing currently applicable passing evidence
+- `Agent.IndependentProvider` (authority) · missing currently applicable passing evidence
+- `Agent.ProposalIsNotAuthorship` (coherence) · `ResidentResearchProduction` at `fd0b36d40a50`
+- `Agent.StaleOrSubstitutedProposal` (identity) · `ResidentResearchProduction` at `fd0b36d40a50`
+- `Attribution.SwitchAfterCommit` (persistence) · `ResidentProfilesProduction` at `fd0b36d40a50`
+  - `IdentificationAuthority` at `3e39d6675e31` · potentially stale or inconclusive support
+  - `IdentificationProfilesChrome` at `3e39d6675e31` · potentially stale or inconclusive support
+  - `EmergenceIIAProfileReadback` at `df912edd5bf9` · potentially stale or inconclusive support
+  - `EmergenceIIARetainedAuthority` at `df912edd5bf9` · potentially stale or inconclusive support
+  - `EmergenceIIBRetainedAuthority` at `51516de3cae2` · potentially stale or inconclusive support
+  - `EmergenceIIBRetainedProfiles` at `51516de3cae2` · potentially stale or inconclusive support
+- `Attribution.SwitchBeforeCommit` (lifetime) · `ResidentProfilesProduction` at `fd0b36d40a50`
+  - `IdentificationAuthority` at `3e39d6675e31` · potentially stale or inconclusive support
+  - `IdentificationProfilesChrome` at `3e39d6675e31` · potentially stale or inconclusive support
+  - `EmergenceIIAProfileReadback` at `df912edd5bf9` · potentially stale or inconclusive support
+  - `EmergenceIIARetainedAuthority` at `df912edd5bf9` · potentially stale or inconclusive support
+  - `EmergenceIIBRetainedAuthority` at `51516de3cae2` · potentially stale or inconclusive support
+  - `EmergenceIIBRetainedProfiles` at `51516de3cae2` · potentially stale or inconclusive support
+- `Authorship.SelectedEntityIdentity` (identity) · `ResidentResearchProduction` at `fd0b36d40a50`
+  - `EmergenceIIBFinalProduction` at `c845221ee778` · potentially stale or inconclusive support
+  - `EmergenceIIBFinalFocused` at `c845221ee778` · potentially stale or inconclusive support
+- `Document.KnowledgeOffline` (authority) · `ResidentResearchProduction` at `fd0b36d40a50`
+  - `EmergenceIIBFinalProduction` at `c845221ee778` · potentially stale or inconclusive support
+  - `EmergenceIIBFinalFocused` at `c845221ee778` · potentially stale or inconclusive support
+- `DocumentGateway.DirtyEviction` (persistence) · `ResidentFocusedContracts` at `fd0b36d40a50`
+- `DocumentGateway.IndependentPresentation` (coherence) · `ResidentProfilesProduction` at `fd0b36d40a50`
+- `DocumentGateway.OfflineKnowledge` (authority) · `ResidentResearchProduction` at `fd0b36d40a50`
+- `DocumentGateway.ReleaseOneLease` (lifetime) · `ResidentFocusedContracts` at `fd0b36d40a50`
+- `DocumentGateway.SharedSession` (identity) · `ResidentFocusedContracts` at `fd0b36d40a50`
+- `Gateway.EventSubscriberIsolation` (coherence) · `ResidentFocusedContracts` at `fd0b36d40a50`
+- `Gateway.EventsAcknowledgedOutcome` (persistence) · `ResidentProfilesProduction` at `fd0b36d40a50`
+- `Graph.CacheFillAfterMutation` (coherence) · `ResidentResearchProduction` at `fd0b36d40a50`
+- `Graph.CacheScopeIsolation` (authority) · `ResidentFocusedContracts` at `fd0b36d40a50`
+- `Graph.CancelOneWaiter` (lifetime) · `ResidentFocusedContracts` at `fd0b36d40a50`
+- `Graph.SharedEligibleRead` (coherence) · `ResidentFocusedContracts` at `fd0b36d40a50`
+- `Graph.UnavailableNotMissing` (coherence) · `ResidentResearchProduction` at `fd0b36d40a50`
+- `IdentificationGateway.AdmittedOrigin` (persistence) · `ResidentProfilesProduction` at `fd0b36d40a50`
+- `IdentificationGateway.NoEscalation` (authority) · `ResidentFocusedContracts` at `fd0b36d40a50`
+- `KnowledgeCapability.Reselection` (lifetime) · `ResidentFocusedContracts` at `fd0b36d40a50`
+  - `PersistenceIIABaseline` at `fd827e83d5b8` · contradictory evidence from a different or unbound revision
+  - `PersistenceIIARecovery` at `ecbf3d966838` · potentially stale or inconclusive support
+  - `IdentificationAuthority` at `3e39d6675e31` · potentially stale or inconclusive support
+  - `EmergenceIIARetainedAuthority` at `df912edd5bf9` · potentially stale or inconclusive support
+  - `EmergenceIIBRetainedAuthority` at `51516de3cae2` · potentially stale or inconclusive support
+- `KnowledgeLookup.HistoricalUuid` (identity) · missing currently applicable passing evidence
+  - `IdentificationBaseline` at `0af60b7c009e` · contradictory evidence from a different or unbound revision
+  - `IdentificationAuthority` at `3e39d6675e31` · potentially stale or inconclusive support
+  - `EmergenceIIARetainedAuthority` at `df912edd5bf9` · potentially stale or inconclusive support
+  - `EmergenceIIBRetainedAuthority` at `51516de3cae2` · potentially stale or inconclusive support
+- `KnowledgeMutation.RemountRetry` (persistence) · missing currently applicable passing evidence
+  - `PersistenceIIAIndependentApplications` at `ecbf3d966838` · potentially stale or inconclusive support
+  - `IdentificationIndependentApplications` at `3e39d6675e31` · potentially stale or inconclusive support
+  - `EmergenceIIARetainedApplications` at `df912edd5bf9` · potentially stale or inconclusive support
+  - `EmergenceIIBRetainedIndependentApps` at `51516de3cae2` · potentially stale or inconclusive support
+- `KnowledgeObservation.ForeignIdentity` (identity) · missing currently applicable passing evidence
+  - `IdentificationBaseline` at `0af60b7c009e` · contradictory evidence from a different or unbound revision
+  - `IdentificationAuthority` at `3e39d6675e31` · potentially stale or inconclusive support
+  - `EmergenceIIARetainedAuthority` at `df912edd5bf9` · potentially stale or inconclusive support
+  - `EmergenceIIBRetainedAuthority` at `51516de3cae2` · potentially stale or inconclusive support
+- `KnowledgeReference.EqualGuid` (identity) · `ResidentFocusedContracts` at `fd0b36d40a50`
+  - `PersistenceIIACardex` at `ecbf3d966838` · potentially stale or inconclusive support
+  - `IdentificationReferenceRegression` at `3e39d6675e31` · potentially stale or inconclusive support
+  - `EmergenceIIARetainedReference` at `df912edd5bf9` · potentially stale or inconclusive support
+  - `EmergenceIIBRetainedCardex` at `51516de3cae2` · potentially stale or inconclusive support
+  - `EmergenceIIBFinalFocused` at `c845221ee778` · potentially stale or inconclusive support
+- `KnowledgeWriter.MixedCabinet` (authority) · missing currently applicable passing evidence
+  - `PersistenceIIAIndependentApplications` at `ecbf3d966838` · potentially stale or inconclusive support
+  - `IdentificationIndependentApplications` at `3e39d6675e31` · potentially stale or inconclusive support
+  - `EmergenceIIARetainedApplications` at `df912edd5bf9` · potentially stale or inconclusive support
+  - `EmergenceIIBRetainedIndependentApps` at `51516de3cae2` · potentially stale or inconclusive support
+- `LER.ForeignEntity` (identity) · missing currently applicable passing evidence
+  - `EmergenceIIAIndependent` at `df912edd5bf9` · potentially stale or inconclusive support
+  - `EmergenceIIBRetainedAuthority` at `51516de3cae2` · potentially stale or inconclusive support
+- `LER.LinkAfterFocusTransfer` (authority) · `ResidentBoundedProduction` at `fd0b36d40a50`
+  - `EmergenceIIAProduction` at `df912edd5bf9` · potentially stale or inconclusive support
+  - `EmergenceIIBDenseBrowser` at `51516de3cae2` · potentially stale or inconclusive support
+  - `EmergenceIIBFinalDense` at `c845221ee778` · potentially stale or inconclusive support
+- `LER.QualifiedCardexNavigation` (identity) · `ResidentBoundedProduction` at `fd0b36d40a50`
+  - `EmergenceIIAProduction` at `df912edd5bf9` · potentially stale or inconclusive support
+  - `EmergenceIIBDenseBrowser` at `51516de3cae2` · potentially stale or inconclusive support
+  - `EmergenceIIBFinalDense` at `c845221ee778` · potentially stale or inconclusive support
+- `LER.ResolvedLegacyAuthoring` (authority) · `ResidentResearchProduction` at `fd0b36d40a50`
+  - `EmergenceIIBFinalProduction` at `c845221ee778` · potentially stale or inconclusive support
+- `LER.WrongOccurrence` (authority) · `ResidentBoundedProduction` at `fd0b36d40a50`
+  - `EmergenceIIAProduction` at `df912edd5bf9` · potentially stale or inconclusive support
+  - `EmergenceIIBDenseBrowser` at `51516de3cae2` · potentially stale or inconclusive support
+  - `EmergenceIIBFinalDense` at `c845221ee778` · potentially stale or inconclusive support
+- `MentionProjection.CardexLERAgreement` (identity) · `ResidentResearchProduction` at `fd0b36d40a50`
+  - `ResidentSummaryBaseline` at `c7dad5a17228` · contradictory evidence from a different or unbound revision
+- `MentionProjection.ResonanceWithoutLER` (coherence) · `ResidentResearchProduction` at `fd0b36d40a50`
+- `Participation.Reselection` (lifetime) · `ResidentFocusedContracts` at `fd0b36d40a50`
+  - `IdentificationAuthority` at `3e39d6675e31` · potentially stale or inconclusive support
+  - `IdentificationProfilesChrome` at `3e39d6675e31` · potentially stale or inconclusive support
+  - `EmergenceIIAProfileReadback` at `df912edd5bf9` · potentially stale or inconclusive support
+  - `EmergenceIIARetainedAuthority` at `df912edd5bf9` · potentially stale or inconclusive support
+  - `EmergenceIIBRetainedAuthority` at `51516de3cae2` · potentially stale or inconclusive support
+  - `EmergenceIIBRetainedProfiles` at `51516de3cae2` · potentially stale or inconclusive support
+- `ProfileSelection.LostAcknowledgement` (lifetime) · `ResidentProfilesProduction` at `fd0b36d40a50`
+  - `EmergenceIIAIndependent` at `df912edd5bf9` · potentially stale or inconclusive support
+  - `EmergenceIIAProfileReadback` at `df912edd5bf9` · potentially stale or inconclusive support
+  - `EmergenceIIBRetainedAuthority` at `51516de3cae2` · potentially stale or inconclusive support
+  - `EmergenceIIBRetainedProfiles` at `51516de3cae2` · potentially stale or inconclusive support
+- `Reference.EntityRename` (coherence) · `ResidentResearchProduction` at `fd0b36d40a50`
+  - `EmergenceIIBFinalProduction` at `c845221ee778` · potentially stale or inconclusive support
+- `Reference.EquivalentRepresentations` (identity) · `ResidentResearchProduction` at `fd0b36d40a50`
+  - `EmergenceIIBFinalBaseline` at `d69c64481e68` · contradictory evidence from a different or unbound revision
+  - `EmergenceIIBFinalProduction` at `c845221ee778` · potentially stale or inconclusive support
+  - `EmergenceIIBFinalFocused` at `c845221ee778` · potentially stale or inconclusive support
+- `Reference.LegacyDirectResolution` (identity) · `ResidentResearchProduction` at `fd0b36d40a50`
+  - `EmergenceIIBFinalBaseline` at `d69c64481e68` · contradictory evidence from a different or unbound revision
+  - `EmergenceIIBFinalProduction` at `c845221ee778` · potentially stale or inconclusive support
+- `Reference.RetiredAndRestored` (coherence) · `ResidentResearchProduction` at `fd0b36d40a50`
+  - `EmergenceIIBFinalProduction` at `c845221ee778` · potentially stale or inconclusive support
+  - `EmergenceIIBFinalFocused` at `c845221ee778` · potentially stale or inconclusive support
+- `SemanticBrush.ChangedSelectionWhilePending` (coherence) · `ResidentBoundedProduction` at `fd0b36d40a50`
+  - `EmergenceIIAProduction` at `df912edd5bf9` · potentially stale or inconclusive support
+  - `EmergenceIIAIndependent` at `df912edd5bf9` · potentially stale or inconclusive support
+  - `EmergenceIIBDenseBrowser` at `51516de3cae2` · potentially stale or inconclusive support
+  - `EmergenceIIBFinalDense` at `c845221ee778` · potentially stale or inconclusive support
+- `SemanticBrush.RepeatedConfirmations` (coherence) · `ResidentBoundedProduction` at `fd0b36d40a50`
+  - `EmergenceIIAProduction` at `df912edd5bf9` · potentially stale or inconclusive support
+  - `EmergenceIIBDenseBrowser` at `51516de3cae2` · potentially stale or inconclusive support
+  - `EmergenceIIBFinalDense` at `c845221ee778` · potentially stale or inconclusive support
+- `Service.BootHeadless` (lifetime) · `ResidentFocusedContracts` at `fd0b36d40a50`
+  - `ResidentBootBaseline` at `c7dad5a17228` · contradictory evidence from a different or unbound revision
+- `Service.DependencyFailure` (lifetime) · `ResidentFocusedContracts` at `fd0b36d40a50`
+  - `ResidentBootBaseline` at `c7dad5a17228` · contradictory evidence from a different or unbound revision
+- `Service.IndependentConsumerRetirement` (lifetime) · `ResidentFocusedContracts` at `fd0b36d40a50`
+- `Service.ReplaceProvider` (authority) · `ResidentFocusedContracts` at `fd0b36d40a50`
+- `Service.RetirementIsolation` (lifetime) · `ResidentFocusedContracts` at `fd0b36d40a50`
+- `Service.WorkspaceAndRuntimeShutdown` (lifetime) · `ResidentFocusedContracts` at `fd0b36d40a50`
+
+## Discovery and verification limits
+
+The report uses declared sites, SQL statement or host file fingerprints and adjacent registered relationships. Review indirect dependencies, unannotated code and environmental changes separately. Structural comparison cannot establish behaviour. Assertion-level evidence is excluded from scenario coverage.
