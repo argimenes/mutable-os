@@ -1,0 +1,13 @@
+{
+  "chrome": "158.0.8127.108",
+  "historicalRecord": "671ee7e7-ae1b-4a5a-9591-b40203d5108f",
+  "id": "dedef4fe-fc51-4d97-8ee4-2e1829d149d4",
+  "cabinet": "6afe1146-fb1b-45b3-86a1-efbb52daff0e",
+  "revision": 1,
+  "headlessCommits": 2,
+  "recoveredLostAcknowledgement": true,
+  "retiredCapabilityRefused": true,
+  "nativeSaveIsolated": true,
+  "typingKnowledgeRequests": 0,
+  "coldReopen": true
+}

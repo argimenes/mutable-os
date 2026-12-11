@@ -531,4 +531,26 @@
     <observed>Three proposed authority boundaries and a first CARDex slice.</observed>
     <limitations>Read-only source investigation. Implementation and acceptance pending.</limitations>
   </record>
+  <record id="PersistenceIAuthority" revision="a001a2a9f13e1784bdb7c15575ae851ce9d804de" kind="reported-execution" producer="Persistence I qualification" locator="../verification/persistence-i/evidence/authority.tap" result="pass">
+    <supports ref="assertion:PersistentKnowledgeCommit" />
+    <supports ref="assertion:CabinetKnowledgeActivation" />
+    <supports ref="assertion:CabinetStorageAdmission" />
+    <supports ref="assertion:DurableKnowledgeIdentity" />
+    <procedure>Use actual SQLite in disposable roots. Retire pending requests and interrupt audit delivery at its commit boundary.</procedure>
+    <expected>Rollback refused writes, recover accepted receipts and preserve qualified identity and storage.</expected>
+    <observed>Five cases passed including stale revision, conflicting retry, schema rollback and recovery, relocation and database-only restore.</observed>
+    <limitations>Migration failure was injected into the existing transactional runner on a disposable version-seven database.</limitations>
+  </record>
+  <record id="PersistenceICardexJourney" revision="a001a2a9f13e1784bdb7c15575ae851ce9d804de" kind="reported-execution" producer="Persistence I qualification" locator="../verification/persistence-i/evidence/cardex.json" result="pass">
+    <supports ref="assertion:PersistentKnowledgeAuthority" />
+    <supports ref="assertion:PersistentKnowledgeObservation" />
+    <supports ref="assertion:DurableKnowledgeIdentity" />
+    <supports ref="assertion:CabinetKnowledgeActivation" />
+    <supports ref="assertion:NativeCheckpointAuthority" />
+    <supports ref="assertion:PersistentKnowledgeExtensionEconomy" />
+    <procedure>Create and edit through production CARDex. Lose a reply, observe as a headless reader, switch Cabinets and reopen through a new process. Type in Flint and Save.</procedure>
+    <expected>Each committed mutation observed once. Both authorities preserve the other’s state.</expected>
+    <observed>Two notices, revision one on reopen, zero Knowledge requests during typing and Save, and matched historical Florence GUID.</observed>
+    <limitations>Chrome. Historical Entity from a consistent transaction copied into a disposable migrated database.</limitations>
+  </record>
 </evidence>

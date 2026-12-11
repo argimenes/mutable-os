@@ -1,0 +1,100 @@
+TAP version 13
+# Subtest: fresh/repeated migration preserves identities, checksums and independent databases
+ok 1 - fresh/repeated migration preserves identities, checksums and independent databases
+  ---
+  duration_ms: 59.682709
+  ...
+# Subtest: version 10 upgrades to the current schema and reopens without changing authored associations
+ok 2 - version 10 upgrades to the current schema and reopens without changing authored associations
+  ---
+  duration_ms: 33.215917
+  ...
+# Subtest: rejects future version without mutating database
+ok 3 - rejects future version without mutating database
+  ---
+  duration_ms: 22.844625
+  ...
+# Subtest: rejects version disagreement without mutating database
+ok 4 - rejects version disagreement without mutating database
+  ---
+  duration_ms: 31.331125
+  ...
+# Subtest: rejects checksum without mutating database
+ok 5 - rejects checksum without mutating database
+  ---
+  duration_ms: 45.702458
+  ...
+# Subtest: rejects kind without mutating database
+ok 6 - rejects kind without mutating database
+  ---
+  duration_ms: 17.499791
+  ...
+# Subtest: rejects value grammar without mutating database
+ok 7 - rejects value grammar without mutating database
+  ---
+  duration_ms: 28.687708
+  ...
+# Subtest: rejects application id without mutating database
+ok 8 - rejects application id without mutating database
+  ---
+  duration_ms: 17.628708
+  ...
+# Subtest: rejects missing index without mutating database
+ok 9 - rejects missing index without mutating database
+  ---
+  duration_ms: 17.419041
+  ...
+# Subtest: rejects extra schema without mutating database
+ok 10 - rejects extra schema without mutating database
+  ---
+  duration_ms: 16.626458
+  ...
+# Subtest: failed future migration rolls back DDL, data and migration metadata together
+ok 11 - failed future migration rolls back DDL, data and migration metadata together
+  ---
+  duration_ms: 19.5615
+  ...
+# Subtest: successful future migration is transactional and repeatable; old runner rejects it
+ok 12 - successful future migration is transactional and repeatable; old runner rejects it
+  ---
+  duration_ms: 43.663916
+  ...
+# Subtest: Entity identity, alias origins, relationship endpoints and strict authored-value storage
+ok 13 - Entity identity, alias origins, relationship endpoints and strict authored-value storage
+  ---
+  duration_ms: 19.693583
+  ...
+# Subtest: source consistency, unresolved targets, linked segments and half-open ranges
+ok 14 - source consistency, unresolved targets, linked segments and half-open ranges
+  ---
+  duration_ms: 23.596167
+  ...
+# Subtest: FTS trigger/update/delete/rebuild/rollback parity and inline-object boundaries
+ok 15 - FTS trigger/update/delete/rebuild/rollback parity and inline-object boundaries
+  ---
+  duration_ms: 39.084167
+  ...
+# Subtest: derived clearing preserves canonical knowledge and pending audit; never claims repopulation
+ok 16 - derived clearing preserves canonical knowledge and pending audit; never claims repopulation
+  ---
+  duration_ms: 21.858291
+  ...
+# Subtest: representative query plans have indexed access in both directions and for ranges
+ok 17 - representative query plans have indexed access in both directions and for ranges
+  ---
+  duration_ms: 15.691416
+  ...
+# Subtest: audit constraints and rollback are isolated from current state
+ok 18 - audit constraints and rollback are isolated from current state
+  ---
+  duration_ms: 17.524834
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 643.447375
