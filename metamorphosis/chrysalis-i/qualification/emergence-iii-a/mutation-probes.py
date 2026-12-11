@@ -57,8 +57,8 @@ PROBES = [
           """        (result) => convert(result),""",
           "Service.ReplacedActivationLateDelivery"),
     Probe("Ignore independent authority-grant retirement", "desktop/capabilities.mts",
-          "return AbortSignal.any([borrow.signal, grant]);",
-          "return borrow.signal;",
+          "signal: AbortSignal.any([borrow.signal, grant]),",
+          "signal: borrow.signal,",
           "Service.AcquisitionGrantWithdrawal"),
     Probe("Pin dependency Application life instead of Service eligibility", "desktop/host.mts",
           "dependencies.values()].map(provider => provider.service!.signal)",
@@ -73,6 +73,12 @@ PROBES = [
           "if (serviceFactoryRequiresGrant(factory) && !service.requiredGrants.has(dependency))",
           "if (false && serviceFactoryRequiresGrant(factory) && !service.requiredGrants.has(dependency))",
           "a grant-backed requirement must be acquired before its dependant publishes"),
+
+    Probe("Record a required grant before the guarded port opens", "desktop/capabilities.mts",
+          "        const port = openScopedPort(key, accepts, signal, commit => open({ grant: borrow.grant, signal }, commit));",
+          """        enrol?.();
+        const port = openScopedPort(key, accepts, signal, commit => open({ grant: borrow.grant, signal }, commit));""",
+          "a failed required port opening does not enrol a grant"),
 
 ]
 

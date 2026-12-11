@@ -418,17 +418,20 @@ export function defineServiceCapability<T>(key: string, accepts: (value: unknown
     ): readonly [string, ServiceCapabilityFactory] {
       const authorize = eligibility?.authorize;
       const factory: ServiceCapabilityFactory = borrow => {
-        const signal = admitWhileEligible(borrow.signal, () => {
-          if (!authorize) return borrow.signal;
+        const { signal, enrol } = admitWhileEligible(borrow.signal, () => {
+          if (!authorize) return { signal: borrow.signal, enrol: undefined };
           const grant = authorize(borrow.grant);
-          if (!grant) {
-            borrow.pinRequiredGrant?.(AbortSignal.abort());
-            throw Error('Service capability denied: ' + key);
-          }
-          borrow.pinRequiredGrant?.(grant);
-          return AbortSignal.any([borrow.signal, grant]);
+          if (!grant) throw Error('Service capability denied: ' + key);
+          return {
+            signal: AbortSignal.any([borrow.signal, grant]),
+            enrol: borrow.prepareRequiredGrant?.(grant),
+          };
         });
-        return openScopedPort(key, accepts, signal, commit => open({ grant: borrow.grant, signal }, commit));
+        const port = openScopedPort(key, accepts, signal, commit => open({ grant: borrow.grant, signal }, commit));
+        return admitWhileEligible(signal, () => {
+          enrol?.();
+          return port;
+        });
       };
       if (authorize) grantBackedServiceFactories.add(factory);
       return [key, factory];

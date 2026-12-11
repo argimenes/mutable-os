@@ -447,14 +447,17 @@ export function createApplicationHost(options: HostOptions = {}) {
         const provider = (required ?? readyServiceProvider(name))?.service;
         if (!provider?.factories?.has(name) || provider.signal.aborted) return;
         const signal = AbortSignal.any([row.life.signal, provider.signal, ...(lifetime ? [lifetime] : [])]);
-        const pinRequiredGrant = required && service ? (grant: AbortSignal) => {
+        const prepareRequiredGrant = required && service ? (grant: AbortSignal) => {
           const enrolled = service.requiredGrants.get(name);
           if (service.factories && !enrolled?.has(grant))
             throw Error('A required Service grant must be enrolled during startup: ' + name);
-          if (enrolled) enrolled.add(grant);
-          else service.requiredGrants.set(name, new Set([grant]));
+          return () => {
+            const grants = service.requiredGrants.get(name) ?? new Set<AbortSignal>();
+            grants.add(grant);
+            service.requiredGrants.set(name, grants);
+          };
         } : undefined;
-        const acquired = provider.factories.get(name)!({ grant: row.grant, signal, pinRequiredGrant });
+        const acquired = provider.factories.get(name)!({ grant: row.grant, signal, prepareRequiredGrant });
         signal.throwIfAborted();
         return acquired;
       },

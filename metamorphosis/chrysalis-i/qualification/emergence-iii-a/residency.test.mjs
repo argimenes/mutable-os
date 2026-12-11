@@ -482,3 +482,27 @@ test('a grant-backed requirement must be acquired before its dependant publishes
   assert.equal(consumer.service('uses-grant')(), 'admitted');
   await host.shutdown();
 });
+
+test('a failed required port opening does not enrol a grant', async () => {
+  const reading = contract();
+  const reports = [];
+  const host = desktop.createApplicationHost({ report: error => reports.push(error.message) });
+  const grant = new AbortController();
+  host.register({ key: 'grant-port', title: 'Grant port', resident: { provides: [reading.key] },
+    start: () => ({ services: new Map([reading.provide(() => {
+      throw Error('Port open refused');
+    }, { authorize: () => grant.signal })]) }),
+  });
+  host.register({ key: 'dependent', title: 'Dependent',
+    resident: { provides: ['result'], requires: [reading.key] }, start(ctx) {
+      assert.throws(() => reading.read(ctx), /Port open refused/);
+      return { services: new Map([['result', () => 'unsafe']]) };
+    },
+  });
+  await host.startServices();
+  const consumer = await registerConsumer(host)();
+  assert.equal(host.serviceStatus(reading.key), 'ready');
+  assert.equal(consumer.service('result'), undefined);
+  assert.deepEqual(reports, ['Acquire required Service grant during startup: ' + reading.key]);
+  await host.shutdown();
+});
