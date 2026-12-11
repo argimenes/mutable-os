@@ -360,7 +360,12 @@ try {
   await page.keyboard.press('Control+Shift+z');
   await dirty().waitFor();
   const withProposal = await saveDraft(agentFile);
-  assert.equal(withProposal.standoff.filter(row=>row.value?.id === id).length,1);
+  const accepted = withProposal.standoff.filter(row=>row.value?.id === id);
+  assert.equal(accepted.length,1);
+  assert.equal(accepted[0].value.cabinet,'b6850bc3-715c-4317-a0be-3da0cd37c024');
+  const [{ block, anchor }] = accepted[0].segments;
+  const source = withProposal.blocks.find(row => row.id === block);
+  assert.equal([...source.data.text].slice(anchor.start,anchor.end).join(''),'Florence witness');
   await panel('Flint').getByRole('button',{name:'Close tab',exact:true}).click();
   await file('Agent witness.ink').click();
   await flow().waitFor();

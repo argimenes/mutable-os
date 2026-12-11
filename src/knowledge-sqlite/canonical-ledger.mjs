@@ -47,7 +47,11 @@ function bindDeclaredActor(db, context, actor, actorGuid) {
 /** Shared transaction/outbox contract. Delivery has an independent audit commit. */
 export function canonicalLedger(db,getAudit=()=>undefined){
  const receipt=id=>{
-  const pending=db.prepare('SELECT payload FROM PendingAuditMutation WHERE guid=?').get(id);
+  const pendingReceipt = db.prepare(`
+    -- <site id="ledger.read-pending-operation-receipt" contributes="assertion:GatewayParticipationAuthority assertion:SemanticEventOutcomeCoherence"/>
+    SELECT payload FROM PendingAuditMutation WHERE guid=?;
+  `);
+  const pending = pendingReceipt.get(id);
   if(pending)return {payload:JSON.parse(pending.payload),delivery:'pending'};
   const audit=getAudit();if(!audit)throw Error('Audit unavailable; prior mutation outcome cannot be resolved');
   const row=audit.prepare('SELECT attributes FROM AuditMutation WHERE guid=?').get(id);

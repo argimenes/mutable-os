@@ -89,6 +89,7 @@ export function researchAgentDefinition(
         }
 
         status.textContent = proposal.origin.name + ' suggests ' + proposal.record.name + '.';
+        /* <site id="agents.preview-detached-proposal" represents="concept:AgentProposalAvailable" contributes="assertion:AgentProposalCanonicalIndependence"/> */
         const clearPreview = capture.preview([selection]);
         const accept = action('Accept reference', async () => {
           // The click helper queues operations. A second queued click may have

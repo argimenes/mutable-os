@@ -54,6 +54,7 @@ export async function connectDesktop() {
   /** Send a Cabinet request. Preserve a decoded refusal from the host. A broken
    * connection after a write starts leaves the binding responsible for verification. */
   async function call(op, body = {}, signal) {
+    /* <site id="transport.send-cancellable-knowledge-read" contributes="assertion:GatewayKnowledgeReadCoalescence"/> */
     const request = {
       method: 'POST',
       signal,
