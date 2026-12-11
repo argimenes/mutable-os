@@ -60,6 +60,10 @@ Accessibility needs real keyboard, assistive technology and IME traces before an
 
 **Final Chrysalis / Emergence I.** OCC/GEOM/EXT implement the mounted geometry, resource and observation contracts on the existing host. STORE/SHELL/WIN/APP/DOC enter the Cabinet, interoperability and basic Flint sequence. I5-D/E and V1–V4 dispositions, review evidence and deferred product requirements are recorded in the [authoritative roadmap](../specifications/chrysalis-i/roadmap.md).
 
+## Emergence I-C2A review candidate
+
+I-C1 is accepted at d17df00f. The I-C2A candidate binds the native run and stylesheet capabilities to behavioural, corpus and browser evidence. Human architectural acceptance is the next gate. [I-C2A qualification](../verification/emergence-ic2a/report.md)
+
 ## Glossary
 
 - [Qualification](../ontology/glossary.md#term-qualification) — Checks and evidence used to judge whether the stated requirements were met.

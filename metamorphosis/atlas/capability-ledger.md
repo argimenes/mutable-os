@@ -34,6 +34,10 @@ For an I9 tool, cite the rows its workflow actually consumes. Add a row only whe
 
 A Document authority is available from any active member of its owner, including a structural root with no editable children. A provider may introduce its first Text Block through existing registered roles. A consumer can use owner replay and a manual storage binding after its last Text Block retires. The independent semantic entry and actor-scoped application entry exercise different permissions. The following fixtures cover both sides. [Headless topology](../chrysalis-i/test/document-graph.test.mjs) · [Application persistence and denied grants](../chrysalis-i/test/application-authority.test.mjs)
 
+## I-C2A presentation capabilities
+
+Public typed native runs now accept value-dependent relative metrics. The stylesheet environment owns shared installations. The scholarly compatibility extension, two independent reading themes and the native browser oracle exercise these contracts. The extension cost ledger records which changes reached the foundation. [I-C2A qualification](../verification/emergence-ic2a/report.md)
+
 ## Glossary
 
 - [Portal](../ontology/glossary.md#concept-portal) — Material providing access to another target such as a block, section or passage.

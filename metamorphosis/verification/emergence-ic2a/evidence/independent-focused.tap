@@ -1,0 +1,42 @@
+TAP version 13
+# (node:67361) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: value-dependent registration admits only positive finite relative metrics
+ok 1 - value-dependent registration admits only positive finite relative metrics
+  ---
+  duration_ms: 2.238375
+  ...
+# Subtest: native size precedence survives reversed binding order and same-extent replacement
+ok 2 - native size precedence survives reversed binding order and same-extent replacement
+  ---
+  duration_ms: 159.637417
+  ...
+# Subtest: a paired Landucci size retains both historical identities and reports its visual disposition
+ok 3 - a paired Landucci size retains both historical identities and reports its visual disposition
+  ---
+  duration_ms: 323.543042
+  ...
+# Subtest: moving equally spelled assertions keeps their independently bound conventions after cold reopen
+ok 4 - moving equally spelled assertions keeps their independently bound conventions after cold reopen
+  ---
+  duration_ms: 659.912833
+  ...
+# Subtest: a different-ID full-width declaration or duplicate Block candidate stays protected
+ok 5 - a different-ID full-width declaration or duplicate Block candidate stays protected
+  ---
+  duration_ms: 111.298583
+  ...
+# Subtest: historical null retains its source extent and diagnostic on cold native inspection
+ok 6 - historical null retains its source extent and diagnostic on cold native inspection
+  ---
+  duration_ms: 58.604875
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5938.541917

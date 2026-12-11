@@ -458,4 +458,39 @@
     <observed>Four retained Trait paths, zero input requests and one catalogue fetch. Date inspection displayed 1496-11 with month precision.</observed>
     <limitations>Single Chrome build. The source-based comparisons and software counters qualify separate claims.</limitations>
   </record>
+  <record id="IC2AAdmissionBaseline" kind="reported-execution" revision="d17df00fd1396256e074f2862799cff2e4a14f4c" producer="Emergence I-C2A qualification" locator="../verification/emergence-ic2a/evidence/baseline.tap" result="conflict">
+    <contradicts ref="assertion:OccurrenceTypography" />
+    <procedure>Run the initial dynamic registration, composition and paired-carrier tests against accepted I-C1.</procedure>
+    <expected>Resolve a numeric header, compose its scale after precedence and admit the supported historical pair.</expected>
+    <observed>All three failed. The registry rejected the resolver, superscript alone produced 0.78em, and the historical type was refused.</observed>
+    <limitations>Prospective I-C2A obligations. I-C1 acceptance retains its original scope.</limitations>
+  </record>
+  <record id="IC2ANativeMetricCoherence" kind="reported-execution" revision="c5b88d71c5ccd1b85d99251f63ea6abf19a481d7" producer="Emergence I-C2A qualification" locator="../verification/emergence-ic2a/evidence/native-style-oracle.json" result="pass">
+    <supports ref="assertion:OccurrenceTypography" />
+    <procedure>Compare native projection, a downstream point and retained ink with independently shaped Chrome ranges through size changes, Undo, Redo and a font load. Count resolver and layout work.</procedure>
+    <expected>Current caret and ink after metric damage, no additional measurement for equivalent metrics or paint.</expected>
+    <observed>Reference positions agreed. The font load changed the downstream width from 57.296875 to 72 pixels. Twelve edits invoked zero unrelated resolvers with one and 64 size Properties.</observed>
+    <limitations>Chromium on the recorded offline host.</limitations>
+  </record>
+  <record id="IC2AScopedSheets" kind="reported-execution" revision="c5b88d71c5ccd1b85d99251f63ea6abf19a481d7" producer="Emergence I-C2A qualification" locator="../verification/emergence-ic2a/evidence/stylesheet-oracle.json" result="pass">
+    <supports ref="assertion:ScopedPresentationAssets" />
+    <procedure>Mount saved and independent readers with overlapping selector names, release a sheet consumer and force a registration conflict.</procedure>
+    <expected>Confine decorative rules to the drawing, preserve the other reader and unwind a partial acquisition.</expected>
+    <observed>Scope and release checks passed. The preference source was read once, both conflicting selections were refused, and the registry checked captured provider fields.</observed>
+    <limitations>Trusted packages using native CSS scopes in the qualified browser.</limitations>
+  </record>
+  <record id="IC2ATwoFlintPolicies" kind="reported-execution" revision="c5b88d71c5ccd1b85d99251f63ea6abf19a481d7" producer="Emergence I-C2A qualification" locator="../verification/emergence-ic2a/evidence/two-flint-readings.json" result="pass">
+    <supports ref="assertion:ScopedPresentationAssets" />
+    <procedure>Use two Flint windows on one Landucci entry, set different reading policies, magnify one and compare the passage, clean indicators and file bytes before platform IME and manual Save.</procedure>
+    <expected>Independent effective typography and shared authored information through cold reopen.</expected>
+    <observed>The same 0.8em span measured 15.2 and 13.6 CSS pixels. Magnification preserved the peer and native Text node. Zero file requests during style changes. Manual Save and reopen passed.</observed>
+    <limitations>Observed on these two widths and offline font stacks.</limitations>
+  </record>
+  <record id="IC2ABoundDateMove" kind="reported-execution" revision="c5b88d71c5ccd1b85d99251f63ea6abf19a481d7" producer="Emergence I-C2A qualification" locator="../verification/emergence-ic2a/evidence/independent-focused.tap" result="pass">
+    <supports ref="assertion:BoundScholarlyConvention" />
+    <procedure>Move two files with equally spelled dates and distinct bindings to a third Cabinet, cold-open, then remove the bound reader.</procedure>
+    <expected>The durable convention survives the new creation default and can report unavailability.</expected>
+    <observed>The independent six-test run passed, including both moved files, original lexical metadata and provider withdrawal.</observed>
+    <limitations>Qualifies identification of an interpretation provider and lexical fidelity. Calendar conversion is unqualified.</limitations>
+  </record>
 </evidence>

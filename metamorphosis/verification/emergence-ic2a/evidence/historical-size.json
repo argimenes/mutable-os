@@ -1,0 +1,195 @@
+[
+  {
+    "identity": "different IDs",
+    "history": "traced original whole-line pair",
+    "paths": 63,
+    "example": {
+      "path": "data/michelangelo-letters/1506-12-19-[97da187e].json",
+      "owner": "68f958d7-f7ea-4ef1-b39c-53a1696562d1",
+      "text": "Sculptor, in Bolognia.\r",
+      "mark": {
+        "id": "bdaaa6e0-b518-48aa-998e-9ebf090b7da0",
+        "type": "block/font/size",
+        "start": 0,
+        "end": 21,
+        "value": "0.8em",
+        "text": "Sculptor, in Bolognia",
+        "metadata": {},
+        "plugin": null,
+        "isDeleted": false
+      },
+      "whole": {
+        "id": "ca034ecc-bd63-4da4-8137-0a1f545d2e14",
+        "type": "block/font/size",
+        "value": "0.8em",
+        "metadata": {},
+        "isDeleted": false
+      },
+      "original": [
+        {
+          "revision": "aa9ba7e",
+          "path": "data/michelangelo-letters/1506-12-19-[97da187e].json",
+          "sha256": "f40b8a0a16a8cc2009a71018cc8e91e421257207692acc1673d1b24b1ec6421b",
+          "text": "Sculptor, in Bolognia.",
+          "mark": {
+            "id": "8db18344-3a85-44c3-b393-c103bf5cd0db",
+            "type": "block/font/size",
+            "start": 0,
+            "end": 21,
+            "value": "0.8em",
+            "zeroPoint": false,
+            "metadata": []
+          },
+          "whole": [
+            {
+              "id": "8db18344-3a85-44c3-b393-c103bf5cd0db",
+              "type": "block/font/size",
+              "value": "0.8em",
+              "metadata": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "identity": "different IDs",
+    "history": "untraced",
+    "paths": 9,
+    "example": {
+      "path": "../codex-data/data/misc/michelangelo_1497-07-01_Domino-Lodovico-Buonarroti.json",
+      "owner": "2888a8fd-9c4f-4e5f-81d0-8c98a315f276",
+      "text": "Sculptor, in Rome.\r",
+      "mark": {
+        "id": "321119b4-c8b6-49df-83a2-4a2febb209e2",
+        "type": "block/font/size",
+        "start": 0,
+        "end": 17,
+        "value": "0.8em",
+        "text": "Sculptor, in Rome",
+        "metadata": {},
+        "plugin": null,
+        "isDeleted": false
+      },
+      "whole": {
+        "id": "dc884de3-7b83-4b53-aed9-c099a852bea0",
+        "type": "block/font/size",
+        "value": "0.8em",
+        "metadata": {},
+        "isDeleted": false
+      },
+      "original": []
+    }
+  },
+  {
+    "identity": "range only",
+    "history": "traced original range",
+    "paths": 6,
+    "example": {
+      "path": "vaults/imported/documents/luca-landucci_diary/1541-08-01-[7134c575].ink",
+      "owner": "29d4016d-58be-443b-807e-326be1bf9779",
+      "text": "1st August. He was baptised with great rejoicings and great state in San Giovanni.",
+      "mark": {
+        "end": 81,
+        "id": "16e6cd39-9a91-45ad-9e9d-528c61f5d09d",
+        "metadata": [],
+        "start": 54,
+        "type": "block/font/size",
+        "value": null,
+        "zeroPoint": false
+      },
+      "whole": null,
+      "original": [
+        {
+          "revision": "fbc2d74",
+          "path": "data/luca-landucci_diary/1541-08-01-[7134c575].json",
+          "sha256": "2364e0e4b318de5c341b87d5d5058fed85fbbbd600e6cf8243540ff34ae41d10",
+          "text": "1st August. He was baptised with great rejoicings and great state in San Giovanni.",
+          "mark": {
+            "id": "16e6cd39-9a91-45ad-9e9d-528c61f5d09d",
+            "type": "block/font/size",
+            "start": 54,
+            "end": 81,
+            "value": null,
+            "zeroPoint": false,
+            "metadata": []
+          },
+          "whole": []
+        }
+      ]
+    }
+  },
+  {
+    "identity": "range only",
+    "history": "untraced",
+    "paths": 2,
+    "example": {
+      "path": "vaults/imported/documents/luca-landucci_diary/translators-preface-[8576831b].ink",
+      "owner": "076cbac3-cbbc-4fe5-aac1-b8e965ba57f7",
+      "text": "TRANSLATOR'S PREFACE \r",
+      "mark": {
+        "end": 19,
+        "id": "42b3e0d4-5f32-4525-9799-612131979846",
+        "isDeleted": false,
+        "metadata": {},
+        "plugin": null,
+        "start": 0,
+        "text": "TRANSLATOR'S PREFAC",
+        "type": "block/font/size",
+        "value": "2em"
+      },
+      "whole": null,
+      "original": []
+    }
+  },
+  {
+    "identity": "same ID",
+    "history": "traced original whole-line pair",
+    "paths": 186,
+    "example": {
+      "path": "vaults/imported/documents/luca-landucci_diary/1507-02-08-[9353314c].ink",
+      "owner": "cc21fa42-f316-4427-8ddb-b6a32a1d42ff",
+      "text": "in Bolognia.",
+      "mark": {
+        "end": 11,
+        "id": "be49606c-67ea-4263-85df-331bc2410f10",
+        "metadata": [],
+        "start": 0,
+        "type": "block/font/size",
+        "value": "0.8em",
+        "zeroPoint": false
+      },
+      "whole": {
+        "id": "be49606c-67ea-4263-85df-331bc2410f10",
+        "metadata": [],
+        "type": "block/font/size",
+        "value": "0.8em"
+      },
+      "original": [
+        {
+          "revision": "fbc2d74",
+          "path": "data/luca-landucci_diary/1507-02-08-[9353314c].json",
+          "sha256": "3b0519a86a41f90c460557cfd99fbb141af15fb028dd08da34a0267e9483ee2d",
+          "text": "in Bolognia.",
+          "mark": {
+            "id": "be49606c-67ea-4263-85df-331bc2410f10",
+            "type": "block/font/size",
+            "start": 0,
+            "end": 11,
+            "value": "0.8em",
+            "zeroPoint": false,
+            "metadata": []
+          },
+          "whole": [
+            {
+              "id": "be49606c-67ea-4263-85df-331bc2410f10",
+              "type": "block/font/size",
+              "value": "0.8em",
+              "metadata": []
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

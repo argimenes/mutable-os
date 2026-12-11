@@ -1,0 +1,40 @@
+TAP version 13
+# (node:65275) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a synchronous canonical edit during first native style resolution preserves the live passage
+not ok 1 - a synchronous canonical edit during first native style resolution preserves the live passage
+  ---
+  duration_ms: 115.834666
+  location: '/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/qualification/emergence-ic2a/resolver-lifetime.mjs:40:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    'abcd' !== 'Xabcd'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'Xabcd'
+  actual: 'abcd'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/qualification/emergence-ic2a/resolver-lifetime.mjs:55:22)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:934:25)
+    Test.start (node:internal/test_runner/test:833:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: self-withdrawal inside the returned style getter cannot put retired size back on the passage
+ok 2 - self-withdrawal inside the returned style getter cannot put retired size back on the passage
+  ---
+  duration_ms: 29.767834
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1007.746834

@@ -118,6 +118,10 @@ A notification can synchronously update the consumer’s damage set and enqueue 
 
 The occurrence owns measured fragment paths. Its drawing owns the class applied to their group. A requester changes its edition-local set of Property IDs synchronously. The provider samples the effective Boolean at each eligible entry, and the drawing reconciles a superseded class write before the request stack settles. Retiring the mount or drawing immediately ends entry. Revocation of one requester can still refresh a surviving drawing. Hover reuses the installed paths and incurs zero native range reads on the qualified Flint workload. [Programme IV qualification and state ownership](../semantica/ARCHITECTURAL_RECURRENCE_TRANSLATION.md)
 
+## I-C2A occurrence geometry
+
+A changed authored size is joined to the affected header and its indexed native runs. The projection fences metric damage before a dependent reader can report stale coordinates. The existing Frame Coordinator reconciles layout, measures demanded physical fragments in this Text occurrence and paints retained SVG. A paint-only change reuses valid fragments. Native CSS moves downstream Blocks, whose local overlay and text translate together. [I-C2A qualification](../verification/emergence-ic2a/report.md)
+
 ## Glossary
 
 - [Nexus](../ontology/glossary.md#term-nexus) — An operation whose simplicity, correctness or cost disproportionately affects surrounding code.

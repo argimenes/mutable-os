@@ -1,0 +1,76 @@
+TAP version 13
+# (node:64591) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: value-dependent registration admits only positive finite relative metrics
+not ok 1 - value-dependent registration admits only positive finite relative metrics
+  ---
+  duration_ms: 0.888833
+  location: '/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/test/relative-typography.test.mjs:14:1'
+  failureType: 'testCodeFailure'
+  error: 'Expected Standoff render callback'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    StandoffRenderers.register (file:///Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/html/standoff-rendering.ts:138:47)
+    TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/test/relative-typography.test.mjs:16:12)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:934:25)
+    Test.start (node:internal/test_runner/test:833:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: native size precedence survives reversed binding order and same-extent replacement
+not ok 2 - native size precedence survives reversed binding order and same-extent replacement
+  ---
+  duration_ms: 51.301666
+  location: '/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/test/relative-typography.test.mjs:25:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    '0.78em' !== '1.56em'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '1.56em'
+  actual: '0.78em'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/test/relative-typography.test.mjs:35:12)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:934:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:633:18)
+    Test.postRun (node:internal/test_runner/test:1045:19)
+    Test.run (node:internal/test_runner/test:973:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: a paired Landucci size retains both historical identities and reports its visual disposition
+not ok 3 - a paired Landucci size retains both historical identities and reports its visual disposition
+  ---
+  duration_ms: 40.48125
+  location: '/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/test/relative-typography.test.mjs:48:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Unqualified or retired Property block/font/size
+    + actual - expected
+    
+    + 'protected'
+    - 'editable'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'editable'
+  actual: 'protected'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/test/relative-typography.test.mjs:51:10)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 0
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1050.16125

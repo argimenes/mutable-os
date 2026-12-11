@@ -229,6 +229,8 @@ Phase VI candidate. [NP01](#np01) · [NP03](#np03) · [NP04](#np04) · [NP05](#n
 <a id="ds10"></a>
 ### DS10 · Occurrence reconciliation state
 
+**I-C2A implementation binding.** A mounted Segment retains its last immutable header and native declaration. Reverse run membership locates the contributions affected by replacement or withdrawal. Geometry requests remain occurrence-local, and subsequent wrapped lines may depend on the changed metrics. Style installation is shared by browser Document while eligibility belongs to each mounted root. The last consumer releases the installation. [Run and stylesheet ownership](../verification/emergence-ic2a/report.md) · [Independent release and cost checks](../verification/emergence-ic2a/independent-review.md)
+
 Phase VI candidate. [NP05](#np05) · [OCC](../ontology/entity-catalogue.md#occ) · [SEL](../ontology/entity-catalogue.md#sel) · [SYNC](../ontology/entity-catalogue.md#sync)
 
 | Passport field | Design and justification |

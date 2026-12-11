@@ -1,0 +1,74 @@
+{
+  "browser": "158.0.8127.108",
+  "legacySize": "16px",
+  "legacyWithdrawal": "20px",
+  "positions": [
+    {
+      "label": "mount",
+      "scale": 0.8,
+      "x": 0,
+      "y": 53.390625,
+      "width": 57.296875,
+      "caretX": 17.859375,
+      "caretY": 53.390625
+    },
+    {
+      "label": "same-extent change",
+      "scale": 2,
+      "x": 33.03125,
+      "y": 171,
+      "width": 57.296875,
+      "caretX": 50.890625,
+      "caretY": 171
+    },
+    {
+      "label": "undo",
+      "scale": 0.8,
+      "x": 0,
+      "y": 53.390625,
+      "width": 57.296875,
+      "caretX": 17.859375,
+      "caretY": 53.390625
+    },
+    {
+      "label": "redo",
+      "scale": 2,
+      "x": 33.03125,
+      "y": 171,
+      "width": 57.296875,
+      "caretX": 50.890625,
+      "caretY": 171
+    },
+    {
+      "label": "font pending",
+      "scale": 2,
+      "x": 33.03125,
+      "y": 171,
+      "width": 57.296875,
+      "caretX": 50.890625,
+      "caretY": 171
+    },
+    {
+      "label": "font available",
+      "scale": 2,
+      "x": 0,
+      "y": 253,
+      "width": 72,
+      "caretX": 24,
+      "caretY": 253
+    }
+  ],
+  "equivalentAndPaintLayoutReads": 0,
+  "trials": [
+    {
+      "sizeProperties": 1,
+      "committedCharacters": 12,
+      "unrelatedResolutions": 0
+    },
+    {
+      "sizeProperties": 64,
+      "committedCharacters": 12,
+      "unrelatedResolutions": 0
+    }
+  ]
+}

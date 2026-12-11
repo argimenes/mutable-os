@@ -119,6 +119,10 @@ The human decisions on local authority, the scope of the workspace graph, Mutabi
 
 The first-edit versus first-save Adoption prompt remains a product decision. The Media Census must establish legacy anchor units and lossless treatment of provider-owned bytes and linked assets. Record a read-only state where safe editing has no proof. Human use and representative measurements determine the first V1 workload. [Roadmap](../specifications/chrysalis-i/roadmap.md) · [Two inspected sources](../verification/final-chrysalis/readiness.md)
 
+## I-C2A review questions
+
+Do the two occurrence witnesses justify separating independently selectable UI, typography and material theme families at I-C2B? Which preference store should Identification I expose to the existing occurrence reader? The candidate retains partial lineage for nested historical media and limits browser qualification to Chromium. [I-C2A qualification](../verification/emergence-ic2a/report.md)
+
 ## Glossary
 
 - [Dossier](../ontology/glossary.md#concept-dossier) — The early archaeology treats a Dossier as a candidate collection of research material. The later proposal gives it an authored composition, navigation and revision of its own.

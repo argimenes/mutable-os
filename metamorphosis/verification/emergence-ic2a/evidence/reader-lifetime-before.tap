@@ -1,0 +1,37 @@
+TAP version 13
+# (node:65628) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a synchronous canonical edit during first native style resolution preserves the live passage
+ok 1 - a synchronous canonical edit during first native style resolution preserves the live passage
+  ---
+  duration_ms: 182.816458
+  ...
+# Subtest: self-withdrawal inside the returned style getter cannot put retired size back on the passage
+ok 2 - self-withdrawal inside the returned style getter cannot put retired size back on the passage
+  ---
+  duration_ms: 20.885834
+  ...
+# Subtest: a throwing field or reentrant date reader cannot escape the dialog failure boundary
+not ok 3 - a throwing field or reentrant date reader cannot escape the dialog failure boundary
+  ---
+  duration_ms: 15.573375
+  location: '/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/qualification/emergence-ic2a/resolver-lifetime.mjs:77:1'
+  failureType: 'testCodeFailure'
+  error: 'Independently supplied date placeholder failed'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    get lexical (file:///Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/qualification/emergence-ic2a/resolver-lifetime.mjs:86:25)
+    openScholarlyInspection (file:///Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/extensions/edition-scholarly-inspection.mjs:51:39)
+    TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/qualification/emergence-ic2a/resolver-lifetime.mjs:85:3)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 2
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1073.623125

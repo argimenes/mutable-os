@@ -1,0 +1,49 @@
+{
+  "paths": 5141,
+  "previousAdmissions": 1908,
+  "currentAdmissions": 1978,
+  "gains": 70,
+  "lostAdmissions": [],
+  "changedFirstReasons": [
+    {
+      "from": "Unqualified or retired Property block/font/size",
+      "to": "Unqualified Block Property tei/textstructure/salute",
+      "paths": 1
+    },
+    {
+      "from": "Unqualified or retired Property block/font/size",
+      "to": "Unqualified or retired Property attitude/belief",
+      "paths": 1
+    },
+    {
+      "from": "Unqualified or retired Property block/font/size",
+      "to": "Unqualified or retired Property attitude/grief",
+      "paths": 3
+    },
+    {
+      "from": "Unqualified or retired Property block/font/size",
+      "to": "Unqualified or retired Property codex/meta-relation-reference",
+      "paths": 4
+    },
+    {
+      "from": "Unqualified or retired Property block/font/size",
+      "to": "Unqualified or retired Property highlight",
+      "paths": 1
+    },
+    {
+      "from": "Unqualified or retired Property block/font/size",
+      "to": "Unqualified or retired Property named-entity/agent",
+      "paths": 1
+    },
+    {
+      "from": "Unqualified or retired Property block/font/size",
+      "to": "Unqualified or retired Property subject",
+      "paths": 1
+    },
+    {
+      "from": "Unqualified or retired Property block/font/size",
+      "to": "editable",
+      "paths": 70
+    }
+  ]
+}

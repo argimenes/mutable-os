@@ -1,0 +1,12 @@
+node:internal/modules/run_main:122
+    triggerUncaughtException(
+    ^
+
+page.evaluate: Error: Rejected compound update changed established typography
+    at assert (eval at evaluate (:290:30), <anonymous>:7:59)
+    at eval (eval at evaluate (:290:30), <anonymous>:55:5)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/qualification/emergence-ic2a/stylesheet-oracle.mjs:20:27
+
+Node.js v22.12.0

@@ -1,0 +1,6 @@
+{
+  "mountedConsumers": 256,
+  "headInsertions": 1,
+  "intermediateHeadMutations": 0,
+  "finalHeadRemovals": 1
+}

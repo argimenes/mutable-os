@@ -6,6 +6,9 @@ The implementation terminology and operation verbs below govern current source. 
 
 | Term | Kind | Working definition and collision to avoid |
 |---|---|---|
+| <a id="term-presentation-effect"></a>Presentation effect | Presentation contract | Potential consequence of a contribution, such as paint, text metrics, spatial flow or compositing. Effective damage depends on the declarations that actually win in an occurrence. |
+| <a id="term-geometry-dependency"></a>Geometry dependency | Presentation contract | A consumer's requirement for valid measured coordinates. A retained SVG stroke consumes local text fragments even when changing its colour leaves glyph metrics intact. |
+| <a id="term-scholarly-convention-binding"></a>Scholarly convention binding | Authored metadata | A versioned identifier retaining the interpretation context of an assertion across changes of Cabinet, reader and appearance. |
 | <a id="term-plum"></a>Plum | Engineering vocabulary | An especially successful observed behaviour whose workload and measurements should be retained through later changes. Fast Document opening and responsive typing are the I-B examples. |
 | <a id="concept-application"></a>Application | Runtime participant | A definition registers a starter. Each running instance owns its own lifetime, optional Window, operations and private state. Resources and their presentations have separate identities and may be shared by several instances. |
 | <a id="concept-document"></a>Document | Composite resource | Identifiable authored content with a live revision, bindings and views. A filename locates a saved representation. A tab hosts a working presentation. |
