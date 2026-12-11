@@ -92,6 +92,17 @@ export interface OpenRequest {
   /** Typed by the resource service handling this category. */
   value: unknown;
 }
+/** The host supplies the original consumer grant and a jointly revocable scope.
+ * A service factory must preserve that scope through retained operations.
+ * Already admitted resource leases retain their own authority and lifetime. */
+export interface ServiceBorrow {
+  /** Original calling Application generation, suitable for authority admission. */
+  readonly grant: ApplicationGrant;
+  /** Expires with consumer, provider or an explicitly narrower caller lifetime. */
+  readonly signal: AbortSignal;
+}
+export type ServiceCapabilityFactory = (borrow: ServiceBorrow) => unknown;
+
 export interface ApplicationContext {
   /** Stable identity independent of presenters and resources. */
   readonly id: string;
@@ -115,6 +126,9 @@ export interface ApplicationContext {
   publish(capabilities: ReadonlyMap<string, unknown> | undefined): void;
   /** Borrow a named port from the captured source, or the current source for an independent inspector. */
   capability(key: string): unknown;
+  /** Borrow one ready, declared Service capability independently of focus. Use
+   * an optional signal to expire just this acquisition before the Application. */
+  service(key: string, lifetime?: AbortSignal): unknown;
   /** Request another registered definition. */
   launch(key: string, input?: LaunchInput): Promise<string>;
   /** List detached launcher and handler metadata. Executable starters are private to registration. */
@@ -125,6 +139,8 @@ export interface ApplicationContext {
   close(): Promise<boolean>;
 }
 export interface ApplicationInstance {
+  /** Exact factories supplied by a resident definition after successful startup. */
+  services?: ReadonlyMap<string, ServiceCapabilityFactory>;
   /** Capture JSON state only on an explicit persistence or withdrawal boundary. */
   capture?(): unknown;
   /** Retain ownership of any canonical Workspace routes even if a member is offline. */
@@ -145,7 +161,7 @@ export interface ApplicationInstance {
 }
 /** Metadata used by launchers, contextual instrument controls and file handlers. */
 export type ApplicationDescription = Readonly<
-  Pick<ApplicationDefinition, 'key' | 'title' | 'icon' | 'launcher' | 'requires' | 'handles'>
+  Pick<ApplicationDefinition, 'key' | 'title' | 'icon' | 'launcher' | 'requires' | 'handles' | 'resident'>
 >;
 export interface ApplicationDefinition {
   /** Stable provider identifier. */
@@ -162,6 +178,14 @@ export interface ApplicationDefinition {
   singleton?: boolean;
   /** False for transient dialogs and captured interactions. */
   persistent?: boolean;
+  /** A resident generation starts at runtime boot, lives outside Workspace
+   * arrangements and publishes headless capabilities to authenticated callers. */
+  resident?: {
+    /** Capability keys supplied by a ready generation. */
+    provides: readonly string[];
+    /** Capability keys which must have ready providers at startup. */
+    requires?: readonly string[];
+  };
   /** Accept contextual selection on activation even before the first resource opens. */
   suppliesContext?: boolean;
   /** Pin this instance to a source generation exporting every listed port. */

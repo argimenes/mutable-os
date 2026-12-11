@@ -141,7 +141,7 @@ export async function startDesktop({
             : { schema: 2, instances: [] },
         prepared?.workspace.routes ?? [],
       );
-      if (!(await host.shutdown(previous ? saveLayout : undefined))) {
+      if (!(await host.retireWorkspace(previous ? saveLayout : undefined))) {
         await services.release(prepared);
         return false;
       }
@@ -165,6 +165,7 @@ export async function startDesktop({
   const shell = { host, activate, saveLayout, notice };
   for (const definition of typeof definitions === 'function' ? definitions(shell) : definitions)
     host.register(definition);
+  await host.startServices();
   const menuButton = document.getElementById('cabinet-menu');
   if (menuButton) {
     menuButton.hidden = !menu.cabinet;

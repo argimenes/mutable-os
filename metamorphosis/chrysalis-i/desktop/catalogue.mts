@@ -13,6 +13,8 @@ export function createDefinitionCatalogue(
   const definitions = new Map<string, ApplicationDefinition>();
   const registrations = new Map<string, symbol>();
   const shortcuts = new Map<string, ApplicationDefinition[]>();
+  /** Service keys belong to one admitted definition at a time. */
+  const providers = new Map<string, ApplicationDefinition>();
   /** Copy and validate extension-declared vocabulary before publication to untyped callers. */
   function copyKeys(keys: readonly string[] | undefined) {
     if (keys === undefined) return undefined;
@@ -34,14 +36,24 @@ export function createDefinitionCatalogue(
       definitions.has(key)
     )
       throw Error('Invalid Application registration');
+    const resident = definition.resident && Object.freeze({
+      provides: copyKeys(definition.resident.provides) ?? [],
+      requires: copyKeys(definition.resident.requires),
+    });
+    if (resident && (
+      !resident.provides.length || new Set(resident.provides).size !== resident.provides.length ||
+      resident.provides.some(name => !name || providers.has(name)) || requires?.length ||
+      handles?.length || definition.suppliesContext || definition.launchGesture
+    )) throw Error('Invalid resident Service registration or capability collision');
     definition = Object.freeze({
       key,
       title,
       icon,
-      launcher,
+      launcher: resident ? false : launcher,
+      resident,
       suppliesContext: definition.suppliesContext,
-      singleton: definition.singleton,
-      persistent: definition.persistent,
+      singleton: resident ? true : definition.singleton,
+      persistent: resident ? false : definition.persistent,
       launchGesture: definition.launchGesture,
       start: Function.prototype.bind.call(start, definition),
       requires: copyKeys(requires),
@@ -50,6 +62,7 @@ export function createDefinitionCatalogue(
     const generation = Symbol();
     registrations.set(definition.key, generation);
     definitions.set(definition.key, definition);
+    for (const capability of resident?.provides ?? []) providers.set(capability, definition);
     if (definition.launchGesture)
       shortcuts.set(definition.launchGesture, [
         ...(shortcuts.get(definition.launchGesture) ?? []),
@@ -64,6 +77,7 @@ export function createDefinitionCatalogue(
   function remove(def: ApplicationDefinition) {
     const key = def.key;
     definitions.delete(key);
+    for (const capability of def.resident?.provides ?? []) providers.delete(capability);
     registrations.delete(key);
     if (def.launchGesture) {
       const remaining = shortcuts.get(def.launchGesture)?.filter((d) => d !== def) ?? [];
@@ -77,10 +91,12 @@ export function createDefinitionCatalogue(
     // The admitted arrays contain only frozen strings. Sharing these immutable lists
     // avoids recopying vocabulary while keeping every executable registration private.
     discover: (): readonly ApplicationDescription[] =>
-      [...definitions.values()].map(({ key, title, icon, launcher, handles, requires }) =>
-        Object.freeze({ key, title, icon, launcher, handles, requires }),
+      [...definitions.values()].map(({ key, title, icon, launcher, handles, requires, resident }) =>
+        Object.freeze({ key, title, icon, launcher, handles, requires, ...(resident ? { resident } : {}) }),
       ),
     get: (key: string) => definitions.get(key),
+    serviceProvider: (capability: string) => providers.get(capability),
+    residents: () => [...definitions.values()].filter(definition => definition.resident),
     shortcuts: (gesture: string) => shortcuts.get(gesture) ?? [],
   };
 }

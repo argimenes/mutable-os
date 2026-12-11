@@ -588,4 +588,59 @@
       The new mention joins the same semantic group.
     </ensures>
   </scenario>
+  <scenario id="Service.Startup" exercises="assertion:ResidentServiceAcquisition" boundary="lifetime" origin="revisions/resident-services.xml#Service.Startup">
+    <given>Services and ordinary Applications are independently registered.</given>
+    <when>Boot with a declared dependency and a cyclic or failed provider.</when>
+    <ensures>Start healthy services headlessly in dependency order. Refuse a cycle and isolate startup failures.</ensures>
+  </scenario>
+  <scenario id="Service.ReplacementAndIndependence" exercises="assertion:ResidentServiceAcquisition" boundary="lifetime" origin="revisions/resident-services.xml#Service.ReplacementAndIndependence">
+    <given>A live consumer has acquired a resident capability.</given>
+    <when>Close a consumer, switch Workspace, then withdraw and replace the resident definition.</when>
+    <ensures>Keep the service through the consumer and Workspace transitions. Retire old borrows and resolve new acquisitions through the replacement.</ensures>
+  </scenario>
+  <scenario id="Gateway.DocumentWithoutKnowledge" exercises="assertion:GatewayAuthoritySeparation" boundary="authority" origin="revisions/resident-services.xml#Gateway.DocumentWithoutKnowledge">
+    <given>Two participants and a failing Graph provider.</given>
+    <when>Acquire the same saved Document, edit and save, then close one participant.</when>
+    <ensures>Share the Document under its existing lease and conditional Save rules. Preserve independent presentation and survivor state.</ensures>
+  </scenario>
+  <scenario id="Gateway.CommittedEvents" exercises="assertion:GatewayAuthoritySeparation" boundary="coherence" origin="revisions/resident-services.xml#Gateway.CommittedEvents">
+    <given>A successful Knowledge write and independent observers, including a failing observer.</given>
+    <when>Install the canonical commit and deliver its notice.</when>
+    <ensures>Do not change the mutation result. Eligible observers see the established change.</ensures>
+  </scenario>
+  <scenario id="Gateway.ParticipationAtCommit" exercises="assertion:GatewayAuthoritySeparation" boundary="authority" origin="revisions/resident-services.xml#Gateway.ParticipationAtCommit">
+    <given>A pending attributed write and a changed Profile.</given>
+    <when>Validate the write and recover an equivalent retry.</when>
+    <ensures>The executing authority refuses a substituted origin and a committed receipt recovers the original attribution.</ensures>
+  </scenario>
+  <scenario id="Graph.SharedReadCancellation" exercises="assertion:EligibleSharedKnowledgeWork" boundary="lifetime" origin="revisions/resident-services.xml#Graph.SharedReadCancellation">
+    <given>Two consumers request the same exact record in one Cabinet activation.</given>
+    <when>One withdraws before the result, or both withdraw.</when>
+    <ensures>Use one underlying read and preserve the surviving demand. Cancel obsolete work after the last release.</ensures>
+  </scenario>
+  <scenario id="Graph.InvalidationAndIsolation" exercises="assertion:EligibleSharedKnowledgeWork" boundary="coherence" origin="revisions/resident-services.xml#Graph.InvalidationAndIsolation">
+    <given>A read is outstanding and a target commits or the Cabinet activation changes.</given>
+    <when>Resolve the old read and read again.</when>
+    <ensures>Refuse or replace the obsolete result, preserve unrelated work, and deliver only within the current acquisition.</ensures>
+  </scenario>
+  <scenario id="Edition.SemanticSummary" exercises="assertion:DemandScopedMentionProjection" boundary="identity" origin="revisions/resident-services.xml#Edition.SemanticSummary">
+    <given>A scoped edition contains scalar and qualified references to one Entity.</given>
+    <when>Inspect its Document summary and LER.</when>
+    <ensures>Group and count by referent while preserving the authored values.</ensures>
+  </scenario>
+  <scenario id="Edition.IndependentResonance" exercises="assertion:DemandScopedMentionProjection" boundary="coherence" origin="revisions/resident-services.xml#Edition.IndependentResonance">
+    <given>Ink and LER both use resonance or membership.</given>
+    <when>Close LER, change actual membership and move the pointer across text.</when>
+    <ensures>Ink retains an eligible incremental projection. Pointer movement and plain rebases do not repeat a header census.</ensures>
+  </scenario>
+  <scenario id="Agent.ExecutionCapability" exercises="assertion:ScopedAgentProposal" boundary="authority" origin="revisions/resident-services.xml#Agent.ExecutionCapability">
+    <given>A provider receives a scoped passage and record reader.</given>
+    <when>Request an operation outside that execution and retire the run.</when>
+    <ensures>Withhold ambient access and refuse late publication.</ensures>
+  </scenario>
+  <scenario id="Agent.ProposalReview" exercises="assertion:ScopedAgentProposal" boundary="coherence" origin="revisions/resident-services.xml#Agent.ProposalReview">
+    <given>A structured proposal targets a captured passage.</given>
+    <when>Reject, accept, or change the passage before accepting.</when>
+    <ensures>Reject and stale confirmation install nothing. Acceptance dispatches the existing authoring command. Undo, Redo and manual Save retain their roles. Keep agent origin separate from reviewer and durable attribution.</ensures>
+  </scenario>
 </scenarios>

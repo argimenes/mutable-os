@@ -1166,4 +1166,37 @@
       Knowledge integrity checking.
     </ensures>
   </assertion>
+  <assertion id="ResidentServiceAcquisition" bearer="concept:ResidentService concept:ApplicationHost" concerns="concept:ApplicationSovereignty" modality="requirement" origin="revisions/resident-services.xml#ResidentServiceAcquisition">
+    <scope>Registered headless Applications and their declared service capabilities.</scope>
+    <when>A runtime starts, a participant borrows a capability, or a provider retires.</when>
+    <ensures>Install ready providers in dependency order without requiring a presentation. Refuse missing or cyclic startup dependencies.</ensures>
+    <ensures>A replacement definition serving the same declared capability can satisfy a new acquisition.</ensures>
+    <ensures>Scope a borrow to its consumer and its provider. Consumer retirement or Workspace switch does not retire a runtime Service. Full shutdown releases dependants first.</ensures>
+  </assertion>
+  <assertion id="GatewayAuthoritySeparation" bearer="concept:ServiceCapabilityAcquisition concept:CabinetKnowledgeAuthority" concerns="concept:ResourceOwnership" modality="requirement" origin="revisions/resident-services.xml#GatewayAuthoritySeparation">
+    <scope>Graph, Document and Identification gateway participation.</scope>
+    <when>An operation, read or notification crosses a gateway.</when>
+    <ensures>Commands and queries use explicit scoped operations. Notifications announce established outcomes, preserve useful ordering and isolate subscribers.</ensures>
+    <ensures>An independently admitted Document lease owns editing lifetime and persists without Graph or Identity access. Save remains explicit and conditional.</ensures>
+    <ensures>Use existing write authority, audit and receipt boundaries. An eligible retry recovers attribution from the admitted operation.</ensures>
+  </assertion>
+  <assertion id="EligibleSharedKnowledgeWork" bearer="concept:ResidentService concept:CabinetKnowledgeAuthority" concerns="concept:ComputationalCoherence concept:CabinetKnowledgeAuthority" modality="requirement" origin="revisions/resident-services.xml#EligibleSharedKnowledgeWork">
+    <scope>Concurrent equivalent reads of Cabinet Knowledge.</scope>
+    <when>Multiple eligible borrowers request the same record or an established write invalidates an in-flight read.</when>
+    <ensures>Share eligible requests within one activation, capability scope and exact identity query.</ensures>
+    <ensures>Release demand independently. Invalidation, withdrawal or the final release prevent stale result delivery.</ensures>
+  </assertion>
+  <assertion id="DemandScopedMentionProjection" bearer="concept:OccurrencePresentation concept:LocalEntityReferences" concerns="concept:ComputationalCoherence concept:DocumentIdentity" modality="requirement" origin="revisions/resident-services.xml#DemandScopedMentionProjection">
+    <scope>Derived Entity-reference membership at an edition source.</scope>
+    <when>Ink, LER or an explicit summary inspection needs Entity-reference membership.</when>
+    <ensures>Pin the applicable semantic scope. Count legacy and qualified representations of the same local Entity together.</ensures>
+    <ensures>Maintain membership incrementally while a consumer needs it. A Text Block offset rebase and a pointer gesture need no inventory scan. Release the projection when demand ends.</ensures>
+  </assertion>
+  <assertion id="ScopedAgentProposal" bearer="concept:AgentProposal concept:ResidentService" concerns="concept:ApplicationSovereignty concept:ParticipationSession" modality="requirement" origin="revisions/resident-services.xml#ScopedAgentProposal">
+    <scope>Human review of one execution-bound structured agent proposal.</scope>
+    <when>An agent provider runs, submits, cancels or offers a proposal to the authoring authority.</when>
+    <ensures>Expose only the capabilities explicitly granted for the execution. Keep ordinary typing independent of agent activity.</ensures>
+    <ensures>Proposed, authored and persisted states are distinct. A stale, rejected or late proposal installs no annotation.</ensures>
+    <ensures>Accepted proposals use the ordinary Document authoring operation and preserve the distinction between provider origin, approval and installation.</ensures>
+  </assertion>
 </assertions>

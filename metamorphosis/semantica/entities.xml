@@ -135,4 +135,7 @@
   <authority id="CabinetKnowledgeAuthority" definition="Owns canonical Cabinet Knowledge records, domain mutation validation, durable revision continuity and publication of committed outcomes." />
   <authority id="LocalIdentityAuthority" definition="Owns declared local Actors, Profile associations and the selected participation interval. Operational grants and Cabinet mutation authority have separate owners." />
   <authority id="InteractionModeAuthority" definition="The input gateway and its scoped publisher binding admit temporary gesture handlers, order active frames and release them at lifetime expiry." />
+  <participant id="ResidentService" definition="A provider Application whose installed runtime generation supplies declared headless capabilities independently of any consumer or Workspace arrangement." />
+  <contract id="ServiceCapabilityAcquisition" definition="A borrow of a declared operation scoped jointly by the provider, the calling Application and any narrower caller lifetime." />
+  <participant id="AgentProposal" definition="A detached requested scholarly change offered by an identified execution for review before entry to Document authority." />
 </entities>

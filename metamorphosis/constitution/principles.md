@@ -89,6 +89,11 @@ Astra is the first consumer of the prospective SDK. To review a foundational cha
 
 The named Mutable disciplines and passport conventions are project formulations. The historical works supply narrower, attributable ideas and do not prescribe Mutable’s object model or implementation.
 
+<a id="minimum-necessary-knowledge"></a>
+### Minimum Necessary Knowledge
+
+Give each component the knowledge needed for its own responsibilities. Place infrastructure details with the providers that negotiate access, coordinate eligible work and maintain coherence. Consumers depend on the capabilities they use and their admission, lifetime and failure contracts. An authority continues to admit operations and establish outcomes when a Gateway negotiates access on its behalf. Demonstrate this principle by removing concrete infrastructure dependencies from consuming components and substituting an independently registered provider.
+
 <a id="extensibility-boundary-integrity"></a>
 ### Extensibility Boundary Integrity
 
