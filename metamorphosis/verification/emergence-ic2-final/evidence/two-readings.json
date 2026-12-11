@@ -1,0 +1,40 @@
+{
+  "browser": "158.0.8127.108",
+  "venetian": {
+    "text": "in Bolognia.",
+    "size": "15.2px",
+    "font": "Palatino, \"Palatino Linotype\", \"Book Antiqua\", Georgia, serif",
+    "width": 479,
+    "height": 17,
+    "zoom": "1"
+  },
+  "contemporary": {
+    "text": "in Bolognia.",
+    "size": "13.6px",
+    "font": "system-ui, \"Helvetica Neue\", sans-serif",
+    "width": 605,
+    "height": 16,
+    "zoom": "1"
+  },
+  "enlarged": {
+    "text": "in Bolognia.",
+    "size": "15.2px",
+    "font": "Palatino, \"Palatino Linotype\", \"Book Antiqua\", Georgia, serif",
+    "width": 383,
+    "height": 21,
+    "zoom": "1.25"
+  },
+  "paletteWork": {
+    "reads": 0,
+    "colors": [
+      "rgb(220, 230, 237)",
+      "rgb(220, 230, 237)"
+    ]
+  },
+  "dirtyAfterStyle": false,
+  "fileRequestsDuringStyle": 0,
+  "retainedText": true,
+  "platformIme": true,
+  "manualSaveAndColdReopen": true,
+  "errors": []
+}

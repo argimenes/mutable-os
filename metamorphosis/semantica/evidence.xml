@@ -493,4 +493,42 @@
     <observed>The independent six-test run passed, including both moved files, original lexical metadata and provider withdrawal.</observed>
     <limitations>Qualifies identification of an interpretation provider and lexical fidelity. Calendar conversion is unqualified.</limitations>
   </record>
+  <record id="CollectiveBaseline" revision="02fef594adde2732b3a8956ffc8dae89f38a3df4" kind="reported-execution" producer="I-C2 Final qualification" locator="../verification/emergence-ic2-final/evidence/collective-before.log" result="fail">
+    <contradicts ref="assertion:CollectivePresentationCoherence" />
+    <procedure>Apply overlapping header replacements before Layout.</procedure>
+    <expected>Suffix agrees with browser reference.</expected>
+    <observed>Cached x was 33.03125, expected zero.</observed>
+    <limitations>Fixed Chrome specimen.</limitations>
+  </record>
+  <record id="CollectiveQualification" revision="b47938318f9f09dad7cef2842dff1160a107d809" kind="reported-execution" producer="I-C2 Final qualification" locator="../verification/emergence-ic2-final/evidence/collective.json" result="pass">
+    <supports ref="assertion:CollectivePresentationCoherence" />
+    <supports ref="assertion:EffectivePresentationEconomy" />
+    <procedure>Reverse updates, withdraw a provider and navigate before the frame. Increase unrelated size population.</procedure>
+    <expected>Correct suffix and local work.</expected>
+    <observed>Both orders matched. Reading switches visited one demand at either density.</observed>
+    <limitations>One browser and font specimen.</limitations>
+  </record>
+  <record id="InterfaceAndReading" revision="f38e723bcef647c70cb5336bdb7d18c31ba63a4a" kind="reported-execution" producer="I-C2 Final qualification" locator="../verification/emergence-ic2-final/evidence/two-readings.json" result="pass">
+    <supports ref="assertion:IndependentThematicPolicies" />
+    <supports ref="assertion:ExtensionOwnedPresentationAssets" />
+    <procedure>Switch the palette while Flint and Cabinet are mounted and two editions select distinct fonts.</procedure>
+    <expected>Shared chrome colours, independent readings and manual Save.</expected>
+    <observed>Both consumers acquired the selected colour with zero native range reads. IME and cold reopen passed.</observed>
+    <limitations>Production Chrome installation.</limitations>
+  </record>
+  <record id="CompatibleThemeOffers" revision="f38e723bcef647c70cb5336bdb7d18c31ba63a4a" kind="reported-execution" producer="I-C2 Final qualification" locator="../verification/emergence-ic2-final/evidence/packages.log" result="pass">
+    <supports ref="assertion:DiscoverableThemeConstruction" />
+    <supports ref="assertion:ExtensionOwnedPresentationAssets" />
+    <procedure>Register an independent package, acquire twice and try a conflicting successor.</procedure>
+    <expected>Immutable compatible offer, intact peer, last release removes installation.</expected>
+    <observed>All assertions passed.</observed>
+    <limitations>Static registration before controls mount.</limitations>
+  </record>
+  <record id="SQLiteResourceSurvey" revision="02fef594adde2732b3a8956ffc8dae89f38a3df4" kind="source-observation" producer="I-C2 Final qualification" locator="../verification/emergence-ic2-final/persistence.md" result="observed">
+    <supports ref="assertion:PersistenceAuthorityAdmission" />
+    <procedure>Inspect migrations, writer, checkpoint projection, importer and retrieval sources.</procedure>
+    <expected>Identify authority and recovery boundaries for admission.</expected>
+    <observed>Three proposed authority boundaries and a first CARDex slice.</observed>
+    <limitations>Read-only source investigation. Implementation and acceptance pending.</limitations>
+  </record>
 </evidence>

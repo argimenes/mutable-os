@@ -1,0 +1,48 @@
+{
+  "mode": "current",
+  "node": "v22.12.0",
+  "os": "darwin 27.2.0 arm64",
+  "sameProcess": {
+    "results": [
+      {
+        "addition": "A",
+        "outcome": "conflict"
+      },
+      {
+        "addition": "B",
+        "outcome": "acknowledged"
+      }
+    ],
+    "installed": "BOriginal"
+  },
+  "crossProcess": {
+    "results": [
+      {
+        "addition": "A",
+        "outcome": "acknowledged"
+      },
+      {
+        "addition": "B",
+        "outcome": "conflict"
+      }
+    ],
+    "installed": "AOriginal"
+  },
+  "shutdown": {
+    "whilePending": {
+      "addition": "B",
+      "outcome": "conflict"
+    },
+    "processExit": "SIGTERM after installation",
+    "afterExit": {
+      "addition": "B",
+      "outcome": "acknowledged"
+    },
+    "finalText": "BAOriginal"
+  },
+  "release": {
+    "retiredEditor": true,
+    "acceptedSaveAcknowledged": true,
+    "laterSaveAcknowledged": true
+  }
+}

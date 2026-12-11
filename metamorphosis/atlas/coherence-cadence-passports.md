@@ -122,6 +122,10 @@ The occurrence owns measured fragment paths. Its drawing owns the class applied 
 
 A changed authored size is joined to the affected header and its indexed native runs. The projection fences metric damage before a dependent reader can report stale coordinates. The existing Frame Coordinator reconciles layout, measures demanded physical fragments in this Text occurrence and paints retained SVG. A paint-only change reuses valid fragments. Native CSS moves downstream Blocks, whose local overlay and text translate together. [I-C2A qualification](../verification/emergence-ic2a/report.md)
 
+### I-C2 Final · collective metric eligibility
+
+The occurrence keeps changed native Segment keys through Layout. The run directory owns installed declarations and reverse membership. At preparation, source reconciliation joins current anchors, partitions the affected spans and compares each run’s installed and final CSS metrics once. Masked declarations remain in membership. A pending key fences cached slices and immediate caret reads until the existing coordinator reconciles it. Repartitioned highlight endpoints are repaired before Measure. A later Paint or Measure mutation owes another Layout. [Qualification](../verification/emergence-ic2-final/report.md)
+
 ## Glossary
 
 - [Nexus](../ontology/glossary.md#term-nexus) — An operation whose simplicity, correctness or cost disproportionately affects surrounding code.
