@@ -855,4 +855,66 @@
     <observed>Chrome preserved authored bytes and original attribution, recovered the equivalent receipt, and refused the stale origin.</observed>
     <limitations>Local declared Actors with disposable settings.</limitations>
   </record>
+  <record id="EmergenceIIBFinalBaseline" revision="d69c64481e689d15b4a61154665de1c4b9de06b1" kind="reported-execution" producer="Emergence II-B Final qualification" locator="../verification/emergence-iib-final/evidence/baseline.txt" result="conflict">
+    <contradicts ref="scenario:Reference.LegacyDirectResolution" />
+    <contradicts ref="scenario:Reference.EquivalentRepresentations" />
+    <procedure>Run the independent edition inventory and pinned reader controls on the II-B baseline.</procedure>
+    <expected>A recognised scalar UUID resolves and joins its qualified local equivalent.</expected>
+    <observed>The scalar formed its own row. The pinned reader reported both ordinary UUIDs unqualified.</observed>
+    <limitations>The Final scenario declarations bind observations made on the baseline reader and inventory.</limitations>
+  </record>
+  <record id="EmergenceIIBFinalProduction" revision="c845221ee7787e7859a73cf6d8d347f6e116da4b" kind="reported-execution" producer="Emergence II-B Final qualification" locator="../verification/emergence-iib-final/evidence/research.json" result="pass">
+    <supports ref="scenario:Reference.LegacyDirectResolution" />
+    <supports ref="scenario:Reference.EquivalentRepresentations" />
+    <supports ref="scenario:Reference.SurvivesDocumentEvolution" />
+    <supports ref="scenario:Document.MissingEntity" />
+    <supports ref="scenario:Document.KnowledgeOffline" />
+    <supports ref="scenario:Reference.EntityRename" />
+    <supports ref="scenario:Reference.RetiredAndRestored" />
+    <supports ref="scenario:Authorship.SelectedEntityIdentity" />
+    <supports ref="scenario:LER.ResolvedLegacyAuthoring" />
+    <procedure>Open the real imported Michelangelo reading, then author and exercise lifecycle transitions in a disposable restore of the populated graph.</procedure>
+    <expected>The same Entity is selected and depicted across tools. Document operations remain available across target and provider states.</expected>
+    <observed>Two scalar and three new references were counted together. CARDex rename checked one identity. Retirement, restoration, relocation, independent Save and ordinary Ink passed.</observed>
+    <limitations>Production Chrome on macOS. Knowledge lifecycle commands and Document changes ran only in disposable Cabinets.</limitations>
+  </record>
+  <record id="EmergenceIIBFinalFocused" revision="c845221ee7787e7859a73cf6d8d347f6e116da4b" kind="reported-execution" producer="Emergence II-B Final qualification" locator="../verification/emergence-iib-final/evidence/focused.tap" result="pass">
+    <supports ref="scenario:Reference.EquivalentRepresentations" />
+    <supports ref="scenario:KnowledgeReference.EqualGuid" />
+    <supports ref="scenario:Reference.RetiredAndRestored" />
+    <supports ref="scenario:Document.KnowledgeOffline" />
+    <supports ref="scenario:Authorship.SelectedEntityIdentity" />
+    <procedure>Compare original and structured forms, equal GUIDs in a foreign Cabinet, observed retirement, refused initial acquisition, candidate supersession and public Document reassignment.</procedure>
+    <expected>Authoring preserves exact selection, scope and published availability. Existing Document mutation handles a new referent without a Knowledge reader.</expected>
+    <observed>A→B→A supersession was refused. Foreign and unknown targets remained distinguishable. Reassignment, replay and Save preserved the Property and extents.</observed>
+    <limitations>Focused provider and storage fixtures complement the production Chrome witness.</limitations>
+  </record>
+  <record id="EmergenceIIBFinalExplicitEvidence" revision="c845221ee7787e7859a73cf6d8d347f6e116da4b" kind="reported-execution" producer="Emergence II-B Final qualification" locator="../verification/emergence-iib-final/evidence/explicit.json" result="pass">
+    <supports ref="scenario:Reconciliation.CandidateWithoutCommit" />
+    <supports ref="scenario:Reconciliation.StaleConfirmation" />
+    <supports ref="scenario:Reconciliation.EquivalentRetry" />
+    <procedure>Request separate recorded interpretations for an actually unresolved Property, replace its source and lose an acknowledgement.</procedure>
+    <expected>The explicit path retains its source, attribution and equivalent durable result. The authored referent and its normal group do not change.</expected>
+    <observed>The changed file was refused, unconfirmed selection wrote nothing and the exact retry recovered an attributed record. The LER group remained a missing reference.</observed>
+    <limitations>Disposable Cabinet and declared local Actor. This qualifies the narrowed explicit boundary.</limitations>
+  </record>
+  <record id="EmergenceIIBFinalDense" revision="c845221ee7787e7859a73cf6d8d347f6e116da4b" kind="reported-execution" producer="Emergence II-B Final qualification" locator="../verification/emergence-iib-final/evidence/ler-512.json" result="pass">
+    <supports ref="scenario:LER.BoundedMembership" />
+    <supports ref="scenario:SemanticInstruments.UnrelatedTyping" />
+    <supports ref="scenario:LER.LinkAfterFocusTransfer" />
+    <supports ref="scenario:LER.WrongOccurrence" />
+    <supports ref="scenario:SemanticBrush.RepeatedConfirmations" />
+    <supports ref="scenario:SemanticBrush.CancelDuringValidation" />
+    <supports ref="scenario:SemanticBrush.ChangedSelectionWhilePending" />
+    <supports ref="scenario:SemanticBrush.RetiredSource" />
+    <supports ref="scenario:InputMode.OrdinaryBindingRecovery" />
+    <supports ref="scenario:InputMode.IMEConfirmation" />
+    <supports ref="scenario:InputMode.RepeatedEnter" />
+    <supports ref="scenario:LER.QualifiedCardexNavigation" />
+    <supports ref="scenario:Scry.ChangedTermExpansion" />
+    <procedure>Exercise real Link, Brush, Undo/Redo, ordinary typing and cold reopen with 64 and 512 unrelated qualified references.</procedure>
+    <expected>Only affected memberships change. Existing selection, focus, input lifecycle and navigation guarantees survive.</expected>
+    <observed>The affected target alone made four authoring lookups at both sizes. No unrelated row was recreated. Twelve ordinary edits made no Knowledge requests or LER row mutations.</observed>
+    <limitations>Work counts and simulated composition events in Chrome. They do not estimate end-user frame latency.</limitations>
+  </record>
 </evidence>

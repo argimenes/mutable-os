@@ -1,0 +1,25 @@
+Emergence II-B Final regression inventory
+Executable source c845221ee7787e7859a73cf6d8d347f6e116da4b
+
+Mutable
+# tests 404
+# pass 404
+# fail 0
+
+SQLite
+# tests 147
+# pass 147
+# fail 0
+
+Focused
+# tests 20
+# pass 20
+# fail 0
+
+TypeScript package check passed.
+Semantica generator, check-only mode and structural validation passed.
+Chrome production research, explicit reconciliation and both qualified LER workloads passed.
+The irreplaceable original current, audit and WAL files retained all four verified SHA-256 values.
+Migration files through v14 retained their existing Git bytes.
+
+Glossary. Qualification lives at ../../../ontology/glossary.md#term-qualification.

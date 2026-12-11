@@ -1,0 +1,129 @@
+(node:34335) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:34336) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Competing frames, modal retirement and composition preserve the ordinary input gateway
+ok 1 - Competing frames, modal retirement and composition preserve the ordinary input gateway
+  ---
+  duration_ms: 51.870584
+  ...
+# Subtest: A pending brush refuses changed ranges, duplicate events and late results after cancellation
+ok 2 - A pending brush refuses changed ranges, duplicate events and late results after cancellation
+  ---
+  duration_ms: 5.887375
+  ...
+# Subtest: Qualified admission rejects equal GUIDs from another Cabinet and an expired capture
+ok 3 - Qualified admission rejects equal GUIDs from another Cabinet and an expired capture
+  ---
+  duration_ms: 0.808042
+  ...
+# Subtest: LER keeps local rows and qualified inspection when Knowledge disappears
+ok 4 - LER keeps local rows and qualified inspection when Knowledge disappears
+  ---
+  duration_ms: 21.67425
+  ...
+# (node:34337) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Scry expands the last literal term across a contextual command
+ok 5 - Scry expands the last literal term across a contextual command
+  ---
+  duration_ms: 55.86175
+  ...
+# Subtest: Scry ignores a superseded lookup without resetting the selected passage
+ok 6 - Scry ignores a superseded lookup without resetting the selected passage
+  ---
+  duration_ms: 9.610792
+  ...
+# (node:34338) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: ordinary Codex UUID and qualified target share one incremental mention group
+ok 7 - ordinary Codex UUID and qualified target share one incremental mention group
+  ---
+  duration_ms: 2.021167
+  ...
+# Subtest: the pinned reader resolves ordinary UUIDs directly and deduplicates qualified equivalents
+ok 8 - the pinned reader resolves ordinary UUIDs directly and deduplicates qualified equivalents
+  ---
+  duration_ms: 0.811292
+  ...
+# Subtest: Scry refuses an in-flight confirmation after a replacement candidate
+ok 9 - Scry refuses an in-flight confirmation after a replacement candidate
+  ---
+  duration_ms: 61.736083
+  ...
+# Subtest: a recorded interpretation is separate evidence after the ordinary Entity becomes available
+ok 10 - a recorded interpretation is separate evidence after the ordinary Entity becomes available
+  ---
+  duration_ms: 85.808542
+  ...
+# Subtest: one derived LER row follows a retirement event without looking up unrelated groups
+ok 11 - one derived LER row follows a retirement event without looking up unrelated groups
+  ---
+  duration_ms: 26.624875
+  ...
+# Subtest: initial scope refusal keeps an explicitly unavailable lexical projection for the mount
+ok 12 - initial scope refusal keeps an explicitly unavailable lexical projection for the mount
+  ---
+  duration_ms: 7.220666
+  ...
+# Subtest: Document authority can reassign a reference and Undo, Redo and Save without a reader
+ok 13 - Document authority can reassign a reference and Undo, Redo and Save without a reader
+  ---
+  duration_ms: 64.646583
+  ...
+# Subtest: recorded interpretation evidence remains attached to the inspected saved generation
+ok 14 - recorded interpretation evidence remains attached to the inspected saved generation
+  ---
+  duration_ms: 6.895958
+  ...
+# (node:34344) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Knowledge availability exposes absence, establishment, population and retirement
+ok 15 - Knowledge availability exposes absence, establishment, population and retirement
+  ---
+  duration_ms: 139.354459
+  ...
+# (node:34346) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: new mentions in the same Block reuse its existing excerpt subscription
+ok 16 - new mentions in the same Block reuse its existing excerpt subscription
+  ---
+  duration_ms: 63.976209
+  ...
+# {"sameBlockExtraRegistrations":0,"addedBlockRegistrations":1,"retiredBlockReleases":1,"resolutionRequestsAfterPopulation":0}
+# (node:34347) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: reference confirmation is independently attributed, conditional and recoverable
+ok 17 - reference confirmation is independently attributed, conditional and recoverable
+  ---
+  duration_ms: 91.319375
+  ...
+# Subtest: an adverse source predicate admits an association from another Document
+ok 18 - an adverse source predicate admits an association from another Document
+  ---
+  duration_ms: 53.868708
+  ...
+# {"canonical":["SEARCH ReferenceReconciliation USING INDEX IX_ReferenceReconciliation_Source (documentGuid=? AND propertyId=? AND sourceFingerprint=?)","USE TEMP B-TREE FOR ORDER BY"],"adverse":["SCAN ReferenceReconciliation USING INDEX sqlite_autoindex_ReferenceReconciliation_1"],"unrelated":4097,"falseMatches":4097}
+# Subtest: canonical resolution read work follows the requested identities
+ok 19 - canonical resolution read work follows the requested identities
+  ---
+  duration_ms: 120.42625
+  ...
+# {"unrelated":4096,"submittedIdentities":1,"reads":4,"rows":3}
+# (node:34348) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: snapshot admission refuses missing audit and uncheckpointed main-file-only substitution
+ok 20 - snapshot admission refuses missing audit and uncheckpointed main-file-only substitution
+  ---
+  duration_ms: 143.180167
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3799.362167

@@ -1,0 +1,9 @@
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.189s
+
+OK
+Generated registers agree with their sources
+104 concepts, 85 assertions, 153 anchors, 48 scenarios, 157 canonical edges, 108 evidence records; 1177 references checked.
+PASS: XML inventory, typed references, canonical edge uniqueness, site locators and source fingerprints.
+This check does not validate architectural behaviour, complete coverage or evidence truth.
