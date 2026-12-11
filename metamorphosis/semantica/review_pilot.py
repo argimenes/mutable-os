@@ -13,7 +13,7 @@ import xml.etree.ElementTree as ET
 import sys
 
 sys.dont_write_bytecode = True
-from generate_pilot import REPO, SITE
+from generate_pilot import REPO, parse_site
 
 PREFIX = 'metamorphosis/semantica/'
 
@@ -54,13 +54,14 @@ def snapshot(commit):
         lines = text.splitlines()
         for locator in source.findall('locator'):
             line = int(locator.attrib['annotationLine'])
-            match = SITE.fullmatch(lines[line - 1]) if 0 < line <= len(lines) else None
-            bindings = ET.fromstring(match[1]).attrib if match else {}
+            site = parse_site(lines[line - 1]) if 0 < line <= len(lines) else None
+            bindings = site.attrib if site is not None else {}
             obligations = set()
             for value in bindings.values():
                 obligations.update(ref.removeprefix('assertion:') for ref in value.split() if ref.startswith('assertion:'))
             sites[locator.attrib['ref']] = (
-                path, line, source.attrib['executableSourceSha256'], tuple(sorted(obligations)),
+                path, line, locator.get('statementSha256', source.attrib['executableSourceSha256']),
+                tuple(sorted(obligations)),
             )
     data['sites'] = sites
     return data
@@ -160,7 +161,7 @@ def report(baseline, candidate):
         for item in retained:
             print(f'  - {item}')
     print('\n## Discovery and verification limits\n')
-    print('The report uses declared sites, file-level fingerprints and adjacent registered relationships. '
+    print('The report uses declared sites, SQL statement or host file fingerprints and adjacent registered relationships. '
           'Review indirect dependencies, unannotated code and environmental changes separately. '
           'Structural comparison cannot establish behaviour. Assertion-level evidence is excluded from scenario coverage.')
 

@@ -81,6 +81,11 @@ export function boundFile(storage, key, initialToken) {
     unconfirmedWrite = undefined;
   }
   return {
+    /** Token of the actual acknowledged bytes. An unconfirmed replacement
+     * keeps the previous token until exact read-back or normal acknowledgement. */
+    get acknowledgedToken() {
+      return token;
+    },
     get stored() {
       return token !== null;
     },

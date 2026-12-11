@@ -9,7 +9,7 @@
 import { lookupRegistry, inputGateway } from '@metamorphosis/chrysalis-i1/application';
 import { mountAnnotationMinimap } from '@metamorphosis/chrysalis-i1/instruments/minimap';
 import { resolveAuthoringEntity } from './semantic-authoring.mjs';
-import { action, el, input, report } from './ui.mjs';
+import { action, el, input, mountKnowledgeAvailability, report } from './ui.mjs';
 export { mountLER } from './ler.mjs';
 /** Keep a captured occurrence and revision while the query receives input. One native
  * multi-segment Property makes collective linking reversible in one Undo.
@@ -41,7 +41,8 @@ export function mountScry(panel, view, knowledge, signal, dismiss) {
     choices = [],
     literalTerm = initial,
     cursor = 0,
-    target;
+    target,
+    candidate;
   function preview() {
     clear();
     clear = source.preview(selected);
@@ -56,7 +57,7 @@ export function mountScry(panel, view, knowledge, signal, dismiss) {
   }
   function search() {
     const v = query.value;
-    const key = v.startsWith('@') ? 'entities' : v.startsWith('/') ? 'actions' : 'passages';
+    const key = candidate || v.startsWith('@') ? 'entities' : v.startsWith('/') ? 'actions' : 'passages';
     /* <site id="scry.retain-literal-term" contributes="assertion:ScryQuerySelectionIndependence"/> */
     if (key === 'passages') literalTerm = v.replace(/^\*/, '');
     // Pending replacement leaves the current selection in place. Clear stale
@@ -72,6 +73,13 @@ export function mountScry(panel, view, knowledge, signal, dismiss) {
             name: r.name,
             choose() {
               lifetime.throwIfAborted();
+              if (candidate) {
+                candidate.signal.throwIfAborted();
+                if (r.deleted || !r.target) throw Error('Choose an available Cabinet Entity');
+                candidate.choose(r);
+                dismiss();
+                return;
+              }
               target = r;
               preview();
             },
@@ -108,6 +116,7 @@ export function mountScry(panel, view, knowledge, signal, dismiss) {
     );
   }
   async function bind() {
+    if (candidate) throw Error('This Scry request is choosing a candidate');
     if (!target || !selected.length) throw Error('Select passages and an entity');
     const confirmed = selected;
     const resolved = await resolveAuthoringEntity(knowledge, target, signal);
@@ -132,6 +141,19 @@ export function mountScry(panel, view, knowledge, signal, dismiss) {
     ...(source.link ? [action('Link passages', bind)] : []),
     status,
   );
+  mountKnowledgeAvailability(panel, knowledge, signal);
+  // Explicit offers may reuse a resident Scry. They share its lookup registry,
+  // and never acquire its passage writer or commit an interpretation.
+  function chooseCandidate(request) {
+    request.signal.throwIfAborted();
+    candidate = request;
+    for (const button of panel.querySelectorAll(':scope > button'))
+      if (button.textContent !== 'Check Knowledge availability') button.hidden = true;
+    query.value = '@';
+    status.textContent = 'Choose a candidate for ' + request.label;
+    query.focus();
+    search();
+  }
   query.oninput = search;
   const keys = inputGateway();
   keys.bind('Escape', () => {
@@ -172,7 +194,7 @@ export function mountScry(panel, view, knowledge, signal, dismiss) {
   );
   preview();
   search();
-  return query;
+  return { query, chooseCandidate };
 }
 /** Draw one coarse row per mounted Text Block. ResizeObserver supplies sizes. Scroll
  * changes only the viewport indicator; text geometry stays with the native occurrence.

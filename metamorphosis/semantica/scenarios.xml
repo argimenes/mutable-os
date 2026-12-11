@@ -366,4 +366,95 @@
     <when>The selection response is lost after the host's commitment.</when>
     <ensures>Read back the authoritative selection once, retire the obsolete participation and publish current defaults to eligible observers.</ensures>
   </scenario>
+  <scenario id="KnowledgeCopy.IncompleteSnapshot" exercises="assertion:HistoricalKnowledgeCopyIntegrity" boundary="persistence" origin="revisions/emergence-iib.xml#KnowledgeCopy.IncompleteSnapshot">
+    <given>
+      A proposed working copy omits required
+      data, audit state or uncheckpointed changes.
+    </given>
+    <when>
+      The copy is verified for admission.
+    </when>
+    <ensures>
+      Do not represent the incomplete copy as
+      a qualified complete recovery point.
+      Preserve the original source.
+    </ensures>
+  </scenario>
+  <scenario id="HistoricalReference.VerifiedSource" exercises="assertion:HistoricalReferenceContinuity" boundary="identity" origin="revisions/emergence-iib.xml#HistoricalReference.VerifiedSource">
+    <given>
+      Genuine historical references and
+      imported Entities with matching,
+      independently verified source provenance.
+    </given>
+    <when>
+      Apply the applicable source binding.
+    </when>
+    <ensures>
+      Resolve the supported references.
+      Preserve original Document bytes,
+      lexical identifiers and provenance.
+    </ensures>
+  </scenario>
+  <scenario id="HistoricalReference.EqualGuidWrongSource" exercises="assertion:HistoricalReferenceContinuity" boundary="identity" origin="revisions/emergence-iib.xml#HistoricalReference.EqualGuidWrongSource">
+    <given>
+      Equal GUIDs in unrelated historical
+      source namespaces or Cabinets.
+    </given>
+    <when>
+      Resolve the historical lexical reference.
+    </when>
+    <ensures>
+      Do not infer identity merely from
+      GUID equality.
+      Retain an explicit unresolved or
+      conflicting status.
+    </ensures>
+  </scenario>
+  <scenario id="Reconciliation.CandidateWithoutCommit" exercises="assertion:AttributedReferenceReconciliation" boundary="authority" origin="revisions/emergence-iib.xml#Reconciliation.CandidateWithoutCommit">
+    <given>
+      An unresolved reference and a selected
+      candidate Entity in Scry.
+    </given>
+    <when>
+      The researcher changes candidate
+      or dismisses the interaction.
+    </when>
+    <ensures>
+      No association is committed.
+      No Entity or Document is modified.
+    </ensures>
+  </scenario>
+  <scenario id="Reconciliation.StaleConfirmation" exercises="assertion:AttributedReferenceReconciliation" boundary="coherence" origin="revisions/emergence-iib.xml#Reconciliation.StaleConfirmation">
+    <given>
+      A displayed reconciliation proposal.
+    </given>
+    <when>
+      Relevant source or target state changes
+      before commitment.
+    </when>
+    <ensures>
+      Refuse the stale proposal or require
+      explicit reconfirmation.
+    </ensures>
+  </scenario>
+  <scenario id="Reconciliation.EquivalentRetry" exercises="assertion:AttributedReferenceReconciliation" boundary="persistence" origin="revisions/emergence-iib.xml#Reconciliation.EquivalentRetry">
+    <given>An attributed confirmation has committed and the response is lost.</given>
+    <when>The researcher retries the equivalent operation.</when>
+    <ensures>Recover the original association and attribution with one receipt.</ensures>
+  </scenario>
+  <scenario id="KnowledgeAvailability.AcquisitionLifecycle" exercises="assertion:KnowledgeAvailabilityDistinction" boundary="lifetime" origin="revisions/emergence-iib.xml#KnowledgeAvailability.AcquisitionLifecycle">
+    <given>An instrument is open before a store becomes available or while a Cabinet switches.</given>
+    <when>The instrument explicitly acquires a fresh reader.</when>
+    <ensures>Report each acquisition state and preserve refusal of retired acquisitions.</ensures>
+  </scenario>
+  <scenario id="LER.BoundedMembership" exercises="assertion:IncrementalMentionPresentation" boundary="coherence" origin="revisions/emergence-iib.xml#LER.BoundedMembership">
+    <given>A mounted LER contains many independently resolvable qualified groups.</given>
+    <when>A Semantic Link or Semantic Brush operation changes one group membership.</when>
+    <ensures>Resolve only newly needed identities and preserve unrelated rows and subscriptions.</ensures>
+  </scenario>
+  <scenario id="Semantica.SQLMeaningChange" exercises="assertion:CrossLanguageArchitecturalTraceability" boundary="coherence" origin="revisions/emergence-iib.xml#Semantica.SQLMeaningChange">
+    <given>A qualified scenario refers to an annotated SQL constraint or scoped query.</given>
+    <when>An adverse variant changes its architectural meaning and locators are regenerated.</when>
+    <ensures>Preserve typed site identity and report the affected evidence as stale.</ensures>
+  </scenario>
 </scenarios>

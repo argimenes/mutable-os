@@ -71,6 +71,8 @@ interface ResidentSlot {
   }>;
   /** Loaded Document, available for final eviction. */
   resident?: ResidentDocument;
+  /** Read acknowledgement of this slot's actual storage binding. */
+  acknowledgedToken?: () => string | null;
 }
 // Storage keys, semantic owners, client leases and resident epochs are distinct.
 /** Create an isolated residency table for this storage/registry pair. Authorization
@@ -99,6 +101,9 @@ export function createResolver({
   /** Capture a live slot at an explicit host Adoption boundary. Includes current edits;
    * grants neither write authority nor a save acknowledgement to the old binding. */
   captureForAdoption(key: string): string;
+  /** Read the last acknowledged file token for the given live resident epoch.
+   * Absence signals an unacknowledged image or a different/retired resident. */
+  readAcknowledgedGeneration(key: string, epoch: string): string | undefined;
 } {
   // Both indices point to the same slot. File identity is reserved before I/O, semantic
   // ownership only after admission. They are removed together on the final pin release.
@@ -150,6 +155,7 @@ export function createResolver({
     const resident = reconstructResidentDocument(registry, file, !!seed, blockProperties);
     /** Compare-and-replace token and save queue attached to this filename. */
     const binding = bindFileForConditionalSave(storage, slot.key, record?.token ?? null);
+    slot.acknowledgedToken = () => binding.acknowledgedToken;
     /** Reconstructed graph, epoch and captured wire state shared by this slot’s leases. */
     slot.resident = resident;
     // Shared by all leases of this load. Keep the filename and owner maps private.
@@ -236,6 +242,11 @@ export function createResolver({
     }
   }
   return Object.freeze({
+    readAcknowledgedGeneration(key: string, epoch: string) {
+      const slot = slotsByFile.get(key);
+      if (!slot || slot.resident?.epoch !== epoch) return;
+      return slot.acknowledgedToken?.() ?? undefined;
+    },
     captureForAdoption(key: string) {
       const wire = slotsByFile.get(key)?.resident?.wire;
       requireValue(wire, 'Adoption requires a resident source');

@@ -13,9 +13,11 @@ import { openCabinetFoundation } from '../../../src/knowledge-sqlite/foundation.
 import { regularFile } from '../../../src/knowledge-sqlite/paths.mjs';
 import { lockCabinetIdentity, lockVaultEstablishment, inspectVaultScope } from '../../../src/knowledge-sqlite/vault-scope.mjs';
 import { compileEntityQuery } from '../../../src/knowledge-sqlite/cardex-query.mjs';
-import { cabinetKnowledgeTarget } from '@metamorphosis/chrysalis-i1/knowledge/identity';
+import { cabinetKnowledgeTarget, isCabinetKnowledgeTarget } from '@metamorphosis/chrysalis-i1/knowledge/identity';
 import { discoverSemanticRecords, inspectSemanticRecord } from './cabinet-semantic-read.mjs';
 import { guid, historicalGuid } from '../../../src/knowledge-sqlite/canonical-ledger.mjs';
+
+import { readReferenceProvenance, referenceCorpusBinding } from './historical-reference-source.mjs';
 
 function authorityError(code, message, cause) {
   return Object.assign(Error(message, { cause }), { code });
@@ -83,6 +85,8 @@ export function openCabinetKnowledge(root) {
     const cabinet = foundation.vaultGuid;
     const currentNode = fs.lstatSync(current);
     const asRecord = row => recordFromEntity(row, cabinet);
+    let provenance;
+    let inspectedProvenance = false;
 
     /** Confirm we still own the installed current-store file immediately before
      * SQLite's synchronous commit. The server also checks grant and activation. */
@@ -93,6 +97,15 @@ export function openCabinetKnowledge(root) {
     }
     return {
       cabinet,
+      /** Ask whether canonical Knowledge has any research records. Indexed
+       * passages and private receipts do not constitute a populated store. */
+      availability() {
+        verifyCurrentStore();
+        const populated = foundation.readKnowledge(db => db.prepare(
+          'SELECT EXISTS(SELECT 1 FROM Entity UNION ALL SELECT 1 FROM Claim UNION ALL SELECT 1 FROM Relationship) AS populated',
+        ).get().populated);
+        return { status: populated ? 'populated' : 'empty' };
+      },
       resolve(ids) {
         verifyCurrentStore();
         return foundation.entities({ op: 'resolve', ids }).entities.map(asRecord);
@@ -170,6 +183,71 @@ export function openCabinetKnowledge(root) {
         }
         const result = foundation.entities(request, checkCommitment, actor);
         return { record: asRecord(result.entity), committed: !committed && result.outcome !== 'already-equivalent' };
+      },
+      /** Resolve saved historical Properties through their exact interpretation
+       * and eligible import proof. A disagreement remains visible. No
+       * decision here mutates a Document, Entity or interpretation. */
+      /* <site id="reconciliation.qualify-historical-source" contributes="assertion:HistoricalReferenceContinuity"/> */
+      resolveHistoricalReferences(capture) {
+        verifyCurrentStore();
+        capture.verifyCurrentSource();
+        if (!inspectedProvenance) {
+          provenance = readReferenceProvenance(home, cabinet);
+          inspectedProvenance = true;
+        }
+        const binding = referenceCorpusBinding(provenance, capture);
+        return foundation.readHistoricalKnowledge((db, referenceInterpretations) => {
+          const entity = db.prepare('SELECT guid AS id,name,typename,revision,deletedUtc,attributes FROM Entity WHERE guid=?');
+          const records = new Map();
+          function getEntity(id) {
+            if (!records.has(id)) records.set(id, entity.get(id));
+            return records.get(id);
+          }
+          return capture.properties.map(({ selector, source }) => {
+            const associations = referenceInterpretations(source).filter(row => row.lexical === source.lexical);
+            const targets = new Set(associations.map(row => row.targetGuid));
+            const evidence = associations.map(row => ({ kind: 'confirmation', id: row.guid, actor: row.actorGuid, at: row.confirmedUtc }));
+            const map = binding?.manifest.targets;
+            const id = map && Object.hasOwn(map, source.lexical) ? map[source.lexical] : undefined;
+            const imported = id && getEntity(id);
+            const origin = imported && JSON.parse(imported.attributes ?? '{}').legacyImport;
+            if (origin && origin.snapshot === provenance.snapshot && origin.importRun === provenance.run &&
+                origin.sourceRecords?.some(record => record.file === 'graph/nodes/agents.json' &&
+                  record.legacyGuid === source.lexical && record.sourceHash === provenance.graphHash)) {
+              targets.add(id);
+              evidence.push({ kind: 'import', snapshot: provenance.snapshot, archiveHash: binding.archiveHash });
+            }
+            if (targets.size > 1) return { selector, source, status: 'ambiguous', evidence };
+            const record = targets.size ? getEntity(targets.values().next().value) : undefined;
+            const status = !record ? (targets.size ? 'missing' : 'unqualified') : record.deletedUtc ? 'retired' : 'resolved';
+            return { selector, source, status, evidence, record: record && asRecord(record) };
+          });
+        });
+      },
+      /** Confirm an exact Property under a separate mutation role. A receipt can
+       * acknowledge the original Actor after participation or source changes. */
+      /* <site id="reconciliation.confirm-property" contributes="assertion:AttributedReferenceReconciliation"/> */
+      confirmReference({ operationId, source, target, expected }, eligible, participation, verifySource) {
+        if (!isCabinetKnowledgeTarget(target, 'entities') || target.cabinet !== cabinet)
+          throw Error('Choose an Entity in this Cabinet');
+        const prior = foundation.operationOutcome(operationId);
+        if (prior.status === 'unavailable') throw authorityError('uncertain', prior.diagnostics.join(' · '));
+        const committed = prior.status === 'committed';
+        const actor = committed ? undefined : participation?.actor;
+        if (!committed && !actor) throw Error('Select a Profile with a declared Actor before confirming.');
+        const check = () => {
+          eligible();
+          verifyCurrentStore();
+          participation?.check();
+          if (!committed) {
+            participation.checkOrigin();
+            verifySource();
+          }
+        };
+        check();
+        return foundation.confirmReference({ operationId, source: {
+          document: source?.document, property: source?.property, lexical: source?.lexical, fingerprint: source?.fingerprint,
+        }, target: target.id, revision: expected }, { check, verifySource, actor, prior: committed ? prior : undefined });
       },
       deliverAudit(afterAuditCommit) { verifyCurrentStore(); return foundation.deliverAudit({}, verifyCurrentStore, afterAuditCommit); },
       backup(destination) { verifyCurrentStore(); return foundation.backup(destination); },

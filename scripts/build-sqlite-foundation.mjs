@@ -1,3 +1,6 @@
+/** Copy executable SQLite artifacts beside the server bundle.
+ * Glossary. [Cabinet](../metamorphosis/ontology/glossary.md#concept-cabinet) — local owner of canonical records and derived indexes.
+ */
 import { copyFile, mkdir } from 'node:fs/promises';
 import { build } from 'esbuild';
 import { fileURLToPath } from 'node:url';
@@ -5,8 +8,8 @@ import { fileURLToPath } from 'node:url';
 // Keep native addons external and SQL adjacent to the worker. No browser imports or auto-start.
 const source = new URL('../src/knowledge-sqlite/', import.meta.url);
 const destination = new URL('../dist/server/knowledge-sqlite/', import.meta.url);
-for (const name of ['client.mjs', 'vault-scope.mjs', 'paths.mjs', 'foundation.mjs', 'schema.mjs', 'cache.mjs', 'reconcile.mjs', 'entities.mjs', 'scholarly.mjs', 'encyclopedia.mjs', 'iiif.mjs', 'resources.mjs', 'deterministic.mjs', 'semantics.mjs', 'entity-resolution.mjs', '../features/pipelines/identity-contract.mjs', '../feature-api/entity-enrichment-validation.mjs', 'canonical-ledger.mjs', 'propositions.mjs', 'cardex.mjs', 'cardex-query.mjs', 'entity-display.mjs', 'cardex-regex-worker.mjs', '../features/cardex/validation.mjs', '../interchange/inline-values.mjs',
-  'migrations/mutable/0001-foundation.sql', 'migrations/mutable/0002-semantic-knowledge.sql', 'migrations/mutable/0003-scholarly-identities.sql', 'migrations/mutable/0004-encyclopedia.sql', 'migrations/mutable/0005-iiif.sql', 'migrations/mutable/0006-resources.sql', 'migrations/mutable/0007-deterministic-academic.sql', 'migrations/mutable/0008-propositions.sql', 'migrations/mutable/0009-cardex.sql', 'migrations/mutable/0010-cardex-soft-delete.sql', 'migrations/mutable/0011-shared-cache.sql', 'migrations/mutable/0012-document-entity-associations.sql', 'migrations/mutable/0013-retired-mentions.sql', 'migrations/audit/0001-foundation.sql']) {
+for (const name of ['client.mjs', 'vault-scope.mjs', 'paths.mjs', 'foundation.mjs', 'schema.mjs', 'cache.mjs', 'reconcile.mjs', 'entities.mjs', 'scholarly.mjs', 'encyclopedia.mjs', 'iiif.mjs', 'resources.mjs', 'deterministic.mjs', 'semantics.mjs', 'entity-resolution.mjs', 'reference-reconciliation.mjs', '../features/pipelines/identity-contract.mjs', '../feature-api/entity-enrichment-validation.mjs', 'canonical-ledger.mjs', 'propositions.mjs', 'cardex.mjs', 'cardex-query.mjs', 'entity-display.mjs', 'cardex-regex-worker.mjs', '../features/cardex/validation.mjs', '../interchange/inline-values.mjs',
+  'migrations/mutable/0001-foundation.sql', 'migrations/mutable/0002-semantic-knowledge.sql', 'migrations/mutable/0003-scholarly-identities.sql', 'migrations/mutable/0004-encyclopedia.sql', 'migrations/mutable/0005-iiif.sql', 'migrations/mutable/0006-resources.sql', 'migrations/mutable/0007-deterministic-academic.sql', 'migrations/mutable/0008-propositions.sql', 'migrations/mutable/0009-cardex.sql', 'migrations/mutable/0010-cardex-soft-delete.sql', 'migrations/mutable/0011-shared-cache.sql', 'migrations/mutable/0012-document-entity-associations.sql', 'migrations/mutable/0013-retired-mentions.sql', 'migrations/mutable/0014-reference-reconciliation.sql', 'migrations/audit/0001-foundation.sql']) {
   const target = new URL(name, destination);
   await mkdir(new URL('.', target), { recursive: true });
   await copyFile(new URL(name, source), target);

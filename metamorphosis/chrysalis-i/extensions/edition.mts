@@ -82,6 +82,8 @@ export interface EditionOptions extends EditionPresentationServices {
   readOnly?: boolean;
   /** Name presented by the optional document-summary capability. */
   title?: string;
+  /** Saved Cabinet binding supplied by the publishing Application. */
+  savedReferenceSource?: () => { key: string; activation: string; token: string } | undefined;
 }
 export interface MountedEdition {
   /** Contracts offered by this source to independent applications. */
@@ -128,6 +130,7 @@ export function mountEditionOccurrence(
     borrowInput: createOccurrenceInputModes(scroll, () => selected),
     environment: context.environment,
     title: context.title ?? lease.key,
+    savedReferenceSource: context.savedReferenceSource,
     demonstration: !!context.demo,
     authoring: !context.readOnly,
     resonance: false,

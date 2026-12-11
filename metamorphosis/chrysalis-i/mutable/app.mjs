@@ -39,7 +39,7 @@ async function startBundledDesktop() {
       const borrow = (role, context) => {
         const owner = shell.host.authenticate(context.grant);
         if (!owner || owner.signal.aborted) throw Error('Knowledge grant retired');
-        return acquireKnowledge(role === 'reader' ? AbortSignal.any([owner.signal, context.sourceSignal]) : owner.signal, role);
+        return acquireKnowledge(role === 'writer' ? owner.signal : AbortSignal.any([owner.signal, context.sourceSignal]), role);
       };
       return [
         flintDefinition(resources.participants, environment, {
@@ -65,8 +65,9 @@ async function startBundledDesktop() {
           };
         }),
         cabinetDefinition(resources.participants, { activate: shell.activate }, environment),
-        createLERDefinition(context => borrow('reader', context), {
+        createLERDefinition(context => borrow('reconciler', context), {
           environment,
+          declaredActor: profile.declaredActor,
           knowledgeLifetime: () => AbortSignal.any([transport.signal,
             ...(resources.knowledgeActivation ? [resources.knowledgeActivation.signal] : [])]),
           authoringLifetime: () => AbortSignal.any([transport.signal, profile.participationSignal(),

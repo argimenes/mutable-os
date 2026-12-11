@@ -934,4 +934,130 @@
       newer choices or previews.
     </ensures>
   </assertion>
+  <assertion id="HistoricalKnowledgeCopyIntegrity" concerns="concept:CabinetKnowledgeAuthority concept:ResourceOwnership" bearer="concept:CabinetKnowledgeAuthority" modality="requirement" origin="revisions/emergence-iib.xml#HistoricalKnowledgeCopyIntegrity">
+    <scope>
+      Establishment of a research Cabinet from
+      existing historical Knowledge.
+    </scope>
+    <when>
+      A historical database is inspected,
+      copied, verified or migrated.
+    </when>
+    <ensures>
+      Preserve the original research source.
+      Verify the consistency, identity and
+      declared completeness of the working copy.
+    </ensures>
+    <ensures>
+      An incomplete extract is not represented
+      as a complete recoverable database.
+    </ensures>
+  </assertion>
+  <assertion id="HistoricalReferenceContinuity" concerns="concept:DocumentIdentity concept:CabinetKnowledgeAuthority" bearer="concept:CabinetKnowledgeAuthority concept:LocalEntityReferences" modality="requirement" origin="revisions/emergence-iib.xml#HistoricalReferenceContinuity">
+    <scope>
+      Interpretation of a historical
+      Entity-reference Property.
+    </scope>
+    <when>
+      A historical lexical target is resolved
+      through source evidence or an explicitly
+      confirmed association.
+    </when>
+    <ensures>
+      Preserve the original authored lexical
+      value and source identity.
+    </ensures>
+    <ensures>
+      Resolution requires an applicable
+      evidenced binding or confirmed
+      interpretation.
+    </ensures>
+    <ensures>
+      Equal identifiers alone do not establish
+      identity across unrelated sources.
+    </ensures>
+  </assertion>
+  <assertion id="AttributedReferenceReconciliation" concerns="concept:ActorIdentity concept:ParticipationSession concept:ApplicationSovereignty" bearer="concept:CabinetKnowledgeAuthority concept:LocalEntityReferences concept:Scry" modality="requirement" origin="revisions/emergence-iib.xml#AttributedReferenceReconciliation">
+    <scope>
+      Explicit scholarly reconciliation of
+      a historical reference.
+    </scope>
+    <when>
+      A researcher discovers, selects,
+      confirms or retries an association.
+    </when>
+    <ensures>
+      Candidate discovery and selection alone
+      do not commit an interpretation.
+    </ensures>
+    <ensures>
+      Commitment independently validates
+      source, target, participant and authority.
+    </ensures>
+    <ensures>
+      The association, attribution and
+      operation receipt remain coherent.
+    </ensures>
+    <ensures>
+      Preserve original authored evidence
+      and the canonical target record.
+    </ensures>
+  </assertion>
+  <assertion id="KnowledgeAvailabilityDistinction" concerns="concept:CabinetKnowledgeAuthority" bearer="concept:CabinetKnowledgeAuthority concept:Scry concept:LocalEntityReferences concept:Cardex" modality="requirement" origin="revisions/emergence-iib.xml#KnowledgeAvailabilityDistinction">
+    <scope>
+      Knowledge acquisition and presentation.
+    </scope>
+    <when>
+      An instrument requests Knowledge.
+    </when>
+    <ensures>
+      Distinguish unavailable Knowledge,
+      empty results and unresolved targets.
+    </ensures>
+    <ensures>
+      Establish fresh eligible acquisitions
+      without reviving retired acquisitions.
+    </ensures>
+  </assertion>
+  <assertion id="IncrementalMentionPresentation" concerns="concept:ComputationalCoherence concept:LocalEntityReferences" bearer="concept:LocalEntityReferences" modality="requirement" origin="revisions/emergence-iib.xml#IncrementalMentionPresentation">
+    <scope>
+      Mounted LER membership presentation.
+    </scope>
+    <when>
+      An authored operation changes the
+      membership of a bounded set of groups.
+    </when>
+    <ensures>
+      Address affected groups through
+      incremental membership information.
+    </ensures>
+    <ensures>
+      Do not re-resolve unrelated identities
+      or recreate unrelated presentation rows
+      solely because membership changed.
+    </ensures>
+  </assertion>
+  <assertion id="CrossLanguageArchitecturalTraceability" concerns="concept:ChangeAuthor concept:ArchitecturalReviewer" bearer="concept:ChangeAuthor concept:ArchitecturalReviewer" modality="requirement" origin="revisions/emergence-iib.xml#CrossLanguageArchitecturalTraceability">
+    <scope>
+      Architectural assertions realised across
+      application, backend and SQL source.
+    </scope>
+    <when>
+      An annotated SQL realisation is registered,
+      changed or reviewed.
+    </when>
+    <ensures>
+      SQL anchors retain stable identities and
+      participate in typed architectural
+      references.
+    </ensures>
+    <ensures>
+      Changes to relevant SQL realisations
+      participate in evidence freshness review.
+    </ensures>
+    <ensures>
+      Regenerating source locators does not
+      establish behavioural qualification.
+    </ensures>
+  </assertion>
 </assertions>

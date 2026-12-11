@@ -144,6 +144,7 @@ export async function connectProfileControls(transport, themes, palette) {
   }, { once: true });
 
   return {
+    declaredActor: () => state.profiles.find(profile => profile.id === state.profileId)?.actor,
     participation: () => {
       if (participation.signal.aborted) throw Error('Profile selection is unconfirmed. Select a Profile to continue.');
       return state.participation;

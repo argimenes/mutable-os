@@ -11,6 +11,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawn } from 'node:child_process';
 import { createInterface } from 'node:readline';
+import Database from 'better-sqlite3';
+import { cabinetKnowledgeTarget } from '@metamorphosis/chrysalis-i1/knowledge/identity';
 import { extractHistoricalKnowledge, specimens } from '../persistence-iia/historical-extract.mjs';
 
 const pkg = fileURLToPath(new URL('../../', import.meta.url));
@@ -62,28 +64,40 @@ const launcher = (page, application) => page.locator('#launcher').getByRole('but
 try {
   const native = await fs.readFile(new URL('../../../verification/emergence-ib/specimens/michelangelo-primary/native.ink', import.meta.url));
   const additional = Number(process.env.INSTRUMENT_UNRELATED_MENTIONS ?? 0);
+  const qualifiedGroups = process.env.INSTRUMENT_QUALIFIED_GROUPS === '1';
   const fixture = JSON.parse(native);
+  const historical = extractHistoricalKnowledge(process.argv[2], cabinet);
+  const db = new Database(path.join(cabinet, '.mutable', 'mutable.db'), { fileMustExist: true });
+  const cabinetId = db.prepare("SELECT value FROM SchemaInfo WHERE key='vaultGuid'").pluck().get();
+  const insert = db.prepare('INSERT INTO Entity(guid,name,nameKey) VALUES(?,?,?)');
   const unrelatedBlock = fixture.blocks.find(block => block.type === 'core/text@1').id;
-  for (let index = 0; index < additional; index++) {
-    const id = randomUUID();
-    fixture.standoff.push({ id, type: 'mutable/entity-reference@1', order: fixture.standoff.length,
-      owner: { kind: 'block', block: unrelatedBlock }, value: 'Unqualified witness ' + index, meta: {},
-      segments: [{ id: 'segment/' + id, block: unrelatedBlock, order: 0, anchor: { kind: 'range', start: 0, end: 1 } }],
-    });
-  }
+  try {
+    db.transaction(() => {
+      for (let index = 0; index < additional; index++) {
+        const id = randomUUID(), name = 'Unrelated witness ' + index;
+        const target = qualifiedGroups ? cabinetKnowledgeTarget(cabinetId, 'entities', randomUUID()) : name;
+        if (qualifiedGroups) insert.run(target.id, name, name.toLowerCase());
+        fixture.standoff.push({ id, type: 'mutable/entity-reference@1', order: fixture.standoff.length,
+          owner: { kind: 'block', block: unrelatedBlock }, value: target, meta: {},
+          segments: [{ id: 'segment/' + id, block: unrelatedBlock, order: 0, anchor: { kind: 'range', start: 0, end: 1 } }],
+        });
+      }
+    })();
+  } finally { db.close(); }
   const original = additional ? Buffer.from(JSON.stringify(fixture)) : native;
   const peer = await fs.readFile(new URL('../../../verification/emergence-ib/specimens/landucci-primary/native.ink', import.meta.url));
-  const historical = extractHistoricalKnowledge(process.argv[2], cabinet);
   await fs.writeFile(path.join(cabinet, filename), original);
   await fs.writeFile(path.join(cabinet, 'Landucci.ink'), peer);
   browser = await chromium.launch({ channel: 'chrome' });
   const page = await browser.newPage({ viewport: { width: 1540, height: 960 } });
   page.setDefaultTimeout(8000);
   const errors = [];
-  page.on('pageerror', error => errors.push(error.stack));
+  page.on('pageerror', error => { errors.push(error.stack); console.error(error.stack); });
   await page.addInitScript(() => {
     const send = window.fetch.bind(window);
     window.calls = [];
+    window.referenceBatches = [];
+    window.referenceIdentities = [];
     window.cleanupFailures = [];
     addEventListener('error', event => {
       if (event.error instanceof AggregateError)
@@ -92,6 +106,10 @@ try {
     window.fetch = async (url, options) => {
       const body = options?.body && JSON.parse(options.body);
       if (body) calls.push(body.op);
+      if (body?.op === 'knowledge-references') {
+        referenceBatches.push(body.ids.length);
+        referenceIdentities.push(...body.ids);
+      }
       if (body?.op === 'knowledge-references' && window.holdNext) {
         window.holdNext = false;
         await new Promise(resolve => { window.resumeReference = resolve; });
@@ -122,6 +140,24 @@ try {
   await selectText(flow, phrases[1], true);
   await launcher(page, 'LER').click();
   await count(1);
+  if (qualifiedGroups) await ler.getByRole('button', {name: 'Unrelated witness 0 · 1', exact: true}).waitFor();
+  const initialReferenceBatches = await page.evaluate(() => referenceBatches.slice());
+  await page.evaluate(() => {
+    const list = document.querySelector('.group-list');
+    window.beforeMembership = [...list.children].filter(node => !node.textContent.includes('Florence · '));
+    window.startMembership = referenceBatches.length;
+    window.startIdentities = referenceIdentities.length;
+    window.membershipMutations = [];
+    window.measureMembership = new MutationObserver(records => {
+      for (const record of records) {
+        const group = record.target.closest?.('.mention-group');
+        const added = [...record.addedNodes].filter(node => node.matches?.('.mention-group')).length;
+        const removed = [...record.removedNodes].filter(node => node.matches?.('.mention-group')).length;
+        membershipMutations.push({ title: group?.querySelector('.group-title').textContent, added, removed });
+      }
+    });
+    measureMembership.observe(list, { childList: true, subtree: true });
+  });
   await group.getByRole('button', { name: 'Florence · 1', exact: true }).click();
   assert.equal(await page.evaluate(() => document.activeElement.closest('.pane').querySelector('.titlebar strong').textContent), 'LER');
   await link();
@@ -177,6 +213,25 @@ try {
   await painting.waitFor();
   for (const n of [4, 3, 2]) { await page.keyboard.press('Control+z'); await count(n); }
   for (const n of [3, 4, 5]) { await page.keyboard.press('Control+Shift+z'); await count(n); }
+  const membership = await page.evaluate(() => {
+    measureMembership.disconnect();
+    return {
+      buckets: beforeMembership.length,
+      recreated: beforeMembership.filter(node => !node.isConnected).length,
+      batches: referenceBatches.slice(startMembership),
+      identities: [...new Set(referenceIdentities.slice(startIdentities))],
+      rowInsertions: membershipMutations.reduce((n, change) => n + change.added, 0),
+      rowRemovals: membershipMutations.reduce((n, change) => n + change.removed, 0),
+      unrelatedContentChanges: membershipMutations.filter(change => change.title && !change.title.startsWith('Florence ·')).length,
+    };
+  });
+  if (qualifiedGroups) {
+    assert.equal(membership.recreated, 0, JSON.stringify(membership));
+    assert.ok(membership.batches.every(size => size === 1), JSON.stringify(membership));
+    assert.deepEqual(membership.identities, [specimens.florence]);
+    assert.equal(membership.unrelatedContentChanges, 0);
+  }
+  evidence.membership = { qualified: qualifiedGroups, additional, initialReferenceBatches, ...membership };
   evidence.brush = { refined, independentUndoAndRedo: 3, imeDelegated: true, repeatedKeySuppressed: true };
 
   // The armed brush observes no ordinary text changes. Scale unrelated groups in
@@ -308,8 +363,16 @@ try {
   const reopened = await browser.newPage();
   await reopened.goto(await launchHost());
   await panel(reopened, 'Flint').locator('.tree button').filter({ hasText: filename }).click();
+  await panel(reopened, "Flint").locator(".folio:visible .flow").first().waitFor();
   await launcher(reopened, 'LER').click();
-  await panel(reopened, 'LER').getByRole('button', { name: 'Florence · ' + expandedCount, exact: true }).waitFor();
+  try {
+    await panel(reopened, 'LER').getByRole('button', { name: 'Florence · ' + expandedCount, exact: true }).waitFor({ timeout: 10000 });
+  } catch (error) {
+    const rows = await panel(reopened, 'LER').locator('.group-title').allTextContents();
+    console.error(JSON.stringify({ notice: await reopened.locator('#notice').textContent(),
+      rows: rows.length, sample: rows.slice(0, 10), expected: expandedCount, evidence }));
+    throw error;
+  }
   console.log(JSON.stringify({ chrome: browser.version(), ...evidence, coldReopen: true }, null, 2));
 } finally {
   await browser?.close();

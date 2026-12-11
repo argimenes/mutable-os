@@ -8,19 +8,31 @@ import { inspectVaultScope, lockVaultEstablishment } from './vault-scope.mjs';
 import Database from 'better-sqlite3';
 import fs from 'node:fs';
 import path from 'node:path';
-import { randomUUID } from 'node:crypto';
-import { migrate, validateSchema, inspectDatabase, verifyDatabase, rebuildFts, clearDerived, hash } from './schema.mjs';
+import { createHash, randomUUID } from 'node:crypto';
+import { migrate, validateSchema, inspectDatabase, verifyDatabase, rebuildFts, clearDerived } from './schema.mjs';
 import { regularFile, directory, prepareHome, writerLock } from './paths.mjs';
 import { canonicalPropositions, propositionMutation } from './propositions.mjs';
 import { canonicalEntities, entityMutation } from './entities.mjs';
 import { canonicalLedger } from './canonical-ledger.mjs';
 import { canonicalSemantics, semanticMutation } from './semantics.mjs';
+import { confirmReferenceInterpretation, prepareReferenceInterpretationLookup } from './reference-reconciliation.mjs';
 import * as indexing from './reconcile.mjs';
 function checkFiles(home, kind = 'mutable') {
   for (const suffix of ['', '-wal', '-shm', '-journal']) regularFile(path.join(home, `${kind}.db${suffix}`), true);
 }
 function syncFile(file) { const fd = fs.openSync(file, 'r'); try { fs.fsyncSync(fd); } finally { fs.closeSync(fd); } }
 function syncDirectory(dir) { const fd = fs.openSync(dir, 'r'); try { fs.fsyncSync(fd); } finally { fs.closeSync(fd); } }
+/** Verify private snapshot files with a fixed 256 KiB I/O buffer regardless of
+ * file size. The recovery owner closes the descriptor even on a failed read. */
+function hashSnapshotFile(file) {
+  const hash = createHash('sha256');
+  const chunk = Buffer.alloc(256 * 1024);
+  const fd = fs.openSync(file, 'r');
+  try {
+    for (let length; (length = fs.readSync(fd, chunk)) > 0;) hash.update(chunk.subarray(0, length));
+    return hash.digest('hex');
+  } finally { fs.closeSync(fd); }
+}
 function initialize(file, kind, vaultGuid) {
   const temporary = `${file}.init-${randomUUID()}`;
   const fd = fs.openSync(temporary, 'wx', 0o600); fs.closeSync(fd);
@@ -127,6 +139,13 @@ function openValidatedFoundation({ vault, readOnly = false, initialize: create =
       cardex(request, check) { active(); if(request.op==='semantic')semanticActive(); if(['save','delete','restore','bulk-state'].includes(request.op)||request.op==='semantic'&&request.command?.op!=='get')writable(); return canonicalCardex(mutable,ledger,request,check); },
       propositions(request, check) { active(); if(!thesisEnabled)throw Error('Thesis is disabled'); if(propositionMutation(request.op))writable(); return canonicalPropositions(mutable,ledger,request,check); },
       semantics(request, check) { semanticActive(); if(semanticMutation(request))writable(); return canonicalSemantics(mutable,ledger,request,check); },
+      /** Borrow the existing ledger for an attributed interpretation. This
+       * port never grants the caller direct write access to the statements. */
+      confirmReference(request, admission) {
+        active();
+        writable();
+        return confirmReferenceInterpretation(mutable, ledger, request, admission);
+      },
       auditStatus() { active(); return ledger.status(); },
       operationOutcome(id) { active(); return ledger.outcome(id); },
       deliverAudit(options, check, afterAuditCommit) { active(); writable(); return ledger.deliver(options, cabinet ? () => {
@@ -135,6 +154,12 @@ function openValidatedFoundation({ vault, readOnly = false, initialize: create =
       } : check, afterAuditCommit); },
       knowledgeRevision() { active(); return indexing.sqlRevision(mutable); },
       readKnowledge(reader) { active(); return reader(mutable); },
+      /** Read saved-source interpretations and Entity details at the same
+       * SQLite read boundary. Reuse the prepared scope lookup for this batch. */
+      readHistoricalKnowledge(reader) {
+        active();
+        return mutable.transaction(() => reader(mutable, prepareReferenceInterpretationLookup(mutable)))();
+      },
       inventory() { active(); return indexing.inventory(mutable); },
       indexStatus() { active(); return {resources:mutable.prepare('SELECT count(*) AS n FROM Resource').get().n,
         incompleteResources:mutable.prepare("SELECT count(*) AS n FROM Resource WHERE indexStatus!='complete'").get().n,
@@ -154,7 +179,7 @@ function openValidatedFoundation({ vault, readOnly = false, initialize: create =
       clearDerived() { active(); writable(); clearDerived(mutable); return { cleared: true, repopulated: false, message: 'File-derived rows invalidated; run reconciliation to repopulate from authoritative saved files.' }; },
       /** Publish a database-only recovery point after acquiring SQLite write
        * reservations on both files. Separate read handles make WAL-aware copies. */
-      /* <site id="persistence.snapshot-knowledge-pair" contributes="assertion:CoherentKnowledgeRecoveryPoint"/> */
+      /* <site id="persistence.snapshot-knowledge-pair" contributes="assertion:CoherentKnowledgeRecoveryPoint assertion:HistoricalKnowledgeCopyIntegrity"/> */
       async backup(destination) {
         active();
         if (!audit) throw Error('The audit store is required for a Knowledge recovery point');
@@ -188,7 +213,7 @@ function openValidatedFoundation({ vault, readOnly = false, initialize: create =
               validateSchema(copy, kind, identity.vaultGuid);
               if (!verifyDatabase(copy, kind).ok) throw Error('Backup integrity check failed');
             } finally { copy.close(); }
-            files[kind] = { sha256: hash(fs.readFileSync(file)) };
+            files[kind] = { sha256: hashSnapshotFile(file) };
           }
           for (const { file, before } of reservations) {
             const after = fs.lstatSync(file);
@@ -228,7 +253,7 @@ export function restoreSnapshot(source, destination, scopeValidated=false) {
  if(!isMainThread){if(!scopeValidated)throw Error('Vault restore scope was not verified');return restoreValidatedSnapshot(source,destination);}
  const release=lockVaultEstablishment();try{inspectVaultScope(destination);return restoreValidatedSnapshot(source,destination);}finally{release();}
 }
-/* <site id="persistence.admit-knowledge-recovery" contributes="assertion:CoherentKnowledgeRecoveryPoint"/> */
+/* <site id="persistence.admit-knowledge-recovery" contributes="assertion:CoherentKnowledgeRecoveryPoint assertion:HistoricalKnowledgeCopyIntegrity"/> */
 function restoreValidatedSnapshot(source, destination) {
   if (typeof source !== 'string' || !path.isAbsolute(source) || typeof destination !== 'string' || !path.isAbsolute(destination)) throw Error('Restore requires absolute source and destination directories');
   const backup = directory(source), target = directory(destination);
@@ -245,7 +270,7 @@ function restoreValidatedSnapshot(source, destination) {
       const from = path.join(backup, `${kind}.db`), to = path.join(staged, `${kind}.db`); regularFile(from);
       // Copy then verify the private copy: do not trust a source that can change after hashing.
       fs.copyFileSync(from, to, fs.constants.COPYFILE_EXCL); fs.chmodSync(to, 0o600);
-      if (hash(fs.readFileSync(to)) !== manifest.files[kind].sha256) throw Error('Backup hash mismatch');
+      if (hashSnapshotFile(to) !== manifest.files[kind].sha256) throw Error('Backup hash mismatch');
       const db = new Database(to, { fileMustExist: true });
       try {
         validateSchema(db, kind, manifest.vaultGuid); if (!verifyDatabase(db, kind).ok) throw Error('Invalid backup database');

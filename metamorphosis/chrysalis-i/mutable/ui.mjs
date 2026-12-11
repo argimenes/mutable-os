@@ -32,6 +32,28 @@ export function input(label, value = '') {
   n.value = value;
   return n;
 }
+/** Give each instrument a separate store diagnostic. Only explicit refresh
+ * and initial presentation ask the pinned Knowledge acquisition for state. */
+export function mountKnowledgeAvailability(panel, knowledge, signal) {
+  if (!knowledge.availability) return;
+  const status = el('small');
+  status.setAttribute('role', 'status');
+  const describe = {
+    'no-cabinet': 'No Cabinet selected. Open a Cabinet and reopen this instrument.',
+    'not-established': 'Cabinet Knowledge has not been established.',
+    empty: 'Cabinet Knowledge is empty.',
+    populated: 'Cabinet Knowledge is available.',
+    unavailable: 'Cabinet Knowledge unavailable.',
+  };
+  const refresh = async () => {
+    if (signal.aborted) return;
+    const update = await knowledge.availability(signal);
+    if (!signal.aborted) status.textContent = [describe[update.status], update.message].filter(Boolean).join(' ');
+  };
+  panel.append(status, action('Check Knowledge availability', refresh));
+  refresh().catch(error => { if (!signal.aborted) status.textContent = error.message; });
+  return refresh;
+}
 /** Cancel pending lookup on query replacement or panel close. Late results never
  * replace newer choices even when an underlying provider ignores cancellation. */
 export function latestQuery(lifetime) {

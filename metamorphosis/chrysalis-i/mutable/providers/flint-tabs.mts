@@ -135,6 +135,7 @@ export function createFlintTabs(
             registry: resources.media.registry,
             demo: !!client.draft && !client.draft.adoptable,
             title: client.name,
+            savedReferenceSource: () => client?.savedSource,
           });
           view = mounted;
           return mounted.close;

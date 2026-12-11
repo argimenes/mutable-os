@@ -92,6 +92,8 @@ export interface SessionSeed {
 }
 export interface Draft {
   /** Resource identity for reuse during one session. */ identity: string;
+  /** Saved Cabinet image from which this portable working copy was interpreted. */
+  savedSource?: { key: string; token: string };
   /** Number of currently acquiring or live client leases. */ count: number;
   /** In-memory binding. */ key: string;
   /** Human-readable title. */ name: string;
@@ -121,6 +123,12 @@ export interface ResourceClient {
   /* <site id="sdk.optional-route" declares="assertion:FirstSaveAdmission"/> */
   /** Optional canonical Workspace route ID. */ route?: string;
   /** Relative key of the Cabinet file, absent for external resources. */ key?: string;
+  /** Acknowledged Cabinet file binding for historical inspection, when available. */
+  readonly savedSource?: {
+    /** Direct Cabinet-relative media binding. */ readonly key: string;
+    /** Continuous Cabinet activation that issued this file binding. */ readonly activation: string;
+    /** Exact saved source generation acknowledged by the publisher. */ readonly token: string;
+  };
   /** Current title. */ name: string;
   /** Media fidelity notice for this resource. */ fidelity?: string;
   /* <site id="sdk.release" declares="concept:ClientRelease assertion:ReleasePolarity"/> */

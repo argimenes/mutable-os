@@ -64,6 +64,7 @@ export function createWorkingImages(transport: CabinetTransport, media: Resource
         });
         draft = {
           identity,
+          savedSource: owner && key ? Object.freeze({ key, token: selection.token }) : undefined,
           resolver,
           count: 0,
           source: selection.source,

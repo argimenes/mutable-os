@@ -152,6 +152,13 @@ export function createResourceService(
           return claim.id;
         },
         key: model.key,
+        get savedSource() {
+          if (!cabinet || !clients.has(client)) return;
+          if (draft?.savedSource) return { ...draft.savedSource, activation: cabinet.id };
+          if (draft || !model.key) return;
+          const token = cabinet.resolver.readAcknowledgedGeneration(model.key, lease.epoch);
+          if (token) return { key: model.key, token, activation: cabinet.id };
+        },
         name: draft?.name ?? key.split('/').at(-1) ?? key,
         fidelity: draft?.fidelity ?? cabinet?.fidelity.get(key),
         /* <site id="resources.release-client" implements="concept:ClientRelease"/> */

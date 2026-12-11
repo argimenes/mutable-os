@@ -54,9 +54,21 @@ export interface MentionRow {
 export interface MentionSource {
   /** Listen for membership changes. The returned live index groups Segment IDs by entity and Property IDs. */
   observe(
-    changed: () => void,
+    changed: (keys: readonly string[]) => void,
     signal: AbortSignal,
   ): ReadonlyMap<string, ReadonlyMap<number, readonly number[]>>;
+  /** Locate the publishing Cabinet's saved source without exposing a writer. */
+  savedReferenceSource?(): { key: string; activation: string; token: string; document: string } | undefined;
+  /** Capture a historical Property at the occurrence's current revision. The
+   * selector uses Block-local scalar gaps and the property's saved rank. */
+  historicalProperty?(handle: number): {
+    /** Authored rank. Equal ranks are possible and require distinct segments. */ order: number;
+    /** Original semantic string. */ lexical: string;
+    /** Same-revision local segment captures in authored order. */
+    segments: readonly Pick<import('../sdk.ts').StandoffSegment, 'block' | 'anchor'>[];
+    /** Revision of the live source used to refuse stale confirmation. */ revision: number;
+    /** True when the resident still matches its acknowledged image. */ saved: boolean;
+  } | undefined;
   /** Read current text and sort requested Segment handles in this occurrence's reading order. */
   rows(ids: Iterable<number>): MentionRow[];
   /** Listen only to affected excerpts in this one expanded Block until the caller closes or collapses it. */

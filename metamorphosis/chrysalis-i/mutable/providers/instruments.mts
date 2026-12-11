@@ -45,8 +45,19 @@ interface LERContext {
   knowledgeLifetime?: () => AbortSignal | undefined;
   /** Capture the current participation and Cabinet interval for each admission. */
   authoringLifetime?: () => AbortSignal;
+  /** Name and durable identity of the currently selected local declaration. */
+  declaredActor?: () => { id: string; name: string } | undefined;
 }
 const entityInspectionKind = 'mutable/knowledge-entity@1';
+const entityCandidateKind = 'mutable/entity-candidate@1';
+interface EntityCandidateRequest {
+  /** The originating proposal can retire before Scry returns a candidate. */
+  signal: AbortSignal;
+  /** Label shown when asking Scry to search on behalf of a proposal. */
+  label: string;
+  /** Deliver a detached eligible Entity. The receiver owns any interpretation. */
+  choose(record: import('../knowledge-contracts.mts').KnowledgeRecord): void;
+}
 
 export function createLERDefinition(reader: Supplied<KnowledgeReader>, integration: LERContext = {}): ApplicationDefinition {
   return {
@@ -65,6 +76,10 @@ export function createLERDefinition(reader: Supplied<KnowledgeReader>, integrati
         passages: editionPorts.passages.read(context),
         knowledgeLifetime: integration.knowledgeLifetime?.(),
         authoringLifetime: integration.authoringLifetime,
+        declaredActor: integration.declaredActor,
+        chooseCandidate: context.discover().some(definition => definition.handles?.includes(entityCandidateKind))
+          ? (request: EntityCandidateRequest) => context.open({ kind: entityCandidateKind, value: request })
+          : undefined,
         inspect: context.discover().some(definition => definition.handles?.includes(entityInspectionKind))
           ? (target: import('../knowledge-contracts.mts').KnowledgeTarget) => {
               context.sourceSignal.throwIfAborted();
@@ -86,10 +101,11 @@ export function createScryDefinition(reader: Supplied<KnowledgeReader>): Applica
     singleton: true,
     persistent: false,
     requires: [editionPorts.passages.key],
+    handles: [entityCandidateKind],
     start(context) {
       const source = editionPorts.passages.read(context);
       if (!source) throw Error('Passage selection unavailable');
-      const query = mountScry(
+      const { query, chooseCandidate } = mountScry(
         instrumentPanel(context, 375, 98),
         source,
         acquireInstrumentRole(reader, context),
@@ -97,7 +113,14 @@ export function createScryDefinition(reader: Supplied<KnowledgeReader>): Applica
         () => context.close(),
       );
       context.window().preferFocus?.(query);
-      return {};
+      return {
+        open(request) {
+          const candidate = request.value as EntityCandidateRequest;
+          if (!(candidate?.signal instanceof AbortSignal) || typeof candidate.choose !== 'function' ||
+              typeof candidate.label !== 'string') throw Error('Scry requires a live candidate request');
+          chooseCandidate(candidate);
+        },
+      };
     },
   };
 }

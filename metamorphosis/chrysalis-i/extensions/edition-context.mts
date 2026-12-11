@@ -42,6 +42,8 @@ export interface EditionSource {
   environment: ReturnType<typeof createRenderingEnvironments>;
   /** Readable Document name chosen by its publishing application. */
   title: string;
+  /** Publisher-owned saved source image, absent for external or session-only content. */
+  savedReferenceSource?: () => { key: string; activation: string; token: string } | undefined;
   /** Session-only knowledge targets are admissible in unpersistable demonstrations. */
   demonstration: boolean;
   /** The source may explicitly withhold collective authoring. */
@@ -94,6 +96,21 @@ function mentionSource(source: EditionSource): MentionSource {
       const index = observeMentions(source, changed);
       scope.addEventListener('abort', index.close, { once: true });
       return index.groups;
+    },
+    savedReferenceSource() {
+      const binding = source.savedReferenceSource?.();
+      return binding ? { ...binding, document: lease.owner } : undefined;
+    },
+    historicalProperty(handle) {
+      const property = lease.semantics.property(handle);
+      if (!property || !entityTypes.includes(property.type) || typeof property.value !== 'string') return;
+      return {
+        order: property.order,
+        lexical: property.value,
+        segments: property.segments.map(({block, anchor}) => ({ block, anchor })),
+        revision: lease.revision,
+        saved: !lease.dirty,
+      };
     },
     rows(ids) {
       source.signal.throwIfAborted();

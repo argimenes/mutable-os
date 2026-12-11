@@ -18,7 +18,9 @@ const identity=t=>t==='Time'?'entityGuid':'guid';
 const fingerprint=s=>createHash('sha256').update(s).digest('hex');
 function state(db,table,id){
  const aggregate = table === 'Block' || table === 'StandoffProperty';
- if(!aggregate && table!=='Actor' && !canonicalTables.includes(table))throw Error('Unsupported canonical table');
+ // Interpretation identities are private to their table. Legacy global
+ // Knowledge ID checks must continue to work on pre-0014 databases.
+ if(!aggregate && table!=='Actor' && table!=='ReferenceReconciliation' && !canonicalTables.includes(table))throw Error('Unsupported canonical table');
  const row=db.prepare(`SELECT * FROM ${table} WHERE ${identity(table)}=?`).get(id);if(!row)return null;
  if(aggregate && row.resourceGuid !== null) throw Error('File-derived rows are not canonical');
  delete row.id;for(const f of ['attributes','valueJson'])if(row[f]!==undefined&&row[f]!==null)row[f]=JSON.parse(row[f]);return row;

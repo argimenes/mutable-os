@@ -62,9 +62,54 @@ export interface KnowledgeQuery {
   /** Number of matching rows preceding the requested page. */ offset?: number;
   /** Maximum number of detached records in this page. */ limit?: number;
 }
+export interface SavedReferenceBinding {
+  /** Direct Cabinet-relative media binding. */ key: string;
+  /** Cabinet activation which issued the publishing file binding. */ activation: string;
+  /** Persisted owner of the authored Property. */ document: string;
+  /** Exact saved SHA-256 acknowledged by the publishing occurrence. */ token: string;
+}
+export interface HistoricalReferenceEvidence {
+  /** Persisted owner of this Property. */ document: string;
+  /** Original Property ID in its saved representation. */ property: string;
+  /** Original lexical value retained in the Document. */ lexical: string;
+  /** SHA-256 of the saved image to which this interpretation applies. */ fingerprint: string;
+}
+export interface HistoricalReferenceView extends KnowledgeInspection {
+  /** Identity and lexical evidence from the verified saved source. */ source: HistoricalReferenceEvidence;
+  /** Authored rank and Block-local scalar extents for matching a live Property. */
+  selector: {
+    /** Rank in the saved image. */ order: number;
+    /** Segments in authored order, using half-open scalar ranges or point affinity. */
+    segments: readonly Pick<import('../sdk.ts').StandoffSegment, 'block' | 'anchor'>[];
+  };
+  /** Provenance returned for this exact Property, including both sides of a conflict. */
+  evidence: readonly (
+    | {
+        /** Explicit interpretation in the Cabinet ledger. */ kind: 'confirmation';
+        /** Durable interpretation ID. */ id: string;
+        /** Originating declared Actor ID. */ actor: string;
+        /** UTC commitment time. */ at: string;
+      }
+    | {
+        /** Exact source-level verification against a retained legacy import. */ kind: 'import';
+        /** Digest identifying the retained import inventory. */ snapshot: string;
+        /** SHA-256 of the archived Document. */ archiveHash: string;
+      }
+  )[];
+}
 export interface KnowledgeReader {
   /** Families this provider can discover. Legacy readers expose their existing catalogue. */
   readonly families?: readonly RecordFamily[];
+  /** Distinguish acquisition state from the outcome of a particular record query. */
+  availability?(signal?: AbortSignal): Promise<{
+    /** Store state within the continuous activation pinned by this reader. */
+    status: 'no-cabinet' | 'not-established' | 'empty' | 'populated' | 'unavailable';
+    /** Provider-owned diagnostic for an unavailable acquisition. */
+    message?: string;
+  }>;
+  /** Inspect saved historical Properties and their interpretations for a single
+   * published source. This read does not establish an individual association. */
+  historicalReferences?(binding: SavedReferenceBinding, signal?: AbortSignal): Promise<readonly HistoricalReferenceView[]>;
   /** Exact inspection under a durable target or an explicitly bound historical convention. */
   inspect?(kind: RecordFamily, target: string | KnowledgeTarget, signal?: AbortSignal,
     source?: 'codex/claim-reference' | 'codex/trait-reference'): Promise<KnowledgeInspection>;

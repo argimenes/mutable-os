@@ -10,12 +10,10 @@ from pathlib import Path
 import sys
 
 sys.dont_write_bytecode = True
-from generate_pilot import generate
+from generate_pilot import ANNOTATION_LINE, generate, parse_site
 
 ROOT = Path(__file__).resolve().parent
 MODEL = ROOT.parent
-SITE = re.compile(r'^\s*/\* (<site [^\n]+/>) \*/\s*$', re.MULTILINE)
-LINE = re.compile(r'^[ \t]*/\* <site [^\n]+/> \*/\r?\n', re.MULTILINE)
 ID = re.compile(r'^[A-Za-z][A-Za-z0-9_.-]*$')
 errors = []
 
@@ -55,18 +53,17 @@ anchors = {}
 for f in locations.findall('file'):
     path = MODEL / f.get('path')
     raw = path.read_bytes().decode('utf-8')
-    digest = hashlib.sha256(LINE.sub('', raw).encode('utf-8')).hexdigest()
+    digest = hashlib.sha256(ANNOTATION_LINE.sub('', raw).encode('utf-8')).hexdigest()
     check(digest == f.get('executableSourceSha256'), f'Source drift: {path}')
     manifest = {e.get('ref'): int(e.get('annotationLine')) for e in f.findall('locator')}
     seen = {}
     for lineno, line in enumerate(raw.splitlines(), 1):
-        if '/* <site ' not in line:
+        if not line.lstrip().startswith(('/* <site ', '-- <site ')):
             continue
-        m = SITE.fullmatch(line)
-        check(m is not None, f'Malformed site: {path}:{lineno}')
-        if m is None:
+        e = parse_site(line)
+        check(e is not None, f'Malformed site: {path}:{lineno}')
+        if e is None:
             continue
-        e = ET.fromstring(m.group(1))
         key = e.get('id', '')
         check(bool(ID.fullmatch(key)), f'Invalid anchor ID: {key}')
         check(key not in anchors, f'Duplicate anchor: {key}')

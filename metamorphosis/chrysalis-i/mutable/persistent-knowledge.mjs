@@ -51,7 +51,7 @@ export function createCabinetKnowledgeAccess(transport, current, readParticipati
       const result = await transport.call(op, { root: activation.root, ticket, ...request });
       // A committed operation can acknowledge after acquisition retirement.
       // Only the outgoing owner receives the receipt, and it cannot republish.
-      if (op !== 'knowledge-write') check();
+      if (op !== 'knowledge-write' && op !== 'knowledge-confirm-reference') check();
       signal?.throwIfAborted();
       return result;
     }
@@ -63,6 +63,25 @@ export function createCabinetKnowledgeAccess(transport, current, readParticipati
     /* <site id="knowledge.discover-capabilities" contributes="assertion:DiscoverableKnowledgeCapabilities"/> */
     const reader = {
       families,
+      historicalReferences(binding, signal) {
+        return invoke('knowledge-historical-references', { binding }, signal);
+      },
+      /** Report store state without replacing this pinned acquisition. Reopen
+       * the owning instrument after a Cabinet change to request a new one. */
+      async availability(signal) {
+        if (owner.aborted) return { status: 'unavailable', message: 'Reopen the instrument to acquire Knowledge.' };
+        if (!activation) return { status: 'no-cabinet' };
+        signal?.throwIfAborted();
+        try {
+          const diagnostic = await transport.call('knowledge-status', { root: activation.root });
+          check();
+          signal?.throwIfAborted();
+          return diagnostic;
+        } catch (error) {
+          signal?.throwIfAborted();
+          return { status: 'unavailable', message: error.message };
+        }
+      },
       /** Resolve a batch of authored references without guessing a Cabinet for
        * lexical GUIDs. Physical requests contain at most 100 matching IDs. */
       async resolveReferences(targets, signal) {
@@ -122,6 +141,13 @@ export function createCabinetKnowledgeAccess(transport, current, readParticipati
       },
     };
     if (role === 'reader') return reader;
+    if (role === 'reconciler') return {
+      ...reader,
+      captureOrigin: readParticipation,
+      confirmReference(binding, change, origin) {
+        return invoke('knowledge-confirm-reference', { binding, change, origin, participation: readParticipation() });
+      },
+    };
     const entityWriter = {
       async identify() { return (await acquireTicket()).cabinet; },
       captureOrigin: readParticipation,

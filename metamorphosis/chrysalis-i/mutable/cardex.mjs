@@ -4,7 +4,7 @@
  * [Uncertain write](../../ontology/glossary.md#term-uncertain-write) — a submitted operation whose outcome is unconfirmed.
  */
 import { entityReferenceKey, isCabinetKnowledgeTarget } from '@metamorphosis/chrysalis-i1/knowledge/identity';
-import { action, el, input, latestQuery } from './ui.mjs';
+import { action, el, input, latestQuery, mountKnowledgeAvailability } from './ui.mjs';
 
 const legacyFamilies = ['entities', 'relationships', 'claims'];
 
@@ -300,6 +300,7 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
   const create = action('New record', () => { if (mayNavigate()) renderForm(); });
   tools.append(term, filter, sort, create);
   panel.append(tabs, tools, rows, pager, detail, recover, notice);
+  mountKnowledgeAvailability(panel, reader, signal);
   filter.onchange = sort.onchange = term.oninput = () => { offset = 0; refresh(); };
   /* <site id="cardex.observe-record" consumes="concept:ObserveKnowledgeCommit" contributes="assertion:KnowledgeObserverEligibility assertion:QualifiedKnowledgeObservation"/> */
   const stop = reader.observe(event => {

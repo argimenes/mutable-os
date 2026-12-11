@@ -3,7 +3,10 @@
 Glossary. [Scenario](../ontology/glossary.md#term-architectural-scenario) — stable
 testable situation whose identity survives a change of witness.
 """
+from contextlib import redirect_stdout
+from io import StringIO
 from pathlib import Path
+import subprocess
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
@@ -49,3 +52,52 @@ class PilotRegisters(unittest.TestCase):
         self.assertNotEqual(review_pilot.scenario_inputs(first, 'Case'), review_pilot.scenario_inputs(moved, 'Case'))
         self.assertNotEqual(review_pilot.scenario_inputs(first, 'Case'), review_pilot.scenario_inputs(changed, 'Case'))
         self.assertIsNone(review_pilot.scenario_inputs(first, 'Undeclared'))
+
+    def test_sql_sites_identify_their_statement_and_change_its_review_digest(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            subprocess.run(['git', 'init', '-q', directory], check=True)
+            subprocess.run(['git', '-C', directory, '-c', 'user.name=Test',
+                            '-c', 'user.email=test@example.com', 'commit', '--allow-empty', '-qm', 'Baseline'],
+                           check=True)
+            (root / 'schema.sql').write_text(
+                '-- <site id="schema.key" contributes="assertion:Boundary"/>\n'
+                '\nCREATE UNIQUE INDEX source_keys ON Association(source, property);\n'
+                '/* <site id="schema.source" contributes="assertion:Boundary"/> */\n'
+                'SELECT target FROM Association WHERE source = ?;\n')
+            query = root / 'query.mjs'
+            scoped = 'SELECT target FROM Association WHERE source = ?'
+            query.write_text('const lookup = db.prepare(`\n'
+                             '  -- <site id="query.source" contributes="assertion:Boundary"/>\n'
+                             f'  {scoped}\n'
+                             '`);\nconst unrelated = 1;\n')
+            sources = ET.fromstring('<registerSources baseline="HEAD"><siteScope path="."/></registerSources>')
+            with patch.object(generate_pilot, 'REPO', root), patch.object(generate_pilot, 'ROOT', root / 'model'):
+                first = generate_pilot.collect_locators(sources)
+                self.assertEqual({node.attrib['ref'] for node in first.iter('locator')},
+                                 {'anchor:schema.key', 'anchor:schema.source', 'anchor:query.source'})
+                embedded = first.find(".//locator[@ref='anchor:query.source']")
+                self.assertEqual(embedded.get('followingLine'), '3')
+                digest = embedded.attrib['statementSha256']
+                query.write_text(query.read_text().replace('unrelated = 1', 'unrelated = 2'))
+                self.assertEqual(generate_pilot.collect_locators(sources).find(
+                    ".//locator[@ref='anchor:query.source']").get('statementSha256'), digest)
+                query.write_text(query.read_text().replace(scoped, 'SELECT target FROM Association'))
+                changed = generate_pilot.collect_locators(sources).find(
+                    ".//locator[@ref='anchor:query.source']").get('statementSha256')
+                self.assertNotEqual(changed, digest)
+
+            scenario = ET.fromstring(
+                '<scenario id="SQL.Meaning" exercises="assertion:Boundary" boundary="coherence"/>')
+            evidence = ET.fromstring('<record id="Observed" kind="reported-execution" result="pass" '
+                                     'revision="base"><supports ref="scenario:SQL.Meaning"/></record>')
+            common = {'scenarios': {'SQL.Meaning': scenario}, 'assertions': {'Boundary': ET.Element('assertion')},
+                      'evidence': {'Observed': evidence}, 'edges': []}
+            before = {**common, 'sites': {'anchor:query.source': ('query.mjs', 2, digest, ('Boundary',))}}
+            after = {**common, 'sites': {'anchor:query.source': ('query.mjs', 2, changed, ('Boundary',))}}
+            output = StringIO()
+            with patch.object(review_pilot, 'snapshot', side_effect={'base': before, 'changed': after}.get), \
+                    patch.object(review_pilot, 'git', side_effect=['base\n', '']), redirect_stdout(output):
+                review_pilot.report('base', 'changed')
+            self.assertIn('anchor:query.source', output.getvalue())
+            self.assertIn('potentially stale or inconclusive support', output.getvalue())

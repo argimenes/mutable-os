@@ -8,6 +8,7 @@
  */
 import path from 'node:path';
 import * as fs from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import { createHash, randomUUID } from 'node:crypto';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
@@ -23,9 +24,27 @@ import {
   selectedDependencies,
 } from '../host/cabinet-adoption.mjs';
 import { parseFile } from '../application/profile.mts';
-import { parseMediaJson, mediaServices, requireMediaProviders } from '../media/convert.mjs';
+import { parseMediaJson, mediaServices, requireMediaProviders, interpretDocument } from '../media/convert.mjs';
+import { editionProperties, readableTypes } from '../media/vocabulary.mjs';
 const execute = promisify(execFile);
 const systemKeys = new Set(['workspace.json', 'desktop.json']);
+const referenceTypes = new Set(readableTypes(editionProperties.entityReference));
+
+/** Normalise a saved file with the installed media interpreter. The rank and
+ * half-open Block-local scalar extents identify candidate Property captures. */
+async function interpretReferenceDocument(bytes) {
+  const { file } = await interpretDocument(bytes);
+  if (!file) return;
+  const references = file.standoff.flatMap((property, ordinal) => {
+    if (!referenceTypes.has(property.type) || typeof property.value !== 'string') return [];
+    return [{
+      selector: { order: property.order ?? ordinal, segments: property.segments.map(({ block, anchor }) => ({ block, anchor })) },
+      property: property.id,
+      lexical: property.value,
+    }];
+  });
+  return { owner: file.owner, references };
+}
 /** Hold only selected paths and pinned file adapters. No editable Document exists here. */
 export function createDesktopFileService(choices = [], publishKnowledge = () => {}) {
   const { registry } = mediaServices();
@@ -67,22 +86,40 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
   }
   /** Dispatch the limited Knowledge protocol. Each ticket is tied to an
    * authenticated Desktop Application grant by the composition's SDK adapter. */
-  /* <site id="persistence.knowledge-grants" contributes="assertion:CabinetKnowledgeActivation assertion:PersistentKnowledgeObservation"/> */
+  /* <site id="persistence.knowledge-grants" contributes="assertion:CabinetKnowledgeActivation assertion:PersistentKnowledgeObservation assertion:KnowledgeAvailabilityDistinction"/> */
   async function dispatchKnowledgeRequest(root, request, checkSession, identity) {
     const { op, root: id, ticket, ids, query, change, role, kind, recordId, source, cabinet } = request;
     const eligible = () => {
       checkSession();
-      if (roots.get(id) !== root || (op !== 'knowledge-acquire' && !root.knowledgeTickets.has(ticket)))
+      if (roots.get(id) !== root || (!['knowledge-acquire', 'knowledge-status'].includes(op) && !root.knowledgeTickets.has(ticket)))
         throw Object.assign(Error('Cabinet Knowledge capability retired'), { code: 'unavailable' });
       root.folder.verifyRootAtCommit();
     };
     if (op === 'knowledge-release') return root.knowledgeTickets.delete(ticket);
+    if (op === 'knowledge-status') {
+      eligible();
+      const home = root.folder.marker;
+      if (!root.knowledge && !['knowledge-id', 'mutable.db', 'audit.db', 'mutable.db-wal', 'audit.db-wal',
+        'mutable.db-shm', 'audit.db-shm', 'mutable.db-journal', 'audit.db-journal']
+        .some(file => existsSync(path.join(home, file)))) return { status: 'not-established' };
+      try {
+        if (!root.knowledge) {
+          const { openCabinetKnowledge } = await import('../host/cabinet-knowledge.mjs');
+          eligible();
+          root.knowledge ??= openCabinetKnowledge(root.folder.root);
+        }
+        return root.knowledge.availability();
+      } catch (error) { return { status: 'unavailable', message: error.message }; }
+    }
     if (op === 'knowledge-acquire') {
-      if (role !== 'writer' && role !== 'reader') throw Error('Choose a Knowledge capability role');
+      if (!['writer', 'reader', 'reconciler'].includes(role)) throw Error('Choose a Knowledge capability role');
       const { openCabinetKnowledge } = await import('../host/cabinet-knowledge.mjs');
       eligible();
       if (!root.knowledge) {
         root.knowledge = openCabinetKnowledge(root.folder.root);
+      }
+      if (!root.knowledgeReplayAttempted) {
+        root.knowledgeReplayAttempted = true;
         recoverKnowledgeAudit(root.knowledge);
       }
       const freshTicket = randomUUID();
@@ -100,6 +137,42 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
       if (!Array.isArray(ids) || ids.length > 100) throw Error('Invalid Knowledge reference batch');
       if (cabinet !== root.knowledge.cabinet) return [];
       return root.knowledge.resolve(ids);
+    }
+    if (op === 'knowledge-historical-references' || op === 'knowledge-confirm-reference') {
+      const confirming = op === 'knowledge-confirm-reference';
+      if (confirming && root.knowledgeTickets.get(ticket) !== 'reconciler')
+        throw Error('Reference reconciliation capability required');
+      if (request.binding?.activation !== id) throw Error('The saved source belongs to a different Cabinet activation');
+      const participation = confirming ? identity?.captureWrite(request.participation, request.origin) : undefined;
+      const { captureSavedReferenceSource } = await import('../host/historical-reference-source.mjs');
+      eligible();
+      let capture, sourceFailure;
+      try { capture = await captureSavedReferenceSource(root.folder, request.binding, interpretReferenceDocument); }
+      catch (error) { sourceFailure = error; }
+      eligible();
+      if (!confirming) {
+        if (sourceFailure) throw sourceFailure;
+        return root.knowledge.resolveHistoricalReferences(capture);
+      }
+      if (Object.hasOwn(change ?? {}, 'actorGuid')) throw Error('Actor attribution belongs to local identity');
+      // Capture failure gates a new write. An equivalent receipt remains
+      // readable after the saved source changes or is no longer available.
+      const matching = capture?.properties.find(({ source }) => ['document', 'property', 'lexical', 'fingerprint']
+        .every(field => source[field] === change?.source?.[field]));
+      const verifySource = () => {
+        if (sourceFailure) throw sourceFailure;
+        if (!matching) throw Error('Saved reference changed. Inspect the source again.');
+        capture.verifyCurrentSource();
+      };
+      let result;
+      try { result = root.knowledge.confirmReference(change, eligible, participation, verifySource); }
+      catch (error) {
+        if (/^SQLITE_(IOERR|FULL|CORRUPT|CANTOPEN)/.test(error.code ?? ''))
+          throw Object.assign(Error('Interpretation commitment could not be confirmed', { cause: error }), { code: 'uncertain' });
+        throw error;
+      }
+      if (result.committed) recoverKnowledgeAudit(root.knowledge);
+      return result.association;
     }
     if (op !== 'knowledge-write') throw Error('Unknown Knowledge operation');
 
@@ -263,6 +336,7 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
         root.knowledgeTickets.clear();
         root.knowledge?.close();
         root.knowledge = undefined;
+        root.knowledgeReplayAttempted = false;
       }
     },
     releaseSession() {

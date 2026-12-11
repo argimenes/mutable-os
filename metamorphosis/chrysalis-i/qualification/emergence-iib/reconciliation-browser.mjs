@@ -1,0 +1,153 @@
+/** Exercise the shipping LER–Scry interaction and uncertain acknowledgment.
+ * Glossary. [Property](../../../ontology/glossary.md#term-property) — one authored reference, independently interpreted here.
+ */
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import { spawn } from 'node:child_process';
+import { once } from 'node:events';
+import { createRequire } from 'node:module';
+import { createInterface } from 'node:readline';
+import { randomUUID } from 'node:crypto';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import Database from 'better-sqlite3';
+import { openCabinetKnowledge } from '../../host/cabinet-knowledge.mjs';
+
+const pkg = fileURLToPath(new URL('../../', import.meta.url));
+const { chromium } = createRequire(path.join(pkg, '../../atlas-viewer/package.json'))('playwright-core');
+const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'emergence-iib-confirm-browser-'));
+const cabinet = path.join(temp, 'cabinet'), settings = path.join(temp, 'settings');
+const filename = 'Historical reference.ink';
+const lexical = '671ee7e7-ae1b-4a5a-9591-b40203d5108f';
+const actor = { id: randomUUID(), name: 'Witness researcher', createdUtc: new Date().toISOString() };
+const profile = { id: randomUUID(), actorId: actor.id, name: 'Research', preferences: {} };
+let browser, server;
+try {
+  await fs.mkdir(path.join(cabinet, '.mutable'), { recursive: true });
+  await fs.mkdir(settings);
+  await fs.writeFile(path.join(settings, 'profiles.json'),
+    JSON.stringify({ version: 1, selected: profile.id, actors: [actor], profiles: [profile] }));
+  const store = openCabinetKnowledge(cabinet);
+  const target = store.write({ id: lexical, operationId: randomUUID(), expected: null, fields: { name: 'Florence' } }).record;
+  store.deliverAudit();
+  store.close();
+
+  const image = JSON.parse(await fs.readFile(new URL('../../../verification/emergence-ib/specimens/michelangelo-primary/native.ink', import.meta.url)));
+  const property = image.standoff.find(row => row.type === 'mutable/entity-reference@1' && typeof row.value === 'string');
+  assert.ok(property);
+  image.standoff = image.standoff.filter(row => row === property || row.type !== 'mutable/entity-reference@1');
+  property.value = lexical;
+  const bytes = JSON.stringify(image);
+  const saved = path.join(cabinet, filename);
+  await fs.writeFile(saved, bytes);
+  server = spawn(process.execPath, ['--experimental-strip-types', path.join(pkg, 'mutable/server.mjs'), '--cabinet', cabinet], {
+    env: { ...process.env, MUTABLE_PORT: '0', MUTABLE_SETTINGS_DIR: settings }, stdio: ['ignore', 'pipe', 'inherit'],
+  });
+  const lines = createInterface({ input: server.stdout });
+  const [line] = await once(lines, 'line');
+  lines.close();
+  browser = await chromium.launch({ channel: 'chrome' });
+  const page = await browser.newPage({ viewport: { width: 1500, height: 960 } });
+  page.setDefaultTimeout(12000);
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  const writes = [];
+  let loseAcknowledgment = false;
+  await page.route('**/file', async route => {
+    const request = route.request().postDataJSON();
+    if (request.op !== 'knowledge-confirm-reference') return route.continue();
+    writes.push(request.change);
+    if (!loseAcknowledgment) return route.continue();
+    loseAcknowledgment = false;
+    const response = await route.fetch();
+    assert.equal(response.status(), 200, await response.text());
+    await route.abort();
+  });
+  const panel = title => page.locator('.pane').filter({ has: page.locator('.titlebar strong', { hasText: new RegExp('^' + title + '$') }) });
+  const launch = name => page.locator('#launcher').getByRole('button', { name, exact: true });
+  const openDocument = () => panel('Flint').locator('.tree button').filter({ hasText: filename }).click();
+  const ler = panel('LER'), scry = panel('Scry');
+  const count = () => {
+    const db = new Database(path.join(cabinet,'.mutable','mutable.db'), {readonly:true});
+    try { return db.prepare('SELECT count(*) FROM ReferenceReconciliation').pluck().get(); }
+    finally { db.close(); }
+  };
+  await page.goto(line.match(/http:\/\/\S+/)[0]);
+  await openDocument();
+  await panel('Flint').locator('.folio:visible .flow').first().waitFor();
+  const replacement = JSON.stringify({
+    ...image,
+    standoff: image.standoff.map(row => row === property ? { ...row, id: randomUUID() } : row),
+  });
+  await fs.writeFile(saved, replacement);
+  await launch('LER').click();
+  await ler.getByRole('button', { name: new RegExp('^' + lexical + ' ·') }).click();
+  const reconcile = ler.getByRole('button', { name: 'Reconcile this reference' });
+  const confirm = ler.getByRole('button', { name: 'Confirm interpretation' });
+  const proposal = ler.locator('.mention-proposal');
+  await ler.getByText(/The opened Document differs from the saved source/).waitFor();
+  assert.equal(await reconcile.count(), 0);
+  await fs.writeFile(saved, bytes);
+  const refresh = ler.getByRole('button', { name: 'Refresh historical evidence' });
+  await refresh.click();
+  await reconcile.click();
+  await proposal.getByText('Original identifier ' + lexical).waitFor();
+  async function chooseFlorence() {
+    await ler.getByRole('button', { name: 'Find candidate in Scry' }).click();
+    await scry.getByLabel('Scry command').fill('@Florence');
+    await scry.getByRole('button', { name: 'Florence', exact: true }).click();
+    await proposal.getByText(/Locally declared Actor Witness researcher/).waitFor();
+  }
+  await chooseFlorence();
+  assert.equal(count(), 0);
+  await ler.getByRole('button', { name: 'Dismiss interpretation' }).click();
+  assert.equal(writes.length, 0);
+
+  await reconcile.click();
+  await chooseFlorence();
+  await fs.appendFile(saved, '\n');
+  await confirm.click();
+  await proposal.getByText(/opened Document differs|Source Document changed/).waitFor();
+  assert.equal(count(), 0);
+  await fs.writeFile(saved, bytes);
+  loseAcknowledgment = true;
+  await confirm.click();
+  const retry = ler.getByRole('button', { name: 'Retry the same interpretation' });
+  await retry.waitFor();
+  assert.equal(count(), 1);
+  await retry.click();
+  await ler.getByRole('button', { name: /^Florence ·/ }).waitFor();
+  assert.deepEqual(writes[1], writes[2]);
+  assert.equal(count(), 1);
+  assert.equal(await fs.readFile(saved, 'utf8'), bytes);
+  await fs.writeFile(saved, replacement);
+  await refresh.click();
+  await ler.getByRole('button', { name: new RegExp('^' + lexical + ' ·') }).waitFor();
+  assert.equal(await ler.getByRole('button', { name: 'Inspect Florence in CARDex' }).count(), 0);
+  await fs.writeFile(saved, bytes);
+  await ler.getByRole('button', { name: 'Close LER' }).click();
+  await panel('Flint').getByRole('button', { name: 'Close tab', exact: true }).click();
+  await openDocument();
+  await panel('Flint').locator('.folio:visible .flow').first().waitFor();
+  await launch('LER').click();
+  await ler.getByRole('button', { name: /^Florence ·/ }).click();
+  await ler.getByText(/Confirmed interpretation · Actor/).waitFor();
+
+  const db = new Database(path.join(cabinet,'.mutable','mutable.db'), {readonly:true});
+  try {
+    const row = db.prepare('SELECT propertyId, lexical, actorGuid, targetGuid FROM ReferenceReconciliation').get();
+    assert.deepEqual(row, { propertyId: property.id, lexical, actorGuid: actor.id, targetGuid: target.id });
+    assert.equal(db.prepare('SELECT revision FROM Entity WHERE guid=?').pluck().get(lexical), target.revision);
+  } finally { db.close(); }
+  assert.deepEqual(errors, []);
+  console.log(JSON.stringify({ chrome: browser.version(), equalGuidUnqualified: true, dismissedWithoutWrite: true,
+    replacementBeforeFirstReadRefused: true, staleEvidenceCleared: true, staleFileRefused: true,
+    equivalentRetry: true, originalPropertyPreserved: true, reopened: true }, null, 2));
+} finally {
+  await browser?.close();
+  if (server?.exitCode === null && server.signalCode === null) {
+    const stopped = once(server, 'exit'); server.kill(); await stopped;
+  }
+  await fs.rm(temp, { recursive: true, force: true });
+}
