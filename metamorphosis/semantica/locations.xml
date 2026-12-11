@@ -135,7 +135,7 @@
   <file path="chrysalis-i/mutable/document-gateway.mts" realisationBlob="17e3e3866f742e3c16db3844a8b3f33b13846ebe" executableSourceSha256="6757f21ed33fd6b020afce7c2e637d4d44f8b9652e2c011dad2fc61ec8f012d9">
     <locator ref="anchor:service.negotiate-document-lease" annotationLine="15" followingLine="16" />
   </file>
-  <file path="chrysalis-i/mutable/graph-gateway.mjs" realisationBlob="82ae4aa52d1cb0a38c190368ac887ce8d7d00cdd" executableSourceSha256="0148aa6f2952264a87a2d613a1bf4136bfedb2481df056a60705f14411759576">
+  <file path="chrysalis-i/mutable/graph-gateway.mjs" realisationBlob="8e6288ec371081e4f71b96340189491f7e8d12e8" executableSourceSha256="94ca6c2cee87e98e0e453caa581cb02729cb6435a5f637bf36b05e5f0fedeecf">
     <locator ref="anchor:service.invalidate-knowledge-reads" annotationLine="59" followingLine="60" />
     <locator ref="anchor:service.share-eligible-knowledge-read" annotationLine="91" followingLine="92" />
   </file>
@@ -184,8 +184,8 @@
   <file path="chrysalis-i/mutable/providers/instruments.mts" baselineBlob="567fec409711962510e29b738a8683e5b4d999c7" realisationBlob="a795c4dfd8da06374f8977e222abdb8452e951bf" executableSourceSha256="2750aae4332d0f9854b041f81eab6cd3ec84e9145c1d47561fd60ce2df8f908c">
     <locator ref="anchor:cardex.receive-entity-inspection" annotationLine="169" followingLine="170" />
   </file>
-  <file path="chrysalis-i/mutable/providers/research-agent.mts" realisationBlob="731f09dfa627a7a40ba4889efe78a9b7275bcb47" executableSourceSha256="943b5b02f03e7a843d3871272f713c3ddf8b9729b45a56f8efcc7b982109498c">
-    <locator ref="anchor:agents.accept-captured-entity-proposal" annotationLine="94" followingLine="95" />
+  <file path="chrysalis-i/mutable/providers/research-agent.mts" realisationBlob="6c2e5e5c0f3edaea51bb010f9035cecce97d1d28" executableSourceSha256="caf35a7bdb3d7f404435bdf5de1c202272ace5600730fc34ff46cf4638612054">
+    <locator ref="anchor:agents.accept-captured-entity-proposal" annotationLine="106" followingLine="107" />
   </file>
   <file path="chrysalis-i/mutable/reference-interpretation-ui.mjs" realisationBlob="246fefded437a7e1aa2a4f3b8be022cac9fce10e" executableSourceSha256="e42acd71c91fd6b26c5d07e2470049764dd88cc3eab8ae289f72acc952e58752">
     <locator ref="anchor:ler.propose-reference-interpretation" annotationLine="87" followingLine="88" />

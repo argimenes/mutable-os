@@ -24,17 +24,24 @@ export const literalHistoricalProvider: AgentProvider = {
     if (matches.length !== 1) return;
     return {
       choice: matches[0].choice,
-      explanation: 'The selected passage exactly matches one active Entity label in this Cabinet.',
+      explanation: 'The selected passage exactly matches this Entity label in the returned search results.',
     };
   },
 };
+
+interface ReviewerParticipation {
+  /** Declared Actor label at the approval gesture. Omitted for a guest. */
+  name?: string;
+  /** Capture the current participation interval through the canonical check. */
+  signal: AbortSignal;
+}
 
 /** Review one currently selected passage. Launching and closing this ordinary
  * Application establish and withdraw the user's research interaction. */
 export function researchAgentDefinition(
   executionFrom: (context: ApplicationContext) => AgentExecution,
   knowledgeFrom: (context: ApplicationContext) => KnowledgeReader,
-  currentReviewer: (context: ApplicationContext) => { name: string } | undefined,
+  currentReviewer: (context: ApplicationContext) => ReviewerParticipation | undefined,
 ): ApplicationDefinition {
   return {
     key: 'mutable/research-agent@1',
@@ -84,12 +91,17 @@ export function researchAgentDefinition(
         status.textContent = proposal.origin.name + ' suggests ' + proposal.record.name + '.';
         const clearPreview = capture.preview([selection]);
         const accept = action('Accept reference', async () => {
+          // The click helper queues operations. A second queued click may have
+          // entered before the first disabled the control.
+          if (accept.disabled) return;
           accept.disabled = true;
+          let participant: ReviewerParticipation | undefined;
           try {
             if (!capture.current?.()) throw Error('The passage changed. Select it and start a new investigation.');
-            const participant = currentReviewer(context);
-            const confirmed = await resolveAuthoringEntity(knowledge, proposal.record, lifetime);
-            lifetime.throwIfAborted();
+            participant = currentReviewer(context);
+            const approval = participant ? AbortSignal.any([lifetime, participant.signal]) : lifetime;
+            const confirmed = await resolveAuthoringEntity(knowledge, proposal.record, approval);
+            approval.throwIfAborted();
             if (!capture.current?.()) throw Error('The passage changed. Select it and start a new investigation.');
             /* <site id="agents.accept-captured-entity-proposal" contributes="assertion:AgentProposalFaithfulAdmission assertion:FaithfulReferenceAuthorship"/> */
             capture.link!(confirmed, [selection]);
@@ -99,7 +111,9 @@ export function researchAgentDefinition(
             status.textContent = 'Reference added. Approved by ' + (participant?.name ?? 'the local reviewer') + '. Save the Document to persist it.';
           } catch (error) {
             if (!lifetime.aborted) {
-              status.textContent = error instanceof Error ? error.message : String(error);
+              status.textContent = participant?.signal.aborted
+                ? 'Participation changed. Start a new review.'
+                : error instanceof Error ? error.message : String(error);
               clearPreview();
               accept.remove();
             }

@@ -23,10 +23,10 @@ export function createGraphGateway(transport, current, participationFrom, allowM
     resident: { provides: [graphRead, graphReconcile, graphWrite] },
     start(context) {
       const lifetime = AbortSignal.any([context.signal, transport.signal]);
+      const shared = createSharedKnowledgeReads(lifetime);
       const acquire = createCabinetKnowledgeAccess(transport, current, () => participationFrom(context), {
         lifetime, beforeNotice: invalidateAffectedReads,
       });
-      const shared = createSharedKnowledgeReads(lifetime);
       // Each exact interval gets a key independent of its reusable server root.
       const activations = new WeakMap();
       let nextActivation = 0;
