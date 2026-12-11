@@ -733,4 +733,34 @@
     <when>Admit the proposal and inspect available contribution provenance and committed state.</when>
     <ensures>Originating agent and human approver remain distinguishable, as does the committing authority. Do not assert persistent provenance where no such contract has been realised; report that qualification gap explicitly.</ensures>
   </scenario>
+  <scenario id="Service.IndependentLifecycleAxes" exercises="assertion:ResidentServiceRegistration                assertion:HeadlessNoManufacturedWindow                assertion:SDKFirstConstruction" boundary="lifetime" origin="revisions/resident-gateways-symbiosis-i.xml#Service.IndependentLifecycleAxes">
+    <given>Independently registered Application definitions with differing presentation, residency, activation and multiplicity policies.</given>
+    <when>Activate each definition through ordinary ApplicationHost machinery and exercise its declared lifecycle policy.</when>
+    <ensures>Presentation does not determine residency. Residency does not determine multiplicity. Registration does not imply activation. Headless activation manufactures no Window. Supported combinations require no definition-specific core branches.</ensures>
+  </scenario>
+  <scenario id="Service.ReadinessBeforeAcquisition" exercises="assertion:ResidentServiceRegistration                assertion:ResidentServiceConsumerIndependence" boundary="coherence" origin="revisions/resident-gateways-symbiosis-i.xml#Service.ReadinessBeforeAcquisition">
+    <given>A registered Service whose required dependency or activation can be deliberately delayed, and two eligible prospective consumers.</given>
+    <when>Request its capability before activation completes. Complete activation successfully, then repeat with activation failing.</when>
+    <ensures>Registration or partial activation is not represented as readiness. No consumer receives a usable acquisition before the provider is eligible and ready. Successful activation admits acquisitions according to the declared policy. Failed activation produces explicit outcomes and releases partially acquired resources.</ensures>
+  </scenario>
+  <scenario id="Service.OptionalDependencyAbsence" exercises="assertion:ResidentServiceRegistration" boundary="lifetime" origin="revisions/resident-gateways-symbiosis-i.xml#Service.OptionalDependencyAbsence">
+    <given>A Service declares one required capability and one optional capability. The required provider is available. The optional provider is absent.</given>
+    <when>Activate the Service and invoke an operation that does not require the optional capability.</when>
+    <ensures>Absence of the optional dependency does not prevent otherwise eligible operation. The missing capability is represented explicitly. The Service does not fabricate availability or advertise unsupported functionality.</ensures>
+  </scenario>
+  <scenario id="Service.ReplacedActivationLateDelivery" exercises="assertion:ResidentServiceRegistration                assertion:ResidentServiceConsumerIndependence" boundary="lifetime" origin="revisions/resident-gateways-symbiosis-i.xml#Service.ReplacedActivationLateDelivery">
+    <given>A consumer has an acquisition from a Service activation with an outstanding delayed operation. Another conforming provider can subsequently satisfy the same capability contract.</given>
+    <when>Retire the original activation. Activate the replacement provider. Acquire its capability explicitly. Deliver the original delayed response.</when>
+    <ensures>The original acquisition remains retired. The delayed response is not delivered through the replacement acquisition. The replacement does not inherit the retired provider's operational identity or permissions. The consumer can continue through its new eligible acquisition without modification of its implementation.</ensures>
+  </scenario>
+  <scenario id="Service.AcquisitionGrantWithdrawal" exercises="assertion:ResidentServiceConsumerIndependence                assertion:GatewayParticipationAuthority" boundary="authority" origin="revisions/resident-gateways-symbiosis-i.xml#Service.AcquisitionGrantWithdrawal">
+    <given>Two independently eligible consumers acquire the same resident capability. Both have outstanding delayed operations.</given>
+    <when>Withdraw the applicable grant of the first consumer without retiring its Application. Attempt another invocation through its acquisition and complete both outstanding operations.</when>
+    <ensures>The affected acquisition cannot authorise further operations. Ineligible late delivery is refused. The consumer's unrelated eligible capabilities remain unaffected. The second consumer and resident provider retain their independent eligible lifetimes.</ensures>
+  </scenario>
+  <scenario id="Service.RequiredDependencyRetirement" exercises="assertion:ResidentServiceRegistration                assertion:ResidentServiceConsumerIndependence" boundary="lifetime" origin="revisions/resident-gateways-symbiosis-i.xml#Service.RequiredDependencyRetirement">
+    <given>A resident Service consumes a required capability from another resident Service. An unrelated Service is also active.</given>
+    <when>Retire the required provider while the dependent Service and its consumers remain active.</when>
+    <ensures>Acquisitions belonging to the retired provider become ineligible. The dependent Service does not falsely advertise readiness for operations requiring that capability. Dependency loss has an explicit observable outcome. Unrelated Services and eligible acquisitions remain operational. Re-establishment of the dependency does not resurrect retired acquisitions.</ensures>
+  </scenario>
 </scenarios>
