@@ -341,3 +341,28 @@ test('withdrawing an individual operation or borrow leaves eligible peers in the
   assert.equal(consumer.signal.aborted, false);
   await host.shutdown();
 });
+
+test('Service.IndependentConsumerRetirement', async () => {
+  const reading = contract();
+  const host = desktop.createApplicationHost();
+  const makeConsumer = registerConsumer(host);
+  const one = await makeConsumer();
+  const two = await makeConsumer();
+  const results = new Map([['one', deferred()], ['two', deferred()]]);
+  host.register({ key: 'shared', title: 'Shared', resident: { provides: [reading.key] },
+    start: () => ({ services: new Map([reading.provide(() => ({
+      read: key => results.get(key).promise, observe() {},
+    }))]) }),
+  });
+  await host.startServices();
+  const retired = assert.rejects(reading.read(one).read('one'), { name: 'AbortError' });
+  const eligible = reading.read(two).read('two');
+  await one.close();
+  assert.equal(host.running('shared'), true);
+  assert.equal(host.serviceStatus(reading.key), 'ready');
+  results.get('one').resolve('late');
+  results.get('two').resolve('retained');
+  await retired;
+  assert.equal(await eligible, 'retained');
+  await host.shutdown();
+});
