@@ -19,6 +19,7 @@ import { localFolder } from '../../host/folder.mjs';
 import { createLocalIdentity } from '../../host/local-identity.mjs';
 import { createDesktopFileService } from '../../mutable/cabinet-service.mjs';
 import { createGraphGateway, graphRead, graphReconcile, graphWrite } from '../../mutable/graph-gateway.mjs';
+import { createSharedKnowledgeReads } from '../../mutable/shared-knowledge-reads.mjs';
 
 /** Keep each root and Profile disposable. The interceptor can delay delivery
  * after the real host answers, suppress one acknowledgement, or fail a read. */
@@ -268,4 +269,36 @@ test('Graph.UnavailableNotMissing and fresh observation of retired and restored 
     assert.equal(observed.record.revision, revision);
     assert.equal(observed.record.id, id);
   }
+});
+
+/** Exercise each microtask boundary between physical settlement and detached
+ * delivery. A result already issued before the notice is a passing control. */
+test('Graph.CacheFillAfterMutation can invalidate work until detached delivery', async t => {
+  const clone = structuredClone;
+  let copying = false;
+  t.mock.method(globalThis, 'structuredClone', value => {
+    copying = true;
+    return clone(value);
+  });
+  const outcomes = new Set();
+  for (let turn = 0; turn < 12; turn++) {
+    copying = false;
+    const owner = new AbortController();
+    const reads = createSharedKnowledgeReads(owner.signal);
+    const physical = Promise.withResolvers();
+    const started = Promise.withResolvers();
+    const deliver = reads.read('qualified identity', owner.signal, { id: 'affected' }, () => {
+      started.resolve();
+      return physical.promise;
+    }).then(() => 'delivered', () => 'invalidated');
+    await started.promise;
+    physical.resolve('prior revision');
+    for (let settled = 0; settled < turn; settled++) await Promise.resolve();
+    const issued = copying;
+    reads.invalidate(descriptor => descriptor.id === 'affected', Error('Observed commitment'));
+    const outcome = await deliver;
+    outcomes.add(outcome);
+    assert.equal(outcome, issued ? 'delivered' : 'invalidated', 'notice at microtask ' + turn);
+  }
+  assert.deepEqual([...outcomes].sort(), ['delivered', 'invalidated']);
 });
