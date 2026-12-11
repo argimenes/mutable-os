@@ -1,0 +1,37 @@
+{
+  "cabinet": "b6850bc3-715c-4317-a0be-3da0cd37c024",
+  "sourceRead": "single read-only SQLite transaction",
+  "extracted": {
+    "Actor": 0,
+    "Entity": 12,
+    "EntityAlias": 0,
+    "Time": 2,
+    "Claim": 2,
+    "ClaimParticipant": 6,
+    "ClaimQualifier": 4,
+    "ClaimEvidence": 1,
+    "Relationship": 1
+  },
+  "unresolvedActors": [],
+  "externalAuthoredResources": [
+    "0c19a152-0c27-4b77-be65-507b32576d73"
+  ],
+  "ids": {
+    "event": "c7a21d85-e92b-4867-8ca9-7697f56ba4ee",
+    "trait": "0049d422-cc5f-4528-bc61-a6dc38d5fc4b",
+    "relationship": "a9e36c7f-b87a-4d28-b9e1-ea5e97e7c1ad",
+    "florence": "671ee7e7-ae1b-4a5a-9591-b40203d5108f"
+  },
+  "originalAnnotation": {
+    "file": "data/luca-landucci_diary/1512-09-04-[0c19a152].json",
+    "sha256": "8b92c6b93379ca2ae306ae332a660be53872ee9f2c6428880ff3de447db1f1e2",
+    "resource": "0c19a152-0c27-4b77-be65-507b32576d73",
+    "block": "e70f0886-600e-4a7e-b8d7-021746c4220c",
+    "id": "5d2b1686-ace0-463a-bfc0-e3f8312f390d",
+    "type": "codex/trait-reference",
+    "lexicalValue": "0049d422-cc5f-4528-bc61-a6dc38d5fc4b",
+    "inclusiveScalarStart": 612,
+    "inclusiveScalarEnd": 622,
+    "excerpt": "unfortunate"
+  }
+}

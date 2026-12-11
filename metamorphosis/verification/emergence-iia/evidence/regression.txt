@@ -1,0 +1,24 @@
+Emergence II-A consolidated regression
+Qualified implementation df912edd5bf979d3ce26a31c387a56b7760deb43.
+macOS arm64, Node 22.12, local Chrome 158.0.8127.108.
+
+Result | Entry point and workload | Witness
+PASS 404 | Chrysalis npm test | package.tap
+PASS 147 | Root npm run test:sqlite | sqlite.tap
+PASS 94 | Desktop sovereignty suite | architecture.tap
+PASS | Desktop gate and original Flint, reading and independent Application paths | desktop.log, reading.json, edition-browser.json, independent-desktop-result.json
+PASS | Native Chrome editor | native.log
+PASS 7 | Emergence II-A focused controls | focused.tap
+PASS 17 | Retained Identification I and Persistence authority controls | retained-authority.tap
+PASS | Production historical Document interactions and cold reopen | browser.json
+PASS | Same production journey with 512 unrelated added mention groups | browser-dense.json
+PASS | Production Profile acknowledgement loss and attributed recovery | profiles.json
+PASS | Retained Cabinet collision and independent provider roles | cardex.json, independent-apps.json
+PASS | Generated register drift check, Semantica validator and review | semantica.txt, change-review.md
+
+Evidence for the stale initial expansion target predates construction.
+The retirement control was observed on the working candidate and cleared
+before the consolidated run.
+
+Glossary. An architectural scenario names the boundary exercised by a witness.
+See ../../../ontology/glossary.md#term-architectural-scenario.

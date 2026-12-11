@@ -1,0 +1,25 @@
+{
+  "chrome": "158.0.8127.108",
+  "linkAfterFocusTransfer": true,
+  "brush": {
+    "refined": "me ",
+    "independentUndoAndRedo": 3,
+    "imeDelegated": true,
+    "repeatedKeySuppressed": true
+  },
+  "typingWithBrush": {
+    "additional": 512,
+    "edits": 12,
+    "fileRequests": 0,
+    "rowChanges": 0,
+    "retainedRows": 567,
+    "totalRows": 567
+  },
+  "changedSelectionRefused": true,
+  "cancelDuringValidationAndOrdinaryEnter": true,
+  "qualifiedCardex": "671ee7e7-ae1b-4a5a-9591-b40203d5108f",
+  "scrySelectedCurrentTerm": true,
+  "savedQualifiedReferences": 6,
+  "retiredOccurrence": true,
+  "coldReopen": true
+}

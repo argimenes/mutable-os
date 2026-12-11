@@ -1,0 +1,53 @@
+(node:16972) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:16973) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Competing frames, modal retirement and composition preserve the ordinary input gateway
+ok 1 - Competing frames, modal retirement and composition preserve the ordinary input gateway
+  ---
+  duration_ms: 132.618416
+  ...
+# Subtest: A pending brush refuses changed ranges, duplicate events and late results after cancellation
+ok 2 - A pending brush refuses changed ranges, duplicate events and late results after cancellation
+  ---
+  duration_ms: 11.111875
+  ...
+# Subtest: Qualified admission rejects equal GUIDs from another Cabinet and an expired capture
+ok 3 - Qualified admission rejects equal GUIDs from another Cabinet and an expired capture
+  ---
+  duration_ms: 1.702666
+  ...
+# Subtest: LER keeps local rows and qualified inspection when Knowledge disappears
+ok 4 - LER keeps local rows and qualified inspection when Knowledge disappears
+  ---
+  duration_ms: 52.375875
+  ...
+# (node:16976) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Profile acknowledgement loss reads back once and retires isolated preference registrations
+ok 5 - Profile acknowledgement loss reads back once and retires isolated preference registrations
+  ---
+  duration_ms: 65.912
+  ...
+# (node:16977) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Scry expands the last literal term across a contextual command
+ok 6 - Scry expands the last literal term across a contextual command
+  ---
+  duration_ms: 56.477709
+  ...
+# Subtest: Scry ignores a superseded lookup without resetting the selected passage
+ok 7 - Scry ignores a superseded lookup without resetting the selected passage
+  ---
+  duration_ms: 14.426167
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2809.854541

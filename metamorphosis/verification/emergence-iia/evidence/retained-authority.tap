@@ -1,0 +1,105 @@
+(node:17014) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:17015) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Actor.ProfileRename preserves the Actor across durable preference changes and restart
+ok 1 - Actor.ProfileRename preserves the Actor across durable preference changes and restart
+  ---
+  duration_ms: 150.949666
+  ...
+# Subtest: Profile.NoGrantEscalation, Participation.Reselection and Attribution boundaries at real SQLite commit
+ok 2 - Profile.NoGrantEscalation, Participation.Reselection and Attribution boundaries at real SQLite commit
+  ---
+  duration_ms: 697.139541
+  ...
+# Subtest: Historical lookup preserves existing non-v4 IDs and creation still requires v4
+ok 3 - Historical lookup preserves existing non-v4 IDs and creation still requires v4
+  ---
+  duration_ms: 72.092083
+  ...
+# Subtest: Commit-time retirement rolls back the staged Actor, Entity and durable receipt
+ok 4 - Commit-time retirement rolls back the staged Actor, Entity and durable receipt
+  ---
+  duration_ms: 79.773042
+  ...
+# Subtest: A colliding local declaration preserves the historical Cabinet Actor and its Entity
+ok 5 - A colliding local declaration preserves the historical Cabinet Actor and its Entity
+  ---
+  duration_ms: 83.767041
+  ...
+# (node:17027) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KnowledgeObservation.ForeignIdentity leaves selected detail and catalogue untouched
+ok 6 - KnowledgeObservation.ForeignIdentity leaves selected detail and catalogue untouched
+  ---
+  duration_ms: 63.793917
+  ...
+# (node:17038) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: record, revision, operation receipt and interrupted audit survive retirement
+ok 7 - record, revision, operation receipt and interrupted audit survive retirement
+  ---
+  duration_ms: 96.988959
+  ...
+# Subtest: migration rollback, accepted upgrade, identity move, collision and database-only restore
+ok 8 - migration rollback, accepted upgrade, identity move, collision and database-only restore
+  ---
+  duration_ms: 118.212167
+  ...
+# Subtest: damaged, incompatible, mismatched and missing stores are refused in place
+ok 9 - damaged, incompatible, mismatched and missing stores are refused in place
+  ---
+  duration_ms: 59.375709
+  ...
+# Subtest: replacing a store cannot publish from a detached database or retire an audit receipt
+ok 10 - replacing a store cannot publish from a detached database or retire an audit receipt
+  ---
+  duration_ms: 59.082459
+  ...
+# Subtest: retirement during asynchronous host verification refuses pending reads, writes and acquisitions
+ok 11 - retirement during asynchronous host verification refuses pending reads, writes and acquisitions
+  ---
+  duration_ms: 348.924958
+  ...
+# (node:17039) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: between copies, canonical mutation, audit delivery and other database writers are excluded
+ok 12 - between copies, canonical mutation, audit delivery and other database writers are excluded
+  ---
+  duration_ms: 135.028542
+  ...
+# Subtest: refused retirement during backup retains the durable Cabinet identity lease
+ok 13 - refused retirement during backup retains the durable Cabinet identity lease
+  ---
+  duration_ms: 140.66325
+  ...
+# Subtest: same prepared Cabinet cannot revive an old capability while blocked at knowledge-acquire
+ok 14 - same prepared Cabinet cannot revive an old capability while blocked at knowledge-acquire
+  ---
+  duration_ms: 2.486625
+  ...
+# Subtest: same prepared Cabinet cannot revive an old capability while blocked at knowledge-resolve
+ok 15 - same prepared Cabinet cannot revive an old capability while blocked at knowledge-resolve
+  ---
+  duration_ms: 1.274875
+  ...
+# Subtest: same prepared Cabinet cannot revive an old capability while blocked at knowledge-write
+ok 16 - same prepared Cabinet cannot revive an old capability while blocked at knowledge-write
+  ---
+  duration_ms: 0.788666
+  ...
+# Subtest: notice delivery uses the grant admission sequence even when the acknowledgement arrives late
+ok 17 - notice delivery uses the grant admission sequence even when the acknowledgement arrives late
+  ---
+  duration_ms: 0.588667
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3474.9255

@@ -659,4 +659,91 @@
     <observed>CARDex preserved qualified navigation, withheld the foreign edit and retried identical request fields after remount.</observed>
     <limitations>Independent provider doubles exercise the Application boundary. A separate production run qualifies SQLite attribution.</limitations>
   </record>
+  <record id="EmergenceIIAScryBaseline" revision="3f8b91e0a895cd1355635e00a143807eb02b6aa4" kind="reported-execution" producer="Emergence II-A qualification" locator="../verification/emergence-iia/evidence/baseline-scry.tap" result="conflict">
+    <contradicts ref="scenario:Scry.ChangedTermExpansion" />
+    <procedure>Change the literal term on an independently supplied passage source, then expand through the contextual command.</procedure>
+    <expected>Keep the selected passage until expansion, then use the new term.</expected>
+    <observed>Scry expanded the captured old literal.</observed>
+    <limitations>Detached source double and controlled DOM.</limitations>
+  </record>
+  <record id="EmergenceIIAProduction" revision="df912edd5bf979d3ce26a31c387a56b7760deb43" kind="reported-execution" producer="Emergence II-A qualification" locator="../verification/emergence-iia/evidence/browser.json" result="pass">
+    <supports ref="scenario:LER.LinkAfterFocusTransfer" />
+    <supports ref="scenario:LER.WrongOccurrence" />
+    <supports ref="scenario:SemanticBrush.SelectionBeforeCommit" />
+    <supports ref="scenario:SemanticBrush.RepeatedConfirmations" />
+    <supports ref="scenario:SemanticBrush.CancelDuringValidation" />
+    <supports ref="scenario:SemanticBrush.RetiredSource" />
+    <supports ref="scenario:SemanticBrush.ChangedSelectionWhilePending" />
+    <supports ref="scenario:InputMode.OrdinaryBindingRecovery" />
+    <supports ref="scenario:InputMode.IMEConfirmation" />
+    <supports ref="scenario:InputMode.RepeatedEnter" />
+    <supports ref="scenario:LER.QualifiedCardexNavigation" />
+    <supports ref="scenario:Scry.ChangedTermExpansion" />
+    <procedure>Exercise shipping Flint, LER, Scry and CARDex using the Michelangelo Document and historical Florence Entity in a disposable Cabinet.</procedure>
+    <expected>Only the original eligible selection commits. Three Brush strokes undo and redo independently. Retirement restores underlying keys. The receiving inspector resolves the qualified Entity.</expected>
+    <observed>Backward Link succeeded after focus transfer. Three strokes survived Save and cold reopen. Competing selection, source lifetime, repeat and composition controls prevented invalid commitment. Scry saved the newly intended term.</observed>
+    <limitations>Chrome. Composition confirmation is an explicit browser event control. Platform candidate UI is outside the witness.</limitations>
+  </record>
+  <record id="EmergenceIIAIndependent" revision="df912edd5bf979d3ce26a31c387a56b7760deb43" kind="reported-execution" producer="Emergence II-A qualification" locator="../verification/emergence-iia/evidence/focused.tap" result="pass">
+    <supports ref="scenario:LER.ForeignEntity" />
+    <supports ref="scenario:InputMode.CompetingContext" />
+    <supports ref="scenario:LER.KnowledgeUnavailable" />
+    <supports ref="scenario:SemanticBrush.ChangedSelectionWhilePending" />
+    <supports ref="scenario:SemanticBrush.CancelDuringValidation" />
+    <supports ref="scenario:Scry.ChangedTermExpansion" />
+    <supports ref="scenario:ProfileSelection.LostAcknowledgement" />
+    <procedure>Supply independent readers, scoped modes, delayed lookups, preference observers and a Profile response failure.</procedure>
+    <expected>Reject substituted targets, respect higher contexts, retain local membership and reconcile authoritative selection.</expected>
+    <observed>A foreign equal GUID was refused. The higher frame consumed Enter and the lower resumed after withdrawal. Local navigation survived the Knowledge outage. Stale lookups and retired preference observers did not publish.</observed>
+    <limitations>Independent controlled providers in a DOM harness. The production witnesses exercise the shipping host separately.</limitations>
+  </record>
+  <record id="EmergenceIIATyping" revision="df912edd5bf979d3ce26a31c387a56b7760deb43" kind="reported-execution" producer="Emergence II-A qualification" locator="../verification/emergence-iia/evidence/browser-dense.json" result="pass">
+    <supports ref="scenario:SemanticInstruments.UnrelatedTyping" />
+    <procedure>Run the real Flint typing workload with LER and Brush active. Add 512 unrelated mention groups in a different Block.</procedure>
+    <expected>Twelve ordinary edits retain unrelated LER rows without new file or Knowledge requests.</expected>
+    <observed>Both the original and expanded populations retained all 55 and 567 rows respectively. Neither run made a request or updated a LER row. The public membership observer regression still excludes inventory work on pure rebases.</observed>
+    <limitations>Headless Chrome work counts. Timing and different hardware are outside this evidence.</limitations>
+  </record>
+  <record id="EmergenceIIAProfileReadback" revision="df912edd5bf979d3ce26a31c387a56b7760deb43" kind="reported-execution" producer="Emergence II-A qualification" locator="../verification/emergence-iia/evidence/profiles.json" result="pass">
+    <supports ref="scenario:ProfileSelection.LostAcknowledgement" />
+    <supports ref="scenario:Profile.IndependentReading" />
+    <supports ref="scenario:Actor.ProfileRename" />
+    <supports ref="scenario:Participation.Reselection" />
+    <supports ref="scenario:Attribution.SwitchBeforeCommit" />
+    <supports ref="scenario:Attribution.SwitchAfterCommit" />
+    <procedure>Drop the acknowledged Profile response in the shipping host journey, then exercise reading defaults, selection retirement and attributed Entity retry.</procedure>
+    <expected>Read authoritative Profile state, preserve the other reading and refuse an earlier uncommitted origin.</expected>
+    <observed>Exactly one identity read reconciled the loss. The second reading kept its explicit choice. SQLite retained the Actor of the committed receipt.</observed>
+    <limitations>Local disposable settings and Cabinet. The lost response follows established host commitment.</limitations>
+  </record>
+  <record id="EmergenceIIARetainedAuthority" revision="df912edd5bf979d3ce26a31c387a56b7760deb43" kind="reported-execution" producer="Emergence II-A qualification" locator="../verification/emergence-iia/evidence/retained-authority.tap" result="pass">
+    <supports ref="scenario:KnowledgeCapability.Reselection" />
+    <supports ref="scenario:KnowledgeRecovery.SnapshotInterference" />
+    <supports ref="scenario:KnowledgeLookup.HistoricalUuid" />
+    <supports ref="scenario:KnowledgeObservation.ForeignIdentity" />
+    <supports ref="scenario:Actor.ProfileRename" />
+    <supports ref="scenario:Profile.NoGrantEscalation" />
+    <supports ref="scenario:Participation.Reselection" />
+    <supports ref="scenario:Attribution.SwitchBeforeCommit" />
+    <supports ref="scenario:Attribution.SwitchAfterCommit" />
+    <procedure>Rerun Identification I and Persistence authority controls using independent providers and real SQLite.</procedure>
+    <expected>Preserve qualified observation and the separate activation, participation and receipt boundaries.</expected>
+    <observed>The retained 17 controls passed, including old grants, mixed notifications, creation format and restored receipts.</observed>
+    <limitations>Disposable stores and controlled failure injection.</limitations>
+  </record>
+  <record id="EmergenceIIARetainedReference" revision="df912edd5bf979d3ce26a31c387a56b7760deb43" kind="reported-execution" producer="Emergence II-A qualification" locator="../verification/emergence-iia/evidence/cardex.json" result="pass">
+    <supports ref="scenario:KnowledgeReference.EqualGuid" />
+    <procedure>Author and save a qualified reference, reopen it, and offer an equal GUID from a different Cabinet.</procedure>
+    <expected>The original meaning and historical lexical values remain preserved.</expected>
+    <observed>The qualified reference resolved only in its own Cabinet and historical lexical values survived.</observed>
+    <limitations>Local Chrome and two disposable Cabinets.</limitations>
+  </record>
+  <record id="EmergenceIIARetainedApplications" revision="df912edd5bf979d3ce26a31c387a56b7760deb43" kind="reported-execution" producer="Emergence II-A qualification" locator="../verification/emergence-iia/evidence/independent-apps.json" result="pass">
+    <supports ref="scenario:KnowledgeWriter.MixedCabinet" />
+    <supports ref="scenario:KnowledgeMutation.RemountRetry" />
+    <procedure>Drive an independent reader, a differently scoped writer and a retained request through the Application boundary.</procedure>
+    <expected>Withhold the writer from the foreign Entity and repeat the retained request unchanged.</expected>
+    <observed>The mixed Cabinet edit was refused and the remount retried an identical request.</observed>
+    <limitations>Independent provider doubles.</limitations>
+  </record>
 </evidence>

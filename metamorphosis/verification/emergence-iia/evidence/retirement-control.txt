@@ -1,0 +1,12 @@
+Pre-correction working candidate, Chrome 158
+Procedure. Arm Semantic Brush and retire the source publication by changing
+the selected Document. Observe the browser's error event.
+Observed. AggregateError "Input participant cleanup failed" contained
+AbortError "Context capability expired".
+Decision. The publisher captures handler and cleanup callbacks while it
+admits the borrow. Retirement detaches the frame using those owned callbacks.
+Candidate witness. instruments-browser.mjs closes its source while armed
+and asserts no page or aggregate cleanup errors. See browser.json.
+
+Glossary. Input frame means a temporary entry in the occurrence's
+gesture precedence stack. See ../../../ontology/glossary.md#term-input-frame.
