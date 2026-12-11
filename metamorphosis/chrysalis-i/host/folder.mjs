@@ -66,9 +66,10 @@ export async function localFolder(directory, atStage = async () => {}) {
   return {
     read: readBoundFile,
     /** Serialize same-key replacements. Sync a private temporary file, compare the destination
-     * token, then link for exclusive creation or rename for replacement. Acknowledge only
-     * after syncing the parent directory. */
-    replace(key, expected, bytes) {
+     * token, then link for exclusive creation or rename for replacement. A caller's
+     * optional admission check runs synchronously at installation, after preparation.
+     * Once admitted, sync and acknowledge according to the existing storage contract. */
+    replace(key, expected, bytes, admitInstallation) {
       return queue(key, async () => {
         const target = await resolveRegularFile(key);
         const directory = path.dirname(target);
@@ -90,6 +91,7 @@ export async function localFolder(directory, atStage = async () => {}) {
             throw storageError('conflict', 'Destination changed on disk');
           }
           await atStage('replace', key);
+          admitInstallation?.();
           if (expected === null) {
             try {
               await fs.link(temporaryFile, target);

@@ -65,7 +65,7 @@ export function createGraphGateway(transport, current, participationFrom, allowM
       }
 
       /** Refuse stale results before readers react to the accepted notice. */
-      /* <site id="service.invalidate-knowledge-reads" contributes="assertion:GatewayKnowledgeCacheCoherence assertion:SemanticEventOutcomeCoherence"/> */
+      /* <site id="service.invalidate-knowledge-reads" contributes="assertion:GraphGenerationScopedReadCoherence assertion:GatewayKnowledgeCacheCoherence assertion:SemanticEventOutcomeCoherence"/> */
       function invalidateAffectedReads(event) {
         const id = String(event.id).toLowerCase();
         shared.invalidate(read => read.root === event.root &&
@@ -98,7 +98,7 @@ export function createGraphGateway(transport, current, participationFrom, allowM
           isCabinetKnowledgeTarget(target, family) ? [target.cabinet, target.family, target.id] : null;
         const affectedIds = targets => new Set(targets.map(target =>
           String(typeof target === 'string' ? target : target?.id).toLowerCase()));
-        /* <site id="service.share-eligible-knowledge-read" contributes="assertion:GatewayKnowledgeReadCoalescence"/> */
+        /* <site id="service.share-eligible-knowledge-read" contributes="assertion:GraphGenerationScopedReadCoherence assertion:GatewayKnowledgeReadCoalescence"/> */
         function readShared(descriptor, request) {
           const { method, family, ids, args, keyArgs } = descriptor;
           const interest = request ? AbortSignal.any([scope, request]) : scope;

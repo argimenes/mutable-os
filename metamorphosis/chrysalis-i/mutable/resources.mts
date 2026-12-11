@@ -102,8 +102,8 @@ export function createResourceService(
       const sessions = applicationRegistry<HTMLElement>();
       sessions.register(definition, async () => ({
         resource: await (model.create
-          ? resolver.create(key, { text: model.text })
-          : resolver.open(key)),
+          ? resolver.create(key, { text: model.text, signal: claim.pending })
+          : resolver.open(key, { signal: claim.pending })),
         present,
       }));
       /* <site id="resources.open-session" contributes="concept:ResourceAcquisition"/> */
@@ -232,6 +232,9 @@ export function createResourceService(
       operations--;
     }
   }
+  /** Copy an external working image through the active Cabinet's native
+   * publication authority. Keep the source lease and captured Cabinet interval
+   * eligible through negotiation. The host owns effects after installation. */
   async function adopt(
     client: ResourceClient,
     key: string,
@@ -239,28 +242,33 @@ export function createResourceService(
     lifetime?: AbortSignal,
   ) {
     lifetime?.throwIfAborted();
-    const cabinet = cabinets.root(),
-      draft = clientDrafts.get(client);
+    const activation = cabinets.knowledgeActivation;
+    if (!activation) throw Error('Open a Cabinet first');
+    const draft = clientDrafts.get(client);
     if (!draft?.source) throw Error('Choose an external or converted working copy');
     if (draft.busy) throw Error('Adoption already in progress');
     if ([...clients].some((c) => !c.draft && c.lease.owner === client.lease.owner && c.key !== key))
       throw Error(
         'Close the Cabinet Document with this identity before adopting its working copy.',
       );
+    const leaseLifetime = new AbortController();
+    const releaseLeaseObserver = client.lease.onClose(() => leaseLifetime.abort());
+    const negotiation = AbortSignal.any([activation.signal, leaseLifetime.signal, ...(lifetime ? [lifetime] : [])]);
     draft.busy = true;
     operations++;
     try {
       const bytes = draft.resolver.captureForAdoption(draft.key),
         assets = [];
       for (const locator of documentAssetReferences(JSON.parse(bytes)).local) {
-        lifetime?.throwIfAborted();
+        negotiation.throwIfAborted();
         assets.push([locator, await chooseAsset(locator)]);
       }
-      lifetime?.throwIfAborted();
-      if (!clients.has(client) || cabinets.current !== cabinet)
-        throw Error('Adoption authority expired');
-      await transport.call('adopt', { root: cabinet.id, key, bytes, source: draft.source, assets });
+      negotiation.throwIfAborted();
+      /* <site id="resources.relay-adoption-negotiation" contributes="assertion:DocumentNegotiationAndLeaseIndependence"/> */
+      await transport.call('adopt', { root: activation.root, key, bytes, source: draft.source, assets }, negotiation);
+      negotiation.throwIfAborted();
     } finally {
+      releaseLeaseObserver();
       operations--;
       draft.busy = false;
     }

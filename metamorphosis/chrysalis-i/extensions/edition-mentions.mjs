@@ -153,16 +153,22 @@ export function createMentionProjection(view, report = console.error) {
       resonance = enabled;
       reconcileDemand();
     },
+    /** Return the edition's membership to one eligible demand. Cabinet
+     * establishment may publish to existing observers and retire this demand
+     * synchronously. Admit it only after that publication. */
     observe(changed, signal, scope) {
-      signal.throwIfAborted();
+      const demand = AbortSignal.any([view.signal, signal]);
+      demand.throwIfAborted();
       establishCabinet(scope);
+      /* <site id="edition.admit-mention-observer" contributes="assertion:MentionProjectionConsumerIndependence"/> */
+      demand.throwIfAborted();
       const observer = { changed, stop() {
-        signal.removeEventListener('abort', observer.stop);
+        demand.removeEventListener('abort', observer.stop);
         observers.delete(observer);
         reconcileDemand();
       } };
       observers.add(observer);
-      signal.addEventListener('abort', observer.stop, { once: true });
+      demand.addEventListener('abort', observer.stop, { once: true });
       reconcileDemand();
       return groups;
     },

@@ -328,8 +328,18 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
       assets.set(locator, await selectLocalFile(asset.location));
     }
     const dependencies = selectedDependencies(native, selected.location, key, assets);
+    /** Recheck the captured request, Cabinet and source at the binding decision.
+     * Once admitted, the native journal completes verification even if delivery retires. */
+    function admitAdoptionInstallation() {
+      checkSession();
+      if (roots.get(body.root) !== root || sources.get(body.source) !== selected)
+        throw Error('Adoption authority expired');
+      folder.verifyRootAtCommit();
+    }
+    admitAdoptionInstallation();
+    /* <site id="service.admit-adoption-installation" contributes="assertion:DocumentNegotiationAndLeaseIndependence"/> */
     return publishAdoptedImage(folder, key, bytes, dependencies, () =>
-      disk.replace(key, null, bytes),
+      disk.replace(key, null, bytes, admitAdoptionInstallation),
     ).then(() => true);
   }
   return Object.assign(dispatchFileRequest, {

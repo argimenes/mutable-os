@@ -64,6 +64,9 @@ export interface CabinetTransport {
   >(
     op: K,
     body?: Record<string, unknown>,
+    /** Optional operation lifetime relayed by the transport. Adoption must
+     * check it before installing its destination and suppress late delivery. */
+    negotiation?: AbortSignal,
   ): Promise<CabinetReplies[K]>;
   /** Bind conditional reads and replacements to one root and namespace. */ storage(
     root: string,

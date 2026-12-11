@@ -4,7 +4,8 @@
  * [Continuous Cabinet activation](../../ontology/glossary.md#concept-continuous-cabinet-activation) — exact interval included in retrieval eligibility.
  */
 export function createSharedKnowledgeReads(lifetime) {
-  // Entries exist only while a worker can serve another eligible request.
+  // Keep each worker visible to invalidation until the last waiting reader has
+  // taken delivery or withdrawn. A settled physical result can still be pending delivery.
   const pending = new Map();
   // A compound result can retain one settled identity while its peers are
   // still pending. These registrations cover that assembly interval.
@@ -25,13 +26,10 @@ export function createSharedKnowledgeReads(lifetime) {
     if (!worker) {
       const controller = new AbortController();
       worker = { controller, descriptor, readers: 0, result: undefined };
-      const started = worker;
-      pending.set(key, started);
-      started.result = Promise.resolve().then(() => {
+      pending.set(key, worker);
+      worker.result = Promise.resolve().then(() => {
         controller.signal.throwIfAborted();
         return retrieve(controller.signal);
-      }).finally(() => {
-        if (pending.get(key) === started) pending.delete(key);
       });
     }
 
@@ -48,6 +46,7 @@ export function createSharedKnowledgeReads(lifetime) {
       }, reject).catch(reject);
     }).finally(() => {
       interest.removeEventListener('abort', cancel);
+      /* <site id="service.finish-shared-read-delivery" contributes="assertion:GraphGenerationScopedReadCoherence"/> */
       if (--joined.readers === 0 && pending.get(key) === joined) retire(key, joined);
     });
   }

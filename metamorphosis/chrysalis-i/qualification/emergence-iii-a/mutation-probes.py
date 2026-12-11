@@ -92,12 +92,13 @@ def run_witness(root, name, witness=WITNESS):
     )
 
 
-def qualify_probe(archive, probe, witness=WITNESS):
+def qualify_probe(archive, probe, witness=WITNESS, dependency_roots=(PACKAGE,)):
     """Require clean success and a named mutated failure from the same source."""
     with tempfile.TemporaryDirectory(prefix="mutable-iii-a-mutation-") as directory:
         root = Path(directory)
         subprocess.run(["tar", "-xf", "-", "-C", directory], input=archive, check=True)
-        (root / PACKAGE / "node_modules").symlink_to(REPO / PACKAGE / "node_modules")
+        for dependencies in dependency_roots:
+            (root / dependencies / "node_modules").symlink_to(REPO / dependencies / "node_modules")
 
         control = run_witness(root, probe.witness, witness)
         if control.returncode or f"ok 1 - {probe.witness}" not in control.stdout:
