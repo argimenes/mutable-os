@@ -1,5 +1,7 @@
 # Persistence I · The Return of Knowledge
 
+Qualified implementation `a001a2a9` on `semantica-prototypes`.
+
 CARDex now opens Entity records from the selected Cabinet. It lists and searches bounded pages, reads exact records, creates Entities and edits plain fields against their revisions. The browser acquires an Application-scoped reader or writer. The local server owns the connection. A durable receipt and a record change commit together before any observer is notified. [Requirements](../../semantica/revisions/persistence-i.xml) · [Commit and activation passport](../../atlas/coherence-cadence-passports.md#persistence-i--cabinet-knowledge-commitment)
 
 | Extension cost | Reuse and change |
@@ -14,6 +16,8 @@ The browser driver lost a successful write response, retried the same operation 
 The real SQLite driver exercised final-check rollback, stale revision refusal, equivalent and conflicting retries, audit interruption, replacement of admitted files, migration rollback and recovery, relocation, concurrent copy refusal and database-only restore. The independent review found incorrect transport field precedence and cases where replaced database files could outlive their eligibility. The repaired transport projects participant fields and preserves operation authority. The repaired file checks keep the receipt pending after an audit replacement. [Authority evidence](evidence/authority.tap) · [Independent review](independent-review.md)
 
 Typing and manual Save issued zero Knowledge requests in the production witness. CARDex writes preserved native file bytes, and the file checkpoint changed only on explicit Save. [Browser results](evidence/cardex.json)
+
+The 404 package tests, 94 sovereignty tests, 18 existing SQLite schema tests, native browser suite and Desktop gate passed. The Flint typing workload recorded zero file requests and unrelated row mutations. The independent transient CARDex passed alias search, deletion and restoration. [Package tests](evidence/suite.tap) · [Sovereignty tests](evidence/architecture.tap) · [SQLite schema tests](evidence/sqlite-schema.tap) · [Native browser](evidence/native-browser.log) · [Flint](evidence/reading.json) · [Independent Desktop](evidence/independent-desktop-result.json) · [Transient CARDex](evidence/edition-browser.json)
 
 ## Decisions and limits
 
