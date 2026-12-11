@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- TO-BE for architectural decision. Glossary. Cabinet: local directory owning system data. See ../../ontology/glossary.md#concept-cabinet. -->
+<revision id="PersistenceIAdmission" language="Semantica" version="0.2-experimental" baseline="02fef594adde2732b3a8956ffc8dae89f38a3df4">
+  <assertion id="NativeCheckpointAuthority" modality="requirement" concerns="concept:DocumentIdentity" bearer="concept:ResourceService">
+    <scope>Authored native Documents</scope><when>A writer saves or an indexer reads a checkpoint.</when><ensures>Only explicit Save checkpoints authored content. Preserve file binding, identity and acknowledged digest.</ensures>
+  </assertion>
+  <assertion id="CabinetKnowledgeTransaction" modality="requirement" concerns="concept:KnowledgeRecordWrite" bearer="concept:CabinetPersistence">
+    <scope>Persistent domain records in one Cabinet activation</scope><when>A domain client requests a mutation.</when><ensures>Revalidate grant and expected revisions. Atomically commit the record and retry receipt before publication. Recover pending audit delivery.</ensures>
+  </assertion>
+  <assertion id="DerivedPassageIndex" modality="requirement" concerns="concept:ResourceOwnership" bearer="concept:CabinetPersistence">
+    <scope>Saved text and Standoff search projections</scope><when>A reader requests a result or a reconciliation job installs it.</when><ensures>Qualify by source identity, checkpoint and extraction profile. Preserve scoped anchors. Refuse stale installation. Rebuild from canonical resources without creating an authored Document.</ensures>
+  </assertion>
+</revision>

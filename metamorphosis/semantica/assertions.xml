@@ -283,4 +283,51 @@
     <when>A reader opens the Property under a different Cabinet default or lacks its provider.</when>
     <ensures>Keep its binding and original lexical payload. Default selection applies at authorship. Missing providers report an unavailable interpretation.</ensures>
   </assertion>
+  <assertion id="CollectivePresentationCoherence" concerns="concept:ComputationalCoherence concept:PresentationEffect concept:GeometryDependency" bearer="concept:OccurrencePresentation concept:FrameCoordinator" modality="requirement" origin="revisions/emergence-ic2-final.xml#CollectivePresentationCoherence">
+    <scope>All admitted presentation changes affecting one occurrence before dependent measurement.</scope>
+    <when>Multiple presentation contributions change within or across coherence cadences.</when>
+    <ensures>Determine physical damage from the collective effective presentation, not solely from isolated changes compared against installed declarations.</ensures>
+    <ensures>Geometry must not be published as current while unresolved presentation changes can invalidate it.</ensures>
+    <ensures>Exact geometry requests reconcile the necessary pending presentation changes or report that current geometry is unavailable.</ensures>
+    <ensures>Preserve local indexed work, occurrence isolation and the existing frame coordination authority.</ensures>
+  </assertion>
+  <assertion id="EffectivePresentationEconomy" concerns="concept:PresentationEffect concept:ComputationalCoherence" bearer="concept:OccurrencePresentation" modality="requirement" origin="revisions/emergence-ic2-final.xml#EffectivePresentationEconomy">
+    <scope>Reconciliation of changed presentation declarations.</scope>
+    <when>A contribution is added, modified, masked, unmasked or withdrawn.</when>
+    <ensures>Retain the contribution's current declaration even when another contribution masks its effect.</ensures>
+    <ensures>An unchanged collective metric outcome does not itself require fresh geometry measurement.</ensures>
+    <ensures>Ordinary unrelated editing introduces no new document-wide presentation resolution or scans.</ensures>
+  </assertion>
+  <assertion id="IndependentThematicPolicies" concerns="concept:ContextualPolicy concept:ApplicationSovereignty" bearer="concept:OccurrencePresentation concept:StylesheetEnvironment" modality="requirement" origin="revisions/emergence-ic2-final.xml#IndependentThematicPolicies">
+    <scope>Independently selectable interface themes, reading typography and occurrence preferences.</scope>
+    <when>A participant changes one thematic policy.</when>
+    <ensures>Changing interface appearance does not implicitly replace the selected reading typography policy.</ensures>
+    <ensures>Changing one occurrence's reading policy does not implicitly alter another occurrence.</ensures>
+    <ensures>Preserve authored content, identity, revision, history, dirty state and persistence guarantees.</ensures>
+    <ensures>Invalidate only affected presentation dependencies.</ensures>
+  </assertion>
+  <assertion id="ExtensionOwnedPresentationAssets" concerns="concept:ExtensionFirstConstruction concept:EarnedGenerality" bearer="concept:StylesheetEnvironment" modality="requirement" origin="revisions/emergence-ic2-final.xml#ExtensionOwnedPresentationAssets">
+    <scope>Presentation assets supplied by Application, Block, Property and theme extensions.</scope>
+    <when>An extension declares, acquires or releases a presentation asset.</when>
+    <ensures>The extension owns its stylistic declarations. The rendering environment owns installation, scope, ordering and shared asset lifetime.</ensures>
+    <ensures>Equivalent eligible consumers share installed assets. Conflicting identities are refused coherently.</ensures>
+    <ensures>Retiring one consumer preserves the assets required by surviving consumers.</ensures>
+    <ensures>Installing an independent theme or presentation extension requires no feature-specific modification to foundational presentation machinery.</ensures>
+  </assertion>
+  <assertion id="DiscoverableThemeConstruction" concerns="concept:ExtensionFirstConstruction concept:ContextualPolicy" bearer="concept:ChangeAuthor" modality="requirement" origin="revisions/emergence-ic2-final.xml#DiscoverableThemeConstruction">
+    <scope>Theme registration, discovery and selection.</scope>
+    <when>An independent developer supplies a compatible theme package.</when>
+    <ensures>Existing theme consumers can discover and select that package through declared contracts.</ensures>
+    <ensures>Adding a theme requires no modification to Flint, Desktop or unrelated Applications.</ensures>
+    <ensures>Theme identity, compatibility, descriptive metadata and presentation assets remain distinguishable.</ensures>
+  </assertion>
+  <assertion id="PersistenceAuthorityAdmission" concerns="concept:ResourceOwnership concept:EarnedGenerality" bearer="concept:ChangeAuthor" modality="requirement" origin="revisions/emergence-ic2-final.xml#PersistenceAuthorityAdmission">
+    <scope>Proposed integration of the existing Mutable SQLite persistence implementation.</scope>
+    <when>Existing persistence capabilities are evaluated for admission into Metamorphosis.</when>
+    <ensures>Distinguish canonical authored information, persistent domain records and derived indexes.</ensures>
+    <ensures>Identify the authority, identity, lifetime, transaction boundary and recovery obligations of each proposed persistent resource.</ensures>
+    <ensures>Do not introduce competing canonical authorities over the same authored resource.</ensures>
+    <ensures>Prefer existing reusable implementations behind coherent domain contracts over speculative replacement or unnecessary generalisation.</ensures>
+    <ensures>Applications consume domain capabilities rather than depending directly on SQLite implementation details for ordinary domain operations.</ensures>
+  </assertion>
 </assertions>

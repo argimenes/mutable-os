@@ -12,8 +12,8 @@ import { RunDirectory, TextRun, type RunStyle } from './run-directory.ts';
 
 /** Range repair need not contribute to writer transaction counters. */
 const ignoreCounter = () => {};
-type RepartitionListener = (startUnit: number, endUnit: number) => void;
-interface StyleRequest {
+type RepartitionListener = (startUnit: number, endUnit: number, styleOnly: boolean) => void;
+export interface StyleRequest {
   /** First included UTF-16 gap relative to this occurrence. */
   start: number;
   /** Exclusive UTF-16 end. */
@@ -58,7 +58,7 @@ export function createTextProjection(surface: HTMLElement, source: string | Text
   byNode.set(first.text, first);
   /** Reverse membership lets withdrawal visit only runs actually covered by this key. */
   const members = new Map<string, Set<TextRun>>();
-  const observers = new Channel<readonly [number, number]>();
+  const observers = new Channel<readonly [number, number, boolean]>();
   /** A native draft can split arbitrary spans. Last request per key waits for canonical DOM recovery. */
   let deferred: Map<string, StyleRequest | null> | undefined;
   /** Intervals changed by the current local DOM operation. Separate old/new coverage can
@@ -117,7 +117,7 @@ export function createTextProjection(surface: HTMLElement, source: string | Text
   function damage(start: number, end: number) {
     if (observers.size) damageIntervals.push([start, end]);
   }
-  function publishDamage() {
+  function publishDamage(styleOnly = false) {
     if (!damageIntervals.length) return;
     const intervals = damageIntervals.sort((a, b) => a[0] - b[0]);
     damageIntervals = [];
@@ -126,12 +126,12 @@ export function createTextProjection(surface: HTMLElement, source: string | Text
       const [nextStart, nextEnd] = intervals[i];
       if (nextStart <= end) end = Math.max(end, nextEnd);
       else {
-        observers.notifyEligibleListeners([start, end], ignoreCounter, ignoreCounter);
+        observers.notifyEligibleListeners([start, end, styleOnly], ignoreCounter, ignoreCounter);
         start = nextStart;
         end = nextEnd;
       }
     }
-    observers.notifyEligibleListeners([start, end], ignoreCounter, ignoreCounter);
+    observers.notifyEligibleListeners([start, end, styleOnly], ignoreCounter, ignoreCounter);
   }
   function addMember(key: string, run: TextRun) {
     const active = members.get(key) ?? new Set<TextRun>();
@@ -251,103 +251,74 @@ export function createTextProjection(surface: HTMLElement, source: string | Text
         sel.setBaseAndExtent(a.node, a.offset, b.node, b.offset);
       }
     }
-    publishDamage();
+    publishDamage(true);
   }
-  /** Change coverage by this key only. Split boundaries in the requested extent and
-   * reconcile its previous members. An unrelated style or Block is never enumerated. */
-  function setRunStyle(key: string, start: number, end: number, style: RunStyle) {
+  /** Install the last declaration per changed Segment for this Layout. Partition
+   * the old projection first so every affected run has one comparable before/after
+   * style. Declarations masked by a winner still enter the reverse index. Return
+   * whether shaping changed. No geometry read or unrelated run scan is needed. */
+  /* <site id="presentation.reconcile-native" contributes="assertion:CollectivePresentationCoherence assertion:EffectivePresentationEconomy"/> */
+  function reconcileRunStyles(changes: ReadonlyMap<string, StyleRequest | null>) {
     if (deferred) {
-      deferred.set(key, { start, end, style });
-      return;
+      for (const [key, request] of changes) deferred.set(key, request);
+      return false;
     }
-    if (
-      !Number.isInteger(start) ||
-      !Number.isInteger(end) ||
-      start < 0 ||
-      end < start ||
-      end > length()
-    )
-      throw Error('Invalid projected style interval');
-    if (start === end) {
-      removeRunStyle(key);
-      return;
+    for (const request of changes.values()) {
+      if (!request) continue;
+      const { start, end } = request;
+      if (!Number.isInteger(start) || !Number.isInteger(end) || start < 0 || end < start || end > length())
+        throw Error('Invalid projected style interval');
     }
+    let metricsChanged = false;
     keepDirectedSelection(() => {
-      const first = splitAt(start)!;
-      const after = splitAt(end);
-      const prior = new Set(members.get(key));
-      const touched = new Set<TextRun>();
-      for (let run: TextRun | undefined = first; run && run !== after; run = nextRun(run)) {
-        const previous = run.styles.get(key);
-        prior.delete(run);
-        if (
-          previous?.fontWeight === style.fontWeight &&
-          previous?.fontStyle === style.fontStyle &&
-          previous?.verticalAlign === style.verticalAlign &&
-          previous?.fontScale === style.fontScale &&
-          previous?.order === style.order &&
-          previous
-        )
-          continue;
-        run.styles.set(key, style);
-        addMember(key, run);
-        paintRun(run);
-        touched.add(run);
+      for (const request of changes.values()) {
+        if (!request || request.start === request.end) continue;
+        splitAt(request.start);
+        splitAt(request.end);
       }
-      for (const run of prior) {
-        dropMember(key, run);
-        run.styles.delete(key);
-        paintRun(run);
-        touched.add(run);
+      const initial = new Map<TextRun, ReturnType<typeof composeRunStyle>>();
+      function rememberInstalledStyle(run: TextRun) {
+        if (!initial.has(run)) initial.set(run, composeRunStyle(run.styles.values()));
       }
-      mergeTouched(touched);
+      for (const [key, request] of changes) {
+        const previous = new Set(members.get(key));
+        if (request && request.start < request.end) {
+          const first = runs.locate(request.start).run;
+          const after = request.end === length() ? undefined : runs.locate(request.end).run;
+          for (let run: TextRun | undefined = first; run && run !== after; run = nextRun(run)) {
+            previous.delete(run);
+            if (run.styles.get(key) === request.style) continue;
+            rememberInstalledStyle(run);
+            run.styles.set(key, request.style);
+            addMember(key, run);
+          }
+        }
+        for (const run of previous) {
+          rememberInstalledStyle(run);
+          run.styles.delete(key);
+          dropMember(key, run);
+        }
+      }
+      for (const [run, old] of initial) {
+        const next = composeRunStyle(run.styles.values());
+        if (old.weight !== next.weight || old.face !== next.face || old.align !== next.align ||
+            (old.size || '1em') !== (next.size || '1em')) metricsChanged = true;
+        paintRun(run);
+      }
+      for (const run of initial.keys()) {
+        if (!byNode.has(run.text)) continue;
+        const previous = previousRun(run);
+        joinNext(run);
+        if (previous && byNode.has(previous.text)) joinNext(previous);
+      }
     });
+    return metricsChanged;
   }
-  /** Compare the effective native presentation before replacing one installed
-   * declaration at fixed coverage. Traverse only its reverse-indexed member runs.
-   * A previously invisible contribution needs fresh coverage on first activation. */
-  function changesMemberMetrics(key: string, next: RunStyle | undefined) {
-    const covered = members.get(key);
-    if (!covered) return !!next;
-    for (const run of covered) {
-      const before = composeRunStyle(run.styles.values());
-      const declarations = new Map(run.styles);
-      if (next) declarations.set(key, next);
-      else declarations.delete(key);
-      const after = composeRunStyle(declarations.values());
-      if (
-        before.weight !== after.weight ||
-        before.face !== after.face ||
-        before.align !== after.align ||
-        before.size !== after.size
-      )
-        return true;
-    }
-    return false;
-  }
-  function mergeTouched(touched: Set<TextRun>) {
-    for (const run of touched) {
-      if (!byNode.has(run.text)) continue;
-      const previous = previousRun(run);
-      joinNext(run);
-      if (previous && byNode.has(previous.text)) joinNext(previous);
-    }
+  function setRunStyle(key: string, start: number, end: number, style: RunStyle) {
+    reconcileRunStyles(new Map([[key, { start, end, style }]]));
   }
   function removeRunStyle(key: string) {
-    if (deferred) {
-      deferred.set(key, null);
-      return;
-    }
-    const covered = members.get(key);
-    if (!covered) return;
-    keepDirectedSelection(() => {
-      members.delete(key);
-      for (const run of covered) {
-        run.styles.delete(key);
-        paintRun(run);
-      }
-      mergeTouched(covered);
-    });
+    reconcileRunStyles(new Map([[key, null]]));
   }
   /** Patch the admitted UTF-16 replacement. Interior edits change one Text and one directory
    * path. At style boundaries preserve shared interior coverage, exclude inserted edge text,
@@ -447,14 +418,14 @@ export function createTextProjection(surface: HTMLElement, source: string | Text
     substringData,
     replaceData,
     recover,
-    changesMemberMetrics,
+    reconcileRunStyles,
     setRunStyle,
     removeRunStyle,
     suspendStyles() {
       deferred ??= new Map();
     },
     subscribeRepartition(listener: RepartitionListener) {
-      return observers.registerListener(([start, end]) => listener(start, end));
+      return observers.registerListener(([start, end, styleOnly]) => listener(start, end, styleOnly));
     },
     dispose() {
       observers.withdrawAndCloseListeners(ignoreCounter);

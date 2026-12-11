@@ -11,7 +11,7 @@ export interface PresentationStylesheet {
   readonly id: string;
   /** Decorative rules are confined to SVG drawing descendants. Typography owns
    * contextual defaults and requires the caller to notify its occurrence geometry. */
-  readonly scope: 'drawing' | 'typography';
+  readonly scope: 'drawing' | 'typography' | 'interface' | 'component';
   /** Trusted native CSS rules relative to the declared scope. Global at-rules,
    * imports and edits to native runs are outside this provider contract. */
   readonly rules: string;
@@ -35,7 +35,7 @@ export function acquirePresentationStylesheet(root: HTMLElement, asset: Presenta
   const scopeAttribute = 'data-mutable-' + scope + '-styles';
   if (
     !/^[a-z][a-z0-9.-]*\/[a-z][a-z0-9.-]*@[1-9]\d*$/.test(id) ||
-    !['drawing', 'typography'].includes(scope) ||
+    !['drawing', 'typography', 'interface', 'component'].includes(scope) ||
     typeof rules !== 'string'
   )
     throw Error('Invalid presentation stylesheet');

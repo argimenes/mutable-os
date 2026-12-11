@@ -6,6 +6,7 @@
  * [Occurrence](../../ontology/glossary.md#term-occurrence) — one edition root with independent defaults.
  * [Block](../../ontology/glossary.md#concept-block) — structural owner of authored typography.
  */
+import { createThemeCatalogue } from './themes.mts';
 import type { createRenderingEnvironments, PresentationStylesheet } from '../html.ts';
 
 const personalScaleSheet: PresentationStylesheet = {
@@ -30,24 +31,8 @@ export interface TypographyDefaults {
   /** Called on occurrence mount. The preference source owns participant identity and persistence. */
   readPreferences?: () => ReadingPreferences;
 }
-export function createTypographyThemes() {
-  const themes = new Map<string, PresentationStylesheet>();
-  return {
-    /** Install a versioned family of reading defaults in this edition catalogue. */
-    register(asset: PresentationStylesheet) {
-      const { id, scope, rules } = asset;
-      if (
-        scope !== 'typography' ||
-        !/^[a-z][a-z0-9.-]*\/[a-z][a-z0-9.-]*@[1-9]\d*$/.test(id) ||
-        typeof rules !== 'string' ||
-        themes.has(id)
-      )
-        throw Error('Invalid or duplicate typography theme');
-      themes.set(id, Object.freeze({ id, scope, rules }));
-    },
-    find: (id: string) => themes.get(id),
-  };
-}
+/** Historical edition entry point for a publisher-owned theme catalogue. */
+export const createTypographyThemes = createThemeCatalogue;
 
 /** Bind a theme selection to this edition root. Resource state is inaccessible.
  * Validate and acquire the replacement before releasing the previous selection.

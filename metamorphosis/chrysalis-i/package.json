@@ -13,6 +13,7 @@
     "./foundation/html": "./extensions/foundation-html.ts",
     "./desktop": "./desktop/host.mts",
     "./desktop/browser": "./mutable/shell.mjs",
+    "./themes": "./extensions/themes.mts",
     "./edition": "./extensions/edition.mts",
     "./instruments": "./mutable/providers/instruments.mts",
     "./desktop/resources": "./mutable/resources.mjs",

@@ -53,6 +53,8 @@ interface GeometryHost extends BrowserGeometryHost {
   failed?(reason: unknown): void;
   /** Whether the owner has retired rows to publish even if no surviving geometry changed. */
   hasRetirements?(): boolean;
+  /** Local declarations can fence exact reads before their collective metric cost is known. */
+  presentationPending?(): boolean;
   /** Finish layout-affecting changes, including current style run boundaries. */
   prepare?(): void;
   /** Notify subscribers of the installed immutable geometry in the measure phase. Such
@@ -258,7 +260,7 @@ export function createOccurrenceGeometry(host: GeometryHost) {
    * mutation during reads defers installation until a fresh layout pass. The cache is
    * installed before the shared paint phase can call any presentation consumer. */
   function measureOccurrenceDemands() {
-    if (closed || needsLayout || failed) return;
+    if (closed || needsLayout || failed || host.presentationPending?.()) return;
     try {
       const work = pending,
         changed = repaint;
@@ -339,7 +341,7 @@ export function createOccurrenceGeometry(host: GeometryHost) {
         }
       }
       if (closed) return;
-      if (serial !== damageSerial) {
+      if (serial !== damageSerial || host.presentationPending?.()) {
         for (const key of work) if (demands.has(key)) pending.add(key);
         for (const key of changed) if (demands.has(key)) repaint.add(key);
         requestFrame();
@@ -453,7 +455,7 @@ export function createOccurrenceGeometry(host: GeometryHost) {
         readyToPaint.delete(key);
         continue;
       }
-      if (pending.has(key) || (demand.span && demand.span.end >= damagedFrom)) {
+      if (host.presentationPending?.() || pending.has(key) || (demand.span && demand.span.end >= damagedFrom)) {
         // A subscriber may already have seen the pending transition. Publish its
         // recovery after measurement even if the fresh rectangles compare equal.
         repaint.add(key);
@@ -538,7 +540,7 @@ export function createOccurrenceGeometry(host: GeometryHost) {
     read(key: DemandKey): GeometrySnapshot {
       const demand = demands.get(key);
       if (!demand || closed || failed) return pendingSnapshot('unavailable');
-      if (inFlight?.has(key) || pending.has(key) || (demand.span && demand.span.end >= damagedFrom))
+      if (host.presentationPending?.() || inFlight?.has(key) || pending.has(key) || (demand.span && demand.span.end >= damagedFrom))
         return pendingSnapshot('pending');
       return demand.snapshot;
     },
@@ -557,7 +559,7 @@ export function createOccurrenceGeometry(host: GeometryHost) {
         return;
       observeBrowserLayout();
       if (needsLayout && !frame.reconcileLayout(reactionKey)) return;
-      if (closed || failed) return;
+      if (closed || failed || host.presentationPending?.()) return;
       const browser = openRead();
       if (!browser) return;
       // ResizeObserver is asynchronous; an exact caret request can precede its delivery.

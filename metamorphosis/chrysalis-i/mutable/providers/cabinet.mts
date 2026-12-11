@@ -4,6 +4,7 @@
  * Glossary
  * [Cabinet](../../../ontology/glossary.md#concept-cabinet) — verified directory grant.
  */
+import { createRenderingEnvironments } from '@metamorphosis/chrysalis-i1/html';
 import { action, el } from '../ui.mjs';
 import { dialog, filename } from '../../host/window-controls.mjs';
 import type {
@@ -16,6 +17,7 @@ import type { ApplicationDefinition } from '@metamorphosis/chrysalis-i1/desktop'
 export function cabinetDefinition(
   resources: ParticipantResources,
   shell: Pick<DesktopShell, 'activate'>,
+  environment = createRenderingEnvironments(),
 ): ApplicationDefinition {
   return {
     key: 'mutable/cabinet@1',
@@ -32,6 +34,20 @@ export function cabinetDefinition(
         z: 0,
       });
       const list = el('div', 'instrument cabinet-actions');
+      const releaseChrome = environment.acquireStylesheet(body, {
+        id: 'cabinet/picker@1', scope: 'component',
+        rules: `.cabinet-actions {
+  display: grid;
+  gap: 6px;
+}
+
+.cabinet-actions button {
+  border-bottom: 1px solid var(--line);
+}
+
+.cabinet-actions {background:var(--surface);color:var(--ink)}`,
+      });
+      ctx.signal.addEventListener('abort', releaseChrome, { once: true });
       body.append(list);
       const filter = input.argument;
       async function operate(choice: string, kind: ChoiceKind) {

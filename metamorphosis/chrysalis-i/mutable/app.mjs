@@ -5,6 +5,9 @@
  * [Desktop](../../ontology/glossary.md#term-desktop) — host of the configured Applications.
  */
 import { createRenderingEnvironments } from '@metamorphosis/chrysalis-i1/html';
+import { createThemeCatalogue, mountInterfaceTheme } from '@metamorphosis/chrysalis-i1/themes';
+import { registerContemporaryTypography, registerVenetianTypography } from '@metamorphosis/chrysalis-i1/edition';
+import { slate } from '../extensions/typography/slate.mts';
 import { createArchiveTraitReader } from '@metamorphosis/chrysalis-i1/media/providers';
 import { mediaServices } from '@metamorphosis/chrysalis-i1/media';
 import { startDesktop } from '@metamorphosis/chrysalis-i1/desktop/browser';
@@ -25,7 +28,11 @@ async function startBundledDesktop() {
     if (!response.ok) throw Error('Historical Trait catalogue unavailable');
     return response.json();
   });
-  return startDesktop({
+  const themes = createThemeCatalogue();
+  registerVenetianTypography(themes);
+  registerContemporaryTypography(themes);
+  themes.registerPackage(slate);
+  const desktop = await startDesktop({
     services: resources,
     startup: ['mutable/flint@1'],
     menu: { cabinet: 'mutable/cabinet@1' },
@@ -34,10 +41,29 @@ async function startBundledDesktop() {
       flintDefinition(resources.participants, environment, {
         saveLayout: shell.saveLayout,
         notice: shell.notice,
-      }, { readTrait }),
-      cabinetDefinition(resources.participants, { activate: shell.activate }),
+      }, { readTrait, themes }),
+      cabinetDefinition(resources.participants, { activate: shell.activate }, environment),
       ...createInstrumentDefinitions(knowledge),
     ],
   });
+  // The production page owns this palette lease for its browsing lifetime.
+  // A suspended back/forward-cache page retains the same mounted Desktop.
+  const picker = document.querySelector('#interface-theme');
+  const palette = mountInterfaceTheme(document.documentElement, environment, themes);
+  for (const theme of themes.discover('interface')) picker.add(new Option(theme.title, theme.id));
+  let current = '';
+  picker.onchange = () => {
+    try {
+      palette.select(picker.value || undefined);
+      current = picker.value;
+    } catch (error) {
+      picker.value = current;
+      report(error);
+    }
+  };
+  window.addEventListener('pagehide', event => {
+    if (!event.persisted) palette.close();
+  });
+  return desktop;
 }
 startBundledDesktop().catch(report);

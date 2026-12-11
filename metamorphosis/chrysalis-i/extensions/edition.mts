@@ -28,7 +28,7 @@ export {
   venetian,
   contemporary,
 };
-const editionThemes = createTypographyThemes();
+export const editionThemes = createTypographyThemes();
 registerVenetianTypography(editionThemes);
 registerContemporaryTypography(editionThemes);
 import { navigatorFor } from '@metamorphosis/chrysalis-i1/navigation';

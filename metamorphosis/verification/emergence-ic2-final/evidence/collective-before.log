@@ -1,0 +1,14 @@
+(node:71282) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+node:internal/modules/run_main:122
+    triggerUncaughtException(
+    ^
+
+page.evaluate: Error: collective, reversed=false stale downstream geometry 33.03125,0
+    at assert (eval at evaluate (:290:30), <anonymous>:3:24)
+    at compareSuffix (eval at evaluate (:290:30), <anonymous>:109:11)
+    at eval (eval at evaluate (:290:30), <anonymous>:180:15)
+    at async <anonymous>:316:30
+    at /Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/qualification/emergence-ic2a/native-style-oracle.mjs:60:29
+
+Node.js v22.12.0

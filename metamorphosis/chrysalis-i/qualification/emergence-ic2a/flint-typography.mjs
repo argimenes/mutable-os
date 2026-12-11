@@ -96,6 +96,30 @@ try {
   assert.equal(venetian.text, contemporary.text);
   assert.equal(parseFloat(venetian.size), 15.2);
   assert.equal(parseFloat(contemporary.size).toFixed(1), '13.6');
+  // Two independent Applications inherit the same UI palette. Neither reading
+  // should shape a range merely to repaint the chrome.
+  const readingRequests = requests.slice(before).filter(p => p === '/file').length;
+  await page.locator('#cabinet-menu').click();
+  await page.getByRole('button', { name: 'Open Cabinet…', exact: true }).waitFor();
+  const paletteStart = requests.length;
+  const picker = page.locator('#interface-theme');
+  const paletteWork = await picker.evaluate(async select => {
+    const settle = async () => { for (let i = 0; i < 4; i++) await new Promise(requestAnimationFrame); };
+    await settle();
+    const original = Range.prototype.getClientRects;
+    let reads = 0;
+    Range.prototype.getClientRects = function() { reads++; return original.call(this); };
+    try {
+      select.value = 'studio/slate@1';
+      select.dispatchEvent(new Event('change'));
+      await settle();
+      return { reads, colors: ['.toolbar', '.cabinet-actions'].map(s => getComputedStyle(document.querySelector(s)).backgroundColor) };
+    } finally { Range.prototype.getClientRects = original; }
+  });
+  assert.deepEqual(paletteWork, { reads: 0, colors: ['rgb(220, 230, 237)', 'rgb(220, 230, 237)'] });
+  assert.deepEqual(await read(left), venetian);
+  assert.deepEqual(await read(right), contemporary);
+  await page.locator('.pane').filter({ has: page.locator('.cabinet-actions') }).locator('.titlebar .close').click();
   await button(left, '125% text').click();
   const enlarged = await read(left);
   assert.equal(enlarged.zoom, '1.25');
@@ -107,7 +131,7 @@ try {
       .evaluateAll((nodes) => nodes.some((n) => n.textContent.includes('•'))),
     false,
   );
-  assert.equal(requests.slice(before).filter((p) => p === '/file').length, 0);
+  assert.equal(readingRequests + requests.slice(paletteStart).filter(p => p === '/file').length, 0);
   assert.equal(await fs.readFile(target, 'utf8'), bytes);
   if (output) await page.screenshot({ path: path.join(output, 'two-flint-readings.png') });
   // The platform owns both provisional updates. The shared peer sees only the
@@ -167,6 +191,7 @@ try {
         venetian,
         contemporary,
         enlarged,
+        paletteWork,
         dirtyAfterStyle: false,
         fileRequestsDuringStyle: 0,
         retainedText: true,

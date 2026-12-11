@@ -176,17 +176,6 @@ select {
   min-height: 0;
   overflow: auto;
 }
-.flint-body {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-}
-.flint-grid {
-  display: grid;
-  grid-template-columns: 180px minmax(0, 1fr);
-  flex: 1;
-  min-height: 0;
-}
 .browser {
   overflow: auto;
   border-right: 1px solid var(--line);
@@ -281,16 +270,6 @@ select {
   color: #182621;
   margin: 0.45em 0;
   outline: none;
-}
-.flow:focus-visible {
-  box-shadow: inset 2px 0 #478675;
-  outline: 1px dotted #789885;
-}
-.flow[data-edition-page]::before {
-  content: 'p. ' attr(data-edition-page);
-  font: 11px Georgia;
-  color: #687c72;
-  margin-right: 0.65em;
 }
 .folio .tools,
 .folio aside,
@@ -414,13 +393,6 @@ select {
   padding: 32px;
   color: #53645a;
 }
-.cabinet-actions {
-  display: grid;
-  gap: 6px;
-}
-.cabinet-actions button {
-  border-bottom: 1px solid var(--line);
-}
 dialog {
   border: 1px solid var(--line);
   border-radius: 8px;
@@ -458,9 +430,6 @@ footer {
     width: 34px;
     height: 34px;
   }
-  .flint-grid {
-    grid-template-columns: 110px 1fr;
-  }
   .menubar {
     gap: 3px;
   }
@@ -480,12 +449,3 @@ footer {
   background: #e8d08999;
   color: inherit;
 }
-
-.flow[data-manuscript-line]::after {
-  content: attr(data-manuscript-line);
-  margin-inline-start: 0.7em;
-  font: 11px Georgia;
-  color: #687c72;
-}
-
-.tabbar .route-membership { margin-inline-start: .55em; font-size: .78em; }

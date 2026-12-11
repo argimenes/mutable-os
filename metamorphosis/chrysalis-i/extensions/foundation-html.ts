@@ -60,10 +60,18 @@ export function installFoundationViews(
   views: Pick<
     ReturnType<typeof createViews>,
     'register' | 'registerMark' | 'registerBlockEffect' | 'registerStandoffRenderer'
-  >,
+  > & Partial<Pick<ReturnType<typeof createViews>, 'registerComponentStylesheet'>>,
   registry: InstalledVocabulary,
   options: TextViewOptions = {},
 ) {
+  views.registerComponentStylesheet?.({
+    id: 'foundation/text-focus@1', scope: 'component',
+    rules: `.flow:focus-visible {
+  box-shadow: inset 2px 0 var(--focus, #478675);
+  outline: 1px dotted var(--focus, #789885);
+}
+`,
+  });
   views.registerStandoffRenderer(types.bold, { run: { fontWeight: 'bold' } });
   views.registerStandoffRenderer(types.italic, { run: { fontStyle: 'italic' } });
   views.registerStandoffRenderer(types.underlineRed, underlineRenderer('red'));

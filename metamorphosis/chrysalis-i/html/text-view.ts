@@ -183,6 +183,7 @@ function mountRetrievedText(
     deferLateLayout: bridge?.deferLateLayout,
   });
   for (const hit of snapshot.segments) bridge?.stageHit(hit);
+  bridge?.reconcileNativeDeclarations();
   if (bridge) options.presentation?.(bridge.inspection, port.ref.id);
   const byType = new Map(styles.map((style) => [style.type.key, style.highlight]));
   const contributions: (PositionedHighlight & {
@@ -191,8 +192,8 @@ function mountRetrievedText(
     /** Shared style group. Teardown removes only this contribution. */
     group: Highlight;
   })[] = [];
-  const stop = projection.subscribeRepartition((from, to) => {
-    bridge?.geometry.invalidateText(from);
+  const stop = projection.subscribeRepartition((from, to, styleOnly) => {
+    if (!styleOnly) bridge?.geometry.invalidateText(from);
     for (const entry of contributions) {
       if (entry.end >= from && entry.start <= to)
         reconcileHighlightEndpoints(entry.range, projection, entry.start, entry.end);
@@ -305,6 +306,7 @@ export function mountText(
     // Last: an independent style resolver may commit an edit. Its delta then
     // updates a completely installed native projection and its inspector.
     for (const mark of marks) bridge?.refreshMark(mark);
+    bridge?.reconcileNativeDeclarations();
   }
   // One frame repairs live DOM range endpoints and inspector membership.
   // The accepted text patch itself happens synchronously in input.apply.
@@ -321,6 +323,8 @@ export function mountText(
     retiredSegments.clear();
     changedMarks.clear();
     changedHeaders.clear();
+    // Partition native text first. Its moved endpoints join the same Layout repair.
+    bridge?.reconcileNativeDeclarations();
     for (const id of pendingMarkIds) {
       // A later splice may have translated this ID since the frame was queued.
       const mark = editor.mark(id);
@@ -387,8 +391,9 @@ export function mountText(
   );
   // A run split or join may detach both native endpoints of a prior highlight.
   // Repair the affected native interval using the writer's local interval index.
-  const stopRepartition = projection.subscribeRepartition((from, to) => {
-    if (bridge)
+  const stopRepartition = projection.subscribeRepartition((from, to, styleOnly) => {
+    // Native style reconciliation owns metric damage. Ranges still follow moved Text nodes.
+    if (bridge && !styleOnly)
       bridge.geometry.invalidateText(bridge.geometry.hasDemand() ? paragraphStartBefore(from) : 0);
     for (const preview of previews) {
       if (preview.start <= to && preview.end >= from && preview.end <= projection.length())

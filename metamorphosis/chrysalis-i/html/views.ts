@@ -190,7 +190,7 @@ export function createViews(
   const environments = options.environments ?? createRenderingEnvironments();
   const renderers = new StandoffRenderers();
   // Providers finish declaring static drawing assets before mounting a registry.
-  const drawingAssets = new Set<import('./presentation-styles.ts').PresentationStylesheet>();
+  const presentationAssets = new Set<import('./presentation-styles.ts').PresentationStylesheet>();
   const effects = new Map<string, BlockPropertyEffect>();
   let semantics: InstalledVocabulary | undefined;
   const registry = {
@@ -200,7 +200,14 @@ export function createViews(
       // Read independent getters once, before checking the exact captured scope.
       const {id,scope,rules} = asset;
       if (scope !== 'drawing') throw Error('Expected drawing stylesheet');
-      drawingAssets.add(Object.freeze({id,scope,rules}));
+      presentationAssets.add(Object.freeze({id,scope,rules}));
+    },
+    /** Declare Block and Property CSS for subsequent live and saved roots. The
+     * same mount cleanup stack releases all acquisitions on refusal or retirement. */
+    registerComponentStylesheet(asset: import('./presentation-styles.ts').PresentationStylesheet) {
+      const { id, scope, rules } = asset;
+      if (scope !== 'component') throw Error('Expected component stylesheet');
+      presentationAssets.add(Object.freeze({ id, scope, rules }));
     },
     /** Register one semantic presentation under its versioned type. The returned
      * operation retires this provider's active drawing and run bindings. */
@@ -700,7 +707,7 @@ export function createViews(
         if (runtime.onClose) {
           cleanups.add(runtime.onClose(dispose));
         }
-        for (const asset of drawingAssets) cleanups.add(environments.acquireStylesheet(surface, asset));
+        for (const asset of presentationAssets) cleanups.add(environments.acquireStylesheet(surface, asset));
         mount(root, surface, new Set(), cleanups);
       } catch (error) {
         dispose();

@@ -13,7 +13,7 @@ import type {
   EditionOptions,
   EditionPresentationServices,
 } from '@metamorphosis/chrysalis-i1/edition';
-import { venetian, contemporary } from '@metamorphosis/chrysalis-i1/edition';
+import { editionThemes } from '@metamorphosis/chrysalis-i1/edition';
 import { commandKey } from '@metamorphosis/chrysalis-i1/application';
 import { filename } from '../../host/window-controls.mjs';
 import { action } from '../ui.mjs';
@@ -37,6 +37,29 @@ export function flintDefinition(
     suppliesContext: true,
     async start(ctx, input) {
       const window = mountFlintWindow(ctx, resources);
+      const releaseChrome = environment.acquireStylesheet(window.toolbar.parentElement!, {
+        id: 'flint/window@1', scope: 'component',
+        rules: `.flint-body {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.flint-grid {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  flex: 1;
+  min-height: 0;
+}
+
+.tabbar .route-membership { margin-inline-start: .55em; font-size: .78em; }
+@media (max-width:720px) {  .flint-grid {
+    grid-template-columns: 110px 1fr;
+  }
+}
+.toolbar { background:var(--surface); color:var(--ink) }`,
+      });
+      ctx.signal.addEventListener('abort', releaseChrome, { once: true });
       const tabs = createFlintTabs(
         ctx,
         resources,
@@ -102,10 +125,13 @@ export function flintDefinition(
       });
       inspect.onpointerdown = (event: PointerEvent) => event.preventDefault();
       toolbar.append(inspect);
-      control('Venetian', 'reading.venetian', () => tabs.currentEdition()?.setTypography(venetian));
-      control('Contemporary', 'reading.contemporary', () =>
-        tabs.currentEdition()?.setTypography(contemporary),
-      );
+      for (const theme of (readers.themes ?? editionThemes).discover('typography')) {
+        // Preserve the original edition's version-one command addresses. Other
+        // publishers and versions keep their entire namespaced package identity.
+        const legacy = /^edition\/(venetian|contemporary)@1$/.exec(theme.id);
+        const key = legacy ? 'reading.' + legacy[1] : 'reading.theme.' + theme.id;
+        control(theme.title, key, () => tabs.currentEdition()?.setTypography(theme.id));
+      }
       control('125% text', 'reading.enlarge', () => tabs.currentEdition()?.setReadingScale(1.25));
       control('Reading defaults', 'reading.defaults', () =>
         tabs.currentEdition()?.setTypography(undefined, 1),

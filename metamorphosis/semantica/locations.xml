@@ -111,7 +111,7 @@
     <locator ref="anchor:ink.failure" annotationLine="66" followingLine="67" />
     <locator ref="anchor:ink.refresh" annotationLine="91" followingLine="92" />
   </file>
-  <file path="chrysalis-i/extensions/edition.mts" baselineBlob="f000354c695bdfbbba23d05a3de5f1b5c314bdcd" realisationBlob="344b212cd3770024cef4e70ba8a757a46b83d3ec" executableSourceSha256="cb7f8657a7664bb1bd526cb0896e4ffe848324d3ce3e9788b40ffbbdbdf6c827">
+  <file path="chrysalis-i/extensions/edition.mts" realisationBlob="e7824708d32ee672adcd33f1f9db7edcd8ea8538" executableSourceSha256="420b484b524526b65d1f70c6905892897c77bd33ecc237ce44d978b8a00126bb">
     <locator ref="anchor:edition.ink-lifetime" annotationLine="104" followingLine="105" />
   </file>
   <file path="chrysalis-i/html/owned-drawing.ts" baselineBlob="1812d1f8356befc8e1db41706f85ca1f43cbba0f" realisationBlob="4b27f85b898159b7919c0c4ceaa2d417e49192ad" executableSourceSha256="f4737489b3ef622305ad4c0082974eef267bdb449cbe31ddbd6e8c82e93a87a7">
@@ -156,19 +156,24 @@
   <file path="chrysalis-i/media/trait-reference.mjs" realisationBlob="cf5fb4585155ffde54a53410ec46dfbd6708ac74" executableSourceSha256="e89025ef8dfefcddef09158071de2c11b362bae17e477e70878e929b379acab4">
     <locator ref="anchor:media.resolve-trait" annotationLine="22" followingLine="23" />
   </file>
-  <file path="chrysalis-i/extensions/reading-typography.mts" realisationBlob="166f9fcead67c597bda6d38af2ac4570bc12eebc" executableSourceSha256="717cba57a3c96207b325c07377bbdcb19432904eeed999bb0b8494357b8093a4">
-    <locator ref="anchor:edition.resolve-typography" annotationLine="55" followingLine="56" />
+  <file path="chrysalis-i/extensions/reading-typography.mts" realisationBlob="b75d62bffb059215af81a4b8809a5ed227495927" executableSourceSha256="9cfad7573067a459851c9fc059610e9f8ce65c110ec319d5233240d9c6035d9b">
+    <locator ref="anchor:edition.resolve-typography" annotationLine="40" followingLine="41" />
   </file>
-  <file path="chrysalis-i/html/presentation-styles.ts" realisationBlob="93d5189060e4cac348bd299cf2239721c724ad32" executableSourceSha256="ca5a10999e5098112a65e0185985bc5d48e5826807d8b3f0e4da735b2d85d1ac">
+  <file path="chrysalis-i/html/presentation-styles.ts" realisationBlob="1f0bfb27bd5a9ea2522a79ec21689786b80923b9" executableSourceSha256="dd1945595de23dfba9d7b0b80eb4510cb6e19d7877c871039e6f7669da7362f8">
     <locator ref="anchor:typography.acquire-sheet" annotationLine="32" followingLine="33" />
   </file>
-  <file path="chrysalis-i/html/segment-presentation.ts" realisationBlob="6319ac31ecc2d63105ef88a7c44fa7590e67bff3" executableSourceSha256="4c5ebc124bafbdcaf5b3744bc4906efa3c97761a4bc1a03746f947dde6729bcb">
-    <locator ref="anchor:typography.bind-header" annotationLine="264" followingLine="265" />
+  <file path="chrysalis-i/html/segment-presentation.ts" realisationBlob="e1090217d50d49e7f87a223aa51a95dc1dc23d72" executableSourceSha256="fa3288fce64dbc826445c72fc660af10e264ae748c16615fe4422addca47a582">
+    <locator ref="anchor:typography.bind-header" annotationLine="302" followingLine="303" />
   </file>
   <file path="chrysalis-i/html/standoff-rendering.ts" realisationBlob="a980d553f8fb4255501c3c5d3a1b7cff9f29c810" executableSourceSha256="3a892901a4ec8b63fbcac3f5a4ab414bd1ddbea20153a0ba9d10a7c7baf3de6e">
     <locator ref="anchor:typography.renderer" annotationLine="88" followingLine="89" />
   </file>
-  <file path="chrysalis-i/html/text-projection.ts" realisationBlob="b9ec274741b1ba6d57c810ab28fa3bf7f56f2fcd" executableSourceSha256="9b42a171f0789c5b9c0a691e4da69e2ca02adddc22a729342a113039c4543169">
+  <file path="chrysalis-i/html/text-projection.ts" realisationBlob="d10c2a765286c462a1269153067c237e8aa6163d" executableSourceSha256="afc6c684d740d8085c706ffdf1f26a6fcc927d67a6a105f0bbc2f3d2dfd1df8a">
     <locator ref="anchor:typography.compose-run" annotationLine="28" followingLine="29" />
+    <locator ref="anchor:presentation.reconcile-native" annotationLine="260" followingLine="261" />
+  </file>
+  <file path="chrysalis-i/extensions/themes.mts" realisationBlob="ec76df5c8d2c531aace494d3b43b5934ab01ab41" executableSourceSha256="79a1deb26aeb32f00896600f28f474012bf114d3dfd1560e80ce7e1486e642e7">
+    <locator ref="anchor:themes.discover-packages" annotationLine="57" followingLine="58" />
+    <locator ref="anchor:themes.select-interface" annotationLine="90" followingLine="91" />
   </file>
 </locations>

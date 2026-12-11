@@ -87,7 +87,7 @@ try {
       const reg = sdk.createRegistry();
       sdk.installFoundation(reg);
       reg.install({
-        annotations: ['size', 'ink'].map((k) => ({
+        annotations: ['size', 'upper', 'ink'].map((k) => ({
           key: 'proof/' + k + '@1',
           label: k,
           includeStart: false,
@@ -121,6 +121,9 @@ try {
           return { fontScale: Number(h.value) };
         },
       });
+      const withdrawUpper = views.registerStandoffRenderer('proof/upper@1', {
+        resolveRunStyle: (h) => h.value === 'inactive' ? undefined : { fontScale: Number(h.value) },
+      });
       views.registerStandoffRenderer('proof/ink@1', {
         placement: 'none',
         render(s, d) {
@@ -129,7 +132,7 @@ try {
         },
       });
       views.register(sdk.types.text, (view) =>
-        sdk.mountText(view, [], {
+        sdk.mountText({ ...view, navigation: { target() {}, remember() {}, move() { return false; } } }, [], {
           presentation: (p) => {
             port = p;
           },
@@ -223,6 +226,44 @@ try {
       editor.dispatch({ kind: 'redo' }, editor.revision);
       await drain();
       await compareSuffix('redo', 2);
+      // Both declarations begin at 2em. Each isolated replacement can appear
+      // masked even though their collective outcome moves the independent suffix.
+      const upper = mark('upper', 0, 22, 2);
+      const update = (property, value) => apply({ kind: 'updateProperty', property, value });
+      await drain();
+      for (const reverse of [false, true]) {
+        if (reverse) update(size, 1);
+        update(upper, 'inactive');
+        if (!reverse) update(size, 1);
+        const exposedStaleSlice = !!port.slice(segment);
+        if (reverse) {
+          // ArrowDown asks the gateway for an exact shaped caret while Layout is pending.
+          selection.collapse(flow.lastChild, word - 22);
+          flow.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
+          assert(getComputedStyle(node.parentElement).fontSize === '20px', 'Exact caret skipped pending Layout');
+          selection.setBaseAndExtent(node, 11, node, 2);
+        }
+        await drain();
+        await compareSuffix('collective, reversed=' + reverse, 1);
+        assert(!exposedStaleSlice, 'Collective update exposed old geometry before Layout');
+        update(size, 2);
+        update(upper, 2);
+        await drain();
+      }
+      const sameMetrics = port.metrics().layoutReads;
+      update(upper, 1);
+      update(size, 0.8);
+      update(upper, 2);
+      editor.dispatch({ kind: 'undo' }, editor.revision);
+      editor.dispatch({ kind: 'redo' }, editor.revision);
+      await drain();
+      assert(port.metrics().layoutReads === sameMetrics, 'Transient winner forced measurement');
+      update(size, 1);
+      withdrawUpper();
+      await drain();
+      await compareSuffix('provider withdrawal reveals pending declaration', 1);
+      update(size, 2);
+      await drain();
       // Inherit a family whose network-equivalent bytes are still unavailable.
       // After its asynchronous load, the previous rectangles can coincidentally
       // remain inside the same lines. Glyph width discriminates the real change.

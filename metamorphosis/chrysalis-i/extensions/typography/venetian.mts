@@ -19,5 +19,5 @@ export function registerVenetianTypography(themes: ReturnType<typeof createTypog
     [role=doc-footnote] {font-size:.8em}
     [role=note] {font-size:.85em; color:#695840}
   `,
-  });
+  }, "Venetian");
 }

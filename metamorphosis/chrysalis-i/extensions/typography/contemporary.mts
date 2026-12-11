@@ -16,5 +16,5 @@ export function registerContemporaryTypography(themes: ReturnType<typeof createT
     [role=heading][aria-level="1"] {font-size:1.65em}
     [role=doc-footnote], [role=note] {font-size:.85em}
   `,
-  });
+  }, "Contemporary");
 }

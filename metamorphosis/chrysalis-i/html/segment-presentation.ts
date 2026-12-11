@@ -17,7 +17,7 @@ import type { RenderRegistration, RenderSlice } from './standoff-rendering.ts';
 import { createOwnedDrawing, svgNamespace, type DrawingWork } from './owned-drawing.ts';
 import { createOccurrenceGeometry } from './occurrence-geometry.ts';
 import type { RunStyle } from './run-directory.ts';
-import type { TextProjection } from './text-projection.ts';
+import type { StyleRequest, TextProjection } from './text-projection.ts';
 
 type Hit = SegmentHit<string | number>;
 interface Binding {
@@ -141,6 +141,40 @@ export function mountSegmentPresentation(source: TextOccurrence) {
   container.append(overlay);
   let pendingEffects: (() => void) | undefined;
   const frame = port.frame;
+  // Keys survive repeated header changes and withdrawal until Layout compares
+  // their final declarations with the installed runs. Resolve extents at that
+  // boundary so an intervening text splice cannot obsolete a numeric interval.
+  const pendingNative = new Set<string>();
+  let awaitingNativeMembership = false;
+  let installingNative = false;
+  function reconcileNativeDeclarations() {
+    awaitingNativeMembership = false;
+    if (!pendingNative.size || source.provisional?.()) return;
+    installingNative = true;
+    try {
+      const changes = new Map<string, StyleRequest | null>();
+      for (const key of pendingNative) {
+        const binding = bindings.get(key);
+        const span = binding?.style && currentSpan(binding);
+        changes.set(key, span && binding?.style ? { ...span, style: binding.style } : null);
+      }
+      pendingNative.clear();
+      if (projection.reconcileRunStyles(changes)) geometry.invalidateLayout();
+    } finally {
+      installingNative = false;
+    }
+  }
+  /** Fence a passive or exact read even inside an earlier writer subscriber.
+   * An equivalent batch can lift this fence without discarding measured boxes. */
+  function nativePresentationPending() {
+    if (installingNative || awaitingNativeMembership || pendingNative.size || source.provisional?.()) return true;
+    const delta = editor?.publishing;
+    return !!delta && delta.revision !== appliedRevision && (!!delta.splice ||
+      delta.properties.length > 0 || !!delta.headers?.some(id => {
+        const first = headerMembers.get(id)?.values().next().value;
+        return first !== undefined && 'resolveRunStyle' in bindings.get(first)!.registration.provider;
+      }));
+  }
   const geometry = createOccurrenceGeometry({
     surface,
     projection: {
@@ -149,6 +183,7 @@ export function mountSegmentPresentation(source: TextOccurrence) {
     },
     overlay,
     frame,
+    presentationPending: nativePresentationPending,
     measured: publishMeasuredSegments,
     hasRetirements: () => retiredRows.length > 0,
     prepare() {
@@ -156,6 +191,7 @@ export function mountSegmentPresentation(source: TextOccurrence) {
       pendingEffects = undefined;
       apply?.();
       source.prepare();
+      reconcileNativeDeclarations();
     },
     failed: port.invalidate,
     present: presentChangedSegments,
@@ -249,8 +285,10 @@ export function mountSegmentPresentation(source: TextOccurrence) {
     if (!members.size) headerMembers.delete(binding.property);
     binding.release();
     if (!('render' in binding.registration.provider)) {
-      if (projection.changesMemberMetrics(key, undefined)) geometry.invalidateLayout();
-      projection.removeRunStyle(key);
+      if (!closed) {
+        pendingNative.add(key);
+        geometry.requestFrame();
+      }
     } else {
       geometry.remove(key);
       binding.drawing?.dispose();
@@ -296,7 +334,7 @@ export function mountSegmentPresentation(source: TextOccurrence) {
       return;
     binding.style = next;
     binding.stylePending = true;
-    if (projection.changesMemberMetrics(key, next)) geometry.invalidateLayout();
+    pendingNative.add(key);
   }
   /** Install or refresh a single joined hit. Header-only changes reuse the
    * existing geometry; only an extent change requires reconsidering its demand. */
@@ -332,9 +370,8 @@ export function mountSegmentPresentation(source: TextOccurrence) {
         resolveBindingStyle(binding, hit);
       if (bindings.get(key) !== binding || (headerOnly && !binding.stylePending)) return;
       binding.stylePending = false;
-      const span = currentSpan(binding);
-      if (binding.style && span) projection.setRunStyle(key, span.start, span.end, binding.style);
-      else projection.removeRunStyle(key);
+      pendingNative.add(key);
+      geometry.requestFrame();
     } else if (headerOnly) geometry.invalidateOverlay(key);
     else {
       const active = binding;
@@ -416,6 +453,7 @@ export function mountSegmentPresentation(source: TextOccurrence) {
   }
   port.onClose(() => {
     closed = true;
+    pendingNative.clear();
     feed.dispose();
     publications.withdrawAndCloseListeners(() => {});
     for (const key of bindings.keys()) removeSegment(key);
@@ -558,7 +596,7 @@ export function mountSegmentPresentation(source: TextOccurrence) {
      * physical damage on source delivery, even if the eventual Layout runs next frame. */
     invalidateRunChange(type: string) {
       const provider = rendererPort.lookup(type)?.provider;
-      if (provider && !('render' in provider)) geometry.invalidateLayout();
+      if (provider && !('render' in provider)) awaitingNativeMembership = true;
     },
     /** A Block effect may be triggered by an observer mid-measurement. Reconcile
      * its latest winners in the same layout key that exact caret requests can pull forward. */
@@ -568,6 +606,7 @@ export function mountSegmentPresentation(source: TextOccurrence) {
       geometry.requestFrame();
       return true;
     },
+    reconcileNativeDeclarations,
     stageHit,
     retireSourceSegment(id: number) {
       removeSegment(id, retiredRows);

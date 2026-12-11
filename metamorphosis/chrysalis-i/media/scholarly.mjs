@@ -97,6 +97,23 @@ export function installScholarlyBlocks(registry) {
 /** Apply to this mounted text only, undoing the effect on withdrawal. Page and line
  * numbers identify the edition; they are labels, not automatic page breaks. */
 export function installScholarlyBlockViews(views, registry) {
+  views.registerComponentStylesheet({
+    id: 'scholarly/edition-labels@1', scope: 'component',
+    rules: `.flow[data-edition-page]::before {
+  content: 'p. ' attr(data-edition-page);
+  font: 11px Georgia;
+  color: var(--annotation, #687c72);
+  margin-right: 0.65em;
+}
+
+.flow[data-manuscript-line]::after {
+  content: attr(data-manuscript-line);
+  margin-inline-start: 0.7em;
+  font: 11px Georgia;
+  color: var(--annotation, #687c72);
+}
+`,
+  });
   for (const key of Object.keys(validators).filter((key) => key !== exportedSizeCarrier))
     views.registerBlockEffect(registry, key, ({ content }, { value }) => {
       const style = {
