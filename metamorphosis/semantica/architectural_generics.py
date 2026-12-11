@@ -26,6 +26,9 @@ PLACEHOLDER = re.compile(r'\$\{([A-Za-z][A-Za-z0-9_-]*)\}')
 PHASES = frozenset('admission invocation commitment delivery retirement'.split())
 RULES = frozenset(('BindingCompleteness', 'ObligationIdentity', 'QualificationLocality',
                    'ExplicitComposition', 'PreservationScope', 'ImpactProjection'))
+# Pattern preservation attributes carry prose. All other attribute values are
+# literal, including the corresponding prose of an already-authored composition.
+PRESERVATION_PROSE = ('aspect', 'condition')
 
 
 @dataclass(frozen=True)
@@ -107,8 +110,9 @@ class Experiment:
     compositions: dict[str, ET.Element]
 
 
-def validate_shape(node, parent=None):
+def validate_shape(node, parent=None, in_pattern=False):
     """Check strict syntax before name resolution and substitution."""
+    in_pattern = in_pattern or node.tag == 'pattern'
     form = FORMS.get(f'{parent}/{node.tag}', FORMS.get(node.tag))
     if form is None:
         raise ValueError(f'Unknown {parent} child {node.tag}')
@@ -121,8 +125,12 @@ def validate_shape(node, parent=None):
     for key, value in node.attrib.items():
         if not value.strip():
             raise ValueError(f'Missing {node.tag} attribute {key}')
+        if '${' in value and not (in_pattern and node.tag == 'preserves' and key in PRESERVATION_PROSE):
+            raise ValueError(f'Role placeholders do not apply to {node.tag} attribute {key}')
     if form.prose != bool((node.text or '').strip()) or any((child.tail or '').strip() for child in node):
         raise ValueError(f'Invalid text in {node.tag}')
+    if not in_pattern and '${' in (node.text or ''):
+        raise ValueError(f'Role placeholders do not apply to {node.tag} prose outside a pattern')
     limits = {token.rstrip('+*'): token[-1] if token.endswith(('+', '*')) else '1'
               for token in form.children.split()}
     counts = Counter(child.tag for child in node)
@@ -133,7 +141,7 @@ def validate_shape(node, parent=None):
         if (limit == '1' and counts[tag] != 1) or (limit == '+' and not counts[tag]):
             raise ValueError(f'Invalid number of {tag} children in {node.tag}')
     for child in node:
-        validate_shape(child, node.tag)
+        validate_shape(child, node.tag, in_pattern)
 
 
 def index_nodes(nodes, attribute='id'):
@@ -173,6 +181,13 @@ def variables(text):
     return set(PLACEHOLDER.findall(text))
 
 
+def pattern_prose_roles(element):
+    """Return roles referenced by one pattern element's substitutable prose."""
+    if element.tag == 'preserves':
+        return set().union(*(variables(element.attrib[key]) for key in PRESERVATION_PROSE))
+    return variables(element.text or '')
+
+
 def validate_pattern(pattern, inventory):
     """Qualify the role cardinalities and local links owned by one pattern."""
     roles = index_nodes(pattern.findall('role'), 'name')
@@ -193,7 +208,7 @@ def validate_pattern(pattern, inventory):
         for identifier in exercises:
             require_reference(identifier, 'obligation', obligations)
     for element in pattern.iter():
-        for role in variables(element.text or ''):
+        for role in sorted(pattern_prose_roles(element)):
             if role not in roles:
                 raise ValueError(f'Unknown template role {role}')
 
@@ -225,7 +240,7 @@ def validate_specialisation(specialisation, pattern, inventory):
         active = read_phases(obligation) & read_phases(specialisation)
         if not active:
             raise ValueError(f'No applicable phases for {obligation.attrib["id"]}')
-        used = set().union(*(variables(element.text or '') for element in obligation))
+        used = set().union(*(pattern_prose_roles(element) for element in obligation))
         used.update(element.attrib['role'] for element in obligation.findall('preserves'))
         for role in sorted(used):
             if not active <= frozenset().union(*bindings[role]):
@@ -378,6 +393,8 @@ def instantiate_specialisation(result, specialisation, pattern):
             value = ET.SubElement(rendered, child.tag, child.attrib)
             if child.tag == 'preserves':
                 value.set('subject', apply_bindings('${' + child.attrib['role'] + '}', bindings))
+                for key in PRESERVATION_PROSE:
+                    value.set(key, apply_bindings(child.attrib[key], bindings))
             else:
                 value.text = apply_bindings(child.text, bindings)
         for mapping in specialisation.findall('realises'):

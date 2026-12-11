@@ -126,6 +126,20 @@ class ArchitecturalGenerics(unittest.TestCase):
         self.node(".//preserves").set('condition', '')
         self.assert_invalid('Missing.*condition')
 
+    def test_preservation_conditions_refuse_unknown_roles(self):
+        self.node('.//preserves').set('condition', '${MissingRole} remains eligible.')
+        self.assert_invalid('Unknown template role MissingRole')
+
+    def test_preservation_aspects_refuse_malformed_placeholders(self):
+        self.node('.//preserves').set('aspect', '${Acquisition')
+        self.assert_invalid('Malformed role placeholder')
+
+    def test_pattern_preservation_prose_substitutes_declared_roles(self):
+        self.node('.//preserves').set('condition', '${Consumer} remains eligible.')
+        candidate = instantiate(validate(self.document, self.inventory))
+        obligation = candidate.find(".//obligation[@id='ServiceIndependentConsumers.RetirementIsolation']")
+        self.assertEqual(obligation.find('preserves').get('condition'), 'concept:Application remains eligible.')
+
     def test_impact_only_expands_explicit_neighbours(self):
         candidate = instantiate(validate(self.document, self.inventory))
         with TemporaryDirectory() as directory:
@@ -133,6 +147,7 @@ class ArchitecturalGenerics(unittest.TestCase):
             root.mkdir()
             (root/'scenarios.xml').write_text(
                 '<scenarios><scenario id="Only" exercises="assertion:ServiceUniversalLifetimeEnforcement"/>'
+                '<scenario id="Required" exercises="assertion:ServiceRequiredAcquisitionReadiness"/>'
                 '<scenario id="Unrelated" exercises="assertion:GatewayKnowledgeCacheCoherence"/></scenarios>')
             (root/'evidence.xml').write_text(
                 '<evidence><record id="Relevant" revision="one"><supports ref="scenario:Only"/></record>'
@@ -148,6 +163,8 @@ class ArchitecturalGenerics(unittest.TestCase):
         self.assertIn('ServiceConjunctiveEligibility.PhaseEligibility', report)
         self.assertIn('RequiredServiceRetirementAcrossCommit.CommitAndDeliverySeparation', report)
         self.assertNotIn('RequiredServiceRetirementAcrossCommit.AffectedReadinessOnly', report)
+        self.assertIn('requires `assertion:ServiceRequiredAcquisitionReadiness`', report)
+        self.assertIn('scenario:Required', report)
         self.assertIn('Relevant', report)
         self.assertIn('anchor:one', report)
         self.assertNotIn('anchor:two', report)

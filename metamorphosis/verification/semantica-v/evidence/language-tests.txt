@@ -1,0 +1,37 @@
+Python 3.12.0a5
+
+$ python3 -m unittest discover -s metamorphosis/semantica -v
+test_binding_must_cover_every_applicable_phase (test_architectural_generics.ArchitecturalGenerics.test_binding_must_cover_every_applicable_phase) ... ok
+test_composition_cannot_cite_sources_outside_its_inclusions (test_architectural_generics.ArchitecturalGenerics.test_composition_cannot_cite_sources_outside_its_inclusions) ... ok
+test_composition_cannot_include_itself (test_architectural_generics.ArchitecturalGenerics.test_composition_cannot_include_itself) ... ok
+test_composition_refuses_duplicate_witness_links (test_architectural_generics.ArchitecturalGenerics.test_composition_refuses_duplicate_witness_links) ... ok
+test_current_proposal_resolves_against_canonical_entries (test_architectural_generics.ArchitecturalGenerics.test_current_proposal_resolves_against_canonical_entries) ... ok
+test_dangling_canonical_reference_is_refused (test_architectural_generics.ArchitecturalGenerics.test_dangling_canonical_reference_is_refused) ... ok
+test_duplicate_binding_does_not_count_as_another_condition (test_architectural_generics.ArchitecturalGenerics.test_duplicate_binding_does_not_count_as_another_condition) ... ok
+test_duplicate_pattern_id_is_refused (test_architectural_generics.ArchitecturalGenerics.test_duplicate_pattern_id_is_refused) ... ok
+test_impact_only_expands_explicit_neighbours (test_architectural_generics.ArchitecturalGenerics.test_impact_only_expands_explicit_neighbours) ... ok
+test_incomplete_binding_is_refused (test_architectural_generics.ArchitecturalGenerics.test_incomplete_binding_is_refused) ... ok
+test_join_cannot_unify_unrelated_bound_roles (test_architectural_generics.ArchitecturalGenerics.test_join_cannot_unify_unrelated_bound_roles) ... ok
+test_old_canonical_grammar_does_not_adopt_an_experiment (test_architectural_generics.ArchitecturalGenerics.test_old_canonical_grammar_does_not_adopt_an_experiment) ... ok
+test_pattern_preservation_prose_substitutes_declared_roles (test_architectural_generics.ArchitecturalGenerics.test_pattern_preservation_prose_substitutes_declared_roles) ... ok
+test_preservation_aspects_refuse_malformed_placeholders (test_architectural_generics.ArchitecturalGenerics.test_preservation_aspects_refuse_malformed_placeholders) ... ok
+test_preservation_conditions_cannot_be_blank (test_architectural_generics.ArchitecturalGenerics.test_preservation_conditions_cannot_be_blank) ... ok
+test_preservation_conditions_refuse_unknown_roles (test_architectural_generics.ArchitecturalGenerics.test_preservation_conditions_refuse_unknown_roles) ... ok
+test_single_role_refuses_multiple_distinct_bindings (test_architectural_generics.ArchitecturalGenerics.test_single_role_refuses_multiple_distinct_bindings) ... ok
+test_substitution_remains_experimental_even_with_canonical_witnesses (test_architectural_generics.ArchitecturalGenerics.test_substitution_remains_experimental_even_with_canonical_witnesses) ... ok
+test_unknown_placeholder_is_refused (test_architectural_generics.ArchitecturalGenerics.test_unknown_placeholder_is_refused) ... ok
+test_unrecognised_construct_cannot_be_silently_imported (test_architectural_generics.ArchitecturalGenerics.test_unrecognised_construct_cannot_be_silently_imported) ... ok
+test_duplicate_assertion_cannot_be_adopted_twice (test_pilot_generation.PilotRegisters.test_duplicate_assertion_cannot_be_adopted_twice) ... ok
+test_generation_is_idempotent_and_check_does_not_write (test_pilot_generation.PilotRegisters.test_generation_is_idempotent_and_check_does_not_write) ... ok
+test_scenario_review_inputs_change_with_assertion_or_site_fingerprint (test_pilot_generation.PilotRegisters.test_scenario_review_inputs_change_with_assertion_or_site_fingerprint) ... ok
+test_sql_sites_identify_their_statement_and_change_its_review_digest (test_pilot_generation.PilotRegisters.test_sql_sites_identify_their_statement_and_change_its_review_digest) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.292s
+
+OK
+
+$ python3 metamorphosis/semantica/architectural_generics.py validate
+Validated 3 patterns, 7 specialisations and 1 composition(s). Structural validation only.
+
+Two candidate generations match byte for byte and match instantiated.experimental.xml.

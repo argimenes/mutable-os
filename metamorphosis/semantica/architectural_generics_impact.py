@@ -80,7 +80,8 @@ def project_impact(model, selection, root: Path):
     """
     specialisations, obligations, compositions = select_candidates(model, selection)
     obligations_by_id = attribute_set(obligations, 'id')
-    assertions = {mapping.attrib['assertion'] for item in obligations for mapping in item.findall('realises')}
+    realisations = {mapping.attrib['assertion'] for item in obligations for mapping in item.findall('realises')}
+    required_assertions = set()
     scenarios = set()
     declared_witnesses = set()
     for item in specialisations:
@@ -94,7 +95,12 @@ def project_impact(model, selection, root: Path):
 
     composition_edges = []
     for item, matched in compositions:
-        assertions.update(attribute_set(item.findall('realises'), 'assertion'))
+        realisations.update(attribute_set(item.findall('realises'), 'assertion'))
+        for requirement in item.findall('requires'):
+            dependency = next(iter(requirement.attrib.values()))
+            composition_edges.append(f"`{item.attrib['id']}` requires `{dependency}`")
+            if 'assertion' in requirement.attrib:
+                required_assertions.add(dependency)
         for hint in item.findall('witness'):
             scenarios.add(hint.attrib['scenario'])
             declared_witnesses.add(f"`{hint.attrib['scenario']}` for `{item.attrib['id']}` · {hint.attrib['extent']}")
@@ -107,6 +113,7 @@ def project_impact(model, selection, root: Path):
             sources = ', '.join('`' + node.attrib['ref'] + '`' for node in clause.findall('from'))
             composition_edges.append(f"`{clause.attrib['id']}` · architect-authored from {sources}")
 
+    assertions = realisations | required_assertions
     for scenario in ET.parse(root / 'scenarios.xml').getroot():
         if assertions.intersection(scenario.attrib['exercises'].split()):
             scenarios.add('scenario:' + scenario.attrib['id'])
@@ -123,7 +130,7 @@ def project_impact(model, selection, root: Path):
             f"`{item.attrib['id']}` from `{item.attrib['pattern']}.{item.attrib['source']}`"
             for item in obligations]),
         ('Explicit composition relationships', composition_edges),
-        ('Canonical assertions linked by a realisation', ['`' + name + '`' for name in sorted(assertions)]),
+        ('Canonical assertions linked by a realisation', ['`' + name + '`' for name in sorted(realisations)]),
         ('Potentially affected canonical scenarios', ['`' + name + '`' for name in sorted(scenarios)]),
         ('Declared witness limits', sorted(declared_witnesses)),
         ('Direct implementation anchors', bound_sites(root, assertions)),

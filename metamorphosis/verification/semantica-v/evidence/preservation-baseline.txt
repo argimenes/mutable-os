@@ -1,0 +1,40 @@
+Prior experimental revision b9c4e86f012972a6a83e100ce51a46d0b61f7393 with the three preservation controls applied.
+
+$ python3 -m unittest discover -s metamorphosis/semantica -p test_architectural_generics.py -k preservation
+
+FF.F
+======================================================================
+FAIL: test_pattern_preservation_prose_substitutes_declared_roles (test_architectural_generics.ArchitecturalGenerics.test_pattern_preservation_prose_substitutes_declared_roles)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/semantica/test_architectural_generics.py", line 141, in test_pattern_preservation_prose_substitutes_declared_roles
+    self.assertEqual(obligation.find('preserves').get('condition'), 'concept:Application remains eligible.')
+AssertionError: '${Consumer} remains eligible.' != 'concept:Application remains eligible.'
+- ${Consumer} remains eligible.
++ concept:Application remains eligible.
+
+
+======================================================================
+FAIL: test_preservation_aspects_refuse_malformed_placeholders (test_architectural_generics.ArchitecturalGenerics.test_preservation_aspects_refuse_malformed_placeholders)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/semantica/test_architectural_generics.py", line 135, in test_preservation_aspects_refuse_malformed_placeholders
+    self.assert_invalid('Malformed role placeholder')
+  File "/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/semantica/test_architectural_generics.py", line 36, in assert_invalid
+    with self.assertRaisesRegex(ValueError, pattern):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_preservation_conditions_refuse_unknown_roles (test_architectural_generics.ArchitecturalGenerics.test_preservation_conditions_refuse_unknown_roles)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/semantica/test_architectural_generics.py", line 131, in test_preservation_conditions_refuse_unknown_roles
+    self.assert_invalid('Unknown template role MissingRole')
+  File "/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/semantica/test_architectural_generics.py", line 36, in assert_invalid
+    with self.assertRaisesRegex(ValueError, pattern):
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.016s
+
+FAILED (failures=3)
