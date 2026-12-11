@@ -9,7 +9,11 @@
 import type { ParticipantResources } from '@metamorphosis/chrysalis-i1/desktop/resources';
 import type { DesktopShell } from '@metamorphosis/chrysalis-i1/desktop/browser';
 import type { ApplicationDefinition } from '@metamorphosis/chrysalis-i1/desktop';
-import type { EditionOptions, ScholarlyReaders } from '@metamorphosis/chrysalis-i1/edition';
+import type {
+  EditionOptions,
+  EditionPresentationServices,
+} from '@metamorphosis/chrysalis-i1/edition';
+import { venetian, contemporary } from '@metamorphosis/chrysalis-i1/edition';
 import { commandKey } from '@metamorphosis/chrysalis-i1/application';
 import { filename } from '../../host/window-controls.mjs';
 import { action } from '../ui.mjs';
@@ -23,7 +27,7 @@ export function flintDefinition(
   resources: ParticipantResources,
   environment: EditionOptions['environment'],
   shell: Pick<DesktopShell, 'saveLayout' | 'notice'>,
-  readers: ScholarlyReaders = {},
+  readers: Omit<EditionPresentationServices, 'environment'> = {},
 ): ApplicationDefinition {
   return {
     key: definition,
@@ -33,7 +37,13 @@ export function flintDefinition(
     suppliesContext: true,
     async start(ctx, input) {
       const window = mountFlintWindow(ctx, resources);
-      const tabs = createFlintTabs(ctx, resources, { ...readers, environment }, window, input.routes);
+      const tabs = createFlintTabs(
+        ctx,
+        resources,
+        { ...readers, environment },
+        window,
+        input.routes,
+      );
       const { save, adopt } = createFlintFileCommands(tabs, resources, shell, ctx.signal);
       const { toolbar } = window;
       const history = (direction: 'undo' | 'redo') => {
@@ -81,6 +91,24 @@ export function flintDefinition(
         () => tabs.performFileWork(adopt),
         undefined,
         () => tabs.hasSelection(),
+      );
+      const inspect = action('Inspect annotation', () => ctx.execute('edition.inspect'));
+      ctx.bind({
+        key: 'edition.inspect',
+        gesture: 'Alt+Enter',
+        available: () =>
+          !!tabs.currentEdition()?.canInspect(inspect.ownerDocument.activeElement === inspect),
+        run: () => tabs.currentEdition()?.inspectSelection(),
+      });
+      inspect.onpointerdown = (event: PointerEvent) => event.preventDefault();
+      toolbar.append(inspect);
+      control('Venetian', 'reading.venetian', () => tabs.currentEdition()?.setTypography(venetian));
+      control('Contemporary', 'reading.contemporary', () =>
+        tabs.currentEdition()?.setTypography(contemporary),
+      );
+      control('125% text', 'reading.enlarge', () => tabs.currentEdition()?.setReadingScale(1.25));
+      control('Reading defaults', 'reading.defaults', () =>
+        tabs.currentEdition()?.setTypography(undefined, 1),
       );
       control('Undo', 'history.undo', () => history('undo'));
       control('Redo', 'history.redo', () => history('redo'));

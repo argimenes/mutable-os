@@ -297,12 +297,14 @@ export function mountText(
       removeHighlight(id);
     }
     const marks = editor.marks();
-    for (const mark of marks) bridge?.refreshMark(mark);
     for (const mark of marks) {
       reconcileMarkHighlight(mark);
     }
     rangeInspector.reset(marks);
     captionsDirty = false;
+    // Last: an independent style resolver may commit an edit. Its delta then
+    // updates a completely installed native projection and its inspector.
+    for (const mark of marks) bridge?.refreshMark(mark);
   }
   // One frame repairs live DOM range endpoints and inspector membership.
   // The accepted text patch itself happens synchronously in input.apply.
@@ -516,7 +518,6 @@ export function mountText(
   for (const kind of ['undo', 'redo'] as const) {
     appendToolbarButton(kind === 'undo' ? 'Undo' : 'Redo', () => input.history(kind));
   }
-  rebuildHighlightsAndInspector();
   function refreshHistoryAndDirtyIndicators() {
     status.textContent =
       'Revision ' + editor.revision + ' · ' + (editor.dirty ? 'Modified' : 'Unmodified');
@@ -544,7 +545,10 @@ export function mountText(
       }
     }
     input.apply(delta);
-    for (const header of delta.headers ?? []) changedHeaders.add(header);
+    for (const header of delta.headers ?? []) {
+      changedHeaders.add(header);
+      bridge?.prepareHeaderStyle(header);
+    }
     for (const change of delta.properties) {
       const id = 'before' in change ? change.before.id : change.after.id;
       pendingMarkIds.add(id);
@@ -600,4 +604,5 @@ export function mountText(
       }
     }
   });
+  rebuildHighlightsAndInspector();
 }

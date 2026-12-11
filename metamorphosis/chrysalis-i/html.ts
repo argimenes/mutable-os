@@ -29,9 +29,12 @@ export type {
   RenderFragment,
   OwnedDrawing,
   StandoffRenderer,
+  NativeRunStyle,
 } from './html/standoff-rendering.ts';
 
 export type { FrameScope, FramePhase } from './html/frame-coordinator.ts';
 
 export { createRenderingEnvironments, requireSynchronousResult } from './html/frame-coordinator.ts';
 export type { GeometryNotice, GeometryRow } from './html/geometry-observation.ts';
+
+export type { PresentationStylesheet } from './html/presentation-styles.ts';

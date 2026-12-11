@@ -7,6 +7,8 @@
  * [Occurrence](../../ontology/glossary.md#term-occurrence) — a mount with a cancellable share of the cadence.
  * [Publication](../../ontology/glossary.md#term-publication) — synchronous observation can enqueue later work.
  */
+import { acquirePresentationStylesheet } from './presentation-styles.ts';
+
 export type FramePhase = 'layout' | 'measure' | 'paint';
 /* <site id="frame.phase-order" contributes="assertion:FramePhaseOrder"/> */
 const phases = ['layout', 'measure', 'paint'] as const;
@@ -118,6 +120,7 @@ const freshQueues = () => ({
 export function createRenderingEnvironments() {
   const windows = new WeakMap<Window, ReturnType<typeof createFrameCoordinator>>();
   return {
+    acquireStylesheet: acquirePresentationStylesheet,
     phase(view: Window) {
       return windows.get(view)?.phase() ?? 'idle';
     },

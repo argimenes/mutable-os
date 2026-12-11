@@ -121,4 +121,15 @@
   <contract id="HistoricalTraitReference" definition="Identified annotation referring in its original namespace to an attributed Trait Claim. Source spelling and extent survive independently of resolution or display label." />
   <identity id="AttributedTraitClaim" definition="The historical attribution identified by a Claim GUID of subtype Trait. Its subject and characteristic Concept have independent identities." />
   <operation id="ScholarlyInspection" definition="Explicit occurrence-owned reading of the selected scholarly headers. An independently supplied reader may resolve an attribution without receiving mutation authority." />
+  <authority id="OccurrencePresentation" definition="Owner of effective styles, editable native runs, retained drawing and damage for one mounted occurrence." />
+  <contract id="PresentationEffect" definition="Potential consequences of a presentation contribution, including paint, glyph metrics, flow or compositing. Actual damage depends on the effective result." />
+  <contract id="GeometryDependency" definition="Requirement for valid measured input, independent of whether the consumer can alter the measured layout." />
+  <authority id="StylesheetEnvironment" definition="Browser presentation owner that installs scoped assets in deterministic order and releases shared installations after their last eligible consumer." />
+  <contract id="ContextualPolicy" definition="Resolution of an effective local policy from scoped defaults, independently authored declarations and an explicit personal override." />
+  <contract id="ScholarlyConventionBinding" definition="Durable versioned identity of the interpretation under which an assertion was authored, independent of later location and display preference." />
+  <identity id="ActorIdentity" definition="Declared identity of a participant capable of originating contributions, including people, agents and services." />
+  <state id="UserProfile" definition="Personal preferences associated with a participant. Selecting a profile supplies defaults and confers no operational authority." />
+  <lifecycle id="ParticipationSession" definition="A particular interval of participation, distinct from enduring actor identity and the Application instance." />
+  <contract id="ContributionProvenance" definition="Attribution of authored or proposed information to its originating Actor; later human approval retains that origin." />
+  <operation id="IdentityAuthentication" definition="Verification of a claimed identity. Local declaration alone supplies no independent verification." />
 </entities>

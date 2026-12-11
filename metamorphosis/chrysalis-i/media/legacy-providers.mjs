@@ -7,7 +7,7 @@
  * [Segment](../../ontology/glossary.md#term-segment) — one identified extent in a source Text Block.
  */
 import { membership } from '../extensions/topology.ts';
-import { installScholarlyBlocks } from './scholarly.mjs';
+import { installScholarlyBlocks, relativeSizeScale } from './scholarly.mjs';
 import { editionProperties, readableTypes } from './vocabulary.mjs';
 import { registerScholarlyUnderline } from './ink-strokes.mjs';
 export { registerScholarlyUnderline } from './ink-strokes.mjs';
@@ -15,13 +15,14 @@ import { isHistoricalTraitId } from './trait-reference.mjs';
 export { createArchiveTraitReader } from './archive-traits.mjs';
 export { editionProperties } from './vocabulary.mjs';
 export { inspectTraitReference } from './trait-reference.mjs';
-export { readTeiDate } from './tei-date.mjs';
+export { readTeiDate, createDateConventions, lexicalDateConvention } from './tei-date.mjs';
 // Only the converter translates historical source tags. Consumers speak native meanings.
 export const scholarlyTypes = Object.freeze({
   'codex/entity-reference': editionProperties.entityReference,
   'codex/document-reference': editionProperties.documentReference,
   'codex/claim-reference': editionProperties.claimReference,
   'codex/trait-reference': editionProperties.traitReference,
+  'block/font/size': editionProperties.relativeSize,
   'tei/core/date': editionProperties.teiDate,
   'codex/time-reference': editionProperties.timeReference,
   'style/italics': editionProperties.italics,
@@ -36,7 +37,10 @@ export const scholarlyTypes = Object.freeze({
 export const legacyTypes = Object.freeze(
   Object.fromEntries(
     Object.entries(scholarlyTypes).flatMap(([source, key]) =>
-      readableTypes(key).slice(1).map(previous => [source, previous])),
+      readableTypes(key)
+        .slice(1)
+        .map((previous) => [source, previous]),
+    ),
   ),
 );
 /** Admit the mapped headers under the established SDK. Insertions on either outer
@@ -62,7 +66,12 @@ export function installLegacyMediaProviders(registry) {
         includeStart: false,
         includeEnd: false,
         anchorKinds: ['range', 'point'],
-        validateValue: key === editionProperties.traitReference ? isHistoricalTraitId : undefined,
+        validateValue:
+          key === editionProperties.traitReference
+            ? isHistoricalTraitId
+            : key === editionProperties.relativeSize
+              ? (value) => value === null || relativeSizeScale(value) !== undefined
+              : undefined,
       }),
     ),
   });
@@ -71,8 +80,29 @@ export function installLegacyMediaProviders(registry) {
 /** Install native shaping for the two supported style presentations. TEI dates and Trait references use keyed local underlines. An edition can supply its
  * emphasis owner for animated ink. Stand-alone views draw the same extents directly. */
 export function installLegacyMediaViews(views, emphasis) {
-  registerScholarlyUnderline(views, editionProperties.teiDate, 'var(--ink-date, #70582b)', emphasis);
-  registerScholarlyUnderline(views, editionProperties.traitReference, 'var(--ink-trait, blue)', emphasis);
+  views.registerDrawingStylesheet?.({
+    id: 'scholarly/date-ink@1',
+    scope: 'drawing',
+    rules: '[data-renderer="mutable/tei-date@1"] path {stroke-linecap:round}',
+  });
+  views.registerStandoffRenderer(editionProperties.relativeSize, {
+    resolveRunStyle(header) {
+      const scale = relativeSizeScale(header.value);
+      return scale === undefined ? undefined : { fontScale: scale };
+    },
+  });
+  registerScholarlyUnderline(
+    views,
+    editionProperties.teiDate,
+    'var(--ink-date, #70582b)',
+    emphasis,
+  );
+  registerScholarlyUnderline(
+    views,
+    editionProperties.traitReference,
+    'var(--ink-trait, blue)',
+    emphasis,
+  );
   views.register('legacy/image@1', (port) => {
     const { alt, title, url } = port.settings();
     const caption = port.host.ownerDocument.createElement('figcaption');

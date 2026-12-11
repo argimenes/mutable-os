@@ -140,6 +140,13 @@
   <relation subject="concept:ScholarlyInspection" predicate="uses" object="concept:HistoricalTraitReference" />
   <relation subject="concept:ComputationalCoherence" predicate="governs" object="concept:ScholarlyInspection" />
   <relation subject="concept:ExtensionFirstConstruction" predicate="governs" object="concept:ScholarlyMediaExtension" />
+  <relation subject="concept:ComputationalCoherence" predicate="governs" object="concept:OccurrencePresentation" />
+  <relation subject="concept:OccurrencePresentation" predicate="uses" object="concept:PresentationEffect" />
+  <relation subject="concept:OccurrencePresentation" predicate="uses" object="concept:GeometryDependency" />
+  <relation subject="concept:OccurrencePresentation" predicate="uses" object="concept:FrameScopeContract" />
+  <relation subject="concept:OccurrencePresentation" predicate="uses" object="concept:StylesheetEnvironment" />
+  <relation subject="concept:ScholarlyDateAnnotation" predicate="uses" object="concept:ScholarlyConventionBinding" />
+  <relation subject="concept:ContributionProvenance" predicate="uses" object="concept:ActorIdentity" />
   <coverage status="partial">
     <unrepresented target="concept:GrantVerifier" role="provider" locator="chrysalis-i/desktop/host.mts:86">Host authentication is traced by Astra but has no inline site in this bounded slice.</unrepresented>
     <unrepresented target="concept:HostAbandonment" role="trusted approval and retirement" locator="chrysalis-i/desktop/host.mts:439">Not all host close paths annotated; preserve the admitted host authority.</unrepresented>

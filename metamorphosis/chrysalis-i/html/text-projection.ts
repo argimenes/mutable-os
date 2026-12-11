@@ -22,6 +22,31 @@ interface StyleRequest {
   style: RunStyle;
 }
 
+/** Resolve one run from the independent declarations covering it. The largest scale
+ * breaks ties at the same authored rank, including across cold loads with new handles.
+ * Superscript is an intentional adjustment of the winning inherited-relative size. */
+/* <site id="typography.compose-run" contributes="assertion:OccurrenceTypography"/> */
+function composeRunStyle(styles: Iterable<RunStyle>) {
+  let weight = '',
+    face = '',
+    align = '';
+  let winner: RunStyle | undefined;
+  for (const style of styles) {
+    if (style.fontWeight) weight = style.fontWeight;
+    if (style.fontStyle) face = style.fontStyle;
+    if (style.verticalAlign) align = style.verticalAlign;
+    if (
+      style.fontScale !== undefined &&
+      (!winner ||
+        (style.order ?? 0) > (winner.order ?? 0) ||
+        (style.order === winner.order && style.fontScale > winner.fontScale!))
+    )
+      winner = style;
+  }
+  const scale = (winner?.fontScale ?? 1) * (align ? 0.78 : 1);
+  return { weight, face, align, size: winner || align ? scale + 'em' : '' };
+}
+
 /** Bind a fresh passage or adopt its existing single native Text. Plain editing retains
  * that node. The occurrence owns the returned directory and releases its observers on dispose. */
 export function createTextProjection(surface: HTMLElement, source: string | Text) {
@@ -141,19 +166,11 @@ export function createTextProjection(surface: HTMLElement, source: string | Text
       byNode.set(span, run);
     }
     const span = run.shell as HTMLElement;
-    let weight = '';
-    let face = '';
-    let align = '';
-    for (const style of run.styles.values()) {
-      if (style.fontWeight) weight = style.fontWeight;
-      if (style.fontStyle) face = style.fontStyle;
-      if(style.verticalAlign)align=style.verticalAlign;
-    }
-    if(span.style.verticalAlign!==align)span.style.verticalAlign=align;
-    const size=align?'0.78em':'';
-    if(span.style.fontSize!==size)span.style.fontSize=size;
-    if (span.style.fontWeight !== weight) span.style.fontWeight = weight;
-    if (span.style.fontStyle !== face) span.style.fontStyle = face;
+    const style = composeRunStyle(run.styles.values());
+    if (span.style.verticalAlign !== style.align) span.style.verticalAlign = style.align;
+    if (span.style.fontSize !== style.size) span.style.fontSize = style.size;
+    if (span.style.fontWeight !== style.weight) span.style.fontWeight = style.weight;
+    if (span.style.fontStyle !== style.face) span.style.fontStyle = style.face;
   }
   /** Split at an interior gap. Native splitText preserves native Ranges in plain text.
    * A moved styled suffix explicitly reports its new node to the occurrence's range owners. */
@@ -265,7 +282,10 @@ export function createTextProjection(surface: HTMLElement, source: string | Text
         prior.delete(run);
         if (
           previous?.fontWeight === style.fontWeight &&
-          previous?.fontStyle === style.fontStyle && previous?.verticalAlign===style.verticalAlign &&
+          previous?.fontStyle === style.fontStyle &&
+          previous?.verticalAlign === style.verticalAlign &&
+          previous?.fontScale === style.fontScale &&
+          previous?.order === style.order &&
           previous
         )
           continue;
@@ -282,6 +302,28 @@ export function createTextProjection(surface: HTMLElement, source: string | Text
       }
       mergeTouched(touched);
     });
+  }
+  /** Compare the effective native presentation before replacing one installed
+   * declaration at fixed coverage. Traverse only its reverse-indexed member runs.
+   * A previously invisible contribution needs fresh coverage on first activation. */
+  function changesMemberMetrics(key: string, next: RunStyle | undefined) {
+    const covered = members.get(key);
+    if (!covered) return !!next;
+    for (const run of covered) {
+      const before = composeRunStyle(run.styles.values());
+      const declarations = new Map(run.styles);
+      if (next) declarations.set(key, next);
+      else declarations.delete(key);
+      const after = composeRunStyle(declarations.values());
+      if (
+        before.weight !== after.weight ||
+        before.face !== after.face ||
+        before.align !== after.align ||
+        before.size !== after.size
+      )
+        return true;
+    }
+    return false;
   }
   function mergeTouched(touched: Set<TextRun>) {
     for (const run of touched) {
@@ -405,6 +447,7 @@ export function createTextProjection(surface: HTMLElement, source: string | Text
     substringData,
     replaceData,
     recover,
+    changesMemberMetrics,
     setRunStyle,
     removeRunStyle,
     suspendStyles() {

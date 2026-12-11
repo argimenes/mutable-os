@@ -16,7 +16,7 @@ export function isInspectableScholarlyHeader(header) {
 /** Open a dismissible reading at a real input gesture. Author strings enter as text
  * only. Closing the dialog or retiring its Text surface suppresses late lookup results.
  * A header with several overlapping Segments is shown once by its own identity. */
-export function openScholarlyInspection(owner, hits, lifetime, readTrait) {
+export function openScholarlyInspection(owner, hits, lifetime, readTrait, readDate = readTeiDate) {
   const headers = new Map();
   for (const { header } of hits)
     if (isInspectableScholarlyHeader(header)) headers.set(header.id, header);
@@ -45,7 +45,16 @@ export function openScholarlyInspection(owner, hits, lifetime, readTrait) {
     const row = document.createElement('p');
     close.before(row);
     if (header.type === editionProperties.teiDate) {
-      const date = readTeiDate(header);
+      let date;
+      try {
+        const {lexical, precision, diagnostic} = readDate(header);
+        if ([lexical, precision, diagnostic].some(field => field !== undefined && typeof field !== 'string'))
+          throw Error('Invalid date interpretation');
+        date = {lexical, precision, diagnostic};
+      } catch {
+        date = {diagnostic: 'Scholarly date convention unavailable.'};
+      }
+      if (!dialog.open || lifetime.aborted) break;
       const authored = header.meta?.authored?.metadata;
       row.textContent = ['Date', date.lexical === undefined ? '' : 'when: ' + date.lexical,
         date.precision, date.diagnostic, date.diagnostic && JSON.stringify(authored),

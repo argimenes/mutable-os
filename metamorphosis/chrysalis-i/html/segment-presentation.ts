@@ -16,6 +16,7 @@ import type { ViewPort } from './views.ts';
 import type { RenderRegistration, RenderSlice } from './standoff-rendering.ts';
 import { createOwnedDrawing, svgNamespace, type DrawingWork } from './owned-drawing.ts';
 import { createOccurrenceGeometry } from './occurrence-geometry.ts';
+import type { RunStyle } from './run-directory.ts';
 import type { TextProjection } from './text-projection.ts';
 
 type Hit = SegmentHit<string | number>;
@@ -32,6 +33,12 @@ interface Binding {
   drawing?: ReturnType<typeof createOwnedDrawing>;
   /** Current joined source hit, refreshed lazily for the demanded owner revision. */
   hit: Hit;
+  /** Most recently interpreted native declaration, including its authored rank. */
+  style?: RunStyle;
+  /** Last immutable header interpreted by the provider. Anchor motion reuses this identity. */
+  styledHeader?: Hit['header'];
+  /** Whether a changed header still needs its new declaration projected in Layout. */
+  stylePending?: boolean;
   /** Latest immutable publication for this occurrence’s diagnostic reader. */
   slice?: RenderSlice;
   /** Revision of that source image. A saved snapshot retains its own revision throughout the mount. */
@@ -205,6 +212,12 @@ export function mountSegmentPresentation(source: TextOccurrence) {
       if (
         publishing.splice ||
         publishing.properties.length ||
+        publishing.headers?.some((id) => {
+          const member = headerMembers.get(id)?.values().next().value;
+          return (
+            member !== undefined && 'resolveRunStyle' in bindings.get(member)!.registration.provider
+          );
+        }) ||
         (typeof binding.property === 'number' && publishing.headers?.includes(binding.property))
       )
         return;
@@ -235,15 +248,55 @@ export function mountSegmentPresentation(source: TextOccurrence) {
     members.delete(key);
     if (!members.size) headerMembers.delete(binding.property);
     binding.release();
-    if ('run' in binding.registration.provider) {
+    if (!('render' in binding.registration.provider)) {
+      if (projection.changesMemberMetrics(key, undefined)) geometry.invalidateLayout();
       projection.removeRunStyle(key);
-      geometry.invalidateLayout();
     } else {
       geometry.remove(key);
       binding.drawing?.dispose();
       if (batch) batch.push(binding.id);
       else publishChanges([binding.id]);
     }
+  }
+  /** Interpret an admitted header once for this binding. Detect effective metric
+   * damage before a reader can borrow stale boxes. The subsequent Layout writes
+   * the new declaration even if a competing size currently masks its effect. */
+  /* <site id="typography.bind-header" contributes="assertion:OccurrenceTypography"/> */
+  function resolveBindingStyle(binding: Binding, hit: Hit) {
+    const provider = binding.registration.provider;
+    if ('render' in provider) return;
+    const revision = sourceRevision();
+    if (binding.styledHeader === hit.header) return;
+    let style;
+    try {
+      style = 'run' in provider ? provider.run : provider.resolveRunStyle(hit.header);
+    } catch (reason) {
+      work.rendererFailures++;
+      try {
+        source.failed?.(hit.header.type, reason);
+      } catch {
+        /* Isolate diagnostics. */
+      }
+    }
+    const key = String(binding.id);
+    if (closed || bindings.get(key) !== binding) return;
+    // Independent code may have committed through a separately held writer. Join
+    // the current anchor and accept this interpretation only for the same header.
+    if (sourceRevision() !== revision && currentHit(binding)?.header !== hit.header) return;
+    binding.styledHeader = hit.header;
+    const next = style && { ...style, order: hit.header.order };
+    const old = binding.style;
+    if (
+      old?.fontWeight === next?.fontWeight &&
+      old?.fontStyle === next?.fontStyle &&
+      old?.verticalAlign === next?.verticalAlign &&
+      old?.fontScale === next?.fontScale &&
+      old?.order === next?.order
+    )
+      return;
+    binding.style = next;
+    binding.stylePending = true;
+    if (projection.changesMemberMetrics(key, next)) geometry.invalidateLayout();
   }
   /** Install or refresh a single joined hit. Header-only changes reuse the
    * existing geometry; only an extent change requires reconsidering its demand. */
@@ -271,15 +324,17 @@ export function mountSegmentPresentation(source: TextOccurrence) {
     }
     binding.hit = hit;
     binding.revision = sourceRevision();
-    if ('run' in registration.provider) {
-      if (headerOnly) return;
+    if (!('render' in registration.provider)) {
+      if (
+        binding.styledHeader === undefined ||
+        (headerOnly && 'resolveRunStyle' in registration.provider)
+      )
+        resolveBindingStyle(binding, hit);
+      if (bindings.get(key) !== binding || (headerOnly && !binding.stylePending)) return;
+      binding.stylePending = false;
       const span = currentSpan(binding);
-      if (span) {
-        // Combining a style on an existing native span can change shaping while
-        // retaining every Text node. Repartition alone cannot signal that change.
-        geometry.invalidateLayout();
-        projection.setRunStyle(key, span.start, span.end, registration.provider.run);
-      }
+      if (binding.style && span) projection.setRunStyle(key, span.start, span.end, binding.style);
+      else projection.removeRunStyle(key);
     } else if (headerOnly) geometry.invalidateOverlay(key);
     else {
       const active = binding;
@@ -503,7 +558,7 @@ export function mountSegmentPresentation(source: TextOccurrence) {
      * physical damage on source delivery, even if the eventual Layout runs next frame. */
     invalidateRunChange(type: string) {
       const provider = rendererPort.lookup(type)?.provider;
-      if (provider && 'run' in provider) geometry.invalidateLayout();
+      if (provider && !('render' in provider)) geometry.invalidateLayout();
     },
     /** A Block effect may be triggered by an observer mid-measurement. Reconcile
      * its latest winners in the same layout key that exact caret requests can pull forward. */
@@ -528,6 +583,16 @@ export function mountSegmentPresentation(source: TextOccurrence) {
     /** Join an identified Segment only if its registered type has a presentation. */
     refreshMark(mark: Pick<PropertySegmentSnapshot, 'segment' | 'type'>) {
       if (rendererPort.lookup(mark.type)) stageHit(rendererPort.segment(mark.segment));
+    },
+    /** Fence dependent geometry at source delivery. Only bindings of the touched
+     * header participate. Static styles and paint-only changes need no resolution. */
+    prepareHeaderStyle(id: number) {
+      for (const key of headerMembers.get(id) ?? []) {
+        const binding = bindings.get(key)!;
+        if (!('resolveRunStyle' in binding.registration.provider)) continue;
+        const hit = rendererPort.segment(binding.id as number);
+        if (hit) resolveBindingStyle(binding, hit);
+      }
     },
     refreshHeader(id: number) {
       for (const key of headerMembers.get(id) ?? [])

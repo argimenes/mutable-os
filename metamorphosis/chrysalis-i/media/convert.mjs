@@ -94,7 +94,7 @@ function convertTextBlock(block, native, report) {
     })
     .join('');
   const length = [...text].length;
-  const blockProperties = mapScholarlyBlockProperties(block);
+  const blockProperties = mapScholarlyBlockProperties(block, text);
   const marks = block.properties.standoffProperties ?? [];
   requireMedia(Array.isArray(marks), 'Invalid Standoff collection');
   for (const mark of marks) {
@@ -112,6 +112,7 @@ function convertTextBlock(block, native, report) {
         'affinity',
         'text',
         'isDeleted',
+        ...(mark.type === 'block/font/size' && mark.plugin === null ? ['plugin'] : []),
       ],
       'Standoff Property',
     );
@@ -133,6 +134,14 @@ function convertTextBlock(block, native, report) {
       meta: { legacyType: type, authored, valuePresent: Object.hasOwn(mark, 'value') },
       segments: [{ id: 'segment/' + id, block: block.id, order: 0, anchor }],
     };
+    if (type === 'block/font/size') {
+      // Original inclusive endpoints remain provenance. Live endpoints move only
+      // through the native Segment authority after adoption.
+      header.meta.sourceExtent = {start,end};
+      const companion = blockProperties.find(p => p.meta.rangeCarrier === id);
+      if (companion) header.meta.blockCarrier = companion.id;
+      recordSizeDisposition(header, report);
+    }
     native.standoff.push(header);
     if (type === 'codex/trait-reference')
       requireMedia(isHistoricalTraitId(value), 'Malformed historical Trait attribution ID on ' + id);
@@ -141,7 +150,7 @@ function convertTextBlock(block, native, report) {
       report.unresolvedReferences.push({ property: id, type, target: value });
     // These four source types have a default media renderer. Other edition providers
     // can supply more presentations when installed by a particular Application.
-    if (!['style/italics', 'style/bold', 'tei/core/date', 'codex/trait-reference'].includes(type))
+    if (!['block/font/size','style/italics', 'style/bold', 'tei/core/date', 'codex/trait-reference'].includes(type))
       report.unrenderedTypes.add(type);
     report.anchors[anchor.kind]++;
   }
@@ -257,6 +266,15 @@ function mapPortableDocument(source, report) {
 }
 /** Append a Property-specific advisory on cold conversion or native file inspection.
  * Keep the first admission refusal independent of notes about other headers. */
+function recordSizeDisposition(header, report) {
+  const companion = header.meta?.blockCarrier;
+  const diagnostic = companion !== undefined
+    ? (companion === header.id ? 'Matched whole-line export mirror. ' :
+        'Possible resaved whole-line mirror with distinct IDs. ') +
+        'Range controls size. Retained Block carrier ' + companion + ' receives no independent scale.'
+    : header.value === null ? 'Size range retained without a numeric interpretation.' : undefined;
+  if (diagnostic) report.interpretationNotes.push({property:header.id,diagnostic});
+}
 function recordDateInterpretation(header, report) {
   const { diagnostic } = readTeiDate(header);
   if (diagnostic) report.interpretationNotes.push({ property: header.id, diagnostic });
@@ -325,6 +343,7 @@ export async function interpretDocument(bytes, services = mediaServices()) {
       file = parseFile(text, 'document');
       for (const header of file.standoff ?? [])
         if (header.type === editionProperties.teiDate) recordDateInterpretation(header, report);
+        else if (header.type === editionProperties.relativeSize) recordSizeDisposition(header, report);
     } else {
       requireMedia(source?.format === 'mutable-document', 'Unrecognised Document format');
       // Native authored bags encode values outside JSON with a reserved object tag.

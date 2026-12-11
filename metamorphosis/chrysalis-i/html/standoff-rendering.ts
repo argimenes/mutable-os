@@ -7,7 +7,7 @@
  * [Segment](../../ontology/glossary.md#term-segment) — One identified extent in the source Block.
  * [Occurrence](../../ontology/glossary.md#term-occurrence) — One presentation lifetime.
  */
-import type { SegmentHit, SourceInterval } from '../sdk.ts';
+import type { SegmentHit, SourceInterval, StandoffHeader } from '../sdk.ts';
 import { Channel } from '../shared/publication.ts';
 
 export interface RenderFragment {
@@ -82,27 +82,49 @@ export interface OwnedDrawing {
   /** Retire a previously owned key immediately. */
   remove(key: string): void;
 }
+/** Extension-owned declarations. The projection alone owns ordering, segmentation and DOM. */
+export type NativeRunStyle = Omit<import('./run-directory.ts').RunStyle, 'order'>;
+type ResolveRunStyle = (header: StandoffHeader<string | number>) => NativeRunStyle | undefined;
+/* <site id="typography.renderer" declares="concept:PresentationEffect concept:GeometryDependency"/> */
 export type StandoffRenderer =
+  | { /** Constant native shaping for every admitted extent. */ readonly run: NativeRunStyle }
   | {
-      /** Native shaping style. Enabled properties combine across overlapping live bindings. */
-      readonly run: {
-        /** Request bold weight throughout the covered native runs. */
-        readonly fontWeight?: 'bold';
-        /** Request italic face throughout the covered native runs. */
-        readonly fontStyle?: 'italic';
-        /** Raise the run for a scholarly superscript without altering authored text. */
-        readonly verticalAlign?: 'super';
-      };
+      /** Resolve one immutable authored header. Undefined contributes no style. */
+      readonly resolveRunStyle: ResolveRunStyle;
     }
   | {
+      /** Geometry-dependent drawing may also use browser-interpolated compositing. */
+      readonly effect?: 'paint' | 'compositing';
       /** Stroke placement is the compatible default. Raw boxes reserve no lane or line spacing. */
       readonly placement?: 'none' | 'stroke';
       /** Present one affected Segment after the coordinator has finished reading layout. */
       render(slice: RenderSlice, drawing: OwnedDrawing): void;
     };
 
+/** Copy only supported shaping primitives at the provider boundary. A bad value
+ * refuses this binding before an extension can affect the editable surface. */
+function validateNativeRunStyle(style: NativeRunStyle): NativeRunStyle {
+  const { fontWeight, fontStyle, verticalAlign, fontScale } = style;
+  if (
+    (fontWeight === undefined &&
+      fontStyle === undefined &&
+      verticalAlign === undefined &&
+      fontScale === undefined) ||
+    (fontWeight !== undefined && fontWeight !== 'bold') ||
+    (fontStyle !== undefined && fontStyle !== 'italic') ||
+    (verticalAlign !== undefined && verticalAlign !== 'super') ||
+    (fontScale !== undefined && (!Number.isFinite(fontScale) || fontScale <= 0))
+  )
+    throw Error('Invalid Standoff run style');
+  return Object.freeze({ fontWeight, fontStyle, verticalAlign, fontScale });
+}
+
 /** One installed provider. Withdrawal reaches only bindings holding this installation. */
 export interface RenderRegistration {
+  /** Potential consequence. Stroke lanes independently own their reserved gutter. */
+  readonly effect: 'text-metrics' | 'paint' | 'compositing';
+  /** Measured input required by the provider, independently of its output effect. */
+  readonly geometryDependency: 'none' | 'fragments';
   /** The host's immutable registration image. */
   readonly provider: StandoffRenderer;
   /** Acquire a terminal notification. Explicit release ends only this subscription. */
@@ -124,24 +146,40 @@ export class StandoffRenderers {
       throw Error('Invalid or duplicate Standoff renderer');
     let provider: StandoffRenderer;
     if ('run' in offered) {
-      const { fontWeight, fontStyle, verticalAlign } = offered.run;
-      if (
-        (!fontWeight && !fontStyle && !verticalAlign) ||
-        (verticalAlign !== undefined && verticalAlign !== 'super') ||
-        (fontWeight !== undefined && fontWeight !== 'bold') ||
-        (fontStyle !== undefined && fontStyle !== 'italic')
-      )
-        throw Error('Invalid Standoff run style');
-      provider = Object.freeze({ run: Object.freeze({ fontWeight, fontStyle, verticalAlign }) });
+      provider = Object.freeze({ run: validateNativeRunStyle(offered.run) });
+    } else if ('resolveRunStyle' in offered) {
+      const resolve = offered.resolveRunStyle;
+      if (typeof resolve !== 'function') throw Error('Expected a native run resolver');
+      // Every Segment of an immutable header receives the same interpretation.
+      // This installation owns its cache, so withdrawal cannot supply a stale
+      // resolution to a replacement provider. Ephemeral caller images bypass it.
+      const resolutions = new WeakMap<
+        StandoffHeader<string | number>,
+        NativeRunStyle | undefined
+      >();
+      provider = Object.freeze({
+        resolveRunStyle(header: StandoffHeader<string | number>) {
+          const immutable = Object.isFrozen(header);
+          if (immutable && resolutions.has(header)) return resolutions.get(header);
+          const style = resolve(header);
+          const result = style === undefined ? undefined : validateNativeRunStyle(style);
+          if (immutable) resolutions.set(header, result);
+          return result;
+        },
+      });
     } else {
       const render = offered.render;
       if (typeof render !== 'function') throw Error('Expected Standoff render callback');
       const placement = offered.placement ?? 'stroke';
       if (placement !== 'stroke' && placement !== 'none') throw Error('Unknown fragment placement');
-      provider = Object.freeze({ render, placement });
+      const effect = offered.effect ?? 'paint';
+      if (effect !== 'paint' && effect !== 'compositing') throw Error('Invalid drawing effect');
+      provider = Object.freeze({ render, placement, effect });
     }
     const lifetime = new Channel<never>();
-    const entry = Object.freeze({
+    const entry: RenderRegistration = Object.freeze({
+      effect: 'render' in provider ? (provider.effect ?? 'paint') : 'text-metrics',
+      geometryDependency: 'render' in provider ? 'fragments' : 'none',
       provider,
       onWithdraw: (release: () => void) => lifetime.registerListener(() => {}, release),
     });

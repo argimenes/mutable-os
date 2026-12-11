@@ -189,9 +189,19 @@ export function createViews(
   // Within this registry every live or detached mount in a Window shares a clock.
   const environments = options.environments ?? createRenderingEnvironments();
   const renderers = new StandoffRenderers();
+  // Providers finish declaring static drawing assets before mounting a registry.
+  const drawingAssets = new Set<import('./presentation-styles.ts').PresentationStylesheet>();
   const effects = new Map<string, BlockPropertyEffect>();
   let semantics: InstalledVocabulary | undefined;
   const registry = {
+    /** Declare trusted SVG-only CSS for roots subsequently mounted in this registry.
+     * Each root acquires shared environment assets and releases them during disposal. */
+    registerDrawingStylesheet(asset: import('./presentation-styles.ts').PresentationStylesheet) {
+      // Read independent getters once, before checking the exact captured scope.
+      const {id,scope,rules} = asset;
+      if (scope !== 'drawing') throw Error('Expected drawing stylesheet');
+      drawingAssets.add(Object.freeze({id,scope,rules}));
+    },
     /** Register one semantic presentation under its versioned type. The returned
      * operation retires this provider's active drawing and run bindings. */
     registerStandoffRenderer(type: string, provider: StandoffRenderer) {
@@ -690,6 +700,7 @@ export function createViews(
         if (runtime.onClose) {
           cleanups.add(runtime.onClose(dispose));
         }
+        for (const asset of drawingAssets) cleanups.add(environments.acquireStylesheet(surface, asset));
         mount(root, surface, new Set(), cleanups);
       } catch (error) {
         dispose();

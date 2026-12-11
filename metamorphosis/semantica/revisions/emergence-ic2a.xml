@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. An occurrence is one independently mounted presentation. See ../../ontology/glossary.md#term-occurrence. -->
+<revision id="EmergenceIC2A" language="Semantica" version="0.2-experimental" baseline="d17df00fd1396256e074f2862799cff2e4a14f4c">
+  <assertion id="OccurrenceTypography" concerns="concept:PresentationEffect concept:GeometryDependency" bearer="concept:OccurrencePresentation" modality="requirement">
+    <scope>Registered native and measured presentations of one mounted text.</scope>
+    <when>A header or inherited typographic policy changes.</when>
+    <ensures>The projection combines bold and italic, selects the greatest authored size rank (larger scale breaks equal ranks), then applies the superscript adjustment once. Only effective metric or extent damage requires new geometry. Drawn paint consumes geometry independently. Reuse the host frame and local indexed bindings.</ensures>
+  </assertion>
+  <assertion id="ScopedPresentationAssets" concerns="concept:ContextualPolicy" bearer="concept:StylesheetEnvironment concept:OccurrencePresentation" modality="requirement">
+    <scope>Independent readers of the same authored resource.</scope>
+    <when>A reader selects or releases a typographic policy.</when>
+    <ensures>Share installed assets within the environment, retain other consumers, preserve authored declarations, revision, history, dirty state and manual persistence. Explicit personal scaling preserves inherited proportions.</ensures>
+  </assertion>
+  <assertion id="BoundScholarlyConvention" concerns="concept:ScholarlyDateAnnotation concept:ScholarlyConventionBinding" bearer="concept:ScholarlyMediaExtension" modality="requirement">
+    <scope>Versioned lexical interpretation declared on a date Property.</scope>
+    <when>A reader opens the Property under a different Cabinet default or lacks its provider.</when>
+    <ensures>Keep its binding and original lexical payload. Default selection applies at authorship. Missing providers report an unavailable interpretation.</ensures>
+  </assertion>
+  <scenario>Change colour, equal effective size, winning size at fixed extent, inherited font and a losing size. Count resolutions and layout reads in unrelated typing. Exercise directed selection, overlapping superscript, large and small occurrence widths, IME, Undo/Redo and cold Save.</scenario>
+  <scenario>Compare original carrier IDs, values and extents against native admission. Withhold uncertain duplicate visual effects. Compare every inventoried source digest and first refusal.</scenario>
+  <scenario>Mount a shared asset twice and a distinct theme once, release one owner and inspect surviving native styles. Verify local scale and preserved shared content.</scenario>
+  <scenario>Route inspection through Application commands after active-mode refusal. A missing convention must preserve the original binding.</scenario>
+</revision>

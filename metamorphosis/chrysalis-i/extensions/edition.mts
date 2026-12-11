@@ -14,27 +14,56 @@ import type { InstalledVocabulary, Ref } from '../sdk.ts';
 import type { Resource } from '../application/public.mts';
 import { editionCapabilities, type EditionSource } from './edition-context.mts';
 export * from './edition-ports.mts';
+import {
+  createTypographyThemes,
+  mountReadingTypography,
+  type TypographyDefaults,
+} from './reading-typography.mts';
+import { registerVenetianTypography, venetian } from './typography/venetian.mts';
+import { registerContemporaryTypography, contemporary } from './typography/contemporary.mts';
+export {
+  createTypographyThemes,
+  registerVenetianTypography,
+  registerContemporaryTypography,
+  venetian,
+  contemporary,
+};
+const editionThemes = createTypographyThemes();
+registerVenetianTypography(editionThemes);
+registerContemporaryTypography(editionThemes);
 import { navigatorFor } from '@metamorphosis/chrysalis-i1/navigation';
 import { installFoundationViews } from '@metamorphosis/chrysalis-i1/foundation/html';
 import { installLegacyMediaViews } from '@metamorphosis/chrysalis-i1/media/providers';
 import { installScholarlyBlockViews } from '../media/scholarly.mjs';
 import { createInkEmphasis, installEditionInk } from './edition-ink.mjs';
-import { isInspectableScholarlyHeader, openScholarlyInspection } from './edition-scholarly-inspection.mjs';
+import {
+  isInspectableScholarlyHeader,
+  openScholarlyInspection,
+} from './edition-scholarly-inspection.mjs';
 import { entityTypes } from './edition-mentions.mjs';
 /** Readers a publisher can lend to its edition for explicit inspection. The publisher
  * owns catalogue access. Each mounted occurrence owns delivery of its reading results. */
 export interface ScholarlyReaders {
+  /** Optional edition-owned interpretation of a date under its durable scholarly binding. */
+  readDate?: typeof import('../media/tei-date.mjs').readTeiDate;
   /** Optional independent exact-ID lookup for a historical Trait attribution. Called
    * on explicit inspection only. A missing reader leaves authored references usable. */
-  readTrait?: (id: string) => Promise<{
-    /** Stable original Claim ID. */ id: string;
-    /** Catalogue subtype identifying a Trait. */ type: string;
-    /** Original label, when present. */ name?: string | null;
-  } | undefined>;
+  readTrait?: (id: string) => Promise<
+    | {
+        /** Stable original Claim ID. */ id: string;
+        /** Catalogue subtype identifying a Trait. */ type: string;
+        /** Original label, when present. */ name?: string | null;
+      }
+    | undefined
+  >;
 }
 /** Services supplied by the Application that mounts the edition. Flint passes them
  * through to each occurrence without inspecting or resolving any scholarly type. */
 export interface EditionPresentationServices extends ScholarlyReaders {
+  /** Context supplies optional scope defaults and a replaceable personal preference reader. */
+  typography?: TypographyDefaults;
+  /** An independent publisher may supply its own registered typography themes. */
+  themes?: ReturnType<typeof createTypographyThemes>;
   /** Frame scheduling environment shared by all presenters in one host. */
   environment: ReturnType<typeof createRenderingEnvironments>;
 }
@@ -53,6 +82,14 @@ export interface MountedEdition {
   capabilities: ReadonlyMap<string, unknown>;
   /** Release the projection, geometry and all derived capabilities. The caller still owns its lease. */
   close(): void;
+  /** Change the reading policy of this mount only. Undefined selects its contextual fallback. */
+  setTypography(theme?: string, scale?: number): void;
+  /** Change personal magnification while preserving this occurrence’s selected theme. */
+  setReadingScale(scale: number): void;
+  /** Ask whether the focused editable passage can inspect its current scholarly selection. */
+  canInspect(fromInspectionControl?: boolean): boolean;
+  /** Read scholarly information at the current selection through the Application command. */
+  inspectSelection(): boolean;
   /** Last focused text Block for owner-authorised commands. */
   activeTarget(): Ref | undefined;
 }
@@ -70,6 +107,9 @@ export function mountEditionOccurrence(
     presentations = new Map<string, PresentationInspection>(),
     order = new Map<string, number>(),
     pointer = Symbol();
+  // A Block can be placed more than once. Instrument lookup by Block ID cannot
+  // enumerate every mounted geometry owner when this edition changes typography.
+  const typographicOccurrences = new Set<PresentationInspection>();
   let selected: TextSurface | undefined;
   const view: EditionSource = {
     lease,
@@ -101,7 +141,7 @@ export function mountEditionOccurrence(
     const key = [lease.revision, surface.editor.target.id, view.resonance, ...ids].join('/');
     if (key === previousPointer) return;
     previousPointer = key;
-    if (hits.some(hit => isInspectableScholarlyHeader(hit.header)))
+    if (hits.some((hit) => isInspectableScholarlyHeader(hit.header)))
       surface.element.title = 'Inspect scholarly annotation (Alt+click or Alt+Enter)';
     else surface.element.removeAttribute('title');
     if (view.resonance)
@@ -110,6 +150,35 @@ export function mountEditionOccurrence(
           for (const h of lease.semantics.headers(type))
             if (h.value === hit.header.value) ids.push(h.id);
     ink.request(pointer, ids);
+  }
+  /** Query only the addressed scalar gap. The semantic command and pointer gesture
+   * share this operation, and the surface lifetime owns late lookup results. */
+  function inspectAt(surface: TextSurface, gap: number | undefined) {
+    if (gap === undefined || surface.signal.aborted || surface.composing()) return false;
+    const hits = lease.semantics.query(surface.editor.target.id, { kind: 'at', at: gap });
+    return openScholarlyInspection(
+      scroll,
+      hits,
+      surface.signal,
+      context.readTrait,
+      context.readDate,
+    );
+  }
+  function canInspect(fromInspectionControl = false) {
+    if (
+      !selected ||
+      selected.signal.aborted ||
+      selected.composing() ||
+      (!fromInspectionControl && scroll.ownerDocument.activeElement !== selected.element)
+    )
+      return false;
+    const gap = selected.selection()?.head;
+    return (
+      gap !== undefined &&
+      lease.semantics
+        .query(selected.editor.target.id, { kind: 'at', at: gap })
+        .some((hit) => isInspectableScholarlyHeader(hit.header))
+    );
   }
   const views = createViews(
     (graph, root) => navigatorFor(context.registry, graph, root),
@@ -122,6 +191,10 @@ export function mountEditionOccurrence(
     clipboard: navigator.clipboard,
     presentation(inspection, id) {
       presentations.set(id, inspection);
+      typographicOccurrences.add(inspection);
+      inspection.frame.own(() => {
+        typographicOccurrences.delete(inspection);
+      });
     },
     surface(s) {
       surfaces.set(s.editor.target.id, s);
@@ -135,22 +208,10 @@ export function mountEditionOccurrence(
       on('focus', () => {
         selected = s;
       });
-      /** Inspect only the headers at this occurrence's scalar gap. Ordinary character
-       * keys bypass the query, the catalogue and all dialog construction. */
-      function inspectAt(gap: number | undefined) {
-        if (gap === undefined) return false;
-        const hits = lease.semantics.query(s.editor.target.id, { kind: 'at', at: gap });
-        return openScholarlyInspection(scroll, hits, s.signal, context.readTrait);
-      }
       s.element.setAttribute('aria-keyshortcuts', 'Alt+Enter');
-      s.element.addEventListener('keydown', e => {
-        if (e.altKey && e.key === 'Enter' && !e.isComposing && inspectAt(s.selection()?.head)) {
-          e.preventDefault();
-          e.stopImmediatePropagation();
-        }
-      }, {capture: true, signal: s.signal});
-      on('click', e => {
-        if (e.altKey) inspectAt(s.hit(e.clientX, e.clientY));
+      on('click', (e) => {
+        if (e.altKey && !e.defaultPrevented && !s.composing())
+          inspectAt(s, s.hit(e.clientX, e.clientY));
       });
       on('pointermove', (e) => {
         if (e.pointerType !== 'touch') explore(s, s.hit(e.clientX, e.clientY));
@@ -185,7 +246,23 @@ export function mountEditionOccurrence(
   installLegacyMediaViews(views, ink);
   installScholarlyBlockViews(views, context.registry);
   installEditionInk(views, ink);
-  const release = views.mount(lease, lease.root, scroll);
+  const typography = mountReadingTypography(
+    scroll,
+    context.environment,
+    context.themes ?? editionThemes,
+    context.typography ?? {},
+    () => {
+      for (const inspection of typographicOccurrences) inspection.invalidateLayout();
+    },
+  );
+  let release: () => void;
+  try {
+    release = views.mount(lease, lease.root, scroll);
+  } catch (error) {
+    lifetime.abort();
+    typography.close();
+    throw error;
+  }
   // The foundation mounts children in reconciliation order. Instruments read the
   // edition in DOM order. Sorting node positions once at mount performs no layout.
   const ordered = [...surfaces].sort(([, a], [, b]) =>
@@ -207,9 +284,14 @@ export function mountEditionOccurrence(
     lifetime.abort();
     stop();
     release();
+    typography.close();
   }
   return {
     capabilities: editionCapabilities(view),
+    setTypography: typography.select,
+    setReadingScale: typography.setScale,
+    canInspect,
+    inspectSelection: () => !!selected && inspectAt(selected, selected.selection()?.head),
     activeTarget: () => selected?.editor.target,
     close: closeOccurrence,
   };

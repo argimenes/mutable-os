@@ -5,7 +5,7 @@ status: authoritative-roadmap
 ---
 # J · Chrysalis development roadmap
 
-**Current Emergence gate.** The architect accepted I-B Final at `befe910e` and authorised I-C1, TEI dates and Trait references. I-C2 is a typography investigation. I-C3 and subsequent construction await review. [Decision](../../decisions/register.md) · [I-C1 delivery](../../verification/emergence-ic1/report.md)
+**Current Emergence gate.** The architect accepted I-C1 at `d17df00fd1396256e074f2862799cff2e4a14f4c` within its documented qualification. I-C2A admits value-dependent native presentation and relative typography. The following review gates are I-C2B (thematic architecture), Identification I (local Actors and Profiles), I-C3 (scholarly compatibility and meta-relation references), and Identification II (contribution provenance and AI participation). [Decision](../../decisions/register.md) · [I-C2A obligations](../../semantica/revisions/emergence-ic2a.xml)
 
 **11 December 2026 · Prior submission.** I-B Final was submitted for review of committed outcomes, observation lifetime, Save acknowledgement and explicit Application closure. I-C awaits architectural acceptance. Its proposal and cost ledger precede any construction. I-D follows with genuine human reading, research and authoring. Persistent Knowledge services, SQLite and DAL belong to subsequent development. [Final submission](../../verification/emergence-ib-final/report.md) · [I-C proposal](../../verification/emergence-ib-final/emergence-ic.md)
 

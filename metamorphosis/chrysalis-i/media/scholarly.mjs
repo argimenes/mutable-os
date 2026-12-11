@@ -16,7 +16,16 @@ export const blockMeanings = {
   'block/font/size': 'mutable/text-size@1',
   'style/italics': 'mutable/block-italics@1',
 };
+const exportedSizeCarrier = 'mutable/exported-size-carrier@1';
+/** Read a positive decimal multiplier of inherited type from the carried em spelling.
+ * A null or unfamiliar unit has no numeric interpretation. */
+export function relativeSizeScale(value) {
+  if (typeof value !== 'string' || !/^\d+(?:\.\d+)?em$/.test(value)) return;
+  const scale = Number(value.slice(0, -2));
+  return Number.isFinite(scale) && scale > 0 ? scale : undefined;
+}
 const validators = {
+  [exportedSizeCarrier]: (v) => relativeSizeScale(v) !== undefined,
   'mutable/block-alignment@1': (v) =>
     ['left', 'right', 'center', 'justify', 'start', 'end'].includes(v),
   'mutable/text-size@1': (v) => typeof v === 'string' && /^\d+(?:\.\d+)?(?:em|px|%)$/.test(v),
@@ -27,9 +36,9 @@ const validators = {
 };
 /** Convert in authored array order; retain missing values and editorial metadata in
  * provenance. Unknown shapes and unsupported units keep the source protected. */
-export function mapScholarlyBlockProperties(block) {
+export function mapScholarlyBlockProperties(block, text) {
   return (block.properties.blockProperties ?? []).map((p) => {
-    const type = blockMeanings[p.type];
+    let type = blockMeanings[p.type];
     if (
       !type ||
       p.isDeleted ||
@@ -43,6 +52,32 @@ export function mapScholarlyBlockProperties(block) {
     if (p.type === 'alignment/justify') value = 'justify';
     if (p.type === 'style/italics') value = true;
     if (!validators[type](value)) throw Error('Unqualified Block Property value ' + p.type);
+    if (p.type === 'block/font/size') {
+      const ranges = (block.properties.standoffProperties ?? []).filter(
+        (mark) => mark.type === p.type,
+      );
+      if (ranges.length) {
+        const [mark] = ranges;
+        const length = [...text].length;
+        // ToExportDto also emitted a Block descriptor for a whole-line range.
+        // Resaved exports can give these carriers independent IDs and append a CR.
+        const originalMirror = mark.id === p.id && mark.end === length - 1;
+        const resavedLine = mark.id !== p.id && text.endsWith('\r') && mark.end === length - 2;
+        const blockSizes = block.properties.blockProperties.filter((item) => item.type === p.type);
+        if (
+          ranges.length !== 1 ||
+          blockSizes.length !== 1 ||
+          mark.start !== 0 ||
+          !(originalMirror || resavedLine) ||
+          mark.value !== value ||
+          relativeSizeScale(value) === undefined ||
+          JSON.stringify(p.metadata) !== JSON.stringify(mark.metadata)
+        )
+          throw Error('Unresolved Block and Standoff size relationship');
+        type = exportedSizeCarrier;
+        return { id: p.id, type, value, meta: { source: p, rangeCarrier: mark.id } };
+      }
+    }
     return { id: p.id, type, value, meta: { source: p } };
   });
 }
@@ -55,14 +90,14 @@ export function installScholarlyBlocks(registry) {
       appliesTo: ['standoff.text'],
       inherit: false,
       validateValue,
-      invalidates: ['style', 'geometry', 'overlay'],
+      invalidates: key === exportedSizeCarrier ? [] : ['style', 'geometry', 'overlay'],
     })),
   });
 }
 /** Apply to this mounted text only, undoing the effect on withdrawal. Page and line
  * numbers identify the edition; they are labels, not automatic page breaks. */
 export function installScholarlyBlockViews(views, registry) {
-  for (const key of Object.keys(validators))
+  for (const key of Object.keys(validators).filter((key) => key !== exportedSizeCarrier))
     views.registerBlockEffect(registry, key, ({ content }, { value }) => {
       const style = {
         'mutable/block-alignment@1': 'text-align',

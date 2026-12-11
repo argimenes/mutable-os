@@ -8,6 +8,10 @@
  * [Occurrence](../../ontology/glossary.md#term-occurrence) — one independently mounted text presentation.
  */
 export interface RunStyle {
+  /** Unitless multiplier of the inherited native size, before superscript adjustment. */
+  readonly fontScale?: number;
+  /** Authored Property rank, used only to resolve competing size declarations. */
+  readonly order?: number;
   /** Add bold weight to the covered run. */
   readonly fontWeight?: 'bold';
   /** Add italic face to the covered run. */

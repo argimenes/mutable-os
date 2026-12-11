@@ -333,6 +333,7 @@ export function createFlintTabs(
     selectStoredBinding,
     finishAdoption,
     currentFile: () => current().file,
+    currentEdition: () => active?.view,
     currentTarget: () => current().view.activeTarget(),
     hasSelection: () => !!active,
     closeSelected: () => closeTab(active),
