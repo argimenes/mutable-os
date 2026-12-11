@@ -5,9 +5,9 @@
  * [Knowledge](../../ontology/glossary.md#concept-entity) — canonical records addressed by a Cabinet and family.
  * [Continuous Cabinet activation](../../ontology/glossary.md#concept-continuous-cabinet-activation) — one selectable root interval.
  */
-import { createCabinetKnowledgeAccess } from './persistent-knowledge.mjs';
+import { createCabinetKnowledgeAccess, knowledgeReferenceBatchLimit } from './persistent-knowledge.mjs';
 import { isCabinetKnowledgeTarget } from '@metamorphosis/chrysalis-i1/knowledge/identity';
-import { createSharedKnowledgeReads } from './shared-knowledge-reads.mjs';
+import { createSharedEntityReferences, createSharedKnowledgeReads } from './shared-knowledge-reads.mjs';
 
 export const graphGatewayKey = 'mutable/graph-gateway@1';
 export const graphRead = 'mutable/knowledge-reader@1';
@@ -34,14 +34,16 @@ export function createGraphGateway(transport, current, participationFrom, allowM
       // one Cabinet activation. No isolated request can revoke a peer's ticket.
       const cohorts = new WeakMap();
 
-      function joinReadCohort(activation, role, scope) {
+      function joinReadCohort(activation, interval, role, scope) {
         let roles = cohorts.get(activation.signal);
         if (!roles) cohorts.set(activation.signal, roles = new Map());
         let cohort = roles.get(role);
         if (!cohort) {
           const controller = new AbortController();
           const owner = AbortSignal.any([lifetime, activation.signal, controller.signal]);
-          const port = acquire(owner, role);
+          const referenceBatches = createSharedEntityReferences(shared,
+            { root: activation.root, interval, role }, knowledgeReferenceBatchLimit);
+          const port = acquire(owner, role, referenceBatches);
           cohort = { controller, reader: port.reader ?? port, borrowers: 0 };
           roles.set(role, cohort);
         }
@@ -84,6 +86,7 @@ export function createGraphGateway(transport, current, participationFrom, allowM
         }
         const reader = direct.reader ?? direct;
         let sharedReader;
+        const cohortReader = () => sharedReader ??= joinReadCohort(activation, interval, role, scope);
         const exactTarget = (target, family) => typeof target === 'string' ? target :
           isCabinetKnowledgeTarget(target, family) ? [target.cabinet, target.family, target.id] : null;
         const affectedIds = targets => new Set(targets.map(target =>
@@ -94,7 +97,7 @@ export function createGraphGateway(transport, current, participationFrom, allowM
           const interest = request ? AbortSignal.any([scope, request]) : scope;
           const key = JSON.stringify([activation.root, interval, role, method, family, keyArgs]);
           interest.throwIfAborted();
-          sharedReader ??= joinReadCohort(activation, role, scope);
+          const sharedReader = cohortReader();
           // Claim and Relationship inspection embeds Entity endpoint names and
           // revisions. Until those endpoint IDs are known, an Entity commit
           // invalidates outstanding composite inspections in this Cabinet.
@@ -115,11 +118,11 @@ export function createGraphGateway(transport, current, participationFrom, allowM
             }, request);
           },
           async resolveReferences(targets, request) {
-            const keys = [...targets].map(target => typeof target === 'string' ? target : structuredClone(target));
-            return readShared({
-              method: 'resolveReferences', family: 'entities', ids: affectedIds(keys),
-              args: worker => [keys, worker], keyArgs: keys.map(target => exactTarget(target, 'entities')),
-            }, request);
+            const interest = request ? AbortSignal.any([scope, request]) : scope;
+            interest.throwIfAborted();
+            const records = await cohortReader().resolveReferences(targets, interest);
+            interest.throwIfAborted();
+            return records;
           },
           async inspect(family, target, request, source) {
             const key = typeof target === 'string' ? target : structuredClone(target);

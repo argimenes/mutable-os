@@ -9,6 +9,9 @@
 import { isCabinetKnowledgeTarget, isLocalEntityGuid, qualifyEntityReference } from '@metamorphosis/chrysalis-i1/knowledge/identity';
 import { createKnowledgeObservation } from './knowledge-observation.mjs';
 
+/** Maximum distinct Entity identities admitted by one physical reference query. */
+export const knowledgeReferenceBatchLimit = 100;
+
 /** Compose authenticated Application acquisitions with the Cabinet and current
  * participation sources. Only Entity mutation captures participation. */
 export function createCabinetKnowledgeAccess(
@@ -35,7 +38,7 @@ export function createCabinetKnowledgeAccess(
    * host-owned headless lifetime. The ticket is acquired lazily and released
    * on retirement even if acquisition has yet to acknowledge. */
   /* <site id="persistence.acquire-knowledge" contributes="assertion:CabinetKnowledgeActivation assertion:PersistentKnowledgeObservation assertion:PersistentKnowledgeExtensionEconomy"/> */
-  return function acquireKnowledge(lifetime, role) {
+  return function acquireKnowledge(lifetime, role, shareEntityReferences) {
     /* <site id="persistence.pin-knowledge-interval" contributes="assertion:ContinuousKnowledgeCapabilityEligibility"/> */
     const activation = current();
     const owner = AbortSignal.any([lifetime, transport.signal, ...(activation ? [activation.signal] : [])]);
@@ -74,6 +77,19 @@ export function createCabinetKnowledgeAccess(
       if (acquisition) void acquisition.then(release, () => {});
     }, { once: true });
 
+    /** Retrieve local Entity records through the one admitted ticket. Callers
+     * preserve their own request order and distinguish foreign or unknown targets. */
+    async function retrieveEntityReferences(cabinet, ids, signal) {
+      const records = new Map();
+      for (let offset = 0; offset < ids.length; offset += knowledgeReferenceBatchLimit) {
+        const rows = await invoke('knowledge-references', {
+          cabinet, ids: ids.slice(offset, offset + knowledgeReferenceBatchLimit),
+        }, signal);
+        for (const row of rows) records.set(row.id, row);
+      }
+      return records;
+    }
+
     const families = Object.freeze(['entities', 'claims', 'relationships']);
     /* <site id="knowledge.discover-capabilities" contributes="assertion:DiscoverableKnowledgeCapabilities"/> */
     const reader = {
@@ -108,11 +124,10 @@ export function createCabinetKnowledgeAccess(
         const { cabinet } = needsCabinet ? await acquireTicket(signal) : {};
         const qualified = requested.map(target => qualifyEntityReference(target, cabinet));
         const ids = [...new Set(qualified.filter(target => target && target.cabinet === cabinet).map(target => target.id))];
-        const records = new Map();
-        for (let offset = 0; offset < ids.length; offset += 100) {
-          const rows = await invoke('knowledge-references', { cabinet, ids: ids.slice(offset, offset + 100) }, signal);
-          for (const row of rows) records.set(row.id, row);
-        }
+        const retrieve = (keys, scope) => retrieveEntityReferences(cabinet, keys, scope);
+        const records = ids.length && shareEntityReferences
+          ? await shareEntityReferences(ids, signal ?? owner, retrieve)
+          : await retrieve(ids, signal);
         return qualified.map(target => {
           if (!target) return { status: 'unqualified' };
           if (target.cabinet !== cabinet) return { status: 'unavailable' };

@@ -59,7 +59,7 @@ SDK contracts are described by the Application and domain entry points. Producti
 | Structure | Identity and maintenance | Breakpoint and cost boundary |
 |---|---|---|
 | Service catalogue and boot pass | The host owns declarations by stable key, a unique provider per key and an exact running generation. One cancellable boot pass admits dependencies. | Inspect dependency admission and factory installation. Lifecycle scans occur on boot and shutdown. |
-| Graph work and ticket cohorts | A worker key contains root, activation generation, role, method, family and exact query. A separate cohort shares a lazy ticket while eligible borrowers exist. Each interest can withdraw. | Inspect scope revalidation, committed notice admission and worker settlement. Claims and Relationships embed Entity endpoints, so Entity commits invalidate outstanding composite inspections. Shared work remains in flight only. |
+| Graph work and ticket cohorts | A worker key contains root, activation generation, role, operation, record family and exact identity or query. Entity-reference calls share work by qualified local identity in bounded batches. Separate cohorts share lazy tickets while eligible borrowers exist. Each interest can withdraw. | Inspect scope revalidation, committed notice admission and worker settlement. Claims and Relationships embed Entity endpoints, so Entity commits invalidate outstanding composite inspections. Shared work remains in flight only. |
 | Edition membership | An edition indexes semantic keys to Property and Segment handles. A Text Block delta subscription serves its live surface peers. First demand installs the projection and last demand releases it. | Inspect one-time Cabinet rekey and changed headers or Segments. Hover queries the local text position and the applicable groups. An explicit summary can scan once when the projection is inactive. Text rebases do no inventory reads. |
 | Agent evidence | Choice indexes are local to an execution and refer to detached candidate records. Provider code gets labels and indexes with at most three searches of eight records each. | Inspect execution admission and proposal validation, then the captured source recheck and semantic mutation. The accepted extent is a half-open interval in Block-local Unicode scalar gaps. |
 
@@ -69,7 +69,7 @@ Scenario coverage is recorded by exact tested revision in the Semantica evidence
 
 ## Scope remaining
 
-Operational variability beyond the current resident registration profile, partial-overlap batch pooling, completed-result retention and unobserved external changes require separate design and evidence if introduced. The mention projection qualifies mounted Ink surfaces and their peers.
+Operational variability beyond the current resident registration profile, completed-result retention and unobserved external changes require separate design and evidence if introduced. The mention projection qualifies mounted Ink surfaces and their peers.
 
 The local agent proposes a single Entity reference from a deterministic exact-label match in the selected unannotated passage. Generic annotation schemas, out-of-process confinement and externally authorised transmission remain planned. The trial keeps origin and approval information in the review session. Durable contribution provenance belongs to Identification II. Claim, Trait and Relationship authorship belongs to Persistence II-B.
 

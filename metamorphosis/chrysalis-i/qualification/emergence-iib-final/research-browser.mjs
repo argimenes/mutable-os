@@ -302,6 +302,16 @@ try {
   await page.keyboard.press('End');
   await page.keyboard.insertText(' Florence witness');
   const beforeProposal = await saveDraft(agentFile);
+  const profiles = page.locator('#local-profile');
+  const activeProfile = profiles.getByLabel('Active Profile');
+  await profiles.locator('summary').click();
+  await profiles.getByLabel('New Profile name').fill('Agent witness');
+  await profiles.getByLabel('Declared Actor name').fill('Human Reviewer');
+  await profiles.getByRole('button', { name:'Create Profile' }).click();
+  await activeProfile.getByRole('option', { name:'Agent witness · Human Reviewer' }).waitFor({state:'attached'});
+  await activeProfile.selectOption({ label:'Agent witness · Human Reviewer' });
+  await profiles.locator('small').filter({hasText:/Locally declared Actor · Human Reviewer/}).waitFor();
+  await profiles.locator('summary').click();
   const agent = panel('Research Agent');
   const dirty = () => panel('Flint').locator('.tabbar .current').filter({hasText:'•'});
   async function proposeFlorence() {
@@ -340,7 +350,7 @@ try {
     button.click();
     button.click();
   });
-  await agent.getByText(/Reference added. Approved by the local reviewer/).waitFor();
+  await agent.getByText(/Reference added. Approved by Human Reviewer/).waitFor();
   await dirty().waitFor();
   assert.deepEqual(JSON.parse(await fs.readFile(agentFile,'utf8')),beforeProposal);
   await agent.getByRole('button',{name:'Close Research Agent',exact:true}).click();
@@ -356,7 +366,8 @@ try {
   await flow().waitFor();
   await launch('LER');
   await count('Florence witness',3);
-  evidence.agent = { origin:'local exact-label provider', rejectedWithoutDirtyingOrUndoEntry:true,
+  evidence.agent = { origin:'local exact-label provider', approver:'Human Reviewer',
+    rejectedWithoutDirtyingOrUndoEntry:true,
     staleRefused:true, undoRedo:true, persistedOnlyAfterSave:true, acceptedOnce:true, reopened:true };
   await stop();
 

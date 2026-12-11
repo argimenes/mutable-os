@@ -10,6 +10,7 @@ import { createApplicationHost } from '@metamorphosis/chrysalis-i1/desktop';
 import { createResourceService } from '@metamorphosis/chrysalis-i1/desktop/resources';
 import { memoryStorage, newDocument } from '@metamorphosis/chrysalis-i1/application';
 import { mediaServices } from '@metamorphosis/chrysalis-i1/media';
+import { cabinetKnowledgeTarget } from '@metamorphosis/chrysalis-i1/knowledge/identity';
 import { createGraphGateway, graphRead, graphReconcile, graphWrite } from '../../mutable/graph-gateway.mjs';
 import { createDocumentGateway, requireDocumentGateway } from '../../mutable/document-gateway.mts';
 
@@ -45,7 +46,7 @@ function createGraphFixture(host) {
         return Promise.resolve({ cabinet, ticket: tickets, noticeSequence: 0 });
       }
       if (op === 'knowledge-release') return Promise.resolve();
-      assert.ok(['knowledge-resolve','knowledge-inspect'].includes(op));
+      assert.ok(['knowledge-resolve','knowledge-inspect','knowledge-references'].includes(op));
       return new Promise(resolve => pending.push({
         signal, body, role: roles.get(body.ticket),
         finish: name => resolve(body.ids?.map(id => ({ id, name })) ?? { status: 'resolved', record: { name } }),
@@ -56,6 +57,7 @@ function createGraphFixture(host) {
     (grant, role) => host.authenticate(grant)?.definition === 'independent/viewer@1' && role === 'reconciler'));
   return {
     pending,
+    cabinet,
     withdraw,
     get tickets() { return tickets; },
     publish(event) { for (const receive of observers) receive({ root: 'root', sequence: 1, ...event }); },
@@ -102,6 +104,41 @@ test('equal read requests share one backend call and cancel independently', asyn
   await graph.withdraw();
   await assert.rejects(readerTwo.resolve(['two']), reason => reason === 'withdraw');
   assert.equal(right.service(graphRead), undefined);
+  await host.shutdown();
+});
+
+test('overlapping qualified Entity requests share eligible identities in bounded batches', async () => {
+  const host = createApplicationHost();
+  const graph = createGraphFixture(host);
+  const createConsumer = registerConsumer(host);
+  await host.startServices();
+  const first = await createConsumer();
+  const second = await createConsumer();
+  const a = first.service(graphRead);
+  const b = second.service(graphRead);
+  const ids = Array.from({ length: 103 }, (_, n) => '00000000-0000-4000-8000-' + String(n + 1).padStart(12, '0'));
+  const targets = ids.map(id => cabinetKnowledgeTarget(graph.cabinet, 'entities', id));
+
+  const large = a.resolveReferences(targets.slice(0, 101));
+  await nextTurn();
+  const overlap = b.resolveReferences([targets[100], ids[99], targets[101]]);
+  await nextTurn();
+  assert.deepEqual(graph.pending.map(call => call.body.ids.length), [100, 1, 1]);
+  assert.deepEqual(graph.pending.flatMap(call => call.body.ids), ids.slice(0, 102));
+  for (const call of graph.pending) call.finish('canonical');
+  assert.deepEqual((await large).map(hit => hit.record.id), ids.slice(0, 101));
+  assert.deepEqual((await overlap).map(hit => hit.record.id), [ids[100], ids[99], ids[101]]);
+
+  const retiring = a.resolveReferences([targets[99], targets[100]]);
+  const surviving = b.resolveReferences([targets[100], targets[102]]);
+  await nextTurn();
+  const batch = graph.pending[3];
+  assert.deepEqual(batch.body.ids, [ids[99], ids[100], ids[102]]);
+  await first.close();
+  await assert.rejects(retiring, reason => reason === 'close');
+  assert.equal(batch.signal.aborted, false);
+  batch.finish('shared');
+  assert.deepEqual((await surviving).map(hit => hit.record.id), [ids[100], ids[102]]);
   await host.shutdown();
 });
 

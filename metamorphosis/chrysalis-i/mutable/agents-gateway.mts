@@ -88,9 +88,9 @@ export function createAgentsGateway(
         consumer.throwIfAborted();
         const provider = catalogue.get(id);
         if (!provider) throw Error('Unknown agent provider');
-        const text = passage.text.trim();
+        const text = passage.text;
         const existingEntityReferences = passage.existingEntityReferences;
-        if (!text || [...text].length > 600 || !Number.isInteger(existingEntityReferences) || existingEntityReferences < 0)
+        if (typeof text !== 'string' || !text.trim() || [...text].length > 600 || !Number.isInteger(existingEntityReferences) || existingEntityReferences < 0)
           throw Error('Offer a single selection of up to 600 characters.');
         active?.abort();
         const run = new AbortController();

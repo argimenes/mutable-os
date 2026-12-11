@@ -59,3 +59,63 @@ export function createSharedKnowledgeReads(lifetime) {
   lifetime.addEventListener('abort', () => invalidate(() => true, lifetime.reason), { once: true });
   return { read, invalidate };
 }
+
+/** Share local Entity reference records by identity inside one eligible role
+ * cohort. This queue gathers new identities in the current microtask turn.
+ * Further requests can join any in-flight identity after its batch has started. */
+export function createSharedEntityReferences(shared, cohort, batchLimit) {
+  // Queue entries represent individual Entity retrievals, never whole requests.
+  let readyToRead = [];
+
+  /** Read one physical batch while any of its eligible identity workers remain.
+   * Its controller is independent of each worker's cancellation. */
+  async function readReferenceBatch(entries) {
+    const controller = new AbortController();
+    const active = entries.filter(entry => !entry.signal.aborted);
+    for (const entry of entries)
+      if (entry.signal.aborted) entry.reject(entry.signal.reason);
+    if (!active.length) return;
+
+    let remaining = active.length;
+    const withdraw = () => { if (--remaining === 0) controller.abort(); };
+    for (const { signal } of active) signal.addEventListener('abort', withdraw, { once: true });
+    try {
+      // Every entry in this queue has the same owning transport reader.
+      const records = await active[0].retrieve(active.map(entry => entry.id), controller.signal);
+      for (const entry of active) {
+        if (entry.signal.aborted) entry.reject(entry.signal.reason);
+        else entry.resolve(records.get(entry.id));
+      }
+    } catch (error) {
+      for (const entry of active) entry.reject(error);
+    } finally {
+      for (const { signal } of active) signal.removeEventListener('abort', withdraw);
+    }
+  }
+
+  function dispatchReferenceBatches() {
+    const queue = readyToRead;
+    readyToRead = [];
+    for (let first = 0; first < queue.length; first += batchLimit)
+      void readReferenceBatch(queue.slice(first, first + batchLimit));
+  }
+
+  /* <site id="service.share-overlapping-entity-identities" contributes="assertion:GatewayKnowledgeReadCoalescence"/> */
+  return async function joinReferenceRead(ids, scope, retrieve) {
+    const request = new AbortController();
+    const interest = AbortSignal.any([scope, request.signal]);
+    try {
+      const records = await Promise.all(ids.map(id => {
+        const descriptor = { root: cohort.root, family: 'entities', ids: new Set([id.toLowerCase()]) };
+        const key = JSON.stringify([cohort.root, cohort.interval, cohort.role, 'entity-reference', id]);
+        return shared.read(key, interest, descriptor, signal => new Promise((resolve, reject) => {
+          if (!readyToRead.length) queueMicrotask(dispatchReferenceBatches);
+          readyToRead.push({ id, signal, retrieve, resolve, reject });
+        }));
+      }));
+      return new Map(ids.map((id, index) => [id, records[index]]));
+    } finally {
+      request.abort();
+    }
+  };
+}
