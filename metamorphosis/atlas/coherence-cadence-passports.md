@@ -186,6 +186,17 @@ Begin debugging at the blurred Text surface's retained selection for focus trans
 
 Service admission runs on startup and borrowing. LER highlight delivery sends IDs for the focused or hovered row through its existing scoped port. Ordinary typing takes neither path. [III-A.1 qualification and work bounds](../verification/emergence-iii-a1/report.md)
 
+## III-B · Graph delivery, Adoption and edition demand
+
+| Owner | Coherence boundary and inspection |
+|---|---|
+| Graph Gateway | Physical settlement produces a candidate result. Keep its in-flight record until the final ordinary delivery or withdrawal. Inspect the root, family and optional identity predicate when a notice arrives. A pending search page depends on its family because membership and ordering can change. An exact lookup keeps selective invalidation. The detached response is outside the pending registry once admitted to delivery. |
+| Native Document resolver | The pending negotiation holds a pin until a lease is constructed. Inspect the existing post-load signal check before the pin becomes a client. An aborted waiter releases only its own pin. A live client remains governed by its Application and resource authority after Gateway replacement. |
+| Adoption installer | The pending operation pins the source lease, selected Cabinet and request. Inspect the authoritative check immediately before exclusive installation. Prior refusal reconciles private stage ownership and releases any asset links made by this operation. After installation the journal verifies the authoritative binding independently of ordinary reply delivery. |
+| Edition mention projection | Demand admission runs after any synchronous publication caused by establishing Cabinet identity. Inspect the second lifetime check before enrolling the observer. Final demand drops the index and subscriptions. A fresh demand reconstructs membership from actual authored Properties. Ongoing typing examines affected headers and excludes pure offset rebases from membership work. |
+
+[III-B qualification](../verification/emergence-iii-b/report.md)
+
 ## Glossary
 
 - [Nexus](../ontology/glossary.md#term-nexus) — An operation whose simplicity, correctness or cost disproportionately affects surrounding code.
