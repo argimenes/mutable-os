@@ -1,0 +1,38 @@
+{
+  "condivi_life-of-michelangelo": {
+    "distinctLexical": 9,
+    "exactGuid": 30,
+    "files": 5,
+    "provenanceActive": 30,
+    "references": 30,
+    "verifiedFiles": 5
+  },
+  "luca-landucci_diary": {
+    "distinctLexical": 5307,
+    "exactGuid": 19064,
+    "files": 2026,
+    "missing": 1,
+    "nonLexical": 54,
+    "provenanceActive": 19064,
+    "references": 19119,
+    "verifiedFiles": 2026
+  },
+  "michelangelo-letters": {
+    "distinctLexical": 859,
+    "equalWithoutProvenance": 3,
+    "exactGuid": 10370,
+    "files": 236,
+    "provenanceActive": 10204,
+    "references": 10370,
+    "unqualified": 163,
+    "verifiedFiles": 234
+  },
+  "romain-rolland_michelangelo": {
+    "distinctLexical": 31,
+    "exactGuid": 94,
+    "files": 1,
+    "provenanceActive": 94,
+    "references": 94,
+    "verifiedFiles": 1
+  }
+}

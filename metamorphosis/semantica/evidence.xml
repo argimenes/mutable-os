@@ -746,4 +746,67 @@
     <observed>The mixed Cabinet edit was refused and the remount retried an identical request.</observed>
     <limitations>Independent provider doubles.</limitations>
   </record>
+  <record id="EmergenceIIBBaseline" revision="c74761dc32243c6b83a7ee78e3305cc3c3b821df" kind="reported-execution" producer="Emergence II-B qualification" locator="../verification/emergence-iib/evidence/baseline.txt" result="conflict">
+    <contradicts ref="scenario:LER.BoundedMembership" />
+    <contradicts ref="scenario:Semantica.SQLMeaningChange" />
+    <contradicts ref="scenario:Reconciliation.StaleConfirmation" />
+    <procedure>Run the dense browser, locator and Cabinet commissioning controls before the relevant translations.</procedure>
+    <expected>Membership touches affected groups, SQL locations are registered and the Cabinet has a stale-checked confirmation entry.</expected>
+    <observed>The browser recreated 118 unrelated rows, SQL sites were absent and the Cabinet did not expose the new entry.</observed>
+    <limitations>The later scenario declarations explicitly bind these observations from the prior revision.</limitations>
+  </record>
+  <record id="EmergenceIIBCompleteRecovery" revision="51516de3cae25afc8177679dbc6dabdd563e83cb" kind="reported-execution" producer="Emergence II-B qualification" locator="../verification/emergence-iib/evidence/admission.json" result="pass">
+    <supports ref="scenario:KnowledgeCopy.IncompleteSnapshot" />
+    <procedure>Stage both original database files and WALs under writer quiescence and use paired backup and restore. Challenge recovery with a missing audit and a main-file-only current variant.</procedure>
+    <expected>A qualified complete recovery retains original Knowledge identity, record and audit state, including pending receipts.</expected>
+    <observed>Ordered rows matched, integrity and foreign key checks passed, original hashes remained equal and incomplete variants were refused.</observed>
+    <limitations>Resource index status was intentionally made stale. The complete pair is database-only. The adverse checks are in focused.tap.</limitations>
+  </record>
+  <record id="EmergenceIIBHistoricalBrowser" revision="51516de3cae25afc8177679dbc6dabdd563e83cb" kind="reported-execution" producer="Emergence II-B qualification" locator="../verification/emergence-iib/evidence/research.json" result="pass">
+    <supports ref="scenario:HistoricalReference.VerifiedSource" />
+    <procedure>Launch production Mutable with the complete working pair and open genuine Michelangelo and Landucci portable Documents through Flint.</procedure>
+    <expected>Resolve an evidenced reference from each corpus and keep original bytes intact.</expected>
+    <observed>Chrome named Florence in both Documents through LER and exposed verified import evidence. The byte images remained equal.</observed>
+    <limitations>These two browser readings sample the verified corpora. Media admission remains subject to the ordinary portable reader.</limitations>
+  </record>
+  <record id="EmergenceIIBReconciliationBrowser" revision="51516de3cae25afc8177679dbc6dabdd563e83cb" kind="reported-execution" producer="Emergence II-B qualification" locator="../verification/emergence-iib/evidence/reconciliation.json" result="pass">
+    <supports ref="scenario:HistoricalReference.EqualGuidWrongSource" />
+    <supports ref="scenario:Reconciliation.CandidateWithoutCommit" />
+    <supports ref="scenario:Reconciliation.StaleConfirmation" />
+    <supports ref="scenario:Reconciliation.EquivalentRetry" />
+    <procedure>Use real LER and Scry with an equal lexical GUID in an unqualified Cabinet. Present and dismiss, change source bytes and lose the first acknowledgement of a later commit.</procedure>
+    <expected>Candidate choice has no effect on persistence. Reject changed sources and recover one equivalent original receipt.</expected>
+    <observed>The guidance remained unqualified, changed generations were refused and the exact retry recovered one attributed association. Reopened LER read its provenance.</observed>
+    <limitations>The browser uses one declared local Actor. The direct authority witness also covers prior Actor recovery across a participation change.</limitations>
+  </record>
+  <record id="EmergenceIIBAuthorityAndLocality" revision="51516de3cae25afc8177679dbc6dabdd563e83cb" kind="reported-execution" producer="Emergence II-B qualification" locator="../verification/emergence-iib/evidence/focused.tap" result="pass">
+    <supports ref="scenario:Reconciliation.StaleConfirmation" />
+    <supports ref="scenario:Reconciliation.EquivalentRetry" />
+    <supports ref="scenario:KnowledgeAvailability.AcquisitionLifecycle" />
+    <supports ref="scenario:LER.BoundedMembership" />
+    <procedure>Exercise the Cabinet protocol and canonical authority directly, with an independent LER mention provider and an instrumented Entity reader.</procedure>
+    <expected>Grants retire independently of input and identity, blocked proposals leave no association and work follows addressed rows.</expected>
+    <observed>The prior receipt retained its Actor. Provider states remained distinct. Same-Block excerpts reused their registration and an unrelated Entity population did not increase lookup work.</observed>
+    <limitations>Protocol tests use disposable Cabinets and a JSDOM provider. Chrome authoring and render counts are registered separately.</limitations>
+  </record>
+  <record id="EmergenceIIBDenseBrowser" revision="51516de3cae25afc8177679dbc6dabdd563e83cb" kind="reported-execution" producer="Emergence II-B qualification" locator="../verification/emergence-iib/evidence/ler-512.json" result="pass">
+    <supports ref="scenario:LER.BoundedMembership" />
+    <supports ref="scenario:LER.LinkAfterFocusTransfer" />
+    <supports ref="scenario:SemanticBrush.RepeatedConfirmations" />
+    <supports ref="scenario:SemanticBrush.ChangedSelectionWhilePending" />
+    <supports ref="scenario:SemanticBrush.RetiredSource" />
+    <supports ref="scenario:LER.QualifiedCardexNavigation" />
+    <supports ref="scenario:Scry.ChangedTermExpansion" />
+    <procedure>Repeat real Link and Brush, Undo/Redo, ordinary typing and cold reopen at 64 and 512 unrelated qualified targets.</procedure>
+    <expected>Authoring re-resolves the affected target only. Unrelated rows retain identity and typing makes no LER requests or row changes.</expected>
+    <observed>Four one-ID checks at both qualified populations, zero unrelated row recreations, and zero typing requests or row mutations.</observed>
+    <limitations>Driver and excerpt-registration work are counted separately. Headless observations do not establish perceived typing latency.</limitations>
+  </record>
+  <record id="EmergenceIIBSQLTraceability" revision="51516de3cae25afc8177679dbc6dabdd563e83cb" kind="reported-execution" producer="Emergence II-B qualification" locator="../verification/emergence-iib/evidence/semantica.txt" result="pass">
+    <supports ref="scenario:Semantica.SQLMeaningChange" />
+    <procedure>Regenerate locators for a scoped SQL predicate variant, run the change-focused review control and execute production and adverse SQL over 4,097 unrelated associations.</procedure>
+    <expected>SQL locators retain stable IDs and the changed statement makes its previous witness stale. Removing the predicate admits unrelated rows.</expected>
+    <observed>Structural and review tests passed. The production predicate returned no unrelated match and the adverse SQL produced 4,097 false matches. The plan changed from indexed lookup to scan.</observed>
+    <limitations>The SQL grammar covers selected static annotations. Query plans and driver counts do not prove universal computational bounds.</limitations>
+  </record>
 </evidence>

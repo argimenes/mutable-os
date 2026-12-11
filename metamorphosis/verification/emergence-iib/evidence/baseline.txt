@@ -1,0 +1,20 @@
+Emergence II-B baseline controls
+Revision c74761dc32243c6b83a7ee78e3305cc3c3b821df
+
+LER.BoundedMembership
+The baseline browser ran the same authoring checks with 64 unrelated qualified
+targets. Link, Brush, Undo and Redo recreated all 118 unrelated visible rows.
+Knowledge submitted 1,65,65,65,1,65,1,65,1,65,65,65,65,65,65,65 identities per
+batch. The witness rejected 118 recreated rows where it required zero.
+The control ran before changes to the mention index or LER.
+
+Semantica.SQLMeaningChange
+The locator test failed to discover schema.key in a SQL line comment,
+schema.source in a standalone SQL block comment and query.source in a
+static prepare template.
+
+Reconciliation.StaleConfirmation
+The Cabinet test reached the prior authority and failed because confirmReference
+was absent. The new SQL and explicit-confirmation path were still untranslated.
+
+Glossary. Bounded work lives at ../../../ontology/glossary.md#term-bounded-work.

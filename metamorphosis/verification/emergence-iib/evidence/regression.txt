@@ -1,0 +1,24 @@
+Emergence II-B regression inventory
+Tested source 51516de3cae25afc8177679dbc6dabdd563e83cb
+
+Mutable
+# tests 404
+# pass 404
+# fail 0
+
+SQLite
+# tests 147
+# pass 147
+# fail 0
+
+Focused
+# tests 8
+# pass 8
+# fail 0
+
+TypeScript package check passed.
+Independent browser SDK consumer passed.
+Production launch and reference workflow passed in Chrome 158.0.8127.108.
+The Cabinet-admitting suites passed when run serially.
+
+Glossary. Qualification lives at ../../../ontology/glossary.md#term-qualification.

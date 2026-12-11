@@ -1,0 +1,18 @@
+{
+    "chrome": "158.0.8127.108",
+    "startMutable": true,
+    "results": [
+        {
+            "corpus": "michelangelo-letters",
+            "filename": "1510-10-03-[31a3f553].ink",
+            "resolved": "Florence \u00b7 2",
+            "preservedBytes": 25690
+        },
+        {
+            "corpus": "luca-landucci_diary",
+            "filename": "1466-01-12-[b5105721].ink",
+            "resolved": "Florence \u00b7 1",
+            "preservedBytes": 12762
+        }
+    ]
+}

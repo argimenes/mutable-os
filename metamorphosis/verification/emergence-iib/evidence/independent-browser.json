@@ -1,0 +1,30 @@
+{
+    "browser": "158.0.8127.108",
+    "provider": "collation/sheet-tally@1",
+    "independentlyFocusedCounts": [
+        2,
+        2
+    ],
+    "survivingCount": 3,
+    "fileRequests": [],
+    "errors": [],
+    "cabinetSwitch": {
+        "refused": true,
+        "activeAfterVeto": "A",
+        "stillEditable": true,
+        "changed": true,
+        "activeAfterSwitch": "B",
+        "noLiveInstance": true,
+        "expired": true,
+        "rejectsOldEditor": true,
+        "noUnstoredRoute": true,
+        "retainedOnReselect": true,
+        "retainedWhileAbsent": true,
+        "recovered": "folio A",
+        "recoveredId": true,
+        "shutdown": true,
+        "allExpired": true,
+        "closures": 2,
+        "errors": []
+    }
+}

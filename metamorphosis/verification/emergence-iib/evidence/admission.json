@@ -1,0 +1,206 @@
+{
+  "source": "vaults/imported/.mutable",
+  "availableGiBAtStaging": 18,
+  "originalFiles": {
+    "mutable.db": {
+      "size": 143867904,
+      "sha256": "1898ea4e5a6f9d48f922e7b3a83287caffc4b82f5c81d7f1d2e384b0ed75d647"
+    },
+    "mutable.db-wal": {
+      "size": 4128272,
+      "sha256": "de195d7a25e0932fac35b8d7120ce6f2029d55865f9f4ea05634c8be15c0cf22"
+    },
+    "audit.db": {
+      "size": 149381120,
+      "sha256": "287dca455012513176224ae7cf1c9f43c8b6dd97c9e8ee54302a507c198a57db"
+    },
+    "audit.db-wal": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "sourceWriterLeaseAndNoOpenHandles": true,
+  "sourceHashesUnchanged": true,
+  "snapshot": {
+    "format": "mutable-sqlite-backup",
+    "version": 2,
+    "vaultGuid": "b6850bc3-715c-4317-a0be-3da0cd37c024",
+    "createdUtc": "2026-12-11T09:07:04.314Z",
+    "files": {
+      "mutable": {
+        "sha256": "8de6cac7acb98176e3d7084888217997eef7e79c6aead3982600cc75647e7b8a"
+      },
+      "audit": {
+        "sha256": "1ad60eff4096d2f4445acc51038743ced0392cffbd66c7df94860ef520349f42"
+      }
+    },
+    "scope": "database-only",
+    "coherence": "quiescent-sqlite-pair@1",
+    "auditAvailable": true
+  },
+  "orderedTableComparison": {
+    "mutable": {
+      "version": 13,
+      "vaultGuid": "b6850bc3-715c-4317-a0be-3da0cd37c024",
+      "sqlite": "3.50.4",
+      "integrity": [
+        {
+          "integrity_check": "ok"
+        }
+      ],
+      "foreignKeys": [],
+      "tables": {
+        "Actor": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "AnnotationDefinition": {
+          "count": 788,
+          "sha256": "f6f16a9c4a0660c207bf95bf3530602888b30b24cbfadab1849d8319646ef060"
+        },
+        "Block": {
+          "count": 9602,
+          "sha256": "144a0df36f3e1ba6e9fa5fa4c661d1d435810f16c0b0d50842030fd0db0e720d"
+        },
+        "BlockProperty": {
+          "count": 1963,
+          "sha256": "ea38b5f03605dd079f824fffcb37dc2ffaefc7725a7b28a8ab594dcaaca3ea7b"
+        },
+        "BlockRelation": {
+          "count": 7273,
+          "sha256": "68176279715c523d4eccc10c6423461fc55a1726c3f8fe3a5a9129f13e938b28"
+        },
+        "BlockTextRun": {
+          "count": 6554,
+          "sha256": "74fcd7611fa80835c39d961f512bf9328199ab2728a4f483f7ba30aae382e93a"
+        },
+        "Cache": {
+          "count": 133,
+          "sha256": "48f9761c7e9b2414882c9e916f20bdb812c4f8f28a27832eeb844c58e80ecb1a"
+        },
+        "Claim": {
+          "count": 1972,
+          "sha256": "c8d9e322ebf3da6e6ff4e70a82e99de59a0394195447c6c99d4fb12050af6e4e"
+        },
+        "ClaimEvidence": {
+          "count": 1320,
+          "sha256": "bc47cfadb552f89f7c346377ad364dedbc71ec83bd8b4d7c544108921505f6ce"
+        },
+        "ClaimParticipant": {
+          "count": 4077,
+          "sha256": "5c51018435bb73ed66c3dcdd16a6e78bf8adbdbeffbc0c24ea0320f8e9630f20"
+        },
+        "ClaimQualifier": {
+          "count": 3632,
+          "sha256": "00657c602cf46750e364e711dba763fa4d58ff39e7cb87862e2b7657cd77476e"
+        },
+        "DataPoint": {
+          "count": 30,
+          "sha256": "36a541aead9d6acd5aa6030bf8e34a8ae521b6952bdcfd6d3b5ca6d99de28a78"
+        },
+        "DataPointDimension": {
+          "count": 73,
+          "sha256": "2d123a4c7008ffa44e7c7787e0b032fad87e8f2d874e569b3f536549680eb155"
+        },
+        "DataSet": {
+          "count": 19,
+          "sha256": "418dfc4c5f68317bb3fadfbc89402938be2bad12712024f073f73d36b38bda39"
+        },
+        "DataSetMembership": {
+          "count": 30,
+          "sha256": "bc059b38e41fc417aa408fd992ed8f77ab024290a14ccbdbf246322e2eddc538"
+        },
+        "DocumentEntityAssociation": {
+          "count": 16,
+          "sha256": "5b12994198fe56bff7d5fed44a2a94460e6bc45cfed17637551c58858c4a1a30"
+        },
+        "Entity": {
+          "count": 15323,
+          "sha256": "d17f335f2b92557aff31d9127599e3eaa230605ceb0971a975d96124e0147b11"
+        },
+        "EntityAlias": {
+          "count": 7,
+          "sha256": "d4b8e1fafe3acffaad2da766bb9bbd35c4a93a2db3bfed2552d5b0e399861c88"
+        },
+        "ExternalIdentity": {
+          "count": 7,
+          "sha256": "76d9c4da2ea833dd6cbe1168cdcc97cb0c6c20fa80d6754e8fac7abbcc7bf821"
+        },
+        "IndexIssue": {
+          "count": 1,
+          "sha256": "716d9e8501e686ae295e4daf15d18fd9649a8896371b7acac22ff439f8b5e220"
+        },
+        "PendingAuditMutation": {
+          "count": 70,
+          "sha256": "2137f7e9df68dbd9d4f41eaabf63135f548021c2677ca2f0d0bbcee45b0dd13d"
+        },
+        "Relationship": {
+          "count": 4185,
+          "sha256": "93ec646d798c470622df21da5c3a67f8303cd37b22431164200c36d73304f9fd"
+        },
+        "Resource": {
+          "count": 2325,
+          "sha256": "86825733d33b46e1eafeffc6f7b745d291664f4b8cf0adda858a6b4b79c3fd65"
+        },
+        "ResourceTag": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "SchemaInfo": {
+          "count": 17,
+          "sha256": "6e77255cb1088722eca40c61dce7d18470bf01a48036b683ff3242f4f51080b3"
+        },
+        "SourceClaimReview": {
+          "count": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "SourceSnapshot": {
+          "count": 6,
+          "sha256": "a33d4d25b2ca6617565d049ee7bcae8746b416ee63f2dae06762396ef34322b1"
+        },
+        "StandoffProperty": {
+          "count": 47959,
+          "sha256": "d0b250333e809c7342faacdb93c38d8dda221fd2dd3dd0ce9bdc253d07579102"
+        },
+        "Time": {
+          "count": 2929,
+          "sha256": "bb1e95933e2a9b6ecd9bafdf3fe58d33caa3761ddbd06114c14ea07f0891d312"
+        }
+      }
+    },
+    "audit": {
+      "version": 1,
+      "vaultGuid": "b6850bc3-715c-4317-a0be-3da0cd37c024",
+      "sqlite": "3.50.4",
+      "integrity": [
+        {
+          "integrity_check": "ok"
+        }
+      ],
+      "foreignKeys": [],
+      "tables": {
+        "AuditEvent": {
+          "count": 34886,
+          "sha256": "b1c877122c0404199b940c55ea1cad5492fee74c09723f9db76fb0e523ae905c"
+        },
+        "AuditMutation": {
+          "count": 2314,
+          "sha256": "301551f571213f0a9d088a7d49c799b718ee33743845a776ca96b19d1f7c31b3"
+        },
+        "SchemaInfo": {
+          "count": 5,
+          "sha256": "e25b1c2ca0132e66e53badfd6f9e1daf9a8f4f592bf1219210828ff3789f4b2c"
+        }
+      }
+    }
+  },
+  "derivedResourceStatusExcluded": true,
+  "production": {
+    "currentSchema": 14,
+    "auditSchema": 1,
+    "originalPendingReceiptsVerifiedInAudit": 70,
+    "pending": 0,
+    "mutationCount": 2384,
+    "eventCount": 35002
+  }
+}
