@@ -131,6 +131,15 @@ export function createGraphGateway(transport, current, participationFrom, allowM
             interest.throwIfAborted();
             return records;
           },
+          /** Deliver a current page for the requested family. A mutation can
+           * change search membership or order even when its ID was absent from
+           * the captured page. Invalidate these pending pages by family. */
+          async search(family, query, request) {
+            const page = structuredClone(query);
+            return readShared({
+              method: 'search', family, args: worker => [family, page, worker], keyArgs: page,
+            }, request);
+          },
           async inspect(family, target, request, source) {
             const key = typeof target === 'string' ? target : structuredClone(target);
             return readShared({

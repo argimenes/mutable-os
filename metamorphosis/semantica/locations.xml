@@ -150,7 +150,7 @@
   <file path="chrysalis-i/mutable/document-gateway.mts" realisationBlob="fe7d8a816f075fdf62a10017a9341a878a0ab5cb" executableSourceSha256="f9a87fa5ef902204643b9916adac35252e62ee202faff45ddfee8b6c64b4b400">
     <locator ref="anchor:service.negotiate-document-lease" annotationLine="16" followingLine="17" />
   </file>
-  <file path="chrysalis-i/mutable/graph-gateway.mjs" realisationBlob="37accb551622abdffdb053f0fa4f288fc2e8d19b" executableSourceSha256="1e7e395a9c07d74c3ae32f8109d73939108b744e0edff0504097ba2e6187eb6a">
+  <file path="chrysalis-i/mutable/graph-gateway.mjs" realisationBlob="bba5adb7823d9e264199f444f80d2dcad408b6e5" executableSourceSha256="2b8689352be0b3d0bd02e72ad91ed5ef31c070f09e7c1a5150d985aad68e8196">
     <locator ref="anchor:service.invalidate-knowledge-reads" annotationLine="68" followingLine="69" />
     <locator ref="anchor:service.share-eligible-knowledge-read" annotationLine="101" followingLine="102" />
   </file>

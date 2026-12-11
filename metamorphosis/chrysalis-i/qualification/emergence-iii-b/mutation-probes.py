@@ -48,6 +48,12 @@ CONTROLS = (
         "        return retrieve(controller.signal);\n      }).finally(() => pending.delete(key));",
         "Graph.CacheFillAfterMutation can invalidate work until detached delivery",
     )),
+    (WITNESSES / "graph.test.mjs", Probe(
+        "Deliver an outdated search page outside the observed-commit gate", "mutable/graph-gateway.mjs",
+        "          async search(family, query, request) {\n            const page = structuredClone(query);",
+        "          async search(family, query, request) {\n            if (family === 'entities') return reader.search(family, query, request);\n            const page = structuredClone(query);",
+        "Graph.CacheFillAfterMutation supersedes direct search after an observed SQLite commit",
+    )),
     (QUALIFICATION / "resident-services/gateways.test.mjs", Probe(
         "Let independently admitted Graph roles share unqualified physical work", "mutable/graph-gateway.mjs",
         "JSON.stringify([activation.root, interval, role, method, family, keyArgs])",
