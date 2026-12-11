@@ -1,0 +1,23 @@
+Identification I consolidated regression
+Implementation 3e39d6675e31be1b99b9fc7c851aaa7743028f79.
+Local macOS, Node 22.12, Chrome 158.0.8127.108.
+
+Result | Entry point and workload | Evidence
+PASS 404 | Chrysalis npm test | package.tap
+PASS 147 | Root npm run test:sqlite | sqlite.tap
+PASS 94 | Chrysalis npm run test:mutable sovereignty suite | architecture.tap
+PASS | Desktop gate, independent applications, transient CARDex and Flint workload | desktop.log, edition-browser.json, independent-desktop-result.json, reading.json
+PASS | Chrysalis npm run test:browser native editor qualification | native.log
+PASS 17 | Identification I and retained Persistence authority tests, concurrency 1 | authority.tap
+PASS | Profile switch, scoped reading preferences, process reopening and attributed retry in production Chrome | profiles.json
+PASS | Retained production reference continuity, Cabinet collision and old references | cardex.json
+PASS | Retained independent provider, remount and mixed Cabinet checks | independent-apps.json
+PASS 3 | Semantica generation, drift controls and structural validator | tooling.txt
+
+The pre-change TAP records the current qualified-observation defect and a
+synthetic existing historical UUID refused by the strict creation parser.
+The read-only historical sample records actual format prevalence within
+its bounded slices. The remaining population was outside this measurement.
+
+Glossary. Bounded work is cost compared while unrelated material grows.
+See ../../../ontology/glossary.md#term-bounded-work.

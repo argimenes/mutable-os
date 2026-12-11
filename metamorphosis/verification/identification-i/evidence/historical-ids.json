@@ -1,0 +1,29 @@
+{
+  "scope": "first and last 256 GUIDs by indexed lexical order per table",
+  "sample": [
+    {
+      "table": "Entity",
+      "sampled": 512,
+      "nonV4Uuid": 0,
+      "otherFormats": 0
+    },
+    {
+      "table": "Claim",
+      "sampled": 512,
+      "nonV4Uuid": 0,
+      "otherFormats": 0
+    },
+    {
+      "table": "Relationship",
+      "sampled": 512,
+      "nonV4Uuid": 0,
+      "otherFormats": 0
+    },
+    {
+      "table": "Actor",
+      "sampled": 0,
+      "nonV4Uuid": 0,
+      "otherFormats": 0
+    }
+  ]
+}

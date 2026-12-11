@@ -1,0 +1,107 @@
+
+> test:browser
+> npm run build && node test/browser.mjs
+
+
+> build
+> npm --prefix ../../atlas-viewer run build
+
+
+> metamorphosis-atlas-viewer@1.0.0 build
+> node build.mjs
+
+{
+  "chrome": "158.0.8127.108",
+  "oracle": "The marginal note crosses the fold.",
+  "after": {
+    "value": "The 1234567890123 crosses the fold.",
+    "other": "The 1234567890123 crosses the fold.",
+    "node": true
+  },
+  "highlighted": [
+    "1234567890123",
+    "1234567890123"
+  ],
+  "detached": true,
+  "restored": true,
+  "sameNode": true,
+  "deliveries": 240,
+  "textReads": 0,
+  "markReads": 0,
+  "firstMountMs": 4.300000000279397,
+  "frameWait": 0.900000000372529,
+  "medianMs": 0.10000000009313226,
+  "p95Ms": 0.20000000018626451,
+  "maxMs": 0.20000000018626451,
+  "highlightGroups": 0,
+  "stale": true,
+  "styledNative": {
+    "crossingFontStyles": true,
+    "legacyRange": "marginal note",
+    "clipboard": "marginal n",
+    "imeCommit": "The margi日本nal note crosses the fold.",
+    "undoRestored": true
+  },
+  "workload": [
+    {
+      "size": 1000,
+      "count": 8,
+      "clients": 1,
+      "readyFrameMs": 1.1999999997206032,
+      "pacedFrameMedianMs": 16.700000000186265,
+      "pacedFrameMaxMs": 17.299999999813735,
+      "medianMs": 0.20000000018626451,
+      "p95Ms": 0.3000000002793968,
+      "maxMs": 0.3000000002793968,
+      "segmentVisits": 0,
+      "deliveries": 100,
+      "fullTextReads": 0,
+      "fullMarkReads": 0
+    },
+    {
+      "size": 1000,
+      "count": 8,
+      "clients": 2,
+      "readyFrameMs": 16.40000000037253,
+      "pacedFrameMedianMs": 16.600000000093132,
+      "pacedFrameMaxMs": 17.199999999720603,
+      "medianMs": 0.2999999998137355,
+      "p95Ms": 0.39999999990686774,
+      "maxMs": 0.5,
+      "segmentVisits": 0,
+      "deliveries": 200,
+      "fullTextReads": 0,
+      "fullMarkReads": 0
+    },
+    {
+      "size": 10000,
+      "count": 64,
+      "clients": 1,
+      "readyFrameMs": 6.7000000001862645,
+      "pacedFrameMedianMs": 16.700000000186265,
+      "pacedFrameMaxMs": 18.200000000186265,
+      "medianMs": 1.8999999999068677,
+      "p95Ms": 2.3999999999068677,
+      "maxMs": 2.5,
+      "segmentVisits": 0,
+      "deliveries": 100,
+      "fullTextReads": 0,
+      "fullMarkReads": 0
+    },
+    {
+      "size": 10000,
+      "count": 64,
+      "clients": 2,
+      "readyFrameMs": 17.5,
+      "pacedFrameMedianMs": 16.600000000093132,
+      "pacedFrameMaxMs": 18,
+      "medianMs": 3.6999999997206032,
+      "p95Ms": 4.599999999627471,
+      "maxMs": 5.5,
+      "segmentVisits": 0,
+      "deliveries": 200,
+      "fullTextReads": 0,
+      "fullMarkReads": 0
+    }
+  ]
+}

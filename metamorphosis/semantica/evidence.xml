@@ -554,6 +554,8 @@
     <limitations>Chrome. Historical Entity from a consistent transaction copied into a disposable migrated database.</limitations>
   </record>
   <record id="PersistenceIIABaseline" revision="fd827e83d5b8bb14148a0db9788bf7192698e10a" kind="reported-execution" producer="Independent review" locator="../verification/persistence-iia/evidence/adverse-baseline.json" result="conflict">
+    <contradicts ref="scenario:KnowledgeCapability.Reselection" />
+    <contradicts ref="scenario:KnowledgeRecovery.SnapshotInterference" />
     <contradicts ref="assertion:ContinuousKnowledgeCapabilityEligibility" />
     <contradicts ref="assertion:CoherentKnowledgeRecoveryPoint" />
     <procedure>Use real SQLite backups and restore, inject one committed and delivered creation between the copies, then retry. Separately revoke and reselect the same prepared Cabinet while a Knowledge grant is pending.</procedure>
@@ -562,6 +564,8 @@
     <limitations>The interleaving is controlled. The browser counterexample uses a delayed transport.</limitations>
   </record>
   <record id="PersistenceIIARecovery" revision="ecbf3d966838810007364acb2033e958b4a84ccb" kind="reported-execution" producer="Independent review" locator="../verification/persistence-iia/evidence/independent-recovery.tap" result="pass">
+    <supports ref="scenario:KnowledgeCapability.Reselection" />
+    <supports ref="scenario:KnowledgeRecovery.SnapshotInterference" />
     <supports ref="assertion:CoherentKnowledgeRecoveryPoint" />
     <supports ref="assertion:ContinuousKnowledgeCapabilityEligibility" />
     <procedure>Interleave live writers and delivery with the snapshot, restore and retry. Retire held acquisition, read and write requests and deliver notices on either side of the grant boundary.</procedure>
@@ -570,6 +574,7 @@
     <limitations>Disposable directories, database-only recovery and controlled ordering at the browser transport.</limitations>
   </record>
   <record id="PersistenceIIACardex" revision="ecbf3d966838810007364acb2033e958b4a84ccb" kind="reported-execution" producer="Production Chrome qualification" locator="../verification/persistence-iia/evidence/cardex.json" result="pass">
+    <supports ref="scenario:KnowledgeReference.EqualGuid" />
     <supports ref="assertion:QualifiedKnowledgeReferenceContinuity" />
     <supports ref="assertion:UncertainMutationContinuity" />
     <supports ref="assertion:NativeCheckpointAuthority" />
@@ -579,6 +584,8 @@
     <limitations>Local host, Chrome and disposable Cabinets. Process-loss operation recovery is outside the Application remount guarantee.</limitations>
   </record>
   <record id="PersistenceIIAIndependentApplications" revision="ecbf3d966838810007364acb2033e958b4a84ccb" kind="reported-execution" producer="Independent review" locator="../verification/persistence-iia/evidence/independent-apps.json" result="pass">
+    <supports ref="scenario:KnowledgeWriter.MixedCabinet" />
+    <supports ref="scenario:KnowledgeMutation.RemountRetry" />
     <supports ref="assertion:DiscoverableKnowledgeCapabilities" />
     <supports ref="assertion:UncertainMutationContinuity" />
     <supports ref="assertion:ScholarlyKnowledgeResolution" />
@@ -602,5 +609,54 @@
     <expected>Exact and first-page work remains bounded. Ordinary typing makes no Knowledge request or unrelated row update.</expected>
     <observed>Exact inspection observed 14 reads and 16 rows at both populations. First-page discovery read two rows at both populations. The browser recorded zero file requests, Knowledge requests and unrelated row mutations.</observed>
     <limitations>Literal sparse filtering still scans candidates. Headless Chrome timing does not establish user-visible latency.</limitations>
+  </record>
+  <record id="IdentificationBaseline" revision="0af60b7c009edbb4a7df8d32b613d72ee20afd57" kind="reported-execution" producer="Identification I qualification" locator="../verification/identification-i/evidence/baseline-identity.tap" result="conflict">
+    <contradicts ref="scenario:KnowledgeObservation.ForeignIdentity" />
+    <contradicts ref="scenario:KnowledgeLookup.HistoricalUuid" />
+    <procedure>Run the foreign notification and exact non-v4 fixtures against the Persistence II-A source.</procedure>
+    <expected>Ignore the foreign record and retrieve the existing historical UUIDs.</expected>
+    <observed>CARDex refreshed for a foreign target. The Cabinet exact read applied the creation validator and rejected the existing identity.</observed>
+    <limitations>The historical UUID fixture is synthetic. The Profile tests also recorded the missing host authority at baseline.</limitations>
+  </record>
+  <record id="IdentificationAuthority" revision="3e39d6675e31be1b99b9fc7c851aaa7743028f79" kind="reported-execution" producer="Identification I qualification" locator="../verification/identification-i/evidence/authority.tap" result="pass">
+    <supports ref="scenario:Actor.ProfileRename" />
+    <supports ref="scenario:Profile.NoGrantEscalation" />
+    <supports ref="scenario:Participation.Reselection" />
+    <supports ref="scenario:Attribution.SwitchBeforeCommit" />
+    <supports ref="scenario:Attribution.SwitchAfterCommit" />
+    <supports ref="scenario:KnowledgeLookup.HistoricalUuid" />
+    <supports ref="scenario:KnowledgeObservation.ForeignIdentity" />
+    <supports ref="scenario:KnowledgeCapability.Reselection" />
+    <supports ref="scenario:KnowledgeRecovery.SnapshotInterference" />
+    <procedure>Run the isolated settings, real Cabinet and SQLite commit controls, foreign observation oracle and retained recovery journeys.</procedure>
+    <expected>Keep stable declared Actor identities, refuse retired or read-only origins, preserve historical IDs and acknowledge only the original committed mutation.</expected>
+    <observed>The commit-time retirement control rolled back Actor, Entity and pending audit receipt. The current writer recovered a prior Actor receipt. The exact readers admitted historical UUIDs. CARDex ignored both foreign Cabinet and namespace notices.</observed>
+    <limitations>Disposable storage and a controlled hook after staging the receipt. Browser process-loss recovery is outside this scope.</limitations>
+  </record>
+  <record id="IdentificationProfilesChrome" revision="3e39d6675e31be1b99b9fc7c851aaa7743028f79" kind="reported-execution" producer="Identification I qualification" locator="../verification/identification-i/evidence/profiles.json" result="pass">
+    <supports ref="scenario:Actor.ProfileRename" />
+    <supports ref="scenario:Profile.IndependentReading" />
+    <supports ref="scenario:Participation.Reselection" />
+    <supports ref="scenario:Attribution.SwitchBeforeCommit" />
+    <supports ref="scenario:Attribution.SwitchAfterCommit" />
+    <procedure>Drive the production controls with two Profiles and two readings. Pause a pre-commit request and separately lose a post-commit acknowledgement. Cold-start again.</procedure>
+    <expected>Update only applicable typography defaults, keep authored state and mounted readers, and recover the original committed attribution.</expected>
+    <observed>The explicit reading survived. Neither Document bytes nor mounted reader surfaces changed. The old submission was refused before commit, and restart loaded the renamed Profile.</observed>
+    <limitations>Local Chrome and two independent readings of a disposable Cabinet file.</limitations>
+  </record>
+  <record id="IdentificationReferenceRegression" revision="3e39d6675e31be1b99b9fc7c851aaa7743028f79" kind="reported-execution" producer="Identification I qualification" locator="../verification/identification-i/evidence/cardex.json" result="pass">
+    <supports ref="scenario:KnowledgeReference.EqualGuid" />
+    <procedure>Author a persistent link, save and reopen it in a Cabinet with the same record GUID under a different identity.</procedure>
+    <expected>Retain the authored qualified reference and refuse equal foreign GUID substitution.</expected>
+    <observed>The saved reference resolved in its own Cabinet and was unavailable in its peer. Historical lexical values survived.</observed>
+    <limitations>Chrome and disposable Cabinets. Cross-Cabinet navigation remains deferred.</limitations>
+  </record>
+  <record id="IdentificationIndependentApplications" revision="3e39d6675e31be1b99b9fc7c851aaa7743028f79" kind="reported-execution" producer="Identification I qualification" locator="../verification/identification-i/evidence/independent-apps.json" result="pass">
+    <supports ref="scenario:KnowledgeWriter.MixedCabinet" />
+    <supports ref="scenario:KnowledgeMutation.RemountRetry" />
+    <procedure>Run independent reader, writer and scholarly provider installations including mixed Cabinet setup and forced remount during lost acknowledgement.</procedure>
+    <expected>Withhold a foreign writer and retry the previously retained operation without replacing its identity.</expected>
+    <observed>CARDex preserved qualified navigation, withheld the foreign edit and retried identical request fields after remount.</observed>
+    <limitations>Independent provider doubles exercise the Application boundary. A separate production run qualifies SQLite attribution.</limitations>
   </record>
 </evidence>

@@ -1,0 +1,54 @@
+{
+  "engine": "158.0.8127.108",
+  "journeys": [
+    {
+      "name": "Protected source explains refusal and leaves original bytes intact",
+      "passed": true
+    },
+    {
+      "name": "Native keyboard edit, local work, dirty-close veto, Undo/Redo and manual Save",
+      "passed": true
+    },
+    {
+      "name": "Second occurrence shares edits and survives sibling release",
+      "passed": true
+    },
+    {
+      "name": "LER entity groups, filtering, occurrence navigation and Minimap scrolling",
+      "passed": true
+    },
+    {
+      "name": "Keyboard Scry invocation, literal occurrence search, entity lookup and Escape",
+      "passed": true
+    },
+    {
+      "name": "Cardex create, exact inspection and revision-checked edit visible in Scry",
+      "passed": true
+    },
+    {
+      "name": "External legacy work, collision refusal, verified Adoption and byte-identical source",
+      "passed": true
+    },
+    {
+      "name": "Pointer drag and resize update Window geometry",
+      "passed": true
+    },
+    {
+      "name": "Workspace restore across host and browser restart",
+      "passed": true
+    },
+    {
+      "name": "Cabinet switch isolates Documents and restores original workspace",
+      "passed": true
+    }
+  ],
+  "browserErrors": [],
+  "storageRequestsDuringTyping": [],
+  "overview": {
+    "blocks": 12,
+    "scroll": 0,
+    "viewport": 2221,
+    "content": 2221,
+    "indicator": "top: 0%; height: 100%;"
+  }
+}
