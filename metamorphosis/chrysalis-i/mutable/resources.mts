@@ -77,10 +77,11 @@ export function createResourceService(
     grant,
     request,
     present,
+    negotiation,
   }: Parameters<ResourceService['acquire']>[0]): Promise<ResourceClient> {
     /* <site id="resources.reserve-before-open" contributes="assertion:ReserveBeforeIO"/> */
     const cabinet = cabinets.current,
-      claim = ownership.reserve(grant, cabinet, request.route);
+      claim = ownership.reserve(grant, cabinet, request.route, negotiation);
     const { definition, id: owner, signal } = claim.owner;
     let session: ApplicationSession<HTMLElement> | undefined, draft: Draft | undefined;
     try {
@@ -90,7 +91,7 @@ export function createResourceService(
         : await resolveModel(request, cabinet);
       draft = model.draft;
       if (draft) draft.count++;
-      signal.throwIfAborted();
+      claim.pending.throwIfAborted();
       /* <site id="resources.after-model-io" contributes="assertion:RestoreRevalidation"/> */
       if (cabinet !== cabinets.current) throw Error('Cabinet changed');
       const resolver = draft?.resolver ?? cabinet?.resolver,
@@ -110,7 +111,7 @@ export function createResourceService(
         key,
       });
       session = opened;
-      signal.throwIfAborted();
+      claim.pending.throwIfAborted();
       /* <site id="resources.after-session-io" contributes="assertion:RestoreRevalidation"/> */
       if (cabinet !== cabinets.current) throw Error('Cabinet changed');
       const lease = session.resource;

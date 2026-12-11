@@ -83,23 +83,23 @@ PROBES = [
 ]
 
 
-def run_witness(root, name):
+def run_witness(root, name, witness=WITNESS):
     """Run just the named discriminating test without admitting any storage."""
     return subprocess.run(
         ["node", "--experimental-strip-types", "--test", "--test-timeout=5000",
-         "--test-name-pattern", "^" + re.escape(name) + "$", str(WITNESS)],
+         "--test-name-pattern", "^" + re.escape(name) + "$", str(witness)],
         cwd=root, text=True, capture_output=True,
     )
 
 
-def qualify_probe(archive, probe):
+def qualify_probe(archive, probe, witness=WITNESS):
     """Require clean success and a named mutated failure from the same source."""
     with tempfile.TemporaryDirectory(prefix="mutable-iii-a-mutation-") as directory:
         root = Path(directory)
         subprocess.run(["tar", "-xf", "-", "-C", directory], input=archive, check=True)
         (root / PACKAGE / "node_modules").symlink_to(REPO / PACKAGE / "node_modules")
 
-        control = run_witness(root, probe.witness)
+        control = run_witness(root, probe.witness, witness)
         if control.returncode or f"ok 1 - {probe.witness}" not in control.stdout:
             raise RuntimeError("Clean witness failed\n" + control.stdout + control.stderr)
 
@@ -108,7 +108,7 @@ def qualify_probe(archive, probe):
         if source.count(probe.before) != 1:
             raise ValueError("Mutation must identify a unique site in " + probe.file)
         path.write_text(source.replace(probe.before, probe.after))
-        mutation = run_witness(root, probe.witness)
+        mutation = run_witness(root, probe.witness, witness)
         if not mutation.returncode or f"not ok 1 - {probe.witness}" not in mutation.stdout:
             raise RuntimeError("The mutation did not fail the named witness\n" + mutation.stdout + mutation.stderr)
         if "failureType: 'testCodeFailure'" not in mutation.stdout:

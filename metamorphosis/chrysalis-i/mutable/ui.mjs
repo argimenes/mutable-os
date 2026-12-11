@@ -39,7 +39,9 @@ export function observeKnowledgeCommits(reader, receive, panel) {
   const stop = reader.observe(receive, panel);
   if (!panel.aborted)
     panel.addEventListener('abort', () => {
-      if (!lifetime?.aborted) stop();
+      if (lifetime?.aborted) return;
+      try { stop(); }
+      catch (error) { if (error?.name !== 'AbortError') throw error; }
     }, { once: true });
 }
 /** Give each instrument a separate store diagnostic. Only explicit refresh

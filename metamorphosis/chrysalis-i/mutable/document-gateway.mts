@@ -13,7 +13,7 @@ export const documentAccess = 'mutable/document-access@1';
  * original grant. Explicitly delivered clients retain their established lease. */
 export function createDocumentGateway(resources: ParticipantResources):
   ApplicationDefinition & { readonly authorityAdapter: AuthorityManagedService } {
-  /* <site id="service.negotiate-document-lease" contributes="assertion:GatewayResponsibilityEconomy assertion:DocumentGatewaySharedAcquisition"/> */
+  /* <site id="service.negotiate-document-lease" contributes="assertion:GatewayResponsibilityEconomy assertion:DocumentGatewaySharedAcquisition assertion:ServiceUniversalLifetimeEnforcement"/> */
   function borrowDocuments({ grant, signal }: ServiceBorrow): ParticipantResources {
     // Delivered clients carry the existing writer authority. The holder can
     // still save or participate in a dirty-close decision during replacement.
@@ -28,14 +28,15 @@ export function createDocumentGateway(resources: ParticipantResources):
     }
     /** Retire a successful native lease that never reached its intended holder. */
     async function acquireForBorrower(options: ResourceAcquisition): Promise<ResourceClient> {
-      signal.throwIfAborted();
+      const negotiation = options.negotiation ? AbortSignal.any([signal, options.negotiation]) : signal;
+      negotiation.throwIfAborted();
       if (options.grant !== grant) throw Error('Document acquisition belongs to a different Application');
       let client;
-      try { client = await resources.acquire(options); }
-      catch (error) { signal.throwIfAborted(); throw error; }
-      if (signal.aborted) {
+      try { client = await resources.acquire({ ...options, negotiation }); }
+      catch (error) { negotiation.throwIfAborted(); throw error; }
+      if (negotiation.aborted) {
         client.release(true);
-        signal.throwIfAborted();
+        negotiation.throwIfAborted();
       }
       delivered.add(client);
       return client;

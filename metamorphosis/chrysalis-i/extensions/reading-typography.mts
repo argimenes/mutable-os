@@ -130,7 +130,10 @@ export function mountReadingTypography(
     close() {
       if (!live) return;
       live = false;
-      if (!preferenceLifetime?.aborted) stop?.();
+      if (!preferenceLifetime?.aborted) {
+        try { stop?.(); }
+        catch (error) { if (!(error instanceof Error) || error.name !== 'AbortError') throw error; }
+      }
       release?.();
       releaseScale?.();
       if (scale !== 1 || root.style.getPropertyValue('--mutable-reading-scale') !== originalScale)

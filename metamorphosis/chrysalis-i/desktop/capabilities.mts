@@ -16,36 +16,49 @@ type CommitEffect = <R>(
  * retry functions and arbitrary references, just like successful results. Preserve
  * refusal codes and human-readable errors without leaking those references. */
 function portableFailure(reason: unknown) {
-  // The platform's AbortError carries its name in an intrinsic getter.
-  // Call that getter directly so neither an overridden name nor a forged
-  // exception can attach provider authority to a cancellation diagnostic.
-  if (reason instanceof DOMException) {
-    const name = Object.getOwnPropertyDescriptor(DOMException.prototype, 'name')?.get;
-    try {
-      if (name?.call(reason) === 'AbortError') return new DOMException('Capability operation cancelled', 'AbortError');
-    } catch {
-      // A forged receiver falls through to detached diagnostics.
+  try {
+    // The platform's AbortError carries its name in an intrinsic getter.
+    // Avoid reading a provider-defined override while constructing a refusal.
+    if (reason instanceof DOMException) {
+      const name = Object.getOwnPropertyDescriptor(DOMException.prototype, 'name')?.get;
+      if (name?.call(reason) === 'AbortError') {
+        return new DOMException('Capability operation cancelled', 'AbortError');
+      }
     }
+    const data = (object: object, key: string) => Object.getOwnPropertyDescriptor(object, key)?.value;
+    const message = reason instanceof Error ? data(reason, 'message') : reason;
+    const error = new Error(typeof message === 'string' ? message : 'Context operation failed');
+    if (reason instanceof Error) {
+      const name = data(reason, 'name') ?? data(Object.getPrototypeOf(reason), 'name');
+      if (typeof name === 'string') error.name = name;
+    }
+    if (reason && typeof reason === 'object') {
+      const code = data(reason, 'code');
+      if (typeof code === 'string' || typeof code === 'number') Object.assign(error, { code });
+    }
+    return error;
+  } catch {
+    // A Proxy trap can fail even when inspecting descriptors. Its thrown value
+    // belongs to the same unavailable diagnostic as the original exception.
+    return new Error('Context operation failed');
   }
-  // Diagnostics are data. A thrown object can supply getters that perform operations
-  // or throw another private object while the boundary is trying to report the first.
-  const data = (object: object, key: string) => Object.getOwnPropertyDescriptor(object, key)?.value;
-  const message = reason instanceof Error ? data(reason, 'message') : reason;
-  const error = new Error(typeof message === 'string' ? message : 'Context operation failed');
-  if (reason instanceof Error) {
-    const name = data(reason, 'name') ?? data(Object.getPrototypeOf(reason), 'name');
-    if (typeof name === 'string') error.name = name;
-  }
-  if (reason && typeof reason === 'object') {
-    const code = data(reason, 'code');
-    if (typeof code === 'string' || typeof code === 'number') Object.assign(error, { code });
-  }
-  return error;
 }
 /** Report only expiration at the SDK boundary. A provider's custom abort reason may
  * itself carry executable authority and belongs to the provider. */
 function requireLiveBorrow(signal: AbortSignal) {
   if (signal.aborted) throw new DOMException('Context capability expired', 'AbortError');
+}
+
+/** Give either endpoint a native observation of origin and borrow cancellation.
+ * The observation owns a fresh, portable abort reason. Invocation and delivery
+ * still check the governing signal directly if listeners re-enter the SDK. */
+function observeBorrowedLifetime(origin: AbortSignal, borrow: AbortSignal): AbortSignal {
+  const upstream = AbortSignal.any([origin, borrow]);
+  const observation = new AbortController();
+  const retire = () => observation.abort();
+  if (upstream.aborted) retire();
+  else upstream.addEventListener('abort', retire, { once: true });
+  return observation.signal;
 }
 
 const factories = new WeakMap<object, (signal: AbortSignal) => unknown>();
@@ -133,7 +146,7 @@ function guardOperations(signal: AbortSignal) {
   /** An operation may retain its consumer's callbacks. Recheck each delivery and
    * guard operational values offered through it exactly as for a return value.
    * Preserve identity for repeated frame keys and unsubscribe pairs. */
-  function toPublisher(value: unknown): unknown {
+  function toPublisher(value: unknown, collections = new WeakMap<object, unknown>()): unknown {
     if (typeof value === 'function') {
       const existing = callbacks.get(value);
       if (existing) return existing;
@@ -153,17 +166,37 @@ function guardOperations(signal: AbortSignal) {
     if (value === null || typeof value !== 'object') return value;
     if (originals.has(value)) return originals.get(value);
     if (callbacks.has(value)) return callbacks.get(value);
-    if (
-      Array.isArray(value) ||
-      Object.getPrototypeOf(value) === Object.prototype ||
-      Object.getPrototypeOf(value) === null
-    ) {
+    const prototype = Object.getPrototypeOf(value);
+    if (prototype === AbortSignal.prototype) {
+      const observation = observeBorrowedLifetime(value as AbortSignal, signal);
+      callbacks.set(value, observation);
+      return observation;
+    }
+    // Give the provider a native snapshot of caller-owned collection membership.
+    // Register before descent to preserve cycles within this conversion.
+    // Only explicitly passed collections are visited. Provider Maps stay lazy.
+    if (collections.has(value)) return collections.get(value);
+    if (prototype === Map.prototype && value instanceof Map) {
+      const entries = new Map<unknown, unknown>();
+      collections.set(value, entries);
+      for (const [key, member] of Map.prototype.entries.call(value)) {
+        entries.set(toPublisher(key, collections), toPublisher(member, collections));
+      }
+      return entries;
+    }
+    if (prototype === Set.prototype && value instanceof Set) {
+      const members = new Set<unknown>();
+      collections.set(value, members);
+      for (const member of Set.prototype.values.call(value)) members.add(toPublisher(member, collections));
+      return members;
+    }
+    if (Array.isArray(value) || prototype === Object.prototype || prototype === null) {
       // Ordinary request records remain structured-cloneable. Copy the field names at
       // this boundary and resolve each value on demand. Cached carriers preserve the
       // identity of frame keys and repeated callback registrations during the borrow.
       const carrier = Array.isArray(value)
         ? new Array(value.length)
-        : Object.create(Object.getPrototypeOf(value));
+        : Object.create(prototype);
       callbacks.set(value, carrier);
       for (const key of Reflect.ownKeys(value)) {
         if (Array.isArray(value) && key === 'length') continue;
@@ -181,7 +214,7 @@ function guardOperations(signal: AbortSignal) {
       }
       return carrier;
     }
-    return value; // Native signals and caller-owned collections retain their SDK semantics.
+    throw Error('Unsupported capability argument; pass a record, array, Map, Set or AbortSignal');
   }
   function expose(value: unknown): unknown {
     if (typeof value === 'function') return (...args: unknown[]) => invoke(value, undefined, args);
@@ -191,9 +224,9 @@ function guardOperations(signal: AbortSignal) {
     // origin and the enclosing borrow without exposing the provider's object.
     if (facades.has(value)) return facades.get(value);
     if (Object.getPrototypeOf(value) === AbortSignal.prototype) {
-      const lifetime = AbortSignal.any([signal, value as AbortSignal]);
-      facades.set(value, lifetime);
-      return lifetime;
+      const observation = observeBorrowedLifetime(value as AbortSignal, signal);
+      facades.set(value, observation);
+      return observation;
     }
     if (Array.isArray(value)) return Array.from(value, (item) => deliver(item, expose));
     // The map remains live for a borrower's subscription. Give it only lookup and
@@ -289,7 +322,7 @@ function guardOperations(signal: AbortSignal) {
     requireLiveBorrow(signal);
     let result;
     try {
-      const inputs = args.map(toPublisher);
+      const inputs = args.map(argument => toPublisher(argument));
       requireLiveBorrow(signal);
       result = Reflect.apply(method, receiver, inputs);
     } catch (reason) {
@@ -402,10 +435,10 @@ interface ServiceCapabilityEligibility {
 
 /** Exact factories created by the checked SDK. Composition admits native
  * adapters separately and never promotes an extension's self-description. */
-const guardedServiceFactories = new WeakSet<ServiceCapabilityFactory>();
+const guardedServiceFactories = new WeakMap<ServiceCapabilityFactory, string>();
 
-export function isGuardedServiceFactory(factory: ServiceCapabilityFactory) {
-  return guardedServiceFactories.has(factory);
+export function isGuardedServiceFactory(factory: ServiceCapabilityFactory, capability: string) {
+  return guardedServiceFactories.get(factory) === capability;
 }
 
 /** Declare typed resident operations using the same guarded boundary as a
@@ -433,7 +466,7 @@ export function defineServiceCapability<T>(key: string, accepts: (value: unknown
         });
         return openScopedPort(key, accepts, signal, commit => open({ grant: borrow.grant, signal }, commit));
       };
-      guardedServiceFactories.add(factory);
+      guardedServiceFactories.set(factory, key);
       return [key, factory];
     },
   });

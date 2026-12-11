@@ -61,6 +61,43 @@ test('Service.RawFactoryBoundary', async () => {
   await host.shutdown();
 });
 
+test('collection arguments gate callback delivery and opaque request objects are refused', async () => {
+  const host = createApplicationHost();
+  const checked = defineServiceCapability('collections', value => typeof value?.subscribe === 'function');
+  let callbacks;
+  registerPort(host, 'collections', checked.key, () => checked.provide(() => ({
+    subscribe(input) { callbacks = input; },
+  })));
+  await host.startServices();
+  const client = await consumer(host, 'consumer');
+  const lifetime = new AbortController();
+  const port = checked.read(client, lifetime.signal);
+  let deliveries = 0;
+  const notify = () => { deliveries++; };
+  const input = new Map([['nested', new Set([notify])]]);
+  port.subscribe(input);
+  const [deliver] = callbacks.get('nested');
+  deliver();
+  assert.equal(deliveries, 1);
+  assert.throws(() => port.subscribe(new (class Opaque { notify = notify; })()), /Unsupported capability argument/);
+  lifetime.abort();
+  deliver();
+  assert.equal(deliveries, 1);
+  await host.shutdown();
+});
+
+test('diagnostic property traps cannot throw private values through the borrow', async () => {
+  const host = createApplicationHost();
+  const checked = defineServiceCapability('diagnostics', value => typeof value?.read === 'function');
+  const privateOperation = () => 'private';
+  const error = new Proxy(new Error('failure'), { getOwnPropertyDescriptor() { throw privateOperation; } });
+  registerPort(host, 'diagnostics', checked.key, () => checked.provide(() => ({ read() { throw error; } })));
+  await host.startServices();
+  const client = await consumer(host, 'consumer');
+  assert.throws(() => checked.read(client).read(), { message: 'Context operation failed' });
+  await host.shutdown();
+});
+
 test('Service.RequiredNonGrantPortFailure', async () => {
   const failures = [];
   const host = createApplicationHost({ report: error => failures.push(error.message) });
@@ -130,7 +167,10 @@ test('Service.ReadinessAdmissionRace', async () => {
     const gate = new AbortController();
     const host = createApplicationHost({ report() {}, present: () => ({
       body: {}, activate() {}, close() {}, bounds: () => ({}),
-      ready() { if (phase === 'present') gate.abort(); },
+      ready() {
+        assert.notEqual(host.serviceStatus(output.key), 'ready', 'presenter reentry');
+        if (phase === 'present') gate.abort();
+      },
     }) });
     const provider = defineServiceCapability(source.key, value => {
       if (phase === 'validation') gate.abort();
@@ -268,4 +308,42 @@ test('Service.ComposedRetirementAndOutcome', async () => {
     assert.deepEqual([...entries.keys()].sort(), committedBeforeRetirement ? ['original', 'peer', 'successor'] : ['peer', 'successor']);
     await host.shutdown();
   }
+});
+
+test('published lifetime signals carry detached diagnoses', async () => {
+  const host = createApplicationHost();
+  const source = new AbortController();
+  const port = defineServiceCapability('lifetime', value => value?.lifetime instanceof AbortSignal);
+  registerPort(host, 'lifetime', port.key, () => port.provide(() => ({ lifetime: source.signal })));
+  await host.startServices();
+  const caller = await consumer(host, 'consumer');
+  const borrow = new AbortController();
+  const first = port.read(caller, borrow.signal).lifetime;
+  const second = port.read(caller).lifetime;
+  const privateReason = { write: () => assert.fail('Abort reason carried an operation') };
+  borrow.abort(privateReason);
+  assert.equal(first.aborted, true);
+  assert.equal(first.reason.name, 'AbortError');
+  assert.equal(second.aborted, false);
+  source.abort(privateReason);
+  assert.equal(second.aborted, true);
+  assert.equal(second.reason.name, 'AbortError');
+  assert.equal(first.reason.write, undefined);
+  assert.equal(second.reason.write, undefined);
+  await host.shutdown();
+});
+
+test('a checked factory is admitted only under its declared capability key', async () => {
+  const diagnostics = [];
+  const host = createApplicationHost({ report: error => diagnostics.push(error.message) });
+  const port = defineServiceCapability('declared', value => typeof value?.read === 'function');
+  const checkedOffer = () => port.provide(() => ({ read: () => 'valid' }));
+  registerPort(host, 'alias', 'other-key', () => ['other-key', checkedOffer()[1]]);
+  registerPort(host, 'original', port.key, checkedOffer);
+  await host.startServices();
+  const caller = await consumer(host, 'consumer');
+  assert.equal(caller.service('other-key'), undefined);
+  assert.equal(port.read(caller).read(), 'valid');
+  assert.match(diagnostics[0], /other-key/);
+  await host.shutdown();
 });

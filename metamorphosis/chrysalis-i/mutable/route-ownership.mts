@@ -46,8 +46,13 @@ export function createRouteOwnership() {
    * an identity only after its Document Save is acknowledged. Failure relinquishes the
    * reservation. A later generation is protected by identity comparison on every release. */
   /* <site id="route.reserve" contributes="concept:ResourceAcquisition assertion:ReserveBeforeIO"/> */
-  function reserve(grant: ApplicationGrant, cabinet: PreparedCabinet | undefined, id?: string) {
+  function reserve(grant: ApplicationGrant, cabinet: PreparedCabinet | undefined, id?: string, negotiation?: AbortSignal) {
     const owner = authenticate(grant);
+    const pending = negotiation ? AbortSignal.any([owner.signal, negotiation]) : owner.signal;
+    pending.throwIfAborted();
+    // First Save can admit a route after delivery. It then follows the live
+    // Application and lease, while an unfinished negotiation may own neither.
+    let acquiring = true;
     const occupiedInRoot = cabinet
       ? (occupied.get(cabinet) ?? new Map<string, symbol>())
       : undefined;
@@ -73,11 +78,12 @@ export function createRouteOwnership() {
     }
     /* <site id="route.pending-abort" contributes="assertion:PendingAbortRetention"/> */
     const abortPending = () => release('RetainMembership');
-    owner.signal.addEventListener('abort', abortPending, { once: true });
+    pending.addEventListener('abort', abortPending, { once: true });
     /** Admit the resolved resource only while the reserved membership still matches. */
     /* <site id="route.commit" implements="concept:ResourceAdmission"/> */
     function commit(lease: Resource) {
       authenticate(grant);
+      if (acquiring) pending.throwIfAborted();
       if (!cabinet) throw Error('Resource route requires a Cabinet');
       if (record) {
         const current = cabinet.workspace.getResourceRoute(record.id);
@@ -112,7 +118,7 @@ export function createRouteOwnership() {
      * Forget the grant's admission only after an actual removal returns successfully. */
     /* <site id="route.release" implements="concept:AcquisitionRetirement"/> */
     function release(disposition: RetirementDisposition) {
-      owner.signal.removeEventListener('abort', abortPending);
+      pending.removeEventListener('abort', abortPending);
       /* <site id="route.release-generation-guard" checks="assertion:StaleReleaseIsolation" contributes="assertion:CurrentReleaseCleanup"/> */
       if (!routeId || occupiedInRoot?.get(routeId) !== token) return;
       try {
@@ -128,6 +134,8 @@ export function createRouteOwnership() {
     }
     return {
       owner,
+      /** Recheck this exact negotiation through the last asynchronous read. */
+      pending,
       record,
       get id() {
         return routeId;
@@ -136,7 +144,8 @@ export function createRouteOwnership() {
       release,
       /* <site id="route.mark-live" contributes="assertion:InstallLiveCleanup"/> */
       markLive() {
-        owner.signal.removeEventListener('abort', abortPending);
+        acquiring = false;
+        pending.removeEventListener('abort', abortPending);
       },
     };
   }

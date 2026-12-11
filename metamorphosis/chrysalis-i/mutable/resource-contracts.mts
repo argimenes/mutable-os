@@ -148,6 +148,9 @@ export type GrantVerifier = ReturnType<typeof createApplicationHost>['authentica
 export interface ResourceAcquisition {
   /** Opaque lifetime issued by the host bound to this Cabinet service. */ grant: ApplicationGrant;
   /** How to acquire the Document. */ request: ResourceRequest;
+  /** Optional narrower negotiation lifetime. A delivered lease follows its
+   * original Application grant and ResourceService authority thereafter. */
+  negotiation?: AbortSignal;
   /** Mount one occurrence on demand and return its release. */ present(
     resource: Resource,
     ref: Ref,

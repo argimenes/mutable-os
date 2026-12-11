@@ -31,7 +31,7 @@ export function createServiceFactoryAdmission(bindings: readonly AuthorityManage
     /* <site id="service.admit-factory-boundary" contributes="assertion:ServiceUniversalLifetimeEnforcement"/> */
     for (const [capability, factory] of factories) {
       const adapter = adapters.get(factory);
-      if (!isGuardedServiceFactory(factory) &&
+      if (!isGuardedServiceFactory(factory, capability) &&
           !(adapter?.definition === definition && adapter.capability === capability && adapter.authority))
         throw Error('Service factory is not admitted: ' + capability);
     }
