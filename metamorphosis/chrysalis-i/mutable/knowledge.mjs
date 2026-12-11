@@ -29,6 +29,7 @@ export function createKnowledgeService(seed = fixture, wait = () => Promise.reso
     signal?.throwIfAborted();
   }
   const reader = {
+    families: Object.freeze(kinds),
     async resolve(ids, signal) {
       await check(signal);
       return new Map([...ids].map((id) => [id, structuredClone(tables.get('entities').get(id))]));

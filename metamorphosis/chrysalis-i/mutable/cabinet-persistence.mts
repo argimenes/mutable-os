@@ -21,13 +21,18 @@ export function createCabinetPersistence(
 ) {
   // This private record is the sole selection. Its identity lasts from one actual
   // selection change to the next, including an interval with no Cabinet selected.
-  let selection: { readonly cabinet?: PreparedCabinet } = {};
+  // The controller retires consumers immediately, including pending I/O and tickets.
+  let selection: { readonly cabinet?: PreparedCabinet; readonly controller: AbortController } = {
+    controller: new AbortController(),
+  };
   /** Install a different selection and retire the previous interval's observations in
    * one synchronous turn. Reusing the active object without withdrawal keeps its interval. */
   /* <site id="persistence.select-cabinet" represents="concept:ContinuousCabinetActivation" contributes="assertion:ContinuousActivationIsolation"/> */
   function selectCabinet(next?: PreparedCabinet) {
     if (selection.cabinet === next) return;
-    selection = { cabinet: next };
+    const prior = selection;
+    selection = { cabinet: next, controller: new AbortController() };
+    prior.controller.abort();
     withdrawObservations();
   }
   function root() {
@@ -112,6 +117,10 @@ export function createCabinetPersistence(
     /** Borrow identity for comparison only. The participant SDK never receives this record. */
     get observationInterval(): object {
       return selection;
+    },
+    /** Expose only the local interval signal and its server route to host composition. */
+    get knowledgeActivation() {
+      return selection.cabinet && { root: selection.cabinet.id, signal: selection.controller.signal };
     },
     use: selectCabinet,
   };

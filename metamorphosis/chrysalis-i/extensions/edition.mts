@@ -40,14 +40,19 @@ import {
   isInspectableScholarlyHeader,
   openScholarlyInspection,
 } from './edition-scholarly-inspection.mjs';
+import { entityReferenceKey } from '../media/knowledge-reference.mjs';
 import { entityTypes } from './edition-mentions.mjs';
 /** Readers a publisher can lend to its edition for explicit inspection. The publisher
  * owns catalogue access. Each mounted occurrence owns delivery of its reading results. */
 export interface ScholarlyReaders {
   /** Optional edition-owned interpretation of a date under its durable scholarly binding. */
   readDate?: typeof import('../media/tei-date.mjs').readTeiDate;
-  /** Optional independent exact-ID lookup for a historical Trait attribution. Called
-   * on explicit inspection only. A missing reader leaves authored references usable. */
+  /** Canonical reader for one explicit historical inspection. The dialog owns
+   * the result lifetime and stops delivery when it closes. */
+  readKnowledge?: (source: 'codex/claim-reference' | 'codex/trait-reference', target: string,
+    lifetime: AbortSignal) => Promise<import('../mutable/knowledge-contracts.mts').KnowledgeInspection>;
+  /** Independent historical label catalogue for publishers without a canonical
+   * reader. A catalogue label supplies no joined record or attribution. */
   readTrait?: (id: string) => Promise<
     | {
         /** Stable original Claim ID. */ id: string;
@@ -144,11 +149,15 @@ export function mountEditionOccurrence(
     if (hits.some((hit) => isInspectableScholarlyHeader(hit.header)))
       surface.element.title = 'Inspect scholarly annotation (Alt+click or Alt+Enter)';
     else surface.element.removeAttribute('title');
-    if (view.resonance)
-      for (const hit of hits.filter((h) => entityTypes.includes(h.header.type)))
+    if (view.resonance) {
+      const targets = new Set(hits.filter(hit => entityTypes.includes(hit.header.type))
+        .map(hit => entityReferenceKey(hit.header.value)));
+      targets.delete(undefined);
+      if (targets.size)
         for (const type of entityTypes)
-          for (const h of lease.semantics.headers(type))
-            if (h.value === hit.header.value) ids.push(h.id);
+          for (const header of lease.semantics.headers(type))
+            if (targets.has(entityReferenceKey(header.value))) ids.push(header.id);
+    }
     ink.request(pointer, ids);
   }
   /** Query only the addressed scalar gap. The semantic command and pointer gesture
@@ -162,6 +171,7 @@ export function mountEditionOccurrence(
       surface.signal,
       context.readTrait,
       context.readDate,
+      context.readKnowledge,
     );
   }
   function canInspect(fromInspectionControl = false) {

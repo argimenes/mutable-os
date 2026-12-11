@@ -310,6 +310,7 @@ export function createResourceService(
     get busy() {
       return operations > 0;
     },
+    get knowledgeActivation() { return cabinets.knowledgeActivation; },
     use: cabinets.use,
     list,
   };

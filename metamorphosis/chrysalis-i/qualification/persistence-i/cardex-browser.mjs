@@ -17,6 +17,8 @@ import { createRequire } from 'node:module';
 import { createInterface } from 'node:readline';
 import { spawn } from 'node:child_process';
 import { build } from 'esbuild';
+import { openCabinetKnowledge } from '../../host/cabinet-knowledge.mjs';
+import { randomUUID } from 'node:crypto';
 
 const pkg = fileURLToPath(new URL('../../', import.meta.url));
 const { chromium } = createRequire(path.join(pkg, '../../atlas-viewer/package.json'))('playwright-core');
@@ -89,8 +91,11 @@ try {
           }
         })().catch(() => {});
       }
-      if (request?.op === 'activate' && response.ok)
+      if (request?.op === 'activate' && response.ok) {
+        window.currentInterval?.abort();
         window.currentRoot = await response.clone().json();
+        window.currentInterval = new AbortController();
+      }
       if (request?.op === 'knowledge-write' && response.ok && window.dropWriteAcknowledgement) {
         window.dropWriteAcknowledgement = false;
         throw Error('Test interruption after commit response');
@@ -117,7 +122,7 @@ try {
         if (!response.ok) throw Object.assign(Error(value.error), {code:value.code});
         return value;
       }
-    }, () => window.currentRoot);
+    }, () => ({ root: window.currentRoot.id, signal: window.currentInterval.signal }));
     window.probe = access(headless.signal, 'reader');
     window.commits = [];
     probe.observe(() => { throw Error('Independent failing consumer'); });
@@ -133,7 +138,11 @@ try {
   await page.evaluate(() => { window.dropWriteAcknowledgement = true; });
   await apply();
   await status('acknowledgement lost');
-  await apply();
+  await cardex.getByRole('button', { name: 'Claims', exact: true }).click();
+  await status('Retry or abandon');
+  await cardex.getByRole('button', { name: 'Close Cardex' }).click();
+  await cardex.getByRole('button', { name: 'Retry submitted operation' }).waitFor();
+  await cardex.getByRole('button', { name: 'Retry submitted operation' }).click();
   await status('Entity saved');
   await page.waitForFunction(() => window.commits.length === 1);
   const created = await page.evaluate(() => commits[0]);
@@ -165,6 +174,47 @@ try {
   assert.notDeepEqual(await fs.readFile(path.join(root, filename)), contents);
   assert.equal(await page.evaluate(from => calls.slice(from).filter(op => op.startsWith('knowledge-')).length, callsBefore), 0);
 
+  await flow.evaluate(element => {
+    const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      if (node.length < 3) continue;
+      const range = document.createRange();
+      range.setStart(node, 0);
+      range.setEnd(node, 3);
+      getSelection().removeAllRanges();
+      getSelection().addRange(range);
+      return;
+    }
+    throw Error('No native text selection for Scry');
+  });
+  await page.keyboard.press('Control+k');
+  const scry = panel('Scry');
+  const query = scry.getByRole('textbox', { name: 'Scry command' });
+  await query.fill('@Persistence witness revised');
+  await scry.getByRole('button', { name: 'Persistence witness revised', exact: true }).click();
+  await scry.getByRole('button', { name: 'Link passages', exact: true }).click();
+  await query.waitFor({ state: 'detached' });
+  await page.keyboard.press('Control+s');
+  await page.waitForFunction(() => !document.querySelector('.tabbar .current')?.textContent.includes('•'));
+  const authored = JSON.parse(await fs.readFile(path.join(root, filename), 'utf8'));
+  const expectedTarget = { cabinet: created.cabinet, namespace: 'mutable/cabinet-knowledge@1', family: 'entities', id: created.id };
+  assert.ok(JSON.stringify(authored.standoff).includes(created.id));
+  const propertyValues = value => value && typeof value === 'object'
+    ? [value, ...Object.values(value).flatMap(propertyValues)] : [];
+  assert.deepEqual(propertyValues(authored.standoff).find(value => value.namespace === expectedTarget.namespace), expectedTarget);
+  const historicalLexical = propertyValues(JSON.parse(contents).standoff)
+    .filter(row => row.type?.includes('entity-reference') && typeof row.value === 'string')
+    .map(row => row.value);
+  assert.ok(historicalLexical.length);
+  for (const value of historicalLexical) assert.ok(JSON.stringify(authored).includes(value));
+  const otherKnowledge = openCabinetKnowledge(other);
+  try {
+    otherKnowledge.write({
+      id: created.id, operationId: randomUUID(), expected: null, fields: { name: 'Different meaning in Cabinet B' },
+    });
+  } finally { otherKnowledge.close(); }
+  await fs.copyFile(path.join(root, filename), path.join(other, filename));
+
   const choice = async cabinet => {
     await page.locator('#cabinet-menu').click();
     await panel('Cabinet').getByRole('button', { name: path.basename(cabinet), exact: true }).click();
@@ -174,6 +224,14 @@ try {
   assert.match(await page.evaluate(async id => {
     try { await probe.resolve([id]); return ''; } catch (error) { return error.message; }
   }, created.id), /unavailable/i);
+  await flint.locator('.tree button').filter({ hasText: filename }).click();
+  await flint.locator('.flow[contenteditable]').first().focus();
+  await page.locator('#launcher').getByRole('button', { name: 'LER', exact: true }).click();
+  const ler = panel('LER');
+  await ler.getByRole('button', { name: created.id + ' · 1', exact: true }).click();
+  await ler.getByText('Target unavailable', { exact: true }).waitFor();
+  assert.equal(await ler.getByText('Different meaning in Cabinet B').count(), 0);
+  assert.deepEqual(JSON.parse(await fs.readFile(path.join(other, filename), 'utf8')), authored);
   if (historical) {
     await choice(historical);
     await openCardex();
@@ -181,6 +239,16 @@ try {
     await cardex.locator('.record-row').filter({ hasText: /^Florence/ }).first().click();
     await cardex.locator('.record-form small').filter({ hasText: /^(671ee7e7|7c6fe424)-/ }).waitFor();
     browserEvidence.historicalRecord = await cardex.locator('.record-form small').textContent();
+    await cardex.getByRole('button', { name: 'Claims', exact: true }).click();
+    await cardex.locator('.record-row').filter({ hasText: /unfortunate/ }).click();
+    await cardex.getByText(/Characteristic/).waitFor();
+    await cardex.getByRole('button', { name: 'The country round Prato', exact: true }).click();
+    await cardex.locator('.record-form small').filter({ hasText: '29af941f-e448-4e4f-9fc4-b6499675ec59' }).waitFor();
+    await cardex.getByRole('button', { name: 'Relationships', exact: true }).click();
+    await cardex.getByText(/dominant-in/).first().click();
+    await cardex.locator('.record-form').getByText(/source/).first().waitFor();
+    await cardex.locator('.record-form').getByText(/target/).first().waitFor();
+    browserEvidence.historicalCardex = true;
   }
 
   await page.close();
@@ -188,6 +256,11 @@ try {
   const reopened = await browser.newPage({ viewport: { width: 1440, height: 950 } });
   reopened.setDefaultTimeout(10000);
   await reopened.goto(await startHost(root));
+  const reopenedFlint = reopened.locator('.pane').filter({ has: reopened.locator('.titlebar strong', { hasText: 'Flint' }) });
+  await reopenedFlint.locator('.tree button').filter({ hasText: filename }).click();
+  await reopenedFlint.locator('.flow[contenteditable]').first().focus();
+  await reopened.locator('#launcher').getByRole('button', { name: 'LER', exact: true }).click();
+  await reopened.getByRole('button', { name: 'Persistence witness revised · 1', exact: true }).waitFor();
   await reopened.locator('#launcher').getByRole('button', { name: 'Cardex' }).click();
   await reopened.getByRole('button', { name: 'Persistence witness revised', exact: true }).dispatchEvent('click');
   await reopened.locator('.record-form small').filter({ hasText: created.id }).waitFor();
@@ -195,7 +268,8 @@ try {
   console.log(JSON.stringify({ chrome: browser.version(), ...browserEvidence, id: created.id,
     cabinet: created.cabinet, revision: edited.revision, headlessCommits: 2,
     recoveredLostAcknowledgement: true, retiredCapabilityRefused: true, nativeSaveIsolated: true,
-    typingKnowledgeRequests: 0, coldReopen: true }, null, 2));
+    typingKnowledgeRequests: 0, coldReopen: true, qualifiedReference: expectedTarget, cabinetCollisionRefused: true,
+    historicalLexicalValuesPreserved: historicalLexical.length, uncertainCloseAndNavigationVetoed: true }, null, 2));
 } finally {
   await browser?.close();
   await stopHost();

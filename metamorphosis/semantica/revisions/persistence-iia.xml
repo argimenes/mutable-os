@@ -1,0 +1,392 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Cabinet: ../../ontology/glossary.md#concept-cabinet. -->
+<revision
+  id="PersistenceIIA"
+  language="Semantica"
+  version="0.2-experimental"
+  baseline="fd827e83d5b8bb14148a0db9788bf7192698e10a">
+
+  <assertion
+    id="QualifiedKnowledgeReferenceContinuity"
+    concerns="concept:ResourceOwnership concept:DocumentIdentity"
+    bearer="concept:CabinetKnowledgeAuthority concept:ScholarlyMediaExtension"
+    modality="requirement">
+
+    <scope>
+      Persistent Knowledge references in authored
+      Documents and their derived presentations.
+    </scope>
+
+    <when>
+      A reference is authored, resolved, saved,
+      reopened or encountered in another Cabinet.
+    </when>
+
+    <ensures>
+      Newly authored persistent references retain
+      sufficient durable qualification to identify
+      their intended canonical target independently
+      of the current activation or presentation.
+    </ensures>
+
+    <ensures>
+      Equal unqualified record identifiers do not
+      establish identity across distinct canonical
+      Knowledge namespaces.
+    </ensures>
+
+    <ensures>
+      A change of Cabinet context cannot silently
+      substitute a different canonical target.
+    </ensures>
+
+    <ensures>
+      Resolution, grouping, observation and navigation
+      preserve the applicable target qualification.
+    </ensures>
+
+    <ensures>
+      Preserve historical lexical identifiers and
+      source meaning. Unknown qualification remains
+      explicitly unresolved or ambiguous.
+    </ensures>
+
+    <ensures>
+      Unavailable resolution does not destroy or
+      reinterpret authored reference information.
+    </ensures>
+
+  </assertion>
+
+  <assertion
+    id="CoherentKnowledgeRecoveryPoint"
+    concerns="concept:ComputationalCoherence concept:ResourceOwnership concept:KnowledgeRecordWrite"
+    bearer="concept:CabinetPersistence concept:CabinetKnowledgeAuthority"
+    modality="requirement">
+
+    <scope>
+      Acquisition, publication and restoration of
+      a recoverable current-store and audit-store pair.
+    </scope>
+
+    <when>
+      A database-pair snapshot is produced or
+      restored for subsequent canonical operations.
+    </when>
+
+    <ensures>
+      Establish a coherent recovery boundary across
+      canonical records, pending receipts and delivered
+      operation receipts.
+    </ensures>
+
+    <ensures>
+      A restored receipt cannot establish successful
+      commitment of an operation absent from the
+      restored canonical history.
+    </ensures>
+
+    <ensures>
+      Legitimate subsequent mutations may supersede
+      an earlier committed result without invalidating
+      the historical receipt for that earlier operation.
+    </ensures>
+
+    <ensures>
+      Prevent or coordinate interfering mutations,
+      migrations and audit delivery while establishing
+      the recovery point.
+    </ensures>
+
+    <ensures>
+      Refuse ordinary writable recovery when
+      coherence of the restored pair cannot be
+      established through the admitted contract.
+    </ensures>
+
+    <ensures>
+      Database-pair recovery does not establish
+      recovery of native Document files.
+    </ensures>
+
+  </assertion>
+
+  <assertion
+    id="ContinuousKnowledgeCapabilityEligibility"
+    concerns="concept:ContinuousCabinetActivation concept:LifetimeScopedObservation"
+    bearer="concept:CabinetKnowledgeAuthority concept:CabinetPersistence"
+    modality="requirement">
+
+    <scope>
+      Knowledge acquisitions, operations and
+      observations under one continuous activation.
+    </scope>
+
+    <when>
+      A Cabinet is withdrawn, replaced or reactivated,
+      including reuse of a prepared Cabinet object.
+    </when>
+
+    <ensures>
+      Capability eligibility belongs to its original
+      continuous activation and applicable grant.
+    </ensures>
+
+    <ensures>
+      Reactivation cannot revive a retired capability.
+    </ensures>
+
+    <ensures>
+      Pending acquisition and operation results
+      cannot enter a superseding activation.
+    </ensures>
+
+    <ensures>
+      Retain the distinction between refusal before
+      commitment, durable commitment and unavailable
+      acknowledgement.
+    </ensures>
+
+  </assertion>
+
+  <assertion
+    id="UncertainMutationContinuity"
+    concerns="concept:KnowledgeRecordWrite concept:ApplicationSovereignty"
+    bearer="concept:Cardex concept:CabinetKnowledgeAuthority"
+    modality="requirement">
+
+    <scope>
+      An admitted operation whose committed outcome
+      has not been acknowledged to its originating
+      consumer.
+    </scope>
+
+    <when>
+      A participant retries, navigates away from
+      or retires an uncertain mutation interaction.
+    </when>
+
+    <ensures>
+      Equivalent retry preserves the original
+      logical operation identity and request.
+    </ensures>
+
+    <ensures>
+      Uncertainty is not represented as established
+      failure or established success.
+    </ensures>
+
+    <ensures>
+      A form transition or Application retirement
+      does not silently reinterpret an uncertain
+      operation as a new logical mutation.
+    </ensures>
+
+    <ensures>
+      Recovery, withdrawal and explicit abandonment
+      remain distinguishable.
+    </ensures>
+
+  </assertion>
+
+  <assertion
+    id="PersistentSemanticInspection"
+    concerns="concept:ResourceOwnership concept:ApplicationSovereignty"
+    bearer="concept:CabinetKnowledgeAuthority"
+    modality="requirement">
+
+    <scope>
+      Read-only inspection of persistent Claims,
+      Traits, Relationships and related records.
+    </scope>
+
+    <when>
+      An authorised consumer requests a semantic
+      record or its associated participants,
+      qualifiers or endpoints.
+    </when>
+
+    <ensures>
+      Preserve canonical record identity, type,
+      revision, source namespace and available
+      attribution.
+    </ensures>
+
+    <ensures>
+      Preserve participant identities and roles,
+      qualifier semantics, relationship direction
+      and relevant authored values.
+    </ensures>
+
+    <ensures>
+      A Trait is interpreted according to the
+      existing canonical Knowledge model rather
+      than reconstructed from a presentation label.
+    </ensures>
+
+    <ensures>
+      Distinguish missing, retired, unavailable,
+      ambiguous and unqualified information.
+    </ensures>
+
+    <ensures>
+      A read does not create, modify or implicitly
+      repair canonical Knowledge records or
+      authored Documents.
+    </ensures>
+
+    <ensures>
+      Joined semantic results identify their
+      applicable read consistency boundary.
+      Bounded results disclose incomplete coverage.
+    </ensures>
+
+  </assertion>
+
+  <assertion
+    id="ScholarlyKnowledgeResolution"
+    concerns="concept:ScholarlyInspection concept:ScholarlyConventionBinding"
+    bearer="concept:ScholarlyMediaExtension concept:CabinetKnowledgeAuthority"
+    modality="requirement">
+
+    <scope>
+      Inspection of authored scholarly references
+      through persistent Knowledge capabilities.
+    </scope>
+
+    <when>
+      A participant inspects a historical Trait,
+      Claim or related semantic reference.
+    </when>
+
+    <ensures>
+      Resolve through the applicable source
+      namespace and public Knowledge reader.
+    </ensures>
+
+    <ensures>
+      Presentation labels are derived from
+      identified semantic records without becoming
+      substitutes for those records.
+    </ensures>
+
+    <ensures>
+      Missing providers or unavailable references
+      preserve authored information and expose
+      an appropriate diagnostic.
+    </ensures>
+
+    <ensures>
+      A retired inspection cannot receive or
+      publish late results into another occurrence.
+    </ensures>
+
+  </assertion>
+
+  <assertion
+    id="DiscoverableKnowledgeCapabilities"
+    concerns="concept:ExtensionFirstConstruction concept:EarnedGenerality concept:ApplicationSovereignty"
+    bearer="concept:ChangeAuthor concept:Cardex"
+    modality="requirement">
+
+    <scope>
+      Knowledge provider variation and independent
+      Application consumption.
+    </scope>
+
+    <when>
+      A provider admits another record family,
+      query capability or mutation operation.
+    </when>
+
+    <ensures>
+      Consumers discover applicable capabilities
+      through declared contracts rather than
+      infer them solely from backend identity.
+    </ensures>
+
+    <ensures>
+      Read capability does not imply mutation
+      authority.
+    </ensures>
+
+    <ensures>
+      Persistent and transient providers can
+      participate through appropriate shared
+      contracts without competing for canonical
+      authority.
+    </ensures>
+
+    <ensures>
+      Neither Desktop nor unrelated Applications
+      acquire knowledge of specialist record
+      families or persistence implementation details.
+    </ensures>
+
+  </assertion>
+
+  <scenario>
+    Author a qualified reference in Cabinet A.
+    Open its saved Document in Cabinet B, containing
+    an equal GUID with different meaning. Verify
+    that the original target is preserved and that
+    no silent substitution occurs.
+  </scenario>
+
+  <scenario>
+    Cold-open historical references lacking the
+    new qualification. Preserve their lexical
+    information and expose uncertainty where
+    source interpretation cannot be established.
+  </scenario>
+
+  <scenario>
+    Attempt a canonical mutation and audit delivery
+    between current-store and audit-store snapshot
+    acquisition. Verify coherent exclusion or
+    coordination. Restore and retry the operation.
+  </scenario>
+
+  <scenario>
+    Withdraw and reactivate the same prepared
+    Cabinet object. Exercise earlier Knowledge
+    acquisitions, operations and observations.
+    Verify that retired capabilities remain retired.
+  </scenario>
+
+  <scenario>
+    Lose a successful CARDex mutation acknowledgement.
+    Attempt form navigation or Application closure.
+    Verify that subsequent recovery does not duplicate
+    or silently reinterpret the original operation.
+  </scenario>
+
+  <scenario>
+    Retrieve a genuine historical Claim with its
+    available participants and qualifiers. Resolve
+    its referenced Entities without mutating any
+    canonical record.
+  </scenario>
+
+  <scenario>
+    Inspect an authored historical Trait reference
+    using the canonical Claim and its subject and
+    characteristic. Repeat with an unavailable
+    participant or interpretation provider.
+  </scenario>
+
+  <scenario>
+    Supply CARDex with a read-only semantic provider
+    and an independently implemented Entity writer.
+    Verify that available operations reflect the
+    supplied capabilities rather than a backend flag.
+  </scenario>
+
+  <scenario>
+    Increase unrelated Knowledge populations.
+    Measure exact lookup, bounded discovery and
+    ordinary text editing. Verify that ordinary
+    editing introduces no new database work.
+  </scenario>
+
+</revision>

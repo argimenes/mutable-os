@@ -1,22 +1,24 @@
 /** Show an explicit reading of scholarly headers selected by one occurrence.
- * The dialog displays a snapshot taken at the gesture. Only the independent Trait
- * reader can supply a catalogue label. Neither rendering nor text input enters it.
+ * The dialog displays an authored header captured at the gesture and keeps each
+ * joined result with its own header. Rendering and typing do not invoke its readers.
  *
  * Glossary
  * [Property](../../ontology/glossary.md#term-property) — the authored header being inspected.
  * [Occurrence](../../ontology/glossary.md#term-occurrence) — the view whose lifetime owns this dialog.
  */
+import { isHistoricalTraitId } from '../media/trait-reference.mjs';
 import { inspectTraitReference, readTeiDate, editionProperties } from '@metamorphosis/chrysalis-i1/media/providers';
 
 /** Limit inspection to the recognised scholarly types at the selected scalar gap. */
 export function isInspectableScholarlyHeader(header) {
-  return header.type === editionProperties.teiDate || header.type === editionProperties.traitReference;
+  return header.type === editionProperties.teiDate || header.type === editionProperties.traitReference ||
+    header.type === editionProperties.claimReference;
 }
 
 /** Open a dismissible reading at a real input gesture. Author strings enter as text
  * only. Closing the dialog or retiring its Text surface suppresses late lookup results.
  * A header with several overlapping Segments is shown once by its own identity. */
-export function openScholarlyInspection(owner, hits, lifetime, readTrait, readDate = readTeiDate) {
+export function openScholarlyInspection(owner, hits, lifetime, readTrait, readDate = readTeiDate, readKnowledge) {
   const headers = new Map();
   for (const { header } of hits)
     if (isInspectableScholarlyHeader(header)) headers.set(header.id, header);
@@ -28,8 +30,11 @@ export function openScholarlyInspection(owner, hits, lifetime, readTrait, readDa
   const close = document.createElement('button');
   close.textContent = 'Close';
   close.onclick = () => dialog.close();
-  const retire = () => { if (dialog.open) dialog.close(); dialog.remove(); };
+  const inspection = new AbortController();
+  const scope = AbortSignal.any([lifetime, inspection.signal]);
+  const retire = () => { inspection.abort(); if (dialog.open) dialog.close(); dialog.remove(); };
   dialog.addEventListener('close', () => {
+    inspection.abort();
     lifetime.removeEventListener('abort', retire);
     dialog.remove();
   }, { once: true });
@@ -42,8 +47,10 @@ export function openScholarlyInspection(owner, hits, lifetime, readTrait, readDa
   /* <site id="edition.inspect-live-header" checks="assertion:ScholarlyInspectionContinuity"/> */
   for (const header of headers.values()) {
     if (!dialog.open || lifetime.aborted) break;
+    const section = document.createElement('section');
     const row = document.createElement('p');
-    close.before(row);
+    section.append(row);
+    close.before(section);
     if (header.type === editionProperties.teiDate) {
       let date;
       try {
@@ -60,13 +67,53 @@ export function openScholarlyInspection(owner, hits, lifetime, readTrait, readDa
         date.precision, date.diagnostic, date.diagnostic && JSON.stringify(authored),
         date.diagnostic && header.value != null && JSON.stringify(header.value)]
         .filter(Boolean).join(' · ');
+    } else if (readKnowledge || header.type === editionProperties.claimReference) {
+      const trait = header.type === editionProperties.traitReference;
+      const caption = trait ? 'Trait' : 'Claim';
+      const target = header.value;
+      row.textContent = caption + ' · ' + String(target);
+      if (!isHistoricalTraitId(target) || !readKnowledge) {
+        row.textContent += ' · Interpretation unavailable';
+        continue;
+      }
+      /* <site id="edition.inspect-canonical-claim" contributes="assertion:ScholarlyKnowledgeResolution"/> */
+      const source = trait ? 'codex/trait-reference' : 'codex/claim-reference';
+      void Promise.resolve().then(() => {
+        scope.throwIfAborted();
+        return readKnowledge(source, target, scope);
+      }).then(result => {
+        if (!dialog.open || scope.aborted) return;
+        const record = result.record;
+        if (result.status !== 'resolved' || !record || record.id !== target || (trait && record.type !== 'Trait')) {
+          row.textContent += ' · ' + (result.status === 'resolved' ? 'unavailable' : result.status);
+          return;
+        }
+        row.textContent = [caption, record.name, target, record.target?.cabinet].filter(Boolean).join(' · ');
+        for (const member of [...(record.participants ?? []), ...(record.qualifiers ?? [])]) {
+          const detail = document.createElement('p');
+          const role = member.role === 'type-of' && trait ? 'Characteristic' : member.role ?? 'Unspecified role';
+          detail.textContent = [role, member.name, member.status !== 'resolved' ? member.status : undefined,
+            member.target.id, member.time?.expression, member.time?.precision].filter(Boolean).join(' · ');
+          section.append(detail);
+        }
+        if (record.attribution || record.attributes?.legacyImport || result.complete === false) {
+          const provenance = document.createElement('p');
+          provenance.textContent = [record.attribution?.createdByActorGuid,
+            record.attribution?.createdUtc, record.attributes?.legacyImport?.rule,
+            result.complete === false ? 'Some attached records are outside this inspection window' : undefined]
+            .filter(Boolean).join(' · ');
+          section.append(provenance);
+        }
+      }).catch(() => {
+        if (dialog.open && !scope.aborted) row.textContent += ' · Knowledge unavailable';
+      });
     } else {
       row.textContent = 'Trait · ' + header.value;
       void inspectTraitReference(header, readTrait).then(result => {
         if (!dialog.open || lifetime.aborted) return;
         const label = result.status === 'resolved' ? result.record.name ?? 'Unlabelled attribution'
           : result.status === 'unavailable' ? 'Catalogue unavailable' : 'Unresolved attribution';
-        row.textContent = 'Trait · ' + label + ' · ' + result.target;
+        row.textContent = 'Trait · ' + label + ' · ' + result.target + ' · Catalogue label';
       });
     }
   }

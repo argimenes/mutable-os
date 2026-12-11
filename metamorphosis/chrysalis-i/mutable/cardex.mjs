@@ -1,15 +1,21 @@
-/** Tabbed administration for supplied Knowledge capabilities. The application knows
- * neither Flint nor a database. Source identifiers survive all edits and deletion.
- *
+/** CARDex presents a supplied reader and independently available mutation ports.
  * Glossary
- * [Provider](../../ontology/glossary.md#term-provider) — source of the current knowledge records.
+ * [Provider](../../ontology/glossary.md#term-provider) — source of the current Knowledge records.
+ * [Uncertain write](../../ontology/glossary.md#term-uncertain-write) — a submitted operation whose outcome is unconfirmed.
  */
+import { isCabinetKnowledgeTarget } from '@metamorphosis/chrysalis-i1/knowledge/identity';
 import { action, el, input, latestQuery } from './ui.mjs';
-/** Open the supplied catalogue. Only the Document tab asks its caller for a fresh summary.
- * @param {HTMLElement} panel @param {import('./knowledge-contracts.mts').KnowledgeService | import('./knowledge-contracts.mts').PersistentKnowledgeService} service
- * @param {AbortSignal} signal
- * @param {()=>ReturnType<import('@metamorphosis/chrysalis-i1/edition').DocumentSummarySource['inspect']>|undefined} inspectDocument */
-export function mountCardex(panel, service, signal, inspectDocument) {
+
+const legacyFamilies = ['entities', 'relationships', 'claims'];
+
+/** Mount one catalogue with an optional Document summary. The definition owns
+ * unresolved operations by durable Cabinet so forced retirement in this Desktop
+ * can reopen the exact request. The returned review methods govern normal close. */
+export function mountCardex(panel, service, signal, inspectDocument, recovery = new Map()) {
+  const { reader, entityWriter } = service;
+  // The revision-checked writer and the session editor expose different operations.
+  const sessionWrite = !entityWriter && service.write?.bind(service);
+  const families = reader.families ?? legacyFamilies;
   const tabs = el('nav', 'card-tabs'),
     tools = el('div', 'card-tools'),
     term = input('Search records'),
@@ -17,54 +23,176 @@ export function mountCardex(panel, service, signal, inspectDocument) {
     sort = el('select'),
     rows = el('div', 'records'),
     pager = el('div', 'pager'),
-    detail = el('div', 'record-form');
-  for (const s of ['Active', 'Deleted']) filter.add(new Option(s));
-  for (const s of ['name', 'type', 'id']) sort.add(new Option(s));
-  let kind = 'entities',
-    offset = 0;
-  const size = 12,
-    lookup = latestQuery(signal);
-  const persistent = service.mode === 'persistent';
-  const notice = el('p');
+    detail = el('div', 'record-form'),
+    notice = el('p'),
+    recover = el('div', 'operation-recovery');
+  for (const value of ['Active', 'Deleted']) filter.add(new Option(value));
+  for (const value of ['name', 'type', 'id']) sort.add(new Option(value));
   notice.setAttribute('role', 'status');
-  // A visible form owns its exact record image and any uncertain operation.
-  // A new form invalidates all outstanding asynchronous detail updates.
+  const size = 12;
+  const lookup = latestQuery(signal);
+  const lookupDetail = latestQuery(signal);
+  let kind = families[0] ?? 'document';
+  let offset = 0;
+  // The current pane object guards asynchronous detail and save publication.
   let form;
-  async function inspectRecord(id) {
+  // Only one active submission per mounted window. Before dispatch it moves into
+  // the definition's recovery map. Refusal or acknowledgement retires that entry.
+  let attempt;
+  let busy = false;
+  let ready = !entityWriter;
+  let cabinet;
+  // Monotonic close revision. An outstanding attempt changing during a host guard
+  // invalidates the old decision, even if the panel returns to an idle state.
+  let closeRevision = 0;
+
+  function mayNavigate() {
+    if (!busy && !attempt) return true;
+    notice.textContent = busy ? 'Wait for the submitted operation' : 'Retry or abandon the unconfirmed operation first';
+    return false;
+  }
+
+  function renderRecovery() {
+    recover.replaceChildren();
+    if (!attempt || busy) return;
+    recover.append(
+      el('p', '', 'Unconfirmed operation · ' + (attempt.fields.name ?? attempt.id)),
+      action('Retry submitted operation', () => submitEntity(attempt)),
+      action('Abandon retry', () => {
+        if (busy || !attempt) return;
+        if (!globalThis.confirm('Abandon recovery? The submitted operation may already have committed.')) return;
+        recovery.delete(cabinet);
+        attempt = undefined;
+        closeRevision++;
+        renderRecovery();
+        notice.textContent = 'Retry abandoned. Inspect the current records before submitting another operation.';
+        refresh();
+      }),
+    );
+  }
+
+  /** Dispatch that logical operation and keep an immutable retry image before
+   * I/O. An outgoing result may retire recovery without publishing into a closed panel. */
+  /* <site id="cardex.retain-uncertain-operation" contributes="assertion:UncertainMutationContinuity"/> */
+  async function submitEntity(request) {
+    if (signal.aborted || !ready || busy || (attempt && attempt !== request)) return;
+    const retry = !!attempt;
+    busy = true;
+    closeRevision++;
+    attempt = request;
+    recovery.set(cabinet, request);
+    renderRecovery();
+    let installed;
+    try {
+      installed = await entityWriter.write('entities', { ...request.fields, id: request.id }, {
+        operationId: request.operationId, expected: request.expected,
+      });
+      // If this panel retired, leave the request available to the next panel.
+      // Retrying its established receipt provides the successor an acknowledgement.
+      if (!signal.aborted && recovery.get(cabinet) === request) recovery.delete(cabinet);
+      attempt = undefined;
+      if (!signal.aborted) notice.textContent = 'Entity saved';
+    } catch (error) {
+      if (!retry && error.code !== 'uncertain') {
+        if (!signal.aborted && recovery.get(cabinet) === request) recovery.delete(cabinet);
+        attempt = undefined;
+      }
+      if (!signal.aborted) notice.textContent = error.message;
+    } finally {
+      busy = false;
+      closeRevision++;
+      if (!signal.aborted) {
+        if (installed) {
+          renderForm(installed);
+          refresh();
+        }
+        renderRecovery();
+      }
+    }
+  }
+
+  /** Select exact record details. A superseded form or retired Window cannot
+   * publish a late result, including after a participant navigation. */
+  function inspectRecord(family, target) {
+    if (!mayNavigate()) return;
     const pending = {};
     form = pending;
     detail.replaceChildren();
-    try {
-      const record = (await service.reader.resolve([id], signal)).get(id);
-      if (signal.aborted || form !== pending) return;
-      if (!record) throw Error('Entity unavailable');
-      edit(record);
-    } catch (error) {
-      if (!signal.aborted && form === pending) notice.textContent = error.message;
+    const key = target?.target ?? (target?.namespace ? target : target?.id ?? target);
+    return lookupDetail(async scope => {
+      try {
+        const result = reader.inspect ? await reader.inspect(family, key, scope)
+          : { record: (await reader.resolve([key], scope)).get(key) };
+        return result;
+      } catch (error) {
+        return { status: 'unavailable', message: error.message };
+      }
+    }, result => {
+      if (form !== pending) return;
+      const { record, status, message } = result;
+      notice.textContent = message ?? (status && status !== 'resolved' ? 'Record ' + status : '');
+      if (!record) return;
+      const editable = family === 'entities' && status !== 'retired' && entityWriter &&
+        isCabinetKnowledgeTarget(record.target, 'entities') &&
+        record.target.cabinet === cabinet && record.target.id === record.id;
+      if (editable) renderForm(record);
+      else renderInspection(family, result);
+    });
+  }
+
+  /** Render detached record data. A resolved endpoint opens the Entity through
+   * the same exact reader path used by catalogue rows. */
+  function renderInspection(family, { record, complete }) {
+    form = { id: record.id };
+    detail.replaceChildren(el('h3', '', record.name), el('small', '', record.id));
+    if (record.type) detail.append(el('p', '', record.type));
+    if (record.description) detail.append(el('p', '', record.description));
+    if (record.expression && record.expression !== record.name) detail.append(el('p', '', record.expression));
+    for (const member of [...(record.participants ?? []), ...(record.qualifiers ?? []), ...(record.endpoints ?? [])]) {
+      const role = record.type === 'Trait' && member.role === 'type-of' ? 'Characteristic' : member.role ?? 'Unspecified role';
+      const row = el('p', '', role + ' · ');
+      if (member.status === 'resolved' && families.includes('entities') && reader.inspect) row.append(action(member.name ?? member.target.id, () => {
+        if (!mayNavigate()) return;
+        selectFamily('entities');
+        return inspectRecord('entities', member.target);
+      }));
+      else row.append([member.name, member.status, member.target.id].filter(Boolean).join(' · '));
+      if (member.time?.expression) row.append(' · ' + member.time.expression);
+      if (member.time?.precision) row.append(' · ' + member.time.precision);
+      if (member.incidence?.attributes) {
+        const provenance = el('details');
+        provenance.append(el('summary', '', 'Incidence provenance'),
+          el('pre', '', JSON.stringify(member.incidence.attributes, null, 2)));
+        row.append(provenance);
+      }
+      detail.append(row);
+    }
+    if (complete === false) detail.append(el('p', '', 'Some attached records are outside this inspection window'));
+    if (family !== 'entities') {
+      const metadata = el('details');
+      metadata.append(el('summary', '', 'Attribution, source and evidence'),
+        el('pre', '', JSON.stringify({
+          target: record.target, revision: record.revision, attribution: record.attribution,
+          attributes: record.attributes, evidence: record.evidence,
+        }, null, 2)));
+      detail.append(metadata);
     }
   }
-  function edit(record = {}) {
-    notice.textContent = '';
-    const editing = { id: record.id, dirty: false, busy: false, uncertain: undefined };
+
+  /** Display the form allowed by the active writer. Session edits use their
+   * existing fields and actions. Canonical field protection belongs to the store. */
+  function renderForm(record = {}) {
+    const editing = { id: record.id, dirty: false };
     form = editing;
     detail.replaceChildren(el('h3', '', record.id ? 'Record details' : 'New record'));
     const fields = new Map();
-    for (const key of [
-      'name',
-      ...(kind === 'entities'
-        ? (persistent ? ['type', 'description'] : ['type', 'aliases', 'description'])
-        : kind === 'relationships'
-          ? ['subject', 'object']
-          : ['type', 'qualifiers']),
-    ]) {
-      const value =
-        key === 'qualifiers'
-          ? JSON.stringify(record[key] ?? [])
-          : key === 'aliases'
-            ? (record.aliases ?? []).join(', ')
-            : (record[key] ?? '');
+    const keys = kind === 'entities' ? ['type', ...(sessionWrite ? ['aliases'] : []), 'description']
+      : kind === 'relationships' ? ['subject', 'object'] : ['type', 'qualifiers'];
+    for (const key of ['name', ...keys]) {
+      const value = key === 'qualifiers' ? JSON.stringify(record.qualifiers ?? [])
+        : key === 'aliases' ? (record.aliases ?? []).join(', ') : (record[key] ?? '');
       const field = input(key, value);
-      if (record[key + 'Protected']) field.disabled = true;
+      field.disabled = !!record[key + 'Protected'];
       field.oninput = () => { editing.dirty = true; };
       fields.set(key, field);
       const label = el('label', '', key);
@@ -72,165 +200,120 @@ export function mountCardex(panel, service, signal, inspectDocument) {
       detail.append(label);
     }
     if (record.id) detail.append(el('small', '', record.id));
-    detail.append(
-      action('Apply changes', async () => {
-        if (signal.aborted || editing.busy || form !== editing) return;
-        const patch = Object.fromEntries([...fields].map(([k, v]) => [k, v.value.trim()]));
-        if (patch.aliases !== undefined)
-          patch.aliases = patch.aliases
-            .split(',')
-            .map((s) => s.trim())
-            .filter(Boolean);
+    detail.append(action('Apply changes', () => {
+      if (signal.aborted || busy || form !== editing) return;
+      const patch = Object.fromEntries([...fields].map(([key, field]) => [key, field.value.trim()]));
+      if (sessionWrite) {
+        if (patch.aliases !== undefined) patch.aliases = patch.aliases.split(',').map(alias => alias.trim()).filter(Boolean);
         if (patch.qualifiers !== undefined) patch.qualifiers = JSON.parse(patch.qualifiers);
-        if (!persistent) {
-          service.write(kind, { ...patch, id: record.id });
-          detail.replaceChildren();
-          return;
-        }
-        for (const [key, field] of fields) {
-          if (field.disabled || (record.id && patch[key] === (record[key] ?? ''))) delete patch[key];
-        }
-        if (!Object.keys(patch).length) return;
-        const payload = JSON.stringify(patch);
-        if (editing.uncertain && editing.uncertain.payload !== payload) {
-          notice.textContent = 'Restore the submitted values to retry the unconfirmed operation.';
-          return;
-        }
-        const attempt = editing.uncertain ?? {
-          id: record.id ?? crypto.randomUUID(), operationId: crypto.randomUUID(), payload,
-        };
-        editing.busy = true;
-        try {
-          const installed = await service.write('entities', { ...patch, id: attempt.id }, {
-            expected: record.id ? record.revision : null, operationId: attempt.operationId,
-          });
-          if (signal.aborted || form !== editing) return;
-          edit(installed);
-          notice.textContent = 'Entity saved';
-        } catch (error) {
-          if (signal.aborted || form !== editing) return;
-          if (error.code === 'uncertain') editing.uncertain = attempt;
-          notice.textContent = error.message;
-        } finally {
-          editing.busy = false;
-        }
-      }),
-    );
-    if (record.id && !persistent)
-      detail.append(
-        action(record.deleted ? 'Restore record' : 'Soft delete', () => {
-          service.write(kind, { id: record.id, deleted: !record.deleted });
-          detail.replaceChildren();
-        }),
-      );
+        sessionWrite(kind, { ...patch, id: record.id });
+        detail.replaceChildren();
+        return;
+      }
+      for (const [key, field] of fields)
+        if (field.disabled || (record.id && patch[key] === (record[key] ?? ''))) delete patch[key];
+      if (!Object.keys(patch).length) return;
+      if (attempt && JSON.stringify(attempt.fields) !== JSON.stringify(patch)) {
+        notice.textContent = 'Retry the submitted values or explicitly abandon the unconfirmed operation.';
+        return;
+      }
+      return submitEntity(attempt ?? {
+        id: record.id ?? crypto.randomUUID(), operationId: crypto.randomUUID(),
+        expected: record.id ? record.revision : null, fields: patch,
+      });
+    }));
+    if (record.id && sessionWrite)
+      detail.append(action(record.deleted ? 'Restore record' : 'Soft delete', () => {
+        sessionWrite(kind, { id: record.id, deleted: !record.deleted });
+        detail.replaceChildren();
+      }));
   }
+
   function refresh() {
-    const inspecting = kind === 'document';
+    const family = kind;
+    const inspecting = family === 'document';
     tools.hidden = inspecting;
     pager.hidden = inspecting;
     if (inspecting) {
-      lookup(
-        async () => inspectDocument?.(),
-        (data) => {
-          rows.replaceChildren(el('h3', '', data?.title ?? 'No open Document'));
-          for (const r of data?.rows ?? [])
-            rows.append(el('p', '', r.id + ' · ' + r.count + ' local mentions'));
-        },
-      );
+      void lookup(async () => inspectDocument?.(), data => {
+        rows.replaceChildren(el('h3', '', data?.title ?? 'No open Document'));
+        for (const reference of data?.rows ?? [])
+          rows.append(el('p', '', reference.id + ' · ' + reference.count + ' local mentions'));
+      });
       return;
     }
-
-    lookup(
-      async (s) => {
-        try { return await service.reader.search(
-          kind,
-          {
-            term: term.value,
-            deleted: filter.selectedIndex === 1,
-            sort: sort.value,
-            offset,
-            limit: size,
-          },
-          s,
-        ); } catch (error) {
-          if (!persistent) throw error;
-          if (!s.aborted && !signal.aborted) notice.textContent = error.message;
-        }
-      },
-      (result) => {
-        if (!result) return;
-        rows.replaceChildren();
-        for (const r of result.rows) {
-          const b = action(r.name, () => persistent ? inspectRecord(r.id) : edit(r), 'record-row');
-          b.append(el('small', '', r.type ?? (r.temporary ? 'Session record' : '')));
-          rows.append(b);
-        }
-        pager.replaceChildren(
-          action('Previous', () => {
-            offset = Math.max(0, offset - size);
-            refresh();
-          }),
-          el(
-            'small',
-            '',
-            result.total
-              ? String(offset + 1) + '–' + (offset + result.rows.length) + ' of ' + result.total
-              : '0 records',
-          ),
-          action('Next', () => {
-            if (offset + size < result.total) {
-              offset += size;
-              refresh();
-            }
-          }),
-        );
-      },
-    );
+    sort.hidden = !sessionWrite && family !== 'entities';
+    filter.hidden = !sessionWrite && family !== 'entities';
+    create.hidden = !(sessionWrite || (entityWriter && family === 'entities'));
+    create.disabled = !ready;
+    void lookup(async scope => {
+      try {
+        return await reader.search(family, {
+          term: term.value, deleted: filter.selectedIndex === 1, sort: sort.value, offset, limit: size,
+        }, scope);
+      } catch (error) {
+        if (!scope.aborted) notice.textContent = error.message;
+      }
+    }, result => {
+      if (!result) return;
+      rows.replaceChildren();
+      for (const record of result.rows) {
+        const row = action(record.name, () => {
+          if (!mayNavigate()) return;
+          if (sessionWrite) renderForm(record);
+          else return inspectRecord(family, record);
+        }, 'record-row');
+        row.append(el('small', '', record.type ?? (record.temporary ? 'Session record' : '')));
+        rows.append(row);
+      }
+      const first = result.rows.length ? offset + 1 : 0;
+      const end = offset + result.rows.length;
+      pager.replaceChildren(
+        action('Previous', () => { offset = Math.max(0, offset - size); refresh(); }),
+        el('small', '', first ? first + '–' + end + (result.total === undefined ? '' : ' of ' + result.total) : '0 records'),
+        action('Next', () => {
+          if (result.hasMore ?? end < result.total) { offset += size; refresh(); }
+        }),
+      );
+    });
   }
-  for (const name of (persistent ? ['entities', 'document'] : ['entities', 'relationships', 'claims', 'document']))
-    tabs.append(
-      action(name[0].toUpperCase() + name.slice(1), () => {
-        kind = name;
-        offset = 0;
-        term.value = '';
-        filter.selectedIndex = 0;
-        form = undefined;
-        detail.replaceChildren();
-        refresh();
-      }),
-    );
-  tools.append(
-    term,
-    ...(persistent ? [] : [filter]),
-    sort,
-    action('New record', () => edit()),
-  );
-  panel.append(
-    el('small', 'session-note', persistent ? 'Cabinet Knowledge' : 'Session-only knowledge · bounded historical fixture'),
-    tabs,
-    tools,
-    rows,
-    pager,
-    detail,
-    notice,
-  );
-  filter.onchange =
-    sort.onchange =
-    term.oninput =
-      () => {
-        offset = 0;
-        refresh();
-      };
-  /* <site id="cardex.observe-record" consumes="concept:ObserveKnowledgeCommit" contributes="assertion:KnowledgeObserverEligibility"/> */
-  const stop = service.reader.observe((e) => {
-    if (e.kind !== kind) return;
+
+  function selectFamily(family) {
+    if (!mayNavigate()) return;
+    kind = family;
+    offset = 0;
+    term.value = '';
+    filter.selectedIndex = 0;
+    form = undefined;
+    detail.replaceChildren();
+    notice.textContent = '';
     refresh();
-    if (persistent && form?.id === e.id && !form.busy && !form.uncertain) {
+  }
+  for (const family of [...families, 'document'])
+    tabs.append(action(family[0].toUpperCase() + family.slice(1), () => selectFamily(family)));
+  const create = action('New record', () => { if (mayNavigate()) renderForm(); });
+  tools.append(term, filter, sort, create);
+  panel.append(tabs, tools, rows, pager, detail, recover, notice);
+  filter.onchange = sort.onchange = term.oninput = () => { offset = 0; refresh(); };
+  /* <site id="cardex.observe-record" consumes="concept:ObserveKnowledgeCommit" contributes="assertion:KnowledgeObserverEligibility"/> */
+  const stop = reader.observe(event => {
+    if (event.kind !== kind) return;
+    refresh();
+    if (entityWriter && form?.id === event.id && !busy && !attempt) {
       if (form.dirty) notice.textContent = 'Entity changed. Reopen it before applying edits.';
-      else return inspectRecord(e.id);
+      else return inspectRecord('entities', event.target ?? event.id);
     }
   }, signal);
-  // Structural reader providers can still require explicit withdrawal.
   signal.addEventListener('abort', stop, { once: true });
+  entityWriter?.identify().then(identity => {
+    if (signal.aborted) return;
+    cabinet = identity;
+    attempt = recovery.get(identity);
+    ready = true;
+    create.disabled = false;
+    if (attempt) closeRevision++;
+    renderRecovery();
+  }).catch(error => { if (!signal.aborted) notice.textContent = error.message; });
   refresh();
+  return { canClose: mayNavigate, closeRevision: () => closeRevision };
 }

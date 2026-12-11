@@ -6,9 +6,40 @@
  * [Entity](../../ontology/glossary.md#concept-entity) — knowledge record identified by a reference in authored text.
  */
 export type RecordFamily = 'entities' | 'claims' | 'relationships';
+/** Canonical identity independent of activation, file path and labels. */
+export interface KnowledgeTarget {
+  /** Durable identifier of the Cabinet owning the canonical record. */ cabinet: string;
+  /** Versioned source namespace of the target. */ namespace: string;
+  /** Record family within the namespace. */ family: RecordFamily;
+  /** Original canonical record identifier. */ id: string;
+}
+export type KnowledgeResolutionStatus = 'resolved' | 'missing' | 'retired' | 'unavailable' | 'ambiguous' | 'unqualified';
+/** Bounded read result detached from the provider. */
+export interface KnowledgeInspection {
+  /** Outcome for this exact request. */ status: KnowledgeResolutionStatus;
+  /** Reader revision for the SQLite transaction that observed the record and joined dependencies. */ consistency?: string;
+  /** False when one or more joined collections exceed the response window. */ complete?: boolean;
+  /** Requested record, including its source data when available. */ record?: KnowledgeRecord & { readonly qualifiers?: readonly KnowledgeParticipant[] };
+}
+/** Canonical Entity participation, including unresolved and retired references. */
+export interface KnowledgeParticipant {
+  /** Role in the Claim or direction of a Relationship endpoint. */ role: string | null;
+  /** Snapshot of the original incidence, when stored separately. */ incidence?: Readonly<Record<string, unknown>>;
+  /** Qualified canonical Entity endpoint. */ target: KnowledgeTarget;
+  /** Result of looking up the endpoint in the same read transaction. */ status: KnowledgeResolutionStatus;
+  /** Name of the current Entity when present. */ name?: string;
+  /** Cabinet-native Time fields including authored precision and raw components, when present. */ time?: Readonly<Record<string, unknown>>;
+}
 export interface KnowledgeRecord {
   /** Stable provider identity. */ id: string;
   /** Durable Cabinet qualifier. Absent on transient provider records. */ cabinet?: string;
+  /** Complete canonical identity, present on persistent records. */ target?: KnowledgeTarget;
+  /** Authored Claim expression, including null when absent in the source. */ expression?: string | null;
+  /** Canonical attribution fields, including source nulls. */ attribution?: Readonly<Record<string, string | null>>;
+  /** Detached authored attributes and import provenance. */ attributes?: unknown;
+  /** Claim incidences in source order. */ participants?: readonly KnowledgeParticipant[];
+  /** Ordered directed Relationship endpoints. */ endpoints?: readonly KnowledgeParticipant[];
+  /** Attached Claim evidence records in the returned window. */ evidence?: readonly Readonly<Record<string, unknown>>[];
   /** Current canonical revision, independent of connection and Document revisions. */ revision?: number;
   /** A plain writer must preserve range-bearing names and rich descriptions. */
   nameProtected?: boolean;
@@ -32,19 +63,28 @@ export interface KnowledgeQuery {
   /** Maximum number of detached records in this page. */ limit?: number;
 }
 export interface KnowledgeReader {
+  /** Families this provider can discover. Legacy readers expose their existing catalogue. */
+  readonly families?: readonly RecordFamily[];
+  /** Exact inspection under a durable target or an explicitly bound historical convention. */
+  inspect?(kind: RecordFamily, target: string | KnowledgeTarget, signal?: AbortSignal,
+    source?: 'codex/claim-reference' | 'codex/trait-reference'): Promise<KnowledgeInspection>;
+  /** Resolve authored Entity references with this provider's scope and qualification policy. */
+  resolveReferences?(targets: Iterable<string | KnowledgeTarget>, signal?: AbortSignal): Promise<readonly KnowledgeInspection[]>;
   /** Return detached entity snapshots by identifier. Unresolved IDs have undefined values. */
   resolve(
     ids: Iterable<string>,
     signal?: AbortSignal,
   ): Promise<ReadonlyMap<string, KnowledgeRecord | undefined>>;
-  /** Read one page and its full matching count, rejecting cancellation before publication. */
+  /** Read one page. The provider supplies an exact count or bounded lookahead. */
   search(
     kind: RecordFamily,
     query?: KnowledgeQuery,
     signal?: AbortSignal,
   ): Promise<{
     /** Current total number of matching records before pagination. */
-    total: number;
+    total?: number;
+    /** Another page exists when the provider supplies bounded discovery. */
+    hasMore?: boolean;
     /** Detached records included in this requested page. */
     rows: readonly KnowledgeRecord[];
   }>;
@@ -62,6 +102,8 @@ export interface KnowledgeReader {
       kind: RecordFamily;
       /** Stable identity of the changed record. */
       id: string;
+      /** Durable identity when delivered by a Cabinet provider. */
+      target?: KnowledgeTarget;
     }) => void,
     lifetime?: AbortSignal,
   ): () => void;
@@ -76,17 +118,26 @@ export interface KnowledgeService {
 }
 
 /** Narrow durable writer port. Its condition is mandatory even for creation. */
-export interface PersistentKnowledgeService {
-  /** Allows a consumer to offer only capabilities granted by this provider. */
-  readonly mode: 'persistent';
-  /** Query-only capability scoped to this Cabinet and acquisition. */
-  readonly reader: KnowledgeReader;
-  /** Install plain Entity fields. A rejected or uncertain result carries a diagnostic code.
-   * On uncertainty, retry the identical request with the same operation ID. */
+export interface EntityWriter {
+  /** Durable Cabinet served by this acquisition. Resolve it only on explicit interaction. */
+  identify(): Promise<string>;
+  /** Install plain Entity fields. Retry uncertainty with the identical request and operation ID. */
   write(kind: 'entities', patch: { id: string; name?: string; type?: string; description?: string }, condition: {
     /** UUID identifying this logical mutation and all equivalent retries. */
     operationId: string;
     /** Current Entity revision for edit, or null for create. */
     expected: number | null;
   }): Promise<KnowledgeRecord>;
+}
+/** Independent read and mutation capabilities accepted by CARDex. */
+export interface CardexCapabilities {
+  /** Query role. */ reader: KnowledgeReader;
+  /** Optional revision-checked Entity writer. */ entityWriter?: EntityWriter;
+  /** Optional session record editor with deletion and restoration. */ write?: KnowledgeService['write'];
+}
+/** Cabinet service keeps the previously published write entry point alongside capability discovery. */
+export interface PersistentKnowledgeService extends EntityWriter {
+  /** Compatibility marker. CARDex discovers individual operations instead. */ readonly mode: 'persistent';
+  /** Query role independent of this writer. */ reader: KnowledgeReader;
+  /** Declared Entity writer discoverable by Applications. */ entityWriter: EntityWriter;
 }

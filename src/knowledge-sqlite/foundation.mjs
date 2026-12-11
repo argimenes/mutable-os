@@ -46,6 +46,8 @@ export function openCabinetFoundation(vault, admission) {
 function openValidatedFoundation({ vault, readOnly = false, initialize: create = false, semanticServicesEnabled = true, thesisEnabled = true, entityReader = false } = {}, { hostLeaseHeld = false, cabinet } = {}) {
   const { root, home } = prepareHome({ vault, readOnly, initialize: create }); checkFiles(home);
   let unlock, mutable, audit, closed = false, auditError;
+  // Owned by backup from entry through release of both SQLite write reservations.
+  let snapshotInProgress = false;
   try {
     if (!readOnly && !hostLeaseHeld) unlock = writerLock(home);
     const currentFile = path.join(home, 'mutable.db');
@@ -57,6 +59,7 @@ function openValidatedFoundation({ vault, readOnly = false, initialize: create =
       initialize(currentFile, 'mutable', cabinet?.id);
     }
     mutable = new Database(currentFile, { readonly: readOnly, fileMustExist: true, timeout: 1000 });
+    const currentNode = fs.lstatSync(currentFile);
     const identity = validateSchema(mutable, 'mutable', cabinet?.id);
     if (cabinet) {
       const validation = new Database(currentFile, { readonly: true, fileMustExist: true });
@@ -88,14 +91,17 @@ function openValidatedFoundation({ vault, readOnly = false, initialize: create =
       configure(audit, readOnly);
     } catch (e) { audit?.close(); audit = undefined; auditError = e.message; }
     const auditPath = path.join(home, 'audit.db');
-    const auditNode = cabinet && audit ? fs.lstatSync(auditPath) : undefined;
+    const auditNode = audit ? fs.lstatSync(auditPath) : undefined;
     const assertAuditBinding = () => {
       if (!auditNode) return;
       const current = fs.lstatSync(auditPath);
       if (current.ino !== auditNode.ino || current.dev !== auditNode.dev)
         throw Error('Cabinet audit database changed; reopen it');
     };
-    const writable = () => { if (readOnly) throw Error('SQLite foundation is read-only'); };
+    const writable = () => {
+      if (readOnly) throw Error('SQLite foundation is read-only');
+      if (snapshotInProgress) throw Error('Knowledge recovery point is being acquired');
+    };
     const active = () => {
       if (closed) throw Error('SQLite foundation is closed'); directory(home); regularFile(currentFile); checkFiles(home);
       if (audit) try { regularFile(path.join(home, 'audit.db')); checkFiles(home, 'audit'); assertAuditBinding(); } catch (e) { audit.close(); audit = undefined; auditError = e.message; }
@@ -137,29 +143,65 @@ function openValidatedFoundation({ vault, readOnly = false, initialize: create =
       verify() { active(); const current = verifyDatabase(mutable, 'mutable'); return { ok: current.ok, mutable: current, audit: audit ? verifyDatabase(audit, 'audit') : { available: false, error: auditError } }; },
       rebuildFts() { active(); writable(); rebuildFts(mutable); return verifyDatabase(mutable, 'mutable'); },
       clearDerived() { active(); writable(); clearDerived(mutable); return { cleared: true, repopulated: false, message: 'File-derived rows invalidated; run reconciliation to repopulate from authoritative saved files.' }; },
+      /** Publish a database-only recovery point after acquiring SQLite write
+       * reservations on both files. Separate read handles make WAL-aware copies. */
+      /* <site id="persistence.snapshot-knowledge-pair" contributes="assertion:CoherentKnowledgeRecoveryPoint"/> */
       async backup(destination) {
         active();
+        if (!audit) throw Error('The audit store is required for a Knowledge recovery point');
+        if (snapshotInProgress) throw Error('Knowledge recovery point is being acquired');
         if (typeof destination !== 'string' || !path.isAbsolute(destination)) throw Error('Backup requires an absolute new directory');
-        const parent = directory(path.dirname(destination)), name = path.basename(destination);
-        const target = path.join(parent, name);
+        const target = path.join(directory(path.dirname(destination)), path.basename(destination));
         if (target === home || target.startsWith(home + path.sep)) throw Error('Backup must be outside the live database directory');
-        fs.mkdirSync(target, { mode: 0o700 }); // Explicitly no replacement/merging.
-        const files = {};
-        for (const [kind, db] of [['mutable', mutable], ['audit', audit]]) {
-          if (!db) continue;
-          const file = path.join(target, `${kind}.db`);
-          await db.backup(file); fs.chmodSync(file, 0o600); syncFile(file);
-          const check = new Database(file, { readonly: true, fileMustExist: true });
-          try { validateSchema(check, kind, identity.vaultGuid); if (!verifyDatabase(check, kind).ok) throw Error('Backup integrity check failed'); }
-          finally { check.close(); }
-          files[kind] = { sha256: hash(fs.readFileSync(file)) };
+
+        const reservations = [];
+        snapshotInProgress = true;
+        try {
+          // SQLite excludes migrations, canonical writes and audit delivery across
+          // connections and processes. Neither copy starts until both locks are held.
+          for (const [file, binding] of [[currentFile, currentNode], [auditPath, auditNode]]) {
+            const before = fs.lstatSync(file);
+            if (before.dev !== binding.dev || before.ino !== binding.ino)
+              throw Error('Database replaced before recovery point acquisition');
+            const reservation = new Database(file, { fileMustExist: true, timeout: 1000 });
+            reservations.push({ file, before, reservation });
+            reservation.exec('BEGIN IMMEDIATE');
+          }
+          fs.mkdirSync(target, { mode: 0o700 });
+          const files = {};
+          for (const [kind, db] of [['mutable', mutable], ['audit', audit]]) {
+            const file = path.join(target, `${kind}.db`);
+            await db.backup(file);
+            fs.chmodSync(file, 0o600);
+            syncFile(file);
+            const copy = new Database(file, { readonly: true, fileMustExist: true });
+            try {
+              validateSchema(copy, kind, identity.vaultGuid);
+              if (!verifyDatabase(copy, kind).ok) throw Error('Backup integrity check failed');
+            } finally { copy.close(); }
+            files[kind] = { sha256: hash(fs.readFileSync(file)) };
+          }
+          for (const { file, before } of reservations) {
+            const after = fs.lstatSync(file);
+            if (before.dev !== after.dev || before.ino !== after.ino)
+              throw Error('Database replaced during recovery point acquisition');
+          }
+          const manifest = { format: 'mutable-sqlite-backup', version: 2, vaultGuid: identity.vaultGuid,
+            createdUtc: new Date().toISOString(), files, scope: 'database-only',
+            coherence: 'quiescent-sqlite-pair@1', auditAvailable: true };
+          const staged = path.join(target, 'snapshot.pending');
+          fs.writeFileSync(staged, JSON.stringify(manifest, null, 2) + '\n', { flag: 'wx', mode: 0o600 });
+          syncFile(staged);
+          fs.renameSync(staged, path.join(target, 'snapshot.json'));
+          syncDirectory(target);
+          syncDirectory(path.dirname(target));
+          return { directory: target, ...manifest };
+        } finally {
+          for (const { reservation } of reservations.reverse()) reservation.close();
+          snapshotInProgress = false;
         }
-        const manifest = { format: 'mutable-sqlite-backup', version: 1, vaultGuid: identity.vaultGuid, createdUtc: new Date().toISOString(), files,
-          scope: 'database-only', atomicAcrossDatabases: false, auditAvailable: !!audit };
-        const marker = path.join(target, 'snapshot.json'); fs.writeFileSync(marker, JSON.stringify(manifest, null, 2) + '\n', { flag: 'wx', mode: 0o600 }); syncFile(marker); syncDirectory(target);
-        return { directory: target, ...manifest };
       },
-      close() { if (closed) return; closed = true; try { audit?.close(); } finally { try { mutable.close(); } finally { unlock?.(); } } },
+      close() { if (closed) return; if (snapshotInProgress) throw Error('Wait for Knowledge recovery point acquisition'); closed = true; try { audit?.close(); } finally { try { mutable.close(); } finally { unlock?.(); } } },
     };
   } catch (e) { audit?.close(); mutable?.close(); unlock?.(); throw e; }
 }
@@ -177,16 +219,17 @@ export function restoreSnapshot(source, destination, scopeValidated=false) {
  if(!isMainThread){if(!scopeValidated)throw Error('Vault restore scope was not verified');return restoreValidatedSnapshot(source,destination);}
  const release=lockVaultEstablishment();try{inspectVaultScope(destination);return restoreValidatedSnapshot(source,destination);}finally{release();}
 }
+/* <site id="persistence.admit-knowledge-recovery" contributes="assertion:CoherentKnowledgeRecoveryPoint"/> */
 function restoreValidatedSnapshot(source, destination) {
   if (typeof source !== 'string' || !path.isAbsolute(source) || typeof destination !== 'string' || !path.isAbsolute(destination)) throw Error('Restore requires absolute source and destination directories');
   const backup = directory(source), target = directory(destination);
   if (fs.readdirSync(target).length) throw Error('Restore requires an empty destination directory');
   regularFile(path.join(backup, 'snapshot.json'));
   const manifest = JSON.parse(fs.readFileSync(path.join(backup, 'snapshot.json'), 'utf8'));
-  if (manifest.format !== 'mutable-sqlite-backup' || manifest.version !== 1 || typeof manifest.vaultGuid !== 'string' ||
-    manifest.scope !== 'database-only' || manifest.atomicAcrossDatabases !== false || !manifest.files?.mutable ||
+  if (manifest.format !== 'mutable-sqlite-backup' || manifest.version !== 2 || typeof manifest.vaultGuid !== 'string' ||
+    manifest.scope !== 'database-only' || manifest.coherence !== 'quiescent-sqlite-pair@1' || !manifest.files?.mutable || !manifest.files.audit ||
     Object.keys(manifest.files).some(k => !['mutable','audit'].includes(k)) ||
-    Object.values(manifest.files).some(f => !f || typeof f.sha256 !== 'string' || !/^[a-f0-9]{64}$/.test(f.sha256))) throw Error('Unsupported backup manifest');
+    Object.values(manifest.files).some(f => !f || typeof f.sha256 !== 'string' || !/^[a-f0-9]{64}$/.test(f.sha256))) throw Error('Unsupported backup manifest. A qualified Knowledge database pair is required');
   const staged = path.join(target, `.mutable-restore-${randomUUID()}`); fs.mkdirSync(staged, { mode: 0o700 });
   try {
     for (const kind of Object.keys(manifest.files)) {
@@ -203,10 +246,12 @@ function restoreValidatedSnapshot(source, destination) {
       finally { db.close(); }
       syncFile(to);
     }
-    // mkdir provides no-replace semantics; publish each file only to this newly created private directory.
-    const home = path.join(target, '.mutable'); fs.mkdirSync(home, { mode: 0o700 });
-    for (const kind of Object.keys(manifest.files)) { const from = path.join(staged, `${kind}.db`); fs.linkSync(from, path.join(home, `${kind}.db`)); fs.unlinkSync(from); }
-    syncDirectory(home); syncDirectory(target);
+    // Under establishment authority, one rename publishes both verified files.
+    const home = path.join(target, '.mutable');
+    if (fs.existsSync(home)) throw Error('Restore destination changed during staging');
+    syncDirectory(staged);
+    fs.renameSync(staged, home);
+    syncDirectory(target);
     return { restored: true, vaultGuid: manifest.vaultGuid, filesIncluded: false, reconciliationRequired: true };
   } finally { fs.rmSync(staged, { recursive: true, force: true }); }
 }

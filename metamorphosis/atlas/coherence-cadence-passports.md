@@ -138,6 +138,18 @@ The occurrence keeps changed native Segment keys through Layout. The run directo
 
 Begin debugging at ticket verification for a retired request, the last ledger check for a refused commit, or outbox removal for interrupted audit. The Document path uses its own file checkpoint. [Qualification](../verification/persistence-i/report.md)
 
+## Persistence II-A · Knowledge references and recovery
+
+| State | Owner and coherence boundary |
+|---|---|
+| Authored reference | The Document owns the stable Cabinet GUID, namespace, family and record GUID. Scry checks the selected qualified target at link time. Save checkpoints the authored value. LER groups by the qualified identity and retains lexical historical IDs. |
+| Continuous activation | Each selection owns an abort signal. A grant carries the last server commit sequence at admission. Notices after that sequence can arrive before its acknowledgement. Callback entry rechecks both the selection and the observer lifetime. |
+| Uncertain mutation | The CARDex definition retains the submitted Entity fields, ID, revision and operation UUID by durable Cabinet. An ordinary close requires recovery or explicit abandonment. A forced remount in the same Desktop can submit the exact request. |
+| Recovery pair | The SQLite foundation reserves writes on both stores before copying either file. It publishes the versioned manifest after verification and hashes. Restore verifies the staging pair before a directory rename publishes both files. |
+| Semantic inspection | Each exact Claim or Relationship read joins its related records in one SQLite read transaction and returns the connection's revision token. Associations retain their IDs and roles. A bounded window reports incomplete coverage. |
+
+Set breakpoints at acquired grant checks for a late result, SQLite reservation before the first copy for interleaving, or CARDex's retained request before dispatch for acknowledgement loss. [Qualification](../verification/persistence-iia/report.md)
+
 ## Glossary
 
 - [Nexus](../ontology/glossary.md#term-nexus) — An operation whose simplicity, correctness or cost disproportionately affects surrounding code.

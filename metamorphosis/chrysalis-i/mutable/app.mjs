@@ -8,7 +8,6 @@ import { createRenderingEnvironments } from '@metamorphosis/chrysalis-i1/html';
 import { createThemeCatalogue, mountInterfaceTheme } from '@metamorphosis/chrysalis-i1/themes';
 import { registerContemporaryTypography, registerVenetianTypography } from '@metamorphosis/chrysalis-i1/edition';
 import { slate } from '../extensions/typography/slate.mts';
-import { createArchiveTraitReader } from '@metamorphosis/chrysalis-i1/media/providers';
 import { mediaServices } from '@metamorphosis/chrysalis-i1/media';
 import { startDesktop } from '@metamorphosis/chrysalis-i1/desktop/browser';
 import { createResourceService } from './resources.mjs';
@@ -22,13 +21,8 @@ import { report } from './ui.mjs';
 async function startBundledDesktop() {
   const transport = await connectDesktop();
   const resources = createResourceService(transport, mediaServices());
-  const acquireKnowledge = createCabinetKnowledgeAccess(transport, () => resources.current);
+  const acquireKnowledge = createCabinetKnowledgeAccess(transport, () => resources.knowledgeActivation);
   const environment = createRenderingEnvironments();
-  const readTrait = createArchiveTraitReader(async () => {
-    const response = await fetch('/trait-labels.json');
-    if (!response.ok) throw Error('Historical Trait catalogue unavailable');
-    return response.json();
-  });
   const themes = createThemeCatalogue();
   registerVenetianTypography(themes);
   registerContemporaryTypography(themes);
@@ -45,15 +39,32 @@ async function startBundledDesktop() {
         return acquireKnowledge(role === 'reader' ? AbortSignal.any([owner.signal, context.sourceSignal]) : owner.signal, role);
       };
       return [
-      flintDefinition(resources.participants, environment, {
-        saveLayout: shell.saveLayout,
-        notice: shell.notice,
-      }, { readTrait, themes }),
-      cabinetDefinition(resources.participants, { activate: shell.activate }, environment),
-      createLERDefinition(context => borrow('reader', context)),
-      createScryDefinition(context => borrow('reader', context)),
-      createMinimapDefinition(),
-      createCardexDefinition(context => borrow('writer', context)),
+        flintDefinition(resources.participants, environment, {
+          saveLayout: shell.saveLayout,
+          notice: shell.notice,
+        }, context => {
+          // One dialog lifetime can cover several overlapping annotations.
+          // Its borrows share one ticket and keep no record data.
+          const readers = new WeakMap();
+          return {
+            themes,
+            readKnowledge(source, target, inspection) {
+              const owner = shell.host.authenticate(context.grant);
+              if (!owner || owner.signal.aborted || inspection.aborted) return { status: 'unavailable' };
+              let reader = readers.get(inspection);
+              if (!reader) {
+                reader = acquireKnowledge(AbortSignal.any([owner.signal, inspection]), 'reader');
+                readers.set(inspection, reader);
+              }
+              return reader.inspect('claims', target, inspection, source);
+            },
+          };
+        }),
+        cabinetDefinition(resources.participants, { activate: shell.activate }, environment),
+        createLERDefinition(context => borrow('reader', context)),
+        createScryDefinition(context => borrow('reader', context)),
+        createMinimapDefinition(),
+        createCardexDefinition(context => borrow('writer', context)),
       ];
     },
   });

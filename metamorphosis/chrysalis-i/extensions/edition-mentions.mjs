@@ -5,6 +5,7 @@
  * [Segment](../../ontology/glossary.md#term-segment) — identified local mention extent.
  */
 import { editionProperties, readableTypes } from '../media/vocabulary.mjs';
+import { entityReferenceKey } from '../media/knowledge-reference.mjs';
 export const entityTypes = readableTypes(editionProperties.entityReference);
 export function observeMentions(view, changed) {
   const { lease, surfaces } = view,
@@ -14,9 +15,10 @@ export function observeMentions(view, changed) {
   function replaceProperty(id) {
     const old = byHeader.get(id),
       property = lease.semantics.property(id);
+    const key = property && entityTypes.includes(property.type) ? entityReferenceKey(property.value) : undefined;
     const next =
-      property && entityTypes.includes(property.type) && typeof property.value === 'string'
-        ? { entity: property.value, segments: property.segments.map((s) => s.id) }
+      key !== undefined
+        ? { entity: key, segments: property.segments.map((s) => s.id) }
         : undefined;
     if (old?.entity === next?.entity && old?.segments.join() === next?.segments.join())
       return false;

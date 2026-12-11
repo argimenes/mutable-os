@@ -153,7 +153,7 @@ try {
   await ler.locator('.group-title').first().waitFor();
   const notices = [];
   const onRequest = (r) => {
-    if (r.url().endsWith('/file')) notices.push(r.method());
+    if (r.url().endsWith('/file')) notices.push(r.postDataJSON()?.op ?? r.method());
   };
   page.on('request', onRequest);
   await page.evaluate(() => {
@@ -200,8 +200,10 @@ try {
   facts.typing = await page.evaluate(() => window.finishTyping());
   page.off('request', onRequest);
   facts.typing.fileRequests = notices.length;
+  facts.typing.knowledgeRequests = notices.filter(operation => operation.startsWith('knowledge-')).length;
   facts.typing.driverRoundTripMs = inputRoundTrips;
   assert.equal(facts.typing.fileRequests, 0);
+  assert.equal(facts.typing.knowledgeRequests, 0);
   assert.equal(facts.typing.unrelatedRowMutations, 0);
   assert.ok(facts.typing.edited);
   await click(ler, 'Close LER');

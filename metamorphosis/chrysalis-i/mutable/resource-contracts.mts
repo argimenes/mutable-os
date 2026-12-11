@@ -185,6 +185,8 @@ export interface ResourceService {
   /** Installed media vocabulary and command descriptors. */ media: ReturnType<
     typeof mediaServices
   >;
+  /** Host-only Knowledge route and uninterrupted selection lifetime. */
+  readonly knowledgeActivation: { readonly root: string; readonly signal: AbortSignal } | undefined;
   /** Cabinet selected for file acquisition. */ readonly current: PreparedCabinet | undefined;
   /** True during explicit Save or Adoption. */ readonly busy: boolean;
   /** Verify a proposed duplication target belongs to this service and is live. */ isClient(

@@ -1,4 +1,4 @@
-/** Inspect a real historical Trait and TEI date in the bundled Desktop. Exercise
+/** Inspect unresolved historical Trait references and a TEI date in the bundled Desktop. Exercise
  * independent reader Windows on one writer and count requests at the browser boundary.
  * Uses disposable Cabinet files made from the retained source evidence.
  *
@@ -83,21 +83,21 @@ try {
   assert.equal(inputRequests.filter(p => p === '/file' || p === '/trait-labels.json').length,0);
   assert.ok(await retained.evaluate(node => node.isConnected));
   const traitDialog = await inspectWords(page,second,'Milanese');
-  await traitDialog.getByText(/Milanese/).waitFor();
+  await traitDialog.getByText(/missing/).waitFor();
   const trait = await traitDialog.innerText();
   assert.match(trait,/Trait/);
   await traitDialog.getByRole('button',{name:'Close',exact:true}).click();
   const other = await inspectWords(page,first,'cardinal');
-  await other.getByText(/cardinal/i).waitFor();
+  await other.getByText(/missing/).waitFor();
   await other.getByRole('button',{name:'Close',exact:true}).click();
-  assert.equal(requests.filter(p => p === '/trait-labels.json').length,1);
+  assert.equal(requests.filter(p => p === '/trait-labels.json').length,0);
   await first.locator('.tree button').filter({hasText:'Date.ink'}).evaluate(b => b.click());
   await first.locator('g[data-property] path[stroke*="ink-date"]').first().waitFor({state:'attached'});
   const dateDialog = await inspectWords(page,first,'November of 1496');
   const date = await dateDialog.innerText(); assert.match(date,/1496-11/); assert.match(date,/month/);
   assert.deepEqual(errors,[]);
   console.log(JSON.stringify({browser:browser.version(),occurrences:await panes.count(),retainedTraitPaths:paths,
-    inputRequests, catalogueRequests:1, trait,date,errors},null,2));
+    inputRequests, catalogueRequests:0, trait,date,errors},null,2));
 } finally {
   await browser?.close();
   if (host && host.exitCode === null) { const done=once(host,'exit');host.kill();await done; }

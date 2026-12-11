@@ -68,7 +68,7 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
   /** Dispatch the limited Knowledge protocol. Each ticket is tied to an
    * authenticated Desktop Application grant by the composition's SDK adapter. */
   /* <site id="persistence.knowledge-grants" contributes="assertion:CabinetKnowledgeActivation assertion:PersistentKnowledgeObservation"/> */
-  async function dispatchKnowledgeRequest(root, { op, root: id, ticket, ids, query, change, role }, checkSession) {
+  async function dispatchKnowledgeRequest(root, { op, root: id, ticket, ids, query, change, role, kind, recordId, source, cabinet }, checkSession) {
     const eligible = () => {
       checkSession();
       if (roots.get(id) !== root || (op !== 'knowledge-acquire' && !root.knowledgeTickets.has(ticket)))
@@ -86,11 +86,20 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
       }
       const freshTicket = randomUUID();
       root.knowledgeTickets.set(freshTicket, role);
-      return { ticket: freshTicket, cabinet: root.knowledge.cabinet };
+      return { ticket: freshTicket, cabinet: root.knowledge.cabinet, noticeSequence: root.knowledgeNoticeSequence };
     }
     eligible();
     if (op === 'knowledge-resolve') return root.knowledge.resolve(ids);
-    if (op === 'knowledge-search') return root.knowledge.search(query);
+    if (op === 'knowledge-search') return root.knowledge.search(query, kind);
+    if (op === 'knowledge-inspect') {
+      if (cabinet !== undefined && cabinet !== root.knowledge.cabinet) return { status: 'unavailable' };
+      return root.knowledge.inspect(kind, recordId, source);
+    }
+    if (op === 'knowledge-references') {
+      if (!Array.isArray(ids) || ids.length > 100) throw Error('Invalid Knowledge reference batch');
+      if (cabinet !== root.knowledge.cabinet) return [];
+      return root.knowledge.resolve(ids);
+    }
     if (op !== 'knowledge-write') throw Error('Unknown Knowledge operation');
 
     if (root.knowledgeTickets.get(ticket) !== 'writer') throw Error('Knowledge writer capability required');
@@ -104,7 +113,12 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
     }
     if (result.committed) {
       // Failure to deliver a notice cannot change the durable receipt.
-      try { publishKnowledge({ root: id, kind: 'entities', id: result.record.id }); }
+      try {
+        publishKnowledge({
+          root: id, kind: 'entities', id: result.record.id, target: result.record.target,
+          sequence: ++root.knowledgeNoticeSequence,
+        });
+      }
       catch (error) { console.error('Knowledge notification delivery failed', error); }
     }
     recoverKnowledgeAudit(root.knowledge);
@@ -142,7 +156,14 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
       const disk = await localFolder(folder.root, (_, k) => folder.resolve(k, true));
       const system = await localFolder(folder.marker, () => folder.verifyRoot());
       checkSession();
-      roots.set(id, { folder, disk, system, knowledgeTickets: new Map() });
+      roots.set(id, {
+        folder, disk, system,
+        // The role lives only for this server route or until explicit release.
+        knowledgeTickets: new Map(),
+        // Counts newly committed Knowledge notices on this route, excluding
+        // equivalent retries. A grant captures the last sequence at admission.
+        knowledgeNoticeSequence: 0,
+      });
       let restoreChoice = choice;
       if (g.kind !== 'cabinet' || dir !== g.location) restoreChoice = addChoice('cabinet', dir);
       return { id, name: path.basename(dir), choice: restoreChoice };

@@ -99,6 +99,10 @@ export interface PassageCapture {
     target: {
       /** Knowledge record to reference from the selected passages. */
       id: string;
+      /** Durable Cabinet identity from a persistent reader. */
+      cabinet?: string;
+      /** Complete authored Knowledge identity for a durable Entity. */
+      target?: import('../mutable/knowledge-contracts.mts').KnowledgeTarget;
       /** True for a target whose identity exists only in this demonstration session. */
       temporary?: boolean;
     },

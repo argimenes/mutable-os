@@ -15,7 +15,7 @@ import { mountLER, mountScry, mountMinimap } from '../instruments.mjs';
 import { mountCardex } from '../cardex.mjs';
 import { createKnowledgeService } from '../knowledge.mjs';
 export { createKnowledgeService };
-import type { KnowledgeReader, KnowledgeService, PersistentKnowledgeService } from '../knowledge-contracts.mts';
+import type { KnowledgeReader, KnowledgeService, CardexCapabilities } from '../knowledge-contracts.mts';
 export type * from '../knowledge-contracts.mts';
 
 /** Mount a right-aligned panel in CSS pixels. Restored placement belongs to the host. */
@@ -94,17 +94,19 @@ export function createMinimapDefinition(): ApplicationDefinition {
 }
 /** Cardex's own reader and writer support record administration without a Document.
  * Only an explicit inspection resolves the current optional source. */
-export function createCardexDefinition(knowledge: Supplied<KnowledgeService | PersistentKnowledgeService>): ApplicationDefinition {
+export function createCardexDefinition(knowledge: Supplied<CardexCapabilities>): ApplicationDefinition {
+  // Application definition owns unconfirmed operations across forced remounts
+  // during this Desktop session. Each key is the writer's durable Cabinet ID.
+  const recovery = new Map();
   return {
     key: 'mutable/cardex@1',
     title: 'Cardex',
     icon: 'cardex',
     singleton: true,
     start(context) {
-      mountCardex(instrumentPanel(context), acquireInstrumentRole(knowledge, context), context.signal, () =>
-        editionPorts.summary.read(context)?.inspect(),
+      return mountCardex(instrumentPanel(context), acquireInstrumentRole(knowledge, context), context.signal, () =>
+        editionPorts.summary.read(context)?.inspect(), recovery,
       );
-      return {};
     },
   };
 }

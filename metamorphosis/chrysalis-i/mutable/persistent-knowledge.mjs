@@ -6,12 +6,13 @@
  * [Continuous Cabinet activation](../../ontology/glossary.md#concept-continuous-cabinet-activation) — interval owning a remote root and its tickets.
  * [Registration](../../ontology/glossary.md#term-registration) — independently revocable interest in future commits.
  */
+import { isCabinetKnowledgeTarget } from '@metamorphosis/chrysalis-i1/knowledge/identity';
 import { createKnowledgeObservation } from './knowledge-observation.mjs';
 
 export function createCabinetKnowledgeAccess(transport, current) {
   const notices = createKnowledgeObservation();
   const stop = transport.observeKnowledge(event => {
-    if (event.root === current()?.id) notices.publish(event);
+    if (event.root === current()?.root) notices.publish(event);
   });
   transport.signal.addEventListener('abort', stop, { once: true });
 
@@ -20,39 +21,74 @@ export function createCabinetKnowledgeAccess(transport, current) {
    * on retirement even if acquisition has yet to acknowledge. */
   /* <site id="persistence.acquire-knowledge" contributes="assertion:CabinetKnowledgeActivation assertion:PersistentKnowledgeObservation assertion:PersistentKnowledgeExtensionEconomy"/> */
   return function acquireKnowledge(lifetime, role) {
-    const cabinet = current();
+    /* <site id="persistence.pin-knowledge-interval" contributes="assertion:ContinuousKnowledgeCapabilityEligibility"/> */
+    const activation = current();
+    const owner = AbortSignal.any([lifetime, transport.signal, ...(activation ? [activation.signal] : [])]);
     let acquisition;
-    const eligible = () => !!cabinet && cabinet === current() &&
-      !lifetime.aborted && !transport.signal.aborted;
+    const eligible = () => !!activation && !owner.aborted;
     function check() {
       if (!eligible()) throw Object.assign(Error('Cabinet Knowledge unavailable. Open a Cabinet with an active grant.'), { code: 'unavailable' });
     }
-    const release = ({ ticket }) => transport.call('knowledge-release', { root: cabinet.id, ticket }).catch(() => {});
-    async function invoke(op, request, signal) {
+    const release = ({ ticket }) => transport.call('knowledge-release', { root: activation.root, ticket }).catch(() => {});
+    async function acquireTicket(signal) {
       check();
       signal?.throwIfAborted();
-      acquisition ??= transport.call('knowledge-acquire', { root: cabinet.id, role }).then(value => {
-        if (!eligible() && !lifetime.aborted) void release(value);
-        return value;
-      }, error => {
+      acquisition ??= transport.call('knowledge-acquire', { root: activation.root, role }).catch(error => {
         acquisition = undefined;
         throw error;
       });
-      const { ticket } = await acquisition;
+      const grant = await acquisition;
       check();
       signal?.throwIfAborted();
-      const result = await transport.call(op, { root: cabinet.id, ticket, ...request });
+      return grant;
+    }
+    async function invoke(op, request, signal) {
+      const { ticket } = await acquireTicket(signal);
+      check();
+      signal?.throwIfAborted();
+      const result = await transport.call(op, { root: activation.root, ticket, ...request });
       // A committed operation can acknowledge after acquisition retirement.
       // Only the outgoing owner receives the receipt, and it cannot republish.
       if (op !== 'knowledge-write') check();
       signal?.throwIfAborted();
       return result;
     }
-    lifetime.addEventListener('abort', () => {
+    owner.addEventListener('abort', () => {
       if (acquisition) void acquisition.then(release, () => {});
     }, { once: true });
 
+    const families = Object.freeze(['entities', 'claims', 'relationships']);
+    /* <site id="knowledge.discover-capabilities" contributes="assertion:DiscoverableKnowledgeCapabilities"/> */
     const reader = {
+      families,
+      /** Resolve a batch of authored references without guessing a Cabinet for
+       * lexical GUIDs. Physical requests contain at most 100 matching IDs. */
+      async resolveReferences(targets, signal) {
+        const requested = [...targets];
+        const qualified = requested.filter(target => isCabinetKnowledgeTarget(target, 'entities'));
+        const { cabinet } = qualified.length ? await acquireTicket(signal) : {};
+        const ids = [...new Set(qualified.filter(target => target.cabinet === cabinet).map(target => target.id))];
+        const records = new Map();
+        for (let offset = 0; offset < ids.length; offset += 100) {
+          const rows = await invoke('knowledge-references', { cabinet, ids: ids.slice(offset, offset + 100) }, signal);
+          for (const row of rows) records.set(row.id, row);
+        }
+        return requested.map(target => {
+          if (!isCabinetKnowledgeTarget(target, 'entities'))
+            return { status: typeof target === 'string' ? 'unqualified' : 'unavailable' };
+          if (target.cabinet !== cabinet) return { status: 'unavailable' };
+          const record = records.get(target.id);
+          return record ? { status: record.deleted ? 'retired' : 'resolved', record } : { status: 'missing' };
+        });
+      },
+      /** Read one canonical target or resolve one historical convention. */
+      async inspect(kind, target, signal, source) {
+        if (!families.includes(kind)) throw Error('Unsupported Knowledge family');
+        if (typeof target === 'string')
+          return invoke('knowledge-inspect', { kind, recordId: target, source }, signal);
+        if (!isCabinetKnowledgeTarget(target, kind)) return { status: 'unqualified' };
+        return invoke('knowledge-inspect', { kind, recordId: target.id, cabinet: target.cabinet }, signal);
+      },
       async resolve(ids, signal) {
         const result = new Map([...ids].map(id => [id, undefined]));
         const keys = [...result.keys()];
@@ -63,20 +99,29 @@ export function createCabinetKnowledgeAccess(transport, current) {
         return result;
       },
       async search(kind, query, signal) {
-        if (kind !== 'entities') throw Error('This Knowledge capability offers Entity discovery');
-        return invoke('knowledge-search', { query }, signal);
+        if (!families.includes(kind)) throw Error('Unsupported Knowledge family');
+        return invoke('knowledge-search', { query, kind }, signal);
       },
       observe(changed, signal) {
         if (!eligible()) return () => {};
-        const owner = AbortSignal.any([lifetime, transport.signal, ...(signal ? [signal] : [])]);
-        return notices.observe(({ kind, id, root }) => {
-          if (eligible() && root === cabinet.id) return changed({ kind, id });
-        }, owner);
+        const registration = new AbortController();
+        const observation = AbortSignal.any([owner, registration.signal, ...(signal ? [signal] : [])]);
+        // The grant returns the last commit sequence at admission. Attach
+        // before acknowledgement so an eligible notice can race the response.
+        // Delivery checks the registration again when that response arrives.
+        const granted = acquireTicket(observation).catch(() => undefined);
+        notices.observe(async ({ kind, id, root, target, sequence }) => {
+          if (root !== activation.root) return;
+          const grant = await granted;
+          if (grant && !observation.aborted && eligible() && sequence > grant.noticeSequence)
+            return changed(target ? { kind, id, target } : { kind, id });
+        }, observation);
+        return () => registration.abort();
       },
     };
     if (role === 'reader') return reader;
-    return {
-      reader, mode: 'persistent',
+    const entityWriter = {
+      async identify() { return (await acquireTicket()).cabinet; },
       write(kind, patch, condition) {
         if (kind !== 'entities') throw Error('This Knowledge capability offers Entity editing');
         const { id, ...fields } = patch;
@@ -85,5 +130,6 @@ export function createCabinetKnowledgeAccess(transport, current) {
         });
       },
     };
+    return { reader, mode: 'persistent', entityWriter, ...entityWriter };
   };
 }

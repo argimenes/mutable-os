@@ -8,6 +8,7 @@
  */
 import { lookupRegistry, inputGateway } from '@metamorphosis/chrysalis-i1/application';
 import { mountAnnotationMinimap } from '@metamorphosis/chrysalis-i1/instruments/minimap';
+import { entityReferenceFromKey, entityReferenceKey } from '@metamorphosis/chrysalis-i1/knowledge/identity';
 import { action, el, input, latestQuery, report } from './ui.mjs';
 /** Resolve current positions only on expansion/navigation. One enrichment request handles
  * the distinct referenced identifiers. Changes to unrelated knowledge do no work here.
@@ -36,7 +37,26 @@ export function mountLER(panel, view, knowledge, signal) {
   const groups = view.observe(refresh, signal);
   function refresh() {
     lookup(
-      (s) => knowledge.resolve(groups.keys(), s),
+      async (s) => {
+        const keys = [...groups.keys()];
+        const targets = keys.map(entityReferenceFromKey);
+        try {
+          if (knowledge.resolveReferences) {
+            const results = await knowledge.resolveReferences(targets, s);
+            return new Map(keys.map((key, index) => [key, results[index]]));
+          }
+          const legacy = await knowledge.resolve(targets.filter(target => typeof target === 'string'), s);
+          return new Map(keys.map((key, index) => {
+            const record = legacy.get(targets[index]);
+            return [key, { record, status: record ? 'resolved' : 'unavailable' }];
+          }));
+        } catch {
+          s.throwIfAborted();
+          // Membership belongs to the occurrence and remains inspectable
+          // even when the independent Knowledge provider cannot respond.
+          return new Map(keys.map(key => [key, { status: 'unavailable' }]));
+        }
+      },
       (values) => {
         names = values;
         paint();
@@ -49,12 +69,14 @@ export function mountLER(panel, view, knowledge, signal) {
     excerpts = new AbortController();
     const openBlocks = new Map();
     list.replaceChildren();
-    let rows = [...groups].map(([id, props]) => ({
-      id,
-      props,
-      name: names.get(id)?.name ?? id,
-      count: [...props.values()].reduce((n, s) => n + s.length, 0),
-    }));
+    let rows = [...groups].map(([id, props]) => {
+      const target = entityReferenceFromKey(id);
+      return {
+        id, props, target,
+        name: names.get(id)?.record?.name ?? (typeof target === 'string' ? target : target.id),
+        count: [...props.values()].reduce((n, segments) => n + segments.length, 0),
+      };
+    });
     rows = rows
       .filter((r) => (r.name + ' ' + r.id).toLowerCase().includes(filter.value.toLowerCase()))
       .sort(
@@ -78,7 +100,7 @@ export function mountLER(panel, view, knowledge, signal) {
       toggle.onfocus = group.onpointerenter;
       toggle.onblur = group.onpointerleave;
       if (expanded.has(r.id)) {
-        const record = names.get(r.id);
+        const { record, status } = names.get(r.id) ?? {};
         group.append(
           el(
             'small',
@@ -87,12 +109,13 @@ export function mountLER(panel, view, knowledge, signal) {
               record?.type,
               record?.description,
               record?.aliases?.join(', '),
-              record?.deleted ? 'Deleted in this session' : '',
+              status === 'retired' || record?.deleted ? 'Retired' : '',
             ]
               .filter(Boolean)
-              .join(' · ') || 'Unresolved or untyped in this fixture',
+              .join(' · ') || (status === 'unqualified' ? 'Historical reference has no Cabinet qualification' : 'Target unavailable'),
           ),
         );
+        if (typeof r.target !== 'string') group.append(el('small', '', r.target.cabinet));
         for (const row of view.rows([...r.props.values()].flat())) {
           const mention = action(row.text || 'Mention', () => view.navigate(row.id), 'mention');
           group.append(mention);
@@ -118,7 +141,7 @@ export function mountLER(panel, view, knowledge, signal) {
   sort.onchange = paint;
   /* <site id="ler.observe-entity" consumes="concept:ObserveKnowledgeCommit" contributes="assertion:KnowledgeObserverEligibility"/> */
   const stop = knowledge.observe((e) => {
-    if (e.kind === 'entities' && groups.has(e.id)) refresh();
+    if (e.kind === 'entities' && groups.has(entityReferenceKey(e.target ?? e.id))) refresh();
   }, signal);
   signal.addEventListener(
     'abort',
@@ -222,8 +245,15 @@ export function mountScry(panel, view, knowledge, signal, dismiss) {
   }
   async function bind() {
     if (!target || !selected.length) throw Error('Select passages and an entity');
-    const resolved = (await knowledge.resolve([target.id], signal)).get(target.id);
+    const resolved = target.target && knowledge.resolveReferences
+      ? (await knowledge.resolveReferences([target.target], signal))[0]?.record
+      : (await knowledge.resolve([target.id], signal)).get(target.id);
     if (!resolved || resolved.deleted) throw Error('Entity is unavailable. Choose another target.');
+    if ((target.target || resolved.target) && (!resolved.target ||
+        entityReferenceKey(target.target) !== entityReferenceKey(resolved.target) ||
+        entityReferenceKey(target.target) === undefined))
+      throw Error('The selected Cabinet Knowledge target is unavailable. Choose it again.');
+    if (target.cabinet && !target.target) throw Error('The selected target lacks durable qualification.');
     signal.throwIfAborted();
     if (!source.link) throw Error('This source permits passage inspection only');
     source.link(resolved, selected);

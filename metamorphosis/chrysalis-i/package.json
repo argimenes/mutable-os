@@ -15,6 +15,7 @@
     "./desktop/browser": "./mutable/shell.mjs",
     "./themes": "./extensions/themes.mts",
     "./edition": "./extensions/edition.mts",
+    "./knowledge/identity": "./media/knowledge-reference.mjs",
     "./instruments": "./mutable/providers/instruments.mts",
     "./desktop/resources": "./mutable/resources.mjs",
     "./application": "./application/index.mjs",

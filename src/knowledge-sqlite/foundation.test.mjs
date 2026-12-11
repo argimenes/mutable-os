@@ -150,7 +150,7 @@ test('WAL-aware online backup restores current knowledge, independent audit and 
   try {
     // Exercise SQLite backup while committed records remain in a live WAL.
     const direct=new Database(path.join(home,'mutable.db')); try { direct.exec("INSERT INTO Entity(guid,name,nameKey) VALUES('wal','WAL only','wal only')"); assert.ok(fs.statSync(path.join(home,'mutable.db-wal')).size>0);
-      const backup=await client.backup(snapshot); assert.equal(backup.atomicAcrossDatabases,false); assert.equal(backup.scope,'database-only'); assert.equal(backup.auditAvailable,true);
+      const backup=await client.backup(snapshot); assert.equal(backup.coherence,'quiescent-sqlite-pair@1'); assert.equal(backup.scope,'database-only'); assert.equal(backup.auditAvailable,true);
     } finally {direct.close();}
     await assert.rejects(client.backup(snapshot),/EEXIST/);
     await assert.rejects(client.backup(path.join(home,'nested')),/outside/);
@@ -178,13 +178,13 @@ test('restore rejects corrupted snapshot bytes before publication', async t => {
   assert.throws(()=>restoreSnapshot(snapshot,target),/hash mismatch/); assert.deepEqual(fs.readdirSync(target),[]);
 });
 
-test('backup remains available without audit and does not invent missing history on restore', async t => {
+test('a missing audit store cannot produce a writable recovery point', async t => {
   const {vault,root,home}=fixture(t); init(vault); seed(home); fs.unlinkSync(path.join(home,'audit.db'));
   const client=await openSqliteFoundation({vault}); const snapshot=path.join(root,'backup');
-  try { assert.equal((await client.backup(snapshot)).auditAvailable,false); } finally { await client.close(); }
-  const target=path.join(root,'restore'); fs.mkdirSync(target); restoreSnapshot(snapshot,target);
-  const restored=await openSqliteFoundation({vault:target});
-  try {const info=await restored.inspect(); assert.equal(info.mutable.counts.Entity,2); assert.equal(info.audit.available,false);} finally {await restored.close();}
+  try {
+    await assert.rejects(client.backup(snapshot), /audit store is required/i);
+    assert.equal(fs.existsSync(path.join(snapshot,'snapshot.json')), false);
+  } finally { await client.close(); }
 });
 
 test('CLI disposable reset is guarded against user files, ordinary vaults and active writers', async t => {

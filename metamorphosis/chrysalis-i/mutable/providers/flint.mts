@@ -8,7 +8,7 @@
  */
 import type { ParticipantResources } from '@metamorphosis/chrysalis-i1/desktop/resources';
 import type { DesktopShell } from '@metamorphosis/chrysalis-i1/desktop/browser';
-import type { ApplicationDefinition } from '@metamorphosis/chrysalis-i1/desktop';
+import type { ApplicationDefinition, ApplicationContext } from '@metamorphosis/chrysalis-i1/desktop';
 import type {
   EditionOptions,
   EditionPresentationServices,
@@ -27,7 +27,8 @@ export function flintDefinition(
   resources: ParticipantResources,
   environment: EditionOptions['environment'],
   shell: Pick<DesktopShell, 'saveLayout' | 'notice'>,
-  readers: Omit<EditionPresentationServices, 'environment'> = {},
+  readers: Omit<EditionPresentationServices, 'environment'> |
+    ((context: ApplicationContext) => Omit<EditionPresentationServices, 'environment'>) = {},
 ): ApplicationDefinition {
   return {
     key: definition,
@@ -36,6 +37,7 @@ export function flintDefinition(
     handles: ['document'],
     suppliesContext: true,
     async start(ctx, input) {
+      const presentation = typeof readers === 'function' ? readers(ctx) : readers;
       const window = mountFlintWindow(ctx, resources);
       const releaseChrome = environment.acquireStylesheet(window.toolbar.parentElement!, {
         id: 'flint/window@1', scope: 'component',
@@ -63,7 +65,7 @@ export function flintDefinition(
       const tabs = createFlintTabs(
         ctx,
         resources,
-        { ...readers, environment },
+        { ...(presentation), environment },
         window,
         input.routes,
       );
@@ -125,7 +127,7 @@ export function flintDefinition(
       });
       inspect.onpointerdown = (event: PointerEvent) => event.preventDefault();
       toolbar.append(inspect);
-      for (const theme of (readers.themes ?? editionThemes).discover('typography')) {
+      for (const theme of (presentation.themes ?? editionThemes).discover('typography')) {
         // Preserve the original edition's version-one command addresses. Other
         // publishers and versions keep their entire namespaced package identity.
         const legacy = /^edition\/(venetian|contemporary)@1$/.exec(theme.id);

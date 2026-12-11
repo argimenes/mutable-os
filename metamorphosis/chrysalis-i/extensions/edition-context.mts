@@ -17,6 +17,7 @@ import {
   type DocumentSummarySource,
 } from './edition-ports.mts';
 import { observeMentions, entityTypes } from './edition-mentions.mjs';
+import { entityReferenceFromKey, entityReferenceKey, isCabinetKnowledgeTarget } from '../media/knowledge-reference.mjs';
 import { editionProperties } from '../media/vocabulary.mjs';
 
 export interface EditionSource {
@@ -250,12 +251,18 @@ function passageSource(source: EditionSource): PassageSource {
               checkCapture();
               if (target.temporary && !source.demonstration)
                 throw Error('Session-only targets can be linked only in a demonstration Document.');
+              if (target.cabinet || target.target) {
+                if (!isCabinetKnowledgeTarget(target.target, 'entities') ||
+                    target.target?.id !== target.id || (target.cabinet && target.target.cabinet !== target.cabinet))
+                  throw Error('A durable Cabinet Knowledge target is required.');
+              }
+              /* <site id="edition.author-qualified-entity" contributes="assertion:QualifiedKnowledgeReferenceContinuity"/> */
               lease.semantics.dispatch(
                 {
                   kind: 'createProperty',
                   owner: { kind: 'document' },
                   type: editionProperties.entityReference,
-                  value: target.id,
+                  value: target.target ? { ...target.target } : target.id,
                   segments: hits.map(({ block, start, end }) => ({
                     block,
                     anchor: { kind: 'range', start, end },
@@ -383,14 +390,18 @@ export function editionCapabilities(source: EditionSource): ReadonlyMap<string, 
         const counts = new Map<string, number>();
         for (const type of entityTypes)
           for (const h of source.lease.semantics.headers(type)) {
-            if (typeof h.value !== 'string') continue;
+            const key = entityReferenceKey(h.value);
+            if (key === undefined) continue;
             counts.set(
-              h.value,
-              (counts.get(h.value) ?? 0) +
+              key,
+              (counts.get(key) ?? 0) +
                 (source.lease.semantics.property(h.id)?.segments.length ?? 0),
             );
           }
-        return { title: source.title, rows: [...counts].map(([id, count]) => ({ id, count })) };
+        return { title: source.title, rows: [...counts].map(([key, count]) => {
+          const target = entityReferenceFromKey(key);
+          return { id: typeof target === 'string' ? target : target.id + ' · ' + target.cabinet, count };
+        }) };
       },
     };
   }

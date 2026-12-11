@@ -13,6 +13,8 @@ import { openCabinetFoundation } from '../../../src/knowledge-sqlite/foundation.
 import { regularFile } from '../../../src/knowledge-sqlite/paths.mjs';
 import { lockCabinetIdentity, lockVaultEstablishment, inspectVaultScope } from '../../../src/knowledge-sqlite/vault-scope.mjs';
 import { compileEntityQuery } from '../../../src/knowledge-sqlite/cardex-query.mjs';
+import { cabinetKnowledgeTarget } from '@metamorphosis/chrysalis-i1/knowledge/identity';
+import { discoverSemanticRecords, inspectSemanticRecord } from './cabinet-semantic-read.mjs';
 import { guid } from '../../../src/knowledge-sqlite/canonical-ledger.mjs';
 
 function authorityError(code, message, cause) {
@@ -23,7 +25,7 @@ function authorityError(code, message, cause) {
  * Cabinet GUID qualifies that ID. Rich fields are read-only in this plain editor. */
 function recordFromEntity(row, cabinet) {
   return {
-    id: row.id, cabinet, name: row.name, type: row.typename ?? undefined,
+    id: row.id, cabinet, target: cabinetKnowledgeTarget(cabinet, 'entities', row.id), name: row.name, type: row.typename ?? undefined,
     description: row.description ?? undefined, deleted: !!row.deletedUtc,
     aliases: row.aliases?.map(alias => alias.name),
     revision: row.revision, nameProtected: !!row.nameProtected,
@@ -91,10 +93,24 @@ export function openCabinetKnowledge(root) {
         verifyCurrentStore();
         return foundation.entities({ op: 'resolve', ids }).entities.map(asRecord);
       },
+      /** Read an exact Cabinet record under its canonical or admitted historical identity. */
+      inspect(kind, id, source) {
+        verifyCurrentStore();
+        guid(id);
+        if (source && (kind !== 'claims' || !['codex/claim-reference', 'codex/trait-reference'].includes(source)))
+          throw Error('Unsupported historical Knowledge namespace');
+        if (kind === 'entities') {
+          const { entity, revision: consistency } = foundation.entities({ op: 'get', id });
+          return entity ? { status: entity.deletedUtc ? 'retired' : 'resolved', record: asRecord(entity), consistency }
+            : { status: 'missing', consistency };
+        }
+        return foundation.readKnowledge(db => inspectSemanticRecord(foundation, db, kind, id, source));
+      },
       /** Return at most 100 literal matches per page. SQL only projects Entity
        * summaries. It never consults passages, FTS, mention or relationship indexes. */
-      search({ term = '', limit = 30, offset = 0, sort = 'name', deleted = false } = {}) {
+      search({ term = '', limit = 30, offset = 0, sort = 'name', deleted = false } = {}, kind = 'entities') {
         verifyCurrentStore();
+        if (kind !== 'entities') return foundation.readKnowledge(db => discoverSemanticRecords(db, cabinet, kind, { term, limit, offset }));
         const order = { name: 'e.nameKey', id: 'e.guid', type: 'e.typename' };
         if (!Object.hasOwn(order, sort) || !Number.isInteger(limit) || limit < 1 || limit > 100 ||
           !Number.isInteger(offset) || offset < 0 || offset > 1000000 || typeof deleted !== 'boolean')
@@ -142,8 +158,13 @@ export function openCabinetKnowledge(root) {
         return { record: asRecord(result.entity), committed: prior.status !== 'committed' && result.outcome !== 'already-equivalent' };
       },
       deliverAudit(afterAuditCommit) { verifyCurrentStore(); return foundation.deliverAudit({}, verifyCurrentStore, afterAuditCommit); },
-      backup(destination) { return foundation.backup(destination); },
-      close() { try { foundation.close(); } finally { unlockIdentity?.(); } },
+      backup(destination) { verifyCurrentStore(); return foundation.backup(destination); },
+      close() {
+        // A snapshot can defer closure. Keep the Cabinet identity leased until
+        // these handles have actually retired.
+        foundation.close();
+        unlockIdentity?.();
+      },
     };
   } catch (error) {
     foundation?.close();
