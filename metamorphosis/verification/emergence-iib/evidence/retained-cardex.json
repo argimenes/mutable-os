@@ -1,0 +1,21 @@
+{
+    "chrome": "158.0.8127.108",
+    "id": "514d90cf-212e-4a87-8dbe-f24f854f3389",
+    "cabinet": "4e8c517b-3c2e-4b1f-b402-7c868a731c77",
+    "revision": 1,
+    "headlessCommits": 2,
+    "recoveredLostAcknowledgement": true,
+    "retiredCapabilityRefused": true,
+    "nativeSaveIsolated": true,
+    "typingKnowledgeRequests": 0,
+    "coldReopen": true,
+    "qualifiedReference": {
+        "cabinet": "4e8c517b-3c2e-4b1f-b402-7c868a731c77",
+        "namespace": "mutable/cabinet-knowledge@1",
+        "family": "entities",
+        "id": "514d90cf-212e-4a87-8dbe-f24f854f3389"
+    },
+    "cabinetCollisionRefused": true,
+    "historicalLexicalValuesPreserved": 241,
+    "uncertainCloseAndNavigationVetoed": true
+}

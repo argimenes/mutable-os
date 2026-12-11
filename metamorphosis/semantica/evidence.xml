@@ -797,6 +797,8 @@
     <supports ref="scenario:SemanticBrush.RetiredSource" />
     <supports ref="scenario:LER.QualifiedCardexNavigation" />
     <supports ref="scenario:Scry.ChangedTermExpansion" />
+    <supports ref="scenario:SemanticInstruments.UnrelatedTyping" />
+    <supports ref="scenario:LER.WrongOccurrence" />
     <procedure>Repeat real Link and Brush, Undo/Redo, ordinary typing and cold reopen at 64 and 512 unrelated qualified targets.</procedure>
     <expected>Authoring re-resolves the affected target only. Unrelated rows retain identity and typing makes no LER requests or row changes.</expected>
     <observed>Four one-ID checks at both qualified populations, zero unrelated row recreations, and zero typing requests or row mutations.</observed>
@@ -808,5 +810,49 @@
     <expected>SQL locators retain stable IDs and the changed statement makes its previous witness stale. Removing the predicate admits unrelated rows.</expected>
     <observed>Structural and review tests passed. The production predicate returned no unrelated match and the adverse SQL produced 4,097 false matches. The plan changed from indexed lookup to scan.</observed>
     <limitations>The SQL grammar covers selected static annotations. Query plans and driver counts do not prove universal computational bounds.</limitations>
+  </record>
+  <record id="EmergenceIIBRetainedAuthority" revision="51516de3cae25afc8177679dbc6dabdd563e83cb" kind="reported-execution" producer="Emergence II-B qualification" locator="../verification/emergence-iib/evidence/retained-authority.tap" result="pass">
+    <supports ref="scenario:Actor.ProfileRename" />
+    <supports ref="scenario:Profile.NoGrantEscalation" />
+    <supports ref="scenario:Participation.Reselection" />
+    <supports ref="scenario:Attribution.SwitchBeforeCommit" />
+    <supports ref="scenario:Attribution.SwitchAfterCommit" />
+    <supports ref="scenario:KnowledgeCapability.Reselection" />
+    <supports ref="scenario:KnowledgeLookup.HistoricalUuid" />
+    <supports ref="scenario:KnowledgeObservation.ForeignIdentity" />
+    <supports ref="scenario:KnowledgeRecovery.SnapshotInterference" />
+    <supports ref="scenario:LER.ForeignEntity" />
+    <supports ref="scenario:LER.KnowledgeUnavailable" />
+    <supports ref="scenario:ProfileSelection.LostAcknowledgement" />
+    <procedure>Rerun the retained SQLite, activation, attribution, profile and LER availability controls.</procedure>
+    <expected>Existing authority and editing boundaries continue to refuse stale or foreign grants and preserve original identity.</expected>
+    <observed>All 22 retained controls passed, including the late adoption sequence, snapshot reservation and observational read fallback.</observed>
+    <limitations>Disposable providers and stores with controlled retirement and failure injection.</limitations>
+  </record>
+  <record id="EmergenceIIBRetainedCardex" revision="51516de3cae25afc8177679dbc6dabdd563e83cb" kind="reported-execution" producer="Emergence II-B qualification" locator="../verification/emergence-iib/evidence/retained-cardex.json" result="pass">
+    <supports ref="scenario:KnowledgeReference.EqualGuid" />
+    <procedure>Run production CARDex and Flint across independently selected Cabinets offering equal GUIDs.</procedure>
+    <expected>The Cabinet-qualified reference follows only its own authority and the legacy values survive Save and reopen.</expected>
+    <observed>Chrome refused the foreign collision and kept all 241 historical lexical values.</observed>
+    <limitations>Local Chrome using disposable Cabinets.</limitations>
+  </record>
+  <record id="EmergenceIIBRetainedIndependentApps" revision="51516de3cae25afc8177679dbc6dabdd563e83cb" kind="reported-execution" producer="Emergence II-B qualification" locator="../verification/emergence-iib/evidence/retained-apps.json" result="pass">
+    <supports ref="scenario:KnowledgeWriter.MixedCabinet" />
+    <supports ref="scenario:KnowledgeMutation.RemountRetry" />
+    <procedure>Use independent reader and writer roles and inject a lost acknowledgement across remount.</procedure>
+    <expected>Refuse the foreign writer and repeat the exact same durable operation request.</expected>
+    <observed>Chrome observed an identical operation and patch on retry and disabled editing for the foreign Entity.</observed>
+    <limitations>An independent provider doubles the writer transport for the lost acknowledgement exercise.</limitations>
+  </record>
+  <record id="EmergenceIIBRetainedProfiles" revision="51516de3cae25afc8177679dbc6dabdd563e83cb" kind="reported-execution" producer="Emergence II-B qualification" locator="../verification/emergence-iib/evidence/retained-profiles.json" result="pass">
+    <supports ref="scenario:Actor.ProfileRename" />
+    <supports ref="scenario:Participation.Reselection" />
+    <supports ref="scenario:Attribution.SwitchBeforeCommit" />
+    <supports ref="scenario:Attribution.SwitchAfterCommit" />
+    <supports ref="scenario:ProfileSelection.LostAcknowledgement" />
+    <procedure>Run the production Profile, acknowledgement and Actor transition browser journey.</procedure>
+    <expected>Keep authored bytes and original attribution through Profile changes, and refuse a pending stale origin.</expected>
+    <observed>Chrome preserved authored bytes and original attribution, recovered the equivalent receipt, and refused the stale origin.</observed>
+    <limitations>Local declared Actors with disposable settings.</limitations>
   </record>
 </evidence>

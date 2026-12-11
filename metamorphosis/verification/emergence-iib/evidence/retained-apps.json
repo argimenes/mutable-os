@@ -1,0 +1,30 @@
+{
+    "chrome": "158.0.8127.108",
+    "readOnlyFamilies": [
+        "claims",
+        "entities"
+    ],
+    "endpointQualified": true,
+    "uncertainWrites": 2,
+    "identicalOperationAndPatch": true,
+    "foreignWriterEditEnabled": false,
+    "scholarly": {
+        "ownTrait": true,
+        "ownEvent": true,
+        "closedDialogsRemaining": 0,
+        "requests": [
+            {
+                "source": "codex/trait-reference",
+                "id": "0049d422-cc5f-4528-bc61-a6dc38d5fc4b"
+            },
+            {
+                "source": "codex/claim-reference",
+                "id": "c7a21d85-e92b-4867-8ca9-7697f56ba4ee"
+            }
+        ],
+        "unavailable": "Trait \u00b7 0049d422-cc5f-4528-bc61-a6dc38d5fc4b \u00b7 unavailableClose",
+        "canonicalFailureEnteredArchive": false,
+        "archiveReading": "Trait \u00b7 Archived name \u00b7 0049d422-cc5f-4528-bc61-a6dc38d5fc4b \u00b7 Catalogue labelClose"
+    },
+    "pageErrors": []
+}

@@ -1,6 +1,6 @@
 # Emergence II-B · Knowledge integration and reference reconciliation
 
-The architect accepted Emergence II-A at `c74761dc32243c6b83a7ee78e3305cc3c3b821df` within its documented qualification. The decision register retains that scope. The supplied brief ends inside the final XML scenario. The revision preserves the complete supplied declarations and derives the remaining recovery, locality and SQL witnesses from the prose. [Decision](../../decisions/register.md) · [Requirements and scenarios](../../semantica/revisions/emergence-iib.xml)
+The architect accepted Emergence II-A at `c74761dc32243c6b83a7ee78e3305cc3c3b821df` within its documented qualification. The tested II-B implementation is `51516de3cae25afc8177679dbc6dabdd563e83cb`. The supplied brief ends inside the final XML scenario. The revision preserves the complete supplied declarations and derives the remaining recovery, locality and SQL witnesses from the prose. [Decision](../../decisions/register.md) · [Requirements and scenarios](../../semantica/revisions/emergence-iib.xml)
 
 ## Research Cabinet
 
@@ -40,6 +40,8 @@ LER consumes changed membership keys from the existing edition capability. Each 
 The 64- and 512-target controls add independently resolvable qualified rows to the same workload. Initial LER resolution grows from 65 requested identities to 513, after the separate one-identity Scry authoring check. Subsequent Link and Brush work makes four one-identity authoring requests at both sizes. Undo and Redo add none. All 118 or 566 unrelated rows retain their identities. Twelve list moves at each size reposition the affected row and unrelated row content changes remain zero. Twelve ordinary typing operations make zero requests or LER mutations in both runs. An independent mention provider observed zero new subscriptions for another excerpt in the same Block, one registration on adding a Block and one release on removing it. A replay through the canonical Entity reader counted four driver reads and three returned rows for one target, both before and after adding 4,096 unrelated Entities. These are discrete work measures. Frame latency and SQLite VM instructions were outside their scope. The SQL adverse control removes the Document predicate, allowing 4,097 unrelated associations and changing the query plan from an exact three-field index lookup to a scan. [Baseline](evidence/baseline.txt) · [Focused controls](evidence/focused.tap)
 
 Semantica 0.3.1 registers selected standalone SQL statements and static prepared queries embedded in JavaScript. Migration checksums for v1–13 are preserved. The annotated migration and prepared predicate have independently addressable statement fingerprints. The review test detects stale evidence after a predicate edit even after locator regeneration. The review model remains conservative about unannotated dependencies. [Semantica SQL support](../../semantica/README_V03.md#sql-sites-in-031) · [Scenario evidence](../../semantica/evidence.xml)
+
+The type check, 404 Mutable tests, 147 SQLite tests, focused controls and independent browser SDK consumer passed. Cabinet-admitting suites were executed serially after the combined run hit the shared establishment lock. [Regression inventory](evidence/regression.txt) · [Change-focused review](evidence/change-review.md)
 
 ## Source review
 
