@@ -104,9 +104,18 @@ async function selectText(text, last = false) {
 }
 
 async function saveDraft(location) {
+  const filename = path.basename(location);
   await flow().focus();
+  // The same notice can already be visible after a previous manual Save. Wait
+  // for the current conditional replacement to be acknowledged before reading.
+  const acknowledged = page.waitForResponse(response => {
+    if (new URL(response.url()).pathname !== '/file') return false;
+    const request = response.request().postDataJSON();
+    return request.op === 'replace' && request.key === filename;
+  });
   await page.keyboard.press('Control+s');
-  await page.locator('#notice').getByText('Saved ' + path.basename(location),{exact:true}).waitFor();
+  assert.equal((await acknowledged).ok(), true);
+  await page.locator('#notice').getByText('Saved ' + filename,{exact:true}).waitFor();
   return JSON.parse(await fs.readFile(location,'utf8'));
 }
 
