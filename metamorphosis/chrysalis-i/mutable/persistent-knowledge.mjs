@@ -119,7 +119,11 @@ export function createCabinetKnowledgeAccess(
        * requests contain at most 100 distinct local identities. */
       /* <site id="knowledge.resolve-authored-entity-reference" contributes="assertion:SemanticReferentIdentity assertion:DerivedReferenceDiagnostics"/> */
       async resolveReferences(targets, signal) {
-        const requested = [...targets];
+        // Keep each qualified identity stable while admission or a shared
+        // worker awaits transport. The caller still owns its input objects.
+        const requested = Array.from(targets, target =>
+          isCabinetKnowledgeTarget(target, 'entities') ? { ...target } :
+            typeof target === 'string' ? target : undefined);
         const needsCabinet = requested.some(target => isLocalEntityGuid(target) || isCabinetKnowledgeTarget(target, 'entities'));
         const { cabinet } = needsCabinet ? await acquireTicket(signal) : {};
         const qualified = requested.map(target => qualifyEntityReference(target, cabinet));

@@ -139,6 +139,13 @@ test('overlapping qualified Entity requests share eligible identities in bounded
   assert.equal(batch.signal.aborted, false);
   batch.finish('shared');
   assert.deepEqual((await surviving).map(hit => hit.record.id), [ids[100], ids[102]]);
+  const supplied = { ...targets[0] };
+  const captured = b.resolveReferences([supplied, targets[1]]);
+  supplied.id = ids[1];
+  await nextTurn();
+  assert.deepEqual(graph.pending[4].body.ids, [ids[0], ids[1]]);
+  graph.pending[4].finish('captured');
+  assert.deepEqual((await captured).map(hit => hit.record.id), [ids[0], ids[1]]);
   await host.shutdown();
 });
 

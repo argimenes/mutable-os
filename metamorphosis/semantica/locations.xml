@@ -161,7 +161,7 @@
     <locator ref="anchor:ler.apply-reference-diagnostics" annotationLine="255" followingLine="256" />
     <locator ref="anchor:ler.observe-entity" annotationLine="366" followingLine="367" />
   </file>
-  <file path="chrysalis-i/mutable/persistent-knowledge.mjs" realisationBlob="1b54537eea68df15e393cf7c9844089d142c0563" executableSourceSha256="ef07cc8e4c25e2fd8eb28628e26008099e75e85bfdbafcfc99fc4a636394c300">
+  <file path="chrysalis-i/mutable/persistent-knowledge.mjs" realisationBlob="4b853643cbbba445f054d9b4038d8041b99f6eb5" executableSourceSha256="c19d15b1fe3f1c978a86e26f83d128689f2dcb95b52fff66dbfa833b4809948f">
     <locator ref="anchor:knowledge.admit-ordered-commit-notice" annotationLine="25" followingLine="26" />
     <locator ref="anchor:persistence.acquire-knowledge" annotationLine="40" followingLine="41" />
     <locator ref="anchor:persistence.pin-knowledge-interval" annotationLine="42" followingLine="43" />
