@@ -1296,4 +1296,21 @@
     <ensures>Retire affected dependent capabilities and their ordinary deliveries while preserving the independent eligible provider, peer acquisitions and unrelated Application state.</ensures>
     <ensures>An already established authoritative outcome and its original attribution remain intact. Any permitted recovery is a fresh eligible operation through the established domain receipt contract, not resurrection of the old acquisition or a duplicate mutation.</ensures>
   </assertion>
+  <assertion id="GraphGenerationScopedReadCoherence" concerns="concept:ComputationalCoherence concept:ResourceOwnership concept:LifetimeScopedObservation" bearer="concept:GraphGateway concept:CoalescedKnowledgeRead concept:KnowledgeReadCache" modality="requirement" origin="revisions/emergence-iii-b.xml#GraphGenerationScopedReadCoherence">
+    <scope>Production Graph reads, coalesced physical work, observed canonical changes and Cabinet reactivation.</scope>
+    <when>Individual interests overlap, an acquisition or activation retires, or a relevant authoritative change is observed while retrieval is pending.</when>
+    <ensures>At each applicable admission, invocation and delivery boundary preserve the exact qualified record identity, effective access scope and activation generation. Equivalent eligible interests may share physical work; sharing a role name alone is not sufficient if effective scopes differ.</ensures>
+    <ensures>Retiring one interest refuses that interest's future delivery without withdrawing another independently eligible interest. Final withdrawal follows the physical worker's own cancellation policy and does not retire the resident Gateway.</ensures>
+    <ensures>After reactivation of the same Cabinet, an expired activation cannot supply ordinary delivery or populate the successor's cache. An observed authoritative change supersedes affected pending fills; an eligible peer may obtain a current result or an explicit changed/retry outcome, never a superseded success presented as current.</ensures>
+    <ensures>Preserve established canonical outcomes and unrelated eligible identities and work. Do not infer observation of external changes that the authority has not established.</ensures>
+  </assertion>
+  <assertion id="DocumentNegotiationAndLeaseIndependence" concerns="concept:ApplicationSovereignty concept:ResourceOwnership concept:DocumentIdentity concept:CommittedOutcomeIntegrity" bearer="concept:DocumentGateway concept:DocumentSessionAuthority concept:ResourceService" modality="requirement" origin="revisions/emergence-iii-b.xml#DocumentNegotiationAndLeaseIndependence">
+    <scope>Gateway acquisition and Adoption negotiations, their native resource admission, and independently admitted Document clients.</scope>
+    <when>A negotiation's governing scope retires before or after an authoritative resource effect, or the Gateway generation is replaced.</when>
+    <ensures>Refuse ineligible negotiation entry and ordinary late delivery. Recheck eligibility at the actual native route, client and Adoption commitment boundaries; rejecting only the final Promise is insufficient.</ensures>
+    <ensures>Distinguish an undelivered or unadmitted acquisition from an already delivered native lease. Retired negotiation authority cannot admit a new route or client; dispose any undelivered client or staged state under the owning authority's policy.</ensures>
+    <ensures>Preserve independently eligible admitted clients, their opaque identities, shared writer state, conditional Save, dirty-last-owner safeguards and separate occurrence presentation. Their lifetime derives from native resource authority and owning Application, not from the negotiation that originally admitted them.</ensures>
+    <ensures>Retirement does not reverse an established authoritative Adoption or Save outcome. Preserve original attribution where provided by the existing contract, and do not manufacture a successful acknowledgement or duplicate mutation. Recovery, if supported, uses a fresh eligible operation under the existing authority.</ensures>
+    <ensures>Ordinary eligible Document work remains independent of Graph availability and of the resolution of authored Entity references.</ensures>
+  </assertion>
 </assertions>

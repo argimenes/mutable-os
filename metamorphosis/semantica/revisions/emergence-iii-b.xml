@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Resource ownership: ../../ontology/glossary.md#concept-resource-ownership. -->
+<!-- Architect-authored normative supplement for III-B. Integrate through the existing
+     revision adopter. Preserve ResidentGatewaysAndSymbiosisI and III-A.1 unchanged.
+     Runtime baseline c00e2bfd; qualification records at 94b67314. -->
+<revision id="EmergenceIIIBGatewayGenerics" language="Semantica" version="0.3.1-experimental" baseline="c00e2bfd9a7fac4b2c166e71da4f63ce12d99d37">
+  <assertion id="GraphGenerationScopedReadCoherence" concerns="concept:ComputationalCoherence concept:ResourceOwnership concept:LifetimeScopedObservation" bearer="concept:GraphGateway concept:CoalescedKnowledgeRead concept:KnowledgeReadCache" modality="requirement">
+    <scope>Production Graph reads, coalesced physical work, observed canonical changes and Cabinet reactivation.</scope>
+    <when>Individual interests overlap, an acquisition or activation retires, or a relevant authoritative change is observed while retrieval is pending.</when>
+    <ensures>At each applicable admission, invocation and delivery boundary preserve the exact qualified record identity, effective access scope and activation generation. Equivalent eligible interests may share physical work; sharing a role name alone is not sufficient if effective scopes differ.</ensures>
+    <ensures>Retiring one interest refuses that interest's future delivery without withdrawing another independently eligible interest. Final withdrawal follows the physical worker's own cancellation policy and does not retire the resident Gateway.</ensures>
+    <ensures>After reactivation of the same Cabinet, an expired activation cannot supply ordinary delivery or populate the successor's cache. An observed authoritative change supersedes affected pending fills; an eligible peer may obtain a current result or an explicit changed/retry outcome, never a superseded success presented as current.</ensures>
+    <ensures>Preserve established canonical outcomes and unrelated eligible identities and work. Do not infer observation of external changes that the authority has not established.</ensures>
+  </assertion>
+  <assertion id="DocumentNegotiationAndLeaseIndependence" concerns="concept:ApplicationSovereignty concept:ResourceOwnership concept:DocumentIdentity concept:CommittedOutcomeIntegrity" bearer="concept:DocumentGateway concept:DocumentSessionAuthority concept:ResourceService" modality="requirement">
+    <scope>Gateway acquisition and Adoption negotiations, their native resource admission, and independently admitted Document clients.</scope>
+    <when>A negotiation's governing scope retires before or after an authoritative resource effect, or the Gateway generation is replaced.</when>
+    <ensures>Refuse ineligible negotiation entry and ordinary late delivery. Recheck eligibility at the actual native route, client and Adoption commitment boundaries; rejecting only the final Promise is insufficient.</ensures>
+    <ensures>Distinguish an undelivered or unadmitted acquisition from an already delivered native lease. Retired negotiation authority cannot admit a new route or client; dispose any undelivered client or staged state under the owning authority's policy.</ensures>
+    <ensures>Preserve independently eligible admitted clients, their opaque identities, shared writer state, conditional Save, dirty-last-owner safeguards and separate occurrence presentation. Their lifetime derives from native resource authority and owning Application, not from the negotiation that originally admitted them.</ensures>
+    <ensures>Retirement does not reverse an established authoritative Adoption or Save outcome. Preserve original attribution where provided by the existing contract, and do not manufacture a successful acknowledgement or duplicate mutation. Recovery, if supported, uses a fresh eligible operation under the existing authority.</ensures>
+    <ensures>Ordinary eligible Document work remains independent of Graph availability and of the resolution of authored Entity references.</ensures>
+  </assertion>
+  <scenario id="Graph.SameCabinetReactivationLateRead" exercises="assertion:GraphGenerationScopedReadCoherence assertion:GatewayKnowledgeReadCoalescence assertion:GatewayKnowledgeCacheCoherence assertion:ContinuousKnowledgeCapabilityEligibility" boundary="lifetime">
+    <given>Two independently eligible Graph interests share a deliberately delayed production read in Cabinet activation A1. Cabinet B has an equal GUID; later A2 activates the same durable Cabinet as A1.</given>
+    <when>Retire one interest while A1 remains live and complete a control read for the peer. In a separate run retire A1 with old physical work outstanding, admit A2, resolve a fresh request, then complete the old A1 work. Include warm-cache and foreign-Cabinet controls.</when>
+    <ensures>Peer delivery in the first run survives. The old A1 acquisition cannot deliver, invoke again, or seed A2's result or cache. A2 operates under a fresh eligible acquisition and B remains distinct. The resident Gateway's lifecycle is not confused with a read interest or Cabinet activation.</ensures>
+  </scenario>
+  <scenario id="Graph.InterestRetirementAcrossObservedCommit" exercises="assertion:GraphGenerationScopedReadCoherence assertion:GatewayKnowledgeCacheCoherence assertion:SemanticEventOutcomeCoherence" boundary="coherence">
+    <given>Two independently eligible interests await a real Graph read at revision N. An unrelated record and healthy observer are live. The canonical writer can establish a relevant mutation at revision N+1.</given>
+    <when>Retire one interest, commit the relevant mutation, deliver the old read after the established notice, and exercise duplicate or older notice delivery and a failing subscriber.</when>
+    <ensures>No ordinary result reaches the retired interest. The eligible peer receives current information or an explicit changed/retry outcome; a subsequent eligible read cannot return a superseded fill. The canonical mutation is established once with its original attribution, the healthy observer can reconcile, and unrelated eligible work is not unnecessarily invalidated.</ensures>
+  </scenario>
+  <scenario id="DocumentGateway.NarrowNegotiationRetirement" exercises="assertion:DocumentNegotiationAndLeaseIndependence assertion:DocumentGatewaySharedAcquisition assertion:ServiceUniversalLifetimeEnforcement" boundary="authority">
+    <given>An actual Document Gateway, its native ResourceService, independently admitted clients and a new acquisition with a separately cancellable negotiation scope. Native storage can be held before route and client admission.</given>
+    <when>Cancel only the narrower negotiation and release storage while the Gateway, owning Application and peer lease remain eligible. Repeat with Gateway generation retirement, and attempt a substituted Application grant or another holder's client through the old borrower.</when>
+    <ensures>No retired negotiation creates a route, delivers a client or gains another holder's authority. Already delivered native clients preserve identity, dirty state and permitted conditional Save and release; the fresh eligible negotiation follows normal admission. No presentation is manufactured for a headless acquisition.</ensures>
+  </scenario>
+  <scenario id="DocumentGateway.AdoptionRetirementAcrossCommit" exercises="assertion:DocumentNegotiationAndLeaseIndependence assertion:GatewayResponsibilityEconomy assertion:DocumentGatewaySharedAcquisition" boundary="persistence">
+    <given>A real external-source Adoption under the existing native authority, controlled storage, an independent eligible client, and identifiable preparation, authoritative binding and acknowledgement boundaries.</given>
+    <when>Retire the governing negotiation before authoritative binding in one run and after established binding but before ordinary delivery in another. Re-acquire independently and inspect actual storage, binding, source bytes and eligible native clients.</when>
+    <ensures>Before commitment no partial authoritative Adoption is installed; staged state receives its documented disposition. After commitment retirement cannot undo or duplicate the established result or manufacture an acknowledgement. Original external source bytes and independently eligible native state survive. Any supported recovery uses existing native authority rather than resurrecting the retired negotiation. If no recoverable receipt exists, distinguish that limitation from a proven recovery.</ensures>
+  </scenario>
+  <scenario id="MentionProjection.RetireAndReacquireDemand" exercises="assertion:MentionProjectionConsumerIndependence assertion:IncrementalMentionPresentation assertion:DocumentReferentialIndependence" boundary="coherence">
+    <given>A production Document with scalar, qualified local and foreign Entity references, independently eligible mention-projection consumers including Ink resonance and LER, and an unrelated typing workload.</given>
+    <when>Retire LER alone, change actual reference membership and observe Ink; retire the final projection demand while the Document remains open, edit reference membership without that demand, then re-acquire and inspect LER or CARDex under the established identity policy.</when>
+    <ensures>Independent consumers retain correct membership while eligible. Last demand releases unused projection observation without retiring the Document. Fresh acquisition reflects the current authoritative Document revision and equivalent local identities, not an obsolete projection. Routine unrelated edits do not cause Graph I/O or unrelated membership rebuilds; authored values and extents remain under Document authority.</ensures>
+  </scenario>
+</revision>

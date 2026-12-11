@@ -148,6 +148,41 @@
     <witness template="ReplaceDuringPendingWork" scenario="scenario:Graph.CacheScopeIsolation" extent="partial; add controlled late response after same-Cabinet reactivation if needed"/>
   </specialisation>
 
+  <specialisation id="DocumentNegotiationEligibility" pattern="ConjunctiveEligibility" status="proposed">
+    <bind role="Subject" concept="concept:ServiceCapabilityAcquisition" aspect="one Document Gateway negotiation, not an already delivered native lease"/>
+    <bind role="GoverningCondition" concept="concept:ResidentService" aspect="exact Gateway provider generation eligibility"/>
+    <bind role="GoverningCondition" concept="concept:ApplicationGrant" aspect="original requesting Application grant"/>
+    <bind role="GoverningCondition" concept="concept:ResourceAcquisition" aspect="narrower negotiation lifetime where supplied"/>
+    <bind role="GoverningCondition" concept="concept:DocumentSessionAuthority" aspect="applicable native admission and commitment eligibility"/>
+    <bind role="ExecutingAuthority" concept="concept:ResourceService" aspect="native admission and authoritative resource effects"/>
+    <realises obligation="PhaseEligibility" assertion="assertion:DocumentNegotiationAndLeaseIndependence"/>
+    <realises obligation="RetiredEligibility" assertion="assertion:ServiceUniversalLifetimeEnforcement"/>
+    <witness template="RetireOneCondition" scenario="scenario:DocumentGateway.NarrowNegotiationRetirement" extent="production acquisition and narrower lifetime controls; verify each applicable condition separately"/>
+    <witness template="RetireOneCondition" scenario="scenario:DocumentGateway.AdoptionRetirementAcrossCommit" extent="production Adoption before and after authoritative binding; independent recovery contract where supported"/>
+    <refinement>The negotiation is an acquisition attempt. After a native lease is independently admitted and delivered, its own grant and resource authority govern its lifespan and operations.</refinement>
+  </specialisation>
+
+  <specialisation id="DocumentNegotiationGenerationAuthority" pattern="GenerationScopedAuthority" status="proposed">
+    <bind role="StableIdentity" concept="concept:DocumentGateway" aspect="reusable service contract"/>
+    <bind role="Generation" concept="concept:ServiceResidency" aspect="exact Document Gateway activation"/>
+    <bind role="Acquisition" concept="concept:ServiceCapabilityAcquisition" aspect="negotiation bound to that Gateway activation"/>
+    <realises obligation="ExactGenerationAdmission" assertion="assertion:DocumentNegotiationAndLeaseIndependence"/>
+    <realises obligation="NoGenerationResurrection" assertion="assertion:ServiceUniversalLifetimeEnforcement"/>
+    <witness template="ReplaceDuringPendingWork" scenario="scenario:DocumentGateway.NarrowNegotiationRetirement" extent="Gateway replacement control; supplement with the III-A.1 real native identity witness"/>
+    <refinement>Replacement of a negotiating provider is not replacement of an already admitted native writer epoch or client identity.</refinement>
+  </specialisation>
+
+  <specialisation id="MentionProjectionIndependentDemand" pattern="IndependentConsumerLifetime" status="proposed">
+    <bind role="Provider" concept="concept:DocumentMentionProjection" aspect="one demand-scoped incremental membership projection"/>
+    <bind role="Consumer" concept="concept:Application" aspect="an eligible Application demanding membership"/>
+    <bind role="Consumer" concept="concept:OccurrencePresentation" aspect="an eligible presentation consumer of membership"/>
+    <bind role="Acquisition" concept="concept:DocumentMentionProjection" aspect="one consumer's independent demand and observation lifetime"/>
+    <realises obligation="RetirementIsolation" assertion="assertion:MentionProjectionConsumerIndependence"/>
+    <realises obligation="LateDeliveryExclusion" assertion="assertion:MentionProjectionConsumerIndependence"/>
+    <witness template="RetireOneOfTwo" scenario="scenario:MentionProjection.RetireAndReacquireDemand" extent="actual demand retirement and fresh acquisition; qualify late observation where the production path permits delayed delivery"/>
+    <refinement>Final demand may release projection-specific observation and discardable state, never the Document itself. Re-acquisition must reflect current membership. Do not conflate presentation visibility with demand lifetime.</refinement>
+  </specialisation>
+
   <composition id="RequiredServiceRetirementAcrossCommit" status="architect-proposed">
     <include specialisation="ServiceConjunctiveEligibility" alias="eligibility"/>
     <include specialisation="ServiceIndependentConsumers" alias="independence"/>
@@ -176,6 +211,75 @@
     </derived-obligation>
     <realises assertion="assertion:ServiceComposedEligibilityOutcomeIntegrity"/>
     <witness scenario="scenario:Service.ComposedRetirementAndOutcome" extent="composed candidate; actual receipt recovery remains domain-qualified"/>
+  </composition>
+
+  <composition id="GraphReadAcrossActivationAndMutation" status="architect-proposed">
+    <include specialisation="KnowledgeConjunctiveEligibility" alias="eligibility"/>
+    <include specialisation="GraphIndependentReadInterest" alias="independence"/>
+    <include specialisation="KnowledgeActivationAuthority" alias="generation"/>
+    <requires concept="concept:KnowledgeReadCache"/>
+    <requires concept="concept:CommittedOutcomeIntegrity"/>
+    <requires assertion="assertion:GatewayKnowledgeCacheCoherence"/>
+    <join left="eligibility.Subject" right="independence.Acquisition" relation="same selected acquisition"/>
+    <join left="eligibility.Subject" right="generation.Acquisition" relation="same selected acquisition"/>
+    <applicability>A physical read has independently eligible interests under an exact Cabinet activation. An observed canonical change may supersede a pending result. The same durable Cabinet may be reactivated.</applicability>
+    <derived-obligation id="EligiblePeerDelivery" derivation="architect-authored composition rule">
+      <from specialisation="KnowledgeConjunctiveEligibility" obligation="PhaseEligibility"/>
+      <from specialisation="GraphIndependentReadInterest" obligation="RetirementIsolation"/>
+      <from specialisation="GraphIndependentReadInterest" obligation="LateDeliveryExclusion"/>
+      <ensures>Revalidate each individual delivery, including a shared or cached result; retiring one interest must not retire an independently eligible peer or the resident Gateway.</ensures>
+      <preserves aspect="eligible peer interest and independent provider policy" condition="No separate governing condition has retired the peer or provider."/>
+    </derived-obligation>
+    <derived-obligation id="SuccessorCacheIsolation" derivation="architect-authored composition rule">
+      <from specialisation="KnowledgeActivationAuthority" obligation="NoGenerationResurrection"/>
+      <from specialisation="KnowledgeConjunctiveEligibility" obligation="RetiredEligibility"/>
+      <from concept="concept:KnowledgeReadCache"/>
+      <ensures>A retired activation cannot deliver or fill a successor's projection even where the durable Cabinet identity, family and GUID are identical. Fresh acquisition and cache eligibility belong to the new activation.</ensures>
+    </derived-obligation>
+    <derived-obligation id="SupersededReadIsNotCurrent" derivation="architect-authored composition rule">
+      <from specialisation="KnowledgeConjunctiveEligibility" obligation="PhaseEligibility"/>
+      <from specialisation="GraphIndependentReadInterest" obligation="LateDeliveryExclusion"/>
+      <from concept="concept:KnowledgeReadCache"/>
+      <from concept="concept:CommittedOutcomeIntegrity"/>
+      <ensures>After an applicable established mutation, do not install a superseded fill or report it as current. An eligible peer may receive current information or an explicit changed/retry outcome. Retirement or subscriber failure does not undo the authoritative mutation.</ensures>
+      <preserves aspect="established canonical outcome, original attribution and unrelated eligible work" condition="No independently authorised subsequent mutation or relevant invalidation applies."/>
+    </derived-obligation>
+    <realises assertion="assertion:GraphGenerationScopedReadCoherence"/>
+    <witness scenario="scenario:Graph.SameCabinetReactivationLateRead" extent="production shared interest, activation and cache isolation controls"/>
+    <witness scenario="scenario:Graph.InterestRetirementAcrossObservedCommit" extent="production read, commit and notice ordering controls"/>
+  </composition>
+
+  <composition id="DocumentNegotiationVersusNativeAuthority" status="architect-proposed">
+    <include specialisation="DocumentNegotiationEligibility" alias="eligibility"/>
+    <include specialisation="DocumentNegotiationGenerationAuthority" alias="generation"/>
+    <requires assertion="assertion:DocumentGatewaySharedAcquisition"/>
+    <requires assertion="assertion:GatewayDocumentReferentialAutonomy"/>
+    <requires concept="concept:DocumentSessionAuthority"/>
+    <requires concept="concept:CommittedOutcomeIntegrity"/>
+    <join left="eligibility.Subject" right="generation.Acquisition" relation="same selected acquisition"/>
+    <applicability>A Gateway negotiation crosses into native resource authority. A delivered lease has a separately governed lifetime and an authoritative effect may precede ordinary delivery. The Gateway can retire or be replaced independently of that lease.</applicability>
+    <derived-obligation id="NegotiationAdmissionAndDelivery" derivation="architect-authored composition rule">
+      <from specialisation="DocumentNegotiationEligibility" obligation="PhaseEligibility"/>
+      <from specialisation="DocumentNegotiationGenerationAuthority" obligation="ExactGenerationAdmission"/>
+      <from specialisation="DocumentNegotiationGenerationAuthority" obligation="NoGenerationResurrection"/>
+      <ensures>Recheck eligibility at native admission and commitment, not only at final delivery. A replacement cannot authorise old pending negotiation or redirect its completion.</ensures>
+    </derived-obligation>
+    <derived-obligation id="NativeLeaseSurvival" derivation="architect-authored composition rule">
+      <from specialisation="DocumentNegotiationEligibility" obligation="RetiredEligibility"/>
+      <from concept="concept:DocumentSessionAuthority"/>
+      <ensures>Apply retirement to the negotiation's own authority. Preserve a separately admitted and delivered native lease according to its own Application grant, writer epoch, conditional Save and dirty-state safeguards. The required DocumentGatewaySharedAcquisition assertion supplies the independent lease policy; do not join lease identity to negotiation identity.</ensures>
+      <preserves aspect="native lease identity, independently eligible shared working state and occurrence presentation" condition="The native lease's own authority has not retired or undergone a legitimate authorised disposition."/>
+    </derived-obligation>
+    <derived-obligation id="AdoptionOutcomeIntegrity" derivation="architect-authored composition rule">
+      <from specialisation="DocumentNegotiationEligibility" obligation="PhaseEligibility"/>
+      <from specialisation="DocumentNegotiationEligibility" obligation="RetiredEligibility"/>
+      <from concept="concept:CommittedOutcomeIntegrity"/>
+      <ensures>Refuse ineligible authoritative binding and ordinary late delivery at separate boundaries. Preserve an established binding and original source; do not invent success or silently duplicate Adoption. Any recovery follows the existing native authority.</ensures>
+      <preserves aspect="established authoritative resource outcome" condition="Commitment preceded retirement; no subsequent separately authorised reversal applies."/>
+    </derived-obligation>
+    <realises assertion="assertion:DocumentNegotiationAndLeaseIndependence"/>
+    <witness scenario="scenario:DocumentGateway.NarrowNegotiationRetirement" extent="production native authority and generation controls"/>
+    <witness scenario="scenario:DocumentGateway.AdoptionRetirementAcrossCommit" extent="production Adoption commitment boundary; report any unsupported recovery separately"/>
   </composition>
 
   <experiment id="ArchitecturalGenericsUtility">
