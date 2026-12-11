@@ -1099,7 +1099,7 @@
     <observed>Six named obligations fail. The veto control passes.</observed>
     <limitations>The later native adapter witness uses a separate controlled storage fixture.</limitations>
   </record>
-  <record id="ResidentFoundationIIIA1BoundaryControl" revision="800854d4" kind="reported-execution" producer="Emergence III-A.1 qualification" locator="../verification/emergence-iii-a1/evidence/boundary-baseline.tap" result="conflict">
+  <record id="ResidentFoundationIIIA1BoundaryControl" revision="800854d488b91a2ea7b684f603fc5a6f68d0aeec" kind="reported-execution" producer="Emergence III-A.1 qualification" locator="../verification/emergence-iii-a1/evidence/boundary-baseline.tap" result="conflict">
     <contradicts ref="scenario:Service.RawFactoryBoundary" />
     <procedure>Apply the candidate's four additional guard witnesses to an archive of 800854d4.</procedure>
     <expected>Key binding, native signal diagnostics, opaque diagnostic traps and callback carriers keep authority in scope.</expected>
@@ -1118,7 +1118,7 @@
     <observed>All named cases pass. The raw, cross-key and opaque-carrier attempts are refused. Retained callbacks and diagnostics keep only scoped behaviour. Accepted shutdown settles independently of the starter while the veto leaves it eligible.</observed>
     <limitations>The SDK guards admitted capabilities in process. It provides no isolation from arbitrary code with separate access to the application's authority.</limitations>
   </record>
-  <record id="ResidentFoundationIIIA1NativeNegotiationControl" revision="800854d4" kind="reported-execution" producer="Emergence III-A.1 qualification" locator="../verification/emergence-iii-a1/evidence/../../semantica-v/evidence/document-route-baseline.tap" result="conflict">
+  <record id="ResidentFoundationIIIA1NativeNegotiationControl" revision="800854d488b91a2ea7b684f603fc5a6f68d0aeec" kind="reported-execution" producer="Emergence III-A.1 qualification" locator="../verification/semantica-v/evidence/document-route-baseline.tap" result="conflict">
     <contradicts ref="scenario:Service.AuthorityManagedAdapterIdentity" />
     <procedure>Hold an actual native Document resolver on storage read and withdraw its Gateway before resuming.</procedure>
     <expected>The withdrawn negotiation neither hands off a native client nor establishes a Workspace route.</expected>
@@ -1156,5 +1156,32 @@
     <expected>Each witness fails at the intended boundary after the local deviation.</expected>
     <observed>Eight unmodified controls passed and all eight mutated witnesses failed, including original attribution loss.</observed>
     <limitations>The outcome rollback is an intentional mutation of the composed fixture's authority. Production domain storage receives its own regression evidence.</limitations>
+  </record>
+  <record id="ResidentFoundationIIIA1LifecycleRegression" revision="c00e2bfd9a7fac4b2c166e71da4f63ce12d99d37" kind="reported-execution" producer="Emergence III-A.1 qualification" locator="../verification/emergence-iii-a1/evidence/focused.tap" result="pass">
+    <supports ref="scenario:Service.IndependentLifecycleAxes" />
+    <supports ref="scenario:Service.ReadinessBeforeAcquisition" />
+    <supports ref="scenario:Service.OptionalDependencyAbsence" />
+    <supports ref="scenario:Service.ReplacedActivationLateDelivery" />
+    <supports ref="scenario:Service.AcquisitionGrantWithdrawal" />
+    <supports ref="scenario:Service.RequiredDependencyRetirement" />
+    <supports ref="scenario:Service.BootHeadless" />
+    <supports ref="scenario:Service.ReplaceProvider" />
+    <supports ref="scenario:Service.IndependentConsumerRetirement" />
+    <supports ref="scenario:Service.RetirementIsolation" />
+    <supports ref="scenario:Service.WorkspaceAndRuntimeShutdown" />
+    <procedure>Rerun III-A residency and the resident service and gateway witnesses with an unchanged public consumer, controlled providers, isolated memory storage and explicit Workspace and runtime retirement.</procedure>
+    <expected>Readiness, provider substitution, consumer isolation and domain ownership retain their original behaviour.</expected>
+    <observed>The earlier named lifecycle cases pass. The resident witness starts a headless provider, substitutes it under the same contract and retires the dependant before the replacement provider at shutdown. The isolated Document case refuses a retired Graph result, then preserves a live native Document's dirty decision and Save before releasing resources.</observed>
+    <limitations>These witnesses exercise in-process lifetime and authority boundaries. Cabinet persistence and the full production Gateway programme have independent qualification.</limitations>
+  </record>
+  <record id="ResidentFoundationIIIA1Preservation" revision="c00e2bfd9a7fac4b2c166e71da4f63ce12d99d37" kind="reported-execution" producer="Emergence III-A.1 qualification" locator="../verification/emergence-iii-a1/evidence/regressions.txt" result="pass">
+    <addresses ref="assertion:ResidentServiceConsumerIndependence" />
+    <addresses ref="assertion:GatewayDocumentReferentialAutonomy" />
+    <addresses ref="assertion:GatewayParticipationAuthority" />
+    <addresses ref="assertion:IncrementalMentionPresentation" />
+    <procedure>Rerun TypeScript, runtime and SQLite checks and production Chrome regressions on disposable Cabinet fixtures. Compare the 64- and 512-group Flint and LER work counters to III-A.</procedure>
+    <expected>Independent access, authored Save and Profile receipts remain intact. Work on ordinary text edits stays bounded as unrelated groups grow.</expected>
+    <observed>TypeScript, 62 focused cases, 404 runtime tests and 147 SQLite cases passed. The Profile receipt retains original attribution. Both instrument result files match their earlier work comparison byte for byte.</observed>
+    <limitations>The work comparison counts observed browser work. The composed Service case does not qualify a generic domain receipt.</limitations>
   </record>
 </evidence>

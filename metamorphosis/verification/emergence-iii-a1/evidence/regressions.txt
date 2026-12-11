@@ -1,0 +1,11 @@
+Executable candidate c00e2bfd9a7fac4b2c166e71da4f63ce12d99d37
+TypeScript and independent declaration fixture passed.
+Chrysalis runtime cases passed 404 of 404.
+Focused architecture, service and authority cases passed 62 of 62.
+SQLite cases passed 147 of 147.
+Chrome independent Applications, explicit route retirement, Profile receipt recovery and explicit interpretation exited successfully.
+The 64- and 512-group Flint/LER Chrome tests exited successfully. Both JSON files match the corresponding III-A evidence byte for byte.
+4 source files fingerprinted before and after. SHA-256 fingerprints and file presence matched.
+
+Glossary
+Bounded work measures operation cost as unrelated data grows. See ../../../ontology/glossary.md#term-bounded-work.

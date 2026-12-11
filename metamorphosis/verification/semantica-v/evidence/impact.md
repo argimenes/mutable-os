@@ -54,13 +54,14 @@ Selection `ConjunctiveEligibility.PhaseEligibility`
 ## Evidence for examination
 
 - `ResidentFocusedContracts` at `fd0b36d40a50a842ab1b71c81d81778f1ffc1182` · supports `scenario:Graph.CacheScopeIsolation`, `scenario:Graph.CancelOneWaiter`, `scenario:Graph.SharedEligibleRead`
-- `ResidentFoundationIIIA1BoundaryControl` at `800854d4` · contradicts `scenario:Service.RawFactoryBoundary`
+- `ResidentFoundationIIIA1BoundaryControl` at `800854d488b91a2ea7b684f603fc5a6f68d0aeec` · contradicts `scenario:Service.RawFactoryBoundary`
 - `ResidentFoundationIIIA1CheckedPort` at `c00e2bfd9a7fac4b2c166e71da4f63ce12d99d37` · supports `scenario:Service.RawFactoryBoundary`, `scenario:Service.ReadinessAdmissionRace`, `scenario:Service.RequiredAcquisitionLifetimeLoss`, `scenario:Service.RequiredNonGrantPortFailure`
 - `ResidentFoundationIIIA1ComposedRetirement` at `c00e2bfd9a7fac4b2c166e71da4f63ce12d99d37` · supports `scenario:Service.ComposedRetirementAndOutcome`
 - `ResidentFoundationIIIA1Control` at `8334ad30951eb8deb445b196c305975684c8b806` · contradicts `scenario:Service.ComposedRetirementAndOutcome`, `scenario:Service.RawFactoryBoundary`, `scenario:Service.ReadinessAdmissionRace`, `scenario:Service.RequiredAcquisitionLifetimeLoss`, `scenario:Service.RequiredNonGrantPortFailure`
 - `ResidentFoundationIIIA1DocumentAuthority` at `c00e2bfd9a7fac4b2c166e71da4f63ce12d99d37` · supports `scenario:Service.AuthorityManagedAdapterIdentity`
+- `ResidentFoundationIIIA1LifecycleRegression` at `c00e2bfd9a7fac4b2c166e71da4f63ce12d99d37` · supports `scenario:Service.AcquisitionGrantWithdrawal`
 - `ResidentFoundationIIIA1MutationControls` at `c00e2bfd9a7fac4b2c166e71da4f63ce12d99d37` · addresses `assertion:ServiceComposedEligibilityOutcomeIntegrity`, `assertion:ServiceRequiredAcquisitionReadiness`, `assertion:ServiceUniversalLifetimeEnforcement`
-- `ResidentFoundationIIIA1NativeNegotiationControl` at `800854d4` · contradicts `scenario:Service.AuthorityManagedAdapterIdentity`
+- `ResidentFoundationIIIA1NativeNegotiationControl` at `800854d488b91a2ea7b684f603fc5a6f68d0aeec` · contradicts `scenario:Service.AuthorityManagedAdapterIdentity`
 - `ResidentFoundationIIIAControl` at `a9180a02e02bb5fbaf53cfd9488336f86f8506fa` · contradicts `scenario:Service.AcquisitionGrantWithdrawal`
 - `ResidentFoundationIIIAMutationProbes` at `d0518eea6d37b51e8255d198972ec4ec135a25bf` · supports `scenario:Service.AcquisitionGrantWithdrawal`
 - `ResidentFoundationIIIAQualified` at `d0518eea6d37b51e8255d198972ec4ec135a25bf` · supports `scenario:Service.AcquisitionGrantWithdrawal`

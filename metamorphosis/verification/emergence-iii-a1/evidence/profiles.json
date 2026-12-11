@@ -1,0 +1,13 @@
+{
+  "chrome": "158.0.8127.108",
+  "profileRenameAndStartup": true,
+  "authoredBytesPreserved": true,
+  "independentReadings": true,
+  "applicationPanesPreserved": true,
+  "profileSwitchKnowledgeRequests": 0,
+  "committedUnderOriginalActor": "9f47e6e5-2617-444f-9c3b-666a45d086e7",
+  "receiptRecoveredAcrossProfileSwitch": true,
+  "profileAcknowledgementRecovered": true,
+  "pendingWriteRefusedAfterReselection": true,
+  "errors": []
+}
