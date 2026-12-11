@@ -1,0 +1,372 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Participation Session: ../../ontology/glossary.md#concept-participation-session. -->
+<revision
+  id="IdentificationI"
+  language="Semantica"
+  version="0.3-experimental"
+  baseline="0af60b7c009edbb4a7df8d32b613d72ee20afd57">
+
+  <assertion
+    id="ParticipantIdentityIndependence"
+    concerns="concept:ActorIdentity concept:UserProfile concept:ApplicationSovereignty"
+    bearer="concept:LocalIdentityAuthority"
+    modality="requirement">
+
+    <scope>
+      Durable local Actors and associated Profiles.
+    </scope>
+
+    <when>
+      An Actor or Profile is created, selected,
+      renamed or restored.
+    </when>
+
+    <ensures>
+      Actor identity is independent of Profile name,
+      Application instance, Cabinet activation and
+      presentation lifetime.
+    </ensures>
+
+    <ensures>
+      A change of descriptive information or
+      preference does not regenerate the Actor.
+    </ensures>
+
+    <ensures>
+      Preserve existing historical identities and
+      attribution without speculative identity merging.
+    </ensures>
+
+  </assertion>
+
+  <assertion
+    id="IdentificationIsNotAuthorisation"
+    concerns="concept:ActorIdentity concept:IdentityAuthentication concept:ApplicationGrant"
+    bearer="concept:LocalIdentityAuthority concept:ApplicationHost"
+    modality="requirement">
+
+    <scope>
+      Local participant declaration, Profile selection
+      and operational capability admission.
+    </scope>
+
+    <when>
+      A participant selects an Actor or Profile
+      or requests an operation.
+    </when>
+
+    <ensures>
+      Local declaration is not represented as
+      independently verified authentication.
+    </ensures>
+
+    <ensures>
+      Profile selection does not create, escalate
+      or transfer operational authority.
+    </ensures>
+
+    <ensures>
+      Canonical operations remain subject to their
+      existing grant and resource authority checks.
+    </ensures>
+
+  </assertion>
+
+  <assertion
+    id="ProfilePresentationIsolation"
+    concerns="concept:UserProfile concept:ContextualPolicy"
+    bearer="concept:LocalIdentityAuthority concept:OccurrencePresentation"
+    modality="requirement">
+
+    <scope>
+      Presentation contexts consuming personal defaults.
+    </scope>
+
+    <when>
+      Personal preferences change or another
+      Profile becomes selected.
+    </when>
+
+    <ensures>
+      Participating contexts receive applicable
+      preferences through existing presentation contracts.
+    </ensures>
+
+    <ensures>
+      Independent explicit selections and authored
+      declarations retain their established precedence.
+    </ensures>
+
+    <ensures>
+      Preserve authored content, revision, history,
+      dirty state, persistent bytes and Application
+      instance identity.
+    </ensures>
+
+  </assertion>
+
+  <assertion
+    id="ParticipationLifetimeContinuity"
+    concerns="concept:ParticipationSession concept:LifetimeScopedObservation"
+    bearer="concept:LocalIdentityAuthority"
+    modality="requirement">
+
+    <scope>
+      Eligibility within one participation interval.
+    </scope>
+
+    <when>
+      Participation begins, retires or is superseded.
+    </when>
+
+    <ensures>
+      Participation identity is distinct from enduring
+      Actor and Profile identities.
+    </ensures>
+
+    <ensures>
+      Reselecting an earlier Profile does not revive
+      its retired participation interval.
+    </ensures>
+
+    <ensures>
+      Retire dependent observations and pending
+      actions according to their declared lifetime.
+    </ensures>
+
+  </assertion>
+
+  <assertion
+    id="AttributedKnowledgeCommit"
+    concerns="concept:ActorIdentity concept:KnowledgeRecordWrite concept:ParticipationSession"
+    bearer="concept:CabinetKnowledgeAuthority"
+    modality="requirement">
+
+    <scope>
+      An attributed persistent Entity mutation.
+    </scope>
+
+    <when>
+      An operation is admitted and reaches
+      its canonical commitment boundary.
+    </when>
+
+    <ensures>
+      Establish the originating Actor from a
+      qualified participation context.
+    </ensures>
+
+    <ensures>
+      Validate operational authority independently
+      of the declared Actor identity.
+    </ensures>
+
+    <ensures>
+      Commit the attributable record change and
+      durable operation receipt coherently.
+    </ensures>
+
+    <ensures>
+      Profile switching cannot substitute another
+      Actor for the admitted originator.
+    </ensures>
+
+    <ensures>
+      Equivalent retry preserves the original
+      operation, attribution and outcome.
+    </ensures>
+
+  </assertion>
+
+  <assertion
+    id="QualifiedKnowledgeObservation"
+    concerns="concept:ObserveKnowledgeCommit concept:ResourceOwnership"
+    bearer="concept:Cardex"
+    modality="requirement">
+
+    <scope>
+      A CARDex inspection and its observed
+      persistent Knowledge changes.
+    </scope>
+
+    <when>
+      A commit notification arrives.
+    </when>
+
+    <ensures>
+      Compare the complete applicable record
+      identity rather than an unqualified GUID.
+    </ensures>
+
+    <ensures>
+      An unrelated namespace or Cabinet cannot
+      replace or invalidate the inspected record
+      merely because its record GUID is equal.
+    </ensures>
+
+  </assertion>
+
+  <scenario
+    id="Actor.ProfileRename"
+    exercises="assertion:ParticipantIdentityIndependence"
+    boundary="identity">
+
+    <given>
+      One declared Actor and an associated named Profile.
+    </given>
+
+    <when>
+      Rename the Profile, change its preferences
+      and restart the Desktop.
+    </when>
+
+    <ensures>
+      The original Actor identity and its existing
+      attribution remain unchanged.
+    </ensures>
+
+  </scenario>
+
+  <scenario
+    id="Profile.NoGrantEscalation"
+    exercises="assertion:IdentificationIsNotAuthorisation"
+    boundary="authority">
+
+    <given>
+      A participant holds a read-only Knowledge grant.
+      A second Profile is available.
+    </given>
+
+    <when>
+      Select the second Profile and request a mutation
+      through the read-only acquisition.
+    </when>
+
+    <ensures>
+      The mutation is refused.
+      Neither Profile selection nor Actor declaration
+      establishes writer authority.
+    </ensures>
+
+  </scenario>
+
+  <scenario
+    id="Profile.IndependentReading"
+    exercises="assertion:ProfilePresentationIsolation"
+    boundary="authority">
+
+    <given>
+      Two readings of one Document.
+      One follows personal defaults.
+      The other has an explicit typography selection.
+    </given>
+
+    <when>
+      Switch to a Profile with different UI and
+      typography preferences.
+    </when>
+
+    <ensures>
+      Applicable defaults change.
+      The explicit reading selection survives.
+      Authored state and Application identities
+      remain unchanged.
+    </ensures>
+
+  </scenario>
+
+  <scenario
+    id="Participation.Reselection"
+    exercises="assertion:ParticipationLifetimeContinuity"
+    boundary="lifetime">
+
+    <given>
+      Profile P establishes participation interval S1.
+    </given>
+
+    <when>
+      Retire S1, select another Profile and
+      subsequently reselect P.
+    </when>
+
+    <ensures>
+      The new participation interval is distinct.
+      Pending S1 actions cannot regain eligibility.
+    </ensures>
+
+  </scenario>
+
+  <scenario
+    id="Attribution.SwitchBeforeCommit"
+    exercises="assertion:AttributedKnowledgeCommit"
+    boundary="lifetime">
+
+    <given>
+      Actor A originates an Entity mutation
+      that has not yet committed.
+    </given>
+
+    <when>
+      Retire A's participation and select Actor B
+      before the commitment boundary.
+    </when>
+
+    <ensures>
+      Refuse the uncommitted operation under
+      the retired participation.
+      Do not commit it under Actor B.
+    </ensures>
+
+  </scenario>
+
+  <scenario
+    id="Attribution.SwitchAfterCommit"
+    exercises="assertion:AttributedKnowledgeCommit"
+    boundary="persistence">
+
+    <given>
+      Actor A's mutation has durably committed.
+      Its acknowledgement has not arrived.
+    </given>
+
+    <when>
+      Select Actor B and recover the operation
+      through an authorised equivalent retry.
+    </when>
+
+    <ensures>
+      Recover A's original committed outcome.
+      No second mutation or attribution to B occurs.
+    </ensures>
+
+  </scenario>
+
+  <scenario
+    id="KnowledgeObservation.ForeignIdentity"
+    exercises="assertion:QualifiedKnowledgeObservation"
+    boundary="identity">
+
+    <given>
+      CARDex inspects Entity X in Cabinet A.
+      Cabinet B contains an Entity with the same GUID.
+    </given>
+
+    <when>
+      A commit notification identifies Entity X
+      in Cabinet B.
+    </when>
+
+    <ensures>
+      The inspection of Cabinet A's Entity is not
+      replaced, refreshed or marked stale by
+      the unrelated notification.
+    </ensures>
+
+  </scenario>
+
+  <scenario id="KnowledgeLookup.HistoricalUuid" exercises="assertion:QualifiedKnowledgeReferenceContinuity" boundary="identity">
+    <given>Historical Cabinet records have existing UUIDs that predate the current v4 creation rule.</given>
+    <when>A reader retrieves their exact identities, or a writer attempts to reuse such a value for fresh creation.</when>
+    <ensures>Exact reads preserve the stored identity. Fresh creation still enforces the v4 creation rule.</ensures>
+  </scenario>
+</revision>

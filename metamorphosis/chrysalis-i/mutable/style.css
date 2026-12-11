@@ -449,3 +449,23 @@ footer {
   background: #e8d08999;
   color: inherit;
 }
+
+
+/* The composition's local settings menu stays above mounted Application panes. */
+#local-profile { position: relative; }
+#local-profile[open] {
+  display: grid;
+  position: absolute;
+  z-index: 10;
+  top: 0.4rem;
+  right: 9rem;
+  width: min(21rem, 88vw);
+  gap: 0.45rem;
+  padding: 0.6rem;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--border, currentColor);
+}
+#local-profile summary { cursor: pointer; }
+#local-profile label { display: grid; gap: 0.2rem; }
+#local-profile small { overflow-wrap: anywhere; }

@@ -1,18 +1,47 @@
+/** Own canonical SQLite transactions, durable receipts, and recoverable auditing.
+ * Glossary. [Commit](../../metamorphosis/ontology/glossary.md#term-commit) — transaction installing a mutation and receipt.
+ */
 import {randomUUID,createHash} from 'node:crypto';
 import {sqlRevision} from './reconcile.mjs';
 export const guid = v => { if(typeof v!=='string'||!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(v))throw Error('Supply a stable UUID');return v; };
+/** Validate a stored historical UUID without applying the v4 creation policy. */
+/* <site id="knowledge.lookup-historical-id" contributes="assertion:QualifiedKnowledgeReferenceContinuity"/> */
+export function historicalGuid(value) {
+  if (typeof value !== 'string' || !/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(value) ||
+      value === '00000000-0000-0000-0000-000000000000') throw Error('Supply a historical UUID');
+  return value;
+}
+
 export const expected = v => {if(!Number.isSafeInteger(v)||v<0)throw Error('Expected revision required');return v;};
 export const canonicalTables = ['DocumentEntityAssociation','SourceClaimReview','ExternalIdentity','SourceSnapshot','Entity','EntityAlias','Relationship','Time','Claim','ClaimParticipant','ClaimQualifier','ClaimEvidence','DataSet','DataPoint','DataPointDimension','DataSetMembership'];
 const identity=t=>t==='Time'?'entityGuid':'guid';
 const fingerprint=s=>createHash('sha256').update(s).digest('hex');
 function state(db,table,id){
  const aggregate = table === 'Block' || table === 'StandoffProperty';
- if(!aggregate && !canonicalTables.includes(table))throw Error('Unsupported canonical table');
+ if(!aggregate && table!=='Actor' && !canonicalTables.includes(table))throw Error('Unsupported canonical table');
  const row=db.prepare(`SELECT * FROM ${table} WHERE ${identity(table)}=?`).get(id);if(!row)return null;
  if(aggregate && row.resourceGuid !== null) throw Error('File-derived rows are not canonical');
  delete row.id;for(const f of ['attributes','valueJson'])if(row[f]!==undefined&&row[f]!==null)row[f]=JSON.parse(row[f]);return row;
 }
 const legacyEventId=id=>{const bytes=createHash('sha256').update('mutable-legacy-receipt:'+id).digest().subarray(0,16);bytes[6]=(bytes[6]&15)|64;bytes[8]=(bytes[8]&63)|128;const h=bytes.toString('hex');return `${h.slice(0,8)}-${h.slice(8,12)}-${h.slice(12,16)}-${h.slice(16,20)}-${h.slice(20)}`;};
+/** Install the Cabinet's local declaration record only when a new mutation
+ * uses it. An existing historical Actor is preserved even if its GUID collides. */
+/* <site id="identity.bind-cabinet-actor" contributes="assertion:AttributedKnowledgeCommit assertion:ParticipantIdentityIndependence"/> */
+function bindDeclaredActor(db, context, actor, actorGuid) {
+  if (actor.id !== actorGuid) throw Error('Declared Actor differs from original attribution');
+  const attributes = JSON.stringify({ origin: 'local-declaration@1' });
+  const existing = db.prepare('SELECT typename,name,createdUtc,attributes FROM Actor WHERE guid=?').get(actor.id);
+  if (existing) {
+    if (existing.typename !== 'Local participant' || existing.name !== actor.name ||
+        existing.createdUtc !== actor.createdUtc || existing.attributes !== attributes)
+      throw Error('Declared Actor conflicts with an existing Cabinet Actor');
+    return;
+  }
+  context.change('Actor', actor.id, () => db.prepare(
+    "INSERT INTO Actor(guid,typename,name,createdUtc,attributes) VALUES(?,'Local participant',?,?,?)",
+  ).run(actor.id, actor.name, actor.createdUtc, attributes));
+}
+
 /** Shared transaction/outbox contract. Delivery has an independent audit commit. */
 export function canonicalLedger(db,getAudit=()=>undefined){
  const receipt=id=>{
@@ -25,7 +54,7 @@ export function canonicalLedger(db,getAudit=()=>undefined){
   return {payload:metadata.receipt,delivery:'delivered'};
  };
  return {
-  mutate(request,perform,check=()=>{}){
+  mutate(request,perform,check=()=>{},declaredActor){
    const serialized=JSON.stringify(request);if(Buffer.byteLength(serialized)>32768)throw Error('Canonical request budget exceeded');
    const operationId=guid(request.operationId);if(request.actorGuid!=null)guid(request.actorGuid);
    return db.transaction(()=>{
@@ -40,6 +69,7 @@ export function canonicalLedger(db,getAudit=()=>undefined){
      changes.set(key,{guid:old?.guid??randomUUID(),recordType:table,recordGuid:id,before,after});
      if(changes.size>256)throw Error('Canonical event budget exceeded');return result;
     }};
+    if (declaredActor) bindDeclaredActor(db, context, declaredActor, actorGuid);
     const result=perform(context);check();
     const events=[...changes.values()].filter(e=>JSON.stringify(e.before)!==JSON.stringify(e.after)).map(e=>({...e,operation:e.before===null?'create':e.after===null?'remove':'update'}));
     const payload=JSON.stringify({version:2,kind:'canonical-mutation',request:serialized,result,timestampUtc:now,actorGuid,events});
@@ -48,7 +78,7 @@ export function canonicalLedger(db,getAudit=()=>undefined){
     return {...result,revision:sqlRevision(db)};
    }).immediate();
   },
-  outcome(id){guid(id);try{const r=receipt(id);return r?{status:'committed',delivery:r.delivery,result:r.payload.result,revision:sqlRevision(db)}:{status:'not-committed',revision:sqlRevision(db)};}catch(error){return {status:'unavailable',diagnostics:[error.message],revision:sqlRevision(db)};}},
+  outcome(id){guid(id);try{const r=receipt(id);return r?{status:'committed',delivery:r.delivery,result:r.payload.result,actorGuid:r.payload.actorGuid??null,revision:sqlRevision(db)}:{status:'not-committed',revision:sqlRevision(db)};}catch(error){return {status:'unavailable',diagnostics:[error.message],revision:sqlRevision(db)};}},
   status(){const row=db.prepare('SELECT count(*) AS pending,coalesce(sum(length(CAST(payload AS BLOB))),0) AS bytes FROM PendingAuditMutation').get();return {...row,auditAvailable:!!getAudit(),limits:{mutations:10000,bytes:16*1024*1024}};},
   deliver({limit=100,maxBytes=1024*1024}={},check=()=>{},afterAuditCommit=()=>{}){
    if(!Number.isInteger(limit)||limit<1||limit>1000||!Number.isInteger(maxBytes)||maxBytes<1||maxBytes>16*1024*1024)throw Error('Invalid audit delivery budget');

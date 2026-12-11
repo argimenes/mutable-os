@@ -1,5 +1,8 @@
+/** Interpret canonical semantic records against the Cabinet SQLite store.
+ * Glossary. [Claim](../../metamorphosis/ontology/glossary.md#concept-claim) — statement with ordered incidences.
+ */
 import {resolveDocumentEntity} from './entity-resolution.mjs';
-import {guid,expected,canonicalTables} from './canonical-ledger.mjs';
+import {guid,historicalGuid,expected,canonicalTables} from './canonical-ledger.mjs';
 import {sqlRevision} from './reconcile.mjs';
 import {decodeAuthoredValue} from '../history/preplan-spike/authored-values.mjs';
 import {canonicalEntities,entityMutation,entityCommand} from './entities.mjs';
@@ -212,7 +215,7 @@ export function canonicalSemantics(db,ledger,request,check=()=>{}){
   check();const revision=sqlRevision(db);if(request.revision!==undefined&&request.revision!==revision)throw Error('Canonical query snapshot expired');let result;
   if(request.op==='current')result={};
   else if(request.op==='get'){
-   if(!columns[request.recordType])throw Error('Unsupported semantic record type');guid(request.guid);const record=wire(read(db,request.recordType,request.guid));
+   if(!columns[request.recordType])throw Error('Unsupported semantic record type');historicalGuid(request.guid);const record=wire(read(db,request.recordType,request.guid));
    if(record&&request.recordType==='Claim')for(const [key,t]of [['participants','ClaimParticipant'],['qualifiers','ClaimQualifier'],['evidence','ClaimEvidence']]){
     const rows=db.prepare(`SELECT * FROM ${t} WHERE claimGuid=? ORDER BY ${t==='ClaimEvidence'?'guid':'ordinal'} LIMIT 101`).all(request.guid);record[key]=rows.slice(0,100).map(wire);if(rows.length>100)record.childrenIncomplete=true;
    }

@@ -68,7 +68,8 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
   /** Dispatch the limited Knowledge protocol. Each ticket is tied to an
    * authenticated Desktop Application grant by the composition's SDK adapter. */
   /* <site id="persistence.knowledge-grants" contributes="assertion:CabinetKnowledgeActivation assertion:PersistentKnowledgeObservation"/> */
-  async function dispatchKnowledgeRequest(root, { op, root: id, ticket, ids, query, change, role, kind, recordId, source, cabinet }, checkSession) {
+  async function dispatchKnowledgeRequest(root, request, checkSession, identity) {
+    const { op, root: id, ticket, ids, query, change, role, kind, recordId, source, cabinet } = request;
     const eligible = () => {
       checkSession();
       if (roots.get(id) !== root || (op !== 'knowledge-acquire' && !root.knowledgeTickets.has(ticket)))
@@ -105,7 +106,11 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
     if (root.knowledgeTickets.get(ticket) !== 'writer') throw Error('Knowledge writer capability required');
     let result;
     try {
-      result = root.knowledge.write(change, eligible);
+      // The host resolves an opaque participation interval after checking the
+      // independent writer ticket. The submitted patch carries no Actor identity.
+      if (Object.hasOwn(change ?? {}, 'actorGuid')) throw Error('Actor attribution belongs to the local identity authority');
+      const participation = identity?.captureWrite(request.participation, request.origin);
+      result = root.knowledge.write(change, eligible, participation);
     } catch (error) {
       if (/^SQLITE_(IOERR|FULL|CORRUPT|CANTOPEN)/.test(error.code ?? ''))
         throw Object.assign(Error('Knowledge commitment could not be confirmed', { cause: error }), { code: 'uncertain' });
@@ -129,7 +134,7 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
     try { store.deliverAudit(); }
     catch (error) { console.error('Knowledge audit delivery deferred:', error.message); }
   }
-  async function dispatchFileRequest(body, checkSession = () => {}) {
+  async function dispatchFileRequest(body, checkSession = () => {}, identity) {
     const { op, choice, key, bytes, expected } = body;
     if (op === 'choices') return list();
     if (op === 'pick') return chooseNative(body.kind);
@@ -189,7 +194,7 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
     if (!root) throw Object.assign(Error('Choose an active Cabinet'), { code: 'unavailable' });
     const { folder, disk, system } = root;
     await folder.verifyRoot();
-    if (op.startsWith('knowledge-')) return dispatchKnowledgeRequest(root, body, checkSession);
+    if (op.startsWith('knowledge-')) return dispatchKnowledgeRequest(root, body, checkSession, identity);
     if (op === 'list') return folder.enumerate(key ?? '');
     if (op === 'reveal') {
       if (process.platform !== 'darwin') throw Error('Reveal requires Finder on this host');

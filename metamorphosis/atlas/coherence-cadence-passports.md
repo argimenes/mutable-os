@@ -150,6 +150,18 @@ Begin debugging at ticket verification for a retired request, the last ledger ch
 
 Set breakpoints at acquired grant checks for a late result, SQLite reservation before the first copy for interleaving, or CARDex's retained request before dispatch for acknowledgement loss. [Qualification](../verification/persistence-iia/report.md)
 
+## Identification I · Participation and attributable commitment
+
+| State | Owner and boundary |
+|---|---|
+| Actor and Profile | The host local settings authority publishes both in one conditional file replacement. Names and preferences can change without replacing the Actor’s identity. |
+| Participation interval | Each host connection starts a fresh interval. An acknowledged Profile selection retires the old interval and publishes the successor. Profile preference changes preserve the interval. |
+| Effective presentation | The selected Profile supplies an interface palette and fallback reading theme. Mounted editions retain their explicit choices. The existing typography owner invalidates geometry only on an effective change. |
+| Entity attribution | Application and Cabinet writer authority are checked before resolving the originating interval. The ledger checks participation at commitment and installs a local Actor declaration, record mutation and receipt in one transaction. |
+| Equivalent retry | A live writer repeats the stored operation UUID and request. A prior receipt supplies the committed Actor even after Profile retirement. An uncommitted original interval cannot restart under a successor. |
+
+Set breakpoints after the settings replacement acknowledgement for interval changes, before the final ledger check for retirement races, and at effective typography installation for fallback precedence. [Requirements](../semantica/revisions/identification-i.xml)
+
 ## Glossary
 
 - [Nexus](../ontology/glossary.md#term-nexus) — An operation whose simplicity, correctness or cost disproportionately affects surrounding code.

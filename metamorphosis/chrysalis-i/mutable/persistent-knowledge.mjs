@@ -9,7 +9,9 @@
 import { isCabinetKnowledgeTarget } from '@metamorphosis/chrysalis-i1/knowledge/identity';
 import { createKnowledgeObservation } from './knowledge-observation.mjs';
 
-export function createCabinetKnowledgeAccess(transport, current) {
+/** Compose authenticated Application acquisitions with the Cabinet and current
+ * participation sources. Only Entity mutation captures participation. */
+export function createCabinetKnowledgeAccess(transport, current, readParticipation = () => undefined) {
   const notices = createKnowledgeObservation();
   const stop = transport.observeKnowledge(event => {
     if (event.root === current()?.root) notices.publish(event);
@@ -122,10 +124,15 @@ export function createCabinetKnowledgeAccess(transport, current) {
     if (role === 'reader') return reader;
     const entityWriter = {
       async identify() { return (await acquireTicket()).cabinet; },
+      captureOrigin: readParticipation,
       write(kind, patch, condition) {
         if (kind !== 'entities') throw Error('This Knowledge capability offers Entity editing');
         const { id, ...fields } = patch;
+        // Capture before acquiring or awaiting transport. A changed selection
+        // cannot provide a substitute Actor for this outgoing request.
+        const participation = readParticipation();
         return invoke('knowledge-write', {
+          participation, origin: condition.origin ?? participation,
           change: { id, fields, operationId: condition.operationId, expected: condition.expected },
         });
       },

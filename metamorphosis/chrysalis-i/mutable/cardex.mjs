@@ -85,7 +85,7 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
     let installed;
     try {
       installed = await entityWriter.write('entities', { ...request.fields, id: request.id }, {
-        operationId: request.operationId, expected: request.expected,
+        operationId: request.operationId, expected: request.expected, origin: request.origin,
       });
       // If this panel retired, leave the request available to the next panel.
       // Retrying its established receipt provides the successor an acknowledgement.
@@ -115,10 +115,10 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
    * publish a late result, including after a participant navigation. */
   function inspectRecord(family, target) {
     if (!mayNavigate()) return;
-    const pending = {};
+    const key = target?.target ?? (target?.namespace ? target : target?.id ?? target);
+    const pending = { id: key?.id ?? key, target: key?.namespace ? key : undefined };
     form = pending;
     detail.replaceChildren();
-    const key = target?.target ?? (target?.namespace ? target : target?.id ?? target);
     return lookupDetail(async scope => {
       try {
         const result = reader.inspect ? await reader.inspect(family, key, scope)
@@ -134,7 +134,8 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
       if (!record) return;
       const editable = family === 'entities' && status !== 'retired' && entityWriter &&
         isCabinetKnowledgeTarget(record.target, 'entities') &&
-        record.target.cabinet === cabinet && record.target.id === record.id;
+        record.target.cabinet === cabinet && record.target.id === record.id &&
+        /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(record.id);
       if (editable) renderForm(record);
       else renderInspection(family, result);
     });
@@ -143,7 +144,7 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
   /** Render detached record data. A resolved endpoint opens the Entity through
    * the same exact reader path used by catalogue rows. */
   function renderInspection(family, { record, complete }) {
-    form = { id: record.id };
+    form = { id: record.id, target: record.target };
     detail.replaceChildren(el('h3', '', record.name), el('small', '', record.id));
     if (record.type) detail.append(el('p', '', record.type));
     if (record.description) detail.append(el('p', '', record.description));
@@ -182,7 +183,7 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
   /** Display the form allowed by the active writer. Session edits use their
    * existing fields and actions. Canonical field protection belongs to the store. */
   function renderForm(record = {}) {
-    const editing = { id: record.id, dirty: false };
+    const editing = { id: record.id, target: record.target, dirty: false };
     form = editing;
     detail.replaceChildren(el('h3', '', record.id ? 'Record details' : 'New record'));
     const fields = new Map();
@@ -219,7 +220,7 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
       }
       return submitEntity(attempt ?? {
         id: record.id ?? crypto.randomUUID(), operationId: crypto.randomUUID(),
-        expected: record.id ? record.revision : null, fields: patch,
+        expected: record.id ? record.revision : null, fields: patch, origin: entityWriter.captureOrigin?.(),
       });
     }));
     if (record.id && sessionWrite)
@@ -295,11 +296,19 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
   tools.append(term, filter, sort, create);
   panel.append(tabs, tools, rows, pager, detail, recover, notice);
   filter.onchange = sort.onchange = term.oninput = () => { offset = 0; refresh(); };
-  /* <site id="cardex.observe-record" consumes="concept:ObserveKnowledgeCommit" contributes="assertion:KnowledgeObserverEligibility"/> */
+  /* <site id="cardex.observe-record" consumes="concept:ObserveKnowledgeCommit" contributes="assertion:KnowledgeObserverEligibility assertion:QualifiedKnowledgeObservation"/> */
   const stop = reader.observe(event => {
     if (event.kind !== kind) return;
+    const sameId = form?.id === (event.target?.id ?? event.id);
+    if (sameId && (form.target || event.target)) {
+      const inspected = form.target;
+      const incoming = event.target;
+      if (!inspected || !incoming || inspected.cabinet !== incoming.cabinet ||
+          inspected.namespace !== incoming.namespace || inspected.family !== incoming.family ||
+          inspected.id !== incoming.id) return;
+    }
     refresh();
-    if (entityWriter && form?.id === event.id && !busy && !attempt) {
+    if (entityWriter && sameId && !busy && !attempt) {
       if (form.dirty) notice.textContent = 'Entity changed. Reopen it before applying edits.';
       else return inspectRecord('entities', event.target ?? event.id);
     }

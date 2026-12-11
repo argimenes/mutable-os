@@ -389,4 +389,34 @@
     editing introduces no new database work.
   </scenario>
 
+
+  <scenario id="KnowledgeWriter.MixedCabinet" exercises="assertion:DiscoverableKnowledgeCapabilities" boundary="authority">
+    <given>A reader supplies Cabinet A’s Entity and a writer serves Cabinet B. Both Cabinets contain the same GUID.</given>
+    <when>CARDex inspects the Entity and offers applicable controls.</when>
+    <ensures>The foreign writer cannot edit the inspected Entity. Neither Cabinet is modified.</ensures>
+  </scenario>
+
+  <scenario id="KnowledgeCapability.Reselection" exercises="assertion:ContinuousKnowledgeCapabilityEligibility" boundary="lifetime">
+    <given>One Cabinet selection has a pending Knowledge acquisition or operation and an observer.</given>
+    <when>Withdraw and reselect the same prepared Cabinet.</when>
+    <ensures>The retired acquisition cannot read, start a new write, or receive a notice. A committed outgoing write can still acknowledge.</ensures>
+  </scenario>
+
+  <scenario id="KnowledgeRecovery.SnapshotInterference" exercises="assertion:CoherentKnowledgeRecoveryPoint" boundary="coherence">
+    <given>The current and audit stores form one recovery point.</given>
+    <when>Attempt a canonical write and audit delivery between the physical copies, then restore and retry.</when>
+    <ensures>Interference is excluded. Retry answers only for the restored canonical history and preserves earlier receipts for superseded results.</ensures>
+  </scenario>
+
+  <scenario id="KnowledgeReference.EqualGuid" exercises="assertion:QualifiedKnowledgeReferenceContinuity" boundary="identity">
+    <given>An authored Entity link names Cabinet A. Cabinet B has an Entity with the same GUID.</given>
+    <when>Save and reopen the Document with either Cabinet active.</when>
+    <ensures>The link retains Cabinet A’s qualification and Cabinet B cannot substitute its Entity. Historical lexical identifiers survive.</ensures>
+  </scenario>
+
+  <scenario id="KnowledgeMutation.RemountRetry" exercises="assertion:UncertainMutationContinuity" boundary="persistence">
+    <given>An Entity writer loses acknowledgement of a submitted operation.</given>
+    <when>Try to navigate or close CARDex, then remount and retry.</when>
+    <ensures>Ordinary navigation and closure require recovery or abandonment. The remount submits the original ID, revision and payload.</ensures>
+  </scenario>
 </revision>

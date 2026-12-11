@@ -121,12 +121,17 @@ export interface KnowledgeService {
 export interface EntityWriter {
   /** Durable Cabinet served by this acquisition. Resolve it only on explicit interaction. */
   identify(): Promise<string>;
+  /** Optional opaque originating interval, captured before the first dispatch and
+   * retained with the submitted request on uncertainty. */
+  captureOrigin?(): string | undefined;
   /** Install plain Entity fields. Retry uncertainty with the identical request and operation ID. */
   write(kind: 'entities', patch: { id: string; name?: string; type?: string; description?: string }, condition: {
     /** UUID identifying this logical mutation and all equivalent retries. */
     operationId: string;
     /** Current Entity revision for edit, or null for create. */
     expected: number | null;
+    /** Original interval supplied on an equivalent retry after Profile selection. */
+    origin?: string;
   }): Promise<KnowledgeRecord>;
 }
 /** Independent read and mutation capabilities accepted by CARDex. */

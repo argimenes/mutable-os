@@ -7,9 +7,12 @@
  */
 import http from 'node:http';
 import path from 'node:path';
+import { homedir } from 'node:os';
 import * as fs from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { localFolder } from '../host/folder.mjs';
+import { createLocalIdentity } from '../host/local-identity.mjs';
 import { createDesktopFileService } from './cabinet-service.mjs';
 if (process.env.CHRYSALIS_EMERGENCE_IB_ENABLED === '0')
   throw Error('Mutable II disabled. Use npm run start:i2 for the previous Desktop.');
@@ -25,6 +28,8 @@ for (let i = 2; i < process.argv.length; i += 2) {
   choices.push({ kind, location: process.argv[i + 1] });
 }
 let sessionStream;
+let identity;
+const settingsDirectory = process.env.MUTABLE_SETTINGS_DIR ?? path.join(homedir(), '.config', 'mutable');
 const files = createDesktopFileService(choices, notice => {
   if (!sessionStream || sessionStream.destroyed) return;
   if (sessionStream.writableLength > 65536) sessionStream.destroy();
@@ -82,17 +87,28 @@ const server = http.createServer(async (req, res) => {
       if (session || operations) return json(409, 'Another Desktop is still connected');
       const id = randomUUID();
       session = id;
-      res.writeHead(200, { 'Content-Type': 'application/octet-stream' });
-      sessionStream = res;
-      res.write(id + '\n');
       res.on('close', () => {
         if (session === id) {
           session = undefined;
           sessionStream = undefined;
+          identity?.close();
+          identity = undefined;
           files.retireKnowledge();
           retireSessionGrants();
         }
       });
+      try {
+        const opening = await createLocalIdentity(await localFolder(settingsDirectory));
+        if (session !== id) { opening.close(); return; }
+        identity = opening;
+      } catch (error) {
+        if (session !== id) return;
+        session = undefined;
+        throw error;
+      }
+      res.writeHead(200, { 'Content-Type': 'application/octet-stream' });
+      sessionStream = res;
+      res.write(id + '\n');
       return;
     }
     if (req.url !== '/file' || !session || req.headers['x-session'] !== session)
@@ -108,10 +124,15 @@ const server = http.createServer(async (req, res) => {
     operations++;
     try {
       const admittedSession = session;
-      json(200, await files(JSON.parse(Buffer.concat(chunks)), () => {
+      const body = JSON.parse(Buffer.concat(chunks));
+      const checkSession = () => {
         if (session !== admittedSession)
           throw Object.assign(Error('Desktop session retired'), { code: 'unavailable' });
-      }));
+      };
+      const result = typeof body.op === 'string' && body.op.startsWith('identity-')
+        ? await identity.request(body)
+        : await files(body, checkSession, identity);
+      json(200, result);
     } finally {
       operations--;
       retireSessionGrants();

@@ -17,16 +17,19 @@ import { createLERDefinition, createScryDefinition, createMinimapDefinition, cre
 import { flintDefinition } from './providers/flint.mjs';
 import { cabinetDefinition } from './providers/cabinet.mjs';
 import { migrateBundledArrangement } from './providers/ib-migration.mjs';
+import { connectProfileControls } from './profile-controls.mjs';
 import { report } from './ui.mjs';
 async function startBundledDesktop() {
   const transport = await connectDesktop();
   const resources = createResourceService(transport, mediaServices());
-  const acquireKnowledge = createCabinetKnowledgeAccess(transport, () => resources.knowledgeActivation);
   const environment = createRenderingEnvironments();
   const themes = createThemeCatalogue();
   registerVenetianTypography(themes);
   registerContemporaryTypography(themes);
   themes.registerPackage(slate);
+  const palette = mountInterfaceTheme(document.documentElement, environment, themes);
+  const profile = await connectProfileControls(transport, themes, palette);
+  const acquireKnowledge = createCabinetKnowledgeAccess(transport, () => resources.knowledgeActivation, profile.participation);
   const desktop = await startDesktop({
     services: resources,
     startup: ['mutable/flint@1'],
@@ -48,6 +51,7 @@ async function startBundledDesktop() {
           const readers = new WeakMap();
           return {
             themes,
+            typography: profile.typography,
             readKnowledge(source, target, inspection) {
               const owner = shell.host.authenticate(context.grant);
               if (!owner || owner.signal.aborted || inspection.aborted) return { status: 'unavailable' };
@@ -70,19 +74,6 @@ async function startBundledDesktop() {
   });
   // The production page owns this palette lease for its browsing lifetime.
   // A suspended back/forward-cache page retains the same mounted Desktop.
-  const picker = document.querySelector('#interface-theme');
-  const palette = mountInterfaceTheme(document.documentElement, environment, themes);
-  for (const theme of themes.discover('interface')) picker.add(new Option(theme.title, theme.id));
-  let current = '';
-  picker.onchange = () => {
-    try {
-      palette.select(picker.value || undefined);
-      current = picker.value;
-    } catch (error) {
-      picker.value = current;
-      report(error);
-    }
-  };
   window.addEventListener('pagehide', event => {
     if (!event.persisted) palette.close();
   });

@@ -877,3 +877,10 @@ These identifiers resolve the short definitions beside the code. The component n
 | Term | Meaning in this implementation |
 |---|---|
 | <a id="term-x"></a>X | A specification-maturity label requiring experimental validation. |
+
+### Local participation
+
+- <a id="concept-local-actor"></a>**Local Actor.** Enduring identity explicitly declared in local settings. A Cabinet may record that identity as the origin of a mutation.
+- <a id="concept-user-profile"></a>**User Profile.** Named personal preferences associated with a local Actor. The JSON format also uses Profile for a version of its persistent schema.
+- <a id="concept-participation-session"></a>**Participation Session.** Revocable interval associated with the current Profile. Each fresh selection begins a separate interval.
+- <a id="term-architectural-scenario"></a>**Architectural scenario.** Identified conditions, trigger and expected behaviour exercising a scoped assertion. A witness records one execution of the scenario.

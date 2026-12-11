@@ -1,0 +1,398 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary: Retirement disposition is the private membership intent for one release. See ../ontology/glossary.md#concept-retirement-disposition. -->
+<assertions version="0.2" baseline="f78e4e84fe246f5262562087985384c2f5452db3" status="provisional">
+  <assertion id="StaleReleaseIsolation" concerns="concept:GenerationSensitiveRelease concept:ResourceOwnership" bearer="concept:RouteOwnership" modality="requirement" origin="specifications/resource-route-ownership.md#Acquisition-and-retirement">
+    <scope>One coordinator, same prepared Cabinet object and named route; reservation A is obsolete and B is current. Only the private reservation release path.</scope>
+    <when>A calls release (including a RemoveMembership request) after B occupies the same route.</when>
+    <ensures>The successor token remains current; a competing reservation is still refused.</ensures>
+    <ensures>A does not invoke Workspace membership removal through its obsolete release.</ensures>
+    <exception>Privileged host abandonment and authenticated vacant-route abandonment are distinct operations; no global ban on route removal.</exception>
+    <exception>The obsolete release may detach its own pending abort listener.</exception>
+  </assertion>
+  <assertion id="CurrentReleaseCleanup" concerns="concept:GenerationSensitiveRelease concept:ReservationRelinquishment" bearer="concept:RouteOwnership" modality="requirement" origin="SEMANTICA_I_ONTOLOGICAL_QUALIFICATION.md#A.-The-22-anchors-against-their-callers (proposed refinement)">
+    <scope>One coordinator, Cabinet and route; captured token is current on entry to eligible release.</scope>
+    <when>Release passes the generation guard, whether retaining membership or attempting removal.</when>
+    <ensures>Occupation is relinquished at exit, including an exception thrown by the Workspace writer.</ensures>
+    <ensures>No claim that removal succeeded or that authored bytes were rolled back.</ensures>
+    <exception>If the generation guard fails, do not delete occupation.</exception>
+  </assertion>
+  <assertion id="ReleasePolarity" concerns="concept:AcquisitionRetirement concept:ResourceOwnership" bearer="concept:ResourceService" modality="requirement" origin="specifications/resource-route-ownership.md#Acquisition-and-retirement">
+    <scope>One live public client and its associated private claim.</scope>
+    <when>Client release is accepted for the first time.</when>
+    <ensures>Default or explicit keepRoute=false maps to RemoveMembership; keepRoute=true maps to RetainMembership.</ensures>
+    <ensures>Live client and its session close even if attempted membership removal throws.</ensures>
+    <ensures>Owner abort with reason close selects removal; other abort reasons and lease closure select retention.</ensures>
+    <exception>A repeated client release does not repeat effects.</exception>
+    <exception>Retention does not mean an independent host abandonment cannot remove membership.</exception>
+  </assertion>
+  <assertion id="ReserveBeforeIO" concerns="concept:ExclusiveRouteReservation concept:ResourceAcquisition" bearer="concept:ResourceService concept:RouteOwnership" modality="requirement" origin="specifications/resource-route-ownership.md#Acquisition-and-retirement">
+    <scope>Same acquisition of an existing named route in one prepared Cabinet.</scope>
+    <when>A valid unoccupied named route is acquired.</when>
+    <ensures>Authentication and exclusive token installation occur before asynchronous model resolution or session opening.</ensures>
+    <ensures>A competing claim cannot open that occupied route.</ensures>
+    <before first="anchor:route.reserve-existing" second="anchor:resources.open-session" />
+    <exception>A draft or new binding may have no canonical route to reserve.</exception>
+    <exception>A rejected claim need not perform I/O.</exception>
+  </assertion>
+  <assertion id="RestoreRevalidation" concerns="concept:PostIORevalidation concept:DocumentIdentityContinuity" bearer="concept:ResourceService concept:RouteOwnership" modality="requirement" origin="specifications/resource-route-ownership.md#Acquisition-and-retirement">
+    <scope>Restoration of a named route after asynchronous resolution, before canonical admission.</scope>
+    <when>The acquisition resumes after I/O.</when>
+    <ensures>The service checks grant cancellation and current Cabinet after model resolution and session start.</ensures>
+    <ensures>Commit reauthenticates and compares the current token and selected canonical record fields with the captured record.</ensures>
+    <ensures>The lease root owner and ID must agree with the stored Document pair.</ensures>
+    <exception>For a first-save pending callback, current-Cabinet discipline also depends on retirement and Cabinet switching; this assertion does not prove that path.</exception>
+  </assertion>
+  <assertion id="PendingAbortRetention" concerns="concept:AcquisitionLifecycle concept:AcquisitionRetirement" bearer="concept:RouteOwnership concept:ResourceService" modality="requirement" origin="specifications/resource-route-ownership.md#Acquisition-and-retirement">
+    <scope>Pending acquisition and acquisition failure cleanup.</scope>
+    <when>Pending grant abort or acquisition error triggers release.</when>
+    <ensures>The private claim is released with RetainMembership.</ensures>
+    <ensures>Previously acknowledged membership is not intentionally removed by this cleanup; session cleanup is handled by the service.</ensures>
+    <exception>An independent removal by another authorised path is outside this assertion.</exception>
+  </assertion>
+  <assertion id="InstallLiveCleanup" concerns="concept:AcquisitionLifecycleHandoff" bearer="concept:ResourceService" modality="requirement" origin="SEMANTICA_I_ONTOLOGICAL_QUALIFICATION.md#D.-Joining-independently-annotated-modules (proposed obligation)">
+    <scope>Same acquisition, successful live delivery only.</scope>
+    <when>A pending acquisition is converted into a returned live client.</when>
+    <ensures>Register the client and install live owner-abort and lease-close handlers before detaching pending abort cleanup.</ensures>
+    <ensures>Only then return that client.</ensures>
+    <before first="anchor:resources.register-client" second="anchor:resources.install-live-abort" />
+    <before first="anchor:resources.install-live-abort" second="anchor:route.mark-live" />
+    <before first="anchor:resources.install-lease-close" second="anchor:route.mark-live" />
+    <before first="anchor:route.mark-live" second="anchor:resources.deliver-client" />
+    <exception>Failure and pending abort can terminate the acquisition without live delivery.</exception>
+    <exception>markLive is listener detachment, not route admission; route creation may happen later.</exception>
+    <note>Exact ordering is observable in source but no dedicated executed ordering witness is attached in this slice.</note>
+  </assertion>
+  <assertion id="FirstSaveAdmission" concerns="concept:AcquisitionLifecycle concept:DurableRouteCreation concept:PresentationIndependentAcquisition" bearer="concept:ResourceService concept:Workspace concept:CabinetPersistence" modality="requirement" origin="specifications/resource-route-ownership.md#Acquisition-and-retirement">
+    <scope>New native, non-draft binding created through the public SDK with no existing canonical route.</scope>
+    <when>A client becomes live and the Document is later acknowledged by direct lease Save.</when>
+    <ensures>Live delivery may occur while lease.stored=false and the route is absent.</ensures>
+    <ensures>Direct lease Save may acknowledge the Document while the route is still absent.</ensures>
+    <ensures>The next explicit arrangement publication admits eligible stored pending bindings before capture.</ensures>
+    <ensures>Workspace canonical membership does not itself establish Workspace storage acknowledgement.</ensures>
+    <exception>Service Save invokes pending admission after lease Save; do not conflate it with direct lease Save.</exception>
+    <exception>Session-only drafts need not ever acquire a route.</exception>
+    <exception>Stored native bindings can be admitted before live delivery.</exception>
+  </assertion>
+  <assertion id="AbandonmentDistinction" concerns="concept:ExplicitRouteRemoval concept:ResourceOwnership" bearer="concept:RouteOwnership concept:ApplicationHost" modality="observation" origin="SEMANTICA_I_ONTOLOGICAL_QUALIFICATION.md#A.-The-22-anchors-against-their-callers">
+    <scope>Distinguish private reservation release, public single-route abandonment and trusted host batch retirement.</scope>
+    <when>A route membership is deliberately removed outside ordinary client release.</when>
+    <ensures>Single-route abandonment checks live grant, recorded ownership and membership, and refuses an occupied route.</ensures>
+    <ensures>Trusted host abandonment combines retained routes with admissions of an authenticated live grant when supplied; validates canonical owner; does not test per-route vacancy.</ensures>
+    <exception>No global rule says every membership removal must pass the private token guard.</exception>
+    <exception>Host admission and close approval remain separate trusted obligations; host internals are outside the inline slice.</exception>
+  </assertion>
+  <assertion id="WorkspaceRemovalOrder" concerns="concept:ExplicitRouteRemoval concept:ResourceOwnership" bearer="concept:Workspace concept:RouteOwnership concept:ApplicationHost" modality="question" origin="SEMANTICA_I_ONTOLOGICAL_QUALIFICATION.md#Risks,-open-decisions-and-next-experiment">
+    <scope>Public Workspace removal contract versus normal current client release and trusted batch abandonment.</scope>
+    <when>Compare the SDK comment with implemented paths at baseline.</when>
+    <question>Should the SDK contract describe caller authority at removal or require a prior temporal relinquishment event?</question>
+    <note>SDK comment says remove after relinquishment. Current release attempts removal while token remains current, then relinquishes in finally. Host abandonment has a different path. Unresolved architectural decision; do not repair silently.</note>
+  </assertion>
+  <assertion id="WorkspaceBeforeDesktop" concerns="concept:ResourceOwnership" bearer="concept:CabinetPersistence" modality="requirement" origin="specifications/resource-route-ownership.md#Wire-representation-and-compatibility">
+    <scope>One queued explicit arrangement publication.</scope>
+    <when>Workspace and Desktop writes are attempted for that publication.</when>
+    <ensures>Await Workspace save before conditional Desktop replacement.</ensures>
+    <ensures>A Workspace success and Desktop failure can diverge; recovery is separate.</ensures>
+    <before first="anchor:persistence.workspace-ack" second="anchor:persistence.desktop-write" />
+  </assertion>
+  <assertion id="FramePhaseOrder" concerns="concept:ComputationalCoherence concept:AnimationFrameCadence" bearer="concept:FrameCoordinator" modality="requirement" origin="constitution/coherence-cadences.md; html/frame-coordinator.ts (contract at baseline)">
+    <scope>One scheduled frame pass; only reactions still eligible when entered.</scope>
+    <when>A scheduled host callback flushes shared queues.</when>
+    <ensures>Visit layout then measure then paint; each phase captures its queue on entry.</ensures>
+    <ensures>A reaction cancelled or superseded before entry must not run.</ensures>
+    <exception>Exact idle reconciliation is a separate path, not a three-phase frame.</exception>
+  </assertion>
+  <assertion id="FrameReentryEligibility" concerns="concept:ComputationalCoherence concept:AnimationFrameCadence" bearer="concept:FrameCoordinator" modality="requirement" origin="html/frame-coordinator.ts (documented contract at baseline); SEMANTICA_I_ONTOLOGICAL_QUALIFICATION.md#Computational-Coherence">
+    <scope>One scheduled frame, offer made during a phase flush; compare ordered phase positions in the same coordinator.</scope>
+    <when>A live scope offers work while a phase is executing.</when>
+    <ensures>Strictly later target phases may run in this frame if the reaction remains eligible.</ensures>
+    <ensures>Current or earlier phase submissions cannot run in this scheduled frame; they await a future eligible pass.</ensures>
+    <ensures>Queue snapshot and replacement, not the deferred counter alone, establish the ordering.</ensures>
+    <exception>Cancellation, supersession and scope failure may prevent any eventual entry.</exception>
+    <exception>Synchronous idle reconciliation is separate from the scheduled-frame eligibility rule.</exception>
+  </assertion>
+  <assertion id="FrameCoalescing" concerns="concept:ComputationalCoherence" bearer="concept:FrameCoordinator" modality="requirement" origin="html/frame-coordinator.ts (FrameScope contract at baseline)">
+    <scope>One scope and phase, same object key; reaction has not entered.</scope>
+    <when>A newer accepted offer supersedes a pending reaction.</when>
+    <ensures>Only the newest eligible reaction for the key enters.</ensures>
+    <ensures>Other scopes and phases retain independent key namespaces.</ensures>
+    <exception>A callback already entered cannot be undone.</exception>
+    <exception>Consumer must accumulate all damage; coordinator does not own damage.</exception>
+  </assertion>
+  <assertion id="IdleLayoutException" concerns="concept:ComputationalCoherence concept:ExactLayoutReconciliation" bearer="concept:FrameCoordinator" modality="requirement" origin="html/frame-coordinator.ts (FrameScope contract at baseline)">
+    <scope>Exact reconciliation request in one scope; not an ordinary full-frame flush.</scope>
+    <when>reconcileLayout(key) is called.</when>
+    <ensures>Only the exact pending layout reaction in that scope may run synchronously, and only while idle.</ensures>
+    <ensures>If not idle or no matching pending layout exists, return false without running the requested work.</ensures>
+    <exception>Success means completion of that reaction, not execution of a full frame or another scope.</exception>
+  </assertion>
+  <assertion id="HeadlessNoManufacturedWindow" concerns="concept:ApplicationSovereignty concept:PresentationIndependentAcquisition" bearer="concept:ApplicationHost concept:ResourceService" modality="requirement" origin="specifications/resource-route-ownership.md#Wire-representation-and-compatibility">
+    <scope>Headless resource acquisition and publication without any explicit presentation choice.</scope>
+    <when>A headless provider opens a native resource and publishes arrangement.</when>
+    <ensures>Canonical resource participation does not manufacture Window Blocks or placements.</ensures>
+  </assertion>
+  <assertion id="AdmissionEventBoundary" concerns="concept:RouteAdmitted concept:ResourceAdmission" bearer="concept:ResourceService" modality="requirement" origin="revisions/route-admission-observation.xml#AdmissionEventBoundary">
+    <scope>One exact live client and Cabinet activation, not a Document or enduring route globally.</scope>
+    <when>A previously route-less live client successfully acquires canonical membership through the existing deferred admission path.</when>
+    <ensures>Finish existing admission bookkeeping and remove the pending-admission entry before scheduling delivery. The route was canonical in memory at the event boundary.</ensures>
+    <ensures>Schedule once for this transition. Service Save and explicit arrangement publication reach the same nexus.</ensures>
+    <exception>Stored native acquisitions and restorations already assigned a route at live delivery expose their initial snapshot, not a notification.</exception>
+    <exception>Direct lease Save alone, failed admission, session-only drafts, repeated Save/publication and membership removal produce no admission notification.</exception>
+    <note>Historical admission is not a guarantee of continuing membership, Document cleanliness or storage acknowledgement. Observation must not change admission policy.</note>
+  </assertion>
+  <assertion id="AdmissionSubscriptionLifetime" concerns="concept:ObserveRouteAdmission" bearer="concept:ResourceService" modality="requirement" origin="revisions/route-admission-observation.xml#AdmissionSubscriptionLifetime">
+    <scope>One registration on one exact service-issued ResourceClient.</scope>
+    <when>A consumer registers, cancels, or becomes eligible for attempted callback entry.</when>
+    <ensures>A live route-less client accepts independent registrations, even of the same observer. A live client already assigned a route returns an inert cancellation operation without replay or retained listener. Refuse subscription on a retired client.</ensures>
+    <ensures>Cancellation is idempotent. Capture the eligible registrations when admission is finalised; later registrations receive no event.</ensures>
+    <ensures>Invoke each eligible registration once unless cancelled or retired before invocation. Recheck cancellation, live client membership, grant cancellation, lease closure and captured Cabinet activation before each invocation.</ensures>
+    <ensures>Client release, owner retirement, lease closure and Cabinet withdrawal prevent subsequent callback entry. Clear obsolete registrations and retained callback references at retirement or completion; a successor never inherits subscriptions.</ensures>
+    <exception>Retirement does not undo an already-entered callback or cancel arbitrary asynchronous work it started.</exception>
+  </assertion>
+  <assertion id="AdmissionDeliveryIsolation" concerns="concept:RouteAdmissionDelivery" bearer="concept:ResourceService" modality="requirement" origin="revisions/route-admission-observation.xml#AdmissionDeliveryIsolation">
+    <scope>Observer scheduling and delivery for one already-live client in its Cabinet activation.</scope>
+    <when>Successful deferred admission has completed and at least one registration is eligible.</when>
+    <ensures>Invoke observers asynchronously after the originating synchronous admission/publication turn completes, never within membership mutation or pending-route iteration. No guarantee relative to settlement of Save or publication.</ensures>
+    <ensures>Deliver only a route identifier, not Workspace, host, writer or Cabinet administration authority.</ensures>
+    <ensures>Do not await observers or let their synchronous throws or returned asynchronous failures reject or roll back admission, Save or publication. Contain failures through an appropriate diagnostic boundary; one failed observer must not suppress another still-eligible observer.</ensures>
+    <ensures>Cancellation or retirement by one observer suppresses subsequent ineligible invocation. Reentrant public operations remain subject to normal authority and lifetime checks.</ensures>
+    <ensures>No notification work on ordinary editing, no polling, new inventory scans, file operations, implicit persistence, presentation, activation or contextual selection. No dispatch scheduled without eligible subscribers.</ensures>
+    <ensures>A throwing diagnostic or its rejected asynchronous result cannot interrupt peer delivery, cleanup or admission, including when reporting an observer rejection.</ensures>
+  </assertion>
+  <assertion id="CohesiveResponsibilityPlacement" concerns="concept:SemanticCohesion" bearer="concept:ResourceService" modality="requirement" origin="revisions/resource-service-cohesion.xml#CohesiveResponsibilityPlacement">
+    <scope>Resource acquisition and admission observation, including their cooperating lifecycle and persistence boundaries.</scope>
+    <when>A responsibility is introduced, relocated or concentrated in an implementation unit within this slice.</when>
+    <ensures>Identify the bearer, state owner, decision sites, dependencies and guarantees of each significant responsibility. Explain why responsibilities must be colocated or can be separated.</ensures>
+    <ensures>Keep necessary coordination at the natural nexus. Do not duplicate authority, state or enforcement, split a required synchronous invariant, or replace lexical complexity with cross-module incidental coupling.</ensures>
+    <note>Architectural review obligation, not a decidable proof of optimal decomposition. Metrics and graph clusters are investigation signals, not acceptance thresholds.</note>
+  </assertion>
+  <assertion id="JustifiedObservationVariability" concerns="concept:JustifiedVariability concept:ObserveRouteAdmission" bearer="concept:ResourceService" modality="requirement" origin="revisions/resource-service-cohesion.xml#JustifiedObservationVariability">
+    <scope>The native ResourceService and the public structural ResourceClient contract.</scope>
+    <when>The service is constructed or issues a client.</when>
+    <ensures>Native clients expose the accepted observation contract without a runtime enable/disable option. Preserve optional SDK-member compatibility for independent older structural providers.</ensures>
+    <ensures>Do not replace the removed switch with a hidden flag, environment check, test-only production branch or alternative admission mechanism.</ensures>
+  </assertion>
+  <assertion id="ObservationMechanicsBoundary" concerns="concept:AdmissionObservationMechanics concept:SemanticCohesion" bearer="concept:ResourceService" modality="requirement" origin="revisions/resource-service-cohesion.xml#ObservationMechanicsBoundary">
+    <scope>Private organisation of admission observation and its integration with the canonical admission nexus.</scope>
+    <when>Observation mechanics are factored or invoked.</when>
+    <ensures>Observation mechanics own only their registration and delivery state. They cannot authenticate grants, admit or remove routes, mutate Workspace membership, persist resources, mount presentations or select context.</ensures>
+    <ensures>The existing shared admission path completes commit and pending-entry removal before scheduling delivery. It retains responsibility for the admission decision. A narrow private interface conveys the necessary event, eligibility and retirement information.</ensures>
+    <ensures>Cancellation and lifetime checks remain authoritative at callback entry, and observer failures remain isolated. Preserve the existing deferred delivery boundary; do not introduce polling or a new scheduling authority.</ensures>
+  </assertion>
+  <assertion id="ContinuousActivationIsolation" concerns="concept:ContinuousCabinetActivation concept:ObserveRouteAdmission" bearer="concept:ResourceService" modality="requirement" origin="revisions/resource-service-cohesion.xml#ContinuousActivationIsolation">
+    <scope>One exact live client and its observation activation interval.</scope>
+    <when>Cabinet selection changes, is withdrawn, is reused, or an acquisition completes across a same-object withdrawal/reactivation.</when>
+    <ensures>Old observation registrations cannot enter after withdrawal, including after reuse of the same prepared object. Clear retained callback references. An acquisition that lawfully completes under existing admission rules begins observation at live delivery, not at the initial request.</ensures>
+    <ensures>Establish activation continuity at the actual selection/withdrawal nexus; preserve a single source of truth for Cabinet selection. Avoid independent activation clocks that can drift.</ensures>
+    <exception>Already-entered asynchronous work may complete. Do not change the existing admission policy in order to strengthen observation eligibility.</exception>
+  </assertion>
+  <assertion id="InkRegistrationContinuity" concerns="concept:ObserveEditionInkEmphasis concept:EditionInkDrawingLifetime" bearer="concept:EditionInkEmphasis concept:EditionInkDrawing" modality="requirement" origin="revisions/architectural-recurrence.xml#InkRegistrationContinuity">
+    <scope>One registration, one Property, one drawing interval on one mounted edition.</scope>
+    <when>A drawing joins, withdraws, is replaced or retires, including during synchronous initial delivery.</when>
+    <ensures>Bind a fresh registration on each call. Check effective eligibility at entry, including the initial sample. Retire at drawing disposal or edition lifetime expiry, whichever comes first. Establish drawing eligibility before initial entry, independently of revoker handoff. Suppress nested entry immediately after retirement in the initial receiver. Release the late handle once.</ensures>
+    <ensures>Repeated or late cleanup can affect only its own registration. A new drawing or edition can sample currently applicable requests under its own identity. An old revoker cannot silence it.</ensures>
+    <exception>An entered receiver may finish. Withdrawal of one requester can legitimately refresh surviving drawings.</exception>
+  </assertion>
+  <assertion id="InkLevelDelivery" concerns="concept:ObserveEditionInkEmphasis concept:PropertyEmphasisRefresh" bearer="concept:EditionInkEmphasis concept:EditionInkDrawing" modality="requirement" origin="revisions/architectural-recurrence.xml#InkLevelDelivery">
+    <scope>Presentation of a single Property within one edition. The payload is its effective Boolean level.</scope>
+    <when>A live registration joins or a request changes its membership for this Property.</when>
+    <ensures>Deliver current state synchronously at join. For a refresh, consider the cohort registered when that Property's delivery starts. A registration joining inside delivery gets its initial sample and can participate in subsequent refreshes.</ensures>
+    <ensures>Install the request before notification. Recheck eligibility and deliver the current aggregate at each entry, including after a nested request. Reentrancy can produce equal samples. An unchanged request produces no refresh.</ensures>
+    <ensures>Detach a failing registration before calling diagnostics, including on unsupported asynchronous return. A diagnostic may trigger a nested refresh and then throw. Contain the failure. Continue eligible peers and preserve installed requests. An initial failure leaves an inert revoker. Receivers are synchronous. Diagnose and contain an unsupported asynchronous return, including its rejection, without awaiting it. Already initiated asynchronous work can continue.</ensures>
+    <ensures>The provider owes current level at entry. The native receiver owns applying that level to its drawing coherently across reentry. Once synchronous requests settle, the SVG emphasis class agrees with the aggregate.</ensures>
+  </assertion>
+  <assertion id="InkObservationLocality" concerns="concept:ObserveEditionInkEmphasis concept:ComputationalCoherence" bearer="concept:EditionInkEmphasis concept:EditionInkDrawing" modality="requirement" origin="revisions/architectural-recurrence.xml#InkObservationLocality">
+    <scope>The edition-owned emphasis provider, registration handoff and retained drawing.</scope>
+    <when>Interest changes, a drawing retires or an unrelated edit takes place.</when>
+    <ensures>Only the Boolean crosses the observer boundary. The caller may use its existing presentation authority. Preserve keyed SVG, native scrolling, CSS animation, shared geometry, canonical mutation and manual save ownership.</ensures>
+    <ensures>Bound dispatch by the affected Property groups, their participants and the edition-local requests used to resolve the level. An individual release visits its own registration. Ordinary edits incur no new subscription sweeps, layout reads, indexing, persistence or document-wide work.</ensures>
+  </assertion>
+  <assertion id="SDKFirstConstruction" concerns="concept:EarnedGenerality concept:ExtensionFirstConstruction" bearer="concept:ChangeAuthor" modality="requirement" origin="constitution/extension-first-directive.md">
+    <scope>Introduction or substantive expansion of product functionality, including first-party extensions.</scope>
+    <when>A functional requirement calls for a new representation, behaviour, interaction or semantic capability.</when>
+    <ensures>Investigate the existing public SDK before proposing additional foundational machinery.</ensures>
+    <ensures>Where existing contracts adequately satisfy the requirement, realise it through those contracts without introducing feature-specific knowledge into the core.</ensures>
+    <exception>Correcting an existing foundational defect does not require demonstrating a new functional capability.</exception>
+  </assertion>
+  <assertion id="FoundationalAdditionJustification" concerns="concept:EarnedGenerality concept:FoundationalCapabilityAdmission" bearer="concept:ChangeAuthor concept:ArchitecturalReviewer" modality="requirement" origin="constitution/extension-first-directive.md">
+    <scope>Proposed expansion of foundational responsibilities or capabilities.</scope>
+    <when>Existing public contracts and foundational capabilities are claimed to be insufficient.</when>
+    <ensures>Identify the requirement, investigated alternatives, missing capability and justification for foundational placement before authorising construction.</ensures>
+    <ensures>Distinguish a missing public contract from a missing foundational capability.</ensures>
+    <ensures>The admitted capability has a coherent authority, explicit obligations and a feature-independent meaning.</ensures>
+    <ensures>Preserve unrelated guarantees and qualify the capability through discriminating behavioural witnesses, including independent consumption where practicable.</ensures>
+  </assertion>
+  <assertion id="ExtensionCostAccountability" concerns="concept:EarnedGenerality concept:ComputationalCoherence" bearer="concept:ChangeAuthor" modality="requirement" origin="constitution/extension-first-directive.md">
+    <scope>Substantive extensions and their effects upon shared infrastructure.</scope>
+    <when>An extension is submitted for architectural review.</when>
+    <ensures>Identify whether delivery required extension changes, SDK changes or foundational changes, and justify the latter two.</ensures>
+    <ensures>Establish that specialist functionality does not impose unjustified computational work on unrelated consumers or ordinary foundational operations.</ensures>
+  </assertion>
+  <assertion id="KnowledgeWriteOutcome" concerns="concept:CommittedOutcomeIntegrity concept:KnowledgeRecordWrite" bearer="concept:SessionKnowledgeService" modality="requirement" origin="revisions/emergence-ib-final.xml#KnowledgeWriteOutcome">
+    <scope>One requested write to a session Knowledge table, including a write made by an observer.</scope>
+    <when>The provider admits or refuses a create or patch.</when>
+    <ensures>Refusal installs nothing and publishes nothing. An installed mutation returns its own detached receipt, even if another admitted write supersedes it before return. A receiver or diagnostic failure cannot report a committed write as refused.</ensures>
+  </assertion>
+  <assertion id="KnowledgeObserverEligibility" concerns="concept:ObserveKnowledgeCommit concept:KnowledgeReaderLifetime" bearer="concept:SessionKnowledgeService" modality="requirement" origin="revisions/emergence-ib-final.xml#KnowledgeObserverEligibility">
+    <scope>One registration in a captured cohort for one installed Knowledge record.</scope>
+    <when>A commit is published, an observer enters, fails, is withdrawn or its owner expires.</when>
+    <ensures>Initial registration has no replay. Admit repeated registrations of one function independently. Recheck membership and owner at each entry. Withdrawal is idempotent, a replacement inherits no old interest, and abort before entry suppresses delivery including during abort cleanup. A late join may enter a nested or later publication.</ensures>
+    <ensures>Deliver only record family and ID. A synchronous throw or observed asynchronous rejection retires the failed registration before reporting the failure. Contain diagnostic failures. Asynchronous completion is never awaited by the writer. Previously entered work may finish.</ensures>
+  </assertion>
+  <assertion id="ConditionalReplacementAcknowledgement" concerns="concept:ConditionalFileBinding concept:CommittedOutcomeIntegrity" bearer="concept:ConditionalFileBinding" modality="requirement" origin="revisions/emergence-ib-final.xml#ConditionalReplacementAcknowledgement">
+    <scope>A conditional replacement of a Document or arrangement in the Desktop transport and its bound file. Storage acknowledgement and in-memory membership have separate authorities.</scope>
+    <when>The caller supplies captured bytes for an explicit replacement and the host may have installed them.</when>
+    <ensures>Accept a complete provider receipt or verify exact captured bytes at the pinned filename. An ambiguous response cannot establish failure or advance the checkpoint. Preserve conflicts and keep an unresolved replacement available for a later explicit retry.</ensures>
+  </assertion>
+  <assertion id="DirtyLastOwnerClose" concerns="concept:HostAbandonment concept:ApplicationSovereignty" bearer="concept:ApplicationHost concept:FlintApplication" modality="requirement" origin="revisions/emergence-ib-final.xml#DirtyLastOwnerClose">
+    <scope>Approved explicit Application group close with dirty Document participation shared across Flint instances.</scope>
+    <when>The host awaits close decisions and surviving participation may change before retirement.</when>
+    <ensures>Retire the group only while the consent and surviving participation on which its dirty Document decisions depended remain valid. Withdrawal of the last other participant cannot silently authorise discarding edits. A provider can inspect the closing group without changing the membership used by its peers or the host.</ensures>
+  </assertion>
+  <assertion id="ScholarlyDateFidelity" concerns="concept:ScholarlyDateAnnotation" bearer="concept:ScholarlyMediaExtension" modality="requirement" origin="revisions/emergence-ic1.xml#ScholarlyDateFidelity">
+    <scope>Admission and interpretation of supported portable tei/core/date Properties.</scope>
+    <when>A source date is converted, edited, inspected or reopened.</when>
+    <ensures>Preserve its original header ID, lexical metadata and value presence independently of the passage and live anchor. Interpret identifiable precision without deriving an instant or replacing uncertain and unfamiliar expressions. Diagnostic interpretation cannot rewrite the source.</ensures>
+  </assertion>
+  <assertion id="TraitReferentIntegrity" concerns="concept:HistoricalTraitReference" bearer="concept:ScholarlyMediaExtension" modality="requirement" origin="revisions/emergence-ic1.xml#TraitReferentIntegrity">
+    <scope>Portable codex/trait-reference Properties and optional independent resolution.</scope>
+    <when>A reference is admitted, inspected or edited while its target may be unavailable.</when>
+    <ensures>Preserve the exact well-formed attribution identifier, namespace, authored metadata and live extent. Refuse an invalid target. A label match cannot supply identity. Unavailable or unresolved references retain their original meaning. Editing outside the extent performs no catalogue lookup.</ensures>
+  </assertion>
+  <assertion id="UnavailableMembershipNotice" concerns="concept:HostAbandonment concept:ApplicationSovereignty" bearer="concept:FlintApplication concept:ApplicationHost" modality="requirement" origin="revisions/emergence-ic1.xml#UnavailableMembershipNotice">
+    <scope>Explicit operator closure of a Flint Application with unavailable resource memberships.</scope>
+    <when>The Desktop requests consent to relinquish the reading set.</when>
+    <ensures>Explain the consequence before release and allow the reader to keep the instance. Preserve dirty consent and ordinary clean closure. A presentation release or Cabinet suspension retains its own disposition. Closing alone writes neither the authored files nor the arrangement.</ensures>
+  </assertion>
+  <assertion id="ScholarlyInspectionContinuity" concerns="concept:ScholarlyInspection" bearer="concept:ScholarlyMediaExtension" modality="requirement" origin="revisions/emergence-ic1.xml#ScholarlyInspectionContinuity">
+    <scope>One explicit reading in one live text occurrence with independently supplied lookup code.</scope>
+    <when>The user dismisses the reading, its surface ends, or an independent lookup fails, synchronously retires the surface or finishes late.</when>
+    <ensures>Do not enter a later lookup on a retired reading or publish a late result. Contain failure while reading the independent record including its display fields. File opening, painting and ordinary typing do not request the catalogue.</ensures>
+  </assertion>
+  <assertion id="OccurrenceTypography" concerns="concept:PresentationEffect concept:GeometryDependency" bearer="concept:OccurrencePresentation" modality="requirement" origin="revisions/emergence-ic2a.xml#OccurrenceTypography">
+    <scope>Registered native and measured presentations of one mounted text.</scope>
+    <when>A header or inherited typographic policy changes.</when>
+    <ensures>The projection combines bold and italic, selects the greatest authored size rank (larger scale breaks equal ranks), then applies the superscript adjustment once. Only effective metric or extent damage requires new geometry. Drawn paint consumes geometry independently. Reuse the host frame and local indexed bindings.</ensures>
+  </assertion>
+  <assertion id="ScopedPresentationAssets" concerns="concept:ContextualPolicy" bearer="concept:StylesheetEnvironment concept:OccurrencePresentation" modality="requirement" origin="revisions/emergence-ic2a.xml#ScopedPresentationAssets">
+    <scope>Independent readers of the same authored resource.</scope>
+    <when>A reader selects or releases a typographic policy.</when>
+    <ensures>Share installed assets within the environment, retain other consumers, preserve authored declarations, revision, history, dirty state and manual persistence. Explicit personal scaling preserves inherited proportions.</ensures>
+  </assertion>
+  <assertion id="BoundScholarlyConvention" concerns="concept:ScholarlyDateAnnotation concept:ScholarlyConventionBinding" bearer="concept:ScholarlyMediaExtension" modality="requirement" origin="revisions/emergence-ic2a.xml#BoundScholarlyConvention">
+    <scope>Versioned lexical interpretation declared on a date Property.</scope>
+    <when>A reader opens the Property under a different Cabinet default or lacks its provider.</when>
+    <ensures>Keep its binding and original lexical payload. Default selection applies at authorship. Missing providers report an unavailable interpretation.</ensures>
+  </assertion>
+  <assertion id="CollectivePresentationCoherence" concerns="concept:ComputationalCoherence concept:PresentationEffect concept:GeometryDependency" bearer="concept:OccurrencePresentation concept:FrameCoordinator" modality="requirement" origin="revisions/emergence-ic2-final.xml#CollectivePresentationCoherence">
+    <scope>All admitted presentation changes affecting one occurrence before dependent measurement.</scope>
+    <when>Multiple presentation contributions change within or across coherence cadences.</when>
+    <ensures>Determine physical damage from the collective effective presentation, not solely from isolated changes compared against installed declarations.</ensures>
+    <ensures>Geometry must not be published as current while unresolved presentation changes can invalidate it.</ensures>
+    <ensures>Exact geometry requests reconcile the necessary pending presentation changes or report that current geometry is unavailable.</ensures>
+    <ensures>Preserve local indexed work, occurrence isolation and the existing frame coordination authority.</ensures>
+  </assertion>
+  <assertion id="EffectivePresentationEconomy" concerns="concept:PresentationEffect concept:ComputationalCoherence" bearer="concept:OccurrencePresentation" modality="requirement" origin="revisions/emergence-ic2-final.xml#EffectivePresentationEconomy">
+    <scope>Reconciliation of changed presentation declarations.</scope>
+    <when>A contribution is added, modified, masked, unmasked or withdrawn.</when>
+    <ensures>Retain the contribution's current declaration even when another contribution masks its effect.</ensures>
+    <ensures>An unchanged collective metric outcome does not itself require fresh geometry measurement.</ensures>
+    <ensures>Ordinary unrelated editing introduces no new document-wide presentation resolution or scans.</ensures>
+  </assertion>
+  <assertion id="IndependentThematicPolicies" concerns="concept:ContextualPolicy concept:ApplicationSovereignty" bearer="concept:OccurrencePresentation concept:StylesheetEnvironment" modality="requirement" origin="revisions/emergence-ic2-final.xml#IndependentThematicPolicies">
+    <scope>Independently selectable interface themes, reading typography and occurrence preferences.</scope>
+    <when>A participant changes one thematic policy.</when>
+    <ensures>Changing interface appearance does not implicitly replace the selected reading typography policy.</ensures>
+    <ensures>Changing one occurrence's reading policy does not implicitly alter another occurrence.</ensures>
+    <ensures>Preserve authored content, identity, revision, history, dirty state and persistence guarantees.</ensures>
+    <ensures>Invalidate only affected presentation dependencies.</ensures>
+  </assertion>
+  <assertion id="ExtensionOwnedPresentationAssets" concerns="concept:ExtensionFirstConstruction concept:EarnedGenerality" bearer="concept:StylesheetEnvironment" modality="requirement" origin="revisions/emergence-ic2-final.xml#ExtensionOwnedPresentationAssets">
+    <scope>Presentation assets supplied by Application, Block, Property and theme extensions.</scope>
+    <when>An extension declares, acquires or releases a presentation asset.</when>
+    <ensures>The extension owns its stylistic declarations. The rendering environment owns installation, scope, ordering and shared asset lifetime.</ensures>
+    <ensures>Equivalent eligible consumers share installed assets. Conflicting identities are refused coherently.</ensures>
+    <ensures>Retiring one consumer preserves the assets required by surviving consumers.</ensures>
+    <ensures>Installing an independent theme or presentation extension requires no feature-specific modification to foundational presentation machinery.</ensures>
+  </assertion>
+  <assertion id="DiscoverableThemeConstruction" concerns="concept:ExtensionFirstConstruction concept:ContextualPolicy" bearer="concept:ChangeAuthor" modality="requirement" origin="revisions/emergence-ic2-final.xml#DiscoverableThemeConstruction">
+    <scope>Theme registration, discovery and selection.</scope>
+    <when>An independent developer supplies a compatible theme package.</when>
+    <ensures>Existing theme consumers can discover and select that package through declared contracts.</ensures>
+    <ensures>Adding a theme requires no modification to Flint, Desktop or unrelated Applications.</ensures>
+    <ensures>Theme identity, compatibility, descriptive metadata and presentation assets remain distinguishable.</ensures>
+  </assertion>
+  <assertion id="PersistenceAuthorityAdmission" concerns="concept:ResourceOwnership concept:EarnedGenerality" bearer="concept:ChangeAuthor" modality="requirement" origin="revisions/emergence-ic2-final.xml#PersistenceAuthorityAdmission">
+    <scope>Proposed integration of the existing Mutable SQLite persistence implementation.</scope>
+    <when>Existing persistence capabilities are evaluated for admission into Metamorphosis.</when>
+    <ensures>Distinguish canonical authored information, persistent domain records and derived indexes.</ensures>
+    <ensures>Identify the authority, identity, lifetime, transaction boundary and recovery obligations of each proposed persistent resource.</ensures>
+    <ensures>Do not introduce competing canonical authorities over the same authored resource.</ensures>
+    <ensures>Prefer existing reusable implementations behind coherent domain contracts over speculative replacement or unnecessary generalisation.</ensures>
+    <ensures>Applications consume domain capabilities rather than depending directly on SQLite implementation details for ordinary domain operations.</ensures>
+  </assertion>
+  <assertion id="PersistentKnowledgeAuthority" concerns="concept:ResourceOwnership concept:ApplicationSovereignty" bearer="concept:CabinetKnowledgeAuthority" modality="requirement" origin="revisions/persistence-i.xml#PersistentKnowledgeAuthority">
+    <scope>Canonical persistent Knowledge records within an admitted Cabinet.</scope>
+    <when>A participant reads or requests mutation of a persistent Knowledge record.</when>
+    <ensures>Domain identity, validation and mutation belong to the Cabinet Knowledge authority independently of any Application or presentation.</ensures>
+    <ensures>Applications consume public reader and writer capabilities rather than database internals.</ensures>
+    <ensures>No session-only shadow store competes with the persistent authority for the same record.</ensures>
+  </assertion>
+  <assertion id="CabinetKnowledgeActivation" concerns="concept:CabinetActivation concept:ContinuousCabinetActivation concept:PostIORevalidation" bearer="concept:CabinetPersistence concept:CabinetKnowledgeAuthority" modality="requirement" origin="revisions/persistence-i.xml#CabinetKnowledgeActivation">
+    <scope>Acquisition, use and retirement of a persistent Knowledge capability.</scope>
+    <when>A Cabinet is activated, replaced or retired, or a Knowledge operation crosses an asynchronous execution boundary.</when>
+    <ensures>Revalidate applicable grants and continuous Cabinet activation before admitting operations and at the mutation commitment boundary.</ensures>
+    <ensures>A retired capability cannot initiate or commit a subsequent mutation under another activation.</ensures>
+    <ensures>An operation already durably committed remains committed. Retirement does not imply rollback.</ensures>
+    <ensures>Late results and notifications cannot enter an unrelated or superseding Cabinet context.</ensures>
+    <ensures>Release database, worker and observation resources according to their owning lifetimes.</ensures>
+  </assertion>
+  <assertion id="PersistentKnowledgeCommit" concerns="concept:KnowledgeRecordWrite concept:KnowledgeRecordCommitted" bearer="concept:CabinetKnowledgeAuthority" modality="requirement" origin="revisions/persistence-i.xml#PersistentKnowledgeCommit">
+    <scope>One canonical Knowledge mutation and its durable operation receipt.</scope>
+    <when>An authorised participant submits a mutation with an operation identity and applicable expected domain revision.</when>
+    <ensures>Validate the operation, record identity and expected revision at the canonical writer.</ensures>
+    <ensures>Commit the record change and durable retry receipt within one current-store transaction.</ensures>
+    <ensures>A failed transaction produces neither a committed record change nor a successful commit notification.</ensures>
+    <ensures>An equivalent retry recovers its committed outcome without applying the mutation again.</ensures>
+    <ensures>Reusing an operation identity for a different request is refused.</ensures>
+    <ensures>Recoverable audit delivery does not introduce a second canonical mutation.</ensures>
+  </assertion>
+  <assertion id="PersistentKnowledgeObservation" concerns="concept:LifetimeScopedObservation concept:ObserveKnowledgeCommit" bearer="concept:CabinetKnowledgeAuthority" modality="requirement" origin="revisions/persistence-i.xml#PersistentKnowledgeObservation">
+    <scope>Independent readers observing committed Knowledge changes within one Cabinet.</scope>
+    <when>A Knowledge transaction commits or an observation registration retires.</when>
+    <ensures>Publish committed changes only after durable commitment at the canonical writer.</ensures>
+    <ensures>An equivalent operation retry does not produce a second logical mutation notification.</ensures>
+    <ensures>Recheck observer eligibility at delivery. Retirement of one consumer preserves other eligible consumers.</ensures>
+    <ensures>Observer failure cannot invalidate a committed mutation or interrupt eligible peer delivery.</ensures>
+    <ensures>Observation does not require a Window, mounted Document or active presentation.</ensures>
+  </assertion>
+  <assertion id="DurableKnowledgeIdentity" concerns="concept:ResourceOwnership concept:CabinetActivation" bearer="concept:CabinetKnowledgeAuthority" modality="requirement" origin="revisions/persistence-i.xml#DurableKnowledgeIdentity">
+    <scope>Persistent Knowledge identity and revision.</scope>
+    <when>A record is retrieved, mutated, reopened or accessed following Cabinet relocation.</when>
+    <ensures>Preserve Cabinet-qualified durable identities, historical identifiers and applicable source namespaces.</ensures>
+    <ensures>Domain revisions remain distinct from database connection counters and presentation revisions.</ensures>
+    <ensures>Reopening or relocating a Cabinet does not regenerate its existing Knowledge identities.</ensures>
+  </assertion>
+  <assertion id="NativeCheckpointAuthority" concerns="concept:DocumentIdentity concept:ResourceOwnership" bearer="concept:ResourceService" modality="requirement" origin="revisions/persistence-i.xml#NativeCheckpointAuthority">
+    <scope>Authored native Documents and their relationship to persistent Knowledge.</scope>
+    <when>A Knowledge record changes or a Document reaches an acknowledged Save checkpoint.</when>
+    <ensures>Preserve the existing Document writer, conditional Save and acknowledged file checkpoint contracts.</ensures>
+    <ensures>Knowledge mutation does not implicitly save, rewrite or replace an authored Document.</ensures>
+    <ensures>Derived passage indexes possess no canonical Document mutation authority.</ensures>
+  </assertion>
+  <assertion id="CabinetStorageAdmission" concerns="concept:ResourceOwnership concept:EarnedGenerality" bearer="concept:CabinetPersistence" modality="requirement" origin="revisions/persistence-i.xml#CabinetStorageAdmission">
+    <scope>Existing and newly established Cabinet Knowledge stores.</scope>
+    <when>A Knowledge database is opened, initialised, validated, migrated or restored.</when>
+    <ensures>Distinguish a legitimate uninitialised store from missing, damaged, incompatible or mismatched persistent information.</ensures>
+    <ensures>Never initialise replacement storage over an unreadable or unqualified existing database.</ensures>
+    <ensures>Preserve existing migration, integrity, writer-lock and recovery guarantees.</ensures>
+    <ensures>Database-only backup must not be represented as a complete Cabinet backup.</ensures>
+  </assertion>
+  <assertion id="PersistentKnowledgeExtensionEconomy" concerns="concept:ExtensionFirstConstruction concept:EarnedGenerality" bearer="concept:ChangeAuthor" modality="requirement" origin="revisions/persistence-i.xml#PersistentKnowledgeExtensionEconomy">
+    <scope>Integration of persistent Knowledge services and their first independent consumers.</scope>
+    <when>Existing SQLite functionality is admitted into Metamorphosis.</when>
+    <ensures>Reuse established SDK contracts and qualified persistence machinery where appropriate.</ensures>
+    <ensures>Introduce foundational contracts only where existing capabilities demonstrably fall short.</ensures>
+    <ensures>Neither Desktop nor Flint acquires CARDex-specific or SQLite-specific knowledge.</ensures>
+    <ensures>Ordinary text editing introduces no new database queries, persistence writes or document-wide indexing work.</ensures>
+  </assertion>
+</assertions>

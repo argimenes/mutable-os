@@ -15,7 +15,7 @@ import { lockCabinetIdentity, lockVaultEstablishment, inspectVaultScope } from '
 import { compileEntityQuery } from '../../../src/knowledge-sqlite/cardex-query.mjs';
 import { cabinetKnowledgeTarget } from '@metamorphosis/chrysalis-i1/knowledge/identity';
 import { discoverSemanticRecords, inspectSemanticRecord } from './cabinet-semantic-read.mjs';
-import { guid } from '../../../src/knowledge-sqlite/canonical-ledger.mjs';
+import { guid, historicalGuid } from '../../../src/knowledge-sqlite/canonical-ledger.mjs';
 
 function authorityError(code, message, cause) {
   return Object.assign(Error(message, { cause }), { code });
@@ -29,6 +29,10 @@ function recordFromEntity(row, cabinet) {
     description: row.description ?? undefined, deleted: !!row.deletedUtc,
     aliases: row.aliases?.map(alias => alias.name),
     revision: row.revision, nameProtected: !!row.nameProtected,
+    ...(Object.hasOwn(row, 'createdByActorGuid') ? { attribution: {
+      createdByActorGuid: row.createdByActorGuid, createdUtc: row.createdUtc,
+      lastUpdatedByActorGuid: row.lastUpdatedByActorGuid, modifiedUtc: row.modifiedUtc,
+    } } : {}),
     descriptionProtected: !!row.descriptionProtected,
   };
 }
@@ -96,7 +100,7 @@ export function openCabinetKnowledge(root) {
       /** Read an exact Cabinet record under its canonical or admitted historical identity. */
       inspect(kind, id, source) {
         verifyCurrentStore();
-        guid(id);
+        historicalGuid(id);
         if (source && (kind !== 'claims' || !['codex/claim-reference', 'codex/trait-reference'].includes(source)))
           throw Error('Unsupported historical Knowledge namespace');
         if (kind === 'entities') {
@@ -130,32 +134,42 @@ export function openCabinetKnowledge(root) {
       /** Admit the opted-in plain fields through canonicalEntities. The ledger
        * checks activation in the transaction and commits the receipt with the
        * record. A retry consults that receipt even after an intervening edit. */
-      /* <site id="persistence.commit-entity" contributes="assertion:PersistentKnowledgeCommit assertion:PersistentKnowledgeAuthority"/> */
-      write({ id, operationId, expected, fields }, eligible = () => {}) {
+      /* <site id="persistence.commit-entity" contributes="assertion:PersistentKnowledgeCommit assertion:PersistentKnowledgeAuthority assertion:AttributedKnowledgeCommit"/> */
+      write({ id, operationId, expected, fields }, eligible = () => {}, participation) {
         guid(operationId);
         if (expected !== null && (!Number.isSafeInteger(expected) || expected < 0))
           throw Error('Expected Entity revision required');
         if (!fields || typeof fields !== 'object' || !Object.keys(fields).length ||
           Object.keys(fields).some(key => !['name', 'type', 'description'].includes(key) || typeof fields[key] !== 'string'))
           throw Error('Supply editable Entity fields');
-        const request = {
-          op: expected === null ? 'create' : 'update', id, operationId, expected, actorGuid: null,
-          name: fields.name, typename: fields.type, description: fields.description,
-        };
-        const check = () => { eligible(); verifyCurrentStore(); };
+        const check = () => { eligible(); participation?.check(); verifyCurrentStore(); };
         check();
         const prior = foundation.operationOutcome(operationId);
         if (prior.status === 'unavailable')
           throw authorityError('uncertain', prior.diagnostics.join(' · '));
-        if (prior.status !== 'committed' && expected !== null) {
+        const committed = prior.status === 'committed';
+        // Only a committed receipt can supply an earlier Actor. New operations
+        // borrow the current declared Actor and require their original interval.
+        const actor = committed ? undefined : participation?.actor;
+        const request = {
+          op: expected === null ? 'create' : 'update', id, operationId, expected,
+          actorGuid: committed ? prior.actorGuid : actor?.id ?? null,
+          name: fields.name, typename: fields.type, description: fields.description,
+        };
+        const checkCommitment = () => {
+          check();
+          if (!committed) participation?.checkOrigin();
+        };
+        checkCommitment();
+        if (!committed && expected !== null) {
           const { entity } = foundation.entities({ op: 'get', id });
           if (entity?.deletedUtc) throw Error('Deleted Entity cannot be edited');
           if ((entity?.nameProtected && fields.name !== undefined && fields.name !== entity.name) ||
               (entity?.descriptionProtected && fields.description !== undefined && fields.description !== entity.description))
             throw Error('This Entity field has rich content and requires its original editor');
         }
-        const result = foundation.entities(request, check);
-        return { record: asRecord(result.entity), committed: prior.status !== 'committed' && result.outcome !== 'already-equivalent' };
+        const result = foundation.entities(request, checkCommitment, actor);
+        return { record: asRecord(result.entity), committed: !committed && result.outcome !== 'already-equivalent' };
       },
       deliverAudit(afterAuditCommit) { verifyCurrentStore(); return foundation.deliverAudit({}, verifyCurrentStore, afterAuditCommit); },
       backup(destination) { verifyCurrentStore(); return foundation.backup(destination); },

@@ -113,7 +113,16 @@ function openValidatedFoundation({ vault, readOnly = false, initialize: create =
     };
     return {
       vaultGuid: identity.vaultGuid,
-      entities(request, check) { active(); if(entityMutation(request.op))writable(); return canonicalEntities(mutable,request,check,ledger); },
+      /** Route Entity requests through the canonical interpreter. The optional
+       * host declaration is installed only in the ledger's new-write branch. */
+      entities(request, check, declaredActor) {
+        active();
+        if (entityMutation(request.op)) writable();
+        const writer = declaredActor ? {
+          mutate(input, perform, guard) { return ledger.mutate(input, perform, guard, declaredActor); },
+        } : ledger;
+        return canonicalEntities(mutable, request, check, writer);
+      },
       cache(request, check) { active(); check?.(); if(request.op!=='get')writable(); return sharedCache(mutable,request); },
       cardex(request, check) { active(); if(request.op==='semantic')semanticActive(); if(['save','delete','restore','bulk-state'].includes(request.op)||request.op==='semantic'&&request.command?.op!=='get')writable(); return canonicalCardex(mutable,ledger,request,check); },
       propositions(request, check) { active(); if(!thesisEnabled)throw Error('Thesis is disabled'); if(propositionMutation(request.op))writable(); return canonicalPropositions(mutable,ledger,request,check); },

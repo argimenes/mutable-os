@@ -28,8 +28,10 @@ export interface TypographyDefaults {
   workspace?: string;
   /** Default chosen by the publishing Application. */
   application?: string;
-  /** Called on occurrence mount. The preference source owns participant identity and persistence. */
+  /** Read current participant defaults on mount and after an observed change. */
   readPreferences?: () => ReadingPreferences;
+  /** Observe changes until the mounted occurrence invokes the returned withdrawal. */
+  observePreferences?: (refresh: () => void) => () => void;
 }
 /** Historical edition entry point for a publisher-owned theme catalogue. */
 export const createTypographyThemes = createThemeCatalogue;
@@ -45,15 +47,19 @@ export function mountReadingTypography(
   defaults: TypographyDefaults,
   invalidate: () => void,
 ) {
-  const personal = defaults.readPreferences?.() ?? {};
-  const fallback = defaults.application ?? defaults.workspace ?? defaults.cabinet ?? personal.theme;
+  // These overrides belong to this occurrence. The selected values below are
+  // the installed effective theme and scale, which may instead follow defaults.
+  let explicitTheme: string | undefined;
+  let explicitScale: number | undefined;
   let selected: string | undefined,
     scale = 1,
     release: (() => void) | undefined;
   const originalScale = root.style.getPropertyValue('--mutable-reading-scale');
   let releaseScale: (() => void) | undefined;
   let live = true;
-  function select(theme = fallback, nextScale = scale) {
+  /** Install only changed effective resources. Geometry is invalidated once
+   * after the successor style and scale are available on this edition root. */
+  function installEffectiveTypography(theme: string | undefined, nextScale: number) {
     if (!live) throw Error('Reading occurrence has retired');
     if (!Number.isFinite(nextScale) || nextScale <= 0) throw Error('Invalid reading scale');
     if (theme === selected && scale === nextScale) return;
@@ -91,13 +97,37 @@ export function mountReadingTypography(
     }
     invalidate();
   }
-  select(fallback, personal.scale ?? 1);
+  /** Read contextual fallbacks and refresh this occurrence without changing its
+   * explicit preferences or authored CSS. Unknown personal packages are skipped. */
+  /* <site id="edition.refresh-profile-typography" contributes="assertion:ProfilePresentationIsolation"/> */
+  function refreshReadingDefaults(theme = explicitTheme, magnification = explicitScale) {
+    const personal = defaults.readPreferences?.() ?? {};
+    const availablePersonal = personal.theme && themes.find(personal.theme) ? personal.theme : undefined;
+    const fallback = defaults.application ?? defaults.workspace ?? defaults.cabinet ?? availablePersonal;
+    installEffectiveTypography(theme ?? fallback, magnification ?? personal.scale ?? 1);
+  }
+  refreshReadingDefaults();
+  const stop = defaults.observePreferences?.(() => {
+    if (live) refreshReadingDefaults();
+  });
   return {
-    select,
-    setScale: (value: number) => select(selected, value),
+    select(theme?: string, nextScale = explicitScale) {
+      // Passing undefined restores the current contextual fallback. An explicit
+      // choice remains an override even when it matches today's default.
+      const prior = explicitTheme;
+      explicitTheme = theme;
+      try { refreshReadingDefaults(theme, nextScale); }
+      catch (error) { explicitTheme = prior; throw error; }
+      explicitScale = nextScale;
+    },
+    setScale(value: number) {
+      refreshReadingDefaults(explicitTheme, value);
+      explicitScale = value;
+    },
     close() {
       if (!live) return;
       live = false;
+      stop?.();
       release?.();
       releaseScale?.();
       if (scale !== 1 || root.style.getPropertyValue('--mutable-reading-scale') !== originalScale)

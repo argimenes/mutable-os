@@ -151,6 +151,10 @@
   <relation subject="concept:CabinetKnowledgeAuthority" predicate="uses" object="concept:ContinuousCabinetActivation" />
   <relation subject="concept:CabinetKnowledgeAuthority" predicate="uses" object="concept:KnowledgeRecordWrite" />
   <relation subject="concept:CabinetKnowledgeAuthority" predicate="uses" object="concept:ObserveKnowledgeCommit" />
+  <relation subject="concept:LocalIdentityAuthority" predicate="owns" object="concept:ActorIdentity" />
+  <relation subject="concept:LocalIdentityAuthority" predicate="owns" object="concept:UserProfile" />
+  <relation subject="concept:LocalIdentityAuthority" predicate="owns" object="concept:ParticipationSession" />
+  <relation subject="concept:CabinetKnowledgeAuthority" predicate="uses" object="concept:ParticipationSession" />
   <coverage status="partial">
     <unrepresented target="concept:GrantVerifier" role="provider" locator="chrysalis-i/desktop/host.mts:86">Host authentication is traced by Astra but has no inline site in this bounded slice.</unrepresented>
     <unrepresented target="concept:HostAbandonment" role="trusted approval and retirement" locator="chrysalis-i/desktop/host.mts:439">Not all host close paths annotated; preserve the admitted host authority.</unrepresented>

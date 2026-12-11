@@ -7,6 +7,10 @@ import hashlib
 import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
+import sys
+
+sys.dont_write_bytecode = True
+from generate_pilot import generate
 
 ROOT = Path(__file__).resolve().parent
 MODEL = ROOT.parent
@@ -38,6 +42,9 @@ def unique(elements, label):
 vocab = load('vocabulary')
 concepts = unique(load('entities'), 'concept')
 assertions = unique(load('assertions'), 'assertion')
+scenarios = unique(load('scenarios'), 'scenario')
+for drift in generate(check_only=True):
+    check(False, 'Generated register drift: ' + drift)
 evidence = unique(load('evidence'), 'evidence')
 relationships = load('relationships')
 locations = load('locations')
@@ -67,7 +74,7 @@ for f in locations.findall('file'):
         seen['anchor:' + key] = lineno
     check(seen == manifest, f'Locator drift: {path}')
 
-spaces = {'concept': concepts, 'anchor': anchors, 'assertion': assertions, 'evidence': evidence}
+spaces = {'concept': concepts, 'anchor': anchors, 'assertion': assertions, 'scenario': scenarios, 'evidence': evidence}
 refs_checked = 0
 
 
@@ -108,6 +115,12 @@ for id, a in assertions.items():
     for b in a.findall('before'):
         refs(b.get('first'), ['anchor'], id + '/before')
         refs(b.get('second'), ['anchor'], id + '/before')
+for id, scenario in scenarios.items():
+    refs(scenario.get('exercises'), ['assertion'], id + '/exercises')
+    check(scenario.get('boundary') in vocab.find('scenarioSemantics').get('boundaries').split(), f'Invalid scenario boundary: {id}')
+    check(bool(scenario.get('origin')), f'Missing scenario origin: {id}')
+    for tag in ('given', 'when', 'ensures'):
+        check(bool((scenario.findtext(tag) or '').strip()), f'Missing {tag}: {id}')
 seen_edges = set()
 for edge in relationships.findall('relation'):
     triple = tuple(edge.get(k) for k in ('subject', 'predicate', 'object'))
@@ -130,8 +143,8 @@ for id, e in evidence.items():
         check(bool(e.findtext(tag)), f'Missing evidence {tag}: {id}')
     for tag in ('supports', 'contradicts', 'addresses'):
         for link in e.findall(tag):
-            refs(link.get('ref'), ['assertion'], id + '/' + tag)
-print(f'{len(concepts)} concepts, {len(assertions)} assertions, {len(anchors)} anchors, '
+            refs(link.get('ref'), ['assertion'] if tag == 'addresses' else ['assertion', 'scenario'], id + '/' + tag)
+print(f'{len(concepts)} concepts, {len(assertions)} assertions, {len(anchors)} anchors, {len(scenarios)} scenarios, '
       f'{len(seen_edges)} canonical edges, {len(evidence)} evidence records; {refs_checked} references checked.')
 if errors:
     for error in errors:

@@ -27,6 +27,8 @@ A substantive change is ready when a reviewer can trace:
 
 Run `python3 metamorphosis/semantica/validate_pilot.py` from the repository root after changing the model or an anchored source. The validator checks the declared inventory, typed references, edges, locators and fingerprints. Runtime obligations need their own witnesses. [Vocabulary](../semantica/vocabulary.xml) · [Validator](../semantica/validate_pilot.py)
 
+For adopted 0.3 revisions, use an identified scenario where a distinct authority, identity, lifetime, coherence or persistence condition needs its own outcome and witness. Keep provenance in the adopted revision, regenerate the registers, and compare the committed baseline with the candidate. Treat the compatibility inventory as the maintained source of older unmigrated assertions. [Scenario and generator guide](../semantica/README_V03.md)
+
 ## Language independence and research scope
 
 | Layer | What belongs here | Example |

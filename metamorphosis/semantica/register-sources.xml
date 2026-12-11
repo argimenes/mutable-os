@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Scenario: ../ontology/glossary.md#term-architectural-scenario. -->
+<registerSources version="0.3" baseline="f78e4e84fe246f5262562087985384c2f5452db3">
+  <legacy path="assertions-legacy.xml" />
+  <adopt path="revisions/persistence-iia.xml" />
+  <adopt path="revisions/identification-i.xml" />
+  <siteScope path="metamorphosis/chrysalis-i" />
+  <siteScope path="src/knowledge-sqlite" />
+</registerSources>
