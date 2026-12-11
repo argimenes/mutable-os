@@ -167,10 +167,10 @@
     <locator ref="anchor:knowledge.install-record" annotationLine="86" followingLine="87" />
     <locator ref="anchor:knowledge.publish-commit" annotationLine="88" followingLine="89" />
   </file>
-  <file path="chrysalis-i/mutable/ler.mjs" realisationBlob="8378d9e8d9acf4ca1e4dd342e8cd879d62e0bf43" executableSourceSha256="427dbf110da3f85097a22416ca0cbe0e417dcc493725b4859b6b7b73d831b0dc">
+  <file path="chrysalis-i/mutable/ler.mjs" realisationBlob="e67c7851987706962293505576cb4236e133fb6b" executableSourceSha256="74305427ac6a7d3057500795d4175a87d07cd944938ede9eaef224289e994e51">
     <locator ref="anchor:ler.resolve-local-membership" annotationLine="90" followingLine="91" />
-    <locator ref="anchor:ler.apply-reference-diagnostics" annotationLine="254" followingLine="255" />
-    <locator ref="anchor:ler.observe-entity" annotationLine="365" followingLine="366" />
+    <locator ref="anchor:ler.apply-reference-diagnostics" annotationLine="256" followingLine="257" />
+    <locator ref="anchor:ler.observe-entity" annotationLine="367" followingLine="368" />
   </file>
   <file path="chrysalis-i/mutable/persistent-knowledge.mjs" realisationBlob="4b853643cbbba445f054d9b4038d8041b99f6eb5" executableSourceSha256="c19d15b1fe3f1c978a86e26f83d128689f2dcb95b52fff66dbfa833b4809948f">
     <locator ref="anchor:knowledge.admit-ordered-commit-notice" annotationLine="25" followingLine="26" />

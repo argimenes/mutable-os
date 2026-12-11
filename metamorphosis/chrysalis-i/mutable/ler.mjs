@@ -236,7 +236,9 @@ export function mountLER(panel, view, knowledge, signal, options = {}) {
     // while a Block subscription is active, so membership retains its observer.
     row.blocks = new Map();
     group.append(heading, row.diagnostic, row.detail);
-    const emphasise = () => { if (!signal.aborted) view.emphasise(owner, row.properties.keys()); };
+    // Send data for this row only. The Map iterator is a live handle to the
+    // LER presentation, whereas the borrowed editor port needs only property IDs.
+    const emphasise = () => { if (!signal.aborted) view.emphasise(owner, [...row.properties.keys()]); };
     const clear = () => { if (!signal.aborted) view.emphasise(owner); };
     group.onpointerenter = emphasise;
     group.onpointerleave = clear;
