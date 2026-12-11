@@ -257,8 +257,9 @@
   <file path="chrysalis-i/mutable/semantic-authoring.mjs" realisationBlob="09c6867e4c6e58646c7bd5db4d1a825df8966f8d" executableSourceSha256="37879001b9b8d9f40d042ce0f7c49a829b61b2b34d8dcc89ec3ffeb29a945728">
     <locator ref="anchor:instruments.commit-confirmed-selection" annotationLine="38" followingLine="39" />
   </file>
-  <file path="chrysalis-i/mutable/shared-knowledge-reads.mjs" realisationBlob="d5ce64e70fdd71c5f6f5d7b0831a750bd453df42" executableSourceSha256="51e7b15ab43493bb6763131377e1522048aa0f34eee2a58efba6a2eca1c5237a">
-    <locator ref="anchor:service.share-overlapping-entity-identities" annotationLine="103" followingLine="104" />
+  <file path="chrysalis-i/mutable/shared-knowledge-reads.mjs" realisationBlob="27ba70a7ecb69035e5a4a95e7f19c3455505136b" executableSourceSha256="25be3b8c2fee75e95dd5e02e622b7c0be43bea54817d07d041e5d316cf550a1c">
+    <locator ref="anchor:service.share-overlapping-entity-identities" annotationLine="115" followingLine="116" />
+    <locator ref="anchor:service.guard-compound-reference-result" annotationLine="121" followingLine="122" />
   </file>
   <file path="chrysalis-i/mutable/transport.mjs" baselineBlob="a8ad3c2731571967ae6f9c7cdc1ac6cc7c1abe65" realisationBlob="711c6b6709a946412c4c1d832f7269c84f25c443" executableSourceSha256="cbcd7e524bbb8c23e12dc15ac9dfb407283fa95fda83dfa4ebdc39970f40ef58">
     <locator ref="anchor:transport.send-cancellable-knowledge-read" annotationLine="57" followingLine="58" />

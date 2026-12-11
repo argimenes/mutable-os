@@ -6,6 +6,9 @@
 export function createSharedKnowledgeReads(lifetime) {
   // Entries exist only while a worker can serve another eligible request.
   const pending = new Map();
+  // A compound result can retain one settled identity while its peers are
+  // still pending. These registrations cover that assembly interval.
+  const assemblies = new Set();
 
   /** Remove one worker from eligibility and cancel delivery to its active readers. */
   function retire(key, worker, reason) {
@@ -49,15 +52,24 @@ export function createSharedKnowledgeReads(lifetime) {
     });
   }
 
+  /** Keep a compound reader eligible until its entire result can be delivered. */
+  function guardAssembly(descriptor, retire) {
+    const assembly = { descriptor, retire };
+    assemblies.add(assembly);
+    return () => assemblies.delete(assembly);
+  }
+
   /** Abandon affected work on the authoritative, ordered commit notice. A new
    * request may start immediately, even while the old server request winds down. */
   function invalidate(matches, reason) {
     for (const [key, worker] of pending)
       if (matches(worker.descriptor)) retire(key, worker, reason);
+    for (const assembly of assemblies)
+      if (matches(assembly.descriptor)) assembly.retire(reason);
   }
 
   lifetime.addEventListener('abort', () => invalidate(() => true, lifetime.reason), { once: true });
-  return { read, invalidate };
+  return { read, invalidate, guardAssembly };
 }
 
 /** Share local Entity reference records by identity inside one eligible role
@@ -104,6 +116,10 @@ export function createSharedEntityReferences(shared, cohort, batchLimit) {
   return async function joinReferenceRead(ids, scope, retrieve) {
     const request = new AbortController();
     const interest = AbortSignal.any([scope, request.signal]);
+    interest.throwIfAborted();
+    const descriptor = { root: cohort.root, family: 'entities', ids: new Set(ids.map(id => id.toLowerCase())) };
+    /* <site id="service.guard-compound-reference-result" contributes="assertion:GatewayKnowledgeCacheCoherence"/> */
+    const releaseAssembly = shared.guardAssembly(descriptor, reason => request.abort(reason));
     try {
       const records = await Promise.all(ids.map(id => {
         const descriptor = { root: cohort.root, family: 'entities', ids: new Set([id.toLowerCase()]) };
@@ -113,8 +129,10 @@ export function createSharedEntityReferences(shared, cohort, batchLimit) {
           readyToRead.push({ id, signal, retrieve, resolve, reject });
         }));
       }));
+      interest.throwIfAborted();
       return new Map(ids.map((id, index) => [id, records[index]]));
     } finally {
+      releaseAssembly();
       request.abort();
     }
   };

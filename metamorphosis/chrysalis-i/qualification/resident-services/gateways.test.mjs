@@ -149,6 +149,30 @@ test('overlapping qualified Entity requests share eligible identities in bounded
   await host.shutdown();
 });
 
+test('a commit invalidates an already resolved identity in an undelivered compound result', async () => {
+  const host = createApplicationHost();
+  const graph = createGraphFixture(host);
+  const createConsumer = registerConsumer(host);
+  await host.startServices();
+  const a = (await createConsumer()).service(graphRead);
+  const b = (await createConsumer()).service(graphRead);
+  const id = '00000000-0000-4000-8000-000000000001';
+  const other = '00000000-0000-4000-8000-000000000002';
+  const single = a.resolveReferences([id]);
+  await nextTurn();
+  const combined = b.resolveReferences([id, other]);
+  await nextTurn();
+  assert.deepEqual(graph.pending.map(read => read.body.ids), [[id],[other]]);
+  graph.pending[0].finish('old revision');
+  assert.equal((await single)[0].record.name, 'old revision');
+  await nextTurn();
+  graph.publish({ kind: 'entities', id, sequence: 1 });
+  await assert.rejects(combined, { code: 'changed' });
+  assert.equal(graph.pending[1].signal.aborted, true);
+  graph.pending[1].finish('late peer');
+  await host.shutdown();
+});
+
 test('commits invalidate matching work and reactivation never joins an older scope', async () => {
   const host = createApplicationHost();
   const graph = createGraphFixture(host);
