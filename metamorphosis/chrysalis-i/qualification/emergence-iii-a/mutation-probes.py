@@ -65,9 +65,14 @@ PROBES = [
           "dependencies.values()].map(provider => provider.life.signal)",
           "Service.RequiredDependencyRetirement"),
     Probe("Drop a required authority grant from the dependent generation", "desktop/host.mts",
-          "service.signal = AbortSignal.any([service.signal, ...service.requiredGrants]);",
+          "service.signal = AbortSignal.any([service.signal, ...requiredGrants]);",
           "service.signal = AbortSignal.any([service.signal]);",
           "withdrawing a composed required grant blocks dependent exports while the provider stays ready"),
+
+    Probe("Publish a dependent whose required grant has not been enrolled", "desktop/host.mts",
+          "if (serviceFactoryRequiresGrant(factory) && !service.requiredGrants.has(dependency))",
+          "if (false && serviceFactoryRequiresGrant(factory) && !service.requiredGrants.has(dependency))",
+          "a grant-backed requirement must be acquired before its dependant publishes"),
 
 ]
 

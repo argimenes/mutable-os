@@ -12,6 +12,7 @@ import { createActivation } from './activation.mts';
 import { createCommandRouter } from './command-routing.mts';
 import { createPublications } from './publications.mts';
 import { startServiceBoot } from './service-boot.mts';
+import { serviceFactoryRequiresGrant } from './capabilities.mts';
 export { defineCapability, defineScopedCapability, defineServiceCapability } from './capabilities.mts';
 import type {
   ApplicationContext,
@@ -63,8 +64,8 @@ export function createApplicationHost(options: HostOptions = {}) {
     service?: {
       /** Required provider generations pinned at admission, by capability key. */
       dependencies: ReadonlyMap<string, Resident>;
-      /** Authority grants enrolled by required acquisitions during startup. */
-      requiredGrants: Set<AbortSignal>;
+      /** Authority grants enrolled during startup, grouped by required capability. */
+      requiredGrants: Map<string, Set<AbortSignal>>;
       /** Expires at retirement, required provider loss or enrolled grant withdrawal. */
       signal: AbortSignal;
       /** Validated factory snapshot installed only after successful startup. */
@@ -301,7 +302,7 @@ export function createApplicationHost(options: HostOptions = {}) {
       /* <site id="service.pin-required-generations" contributes="assertion:ResidentServiceRegistration assertion:ResidentServiceConsumerIndependence"/> */
       service = {
         dependencies,
-        requiredGrants: new Set(),
+        requiredGrants: new Map(),
         signal: AbortSignal.any([life.signal, ...[...dependencies.values()].map(provider => provider.service!.signal)]),
       };
     }
@@ -447,9 +448,11 @@ export function createApplicationHost(options: HostOptions = {}) {
         if (!provider?.factories?.has(name) || provider.signal.aborted) return;
         const signal = AbortSignal.any([row.life.signal, provider.signal, ...(lifetime ? [lifetime] : [])]);
         const pinRequiredGrant = required && service ? (grant: AbortSignal) => {
-          if (service.factories && !service.requiredGrants.has(grant))
+          const enrolled = service.requiredGrants.get(name);
+          if (service.factories && !enrolled?.has(grant))
             throw Error('A required Service grant must be enrolled during startup: ' + name);
-          service.requiredGrants.add(grant);
+          if (enrolled) enrolled.add(grant);
+          else service.requiredGrants.set(name, new Set([grant]));
         } : undefined;
         const acquired = provider.factories.get(name)!({ grant: row.grant, signal, pinRequiredGrant });
         signal.throwIfAborted();
@@ -488,9 +491,14 @@ export function createApplicationHost(options: HostOptions = {}) {
       if (takeFocus && ticket === activation.intent()) focus(id);
       if (row.life.signal.aborted) throw Error('Application startup cancelled');
       if (service) {
-        if (service.requiredGrants.size)
-          service.signal = AbortSignal.any([service.signal, ...service.requiredGrants]);
+        const requiredGrants = [...service.requiredGrants.values()].flatMap(grants => [...grants]);
+        if (requiredGrants.length) service.signal = AbortSignal.any([service.signal, ...requiredGrants]);
         if (service.signal.aborted) throw Error('Required Service retired during startup');
+        for (const [dependency, provider] of service.dependencies) {
+          const factory = provider.service!.factories!.get(dependency)!;
+          if (serviceFactoryRequiresGrant(factory) && !service.requiredGrants.has(dependency))
+            throw Error('Acquire required Service grant during startup: ' + dependency);
+        }
         /* <site id="service.publish-ready-generation" contributes="assertion:ResidentServiceRegistration"/> */
         service.factories = factories;
       }

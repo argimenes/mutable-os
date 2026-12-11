@@ -202,7 +202,8 @@ export interface ApplicationDefinition {
     /** Capability keys supplied by a ready generation. Empty for a participant
      * that needs runtime residence without offering a port. */
     provides: readonly string[];
-    /** Required capabilities pin ready generations through provider retirement. */
+    /** Required capabilities pin ready generations. When a checked required
+     * port requires an authority grant, acquire it during startup. */
     requires?: readonly string[];
     /** Optional capabilities can be absent throughout the generation. */
     optional?: readonly string[];

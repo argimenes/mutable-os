@@ -393,6 +393,15 @@ interface ServiceCapabilityEligibility {
   readonly authorize: (grant: ApplicationGrant) => AbortSignal | undefined;
 }
 
+/** Factories which must admit an authority grant before they can serve a
+ * required dependency. Weak keys keep metadata at the factory's lifetime. */
+const grantBackedServiceFactories = new WeakSet<ServiceCapabilityFactory>();
+
+/** Tell startup admission whether this factory requires a grant acquisition. */
+export function serviceFactoryRequiresGrant(factory: ServiceCapabilityFactory) {
+  return grantBackedServiceFactories.has(factory);
+}
+
 /** Declare typed resident operations using the same guarded boundary as a
  * contextual port. Composition chooses the provider. Its authority can require
  * a separate grant whose retirement expires delivery independently of the App. */
@@ -408,7 +417,7 @@ export function defineServiceCapability<T>(key: string, accepts: (value: unknown
       eligibility?: ServiceCapabilityEligibility,
     ): readonly [string, ServiceCapabilityFactory] {
       const authorize = eligibility?.authorize;
-      return [key, borrow => {
+      const factory: ServiceCapabilityFactory = borrow => {
         const signal = admitWhileEligible(borrow.signal, () => {
           if (!authorize) return borrow.signal;
           const grant = authorize(borrow.grant);
@@ -420,7 +429,9 @@ export function defineServiceCapability<T>(key: string, accepts: (value: unknown
           return AbortSignal.any([borrow.signal, grant]);
         });
         return openScopedPort(key, accepts, signal, commit => open({ grant: borrow.grant, signal }, commit));
-      }];
+      };
+      if (authorize) grantBackedServiceFactories.add(factory);
+      return [key, factory];
     },
   });
 }

@@ -450,3 +450,35 @@ test('withdrawing a composed required grant blocks dependent exports while the p
   assert.equal(reading.read(consumer).read(), 'licensed');
   await host.shutdown();
 });
+
+test('a grant-backed requirement must be acquired before its dependant publishes', async () => {
+  const reading = contract();
+  const reports = [];
+  const host = desktop.createApplicationHost({ report: error => reports.push(error.message) });
+  const grant = new AbortController();
+  host.register({ key: 'grant-port', title: 'Grant port', resident: { provides: [reading.key] },
+    start: () => ({ services: new Map([reading.provide(() => ({
+      read: () => 'admitted', observe() {},
+    }), { authorize: () => grant.signal })]) }),
+  });
+  const withdraw = host.register({ key: 'unprepared', title: 'Unprepared',
+    resident: { provides: ['uses-grant'], requires: [reading.key] }, start(ctx) {
+      return { services: new Map([['uses-grant', () => () => reading.read(ctx).read()]]) };
+    },
+  });
+  await host.startServices();
+  const consumer = await registerConsumer(host)();
+  assert.equal(host.serviceStatus(reading.key), 'ready');
+  assert.equal(consumer.service('uses-grant'), undefined);
+  assert.deepEqual(reports, ['Acquire required Service grant during startup: ' + reading.key]);
+  await withdraw();
+  host.register({ key: 'prepared', title: 'Prepared',
+    resident: { provides: ['uses-grant'], requires: [reading.key] }, start(ctx) {
+      const port = reading.read(ctx);
+      return { services: new Map([['uses-grant', () => () => port.read()]]) };
+    },
+  });
+  await host.startServices();
+  assert.equal(consumer.service('uses-grant')(), 'admitted');
+  await host.shutdown();
+});
