@@ -27,7 +27,7 @@ import { parseMediaJson, mediaServices, requireMediaProviders } from '../media/c
 const execute = promisify(execFile);
 const systemKeys = new Set(['workspace.json', 'desktop.json']);
 /** Hold only selected paths and pinned file adapters. No editable Document exists here. */
-export function createDesktopFileService(choices = []) {
+export function createDesktopFileService(choices = [], publishKnowledge = () => {}) {
   const { registry } = mediaServices();
   const grants = new Map(),
     roots = new Map(),
@@ -57,7 +57,65 @@ export function createDesktopFileService(choices = []) {
     const result = await execute('/usr/bin/osascript', ['-e', script]);
     return addChoice(kind, result.stdout.trimEnd());
   }
-  async function dispatchFileRequest(body) {
+  /** Retire the activation before closing its database. In-flight requests
+   * recheck membership after I/O and at the ledger's commitment boundary. */
+  function releaseRoot(id) {
+    const root = roots.get(id);
+    roots.delete(id);
+    root?.knowledge?.close();
+    return !!root;
+  }
+  /** Dispatch the limited Knowledge protocol. Each ticket is tied to an
+   * authenticated Desktop Application grant by the composition's SDK adapter. */
+  /* <site id="persistence.knowledge-grants" contributes="assertion:CabinetKnowledgeActivation assertion:PersistentKnowledgeObservation"/> */
+  async function dispatchKnowledgeRequest(root, { op, root: id, ticket, ids, query, change, role }, checkSession) {
+    const eligible = () => {
+      checkSession();
+      if (roots.get(id) !== root || (op !== 'knowledge-acquire' && !root.knowledgeTickets.has(ticket)))
+        throw Object.assign(Error('Cabinet Knowledge capability retired'), { code: 'unavailable' });
+      root.folder.verifyRootAtCommit();
+    };
+    if (op === 'knowledge-release') return root.knowledgeTickets.delete(ticket);
+    if (op === 'knowledge-acquire') {
+      if (role !== 'writer' && role !== 'reader') throw Error('Choose a Knowledge capability role');
+      const { openCabinetKnowledge } = await import('../host/cabinet-knowledge.mjs');
+      eligible();
+      if (!root.knowledge) {
+        root.knowledge = openCabinetKnowledge(root.folder.root);
+        recoverKnowledgeAudit(root.knowledge);
+      }
+      const freshTicket = randomUUID();
+      root.knowledgeTickets.set(freshTicket, role);
+      return { ticket: freshTicket, cabinet: root.knowledge.cabinet };
+    }
+    eligible();
+    if (op === 'knowledge-resolve') return root.knowledge.resolve(ids);
+    if (op === 'knowledge-search') return root.knowledge.search(query);
+    if (op !== 'knowledge-write') throw Error('Unknown Knowledge operation');
+
+    if (root.knowledgeTickets.get(ticket) !== 'writer') throw Error('Knowledge writer capability required');
+    let result;
+    try {
+      result = root.knowledge.write(change, eligible);
+    } catch (error) {
+      if (/^SQLITE_(IOERR|FULL|CORRUPT|CANTOPEN)/.test(error.code ?? ''))
+        throw Object.assign(Error('Knowledge commitment could not be confirmed', { cause: error }), { code: 'uncertain' });
+      throw error;
+    }
+    if (result.committed) {
+      // Failure to deliver a notice cannot change the durable receipt.
+      try { publishKnowledge({ root: id, kind: 'entities', id: result.record.id }); }
+      catch (error) { console.error('Knowledge notification delivery failed', error); }
+    }
+    recoverKnowledgeAudit(root.knowledge);
+    return result.record;
+  }
+  /** Drain one bounded outbox batch. Pending receipts survive audit outage. */
+  function recoverKnowledgeAudit(store) {
+    try { store.deliverAudit(); }
+    catch (error) { console.error('Knowledge audit delivery deferred:', error.message); }
+  }
+  async function dispatchFileRequest(body, checkSession = () => {}) {
     const { op, choice, key, bytes, expected } = body;
     if (op === 'choices') return list();
     if (op === 'pick') return chooseNative(body.kind);
@@ -83,7 +141,8 @@ export function createDesktopFileService(choices = []) {
       const id = randomUUID();
       const disk = await localFolder(folder.root, (_, k) => folder.resolve(k, true));
       const system = await localFolder(folder.marker, () => folder.verifyRoot());
-      roots.set(id, { folder, disk, system });
+      checkSession();
+      roots.set(id, { folder, disk, system, knowledgeTickets: new Map() });
       let restoreChoice = choice;
       if (g.kind !== 'cabinet' || dir !== g.location) restoreChoice = addChoice('cabinet', dir);
       return { id, name: path.basename(dir), choice: restoreChoice };
@@ -104,11 +163,12 @@ export function createDesktopFileService(choices = []) {
       sources.delete(body.source);
       return true;
     }
-    if (op === 'release-root') return roots.delete(body.root);
+    if (op === 'release-root') return releaseRoot(body.root);
     const root = roots.get(body.root);
-    if (!root) throw Error('Choose a Cabinet');
+    if (!root) throw Object.assign(Error('Choose an active Cabinet'), { code: 'unavailable' });
     const { folder, disk, system } = root;
     await folder.verifyRoot();
+    if (op.startsWith('knowledge-')) return dispatchKnowledgeRequest(root, body, checkSession);
     if (op === 'list') return folder.enumerate(key ?? '');
     if (op === 'reveal') {
       if (process.platform !== 'darwin') throw Error('Reveal requires Finder on this host');
@@ -172,9 +232,16 @@ export function createDesktopFileService(choices = []) {
     ).then(() => true);
   }
   return Object.assign(dispatchFileRequest, {
+    retireKnowledge() {
+      for (const root of roots.values()) {
+        root.knowledgeTickets.clear();
+        root.knowledge?.close();
+        root.knowledge = undefined;
+      }
+    },
     releaseSession() {
       sources.clear();
-      roots.clear();
+      for (const id of roots.keys()) releaseRoot(id);
     },
   });
 }

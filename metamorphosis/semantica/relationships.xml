@@ -147,6 +147,9 @@
   <relation subject="concept:OccurrencePresentation" predicate="uses" object="concept:StylesheetEnvironment" />
   <relation subject="concept:ScholarlyDateAnnotation" predicate="uses" object="concept:ScholarlyConventionBinding" />
   <relation subject="concept:ContributionProvenance" predicate="uses" object="concept:ActorIdentity" />
+  <relation subject="concept:CabinetKnowledgeAuthority" predicate="uses" object="concept:CabinetActivation" />
+  <relation subject="concept:CabinetKnowledgeAuthority" predicate="uses" object="concept:KnowledgeRecordWrite" />
+  <relation subject="concept:CabinetKnowledgeAuthority" predicate="uses" object="concept:ObserveKnowledgeCommit" />
   <coverage status="partial">
     <unrepresented target="concept:GrantVerifier" role="provider" locator="chrysalis-i/desktop/host.mts:86">Host authentication is traced by Astra but has no inline site in this bounded slice.</unrepresented>
     <unrepresented target="concept:HostAbandonment" role="trusted approval and retirement" locator="chrysalis-i/desktop/host.mts:439">Not all host close paths annotated; preserve the admitted host authority.</unrepresented>

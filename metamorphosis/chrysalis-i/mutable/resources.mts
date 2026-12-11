@@ -283,7 +283,7 @@ export function createResourceService(
       call(op: 'choices' | 'pick' | 'reveal', body?: Record<string, unknown>) {
         if (op !== 'choices' && op !== 'pick' && op !== 'reveal')
           throw Error('Cabinet operation requires administrative authority');
-        return transport.call(op, op === 'reveal' ? { root: cabinets.root().id } : body);
+        return transport.call(op, op === 'reveal' ? { root: cabinets.root().id } : op === 'pick' ? { kind: body?.kind } : undefined);
       },
     }) as ParticipantResources['transport'],
   });

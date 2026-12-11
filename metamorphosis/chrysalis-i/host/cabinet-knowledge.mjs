@@ -1,0 +1,153 @@
+/** Local server authority for canonical Knowledge in one selected Cabinet.
+ * SQLite owns record, revision, receipt and audit. The host owns directory
+ * qualification and releases both identity and writer leases on retirement.
+ *
+ * Glossary
+ * [Cabinet](../../ontology/glossary.md#concept-cabinet) — local directory owning these stores.
+ * [Commit](../../ontology/glossary.md#term-commit) — durable installation of record and receipt.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { randomUUID } from 'node:crypto';
+import { openCabinetFoundation } from '../../../src/knowledge-sqlite/foundation.mjs';
+import { regularFile } from '../../../src/knowledge-sqlite/paths.mjs';
+import { lockCabinetIdentity, lockVaultEstablishment, inspectVaultScope } from '../../../src/knowledge-sqlite/vault-scope.mjs';
+import { compileEntityQuery } from '../../../src/knowledge-sqlite/cardex-query.mjs';
+import { guid } from '../../../src/knowledge-sqlite/canonical-ledger.mjs';
+
+function authorityError(code, message, cause) {
+  return Object.assign(Error(message, { cause }), { code });
+}
+
+/** Turn an old Entity into a detached SDK value. Keep its original ID. The
+ * Cabinet GUID qualifies that ID. Rich fields are read-only in this plain editor. */
+function recordFromEntity(row, cabinet) {
+  return {
+    id: row.id, cabinet, name: row.name, type: row.typename ?? undefined,
+    description: row.description ?? undefined, deleted: !!row.deletedUtc,
+    aliases: row.aliases?.map(alias => alias.name),
+    revision: row.revision, nameProtected: !!row.nameProtected,
+    descriptionProtected: !!row.descriptionProtected,
+  };
+}
+
+/** Establish or resume one Cabinet service. The marker remembers durable
+ * identity independently of the database files. A marker without its current
+ * database requires recovery, including after an interrupted establishment. */
+/* <site id="persistence.open-cabinet-knowledge" implements="concept:CabinetKnowledgeAuthority" contributes="assertion:CabinetStorageAdmission assertion:DurableKnowledgeIdentity"/> */
+export function openCabinetKnowledge(root) {
+  let unlockEstablishment, foundation, unlockIdentity;
+  try {
+    unlockEstablishment = lockVaultEstablishment();
+    const { home } = inspectVaultScope(root, { allowUninitialisedCabinet: true });
+    const marker = path.join(home, 'knowledge-id');
+    const current = path.join(home, 'mutable.db');
+    const marked = regularFile(marker, true);
+    const hasCurrent = regularFile(current, true);
+    const id = marked ? guid(fs.readFileSync(marker, 'utf8').trim()) : hasCurrent ? undefined : randomUUID();
+    if (marked && !hasCurrent) throw Error('Established Cabinet Knowledge database is missing; restore it explicitly');
+
+    /** Publish identity before initialisation or upgrade. Exclusive creation
+     * leaves a partial marker diagnosable after interruption. */
+    function bindIdentity(identity) {
+      unlockIdentity ??= lockCabinetIdentity(identity);
+      if (marked || fs.existsSync(marker)) return;
+      const file = fs.openSync(marker, 'wx', 0o600);
+      try {
+        fs.writeFileSync(file, identity + '\n');
+        fs.fsyncSync(file);
+      } finally { fs.closeSync(file); }
+      const directory = fs.openSync(home, 'r');
+      try { fs.fsyncSync(directory); } finally { fs.closeSync(directory); }
+    }
+
+    foundation = openCabinetFoundation(root, {
+      id,
+      establish() {
+        // Sidecars or an orphan audit indicate an existing store, even when
+        // the current database and its establishment marker are missing.
+        for (const file of ['audit.db', 'mutable.db-wal', 'mutable.db-shm', 'mutable.db-journal',
+          'audit.db-wal', 'audit.db-shm', 'audit.db-journal']) {
+          if (regularFile(path.join(home, file), true)) throw Error('Incomplete Knowledge store; restore it explicitly');
+        }
+        bindIdentity(id);
+      },
+      accept: bindIdentity,
+    });
+    const cabinet = foundation.vaultGuid;
+    const currentNode = fs.lstatSync(current);
+    const asRecord = row => recordFromEntity(row, cabinet);
+
+    /** Confirm we still own the installed current-store file immediately before
+     * SQLite's synchronous commit. The server also checks grant and activation. */
+    function verifyCurrentStore() {
+      const now = fs.lstatSync(current);
+      if (!now.isFile() || now.dev !== currentNode.dev || now.ino !== currentNode.ino)
+        throw authorityError('unavailable', 'Cabinet Knowledge database changed; reopen it');
+    }
+    return {
+      cabinet,
+      resolve(ids) {
+        verifyCurrentStore();
+        return foundation.entities({ op: 'resolve', ids }).entities.map(asRecord);
+      },
+      /** Return at most 100 literal matches per page. SQL only projects Entity
+       * summaries. It never consults passages, FTS, mention or relationship indexes. */
+      search({ term = '', limit = 30, offset = 0, sort = 'name', deleted = false } = {}) {
+        verifyCurrentStore();
+        const order = { name: 'e.nameKey', id: 'e.guid', type: 'e.typename' };
+        if (!Object.hasOwn(order, sort) || !Number.isInteger(limit) || limit < 1 || limit > 100 ||
+          !Number.isInteger(offset) || offset < 0 || offset > 1000000 || typeof deleted !== 'boolean')
+          throw Error('Invalid Knowledge page');
+        const { where, args } = compileEntityQuery({ query: term, status: deleted ? 'deleted' : 'active' }, { omitText: true });
+        const match = compileEntityQuery({ query: term, status: 'all' });
+        const pattern = '%' + term.normalize('NFKC').toLowerCase().replace(/[\\%_]/g, '\\$&') + '%';
+        const filter = term ? where + " AND (" + match.where +
+          " OR lower(e.typename) LIKE ? ESCAPE '\\' OR lower(e.guid) LIKE ? ESCAPE '\\')" : where;
+        if (term) args.push(...match.args, pattern, pattern);
+        return foundation.readKnowledge(db => db.transaction(() => ({
+          total: db.prepare('SELECT count(*) AS n FROM Entity e WHERE ' + filter).get(...args).n,
+          rows: db.prepare('SELECT guid AS id,name,typename,revision,deletedUtc FROM Entity e WHERE ' +
+            filter + ' ORDER BY ' + order[sort] + ',e.guid LIMIT ? OFFSET ?').all(...args, limit, offset).map(asRecord),
+        }))());
+      },
+      /** Admit the opted-in plain fields through canonicalEntities. The ledger
+       * checks activation in the transaction and commits the receipt with the
+       * record. A retry consults that receipt even after an intervening edit. */
+      /* <site id="persistence.commit-entity" contributes="assertion:PersistentKnowledgeCommit assertion:PersistentKnowledgeAuthority"/> */
+      write({ id, operationId, expected, fields }, eligible = () => {}) {
+        guid(operationId);
+        if (expected !== null && (!Number.isSafeInteger(expected) || expected < 0))
+          throw Error('Expected Entity revision required');
+        if (!fields || typeof fields !== 'object' || !Object.keys(fields).length ||
+          Object.keys(fields).some(key => !['name', 'type', 'description'].includes(key) || typeof fields[key] !== 'string'))
+          throw Error('Supply editable Entity fields');
+        const request = {
+          op: expected === null ? 'create' : 'update', id, operationId, expected, actorGuid: null,
+          name: fields.name, typename: fields.type, description: fields.description,
+        };
+        const check = () => { eligible(); verifyCurrentStore(); };
+        check();
+        const prior = foundation.operationOutcome(operationId);
+        if (prior.status === 'unavailable')
+          throw authorityError('uncertain', prior.diagnostics.join(' · '));
+        if (prior.status !== 'committed' && expected !== null) {
+          const { entity } = foundation.entities({ op: 'get', id });
+          if (entity?.deletedUtc) throw Error('Deleted Entity cannot be edited');
+          if ((entity?.nameProtected && fields.name !== undefined && fields.name !== entity.name) ||
+              (entity?.descriptionProtected && fields.description !== undefined && fields.description !== entity.description))
+            throw Error('This Entity field has rich content and requires its original editor');
+        }
+        const result = foundation.entities(request, check);
+        return { record: asRecord(result.entity), committed: prior.status !== 'committed' && result.outcome !== 'already-equivalent' };
+      },
+      deliverAudit(afterAuditCommit) { verifyCurrentStore(); return foundation.deliverAudit({}, verifyCurrentStore, afterAuditCommit); },
+      backup(destination) { return foundation.backup(destination); },
+      close() { try { foundation.close(); } finally { unlockIdentity?.(); } },
+    };
+  } catch (error) {
+    foundation?.close();
+    unlockIdentity?.();
+    throw authorityError('unavailable', error.message, error);
+  } finally { unlockEstablishment?.(); }
+}

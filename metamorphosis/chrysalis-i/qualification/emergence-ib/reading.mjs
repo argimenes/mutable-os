@@ -1,11 +1,14 @@
 /** Exercise the ordinary Desktop under Chrome. Record screen pixels, animation
  * progression and native range reads on real scholarly media. A disposable
- * demonstration Document exercises temporary knowledge across application boundaries.
+ * demonstration Document exercises Cabinet Knowledge across application boundaries.
  * Glossary
  * [Occurrence](../../../ontology/glossary.md#term-occurrence) — one reading pane with its own mounted geometry.
  * [Segment](../../../ontology/glossary.md#term-segment) — one identified extent of a Property.
  */
 import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
+import { openCabinetKnowledge } from '../../host/cabinet-knowledge.mjs';
+import names from '../../mutable/knowledge-fixture.json' with { type: 'json' };
 import * as fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
@@ -23,6 +26,13 @@ const { chromium } = createRequire(path.join(pkg, '../../atlas-viewer/package.js
 );
 const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'reading-'));
 await fs.mkdir(path.join(temp, '.mutable'));
+// Establish only the historical names for this disposable browser specimen.
+const knowledge = openCabinetKnowledge(temp);
+try {
+  for (const { id, name, type } of names.entities)
+    knowledge.write({ id, operationId: randomUUID(), expected: null, fields: { name, ...(type ? { type } : {}) } });
+  knowledge.deliverAudit();
+} finally { knowledge.close(); }
 await fs.copyFile(
   new URL('../../../verification/emergence-ib/specimens/michelangelo-primary/native.ink', import.meta.url),
   path.join(temp, 'Michelangelo · 1524.ink'),
@@ -302,8 +312,8 @@ try {
   await click(page.locator('#launcher'), 'Cardex');
   await click(cardex, 'New record');
   await cardex.getByLabel('name', { exact: true }).fill('Reading witness');
-  await cardex.getByLabel('aliases', { exact: true }).fill('Florentine witness');
   await click(cardex, 'Apply changes');
+  await cardex.getByRole('status').filter({ hasText: 'Entity saved' }).waitFor();
   const demo = flint.locator('.folio:visible .flow').first();
   await demo.evaluate((n) => {
     n.focus();
@@ -319,7 +329,7 @@ try {
   assert.equal(await query.inputValue(), '*Florence');
   await scry.locator('.query-results button').first().waitFor();
   await click(scry, 'Select all matches');
-  await query.fill('@Florentine witness');
+  await query.fill('@Reading witness');
   await click(scry, 'Reading witness');
   await click(scry, 'Link passages');
   await scry.waitFor({ state: 'detached' });
@@ -333,10 +343,9 @@ try {
   await cardex.locator('.record-row').first().click();
   await cardex.getByLabel('name', { exact: true }).fill('Renamed witness');
   await click(cardex, 'Apply changes');
+  await cardex.getByRole('status').filter({ hasText: 'Entity saved' }).waitFor();
   await button(ler, 'Renamed witness · 2').waitFor();
-  await click(cardex, 'Claims');
-  await cardex.locator('.record-row').first().click();
-  await shot('cardex-claim');
+  await shot('cardex-entity');
   await click(cardex, 'Close Cardex');
   await demo.evaluate((n) => {
     n.focus();

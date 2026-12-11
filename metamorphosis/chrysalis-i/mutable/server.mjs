@@ -24,7 +24,12 @@ for (let i = 2; i < process.argv.length; i += 2) {
     throw Error('Expected --cabinet DIR, --folder DIR or --external FILE');
   choices.push({ kind, location: process.argv[i + 1] });
 }
-let files = createDesktopFileService(choices);
+let sessionStream;
+const files = createDesktopFileService(choices, notice => {
+  if (!sessionStream || sessionStream.destroyed) return;
+  if (sessionStream.writableLength > 65536) sessionStream.destroy();
+  else sessionStream.write(JSON.stringify(notice) + '\n');
+});
 // Discard private selected bytes after the final accepted request for a disconnected session.
 function retireSessionGrants() {
   if (!session && !operations) files.releaseSession();
@@ -79,10 +84,13 @@ const server = http.createServer(async (req, res) => {
       const id = randomUUID();
       session = id;
       res.writeHead(200, { 'Content-Type': 'application/octet-stream' });
+      sessionStream = res;
       res.write(id + '\n');
       res.on('close', () => {
         if (session === id) {
           session = undefined;
+          sessionStream = undefined;
+          files.retireKnowledge();
           retireSessionGrants();
         }
       });
@@ -100,7 +108,11 @@ const server = http.createServer(async (req, res) => {
     if (req.headers['x-session'] !== session) return json(403, 'Expired session');
     operations++;
     try {
-      json(200, await files(JSON.parse(Buffer.concat(chunks))));
+      const admittedSession = session;
+      json(200, await files(JSON.parse(Buffer.concat(chunks)), () => {
+        if (session !== admittedSession)
+          throw Object.assign(Error('Desktop session retired'), { code: 'unavailable' });
+      }));
     } finally {
       operations--;
       retireSessionGrants();

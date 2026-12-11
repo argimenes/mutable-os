@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Cabinet: a directory owning system data. See ../../ontology/glossary.md#concept-cabinet. -->
+<revision id="PersistenceI" language="Semantica" version="0.2-experimental" baseline="a6ddcc7945d579ad99b194597d5415309cb3dc0a">
+  <assertion id="PersistentKnowledgeAuthority" concerns="concept:ResourceOwnership concept:ApplicationSovereignty" bearer="concept:CabinetKnowledgeAuthority" modality="requirement">
+    <scope>Canonical persistent Knowledge records within an admitted Cabinet.</scope>
+    <when>A participant reads or requests mutation of a persistent Knowledge record.</when>
+    <ensures>Domain identity, validation and mutation belong to the Cabinet Knowledge authority independently of any Application or presentation.</ensures>
+    <ensures>Applications consume public reader and writer capabilities rather than database internals.</ensures>
+    <ensures>No session-only shadow store competes with the persistent authority for the same record.</ensures>
+  </assertion>
+  <assertion id="CabinetKnowledgeActivation" concerns="concept:CabinetActivation concept:ContinuousCabinetActivation concept:PostIORevalidation" bearer="concept:CabinetPersistence concept:CabinetKnowledgeAuthority" modality="requirement">
+    <scope>Acquisition, use and retirement of a persistent Knowledge capability.</scope>
+    <when>A Cabinet is activated, replaced or retired, or a Knowledge operation crosses an asynchronous execution boundary.</when>
+    <ensures>Revalidate applicable grants and continuous Cabinet activation before admitting operations and at the mutation commitment boundary.</ensures>
+    <ensures>A retired capability cannot initiate or commit a subsequent mutation under another activation.</ensures>
+    <ensures>An operation already durably committed remains committed. Retirement does not imply rollback.</ensures>
+    <ensures>Late results and notifications cannot enter an unrelated or superseding Cabinet context.</ensures>
+    <ensures>Release database, worker and observation resources according to their owning lifetimes.</ensures>
+  </assertion>
+  <assertion id="PersistentKnowledgeCommit" concerns="concept:KnowledgeRecordWrite concept:KnowledgeRecordCommitted" bearer="concept:CabinetKnowledgeAuthority" modality="requirement">
+    <scope>One canonical Knowledge mutation and its durable operation receipt.</scope>
+    <when>An authorised participant submits a mutation with an operation identity and applicable expected domain revision.</when>
+    <ensures>Validate the operation, record identity and expected revision at the canonical writer.</ensures>
+    <ensures>Commit the record change and durable retry receipt within one current-store transaction.</ensures>
+    <ensures>A failed transaction produces neither a committed record change nor a successful commit notification.</ensures>
+    <ensures>An equivalent retry recovers its committed outcome without applying the mutation again.</ensures>
+    <ensures>Reusing an operation identity for a different request is refused.</ensures>
+    <ensures>Recoverable audit delivery does not introduce a second canonical mutation.</ensures>
+  </assertion>
+  <assertion id="PersistentKnowledgeObservation" concerns="concept:LifetimeScopedObservation concept:ObserveKnowledgeCommit" bearer="concept:CabinetKnowledgeAuthority" modality="requirement">
+    <scope>Independent readers observing committed Knowledge changes within one Cabinet.</scope>
+    <when>A Knowledge transaction commits or an observation registration retires.</when>
+    <ensures>Publish committed changes only after durable commitment at the canonical writer.</ensures>
+    <ensures>An equivalent operation retry does not produce a second logical mutation notification.</ensures>
+    <ensures>Recheck observer eligibility at delivery. Retirement of one consumer preserves other eligible consumers.</ensures>
+    <ensures>Observer failure cannot invalidate a committed mutation or interrupt eligible peer delivery.</ensures>
+    <ensures>Observation does not require a Window, mounted Document or active presentation.</ensures>
+  </assertion>
+  <assertion id="DurableKnowledgeIdentity" concerns="concept:ResourceOwnership concept:CabinetActivation" bearer="concept:CabinetKnowledgeAuthority" modality="requirement">
+    <scope>Persistent Knowledge identity and revision.</scope>
+    <when>A record is retrieved, mutated, reopened or accessed following Cabinet relocation.</when>
+    <ensures>Preserve Cabinet-qualified durable identities, historical identifiers and applicable source namespaces.</ensures>
+    <ensures>Domain revisions remain distinct from database connection counters and presentation revisions.</ensures>
+    <ensures>Reopening or relocating a Cabinet does not regenerate its existing Knowledge identities.</ensures>
+  </assertion>
+  <assertion id="NativeCheckpointAuthority" concerns="concept:DocumentIdentity concept:ResourceOwnership" bearer="concept:ResourceService" modality="requirement">
+    <scope>Authored native Documents and their relationship to persistent Knowledge.</scope>
+    <when>A Knowledge record changes or a Document reaches an acknowledged Save checkpoint.</when>
+    <ensures>Preserve the existing Document writer, conditional Save and acknowledged file checkpoint contracts.</ensures>
+    <ensures>Knowledge mutation does not implicitly save, rewrite or replace an authored Document.</ensures>
+    <ensures>Derived passage indexes possess no canonical Document mutation authority.</ensures>
+  </assertion>
+  <assertion id="CabinetStorageAdmission" concerns="concept:ResourceOwnership concept:EarnedGenerality" bearer="concept:CabinetPersistence" modality="requirement">
+    <scope>Existing and newly established Cabinet Knowledge stores.</scope>
+    <when>A Knowledge database is opened, initialised, validated, migrated or restored.</when>
+    <ensures>Distinguish a legitimate uninitialised store from missing, damaged, incompatible or mismatched persistent information.</ensures>
+    <ensures>Never initialise replacement storage over an unreadable or unqualified existing database.</ensures>
+    <ensures>Preserve existing migration, integrity, writer-lock and recovery guarantees.</ensures>
+    <ensures>Database-only backup must not be represented as a complete Cabinet backup.</ensures>
+  </assertion>
+  <assertion id="PersistentKnowledgeExtensionEconomy" concerns="concept:ExtensionFirstConstruction concept:EarnedGenerality" bearer="concept:ChangeAuthor" modality="requirement">
+    <scope>Integration of persistent Knowledge services and their first independent consumers.</scope>
+    <when>Existing SQLite functionality is admitted into Metamorphosis.</when>
+    <ensures>Reuse established SDK contracts and qualified persistence machinery where appropriate.</ensures>
+    <ensures>Introduce foundational contracts only where existing capabilities demonstrably fall short.</ensures>
+    <ensures>Neither Desktop nor Flint acquires CARDex-specific or SQLite-specific knowledge.</ensures>
+    <ensures>Ordinary text editing introduces no new database queries, persistence writes or document-wide indexing work.</ensures>
+  </assertion>
+  <scenario>Acquire a persistent Knowledge reader and writer. Retrieve an existing historical Entity, create another Entity, and edit it using the expected revision. Reopen the Cabinet and verify identity, content and revision continuity.</scenario>
+  <scenario>Submit two edits using the same expected revision. Verify that only one conflicting mutation commits. Retry the accepted operation with the same identity and payload, then with a different payload.</scenario>
+  <scenario>Interrupt execution after current-store commitment but before audit delivery. Reopen, recover the pending receipt and verify that the canonical mutation is not repeated.</scenario>
+  <scenario>Exercise independent CARDex and headless Knowledge consumers. Retire one observation, provoke another observer's failure, and verify peer eligibility and post-commit visibility.</scenario>
+  <scenario>Switch Cabinets while acquisition, reading or mutation is pending. Distinguish operations committed before retirement from operations whose commitment must be refused.</scenario>
+  <scenario>Open a legitimate Cabinet without a database. Separately exercise damaged, incompatible and mismatched database fixtures and a failed migration. Verify preservation and explicit refusal.</scenario>
+  <scenario>Move a closed Cabinet and reopen its Knowledge store. Verify durable Cabinet and Entity identity. Exercise database snapshot and staged restoration without claiming complete Cabinet restoration.</scenario>
+  <scenario>Edit and save a native Document while CARDex participates independently. Verify that neither operation implicitly mutates the other's canonical persistent information.</scenario>
+</revision>

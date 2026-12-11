@@ -7,19 +7,9 @@
  * [Commit](../../ontology/glossary.md#term-commit) — installation of a record in the session table.
  * [Provider](../../ontology/glossary.md#term-provider) — replaceable source for queries.
  */
+import { createKnowledgeObservation } from './knowledge-observation.mjs';
 import fixture from './knowledge-fixture.json' with { type: 'json' };
 const kinds = ['entities', 'relationships', 'claims'];
-/** Give one Knowledge reader a stop handle it can safely keep after withdrawal.
- * Once used, the handle releases its only link to the registration, including the
- * reader, owner signal and provider. Clear it before cleanup to permit reentry. */
-function makeKnowledgeWithdrawal(releaseRegistration) {
-  return function withdrawKnowledgeReader() {
-    const release = releaseRegistration;
-    releaseRegistration = undefined;
-    release?.();
-  };
-}
-
 /** Construct a provider for one Desktop lifetime. Query callers receive detached rows.
  * Tests can supply a delayed transport; rejected requests publish no partial records.
  * @param {Record<import('./knowledge-contracts.mts').RecordFamily, readonly import('./knowledge-contracts.mts').KnowledgeRecord[]>} seed
@@ -32,9 +22,7 @@ export function createKnowledgeService(seed = fixture, wait = () => Promise.reso
       new Map(seed[kind].map((record) => [record.id, structuredClone(record)])),
     ]),
   );
-  // Each enrolled closure is unique, even when the same callback and owner recur.
-  // Only successful writes visit this provider's registrations. Queries and editing never do.
-  const registrations = new Set();
+  const observation = createKnowledgeObservation();
   async function check(signal) {
     signal?.throwIfAborted();
     await wait(signal);
@@ -68,46 +56,7 @@ export function createKnowledgeService(seed = fixture, wait = () => Promise.reso
       return { total: rows.length, rows: structuredClone(rows.slice(offset, offset + limit)) };
     },
     /* <site id="knowledge.observe-commit" implements="concept:ObserveKnowledgeCommit" contributes="assertion:KnowledgeObserverEligibility"/> */
-    observe(changed, lifetime) {
-      if (lifetime?.aborted) return () => {};
-      /** Release this call's entry and abort listener. A stale stop cannot affect a
-       * replacement. An async failure can arrive after voluntary withdrawal. */
-      const withdraw = makeKnowledgeWithdrawal(() => {
-        registrations.delete(deliverRecordCommit);
-        lifetime?.removeEventListener('abort', withdraw);
-        // A pending receiver promise may still hold its rejection handler.
-        // It needs its own stop handle, but no longer needs the expired reader.
-        changed = undefined;
-        lifetime = undefined;
-      });
-      /** Release before reporting. A diagnostic can write reentrantly or itself
-       * throw or reject. Its completion has no authority over the installed receipt. */
-      async function reportReaderFailure(reason) {
-        withdraw();
-        try {
-          await console.error('Knowledge observer failed', reason);
-        } catch {
-          // There is no further diagnostic authority at this boundary.
-        }
-      }
-      /** Give the reader its own notice for this historical commit. A synchronous
-       * receiver runs on the writer's stack. Observe a returned task's rejection
-       * independently, so even an unfinished task cannot delay the write receipt. */
-      function deliverRecordCommit(kind, id) {
-        if (lifetime?.aborted) return;
-        try {
-          const result = changed({ kind, id });
-          if (result && (typeof result === 'object' || typeof result === 'function')) {
-            Promise.resolve(result).catch(reportReaderFailure);
-          }
-        } catch (reason) {
-          void reportReaderFailure(reason);
-        }
-      }
-      registrations.add(deliverRecordCommit);
-      lifetime?.addEventListener('abort', withdraw, { once: true });
-      return withdraw;
-    },
+    observe: observation.observe,
   };
   return {
     reader,
@@ -136,9 +85,7 @@ export function createKnowledgeService(seed = fixture, wait = () => Promise.reso
       /* <site id="knowledge.install-record" implements="concept:KnowledgeRecordWrite" contributes="assertion:KnowledgeWriteOutcome"/> */
       table.set(r.id, r);
       /* <site id="knowledge.publish-commit" contributes="assertion:KnowledgeWriteOutcome assertion:KnowledgeObserverEligibility"/> */
-      for (const deliver of [...registrations]) {
-        if (registrations.has(deliver)) deliver(kind, r.id);
-      }
+      observation.publish({ kind, id: r.id });
       return receipt;
     },
   };

@@ -126,6 +126,18 @@ A changed authored size is joined to the affected header and its indexed native 
 
 The occurrence keeps changed native Segment keys through Layout. The run directory owns installed declarations and reverse membership. At preparation, source reconciliation joins current anchors, partitions the affected spans and compares each run’s installed and final CSS metrics once. Masked declarations remain in membership. A pending key fences cached slices and immediate caret reads until the existing coordinator reconciles it. Repartitioned highlight endpoints are repaired before Measure. A later Paint or Measure mutation owes another Layout. [Qualification](../verification/emergence-ic2-final/report.md)
 
+## Persistence I · Cabinet Knowledge commitment
+
+| State | Owner and first eligible reader |
+|---|---|
+| Durable Cabinet identity | The existing schema GUID is bound to the host's establishment marker. Both survive relocation. The current writer holds a directory lock and a local identity lock. |
+| Activation and grant | One root and its role tickets belong to the local Desktop session. The Application grant supplies the SDK lifetime. The server checks ticket, session and root after I/O and again inside the transaction. |
+| Canonical record and retry receipt | The existing Entity interpreter validates the expected revision. The SQLite ledger installs the change and receipt together. Successful transaction return admits the first commit notice. |
+| Pending and delivered audit | The current database protects the pending receipt. Audit commits independently. Before clearing the outbox entry the adapter rechecks the admitted file bindings. |
+| Browser observation | The existing session stream carries ordered notices. Borrowers check grant and activation at entry. Closing one observer releases only its registration. |
+
+Begin debugging at ticket verification for a retired request, the last ledger check for a refused commit, or outbox removal for interrupted audit. The Document path uses its own file checkpoint. [Qualification](../verification/persistence-i/report.md)
+
 ## Glossary
 
 - [Nexus](../ontology/glossary.md#term-nexus) — An operation whose simplicity, correctness or cost disproportionately affects surrounding code.

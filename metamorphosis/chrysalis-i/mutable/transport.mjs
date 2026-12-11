@@ -14,19 +14,50 @@ export async function connectDesktop() {
   if (!res.ok) throw Error(await res.text());
   const stream = res.body.getReader();
   let text = '';
+  const decoder = new TextDecoder();
   while (!text.includes('\n')) {
     const part = await stream.read();
     if (part.done) throw Error('Desktop disconnected');
-    text += new TextDecoder().decode(part.value);
+    text += decoder.decode(part.value, { stream: true });
   }
-  const session = text.trim();
+  const boundary = text.indexOf('\n');
+  const session = text.slice(0, boundary).trim();
+  text = text.slice(boundary + 1);
+  const notices = new Set();
+  const connection = new AbortController();
+  /** Consume the host's ordered commit notices. The stream belongs to the
+   * Desktop session and closes all borrowed Knowledge capabilities on loss. */
+  async function readCommitNotices() {
+    try {
+      for (;;) {
+        let end;
+        while ((end = text.indexOf('\n')) !== -1) {
+          const notice = JSON.parse(text.slice(0, end));
+          text = text.slice(end + 1);
+          for (const receive of notices) receive(notice);
+        }
+        const part = await stream.read();
+        if (part.done) break;
+        text += decoder.decode(part.value, { stream: true });
+        if (text.length > 131072) throw Error('Knowledge notice stream overflow');
+      }
+    } finally {
+      connection.abort();
+      await stream.cancel().catch(() => {});
+    }
+  }
+  void readCommitNotices().catch(() => {});
+  function observeKnowledge(receive) {
+    notices.add(receive);
+    return () => notices.delete(receive);
+  }
   /** Send a Cabinet request. Preserve a decoded refusal from the host. A broken
    * connection after a write starts leaves the binding responsible for verification. */
   async function call(op, body = {}) {
     const request = {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-launch': launch, 'x-session': session },
-      body: JSON.stringify({ op, ...body }),
+      body: JSON.stringify({ ...body, op }),
     };
     const replacing = op === 'replace' || op === 'system-write';
     let response;
@@ -39,6 +70,10 @@ export async function connectDesktop() {
       // A 400 can also mean the file was installed and its acknowledgement failed.
       if (response?.status === 409)
         throw Object.assign(Error('Destination changed on disk', { cause }), { code: 'conflict' });
+      if (op === 'knowledge-write' && response?.status !== 403)
+        throw Object.assign(Error('Knowledge acknowledgement lost. Retry the same unchanged operation.', { cause }), {
+          code: 'uncertain',
+        });
       if (replacing && response?.status !== 403)
         throw Object.assign(Error('Folder replacement acknowledgement unavailable', { cause }), {
           code: 'uncertain',
@@ -68,5 +103,5 @@ export async function connectDesktop() {
     },
   });
   addEventListener('pagehide', () => stream.cancel(), { once: true });
-  return { call, storage };
+  return { call, storage, observeKnowledge, signal: connection.signal };
 }

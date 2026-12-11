@@ -195,10 +195,15 @@ test('I2 desktop, local adapter and independent fixtures use public semantic, ad
         // extensions and host tools still reach the actor-bound public API.
         const shellAuthority = layer === 'application' && file === 'workspace.mts' &&
           (id === '#workspace-authority' || id === '@metamorphosis/chrysalis-i1/foundation');
+        // Persistence I admits the historical SQLite backend through one
+        // server adapter. Other host modules and Application SDKs stay outside it.
+        const cabinetKnowledge = layer === 'host' && file === 'cabinet-knowledge.mjs' &&
+          ['foundation', 'paths', 'vault-scope', 'cardex-query', 'canonical-ledger']
+            .some(module => id === '../../../src/knowledge-sqlite/' + module + '.mjs');
         const sibling = /^\.\/[\w-]+\.(mjs|json)$/.test(id) || /^\.\/[\w-]+\.mts$/.test(id);
         assert(
           (file === 'geometry-lab.mjs' && ['../qualification/i5c/proof-bracket.mjs','../qualification/i5c/passage.mjs','../qualification/i5c/minimap.mjs','../qualification/i5c/source-readout.mjs'].includes(id)) ||
-          shellAuthority || allowed.has(id) || sibling || (layer !== 'application' && id.startsWith('node:')),
+          shellAuthority || cabinetKnowledge || allowed.has(id) || sibling || (layer !== 'application' && id.startsWith('node:')),
           file + ' → ' + id,
         );
         if (file === 'desktop.mjs') assert(!id.startsWith('node:') && !id.startsWith('..'), id);

@@ -13,16 +13,17 @@ import { mediaServices } from '@metamorphosis/chrysalis-i1/media';
 import { startDesktop } from '@metamorphosis/chrysalis-i1/desktop/browser';
 import { createResourceService } from './resources.mjs';
 import { connectDesktop } from './transport.mjs';
-import { createKnowledgeService } from './knowledge.mjs';
-import { createInstrumentDefinitions } from './providers/instruments.mts';
+import { createCabinetKnowledgeAccess } from './persistent-knowledge.mjs';
+import { createLERDefinition, createScryDefinition, createMinimapDefinition, createCardexDefinition } from './providers/instruments.mts';
 import { flintDefinition } from './providers/flint.mjs';
 import { cabinetDefinition } from './providers/cabinet.mjs';
 import { migrateBundledArrangement } from './providers/ib-migration.mjs';
 import { report } from './ui.mjs';
 async function startBundledDesktop() {
-  const resources = createResourceService(await connectDesktop(), mediaServices());
-  const environment = createRenderingEnvironments(),
-    knowledge = createKnowledgeService();
+  const transport = await connectDesktop();
+  const resources = createResourceService(transport, mediaServices());
+  const acquireKnowledge = createCabinetKnowledgeAccess(transport, () => resources.current);
+  const environment = createRenderingEnvironments();
   const readTrait = createArchiveTraitReader(async () => {
     const response = await fetch('/trait-labels.json');
     if (!response.ok) throw Error('Historical Trait catalogue unavailable');
@@ -37,14 +38,24 @@ async function startBundledDesktop() {
     startup: ['mutable/flint@1'],
     menu: { cabinet: 'mutable/cabinet@1' },
     migration: migrateBundledArrangement,
-    definitions: (shell) => [
+    definitions: (shell) => {
+      const borrow = (role, context) => {
+        const owner = shell.host.authenticate(context.grant);
+        if (!owner || owner.signal.aborted) throw Error('Knowledge grant retired');
+        return acquireKnowledge(role === 'reader' ? AbortSignal.any([owner.signal, context.sourceSignal]) : owner.signal, role);
+      };
+      return [
       flintDefinition(resources.participants, environment, {
         saveLayout: shell.saveLayout,
         notice: shell.notice,
       }, { readTrait, themes }),
       cabinetDefinition(resources.participants, { activate: shell.activate }, environment),
-      ...createInstrumentDefinitions(knowledge),
-    ],
+      createLERDefinition(context => borrow('reader', context)),
+      createScryDefinition(context => borrow('reader', context)),
+      createMinimapDefinition(),
+      createCardexDefinition(context => borrow('writer', context)),
+      ];
+    },
   });
   // The production page owns this palette lease for its browsing lifetime.
   // A suspended back/forward-cache page retains the same mounted Desktop.

@@ -105,11 +105,11 @@
   <operation id="FoundationalCapabilityAdmission" definition="Architectural adjudication of whether a proposed capability belongs in foundational machinery." />
   <invariant id="CommittedOutcomeIntegrity" definition="Once an authority installs an admitted mutation, failure of a downstream observer or its diagnostic cannot change the caller-visible outcome of that mutation." />
   <participant id="SessionKnowledgeService" definition="Desktop-scoped owner of in-memory scholarly records, their mutations and reader notifications." />
-  <operation id="KnowledgeRecordWrite" definition="Validate a create or patch, install the session record, publish its family and ID, and return the detached installed version to the caller." />
-  <event id="KnowledgeRecordCommitted" definition="One accepted create or patch in this provider. The historical notice contains the record family and stable ID. A query may subsequently see a newer version." />
-  <lifecycle id="KnowledgeReaderLifetime" definition="One interest on one session provider. A supplied consumer lifetime ends eligibility on abort. A direct caller without an owner signal explicitly withdraws its registration." />
-  <contract id="ObserveKnowledgeCommit" definition="A registration in one session receives the family and stable ID after each committed write while this interest and its owner remain eligible.">
-    <policy replay="none" delivery="synchronous entry after installation, nested writes publish on their own stack" cardinality="once per eligible registration per committed write" />
+  <operation id="KnowledgeRecordWrite" definition="Validate a create or patch, install the session record or durably commit a Cabinet record, publish its family and ID, and return the detached installed version to the caller." />
+  <event id="KnowledgeRecordCommitted" definition="One installed mutation within the provider lifetime. Cabinet installation requires durable commitment. The notice contains the record family and stable ID. A query may subsequently see a newer version." />
+  <lifecycle id="KnowledgeReaderLifetime" definition="One interest on one provider and, for persistent Knowledge, one continuous Cabinet activation. A supplied consumer lifetime ends eligibility on abort. A direct caller without an owner signal explicitly withdraws its registration." />
+  <contract id="ObserveKnowledgeCommit" definition="A registration in one provider lifetime receives the family and stable ID after each committed write while this interest and its owner remain eligible.">
+    <policy replay="none" delivery="session entry is synchronous after installation; Cabinet notices enter after the durable transaction via the owning host stream" cardinality="once per eligible registration per committed write" />
   </contract>
   <contract id="ConditionalFileBinding" definition="One name in a pinned storage namespace and its last acknowledged token. It serialises explicit replacements and reconciles uncertain installation against the captured bytes." />
   <participant id="Cardex" definition="The Knowledge editor. Queries and observes through its reader and submits record mutations through its separate writer." />
@@ -132,4 +132,5 @@
   <lifecycle id="ParticipationSession" definition="A particular interval of participation, distinct from enduring actor identity and the Application instance." />
   <contract id="ContributionProvenance" definition="Attribution of authored or proposed information to its originating Actor; later human approval retains that origin." />
   <operation id="IdentityAuthentication" definition="Verification of a claimed identity. Local declaration alone supplies no independent verification." />
+  <authority id="CabinetKnowledgeAuthority" definition="Owns canonical Cabinet Knowledge records, domain mutation validation, durable revision continuity and publication of committed outcomes." />
 </entities>

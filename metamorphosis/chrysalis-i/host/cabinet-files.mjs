@@ -7,7 +7,7 @@
  * [Binding](../../ontology/glossary.md#term-binding) — one verified resource location.
  */
 import * as fs from 'node:fs/promises';
-import { constants } from 'node:fs';
+import { constants, lstatSync, realpathSync } from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 
@@ -89,6 +89,13 @@ export async function openCabinetDirectory(directory, mode = 'open') {
     )
       throw Error('Cabinet moved or replaced; reopen it');
   }
+  /** Recheck the same grant on a synchronous commitment boundary. No replacement
+   * Cabinet may inherit the original root or system-directory authority. */
+  function verifyRootAtCommit() {
+    if (realpathSync(root) !== root ||
+        !sameNode(identity, lstatSync(root)) || !sameNode(system, lstatSync(marker)))
+      throw Error('Cabinet moved or replaced; reopen it');
+  }
   /** Resolve below the captured root. Every existing ancestor must be a direct directory.
    * Missing final names are legitimate write candidates. Hard-linked files have ambiguous
    * write stewardship and are refused as mutable bindings. */
@@ -142,6 +149,7 @@ export async function openCabinetDirectory(directory, mode = 'open') {
     identity: identity.dev + ':' + identity.ino,
     markerIdentity: system.dev + ':' + system.ino,
     verifyRoot,
+    verifyRootAtCommit,
     resolve,
     enumerate,
     relativeToRoot,

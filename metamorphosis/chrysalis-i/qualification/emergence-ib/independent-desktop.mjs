@@ -7,6 +7,8 @@
  * [Occurrence](../../../ontology/glossary.md#term-occurrence) — independent mounted view of an edition.
  * [Adoption](../../../ontology/glossary.md#concept-adoption) — verified creation of a writable Cabinet copy.
  */
+import { randomUUID } from 'node:crypto';
+import { openCabinetKnowledge } from '../../host/cabinet-knowledge.mjs';
 import assert from 'node:assert/strict';
 import * as fs from 'node:fs/promises';
 import {spawn} from 'node:child_process';
@@ -100,6 +102,12 @@ async function recordJourney(name,exercise) {
 }
 try {
   await Promise.all([fs.mkdir(path.join(firstCabinet,'.mutable'),{recursive:true}),fs.mkdir(path.join(secondCabinet,'.mutable'),{recursive:true})]);
+  const knowledge = openCabinetKnowledge(firstCabinet);
+  try {
+    knowledge.write({ id: randomUUID(), operationId: randomUUID(), expected: null,
+      fields: { name: 'Michelangelo browser specimen' } });
+    knowledge.deliverAudit();
+  } finally { knowledge.close(); }
   await fs.copyFile(originalNative,member);
   await fs.copyFile(path.join(sources,'landucci/source.ink'),originalExternal);
   await fs.writeFile(path.join(firstCabinet,'Protected.ink'),'{"format":"older-unqualified","value":"retain"}');
@@ -184,27 +192,30 @@ try {
     await scry.waitFor({state:'detached'});
     assert.equal(await flow.evaluate(node=>document.activeElement===node),true);
   });
-  await recordJourney('Cardex create, alias search, soft deletion and restoration',async()=>{
-    await button(page.locator('#launcher'),'Cardex').click();const card=windowNamed('Cardex');
+  await recordJourney('Cardex create, exact inspection and revision-checked edit visible in Scry',async()=>{
+    await button(page.locator('#launcher'),'Cardex').click();
+    const card = windowNamed('Cardex');
+    const name = card.getByLabel('name',{exact:true});
     await button(card,'New record').click();
-    await card.getByLabel('name',{exact:true}).fill('Independent Archivist');
-    await card.getByLabel('aliases',{exact:true}).fill('Independent alias');
+    await name.fill('Independent Archivist');
     await button(card,'Apply changes').click();
-    const search=card.getByLabel('Search records');await search.fill('Independent alias');
-    let row=card.locator('.record-row').filter({hasText:'Independent Archivist'});await row.click();
-    await button(card,'Soft delete').click();await row.waitFor({state:'detached'});
-    await card.locator('.card-tools select').first().selectOption({label:'Deleted'});
-    await row.click();await button(card,'Restore record').click();await row.waitFor({state:'detached'});
-    await card.locator('.card-tools select').first().selectOption({label:'Active'});await row.waitFor();
+    await card.getByRole('status').filter({hasText:'Entity saved'}).waitFor();
+    await card.getByLabel('Search records').fill('Independent Archivist');
+    const row = card.locator('.record-row').filter({hasText:'Independent Archivist'});
+    await row.click();
+    await card.getByRole('heading',{name:'Record details'}).waitFor();
+    await name.fill('Cabinet Archivist');
+    await button(card,'Apply changes').click();
+    await card.getByRole('status').filter({hasText:'Entity saved'}).waitFor();
     await button(card,'Close Cardex').click();
-    const flow=activeFlow(flint);await selectStart(flow);await page.keyboard.press('Control+k');
+    const flow=activeFlow(flint);
+    await selectStart(flow);
+    await page.keyboard.press('Control+k');
     const scry=windowNamed('Scry'), query=scry.getByLabel('Scry command');
-    await query.fill('*From');await scry.locator('.query-results button').first().waitFor();
-    await button(scry,'Select all matches').click();await query.fill('@Independent alias');
-    await scry.locator('.query-results button').filter({hasText:'Independent Archivist'}).click();
-    await button(scry,'Link passages').click();
-    await waitForText(page.locator('#notice'),'Session-only targets');
-    await query.press('Escape');await scry.waitFor({state:'detached'});
+    await query.fill('@Cabinet Archivist');
+    await scry.locator('.query-results button').filter({hasText:'Cabinet Archivist'}).waitFor();
+    await query.press('Escape');
+    await scry.waitFor({state:'detached'});
   });
   await recordJourney('External legacy work, collision refusal, verified Adoption and byte-identical source',async()=>{
     await button(flint,'Open external').click();await button(windowNamed('Cabinet'),'External diary.ink').click();

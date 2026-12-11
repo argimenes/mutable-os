@@ -99,8 +99,18 @@ try {
   await cardex
     .getByRole('textbox', { name: 'name', exact: true })
     .fill('Independent catalogue entry');
+  await cardex.getByLabel('aliases', { exact: true }).fill('Independent alias');
   await cardex.getByRole('button', { name: 'Apply changes' }).click();
-  await cardex.getByRole('textbox', { name: 'Search records' }).fill('Independent catalogue entry');
+  await cardex.getByRole('textbox', { name: 'Search records' }).fill('Independent alias');
+  const sessionRow = cardex.getByRole('button', { name: /Independent catalogue entry/ });
+  await sessionRow.click();
+  await cardex.getByRole('button', { name: 'Soft delete' }).click();
+  await sessionRow.waitFor({ state: 'detached' });
+  await cardex.locator('.card-tools select').first().selectOption({ label: 'Deleted' });
+  await sessionRow.click();
+  await cardex.getByRole('button', { name: 'Restore record' }).click();
+  await sessionRow.waitFor({ state: 'detached' });
+  await cardex.locator('.card-tools select').first().selectOption({ label: 'Active' });
   await cardex.getByRole('button', { name: /Independent catalogue entry/ }).waitFor();
   await cardex.getByRole('button', { name: 'Document', exact: true }).click();
   await cardex.getByText('No open Document', { exact: true }).waitFor();

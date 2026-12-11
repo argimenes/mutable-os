@@ -1,4 +1,6 @@
-/** Mutable establishment only. No catalog, file membership or ordinary-operation lock. */
+/** Mutable establishment and durable Cabinet identity locks.
+ * Glossary. [Cabinet](../../metamorphosis/ontology/glossary.md#concept-cabinet) — local owner of persistent infrastructure.
+ */
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -6,7 +8,7 @@ import { createRequire } from 'node:module';
 import { isMainThread } from 'node:worker_threads';
 const require=createRequire(import.meta.url);
 const exists=p=>{try{return fs.lstatSync(p);}catch(e){if(e.code==='ENOENT')return;throw e;}};
-export function inspectVaultScope(vault,{maxEntries=100000,maxDepth=128,maxMs=5000}={}) {
+export function inspectVaultScope(vault,{maxEntries=100000,maxDepth=128,maxMs=5000,allowUninitialisedCabinet=false}={}) {
  if(typeof vault!=='string'||!path.isAbsolute(vault))throw Error('Supply an absolute Vault directory');
  const stat=fs.lstatSync(vault);if(!stat.isDirectory()||stat.isSymbolicLink())throw Error('Vault must be a real directory');
  const root=fs.realpathSync(vault),start=Date.now();let count=0;
@@ -29,17 +31,26 @@ export function inspectVaultScope(vault,{maxEntries=100000,maxDepth=128,maxMs=50
  };
  walk(root,0);
  // Never repair a partial existing home by manufacturing a new canonical database.
- if(own){const database=exists(path.join(home,'mutable.db'));if(!database?.isFile()||database.isSymbolicLink())throw Error('Existing Mutable infrastructure has missing or invalid current database; expected a private regular file, restore current knowledge explicitly');}
+ if(own&&!allowUninitialisedCabinet){const database=exists(path.join(home,'mutable.db'));if(!database?.isFile()||database.isSymbolicLink())throw Error('Existing Mutable infrastructure has missing or invalid current database; expected a private regular file, restore current knowledge explicitly');}
  return {root,home,existing:!!own,entries:count};
 }
 export function lockVaultEstablishment(){
+ return lockLocalIdentity('establishment');
+}
+/** Hold the durable GUID while this Cabinet has a writer. A second live path
+ * with the same identity requires an explicit fork decision. */
+export function lockCabinetIdentity(id){
+ if(!/^[0-9a-f-]{36}$/i.test(id))throw Error('Invalid Cabinet Knowledge identity');
+ return lockLocalIdentity('knowledge-'+id.toLowerCase());
+}
+function lockLocalIdentity(key){
  if(!isMainThread)throw Error('The host must coordinate Vault establishment');
  // Purpose-specific, per-user coordination across server/CLI processes and managed roots.
  // Held only across scope inspection and database establishment/open; never ordinary reads/writes.
- const file=path.join(fs.realpathSync(os.tmpdir()),`mutable-vault-establishment-${process.getuid?.()??'user'}.lock`);
+ const file=path.join(fs.realpathSync(os.tmpdir()),`mutable-vault-${key}-${process.getuid?.()??'user'}.lock`);
  const fd=fs.openSync(file,fs.constants.O_CREAT|fs.constants.O_RDWR|fs.constants.O_NOFOLLOW,0o600);
  const stat=fs.fstatSync(fd);
  if(!stat.isFile()||stat.nlink!==1||(process.getuid&&stat.uid!==process.getuid())){fs.closeSync(fd);throw Error('Invalid Vault establishment coordinator');}
- try{require('fs-ext').flockSync(fd,'exnb');}catch(e){fs.closeSync(fd);throw Object.assign(Error('Another Vault establishment is in progress; retry'),{code:e.code});}
+ try{require('fs-ext').flockSync(fd,'exnb');}catch(e){fs.closeSync(fd);throw Object.assign(Error(key === 'establishment' ? 'Another Vault establishment is in progress; retry' : 'Cabinet Knowledge identity is already active; a copy requires an explicit identity decision'),{code:e.code});}
  let closed=false;return()=>{if(!closed){closed=true;fs.closeSync(fd);}};
 }

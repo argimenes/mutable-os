@@ -1,6 +1,6 @@
 /** Independently installable scholarly applications. A composition supplies its knowledge
  * provider to readers and editors separately. Each instance obtains only the source role
- * declared by its definition. Cardex runs with just its session knowledge service.
+ * declared by its definition. Cardex can also run against a separately supplied transient provider.
  *
  * Glossary
  * [Application](../../../ontology/glossary.md#term-definition) — independently installed provider with its own lifetime.
@@ -15,7 +15,7 @@ import { mountLER, mountScry, mountMinimap } from '../instruments.mjs';
 import { mountCardex } from '../cardex.mjs';
 import { createKnowledgeService } from '../knowledge.mjs';
 export { createKnowledgeService };
-import type { KnowledgeReader, KnowledgeService } from '../knowledge-contracts.mts';
+import type { KnowledgeReader, KnowledgeService, PersistentKnowledgeService } from '../knowledge-contracts.mts';
 export type * from '../knowledge-contracts.mts';
 
 /** Mount a right-aligned panel in CSS pixels. Restored placement belongs to the host. */
@@ -32,7 +32,11 @@ function instrumentPanel(context: ApplicationContext, width = 375, top = 44) {
   return body;
 }
 /** LER needs reference membership, local navigation and a query-only knowledge reader. */
-export function createLERDefinition(reader: KnowledgeReader): ApplicationDefinition {
+type Supplied<T> = T | ((context: ApplicationContext) => T);
+function acquireInstrumentRole<T>(provider: Supplied<T>, context: ApplicationContext): T {
+  return typeof provider === 'function' ? (provider as (context: ApplicationContext) => T)(context) : provider;
+}
+export function createLERDefinition(reader: Supplied<KnowledgeReader>): ApplicationDefinition {
   return {
     key: 'mutable/ler@1',
     title: 'LER',
@@ -42,13 +46,13 @@ export function createLERDefinition(reader: KnowledgeReader): ApplicationDefinit
     start(context) {
       const source = editionPorts.mentions.read(context);
       if (!source) throw Error('Reference index unavailable');
-      mountLER(instrumentPanel(context), source, reader, context.sourceSignal);
+      mountLER(instrumentPanel(context), source, acquireInstrumentRole(reader, context), context.sourceSignal);
       return {};
     },
   };
 }
 /** Scry pins the current passage before focusing its query. Read-only sources support search and previews. */
-export function createScryDefinition(reader: KnowledgeReader): ApplicationDefinition {
+export function createScryDefinition(reader: Supplied<KnowledgeReader>): ApplicationDefinition {
   return {
     key: 'mutable/scry@1',
     title: 'Scry',
@@ -63,7 +67,7 @@ export function createScryDefinition(reader: KnowledgeReader): ApplicationDefini
       const query = mountScry(
         instrumentPanel(context, 375, 98),
         source,
-        reader,
+        acquireInstrumentRole(reader, context),
         context.sourceSignal,
         () => context.close(),
       );
@@ -90,14 +94,14 @@ export function createMinimapDefinition(): ApplicationDefinition {
 }
 /** Cardex's own reader and writer support record administration without a Document.
  * Only an explicit inspection resolves the current optional source. */
-export function createCardexDefinition(knowledge: KnowledgeService): ApplicationDefinition {
+export function createCardexDefinition(knowledge: Supplied<KnowledgeService | PersistentKnowledgeService>): ApplicationDefinition {
   return {
     key: 'mutable/cardex@1',
     title: 'Cardex',
     icon: 'cardex',
     singleton: true,
     start(context) {
-      mountCardex(instrumentPanel(context), knowledge, context.signal, () =>
+      mountCardex(instrumentPanel(context), acquireInstrumentRole(knowledge, context), context.signal, () =>
         editionPorts.summary.read(context)?.inspect(),
       );
       return {};

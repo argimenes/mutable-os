@@ -1,3 +1,6 @@
+/** SQLite connection, verification and transaction ports for the host.
+ * Glossary. [Cabinet](../../metamorphosis/ontology/glossary.md#concept-cabinet) — local directory owning the current and audit stores.
+ */
 import {sharedCache} from './cache.mjs';
 import {canonicalCardex} from './cardex.mjs';
 import { isMainThread } from 'node:worker_threads';
@@ -35,34 +38,67 @@ export function openFoundation(options = {}, context = {}) {
  if(!isMainThread){if(!context.scopeValidated)throw Error('Vault scope was not verified by the host');return openValidatedFoundation(options,context);}
  const release=lockVaultEstablishment();try{inspectVaultScope(options.vault);return openValidatedFoundation(options,context);}finally{release();}
 }
-function openValidatedFoundation({ vault, readOnly = false, initialize: create = false, semanticServicesEnabled = true, thesisEnabled = true, entityReader = false } = {}, { hostLeaseHeld = false } = {}) {
+/** Open a Cabinet-admitted store under the host's establishment lock. The caller
+ * verifies the directory scope and owns its durable identity lease. */
+export function openCabinetFoundation(vault, admission) {
+  return openValidatedFoundation({ vault, initialize: true }, { cabinet: admission });
+}
+function openValidatedFoundation({ vault, readOnly = false, initialize: create = false, semanticServicesEnabled = true, thesisEnabled = true, entityReader = false } = {}, { hostLeaseHeld = false, cabinet } = {}) {
   const { root, home } = prepareHome({ vault, readOnly, initialize: create }); checkFiles(home);
   let unlock, mutable, audit, closed = false, auditError;
   try {
     if (!readOnly && !hostLeaseHeld) unlock = writerLock(home);
     const currentFile = path.join(home, 'mutable.db');
-    if (!fs.existsSync(currentFile) && create) {
+    const hadCurrent = regularFile(currentFile, true);
+    if (!hadCurrent && create) {
+      cabinet?.establish();
       // An orphan audit cannot establish the lost current knowledge identity.
       if (fs.existsSync(path.join(home, 'audit.db'))) throw Error('Current database missing beside existing audit; restore current knowledge explicitly');
-      initialize(currentFile, 'mutable');
+      initialize(currentFile, 'mutable', cabinet?.id);
     }
     mutable = new Database(currentFile, { readonly: readOnly, fileMustExist: true, timeout: 1000 });
-    const identity = validateSchema(mutable, 'mutable');
+    const identity = validateSchema(mutable, 'mutable', cabinet?.id);
+    if (cabinet) {
+      const validation = new Database(currentFile, { readonly: true, fileMustExist: true });
+      try {
+        if (!verifyDatabase(validation, 'mutable').ok) throw Error('Cabinet current store failed integrity checks');
+      } finally { validation.close(); }
+      // Validate a present audit before altering either schema. Its loss is
+      // recoverable only from existing receipts or an explicit restoration.
+      checkFiles(home, 'audit');
+      const auditFile = path.join(home, 'audit.db');
+      if (regularFile(auditFile, true)) {
+        const existing = new Database(auditFile, { readonly: true, fileMustExist: true });
+        try {
+          validateSchema(existing, 'audit', identity.vaultGuid);
+          if (!verifyDatabase(existing, 'audit').ok) throw Error('Cabinet audit store failed integrity checks');
+        } finally { existing.close(); }
+      }
+      cabinet.accept(identity.vaultGuid);
+    }
     if (create) migrate(mutable, 'mutable');
     configure(mutable, readOnly);
     if(!entityReader)try {
       checkFiles(home, 'audit');
       const auditFile = path.join(home, 'audit.db');
-      if (!fs.existsSync(auditFile) && create) initialize(auditFile, 'audit', identity.vaultGuid);
+      if (!fs.existsSync(auditFile) && create && (!cabinet || !hadCurrent)) initialize(auditFile, 'audit', identity.vaultGuid);
       audit = new Database(auditFile, { readonly: readOnly, fileMustExist: true, timeout: 1000 });
       validateSchema(audit, 'audit', identity.vaultGuid);
       if (create) migrate(audit, 'audit', { vaultGuid: identity.vaultGuid });
       configure(audit, readOnly);
     } catch (e) { audit?.close(); audit = undefined; auditError = e.message; }
+    const auditPath = path.join(home, 'audit.db');
+    const auditNode = cabinet && audit ? fs.lstatSync(auditPath) : undefined;
+    const assertAuditBinding = () => {
+      if (!auditNode) return;
+      const current = fs.lstatSync(auditPath);
+      if (current.ino !== auditNode.ino || current.dev !== auditNode.dev)
+        throw Error('Cabinet audit database changed; reopen it');
+    };
     const writable = () => { if (readOnly) throw Error('SQLite foundation is read-only'); };
     const active = () => {
       if (closed) throw Error('SQLite foundation is closed'); directory(home); regularFile(currentFile); checkFiles(home);
-      if (audit) try { regularFile(path.join(home, 'audit.db')); checkFiles(home, 'audit'); } catch (e) { audit.close(); audit = undefined; auditError = e.message; }
+      if (audit) try { regularFile(path.join(home, 'audit.db')); checkFiles(home, 'audit'); assertAuditBinding(); } catch (e) { audit.close(); audit = undefined; auditError = e.message; }
     };
     const ledger = canonicalLedger(mutable, () => audit);
     const semanticActive = () => {
@@ -78,7 +114,10 @@ function openValidatedFoundation({ vault, readOnly = false, initialize: create =
       semantics(request, check) { semanticActive(); if(semanticMutation(request))writable(); return canonicalSemantics(mutable,ledger,request,check); },
       auditStatus() { active(); return ledger.status(); },
       operationOutcome(id) { active(); return ledger.outcome(id); },
-      deliverAudit(options, check) { active(); writable(); return ledger.deliver(options,check); },
+      deliverAudit(options, check, afterAuditCommit) { active(); writable(); return ledger.deliver(options, cabinet ? () => {
+        check?.();
+        assertAuditBinding();
+      } : check, afterAuditCommit); },
       knowledgeRevision() { active(); return indexing.sqlRevision(mutable); },
       readKnowledge(reader) { active(); return reader(mutable); },
       inventory() { active(); return indexing.inventory(mutable); },
