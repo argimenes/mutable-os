@@ -1,0 +1,15 @@
+Emergence II-B Final baseline controls
+Source d69c64481e689d15b4a61154665de1c4b9de06b1
+
+Reference.LegacyDirectResolution
+The pinned reader returned unqualified for both ordinary local scalar GUIDs
+where the known target should have resolved and the absent Entity should have
+been reported missing. The equivalent structured target resolved. The same
+foreign Cabinet and unknown namespace controls remained ineligible.
+
+Reference.EquivalentRepresentations
+The baseline mention index had only the qualified Segment in the local
+Entity group. The earlier native scalar alias survived as a separate group.
+The test inspected the live index through the edition inventory function.
+
+Glossary. Architectural scenario lives at ../../../ontology/glossary.md#term-architectural-scenario.

@@ -152,7 +152,7 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
       eligible();
       if (!confirming) {
         if (sourceFailure) throw sourceFailure;
-        return root.knowledge.resolveHistoricalReferences(capture);
+        return root.knowledge.inspectReferenceInterpretations(capture, request.lexical);
       }
       if (Object.hasOwn(change ?? {}, 'actorGuid')) throw Error('Actor attribution belongs to local identity');
       // Capture failure gates a new write. An equivalent receipt remains

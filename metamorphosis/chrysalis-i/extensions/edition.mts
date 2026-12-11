@@ -118,6 +118,7 @@ export function mountEditionOccurrence(
   // A Block can be placed more than once. Instrument lookup by Block ID cannot
   // enumerate every mounted geometry owner when this edition changes typography.
   const typographicOccurrences = new Set<PresentationInspection>();
+  const resonanceIndex: NonNullable<EditionSource['resonanceIndex']> = {};
   let selected: TextSurface | undefined;
   const view: EditionSource = {
     lease,
@@ -134,6 +135,7 @@ export function mountEditionOccurrence(
     demonstration: !!context.demo,
     authoring: !context.readOnly,
     resonance: false,
+    resonanceIndex,
     emphasise(owner, properties) {
       ink.request(owner, properties ? [...properties] : []);
     },
@@ -148,7 +150,9 @@ export function mountEditionOccurrence(
     }
     const hits = lease.semantics.query(surface.editor.target.id, { kind: 'at', at: gap });
     const ids = hits.map((h) => h.header.id);
-    const key = [lease.revision, surface.editor.target.id, view.resonance, ...ids].join('/');
+    const inventory = resonanceIndex.current;
+    const cabinet = resonanceIndex.cabinet;
+    const key = [lease.revision, surface.editor.target.id, view.resonance, cabinet, ...ids].join('/');
     if (key === previousPointer) return;
     previousPointer = key;
     if (hits.some((hit) => isInspectableScholarlyHeader(hit.header)))
@@ -156,12 +160,17 @@ export function mountEditionOccurrence(
     else surface.element.removeAttribute('title');
     if (view.resonance) {
       const targets = new Set(hits.filter(hit => entityTypes.includes(hit.header.type))
-        .map(hit => entityReferenceKey(hit.header.value)));
+        .map(hit => entityReferenceKey(hit.header.value, cabinet)));
       targets.delete(undefined);
-      if (targets.size)
+      if (inventory) {
+        for (const target of targets)
+          if (target !== undefined)
+            for (const id of inventory.groups.get(target)?.keys() ?? []) ids.push(id);
+      } else if (targets.size) {
         for (const type of entityTypes)
           for (const header of lease.semantics.headers(type))
-            if (targets.has(entityReferenceKey(header.value))) ids.push(header.id);
+            if (targets.has(entityReferenceKey(header.value, cabinet))) ids.push(header.id);
+      }
     }
     ink.request(pointer, ids);
   }

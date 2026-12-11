@@ -18,6 +18,9 @@ export function createFlintFileCommands(
   shell: Pick<DesktopShell, 'saveLayout' | 'notice'>,
   signal: AbortSignal,
 ) {
+  /** Save or adopt the selected Document through its file owner. Authored
+   * references take part in bytes and history like other Properties. */
+  /* <site id="flint.save-independent-document" contributes="assertion:DocumentReferentialIndependence assertion:ReferenceMutabilityContinuity"/> */
   async function save() {
     const t = tabs.currentFile();
     if (t.client.draft) return adopt();

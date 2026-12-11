@@ -39,7 +39,9 @@
     id="HistoricalReferenceContinuity"
     concerns="concept:DocumentIdentity concept:CabinetKnowledgeAuthority"
     bearer="concept:CabinetKnowledgeAuthority concept:LocalEntityReferences"
-    modality="requirement">
+    modality="observation">
+
+    <note>Superseded for ordinary Codex Entity references by SemanticReferentIdentity and ReferenceMutabilityContinuity. This declaration records the earlier implementation model. Its evidence remains historical.</note>
 
     <scope>
       Interpretation of a historical
@@ -77,8 +79,9 @@
     modality="requirement">
 
     <scope>
-      Explicit scholarly reconciliation of
-      a historical reference.
+      Explicit scholarly interpretation of a selected saved Property.
+      The interpretation remains separate from ordinary Entity resolution
+      and never replaces the Property’s authored referent.
     </scope>
 
     <when>

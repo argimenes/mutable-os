@@ -50,6 +50,17 @@ export interface EditionSource {
   authoring: boolean;
   /** Pointer inspection preference owned by this occurrence. */
   resonance: boolean;
+  /** Scoped mention inventory reused by pointer resonance while an instrument
+   * holds it. The token belongs to the current borrow, and the publisher
+   * discards the inventory when that token's lifetime ends. */
+  resonanceIndex?: {
+    /** Published graph identity learned while the occurrence had a reader.
+     * It has no record access and survives withdrawal of the inventory. */
+    cabinet?: string;
+    current?: {
+      groups: ReadonlyMap<string, ReadonlyMap<number, readonly number[]>>;
+    };
+  };
   /** Update a single owner's transient emphasis. */
   emphasise(owner: symbol, properties?: Iterable<number>): void;
 }
@@ -64,6 +75,7 @@ function scopeToOccurrence(source: EditionSource, borrower: AbortSignal) {
 /** Offer mention membership, local excerpts and navigation, without disclosing a mutation port. */
 function mentionSource(source: EditionSource): MentionSource {
   const { lease, surfaces } = source;
+  const resonanceIndex = source.resonanceIndex ?? {};
   const navigation = Symbol('navigated mention');
   // The source can outlive its borrowers. A closed panel must release every tint it
   // requested, including navigation emphasis applied before a subsequent pointer event.
@@ -91,10 +103,18 @@ function mentionSource(source: EditionSource): MentionSource {
       source.signal.throwIfAborted();
       source.resonance = value;
     },
-    observe(changed, signal) {
+    observe(changed, signal, cabinet) {
       const scope = scopeToOccurrence(source, signal);
-      const index = observeMentions(source, changed);
-      scope.addEventListener('abort', index.close, { once: true });
+      const established = resonanceIndex.cabinet;
+      if (cabinet && established && cabinet !== established) throw Error('Reference reader belongs to a different Cabinet');
+      resonanceIndex.cabinet ??= cabinet;
+      const index = observeMentions(source, changed, resonanceIndex.cabinet);
+      const resonance = { groups: index.groups };
+      resonanceIndex.current = resonance;
+      scope.addEventListener('abort', () => {
+        index.close();
+        if (resonanceIndex.current === resonance) resonanceIndex.current = undefined;
+      }, { once: true });
       return index.groups;
     },
     savedReferenceSource() {
@@ -305,7 +325,7 @@ function passageSource(source: EditionSource): PassageSource {
                     target.target?.id !== target.id || (target.cabinet && target.target.cabinet !== target.cabinet))
                   throw Error('A durable Cabinet Knowledge target is required.');
               }
-              /* <site id="edition.author-qualified-entity" contributes="assertion:QualifiedKnowledgeReferenceContinuity assertion:LERSelectionAuthoring"/> */
+              /* <site id="edition.author-qualified-entity" contributes="assertion:QualifiedKnowledgeReferenceContinuity assertion:LERSelectionAuthoring assertion:FaithfulReferenceAuthorship"/> */
               lease.semantics.dispatch(
                 {
                   kind: 'createProperty',

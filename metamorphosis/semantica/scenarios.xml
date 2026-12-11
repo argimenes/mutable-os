@@ -457,4 +457,135 @@
     <when>An adverse variant changes its architectural meaning and locators are regenerated.</when>
     <ensures>Preserve typed site identity and report the affected evidence as stale.</ensures>
   </scenario>
+  <scenario id="Reference.LegacyDirectResolution" exercises="assertion:SemanticReferentIdentity" boundary="identity" origin="revisions/emergence-iib-final.xml#Reference.LegacyDirectResolution">
+    <given>
+      An original Codex Entity-reference annotation
+      and its corresponding migrated Entity record.
+      Both retain the original Entity GUID.
+    </given>
+    <when>
+      Open the Document and resolve the reference.
+    </when>
+    <ensures>
+      Resolve the intended canonical Entity directly.
+      Require no individual reconciliation or
+      exact historical Document fingerprint.
+    </ensures>
+  </scenario>
+  <scenario id="Reference.EquivalentRepresentations" exercises="assertion:SemanticReferentIdentity" boundary="identity" origin="revisions/emergence-iib-final.xml#Reference.EquivalentRepresentations">
+    <given>
+      Legacy and native qualified references
+      to the same canonical Entity.
+    </given>
+    <when>
+      LER presents their membership and
+      requests semantic resonance.
+    </when>
+    <ensures>
+      Present one semantic Entity group.
+      Include the applicable mentions from both
+      representations.
+      Preserve their authored values.
+    </ensures>
+  </scenario>
+  <scenario id="Reference.SurvivesDocumentEvolution" exercises="assertion:ReferenceMutabilityContinuity" boundary="persistence" origin="revisions/emergence-iib-final.xml#Reference.SurvivesDocumentEvolution">
+    <given>
+      An ordinary Document containing
+      resolved Codex Entity references.
+    </given>
+    <when>
+      Edit unrelated text, change its saved bytes,
+      relocate or adopt it, then reopen it.
+    </when>
+    <ensures>
+      Surviving references retain their meaning.
+      Their targets do not require renewed
+      historical authentication.
+    </ensures>
+  </scenario>
+  <scenario id="Document.MissingEntity" exercises="assertion:DocumentReferentialIndependence" boundary="authority" origin="revisions/emergence-iib-final.xml#Document.MissingEntity">
+    <given>
+      A Document refers to an absent Entity.
+    </given>
+    <when>
+      Edit, save and reopen the Document.
+    </when>
+    <ensures>
+      Ordinary Document operations succeed.
+      The reference remains authored information.
+      No target substitution occurs.
+    </ensures>
+  </scenario>
+  <scenario id="Document.KnowledgeOffline" exercises="assertion:DocumentReferentialIndependence assertion:DerivedReferenceDiagnostics" boundary="authority" origin="revisions/emergence-iib-final.xml#Document.KnowledgeOffline">
+    <given>
+      A Document containing semantic annotations
+      and an unavailable Knowledge provider.
+    </given>
+    <when>
+      Open, edit, render and save the Document.
+    </when>
+    <ensures>
+      Knowledge availability does not gate
+      Document operations.
+      Preserve semantic annotations.
+      Do not falsely classify every target as missing.
+    </ensures>
+  </scenario>
+  <scenario id="Reference.EntityRename" exercises="assertion:DerivedReferenceDiagnostics" boundary="coherence" origin="revisions/emergence-iib-final.xml#Reference.EntityRename">
+    <given>
+      LER displays legacy and newly authored
+      references to one Entity.
+    </given>
+    <when>
+      Rename that Entity through CARDex.
+    </when>
+    <ensures>
+      Applicable resolved presentations update.
+      The Document remains unchanged.
+      Unrelated Entity groups are not re-resolved.
+    </ensures>
+  </scenario>
+  <scenario id="Reference.RetiredAndRestored" exercises="assertion:DocumentReferentialIndependence assertion:DerivedReferenceDiagnostics" boundary="coherence" origin="revisions/emergence-iib-final.xml#Reference.RetiredAndRestored">
+    <given>
+      A Document refers to an existing Entity.
+    </given>
+    <when>
+      The Entity becomes unavailable and
+      is subsequently restored.
+    </when>
+    <ensures>
+      Preserve the original annotation throughout.
+      Update derived availability information.
+      Do not create Document history or dirty state.
+    </ensures>
+  </scenario>
+  <scenario id="Authorship.SelectedEntityIdentity" exercises="assertion:FaithfulReferenceAuthorship" boundary="identity" origin="revisions/emergence-iib-final.xml#Authorship.SelectedEntityIdentity">
+    <given>
+      A researcher explicitly selects Entity A.
+      Entity B is also available.
+    </given>
+    <when>
+      Semantic Link, Semantic Brush or Scry
+      commits the annotation.
+    </when>
+    <ensures>
+      Record Entity A's identity exactly.
+      Never substitute Entity B.
+    </ensures>
+  </scenario>
+  <scenario id="LER.ResolvedLegacyAuthoring" exercises="assertion:FaithfulReferenceAuthorship assertion:SemanticReferentIdentity" boundary="authority" origin="revisions/emergence-iib-final.xml#LER.ResolvedLegacyAuthoring">
+    <given>
+      LER displays an ordinary legacy reference
+      resolved to its canonical Entity.
+    </given>
+    <when>
+      The researcher invokes Semantic Link
+      or Semantic Brush from that group.
+    </when>
+    <ensures>
+      Create the intended new annotation.
+      Preserve the original legacy annotation.
+      The new mention joins the same semantic group.
+    </ensures>
+  </scenario>
 </scenarios>

@@ -6,6 +6,7 @@
   <adopt path="revisions/identification-i.xml" />
   <adopt path="revisions/emergence-iia.xml" />
   <adopt path="revisions/emergence-iib.xml" />
+  <adopt path="revisions/emergence-iib-final.xml" />
   <siteScope path="metamorphosis/chrysalis-i" />
   <siteScope path="src/knowledge-sqlite" />
 </registerSources>

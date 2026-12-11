@@ -14,7 +14,7 @@ import { expected, guid, historicalGuid } from './canonical-ledger.mjs';
  * scope. The caller compares the stored lexical value with the authored file. */
 export function prepareReferenceInterpretationLookup(db) {
   const query = db.prepare(`
-    -- <site id="reconciliation.find-exact-source" contributes="assertion:HistoricalReferenceContinuity assertion:CrossLanguageArchitecturalTraceability"/>
+    -- <site id="reconciliation.find-exact-source" contributes="assertion:AttributedReferenceReconciliation assertion:CrossLanguageArchitecturalTraceability"/>
     SELECT * FROM ReferenceReconciliation
     WHERE documentGuid = ? AND propertyId = ? AND sourceFingerprint = ?
     ORDER BY guid
@@ -37,6 +37,9 @@ export function confirmReferenceInterpretation(db, ledger, request, { check, ver
   const intent = { op: 'confirm-reference', operationId, source, target, revision, actorGuid: prior?.actorGuid ?? actor?.id };
   const result = ledger.mutate(intent, context => {
     verifySource();
+    const original = db.prepare('SELECT deletedUtc FROM Entity WHERE guid = ?').get(source.lexical);
+    if (original && !original.deletedUtc)
+      throw Error('The authored reference already identifies an available Entity. Edit the annotation to change it.');
     const entity = db.prepare('SELECT revision, deletedUtc FROM Entity WHERE guid = ?').get(target);
     if (!entity || entity.deletedUtc) throw Error('Candidate Entity is unavailable or retired');
     if (entity.revision !== revision) throw Error('Candidate Entity revision changed. Select the candidate again.');

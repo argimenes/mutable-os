@@ -953,7 +953,8 @@
       as a complete recoverable database.
     </ensures>
   </assertion>
-  <assertion id="HistoricalReferenceContinuity" concerns="concept:DocumentIdentity concept:CabinetKnowledgeAuthority" bearer="concept:CabinetKnowledgeAuthority concept:LocalEntityReferences" modality="requirement" origin="revisions/emergence-iib.xml#HistoricalReferenceContinuity">
+  <assertion id="HistoricalReferenceContinuity" concerns="concept:DocumentIdentity concept:CabinetKnowledgeAuthority" bearer="concept:CabinetKnowledgeAuthority concept:LocalEntityReferences" modality="observation" origin="revisions/emergence-iib.xml#HistoricalReferenceContinuity">
+    <note>Superseded for ordinary Codex Entity references by SemanticReferentIdentity and ReferenceMutabilityContinuity. This declaration records the earlier implementation model. Its evidence remains historical.</note>
     <scope>
       Interpretation of a historical
       Entity-reference Property.
@@ -979,8 +980,9 @@
   </assertion>
   <assertion id="AttributedReferenceReconciliation" concerns="concept:ActorIdentity concept:ParticipationSession concept:ApplicationSovereignty" bearer="concept:CabinetKnowledgeAuthority concept:LocalEntityReferences concept:Scry" modality="requirement" origin="revisions/emergence-iib.xml#AttributedReferenceReconciliation">
     <scope>
-      Explicit scholarly reconciliation of
-      a historical reference.
+      Explicit scholarly interpretation of a selected saved Property.
+      The interpretation remains separate from ordinary Entity resolution
+      and never replaces the Property’s authored referent.
     </scope>
     <when>
       A researcher discovers, selects,
@@ -1058,6 +1060,110 @@
     <ensures>
       Regenerating source locators does not
       establish behavioural qualification.
+    </ensures>
+  </assertion>
+  <assertion id="DocumentReferentialIndependence" concerns="concept:DocumentIdentity concept:ResourceOwnership" bearer="concept:DocumentIdentity concept:CabinetKnowledgeAuthority" modality="requirement" origin="revisions/emergence-iib-final.xml#DocumentReferentialIndependence">
+    <scope>
+      Independently authored Documents containing
+      references to Knowledge records.
+    </scope>
+    <when>
+      A referenced record is missing, retired,
+      unavailable or subsequently restored.
+    </when>
+    <ensures>
+      Referent availability does not determine
+      Document validity, mutability or persistence.
+    </ensures>
+    <ensures>
+      Preserve authored reference values unless
+      changed through an authorised Document operation.
+    </ensures>
+    <ensures>
+      Knowledge retirement or deletion does not
+      implicitly mutate referring Documents.
+    </ensures>
+  </assertion>
+  <assertion id="SemanticReferentIdentity" concerns="concept:CabinetKnowledgeAuthority concept:DocumentIdentity" bearer="concept:ScholarlyMediaExtension concept:CabinetKnowledgeAuthority concept:LocalEntityReferences" modality="requirement" origin="revisions/emergence-iib-final.xml#SemanticReferentIdentity">
+    <scope>
+      Recognised Codex and Mutable reference
+      representations.
+    </scope>
+    <when>
+      An annotation identifies a canonical
+      Knowledge record.
+    </when>
+    <ensures>
+      Interpret the reference according to its
+      established domain vocabulary.
+    </ensures>
+    <ensures>
+      Equivalent representations of the same
+      canonical identity resolve to the same object.
+    </ensures>
+    <ensures>
+      Preserve explicit distinctions between
+      genuinely different Knowledge authorities.
+    </ensures>
+  </assertion>
+  <assertion id="ReferenceMutabilityContinuity" concerns="concept:DocumentIdentity" bearer="concept:DocumentIdentity concept:ScholarlyMediaExtension" modality="requirement" origin="revisions/emergence-iib-final.xml#ReferenceMutabilityContinuity">
+    <scope>
+      Semantic references within evolving Documents.
+    </scope>
+    <when>
+      A Document is edited, reorganised, saved,
+      renamed, relocated or adopted.
+    </when>
+    <ensures>
+      An unchanged surviving semantic reference
+      retains its intended referent.
+    </ensures>
+    <ensures>
+      Document byte identity and historical origin
+      are not prerequisites for ordinary resolution.
+    </ensures>
+  </assertion>
+  <assertion id="FaithfulReferenceAuthorship" concerns="concept:ApplicationSovereignty concept:CabinetKnowledgeAuthority" bearer="concept:ScholarlyMediaExtension concept:LocalEntityReferences concept:Scry" modality="requirement" origin="revisions/emergence-iib-final.xml#FaithfulReferenceAuthorship">
+    <scope>
+      Explicit creation or reassignment of
+      an Entity-reference Property.
+    </scope>
+    <when>
+      A researcher selects an Entity and commits
+      an annotation through an authoring instrument.
+    </when>
+    <ensures>
+      Record exactly the intended Entity identity
+      in the intended Document extent.
+    </ensures>
+    <ensures>
+      Refuse substituted or superseded targets
+      and ineligible authoring contexts.
+    </ensures>
+    <ensures>
+      Subsequent referent availability does not
+      determine the validity of the committed Property.
+    </ensures>
+  </assertion>
+  <assertion id="DerivedReferenceDiagnostics" concerns="concept:ComputationalCoherence concept:OccurrencePresentation" bearer="concept:OccurrencePresentation concept:LocalEntityReferences" modality="requirement" origin="revisions/emergence-iib-final.xml#DerivedReferenceDiagnostics">
+    <scope>
+      Reference resolution and diagnostic presentation.
+    </scope>
+    <when>
+      Knowledge resolution succeeds, fails
+      or changes its observed outcome.
+    </when>
+    <ensures>
+      Distinguish missing records from unavailable
+      providers and pending resolution.
+    </ensures>
+    <ensures>
+      Diagnostics do not modify authored content,
+      revision, history, dirty state or saved bytes.
+    </ensures>
+    <ensures>
+      Ordinary editing does not incur continuous
+      Knowledge integrity checking.
     </ensures>
   </assertion>
 </assertions>

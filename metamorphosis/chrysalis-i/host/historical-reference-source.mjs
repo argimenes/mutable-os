@@ -7,7 +7,6 @@
  * [Storage token](../../ontology/glossary.md#term-token) — SHA-256 of the observed saved file bytes.
  */
 import fs from 'node:fs';
-import path from 'node:path';
 import { selectLocalFile } from './cabinet-files.mjs';
 const sameVersion = (left, right) => left.dev === right.dev && left.ino === right.ino &&
   left.size === right.size && left.mtimeNs === right.mtimeNs && left.ctimeNs === right.ctimeNs;
@@ -38,30 +37,4 @@ export async function captureSavedReferenceSource(folder, binding, interpretRefe
     selector, source: { document, property, lexical, fingerprint: image.token },
   }));
   return { key, document, token: image.token, properties, verifyCurrentSource };
-}
-
-/** Load the Cabinet owner's verified import manifest on first historical use.
- * The manifest is a retained qualification artifact, guarded by Cabinet ID,
- * exact included Document bytes and the canonical Entity's import provenance. */
-export function readReferenceProvenance(home, cabinet) {
-  const file = path.join(home, 'reference-provenance.json');
-  let stat;
-  try { stat = fs.lstatSync(file); }
-  catch (error) { if (error.code === 'ENOENT') return; throw error; }
-  if (!stat.isFile() || stat.nlink !== 1 || stat.size > 8 * 1024 * 1024)
-    throw Error('Invalid historical reference provenance manifest');
-  const manifest = JSON.parse(fs.readFileSync(file, 'utf8'));
-  if (manifest.version !== 1 || manifest.cabinet !== cabinet || !manifest.documents || !manifest.targets ||
-      !/^[a-f0-9]{64}$/.test(manifest.snapshot) || !/^[a-f0-9]{64}$/.test(manifest.graphHash))
-    throw Error('Historical reference provenance belongs to a different Cabinet or format');
-  return manifest;
-}
-
-/** Find this saved generation in the retained corpus witness. Absence withholds
- * source qualification. The caller still verifies the Entity's import evidence. */
-export function referenceCorpusBinding(manifest, capture) {
-  if (!manifest || !Object.hasOwn(manifest.documents, capture.key)) return;
-  const [document, token, archiveHash] = manifest.documents[capture.key];
-  if (document === capture.document && token === capture.token && /^[a-f0-9]{64}$/.test(archiveHash))
-    return { manifest, archiveHash };
 }

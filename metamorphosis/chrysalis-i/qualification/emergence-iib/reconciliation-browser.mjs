@@ -19,7 +19,8 @@ const { chromium } = createRequire(path.join(pkg, '../../atlas-viewer/package.js
 const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'emergence-iib-confirm-browser-'));
 const cabinet = path.join(temp, 'cabinet'), settings = path.join(temp, 'settings');
 const filename = 'Historical reference.ink';
-const lexical = '671ee7e7-ae1b-4a5a-9591-b40203d5108f';
+const lexical = randomUUID();
+const florence = '671ee7e7-ae1b-4a5a-9591-b40203d5108f';
 const actor = { id: randomUUID(), name: 'Witness researcher', createdUtc: new Date().toISOString() };
 const profile = { id: randomUUID(), actorId: actor.id, name: 'Research', preferences: {} };
 let browser, server;
@@ -29,7 +30,7 @@ try {
   await fs.writeFile(path.join(settings, 'profiles.json'),
     JSON.stringify({ version: 1, selected: profile.id, actors: [actor], profiles: [profile] }));
   const store = openCabinetKnowledge(cabinet);
-  const target = store.write({ id: lexical, operationId: randomUUID(), expected: null, fields: { name: 'Florence' } }).record;
+  const target = store.write({ id: florence, operationId: randomUUID(), expected: null, fields: { name: 'Florence' } }).record;
   store.deliverAudit();
   store.close();
 
@@ -86,10 +87,12 @@ try {
   const reconcile = ler.getByRole('button', { name: 'Reconcile this reference' });
   const confirm = ler.getByRole('button', { name: 'Confirm interpretation' });
   const proposal = ler.locator('.mention-proposal');
+  const inspect = ler.getByRole('button', { name: 'Inspect recorded interpretations' });
+  await inspect.click();
   await ler.getByText(/The opened Document differs from the saved source/).waitFor();
   assert.equal(await reconcile.count(), 0);
   await fs.writeFile(saved, bytes);
-  const refresh = ler.getByRole('button', { name: 'Refresh historical evidence' });
+  const refresh = ler.getByRole('button', { name: 'Refresh recorded interpretations' });
   await refresh.click();
   await reconcile.click();
   await proposal.getByText('Original identifier ' + lexical).waitFor();
@@ -117,13 +120,15 @@ try {
   await retry.waitFor();
   assert.equal(count(), 1);
   await retry.click();
-  await ler.getByRole('button', { name: /^Florence ·/ }).waitFor();
+  await ler.getByText(/Confirmed interpretation · Florence · Actor/).waitFor();
+  assert.equal(await ler.getByRole('button', { name: /^Florence ·/ }).count(), 0);
   assert.deepEqual(writes[1], writes[2]);
   assert.equal(count(), 1);
   assert.equal(await fs.readFile(saved, 'utf8'), bytes);
   await fs.writeFile(saved, replacement);
   await refresh.click();
-  await ler.getByRole('button', { name: new RegExp('^' + lexical + ' ·') }).waitFor();
+  await ler.getByText(/The opened Document differs from the saved source/).waitFor();
+  assert.equal(await ler.getByText(/Confirmed interpretation · Florence · Actor/).count(), 0);
   assert.equal(await ler.getByRole('button', { name: 'Inspect Florence in CARDex' }).count(), 0);
   await fs.writeFile(saved, bytes);
   await ler.getByRole('button', { name: 'Close LER' }).click();
@@ -131,17 +136,18 @@ try {
   await openDocument();
   await panel('Flint').locator('.folio:visible .flow').first().waitFor();
   await launch('LER').click();
-  await ler.getByRole('button', { name: /^Florence ·/ }).click();
-  await ler.getByText(/Confirmed interpretation · Actor/).waitFor();
+  await ler.getByRole('button', { name: new RegExp('^' + lexical + ' ·') }).click();
+  await inspect.click();
+  await ler.getByText(/Confirmed interpretation · Florence · Actor/).waitFor();
 
   const db = new Database(path.join(cabinet,'.mutable','mutable.db'), {readonly:true});
   try {
     const row = db.prepare('SELECT propertyId, lexical, actorGuid, targetGuid FROM ReferenceReconciliation').get();
     assert.deepEqual(row, { propertyId: property.id, lexical, actorGuid: actor.id, targetGuid: target.id });
-    assert.equal(db.prepare('SELECT revision FROM Entity WHERE guid=?').pluck().get(lexical), target.revision);
+    assert.equal(db.prepare('SELECT revision FROM Entity WHERE guid=?').pluck().get(florence), target.revision);
   } finally { db.close(); }
   assert.deepEqual(errors, []);
-  console.log(JSON.stringify({ chrome: browser.version(), equalGuidUnqualified: true, dismissedWithoutWrite: true,
+  console.log(JSON.stringify({ chrome: browser.version(), missingGuidStillAuthored: true, dismissedWithoutWrite: true,
     replacementBeforeFirstReadRefused: true, staleEvidenceCleared: true, staleFileRefused: true,
     equivalentRetry: true, originalPropertyPreserved: true, reopened: true }, null, 2));
 } finally {

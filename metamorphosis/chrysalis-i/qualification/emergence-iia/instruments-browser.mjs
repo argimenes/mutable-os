@@ -66,6 +66,10 @@ try {
   const additional = Number(process.env.INSTRUMENT_UNRELATED_MENTIONS ?? 0);
   const qualifiedGroups = process.env.INSTRUMENT_QUALIFIED_GROUPS === '1';
   const fixture = JSON.parse(native);
+  // The corrected projection counts pre-existing scalar Florence Properties
+  // in the same row as the newly linked extents.
+  const originalFlorence = fixture.standoff.filter(row => row.value === specimens.florence)
+    .reduce((total,row) => total + row.segments.length,0);
   const historical = extractHistoricalKnowledge(process.argv[2], cabinet);
   const db = new Database(path.join(cabinet, '.mutable', 'mutable.db'), { fileMustExist: true });
   const cabinetId = db.prepare("SELECT value FROM SchemaInfo WHERE key='vaultGuid'").pluck().get();
@@ -124,7 +128,8 @@ try {
   const flow = flint.locator('.folio:visible .flow[contenteditable]').filter({ hasText: 'You ask me in your letter' }).first();
   const query = scry.getByLabel('Scry command');
   const group = ler.locator('.mention-group').filter({ has: page.getByRole('button', { name: /^Florence · [0-9]+$/ }) });
-  const count = n => group.getByRole('button', { name: 'Florence · ' + n, exact: true }).waitFor();
+  const florenceButton = n => group.getByRole('button', { name: 'Florence · ' + (originalFlorence + n), exact: true });
+  const count = n => florenceButton(n).waitFor();
   const link = () => group.getByRole('button', { name: 'Link selection to Florence' }).click();
   const brush = () => group.getByRole('button', { name: 'Semantic Brush for Florence' }).click();
   const painting = ler.getByText(/Painting references to Florence/);
@@ -158,14 +163,14 @@ try {
     });
     measureMembership.observe(list, { childList: true, subtree: true });
   });
-  await group.getByRole('button', { name: 'Florence · 1', exact: true }).click();
+  await florenceButton(1).click();
   assert.equal(await page.evaluate(() => document.activeElement.closest('.pane').querySelector('.titlebar strong').textContent), 'LER');
   await link();
   await count(2);
   assert.equal(await page.evaluate(() => getSelection().direction), 'backward');
-  await group.getByRole('button', { name: 'Florence · 2', exact: true }).click();
+  await florenceButton(2).click();
   if (await group.locator('.mention').count() === 0)
-    await group.getByRole('button', { name: 'Florence · 2', exact: true }).click();
+    await florenceButton(2).click();
   assert.ok((await group.locator('.mention').allTextContents()).includes(phrases[1]));
   assert.deepEqual(await fs.readFile(path.join(cabinet, filename)), original);
   await flow.focus();
@@ -319,7 +324,7 @@ try {
   await scry.getByRole('button', { name: 'Link passages', exact: true }).click();
   await query.waitFor({ state: 'detached' });
   const expandedCount = Number((await group.locator('.group-title').textContent()).split(' · ')[1]);
-  assert.ok(expandedCount > 5);
+  assert.ok(expandedCount > originalFlorence + 5);
   evidence.scrySelectedCurrentTerm = true;
   // The expanded ranges are checked directly in the acknowledged native image.
   await flow.focus();
@@ -357,19 +362,36 @@ try {
   evidence.retiredOccurrence = true;
   assert.deepEqual(await page.evaluate(() => cleanupFailures), []);
   assert.deepEqual(errors, []);
+  await page.getByRole('button', { name: 'Save Workspace', exact: true }).click();
+  await page.locator('#notice').getByText('Workspace saved', { exact: true }).waitFor();
   await page.close();
   await stopHost();
 
-  const reopened = await browser.newPage();
+  const reopened = await browser.newPage({ viewport: { width: 1540, height: 960 } });
+  const reopenErrors = [];
+  reopened.on('pageerror', error => reopenErrors.push(error.message));
   await reopened.goto(await launchHost());
+  // The previous workspace can restore an instrument for its saved source.
+  // Explicitly reopen it after selecting the Document this witness measures.
+  const restoredLER = panel(reopened, 'LER');
+  if (await restoredLER.count()) {
+    await restoredLER.getByRole('button', { name: 'Close LER' }).click();
+    await restoredLER.waitFor({state:'detached'});
+  }
   await panel(reopened, 'Flint').locator('.tree button').filter({ hasText: filename }).click();
-  await panel(reopened, "Flint").locator(".folio:visible .flow").first().waitFor();
-  await launcher(reopened, 'LER').click();
+  await panel(reopened, 'Flint').locator('.tabbar .current').filter({ hasText: filename }).waitFor();
+  await reopened.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  // Deliver one click to the current launcher node after workspace restoration.
+  // The shell replaces the navigation nodes when a publication is selected.
+  if (!await restoredLER.count()) await launcher(reopened, 'LER').evaluate(button => button.click());
   try {
     await panel(reopened, 'LER').getByRole('button', { name: 'Florence · ' + expandedCount, exact: true }).waitFor({ timeout: 10000 });
   } catch (error) {
     const rows = await panel(reopened, 'LER').locator('.group-title').allTextContents();
+    const panes = await reopened.locator('.titlebar strong').allTextContents();
+    const instrument = await restoredLER.locator('.instrument').allTextContents();
     console.error(JSON.stringify({ notice: await reopened.locator('#notice').textContent(),
+      panes, instrument: instrument.map(text => text.slice(0,200)), reopenErrors,
       rows: rows.length, sample: rows.slice(0, 10), expected: expandedCount, evidence }));
     throw error;
   }

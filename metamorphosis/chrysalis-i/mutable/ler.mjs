@@ -12,9 +12,19 @@ import { armSemanticBrush, linkCapturedSelection } from './semantic-authoring.mj
 
 const diagnostics = {
   resolved: 'Resolved', unresolved: 'Unresolved reference', missing: 'Unresolved reference',
-  unqualified: 'Historical reference has no Cabinet qualification', ambiguous: 'Ambiguous reference',
+  unqualified: 'Unrecognised Entity reference', ambiguous: 'Ambiguous reference',
   unavailable: 'Target unavailable', retired: 'Retired Entity',
 };
+
+/** Describe the authored address when the reader has no record to display. */
+function referenceLabel(target) {
+  if (typeof target === 'string') return target;
+  return target.id + ' · ' + (target.cabinet ?? target.namespace);
+}
+
+function referenceName(target) {
+  return isCabinetKnowledgeTarget(target, 'entities') ? target.id : referenceLabel(target);
+}
 
 export const lerStylesheet = Object.freeze({
   id: 'instruments/ler@1', scope: 'component',
@@ -52,7 +62,7 @@ export function mountLER(panel, view, knowledge, signal, options = {}) {
   const list = el('div', 'group-list');
   list.setAttribute('aria-label', 'Local mentions in this Document');
   panel.append(tools, label, brushStatus, list);
-  const refreshAvailability = mountKnowledgeAvailability(panel, knowledge, signal);
+  mountKnowledgeAvailability(panel, knowledge, signal);
 
   // The mounted list owns one row per live reference key. Resolved records and
   // excerpt registrations survive changes to that group's mention membership.
@@ -63,24 +73,22 @@ export function mountLER(panel, view, knowledge, signal, options = {}) {
   let canLink = false;
   let scheduled = false;
   const owner = Symbol('LER emphasis');
-  const groups = view.observe(updateMembership, signal);
+  let groups;
+  let referenceCabinet;
+  // Failing admission selects a local-only projection for this mount.
+  let scopeUnavailable = false;
+  let stopObserving;
   const historical = mountReferenceInterpretations(panel, view, knowledge, signal, {
     ...options,
-    changed(lexicals) {
-      for (const lexical of lexicals) {
-        const row = rows.get(entityReferenceKey(lexical));
-        if (row) {
-          applyResolution(row, row.lookup);
-          if (expanded === row.key) historical.addPropertyEvidence(row.evidence, row.properties);
-          positionRow(row);
-        }
-      }
+    changed() {
+      const row = rows.get(expanded);
+      if (row) historical.addPropertyEvidence(row.evidence, row.properties, row.status);
     },
   });
 
   /** Apply a publisher's bounded set of dirty membership keys. A new key is
    * resolved once. Existing rows update their own count and expanded excerpts. */
-  /* <site id="ler.resolve-local-membership" contributes="assertion:MentionMembershipIndependence assertion:IncrementalMentionPresentation"/> */
+  /* <site id="ler.resolve-local-membership" contributes="assertion:MentionMembershipIndependence assertion:IncrementalMentionPresentation assertion:SemanticReferentIdentity"/> */
   function updateMembership(keys) {
     for (const key of keys) {
       const properties = groups.get(key);
@@ -99,7 +107,6 @@ export function mountLER(panel, view, knowledge, signal, options = {}) {
       row.properties = properties;
       row.count = [...properties.values()].reduce((total, segments) => total + segments.length, 0);
       updateTitle(row);
-      if (typeof row.target === 'string' && previous) applyResolution(row, row.lookup);
       if (expanded === key) refreshExcerpts(row);
       positionRow(row);
       if (!previous) queueResolution(row);
@@ -122,7 +129,7 @@ export function mountLER(panel, view, knowledge, signal, options = {}) {
     const targets = batch.map(([row]) => row.target);
     let results;
     try {
-      if (knowledgeLifetime?.aborted) throw Error('Knowledge retired');
+      if (scopeUnavailable || knowledgeLifetime?.aborted) throw Error('Knowledge unavailable');
       if (knowledge.resolveReferences) results = await knowledge.resolveReferences(targets, signal);
       else {
         const legacy = await knowledge.resolve(targets.filter(target => typeof target === 'string'), signal);
@@ -184,7 +191,7 @@ export function mountLER(panel, view, knowledge, signal, options = {}) {
     const group = el('section', 'mention-group');
     group.dataset.reference = key;
     const heading = el('div', 'mention-heading');
-    const row = { key, target, group, name: typeof target === 'string' ? target : target.id,
+    const row = { key, target, group, name: referenceName(target),
       count: 0, request: 0, linkable: false, properties: undefined, record: undefined };
     row.toggle = action('', () => {
       const previous = rows.get(expanded);
@@ -221,7 +228,7 @@ export function mountLER(panel, view, knowledge, signal, options = {}) {
     row.diagnostic = el('small', 'mention-diagnostic', 'Resolving reference');
     row.detail = el('div');
     row.description = el('small', 'mention-diagnostic');
-    row.identifier = el('small', 'mention-diagnostic', typeof target === 'string' ? target : target.id + ' · ' + target.cabinet);
+    row.identifier = el('small', 'mention-diagnostic', referenceLabel(target));
     row.snippets = el('div');
     row.evidence = el('div');
     row.detail.append(row.description, row.identifier, row.snippets, row.evidence);
@@ -245,15 +252,16 @@ export function mountLER(panel, view, knowledge, signal, options = {}) {
     if (row.toggle.textContent !== text) row.toggle.textContent = text;
   }
 
-  function applyResolution(row, result = {}) {
-    row.lookup = result;
-    const interpretation = typeof row.target === 'string' ? historical.summarise(row.properties) : undefined;
-    const { record, status } = interpretation ?? result;
+  /* <site id="ler.apply-reference-diagnostics" contributes="assertion:DerivedReferenceDiagnostics"/> */
+  function applyResolution(row, { record, status } = {}) {
+    row.status = status;
     row.record = record;
-    row.name = record?.name ?? (typeof row.target === 'string' ? row.target : row.target.id);
+    row.name = record?.name ?? referenceName(row.target);
     row.linkable = status === 'resolved' && !record?.deleted && entityReferenceKey(record?.target) === row.key;
     updateTitle(row);
-    row.diagnostic.textContent = diagnostics[status] ?? 'Resolving reference';
+    row.diagnostic.textContent = referenceCabinet && isCabinetKnowledgeTarget(row.target, 'entities') &&
+      row.target.cabinet !== referenceCabinet ? 'Reference belongs to another Cabinet' :
+      diagnostics[status] ?? 'Resolving reference';
     row.description.textContent = [record?.type, record?.description, record?.aliases?.join(', ')].filter(Boolean).join(' · ');
     row.description.hidden = !row.description.textContent;
     for (const [button, name] of [
@@ -267,6 +275,7 @@ export function mountLER(panel, view, knowledge, signal, options = {}) {
     if (row.brush) row.brush.disabled = !row.linkable && brush?.key !== row.key;
     if (row.inspect && typeof row.target === 'string')
       row.inspect.hidden = !isCabinetKnowledgeTarget(record?.target, 'entities');
+    if (expanded === row.key) historical.addPropertyEvidence(row.evidence, row.properties, status);
   }
 
   /** Keep an expanded row's Segment buttons and one subscription per Block.
@@ -274,7 +283,7 @@ export function mountLER(panel, view, knowledge, signal, options = {}) {
   function refreshExcerpts(row) {
     row.toggle.setAttribute('aria-expanded', 'true');
     row.detail.hidden = false;
-    if (typeof row.target === 'string') historical.addPropertyEvidence(row.evidence, row.properties);
+    historical.addPropertyEvidence(row.evidence, row.properties, row.status);
     const mentions = view.rows([...row.properties.values()].flat());
     const existing = new Map();
     for (const entry of row.blocks.values()) {
@@ -355,22 +364,36 @@ export function mountLER(panel, view, knowledge, signal, options = {}) {
     focused?.focus({ preventScroll: true });
   };
   /* <site id="ler.observe-entity" consumes="concept:ObserveKnowledgeCommit" contributes="assertion:KnowledgeObserverEligibility"/> */
-  const stop = knowledge.observe(event => {
-    const row = rows.get(entityReferenceKey(event.target ?? event.id));
+  function observeEntity(event) {
+    const row = rows.get(entityReferenceKey(event.target ?? event.id, referenceCabinet));
     if (event.kind === 'entities' && row) queueResolution(row);
-  }, signal);
+  }
   knowledgeLifetime?.addEventListener('abort', () => {
     for (const row of rows.values()) queueResolution(row);
   }, { signal, once: true });
   signal.addEventListener('abort', () => {
-    stop();
+    stopObserving?.();
     for (const row of rows.values()) closeExcerpts(row);
     brush?.close();
   }, { once: true });
-  updateMembership(groups.keys());
-  if ([...rows.values()].some(row => typeof row.target === 'string')) {
-    historical.refresh();
-    if (knowledge.historicalReferences && view.savedReferenceSource?.())
-      panel.append(action('Refresh historical evidence', () => { historical.refresh(); return refreshAvailability?.(); }));
+  /** Establish the publisher's semantic scope once per mounted instrument.
+   * If the acquisition fails or the publisher rejects the offered Cabinet,
+   * install local membership and navigation in the publisher's existing scope. */
+  function connectMembership(cabinet, unavailable = false) {
+    if (signal.aborted) return;
+    try {
+      groups = view.observe(updateMembership, signal, cabinet);
+    } catch (error) {
+      if (!cabinet || signal.aborted) throw error;
+      groups = view.observe(updateMembership, signal);
+      unavailable = true;
+    }
+    scopeUnavailable = unavailable;
+    referenceCabinet = unavailable ? undefined : cabinet;
+    if (!unavailable) stopObserving = knowledge.observe(observeEntity, signal);
+    updateMembership(groups.keys());
   }
+  if (knowledge.referenceCabinet)
+    void knowledge.referenceCabinet(signal).then(connectMembership, () => connectMembership(undefined, true)).catch(report);
+  else connectMembership();
 }

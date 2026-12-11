@@ -10,7 +10,7 @@ export const entityTypes = readableTypes(editionProperties.entityReference);
 /** Open a live inventory for one edition. Publish both old and new reference
  * keys once per observed membership delta. Ordinary offset rebasing keeps the
  * same Property and Segment handles and publishes no membership change. */
-export function observeMentions(view, changed) {
+export function observeMentions(view, changed, cabinet) {
   const { lease, surfaces } = view,
     byHeader = new Map(),
     segmentHeader = new Map(),
@@ -18,7 +18,7 @@ export function observeMentions(view, changed) {
   function replaceProperty(id, affected) {
     const old = byHeader.get(id),
       property = lease.semantics.property(id);
-    const key = property && entityTypes.includes(property.type) ? entityReferenceKey(property.value) : undefined;
+    const key = property && entityTypes.includes(property.type) ? entityReferenceKey(property.value, cabinet) : undefined;
     const next =
       key !== undefined
         ? { entity: key, segments: property.segments.map((s) => s.id) }

@@ -17,8 +17,6 @@ import { cabinetKnowledgeTarget, isCabinetKnowledgeTarget } from '@metamorphosis
 import { discoverSemanticRecords, inspectSemanticRecord } from './cabinet-semantic-read.mjs';
 import { guid, historicalGuid } from '../../../src/knowledge-sqlite/canonical-ledger.mjs';
 
-import { readReferenceProvenance, referenceCorpusBinding } from './historical-reference-source.mjs';
-
 function authorityError(code, message, cause) {
   return Object.assign(Error(message, { cause }), { code });
 }
@@ -85,8 +83,6 @@ export function openCabinetKnowledge(root) {
     const cabinet = foundation.vaultGuid;
     const currentNode = fs.lstatSync(current);
     const asRecord = row => recordFromEntity(row, cabinet);
-    let provenance;
-    let inspectedProvenance = false;
 
     /** Confirm we still own the installed current-store file immediately before
      * SQLite's synchronous commit. The server also checks grant and activation. */
@@ -184,43 +180,23 @@ export function openCabinetKnowledge(root) {
         const result = foundation.entities(request, checkCommitment, actor);
         return { record: asRecord(result.entity), committed: !committed && result.outcome !== 'already-equivalent' };
       },
-      /** Resolve saved historical Properties through their exact interpretation
-       * and eligible import proof. A disagreement remains visible. No
-       * decision here mutates a Document, Entity or interpretation. */
-      /* <site id="reconciliation.qualify-historical-source" contributes="assertion:HistoricalReferenceContinuity"/> */
-      resolveHistoricalReferences(capture) {
+      /** Inspect recorded interpretations for a deliberately requested saved
+       * lexical value. Evidence is returned separately from referent lookup. */
+      /* <site id="reconciliation.inspect-recorded-interpretations" contributes="assertion:AttributedReferenceReconciliation"/> */
+      inspectReferenceInterpretations(capture, lexical) {
         verifyCurrentStore();
         capture.verifyCurrentSource();
-        if (!inspectedProvenance) {
-          provenance = readReferenceProvenance(home, cabinet);
-          inspectedProvenance = true;
-        }
-        const binding = referenceCorpusBinding(provenance, capture);
+        if (typeof lexical !== 'string' || !lexical || lexical.length > 4096)
+          throw Error('Choose a saved lexical reference to inspect');
         return foundation.readHistoricalKnowledge((db, referenceInterpretations) => {
-          const entity = db.prepare('SELECT guid AS id,name,typename,revision,deletedUtc,attributes FROM Entity WHERE guid=?');
-          const records = new Map();
-          function getEntity(id) {
-            if (!records.has(id)) records.set(id, entity.get(id));
-            return records.get(id);
-          }
-          return capture.properties.map(({ selector, source }) => {
+          const name = db.prepare('SELECT name FROM Entity WHERE guid=?').pluck();
+          return capture.properties.filter(entry => entry.source.lexical === lexical).map(({ selector, source }) => {
             const associations = referenceInterpretations(source).filter(row => row.lexical === source.lexical);
-            const targets = new Set(associations.map(row => row.targetGuid));
-            const evidence = associations.map(row => ({ kind: 'confirmation', id: row.guid, actor: row.actorGuid, at: row.confirmedUtc }));
-            const map = binding?.manifest.targets;
-            const id = map && Object.hasOwn(map, source.lexical) ? map[source.lexical] : undefined;
-            const imported = id && getEntity(id);
-            const origin = imported && JSON.parse(imported.attributes ?? '{}').legacyImport;
-            if (origin && origin.snapshot === provenance.snapshot && origin.importRun === provenance.run &&
-                origin.sourceRecords?.some(record => record.file === 'graph/nodes/agents.json' &&
-                  record.legacyGuid === source.lexical && record.sourceHash === provenance.graphHash)) {
-              targets.add(id);
-              evidence.push({ kind: 'import', snapshot: provenance.snapshot, archiveHash: binding.archiveHash });
-            }
-            if (targets.size > 1) return { selector, source, status: 'ambiguous', evidence };
-            const record = targets.size ? getEntity(targets.values().next().value) : undefined;
-            const status = !record ? (targets.size ? 'missing' : 'unqualified') : record.deletedUtc ? 'retired' : 'resolved';
-            return { selector, source, status, evidence, record: record && asRecord(record) };
+            const evidence = associations.map(row => ({
+              id: row.guid, target: row.targetGuid, name: name.get(row.targetGuid),
+              actor: row.actorGuid, at: row.confirmedUtc,
+            }));
+            return { selector, source, evidence };
           });
         });
       },

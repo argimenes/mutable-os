@@ -40,9 +40,17 @@ export function mountScry(panel, view, knowledge, signal, dismiss) {
     clear = () => {},
     choices = [],
     literalTerm = initial,
+    latestEntityTerm,
     cursor = 0,
     target,
     candidate;
+  // Counts candidate choices and clearances within this Scry mount. An
+  // A→B→A sequence supersedes a confirmation captured before either gesture.
+  let candidateGeneration = 0;
+  function selectAuthoringCandidate(record) {
+    target = record;
+    candidateGeneration++;
+  }
   function preview() {
     clear();
     clear = source.preview(selected);
@@ -58,6 +66,12 @@ export function mountScry(panel, view, knowledge, signal, dismiss) {
   function search() {
     const v = query.value;
     const key = candidate || v.startsWith('@') ? 'entities' : v.startsWith('/') ? 'actions' : 'passages';
+    const term = v.replace(/^[*@/]/, '');
+    if (key === 'entities' && term !== latestEntityTerm) {
+      latestEntityTerm = term;
+      selectAuthoringCandidate(undefined);
+      if (!candidate) preview();
+    }
     /* <site id="scry.retain-literal-term" contributes="assertion:ScryQuerySelectionIndependence"/> */
     if (key === 'passages') literalTerm = v.replace(/^\*/, '');
     // Pending replacement leaves the current selection in place. Clear stale
@@ -66,7 +80,7 @@ export function mountScry(panel, view, knowledge, signal, dismiss) {
     paint();
     lookup.search(
       key,
-      v.replace(/^[*@/]/, ''),
+      term,
       (data, lifetime) => {
         if (key === 'entities')
           choices = data.map((r) => ({
@@ -80,7 +94,7 @@ export function mountScry(panel, view, knowledge, signal, dismiss) {
                 dismiss();
                 return;
               }
-              target = r;
+              selectAuthoringCandidate(r);
               preview();
             },
           }));
@@ -115,11 +129,18 @@ export function mountScry(panel, view, knowledge, signal, dismiss) {
       report,
     );
   }
+  /** Confirm the captured passages with the exact chosen Entity. A changed
+   * candidate or passage set during the provider check supersedes this gesture. */
+  /* <site id="scry.confirm-selected-entity" contributes="assertion:FaithfulReferenceAuthorship"/> */
   async function bind() {
     if (candidate) throw Error('This Scry request is choosing a candidate');
     if (!target || !selected.length) throw Error('Select passages and an entity');
+    const chosen = target;
     const confirmed = selected;
-    const resolved = await resolveAuthoringEntity(knowledge, target, signal);
+    const generation = candidateGeneration;
+    const resolved = await resolveAuthoringEntity(knowledge, chosen, signal);
+    if (candidate || candidateGeneration !== generation || selected !== confirmed)
+      throw Error('The selected Entity or passages changed. Confirm the current selection.');
     if (!source.link) throw Error('This source permits passage inspection only');
     source.link(resolved, confirmed);
     source.restore();
@@ -147,6 +168,7 @@ export function mountScry(panel, view, knowledge, signal, dismiss) {
   function chooseCandidate(request) {
     request.signal.throwIfAborted();
     candidate = request;
+    selectAuthoringCandidate(undefined);
     for (const button of panel.querySelectorAll(':scope > button'))
       if (button.textContent !== 'Check Knowledge availability') button.hidden = true;
     query.value = '@';

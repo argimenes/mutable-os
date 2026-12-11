@@ -98,6 +98,9 @@ export function createInkEmphasis(mountLifetime) {
 }
 /** Allocate stable keys on renderer reconciliation. Hover changes CSS only; a line
  * retains its resting path and its independently fading high-opacity path. */
+/** Install authored-Type drawing without a Knowledge dependency. Derived
+ * resolution in an instrument never enters this native geometry path. */
+/* <site id="ink.render-authored-reference" contributes="assertion:DocumentReferentialIndependence assertion:DerivedReferenceDiagnostics"/> */
 export function installEditionInk(views, emphasis) {
   const meanings = {
     [editionProperties.entityReference]: 'entity',

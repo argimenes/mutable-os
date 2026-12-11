@@ -74,7 +74,7 @@ export interface HistoricalReferenceEvidence {
   /** Original lexical value retained in the Document. */ lexical: string;
   /** SHA-256 of the saved image to which this interpretation applies. */ fingerprint: string;
 }
-export interface HistoricalReferenceView extends KnowledgeInspection {
+export interface HistoricalReferenceView {
   /** Identity and lexical evidence from the verified saved source. */ source: HistoricalReferenceEvidence;
   /** Authored rank and Block-local scalar extents for matching a live Property. */
   selector: {
@@ -82,24 +82,21 @@ export interface HistoricalReferenceView extends KnowledgeInspection {
     /** Segments in authored order, using half-open scalar ranges or point affinity. */
     segments: readonly Pick<import('../sdk.ts').StandoffSegment, 'block' | 'anchor'>[];
   };
-  /** Provenance returned for this exact Property, including both sides of a conflict. */
-  evidence: readonly (
-    | {
-        /** Explicit interpretation in the Cabinet ledger. */ kind: 'confirmation';
-        /** Durable interpretation ID. */ id: string;
-        /** Originating declared Actor ID. */ actor: string;
-        /** UTC commitment time. */ at: string;
-      }
-    | {
-        /** Exact source-level verification against a retained legacy import. */ kind: 'import';
-        /** Digest identifying the retained import inventory. */ snapshot: string;
-        /** SHA-256 of the archived Document. */ archiveHash: string;
-      }
-  )[];
+  /** Explicit interpretations for this saved Property, in the ledger-derived result. */
+  evidence: readonly {
+    /** Durable interpretation ID. */ id: string;
+    /** Original selected target GUID in the local graph. */ target: string;
+    /** Current name when the interpretation target exists. */ name?: string;
+    /** Originating declared Actor ID. */ actor: string;
+    /** UTC commitment time. */ at: string;
+  }[];
 }
 export interface KnowledgeReader {
   /** Families this provider can discover. Legacy readers expose their existing catalogue. */
   readonly families?: readonly RecordFamily[];
+  /** Durable graph identity of this pinned reader, for semantic mention grouping.
+   * Fails if the Cabinet acquisition is unavailable or the reader has retired. */
+  referenceCabinet?(signal?: AbortSignal): Promise<string>;
   /** Distinguish acquisition state from the outcome of a particular record query. */
   availability?(signal?: AbortSignal): Promise<{
     /** Store state within the continuous activation pinned by this reader. */
@@ -109,7 +106,7 @@ export interface KnowledgeReader {
   }>;
   /** Inspect saved historical Properties and their interpretations for a single
    * published source. This read does not establish an individual association. */
-  historicalReferences?(binding: SavedReferenceBinding, signal?: AbortSignal): Promise<readonly HistoricalReferenceView[]>;
+  historicalReferences?(binding: SavedReferenceBinding, lexical: string, signal?: AbortSignal): Promise<readonly HistoricalReferenceView[]>;
   /** Exact inspection under a durable target or an explicitly bound historical convention. */
   inspect?(kind: RecordFamily, target: string | KnowledgeTarget, signal?: AbortSignal,
     source?: 'codex/claim-reference' | 'codex/trait-reference'): Promise<KnowledgeInspection>;

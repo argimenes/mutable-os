@@ -52,10 +52,13 @@ export interface MentionRow {
   text: string;
 }
 export interface MentionSource {
-  /** Listen for membership changes. The returned live index groups Segment IDs by entity and Property IDs. */
+  /** Listen for membership changes. The returned live index groups Segment IDs
+   * by semantic referent and Property ID. The optional Cabinet comes from a
+   * pinned Knowledge reader and supplies the scope of ordinary Codex GUIDs. */
   observe(
     changed: (keys: readonly string[]) => void,
     signal: AbortSignal,
+    cabinet?: string,
   ): ReadonlyMap<string, ReadonlyMap<number, readonly number[]>>;
   /** Locate the publishing Cabinet's saved source without exposing a writer. */
   savedReferenceSource?(): { key: string; activation: string; token: string; document: string } | undefined;

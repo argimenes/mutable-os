@@ -16,9 +16,8 @@ function selectorKey({ order, segments }, lexical) {
 }
 
 function describeEvidence(row) {
-  return row.evidence.map(item => item.kind === 'confirmation'
-    ? 'Confirmed interpretation · Actor ' + item.actor + ' · ' + item.at + ' · ' + item.id
-    : 'Verified historical import · ' + item.snapshot + ' · source SHA-256 ' + item.archiveHash).join(' | ');
+  return row.evidence.map(item => ['Confirmed interpretation', item.name ?? item.target,
+    'Actor ' + item.actor, item.at, item.id].join(' · ')).join(' | ');
 }
 
 /** Bind an evidence lookup and optional independent confirmation to this LER
@@ -37,25 +36,24 @@ export function mountReferenceInterpretations(panel, view, knowledge, signal, op
   panel.append(status, announcement, proposal);
   const lookup = latestQuery(available);
   let bySelector = new Map();
-  let displayedLexicals = new Set();
+  let inspectedLexical;
   let active;
   let binding;
 
-  function refresh() {
+  function refresh(lexical) {
     if (available.aborted) return;
     binding = view.savedReferenceSource?.();
     if (!binding || !knowledge.historicalReferences) return;
+    inspectedLexical = lexical;
     lookup(async scope => {
-      try { return { values: await knowledge.historicalReferences(binding, scope) }; }
+      try { return { values: await knowledge.historicalReferences(binding, lexical, scope) }; }
       catch (error) { return { error }; }
     }, ({ values, error }) => {
-      const affected = displayedLexicals;
-      displayedLexicals = new Set();
       bySelector = new Map();
       if (error) {
         status.textContent = 'Historical reference evidence unavailable. ' + error.message;
         status.hidden = false;
-        changed(affected);
+        changed();
         return;
       }
       status.hidden = true;
@@ -63,31 +61,18 @@ export function mountReferenceInterpretations(panel, view, knowledge, signal, op
         const key = selectorKey(row.selector, row.source.lexical);
         // Equal saved selectors are ambiguous. No runtime handle may choose one.
         bySelector.set(key, bySelector.has(key) ? null : row);
-        displayedLexicals.add(row.source.lexical);
-        affected.add(row.source.lexical);
       }
-      changed(affected);
+      changed();
     });
   }
 
-  function getProperty(handle) {
+  function getProperty(handle, fingerprint = view.savedReferenceSource?.()?.token) {
     const current = view.historicalProperty?.(handle);
     if (!current) return;
     const key = selectorKey(current, current.lexical);
     const record = bySelector.get(key);
     if (record === null) return { status: 'ambiguous', evidence: [] };
-    return record;
-  }
-
-  function summarise(properties) {
-    const rows = [...properties.keys()].map(getProperty);
-    if (!rows.some(Boolean)) return;
-    const targets = new Set(rows.map(row => row?.record?.id ?? ''));
-    if (rows.some(row => row?.status === 'ambiguous') || targets.size > 1)
-      return { status: 'ambiguous' };
-    const first = rows.find(Boolean);
-    const status = rows.every(row => row?.status === first.status) ? first.status : 'ambiguous';
-    return { status, record: first.record };
+    if (record?.source.fingerprint === fingerprint) return record;
   }
 
   function retireProposal() {
@@ -150,7 +135,7 @@ export function mountReferenceInterpretations(panel, view, knowledge, signal, op
         const saved = await knowledge.confirmReference(openedBinding, state.attempt, origin);
         if (scope.aborted) return;
         retireProposal();
-        refresh();
+        refresh(original.lexical);
         announcement.textContent = 'Interpretation recorded in Cabinet Knowledge · ' + saved.guid;
         announcement.hidden = false;
       } catch (error) {
@@ -176,23 +161,36 @@ export function mountReferenceInterpretations(panel, view, knowledge, signal, op
     choose.focus({ preventScroll: true });
   }
 
-  function addPropertyEvidence(container, properties) {
+  /** Offer explicit evidence review for the lexical Properties in this group.
+   * A current canonical target is authoritative even if a separate decision
+   * was recorded earlier for its saved Property. */
+  function addPropertyEvidence(container, properties, referenceStatus) {
     container.replaceChildren();
+    const fingerprint = view.savedReferenceSource?.()?.token;
+    if (!knowledge.historicalReferences || !fingerprint) return;
+    const canReconcile = ['unqualified', 'missing', 'retired', 'ambiguous'].includes(referenceStatus);
+    const lexical = new Set();
     for (const [handle, segments] of properties) {
-      const row = getProperty(handle);
+      const original = view.historicalProperty?.(handle)?.lexical;
+      if (!original) continue;
+      lexical.add(original);
+      const row = getProperty(handle, fingerprint);
       if (!row) continue;
       const evidence = describeEvidence(row);
-      if (evidence) container.append(el('small', 'mention-diagnostic', [row.record?.name, evidence].filter(Boolean).join(' · ')));
-      if (chooseCandidate && knowledge.confirmReference && row.source && !row.evidence.some(item => item.kind === 'confirmation') &&
-          ['unqualified', 'missing', 'retired', 'ambiguous'].includes(row.status))
+      if (evidence) container.append(el('small', 'mention-diagnostic',
+        evidence + ' · Saved generation SHA-256 ' + row.source.fingerprint));
+      if (canReconcile && chooseCandidate && knowledge.confirmReference && row.source && !row.evidence.length)
         container.append(action('Reconcile this reference', () => propose(handle, row, segments)));
+    }
+    for (const value of lexical) {
+      const label = inspectedLexical === value ? 'Refresh recorded interpretations' : 'Inspect recorded interpretations';
+      container.append(action(label, () => refresh(value)));
     }
   }
 
   available.addEventListener('abort', () => {
     bySelector.clear();
-    displayedLexicals.clear();
     retireProposal();
   }, { once: true });
-  return { refresh, summarise, addPropertyEvidence };
+  return { addPropertyEvidence };
 }

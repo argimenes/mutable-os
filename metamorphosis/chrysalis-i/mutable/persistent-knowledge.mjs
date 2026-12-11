@@ -6,7 +6,7 @@
  * [Continuous Cabinet activation](../../ontology/glossary.md#concept-continuous-cabinet-activation) — interval owning a remote root and its tickets.
  * [Registration](../../ontology/glossary.md#term-registration) — independently revocable interest in future commits.
  */
-import { isCabinetKnowledgeTarget } from '@metamorphosis/chrysalis-i1/knowledge/identity';
+import { isCabinetKnowledgeTarget, isLocalEntityGuid, qualifyEntityReference } from '@metamorphosis/chrysalis-i1/knowledge/identity';
 import { createKnowledgeObservation } from './knowledge-observation.mjs';
 
 /** Compose authenticated Application acquisitions with the Cabinet and current
@@ -63,8 +63,9 @@ export function createCabinetKnowledgeAccess(transport, current, readParticipati
     /* <site id="knowledge.discover-capabilities" contributes="assertion:DiscoverableKnowledgeCapabilities"/> */
     const reader = {
       families,
-      historicalReferences(binding, signal) {
-        return invoke('knowledge-historical-references', { binding }, signal);
+      async referenceCabinet(signal) { return (await acquireTicket(signal)).cabinet; },
+      historicalReferences(binding, lexical, signal) {
+        return invoke('knowledge-historical-references', { binding, lexical }, signal);
       },
       /** Report store state without replacing this pinned acquisition. Reopen
        * the owning instrument after a Cabinet change to request a new one. */
@@ -82,21 +83,23 @@ export function createCabinetKnowledgeAccess(transport, current, readParticipati
           return { status: 'unavailable', message: error.message };
         }
       },
-      /** Resolve a batch of authored references without guessing a Cabinet for
-       * lexical GUIDs. Physical requests contain at most 100 matching IDs. */
+      /** Resolve authored Entity references in the pinned graph. A Codex UUID
+       * names a local Entity. A qualified target keeps its own Cabinet. Physical
+       * requests contain at most 100 distinct local identities. */
+      /* <site id="knowledge.resolve-authored-entity-reference" contributes="assertion:SemanticReferentIdentity assertion:DerivedReferenceDiagnostics"/> */
       async resolveReferences(targets, signal) {
         const requested = [...targets];
-        const qualified = requested.filter(target => isCabinetKnowledgeTarget(target, 'entities'));
-        const { cabinet } = qualified.length ? await acquireTicket(signal) : {};
-        const ids = [...new Set(qualified.filter(target => target.cabinet === cabinet).map(target => target.id))];
+        const needsCabinet = requested.some(target => isLocalEntityGuid(target) || isCabinetKnowledgeTarget(target, 'entities'));
+        const { cabinet } = needsCabinet ? await acquireTicket(signal) : {};
+        const qualified = requested.map(target => qualifyEntityReference(target, cabinet));
+        const ids = [...new Set(qualified.filter(target => target && target.cabinet === cabinet).map(target => target.id))];
         const records = new Map();
         for (let offset = 0; offset < ids.length; offset += 100) {
           const rows = await invoke('knowledge-references', { cabinet, ids: ids.slice(offset, offset + 100) }, signal);
           for (const row of rows) records.set(row.id, row);
         }
-        return requested.map(target => {
-          if (!isCabinetKnowledgeTarget(target, 'entities'))
-            return { status: typeof target === 'string' ? 'unqualified' : 'unavailable' };
+        return qualified.map(target => {
+          if (!target) return { status: 'unqualified' };
           if (target.cabinet !== cabinet) return { status: 'unavailable' };
           const record = records.get(target.id);
           return record ? { status: record.deleted ? 'retired' : 'resolved', record } : { status: 'missing' };
