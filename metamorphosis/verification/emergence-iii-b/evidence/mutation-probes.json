@@ -1,0 +1,61 @@
+{
+  "candidate": "fabc7af6fdac66e782bed7af3ce001a7f8bd9e0f",
+  "probes": [
+    {
+      "decision": "Allow the native resolver to construct a lease after negotiation retirement",
+      "source": "mutable/resources.mts",
+      "witness": "DocumentGateway.NarrowNegotiationRetirement",
+      "control": "pass",
+      "mutated": "failed",
+      "diagnostic": "the native resolver constructed a lease after retirement\n\n1 !== 0"
+    },
+    {
+      "decision": "Install Adoption after its request retires",
+      "source": "host/folder.mjs",
+      "witness": "DocumentGateway.AdoptionRetirementAcrossCommit before",
+      "control": "pass",
+      "mutated": "failed",
+      "diagnostic": "'Missing expected rejection.'"
+    },
+    {
+      "decision": "Ignore the retired Adoption response at the real HTTP boundary",
+      "source": "mutable/server.mjs",
+      "witness": "DocumentGateway.AdoptionRetirementAcrossCommit observes real HTTP cancellation before install",
+      "control": "pass",
+      "mutated": "failed",
+      "diagnostic": "'Missing expected rejection.'"
+    },
+    {
+      "decision": "Remove a settled Graph worker before detached delivery",
+      "source": "mutable/shared-knowledge-reads.mjs",
+      "witness": "Graph.CacheFillAfterMutation can invalidate work until detached delivery",
+      "control": "pass",
+      "mutated": "failed",
+      "diagnostic": "notice at microtask 3\n+ actual - expected\n\n+ 'delivered'\n- 'invalidated'"
+    },
+    {
+      "decision": "Deliver an outdated search page outside the observed-commit gate",
+      "source": "mutable/graph-gateway.mjs",
+      "witness": "Graph.CacheFillAfterMutation supersedes direct search after an observed SQLite commit",
+      "control": "pass",
+      "mutated": "failed",
+      "diagnostic": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'delivered'\n- 'changed'"
+    },
+    {
+      "decision": "Let independently admitted Graph roles share unqualified physical work",
+      "source": "mutable/graph-gateway.mjs",
+      "witness": "commits invalidate matching work and reactivation never joins an older scope",
+      "control": "pass",
+      "mutated": "failed",
+      "diagnostic": "Expected values to be strictly equal:\n\n3 !== 4"
+    },
+    {
+      "decision": "Register a demand retired by existing observers",
+      "source": "extensions/edition-mentions.mjs",
+      "witness": "MentionProjection.RetireAndReacquireDemand refuses retirement during Cabinet establishment",
+      "control": "pass",
+      "mutated": "failed",
+      "diagnostic": "'Missing expected exception (AbortError).'"
+    }
+  ]
+}

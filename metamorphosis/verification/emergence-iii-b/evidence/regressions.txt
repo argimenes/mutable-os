@@ -1,0 +1,13 @@
+Qualified runtime fabc7af6fdac66e782bed7af3ce001a7f8bd9e0f
+TypeScript and the independent SDK declaration fixture passed.
+78 of 78 focused architecture, authority and domain tests passed.
+404 of 404 Chrysalis runtime tests passed.
+147 of 147 SQLite tests passed.
+Chrome passed the Research Cabinet, offline shared Document, independent Application, route retirement, Profile and explicit interpretation witnesses.
+Both 64- and 512-group Flint/LER result files matched III-A.1 byte for byte. Twelve ordinary edits made zero file requests or LER row changes. Four authoring lookups requested one Entity each, with zero unrelated row recreation or modification.
+4 source files fingerprinted before and after. SHA-256 fingerprints and file presence matched.
+
+The Research Cabinet runner on interim f8d57894 emitted complete result JSON after its workflow passed, then stalled. Playwright logged the start of graceful Chrome closure without a terminal process event before the 75-second supervisory deadline. The runner exited 124 under that deadline. On fabc7af6 the unchanged witness with the same Chrome diagnostics emitted byte-identical result JSON. The Chrome process exited 0, graceful close completed and the runner exited 0. The observed stall was after the final application stop and result emission. The underlying Chrome cleanup cause remains undetermined.
+
+Glossary
+Bounded work counts operations as unrelated data grows. See ../../../ontology/glossary.md#term-bounded-work.

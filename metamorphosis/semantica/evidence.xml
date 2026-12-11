@@ -1184,4 +1184,121 @@
     <observed>TypeScript, 62 focused cases, 404 runtime tests and 147 SQLite cases passed. The Profile receipt retains original attribution. Both instrument result files match their earlier work comparison byte for byte.</observed>
     <limitations>The work comparison counts observed browser work. The composed Service case does not qualify a generic domain receipt.</limitations>
   </record>
+  <record id="EmergenceIIIBNativeAndDemandBaseline" revision="c00e2bfd9a7fac4b2c166e71da4f63ce12d99d37" kind="reported-execution" producer="Emergence III-B qualification" locator="../verification/emergence-iii-b/evidence/exact-baseline.tap" result="conflict">
+    <contradicts ref="scenario:DocumentGateway.NarrowNegotiationRetirement" />
+    <contradicts ref="scenario:DocumentGateway.AdoptionRetirementAcrossCommit" />
+    <contradicts ref="scenario:MentionProjection.RetireAndReacquireDemand" />
+    <procedure>Exercise the III-B witnesses over the unmodified III-A.1 runtime in a disposable archive.</procedure>
+    <expected>An expired opener cannot allocate a lease, a pre-install Adoption cannot publish, and a re-entrantly retired demand cannot register.</expected>
+    <observed>The native resolver constructed a lease and the pending Adoption installed its destination. Cabinet establishment retained a retired observer. Post-install preservation and ordinary mention reacquisition passed.</observed>
+    <limitations>The negative Adoption witness concerns the before-install branch. The after-install check already preserved the outcome.</limitations>
+  </record>
+  <record id="EmergenceIIIBGraphDeliveryBaseline" revision="7549c0724d44edbe3bb6df33ca68906ef54e3d67" kind="reported-execution" producer="Emergence III-B qualification" locator="../verification/emergence-iii-b/evidence/graph-delivery-baseline.tap" result="conflict">
+    <contradicts ref="scenario:Graph.CacheFillAfterMutation" />
+    <procedure>Deliver a relevant change at controlled promise boundaries after physical settlement.</procedure>
+    <expected>A physically complete result remains open to invalidation until detached delivery.</expected>
+    <observed>At microtask three the old result was no longer indexed for invalidation yet had not been issued.</observed>
+    <limitations>Deterministic production helper check without domain or transport substitution claims.</limitations>
+  </record>
+  <record id="EmergenceIIIBGraphSearchBaseline" revision="f8d57894c41b3e8438da51a6852c29c182c90236" kind="reported-execution" producer="Emergence III-B qualification" locator="../verification/emergence-iii-b/evidence/graph-search-baseline.tap" result="conflict">
+    <contradicts ref="scenario:Graph.CacheFillAfterMutation" />
+    <contradicts ref="scenario:Graph.InterestRetirementAcrossObservedCommit" />
+    <procedure>Hold a real search snapshot, establish a real SQLite rename and allow the previous page to return after the observed notice.</procedure>
+    <expected>The superseded page is rejected as changed.</expected>
+    <observed>The old page delivered successfully before the direct search repair.</observed>
+    <limitations>Independent source review identified the direct search path. This control exercises production Graph and the real canonical store.</limitations>
+  </record>
+  <record id="EmergenceIIIBGraphAndOutcomes" revision="fabc7af6fdac66e782bed7af3ce001a7f8bd9e0f" kind="reported-execution" producer="Emergence III-B qualification" locator="../verification/emergence-iii-b/evidence/focused.tap" result="pass">
+    <supports ref="scenario:Graph.SharedEligibleRead" />
+    <supports ref="scenario:Graph.CancelOneWaiter" />
+    <supports ref="scenario:Graph.CacheScopeIsolation" />
+    <supports ref="scenario:Graph.CacheFillAfterMutation" />
+    <supports ref="scenario:Graph.UnavailableNotMissing" />
+    <supports ref="scenario:Graph.SameCabinetReactivationLateRead" />
+    <supports ref="scenario:Graph.InterestRetirementAcrossObservedCommit" />
+    <supports ref="scenario:Gateway.EventsAcknowledgedOutcome" />
+    <supports ref="scenario:Gateway.EventSubscriberIsolation" />
+    <procedure>Exercise the ordinary Gateway and controlled pending transport, real SQLite writes and receipts, separate Cabinet activations, late work, and ordered observers. Hold direct search pages after a physical read.</procedure>
+    <expected>Retirement withdraws only the applicable deliveries. Foreign, replaced and superseded results cannot seed current projections. Observed commits keep their original receipt and attribution.</expected>
+    <observed>Batches stayed bounded. Peer work survived individual retirement. The old activation and superseded reads and search pages were refused. A held acknowledgement retried once through the canonical receipt and retained its Actor. Duplicate, older and failing observers did not displace a healthy observer.</observed>
+    <limitations>Canonical delete and restore use the existing maintenance authority between activations. Notifications qualify observed changes under the admitted host, without inference about external writes.</limitations>
+  </record>
+  <record id="EmergenceIIIBNativeDocument" revision="fabc7af6fdac66e782bed7af3ce001a7f8bd9e0f" kind="reported-execution" producer="Emergence III-B qualification" locator="../verification/emergence-iii-b/evidence/focused.tap" result="pass">
+    <supports ref="scenario:DocumentGateway.SharedSession" />
+    <supports ref="scenario:DocumentGateway.ReleaseOneLease" />
+    <supports ref="scenario:DocumentGateway.NarrowNegotiationRetirement" />
+    <supports ref="scenario:DocumentGateway.AdoptionRetirementAcrossCommit" />
+    <supports ref="scenario:Service.RetirementIsolation" />
+    <procedure>Use the real Gateway and native ResourceService with draft, pending resolver, independent peers, protected source and controlled local storage. Repeat pre-install retirement through the real HTTP handler.</procedure>
+    <expected>Retired negotiation cannot allocate a new lease or install Adoption. Admitted leases and installed outcomes preserve their own authority.</expected>
+    <observed>No early retired lease was constructed. Pre-install retirement disposed of the staged Adoption. The post-install binding remained readable once, with its original source and installed assets intact. A peer saved under its native lease.</observed>
+    <limitations>A fresh acquire verifies the existing destination. There is no participant-scoped replayable Adoption acknowledgement.</limitations>
+  </record>
+  <record id="EmergenceIIIBDocumentBrowser" revision="fabc7af6fdac66e782bed7af3ce001a7f8bd9e0f" kind="reported-execution" producer="Emergence III-B qualification" locator="../verification/emergence-iii-b/evidence/document.json" result="pass">
+    <supports ref="scenario:DocumentGateway.IndependentPresentation" />
+    <supports ref="scenario:DocumentGateway.OfflineKnowledge" />
+    <supports ref="scenario:Document.KnowledgeOffline" />
+    <procedure>Open asserted reference values in production Flint with an unavailable Knowledge store and two independent occurrences of one file.</procedure>
+    <expected>The ordinary edit, history, navigation, presentation, manual Save and reopen preserve authored values while diagnostics remain derived.</expected>
+    <observed>Shared edits were visible in both occurrences with distinct typography and browser focus. Editing made no Knowledge requests. Undo, Redo, Save and reopen worked while authored identities and file cleanliness survived availability diagnostics.</observed>
+    <limitations>The real Chrome fixture forces host Knowledge unavailability in a disposable local Cabinet.</limitations>
+  </record>
+  <record id="EmergenceIIIBDirtyRetirement" revision="fabc7af6fdac66e782bed7af3ce001a7f8bd9e0f" kind="reported-execution" producer="Emergence III-B qualification" locator="../verification/emergence-iii-b/evidence/routes.json" result="pass">
+    <supports ref="scenario:DocumentGateway.DirtyEviction" />
+    <procedure>Use production Flint to close a dirty writer and release its sibling concurrently. Exercise the existing veto and explicit discard.</procedure>
+    <expected>The final dirty lease cannot be silently disposed and the stored image remains intact.</expected>
+    <observed>The retained writer still displayed edited bytes after the sibling's release and veto. Explicit discard restored the unchanged file.</observed>
+    <limitations>The test exercises lifecycle disposition through the dirty-last-owner guard.</limitations>
+  </record>
+  <record id="EmergenceIIIBMentionDemand" revision="fabc7af6fdac66e782bed7af3ce001a7f8bd9e0f" kind="reported-execution" producer="Emergence III-B qualification" locator="../verification/emergence-iii-b/evidence/focused.tap" result="pass">
+    <supports ref="scenario:MentionProjection.ResonanceWithoutLER" />
+    <supports ref="scenario:MentionProjection.RetireAndReacquireDemand" />
+    <procedure>Observe real Document edits and individual edition demand. Retire LER, preserve Ink resonance, release the final observer, then edit before fresh acquisition.</procedure>
+    <expected>Independent consumers preserve membership. Final release drops projection observation only. Fresh membership reflects current local and foreign authored identities.</expected>
+    <observed>Final demand released all counted subscriptions. Fresh acquisition used intervening authored values and grouped equivalent local references. Re-entrant retirement was refused before registration.</observed>
+    <limitations>Native work counters describe holder subscriptions and authoring calls. Chrome independently compares the ordinary typing workload.</limitations>
+  </record>
+  <record id="EmergenceIIIBMentionSurfaceAgreement" revision="fabc7af6fdac66e782bed7af3ce001a7f8bd9e0f" kind="reported-execution" producer="Emergence III-B qualification" locator="../verification/emergence-iii-b/evidence/research.json" result="pass">
+    <supports ref="scenario:MentionProjection.CardexLERAgreement" />
+    <procedure>Compare production LER and CARDex against actual historical scalar and newly qualified references in a disposable Research Cabinet. Supplement with the equal foreign GUID fixture in focused TAP.</procedure>
+    <expected>Both report five local mentions and the foreign identity remains separate.</expected>
+    <observed>LER and CARDex agree on one local group with five mentions. The focused fixture maintains an independent foreign group and preserves authored values.</observed>
+    <limitations>The foreign counterexample uses the same native projection with controlled Document content. The browser run exercises the actual local research material.</limitations>
+  </record>
+  <record id="EmergenceIIIBFoundationRegression" revision="fabc7af6fdac66e782bed7af3ce001a7f8bd9e0f" kind="reported-execution" producer="Emergence III-B qualification" locator="../verification/emergence-iii-b/evidence/focused.tap" result="pass">
+    <supports ref="scenario:Service.RawFactoryBoundary" />
+    <supports ref="scenario:Service.AuthorityManagedAdapterIdentity" />
+    <supports ref="scenario:Service.RequiredNonGrantPortFailure" />
+    <supports ref="scenario:Service.RequiredAcquisitionLifetimeLoss" />
+    <supports ref="scenario:Service.ReadinessAdmissionRace" />
+    <supports ref="scenario:Service.NonCooperativeBootCancellation" />
+    <supports ref="scenario:Service.VetoedBootCancellation" />
+    <supports ref="scenario:Service.ComposedRetirementAndOutcome" />
+    <supports ref="scenario:Service.DependencyFailure" />
+    <supports ref="scenario:Service.IndependentConsumerRetirement" />
+    <supports ref="scenario:Service.ReplaceProvider" />
+    <procedure>Repeat the III-A.1 service integrity suite, real Document identity witness and the named earlier lifecycle tests.</procedure>
+    <expected>Prior Service authority, readiness and retirement remain independent and exact under the new domain work.</expected>
+    <observed>All named witnesses passed. The dependency failure fixture still blocks its actual dependant while the unrelated branch becomes ready.</observed>
+    <limitations>The composed fixture's attributed commit is local to that witness. The real Graph receipt has its own separately qualified record.</limitations>
+  </record>
+  <record id="EmergenceIIIBMutationControls" revision="fabc7af6fdac66e782bed7af3ce001a7f8bd9e0f" kind="reported-execution" producer="Emergence III-B qualification" locator="../verification/emergence-iii-b/evidence/mutation-probes.json" result="pass">
+    <addresses ref="assertion:GraphGenerationScopedReadCoherence" />
+    <addresses ref="assertion:DocumentNegotiationAndLeaseIndependence" />
+    <addresses ref="assertion:MentionProjectionConsumerIndependence" />
+    <procedure>Mutate one production decision per disposable archive, after its clean named witness passes.</procedure>
+    <expected>Each deliberate violation causes the intended witness to fail.</expected>
+    <observed>Seven clean controls passed and seven mutated witnesses failed on their targeted condition.</observed>
+    <limitations>The altered source was used only in isolated probes and is absent from the candidate.</limitations>
+  </record>
+  <record id="EmergenceIIIBProductionPreservation" revision="fabc7af6fdac66e782bed7af3ce001a7f8bd9e0f" kind="reported-execution" producer="Emergence III-B qualification" locator="../verification/emergence-iii-b/evidence/regressions.txt" result="pass">
+    <addresses ref="assertion:DocumentReferentialIndependence" />
+    <addresses ref="assertion:IncrementalMentionPresentation" />
+    <addresses ref="assertion:GraphGenerationScopedReadCoherence" />
+    <addresses ref="assertion:DocumentNegotiationAndLeaseIndependence" />
+    <procedure>Run TypeScript, focused, runtime and SQLite tests, then Chrome suites on disposable fixtures and compare two unrelated mention-group populations.</procedure>
+    <expected>Native authoring, scoped reads, stored outcomes and unrelated typing work remain available and bounded.</expected>
+    <observed>78 focused, 404 runtime and 147 SQLite cases passed. Chrome workflows exited successfully at the candidate. Both Flint/LER JSON results matched the corresponding III-A.1 results byte for byte.</observed>
+    <limitations>One earlier run stalled during Chrome teardown after emitting result JSON. Work counters do not measure perceived timing.</limitations>
+  </record>
 </evidence>

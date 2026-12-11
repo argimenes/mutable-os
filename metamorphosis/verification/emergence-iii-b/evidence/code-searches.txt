@@ -1,0 +1,42 @@
+Ordinary source search controls at fabc7af6. Each search counts distinct matching files.
+
+rg -l knowledge-resolve|GraphGateway|createSharedKnowledgeReads metamorphosis/chrysalis-i src/knowledge-sqlite -g *.mjs -g *.mts
+
+metamorphosis/chrysalis-i/qualification/persistence-iia/independent-recovery.test.mjs
+metamorphosis/chrysalis-i/qualification/persistence-i/authority.test.mjs
+metamorphosis/chrysalis-i/qualification/resident-services/gateways.test.mjs
+metamorphosis/chrysalis-i/qualification/emergence-iii-b/graph.test.mjs
+metamorphosis/chrysalis-i/mutable/app.mjs
+metamorphosis/chrysalis-i/mutable/persistent-knowledge.mjs
+metamorphosis/chrysalis-i/mutable/shared-knowledge-reads.mjs
+metamorphosis/chrysalis-i/mutable/cabinet-service.mjs
+metamorphosis/chrysalis-i/mutable/graph-gateway.mjs
+
+rg -l publishAdoptedImage|createDocumentGateway|requireDocumentGateway|resources.adopt metamorphosis/chrysalis-i src/knowledge-sqlite -g *.mjs -g *.mts
+
+metamorphosis/chrysalis-i/qualification/resident-services/gateways.test.mjs
+metamorphosis/chrysalis-i/qualification/emergence-iii-b/document.test.mjs
+metamorphosis/chrysalis-i/test/emergence-ib.test.mjs
+metamorphosis/chrysalis-i/mutable/app.mjs
+metamorphosis/chrysalis-i/mutable/providers/flint-files.mts
+metamorphosis/chrysalis-i/qualification/emergence-iii-a1/document-generics.test.mjs
+metamorphosis/chrysalis-i/host/cabinet-adoption.mjs
+metamorphosis/chrysalis-i/mutable/document-gateway.mts
+metamorphosis/chrysalis-i/mutable/cabinet-service.mjs
+
+rg -l createMentionProjection|observeMentions|setResonance|entityReferenceKey metamorphosis/chrysalis-i src/knowledge-sqlite -g *.mjs -g *.mts
+
+metamorphosis/chrysalis-i/media/knowledge-reference.mjs
+metamorphosis/chrysalis-i/extensions/edition.mts
+metamorphosis/chrysalis-i/extensions/edition-context.mts
+metamorphosis/chrysalis-i/qualification/emergence-iii-b/mentions.test.mjs
+metamorphosis/chrysalis-i/extensions/edition-mentions.mjs
+metamorphosis/chrysalis-i/qualification/emergence-iia/interaction.test.mjs
+metamorphosis/chrysalis-i/mutable/cardex.mjs
+metamorphosis/chrysalis-i/qualification/emergence-iib-final/referents.test.mjs
+metamorphosis/chrysalis-i/qualification/resident-services/mentions.test.mjs
+metamorphosis/chrysalis-i/mutable/mentions.mjs
+metamorphosis/chrysalis-i/mutable/semantic-authoring.mjs
+metamorphosis/chrysalis-i/mutable/ler.mjs
+metamorphosis/chrysalis-i/qualification/emergence-iib/ler-excerpts.test.mjs
+metamorphosis/chrysalis-i/test/emergence-ib.test.mjs

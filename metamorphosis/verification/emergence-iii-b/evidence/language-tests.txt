@@ -1,0 +1,6 @@
+........................
+----------------------------------------------------------------------
+Ran 24 tests in 0.152s
+
+OK
+Validated 3 patterns, 10 specialisations and 3 composition(s). Structural validation only.

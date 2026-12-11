@@ -770,10 +770,17 @@ These identifiers resolve the short definitions beside the code. The component n
 | <a id="term-provider"></a>Provider | Named asynchronous source of candidates. |
 | <a id="term-presentation-root"></a>Presentation scope | Root of this presentation. |
 
+### Q
+
+| Term | Meaning in this implementation |
+|---|---|
+| <a id="term-qualified-identity"></a>Qualified Knowledge identity | Durable Cabinet identity, record family and record GUID together. An eligible reader resolves that identity within one exact Cabinet activation. |
+
 ### R
 
 | Term | Meaning in this implementation |
 |---|---|
+| <a id="concept-resource-ownership"></a>Resource ownership | The authority that admits, changes and relinquishes a resource or its binding. An Application may hold an independent lease while the resource authority retains commitment policy. |
 | <a id="term-range-endpoints"></a>Range endpoints | Block-local scalar gaps. |
 | <a id="term-range-write"></a>Range write | A native Range.setStart or setEnd call recorded by the probe. |
 | <a id="term-reactive-root"></a>Reactive root | Solid owner collecting effects and child cleanup. |
