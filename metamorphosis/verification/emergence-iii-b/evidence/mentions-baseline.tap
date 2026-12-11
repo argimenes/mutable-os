@@ -1,0 +1,36 @@
+(node:62976) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:62978) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: MentionProjection.RetireAndReacquireDemand uses current authored identities
+ok 1 - MentionProjection.RetireAndReacquireDemand uses current authored identities
+  ---
+  duration_ms: 26.236375
+  ...
+# Subtest: MentionProjection.RetireAndReacquireDemand refuses retirement during Cabinet establishment
+not ok 2 - MentionProjection.RetireAndReacquireDemand refuses retirement during Cabinet establishment
+  ---
+  duration_ms: 5.176
+  location: '/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/qualification/emergence-iii-b/mentions.test.mjs:94:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception (AbortError).'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    name: 'AbortError'
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/qualification/emergence-iii-b/mentions.test.mjs:100:10)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 356.369917
