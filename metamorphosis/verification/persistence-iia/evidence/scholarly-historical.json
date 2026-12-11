@@ -1,0 +1,20 @@
+{
+  "chrome": "158.0.8127.108",
+  "sourceContentHash": "6916dca9559548deb212f34b3528fbac486b16dc29833fb731c45473ade44b52",
+  "authoredProperty": "5d2b1686-ace0-463a-bfc0-e3f8312f390d",
+  "requestsBeforeGesture": 0,
+  "requests": [
+    {
+      "op": "knowledge-acquire"
+    },
+    {
+      "op": "knowledge-inspect",
+      "kind": "claims",
+      "source": "codex/trait-reference",
+      "id": "0049d422-cc5f-4528-bc61-a6dc38d5fc4b"
+    }
+  ],
+  "display": "Trait · unfortunate · 0049d422-cc5f-4528-bc61-a6dc38d5fc4b · b6850bc3-715c-4317-a0be-3da0cd37c024\n\nAccordingTo · Luca Landucci (b.1436 - d. 1516; apothecary) · 5d9cbd12-a35b-4b1c-9130-36c6786145b2\n\nSubject · The country round Prato · 29af941f-e448-4e4f-9fc4-b6499675ec59\n\nCharacteristic · unfortunate · 6f55ecdb-e1a9-4dc7-b881-9d801c65c924\n\nat-time · On 1471/May/27 --:--:-- · d698e5d7-7df8-4a21-80f2-0fbce696fa0b · On 1471/May/27 --:--:--\n\n2026-10-04T11:59:09.013Z · Claim-expression-and-kind-v1\n\nClose",
+  "authoredBytesPreserved": true,
+  "pageErrors": []
+}

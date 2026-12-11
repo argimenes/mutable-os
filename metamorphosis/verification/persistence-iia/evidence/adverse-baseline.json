@@ -1,0 +1,16 @@
+{
+  "baseline": "fd827e83d5b8bb14148a0db9788bf7192698e10a",
+  "pair": {
+    "manifestVersion": 1,
+    "atomicAcrossDatabases": false,
+    "receiptsDeliveredDuringBackup": 1,
+    "restoredOutcome": "committed",
+    "retryReturnedEntityId": true,
+    "entityPresentAfterRetry": false
+  },
+  "activation": {
+    "acceptedOldRead": true,
+    "oldWritesSent": 1,
+    "oldObserverEntries": 1
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "records": {
+    "trait": {
+      "id": "0049d422-cc5f-4528-bc61-a6dc38d5fc4b",
+      "revision": 1,
+      "expression": "unfortunate",
+      "subject": {
+        "target": {
+          "cabinet": "b6850bc3-715c-4317-a0be-3da0cd37c024",
+          "namespace": "mutable/cabinet-knowledge@1",
+          "family": "entities",
+          "id": "29af941f-e448-4e4f-9fc4-b6499675ec59"
+        },
+        "status": "resolved",
+        "name": "The country round Prato",
+        "role": "Subject"
+      },
+      "characteristic": {
+        "target": {
+          "cabinet": "b6850bc3-715c-4317-a0be-3da0cd37c024",
+          "namespace": "mutable/cabinet-knowledge@1",
+          "family": "entities",
+          "id": "6f55ecdb-e1a9-4dc7-b881-9d801c65c924"
+        },
+        "status": "resolved",
+        "name": "unfortunate",
+        "role": "type-of"
+      },
+      "time": {
+        "year": 1471,
+        "month": 5,
+        "day": 27,
+        "precision": null
+      },
+      "attribution": {
+        "createdByActorGuid": null,
+        "createdUtc": "2026-10-04T11:59:09.013Z",
+        "lastUpdatedByActorGuid": null,
+        "modifiedUtc": "2026-10-04T12:13:31.588Z"
+      },
+      "evidence": [
+        "cff6dcd7-8201-4f39-8ef6-452adf1b919e"
+      ]
+    },
+    "event": {
+      "id": "c7a21d85-e92b-4867-8ca9-7697f56ba4ee",
+      "expression": "Adam presented his son to the public for the first time",
+      "roles": [
+        "With",
+        "With",
+        "Subject",
+        "Object"
+      ]
+    },
+    "relationship": {
+      "id": "a9e36c7f-b87a-4d28-b9e1-ea5e97e7c1ad",
+      "type": "dominant-in",
+      "endpoints": [
+        {
+          "target": {
+            "cabinet": "b6850bc3-715c-4317-a0be-3da0cd37c024",
+            "namespace": "mutable/cabinet-knowledge@1",
+            "family": "entities",
+            "id": "5d9cbd12-a35b-4b1c-9130-36c6786145b2"
+          },
+          "status": "resolved",
+          "name": "Luca Landucci (b.1436 - d. 1516; apothecary)",
+          "role": "source"
+        },
+        {
+          "target": {
+            "cabinet": "b6850bc3-715c-4317-a0be-3da0cd37c024",
+            "namespace": "mutable/cabinet-knowledge@1",
+            "family": "entities",
+            "id": "11f07073-6d01-42de-891e-b8fe2d5d613f"
+          },
+          "status": "resolved",
+          "name": "knows [11f07073-6d01-42de-891e-b8fe2d5d613f]",
+          "role": "target"
+        }
+      ]
+    }
+  },
+  "work": {
+    "exact": [
+      {
+        "additional": 0,
+        "driverSelects": 14,
+        "driverRows": 16,
+        "replaySQLite": "3.39.4",
+        "replayVmInstructions": 758
+      },
+      {
+        "additional": 4096,
+        "driverSelects": 14,
+        "driverRows": 16,
+        "replaySQLite": "3.39.4",
+        "replayVmInstructions": 758
+      }
+    ],
+    "firstPage": [
+      {
+        "additional": 0,
+        "driverSelects": 1,
+        "driverRows": 2,
+        "replaySQLite": "3.39.4",
+        "replayVmInstructions": 37
+      },
+      {
+        "additional": 4096,
+        "driverSelects": 1,
+        "driverRows": 2,
+        "replaySQLite": "3.39.4",
+        "replayVmInstructions": 37
+      }
+    ],
+    "sparseFilter": [
+      {
+        "additional": 0,
+        "driverSelects": 1,
+        "driverRows": 0,
+        "replaySQLite": "3.39.4",
+        "replayVmInstructions": 47
+      },
+      {
+        "additional": 4096,
+        "driverSelects": 1,
+        "driverRows": 0,
+        "replaySQLite": "3.39.4",
+        "replayVmInstructions": 57391
+      }
+    ]
+  },
+  "syntheticControls": [
+    "ambiguous import binding",
+    "retired subject",
+    "missing Claim",
+    "103 participants truncated to 100 with complete=false"
+  ]
+}

@@ -1,0 +1,755 @@
+
+> speedy-ts-reactive@0.0.0 pretest:sqlite
+> node scripts/build-sqlite-foundation.mjs
+
+
+> speedy-ts-reactive@0.0.0 test:sqlite
+> node --test --test-concurrency=1 src/knowledge-sqlite/*.test.mjs
+
+TAP version 13
+# Subtest: reviewed identity import, aliases, cross-session reconciliation, conflicts and receipts use existing tables
+ok 1 - reviewed identity import, aliases, cross-session reconciliation, conflicts and receipts use existing tables
+  ---
+  duration_ms: 1779.91825
+  ...
+# Subtest: authority reuse follows canonical renames and rejects deleted targets until restored
+ok 2 - authority reuse follows canonical renames and rejects deleted targets until restored
+  ---
+  duration_ms: 430.783625
+  ...
+# Subtest: additive cache migration, versioned values, expiry, replacement and invalidation leave canonical facts alone
+ok 3 - additive cache migration, versioned values, expiry, replacement and invalidation leave canonical facts alone
+  ---
+  duration_ms: 901.8545
+  ...
+# Subtest: isolated regex matches plain fields, rejects invalid patterns, cancels and leaves the writer available on timeout
+ok 4 - isolated regex matches plain fields, rejects invalid patterns, cancels and leaves the writer available on timeout
+  ---
+  duration_ms: 1023.102
+  ...
+# Cardex SQLite measurements {"baseline":{"searchMs":0.6831670000001395,"openMs":0.1760420000000522,"saveMs":1.6244999999998981},"unrelatedEntities":10000,"searchMs":7.252666999999747,"openMs":0.3194160000002739,"saveMs":12.910667000000103,"affectedRecords":1}
+# Pivot dense fixture {"edges":3000,"summaryMs":5.620041000000128,"firstTwoPagesMs":98.05925000000025}
+# Subtest: additive migration preserves existing Entity values and identities
+ok 5 - additive migration preserves existing Entity values and identities
+  ---
+  duration_ms: 264.079708
+  ...
+# Subtest: atomic fields/aliases, Unicode semantics, inline Description and receipt retry remain local
+ok 6 - atomic fields/aliases, Unicode semantics, inline Description and receipt retry remain local
+  ---
+  duration_ms: 284.268167
+  ...
+# Subtest: revision guards cover Entity and independent alias changes
+ok 7 - revision guards cover Entity and independent alias changes
+  ---
+  duration_ms: 278.969959
+  ...
+# Subtest: invalid graph annotations, structural Description, duplicate aliases and budget fail before writes
+ok 8 - invalid graph annotations, structural Description, duplicate aliases and budget fail before writes
+  ---
+  duration_ms: 321.982834
+  ...
+# Subtest: soft deletion preserves dependencies, uses revisions and receipts, and restores without changing the canonical name
+ok 9 - soft deletion preserves dependencies, uses revisions and receipts, and restores without changing the canonical name
+  ---
+  duration_ms: 254.287209
+  ...
+# Subtest: bounded search pages and a single-record save with 10,000 unrelated Entities
+ok 10 - bounded search pages and a single-record save with 10,000 unrelated Entities
+  ---
+  duration_ms: 3409.55475
+  ...
+# Subtest: plain Entity writers invalidate only replaced rich values
+ok 11 - plain Entity writers invalidate only replaced rich values
+  ---
+  duration_ms: 124.005875
+  ...
+# Subtest: local rich Description links and superscripts persist without global rows; bad annotations roll back
+ok 12 - local rich Description links and superscripts persist without global rows; bad annotations roll back
+  ---
+  duration_ms: 157.337583
+  ...
+# Subtest: logical counts, qualifying Documents, distinct Claims and self-relationships; global sort before paging
+ok 13 - logical counts, qualifying Documents, distinct Claims and self-relationships; global sort before paging
+  ---
+  duration_ms: 306.674708
+  ...
+# Subtest: plain Description projection, AND filters, partial bulk conflicts, and stale pages stay usable
+ok 14 - plain Description projection, AND filters, partial bulk conflicts, and stale pages stay usable
+  ---
+  duration_ms: 183.020125
+  ...
+# Subtest: Cardex semantic actions reuse canonical Claim and Relationship writers
+ok 15 - Cardex semantic actions reuse canonical Claim and Relationship writers
+  ---
+  duration_ms: 207.584791
+  ...
+# Subtest: legacy UTF-16 source ranges convert to verified scalar boundaries without changing text
+ok 16 - legacy UTF-16 source ranges convert to verified scalar boundaries without changing text
+  ---
+  duration_ms: 108.848084
+  ...
+# Subtest: mention filtering searches the displayed excerpt rather than invisible distant Block text
+ok 17 - mention filtering searches the displayed excerpt rather than invisible distant Block text
+  ---
+  duration_ms: 213.417
+  ...
+# Subtest: canonical Entity and authority lookups expose the saved Cardex image without extra mutations
+ok 18 - canonical Entity and authority lookups expose the saved Cardex image without extra mutations
+  ---
+  duration_ms: 248.5235
+  ...
+# Subtest: an exact Pivot synopsis shares CARDex counts, including a self-link only once
+ok 19 - an exact Pivot synopsis shares CARDex counts, including a self-link only once
+  ---
+  duration_ms: 197.857833
+  ...
+# Subtest: unlink requires an exact revision, preserves endpoints and respects dependent records and retry receipts
+ok 20 - unlink requires an exact revision, preserves endpoints and respects dependent records and retry receipts
+  ---
+  duration_ms: 189.510709
+  ...
+# Subtest: Traits count only authored Trait claims and unlinking a participant retains claim and qualifiers
+ok 21 - Traits count only authored Trait claims and unlinking a participant retains claim and qualifiers
+  ---
+  duration_ms: 303.661917
+  ...
+# Subtest: a highly connected Pivot anchor returns one synopsis and bounded disjoint relationship pages
+ok 22 - a highly connected Pivot anchor returns one synopsis and bounded disjoint relationship pages
+  ---
+  duration_ms: 379.11075
+  ...
+# Subtest: canonical Entity/alias/Relationship worker semantics, retries, restart, read-only and backup
+ok 23 - canonical Entity/alias/Relationship worker semantics, retries, restart, read-only and backup
+  ---
+  duration_ms: 1245.935875
+  ...
+# Subtest: canonical audit failure rolls back Entity mutation; bounded outbox never drops events
+ok 24 - canonical audit failure rolls back Entity mutation; bounded outbox never drops events
+  ---
+  duration_ms: 1263.62825
+  ...
+# Subtest: preview is read-only; import is atomic, audited, idempotent and preserves Document identity
+ok 25 - preview is read-only; import is atomic, audited, idempotent and preserves Document identity
+  ---
+  duration_ms: 266.360291
+  ...
+# Subtest: separate runs cannot duplicate an already-associated source
+ok 26 - separate runs cannot duplicate an already-associated source
+  ---
+  duration_ms: 119.158416
+  ...
+# Subtest: reconciliation retains canonical values and rich fields, imports selected aliases, rejects stale target
+ok 27 - reconciliation retains canonical values and rich fields, imports selected aliases, rejects stale target
+  ---
+  duration_ms: 107.489459
+  ...
+# Subtest: alias revisions fence the preview independently of Entity revision
+ok 28 - alias revisions fence the preview independently of Entity revision
+  ---
+  duration_ms: 114.3915
+  ...
+# Subtest: late failure rolls back Entity, aliases and association together
+ok 29 - late failure rolls back Entity, aliases and association together
+  ---
+  duration_ms: 179.963417
+  ...
+# Subtest: migration upgrades the prior schema without altering existing Entity identities
+ok 30 - migration upgrades the prior schema without altering existing Entity identities
+  ---
+  duration_ms: 119.4295
+  ...
+# Subtest: unsupported enrichment is rejected before dispatch and unsupported semantic operations cannot sneak into choices
+ok 31 - unsupported enrichment is rejected before dispatch and unsupported semantic operations cannot sneak into choices
+  ---
+  duration_ms: 73.384083
+  ...
+# Subtest: keeping opaque canonical attributes permits a safe association without a generic property merge
+ok 32 - keeping opaque canonical attributes permits a safe association without a generic property merge
+  ---
+  duration_ms: 38.902459
+  ...
+# Subtest: save racing a prepared background stage never publishes the old candidate
+ok 33 - save racing a prepared background stage never publishes the old candidate
+  ---
+  duration_ms: 1148.824041
+  ...
+# Subtest: relocate racing a prepared background stage never publishes the old candidate
+ok 34 - relocate racing a prepared background stage never publishes the old candidate
+  ---
+  duration_ms: 2441.558875
+  ...
+# Subtest: recovery racing a prepared background stage never publishes the old candidate
+ok 35 - recovery racing a prepared background stage never publishes the old candidate
+  ---
+  duration_ms: 1391.431792
+  ...
+# Subtest: external racing a prepared background stage never publishes the old candidate
+ok 36 - external racing a prepared background stage never publishes the old candidate
+  ---
+  duration_ms: 960.667708
+  ...
+# Subtest: duplicate-resource racing a prepared background stage never publishes the old candidate
+ok 37 - duplicate-resource racing a prepared background stage never publishes the old candidate
+  ---
+  duration_ms: 999.591334
+  ...
+# Subtest: duplicate-block racing a prepared background stage never publishes the old candidate
+ok 38 - duplicate-block racing a prepared background stage never publishes the old candidate
+  ---
+  duration_ms: 611.382958
+  ...
+# Subtest: worker-failure racing a prepared background stage never publishes the old candidate
+ok 39 - worker-failure racing a prepared background stage never publishes the old candidate
+  ---
+  duration_ms: 645.6325
+  ...
+# Subtest: foreground racing guarded SQL publication releases the critical section safely
+ok 40 - foreground racing guarded SQL publication releases the critical section safely
+  ---
+  duration_ms: 646.757875
+  ...
+# Subtest: worker racing guarded SQL publication releases the critical section safely
+ok 41 - worker racing guarded SQL publication releases the critical section safely
+  ---
+  duration_ms: 384.350833
+  ...
+# Subtest: prepared SQL comparison expires on an external connection change even with unchanged Resource baseline
+ok 42 - prepared SQL comparison expires on an external connection change even with unchanged Resource baseline
+  ---
+  duration_ms: 121.138583
+  ...
+# Subtest: external change immediately after SQL commit invalidates publication and retains stale rows as non-current
+ok 43 - external change immediately after SQL commit invalidates publication and retains stale rows as non-current
+  ---
+  duration_ms: 303.966083
+  ...
+# Subtest: worker failure after a committed transaction gives unknown coverage without replay; reopen revalidates
+ok 44 - worker failure after a committed transaction gives unknown coverage without replay; reopen revalidates
+  ---
+  duration_ms: 414.930083
+  ...
+# Subtest: worker init, bounded queue, graceful shutdown, restart and explicit read-only mode
+ok 45 - worker init, bounded queue, graceful shutdown, restart and explicit read-only mode
+  ---
+  duration_ms: 233.727875
+  ...
+# Subtest: one writer, simultaneous read-only inspection, worker termination releases lock
+ok 46 - one writer, simultaneous read-only inspection, worker termination releases lock
+  ---
+  duration_ms: 285.95675
+  ...
+# Subtest: worker timeout fails explicitly and recreation is possible without automatic replay
+ok 47 - worker timeout fails explicitly and recreation is possible without automatic replay
+  ---
+  duration_ms: 140.762
+  ...
+# Subtest: independent vault workers retain distinct identities and release their own leases
+ok 48 - independent vault workers retain distinct identities and release their own leases
+  ---
+  duration_ms: 218.112709
+  ...
+# Subtest: bounded busy failure leaves canonical/derived rows intact and permits explicit retry
+ok 49 - bounded busy failure leaves canonical/derived rows intact and permits explicit retry
+  ---
+  duration_ms: 1193.424084
+  ...
+# Subtest: OS process death rolls back a transaction and WAL reopens with the committed state
+ok 50 - OS process death rolls back a transaction and WAL reopens with the committed state
+  ---
+  duration_ms: 230.130958
+  ...
+# Subtest: audit missing does not prevent current knowledge reads
+ok 51 - audit missing does not prevent current knowledge reads
+  ---
+  duration_ms: 115.956208
+  ...
+# Subtest: audit corrupt does not prevent current knowledge reads
+ok 52 - audit corrupt does not prevent current knowledge reads
+  ---
+  duration_ms: 116.647625
+  ...
+# Subtest: audit wrong-vault does not prevent current knowledge reads
+ok 53 - audit wrong-vault does not prevent current knowledge reads
+  ---
+  duration_ms: 117.057625
+  ...
+# Subtest: audit future-version does not prevent current knowledge reads
+ok 54 - audit future-version does not prevent current knowledge reads
+  ---
+  duration_ms: 117.854625
+  ...
+# Subtest: current corrupt is rejected, never reset
+ok 55 - current corrupt is rejected, never reset
+  ---
+  duration_ms: 92.284375
+  ...
+# Subtest: current future-version is rejected, never reset
+ok 56 - current future-version is rejected, never reset
+  ---
+  duration_ms: 101.026041
+  ...
+# Subtest: current schema-drift is rejected, never reset
+ok 57 - current schema-drift is rejected, never reset
+  ---
+  duration_ms: 105.26025
+  ...
+# Subtest: missing current database next to audit is not recreated, even by init
+ok 58 - missing current database next to audit is not recreated, even by init
+  ---
+  duration_ms: 43.832834
+  ...
+# Subtest: initialization is explicit and read-only cannot initialize or restore
+ok 59 - initialization is explicit and read-only cannot initialize or restore
+  ---
+  duration_ms: 129.976167
+  ...
+# Subtest: rejects symlink home before SQLite touches it
+ok 60 - rejects symlink home before SQLite touches it
+  ---
+  duration_ms: 43.817792
+  ...
+# Subtest: rejects symlink mutable.db before SQLite touches it
+ok 61 - rejects symlink mutable.db before SQLite touches it
+  ---
+  duration_ms: 43.639666
+  ...
+# Subtest: rejects symlink mutable.db-wal before SQLite touches it
+ok 62 - rejects symlink mutable.db-wal before SQLite touches it
+  ---
+  duration_ms: 84.547
+  ...
+# Subtest: rejects symlink writer.lock before SQLite touches it
+ok 63 - rejects symlink writer.lock before SQLite touches it
+  ---
+  duration_ms: 86.428792
+  ...
+# Subtest: rejects hard-linked canonical databases
+ok 64 - rejects hard-linked canonical databases
+  ---
+  duration_ms: 89.956959
+  ...
+# Subtest: WAL-aware online backup restores current knowledge, independent audit and explicit stale derived rows
+ok 65 - WAL-aware online backup restores current knowledge, independent audit and explicit stale derived rows
+  ---
+  duration_ms: 250.123541
+  ...
+# Subtest: restore rejects corrupted snapshot bytes before publication
+ok 66 - restore rejects corrupted snapshot bytes before publication
+  ---
+  duration_ms: 137.246583
+  ...
+# Subtest: a missing audit store cannot produce a writable recovery point
+ok 67 - a missing audit store cannot produce a writable recovery point
+  ---
+  duration_ms: 108.723458
+  ...
+# Subtest: CLI disposable reset is guarded against user files, ordinary vaults and active writers
+ok 68 - CLI disposable reset is guarded against user files, ordinary vaults and active writers
+  ---
+  duration_ms: 1196.540292
+  ...
+# Subtest: two leases share one worker; status uses current fence, release is independent and restart is unknown
+ok 69 - two leases share one worker; status uses current fence, release is independent and restart is unknown
+  ---
+  duration_ms: 243.142834
+  ...
+# Subtest: unknown candidate cannot turn missing file into deletion; refresh recovers only after complete evidence
+ok 70 - unknown candidate cannot turn missing file into deletion; refresh recovers only after complete evidence
+  ---
+  duration_ms: 139.1915
+  ...
+# Subtest: foreground bypasses paused background staging, keeps publication successful and resumes from authoritative bytes
+ok 71 - foreground bypasses paused background staging, keeps publication successful and resumes from authoritative bytes
+  ---
+  duration_ms: 135.160875
+  ...
+# Subtest: storage still works after SQL worker failure; no automatic transaction replay
+ok 72 - storage still works after SQL worker failure; no automatic transaction replay
+  ---
+  duration_ms: 126.90375
+  ...
+# Subtest: read-only missing/existing database never initializes or reconciles and cannot claim coverage
+ok 73 - read-only missing/existing database never initializes or reconciles and cannot claim coverage
+  ---
+  duration_ms: 219.124125
+  ...
+# Subtest: confines roots, rejects overlaps and conflicting policy, and expires abandoned leases
+ok 74 - confines roots, rejects overlaps and conflicting policy, and expires abandoned leases
+  ---
+  duration_ms: 207.539041
+  ...
+# Subtest: shared cache reads and writes persist without scheduling saved-document reconciliation
+ok 75 - shared cache reads and writes persist without scheduling saved-document reconciliation
+  ---
+  duration_ms: 323.334166
+  ...
+# Subtest: authoritative legacy reconcile, changed-one-Block diff, external edit, identity-preserving move and restart
+ok 76 - authoritative legacy reconcile, changed-one-Block diff, external edit, identity-preserving move and restart
+  ---
+  duration_ms: 307.523917
+  ...
+# Subtest: confirmed deletion removes only derived source rows; canonical knowledge and other incoming assertions survive
+ok 77 - confirmed deletion removes only derived source rows; canonical knowledge and other incoming assertions survive
+  ---
+  duration_ms: 149.919208
+  ...
+# Subtest: malformed discovery is incomplete, never deletion authority
+ok 78 - malformed discovery is incomplete, never deletion authority
+  ---
+  duration_ms: 126.704583
+  ...
+# Subtest: duplicate discovery is incomplete, never deletion authority
+ok 79 - duplicate discovery is incomplete, never deletion authority
+  ---
+  duration_ms: 128.85025
+  ...
+# Subtest: duplicate-block discovery is incomplete, never deletion authority
+ok 80 - duplicate-block discovery is incomplete, never deletion authority
+  ---
+  duration_ms: 129.483958
+  ...
+# Subtest: symlink discovery is incomplete, never deletion authority
+ok 81 - symlink discovery is incomplete, never deletion authority
+  ---
+  duration_ms: 121.822792
+  ...
+# Subtest: inspection-failure discovery is incomplete, never deletion authority
+ok 82 - inspection-failure discovery is incomplete, never deletion authority
+  ---
+  duration_ms: 271.632916
+  ...
+# Subtest: malformed does not block independent Documents or authorize deletion
+ok 83 - malformed does not block independent Documents or authorize deletion
+  ---
+  duration_ms: 192.155875
+  ...
+# Subtest: duplicate does not block independent Documents or authorize deletion
+ok 84 - duplicate does not block independent Documents or authorize deletion
+  ---
+  duration_ms: 150.245375
+  ...
+# Subtest: duplicate-block does not block independent Documents or authorize deletion
+ok 85 - duplicate-block does not block independent Documents or authorize deletion
+  ---
+  duration_ms: 136.981084
+  ...
+# Subtest: stage-failure does not block independent Documents or authorize deletion
+ok 86 - stage-failure does not block independent Documents or authorize deletion
+  ---
+  duration_ms: 139.964959
+  ...
+# Subtest: missing Block GUID recovery remains stable across refresh and leaves saved files untouched
+ok 87 - missing Block GUID recovery remains stable across refresh and leaves saved files untouched
+  ---
+  duration_ms: 136.365584
+  ...
+# Subtest: missing and changed resources publish before unchanged inventory despite filename order
+ok 88 - missing and changed resources publish before unchanged inventory despite filename order
+  ---
+  duration_ms: 148.477542
+  ...
+# Subtest: incomplete coverage cannot relocate an already indexed Resource identity
+ok 89 - incomplete coverage cannot relocate an already indexed Resource identity
+  ---
+  duration_ms: 138.353084
+  ...
+# Subtest: edit between staging and commit cannot publish stale or partial rows
+ok 90 - edit between staging and commit cannot publish stale or partial rows
+  ---
+  duration_ms: 131.81725
+  ...
+# Subtest: new-duplicate between staging and commit cannot publish stale or partial rows
+ok 91 - new-duplicate between staging and commit cannot publish stale or partial rows
+  ---
+  duration_ms: 131.071667
+  ...
+# Subtest: cancel between staging and commit cannot publish stale or partial rows
+ok 92 - cancel between staging and commit cannot publish stale or partial rows
+  ---
+  duration_ms: 132.669417
+  ...
+# Subtest: file reappearance during confirmed deletion prevents removal
+ok 93 - file reappearance during confirmed deletion prevents removal
+  ---
+  duration_ms: 122.932459
+  ...
+# Subtest: worker stage tokens expire on supersession and do not replay across a changed SQL baseline
+ok 94 - worker stage tokens expire on supersession and do not replay across a changed SQL baseline
+  ---
+  duration_ms: 117.559167
+  ...
+# Subtest: rebuild CLI uses authoritative files and clears old issues only after successful reconciliation
+ok 95 - rebuild CLI uses authoritative files and clears old issues only after successful reconciliation
+  ---
+  duration_ms: 338.706
+  ...
+# Subtest: read-only mode rejects indexing and preserves database bytes
+ok 96 - read-only mode rejects indexing and preserves database bytes
+  ---
+  duration_ms: 172.405834
+  ...
+# Subtest: managed native pair relocation changes only SQL location; native, Markdown and receipt generations stay unchanged
+ok 97 - managed native pair relocation changes only SQL location; native, Markdown and receipt generations stay unchanged
+  ---
+  duration_ms: 358.212042
+  ...
+# Subtest: external native move is not silently rebound; pair pending is not index publication evidence
+ok 98 - external native move is not silently rebound; pair pending is not index publication evidence
+  ---
+  duration_ms: 217.809667
+  ...
+# Subtest: pending native/Markdown publication preserves the previous projection until recovery
+ok 99 - pending native/Markdown publication preserves the previous projection until recovery
+  ---
+  duration_ms: 327.00225
+  ...
+# Subtest: bounded one-hop slice preserves raw storage, excludes private graph expansion and defaults
+ok 100 - bounded one-hop slice preserves raw storage, excludes private graph expansion and defaults
+  ---
+  duration_ms: 46.309625
+  ...
+# Subtest: independent JSON-to-SQLite reconstruction preserves logical rows and relational constraints
+ok 101 - independent JSON-to-SQLite reconstruction preserves logical rows and relational constraints
+  ---
+  duration_ms: 20.071167
+  ...
+# Subtest: real read-only worker accepts package extraction without document discovery or write authority
+ok 102 - real read-only worker accepts package extraction without document discovery or write authority
+  ---
+  duration_ms: 184.551041
+  ...
+# Subtest: direct Claim references seed the required relational closure without enabling adjacent-claim discovery
+ok 103 - direct Claim references seed the required relational closure without enabling adjacent-claim discovery
+  ---
+  duration_ms: 22.703583
+  ...
+# Subtest: rejects over-budget seeds and high-fan-out rows without partial export or writes
+ok 104 - rejects over-budget seeds and high-fan-out rows without partial export or writes
+  ---
+  duration_ms: 50.947625
+  ...
+# Subtest: Document semantic context retains canonical propositions, aliases and strict internal relationships without recursive discovery
+ok 105 - Document semantic context retains canonical propositions, aliases and strict internal relationships without recursive discovery
+  ---
+  duration_ms: 21.347334
+  ...
+# Subtest: source-document claims retain their Trait kind, complete participants and evidence without adjacent discovery
+ok 106 - source-document claims retain their Trait kind, complete participants and evidence without adjacent discovery
+  ---
+  duration_ms: 18.001083
+  ...
+# Subtest: proposition discovery is bounded even when none of the candidates matches the Document
+ok 107 - proposition discovery is bounded even when none of the candidates matches the Document
+  ---
+  duration_ms: 61.609125
+  ...
+# Subtest: v7 rebuild retains children, shared definitions, FTS, metadata and ownership
+ok 108 - v7 rebuild retains children, shared definitions, FTS, metadata and ownership
+  ---
+  duration_ms: 44.42
+  ...
+# Subtest: aggregate saves, receipts, revisions, direct Unicode points, FTS, archive and rebuild
+ok 109 - aggregate saves, receipts, revisions, direct Unicode points, FTS, archive and rebuild
+  ---
+  duration_ms: 26.844958
+  ...
+# Subtest: invalid/colliding annotations rollback the entire aggregate and receipt
+ok 110 - invalid/colliding annotations rollback the entire aggregate and receipt
+  ---
+  duration_ms: 17.740667
+  ...
+# Subtest: foundation backup, restore, reopen, readonly and flag preserve canonical identity
+ok 111 - foundation backup, restore, reopen, readonly and flag preserve canonical identity
+  ---
+  duration_ms: 110.272292
+  ...
+# Subtest: canonical aggregate survives real saved projection, no-op reconcile, full rebuild, resource deletion and worker reopen
+ok 112 - canonical aggregate survives real saved projection, no-op reconcile, full rebuild, resource deletion and worker reopen
+  ---
+  duration_ms: 265.112709
+  ...
+# Subtest: source provenance, NULL ownership, uniqueness and direct-only definition guards
+ok 113 - source provenance, NULL ownership, uniqueness and direct-only definition guards
+  ---
+  duration_ms: 16.653958
+  ...
+# Subtest: v8 FK validation failure rolls back the rebuild and restores FK enforcement
+ok 114 - v8 FK validation failure rolls back the rebuild and restores FK enforcement
+  ---
+  duration_ms: 15.688875
+  ...
+# Subtest: authored annotation ordering survives save/reopen and overlap precedence changes
+ok 115 - authored annotation ordering survives save/reopen and overlap precedence changes
+  ---
+  duration_ms: 17.69125
+  ...
+# Subtest: fresh/repeated migration preserves identities, checksums and independent databases
+ok 116 - fresh/repeated migration preserves identities, checksums and independent databases
+  ---
+  duration_ms: 38.296833
+  ...
+# Subtest: version 10 upgrades to the current schema and reopens without changing authored associations
+ok 117 - version 10 upgrades to the current schema and reopens without changing authored associations
+  ---
+  duration_ms: 29.042584
+  ...
+# Subtest: rejects future version without mutating database
+ok 118 - rejects future version without mutating database
+  ---
+  duration_ms: 15.253834
+  ...
+# Subtest: rejects version disagreement without mutating database
+ok 119 - rejects version disagreement without mutating database
+  ---
+  duration_ms: 15.202167
+  ...
+# Subtest: rejects checksum without mutating database
+ok 120 - rejects checksum without mutating database
+  ---
+  duration_ms: 14.93575
+  ...
+# Subtest: rejects kind without mutating database
+ok 121 - rejects kind without mutating database
+  ---
+  duration_ms: 14.667
+  ...
+# Subtest: rejects value grammar without mutating database
+ok 122 - rejects value grammar without mutating database
+  ---
+  duration_ms: 14.740916
+  ...
+# Subtest: rejects application id without mutating database
+ok 123 - rejects application id without mutating database
+  ---
+  duration_ms: 15.129166
+  ...
+# Subtest: rejects missing index without mutating database
+ok 124 - rejects missing index without mutating database
+  ---
+  duration_ms: 15.2645
+  ...
+# Subtest: rejects extra schema without mutating database
+ok 125 - rejects extra schema without mutating database
+  ---
+  duration_ms: 15.049083
+  ...
+# Subtest: failed future migration rolls back DDL, data and migration metadata together
+ok 126 - failed future migration rolls back DDL, data and migration metadata together
+  ---
+  duration_ms: 16.300084
+  ...
+# Subtest: successful future migration is transactional and repeatable; old runner rejects it
+ok 127 - successful future migration is transactional and repeatable; old runner rejects it
+  ---
+  duration_ms: 29.616833
+  ...
+# Subtest: Entity identity, alias origins, relationship endpoints and strict authored-value storage
+ok 128 - Entity identity, alias origins, relationship endpoints and strict authored-value storage
+  ---
+  duration_ms: 15.27
+  ...
+# Subtest: source consistency, unresolved targets, linked segments and half-open ranges
+ok 129 - source consistency, unresolved targets, linked segments and half-open ranges
+  ---
+  duration_ms: 16.707459
+  ...
+# Subtest: FTS trigger/update/delete/rebuild/rollback parity and inline-object boundaries
+ok 130 - FTS trigger/update/delete/rebuild/rollback parity and inline-object boundaries
+  ---
+  duration_ms: 16.690625
+  ...
+# Subtest: derived clearing preserves canonical knowledge and pending audit; never claims repopulation
+ok 131 - derived clearing preserves canonical knowledge and pending audit; never claims repopulation
+  ---
+  duration_ms: 16.34925
+  ...
+# Subtest: representative query plans have indexed access in both directions and for ranges
+ok 132 - representative query plans have indexed access in both directions and for ranges
+  ---
+  duration_ms: 14.507667
+  ...
+# Subtest: audit constraints and rollback are isolated from current state
+ok 133 - audit constraints and rollback are isolated from current state
+  ---
+  duration_ms: 16.526375
+  ...
+# Subtest: version-1 upgrade retains canonical identities and baseline checksum; constraints enforce many-to-many
+ok 134 - version-1 upgrade retains canonical identities and baseline checksum; constraints enforce many-to-many
+  ---
+  duration_ms: 39.070292
+  ...
+# Subtest: worker n-ary Claims, extensible Entity-valued qualifiers and independent Time revisions
+ok 135 - worker n-ary Claims, extensible Entity-valued qualifiers and independent Time revisions
+  ---
+  duration_ms: 138.980958
+  ...
+# Subtest: observations retain authored values and identity across many-to-many membership, queries and removal
+ok 136 - observations retain authored values and identity across many-to-many membership, queries and removal
+  ---
+  duration_ms: 127.576417
+  ...
+# Subtest: bounded batches are atomic and sequential expected revisions audit each changed record
+ok 137 - bounded batches are atomic and sequential expected revisions audit each changed record
+  ---
+  duration_ms: 114.270042
+  ...
+# Subtest: delivery crash/retry, durable conflict outcomes and compatibility with old request receipts
+ok 138 - delivery crash/retry, durable conflict outcomes and compatibility with old request receipts
+  ---
+  duration_ms: 18.786041
+  ...
+# Subtest: all canonical structures/evidence survive clearDerived, delivery, backup/reopen and readonly; flag disables new routes
+ok 139 - all canonical structures/evidence survive clearDerived, delivery, backup/reopen and readonly; flag disables new routes
+  ---
+  duration_ms: 404.949083
+  ...
+# Subtest: ordered child pagination, stale query revisions and mutation cancellation retain exact semantics
+ok 140 - ordered child pagination, stale query revisions and mutation cancellation retain exact semantics
+  ---
+  duration_ms: 138.465709
+  ...
+# Subtest: canonical callback interruption and event/byte budgets rollback all writes and receipts
+ok 141 - canonical callback interruption and event/byte budgets rollback all writes and receipts
+  ---
+  duration_ms: 133.383917
+  ...
+# Subtest: missing audit keeps canonical reads and pending retries, while refusing unknown writes through the worker
+ok 142 - missing audit keeps canonical reads and pending retries, while refusing unknown writes through the worker
+  ---
+  duration_ms: 203.38375
+  ...
+# Subtest: same root reopens with same identity and persistent overlap rejection outlives all leases
+ok 143 - same root reopens with same identity and persistent overlap rejection outlives all leases
+  ---
+  duration_ms: 187.051375
+  ...
+# Subtest: dormant child forbids parent and sibling vaults retain independent knowledge identities
+ok 144 - dormant child forbids parent and sibling vaults retain independent knowledge identities
+  ---
+  duration_ms: 215.596916
+  ...
+# Subtest: incomplete, symlink, partial infrastructure and conflicting existing topology fail closed
+ok 145 - incomplete, symlink, partial infrastructure and conflicting existing topology fail closed
+  ---
+  duration_ms: 114.284375
+  ...
+# Subtest: cross-process concurrent parent/child establishment creates at most one persistence domain
+ok 146 - cross-process concurrent parent/child establishment creates at most one persistence domain
+  ---
+  duration_ms: 223.635666
+  ...
+# Subtest: ordinary paired-save archive volume can exceed 10,000 entries without hiding descendants
+ok 147 - ordinary paired-save archive volume can exceed 10,000 entries without hiding descendants
+  ---
+  duration_ms: 1578.179958
+  ...
+1..147
+# tests 147
+# suites 0
+# pass 147
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 46470.1555

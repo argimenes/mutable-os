@@ -553,4 +553,54 @@
     <observed>Two notices, revision one on reopen, zero Knowledge requests during typing and Save, and matched historical Florence GUID.</observed>
     <limitations>Chrome. Historical Entity from a consistent transaction copied into a disposable migrated database.</limitations>
   </record>
+  <record id="PersistenceIIABaseline" revision="fd827e83d5b8bb14148a0db9788bf7192698e10a" kind="reported-execution" producer="Independent review" locator="../verification/persistence-iia/evidence/adverse-baseline.json" result="conflict">
+    <contradicts ref="assertion:ContinuousKnowledgeCapabilityEligibility" />
+    <contradicts ref="assertion:CoherentKnowledgeRecoveryPoint" />
+    <procedure>Use real SQLite backups and restore, inject one committed and delivered creation between the copies, then retry. Separately revoke and reselect the same prepared Cabinet while a Knowledge grant is pending.</procedure>
+    <expected>Restoration cannot acknowledge an absent commit. Retirement is final for the earlier capability.</expected>
+    <observed>Restore acknowledged an absent Entity. The browser adapter admitted old reads, writes and observation.</observed>
+    <limitations>The interleaving is controlled. The browser counterexample uses a delayed transport.</limitations>
+  </record>
+  <record id="PersistenceIIARecovery" revision="ecbf3d966838810007364acb2033e958b4a84ccb" kind="reported-execution" producer="Independent review" locator="../verification/persistence-iia/evidence/independent-recovery.tap" result="pass">
+    <supports ref="assertion:CoherentKnowledgeRecoveryPoint" />
+    <supports ref="assertion:ContinuousKnowledgeCapabilityEligibility" />
+    <procedure>Interleave live writers and delivery with the snapshot, restore and retry. Retire held acquisition, read and write requests and deliver notices on either side of the grant boundary.</procedure>
+    <expected>Both SQLite write reservations exclude interference. Restore preserves delivered and pending history. No revived grants or buffered old notices enter the new interval.</expected>
+    <observed>Both external write reservations refused. A superseding edit remained present and historical retry remained equivalent. Old operations stayed retired and a newer notice survived a delayed acknowledgement.</observed>
+    <limitations>Disposable directories, database-only recovery and controlled ordering at the browser transport.</limitations>
+  </record>
+  <record id="PersistenceIIACardex" revision="ecbf3d966838810007364acb2033e958b4a84ccb" kind="reported-execution" producer="Production Chrome qualification" locator="../verification/persistence-iia/evidence/cardex.json" result="pass">
+    <supports ref="assertion:QualifiedKnowledgeReferenceContinuity" />
+    <supports ref="assertion:UncertainMutationContinuity" />
+    <supports ref="assertion:NativeCheckpointAuthority" />
+    <procedure>Create and edit an Entity, lose an acknowledgement and retry. Author and save its reference, open it in a Cabinet with an equal GUID and cold-reopen the original.</procedure>
+    <expected>One creation notice. Durable Cabinet association survives Save and reopening. Historical lexical references survive and an equal foreign GUID cannot substitute.</expected>
+    <observed>The outgoing mutation recovered its receipt. Both independent notices resolved the installed revisions. The reference resolved only in its Cabinet and 241 lexical references survived.</observed>
+    <limitations>Local host, Chrome and disposable Cabinets. Process-loss operation recovery is outside the Application remount guarantee.</limitations>
+  </record>
+  <record id="PersistenceIIAIndependentApplications" revision="ecbf3d966838810007364acb2033e958b4a84ccb" kind="reported-execution" producer="Independent review" locator="../verification/persistence-iia/evidence/independent-apps.json" result="pass">
+    <supports ref="assertion:DiscoverableKnowledgeCapabilities" />
+    <supports ref="assertion:UncertainMutationContinuity" />
+    <supports ref="assertion:ScholarlyKnowledgeResolution" />
+    <procedure>Supply read-only and independently written capabilities. Replace CARDex during acknowledgement loss. Resolve overlapping historical inspections out of order and close a pending dialog.</procedure>
+    <expected>Qualified participant navigation survives. A foreign writer cannot edit. Reopened CARDex retains the same request and retired dialogs suppress late reads.</expected>
+    <observed>The qualified reader navigated and the foreign writer was refused. Two submissions matched exactly. Out-of-order results remained attached to their authored headers.</observed>
+    <limitations>Chrome with injected providers. The separate historical journey exercises the production local host.</limitations>
+  </record>
+  <record id="PersistenceIIAHistorical" revision="ecbf3d966838810007364acb2033e958b4a84ccb" kind="reported-execution" producer="Independent review" locator="../verification/persistence-iia/evidence/scholarly-historical.json" result="pass">
+    <supports ref="assertion:PersistentSemanticInspection" />
+    <supports ref="assertion:ScholarlyKnowledgeResolution" />
+    <procedure>Read a consistent historical dependency extract. Inspect real Landucci Trait evidence in the shipping Flint and inspect a directed Relationship and Event via the same Cabinet adapter.</procedure>
+    <expected>Original canonical identities, roles, evidence, time and direction survive. Opening the Document issues no Knowledge request.</expected>
+    <observed>The original Trait resolved only on gesture. The joined records retained original identity, source and temporal fields. The independent controls identified ambiguity, retirement, missing records and a truncated window explicitly.</observed>
+    <limitations>One retained import convention and a dependency-aware extract. Related authored Resource and Block identifiers remain external.</limitations>
+  </record>
+  <record id="PersistenceIIABoundedWork" revision="ecbf3d966838810007364acb2033e958b4a84ccb" kind="reported-execution" producer="Consolidated qualification" locator="../verification/persistence-iia/evidence/independent-semantic.json" result="pass">
+    <supports ref="assertion:PersistentSemanticInspection" />
+    <supports ref="assertion:PersistentKnowledgeExtensionEconomy" />
+    <procedure>Compare driver rows and call counts with 4,096 unrelated Claims added. Run the 12-commit Flint typing workload with LER mounted and count network calls and unrelated mutations.</procedure>
+    <expected>Exact and first-page work remains bounded. Ordinary typing makes no Knowledge request or unrelated row update.</expected>
+    <observed>Exact inspection observed 14 reads and 16 rows at both populations. First-page discovery read two rows at both populations. The browser recorded zero file requests, Knowledge requests and unrelated row mutations.</observed>
+    <limitations>Literal sparse filtering still scans candidates. Headless Chrome timing does not establish user-visible latency.</limitations>
+  </record>
 </evidence>

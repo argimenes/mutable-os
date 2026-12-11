@@ -1,0 +1,42 @@
+TAP version 13
+# (node:10478) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: between copies, canonical mutation, audit delivery and other database writers are excluded
+ok 1 - between copies, canonical mutation, audit delivery and other database writers are excluded
+  ---
+  duration_ms: 135.025542
+  ...
+# Subtest: refused retirement during backup retains the durable Cabinet identity lease
+ok 2 - refused retirement during backup retains the durable Cabinet identity lease
+  ---
+  duration_ms: 140.214375
+  ...
+# Subtest: same prepared Cabinet cannot revive an old capability while blocked at knowledge-acquire
+ok 3 - same prepared Cabinet cannot revive an old capability while blocked at knowledge-acquire
+  ---
+  duration_ms: 2.3605
+  ...
+# Subtest: same prepared Cabinet cannot revive an old capability while blocked at knowledge-resolve
+ok 4 - same prepared Cabinet cannot revive an old capability while blocked at knowledge-resolve
+  ---
+  duration_ms: 0.865917
+  ...
+# Subtest: same prepared Cabinet cannot revive an old capability while blocked at knowledge-write
+ok 5 - same prepared Cabinet cannot revive an old capability while blocked at knowledge-write
+  ---
+  duration_ms: 0.7705
+  ...
+# Subtest: notice delivery uses the grant admission sequence even when the acknowledgement arrives late
+ok 6 - notice delivery uses the grant admission sequence even when the acknowledgement arrives late
+  ---
+  duration_ms: 0.533667
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 411.743917

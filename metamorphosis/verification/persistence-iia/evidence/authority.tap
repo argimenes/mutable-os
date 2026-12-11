@@ -1,0 +1,71 @@
+(node:10256) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:10257) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: record, revision, operation receipt and interrupted audit survive retirement
+ok 1 - record, revision, operation receipt and interrupted audit survive retirement
+  ---
+  duration_ms: 102.592666
+  ...
+# Subtest: migration rollback, accepted upgrade, identity move, collision and database-only restore
+ok 2 - migration rollback, accepted upgrade, identity move, collision and database-only restore
+  ---
+  duration_ms: 123.673208
+  ...
+# Subtest: damaged, incompatible, mismatched and missing stores are refused in place
+ok 3 - damaged, incompatible, mismatched and missing stores are refused in place
+  ---
+  duration_ms: 60.428916
+  ...
+# Subtest: replacing a store cannot publish from a detached database or retire an audit receipt
+ok 4 - replacing a store cannot publish from a detached database or retire an audit receipt
+  ---
+  duration_ms: 49.835917
+  ...
+# Subtest: retirement during asynchronous host verification refuses pending reads, writes and acquisitions
+ok 5 - retirement during asynchronous host verification refuses pending reads, writes and acquisitions
+  ---
+  duration_ms: 384.765041
+  ...
+# (node:10258) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: between copies, canonical mutation, audit delivery and other database writers are excluded
+ok 6 - between copies, canonical mutation, audit delivery and other database writers are excluded
+  ---
+  duration_ms: 142.225041
+  ...
+# Subtest: refused retirement during backup retains the durable Cabinet identity lease
+ok 7 - refused retirement during backup retains the durable Cabinet identity lease
+  ---
+  duration_ms: 143.211416
+  ...
+# Subtest: same prepared Cabinet cannot revive an old capability while blocked at knowledge-acquire
+ok 8 - same prepared Cabinet cannot revive an old capability while blocked at knowledge-acquire
+  ---
+  duration_ms: 2.329667
+  ...
+# Subtest: same prepared Cabinet cannot revive an old capability while blocked at knowledge-resolve
+ok 9 - same prepared Cabinet cannot revive an old capability while blocked at knowledge-resolve
+  ---
+  duration_ms: 0.844083
+  ...
+# Subtest: same prepared Cabinet cannot revive an old capability while blocked at knowledge-write
+ok 10 - same prepared Cabinet cannot revive an old capability while blocked at knowledge-write
+  ---
+  duration_ms: 0.762583
+  ...
+# Subtest: notice delivery uses the grant admission sequence even when the acknowledgement arrives late
+ok 11 - notice delivery uses the grant admission sequence even when the acknowledgement arrives late
+  ---
+  duration_ms: 0.570709
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1334.916416

@@ -1,0 +1,25 @@
+Persistence II-A consolidated regression
+Qualified implementation ecbf3d966838810007364acb2033e958b4a84ccb.
+macOS arm64, Node 22.12.0, local Chrome 158.0.8127.108.
+
+Result | Command or workload | Evidence
+PASS 404 | Chrysalis npm test | package.tap
+PASS 147 | Root npm run test:sqlite | sqlite.tap
+PASS 94, Desktop journeys and typing benchmark | Chrysalis npm run test:mutable | architecture.tap, desktop.log, edition-browser.json, independent-desktop-result.json, reading.json
+PASS 11 | Node test for Persistence I authority and Persistence II-A independent recovery, concurrency 1 | authority.tap
+PASS | Chrysalis npm run test:browser | native.log
+PASS | Persistence I CARDex browser journey extended for Persistence II-A, with disposable historical extract | cardex.json
+PASS | Historical CARDex provider and scholarly dialog substitution, including uncertain-operation remount | independent-apps.json
+PASS | Production Alt+Enter on the historical Landucci Document and unresolved Trait control | scholarly-historical.json, no-provider.json
+PASS | Historical dependency extract and semantic read workload with 4,096 unrelated Claims | historical-extract.json, independent-semantic.json
+PASS | Semantica structural validator | semantica.txt
+
+The final qualified-reference guard was checked in the complete package suite,
+production Save and reopen journey, and transient edition browser journey.
+The SQLite and historical read evidence exercises the same persistence code.
+The Desktop workload reports twelve edits, zero file or Knowledge requests,
+and zero unrelated row mutations.
+
+Glossary
+Bounded work means operation cost measured while unrelated material grows.
+See ../../../ontology/glossary.md#term-bounded-work.
