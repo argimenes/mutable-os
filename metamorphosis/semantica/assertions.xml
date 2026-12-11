@@ -1266,4 +1266,34 @@
     <ensures>Invoke the existing semantic mutation authority once with the intended type, value and extent. Accepted annotations behave as ordinary authored Properties with Undo/Redo and conditional Save.</ensures>
     <ensures>Distinguish proposed, authored and persisted state; distinguish originating agent from approving human and committing authority. If attribution support is incomplete, disclose the gap and do not fabricate persisted provenance.</ensures>
   </assertion>
+  <assertion id="ServiceUniversalLifetimeEnforcement" concerns="concept:ExtensionFirstConstruction concept:ApplicationSovereignty concept:ResourceOwnership concept:LifetimeScopedObservation" bearer="concept:ApplicationHost concept:ServiceCapabilityAcquisition" modality="requirement" origin="revisions/emergence-iii-a1.xml#ServiceUniversalLifetimeEnforcement">
+    <scope>All admitted resident operational capabilities, including retained native resource adapters.</scope>
+    <when>An extension provides a capability, a consumer acquires it, or an operation or observation crosses its boundary.</when>
+    <ensures>Ordinary operational capabilities cannot bypass the SDK's scoped admission, invocation and delivery boundary through an arbitrary raw factory, nested object, retained function or callback.</ensures>
+    <ensures>An exceptional authority-managed adapter is explicitly admitted under a bounded contract with an identifiable executing authority and applicable qualification. A self-declared trust label is not sufficient admission. Existing opaque resource identity and authoritative mutation checks remain intact.</ensures>
+    <ensures>At each applicable boundary, refuse work or delivery whose governing acquisition, grant or generation has retired. Retain provider and unrelated consumer eligibility according to their independent policies.</ensures>
+    <ensures>Do not confuse lifetime enforcement with sandboxing of arbitrary in-process code, or delivery refusal with reversal of an established authoritative outcome.</ensures>
+  </assertion>
+  <assertion id="ServiceRequiredAcquisitionReadiness" concerns="concept:ExtensionFirstConstruction concept:ComputationalCoherence concept:ResourceOwnership" bearer="concept:ApplicationHost concept:ResidentService concept:ServiceCapabilityAcquisition" modality="requirement" origin="revisions/emergence-iii-a1.xml#ServiceRequiredAcquisitionReadiness">
+    <scope>Admission and continuing readiness of a Service with required operational dependencies.</scope>
+    <when>A dependent activates, attempts to acquire a required capability, publishes readiness, or loses a governing dependency.</when>
+    <ensures>Distinguish declaration, provider readiness, eligibility to seek access, successful port admission and dependent readiness. For a required acquisition, readiness is conditional on successful port admission regardless of whether a separate domain grant is required.</ensures>
+    <ensures>Opening, validation and required acquisition enrollment succeed under the applicable lifetime before readiness is published. A caught failure, partial admission, or retired acquisition is not positive evidence.</ensures>
+    <ensures>Bind readiness to the exact admitted provider generation and governing authority and acquisition lifetimes. Retirement of an indispensable condition withdraws dependent eligibility without automatically destroying the Application or unrelated capabilities.</ensures>
+    <ensures>If an availability-only dependency is genuinely needed, declare and qualify its distinct contract explicitly. Optional absence does not block otherwise eligible operation. A replacement does not resurrect old acquisitions.</ensures>
+  </assertion>
+  <assertion id="ServiceBootCancellationCompletion" concerns="concept:ComputationalCoherence concept:ResourceOwnership concept:ApplicationSovereignty" bearer="concept:ApplicationHost concept:ResidentService" modality="requirement" origin="revisions/emergence-iii-a1.xml#ServiceBootCancellationCompletion">
+    <scope>Boot coordination, pending starters and accepted or vetoed runtime shutdown.</scope>
+    <when>Runtime shutdown is requested while one or more Service starters remain pending.</when>
+    <ensures>Accepted shutdown retires affected generations and the boot pass. Its coordinator can settle under cancellation without waiting indefinitely for a non-cooperative starter.</ensures>
+    <ensures>Late completion cannot publish readiness, create new launches or revive a retired generation. Eventual returned instances are disposed and rejections are contained. Do not claim physical cancellation of provider-owned work where it is unsupported.</ensures>
+    <ensures>Vetoed shutdown preserves still-eligible boot activity. Existing dirty-state, resource ownership and retirement-order safeguards remain authoritative.</ensures>
+  </assertion>
+  <assertion id="ServiceComposedEligibilityOutcomeIntegrity" concerns="concept:CommittedOutcomeIntegrity concept:ApplicationSovereignty concept:ComputationalCoherence concept:LifetimeScopedObservation" bearer="concept:ApplicationHost concept:ResidentService concept:ServiceCapabilityAcquisition" modality="requirement" origin="revisions/emergence-iii-a1.xml#ServiceComposedEligibilityOutcomeIntegrity">
+    <scope>Interaction of required dependency loss, consumer independence, generation replacement and authoritative outcomes.</scope>
+    <when>A governing grant or required acquisition retires during an operation and a conforming replacement subsequently becomes available.</when>
+    <ensures>Re-evaluate eligibility at the applicable admission, invocation, commitment and delivery boundaries. An unadmitted ineligible operation cannot acquire authority by retry, late completion or replacement.</ensures>
+    <ensures>Retire affected dependent capabilities and their ordinary deliveries while preserving the independent eligible provider, peer acquisitions and unrelated Application state.</ensures>
+    <ensures>An already established authoritative outcome and its original attribution remain intact. Any permitted recovery is a fresh eligible operation through the established domain receipt contract, not resurrection of the old acquisition or a duplicate mutation.</ensures>
+  </assertion>
 </assertions>

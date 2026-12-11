@@ -4,6 +4,7 @@
   <principle id="ApplicationSovereignty" definition="Applications have identities and lifetimes independent of their presentations; their operations pass through the appropriate authority boundaries." />
   <principle id="NexusOrientedEngineering" definition="Establish responsibilities and their associated invariants at designated canonical points rather than duplicating enforcement across consumers." />
   <concern id="ResourceOwnership" definition="The authority, identity, admission, and relinquishment of acquired resources and their enduring membership." />
+  <participant id="Application" definition="An independently registered runtime participant whose instance owns its lifetime, operations and optional presentation. Acquired resources and presented occurrences retain separate identities and may be shared." />
   <authority id="ApplicationHost" definition="Authenticates Application grants and owns Application admission and instance lifecycle." />
   <authority id="RouteOwnership" definition="Coordinates occupation, admission bookkeeping and release of canonical resource routes for one resource service; calls the host and Workspace contracts without owning those authorities." />
   <authority id="Workspace" definition="Owns canonical in-memory resource membership and its validation; acknowledgement in storage is a separate event." />

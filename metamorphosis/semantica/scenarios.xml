@@ -763,4 +763,44 @@
     <when>Retire the required provider while the dependent Service and its consumers remain active.</when>
     <ensures>Acquisitions belonging to the retired provider become ineligible. The dependent Service does not falsely advertise readiness for operations requiring that capability. Dependency loss has an explicit observable outcome. Unrelated Services and eligible acquisitions remain operational. Re-establishment of the dependency does not resurrect retired acquisitions.</ensures>
   </scenario>
+  <scenario id="Service.RawFactoryBoundary" exercises="assertion:ServiceUniversalLifetimeEnforcement assertion:ResidentServiceRegistration assertion:ResidentServiceConsumerIndependence" boundary="authority" origin="revisions/emergence-iii-a1.xml#Service.RawFactoryBoundary">
+    <given>An ordinary independently registered extension attempts to offer an unguarded mutable operational object through the low-level Service factory route. A second extension offers a normal guarded capability.</given>
+    <when>Attempt registration, startup and acquisition. If the first offer is admitted through the ordinary route, retain direct and nested methods, retire the acquisition, and attempt invocation.</when>
+    <ensures>The unsafe offer is refused or made subject to the normal guard. No retained operation bypasses retirement or mutates the provider. The ordinary eligible guarded extension remains usable. Merely claiming trusted-adapter status cannot bypass admission.</ensures>
+  </scenario>
+  <scenario id="Service.AuthorityManagedAdapterIdentity" exercises="assertion:ServiceUniversalLifetimeEnforcement assertion:ResidentServiceConsumerIndependence assertion:GatewayResponsibilityEconomy" boundary="identity" origin="revisions/emergence-iii-a1.xml#Service.AuthorityManagedAdapterIdentity">
+    <given>A real admitted authority-managed resource adapter with an opaque native lease identity, two eligible clients and a deliberately delayed result or observation.</given>
+    <when>Acquire both clients, verify native identity, retire the first applicable grant or lease, then invoke its retained operation and deliver the delayed result. Repeat for each supported exceptional admission path using the appropriate authority.</when>
+    <ensures>Native identity and resource authority remain intact. Ineligible entry and delivery are refused, independently eligible clients remain operational, and no proxy or replacement identity bypasses the authority. A mock adapter cannot establish qualification of a production adapter.</ensures>
+  </scenario>
+  <scenario id="Service.RequiredNonGrantPortFailure" exercises="assertion:ServiceRequiredAcquisitionReadiness assertion:ResidentServiceRegistration" boundary="coherence" origin="revisions/emergence-iii-a1.xml#Service.RequiredNonGrantPortFailure">
+    <given>A ready provider declares a required typed port that needs no separate domain grant. A dependent catches a deliberate failure to open the port. A healthy unrelated Service is also ready.</given>
+    <when>Attempt dependent publication; repeat with a returned port that fails contract validation, then with a successful eligible port.</when>
+    <ensures>Both failed acquisitions refuse dependent readiness despite provider availability; partially acquired resources receive appropriate disposition. Only the successful admission permits readiness. The unrelated Service is unaffected.</ensures>
+  </scenario>
+  <scenario id="Service.RequiredAcquisitionLifetimeLoss" exercises="assertion:ServiceRequiredAcquisitionReadiness assertion:ResidentServiceConsumerIndependence" boundary="lifetime" origin="revisions/emergence-iii-a1.xml#Service.RequiredAcquisitionLifetimeLoss">
+    <given>A dependent Service holds a required acquisition with a narrower revocable lifetime than either participant. Another eligible consumer uses the same ready provider.</given>
+    <when>Retire only the required acquisition while its provider and dependent Application remain alive; attempt new invocation and delayed delivery through the dependent export.</when>
+    <ensures>The dependent export is blocked as required by its admission contract. The upstream provider, peer consumer and unrelated Application state remain eligible. A fresh eligible admission is needed to recover readiness; the old acquisition stays retired.</ensures>
+  </scenario>
+  <scenario id="Service.ReadinessAdmissionRace" exercises="assertion:ServiceRequiredAcquisitionReadiness assertion:ResidentServiceRegistration" boundary="coherence" origin="revisions/emergence-iii-a1.xml#Service.ReadinessAdmissionRace">
+    <given>A required port opening, contract validation or presenter admission can synchronously retire the governing scope, or can be delayed until a required provider retires.</given>
+    <when>Allow the dependent to attempt final readiness publication after each retirement boundary.</when>
+    <ensures>No transient or persistent ready publication is established from a failed or retired acquisition. Startup cleanup follows existing ownership policy; a subsequent eligible generation does not inherit the failed admission.</ensures>
+  </scenario>
+  <scenario id="Service.NonCooperativeBootCancellation" exercises="assertion:ServiceBootCancellationCompletion assertion:ResidentServiceConsumerIndependence" boundary="lifetime" origin="revisions/emergence-iii-a1.xml#Service.NonCooperativeBootCancellation">
+    <given>A controlled starter never settles unless the test releases it, an unrelated ready branch, and a dependent not yet started.</given>
+    <when>Accept runtime shutdown while the starter is pending. Observe cancellation of the coordinator before releasing the starter. In separate runs resolve or reject the starter after shutdown.</when>
+    <ensures>The boot pass settles without requiring the controlled starter to finish. No later launch or publication occurs. A late returned instance receives appropriate disposal; late failure is contained. Shutdown preserves the established lifecycle and ownership safeguards.</ensures>
+  </scenario>
+  <scenario id="Service.VetoedBootCancellation" exercises="assertion:ServiceBootCancellationCompletion assertion:DirtyLastOwnerClose" boundary="lifetime" origin="revisions/emergence-iii-a1.xml#Service.VetoedBootCancellation">
+    <given>A pending boot starter and an eligible participant whose close guard vetoes runtime shutdown.</given>
+    <when>Request shutdown, observe the veto, and subsequently complete the starter successfully.</when>
+    <ensures>The veto does not retire the still-eligible boot pass or participants. The starter may establish readiness if its other admission conditions remain satisfied. A later accepted shutdown uses the established retirement safeguards.</ensures>
+  </scenario>
+  <scenario id="Service.ComposedRetirementAndOutcome" exercises="assertion:ServiceComposedEligibilityOutcomeIntegrity assertion:ServiceRequiredAcquisitionReadiness assertion:ServiceUniversalLifetimeEnforcement assertion:ResidentServiceConsumerIndependence" boundary="coherence" origin="revisions/emergence-iii-a1.xml#Service.ComposedRetirementAndOutcome">
+    <given>A resident dependent uses a required authority-managed or guarded capability, an unrelated eligible client shares the upstream provider, and controlled operations distinguish preparation, authoritative commitment and ordinary delivery.</given>
+    <when>Retire the dependent's required acquisition or grant before commitment in one run and after commitment but before delivery in another. Keep the provider ready. Admit a replacement generation through ordinary composition and deliver outstanding results.</when>
+    <ensures>Refuse ineligible new commitment and ordinary late delivery. Preserve an already committed outcome and original attribution. The independent client and upstream provider remain usable; dependent readiness is withdrawn and old acquisitions cannot be revived. Where a real receipt contract exists, qualify eligible recovery without duplicate mutation; otherwise mark domain receipt qualification deferred.</ensures>
+  </scenario>
 </scenarios>
