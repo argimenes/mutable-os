@@ -1277,6 +1277,9 @@
     <supports ref="scenario:Service.DependencyFailure" />
     <supports ref="scenario:Service.IndependentConsumerRetirement" />
     <supports ref="scenario:Service.ReplaceProvider" />
+    <supports ref="scenario:Service.AcquisitionGrantWithdrawal" />
+    <supports ref="scenario:Service.BootHeadless" />
+    <supports ref="scenario:Service.IndependentLifecycleAxes" />
     <procedure>Repeat the III-A.1 service integrity suite, real Document identity witness and the named earlier lifecycle tests.</procedure>
     <expected>Prior Service authority, readiness and retirement remain independent and exact under the new domain work.</expected>
     <observed>All named witnesses passed. The dependency failure fixture still blocks its actual dependant while the unrelated branch becomes ready.</observed>
@@ -1290,6 +1293,13 @@
     <expected>Each deliberate violation causes the intended witness to fail.</expected>
     <observed>Seven clean controls passed and seven mutated witnesses failed on their targeted condition.</observed>
     <limitations>The altered source was used only in isolated probes and is absent from the candidate.</limitations>
+  </record>
+  <record id="EmergenceIIIBProfileOriginRegression" revision="fabc7af6fdac66e782bed7af3ce001a7f8bd9e0f" kind="reported-execution" producer="Emergence III-B qualification" locator="../verification/emergence-iii-b/evidence/profiles.json" result="pass">
+    <supports ref="scenario:IdentificationGateway.AdmittedOrigin" />
+    <procedure>Use production CARDex and Profile selection to hold a write across reselection and lose a separate committed write acknowledgement before reselection and retry.</procedure>
+    <expected>Refuse the still-uncommitted request from the retired interval and recover the established original Actor once.</expected>
+    <observed>The pending write was refused after reselection. A fresh eligible retry recovered the earlier receipt and original Actor.</observed>
+    <limitations>This is a preservation witness for the existing Profile and Graph contract.</limitations>
   </record>
   <record id="EmergenceIIIBProductionPreservation" revision="fabc7af6fdac66e782bed7af3ce001a7f8bd9e0f" kind="reported-execution" producer="Emergence III-B qualification" locator="../verification/emergence-iii-b/evidence/regressions.txt" result="pass">
     <addresses ref="assertion:DocumentReferentialIndependence" />
