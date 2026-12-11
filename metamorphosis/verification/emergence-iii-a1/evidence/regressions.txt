@@ -4,6 +4,7 @@ Chrysalis runtime cases passed 404 of 404.
 Focused architecture, service and authority cases passed 62 of 62.
 SQLite cases passed 147 of 147.
 Chrome independent Applications, explicit route retirement, Profile receipt recovery and explicit interpretation exited successfully.
+The unchanged Research Cabinet scenario exited successfully with Chrome diagnostic logging enabled. See research-teardown.txt for the earlier runner stalls and retry.
 The 64- and 512-group Flint/LER Chrome tests exited successfully. Both JSON files match the corresponding III-A evidence byte for byte.
 4 source files fingerprinted before and after. SHA-256 fingerprints and file presence matched.
 

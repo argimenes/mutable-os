@@ -5,7 +5,7 @@ status: authoritative-roadmap
 ---
 # J · Chrysalis development roadmap
 
-**Current gate · Emergence III-A.** Qualify the platform-independent Resident Service foundation against the adopted Semantica and six supplemental scenarios. III-B follows with Graph and Document Gateway qualification on that boundary. [III-A submission](../../verification/emergence-iii-a/report.md) · [Scenario dispositions](../../verification/emergence-iii-a/coverage.md)
+**Current gate · Emergence III-A.1.** Review the corrected Resident Service lifetime, required-port readiness and boot cancellation boundaries. III-B follows with full Graph and Document Gateway qualification on that boundary. Semantica V provides separate experimental evidence on shared obligations across independent implementations. [III-A.1 submission](../../verification/emergence-iii-a1/report.md) · [III-A scenario dispositions](../../verification/emergence-iii-a/coverage.md) · [Semantica V](../../verification/semantica-v/report.md)
 
 **Prior Gateways qualification · Resident Gateways and Symbiosis I.** Establish the generic resident Application boundary and the Graph, Document and Identification Gateways first. Qualify the ordinary Ink agent trial within its admitted scope. Identification II retains durable contribution provenance. Persistence II-B retains broader graph authorship. [Adopted requirements](../../semantica/revisions/resident-gateways-symbiosis-i.xml) · [Submission](../../verification/resident-services/report.md)
 

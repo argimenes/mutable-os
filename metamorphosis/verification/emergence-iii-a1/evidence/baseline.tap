@@ -12,7 +12,7 @@ not ok 1 - Service.RawFactoryBoundary
   error: |-
     Expected values to be strictly equal:
     + actual - expected
-    
+
     + {
     +   direct: [Function: direct],
     +   nested: {
@@ -20,7 +20,7 @@ not ok 1 - Service.RawFactoryBoundary
     +   }
     + }
     - undefined
-    
+
   code: 'ERR_TEST_FAILURE'
   ...
 # Subtest: Service.RequiredNonGrantPortFailure
@@ -32,12 +32,12 @@ not ok 2 - Service.RequiredNonGrantPortFailure
   error: |-
     Expected values to be strictly equal:
     + actual - expected
-    
+
     + [Object: null prototype] {
     +   read: [Function: value]
     + }
     - undefined
-    
+
   code: 'ERR_TEST_FAILURE'
   ...
 # Subtest: Service.RequiredAcquisitionLifetimeLoss
@@ -48,9 +48,9 @@ not ok 3 - Service.RequiredAcquisitionLifetimeLoss
   failureType: 'testCodeFailure'
   error: |-
     Expected values to be strictly equal:
-    
+
     'ready' !== 'blocked'
-    
+
   code: 'ERR_ASSERTION'
   name: 'AssertionError'
   expected: 'blocked'
@@ -86,9 +86,9 @@ not ok 5 - Service.NonCooperativeBootCancellation
   failureType: 'testCodeFailure'
   error: |-
     Expected values to be strictly equal:
-    
+
     false !== true
-    
+
   code: 'ERR_ASSERTION'
   name: 'AssertionError'
   expected: true
@@ -112,9 +112,9 @@ not ok 7 - Service.ComposedRetirementAndOutcome
   failureType: 'testCodeFailure'
   error: |-
     Expected values to be strictly equal:
-    
+
     'ready' !== 'blocked'
-    
+
   code: 'ERR_ASSERTION'
   name: 'AssertionError'
   expected: 'blocked'

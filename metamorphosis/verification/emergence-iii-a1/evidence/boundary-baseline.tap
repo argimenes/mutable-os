@@ -28,12 +28,12 @@ not ok 2 - diagnostic property traps cannot throw private values through the bor
   error: |-
     Expected values to be strictly deep-equal:
     + actual - expected
-    
+
     + [Function: privateOperation]
     - {
     -   message: 'Context operation failed'
     - }
-    
+
   code: 'ERR_ASSERTION'
   name: 'AssertionError'
   stack: |-
@@ -50,10 +50,10 @@ not ok 3 - published lifetime signals carry detached diagnoses
   error: |-
     Expected values to be strictly equal:
     + actual - expected
-    
+
     + undefined
     - 'AbortError'
-    
+
   code: 'ERR_ASSERTION'
   name: 'AssertionError'
   expected: 'AbortError'
@@ -72,12 +72,12 @@ not ok 4 - a checked factory is admitted only under its declared capability key
   error: |-
     Expected values to be strictly equal:
     + actual - expected
-    
+
     + [Object: null prototype] {
     +   read: [Function: value]
     + }
     - undefined
-    
+
   code: 'ERR_TEST_FAILURE'
   ...
 1..4

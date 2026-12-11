@@ -1,0 +1,15 @@
+Research Cabinet browser witness for c00e2bfd9a7fac4b2c166e71da4f63ce12d99d37
+
+Two uninstrumented runs emitted identical result JSON after all assertions and Mutable hosts had completed. The test runner then stalled during browser teardown. The first process was terminated and the next retry exceeded its time limit.
+A disposable copy of the witness added logging around final stop, Chrome close and fixture removal. The assertions and the production build were unchanged. The traced run exited 0 and its result JSON matched both earlier runs. The unchanged witness was then rerun with DEBUG=pw:browser. It also exited 0, emitted identical results and preserved the four sampled source fingerprints.
+
+Observed teardown from the successful run
+TEARDOWN final stop begin
+TEARDOWN final stop end
+TEARDOWN browser close begin
+Chrome process exited with exit code 0 and no signal.
+TEARDOWN browser close end
+TEARDOWN fixture removed
+
+Glossary
+Cabinet is the directory that owns authoring files and Mutable system data. See ../../../ontology/glossary.md#concept-cabinet.
