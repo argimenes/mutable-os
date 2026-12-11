@@ -5,7 +5,9 @@ status: authoritative-roadmap
 ---
 # J · Chrysalis development roadmap
 
-**Current gate · Resident Gateways and Symbiosis I.** Establish the generic resident Application boundary and the Graph, Document and Identification Gateways first. Qualify the ordinary Ink agent trial within its admitted scope. Identification II retains durable contribution provenance. Persistence II-B retains broader graph authorship. [Adopted requirements](../../semantica/revisions/resident-gateways-symbiosis-i.xml) · [Submission](../../verification/resident-services/report.md)
+**Current gate · Emergence III-A.** Qualify the platform-independent Resident Service foundation against the adopted Semantica and six supplemental scenarios. III-B follows with Graph and Document Gateway qualification on that boundary. [III-A submission](../../verification/emergence-iii-a/report.md) · [Scenario dispositions](../../verification/emergence-iii-a/coverage.md)
+
+**Prior Gateways qualification · Resident Gateways and Symbiosis I.** Establish the generic resident Application boundary and the Graph, Document and Identification Gateways first. Qualify the ordinary Ink agent trial within its admitted scope. Identification II retains durable contribution provenance. Persistence II-B retains broader graph authorship. [Adopted requirements](../../semantica/revisions/resident-gateways-symbiosis-i.xml) · [Submission](../../verification/resident-services/report.md)
 
 **Prior gate · Emergence II-B Final.** The architect recognised the populated research Cabinet, incremental LER and SQL traceability at `d69c64481e689d15b4a61154665de1c4b9de06b1`. The Final submission restores direct Codex Entity identity and establishes Document referential independence. Explicit scholarly interpretations retain their own evidence and authority. Persistence II-B owns broader semantic authorship. Identification II owns contribution provenance, AI participation and approval history. [Decision](../../decisions/register.md) · [Final obligations](../../semantica/revisions/emergence-iib-final.xml) · [Submission](../../verification/emergence-iib-final/report.md)
 

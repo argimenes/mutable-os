@@ -1023,4 +1023,68 @@
     <observed>Four authoring lookups resolved one identity each at both sizes. No unrelated row was recreated. Twelve ordinary edits incurred zero file requests and zero row changes in each run.</observed>
     <limitations>Counters from Chrome and native text input simulation. This qualifies operation work, without measuring user-perceived latency or an operating-system IME.</limitations>
   </record>
+  <record id="ResidentFoundationIIIAControl" revision="a9180a02e02bb5fbaf53cfd9488336f86f8506fa" kind="reported-execution" producer="Emergence III-A qualification" locator="../verification/emergence-iii-a/evidence/baseline.tap" result="conflict">
+    <contradicts ref="scenario:Service.IndependentLifecycleAxes" />
+    <contradicts ref="scenario:Service.ReadinessBeforeAcquisition" />
+    <contradicts ref="scenario:Service.OptionalDependencyAbsence" />
+    <contradicts ref="scenario:Service.ReplacedActivationLateDelivery" />
+    <contradicts ref="scenario:Service.AcquisitionGrantWithdrawal" />
+    <contradicts ref="scenario:Service.RequiredDependencyRetirement" />
+    <procedure>Run the six newly derived tests before changing the SDK.</procedure>
+    <expected>The integrated Service obligations have the stated independent lifecycle, eligibility and dependency outcomes.</expected>
+    <observed>The six supplement tests failed at coupled lifecycle policy, absent readiness and scoped acquisition contracts, absent optional metadata and an eligible old dependent port.</observed>
+    <limitations>A failed supplement test can stop at the first missing entry point.</limitations>
+  </record>
+  <record id="ResidentFoundationIIIAMissingGrant" revision="57c920242d42aaa212a69375995ffdd6856d98da" kind="reported-execution" producer="Emergence III-A qualification" locator="../verification/emergence-iii-a/evidence/late-grant-baseline.tap" result="conflict">
+    <contradicts ref="scenario:Service.ReadinessBeforeAcquisition" />
+    <procedure>Defer a required typed grant-backed acquisition to the first consumer invocation.</procedure>
+    <expected>A Service without its required grant-backed port stays unavailable.</expected>
+    <observed>The unprepared dependant published a callable export.</observed>
+    <limitations>Targeted in-memory control for readiness composition.</limitations>
+  </record>
+  <record id="ResidentFoundationIIIAFailedPort" revision="69c6cac462e5daf5fba66832ccaf195038a4d463" kind="reported-execution" producer="Emergence III-A qualification" locator="../verification/emergence-iii-a/evidence/failed-port-baseline.tap" result="conflict">
+    <contradicts ref="scenario:Service.ReadinessBeforeAcquisition" />
+    <procedure>Return a live authority grant, fail the opening and let the dependant catch the refusal during startup.</procedure>
+    <expected>Opening the required port successfully is part of establishing eligibility.</expected>
+    <observed>A dependant published even though its required port failed to open.</observed>
+    <limitations>Targeted in-memory control for recording successful admission.</limitations>
+  </record>
+  <record id="ResidentFoundationIIIAQualified" revision="d0518eea6d37b51e8255d198972ec4ec135a25bf" kind="reported-execution" producer="Emergence III-A qualification" locator="../verification/emergence-iii-a/evidence/service-scenarios.tap" result="pass">
+    <supports ref="scenario:Service.IndependentLifecycleAxes" />
+    <supports ref="scenario:Service.ReadinessBeforeAcquisition" />
+    <supports ref="scenario:Service.OptionalDependencyAbsence" />
+    <supports ref="scenario:Service.ReplacedActivationLateDelivery" />
+    <supports ref="scenario:Service.AcquisitionGrantWithdrawal" />
+    <supports ref="scenario:Service.RequiredDependencyRetirement" />
+    <supports ref="scenario:Service.BootHeadless" />
+    <supports ref="scenario:Service.ReplaceProvider" />
+    <supports ref="scenario:Service.IndependentConsumerRetirement" />
+    <supports ref="scenario:Service.WorkspaceAndRuntimeShutdown" />
+    <procedure>Exercise independent applications, two providers, presentation and activation policies, explicit Workspace round trips, controlled asynchronous outcomes, and composed required authority.</procedure>
+    <expected>Readiness and successful scoped admission are distinct. Runtime peers and unrelated authority remain available through retirement.</expected>
+    <observed>All 13 Service cases passed. Dependants wait for eligible required ports and block on provider or grant retirement. Replacement prevents stale delivery; prior committed outcomes and other consumers remain eligible.</observed>
+    <limitations>In-process Node fixture with mock Window ports when presentation is relevant. Domain Gateways retain their independently qualified evidence.</limitations>
+  </record>
+  <record id="ResidentFoundationIIIAMutationProbes" revision="d0518eea6d37b51e8255d198972ec4ec135a25bf" kind="reported-execution" producer="Emergence III-A qualification" locator="../verification/emergence-iii-a/evidence/mutation-probes.json" result="pass">
+    <supports ref="scenario:Service.ReadinessBeforeAcquisition" />
+    <supports ref="scenario:Service.OptionalDependencyAbsence" />
+    <supports ref="scenario:Service.IndependentConsumerRetirement" />
+    <supports ref="scenario:Service.ReplacedActivationLateDelivery" />
+    <supports ref="scenario:Service.AcquisitionGrantWithdrawal" />
+    <supports ref="scenario:Service.RequiredDependencyRetirement" />
+    <procedure>Archive the candidate separately for each one-locus mutation. Run one clean and one modified witness, rejecting harness errors.</procedure>
+    <expected>Each controlled violation causes its named test to fail while its unmodified control passes.</expected>
+    <observed>Nine isolated source mutations failed their named witnesses.</observed>
+    <limitations>Temporary source mutation only. No mutation survives in the implementation or archived evidence candidate.</limitations>
+  </record>
+  <record id="ResidentFoundationIIIAPreservation" revision="d0518eea6d37b51e8255d198972ec4ec135a25bf" kind="reported-execution" producer="Emergence III-A qualification" locator="../verification/emergence-iii-a/evidence/regressions.txt" result="pass">
+    <addresses ref="assertion:ResidentServiceConsumerIndependence" />
+    <addresses ref="assertion:GatewayDocumentReferentialAutonomy" />
+    <addresses ref="assertion:GatewayParticipationAuthority" />
+    <addresses ref="assertion:IncrementalMentionPresentation" />
+    <procedure>Run the existing suites and production Chrome paths on temporary Cabinet and settings directories. Compare bounded-work counters at two sizes.</procedure>
+    <expected>The narrowed lifecycle and admission change preserves existing Window, route, dirty, offline, identity and Knowledge behaviour.</expected>
+    <observed>Runtime, focused, SDK and SQLite suites passed. Independent Applications, Cabinet veto/reselection and production Document, Knowledge and Profile workflows passed. The real Flint typing workload produced zero file requests or unrelated LER row updates.</observed>
+    <limitations>Existing Gateway cases are preservation regressions in III-A. The typed acquire fixture adds no claim about new domain authority.</limitations>
+  </record>
 </evidence>

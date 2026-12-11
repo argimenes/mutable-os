@@ -1,0 +1,7 @@
+Executable candidate d0518eea6d37b51e8255d198972ec4ec135a25bf
+TypeScript and independent compile fixture passed.
+Chrysalis runtime cases: 404 passed.
+Focused architecture and authority cases: 50 passed, including all 13 III-A tests.
+SQLite cases: 147 passed.
+Chrome: Research Cabinet copy, independent Application, route retirement, Profiles, explicit interpretation and both LER workloads passed.
+4 source files fingerprinted before and after. SHA-256 fingerprints and file presence matched.

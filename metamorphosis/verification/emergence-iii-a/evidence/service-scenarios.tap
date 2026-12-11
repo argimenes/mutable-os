@@ -1,0 +1,79 @@
+(node:47232) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:47237) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Service.IndependentLifecycleAxes
+ok 1 - Service.IndependentLifecycleAxes
+  ---
+  duration_ms: 33.810334
+  ...
+# Subtest: Service.ReadinessBeforeAcquisition
+ok 2 - Service.ReadinessBeforeAcquisition
+  ---
+  duration_ms: 11.143709
+  ...
+# Subtest: Service.OptionalDependencyAbsence
+ok 3 - Service.OptionalDependencyAbsence
+  ---
+  duration_ms: 2.138417
+  ...
+# Subtest: Service.ReplacedActivationLateDelivery
+ok 4 - Service.ReplacedActivationLateDelivery
+  ---
+  duration_ms: 3.321208
+  ...
+# Subtest: Service.AcquisitionGrantWithdrawal
+ok 5 - Service.AcquisitionGrantWithdrawal
+  ---
+  duration_ms: 3.081625
+  ...
+# Subtest: Service.RequiredDependencyRetirement
+ok 6 - Service.RequiredDependencyRetirement
+  ---
+  duration_ms: 5.096375
+  ...
+# Subtest: a starter with a retired required generation cannot publish a late capability
+ok 7 - a starter with a retired required generation cannot publish a late capability
+  ---
+  duration_ms: 4.433459
+  ...
+# Subtest: withdrawing an individual operation or borrow leaves eligible peers in the same Application
+ok 8 - withdrawing an individual operation or borrow leaves eligible peers in the same Application
+  ---
+  duration_ms: 2.524833
+  ...
+# Subtest: Service.IndependentConsumerRetirement
+ok 9 - Service.IndependentConsumerRetirement
+  ---
+  duration_ms: 3.68
+  ...
+# Subtest: a Workspace round trip expires a contextual borrow of a runtime identity
+ok 10 - a Workspace round trip expires a contextual borrow of a runtime identity
+  ---
+  duration_ms: 5.068833
+  ...
+# Subtest: withdrawing a composed required grant blocks dependent exports while the provider stays ready
+ok 11 - withdrawing a composed required grant blocks dependent exports while the provider stays ready
+  ---
+  duration_ms: 5.248125
+  ...
+# Subtest: a grant-backed requirement must be acquired before its dependant publishes
+ok 12 - a grant-backed requirement must be acquired before its dependant publishes
+  ---
+  duration_ms: 2.104709
+  ...
+# Subtest: a failed required port opening does not enrol a grant
+ok 13 - a failed required port opening does not enrol a grant
+  ---
+  duration_ms: 1.279333
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 583.363541

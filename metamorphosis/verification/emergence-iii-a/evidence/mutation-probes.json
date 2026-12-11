@@ -1,0 +1,77 @@
+{
+  "candidate": "d0518eea6d37b51e8255d198972ec4ec135a25bf",
+  "probes": [
+    {
+      "decision": "Advertise a starting provider as ready",
+      "source": "desktop/host.mts",
+      "witness": "Service.ReadinessBeforeAcquisition",
+      "control": "pass",
+      "mutated": "failed",
+      "diagnostic": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'ready'\n- 'starting'"
+    },
+    {
+      "decision": "Turn an optional dependency into an admission prerequisite",
+      "source": "desktop/host.mts",
+      "witness": "Service.OptionalDependencyAbsence",
+      "control": "pass",
+      "mutated": "failed",
+      "diagnostic": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'registered'\n- 'ready'\n^"
+    },
+    {
+      "decision": "Retire all Services when closing a consumer",
+      "source": "desktop/host.mts",
+      "witness": "Service.IndependentConsumerRetirement",
+      "control": "pass",
+      "mutated": "failed",
+      "diagnostic": "Expected values to be strictly equal:\n\nfalse !== true"
+    },
+    {
+      "decision": "Deliver a delayed result without checking its borrow",
+      "source": "desktop/capabilities.mts",
+      "witness": "Service.ReplacedActivationLateDelivery",
+      "control": "pass",
+      "mutated": "failed",
+      "diagnostic": "'Missing expected rejection (AbortError).'"
+    },
+    {
+      "decision": "Ignore independent authority-grant retirement",
+      "source": "desktop/capabilities.mts",
+      "witness": "Service.AcquisitionGrantWithdrawal",
+      "control": "pass",
+      "mutated": "failed",
+      "diagnostic": "'Missing expected exception (AbortError).'"
+    },
+    {
+      "decision": "Pin dependency Application life instead of Service eligibility",
+      "source": "desktop/host.mts",
+      "witness": "Service.RequiredDependencyRetirement",
+      "control": "pass",
+      "mutated": "failed",
+      "diagnostic": "'Missing expected exception.'"
+    },
+    {
+      "decision": "Drop a required authority grant from the dependent generation",
+      "source": "desktop/host.mts",
+      "witness": "withdrawing a composed required grant blocks dependent exports while the provider stays ready",
+      "control": "pass",
+      "mutated": "failed",
+      "diagnostic": "Expected values to be strictly equal:\n\n'ready' !== 'blocked'"
+    },
+    {
+      "decision": "Publish a dependent whose required grant has not been enrolled",
+      "source": "desktop/host.mts",
+      "witness": "a grant-backed requirement must be acquired before its dependant publishes",
+      "control": "pass",
+      "mutated": "failed",
+      "diagnostic": "Expected values to be strictly equal:\n+ actual - expected\n\n+ [Function (anonymous)]\n- undefined"
+    },
+    {
+      "decision": "Record a required grant before the guarded port opens",
+      "source": "desktop/capabilities.mts",
+      "witness": "a failed required port opening does not enrol a grant",
+      "control": "pass",
+      "mutated": "failed",
+      "diagnostic": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'unsafe'\n- undefined"
+    }
+  ]
+}
