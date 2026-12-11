@@ -1,0 +1,48 @@
+(node:50100) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:50101) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Service.AuthorityManagedAdapterIdentity preserves native Document ownership across Gateway retirement
+not ok 1 - Service.AuthorityManagedAdapterIdentity preserves native Document ownership across Gateway retirement
+  ---
+  duration_ms: 49.720791
+  location: '/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/qualification/emergence-iii-a1/document-generics.test.mjs:102:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+
+      [
+        'rejected',
+    +   'fulfilled',
+    +   'fulfilled'
+    -   'rejected',
+    -   'rejected'
+      ]
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'rejected'
+    1: 'rejected'
+    2: 'rejected'
+  actual:
+    0: 'rejected'
+    1: 'fulfilled'
+    2: 'fulfilled'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/qualification/emergence-iii-a1/document-generics.test.mjs:134:12)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 446.320084
