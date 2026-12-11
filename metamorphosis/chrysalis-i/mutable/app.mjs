@@ -65,7 +65,13 @@ async function startBundledDesktop() {
           };
         }),
         cabinetDefinition(resources.participants, { activate: shell.activate }, environment),
-        createLERDefinition(context => borrow('reader', context)),
+        createLERDefinition(context => borrow('reader', context), {
+          environment,
+          knowledgeLifetime: () => AbortSignal.any([transport.signal,
+            ...(resources.knowledgeActivation ? [resources.knowledgeActivation.signal] : [])]),
+          authoringLifetime: () => AbortSignal.any([transport.signal, profile.participationSignal(),
+            ...(resources.knowledgeActivation ? [resources.knowledgeActivation.signal] : [])]),
+        }),
         createScryDefinition(context => borrow('reader', context)),
         createMinimapDefinition(),
         createCardexDefinition(context => borrow('writer', context)),

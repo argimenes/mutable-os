@@ -74,6 +74,8 @@ export async function connectDesktop() {
         throw Object.assign(Error('Knowledge acknowledgement lost. Retry the same unchanged operation.', { cause }), {
           code: 'uncertain',
         });
+      if (op === 'identity-select' && response?.status !== 403)
+        throw Object.assign(Error('Profile selection acknowledgement unavailable', { cause }), { code: 'uncertain' });
       if (replacing && response?.status !== 403)
         throw Object.assign(Error('Folder replacement acknowledgement unavailable', { cause }), {
           code: 'uncertain',

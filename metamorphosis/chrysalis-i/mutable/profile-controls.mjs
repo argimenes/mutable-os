@@ -10,6 +10,9 @@ import { action, el, input, report } from './ui.mjs';
  * Knowledge bridge. Local state advances only after a settings acknowledgement. */
 export async function connectProfileControls(transport, themes, palette) {
   let state = await transport.call('identity-read');
+  // The elected Profile's interaction lifetime ends when acknowledgement or
+  // reconciliation identifies a successor. It is separate from the connection.
+  let participation = new AbortController();
   let pending = false;
   let guestPalette;
   // Interested edition roots own their withdrawal. The source publishes only
@@ -67,11 +70,30 @@ export async function connectProfileControls(transport, themes, palette) {
     for (const control of panel.querySelectorAll('button,input,select')) control.disabled = true;
     appearance.disabled = true;
     try {
-      state = await transport.call(op, body);
+      let acknowledged;
+      try {
+        acknowledged = await transport.call(op, body);
+      } catch (error) {
+        if (op !== 'identity-select' || error.code !== 'uncertain') throw error;
+        /* <site id="identity.reconcile-selection-acknowledgement" contributes="assertion:ParticipationLifetimeContinuity"/> */
+        // A lost acknowledgement can already have retired the old interval.
+        // Reconcile once against authoritative state before publishing defaults.
+        participation.abort();
+        acknowledged = await transport.call('identity-read');
+      }
+      if (transport.signal.aborted) return;
+      const retired = participation.signal.aborted || state.participation !== acknowledged.participation;
+      const prior = participation;
+      state = acknowledged;
+      if (retired) {
+        participation = new AbortController();
+        prior.abort();
+      }
       if (previousTheme !== theme())
-        for (const reader of readers) {
-          try { reader(); }
-          catch (error) { report(error); }
+        for (const reader of [...readers]) {
+          if (!readers.has(reader)) continue;
+          try { reader.refresh(); }
+          catch (error) { readers.delete(reader); report(error); }
         }
     } finally {
       pending = false;
@@ -116,17 +138,24 @@ export async function connectProfileControls(transport, themes, palette) {
   renderProfileControls();
   transport.signal.addEventListener('abort', () => {
     readers.clear();
+    participation.abort();
     for (const control of panel.querySelectorAll('button,input,select')) control.disabled = true;
     appearance.disabled = true;
   }, { once: true });
 
   return {
-    participation: () => state.participation,
+    participation: () => {
+      if (participation.signal.aborted) throw Error('Profile selection is unconfirmed. Select a Profile to continue.');
+      return state.participation;
+    },
+    participationSignal: () => participation.signal,
     typography: {
       readPreferences: () => ({ theme: theme() }),
       observePreferences(refresh) {
-        readers.add(refresh);
-        return () => readers.delete(refresh);
+        if (transport.signal.aborted) return () => {};
+        const reader = { refresh };
+        readers.add(reader);
+        return () => readers.delete(reader);
       },
     },
   };

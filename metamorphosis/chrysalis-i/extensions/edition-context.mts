@@ -12,6 +12,7 @@ import {
   editionPorts,
   type Passage,
   type PassageSource,
+  type OccurrenceInputMode,
   type MentionSource,
   type OverviewSource,
   type DocumentSummarySource,
@@ -31,6 +32,8 @@ export interface EditionSource {
   order: Map<string, number>;
   /** Return the focused surface or the initial text target. */
   selected(): TextSurface | undefined;
+  /** Enter a scoped input frame through the publisher's existing gateway. */
+  borrowInput(mode: OccurrenceInputMode, lifetime: AbortSignal): () => void;
   /** Scroller in the publisher's DOM, never shared with an inspecting application. */
   scroll: HTMLElement;
   /** Authoritative signal for this mount's lifetime. */
@@ -168,6 +171,28 @@ function mentionSource(source: EditionSource): MentionSource {
 function passageSource(source: EditionSource): PassageSource {
   const { lease, surfaces } = source;
   return {
+    ...(source.authoring && typeof source.borrowInput === 'function' && {
+      borrowInput(mode: OccurrenceInputMode, lifetime: AbortSignal) {
+        return source.borrowInput(mode, scopeToOccurrence(source, lifetime));
+      },
+    }),
+    ...(source.authoring && source.scroll && {
+      observeSelection(changed: (canLink: boolean) => void, lifetime: AbortSignal) {
+        const scope = scopeToOccurrence(source, lifetime);
+        let previous: boolean | undefined;
+        const update = () => {
+          const surface = source.selected();
+          const selection = surface?.composing() ? undefined : surface?.selection();
+          const ready = !!selection && selection.anchor !== selection.head && !lease.closed;
+          if (ready !== previous) { previous = ready; changed(ready); }
+        };
+        // Listen only while an instrument needs availability. The O(1) source
+        // selection check uses native endpoints and cached run addressing.
+        source.scroll.ownerDocument.addEventListener('selectionchange', update, { signal: scope });
+        source.scroll.addEventListener('focusout', update, { signal: scope });
+        update();
+      },
+    }),
     capture(signal) {
       const surface = source.selected();
       if (!surface) throw Error('Select a text passage');
@@ -184,6 +209,13 @@ function passageSource(source: EditionSource): PassageSource {
           throw Error('Source changed. Reinvoke Scry to capture fresh ranges.');
       }
       return {
+        current(requireFocus = false) {
+          if (scope.aborted || lease.closed || lease.revision !== rev ||
+              source.selected() !== surface || surface.composing() ||
+              (requireFocus && source.scroll.ownerDocument.activeElement !== surface.element)) return false;
+          const now = surface.selection();
+          return now?.anchor === directed.anchor && now?.head === directed.head;
+        },
         initial: surface.editor.readRange(start, end),
         selection: start < end ? { block: surface.editor.target.id, start, end } : undefined,
         find(term) {
@@ -256,7 +288,7 @@ function passageSource(source: EditionSource): PassageSource {
                     target.target?.id !== target.id || (target.cabinet && target.target.cabinet !== target.cabinet))
                   throw Error('A durable Cabinet Knowledge target is required.');
               }
-              /* <site id="edition.author-qualified-entity" contributes="assertion:QualifiedKnowledgeReferenceContinuity"/> */
+              /* <site id="edition.author-qualified-entity" contributes="assertion:QualifiedKnowledgeReferenceContinuity assertion:LERSelectionAuthoring"/> */
               lease.semantics.dispatch(
                 {
                   kind: 'createProperty',

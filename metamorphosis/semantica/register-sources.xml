@@ -4,6 +4,7 @@
   <legacy path="assertions-legacy.xml" />
   <adopt path="revisions/persistence-iia.xml" />
   <adopt path="revisions/identification-i.xml" />
+  <adopt path="revisions/emergence-iia.xml" />
   <siteScope path="metamorphosis/chrysalis-i" />
   <siteScope path="src/knowledge-sqlite" />
 </registerSources>

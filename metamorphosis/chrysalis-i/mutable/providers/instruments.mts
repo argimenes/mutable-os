@@ -10,8 +10,10 @@ import type {
   ApplicationDefinition,
   ApplicationContext,
 } from '@metamorphosis/chrysalis-i1/desktop';
+import type { createRenderingEnvironments } from '@metamorphosis/chrysalis-i1/html';
 import { editionPorts } from '@metamorphosis/chrysalis-i1/edition';
 import { mountLER, mountScry, mountMinimap } from '../instruments.mjs';
+import { lerStylesheet } from '../ler.mjs';
 import { mountCardex } from '../cardex.mjs';
 import { createKnowledgeService } from '../knowledge.mjs';
 export { createKnowledgeService };
@@ -36,7 +38,17 @@ type Supplied<T> = T | ((context: ApplicationContext) => T);
 function acquireInstrumentRole<T>(provider: Supplied<T>, context: ApplicationContext): T {
   return typeof provider === 'function' ? (provider as (context: ApplicationContext) => T)(context) : provider;
 }
-export function createLERDefinition(reader: Supplied<KnowledgeReader>): ApplicationDefinition {
+interface LERContext {
+  /** Borrow the host's existing style leases for the instrument panel. */
+  environment?: ReturnType<typeof createRenderingEnvironments>;
+  /** Ends the current Cabinet's Knowledge access while local mentions remain. */
+  knowledgeLifetime?: () => AbortSignal | undefined;
+  /** Capture the current participation and Cabinet interval for each admission. */
+  authoringLifetime?: () => AbortSignal;
+}
+const entityInspectionKind = 'mutable/knowledge-entity@1';
+
+export function createLERDefinition(reader: Supplied<KnowledgeReader>, integration: LERContext = {}): ApplicationDefinition {
   return {
     key: 'mutable/ler@1',
     title: 'LER',
@@ -46,7 +58,20 @@ export function createLERDefinition(reader: Supplied<KnowledgeReader>): Applicat
     start(context) {
       const source = editionPorts.mentions.read(context);
       if (!source) throw Error('Reference index unavailable');
-      mountLER(instrumentPanel(context), source, acquireInstrumentRole(reader, context), context.sourceSignal);
+      const panel = instrumentPanel(context);
+      const release = integration.environment?.acquireStylesheet(panel, lerStylesheet);
+      if (release) context.own(release);
+      mountLER(panel, source, acquireInstrumentRole(reader, context), context.sourceSignal, {
+        passages: editionPorts.passages.read(context),
+        knowledgeLifetime: integration.knowledgeLifetime?.(),
+        authoringLifetime: integration.authoringLifetime,
+        inspect: context.discover().some(definition => definition.handles?.includes(entityInspectionKind))
+          ? (target: import('../knowledge-contracts.mts').KnowledgeTarget) => {
+              context.sourceSignal.throwIfAborted();
+              return context.open({ kind: entityInspectionKind, value: target });
+            }
+          : undefined,
+      });
       return {};
     },
   };
@@ -103,10 +128,13 @@ export function createCardexDefinition(knowledge: Supplied<CardexCapabilities>):
     title: 'Cardex',
     icon: 'cardex',
     singleton: true,
+    handles: [entityInspectionKind],
     start(context) {
-      return mountCardex(instrumentPanel(context), acquireInstrumentRole(knowledge, context), context.signal, () =>
+      const catalogue = mountCardex(instrumentPanel(context), acquireInstrumentRole(knowledge, context), context.signal, () =>
         editionPorts.summary.read(context)?.inspect(), recovery,
       );
+      /* <site id="cardex.receive-entity-inspection" contributes="assertion:IndependentKnowledgeNavigation"/> */
+      return { ...catalogue, open: request => catalogue.inspectEntity(request.value) };
     },
   };
 }

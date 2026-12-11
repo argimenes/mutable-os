@@ -5,7 +5,7 @@ status: authoritative-roadmap
 ---
 # J · Chrysalis development roadmap
 
-**Current gate · Identification I.** The architect accepted Persistence I and II-A at `0af60b7c009edbb4a7df8d32b613d72ee20afd57`. Identification I admits local Actors, Profiles, Participation Sessions and the first attributed Entity mutation, alongside the Semantica 0.3 increment. Reference Reconciliation follows as a separate LER and Scry milestone. Persistence II-B owns semantic authorship. Identification II owns contribution provenance, AI participation and approval history. [Decision](../../decisions/register.md) · [Identification I obligations](../../semantica/revisions/identification-i.xml)
+**Current gate · Emergence II-A.** The architect accepted Identification I and Semantica 0.3 at `3f8b91e0a895cd1355635e00a143807eb02b6aa4` and authorised LER, Semantic Link, Semantic Brush and focused Scry recovery. Reference Reconciliation follows as attributed scholarly interpretation. Persistence II-B owns semantic authorship. Identification II owns contribution provenance, AI participation and approval history. [Decision](../../decisions/register.md) · [Emergence II-A obligations](../../semantica/revisions/emergence-iia.xml)
 
 **11 December 2026 · Prior submission.** I-B Final was submitted for review of committed outcomes, observation lifetime, Save acknowledgement and explicit Application closure. I-C awaits architectural acceptance. Its proposal and cost ledger precede any construction. I-D follows with genuine human reading, research and authoring. Persistent Knowledge services, SQLite and DAL belong to subsequent development. [Final submission](../../verification/emergence-ib-final/report.md) · [I-C proposal](../../verification/emergence-ib-final/emergence-ic.md)
 

@@ -757,4 +757,181 @@
       merely because its record GUID is equal.
     </ensures>
   </assertion>
+  <assertion id="LERSelectionAuthoring" concerns="concept:ApplicationSovereignty concept:DocumentIdentity concept:ResourceOwnership" bearer="concept:LocalEntityReferences concept:ScholarlyMediaExtension" modality="requirement" origin="revisions/emergence-iia.xml#LERSelectionAuthoring">
+    <scope>
+      Entity-reference authoring initiated by LER.
+    </scope>
+    <when>
+      A researcher requests an annotation over
+      a captured or explicitly confirmed selection.
+    </when>
+    <ensures>
+      Address the originating Document and logical
+      selection through their applicable public
+      authoring capability.
+    </ensures>
+    <ensures>
+      Preserve the complete qualified Knowledge
+      identity and canonical Document mutation authority.
+    </ensures>
+    <ensures>
+      Refuse stale or ineligible source captures
+      without substituting another occurrence.
+    </ensures>
+    <ensures>
+      Each admitted annotation operation is
+      independently undoable and does not
+      implicitly persist the Document.
+    </ensures>
+  </assertion>
+  <assertion id="SemanticSelectionCommitment" concerns="concept:ComputationalCoherence concept:ApplicationSovereignty" bearer="concept:ScholarlyMediaExtension" modality="requirement" origin="revisions/emergence-iia.xml#SemanticSelectionCommitment">
+    <scope>
+      Selection-driven semantic authoring.
+    </scope>
+    <when>
+      A researcher selects, refines, cancels
+      or explicitly confirms a text range.
+    </when>
+    <ensures>
+      Selection changes alone do not constitute
+      semantic authorial commitment.
+    </ensures>
+    <ensures>
+      Explicit confirmation addresses the final
+      eligible logical selection.
+    </ensures>
+    <ensures>
+      Collapsed, cancelled or ineligible selections
+      create no annotation.
+    </ensures>
+    <ensures>
+      One admitted confirmation creates one logical
+      authoring operation. Repeated physical key
+      events do not duplicate its commitment.
+    </ensures>
+  </assertion>
+  <assertion id="ModeScopedInputEligibility" concerns="concept:ComputationalCoherence concept:ApplicationSovereignty" bearer="concept:InteractionModeAuthority" modality="requirement" origin="revisions/emergence-iia.xml#ModeScopedInputEligibility">
+    <scope>
+      Input registrations owned by temporary modes.
+    </scope>
+    <when>
+      A gesture is routed or a mode is admitted,
+      suspended, superseded or retired.
+    </when>
+    <ensures>
+      Only eligible registrations within the
+      applicable input context may consume a gesture.
+    </ensures>
+    <ensures>
+      Mode-specific registrations do not replace
+      the underlying input registrations.
+    </ensures>
+    <ensures>
+      Unclaimed gestures retain their established
+      routing and interpretation.
+    </ensures>
+    <ensures>
+      Retirement terminates the mode's registrations.
+      Later activation cannot revive them.
+    </ensures>
+    <ensures>
+      IME and higher-priority input contexts retain
+      their applicable precedence.
+    </ensures>
+  </assertion>
+  <assertion id="SemanticBrushLifetime" concerns="concept:LifetimeScopedObservation concept:ApplicationSovereignty" bearer="concept:InteractionModeAuthority concept:LocalEntityReferences" modality="requirement" origin="revisions/emergence-iia.xml#SemanticBrushLifetime">
+    <scope>
+      One active semantic brush and its source binding.
+    </scope>
+    <when>
+      A brush is activated, confirms an annotation,
+      changes target or loses an applicable lifetime.
+    </when>
+    <ensures>
+      The brush retains its intended qualified target
+      and originating source while eligible.
+    </ensures>
+    <ensures>
+      A successful confirmation does not itself
+      retire the brush.
+    </ensures>
+    <ensures>
+      Cancellation, source retirement, capability
+      revocation or owner retirement prevents
+      subsequent authoring through that brush.
+    </ensures>
+    <ensures>
+      Pending validation or command completion
+      cannot commit through a superseded brush.
+    </ensures>
+  </assertion>
+  <assertion id="MentionMembershipIndependence" concerns="concept:ResourceOwnership concept:DocumentIdentity" bearer="concept:LocalEntityReferences" modality="requirement" origin="revisions/emergence-iia.xml#MentionMembershipIndependence">
+    <scope>
+      Local mention membership and independently
+      resolved Knowledge information.
+    </scope>
+    <when>
+      Annotation membership, Knowledge resolution
+      or applicable Knowledge records change.
+    </when>
+    <ensures>
+      Preserve qualified reference grouping and
+      distinguish local counts from wider retrieval.
+    </ensures>
+    <ensures>
+      Unavailable Knowledge does not erase
+      authored references or local navigation.
+    </ensures>
+    <ensures>
+      Independent inspection and presentation
+      operations do not acquire mutation authority.
+    </ensures>
+    <ensures>
+      Unrelated edits do not trigger new
+      Knowledge queries or global membership scans.
+    </ensures>
+  </assertion>
+  <assertion id="IndependentKnowledgeNavigation" concerns="concept:ApplicationSovereignty concept:ExtensionFirstConstruction" bearer="concept:LocalEntityReferences concept:Cardex" modality="requirement" origin="revisions/emergence-iia.xml#IndependentKnowledgeNavigation">
+    <scope>
+      Navigation from LER to exact Knowledge inspection.
+    </scope>
+    <when>
+      A researcher invokes inspection of a resolved
+      or qualified Entity target.
+    </when>
+    <ensures>
+      Preserve complete target identity through
+      the applicable public navigation contract.
+    </ensures>
+    <ensures>
+      The receiving Application owns its inspection
+      state and independently validates its capability.
+    </ensures>
+    <ensures>
+      The requesting Application does not manipulate
+      another Application's private implementation.
+    </ensures>
+  </assertion>
+  <assertion id="ScryQuerySelectionIndependence" concerns="concept:ComputationalCoherence concept:DocumentIdentity" bearer="concept:Scry" modality="requirement" origin="revisions/emergence-iia.xml#ScryQuerySelectionIndependence">
+    <scope>
+      Search queries, selected passages and
+      temporary previews within one Scry interaction.
+    </scope>
+    <when>
+      The researcher changes a search term or
+      explicitly requests collective expansion.
+    </when>
+    <ensures>
+      Query replacement does not implicitly
+      replace the current authored selection.
+    </ensures>
+    <ensures>
+      Explicit expansion uses the intended current
+      search term and eligible source capture.
+    </ensures>
+    <ensures>
+      Superseded lookup results cannot replace
+      newer choices or previews.
+    </ensures>
+  </assertion>
 </assertions>

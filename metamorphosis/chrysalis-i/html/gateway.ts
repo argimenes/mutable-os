@@ -67,6 +67,8 @@ interface NativeInputHost {
   };
   /** True when the host routes keyboard events and needs a selection bookmark on blur. */
   externalKeys?: boolean;
+  /** Retain the directed selection through a focus transfer at the same owner revision. */
+  rememberSelectionOnBlur?: boolean;
   /** Owner of structural history bookmarks for the invoking window, when supplied. */
   historyFocus?: {
     /** Identity used to confine a structural history bookmark to this mounted presentation. */
@@ -100,6 +102,7 @@ export function bindNativeEditingGateway(
     clipboard,
     navigation,
     externalKeys = false,
+    rememberSelectionOnBlur = false,
     historyFocus,
     exactCaret,
     compositionChanged,
@@ -425,16 +428,17 @@ export function bindNativeEditingGateway(
         revision: number;
       }
     | undefined;
-  if (navigation || externalKeys) {
+  if (navigation || externalKeys || rememberSelectionOnBlur) {
     surface.addEventListener(
       'blur',
       () => {
         const directedSelection = readDirectedUtf16Selection();
         if (!mounted || composition || !directedSelection) {
+          if (rememberSelectionOnBlur) remembered = undefined;
           return;
         }
         const head = editor.scalarAt(directedSelection.head);
-        if (externalKeys) {
+        if (externalKeys || rememberSelectionOnBlur) {
           remembered = {
             anchor: editor.scalarAt(directedSelection.anchor),
             head,
@@ -638,6 +642,9 @@ export function bindNativeEditingGateway(
     /** Return directed scalar gaps for command invocation. While focus is elsewhere, a blur
      * bookmark is usable only at the same revision. */
     directed() {
+      if (rememberSelectionOnBlur && surface.ownerDocument.activeElement !== surface &&
+          remembered?.revision === editor.revision)
+        return { anchor: remembered.anchor, head: remembered.head };
       const directedUnits = readDirectedUtf16Selection();
       if (directedUnits) {
         return {

@@ -133,4 +133,237 @@
     <when>A reader retrieves their exact identities, or a writer attempts to reuse such a value for fresh creation.</when>
     <ensures>Exact reads preserve the stored identity. Fresh creation still enforces the v4 creation rule.</ensures>
   </scenario>
+  <scenario id="LER.LinkAfterFocusTransfer" exercises="assertion:LERSelectionAuthoring" boundary="authority" origin="revisions/emergence-iia.xml#LER.LinkAfterFocusTransfer">
+    <given>
+      A text selection in Flint occurrence A.
+      LER is bound to A and displays a resolved Entity.
+    </given>
+    <when>
+      The researcher clicks the Entity's link control,
+      transferring focus into LER.
+    </when>
+    <ensures>
+      Annotate the original selected extent.
+      Preserve qualified identity.
+      One Undo reverses the operation.
+      No implicit Save occurs.
+    </ensures>
+  </scenario>
+  <scenario id="LER.WrongOccurrence" exercises="assertion:LERSelectionAuthoring" boundary="authority" origin="revisions/emergence-iia.xml#LER.WrongOccurrence">
+    <given>
+      Two independent Document occurrences.
+      LER holds a selection capture from occurrence A.
+    </given>
+    <when>
+      The capture becomes ineligible and occurrence B
+      becomes focused before the link request.
+    </when>
+    <ensures>
+      Refuse the stale operation.
+      Neither occurrence receives an annotation.
+      Focus does not substitute for source authority.
+    </ensures>
+  </scenario>
+  <scenario id="LER.ForeignEntity" exercises="assertion:LERSelectionAuthoring" boundary="identity" origin="revisions/emergence-iia.xml#LER.ForeignEntity">
+    <given>
+      Two Cabinets contain Entities with equal GUIDs.
+      LER displays one of the qualified targets.
+    </given>
+    <when>
+      Resolution becomes unavailable or returns
+      the other Cabinet's Entity.
+    </when>
+    <ensures>
+      Refuse the substituted target.
+      Do not author an ambiguous reference.
+    </ensures>
+  </scenario>
+  <scenario id="SemanticBrush.SelectionBeforeCommit" exercises="assertion:SemanticSelectionCommitment" boundary="authority" origin="revisions/emergence-iia.xml#SemanticBrush.SelectionBeforeCommit">
+    <given>
+      An eligible armed brush with a qualified target.
+    </given>
+    <when>
+      The researcher repeatedly adjusts a selection
+      using ordinary pointer and keyboard gestures.
+    </when>
+    <ensures>
+      No annotation exists before Enter.
+      Explicit confirmation creates exactly one
+      annotation over the final selection.
+    </ensures>
+  </scenario>
+  <scenario id="SemanticBrush.RepeatedConfirmations" exercises="assertion:SemanticBrushLifetime assertion:LERSelectionAuthoring" boundary="coherence" origin="revisions/emergence-iia.xml#SemanticBrush.RepeatedConfirmations">
+    <given>
+      One active brush and three eligible text ranges.
+    </given>
+    <when>
+      Each range is independently selected
+      and explicitly confirmed.
+    </when>
+    <ensures>
+      Three independent annotations are created.
+      Three Undo operations reverse them.
+      The brush remains active until explicitly retired.
+    </ensures>
+  </scenario>
+  <scenario id="SemanticBrush.CancelDuringValidation" exercises="assertion:SemanticBrushLifetime" boundary="lifetime" origin="revisions/emergence-iia.xml#SemanticBrush.CancelDuringValidation">
+    <given>
+      A confirmation awaits independent target
+      validation or source resolution.
+    </given>
+    <when>
+      The brush is cancelled before authoring commitment.
+    </when>
+    <ensures>
+      The late result cannot create an annotation
+      or affect a replacement brush.
+    </ensures>
+  </scenario>
+  <scenario id="SemanticBrush.RetiredSource" exercises="assertion:SemanticBrushLifetime assertion:ModeScopedInputEligibility" boundary="lifetime" origin="revisions/emergence-iia.xml#SemanticBrush.RetiredSource">
+    <given>
+      A brush is active in occurrence A.
+    </given>
+    <when>
+      A retires and occurrence B receives focus.
+    </when>
+    <ensures>
+      The retired brush cannot author in B.
+      Its bindings cannot consume B's gestures.
+    </ensures>
+  </scenario>
+  <scenario id="SemanticBrush.ChangedSelectionWhilePending" exercises="assertion:SemanticSelectionCommitment assertion:LERSelectionAuthoring" boundary="coherence" origin="revisions/emergence-iia.xml#SemanticBrush.ChangedSelectionWhilePending">
+    <given>
+      Enter confirms a particular logical selection.
+      Target validation remains pending.
+    </given>
+    <when>
+      The selection or applicable source revision
+      changes before commitment.
+    </when>
+    <ensures>
+      Do not substitute the later selection for
+      the confirmed selection.
+      Refuse if the original capture is no longer eligible.
+    </ensures>
+  </scenario>
+  <scenario id="InputMode.OrdinaryBindingRecovery" exercises="assertion:ModeScopedInputEligibility" boundary="lifetime" origin="revisions/emergence-iia.xml#InputMode.OrdinaryBindingRecovery">
+    <given>
+      An ordinary editor binding for Enter.
+      An active temporary brush binding.
+    </given>
+    <when>
+      Escape retires the brush and the researcher
+      subsequently presses Enter.
+    </when>
+    <ensures>
+      Ordinary editor behaviour resumes.
+      No retired handler consumes the gesture.
+      A later brush activation uses fresh registrations.
+    </ensures>
+  </scenario>
+  <scenario id="InputMode.CompetingContext" exercises="assertion:ModeScopedInputEligibility" boundary="authority" origin="revisions/emergence-iia.xml#InputMode.CompetingContext">
+    <given>
+      An active brush and an independently admitted
+      higher-priority input context.
+    </given>
+    <when>
+      The higher-priority context consumes Enter
+      or Escape.
+    </when>
+    <ensures>
+      The underlying brush does not also consume
+      the gesture or create an annotation.
+    </ensures>
+  </scenario>
+  <scenario id="InputMode.IMEConfirmation" exercises="assertion:ModeScopedInputEligibility assertion:SemanticSelectionCommitment" boundary="coherence" origin="revisions/emergence-iia.xml#InputMode.IMEConfirmation">
+    <given>
+      A semantic brush is active during native IME.
+    </given>
+    <when>
+      Enter confirms the IME candidate.
+    </when>
+    <ensures>
+      Preserve native composition.
+      Create no semantic annotation.
+    </ensures>
+  </scenario>
+  <scenario id="InputMode.RepeatedEnter" exercises="assertion:SemanticSelectionCommitment" boundary="coherence" origin="revisions/emergence-iia.xml#InputMode.RepeatedEnter">
+    <given>
+      One eligible selection awaiting confirmation.
+    </given>
+    <when>
+      Enter produces repeated physical key events
+      or another confirmation arrives while pending.
+    </when>
+    <ensures>
+      No unintended duplicate annotation occurs.
+      A collapsed caret creates no annotation
+      or paragraph insertion while the brush
+      claims Enter.
+    </ensures>
+  </scenario>
+  <scenario id="LER.KnowledgeUnavailable" exercises="assertion:MentionMembershipIndependence" boundary="authority" origin="revisions/emergence-iia.xml#LER.KnowledgeUnavailable">
+    <given>
+      Local authored mentions and a resolved
+      Knowledge provider.
+    </given>
+    <when>
+      The Knowledge provider becomes unavailable.
+    </when>
+    <ensures>
+      Local membership and mention navigation survive.
+      Resolution status is explicit.
+      Ineligible linking is withheld.
+    </ensures>
+  </scenario>
+  <scenario id="LER.QualifiedCardexNavigation" exercises="assertion:IndependentKnowledgeNavigation" boundary="identity" origin="revisions/emergence-iia.xml#LER.QualifiedCardexNavigation">
+    <given>
+      Independent LER and CARDex Applications.
+      A qualified Entity target.
+    </given>
+    <when>
+      LER requests its inspection.
+    </when>
+    <ensures>
+      CARDex receives the intended qualified identity
+      through the applicable public contract.
+      Neither Application acquires the other's
+      private implementation authority.
+    </ensures>
+  </scenario>
+  <scenario id="Scry.ChangedTermExpansion" exercises="assertion:ScryQuerySelectionIndependence" boundary="coherence" origin="revisions/emergence-iia.xml#Scry.ChangedTermExpansion">
+    <given>
+      An initial search term and selected passages.
+    </given>
+    <when>
+      The researcher changes the term and then
+      explicitly requests collective expansion.
+    </when>
+    <ensures>
+      The original selection survives query editing.
+      Expansion uses the new intended term.
+      Late results from the previous query
+      cannot replace current choices.
+    </ensures>
+  </scenario>
+  <scenario id="SemanticInstruments.UnrelatedTyping" exercises="assertion:MentionMembershipIndependence" boundary="coherence" origin="revisions/emergence-iia.xml#SemanticInstruments.UnrelatedTyping">
+    <given>
+      LER is mounted and unrelated mention
+      populations are increased.
+    </given>
+    <when>
+      The researcher performs ordinary edits
+      that do not change mention membership.
+    </when>
+    <ensures>
+      No additional Knowledge requests,
+      unrelated row mutations or document-wide
+      membership reconciliation are introduced.
+    </ensures>
+  </scenario>
+  <scenario id="ProfileSelection.LostAcknowledgement" exercises="assertion:ParticipationLifetimeContinuity" boundary="lifetime" origin="revisions/emergence-iia.xml#ProfileSelection.LostAcknowledgement">
+    <given>The host acknowledges a new Profile selection internally while an earlier Profile remains visible in the browser.</given>
+    <when>The selection response is lost after the host's commitment.</when>
+    <ensures>Read back the authoritative selection once, retire the obsolete participation and publish current defaults to eligible observers.</ensures>
+  </scenario>
 </scenarios>

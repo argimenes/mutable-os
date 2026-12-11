@@ -134,4 +134,5 @@
   <operation id="IdentityAuthentication" definition="Verification of a claimed identity. Local declaration alone supplies no independent verification." />
   <authority id="CabinetKnowledgeAuthority" definition="Owns canonical Cabinet Knowledge records, domain mutation validation, durable revision continuity and publication of committed outcomes." />
   <authority id="LocalIdentityAuthority" definition="Owns declared local Actors, Profile associations and the selected participation interval. Operational grants and Cabinet mutation authority have separate owners." />
+  <authority id="InteractionModeAuthority" definition="The input gateway and its scoped publisher binding admit temporary gesture handlers, order active frames and release them at lifetime expiry." />
 </entities>

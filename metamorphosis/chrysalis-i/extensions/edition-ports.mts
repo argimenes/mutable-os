@@ -7,6 +7,7 @@
  * [Segment](../../ontology/glossary.md#term-segment) — an identified anchored extent of a Property.
  * [Scalar gap](../../ontology/glossary.md#term-text-gap) — boundary counted in Unicode scalars from one Block's beginning.
  */
+import type { Disposition } from '../application/input.ts';
 import type { BlockScalarGap } from '../sdk.ts';
 import type { PresentationInspection } from '../html.ts';
 
@@ -81,7 +82,20 @@ export interface Passage {
   /** Exclusive Block-local scalar gap at capture time. */
   end: BlockScalarGap;
 }
+export interface OccurrenceKey {
+  /** Unmodified physical key, already outside native composition. */ gesture: string;
+  /** True for an auto-repeated keydown while a physical key remains held. */ repeat: boolean;
+}
+export interface OccurrenceInputMode {
+  /** Claim or delegate synchronously. Behaviour may start cancellable asynchronous work. */
+  handle(key: OccurrenceKey): Disposition;
+  /** Called once after frame detachment, including unwinding of a nested frame. */
+  ended?(): void;
+}
 export interface PassageCapture {
+  /** Whether the original directed selection and owner revision are still current.
+   * Requiring focus is appropriate for a confirmation made in the text itself. */
+  current?(requireFocus?: boolean): boolean;
   /** Text of the source selection at invocation. */
   initial: string;
   /** Original selection interval, absent for a caret. */
@@ -112,6 +126,10 @@ export interface PassageCapture {
 export interface PassageSource {
   /** Pin the current selection, lease epoch and Document revision for this borrower's interaction. */
   capture(signal: AbortSignal): PassageCapture;
+  /** Subscribe to selection availability for this source only. No text or DOM handles escape. */
+  observeSelection?(changed: (canLink: boolean) => void, lifetime: AbortSignal): void;
+  /** Borrow a temporary frame for this occurrence without changing underlying keys. */
+  borrowInput?(mode: OccurrenceInputMode, lifetime: AbortSignal): () => void;
 }
 export interface OverviewSource {
   /** Ordered IDs of currently mounted Text Blocks. Allocation occurs on instrument open. */

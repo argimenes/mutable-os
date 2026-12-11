@@ -57,6 +57,10 @@ try {
         await new Promise(resolve => { window.resumeWrite = resolve; });
       }
       const response = await send(url, options);
+      if (body?.op === 'identity-select' && response.ok && window.dropProfileAcknowledgement) {
+        window.dropProfileAcknowledgement = false;
+        throw Error('Qualification dropped a committed Profile selection acknowledgement');
+      }
       if (body?.op === 'knowledge-write' && response.ok && window.dropAcknowledgement) {
         window.dropAcknowledgement = false;
         throw Error('Qualification dropped a committed response');
@@ -108,7 +112,10 @@ try {
     window.originalText = originalFlows.map(flow => flow.textContent);
     window.watchParticipation = requests.length;
   });
+  await page.evaluate(() => { window.dropProfileAcknowledgement = true; });
   await selectProfile('Second Profile · Second Actor');
+  assert.deepEqual(await page.evaluate(() => requests.slice(watchParticipation).map(request => request.op).filter(op => op.startsWith('identity-'))),
+    ['identity-select', 'identity-read']);
   await typography.selectOption('edition/contemporary@1');
   await page.waitForFunction(() => {
     const fonts = originalFlows.map(flow => getComputedStyle(flow).fontFamily);
@@ -186,7 +193,7 @@ try {
   console.log(JSON.stringify({
     chrome: browser.version(), profileRenameAndStartup: true, authoredBytesPreserved: true,
     independentReadings: true, applicationPanesPreserved: true, profileSwitchKnowledgeRequests: 0,
-    committedUnderOriginalActor: firstActor.id, receiptRecoveredAcrossProfileSwitch: true,
+    committedUnderOriginalActor: firstActor.id, receiptRecoveredAcrossProfileSwitch: true, profileAcknowledgementRecovered: true,
     pendingWriteRefusedAfterReselection: true, errors,
   }, null, 2));
 } finally {

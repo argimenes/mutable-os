@@ -40,6 +40,7 @@ import {
   isInspectableScholarlyHeader,
   openScholarlyInspection,
 } from './edition-scholarly-inspection.mjs';
+import { createOccurrenceInputModes } from './occurrence-input.mts';
 import { entityReferenceKey } from '../media/knowledge-reference.mjs';
 import { entityTypes } from './edition-mentions.mjs';
 /** Readers a publisher can lend to its edition for explicit inspection. The publisher
@@ -124,6 +125,7 @@ export function mountEditionOccurrence(
     presentations,
     signal: lifetime.signal,
     selected: () => selected ?? surfaces.values().next().value,
+    borrowInput: createOccurrenceInputModes(scroll, () => selected),
     environment: context.environment,
     title: context.title ?? lease.key,
     demonstration: !!context.demo,
@@ -197,6 +199,7 @@ export function mountEditionOccurrence(
   );
   installFoundationViews(views, context.registry, {
     showOwnerStatus: false,
+    rememberSelectionOnBlur: !context.readOnly,
     navigationScrollport: scroll,
     clipboard: navigator.clipboard,
     presentation(inspection, id) {

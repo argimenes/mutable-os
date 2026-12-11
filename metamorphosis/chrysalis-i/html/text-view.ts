@@ -139,6 +139,8 @@ export interface TextViewOptions {
   rendererFailed?(type: string, reason: unknown): void;
   /** Return the opaque history and input scope for this mount root. */
   keyScope?(occurrence: HTMLElement): object;
+  /** Allow a borrower to read the last directed selection after focus transfer. */
+  rememberSelectionOnBlur?: boolean;
   /** Restore a structural bookmark through this occurrence’s host after history replay. */
   restoreFocus?(occurrence: HTMLElement, bookmark: import('../sdk.ts').FocusBookmark): void;
   /** Receive the mounted input adapter so the host can register scoped gestures and menus. */
@@ -382,6 +384,7 @@ export function mountText(
       clipboard: options.clipboard,
       navigation: port.navigation,
       externalKeys: !!options.keyScope,
+      rememberSelectionOnBlur: options.rememberSelectionOnBlur,
       historyFocus: options.restoreFocus &&
         options.keyScope && {
           scope: options.keyScope(port.occurrence),

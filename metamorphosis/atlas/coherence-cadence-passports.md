@@ -162,6 +162,18 @@ Set breakpoints at acquired grant checks for a late result, SQLite reservation b
 
 Set breakpoints after the settings replacement acknowledgement for interval changes, before the final ledger check for retirement races, and at effective typography installation for fallback precedence. [Requirements](../semantica/revisions/identification-i.xml)
 
+## Emergence II-A · Semantic Instruments
+
+| Boundary | Owner and cadence |
+|---|---|
+| Local mentions | The edition publishes Segment membership independently of Knowledge. LER reads current positions on navigation, maintains excerpt subscriptions only for the expanded group and requests emphasis on focus or hover. |
+| Selection | A mounted text surface keeps directed, Block-local scalar endpoints at the current revision while focus transfers. The edition's capture adds its source generation and Document revision. Confirmation rechecks the original direction, source, revision and applicable focus. |
+| Input mode | The edition lends the existing scoped gateway frame. Its publisher listens only inside that edition while frames exist. A higher frame claims a gesture before the lower one. Frame retirement detaches the route and finite callbacks. |
+| Semantic authoring | Scry and LER verify the qualified Entity through their reader. The captured Document writer separately authorises one explicit annotation. One Undo reverses each commitment. Profile or Cabinet withdrawal retires the armed LER frame or pending LER action. |
+| Query and preferences | Scry keeps its last literal term, selected passages and replaceable lookup generations. A lost Profile selection acknowledgement triggers one authoritative readback, and the earlier participation interval retires before preference callbacks run. |
+
+Begin debugging at the blurred Text surface's retained selection for focus transfer, the top gateway frame for precedence, or the post-resolution capture guard for delayed confirmation. [Adopted scenarios](../semantica/revisions/emergence-iia.xml)
+
 ## Glossary
 
 - [Nexus](../ontology/glossary.md#term-nexus) — An operation whose simplicity, correctness or cost disproportionately affects surrounding code.

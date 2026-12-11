@@ -3,7 +3,7 @@
  * [Provider](../../ontology/glossary.md#term-provider) — source of the current Knowledge records.
  * [Uncertain write](../../ontology/glossary.md#term-uncertain-write) — a submitted operation whose outcome is unconfirmed.
  */
-import { isCabinetKnowledgeTarget } from '@metamorphosis/chrysalis-i1/knowledge/identity';
+import { entityReferenceKey, isCabinetKnowledgeTarget } from '@metamorphosis/chrysalis-i1/knowledge/identity';
 import { action, el, input, latestQuery } from './ui.mjs';
 
 const legacyFamilies = ['entities', 'relationships', 'claims'];
@@ -132,6 +132,11 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
       const { record, status, message } = result;
       notice.textContent = message ?? (status && status !== 'resolved' ? 'Record ' + status : '');
       if (!record) return;
+      if (typeof key === 'object' && key?.family === 'entities' &&
+          entityReferenceKey(record.target) !== entityReferenceKey(key)) {
+        notice.textContent = 'Qualified Entity unavailable';
+        return;
+      }
       const editable = family === 'entities' && status !== 'retired' && entityWriter &&
         isCabinetKnowledgeTarget(record.target, 'entities') &&
         record.target.cabinet === cabinet && record.target.id === record.id &&
@@ -324,5 +329,17 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
     renderRecovery();
   }).catch(error => { if (!signal.aborted) notice.textContent = error.message; });
   refresh();
-  return { canClose: mayNavigate, closeRevision: () => closeRevision };
+  return {
+    canClose: mayNavigate,
+    closeRevision: () => closeRevision,
+    /** Admit an exact navigation request only through the receiver's reader. */
+    inspectEntity(target) {
+      signal.throwIfAborted();
+      if (!isCabinetKnowledgeTarget(target, 'entities') || !reader.inspect || !families.includes('entities'))
+        throw Error('Exact qualified Entity inspection unavailable');
+      if (!mayNavigate()) return;
+      if (kind !== 'entities') selectFamily('entities');
+      return inspectRecord('entities', target);
+    },
+  };
 }
