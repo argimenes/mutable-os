@@ -107,27 +107,20 @@ test('local mention index ignores ordinary rebasing as unrelated headers grow', 
         return headers[id];
       },
     };
-    const index = observeMentions(
-      {
-        lease: { semantics },
-        surfaces: new Map([
-          [
-            'a',
-            {
-              editor: {
-                subscribe(fn) {
-                  receive = fn;
-                  return () => {
-                    receive = null;
-                  };
-                },
-              },
-            },
-          ],
-        ]),
+    const surface = {
+      signal: new AbortController().signal,
+      editor: {
+        target: { id: 'a' },
+        subscribe(fn) {
+          receive = fn;
+          return () => { receive = undefined; };
+        },
       },
-      () => updates++,
-    );
+    };
+    const index = observeMentions({
+      lease: { semantics, editor: () => surface.editor },
+      surfaces: new Map([['a', surface]]),
+    }, () => updates++);
     propertyReads = headerReads = 0;
     receive({
       headers: [],
@@ -139,7 +132,7 @@ test('local mention index ignores ordinary rebasing as unrelated headers grow', 
     assert.deepEqual([headerReads, propertyReads, updates], [0, 1, 1]);
     assert.ok(!index.groups.has('2'));
     index.close();
-    assert.equal(receive, null);
+    assert.equal(receive, undefined);
   }
 });
 

@@ -241,7 +241,7 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
     tools.hidden = inspecting;
     pager.hidden = inspecting;
     if (inspecting) {
-      void lookup(async () => inspectDocument?.(), data => {
+      void lookup(scope => inspectDocument?.(scope), data => {
         rows.replaceChildren(el('h3', '', data?.title ?? 'No open Document'));
         for (const reference of data?.rows ?? [])
           rows.append(el('p', '', reference.id + ' · ' + reference.count + ' local mentions'));

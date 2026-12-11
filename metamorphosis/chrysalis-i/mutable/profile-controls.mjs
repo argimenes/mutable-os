@@ -8,8 +8,10 @@ import { action, el, input, report } from './ui.mjs';
 /** Read the host settings once for this Desktop. The returned composition port
  * supplies current defaults to mounted editions and an opaque interval to the
  * Knowledge bridge. Local state advances only after a settings acknowledgement. */
-export async function connectProfileControls(transport, themes, palette) {
-  let state = await transport.call('identity-read');
+export async function connectProfileControls(transport, themes, palette, lifetime = transport.signal) {
+  const owner = AbortSignal.any([lifetime, transport.signal]);
+  let state = await transport.call('identity-read', {}, owner);
+  owner.throwIfAborted();
   // The elected Profile's interaction lifetime ends when acknowledgement or
   // reconciliation identifies a successor. It is separate from the connection.
   let participation = new AbortController();
@@ -31,7 +33,8 @@ export async function connectProfileControls(transport, themes, palette) {
   typography.setAttribute('aria-label', 'Profile typography');
   typography.add(new Option('Context default', ''));
   for (const theme of themes.discover('typography')) typography.add(new Option(theme.title, theme.id));
-  for (const theme of themes.discover('interface')) appearance.add(new Option(theme.title, theme.id));
+  const paletteOptions = themes.discover('interface').map(theme => new Option(theme.title, theme.id));
+  for (const option of paletteOptions) appearance.add(option);
   const declaration = el('small');
   const profile = () => state.profiles.find(row => row.id === state.profileId);
   const theme = () => profile()?.preferences.typography;
@@ -64,7 +67,7 @@ export async function connectProfileControls(transport, themes, palette) {
   /** Serialize explicit preference gestures. A failed setting leaves every
    * mounted consumer on the last acknowledged Profile and palette. */
   async function updateSettings(op, body) {
-    if (pending) return;
+    if (pending || owner.aborted) return;
     const previousTheme = theme();
     pending = true;
     for (const control of panel.querySelectorAll('button,input,select')) control.disabled = true;
@@ -81,7 +84,7 @@ export async function connectProfileControls(transport, themes, palette) {
         participation.abort();
         acknowledged = await transport.call('identity-read');
       }
-      if (transport.signal.aborted) return;
+      if (owner.aborted) return;
       const retired = participation.signal.aborted || state.participation !== acknowledged.participation;
       const prior = participation;
       state = acknowledged;
@@ -97,7 +100,7 @@ export async function connectProfileControls(transport, themes, palette) {
         }
     } finally {
       pending = false;
-      if (!transport.signal.aborted) renderProfileControls();
+      if (!owner.aborted) renderProfileControls();
     }
   }
 
@@ -132,14 +135,17 @@ export async function connectProfileControls(transport, themes, palette) {
     wrapper.append(control);
     return wrapper;
   }
-  panel.append(labelled('Active Profile', choices), declaration, title, rename,
+  const controls = [labelled('Active Profile', choices), declaration, title, rename,
     labelled('Profile typography', typography), el('hr'), newName,
-    labelled('Actor for new Profile', existingActor), actorName, create);
+    labelled('Actor for new Profile', existingActor), actorName, create];
+  panel.append(...controls);
   renderProfileControls();
-  transport.signal.addEventListener('abort', () => {
+  owner.addEventListener('abort', () => {
     readers.clear();
     participation.abort();
-    for (const control of panel.querySelectorAll('button,input,select')) control.disabled = true;
+    for (const control of controls) control.remove();
+    for (const option of paletteOptions) option.remove();
+    appearance.onchange = null;
     appearance.disabled = true;
   }, { once: true });
 
@@ -153,7 +159,7 @@ export async function connectProfileControls(transport, themes, palette) {
     typography: {
       readPreferences: () => ({ theme: theme() }),
       observePreferences(refresh) {
-        if (transport.signal.aborted) return () => {};
+        if (owner.aborted) return () => {};
         const reader = { refresh };
         readers.add(reader);
         return () => readers.delete(reader);

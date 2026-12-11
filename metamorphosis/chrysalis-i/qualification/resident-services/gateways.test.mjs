@@ -1,0 +1,204 @@
+/** Exercise Gateway withdrawal and replacement through real Application grants.
+ * The controllable transport records exact network work and delivers established
+ * notices while requests are held. Document tests exercise the native resolver.
+ * Glossary. [Document](../../../ontology/glossary.md#concept-document) is the shared authored owner, independent of either lease.
+ */
+import assert from 'node:assert/strict';
+import { setImmediate as nextTurn } from 'node:timers/promises';
+import { test } from 'node:test';
+import { createApplicationHost } from '@metamorphosis/chrysalis-i1/desktop';
+import { createResourceService } from '@metamorphosis/chrysalis-i1/desktop/resources';
+import { memoryStorage, newDocument } from '@metamorphosis/chrysalis-i1/application';
+import { mediaServices } from '@metamorphosis/chrysalis-i1/media';
+import { createGraphGateway, graphRead, graphReconcile, graphWrite } from '../../mutable/graph-gateway.mjs';
+import { createDocumentGateway, requireDocumentGateway } from '../../mutable/document-gateway.mts';
+
+function registerConsumer(host) {
+  const consumers = new Map();
+  host.register({
+    key: 'independent/viewer@1',
+    title: 'Independent reader',
+    start(ctx) { consumers.set(ctx.id, ctx); return {}; },
+  });
+  return async () => consumers.get(await host.launch('independent/viewer@1'));
+}
+
+/** Hold reads independently of cancellation so an obsolete backend can still
+ * respond late. The transport charges one entry per physical resolve call. */
+function createGraphFixture(host) {
+  const cabinet = 'b6850bc3-715c-4317-a0be-3da0cd37c024';
+  let interval = new AbortController();
+  const selection = () => ({ root: 'root', signal: interval.signal });
+  const observers = new Set();
+  const pending = [];
+  let tickets = 0;
+  const roles = new Map();
+  const transport = {
+    signal: new AbortController().signal,
+    observeKnowledge(changed) {
+      observers.add(changed);
+      return () => observers.delete(changed);
+    },
+    call(op, body, signal) {
+      if (op === 'knowledge-acquire') {
+        roles.set(++tickets, body.role);
+        return Promise.resolve({ cabinet, ticket: tickets, noticeSequence: 0 });
+      }
+      if (op === 'knowledge-release') return Promise.resolve();
+      assert.ok(['knowledge-resolve','knowledge-inspect'].includes(op));
+      return new Promise(resolve => pending.push({
+        signal, body, role: roles.get(body.ticket),
+        finish: name => resolve(body.ids?.map(id => ({ id, name })) ?? { status: 'resolved', record: { name } }),
+      }));
+    },
+  };
+  const withdraw = host.register(createGraphGateway(transport, selection, () => assert.fail('Read entered the writer'),
+    (grant, role) => host.authenticate(grant)?.definition === 'independent/viewer@1' && role === 'reconciler'));
+  return {
+    pending,
+    withdraw,
+    get tickets() { return tickets; },
+    publish(event) { for (const receive of observers) receive({ root: 'root', sequence: 1, ...event }); },
+    switchCabinet() { interval.abort(); interval = new AbortController(); },
+  };
+}
+
+test('equal read requests share one backend call and cancel independently', async () => {
+  const host = createApplicationHost();
+  const graph = createGraphFixture(host);
+  const createConsumer = registerConsumer(host);
+  await host.startServices();
+  const left = await createConsumer();
+  const right = await createConsumer();
+  const readerOne = left.service(graphRead);
+  const readerTwo = right.service(graphRead);
+  const cancelled = readerOne.resolve(['one']);
+  const remaining = readerTwo.resolve(['one']);
+  await nextTurn();
+  assert.equal(graph.pending.length, 1);
+  assert.equal(graph.tickets, 1);
+  await left.close();
+  await assert.rejects(cancelled, reason => reason === 'close');
+  assert.equal(graph.pending[0].signal.aborted, false);
+  graph.pending[0].finish('shared');
+  assert.deepEqual((await remaining).get('one'), { id: 'one', name: 'shared' });
+
+  const first = readerTwo.resolve(['one']);
+  const second = readerTwo.resolve(['one']);
+  await nextTurn();
+  graph.pending[1].finish('new');
+  const [a, b] = await Promise.all([first, second]);
+  a.get('one').name = 'local mutation';
+  assert.equal(b.get('one').name, 'new');
+  assert.equal(graph.tickets, 1);
+
+  const lastDemand = new AbortController();
+  const last = readerTwo.resolve(['two'], lastDemand.signal);
+  await nextTurn();
+  lastDemand.abort();
+  await assert.rejects(last, { name: 'AbortError' });
+  assert.equal(graph.pending[2].signal.aborted, true);
+  graph.pending[2].finish('ignored');
+  await graph.withdraw();
+  await assert.rejects(readerTwo.resolve(['two']), reason => reason === 'withdraw');
+  assert.equal(right.service(graphRead), undefined);
+  await host.shutdown();
+});
+
+test('commits invalidate matching work and reactivation never joins an older scope', async () => {
+  const host = createApplicationHost();
+  const graph = createGraphFixture(host);
+  const createConsumer = registerConsumer(host);
+  await host.startServices();
+  const ctx = await createConsumer();
+  assert.throws(() => ctx.service(graphWrite), /mutation role refused/);
+  const reader = ctx.service(graphRead);
+  const affected = reader.resolve(['one']);
+  const unaffected = reader.resolve(['two']);
+  const anotherRole = ctx.service(graphReconcile).resolve(['two']);
+  const composite = reader.inspect('claims', 'claim');
+  await nextTurn();
+  assert.equal(graph.pending.length, 4);
+  graph.publish({ kind: 'entities', id: 'one' });
+  await assert.rejects(affected, { code: 'changed' });
+  await assert.rejects(composite, { code: 'changed' });
+  for (const request of graph.pending) {
+    const superseded = request.body.ids?.[0] === 'one' || request.body.kind === 'claims';
+    assert.equal(request.signal.aborted, superseded);
+    request.finish(request.role === 'reconciler' ? 'other role' : 'unaffected');
+  }
+  assert.equal((await unaffected).get('two').name, 'unaffected');
+  assert.equal((await anotherRole).get('two').name, 'other role');
+
+  const old = reader.resolve(['one']);
+  await nextTurn();
+  graph.switchCabinet();
+  const newReader = ctx.service(graphRead);
+  const fresh = newReader.resolve(['one']);
+  await assert.rejects(old, { name: 'AbortError' });
+  await nextTurn();
+  assert.notEqual(graph.pending[4].body.ticket, graph.pending[5].body.ticket);
+  graph.pending[4].finish('prior activation');
+  graph.pending[5].finish('fresh activation');
+  assert.equal((await fresh).get('one').name, 'fresh activation');
+  await host.shutdown();
+});
+
+test('native Document leases share authored work without Graph or Identity and keep dirty decisions', async () => {
+  const disk = memoryStorage();
+  const system = memoryStorage();
+  await disk.replace('letter.ink', null, JSON.stringify(newDocument('letter', 'original')));
+  const transport = {
+    storage(_root, internal) { return internal ? system : disk; },
+    async call(op) {
+      if (op === 'activate') return { id: 'root', choice: 'fixture', name: 'Fixture' };
+      if (op === 'inspect') return { name: 'letter.ink', source: 'letter', token: 'saved', text: (await disk.read('letter.ink')).bytes };
+      if (op === 'release-root' || op === 'release-source') return;
+      assert.fail('Unexpected Document request ' + op);
+    },
+  };
+  const diagnostics = [];
+  const host = createApplicationHost({ report: error => diagnostics.push(error.message) });
+  const resources = createResourceService(transport, mediaServices());
+  resources.bindHost(host.authenticate);
+  const cabinet = await resources.prepare('fixture', 'open');
+  resources.use(cabinet);
+  const withdraw = host.register(createDocumentGateway(resources.participants));
+  host.register({
+    key: 'unavailable/graph@1',
+    title: 'Unavailable Knowledge',
+    resident: { provides: [graphRead] },
+    start() { throw Error('Graph unavailable'); },
+  });
+  const createConsumer = registerConsumer(host);
+  await host.startServices();
+  assert.deepEqual(diagnostics, ['Graph unavailable']);
+  const first = await createConsumer();
+  const second = await createConsumer();
+  const left = requireDocumentGateway(first);
+  const right = requireDocumentGateway(second);
+  const present = () => assert.fail('A native lease allocated a presentation');
+  const acquire = (port, ctx) => port.acquire({ grant: ctx.grant, request: { key: 'letter.ink' }, present });
+  await assert.rejects(acquire(left, second), /different Application/);
+  const a = await acquire(left, first);
+  const b = await acquire(right, second);
+  assert.equal(a.lease.epoch, b.lease.epoch);
+  assert.notEqual(a.lease, b.lease);
+  const editor = a.lease.editor(a.lease.first);
+  editor.dispatch({ kind: 'replace', start: 0, end: 0, text: 'pending ' }, editor.revision);
+  assert.equal(b.lease.dirty, true);
+  assert.equal(left.wouldDiscard(a, new Set([first.id])), false);
+  assert.equal(left.wouldDiscard(a, new Set([first.id, second.id])), true);
+  await assert.rejects(left.save(b), /unavailable to this borrower/);
+  assert.equal(await first.close(), true);
+  assert.equal(b.lease.needsCloseDecision, true);
+  assert.equal((await disk.read('letter.ink')).bytes.includes('pending '), false);
+  await withdraw();
+  await assert.rejects(acquire(right, second), reason => reason === 'withdraw');
+  assert.equal(right.wouldDiscard(b, new Set([second.id])), true);
+  await right.save(b);
+  assert.equal(b.lease.dirty, false);
+  assert.equal((await disk.read('letter.ink')).bytes.includes('pending '), true);
+  await host.shutdown();
+  await resources.release(cabinet);
+});

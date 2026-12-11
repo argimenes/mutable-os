@@ -63,25 +63,21 @@ test('public mention observer does no inventory work on pure text rebases and re
         return headers[id];
       },
     };
+    const surface = {
+      signal: new AbortController().signal,
+      editor: {
+        target: { id: 'body' },
+        subscribe(fn) {
+          receive = fn;
+          return () => { receive = undefined; };
+        },
+      },
+    };
     const inks = new Map();
     const source = {
       signal: new AbortController().signal,
-      lease: { semantics },
-      surfaces: new Map([
-        [
-          'body',
-          {
-            editor: {
-              subscribe(fn) {
-                receive = fn;
-                return () => {
-                  receive = undefined;
-                };
-              },
-            },
-          },
-        ],
-      ]),
+      lease: { semantics, editor: () => surface.editor },
+      surfaces: new Map([['body', surface]]),
       resonance: false,
       emphasise(owner, props) {
         if (props) inks.set(owner, [...props]);

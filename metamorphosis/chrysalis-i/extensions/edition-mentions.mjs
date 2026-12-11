@@ -1,20 +1,27 @@
-/** Document-local mention membership. Acquire the type index on opening an instrument.
- * Text-only rebasing leaves membership alone. Resolve scalar gaps at navigation time.
+/** Maintain mention membership for one edition while a consumer needs it.
+ * Rebase text offsets in the writer. The projection tracks stable Property and
+ * Segment handles and resolves scalar gaps only when a consumer navigates.
  *
  * Glossary
+ * [Occurrence](../../ontology/glossary.md#term-occurrence) — one mounted reading or editing presentation.
  * [Segment](../../ontology/glossary.md#term-segment) — identified local mention extent.
  */
 import { editionProperties, readableTypes } from '../media/vocabulary.mjs';
 import { entityReferenceKey } from '../media/knowledge-reference.mjs';
 export const entityTypes = readableTypes(editionProperties.entityReference);
-/** Open a live inventory for one edition. Publish both old and new reference
- * keys once per observed membership delta. Ordinary offset rebasing keeps the
- * same Property and Segment handles and publishes no membership change. */
-export function observeMentions(view, changed, cabinet) {
-  const { lease, surfaces } = view,
-    byHeader = new Map(),
-    segmentHeader = new Map(),
-    groups = new Map();
+
+/** Start one Cabinet-qualified membership projection for the edition. A
+ * committed edit examines only affected headers. Each mounted Text Block has
+ * one subscription even if the edition has several presentations of it. */
+export function observeMentions(view, changed, cabinet, groups = new Map()) {
+  const { lease } = view;
+  // A Property id owns the previous group key and Segment ids, including when
+  // a committed edit has already removed those handles from the writer.
+  const byHeader = new Map();
+  const segmentHeader = new Map();
+  // Active mounted peers per Text Block and the lease's one delta registration.
+  const observed = new Map();
+
   function replaceProperty(id, affected) {
     const old = byHeader.get(id),
       property = lease.semantics.property(id);
@@ -42,25 +49,122 @@ export function observeMentions(view, changed, cabinet) {
       group.set(id, next.segments);
     }
   }
+  function updateFromTextBlock(delta) {
+    const ids = new Set(delta.headers ?? []);
+    for (const change of delta.properties) {
+      if (change.kind === 'created' && entityTypes.includes(change.after.type))
+        ids.add(lease.semantics.segment(change.after.segment)?.header.id);
+      if (change.kind === 'retired') ids.add(segmentHeader.get(change.before.segment));
+    }
+    if (!ids.size) return;
+    const affected = new Set();
+    for (const id of ids) if (Number.isInteger(id)) replaceProperty(id, affected);
+    if (affected.size) changed([...affected]);
+  }
+
+  /** Subscribe to a mounted surface's Text Block through the edition lease.
+   * Its mounted siblings can maintain membership when this surface retires. */
+  function observeSurface(surface) {
+    const target = surface.editor.target;
+    let block = observed.get(target.id);
+    if (!block) {
+      block = { peers: new Map(), release: lease.editor(target).subscribe(updateFromTextBlock) };
+      observed.set(target.id, block);
+    }
+    if (block.peers.has(surface)) return;
+    const peer = block;
+    const forget = () => {
+      peer.peers.delete(surface);
+      if (peer.peers.size) return;
+      observed.delete(target.id);
+      peer.release();
+    };
+    peer.peers.set(surface, forget);
+    surface.signal.addEventListener('abort', forget, { once: true });
+  }
+
   for (const type of entityTypes)
     for (const h of lease.semantics.headers(type)) replaceProperty(h.id);
-  const releases = [...surfaces.values()].map((s) =>
-    s.editor.subscribe((delta) => {
-      const ids = new Set(delta.headers ?? []);
-      for (const change of delta.properties) {
-        if (change.kind === 'created' && entityTypes.includes(change.after.type))
-          ids.add(lease.semantics.segment(change.after.segment)?.header.id);
-        if (change.kind === 'retired') ids.add(segmentHeader.get(change.before.segment));
-      }
-      const affected = new Set();
-      for (const id of ids) if (Number.isInteger(id)) replaceProperty(id, affected);
-      if (affected.size) changed([...affected]);
-    }),
-  );
+  for (const surface of view.mentionSurfaces?.() ?? view.surfaces.values()) observeSurface(surface);
+
   return {
     groups,
+    observeSurface,
     close() {
-      for (const release of releases) release();
+      for (const block of observed.values()) {
+        for (const [surface, forget] of block.peers) surface.signal.removeEventListener('abort', forget);
+        block.release();
+      }
+      observed.clear();
+    },
+  };
+}
+
+/** Share one edition-local index between the pointer and instrument observers.
+ * First demand builds it; last withdrawal releases it. An established Cabinet
+ * is retained as interpretation metadata and confers no Knowledge acquisition. */
+export function createMentionProjection(view, report = console.error) {
+  // The Map object remains stable for observers through the one possible rekey.
+  const groups = new Map();
+  const observers = new Set();
+  let index;
+  let cabinet;
+  let resonance = false;
+
+  function publishMembership(keys) {
+    for (const observer of [...observers]) {
+      if (!observers.has(observer)) continue;
+      try { observer.changed(keys); }
+      catch (error) { observer.stop(); report(error); }
+    }
+  }
+  function reconcileDemand() {
+    if (!view.signal.aborted && (resonance || observers.size)) {
+      index ??= observeMentions(view, publishMembership, cabinet, groups);
+    } else {
+      index?.close();
+      index = undefined;
+      groups.clear();
+    }
+  }
+
+  /** Establish the meaning of legacy scalar UUIDs. Replace a lexical index
+   * once, preserving the Map handed to previously admitted observers. */
+  function establishCabinet(scope) {
+    if (!scope || scope === cabinet) return;
+    if (cabinet) throw Error('Reference reader belongs to a different Cabinet');
+    cabinet = scope;
+    if (!index) return;
+    const changed = new Set(groups.keys());
+    index.close();
+    groups.clear();
+    index = observeMentions(view, publishMembership, cabinet, groups);
+    for (const key of groups.keys()) changed.add(key);
+    if (changed.size) publishMembership([...changed]);
+  }
+
+  view.signal.addEventListener('abort', reconcileDemand, { once: true });
+  return {
+    get cabinet() { return cabinet; },
+    get groups() { return index?.groups; },
+    observeSurface(surface) { index?.observeSurface(surface); },
+    establishCabinet,
+    setResonance(enabled) {
+      resonance = enabled;
+      reconcileDemand();
+    },
+    observe(changed, signal, scope) {
+      signal.throwIfAborted();
+      establishCabinet(scope);
+      const observer = { changed, stop() {
+        signal.removeEventListener('abort', observer.stop);
+        observers.delete(observer);
+        reconcileDemand();
+      } };
+      observers.add(observer);
+      signal.addEventListener('abort', observer.stop, { once: true });
+      reconcileDemand();
+      return groups;
     },
   };
 }

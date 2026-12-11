@@ -44,9 +44,9 @@ interface LERContext {
   /** Ends the current Cabinet's Knowledge access while local mentions remain. */
   knowledgeLifetime?: () => AbortSignal | undefined;
   /** Capture the current participation and Cabinet interval for each admission. */
-  authoringLifetime?: () => AbortSignal;
+  authoringLifetime?: (context: ApplicationContext) => AbortSignal;
   /** Name and durable identity of the currently selected local declaration. */
-  declaredActor?: () => { id: string; name: string } | undefined;
+  declaredActor?: (context: ApplicationContext) => { id: string; name: string } | undefined;
 }
 const entityInspectionKind = 'mutable/knowledge-entity@1';
 const entityCandidateKind = 'mutable/entity-candidate@1';
@@ -72,11 +72,14 @@ export function createLERDefinition(reader: Supplied<KnowledgeReader>, integrati
       const panel = instrumentPanel(context);
       const release = integration.environment?.acquireStylesheet(panel, lerStylesheet);
       if (release) context.own(release);
-      mountLER(panel, source, acquireInstrumentRole(reader, context), context.sourceSignal, {
+      const knowledge = acquireInstrumentRole(reader, context);
+      mountLER(panel, source, knowledge, context.sourceSignal, {
         passages: editionPorts.passages.read(context),
-        knowledgeLifetime: integration.knowledgeLifetime?.(),
-        authoringLifetime: integration.authoringLifetime,
-        declaredActor: integration.declaredActor,
+        knowledgeLifetime: knowledge.lifetime ?? integration.knowledgeLifetime?.(),
+        authoringLifetime: integration.authoringLifetime
+          ? () => AbortSignal.any([knowledge.lifetime ?? context.sourceSignal, integration.authoringLifetime!(context)])
+          : undefined,
+        declaredActor: () => integration.declaredActor?.(context),
         chooseCandidate: context.discover().some(definition => definition.handles?.includes(entityCandidateKind))
           ? (request: EntityCandidateRequest) => context.open({ kind: entityCandidateKind, value: request })
           : undefined,
@@ -153,9 +156,16 @@ export function createCardexDefinition(knowledge: Supplied<CardexCapabilities>):
     singleton: true,
     handles: [entityInspectionKind],
     start(context) {
-      const catalogue = mountCardex(instrumentPanel(context), acquireInstrumentRole(knowledge, context), context.signal, () =>
-        editionPorts.summary.read(context)?.inspect(), recovery,
-      );
+      const port = acquireInstrumentRole(knowledge, context);
+      const catalogue = mountCardex(instrumentPanel(context), port, context.signal, async (signal: AbortSignal) => {
+        const source = editionPorts.summary.read(context);
+        if (!source) return;
+        // Resolve the graph scope only on Document inspection. When Knowledge
+        // is unavailable, the edition can still summarise its authored content.
+        const cabinet = await port.reader.referenceCabinet?.(signal).catch(() => undefined);
+        signal.throwIfAborted();
+        return source.inspect(cabinet);
+      }, recovery);
       /* <site id="cardex.receive-entity-inspection" contributes="assertion:IndependentKnowledgeNavigation"/> */
       return { ...catalogue, open: request => catalogue.inspectEntity(request.value) };
     },

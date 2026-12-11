@@ -42,7 +42,7 @@ import {
 } from './edition-scholarly-inspection.mjs';
 import { createOccurrenceInputModes } from './occurrence-input.mts';
 import { entityReferenceKey } from '../media/knowledge-reference.mjs';
-import { entityTypes } from './edition-mentions.mjs';
+import { createMentionProjection, entityTypes } from './edition-mentions.mjs';
 /** Readers a publisher can lend to its edition for explicit inspection. The publisher
  * owns catalogue access. Each mounted occurrence owns delivery of its reading results. */
 export interface ScholarlyReaders {
@@ -118,7 +118,11 @@ export function mountEditionOccurrence(
   // A Block can be placed more than once. Instrument lookup by Block ID cannot
   // enumerate every mounted geometry owner when this edition changes typography.
   const typographicOccurrences = new Set<PresentationInspection>();
-  const resonanceIndex: NonNullable<EditionSource['resonanceIndex']> = {};
+  // The navigation map chooses one surface per Block. Membership demand must
+  // see each mounted peer so one occurrence's retirement cannot remove the
+  // last observation while a different occurrence of the Block still edits.
+  const surfacePeers = new Map<string, Set<TextSurface>>();
+  let resonance = false;
   let selected: TextSurface | undefined;
   const view: EditionSource = {
     lease,
@@ -126,6 +130,9 @@ export function mountEditionOccurrence(
     surfaces,
     order,
     presentations,
+    *mentionSurfaces() {
+      for (const peers of surfacePeers.values()) yield* peers;
+    },
     signal: lifetime.signal,
     selected: () => selected ?? surfaces.values().next().value,
     borrowInput: createOccurrenceInputModes(scroll, () => selected),
@@ -134,12 +141,20 @@ export function mountEditionOccurrence(
     savedReferenceSource: context.savedReferenceSource,
     demonstration: !!context.demo,
     authoring: !context.readOnly,
-    resonance: false,
-    resonanceIndex,
+    get resonance() { return resonance; },
+    set resonance(enabled) {
+      resonance = enabled;
+      mentions.setResonance(enabled);
+      previousPointer = undefined;
+      if (!enabled) ink.request(pointer);
+    },
     emphasise(owner, properties) {
       ink.request(owner, properties ? [...properties] : []);
     },
   };
+  /* <site id="edition.own-resonance-demand" contributes="assertion:DemandScopedMentionProjection"/> */
+  const mentions = createMentionProjection(view);
+  view.mentions = mentions;
   let previousPointer: string | undefined;
   function explore(surface: TextSurface, gap: number | undefined) {
     if (gap === undefined) {
@@ -150,8 +165,8 @@ export function mountEditionOccurrence(
     }
     const hits = lease.semantics.query(surface.editor.target.id, { kind: 'at', at: gap });
     const ids = hits.map((h) => h.header.id);
-    const inventory = resonanceIndex.current;
-    const cabinet = resonanceIndex.cabinet;
+    const inventory = mentions.groups;
+    const cabinet = mentions.cabinet;
     const key = [lease.revision, surface.editor.target.id, view.resonance, cabinet, ...ids].join('/');
     if (key === previousPointer) return;
     previousPointer = key;
@@ -162,15 +177,9 @@ export function mountEditionOccurrence(
       const targets = new Set(hits.filter(hit => entityTypes.includes(hit.header.type))
         .map(hit => entityReferenceKey(hit.header.value, cabinet)));
       targets.delete(undefined);
-      if (inventory) {
-        for (const target of targets)
-          if (target !== undefined)
-            for (const id of inventory.groups.get(target)?.keys() ?? []) ids.push(id);
-      } else if (targets.size) {
-        for (const type of entityTypes)
-          for (const header of lease.semantics.headers(type))
-            if (targets.has(entityReferenceKey(header.value, cabinet))) ids.push(header.id);
-      }
+      for (const target of targets)
+        if (target !== undefined)
+          for (const id of inventory?.get(target)?.keys() ?? []) ids.push(id);
     }
     ink.request(pointer, ids);
   }
@@ -222,8 +231,13 @@ export function mountEditionOccurrence(
       });
     },
     surface(s) {
-      surfaces.set(s.editor.target.id, s);
-      order.set(s.editor.target.id, order.size);
+      const id = s.editor.target.id;
+      const peers = surfacePeers.get(id) ?? new Set<TextSurface>();
+      peers.add(s);
+      surfacePeers.set(id, peers);
+      surfaces.set(id, s);
+      order.set(id, order.size);
+      mentions.observeSurface(s);
       function on<K extends keyof HTMLElementEventMap>(
         name: K,
         fn: (event: HTMLElementEventMap[K]) => void,
@@ -256,13 +270,20 @@ export function mountEditionOccurrence(
           explore(s, s.selection()?.head);
       });
       on('blur', () => explore(s, undefined));
-      const id = s.editor.target.id;
       s.signal.addEventListener(
         'abort',
         () => {
           if (selected === s) selected = undefined;
-          surfaces.delete(id);
-          presentations.delete(id);
+          peers.delete(s);
+          if (surfaces.get(id) === s) {
+            const peer = peers.values().next().value;
+            if (peer) surfaces.set(id, peer);
+            else surfaces.delete(id);
+          }
+          if (!peers.size) {
+            surfacePeers.delete(id);
+            presentations.delete(id);
+          }
         },
         { once: true },
       );

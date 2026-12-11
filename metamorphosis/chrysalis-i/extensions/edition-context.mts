@@ -17,7 +17,7 @@ import {
   type OverviewSource,
   type DocumentSummarySource,
 } from './edition-ports.mts';
-import { observeMentions, entityTypes } from './edition-mentions.mjs';
+import { createMentionProjection, entityTypes } from './edition-mentions.mjs';
 import { entityReferenceFromKey, entityReferenceKey, isCabinetKnowledgeTarget } from '../media/knowledge-reference.mjs';
 import { editionProperties } from '../media/vocabulary.mjs';
 
@@ -28,6 +28,8 @@ export interface EditionSource {
   surfaces: Map<string, TextSurface>;
   /** Latest registered source-local geometry observation handles. */
   presentations: Map<string, PresentationInspection>;
+  /** Enumerate all live surface peers when mention demand first starts. */
+  mentionSurfaces?(): Iterable<TextSurface>;
   /** Ordinal within the current mounted edition. */
   order: Map<string, number>;
   /** Return the focused surface or the initial text target. */
@@ -50,17 +52,8 @@ export interface EditionSource {
   authoring: boolean;
   /** Pointer inspection preference owned by this occurrence. */
   resonance: boolean;
-  /** Scoped mention inventory reused by pointer resonance while an instrument
-   * holds it. The token belongs to the current borrow, and the publisher
-   * discards the inventory when that token's lifetime ends. */
-  resonanceIndex?: {
-    /** Published graph identity learned while the occurrence had a reader.
-     * It has no record access and survives withdrawal of the inventory. */
-    cabinet?: string;
-    current?: {
-      groups: ReadonlyMap<string, ReadonlyMap<number, readonly number[]>>;
-    };
-  };
+  /** Edition-owned projection shared by local and borrowed consumers. */
+  mentions?: ReturnType<typeof createMentionProjection>;
   /** Update a single owner's transient emphasis. */
   emphasise(owner: symbol, properties?: Iterable<number>): void;
 }
@@ -75,7 +68,7 @@ function scopeToOccurrence(source: EditionSource, borrower: AbortSignal) {
 /** Offer mention membership, local excerpts and navigation, without disclosing a mutation port. */
 function mentionSource(source: EditionSource): MentionSource {
   const { lease, surfaces } = source;
-  const resonanceIndex = source.resonanceIndex ?? {};
+  const projection = source.mentions ?? createMentionProjection(source);
   const navigation = Symbol('navigated mention');
   // The source can outlive its borrowers. A closed panel must release every tint it
   // requested, including navigation emphasis applied before a subsequent pointer event.
@@ -105,17 +98,7 @@ function mentionSource(source: EditionSource): MentionSource {
     },
     observe(changed, signal, cabinet) {
       const scope = scopeToOccurrence(source, signal);
-      const established = resonanceIndex.cabinet;
-      if (cabinet && established && cabinet !== established) throw Error('Reference reader belongs to a different Cabinet');
-      resonanceIndex.cabinet ??= cabinet;
-      const index = observeMentions(source, changed, resonanceIndex.cabinet);
-      const resonance = { groups: index.groups };
-      resonanceIndex.current = resonance;
-      scope.addEventListener('abort', () => {
-        index.close();
-        if (resonanceIndex.current === resonance) resonanceIndex.current = undefined;
-      }, { once: true });
-      return index.groups;
+      return projection.observe(changed, scope, cabinet);
     },
     savedReferenceSource() {
       const binding = source.savedReferenceSource?.();
@@ -454,19 +437,28 @@ export function editionCapabilities(source: EditionSource): ReadonlyMap<string, 
   }
   function readSummary(source: EditionSource): DocumentSummarySource {
     return {
-      inspect() {
+      inspect(cabinet) {
         source.signal.throwIfAborted();
+        source.mentions?.establishCabinet(cabinet);
+        const groups = source.mentions?.groups;
+        const scope = source.mentions?.cabinet ?? cabinet;
         const counts = new Map<string, number>();
-        for (const type of entityTypes)
-          for (const h of source.lease.semantics.headers(type)) {
-            const key = entityReferenceKey(h.value);
-            if (key === undefined) continue;
-            counts.set(
-              key,
-              (counts.get(key) ?? 0) +
-                (source.lease.semantics.property(h.id)?.segments.length ?? 0),
-            );
+        /* <site id="edition.summary-semantic-referents" contributes="assertion:SemanticReferentIdentity assertion:DemandScopedMentionProjection"/> */
+        if (groups) {
+          for (const [key, properties] of groups) {
+            let count = 0;
+            for (const segments of properties.values()) count += segments.length;
+            counts.set(key, count);
           }
+        } else {
+          for (const type of entityTypes)
+            for (const header of source.lease.semantics.headers(type)) {
+              const key = entityReferenceKey(header.value, scope);
+              if (key === undefined) continue;
+              counts.set(key, (counts.get(key) ?? 0) +
+                (source.lease.semantics.property(header.id)?.segments.length ?? 0));
+            }
+        }
         return { title: source.title, rows: [...counts].map(([key, count]) => {
           const target = entityReferenceFromKey(key);
           return { id: typeof target === 'string' ? target : target.id + ' · ' + target.cabinet, count };

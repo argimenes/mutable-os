@@ -12,10 +12,10 @@ import type {
   ChoiceKind,
 } from '@metamorphosis/chrysalis-i1/desktop/resources';
 import type { DesktopShell } from '@metamorphosis/chrysalis-i1/desktop/browser';
-import type { ApplicationDefinition } from '@metamorphosis/chrysalis-i1/desktop';
+import type { ApplicationDefinition, ApplicationContext } from '@metamorphosis/chrysalis-i1/desktop';
 /** Offer directory selection, native grants and the explicitly requested demonstration through the public hosting and resource ports. */
 export function cabinetDefinition(
-  resources: ParticipantResources,
+  documentAccess: ParticipantResources | ((context: ApplicationContext) => ParticipantResources),
   shell: Pick<DesktopShell, 'activate'>,
   environment = createRenderingEnvironments(),
 ): ApplicationDefinition {
@@ -26,6 +26,7 @@ export function cabinetDefinition(
     persistent: false,
     singleton: true,
     start(ctx, input) {
+      const resources = typeof documentAccess === 'function' ? documentAccess(ctx) : documentAccess;
       const { body } = ctx.window({
         x: Math.min(140, innerWidth * 0.12),
         y: 55,

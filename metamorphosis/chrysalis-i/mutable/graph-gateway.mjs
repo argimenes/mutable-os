@@ -1,0 +1,141 @@
+/** Resident broker for one Desktop's canonical Knowledge transport. Every port
+ * pins its Cabinet activation. Shared workers own their own read acquisitions.
+ * SQLite continues to admit mutations and publish established commit notices.
+ * Glossary
+ * [Knowledge](../../ontology/glossary.md#concept-knowledge) — canonical records addressed by a Cabinet and family.
+ * [Continuous Cabinet activation](../../ontology/glossary.md#concept-continuous-cabinet-activation) — one selectable root interval.
+ */
+import { createCabinetKnowledgeAccess } from './persistent-knowledge.mjs';
+import { isCabinetKnowledgeTarget } from '@metamorphosis/chrysalis-i1/knowledge/identity';
+import { createSharedKnowledgeReads } from './shared-knowledge-reads.mjs';
+
+export const graphGatewayKey = 'mutable/graph-gateway@1';
+export const graphRead = 'mutable/knowledge-reader@1';
+export const graphReconcile = 'mutable/reference-reconciler@1';
+export const graphWrite = 'mutable/entity-writer@1';
+
+/** Register independently callable roles around the existing Cabinet bridge.
+ * Participation is optional for reads and consulted synchronously for writes. */
+export function createGraphGateway(transport, current, participationFrom, allowMutation = () => false) {
+  return {
+    key: graphGatewayKey,
+    title: 'Graph Gateway',
+    resident: { provides: [graphRead, graphReconcile, graphWrite] },
+    start(context) {
+      const lifetime = AbortSignal.any([context.signal, transport.signal]);
+      const acquire = createCabinetKnowledgeAccess(transport, current, () => participationFrom(context), lifetime);
+      const shared = createSharedKnowledgeReads(lifetime);
+      // Each exact interval gets a key independent of its reusable server root.
+      const activations = new WeakMap();
+      let nextActivation = 0;
+      // Tickets are lazy and shared only by live borrowers of one role within
+      // one Cabinet activation. No isolated request can revoke a peer's ticket.
+      const cohorts = new WeakMap();
+
+      function joinReadCohort(activation, role, scope) {
+        let roles = cohorts.get(activation.signal);
+        if (!roles) cohorts.set(activation.signal, roles = new Map());
+        let cohort = roles.get(role);
+        if (!cohort) {
+          const controller = new AbortController();
+          const owner = AbortSignal.any([lifetime, activation.signal, controller.signal]);
+          const port = acquire(owner, role);
+          cohort = { controller, reader: port.reader ?? port, borrowers: 0 };
+          roles.set(role, cohort);
+        }
+        const joined = cohort;
+        joined.borrowers++;
+        scope.addEventListener('abort', () => {
+          if (--joined.borrowers !== 0) return;
+          roles.delete(role);
+          joined.controller.abort();
+        }, { once: true });
+        return joined.reader;
+      }
+
+      const stop = transport.observeKnowledge(event => {
+        const id = String(event.id).toLowerCase();
+        shared.invalidate(read => read.root === event.root &&
+          (
+            (read.family === event.kind && (!read.ids || read.ids.has(id))) ||
+            (event.kind === 'entities' && read.includesEntityEndpoints)
+          ),
+        Object.assign(Error('Knowledge changed during retrieval. Retry the request.'), { code: 'changed' }));
+      });
+      lifetime.addEventListener('abort', stop, { once: true });
+
+      /** Build a guarded role. The calling Application's acquisition stays
+       * independent of any coalesced request, including its observer and writer. */
+      function borrowGraph({ grant, signal }, role) {
+        if (role !== 'reader' && !allowMutation(grant, role)) throw Error('Knowledge mutation role refused');
+        const activation = current();
+        const scope = activation ? AbortSignal.any([signal, activation.signal]) : signal;
+        const direct = acquire(scope, role);
+        if (!activation) return direct.reader
+          ? Object.freeze({ ...direct, reader: Object.freeze({ ...direct.reader, lifetime: scope }) })
+          : Object.freeze({ ...direct, lifetime: scope });
+        let interval = activations.get(activation.signal);
+        if (interval === undefined) {
+          interval = ++nextActivation;
+          activations.set(activation.signal, interval);
+        }
+        const reader = direct.reader ?? direct;
+        let sharedReader;
+        const exactTarget = (target, family) => typeof target === 'string' ? target :
+          isCabinetKnowledgeTarget(target, family) ? [target.cabinet, target.family, target.id] : null;
+        const affectedIds = targets => new Set(targets.map(target =>
+          String(typeof target === 'string' ? target : target?.id).toLowerCase()));
+        /* <site id="service.share-eligible-knowledge-read" contributes="assertion:EligibleSharedKnowledgeWork"/> */
+        function readShared(descriptor, request) {
+          const { method, family, ids, args, keyArgs } = descriptor;
+          const interest = request ? AbortSignal.any([scope, request]) : scope;
+          const key = JSON.stringify([activation.root, interval, role, method, family, keyArgs]);
+          interest.throwIfAborted();
+          sharedReader ??= joinReadCohort(activation, role, scope);
+          // Claim and Relationship inspection embeds Entity endpoint names and
+          // revisions. Until those endpoint IDs are known, an Entity commit
+          // invalidates outstanding composite inspections in this Cabinet.
+          const includesEntityEndpoints = method === 'inspect' && family !== 'entities';
+          return shared.read(key, interest, { root: activation.root, family, ids, includesEntityEndpoints }, worker => {
+            activation.signal.throwIfAborted();
+            return sharedReader[method](...args(worker));
+          });
+        }
+        const reads = Object.freeze({
+          ...reader,
+          lifetime: scope,
+          async resolve(ids, request) {
+            const keys = [...ids];
+            return readShared({
+              method: 'resolve', family: 'entities', ids: affectedIds(keys),
+              args: worker => [keys, worker], keyArgs: keys,
+            }, request);
+          },
+          async resolveReferences(targets, request) {
+            const keys = [...targets].map(target => typeof target === 'string' ? target : structuredClone(target));
+            return readShared({
+              method: 'resolveReferences', family: 'entities', ids: affectedIds(keys),
+              args: worker => [keys, worker], keyArgs: keys.map(target => exactTarget(target, 'entities')),
+            }, request);
+          },
+          async inspect(family, target, request, source) {
+            const key = typeof target === 'string' ? target : structuredClone(target);
+            return readShared({
+              method: 'inspect', family, ids: source ? undefined : affectedIds([key]),
+              args: worker => [family, key, worker, source],
+              keyArgs: [exactTarget(key, family), source],
+            }, request);
+          },
+        });
+        if (role === 'writer') return Object.freeze({ ...direct, reader: reads });
+        return reads;
+      }
+
+      return { services: new Map([
+        [graphRead, scope => borrowGraph(scope, 'reader')],
+        [graphReconcile, scope => borrowGraph(scope, 'reconciler')],
+        [graphWrite, scope => borrowGraph(scope, 'writer')],
+      ]) };
+    },
+  };
+}

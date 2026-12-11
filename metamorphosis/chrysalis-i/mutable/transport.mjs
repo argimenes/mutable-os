@@ -53,9 +53,10 @@ export async function connectDesktop() {
   }
   /** Send a Cabinet request. Preserve a decoded refusal from the host. A broken
    * connection after a write starts leaves the binding responsible for verification. */
-  async function call(op, body = {}) {
+  async function call(op, body = {}, signal) {
     const request = {
       method: 'POST',
+      signal,
       headers: { 'Content-Type': 'application/json', 'x-launch': launch, 'x-session': session },
       body: JSON.stringify({ ...body, op }),
     };

@@ -224,6 +224,10 @@ try {
   assert.equal(await panel('Flint').locator('.tabbar .current').filter({hasText:'•'}).count(),0);
   evidence.authoring = { legacy:2, added:3, semanticGroups:1, undoRedo:true, noTypingRequests:true,
     directAndLinkedCardexId:id, renameResolutionBatches:renameRequests.map(request=>request.ids.length), diskUnaffectedByRename:true };
+  await cardex.getByRole('button',{name:'Document',exact:true}).click();
+  await cardex.locator('.records').getByText(id + ' · b6850bc3-715c-4317-a0be-3da0cd37c024 · 5 local mentions',{exact:true}).waitFor();
+  assert.equal(await cardex.locator('.records').getByText(new RegExp('^' + id + '.*local mentions$')).count(),1);
+  evidence.authoring.cardexSemanticSummary = {groups:1, mentions:5};
   await cardex.getByRole('button',{name:'Close Cardex',exact:true}).click();
   await ler().getByLabel('Same-entity Resonance').check();
   await ler().getByRole('button',{name:'Close LER',exact:true}).click();

@@ -12,13 +12,20 @@ import { mediaServices } from '@metamorphosis/chrysalis-i1/media';
 import { startDesktop } from '@metamorphosis/chrysalis-i1/desktop/browser';
 import { createResourceService } from './resources.mjs';
 import { connectDesktop } from './transport.mjs';
-import { createCabinetKnowledgeAccess } from './persistent-knowledge.mjs';
+import { createGraphGateway, graphGatewayKey, graphRead, graphReconcile, graphWrite } from './graph-gateway.mjs';
+import { createDocumentGateway, requireDocumentGateway } from './document-gateway.mts';
+import { createIdentificationGateway, localIdentification, writeParticipation } from './identification-gateway.mjs';
 import { createLERDefinition, createScryDefinition, createMinimapDefinition, createCardexDefinition } from './providers/instruments.mts';
 import { flintDefinition } from './providers/flint.mjs';
 import { cabinetDefinition } from './providers/cabinet.mjs';
 import { migrateBundledArrangement } from './providers/ib-migration.mjs';
-import { connectProfileControls } from './profile-controls.mjs';
 import { report } from './ui.mjs';
+/** Borrow a required role only for the requesting Application and its optional source. */
+function requireKnowledge(context, role, source) {
+  const port = context.service(role, source);
+  if (!port) throw Error('Graph Gateway unavailable');
+  return port;
+}
 async function startBundledDesktop() {
   const transport = await connectDesktop();
   const resources = createResourceService(transport, mediaServices());
@@ -28,21 +35,25 @@ async function startBundledDesktop() {
   registerContemporaryTypography(themes);
   themes.registerPackage(slate);
   const palette = mountInterfaceTheme(document.documentElement, environment, themes);
-  const profile = await connectProfileControls(transport, themes, palette);
-  const acquireKnowledge = createCabinetKnowledgeAccess(transport, () => resources.knowledgeActivation, profile.participation);
   const desktop = await startDesktop({
     services: resources,
     startup: ['mutable/flint@1'],
     menu: { cabinet: 'mutable/cabinet@1' },
     migration: migrateBundledArrangement,
     definitions: (shell) => {
-      const borrow = (role, context) => {
-        const owner = shell.host.authenticate(context.grant);
-        if (!owner || owner.signal.aborted) throw Error('Knowledge grant retired');
-        return acquireKnowledge(role === 'writer' ? owner.signal : AbortSignal.any([owner.signal, context.sourceSignal]), role);
-      };
       return [
-        flintDefinition(resources.participants, environment, {
+        createDocumentGateway(resources.participants),
+        createIdentificationGateway(transport, themes, palette,
+          grant => shell.host.authenticate(grant)?.definition === graphGatewayKey),
+        createGraphGateway(transport, () => resources.knowledgeActivation, context => {
+          const token = context.service(writeParticipation);
+          if (!token) throw Error('Writer participation unavailable');
+          return token();
+        }, (grant, role) => {
+          const consumer = shell.host.authenticate(grant)?.definition;
+          return consumer === (role === 'writer' ? 'mutable/cardex@1' : 'mutable/ler@1');
+        }),
+        flintDefinition(requireDocumentGateway, environment, {
           saveLayout: shell.saveLayout,
           notice: shell.notice,
         }, context => {
@@ -51,31 +62,28 @@ async function startBundledDesktop() {
           const readers = new WeakMap();
           return {
             themes,
-            typography: profile.typography,
+            typography: context.service(localIdentification)?.typography,
             readKnowledge(source, target, inspection) {
-              const owner = shell.host.authenticate(context.grant);
-              if (!owner || owner.signal.aborted || inspection.aborted) return { status: 'unavailable' };
+              if (context.signal.aborted || inspection.aborted) return { status: 'unavailable' };
               let reader = readers.get(inspection);
               if (!reader) {
-                reader = acquireKnowledge(AbortSignal.any([owner.signal, inspection]), 'reader');
+                reader = context.service(graphRead, inspection);
+                if (!reader) return { status: 'unavailable' };
                 readers.set(inspection, reader);
               }
               return reader.inspect('claims', target, inspection, source);
             },
           };
         }),
-        cabinetDefinition(resources.participants, { activate: shell.activate }, environment),
-        createLERDefinition(context => borrow('reconciler', context), {
+        cabinetDefinition(requireDocumentGateway, { activate: shell.activate }, environment),
+        createLERDefinition(context => requireKnowledge(context, graphReconcile, context.sourceSignal), {
           environment,
-          declaredActor: profile.declaredActor,
-          knowledgeLifetime: () => AbortSignal.any([transport.signal,
-            ...(resources.knowledgeActivation ? [resources.knowledgeActivation.signal] : [])]),
-          authoringLifetime: () => AbortSignal.any([transport.signal, profile.participationSignal(),
-            ...(resources.knowledgeActivation ? [resources.knowledgeActivation.signal] : [])]),
+          declaredActor: context => context.service(localIdentification)?.declaredActor(),
+          authoringLifetime: context => context.service(localIdentification)?.participationSignal() ?? AbortSignal.abort(),
         }),
-        createScryDefinition(context => borrow('reader', context)),
+        createScryDefinition(context => requireKnowledge(context, graphRead, context.sourceSignal)),
         createMinimapDefinition(),
-        createCardexDefinition(context => borrow('writer', context)),
+        createCardexDefinition(context => requireKnowledge(context, graphWrite)),
       ];
     },
   });

@@ -92,6 +92,8 @@ export interface HistoricalReferenceView {
   }[];
 }
 export interface KnowledgeReader {
+  /** Retirement of the pinned acquisition, if the provider has a continuous scope. */
+  readonly lifetime?: AbortSignal;
   /** Families this provider can discover. Legacy readers expose their existing catalogue. */
   readonly families?: readonly RecordFamily[];
   /** Durable graph identity of this pinned reader, for semantic mention grouping.

@@ -11,12 +11,13 @@ import { createKnowledgeObservation } from './knowledge-observation.mjs';
 
 /** Compose authenticated Application acquisitions with the Cabinet and current
  * participation sources. Only Entity mutation captures participation. */
-export function createCabinetKnowledgeAccess(transport, current, readParticipation = () => undefined) {
+export function createCabinetKnowledgeAccess(transport, current, readParticipation = () => undefined, lifetime = transport.signal) {
   const notices = createKnowledgeObservation();
   const stop = transport.observeKnowledge(event => {
     if (event.root === current()?.root) notices.publish(event);
   });
-  transport.signal.addEventListener('abort', stop, { once: true });
+  if (lifetime.aborted) stop();
+  else lifetime.addEventListener('abort', stop, { once: true });
 
   /** Construct role-specific ports for an already authenticated Application or
    * host-owned headless lifetime. The ticket is acquired lazily and released
@@ -48,10 +49,12 @@ export function createCabinetKnowledgeAccess(transport, current, readParticipati
       const { ticket } = await acquireTicket(signal);
       check();
       signal?.throwIfAborted();
-      const result = await transport.call(op, { root: activation.root, ticket, ...request });
+      const writes = op === 'knowledge-write' || op === 'knowledge-confirm-reference';
+      const readScope = signal ? AbortSignal.any([owner, signal]) : owner;
+      const result = await transport.call(op, { root: activation.root, ticket, ...request }, writes ? undefined : readScope);
       // A committed operation can acknowledge after acquisition retirement.
       // Only the outgoing owner receives the receipt, and it cannot republish.
-      if (op !== 'knowledge-write' && op !== 'knowledge-confirm-reference') check();
+      if (!writes) check();
       signal?.throwIfAborted();
       return result;
     }

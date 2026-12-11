@@ -24,7 +24,7 @@ const definition = 'mutable/flint@1';
 /** Compose independently owned tab state, file operations and Window controls. The
  * provider defines its own commands; the host owns instance activation and input routing. */
 export function flintDefinition(
-  resources: ParticipantResources,
+  documentAccess: ParticipantResources | ((context: ApplicationContext) => ParticipantResources),
   environment: EditionOptions['environment'],
   shell: Pick<DesktopShell, 'saveLayout' | 'notice'>,
   readers: Omit<EditionPresentationServices, 'environment'> |
@@ -37,6 +37,7 @@ export function flintDefinition(
     handles: ['document'],
     suppliesContext: true,
     async start(ctx, input) {
+      const resources = typeof documentAccess === 'function' ? documentAccess(ctx) : documentAccess;
       const presentation = typeof readers === 'function' ? readers(ctx) : readers;
       const window = mountFlintWindow(ctx, resources);
       const releaseChrome = environment.acquireStylesheet(window.toolbar.parentElement!, {

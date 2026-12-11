@@ -170,8 +170,9 @@ export interface OverviewSource {
   navigate(id: string): void;
 }
 export interface DocumentSummarySource {
-  /** Compute current Document-local mention counts only at the inspector's explicit request. */
-  inspect(): {
+  /** Compute counts on an explicit gesture. An established graph Cabinet
+   * supplies the identity of recognised scalar Entity references. */
+  inspect(cabinet?: string): {
     /** Name of the inspected Document. */
     title: string;
     /** Current entity references grouped by knowledge record. */
