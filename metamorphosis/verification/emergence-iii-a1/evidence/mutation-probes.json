@@ -1,0 +1,69 @@
+{
+  "candidate": "c00e2bfd9a7fac4b2c166e71da4f63ce12d99d37",
+  "probes": [
+    {
+      "decision": "Admit an ordinary raw factory",
+      "source": "desktop/service-admission.mts",
+      "witness": "Service.RawFactoryBoundary",
+      "control": "pass",
+      "mutated": "failed",
+      "diagnostic": "Expected values to be strictly equal:\n+ actual - expected\n\n+ {\n+   direct: [Function: direct],\n+   nested: {\n+     act: [Function: act]\n+   }\n+ }\n- undefined"
+    },
+    {
+      "decision": "Accept a checked factory under an unrelated key",
+      "source": "desktop/capabilities.mts",
+      "witness": "a checked factory is admitted only under its declared capability key",
+      "control": "pass",
+      "mutated": "failed",
+      "diagnostic": "Expected values to be strictly equal:\n+ actual - expected\n\n+ [Object: null prototype] {\n+   read: [Function: value]\n+ }\n- undefined"
+    },
+    {
+      "decision": "Publish without a successful required acquisition",
+      "source": "desktop/service-admission.mts",
+      "witness": "Service.RequiredNonGrantPortFailure",
+      "control": "pass",
+      "mutated": "failed",
+      "diagnostic": "Expected values to be strictly equal:\n+ actual - expected\n\n+ [Object: null prototype] {\n+   read: [Function: value]\n+ }\n- undefined"
+    },
+    {
+      "decision": "Drop the narrower required lifetime from readiness",
+      "source": "desktop/service-admission.mts",
+      "witness": "Service.RequiredAcquisitionLifetimeLoss",
+      "control": "pass",
+      "mutated": "failed",
+      "diagnostic": "Expected values to be strictly equal:\n\n'ready' !== 'blocked'"
+    },
+    {
+      "decision": "Omit the exact provider generation from the borrower scope",
+      "source": "desktop/service-admission.mts",
+      "witness": "Service.ReplacedActivationLateDelivery",
+      "control": "pass",
+      "mutated": "failed",
+      "diagnostic": "'Missing expected rejection (AbortError).'"
+    },
+    {
+      "decision": "Retire resident providers along with one closing consumer",
+      "source": "desktop/host.mts",
+      "witness": "Service.IndependentConsumerRetirement",
+      "control": "pass",
+      "mutated": "failed",
+      "diagnostic": "Expected values to be strictly equal:\n\nfalse !== true"
+    },
+    {
+      "decision": "Wait for a physical starter after boot cancellation",
+      "source": "desktop/service-boot.mts",
+      "witness": "Service.NonCooperativeBootCancellation",
+      "control": "pass",
+      "mutated": "failed",
+      "diagnostic": "Expected values to be strictly equal:\n\nfalse !== true"
+    },
+    {
+      "decision": "Roll back a committed fixture outcome on delivery expiry",
+      "source": "qualification/emergence-iii-a1/capability-integrity.test.mjs",
+      "witness": "Service.ComposedRetirementAndOutcome",
+      "control": "pass",
+      "mutated": "failed",
+      "diagnostic": "Expected values to be strictly equal:\n+ actual - expected\n\n+ undefined\n- 'original actor'"
+    }
+  ]
+}

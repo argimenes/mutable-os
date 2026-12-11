@@ -174,6 +174,18 @@ Set breakpoints after the settings replacement acknowledgement for interval chan
 
 Begin debugging at the blurred Text surface's retained selection for focus transfer, the top gateway frame for precedence, or the post-resolution capture guard for delayed confirmation. [Adopted scenarios](../semantica/revisions/emergence-iia.xml)
 
+## Resident Service admission and Document negotiation
+
+| Owner | Authoritative and derived state | Coherence and inspection |
+|---|---|---|
+| ApplicationHost | The host owns Application lifetimes and the resident generation index. Service readiness is derived from admitted factories and the exact provider and acquisition conditions. | Inspect start and retirement at the selected generation. Closing an independent borrower releases its own scope. Provider lookup stays within the generations of the requested definition. |
+| Service admission | The factory registry binds a callable to one capability key. The trusted composition holds the exact Document exception. The activation temporarily collects successful required opens before it publishes its factory snapshot. | Inspect the factory check, the successful-open ledger write and publication after presenter callbacks. Failed or retired opens never enrol. Work follows the offered capabilities and required scopes of the activating generation. |
+| Scoped operation guard | One borrow holds local receiver, callback and cancellation observation views. Provider Maps are traversed only on a requested iteration. Caller-supplied collection membership is copied for the call. | Inspect invocation, callback and settlement. Each checks the borrow before work or delivery. Native lifetime views detach private reasons. Domain writers still check their own commitment conditions. |
+| Document ResourceService | A route reservation holds pending negotiation and Application lifetimes while file I/O runs. Once a native client is admitted, its Application and resource authorise Save, conflict handling and release. | Inspect the storage return, route commit and transition to a live client. Cancelled pending ownership releases its reservation without admitting a new route. Independent live clients retain their leases. |
+| Boot coordinator | A pass holds pending definitions and active starters, along with one cancellation listener. The host owns actual activations and eventual disposition. | Inspect the wait for the next active result or accepted shutdown. A veto preserves scheduling. A late result cannot publish on a retired generation. |
+
+Service admission runs on startup and borrowing. LER highlight delivery sends IDs for the focused or hovered row through its existing scoped port. Ordinary typing takes neither path. [III-A.1 qualification and work bounds](../verification/emergence-iii-a1/report.md)
+
 ## Glossary
 
 - [Nexus](../ontology/glossary.md#term-nexus) — An operation whose simplicity, correctness or cost disproportionately affects surrounding code.

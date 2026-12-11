@@ -1,0 +1,91 @@
+(node:56273) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:56274) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: collection arguments gate callback delivery and opaque request objects are refused
+not ok 1 - collection arguments gate callback delivery and opaque request objects are refused
+  ---
+  duration_ms: 6.898625
+  location: '/private/var/folders/q0/2ktlxrj54ygdjxkg2vx_b30r0000gn/T/tmp.wqE4brzUTO/metamorphosis/chrysalis-i/qualification/emergence-iii-a1/capability-integrity.test.mjs:64:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///private/var/folders/q0/2ktlxrj54ygdjxkg2vx_b30r0000gn/T/tmp.wqE4brzUTO/metamorphosis/chrysalis-i/qualification/emergence-iii-a1/capability-integrity.test.mjs:82:10)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: diagnostic property traps cannot throw private values through the borrow
+not ok 2 - diagnostic property traps cannot throw private values through the borrow
+  ---
+  duration_ms: 1.353667
+  location: '/private/var/folders/q0/2ktlxrj54ygdjxkg2vx_b30r0000gn/T/tmp.wqE4brzUTO/metamorphosis/chrysalis-i/qualification/emergence-iii-a1/capability-integrity.test.mjs:89:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [Function: privateOperation]
+    - {
+    -   message: 'Context operation failed'
+    - }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  stack: |-
+    TestContext.<anonymous> (file:///private/var/folders/q0/2ktlxrj54ygdjxkg2vx_b30r0000gn/T/tmp.wqE4brzUTO/metamorphosis/chrysalis-i/qualification/emergence-iii-a1/capability-integrity.test.mjs:97:10)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: published lifetime signals carry detached diagnoses
+not ok 3 - published lifetime signals carry detached diagnoses
+  ---
+  duration_ms: 1.330417
+  location: '/private/var/folders/q0/2ktlxrj54ygdjxkg2vx_b30r0000gn/T/tmp.wqE4brzUTO/metamorphosis/chrysalis-i/qualification/emergence-iii-a1/capability-integrity.test.mjs:313:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - 'AbortError'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'AbortError'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/var/folders/q0/2ktlxrj54ygdjxkg2vx_b30r0000gn/T/tmp.wqE4brzUTO/metamorphosis/chrysalis-i/qualification/emergence-iii-a1/capability-integrity.test.mjs:326:10)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: a checked factory is admitted only under its declared capability key
+not ok 4 - a checked factory is admitted only under its declared capability key
+  ---
+  duration_ms: 1.221459
+  location: '/private/var/folders/q0/2ktlxrj54ygdjxkg2vx_b30r0000gn/T/tmp.wqE4brzUTO/metamorphosis/chrysalis-i/qualification/emergence-iii-a1/capability-integrity.test.mjs:336:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + [Object: null prototype] {
+    +   read: [Function: value]
+    + }
+    - undefined
+    
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 0
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 278.158

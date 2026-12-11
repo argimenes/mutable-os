@@ -1087,4 +1087,74 @@
     <observed>Runtime, focused, SDK and SQLite suites passed. Independent Applications, Cabinet veto/reselection and production Document, Knowledge and Profile workflows passed. The real Flint typing workload produced zero file requests or unrelated LER row updates.</observed>
     <limitations>Existing Gateway cases are preservation regressions in III-A. The typed acquire fixture adds no claim about new domain authority.</limitations>
   </record>
+  <record id="ResidentFoundationIIIA1Control" revision="8334ad30951eb8deb445b196c305975684c8b806" kind="reported-execution" producer="Emergence III-A.1 qualification" locator="../verification/emergence-iii-a1/evidence/baseline.tap" result="conflict">
+    <contradicts ref="scenario:Service.RawFactoryBoundary" />
+    <contradicts ref="scenario:Service.RequiredNonGrantPortFailure" />
+    <contradicts ref="scenario:Service.RequiredAcquisitionLifetimeLoss" />
+    <contradicts ref="scenario:Service.ReadinessAdmissionRace" />
+    <contradicts ref="scenario:Service.NonCooperativeBootCancellation" />
+    <contradicts ref="scenario:Service.ComposedRetirementAndOutcome" />
+    <procedure>Run the architect's supplemental host cases using the reviewed SDK before repair.</procedure>
+    <expected>The ordinary factory bypass, required port and boot cancellation cases expose their original defects.</expected>
+    <observed>Six named obligations fail. The veto control passes.</observed>
+    <limitations>The later native adapter witness uses a separate controlled storage fixture.</limitations>
+  </record>
+  <record id="ResidentFoundationIIIA1BoundaryControl" revision="800854d4" kind="reported-execution" producer="Emergence III-A.1 qualification" locator="../verification/emergence-iii-a1/evidence/boundary-baseline.tap" result="conflict">
+    <contradicts ref="scenario:Service.RawFactoryBoundary" />
+    <procedure>Apply the candidate's four additional guard witnesses to an archive of 800854d4.</procedure>
+    <expected>Key binding, native signal diagnostics, opaque diagnostic traps and callback carriers keep authority in scope.</expected>
+    <observed>All four witnesses fail before the follow-up guard changes.</observed>
+    <limitations>Covers the ordinary SDK boundary using independent provider and consumer definitions.</limitations>
+  </record>
+  <record id="ResidentFoundationIIIA1CheckedPort" revision="c00e2bfd9a7fac4b2c166e71da4f63ce12d99d37" kind="reported-execution" producer="Emergence III-A.1 qualification" locator="../verification/emergence-iii-a1/evidence/focused.tap" result="pass">
+    <supports ref="scenario:Service.RawFactoryBoundary" />
+    <supports ref="scenario:Service.RequiredNonGrantPortFailure" />
+    <supports ref="scenario:Service.RequiredAcquisitionLifetimeLoss" />
+    <supports ref="scenario:Service.ReadinessAdmissionRace" />
+    <supports ref="scenario:Service.NonCooperativeBootCancellation" />
+    <supports ref="scenario:Service.VetoedBootCancellation" />
+    <procedure>Run the named capability-integrity witnesses, including re-entrant open, validation and presentation, and the prior delayed generation tests.</procedure>
+    <expected>Factory admission, required readiness, shutdown and late results obey their governing conditions.</expected>
+    <observed>All named cases pass. The raw, cross-key and opaque-carrier attempts are refused. Retained callbacks and diagnostics keep only scoped behaviour. Accepted shutdown settles independently of the starter while the veto leaves it eligible.</observed>
+    <limitations>The SDK guards admitted capabilities in process. It provides no isolation from arbitrary code with separate access to the application's authority.</limitations>
+  </record>
+  <record id="ResidentFoundationIIIA1NativeNegotiationControl" revision="800854d4" kind="reported-execution" producer="Emergence III-A.1 qualification" locator="../verification/emergence-iii-a1/evidence/../../semantica-v/evidence/document-route-baseline.tap" result="conflict">
+    <contradicts ref="scenario:Service.AuthorityManagedAdapterIdentity" />
+    <procedure>Hold an actual native Document resolver on storage read and withdraw its Gateway before resuming.</procedure>
+    <expected>The withdrawn negotiation neither hands off a native client nor establishes a Workspace route.</expected>
+    <observed>The interim implementation created a client and route before ultimately rejecting delivery.</observed>
+    <limitations>The transport is an isolated memory Cabinet. The original resources and route owners execute.</limitations>
+  </record>
+  <record id="ResidentFoundationIIIA1DocumentAuthority" revision="c00e2bfd9a7fac4b2c166e71da4f63ce12d99d37" kind="reported-execution" producer="Emergence III-A.1 qualification" locator="../verification/emergence-iii-a1/evidence/focused.tap" result="pass">
+    <supports ref="scenario:Service.AuthorityManagedAdapterIdentity" />
+    <procedure>Run the real Document Gateway, host, resolver and route ownership with controlled storage, listing and picker results.</procedure>
+    <expected>Retired negotiations cannot establish new routes or deliver. Independently admitted live clients keep their exact lease identity and native Save authority.</expected>
+    <observed>Withdrawal refuses all delayed results. The pending resolver produces neither route nor client. The existing dirty client retains identity, conditional Save and independent retirement through replacement.</observed>
+    <limitations>Document is the only composition-listed authority-managed adapter. Controlled storage does not replace the independent real-Cabinet regression.</limitations>
+  </record>
+  <record id="ResidentFoundationIIIA1ComposedRetirement" revision="c00e2bfd9a7fac4b2c166e71da4f63ce12d99d37" kind="reported-execution" producer="Emergence III-A.1 qualification" locator="../verification/emergence-iii-a1/evidence/focused.tap" result="pass">
+    <supports ref="scenario:Service.ComposedRetirementAndOutcome" />
+    <procedure>Retire the required borrow before commitment and after commitment before delivery with the provider, a peer and later replacement active.</procedure>
+    <expected>Eligibility is rechecked at each phase. Established outcomes and original attribution survive refused delivery. Recovery uses fresh eligible admission.</expected>
+    <observed>Pre-commit retirement prevents the write. Post-commit retirement suppresses delivery while preserving the original attributed outcome. The peer and replacement are independently eligible.</observed>
+    <limitations>The composed fixture has an in-memory commit ledger. Production domain receipt recovery has separate Profile evidence.</limitations>
+  </record>
+  <record id="ResidentFoundationIIIA1DependencyFailure" revision="c00e2bfd9a7fac4b2c166e71da4f63ce12d99d37" kind="reported-execution" producer="Emergence III-A.1 qualification" locator="../verification/emergence-iii-a1/evidence/dependency-failure.tap" result="pass">
+    <supports ref="scenario:Service.DependencyFailure" />
+    <procedure>Run the exact test named dependency cycle and failed startup do not enlist healthy services from qualification/resident-services/services.test.mjs.</procedure>
+    <expected>The failed provider blocks its actual required dependant and leaves the healthy branch eligible. Cyclic definitions remain diagnosed separately.</expected>
+    <observed>The required dependant never starts, its capability is blocked with a diagnosed missing Service, and the healthy branch becomes ready. The independent cycle remains diagnosed.</observed>
+    <limitations>This explicit binding repairs applicability for the named scenario while preserving the prior evidence history.</limitations>
+  </record>
+  <record id="ResidentFoundationIIIA1MutationControls" revision="c00e2bfd9a7fac4b2c166e71da4f63ce12d99d37" kind="reported-execution" producer="Emergence III-A.1 qualification" locator="../verification/emergence-iii-a1/evidence/mutation-probes.json" result="pass">
+    <addresses ref="assertion:ServiceUniversalLifetimeEnforcement" />
+    <addresses ref="assertion:ServiceRequiredAcquisitionReadiness" />
+    <addresses ref="assertion:ResidentServiceConsumerIndependence" />
+    <addresses ref="assertion:ServiceBootCancellationCompletion" />
+    <addresses ref="assertion:ServiceComposedEligibilityOutcomeIntegrity" />
+    <procedure>Apply one deliberate deviation per disposable Git archive after a passing unmodified control.</procedure>
+    <expected>Each witness fails at the intended boundary after the local deviation.</expected>
+    <observed>Eight unmodified controls passed and all eight mutated witnesses failed, including original attribution loss.</observed>
+    <limitations>The outcome rollback is an intentional mutation of the composed fixture's authority. Production domain storage receives its own regression evidence.</limitations>
+  </record>
 </evidence>
