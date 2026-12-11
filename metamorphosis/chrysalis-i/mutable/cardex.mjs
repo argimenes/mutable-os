@@ -4,7 +4,7 @@
  * [Uncertain write](../../ontology/glossary.md#term-uncertain-write) — a submitted operation whose outcome is unconfirmed.
  */
 import { entityReferenceKey, isCabinetKnowledgeTarget } from '@metamorphosis/chrysalis-i1/knowledge/identity';
-import { action, el, input, latestQuery, mountKnowledgeAvailability } from './ui.mjs';
+import { action, el, input, latestQuery, mountKnowledgeAvailability, observeKnowledgeCommits } from './ui.mjs';
 
 const legacyFamilies = ['entities', 'relationships', 'claims'];
 
@@ -303,7 +303,7 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
   mountKnowledgeAvailability(panel, reader, signal);
   filter.onchange = sort.onchange = term.oninput = () => { offset = 0; refresh(); };
   /* <site id="cardex.observe-record" consumes="concept:ObserveKnowledgeCommit" contributes="assertion:KnowledgeObserverEligibility assertion:QualifiedKnowledgeObservation"/> */
-  const stop = reader.observe(event => {
+  observeKnowledgeCommits(reader, event => {
     if (event.kind !== kind) return;
     const sameId = form?.id === (event.target?.id ?? event.id);
     if (sameId && (form.target || event.target)) {
@@ -319,7 +319,6 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
       else return inspectRecord('entities', event.target ?? event.id);
     }
   }, signal);
-  signal.addEventListener('abort', stop, { once: true });
   entityWriter?.identify().then(identity => {
     if (signal.aborted) return;
     cabinet = identity;

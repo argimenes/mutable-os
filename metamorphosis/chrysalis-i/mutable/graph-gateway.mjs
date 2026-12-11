@@ -5,6 +5,7 @@
  * [Knowledge](../../ontology/glossary.md#concept-entity) — canonical records addressed by a Cabinet and family.
  * [Continuous Cabinet activation](../../ontology/glossary.md#concept-continuous-cabinet-activation) — one selectable root interval.
  */
+import { defineServiceCapability } from '@metamorphosis/chrysalis-i1/desktop';
 import { createCabinetKnowledgeAccess, knowledgeReferenceBatchLimit } from './persistent-knowledge.mjs';
 import { isCabinetKnowledgeTarget } from '@metamorphosis/chrysalis-i1/knowledge/identity';
 import { createSharedEntityReferences, createSharedKnowledgeReads } from './shared-knowledge-reads.mjs';
@@ -13,6 +14,12 @@ export const graphGatewayKey = 'mutable/graph-gateway@1';
 export const graphRead = 'mutable/knowledge-reader@1';
 export const graphReconcile = 'mutable/reference-reconciler@1';
 export const graphWrite = 'mutable/entity-writer@1';
+const acceptsReader = value => typeof value?.resolve === 'function' && typeof value?.observe === 'function';
+const graphReader = defineServiceCapability(graphRead, acceptsReader);
+const graphReconciler = defineServiceCapability(graphReconcile, value =>
+  acceptsReader(value) && typeof value?.confirmReference === 'function');
+const graphWriter = defineServiceCapability(graphWrite, value =>
+  acceptsReader(value?.reader) && typeof value.entityWriter?.write === 'function');
 
 /** Register independently callable roles around the existing Cabinet bridge.
  * Participation is optional for reads and consulted synchronously for writes. */
@@ -137,10 +144,23 @@ export function createGraphGateway(transport, current, participationFrom, allowM
         return reads;
       }
 
+      // A Cabinet and its connection narrow each checked acquisition. A
+      // capability captured without a Cabinet keeps its unavailable read role.
+      const scopes = new WeakMap();
+      const scope = { authorize: () => {
+        const selected = current();
+        if (!selected) return transport.signal;
+        let lifetime = scopes.get(selected.signal);
+        if (!lifetime) {
+          lifetime = AbortSignal.any([transport.signal, selected.signal]);
+          scopes.set(selected.signal, lifetime);
+        }
+        return lifetime;
+      } };
       return { services: new Map([
-        [graphRead, scope => borrowGraph(scope, 'reader')],
-        [graphReconcile, scope => borrowGraph(scope, 'reconciler')],
-        [graphWrite, scope => borrowGraph(scope, 'writer')],
+        graphReader.provide(borrow => borrowGraph(borrow, 'reader'), scope),
+        graphReconciler.provide(borrow => borrowGraph(borrow, 'reconciler'), scope),
+        graphWriter.provide(borrow => borrowGraph(borrow, 'writer'), scope),
       ]) };
     },
   };

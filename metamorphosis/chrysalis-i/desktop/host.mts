@@ -12,7 +12,12 @@ import { createActivation } from './activation.mts';
 import { createCommandRouter } from './command-routing.mts';
 import { createPublications } from './publications.mts';
 import { startServiceBoot } from './service-boot.mts';
-import { serviceFactoryRequiresGrant } from './capabilities.mts';
+import {
+  createServiceFactoryAdmission,
+  openServiceCapability,
+  publishServiceReadiness,
+  type ServiceReadiness,
+} from './service-admission.mts';
 export { defineCapability, defineScopedCapability, defineServiceCapability } from './capabilities.mts';
 import type {
   ApplicationContext,
@@ -37,6 +42,7 @@ export function createApplicationHost(options: HostOptions = {}) {
   const report = options.report ?? ((reason: unknown) => console.error(reason));
   const definitions = createDefinitionCatalogue(withdraw, options.changed);
   const router = createCommandRouter(report);
+  const admitServiceFactories = createServiceFactoryAdmission(options.authorityManagedServices);
   type Resident = {
     /** Stable arrangement identity, reusable only after this generation retires. */
     id: string;
@@ -61,15 +67,9 @@ export function createApplicationHost(options: HostOptions = {}) {
     /** Present only after successful startup. */
     instance?: ApplicationInstance;
     /** Runtime capability eligibility belongs to this exact resident generation. */
-    service?: {
+    service?: ServiceReadiness & {
       /** Required provider generations pinned at admission, by capability key. */
       dependencies: ReadonlyMap<string, Resident>;
-      /** Authority grants enrolled during startup, grouped by required capability. */
-      requiredGrants: Map<string, Set<AbortSignal>>;
-      /** Expires at retirement, required provider loss or enrolled grant withdrawal. */
-      signal: AbortSignal;
-      /** Validated factory snapshot installed only after successful startup. */
-      factories?: ReadonlyMap<string, ServiceCapabilityFactory>;
     };
     /** Host-owned identity for this mount. A presenter may reuse its adapter on a later mount. */
     window?: {
@@ -302,7 +302,7 @@ export function createApplicationHost(options: HostOptions = {}) {
       /* <site id="service.pin-required-generations" contributes="assertion:ResidentServiceRegistration assertion:ResidentServiceConsumerIndependence"/> */
       service = {
         dependencies,
-        requiredGrants: new Map(),
+        acquisitions: new Map(),
         signal: AbortSignal.any([life.signal, ...[...dependencies.values()].map(provider => provider.service!.signal)]),
       };
     }
@@ -446,20 +446,17 @@ export function createApplicationHost(options: HostOptions = {}) {
         const required = service?.dependencies.get(name);
         const provider = (required ?? readyServiceProvider(name))?.service;
         if (!provider?.factories?.has(name) || provider.signal.aborted) return;
-        const signal = AbortSignal.any([row.life.signal, provider.signal, ...(lifetime ? [lifetime] : [])]);
-        const prepareRequiredGrant = required && service ? (grant: AbortSignal) => {
-          const enrolled = service.requiredGrants.get(name);
-          if (service.factories && !enrolled?.has(grant))
-            throw Error('A required Service grant must be enrolled during startup: ' + name);
-          return () => {
-            const grants = service.requiredGrants.get(name) ?? new Set<AbortSignal>();
-            grants.add(grant);
-            service.requiredGrants.set(name, grants);
-          };
-        } : undefined;
-        const acquired = provider.factories.get(name)!({ grant: row.grant, signal, prepareRequiredGrant });
-        signal.throwIfAborted();
-        return acquired;
+        const dependant = required ? service : undefined;
+        if (dependant?.signal.aborted) return;
+        return openServiceCapability({
+          name,
+          factory: provider.factories.get(name)!,
+          grant: row.grant,
+          consumer: dependant?.signal ?? row.life.signal,
+          provider: provider.signal,
+          dependant,
+          lifetime,
+        });
       },
       launch: (k, i) => {
         requireLive(row);
@@ -480,31 +477,16 @@ export function createApplicationHost(options: HostOptions = {}) {
       if (row.life.signal.aborted) throw Error('Application startup cancelled');
       let factories: Map<string, ServiceCapabilityFactory> | undefined;
       if (service && definition.resident) {
-        const declared = definition.resident.provides;
-        const admittedFactories = new Map(instance.services);
-        if (admittedFactories.size !== declared.length ||
-            declared.some(name => typeof admittedFactories.get(name) !== 'function'))
-          throw Error('Service factories differ from the declared capabilities');
+        factories = admitServiceFactories(definition.key, definition.resident.provides, instance.services);
         if (service.signal.aborted) throw Error('Required Service retired during startup');
-        factories = admittedFactories;
       }
       row.instance = instance;
       arrangement.forget(id);
       row.window?.surface.ready?.();
       if (takeFocus && ticket === activation.intent()) focus(id);
       if (row.life.signal.aborted) throw Error('Application startup cancelled');
-      if (service) {
-        const requiredGrants = [...service.requiredGrants.values()].flatMap(grants => [...grants]);
-        if (requiredGrants.length) service.signal = AbortSignal.any([service.signal, ...requiredGrants]);
-        if (service.signal.aborted) throw Error('Required Service retired during startup');
-        for (const [dependency, provider] of service.dependencies) {
-          const factory = provider.service!.factories!.get(dependency)!;
-          if (serviceFactoryRequiresGrant(factory) && !service.requiredGrants.has(dependency))
-            throw Error('Acquire required Service grant during startup: ' + dependency);
-        }
-        /* <site id="service.publish-ready-generation" contributes="assertion:ResidentServiceRegistration"/> */
-        service.factories = factories;
-      }
+      if (service && factories)
+        publishServiceReadiness(service, service.dependencies.keys(), factories);
       return id;
     } catch (error) {
       const rejected = row.instance ? undefined : instance;

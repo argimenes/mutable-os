@@ -32,6 +32,16 @@ export function input(label, value = '') {
   n.value = value;
   return n;
 }
+/** Observe commits for this panel. Checked ports automatically retire their
+ * registrations with the borrow. Direct readers may still need explicit withdrawal. */
+export function observeKnowledgeCommits(reader, receive, panel) {
+  const lifetime = reader.lifetime;
+  const stop = reader.observe(receive, panel);
+  if (!panel.aborted)
+    panel.addEventListener('abort', () => {
+      if (!lifetime?.aborted) stop();
+    }, { once: true });
+}
 /** Give each instrument a separate store diagnostic. Only explicit refresh
  * and initial presentation ask the pinned Knowledge acquisition for state. */
 export function mountKnowledgeAvailability(panel, knowledge, signal) {

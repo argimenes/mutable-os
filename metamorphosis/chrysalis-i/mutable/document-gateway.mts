@@ -4,14 +4,15 @@
  * [Lease](../../ontology/glossary.md#term-lease) — one participant's access to a potentially shared Document writer.
  * [Cabinet](../../ontology/glossary.md#concept-cabinet) — active scope of relative filenames.
  */
-import type { ApplicationContext, ApplicationDefinition, ServiceBorrow } from '@metamorphosis/chrysalis-i1/desktop';
-import type { ParticipantResources, ResourceClient } from './resource-contracts.mts';
+import type { ApplicationContext, ApplicationDefinition, AuthorityManagedService, ServiceBorrow } from '@metamorphosis/chrysalis-i1/desktop';
+import type { ParticipantResources, ResourceClient, ResourceAcquisition } from './resource-contracts.mts';
 
 export const documentAccess = 'mutable/document-access@1';
 
 /** Expose the independently replaceable participant contract under the host's
  * original grant. Explicitly delivered clients retain their established lease. */
-export function createDocumentGateway(resources: ParticipantResources): ApplicationDefinition {
+export function createDocumentGateway(resources: ParticipantResources):
+  ApplicationDefinition & { readonly authorityAdapter: AuthorityManagedService } {
   /* <site id="service.negotiate-document-lease" contributes="assertion:GatewayResponsibilityEconomy assertion:DocumentGatewaySharedAcquisition"/> */
   function borrowDocuments({ grant, signal }: ServiceBorrow): ParticipantResources {
     // Delivered clients carry the existing writer authority. The holder can
@@ -20,21 +21,31 @@ export function createDocumentGateway(resources: ParticipantResources): Applicat
     function requireDeliveredClient(client: ResourceClient) {
       if (!delivered.has(client) || !resources.isClient(client)) throw Error('Document client unavailable to this borrower');
     }
-    return {
-      media: resources.media,
-      async acquire(options) {
+    /** Deliver a read only while this negotiation is still eligible. */
+    async function deliver<T>(operation: Promise<T>): Promise<T> {
+      try { return await operation; }
+      finally { signal.throwIfAborted(); }
+    }
+    /** Retire a successful native lease that never reached its intended holder. */
+    async function acquireForBorrower(options: ResourceAcquisition): Promise<ResourceClient> {
+      signal.throwIfAborted();
+      if (options.grant !== grant) throw Error('Document acquisition belongs to a different Application');
+      let client;
+      try { client = await resources.acquire(options); }
+      catch (error) { signal.throwIfAborted(); throw error; }
+      if (signal.aborted) {
+        client.release(true);
         signal.throwIfAborted();
-        if (options.grant !== grant) throw Error('Document acquisition belongs to a different Application');
-        const client = await resources.acquire(options);
-        if (signal.aborted) {
-          // An acquisition which never crossed this boundary has no new consumer.
-          // Retain any canonical route needed by the existing Workspace.
-          client.release(true);
-          signal.throwIfAborted();
-        }
-        delivered.add(client);
-        return client;
+      }
+      delivered.add(client);
+      return client;
+    }
+    return {
+      get media() {
+        signal.throwIfAborted();
+        return resources.media;
       },
+      acquire: acquireForBorrower,
       abandonRoute(owner, route) {
         signal.throwIfAborted();
         if (owner !== grant) throw Error('Document route belongs to a different Application');
@@ -49,6 +60,7 @@ export function createDocumentGateway(resources: ParticipantResources): Applicat
         requireDeliveredClient(client);
         return resources.wouldDiscard(client, closing);
       },
+      // Busy is a native guard/diagnostic, including for already admitted clients.
       get busy() { return resources.busy; },
       async save(client) {
         requireDeliveredClient(client);
@@ -57,23 +69,30 @@ export function createDocumentGateway(resources: ParticipantResources): Applicat
       async adopt(client, key, chooseAsset) {
         signal.throwIfAborted();
         requireDeliveredClient(client);
-        return resources.adopt(client, key, chooseAsset);
+        return deliver(resources.adopt(client, key, chooseAsset, signal));
       },
       list(key) {
         signal.throwIfAborted();
-        return resources.list(key);
+        return deliver(resources.list(key));
       },
       get current() { return signal.aborted ? undefined : resources.current; },
       transport: {
         call(op, body) {
           signal.throwIfAborted();
-          return resources.transport.call(op, body);
+          return deliver(resources.transport.call(op, body));
         },
       },
     };
   }
+  const authorityAdapter = Object.freeze({
+    definition: 'mutable/document-gateway@1',
+    capability: documentAccess,
+    authority: 'ResourceService',
+    factory: borrowDocuments,
+  });
   return {
-    key: 'mutable/document-gateway@1',
+    key: authorityAdapter.definition,
+    authorityAdapter,
     title: 'Document Gateway',
     resident: { provides: [documentAccess] },
     start: () => ({ services: new Map([[documentAccess, borrowDocuments]]) }),

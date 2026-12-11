@@ -115,6 +115,10 @@ export function createFlintTabs(
     const requestedSelection = ++selectionRequest;
     return performFileWork(() => acquireTab(request, scroll, requestedSelection));
   }
+  // Installed vocabulary belongs to the resource composition. Existing
+  // delivered clients can retain their presenters during Gateway replacement.
+  const registry = resources.media.registry;
+
   /** Mount only after acquisition succeeds; a failed presenter releases its partially opened client. */
   /* <site id="flint.acquire-tab" consumes="concept:AcquireClient"/> */
   async function acquireTab(request: ResourceRequest, scroll: number, requestedSelection: number) {
@@ -132,7 +136,7 @@ export function createFlintTabs(
           if (!client) throw Error('Resource client unavailable for mounting');
           const mounted = mountEditionOccurrence(lease, element, {
             ...presentation,
-            registry: resources.media.registry,
+            registry,
             demo: !!client.draft && !client.draft.adoptable,
             title: client.name,
             savedReferenceSource: () => client?.savedSource,

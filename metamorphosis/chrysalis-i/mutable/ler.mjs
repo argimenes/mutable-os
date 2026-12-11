@@ -6,7 +6,7 @@
  * [Occurrence](../../ontology/glossary.md#term-occurrence) — publisher of selection and input privileges.
  */
 import { entityReferenceFromKey, entityReferenceKey, isCabinetKnowledgeTarget } from '@metamorphosis/chrysalis-i1/knowledge/identity';
-import { action, el, input, mountKnowledgeAvailability, report } from './ui.mjs';
+import { action, el, input, mountKnowledgeAvailability, observeKnowledgeCommits, report } from './ui.mjs';
 import { mountReferenceInterpretations } from './reference-interpretation-ui.mjs';
 import { armSemanticBrush, linkCapturedSelection } from './semantic-authoring.mjs';
 
@@ -77,7 +77,6 @@ export function mountLER(panel, view, knowledge, signal, options = {}) {
   let referenceCabinet;
   // Failing admission selects a local-only projection for this mount.
   let scopeUnavailable = false;
-  let stopObserving;
   const historical = mountReferenceInterpretations(panel, view, knowledge, signal, {
     ...options,
     changed() {
@@ -372,7 +371,6 @@ export function mountLER(panel, view, knowledge, signal, options = {}) {
     for (const row of rows.values()) queueResolution(row);
   }, { signal, once: true });
   signal.addEventListener('abort', () => {
-    stopObserving?.();
     for (const row of rows.values()) closeExcerpts(row);
     brush?.close();
   }, { once: true });
@@ -390,7 +388,7 @@ export function mountLER(panel, view, knowledge, signal, options = {}) {
     }
     scopeUnavailable = unavailable;
     referenceCabinet = unavailable ? undefined : cabinet;
-    if (!unavailable) stopObserving = knowledge.observe(observeEntity, signal);
+    if (!unavailable) observeKnowledgeCommits(knowledge, observeEntity, signal);
     updateMembership(groups.keys());
   }
   if (knowledge.referenceCabinet)

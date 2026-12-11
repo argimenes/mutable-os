@@ -235,7 +235,9 @@ export function createResourceService(
     client: ResourceClient,
     key: string,
     chooseAsset: (locator: string) => Promise<string>,
+    lifetime?: AbortSignal,
   ) {
+    lifetime?.throwIfAborted();
     const cabinet = cabinets.root(),
       draft = clientDrafts.get(client);
     if (!draft?.source) throw Error('Choose an external or converted working copy');
@@ -249,8 +251,11 @@ export function createResourceService(
     try {
       const bytes = draft.resolver.captureForAdoption(draft.key),
         assets = [];
-      for (const locator of documentAssetReferences(JSON.parse(bytes)).local)
+      for (const locator of documentAssetReferences(JSON.parse(bytes)).local) {
+        lifetime?.throwIfAborted();
         assets.push([locator, await chooseAsset(locator)]);
+      }
+      lifetime?.throwIfAborted();
       if (!clients.has(client) || cabinets.current !== cabinet)
         throw Error('Adoption authority expired');
       await transport.call('adopt', { root: cabinet.id, key, bytes, source: draft.source, assets });

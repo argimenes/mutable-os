@@ -37,14 +37,16 @@ async function startBundledDesktop() {
   registerContemporaryTypography(themes);
   themes.registerPackage(slate);
   const palette = mountInterfaceTheme(document.documentElement, environment, themes);
+  const documents = createDocumentGateway(resources.participants);
   const desktop = await startDesktop({
     services: resources,
+    authorityManagedServices: [documents.authorityAdapter],
     startup: ['mutable/flint@1'],
     menu: { cabinet: 'mutable/cabinet@1' },
     migration: migrateBundledArrangement,
     definitions: (shell) => {
       return [
-        createDocumentGateway(resources.participants),
+        documents,
         createAgentsGateway([literalHistoricalProvider], (context, signal) => requireKnowledge(context, graphRead, signal)),
         createIdentificationGateway(transport, themes, palette,
           grant => shell.host.authenticate(grant)?.definition === graphGatewayKey),

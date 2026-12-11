@@ -68,6 +68,6 @@ test('agent execution only reads eligible choices and rejects late or ungranted 
   assert.equal(searches, 5);
   await assert.rejects(pending[2].port.searchEntities('Florence'), { name:'AbortError' });
   await withdraw();
-  await assert.rejects(agent.run(request), reason => reason === 'withdraw');
+  assert.throws(() => agent.run(request), { name: 'AbortError' });
   await host.shutdown();
 });

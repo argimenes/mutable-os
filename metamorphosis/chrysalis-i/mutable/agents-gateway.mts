@@ -4,6 +4,7 @@
  * [Agent execution](../../ontology/glossary.md#concept-agent-execution) — one cancellable invocation with an explicit input and read grant.
  * [Agent proposal](../../ontology/glossary.md#concept-agent-proposal) — offered contribution awaiting human review.
  */
+import { defineServiceCapability } from '@metamorphosis/chrysalis-i1/desktop';
 import type { ApplicationContext, ApplicationDefinition, ServiceBorrow } from '@metamorphosis/chrysalis-i1/desktop';
 import { isCabinetKnowledgeTarget } from '@metamorphosis/chrysalis-i1/knowledge/identity';
 import type { KnowledgeReader, KnowledgeRecord } from './knowledge-contracts.mts';
@@ -59,6 +60,10 @@ export interface AgentExecution {
   /** Run a provider, superseding any active run within this acquisition. */
   run(request: AgentRun): Promise<AgentProposal | undefined>;
 }
+
+const agentPort = defineServiceCapability(agentExecution, (value): value is AgentExecution =>
+  typeof value === 'object' && value !== null && 'run' in value && typeof value.run === 'function',
+);
 
 /** An independent definition supplies the provider catalogue. Neither the
  * Application host nor Ink knows the implementation of a registered provider. */
@@ -144,9 +149,9 @@ export function createAgentsGateway(
     title: 'Agents Gateway',
     resident: { provides: [agentExecution] },
     start(context) {
-      return { services: new Map([[agentExecution, scope =>
+      return { services: new Map([agentPort.provide(scope =>
         borrowExecution(scope, lifetime => acquireKnowledge(context, lifetime)),
-      ]]) };
+      )]) };
     },
   };
 }

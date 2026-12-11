@@ -100,14 +100,27 @@ export interface ServiceBorrow {
   readonly grant: ApplicationGrant;
   /** Expires with consumer, provider readiness or an explicitly narrower caller lifetime. */
   readonly signal: AbortSignal;
-  /** For a dependant's required port, prepare an authority enrolment during
-   * admission. Invoke the returned closure only after the port opens and
-   * remains eligible. Reacquisitions can reuse an enrolled lifetime. */
-  readonly prepareRequiredGrant?: (lifetime: AbortSignal) => () => void;
+  /** Stage an authority lifetime for this acquisition. Host admission records
+   * it only after the factory opens a usable port under all applicable scopes. */
+  readonly stageAuthorityLifetime?: (lifetime: AbortSignal) => void;
 }
-/** A provider-owned acquisition adapter. Existing resource ports can preserve
- * their opaque lease identities and enforce this scope in their own operations. */
+/** A registration supplies either a checked SDK factory or a native adapter
+ * explicitly admitted by that host's composition. */
 export type ServiceCapabilityFactory = (borrow: ServiceBorrow) => unknown;
+
+/** Composition admission for one native authority boundary. The identity
+ * check uses the exact callable, definition and capability. Documentation and
+ * behavioural qualification establish the adapter's own eligibility contract. */
+export interface AuthorityManagedService {
+  /** Installed definition authorised to use this adapter. */
+  readonly definition: string;
+  /** The single capability admitted through this boundary. */
+  readonly capability: string;
+  /** Name of the executing authority and its documented ownership contract. */
+  readonly authority: string;
+  /** Exact factory whose native resource identities must be preserved. */
+  readonly factory: ServiceCapabilityFactory;
+}
 
 /** Availability of a declared capability in this host. A failed starter leaves
  * a registration available for explicit retry and reports its failure separately. */
@@ -203,8 +216,8 @@ export interface ApplicationDefinition {
     /** Capability keys supplied by a ready generation. Empty for a participant
      * that needs runtime residence without offering a port. */
     provides: readonly string[];
-    /** Required capabilities pin ready generations. When a checked required
-     * port requires an authority grant, acquire it during startup. */
+    /** Required capabilities must be acquired during startup. Readiness pins
+     * the provider generation and all admitted required acquisition scopes. */
     requires?: readonly string[];
     /** Optional capabilities can be absent throughout the generation. */
     optional?: readonly string[];
@@ -240,6 +253,9 @@ export interface Arrangement {
   sourceId?: string;
 }
 export interface HostOptions {
+  /** Composition-only admission of specific native resource adapters. An
+   * extension's own registration does not grant this exception. */
+  authorityManagedServices?: readonly AuthorityManagedService[];
   /** Composition releases canonical memberships after close guards accept. Only restored
    * route IDs may identify historical memberships lacking a stored instance owner. */
   abandonRoutes?(

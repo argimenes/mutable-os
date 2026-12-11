@@ -187,7 +187,14 @@ function guardOperations(signal: AbortSignal) {
     if (typeof value === 'function') return (...args: unknown[]) => invoke(value, undefined, args);
     if (value === null || typeof value !== 'object') return value;
     if (value instanceof Promise) return deliver(value, expose);
+    // A lifetime is a native observation handle. A derived signal follows the
+    // origin and the enclosing borrow without exposing the provider's object.
     if (facades.has(value)) return facades.get(value);
+    if (Object.getPrototypeOf(value) === AbortSignal.prototype) {
+      const lifetime = AbortSignal.any([signal, value as AbortSignal]);
+      facades.set(value, lifetime);
+      return lifetime;
+    }
     if (Array.isArray(value)) return Array.from(value, (item) => deliver(item, expose));
     // The map remains live for a borrower's subscription. Give it only lookup and
     // iteration; callbacks and iterators must not return the publisher's private map.
@@ -393,19 +400,18 @@ interface ServiceCapabilityEligibility {
   readonly authorize: (grant: ApplicationGrant) => AbortSignal | undefined;
 }
 
-/** Factories which must admit an authority grant before they can serve a
- * required dependency. Weak keys keep metadata at the factory's lifetime. */
-const grantBackedServiceFactories = new WeakSet<ServiceCapabilityFactory>();
+/** Exact factories created by the checked SDK. Composition admits native
+ * adapters separately and never promotes an extension's self-description. */
+const guardedServiceFactories = new WeakSet<ServiceCapabilityFactory>();
 
-/** Tell startup admission whether this factory requires a grant acquisition. */
-export function serviceFactoryRequiresGrant(factory: ServiceCapabilityFactory) {
-  return grantBackedServiceFactories.has(factory);
+export function isGuardedServiceFactory(factory: ServiceCapabilityFactory) {
+  return guardedServiceFactories.has(factory);
 }
 
 /** Declare typed resident operations using the same guarded boundary as a
  * contextual port. Composition chooses the provider. Its authority can require
  * a separate grant whose retirement expires delivery independently of the App. */
-/* <site id="service.guard-scoped-capability-invocation" contributes="assertion:ResidentServiceConsumerIndependence assertion:GatewayParticipationAuthority"/> */
+/* <site id="service.guard-scoped-capability-invocation" contributes="assertion:ResidentServiceConsumerIndependence assertion:GatewayParticipationAuthority assertion:ServiceUniversalLifetimeEnforcement"/> */
 export function defineServiceCapability<T>(key: string, accepts: (value: unknown) => value is T) {
   return Object.freeze({
     key,
@@ -418,22 +424,16 @@ export function defineServiceCapability<T>(key: string, accepts: (value: unknown
     ): readonly [string, ServiceCapabilityFactory] {
       const authorize = eligibility?.authorize;
       const factory: ServiceCapabilityFactory = borrow => {
-        const { signal, enrol } = admitWhileEligible(borrow.signal, () => {
-          if (!authorize) return { signal: borrow.signal, enrol: undefined };
+        const signal = admitWhileEligible(borrow.signal, () => {
+          if (!authorize) return borrow.signal;
           const grant = authorize(borrow.grant);
           if (!grant) throw Error('Service capability denied: ' + key);
-          return {
-            signal: AbortSignal.any([borrow.signal, grant]),
-            enrol: borrow.prepareRequiredGrant?.(grant),
-          };
+          borrow.stageAuthorityLifetime?.(grant);
+          return AbortSignal.any([borrow.signal, grant]);
         });
-        const port = openScopedPort(key, accepts, signal, commit => open({ grant: borrow.grant, signal }, commit));
-        return admitWhileEligible(signal, () => {
-          enrol?.();
-          return port;
-        });
+        return openScopedPort(key, accepts, signal, commit => open({ grant: borrow.grant, signal }, commit));
       };
-      if (authorize) grantBackedServiceFactories.add(factory);
+      guardedServiceFactories.add(factory);
       return [key, factory];
     },
   });

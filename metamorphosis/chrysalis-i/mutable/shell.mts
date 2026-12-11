@@ -9,7 +9,7 @@
 import { createApplicationHost, reconcileArrangement } from '@metamorphosis/chrysalis-i1/desktop';
 import { createWindowManager } from './windows.mjs';
 import { action, el, report } from './ui.mjs';
-import type { ApplicationDefinition, Arrangement } from '@metamorphosis/chrysalis-i1/desktop';
+import type { ApplicationDefinition, HostOptions, Arrangement } from '@metamorphosis/chrysalis-i1/desktop';
 import type { ResourceService, CabinetMode, PreparedCabinet } from './resource-contracts.mts';
 export interface DesktopShell {
   /** Registered Applications and the instances owned by this Desktop. */ host: ReturnType<
@@ -24,6 +24,8 @@ export interface DesktopShell {
   /** Report short status to the user. */ notice(text: string): void;
 }
 export interface DesktopOptions {
+  /** Explicit native adapter policies selected by Desktop composition. */
+  authorityManagedServices?: HostOptions['authorityManagedServices'];
   /** Independent definitions, or a composition that borrows shell operations. */ definitions?:
     | readonly ApplicationDefinition[]
     | ((shell: DesktopShell) => readonly ApplicationDefinition[]);
@@ -60,6 +62,7 @@ function currentArrangement(value: unknown): value is Arrangement {
  * launch defaults and migration at composition. Empty installations are fully usable. */
 export async function startDesktop({
   definitions = [],
+  authorityManagedServices,
   services,
   startup = [],
   migration,
@@ -74,6 +77,7 @@ export async function startDesktop({
   let switching = false;
   const host = createApplicationHost({
     report,
+    authorityManagedServices,
     changed: drawLauncher,
     abandonRoutes: services?.abandonRoutes,
     present(request) {

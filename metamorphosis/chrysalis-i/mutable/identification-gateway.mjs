@@ -4,10 +4,14 @@
  * [Actor](../../ontology/glossary.md#concept-actor) — declared participant eligible for recorded attribution.
  * [Participation Session](../../ontology/glossary.md#concept-participation-session) — one acknowledged interval.
  */
+import { defineServiceCapability } from '@metamorphosis/chrysalis-i1/desktop';
 import { connectProfileControls } from './profile-controls.mjs';
 
 export const localIdentification = 'mutable/local-identification@1';
 export const writeParticipation = 'mutable/write-participation@1';
+const identification = defineServiceCapability(localIdentification, value =>
+  typeof value?.declaredActor === 'function' && typeof value?.participationSignal === 'function');
+const writerParticipation = defineServiceCapability(writeParticipation, value => typeof value === 'function');
 
 /** Mount the local participation controls and expose read-only identification.
  * The opaque writer interval is delegated only to the admitted writer bridge. */
@@ -31,6 +35,7 @@ export function createIdentificationGateway(transport, themes, palette, allowWri
             return AbortSignal.any([signal, profile.participationSignal()]);
           },
           typography: Object.freeze({
+            lifetime: signal,
             readPreferences() {
               signal.throwIfAborted();
               return profile.typography.readPreferences();
@@ -56,8 +61,8 @@ export function createIdentificationGateway(transport, themes, palette, allowWri
         };
       }
       return { services: new Map([
-        [localIdentification, consultIdentification],
-        [writeParticipation, borrowParticipation],
+        identification.provide(consultIdentification),
+        writerParticipation.provide(borrowParticipation),
       ]) };
     },
   };

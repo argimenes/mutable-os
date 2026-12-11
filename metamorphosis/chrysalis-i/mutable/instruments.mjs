@@ -9,7 +9,7 @@
 import { lookupRegistry, inputGateway } from '@metamorphosis/chrysalis-i1/application';
 import { mountAnnotationMinimap } from '@metamorphosis/chrysalis-i1/instruments/minimap';
 import { resolveAuthoringEntity } from './semantic-authoring.mjs';
-import { action, el, input, mountKnowledgeAvailability, report } from './ui.mjs';
+import { action, el, input, mountKnowledgeAvailability, observeKnowledgeCommits, report } from './ui.mjs';
 export { mountLER } from './ler.mjs';
 /** Keep a captured occurrence and revision while the query receives input. One native
  * multi-segment Property makes collective linking reversible in one Undo.
@@ -203,17 +203,9 @@ export function mountScry(panel, view, knowledge, signal, dismiss) {
     if (!e.isComposing && keys.route({ gesture: e.key }, source) === 'consume') e.preventDefault();
   };
   /* <site id="scry.observe-record" consumes="concept:ObserveKnowledgeCommit" contributes="assertion:KnowledgeObserverEligibility"/> */
-  const stop = knowledge.observe(() => {
+  observeKnowledgeCommits(knowledge, () => {
     if (query.value.startsWith('@')) search();
   }, signal);
-  signal.addEventListener(
-    'abort',
-    () => {
-      stop();
-      // Preview reservations belong to the publishing occurrence and expire with its scope.
-    },
-    { once: true },
-  );
   preview();
   search();
   return { query, chooseCandidate };

@@ -8,6 +8,11 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import * as desktop from '@metamorphosis/chrysalis-i1/desktop';
 
+/** Build a checked fixture offer through the same admission path as an extension. */
+function offer(key, open) {
+  return desktop.defineServiceCapability(key, value => value !== undefined).provide(open);
+}
+
 function deferred() {
   let resolve;
   let reject;
@@ -38,13 +43,13 @@ test('Service.IndependentLifecycleAxes', async () => {
   host.register({ key: 'background', title: 'Background', presentation: 'headless',
     resident: { activation: 'explicit', provides: ['count'] }, singleton: false, start() {
       startupCount++;
-      return { services: new Map([['count', () => startupCount]]) };
+      return { services: new Map([offer('count', () => startupCount)]) };
     },
   });
   host.register({ key: 'display', title: 'Display', presentation: 'optional',
     resident: { provides: ['display'] }, start(ctx) {
       ctx.window();
-      return { services: new Map([['display', () => true]]) };
+      return { services: new Map([offer('display', () => true)]) };
     },
   });
   assert.equal(windows.length, 0);
@@ -83,18 +88,18 @@ test('Service.ReadinessBeforeAcquisition', async () => {
       ctx.own(() => release.push('first'));
       started.resolve();
       await admission.promise;
-      return { services: new Map([['delayed', () => true]]) };
+      return { services: new Map([offer('delayed', () => true)]) };
     },
   });
   host.register({ key: 'peer', title: 'Peer', resident: { provides: ['peer'] }, start() {
     peerStarted.resolve();
-    return { services: new Map([['peer', () => true]]) };
+    return { services: new Map([offer('peer', () => true)]) };
   } });
   host.register({ key: 'dependent', title: 'Dependent', resident: { provides: ['child'], requires: ['peer'] },
     start(ctx) {
       assert.equal(ctx.service('peer'), true);
       dependentStarted.resolve();
-      return { services: new Map([['child', () => true]]) };
+      return { services: new Map([offer('child', () => true)]) };
     },
   });
   assert.equal(host.serviceStatus('delayed'), 'registered');
@@ -133,7 +138,7 @@ test('Service.OptionalDependencyAbsence', async () => {
   const host = desktop.createApplicationHost();
   const consumer = await registerConsumer(host)();
   host.register({ key: 'source', title: 'Source', resident: { provides: ['source'] },
-    start: () => ({ services: new Map([['source', () => 'available']]) }),
+    start: () => ({ services: new Map([offer('source', () => 'available')]) }),
   });
   host.register({ key: 'dependent', title: 'Dependent',
     resident: { provides: ['result'], requires: ['source'], optional: ['hint'] },
@@ -141,14 +146,14 @@ test('Service.OptionalDependencyAbsence', async () => {
       const source = ctx.service('source');
       const hint = ctx.service('hint');
       assert.equal(hint, undefined);
-      return { services: new Map([['result', () => ({ source, hint })]]) };
+      return { services: new Map([offer('result', () => ({ source, hint }))]) };
     },
   });
   await host.startServices();
   assert.deepEqual(host.discover().find(row => row.key === 'dependent').resident.optional, ['hint']);
   assert.equal(host.serviceStatus('hint'), 'unregistered');
   assert.equal(host.serviceStatus('result'), 'ready');
-  assert.deepEqual(consumer.service('result'), { source: 'available', hint: undefined });
+  assert.deepEqual({ ...consumer.service('result') }, { source: 'available', hint: undefined });
   await host.shutdown();
 });
 
@@ -217,7 +222,7 @@ test('Service.AcquisitionGrantWithdrawal', async () => {
         },
         observe() {},
       }), { authorize: grant => permissions.get(grant) }),
-      ['side', () => 'separate'],
+      offer('side', () => 'separate'),
     ]) }),
   });
   await host.startServices();
@@ -249,10 +254,7 @@ test('Service.RequiredDependencyRetirement', async () => {
     key, title: key, resident: { provides: [capability], requires },
     start(ctx) {
       const captured = requires?.length ? ctx.service(requires[0])() : value;
-      return { services: new Map([[capability, scope => () => {
-        scope.signal.throwIfAborted();
-        return captured;
-      }]]) };
+      return { services: new Map([offer(capability, () => () => captured)]) };
     },
   });
   const removeUpstream = host.register(provision('upstream', 'upstream', 'first'));
@@ -266,7 +268,7 @@ test('Service.RequiredDependencyRetirement', async () => {
   const side = consumer.service('side');
   assert.equal(old(), 'first');
   await removeUpstream();
-  assert.throws(old, reason => reason === 'withdraw');
+  assert.throws(old, { name: 'AbortError' });
   assert.equal(consumer.service('derived'), undefined);
   assert.equal(host.running('dependent'), true);
   assert.equal(host.serviceStatus('middle'), 'blocked');
@@ -276,13 +278,13 @@ test('Service.RequiredDependencyRetirement', async () => {
   await host.startServices();
   assert.equal(consumer.service('upstream')(), 'second');
   assert.equal(consumer.service('derived'), undefined);
-  assert.throws(old, reason => reason === 'withdraw');
+  assert.throws(old, { name: 'AbortError' });
   await assert.rejects(host.launchBackground('dependent'), /blocked/);
   await host.close(downstream);
   await host.close(middle);
   await host.startServices();
   assert.equal(consumer.service('derived')(), 'second');
-  assert.throws(old, reason => reason === 'withdraw');
+  assert.throws(old, { name: 'AbortError' });
   await host.shutdown();
 });
 
@@ -292,7 +294,7 @@ test('a starter with a retired required generation cannot publish a late capabil
   const host = desktop.createApplicationHost({ report: reason => diagnostics.push(reason.message) });
   const consumer = await registerConsumer(host)();
   const withdraw = host.register({ key: 'upstream', title: 'Upstream', resident: { provides: ['upstream'] },
-    start: () => ({ services: new Map([['upstream', () => true]]) }),
+    start: () => ({ services: new Map([offer('upstream', () => true)]) }),
   });
   const started = deferred();
   const finish = deferred();
@@ -303,7 +305,7 @@ test('a starter with a retired required generation cannot publish a late capabil
       ctx.own(() => releases.push('startup-owned'));
       started.resolve();
       await finish.promise;
-      return { services: new Map([['dependent', () => true]]), dispose: () => releases.push('returned-instance') };
+      return { services: new Map([offer('dependent', () => true)]), dispose: () => releases.push('returned-instance') };
     },
   });
   const boot = host.startServices();
@@ -431,10 +433,7 @@ test('withdrawing a composed required grant blocks dependent exports while the p
   host.register({ key: 'admitted-dependent', title: 'Dependent',
     resident: { provides: ['summary'], requires: [reading.key] }, start(ctx) {
       const value = reading.read(ctx).read();
-      return { services: new Map([['summary', scope => () => {
-        scope.signal.throwIfAborted();
-        return value;
-      }]]) };
+      return { services: new Map([offer('summary', () => () => value)]) };
     },
   });
   await host.startServices();
@@ -463,19 +462,19 @@ test('a grant-backed requirement must be acquired before its dependant publishes
   });
   const withdraw = host.register({ key: 'unprepared', title: 'Unprepared',
     resident: { provides: ['uses-grant'], requires: [reading.key] }, start(ctx) {
-      return { services: new Map([['uses-grant', () => () => reading.read(ctx).read()]]) };
+      return { services: new Map([offer('uses-grant', () => () => reading.read(ctx).read())]) };
     },
   });
   await host.startServices();
   const consumer = await registerConsumer(host)();
   assert.equal(host.serviceStatus(reading.key), 'ready');
   assert.equal(consumer.service('uses-grant'), undefined);
-  assert.deepEqual(reports, ['Acquire required Service grant during startup: ' + reading.key]);
+  assert.deepEqual(reports, ['Acquire required Service during startup: ' + reading.key]);
   await withdraw();
   host.register({ key: 'prepared', title: 'Prepared',
     resident: { provides: ['uses-grant'], requires: [reading.key] }, start(ctx) {
       const port = reading.read(ctx);
-      return { services: new Map([['uses-grant', () => () => port.read()]]) };
+      return { services: new Map([offer('uses-grant', () => () => port.read())]) };
     },
   });
   await host.startServices();
@@ -496,13 +495,13 @@ test('a failed required port opening does not enrol a grant', async () => {
   host.register({ key: 'dependent', title: 'Dependent',
     resident: { provides: ['result'], requires: [reading.key] }, start(ctx) {
       assert.throws(() => reading.read(ctx), /Port open refused/);
-      return { services: new Map([['result', () => 'unsafe']]) };
+      return { services: new Map([offer('result', () => 'unsafe')]) };
     },
   });
   await host.startServices();
   const consumer = await registerConsumer(host)();
   assert.equal(host.serviceStatus(reading.key), 'ready');
   assert.equal(consumer.service('result'), undefined);
-  assert.deepEqual(reports, ['Acquire required Service grant during startup: ' + reading.key]);
+  assert.deepEqual(reports, ['Acquire required Service during startup: ' + reading.key]);
   await host.shutdown();
 });

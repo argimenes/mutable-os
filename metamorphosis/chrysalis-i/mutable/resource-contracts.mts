@@ -211,6 +211,8 @@ export interface ResourceService {
     client: ResourceClient,
     key: string,
     chooseAsset: (locator: string) => Promise<string>,
+    /** Optional negotiation scope to recheck before initiating replacement. */
+    lifetime?: AbortSignal,
   ): Promise<void>;
   /** Verify a root and read incoming generations. */ prepare(
     choice: string,

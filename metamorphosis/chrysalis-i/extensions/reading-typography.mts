@@ -28,6 +28,8 @@ export interface TypographyDefaults {
   workspace?: string;
   /** Default chosen by the publishing Application. */
   application?: string;
+  /** Optional lifetime of a checked participant preference port. */
+  lifetime?: AbortSignal;
   /** Read current participant defaults on mount and after an observed change. */
   readPreferences?: () => ReadingPreferences;
   /** Observe changes until the mounted occurrence invokes the returned withdrawal. */
@@ -97,11 +99,12 @@ export function mountReadingTypography(
     }
     invalidate();
   }
+  const preferenceLifetime = defaults.lifetime;
   /** Read contextual fallbacks and refresh this occurrence without changing its
    * explicit preferences or authored CSS. Unknown personal packages are skipped. */
   /* <site id="edition.refresh-profile-typography" contributes="assertion:ProfilePresentationIsolation"/> */
   function refreshReadingDefaults(theme = explicitTheme, magnification = explicitScale) {
-    const personal = defaults.readPreferences?.() ?? {};
+    const personal = (preferenceLifetime?.aborted ? undefined : defaults.readPreferences?.()) ?? {};
     const availablePersonal = personal.theme && themes.find(personal.theme) ? personal.theme : undefined;
     const fallback = defaults.application ?? defaults.workspace ?? defaults.cabinet ?? availablePersonal;
     installEffectiveTypography(theme ?? fallback, magnification ?? personal.scale ?? 1);
@@ -127,7 +130,7 @@ export function mountReadingTypography(
     close() {
       if (!live) return;
       live = false;
-      stop?.();
+      if (!preferenceLifetime?.aborted) stop?.();
       release?.();
       releaseScale?.();
       if (scale !== 1 || root.style.getPropertyValue('--mutable-reading-scale') !== originalScale)

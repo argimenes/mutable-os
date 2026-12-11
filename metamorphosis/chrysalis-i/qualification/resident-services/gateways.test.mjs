@@ -80,17 +80,18 @@ test('equal read requests share one backend call and cancel independently', asyn
   assert.equal(graph.pending.length, 1);
   assert.equal(graph.tickets, 1);
   await left.close();
-  await assert.rejects(cancelled, reason => reason === 'close');
+  await assert.rejects(cancelled, { name: 'AbortError' });
   assert.equal(graph.pending[0].signal.aborted, false);
   graph.pending[0].finish('shared');
-  assert.deepEqual((await remaining).get('one'), { id: 'one', name: 'shared' });
+  assert.deepEqual({ ...(await remaining).get('one') }, { id: 'one', name: 'shared' });
 
   const first = readerTwo.resolve(['one']);
   const second = readerTwo.resolve(['one']);
   await nextTurn();
   graph.pending[1].finish('new');
   const [a, b] = await Promise.all([first, second]);
-  a.get('one').name = 'local mutation';
+  assert.notEqual(a.get('one'), b.get('one'));
+  assert.throws(() => { a.get('one').name = 'local mutation'; }, TypeError);
   assert.equal(b.get('one').name, 'new');
   assert.equal(graph.tickets, 1);
 
@@ -102,7 +103,7 @@ test('equal read requests share one backend call and cancel independently', asyn
   assert.equal(graph.pending[2].signal.aborted, true);
   graph.pending[2].finish('ignored');
   await graph.withdraw();
-  await assert.rejects(readerTwo.resolve(['two']), reason => reason === 'withdraw');
+  assert.throws(() => readerTwo.resolve(['two']), { name: 'AbortError' });
   assert.equal(right.service(graphRead), undefined);
   await host.shutdown();
 });
@@ -135,7 +136,7 @@ test('overlapping qualified Entity requests share eligible identities in bounded
   const batch = graph.pending[3];
   assert.deepEqual(batch.body.ids, [ids[99], ids[100], ids[102]]);
   await first.close();
-  await assert.rejects(retiring, reason => reason === 'close');
+  await assert.rejects(retiring, { name: 'AbortError' });
   assert.equal(batch.signal.aborted, false);
   batch.finish('shared');
   assert.deepEqual((await surviving).map(hit => hit.record.id), [ids[100], ids[102]]);
@@ -260,12 +261,16 @@ test('native Document leases share authored work without Graph or Identity and k
     },
   };
   const diagnostics = [];
-  const host = createApplicationHost({ report: error => diagnostics.push(error.message) });
   const resources = createResourceService(transport, mediaServices());
+  const documents = createDocumentGateway(resources.participants);
+  const host = createApplicationHost({
+    authorityManagedServices: [documents.authorityAdapter],
+    report: error => diagnostics.push(error.message),
+  });
   resources.bindHost(host.authenticate);
   const cabinet = await resources.prepare('fixture', 'open');
   resources.use(cabinet);
-  const withdraw = host.register(createDocumentGateway(resources.participants));
+  const withdraw = host.register(documents);
   const removeFailedGraph = host.register({
     key: 'unavailable/graph@1',
     title: 'Unavailable Knowledge',
@@ -303,7 +308,7 @@ test('native Document leases share authored work without Graph or Identity and k
   const pending = second.service(graphRead).resolve(['one']);
   await nextTurn();
   await graph.withdraw();
-  await assert.rejects(pending, reason => reason === 'withdraw');
+  await assert.rejects(pending, { name: 'AbortError' });
   graph.pending[0].finish('obsolete');
   assert.equal(left.wouldDiscard(a, new Set([first.id])), false);
   assert.equal(left.wouldDiscard(a, new Set([first.id, second.id])), true);
