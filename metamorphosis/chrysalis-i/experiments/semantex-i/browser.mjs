@@ -157,8 +157,27 @@ try {
   assert.equal(await experimental.getByLabel('Filter entities').inputValue(), '');
   await florenceHeading(legacy).waitFor();
 
+  await experimental.getByLabel('Same-entity Resonance').check();
   await experimental.getByRole('button', { name: 'Close ' + title }).click();
   await legacy.getByRole('button', { name: 'Close LER' }).click();
+  const inkPoint = await flint.locator('.folio:not([hidden]) .flow').filter({ hasText: 'From Florence' }).first()
+    .evaluate(flow => {
+      const text = document.createTreeWalker(flow, NodeFilter.SHOW_TEXT);
+      for (let node = text.nextNode(); node; node = text.nextNode()) {
+        const start = node.data.indexOf('Florence');
+        if (start < 0) continue;
+        const range = document.createRange();
+        range.setStart(node, start);
+        range.setEnd(node, start + 1);
+        const box = range.getBoundingClientRect();
+        return { x: box.left + box.width / 2, y: box.top + box.height / 2 };
+      }
+    });
+  assert.ok(inkPoint);
+  await page.mouse.move(inkPoint.x, inkPoint.y);
+  await page.waitForFunction(() => document.querySelectorAll(
+    '.folio:not([hidden]) g.ink-emphasised[data-renderer="mutable/entity-reference@1"]',
+  ).length >= 2);
   addOfflineFailure = true;
   await launch(page, title);
   await experimental.getByText(/Cabinet Knowledge unavailable|Knowledge unavailable in the witness/).first().waitFor();
@@ -178,7 +197,7 @@ try {
     chrome: browser.version(), coldMountMilliseconds: { legacy: legacyMs, semantex: experimentalMs },
     mountedAlongsideLegacy: true, independentFilter: true, lateResponseAfterPeerClose: true,
     focusSurvivedReorder: true, offlineNavigation: true, sourceAndDirtyStatePreserved: true,
-    foreignIdentityDistinct: true, retiredDiagnostic: true, summaryUsedRealEdition: true, graphTicketRequests: { acquisitions, releases },
+    foreignIdentityDistinct: true, inkResonanceAfterFinalLER: true, retiredDiagnostic: true, summaryUsedRealEdition: true, graphTicketRequests: { acquisitions, releases },
   }, null, 2));
   await page.close();
 } finally {
