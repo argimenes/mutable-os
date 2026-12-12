@@ -477,8 +477,11 @@ try {
     const block = styled.blocks.find(row => row.id === segment.block);
     assert.equal(Array.from(block.data.text).slice(segment.anchor.start, segment.anchor.end).join(''), 'Florence witness');
     assert.equal(page.requests.slice(styledStart).filter(request => request.op.startsWith('knowledge-')).length, 0);
-    await panel('Flint').getByRole('button', { name: 'Close tab', exact: true }).click();
+    // The completed review has its own Window disposition. Close it
+    // explicitly before opening the next capture, independently of Flint.
+    await styleReview.getByRole('button', { name: 'Close Research Agent', exact: true }).press('Enter');
     await styleReview.waitFor({ state: 'detached' });
+    await panel('Flint').getByRole('button', { name: 'Close tab', exact: true }).click();
     await file('Agent witness.ink').click();
     await flow().waitFor();
     assert.deepEqual(JSON.parse(await fs.readFile(agentFile, 'utf8')), styled);
