@@ -218,9 +218,9 @@
   <file path="chrysalis-i/mutable/providers/instruments.mts" baselineBlob="567fec409711962510e29b738a8683e5b4d999c7" realisationBlob="a795c4dfd8da06374f8977e222abdb8452e951bf" executableSourceSha256="2750aae4332d0f9854b041f81eab6cd3ec84e9145c1d47561fd60ce2df8f908c">
     <locator ref="anchor:cardex.receive-entity-inspection" annotationLine="169" followingLine="170" />
   </file>
-  <file path="chrysalis-i/mutable/providers/research-agent.mts" realisationBlob="fdbaedf8a838789f8abbc4ad0d7aa5bad9e189bb" executableSourceSha256="f88f0302f53d5aadf104bea8fad0c3c49774e8098bf51860a4b16b7e65692316">
-    <locator ref="anchor:agents.preview-detached-proposal" annotationLine="94" followingLine="95" />
-    <locator ref="anchor:agents.accept-captured-entity-proposal" annotationLine="116" followingLine="117" />
+  <file path="chrysalis-i/mutable/providers/research-review-controller.mts" realisationBlob="482c1311a1fd320664290c8e51ddd9e3d717a66c" executableSourceSha256="2edb2551a03baca40c0137a3e7d608db9f71d4472e9e77986c5b94684301fab8">
+    <locator ref="anchor:agents.preview-detached-proposal" annotationLine="88" followingLine="89" />
+    <locator ref="anchor:agents.accept-captured-entity-proposal" annotationLine="110" followingLine="111" />
   </file>
   <file path="chrysalis-i/mutable/reference-interpretation-ui.mjs" realisationBlob="dcbdda9429f133607397c04b5796e7602afa4d97" executableSourceSha256="fcf70c60a74e6882341eb77562bc2ccde46e6615a0ebb827da519f6c6bcde61d">
     <locator ref="anchor:ler.propose-reference-interpretation" annotationLine="87" followingLine="88" />

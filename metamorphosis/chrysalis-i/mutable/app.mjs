@@ -33,8 +33,9 @@ function requireKnowledge(context, role, source) {
  * An independent entry may supply additional registrations at composition;
  * their task, review and native roles still pass the individual authorities.
  * @param {readonly import('./providers/agent-proposal-schemas.mts').AgentProposalExtension[]} additionalAgents
+ * @param {import('./research-presentation-contract.mts').ResearchPresenter} [researchPresenter] Registered view for the same review authority.
  */
-export async function startBundledDesktop(additionalAgents = []) {
+export async function startBundledDesktop(additionalAgents = [], researchPresenter) {
   const transport = await connectDesktop();
   const resources = createResourceService(transport, mediaServices());
   const environment = createRenderingEnvironments();
@@ -112,6 +113,7 @@ export async function startBundledDesktop(additionalAgents = []) {
             if (!reviewer) return;
             return { name: reviewer.declaredActor()?.name, signal: reviewer.participationSignal() };
           },
+          researchPresenter,
         ),
         createCardexDefinition(context => requireKnowledge(context, graphWrite)),
       ];

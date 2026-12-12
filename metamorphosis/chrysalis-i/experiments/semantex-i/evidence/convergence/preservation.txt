@@ -1,0 +1,3 @@
+shipping — 4 source files fingerprinted before and after. SHA-256 fingerprints and file presence matched.
+legacy — 4 source files fingerprinted before and after. SHA-256 fingerprints and file presence matched.
+generated — 4 source files fingerprinted before and after. SHA-256 fingerprints and file presence matched.

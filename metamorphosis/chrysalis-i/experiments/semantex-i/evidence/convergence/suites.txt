@@ -1,0 +1,24 @@
+Executable ca61fd165899f1d2b6c2139668d9e0f8a1bb38a6
+
+Chrysalis TypeScript and isolated TSX passed.
+
+primitive
+tests 6
+pass 6
+fail 0
+cancelled 0
+skipped 0
+
+chrysalis
+tests 411
+pass 411
+fail 0
+cancelled 0
+skipped 0
+
+sqlite
+tests 147
+pass 147
+fail 0
+cancelled 0
+skipped 0

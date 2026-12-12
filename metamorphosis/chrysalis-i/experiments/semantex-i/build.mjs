@@ -14,13 +14,17 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const experiment = fileURLToPath(new URL('./', import.meta.url));
-const output = path.join(root, 'dist/mutable');
+const [target, destination] = process.argv.slice(2);
+if (target && (target !== '--convergence-asset' || !destination)) throw Error('Supply a path for the convergence asset');
+const file = destination ? path.resolve(destination) : path.join(root, 'dist/mutable/app.js');
+const output = path.dirname(file);
 await mkdir(output, { recursive: true });
 const bundle = await build({
   absWorkingDir: root,
-  entryPoints: [path.join(experiment, 'lab-app.mjs')],
+  entryPoints: [target ? path.join(root, 'qualification/agent-proposals/convergence-bootstrap.mjs')
+    : path.join(experiment, 'lab-app.mjs')],
   bundle: true, platform: 'browser', format: 'esm', conditions: ['browser'],
-  outfile: path.join(output, 'app.js'),
+  outfile: file,
   metafile: true,
   plugins: [{
     name: 'semantex-solid',
@@ -37,10 +41,11 @@ const bundle = await build({
     },
   }],
 });
-for (const file of ['index.html', 'style.css']) await copyFile(path.join(root, 'mutable', file), path.join(output, file));
-for (const icon of ['flint', 'cardex', 'browse', 'search'])
-  await copyFile(path.join(root, '../../src/assets/desktop-icons', icon + '.png'), path.join(output, icon + '.png'));
-const file = path.join(output, 'app.js');
+if (!target) {
+  for (const name of ['index.html', 'style.css']) await copyFile(path.join(root, 'mutable', name), path.join(output, name));
+  for (const icon of ['flint', 'cardex', 'browse', 'search'])
+    await copyFile(path.join(root, '../../src/assets/desktop-icons', icon + '.png'), path.join(output, icon + '.png'));
+}
 const { inputs } = Object.values(bundle.metafile.outputs)[0];
 const bytesFor = predicate => Object.entries(inputs)
   .filter(([filename]) => predicate(filename))
