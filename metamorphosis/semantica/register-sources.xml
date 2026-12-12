@@ -12,6 +12,7 @@
   <adopt path="revisions/emergence-iii-b.xml" />
   <adopt path="revisions/emergence-iii-c.xml" />
   <adopt path="revisions/emergence-iii-d1.xml" />
+  <adopt path="revisions/emergence-iii-d2.xml" />
   <siteScope path="metamorphosis/chrysalis-i" />
   <siteScope path="src/knowledge-sqlite" />
 </registerSources>

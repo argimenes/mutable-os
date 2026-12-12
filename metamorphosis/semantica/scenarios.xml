@@ -858,4 +858,24 @@
     <when>Produce and inspect valid proposals; try unknown schema, substituted target or source, expired participation, unknown task choice and repeated approval. Admit a valid current proposal through the actual authoring authority, Undo, Redo, Save and reopen.</when>
     <ensures>Only the intended eligible proposal can author once; actual native value, extent and history survive the normal round trip. Refusals change no canonical state. Adding the second schema does not require generic Gateway or SDK type branches. Report unavailable schema or durable provenance as unqualified rather than simulating success.</ensures>
   </scenario>
+  <scenario id="Agent.ExtensionThirdEffect" exercises="assertion:AgentExtensionRegistrationContinuity assertion:AgentSchemaAdmissionIntegrity assertion:AgentProposalFaithfulAdmission" boundary="authority" origin="revisions/emergence-iii-d2.xml#Agent.ExtensionThirdEffect">
+    <given>The real registered Entity and italic proposal effects, the existing native bold Property and an independently registered third provider and proposal adapter.</given>
+    <when>Register the third extension without modifying generic Gateway, reviewer, common capture interface or dispatcher; propose, review, approve, Undo, Redo, Save and reopen a real Ink passage.</when>
+    <ensures>Only the intended native Property type, value and scalar extent are installed once. New integration is extension-owned and existing effects remain usable. Before approval the authored state is unchanged; no unrelated Graph I/O is introduced for style.</ensures>
+  </scenario>
+  <scenario id="Agent.RegistrationSubstitutionAndRetirement" exercises="assertion:AgentExtensionRegistrationContinuity assertion:AgentRegisteredApprovalAuthority assertion:AgentExecutionAndReviewSeparation" boundary="identity" origin="revisions/emergence-iii-d2.xml#Agent.RegistrationSubstitutionAndRetirement">
+    <given>An admitted provider and schema/version, its exact reviewed detached proposal, an independent peer, and another registered or successor adapter.</given>
+    <when>Attempt mismatched provider/schema, forged result or target, substituted review/authoring adapter and retired review or approval; exercise supported replacement or fresh remount with the same stable identity.</when>
+    <ensures>No old intent gains successor authority or changes its interpretation. Refused attempts leave canonical state unchanged. Independently eligible peers and the resident Gateway survive. A valid fresh operation requires separately admitted and reviewed intent.</ensures>
+  </scenario>
+  <scenario id="Agent.NoImplicitAcquisition" exercises="assertion:AgentRegisteredApprovalAuthority assertion:AgentCapabilityConfinement assertion:GatewayParticipationAuthority" boundary="authority" origin="revisions/emergence-iii-d2.xml#Agent.NoImplicitAcquisition">
+    <given>A registered provider and schema, an independently eligible requester and an unrelated requester without the agent grant; separately construct a Gateway without an explicit admission policy.</given>
+    <when>Attempt direct invocation, acquire a forbidden role, supply a favourable registration or notification, and request unapproved data; run an eligible control.</when>
+    <ensures>Missing policy refuses construction or access. Registration and notification confer no authority. Denied work obtains no task data, provider dispatch or native mutation; the eligible control remains available.</ensures>
+  </scenario>
+  <scenario id="Agent.ApprovalAtNativeBoundary" exercises="assertion:AgentRegisteredApprovalAuthority assertion:AgentProposalFaithfulAdmission assertion:AgentProposalCanonicalIndependence" boundary="coherence" origin="revisions/emergence-iii-d2.xml#Agent.ApprovalAtNativeBoundary">
+    <given>Real current proposals for distinct registered effects, controlled preparation, exact source evidence, a current reviewer and a separate eligible peer.</given>
+    <when>Retire source, grant or applicable participation separately before native installation; reselect the earlier Profile; attempt duplicate approval and a substituted value or extent. In a control admit one effect and retire ordinary presentation after commitment.</when>
+    <ensures>No ineligible native installation or extra revision/history/dirty state occurs. The one eligible effect survives retirement and normal manual Save and reopen with exact type, value and extent. Original proposal and approval attribution remain distinct within the qualified scope; no false durable provenance is asserted.</ensures>
+  </scenario>
 </scenarios>

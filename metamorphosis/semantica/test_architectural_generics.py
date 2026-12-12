@@ -44,8 +44,8 @@ class ArchitecturalGenerics(unittest.TestCase):
     def test_current_proposal_resolves_against_canonical_entries(self):
         experiment = validate(self.document, Inventory.from_registers(ROOT))
         self.assertEqual(len(experiment.patterns), 3)
-        self.assertEqual(len(experiment.specialisations), 15)
-        self.assertEqual(len(experiment.compositions), 5)
+        self.assertEqual(len(experiment.specialisations), 17)
+        self.assertEqual(len(experiment.compositions), 6)
         self.assertIn('MentionProjectionIndependentDemand', experiment.specialisations)
         self.assertIn('GraphReadAcrossActivationAndMutation', experiment.compositions)
         self.assertIn('DocumentNegotiationVersusNativeAuthority', experiment.compositions)
@@ -53,6 +53,7 @@ class ArchitecturalGenerics(unittest.TestCase):
         self.assertIn('AttributedMutationEligibility', experiment.specialisations)
         self.assertIn('AttributedMutationGeneration', experiment.specialisations)
         self.assertIn('AgentTaskToIndependentReview', experiment.compositions)
+        self.assertIn('RegisteredProposalToNativeApproval', experiment.compositions)
 
     def test_substitution_remains_experimental_even_with_canonical_witnesses(self):
         experiment = validate(self.document, self.inventory)

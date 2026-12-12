@@ -232,6 +232,28 @@
     <realises obligation="NoGenerationResurrection" assertion="assertion:AgentTaskLifetimeIndependence"/>
     <witness template="ReplaceDuringPendingWork" scenario="scenario:Agent.CancelBeforeDelivery" extent="candidate; add explicit same-provider superseding execution control"/>
   </specialisation>
+  <specialisation id="RegisteredAgentApprovalEligibility" pattern="ConjunctiveEligibility" status="proposed">
+    <bind role="Subject" concept="concept:AgentProposalAdmission" aspect="one explicitly admitted approval attempt"/>
+    <bind role="GoverningCondition" concept="concept:AgentAnnotationProposal" aspect="exact reviewed provider, schema, source and intent"/>
+    <bind role="GoverningCondition" concept="concept:ApplicationGrant" aspect="approver's applicable grant and independent review eligibility"/>
+    <bind role="GoverningCondition" concept="concept:ParticipationSession" aspect="applicable current approving interval"/>
+    <bind role="GoverningCondition" concept="concept:DocumentSessionAuthority" aspect="exact source and native writer admission"/>
+    <bind role="GoverningCondition" concept="concept:ContinuousCabinetActivation" aspect="where the intended effect requires qualified Knowledge"/>
+    <bind role="ExecutingAuthority" concept="concept:DocumentSemanticAuthoring" aspect="native mutation admission with independent domain policy"/>
+    <realises obligation="PhaseEligibility" assertion="assertion:AgentRegisteredApprovalAuthority"/>
+    <realises obligation="RetiredEligibility" assertion="assertion:AgentExecutionAndReviewSeparation"/>
+    <witness template="RetireOneCondition" scenario="scenario:Agent.ApprovalAtNativeBoundary" extent="actual native authoring and distinct retirement conditions"/>
+    <refinement>Task completion is not approval retirement; the proposal's detached evidence never grants continuing execution or mutation authority. Applicable conditions are explicitly selected per effect.</refinement>
+  </specialisation>
+  <specialisation id="RegisteredAgentApprovalGeneration" pattern="GenerationScopedAuthority" status="proposed">
+    <bind role="StableIdentity" concept="concept:AgentAnnotationProposal" aspect="identity of the reviewed detached proposal within its disposition contract"/>
+    <bind role="Generation" concept="concept:AgentProposalAdmission" aspect="exact independently eligible approval attempt including applicable registration and participation scope"/>
+    <bind role="Acquisition" concept="concept:AgentProposalAdmission" aspect="one explicitly admitted approval attempt"/>
+    <realises obligation="ExactGenerationAdmission" assertion="assertion:AgentExtensionRegistrationContinuity"/>
+    <realises obligation="NoGenerationResurrection" assertion="assertion:AgentRegisteredApprovalAuthority"/>
+    <witness template="ReplaceDuringPendingWork" scenario="scenario:Agent.RegistrationSubstitutionAndRetirement" extent="same stable identity, fresh eligible attempt and retired predecessor; qualify supported replacement only"/>
+  </specialisation>
+
   <composition id="RequiredServiceRetirementAcrossCommit" status="architect-proposed">
     <include specialisation="ServiceConjunctiveEligibility" alias="eligibility"/>
     <include specialisation="ServiceIndependentConsumers" alias="independence"/>
@@ -393,6 +415,40 @@
     <realises assertion="assertion:AgentExecutionAndReviewSeparation"/>
     <witness scenario="scenario:Agent.ExecutionVersusReviewLifetime" extent="actual task delivery and review lifetime distinctions"/>
     <witness scenario="scenario:Agent.RegisteredSchemaAndApproval" extent="independent approval; no inherited authority"/>
+  </composition>
+
+  <composition id="RegisteredProposalToNativeApproval" status="architect-proposed">
+    <include specialisation="RegisteredAgentApprovalEligibility" alias="eligibility"/>
+    <include specialisation="RegisteredAgentApprovalGeneration" alias="generation"/>
+    <requires concept="concept:AgentCapabilityAdmission"/>
+    <requires concept="concept:CommittedOutcomeIntegrity"/>
+    <requires assertion="assertion:AgentSchemaAdmissionIntegrity"/>
+    <requires assertion="assertion:AgentProposalFaithfulAdmission"/>
+    <join left="eligibility.Subject" right="generation.Acquisition" relation="same selected acquisition"/>
+    <applicability>A registered proposal passes from a separately scoped decoder to a review and an explicit native approval, with a current applicable authoring authority.</applicability>
+    <derived-obligation id="RegistrationIsNotAuthority" derivation="architect-authored composition rule">
+      <from specialisation="RegisteredAgentApprovalEligibility" obligation="PhaseEligibility"/>
+      <from concept="concept:AgentCapabilityAdmission"/>
+      <ensures>Registration associates explicit extension-owned contracts without granting an operation. Each borrower and executing authority independently admits the applicable role. The decoder and provider do not inherit the reviewer or writer's authority.</ensures>
+    </derived-obligation>
+    <derived-obligation id="ExactReviewedIntentAtNativeBoundary" derivation="architect-authored composition rule">
+      <from specialisation="RegisteredAgentApprovalEligibility" obligation="PhaseEligibility"/>
+      <from specialisation="RegisteredAgentApprovalGeneration" obligation="ExactGenerationAdmission"/>
+      <ensures>The native effect uses the exact admitted reviewed intent, applicable registered adapter and captured source under fresh approval; an extension cannot substitute type, value, extent or authority after review. No common captured-passage interface needs a new method for each semantic type.</ensures>
+    </derived-obligation>
+    <derived-obligation id="RetirementAndOutcomeSeparation" derivation="architect-authored composition rule">
+      <from specialisation="RegisteredAgentApprovalEligibility" obligation="RetiredEligibility"/>
+      <from specialisation="RegisteredAgentApprovalGeneration" obligation="NoGenerationResurrection"/>
+      <from concept="concept:CommittedOutcomeIntegrity"/>
+      <ensures>Retired attempts do not gain authority from a successor. Before commitment refuse ineligible work; after commitment preserve the established native effect and applicable original provenance. No duplicate live approval or implied durable recovery.</ensures>
+      <preserves aspect="independently eligible peers and established authored effects" condition="Their own authority and subsequent independently authorised disposition remain applicable."/>
+    </derived-obligation>
+    <realises assertion="assertion:AgentExtensionRegistrationContinuity"/>
+    <realises assertion="assertion:AgentRegisteredApprovalAuthority"/>
+    <witness scenario="scenario:Agent.ExtensionThirdEffect" extent="actual extension addition and native round trip"/>
+    <witness scenario="scenario:Agent.NoImplicitAcquisition" extent="explicit policy and direct refusal"/>
+    <witness scenario="scenario:Agent.RegistrationSubstitutionAndRetirement" extent="exact registration and intent boundaries"/>
+    <witness scenario="scenario:Agent.ApprovalAtNativeBoundary" extent="actual native approval and preservation"/>
   </composition>
 
   <experiment id="ArchitecturalGenericsUtility">

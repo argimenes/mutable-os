@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<revision id="EmergenceIIID2ExtensionOwnedProposalComposition" language="Semantica" version="0.3.1-experimental" baseline="380554c5b16ec117dfad8a8c6399b6aed2a9742a">
+  <assertion id="AgentExtensionRegistrationContinuity" concerns="concept:ExtensionFirstConstruction concept:EarnedGenerality concept:ApplicationSovereignty concept:SemanticCohesion" bearer="concept:AgentProvider concept:AgentsGateway concept:AgentCapabilityAdmission concept:AgentProposalAdmission concept:DocumentSemanticAuthoring" modality="requirement">
+    <scope>Registered agent proposal decoding, independent review and native semantic authoring adapters.</scope>
+    <when>An extension registers a proposal contract, its provider submits a result, or a reviewer prepares an authored effect.</when>
+    <ensures>Associate the exact registered proposal contract and its applicable decoding, review and authoring roles through explicit extension-owned registration. Preserve independent authority and lifetime of each role; metadata or decoding capability does not grant mutation authority.</ensures>
+    <ensures>New supported semantic types and independent providers enter through registration and existing authority contracts without adding type-specific methods to common captured-passage interfaces or type branches to the generic Gateway, review Application or dispatcher. Unsupported roles refuse or remain explicitly unavailable.</ensures>
+    <ensures>Bind the review to the admitted provider, schema/version, source evidence and applicable adapter identity. Refuse unknown, mismatched, substituted or retired registrations and targets; a successor cannot reinterpret an earlier proposal without a separately admitted and explicitly reviewed intent.</ensures>
+  </assertion>
+  <assertion id="AgentRegisteredApprovalAuthority" concerns="concept:ResourceOwnership concept:ApplicationSovereignty concept:CommittedOutcomeIntegrity concept:ContributionProvenance" bearer="concept:AgentsGateway concept:AgentCapabilityAdmission concept:AgentProposalAdmission concept:DocumentSessionAuthority" modality="requirement">
+    <scope>Explicit acquisition policy, task eligibility, independent review and authoritative approval through registered extensions.</scope>
+    <when>A participant acquires an agent operation, reviews a detached proposal, or explicitly approves a native semantic effect.</when>
+    <ensures>Require an explicit applicable acquisition policy; absence cannot confer authority. Admit only declared task-local operations under the exact grant, source and applicable resource lifetimes. Registration is not an authority grant.</ensures>
+    <ensures>Approval requires the reviewed original provider, schema, intent, source identity, extent and eligible participation where applicable. Revalidate these and independent resource authority at native installation, including after asynchronous preparation. No raw arbitrary authoring path bypasses the admitted contract.</ensures>
+    <ensures>Retired or repeated approval cannot install another effect in the qualified live review scope. Preserve unadmitted canonical state, independent peers and established authored outcomes. Distinguish authored from persisted state and originator from approving participant and committing authority; do not claim durable contribution provenance or cross-restart exactly-once semantics without independent evidence.</ensures>
+  </assertion>
+  <scenario id="Agent.ExtensionThirdEffect" exercises="assertion:AgentExtensionRegistrationContinuity assertion:AgentSchemaAdmissionIntegrity assertion:AgentProposalFaithfulAdmission" boundary="authority">
+    <given>The real registered Entity and italic proposal effects, the existing native bold Property and an independently registered third provider and proposal adapter.</given>
+    <when>Register the third extension without modifying generic Gateway, reviewer, common capture interface or dispatcher; propose, review, approve, Undo, Redo, Save and reopen a real Ink passage.</when>
+    <ensures>Only the intended native Property type, value and scalar extent are installed once. New integration is extension-owned and existing effects remain usable. Before approval the authored state is unchanged; no unrelated Graph I/O is introduced for style.</ensures>
+  </scenario>
+  <scenario id="Agent.RegistrationSubstitutionAndRetirement" exercises="assertion:AgentExtensionRegistrationContinuity assertion:AgentRegisteredApprovalAuthority assertion:AgentExecutionAndReviewSeparation" boundary="identity">
+    <given>An admitted provider and schema/version, its exact reviewed detached proposal, an independent peer, and another registered or successor adapter.</given>
+    <when>Attempt mismatched provider/schema, forged result or target, substituted review/authoring adapter and retired review or approval; exercise supported replacement or fresh remount with the same stable identity.</when>
+    <ensures>No old intent gains successor authority or changes its interpretation. Refused attempts leave canonical state unchanged. Independently eligible peers and the resident Gateway survive. A valid fresh operation requires separately admitted and reviewed intent.</ensures>
+  </scenario>
+  <scenario id="Agent.NoImplicitAcquisition" exercises="assertion:AgentRegisteredApprovalAuthority assertion:AgentCapabilityConfinement assertion:GatewayParticipationAuthority" boundary="authority">
+    <given>A registered provider and schema, an independently eligible requester and an unrelated requester without the agent grant; separately construct a Gateway without an explicit admission policy.</given>
+    <when>Attempt direct invocation, acquire a forbidden role, supply a favourable registration or notification, and request unapproved data; run an eligible control.</when>
+    <ensures>Missing policy refuses construction or access. Registration and notification confer no authority. Denied work obtains no task data, provider dispatch or native mutation; the eligible control remains available.</ensures>
+  </scenario>
+  <scenario id="Agent.ApprovalAtNativeBoundary" exercises="assertion:AgentRegisteredApprovalAuthority assertion:AgentProposalFaithfulAdmission assertion:AgentProposalCanonicalIndependence" boundary="coherence">
+    <given>Real current proposals for distinct registered effects, controlled preparation, exact source evidence, a current reviewer and a separate eligible peer.</given>
+    <when>Retire source, grant or applicable participation separately before native installation; reselect the earlier Profile; attempt duplicate approval and a substituted value or extent. In a control admit one effect and retire ordinary presentation after commitment.</when>
+    <ensures>No ineligible native installation or extra revision/history/dirty state occurs. The one eligible effect survives retirement and normal manual Save and reopen with exact type, value and extent. Original proposal and approval attribution remain distinct within the qualified scope; no false durable provenance is asserted.</ensures>
+  </scenario>
+</revision>
