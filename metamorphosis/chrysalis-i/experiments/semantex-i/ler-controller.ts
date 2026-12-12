@@ -219,6 +219,8 @@ export function createLERController(admission: LERAdmission): LERController {
         a.name().localeCompare(b.name()) || a.identity.localeCompare(b.identity);
     },
   });
+  // Mount-local delivery ordinal. It advances at synchronous publication,
+  // after edition or Graph eligibility has already been established.
   let sequence = 0;
   let placement: LERPlacement | undefined;
   function projectRow(row: EntityRow): PlacementRow<EntityRow, LERRank> {

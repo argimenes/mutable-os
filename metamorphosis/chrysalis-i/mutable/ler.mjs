@@ -54,7 +54,6 @@ export function mountLER(panel, view, knowledge, signal, options = {}) {
   const resonance = el('input');
   resonance.type = 'checkbox';
   resonance.checked = view.resonance;
-  view.observeResonance?.(enabled => { resonance.checked = enabled; }, signal);
   resonance.onchange = () => { view.resonance = resonance.checked; };
   const label = el('label', '', ' Same-entity Resonance');
   label.prepend(resonance);

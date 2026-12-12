@@ -20,9 +20,9 @@ export type PlacementEdit<Value, Rank> =
 
 export interface PlacementWork extends OrderedIndexWork {
   /** Cumulative input identities and retirement checks traversed by replace(). */ bulkRows: number;
-  /** Cumulative local edit records admitted, counted once each. */ localRows: number;
+  /** Cumulative local edit records submitted at the next ordinal, including refusals during key validation. */ localRows: number;
   /** Cumulative full-order rank comparisons including changed-key sorting. */ comparisons: number;
-  /** Cumulative row roots mounted and disposed, including owner retirement. */ mounts: number;
+  /** Cumulative row roots returned by the presenter, including roots retired during admission. */ mounts: number;
   /** Cumulative actual root disposals, including owner retirement. */ disposals: number;
   /** Cumulative insertions from outside the container. */ inserts: number;
   /** Cumulative actual attached row relocations inside the container. */ moves: number;
@@ -47,9 +47,12 @@ interface Entry<Value, Rank> {
   /** Last installed content for the mounted root. */ presented?: Value;
 }
 
-/** Admit ordered changes for one mount. The producer delivers synchronously
- * and sequentially. Duplicate/older revisions are ignored; a gap requires a
- * newer explicit replacement. A publication failure retires this mount. */
+/** Keep one mount's presentation at the last installed producer ordinal.
+ * LER assigns ordinals immediately before each synchronous call. A future
+ * delta throws before inspecting edits and leaves the installed ordinal
+ * intact. Its exact successor is still admissible. An explicit newer snapshot
+ * can also establish a later state. The owner stores no refused edits.
+ * A failure during publication retires the mount. */
 export function createOrderedPlacement<Value, Rank>(config: {
   /** Empty container whose children are solely owned by this placement. */ container: HTMLElement;
   /** Effective rank comparison. Exact key comparison breaks rank ties. */ compareRank(left: Rank, right: Rank): number;
@@ -203,15 +206,16 @@ export function createOrderedPlacement<Value, Rank>(config: {
     } finally { settling = false; }
   }
   return {
-    /** Admit one exact next collection delta. Local work visits only its keys. */
+    /** Install the next delta. Ignore older or duplicate ordinals, refuse a
+     * gap without staging edits, and examine only the submitted keys. */
     apply(next: number, edits: readonly PlacementEdit<Value, Rank>[]) {
       if (disposed || next <= sequence) return false;
       if (next !== sequence + 1) throw Error('Ordered placement sequence gap');
       if (work) work.localRows += edits.length;
       return publish(next, edits);
     },
-    /** Initialise or deliberately replace the whole projection. A newer
-     * snapshot supports explicit recovery after a missing delivery. */
+    /** Install an explicit complete projection. A newer snapshot supersedes
+     * the old ordinal even across a gap. Traversal is collection-sized. */
     replace(next: number, rows: Iterable<PlacementRow<Value, Rank>>) {
       if (disposed || next <= sequence) return false;
       const incoming = new Map<string, PlacementRow<Value, Rank>>();

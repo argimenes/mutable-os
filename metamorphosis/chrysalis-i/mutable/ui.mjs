@@ -37,15 +37,12 @@ export function input(label, value = '') {
 export function observeKnowledgeCommits(reader, receive, panel) {
   const lifetime = reader.lifetime;
   const stop = reader.observe(receive, panel);
-  // An admitted provider may synchronously retire the caller before
-  // returning a withdrawal. If its own borrow retired, it already withdrew.
-  function withdraw() {
-    if (lifetime?.aborted) return;
-    try { stop(); }
-    catch (error) { if (error?.name !== 'AbortError') throw error; }
-  }
-  if (panel.aborted) withdraw();
-  else panel.addEventListener('abort', withdraw, { once: true });
+  if (!panel.aborted)
+    panel.addEventListener('abort', () => {
+      if (lifetime?.aborted) return;
+      try { stop(); }
+      catch (error) { if (error?.name !== 'AbortError') throw error; }
+    }, { once: true });
 }
 /** Give each instrument a separate store diagnostic. Only explicit refresh
  * and initial presentation ask the pinned Knowledge acquisition for state. */

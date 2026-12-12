@@ -171,6 +171,76 @@ async function qualifyNativeFarMoves({ page, ler, cardex, group, flint, addition
   return { explicitNameSort, moves: results };
 }
 
+/** Observe actual Solid roots across an explicit filter and owner retirement.
+ * Row witnesses are weak, so inspection cannot keep a detached row alive.
+ * CDP samples the renderer as a whole after requesting garbage collection.
+ * These samples describe retained resources and exclude timing claims.
+ */
+async function startHiddenRootWitness(page, ler, group) {
+  const list = ler.locator('.group-list');
+  const heading = group.locator('button.group-title');
+  if (await heading.getAttribute('aria-expanded') !== 'true') await heading.press('Enter');
+  await group.locator('.mention').first().waitFor();
+  const trace = await page.context().newCDPSession(page);
+  await trace.send('Performance.enable');
+  const state = await list.evaluate(element => {
+    // Prior gesture oracles deliberately held actual strong DOM references.
+    // They would invalidate a retirement observation in this independent phase.
+    delete window.beforeMembership;
+    delete window.nodesBeforeTyping;
+    delete window.farPlacement;
+    window.retainedPlacementNodes = [...element.children].map(node => new WeakRef(node));
+    return { requests: calls.length, rows: element.childElementCount };
+  });
+
+  async function sampleRenderer() {
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    await trace.send('HeapProfiler.collectGarbage');
+    const { documents, nodes, jsEventListeners } = await trace.send('Memory.getDOMCounters');
+    const { metrics } = await trace.send('Performance.getMetrics');
+    const workingHeapBytes = metrics.find(metric => metric.name === 'JSHeapUsedSize').value;
+    const logical = await page.evaluate(() => {
+      const { placement, membership, excerpts, knowledge } = window.semantexQualification;
+      return { ...placement, membership, excerpts, knowledge, fileCalls: calls.length,
+        reachableRoots: retainedPlacementNodes.filter(reference => reference.deref()).length };
+    });
+    return { workingHeapBytes, documents, nodes, jsEventListeners, logical };
+  }
+
+  const visible = await sampleRenderer();
+  assert.equal(visible.logical.reachableRoots, state.rows);
+  assert.ok(visible.logical.excerpts > 0);
+  const filter = ler.getByLabel('Filter entities');
+  await filter.fill('exclude every witnessed label');
+  assert.equal(await list.locator('.mention-group').count(), 0);
+  const hidden = await sampleRenderer();
+  assert.equal(hidden.logical.reachableRoots, state.rows);
+  assert.equal(hidden.logical.excerpts, 0);
+  assert.equal(hidden.logical.membership, visible.logical.membership);
+  assert.equal(hidden.logical.knowledge, visible.logical.knowledge);
+  assert.equal(hidden.logical.mounts, visible.logical.mounts);
+  assert.equal(hidden.logical.disposals, visible.logical.disposals);
+  await filter.fill('');
+  await group.locator('.mention').first().waitFor();
+  assert.equal(await list.evaluate(element => [...element.children].every((node, index) =>
+    retainedPlacementNodes[index]?.deref() === node)), true);
+  const revealed = await sampleRenderer();
+  assert.equal(revealed.logical.reachableRoots, state.rows);
+  assert.equal(revealed.logical.mounts, visible.logical.mounts);
+  assert.equal(revealed.logical.disposals, visible.logical.disposals);
+  assert.equal(revealed.logical.fileCalls, state.requests);
+
+  return async () => {
+    try {
+      const retired = await sampleRenderer();
+      assert.equal(retired.logical.mounts, retired.logical.disposals);
+      assert.equal(retired.logical.excerpts + retired.logical.membership + retired.logical.knowledge, 0);
+      return { admittedRows: state.rows, filteredFileRequests: revealed.logical.fileCalls - state.requests,
+        visible, hidden, revealed, retired };
+    } finally { await trace.detach(); }
+  };
+}
+
 try {
   const native = await fs.readFile(new URL('../../../verification/emergence-ib/specimens/michelangelo-primary/native.ink', import.meta.url));
   const additional = Number(process.env.INSTRUMENT_UNRELATED_MENTIONS ?? 0);
@@ -526,6 +596,8 @@ try {
   evidence.savedQualifiedReferences = qualified.length;
   if (process.env.INSTRUMENT_FAR_MOVES === '1')
     evidence.nativeFarMoves = await qualifyNativeFarMoves({ page, ler, cardex, group, flint, additional });
+  const afterRootRetirement = process.env.INSTRUMENT_HIDDEN_ROOTS === '1'
+    ? await startHiddenRootWitness(page, ler, group) : undefined;
 
   await brush();
   await painting.waitFor();
@@ -548,6 +620,7 @@ try {
   assert.equal(await flint.locator('.tabbar .current').filter({ hasText: '•' }).count(), 0);
   assert.deepEqual(JSON.parse(await fs.readFile(path.join(cabinet, filename), 'utf8')), saved);
   evidence.retiredOccurrence = true;
+  if (afterRootRetirement) evidence.hiddenPresentation = await afterRootRetirement();
   assert.deepEqual(await page.evaluate(() => cleanupFailures), []);
   assert.deepEqual(errors, []);
   await page.getByRole('button', { name: 'Save Workspace', exact: true }).click();
