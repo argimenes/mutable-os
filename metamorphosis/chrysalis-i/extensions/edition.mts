@@ -123,6 +123,8 @@ export function mountEditionOccurrence(
   // last observation while a different occurrence of the Block still edits.
   const surfacePeers = new Map<string, Set<TextSurface>>();
   let resonance = false;
+  // Preference observers are independent from membership and excerpt demand.
+  const resonanceObservers = new Set<(enabled: boolean) => void>();
   let selected: TextSurface | undefined;
   const view: EditionSource = {
     lease,
@@ -143,10 +145,21 @@ export function mountEditionOccurrence(
     authoring: !context.readOnly,
     get resonance() { return resonance; },
     set resonance(enabled) {
+      if (resonance === enabled) return;
       resonance = enabled;
       mentions.setResonance(enabled);
       previousPointer = undefined;
       if (!enabled) ink.request(pointer);
+      for (const observe of [...resonanceObservers]) observe(enabled);
+    },
+    observeResonance(changed, scope) {
+      scope.throwIfAborted();
+      const observe = (value: boolean) => { if (!scope.aborted) changed(value); };
+      const release = () => resonanceObservers.delete(observe);
+      resonanceObservers.add(observe);
+      scope.addEventListener('abort', release, { once: true });
+      try { observe(resonance); }
+      catch (error) { release(); scope.removeEventListener('abort', release); throw error; }
     },
     emphasise(owner, properties) {
       ink.request(owner, properties ? [...properties] : []);

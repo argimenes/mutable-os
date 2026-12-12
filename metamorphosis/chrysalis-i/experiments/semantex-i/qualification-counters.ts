@@ -1,0 +1,20 @@
+/** Optional detached counters for the isolated browser qualification.
+ * No state from the Document or capability object is exposed.
+ *
+ * Glossary. [Bounded work](../../../ontology/glossary.md#term-bounded-work)
+ * measures operation counts as unrelated data grows.
+ */
+export interface LERCounters {
+  /** Current admitted experimental LER membership registrations. */ membership: number;
+  /** Current Block excerpt registrations owned by visible experimental detail. */ excerpts: number;
+  /** Current logical Knowledge observations requested by eligible experimental occurrences. */ knowledge: number;
+  /** Cumulative row handles visited by filter and placement array passes. */ rowVisits: number;
+}
+
+/** Charge a registration only after the real provider accepts its request.
+ * The exact lifetime used in that request releases this counter once. */
+export function countLiveRegistration(counters: LERCounters | undefined, member: 'membership' | 'excerpts' | 'knowledge', signal: AbortSignal) {
+  if (!counters || signal.aborted) return;
+  counters[member]++;
+  signal.addEventListener('abort', () => { counters[member]--; }, { once: true });
+}

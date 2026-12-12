@@ -12,6 +12,7 @@ import { mountReferenceInterpretations } from '../../mutable/reference-interpret
 import { observeKnowledgeCommits, report } from '../../mutable/ui.mjs';
 import type { MentionSource, PassageSource } from '../../extensions/edition-ports.mts';
 import type { KnowledgeInspection, KnowledgeReader, KnowledgeRecord, KnowledgeTarget } from '../../mutable/knowledge-contracts.mts';
+import { countLiveRegistration, type LERCounters } from './qualification-counters';
 import type { Choice, Excerpt, MountSlot, RowCommand } from './components';
 
 type Properties = ReadonlyMap<number, readonly number[]>;
@@ -21,13 +22,14 @@ type HistoricalOptions = Parameters<typeof mountReferenceInterpretations>[4];
 
 /** One application supplies exactly the authority its controller can consume. */
 interface LERAdmission {
+  /** Detached optional qualification sink. */ counters?: LERCounters;
   /** Owns the labels, signal lifetime and mounted row DOM. */ panel: HTMLElement;
   /** One edition borrow owning live Segment addresses and Document navigation. */ source: MentionSource;
   /** Independent selection and optional authoring for that same source. */ passages?: PassageSource;
   /** Role selected by the Application composition, independent of mention demand. */ reader: KnowledgeReader;
   /** From the application and mounted source; ends all controller-owned work. */ signal: AbortSignal;
   /** Captures current declared participation and existing Graph eligibility for an explicit command. */ authoring: () => AbortSignal;
-  /** Separate qualified CARDex navigation. */ inspect: (target: KnowledgeTarget) => void;
+  /** Separate qualified CARDex navigation. */ inspect?: (target: KnowledgeTarget) => void;
   /** Supplies the existing historical panel's Scry and identification routes. */ historical: Omit<HistoricalOptions, 'changed'>;
 }
 
@@ -68,7 +70,8 @@ interface EntityRow {
   /** Navigate an existing Segment handle at its current position. */ navigate: (identity: number) => void;
   /** Narrow historical evidence widget label, if supplied separately. */ interpretations: Accessor<string>;
   /** Attach the row's historical widget to its conditional presentation. */ interpretationCommands: MountSlot;
-  /** Reconcile this expansion's excerpt membership and evidence only. */ refreshExpanded: () => void;
+  /** Reconcile this visible expansion's excerpt membership and evidence. */ refreshExpanded: () => void;
+  /** Replace this row's evidence links while its slot is mounted. */ refreshHistoricalEvidence: () => void;
   /** Drop associated reads and widget when closing this row. */ retire: () => void;
 }
 
@@ -81,7 +84,7 @@ const diagnostics: Record<ReferenceStatus, string> = {
 
 /** Reconcile excerpt handles for one expanded row. The edition owns valid
  * Segment positions. A scope owns each Block subscription and text signal. */
-function createExcerptPresentation(source: MentionSource, lifetime: AbortSignal) {
+function createExcerptPresentation(source: MentionSource, lifetime: AbortSignal, counters?: LERCounters) {
   const [excerpts, setExcerpts] = createSignal<readonly Excerpt[]>([]);
   const rows = new Map<number, { excerpt: Excerpt; setText: (value: string) => void }>();
   const blocks = new Map<string, { ids: Set<number>; scope: AbortController }>();
@@ -109,6 +112,7 @@ function createExcerptPresentation(source: MentionSource, lifetime: AbortSignal)
         source.excerpts(mention.block, ids, (id, text) => {
           if (!owner.aborted && ids.has(id)) rows.get(id)?.setText(text);
         }, owner);
+        countLiveRegistration(counters, 'excerpts', owner);
       }
       block.ids.add(mention.id);
     }
@@ -133,7 +137,7 @@ function createExcerptPresentation(source: MentionSource, lifetime: AbortSignal)
 /** Mount the state behind the generated LER view and subscribe to actual source
  * deltas. Ordinary typing with unchanged membership never enters this owner. */
 export function createLERController(admission: LERAdmission): LERController {
-  const { source, panel, reader, passages, signal } = admission;
+  const { source, panel, reader, passages, signal, counters } = admission;
   const [filter, updateFilter] = createSignal('');
   const [sort, updateSort] = createSignal('Frequency');
   const [resonance, updateResonance] = createSignal(source.resonance);
@@ -151,6 +155,16 @@ export function createLERController(admission: LERAdmission): LERController {
   let resolutionScheduled = false;
   let cancelBrush: (() => void) | undefined;
   let highlighted: EntityRow | undefined;
+  // One recovery widget belongs to the actual instrument and its source. Row
+  // slots can disappear while the original attempt is still in flight.
+  const recoveryPanel = document.createElement('div');
+  recoveryPanel.className = 'ler-interpretation-recovery';
+  panel.append(recoveryPanel);
+  signal.addEventListener('abort', () => recoveryPanel.remove(), { once: true });
+  const historical = mountReferenceInterpretations(recoveryPanel, source, reader, signal, {
+    ...admission.historical, retainUncertainAttempt: true,
+    changed: () => expanded()?.refreshHistoricalEvidence(),
+  });
 
   function reportCommandError(error: unknown) {
     if (!signal.aborted) {
@@ -173,12 +187,17 @@ export function createLERController(admission: LERAdmission): LERController {
   const compare = (a: EntityRow, b: EntityRow) =>
     (sort() === 'Frequency' ? b.count() - a.count() : 0) || a.name().localeCompare(b.name()) || a.identity.localeCompare(b.identity);
   const matches = (row: EntityRow) => (row.name() + ' ' + row.identity).toLowerCase().includes(filter().toLowerCase());
-  const publishExplicitOrder = () => publishRowOrder([...rows.values()].filter(matches).sort(compare));
+  function publishExplicitOrder() {
+    if (counters) counters.rowVisits += rows.size;
+    publishRowOrder([...rows.values()].filter(matches).sort(compare));
+  }
 
   /** Reposition just the changed handles. Array movement changes order while
    * downstream Solid retains existing handles and their mounted DOM. */
   function repositionRows(affected: ReadonlySet<EntityRow>) {
-    const remaining = visibleRows().filter(row => !affected.has(row));
+    const previous = visibleRows();
+    if (counters) counters.rowVisits += previous.length;
+    const remaining = previous.filter(row => !affected.has(row));
     for (const row of affected) {
       if (rows.get(row.identity) !== row || !matches(row)) continue;
       let low = 0;
@@ -255,7 +274,7 @@ export function createLERController(admission: LERAdmission): LERController {
     const label = typeof target === 'string' ? target : target.id + ' · ' + target.cabinet;
     const [count, setCount] = createSignal(0);
     const [resolved, setResolved] = createSignal<KnowledgeInspection>();
-    const detail = createExcerptPresentation(source, signal);
+    const detail = createExcerptPresentation(source, signal, counters);
     const name = () => resolved()?.record?.name ?? (typeof target === 'string' ? target : target.id);
     const record = () => resolved()?.record;
     const status = () => resolved()?.status ?? 'pending';
@@ -279,10 +298,10 @@ export function createLERController(admission: LERAdmission): LERController {
       },
     });
     commands.push({
-      label: () => 'Inspect ' + name() + ' in CARDex', glyph: '⌕', enabled: () => isCabinetKnowledgeTarget(destination(), 'entities'),
+      label: () => 'Inspect ' + name() + ' in CARDex', glyph: '⌕', enabled: () => !!admission.inspect && isCabinetKnowledgeTarget(destination(), 'entities'),
       run: () => {
         const target = destination();
-        if (!signal.aborted && isCabinetKnowledgeTarget(target, 'entities')) admission.inspect(target as KnowledgeTarget);
+        if (!signal.aborted && isCabinetKnowledgeTarget(target, 'entities')) admission.inspect?.(target as KnowledgeTarget);
       },
     });
     const row: EntityRow = {
@@ -308,19 +327,14 @@ export function createLERController(admission: LERAdmission): LERController {
       navigate: id => { if (!signal.aborted && expanded() === row) source.navigate(id); },
       interpretations: () => status() === 'unavailable' ? 'Recorded interpretations unavailable.' : '',
       interpretationCommands(element) {
-        const scope = new AbortController();
-        const owner = AbortSignal.any([signal, scope.signal]);
-        const evidence = document.createElement('div');
-        element.append(evidence);
-        const widget = mountReferenceInterpretations(element, source, reader, owner, {
-          ...admission.historical, changed: () => refreshInterpretation?.(),
-        });
-        refreshInterpretation = () => widget.addPropertyEvidence(evidence, row.properties, status());
-        refreshInterpretation();
-        return () => { refreshInterpretation = undefined; scope.abort(); };
+        const refresh = () => historical.addPropertyEvidence(element, row.properties, status());
+        refreshInterpretation = refresh;
+        refresh();
+        return () => { if (refreshInterpretation === refresh) refreshInterpretation = undefined; };
       },
+      refreshHistoricalEvidence: () => refreshInterpretation?.(),
       refreshExpanded() {
-        if (expanded() !== row) return;
+        if (expanded() !== row || !matches(row)) return;
         detail.reconcileExpandedProperties(row.properties);
         refreshInterpretation?.();
       },
@@ -369,12 +383,15 @@ export function createLERController(admission: LERAdmission): LERController {
       if (!qualifiedCabinet || signal.aborted) throw error;
       groups = source.observe(applyMembershipChanges, signal);
     }
+    countLiveRegistration(counters, 'membership', signal);
     if (cabinet) observeKnowledgeCommits(reader, (event: { kind: string; id: string; target?: KnowledgeTarget }) => {
       if (event.kind !== 'entities') return;
       const key = entityReferenceKey(event.target ?? event.id, cabinet);
       const row = key && rows.get(key);
       if (row) queueRowResolution(row);
     }, signal);
+    if (cabinet) countLiveRegistration(counters, 'knowledge',
+      reader.lifetime ? AbortSignal.any([signal, reader.lifetime]) : signal);
     applyMembershipChanges(groups.keys());
   }
 
@@ -387,6 +404,7 @@ export function createLERController(admission: LERAdmission): LERController {
     setKnowledgeStatus('Cabinet Knowledge unavailable');
     for (const row of rows.values()) queueRowResolution(row);
   }, { signal, once: true });
+  source.observeResonance?.(updateResonance, signal);
   passages?.observeSelection?.(setCanLink, signal);
   void (reader.referenceCabinet?.(signal) ?? Promise.resolve(undefined))
     .then(connectMentionDemand, () => connectMentionDemand()).catch(reportCommandError);
@@ -400,7 +418,10 @@ export function createLERController(admission: LERAdmission): LERController {
     setFilter: value => {
       updateFilter(value);
       if (highlighted && !matches(highlighted)) highlighted.clearHighlight();
+      const selected = expanded();
+      if (selected && !matches(selected)) selected.retire();
       publishExplicitOrder();
+      selected?.refreshExpanded();
     },
     setSort: value => { updateSort(value); publishExplicitOrder(); },
     setResonance: value => { if (!signal.aborted) { source.resonance = value; updateResonance(value); } },

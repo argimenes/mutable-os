@@ -38,6 +38,11 @@ async function startSemantexLaboratory() {
   themes.registerPackage(slate);
   const palette = mountInterfaceTheme(document.documentElement, environment, themes);
   const documents = createDocumentGateway(resources.participants);
+  // Used by the laboratory admission witness. Its default registers Graph.
+  const options = new URLSearchParams(location.search);
+  const withGraph = !options.has('without-graph');
+  const counters = options.has('measure') ? { membership: 0, excerpts: 0, knowledge: 0, rowVisits: 0 } : undefined;
+  if (counters) window.semantexQualification = counters;
   await startDesktop({
     services: resources, authorityManagedServices: [documents.authorityAdapter],
     startup: ['mutable/flint@1'], menu: { cabinet: 'mutable/cabinet@1' },
@@ -46,13 +51,13 @@ async function startSemantexLaboratory() {
       documents,
       createIdentificationGateway(transport, themes, palette,
         grant => shell.host.authenticate(grant)?.definition === graphGatewayKey),
-      createGraphGateway(transport, () => resources.knowledgeActivation,
+      ...(withGraph ? [createGraphGateway(transport, () => resources.knowledgeActivation,
         context => context.service(writeParticipation)(),
         (grant, role) => {
           const consumer = shell.host.authenticate(grant)?.definition;
           return role === 'writer' ? consumer === 'mutable/cardex@1' :
             consumer === 'mutable/ler@1' || consumer === semantexLERKey;
-        }),
+        })] : []),
       flintDefinition(requireDocumentGateway, environment, { saveLayout: shell.saveLayout, notice: shell.notice },
         context => ({ themes, typography: context.service(localIdentification)?.typography })),
       cabinetDefinition(requireDocumentGateway, { activate: shell.activate }, environment),
@@ -63,7 +68,7 @@ async function startSemantexLaboratory() {
       }),
       createCardexDefinition(context => borrowGraphRole(context, graphWrite)),
       createScryDefinition(context => borrowGraphRole(context, graphRead, context.sourceSignal)),
-      semantexLERDefinition(environment, new URLSearchParams(location.search).has('compare')),
+      semantexLERDefinition(environment, options.has('compare'), counters),
       mentionSummaryDefinition(),
     ],
   });

@@ -82,14 +82,24 @@ def read_architecture():
     """Resolve experimental declarations in memory against canonical IDs and boundaries."""
     canonical = Inventory.from_registers(REGISTERS)
     architecture = validate(ET.parse(PROPOSAL).getroot(), canonical)
-    candidate = ET.parse(REGISTERS / 'proposals/semantex-i-candidate.experimental.xml').getroot()
-    if candidate.tag != 'revision' or candidate.get('id') != 'SemantexIInstrumentRealisation':
-        raise ValueError('Invalid Semantex candidate revision')
-    assertions = candidate.findall('assertion')
-    scenarios = list(ET.parse(REGISTERS / 'scenarios.xml').getroot()) + candidate.findall('scenario')
-    declarations = [('assertion', node) for node in assertions] + [('scenario', node) for node in candidate.findall('scenario')]
+    proposed_revisions = {
+        'semantex-i-candidate.experimental.xml': 'SemantexIInstrumentRealisation',
+        'semantex-ia-iia-candidate.experimental.xml': 'SemantexIAIIAConstructiveArchitecture',
+    }
+    declarations = []
+    scenarios = list(ET.parse(REGISTERS / 'scenarios.xml').getroot())
+    for file, revision in proposed_revisions.items():
+        candidate = ET.parse(REGISTERS / 'proposals' / file).getroot()
+        if candidate.tag != 'revision' or candidate.get('id') != revision:
+            raise ValueError(f'Invalid experimental revision {file}')
+        for node in candidate:
+            if node.tag not in ('assertion', 'scenario'):
+                raise ValueError(f'Unknown experimental declaration {node.tag}')
+            declarations.append((node.tag, node))
+            if node.tag == 'scenario':
+                scenarios.append(node)
     additions = {kind + ':' + node.attrib['id'] for kind, node in declarations}
-    if len(additions) != len(declarations) or additions & canonical.references or len(candidate) != len(declarations):
+    if len(additions) != len(declarations) or additions & canonical.references:
         raise ValueError('Candidate declarations must have unique isolated IDs')
     references = canonical.references | additions
     for kind, node in declarations:

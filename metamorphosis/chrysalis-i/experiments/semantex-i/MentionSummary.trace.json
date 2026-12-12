@@ -15,6 +15,7 @@
     "MentionProjection.CardexLERAgreement",
     "MentionProjection.ResonanceWithoutLER",
     "MentionProjection.RetireAndReacquireDemand",
+    "Semantex.AbsentGatewayAndDemandCleanup",
     "Semantex.LERIndependentOccurrence"
   ],
   "sites": [

@@ -93,9 +93,11 @@
     "MentionProjection.RetireAndReacquireDemand",
     "Reference.EntityRename",
     "Reference.RetiredAndRestored",
+    "Semantex.AbsentGatewayAndDemandCleanup",
     "Semantex.LERBoundedWorkAndIdentity",
     "Semantex.LERIndependentOccurrence",
     "Semantex.LEROfflineAndExplicitCommands",
+    "Semantex.PrimitiveReuseAndRetirement",
     "Semantex.StaticBindingsAndTrace"
   ],
   "sites": [

@@ -27,6 +27,7 @@ const cabinet = path.join(root, 'cabinet');
 const filename = 'Michelangelo.ink';
 const source = path.join(cabinet, filename);
 const title = 'LER · Semantex';
+const absentGraph = process.env.SEMANTEX_ABSENT_GRAPH === '1';
 const florence = '671ee7e7-ae1b-4a5a-9591-b40203d5108f';
 let server;
 let browser;
@@ -104,12 +105,55 @@ try {
   });
   // The production host serves the HTML asset at exactly "/". Attach the
   // laboratory layout after document creation, before its entry module runs.
-  await page.addInitScript(() => history.replaceState(null, '', '/?compare=1' + location.hash));
+  await page.addInitScript(({ absentGraph }) => {
+    const search = absentGraph ? '/?compare=1&measure=1&without-graph=1' : '/?compare=1&measure=1';
+    history.replaceState(null, '', search + location.hash);
+  }, { absentGraph });
   await page.goto(line.match(/http:\/\/\S+/)[0]);
   const flint = panel(page, 'Flint');
   await flint.locator('.tree button').filter({ hasText: filename }).click();
   const flow = flint.locator('.folio:visible .flow[contenteditable]').filter({ hasText: 'You ask me in your letter' }).first();
   await flow.waitFor();
+  if (absentGraph) {
+    await qualifyAbsentGraph(page, flint, requests);
+  } else {
+    await qualifyOnline(page, flint, { example, image, bytes });
+  }
+  await page.close();
+} finally {
+  await browser?.close();
+  if (server?.exitCode === null && server.signalCode === null) {
+    const exited = once(server, 'exit');
+    server.kill();
+    await exited;
+  }
+  await fs.rm(root, { recursive: true, force: true });
+}
+
+/** Exercise the same source with no Graph resident registered at all. */
+async function qualifyAbsentGraph(page, flint, requests) {
+  const ler = panel(page, title);
+  for (let run = 0; run < 2; run++) {
+    await launch(page, title);
+    await ler.getByText('Graph Gateway unavailable', { exact: true }).waitFor();
+    assert.ok(await ler.locator('.mention-group').count() > 0);
+    await ler.locator('.group-title').first().press('Enter');
+    await ler.locator('.mention').first().press('Enter');
+    const active = await page.evaluate(() => window.semantexQualification);
+    assert.equal(active.membership, 1);
+    assert.ok(active.excerpts > 0);
+    assert.equal(active.knowledge, 0);
+    assert.equal(await page.evaluate(() => document.activeElement.closest('.pane').querySelector('.titlebar strong').textContent), 'Flint');
+    assert.equal(await flint.locator('.tabbar .current').filter({ hasText: '•' }).count(), 0);
+    await ler.getByRole('button', { name: 'Close ' + title }).press('Enter');
+    await page.waitForFunction(() => window.semantexQualification.membership === 0 && window.semantexQualification.excerpts === 0);
+  }
+  assert.equal(requests.filter(request => request.op.startsWith('knowledge-')).length, 0);
+  assert.deepEqual(errors, []);
+  console.log(JSON.stringify({ absentGraph: true, localNavigation: true, reopened: true, knowledgeRequests: 0 }));
+}
+
+async function qualifyOnline(page, flint, { example, image, bytes }) {
   const legacy = panel(page, 'LER');
   const experimental = panel(page, title);
   const florenceHeading = pane => pane.getByRole('button', { name: /^Florence · [0-9]+$/ });
@@ -121,6 +165,12 @@ try {
   await experimental.getByLabel('Filter entities').fill('Florence');
   await florenceHeading(experimental).click();
   await experimental.locator('.mention').first().waitFor();
+  assert.ok(await page.evaluate(() => window.semantexQualification.excerpts > 0));
+  await experimental.getByLabel('Filter entities').fill('unrelated');
+  await page.waitForFunction(() => window.semantexQualification.excerpts === 0);
+  await experimental.getByLabel('Filter entities').fill('Florence');
+  await experimental.locator('.mention').first().waitFor();
+  assert.ok(await page.evaluate(() => window.semantexQualification.excerpts > 0));
   await experimental.getByText(/City in Tuscany/).waitFor();
   await fs.writeFile(path.join(output, 'side-by-side-meta.json'), JSON.stringify({ viewport: [1550, 930], Chrome: browser.version() }) + '\n');
   await page.screenshot({ path: path.join(output, 'side-by-side.png') });
@@ -145,6 +195,7 @@ try {
   await launch(page, title);
   await barrier.arrived.promise;
   assert.equal(await experimental.count(), 2);
+  assert.equal(await page.evaluate(() => window.semantexQualification.membership), 2);
   const first = experimental.first(), second = experimental.last();
   await second.getByLabel('Filter entities').fill('anything absent');
   assert.equal(await second.locator('.mention-group').count(), 0);
@@ -153,11 +204,13 @@ try {
   barrier.deliver.resolve();
   await second.waitFor({ state: 'visible' }); // the remaining occurrence is now both first and last
   assert.equal(await experimental.count(), 1);
+  assert.equal(await page.evaluate(() => window.semantexQualification.membership), 1);
   await florenceHeading(experimental).waitFor();
   assert.equal(await experimental.getByLabel('Filter entities').inputValue(), '');
   await florenceHeading(legacy).waitFor();
 
   await experimental.getByLabel('Same-entity Resonance').check();
+  assert.equal(await legacy.getByLabel('Same-entity Resonance').isChecked(), true);
   await experimental.getByRole('button', { name: 'Close ' + title }).click();
   await legacy.getByRole('button', { name: 'Close LER' }).click();
   const inkPoint = await flint.locator('.folio:not([hidden]) .flow').filter({ hasText: 'From Florence' }).first()
@@ -178,6 +231,11 @@ try {
   await page.waitForFunction(() => document.querySelectorAll(
     '.folio:not([hidden]) g.ink-emphasised[data-renderer="mutable/entity-reference@1"]',
   ).length >= 2);
+  await page.waitForFunction(() => {
+    const counters = window.semantexQualification;
+    return counters.membership === 0 && counters.excerpts === 0 && counters.knowledge === 0;
+  });
+  const afterClose = await page.evaluate(() => window.semantexQualification);
   addOfflineFailure = true;
   await launch(page, title);
   await experimental.getByText(/Cabinet Knowledge unavailable|Knowledge unavailable in the witness/).first().waitFor();
@@ -197,15 +255,6 @@ try {
     chrome: browser.version(), coldMountMilliseconds: { legacy: legacyMs, semantex: experimentalMs },
     mountedAlongsideLegacy: true, independentFilter: true, lateResponseAfterPeerClose: true,
     focusSurvivedReorder: true, offlineNavigation: true, sourceAndDirtyStatePreserved: true,
-    foreignIdentityDistinct: true, inkResonanceAfterFinalLER: true, retiredDiagnostic: true, summaryUsedRealEdition: true, graphTicketRequests: { acquisitions, releases },
+    foreignIdentityDistinct: true, inkResonanceAfterFinalLER: true, afterClose, retiredDiagnostic: true, summaryUsedRealEdition: true, graphTicketRequests: { acquisitions, releases },
   }, null, 2));
-  await page.close();
-} finally {
-  await browser?.close();
-  if (server?.exitCode === null && server.signalCode === null) {
-    const exited = once(server, 'exit');
-    server.kill();
-    await exited;
-  }
-  await fs.rm(root, { recursive: true, force: true });
 }

@@ -87,6 +87,8 @@ export interface MentionSource {
   emphasise(owner: symbol, properties?: Iterable<number>): void;
   /** Whether pointer inspection emphasises other references to the same entity in this occurrence. */
   resonance: boolean;
+  /** Read and observe the authoritative occurrence preference until this borrow ends. */
+  observeResonance?(changed: (enabled: boolean) => void, signal: AbortSignal): void;
 }
 
 export interface Passage {

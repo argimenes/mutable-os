@@ -52,6 +52,8 @@ export interface EditionSource {
   authoring: boolean;
   /** Pointer inspection preference owned by this occurrence. */
   resonance: boolean;
+  /** Borrow the publisher's resonance preference observation. */
+  observeResonance?: MentionSource['observeResonance'];
   /** Edition-owned projection shared by local and borrowed consumers. */
   mentions?: ReturnType<typeof createMentionProjection>;
   /** Update a single owner's transient emphasis. */
@@ -95,6 +97,10 @@ function mentionSource(source: EditionSource): MentionSource {
     set resonance(value) {
       source.signal.throwIfAborted();
       source.resonance = value;
+    },
+    observeResonance(changed, signal) {
+      const lifetime = scopeToOccurrence(source, signal);
+      source.observeResonance?.(changed, lifetime);
     },
     observe(changed, signal, cabinet) {
       const scope = scopeToOccurrence(source, signal);

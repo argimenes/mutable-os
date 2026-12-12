@@ -18,6 +18,7 @@ import type { KnowledgeReader, KnowledgeRecord, KnowledgeTarget } from '../../mu
 import { LER } from './LER.generated';
 import { MentionSummary } from './MentionSummary.generated';
 import { createLERController } from './ler-controller';
+import type { LERCounters } from './qualification-counters';
 import { readMentionSummary } from './summary';
 
 export const semantexLERKey = 'mutable/semantex-ler@1';
@@ -44,11 +45,21 @@ function mountForSource(context: ApplicationContext, mount: (signal: AbortSignal
   context.own(releaseMountedInstrument);
 }
 
+/** Describe genuine absence of a Graph provider. Local navigation needs no
+ * Knowledge ticket. This reader supplies no mutation or inspection methods. */
+const absentGraphReader: KnowledgeReader = Object.freeze<KnowledgeReader>({
+  async availability() { return { status: 'unavailable', message: 'Graph Gateway unavailable' }; },
+  async resolve() { return new Map(); },
+  async search() { return { rows: [] }; },
+  observe() { return () => {}; },
+});
+
 /** Supply only the admitted edition and Graph roles to the generated view. */
 /* <site id="semantex.admit-ler-application" contributes="assertion:MentionProjectionConsumerIndependence"/> */
 export function semantexLERDefinition(
   environment: ReturnType<typeof createRenderingEnvironments>,
   besideLegacy: boolean,
+  counters?: LERCounters,
 ): ApplicationDefinition {
   return {
     key: semantexLERKey, title: 'LER · Semantex', icon: 'browse', persistent: false,
@@ -56,8 +67,8 @@ export function semantexLERDefinition(
     start(context) {
       const source = editionPorts.mentions.read(context);
       if (!source) throw Error('Reference index unavailable');
-      const reader = context.service(graphReconcile, context.sourceSignal) as KnowledgeReader | undefined;
-      if (!reader) throw Error('Graph Gateway unavailable');
+      const acquired = context.service(graphReconcile, context.sourceSignal) as KnowledgeReader | undefined;
+      const reader = acquired ?? absentGraphReader;
       const panel = context.window({ x: Math.max(20, innerWidth - (besideLegacy ? 805 : 405)), y: 44, width: 395, height: 550, z: 0 }).body;
       panel.classList.add('instrument');
       context.own(environment.acquireStylesheet(panel, lerStylesheet));
@@ -72,10 +83,10 @@ export function semantexLERDefinition(
       };
       mountForSource(context, signal => render(() => {
         const controller = createLERController({
-          panel, source, reader, signal, inspect,
+          panel, source, reader, signal, counters, inspect: acquired ? inspect : undefined,
           passages: editionPorts.passages.read(context),
           historical: {
-            chooseCandidate, knowledgeLifetime: reader.lifetime,
+            chooseCandidate: acquired ? chooseCandidate : undefined, knowledgeLifetime: reader.lifetime,
             declaredActor: () => identification()?.declaredActor(),
           },
           authoring: () => AbortSignal.any([reader.lifetime ?? signal,

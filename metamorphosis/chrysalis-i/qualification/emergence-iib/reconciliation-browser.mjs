@@ -155,6 +155,17 @@ try {
   await retry.waitFor();
   assert.equal(count(), 1);
   assert.equal(withheldReceipt.actorGuid, actor.id);
+  if (process.env.SEMANTEX_RECOVERY_ROW_CONTROLS === '1') {
+    const heading = ler.getByRole('button', { name: new RegExp('^' + lexical + ' ·') });
+    const filter = ler.getByLabel('Filter entities');
+    await heading.press('Enter');
+    await retry.waitFor({ timeout: 2500 });
+    await filter.fill('hide the selected row');
+    await retry.waitFor({ timeout: 2500 });
+    await filter.fill('');
+    await heading.press('Enter');
+    await retry.waitFor({ timeout: 2500 });
+  }
   await selectParticipant(peerProfile, peer);
   /** Send direct requests in this disposable Desktop session. Tests exercise
    * the host's role tickets without exposing them to any instrument or output. */
