@@ -435,7 +435,14 @@ try {
     const styledStart = page.requests.length;
     await styleReview.getByLabel('Research provider').selectOption({ label: style.provider });
     const apply = styleReview.getByRole('button', { name: 'Apply ' + style.key + ' emphasis' });
-    await apply.waitFor();
+    try {
+      await apply.waitFor();
+    } catch (error) {
+      console.error(JSON.stringify({ stage: 'style review ready', provider: style.provider,
+        status: await styleReview.getByRole('status').allTextContents(),
+        operations: page.requests.slice(styledStart).map(request => request.op), pageErrors: page.errors }));
+      throw error;
+    }
     assert.equal(await dirty().count(), 0);
     await apply.evaluate(button => { button.click(); button.click(); });
     await styleReview.getByText(style.name + ' emphasis added.', { exact: false }).waitFor();
@@ -457,6 +464,7 @@ try {
     assert.equal(Array.from(block.data.text).slice(segment.anchor.start, segment.anchor.end).join(''), 'Florence witness');
     assert.equal(page.requests.slice(styledStart).filter(request => request.op.startsWith('knowledge-')).length, 0);
     await panel('Flint').getByRole('button', { name: 'Close tab', exact: true }).click();
+    await styleReview.waitFor({ state: 'detached' });
     await file('Agent witness.ink').click();
     await flow().waitFor();
     assert.deepEqual(JSON.parse(await fs.readFile(agentFile, 'utf8')), styled);
