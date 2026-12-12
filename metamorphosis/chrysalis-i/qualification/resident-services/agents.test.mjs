@@ -111,3 +111,51 @@ test('Agent.RegisteredSchemaAndApproval accepts an independent native-style prop
   await assert.rejects(agent.run({ provider: 'witness', passage: { ...passage, text: 'other' },
     signal: new AbortController().signal }), /Unrecognised style result/);
 });
+
+test('Agent.ExecutionVersusReviewLifetime keeps an independent peer after task retirement', async t => {
+  const host = createApplicationHost();
+  t.after(() => host.shutdown());
+  const calls = [];
+  const callers = new Map();
+  const schema = 'witness/detached-style@1';
+  host.register(createAgentsGateway([{
+    id: 'paired-witness', name: 'Paired local witness', schema,
+    async execute({ signal, text }) {
+      const completion = Promise.withResolvers();
+      calls.push({ signal, text, completion });
+      return completion.promise;
+    },
+  }], () => { throw Error('This style witness cannot read Graph'); }, [{
+    id: schema,
+    decode(result) { return { value: result.value }; },
+  }]));
+  for (const key of ['left-reviewer', 'right-reviewer']) {
+    host.register({ key, title: key, start(context) { callers.set(key, context); return {}; } });
+  }
+  await host.startServices();
+  // Registering an Application does not mount it. Start both separate borrowers.
+  await host.launch('left-reviewer');
+  await host.launch('right-reviewer');
+
+  const run = (key, text, signal) => callers.get(key).service(agentExecution).run({
+    provider: 'paired-witness', schema, passage: { text, existingEntityReferences: 0 }, signal,
+  });
+  const leftScope = new AbortController();
+  const rightScope = new AbortController();
+  const left = run('left-reviewer', 'Cancelled', leftScope.signal);
+  const right = run('right-reviewer', 'Retained', rightScope.signal);
+  assert.equal(calls.length, 2);
+  leftScope.abort();
+  assert.equal(calls[0].signal.aborted, true);
+  assert.equal(calls[1].signal.aborted, false);
+  const value = { style: 'italic' };
+  calls[1].completion.resolve({ value, explanation: 'Locally offered' });
+  const detached = await right;
+  value.style = 'altered';
+  assert.equal(detached.value.style, 'italic');
+  assert.equal(calls[1].signal.aborted, true);
+  assert.equal(rightScope.signal.aborted, false);
+
+  calls[0].completion.resolve({ value: { style: 'late' }, explanation: 'Retired' });
+  await assert.rejects(left, { name: 'AbortError' });
+});

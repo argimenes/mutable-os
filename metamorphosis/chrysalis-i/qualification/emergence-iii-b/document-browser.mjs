@@ -112,6 +112,9 @@ try {
   assert.deepEqual(saved.standoff.map(row => row.value), original.standoff.map(row => row.value));
   assert.equal(saved.blocks[1].data.text, expectedText);
   await peer.getByRole('button', { name: 'Close Flint', exact: true }).click();
+  // The Close action awaits host disposition. The surviving pane can already
+  // be rendered under its peer while that disposition is still pending.
+  await peer.waitFor({ state: 'detached' });
   await edition(first).waitFor();
   await first.getByRole('button', { name: 'Close tab', exact: true }).click();
   await selectFile();
