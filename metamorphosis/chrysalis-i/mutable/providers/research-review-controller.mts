@@ -117,7 +117,11 @@ export function createResearchReviewController(config: {
           const participationRetired = openedUnder?.signal.aborted || participant?.signal.aborted;
           publishReview({ phase: 'finished', quote, origin,
             status: participationRetired ? 'Participation changed. Start a new review.' : message(error) });
-        } finally { clearPreview(); }
+        } finally {
+          // The edition releases its preview when the capture expires. An
+          // explicit release is only valid while this borrow still survives.
+          if (!lifetime.aborted) clearPreview();
+        }
       };
       publishReview({ phase: 'review', quote, origin, explanation, status,
         accept: { label: descriptor.button, run() { void approveReview(); } } });

@@ -594,7 +594,10 @@ async function exerciseResearchAuthoring(original, originalFile) {
   }
 
   if (generatedReview) {
+    const previewCount = () => page.evaluate(() => CSS.highlights.get('chrysalis-preview')?.size ?? 0);
+    const beforePreview = await previewCount();
     await proposeFlorence();
+    assert.equal(await previewCount(), beforePreview + 1);
     await holdResearchResponse('knowledge-references', async held => {
       await agent.getByRole('button', { name: 'Accept reference' }).click();
       diagnostic('waiting for native response before occurrence retirement');
@@ -602,10 +605,12 @@ async function exerciseResearchAuthoring(original, originalFile) {
       await agent.getByRole('button', { name: 'Close Research Agent' }).press('Enter');
       await agent.waitFor({ state: 'detached' });
       await held.deliver();
+      assert.equal(await previewCount(), beforePreview);
+      assert.deepEqual(page.errors, [], 'The retired controller must not invoke preview cleanup through its expired borrow');
       assert.equal(await dirty().count(), 0);
       assert.deepEqual(JSON.parse(await fs.readFile(agentFile, 'utf8')), beforeProposal);
       evidence.closedInFlightApproval = { settledNativeValidation: true, occurrenceRetired: true,
-        sourceAndDirtyStatePreserved: true };
+        previewReleasedByEdition: true, pageErrors: 0, sourceAndDirtyStatePreserved: true };
     });
   }
 
