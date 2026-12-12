@@ -33,12 +33,12 @@
   <file path="chrysalis-i/experiments/semantex-i/definitions.mts" realisationBlob="5d8972107ad71dc440e0f538651ae8b248384612" executableSourceSha256="7d580be171500aba539a622ed521eb39578c6fc78a06c413d742a524390dfab8">
     <locator ref="anchor:semantex.admit-ler-application" annotationLine="75" followingLine="76" />
   </file>
-  <file path="chrysalis-i/experiments/semantex-i/ler-controller.ts" realisationBlob="378701718efbb05a9c572f1de19b5dbd039fb398" executableSourceSha256="5b9fa2e2da6822175535e1717d0e74654ff5b2a398ec098c0c790bb502f0d837">
-    <locator ref="anchor:semantex.publish-directed-ler-placement" annotationLine="240" followingLine="241" />
-    <locator ref="anchor:semantex.consume-ler-membership" annotationLine="419" followingLine="420" />
+  <file path="chrysalis-i/experiments/semantex-i/ler-controller.ts" realisationBlob="ab071069b50e59b78c3f66c4783a6c2af127ef1f" executableSourceSha256="e22e72b42b0f0c1f4e8f4ace89e5fc3128717dce054846a68ea56557da770f95">
+    <locator ref="anchor:semantex.publish-directed-ler-placement" annotationLine="241" followingLine="242" />
+    <locator ref="anchor:semantex.consume-ler-membership" annotationLine="425" followingLine="426" />
   </file>
-  <file path="chrysalis-i/experiments/semantex-i/ordered-placement.ts" realisationBlob="7089ff152872ec6c6a508ffc28c3c5c045f33bdc" executableSourceSha256="922034f8593f4187152cdc04f2e3caf84d2c4fc4f5146b1a7c584fad60cb8e16">
-    <locator ref="anchor:semantex.place-affected-collection-rows" annotationLine="122" followingLine="123" />
+  <file path="chrysalis-i/experiments/semantex-i/ordered-placement.ts" realisationBlob="225adaea3790d0be20da18e65bd3279f59a3f752" executableSourceSha256="4eec8fb588ab7ffc9c714666629f3485c3f0e625d8e86180d7134beb94c604ac">
+    <locator ref="anchor:semantex.place-affected-collection-rows" annotationLine="124" followingLine="125" />
   </file>
   <file path="chrysalis-i/experiments/semantex-i/primitive-adapters.ts" realisationBlob="9782b7ed86ac154547bd4c2125e6dfb245622717" executableSourceSha256="7a7d92f353615c3c9bf3290f28addb59587b88ac8b3e9573d61474b5953aebec">
     <locator ref="anchor:semantex.read-latest-exact-record" annotationLine="31" followingLine="32" />

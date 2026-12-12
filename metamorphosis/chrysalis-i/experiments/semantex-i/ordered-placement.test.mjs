@@ -179,6 +179,73 @@ test('a refused collection gap changes nothing, and admission resumes at a conti
   } finally { window.close(); }
 });
 
+test('snapshot preparation cannot publish a nested delta or reinstall a retired collection', () => {
+  const { window } = new JSDOM('<main></main>');
+  try {
+    const container = window.document.querySelector('main');
+    const scope = new AbortController();
+    const released = [];
+    const work = newPlacementWork();
+    const collection = createOrderedPlacement({
+      container, lifetime: scope.signal, work, compareRank: (left, right) => left - right,
+      mount(value) {
+        return { node: window.document.createElement('div'), update() {}, dispose() { released.push(value); } };
+      },
+    });
+    const row = (key, rank = 0) => ({ key, rank, shown: true, value: key });
+    collection.replace(1, [row('installed')]);
+    const installed = container.firstElementChild;
+    function* reentrantSnapshot() {
+      collection.apply(2, [{ kind: 'upsert', row: row('nested') }]);
+      yield row('replacement');
+    }
+    assert.throws(() => collection.replace(2, reentrantSnapshot()), /Reentrant ordered collection publication/);
+    assert.equal(container.childElementCount, 1);
+    assert.equal(container.firstElementChild, installed);
+    assert.deepEqual(released, []);
+    assert.equal(collection.apply(2, []), true);
+    function* retiringSnapshot() {
+      scope.abort();
+      yield row('after-retirement');
+    }
+    const beforeRetirement = { ...work };
+    assert.equal(collection.replace(3, retiringSnapshot()), false);
+    assert.equal(container.childElementCount, 0);
+    assert.deepEqual(released, ['installed']);
+    assert.equal(work.indexAllocations, beforeRetirement.indexAllocations);
+    assert.equal(collection.replace(4, [row('late')]), false);
+  } finally { window.close(); }
+});
+
+test('an admitted content failure retires every root and refuses any later delivery', () => {
+  const { window } = new JSDOM('<main></main>');
+  try {
+    const container = window.document.querySelector('main');
+    const released = [];
+    const collection = createOrderedPlacement({
+      container, lifetime: new AbortController().signal, compareRank: (left, right) => left - right,
+      mount(value) {
+        return {
+          node: window.document.createElement('div'),
+          update() { throw Error('Admitted content failed'); },
+          dispose() { released.push(value); },
+        };
+      },
+    });
+    const row = (key, rank, value = key) => ({ key, rank, shown: true, value });
+    collection.replace(1, [row('removal', 0), row('survivor', 1), row('failure', 2)]);
+    assert.throws(() => collection.apply(2, [
+      { kind: 'remove', key: 'removal' },
+      { kind: 'upsert', row: row('failure', 2, 'replacement') },
+      { kind: 'upsert', row: row('mounted-during-apply', 3) },
+    ]), /Admitted content failed/);
+    assert.equal(container.childElementCount, 0);
+    assert.deepEqual(released.sort(), ['failure', 'mounted-during-apply', 'removal', 'survivor']);
+    assert.equal(collection.apply(3, []), false);
+    assert.equal(collection.replace(4, [row('late', 0)]), false);
+  } finally { window.close(); }
+});
+
 test('mixed multi-key deltas settle final neighbours and dispose only removed roots', () => {
   const { window } = new JSDOM('<main></main>');
   try {

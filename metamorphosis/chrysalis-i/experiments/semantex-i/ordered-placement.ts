@@ -52,10 +52,12 @@ interface Entry<Value, Rank> {
  * delta throws before inspecting edits and leaves the installed ordinal
  * intact. Its exact successor is still admissible. An explicit newer snapshot
  * can also establish a later state. The owner stores no refused edits.
- * A failure during publication retires the mount. */
+ * Snapshot enumeration is guarded with admission so caller code can retire
+ * the mount but cannot deliver a nested update. A failure after admission
+ * retires the mount. */
 export function createOrderedPlacement<Value, Rank>(config: {
   /** Empty container whose children are solely owned by this placement. */ container: HTMLElement;
-  /** Effective rank comparison. Exact key comparison breaks rank ties. */ compareRank(left: Rank, right: Rank): number;
+  /** Pure effective rank comparison. Exact key comparison breaks rank ties. */ compareRank(left: Rank, right: Rank): number;
   /** Mount a row with independent cleanup under the calling Solid owner. */ mount(value: Value): MountedRow<Value>;
   /** The independently admitted collection lifetime. */ lifetime: AbortSignal;
   /** Optional qualification sink, never used to determine placement. */ work?: PlacementWork;
@@ -163,15 +165,8 @@ export function createOrderedPlacement<Value, Rank>(config: {
       focused.focus({ preventScroll: true });
   }
   /** Apply the final index changes before making any structural DOM placement. */
-  function publish(sequenceNumber: number, edits: readonly PlacementEdit<Value, Rank>[]) {
-    if (settling) throw Error('Reentrant ordered collection publication');
-    const keys = new Set<string>();
-    for (const edit of edits) {
-      const key = edit.kind === 'upsert' ? edit.row.key : edit.key;
-      if (keys.has(key)) throw Error('Duplicate key in ordered placement publication');
-      keys.add(key);
-    }
-    settling = true;
+  function installAdmittedEdits(sequenceNumber: number, edits: readonly PlacementEdit<Value, Rank>[]) {
+    if (disposed) return false;
     const removed: Entry<Value, Rank>[] = [];
     try {
       const changed: { entry: Entry<Value, Rank>; placement: boolean }[] = [];
@@ -203,34 +198,50 @@ export function createOrderedPlacement<Value, Rank>(config: {
         throw new AggregateError([error, cleanup], 'Ordered placement publication and release failed');
       }
       throw error;
-    } finally { settling = false; }
+    }
   }
   return {
     /** Install the next delta. Ignore older or duplicate ordinals, refuse a
      * gap without staging edits, and examine only the submitted keys. */
     apply(next: number, edits: readonly PlacementEdit<Value, Rank>[]) {
       if (disposed || next <= sequence) return false;
+      if (settling) throw Error('Reentrant ordered collection publication');
       if (next !== sequence + 1) throw Error('Ordered placement sequence gap');
-      if (work) work.localRows += edits.length;
-      return publish(next, edits);
+      settling = true;
+      try {
+        if (work) work.localRows += edits.length;
+        const keys = new Set<string>();
+        for (const edit of edits) {
+          const key = edit.kind === 'upsert' ? edit.row.key : edit.key;
+          if (keys.has(key)) throw Error('Duplicate key in ordered placement publication');
+          keys.add(key);
+        }
+        return installAdmittedEdits(next, edits);
+      } finally { settling = false; }
     },
     /** Install an explicit complete projection. A newer snapshot supersedes
      * the old ordinal even across a gap. Traversal is collection-sized. */
     replace(next: number, rows: Iterable<PlacementRow<Value, Rank>>) {
       if (disposed || next <= sequence) return false;
-      const incoming = new Map<string, PlacementRow<Value, Rank>>();
-      for (const row of rows) {
-        if (work) work.bulkRows++;
-        if (incoming.has(row.key)) throw Error('Duplicate key in ordered placement snapshot');
-        incoming.set(row.key, row);
-      }
-      const edits: PlacementEdit<Value, Rank>[] = [];
-      for (const key of entries.keys()) {
-        if (work) work.bulkRows++;
-        if (!incoming.has(key)) edits.push({ kind: 'remove', key });
-      }
-      for (const row of incoming.values()) edits.push({ kind: 'upsert', row });
-      return publish(next, edits);
+      if (settling) throw Error('Reentrant ordered collection publication');
+      settling = true;
+      try {
+        const incoming = new Map<string, PlacementRow<Value, Rank>>();
+        for (const row of rows) {
+          if (disposed) return false;
+          if (work) work.bulkRows++;
+          if (incoming.has(row.key)) throw Error('Duplicate key in ordered placement snapshot');
+          incoming.set(row.key, row);
+        }
+        if (disposed) return false;
+        const edits: PlacementEdit<Value, Rank>[] = [];
+        for (const key of entries.keys()) {
+          if (work) work.bulkRows++;
+          if (!incoming.has(key)) edits.push({ kind: 'remove', key });
+        }
+        for (const row of incoming.values()) edits.push({ kind: 'upsert', row });
+        return installAdmittedEdits(next, edits);
+      } finally { settling = false; }
     },
     dispose,
   };

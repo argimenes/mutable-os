@@ -3,7 +3,7 @@
  * Glossary. [Occurrence](../../../ontology/glossary.md#term-occurrence) is
  * this one surviving LER view with its own independent source borrow.
  */
-import { Show, getOwner, onMount, type Accessor } from 'solid-js';
+import { Show, createMemo, getOwner, onMount, type Accessor } from 'solid-js';
 import {
   BrushStatus, EntityDetail, EntityGroup, EntityGroupHeading, EntityRowCommands, FilterInput,
   InstrumentPanel, InstrumentToolbar, MentionExcerptList, ReferenceDiagnostic,
@@ -13,15 +13,25 @@ import { compareLERRank, type EntityRow, type LERController, type LERRank } from
 import { createOrderedPlacement, type PlacementWork } from './ordered-placement';
 import { mountSolidPlacementRow } from './solid-placement';
 
+/** Keep the durable row shell while its filter excludes it. Hidden controls
+ * release their live selection and brush dependencies. The expanded subtree
+ * exists only while visible, independent of the controller's open intent. */
 function PresentEntityRow(props: { value: Accessor<EntityRow> }) {
-  const row = () => props.value();
+  const row = props.value;
+  const visible = createMemo(() => row().matchesFilter());
+  const expanded = () => visible() && row().expanded();
+  const commands = createMemo(() => row().commands().map(({ pressed, ...command }) => ({
+    ...command,
+    enabled: () => visible() && command.enabled(),
+    pressed: pressed && (() => visible() && pressed()),
+  })));
   return (
-    <EntityGroup identity={row().identity} expanded={row().expanded}
+    <EntityGroup identity={row().identity} expanded={expanded}
       onHighlight={row().highlight} onClearHighlight={row().clearHighlight}>
-      <EntityGroupHeading name={row().name} count={row().count} expanded={row().expanded} onToggle={row().toggleExpanded} />
+      <EntityGroupHeading name={row().name} count={row().count} expanded={expanded} onToggle={row().toggleExpanded} />
       <ReferenceDiagnostic status={row().diagnostic} />
-      <EntityRowCommands commands={row().commands} />
-      <Show when={row().expanded()}>
+      <EntityRowCommands commands={commands} />
+      <Show when={expanded()}>
         <EntityDetail detail={row().detail} />
         <MentionExcerptList excerpts={row().excerpts} onNavigate={row().navigate} />
         <ReferenceInterpretations evidence={row().interpretations} commands={row().interpretationCommands} />
