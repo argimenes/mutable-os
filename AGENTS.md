@@ -34,6 +34,20 @@ Check real callers as well as definitions. Start significant function documentat
 
 Apply Design Inspectability and Cumulative Engineering Intelligence at each increment. Use the [consolidated standard](metamorphosis/constitution/human-legibility.md) to examine responsibilities, dependencies, state topology and mutation flow before changing implementation. Document invariants, failure boundaries and meaningful breakpoints at the owning code. Review every signature above six parameters and smaller signatures with broad captures. Maintain foundational passports, compare behaviour and measured work, and record independent findings. The architect accepted foundational candidate `c64c472f60e104fa613360e9fe9a8880f328c4b5` and authorised I5 construction. The [roadmap](metamorphosis/specifications/chrysalis-i/roadmap.md) records the next review gate.
 
+### Historical Milestones and Branch Economy
+
+Maintain a single authoritative development trunk. Working branches should ordinarily be short-lived.
+
+Preserve significant accepted architectural milestones, language versions, experimental checkpoints and historical work through descriptive annotated Git tags.
+
+A tag must identify the actual checkpoint it describes. Experimental qualification must not be represented as production acceptance.
+
+Before retiring a branch, ensure that its significant history and unique contributions remain reachable.
+
+Do not move published milestone tags or introduce unnecessary permanent branches.
+
+Apply this policy proportionately: preserve meaningful milestones rather than tagging every implementation increment.
+
 ## Glossary
 
 - [Bounded-work check](metamorphosis/ontology/glossary.md#term-bounded-work) — A check that measures the work caused by an operation as unrelated data grows.
