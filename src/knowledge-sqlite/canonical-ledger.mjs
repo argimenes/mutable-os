@@ -48,13 +48,17 @@ function bindDeclaredActor(db, context, actor, actorGuid) {
 export function canonicalLedger(db,getAudit=()=>undefined){
  const receipt=id=>{
   const pendingReceipt = db.prepare(`
-    -- <site id="ledger.read-pending-operation-receipt" contributes="assertion:GatewayParticipationAuthority assertion:SemanticEventOutcomeCoherence"/>
+    -- <site id="ledger.read-pending-operation-receipt" contributes="assertion:GatewayParticipationAuthority assertion:SemanticEventOutcomeCoherence assertion:VerticalArchitecturalRealisationTrace"/>
     SELECT payload FROM PendingAuditMutation WHERE guid=?;
   `);
   const pending = pendingReceipt.get(id);
   if(pending)return {payload:JSON.parse(pending.payload),delivery:'pending'};
   const audit=getAudit();if(!audit)throw Error('Audit unavailable; prior mutation outcome cannot be resolved');
-  const row=audit.prepare('SELECT attributes FROM AuditMutation WHERE guid=?').get(id);
+  const deliveredReceipt = audit.prepare(`
+    -- <site id="ledger.read-delivered-operation-receipt" contributes="assertion:VerticalArchitecturalRealisationTrace"/>
+    SELECT attributes FROM AuditMutation WHERE guid=?;
+  `);
+  const row = deliveredReceipt.get(id);
   if(!row)return undefined;
   const metadata=JSON.parse(row.attributes??'null');if(!metadata?.receipt)throw Error('Audit mutation has no compatible operation receipt');
   return {payload:metadata.receipt,delivery:'delivered'};
@@ -80,7 +84,12 @@ export function canonicalLedger(db,getAudit=()=>undefined){
     const events=[...changes.values()].filter(e=>JSON.stringify(e.before)!==JSON.stringify(e.after)).map(e=>({...e,operation:e.before===null?'create':e.after===null?'remove':'update'}));
     const payload=JSON.stringify({version:2,kind:'canonical-mutation',request:serialized,result,timestampUtc:now,actorGuid,events});
     if(budget.bytes+Buffer.byteLength(payload)>16*1024*1024)throw Error('Canonical audit outbox full; no mutation committed');
-    db.prepare('INSERT INTO PendingAuditMutation VALUES(?,?,?)').run(operationId,now,payload);check();
+    const installReceipt = db.prepare(`
+      -- <site id="ledger.install-operation-with-receipt" contributes="assertion:VerticalArchitecturalRealisationTrace assertion:VerticalAttributedCommitmentContinuity"/>
+      INSERT INTO PendingAuditMutation VALUES(?,?,?);
+    `);
+    installReceipt.run(operationId,now,payload);
+    check();
     return {...result,revision:sqlRevision(db)};
    }).immediate();
   },

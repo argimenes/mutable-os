@@ -73,7 +73,7 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
 
   /** Dispatch that logical operation and keep an immutable retry image before
    * I/O. An outgoing result may retire recovery without publishing into a closed panel. */
-  /* <site id="cardex.retain-uncertain-operation" contributes="assertion:UncertainMutationContinuity"/> */
+  /* <site id="cardex.retain-uncertain-operation" contributes="assertion:UncertainMutationContinuity assertion:VerticalAttributedCommitmentContinuity"/> */
   async function submitEntity(request) {
     if (signal.aborted || !ready || busy || (attempt && attempt !== request)) return;
     const retry = !!attempt;
@@ -91,7 +91,7 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
       // Retrying its established receipt provides the successor an acknowledgement.
       if (!signal.aborted && recovery.get(cabinet) === request) recovery.delete(cabinet);
       attempt = undefined;
-      if (!signal.aborted) notice.textContent = 'Entity saved';
+      if (!signal.aborted) notice.textContent = retry ? 'Entity saved · original outcome confirmed' : 'Entity saved';
     } catch (error) {
       if (!retry && error.code !== 'uncertain') {
         if (!signal.aborted && recovery.get(cabinet) === request) recovery.delete(cabinet);
@@ -103,7 +103,11 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
       closeRevision++;
       if (!signal.aborted) {
         if (installed) {
-          renderForm(installed);
+          // The receipt describes the established operation. Another writer may
+          // already have advanced the Entity while this form was awaiting it.
+          // Reuse the exact current reader so the historical revision is never
+          // installed as an editable form, even if the notice arrived while busy.
+          void inspectRecord('entities', installed, notice.textContent);
           refresh();
         }
         renderRecovery();
@@ -112,8 +116,10 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
   }
 
   /** Select exact record details. A superseded form or retired Window cannot
-   * publish a late result, including after a participant navigation. */
-  function inspectRecord(family, target) {
+   * publish a late result, including after a participant navigation. When
+   * acknowledging a write, keep the outcome visible even if the exact read fails. */
+  /* <site id="cardex.inspect-current-record" contributes="assertion:VerticalArchitecturalRealisationTrace assertion:VerticalAttributedCommitmentContinuity"/> */
+  function inspectRecord(family, target, acknowledgement = '') {
     if (!mayNavigate()) return;
     const key = target?.target ?? (target?.namespace ? target : target?.id ?? target);
     const pending = { id: key?.id ?? key, target: key?.namespace ? key : undefined };
@@ -130,7 +136,8 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
     }, result => {
       if (form !== pending) return;
       const { record, status, message } = result;
-      notice.textContent = message ?? (status && status !== 'resolved' ? 'Record ' + status : '');
+      const diagnostic = message ?? (status && status !== 'resolved' ? 'Record ' + status : '');
+      notice.textContent = [acknowledgement, diagnostic].filter(Boolean).join(' · ');
       if (!record) return;
       if (typeof key === 'object' && key?.family === 'entities' &&
           entityReferenceKey(record.target) !== entityReferenceKey(key)) {

@@ -53,6 +53,7 @@ export function createIdentificationGateway(transport, themes, palette, allowWri
           }),
         });
       }
+      /* <site id="identity.delegate-writer-origin" contributes="assertion:GatewayParticipationAuthority assertion:VerticalArchitecturalRealisationTrace"/> */
       function borrowParticipation({ grant, signal }) {
         if (!allowWriteParticipation(grant)) throw Error('Writer participation delegation refused');
         return () => {

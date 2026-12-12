@@ -78,6 +78,7 @@ export function createGraphGateway(transport, current, participationFrom, allowM
 
       /** Build a guarded role. The calling Application's acquisition stays
        * independent of any coalesced request, including its observer and writer. */
+      /* <site id="graph.admit-mutation-role" contributes="assertion:GatewayParticipationAuthority assertion:VerticalArchitecturalRealisationTrace"/> */
       function borrowGraph({ grant, signal }, role) {
         if (role !== 'reader' && !allowMutation(grant, role)) throw Error('Knowledge mutation role refused');
         const activation = current();

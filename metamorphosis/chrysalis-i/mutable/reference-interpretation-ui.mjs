@@ -84,7 +84,7 @@ export function mountReferenceInterpretations(panel, view, knowledge, signal, op
 
   /** Show one captured source Property and offer a distinct Scry search. An
    * equivalent retry reuses the exact target, source and operation identity. */
-  /* <site id="ler.propose-reference-interpretation" contributes="assertion:AttributedReferenceReconciliation"/> */
+  /* <site id="ler.propose-reference-interpretation" contributes="assertion:AttributedReferenceReconciliation assertion:VerticalArchitecturalRealisationTrace"/> */
   function propose(handle, row, segments) {
     if (active?.busy || active?.attempt) throw Error('Resolve the current interpretation attempt first.');
     const current = view.historicalProperty?.(handle);

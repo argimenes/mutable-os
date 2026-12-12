@@ -125,6 +125,7 @@ const server = http.createServer(async (req, res) => {
     try {
       const admittedSession = session;
       const body = JSON.parse(Buffer.concat(chunks));
+      /* <site id="desktop.check-current-session" contributes="assertion:VerticalArchitecturalRealisationTrace"/> */
       const checkSession = () => {
         if (session !== admittedSession)
           throw Object.assign(Error('Desktop session retired'), { code: 'unavailable' });

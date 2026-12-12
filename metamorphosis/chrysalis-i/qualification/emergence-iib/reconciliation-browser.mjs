@@ -23,12 +23,14 @@ const lexical = randomUUID();
 const florence = '671ee7e7-ae1b-4a5a-9591-b40203d5108f';
 const actor = { id: randomUUID(), name: 'Witness researcher', createdUtc: new Date().toISOString() };
 const profile = { id: randomUUID(), actorId: actor.id, name: 'Research', preferences: {} };
+const peer = { id: randomUUID(), name: 'Independent reader', createdUtc: new Date().toISOString() };
+const peerProfile = { id: randomUUID(), actorId: peer.id, name: 'Peer', preferences: {} };
 let browser, server;
 try {
   await fs.mkdir(path.join(cabinet, '.mutable'), { recursive: true });
   await fs.mkdir(settings);
   await fs.writeFile(path.join(settings, 'profiles.json'),
-    JSON.stringify({ version: 1, selected: profile.id, actors: [actor], profiles: [profile] }));
+    JSON.stringify({ version: 1, selected: profile.id, actors: [actor, peer], profiles: [profile, peerProfile] }));
   const store = openCabinetKnowledge(cabinet);
   const target = store.write({ id: florence, operationId: randomUUID(), expected: null, fields: { name: 'Florence' } }).record;
   store.deliverAudit();
@@ -55,14 +57,23 @@ try {
   page.on('pageerror', error => errors.push(error.message));
   const writes = [];
   let loseAcknowledgment = false;
+  let holdBeforeHost;
+  let withheldReceipt;
   await page.route('**/file', async route => {
     const request = route.request().postDataJSON();
     if (request.op !== 'knowledge-confirm-reference') return route.continue();
-    writes.push(request.change);
+    writes.push(request);
+    if (holdBeforeHost) {
+      const barrier = holdBeforeHost;
+      holdBeforeHost = undefined;
+      barrier.arrived.resolve();
+      await barrier.resume.promise;
+    }
     if (!loseAcknowledgment) return route.continue();
     loseAcknowledgment = false;
     const response = await route.fetch();
     assert.equal(response.status(), 200, await response.text());
+    withheldReceipt = await response.json();
     await route.abort();
   });
   const panel = title => page.locator('.pane').filter({ has: page.locator('.titlebar strong', { hasText: new RegExp('^' + title + '$') }) });
@@ -96,11 +107,19 @@ try {
   await refresh.click();
   await reconcile.click();
   await proposal.getByText('Original identifier ' + lexical).waitFor();
-  async function chooseFlorence() {
+  /** Select another acknowledged participation without touching the proposal. */
+  async function selectParticipant(selected, declared) {
+    const profiles = page.locator('#local-profile');
+    if (!await profiles.evaluate(element => element.open)) await profiles.locator('summary').click();
+    await profiles.getByLabel('Active Profile', { exact: true }).selectOption(selected.id);
+    await profiles.locator('small').filter({ hasText: declared.id }).waitFor();
+    await profiles.locator('summary').click();
+  }
+  async function chooseFlorence(declared = actor) {
     await ler.getByRole('button', { name: 'Find candidate in Scry' }).click();
     await scry.getByLabel('Scry command').fill('@Florence');
     await scry.getByRole('button', { name: 'Florence', exact: true }).click();
-    await proposal.getByText(/Locally declared Actor Witness researcher/).waitFor();
+    await proposal.getByText(new RegExp('Locally declared Actor ' + declared.name)).waitFor();
   }
   await chooseFlorence();
   assert.equal(count(), 0);
@@ -108,6 +127,19 @@ try {
   assert.equal(writes.length, 0);
 
   await reconcile.click();
+  await chooseFlorence();
+  const barrier = { arrived: Promise.withResolvers(), resume: Promise.withResolvers() };
+  holdBeforeHost = barrier;
+  await confirm.click();
+  await barrier.arrived.promise;
+  try {
+    await selectParticipant(peerProfile, peer);
+    await selectParticipant(profile, actor);
+  } finally {
+    barrier.resume.resolve();
+  }
+  await proposal.getByText(/Participation retired/).waitFor();
+  assert.equal(count(), 0);
   await chooseFlorence();
   await fs.appendFile(saved, '\n');
   await confirm.click();
@@ -119,10 +151,15 @@ try {
   const retry = ler.getByRole('button', { name: 'Retry the same interpretation' });
   await retry.waitFor();
   assert.equal(count(), 1);
+  assert.equal(withheldReceipt.actorGuid, actor.id);
+  await selectParticipant(peerProfile, peer);
   await retry.click();
   await ler.getByText(/Confirmed interpretation · Florence · Actor/).waitFor();
   assert.equal(await ler.getByRole('button', { name: /^Florence ·/ }).count(), 0);
-  assert.deepEqual(writes[1], writes[2]);
+  const [committedRequest, recoveredRequest] = writes.slice(-2);
+  assert.deepEqual(committedRequest.change, recoveredRequest.change);
+  assert.equal(committedRequest.origin, recoveredRequest.origin);
+  assert.notEqual(committedRequest.participation, recoveredRequest.participation);
   assert.equal(count(), 1);
   assert.equal(await fs.readFile(saved, 'utf8'), bytes);
   await fs.writeFile(saved, replacement);
@@ -142,14 +179,21 @@ try {
 
   const db = new Database(path.join(cabinet,'.mutable','mutable.db'), {readonly:true});
   try {
-    const row = db.prepare('SELECT propertyId, lexical, actorGuid, targetGuid FROM ReferenceReconciliation').get();
-    assert.deepEqual(row, { propertyId: property.id, lexical, actorGuid: actor.id, targetGuid: target.id });
+    const row = db.prepare('SELECT propertyId, lexical, actorGuid, targetGuid, operationGuid FROM ReferenceReconciliation').get();
+    assert.deepEqual(row, { propertyId: property.id, lexical, actorGuid: actor.id, targetGuid: target.id, operationGuid: committedRequest.change.operationId });
     assert.equal(db.prepare('SELECT revision FROM Entity WHERE guid=?').pluck().get(florence), target.revision);
   } finally { db.close(); }
+  const audit = new Database(path.join(cabinet, '.mutable', 'audit.db'), { readonly: true });
+  try {
+    const receipt = audit.prepare('SELECT actorGuid, attributes FROM AuditMutation WHERE guid=?');
+    assert.equal(receipt.get(writes[0].change.operationId), undefined);
+    assert.equal(receipt.get(committedRequest.change.operationId).actorGuid, actor.id);
+    assert.deepEqual(JSON.parse(receipt.get(committedRequest.change.operationId).attributes).receipt.result.association, withheldReceipt);
+  } finally { audit.close(); }
   assert.deepEqual(errors, []);
   console.log(JSON.stringify({ chrome: browser.version(), missingGuidStillAuthored: true, dismissedWithoutWrite: true,
     replacementBeforeFirstReadRefused: true, staleEvidenceCleared: true, staleFileRefused: true,
-    equivalentRetry: true, originalPropertyPreserved: true, reopened: true }, null, 2));
+    retiredBeforeHostEntry: true, equivalentRetryAcrossActors: true, originalPropertyPreserved: true, reopened: true }, null, 2));
 } finally {
   await browser?.close();
   if (server?.exitCode === null && server.signalCode === null) {
