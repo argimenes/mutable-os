@@ -10,7 +10,7 @@ const root = fileURLToPath(new URL('../', import.meta.url)),
 await mkdir(out, { recursive: true });
 await build({
   absWorkingDir: root,
-  entryPoints: ['mutable/app.mjs'],
+  entryPoints: ['mutable/bootstrap.mjs'],
   bundle: true,
   platform: 'browser',
   format: 'esm',

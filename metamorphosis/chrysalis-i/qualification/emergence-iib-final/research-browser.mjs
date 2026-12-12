@@ -16,6 +16,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { interpretDocument } from '@metamorphosis/chrysalis-i1/media';
 import { openFoundation, restoreSnapshot } from '../../../../src/knowledge-sqlite/foundation.mjs';
+import { buildAgentQualificationBrowser } from '../agent-proposals/build.mjs';
 
 const pkg = fileURLToPath(new URL('../../', import.meta.url));
 const { chromium } = createRequire(path.join(pkg, '../../atlas-viewer/package.json'))('playwright-core');
@@ -26,6 +27,8 @@ const id = '671ee7e7-ae1b-4a5a-9591-b40203d5108f';
 const filename = '1510-10-03-[31a3f553].ink';
 const relative = path.join('documents', 'michelangelo-letters', filename);
 const evidence = {};
+const qualifyStyles = process.env.MUTABLE_AGENT_QUALIFICATION_COMPOSITION === '1';
+const qualificationAsset = path.join(temp, 'agent-qualification.js');
 const diagnostic = stage => {
   if (process.env.MUTABLE_CLOSE_DIAGNOSTICS === '1')
     console.error(JSON.stringify({ stage, at: new Date().toISOString(), host: child?.pid }));
@@ -50,6 +53,12 @@ async function start(cabinet) {
   child.stdout.resume();
   page = await browser.newPage({viewport:{width:1540,height:950}});
   page.setDefaultTimeout(12000);
+  if (qualifyStyles) {
+    await page.route('**/app.js', route => route.fulfill({
+      path: qualificationAsset,
+      contentType: 'application/javascript',
+    }));
+  }
   page.errors = [];
   page.requests = [];
   page.on('pageerror', error => page.errors.push(error.message));
@@ -162,6 +171,7 @@ function setRetirement(cabinet, op) {
 }
 
 try {
+  if (qualifyStyles) await buildAgentQualificationBrowser(qualificationAsset);
   browser = await chromium.launch({channel:'chrome'});
   const originalFile = path.join(research,relative);
   const original = await fs.readFile(originalFile);
@@ -354,6 +364,11 @@ try {
   }
 
   await proposeFlorence();
+  const discovered = await agent.getByLabel('Research provider').locator('option').allTextContents();
+  assert.deepEqual(discovered, qualifyStyles
+    ? ['Historical reference assistant', 'Scholarly emphasis assistant', 'Structural emphasis assistant']
+    : ['Historical reference assistant']);
+  evidence.providerDiscovery = { composition: qualifyStyles ? 'qualification' : 'shipping', labels: discovered };
   await agent.getByRole('button',{name:'Reject suggestion',exact:true}).click();
   await agent.waitFor({state:'hidden'});
   assert.equal(await dirty().count(),0);
@@ -423,11 +438,10 @@ try {
     staleRefused:true, retiredParticipationRefused:true, undoRedo:true, persistedOnlyAfterSave:true, acceptedOnce:true, reopened:true };
 
   let lastSaved = withProposal;
-  const styleCases = [
+  const styleCases = qualifyStyles ? [
     { key: 'italic', provider: 'Scholarly emphasis assistant', name: 'Italic', type: 'core/italic@1' },
-  ];
-  if (process.env.MUTABLE_BOLD_WITNESS === '1')
-    styleCases.push({ key: 'bold', provider: 'Structural emphasis assistant', name: 'Bold', type: 'core/bold@1' });
+    { key: 'bold', provider: 'Structural emphasis assistant', name: 'Bold', type: 'core/bold@1' },
+  ] : [];
   for (const style of styleCases) {
     await selectText('Florence witness');
     await launch('Research Agent');

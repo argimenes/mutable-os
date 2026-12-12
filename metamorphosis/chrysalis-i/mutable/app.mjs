@@ -21,17 +21,20 @@ import { cabinetDefinition } from './providers/cabinet.mjs';
 import { migrateBundledArrangement } from './providers/ib-migration.mjs';
 import { createAgentsGateway, requireAgentExecution } from './agents-gateway.mts';
 import { researchAgentDefinition } from './providers/research-agent.mts';
-import { createEntityReferenceAgent, createEmphasisAgent } from './providers/agent-proposal-schemas.mts';
-import { types as foundationTypes } from '@metamorphosis/chrysalis-i1/foundation';
+import { createEntityReferenceAgent } from './providers/agent-proposal-schemas.mts';
 import { editionProperties } from '../media/vocabulary.mjs';
-import { report } from './ui.mjs';
 /** Borrow a required role only for the requesting Application and its optional source. */
 function requireKnowledge(context, role, source) {
   const port = context.service(role, source);
   if (!port) throw Error('Graph Gateway unavailable');
   return port;
 }
-async function startBundledDesktop() {
+/** Start the real local Desktop around the installed Entity matching workflow.
+ * An independent entry may supply additional registrations at composition;
+ * their task, review and native roles still pass the individual authorities.
+ * @param {readonly import('./providers/agent-proposal-schemas.mts').AgentProposalExtension[]} additionalAgents
+ */
+export async function startBundledDesktop(additionalAgents = []) {
   const transport = await connectDesktop();
   const resources = createResourceService(transport, mediaServices());
   const environment = createRenderingEnvironments();
@@ -51,20 +54,7 @@ async function startBundledDesktop() {
       const agentExtensions = [
         createEntityReferenceAgent(editionProperties.entityReference,
           (context, signal) => requireKnowledge(context, graphRead, signal)),
-        createEmphasisAgent({
-          provider: { id: 'mutable/scholarly-emphasis@1', name: 'Scholarly emphasis assistant' },
-          schema: 'mutable/italic-proposal@1',
-          type: foundationTypes.italic,
-          label: 'italic emphasis',
-          installed: 'Italic emphasis added.',
-        }),
-        createEmphasisAgent({
-          provider: { id: 'mutable/structural-emphasis@1', name: 'Structural emphasis assistant' },
-          schema: 'mutable/bold-proposal@1',
-          type: foundationTypes.bold,
-          label: 'bold emphasis',
-          installed: 'Bold emphasis added.',
-        }),
+        ...additionalAgents,
       ];
       const approvedCaptureEffects = Object.freeze(agentExtensions.flatMap(entry => entry.effect ? [entry.effect] : []));
       return [
@@ -134,4 +124,3 @@ async function startBundledDesktop() {
   });
   return desktop;
 }
-startBundledDesktop().catch(report);

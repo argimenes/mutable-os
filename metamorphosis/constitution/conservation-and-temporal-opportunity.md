@@ -133,5 +133,5 @@ Ordinary isolated test doubles and fully sufficient simple implementations remai
 
 ## Glossary
 
-- [Coherence cadence](../ontology/glossary.md#term-coherence-cadence) is the boundary at which jointly governed work must be coherent.
+- [Coherence cadence](../ontology/glossary.md#coherence-cadence) is the boundary at which jointly governed work must be coherent.
 - [Bounded work](../ontology/glossary.md#term-bounded-work) measures operations while unrelated population increases.
