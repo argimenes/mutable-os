@@ -112,8 +112,11 @@ const count = (name,n) => group(name).getByRole('button',{name:name+' · '+n,exa
 /** Select visible text through native DOM UTF-16 boundaries, including spans
  * split by existing standoff renderers. The ensuing gesture uses real Flint. */
 async function selectText(text, last = false) {
+  await flow().focus();
+  // A reopened edition can still be restoring its caret after the focus
+  // gesture. Set the witness selection after that frame has settled.
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
   const selected = await flow().evaluate(async (element, { term, last }) => {
-    element.focus();
     const offset = last ? element.textContent.lastIndexOf(term) : element.textContent.indexOf(term);
     if (offset < 0) throw Error('Cannot select ' + term);
     const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
