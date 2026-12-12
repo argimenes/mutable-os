@@ -121,7 +121,7 @@ test('Commit-time retirement rolls back the staged Actor, Entity and durable rec
   try {
     Database.prototype.prepare = function (sql) {
       const statement = prepare.call(this, sql);
-      if (!sql.startsWith('INSERT INTO PendingAuditMutation')) return statement;
+      if (!/\bINSERT INTO PendingAuditMutation\b/.test(sql)) return statement;
       return { run(...args) {
         const result = statement.run(...args);
         staged = true;

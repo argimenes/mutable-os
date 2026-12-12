@@ -1,0 +1,37 @@
+(node:73140) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:73142) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: VerticalAttribution.RecoverAcrossParticipation renders current Entity after an older receipt
+not ok 1 - VerticalAttribution.RecoverAcrossParticipation renders current Entity after an older receipt
+  ---
+  duration_ms: 213.289625
+  location: '/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/qualification/emergence-iii-c/cardex-receipt.test.mjs:33:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The historical receipt must not reopen the earlier record revision
+    + actual - expected
+    
+    + 'Original'
+    - 'Later revision'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'Later revision'
+  actual: 'Original'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/qualification/emergence-iii-c/cardex-receipt.test.mjs:121:12)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 979.895167

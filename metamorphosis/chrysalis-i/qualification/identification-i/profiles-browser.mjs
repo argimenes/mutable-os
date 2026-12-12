@@ -63,6 +63,20 @@ try {
       }
       if (body?.op === 'knowledge-write' && response.ok && window.dropAcknowledgement) {
         window.dropAcknowledgement = false;
+        const receipt = await response.clone().json();
+        // Use the already-admitted role in this disposable Desktop to submit
+        // a separate, later edit. CARDex receives neither this response nor a
+        // substituted acknowledgement for its original operation.
+        window.advanceEntity = async () => {
+          const sendBody = request => send(url, { ...options, body: JSON.stringify(request) });
+          const active = await (await sendBody({ op: 'identity-read' })).json();
+          const later = await sendBody({
+            ...body, participation: active.participation, origin: active.participation,
+            change: { id: receipt.id, operationId: crypto.randomUUID(), expected: receipt.revision,
+              fields: { name: 'Later authorised revision' } },
+          });
+          return { status: later.status, record: await later.json() };
+        };
         throw Error('Qualification dropped a committed response');
       }
       return response;
@@ -148,8 +162,11 @@ try {
   await status('acknowledgement lost');
   await selectProfile('Second Profile · Second Actor');
   await toggleMenu();
+  const later = await page.evaluate(() => window.advanceEntity());
+  assert.equal(later.status, 200, JSON.stringify(later.record));
   await cardex.getByRole('button', { name: 'Retry submitted operation' }).click();
-  await status('Entity saved');
+  await status('original outcome confirmed');
+  await page.waitForFunction(() => document.querySelector('.record-form [aria-label="name"]')?.value === 'Later authorised revision');
   const committed = await page.evaluate(() => requests.filter(request => request.op === 'knowledge-write'));
   assert.equal(committed.length, 2);
   assert.deepEqual(committed[0].change, committed[1].change);
@@ -174,7 +191,10 @@ try {
   const audit = new Database(path.join(cabinet, '.mutable', 'audit.db'), { readonly: true });
   try {
     const entities = current.prepare('SELECT name,createdByActorGuid,revision FROM Entity').all();
-    assert.deepEqual(entities, [{ name: 'Attributed creation', createdByActorGuid: firstActor.id, revision: 0 }]);
+    assert.deepEqual(entities, [{ name: 'Later authorised revision', createdByActorGuid: firstActor.id, revision: 1 }]);
+    const original = JSON.parse(audit.prepare('SELECT attributes FROM AuditMutation WHERE guid=?')
+      .get(committed[0].change.operationId).attributes).receipt;
+    assert.equal(original.result.entity.name, 'Attributed creation');
     assert.equal(audit.prepare('SELECT actorGuid FROM AuditMutation WHERE guid=?').get(committed[0].change.operationId).actorGuid, firstActor.id);
   } finally { current.close(); audit.close(); }
   assert.deepEqual(await fs.readFile(path.join(cabinet, filename)), bytes);
@@ -194,7 +214,7 @@ try {
     chrome: browser.version(), profileRenameAndStartup: true, authoredBytesPreserved: true,
     independentReadings: true, applicationPanesPreserved: true, profileSwitchKnowledgeRequests: 0,
     committedUnderOriginalActor: firstActor.id, receiptRecoveredAcrossProfileSwitch: true, profileAcknowledgementRecovered: true,
-    pendingWriteRefusedAfterReselection: true, errors,
+    pendingWriteRefusedAfterReselection: true, laterRevisionShownAfterReceiptRecovery: true, errors,
   }, null, 2));
 } finally {
   await browser?.close();

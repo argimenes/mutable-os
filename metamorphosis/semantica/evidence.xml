@@ -1311,4 +1311,38 @@
     <observed>78 focused, 404 runtime and 147 SQLite cases passed. Chrome workflows exited successfully at the candidate. Both Flint/LER JSON results matched the corresponding III-A.1 results byte for byte.</observed>
     <limitations>One earlier run stalled during Chrome teardown after emitting result JSON. Work counters do not measure perceived timing.</limitations>
   </record>
+
+  <record id="EmergenceIIICStaleRetryPresentation" revision="14526f662619d209f2e187e3121ef1e1d471dc03" kind="reported-execution" producer="Emergence III-C qualification" locator="../verification/emergence-iii-c/evidence/cardex-baseline.tap" result="fail">
+    <contradicts ref="scenario:VerticalAttribution.RecoverAcrossParticipation" />
+    <procedure>Use CARDex with the real Cabinet service, hold back the original receipt, admit an independent edit and recover the exact original operation.</procedure>
+    <expected>SQLite retains the later change and the selected form displays its current revision.</expected>
+    <observed>The correct historical receipt was rendered as the editable current record even though SQLite held the later change.</observed>
+    <limitations>DOM and real SQLite. Chrome exercises the corrected path separately.</limitations>
+  </record>
+  <record id="EmergenceIIICCardexChrome" revision="29b1f66f8be007a3678bf683844f81f10887b61b" kind="reported-execution" producer="Emergence III-C qualification" locator="../verification/emergence-iii-c/evidence/profiles.json" result="pass">
+    <supports ref="scenario:IdentificationGateway.AdmittedOrigin" />
+    <supports ref="scenario:VerticalAttribution.RecoverAcrossParticipation" />
+    <procedure>Delay one CARDex request before host entry and withhold a separate committed HTTP response. Switch Profiles, advance the Entity through the admitted writer and retry through CARDex.</procedure>
+    <expected>Retired origin cannot commit. Recover the earlier Actor and retain the later Entity in the selected form.</expected>
+    <observed>The later Entity was visible and the delivered audit receipt independently preserved the earlier Actor and record. Native source bytes and independent reading presentation survived.</observed>
+    <limitations>Covers the Entity family in Chrome. Ticket and activation retirement are exercised separately.</limitations>
+  </record>
+  <record id="EmergenceIIICReferenceChrome" revision="29b1f66f8be007a3678bf683844f81f10887b61b" kind="reported-execution" producer="Emergence III-C qualification" locator="../verification/emergence-iii-c/evidence/explicit.json" result="pass">
+    <supports ref="scenario:IdentificationGateway.AdmittedOrigin" />
+    <supports ref="scenario:VerticalAttribution.RetireBeforeCommit" />
+    <supports ref="scenario:VerticalAttribution.RecoverAcrossParticipation" />
+    <supports ref="scenario:VerticalAttribution.SubstitutedIntent" />
+    <procedure>Drive LER and Scry against a saved Property. Hold the confirmation at HTTP entry, reselect the first Actor, then separately drop an installed result and switch Profiles. Probe the executing host with reader and revoked tickets, changed intent and a foreign Cabinet target.</procedure>
+    <expected>No ineligible mutation. Equivalent recovery preserves the original association, Actor and source bytes.</expected>
+    <observed>The host refused the retired Profile, wrong roles, expired activation and substituted intent. The UI associated the same saved Property under the original Actor and independent SQLite readback confirmed exactly one association and its audit receipt.</observed>
+    <limitations>Role and activation refusals used direct host requests within this trusted Desktop session.</limitations>
+  </record>
+  <record id="EmergenceIIICRelationalControls" revision="29b1f66f8be007a3678bf683844f81f10887b61b" kind="reported-execution" producer="Emergence III-C qualification" locator="../verification/emergence-iii-c/evidence/vertical.tap" result="pass">
+    <supports ref="scenario:VerticalAttribution.RelationalRealisation" />
+    <addresses ref="assertion:VerticalArchitecturalRealisationTrace" />
+    <procedure>Inspect pending and delivered SQLite operations, fail the receipt insert, interrupt audit delivery after commit and induce an SQL trigger that deliberately suppresses the pending insert.</procedure>
+    <expected>The clean path records canonical identity and receipt atomically. Rollback produces no association or receipt. An interrupted audit can redeliver without duplicate events. A broken insert is observed as a missing receipt.</expected>
+    <observed>The qualifying and adverse witnesses distinguished each state. Exact source and receipt queries used applicable indexes.</observed>
+    <limitations>Direct relational control in disposable databases complements Chrome. The outbox and audit writes occur in separate database transactions.</limitations>
+  </record>
 </evidence>

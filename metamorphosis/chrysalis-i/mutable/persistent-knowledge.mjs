@@ -13,7 +13,7 @@ import { createKnowledgeObservation } from './knowledge-observation.mjs';
 export const knowledgeReferenceBatchLimit = 100;
 
 /** Compose authenticated Application acquisitions with the Cabinet and current
- * participation sources. Only Entity mutation captures participation. */
+ * participation sources. Entity writes and historical confirmation capture participation. */
 export function createCabinetKnowledgeAccess(
   transport, current, readParticipation = () => undefined,
   { lifetime = transport.signal, beforeNotice } = {},
@@ -64,6 +64,7 @@ export function createCabinetKnowledgeAccess(
       const { ticket } = await acquireTicket(signal);
       check();
       signal?.throwIfAborted();
+      /* <site id="knowledge.dispatch-pinned-mutation" contributes="assertion:VerticalArchitecturalRealisationTrace"/> */
       const writes = op === 'knowledge-write' || op === 'knowledge-confirm-reference';
       const readScope = signal ? AbortSignal.any([owner, signal]) : owner;
       const result = await transport.call(op, { root: activation.root, ticket, ...request }, writes ? undefined : readScope);

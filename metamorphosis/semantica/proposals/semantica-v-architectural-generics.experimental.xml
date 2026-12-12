@@ -183,6 +183,27 @@
     <refinement>Final demand may release projection-specific observation and discardable state, never the Document itself. Re-acquisition must reflect current membership. Do not conflate presentation visibility with demand lifetime.</refinement>
   </specialisation>
 
+  <specialisation id="AttributedMutationEligibility" pattern="ConjunctiveEligibility" status="proposed">
+    <bind role="Subject" concept="concept:KnowledgeRecordWrite" aspect="one original admitted attributed mutation intent, not a subsequent receipt request"/>
+    <bind role="GoverningCondition" concept="concept:ParticipationSession" aspect="original eligible participation interval for new commitment" phases="admission invocation commitment"/>
+    <bind role="GoverningCondition" concept="concept:ApplicationGrant" aspect="applicable writer or reconciler admission and operation scope"/>
+    <bind role="GoverningCondition" concept="concept:CabinetKnowledgeAuthority" aspect="exact Cabinet activation and applicable canonical preconditions"/>
+    <bind role="ExecutingAuthority" concept="concept:CabinetKnowledgeAuthority" aspect="host and canonical writer independently resolve authority and commitment; ordinary delivery remains subject to its own acquisition"/>
+    <realises obligation="PhaseEligibility" assertion="assertion:VerticalAttributedCommitmentContinuity"/>
+    <realises obligation="RetiredEligibility" assertion="assertion:AttributedKnowledgeCommit"/>
+    <witness template="RetireOneCondition" scenario="scenario:VerticalAttribution.RetireBeforeCommit" extent="production attributed Entity and reference interpretation paths; test each applicable scope independently"/>
+    <witness template="RetireOneCondition" scenario="scenario:VerticalAttribution.RecoverAcrossParticipation" extent="post-commit ordinary delivery and fresh eligible recovery; original mutation scope is not revived"/>
+    <refinement>Original participation is indispensable to new attributed commitment, not an unqualified prerequisite for independently admitted receipt recovery. A local declaration does not establish authentication or a writer grant.</refinement>
+  </specialisation>
+  <specialisation id="AttributedMutationGeneration" pattern="GenerationScopedAuthority" status="proposed">
+    <bind role="StableIdentity" concept="concept:ActorIdentity" aspect="durable original declared Actor, not Profile or participation token"/>
+    <bind role="Generation" concept="concept:ParticipationSession" aspect="exact admitted original participation interval"/>
+    <bind role="Acquisition" concept="concept:KnowledgeRecordWrite" aspect="one pending attributed mutation bound to its original interval"/>
+    <realises obligation="ExactGenerationAdmission" assertion="assertion:AttributedKnowledgeCommit"/>
+    <realises obligation="NoGenerationResurrection" assertion="assertion:ParticipationLifetimeContinuity"/>
+    <witness template="ReplaceDuringPendingWork" scenario="scenario:VerticalAttribution.RetireBeforeCommit" extent="Profile switch and same-Actor reselection; preserve independent writer admission"/>
+    <refinement>A new participation interval cannot perform a retired original mutation. Recovering an already established receipt is a separate eligible operation, not a resurrection of the original interval. A durable Actor may appear in more than one Profile.</refinement>
+  </specialisation>
   <composition id="RequiredServiceRetirementAcrossCommit" status="architect-proposed">
     <include specialisation="ServiceConjunctiveEligibility" alias="eligibility"/>
     <include specialisation="ServiceIndependentConsumers" alias="independence"/>
@@ -280,6 +301,42 @@
     <realises assertion="assertion:DocumentNegotiationAndLeaseIndependence"/>
     <witness scenario="scenario:DocumentGateway.NarrowNegotiationRetirement" extent="production native authority and generation controls"/>
     <witness scenario="scenario:DocumentGateway.AdoptionRetirementAcrossCommit" extent="production Adoption commitment boundary; report any unsupported recovery separately"/>
+  </composition>
+
+  <composition id="AttributedCommitmentAcrossParticipation" status="architect-proposed">
+    <include specialisation="AttributedMutationEligibility" alias="eligibility"/>
+    <include specialisation="AttributedMutationGeneration" alias="generation"/>
+    <requires concept="concept:CommittedOutcomeIntegrity"/>
+    <requires assertion="assertion:AttributedKnowledgeCommit"/>
+    <requires assertion="assertion:AttributedReferenceReconciliation"/>
+    <requires assertion="assertion:IdentificationIsNotAuthorisation"/>
+    <requires assertion="assertion:VerticalArchitecturalRealisationTrace"/>
+    <join left="eligibility.Subject" right="generation.Acquisition" relation="same selected acquisition"/>
+    <applicability>One explicitly attributed canonical mutation has an original qualified intent and participation interval, an executing authority, an atomic canonical commitment and a durable receipt. A successor interval or independent eligible receipt operation may exist.</applicability>
+    <derived-obligation id="OriginalIntentAtCommit" derivation="architect-authored composition rule">
+      <from specialisation="AttributedMutationEligibility" obligation="PhaseEligibility"/>
+      <from specialisation="AttributedMutationGeneration" obligation="ExactGenerationAdmission"/>
+      <ensures>Carry the selected operation's identity, qualified subject, target, domain preconditions and original participation from frontend command to host and canonical transaction. At each applicable boundary the owning authority verifies its own conditions; never accept caller-supplied attribution as proof.</ensures>
+    </derived-obligation>
+    <derived-obligation id="RetirementDoesNotRewriteOutcome" derivation="architect-authored composition rule">
+      <from specialisation="AttributedMutationEligibility" obligation="RetiredEligibility"/>
+      <from specialisation="AttributedMutationGeneration" obligation="NoGenerationResurrection"/>
+      <from concept="concept:CommittedOutcomeIntegrity"/>
+      <ensures>Retirement before commitment refuses the original ineligible mutation. Retirement after commitment cannot reattribute or reverse it. An independently authorised equivalent retry may recover the existing receipt without performing a second mutation; ordinary delivery is not the authoritative outcome.</ensures>
+      <preserves aspect="established canonical outcome, original Actor and operation receipt" condition="Commitment preceded retirement; subsequent authorised changes retain their own independent history and authority."/>
+    </derived-obligation>
+    <derived-obligation id="RelationalCommitmentContinuity" derivation="architect-authored composition rule">
+      <from specialisation="AttributedMutationEligibility" obligation="PhaseEligibility"/>
+      <from concept="concept:CommittedOutcomeIntegrity"/>
+      <ensures>The canonical transaction atomically installs the admitted mutation and corresponding receipt; the independent audit-delivery contract preserves the original payload and identities. Relational constraints, SQL predicates and indexed access paths contribute according to their actual responsibilities. Do not require persistence of transient participation tokens or infer authorisation from a foreign key.</ensures>
+      <preserves aspect="historical identities, authored Document source and existing independently eligible records" condition="No separate authorised mutation changes those resources."/>
+    </derived-obligation>
+    <realises assertion="assertion:VerticalAttributedCommitmentContinuity"/>
+    <realises assertion="assertion:VerticalArchitecturalRealisationTrace"/>
+    <witness scenario="scenario:VerticalAttribution.RetireBeforeCommit" extent="actual UI-to-SQL paths and independent authority refusal"/>
+    <witness scenario="scenario:VerticalAttribution.RecoverAcrossParticipation" extent="actual receipt, original attribution, audit and subsequent observation"/>
+    <witness scenario="scenario:VerticalAttribution.SubstitutedIntent" extent="exact intent equivalence and foreign authority isolation"/>
+    <witness scenario="scenario:VerticalAttribution.RelationalRealisation" extent="actual SQL schema, statements, rollback, and bounded access-path evidence"/>
   </composition>
 
   <experiment id="ArchitecturalGenericsUtility">

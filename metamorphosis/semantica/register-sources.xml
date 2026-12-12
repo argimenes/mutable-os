@@ -10,6 +10,7 @@
   <adopt path="revisions/resident-gateways-symbiosis-i.xml" />
   <adopt path="revisions/emergence-iii-a1.xml" />
   <adopt path="revisions/emergence-iii-b.xml" />
+  <adopt path="revisions/emergence-iii-c.xml" />
   <siteScope path="metamorphosis/chrysalis-i" />
   <siteScope path="src/knowledge-sqlite" />
 </registerSources>

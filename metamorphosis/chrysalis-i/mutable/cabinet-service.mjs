@@ -139,6 +139,7 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
       return root.knowledge.resolve(ids);
     }
     if (op === 'knowledge-historical-references' || op === 'knowledge-confirm-reference') {
+      /* <site id="service.authorize-reference-interpretation" contributes="assertion:AttributedReferenceReconciliation assertion:VerticalArchitecturalRealisationTrace"/> */
       const confirming = op === 'knowledge-confirm-reference';
       if (confirming && root.knowledgeTickets.get(ticket) !== 'reconciler')
         throw Error('Reference reconciliation capability required');
@@ -176,7 +177,7 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
     }
     if (op !== 'knowledge-write') throw Error('Unknown Knowledge operation');
 
-    /* <site id="service.authorize-knowledge-write" contributes="assertion:GatewayParticipationAuthority"/> */
+    /* <site id="service.authorize-knowledge-write" contributes="assertion:GatewayParticipationAuthority assertion:VerticalArchitecturalRealisationTrace"/> */
     if (root.knowledgeTickets.get(ticket) !== 'writer') throw Error('Knowledge writer capability required');
     let result;
     try {

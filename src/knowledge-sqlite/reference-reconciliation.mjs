@@ -14,7 +14,7 @@ import { expected, guid, historicalGuid } from './canonical-ledger.mjs';
  * scope. The caller compares the stored lexical value with the authored file. */
 export function prepareReferenceInterpretationLookup(db) {
   const query = db.prepare(`
-    -- <site id="reconciliation.find-exact-source" contributes="assertion:AttributedReferenceReconciliation assertion:CrossLanguageArchitecturalTraceability"/>
+    -- <site id="reconciliation.find-exact-source" contributes="assertion:AttributedReferenceReconciliation assertion:CrossLanguageArchitecturalTraceability assertion:VerticalArchitecturalRealisationTrace"/>
     SELECT * FROM ReferenceReconciliation
     WHERE documentGuid = ? AND propertyId = ? AND sourceFingerprint = ?
     ORDER BY guid
@@ -40,16 +40,21 @@ export function confirmReferenceInterpretation(db, ledger, request, { check, ver
     const original = db.prepare('SELECT deletedUtc FROM Entity WHERE guid = ?').get(source.lexical);
     if (original && !original.deletedUtc)
       throw Error('The authored reference already identifies an available Entity. Edit the annotation to change it.');
-    const entity = db.prepare('SELECT revision, deletedUtc FROM Entity WHERE guid = ?').get(target);
+    const findCandidate = db.prepare(`
+      -- <site id="reconciliation.read-target-revision" contributes="assertion:VerticalArchitecturalRealisationTrace assertion:AttributedReferenceReconciliation"/>
+      SELECT revision, deletedUtc FROM Entity WHERE guid = ?;
+    `);
+    const entity = findCandidate.get(target);
     if (!entity || entity.deletedUtc) throw Error('Candidate Entity is unavailable or retired');
     if (entity.revision !== revision) throw Error('Candidate Entity revision changed. Select the candidate again.');
     if (prepareReferenceInterpretationLookup(db)(source).length)
       throw Error('This saved Property already has an interpretation. Inspect the current evidence.');
     const id = randomUUID();
     const insert = db.prepare(`
+      -- <site id="reconciliation.install-attributed-association" contributes="assertion:VerticalArchitecturalRealisationTrace assertion:AttributedReferenceReconciliation"/>
       INSERT INTO ReferenceReconciliation
         (guid, documentGuid, propertyId, lexical, sourceFingerprint, targetGuid, actorGuid, confirmedUtc, operationGuid)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?);
     `);
     context.change('ReferenceReconciliation', id, () =>
       insert.run(id, source.document, source.property, source.lexical, source.fingerprint, target,
