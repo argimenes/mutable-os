@@ -68,7 +68,7 @@ const launcher = (page, application) => page.locator('#launcher').getByRole('but
  * each measured update. Interval time includes native work and two frames.
  */
 async function qualifyNativeFarMoves({ page, ler, cardex, group, flint, additional }) {
-  const sort = ler.getByLabel('Sort entities');
+  const sort = ler.getByLabel(lerTitle === 'LER' ? 'Sort local mentions' : 'Sort entities', { exact: true });
   const orderBefore = await page.evaluate(() => ({ ...window.semantexQualification?.placement }));
   await sort.selectOption('Name');
   const explicitNameSort = await page.evaluate(before => {
@@ -254,9 +254,13 @@ try {
   const query = scry.getByLabel('Scry command');
   const group = ler.locator('.mention-group').filter({ has: page.getByRole('button', { name: /^Florence · [0-9]+$/ }) });
   const florenceButton = n => group.getByRole('button', { name: 'Florence · ' + (originalFlorence + n), exact: true });
-  const count = n => ler.locator('button.group-title')
-    .filter({ hasText: new RegExp('^Florence · ' + (originalFlorence + n) + '$') })
-    .waitFor({ state: 'attached' });
+  const count = n => page.waitForFunction(({ title, label }) => {
+    const instrument = [...document.querySelectorAll('.pane')].find(
+      pane => pane.querySelector('.titlebar strong')?.textContent === title,
+    );
+    return !!instrument && Array.from(instrument.querySelectorAll('button.group-title'))
+      .some(heading => heading.textContent === label);
+  }, { title: lerTitle, label: 'Florence · ' + (originalFlorence + n) });
   // The optional laboratory may overlap Flint. Use the existing
   // keyboard-activation convention for those exact named controls.
   const activateLER = button => lerTitle === 'LER' ? button.click() : button.press('Enter');
@@ -280,7 +284,9 @@ try {
       .filter({ hasText: /^Unrelated witness 0 · 1$/ }).waitFor({ state: 'attached' });
   } catch (error) {
     console.error(JSON.stringify({ stage: 'initial qualified rows', additional, launcher: lerTitle,
-      rows: await ler.locator('.mention-group').count(),
+      rows: await ler.locator('.mention-group').count(), expectedFlorence: originalFlorence + 1,
+      matchingHeadings: await ler.locator('button.group-title').filter({ hasText: /Florence|671ee7e7/ }).allTextContents(),
+      notice: await page.locator('#notice').textContent(),
       status: await ler.getByRole('status').allTextContents(),
       transport: await page.evaluate(() => ({ operations: calls.slice(-24), referenceBatches })),
       pageErrors: errors }));
