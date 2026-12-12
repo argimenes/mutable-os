@@ -68,6 +68,14 @@ A **Block entity** is an authoritative owned Block, distinct from the scholarly 
 
 **Managed Text Range / Text Layer.** A managed Text Range is an identified textual contribution with mutable placement, presentation and canonical participation. A Text Layer groups such ranges for bulk operations. Ranges may interleave in a common materialised sequence. A Standoff segment annotates an extent or gap; an independently managed marker may contribute text at that gap. [Contracts](../specifications/chrysalis-i/text-layers.md)
 
+## Semantica glossary
+
+<a id="concept-semantic-triangulation"></a>
+
+### Semantic Triangulation
+
+Reciprocal inquiry into a consequential concept through multiple perspectives, such as its purpose, behaviour, boundaries and history. Contributors use these perspectives to expose differences in understanding and preserve significant misunderstandings and their remedies in the project's shared semantic knowledge. [Constitutional principle](../constitution/principles.md#principle-of-semantic-triangulation)
+
 ## Implementation glossary
 
 The identifiers below are stable link targets for source comments and specifications. Coordinate examples describe the Chrysalis implementation. The historical vocabulary above retains the meanings used in earlier investigations.

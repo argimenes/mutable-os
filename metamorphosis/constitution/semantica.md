@@ -15,6 +15,8 @@ Scale the record to the decision. Correcting a link needs the link checked. Repa
 
 Distinguish a declared architectural relationship from a dependency inferred by inspecting code. For example, a consumer calling an SDK capability depends directly on the contract. Naming a particular provider as a direct dependency requires separate evidence. Say which intermediate contract or capability connects the participants. Record gaps, competing readings and unrepresented relationships where they affect a decision. An unresolved question carries no normative force.
 
+During **Resolve** and **Specify**, apply Semantic Triangulation when different readings of a fundamental concept would change an architectural decision. Compare what the readings imply in concrete cases, including where Mutable uses a familiar term differently. Surface consequential assumptions to the architect before formalising them. Preserve the misunderstanding and its remedy in the existing glossary, passport, brief or decision record that future contributors will consult. Phase II's correction of the assumed Cell-to-SPAN relationship is an example of preserving such a discovery. [Principle](principles.md#principle-of-semantic-triangulation) · [Phase II correction](phase-ii-directive.md#7-correct-an-earlier-assumption-about-cell-to-span-cardinality)
+
 ### Provisional Realisation
 
 Before supplying deliberately incomplete or simulated functionality in place of an admitted requirement, obtain an explicit human architect decision for the particular capability, environment, purpose and limits. Record the owner, contract, protected guarantees, intended experience, current limitations and review or retirement trigger in the decision register. A test double can qualify only the behaviour it exercises. Qualify real behaviour through real authority paths. Fully sufficient simple implementations follow the ordinary lifecycle. [Adopted restriction](conservation-and-temporal-opportunity.md#b5-restricted-provisional-realisation-corollary-of-temporal-opportunity) · [Decision register](../decisions/register.md)
@@ -49,6 +51,7 @@ Separate discoveries about existing behaviour from proposals to change intended 
 
 ## Glossary
 
+- [Semantic Triangulation](../ontology/glossary.md#concept-semantic-triangulation) — Inquiry scaled to the consequences of a difference in understanding.
 - [Nexus](../ontology/glossary.md#term-nexus) — An operation whose correctness or cost has disproportionate consequences for its callers.
 - [Qualification](../ontology/glossary.md#term-qualification) — Evidence used to judge a scoped requirement at an identified revision.
 - [Lifetime-scoped observation](../ontology/glossary.md#concept-lifetime-scoped-observation) — A provider accepts revocable registrations and rechecks eligibility before entering each callback.

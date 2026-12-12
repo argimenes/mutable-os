@@ -908,4 +908,9 @@
     <when>Review evidence under a materialised, partially changed or withdrawn requirement, using a real decision record and bounded counterfactuals explicitly identified as such.</when>
     <ensures>Retain or revise necessary rework when justified; retire obsolete contingent liabilities without misrepresenting historical costs or current defects. The chosen disposition preserves current obligations and records its rationale, owner and evidence.</ensures>
   </scenario>
+  <scenario id="SemanticTriangulation.SharedTermDifferentMeaning" exercises="assertion:ConsequentialConceptualAlignment" boundary="identity" origin="revisions/semantic-triangulation.xml#SemanticTriangulation.SharedTermDifferentMeaning">
+    <given>Contributors use the same term, Document identity, while one reading identifies a Document by its filename and another identifies it independently of that locator.</given>
+    <when>The contributors compare what must survive a rename, examine the existing identity contract and ask the human architect to clarify the consequential difference before formalising any new guarantee.</when>
+    <ensures>The intended identity and the consequence for references are explicit. The significant misunderstanding and its remedy are preserved in the existing shared semantic record, with the inquiry proportionate to the decision.</ensures>
+  </scenario>
 </scenarios>

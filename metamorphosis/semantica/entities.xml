@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Glossary: Retirement disposition is the private membership intent for one release. See ../ontology/glossary.md#concept-retirement-disposition. -->
+<!-- Semantic Triangulation is reciprocal, proportionate inquiry into consequential concepts. See ../ontology/glossary.md#concept-semantic-triangulation. -->
 <entities version="0.2" status="provisional" domain="Mutable-Chrysalis">
+  <principle id="SemanticTriangulation" definition="Use multiple perspectives and reciprocal questioning to expose consequential differences in conceptual understanding, and preserve significant misunderstandings and their remedies." />
   <principle id="ConservationOfSemanticGranularity" definition="Preserve useful qualified knowledge of the exact change across boundaries unless loss of granularity is justified by contract, correctness and measured total cost." />
   <principle id="NonRediscovery" definition="Retain economical access to established information when validity, reuse and total maintenance cost justify it; a corollary of existing nexus and work conservation disciplines." />
   <principle id="DemandProportionalComputation" definition="Discretionary derived work follows eligible demand, required fidelity and provider disposition, without weakening unconditional authoritative obligations." />
