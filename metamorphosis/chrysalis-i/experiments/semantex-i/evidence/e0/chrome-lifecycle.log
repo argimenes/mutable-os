@@ -1,0 +1,12 @@
+qualification-research
+{"stage":"Chrome close started","at":"2026-12-12T08:53:29.719Z"}
+
+repeat-qualification-research
+{"stage":"Chrome close started","at":"2026-12-12T08:54:54.871Z"}
+2026-12-12T08:55:12.606Z pw:browser [pid=807] <gracefully close end>
+{"stage":"Chrome close finished","at":"2026-12-12T08:55:12.606Z"}
+
+shipping-research
+{"stage":"Chrome close started","at":"2026-12-12T08:52:47.131Z"}
+2026-12-12T08:53:09.759Z pw:browser [pid=239] <gracefully close end>
+{"stage":"Chrome close finished","at":"2026-12-12T08:53:09.760Z"}
