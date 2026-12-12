@@ -1,0 +1,10 @@
+Production 2e46e714efe2440da23562e10cbc0306860e60fd
+Experiment 9d9ee3fc96a668cf628d9c8909fa4160b27341b5
+Merge-tree exit 1
+Auto-merging metamorphosis/chrysalis-i/extensions/edition-context.mts
+Auto-merging metamorphosis/chrysalis-i/extensions/edition-ports.mts
+Auto-merging metamorphosis/chrysalis-i/extensions/edition.mts
+Auto-merging metamorphosis/chrysalis-i/qualification/emergence-iib-final/research-browser.mjs
+CONFLICT (content): Merge conflict in metamorphosis/chrysalis-i/qualification/emergence-iib-final/research-browser.mjs
+Auto-merging metamorphosis/semantica/locations.xml
+CONFLICT (content): Merge conflict in metamorphosis/semantica/locations.xml

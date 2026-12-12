@@ -1,0 +1,38 @@
+(node:91496) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:91497) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: reselecting the same exact intent cannot make its first request current again
+not ok 1 - reselecting the same exact intent cannot make its first request current again
+  ---
+  duration_ms: 2.464708
+  location: '<disposable checkout>/metamorphosis/chrysalis-i/experiments/semantex-i/primitive-controls.test.mts:66:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+
+    + 'Current Entity · Stale read'
+    - 'Current Entity · New read'
+                        ^
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'Current Entity · New read'
+  actual: 'Current Entity · Stale read'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<disposable checkout>/metamorphosis/chrysalis-i/experiments/semantex-i/primitive-controls.test.mts:89:10)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 102.794
