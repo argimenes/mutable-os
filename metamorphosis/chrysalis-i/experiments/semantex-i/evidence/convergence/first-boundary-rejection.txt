@@ -1,0 +1,10 @@
+Earlier executable 5a9e45c4135bbbdde6c7b9f37e7100180ba5beb0
+not ok 83 - Semantex composition and consumers use explicit isolated experiment dependencies
+  error: 'experiments/semantex-i/agent-review-components.tsx → ../../mutable/providers/research-review-controller.mts'
+not ok 353 - the shipping Desktop and its dependencies are Application-independent
+    +   'experiments/semantex-i/agent-review-components.tsx:7 imports application mutable/providers/research-review-controller.mts',
+    +   'experiments/semantex-i/agent-review-view.tsx:7 imports application mutable/providers/research-review-controller.mts',
+    +   'experiments/semantex-i/agent-review-view.tsx:8 imports application mutable/providers/research-agent.mts'
+    0: 'experiments/semantex-i/agent-review-components.tsx:7 imports application mutable/providers/research-review-controller.mts'
+    1: 'experiments/semantex-i/agent-review-view.tsx:7 imports application mutable/providers/research-review-controller.mts'
+    2: 'experiments/semantex-i/agent-review-view.tsx:8 imports application mutable/providers/research-agent.mts'

@@ -1,0 +1,12 @@
+{
+  "legacy": {
+    "bundleBytes": 1098417,
+    "gzipBytes": 248575
+  },
+  "generated": {
+    "bundleBytes": 1140583,
+    "gzipBytes": 258627,
+    "solidRuntimeBytes": 33517,
+    "experimentImplementationBytes": 8083
+  }
+}

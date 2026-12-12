@@ -1,0 +1,4 @@
+Wrong gesture signature
+AgentReview.stx:22:9: Binding type of controller.close is callback:void, expected callback:string
+Undeclared native writer
+AgentReview.stx:29:9: Unknown binding controller.nativeWriter
