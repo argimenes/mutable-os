@@ -81,10 +81,11 @@ def read_markup(filename, source):
 def read_architecture():
     """Resolve experimental declarations in memory against canonical IDs and boundaries."""
     canonical = Inventory.from_registers(REGISTERS)
-    architecture = validate(ET.parse(PROPOSAL).getroot(), canonical)
     proposed_revisions = {
         'semantex-i-candidate.experimental.xml': 'SemantexIInstrumentRealisation',
         'semantex-ia-iia-candidate.experimental.xml': 'SemantexIAIIAConstructiveArchitecture',
+        'emergence-iii-d1-reference.experimental.xml': 'EmergenceIIID1AgentIntentIntegrity',
+        'semantex-iib-convergence-i.experimental.xml': 'SemantexIIBConstructiveEconomy',
     }
     declarations = []
     scenarios = list(ET.parse(REGISTERS / 'scenarios.xml').getroot())
@@ -114,6 +115,14 @@ def read_architecture():
             raise ValueError(f'Missing candidate prose in {node.attrib["id"]}')
         if kind == 'scenario' and node.get('boundary') not in canonical.boundaries:
             raise ValueError(f'Unknown candidate boundary {node.get("boundary")}')
+    # II-B's pattern is projected only into this experiment's typed inventory.
+    document = ET.parse(PROPOSAL).getroot()
+    fragment = ET.parse(REGISTERS / 'proposals' / 'semantex-iib-latest-eligible-intent.experimental.xml').getroot()
+    for form, successor in (('pattern', 'specialisation'), ('specialisation', 'composition')):
+        for entry in fragment.findall(form):
+            index = next(index for index, child in enumerate(document) if child.tag == successor)
+            document.insert(index, entry)
+    architecture = validate(document, Inventory(references, canonical.boundaries))
     anchors = {locator.attrib['ref'] for locator in ET.parse(REGISTERS / 'locations.xml').iter('locator')}
     return architecture.specialisations, references, scenarios, anchors
 

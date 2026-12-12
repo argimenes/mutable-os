@@ -131,11 +131,14 @@ export function mentionSummaryDefinition(): ApplicationDefinition {
 
 /** Register a read-only exact Entity tool with no edition or Document borrow.
  * Its own Solid and host lifetime owns the same generated primitives as LER. */
-export function exactRecordDefinition(): ApplicationDefinition {
+export function exactRecordDefinition(exposeWithdrawal?: (withdraw: () => void) => void): ApplicationDefinition {
   return {
     key: 'mutable/semantex-exact-record@1', title: 'Exact Entity · Semantex', icon: 'browse', persistent: false,
     start(context) {
-      const reader = context.service(graphRead, context.signal) as KnowledgeReader | undefined;
+      // The qualification control retires the actual borrow, while its window and peers stay mounted.
+      const borrow = new AbortController();
+      const reader = context.service(graphRead, AbortSignal.any([context.signal, borrow.signal])) as KnowledgeReader | undefined;
+      exposeWithdrawal?.(() => borrow.abort());
       const panel = context.window({ x: 24, y: 95, width: 360, height: 230, z: 0 }).body;
       panel.classList.add('instrument');
       mountForSource(context, signal => render(() => {

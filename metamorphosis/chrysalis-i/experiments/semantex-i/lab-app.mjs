@@ -70,7 +70,9 @@ async function startSemantexLaboratory() {
       createScryDefinition(context => borrowGraphRole(context, graphRead, context.sourceSignal)),
       semantexLERDefinition(environment, options.has('compare'), counters),
       semantexLERDefinition(environment, options.has('compare'), counters, true),
-      exactRecordDefinition(),
+      exactRecordDefinition(options.has('reader-retirement-witness')
+        ? withdraw => { window.semantexWithdrawExactReader = withdraw; }
+        : undefined),
       mentionSummaryDefinition(),
     ],
   });

@@ -119,10 +119,10 @@ try {
   });
   // The production host serves the HTML asset at exactly "/". Attach the
   // laboratory layout after document creation, before its entry module runs.
-  await page.addInitScript(({ absentGraph }) => {
+  await page.addInitScript(({ absentGraph, readerRetirement }) => {
     const search = absentGraph ? '/?compare=1&measure=1&without-graph=1' : '/?compare=1&measure=1';
-    history.replaceState(null, '', search + location.hash);
-  }, { absentGraph });
+    history.replaceState(null, '', search + (readerRetirement ? '&reader-retirement-witness=1' : '') + location.hash);
+  }, { absentGraph, readerRetirement: process.env.SEMANTEX_READER_RETIREMENT === '1' });
   await page.goto(line.match(/http:\/\/\S+/)[0]);
   const flint = panel(page, 'Flint');
   await flint.locator('.tree button').filter({ hasText: filename }).click();
@@ -319,6 +319,18 @@ async function qualifyConstructiveReads(page, flint, laterId, bytes) {
   await exact.getByText('No exact Entity selected', { exact: true }).waitFor();
   await ler.getByText('Current Entity · Florence', { exact: true }).waitFor();
   assert.equal(await ler.getByLabel('Filter entities').inputValue(), 'Florence');
+  if (process.env.SEMANTEX_READER_RETIREMENT === '1') {
+    await recordId.fill(laterId);
+    await exact.getByText('Current Entity · Siena', { exact: true }).waitFor();
+    const state = await page.evaluate(() => {
+      window.semantexWithdrawExactReader();
+      return [...document.querySelectorAll('[role="status"]')].map(node => node.textContent);
+    });
+    console.log(JSON.stringify({ readerWithdrawn: true, statusesAtWithdrawal: state }));
+    assert.equal(state.includes('Current Entity · Siena'), false, 'retired Graph result remains current');
+    await ler.getByText('Current Entity · Florence', { exact: true }).waitFor();
+    assert.equal(await exact.isVisible(), true);
+  }
   assert.equal(await flint.locator('.tabbar .current').filter({ hasText: '•' }).count(), 0);
   assert.equal(await fs.readFile(source, 'utf8'), bytes);
   assert.deepEqual(errors, []);
