@@ -28,6 +28,7 @@ const filename = 'Michelangelo.ink';
 const source = path.join(cabinet, filename);
 const title = 'LER · Semantex';
 const absentGraph = process.env.SEMANTEX_ABSENT_GRAPH === '1';
+const constructive = process.env.SEMANTEX_PRIMITIVES === '1';
 const florence = '671ee7e7-ae1b-4a5a-9591-b40203d5108f';
 let server;
 let browser;
@@ -45,12 +46,15 @@ function measureOpen(page, title, ready) {
 const errors = [];
 const requests = [];
 let holdReferences;
+let holdInspection;
 let addOfflineFailure = false;
 
 try {
   await fs.mkdir(path.join(cabinet, '.mutable'), { recursive: true });
   const store = openCabinetKnowledge(cabinet);
   const record = store.write({ id: florence, operationId: randomUUID(), expected: null, fields: { name: 'Florence', description: 'City in Tuscany' } }).record;
+  const siena = store.write({ id: randomUUID(), operationId: randomUUID(), expected: null,
+    fields: { name: 'Siena' } }).record;
   const retired = store.write({
     id: randomUUID(), operationId: randomUUID(), expected: null, fields: { name: 'Retired witness' },
   }).record;
@@ -92,6 +96,16 @@ try {
     requests.push(request);
     if (addOfflineFailure && ['knowledge-acquire', 'knowledge-status'].includes(request.op))
       return route.fulfill({ status: 400, json: { error: 'Knowledge unavailable in the witness' } });
+    if (holdInspection && request.op === 'knowledge-inspect' && request.recordId === holdInspection.id) {
+      const gate = holdInspection;
+      holdInspection = undefined;
+      const response = await route.fetch();
+      gate.arrived.resolve();
+      await gate.deliver.promise;
+      await route.fulfill({ response }).catch(() => {});
+      gate.released.resolve();
+      return;
+    }
     if (holdReferences && request.op === 'knowledge-references') {
       const gate = holdReferences;
       holdReferences = undefined;
@@ -114,7 +128,9 @@ try {
   await flint.locator('.tree button').filter({ hasText: filename }).click();
   const flow = flint.locator('.folio:visible .flow[contenteditable]').filter({ hasText: 'You ask me in your letter' }).first();
   await flow.waitFor();
-  if (absentGraph) {
+  if (constructive) {
+    await qualifyConstructiveReads(page, flint, siena.id, bytes);
+  } else if (absentGraph) {
     await qualifyAbsentGraph(page, flint, requests);
   } else {
     await qualifyOnline(page, flint, { example, image, bytes });
@@ -257,4 +273,56 @@ async function qualifyOnline(page, flint, { example, image, bytes }) {
     focusSurvivedReorder: true, offlineNavigation: true, sourceAndDirtyStatePreserved: true,
     foreignIdentityDistinct: true, inkResonanceAfterFinalLER: true, afterClose, retiredDiagnostic: true, summaryUsedRealEdition: true, graphTicketRequests: { acquisitions, releases },
   }, null, 2));
+}
+
+/** Exercise distinct generated owners over the actual Graph transport. Hold
+ * a real earlier response after it has been read from SQLite. */
+async function qualifyConstructiveReads(page, flint, laterId, bytes) {
+  const lerTitle = 'LER · Semantex II-A';
+  const exactTitle = 'Exact Entity · Semantex';
+  const ler = panel(page, lerTitle);
+  const exact = panel(page, exactTitle);
+  await launch(page, lerTitle);
+  const row = ler.getByRole('button', { name: /^Florence · [0-9]+$/ });
+  await row.press('Enter');
+  await ler.getByText('Current Entity · Florence', { exact: true }).waitFor();
+  await ler.getByLabel('Filter entities').fill('Florence');
+  assert.equal(await ler.getByLabel('Filter entities').inputValue(), 'Florence');
+  await launch(page, exactTitle);
+  const recordId = exact.getByLabel('Exact Entity ID');
+  const createBarrier = id => ({
+    id, arrived: Promise.withResolvers(), deliver: Promise.withResolvers(), released: Promise.withResolvers(),
+  });
+  const stale = createBarrier(florence);
+  holdInspection = stale;
+  await recordId.fill(florence);
+  await stale.arrived.promise;
+  try {
+    await recordId.fill(laterId);
+    await exact.getByText('Current Entity · Siena', { exact: true }).waitFor();
+  } finally { stale.deliver.resolve(); }
+  await stale.released.promise;
+  assert.equal(await exact.getByText('Current Entity · Florence', { exact: true }).count(), 0);
+  await ler.getByText('Current Entity · Florence', { exact: true }).waitFor();
+
+  const closing = createBarrier(florence);
+  holdInspection = closing;
+  await recordId.fill(florence);
+  await closing.arrived.promise;
+  try {
+    await exact.getByRole('button', { name: 'Close ' + exactTitle }).press('Enter');
+    await exact.waitFor({ state: 'detached' });
+  } finally { closing.deliver.resolve(); }
+  await closing.released.promise;
+  await launch(page, exactTitle);
+  assert.equal(await recordId.inputValue(), '');
+  await exact.getByText('No exact Entity selected', { exact: true }).waitFor();
+  await ler.getByText('Current Entity · Florence', { exact: true }).waitFor();
+  assert.equal(await ler.getByLabel('Filter entities').inputValue(), 'Florence');
+  assert.equal(await flint.locator('.tabbar .current').filter({ hasText: '•' }).count(), 0);
+  assert.equal(await fs.readFile(source, 'utf8'), bytes);
+  assert.deepEqual(errors, []);
+  console.log(JSON.stringify({ chrome: browser.version(), twoRealConsumers: true, explicitLocalState: true,
+    supersededReadExcluded: true, closedReadExcluded: true, reopenedFresh: true, sourcePreserved: true,
+    exactRequests: requests.filter(item => item.op === 'knowledge-inspect' && item.kind === 'entities').length }, null, 2));
 }

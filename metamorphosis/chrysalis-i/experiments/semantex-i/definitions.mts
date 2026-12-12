@@ -10,7 +10,7 @@ import { createComponent } from 'solid-js';
 import { editionPorts } from '@metamorphosis/chrysalis-i1/edition';
 import type { ApplicationContext, ApplicationDefinition } from '@metamorphosis/chrysalis-i1/desktop';
 import type { createRenderingEnvironments } from '@metamorphosis/chrysalis-i1/html';
-import { graphReconcile } from '../../mutable/graph-gateway.mjs';
+import { graphRead, graphReconcile } from '../../mutable/graph-gateway.mjs';
 import { localIdentification } from '../../mutable/identification-gateway.mjs';
 import { report } from '../../mutable/ui.mjs';
 import { lerStylesheet } from '../../mutable/ler.mjs';
@@ -18,19 +18,27 @@ import type { KnowledgeReader, KnowledgeRecord, KnowledgeTarget } from '../../mu
 import { LER } from './LER.generated';
 import { MentionSummary } from './MentionSummary.generated';
 import { createLERController } from './ler-controller';
+import { LERIIA, createLERIIAState, bindLERIIAReads } from './LERIIA.generated';
+import { ExactRecord, createExactRecordState, bindExactRecordReads } from './ExactRecord.generated';
+import { bindInspectionIntent } from './primitive-adapters';
+import type { ExactRecordController } from './exact-record-controller';
+import { isLocalEntityGuid } from '@metamorphosis/chrysalis-i1/knowledge/identity';
 import type { LERCounters } from './qualification-counters';
 import { readMentionSummary } from './summary';
 
 export const semantexLERKey = 'mutable/semantex-ler@1';
+export const semantexIIALERKey = 'mutable/semantex-iia-ler@1';
 
 interface IdentificationRead {
   /** Detached declaration for the current Profile. */ declaredActor(): { name: string; id: string } | undefined;
   /** Lifetime of the currently selected participation interval. */ participationSignal(): AbortSignal;
 }
 
-function mountForSource(context: ApplicationContext, mount: (signal: AbortSignal) => () => void) {
+function mountForSource(
+  context: ApplicationContext, mount: (signal: AbortSignal) => () => void, bindSource = true,
+) {
   // Release the Solid owner independently from the edition's source borrows.
-  const lifetime = AbortSignal.any([context.signal, context.sourceSignal]);
+  const lifetime = bindSource ? AbortSignal.any([context.signal, context.sourceSignal]) : context.signal;
   lifetime.throwIfAborted();
   const local = new AbortController();
   const signal = AbortSignal.any([lifetime, local.signal]);
@@ -60,9 +68,11 @@ export function semantexLERDefinition(
   environment: ReturnType<typeof createRenderingEnvironments>,
   besideLegacy: boolean,
   counters?: LERCounters,
+  constructive = false,
 ): ApplicationDefinition {
   return {
-    key: semantexLERKey, title: 'LER · Semantex', icon: 'browse', persistent: false,
+    key: constructive ? semantexIIALERKey : semantexLERKey,
+    title: constructive ? 'LER · Semantex II-A' : 'LER · Semantex', icon: 'browse', persistent: false,
     requires: [editionPorts.mentions.key],
     start(context) {
       const source = editionPorts.mentions.read(context);
@@ -82,7 +92,9 @@ export function semantexLERDefinition(
         }).catch(report);
       };
       mountForSource(context, signal => render(() => {
+        const presentationState = constructive ? createLERIIAState() : undefined;
         const controller = createLERController({
+          presentationState,
           panel, source, reader, signal, counters, inspect: acquired ? inspect : undefined,
           passages: editionPorts.passages.read(context),
           historical: {
@@ -92,7 +104,10 @@ export function semantexLERDefinition(
           authoring: () => AbortSignal.any([reader.lifetime ?? signal,
             identification()?.participationSignal() ?? AbortSignal.abort()]),
         });
-        return createComponent(LER, { controller });
+        if (!presentationState) return createComponent(LER, { controller });
+        const inspection = bindInspectionIntent(controller.inspectionTarget);
+        const resources = bindLERIIAReads({ signal, ports: { knowledgeReader: reader }, controller: inspection });
+        return createComponent(LERIIA, { controller, local: { ...presentationState, ...resources } });
       }, panel));
       return {};
     },
@@ -109,6 +124,31 @@ export function mentionSummaryDefinition(): ApplicationDefinition {
       const panel = context.window({ x: 24, y: 44, width: 330, height: 190, z: 0 }).body;
       panel.classList.add('instrument');
       mountForSource(context, () => render(() => createComponent(MentionSummary, { controller: readMentionSummary(source) }), panel));
+      return {};
+    },
+  };
+}
+
+/** Register a read-only exact Entity tool with no edition or Document borrow.
+ * Its own Solid and host lifetime owns the same generated primitives as LER. */
+export function exactRecordDefinition(): ApplicationDefinition {
+  return {
+    key: 'mutable/semantex-exact-record@1', title: 'Exact Entity · Semantex', icon: 'browse', persistent: false,
+    start(context) {
+      const reader = context.service(graphRead, context.signal) as KnowledgeReader | undefined;
+      const panel = context.window({ x: 24, y: 95, width: 360, height: 230, z: 0 }).body;
+      panel.classList.add('instrument');
+      mountForSource(context, signal => render(() => {
+        const state = createExactRecordState();
+        const selection = () => isLocalEntityGuid(state.recordId()) ? state.recordId() : undefined;
+        const controller: ExactRecordController = {
+          panelStatus: () => reader ? '' : 'Graph Gateway unavailable',
+          setRecordId: state.setRecordId,
+          ...bindInspectionIntent(selection),
+        };
+        const reads = bindExactRecordReads({ signal, ports: { knowledgeReader: reader ?? absentGraphReader }, controller });
+        return createComponent(ExactRecord, { controller, local: { ...state, ...reads } });
+      }, panel), false);
       return {};
     },
   };

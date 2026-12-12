@@ -20,7 +20,7 @@ import { flintDefinition } from '../../mutable/providers/flint.mjs';
 import { cabinetDefinition } from '../../mutable/providers/cabinet.mjs';
 import { migrateBundledArrangement } from '../../mutable/providers/ib-migration.mjs';
 import { report } from '../../mutable/ui.mjs';
-import { mentionSummaryDefinition, semantexLERDefinition, semantexLERKey } from './definitions.mts';
+import { exactRecordDefinition, mentionSummaryDefinition, semantexLERDefinition, semantexLERKey, semantexIIALERKey } from './definitions.mts';
 
 function borrowGraphRole(context, role, scope) {
   const port = context.service(role, scope);
@@ -56,7 +56,7 @@ async function startSemantexLaboratory() {
         (grant, role) => {
           const consumer = shell.host.authenticate(grant)?.definition;
           return role === 'writer' ? consumer === 'mutable/cardex@1' :
-            consumer === 'mutable/ler@1' || consumer === semantexLERKey;
+            consumer === 'mutable/ler@1' || consumer === semantexLERKey || consumer === semantexIIALERKey;
         })] : []),
       flintDefinition(requireDocumentGateway, environment, { saveLayout: shell.saveLayout, notice: shell.notice },
         context => ({ themes, typography: context.service(localIdentification)?.typography })),
@@ -69,6 +69,8 @@ async function startSemantexLaboratory() {
       createCardexDefinition(context => borrowGraphRole(context, graphWrite)),
       createScryDefinition(context => borrowGraphRole(context, graphRead, context.sourceSignal)),
       semantexLERDefinition(environment, options.has('compare'), counters),
+      semantexLERDefinition(environment, options.has('compare'), counters, true),
+      exactRecordDefinition(),
       mentionSummaryDefinition(),
     ],
   });

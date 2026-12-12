@@ -259,6 +259,104 @@ class InstrumentCompiler:
             self.fail(node, 'Role endpoint missing from specialisation')
         return bindings
 
+    def resolve_declarations(self, element, controller):
+        """Return typed local outputs and authorised adapter calls in source order."""
+        expected = controller.get('declarations', {})
+        if element is None:
+            if expected:
+                raise CompileError(f'{self.filename}:1:1: Required declarations missing')
+            return {}, []
+        self.shape(element, '')
+        locals = {}
+        declarations = []
+        used = set()
+        scopes = {
+            'ports': ('context.ports', controller.get('ports', {})),
+            'controller': ('context.controller', controller.get('primitiveBindings', {})),
+        }
+        for node in element.children:
+            kind = node.name.removeprefix(STX)
+            form = {
+                'state': 'name type initial owner',
+                'observe': 'name source adapter onDelta scope policy',
+                'resource': 'name reader adapter intent scope policy',
+            }.get(kind)
+            if form is None or node.name != STX + kind:
+                self.fail(node, 'Unknown constructive declaration')
+            self.shape(node, form, leaf=True)
+            name = node.attrs['name']
+            if not re.fullmatch(IDENTIFIER, name) or name in used or expected.get(name) != kind:
+                self.fail(node, f'Unknown or duplicate constructive declaration {name}')
+            used.add(name)
+            declaration = {'id': name, 'kind': kind, 'line': node.line, 'column': node.column}
+            if kind == 'state':
+                if node.attrs['owner'] != 'InstrumentInstance' or node.attrs['type'] != controller['stateTypes'][name]:
+                    self.fail(node, f'Wrong state type or owner for {name}')
+                state_type = node.attrs['type']
+                literal = node.attrs['initial']
+                if state_type == 'string':
+                    literal = json.dumps(literal)
+                elif state_type != 'boolean' or literal not in ('true', 'false'):
+                    self.fail(node, f'Invalid state literal for {name}')
+                setter = 'set' + name[0].upper() + name[1:]
+                if name in locals or setter in locals:
+                    self.fail(node, f'Conflicting local output {name}')
+                locals[name] = 'accessor:' + state_type
+                locals[setter] = 'callback:' + state_type
+                declarations.append((declaration, (setter, state_type, literal)))
+                self.solid.add('createSignal')
+                continue
+            adapter = self.catalogue['primitiveAdapters'].get(node.attrs['adapter'])
+            if (node.attrs['scope'] != 'InstrumentInstance' or not adapter or
+                    adapter['kind'] != kind or adapter['policy'] != node.attrs['policy'] or
+                    adapter['anchor'] not in self.anchors):
+                self.fail(node, f'Invalid read adapter, scope or policy for {name}')
+            source_attr, input_attr = ('source', 'onDelta') if kind == 'observe' else ('reader', 'intent')
+            if not node.attrs[source_attr].startswith('ports.') or not node.attrs[input_attr].startswith('controller.'):
+                self.fail(node, 'Expected an explicit registered port and controller binding')
+            source, source_type = self.resolve_binding(node, node.attrs[source_attr], scopes)
+            callback, callback_type = self.resolve_binding(node, node.attrs[input_attr], scopes)
+            if source_type != adapter['port'] or callback_type != adapter['input']:
+                self.fail(node, f'Wrong port or callback signature for {name}')
+            symbol = adapter['symbol']
+            self.imports.setdefault(adapter['module'], set()).add(symbol)
+            declaration.update(adapter=node.attrs['adapter'], anchor=adapter['anchor'],
+                               scope=node.attrs['scope'], policy=node.attrs['policy'])
+            if kind == 'resource':
+                if name in locals:
+                    self.fail(node, f'Conflicting local output {name}')
+                locals[name] = adapter['output']
+            declarations.append((declaration, (symbol, source, callback)))
+        if used != set(expected):
+            self.fail(element, f'Required declarations missing: {", ".join(sorted(set(expected) - used))}')
+        return locals, declarations
+
+    def render_declaration_factories(self, header, instrument, declarations):
+        """Emit build-time factories and address each realised declaration."""
+        states = [item for item in declarations if item[0]['kind'] == 'state']
+        adapters = [item for item in declarations if item[0]['kind'] != 'state']
+        header.extend(['', f'export function create{instrument}State() {{'])
+        state_outputs = []
+        for index, (site, (setter, state_type, literal)) in enumerate(states):
+            local = f'state{index}'
+            local_setter = f'setState{index}'
+            site['generatedLine'] = len(header) + 1
+            header.append(f'  const [{local}, {local_setter}] = createSignal<{state_type}>({literal});')
+            state_outputs.extend((f'{site["id"]}: {local}', f'{setter}: {local_setter}'))
+        header.extend(['  return { ' + ', '.join(state_outputs) + ' };', '}', '',
+                       f'export function bind{instrument}Reads(context: DeclarationContext) {{'])
+        read_outputs = []
+        for index, (site, (symbol, source, callback)) in enumerate(adapters):
+            site['generatedLine'] = len(header) + 1
+            call = f'{symbol}({source}, {callback}, context.signal)'
+            if site['kind'] == 'observe':
+                header.append(f'  {call};')
+            else:
+                variable = f'read{index}'
+                header.append(f'  const {variable} = {call};')
+                read_outputs.append(f'{site["id"]}: {variable}')
+        header.extend(['  return { ' + ', '.join(read_outputs) + ' };', '}'])
+
     def compile(self, root):
         """Emit ordinary JSX and source-located review leads after complete validation."""
         if root.name != STX + 'instrument':
@@ -276,9 +374,15 @@ class InstrumentCompiler:
         uses = set()
         dependencies = set()
         presentation = None
+        constructive = None
         for child in root.children:
             if presentation is not None:
                 self.fail(child, 'The single presentation must be last')
+            if child.name == STX + 'declarations':
+                if constructive is not None:
+                    self.fail(child, 'Duplicate constructive declarations')
+                constructive = child
+                continue
             if child.name == STX + 'presentation':
                 self.shape(child, '')
                 presentation = child
@@ -314,7 +418,11 @@ class InstrumentCompiler:
                                   if assertions.intersection(node.attrib['exercises'].split()))
         trace['candidateScenarios'] = sorted(expected_scenarios)
 
+        local_bindings, resolved = self.resolve_declarations(constructive, controller)
         scopes = {'controller': ('controller', controller['bindings'])}
+        if resolved:
+            scopes['local'] = ('local', local_bindings)
+            trace['declarations'] = [site for site, _ in resolved]
         direct = presentation.children[0]
         if direct.name not in self.catalogue['roots']:
             self.fail(direct, 'Expected a registered root component')
@@ -325,8 +433,17 @@ class InstrumentCompiler:
         for module, names in sorted(self.imports.items()):
             imports.append('import { ' + ', '.join(sorted(names)) + ' } from ' + json.dumps(module) + ';')
         imports.append(f'import type {{ {controller_name} }} from {json.dumps(controller["module"])};')
-        header = [*imports, '', f'export function {instrument}(props: {{ controller: {controller_name} }}) {{',
-                  '  const controller = props.controller;', '  return (']
+        header = list(imports)
+        local = ''
+        if resolved:
+            header.append('import type { DeclarationContext } from ' + json.dumps(controller['declarationModule']) + ';')
+            self.render_declaration_factories(header, instrument, resolved)
+            local = f'; local: ReturnType<typeof create{instrument}State> & ReturnType<typeof bind{instrument}Reads>'
+        header.extend(['', f'export function {instrument}(props: {{ controller: {controller_name}{local} }}) {{',
+                       '  const controller = props.controller;'])
+        if resolved:
+            header.append('  const local = props.local;')
+        header.append('  return (')
         for site in self.sites:
             site['generatedLine'] += len(header)
         return '\n'.join(header + self.jsx + ['  );', '}', '']), trace

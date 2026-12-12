@@ -200,6 +200,96 @@
       "roles": {},
       "requiredUses": [],
       "requiredDependencies": []
+    },
+    "LERIIAController": {
+      "module": "./ler-controller",
+      "bindings": {
+        "panelStatus": "accessor:string",
+        "filter": "accessor:string",
+        "setFilter": "callback:string",
+        "sort": "accessor:string",
+        "sortOptions": "choices",
+        "setSort": "callback:string",
+        "resonance": "accessor:boolean",
+        "setResonance": "callback:boolean",
+        "knowledgeStatus": "accessor:string",
+        "brushStatus": "accessor:string",
+        "cancelBrush": "callback:void",
+        "visibleRows": "accessor:EntityRow"
+      },
+      "roles": {
+        "membership.projection": {
+          "concept": "concept:DocumentMentionProjection",
+          "aspect": "one demand-scoped incremental membership projection",
+          "anchor": "anchor:edition.admit-mention-observer"
+        },
+        "instrument.application": {
+          "concept": "concept:Application",
+          "aspect": "an eligible Application demanding membership",
+          "anchor": "anchor:semantex.admit-ler-application"
+        },
+        "instrument.occurrence": {
+          "concept": "concept:OccurrencePresentation",
+          "aspect": "an eligible presentation consumer of membership",
+          "anchor": "anchor:semantex.consume-ler-membership"
+        },
+        "membership.demand": {
+          "concept": "concept:DocumentMentionProjection",
+          "aspect": "one consumer's independent demand and observation lifetime",
+          "anchor": "anchor:semantex.consume-ler-membership"
+        }
+      },
+      "requiredUses": [
+        "MentionProjectionIndependentDemand"
+      ],
+      "requiredDependencies": [
+        "KnowledgeConjunctiveEligibility",
+        "KnowledgeActivationAuthority"
+      ],
+      "ports": {
+        "knowledgeReader": "knowledge-reader"
+      },
+      "primitiveBindings": {
+        "inspectionChanged": "callback:knowledge-commit",
+        "inspectionIntent": "accessor:exact-record-intent"
+      },
+      "declarationModule": "./primitive-adapters",
+      "declarations": {
+        "filter": "state",
+        "sort": "state",
+        "recordChanges": "observe",
+        "inspection": "resource"
+      },
+      "stateTypes": {
+        "filter": "string",
+        "sort": "string"
+      }
+    },
+    "ExactRecordController": {
+      "roles": {},
+      "bindings": {
+        "panelStatus": "accessor:string",
+        "setRecordId": "callback:string"
+      },
+      "requiredUses": [],
+      "requiredDependencies": [],
+      "ports": {
+        "knowledgeReader": "knowledge-reader"
+      },
+      "primitiveBindings": {
+        "inspectionChanged": "callback:knowledge-commit",
+        "inspectionIntent": "accessor:exact-record-intent"
+      },
+      "declarationModule": "./primitive-adapters",
+      "module": "./exact-record-controller",
+      "declarations": {
+        "recordId": "state",
+        "recordChanges": "observe",
+        "inspection": "resource"
+      },
+      "stateTypes": {
+        "recordId": "string"
+      }
     }
   },
   "rows": {
@@ -221,6 +311,27 @@
         "interpretations": "accessor:string",
         "interpretationCommands": "mount-slot"
       }
+    }
+  },
+  "primitiveAdapters": {
+    "KnowledgeCommitObservation": {
+      "kind": "observe",
+      "module": "./primitive-adapters",
+      "symbol": "observeKnowledgeChanges",
+      "port": "knowledge-reader",
+      "input": "callback:knowledge-commit",
+      "policy": "IndependentConsumerLifetime",
+      "anchor": "anchor:knowledge.reader-observe"
+    },
+    "ExactKnowledgeInspection": {
+      "kind": "resource",
+      "module": "./primitive-adapters",
+      "symbol": "readLatestExactRecord",
+      "port": "knowledge-reader",
+      "input": "accessor:exact-record-intent",
+      "output": "accessor:string",
+      "policy": "LatestEligibleIntent",
+      "anchor": "anchor:semantex.read-latest-exact-record"
     }
   }
 }

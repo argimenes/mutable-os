@@ -30,11 +30,14 @@
   <file path="chrysalis-i/desktop/service-boot.mts" realisationBlob="d26058900e37b07c1b6a7e9eb23511aa5589379e" executableSourceSha256="ad9766685ba73186c8a6b16d2ce303f75b282ced1d9e98fbee8b517c389e84c0">
     <locator ref="anchor:service.cancel-boot-coordinator-wait" annotationLine="53" followingLine="54" />
   </file>
-  <file path="chrysalis-i/experiments/semantex-i/definitions.mts" realisationBlob="fd0e4854a5a837d07c400f82e50fdb8003a621ec" executableSourceSha256="be4238f811c40ffcd43eab4865429567686b72f570b3ce291e03fc1e11294840">
-    <locator ref="anchor:semantex.admit-ler-application" annotationLine="58" followingLine="59" />
+  <file path="chrysalis-i/experiments/semantex-i/definitions.mts" realisationBlob="002ff71e84e7a86eeb78c85dd13408ad274191c4" executableSourceSha256="9a794d0c7b4ee7a2b70dcefc26ae5e34fddf81ae6c7979b063fa5fcc370d6258">
+    <locator ref="anchor:semantex.admit-ler-application" annotationLine="66" followingLine="67" />
   </file>
-  <file path="chrysalis-i/experiments/semantex-i/ler-controller.ts" realisationBlob="40c025e6d0ffb79699d390d65a23dc19bb2082a9" executableSourceSha256="1131856e9676efcb37fdb29b933bbb6ef2a112ab885260bb8f9bcac114bd8371">
-    <locator ref="anchor:semantex.consume-ler-membership" annotationLine="376" followingLine="377" />
+  <file path="chrysalis-i/experiments/semantex-i/ler-controller.ts" realisationBlob="f65b86ad83b5e17a29d13c9458a10d92ec134ec0" executableSourceSha256="6318cee959aa62f0dd3335c477acc9d93a8a68da79809e4b71c3684d0f634d84">
+    <locator ref="anchor:semantex.consume-ler-membership" annotationLine="386" followingLine="387" />
+  </file>
+  <file path="chrysalis-i/experiments/semantex-i/primitive-adapters.ts" realisationBlob="d69327e762a3647b1ce5565abaa768155e66160a" executableSourceSha256="b9ab1a6c2b4f0c065439b0b9d3375bbef5bf20249a02f6c1c3f9cd830a7f6a61">
+    <locator ref="anchor:semantex.read-latest-exact-record" annotationLine="39" followingLine="40" />
   </file>
   <file path="chrysalis-i/extensions/edition-context.mts" baselineBlob="51cf391ac45f4d24aa2ffa18a5c3c18215ef91d9" realisationBlob="6473c8fee5d0389b7e759dc12e07a18f2e1b7f2f" executableSourceSha256="9a6805a70054a052c9181389d0e9ed4eef35fc532140b596923aec1efcb5de5e">
     <locator ref="anchor:edition.author-qualified-entity" annotationLine="322" followingLine="323" />
