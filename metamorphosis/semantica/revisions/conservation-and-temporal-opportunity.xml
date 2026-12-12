@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<revision id="ConservationAndTemporalOpportunity" language="Semantica" version="0.3.1-experimental" baseline="252898348b1e6f12ecdecf8da81e588daa4227b6">
+  <assertion id="QualifiedChangeGranularity" concerns="concept:ConservationOfSemanticGranularity concept:NonRediscovery concept:ComputationalCoherence concept:NexusOrientedEngineering" bearer="concept:Application concept:OccurrencePresentation concept:ChangeAuthor" modality="requirement">
+    <scope>Performance-sensitive mutation, derived projection, observation and collection placement paths.</scope>
+    <when>An authority or projection establishes an affected identity, extent, value or ordering change and a consumer realises the change.</when>
+    <ensures>Preserve the smallest sufficient qualified change information across existing boundaries; justify widening or reconstruction by actual dependency, recovery policy and measured total cost.</ensures>
+    <ensures>Use maintained references or indexes only with explicit ownership, validity, update and retirement semantics. Include their total costs; do not trade away authority, integrity or legibility for a local optimisation.</ensures>
+    <ensures>Compare fixed local changes as unrelated population grows, including copied references, traversals, comparisons, placement, allocations and downstream work. Distinguish initialisation and explicit global transformations from local deltas.</ensures>
+  </assertion>
+  <assertion id="DemandAndEffectiveOutcomeEconomy" concerns="concept:DemandProportionalComputation concept:EffectiveChange concept:ComputationalCoherence" bearer="concept:Application concept:OccurrencePresentation concept:DocumentMentionProjection concept:ChangeAuthor" modality="requirement">
+    <scope>Discretionary derived work and delivery to independently eligible consumers.</scope>
+    <when>Demand begins, changes or retires, or an input changes without necessarily changing a consumer's required outcome.</when>
+    <ensures>Attribute discretionary work to live demand, applicable fidelity and cadence. Preserve independent consumers and follow provider disposition when final demand retires; justify any retained or anticipatory work by measured total cost.</ensures>
+    <ensures>Suppress unnecessary consequences only where the receiving contract's effective result and validity remain unchanged. Preserve canonical declarations, history, required events and unconditional authoritative validation.</ensures>
+  </assertion>
+  <assertion id="SurvivingIdentityIndependentLifetime" concerns="concept:ConservationOfIdentity concept:IndependenceOfLifetimes concept:ApplicationSovereignty concept:ResourceOwnership" bearer="concept:Application concept:OccurrencePresentation concept:ApplicationHost" modality="requirement">
+    <scope>Transformations, shared consumers, mounted occurrences, grants and separately owned outcomes.</scope>
+    <when>A surviving object changes representation, or an interacting participant, request, presentation or acquisition retires or is replaced.</when>
+    <ensures>Preserve the identities, references and local state of surviving things according to their actual identity contracts; use distinct generations for genuinely new acquisitions. Never revive retired eligibility through enduring identity.</ensures>
+    <ensures>Apply retirement only to the governed owner and its actual dependent lifetimes; preserve independently eligible peers and established outcomes. Explicitly qualify rematerialisation or recovery disposition rather than deriving it from visual containment.</ensures>
+  </assertion>
+  <assertion id="ExperienceBeforeIrreversibleInvestment" concerns="concept:TemporalOpportunity concept:EarnedGenerality concept:JustifiedVariability" bearer="concept:ChangeAuthor concept:ArchitecturalReviewer" modality="requirement">
+    <scope>Substantive uncertain features, architectural experiments and investments in new general machinery.</scope>
+    <when>A feature hypothesis or architectural capability motivates staged delivery or a proposal to invest in a more elaborate solution.</when>
+    <ensures>Identify the intended use, uncertain hypothesis, earliest safe representative slice, required evidence, constraints, costs of delay and exit, and a review trigger. Compare early delivery, expanded implementation and deferral without treating forecasts as observations.</ensures>
+    <ensures>Use existing extension contracts first. Preserve current constitutional, data integrity, security, authority and admitted behavioural guarantees. Keep experimental adoption separate from qualified production acceptance.</ensures>
+    <ensures>At the trigger, use actual experience to justify retention, generalisation, correction, replacement or retirement. Retain negative evidence and do not retain test-only product behaviour solely to vindicate a sunk investment.</ensures>
+  </assertion>
+  <assertion id="TrajectoryQualifiedDebtDisposition" concerns="concept:ContingentDebt concept:TemporalOpportunity concept:EarnedGenerality concept:JustifiedVariability" bearer="concept:ChangeAuthor concept:ArchitecturalReviewer" modality="requirement">
+    <scope>Substantive anticipated rework and present liabilities in architectural decision records.</scope>
+    <when>An implementation is described as technical debt or a forecast requirement changes, materialises or is withdrawn.</when>
+    <ensures>Separate measured or current liabilities from conditional future rework. Record the assumed trajectory, trigger, current carrying cost, plausible alternatives, exit cost and responsible decision owner at a scale appropriate to the decision.</ensures>
+    <ensures>Do not defer current violations or essential guarantees under this principle. If the trajectory changes, revise or retire its contingent obligation only when its actual dependencies no longer justify repayment; preserve historical costs and remaining obligations.</ensures>
+  </assertion>
+  <assertion id="ExplicitProvisionalRealisationAuthority" concerns="concept:ProvisionalRealisation concept:TemporalOpportunity concept:EarnedGenerality concept:JustifiedVariability" bearer="concept:ChangeAuthor concept:ArchitecturalReviewer" modality="requirement">
+    <scope>Deliberately incomplete or simulated capability delivery in development, experimental and usable Application compositions.</scope>
+    <when>A change author proposes or supplies provisional functionality, or a previously authorised provisional implementation reaches its review trigger.</when>
+    <ensures>Require an explicit scoped human architect decision before substituting immature or simulated behaviour for an admitted requirement. Identify the real and simulated behaviours, environment, purpose, contract, protected guarantees, limitations and review or retirement condition. Absence of permission cannot admit substitution.</ensures>
+    <ensures>Keep provisional status visible to its actual consumers, source and qualification records. Preserve unconditional authority, integrity, attribution, truthful outcomes and existing admitted performance. Do not represent simulated behaviour as actual capability evidence or silently install a qualification provider in the shipping composition.</ensures>
+    <ensures>Review the authorisation at its trigger and record the actual learning and disposition. Isolated test doubles and simple implementations fully satisfying the admitted contract are not provisional delivery. No new runtime authorisation framework or language grammar is implied.</ensures>
+  </assertion>
+  <scenario id="Opportunity.ProvisionalAuthorisationAndDisposition" exercises="assertion:ExplicitProvisionalRealisationAuthority assertion:ExperienceBeforeIrreversibleInvestment assertion:ExtensionCostAccountability" boundary="authority">
+    <given>A proposed incomplete feature and a separately qualified real implementation; a bounded authorised experimental provider, an isolated test double and the normal production composition.</given>
+    <when>Review an unauthorised substitution proposal, the expressly authorised limited experiment and its review trigger; inspect production registrations and compare actual native witnesses with simulated behaviour.</when>
+    <ensures>Unauthorised substitution is not admitted; authorised use stays within its declared scope and is accurately described. Real and simulated qualification are separate. Test doubles do not become shipping features; current obligations survive and retention or retirement follows an explicit architect decision.</ensures>
+  </scenario>
+  <scenario id="Economy.LocalDeltaPlacement" exercises="assertion:QualifiedChangeGranularity assertion:IncrementalMentionPresentation" boundary="coherence">
+    <given>Real LER and a separately justified reuse consumer, stable keyed membership, comparable 64, 512 and 1024 unrelated groups, and a fixed local change.</given>
+    <when>Insert, remove or reposition one affected identity including a far move, then perform a multi-key delta and explicit global sort or filter; measure direct and hidden work, with an adverse control that reintroduces snapshot reconciliation.</when>
+    <ensures>Local changes require no whole-list copying, scan, mass positional rewrite or unrelated DOM movement. Exact order, identity, focus and recovery survive; initial and global work is accounted for separately. The adverse control fails the work oracle and existing zero-work typing survives.</ensures>
+  </scenario>
+  <scenario id="Economy.MaskedEffectAndDemand" exercises="assertion:DemandAndEffectiveOutcomeEconomy assertion:EffectivePresentationEconomy assertion:MentionProjectionConsumerIndependence" boundary="coherence">
+    <given>A masked presentation contribution, an authoritative Document and independently eligible derived consumers with observable work counts.</given>
+    <when>Change the masked declaration, withdraw its override, establish and retire independent demands, and reopen with fresh eligible scope.</when>
+    <ensures>Authored information survives; unchanged effective output does not cause unnecessary geometry work, but unmasking realises the new value. No unjustified dormant work or premature shared retirement occurs. Fresh demand observes current information.</ensures>
+  </scenario>
+  <scenario id="Economy.SurvivalVersusGeneration" exercises="assertion:SurvivingIdentityIndependentLifetime assertion:GraphGenerationScopedReadCoherence assertion:AgentExecutionAndReviewSeparation" boundary="lifetime">
+    <given>Surviving rows, independent consumers, an established outcome or review, and a delayed read under an acquisition that can retire and be replaced by the same durable identity.</given>
+    <when>Move surviving rows and replace incidental presentation, retire the task or one consumer, then retire the read generation and deliver its result after reacquisition.</when>
+    <ensures>Retained identity and separately governed review or outcome survive where eligible; unrelated state and peers are untouched; obsolete delivery cannot become current under the successor. Count recreation and subscription churn.</ensures>
+  </scenario>
+  <scenario id="Opportunity.RepresentativeSlice" exercises="assertion:ExperienceBeforeIrreversibleInvestment assertion:FoundationalAdditionJustification" boundary="coherence">
+    <given>A real uncertain feature or experiment with a stated representative workflow, plausible staged designs, constraints and an identified review trigger.</given>
+    <when>Record the comparison before construction, exercise the smallest safe real slice through the intended workflow, and review its measured utility, costs and new information at the trigger.</when>
+    <ensures>The decision explicitly addresses actual experience, time-to-learning and cost of delay and exit; changes of direction and negative evidence remain visible. A merely anticipated need cannot justify irreversible foundational growth; current obligations and acceptance gates are not waived.</ensures>
+  </scenario>
+  <scenario id="Opportunity.ConditionalLiabilityDisposition" exercises="assertion:TrajectoryQualifiedDebtDisposition assertion:ExperienceBeforeIrreversibleInvestment" boundary="coherence">
+    <given>A substantive anticipated rework item, its explicit triggering assumption, current carrying cost and separately established present obligations.</given>
+    <when>Review evidence under a materialised, partially changed or withdrawn requirement, using a real decision record and bounded counterfactuals explicitly identified as such.</when>
+    <ensures>Retain or revise necessary rework when justified; retire obsolete contingent liabilities without misrepresenting historical costs or current defects. The chosen disposition preserves current obligations and records its rationale, owner and evidence.</ensures>
+  </scenario>
+</revision>

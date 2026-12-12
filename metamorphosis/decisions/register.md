@@ -161,6 +161,12 @@ The architect approved the refined coherence principle and a bounded implementat
 
 The architect accepted Final Chrysalis and authorised Cabinet and Media Integration. I-A uses one rooted resolver per Cabinet, explicit local selection and verified copy or conversion before the destination acquires write authority. Existing leases retain their original bindings across a switch. Unknown wire semantics protect the source. The revised roadmap places the instrument decision in a separate I-B brief. [Implementation](../verification/emergence-ia/report.md) · [Roadmap](../specifications/chrysalis-i/roadmap.md)
 
+### Conservation, independence and temporal opportunity · adopted 12 December 2026
+
+The human architect adopted the supplement and the scoped Semantica revision on the reviewed III-D.2 evidence head `252898348b1e6f12ecdecf8da81e588daa4227b6`. The revision uses that supplied baseline. The nine declarations have their own canonical identities. Computational cadence continues to use its existing concepts. The production and experimental executable gates retain separate dispositions. [Constitution](../constitution/conservation-and-temporal-opportunity.md) · [Adopted revision](../semantica/revisions/conservation-and-temporal-opportunity.xml)
+
+**Provisional Realisation authorisation ledger.** The mandate grants no general permission to substitute incomplete or simulated functionality. There is no new scoped authorisation in this decision. Deterministic qualification providers may exercise their genuine native contracts in the separate qualification composition.
+
 ## Glossary
 
 - [Character / Cell / SPAN](../ontology/glossary.md#concept-character) — A character in authored text, its working Cell identity, or its mounted DOM representation, according to the layer.
