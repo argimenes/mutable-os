@@ -144,6 +144,14 @@ test('VerticalAttribution.RecoverAcrossParticipation renders current Entity afte
     assert.equal(notices.length, 2);
     assert.equal(row.revision, later.revision);
     assert.equal(nameField().value, row.name, 'The historical receipt must not reopen the earlier record revision');
+    const supersededRoot = { id: randomUUID(), operationId: randomUUID(), expected: null, fields: { name: 'Retired root' } };
+    await request('release-root', { root });
+    await assert.rejects(request('knowledge-write', {
+      root, ticket: independent.ticket, participation: selected.participation, change: supersededRoot,
+    }), /grant|root|binding|capability/i);
+    assert.equal(current.prepare('SELECT name FROM Entity WHERE guid=?').get(supersededRoot.id), undefined);
+    assert.equal(audit.prepare('SELECT guid FROM AuditMutation WHERE guid=?').get(supersededRoot.operationId), undefined);
+    assert.equal(notices.length, 2);
   } finally {
     current.close();
     audit.close();

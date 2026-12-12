@@ -59,6 +59,7 @@ try {
   let loseAcknowledgment = false;
   let holdBeforeHost;
   let withheldReceipt;
+  let witnessHeaders;
   await page.route('**/file', async route => {
     const request = route.request().postDataJSON();
     if (request.op !== 'knowledge-confirm-reference') return route.continue();
@@ -74,6 +75,7 @@ try {
     const response = await route.fetch();
     assert.equal(response.status(), 200, await response.text());
     withheldReceipt = await response.json();
+    witnessHeaders = await route.request().allHeaders();
     await route.abort();
   });
   const panel = title => page.locator('.pane').filter({ has: page.locator('.titlebar strong', { hasText: new RegExp('^' + title + '$') }) });
@@ -153,6 +155,35 @@ try {
   assert.equal(count(), 1);
   assert.equal(withheldReceipt.actorGuid, actor.id);
   await selectParticipant(peerProfile, peer);
+  /** Send direct requests in this disposable Desktop session. Tests exercise
+   * the host's role tickets without exposing them to any instrument or output. */
+  const direct = async (data) => {
+    const response = await page.request.post(new URL('/file', page.url()).href, {
+      data, headers: { 'x-launch': witnessHeaders['x-launch'], 'x-session': witnessHeaders['x-session'] },
+    });
+    return { status: response.status(), data: await response.json() };
+  };
+  const prior = writes.at(-1);
+  const participation = (await direct({ op: 'identity-read' })).data.participation;
+  const openRole = role => direct({ op: 'knowledge-acquire', root: prior.root, role });
+  const readOnly = (await openRole('reader')).data;
+  const oldGrant = (await openRole('reconciler')).data;
+  await direct({ op: 'knowledge-release', root: prior.root, ticket: oldGrant.ticket });
+  const retryAs = (ticket, change = prior.change) => direct({ ...prior, ticket, participation, change });
+  const denied = await retryAs(readOnly.ticket);
+  assert.equal(denied.status, 400);
+  assert.match(denied.data.error, /reconciliation capability required/);
+  const withdrawn = await retryAs(oldGrant.ticket);
+  assert.equal(withdrawn.status, 400);
+  assert.match(withdrawn.data.error, /capability retired/);
+  const changed = await retryAs(prior.ticket, { ...prior.change, expected: prior.change.expected + 1 });
+  assert.equal(changed.status, 400);
+  assert.match(changed.data.error, /retry differs from original/);
+  const foreign = await retryAs(prior.ticket, {
+    ...prior.change, target: { ...prior.change.target, cabinet: randomUUID() },
+  });
+  assert.equal(foreign.status, 400);
+  assert.match(foreign.data.error, /choose an Entity in this Cabinet/i);
   await retry.click();
   await ler.getByText(/Confirmed interpretation · Florence · Actor/).waitFor();
   assert.equal(await ler.getByRole('button', { name: /^Florence ·/ }).count(), 0);
@@ -190,10 +221,16 @@ try {
     assert.equal(receipt.get(committedRequest.change.operationId).actorGuid, actor.id);
     assert.deepEqual(JSON.parse(receipt.get(committedRequest.change.operationId).attributes).receipt.result.association, withheldReceipt);
   } finally { audit.close(); }
+  await direct({ op: 'release-root', root: prior.root });
+  const expiredRoot = await retryAs(prior.ticket, { ...prior.change, operationId: randomUUID() });
+  assert.equal(expiredRoot.status, 400);
+  assert.match(expiredRoot.data.error, /grant|root|binding|capability/i);
+  assert.equal(count(), 1);
   assert.deepEqual(errors, []);
   console.log(JSON.stringify({ chrome: browser.version(), missingGuidStillAuthored: true, dismissedWithoutWrite: true,
     replacementBeforeFirstReadRefused: true, staleEvidenceCleared: true, staleFileRefused: true,
-    retiredBeforeHostEntry: true, equivalentRetryAcrossActors: true, originalPropertyPreserved: true, reopened: true }, null, 2));
+    retiredBeforeHostEntry: true, equivalentRetryAcrossActors: true, readerAndRevokedTicketRefused: true,
+    substitutedRevisionAndForeignTargetRefused: true, retiredActivationRefused: true, originalPropertyPreserved: true, reopened: true }, null, 2));
 } finally {
   await browser?.close();
   if (server?.exitCode === null && server.signalCode === null) {
