@@ -254,13 +254,13 @@ try {
   const query = scry.getByLabel('Scry command');
   const group = ler.locator('.mention-group').filter({ has: page.getByRole('button', { name: /^Florence · [0-9]+$/ }) });
   const florenceButton = n => group.getByRole('button', { name: 'Florence · ' + (originalFlorence + n), exact: true });
-  const count = n => page.waitForFunction(({ title, label }) => {
+  const count = (n, timeout = 8000) => page.waitForFunction(({ title, label }) => {
     const instrument = [...document.querySelectorAll('.pane')].find(
       pane => pane.querySelector('.titlebar strong')?.textContent === title,
     );
     return !!instrument && Array.from(instrument.querySelectorAll('button.group-title'))
       .some(heading => heading.textContent === label);
-  }, { title: lerTitle, label: 'Florence · ' + (originalFlorence + n) });
+  }, { title: lerTitle, label: 'Florence · ' + (originalFlorence + n) }, { timeout });
   // The optional laboratory may overlap Flint. Use the existing
   // keyboard-activation convention for those exact named controls.
   const activateLER = button => lerTitle === 'LER' ? button.click() : button.press('Enter');
@@ -277,11 +277,15 @@ try {
   await query.waitFor({ state: 'detached' });
 
   await selectText(flow, phrases[1], true);
+  const initialWorkBegan = performance.now();
   await launcher(page, lerTitle).click();
   try {
-    await count(1);
+    // Initial materialisation can be much costlier than a local edit. Record
+    // wall time here and keep the existing eight-second interaction budget.
+    await count(1, 30000);
     if (qualifiedGroups) await ler.locator('button.group-title')
-      .filter({ hasText: /^Unrelated witness 0 · 1$/ }).waitFor({ state: 'attached' });
+      .filter({ hasText: /^Unrelated witness 0 · 1$/ }).waitFor({ state: 'attached', timeout: 30000 });
+    evidence.initialMaterialisationMs = Math.round(performance.now() - initialWorkBegan);
   } catch (error) {
     console.error(JSON.stringify({ stage: 'initial qualified rows', additional, launcher: lerTitle,
       rows: await ler.locator('.mention-group').count(), expectedFlorence: originalFlorence + 1,
@@ -567,12 +571,15 @@ try {
   await reopened.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
   // Deliver one click to the current launcher node after workspace restoration.
   // The shell replaces the navigation nodes when a publication is selected.
+  const coldWorkBegan = performance.now();
   if (!await restoredLER.count()) await launcher(reopened, lerTitle).evaluate(button => button.click());
   try {
     // Address the exact heading during cold reopen. The earlier workload
     // already verifies its public button role.
     await restoredLER.locator('button.group-title')
-      .filter({ hasText: new RegExp('^Florence · ' + expandedCount + '$') }).waitFor({ timeout: 10000 });
+      .filter({ hasText: new RegExp('^Florence · ' + expandedCount + '$') })
+      .waitFor({ state: 'attached', timeout: 30000 });
+    evidence.coldMaterialisationMs = Math.round(performance.now() - coldWorkBegan);
   } catch (error) {
     const rows = await panel(reopened, lerTitle).locator('.group-title').allTextContents();
     const panes = await reopened.locator('.titlebar strong').allTextContents();

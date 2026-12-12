@@ -15,6 +15,7 @@ import * as fs from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
 import { fileURLToPath } from 'node:url';
+import { entityReferenceKey } from '@metamorphosis/chrysalis-i1/knowledge/identity';
 import { openFoundation } from '../../../../src/knowledge-sqlite/foundation.mjs';
 import { openCabinetKnowledge } from '../../host/cabinet-knowledge.mjs';
 
@@ -33,6 +34,7 @@ const iiB = iiC || process.env.SEMANTEX_IIB === '1';
 const title = iiC ? 'LER · Semantex II-C' : iiB ? 'LER · Semantex II-B' : 'LER · Semantex';
 const absentGraph = process.env.SEMANTEX_ABSENT_GRAPH === '1';
 const constructive = process.env.SEMANTEX_PRIMITIVES === '1';
+const qualifyRekey = process.env.SEMANTEX_CABINET_REKEY === '1';
 const florence = '671ee7e7-ae1b-4a5a-9591-b40203d5108f';
 let server;
 let browser;
@@ -50,6 +52,7 @@ function measureOpen(page, title, ready) {
 const errors = [];
 const requests = [];
 let holdReferences;
+let holdReaderAdmission;
 let holdInspection;
 let holdDirectory;
 let addOfflineFailure = false;
@@ -111,6 +114,12 @@ try {
   await page.route('**/file', async route => {
     const request = route.request().postDataJSON();
     requests.push(request);
+    if (holdReaderAdmission && request.op === 'knowledge-acquire') {
+      const gate = holdReaderAdmission;
+      gate.arrived.resolve();
+      await gate.deliver.promise;
+      return route.continue();
+    }
     if (addOfflineFailure && ['knowledge-acquire', 'knowledge-status'].includes(request.op))
       return route.fulfill({ status: 400, json: { error: 'Knowledge unavailable in the witness' } });
     if (holdInspection && request.op === 'knowledge-inspect' && request.recordId === holdInspection.id) {
@@ -157,7 +166,9 @@ try {
   await flint.locator('.tree button').filter({ hasText: filename }).click();
   const flow = flint.locator('.folio:visible .flow[contenteditable]').filter({ hasText: 'You ask me in your letter' }).first();
   await flow.waitFor();
-  if (reactivation) {
+  if (qualifyRekey) {
+    await qualifyCabinetRekey(page, flint, record.target, bytes);
+  } else if (reactivation) {
     await qualifyCabinetReactivation(page, siena.id, bytes);
   } else if (constructive) {
     await qualifyConstructiveReads(page, flint, siena.id, bytes);
@@ -177,6 +188,43 @@ try {
     await exited;
   }
   await fs.rm(root, { recursive: true, force: true });
+}
+
+/** Admit the real Graph reader after an unresolved local row has already opened.
+ * The native edition assigns the qualified identity; the view preserves the
+ * open intent and current excerpts on the exact replacement row.
+ */
+async function qualifyCabinetRekey(page, flint, target, bytes) {
+  const ler = panel(page, title);
+  const beforeKey = entityReferenceKey(florence);
+  const afterKey = entityReferenceKey(target);
+  const locateRow = key => ler.locator('[data-reference=' + JSON.stringify(key) + ']');
+  const old = locateRow(beforeKey), successor = locateRow(afterKey);
+  const gate = { arrived: Promise.withResolvers(), deliver: Promise.withResolvers() };
+  holdReaderAdmission = gate;
+  await launch(page, title);
+  try {
+    await Promise.race([gate.arrived.promise, page.waitForTimeout(5000).then(() => {
+      throw Error('The Cabinet reader did not reach native acquisition');
+    })]);
+    await old.locator('.group-title').press('Enter');
+    await old.locator('.mention').first().waitFor();
+    assert.equal(await old.getAttribute('data-expanded'), 'true');
+    await old.evaluate(node => { window.rowBeforeQualification = node; });
+  } finally {
+    holdReaderAdmission = undefined;
+    gate.deliver.resolve();
+  }
+  await old.waitFor({ state: 'detached' });
+  await successor.getByRole('button', { name: /^Florence · [0-9]+$/ }).waitFor();
+  await successor.locator('.mention').first().waitFor();
+  assert.equal(await successor.getAttribute('data-expanded'), 'true');
+  assert.ok(await successor.evaluate(node => node !== window.rowBeforeQualification && !window.rowBeforeQualification.isConnected));
+  assert.equal(await flint.locator('.tabbar .current').filter({ hasText: '•' }).count(), 0);
+  assert.equal(await fs.readFile(source, 'utf8'), bytes);
+  assert.deepEqual(errors, []);
+  console.log(JSON.stringify({ nativeReaderAdmission: true, beforeKey, afterKey,
+    expandedAndExcerptsSurvived: true, freshRootForQualifiedIdentity: true, authoredBytesPreserved: true }));
 }
 
 /** Exercise the same source with no Graph resident registered at all. */
