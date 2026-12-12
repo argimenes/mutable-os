@@ -148,7 +148,7 @@ test('VerticalAttribution.RecoverAcrossParticipation renders current Entity afte
     await request('release-root', { root });
     await assert.rejects(request('knowledge-write', {
       root, ticket: independent.ticket, participation: selected.participation, change: supersededRoot,
-    }), /grant|root|binding|capability/i);
+    }), /Choose an active Cabinet/);
     assert.equal(current.prepare('SELECT name FROM Entity WHERE guid=?').get(supersededRoot.id), undefined);
     assert.equal(audit.prepare('SELECT guid FROM AuditMutation WHERE guid=?').get(supersededRoot.operationId), undefined);
     assert.equal(notices.length, 2);

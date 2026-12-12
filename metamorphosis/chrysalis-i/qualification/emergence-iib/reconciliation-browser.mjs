@@ -179,6 +179,11 @@ try {
   const changed = await retryAs(prior.ticket, { ...prior.change, expected: prior.change.expected + 1 });
   assert.equal(changed.status, 400);
   assert.match(changed.data.error, /retry differs from original/);
+  const changedSource = await retryAs(prior.ticket, {
+    ...prior.change, source: { ...prior.change.source, property: 'Different saved Property' },
+  });
+  assert.equal(changedSource.status, 400);
+  assert.match(changedSource.data.error, /retry differs from original/);
   const foreign = await retryAs(prior.ticket, {
     ...prior.change, target: { ...prior.change.target, cabinet: randomUUID() },
   });
@@ -224,13 +229,13 @@ try {
   await direct({ op: 'release-root', root: prior.root });
   const expiredRoot = await retryAs(prior.ticket, { ...prior.change, operationId: randomUUID() });
   assert.equal(expiredRoot.status, 400);
-  assert.match(expiredRoot.data.error, /grant|root|binding|capability/i);
+  assert.match(expiredRoot.data.error, /Choose an active Cabinet/);
   assert.equal(count(), 1);
   assert.deepEqual(errors, []);
   console.log(JSON.stringify({ chrome: browser.version(), missingGuidStillAuthored: true, dismissedWithoutWrite: true,
     replacementBeforeFirstReadRefused: true, staleEvidenceCleared: true, staleFileRefused: true,
     retiredBeforeHostEntry: true, equivalentRetryAcrossActors: true, readerAndRevokedTicketRefused: true,
-    substitutedRevisionAndForeignTargetRefused: true, retiredActivationRefused: true, originalPropertyPreserved: true, reopened: true }, null, 2));
+    substitutedRevisionSourceAndForeignTargetRefused: true, retiredActivationRefused: true, originalPropertyPreserved: true, reopened: true }, null, 2));
 } finally {
   await browser?.close();
   if (server?.exitCode === null && server.signalCode === null) {
