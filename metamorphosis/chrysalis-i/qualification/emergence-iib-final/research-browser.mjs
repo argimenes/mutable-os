@@ -354,6 +354,20 @@ try {
   await dirty().waitFor({state:'hidden'});
 
   await proposeFlorence();
+  await profiles.locator('summary').click();
+  await activeProfile.selectOption({ label: 'No Profile' });
+  await profiles.locator('small').filter({ hasText: /Locally declared Actor · Human Reviewer/ }).waitFor({ state: 'hidden' });
+  await profiles.locator('summary').click();
+  await agent.getByRole('button', { name: 'Accept reference', exact: true }).click();
+  await agent.getByText(/Participation changed/).waitFor();
+  assert.equal(await dirty().count(), 0);
+  await agent.getByRole('button', { name: 'Close Research Agent' }).click();
+  await profiles.locator('summary').click();
+  await activeProfile.selectOption({ label: 'Agent witness · Human Reviewer' });
+  await profiles.locator('small').filter({ hasText: /Locally declared Actor · Human Reviewer/ }).waitFor();
+  await profiles.locator('summary').click();
+
+  await proposeFlorence();
   // Exercise a repeat gesture on the same control before the graph recheck returns.
   await agent.getByRole('button',{name:'Accept reference',exact:true}).evaluate(button => {
     button.click();
@@ -382,7 +396,7 @@ try {
   await count('Florence witness',3);
   evidence.agent = { origin:'local exact-label provider', approver:'Human Reviewer',
     rejectedWithoutDirtyingOrUndoEntry:true,
-    staleRefused:true, undoRedo:true, persistedOnlyAfterSave:true, acceptedOnce:true, reopened:true };
+    staleRefused:true, retiredParticipationRefused:true, undoRedo:true, persistedOnlyAfterSave:true, acceptedOnce:true, reopened:true };
 
   await selectText('Florence witness');
   await launch('Research Agent');

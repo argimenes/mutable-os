@@ -78,6 +78,7 @@ test('Agent.RegisteredSchemaAndApproval accepts an independent native-style prop
   const id = 'witness/italic@1';
   let context;
   let graphBorrows = 0;
+  let unrelated;
   host.register(createAgentsGateway([{
     id: 'witness',
     name: 'Deterministic local witness',
@@ -89,16 +90,24 @@ test('Agent.RegisteredSchemaAndApproval accepts an independent native-style prop
       if (result.value !== true) throw Error('Unrecognised style result');
       return { value: true };
     },
-  }]));
+  }], grant => host.authenticate(grant)?.definition === 'reviewer'));
   host.register({ key: 'reviewer', title: 'Reviewer', start(ctx) { context = ctx; return {}; } });
+  host.register({ key: 'other', title: 'Other', start(ctx) { unrelated = ctx; return {}; } });
   await host.startServices();
   await host.launch('reviewer');
   const agent = context.service(agentExecution);
+  await host.launch('other');
+  assert.throws(() => unrelated.service(agentExecution), /execution acquisition refused/);
   const passage = { text: 'Latin', existingEntityReferences: 0 };
   const proposal = await agent.run({ provider: 'witness', passage, signal: new AbortController().signal });
   assert.equal(proposal.schema, id);
   assert.equal(proposal.value, true);
   assert.equal(graphBorrows, 0);
+  await assert.rejects(agent.run({ provider: 'witness', passage, schema: 'witness/impostor@1',
+    signal: new AbortController().signal }), /Unknown agent proposal schema/);
+  await assert.rejects(agent.run({ provider: 'witness', passage, source: {
+    document: 'Detached', revision: 0, extent: { block: 'Text', start: 1, end: 6 }, quote: 'Greek',
+  }, signal: new AbortController().signal }), /Invalid agent source evidence/);
   await assert.rejects(agent.run({ provider: 'witness', passage: { ...passage, text: 'other' },
     signal: new AbortController().signal }), /Unrecognised style result/);
 });
