@@ -43,6 +43,24 @@ async function startSemantexLaboratory() {
   const withGraph = !options.has('without-graph');
   const counters = options.has('measure') ? { membership: 0, excerpts: 0, knowledge: 0, rowVisits: 0, orderComparisons: 0, affectedPlacements: 0, copiedRowReferences: 0 } : undefined;
   if (counters) window.semantexQualification = counters;
+  // The deterministic browser witness uses only command-line-authorised
+  // choices. Switch actual Cabinet resources without replacing the windows so
+  // installed projections remain observable across the admission boundary.
+  if (options.has('cabinet-reactivation-witness')) {
+    const prepared = new Map();
+    window.semantexSelectCabinet = async name => {
+      const current = resources.current;
+      if (current) prepared.set(current.name, current);
+      let next = prepared.get(name);
+      if (!next) {
+        const choice = (await transport.call('choices')).find(item => item.kind === 'cabinet' && item.name === name);
+        if (!choice) throw Error('Cabinet is outside the qualification inputs');
+        next = await resources.prepare(choice.id, 'open');
+        prepared.set(name, next);
+      }
+      resources.use(next);
+    };
+  }
   await startDesktop({
     services: resources, authorityManagedServices: [documents.authorityAdapter],
     startup: ['mutable/flint@1'], menu: { cabinet: 'mutable/cabinet@1' },

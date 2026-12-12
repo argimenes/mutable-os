@@ -24,6 +24,8 @@ const root = await fs.mkdtemp(path.join(os.tmpdir(), 'mutable-semantex-browser-'
 const output = path.resolve(process.argv[2] ?? root);
 await fs.mkdir(output, { recursive: true });
 const cabinet = path.join(root, 'cabinet');
+const alternateCabinet = path.join(root, 'alternate');
+const reactivation = process.env.SEMANTEX_CABINET_REACTIVATION === '1';
 const filename = 'Michelangelo.ink';
 const source = path.join(cabinet, filename);
 const iiB = process.env.SEMANTEX_IIB === '1';
@@ -84,7 +86,17 @@ try {
   const bytes = JSON.stringify(image);
   await fs.writeFile(source, bytes);
 
-  server = spawn(process.execPath, ['--experimental-strip-types', path.join(pkg, 'mutable/server.mjs'), '--cabinet', cabinet], {
+  if (reactivation) {
+    await fs.mkdir(path.join(alternateCabinet, '.mutable'), { recursive: true });
+    await fs.mkdir(path.join(alternateCabinet, 'alternate-only'));
+    const alternate = openCabinetKnowledge(alternateCabinet);
+    alternate.write({ id: florence, operationId: randomUUID(), expected: null, fields: { name: 'Florence elsewhere' } });
+    alternate.deliverAudit();
+    alternate.close();
+  }
+  const command = ['--experimental-strip-types', path.join(pkg, 'mutable/server.mjs'), '--cabinet', cabinet];
+  if (reactivation) command.push('--cabinet', alternateCabinet);
+  server = spawn(process.execPath, command, {
     env: { ...process.env, MUTABLE_PORT: '0', MUTABLE_SETTINGS_DIR: path.join(root, 'settings') },
     stdio: ['ignore', 'pipe', 'inherit'],
   });
@@ -133,16 +145,20 @@ try {
   });
   // The production host serves the HTML asset at exactly "/". Attach the
   // laboratory layout after document creation, before its entry module runs.
-  await page.addInitScript(({ absentGraph, readerRetirement }) => {
+  await page.addInitScript(({ absentGraph, readerRetirement, reactivation }) => {
     const search = absentGraph ? '/?compare=1&measure=1&without-graph=1' : '/?compare=1&measure=1';
-    history.replaceState(null, '', search + (readerRetirement ? '&reader-retirement-witness=1' : '') + location.hash);
-  }, { absentGraph, readerRetirement: process.env.SEMANTEX_READER_RETIREMENT === '1' });
+    const retire = readerRetirement ? '&reader-retirement-witness=1' : '';
+    const switchCabinet = reactivation ? '&cabinet-reactivation-witness=1' : '';
+    history.replaceState(null, '', search + retire + switchCabinet + location.hash);
+  }, { absentGraph, readerRetirement: process.env.SEMANTEX_READER_RETIREMENT === '1', reactivation });
   await page.goto(line.match(/http:\/\/\S+/)[0]);
   const flint = panel(page, 'Flint');
   await flint.locator('.tree button').filter({ hasText: filename }).click();
   const flow = flint.locator('.folio:visible .flow[contenteditable]').filter({ hasText: 'You ask me in your letter' }).first();
   await flow.waitFor();
-  if (constructive) {
+  if (reactivation) {
+    await qualifyCabinetReactivation(page, siena.id, bytes);
+  } else if (constructive) {
     await qualifyConstructiveReads(page, flint, siena.id, bytes);
   } else if (absentGraph) {
     await qualifyAbsentGraph(page, flint, requests);
@@ -289,6 +305,57 @@ async function qualifyOnline(page, flint, { example, image, bytes }) {
     focusSurvivedReorder: true, offlineNavigation: true, sourceAndDirtyStatePreserved: true,
     foreignIdentityDistinct: true, inkResonanceAfterFinalLER: true, afterClose, retiredDiagnostic: true, summaryUsedRealEdition: true, graphTicketRequests: { acquisitions, releases },
   }, null, 2));
+}
+
+/** Switch the actual resource activation while old read windows stay mounted.
+ * Retain a late real Graph reply, then select the exact same UUID under B and A2. */
+async function qualifyCabinetReactivation(page, pendingId, bytes) {
+  const title = 'Exact Entity · Semantex';
+  const borrowers = panel(page, title);
+  const directoryTitle = 'Cabinet Directory · Semantex';
+  const directories = panel(page, directoryTitle);
+  const display = (reader, label) => reader.getByText(label, { exact: true }).waitFor();
+  const select = (reader, id) => reader.getByLabel('Exact Entity ID').fill(id);
+  async function switchTo(name) {
+    await page.evaluate(name => window.semantexSelectCabinet(name), name);
+  }
+
+  await launch(page, title);
+  await select(borrowers.first(), florence);
+  await display(borrowers.first(), 'Current Entity · Florence');
+  await launch(page, directoryTitle);
+  await directories.first().getByText(/Michelangelo\.ink/).waitFor();
+  await launch(page, title);
+  const late = { id: pendingId, arrived: Promise.withResolvers(), deliver: Promise.withResolvers(), released: Promise.withResolvers() };
+  holdInspection = late;
+  await select(borrowers.last(), pendingId);
+  await late.arrived.promise;
+  try {
+    await switchTo('alternate');
+    await display(borrowers.first(), 'Entity reader retired');
+    await display(borrowers.last(), 'Entity reader retired');
+    await display(directories.first(), 'Directory reader retired');
+  } finally { late.deliver.resolve(); }
+  await late.released.promise;
+  assert.equal(await borrowers.getByText('Current Entity · Siena', { exact: true }).count(), 0);
+  await launch(page, title);
+  await select(borrowers.last(), florence);
+  await display(borrowers.last(), 'Current Entity · Florence elsewhere');
+  await launch(page, directoryTitle);
+  await display(directories.last(), 'alternate-only');
+  await switchTo('cabinet');
+  await display(borrowers.last(), 'Entity reader retired');
+  await display(directories.last(), 'Directory reader retired');
+  await launch(page, title);
+  await select(borrowers.last(), florence);
+  await display(borrowers.last(), 'Current Entity · Florence');
+  await select(borrowers.last(), '');
+  await display(borrowers.last(), 'No exact Entity selected');
+  assert.equal(await borrowers.getByText('Entity reader retired', { exact: true }).count(), 3);
+  assert.equal(await fs.readFile(source, 'utf8'), bytes);
+  assert.deepEqual(errors, []);
+  console.log(JSON.stringify({ realCabinetActivations: ['A1', 'B', 'A2'], heldReplyExcluded: true,
+    exactSameGuidDifferentCabinets: true, retiredDirectoryStatus: true, explicitClear: true, sourcePreserved: true }));
 }
 
 /** Read two real directories through the Document Gateway. Hold a successful
