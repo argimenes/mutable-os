@@ -6,7 +6,8 @@
  */
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-import { spawn } from 'node:child_process';
+import { execFile, spawn } from 'node:child_process';
+import { promisify } from 'node:util';
 import { randomUUID } from 'node:crypto';
 import { once } from 'node:events';
 import { createRequire } from 'node:module';
@@ -31,6 +32,8 @@ const evidence = {};
 const lerName = process.env.INSTRUMENT_LER_NAME ?? 'LER';
 const readOnlyJourney = process.env.RESEARCH_READ_PHASE_ONLY === '1';
 const qualifyStyles = process.env.MUTABLE_AGENT_QUALIFICATION_COMPOSITION === '1';
+const generatedReview = process.env.MUTABLE_AGENT_GENERATED_REVIEW === '1';
+if (generatedReview && !qualifyStyles) throw Error('Use the explicit Research qualification composition');
 const qualificationAsset = path.join(temp, 'agent-qualification.js');
 const diagnostic = stage => {
   if (process.env.MUTABLE_CLOSE_DIAGNOSTICS === '1')
@@ -178,7 +181,10 @@ function setRetirement(cabinet, op) {
 }
 
 try {
-  if (qualifyStyles) await buildAgentQualificationBrowser(qualificationAsset);
+  if (generatedReview) await promisify(execFile)(process.execPath, [
+    path.join(pkg, 'experiments/semantex-i/build.mjs'), '--convergence-asset', qualificationAsset,
+  ]);
+  else if (qualifyStyles) await buildAgentQualificationBrowser(qualificationAsset);
   browser = await chromium.launch({channel:'chrome'});
   const originalFile = path.join(research,relative);
   const original = await fs.readFile(originalFile);
@@ -375,10 +381,12 @@ async function exerciseResearchAuthoring(original, originalFile) {
   await profiles.locator('summary').click();
   const agent = panel('Research Agent');
   const dirty = () => panel('Flint').locator('.tabbar .current').filter({hasText:'•'});
+  const investigate = () => agent.getByRole('button', { name: 'Investigate passage', exact: true }).click();
   async function proposeFlorence() {
     await selectText('Florence witness', true);
     await launch('Research Agent');
     try {
+      if (generatedReview) await investigate();
       await agent.getByText('Historical reference assistant suggests Florence witness.', { exact:true }).waitFor();
     } catch (error) {
       console.error(JSON.stringify({ status: await agent.getByRole('status').allTextContents(),
@@ -388,12 +396,60 @@ async function exerciseResearchAuthoring(original, originalFile) {
     }
   }
 
+  if (generatedReview) {
+    await selectText('Florence witness');
+    const beforeOpen = page.requests.length;
+    await launch('Research Agent');
+    await agent.getByRole('button', { name: 'Investigate passage', exact: true }).waitFor();
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    assert.equal(page.requests.slice(beforeOpen).filter(request => request.op === 'knowledge-search').length, 0);
+
+    const held = { arrived: Promise.withResolvers(), release: Promise.withResolvers(), delivered: Promise.withResolvers() };
+    let intercept = true;
+    const delaySearch = async route => {
+      const body = route.request().postDataJSON();
+      if (!intercept || body?.op !== 'knowledge-search') return route.fallback();
+      intercept = false;
+      const response = await route.fetch();
+      held.arrived.resolve();
+      await held.release.promise;
+      await route.fulfill({ response }).catch(() => {});
+      held.delivered.resolve();
+    };
+    await page.route('**/file', delaySearch);
+    try {
+      await investigate();
+      await Promise.race([held.arrived.promise, page.waitForTimeout(7000).then(() => { throw Error('Entity search did not reach its native publication boundary'); })]);
+      await agent.getByText('Investigating the selected passage…', { exact: true }).waitFor();
+      const picker = agent.getByLabel('Research provider');
+      await picker.selectOption({ label: 'Structural emphasis assistant' });
+      assert.equal(await agent.getByRole('button', { name: 'Apply bold emphasis' }).count(), 0);
+      await investigate();
+      await agent.getByRole('button', { name: 'Apply bold emphasis' }).waitFor();
+      await agent.getByLabel('Captured source passage').getByText('Florence witness', { exact: true }).waitFor();
+      held.release.resolve();
+      await held.delivered.promise;
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      assert.equal(await agent.getByText(/Historical reference assistant suggests/).count(), 0);
+      await agent.getByRole('button', { name: 'Apply bold emphasis' }).waitFor();
+      assert.equal(await dirty().count(), 0);
+      assert.deepEqual(JSON.parse(await fs.readFile(agentFile, 'utf8')), beforeProposal);
+      await agent.getByRole('button', { name: 'Reject suggestion' }).click();
+      await agent.waitFor({ state: 'detached' });
+    } finally {
+      held.release.resolve();
+      await page.unroute('**/file', delaySearch);
+    }
+    evidence.explicitInvestigation = { noAutomaticTask: true, selectionAloneIsIdle: true, realSearchSuperseded: true,
+      lateResultExcluded: true, sourceQuote: 'Florence witness', successorRejectedWithoutDirtying: true };
+  }
+
   await proposeFlorence();
   const discovered = await agent.getByLabel('Research provider').locator('option').allTextContents();
   assert.deepEqual(discovered, qualifyStyles
     ? ['Historical reference assistant', 'Scholarly emphasis assistant', 'Structural emphasis assistant']
     : ['Historical reference assistant']);
-  evidence.providerDiscovery = { composition: qualifyStyles ? 'qualification' : 'shipping', labels: discovered };
+  evidence.providerDiscovery = { composition: generatedReview ? 'semantex qualification' : qualifyStyles ? 'legacy qualification' : 'shipping', labels: discovered };
   await agent.getByRole('button',{name:'Reject suggestion',exact:true}).click();
   await agent.waitFor({state:'hidden'});
   assert.equal(await dirty().count(),0);
@@ -431,6 +487,43 @@ async function exerciseResearchAuthoring(original, originalFile) {
   await profiles.locator('small').filter({ hasText: /Locally declared Actor · Human Reviewer/ }).waitFor();
   await profiles.locator('summary').click();
 
+  if (generatedReview) {
+    await proposeFlorence();
+    const held = { arrived: Promise.withResolvers(), release: Promise.withResolvers() };
+    let intercept = true;
+    const delayApproval = async route => {
+      if (!intercept || route.request().postDataJSON()?.op !== 'knowledge-references') return route.fallback();
+      intercept = false;
+      const response = await route.fetch();
+      held.arrived.resolve();
+      await held.release.promise;
+      await route.fulfill({ response }).catch(() => {});
+    };
+    await page.route('**/file', delayApproval);
+    try {
+      await agent.getByRole('button', { name: 'Accept reference' }).click();
+      await Promise.race([held.arrived.promise, page.waitForTimeout(7000).then(() => { throw Error('Native approval lookup did not enter the hold'); })]);
+      await profiles.locator('summary').click();
+      await activeProfile.selectOption({ label: 'No Profile' });
+      await profiles.locator('small').filter({ hasText: /Locally declared Actor · Human Reviewer/ }).waitFor({ state: 'hidden' });
+      await profiles.locator('summary').click();
+      held.release.resolve();
+      await agent.getByText(/Participation changed/).waitFor();
+      assert.equal(await dirty().count(), 0);
+      assert.deepEqual(JSON.parse(await fs.readFile(agentFile, 'utf8')), beforeProposal);
+      await agent.getByRole('button', { name: 'Close Research Agent', exact: true }).click();
+      await profiles.locator('summary').click();
+      await activeProfile.selectOption({ label: 'Agent witness · Human Reviewer' });
+      await profiles.locator('small').filter({ hasText: /Locally declared Actor · Human Reviewer/ }).waitFor();
+      await profiles.locator('summary').click();
+      evidence.retiredInFlightApproval = { reachedNativeRead: true, retiredDuringRead: true, refused: true,
+        sourceAndDirtyStatePreserved: true };
+    } finally {
+      held.release.resolve();
+      await page.unroute('**/file', delayApproval);
+    }
+  }
+
   await proposeFlorence();
   // Exercise a repeat gesture on the same control before the graph recheck returns.
   await agent.getByRole('button',{name:'Accept reference',exact:true}).evaluate(button => {
@@ -438,6 +531,11 @@ async function exerciseResearchAuthoring(original, originalFile) {
     button.click();
   });
   await agent.getByText(/Reference added. Approved by Human Reviewer/).waitFor();
+  if (generatedReview) {
+    await agent.getByText('Proposal origin', { exact: true }).waitFor();
+    await agent.getByText('Approving participant', { exact: true }).waitFor();
+    await agent.getByText('Authored in Ink. Use Save to persist your edits.', { exact: true }).waitFor();
+  }
   await dirty().waitFor();
   assert.deepEqual(JSON.parse(await fs.readFile(agentFile,'utf8')),beforeProposal);
   await agent.getByRole('button',{name:'Close Research Agent',exact:true}).click();
@@ -473,6 +571,7 @@ async function exerciseResearchAuthoring(original, originalFile) {
     const styleReview = panel('Research Agent');
     const styledStart = page.requests.length;
     await styleReview.getByLabel('Research provider').selectOption({ label: style.provider });
+    if (generatedReview) await investigate();
     const apply = styleReview.getByRole('button', { name: 'Apply ' + style.key + ' emphasis' });
     try {
       await apply.waitFor();

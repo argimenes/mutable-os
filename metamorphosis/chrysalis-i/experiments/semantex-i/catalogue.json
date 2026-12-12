@@ -18,7 +18,12 @@
         "StatusRegion",
         "BrushStatus",
         "EntityGroupList",
-        "DirectoryResult"
+        "DirectoryResult",
+        "SourcePassage",
+        "ProposalReview",
+        "ApprovalControls",
+        "ContributionOrigin",
+        "AuthorshipOutcome"
       ]
     },
     "InstrumentToolbar": {
@@ -27,7 +32,8 @@
       "children": [
         "FilterInput",
         "SortPicker",
-        "ToggleControl"
+        "ToggleControl",
+        "InvestigationControls"
       ]
     },
     "FilterInput": {
@@ -148,6 +154,54 @@
       "module": "./directory-result",
       "props": {
         "result": "accessor:cabinet-directory-result"
+      },
+      "children": []
+    },
+    "InvestigationControls": {
+      "module": "./agent-review-components",
+      "props": {
+        "selected": "accessor:string",
+        "canInvestigate": "accessor:boolean",
+        "running": "accessor:boolean",
+        "investigate": "callback:string",
+        "cancel": "callback:void"
+      },
+      "children": []
+    },
+    "SourcePassage": {
+      "module": "./agent-review-components",
+      "props": {
+        "quote": "accessor:string"
+      },
+      "children": []
+    },
+    "ProposalReview": {
+      "module": "./agent-review-components",
+      "props": {
+        "explanation": "accessor:string"
+      },
+      "children": []
+    },
+    "ApprovalControls": {
+      "module": "./agent-review-components",
+      "props": {
+        "command": "accessor:review-action",
+        "reject": "callback:void"
+      },
+      "children": []
+    },
+    "ContributionOrigin": {
+      "module": "./agent-review-components",
+      "props": {
+        "origin": "accessor:string",
+        "reviewer": "accessor:string"
+      },
+      "children": []
+    },
+    "AuthorshipOutcome": {
+      "module": "./agent-review-components",
+      "props": {
+        "authored": "accessor:boolean"
       },
       "children": []
     }
@@ -393,6 +447,40 @@
         "sort": "string"
       },
       "declarationType": "LERIIBDeclarations"
+    },
+    "AgentReviewController": {
+      "module": "./agent-review-view",
+      "bindings": {
+        "panelStatus": "accessor:string",
+        "providers": "choices",
+        "canInvestigate": "accessor:boolean",
+        "running": "accessor:boolean",
+        "investigate": "callback:string",
+        "close": "callback:void",
+        "quote": "accessor:string",
+        "hasReview": "accessor:boolean",
+        "explanation": "accessor:string",
+        "approval": "accessor:review-action",
+        "origin": "accessor:string",
+        "reviewer": "accessor:string",
+        "authored": "accessor:boolean"
+      },
+      "requiredUses": [],
+      "requiredDependencies": [
+        "AgentTaskEligibility",
+        "AgentTaskIndependentConsumers",
+        "AgentTaskGeneration",
+        "RegisteredAgentApprovalEligibility",
+        "RegisteredAgentApprovalGeneration"
+      ],
+      "declarations": {
+        "selectedProvider": "state"
+      },
+      "stateTypes": {
+        "selectedProvider": "string"
+      },
+      "declarationModule": "./agent-review-view",
+      "declarationType": "AgentReviewDeclarations"
     }
   },
   "rows": {
