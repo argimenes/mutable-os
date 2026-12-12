@@ -14,6 +14,8 @@ export interface LERCounters {
   orderComparisons: number;
   /** Cumulative array insertions of affected handles. Actual DOM moves are counted separately. */
   affectedPlacements: number;
+  /** Cumulative array slots copied for single-row order replacement, without dereferencing the rows. */
+  copiedRowReferences: number;
 }
 
 /** Charge a registration only after the real provider accepts its request.

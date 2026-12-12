@@ -61,3 +61,31 @@ test('uncooperative old results are unable to replace a newer read or a retired 
   assert.equal(holder.status(), 'Entity reader retired');
   holder.dispose();
 });
+
+
+test('reselecting the same exact intent cannot make its first request current again', async () => {
+  const provider = new AbortController();
+  const pending: ReturnType<typeof Promise.withResolvers<KnowledgeInspection>>[] = [];
+  const reader = {
+    lifetime: provider.signal,
+    inspect() {
+      const request = Promise.withResolvers<KnowledgeInspection>();
+      pending.push(request);
+      return request.promise;
+    },
+  } as KnowledgeReader;
+  const original = { target: 'same-record' };
+  const holder = createRoot(dispose => {
+    const [selected, select] = createSignal(original);
+    return { dispose, select, status: readLatestExactRecord(reader, selected, new AbortController().signal) };
+  });
+  holder.select({ target: 'other-record' });
+  holder.select(original);
+  pending[2].resolve({ status: 'resolved', record: { id: 'same-record', name: 'New read' } });
+  await setImmediate();
+  pending[0].resolve({ status: 'resolved', record: { id: 'same-record', name: 'Stale read' } });
+  pending[1].resolve({ status: 'missing' });
+  await setImmediate();
+  assert.equal(holder.status(), 'Current Entity · New read');
+  holder.dispose();
+});

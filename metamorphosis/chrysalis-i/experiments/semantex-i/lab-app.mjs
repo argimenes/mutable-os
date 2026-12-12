@@ -41,7 +41,7 @@ async function startSemantexLaboratory() {
   // Used by the laboratory admission witness. Its default registers Graph.
   const options = new URLSearchParams(location.search);
   const withGraph = !options.has('without-graph');
-  const counters = options.has('measure') ? { membership: 0, excerpts: 0, knowledge: 0, rowVisits: 0, orderComparisons: 0, affectedPlacements: 0 } : undefined;
+  const counters = options.has('measure') ? { membership: 0, excerpts: 0, knowledge: 0, rowVisits: 0, orderComparisons: 0, affectedPlacements: 0, copiedRowReferences: 0 } : undefined;
   if (counters) window.semantexQualification = counters;
   await startDesktop({
     services: resources, authorityManagedServices: [documents.authorityAdapter],

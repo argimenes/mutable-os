@@ -250,6 +250,7 @@ try {
         rowVisits: work.rowVisits - prior.rowVisits,
         orderComparisons: work.orderComparisons - prior.orderComparisons,
         affectedPlacements: work.affectedPlacements - prior.affectedPlacements,
+        copiedRowReferences: work.copiedRowReferences - prior.copiedRowReferences,
         membershipScopeChange: work.membership - prior.membership,
         knowledgeScopeChange: work.knowledge - prior.knowledge,
       } : undefined,

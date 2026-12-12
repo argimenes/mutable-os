@@ -193,15 +193,17 @@ export function createLERController(admission: LERAdmission): LERController {
   }
 
   /** Preserve browser focus if Solid moves the same keyed DOM node. */
-  function publishRowOrder(order: readonly EntityRow[]) {
+  function publishRowOrder(order: readonly EntityRow[], changed?: { start: number; end: number }) {
     const previous = visibleRows();
-    if (previous.length === order.length && order.every((row, index) => {
+    if (!changed && previous.length === order.length && order.every((row, index) => {
       if (counters) counters.rowVisits++;
       return row === previous[index];
     })) return;
     const focussed = panel.contains(document.activeElement) ? document.activeElement as HTMLElement : undefined;
-    for (const [index, row] of order.entries()) {
-      row.visibleIndex = index;
+    const start = changed?.start ?? 0;
+    const end = changed?.end ?? order.length;
+    for (let index = start; index < end; index++) {
+      order[index].visibleIndex = index;
       if (counters) counters.rowVisits++;
     }
     setVisibleRows(order);
@@ -221,39 +223,58 @@ export function createLERController(admission: LERAdmission): LERController {
     publishRowOrder([...rows.values()].filter(matches).sort(compare));
   }
 
-  /** Reposition just the changed handles. Array movement changes order while
-   * downstream Solid retains existing handles and their mounted DOM. */
-  function repositionRows(affected: ReadonlySet<EntityRow>) {
-    const previous = visibleRows();
-    if (affected.size === 1) {
-      const only = affected.values().next().value!;
-      const at = only.visibleIndex;
-      const visible = previous[at] === only;
-      const included = rows.get(only.identity) === only && matches(only);
-      if (!visible && !included) return;
-      if (visible && included) {
-        const lower = previous[at - 1];
-        const upper = previous[at + 1];
-        if (counters) counters.rowVisits += 1 + Number(!!lower) + Number(!!upper);
-        // A single changed row whose neighbours still bracket it owns no
-        // structural DOM work. Keep the existing array and Solid order.
-        if ((!lower || compare(lower, only) <= 0) && (!upper || compare(only, upper) <= 0)) return;
-      }
+  /** Find a changed handle's position in an already ordered array. A placement
+   * is an array insertion. Solid decides what DOM movement it requires. */
+  function placeOrderedRow(order: EntityRow[], row: EntityRow): number {
+    let low = 0;
+    let high = order.length;
+    while (low < high) {
+      const middle = Math.floor((low + high) / 2);
+      if (compare(order[middle], row) < 0) low = middle + 1;
+      else high = middle;
     }
+    order.splice(low, 0, row);
+    if (counters) counters.affectedPlacements++;
+    return low;
+  }
+
+  /** A single changed handle uses live neighbours for the no-move case. For
+   * a move, copy only array references and update indices along its travel. */
+  function repositionSingleRow(row: EntityRow) {
+    const previous = visibleRows();
+    const at = row.visibleIndex;
+    const visible = previous[at] === row;
+    const included = rows.get(row.identity) === row && matches(row);
+    if (!visible && !included) return;
+    if (visible && included) {
+      const lower = previous[at - 1];
+      const upper = previous[at + 1];
+      if (counters) counters.rowVisits += 1 + Number(!!lower) + Number(!!upper);
+      if ((!lower || compare(lower, row) <= 0) && (!upper || compare(row, upper) <= 0)) return;
+    }
+    if (counters) counters.copiedRowReferences += previous.length;
+    const order = previous.slice();
+    if (visible) order.splice(at, 1);
+    const position = included ? placeOrderedRow(order, row) : at;
+    publishRowOrder(order, {
+      start: visible && included ? Math.min(at, position) : position,
+      end: visible && included ? Math.max(at, position) + 1 : order.length,
+    });
+  }
+
+  /** A batch can invalidate neighbours simultaneously. Remove only its handles
+   * before placing them against the remaining, still-ordered collection. */
+  function repositionRows(affected: ReadonlySet<EntityRow>) {
+    if (affected.size === 1) {
+      const row = affected.values().next().value;
+      if (row) repositionSingleRow(row);
+      return;
+    }
+    const previous = visibleRows();
     if (counters) counters.rowVisits += previous.length;
     const remaining = previous.filter(row => !affected.has(row));
-    for (const row of affected) {
-      if (rows.get(row.identity) !== row || !matches(row)) continue;
-      let low = 0;
-      let high = remaining.length;
-      while (low < high) {
-        const middle = Math.floor((low + high) / 2);
-        if (compare(remaining[middle], row) < 0) low = middle + 1;
-        else high = middle;
-      }
-      remaining.splice(low, 0, row);
-      if (counters) counters.affectedPlacements++;
-    }
+    for (const row of affected)
+      if (rows.get(row.identity) === row && matches(row)) placeOrderedRow(remaining, row);
     publishRowOrder(remaining);
   }
 
