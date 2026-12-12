@@ -1,0 +1,3 @@
+Laboratory replay — Originals preserved: 4 files (SHA-256)
+Independent 1,024-group replay — Originals preserved: 4 files (SHA-256)
+Production Desktop — Originals preserved: 4 files (SHA-256)

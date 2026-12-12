@@ -312,9 +312,15 @@ async function qualifyOnline(page, flint, { example, image, bytes }) {
   await florenceHeading(legacy).waitFor();
 
   await experimental.getByLabel('Same-entity Resonance').check();
+  // The stock checkbox reads the shared edition state at mount. Reopen it
+  // to test that boundary and separately test Ink after all LER views retire.
+  const closeLegacy = () => legacy.getByRole('button', { name: 'Close LER' }).click();
+  await closeLegacy();
+  await legacy.waitFor({ state: 'detached' });
+  await launch(page, 'LER');
   assert.equal(await legacy.getByLabel('Same-entity Resonance').isChecked(), true);
   await experimental.getByRole('button', { name: 'Close ' + title }).click();
-  await legacy.getByRole('button', { name: 'Close LER' }).click();
+  await closeLegacy();
   const inkPoint = await flint.locator('.folio:not([hidden]) .flow').filter({ hasText: 'From Florence' }).first()
     .evaluate(flow => {
       const text = document.createTreeWalker(flow, NodeFilter.SHOW_TEXT);

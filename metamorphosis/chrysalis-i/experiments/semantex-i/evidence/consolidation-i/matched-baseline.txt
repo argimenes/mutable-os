@@ -1,0 +1,11 @@
+Reconciled baseline 0511c55046fb2c1eb91cc410aca85660ab6f23d2 with the new test file only.
+ok 1 - fixed local operations retain nodes and exact order at 64, 512 and 1,024 peers
+ok 2 - retirement during a row mount releases both the installed roots and the unfinished root
+ok 3 - presenter disposal failure still releases every other mounted row
+ok 4 - a refused collection gap changes nothing, and admission resumes at a contiguous delta or a newer snapshot
+ok 5 - mixed multi-key deltas settle final neighbours and dispose only removed roots
+# tests 5
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0

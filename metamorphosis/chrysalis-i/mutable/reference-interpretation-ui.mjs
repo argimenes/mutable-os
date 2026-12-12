@@ -21,8 +21,10 @@ function describeEvidence(row) {
 }
 
 /** Bind an evidence lookup and optional independent confirmation to this LER
- * borrow. The refresh path reads a single saved file on explicit inspection,
- * and no editor event performs filesystem or Knowledge I/O through this port. */
+ * borrow. The refresh path reads a single saved file on explicit inspection.
+ * The lab explicitly retains uncertain attempts across recovery refusals.
+ * Ordinary LER follows the default recovery and dismissal policy.
+ * Editor events perform no file or Knowledge I/O through this port. */
 export function mountReferenceInterpretations(panel, view, knowledge, signal, options) {
   const { chooseCandidate, declaredActor, changed, retainUncertainAttempt = false } = options;
   const available = options.knowledgeLifetime ? AbortSignal.any([signal, options.knowledgeLifetime]) : signal;
@@ -117,9 +119,11 @@ export function mountReferenceInterpretations(panel, view, knowledge, signal, op
       },
     }));
     const cancel = action('Dismiss interpretation', () => {
-      if (state.busy) return;
-      if (state.attempt && retainUncertainAttempt &&
-          !globalThis.confirm('Stop recovering this operation? It may already be recorded in Cabinet Knowledge.')) return;
+      if (retainUncertainAttempt) {
+        if (state.busy) return;
+        if (state.attempt &&
+            !globalThis.confirm('Stop recovering this operation? It may already be recorded in Cabinet Knowledge.')) return;
+      }
       retireProposal();
     });
     const confirm = action('Confirm interpretation', async () => {

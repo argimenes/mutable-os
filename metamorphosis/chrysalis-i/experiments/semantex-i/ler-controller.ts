@@ -92,6 +92,7 @@ export interface EntityRow {
   /** Number of Segments in this group, computed from affected membership. */ count: Accessor<number>;
   /** Replace this group's presentation count only. */ setCount: (value: number) => void;
   /** Publish the matching Knowledge reply. */ setResolved: (result: KnowledgeInspection) => void;
+  /** Whether this group currently belongs in the filtered presentation. */ matchesFilter: Accessor<boolean>;
   /** True while this occurrence selects this group's excerpt scope. */ expanded: Accessor<boolean>;
   /** Toggle expanded detail in this occurrence. */ toggleExpanded: () => void;
   /** Temporarily emphasise this group's current Property IDs. */ highlight: () => void;
@@ -219,6 +220,8 @@ export function createLERController(admission: LERAdmission): LERController {
         a.name().localeCompare(b.name()) || a.identity.localeCompare(b.identity);
     },
   });
+  // Mount-local delivery ordinal. It advances at synchronous publication,
+  // after edition or Graph eligibility has already been established.
   let sequence = 0;
   let placement: LERPlacement | undefined;
   function projectRow(row: EntityRow): PlacementRow<EntityRow, LERRank> {
@@ -346,6 +349,7 @@ export function createLERController(admission: LERAdmission): LERController {
     });
     const row: EntityRow = {
       identity, target, properties: new Map(), request: 0, count, setCount, setResolved, name,
+      matchesFilter: () => matches(row),
       expanded: () => expanded() === row,
       toggleExpanded() {
         const previous = expanded();
@@ -374,7 +378,11 @@ export function createLERController(admission: LERAdmission): LERController {
       },
       refreshHistoricalEvidence: () => refreshInterpretation?.(),
       refreshExpanded() {
-        if (expanded() !== row || !matches(row)) return;
+        if (expanded() !== row) return;
+        if (!row.matchesFilter()) {
+          row.retire();
+          return;
+        }
         detail.reconcileExpandedProperties(row.properties);
         refreshInterpretation?.();
       },
@@ -481,7 +489,6 @@ export function createLERController(admission: LERAdmission): LERController {
       updateFilter(value);
       if (highlighted && !matches(highlighted)) highlighted.clearHighlight();
       const selected = expanded();
-      if (selected && !matches(selected)) selected.retire();
       publishExplicitOrder();
       selected?.refreshExpanded();
     },

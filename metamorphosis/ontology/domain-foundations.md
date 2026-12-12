@@ -1,0 +1,87 @@
+# Mutable: domain foundations and semantic triangulations
+
+**Human architect's conceptual clarifications, 12 December 2026.** Prepared from the discussion with the original Codex/Mutable architect. This is a record of meaning, not a claim about complete current implementation, a schema migration, a new synchronisation contract or a work order for new features. The explanatory wording is a synthesis; the [intellectual history](../history/intellectual-history.md) preserves dated first-person statements. Read with the [Codex Semantic Ontology](codex-semantic-ontology.md), [Text, graph and authority](../specifications/text-graph-authority.md) and [Semantic Triangulation and Architectural Mandate](../constitution/semantic-triangulation.md). If existing text conflicts with these clarifications, expose the specific discrepancy and reconcile the concepts without retroactively falsifying earlier evidence.
+
+## 1. Document, Block and composition
+
+The environment is conceived as a **BlockGraph** (often a BlockTree within one composition), from the Desktop Workspace to an empty ContainerBlock. A Block is a unit of composition with its own content, rendering and behaviour, subject to appropriate contracts. It is not a paragraph, a rectangle or a DOM element by definition. Applications are themselves intended to be Blocks, usually memory-resident. In principle an ApplicationBlock may be serialised or composed inside another Block, including a Document. That conceptual possibility is not an assertion that all such combinations are implemented, safe, admissible under current SDK contracts, or required now.
+
+A Document is, at root, an identifiable logical container of zero or more elements, constituted as a DocumentBlock. It begins life as such a container. An empty or memory-only Document is still a Document. Persistence to a file is a usual representation, not its ontological definition; database persistence or transmission as a stream is equally intelligible. An editor, tab, Window, filename and serialised bytes are not the Document itself. Any Block can in principle be promoted into a Document by wrapping it in a DocumentBlock, rather than converting its content into an impoverished document-specific substitute.
+
+Wrapping supplies a new context and potentially capabilities. An ImageBlock wrapped in a DocumentBlock retains its image content and can gain Document capabilities through composition (such as surfaces, if supported). The architect's analogy is an item wrapped as a gift: the role derives from the intention, not merely the wrapper. This is a conceptual description, not an instruction to implement surfaces or serialise Applications.
+
+Block Properties express a mark of intention without necessarily changing the underlying Block's type. For example, heading treatment should normally be a qualification of a TextBlock, not a compulsory transmutation into a new fundamental type. A genuine transmutation or conversion can materially change a Block's constitution while retaining equivalent text or semantic content. Do not confuse content equivalence with identity in all respects.
+
+### Identity and the meaning of sameness
+
+The architect rejects an undifferentiated, binary concept of sameness. Content, identifier, origin, context, declared intention and a binding can each establish different relationships. A moved or duplicated Block can have the same content, and a move may retain an identifier, while possessing characteristics specific to its new context. An identifier does not establish sameness in every respect. Duplication is not transclusion.
+
+A transclusion is intentionally a **bound image** of a source Block (progenitor). Its contextual characteristics such as position, size and shape may be distinct. Its binding is meaningful and is not established by identical content or shared identifiers alone. The architect has not stipulated a universal GUID allocation rule for all transformations, or a universal sync protocol here. Existing Block-level binding decisions retain their scope; do not infer shared Cells or a new global identity calculus.
+
+An author's intentional division of a TextBlock into two Blocks creates two distinct logical Blocks; the two pieces may initially be adjacent. A presentation engine that shows one logical TextBlock over multiple pages or visual containers has not thereby created two logical Blocks. The topology of representation need not be the topology of composition.
+
+## 2. Standoff: the same mark in two different worlds
+
+A Standoff Property is **external markup anchored by reference and not by content hierarchy**. It is a mark on a text run carrying an intention, which may or may not be visualised. Stylistic, semantic and temporary uses share this fundamental nature. Overlap is possible because the marks do not live inside the text run. An author's bold mark and an Entity reference have equal structural legitimacy as marks; the semantic significance of one does not confer higher structural privilege. Two independent Entity reference annotations can coexist even when their interpretations differ. The renderer or an explicitly scoped extension may have its own presentation policy; that policy must not masquerade as a universal epistemic or structural rule.
+
+Externalisation permits a mark to reside outside the run, outside the Document (e.g. as database data), or temporarily in memory. Search highlights and linting marks need not be authored or persisted. Some authored Properties, notably semantic references, have a Document representation and a graph representation as edge-nodes (entity-mention hyper-edges) between TextBlocks and Knowledge records. They are the same mark in two different worlds. This duality does not imply every authored or temporary Property must be a graph node. Actual persistence and index admission policies remain scoped.
+
+The **standoff operation** makes possible the juxtaposition of two planes of knowledge that previously could not readily participate in a single inquiry. Text remains text; data remains data; something new emerges from their conjunction. The graph can direct the researcher to exact textual witnesses, while the textual witness may generate or reshape graph knowledge. The connective tissue itself can become an object of inquiry. Deep integration is not a requirement that one domain subsume the other, or a guarantee that any particular query reveals truth.
+
+## 3. Two sovereign domains
+
+The Document is the source and ultimate sanction of an authored Standoff Property **as a mark**. Its owner governs the mark's authored value and extent. In the usual case, the database representation of the mark itself can be reconstructed from the Document. However, once the edge-node participates in the Graph Domain, it may receive additional edges or other graph knowledge not present in the source. Graph-only enrichment does not have to modify the Document. A rebuild cannot be assumed to reconstruct the independent enrichments. A local-first, document-centric working environment is not an epistemology in which the entire Knowledge Graph is derived from files.
+
+The two domains have their own sovereignty. A user operating in the Graph Domain may mutate data there. Divergence or loss of some integration can result; the architect has not demanded that such changes automatically round-trip to the authored mark, or that consistency be globally enforced. Do not invent cross-store transactions, bidirectional sync, conflict resolution, a specialised provenance ledger, or a deletion policy from this distinction. Preserve actual accepted persistence and correctness contracts. In particular, distinguish genuinely rebuildable projections from canonical graph-only information.
+
+Entity references are analogous to hyperlinks, not database foreign keys imposed upon authored Documents. At creation or explicit reassignment, store the chosen Entity identity faithfully. The referenced Entity is in the applicable workspace/Knowledge context; its datastore may be relational or graph-based. A missing or retired target does not invalidate the Document, block Save, or author a change. An available diagnostic can report the absence or unavailability without rewriting authored information. Valid canonical database constraints within a single persistence authority are not prohibited. Graph-side mutation does not grant Document authoring authority.
+
+## 4. Facta, Claims, Traits and the nature of knowledge
+
+The original Codex began with n-ary facta, not with a text editor. A Claim is fundamentally a **statement** (factum), whether true, mistaken, disputed, believed, deliberately false, fictional or otherwise. It is not a proposition admitted only after objective verification. Once created in the Knowledge Graph it is graph knowledge in its own right, whether it originated in a passage or was authored directly in the graph interface. Documentary witnesses may be linked through Standoff Properties for transparency, navigation and discovery; they are not a general precondition of a Claim's existence. Neither a Claim's existence nor its association with a witness establishes its truth.
+
+Knowledge may be conceived as a view of the field of facta: a consensus, a minority interpretation, a study of historical beliefs, or another meaningful reading. The system is not required to adjudicate truth, consensus or logical consistency in order to preserve statements. A lie can be historically illuminating, but labelling a statement a deliberate lie is itself an interpretation, not automatic ground truth. Avoid compulsory epistemic filters that discard or prevent recording the very material a researcher may later wish to understand. This is epistemic hospitality, not a claim that all assertions are equally credible.
+
+N-ary Claims enable Entities to perform roles in relation to a statement: subject, object, attributed historical source, contextual participant, and so forth. Temporal and other context can be expressed using the established Claim and qualifier model. A triple is a useful special case, not a compulsory limit on the domain. Role-bearing participants must be distinguished from authoring Actors. Do not make rich attribution, evidence, certainty or contextual roles universally mandatory; preserve the already established structural requirements and actual admission rules rather than inventing new ones.
+
+A Trait is a kind of Claim that characterises a subject through a characteristic Concept, not necessarily an intrinsic taxonomic fact. Consider the illustrative case of Landucci describing the Venetians as untrustworthy. What matters to a researcher may be what Landucci thought or expressed in Florence at that moment, not whether the judgement was objectively true. The graph can capture the attributed characteristic and useful context; a researcher's recording or interpretation is distinguishable from the historical speaker. The point is the intellectual freedom to explore such characterisations and their contexts, not an obligation to require formal provenance for every casual Trait. An ordinary user can call a book beautiful without identifying a historical source or citing evidence.
+
+## 5. From scholarly apparatus to citizen annotation
+
+Codex's scholarly capabilities, including use in the Hildegard von Bingen Letters Project at Mainz, evolved into personal knowledge management. Mutable retains scholarly expressiveness without making scholarship compulsory. A person may simply make a mark or organise knowledge meaningful to them. They may enrich it later, or never do so. It is not an incomplete act merely because more formal semantic articulation was possible.
+
+Standoff enables interpretive plurality across different people, human and machine services, and the same person over time. The author's expression and the reader's mark can retain their own voices. Lightweight attribution supports this (see the [2021 historical statement](../history/intellectual-history.md#witness-2021-06-22)). This is not an instruction to add real-time collaboration, permissions infrastructure, version history, replayable approvals, or an archival standard. Such proposals require mandate. Native permissions and attribution guarantees already agreed are not waived.
+
+The democratic claim concerns the removal of compulsory content hierarchy as a precondition of expressing a mark. Hierarchies, classifications, typed data, linear forms and formal scholarly methods remain useful when chosen or appropriate. Standoff does not by itself guarantee equal access or eliminate presentation conflicts. The freedom to interpret should not depend on conforming to a prior interpretation. Software should make sophisticated thinking possible without making sophistication compulsory, and the environment should feel delightful, not merely correct.
+
+## 6. Conceptual regression questions
+
+These are a small set of discriminating questions to revisit when relevant. They are not a compulsory form or a new automated suite. The agreed answers guide future Semantica, design and proportionate qualification of actual affected features.
+
+| Question | Architect-confirmed meaning / consequence |
+|---|---|
+| Is a memory-resident empty Document a Document? | Yes; identifiable logical container, not content or file. |
+| Must an ImageBlock be converted to become a Document? | No; wrapping with a DocumentBlock confers the context. |
+| Does a heading necessarily require changing the Block's typename? | No; Block Properties express intent. |
+| Does paginating a paragraph create two logical Blocks? | No; presentation division differs from deliberate authorial division. |
+| Does identical content or an identifier alone establish a transclusion? | No; the source binding is intentional, with contextual characteristics. |
+| May two different Entity annotations overlap the same text? | Yes; structural coexistence is independent of intellectual agreement. |
+| Must the Document validate all Entity targets to save? | No; capture intended identity faithfully; preserve independent Document operations. |
+| Must graph-only enrichment change the Document? | No; graph knowledge can remain in its own domain. |
+| Can every graph record be rebuilt from Documents? | No; distinguish reconstructable mark representations from independent graph knowledge. |
+| Can a Claim be made directly in the graph without a text witness? | Yes; it is sovereign graph knowledge. |
+| Should contradictory or fictional statements be rejected because they are not true? | No; they can be studied as statements. |
+| Must a casual Trait include historical attribution and evidence? | No; rich scholarly expression is optional. |
+| Does simple contributor attribution require archival provenance and replay infrastructure? | No; substantial inferred obligations require the human architect's mandate. |
+
+### Unresolved questions; do not silently decide
+
+- If an authored mark is deleted from the Document after its graph-side edge-node acquired graph-only knowledge, what is the intended disposition of the enriched graph-side object and its connections? This was explicitly asked but not answered. Do not silently cascade, force synchronisation, or choose indefinite retention as a universal policy. Existing accepted operations retain their actual scope pending clarification.
+- If two historical witnesses express equivalent propositional content, does the researcher intend one Claim with two witnesses, two distinct Claim statements, or either? No automatic equivalence-based deduplication or forced duplication is authorised by this discussion.
+- How should intrinsic Entity typenames (e.g. Person) relate to role-based or Trait characterisation? The question remains open. Existing typenames need not be abolished or made universally mandatory because of the anti-taxonomic philosophy.
+- Exact identifier continuity, merge, conversion and binding semantics across all Block transformations are not yet specified by this conceptual discussion.
+- Where a graph edit intentionally breaks alignment with an authored mark, what particular UI diagnostics, repair paths or workflows should be offered? Clarify only when a concrete use case calls for it.
+
+## Glossary
+
+[Document](glossary.md#concept-document), [Block](glossary.md#concept-block), [Container](glossary.md#concept-container), [Standoff Property](glossary.md#concept-standoff-property), [Entity / Mention](glossary.md#concept-entity), [Claim](glossary.md#concept-claim), [Trait](glossary.md#concept-trait), [Relationship](glossary.md#concept-relationship), [Application](glossary.md#concept-application) retain their existing stable anchors. Factum (plural facta) here means a statement as something made, not an assertion certified as true. BlockGraph describes the broad compositional environment, not the semantic Knowledge Graph. A bound image is the architect's description of an intentionally linked transclusion. Sovereignty means the domains maintain their own governing authority, not that their meaningful interfaces cease to matter.

@@ -1,0 +1,131 @@
+Gate A browser attempts in chronological run order
+The original II-C browser executable is b57342535e7424911b9f2e5289c729cbc744a135.
+The candidate executable is f2f4d0d099c74519d61e7300e0f5404dee80e4cc.
+The stock entry was built at the incoming executable. Candidate changes do not touch stock inputs.
+
+The baseline-lab run applies the new browser selection oracle to the baseline
+bundle. The two exploratory 1,024-group crossing runs stopped during admission
+or because an early probe used an accessible-name locator across a rename;
+that probe was replaced with the exact mounted node. The first 64-peer
+candidate run read the visible Link button before selectionchange settled.
+The evidence harness now waits for the expected native button state. At 64 peers the baseline
+confirmed 2 active hidden excerpt subscriptions before the CARDex overlay
+covered the close button. The fixed run uses keyboard activation on that
+specific close command and requires 0 hidden subscriptions.
+
+A nonzero exit denotes failure of the journey even if an earlier subcase
+produced valid observations. A stock run can finish the rest of its journey
+after recording a filter driver deadline. Times in driver logs use UTC.
+
+[baseline-lab]
+exit=1
+Originals preserved: 4 files (SHA-256)
+Gate A filter {"repetition":1,"action":"hide","expected":0,"fillMs":215.25787499999933,"events":1,"directChanges":1079,"inputThroughTwoFramesMs":22.200000002980232,"visibleRows":0,"value":"exclude every witnessed label","connected":true,"disabled":false,"readOnly":false}
+Gate A filter {"repetition":1,"action":"reveal","expected":1078,"fillMs":6715.991583999999,"events":1,"directChanges":1092,"inputThroughTwoFramesMs":6709.399999991059,"visibleRows":1078,"value":"","connected":true,"disabled":false,"readOnly":false}
+Gate A filter {"repetition":2,"action":"hide","expected":0,"fillMs":202.43712500000038,"events":1,"directChanges":1079,"inputThroughTwoFramesMs":20.600000008940697,"visibleRows":0,"value":"exclude every witnessed label","connected":true,"disabled":false,"readOnly":false}
+Gate A filter {"repetition":2,"action":"reveal","expected":1078,"fillMs":6681.055334000001,"events":1,"directChanges":1092,"inputThroughTwoFramesMs":6689.5,"visibleRows":1078,"value":"","connected":true,"disabled":false,"readOnly":false}
+Gate A filter {"repetition":3,"action":"hide","expected":0,"fillMs":221.12058299999626,"events":1,"directChanges":1079,"inputThroughTwoFramesMs":18.700000002980232,"visibleRows":0,"value":"exclude every witnessed label","connected":true,"disabled":false,"readOnly":false}
+Gate A filter {"repetition":3,"action":"reveal","expected":1078,"fillMs":6682.614708000001,"events":1,"directChanges":1092,"inputThroughTwoFramesMs":6701.5,"visibleRows":1078,"value":"","connected":true,"disabled":false,"readOnly":false}
+Gate A hidden selection {"watched":1078,"disabledWrites":1025,"enabledWhileHidden":1025,"placement":{"bulkRows":0,"localRows":0,"comparisons":0,"indexVisits":0,"indexRotations":0,"indexAllocations":0,"mounts":0,"disposals":0,"inserts":0,"moves":0,"removals":0},"revealedLinkEnabled":true}
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+[baseline-crossing]
+exit=1
+Originals preserved: 4 files (SHA-256)
+locator.click: Timeout 8000ms exceeded.
+
+[baseline-crossing-replay]
+exit=1
+Originals preserved: 4 files (SHA-256)
+locator.waitFor: Timeout 8000ms exceeded.
+
+[baseline-crossing-small]
+exit=1
+Originals preserved: 4 files (SHA-256)
+Gate A filtered rename detached {"visible":2,"hidden":2}
+Gate A filter crossing {"visible":2,"hidden":2,"revealed":2}
+locator.click: Timeout 8000ms exceeded.
+
+[stock-comparison]
+exit=0
+Originals preserved: 4 files (SHA-256)
+Gate A filter {"repetition":1,"action":"hide","expected":0,"fillMs":46.202541999999085,"events":1,"directChanges":1078,"inputThroughTwoFramesMs":18.799999997019768,"visibleRows":0,"value":"exclude every witnessed label","connected":true,"disabled":false,"readOnly":false}
+Gate A filter {"repetition":1,"action":"reveal","expected":1078,"events":1,"directChanges":1078,"value":"","connected":true,"disabled":false,"readOnly":false,"error":"locator.fill: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.pane').filter({ has: locator('.titlebar strong').filter({ hasText: /^LER$/ }) }).getByLabel('Filter entities', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input aria-label=\"Filter entities\" placeholder=\"Filter entities\"/>\u001b[22m\n\u001b[2m    - fill(\"\")\u001b[22m\n\u001b[2m  - attempting fill action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and editable\u001b[22m\n"}
+
+[candidate-1024]
+exit=0
+Originals preserved: 4 files (SHA-256)
+Gate A filtered rename detached {"visible":2,"hidden":0}
+Gate A filter crossing {"visible":2,"hidden":0,"revealed":2}
+Gate A filter {"repetition":1,"action":"hide","expected":0,"fillMs":48.64850000000297,"rendererDelta":{"LayoutCount":3,"RecalcStyleCount":5,"LayoutDuration":0.000424,"RecalcStyleDuration":0.000549,"ScriptDuration":0.02794,"TaskDuration":0.04989299999999999},"events":1,"directChanges":1081,"inputThroughTwoFramesMs":32.70000000298023,"visibleRows":0,"value":"exclude every witnessed label","connected":true,"disabled":false,"readOnly":false}
+Gate A filter {"repetition":1,"action":"reveal","expected":1078,"fillMs":6489.560375000001,"rendererDelta":{"LayoutCount":4,"RecalcStyleCount":5,"LayoutDuration":6.423483,"RecalcStyleDuration":0.016402,"ScriptDuration":0.029038,"TaskDuration":6.499293},"events":1,"directChanges":1092,"inputThroughTwoFramesMs":6708.5,"visibleRows":1078,"value":"","connected":true,"disabled":false,"readOnly":false}
+Gate A filter {"repetition":2,"action":"hide","expected":0,"fillMs":43.50170900000376,"rendererDelta":{"LayoutCount":3,"RecalcStyleCount":4,"LayoutDuration":0.00039800000000056457,"RecalcStyleDuration":0.00034400000000000056,"ScriptDuration":0.027957999999999997,"TaskDuration":0.04510999999999932},"events":1,"directChanges":1081,"inputThroughTwoFramesMs":32.6000000089407,"visibleRows":0,"value":"exclude every witnessed label","connected":true,"disabled":false,"readOnly":false}
+Gate A filter {"repetition":2,"action":"reveal","expected":1078,"fillMs":6468.260499999997,"rendererDelta":{"LayoutCount":4,"RecalcStyleCount":5,"LayoutDuration":6.402275999999999,"RecalcStyleDuration":0.016323999999999998,"ScriptDuration":0.028256000000000003,"TaskDuration":6.46944},"events":1,"directChanges":1092,"inputThroughTwoFramesMs":6691,"visibleRows":1078,"value":"","connected":true,"disabled":false,"readOnly":false}
+Gate A filter {"repetition":3,"action":"hide","expected":0,"fillMs":42.99658400000044,"rendererDelta":{"LayoutCount":3,"RecalcStyleCount":4,"LayoutDuration":0.00021599999999999397,"RecalcStyleDuration":0.00033199999999999896,"ScriptDuration":0.028347999999999998,"TaskDuration":0.04467900000000036},"events":1,"directChanges":1081,"inputThroughTwoFramesMs":32.70000000298023,"visibleRows":0,"value":"exclude every witnessed label","connected":true,"disabled":false,"readOnly":false}
+Gate A filter {"repetition":3,"action":"reveal","expected":1078,"fillMs":6486.029459000005,"rendererDelta":{"LayoutCount":4,"RecalcStyleCount":6,"LayoutDuration":6.418468000000001,"RecalcStyleDuration":0.017995999999999998,"ScriptDuration":0.028953000000000007,"TaskDuration":6.5003340000000005},"events":1,"directChanges":1092,"inputThroughTwoFramesMs":6712.399999991059,"visibleRows":1078,"value":"","connected":true,"disabled":false,"readOnly":false}
+Gate A hidden selection {"watched":1078,"disabledWrites":0,"enabledWhileHidden":0,"placement":{"bulkRows":0,"localRows":0,"comparisons":0,"indexVisits":0,"indexRotations":0,"indexAllocations":0,"mounts":0,"disposals":0,"inserts":0,"moves":0,"removals":0},"revealedLinkEnabled":true}
+
+[stock-matched-1024]
+exit=0
+Originals preserved: 4 files (SHA-256)
+Gate A filter {"repetition":1,"action":"hide","expected":0,"fillMs":32.26820800000132,"rendererDelta":{"LayoutCount":3,"RecalcStyleCount":7,"LayoutDuration":0.00027,"RecalcStyleDuration":0.007023,"ScriptDuration":0.002423,"TaskDuration":0.03403599999999998},"events":1,"directChanges":1078,"inputThroughTwoFramesMs":23.900000005960464,"visibleRows":0,"value":"exclude every witnessed label","connected":true,"disabled":false,"readOnly":false}
+Gate A filter {"repetition":1,"action":"reveal","expected":1078,"fillMs":6573.119749999998,"rendererDelta":{"LayoutCount":4,"RecalcStyleCount":9,"LayoutDuration":6.485773999999999,"RecalcStyleDuration":0.018923,"ScriptDuration":0.002563,"TaskDuration":6.590989},"events":1,"directChanges":1078,"inputThroughTwoFramesMs":6771.399999991059,"visibleRows":1078,"value":"","connected":true,"disabled":false,"readOnly":false}
+Gate A filter {"repetition":2,"action":"hide","expected":0,"fillMs":28.177416999998968,"rendererDelta":{"LayoutCount":3,"RecalcStyleCount":4,"LayoutDuration":0.00024300000000021527,"RecalcStyleDuration":0.0069110000000000005,"ScriptDuration":0.0020429999999999997,"TaskDuration":0.03106799999999943},"events":1,"directChanges":1078,"inputThroughTwoFramesMs":12.799999997019768,"visibleRows":0,"value":"exclude every witnessed label","connected":true,"disabled":false,"readOnly":false}
+Gate A filter {"repetition":2,"action":"reveal","expected":1078,"fillMs":6528.046792000001,"rendererDelta":{"LayoutCount":4,"RecalcStyleCount":8,"LayoutDuration":6.4629509999999994,"RecalcStyleDuration":0.022056,"ScriptDuration":0.0053040000000000006,"TaskDuration":6.533996999999999},"events":1,"directChanges":1078,"inputThroughTwoFramesMs":6731.70000000298,"visibleRows":1078,"value":"","connected":true,"disabled":false,"readOnly":false}
+Gate A filter {"repetition":3,"action":"hide","expected":0,"fillMs":28.959666999995534,"rendererDelta":{"LayoutCount":3,"RecalcStyleCount":5,"LayoutDuration":0.00021800000000027353,"RecalcStyleDuration":0.007241000000000004,"ScriptDuration":0.002014,"TaskDuration":0.03263600000000011},"events":1,"directChanges":1078,"inputThroughTwoFramesMs":17.399999991059303,"visibleRows":0,"value":"exclude every witnessed label","connected":true,"disabled":false,"readOnly":false}
+Gate A filter {"repetition":3,"action":"reveal","expected":1078,"fillMs":6492.605832999994,"rendererDelta":{"LayoutCount":4,"RecalcStyleCount":9,"LayoutDuration":6.4294470000000015,"RecalcStyleDuration":0.020627000000000006,"ScriptDuration":0.005171,"TaskDuration":6.5006889999999995},"events":1,"directChanges":1078,"inputThroughTwoFramesMs":6702.20000000298,"visibleRows":1078,"value":"","connected":true,"disabled":false,"readOnly":false}
+
+[candidate-original-1024]
+exit=1
+Originals preserved: 4 files (SHA-256)
+locator.click: Timeout 8000ms exceeded.
+
+[candidate-512]
+exit=0
+Originals preserved: 4 files (SHA-256)
+Gate A filtered rename detached {"visible":2,"hidden":0}
+Gate A filter crossing {"visible":2,"hidden":0,"revealed":2}
+Gate A filter {"repetition":1,"action":"hide","expected":0,"fillMs":31.886749999997846,"rendererDelta":{"LayoutCount":3,"RecalcStyleCount":6,"LayoutDuration":0.000347,"RecalcStyleDuration":0.0006879999999999999,"ScriptDuration":0.016179,"TaskDuration":0.03238400000000001},"events":1,"directChanges":569,"inputThroughTwoFramesMs":23,"visibleRows":0,"value":"exclude every witnessed label","connected":true,"disabled":false,"readOnly":false}
+Gate A filter {"repetition":1,"action":"reveal","expected":566,"fillMs":4617.011125000001,"rendererDelta":{"LayoutCount":4,"RecalcStyleCount":7,"LayoutDuration":4.557794,"RecalcStyleDuration":0.014197,"ScriptDuration":0.018439000000000004,"TaskDuration":4.629728},"events":1,"directChanges":580,"inputThroughTwoFramesMs":4795.20000000298,"visibleRows":566,"value":"","connected":true,"disabled":false,"readOnly":false}
+Gate A filter {"repetition":2,"action":"hide","expected":0,"fillMs":34.82970800000112,"rendererDelta":{"LayoutCount":3,"RecalcStyleCount":4,"LayoutDuration":0.00048500000000029075,"RecalcStyleDuration":0.00043500000000000136,"ScriptDuration":0.018587,"TaskDuration":0.035470999999999364},"events":1,"directChanges":569,"inputThroughTwoFramesMs":23.5,"visibleRows":0,"value":"exclude every witnessed label","connected":true,"disabled":false,"readOnly":false}
+Gate A filter {"repetition":2,"action":"reveal","expected":566,"fillMs":4751.762125000001,"rendererDelta":{"LayoutCount":4,"RecalcStyleCount":7,"LayoutDuration":4.699297,"RecalcStyleDuration":0.012418000000000002,"ScriptDuration":0.019334000000000004,"TaskDuration":4.7796899999999996},"events":1,"directChanges":580,"inputThroughTwoFramesMs":4957.20000000298,"visibleRows":566,"value":"","connected":true,"disabled":false,"readOnly":false}
+Gate A filter {"repetition":3,"action":"hide","expected":0,"fillMs":37.514084000002185,"rendererDelta":{"LayoutCount":3,"RecalcStyleCount":4,"LayoutDuration":0.00045899999999932106,"RecalcStyleDuration":0.0004809999999999988,"ScriptDuration":0.020575999999999997,"TaskDuration":0.03773099999999907},"events":1,"directChanges":569,"inputThroughTwoFramesMs":25.700000002980232,"visibleRows":0,"value":"exclude every witnessed label","connected":true,"disabled":false,"readOnly":false}
+Gate A filter {"repetition":3,"action":"reveal","expected":566,"fillMs":4795.735084,"rendererDelta":{"LayoutCount":4,"RecalcStyleCount":6,"LayoutDuration":4.739621000000001,"RecalcStyleDuration":0.012221000000000003,"ScriptDuration":0.018383999999999998,"TaskDuration":4.812778},"events":1,"directChanges":580,"inputThroughTwoFramesMs":4980.4000000059605,"visibleRows":566,"value":"","connected":true,"disabled":false,"readOnly":false}
+Gate A hidden selection {"watched":566,"disabledWrites":0,"enabledWhileHidden":0,"placement":{"bulkRows":0,"localRows":0,"comparisons":0,"indexVisits":0,"indexRotations":0,"indexAllocations":0,"mounts":0,"disposals":0,"inserts":0,"moves":0,"removals":0},"revealedLinkEnabled":true}
+
+[candidate-64]
+exit=1
+Originals preserved: 4 files (SHA-256)
+Gate A filtered rename detached {"visible":2,"hidden":0}
+Gate A filter crossing {"visible":2,"hidden":0,"revealed":2}
+Gate A filter {"repetition":1,"action":"hide","expected":0,"fillMs":36.045249999999214,"rendererDelta":{"LayoutCount":3,"RecalcStyleCount":6,"LayoutDuration":0.000295,"RecalcStyleDuration":0.000715,"ScriptDuration":0.028555,"TaskDuration":0.037059},"events":1,"directChanges":121,"inputThroughTwoFramesMs":32.1000000089407,"visibleRows":0,"value":"exclude every witnessed label","connected":true,"disabled":false,"readOnly":false}
+Gate A filter {"repetition":1,"action":"reveal","expected":118,"fillMs":792.7288329999992,"rendererDelta":{"LayoutCount":4,"RecalcStyleCount":7,"LayoutDuration":0.773903,"RecalcStyleDuration":0.0032940000000000005,"ScriptDuration":0.0047109999999999964,"TaskDuration":0.791477},"events":1,"directChanges":132,"inputThroughTwoFramesMs":810.5,"visibleRows":118,"value":"","connected":true,"disabled":false,"readOnly":false}
+Gate A filter {"repetition":2,"action":"hide","expected":0,"fillMs":31.99725000000035,"rendererDelta":{"LayoutCount":3,"RecalcStyleCount":7,"LayoutDuration":0.00021599999999999397,"RecalcStyleDuration":0.0007790000000000002,"ScriptDuration":0.024033000000000006,"TaskDuration":0.04197000000000006},"events":1,"directChanges":121,"inputThroughTwoFramesMs":27.200000002980232,"visibleRows":0,"value":"exclude every witnessed label","connected":true,"disabled":false,"readOnly":false}
+Gate A filter {"repetition":2,"action":"reveal","expected":118,"fillMs":848.774958,"rendererDelta":{"LayoutCount":4,"RecalcStyleCount":6,"LayoutDuration":0.8078439999999999,"RecalcStyleDuration":0.0025390000000000005,"ScriptDuration":0.0032189999999999996,"TaskDuration":0.8223569999999999},"events":1,"directChanges":132,"inputThroughTwoFramesMs":844.1000000089407,"visibleRows":118,"value":"","connected":true,"disabled":false,"readOnly":false}
+Gate A filter {"repetition":3,"action":"hide","expected":0,"fillMs":9.828833999999915,"rendererDelta":{"LayoutCount":3,"RecalcStyleCount":6,"LayoutDuration":0.00021899999999996922,"RecalcStyleDuration":0.000619999999999999,"ScriptDuration":0.0027689999999999937,"TaskDuration":0.010282000000000124},"events":1,"directChanges":121,"inputThroughTwoFramesMs":26,"visibleRows":0,"value":"exclude every witnessed label","connected":true,"disabled":false,"readOnly":false}
+Gate A filter {"repetition":3,"action":"reveal","expected":118,"fillMs":774.4237499999999,"rendererDelta":{"LayoutCount":4,"RecalcStyleCount":6,"LayoutDuration":0.7582360000000001,"RecalcStyleDuration":0.002525000000000001,"ScriptDuration":0.0027850000000000097,"TaskDuration":0.77281},"events":1,"directChanges":132,"inputThroughTwoFramesMs":795,"visibleRows":118,"value":"","connected":true,"disabled":false,"readOnly":false}
+locator.evaluate: Error: Collapsed selection did not disable Florence
+
+[candidate-64-replay]
+exit=0
+Originals preserved: 4 files (SHA-256)
+Gate A filtered rename detached {"visible":2,"hidden":0}
+Gate A filter crossing {"visible":2,"hidden":0,"revealed":2}
+Gate A filter {"repetition":1,"action":"hide","expected":0,"fillMs":28.402374999999665,"rendererDelta":{"LayoutCount":3,"RecalcStyleCount":6,"LayoutDuration":0.000235,"RecalcStyleDuration":0.000638,"ScriptDuration":0.021172,"TaskDuration":0.029366},"events":1,"directChanges":121,"inputThroughTwoFramesMs":27.5,"visibleRows":0,"value":"exclude every witnessed label","connected":true,"disabled":false,"readOnly":false}
+Gate A filter {"repetition":1,"action":"reveal","expected":118,"fillMs":718.9187500000007,"rendererDelta":{"LayoutCount":4,"RecalcStyleCount":6,"LayoutDuration":0.704041,"RecalcStyleDuration":0.002718,"ScriptDuration":0.003491000000000001,"TaskDuration":0.7186199999999999},"events":1,"directChanges":132,"inputThroughTwoFramesMs":738.7999999970198,"visibleRows":118,"value":"","connected":true,"disabled":false,"readOnly":false}
+Gate A filter {"repetition":2,"action":"hide","expected":0,"fillMs":27.315957999999227,"rendererDelta":{"LayoutCount":3,"RecalcStyleCount":6,"LayoutDuration":0.00021399999999993646,"RecalcStyleDuration":0.0006429999999999999,"ScriptDuration":0.021048,"TaskDuration":0.02806900000000001},"events":1,"directChanges":121,"inputThroughTwoFramesMs":28.5,"visibleRows":0,"value":"exclude every witnessed label","connected":true,"disabled":false,"readOnly":false}
+Gate A filter {"repetition":2,"action":"reveal","expected":118,"fillMs":744.3943330000002,"rendererDelta":{"LayoutCount":4,"RecalcStyleCount":6,"LayoutDuration":0.7042860000000001,"RecalcStyleDuration":0.002737,"ScriptDuration":0.0036230000000000012,"TaskDuration":0.7290729999999999},"events":1,"directChanges":132,"inputThroughTwoFramesMs":739.4000000059605,"visibleRows":118,"value":"","connected":true,"disabled":false,"readOnly":false}
+Gate A filter {"repetition":3,"action":"hide","expected":0,"fillMs":8.502416999999696,"rendererDelta":{"LayoutCount":3,"RecalcStyleCount":5,"LayoutDuration":0.00024299999999999322,"RecalcStyleDuration":0.00047900000000000026,"ScriptDuration":0.002897999999999998,"TaskDuration":0.009534000000000153},"events":1,"directChanges":121,"inputThroughTwoFramesMs":33.79999999701977,"visibleRows":0,"value":"exclude every witnessed label","connected":true,"disabled":false,"readOnly":false}
+Gate A filter {"repetition":3,"action":"reveal","expected":118,"fillMs":744.5005419999998,"rendererDelta":{"LayoutCount":4,"RecalcStyleCount":6,"LayoutDuration":0.7063379999999999,"RecalcStyleDuration":0.0024670000000000004,"ScriptDuration":0.002917999999999997,"TaskDuration":0.719714},"events":1,"directChanges":132,"inputThroughTwoFramesMs":740.3000000119209,"visibleRows":118,"value":"","connected":true,"disabled":false,"readOnly":false}
+Gate A hidden selection {"watched":118,"disabledWrites":0,"enabledWhileHidden":0,"placement":{"bulkRows":0,"localRows":0,"comparisons":0,"indexVisits":0,"indexRotations":0,"indexAllocations":0,"mounts":0,"disposals":0,"inserts":0,"moves":0,"removals":0},"revealedLinkEnabled":true}
+
+[candidate-original-retry-1024]
+exit=0
+Originals preserved: 4 files (SHA-256)
+
+[stock-gate-a-document]
+exit=1
+locator.waitFor: Timeout 12000ms exceeded.
+
+[stock-gate-a-document-replay]
+exit=0

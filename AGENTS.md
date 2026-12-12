@@ -1,6 +1,7 @@
 # Project working conventions
 
 - Read feature briefs before implementation and ask any needed clarifying questions at that point. Questions are welcome; do not invent blockers or require confirmation when the brief is clear.
+- Use the [confirmed domain foundations](metamorphosis/ontology/domain-foundations.md) when interpreting Mutable's core concepts. Apply [Semantic Triangulation and Architectural Mandate](metamorphosis/constitution/semantic-triangulation.md) before formalising a consequential assumption or undertaking substantial inferred machinery.
 
 - Use [Semantica](metamorphosis/constitution/semantica.md) for substantive Mutable architecture work, even when the brief is written in ordinary prose. Resolve existing obligations and specify intended outcomes and preservation duties. Derive discriminating tests before implementation, preserve reproducible baseline failures, then qualify and enrich the registers. Investigate the public SDK first and submit significant SDK or core additions for architectural approval. [Earned Generality](metamorphosis/constitution/extension-first-directive.md#earned-generality) An isolated fix, cosmetic edit or documentation correction needs a formal revision only if the architectural obligations it touches warrant one.
 - Introduce a feature flag when a product or architectural requirement calls for switchable behaviour. Name who needs each mode and give a temporary flag a retirement condition. A justified new flag defaults to enabled unless the specification says otherwise. Changes to existing defaults require a request. [Justified Variability](metamorphosis/constitution/principles.md#cohesion-and-variability)
@@ -34,10 +35,24 @@ Check real callers as well as definitions. Start significant function documentat
 
 Apply Design Inspectability and Cumulative Engineering Intelligence at each increment. Use the [consolidated standard](metamorphosis/constitution/human-legibility.md) to examine responsibilities, dependencies, state topology and mutation flow before changing implementation. Document invariants, failure boundaries and meaningful breakpoints at the owning code. Review every signature above six parameters and smaller signatures with broad captures. Maintain foundational passports, compare behaviour and measured work, and record independent findings. The architect accepted foundational candidate `c64c472f60e104fa613360e9fe9a8880f328c4b5` and authorised I5 construction. The [roadmap](metamorphosis/specifications/chrysalis-i/roadmap.md) records the next review gate.
 
+### Historical Milestones and Branch Economy
+
+Maintain a single authoritative development trunk. Working branches should ordinarily be short-lived.
+
+Preserve significant accepted architectural milestones, language versions, experimental checkpoints and historical work through descriptive annotated Git tags.
+
+A tag must identify the actual checkpoint it describes. Experimental qualification must not be represented as production acceptance.
+
+Before retiring a branch, ensure that its significant history and unique contributions remain reachable.
+
+Do not move published milestone tags or introduce unnecessary permanent branches.
+
+Apply this policy proportionately: preserve meaningful milestones rather than tagging every implementation increment.
+
 ## Glossary
 
 - [Bounded-work check](metamorphosis/ontology/glossary.md#term-bounded-work) — A check that measures the work caused by an operation as unrelated data grows.
-- [Document](metamorphosis/ontology/glossary.md#concept-document) — Identifiable authored content with a live revision, bindings and views.
+- [Document](metamorphosis/ontology/glossary.md#concept-document) — An identifiable logical container constituted as a DocumentBlock. It can be empty or in memory.
 - [Cabinet](metamorphosis/ontology/glossary.md#concept-cabinet) — An ordinary local directory containing a `.mutable` system directory. Vault and Cavern are historical terminology. A Scroll Space is an authored arrangement with its own binding and history.
 - [Position / Range](metamorphosis/ontology/glossary.md#concept-position) — A boundary or extent whose unit, origin and endpoint rules must be specified.
 - [Character / Cell / SPAN](metamorphosis/ontology/glossary.md#concept-character) — A character in authored text, its working Cell identity, or its mounted DOM representation, according to the layer.

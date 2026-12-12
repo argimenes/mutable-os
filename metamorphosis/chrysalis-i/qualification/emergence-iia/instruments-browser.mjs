@@ -164,11 +164,252 @@ async function qualifyNativeFarMoves({ page, ler, cardex, group, flint, addition
     results.push({ ...check, rendererMetrics: { before: beforeRenderer, after: afterRenderer } });
   }
   await trace.detach();
-  await cardex.getByRole('button', { name: 'Close Cardex' }).click();
+  const filterCrossing = process.env.INSTRUMENT_FILTER_CROSSING === '1'
+    ? await witnessFilteredRename(page, ler, cardex, group) : undefined;
+  // The filter crossing brings LER forward and may cover CARDex's close button.
+  await cardex.getByRole('button', { name: 'Close Cardex' }).press('Enter');
   await sort.selectOption('Frequency');
   assert.deepEqual(await fs.readFile(sourceName), beforeBytes);
   assert.equal(await flint.locator('.tabbar .current').filter({ hasText: '•' }).count(), 0);
-  return { explicitNameSort, moves: results };
+  return { explicitNameSort, moves: results, filterCrossing };
+}
+
+/** Resolve a real CARDex rename across an active filter boundary. The selected
+ * occurrence may be restored upon reveal, but hidden excerpts have no demand.
+ */
+async function witnessFilteredRename(page, ler, cardex, group) {
+  const filter = ler.getByLabel('Filter entities');
+  const field = cardex.getByRole('textbox', { name: 'name', exact: true });
+  const apply = cardex.getByRole('button', { name: 'Apply changes' });
+  await filter.fill('Florence');
+  const heading = group.locator('.group-title');
+  if (await heading.getAttribute('aria-expanded') !== 'true') await heading.press('Enter');
+  await group.locator('.mention').first().waitFor();
+  const readScopes = () => page.evaluate(() => window.semantexQualification.excerpts);
+  const visible = await readScopes();
+  await group.evaluate(element => { window.gateACrossing = new WeakRef(element); });
+  await field.fill('Zulu visibility crossing');
+  await apply.click();
+  // Follow this exact node, whose accessible name changes with the commit.
+  await page.waitForFunction(() => window.gateACrossing.deref()?.isConnected === false);
+  const hidden = await readScopes();
+  console.error('Gate A filtered rename detached ' + JSON.stringify({ visible, hidden }));
+  await field.fill('Florence');
+  await apply.click();
+  await group.locator('.mention').first().waitFor();
+  const revealed = await readScopes();
+  assert.equal(await group.evaluate(element => window.gateACrossing.deref() === element), true);
+  await page.evaluate(() => { delete window.gateACrossing; });
+  await filter.fill('');
+  const result = { visible, hidden, revealed };
+  console.error('Gate A filter crossing ' + JSON.stringify(result));
+  assert.ok(visible > 0);
+  assert.equal(revealed, visible);
+  return result;
+}
+
+/** Exercise the same physical input route on both compositions. Record time
+ * through two rendered frames separately from Playwright's actionability.
+ * The mutation count covers subtree child lists and hidden attributes.
+ */
+async function replayFilters(page, ler) {
+  const filter = ler.getByLabel('Filter entities', { exact: true });
+  const list = ler.locator('.group-list');
+  const population = await list.locator('.mention-group').count();
+  const samples = [];
+  const trace = await page.context().newCDPSession(page);
+  await trace.send('Performance.enable');
+  async function readFilterMetrics() {
+    const { metrics } = await trace.send('Performance.getMetrics');
+    return Object.fromEntries(metrics.filter(({ name }) => ['LayoutCount', 'LayoutDuration',
+      'RecalcStyleCount', 'RecalcStyleDuration', 'ScriptDuration', 'TaskDuration'].includes(name))
+      .map(({ name, value }) => [name, value]));
+  }
+  for (let repetition = 1; repetition <= 3; repetition++) {
+    for (const [value, expected] of [['exclude every witnessed label', 0], ['', population]]) {
+      await filter.evaluate(input => {
+        const element = input.closest('.pane').querySelector('.group-list');
+        const sample = { events: 0, directChanges: 0 };
+        const observer = new MutationObserver(records => { sample.directChanges += records.length; });
+        observer.observe(element, { childList: true, attributes: true, attributeFilter: ['hidden'], subtree: true });
+        function recordInput() {
+          const started = performance.now();
+          sample.events++;
+          requestAnimationFrame(() => requestAnimationFrame(() => {
+            sample.inputThroughTwoFramesMs = performance.now() - started;
+            sample.visibleRows = [...element.children].filter(node => !node.hidden).length;
+          }));
+        }
+        input.addEventListener('input', recordInput, { capture: true });
+        window.gateAFilter = { sample, finish() {
+          input.removeEventListener('input', recordInput, { capture: true });
+          observer.disconnect();
+          return { ...sample, value: input.value, connected: input.isConnected,
+            disabled: input.disabled, readOnly: input.readOnly };
+        } };
+      });
+      const metricsBefore = await readFilterMetrics();
+      const before = performance.now();
+      let error;
+      let fillMs;
+      try {
+        await filter.fill(value);
+        fillMs = performance.now() - before;
+      } catch (failure) { error = failure; }
+      // The driver's deadline can expire after Chromium dispatches input.
+      // Observe settlement without issuing a second gesture.
+      if (!error || await page.evaluate(() => window.gateAFilter.sample.events > 0)) {
+        try {
+          await page.waitForFunction(() => window.gateAFilter.sample.visibleRows !== undefined, null, { timeout: 12000 });
+        } catch (failure) { error ??= failure; }
+      }
+      const metricsAfter = await readFilterMetrics();
+      const rendererDelta = Object.fromEntries(Object.entries(metricsAfter)
+        .map(([key, value]) => [key, value - metricsBefore[key]]));
+      const sample = { repetition, action: value ? 'hide' : 'reveal', expected, fillMs, rendererDelta,
+        ...(await page.evaluate(() => {
+          const sample = window.gateAFilter.finish();
+          delete window.gateAFilter;
+          return sample;
+        })),
+      };
+      if (error) sample.error = error.message;
+      console.error('Gate A filter ' + JSON.stringify(sample));
+      samples.push(sample);
+      if (error || sample.visibleRows !== expected) {
+        await trace.detach();
+        return { population, samples, completed: false };
+      }
+    }
+  }
+  await trace.detach();
+  return { population, samples, completed: true };
+}
+
+/** Count detached command writes caused by a real Flint selection. The same
+ * gesture must enable Florence after reveal, so a disconnected source cannot pass.
+ */
+async function witnessHiddenSelection(page, flow) {
+  await page.evaluate(() => {
+    let disabledWrites = 0;
+    const countWrites = records => { disabledWrites += records.length; };
+    const observer = new MutationObserver(countWrites);
+    const watched = [];
+    for (const reference of retainedPlacementNodes) {
+      const button = reference.deref()?.querySelector('[aria-label^="Link selection to "]');
+      if (!button) continue;
+      observer.observe(button, { attributes: true, attributeFilter: ['disabled'] });
+      watched.push(new WeakRef(button));
+    }
+    const before = { ...window.semantexQualification.placement };
+    window.gateAHiddenSelection = { finish() {
+      countWrites(observer.takeRecords());
+      observer.disconnect();
+      const after = window.semantexQualification.placement;
+      return { watched: watched.length, disabledWrites,
+        enabledWhileHidden: watched.filter(reference => reference.deref()?.disabled === false).length,
+        placement: Object.fromEntries(Object.entries(after).map(([key, value]) => [key, value - before[key]])) };
+    } };
+  });
+  await selectText(flow, phrases[1]);
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  return page.evaluate(() => {
+    const observation = window.gateAHiddenSelection.finish();
+    delete window.gateAHiddenSelection;
+    return observation;
+  });
+}
+
+/** Observe actual Solid roots across an explicit filter and owner retirement.
+ * Row witnesses are weak, so inspection cannot keep a detached row alive.
+ * CDP samples the renderer as a whole after requesting garbage collection.
+ * These samples describe retained resources and exclude timing claims.
+ */
+async function startHiddenRootWitness(page, ler, group, flow) {
+  const list = ler.locator('.group-list');
+  const heading = group.locator('button.group-title');
+  if (await heading.getAttribute('aria-expanded') !== 'true') await heading.press('Enter');
+  await group.locator('.mention').first().waitFor();
+  const trace = await page.context().newCDPSession(page);
+  await trace.send('Performance.enable');
+  const state = await list.evaluate(element => {
+    // Prior gesture oracles deliberately held actual strong DOM references.
+    // They would invalidate a retirement observation in this independent phase.
+    delete window.beforeMembership;
+    delete window.nodesBeforeTyping;
+    delete window.farPlacement;
+    window.retainedPlacementNodes = [...element.children].map(node => new WeakRef(node));
+    return { requests: calls.length, rows: element.childElementCount };
+  });
+
+  async function sampleRenderer() {
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    await trace.send('HeapProfiler.collectGarbage');
+    const { documents, nodes, jsEventListeners } = await trace.send('Memory.getDOMCounters');
+    const { metrics } = await trace.send('Performance.getMetrics');
+    const workingHeapBytes = metrics.find(metric => metric.name === 'JSHeapUsedSize').value;
+    const logical = await page.evaluate(() => {
+      const { placement, membership, excerpts, knowledge } = window.semantexQualification;
+      return { ...placement, membership, excerpts, knowledge, fileCalls: calls.length,
+        reachableRoots: retainedPlacementNodes.filter(reference => reference.deref()).length };
+    });
+    return { workingHeapBytes, documents, nodes, jsEventListeners, logical };
+  }
+
+  const checkSelection = process.env.INSTRUMENT_HIDDEN_SELECTION === '1';
+  const linkButton = 'button[aria-label="Link selection to Florence"]';
+  const enabledLink = group.locator(linkButton + ':not([disabled])');
+  if (checkSelection) {
+    await selectText(flow, phrases[1]);
+    await enabledLink.waitFor({ state: 'attached' });
+    await page.keyboard.press('ArrowRight');
+    // The editor's native selectionchange notification can arrive after keyup.
+    await group.locator(linkButton + '[disabled]').waitFor({ state: 'attached' });
+  }
+  const visible = await sampleRenderer();
+  assert.equal(visible.logical.reachableRoots, state.rows);
+  assert.ok(visible.logical.excerpts > 0);
+  const filter = ler.getByLabel('Filter entities');
+  await filter.fill('exclude every witnessed label');
+  assert.equal(await list.locator('.mention-group').count(), 0);
+  const hidden = await sampleRenderer();
+  assert.equal(hidden.logical.reachableRoots, state.rows);
+  assert.equal(hidden.logical.excerpts, 0);
+  assert.equal(hidden.logical.membership, visible.logical.membership);
+  assert.equal(hidden.logical.knowledge, visible.logical.knowledge);
+  assert.equal(hidden.logical.mounts, visible.logical.mounts);
+  assert.equal(hidden.logical.disposals, visible.logical.disposals);
+  const hiddenSelection = checkSelection ? await witnessHiddenSelection(page, flow) : undefined;
+  await filter.fill('');
+  await group.locator('.mention').first().waitFor();
+  if (hiddenSelection) {
+    await selectText(flow, phrases[1]);
+    await enabledLink.waitFor({ state: 'attached' });
+    hiddenSelection.revealedLinkEnabled = true;
+    console.error('Gate A hidden selection ' + JSON.stringify(hiddenSelection));
+    assert.ok(hiddenSelection.watched > 0);
+    assert.equal(hiddenSelection.revealedLinkEnabled, true);
+    assert.equal(hiddenSelection.disabledWrites, 0);
+    assert.equal(hiddenSelection.enabledWhileHidden, 0);
+    assert.ok(Object.values(hiddenSelection.placement).every(value => value === 0));
+  }
+  assert.equal(await list.evaluate(element => [...element.children].every((node, index) =>
+    retainedPlacementNodes[index]?.deref() === node)), true);
+  const revealed = await sampleRenderer();
+  assert.equal(revealed.logical.reachableRoots, state.rows);
+  assert.equal(revealed.logical.mounts, visible.logical.mounts);
+  assert.equal(revealed.logical.disposals, visible.logical.disposals);
+  assert.equal(revealed.logical.fileCalls, state.requests);
+
+  return async () => {
+    try {
+      const retired = await sampleRenderer();
+      assert.equal(retired.logical.mounts, retired.logical.disposals);
+      assert.equal(retired.logical.excerpts + retired.logical.membership + retired.logical.knowledge, 0);
+      return { admittedRows: state.rows, filteredFileRequests: revealed.logical.fileCalls - state.requests,
+        visible, hidden, hiddenSelection, revealed, retired };
+    } finally { await trace.detach(); }
+  };
 }
 
 try {
@@ -278,7 +519,9 @@ try {
 
   await selectText(flow, phrases[1], true);
   const initialWorkBegan = performance.now();
-  await launcher(page, lerTitle).click();
+  // Startup has its own budget. The click can include the initial layout;
+  // the default eight-second budget still governs later filter gestures.
+  await launcher(page, lerTitle).click({ timeout: 30000 });
   try {
     // Initial materialisation can be much costlier than a local edit. Record
     // wall time here and keep the existing eight-second interaction budget.
@@ -526,6 +769,12 @@ try {
   evidence.savedQualifiedReferences = qualified.length;
   if (process.env.INSTRUMENT_FAR_MOVES === '1')
     evidence.nativeFarMoves = await qualifyNativeFarMoves({ page, ler, cardex, group, flint, additional });
+  if (process.env.INSTRUMENT_FILTER_REPLAY === '1')
+    evidence.filterReplay = await replayFilters(page, ler);
+  if (evidence.nativeFarMoves?.filterCrossing)
+    assert.equal(evidence.nativeFarMoves.filterCrossing.hidden, 0);
+  const afterRootRetirement = process.env.INSTRUMENT_HIDDEN_ROOTS === '1'
+    ? await startHiddenRootWitness(page, ler, group, flow) : undefined;
 
   await brush();
   await painting.waitFor();
@@ -548,6 +797,7 @@ try {
   assert.equal(await flint.locator('.tabbar .current').filter({ hasText: '•' }).count(), 0);
   assert.deepEqual(JSON.parse(await fs.readFile(path.join(cabinet, filename), 'utf8')), saved);
   evidence.retiredOccurrence = true;
+  if (afterRootRetirement) evidence.hiddenPresentation = await afterRootRetirement();
   assert.deepEqual(await page.evaluate(() => cleanupFailures), []);
   assert.deepEqual(errors, []);
   await page.getByRole('button', { name: 'Save Workspace', exact: true }).click();

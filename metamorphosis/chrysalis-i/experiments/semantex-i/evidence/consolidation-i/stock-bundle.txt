@@ -1,0 +1,1 @@
+Stock bundle exposes the exact-label Entity provider. Semantex LER, Directory, counters and both emphasis providers are absent.

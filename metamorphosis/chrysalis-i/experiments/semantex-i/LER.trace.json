@@ -102,7 +102,8 @@
     "Semantex.LEROfflineAndExplicitCommands",
     "Semantex.LocalCollectionPlacement",
     "Semantex.PrimitiveReuseAndRetirement",
-    "Semantex.StaticBindingsAndTrace"
+    "Semantex.StaticBindingsAndTrace",
+    "Triangulation.ForeignKeyCounterexample"
   ],
   "sites": [
     {

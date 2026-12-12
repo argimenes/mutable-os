@@ -1,0 +1,15 @@
+[
+  {
+    "absentGraph": true,
+    "localNavigation": true,
+    "reopened": true,
+    "knowledgeRequests": 0
+  },
+  {
+    "actualDocumentGatewayList": true,
+    "earlierResponseExcluded": true,
+    "nativePathRefusal": true,
+    "reopenedFresh": true,
+    "knowledgeRequests": 0
+  }
+]
