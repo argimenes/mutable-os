@@ -225,6 +225,44 @@ try {
   }
 }
 
+/**
+ * Hold one real Graph response after the host completes it. The caller can
+ * retire the Research occurrence before transport delivers the settled value.
+ * Release and remove the interception even when the assertion fails.
+ */
+async function holdResearchResponse(operation, exercise) {
+  const arrived = Promise.withResolvers();
+  const release = Promise.withResolvers();
+  const delivered = Promise.withResolvers();
+  let seen = false;
+  const intercept = async route => {
+    if (seen || route.request().postDataJSON()?.op !== operation) return route.fallback();
+    seen = true;
+    const response = await route.fetch();
+    arrived.resolve();
+    await release.promise;
+    try { await route.fulfill({ response }); }
+    catch { /* Retirement may already have closed the browser request. */ }
+    finally { delivered.resolve(); }
+  };
+  await page.route('**/file', intercept);
+  try {
+    await exercise({
+      reached: () => Promise.race([arrived.promise, page.waitForTimeout(7000).then(() => {
+        throw Error('Research did not reach its held native ' + operation + ' response');
+      })]),
+      async deliver() {
+        release.resolve();
+        await delivered.promise;
+        await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      },
+    });
+  } finally {
+    release.resolve();
+    await page.unroute('**/file', intercept);
+  }
+}
+
 /** Exercise the authority and full Ink round trip on disposable working copies. */
 async function exerciseResearchAuthoring(original, originalFile) {
   const clone = path.join(temp,'Research copy');
@@ -442,6 +480,28 @@ async function exerciseResearchAuthoring(original, originalFile) {
     }
     evidence.explicitInvestigation = { noAutomaticTask: true, selectionAloneIsIdle: true, realSearchSuperseded: true,
       lateResultExcluded: true, sourceQuote: 'Florence witness', successorRejectedWithoutDirtying: true };
+
+    await selectText('Florence witness');
+    await launch('Research Agent');
+    await holdResearchResponse('knowledge-search', async held => {
+      await investigate();
+      await held.reached();
+      await agent.getByRole('button', { name: 'Cancel investigation' }).click();
+      await agent.waitFor({ state: 'detached' });
+      await selectText('Florence witness');
+      const beforeReopen = page.requests.length;
+      await launch('Research Agent');
+      await agent.getByRole('button', { name: 'Investigate passage' }).waitFor();
+      await held.deliver();
+      assert.equal(page.requests.slice(beforeReopen).filter(request => request.op === 'knowledge-search').length, 0);
+      assert.equal(await agent.getByRole('button', { name: 'Accept reference' }).count(), 0);
+      assert.equal(await dirty().count(), 0);
+      assert.deepEqual(JSON.parse(await fs.readFile(agentFile, 'utf8')), beforeProposal);
+      await agent.getByRole('button', { name: 'Close Research Agent' }).click();
+      await agent.waitFor({ state: 'detached' });
+      evidence.cancelledInvestigation = { settledNativeSearch: true, successorIdle: true,
+        lateReviewExcluded: true, sourceAndDirtyStatePreserved: true };
+    });
   }
 
   await proposeFlorence();
@@ -522,6 +582,21 @@ async function exerciseResearchAuthoring(original, originalFile) {
       held.release.resolve();
       await page.unroute('**/file', delayApproval);
     }
+  }
+
+  if (generatedReview) {
+    await proposeFlorence();
+    await holdResearchResponse('knowledge-references', async held => {
+      await agent.getByRole('button', { name: 'Accept reference' }).click();
+      await held.reached();
+      await agent.getByRole('button', { name: 'Close Research Agent' }).press('Enter');
+      await agent.waitFor({ state: 'detached' });
+      await held.deliver();
+      assert.equal(await dirty().count(), 0);
+      assert.deepEqual(JSON.parse(await fs.readFile(agentFile, 'utf8')), beforeProposal);
+      evidence.closedInFlightApproval = { settledNativeValidation: true, occurrenceRetired: true,
+        sourceAndDirtyStatePreserved: true };
+    });
   }
 
   await proposeFlorence();
