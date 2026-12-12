@@ -6,7 +6,7 @@
  * [Passage](../../../ontology/glossary.md#term-text-gap) — half-open selection in one Block's scalar coordinates.
  */
 import type { ApplicationContext, ApplicationDefinition } from '@metamorphosis/chrysalis-i1/desktop';
-import { editionPorts } from '@metamorphosis/chrysalis-i1/edition';
+import { approveCapturedProperty, editionPorts } from '@metamorphosis/chrysalis-i1/edition';
 import { action, el } from '../ui.mjs';
 import type { AgentExecution } from '../agents-gateway.mts';
 import { instrumentPanel } from './instruments.mts';
@@ -52,7 +52,7 @@ export function researchAgentDefinition(
 
       /** Replace the independent review and its pending task only on an explicit
        * provider choice, or on the initial instrument launch. */
-      async function requestReview({ provider, review: descriptor }: AgentProposalExtension) {
+      async function requestReview({ provider, effect, review: descriptor }: AgentProposalExtension) {
         currentReview?.abort();
         const review = new AbortController();
         currentReview = review;
@@ -81,12 +81,16 @@ export function researchAgentDefinition(
           if (!proposal) { status.textContent = 'No suggestion for this passage.'; return; }
           if (!execution.matches(proposal, provider.identity, evidence)) throw Error('The proposal does not match the captured intent.');
           status.textContent = proposal.origin.name + ' suggests ' + descriptor.describe(proposal) + '.';
-          const prepare = descriptor.prepare;
           const install = capture.installApprovedProperty;
-          if (!prepare || !install) {
+          if (!effect || !descriptor.reviewedValue || !install) {
             details.replaceChildren(el('p', '', proposal.explanation), el('p', '', 'Approval is unavailable.'));
             return;
           }
+          const value = descriptor.reviewedValue(proposal);
+          if (!effect.accepts(value)) throw Error('The proposed value is outside this native operation.');
+          // Keep the exact value across asynchronous review checks. Read-side
+          // adapters can narrow eligibility, without replacing the intent.
+          const reviewedValue = structuredClone(value);
           /* <site id="agents.preview-detached-proposal" represents="concept:AgentProposalAvailable" contributes="assertion:AgentProposalCanonicalIndependence assertion:AgentExecutionAndReviewSeparation"/> */
           const clearPreview = capture.preview([selection]);
           // This review has one effect. Its button is disabled synchronously
@@ -103,14 +107,15 @@ export function researchAgentDefinition(
               const approval = AbortSignal.any([lifetime, openedUnder.signal, participant.signal, execution.lifetime]);
               approval.throwIfAborted();
               if (!capture.current?.()) throw Error('The passage changed. Select it and start a new investigation.');
-              const approvedProperty = await prepare(proposal, capture, context, approval);
+              const readLifetime = await descriptor.revalidate?.(proposal, context, approval);
               if (participant.signal.aborted || openedUnder.signal.aborted)
                 throw Error('Participation changed. Start a new review.');
               approval.throwIfAborted();
               if (!execution.matches(proposal, provider.identity, evidence) || !capture.current?.())
                 throw Error('The passage changed. Select it and start a new investigation.');
               /* <site id="agents.accept-captured-entity-proposal" contributes="assertion:AgentProposalFaithfulAdmission assertion:FaithfulReferenceAuthorship assertion:AgentExecutionAndReviewSeparation assertion:AgentExtensionRegistrationContinuity"/> */
-              install(approvedProperty);
+              const eligible = readLifetime ? AbortSignal.any([approval, readLifetime]) : approval;
+              install(approveCapturedProperty(effect, evidence, reviewedValue, eligible));
               if (!lifetime.aborted)
                 status.textContent = descriptor.installed + ' Approved by ' + (participant?.name ?? 'the local reviewer') + '. Save the Document to persist it.';
             } catch (error) {

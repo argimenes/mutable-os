@@ -5,7 +5,7 @@
  * is a reviewable suggestion under a registered result contract.
  */
 import type { ApplicationContext } from '@metamorphosis/chrysalis-i1/desktop';
-import { approveCapturedProperty, type CapturedPropertyEffect, type PassageCapture } from '@metamorphosis/chrysalis-i1/edition';
+import type { CapturedPropertyEffect, PassageCapture } from '@metamorphosis/chrysalis-i1/edition';
 import { isCabinetKnowledgeTarget } from '@metamorphosis/chrysalis-i1/knowledge/identity';
 import type { AgentProposal, AgentProvider } from '../agents-gateway.mts';
 import type { KnowledgeReader } from '../knowledge-contracts.mts';
@@ -21,9 +21,10 @@ export interface ProposalReview {
   describe(proposal: AgentProposal): string;
   /** Select review-specific facts from the exact source before sending it to the provider. */
   passageFacts?(capture: PassageCapture): Readonly<Record<string, number>>;
-  /** Prepare a native approval under the same registered intent after independent read checks. */
-  prepare?(proposal: AgentProposal, capture: PassageCapture, context: ApplicationContext, signal: AbortSignal):
-    Promise<Parameters<NonNullable<PassageCapture['installApprovedProperty']>>[0]>;
+  /** Select the detached native value shown to the reviewer, before any approval I/O. */
+  reviewedValue?(proposal: AgentProposal): unknown;
+  /** Recheck the reviewed intent, then return any additional governing read lifetime. */
+  revalidate?(proposal: AgentProposal, context: ApplicationContext, signal: AbortSignal): Promise<AbortSignal>;
 }
 
 export interface AgentProposalExtension {
@@ -62,12 +63,13 @@ export function createEntityReferenceAgent(
     installed: 'Reference added.',
     describe: proposal => (proposal.record as EntityProposalTarget).name,
     passageFacts: capture => ({ existingEntityReferences: capture.entityReferences?.() ?? -1 }),
-    async prepare(proposal, capture, context, signal) {
+    reviewedValue: proposal => (proposal.record as EntityProposalTarget).target,
+    async revalidate(proposal, context, signal) {
       const reader = acquire(context, signal);
       if (!reader.lifetime) throw Error('The Entity approval requires a continuous reader.');
       const approval = AbortSignal.any([signal, reader.lifetime]);
-      const confirmed = await resolveAuthoringEntity(reader, proposal.record as EntityProposalTarget, approval);
-      return approveCapturedProperty(effect, capture.sourceEvidence!, confirmed.target, approval);
+      await resolveAuthoringEntity(reader, proposal.record as EntityProposalTarget, approval);
+      return approval;
     },
   };
   return Object.freeze({ provider, effect, review: Object.freeze(review) });
@@ -108,9 +110,7 @@ export function createEmphasisAgent(definition: {
     button: 'Apply ' + label,
     installed,
     describe: () => label,
-    async prepare(proposal, capture, _context, signal) {
-      return approveCapturedProperty(effect, capture.sourceEvidence!, proposal.value, signal);
-    },
+    reviewedValue: proposal => proposal.value,
   };
   return Object.freeze({ provider, effect, review: Object.freeze(review) });
 }

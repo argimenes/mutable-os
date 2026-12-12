@@ -172,12 +172,14 @@ export function createAgentsGateway(
         if (facts && (Object.keys(facts).length > 8 || Object.values(facts).some(value => !Number.isFinite(value))))
           throw Error('Invalid passage facts');
         const evidence = source && detachSourceEvidence(source, text);
-        active?.abort();
+        const superseded = active;
         const run = new AbortController();
         active = run;
+        superseded?.abort();
         const executionScope = AbortSignal.any([signal, consumer, run.signal]);
         const execution = crypto.randomUUID();
         try {
+          executionScope.throwIfAborted();
           const task = schema.openTask?.(context, executionScope);
           const scope = task?.lifetime ? AbortSignal.any([executionScope, task.lifetime]) : executionScope;
           scope.throwIfAborted();
