@@ -1,0 +1,435 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Generated experimental candidates. Qualification remains local. -->
+<candidate-architecture id="ArchitecturalGenericsV" baseline="8334ad30951eb8deb445b196c305975684c8b806" status="experimental">
+  <pattern id="ConjunctiveEligibility" obligations="PhaseEligibility RetiredEligibility" />
+  <pattern id="GenerationScopedAuthority" obligations="ExactGenerationAdmission NoGenerationResurrection" />
+  <pattern id="IndependentConsumerLifetime" obligations="RetirementIsolation LateDeliveryExclusion" />
+  <specialisation id="AttributedMutationEligibility" pattern="ConjunctiveEligibility" status="candidate">
+    <bind role="Subject" concept="concept:KnowledgeRecordWrite" aspect="one original admitted attributed mutation intent, not a subsequent receipt request" />
+    <bind role="GoverningCondition" concept="concept:ParticipationSession" aspect="original eligible participation interval for new commitment" phases="admission invocation commitment" />
+    <bind role="GoverningCondition" concept="concept:ApplicationGrant" aspect="applicable writer or reconciler admission and operation scope" />
+    <bind role="GoverningCondition" concept="concept:CabinetKnowledgeAuthority" aspect="exact Cabinet activation and applicable canonical preconditions" />
+    <bind role="ExecutingAuthority" concept="concept:CabinetKnowledgeAuthority" aspect="host and canonical writer independently resolve authority and commitment; ordinary delivery remains subject to its own acquisition" />
+    <refinement>Original participation is indispensable to new attributed commitment, not an unqualified prerequisite for independently admitted receipt recovery. A local declaration does not establish authentication or a writer grant.</refinement>
+    <applicability>A scoped operation or delivery has identifiable governing conditions and an authority that admits its effect. The applicable conditions are explicitly declared for each phase; the conjunction is necessary, not sufficient, for authorisation.</applicability>
+    <obligation id="AttributedMutationEligibility.PhaseEligibility" pattern="ConjunctiveEligibility" source="PhaseEligibility" phases="admission invocation commitment delivery" status="candidate" derivation="structural substitution">
+      <when>concept:KnowledgeRecordWrite (one original admitted attributed mutation intent, not a subsequent receipt request) crosses an applicable operational boundary.</when>
+      <ensures>Every concept:ParticipationSession (original eligible participation interval for new commitment) [phases: admission invocation commitment] / concept:ApplicationGrant (applicable writer or reconciler admission and operation scope) / concept:CabinetKnowledgeAuthority (exact Cabinet activation and applicable canonical preconditions) applicable at that boundary is satisfied; concept:CabinetKnowledgeAuthority (host and canonical writer independently resolve authority and commitment; ordinary delivery remains subject to its own acquisition) applies any additional domain policy. Refuse ineligible entry or delivery.</ensures>
+      <realises assertion="assertion:VerticalAttributedCommitmentContinuity" />
+    </obligation>
+    <obligation id="AttributedMutationEligibility.RetiredEligibility" pattern="ConjunctiveEligibility" source="RetiredEligibility" phases="invocation commitment delivery" status="candidate" derivation="structural substitution">
+      <when>An applicable concept:ParticipationSession (original eligible participation interval for new commitment) [phases: admission invocation commitment] / concept:ApplicationGrant (applicable writer or reconciler admission and operation scope) / concept:CabinetKnowledgeAuthority (exact Cabinet activation and applicable canonical preconditions) retires.</when>
+      <ensures>Future boundaries governed by that condition cannot admit the retired concept:KnowledgeRecordWrite (one original admitted attributed mutation intent, not a subsequent receipt request). Do not infer reversal of an established outcome.</ensures>
+      <realises assertion="assertion:AttributedKnowledgeCommit" />
+    </obligation>
+    <scenario id="AttributedMutationEligibility.RetireOneCondition" pattern="ConjunctiveEligibility" source="RetireOneCondition" boundary="authority" status="unqualified" exercises="obligation:AttributedMutationEligibility.PhaseEligibility obligation:AttributedMutationEligibility.RetiredEligibility">
+      <given>An eligible concept:KnowledgeRecordWrite (one original admitted attributed mutation intent, not a subsequent receipt request) with multiple applicable conditions, independently controllable lifetimes and observable operation entry and delivery.</given>
+      <when>Retire each governing condition separately before invocation and, in a separate run, before delivery. Where commitment is applicable, distinguish retirement before and after commitment.</when>
+      <ensures>The relevant boundary refuses ineligible work or delivery. Conditions not affected by retirement are not themselves falsely represented as retired. Authoritative outcomes retain their independent contract.</ensures>
+      <candidate-witness scenario="scenario:VerticalAttribution.RetireBeforeCommit" extent="production attributed Entity and reference interpretation paths; test each applicable scope independently" />
+      <candidate-witness scenario="scenario:VerticalAttribution.RecoverAcrossParticipation" extent="post-commit ordinary delivery and fresh eligible recovery; original mutation scope is not revived" />
+    </scenario>
+  </specialisation>
+  <specialisation id="AttributedMutationGeneration" pattern="GenerationScopedAuthority" status="candidate">
+    <bind role="StableIdentity" concept="concept:ActorIdentity" aspect="durable original declared Actor, not Profile or participation token" />
+    <bind role="Generation" concept="concept:ParticipationSession" aspect="exact admitted original participation interval" />
+    <bind role="Acquisition" concept="concept:KnowledgeRecordWrite" aspect="one pending attributed mutation bound to its original interval" />
+    <refinement>A new participation interval cannot perform a retired original mutation. Recovering an already established receipt is a separate eligible operation, not a resurrection of the original interval. A durable Actor may appear in more than one Profile.</refinement>
+    <applicability>The architecture distinguishes a durable or reusable identity from an operational generation whose retirement invalidates its acquisitions.</applicability>
+    <obligation id="AttributedMutationGeneration.ExactGenerationAdmission" pattern="GenerationScopedAuthority" source="ExactGenerationAdmission" phases="admission invocation" status="candidate" derivation="structural substitution">
+      <when>concept:KnowledgeRecordWrite (one pending attributed mutation bound to its original interval) is admitted against concept:ParticipationSession (exact admitted original participation interval) of concept:ActorIdentity (durable original declared Actor, not Profile or participation token).</when>
+      <ensures>Bind authority to the exact generation and applicable scope, not merely to the reusable identity or contract name.</ensures>
+      <realises assertion="assertion:AttributedKnowledgeCommit" />
+    </obligation>
+    <obligation id="AttributedMutationGeneration.NoGenerationResurrection" pattern="GenerationScopedAuthority" source="NoGenerationResurrection" phases="retirement invocation delivery" status="candidate" derivation="structural substitution">
+      <when>concept:ParticipationSession (exact admitted original participation interval) retires and a successor associated with the same identity or contract becomes available.</when>
+      <ensures>Old acquisitions, pending delivery and callbacks remain retired. New access requires admission to the successor under its applicable policy.</ensures>
+      <preserves role="Acquisition" aspect="retirement of old generation acquisitions" condition="A successor is admitted." subject="concept:KnowledgeRecordWrite (one pending attributed mutation bound to its original interval)" />
+      <realises assertion="assertion:ParticipationLifetimeContinuity" />
+    </obligation>
+    <scenario id="AttributedMutationGeneration.ReplaceDuringPendingWork" pattern="GenerationScopedAuthority" source="ReplaceDuringPendingWork" boundary="identity" status="unqualified" exercises="obligation:AttributedMutationGeneration.ExactGenerationAdmission obligation:AttributedMutationGeneration.NoGenerationResurrection">
+      <given>An admitted acquisition, a delayed operation and a replaceable provider or source generation.</given>
+      <when>Retire the generation, admit a successor associated with the same stable identity or contract, then deliver the original completion.</when>
+      <ensures>The old acquisition remains ineligible, cannot confer authority on the successor and cannot redirect its result. An independently eligible new acquisition operates under its new generation.</ensures>
+      <candidate-witness scenario="scenario:VerticalAttribution.RetireBeforeCommit" extent="Profile switch and same-Actor reselection; preserve independent writer admission" />
+    </scenario>
+  </specialisation>
+  <specialisation id="DocumentIndependentSessionLeases" pattern="IndependentConsumerLifetime" status="candidate">
+    <bind role="Provider" concept="concept:DocumentSessionAuthority" aspect="admitted shareable working session" />
+    <bind role="Consumer" concept="concept:Application" aspect="eligible session client" />
+    <bind role="Acquisition" concept="concept:DocumentSessionAuthority" aspect="individual native session lease" />
+    <refinement>Independent copies remain distinct. Dirty last-owner safeguards, route ownership and conditional Save govern disposition; final consumer withdrawal does not imply silent discard.</refinement>
+    <applicability>Acquisitions have separately governed lifetimes, identifiable consumers and a provider policy that determines when the shared resource or work may retire.</applicability>
+    <obligation id="DocumentIndependentSessionLeases.RetirementIsolation" pattern="IndependentConsumerLifetime" source="RetirementIsolation" phases="retirement" status="candidate" derivation="structural substitution">
+      <when>One concept:DocumentSessionAuthority (individual native session lease) of one concept:Application (eligible session client) retires.</when>
+      <ensures>Other independently eligible acquisitions are preserved. The concept:DocumentSessionAuthority (admitted shareable working session) follows its own lifetime and resource disposition policy.</ensures>
+      <preserves role="Acquisition" aspect="unaffected eligible acquisitions" condition="No separate governing condition of those acquisitions changes." subject="concept:DocumentSessionAuthority (individual native session lease)" />
+      <preserves role="Provider" aspect="independent lifetime policy" condition="No independent provider retirement or legitimate last-owner disposition is triggered." subject="concept:DocumentSessionAuthority (admitted shareable working session)" />
+      <realises assertion="assertion:DocumentGatewaySharedAcquisition" />
+    </obligation>
+    <obligation id="DocumentIndependentSessionLeases.LateDeliveryExclusion" pattern="IndependentConsumerLifetime" source="LateDeliveryExclusion" phases="delivery" status="candidate" derivation="structural substitution">
+      <when>Work completes after its concept:DocumentSessionAuthority (individual native session lease) retires.</when>
+      <ensures>Refuse ordinary delivery to the retired acquisition while preserving delivery to other independently eligible consumers.</ensures>
+    </obligation>
+    <scenario id="DocumentIndependentSessionLeases.RetireOneOfTwo" pattern="IndependentConsumerLifetime" source="RetireOneOfTwo" boundary="lifetime" status="unqualified" exercises="obligation:DocumentIndependentSessionLeases.RetirementIsolation obligation:DocumentIndependentSessionLeases.LateDeliveryExclusion">
+      <given>At least two independent consumers of one provider with distinguishable acquisitions and deliberately delayed work.</given>
+      <when>Retire one acquisition, attempt its retained invocation, and complete work required by both. Separately retire the final consumer.</when>
+      <ensures>The retired consumer receives no ineligible delivery. The eligible peer retains its permitted operation. Final-consumer disposition follows the provider's declared policy, including any dirty-state safeguards.</ensures>
+      <candidate-witness scenario="scenario:DocumentGateway.ReleaseOneLease" extent="partial; use actual native lease and dirty disposition witnesses" />
+      <candidate-witness scenario="scenario:Service.AuthorityManagedAdapterIdentity" extent="partial; compare retired negotiation with separately admitted native leases" />
+    </scenario>
+  </specialisation>
+  <specialisation id="DocumentNegotiationEligibility" pattern="ConjunctiveEligibility" status="candidate">
+    <bind role="Subject" concept="concept:ServiceCapabilityAcquisition" aspect="one Document Gateway negotiation, not an already delivered native lease" />
+    <bind role="GoverningCondition" concept="concept:ResidentService" aspect="exact Gateway provider generation eligibility" />
+    <bind role="GoverningCondition" concept="concept:ApplicationGrant" aspect="original requesting Application grant" />
+    <bind role="GoverningCondition" concept="concept:ResourceAcquisition" aspect="narrower negotiation lifetime where supplied" />
+    <bind role="GoverningCondition" concept="concept:DocumentSessionAuthority" aspect="applicable native admission and commitment eligibility" />
+    <bind role="ExecutingAuthority" concept="concept:ResourceService" aspect="native admission and authoritative resource effects" />
+    <refinement>The negotiation is an acquisition attempt. After a native lease is independently admitted and delivered, its own grant and resource authority govern its lifespan and operations.</refinement>
+    <applicability>A scoped operation or delivery has identifiable governing conditions and an authority that admits its effect. The applicable conditions are explicitly declared for each phase; the conjunction is necessary, not sufficient, for authorisation.</applicability>
+    <obligation id="DocumentNegotiationEligibility.PhaseEligibility" pattern="ConjunctiveEligibility" source="PhaseEligibility" phases="admission invocation commitment delivery" status="candidate" derivation="structural substitution">
+      <when>concept:ServiceCapabilityAcquisition (one Document Gateway negotiation, not an already delivered native lease) crosses an applicable operational boundary.</when>
+      <ensures>Every concept:ResidentService (exact Gateway provider generation eligibility) / concept:ApplicationGrant (original requesting Application grant) / concept:ResourceAcquisition (narrower negotiation lifetime where supplied) / concept:DocumentSessionAuthority (applicable native admission and commitment eligibility) applicable at that boundary is satisfied; concept:ResourceService (native admission and authoritative resource effects) applies any additional domain policy. Refuse ineligible entry or delivery.</ensures>
+      <realises assertion="assertion:DocumentNegotiationAndLeaseIndependence" />
+    </obligation>
+    <obligation id="DocumentNegotiationEligibility.RetiredEligibility" pattern="ConjunctiveEligibility" source="RetiredEligibility" phases="invocation commitment delivery" status="candidate" derivation="structural substitution">
+      <when>An applicable concept:ResidentService (exact Gateway provider generation eligibility) / concept:ApplicationGrant (original requesting Application grant) / concept:ResourceAcquisition (narrower negotiation lifetime where supplied) / concept:DocumentSessionAuthority (applicable native admission and commitment eligibility) retires.</when>
+      <ensures>Future boundaries governed by that condition cannot admit the retired concept:ServiceCapabilityAcquisition (one Document Gateway negotiation, not an already delivered native lease). Do not infer reversal of an established outcome.</ensures>
+      <realises assertion="assertion:ServiceUniversalLifetimeEnforcement" />
+    </obligation>
+    <scenario id="DocumentNegotiationEligibility.RetireOneCondition" pattern="ConjunctiveEligibility" source="RetireOneCondition" boundary="authority" status="unqualified" exercises="obligation:DocumentNegotiationEligibility.PhaseEligibility obligation:DocumentNegotiationEligibility.RetiredEligibility">
+      <given>An eligible concept:ServiceCapabilityAcquisition (one Document Gateway negotiation, not an already delivered native lease) with multiple applicable conditions, independently controllable lifetimes and observable operation entry and delivery.</given>
+      <when>Retire each governing condition separately before invocation and, in a separate run, before delivery. Where commitment is applicable, distinguish retirement before and after commitment.</when>
+      <ensures>The relevant boundary refuses ineligible work or delivery. Conditions not affected by retirement are not themselves falsely represented as retired. Authoritative outcomes retain their independent contract.</ensures>
+      <candidate-witness scenario="scenario:DocumentGateway.NarrowNegotiationRetirement" extent="production acquisition and narrower lifetime controls; verify each applicable condition separately" />
+      <candidate-witness scenario="scenario:DocumentGateway.AdoptionRetirementAcrossCommit" extent="production Adoption before and after authoritative binding; independent recovery contract where supported" />
+    </scenario>
+  </specialisation>
+  <specialisation id="DocumentNegotiationGenerationAuthority" pattern="GenerationScopedAuthority" status="candidate">
+    <bind role="StableIdentity" concept="concept:DocumentGateway" aspect="reusable service contract" />
+    <bind role="Generation" concept="concept:ServiceResidency" aspect="exact Document Gateway activation" />
+    <bind role="Acquisition" concept="concept:ServiceCapabilityAcquisition" aspect="negotiation bound to that Gateway activation" />
+    <refinement>Replacement of a negotiating provider is not replacement of an already admitted native writer epoch or client identity.</refinement>
+    <applicability>The architecture distinguishes a durable or reusable identity from an operational generation whose retirement invalidates its acquisitions.</applicability>
+    <obligation id="DocumentNegotiationGenerationAuthority.ExactGenerationAdmission" pattern="GenerationScopedAuthority" source="ExactGenerationAdmission" phases="admission invocation" status="candidate" derivation="structural substitution">
+      <when>concept:ServiceCapabilityAcquisition (negotiation bound to that Gateway activation) is admitted against concept:ServiceResidency (exact Document Gateway activation) of concept:DocumentGateway (reusable service contract).</when>
+      <ensures>Bind authority to the exact generation and applicable scope, not merely to the reusable identity or contract name.</ensures>
+      <realises assertion="assertion:DocumentNegotiationAndLeaseIndependence" />
+    </obligation>
+    <obligation id="DocumentNegotiationGenerationAuthority.NoGenerationResurrection" pattern="GenerationScopedAuthority" source="NoGenerationResurrection" phases="retirement invocation delivery" status="candidate" derivation="structural substitution">
+      <when>concept:ServiceResidency (exact Document Gateway activation) retires and a successor associated with the same identity or contract becomes available.</when>
+      <ensures>Old acquisitions, pending delivery and callbacks remain retired. New access requires admission to the successor under its applicable policy.</ensures>
+      <preserves role="Acquisition" aspect="retirement of old generation acquisitions" condition="A successor is admitted." subject="concept:ServiceCapabilityAcquisition (negotiation bound to that Gateway activation)" />
+      <realises assertion="assertion:ServiceUniversalLifetimeEnforcement" />
+    </obligation>
+    <scenario id="DocumentNegotiationGenerationAuthority.ReplaceDuringPendingWork" pattern="GenerationScopedAuthority" source="ReplaceDuringPendingWork" boundary="identity" status="unqualified" exercises="obligation:DocumentNegotiationGenerationAuthority.ExactGenerationAdmission obligation:DocumentNegotiationGenerationAuthority.NoGenerationResurrection">
+      <given>An admitted acquisition, a delayed operation and a replaceable provider or source generation.</given>
+      <when>Retire the generation, admit a successor associated with the same stable identity or contract, then deliver the original completion.</when>
+      <ensures>The old acquisition remains ineligible, cannot confer authority on the successor and cannot redirect its result. An independently eligible new acquisition operates under its new generation.</ensures>
+      <candidate-witness scenario="scenario:DocumentGateway.NarrowNegotiationRetirement" extent="Gateway replacement control; supplement with the III-A.1 real native identity witness" />
+    </scenario>
+  </specialisation>
+  <specialisation id="GraphIndependentReadInterest" pattern="IndependentConsumerLifetime" status="candidate">
+    <bind role="Provider" concept="concept:CoalescedKnowledgeRead" aspect="shared physical read work" />
+    <bind role="Consumer" concept="concept:Application" aspect="independent eligible requesting participant" />
+    <bind role="Acquisition" concept="concept:CoalescedKnowledgeRead" aspect="one request's pending interest and delivery scope" />
+    <refinement>Final withdrawal may cancel unnecessary physical work where supported. This is not the residence policy of the Graph Gateway itself.</refinement>
+    <applicability>Acquisitions have separately governed lifetimes, identifiable consumers and a provider policy that determines when the shared resource or work may retire.</applicability>
+    <obligation id="GraphIndependentReadInterest.RetirementIsolation" pattern="IndependentConsumerLifetime" source="RetirementIsolation" phases="retirement" status="candidate" derivation="structural substitution">
+      <when>One concept:CoalescedKnowledgeRead (one request's pending interest and delivery scope) of one concept:Application (independent eligible requesting participant) retires.</when>
+      <ensures>Other independently eligible acquisitions are preserved. The concept:CoalescedKnowledgeRead (shared physical read work) follows its own lifetime and resource disposition policy.</ensures>
+      <preserves role="Acquisition" aspect="unaffected eligible acquisitions" condition="No separate governing condition of those acquisitions changes." subject="concept:CoalescedKnowledgeRead (one request's pending interest and delivery scope)" />
+      <preserves role="Provider" aspect="independent lifetime policy" condition="No independent provider retirement or legitimate last-owner disposition is triggered." subject="concept:CoalescedKnowledgeRead (shared physical read work)" />
+      <realises assertion="assertion:GatewayKnowledgeReadCoalescence" />
+    </obligation>
+    <obligation id="GraphIndependentReadInterest.LateDeliveryExclusion" pattern="IndependentConsumerLifetime" source="LateDeliveryExclusion" phases="delivery" status="candidate" derivation="structural substitution">
+      <when>Work completes after its concept:CoalescedKnowledgeRead (one request's pending interest and delivery scope) retires.</when>
+      <ensures>Refuse ordinary delivery to the retired acquisition while preserving delivery to other independently eligible consumers.</ensures>
+      <realises assertion="assertion:GatewayKnowledgeReadCoalescence" />
+    </obligation>
+    <scenario id="GraphIndependentReadInterest.RetireOneOfTwo" pattern="IndependentConsumerLifetime" source="RetireOneOfTwo" boundary="lifetime" status="unqualified" exercises="obligation:GraphIndependentReadInterest.RetirementIsolation obligation:GraphIndependentReadInterest.LateDeliveryExclusion">
+      <given>At least two independent consumers of one provider with distinguishable acquisitions and deliberately delayed work.</given>
+      <when>Retire one acquisition, attempt its retained invocation, and complete work required by both. Separately retire the final consumer.</when>
+      <ensures>The retired consumer receives no ineligible delivery. The eligible peer retains its permitted operation. Final-consumer disposition follows the provider's declared policy, including any dirty-state safeguards.</ensures>
+      <candidate-witness scenario="scenario:Graph.CancelOneWaiter" extent="candidate domain witness; verify complete applicability" />
+    </scenario>
+  </specialisation>
+  <specialisation id="KnowledgeActivationAuthority" pattern="GenerationScopedAuthority" status="candidate">
+    <bind role="StableIdentity" concept="concept:CabinetKnowledgeAuthority" aspect="durable qualified Cabinet identity" />
+    <bind role="Generation" concept="concept:CabinetKnowledgeAuthority" aspect="current exact admitted Cabinet activation" />
+    <bind role="Acquisition" concept="concept:CoalescedKnowledgeRead" aspect="individual read interest bound to activation" />
+    <applicability>The architecture distinguishes a durable or reusable identity from an operational generation whose retirement invalidates its acquisitions.</applicability>
+    <obligation id="KnowledgeActivationAuthority.ExactGenerationAdmission" pattern="GenerationScopedAuthority" source="ExactGenerationAdmission" phases="admission invocation" status="candidate" derivation="structural substitution">
+      <when>concept:CoalescedKnowledgeRead (individual read interest bound to activation) is admitted against concept:CabinetKnowledgeAuthority (current exact admitted Cabinet activation) of concept:CabinetKnowledgeAuthority (durable qualified Cabinet identity).</when>
+      <ensures>Bind authority to the exact generation and applicable scope, not merely to the reusable identity or contract name.</ensures>
+    </obligation>
+    <obligation id="KnowledgeActivationAuthority.NoGenerationResurrection" pattern="GenerationScopedAuthority" source="NoGenerationResurrection" phases="retirement invocation delivery" status="candidate" derivation="structural substitution">
+      <when>concept:CabinetKnowledgeAuthority (current exact admitted Cabinet activation) retires and a successor associated with the same identity or contract becomes available.</when>
+      <ensures>Old acquisitions, pending delivery and callbacks remain retired. New access requires admission to the successor under its applicable policy.</ensures>
+      <preserves role="Acquisition" aspect="retirement of old generation acquisitions" condition="A successor is admitted." subject="concept:CoalescedKnowledgeRead (individual read interest bound to activation)" />
+      <realises assertion="assertion:GatewayKnowledgeCacheCoherence" />
+    </obligation>
+    <scenario id="KnowledgeActivationAuthority.ReplaceDuringPendingWork" pattern="GenerationScopedAuthority" source="ReplaceDuringPendingWork" boundary="identity" status="unqualified" exercises="obligation:KnowledgeActivationAuthority.ExactGenerationAdmission obligation:KnowledgeActivationAuthority.NoGenerationResurrection">
+      <given>An admitted acquisition, a delayed operation and a replaceable provider or source generation.</given>
+      <when>Retire the generation, admit a successor associated with the same stable identity or contract, then deliver the original completion.</when>
+      <ensures>The old acquisition remains ineligible, cannot confer authority on the successor and cannot redirect its result. An independently eligible new acquisition operates under its new generation.</ensures>
+      <candidate-witness scenario="scenario:Graph.CacheScopeIsolation" extent="partial; add controlled late response after same-Cabinet reactivation if needed" />
+    </scenario>
+  </specialisation>
+  <specialisation id="KnowledgeConjunctiveEligibility" pattern="ConjunctiveEligibility" status="candidate">
+    <bind role="Subject" concept="concept:CoalescedKnowledgeRead" aspect="individual eligible read request, not the physical shared request" />
+    <bind role="GoverningCondition" concept="concept:CabinetKnowledgeAuthority" aspect="exact authority activation and qualified identity" />
+    <bind role="GoverningCondition" concept="concept:ApplicationGrant" aspect="applicable reader eligibility" />
+    <bind role="GoverningCondition" concept="concept:CoalescedKnowledgeRead" aspect="individual request lifetime" phases="invocation delivery" />
+    <bind role="ExecutingAuthority" concept="concept:GraphGateway" aspect="read mediation; canonical authority retains its own admission" />
+    <refinement>Physical work can be coalesced only for eligible equivalent scopes. Cache hits do not bypass admission. Commitment is not applicable to an ordinary read.</refinement>
+    <applicability>A scoped operation or delivery has identifiable governing conditions and an authority that admits its effect. The applicable conditions are explicitly declared for each phase; the conjunction is necessary, not sufficient, for authorisation.</applicability>
+    <obligation id="KnowledgeConjunctiveEligibility.PhaseEligibility" pattern="ConjunctiveEligibility" source="PhaseEligibility" phases="admission invocation delivery" status="candidate" derivation="structural substitution">
+      <when>concept:CoalescedKnowledgeRead (individual eligible read request, not the physical shared request) crosses an applicable operational boundary.</when>
+      <ensures>Every concept:CabinetKnowledgeAuthority (exact authority activation and qualified identity) / concept:ApplicationGrant (applicable reader eligibility) / concept:CoalescedKnowledgeRead (individual request lifetime) [phases: invocation delivery] applicable at that boundary is satisfied; concept:GraphGateway (read mediation; canonical authority retains its own admission) applies any additional domain policy. Refuse ineligible entry or delivery.</ensures>
+      <realises assertion="assertion:GatewayKnowledgeReadCoalescence" />
+    </obligation>
+    <obligation id="KnowledgeConjunctiveEligibility.RetiredEligibility" pattern="ConjunctiveEligibility" source="RetiredEligibility" phases="invocation delivery" status="candidate" derivation="structural substitution">
+      <when>An applicable concept:CabinetKnowledgeAuthority (exact authority activation and qualified identity) / concept:ApplicationGrant (applicable reader eligibility) / concept:CoalescedKnowledgeRead (individual request lifetime) [phases: invocation delivery] retires.</when>
+      <ensures>Future boundaries governed by that condition cannot admit the retired concept:CoalescedKnowledgeRead (individual eligible read request, not the physical shared request). Do not infer reversal of an established outcome.</ensures>
+      <realises assertion="assertion:GatewayKnowledgeCacheCoherence" />
+    </obligation>
+    <scenario id="KnowledgeConjunctiveEligibility.RetireOneCondition" pattern="ConjunctiveEligibility" source="RetireOneCondition" boundary="authority" status="unqualified" exercises="obligation:KnowledgeConjunctiveEligibility.PhaseEligibility obligation:KnowledgeConjunctiveEligibility.RetiredEligibility">
+      <given>An eligible concept:CoalescedKnowledgeRead (individual eligible read request, not the physical shared request) with multiple applicable conditions, independently controllable lifetimes and observable operation entry and delivery.</given>
+      <when>Retire each governing condition separately before invocation and, in a separate run, before delivery. Where commitment is applicable, distinguish retirement before and after commitment.</when>
+      <ensures>The relevant boundary refuses ineligible work or delivery. Conditions not affected by retirement are not themselves falsely represented as retired. Authoritative outcomes retain their independent contract.</ensures>
+      <candidate-witness scenario="scenario:Graph.CacheScopeIsolation" extent="partial; revalidate against actual domain phases" />
+    </scenario>
+  </specialisation>
+  <specialisation id="MentionProjectionIndependentDemand" pattern="IndependentConsumerLifetime" status="candidate">
+    <bind role="Provider" concept="concept:DocumentMentionProjection" aspect="one demand-scoped incremental membership projection" />
+    <bind role="Consumer" concept="concept:Application" aspect="an eligible Application demanding membership" />
+    <bind role="Consumer" concept="concept:OccurrencePresentation" aspect="an eligible presentation consumer of membership" />
+    <bind role="Acquisition" concept="concept:DocumentMentionProjection" aspect="one consumer's independent demand and observation lifetime" />
+    <refinement>Final demand may release projection-specific observation and discardable state, never the Document itself. Re-acquisition must reflect current membership. Do not conflate presentation visibility with demand lifetime.</refinement>
+    <applicability>Acquisitions have separately governed lifetimes, identifiable consumers and a provider policy that determines when the shared resource or work may retire.</applicability>
+    <obligation id="MentionProjectionIndependentDemand.RetirementIsolation" pattern="IndependentConsumerLifetime" source="RetirementIsolation" phases="retirement" status="candidate" derivation="structural substitution">
+      <when>One concept:DocumentMentionProjection (one consumer's independent demand and observation lifetime) of one concept:Application (an eligible Application demanding membership) / concept:OccurrencePresentation (an eligible presentation consumer of membership) retires.</when>
+      <ensures>Other independently eligible acquisitions are preserved. The concept:DocumentMentionProjection (one demand-scoped incremental membership projection) follows its own lifetime and resource disposition policy.</ensures>
+      <preserves role="Acquisition" aspect="unaffected eligible acquisitions" condition="No separate governing condition of those acquisitions changes." subject="concept:DocumentMentionProjection (one consumer's independent demand and observation lifetime)" />
+      <preserves role="Provider" aspect="independent lifetime policy" condition="No independent provider retirement or legitimate last-owner disposition is triggered." subject="concept:DocumentMentionProjection (one demand-scoped incremental membership projection)" />
+      <realises assertion="assertion:MentionProjectionConsumerIndependence" />
+    </obligation>
+    <obligation id="MentionProjectionIndependentDemand.LateDeliveryExclusion" pattern="IndependentConsumerLifetime" source="LateDeliveryExclusion" phases="delivery" status="candidate" derivation="structural substitution">
+      <when>Work completes after its concept:DocumentMentionProjection (one consumer's independent demand and observation lifetime) retires.</when>
+      <ensures>Refuse ordinary delivery to the retired acquisition while preserving delivery to other independently eligible consumers.</ensures>
+      <realises assertion="assertion:MentionProjectionConsumerIndependence" />
+    </obligation>
+    <scenario id="MentionProjectionIndependentDemand.RetireOneOfTwo" pattern="IndependentConsumerLifetime" source="RetireOneOfTwo" boundary="lifetime" status="unqualified" exercises="obligation:MentionProjectionIndependentDemand.RetirementIsolation obligation:MentionProjectionIndependentDemand.LateDeliveryExclusion">
+      <given>At least two independent consumers of one provider with distinguishable acquisitions and deliberately delayed work.</given>
+      <when>Retire one acquisition, attempt its retained invocation, and complete work required by both. Separately retire the final consumer.</when>
+      <ensures>The retired consumer receives no ineligible delivery. The eligible peer retains its permitted operation. Final-consumer disposition follows the provider's declared policy, including any dirty-state safeguards.</ensures>
+      <candidate-witness scenario="scenario:MentionProjection.RetireAndReacquireDemand" extent="actual demand retirement and fresh acquisition; qualify late observation where the production path permits delayed delivery" />
+    </scenario>
+  </specialisation>
+  <specialisation id="ServiceConjunctiveEligibility" pattern="ConjunctiveEligibility" status="candidate">
+    <bind role="Subject" concept="concept:ServiceCapabilityAcquisition" />
+    <bind role="GoverningCondition" concept="concept:ResidentService" aspect="admitted provider generation eligibility" />
+    <bind role="GoverningCondition" concept="concept:Application" aspect="consumer lifetime" />
+    <bind role="GoverningCondition" concept="concept:ApplicationGrant" aspect="applicable authority grant, where required" />
+    <bind role="GoverningCondition" concept="concept:ServiceCapabilityAcquisition" aspect="explicitly narrower acquisition lifetime, where supplied" />
+    <bind role="ExecutingAuthority" concept="concept:ApplicationHost" aspect="host acquisition boundary; executing domain authority retains independent commit admission" />
+    <applicability>A scoped operation or delivery has identifiable governing conditions and an authority that admits its effect. The applicable conditions are explicitly declared for each phase; the conjunction is necessary, not sufficient, for authorisation.</applicability>
+    <obligation id="ServiceConjunctiveEligibility.PhaseEligibility" pattern="ConjunctiveEligibility" source="PhaseEligibility" phases="admission invocation commitment delivery" status="candidate" derivation="structural substitution">
+      <when>concept:ServiceCapabilityAcquisition crosses an applicable operational boundary.</when>
+      <ensures>Every concept:ResidentService (admitted provider generation eligibility) / concept:Application (consumer lifetime) / concept:ApplicationGrant (applicable authority grant, where required) / concept:ServiceCapabilityAcquisition (explicitly narrower acquisition lifetime, where supplied) applicable at that boundary is satisfied; concept:ApplicationHost (host acquisition boundary; executing domain authority retains independent commit admission) applies any additional domain policy. Refuse ineligible entry or delivery.</ensures>
+      <realises assertion="assertion:ServiceUniversalLifetimeEnforcement" />
+    </obligation>
+    <obligation id="ServiceConjunctiveEligibility.RetiredEligibility" pattern="ConjunctiveEligibility" source="RetiredEligibility" phases="invocation commitment delivery" status="candidate" derivation="structural substitution">
+      <when>An applicable concept:ResidentService (admitted provider generation eligibility) / concept:Application (consumer lifetime) / concept:ApplicationGrant (applicable authority grant, where required) / concept:ServiceCapabilityAcquisition (explicitly narrower acquisition lifetime, where supplied) retires.</when>
+      <ensures>Future boundaries governed by that condition cannot admit the retired concept:ServiceCapabilityAcquisition. Do not infer reversal of an established outcome.</ensures>
+      <realises assertion="assertion:ResidentServiceConsumerIndependence" />
+    </obligation>
+    <scenario id="ServiceConjunctiveEligibility.RetireOneCondition" pattern="ConjunctiveEligibility" source="RetireOneCondition" boundary="authority" status="unqualified" exercises="obligation:ServiceConjunctiveEligibility.PhaseEligibility obligation:ServiceConjunctiveEligibility.RetiredEligibility">
+      <given>An eligible concept:ServiceCapabilityAcquisition with multiple applicable conditions, independently controllable lifetimes and observable operation entry and delivery.</given>
+      <when>Retire each governing condition separately before invocation and, in a separate run, before delivery. Where commitment is applicable, distinguish retirement before and after commitment.</when>
+      <ensures>The relevant boundary refuses ineligible work or delivery. Conditions not affected by retirement are not themselves falsely represented as retired. Authoritative outcomes retain their independent contract.</ensures>
+      <candidate-witness scenario="scenario:Service.AcquisitionGrantWithdrawal" extent="partial; separate provider and narrower acquisition controls required" />
+      <candidate-witness scenario="scenario:Service.RequiredAcquisitionLifetimeLoss" extent="required dependency specialisation" />
+    </scenario>
+  </specialisation>
+  <specialisation id="ServiceGenerationAuthority" pattern="GenerationScopedAuthority" status="candidate">
+    <bind role="StableIdentity" concept="concept:ResidentService" aspect="declared capability contract and reusable registration identity, distinguished from generation" />
+    <bind role="Generation" concept="concept:ServiceResidency" aspect="exact admitted activation" />
+    <bind role="Acquisition" concept="concept:ServiceCapabilityAcquisition" />
+    <applicability>The architecture distinguishes a durable or reusable identity from an operational generation whose retirement invalidates its acquisitions.</applicability>
+    <obligation id="ServiceGenerationAuthority.ExactGenerationAdmission" pattern="GenerationScopedAuthority" source="ExactGenerationAdmission" phases="admission invocation" status="candidate" derivation="structural substitution">
+      <when>concept:ServiceCapabilityAcquisition is admitted against concept:ServiceResidency (exact admitted activation) of concept:ResidentService (declared capability contract and reusable registration identity, distinguished from generation).</when>
+      <ensures>Bind authority to the exact generation and applicable scope, not merely to the reusable identity or contract name.</ensures>
+      <realises assertion="assertion:ServiceRequiredAcquisitionReadiness" />
+    </obligation>
+    <obligation id="ServiceGenerationAuthority.NoGenerationResurrection" pattern="GenerationScopedAuthority" source="NoGenerationResurrection" phases="retirement invocation delivery" status="candidate" derivation="structural substitution">
+      <when>concept:ServiceResidency (exact admitted activation) retires and a successor associated with the same identity or contract becomes available.</when>
+      <ensures>Old acquisitions, pending delivery and callbacks remain retired. New access requires admission to the successor under its applicable policy.</ensures>
+      <preserves role="Acquisition" aspect="retirement of old generation acquisitions" condition="A successor is admitted." subject="concept:ServiceCapabilityAcquisition" />
+      <realises assertion="assertion:ResidentServiceConsumerIndependence" />
+    </obligation>
+    <scenario id="ServiceGenerationAuthority.ReplaceDuringPendingWork" pattern="GenerationScopedAuthority" source="ReplaceDuringPendingWork" boundary="identity" status="unqualified" exercises="obligation:ServiceGenerationAuthority.ExactGenerationAdmission obligation:ServiceGenerationAuthority.NoGenerationResurrection">
+      <given>An admitted acquisition, a delayed operation and a replaceable provider or source generation.</given>
+      <when>Retire the generation, admit a successor associated with the same stable identity or contract, then deliver the original completion.</when>
+      <ensures>The old acquisition remains ineligible, cannot confer authority on the successor and cannot redirect its result. An independently eligible new acquisition operates under its new generation.</ensures>
+      <candidate-witness scenario="scenario:Service.ReplacedActivationLateDelivery" extent="candidate witness; verify full applicability" />
+    </scenario>
+  </specialisation>
+  <specialisation id="ServiceIndependentConsumers" pattern="IndependentConsumerLifetime" status="candidate">
+    <bind role="Provider" concept="concept:ResidentService" />
+    <bind role="Consumer" concept="concept:Application" />
+    <bind role="Acquisition" concept="concept:ServiceCapabilityAcquisition" />
+    <applicability>Acquisitions have separately governed lifetimes, identifiable consumers and a provider policy that determines when the shared resource or work may retire.</applicability>
+    <obligation id="ServiceIndependentConsumers.RetirementIsolation" pattern="IndependentConsumerLifetime" source="RetirementIsolation" phases="retirement" status="candidate" derivation="structural substitution">
+      <when>One concept:ServiceCapabilityAcquisition of one concept:Application retires.</when>
+      <ensures>Other independently eligible acquisitions are preserved. The concept:ResidentService follows its own lifetime and resource disposition policy.</ensures>
+      <preserves role="Acquisition" aspect="unaffected eligible acquisitions" condition="No separate governing condition of those acquisitions changes." subject="concept:ServiceCapabilityAcquisition" />
+      <preserves role="Provider" aspect="independent lifetime policy" condition="No independent provider retirement or legitimate last-owner disposition is triggered." subject="concept:ResidentService" />
+      <realises assertion="assertion:ResidentServiceConsumerIndependence" />
+    </obligation>
+    <obligation id="ServiceIndependentConsumers.LateDeliveryExclusion" pattern="IndependentConsumerLifetime" source="LateDeliveryExclusion" phases="delivery" status="candidate" derivation="structural substitution">
+      <when>Work completes after its concept:ServiceCapabilityAcquisition retires.</when>
+      <ensures>Refuse ordinary delivery to the retired acquisition while preserving delivery to other independently eligible consumers.</ensures>
+      <realises assertion="assertion:ServiceUniversalLifetimeEnforcement" />
+    </obligation>
+    <scenario id="ServiceIndependentConsumers.RetireOneOfTwo" pattern="IndependentConsumerLifetime" source="RetireOneOfTwo" boundary="lifetime" status="unqualified" exercises="obligation:ServiceIndependentConsumers.RetirementIsolation obligation:ServiceIndependentConsumers.LateDeliveryExclusion">
+      <given>At least two independent consumers of one provider with distinguishable acquisitions and deliberately delayed work.</given>
+      <when>Retire one acquisition, attempt its retained invocation, and complete work required by both. Separately retire the final consumer.</when>
+      <ensures>The retired consumer receives no ineligible delivery. The eligible peer retains its permitted operation. Final-consumer disposition follows the provider's declared policy, including any dirty-state safeguards.</ensures>
+      <candidate-witness scenario="scenario:Service.IndependentConsumerRetirement" extent="partial; final disposition and invocation require applicable controls" />
+    </scenario>
+  </specialisation>
+  <composition id="AttributedCommitmentAcrossParticipation" status="architect-proposed" qualification="unqualified">
+    <include specialisation="AttributedMutationEligibility" alias="eligibility" />
+    <include specialisation="AttributedMutationGeneration" alias="generation" />
+    <requires concept="concept:CommittedOutcomeIntegrity" />
+    <requires assertion="assertion:AttributedKnowledgeCommit" />
+    <requires assertion="assertion:AttributedReferenceReconciliation" />
+    <requires assertion="assertion:IdentificationIsNotAuthorisation" />
+    <requires assertion="assertion:VerticalArchitecturalRealisationTrace" />
+    <join left="eligibility.Subject" right="generation.Acquisition" relation="same selected acquisition" />
+    <applicability>One explicitly attributed canonical mutation has an original qualified intent and participation interval, an executing authority, an atomic canonical commitment and a durable receipt. A successor interval or independent eligible receipt operation may exist.</applicability>
+    <realises assertion="assertion:VerticalAttributedCommitmentContinuity" />
+    <realises assertion="assertion:VerticalArchitecturalRealisationTrace" />
+    <witness scenario="scenario:VerticalAttribution.RetireBeforeCommit" extent="actual UI-to-SQL paths and independent authority refusal" />
+    <witness scenario="scenario:VerticalAttribution.RecoverAcrossParticipation" extent="actual receipt, original attribution, audit and subsequent observation" />
+    <witness scenario="scenario:VerticalAttribution.SubstitutedIntent" extent="exact intent equivalence and foreign authority isolation" />
+    <witness scenario="scenario:VerticalAttribution.RelationalRealisation" extent="actual SQL schema, statements, rollback, and bounded access-path evidence" />
+    <obligation id="AttributedCommitmentAcrossParticipation.OriginalIntentAtCommit" source="OriginalIntentAtCommit" status="candidate" derivation="architect-authored composition rule">
+      <from ref="obligation:AttributedMutationEligibility.PhaseEligibility" />
+      <from ref="obligation:AttributedMutationGeneration.ExactGenerationAdmission" />
+      <ensures>Carry the selected operation's identity, qualified subject, target, domain preconditions and original participation from frontend command to host and canonical transaction. At each applicable boundary the owning authority verifies its own conditions; never accept caller-supplied attribution as proof.</ensures>
+    </obligation>
+    <obligation id="AttributedCommitmentAcrossParticipation.RetirementDoesNotRewriteOutcome" source="RetirementDoesNotRewriteOutcome" status="candidate" derivation="architect-authored composition rule">
+      <from ref="obligation:AttributedMutationEligibility.RetiredEligibility" />
+      <from ref="obligation:AttributedMutationGeneration.NoGenerationResurrection" />
+      <from ref="concept:CommittedOutcomeIntegrity" />
+      <ensures>Retirement before commitment refuses the original ineligible mutation. Retirement after commitment cannot reattribute or reverse it. An independently authorised equivalent retry may recover the existing receipt without performing a second mutation; ordinary delivery is not the authoritative outcome.</ensures>
+      <preserves aspect="established canonical outcome, original Actor and operation receipt" condition="Commitment preceded retirement; subsequent authorised changes retain their own independent history and authority." />
+    </obligation>
+    <obligation id="AttributedCommitmentAcrossParticipation.RelationalCommitmentContinuity" source="RelationalCommitmentContinuity" status="candidate" derivation="architect-authored composition rule">
+      <from ref="obligation:AttributedMutationEligibility.PhaseEligibility" />
+      <from ref="concept:CommittedOutcomeIntegrity" />
+      <ensures>The canonical transaction atomically installs the admitted mutation and corresponding receipt; the independent audit-delivery contract preserves the original payload and identities. Relational constraints, SQL predicates and indexed access paths contribute according to their actual responsibilities. Do not require persistence of transient participation tokens or infer authorisation from a foreign key.</ensures>
+      <preserves aspect="historical identities, authored Document source and existing independently eligible records" condition="No separate authorised mutation changes those resources." />
+    </obligation>
+  </composition>
+  <composition id="DocumentNegotiationVersusNativeAuthority" status="architect-proposed" qualification="unqualified">
+    <include specialisation="DocumentNegotiationEligibility" alias="eligibility" />
+    <include specialisation="DocumentNegotiationGenerationAuthority" alias="generation" />
+    <requires assertion="assertion:DocumentGatewaySharedAcquisition" />
+    <requires assertion="assertion:GatewayDocumentReferentialAutonomy" />
+    <requires concept="concept:DocumentSessionAuthority" />
+    <requires concept="concept:CommittedOutcomeIntegrity" />
+    <join left="eligibility.Subject" right="generation.Acquisition" relation="same selected acquisition" />
+    <applicability>A Gateway negotiation crosses into native resource authority. A delivered lease has a separately governed lifetime and an authoritative effect may precede ordinary delivery. The Gateway can retire or be replaced independently of that lease.</applicability>
+    <realises assertion="assertion:DocumentNegotiationAndLeaseIndependence" />
+    <witness scenario="scenario:DocumentGateway.NarrowNegotiationRetirement" extent="production native authority and generation controls" />
+    <witness scenario="scenario:DocumentGateway.AdoptionRetirementAcrossCommit" extent="production Adoption commitment boundary; report any unsupported recovery separately" />
+    <obligation id="DocumentNegotiationVersusNativeAuthority.NegotiationAdmissionAndDelivery" source="NegotiationAdmissionAndDelivery" status="candidate" derivation="architect-authored composition rule">
+      <from ref="obligation:DocumentNegotiationEligibility.PhaseEligibility" />
+      <from ref="obligation:DocumentNegotiationGenerationAuthority.ExactGenerationAdmission" />
+      <from ref="obligation:DocumentNegotiationGenerationAuthority.NoGenerationResurrection" />
+      <ensures>Recheck eligibility at native admission and commitment, not only at final delivery. A replacement cannot authorise old pending negotiation or redirect its completion.</ensures>
+    </obligation>
+    <obligation id="DocumentNegotiationVersusNativeAuthority.NativeLeaseSurvival" source="NativeLeaseSurvival" status="candidate" derivation="architect-authored composition rule">
+      <from ref="obligation:DocumentNegotiationEligibility.RetiredEligibility" />
+      <from ref="concept:DocumentSessionAuthority" />
+      <ensures>Apply retirement to the negotiation's own authority. Preserve a separately admitted and delivered native lease according to its own Application grant, writer epoch, conditional Save and dirty-state safeguards. The required DocumentGatewaySharedAcquisition assertion supplies the independent lease policy; do not join lease identity to negotiation identity.</ensures>
+      <preserves aspect="native lease identity, independently eligible shared working state and occurrence presentation" condition="The native lease's own authority has not retired or undergone a legitimate authorised disposition." />
+    </obligation>
+    <obligation id="DocumentNegotiationVersusNativeAuthority.AdoptionOutcomeIntegrity" source="AdoptionOutcomeIntegrity" status="candidate" derivation="architect-authored composition rule">
+      <from ref="obligation:DocumentNegotiationEligibility.PhaseEligibility" />
+      <from ref="obligation:DocumentNegotiationEligibility.RetiredEligibility" />
+      <from ref="concept:CommittedOutcomeIntegrity" />
+      <ensures>Refuse ineligible authoritative binding and ordinary late delivery at separate boundaries. Preserve an established binding and original source; do not invent success or silently duplicate Adoption. Any recovery follows the existing native authority.</ensures>
+      <preserves aspect="established authoritative resource outcome" condition="Commitment preceded retirement; no subsequent separately authorised reversal applies." />
+    </obligation>
+  </composition>
+  <composition id="GraphReadAcrossActivationAndMutation" status="architect-proposed" qualification="unqualified">
+    <include specialisation="KnowledgeConjunctiveEligibility" alias="eligibility" />
+    <include specialisation="GraphIndependentReadInterest" alias="independence" />
+    <include specialisation="KnowledgeActivationAuthority" alias="generation" />
+    <requires concept="concept:KnowledgeReadCache" />
+    <requires concept="concept:CommittedOutcomeIntegrity" />
+    <requires assertion="assertion:GatewayKnowledgeCacheCoherence" />
+    <join left="eligibility.Subject" right="independence.Acquisition" relation="same selected acquisition" />
+    <join left="eligibility.Subject" right="generation.Acquisition" relation="same selected acquisition" />
+    <applicability>A physical read has independently eligible interests under an exact Cabinet activation. An observed canonical change may supersede a pending result. The same durable Cabinet may be reactivated.</applicability>
+    <realises assertion="assertion:GraphGenerationScopedReadCoherence" />
+    <witness scenario="scenario:Graph.SameCabinetReactivationLateRead" extent="production shared interest, activation and cache isolation controls" />
+    <witness scenario="scenario:Graph.InterestRetirementAcrossObservedCommit" extent="production read, commit and notice ordering controls" />
+    <obligation id="GraphReadAcrossActivationAndMutation.EligiblePeerDelivery" source="EligiblePeerDelivery" status="candidate" derivation="architect-authored composition rule">
+      <from ref="obligation:KnowledgeConjunctiveEligibility.PhaseEligibility" />
+      <from ref="obligation:GraphIndependentReadInterest.RetirementIsolation" />
+      <from ref="obligation:GraphIndependentReadInterest.LateDeliveryExclusion" />
+      <ensures>Revalidate each individual delivery, including a shared or cached result; retiring one interest must not retire an independently eligible peer or the resident Gateway.</ensures>
+      <preserves aspect="eligible peer interest and independent provider policy" condition="No separate governing condition has retired the peer or provider." />
+    </obligation>
+    <obligation id="GraphReadAcrossActivationAndMutation.SuccessorCacheIsolation" source="SuccessorCacheIsolation" status="candidate" derivation="architect-authored composition rule">
+      <from ref="obligation:KnowledgeActivationAuthority.NoGenerationResurrection" />
+      <from ref="obligation:KnowledgeConjunctiveEligibility.RetiredEligibility" />
+      <from ref="concept:KnowledgeReadCache" />
+      <ensures>A retired activation cannot deliver or fill a successor's projection even where the durable Cabinet identity, family and GUID are identical. Fresh acquisition and cache eligibility belong to the new activation.</ensures>
+    </obligation>
+    <obligation id="GraphReadAcrossActivationAndMutation.SupersededReadIsNotCurrent" source="SupersededReadIsNotCurrent" status="candidate" derivation="architect-authored composition rule">
+      <from ref="obligation:KnowledgeConjunctiveEligibility.PhaseEligibility" />
+      <from ref="obligation:GraphIndependentReadInterest.LateDeliveryExclusion" />
+      <from ref="concept:KnowledgeReadCache" />
+      <from ref="concept:CommittedOutcomeIntegrity" />
+      <ensures>After an applicable established mutation, do not install a superseded fill or report it as current. An eligible peer may receive current information or an explicit changed/retry outcome. Retirement or subscriber failure does not undo the authoritative mutation.</ensures>
+      <preserves aspect="established canonical outcome, original attribution and unrelated eligible work" condition="No independently authorised subsequent mutation or relevant invalidation applies." />
+    </obligation>
+  </composition>
+  <composition id="RequiredServiceRetirementAcrossCommit" status="architect-proposed" qualification="unqualified">
+    <include specialisation="ServiceConjunctiveEligibility" alias="eligibility" />
+    <include specialisation="ServiceIndependentConsumers" alias="independence" />
+    <include specialisation="ServiceGenerationAuthority" alias="generation" />
+    <requires concept="concept:CommittedOutcomeIntegrity" />
+    <requires assertion="assertion:ServiceRequiredAcquisitionReadiness" />
+    <join left="eligibility.Subject" right="independence.Acquisition" relation="same selected acquisition" />
+    <join left="eligibility.Subject" right="generation.Acquisition" relation="same selected acquisition" />
+    <applicability>A dependent's required acquisition is indispensable to its exported readiness. The executing authority has a defined commitment boundary. Another client retains independent eligibility. A replacement generation is available.</applicability>
+    <realises assertion="assertion:ServiceComposedEligibilityOutcomeIntegrity" />
+    <witness scenario="scenario:Service.ComposedRetirementAndOutcome" extent="composed candidate; actual receipt recovery remains domain-qualified" />
+    <obligation id="RequiredServiceRetirementAcrossCommit.AffectedReadinessOnly" source="AffectedReadinessOnly" status="candidate" derivation="architect-authored composition rule">
+      <from ref="obligation:ServiceConjunctiveEligibility.RetiredEligibility" />
+      <from ref="obligation:ServiceIndependentConsumers.RetirementIsolation" />
+      <ensures>Retirement withdraws the affected dependent readiness but does not retire the independently eligible upstream provider or peer clients.</ensures>
+    </obligation>
+    <obligation id="RequiredServiceRetirementAcrossCommit.CommitAndDeliverySeparation" source="CommitAndDeliverySeparation" status="candidate" derivation="architect-authored composition rule">
+      <from ref="obligation:ServiceConjunctiveEligibility.PhaseEligibility" />
+      <from ref="obligation:ServiceIndependentConsumers.LateDeliveryExclusion" />
+      <from ref="concept:CommittedOutcomeIntegrity" />
+      <ensures>Refuse ineligible commitment and ordinary late delivery at their distinct boundaries. Preserve established outcome and attribution. Where permitted, recovery is a newly eligible domain receipt operation.</ensures>
+      <preserves aspect="established authoritative outcome and attribution" condition="The outcome committed before retirement; any subsequent reversal must be a separate authorised domain operation." />
+    </obligation>
+    <obligation id="RequiredServiceRetirementAcrossCommit.SuccessorIsolation" source="SuccessorIsolation" status="candidate" derivation="architect-authored composition rule">
+      <from ref="obligation:ServiceGenerationAuthority.NoGenerationResurrection" />
+      <from ref="obligation:ServiceConjunctiveEligibility.RetiredEligibility" />
+      <ensures>A successor cannot admit an operation using a retired acquisition or redirect the old completion to itself.</ensures>
+    </obligation>
+  </composition>
+</candidate-architecture>
