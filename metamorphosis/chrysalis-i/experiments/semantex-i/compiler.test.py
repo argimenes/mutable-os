@@ -1,0 +1,68 @@
+"""Qualify Semantex.StaticBindingsAndTrace at the compiler's public entry.
+Glossary. A qualification witness distinguishes an intended guarantee from an
+adverse input. See ../../../ontology/glossary.md#term-qualification.
+"""
+from pathlib import Path
+import unittest
+
+from compiler import CompileError, compile_instrument
+
+HERE = Path(__file__).resolve().parent
+
+
+class SemantexStaticBindings(unittest.TestCase):
+    def setUp(self):
+        self.source = (HERE / 'LER.stx').read_text()
+
+    def compile(self, text):
+        return compile_instrument('LER.stx', text)
+
+    def test_reproducible_source_and_trace(self):
+        result = self.compile(self.source)
+        self.assertEqual(result, self.compile(self.source))
+        typescript, trace = result
+        self.assertIn('<For each={controller.visibleRows()}>', typescript)
+        self.assertIn('<Show when={scopeRow0.expanded()}>', typescript)
+        self.assertIn('onInput={controller.setFilter}', typescript)
+        self.assertEqual(trace['status'], 'candidate')
+        self.assertEqual(len(trace['roles']), 4)
+        self.assertIn('Semantex.StaticBindingsAndTrace', trace['candidateScenarios'])
+        self.assertTrue(all(site['generatedLine'] > 0 and site['line'] > 0 for site in trace['sites']))
+
+    def test_rejects_the_invalid_declaration_before_output(self):
+        replacements = [
+            ('<BrushStatus', '<Unknown', 'Unknown component'),
+            ('bind-onInput', 'bind-typo', 'Unknown property'),
+            ('controller.setFilter', 'controller.filter', 'Binding type'),
+            ('controller.knowledgeStatus', 'row.diagnostic', 'Out of scope'),
+            ('controller.visibleRows', 'controller.filter', 'iteration accessor'),
+            ('key="identity"', 'key="count"', 'identity key'),
+            ('assertion:DerivedReferenceDiagnostics', 'assertion:Unknown', 'Unknown assertion'),
+            ('specialisation="KnowledgeActivationAuthority"', 'specialisation="Unknown"', 'Unknown specialisation'),
+            ('binding="membership.demand"', 'binding="membership.projection"', 'Role endpoint'),
+            ('concept:OccurrencePresentation', 'concept:Application', 'Role endpoint'),
+            ('<InstrumentToolbar>', '<EntityGroupList>', 'Incompatible child'),
+            ('</stx:presentation>', '', 'mismatched tag'),
+            ('<!-- Architect', '<!DOCTYPE stx:instrument [<!ENTITY file SYSTEM "file:///private/data">]>\n<!-- Architect', 'Forbidden XML declaration'),
+        ]
+        for old, new, diagnostic in replacements:
+            with self.subTest(old=old), self.assertRaisesRegex(CompileError, r'LER\.stx:[0-9]+:[0-9]+: .*' + diagnostic):
+                self.compile(self.source.replace(old, new, 1).replace('</InstrumentToolbar>', '</EntityGroupList>') if 'Incompatible child' == diagnostic else self.source.replace(old, new, 1))
+
+    def test_rejects_missing_and_duplicate_role(self):
+        role = next(line for line in self.source.splitlines() if 'name="Provider"' in line)
+        for malformed in ('', role + '\n' + role):
+            with self.assertRaisesRegex(CompileError, r'Role endpoint'):
+                self.compile(self.source.replace(role, malformed))
+
+    def test_second_instrument_uses_same_grammar(self):
+        source = (HERE / 'MentionSummary.stx').read_text()
+        typescript, trace = compile_instrument('MentionSummary.stx', source)
+        self.assertIn('export function MentionSummary', typescript)
+        self.assertIn('<StatusRegion', typescript)
+        self.assertNotIn('<EntityGroup', typescript)
+        self.assertEqual(trace['status'], 'candidate')
+
+
+if __name__ == '__main__':
+    unittest.main()

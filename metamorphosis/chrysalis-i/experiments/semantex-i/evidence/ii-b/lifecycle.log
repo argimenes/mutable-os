@@ -1,0 +1,23 @@
+first 512 on II-A
+locator.waitFor: Timeout 8000ms exceeded.
+  - waiting for locator('.pane').filter({ has: locator('.titlebar strong').filter({ hasText: /^LER · Semantex II-A$/ }) }).locator('.mention-group').filter({ has: getByRole('button', { name: /^Florence · [0-9]+$/ }) }).getByRole('button', { name: 'Florence · 7', exact: true }) to be visible
+  name: 'TimeoutError'
+
+first 64 legacy comparison
+2026-12-12T05:51:04.036Z pw:browser [pid=90866] <process did exit: exitCode=0, signal=null>
+2026-12-12T05:51:04.045Z pw:browser [pid=90866] <gracefully close end>
+locator.click: Timeout 8000ms exceeded.
+  - waiting for locator('.pane').filter({ has: locator('.titlebar strong').filter({ hasText: /^Scry$/ }) }).getByRole('button', { name: 'Florence', exact: true })
+  name: 'TimeoutError'
+
+64 legacy repeat
+2026-12-12T06:00:14.877Z pw:browser [pid=92443] <process did exit: exitCode=0, signal=null>
+2026-12-12T06:00:14.884Z pw:browser [pid=92443] <gracefully close end>
+
+512 II-B
+2026-12-12T06:04:57.397Z pw:browser [pid=92972] <process did exit: exitCode=0, signal=null>
+2026-12-12T06:04:57.403Z pw:browser [pid=92972] <gracefully close end>
+
+512 II-B repeat
+2026-12-12T06:05:41.379Z pw:browser [pid=93104] <process did exit: exitCode=0, signal=null>
+2026-12-12T06:05:41.386Z pw:browser [pid=93104] <gracefully close end>

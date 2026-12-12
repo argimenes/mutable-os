@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. An occurrence owns only its mounted interface.
+     ../../../ontology/glossary.md#term-occurrence -->
+<stx:instrument xmlns:stx="urn:mutable:semantex:1" id="MentionSummary" controller="MentionSummaryController" lifetime="InstrumentInstance">
+  <stx:realises assertion="assertion:MentionProjectionConsumerIndependence"/>
+  <stx:presentation>
+    <InstrumentPanel title="Document Mention Summary" stx:bind-status="controller.status">
+      <StatusRegion stx:bind-status="controller.totals"/>
+    </InstrumentPanel>
+  </stx:presentation>
+</stx:instrument>

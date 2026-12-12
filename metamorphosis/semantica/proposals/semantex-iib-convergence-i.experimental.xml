@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<revision id="SemantexIIBConstructiveEconomy" language="Semantica" version="0.3.1-experimental" baseline="2144f6e38b5cc608702202a040f7507f98b58a01">
+  <assertion id="SemantexResourceGenerationCoherence" concerns="concept:ComputationalCoherence concept:LifetimeScopedObservation concept:ResourceOwnership" bearer="concept:Application concept:OccurrencePresentation concept:ServiceCapabilityAcquisition" modality="requirement">
+    <scope>Selected asynchronous read intent, its exact acquired provider scope and current result presentation.</scope>
+    <when>An intent changes or clears, a reader or governing generation retires, a result arrives, or the instrument remounts.</when>
+    <ensures>Only the latest eligible intent under the exact current acquisition can establish a current projection. Supersession, owner retirement and provider-scope retirement independently refuse ineligible entry and delivery even if physical work continues.</ensures>
+    <ensures>An already displayed result loses current status when its governing authority retires. Clear it or explicitly mark historical/stale information under the domain policy. Missing and unavailable are distinct, and a stale result confers no command authority.</ensures>
+    <ensures>Replacement or same-identity reactivation requires fresh acquisition and cannot revive prior intent or result. Independently eligible peers remain unaffected. Ordinary read delivery neither establishes nor reverses a canonical mutation.</ensures>
+  </assertion>
+  <assertion id="SemantexDomainIndependentPrimitives" concerns="concept:ExtensionFirstConstruction concept:EarnedGenerality concept:SemanticCohesion concept:LifetimeScopedObservation" bearer="concept:Application concept:OccurrencePresentation" modality="requirement">
+    <scope>Generated SolidJS declarations, trusted typed adapters and independent instruments.</scope>
+    <when>A constructive state, observation or read declaration is compiled and instantiated for a registered domain.</when>
+    <ensures>The generic primitive owns only reusable lifetime, registration, intent and delivery orchestration. Domain adapters own qualified identity, retrieval, invalidation and result semantics. Presentation owns formatting; none inherits canonical authority from markup.</ensures>
+    <ensures>Validate typed ports, inputs, outputs, ownership and policy against explicit registered bindings; emit deterministic readable ordinary SolidJS and traceable sites. An independently registered real adapter can participate without domain-specific compiler branches, dynamic markup execution or a second reactive engine.</ensures>
+    <ensures>Scoped observation preserves independent registration and correct initial-state handoff; reentrant retirement cannot retain an invalid registration. Actual reuse replaces a meaningful existing orchestration path without duplicating observers, retrieval or authoritative mechanisms.</ensures>
+  </assertion>
+  <assertion id="SemantexIncrementalCollectionEconomy" concerns="concept:ComputationalCoherence concept:EarnedGenerality concept:ResourceOwnership" bearer="concept:LocalEntityReferences concept:DocumentMentionProjection concept:OccurrencePresentation" modality="requirement">
+    <scope>Incremental membership presentation, identity retention, ordering and instrument work.</scope>
+    <when>Authored membership changes, an exact result updates, a user explicitly filters or sorts, or an unrelated text edit occurs.</when>
+    <ensures>Preserve one authoritative demand-scoped membership source and stable qualified row identity. Ordinary unrelated typing induces no Knowledge retrieval or unrelated row mutation. A localized membership delta must not require unrelated Document or membership reconstruction.</ensures>
+    <ensures>Keep localized placement, observation and DOM work as bounded as the applicable policy permits; explicit filter/sort may traverse their current collection. Preserve independent focus and row/source lifetimes. Measure row visits, node movement, recreation and content mutation separately; disclose any parity gap and withhold production replacement until accepted.</ensures>
+  </assertion>
+  <assertion id="SemantexAgentReviewConvergence" concerns="concept:ExtensionFirstConstruction concept:ApplicationSovereignty concept:ContributionProvenance concept:CommittedOutcomeIntegrity" bearer="concept:Application concept:AgentsGateway concept:AgentProposalAdmission concept:DocumentSemanticAuthoring" modality="requirement">
+    <scope>Experimental Semantex presentation of the registered Research Agent workflow on the integrated production authority boundary.</scope>
+    <when>A user explicitly initiates a task, reviews, rejects or approves an extension-owned proposal, or retires incidental presentation.</when>
+    <ensures>Generated components bind the existing independently scoped execution, review, approval and native writer contracts through typed registered endpoints. Provider, decoder, review presentation and authoring registration do not confer authority on one another.</ensures>
+    <ensures>Only explicit eligible commands may initiate investigation or approval. Reactive reads, observations, provider explanations, preview and rejection cannot author a Property. Preserve exact intended effect, independent peer and existing committed state across presentation changes.</ensures>
+    <ensures>Present originator, reviewer, authored outcome and persisted state distinctly; never claim durable contribution provenance beyond the admitted production contract. Preserve independently registered effects without compiler or generic reviewer branches.</ensures>
+  </assertion>
+  <scenario id="Semantex.ReaderRetiresAfterDelivery" exercises="assertion:SemantexResourceGenerationCoherence assertion:ConstructivePrimitiveAuthorityFidelity assertion:GraphGenerationScopedReadCoherence" boundary="lifetime">
+    <given>Two real independent instrument consumers, a successfully displayed current record under activation A1, and an outstanding exact read; another Cabinet has an equal GUID.</given>
+    <when>Retire only the governing read acquisition or activation while the instrument stays open. Complete the delayed old response, switch to B, reactivate A as A2, explicitly clear intent and acquire a fresh eligible read. Exercise a peer whose independent scope remains live.</when>
+    <ensures>The old displayed result loses current status; no old response is installed or used as command authority. B and A2 require their own acquisitions and exact identities; independently eligible peer work survives. No canonical mutation occurs.</ensures>
+  </scenario>
+  <scenario id="Semantex.CrossDomainAdapterReuse" exercises="assertion:SemantexDomainIndependentPrimitives assertion:ConstructivePrimitiveAuthorityFidelity assertion:MentionProjectionConsumerIndependence" boundary="coherence">
+    <given>Real Graph exact read and commit observation, edition membership demand and an admitted non-Graph asynchronous Document or Cabinet read, all supplied through the same generic constructive mechanisms.</given>
+    <when>Compile independent compositions twice; add another typed domain adapter without a compiler edit; test mismatched roles, ports, result types and writer-as-reader; exercise initial snapshot, reentrant retirement, supersession, completion, peer survival and actual cleanup.</when>
+    <ensures>Valid output and trace are deterministic; invalid declarations refuse. Actual independent provider contracts retain their authority and domain result distinctions. An existing substantial handwritten orchestration path is replaced without duplicate retrieval or observation; any remaining economy gap is explicit.</ensures>
+  </scenario>
+  <scenario id="Semantex.LocalCollectionPlacement" exercises="assertion:SemantexIncrementalCollectionEconomy assertion:IncrementalMentionPresentation assertion:SemantexInstrumentBehaviourPreservation" boundary="coherence">
+    <given>Legacy and experimental LER over the same qualified 64- and 512-group workloads with independently observed row handles, DOM movement and subscriptions.</given>
+    <when>Change one existing membership group, insert and remove a group, rename a referenced record, edit unrelated text, explicitly filter and sort, and perform the existing authoring/Undo/Redo workload.</when>
+    <ensures>Preserve semantic membership, exact row identity, applicable focus and source-owned recovery. Unrelated typing performs zero Knowledge requests and row changes. Measure locality and placement separately from explicit sorting; record and justify any remaining unrelated moves, scans or parity gaps without claiming production acceptance.</ensures>
+  </scenario>
+  <scenario id="Semantex.AgentReviewComposition" exercises="assertion:SemantexAgentReviewConvergence assertion:AgentExecutionAndReviewSeparation assertion:AgentSchemaAdmissionIntegrity assertion:AgentProposalFaithfulAdmission" boundary="authority">
+    <given>The separately qualified integrated agent-registration and Semantex primitives, a real Ink Document, three independently registered actual effects and an eligible reviewer.</given>
+    <when>Mount the generated review instrument; explicitly start, cancel and supersede a delayed task; reject a proposal, retire source or participation before approval, and in a separate run approve one current proposal, Undo, Redo, Save and reopen. Register the additional effect without changing generic markup or compiler.</when>
+    <ensures>Preview and rejection preserve canonical state; old task and approval cannot author or deliver into a retired context; only one intended effect is installed under native authority. The view distinguishes review, authorship and persisted state. Actual effects and origin remain inspectable and independently eligible work survives.</ensures>
+  </scenario>
+</revision>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Architect-authored candidate Semantica revision for the isolated Semantex I
+     experiment. Validate in its own experimental branch or temporary register.
+     No production adoption or qualification is implied. -->
+<revision id="SemantexIInstrumentRealisation" language="Semantica" version="0.3.1-experimental" baseline="fabc7af6fdac66e782bed7af3ce001a7f8bd9e0f">
+  <assertion id="SemantexArchitecturalMarkupFidelity" concerns="concept:SemanticCohesion concept:ExtensionFirstConstruction concept:EarnedGenerality" bearer="concept:Application concept:LocalEntityReferences concept:OccurrencePresentation" modality="requirement">
+    <scope>Experimental Semantex source, static validation, generated SolidJS and traceable architectural component realisation.</scope>
+    <when>An architect authors, changes, validates or specialises an instrument's component markup.</when>
+    <ensures>Use canonical Semantica identities and explicit role, capability and component bindings. Visual containment does not confer resource authority or substitute for a semantic relationship. Resolve required declarations and reject invalid references, roles, properties and lexical scopes before generation.</ensures>
+    <ensures>Generate deterministic, inspectable ordinary SolidJS and source-located architectural trace records. No second reactive runtime, dynamic evaluation of markup, implicit capability escalation or LER-specific compiler rule is introduced.</ensures>
+    <ensures>Delegate state, observation, command admission and resource lifetime to explicit existing controllers, SDK contracts and reusable components. Static validation checks declarations and binding shape, not arbitrary implementation behaviour. Generated scenarios remain unqualified until independently evidenced.</ensures>
+  </assertion>
+  <assertion id="SemantexInstrumentBehaviourPreservation" concerns="concept:ApplicationSovereignty concept:ComputationalCoherence concept:LifetimeScopedObservation concept:ResourceOwnership" bearer="concept:LocalEntityReferences concept:OccurrencePresentation concept:DocumentMentionProjection" modality="requirement">
+    <scope>Experimental SolidJS LER, its independent occurrence state, shared mention demand, Knowledge access, highlights and explicit authoring commands.</scope>
+    <when>LER is mounted, filtered, sorted, expanded, observed, used to navigate or author, or retired; Knowledge or a selected source changes.</when>
+    <ensures>Preserve independently owned filter, sorting, expansion, focus, command eligibility and observation lifetimes. Retiring LER cannot retire Ink, its Document, unrelated LER occurrences or separately eligible Graph interests.</ensures>
+    <ensures>Preserve the existing demand-scoped incremental membership, local and foreign identity distinctions, offline diagnostics, explicit selection and authoring semantics, and source-aware scholarly interpretation. Hover effects and derived diagnostics do not author Document changes.</ensures>
+    <ensures>Respect exact selected and acquired generations for asynchronous delivery. Dispose excerpt subscriptions, hover emphasis and brush ownership according to their actual lifetimes. Preserve canonical outcomes even if ordinary presentation retires.</ensures>
+    <ensures>Use stable keyed row identities, incremental changes and bounded work; ordinary unrelated typing must not introduce Knowledge I/O or unrelated row updates. Preserve native focus, keyboard access and existing FrameCoordinator contracts where applicable.</ensures>
+  </assertion>
+  <scenario id="Semantex.StaticBindingsAndTrace" exercises="assertion:SemantexArchitecturalMarkupFidelity assertion:CrossLanguageArchitecturalTraceability" boundary="coherence">
+    <given>Architect-authored LER markup, an explicit component and controller binding catalogue, and the existing Semantica V inventory.</given>
+    <when>Compile twice; inspect generated TSX and source-located trace records. Try unknown component, property, capability, concept, role, duplicate or missing role binding, incompatible typed binding and out-of-scope row variable. Compile a distinct small instrument composition using the same grammar.</when>
+    <ensures>Valid input compiles reproducibly; invalid inputs refuse with precise diagnostics before output is accepted. The alternate composition requires no LER-specific grammar or compiler changes. Generated declarations do not themselves claim behavioural qualification.</ensures>
+  </scenario>
+  <scenario id="Semantex.LERIndependentOccurrence" exercises="assertion:SemantexInstrumentBehaviourPreservation assertion:MentionProjectionConsumerIndependence assertion:KnowledgeObserverEligibility" boundary="lifetime">
+    <given>Two independent experimental LER occurrences over one production Document, plus Ink resonance and a separately eligible Graph consumer.</given>
+    <when>Use different filters, sorts and expanded rows, hover and navigate, then close one occurrence while a detail or excerpt result is pending. Retire the final LER demand with Ink still live and subsequently release all demand.</when>
+    <ensures>Local presentation does not leak. Retired observers, highlights, pending deliveries and owned subscriptions are released, while independently eligible consumers and authored state survive. Final demand disposition follows the existing projection policy.</ensures>
+  </scenario>
+  <scenario id="Semantex.LERBoundedWorkAndIdentity" exercises="assertion:SemantexInstrumentBehaviourPreservation assertion:IncrementalMentionPresentation assertion:SemanticReferentIdentity" boundary="coherence">
+    <given>The existing comparable 64- and 512-group LER workloads and a real Document containing scalar, qualified local and foreign references.</given>
+    <when>Run the same ordinary edits, authoring lookups, reference membership changes, hover, filter and sort workloads on the legacy and experimental paths; inspect stable row identity, focus and subscriptions.</when>
+    <ensures>Unrelated typing causes zero Knowledge requests and zero unrelated row changes under the existing control. Correct membership and identity distinctions are preserved. Reordering and affected-row updates preserve applicable focus and stable row identity. Record measured mount, interaction, memory or subscription costs separately; do not equate work counts with latency.</ensures>
+  </scenario>
+  <scenario id="Semantex.LEROfflineAndExplicitCommands" exercises="assertion:SemantexInstrumentBehaviourPreservation assertion:GatewayDocumentReferentialAutonomy assertion:AttributedReferenceReconciliation" boundary="authority">
+    <given>Experimental LER connected to actual Document and Graph capabilities, a missing or unavailable reference, and an eligible explicit authoring or interpretation operation.</given>
+    <when>Remove Knowledge availability; filter, navigate and observe local membership. Restore an eligible acquisition, explicitly choose a command, retire its relevant source or participation before admission, and repeat under valid authority. Compare supported interpretation and authoring behaviour with the legacy path.</when>
+    <ensures>Unavailable is not missing. Diagnostics and hover do not change authored state or history. Commands are admitted by existing authorities, not by markup or reactive effects. Valid explicit actions retain their existing semantics; retired or substituted actions are refused. Unsupported prototype features are recorded, not silently replaced by mock success.</ensures>
+  </scenario>
+</revision>

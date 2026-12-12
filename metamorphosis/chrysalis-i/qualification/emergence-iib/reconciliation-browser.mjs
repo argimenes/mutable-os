@@ -19,7 +19,9 @@ const { chromium } = createRequire(path.join(pkg, '../../atlas-viewer/package.js
 const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'emergence-iib-confirm-browser-'));
 const cabinet = path.join(temp, 'cabinet'), settings = path.join(temp, 'settings');
 const filename = 'Historical reference.ink';
+const lerTitle = process.env.INSTRUMENT_LER_NAME ?? 'LER';
 const lexical = randomUUID();
+const abandonRecovery = process.env.SEMANTEX_ABANDON_RECOVERY === '1';
 const florence = '671ee7e7-ae1b-4a5a-9591-b40203d5108f';
 const actor = { id: randomUUID(), name: 'Witness researcher', createdUtc: new Date().toISOString() };
 const profile = { id: randomUUID(), actorId: actor.id, name: 'Research', preferences: {} };
@@ -81,7 +83,7 @@ try {
   const panel = title => page.locator('.pane').filter({ has: page.locator('.titlebar strong', { hasText: new RegExp('^' + title + '$') }) });
   const launch = name => page.locator('#launcher').getByRole('button', { name, exact: true });
   const openDocument = () => panel('Flint').locator('.tree button').filter({ hasText: filename }).click();
-  const ler = panel('LER'), scry = panel('Scry');
+  const ler = panel(lerTitle), scry = panel('Scry');
   const count = () => {
     const db = new Database(path.join(cabinet,'.mutable','mutable.db'), {readonly:true});
     try { return db.prepare('SELECT count(*) FROM ReferenceReconciliation').pluck().get(); }
@@ -95,7 +97,7 @@ try {
     standoff: image.standoff.map(row => row === property ? { ...row, id: randomUUID() } : row),
   });
   await fs.writeFile(saved, replacement);
-  await launch('LER').click();
+  await launch(lerTitle).click();
   await ler.getByRole('button', { name: new RegExp('^' + lexical + ' ·') }).click();
   const reconcile = ler.getByRole('button', { name: 'Reconcile this reference' });
   const confirm = ler.getByRole('button', { name: 'Confirm interpretation' });
@@ -154,6 +156,17 @@ try {
   await retry.waitFor();
   assert.equal(count(), 1);
   assert.equal(withheldReceipt.actorGuid, actor.id);
+  if (process.env.SEMANTEX_RECOVERY_ROW_CONTROLS === '1') {
+    const heading = ler.getByRole('button', { name: new RegExp('^' + lexical + ' ·') });
+    const filter = ler.getByLabel('Filter entities');
+    await heading.press('Enter');
+    await retry.waitFor({ timeout: 2500 });
+    await filter.fill('hide the selected row');
+    await retry.waitFor({ timeout: 2500 });
+    await filter.fill('');
+    await heading.press('Enter');
+    await retry.waitFor({ timeout: 2500 });
+  }
   await selectParticipant(peerProfile, peer);
   /** Send direct requests in this disposable Desktop session. Tests exercise
    * the host's role tickets without exposing them to any instrument or output. */
@@ -189,13 +202,30 @@ try {
   });
   assert.equal(foreign.status, 400);
   assert.match(foreign.data.error, /choose an Entity in this Cabinet/i);
-  await retry.click();
+  let committedRequest;
+  if (abandonRecovery) {
+    committedRequest = writes.at(-1);
+    const countBeforeAbandon = writes.length;
+    const notice = page.waitForEvent('dialog').then(async dialog => {
+      assert.match(dialog.message(), /may already be recorded/);
+      await dialog.accept();
+    });
+    await Promise.all([notice, ler.getByRole('button', { name: 'Abandon interpretation recovery' }).click()]);
+    await retry.waitFor({ state: 'detached' });
+    assert.equal(writes.length, countBeforeAbandon);
+    await refresh.click();
+  } else {
+    await retry.click();
+    await ler.getByText(/Confirmed interpretation · Florence · Actor/).waitFor();
+    const recent = writes.slice(-2);
+    [committedRequest] = recent;
+    const recoveredRequest = recent[1];
+    assert.deepEqual(committedRequest.change, recoveredRequest.change);
+    assert.equal(committedRequest.origin, recoveredRequest.origin);
+    assert.notEqual(committedRequest.participation, recoveredRequest.participation);
+  }
   await ler.getByText(/Confirmed interpretation · Florence · Actor/).waitFor();
   assert.equal(await ler.getByRole('button', { name: /^Florence ·/ }).count(), 0);
-  const [committedRequest, recoveredRequest] = writes.slice(-2);
-  assert.deepEqual(committedRequest.change, recoveredRequest.change);
-  assert.equal(committedRequest.origin, recoveredRequest.origin);
-  assert.notEqual(committedRequest.participation, recoveredRequest.participation);
   assert.equal(count(), 1);
   assert.equal(await fs.readFile(saved, 'utf8'), bytes);
   await fs.writeFile(saved, replacement);
@@ -204,11 +234,11 @@ try {
   assert.equal(await ler.getByText(/Confirmed interpretation · Florence · Actor/).count(), 0);
   assert.equal(await ler.getByRole('button', { name: 'Inspect Florence in CARDex' }).count(), 0);
   await fs.writeFile(saved, bytes);
-  await ler.getByRole('button', { name: 'Close LER' }).click();
+  await ler.getByRole('button', { name: 'Close ' + lerTitle }).click();
   await panel('Flint').getByRole('button', { name: 'Close tab', exact: true }).click();
   await openDocument();
   await panel('Flint').locator('.folio:visible .flow').first().waitFor();
-  await launch('LER').click();
+  await launch(lerTitle).click();
   await ler.getByRole('button', { name: new RegExp('^' + lexical + ' ·') }).click();
   await inspect.click();
   await ler.getByText(/Confirmed interpretation · Florence · Actor/).waitFor();
@@ -234,7 +264,8 @@ try {
   assert.deepEqual(errors, []);
   console.log(JSON.stringify({ chrome: browser.version(), missingGuidStillAuthored: true, dismissedWithoutWrite: true,
     replacementBeforeFirstReadRefused: true, staleEvidenceCleared: true, staleFileRefused: true,
-    retiredBeforeHostEntry: true, equivalentRetryAcrossActors: true, readerAndRevokedTicketRefused: true,
+    retiredBeforeHostEntry: true, equivalentRetryAcrossActors: !abandonRecovery,
+    abandonedRecovery: abandonRecovery, readerAndRevokedTicketRefused: true,
     substitutedRevisionSourceAndForeignTargetRefused: true, retiredActivationRefused: true, originalPropertyPreserved: true, reopened: true }, null, 2));
 } finally {
   await browser?.close();

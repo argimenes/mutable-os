@@ -1,0 +1,16 @@
+{
+  "e0": {
+    "runtime": "71af356301699538b813a08d7e8bd7e049f4e4f6",
+    "bundleBytes": 1173897,
+    "gzipBytes": 262187,
+    "solidRuntimeBytes": 35370,
+    "experimentImplementationBytes": 60178
+  },
+  "ii-c": {
+    "runtime": "b86bc96e335109b413c1a35b47ec726ac357362a",
+    "bundleBytes": 1184358,
+    "gzipBytes": 265795,
+    "solidRuntimeBytes": 35410,
+    "experimentImplementationBytes": 78018
+  }
+}

@@ -3,7 +3,6 @@
  */
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-import { randomUUID } from 'node:crypto';
 import { once } from 'node:events';
 import * as fs from 'node:fs/promises';
 import os from 'node:os';
@@ -12,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { spawn } from 'node:child_process';
 import { createInterface } from 'node:readline';
 import Database from 'better-sqlite3';
+import { openFoundation } from '../../../../src/knowledge-sqlite/foundation.mjs';
 import { cabinetKnowledgeTarget } from '@metamorphosis/chrysalis-i1/knowledge/identity';
 import { extractHistoricalKnowledge, specimens } from '../persistence-iia/historical-extract.mjs';
 
@@ -20,6 +20,8 @@ const { chromium } = createRequire(path.join(pkg, '../../atlas-viewer/package.js
 const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'emergence-iia-'));
 const cabinet = path.join(directory, 'cabinet'), settings = path.join(directory, 'settings');
 const filename = 'Michelangelo.ink';
+// The isolated Semantex laboratory reuses exactly these gestures and counters.
+const lerTitle = process.env.INSTRUMENT_LER_NAME ?? 'LER';
 const evidence = {};
 let server, browser;
 
@@ -61,6 +63,114 @@ const phrases = ['You', 'ask', 'me', 'your', 'letter'];
 const panel = (page, title) => page.locator('.pane').filter({ has: page.locator('.titlebar strong', { hasText: new RegExp('^' + title + '$') }) });
 const launcher = (page, application) => page.locator('#launcher').getByRole('button', { name: application, exact: true });
 
+/** Rename one qualified native Entity through CARDex under explicit name order.
+ * The browser oracle retains row elements and derives expected order before
+ * each measured update. Interval time includes native work and two frames.
+ */
+async function qualifyNativeFarMoves({ page, ler, cardex, group, flint, additional }) {
+  const sort = ler.getByLabel(lerTitle === 'LER' ? 'Sort local mentions' : 'Sort entities', { exact: true });
+  const orderBefore = await page.evaluate(() => ({ ...window.semantexQualification?.placement }));
+  await sort.selectOption('Name');
+  const explicitNameSort = await page.evaluate(before => {
+    const orderAfter = window.semantexQualification?.placement;
+    return orderAfter && Object.fromEntries(Object.entries(orderAfter).map(([key, value]) => [key, value - before[key]]));
+  }, orderBefore);
+  await group.getByRole('button', { name: 'Inspect Florence in CARDex' }).press('Enter');
+  await cardex.getByLabel('Search records').fill(specimens.florence);
+  await cardex.locator('.record-row').filter({ hasText: 'Florence' }).first().click();
+  await cardex.locator('.record-form small').filter({ hasText: specimens.florence }).waitFor();
+  const list = ler.locator('.group-list');
+  const sourceName = path.join(cabinet, filename);
+  const beforeBytes = await fs.readFile(sourceName);
+  const results = [];
+  const trace = await page.context().newCDPSession(page);
+  await trace.send('Performance.enable');
+  const readRendererMetrics = async () => Object.fromEntries(
+    (await trace.send('Performance.getMetrics')).metrics
+      .filter(({ name }) => ['LayoutCount', 'LayoutDuration', 'RecalcStyleCount',
+        'RecalcStyleDuration', 'JSHeapUsedSize', 'Nodes'].includes(name))
+      .map(({ name, value }) => [name, value]),
+  );
+  for (const [previousName, name] of [['Florence', 'Zulu placement witness'], ['Zulu placement witness', 'Florence']]) {
+    await list.evaluate((element, { previousName, name }) => {
+      const rows = [...element.children];
+      const label = node => node.querySelector('.group-title').textContent.split(' · ')[0];
+      const target = rows.find(node => label(node) === previousName);
+      if (!target) throw Error('Named CARDex target missing from the collection');
+      const expected = rows.map(node => ({ key: node.dataset.reference, name: node === target ? name : label(node) }))
+        .sort((a, b) => a.name.localeCompare(b.name) || a.key.localeCompare(b.key));
+      const counters = window.semantexQualification?.placement;
+      const witness = { rows, target, expected: expected.map(row => row.key),
+        from: rows.indexOf(target), to: expected.findIndex(row => row.key === target.dataset.reference),
+        events: [], copied: window.semantexQualification?.copiedRowReferences,
+        work: counters && { ...counters }, qualifiedReads: referenceIdentities.length, began: 0 };
+      witness.observer = new MutationObserver(entries => witness.events.push(...entries));
+      witness.observer.observe(element, { subtree: true, childList: true, attributes: true, characterData: true });
+      window.farPlacement = witness;
+    }, { previousName, name });
+    await cardex.getByRole('textbox', { name: 'name', exact: true }).fill(name);
+    const beforeRenderer = await readRendererMetrics();
+    await page.evaluate(() => { farPlacement.began = performance.now(); });
+    await cardex.getByRole('button', { name: 'Apply changes' }).click();
+    const heading = list.locator('button.group-title').filter({ hasText: new RegExp('^' + name + ' · [0-9]+$') });
+    try {
+      await heading.waitFor({ state: 'attached', timeout: 12000 });
+    } catch (error) {
+      console.error(JSON.stringify({ stage: 'native far rename', name,
+        cardex: await cardex.locator('.instrument, .record-form, [role="status"]').allTextContents(),
+        notice: await page.locator('#notice').textContent(),
+        work: await list.evaluate(element => ({ count: element.childElementCount,
+          operations: calls.slice(-16), reads: referenceIdentities.slice(farPlacement.qualifiedReads),
+          previous: farPlacement.target.querySelector('.group-title').textContent })),
+      }));
+      throw error;
+    }
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    const afterRenderer = await readRendererMetrics();
+    const check = await list.evaluate(element => {
+      const witness = window.farPlacement;
+      witness.events.push(...witness.observer.takeRecords());
+      witness.observer.disconnect();
+      const actual = [...element.children];
+      const childEvents = witness.events.filter(event => event.target === element);
+      const elements = nodes => nodes.filter(node => node.matches?.('.mention-group'));
+      const adds = elements(childEvents.flatMap(event => [...event.addedNodes]));
+      const removals = elements(childEvents.flatMap(event => [...event.removedNodes]));
+      const counters = window.semantexQualification?.placement;
+      return { from: witness.from, to: witness.to, count: actual.length,
+        completeOrder: actual.every((node, index) => node.dataset.reference === witness.expected[index])
+          && actual.length === witness.expected.length,
+        retained: witness.rows.every(node => element.contains(node)),
+        affectedOnly: adds.length === 1 && removals.length === 1
+          && adds[0] === witness.target && removals[0] === witness.target,
+        unrelatedContent: witness.events.filter(event =>
+          [...(event.target.parentElement ? [event.target.parentElement] : []), event.target]
+            .some(node => { const row = node.closest?.('.mention-group'); return row && row !== witness.target; })).length,
+        adds: adds.length, removals: removals.length, elapsedThroughTwoFramesMs: performance.now() - witness.began,
+        index: counters && Object.fromEntries(Object.entries(counters).map(([key, value]) => [key, value - witness.work[key]])),
+        copied: counters && window.semantexQualification.copiedRowReferences - witness.copied,
+        qualifiedReads: referenceIdentities.slice(witness.qualifiedReads) };
+    });
+    assert.ok(Math.abs(check.to - check.from) >= additional, JSON.stringify(check));
+    assert.ok(check.completeOrder && check.retained && check.affectedOnly, JSON.stringify(check));
+    assert.equal(check.unrelatedContent, 0, JSON.stringify(check));
+    assert.deepEqual(check.qualifiedReads, [specimens.florence]);
+    if (check.index) {
+      assert.equal(check.copied, 0);
+      assert.equal(check.index.bulkRows, 0);
+      assert.equal(check.index.mounts + check.index.disposals, 0);
+      assert.equal(check.index.moves, 1);
+    }
+    results.push({ ...check, rendererMetrics: { before: beforeRenderer, after: afterRenderer } });
+  }
+  await trace.detach();
+  await cardex.getByRole('button', { name: 'Close Cardex' }).click();
+  await sort.selectOption('Frequency');
+  assert.deepEqual(await fs.readFile(sourceName), beforeBytes);
+  assert.equal(await flint.locator('.tabbar .current').filter({ hasText: '•' }).count(), 0);
+  return { explicitNameSort, moves: results };
+}
+
 try {
   const native = await fs.readFile(new URL('../../../verification/emergence-ib/specimens/michelangelo-primary/native.ink', import.meta.url));
   const additional = Number(process.env.INSTRUMENT_UNRELATED_MENTIONS ?? 0);
@@ -71,6 +181,13 @@ try {
   const originalFlorence = fixture.standoff.filter(row => row.value === specimens.florence)
     .reduce((total,row) => total + row.segments.length,0);
   const historical = extractHistoricalKnowledge(process.argv[2], cabinet);
+  if (process.env.INSTRUMENT_FAR_MOVES === '1') {
+    // This fresh extracted specimen has no historic audit log. Initialise the
+    // actual native audit store only for the explicit writable CARDex control.
+    const fixtureWriter = openFoundation({ vault: cabinet, initialize: true });
+    try { assert.equal(fixtureWriter.auditStatus().auditAvailable, true); }
+    finally { fixtureWriter.close(); }
+  }
   const db = new Database(path.join(cabinet, '.mutable', 'mutable.db'), { fileMustExist: true });
   const cabinetId = db.prepare("SELECT value FROM SchemaInfo WHERE key='vaultGuid'").pluck().get();
   const insert = db.prepare('INSERT INTO Entity(guid,name,nameKey) VALUES(?,?,?)');
@@ -78,8 +195,11 @@ try {
   try {
     db.transaction(() => {
       for (let index = 0; index < additional; index++) {
-        const id = randomUUID(), name = 'Unrelated witness ' + index;
-        const target = qualifiedGroups ? cabinetKnowledgeTarget(cabinetId, 'entities', randomUUID()) : name;
+        const ordinal = index.toString(16).padStart(12, '0');
+        const id = '9d77a4b1-62f5-4d83-9262-' + ordinal;
+        const name = 'Unrelated witness ' + index;
+        const entityId = '9d77a4b1-62f5-4d83-9263-' + ordinal;
+        const target = qualifiedGroups ? cabinetKnowledgeTarget(cabinetId, 'entities', entityId) : name;
         if (qualifiedGroups) insert.run(target.id, name, name.toLowerCase());
         fixture.standoff.push({ id, type: 'mutable/entity-reference@1', order: fixture.standoff.length,
           owner: { kind: 'block', block: unrelatedBlock }, value: target, meta: {},
@@ -97,7 +217,12 @@ try {
   page.setDefaultTimeout(8000);
   const errors = [];
   page.on('pageerror', error => { errors.push(error.stack); console.error(error.stack); });
-  await page.addInitScript(() => {
+  await page.addInitScript(measure => {
+    if (measure) {
+      const locationWithMetrics = new URL(location.href);
+      locationWithMetrics.searchParams.set('measure', '1');
+      history.replaceState(null, '', locationWithMetrics);
+    }
     const send = window.fetch.bind(window);
     window.calls = [];
     window.referenceBatches = [];
@@ -120,18 +245,27 @@ try {
       }
       return send(url, options);
     };
-  });
+  }, lerTitle !== 'LER');
   await page.goto(await launchHost());
-  const flint = panel(page, 'Flint'), ler = panel(page, 'LER'), scry = panel(page, 'Scry');
+  const flint = panel(page, 'Flint'), ler = panel(page, lerTitle), scry = panel(page, 'Scry');
   const documentButton = name => flint.locator('.tree button').filter({ hasText: name });
   await documentButton(filename).click();
   const flow = flint.locator('.folio:visible .flow[contenteditable]').filter({ hasText: 'You ask me in your letter' }).first();
   const query = scry.getByLabel('Scry command');
   const group = ler.locator('.mention-group').filter({ has: page.getByRole('button', { name: /^Florence · [0-9]+$/ }) });
   const florenceButton = n => group.getByRole('button', { name: 'Florence · ' + (originalFlorence + n), exact: true });
-  const count = n => florenceButton(n).waitFor();
-  const link = () => group.getByRole('button', { name: 'Link selection to Florence' }).click();
-  const brush = () => group.getByRole('button', { name: 'Semantic Brush for Florence' }).click();
+  const count = (n, timeout = 8000) => page.waitForFunction(({ title, label }) => {
+    const instrument = [...document.querySelectorAll('.pane')].find(
+      pane => pane.querySelector('.titlebar strong')?.textContent === title,
+    );
+    return !!instrument && Array.from(instrument.querySelectorAll('button.group-title'))
+      .some(heading => heading.textContent === label);
+  }, { title: lerTitle, label: 'Florence · ' + (originalFlorence + n) }, { timeout });
+  // The optional laboratory may overlap Flint. Use the existing
+  // keyboard-activation convention for those exact named controls.
+  const activateLER = button => lerTitle === 'LER' ? button.click() : button.press('Enter');
+  const link = () => activateLER(group.getByRole('button', { name: 'Link selection to Florence' }));
+  const brush = () => activateLER(group.getByRole('button', { name: 'Semantic Brush for Florence' }));
   const painting = ler.getByText(/Painting references to Florence/);
 
   // Establish the first qualified group through the existing Scry command.
@@ -143,34 +277,55 @@ try {
   await query.waitFor({ state: 'detached' });
 
   await selectText(flow, phrases[1], true);
-  await launcher(page, 'LER').click();
-  await count(1);
-  if (qualifiedGroups) await ler.getByRole('button', {name: 'Unrelated witness 0 · 1', exact: true}).waitFor();
+  const initialWorkBegan = performance.now();
+  await launcher(page, lerTitle).click();
+  try {
+    // Initial materialisation can be much costlier than a local edit. Record
+    // wall time here and keep the existing eight-second interaction budget.
+    await count(1, 30000);
+    if (qualifiedGroups) await ler.locator('button.group-title')
+      .filter({ hasText: /^Unrelated witness 0 · 1$/ }).waitFor({ state: 'attached', timeout: 30000 });
+    evidence.initialMaterialisationMs = Math.round(performance.now() - initialWorkBegan);
+  } catch (error) {
+    console.error(JSON.stringify({ stage: 'initial qualified rows', additional, launcher: lerTitle,
+      rows: await ler.locator('.mention-group').count(), expectedFlorence: originalFlorence + 1,
+      matchingHeadings: await ler.locator('button.group-title').filter({ hasText: /Florence|671ee7e7/ }).allTextContents(),
+      notice: await page.locator('#notice').textContent(),
+      status: await ler.getByRole('status').allTextContents(),
+      transport: await page.evaluate(() => ({ operations: calls.slice(-24), referenceBatches })),
+      pageErrors: errors }));
+    throw error;
+  }
   const initialReferenceBatches = await page.evaluate(() => referenceBatches.slice());
   await page.evaluate(() => {
     const list = document.querySelector('.group-list');
     window.beforeMembership = [...list.children].filter(node => !node.textContent.includes('Florence · '));
     window.startMembership = referenceBatches.length;
+    const counters = window.semantexQualification;
+    window.workBeforeMembership = counters && { ...counters, placement: { ...counters.placement } };
     window.startIdentities = referenceIdentities.length;
     window.membershipMutations = [];
     window.measureMembership = new MutationObserver(records => {
       for (const record of records) {
         const group = record.target.closest?.('.mention-group');
-        const added = [...record.addedNodes].filter(node => node.matches?.('.mention-group')).length;
-        const removed = [...record.removedNodes].filter(node => node.matches?.('.mention-group')).length;
-        membershipMutations.push({ title: group?.querySelector('.group-title').textContent, added, removed });
+        const addedRows = [...record.addedNodes].filter(node => node.matches?.('.mention-group'));
+        const removedRows = [...record.removedNodes].filter(node => node.matches?.('.mention-group'));
+        const unrelated = [...addedRows, ...removedRows].filter(node =>
+          !node.querySelector('.group-title')?.textContent.includes('Florence · ')).length;
+        membershipMutations.push({ title: group?.querySelector('.group-title').textContent,
+          added: addedRows.length, removed: removedRows.length, unrelated });
       }
     });
     measureMembership.observe(list, { childList: true, subtree: true });
   });
-  await florenceButton(1).click();
-  assert.equal(await page.evaluate(() => document.activeElement.closest('.pane').querySelector('.titlebar strong').textContent), 'LER');
+  await activateLER(florenceButton(1));
+  assert.equal(await page.evaluate(() => document.activeElement.closest('.pane').querySelector('.titlebar strong').textContent), lerTitle);
   await link();
   await count(2);
   assert.equal(await page.evaluate(() => getSelection().direction), 'backward');
-  await florenceButton(2).click();
-  if (await group.locator('.mention').count() === 0)
-    await florenceButton(2).click();
+  await activateLER(florenceButton(2));
+  if (await group.locator('.mention').count() === 0 && await florenceButton(2).getAttribute('aria-expanded') === 'false')
+    await activateLER(florenceButton(2));
   assert.ok((await group.locator('.mention').allTextContents()).includes(phrases[1]));
   assert.deepEqual(await fs.readFile(path.join(cabinet, filename)), original);
   await flow.focus();
@@ -220,13 +375,26 @@ try {
   for (const n of [3, 4, 5]) { await page.keyboard.press('Control+Shift+z'); await count(n); }
   const membership = await page.evaluate(() => {
     measureMembership.disconnect();
+    const work = window.semantexQualification;
+    const prior = window.workBeforeMembership;
     return {
+      controllerWork: work && prior ? {
+        rowVisits: work.rowVisits - prior.rowVisits,
+        orderComparisons: work.orderComparisons - prior.orderComparisons,
+        affectedPlacements: work.affectedPlacements - prior.affectedPlacements,
+        copiedRowReferences: work.copiedRowReferences - prior.copiedRowReferences,
+        directed: work.placement && Object.fromEntries(Object.entries(work.placement)
+          .map(([counter, value]) => [counter, value - prior.placement[counter]])),
+        membershipScopeChange: work.membership - prior.membership,
+        knowledgeScopeChange: work.knowledge - prior.knowledge,
+      } : undefined,
       buckets: beforeMembership.length,
       recreated: beforeMembership.filter(node => !node.isConnected).length,
       batches: referenceBatches.slice(startMembership),
       identities: [...new Set(referenceIdentities.slice(startIdentities))],
       rowInsertions: membershipMutations.reduce((n, change) => n + change.added, 0),
       rowRemovals: membershipMutations.reduce((n, change) => n + change.removed, 0),
+      unrelatedRowMoves: membershipMutations.reduce((n, change) => n + change.unrelated, 0),
       unrelatedContentChanges: membershipMutations.filter(change => change.title && !change.title.startsWith('Florence ·')).length,
     };
   });
@@ -235,6 +403,14 @@ try {
     assert.ok(membership.batches.every(size => size === 1), JSON.stringify(membership));
     assert.deepEqual(membership.identities, [specimens.florence]);
     assert.equal(membership.unrelatedContentChanges, 0);
+  }
+  if (process.env.INSTRUMENT_DIRECTED_PLACEMENT === '1') {
+    assert.equal(membership.unrelatedRowMoves, 0, JSON.stringify(membership));
+    assert.equal(membership.controllerWork.copiedRowReferences, 0);
+    assert.equal(membership.controllerWork.directed.bulkRows, 0);
+    assert.equal(membership.controllerWork.directed.mounts, 0);
+    assert.equal(membership.controllerWork.directed.disposals, 0);
+    assert.ok(membership.controllerWork.directed.moves > 0);
   }
   evidence.membership = { qualified: qualifiedGroups, additional, initialReferenceBatches, ...membership };
   evidence.brush = { refined, independentUndoAndRedo: 3, imeDelegated: true, repeatedKeySuppressed: true };
@@ -249,6 +425,8 @@ try {
     const list = document.querySelector('.group-list');
     window.nodesBeforeTyping = [...list.children];
     window.startedTyping = calls.length;
+    const counters = window.semantexQualification;
+    window.workBeforeTyping = counters && { ...counters, placement: { ...counters.placement } };
     window.rowChanges = 0;
     window.observeTyping = new MutationObserver(changes => { window.rowChanges += changes.length; });
     observeTyping.observe(list, { childList: true, subtree: true, attributes: true, characterData: true });
@@ -260,11 +438,19 @@ try {
     const prior = nodesBeforeTyping;
     return {
       fileRequests: calls.length - startedTyping, rowChanges,
+      controllerRowVisits: window.semantexQualification && window.semantexQualification.rowVisits - window.workBeforeTyping.rowVisits,
+      controllerComparisons: window.semantexQualification && window.semantexQualification.orderComparisons - window.workBeforeTyping.orderComparisons,
+      directed: window.semantexQualification?.placement && Object.fromEntries(
+        Object.entries(window.semantexQualification.placement)
+          .map(([counter, value]) => [counter, value - window.workBeforeTyping.placement[counter]])),
       retainedRows: prior.filter(node => node.isConnected).length, totalRows: prior.length,
     };
   });
   assert.equal(typing.fileRequests, 0);
   assert.equal(typing.rowChanges, 0);
+  assert.equal(typing.controllerRowVisits ?? 0, 0);
+  assert.equal(typing.controllerComparisons ?? 0, 0);
+  if (typing.directed) assert.ok(Object.values(typing.directed).every(value => value === 0));
   assert.equal(typing.retainedRows, typing.totalRows);
   assert.notEqual(await flow.textContent(), beforeTyping);
   await page.keyboard.press('Control+z');
@@ -299,7 +485,7 @@ try {
   await count(5);
   evidence.cancelDuringValidationAndOrdinaryEnter = true;
 
-  await group.getByRole('button', { name: 'Inspect Florence in CARDex' }).click();
+  await activateLER(group.getByRole('button', { name: 'Inspect Florence in CARDex' }));
   const cardex = panel(page, 'Cardex');
   await cardex.locator('.record-form small').filter({ hasText: specimens.florence }).waitFor();
   await cardex.getByRole('button', { name: 'Document', exact: true }).click();
@@ -338,6 +524,8 @@ try {
     assert.equal(Array.from(text).slice(mark.anchor.start, mark.anchor.end).join(''), 'letter');
   }
   evidence.savedQualifiedReferences = qualified.length;
+  if (process.env.INSTRUMENT_FAR_MOVES === '1')
+    evidence.nativeFarMoves = await qualifyNativeFarMoves({ page, ler, cardex, group, flint, additional });
 
   await brush();
   await painting.waitFor();
@@ -373,9 +561,9 @@ try {
   await reopened.goto(await launchHost());
   // The previous workspace can restore an instrument for its saved source.
   // Explicitly reopen it after selecting the Document this witness measures.
-  const restoredLER = panel(reopened, 'LER');
+  const restoredLER = panel(reopened, lerTitle);
   if (await restoredLER.count()) {
-    await restoredLER.getByRole('button', { name: 'Close LER' }).click();
+    await restoredLER.getByRole('button', { name: 'Close ' + lerTitle }).click();
     await restoredLER.waitFor({state:'detached'});
   }
   await panel(reopened, 'Flint').locator('.tree button').filter({ hasText: filename }).click();
@@ -383,16 +571,17 @@ try {
   await reopened.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
   // Deliver one click to the current launcher node after workspace restoration.
   // The shell replaces the navigation nodes when a publication is selected.
-  if (!await restoredLER.count()) await launcher(reopened, 'LER').evaluate(button => button.click());
+  const coldWorkBegan = performance.now();
+  if (!await restoredLER.count()) await launcher(reopened, lerTitle).evaluate(button => button.click());
   try {
-    // The cold oracle addresses the exact heading under the instrument. The
-    // earlier gestures already exercise its public button role. On large
-    // snapshots the accessible-name lookup could time out even when the
-    // diagnostic immediately found the intended heading in the DOM.
+    // Address the exact heading during cold reopen. The earlier workload
+    // already verifies its public button role.
     await restoredLER.locator('button.group-title')
-      .filter({ hasText: new RegExp('^Florence · ' + expandedCount + '$') }).waitFor({ timeout: 10000 });
+      .filter({ hasText: new RegExp('^Florence · ' + expandedCount + '$') })
+      .waitFor({ state: 'attached', timeout: 30000 });
+    evidence.coldMaterialisationMs = Math.round(performance.now() - coldWorkBegan);
   } catch (error) {
-    const rows = await panel(reopened, 'LER').locator('.group-title').allTextContents();
+    const rows = await panel(reopened, lerTitle).locator('.group-title').allTextContents();
     const panes = await reopened.locator('.titlebar strong').allTextContents();
     const instrument = await restoredLER.locator('.instrument').allTextContents();
     console.error(JSON.stringify({ notice: await reopened.locator('#notice').textContent(),

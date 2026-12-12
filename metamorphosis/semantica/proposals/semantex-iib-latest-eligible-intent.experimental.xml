@@ -1,0 +1,43 @@
+<architectural-generics-fragment>
+  <pattern id="LatestEligibleIntent">
+    <purpose>Keep a derived read publication current only under its exact selected intent and independently admitted provider scope.</purpose>
+    <role name="Consumer" cardinality="1"/>
+    <role name="Intent" cardinality="1"/>
+    <role name="Acquisition" cardinality="1"/>
+    <role name="Presentation" cardinality="1"/>
+    <applicability>A consumer explicitly selects or derives an independently identifiable read intent under an acquired provider scope. Supersession or retirement can occur before delivery or after a result is installed. This pattern does not govern mutation commitment or receipt recovery.</applicability>
+    <obligation id="CurrentPublication" phases="admission invocation delivery">
+      <when>${Intent} is selected or a result is delivered to ${Presentation}.</when>
+      <ensures>Only the exact latest eligible ${Intent} under ${Acquisition} and ${Consumer} can establish the current projection. Independently validate the acquired scope, including after asynchronous work or reentrant admission.</ensures>
+    </obligation>
+    <obligation id="RetireCurrentStatus" phases="retirement delivery">
+      <when>${Intent} is superseded or ${Acquisition} or ${Consumer} retires.</when>
+      <ensures>Withdraw the affected pending delivery and current-result status from ${Presentation}. Historical display, if allowed, is explicitly noncurrent. A successor requires fresh admission; preserve independently eligible peers.</ensures>
+      <preserves role="Consumer" aspect="independently owned local state and eligible peer work" condition="Their own governing conditions have not retired."/>
+    </obligation>
+    <scenario-template id="SupersedeAndRetireResult" exercises="CurrentPublication RetireCurrentStatus" boundary="lifetime">
+      <given>Two independently eligible consumers, a selected read, a successfully displayed result and deliberately delayed old work.</given>
+      <when>Supersede the old intent, complete the new and then old work; separately retire the acquisition while the consumer survives and attempt delivery after replacement.</when>
+      <ensures>Only the latest eligible result is current. Retirement invalidates already displayed current status as well as pending delivery. Independent peers survive and replacement cannot resurrect the old acquisition.</ensures>
+    </scenario-template>
+  </pattern>
+  <specialisation id="GraphInspectionLatestIntent" pattern="LatestEligibleIntent" status="proposed">
+    <bind role="Consumer" concept="concept:Application" aspect="one independent inspecting instrument"/>
+    <bind role="Intent" concept="concept:ReadKnowledgeRecords" aspect="the exact selected qualified record and request generation"/>
+    <bind role="Acquisition" concept="concept:ServiceCapabilityAcquisition" aspect="the admitted Graph reader and applicable Cabinet activation"/>
+    <bind role="Presentation" concept="concept:OccurrencePresentation" aspect="current record inspection status and result"/>
+    <realises obligation="CurrentPublication" assertion="assertion:SemantexResourceGenerationCoherence"/>
+    <realises obligation="RetireCurrentStatus" assertion="assertion:SemantexResourceGenerationCoherence"/>
+    <witness template="SupersedeAndRetireResult" scenario="scenario:Semantex.ReaderRetiresAfterDelivery" extent="real current and pending Graph result invalidation; independent scopes and reactivation"/>
+    <refinement>Qualified identity includes the correct Cabinet and family. Observed mutation may supersede the current read; exact commit receipt remains a distinct concept.</refinement>
+  </specialisation>
+  <specialisation id="CabinetDirectoryLatestIntent" pattern="LatestEligibleIntent" status="proposed">
+    <bind role="Consumer" concept="concept:Application" aspect="one independent Cabinet directory instrument"/>
+    <bind role="Intent" concept="concept:ListCabinetDirectory" aspect="the selected Cabinet-relative directory under the captured activation"/>
+    <bind role="Acquisition" concept="concept:ServiceCapabilityAcquisition" aspect="one Document Gateway borrow narrowed to the prepared Cabinet"/>
+    <bind role="Presentation" concept="concept:Application" aspect="its read-only directory status and results"/>
+    <realises obligation="CurrentPublication" assertion="assertion:SemantexResourceGenerationCoherence"/>
+    <realises obligation="RetireCurrentStatus" assertion="assertion:SemantexResourceGenerationCoherence"/>
+    <witness template="SupersedeAndRetireResult" scenario="scenario:Semantex.CrossDomainAdapterReuse" extent="real Document Gateway listing, independently of Graph"/>
+  </specialisation>
+</architectural-generics-fragment>

@@ -1,0 +1,15 @@
+/* Isolated TSX type check. Glossary. [DOM](../../../ontology/glossary.md#term-dom)
+ * provides the types consumed by normal browser presentation components.
+ */
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "preserve",
+    "jsxImportSource": "solid-js",
+    "types": ["node"],
+    "lib": ["ES2024", "DOM", "DOM.Iterable"]
+  },
+  "include": ["*.ts", "*.tsx", "*.mts"]
+}

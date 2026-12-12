@@ -1,0 +1,76 @@
+{
+  "instrument": "ExactRecord",
+  "source": "ExactRecord.stx",
+  "status": "candidate",
+  "assertions": [
+    {
+      "id": "assertion:ConstructivePrimitiveAuthorityFidelity",
+      "line": 5,
+      "column": 3
+    }
+  ],
+  "roles": [],
+  "dependencies": [],
+  "candidateScenarios": [
+    "Semantex.CrossDomainAdapterReuse",
+    "Semantex.PrimitiveReuseAndRetirement",
+    "Semantex.ReaderRetiresAfterDelivery"
+  ],
+  "sites": [
+    {
+      "element": "InstrumentPanel",
+      "line": 12,
+      "column": 5,
+      "generatedLine": 23
+    },
+    {
+      "element": "InstrumentToolbar",
+      "line": 13,
+      "column": 7,
+      "generatedLine": 24
+    },
+    {
+      "element": "FilterInput",
+      "line": 14,
+      "column": 9,
+      "generatedLine": 25
+    },
+    {
+      "element": "StatusRegion",
+      "line": 16,
+      "column": 7,
+      "generatedLine": 27
+    }
+  ],
+  "declarations": [
+    {
+      "id": "recordId",
+      "kind": "state",
+      "line": 7,
+      "column": 5,
+      "generatedLine": 9
+    },
+    {
+      "id": "recordChanges",
+      "kind": "observe",
+      "line": 8,
+      "column": 5,
+      "adapter": "KnowledgeCommitObservation",
+      "anchor": "anchor:knowledge.reader-observe",
+      "scope": "InstrumentInstance",
+      "policy": "IndependentConsumerLifetime",
+      "generatedLine": 14
+    },
+    {
+      "id": "inspection",
+      "kind": "resource",
+      "line": 9,
+      "column": 5,
+      "adapter": "ExactKnowledgeInspection",
+      "anchor": "anchor:semantex.read-latest-exact-record",
+      "scope": "InstrumentInstance",
+      "policy": "LatestEligibleIntent",
+      "generatedLine": 15
+    }
+  ]
+}

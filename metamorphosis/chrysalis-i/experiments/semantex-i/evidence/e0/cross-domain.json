@@ -1,0 +1,39 @@
+[
+  {
+    "chrome": "158.0.8127.108",
+    "coldMountMilliseconds": {
+      "legacy": 439,
+      "semantex": 302
+    },
+    "mountedAlongsideLegacy": true,
+    "independentFilter": true,
+    "lateResponseAfterPeerClose": true,
+    "focusSurvivedReorder": true,
+    "offlineNavigation": true,
+    "sourceAndDirtyStatePreserved": true,
+    "foreignIdentityDistinct": true,
+    "inkResonanceAfterFinalLER": true,
+    "afterClose": {
+      "membership": 0,
+      "excerpts": 0,
+      "knowledge": 0,
+      "rowVisits": 953,
+      "orderComparisons": 1785,
+      "affectedPlacements": 285,
+      "copiedRowReferences": 0
+    },
+    "retiredDiagnostic": true,
+    "summaryUsedRealEdition": true,
+    "graphTicketRequests": {
+      "acquisitions": 5,
+      "releases": 4
+    }
+  },
+  {
+    "actualDocumentGatewayList": true,
+    "earlierResponseExcluded": true,
+    "nativePathRefusal": true,
+    "reopenedFresh": true,
+    "knowledgeRequests": 0
+  }
+]

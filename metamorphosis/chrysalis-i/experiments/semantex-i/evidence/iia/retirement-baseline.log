@@ -1,0 +1,26 @@
+(node:82589) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:82603) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+node:internal/modules/run_main:122
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'Context capability expired'
++ ]
+- []
+
+    at qualifyConstructiveReads (file:///Users/iianneill/Documents/GitHub/speedy-semantex-i/metamorphosis/chrysalis-i/experiments/semantex-i/browser.mjs:324:10)
+    at async file:///Users/iianneill/Documents/GitHub/speedy-semantex-i/metamorphosis/chrysalis-i/experiments/semantex-i/browser.mjs:132:5 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [ 'Context capability expired' ],
+  expected: [],
+  operator: 'deepStrictEqual'
+}
+
+Node.js v22.12.0

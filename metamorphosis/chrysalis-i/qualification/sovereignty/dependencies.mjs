@@ -12,7 +12,8 @@ import ts from 'typescript';
 
 const executable = /\.(?:[mc]?[jt]s|tsx|jsx)$/;
 const excludedDirectories = new Set(['node_modules', 'dist', '.git', 'coverage']);
-const rootModule = 'mutable/app.mjs';
+const compositionRoots = new Set(['mutable/app.mjs', 'experiments/semantex-i/lab-app.mjs']);
+const experiment = /^experiments\/semantex-i\//;
 const knownApplications =
   /(?:flint|scry|cardex|minimap)|(?:^|[^a-z])ler(?:$|[^a-z])|(?:mount|launch|close|open)LER\b/i;
 const privateEditorTerms = new Set([
@@ -95,7 +96,7 @@ function inspectModule(file, source) {
     if (!authoredTabRow && text && (knownApplications.test(text) || privateEditorTerms.has(text))) {
       const line = ast.getLineAndCharacterOfPosition(node.getStart(ast)).line + 1;
       privateTerms.push({ text, line });
-      if (file === rootModule) {
+      if (compositionRoots.has(file)) {
         for (let parent = node.parent; parent; parent = parent.parent) {
           const condition = ts.isConditionalExpression(parent)
             ? parent.condition
@@ -160,15 +161,18 @@ export function auditDesktopDependencies(modules, manifest) {
     // here still makes their operational logic part of the shell.
     for (const { text, line } of conditionalDispatch)
       issues.add(file + ':' + line + ' dispatches by concrete Application: ' + text);
-    if (file === rootModule)
+    if (compositionRoots.has(file))
       for (const { text, line } of privateTerms) {
         if (privateEditorTerms.has(text))
           issues.add(file + ':' + line + ' implements Application state in composition: ' + text);
       }
-    if (consumerFixture.test(file) || file === rootModule) continue;
+    if (consumerFixture.test(file)) continue;
     for (const { literal, line } of edges) {
       if (!literal) continue;
       const target = resolvePackageEdge(file, literal, manifest, modules);
+      if (target && experiment.test(target) && !experiment.test(file))
+        issues.add(file + ':' + line + ' imports isolated experiment ' + target);
+      if (compositionRoots.has(file)) continue;
       if (bundledModules.test(file)) {
         // A bundled provider may reuse visual helpers and implement its own internals.
         // Architectural services must be imported through the SDK available to outsiders.
@@ -210,9 +214,10 @@ export function auditDesktopDependencies(modules, manifest) {
       if (!target) continue;
       if (
         target.startsWith('../') ||
-        target === rootModule ||
+        compositionRoots.has(target) ||
         bundledModules.test(target) ||
-        consumerFixture.test(target)
+        consumerFixture.test(target) ||
+        experiment.test(target)
       ) {
         issues.add(location.concat(target).join(' → ') + ' crosses the host boundary');
         continue;

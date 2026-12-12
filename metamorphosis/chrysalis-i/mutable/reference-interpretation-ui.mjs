@@ -24,7 +24,7 @@ function describeEvidence(row) {
  * borrow. The refresh path reads a single saved file on explicit inspection,
  * and no editor event performs filesystem or Knowledge I/O through this port. */
 export function mountReferenceInterpretations(panel, view, knowledge, signal, options) {
-  const { chooseCandidate, declaredActor, changed } = options;
+  const { chooseCandidate, declaredActor, changed, retainUncertainAttempt = false } = options;
   const available = options.knowledgeLifetime ? AbortSignal.any([signal, options.knowledgeLifetime]) : signal;
   const status = el('small', 'mention-diagnostic');
   status.hidden = true;
@@ -116,11 +116,17 @@ export function mountReferenceInterpretations(panel, view, knowledge, signal, op
         confirm.disabled = !actor;
       },
     }));
-    const cancel = action('Dismiss interpretation', () => retireProposal());
+    const cancel = action('Dismiss interpretation', () => {
+      if (state.busy) return;
+      if (state.attempt && retainUncertainAttempt &&
+          !globalThis.confirm('Stop recovering this operation? It may already be recorded in Cabinet Knowledge.')) return;
+      retireProposal();
+    });
     const confirm = action('Confirm interpretation', async () => {
       scope.throwIfAborted();
       if (state.busy || !state.candidate || !actor) return;
-      if (!state.attempt) {
+      const recovering = !!state.attempt;
+      if (!recovering) {
         const now = view.historicalProperty?.(handle);
         if (!now?.saved || now.revision !== current.revision || getProperty(handle)?.source?.property !== original.property)
           throw Error('Source reference changed. Dismiss and inspect the saved Property again.');
@@ -141,9 +147,13 @@ export function mountReferenceInterpretations(panel, view, knowledge, signal, op
       } catch (error) {
         if (scope.aborted) return;
         message.textContent = error.message;
-        if (error.code !== 'uncertain') {
+        if (error.code !== 'uncertain' && !(retainUncertainAttempt && recovering)) {
           state.attempt = undefined;
           cancel.disabled = choose.disabled = false;
+        }
+        if (retainUncertainAttempt && state.attempt) {
+          cancel.textContent = 'Abandon interpretation recovery';
+          cancel.disabled = false;
         }
         confirm.textContent = state.attempt ? 'Retry the same interpretation' : 'Confirm interpretation';
         confirm.disabled = false;
@@ -190,7 +200,12 @@ export function mountReferenceInterpretations(panel, view, knowledge, signal, op
 
   available.addEventListener('abort', () => {
     bySelector.clear();
+    const unresolved = active?.attempt;
     retireProposal();
+    if (unresolved && retainUncertainAttempt && !signal.aborted) {
+      announcement.textContent = 'Knowledge access ended before the outcome could be verified. Reopen the saved source and inspect its recorded interpretations.';
+      announcement.hidden = false;
+    }
   }, { once: true });
   return { addPropertyEvidence };
 }

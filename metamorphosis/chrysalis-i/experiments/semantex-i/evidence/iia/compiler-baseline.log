@@ -1,0 +1,21 @@
+.E
+======================================================================
+ERROR: test_reuse_and_source_trace (__main__.PrimitiveDeclarations.test_reuse_and_source_trace)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/iianneill/Documents/GitHub/speedy-semantex-i/metamorphosis/chrysalis-i/experiments/semantex-i/primitives.test.py", line 16, in test_reuse_and_source_trace
+    tsx, trace = compile_instrument(name, source)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iianneill/Documents/GitHub/speedy-semantex-i/metamorphosis/chrysalis-i/experiments/semantex-i/compiler.py", line 338, in compile_instrument
+    return InstrumentCompiler(filename, catalogue).compile(read_markup(filename, source))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iianneill/Documents/GitHub/speedy-semantex-i/metamorphosis/chrysalis-i/experiments/semantex-i/compiler.py", line 271, in compile
+    self.fail(root, 'Invalid instrument identity, controller or lifetime')
+  File "/Users/iianneill/Documents/GitHub/speedy-semantex-i/metamorphosis/chrysalis-i/experiments/semantex-i/compiler.py", line 134, in fail
+    raise CompileError(f'{self.filename}:{node.line}:{node.column}: {message}')
+compiler.CompileError: LERIIA.stx:6:1: Invalid instrument identity, controller or lifetime
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.012s
+
+FAILED (errors=1)

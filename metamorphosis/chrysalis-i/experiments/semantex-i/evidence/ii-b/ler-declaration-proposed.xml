@@ -1,0 +1,16 @@
+<stx:declarations xmlns:stx="urn:mutable:semantex:1">
+  <stx:state name="filter" type="string" initial="" owner="InstrumentInstance"/>
+  <stx:state name="sort" type="string" initial="Frequency" owner="InstrumentInstance"/>
+  <stx:observe name="membership"
+    source="ports.mentionProjection" adapter="EditionMembershipObservation"
+    onDelta="controller.applyMembershipUpdate" scope="InstrumentInstance"
+    policy="IndependentConsumerLifetime"/>
+  <stx:observe name="recordChanges"
+    source="ports.knowledgeReader" adapter="KnowledgeCommitObservation"
+    onDelta="controller.applyKnowledgeNotice" scope="InstrumentInstance"
+    policy="IndependentConsumerLifetime"/>
+  <stx:resource name="inspection"
+    reader="ports.knowledgeReader" adapter="ExactKnowledgeInspection"
+    intent="controller.inspectionIntent" scope="InstrumentInstance"
+    policy="LatestEligibleIntent"/>
+</stx:declarations>

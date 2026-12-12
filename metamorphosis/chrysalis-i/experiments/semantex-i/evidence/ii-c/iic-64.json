@@ -1,0 +1,196 @@
+{
+  "chrome": "158.0.8127.108",
+  "linkAfterFocusTransfer": true,
+  "membership": {
+    "qualified": true,
+    "additional": 64,
+    "initialReferenceBatches": [
+      1,
+      100,
+      18
+    ],
+    "controllerWork": {
+      "rowVisits": 0,
+      "orderComparisons": 0,
+      "affectedPlacements": 0,
+      "copiedRowReferences": 0,
+      "directed": {
+        "bulkRows": 0,
+        "localRows": 12,
+        "comparisons": 268,
+        "indexVisits": 259,
+        "indexRotations": 8,
+        "indexAllocations": 12,
+        "mounts": 0,
+        "disposals": 0,
+        "inserts": 0,
+        "moves": 12,
+        "removals": 0
+      },
+      "membershipScopeChange": 0,
+      "knowledgeScopeChange": 0
+    },
+    "buckets": 117,
+    "recreated": 0,
+    "batches": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "identities": [
+      "671ee7e7-ae1b-4a5a-9591-b40203d5108f"
+    ],
+    "rowInsertions": 12,
+    "rowRemovals": 12,
+    "unrelatedRowMoves": 0,
+    "unrelatedContentChanges": 0
+  },
+  "brush": {
+    "refined": "me ",
+    "independentUndoAndRedo": 3,
+    "imeDelegated": true,
+    "repeatedKeySuppressed": true
+  },
+  "typingWithBrush": {
+    "additional": 64,
+    "edits": 12,
+    "fileRequests": 0,
+    "rowChanges": 0,
+    "controllerRowVisits": 0,
+    "controllerComparisons": 0,
+    "directed": {
+      "bulkRows": 0,
+      "localRows": 0,
+      "comparisons": 0,
+      "indexVisits": 0,
+      "indexRotations": 0,
+      "indexAllocations": 0,
+      "mounts": 0,
+      "disposals": 0,
+      "inserts": 0,
+      "moves": 0,
+      "removals": 0
+    },
+    "retainedRows": 118,
+    "totalRows": 118
+  },
+  "changedSelectionRefused": true,
+  "cancelDuringValidationAndOrdinaryEnter": true,
+  "qualifiedCardex": "671ee7e7-ae1b-4a5a-9591-b40203d5108f",
+  "scrySelectedCurrentTerm": true,
+  "savedQualifiedReferences": 6,
+  "nativeFarMoves": {
+    "explicitNameSort": {
+      "bulkRows": 236,
+      "localRows": 0,
+      "comparisons": 3019,
+      "indexVisits": 2524,
+      "indexRotations": 184,
+      "indexAllocations": 118,
+      "mounts": 0,
+      "disposals": 0,
+      "inserts": 0,
+      "moves": 24,
+      "removals": 0
+    },
+    "moves": [
+      {
+        "from": 53,
+        "to": 117,
+        "count": 118,
+        "completeOrder": true,
+        "retained": true,
+        "affectedOnly": true,
+        "unrelatedContent": 0,
+        "adds": 1,
+        "removals": 1,
+        "elapsedThroughTwoFramesMs": 122.3999999910593,
+        "index": {
+          "bulkRows": 0,
+          "localRows": 1,
+          "comparisons": 24,
+          "indexVisits": 24,
+          "indexRotations": 1,
+          "indexAllocations": 1,
+          "mounts": 0,
+          "disposals": 0,
+          "inserts": 0,
+          "moves": 1,
+          "removals": 0
+        },
+        "copied": 0,
+        "qualifiedReads": [
+          "671ee7e7-ae1b-4a5a-9591-b40203d5108f"
+        ],
+        "rendererMetrics": {
+          "before": {
+            "Nodes": 4868,
+            "LayoutCount": 2,
+            "RecalcStyleCount": 6,
+            "LayoutDuration": 0.000147,
+            "RecalcStyleDuration": 0.000854,
+            "JSHeapUsedSize": 22373712
+          },
+          "after": {
+            "Nodes": 4912,
+            "LayoutCount": 5,
+            "RecalcStyleCount": 23,
+            "LayoutDuration": 0.005464,
+            "RecalcStyleDuration": 0.005023,
+            "JSHeapUsedSize": 23653376
+          }
+        }
+      },
+      {
+        "from": 117,
+        "to": 53,
+        "count": 118,
+        "completeOrder": true,
+        "retained": true,
+        "affectedOnly": true,
+        "unrelatedContent": 0,
+        "adds": 1,
+        "removals": 1,
+        "elapsedThroughTwoFramesMs": 103.29999999701977,
+        "index": {
+          "bulkRows": 0,
+          "localRows": 1,
+          "comparisons": 25,
+          "indexVisits": 24,
+          "indexRotations": 2,
+          "indexAllocations": 1,
+          "mounts": 0,
+          "disposals": 0,
+          "inserts": 0,
+          "moves": 1,
+          "removals": 0
+        },
+        "copied": 0,
+        "qualifiedReads": [
+          "671ee7e7-ae1b-4a5a-9591-b40203d5108f"
+        ],
+        "rendererMetrics": {
+          "before": {
+            "Nodes": 4914,
+            "LayoutCount": 6,
+            "RecalcStyleCount": 28,
+            "LayoutDuration": 0.005566,
+            "RecalcStyleDuration": 0.005638,
+            "JSHeapUsedSize": 24196028
+          },
+          "after": {
+            "Nodes": 4958,
+            "LayoutCount": 9,
+            "RecalcStyleCount": 39,
+            "LayoutDuration": 0.010966,
+            "RecalcStyleDuration": 0.006249,
+            "JSHeapUsedSize": 25437360
+          }
+        }
+      }
+    ]
+  },
+  "retiredOccurrence": true,
+  "coldReopen": true
+}
