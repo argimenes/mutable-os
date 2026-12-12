@@ -33,7 +33,7 @@ function requireKnowledge(context, role, source) {
  * An independent entry may supply additional registrations at composition;
  * their task, review and native roles still pass the individual authorities.
  * @param {readonly import('./providers/agent-proposal-schemas.mts').AgentProposalExtension[]} additionalAgents
- * @param {import('./providers/research-agent.mts').ResearchPresenter} [researchPresenter] Registered view for the same review authority.
+ * @param {import('./research-presentation-contract.mts').ResearchPresenter} [researchPresenter] Registered view for the same review authority.
  */
 export async function startBundledDesktop(additionalAgents = [], researchPresenter) {
   const transport = await connectDesktop();

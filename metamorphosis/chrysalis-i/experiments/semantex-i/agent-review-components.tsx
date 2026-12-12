@@ -4,7 +4,7 @@
  * is the detached result described by the currently registered review.
  */
 import { Show, type Accessor } from 'solid-js';
-import type { ReviewAction } from '../../mutable/providers/research-review-controller.mts';
+import type { ReviewAction } from '../../mutable/research-presentation-contract.mts';
 
 /** Offer explicit initiation and cancellation for the currently selected provider. */
 export function InvestigationControls(props: {

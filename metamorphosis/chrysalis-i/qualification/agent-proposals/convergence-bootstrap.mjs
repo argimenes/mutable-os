@@ -4,7 +4,7 @@
  */
 import { startBundledDesktop } from '../../mutable/app.mjs';
 import { report } from '../../mutable/ui.mjs';
-import { createNativeEmphasisWitnesses } from '../../qualification/agent-proposals/emphasis-extensions.mts';
-import { presentSemantexAgentReview } from './agent-review-view';
+import { createNativeEmphasisWitnesses } from './emphasis-extensions.mts';
+import { presentSemantexAgentReview } from '../../experiments/semantex-i/agent-review-view';
 
 startBundledDesktop(createNativeEmphasisWitnesses(), presentSemantexAgentReview).catch(report);

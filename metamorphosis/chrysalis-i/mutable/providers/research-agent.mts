@@ -8,10 +8,8 @@ import { action, el } from '../ui.mjs';
 import type { AgentExecution } from '../agents-gateway.mts';
 import { instrumentPanel } from './instruments.mts';
 import type { AgentProposalExtension } from './agent-proposal-schemas.mts';
-import { createResearchReviewController, type ResearchView, type ReviewerParticipation } from './research-review-controller.mts';
-
-/** Mount one trusted view over detached state, returning its presentation cleanup. */
-export type ResearchPresenter = (mount: HTMLElement, view: ResearchView) => () => void;
+import { createResearchReviewController, type ReviewerParticipation } from './research-review-controller.mts';
+import type { ResearchPresenter, ResearchView } from '../research-presentation-contract.mts';
 
 /** Present the legacy picker and approval actions with the original launch
  * and selection gestures. The shared controller supplies all native effects. */

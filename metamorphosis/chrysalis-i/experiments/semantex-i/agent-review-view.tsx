@@ -4,8 +4,7 @@
  */
 import { createSignal, onCleanup, type Accessor } from 'solid-js';
 import { render } from 'solid-js/web';
-import type { ReviewAction, ResearchView, ResearchViewState } from '../../mutable/providers/research-review-controller.mts';
-import type { ResearchPresenter } from '../../mutable/providers/research-agent.mts';
+import type { ResearchPresenter, ReviewAction, ResearchView, ResearchViewState } from '../../mutable/research-presentation-contract.mts';
 import { AgentReview, createAgentReviewState } from './AgentReview.generated';
 
 export interface AgentReviewController {

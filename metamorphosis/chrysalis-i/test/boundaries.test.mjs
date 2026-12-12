@@ -116,9 +116,11 @@ test('Semantex composition and consumers use explicit isolated experiment depend
       Object.hasOwn(manifest.exports, '.' + edge.slice(manifest.name.length)));
     const local = edge.startsWith('.') &&
       [target, target + '.ts', target + '.tsx', target + '.mts'].some(candidate => files.includes(candidate));
+    const detachedReviewType = target === 'mutable/research-presentation-contract.mts' &&
+      ts.isImportDeclaration(specifier.parent) && specifier.parent.importClause?.isTypeOnly;
     assert(
       edge === 'solid-js' || edge === 'solid-js/web' || packageExport || local ||
-      sharedMutable.has(target) || (file.endsWith('/lab-app.mjs') && setup.has(target)),
+      sharedMutable.has(target) || detachedReviewType || (file.endsWith('/lab-app.mjs') && setup.has(target)),
       file + ' → ' + edge,
     );
   });

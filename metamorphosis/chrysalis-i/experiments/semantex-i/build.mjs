@@ -21,7 +21,8 @@ const output = path.dirname(file);
 await mkdir(output, { recursive: true });
 const bundle = await build({
   absWorkingDir: root,
-  entryPoints: [path.join(experiment, target ? 'convergence-app.mjs' : 'lab-app.mjs')],
+  entryPoints: [target ? path.join(root, 'qualification/agent-proposals/convergence-bootstrap.mjs')
+    : path.join(experiment, 'lab-app.mjs')],
   bundle: true, platform: 'browser', format: 'esm', conditions: ['browser'],
   outfile: file,
   metafile: true,
