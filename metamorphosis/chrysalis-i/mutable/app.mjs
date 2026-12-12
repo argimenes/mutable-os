@@ -58,6 +58,13 @@ async function startBundledDesktop() {
           label: 'italic emphasis',
           installed: 'Italic emphasis added.',
         }),
+        createEmphasisAgent({
+          provider: { id: 'mutable/structural-emphasis@1', name: 'Structural emphasis assistant' },
+          schema: 'mutable/bold-proposal@1',
+          type: foundationTypes.bold,
+          label: 'bold emphasis',
+          installed: 'Bold emphasis added.',
+        }),
       ];
       const approvedCaptureEffects = Object.freeze(agentExtensions.flatMap(entry => entry.effect ? [entry.effect] : []));
       return [
