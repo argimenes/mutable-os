@@ -30,6 +30,12 @@
   <file path="chrysalis-i/desktop/service-boot.mts" realisationBlob="d26058900e37b07c1b6a7e9eb23511aa5589379e" executableSourceSha256="ad9766685ba73186c8a6b16d2ce303f75b282ced1d9e98fbee8b517c389e84c0">
     <locator ref="anchor:service.cancel-boot-coordinator-wait" annotationLine="53" followingLine="54" />
   </file>
+  <file path="chrysalis-i/experiments/semantex-i/definitions.mts" realisationBlob="69f3b09caf6dfa425ae331d6ca3f9be0f0949125" executableSourceSha256="496e98311a895178c421bb49ad8421d3ecd9387c14e2ebe244b94e255c8ec2eb">
+    <locator ref="anchor:semantex.admit-ler-application" annotationLine="48" followingLine="49" />
+  </file>
+  <file path="chrysalis-i/experiments/semantex-i/ler-controller.ts" realisationBlob="58387a2f0374fac1e127de3237b87259856e9880" executableSourceSha256="f0564f76935fe79f708ef2f445fccc1045f1bce39ba0f68c0512a82780517c43">
+    <locator ref="anchor:semantex.consume-ler-membership" annotationLine="362" followingLine="363" />
+  </file>
   <file path="chrysalis-i/extensions/edition-context.mts" baselineBlob="51cf391ac45f4d24aa2ffa18a5c3c18215ef91d9" realisationBlob="24132dceb5bbac5b19871c2032d22cc067c9641d" executableSourceSha256="59ac3a72d51f824455a570b275932c54b096c2144c79682326a67e57f2e03e90">
     <locator ref="anchor:edition.author-qualified-entity" annotationLine="316" followingLine="317" />
     <locator ref="anchor:edition.summary-semantic-referents" annotationLine="451" followingLine="452" />

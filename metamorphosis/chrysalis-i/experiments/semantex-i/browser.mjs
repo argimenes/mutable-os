@@ -1,0 +1,192 @@
+/** Observe the real opt-in laboratory, real edition and Cabinet providers.
+ * The screenshot and counters describe this exact disposable Cabinet.
+ *
+ * Glossary. [Occurrence](../../../ontology/glossary.md#term-occurrence) — an
+ * independently mounted view. [Cabinet](../../../ontology/glossary.md#concept-cabinet)
+ * defines durable semantic identity for Knowledge returned to that view.
+ */
+import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
+import { createRequire } from 'node:module';
+import { once } from 'node:events';
+import { spawn } from 'node:child_process';
+import { createInterface } from 'node:readline';
+import * as fs from 'node:fs/promises';
+import path from 'node:path';
+import os from 'node:os';
+import { fileURLToPath } from 'node:url';
+import { openFoundation } from '../../../../src/knowledge-sqlite/foundation.mjs';
+import { openCabinetKnowledge } from '../../host/cabinet-knowledge.mjs';
+
+const pkg = fileURLToPath(new URL('../../', import.meta.url));
+const { chromium } = createRequire(path.join(pkg, '../../atlas-viewer/package.json'))('playwright-core');
+const root = await fs.mkdtemp(path.join(os.tmpdir(), 'mutable-semantex-browser-'));
+const output = path.resolve(process.argv[2] ?? root);
+await fs.mkdir(output, { recursive: true });
+const cabinet = path.join(root, 'cabinet');
+const filename = 'Michelangelo.ink';
+const source = path.join(cabinet, filename);
+const title = 'LER · Semantex';
+const florence = '671ee7e7-ae1b-4a5a-9591-b40203d5108f';
+let server;
+let browser;
+
+function panel(page, title) {
+  return page.locator('.pane').filter({ has: page.locator('.titlebar strong', { hasText: new RegExp('^' + title + '$') }) });
+}
+function launch(page, title) {
+  return page.locator('#launcher').getByRole('button', { name: title, exact: true }).click();
+}
+function measureOpen(page, title, ready) {
+  const began = performance.now();
+  return launch(page, title).then(() => ready.waitFor()).then(() => Math.round(performance.now() - began));
+}
+const errors = [];
+const requests = [];
+let holdReferences;
+let addOfflineFailure = false;
+
+try {
+  await fs.mkdir(path.join(cabinet, '.mutable'), { recursive: true });
+  const store = openCabinetKnowledge(cabinet);
+  const record = store.write({ id: florence, operationId: randomUUID(), expected: null, fields: { name: 'Florence', description: 'City in Tuscany' } }).record;
+  const retired = store.write({
+    id: randomUUID(), operationId: randomUUID(), expected: null, fields: { name: 'Retired witness' },
+  }).record;
+  store.deliverAudit();
+  store.close();
+  const maintenance = openFoundation({ vault: cabinet });
+  try {
+    maintenance.cardex({ op: 'delete', id: retired.id, confirmation: retired.id,
+      expected: retired.revision, operationId: randomUUID() });
+    maintenance.deliverAudit();
+  } finally { maintenance.close(); }
+  const specimen = await fs.readFile(new URL('../../../verification/emergence-ib/specimens/michelangelo-primary/native.ink', import.meta.url));
+  const image = JSON.parse(specimen);
+  const example = image.standoff.find(property => property.value === florence);
+  assert.ok(example);
+  const foreign = { ...record.target, cabinet: randomUUID() };
+  const oldSource = randomUUID();
+  const otherProperties = [foreign, oldSource, retired.target].map(value => ({
+    ...example, id: randomUUID(), value,
+    segments: example.segments.map(segment => ({ ...segment, id: randomUUID() })),
+  }));
+  image.standoff.push(...otherProperties);
+  const bytes = JSON.stringify(image);
+  await fs.writeFile(source, bytes);
+
+  server = spawn(process.execPath, ['--experimental-strip-types', path.join(pkg, 'mutable/server.mjs'), '--cabinet', cabinet], {
+    env: { ...process.env, MUTABLE_PORT: '0', MUTABLE_SETTINGS_DIR: path.join(root, 'settings') },
+    stdio: ['ignore', 'pipe', 'inherit'],
+  });
+  const lines = createInterface({ input: server.stdout });
+  const [line] = await once(lines, 'line');
+  lines.close();
+  browser = await chromium.launch({ channel: 'chrome' });
+  const page = await browser.newPage({ viewport: { width: 1550, height: 930 } });
+  page.setDefaultTimeout(12000);
+  page.on('pageerror', error => errors.push(error.message));
+  await page.route('**/file', async route => {
+    const request = route.request().postDataJSON();
+    requests.push(request);
+    if (addOfflineFailure && ['knowledge-acquire', 'knowledge-status'].includes(request.op))
+      return route.fulfill({ status: 400, json: { error: 'Knowledge unavailable in the witness' } });
+    if (holdReferences && request.op === 'knowledge-references') {
+      const gate = holdReferences;
+      holdReferences = undefined;
+      const response = await route.fetch();
+      gate.arrived.resolve();
+      await gate.deliver.promise;
+      await route.fulfill({ response }).catch(() => {});
+      return;
+    }
+    await route.continue();
+  });
+  // The production host serves the HTML asset at exactly "/". Attach the
+  // laboratory layout after document creation, before its entry module runs.
+  await page.addInitScript(() => history.replaceState(null, '', '/?compare=1' + location.hash));
+  await page.goto(line.match(/http:\/\/\S+/)[0]);
+  const flint = panel(page, 'Flint');
+  await flint.locator('.tree button').filter({ hasText: filename }).click();
+  const flow = flint.locator('.folio:visible .flow[contenteditable]').filter({ hasText: 'You ask me in your letter' }).first();
+  await flow.waitFor();
+  const legacy = panel(page, 'LER');
+  const experimental = panel(page, title);
+  const florenceHeading = pane => pane.getByRole('button', { name: /^Florence · [0-9]+$/ });
+  const legacyMs = await measureOpen(page, 'LER', florenceHeading(legacy));
+  const experimentalMs = await measureOpen(page, title, florenceHeading(experimental));
+  await experimental.getByText('Reference belongs to another Cabinet', { exact: true }).waitFor();
+  await experimental.getByText('Retired Entity', { exact: true }).waitFor();
+  await legacy.getByLabel('Filter entities').fill('Florence');
+  await experimental.getByLabel('Filter entities').fill('Florence');
+  await florenceHeading(experimental).click();
+  await experimental.locator('.mention').first().waitFor();
+  await experimental.getByText(/City in Tuscany/).waitFor();
+  await fs.writeFile(path.join(output, 'side-by-side-meta.json'), JSON.stringify({ viewport: [1550, 930], Chrome: browser.version() }) + '\n');
+  await page.screenshot({ path: path.join(output, 'side-by-side.png') });
+  await experimental.locator('.mention').first().click();
+  assert.equal(await page.evaluate(() => document.activeElement.closest('.pane').querySelector('.titlebar strong').textContent), 'Flint');
+  await experimental.getByLabel('Filter entities').fill('');
+  const byName = experimental.getByLabel('Sort entities');
+  await florenceHeading(experimental).focus();
+  await byName.evaluate(node => {
+    node.value = 'Name';
+    node.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+  assert.equal(await florenceHeading(experimental).evaluate(node => document.activeElement === node), true);
+
+  await launch(page, 'Mention Summary · Semantex');
+  const summary = panel(page, 'Mention Summary · Semantex');
+  await summary.getByText(/reference groups · .* mentions/).waitFor();
+  await summary.getByRole('button', { name: 'Close Mention Summary · Semantex' }).click();
+
+  const barrier = { arrived: Promise.withResolvers(), deliver: Promise.withResolvers() };
+  holdReferences = barrier;
+  await launch(page, title);
+  await barrier.arrived.promise;
+  assert.equal(await experimental.count(), 2);
+  const first = experimental.first(), second = experimental.last();
+  await second.getByLabel('Filter entities').fill('anything absent');
+  assert.equal(await second.locator('.mention-group').count(), 0);
+  await florenceHeading(first).waitFor();
+  await second.getByRole('button', { name: 'Close ' + title }).click();
+  barrier.deliver.resolve();
+  await second.waitFor({ state: 'visible' }); // the remaining occurrence is now both first and last
+  assert.equal(await experimental.count(), 1);
+  await florenceHeading(experimental).waitFor();
+  assert.equal(await experimental.getByLabel('Filter entities').inputValue(), '');
+  await florenceHeading(legacy).waitFor();
+
+  await experimental.getByRole('button', { name: 'Close ' + title }).click();
+  await legacy.getByRole('button', { name: 'Close LER' }).click();
+  addOfflineFailure = true;
+  await launch(page, title);
+  await experimental.getByText(/Cabinet Knowledge unavailable|Knowledge unavailable in the witness/).first().waitFor();
+  const offlineHeading = experimental.getByRole('button', { name: new RegExp('^' + florence + ' ·') });
+  assert.equal(await offlineHeading.count(), 2);
+  const scalarCount = example.value === florence ? image.standoff.filter(row => row.value === florence)
+    .reduce((total, row) => total + row.segments.length, 0) : 0;
+  await experimental.getByRole('button', { name: florence + ' · ' + scalarCount, exact: true }).click();
+  await experimental.locator('.mention').first().click();
+  assert.equal(await experimental.getByText('Unresolved reference', { exact: true }).count(), 0);
+  assert.equal(await flint.locator('.tabbar .current').filter({ hasText: '•' }).count(), 0);
+  assert.equal(await fs.readFile(source, 'utf8'), bytes);
+  assert.deepEqual(errors, []);
+  const acquisitions = requests.filter(row => row.op === 'knowledge-acquire').length;
+  const releases = requests.filter(row => row.op === 'knowledge-release').length;
+  console.log(JSON.stringify({
+    chrome: browser.version(), coldMountMilliseconds: { legacy: legacyMs, semantex: experimentalMs },
+    mountedAlongsideLegacy: true, independentFilter: true, lateResponseAfterPeerClose: true,
+    focusSurvivedReorder: true, offlineNavigation: true, sourceAndDirtyStatePreserved: true,
+    foreignIdentityDistinct: true, retiredDiagnostic: true, summaryUsedRealEdition: true, graphTicketRequests: { acquisitions, releases },
+  }, null, 2));
+  await page.close();
+} finally {
+  await browser?.close();
+  if (server?.exitCode === null && server.signalCode === null) {
+    const exited = once(server, 'exit');
+    server.kill();
+    await exited;
+  }
+  await fs.rm(root, { recursive: true, force: true });
+}

@@ -1,0 +1,226 @@
+{
+  "__glossary": {
+    "occurrence": "../../../ontology/glossary.md#term-occurrence",
+    "capability": "../../../ontology/glossary.md#term-capability"
+  },
+  "roots": [
+    "InstrumentPanel"
+  ],
+  "components": {
+    "InstrumentPanel": {
+      "module": "./components",
+      "props": {
+        "title": "string",
+        "status": "accessor:string"
+      },
+      "children": [
+        "InstrumentToolbar",
+        "StatusRegion",
+        "BrushStatus",
+        "EntityGroupList"
+      ]
+    },
+    "InstrumentToolbar": {
+      "module": "./components",
+      "props": {},
+      "children": [
+        "FilterInput",
+        "SortPicker",
+        "ToggleControl"
+      ]
+    },
+    "FilterInput": {
+      "module": "./components",
+      "props": {
+        "label": "string",
+        "value": "accessor:string",
+        "onInput": "callback:string"
+      },
+      "children": []
+    },
+    "SortPicker": {
+      "module": "./components",
+      "props": {
+        "label": "string",
+        "value": "accessor:string",
+        "options": "choices",
+        "onSelect": "callback:string"
+      },
+      "children": []
+    },
+    "ToggleControl": {
+      "module": "./components",
+      "props": {
+        "label": "string",
+        "checked": "accessor:boolean",
+        "onChange": "callback:boolean"
+      },
+      "children": []
+    },
+    "StatusRegion": {
+      "module": "./components",
+      "props": {
+        "status": "accessor:string"
+      },
+      "children": []
+    },
+    "BrushStatus": {
+      "module": "./components",
+      "props": {
+        "status": "accessor:string",
+        "onCancel": "callback:void"
+      },
+      "children": []
+    },
+    "EntityGroupList": {
+      "module": "./components",
+      "props": {},
+      "children": [
+        "EntityGroup"
+      ]
+    },
+    "EntityGroup": {
+      "module": "./components",
+      "props": {
+        "identity": "string",
+        "expanded": "accessor:boolean",
+        "onHighlight": "callback:void",
+        "onClearHighlight": "callback:void"
+      },
+      "children": [
+        "EntityGroupHeading",
+        "ReferenceDiagnostic",
+        "EntityRowCommands",
+        "EntityDetail",
+        "MentionExcerptList",
+        "ReferenceInterpretations"
+      ]
+    },
+    "EntityGroupHeading": {
+      "module": "./components",
+      "props": {
+        "name": "accessor:string",
+        "count": "accessor:number",
+        "expanded": "accessor:boolean",
+        "onToggle": "callback:void"
+      },
+      "children": []
+    },
+    "ReferenceDiagnostic": {
+      "module": "./components",
+      "props": {
+        "status": "accessor:string"
+      },
+      "children": []
+    },
+    "EntityRowCommands": {
+      "module": "./components",
+      "props": {
+        "commands": "accessor:commands"
+      },
+      "children": []
+    },
+    "EntityDetail": {
+      "module": "./components",
+      "props": {
+        "detail": "accessor:string"
+      },
+      "children": []
+    },
+    "MentionExcerptList": {
+      "module": "./components",
+      "props": {
+        "excerpts": "accessor:excerpts",
+        "onNavigate": "callback:number"
+      },
+      "children": []
+    },
+    "ReferenceInterpretations": {
+      "module": "./components",
+      "props": {
+        "evidence": "accessor:string",
+        "commands": "mount-slot"
+      },
+      "children": []
+    }
+  },
+  "controllers": {
+    "LERController": {
+      "module": "./ler-controller",
+      "bindings": {
+        "panelStatus": "accessor:string",
+        "filter": "accessor:string",
+        "setFilter": "callback:string",
+        "sort": "accessor:string",
+        "sortOptions": "choices",
+        "setSort": "callback:string",
+        "resonance": "accessor:boolean",
+        "setResonance": "callback:boolean",
+        "knowledgeStatus": "accessor:string",
+        "brushStatus": "accessor:string",
+        "cancelBrush": "callback:void",
+        "visibleRows": "accessor:EntityRow"
+      },
+      "roles": {
+        "membership.projection": {
+          "concept": "concept:DocumentMentionProjection",
+          "aspect": "one demand-scoped incremental membership projection",
+          "anchor": "anchor:edition.admit-mention-observer"
+        },
+        "instrument.application": {
+          "concept": "concept:Application",
+          "aspect": "an eligible Application demanding membership",
+          "anchor": "anchor:semantex.admit-ler-application"
+        },
+        "instrument.occurrence": {
+          "concept": "concept:OccurrencePresentation",
+          "aspect": "an eligible presentation consumer of membership",
+          "anchor": "anchor:semantex.consume-ler-membership"
+        },
+        "membership.demand": {
+          "concept": "concept:DocumentMentionProjection",
+          "aspect": "one consumer's independent demand and observation lifetime",
+          "anchor": "anchor:semantex.consume-ler-membership"
+        }
+      },
+      "requiredUses": [
+        "MentionProjectionIndependentDemand"
+      ],
+      "requiredDependencies": [
+        "KnowledgeConjunctiveEligibility",
+        "KnowledgeActivationAuthority"
+      ]
+    },
+    "MentionSummaryController": {
+      "module": "./summary",
+      "bindings": {
+        "status": "accessor:string",
+        "totals": "accessor:string"
+      },
+      "roles": {},
+      "requiredUses": [],
+      "requiredDependencies": []
+    }
+  },
+  "rows": {
+    "accessor:EntityRow": {
+      "identity": "identity",
+      "bindings": {
+        "identity": "string",
+        "expanded": "accessor:boolean",
+        "highlight": "callback:void",
+        "clearHighlight": "callback:void",
+        "name": "accessor:string",
+        "count": "accessor:number",
+        "toggleExpanded": "callback:void",
+        "diagnostic": "accessor:string",
+        "commands": "accessor:commands",
+        "detail": "accessor:string",
+        "excerpts": "accessor:excerpts",
+        "navigate": "callback:number",
+        "interpretations": "accessor:string",
+        "interpretationCommands": "mount-slot"
+      }
+    }
+  }
+}

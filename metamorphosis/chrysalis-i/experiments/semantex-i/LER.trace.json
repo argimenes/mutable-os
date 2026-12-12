@@ -1,0 +1,205 @@
+{
+  "instrument": "LER",
+  "source": "LER.stx",
+  "status": "candidate",
+  "assertions": [
+    {
+      "id": "assertion:SemantexArchitecturalMarkupFidelity",
+      "line": 7,
+      "column": 3
+    },
+    {
+      "id": "assertion:SemantexInstrumentBehaviourPreservation",
+      "line": 8,
+      "column": 3
+    },
+    {
+      "id": "assertion:MentionProjectionConsumerIndependence",
+      "line": 9,
+      "column": 3
+    },
+    {
+      "id": "assertion:IncrementalMentionPresentation",
+      "line": 10,
+      "column": 3
+    },
+    {
+      "id": "assertion:DerivedReferenceDiagnostics",
+      "line": 11,
+      "column": 3
+    }
+  ],
+  "roles": [
+    {
+      "name": "Provider",
+      "binding": "membership.projection",
+      "concept": "concept:DocumentMentionProjection",
+      "aspect": "one demand-scoped incremental membership projection",
+      "anchor": "anchor:edition.admit-mention-observer",
+      "specialisation": "MentionProjectionIndependentDemand",
+      "line": 13,
+      "column": 5
+    },
+    {
+      "name": "Consumer",
+      "binding": "instrument.application",
+      "concept": "concept:Application",
+      "aspect": "an eligible Application demanding membership",
+      "anchor": "anchor:semantex.admit-ler-application",
+      "specialisation": "MentionProjectionIndependentDemand",
+      "line": 14,
+      "column": 5
+    },
+    {
+      "name": "Consumer",
+      "binding": "instrument.occurrence",
+      "concept": "concept:OccurrencePresentation",
+      "aspect": "an eligible presentation consumer of membership",
+      "anchor": "anchor:semantex.consume-ler-membership",
+      "specialisation": "MentionProjectionIndependentDemand",
+      "line": 15,
+      "column": 5
+    },
+    {
+      "name": "Acquisition",
+      "binding": "membership.demand",
+      "concept": "concept:DocumentMentionProjection",
+      "aspect": "one consumer's independent demand and observation lifetime",
+      "anchor": "anchor:semantex.consume-ler-membership",
+      "specialisation": "MentionProjectionIndependentDemand",
+      "line": 16,
+      "column": 5
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "KnowledgeConjunctiveEligibility",
+      "line": 18,
+      "column": 3
+    },
+    {
+      "id": "KnowledgeActivationAuthority",
+      "line": 19,
+      "column": 3
+    }
+  ],
+  "candidateScenarios": [
+    "Document.KnowledgeOffline",
+    "Graph.CacheScopeIsolation",
+    "Graph.UnavailableNotMissing",
+    "LER.BoundedMembership",
+    "MentionProjection.CardexLERAgreement",
+    "MentionProjection.ResonanceWithoutLER",
+    "MentionProjection.RetireAndReacquireDemand",
+    "Reference.EntityRename",
+    "Reference.RetiredAndRestored",
+    "Semantex.LERBoundedWorkAndIdentity",
+    "Semantex.LERIndependentOccurrence",
+    "Semantex.LEROfflineAndExplicitCommands",
+    "Semantex.StaticBindingsAndTrace"
+  ],
+  "sites": [
+    {
+      "element": "InstrumentPanel",
+      "line": 22,
+      "column": 5,
+      "generatedLine": 9
+    },
+    {
+      "element": "InstrumentToolbar",
+      "line": 23,
+      "column": 7,
+      "generatedLine": 10
+    },
+    {
+      "element": "FilterInput",
+      "line": 24,
+      "column": 9,
+      "generatedLine": 11
+    },
+    {
+      "element": "SortPicker",
+      "line": 25,
+      "column": 9,
+      "generatedLine": 12
+    },
+    {
+      "element": "ToggleControl",
+      "line": 26,
+      "column": 9,
+      "generatedLine": 13
+    },
+    {
+      "element": "StatusRegion",
+      "line": 28,
+      "column": 7,
+      "generatedLine": 15
+    },
+    {
+      "element": "BrushStatus",
+      "line": 29,
+      "column": 7,
+      "generatedLine": 16
+    },
+    {
+      "element": "EntityGroupList",
+      "line": 30,
+      "column": 7,
+      "generatedLine": 17
+    },
+    {
+      "element": "each",
+      "line": 31,
+      "column": 9,
+      "generatedLine": 18
+    },
+    {
+      "element": "EntityGroup",
+      "line": 32,
+      "column": 11,
+      "generatedLine": 20
+    },
+    {
+      "element": "EntityGroupHeading",
+      "line": 33,
+      "column": 13,
+      "generatedLine": 21
+    },
+    {
+      "element": "ReferenceDiagnostic",
+      "line": 34,
+      "column": 13,
+      "generatedLine": 22
+    },
+    {
+      "element": "EntityRowCommands",
+      "line": 35,
+      "column": 13,
+      "generatedLine": 23
+    },
+    {
+      "element": "when",
+      "line": 36,
+      "column": 13,
+      "generatedLine": 24
+    },
+    {
+      "element": "EntityDetail",
+      "line": 37,
+      "column": 15,
+      "generatedLine": 25
+    },
+    {
+      "element": "MentionExcerptList",
+      "line": 38,
+      "column": 15,
+      "generatedLine": 26
+    },
+    {
+      "element": "ReferenceInterpretations",
+      "line": 39,
+      "column": 15,
+      "generatedLine": 27
+    }
+  ]
+}

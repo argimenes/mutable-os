@@ -26,6 +26,10 @@ const id = '671ee7e7-ae1b-4a5a-9591-b40203d5108f';
 const filename = '1510-10-03-[31a3f553].ink';
 const relative = path.join('documents', 'michelangelo-letters', filename);
 const evidence = {};
+// The isolated laboratory may reuse the exact research read journey with
+// its separately built assets. The production command remains the default.
+const lerName = process.env.INSTRUMENT_LER_NAME ?? 'LER';
+const readOnlyJourney = process.env.RESEARCH_READ_PHASE_ONLY === '1';
 let child, page, browser;
 let sequence = 0;
 
@@ -33,7 +37,11 @@ let sequence = 0;
  * credential in the browser session only. Each stop releases Cabinet leases. */
 async function start(cabinet) {
   const settings = path.join(temp, 'settings-' + sequence++);
-  child = spawn('npm', ['--prefix', pkg, 'run', 'start:mutable', '--', '--cabinet', cabinet], {
+  const command = readOnlyJourney ? process.execPath : 'npm';
+  const argv = readOnlyJourney
+    ? ['--experimental-strip-types', path.join(pkg, 'mutable/server.mjs'), '--cabinet', cabinet]
+    : ['--prefix', pkg, 'run', 'start:mutable', '--', '--cabinet', cabinet];
+  child = spawn(command, argv, {
     env: { ...process.env, MUTABLE_PORT: '0', MUTABLE_SETTINGS_DIR: settings },
     detached: true, stdio: ['ignore', 'pipe', 'inherit'],
   });
@@ -76,7 +84,7 @@ const panel = title => page.locator('.pane').filter({
 const launch = title => page.locator('#launcher').getByRole('button',{name:title,exact:true}).click();
 const file = name => panel('Flint').locator('.tree button').filter({hasText:name});
 const flow = () => panel('Flint').locator('.folio:visible .flow[contenteditable]').filter({hasText:'Dearest Father'}).first();
-const ler = () => panel('LER');
+const ler = () => panel(lerName);
 const group = name => ler().locator('.mention-group').filter({
   has: page.getByRole('button',{name:new RegExp('^' + name + ' · \\d+$')}),
 });
@@ -162,13 +170,29 @@ try {
   await file(/michelangelo-letters$/).click();
   await file(filename).click();
   await flow().waitFor();
-  await launch('LER');
+  await launch(lerName);
   await count('Florence',2);
   assert.equal(page.requests.some(request => request.op === 'knowledge-historical-references'),false);
   assert.deepEqual(await fs.readFile(originalFile),original);
   evidence.research = {original:relative,mentions:2,ordinaryHistoricalFileRequests:0,preservedBytes:original.length};
   await stop();
+  if (readOnlyJourney) {
+    console.log(JSON.stringify({ chrome: browser.version(), readSideOnly: true, ...evidence }, null, 2));
+  } else {
+    await exerciseResearchAuthoring(original, originalFile);
+  }
+} finally {
+  try {
+    await stop();
+    await browser?.close();
+  } finally {
+    await fs.rm(temp, { recursive: true, force: true });
+  }
+}
 
+/** Exercise the original production authoring journey on disposable working
+ * copies after the read-side qualification. The buffer is authored source. */
+async function exerciseResearchAuthoring(original, originalFile) {
   const clone = path.join(temp,'Research copy');
   await fs.mkdir(clone);
   restoreSnapshot(recovery,clone);
@@ -181,7 +205,7 @@ try {
   await start(clone);
   await file('Witness.ink').click();
   await flow().waitFor();
-  await launch('LER');
+  await launch(lerName);
   await count('Florence',2);
 
   await selectText('Tuesday');
@@ -256,7 +280,7 @@ try {
   await start(clone);
   await file('Relocated witness.ink').click();
   await flow().waitFor();
-  await launch('LER');
+  await launch(lerName);
   await count('Florence witness',5);
   await group('Florence witness').getByText('Retired Entity',{exact:true}).waitFor();
   assert.deepEqual(JSON.parse(await fs.readFile(renamed,'utf8')),saved);
@@ -266,7 +290,7 @@ try {
   await start(clone);
   await file('Relocated witness.ink').click();
   await flow().waitFor();
-  await launch('LER');
+  await launch(lerName);
   await count('Florence witness',5);
   await group('Florence witness').getByText('Resolved',{exact:true}).waitFor();
   assert.deepEqual(JSON.parse(await fs.readFile(renamed,'utf8')),saved);
@@ -284,7 +308,7 @@ try {
     await file('Detached.ink').click();
     await flow().waitFor();
     await panel('Flint').locator('.standoff-drawing path[stroke="var(--ink-entity)"]').first().waitFor({state:'attached'});
-    await launch('LER');
+    await launch(lerName);
     const label = state==='empty'?'Unresolved reference':'Target unavailable';
     await ler().getByText(label,{exact:true}).first().waitFor();
     if (state==='unavailable') assert.equal(await ler().getByText('Unresolved reference',{exact:true}).count(),0);
@@ -378,7 +402,7 @@ try {
   await panel('Flint').getByRole('button',{name:'Close tab',exact:true}).click();
   await file('Agent witness.ink').click();
   await flow().waitFor();
-  await launch('LER');
+  await launch(lerName);
   await count('Florence witness',3);
   evidence.agent = { origin:'local exact-label provider', approver:'Human Reviewer',
     rejectedWithoutDirtyingOrUndoEntry:true,
@@ -387,11 +411,4 @@ try {
 
   assert.deepEqual(await fs.readFile(originalFile),original);
   console.log(JSON.stringify({chrome:browser.version(),...evidence},null,2));
-} finally {
-  try {
-    await stop();
-  } finally {
-    await browser?.close();
-    await fs.rm(temp,{recursive:true,force:true});
-  }
 }

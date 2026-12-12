@@ -19,6 +19,7 @@ const { chromium } = createRequire(path.join(pkg, '../../atlas-viewer/package.js
 const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'emergence-iib-confirm-browser-'));
 const cabinet = path.join(temp, 'cabinet'), settings = path.join(temp, 'settings');
 const filename = 'Historical reference.ink';
+const lerTitle = process.env.INSTRUMENT_LER_NAME ?? 'LER';
 const lexical = randomUUID();
 const florence = '671ee7e7-ae1b-4a5a-9591-b40203d5108f';
 const actor = { id: randomUUID(), name: 'Witness researcher', createdUtc: new Date().toISOString() };
@@ -68,7 +69,7 @@ try {
   const panel = title => page.locator('.pane').filter({ has: page.locator('.titlebar strong', { hasText: new RegExp('^' + title + '$') }) });
   const launch = name => page.locator('#launcher').getByRole('button', { name, exact: true });
   const openDocument = () => panel('Flint').locator('.tree button').filter({ hasText: filename }).click();
-  const ler = panel('LER'), scry = panel('Scry');
+  const ler = panel(lerTitle), scry = panel('Scry');
   const count = () => {
     const db = new Database(path.join(cabinet,'.mutable','mutable.db'), {readonly:true});
     try { return db.prepare('SELECT count(*) FROM ReferenceReconciliation').pluck().get(); }
@@ -82,7 +83,7 @@ try {
     standoff: image.standoff.map(row => row === property ? { ...row, id: randomUUID() } : row),
   });
   await fs.writeFile(saved, replacement);
-  await launch('LER').click();
+  await launch(lerTitle).click();
   await ler.getByRole('button', { name: new RegExp('^' + lexical + ' ·') }).click();
   const reconcile = ler.getByRole('button', { name: 'Reconcile this reference' });
   const confirm = ler.getByRole('button', { name: 'Confirm interpretation' });
@@ -131,11 +132,11 @@ try {
   assert.equal(await ler.getByText(/Confirmed interpretation · Florence · Actor/).count(), 0);
   assert.equal(await ler.getByRole('button', { name: 'Inspect Florence in CARDex' }).count(), 0);
   await fs.writeFile(saved, bytes);
-  await ler.getByRole('button', { name: 'Close LER' }).click();
+  await ler.getByRole('button', { name: 'Close ' + lerTitle }).click();
   await panel('Flint').getByRole('button', { name: 'Close tab', exact: true }).click();
   await openDocument();
   await panel('Flint').locator('.folio:visible .flow').first().waitFor();
-  await launch('LER').click();
+  await launch(lerTitle).click();
   await ler.getByRole('button', { name: new RegExp('^' + lexical + ' ·') }).click();
   await inspect.click();
   await ler.getByText(/Confirmed interpretation · Florence · Actor/).waitFor();

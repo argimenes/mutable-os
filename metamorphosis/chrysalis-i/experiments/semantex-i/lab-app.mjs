@@ -1,0 +1,72 @@
+/** Isolated Desktop composition for Semantex. It keeps production Applications
+ * and the normal SDK host while explicitly admitting the experimental roles.
+ *
+ * Glossary. [Desktop](../../../ontology/glossary.md#term-desktop) — one
+ * browser-mounted presentation of the workspace and all registered controls.
+ */
+import { createRenderingEnvironments } from '@metamorphosis/chrysalis-i1/html';
+import { createThemeCatalogue, mountInterfaceTheme } from '@metamorphosis/chrysalis-i1/themes';
+import { registerContemporaryTypography, registerVenetianTypography } from '@metamorphosis/chrysalis-i1/edition';
+import { mediaServices } from '@metamorphosis/chrysalis-i1/media';
+import { startDesktop } from '@metamorphosis/chrysalis-i1/desktop/browser';
+import { slate } from '../../extensions/typography/slate.mts';
+import { createResourceService } from '../../mutable/resources.mjs';
+import { connectDesktop } from '../../mutable/transport.mjs';
+import { createGraphGateway, graphGatewayKey, graphRead, graphReconcile, graphWrite } from '../../mutable/graph-gateway.mjs';
+import { createDocumentGateway, requireDocumentGateway } from '../../mutable/document-gateway.mts';
+import { createIdentificationGateway, localIdentification, writeParticipation } from '../../mutable/identification-gateway.mjs';
+import { createLERDefinition, createScryDefinition, createCardexDefinition } from '../../mutable/providers/instruments.mts';
+import { flintDefinition } from '../../mutable/providers/flint.mjs';
+import { cabinetDefinition } from '../../mutable/providers/cabinet.mjs';
+import { migrateBundledArrangement } from '../../mutable/providers/ib-migration.mjs';
+import { report } from '../../mutable/ui.mjs';
+import { mentionSummaryDefinition, semantexLERDefinition, semantexLERKey } from './definitions.mts';
+
+function borrowGraphRole(context, role, scope) {
+  const port = context.service(role, scope);
+  if (!port) throw Error('Graph Gateway unavailable');
+  return port;
+}
+
+async function startSemantexLaboratory() {
+  const transport = await connectDesktop();
+  const resources = createResourceService(transport, mediaServices());
+  const environment = createRenderingEnvironments();
+  const themes = createThemeCatalogue();
+  registerVenetianTypography(themes);
+  registerContemporaryTypography(themes);
+  themes.registerPackage(slate);
+  const palette = mountInterfaceTheme(document.documentElement, environment, themes);
+  const documents = createDocumentGateway(resources.participants);
+  await startDesktop({
+    services: resources, authorityManagedServices: [documents.authorityAdapter],
+    startup: ['mutable/flint@1'], menu: { cabinet: 'mutable/cabinet@1' },
+    migration: migrateBundledArrangement,
+    definitions: shell => [
+      documents,
+      createIdentificationGateway(transport, themes, palette,
+        grant => shell.host.authenticate(grant)?.definition === graphGatewayKey),
+      createGraphGateway(transport, () => resources.knowledgeActivation,
+        context => context.service(writeParticipation)(),
+        (grant, role) => {
+          const consumer = shell.host.authenticate(grant)?.definition;
+          return role === 'writer' ? consumer === 'mutable/cardex@1' :
+            consumer === 'mutable/ler@1' || consumer === semantexLERKey;
+        }),
+      flintDefinition(requireDocumentGateway, environment, { saveLayout: shell.saveLayout, notice: shell.notice },
+        context => ({ themes, typography: context.service(localIdentification)?.typography })),
+      cabinetDefinition(requireDocumentGateway, { activate: shell.activate }, environment),
+      createLERDefinition(context => borrowGraphRole(context, graphReconcile, context.sourceSignal), {
+        environment,
+        declaredActor: context => context.service(localIdentification)?.declaredActor(),
+        authoringLifetime: context => context.service(localIdentification)?.participationSignal() ?? AbortSignal.abort(),
+      }),
+      createCardexDefinition(context => borrowGraphRole(context, graphWrite)),
+      createScryDefinition(context => borrowGraphRole(context, graphRead, context.sourceSignal)),
+      semantexLERDefinition(environment, new URLSearchParams(location.search).has('compare')),
+      mentionSummaryDefinition(),
+    ],
+  });
+  window.addEventListener('pagehide', event => { if (!event.persisted) palette.close(); });
+}
+startSemantexLaboratory().catch(report);
