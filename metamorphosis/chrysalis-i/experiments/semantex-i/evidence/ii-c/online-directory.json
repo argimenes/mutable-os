@@ -1,0 +1,44 @@
+{
+  "chrome": "158.0.8127.108",
+  "coldMountMilliseconds": {
+    "legacy": 493,
+    "semantex": 312
+  },
+  "mountedAlongsideLegacy": true,
+  "independentFilter": true,
+  "lateResponseAfterPeerClose": true,
+  "focusSurvivedReorder": true,
+  "offlineNavigation": true,
+  "sourceAndDirtyStatePreserved": true,
+  "foreignIdentityDistinct": true,
+  "inkResonanceAfterFinalLER": true,
+  "afterClose": {
+    "membership": 0,
+    "excerpts": 0,
+    "knowledge": 0,
+    "rowVisits": 0,
+    "orderComparisons": 0,
+    "affectedPlacements": 0,
+    "copiedRowReferences": 0,
+    "placement": {
+      "bulkRows": 798,
+      "localRows": 171,
+      "comparisons": 5025,
+      "indexVisits": 3401,
+      "indexRotations": 224,
+      "indexAllocations": 230,
+      "mounts": 114,
+      "disposals": 114,
+      "inserts": 171,
+      "moves": 25,
+      "removals": 171
+    }
+  },
+  "retiredDiagnostic": true,
+  "summaryUsedRealEdition": true,
+  "graphTicketRequests": {
+    "acquisitions": 5,
+    "releases": 4
+  }
+}
+{"actualDocumentGatewayList":true,"earlierResponseExcluded":true,"nativePathRefusal":true,"reopenedFresh":true,"knowledgeRequests":0}
