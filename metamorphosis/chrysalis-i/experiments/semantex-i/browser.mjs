@@ -198,8 +198,10 @@ async function qualifyCabinetRekey(page, flint, target, bytes) {
   const ler = panel(page, title);
   const beforeKey = entityReferenceKey(florence);
   const afterKey = entityReferenceKey(target);
-  const locateRow = key => ler.locator('[data-reference=' + JSON.stringify(key) + ']');
-  const old = locateRow(beforeKey), successor = locateRow(afterKey);
+  const old = ler.locator('[data-reference=' + JSON.stringify(beforeKey) + ']');
+  const successor = ler.locator('.mention-group').filter({
+    has: page.locator('button.group-title').filter({ hasText: /^Florence · [0-9]+$/ }),
+  });
   const gate = { arrived: Promise.withResolvers(), deliver: Promise.withResolvers() };
   holdReaderAdmission = gate;
   await launch(page, title);
@@ -218,6 +220,9 @@ async function qualifyCabinetRekey(page, flint, target, bytes) {
   await old.waitFor({ state: 'detached' });
   await successor.getByRole('button', { name: /^Florence · [0-9]+$/ }).waitFor();
   await successor.locator('.mention').first().waitFor();
+  // A qualified key starts with a NUL separator. Inspect it from the live
+  // element because CSS attribute selectors cannot address that character.
+  assert.equal(await successor.getAttribute('data-reference'), afterKey);
   assert.equal(await successor.getAttribute('data-expanded'), 'true');
   assert.ok(await successor.evaluate(node => node !== window.rowBeforeQualification && !window.rowBeforeQualification.isConnected));
   assert.equal(await flint.locator('.tabbar .current').filter({ hasText: '•' }).count(), 0);
