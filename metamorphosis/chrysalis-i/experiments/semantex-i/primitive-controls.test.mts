@@ -66,14 +66,17 @@ test('uncooperative old results are unable to replace a newer read or a retired 
 test('reselecting the same exact intent cannot make its first request current again', async () => {
   const provider = new AbortController();
   const pending: ReturnType<typeof Promise.withResolvers<KnowledgeInspection>>[] = [];
-  const reader = {
+  const reader: KnowledgeReader = {
+    async resolve() { return new Map(); },
+    async search() { return { rows: [] }; },
+    observe() { return () => {}; },
     lifetime: provider.signal,
     inspect() {
       const request = Promise.withResolvers<KnowledgeInspection>();
       pending.push(request);
       return request.promise;
     },
-  } as KnowledgeReader;
+  };
   const original = { target: 'same-record' };
   const holder = createRoot(dispose => {
     const [selected, select] = createSignal(original);

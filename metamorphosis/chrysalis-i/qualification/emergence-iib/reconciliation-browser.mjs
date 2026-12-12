@@ -21,6 +21,7 @@ const cabinet = path.join(temp, 'cabinet'), settings = path.join(temp, 'settings
 const filename = 'Historical reference.ink';
 const lerTitle = process.env.INSTRUMENT_LER_NAME ?? 'LER';
 const lexical = randomUUID();
+const abandonRecovery = process.env.SEMANTEX_ABANDON_RECOVERY === '1';
 const florence = '671ee7e7-ae1b-4a5a-9591-b40203d5108f';
 const actor = { id: randomUUID(), name: 'Witness researcher', createdUtc: new Date().toISOString() };
 const profile = { id: randomUUID(), actorId: actor.id, name: 'Research', preferences: {} };
@@ -201,13 +202,30 @@ try {
   });
   assert.equal(foreign.status, 400);
   assert.match(foreign.data.error, /choose an Entity in this Cabinet/i);
-  await retry.click();
+  let committedRequest;
+  if (abandonRecovery) {
+    committedRequest = writes.at(-1);
+    const countBeforeAbandon = writes.length;
+    const notice = page.waitForEvent('dialog').then(async dialog => {
+      assert.match(dialog.message(), /may already be recorded/);
+      await dialog.accept();
+    });
+    await Promise.all([notice, ler.getByRole('button', { name: 'Abandon interpretation recovery' }).click()]);
+    await retry.waitFor({ state: 'detached' });
+    assert.equal(writes.length, countBeforeAbandon);
+    await refresh.click();
+  } else {
+    await retry.click();
+    await ler.getByText(/Confirmed interpretation · Florence · Actor/).waitFor();
+    const recent = writes.slice(-2);
+    [committedRequest] = recent;
+    const recoveredRequest = recent[1];
+    assert.deepEqual(committedRequest.change, recoveredRequest.change);
+    assert.equal(committedRequest.origin, recoveredRequest.origin);
+    assert.notEqual(committedRequest.participation, recoveredRequest.participation);
+  }
   await ler.getByText(/Confirmed interpretation · Florence · Actor/).waitFor();
   assert.equal(await ler.getByRole('button', { name: /^Florence ·/ }).count(), 0);
-  const [committedRequest, recoveredRequest] = writes.slice(-2);
-  assert.deepEqual(committedRequest.change, recoveredRequest.change);
-  assert.equal(committedRequest.origin, recoveredRequest.origin);
-  assert.notEqual(committedRequest.participation, recoveredRequest.participation);
   assert.equal(count(), 1);
   assert.equal(await fs.readFile(saved, 'utf8'), bytes);
   await fs.writeFile(saved, replacement);
@@ -246,7 +264,8 @@ try {
   assert.deepEqual(errors, []);
   console.log(JSON.stringify({ chrome: browser.version(), missingGuidStillAuthored: true, dismissedWithoutWrite: true,
     replacementBeforeFirstReadRefused: true, staleEvidenceCleared: true, staleFileRefused: true,
-    retiredBeforeHostEntry: true, equivalentRetryAcrossActors: true, readerAndRevokedTicketRefused: true,
+    retiredBeforeHostEntry: true, equivalentRetryAcrossActors: !abandonRecovery,
+    abandonedRecovery: abandonRecovery, readerAndRevokedTicketRefused: true,
     substitutedRevisionSourceAndForeignTargetRefused: true, retiredActivationRefused: true, originalPropertyPreserved: true, reopened: true }, null, 2));
 } finally {
   await browser?.close();
