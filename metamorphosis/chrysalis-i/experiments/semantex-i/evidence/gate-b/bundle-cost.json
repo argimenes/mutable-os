@@ -1,0 +1,24 @@
+{
+  "stock": {
+    "bytes": 1096672,
+    "gzipBytes": 248211
+  },
+  "legacy": {
+    "bytes": 1098349,
+    "gzipBytes": 248556
+  },
+  "generated": {
+    "bytes": 1140515,
+    "gzipBytes": 258608
+  },
+  "generatedCost": {
+    "bundleBytes": 1140515,
+    "gzipBytes": 258608,
+    "solidRuntimeBytes": 33517,
+    "experimentImplementationBytes": 8083
+  },
+  "differenceFromLegacy": {
+    "bytes": 42166,
+    "gzipBytes": 10052
+  }
+}

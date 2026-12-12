@@ -1,0 +1,17 @@
+{
+  "entryPoint": "mutable/bootstrap.mjs",
+  "inputCount": 246,
+  "nativeResearchInputs": [
+    "mutable/ui.mjs",
+    "mutable/ler.mjs",
+    "mutable/agents-gateway.mts",
+    "mutable/providers/research-review-controller.mts",
+    "mutable/providers/research-agent.mts",
+    "mutable/providers/agent-proposal-schemas.mts"
+  ],
+  "experimentalInputs": [],
+  "stockEntityRegistration": true,
+  "excludedLabelsFound": [],
+  "rebuiltAssetSha256": "f1bb731bae029c5a2c5b8c847b0077a7034f9681c8c8466de58cd21560f740e9",
+  "servedAssetSha256": "f1bb731bae029c5a2c5b8c847b0077a7034f9681c8c8466de58cd21560f740e9"
+}
