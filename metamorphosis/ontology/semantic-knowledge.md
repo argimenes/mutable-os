@@ -50,7 +50,7 @@ erDiagram
 
 | Passport | Responsibility, lifecycle and review witness |
 |---|---|
-| CLAIM | Create a statement, revise its expression, qualify it or cite evidence. Query from an Entity, edit through shared semantic commands, inspect in CARDex/Pivot. Changing a transcription can preserve identity. A rival interpretation needs independent attribution. No automatic truth or equivalence follows from identical expressions. |
+| CLAIM | Create a statement, revise its expression, qualify it or cite evidence. Query from an Entity, edit through shared semantic commands, inspect in CARDex/Pivot. Changing a transcription can preserve identity. Preserve the independent attribution of rival interpretations when supplied. The Claim can exist with no scholarly attribution or documentary witness. Identical expressions establish neither truth nor equivalence on their own. [Confirmed Claim meaning](domain-foundations.md#4-facta-claims-traits-and-the-nature-of-knowledge) |
 | <a id="participant"></a>PARTICIPANT | Identify one incidence with a role, including repeated appearances of the same referent. Validate parent, endpoint, ordinal and affected revisions. Removing one incidence leaves the referent and other roles intact. Test two roles held by one person. |
 | <a id="qualifier"></a>QUALIFIER | Say under what qualification the assertion applies. Adding at-time requires an actual Time extension. Type-of requires a Concept. Editing a child validates the parent revision too. Test two competing temporal attributions and stale simultaneous additions. |
 

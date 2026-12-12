@@ -1398,4 +1398,38 @@
     <ensures>Keep provisional status visible to its actual consumers, source and qualification records. Preserve unconditional authority, integrity, attribution, truthful outcomes and existing admitted performance. Do not represent simulated behaviour as actual capability evidence or silently install a qualification provider in the shipping composition.</ensures>
     <ensures>Review the authorisation at its trigger and record the actual learning and disposition. Isolated test doubles and simple implementations fully satisfying the admitted contract are not provisional delivery. No new runtime authorisation framework or language grammar is implied.</ensures>
   </assertion>
+  <assertion id="ConsequentialConceptualAlignment" concerns="concept:SemanticTriangulation" bearer="concept:ChangeAuthor concept:ArchitecturalReviewer" modality="requirement" origin="revisions/semantic-triangulation.xml#ConsequentialConceptualAlignment">
+    <scope>Human and AI contributors resolving or formalising a fundamental concept whose interpretation has consequential architectural implications.</scope>
+    <when>Agreement on a term may conceal different assumptions or lead to different architectural decisions, especially when Mutable uses a familiar term in a particular sense.</when>
+    <ensures>Explore the concept through multiple relevant perspectives, such as purpose, behaviour, relationships, boundaries, history, analogies and counterexamples. Scale the inquiry to the consequence of misunderstanding.</ensures>
+    <ensures>AI contributors actively examine their own assumptions, state consequential alternative interpretations and seek clarification from the human architect before formalising them. The human architect should endeavour to share the rationale and historical experience behind the decision.</ensures>
+    <ensures>Distinguish the architect-confirmed meaning, historical evidence, current implementation and inferred analogy. Use a concrete question or counterexample when it can expose the difference.</ensures>
+    <ensures>When a significant misunderstanding is discovered, preserve its nature and remedy in the project's shared semantic knowledge.</ensures>
+  </assertion>
+  <assertion id="HumanArchitecturalMandate" concerns="concept:ArchitecturalMandate concept:EarnedGenerality concept:TemporalOpportunity concept:ContingentDebt" bearer="concept:ChangeAuthor concept:ArchitecturalReviewer" modality="requirement" origin="revisions/semantic-foundations.xml#HumanArchitecturalMandate">
+    <scope>Substantial inferred machinery and new cross-cutting obligations, especially authorisation, traceability, verification, provenance, synchronisation and replay.</scope>
+    <when>An AI contributor proposes an extensive engineering investment beyond established requirements.</when>
+    <ensures>Explain concrete necessity, assumptions, alternatives, proportionality, cost, risk of deferral and alignment with the project vision; obtain explicit human architect disposition before undertaking or mandating the work.</ensures>
+    <ensures>Distinguish new proposals from present defects and established obligations. Raise present security, correctness and integrity risks; preserve existing obligations, ordinary engineering judgement, and the separate explicit authorisation requirement for Provisional Realisation.</ensures>
+  </assertion>
+  <assertion id="DocumentContainerRepresentationalIndependence" concerns="concept:DocumentIdentity concept:ResourceOwnership" bearer="concept:ChangeAuthor concept:ArchitecturalReviewer" modality="requirement" origin="revisions/semantic-foundations.xml#DocumentContainerRepresentationalIndependence">
+    <scope>Conceptual interpretation of Documents, Blocks and representational transformations.</scope>
+    <when>A design depends on Documenthood, storage, Block identity or visual division.</when>
+    <ensures>A Document is an identifiable logical container constituted as a DocumentBlock, including an empty or memory-resident one; file persistence, a particular editor and a visual occurrence are not necessary to its meaning.</ensures>
+    <ensures>Distinguish authorial division from presentation division, meaningful continuity from identity in all respects, and an intentional transclusion binding from identical content. Do not infer universal identity rules or a mandate to realise every possible Block composition.</ensures>
+  </assertion>
+  <assertion id="StandoffPluralityAndDomainSovereignty" concerns="concept:DocumentIdentity concept:CabinetKnowledgeAuthority concept:ResourceOwnership" bearer="concept:ChangeAuthor concept:ArchitecturalReviewer" modality="requirement" origin="revisions/semantic-foundations.xml#StandoffPluralityAndDomainSovereignty">
+    <scope>Authored standoff marks, their graph representations, independent graph enrichment and structurally overlapping annotations.</scope>
+    <when>Design or assess annotation coexistence, knowledge projection, graph mutation or a rebuild of derived data.</when>
+    <ensures>A standoff mark is external markup anchored by reference, not hierarchy. Independent marks may overlap and need not agree intellectually. Semantic importance alone does not confer structural privilege.</ensures>
+    <ensures>The Document is the sanction of its authored mark as a mark. Applicable graph representations may receive independently authored graph associations; such enrichment need not mutate the Document. A rebuildable representation is not equivalent to all graph knowledge.</ensures>
+    <ensures>Preserve the established faithful-reference and Document referential-independence obligations; do not infer compulsory round-trip synchronisation, global consistency, or a universal graph-side deletion policy from dual residence.</ensures>
+  </assertion>
+  <assertion id="StatementAndTraitEpistemicHospitality" concerns="concept:CabinetKnowledgeAuthority concept:ResourceOwnership" bearer="concept:ChangeAuthor concept:ArchitecturalReviewer" modality="requirement" origin="revisions/semantic-foundations.xml#StatementAndTraitEpistemicHospitality">
+    <scope>Domain meaning and admission requirements for Claim and Trait statements.</scope>
+    <when>A researcher authors or investigates graph knowledge, with or without a documentary witness.</when>
+    <ensures>Claims are sovereign statements, whether true, mistaken, disputed, believed, deliberately false or fictional. Their existence does not depend on documentary witnesses, verified truth or consensus.</ensures>
+    <ensures>Preserve role-bearing n-ary expression and the distinction between a Trait characterisation and a compulsory intrinsic classification. Rich attribution and evidence may be expressed but must not become universal scholarly obligations. Current structural admission and authority constraints still apply to the operations that own them.</ensures>
+    <ensures>Do not infer a universal equivalence-deduplication policy or elimination of Entity typenames. Resolve consequential uncertainty with the human architect before adding obligations.</ensures>
+  </assertion>
 </assertions>
