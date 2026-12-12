@@ -6,23 +6,13 @@
  */
 import { defineServiceCapability } from '@metamorphosis/chrysalis-i1/desktop';
 import type { ApplicationContext, ApplicationDefinition, ServiceBorrow } from '@metamorphosis/chrysalis-i1/desktop';
-import { isCabinetKnowledgeTarget } from '@metamorphosis/chrysalis-i1/knowledge/identity';
-import type { KnowledgeReader, KnowledgeRecord } from './knowledge-contracts.mts';
-import { entityReferenceProposalSchema } from './agent-entity-choice.mts';
-
 export const agentExecution = 'mutable/agent-execution@1';
 
 export interface AgentPassage {
   /** Source text detached from a single selected, half-open Block passage. */
   text: string;
-  /** Distinct authored Entity-reference Properties overlapping the selection. */
-  existingEntityReferences: number;
-}
-export interface AgentEvidence {
-  /** Choice number local to this execution. Only the Gateway can mint choices. */
-  choice: number;
-  /** Canonical Entity label from the granted reader. */
-  name: string;
+  /** Optional extension-defined, detached numeric facts about the captured passage. */
+  facts?: Readonly<Record<string, number>>;
 }
 export interface AgentSourceEvidence {
   /** Native Document identity, independent of its mounted occurrence. */ document: string;
@@ -30,28 +20,32 @@ export interface AgentSourceEvidence {
   /** Block and half-open scalar gaps relative to its start. */ extent: { block: string; start: number; end: number };
   /** Original text read from this extent. */ quote: string;
 }
+/** The extension provides detached structured data. The Gateway never interprets it. */
+export type DecodedAgentProposal = {
+  /** Schema-specific portable value. */ value?: unknown;
+  /** Optional detached target snapshot for existing reference consumers. */ record?: unknown;
+};
+type AgentTaskReads = Readonly<Record<string, unknown>>;
+type ProviderResult = Readonly<Record<string, unknown>> & { explanation: string };
+
 export interface AgentProposalSchema {
-  /** Registered portable key, owned by the extension. */ id: string;
-  /** The schema uses task-local Graph choices supplied by its read acquisition. */ readsEntities?: boolean;
-  /** Bind detached output to this task's evidence. The review and writer remain separate. */
-  decode(result: Readonly<Record<string, unknown>>, choices: readonly KnowledgeRecord[]): {
-    /** Schema-owned scalar or serialisable value. */ value?: unknown;
-    /** Exact labelled target when the schema uses a canonical Entity. */ record?: KnowledgeRecord;
+  /** Versioned key used for diagnostics and explicit selection. */ readonly id: string;
+  /** Open the exact extension's narrow read operations for one task, if applicable. */
+  openTask?(context: ApplicationContext, scope: AbortSignal): {
+    /** Additional independent authority for task work. */ lifetime?: AbortSignal;
+    /** Only selected detached data and budgeted operations reach the provider. */ reads: AgentTaskReads;
+    /** Validate result against this task's private evidence table. */ decode?(result: ProviderResult): DecodedAgentProposal;
   };
+  /** Validate result when no task evidence decoder has been installed. */
+  decode(result: ProviderResult): DecodedAgentProposal;
 }
 export interface AgentProvider {
-  /** Stable registration identity used as the originating provider. */
-  readonly id: string;
-  /** Optional registered result contract. Older local providers offer Entity references. */ readonly schema?: string;
-  /** Human-readable identity shown with every suggestion. */
-  readonly name: string;
-  /** Execute with one selected passage and a budgeted, read-only Entity search. */
-  execute(input: Readonly<AgentPassage> & {
-    /** Aborts on supersession, consumer withdrawal or Knowledge retirement. */
-    signal: AbortSignal;
-    /** Query only the authorised Cabinet and return opaque choices with labels. */
-    searchEntities(term: string): Promise<readonly AgentEvidence[]>;
-  }): Promise<(Readonly<Record<string, unknown>> & { explanation: string }) | undefined>;
+  /** Unique installed registration marker. It crosses the Desktop membrane by value. */ readonly identity: symbol;
+  /** Stable registration identity used as the originating provider. */ readonly id: string;
+  /** Exact installed result contract, pinned for this provider. */ readonly schema: AgentProposalSchema;
+  /** Human-readable identity shown with every suggestion. */ readonly name: string;
+  /** Execute only with detached passage and the task-local operations declared by this extension. */
+  execute(input: Readonly<AgentPassage> & { signal: AbortSignal }, reads: AgentTaskReads): Promise<ProviderResult | undefined>;
 }
 export interface AgentProposal {
   /** Identity of this execution, ephemeral within the running Desktop. */
@@ -60,8 +54,8 @@ export interface AgentProposal {
   origin: Readonly<Pick<AgentProvider, 'id' | 'name'>>;
   /** Installed schema that governed result decoding. */ schema: string;
   /** The caller's copied source evidence. Only the publisher can validate it. */ source?: Readonly<AgentSourceEvidence>;
-  /** Candidate to recheck at human acceptance for Entity schemas. */ record?: KnowledgeRecord;
-  /** Detached proposal value for non-Entity schemas. */ value?: unknown;
+  /** Detached target to interpret under this registration. */ record?: unknown;
+  /** Detached proposal value for this registration. */ value?: unknown;
   /** Provider-supplied reasoning, shown as attributed text. */
   explanation: string;
 }
@@ -82,10 +76,12 @@ export interface AgentExecution {
   readonly lifetime: AbortSignal;
   /** Run a provider, superseding any active run within this acquisition. */
   run(request: AgentRun): Promise<AgentProposal | undefined>;
+  /** Verify a detached object from this borrow against the exact original provider registration and capture. */
+  matches(proposal: AgentProposal, registration: symbol, source: AgentSourceEvidence): boolean;
 }
 
 const agentPort = defineServiceCapability(agentExecution, (value): value is AgentExecution =>
-  typeof value === 'object' && value !== null && 'run' in value && typeof value.run === 'function',
+  typeof value === 'object' && value !== null && 'run' in value && typeof value.run === 'function' && 'matches' in value && typeof value.matches === 'function',
 );
 
 /** Copy source evidence at admission. A structurally valid declaration still
@@ -101,94 +97,107 @@ function detachSourceEvidence(source: AgentSourceEvidence, quote: string) {
     extent: Object.freeze({ block: extent.block, start: extent.start, end: extent.end }), quote });
 }
 
+/** Freeze plain detached data before it becomes the exact review intent.
+ * Reject executable, cyclic and non-JSON structured values. */
+function freezeDetachedProposal(value: unknown, seen = new Set<object>()): unknown {
+  if (value === null || value === undefined || typeof value === 'string' || typeof value === 'boolean' ||
+      (typeof value === 'number' && Number.isFinite(value))) return value;
+  if (typeof value !== 'object' || seen.has(value) ||
+      (!Array.isArray(value) && Object.getPrototypeOf(value) !== Object.prototype))
+    throw Error('Invalid detached agent proposal data');
+  seen.add(value);
+  for (const child of Object.values(value)) freezeDetachedProposal(child, seen);
+  seen.delete(value);
+  return Object.freeze(value);
+}
+
 /** An independent definition supplies the provider catalogue. Neither the
  * Application host nor Ink knows the implementation of a registered provider. */
 export function createAgentsGateway(
   providers: readonly AgentProvider[],
-  acquireKnowledge: (context: ApplicationContext, scope: AbortSignal) => Pick<KnowledgeReader, 'search' | 'lifetime'>,
-  schemas: readonly AgentProposalSchema[] = [entityReferenceProposalSchema],
-  admit: (grant: ServiceBorrow['grant']) => boolean = () => true,
+  admit: (grant: ServiceBorrow['grant']) => boolean,
 ): ApplicationDefinition {
+  if (typeof admit !== 'function') throw Error('Agents Gateway requires an explicit acquisition policy');
   const registeredSchemas = new Map<string, AgentProposalSchema>();
-  for (const schema of schemas) {
-    if (!schema.id || registeredSchemas.has(schema.id) || typeof schema.decode !== 'function')
-      throw Error('Invalid agent proposal schema registration');
-    registeredSchemas.set(schema.id, Object.freeze({ ...schema, decode: schema.decode.bind(schema) }));
-  }
-  const catalogue = new Map<string, AgentProvider>();
+  const catalogue = new Map<string, {
+    registration: AgentProvider;
+    schema: AgentProposalSchema;
+    descriptor: Pick<AgentProvider, 'id' | 'name'>;
+    execute: AgentProvider['execute'];
+  }>();
+  const providerIdentities = new Set<symbol>();
   for (const provider of providers) {
-    if (!provider.id || !provider.name || catalogue.has(provider.id)) throw Error('Invalid agent provider registration');
-    catalogue.set(provider.id, Object.freeze({
-      id: provider.id, name: provider.name, schema: provider.schema, execute: provider.execute.bind(provider),
-    }));
+    if (typeof provider.identity !== 'symbol' || providerIdentities.has(provider.identity) ||
+        !provider.id || !provider.name || catalogue.has(provider.id)) throw Error('Invalid agent provider registration');
+    const schema = provider.schema;
+    const previous = schema && registeredSchemas.get(schema.id);
+    if (!schema || !/@[1-9]\d*$/.test(schema.id) || typeof schema.decode !== 'function' || (previous && previous !== schema))
+      throw Error('Invalid agent proposal schema registration');
+    Object.freeze(schema);
+    Object.freeze(provider);
+    providerIdentities.add(provider.identity);
+    registeredSchemas.set(schema.id, schema);
+    catalogue.set(provider.id, {
+      registration: provider, schema,
+      descriptor: Object.freeze({ id: provider.id, name: provider.name }),
+      execute: provider.execute.bind(provider),
+    });
   }
 
-  function borrowExecution(
-    { signal }: ServiceBorrow,
-    borrowKnowledge: (scope: AbortSignal) => Pick<KnowledgeReader, 'search' | 'lifetime'>,
-  ): AgentExecution {
+  function borrowExecution({ signal }: ServiceBorrow, context: ApplicationContext): AgentExecution {
+    // This borrower owns issuance only. Its tasks can retire before a review.
+    const issued = new WeakMap<AgentProposal, AgentProvider>();
     // At most one execution may publish through this borrower generation.
     let active: AbortController | undefined;
     return {
       lifetime: signal,
+      matches(proposal, registration, source) {
+        return !signal.aborted && issued.get(proposal)?.identity === registration && proposal.source?.document === source.document &&
+          proposal.source.revision === source.revision && proposal.source.quote === source.quote &&
+          proposal.source.extent.block === source.extent.block &&
+          proposal.source.extent.start === source.extent.start && proposal.source.extent.end === source.extent.end;
+      },
       /* <site id="agents.admit-bounded-execution" contributes="assertion:AgentCapabilityConfinement assertion:AgentTaskLifetimeIndependence"/> */
       async run({ provider: id, passage, source, schema: requestedSchema, signal: consumer }) {
         signal.throwIfAborted();
         consumer.throwIfAborted();
         const provider = catalogue.get(id);
         if (!provider) throw Error('Unknown agent provider');
-        const schema = registeredSchemas.get(provider.schema ?? entityReferenceProposalSchema.id);
-        if (!schema || (requestedSchema !== undefined && schema.id !== requestedSchema)) throw Error('Unknown agent proposal schema');
+        const schema = provider.schema;
+        if (requestedSchema !== undefined && schema.id !== requestedSchema) throw Error('Unknown agent proposal schema');
         const text = passage.text;
-        const existingEntityReferences = passage.existingEntityReferences;
-        if (typeof text !== 'string' || !text.trim() || [...text].length > 600 || !Number.isInteger(existingEntityReferences) || existingEntityReferences < 0)
+        const facts = passage.facts && Object.freeze({ ...passage.facts });
+        if (typeof text !== 'string' || !text.trim() || [...text].length > 600)
           throw Error('Offer a single selection of up to 600 characters.');
+        if (facts && (Object.keys(facts).length > 8 || Object.values(facts).some(value => !Number.isFinite(value))))
+          throw Error('Invalid passage facts');
         const evidence = source && detachSourceEvidence(source, text);
         active?.abort();
         const run = new AbortController();
         active = run;
         const executionScope = AbortSignal.any([signal, consumer, run.signal]);
         const execution = crypto.randomUUID();
-        // This local table grants only choices returned by canonical queries in
-        // this run. The provider receives labels and choice numbers, never the
-        // reader, grant, canonical records, transport or any authoring port.
-        const candidates: KnowledgeRecord[] = [];
-        let remainingSearches = 3;
         try {
-          const knowledge = schema.readsEntities ? borrowKnowledge(executionScope) : undefined;
-          const scope = knowledge?.lifetime ? AbortSignal.any([executionScope, knowledge.lifetime]) : executionScope;
+          const task = schema.openTask?.(context, executionScope);
+          const scope = task?.lifetime ? AbortSignal.any([executionScope, task.lifetime]) : executionScope;
           scope.throwIfAborted();
-          const result = await provider.execute(Object.freeze({
-            text, existingEntityReferences,
-            signal: scope,
-            async searchEntities(term: string) {
-              scope.throwIfAborted();
-              if (!knowledge) throw Error('Entity search is outside this proposal schema');
-              if (typeof term !== 'string' || !term.trim() || term.length > 120 || remainingSearches === 0)
-                throw Error('Entity search exceeds this execution grant');
-              remainingSearches--;
-              const page = await knowledge.search('entities', { term: term.trim(), limit: 8 }, scope);
-              scope.throwIfAborted();
-              const found: AgentEvidence[] = [];
-              for (const record of page.rows.slice(0, 8)) {
-                if (record.deleted || !isCabinetKnowledgeTarget(record.target, 'entities')) continue;
-                const choice = candidates.push(structuredClone(record)) - 1;
-                found.push(Object.freeze({ choice, name: record.name }));
-              }
-              return Object.freeze(found);
-            },
-          }));
+          const result = await provider.execute(
+            Object.freeze({ text, facts, signal: scope }),
+            Object.freeze(task?.reads ?? {}),
+          );
           scope.throwIfAborted();
           if (!result) return;
           const { explanation } = result;
           if (typeof explanation !== 'string' || !explanation.trim() || explanation.length > 1000)
             throw Error('Invalid agent proposal');
-          const { value, record } = structuredClone(schema.decode(result, candidates));
+          const data = structuredClone(task?.decode ? task.decode(result) : schema.decode(result));
           scope.throwIfAborted();
-          return Object.freeze({
-            execution, schema: schema.id, origin: Object.freeze({ id, name: provider.name }),
-            source: evidence, value, record, explanation,
+          const proposal = Object.freeze({
+            execution, schema: schema.id, origin: provider.descriptor, source: evidence,
+            value: freezeDetachedProposal(data.value), record: freezeDetachedProposal(data.record), explanation,
           });
+          issued.set(proposal, provider.registration);
+          return proposal;
         } finally {
           if (active === run) active = undefined;
           run.abort();
@@ -203,7 +212,7 @@ export function createAgentsGateway(
     start(context) {
       return { services: new Map([agentPort.provide(scope => {
         if (!admit(scope.grant)) throw Error('Agent execution acquisition refused');
-        return borrowExecution(scope, lifetime => acquireKnowledge(context, lifetime));
+        return borrowExecution(scope, context);
       })]) };
     },
   };

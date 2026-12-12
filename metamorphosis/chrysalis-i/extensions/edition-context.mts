@@ -11,6 +11,7 @@ import type { TextSurface, PresentationInspection, createRenderingEnvironments }
 import {
   editionPorts,
   type Passage,
+  type CapturedPropertyEffect,
   type PassageSource,
   type OccurrenceInputMode,
   type MentionSource,
@@ -19,7 +20,7 @@ import {
 } from './edition-ports.mts';
 import { createMentionProjection, entityTypes } from './edition-mentions.mjs';
 import { entityReferenceFromKey, entityReferenceKey, isCabinetKnowledgeTarget } from '../media/knowledge-reference.mjs';
-import { types as foundationTypes } from './foundation.ts';
+import { consumeCapturedPropertyApproval } from './edition-proposal-authoring.mts';
 import { editionProperties } from '../media/vocabulary.mjs';
 
 export interface EditionSource {
@@ -51,6 +52,8 @@ export interface EditionSource {
   demonstration: boolean;
   /** The source may explicitly withhold collective authoring. */
   authoring: boolean;
+  /** Explicit native operations for review authoring, installed by the publisher. */
+  approvedCaptureEffects?: readonly CapturedPropertyEffect[];
   /** Pointer inspection preference owned by this occurrence. */
   resonance: boolean;
   /** Edition-owned projection shared by local and borrowed consumers. */
@@ -229,29 +232,38 @@ function passageSource(source: EditionSource): PassageSource {
         if (lease.closed || lease.revision !== rev)
           throw Error('Source changed. Select the passage again.');
       }
+      const captureIsCurrent = (requireFocus = false) => {
+        if (scope.aborted || lease.closed || lease.revision !== rev ||
+            source.selected() !== surface || surface.composing() ||
+            (requireFocus && source.scroll.ownerDocument.activeElement !== surface.element)) return false;
+        const now = surface.selection();
+        return now?.anchor === directed.anchor && now?.head === directed.head;
+      };
       const selectedText = surface.editor.readRange(start, end);
+      const block = surface.editor.target.id;
+      const sourceEvidence = start < end ? Object.freeze({
+        identity: Symbol('captured passage'), document: lease.owner, revision: rev,
+        extent: Object.freeze({ block, start, end }), quote: selectedText,
+      }) : undefined;
       return {
-        sourceEvidence: start < end ? Object.freeze({
-          document: lease.owner, revision: rev,
-          extent: Object.freeze({ block: surface.editor.target.id, start, end }), quote: selectedText,
-        }) : undefined,
-        applyItalicEmphasis: source.authoring && start < end ? approval => {
-          checkCapture();
-          const authoring = approval ? AbortSignal.any([scope, approval]) : scope;
-          const block = surface.editor.target.id;
-          /* <site id="edition.author-italic-proposal" contributes="assertion:AgentSchemaAdmissionIntegrity assertion:AgentProposalFaithfulAdmission"/> */
+        sourceEvidence,
+        installApprovedProperty: source.authoring && sourceEvidence && source.approvedCaptureEffects?.length ? approval => {
+          if (!captureIsCurrent()) throw Error('Source changed. Select the passage again.');
+          const { effect, value, lifetime } = consumeCapturedPropertyApproval(
+            approval, source.approvedCaptureEffects!, sourceEvidence,
+          );
+          const authoring = AbortSignal.any([scope, lifetime]);
+          /* <site id="edition.author-italic-proposal" contributes="assertion:AgentSchemaAdmissionIntegrity assertion:AgentProposalFaithfulAdmission assertion:AgentRegisteredApprovalAuthority"/> */
           lease.semantics.dispatch({
-            kind: 'createProperty', owner: { kind: 'block', block }, type: foundationTypes.italic, value: true,
+            kind: 'createProperty',
+            owner: effect.owner === 'block' ? { kind: 'block', block } : { kind: 'document' },
+            type: effect.type,
+            value,
             segments: [{ block, anchor: { kind: 'range', start, end } }],
           }, rev, authoring);
+          restoreRevision = lease.revision;
         } : undefined,
-        current(requireFocus = false) {
-          if (scope.aborted || lease.closed || lease.revision !== rev ||
-              source.selected() !== surface || surface.composing() ||
-              (requireFocus && source.scroll.ownerDocument.activeElement !== surface.element)) return false;
-          const now = surface.selection();
-          return now?.anchor === directed.anchor && now?.head === directed.head;
-        },
+        current: captureIsCurrent,
         initial: selectedText,
         entityReferences() {
           checkCapture();

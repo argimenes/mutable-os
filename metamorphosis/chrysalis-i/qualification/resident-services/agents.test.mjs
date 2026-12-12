@@ -7,7 +7,13 @@ import { test } from 'node:test';
 import { setImmediate as nextTurn } from 'node:timers/promises';
 import { createApplicationHost } from '@metamorphosis/chrysalis-i1/desktop';
 import { createAgentsGateway, agentExecution } from '@metamorphosis/chrysalis-i1/desktop/agent-execution';
+import { createEntityReferenceProposalSchema } from '../../mutable/agent-entity-choice.mts';
 import { cabinetKnowledgeTarget } from '@metamorphosis/chrysalis-i1/knowledge/identity';
+
+test('Agent.NoImplicitAcquisition refuses a Gateway without an explicit policy', () => {
+  assert.throws(() => createAgentsGateway([]),
+    /explicit acquisition policy/);
+});
 
 test('agent execution only reads eligible choices and rejects late or ungranted proposals', async () => {
   const cabinet = 'b6850bc3-715c-4317-a0be-3da0cd37c024';
@@ -24,24 +30,27 @@ test('agent execution only reads eligible choices and rejects late or ungranted 
     },
   };
   const withdraw = host.register(createAgentsGateway([{
+    identity: Symbol('fixture'),
     id: 'fixture',
     name: 'Local fixture',
-    async execute(port) {
-      assert.deepEqual(Object.keys(port).sort(), ['existingEntityReferences','searchEntities','signal','text']);
+    schema: createEntityReferenceProposalSchema(() => knowledge),
+    async execute(port, reads) {
+      assert.deepEqual(Object.keys(port).sort(), ['facts','signal','text']);
+      assert.deepEqual(Object.keys(reads), ['searchEntities']);
       assert.equal(Object.isFrozen(port), true);
       assert.equal(port.text, 'Florence');
-      const evidence = await port.searchEntities('Florence');
+      const evidence = await reads.searchEntities('Florence');
       assert.deepEqual(evidence, [{ choice:0, name:'Florence' }]);
-      return new Promise(resolve => pending.push({ port, resolve }));
+      return new Promise(resolve => pending.push({ port: { ...port, ...reads }, resolve }));
     },
-  }], () => knowledge));
+  }], grant => host.authenticate(grant)?.definition === 'reviewer'));
   let context;
   host.register({key:'reviewer', title:'Reviewer', start(ctx) { context = ctx; return {}; }});
   await host.startServices();
   await host.launch('reviewer');
   const agent = context.service(agentExecution);
   const request = {
-    provider:'fixture', passage:{ text:'Florence', existingEntityReferences:0 },
+    provider:'fixture', passage:{ text:'Florence', facts: { existingEntityReferences: 0 } },
     signal: new AbortController().signal,
   };
   await assert.rejects(agent.run({ ...request, provider:'ambient' }), /Unknown agent provider/);
@@ -77,18 +86,21 @@ test('Agent.RegisteredSchemaAndApproval accepts an independent native-style prop
   t.after(() => host.shutdown());
   const id = 'witness/italic@1';
   let context;
-  let graphBorrows = 0;
   let unrelated;
   host.register(createAgentsGateway([{
+    identity: Symbol('style witness'),
     id: 'witness',
     name: 'Deterministic local witness',
-    schema: id,
-    async execute({ text }) { return { value: text === 'Latin', explanation: 'Selected scholarly emphasis' }; },
-  }], () => { graphBorrows++; throw Error('Graph unavailable'); }, [{
-    id,
-    decode(result) {
-      if (result.value !== true) throw Error('Unrecognised style result');
-      return { value: true };
+    schema: {
+      id,
+      decode(result) {
+        if (result.value !== true) throw Error('Unrecognised style result');
+        return { value: true };
+      },
+    },
+    async execute({ text }, reads) {
+      assert.deepEqual(reads, {});
+      return { value: text === 'Latin', explanation: 'Selected scholarly emphasis' };
     },
   }], grant => host.authenticate(grant)?.definition === 'reviewer'));
   host.register({ key: 'reviewer', title: 'Reviewer', start(ctx) { context = ctx; return {}; } });
@@ -98,11 +110,10 @@ test('Agent.RegisteredSchemaAndApproval accepts an independent native-style prop
   const agent = context.service(agentExecution);
   await host.launch('other');
   assert.throws(() => unrelated.service(agentExecution), /execution acquisition refused/);
-  const passage = { text: 'Latin', existingEntityReferences: 0 };
+  const passage = { text: 'Latin' };
   const proposal = await agent.run({ provider: 'witness', passage, signal: new AbortController().signal });
   assert.equal(proposal.schema, id);
   assert.equal(proposal.value, true);
-  assert.equal(graphBorrows, 0);
   await assert.rejects(agent.run({ provider: 'witness', passage, schema: 'witness/impostor@1',
     signal: new AbortController().signal }), /Unknown agent proposal schema/);
   await assert.rejects(agent.run({ provider: 'witness', passage, source: {
@@ -119,16 +130,15 @@ test('Agent.ExecutionVersusReviewLifetime keeps an independent peer after task r
   const callers = new Map();
   const schema = 'witness/detached-style@1';
   host.register(createAgentsGateway([{
-    id: 'paired-witness', name: 'Paired local witness', schema,
+    identity: Symbol('paired witness'),
+    id: 'paired-witness', name: 'Paired local witness',
+    schema: { id: schema, decode: result => ({ value: result.value }) },
     async execute({ signal, text }) {
       const completion = Promise.withResolvers();
       calls.push({ signal, text, completion });
       return completion.promise;
     },
-  }], () => { throw Error('This style witness cannot read Graph'); }, [{
-    id: schema,
-    decode(result) { return { value: result.value }; },
-  }]));
+  }], grant => ['left-reviewer', 'right-reviewer'].includes(host.authenticate(grant)?.definition)));
   for (const key of ['left-reviewer', 'right-reviewer']) {
     host.register({ key, title: key, start(context) { callers.set(key, context); return {}; } });
   }
@@ -138,7 +148,7 @@ test('Agent.ExecutionVersusReviewLifetime keeps an independent peer after task r
   await host.launch('right-reviewer');
 
   const run = (key, text, signal) => callers.get(key).service(agentExecution).run({
-    provider: 'paired-witness', schema, passage: { text, existingEntityReferences: 0 }, signal,
+    provider: 'paired-witness', schema, passage: { text }, signal,
   });
   const leftScope = new AbortController();
   const rightScope = new AbortController();
@@ -158,4 +168,44 @@ test('Agent.ExecutionVersusReviewLifetime keeps an independent peer after task r
 
   calls[0].completion.resolve({ value: { style: 'late' }, explanation: 'Retired' });
   await assert.rejects(left, { name: 'AbortError' });
+});
+
+/** Each remount issues a new set of proposals even when keys and portable evidence match. */
+test('Agent.RegistrationSubstitutionAndRetirement pins the original borrow and registration', async t => {
+  const host = createApplicationHost();
+  t.after(() => host.shutdown());
+  let context;
+  const signal = new AbortController().signal;
+  const source = { document: 'native', revision: 1, extent: { block: 'text', start: 1, end: 5 }, quote: 'word' };
+  const request = { provider: 'style', source, signal, passage: { text: source.quote } };
+  const registerProvider = () => {
+    const identity = Symbol('style');
+    const provider = {
+      identity, id: 'style', name: 'Local Style',
+      schema: { id: 'example/style@1', decode: result => ({ value: result.value }) },
+      async execute() { return { explanation: 'Example', value: true }; },
+    };
+    const unregister = host.register(createAgentsGateway([provider],
+      grant => host.authenticate(grant)?.definition === 'reviewer'));
+    return { identity, unregister };
+  };
+  const first = registerProvider();
+  host.register({ key: 'reviewer', title: 'Reviewer', start(ctx) { context = ctx; return {}; } });
+  await host.startServices();
+  await host.launch('reviewer');
+  const port = context.service(agentExecution, signal);
+  const presented = await port.run(request);
+  assert.equal(port.matches(presented, first.identity, source), true);
+  assert.equal(port.matches(presented, Symbol('style'), source), false);
+  assert.equal(port.matches({ ...presented }, first.identity, source), false);
+  assert.equal(port.matches(presented, first.identity, { ...source, revision: 2 }), false);
+  await first.unregister();
+  assert.throws(() => port.matches(presented, first.identity, source), { name: 'AbortError' });
+
+  const second = registerProvider();
+  await host.startServices();
+  const renewed = context.service(agentExecution, signal);
+  const current = await renewed.run(request);
+  assert.equal(renewed.matches(presented, second.identity, source), false);
+  assert.equal(renewed.matches(current, second.identity, source), true);
 });

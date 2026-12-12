@@ -10,7 +10,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createResolver, memoryStorage } from '@metamorphosis/chrysalis-i1/application';
 import { mediaServices } from '@metamorphosis/chrysalis-i1/media';
-import { editionPorts } from '@metamorphosis/chrysalis-i1/edition';
+import { approveCapturedProperty, editionPorts } from '@metamorphosis/chrysalis-i1/edition';
+import { types as foundationTypes } from '@metamorphosis/chrysalis-i1/foundation';
 import { createApplicationHost } from '@metamorphosis/chrysalis-i1/desktop';
 import { editionCapabilities } from '../extensions/edition-context.mts';
 import { entityTypes } from '../extensions/edition-mentions.mjs';
@@ -153,6 +154,71 @@ test('retained passage link loses authority inside the final grant without retir
   } finally {
     lease.close({ discard: true });
   }
+});
+test('Agent.ApprovalAtNativeBoundary refuses retirement inside the real Document writer admission', async t => {
+  let atWriter;
+  let authorizations = 0;
+  const resolver = createResolver({
+    ...mediaServices(),
+    storage: memoryStorage(),
+    authorize(request) {
+      if (request.action === 'edit') {
+        authorizations++;
+        atWriter?.();
+      }
+      return true;
+    },
+  });
+  const lease = await resolver.create('proposal.ink', { text: '🙂 Florence and Siena.' });
+  await lease.save();
+  t.after(() => lease.close({ discard: true }));
+  const editor = lease.editor({ owner: lease.root.owner, id: 'text' });
+  const surface = {
+    signal: new AbortController().signal,
+    editor,
+    selection: () => ({ anchor: 2, head: 10 }),
+    composing: () => false,
+  };
+  const effect = Object.freeze({ type: foundationTypes.italic, owner: 'block', accepts: value => value === true });
+  const other = Object.freeze({ ...effect });
+  const grant = await borrowPublishedPorts({
+    lease, signal: new AbortController().signal, surfaces: new Map([['text', surface]]),
+    selected: () => surface, order: new Map([['text', 0]]), authoring: true,
+    approvedCaptureEffects: [effect], demonstration: false,
+  });
+  t.after(() => grant.shutdown());
+  const source = editionPorts.passages.read(grant.ctx);
+  const capture = source.capture(new AbortController().signal);
+  const scope = new AbortController();
+  const revision = lease.revision;
+  const authorizeBefore = authorizations;
+  const confirm = (contract, evidence, lifetime = scope.signal) => approveCapturedProperty(contract, evidence, true, lifetime);
+  assert.equal(capture.sourceEvidence.quote, 'Florence');
+
+  const foreignCapture = source.capture(new AbortController().signal);
+  assert.throws(() => capture.installApprovedProperty(confirm(effect, foreignCapture.sourceEvidence)), /does not match/);
+  assert.throws(() => capture.installApprovedProperty(confirm(other, capture.sourceEvidence)), /does not match/);
+  assert.equal(authorizations, authorizeBefore);
+  const interrupted = confirm(effect, capture.sourceEvidence);
+  atWriter = () => scope.abort();
+  assert.throws(() => capture.installApprovedProperty(interrupted), { name: 'AbortError' });
+  assert.ok(authorizations > authorizeBefore, 'Reached the native writer before retirement');
+  assert.equal(lease.revision, revision);
+  assert.deepEqual(lease.semantics.headers(foundationTypes.italic), []);
+  assert.equal(lease.dirty, false);
+
+  atWriter = undefined;
+  const live = new AbortController().signal;
+  const approval = confirm(effect, capture.sourceEvidence, live);
+  capture.installApprovedProperty(approval);
+  const [property] = lease.semantics.headers(foundationTypes.italic);
+  const installed = lease.semantics.property(property.id);
+  assert.equal(installed.value, true);
+  assert.deepEqual(installed.segments[0].anchor, { kind: 'range', start: 2, end: 10 });
+  assert.equal(lease.revision, revision + 1);
+  assert.equal(lease.dirty, true);
+  assert.throws(() => capture.installApprovedProperty(approval), /Source changed/);
+  assert.equal(lease.semantics.headers(foundationTypes.italic).length, 1);
 });
 test('source shape validation refuses a provider advertising a wrong operation', () => {
   const ctx = {

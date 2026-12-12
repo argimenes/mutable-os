@@ -326,7 +326,14 @@ try {
   async function proposeFlorence() {
     await selectText('Florence witness', true);
     await launch('Research Agent');
-    await agent.getByText('Historical reference assistant suggests Florence witness.', { exact:true }).waitFor();
+    try {
+      await agent.getByText('Historical reference assistant suggests Florence witness.', { exact:true }).waitFor();
+    } catch (error) {
+      console.error(JSON.stringify({ status: await agent.getByRole('status').allTextContents(),
+        notices: await page.locator('#notice').allTextContents(), errors: page.errors,
+        requestOperations: page.requests.slice(-12).map(request => request.op) }));
+      throw error;
+    }
   }
 
   await proposeFlorence();
