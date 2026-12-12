@@ -26,6 +26,10 @@ const id = '671ee7e7-ae1b-4a5a-9591-b40203d5108f';
 const filename = '1510-10-03-[31a3f553].ink';
 const relative = path.join('documents', 'michelangelo-letters', filename);
 const evidence = {};
+const diagnostic = stage => {
+  if (process.env.MUTABLE_CLOSE_DIAGNOSTICS === '1')
+    console.error(JSON.stringify({ stage, at: new Date().toISOString(), host: child?.pid }));
+};
 let child, page, browser;
 let sequence = 0;
 
@@ -59,13 +63,17 @@ async function start(cabinet) {
 async function stop() {
   const errors = page?.errors ?? [];
   if (page) {
+    diagnostic('page close started');
     await page.close();
+    diagnostic('page close finished');
     page = undefined;
   }
   if (child?.exitCode === null && child.signalCode === null) {
     const closed = once(child,'close');
+    diagnostic('host close started');
     process.kill(-child.pid,'SIGTERM');
     await closed;
+    diagnostic('host close finished');
   }
   child = undefined;
   assert.deepEqual(errors, []);
@@ -405,36 +413,48 @@ try {
     rejectedWithoutDirtyingOrUndoEntry:true,
     staleRefused:true, retiredParticipationRefused:true, undoRedo:true, persistedOnlyAfterSave:true, acceptedOnce:true, reopened:true };
 
-  await selectText('Florence witness');
-  await launch('Research Agent');
-  const styleReview = panel('Research Agent');
-  await styleReview.getByLabel('Research provider').selectOption({ label: 'Scholarly emphasis assistant' });
-  const applyItalic = styleReview.getByRole('button', { name: 'Apply italic emphasis' });
-  await applyItalic.waitFor();
-  assert.equal(await dirty().count(), 0);
-  const styledStart = page.requests.length;
-  await applyItalic.evaluate(button => { button.click(); button.click(); });
-  await styleReview.getByText(/Italic emphasis added/).waitFor();
-  await dirty().waitFor();
-  await flow().focus();
-  await page.keyboard.press('Control+z');
-  await dirty().waitFor({ state: 'detached' });
-  await page.keyboard.press('Control+Shift+z');
-  await dirty().waitFor();
-  const styled = await saveDraft(agentFile);
-  const italics = record => record.standoff.filter(row => row.type === 'core/italic@1');
-  const originallyStyled = new Set(italics(withProposal).map(row => row.id));
-  const newStyles = italics(styled).filter(row => !originallyStyled.has(row.id));
-  assert.equal(newStyles.length, 1);
-  const styleSegment = newStyles[0].segments[0];
-  const styledBlock = styled.blocks.find(block => block.id === styleSegment.block);
-  assert.equal(Array.from(styledBlock.data.text).slice(styleSegment.anchor.start, styleSegment.anchor.end).join(''), 'Florence witness');
-  assert.equal(page.requests.slice(styledStart).filter(request => request.op.startsWith('knowledge-')).length, 0);
-  await panel('Flint').getByRole('button',{name:'Close tab',exact:true}).click();
-  await file('Agent witness.ink').click();
-  await flow().waitFor();
-  assert.deepEqual(JSON.parse(await fs.readFile(agentFile,'utf8')), styled);
-  evidence.agent.italic = { actualRegisteredAnnotation: true, acceptedOnce: true, undoRedo: true, reopened: true, knowledgeRequests: 0 };
+  let lastSaved = withProposal;
+  const styleCases = [
+    { key: 'italic', provider: 'Scholarly emphasis assistant', name: 'Italic', type: 'core/italic@1' },
+  ];
+  if (process.env.MUTABLE_BOLD_WITNESS === '1')
+    styleCases.push({ key: 'bold', provider: 'Structural emphasis assistant', name: 'Bold', type: 'core/bold@1' });
+  for (const style of styleCases) {
+    await selectText('Florence witness');
+    await launch('Research Agent');
+    const styleReview = panel('Research Agent');
+    const styledStart = page.requests.length;
+    await styleReview.getByLabel('Research provider').selectOption({ label: style.provider });
+    const apply = styleReview.getByRole('button', { name: 'Apply ' + style.key + ' emphasis' });
+    await apply.waitFor();
+    assert.equal(await dirty().count(), 0);
+    await apply.evaluate(button => { button.click(); button.click(); });
+    await styleReview.getByText(style.name + ' emphasis added.', { exact: false }).waitFor();
+    await dirty().waitFor();
+    assert.deepEqual(JSON.parse(await fs.readFile(agentFile, 'utf8')), lastSaved);
+    await flow().focus();
+    await page.keyboard.press('Control+z');
+    await dirty().waitFor({ state: 'detached' });
+    await page.keyboard.press('Control+Shift+z');
+    await dirty().waitFor();
+    const styled = await saveDraft(agentFile);
+    const originallyStyled = new Set(lastSaved.standoff.filter(row => row.type === style.type).map(row => row.id));
+    const newStyles = styled.standoff.filter(row => row.type === style.type && !originallyStyled.has(row.id));
+    assert.equal(newStyles.length, 1);
+    assert.equal(newStyles[0].value, true);
+    assert.equal(newStyles[0].segments.length, 1);
+    const segment = newStyles[0].segments[0];
+    const block = styled.blocks.find(row => row.id === segment.block);
+    assert.equal(Array.from(block.data.text).slice(segment.anchor.start, segment.anchor.end).join(''), 'Florence witness');
+    assert.equal(page.requests.slice(styledStart).filter(request => request.op.startsWith('knowledge-')).length, 0);
+    await panel('Flint').getByRole('button', { name: 'Close tab', exact: true }).click();
+    await file('Agent witness.ink').click();
+    await flow().waitFor();
+    assert.deepEqual(JSON.parse(await fs.readFile(agentFile, 'utf8')), styled);
+    lastSaved = styled;
+    evidence.agent[style.key] = { type: style.type, value: true, extent: segment.anchor,
+      acceptedOnce: true, undoRedo: true, persistedOnlyAfterSave: true, reopened: true, knowledgeRequests: 0 };
+  }
   await stop();
 
   assert.deepEqual(await fs.readFile(originalFile),original);
@@ -443,7 +463,9 @@ try {
   try {
     await stop();
   } finally {
+    diagnostic('Chrome close started');
     await browser?.close();
+    diagnostic('Chrome close finished');
     await fs.rm(temp,{recursive:true,force:true});
   }
 }
