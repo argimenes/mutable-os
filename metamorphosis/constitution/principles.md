@@ -22,6 +22,12 @@ Where a significant misunderstanding is discovered, its nature and remedy should
 
 Inspired by I. A. Richards' practice of Multiple Definition and his conception of rhetoric as the study of misunderstanding and its remedies.
 
+The [practical directive](semantic-triangulation.md) connects this principle to the architect-confirmed domain meanings and to Architectural Mandate.
+
+## Principle of Architectural Mandate
+
+**The ability to justify an architectural mechanism does not, by itself, confer authority to introduce it.** Before undertaking substantial inferred machinery or making it a requirement, bring the concrete use, alternatives, cost and risk of deferral to the human architect. Ordinary engineering judgement and established security, correctness and integrity obligations continue to apply. [Scope and examples](semantic-triangulation.md#2-principle-of-architectural-mandate)
+
 ## Authority and coordination
 
 **Identity, ownership, authority, presentation and activation must never be implicitly conflated.** A saved identifier names a participant across launches. Its current grant admits an operation for one lifetime. A Window, an active Application and a contextual publisher can have different owners. Record the relationships and test the refusal when only identity is shared.
@@ -141,6 +147,7 @@ The architect adopted the conservation and independence corollaries, Temporal Op
 ## Glossary
 
 - [Semantic Triangulation](../ontology/glossary.md#concept-semantic-triangulation) — Reciprocal inquiry into the meaning of a consequential concept through multiple perspectives.
+- [Architectural Mandate](../ontology/glossary.md#principle-architectural-mandate) — The human architect's decision on a substantial inferred architectural obligation or investment.
 - [Nexus](../ontology/glossary.md#term-nexus) — An operation whose simplicity, correctness or cost disproportionately affects surrounding code.
 - [Authored publication](../ontology/glossary.md#term-folio-publication) — An authored work or edition read through Folio.
 - [Publication](../ontology/glossary.md#term-publication) — The point at which consumers can observe an installed change.

@@ -6,6 +6,7 @@
     <when>Agreement on a term may conceal different assumptions or lead to different architectural decisions, especially when Mutable uses a familiar term in a particular sense.</when>
     <ensures>Explore the concept through multiple relevant perspectives, such as purpose, behaviour, relationships, boundaries, history, analogies and counterexamples. Scale the inquiry to the consequence of misunderstanding.</ensures>
     <ensures>AI contributors actively examine their own assumptions, state consequential alternative interpretations and seek clarification from the human architect before formalising them. The human architect should endeavour to share the rationale and historical experience behind the decision.</ensures>
+    <ensures>Distinguish the architect-confirmed meaning, historical evidence, current implementation and inferred analogy. Use a concrete question or counterexample when it can expose the difference.</ensures>
     <ensures>When a significant misunderstanding is discovered, preserve its nature and remedy in the project's shared semantic knowledge.</ensures>
   </assertion>
   <scenario id="SemanticTriangulation.SharedTermDifferentMeaning" exercises="assertion:ConsequentialConceptualAlignment" boundary="identity">

@@ -1,6 +1,6 @@
 # Codex Semantic Ontology
 
-This ontology governs the meaning of authored Codex and Mutable information. The [architectural ontology](resource-model.md) describes software ownership and runtime roles. [Semantica](../constitution/semantica.md) records software obligations and evidence.
+This ontology governs the meaning of authored Codex and Mutable information. The [confirmed domain foundations](domain-foundations.md) explain its conceptual boundaries and unresolved policies. The [architectural ontology](resource-model.md) describes software ownership and runtime roles. [Semantica](../constitution/semantica.md) records software obligations and evidence.
 
 ## Authoritative meanings
 
@@ -11,10 +11,10 @@ The original Codex author confirmed the Entity-reference operation in the Emerge
 | Entity | An independently identified Knowledge record, such as a person, place or Concept. Its GUID survives descriptive changes. |
 | Entity reference | An authored Property carrying an Entity identity and one or more applicable passage extents. Text, placement, anchor and rendering have their own responsibilities. |
 | Concept | An identified Entity for a concept or characteristic. In the migrated graph its typename is `Concept`. A string label is descriptive data. |
-| Claim | A structured attribution with identified participants in named roles. Qualifiers can connect the Claim to additional identified Concepts or Time records. |
-| Trait | A Claim specialising the attribution of a characteristic to an Entity. The characteristic is an independently identified Concept. |
+| Claim | An independently authored statement, or factum. A Claim can be made directly in the graph and can express disputed, mistaken or fictional material. N-ary participation can express named roles. Evidence and scholarly context are optional. Qualifiers can connect the Claim to additional Concepts or Time records under the applicable structural contract. |
+| Trait | A Claim characterising a subject through an independently identified Concept. A Trait can express an ordinary judgement or a historically situated characterisation. Formal attribution and a taxonomic hierarchy are optional. |
 | Relationship | A typed association with directed Entity endpoints. |
-| Document | Independently authored content containing Blocks and Properties. A Knowledge reference contributes meaning while the Document retains its own ownership and persistence. |
+| Document | An identifiable logical container constituted as a DocumentBlock. It can be empty or in memory. A Knowledge reference contributes meaning while the Document retains its own authority. |
 | Actor | A participant in authoring or operations. `ClaimParticipant.entityGuid` identifies the Entity discussed in a Claim. Audit Actor fields identify participation in creating or changing records. |
 
 ## Verified representation and sources
@@ -34,6 +34,8 @@ The historical Speedy reader stores the Entity search result's `Value` in the Pr
 Source claim and graph paths are corroborated by the original reader, the import mapping and the canonical schema. The historical interpretation register retains a separate saved-Property interpretation and its Actor and operation receipt. A corpus manifest remains useful as migration evidence. A routine Entity lookup uses the recognised annotation vocabulary and the canonical graph. [Import mapping](../../server/legacy-import-mapping.ts#L26) · [Import evidence](../../server/legacy-codex-import.ts#L117) · [Canonical schema](../../src/knowledge-sqlite/migrations/mutable/0002-semantic-knowledge.sql) · [Media registrations](../chrysalis-i/media/legacy-providers.mjs#L19) · [Explicit interpretations](../../src/knowledge-sqlite/migrations/mutable/0014-reference-reconciliation.sql)
 
 ## Scope boundaries and open questions
+
+The Document governs its authored Standoff mark, including its value and extent. Where a mark has a graph representation, the Graph Domain can own independent associations to it. Rebuilding saved mark data recovers what the source supplies. The disposition of an enriched graph object after removal of its source mark remains open. [Sovereign domains](domain-foundations.md#3-two-sovereign-domains) · [Text and graph authority](../specifications/text-graph-authority.md)
 
 A scalar Entity GUID is local to the graph in which a reading is situated. Renaming or relocating the file within that graph and converting or adopting its media do not change this meaning. Explicit Cabinet-qualified targets retain their own authority when encountered elsewhere. A scalar value alone carries no cross-Cabinet namespace. Values under an unrecognised external namespace retain their original address until there is an applicable provider.
 

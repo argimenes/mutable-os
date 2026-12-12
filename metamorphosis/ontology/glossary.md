@@ -1,6 +1,6 @@
 # Mutable glossary
 
-The implementation terminology and operation verbs below govern current source. The dated architectural proposals retain their original status. Phase II expands these terms into [resource and representation passports](resource-model.md) and an [identity matrix](identity-lifecycle.md). CELL, DOC and BLOCK carry the approved constraints in [ADR-001–003](../decisions/register.md).
+Use the [confirmed domain foundations](domain-foundations.md) for Mutable's core concepts and the implementation entries below for current code. The dated architectural proposals retain their original status. Phase II expands these terms into [resource and representation passports](resource-model.md) and an [identity matrix](identity-lifecycle.md). CELL, DOC and BLOCK carry the approved constraints in [ADR-001–003](../decisions/register.md).
 
 **TO-BE vocabulary for review.** “Primitive” means a distinction needed to describe these behaviours, without implying a class or storage table. Composite objects have their own identity or lifecycle. A role is contextual. An implementation form describes a mechanism recovered from the code.
 
@@ -10,13 +10,13 @@ The implementation terminology and operation verbs below govern current source. 
 | <a id="term-geometry-dependency"></a>Geometry dependency | Presentation contract | A consumer's requirement for valid measured coordinates. A retained SVG stroke consumes local text fragments even when changing its colour leaves glyph metrics intact. |
 | <a id="term-scholarly-convention-binding"></a>Scholarly convention binding | Authored metadata | A versioned identifier retaining the interpretation context of an assertion across changes of Cabinet, reader and appearance. |
 | <a id="term-plum"></a>Plum | Engineering vocabulary | An especially successful observed behaviour whose workload and measurements should be retained through later changes. Fast Document opening and responsive typing are the I-B examples. |
-| <a id="concept-application"></a>Application | Runtime participant | A definition registers a starter. Each running instance owns its own lifetime, optional Window, operations and private state. Resources and their presentations have separate identities and may be shared by several instances. |
+| <a id="concept-application"></a>Application | Compositional concept and runtime participant | The BlockGraph permits the idea of an ApplicationBlock within another Block or a serialised composition. In the current runtime a definition registers a starter, and each running instance owns its own lifetime, optional Window, operations and private state. Resources and presentations retain separate identities. General ApplicationBlock composition and serialisation remain design possibilities beyond these runtime contracts. |
 | <a id="concept-resident-service"></a>Resident Service | Application role | A registered Application whose ready capability factories remain available independently of the selected Workspace and its consumers. |
 | <a id="concept-service-gateway"></a>Service Gateway | Contract provider | A resident Application negotiates domain access through established authorities. This sense is separate from the editor's input gateway. |
 | <a id="concept-agent-execution"></a>Agent execution | Scoped participation | One bounded invocation of a registered provider, with independently expiring data access and result delivery. |
 | <a id="concept-agent-proposal"></a>Agent proposal | Derived state | An attributed suggestion eligible for review within its source and task scope. A later authoring operation admits the annotation and manual Save acknowledges storage. |
-| <a id="concept-document"></a>Document | Composite resource | Identifiable authored content with a live revision, bindings and views. A filename locates a saved representation. A tab hosts a working presentation. |
-| <a id="concept-block"></a>Block | Primitive authored unit | Compositional unit encapsulating content, intrinsic behaviour and presentation, with shared infrastructure available through contracts. “Block” in older code can also mean a mounted imperative object. |
+| <a id="concept-document"></a>Document | Logical container | An identifiable DocumentBlock containing zero or more elements. It can be empty and live entirely in memory. A filename can locate a saved representation, while an editor or tab supplies a presentation. |
+| <a id="concept-block"></a>Block | Unit of composition | Can encapsulate content, intrinsic behaviour and presentation, with shared infrastructure available through contracts. Content equivalence, identifier continuity and a transclusion binding describe different relationships. “Block” in older code can also mean a mounted imperative object. |
 | <a id="concept-container"></a>Container | Role | A Block or arrangement that holds members under stated ownership rules. Membership alone does not imply deletion rights. |
 | <a id="concept-placement"></a>Placement / occurrence | Structural primitive / derived role | A placement records where or how identified content participates in an authored arrangement. Workspace placements can also record window geometry or stacking. An occurrence is one appearance in a projection and has its own presentation lifetime. A Space surface occurrence can have arrangement-specific identity. |
 | <a id="concept-projection"></a>Projection | Derived representation | A selected root or object represented for a view. A saved fact projection is a different, evidence-bearing derivation. Qualify the word at the boundary. |
@@ -24,10 +24,10 @@ The implementation terminology and operation verbs below govern current source. 
 | <a id="concept-position"></a>Position / Range | Primitives | A boundary and an interval in a declared coordinate system. Name inclusivity, unit, block and direction where applicable. |
 | <a id="concept-anchor"></a>Anchor | Role | A position with affinity, or a durable locator of an object/passage. A geometric attachment point has a third lifetime. Qualify each use. |
 | <a id="concept-selection"></a>Selection / caret | Session state | Anchor and head in an occurrence, with direction and possibly secondary selections. A caret is a collapsed selection or insertion boundary in context. |
-| <a id="concept-standoff-property"></a>Standoff property | Composite annotation | Typed meaning, value and metadata attached to an extent or point. An annotation can reference a definition. Its renderer and Entity target have different lifetimes. |
+| <a id="concept-standoff-property"></a>Standoff property | External mark | An intention anchored by reference to an extent or point independently of the content hierarchy. A mark can be authored or temporary and can overlap other marks. An authored mark belongs to its Document. Where it has a graph representation, independent graph associations have their own authority. |
 | <a id="concept-entity"></a>Entity / Mention | Primitive identity / evidence | An Entity is a scoped referent with stable identity. A mention reports an authored reference at one or more source ranges. Several names may identify or describe a referent. |
-| <a id="concept-claim"></a>Claim / Claim Qualifier | Composite assertion / role-bearing record | An authored assertion with participants and optional evidence. A qualifier associates a qualifying Entity and role with a Claim. |
-| <a id="concept-trait"></a>Trait | Specialisation | CARDex counts distinct participated Claims whose typename is Trait. A display adjective alone supplies no such assertion. |
+| <a id="concept-claim"></a>Claim / Claim Qualifier | Statement / role-bearing record | A factum can be authored directly in the graph, including disputed or fictional material. It admits n-ary participation and optional evidence and context. A qualifier associates a qualifying Entity and role with a Claim. Authoring Actors and entities participating in the statement have separate roles. |
+| <a id="concept-trait"></a>Trait | Claim specialisation | A statement characterising a subject through a Concept. Historical context and evidence can enrich it. In CARDex, Trait counts concern identified participated Claims of that typename. A display adjective alone supplies no such statement. |
 | <a id="concept-relationship"></a>Relationship | Semantic primitive in context | Explicit, scoped connection among referents. A placement edge, Gloss link and spatial Tether have other owners and operations. |
 | <a id="concept-dossier"></a>Dossier | Candidate composite | Initially a proposed collection of evidence or material. The later [Dossier resource proposal](../specifications/dossier.md) assigns it an identity, revision, composition and authored navigation. A cited Document or Claim keeps its own owner. |
 | <a id="concept-portal"></a>Portal | Composite view | Material providing access to another target such as a block, section or passage. Distinguish its durable definition from the mounted target session. |
@@ -75,6 +75,12 @@ A **Block entity** is an authoritative owned Block, distinct from the scholarly 
 ### Semantic Triangulation
 
 Reciprocal inquiry into a consequential concept through multiple perspectives, such as its purpose, behaviour, boundaries and history. Contributors use these perspectives to expose differences in understanding and preserve significant misunderstandings and their remedies in the project's shared semantic knowledge. [Constitutional principle](../constitution/principles.md#principle-of-semantic-triangulation)
+
+<a id="principle-architectural-mandate"></a>
+
+### Architectural Mandate
+
+The human architect's disposition of substantial inferred architectural work or obligations. A contributor explains the concrete need, alternatives, costs and risk of deferral. Established obligations continue to govern ordinary work. [Constitutional principle](../constitution/principles.md#principle-of-architectural-mandate)
 
 ## Implementation glossary
 
