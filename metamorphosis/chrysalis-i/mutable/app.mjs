@@ -99,7 +99,8 @@ async function startBundledDesktop() {
           context => requireKnowledge(context, graphRead, context.sourceSignal),
           context => {
             const reviewer = context.service(localIdentification);
-            return reviewer && { name: reviewer.declaredActor()?.name, signal: reviewer.participationSignal() };
+            if (!reviewer) return;
+            return { name: reviewer.declaredActor()?.name, signal: reviewer.participationSignal() };
           },
         ),
         createCardexDefinition(context => requireKnowledge(context, graphWrite)),
