@@ -67,7 +67,7 @@ OK
 # todo 0
 # duration_ms 19360.254541
 
-Chrome generated (corrected) exit 0
+Chrome generated (final) exit 0
 4 source files fingerprinted before and after. SHA-256 fingerprints and file presence matched.
 Chrome legacy (awake) exit 0
 4 source files fingerprinted before and after. SHA-256 fingerprints and file presence matched.

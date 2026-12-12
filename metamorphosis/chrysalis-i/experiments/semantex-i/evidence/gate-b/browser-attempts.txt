@@ -79,6 +79,14 @@ exit 0
 {"stage":"Chrome close started","at":"2026-12-12T22:49:31.100Z"}
 {"stage":"Chrome close finished","at":"2026-12-12T22:49:31.169Z"}
 
+[generated retry using the settled selection witness]
+
+exit 0
+{"stage":"waiting for native response before explicit task cancellation","at":"2026-12-12T22:49:56.606Z","host":32307}
+{"stage":"waiting for native response before occurrence retirement","at":"2026-12-12T22:49:58.619Z","host":32307}
+{"stage":"Chrome close started","at":"2026-12-12T22:50:00.012Z"}
+{"stage":"Chrome close finished","at":"2026-12-12T22:50:23.859Z"}
+
 [legacy retry in a fresh Cabinet with display and system sleep inhibited]
 
 exit 0
