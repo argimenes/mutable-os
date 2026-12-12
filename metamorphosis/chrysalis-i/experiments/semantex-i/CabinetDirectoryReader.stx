@@ -1,0 +1,22 @@
+<!-- Glossary. A Cabinet is the exact active directory authority. ../../../ontology/glossary.md#concept-cabinet -->
+<stx:instrument xmlns:stx="urn:mutable:semantex:1"
+  id="CabinetDirectoryReader" controller="CabinetDirectoryController" lifetime="InstrumentInstance">
+  <stx:realises assertion="assertion:SemantexDomainIndependentPrimitives"/>
+  <stx:realises assertion="assertion:SemantexResourceGenerationCoherence"/>
+  <stx:depends specialisation="CabinetDirectoryLatestIntent"/>
+  <stx:declarations>
+    <stx:state name="path" type="string" initial="" owner="InstrumentInstance"/>
+    <stx:resource name="directory"
+      reader="ports.documentDirectory" adapter="CabinetDirectoryListing"
+      intent="controller.directoryIntent" scope="InstrumentInstance"
+      policy="LatestEligibleIntent"/>
+  </stx:declarations>
+  <stx:presentation>
+    <InstrumentPanel title="Cabinet Directory" stx:bind-status="controller.panelStatus">
+      <InstrumentToolbar>
+        <FilterInput label="Cabinet-relative directory" stx:bind-value="local.path" stx:bind-onInput="controller.setPath"/>
+      </InstrumentToolbar>
+      <DirectoryResult stx:bind-result="local.directory"/>
+    </InstrumentPanel>
+  </stx:presentation>
+</stx:instrument>

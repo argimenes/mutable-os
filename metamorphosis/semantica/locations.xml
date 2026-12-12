@@ -30,14 +30,14 @@
   <file path="chrysalis-i/desktop/service-boot.mts" realisationBlob="d26058900e37b07c1b6a7e9eb23511aa5589379e" executableSourceSha256="ad9766685ba73186c8a6b16d2ce303f75b282ced1d9e98fbee8b517c389e84c0">
     <locator ref="anchor:service.cancel-boot-coordinator-wait" annotationLine="53" followingLine="54" />
   </file>
-  <file path="chrysalis-i/experiments/semantex-i/definitions.mts" realisationBlob="002ff71e84e7a86eeb78c85dd13408ad274191c4" executableSourceSha256="9a794d0c7b4ee7a2b70dcefc26ae5e34fddf81ae6c7979b063fa5fcc370d6258">
-    <locator ref="anchor:semantex.admit-ler-application" annotationLine="66" followingLine="67" />
+  <file path="chrysalis-i/experiments/semantex-i/definitions.mts" realisationBlob="22c1c98d2b6ee92f8d02d266abbb18f45b66dcf4" executableSourceSha256="d8839ef590f3955b48141ba9a965d0f11a92bfcc1307ab61857b535dd8938ef5">
+    <locator ref="anchor:semantex.admit-ler-application" annotationLine="73" followingLine="74" />
   </file>
-  <file path="chrysalis-i/experiments/semantex-i/ler-controller.ts" realisationBlob="f65b86ad83b5e17a29d13c9458a10d92ec134ec0" executableSourceSha256="6318cee959aa62f0dd3335c477acc9d93a8a68da79809e4b71c3684d0f634d84">
-    <locator ref="anchor:semantex.consume-ler-membership" annotationLine="386" followingLine="387" />
+  <file path="chrysalis-i/experiments/semantex-i/ler-controller.ts" realisationBlob="5491264ce527e48b8170e57f95ccc1a09a31486f" executableSourceSha256="71e0a0e00413d2b352bc6e1d9705a1fae84745b212e15da84b15ef9da4c0b70b">
+    <locator ref="anchor:semantex.consume-ler-membership" annotationLine="421" followingLine="422" />
   </file>
-  <file path="chrysalis-i/experiments/semantex-i/primitive-adapters.ts" realisationBlob="d69327e762a3647b1ce5565abaa768155e66160a" executableSourceSha256="b9ab1a6c2b4f0c065439b0b9d3375bbef5bf20249a02f6c1c3f9cd830a7f6a61">
-    <locator ref="anchor:semantex.read-latest-exact-record" annotationLine="39" followingLine="40" />
+  <file path="chrysalis-i/experiments/semantex-i/primitive-adapters.ts" realisationBlob="9782b7ed86ac154547bd4c2125e6dfb245622717" executableSourceSha256="7a7d92f353615c3c9bf3290f28addb59587b88ac8b3e9573d61474b5953aebec">
+    <locator ref="anchor:semantex.read-latest-exact-record" annotationLine="31" followingLine="32" />
   </file>
   <file path="chrysalis-i/extensions/edition-context.mts" baselineBlob="51cf391ac45f4d24aa2ffa18a5c3c18215ef91d9" realisationBlob="6473c8fee5d0389b7e759dc12e07a18f2e1b7f2f" executableSourceSha256="9a6805a70054a052c9181389d0e9ed4eef35fc532140b596923aec1efcb5de5e">
     <locator ref="anchor:edition.author-qualified-entity" annotationLine="322" followingLine="323" />

@@ -4,7 +4,8 @@ Glossary. A candidate is evidence to qualify under the
 """
 import unittest
 from pathlib import Path
-from compiler import CompileError, compile_instrument
+import json
+from compiler import CompileError, InstrumentCompiler, compile_instrument, read_markup
 
 HERE = Path(__file__).parent
 
@@ -20,6 +21,31 @@ class PrimitiveDeclarations(unittest.TestCase):
             self.assertIn('readLatestExactRecord', tsx)
             self.assertTrue(all(item['generatedLine'] > 0 for item in trace['declarations']))
             self.assertIn('Semantex.PrimitiveReuseAndRetirement', trace['candidateScenarios'])
+
+    def test_real_directory_and_edition_observation_declarations_are_independently_typed(self):
+        directory = (HERE / 'CabinetDirectoryReader.stx').read_text()
+        ler = (HERE / 'LERIIB.stx').read_text()
+        tsx, trace = compile_instrument('CabinetDirectoryReader.stx', directory)
+        self.assertEqual((tsx, trace), compile_instrument('CabinetDirectoryReader.stx', directory))
+        self.assertIn('CabinetDirectoryDeclarations as DeclarationContext', tsx)
+        self.assertIn('bindCabinetDirectory(context.ports.documentDirectory', tsx)
+        self.assertIn('Semantex.CrossDomainAdapterReuse', trace['candidateScenarios'])
+        view, trace = compile_instrument('LERIIB.stx', ler)
+        self.assertEqual((view, trace), compile_instrument('LERIIB.stx', ler))
+        self.assertIn('observeEditionMembership', view)
+        self.assertEqual(view.count('observeKnowledgeChanges(context.'), 1)
+        self.assertNotIn('readLatestExactRecord', view)
+        for mutation in (
+            lambda c: c['primitiveAdapters']['CabinetDirectoryListing'].update(output='accessor:string'),
+            lambda c: c['primitiveAdapters']['CabinetDirectoryListing'].update(kind='observe'),
+            lambda c: c['controllers']['CabinetDirectoryController']['ports'].update(documentDirectory='document-writer'),
+            lambda c: c['controllers']['CabinetDirectoryController'].update(declarationType='arbitrary.code()'),
+        ):
+            catalogue = json.loads((HERE / 'catalogue.json').read_text())
+            mutation(catalogue)
+            with self.assertRaises(CompileError):
+                InstrumentCompiler('CabinetDirectoryReader.stx', catalogue).compile(
+                    read_markup('CabinetDirectoryReader.stx', directory))
 
     def test_invalid_declarations_refuse(self):
         name = 'ExactRecord.stx'

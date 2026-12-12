@@ -12,7 +12,9 @@
   "roles": [],
   "dependencies": [],
   "candidateScenarios": [
-    "Semantex.PrimitiveReuseAndRetirement"
+    "Semantex.CrossDomainAdapterReuse",
+    "Semantex.PrimitiveReuseAndRetirement",
+    "Semantex.ReaderRetiresAfterDelivery"
   ],
   "sites": [
     {

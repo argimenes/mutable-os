@@ -8,7 +8,12 @@ export interface LERCounters {
   /** Current admitted experimental LER membership registrations. */ membership: number;
   /** Current Block excerpt registrations owned by visible experimental detail. */ excerpts: number;
   /** Current logical Knowledge observations requested by eligible experimental occurrences. */ knowledge: number;
-  /** Cumulative row handles visited by filter and placement array passes. */ rowVisits: number;
+  /** Cumulative row handles examined by explicit order, affected removal, placement and order publication. */
+  rowVisits: number;
+  /** Cumulative invocations of the LER placement and sorting comparison. */
+  orderComparisons: number;
+  /** Cumulative array insertions of affected handles. Actual DOM moves are counted separately. */
+  affectedPlacements: number;
 }
 
 /** Charge a registration only after the real provider accepts its request.

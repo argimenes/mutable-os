@@ -34,7 +34,9 @@ test('a registration that returns after reentrant retirement is withdrawn exactl
 test('uncooperative old results are unable to replace a newer read or a retired owner', async () => {
   const owner = new AbortController();
   const results = new Map<string, ReturnType<typeof Promise.withResolvers<KnowledgeInspection>>>();
+  const readerScope = new AbortController();
   const reader = {
+    lifetime: readerScope.signal,
     inspect(_family, target) {
       const result = Promise.withResolvers<KnowledgeInspection>();
       results.set(String(target), result);
@@ -52,9 +54,10 @@ test('uncooperative old results are unable to replace a newer read or a retired 
   await setImmediate();
   assert.equal(holder.status(), 'Current Entity · newer');
   holder.select({ target: 'closed' });
-  owner.abort();
+  readerScope.abort();
+  assert.equal(holder.status(), 'Entity reader retired');
   results.get('closed')!.resolve({ status: 'resolved', record: { id: 'closed', name: 'closed' } });
   await setImmediate();
-  assert.equal(holder.status(), 'Reading Entity…');
+  assert.equal(holder.status(), 'Entity reader retired');
   holder.dispose();
 });

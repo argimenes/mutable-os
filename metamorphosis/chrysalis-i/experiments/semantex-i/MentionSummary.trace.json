@@ -16,6 +16,7 @@
     "MentionProjection.ResonanceWithoutLER",
     "MentionProjection.RetireAndReacquireDemand",
     "Semantex.AbsentGatewayAndDemandCleanup",
+    "Semantex.CrossDomainAdapterReuse",
     "Semantex.LERIndependentOccurrence"
   ],
   "sites": [

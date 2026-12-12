@@ -99,10 +99,13 @@
     "Reference.EntityRename",
     "Reference.RetiredAndRestored",
     "Semantex.AbsentGatewayAndDemandCleanup",
+    "Semantex.CrossDomainAdapterReuse",
     "Semantex.LERBoundedWorkAndIdentity",
     "Semantex.LERIndependentOccurrence",
     "Semantex.LEROfflineAndExplicitCommands",
+    "Semantex.LocalCollectionPlacement",
     "Semantex.PrimitiveReuseAndRetirement",
+    "Semantex.ReaderRetiresAfterDelivery",
     "Semantex.StaticBindingsAndTrace"
   ],
   "sites": [

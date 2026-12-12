@@ -9,10 +9,12 @@ import { batch, createSignal, type Accessor } from 'solid-js';
 import { entityReferenceFromKey, entityReferenceKey, isCabinetKnowledgeTarget } from '@metamorphosis/chrysalis-i1/knowledge/identity';
 import { armSemanticBrush, linkCapturedSelection } from '../../mutable/semantic-authoring.mjs';
 import { mountReferenceInterpretations } from '../../mutable/reference-interpretation-ui.mjs';
-import { observeKnowledgeCommits, report } from '../../mutable/ui.mjs';
+import { report } from '../../mutable/ui.mjs';
 import type { MentionSource, PassageSource } from '../../extensions/edition-ports.mts';
 import type { KnowledgeInspection, KnowledgeReader, KnowledgeRecord, KnowledgeTarget } from '../../mutable/knowledge-contracts.mts';
 import { countLiveRegistration, type LERCounters } from './qualification-counters';
+import type { EditionMembershipPort, EditionMembershipUpdate } from './membership-adapter';
+import type { KnowledgeCommit } from './primitive-adapters';
 import type { Choice, Excerpt, MountSlot, RowCommand } from './components';
 
 type Properties = ReadonlyMap<number, readonly number[]>;
@@ -55,6 +57,12 @@ export interface LERController {
   /** Status of this occurrence's temporary selection input mode. */ brushStatus: Accessor<string>;
   /** Release this occurrence's brush, when armed. */ cancelBrush: () => void;
   /** Explicitly chosen detail target for the independent read declaration. */ inspectionTarget: Accessor<SemanticTarget | undefined>;
+  /** Install an initial membership snapshot or apply only reported affected keys. */
+  applyMembershipUpdate: (update: EditionMembershipUpdate) => void;
+  /** Refresh canonical resolution for one exact affected Entity key. */
+  applyKnowledgeNotice: (event: KnowledgeCommit) => void;
+  /** Narrow admission data for the independently registered edition observer. */
+  mentionProjection: EditionMembershipPort;
   /** Ordered handles whose identity survives updates and reordering. */ visibleRows: Accessor<readonly EntityRow[]>;
 }
 
@@ -64,6 +72,7 @@ interface EntityRow {
   /** Lookup address derived from that key, independent of record revisions. */ target: SemanticTarget;
   /** Current edition-owned mapping from Property to Segment handles. */ properties: Properties;
   /** Increment on request submission; matching settlement alone may publish. */ request: number;
+  /** Position in the last published order. Check the handle at this position before reuse. */ visibleIndex: number;
   /** Latest eligible title or original lexical fallback. */ name: Accessor<string>;
   /** Number of Segments in this group, computed from affected membership. */ count: Accessor<number>;
   /** Replace this group's presentation count only. */ setCount: (value: number) => void;
@@ -186,16 +195,26 @@ export function createLERController(admission: LERAdmission): LERController {
   /** Preserve browser focus if Solid moves the same keyed DOM node. */
   function publishRowOrder(order: readonly EntityRow[]) {
     const previous = visibleRows();
-    if (previous.length === order.length && order.every((row, index) => row === previous[index])) return;
+    if (previous.length === order.length && order.every((row, index) => {
+      if (counters) counters.rowVisits++;
+      return row === previous[index];
+    })) return;
     const focussed = panel.contains(document.activeElement) ? document.activeElement as HTMLElement : undefined;
+    for (const [index, row] of order.entries()) {
+      row.visibleIndex = index;
+      if (counters) counters.rowVisits++;
+    }
     setVisibleRows(order);
     if (focussed) queueMicrotask(() => {
       if (!signal.aborted && focussed.isConnected && document.activeElement === document.body)
         focussed.focus({ preventScroll: true });
     });
   }
-  const compare = (a: EntityRow, b: EntityRow) =>
-    (sort() === 'Frequency' ? b.count() - a.count() : 0) || a.name().localeCompare(b.name()) || a.identity.localeCompare(b.identity);
+  const compare = (a: EntityRow, b: EntityRow) => {
+    if (counters) counters.orderComparisons++;
+    return (sort() === 'Frequency' ? b.count() - a.count() : 0) ||
+      a.name().localeCompare(b.name()) || a.identity.localeCompare(b.identity);
+  };
   const matches = (row: EntityRow) => (row.name() + ' ' + row.identity).toLowerCase().includes(filter().toLowerCase());
   function publishExplicitOrder() {
     if (counters) counters.rowVisits += rows.size;
@@ -206,6 +225,21 @@ export function createLERController(admission: LERAdmission): LERController {
    * downstream Solid retains existing handles and their mounted DOM. */
   function repositionRows(affected: ReadonlySet<EntityRow>) {
     const previous = visibleRows();
+    if (affected.size === 1) {
+      const only = affected.values().next().value!;
+      const at = only.visibleIndex;
+      const visible = previous[at] === only;
+      const included = rows.get(only.identity) === only && matches(only);
+      if (!visible && !included) return;
+      if (visible && included) {
+        const lower = previous[at - 1];
+        const upper = previous[at + 1];
+        if (counters) counters.rowVisits += 1 + Number(!!lower) + Number(!!upper);
+        // A single changed row whose neighbours still bracket it owns no
+        // structural DOM work. Keep the existing array and Solid order.
+        if ((!lower || compare(lower, only) <= 0) && (!upper || compare(only, upper) <= 0)) return;
+      }
+    }
     if (counters) counters.rowVisits += previous.length;
     const remaining = previous.filter(row => !affected.has(row));
     for (const row of affected) {
@@ -218,6 +252,7 @@ export function createLERController(admission: LERAdmission): LERController {
         else high = middle;
       }
       remaining.splice(low, 0, row);
+      if (counters) counters.affectedPlacements++;
     }
     publishRowOrder(remaining);
   }
@@ -315,7 +350,7 @@ export function createLERController(admission: LERAdmission): LERController {
       },
     });
     const row: EntityRow = {
-      identity, target, properties: new Map(), request: 0, count, setCount, setResolved, name,
+      identity, target, properties: new Map(), request: 0, visibleIndex: -1, count, setCount, setResolved, name,
       expanded: () => expanded() === row,
       toggleExpanded() {
         const previous = expanded();
@@ -382,28 +417,50 @@ export function createLERController(admission: LERAdmission): LERController {
     });
   }
 
-  /** Install independent mention demand even when Graph is unavailable. */
+  /** The adapter hands off the initial source Map before any membership delta. */
   /* <site id="semantex.consume-ler-membership" contributes="assertion:MentionProjectionConsumerIndependence"/> */
-  function connectMentionDemand(qualifiedCabinet?: string) {
-    if (signal.aborted) return;
-    try {
-      groups = source.observe(applyMembershipChanges, signal, qualifiedCabinet);
-      cabinet = qualifiedCabinet;
-    } catch (error) {
-      if (!qualifiedCabinet || signal.aborted) throw error;
-      groups = source.observe(applyMembershipChanges, signal);
+  function applyMembershipUpdate(update: EditionMembershipUpdate) {
+    switch (update.kind) {
+      case 'initial':
+        groups = update.groups;
+        applyMembershipChanges(groups.keys());
+        return;
+      case 'delta':
+        applyMembershipChanges(update.keys);
+        return;
+      case 'qualified': {
+        const previous = expanded();
+        const qualifiedKey = previous && entityReferenceKey(previous.target, update.cabinet);
+        const oldProperty = previous?.properties.keys().next().value;
+        cabinet = update.cabinet;
+        batch(() => {
+          applyMembershipChanges(update.keys);
+          // The edition can rekey a locally opened UUID during qualification.
+          // Preserve that open intent only if the exact native Property is
+          // still represented by the qualified successor.
+          if (previous && qualifiedKey && qualifiedKey !== previous.identity && oldProperty !== undefined) {
+            const successor = rows.get(qualifiedKey);
+            if (successor?.properties.has(oldProperty)) {
+              setExpanded(successor);
+              successor.refreshExpanded();
+            }
+          }
+          for (const row of rows.values()) if (!pending.has(row)) queueRowResolution(row);
+        });
+      }
     }
-    countLiveRegistration(counters, 'membership', signal);
-    if (cabinet) observeKnowledgeCommits(reader, (event: { kind: string; id: string; target?: KnowledgeTarget }) => {
-      if (event.kind !== 'entities') return;
-      const key = entityReferenceKey(event.target ?? event.id, cabinet);
-      const row = key && rows.get(key);
-      if (row) queueRowResolution(row);
-    }, signal);
-    if (cabinet) countLiveRegistration(counters, 'knowledge',
-      reader.lifetime ? AbortSignal.any([signal, reader.lifetime]) : signal);
-    applyMembershipChanges(groups.keys());
   }
+  function applyKnowledgeNotice(event: KnowledgeCommit) {
+    if (!cabinet || event.kind !== 'entities') return;
+    const key = entityReferenceKey(event.target ?? event.id, cabinet);
+    const row = key && rows.get(key);
+    if (row) queueRowResolution(row);
+  }
+  const mentionProjection: EditionMembershipPort = {
+    source, reader,
+    admitted: scope => countLiveRegistration(counters, 'membership', scope),
+    failed: reportCommandError,
+  };
 
   signal.addEventListener('abort', () => {
     expanded()?.retire();
@@ -416,15 +473,13 @@ export function createLERController(admission: LERAdmission): LERController {
   }, { signal, once: true });
   source.observeResonance?.(updateResonance, signal);
   passages?.observeSelection?.(setCanLink, signal);
-  void (reader.referenceCabinet?.(signal) ?? Promise.resolve(undefined))
-    .then(connectMentionDemand, () => connectMentionDemand()).catch(reportCommandError);
   void reader.availability?.(signal).then(result => {
     if (!signal.aborted && !reader.lifetime?.aborted) setKnowledgeStatus(result.status === 'populated' ? 'Cabinet Knowledge is available' :
       result.message ?? (result.status === 'empty' ? 'Cabinet Knowledge is empty' : 'Cabinet Knowledge unavailable'));
   }, () => { if (!signal.aborted) setKnowledgeStatus('Cabinet Knowledge unavailable'); });
 
   return {
-    panelStatus, filter, sort, inspectionTarget: () => expanded()?.target, sortOptions, resonance, knowledgeStatus, visibleRows,
+    panelStatus, filter, sort, applyMembershipUpdate, applyKnowledgeNotice, mentionProjection, inspectionTarget: () => expanded()?.target, sortOptions, resonance, knowledgeStatus, visibleRows,
     setFilter: value => {
       updateFilter(value);
       if (highlighted && !matches(highlighted)) highlighted.clearHighlight();
@@ -445,3 +500,15 @@ export function createLERController(admission: LERAdmission): LERController {
 
 /** Structural presentation contract shared by the alternate LER compositions. */
 export type LERIIAController = LERController;
+
+
+/** The registered declaration context for the new LER. Its one Graph
+ * observation serves bounded row invalidation, with no parallel exact read. */
+export interface LERIIBDeclarations {
+  /** Actual instrument/source owner. */ signal: AbortSignal;
+  /** Independently admitted ports with different authority and lifetimes. */
+  ports: { mentionProjection: EditionMembershipPort; knowledgeReader: KnowledgeReader };
+  /** The controller's typed publication endpoints. */
+  controller: Pick<LERController, 'applyMembershipUpdate' | 'applyKnowledgeNotice'>;
+}
+export type LERIIBController = LERController;

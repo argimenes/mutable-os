@@ -26,7 +26,8 @@ await fs.mkdir(output, { recursive: true });
 const cabinet = path.join(root, 'cabinet');
 const filename = 'Michelangelo.ink';
 const source = path.join(cabinet, filename);
-const title = 'LER · Semantex';
+const iiB = process.env.SEMANTEX_IIB === '1';
+const title = iiB ? 'LER · Semantex II-B' : 'LER · Semantex';
 const absentGraph = process.env.SEMANTEX_ABSENT_GRAPH === '1';
 const constructive = process.env.SEMANTEX_PRIMITIVES === '1';
 const florence = '671ee7e7-ae1b-4a5a-9591-b40203d5108f';
@@ -47,10 +48,13 @@ const errors = [];
 const requests = [];
 let holdReferences;
 let holdInspection;
+let holdDirectory;
 let addOfflineFailure = false;
 
 try {
   await fs.mkdir(path.join(cabinet, '.mutable'), { recursive: true });
+  await fs.mkdir(path.join(cabinet, 'first', 'stale-child'), { recursive: true });
+  await fs.mkdir(path.join(cabinet, 'second', 'current-child'), { recursive: true });
   const store = openCabinetKnowledge(cabinet);
   const record = store.write({ id: florence, operationId: randomUUID(), expected: null, fields: { name: 'Florence', description: 'City in Tuscany' } }).record;
   const siena = store.write({ id: randomUUID(), operationId: randomUUID(), expected: null,
@@ -106,6 +110,16 @@ try {
       gate.released.resolve();
       return;
     }
+    if (holdDirectory && request.op === 'list' && request.key === 'first') {
+      const gate = holdDirectory;
+      holdDirectory = undefined;
+      const response = await route.fetch();
+      gate.arrived.resolve();
+      await gate.deliver.promise;
+      await route.fulfill({ response }).catch(() => {});
+      gate.released.resolve();
+      return;
+    }
     if (holdReferences && request.op === 'knowledge-references') {
       const gate = holdReferences;
       holdReferences = undefined;
@@ -132,8 +146,10 @@ try {
     await qualifyConstructiveReads(page, flint, siena.id, bytes);
   } else if (absentGraph) {
     await qualifyAbsentGraph(page, flint, requests);
+    if (iiB) await qualifyDirectory(page);
   } else {
     await qualifyOnline(page, flint, { example, image, bytes });
+    if (iiB) await qualifyDirectory(page);
   }
   await page.close();
 } finally {
@@ -275,6 +291,45 @@ async function qualifyOnline(page, flint, { example, image, bytes }) {
   }, null, 2));
 }
 
+/** Read two real directories through the Document Gateway. Hold a successful
+ * earlier HTTP response until the newer directory becomes current. */
+async function qualifyDirectory(page) {
+  const directoryTitle = 'Cabinet Directory · Semantex';
+  const directory = panel(page, directoryTitle);
+  const operations = requests.length;
+  await launch(page, directoryTitle);
+  const pathField = directory.getByLabel('Cabinet-relative directory');
+  await directory.getByText(/Michelangelo\.ink/).waitFor();
+  const earlier = { arrived: Promise.withResolvers(), deliver: Promise.withResolvers(), released: Promise.withResolvers() };
+  holdDirectory = earlier;
+  await pathField.fill('first');
+  await earlier.arrived.promise;
+  try {
+    await pathField.fill('second');
+    await directory.getByText('current-child', { exact: true }).waitFor();
+  } finally { earlier.deliver.resolve(); }
+  await earlier.released.promise;
+  assert.equal(await directory.getByText('stale-child', { exact: true }).count(), 0);
+  const refusal = page.waitForResponse(response => {
+    const operation = response.request().postDataJSON();
+    return new URL(response.url()).pathname === '/file' && operation?.op === 'list' && operation.key === '../';
+  });
+  await pathField.fill('../');
+  assert.equal((await refusal).ok(), false, 'The native directory authority refused traversal');
+  await directory.getByRole('status').last().filter({ hasText: /path|outside|permission|relative/i }).waitFor();
+  assert.equal(await directory.getByText('Directory is empty', { exact: true }).count(), 0);
+  await directory.getByRole('button', { name: 'Close ' + directoryTitle }).press('Enter');
+  await directory.waitFor({ state: 'detached' });
+  await launch(page, directoryTitle);
+  assert.equal(await pathField.inputValue(), '');
+  await directory.getByText(/Michelangelo\.ink/).waitFor();
+  const work = requests.slice(operations);
+  assert.equal(work.filter(row => row.op.startsWith('knowledge-')).length, 0);
+  assert.ok(work.some(row => row.op === 'list' && row.key === 'second'));
+  console.log(JSON.stringify({ actualDocumentGatewayList: true, earlierResponseExcluded: true,
+    nativePathRefusal: true, reopenedFresh: true, knowledgeRequests: 0 }));
+}
+
 /** Exercise distinct generated owners over the actual Graph transport. Hold
  * a real earlier response after it has been read from SQLite. */
 async function qualifyConstructiveReads(page, flint, laterId, bytes) {
@@ -330,6 +385,24 @@ async function qualifyConstructiveReads(page, flint, laterId, bytes) {
     assert.equal(state.includes('Current Entity · Siena'), false, 'retired Graph result remains current');
     await ler.getByText('Current Entity · Florence', { exact: true }).waitFor();
     assert.equal(await exact.isVisible(), true);
+    await recordId.fill(florence);
+    await exact.getByText('Entity reader retired', { exact: true }).waitFor();
+    await exact.getByRole('button', { name: 'Close ' + exactTitle }).press('Enter');
+    await exact.waitFor({ state: 'detached' });
+    await launch(page, exactTitle);
+    await recordId.fill(laterId);
+    await exact.getByText('Current Entity · Siena', { exact: true }).waitFor();
+    const pending = createBarrier(florence);
+    holdInspection = pending;
+    await recordId.fill(florence);
+    await pending.arrived.promise;
+    try {
+      await page.evaluate(() => window.semantexWithdrawExactReader());
+      await exact.getByText('Entity reader retired', { exact: true }).waitFor();
+    } finally { pending.deliver.resolve(); }
+    await pending.released.promise;
+    assert.equal(await exact.getByText('Current Entity · Florence', { exact: true }).count(), 0);
+    await ler.getByText('Current Entity · Florence', { exact: true }).waitFor();
   }
   assert.equal(await flint.locator('.tabbar .current').filter({ hasText: '•' }).count(), 0);
   assert.equal(await fs.readFile(source, 'utf8'), bytes);

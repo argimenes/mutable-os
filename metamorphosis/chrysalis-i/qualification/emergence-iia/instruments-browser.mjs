@@ -99,7 +99,12 @@ try {
   page.setDefaultTimeout(8000);
   const errors = [];
   page.on('pageerror', error => { errors.push(error.stack); console.error(error.stack); });
-  await page.addInitScript(() => {
+  await page.addInitScript(measure => {
+    if (measure) {
+      const locationWithMetrics = new URL(location.href);
+      locationWithMetrics.searchParams.set('measure', '1');
+      history.replaceState(null, '', locationWithMetrics);
+    }
     const send = window.fetch.bind(window);
     window.calls = [];
     window.referenceBatches = [];
@@ -122,7 +127,7 @@ try {
       }
       return send(url, options);
     };
-  });
+  }, lerTitle !== 'LER');
   await page.goto(await launchHost());
   const flint = panel(page, 'Flint'), ler = panel(page, lerTitle), scry = panel(page, 'Scry');
   const documentButton = name => flint.locator('.tree button').filter({ hasText: name });
@@ -149,13 +154,23 @@ try {
 
   await selectText(flow, phrases[1], true);
   await launcher(page, lerTitle).click();
-  await count(1);
-  if (qualifiedGroups) await ler.getByRole('button', {name: 'Unrelated witness 0 · 1', exact: true}).waitFor();
+  try {
+    await count(1);
+    if (qualifiedGroups) await ler.getByRole('button', {name: 'Unrelated witness 0 · 1', exact: true}).waitFor();
+  } catch (error) {
+    console.error(JSON.stringify({ stage: 'initial qualified rows', additional, launcher: lerTitle,
+      rows: await ler.locator('.mention-group').count(),
+      status: await ler.getByRole('status').allTextContents(),
+      transport: await page.evaluate(() => ({ operations: calls.slice(-24), referenceBatches })),
+      pageErrors: errors }));
+    throw error;
+  }
   const initialReferenceBatches = await page.evaluate(() => referenceBatches.slice());
   await page.evaluate(() => {
     const list = document.querySelector('.group-list');
     window.beforeMembership = [...list.children].filter(node => !node.textContent.includes('Florence · '));
     window.startMembership = referenceBatches.length;
+    window.workBeforeMembership = window.semantexQualification && { ...window.semantexQualification };
     window.startIdentities = referenceIdentities.length;
     window.membershipMutations = [];
     window.measureMembership = new MutationObserver(records => {
@@ -228,7 +243,16 @@ try {
   for (const n of [3, 4, 5]) { await page.keyboard.press('Control+Shift+z'); await count(n); }
   const membership = await page.evaluate(() => {
     measureMembership.disconnect();
+    const work = window.semantexQualification;
+    const prior = window.workBeforeMembership;
     return {
+      controllerWork: work && prior ? {
+        rowVisits: work.rowVisits - prior.rowVisits,
+        orderComparisons: work.orderComparisons - prior.orderComparisons,
+        affectedPlacements: work.affectedPlacements - prior.affectedPlacements,
+        membershipScopeChange: work.membership - prior.membership,
+        knowledgeScopeChange: work.knowledge - prior.knowledge,
+      } : undefined,
       buckets: beforeMembership.length,
       recreated: beforeMembership.filter(node => !node.isConnected).length,
       batches: referenceBatches.slice(startMembership),
@@ -258,6 +282,7 @@ try {
     const list = document.querySelector('.group-list');
     window.nodesBeforeTyping = [...list.children];
     window.startedTyping = calls.length;
+    window.workBeforeTyping = window.semantexQualification && { ...window.semantexQualification };
     window.rowChanges = 0;
     window.observeTyping = new MutationObserver(changes => { window.rowChanges += changes.length; });
     observeTyping.observe(list, { childList: true, subtree: true, attributes: true, characterData: true });
@@ -269,11 +294,15 @@ try {
     const prior = nodesBeforeTyping;
     return {
       fileRequests: calls.length - startedTyping, rowChanges,
+      controllerRowVisits: window.semantexQualification && window.semantexQualification.rowVisits - window.workBeforeTyping.rowVisits,
+      controllerComparisons: window.semantexQualification && window.semantexQualification.orderComparisons - window.workBeforeTyping.orderComparisons,
       retainedRows: prior.filter(node => node.isConnected).length, totalRows: prior.length,
     };
   });
   assert.equal(typing.fileRequests, 0);
   assert.equal(typing.rowChanges, 0);
+  assert.equal(typing.controllerRowVisits ?? 0, 0);
+  assert.equal(typing.controllerComparisons ?? 0, 0);
   assert.equal(typing.retainedRows, typing.totalRows);
   assert.notEqual(await flow.textContent(), beforeTyping);
   await page.keyboard.press('Control+z');

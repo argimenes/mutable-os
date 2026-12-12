@@ -1,0 +1,75 @@
+{
+  "instrument": "CabinetDirectoryReader",
+  "source": "CabinetDirectoryReader.stx",
+  "status": "candidate",
+  "assertions": [
+    {
+      "id": "assertion:SemantexDomainIndependentPrimitives",
+      "line": 4,
+      "column": 3
+    },
+    {
+      "id": "assertion:SemantexResourceGenerationCoherence",
+      "line": 5,
+      "column": 3
+    }
+  ],
+  "roles": [],
+  "dependencies": [
+    {
+      "id": "CabinetDirectoryLatestIntent",
+      "line": 6,
+      "column": 3
+    }
+  ],
+  "candidateScenarios": [
+    "Semantex.CrossDomainAdapterReuse",
+    "Semantex.ReaderRetiresAfterDelivery"
+  ],
+  "sites": [
+    {
+      "element": "InstrumentPanel",
+      "line": 15,
+      "column": 5,
+      "generatedLine": 23
+    },
+    {
+      "element": "InstrumentToolbar",
+      "line": 16,
+      "column": 7,
+      "generatedLine": 24
+    },
+    {
+      "element": "FilterInput",
+      "line": 17,
+      "column": 9,
+      "generatedLine": 25
+    },
+    {
+      "element": "DirectoryResult",
+      "line": 19,
+      "column": 7,
+      "generatedLine": 27
+    }
+  ],
+  "declarations": [
+    {
+      "id": "path",
+      "kind": "state",
+      "line": 8,
+      "column": 5,
+      "generatedLine": 10
+    },
+    {
+      "id": "directory",
+      "kind": "resource",
+      "line": 9,
+      "column": 5,
+      "adapter": "CabinetDirectoryListing",
+      "anchor": "anchor:service.negotiate-document-lease",
+      "scope": "InstrumentInstance",
+      "policy": "LatestEligibleIntent",
+      "generatedLine": 15
+    }
+  ]
+}

@@ -4,10 +4,10 @@
  * Glossary. [Lifetime-scoped observation](../../../ontology/glossary.md#concept-lifetime-scoped-observation)
  * qualifies callback entry according to the instrument's current owner.
  */
-import { createEffect, createMemo, createSignal, on, onCleanup, type Accessor } from 'solid-js';
+import { createMemo, createSignal, type Accessor } from 'solid-js';
 import { entityReferenceKey } from '@metamorphosis/chrysalis-i1/knowledge/identity';
-import type { KnowledgeReader, KnowledgeTarget } from '../../mutable/knowledge-contracts.mts';
-import { latestQuery, observeKnowledgeCommits } from '../../mutable/ui.mjs';
+import type { KnowledgeInspection, KnowledgeReader, KnowledgeTarget } from '../../mutable/knowledge-contracts.mts';
+import { bindScopedObservation, bindScopedRead, type ReadState } from './scoped-primitives.ts';
 
 export type KnowledgeCommit = Parameters<Parameters<KnowledgeReader['observe']>[0]>[0];
 
@@ -21,51 +21,54 @@ export interface DeclarationContext {
   };
 }
 
-/** Tie one registered observer to the host and its current Solid owner.
- * Withdrawal during synchronous admission cannot retain a registration. */
+/** Observe native Graph commits for one owner and this independently admitted reader. */
 export function observeKnowledgeChanges(reader: KnowledgeReader, receive: (event: KnowledgeCommit) => void, owner: AbortSignal) {
-  const local = new AbortController();
-  const scope = AbortSignal.any([local.signal, owner]);
-  onCleanup(() => local.abort());
-  if (scope.aborted) return;
-  observeKnowledgeCommits(reader, (event: KnowledgeCommit) => {
-    if (!scope.aborted) receive(event);
-  }, scope);
+  bindScopedObservation(owner, reader.lifetime, (emit, scope) => reader.observe(emit, scope), receive);
 }
 
-/** Deliver only the latest exact inspection in this instrument. A new intent
- * cancels the existing request even when it clears selection entirely.
- */
+/** Read the selected exact target through Graph. Transport outcomes remain
+ * structured until the instrument's presentation chooses its wording. */
 /* <site id="semantex.read-latest-exact-record" contributes="assertion:KnowledgeObserverEligibility assertion:GraphGenerationScopedReadCoherence"/> */
+export function bindExactKnowledgeInspection(
+  reader: KnowledgeReader,
+  selected: DeclarationContext['controller']['inspectionIntent'],
+  owner: AbortSignal,
+) {
+  const inspect = reader.inspect?.bind(reader);
+  const port = inspect && reader.lifetime
+    ? { lifetime: reader.lifetime, read: (intent: { target: string | KnowledgeTarget }, request: AbortSignal) =>
+        inspect('entities', intent.target, request) }
+    : undefined;
+  return bindScopedRead(selected, port, owner);
+}
+
+/** Preserve the historical II-A StatusRegion binding. Current results are
+ * withdrawn synchronously on retirement of the exact admitted reader. */
 export function readLatestExactRecord(
   reader: KnowledgeReader,
   selected: DeclarationContext['controller']['inspectionIntent'],
   owner: AbortSignal,
 ): Accessor<string> {
-  const local = new AbortController();
-  const scope = AbortSignal.any([local.signal, owner]);
-  const [status, setStatus] = createSignal('No exact Entity selected');
-  const readLatest = latestQuery(scope);
-  onCleanup(() => local.abort());
-  createEffect(on(selected, intent => {
-    if (scope.aborted) return;
-    setStatus(intent ? 'Reading Entity…' : 'No exact Entity selected');
-    void readLatest(async (request: AbortSignal) => {
-      if (!intent) return 'No exact Entity selected';
-      if (!reader.inspect) return 'Entity inspection unavailable';
-      try {
-        const result = await reader.inspect('entities', intent.target, request);
-        if (result.status === 'resolved' && result.record) return 'Current Entity · ' + result.record.name;
-        if (result.status === 'retired') return 'Retired Entity · ' + (result.record?.name ?? '');
-        if (result.status === 'missing') return 'Entity missing';
-        return 'Entity inspection unavailable';
-      } catch (error) {
-        if ((error as { code?: string })?.code === 'changed') return 'Record changed during inspection. Select it again.';
-        return 'Entity inspection unavailable';
-      }
-    }, setStatus);
-  }));
-  return status;
+  const state = bindExactKnowledgeInspection(reader, selected, owner);
+  return () => describeEntityInspection(state());
+}
+
+function describeEntityInspection(state: ReadState<KnowledgeInspection>): string {
+  switch (state.kind) {
+    case 'idle': return 'No exact Entity selected';
+    case 'pending': return 'Reading Entity…';
+    case 'retired': return 'Entity reader retired';
+    case 'unavailable': return 'Entity inspection unavailable';
+    case 'changed': return 'Record changed during inspection. Select it again.';
+    case 'refused':
+    case 'failed': return state.diagnostic;
+    case 'resolved': {
+      const { status, record } = state.value;
+      if (status === 'resolved' && record) return 'Current Entity · ' + record.name;
+      if (status === 'retired') return 'Retired Entity · ' + (record?.name ?? '');
+      return status === 'missing' ? 'Entity missing' : 'Entity inspection unavailable';
+    }
+  }
 }
 
 /** Invalidate a selected read only for a matching committed Entity. Other

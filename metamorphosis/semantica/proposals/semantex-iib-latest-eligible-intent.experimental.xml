@@ -31,4 +31,13 @@
     <witness template="SupersedeAndRetireResult" scenario="scenario:Semantex.ReaderRetiresAfterDelivery" extent="real current and pending Graph result invalidation; independent scopes and reactivation"/>
     <refinement>Qualified identity includes the correct Cabinet and family. Observed mutation may supersede the current read; exact commit receipt remains a distinct concept.</refinement>
   </specialisation>
+  <specialisation id="CabinetDirectoryLatestIntent" pattern="LatestEligibleIntent" status="proposed">
+    <bind role="Consumer" concept="concept:Application" aspect="one independent Cabinet directory instrument"/>
+    <bind role="Intent" concept="concept:ListCabinetDirectory" aspect="the selected Cabinet-relative directory under the captured activation"/>
+    <bind role="Acquisition" concept="concept:ServiceCapabilityAcquisition" aspect="one Document Gateway borrow narrowed to the prepared Cabinet"/>
+    <bind role="Presentation" concept="concept:Application" aspect="its read-only directory status and results"/>
+    <realises obligation="CurrentPublication" assertion="assertion:SemantexResourceGenerationCoherence"/>
+    <realises obligation="RetireCurrentStatus" assertion="assertion:SemantexResourceGenerationCoherence"/>
+    <witness template="SupersedeAndRetireResult" scenario="scenario:Semantex.CrossDomainAdapterReuse" extent="real Document Gateway listing, independently of Graph"/>
+  </specialisation>
 </architectural-generics-fragment>

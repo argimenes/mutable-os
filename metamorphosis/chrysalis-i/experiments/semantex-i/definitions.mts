@@ -8,6 +8,10 @@
 import { render } from 'solid-js/web';
 import { createComponent } from 'solid-js';
 import { editionPorts } from '@metamorphosis/chrysalis-i1/edition';
+import { documentAccess } from '@metamorphosis/chrysalis-i1/desktop/document-access';
+import type { ParticipantResources } from '../../mutable/resource-contracts.mts';
+import { bindCabinetDirectoryReaderReads, CabinetDirectoryReader, createCabinetDirectoryReaderState } from './CabinetDirectoryReader.generated';
+import { cabinetDirectoryReader } from './cabinet-directory';
 import type { ApplicationContext, ApplicationDefinition } from '@metamorphosis/chrysalis-i1/desktop';
 import type { createRenderingEnvironments } from '@metamorphosis/chrysalis-i1/html';
 import { graphRead, graphReconcile } from '../../mutable/graph-gateway.mjs';
@@ -20,14 +24,17 @@ import { MentionSummary } from './MentionSummary.generated';
 import { createLERController } from './ler-controller';
 import { LERIIA, createLERIIAState, bindLERIIAReads } from './LERIIA.generated';
 import { ExactRecord, createExactRecordState, bindExactRecordReads } from './ExactRecord.generated';
-import { bindInspectionIntent } from './primitive-adapters';
+import { bindInspectionIntent, observeKnowledgeChanges } from './primitive-adapters';
+import { observeEditionMembership } from './membership-adapter';
+import { bindLERIIBReads, createLERIIBState, LERIIB } from './LERIIB.generated';
 import type { ExactRecordController } from './exact-record-controller';
 import { isLocalEntityGuid } from '@metamorphosis/chrysalis-i1/knowledge/identity';
-import type { LERCounters } from './qualification-counters';
+import { countLiveRegistration, type LERCounters } from './qualification-counters';
 import { readMentionSummary } from './summary';
 
 export const semantexLERKey = 'mutable/semantex-ler@1';
 export const semantexIIALERKey = 'mutable/semantex-iia-ler@1';
+export const semantexIIBLERKey = 'mutable/semantex-iib-ler@1';
 
 interface IdentificationRead {
   /** Detached declaration for the current Profile. */ declaredActor(): { name: string; id: string } | undefined;
@@ -68,11 +75,11 @@ export function semantexLERDefinition(
   environment: ReturnType<typeof createRenderingEnvironments>,
   besideLegacy: boolean,
   counters?: LERCounters,
-  constructive = false,
+  constructive: false | true | 'ii-b' = false,
 ): ApplicationDefinition {
   return {
-    key: constructive ? semantexIIALERKey : semantexLERKey,
-    title: constructive ? 'LER · Semantex II-A' : 'LER · Semantex', icon: 'browse', persistent: false,
+    key: constructive === 'ii-b' ? semantexIIBLERKey : constructive ? semantexIIALERKey : semantexLERKey,
+    title: constructive === 'ii-b' ? 'LER · Semantex II-B' : constructive ? 'LER · Semantex II-A' : 'LER · Semantex', icon: 'browse', persistent: false,
     requires: [editionPorts.mentions.key],
     start(context) {
       const source = editionPorts.mentions.read(context);
@@ -92,7 +99,7 @@ export function semantexLERDefinition(
         }).catch(report);
       };
       mountForSource(context, signal => render(() => {
-        const presentationState = constructive ? createLERIIAState() : undefined;
+        const presentationState = constructive === 'ii-b' ? createLERIIBState() : constructive ? createLERIIAState() : undefined;
         const controller = createLERController({
           presentationState,
           panel, source, reader, signal, counters, inspect: acquired ? inspect : undefined,
@@ -104,9 +111,25 @@ export function semantexLERDefinition(
           authoring: () => AbortSignal.any([reader.lifetime ?? signal,
             identification()?.participationSignal() ?? AbortSignal.abort()]),
         });
-        if (!presentationState) return createComponent(LER, { controller });
+        if (acquired) countLiveRegistration(counters, 'knowledge',
+          reader.lifetime ? AbortSignal.any([signal, reader.lifetime]) : signal);
+        if (constructive === 'ii-b' && presentationState) {
+          const reads = bindLERIIBReads({ signal, ports: { mentionProjection: controller.mentionProjection, knowledgeReader: reader }, controller });
+          return createComponent(LERIIB, { controller, local: { ...presentationState, ...reads } });
+        }
+        observeEditionMembership(controller.mentionProjection, controller.applyMembershipUpdate, signal);
+        if (!presentationState) {
+          observeKnowledgeChanges(reader, controller.applyKnowledgeNotice, signal);
+          return createComponent(LER, { controller });
+        }
         const inspection = bindInspectionIntent(controller.inspectionTarget);
-        const resources = bindLERIIAReads({ signal, ports: { knowledgeReader: reader }, controller: inspection });
+        const resources = bindLERIIAReads({ signal, ports: { knowledgeReader: reader }, controller: {
+          ...inspection,
+          inspectionChanged(notice) {
+            controller.applyKnowledgeNotice(notice);
+            inspection.inspectionChanged(notice);
+          },
+        } });
         return createComponent(LERIIA, { controller, local: { ...presentationState, ...resources } });
       }, panel));
       return {};
@@ -151,6 +174,30 @@ export function exactRecordDefinition(exposeWithdrawal?: (withdraw: () => void) 
         };
         const reads = bindExactRecordReads({ signal, ports: { knowledgeReader: reader ?? absentGraphReader }, controller });
         return createComponent(ExactRecord, { controller, local: { ...state, ...reads } });
+      }, panel), false);
+      return {};
+    },
+  };
+}
+
+
+/** Open the real directory-only instrument. Cabinet activation and the Window
+ * own separate intervals. A fresh activation requires a fresh window borrow. */
+export function cabinetDirectoryDefinition(currentActivation: () => { signal: AbortSignal } | undefined): ApplicationDefinition {
+  return {
+    key: 'mutable/semantex-cabinet-directory@1', title: 'Cabinet Directory · Semantex',
+    icon: 'browse', persistent: false,
+    start(context) {
+      const activation = currentActivation();
+      const lifetime = activation && AbortSignal.any([context.signal, activation.signal]);
+      const documents = lifetime && context.service(documentAccess, lifetime) as ParticipantResources | undefined;
+      const directory = documents && lifetime ? cabinetDirectoryReader(documents, lifetime) : undefined;
+      const panel = context.window({ x: 24, y: 95, width: 390, height: 220, z: 0 }).body;
+      mountForSource(context, signal => render(() => {
+        const state = createCabinetDirectoryReaderState();
+        const controller = { panelStatus: () => '', setPath: state.setPath, directoryIntent: state.path };
+        const resources = bindCabinetDirectoryReaderReads({ signal, ports: { documentDirectory: directory }, controller });
+        return createComponent(CabinetDirectoryReader, { controller, local: { ...state, ...resources } });
       }, panel), false);
       return {};
     },

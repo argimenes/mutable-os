@@ -17,7 +17,8 @@
         "InstrumentToolbar",
         "StatusRegion",
         "BrushStatus",
-        "EntityGroupList"
+        "EntityGroupList",
+        "DirectoryResult"
       ]
     },
     "InstrumentToolbar": {
@@ -142,6 +143,13 @@
         "commands": "mount-slot"
       },
       "children": []
+    },
+    "DirectoryResult": {
+      "module": "./directory-result",
+      "props": {
+        "result": "accessor:cabinet-directory-result"
+      },
+      "children": []
     }
   },
   "controllers": {
@@ -263,7 +271,8 @@
       "stateTypes": {
         "filter": "string",
         "sort": "string"
-      }
+      },
+      "declarationType": "DeclarationContext"
     },
     "ExactRecordController": {
       "roles": {},
@@ -289,7 +298,101 @@
       },
       "stateTypes": {
         "recordId": "string"
+      },
+      "declarationType": "DeclarationContext"
+    },
+    "CabinetDirectoryController": {
+      "roles": {},
+      "bindings": {
+        "panelStatus": "accessor:string",
+        "setPath": "callback:string"
+      },
+      "requiredUses": [],
+      "requiredDependencies": [
+        "CabinetDirectoryLatestIntent"
+      ],
+      "ports": {
+        "documentDirectory": "document-directory-reader"
+      },
+      "primitiveBindings": {
+        "directoryIntent": "accessor:cabinet-relative-directory"
+      },
+      "declarationModule": "./cabinet-directory",
+      "declarationType": "CabinetDirectoryDeclarations",
+      "module": "./cabinet-directory",
+      "declarations": {
+        "path": "state",
+        "directory": "resource"
+      },
+      "stateTypes": {
+        "path": "string"
       }
+    },
+    "LERIIBController": {
+      "module": "./ler-controller",
+      "bindings": {
+        "panelStatus": "accessor:string",
+        "filter": "accessor:string",
+        "setFilter": "callback:string",
+        "sort": "accessor:string",
+        "sortOptions": "choices",
+        "setSort": "callback:string",
+        "resonance": "accessor:boolean",
+        "setResonance": "callback:boolean",
+        "knowledgeStatus": "accessor:string",
+        "brushStatus": "accessor:string",
+        "cancelBrush": "callback:void",
+        "visibleRows": "accessor:EntityRow"
+      },
+      "roles": {
+        "membership.projection": {
+          "concept": "concept:DocumentMentionProjection",
+          "aspect": "one demand-scoped incremental membership projection",
+          "anchor": "anchor:edition.admit-mention-observer"
+        },
+        "instrument.application": {
+          "concept": "concept:Application",
+          "aspect": "an eligible Application demanding membership",
+          "anchor": "anchor:semantex.admit-ler-application"
+        },
+        "instrument.occurrence": {
+          "concept": "concept:OccurrencePresentation",
+          "aspect": "an eligible presentation consumer of membership",
+          "anchor": "anchor:semantex.consume-ler-membership"
+        },
+        "membership.demand": {
+          "concept": "concept:DocumentMentionProjection",
+          "aspect": "one consumer's independent demand and observation lifetime",
+          "anchor": "anchor:semantex.consume-ler-membership"
+        }
+      },
+      "requiredUses": [
+        "MentionProjectionIndependentDemand"
+      ],
+      "requiredDependencies": [
+        "KnowledgeConjunctiveEligibility",
+        "KnowledgeActivationAuthority"
+      ],
+      "ports": {
+        "mentionProjection": "mention-projection",
+        "knowledgeReader": "knowledge-reader"
+      },
+      "primitiveBindings": {
+        "applyMembershipUpdate": "callback:edition-membership",
+        "applyKnowledgeNotice": "callback:knowledge-commit"
+      },
+      "declarationModule": "./ler-controller",
+      "declarations": {
+        "filter": "state",
+        "sort": "state",
+        "membership": "observe",
+        "recordChanges": "observe"
+      },
+      "stateTypes": {
+        "filter": "string",
+        "sort": "string"
+      },
+      "declarationType": "LERIIBDeclarations"
     }
   },
   "rows": {
@@ -332,6 +435,25 @@
       "output": "accessor:string",
       "policy": "LatestEligibleIntent",
       "anchor": "anchor:semantex.read-latest-exact-record"
+    },
+    "CabinetDirectoryListing": {
+      "kind": "resource",
+      "module": "./cabinet-directory",
+      "symbol": "bindCabinetDirectory",
+      "port": "document-directory-reader",
+      "input": "accessor:cabinet-relative-directory",
+      "output": "accessor:cabinet-directory-result",
+      "policy": "LatestEligibleIntent",
+      "anchor": "anchor:service.negotiate-document-lease"
+    },
+    "EditionMembershipObservation": {
+      "kind": "observe",
+      "module": "./membership-adapter",
+      "symbol": "observeEditionMembership",
+      "port": "mention-projection",
+      "input": "callback:edition-membership",
+      "policy": "IndependentConsumerLifetime",
+      "anchor": "anchor:edition.admit-mention-observer"
     }
   }
 }

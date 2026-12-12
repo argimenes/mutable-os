@@ -102,7 +102,11 @@ def read_architecture():
     additions = {kind + ':' + node.attrib['id'] for kind, node in declarations}
     if len(additions) != len(declarations) or additions & canonical.references:
         raise ValueError('Candidate declarations must have unique isolated IDs')
-    references = canonical.references | additions
+    local_concepts = ET.parse(REGISTERS / 'proposals' / 'semantex-iib-ontology.experimental.xml').getroot()
+    concepts = {'concept:' + node.attrib['id'] for node in local_concepts.findall('contract')}
+    if concepts & canonical.references:
+        raise ValueError('Experimental concepts must have independent IDs')
+    references = canonical.references | additions | concepts
     for kind, node in declarations:
         fields = ('concerns', 'bearer') if kind == 'assertion' else ('exercises',)
         for name in fields:
@@ -445,7 +449,11 @@ class InstrumentCompiler:
         header = list(imports)
         local = ''
         if resolved:
-            header.append('import type { DeclarationContext } from ' + json.dumps(controller['declarationModule']) + ';')
+            declaration_type = controller.get('declarationType')
+            if not declaration_type or not re.fullmatch(IDENTIFIER, declaration_type):
+                self.fail(root, 'Missing or invalid registered declaration context type')
+            imported_type = declaration_type if declaration_type == 'DeclarationContext' else declaration_type + ' as DeclarationContext'
+            header.append('import type { ' + imported_type + ' } from ' + json.dumps(controller['declarationModule']) + ';')
             self.render_declaration_factories(header, instrument, resolved)
             local = f'; local: ReturnType<typeof create{instrument}State> & ReturnType<typeof bind{instrument}Reads>'
         header.extend(['', f'export function {instrument}(props: {{ controller: {controller_name}{local} }}) {{',
