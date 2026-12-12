@@ -27,6 +27,7 @@ import { ExactRecord, createExactRecordState, bindExactRecordReads } from './Exa
 import { bindInspectionIntent, observeKnowledgeChanges } from './primitive-adapters';
 import { observeEditionMembership } from './membership-adapter';
 import { bindLERIIBReads, createLERIIBState, LERIIB } from './LERIIB.generated';
+import { LERIIC } from './LERIIC';
 import type { ExactRecordController } from './exact-record-controller';
 import { isLocalEntityGuid } from '@metamorphosis/chrysalis-i1/knowledge/identity';
 import { countLiveRegistration, type LERCounters } from './qualification-counters';
@@ -35,6 +36,7 @@ import { readMentionSummary } from './summary';
 export const semantexLERKey = 'mutable/semantex-ler@1';
 export const semantexIIALERKey = 'mutable/semantex-iia-ler@1';
 export const semantexIIBLERKey = 'mutable/semantex-iib-ler@1';
+export const semantexIICLERKey = 'mutable/semantex-iic-ler@1';
 
 interface IdentificationRead {
   /** Detached declaration for the current Profile. */ declaredActor(): { name: string; id: string } | undefined;
@@ -75,11 +77,12 @@ export function semantexLERDefinition(
   environment: ReturnType<typeof createRenderingEnvironments>,
   besideLegacy: boolean,
   counters?: LERCounters,
-  constructive: false | true | 'ii-b' = false,
+  constructive: false | true | 'ii-b' | 'ii-c' = false,
 ): ApplicationDefinition {
+  const directed = constructive === 'ii-c';
   return {
-    key: constructive === 'ii-b' ? semantexIIBLERKey : constructive ? semantexIIALERKey : semantexLERKey,
-    title: constructive === 'ii-b' ? 'LER · Semantex II-B' : constructive ? 'LER · Semantex II-A' : 'LER · Semantex', icon: 'browse', persistent: false,
+    key: directed ? semantexIICLERKey : constructive === 'ii-b' ? semantexIIBLERKey : constructive ? semantexIIALERKey : semantexLERKey,
+    title: directed ? 'LER · Semantex II-C' : constructive === 'ii-b' ? 'LER · Semantex II-B' : constructive ? 'LER · Semantex II-A' : 'LER · Semantex', icon: 'browse', persistent: false,
     requires: [editionPorts.mentions.key],
     start(context) {
       const source = editionPorts.mentions.read(context);
@@ -99,9 +102,9 @@ export function semantexLERDefinition(
         }).catch(report);
       };
       mountForSource(context, signal => render(() => {
-        const presentationState = constructive === 'ii-b' ? createLERIIBState() : constructive ? createLERIIAState() : undefined;
+        const presentationState = directed || constructive === 'ii-b' ? createLERIIBState() : constructive ? createLERIIAState() : undefined;
         const controller = createLERController({
-          presentationState,
+          presentationState, directed,
           panel, source, reader, signal, counters, inspect: acquired ? inspect : undefined,
           passages: editionPorts.passages.read(context),
           historical: {
@@ -113,6 +116,14 @@ export function semantexLERDefinition(
         });
         if (acquired) countLiveRegistration(counters, 'knowledge',
           reader.lifetime ? AbortSignal.any([signal, reader.lifetime]) : signal);
+        if (directed) {
+          return createComponent(LERIIC, {
+            controller, lifetime: signal, metrics: counters?.placement,
+            observe() {
+              bindLERIIBReads({ signal, ports: { mentionProjection: controller.mentionProjection, knowledgeReader: reader }, controller });
+            },
+          });
+        }
         if (constructive === 'ii-b' && presentationState) {
           const reads = bindLERIIBReads({ signal, ports: { mentionProjection: controller.mentionProjection, knowledgeReader: reader }, controller });
           return createComponent(LERIIB, { controller, local: { ...presentationState, ...reads } });

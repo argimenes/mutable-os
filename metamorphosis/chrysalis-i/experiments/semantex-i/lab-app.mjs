@@ -20,7 +20,9 @@ import { flintDefinition } from '../../mutable/providers/flint.mjs';
 import { cabinetDefinition } from '../../mutable/providers/cabinet.mjs';
 import { migrateBundledArrangement } from '../../mutable/providers/ib-migration.mjs';
 import { report } from '../../mutable/ui.mjs';
-import { cabinetDirectoryDefinition, exactRecordDefinition, mentionSummaryDefinition, semantexLERDefinition, semantexLERKey, semantexIIALERKey, semantexIIBLERKey } from './definitions.mts';
+import { cabinetDirectoryDefinition, exactRecordDefinition, mentionSummaryDefinition, semantexLERDefinition, semantexLERKey, semantexIIALERKey, semantexIIBLERKey, semantexIICLERKey } from './definitions.mts';
+
+import { newPlacementWork } from './ordered-placement.ts';
 
 function borrowGraphRole(context, role, scope) {
   const port = context.service(role, scope);
@@ -41,7 +43,7 @@ async function startSemantexLaboratory() {
   // Used by the laboratory admission witness. Its default registers Graph.
   const options = new URLSearchParams(location.search);
   const withGraph = !options.has('without-graph');
-  const counters = options.has('measure') ? { membership: 0, excerpts: 0, knowledge: 0, rowVisits: 0, orderComparisons: 0, affectedPlacements: 0, copiedRowReferences: 0 } : undefined;
+  const counters = options.has('measure') ? { membership: 0, excerpts: 0, knowledge: 0, rowVisits: 0, orderComparisons: 0, affectedPlacements: 0, copiedRowReferences: 0, placement: newPlacementWork() } : undefined;
   if (counters) window.semantexQualification = counters;
   // The deterministic browser witness uses only command-line-authorised
   // choices. Switch actual Cabinet resources without replacing the windows so
@@ -74,7 +76,7 @@ async function startSemantexLaboratory() {
         (grant, role) => {
           const consumer = shell.host.authenticate(grant)?.definition;
           return role === 'writer' ? consumer === 'mutable/cardex@1' :
-            consumer === 'mutable/ler@1' || consumer === semantexLERKey || consumer === semantexIIALERKey || consumer === semantexIIBLERKey;
+            consumer === 'mutable/ler@1' || consumer === semantexLERKey || consumer === semantexIIALERKey || consumer === semantexIIBLERKey || consumer === semantexIICLERKey;
         })] : []),
       flintDefinition(requireDocumentGateway, environment, { saveLayout: shell.saveLayout, notice: shell.notice },
         context => ({ themes, typography: context.service(localIdentification)?.typography })),
@@ -89,6 +91,7 @@ async function startSemantexLaboratory() {
       semantexLERDefinition(environment, options.has('compare'), counters),
       semantexLERDefinition(environment, options.has('compare'), counters, true),
       semantexLERDefinition(environment, options.has('compare'), counters, 'ii-b'),
+      semantexLERDefinition(environment, options.has('compare'), counters, 'ii-c'),
       exactRecordDefinition(options.has('reader-retirement-witness')
         ? withdraw => { window.semantexWithdrawExactReader = withdraw; }
         : undefined),

@@ -98,7 +98,7 @@ test('resolved module edges respect the SDK, including re-exports and dynamic im
 test('Semantex composition and consumers use explicit isolated experiment dependencies', () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
   const files = fs.readdirSync(path.join(root, semantex))
-    .filter(name => /\.(?:mjs|mts|ts|tsx)$/.test(name) && !/^(?:browser|build)\.mjs$|\.test\.mts$/.test(name))
+    .filter(name => /\.(?:mjs|mts|ts|tsx)$/.test(name) && !/^(?:browser|build)\.mjs$|\.test\.(?:mjs|mts)$/.test(name))
     .map(name => path.join(semantex, name));
   const sharedMutable = new Set([
     'mutable/knowledge-contracts.mts', 'mutable/resource-contracts.mts', 'mutable/ui.mjs',

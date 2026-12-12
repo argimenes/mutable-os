@@ -30,11 +30,15 @@
   <file path="chrysalis-i/desktop/service-boot.mts" realisationBlob="d26058900e37b07c1b6a7e9eb23511aa5589379e" executableSourceSha256="ad9766685ba73186c8a6b16d2ce303f75b282ced1d9e98fbee8b517c389e84c0">
     <locator ref="anchor:service.cancel-boot-coordinator-wait" annotationLine="53" followingLine="54" />
   </file>
-  <file path="chrysalis-i/experiments/semantex-i/definitions.mts" realisationBlob="64dd2dd0a34cedc2bc19679ee188be7bb129e217" executableSourceSha256="b4730f6453199fd7dfe7fd98482a57734f3dd4878cb7b9989e6e676542b7dc18">
-    <locator ref="anchor:semantex.admit-ler-application" annotationLine="73" followingLine="74" />
+  <file path="chrysalis-i/experiments/semantex-i/definitions.mts" realisationBlob="5d8972107ad71dc440e0f538651ae8b248384612" executableSourceSha256="7d580be171500aba539a622ed521eb39578c6fc78a06c413d742a524390dfab8">
+    <locator ref="anchor:semantex.admit-ler-application" annotationLine="75" followingLine="76" />
   </file>
-  <file path="chrysalis-i/experiments/semantex-i/ler-controller.ts" realisationBlob="53e4c0c473eff2b8c0b193195e1b2be1057e149b" executableSourceSha256="200ea20cac56f5ca2c35d85ad460c73bd67e3184cda444c12da351baf8767f23">
-    <locator ref="anchor:semantex.consume-ler-membership" annotationLine="442" followingLine="443" />
+  <file path="chrysalis-i/experiments/semantex-i/ler-controller.ts" realisationBlob="1a4ce975a5005541af309512bd7ad0c4777dd9f9" executableSourceSha256="bf5691be3b1a24e6a54082e043d23055a4ccfdb48a5f26a141fedfa3fb924550">
+    <locator ref="anchor:semantex.publish-directed-ler-placement" annotationLine="238" followingLine="239" />
+    <locator ref="anchor:semantex.consume-ler-membership" annotationLine="417" followingLine="418" />
+  </file>
+  <file path="chrysalis-i/experiments/semantex-i/ordered-placement.ts" realisationBlob="6db2b6f156181f73f4c8f6778fe80581b32763d8" executableSourceSha256="27b2b9b7bbae531b3a2f830093b5f10c17ec2d6cee2d34db27ad4e1a02028b06">
+    <locator ref="anchor:semantex.place-affected-collection-rows" annotationLine="119" followingLine="120" />
   </file>
   <file path="chrysalis-i/experiments/semantex-i/primitive-adapters.ts" realisationBlob="9782b7ed86ac154547bd4c2125e6dfb245622717" executableSourceSha256="7a7d92f353615c3c9bf3290f28addb59587b88ac8b3e9573d61474b5953aebec">
     <locator ref="anchor:semantex.read-latest-exact-record" annotationLine="31" followingLine="32" />

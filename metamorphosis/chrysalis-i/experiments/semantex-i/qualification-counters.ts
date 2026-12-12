@@ -4,7 +4,10 @@
  * Glossary. [Bounded work](../../../ontology/glossary.md#term-bounded-work)
  * measures operation counts as unrelated data grows.
  */
+import type { PlacementWork } from './ordered-placement';
+
 export interface LERCounters {
+  /** Actual counters owned by the II-C placement and its index. */ placement: PlacementWork;
   /** Current admitted experimental LER membership registrations. */ membership: number;
   /** Current Block excerpt registrations owned by visible experimental detail. */ excerpts: number;
   /** Current logical Knowledge observations requested by eligible experimental occurrences. */ knowledge: number;
