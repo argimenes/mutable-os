@@ -96,12 +96,35 @@ test('VerticalAttribution.RecoverAcrossParticipation renders current Entity afte
   assert.equal(withheld.result.attribution.createdByActorGuid, actorA.actor.id);
 
   const selected = await select(actorB);
+  const reader = await request('knowledge-acquire', { root, role: 'reader' });
+  const retired = await request('knowledge-acquire', { root, role: 'writer' });
+  await request('knowledge-release', { root, ticket: retired.ticket });
+  const replay = { ...withheld.body, participation: selected.participation };
+  await assert.rejects(request('knowledge-write', { ...replay, ticket: reader.ticket }), /writer capability/);
+  await assert.rejects(request('knowledge-write', { ...replay, ticket: retired.ticket }), /capability retired/);
+  await assert.rejects(request('knowledge-write', {
+    ...replay, change: { ...replay.change, fields: { name: 'Substituted' } },
+  }), /differs from original/);
+  await assert.rejects(request('knowledge-write', {
+    ...replay, change: { ...replay.change, expected: 0 },
+  }), /differs from original/);
+  await assert.rejects(request('knowledge-write', {
+    ...replay, change: { ...replay.change, actorGuid: actorB.actor.id },
+  }), /Actor attribution belongs/);
+  const refused = { id: randomUUID(), operationId: randomUUID(), expected: null, fields: { name: 'Retired intent' } };
+  await assert.rejects(request('knowledge-write', { ...replay, change: refused }), /Original participation retired/);
+  // A favourable notice hints at a record; it supplies neither a mutation
+  // ticket nor a committed receipt. The actual host notice list remains separate.
+  for (const observe of observers)
+    observe({ root, kind: 'entities', id: refused.id, sequence: 1, target: { ...withheld.result.target, id: refused.id } });
   const independent = await request('knowledge-acquire', { root, role: 'writer' });
   const later = await request('knowledge-write', {
     root, ticket: independent.ticket, participation: selected.participation,
     change: { id: withheld.result.id, operationId: randomUUID(), expected: withheld.result.revision, fields: { name: 'Later revision' } },
   });
   assert.equal(later.attribution.lastUpdatedByActorGuid, actorB.actor.id);
+  const peer = await request('knowledge-inspect', { root, ticket: reader.ticket, kind: 'entities', recordId: later.id });
+  assert.equal(peer.record.name, 'Later revision');
   assert.equal(notices.length, 2);
   button('Retry submitted operation').click();
   await waitForPresentation(() => recovered && !button('Retry submitted operation') && nameField());
@@ -114,6 +137,8 @@ test('VerticalAttribution.RecoverAcrossParticipation renders current Entity afte
     const receipt = audit.prepare('SELECT actorGuid,attributes FROM AuditMutation WHERE guid=?').get(withheld.body.change.operationId);
     const events = audit.prepare("SELECT count(*) FROM AuditEvent WHERE mutationGuid=? AND recordType='Entity'").pluck();
     assert.equal(receipt.actorGuid, actorA.actor.id);
+    assert.equal(current.prepare('SELECT name FROM Entity WHERE guid=?').get(refused.id), undefined);
+    assert.equal(audit.prepare('SELECT guid FROM AuditMutation WHERE guid=?').get(refused.operationId), undefined);
     assert.equal(JSON.parse(receipt.attributes).receipt.result.entity.name, 'Original');
     assert.equal(events.get(withheld.body.change.operationId), 1);
     assert.equal(notices.length, 2);
