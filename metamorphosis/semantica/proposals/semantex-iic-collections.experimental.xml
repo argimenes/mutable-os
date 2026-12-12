@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<revision id="SemantexIICIncrementalKeyedCollection" language="Semantica" version="0.3.1-experimental" baseline="9d9ee3fc96a668cf628d9c8909fa4160b27341b5">
+  <assertion id="SemantexDeltaDirectedCollectionPlacement" concerns="concept:ConservationOfSemanticGranularity concept:NonRediscovery concept:ConservationOfIdentity concept:ComputationalCoherence concept:EarnedGenerality" bearer="concept:OccurrencePresentation concept:Application concept:LocalEntityReferences" modality="requirement">
+    <scope>Local keyed collection updates and their actual structural presentation in experimental instruments.</scope>
+    <when>An authoritative or qualified projection reports an affected key, a surviving row changes effective order or visibility, or a batch of affected keys is admitted.</when>
+    <ensures>Retain sufficient qualified delta information through ordered placement. Realise only affected structural changes, preserve surviving row identity and exact order, and avoid whole-list copying, scanning, mass positional rewrite or unrelated DOM movement for a fixed local delta. Deliberate global ordering, filtering, initialisation and recovery are separately accounted for.</ensures>
+    <ensures>One scoped owner controls collection structure; the row presentation owns its own reactive content. Preserve focus, independent consumer and row lifetimes, source-owned recovery, native authority and explicit generation checks. No change to canonical state follows from collection presentation.</ensures>
+    <ensures>Prove reusable collection mechanics through a second legitimate real consumer, without domain branches in the compiler. Compare total work and maintenance cost against the existing implementation; report unsuccessful reuse or unresolved parity as a blocker rather than inventing qualification.</ensures>
+  </assertion>
+  <scenario id="Semantex.CollectionFarMoveAndBatch" exercises="assertion:SemantexDeltaDirectedCollectionPlacement assertion:QualifiedChangeGranularity assertion:SemantexIncrementalCollectionEconomy" boundary="coherence">
+    <given>The actual legacy and experimental LER, stable qualified groups of 64, 512 and 1024 unrelated identities, and observable row roots, order, scopes and independent oracle.</given>
+    <when>Hold the affected identity count fixed while moving a row across distant neighbours, inserting and removing keys, updating equal-order values and admitting a multi-key delta; separately perform explicit global operations and ordinary typing. Reintroduce one full-list reconciliation or unrelated move in an adverse control.</when>
+    <ensures>Correct order and surviving identities are retained; local work involves no full-list copying, scan, mass index rewrite or unrelated DOM removal or insertion. Unrelated typing causes zero retrieval or row work. Actual allocation, comparisons, index and DOM costs are recorded independently and the adverse witness fails. Global costs are distinguished.</ensures>
+  </scenario>
+  <scenario id="Semantex.CollectionIndependentRealisation" exercises="assertion:SemantexDeltaDirectedCollectionPlacement assertion:SurvivingIdentityIndependentLifetime assertion:SemantexDomainIndependentPrimitives" boundary="lifetime">
+    <given>Two genuinely different real collection consumers using registered typed placement mechanics, an independently eligible peer and an LER source with recoverable interpretation and qualified membership.</given>
+    <when>Mount, apply actual local updates or applicable explicit replacement, hide and reveal, qualify or rekey the source where allowed, retire one consumer and reopen; exercise unsupported or obsolete deltas under the actual producer policy.</when>
+    <ensures>Consumers preserve authority, ordering, exact identities and independent cleanup; the surviving recovery owner and peers remain eligible. Missing or obsolete change information is refused or reconciled according to contract. Actual reuse is traced without instrument-specific compiler changes; limitations of any snapshot-only consumer are explicit.</ensures>
+  </scenario>
+</revision>

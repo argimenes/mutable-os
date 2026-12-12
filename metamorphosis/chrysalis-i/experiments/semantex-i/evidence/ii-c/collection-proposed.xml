@@ -1,0 +1,29 @@
+<stx:instrument xmlns:stx="urn:mutable:semantex:1" id="LERIIC" controller="LERIICController" lifetime="InstrumentInstance">
+  <stx:realises assertion="assertion:SemantexDeltaDirectedCollectionPlacement"/>
+  <stx:realises assertion="assertion:QualifiedChangeGranularity"/>
+  <stx:declarations>
+    <stx:collection name="entities" source="controller.entityDeltas" key="identity"
+      order="controller.entityOrdering" filter="controller.entityFilter"
+      adapter="IncrementalKeyedPlacement" owner="InstrumentInstance"/>
+  </stx:declarations>
+  <stx:presentation>
+    <InstrumentPanel title="Linked Entity References" stx:bind-status="controller.panelStatus">
+      <EntityGroupList>
+        <stx:items source="local.entities" as="row">
+          <EntityGroup stx:bind-identity="row.identity" stx:bind-expanded="row.expanded"
+            stx:bind-onHighlight="row.highlight" stx:bind-onClearHighlight="row.clearHighlight">
+            <EntityGroupHeading stx:bind-name="row.name" stx:bind-count="row.count"
+              stx:bind-expanded="row.expanded" stx:bind-onToggle="row.toggleExpanded"/>
+            <ReferenceDiagnostic stx:bind-status="row.diagnostic"/>
+            <EntityRowCommands stx:bind-commands="row.commands"/>
+            <stx:when test="row.expanded">
+              <EntityDetail stx:bind-detail="row.detail"/>
+              <MentionExcerptList stx:bind-excerpts="row.excerpts" stx:bind-onNavigate="row.navigate"/>
+              <ReferenceInterpretations stx:bind-evidence="row.interpretations" stx:bind-commands="row.interpretationCommands"/>
+            </stx:when>
+          </EntityGroup>
+        </stx:items>
+      </EntityGroupList>
+    </InstrumentPanel>
+  </stx:presentation>
+</stx:instrument>

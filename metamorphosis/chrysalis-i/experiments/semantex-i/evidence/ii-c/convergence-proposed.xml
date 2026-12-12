@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<stx:instrument xmlns:stx="urn:mutable:semantex:1"
+  id="AgentReview" controller="AgentReviewController" lifetime="InstrumentInstance">
+  <stx:realises assertion="assertion:SemantexAgentReviewConvergence"/>
+  <stx:realises assertion="assertion:AgentExecutionAndReviewSeparation"/>
+  <stx:realises assertion="assertion:AgentExtensionRegistrationContinuity"/>
+  <stx:realises assertion="assertion:AgentRegisteredApprovalAuthority"/>
+  <stx:depends specialisation="AgentTaskEligibility"/>
+  <stx:depends specialisation="AgentTaskIndependentConsumers"/>
+  <stx:depends specialisation="AgentTaskGeneration"/>
+  <stx:depends specialisation="RegisteredAgentApprovalEligibility"/>
+  <stx:depends specialisation="RegisteredAgentApprovalGeneration"/>
+  <stx:declarations>
+    <stx:state name="selectedProvider" type="string" initial="" owner="InstrumentInstance"/>
+  </stx:declarations>
+  <stx:presentation>
+    <InstrumentPanel title="Research Agent" stx:bind-status="controller.panelStatus">
+      <InstrumentToolbar>
+        <ProviderPicker stx:bind-options="controller.providers"
+          stx:bind-selected="local.selectedProvider" stx:bind-onSelect="controller.selectProvider"/>
+        <InvestigationControls stx:bind-commands="controller.investigationCommands"/>
+      </InstrumentToolbar>
+      <SourcePassage stx:bind-source="controller.capturedSource"/>
+      <ExecutionStatus stx:bind-state="controller.executionState"/>
+      <stx:when test="controller.hasReview">
+        <ProposalReview stx:bind-presentation="controller.registeredReviewPresentation"
+          stx:bind-proposal="controller.proposal"/>
+        <ContributionOrigin stx:bind-origin="controller.origin"
+          stx:bind-reviewer="controller.reviewer"/>
+        <ApprovalControls stx:bind-commands="controller.approvalCommands"/>
+      </stx:when>
+      <AuthorshipOutcome stx:bind-outcome="controller.authorshipOutcome"/>
+    </InstrumentPanel>
+  </stx:presentation>
+</stx:instrument>
