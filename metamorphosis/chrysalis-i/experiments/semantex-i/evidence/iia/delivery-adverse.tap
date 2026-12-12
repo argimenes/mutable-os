@@ -1,0 +1,43 @@
+(node:83513) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:83514) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a registration that returns after reentrant retirement is withdrawn exactly once
+ok 1 - a registration that returns after reentrant retirement is withdrawn exactly once
+  ---
+  duration_ms: 1.930667
+  ...
+# Subtest: uncooperative old results are unable to replace a newer read or a retired owner
+not ok 2 - uncooperative old results are unable to replace a newer read or a retired owner
+  ---
+  duration_ms: 8.612875
+  location: '/private/tmp/semantex-iia-controls.Xo2lvj/metamorphosis/chrysalis-i/experiments/semantex-i/primitive-controls.test.mts:34:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+
+    + 'Current Entity · older'
+    - 'Current Entity · newer'
+                        ^
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'Current Entity · newer'
+  actual: 'Current Entity · older'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/semantex-iia-controls.Xo2lvj/metamorphosis/chrysalis-i/experiments/semantex-i/primitive-controls.test.mts:53:10)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 203.892791

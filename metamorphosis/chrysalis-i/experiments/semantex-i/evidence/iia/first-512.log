@@ -1,0 +1,19 @@
+(node:83047) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:83063) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Knowledge audit delivery deferred: Audit unavailable; pending receipts retained
+node:internal/modules/run_main:122
+    triggerUncaughtException(
+    ^
+
+locator.waitFor: Timeout 8000ms exceeded.
+Call log:
+[2m  - waiting for locator('.pane').filter({ has: locator('.titlebar strong').filter({ hasText: /^LER · Semantex II-A$/ }) }).locator('.mention-group').filter({ has: getByRole('button', { name: /^Florence · [0-9]+$/ }) }).getByRole('button', { name: 'Florence · 7', exact: true }) to be visible[22m
+
+    at count (/Users/iianneill/Documents/GitHub/speedy-semantex-i/metamorphosis/chrysalis-i/qualification/emergence-iia/instruments-browser.mjs:134:40)
+    at /Users/iianneill/Documents/GitHub/speedy-semantex-i/metamorphosis/chrysalis-i/qualification/emergence-iia/instruments-browser.mjs:152:9 {
+  name: 'TimeoutError'
+}
+
+Node.js v22.12.0
