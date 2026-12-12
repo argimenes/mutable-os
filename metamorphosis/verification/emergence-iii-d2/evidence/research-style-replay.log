@@ -1,0 +1,32 @@
+{"stage":"page close started","at":"2026-12-12T05:53:13.905Z","host":91067}
+{"stage":"page close finished","at":"2026-12-12T05:53:13.923Z","host":91067}
+{"stage":"host close started","at":"2026-12-12T05:53:13.923Z","host":91067}
+{"stage":"host close finished","at":"2026-12-12T05:53:13.935Z","host":91067}
+{"stage":"page close started","at":"2026-12-12T05:53:19.386Z","host":91100}
+{"stage":"page close finished","at":"2026-12-12T05:53:19.394Z","host":91100}
+{"stage":"host close started","at":"2026-12-12T05:53:19.394Z","host":91100}
+{"stage":"host close finished","at":"2026-12-12T05:53:19.403Z","host":91100}
+{"stage":"page close started","at":"2026-12-12T05:53:21.044Z","host":91125}
+{"stage":"page close finished","at":"2026-12-12T05:53:21.052Z","host":91125}
+{"stage":"host close started","at":"2026-12-12T05:53:21.052Z","host":91125}
+{"stage":"host close finished","at":"2026-12-12T05:53:21.058Z","host":91125}
+{"stage":"page close started","at":"2026-12-12T05:53:22.698Z","host":91150}
+{"stage":"page close finished","at":"2026-12-12T05:53:22.706Z","host":91150}
+{"stage":"host close started","at":"2026-12-12T05:53:22.706Z","host":91150}
+{"stage":"host close finished","at":"2026-12-12T05:53:22.710Z","host":91150}
+{"stage":"page close started","at":"2026-12-12T05:53:24.029Z","host":91175}
+{"stage":"page close finished","at":"2026-12-12T05:53:24.034Z","host":91175}
+{"stage":"host close started","at":"2026-12-12T05:53:24.034Z","host":91175}
+{"stage":"host close finished","at":"2026-12-12T05:53:24.039Z","host":91175}
+{"stage":"page close started","at":"2026-12-12T05:53:25.209Z","host":91200}
+{"stage":"page close finished","at":"2026-12-12T05:53:25.215Z","host":91200}
+{"stage":"host close started","at":"2026-12-12T05:53:25.215Z","host":91200}
+{"stage":"host close finished","at":"2026-12-12T05:53:25.219Z","host":91200}
+{"stage":"page close started","at":"2026-12-12T05:53:42.216Z","host":91225}
+{"stage":"page close finished","at":"2026-12-12T05:53:42.233Z","host":91225}
+{"stage":"host close started","at":"2026-12-12T05:53:42.233Z","host":91225}
+{"stage":"host close finished","at":"2026-12-12T05:53:42.245Z","host":91225}
+{"stage":"Chrome close started","at":"2026-12-12T05:53:42.246Z"}
+{"stage":"Chrome close finished","at":"2026-12-12T05:53:56.507Z"}
+locator.waitFor: Timeout 12000ms exceeded.
+[2m  - waiting for locator('.pane').filter({ has: locator('.titlebar strong').filter({ hasText: /^Research Agent$/ }) }).getByRole('button', { name: 'Apply bold emphasis' }) to be visible[22m

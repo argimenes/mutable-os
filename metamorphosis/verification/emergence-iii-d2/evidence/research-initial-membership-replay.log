@@ -1,0 +1,8 @@
+{"stage":"page close started","at":"2026-12-12T05:50:49.851Z","host":90806}
+{"stage":"page close finished","at":"2026-12-12T05:50:49.901Z","host":90806}
+{"stage":"host close started","at":"2026-12-12T05:50:49.901Z","host":90806}
+{"stage":"host close finished","at":"2026-12-12T05:50:49.905Z","host":90806}
+{"stage":"Chrome close started","at":"2026-12-12T05:50:49.906Z"}
+2026-12-12T05:50:50.149Z pw:browser [pid=90797] <process did exit: exitCode=0, signal=null>
+{"stage":"Chrome close finished","at":"2026-12-12T05:50:50.168Z"}
+locator.waitFor: Timeout 12000ms exceeded.

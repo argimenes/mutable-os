@@ -1,0 +1,150 @@
+[
+  {
+    "stage": "page close started",
+    "at": "2026-12-12T05:56:06.095Z",
+    "host": 91718
+  },
+  {
+    "stage": "page close finished",
+    "at": "2026-12-12T05:56:06.111Z",
+    "host": 91718
+  },
+  {
+    "stage": "host close started",
+    "at": "2026-12-12T05:56:06.111Z",
+    "host": 91718
+  },
+  {
+    "stage": "host close finished",
+    "at": "2026-12-12T05:56:06.123Z",
+    "host": 91718
+  },
+  {
+    "stage": "page close started",
+    "at": "2026-12-12T05:56:10.983Z",
+    "host": 91751
+  },
+  {
+    "stage": "page close finished",
+    "at": "2026-12-12T05:56:10.990Z",
+    "host": 91751
+  },
+  {
+    "stage": "host close started",
+    "at": "2026-12-12T05:56:10.991Z",
+    "host": 91751
+  },
+  {
+    "stage": "host close finished",
+    "at": "2026-12-12T05:56:10.999Z",
+    "host": 91751
+  },
+  {
+    "stage": "page close started",
+    "at": "2026-12-12T05:56:12.647Z",
+    "host": 91776
+  },
+  {
+    "stage": "page close finished",
+    "at": "2026-12-12T05:56:12.656Z",
+    "host": 91776
+  },
+  {
+    "stage": "host close started",
+    "at": "2026-12-12T05:56:12.656Z",
+    "host": 91776
+  },
+  {
+    "stage": "host close finished",
+    "at": "2026-12-12T05:56:12.661Z",
+    "host": 91776
+  },
+  {
+    "stage": "page close started",
+    "at": "2026-12-12T05:56:14.468Z",
+    "host": 91801
+  },
+  {
+    "stage": "page close finished",
+    "at": "2026-12-12T05:56:14.475Z",
+    "host": 91801
+  },
+  {
+    "stage": "host close started",
+    "at": "2026-12-12T05:56:14.475Z",
+    "host": 91801
+  },
+  {
+    "stage": "host close finished",
+    "at": "2026-12-12T05:56:14.481Z",
+    "host": 91801
+  },
+  {
+    "stage": "page close started",
+    "at": "2026-12-12T05:56:15.914Z",
+    "host": 91829
+  },
+  {
+    "stage": "page close finished",
+    "at": "2026-12-12T05:56:15.920Z",
+    "host": 91829
+  },
+  {
+    "stage": "host close started",
+    "at": "2026-12-12T05:56:15.920Z",
+    "host": 91829
+  },
+  {
+    "stage": "host close finished",
+    "at": "2026-12-12T05:56:15.926Z",
+    "host": 91829
+  },
+  {
+    "stage": "page close started",
+    "at": "2026-12-12T05:56:17.068Z",
+    "host": 91859
+  },
+  {
+    "stage": "page close finished",
+    "at": "2026-12-12T05:56:17.073Z",
+    "host": 91859
+  },
+  {
+    "stage": "host close started",
+    "at": "2026-12-12T05:56:17.073Z",
+    "host": 91859
+  },
+  {
+    "stage": "host close finished",
+    "at": "2026-12-12T05:56:17.077Z",
+    "host": 91859
+  },
+  {
+    "stage": "page close started",
+    "at": "2026-12-12T05:56:21.088Z",
+    "host": 91886
+  },
+  {
+    "stage": "page close finished",
+    "at": "2026-12-12T05:56:21.095Z",
+    "host": 91886
+  },
+  {
+    "stage": "host close started",
+    "at": "2026-12-12T05:56:21.095Z",
+    "host": 91886
+  },
+  {
+    "stage": "host close finished",
+    "at": "2026-12-12T05:56:21.101Z",
+    "host": 91886
+  },
+  {
+    "stage": "Chrome close started",
+    "at": "2026-12-12T05:56:21.102Z"
+  },
+  {
+    "stage": "Chrome close finished",
+    "at": "2026-12-12T05:56:46.970Z"
+  }
+]

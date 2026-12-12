@@ -1,0 +1,32 @@
+(node:90552) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:90553) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Agent.NoImplicitAcquisition refuses a Gateway without an explicit policy
+not ok 1 - Agent.NoImplicitAcquisition refuses a Gateway without an explicit policy
+  ---
+  duration_ms: 0.936041
+  location: '<disposable checkout>/metamorphosis/chrysalis-i/qualification/resident-services/agents.test.mjs:13:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file://<disposable checkout>/metamorphosis/chrysalis-i/qualification/resident-services/agents.test.mjs:14:10)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:934:25)
+    Test.start (node:internal/test_runner/test:833:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 175.549417
