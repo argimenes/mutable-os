@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<revision id="EmergenceIIID1AgentIntentIntegrity" language="Semantica" version="0.3.1-experimental" baseline="29b1f66f8be007a3678bf683844f81f10887b61b">
+  <assertion id="AgentExecutionAndReviewSeparation" concerns="concept:ApplicationSovereignty concept:ResourceOwnership concept:ContributionProvenance concept:CommittedOutcomeIntegrity" bearer="concept:AgentsGateway concept:AgentExecutionLifetime concept:AgentProposalAdmission" modality="requirement">
+    <scope>Task execution, detached proposal review, explicit approval and native Document authorship.</scope>
+    <when>A task completes, is superseded or retires, a proposal is reviewed, or an approving participant changes.</when>
+    <ensures>Distinguish execution, review, approval and authoritative outcome. Refuse retired or superseded task delivery. Successful task completion may leave an eligible detached proposal for review according to its separate policy; it confers no continuing capability.</ensures>
+    <ensures>Explicit approval requires fresh applicable authority and the original proposal identity, provider, schema, source evidence, intended value and extent. Refuse substitution or stale evidence unless a separately confirmed valid intent is established.</ensures>
+    <ensures>Preserve canonical state before approval and established outcomes after approval. Separate originating provider, approving participant and executing authority; distinguish available review provenance from qualified durable provenance.</ensures>
+  </assertion>
+  <assertion id="AgentSchemaAdmissionIntegrity" concerns="concept:ExtensionFirstConstruction concept:ApplicationSovereignty concept:ResourceOwnership concept:EarnedGenerality" bearer="concept:AgentProvider concept:AgentCapabilityAdmission concept:DocumentSemanticAuthoring" modality="requirement">
+    <scope>Registered agent proposal contracts and domain-specific authoring adapters.</scope>
+    <when>A registered provider receives a task or submits a proposed semantic operation.</when>
+    <ensures>Only admitted schemas, detached scoped evidence and registered operations may be used. Schema or provider identity cannot confer authority. The existing executing authority independently validates and admits the semantic mutation.</ensures>
+    <ensures>Keep provider and semantic-type policy outside generic SDK and Gateway type branches. Qualify reusable registration using actual distinct providers and available distinct authoring schemas, not unsupported mock success.</ensures>
+    <ensures>Declare the actual execution trust boundary. An in-process restricted interface does not confine arbitrary provider code. No external transmission without separately established authority and execution controls.</ensures>
+  </assertion>
+  <scenario id="Agent.ExecutionVersusReviewLifetime" exercises="assertion:AgentExecutionAndReviewSeparation assertion:AgentTaskLifetimeIndependence assertion:AgentProposalCanonicalIndependence" boundary="lifetime">
+    <given>Two eligible task borrowers, a completed detached proposal and a separately delayed execution, with a live Document and independently eligible review scope.</given>
+    <when>Cancel one pending execution and release its late result; complete an eligible task and retire its execution; reopen or change incidental presentation while review is still eligible; retire the review source separately.</when>
+    <ensures>Late cancelled delivery is refused; eligible peers and the resident Gateway survive; a completed proposal remains reviewable only under its independent policy and does not grant authority. No automatic canonical mutation or false persistent provenance occurs.</ensures>
+  </scenario>
+  <scenario id="Agent.RegisteredSchemaAndApproval" exercises="assertion:AgentSchemaAdmissionIntegrity assertion:AgentProposalFaithfulAdmission assertion:AgentCapabilityConfinement" boundary="authority">
+    <given>Independently registered providers, two available distinct registered semantic schemas, exact source evidence, an eligible reviewer and a controlled adverse provider.</given>
+    <when>Produce and inspect valid proposals; try unknown schema, substituted target or source, expired participation, unknown task choice and repeated approval. Admit a valid current proposal through the actual authoring authority, Undo, Redo, Save and reopen.</when>
+    <ensures>Only the intended eligible proposal can author once; actual native value, extent and history survive the normal round trip. Refusals change no canonical state. Adding the second schema does not require generic Gateway or SDK type branches. Report unavailable schema or durable provenance as unqualified rather than simulating success.</ensures>
+  </scenario>
+</revision>

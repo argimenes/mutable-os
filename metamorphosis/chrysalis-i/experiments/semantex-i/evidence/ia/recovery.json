@@ -1,0 +1,15 @@
+{
+  "chrome": "158.0.8127.108",
+  "missingGuidStillAuthored": true,
+  "dismissedWithoutWrite": true,
+  "replacementBeforeFirstReadRefused": true,
+  "staleEvidenceCleared": true,
+  "staleFileRefused": true,
+  "retiredBeforeHostEntry": true,
+  "equivalentRetryAcrossActors": true,
+  "readerAndRevokedTicketRefused": true,
+  "substitutedRevisionSourceAndForeignTargetRefused": true,
+  "retiredActivationRefused": true,
+  "originalPropertyPreserved": true,
+  "reopened": true
+}

@@ -1,0 +1,30 @@
+{
+  "chrome": "158.0.8127.108",
+  "coldMountMilliseconds": {
+    "legacy": 440,
+    "semantex": 271
+  },
+  "mountedAlongsideLegacy": true,
+  "independentFilter": true,
+  "lateResponseAfterPeerClose": true,
+  "focusSurvivedReorder": true,
+  "offlineNavigation": true,
+  "sourceAndDirtyStatePreserved": true,
+  "foreignIdentityDistinct": true,
+  "inkResonanceAfterFinalLER": true,
+  "afterClose": {
+    "membership": 0,
+    "excerpts": 0,
+    "knowledge": 0,
+    "rowVisits": 971,
+    "orderComparisons": 1791,
+    "affectedPlacements": 285,
+    "copiedRowReferences": 0
+  },
+  "retiredDiagnostic": true,
+  "summaryUsedRealEdition": true,
+  "graphTicketRequests": {
+    "acquisitions": 5,
+    "releases": 4
+  }
+}

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Architect-authored experimental Semantex I source, NOT existing SolidJS syntax.
+     All components and bindings below must be registered in the explicit typed catalogue.
+     State and domain operations are supplied by the LER controller, not executed by XML.
+     stx:role binds logical architectural endpoints, never raw permissions or grants. -->
+<stx:instrument xmlns:stx="urn:mutable:semantex:1" id="LERIIA" controller="LERIIAController" lifetime="InstrumentInstance">
+  <stx:realises assertion="assertion:SemantexArchitecturalMarkupFidelity"/>
+  <stx:realises assertion="assertion:ConstructivePrimitiveAuthorityFidelity"/>
+  <stx:realises assertion="assertion:SemantexInstrumentBehaviourPreservation"/>
+  <stx:realises assertion="assertion:MentionProjectionConsumerIndependence"/>
+  <stx:realises assertion="assertion:IncrementalMentionPresentation"/>
+  <stx:realises assertion="assertion:DerivedReferenceDiagnostics"/>
+  <stx:uses specialisation="MentionProjectionIndependentDemand">
+    <stx:role name="Provider" binding="membership.projection" concept="concept:DocumentMentionProjection" aspect="one demand-scoped incremental membership projection"/>
+    <stx:role name="Consumer" binding="instrument.application" concept="concept:Application" aspect="an eligible Application demanding membership"/>
+    <stx:role name="Consumer" binding="instrument.occurrence" concept="concept:OccurrencePresentation" aspect="an eligible presentation consumer of membership"/>
+    <stx:role name="Acquisition" binding="membership.demand" concept="concept:DocumentMentionProjection" aspect="one consumer's independent demand and observation lifetime"/>
+  </stx:uses>
+  <stx:depends specialisation="KnowledgeConjunctiveEligibility"/>
+  <stx:depends specialisation="KnowledgeActivationAuthority"/>
+
+  <stx:declarations>
+    <stx:state name="filter" type="string" initial="" owner="InstrumentInstance"/>
+    <stx:state name="sort" type="string" initial="Frequency" owner="InstrumentInstance"/>
+    <stx:observe name="recordChanges" source="ports.knowledgeReader" adapter="KnowledgeCommitObservation" onDelta="controller.inspectionChanged" scope="InstrumentInstance" policy="IndependentConsumerLifetime"/>
+    <stx:resource name="inspection" reader="ports.knowledgeReader" adapter="ExactKnowledgeInspection" intent="controller.inspectionIntent" scope="InstrumentInstance" policy="LatestEligibleIntent"/>
+  </stx:declarations>
+
+  <stx:presentation>
+    <InstrumentPanel title="Linked Entity References" stx:bind-status="controller.panelStatus">
+      <InstrumentToolbar>
+        <FilterInput label="Filter entities" stx:bind-value="local.filter" stx:bind-onInput="controller.setFilter"/>
+        <SortPicker label="Sort entities" stx:bind-value="local.sort" stx:bind-options="controller.sortOptions" stx:bind-onSelect="controller.setSort"/>
+        <ToggleControl label="Same-entity Resonance" stx:bind-checked="controller.resonance" stx:bind-onChange="controller.setResonance"/>
+      </InstrumentToolbar>
+      <StatusRegion stx:bind-status="controller.knowledgeStatus"/>
+      <StatusRegion stx:bind-status="local.inspection"/>
+      <BrushStatus stx:bind-status="controller.brushStatus" stx:bind-onCancel="controller.cancelBrush"/>
+      <EntityGroupList>
+        <stx:each source="controller.visibleRows" as="row" key="identity">
+          <EntityGroup stx:bind-identity="row.identity" stx:bind-expanded="row.expanded" stx:bind-onHighlight="row.highlight" stx:bind-onClearHighlight="row.clearHighlight">
+            <EntityGroupHeading stx:bind-name="row.name" stx:bind-count="row.count" stx:bind-expanded="row.expanded" stx:bind-onToggle="row.toggleExpanded"/>
+            <ReferenceDiagnostic stx:bind-status="row.diagnostic"/>
+            <EntityRowCommands stx:bind-commands="row.commands"/>
+            <stx:when test="row.expanded">
+              <EntityDetail stx:bind-detail="row.detail"/>
+              <MentionExcerptList stx:bind-excerpts="row.excerpts" stx:bind-onNavigate="row.navigate"/>
+              <ReferenceInterpretations stx:bind-evidence="row.interpretations" stx:bind-commands="row.interpretationCommands"/>
+            </stx:when>
+          </EntityGroup>
+        </stx:each>
+      </EntityGroupList>
+    </InstrumentPanel>
+  </stx:presentation>
+</stx:instrument>

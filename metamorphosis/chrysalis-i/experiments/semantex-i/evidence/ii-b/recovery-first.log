@@ -1,0 +1,5 @@
+2026-12-12T05:46:04.287Z pw:browser [pid=89566] <process did exit: exitCode=0, signal=null>
+locator.click: Timeout 12000ms exceeded.
+  - waiting for locator('.pane').filter({ has: locator('.titlebar strong').filter({ hasText: /^LER · Semantex II-B$/ }) }).getByRole('button', { name: 'Inspect recorded interpretations' })
+    - locator resolved to <button type="button">Inspect recorded interpretations</button>
+  - element was detached from the DOM, retrying

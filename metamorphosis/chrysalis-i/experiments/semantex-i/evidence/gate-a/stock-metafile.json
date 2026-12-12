@@ -1,0 +1,13 @@
+{
+  "entryPoint": "mutable/bootstrap.mjs",
+  "inputCount": 245,
+  "native": [
+    "mutable/ui.mjs",
+    "mutable/reference-interpretation-ui.mjs",
+    "mutable/ler.mjs"
+  ],
+  "experimentalInputs": [],
+  "excludedSymbols": [],
+  "buildHash": "004a29391a60c4c2bbffbf5a243d3098f81d536d9b93fcb45a288adf927a11cc",
+  "servedHash": "004a29391a60c4c2bbffbf5a243d3098f81d536d9b93fcb45a288adf927a11cc"
+}

@@ -1,0 +1,68 @@
+{
+  "chrome": "158.0.8127.108",
+  "linkAfterFocusTransfer": true,
+  "membership": {
+    "qualified": true,
+    "additional": 1024,
+    "initialReferenceBatches": [
+      1,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      78
+    ],
+    "controllerWork": {
+      "rowVisits": 60,
+      "orderComparisons": 136,
+      "affectedPlacements": 12,
+      "copiedRowReferences": 12936,
+      "membershipScopeChange": 0,
+      "knowledgeScopeChange": 0
+    },
+    "buckets": 1077,
+    "recreated": 0,
+    "batches": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "identities": [
+      "671ee7e7-ae1b-4a5a-9591-b40203d5108f"
+    ],
+    "rowInsertions": 24,
+    "rowRemovals": 24,
+    "unrelatedRowMoves": 24,
+    "unrelatedContentChanges": 0
+  },
+  "brush": {
+    "refined": "me ",
+    "independentUndoAndRedo": 3,
+    "imeDelegated": true,
+    "repeatedKeySuppressed": true
+  },
+  "typingWithBrush": {
+    "additional": 1024,
+    "edits": 12,
+    "fileRequests": 0,
+    "rowChanges": 0,
+    "controllerRowVisits": 0,
+    "controllerComparisons": 0,
+    "retainedRows": 1078,
+    "totalRows": 1078
+  },
+  "changedSelectionRefused": true,
+  "cancelDuringValidationAndOrdinaryEnter": true,
+  "qualifiedCardex": "671ee7e7-ae1b-4a5a-9591-b40203d5108f",
+  "scrySelectedCurrentTerm": true,
+  "savedQualifiedReferences": 6,
+  "retiredOccurrence": true,
+  "coldReopen": true
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Cabinet: ../../ontology/glossary.md#concept-cabinet. -->
+<experimental-ontology>
+  <contract id="ListCabinetDirectory">
+    Read the direct children of one relative directory under an independently admitted
+    Document Gateway borrow and current Cabinet activation. Listing conveys neither
+    Document leases nor administrative resource authority.
+  </contract>
+</experimental-ontology>

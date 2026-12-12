@@ -1,0 +1,38 @@
+First batch crossed recorded system sleep and partial wakes. These are selected power-log timestamps in Brisbane time.
+2026-12-13 00:33:04 +1000 Sleep
+2026-12-13 00:37:56 +1000 Wake
+2026-12-13 00:37:56 +1000 Sleep
+2026-12-13 00:38:43 +1000 Sleep
+2026-12-13 00:54:17 +1000 DarkWake
+2026-12-13 01:09:44 +1000 DarkWake
+2026-12-13 01:25:46 +1000 DarkWake
+2026-12-13 01:42:48 +1000 DarkWake
+2026-12-13 01:58:52 +1000 DarkWake
+
+First batch — ii-c-512
+locator.waitFor: Timeout 30000ms exceeded.
+
+First batch — ii-c-1024
+{"stage":"initial qualified rows","additional":1024,"launcher":"LER · Semantex II-C","rows":1078,"expectedFlorence":7,"matchingHeadings":["Florence · 7"],"notice":"Cabinet open · cabinet","status":["Cabinet Knowledge is available"],"transport":{"operations":["inspect","release-source","read","knowledge-status","knowledge-acquire","knowledge-acquire","knowledge-search","knowledge-references","knowledge-release","knowledge-release","knowledge-status","knowledge-acquire","knowledge-acquire","knowledge-references","knowledge-references","knowledge-references","knowledge-references","knowledge-references","knowledge-references","knowledge-references","knowledge-references","knowledge-references","knowledge-references","knowledge-references"],"referenceBatches":[1,100,100,100,100,100,100,100,100,100,100,78]},"pageErrors":[]}
+page.waitForFunction: Timeout 30000ms exceeded.
+
+First batch — online-directory
+page.goto: Timeout 12000ms exceeded.
+
+First batch — reactivation
+browserType.launch: Timeout 180000ms exceeded.
+
+First batch — rekey
+browserType.launch: Timeout 180000ms exceeded.
+
+First batch — graph-retirement
+locator.fill: Timeout 12000ms exceeded.
+    - locator resolved to <input aria-label="Filter entities" placeholder="Filter entities"/>
+
+Awake replay — ii-c-1024
+locator.fill: Timeout 8000ms exceeded.
+    - locator resolved to <input aria-label="Filter entities" placeholder="Filter entities"/>
+    at startHiddenRootWitness (metamorphosis/chrysalis-i/qualification/emergence-iia/instruments-browser.mjs:223:16)
+
+Independent awake 1,024-group replay: same executable, filter gesture, fixture and interaction timeout. Exit 0.
+All other selected awake laboratory controls and separate stock journeys: exit 0.

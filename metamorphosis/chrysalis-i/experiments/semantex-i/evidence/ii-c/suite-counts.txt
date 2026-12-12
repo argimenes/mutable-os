@@ -1,0 +1,20 @@
+primitive-placement
+# tests 6
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+
+chrysalis
+# tests 406
+# pass 406
+# fail 0
+# cancelled 0
+# skipped 0
+
+sqlite
+# tests 147
+# pass 147
+# fail 0
+# cancelled 0
+# skipped 0

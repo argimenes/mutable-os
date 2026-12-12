@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<revision id="SemantexIAIIAConstructiveArchitecture" language="Semantica" version="0.3.1-experimental" baseline="1fb2086a194d0664c1777cda3a6ffc17defd13b3">
+  <assertion id="InstrumentRecoveryPresentationIndependence" concerns="concept:CommittedOutcomeIntegrity concept:ResourceOwnership concept:ApplicationSovereignty" bearer="concept:Application concept:OccurrencePresentation concept:LocalEntityReferences" modality="requirement">
+    <scope>Historical interpretation attempt, its presentation and the authorised recovery path.</scope>
+    <when>An interpretation is submitted, its acknowledgement is pending or uncertain, or the incidental row presentation changes.</when>
+    <ensures>Preserve the immutable operation identity and intent under the explicit recovery owner. Retiring a row view cannot silently abandon unresolved recovery or duplicate the mutation. Retirement of the actual owner follows its own disposition contract.</ensures>
+    <ensures>Distinguish the original outcome from current canonical projection; recovery requires fresh applicable authority and cannot change original attribution. Presentation cannot confer mutation authority.</ensures>
+  </assertion>
+  <assertion id="ConstructivePrimitiveAuthorityFidelity" concerns="concept:ExtensionFirstConstruction concept:EarnedGenerality concept:LifetimeScopedObservation concept:ComputationalCoherence" bearer="concept:Application concept:OccurrencePresentation" modality="requirement">
+    <scope>Semantex-generated state, observation and asynchronous read orchestration.</scope>
+    <when>A registered primitive is instantiated, its dependency changes, its owner retires, or its result arrives.</when>
+    <ensures>Generate ordinary typed SolidJS and existing SDK calls through explicit registered adapters; preserve independently owned state, subscription and request lifetimes. Mark canonical authority as externally owned.</ensures>
+    <ensures>Use scoped observation and latest eligible read intent; refuse superseded or retired delivery even if a provider does not cooperate. No reactive authored mutation, implicit capability acquisition or second reactive engine.</ensures>
+    <ensures>Keep role/declaration/source traceability and candidate scenario identities. Reuse must be demonstrated by independent real consumers without instrument-specific compiler branches; structural validity alone does not qualify behaviour.</ensures>
+  </assertion>
+  <scenario id="Semantex.RecoverySurvivesRowRetirement" exercises="assertion:InstrumentRecoveryPresentationIndependence assertion:UncertainMutationContinuity assertion:AttributedReferenceReconciliation" boundary="lifetime">
+    <given>An eligible historical interpretation is submitted from an expanded LER row and its acknowledgement is held; an independently eligible peer and the saved source remain live.</given>
+    <when>Collapse, filter out and reopen the row, separately exercise a lost acknowledgement and a fresh eligible retry, and retire the actual source or recovery owner under its explicit policy.</when>
+    <ensures>No row change silently abandons an unresolved operation, duplicates it or changes its origin. The recovery owner retains the applicable intent and state; retirement of actual authority follows the declared disposition. Inspect canonical association and receipt independently.</ensures>
+  </scenario>
+  <scenario id="Semantex.AbsentGatewayAndDemandCleanup" exercises="assertion:SemantexInstrumentBehaviourPreservation assertion:MentionProjectionConsumerIndependence assertion:GatewayDocumentReferentialAutonomy" boundary="lifetime">
+    <given>Two LER occurrences and Ink on an ordinary Document; Graph provider is absent rather than merely returning an unavailable result.</given>
+    <when>Open, navigate, filter, expand, close and reopen instruments; restore a separately eligible provider; retire final actual projection demand and inspect the native subscriptions.</when>
+    <ensures>Local membership and ordinary Document operations survive without Graph; no fabricated missing diagnostic or mutation occurs. Independent demand and focus remain intact, and actual subscription cleanup is measured.</ensures>
+  </scenario>
+  <scenario id="Semantex.PrimitiveReuseAndRetirement" exercises="assertion:ConstructivePrimitiveAuthorityFidelity assertion:SemantexArchitecturalMarkupFidelity assertion:KnowledgeObserverEligibility" boundary="coherence">
+    <given>Two independent real instrument compositions using registered state, scoped observation and read adapters with controlled asynchronous completion.</given>
+    <when>Compile twice, mount independently, change local state, supersede read A with B, deliver B then A, retire one observer during admission and another during delivery; reopen with fresh scope. Try invalid bindings and a write adapter in a read declaration.</when>
+    <ensures>Output and trace are deterministic; invalid declarations refuse; no old result or subscription leaks into a new owner. Eligible peers retain state and work. No canonical mutation or extra runtime authority is introduced. The second instrument requires no compiler branch.</ensures>
+  </scenario>
+</revision>

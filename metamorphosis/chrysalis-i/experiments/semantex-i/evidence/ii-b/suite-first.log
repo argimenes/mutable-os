@@ -1,0 +1,23 @@
+not ok 77 - resolved module edges respect the SDK, including re-exports and dynamic imports
+  error: 'experiments/semantex-i/cabinet-directory.ts → solid-js'
+not ok 281 - a paired Landucci size retains both historical identities and reports its visual disposition
+  error: "ENOENT: no such file or directory, open 'vaults/imported/documents/luca-landucci_diary/1507-02-08-[9353314c].ink'"
+  code: 'ENOENT'
+not ok 283 - a different-ID full-width declaration or duplicate Block candidate stays protected
+  error: "ENOENT: no such file or directory, open 'vaults/imported/documents/luca-landucci_diary/1507-02-08-[9353314c].ink'"
+  code: 'ENOENT'
+not ok 284 - historical null retains its source extent and diagnostic on cold native inspection
+  error: "ENOENT: no such file or directory, open 'vaults/imported/documents/luca-landucci_diary/1541-08-01-[7134c575].ink'"
+  code: 'ENOENT'
+not ok 347 - the shipping Desktop and its dependencies are Application-independent
+    +   'experiments/semantex-i/lab-app.mjs:18 imports application mutable/providers/instruments.mts',
+    +   'experiments/semantex-i/lab-app.mjs:19 imports application mutable/providers/flint.mjs',
+    +   'experiments/semantex-i/lab-app.mjs:20 imports application mutable/providers/cabinet.mjs',
+    +   'experiments/semantex-i/lab-app.mjs:21 imports application mutable/providers/ib-migration.mjs'
+    0: 'experiments/semantex-i/lab-app.mjs:18 imports application mutable/providers/instruments.mts'
+    1: 'experiments/semantex-i/lab-app.mjs:19 imports application mutable/providers/flint.mjs'
+    2: 'experiments/semantex-i/lab-app.mjs:20 imports application mutable/providers/cabinet.mjs'
+    3: 'experiments/semantex-i/lab-app.mjs:21 imports application mutable/providers/ib-migration.mjs'
+# tests 404
+# pass 399
+# fail 5

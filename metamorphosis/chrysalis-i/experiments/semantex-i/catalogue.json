@@ -1,0 +1,459 @@
+{
+  "__glossary": {
+    "occurrence": "../../../ontology/glossary.md#term-occurrence",
+    "capability": "../../../ontology/glossary.md#term-capability"
+  },
+  "roots": [
+    "InstrumentPanel"
+  ],
+  "components": {
+    "InstrumentPanel": {
+      "module": "./components",
+      "props": {
+        "title": "string",
+        "status": "accessor:string"
+      },
+      "children": [
+        "InstrumentToolbar",
+        "StatusRegion",
+        "BrushStatus",
+        "EntityGroupList",
+        "DirectoryResult"
+      ]
+    },
+    "InstrumentToolbar": {
+      "module": "./components",
+      "props": {},
+      "children": [
+        "FilterInput",
+        "SortPicker",
+        "ToggleControl"
+      ]
+    },
+    "FilterInput": {
+      "module": "./components",
+      "props": {
+        "label": "string",
+        "value": "accessor:string",
+        "onInput": "callback:string"
+      },
+      "children": []
+    },
+    "SortPicker": {
+      "module": "./components",
+      "props": {
+        "label": "string",
+        "value": "accessor:string",
+        "options": "choices",
+        "onSelect": "callback:string"
+      },
+      "children": []
+    },
+    "ToggleControl": {
+      "module": "./components",
+      "props": {
+        "label": "string",
+        "checked": "accessor:boolean",
+        "onChange": "callback:boolean"
+      },
+      "children": []
+    },
+    "StatusRegion": {
+      "module": "./components",
+      "props": {
+        "status": "accessor:string"
+      },
+      "children": []
+    },
+    "BrushStatus": {
+      "module": "./components",
+      "props": {
+        "status": "accessor:string",
+        "onCancel": "callback:void"
+      },
+      "children": []
+    },
+    "EntityGroupList": {
+      "module": "./components",
+      "props": {},
+      "children": [
+        "EntityGroup"
+      ]
+    },
+    "EntityGroup": {
+      "module": "./components",
+      "props": {
+        "identity": "string",
+        "expanded": "accessor:boolean",
+        "onHighlight": "callback:void",
+        "onClearHighlight": "callback:void"
+      },
+      "children": [
+        "EntityGroupHeading",
+        "ReferenceDiagnostic",
+        "EntityRowCommands",
+        "EntityDetail",
+        "MentionExcerptList",
+        "ReferenceInterpretations"
+      ]
+    },
+    "EntityGroupHeading": {
+      "module": "./components",
+      "props": {
+        "name": "accessor:string",
+        "count": "accessor:number",
+        "expanded": "accessor:boolean",
+        "onToggle": "callback:void"
+      },
+      "children": []
+    },
+    "ReferenceDiagnostic": {
+      "module": "./components",
+      "props": {
+        "status": "accessor:string"
+      },
+      "children": []
+    },
+    "EntityRowCommands": {
+      "module": "./components",
+      "props": {
+        "commands": "accessor:commands"
+      },
+      "children": []
+    },
+    "EntityDetail": {
+      "module": "./components",
+      "props": {
+        "detail": "accessor:string"
+      },
+      "children": []
+    },
+    "MentionExcerptList": {
+      "module": "./components",
+      "props": {
+        "excerpts": "accessor:excerpts",
+        "onNavigate": "callback:number"
+      },
+      "children": []
+    },
+    "ReferenceInterpretations": {
+      "module": "./components",
+      "props": {
+        "evidence": "accessor:string",
+        "commands": "mount-slot"
+      },
+      "children": []
+    },
+    "DirectoryResult": {
+      "module": "./directory-result",
+      "props": {
+        "result": "accessor:cabinet-directory-result"
+      },
+      "children": []
+    }
+  },
+  "controllers": {
+    "LERController": {
+      "module": "./ler-controller",
+      "bindings": {
+        "panelStatus": "accessor:string",
+        "filter": "accessor:string",
+        "setFilter": "callback:string",
+        "sort": "accessor:string",
+        "sortOptions": "choices",
+        "setSort": "callback:string",
+        "resonance": "accessor:boolean",
+        "setResonance": "callback:boolean",
+        "knowledgeStatus": "accessor:string",
+        "brushStatus": "accessor:string",
+        "cancelBrush": "callback:void",
+        "visibleRows": "accessor:EntityRow"
+      },
+      "roles": {
+        "membership.projection": {
+          "concept": "concept:DocumentMentionProjection",
+          "aspect": "one demand-scoped incremental membership projection",
+          "anchor": "anchor:edition.admit-mention-observer"
+        },
+        "instrument.application": {
+          "concept": "concept:Application",
+          "aspect": "an eligible Application demanding membership",
+          "anchor": "anchor:semantex.admit-ler-application"
+        },
+        "instrument.occurrence": {
+          "concept": "concept:OccurrencePresentation",
+          "aspect": "an eligible presentation consumer of membership",
+          "anchor": "anchor:semantex.consume-ler-membership"
+        },
+        "membership.demand": {
+          "concept": "concept:DocumentMentionProjection",
+          "aspect": "one consumer's independent demand and observation lifetime",
+          "anchor": "anchor:semantex.consume-ler-membership"
+        }
+      },
+      "requiredUses": [
+        "MentionProjectionIndependentDemand"
+      ],
+      "requiredDependencies": [
+        "KnowledgeConjunctiveEligibility",
+        "KnowledgeActivationAuthority"
+      ]
+    },
+    "MentionSummaryController": {
+      "module": "./summary",
+      "bindings": {
+        "status": "accessor:string",
+        "totals": "accessor:string"
+      },
+      "roles": {},
+      "requiredUses": [],
+      "requiredDependencies": []
+    },
+    "LERIIAController": {
+      "module": "./ler-controller",
+      "bindings": {
+        "panelStatus": "accessor:string",
+        "filter": "accessor:string",
+        "setFilter": "callback:string",
+        "sort": "accessor:string",
+        "sortOptions": "choices",
+        "setSort": "callback:string",
+        "resonance": "accessor:boolean",
+        "setResonance": "callback:boolean",
+        "knowledgeStatus": "accessor:string",
+        "brushStatus": "accessor:string",
+        "cancelBrush": "callback:void",
+        "visibleRows": "accessor:EntityRow"
+      },
+      "roles": {
+        "membership.projection": {
+          "concept": "concept:DocumentMentionProjection",
+          "aspect": "one demand-scoped incremental membership projection",
+          "anchor": "anchor:edition.admit-mention-observer"
+        },
+        "instrument.application": {
+          "concept": "concept:Application",
+          "aspect": "an eligible Application demanding membership",
+          "anchor": "anchor:semantex.admit-ler-application"
+        },
+        "instrument.occurrence": {
+          "concept": "concept:OccurrencePresentation",
+          "aspect": "an eligible presentation consumer of membership",
+          "anchor": "anchor:semantex.consume-ler-membership"
+        },
+        "membership.demand": {
+          "concept": "concept:DocumentMentionProjection",
+          "aspect": "one consumer's independent demand and observation lifetime",
+          "anchor": "anchor:semantex.consume-ler-membership"
+        }
+      },
+      "requiredUses": [
+        "MentionProjectionIndependentDemand"
+      ],
+      "requiredDependencies": [
+        "KnowledgeConjunctiveEligibility",
+        "KnowledgeActivationAuthority"
+      ],
+      "ports": {
+        "knowledgeReader": "knowledge-reader"
+      },
+      "primitiveBindings": {
+        "inspectionChanged": "callback:knowledge-commit",
+        "inspectionIntent": "accessor:exact-record-intent"
+      },
+      "declarationModule": "./primitive-adapters",
+      "declarations": {
+        "filter": "state",
+        "sort": "state",
+        "recordChanges": "observe",
+        "inspection": "resource"
+      },
+      "stateTypes": {
+        "filter": "string",
+        "sort": "string"
+      },
+      "declarationType": "DeclarationContext"
+    },
+    "ExactRecordController": {
+      "roles": {},
+      "bindings": {
+        "panelStatus": "accessor:string",
+        "setRecordId": "callback:string"
+      },
+      "requiredUses": [],
+      "requiredDependencies": [],
+      "ports": {
+        "knowledgeReader": "knowledge-reader"
+      },
+      "primitiveBindings": {
+        "inspectionChanged": "callback:knowledge-commit",
+        "inspectionIntent": "accessor:exact-record-intent"
+      },
+      "declarationModule": "./primitive-adapters",
+      "module": "./exact-record-controller",
+      "declarations": {
+        "recordId": "state",
+        "recordChanges": "observe",
+        "inspection": "resource"
+      },
+      "stateTypes": {
+        "recordId": "string"
+      },
+      "declarationType": "DeclarationContext"
+    },
+    "CabinetDirectoryController": {
+      "roles": {},
+      "bindings": {
+        "panelStatus": "accessor:string",
+        "setPath": "callback:string"
+      },
+      "requiredUses": [],
+      "requiredDependencies": [
+        "CabinetDirectoryLatestIntent"
+      ],
+      "ports": {
+        "documentDirectory": "document-directory-reader"
+      },
+      "primitiveBindings": {
+        "directoryIntent": "accessor:cabinet-relative-directory"
+      },
+      "declarationModule": "./cabinet-directory",
+      "declarationType": "CabinetDirectoryDeclarations",
+      "module": "./cabinet-directory",
+      "declarations": {
+        "path": "state",
+        "directory": "resource"
+      },
+      "stateTypes": {
+        "path": "string"
+      }
+    },
+    "LERIIBController": {
+      "module": "./ler-controller",
+      "bindings": {
+        "panelStatus": "accessor:string",
+        "filter": "accessor:string",
+        "setFilter": "callback:string",
+        "sort": "accessor:string",
+        "sortOptions": "choices",
+        "setSort": "callback:string",
+        "resonance": "accessor:boolean",
+        "setResonance": "callback:boolean",
+        "knowledgeStatus": "accessor:string",
+        "brushStatus": "accessor:string",
+        "cancelBrush": "callback:void",
+        "visibleRows": "accessor:EntityRow"
+      },
+      "roles": {
+        "membership.projection": {
+          "concept": "concept:DocumentMentionProjection",
+          "aspect": "one demand-scoped incremental membership projection",
+          "anchor": "anchor:edition.admit-mention-observer"
+        },
+        "instrument.application": {
+          "concept": "concept:Application",
+          "aspect": "an eligible Application demanding membership",
+          "anchor": "anchor:semantex.admit-ler-application"
+        },
+        "instrument.occurrence": {
+          "concept": "concept:OccurrencePresentation",
+          "aspect": "an eligible presentation consumer of membership",
+          "anchor": "anchor:semantex.consume-ler-membership"
+        },
+        "membership.demand": {
+          "concept": "concept:DocumentMentionProjection",
+          "aspect": "one consumer's independent demand and observation lifetime",
+          "anchor": "anchor:semantex.consume-ler-membership"
+        }
+      },
+      "requiredUses": [
+        "MentionProjectionIndependentDemand"
+      ],
+      "requiredDependencies": [
+        "KnowledgeConjunctiveEligibility",
+        "KnowledgeActivationAuthority"
+      ],
+      "ports": {
+        "mentionProjection": "mention-projection",
+        "knowledgeReader": "knowledge-reader"
+      },
+      "primitiveBindings": {
+        "applyMembershipUpdate": "callback:edition-membership",
+        "applyKnowledgeNotice": "callback:knowledge-commit"
+      },
+      "declarationModule": "./ler-controller",
+      "declarations": {
+        "filter": "state",
+        "sort": "state",
+        "membership": "observe",
+        "recordChanges": "observe"
+      },
+      "stateTypes": {
+        "filter": "string",
+        "sort": "string"
+      },
+      "declarationType": "LERIIBDeclarations"
+    }
+  },
+  "rows": {
+    "accessor:EntityRow": {
+      "identity": "identity",
+      "bindings": {
+        "identity": "string",
+        "expanded": "accessor:boolean",
+        "highlight": "callback:void",
+        "clearHighlight": "callback:void",
+        "name": "accessor:string",
+        "count": "accessor:number",
+        "toggleExpanded": "callback:void",
+        "diagnostic": "accessor:string",
+        "commands": "accessor:commands",
+        "detail": "accessor:string",
+        "excerpts": "accessor:excerpts",
+        "navigate": "callback:number",
+        "interpretations": "accessor:string",
+        "interpretationCommands": "mount-slot"
+      }
+    }
+  },
+  "primitiveAdapters": {
+    "KnowledgeCommitObservation": {
+      "kind": "observe",
+      "module": "./primitive-adapters",
+      "symbol": "observeKnowledgeChanges",
+      "port": "knowledge-reader",
+      "input": "callback:knowledge-commit",
+      "policy": "IndependentConsumerLifetime",
+      "anchor": "anchor:knowledge.reader-observe"
+    },
+    "ExactKnowledgeInspection": {
+      "kind": "resource",
+      "module": "./primitive-adapters",
+      "symbol": "readLatestExactRecord",
+      "port": "knowledge-reader",
+      "input": "accessor:exact-record-intent",
+      "output": "accessor:string",
+      "policy": "LatestEligibleIntent",
+      "anchor": "anchor:semantex.read-latest-exact-record"
+    },
+    "CabinetDirectoryListing": {
+      "kind": "resource",
+      "module": "./cabinet-directory",
+      "symbol": "bindCabinetDirectory",
+      "port": "document-directory-reader",
+      "input": "accessor:cabinet-relative-directory",
+      "output": "accessor:cabinet-directory-result",
+      "policy": "LatestEligibleIntent",
+      "anchor": "anchor:service.negotiate-document-lease"
+    },
+    "EditionMembershipObservation": {
+      "kind": "observe",
+      "module": "./membership-adapter",
+      "symbol": "observeEditionMembership",
+      "port": "mention-projection",
+      "input": "callback:edition-membership",
+      "policy": "IndependentConsumerLifetime",
+      "anchor": "anchor:edition.admit-mention-observer"
+    }
+  }
+}

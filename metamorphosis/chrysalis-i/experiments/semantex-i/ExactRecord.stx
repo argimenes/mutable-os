@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. A capability is a registered borrow, never a markup grant.
+     ../../../ontology/glossary.md#term-capability -->
+<stx:instrument xmlns:stx="urn:mutable:semantex:1" id="ExactRecord" controller="ExactRecordController" lifetime="InstrumentInstance">
+  <stx:realises assertion="assertion:ConstructivePrimitiveAuthorityFidelity"/>
+  <stx:declarations>
+    <stx:state name="recordId" type="string" initial="" owner="InstrumentInstance"/>
+    <stx:observe name="recordChanges" source="ports.knowledgeReader" adapter="KnowledgeCommitObservation" onDelta="controller.inspectionChanged" scope="InstrumentInstance" policy="IndependentConsumerLifetime"/>
+    <stx:resource name="inspection" reader="ports.knowledgeReader" adapter="ExactKnowledgeInspection" intent="controller.inspectionIntent" scope="InstrumentInstance" policy="LatestEligibleIntent"/>
+  </stx:declarations>
+  <stx:presentation>
+    <InstrumentPanel title="Exact Entity Reader" stx:bind-status="controller.panelStatus">
+      <InstrumentToolbar>
+        <FilterInput label="Exact Entity ID" stx:bind-value="local.recordId" stx:bind-onInput="controller.setRecordId"/>
+      </InstrumentToolbar>
+      <StatusRegion stx:bind-status="local.inspection"/>
+    </InstrumentPanel>
+  </stx:presentation>
+</stx:instrument>

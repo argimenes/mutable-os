@@ -1,0 +1,17 @@
+mutable-iic-far-diag
+Knowledge audit delivery deferred: Audit unavailable; pending receipts retained
+{"stage":"native far rename","name":"Zulu placement witness","cardex":["EntitiesClaimsRelationshipsDocumentActiveDeletednametypeidNew recordFlorencePlacePrevious1–1 of 1NextRecord detailsnametypedescription671ee7e7-ae1b-4a5a-9591-b40203d5108fApply changesUnconfirmed operation · Zulu placement witnessRetry submitted operationAbandon retryAudit unavailable; prior mutation outcome cannot be resolvedCabinet Knowledge is available.Check Knowledge availability","Record detailsnametypedescription671ee7e7-ae1b-4a5a-9591-b40203d5108fApply changes","Audit unavailable; prior mutation outcome cannot be resolved","Cabinet Knowledge is available."],"notice":"Saved Michelangelo.ink","work":{"count":118,"operations":["knowledge-acquire","knowledge-search","knowledge-references","knowledge-release","knowledge-release","replace","system-write","system-write","knowledge-status","knowledge-acquire","knowledge-acquire","knowledge-search","knowledge-inspect","knowledge-search","knowledge-inspect","knowledge-write"],"reads":[],"previous":"Florence · 12"}}
+locator.waitFor: Timeout 12000ms exceeded.
+  name: 'TimeoutError'
+
+mutable-iic-final-matrix
+Knowledge audit delivery deferred: Audit unavailable; pending receipts retained
+{"stage":"initial qualified rows","additional":1024,"launcher":"LER","rows":1078,"status":["","Cabinet Knowledge is available."],"transport":{"operations":["inspect","release-source","read","knowledge-status","knowledge-acquire","knowledge-acquire","knowledge-search","knowledge-references","knowledge-release","knowledge-release","knowledge-status","knowledge-acquire","knowledge-acquire","knowledge-references","knowledge-references","knowledge-references","knowledge-references","knowledge-references","knowledge-references","knowledge-references","knowledge-references","knowledge-references","knowledge-references","knowledge-references"],"referenceBatches":[1,100,100,100,100,100,100,100,100,100,100,78]},"pageErrors":[]}
+locator.waitFor: Timeout 8000ms exceeded.
+  name: 'TimeoutError'
+
+mutable-iic-legacy-far
+{"stage":"initial qualified rows","additional":1024,"launcher":"LER","rows":1078,"expectedFlorence":7,"matchingHeadings":["Florence · 7"],"notice":"Cabinet open · cabinet","status":["","Cabinet Knowledge is available."],"transport":{"operations":["inspect","release-source","read","knowledge-status","knowledge-acquire","knowledge-acquire","knowledge-search","knowledge-references","knowledge-release","knowledge-release","knowledge-status","knowledge-acquire","knowledge-acquire","knowledge-references","knowledge-references","knowledge-references","knowledge-references","knowledge-references","knowledge-references","knowledge-references","knowledge-references","knowledge-references","knowledge-references","knowledge-references"],"referenceBatches":[1,100,100,100,100,100,100,100,100,100,100,78]},"pageErrors":[]}
+page.waitForFunction: Timeout 8000ms exceeded.
+  name: 'TimeoutError'
+

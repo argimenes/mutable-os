@@ -1,0 +1,18 @@
+Clean-worktree setup attempts before both native helpers were built.
+sqlite-retry.tap
+not ok 7 - src/knowledge-sqlite/foreground.test.mjs
+  error: 'test timed out after 25000ms'
+not ok 86 - managed native pair relocation changes only SQL location; native, Markdown and receipt generations stay unchanged
+    {"complete":false,"issues":[{"path":"notes/paper.mutable.json","message":"Cannot find module 'dist/dist/server/native-knowledge-worker.js'"}],"reconciled":[],"removed":[]}
+not ok 87 - external native move is not silently rebound; pair pending is not index publication evidence
+not ok 88 - pending native/Markdown publication preserves the previous projection until recovery
+sqlite-qualified.tap
+not ok 34 - relocate racing a prepared background stage never publishes the old candidate
+not ok 97 - managed native pair relocation changes only SQL location; native, Markdown and receipt generations stay unchanged
+    + 'relocation-pending'
+  actual: 'relocation-pending'
+
+Resolved with the existing native worker and relocation helper builds.
+node scripts/build-native-knowledge-worker.mjs
+node scripts/build-relocation-helper.mjs
+npm run test:sqlite

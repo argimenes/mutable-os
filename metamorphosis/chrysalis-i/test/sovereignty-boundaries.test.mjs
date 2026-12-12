@@ -106,4 +106,10 @@ test('static controls reject barrels, self-exports, lazy imports and privileged 
     ],
   ]);
   assert.deepEqual(auditDesktopDependencies(allowed, manifest), []);
+  const isolated = new Map([
+    ['mutable/app.mjs', "import '../experiments/semantex-i/lab-app.mjs';"],
+    ['experiments/semantex-i/lab-app.mjs', 'export const isolated = true;'],
+  ]);
+  assert.match(auditDesktopDependencies(isolated, manifest).join('\n'), /imports isolated experiment/);
+
 });

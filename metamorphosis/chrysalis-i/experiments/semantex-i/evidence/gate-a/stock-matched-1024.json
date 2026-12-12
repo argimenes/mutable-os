@@ -1,0 +1,268 @@
+{
+  "chrome": "158.0.8127.108",
+  "initialMaterialisationMs": 13379,
+  "linkAfterFocusTransfer": true,
+  "membership": {
+    "qualified": true,
+    "additional": 1024,
+    "initialReferenceBatches": [
+      1,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      78
+    ],
+    "buckets": 1077,
+    "recreated": 0,
+    "batches": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "identities": [
+      "671ee7e7-ae1b-4a5a-9591-b40203d5108f"
+    ],
+    "rowInsertions": 12,
+    "rowRemovals": 12,
+    "unrelatedRowMoves": 0,
+    "unrelatedContentChanges": 0
+  },
+  "brush": {
+    "refined": "me ",
+    "independentUndoAndRedo": 3,
+    "imeDelegated": true,
+    "repeatedKeySuppressed": true
+  },
+  "typingWithBrush": {
+    "additional": 1024,
+    "edits": 12,
+    "fileRequests": 0,
+    "rowChanges": 0,
+    "retainedRows": 1078,
+    "totalRows": 1078
+  },
+  "changedSelectionRefused": true,
+  "cancelDuringValidationAndOrdinaryEnter": true,
+  "qualifiedCardex": "671ee7e7-ae1b-4a5a-9591-b40203d5108f",
+  "scrySelectedCurrentTerm": true,
+  "savedQualifiedReferences": 6,
+  "nativeFarMoves": {
+    "moves": [
+      {
+        "from": 53,
+        "to": 1077,
+        "count": 1078,
+        "completeOrder": true,
+        "retained": true,
+        "affectedOnly": true,
+        "unrelatedContent": 0,
+        "adds": 1,
+        "removals": 1,
+        "elapsedThroughTwoFramesMs": 192.09999999403954,
+        "qualifiedReads": [
+          "671ee7e7-ae1b-4a5a-9591-b40203d5108f"
+        ],
+        "rendererMetrics": {
+          "before": {
+            "Nodes": 28570,
+            "LayoutCount": 2,
+            "RecalcStyleCount": 8,
+            "LayoutDuration": 0.000184,
+            "RecalcStyleDuration": 0.000292,
+            "JSHeapUsedSize": 65113452
+          },
+          "after": {
+            "Nodes": 26357,
+            "LayoutCount": 5,
+            "RecalcStyleCount": 26,
+            "LayoutDuration": 0.008649,
+            "RecalcStyleDuration": 0.001568,
+            "JSHeapUsedSize": 19457848
+          }
+        }
+      },
+      {
+        "from": 1077,
+        "to": 53,
+        "count": 1078,
+        "completeOrder": true,
+        "retained": true,
+        "affectedOnly": true,
+        "unrelatedContent": 0,
+        "adds": 1,
+        "removals": 1,
+        "elapsedThroughTwoFramesMs": 160,
+        "qualifiedReads": [
+          "671ee7e7-ae1b-4a5a-9591-b40203d5108f"
+        ],
+        "rendererMetrics": {
+          "before": {
+            "Nodes": 26359,
+            "LayoutCount": 6,
+            "RecalcStyleCount": 29,
+            "LayoutDuration": 0.008755,
+            "RecalcStyleDuration": 0.001653,
+            "JSHeapUsedSize": 22658000
+          },
+          "after": {
+            "Nodes": 26406,
+            "LayoutCount": 9,
+            "RecalcStyleCount": 36,
+            "LayoutDuration": 0.016524,
+            "RecalcStyleDuration": 0.002073,
+            "JSHeapUsedSize": 29890524
+          }
+        }
+      }
+    ]
+  },
+  "filterReplay": {
+    "population": 1078,
+    "samples": [
+      {
+        "repetition": 1,
+        "action": "hide",
+        "expected": 0,
+        "fillMs": 32.26820800000132,
+        "rendererDelta": {
+          "LayoutCount": 3,
+          "RecalcStyleCount": 7,
+          "LayoutDuration": 0.00027,
+          "RecalcStyleDuration": 0.007023,
+          "ScriptDuration": 0.002423,
+          "TaskDuration": 0.03403599999999998
+        },
+        "events": 1,
+        "directChanges": 1078,
+        "inputThroughTwoFramesMs": 23.900000005960464,
+        "visibleRows": 0,
+        "value": "exclude every witnessed label",
+        "connected": true,
+        "disabled": false,
+        "readOnly": false
+      },
+      {
+        "repetition": 1,
+        "action": "reveal",
+        "expected": 1078,
+        "fillMs": 6573.119749999998,
+        "rendererDelta": {
+          "LayoutCount": 4,
+          "RecalcStyleCount": 9,
+          "LayoutDuration": 6.485773999999999,
+          "RecalcStyleDuration": 0.018923,
+          "ScriptDuration": 0.002563,
+          "TaskDuration": 6.590989
+        },
+        "events": 1,
+        "directChanges": 1078,
+        "inputThroughTwoFramesMs": 6771.399999991059,
+        "visibleRows": 1078,
+        "value": "",
+        "connected": true,
+        "disabled": false,
+        "readOnly": false
+      },
+      {
+        "repetition": 2,
+        "action": "hide",
+        "expected": 0,
+        "fillMs": 28.177416999998968,
+        "rendererDelta": {
+          "LayoutCount": 3,
+          "RecalcStyleCount": 4,
+          "LayoutDuration": 0.00024300000000021527,
+          "RecalcStyleDuration": 0.0069110000000000005,
+          "ScriptDuration": 0.0020429999999999997,
+          "TaskDuration": 0.03106799999999943
+        },
+        "events": 1,
+        "directChanges": 1078,
+        "inputThroughTwoFramesMs": 12.799999997019768,
+        "visibleRows": 0,
+        "value": "exclude every witnessed label",
+        "connected": true,
+        "disabled": false,
+        "readOnly": false
+      },
+      {
+        "repetition": 2,
+        "action": "reveal",
+        "expected": 1078,
+        "fillMs": 6528.046792000001,
+        "rendererDelta": {
+          "LayoutCount": 4,
+          "RecalcStyleCount": 8,
+          "LayoutDuration": 6.4629509999999994,
+          "RecalcStyleDuration": 0.022056,
+          "ScriptDuration": 0.0053040000000000006,
+          "TaskDuration": 6.533996999999999
+        },
+        "events": 1,
+        "directChanges": 1078,
+        "inputThroughTwoFramesMs": 6731.70000000298,
+        "visibleRows": 1078,
+        "value": "",
+        "connected": true,
+        "disabled": false,
+        "readOnly": false
+      },
+      {
+        "repetition": 3,
+        "action": "hide",
+        "expected": 0,
+        "fillMs": 28.959666999995534,
+        "rendererDelta": {
+          "LayoutCount": 3,
+          "RecalcStyleCount": 5,
+          "LayoutDuration": 0.00021800000000027353,
+          "RecalcStyleDuration": 0.007241000000000004,
+          "ScriptDuration": 0.002014,
+          "TaskDuration": 0.03263600000000011
+        },
+        "events": 1,
+        "directChanges": 1078,
+        "inputThroughTwoFramesMs": 17.399999991059303,
+        "visibleRows": 0,
+        "value": "exclude every witnessed label",
+        "connected": true,
+        "disabled": false,
+        "readOnly": false
+      },
+      {
+        "repetition": 3,
+        "action": "reveal",
+        "expected": 1078,
+        "fillMs": 6492.605832999994,
+        "rendererDelta": {
+          "LayoutCount": 4,
+          "RecalcStyleCount": 9,
+          "LayoutDuration": 6.4294470000000015,
+          "RecalcStyleDuration": 0.020627000000000006,
+          "ScriptDuration": 0.005171,
+          "TaskDuration": 6.5006889999999995
+        },
+        "events": 1,
+        "directChanges": 1078,
+        "inputThroughTwoFramesMs": 6702.20000000298,
+        "visibleRows": 1078,
+        "value": "",
+        "connected": true,
+        "disabled": false,
+        "readOnly": false
+      }
+    ],
+    "completed": true
+  },
+  "retiredOccurrence": true,
+  "coldMaterialisationMs": 13346,
+  "coldReopen": true
+}

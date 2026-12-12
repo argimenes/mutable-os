@@ -1,0 +1,75 @@
+{
+  "browser": "158.0.8127.108",
+  "pages": [
+    {
+      "exceptions": []
+    },
+    {
+      "exceptions": []
+    },
+    {
+      "exceptions": []
+    },
+    {
+      "exceptions": []
+    },
+    {
+      "exceptions": []
+    }
+  ],
+  "missing": [
+    "Historical.ink",
+    "Live.ink",
+    "Missing.ink",
+    "Neighbour.ink"
+  ],
+  "afterClose": [
+    "Neighbour.ink"
+  ],
+  "afterRecovery": [
+    "Neighbour.ink"
+  ],
+  "decisions": [
+    {
+      "dirty": false,
+      "approved": false,
+      "notice": "Closing Flint will forget 2 unavailable resources in this reading set."
+    },
+    {
+      "dirty": true,
+      "approved": false,
+      "notice": "Closing Flint will forget 2 unavailable resources in this reading set. Unsaved changes will also be discarded."
+    },
+    {
+      "dirty": true,
+      "approved": true,
+      "notice": "Closing Flint will forget 2 unavailable resources in this reading set. Unsaved changes will also be discarded."
+    },
+    {
+      "dirty": false,
+      "approved": true,
+      "notice": "Closing Flint will forget 2 unavailable resources in this reading set."
+    }
+  ],
+  "cleanClosure": {
+    "operations": [],
+    "unchangedFileCount": 6
+  },
+  "concurrentSiblingReleaseKeptEdits": true,
+  "dirtyClosure": {
+    "keptEditsOnVeto": true,
+    "authoredBytesPreservedAfterDiscard": true
+  },
+  "dirtyAndUnavailable": {
+    "operations": [],
+    "unchangedFileCount": 6
+  },
+  "approvedCleanClosure": {
+    "operations": [],
+    "unchangedFileCount": 6
+  },
+  "recoveredInstances": [
+    "neighbour-instance"
+  ],
+  "authoredFileCount": 4
+}

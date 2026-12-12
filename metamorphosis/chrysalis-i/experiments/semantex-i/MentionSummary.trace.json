@@ -1,0 +1,37 @@
+{
+  "instrument": "MentionSummary",
+  "source": "MentionSummary.stx",
+  "status": "candidate",
+  "assertions": [
+    {
+      "id": "assertion:MentionProjectionConsumerIndependence",
+      "line": 5,
+      "column": 3
+    }
+  ],
+  "roles": [],
+  "dependencies": [],
+  "candidateScenarios": [
+    "Economy.MaskedEffectAndDemand",
+    "MentionProjection.CardexLERAgreement",
+    "MentionProjection.ResonanceWithoutLER",
+    "MentionProjection.RetireAndReacquireDemand",
+    "Semantex.AbsentGatewayAndDemandCleanup",
+    "Semantex.CrossDomainAdapterReuse",
+    "Semantex.LERIndependentOccurrence"
+  ],
+  "sites": [
+    {
+      "element": "InstrumentPanel",
+      "line": 7,
+      "column": 5,
+      "generatedLine": 8
+    },
+    {
+      "element": "StatusRegion",
+      "line": 8,
+      "column": 7,
+      "generatedLine": 9
+    }
+  ]
+}

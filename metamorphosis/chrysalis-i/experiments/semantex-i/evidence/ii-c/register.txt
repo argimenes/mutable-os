@@ -1,0 +1,3 @@
+139 concepts, 117 assertions, 197 anchors, 112 scenarios, 244 canonical edges, 151 evidence records; 1973 references checked.
+PASS: XML inventory, typed references, canonical edge uniqueness, site locators and source fingerprints.
+This check does not validate architectural behaviour, complete coverage or evidence truth.

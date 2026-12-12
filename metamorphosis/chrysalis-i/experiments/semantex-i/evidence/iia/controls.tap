@@ -1,0 +1,22 @@
+TAP version 13
+# (node:82730) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a registration that returns after reentrant retirement is withdrawn exactly once
+ok 1 - a registration that returns after reentrant retirement is withdrawn exactly once
+  ---
+  duration_ms: 1.18125
+  ...
+# Subtest: uncooperative old results are unable to replace a newer read or a retired owner
+ok 2 - uncooperative old results are unable to replace a newer read or a retired owner
+  ---
+  duration_ms: 4.334958
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 179.412292

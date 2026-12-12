@@ -1,0 +1,9 @@
+Generated registers agree with their sources
+130 concepts, 107 assertions, 194 anchors, 100 scenarios, 244 canonical edges, 148 evidence records; 1855 references checked.
+PASS: XML inventory, typed references, canonical edge uniqueness, site locators and source fingerprints.
+This check does not validate architectural behaviour, complete coverage or evidence truth.
+........................
+----------------------------------------------------------------------
+Ran 24 tests in 0.140s
+
+OK

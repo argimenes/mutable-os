@@ -1,0 +1,13 @@
+chrysalis.tap
+# tests 405
+# pass 405
+# fail 0
+# cancelled 0
+# skipped 0
+
+sqlite-final.tap
+# tests 147
+# pass 147
+# fail 0
+# cancelled 0
+# skipped 0
