@@ -10,11 +10,11 @@ import { registerContemporaryTypography, registerVenetianTypography } from '@met
 import { mediaServices } from '@metamorphosis/chrysalis-i1/media';
 import { startDesktop } from '@metamorphosis/chrysalis-i1/desktop/browser';
 import { slate } from '../../extensions/typography/slate.mts';
-import { createResourceService } from '../../mutable/resources.mjs';
+import { createResourceService } from '@metamorphosis/chrysalis-i1/desktop/resources';
 import { connectDesktop } from '../../mutable/transport.mjs';
-import { createGraphGateway, graphGatewayKey, graphRead, graphReconcile, graphWrite } from '../../mutable/graph-gateway.mjs';
-import { createDocumentGateway, requireDocumentGateway } from '../../mutable/document-gateway.mts';
-import { createIdentificationGateway, localIdentification, writeParticipation } from '../../mutable/identification-gateway.mjs';
+import { createGraphGateway, graphGatewayKey, graphRead, graphReconcile, graphWrite } from '@metamorphosis/chrysalis-i1/desktop/graph-access';
+import { createDocumentGateway, requireDocumentGateway } from '@metamorphosis/chrysalis-i1/desktop/document-access';
+import { createIdentificationGateway, localIdentification, writeParticipation } from '@metamorphosis/chrysalis-i1/desktop/identification';
 import { createLERDefinition, createScryDefinition, createCardexDefinition } from '../../mutable/providers/instruments.mts';
 import { flintDefinition } from '../../mutable/providers/flint.mjs';
 import { cabinetDefinition } from '../../mutable/providers/cabinet.mjs';

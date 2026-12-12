@@ -21,6 +21,7 @@ import ts from 'typescript';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
+const semantex = 'experiments/semantex-i';
 
 /** Read the actual source so re-exports and dynamically loaded modules are visible to the
  * same boundary tests as static imports. All paths are relative to the package root. */
@@ -54,7 +55,7 @@ test('resolved module edges respect the SDK, including re-exports and dynamic im
       .flatMap((entry) => {
         const name = path.join(sourceDirectory, entry.name);
         if (entry.isDirectory())
-          return ['dist', 'node_modules'].includes(entry.name) ? [] : collectTypeScriptPaths(name);
+          return ['dist', 'node_modules'].includes(entry.name) || name === semantex ? [] : collectTypeScriptPaths(name);
         return name.endsWith('.ts') ? [name] : [];
       });
   }
@@ -92,6 +93,35 @@ test('resolved module edges respect the SDK, including re-exports and dynamic im
       assert(allowed, file + ' → ' + dependencyPath);
     });
   }
+});
+
+test('Semantex composition and consumers use explicit isolated experiment dependencies', () => {
+  const manifest = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
+  const files = fs.readdirSync(path.join(root, semantex))
+    .filter(name => /\.(?:mjs|mts|ts|tsx)$/.test(name) && !/^(?:browser|build)\.mjs$|\.test\.mts$/.test(name))
+    .map(name => path.join(semantex, name));
+  const sharedMutable = new Set([
+    'mutable/knowledge-contracts.mts', 'mutable/resource-contracts.mts', 'mutable/ui.mjs',
+    'mutable/ler.mjs', 'mutable/reference-interpretation-ui.mjs', 'mutable/semantic-authoring.mjs',
+  ]);
+  const setup = new Set([
+    'mutable/transport.mjs', 'extensions/typography/slate.mts',
+    'mutable/providers/instruments.mts', 'mutable/providers/flint.mjs',
+    'mutable/providers/cabinet.mjs', 'mutable/providers/ib-migration.mjs',
+  ]);
+  for (const file of files) inspectModuleDependencies(parseModuleSource(file), true, specifier => {
+    const edge = specifier && ts.isStringLiteral(specifier) ? specifier.text : '';
+    const target = path.normalize(path.join(path.dirname(file), edge));
+    const packageExport = edge === manifest.name || (edge.startsWith(manifest.name + '/') &&
+      Object.hasOwn(manifest.exports, '.' + edge.slice(manifest.name.length)));
+    const local = edge.startsWith('.') &&
+      [target, target + '.ts', target + '.tsx', target + '.mts'].some(candidate => files.includes(candidate));
+    assert(
+      edge === 'solid-js' || edge === 'solid-js/web' || packageExport || local ||
+      sharedMutable.has(target) || (file.endsWith('/lab-app.mjs') && setup.has(target)),
+      file + ' → ' + edge,
+    );
+  });
 });
 
 test('semantic SDK and all registered foundation types compile without DOM or Node globals', () => {

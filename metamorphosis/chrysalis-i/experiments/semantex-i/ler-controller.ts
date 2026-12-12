@@ -10,7 +10,7 @@ import { entityReferenceFromKey, entityReferenceKey, isCabinetKnowledgeTarget } 
 import { armSemanticBrush, linkCapturedSelection } from '../../mutable/semantic-authoring.mjs';
 import { mountReferenceInterpretations } from '../../mutable/reference-interpretation-ui.mjs';
 import { report } from '../../mutable/ui.mjs';
-import type { MentionSource, PassageSource } from '../../extensions/edition-ports.mts';
+import type { MentionSource, PassageSource } from '@metamorphosis/chrysalis-i1/edition';
 import type { KnowledgeInspection, KnowledgeReader, KnowledgeRecord, KnowledgeTarget } from '../../mutable/knowledge-contracts.mts';
 import { countLiveRegistration, type LERCounters } from './qualification-counters';
 import type { EditionMembershipPort, EditionMembershipUpdate } from './membership-adapter';

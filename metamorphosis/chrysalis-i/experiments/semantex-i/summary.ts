@@ -2,7 +2,7 @@
  * Glossary. [Capability](../../../ontology/glossary.md#term-capability) — the
  * registered SDK port providing Document summary on demand.
  */
-import type { DocumentSummarySource } from '../../extensions/edition-ports.mts';
+import type { DocumentSummarySource } from '@metamorphosis/chrysalis-i1/edition';
 import type { Accessor } from 'solid-js';
 
 export interface MentionSummaryController {

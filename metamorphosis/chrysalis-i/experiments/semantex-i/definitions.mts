@@ -14,8 +14,8 @@ import { bindCabinetDirectoryReaderReads, CabinetDirectoryReader, createCabinetD
 import { cabinetDirectoryReader } from './cabinet-directory';
 import type { ApplicationContext, ApplicationDefinition } from '@metamorphosis/chrysalis-i1/desktop';
 import type { createRenderingEnvironments } from '@metamorphosis/chrysalis-i1/html';
-import { graphRead, graphReconcile } from '../../mutable/graph-gateway.mjs';
-import { localIdentification } from '../../mutable/identification-gateway.mjs';
+import { graphRead, graphReconcile } from '@metamorphosis/chrysalis-i1/desktop/graph-access';
+import { localIdentification } from '@metamorphosis/chrysalis-i1/desktop/identification';
 import { report } from '../../mutable/ui.mjs';
 import { lerStylesheet } from '../../mutable/ler.mjs';
 import type { KnowledgeReader, KnowledgeRecord, KnowledgeTarget } from '../../mutable/knowledge-contracts.mts';
