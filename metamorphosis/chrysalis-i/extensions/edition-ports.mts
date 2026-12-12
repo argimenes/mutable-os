@@ -8,9 +8,10 @@
  * [Scalar gap](../../ontology/glossary.md#term-text-gap) — boundary counted in Unicode scalars from one Block's beginning.
  */
 import type { Disposition } from '../application/input.ts';
-import type { BlockScalarGap } from '../sdk.ts';
+import type { BlockScalarGap, JsonValue } from '../sdk.ts';
 import type { PresentationInspection } from '../html.ts';
 
+import type { CapturedPropertyApproval } from './edition-proposal-authoring.mts';
 import { defineScopedCapability } from '@metamorphosis/chrysalis-i1/desktop';
 
 /** Check callable members at the untyped installation boundary without invoking the port. */
@@ -107,10 +108,29 @@ export interface OccurrenceInputMode {
   /** Called once after frame detachment, including unwinding of a nested frame. */
   ended?(): void;
 }
+export interface CapturedPassageEvidence {
+  /** Exact capture identity across the edition boundary. */ readonly identity: symbol;
+  /** Persisted Document owner. */ readonly document: string;
+  /** Captured owner revision. */ readonly revision: number;
+  /** Block-local half-open scalar interval. */ readonly extent: Readonly<Passage>;
+  /** Text at that captured extent. */ readonly quote: string;
+}
+
+/** Installed, edition-owned single-Property operation. The registered object is the exact identity. */
+export interface CapturedPropertyEffect {
+  /** Vocabulary type of the only Property this operation can install. */ readonly type: string;
+  /** Whether the native Property belongs to the Document or its captured Block. */ readonly owner: 'document' | 'block';
+  /** Validate a detached value against this extension's native contract. */
+  accepts(value: unknown): value is JsonValue;
+}
+
 export interface PassageCapture {
-  /** Whether the original directed selection and owner revision are still current.
-   * Requiring focus is appropriate for a confirmation made in the text itself. */
+  /** Whether the original directed selection and owner revision are still current. */
   current?(requireFocus?: boolean): boolean;
+  /** Exact native source evidence for detached proposals, if the publisher exposes it. */
+  sourceEvidence?: CapturedPassageEvidence;
+  /** Install only an approved Property under a contract admitted by the publisher. */
+  installApprovedProperty?(approval: CapturedPropertyApproval): void;
   /** Text of the source selection at invocation. */
   initial: string;
   /** Count distinct authored Entity-reference Properties intersecting the captured selection. */
@@ -138,6 +158,8 @@ export interface PassageCapture {
       temporary?: boolean;
     },
     hits: readonly Passage[],
+    /** Optional approval scope checked again at native installation. */
+    approval?: AbortSignal,
   ): void;
 }
 export interface PassageSource {

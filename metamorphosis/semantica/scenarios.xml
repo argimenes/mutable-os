@@ -848,4 +848,64 @@
     <when>Execute eligible and refused mutations, inspect exact rows and their revisions, operation uniqueness, attribution references and receipts; induce a controlled pre-commit rollback and audit retry. Inspect effective schema constraints and query plans for the relevant exact-source and receipt lookup paths. Exercise one justified SQL-level adverse mutation in a disposable database or source archive.</when>
     <ensures>The observations jointly distinguish the claimed architectural guarantees; rollback leaves no partial canonical mutation or receipt, and established attribution and historical source survive. The SQL adverse control violates an identified obligation and is detected by its witness. Record actual query-plan and migration evidence without claiming an index proves authority or inventing a schema change.</ensures>
   </scenario>
+  <scenario id="Agent.ExecutionVersusReviewLifetime" exercises="assertion:AgentExecutionAndReviewSeparation assertion:AgentTaskLifetimeIndependence assertion:AgentProposalCanonicalIndependence" boundary="lifetime" origin="revisions/emergence-iii-d1.xml#Agent.ExecutionVersusReviewLifetime">
+    <given>Two eligible task borrowers, a completed detached proposal and a separately delayed execution, with a live Document and independently eligible review scope.</given>
+    <when>Cancel one pending execution and release its late result; complete an eligible task and retire its execution; reopen or change incidental presentation while review is still eligible; retire the review source separately.</when>
+    <ensures>Late cancelled delivery is refused; eligible peers and the resident Gateway survive; a completed proposal remains reviewable only under its independent policy and does not grant authority. No automatic canonical mutation or false persistent provenance occurs.</ensures>
+  </scenario>
+  <scenario id="Agent.RegisteredSchemaAndApproval" exercises="assertion:AgentSchemaAdmissionIntegrity assertion:AgentProposalFaithfulAdmission assertion:AgentCapabilityConfinement" boundary="authority" origin="revisions/emergence-iii-d1.xml#Agent.RegisteredSchemaAndApproval">
+    <given>Independently registered providers, two available distinct registered semantic schemas, exact source evidence, an eligible reviewer and a controlled adverse provider.</given>
+    <when>Produce and inspect valid proposals; try unknown schema, substituted target or source, expired participation, unknown task choice and repeated approval. Admit a valid current proposal through the actual authoring authority, Undo, Redo, Save and reopen.</when>
+    <ensures>Only the intended eligible proposal can author once; actual native value, extent and history survive the normal round trip. Refusals change no canonical state. Adding the second schema does not require generic Gateway or SDK type branches. Report unavailable schema or durable provenance as unqualified rather than simulating success.</ensures>
+  </scenario>
+  <scenario id="Agent.ExtensionThirdEffect" exercises="assertion:AgentExtensionRegistrationContinuity assertion:AgentSchemaAdmissionIntegrity assertion:AgentProposalFaithfulAdmission" boundary="authority" origin="revisions/emergence-iii-d2.xml#Agent.ExtensionThirdEffect">
+    <given>The real registered Entity and italic proposal effects, the existing native bold Property and an independently registered third provider and proposal adapter.</given>
+    <when>Register the third extension without modifying generic Gateway, reviewer, common capture interface or dispatcher; propose, review, approve, Undo, Redo, Save and reopen a real Ink passage.</when>
+    <ensures>Only the intended native Property type, value and scalar extent are installed once. New integration is extension-owned and existing effects remain usable. Before approval the authored state is unchanged; no unrelated Graph I/O is introduced for style.</ensures>
+  </scenario>
+  <scenario id="Agent.RegistrationSubstitutionAndRetirement" exercises="assertion:AgentExtensionRegistrationContinuity assertion:AgentRegisteredApprovalAuthority assertion:AgentExecutionAndReviewSeparation" boundary="identity" origin="revisions/emergence-iii-d2.xml#Agent.RegistrationSubstitutionAndRetirement">
+    <given>An admitted provider and schema/version, its exact reviewed detached proposal, an independent peer, and another registered or successor adapter.</given>
+    <when>Attempt mismatched provider/schema, forged result or target, substituted review/authoring adapter and retired review or approval; exercise supported replacement or fresh remount with the same stable identity.</when>
+    <ensures>No old intent gains successor authority or changes its interpretation. Refused attempts leave canonical state unchanged. Independently eligible peers and the resident Gateway survive. A valid fresh operation requires separately admitted and reviewed intent.</ensures>
+  </scenario>
+  <scenario id="Agent.NoImplicitAcquisition" exercises="assertion:AgentRegisteredApprovalAuthority assertion:AgentCapabilityConfinement assertion:GatewayParticipationAuthority" boundary="authority" origin="revisions/emergence-iii-d2.xml#Agent.NoImplicitAcquisition">
+    <given>A registered provider and schema, an independently eligible requester and an unrelated requester without the agent grant; separately construct a Gateway without an explicit admission policy.</given>
+    <when>Attempt direct invocation, acquire a forbidden role, supply a favourable registration or notification, and request unapproved data; run an eligible control.</when>
+    <ensures>Missing policy refuses construction or access. Registration and notification confer no authority. Denied work obtains no task data, provider dispatch or native mutation; the eligible control remains available.</ensures>
+  </scenario>
+  <scenario id="Agent.ApprovalAtNativeBoundary" exercises="assertion:AgentRegisteredApprovalAuthority assertion:AgentProposalFaithfulAdmission assertion:AgentProposalCanonicalIndependence" boundary="coherence" origin="revisions/emergence-iii-d2.xml#Agent.ApprovalAtNativeBoundary">
+    <given>Real current proposals for distinct registered effects, controlled preparation, exact source evidence, a current reviewer and a separate eligible peer.</given>
+    <when>Retire source, grant or applicable participation separately before native installation; reselect the earlier Profile; attempt duplicate approval and a substituted value or extent. In a control admit one effect and retire ordinary presentation after commitment.</when>
+    <ensures>No ineligible native installation or extra revision/history/dirty state occurs. The one eligible effect survives retirement and normal manual Save and reopen with exact type, value and extent. Original proposal and approval attribution remain distinct within the qualified scope; no false durable provenance is asserted.</ensures>
+  </scenario>
+  <scenario id="Opportunity.ProvisionalAuthorisationAndDisposition" exercises="assertion:ExplicitProvisionalRealisationAuthority assertion:ExperienceBeforeIrreversibleInvestment assertion:ExtensionCostAccountability" boundary="authority" origin="revisions/conservation-and-temporal-opportunity.xml#Opportunity.ProvisionalAuthorisationAndDisposition">
+    <given>A proposed incomplete feature and a separately qualified real implementation; a bounded authorised experimental provider, an isolated test double and the normal production composition.</given>
+    <when>Review an unauthorised substitution proposal, the expressly authorised limited experiment and its review trigger; inspect production registrations and compare actual native witnesses with simulated behaviour.</when>
+    <ensures>Unauthorised substitution is not admitted; authorised use stays within its declared scope and is accurately described. Real and simulated qualification are separate. Test doubles do not become shipping features; current obligations survive and retention or retirement follows an explicit architect decision.</ensures>
+  </scenario>
+  <scenario id="Economy.LocalDeltaPlacement" exercises="assertion:QualifiedChangeGranularity assertion:IncrementalMentionPresentation" boundary="coherence" origin="revisions/conservation-and-temporal-opportunity.xml#Economy.LocalDeltaPlacement">
+    <given>Real LER and a separately justified reuse consumer, stable keyed membership, comparable 64, 512 and 1024 unrelated groups, and a fixed local change.</given>
+    <when>Insert, remove or reposition one affected identity including a far move, then perform a multi-key delta and explicit global sort or filter; measure direct and hidden work, with an adverse control that reintroduces snapshot reconciliation.</when>
+    <ensures>Local changes require no whole-list copying, scan, mass positional rewrite or unrelated DOM movement. Exact order, identity, focus and recovery survive; initial and global work is accounted for separately. The adverse control fails the work oracle and existing zero-work typing survives.</ensures>
+  </scenario>
+  <scenario id="Economy.MaskedEffectAndDemand" exercises="assertion:DemandAndEffectiveOutcomeEconomy assertion:EffectivePresentationEconomy assertion:MentionProjectionConsumerIndependence" boundary="coherence" origin="revisions/conservation-and-temporal-opportunity.xml#Economy.MaskedEffectAndDemand">
+    <given>A masked presentation contribution, an authoritative Document and independently eligible derived consumers with observable work counts.</given>
+    <when>Change the masked declaration, withdraw its override, establish and retire independent demands, and reopen with fresh eligible scope.</when>
+    <ensures>Authored information survives; unchanged effective output does not cause unnecessary geometry work, but unmasking realises the new value. No unjustified dormant work or premature shared retirement occurs. Fresh demand observes current information.</ensures>
+  </scenario>
+  <scenario id="Economy.SurvivalVersusGeneration" exercises="assertion:SurvivingIdentityIndependentLifetime assertion:GraphGenerationScopedReadCoherence assertion:AgentExecutionAndReviewSeparation" boundary="lifetime" origin="revisions/conservation-and-temporal-opportunity.xml#Economy.SurvivalVersusGeneration">
+    <given>Surviving rows, independent consumers, an established outcome or review, and a delayed read under an acquisition that can retire and be replaced by the same durable identity.</given>
+    <when>Move surviving rows and replace incidental presentation, retire the task or one consumer, then retire the read generation and deliver its result after reacquisition.</when>
+    <ensures>Retained identity and separately governed review or outcome survive where eligible; unrelated state and peers are untouched; obsolete delivery cannot become current under the successor. Count recreation and subscription churn.</ensures>
+  </scenario>
+  <scenario id="Opportunity.RepresentativeSlice" exercises="assertion:ExperienceBeforeIrreversibleInvestment assertion:FoundationalAdditionJustification" boundary="coherence" origin="revisions/conservation-and-temporal-opportunity.xml#Opportunity.RepresentativeSlice">
+    <given>A real uncertain feature or experiment with a stated representative workflow, plausible staged designs, constraints and an identified review trigger.</given>
+    <when>Record the comparison before construction, exercise the smallest safe real slice through the intended workflow, and review its measured utility, costs and new information at the trigger.</when>
+    <ensures>The decision explicitly addresses actual experience, time-to-learning and cost of delay and exit; changes of direction and negative evidence remain visible. A merely anticipated need cannot justify irreversible foundational growth; current obligations and acceptance gates are not waived.</ensures>
+  </scenario>
+  <scenario id="Opportunity.ConditionalLiabilityDisposition" exercises="assertion:TrajectoryQualifiedDebtDisposition assertion:ExperienceBeforeIrreversibleInvestment" boundary="coherence" origin="revisions/conservation-and-temporal-opportunity.xml#Opportunity.ConditionalLiabilityDisposition">
+    <given>A substantive anticipated rework item, its explicit triggering assumption, current carrying cost and separately established present obligations.</given>
+    <when>Review evidence under a materialised, partially changed or withdrawn requirement, using a real decision record and bounded counterfactuals explicitly identified as such.</when>
+    <ensures>Retain or revise necessary rework when justified; retire obsolete contingent liabilities without misrepresenting historical costs or current defects. The chosen disposition preserves current obligations and records its rationale, owner and evidence.</ensures>
+  </scenario>
 </scenarios>

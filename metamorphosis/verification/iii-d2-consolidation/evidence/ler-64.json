@@ -1,0 +1,48 @@
+{
+  "chrome": "158.0.8127.108",
+  "linkAfterFocusTransfer": true,
+  "membership": {
+    "qualified": true,
+    "additional": 64,
+    "initialReferenceBatches": [
+      1,
+      100,
+      18
+    ],
+    "buckets": 117,
+    "recreated": 0,
+    "batches": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "identities": [
+      "671ee7e7-ae1b-4a5a-9591-b40203d5108f"
+    ],
+    "rowInsertions": 12,
+    "rowRemovals": 12,
+    "unrelatedContentChanges": 0
+  },
+  "brush": {
+    "refined": "me ",
+    "independentUndoAndRedo": 3,
+    "imeDelegated": true,
+    "repeatedKeySuppressed": true
+  },
+  "typingWithBrush": {
+    "additional": 64,
+    "edits": 12,
+    "fileRequests": 0,
+    "rowChanges": 0,
+    "retainedRows": 118,
+    "totalRows": 118
+  },
+  "changedSelectionRefused": true,
+  "cancelDuringValidationAndOrdinaryEnter": true,
+  "qualifiedCardex": "671ee7e7-ae1b-4a5a-9591-b40203d5108f",
+  "scrySelectedCurrentTerm": true,
+  "savedQualifiedReferences": 6,
+  "retiredOccurrence": true,
+  "coldReopen": true
+}

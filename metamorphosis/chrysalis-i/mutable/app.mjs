@@ -20,15 +20,21 @@ import { flintDefinition } from './providers/flint.mjs';
 import { cabinetDefinition } from './providers/cabinet.mjs';
 import { migrateBundledArrangement } from './providers/ib-migration.mjs';
 import { createAgentsGateway, requireAgentExecution } from './agents-gateway.mts';
-import { literalHistoricalProvider, researchAgentDefinition } from './providers/research-agent.mts';
-import { report } from './ui.mjs';
+import { researchAgentDefinition } from './providers/research-agent.mts';
+import { createEntityReferenceAgent } from './providers/agent-proposal-schemas.mts';
+import { editionProperties } from '../media/vocabulary.mjs';
 /** Borrow a required role only for the requesting Application and its optional source. */
 function requireKnowledge(context, role, source) {
   const port = context.service(role, source);
   if (!port) throw Error('Graph Gateway unavailable');
   return port;
 }
-async function startBundledDesktop() {
+/** Start the real local Desktop around the installed Entity matching workflow.
+ * An independent entry may supply additional registrations at composition;
+ * their task, review and native roles still pass the individual authorities.
+ * @param {readonly import('./providers/agent-proposal-schemas.mts').AgentProposalExtension[]} additionalAgents
+ */
+export async function startBundledDesktop(additionalAgents = []) {
   const transport = await connectDesktop();
   const resources = createResourceService(transport, mediaServices());
   const environment = createRenderingEnvironments();
@@ -45,9 +51,18 @@ async function startBundledDesktop() {
     menu: { cabinet: 'mutable/cabinet@1' },
     migration: migrateBundledArrangement,
     definitions: (shell) => {
+      const agentExtensions = [
+        createEntityReferenceAgent(editionProperties.entityReference,
+          (context, signal) => requireKnowledge(context, graphRead, signal)),
+        ...additionalAgents,
+      ];
+      const approvedCaptureEffects = Object.freeze(agentExtensions.flatMap(entry => entry.effect ? [entry.effect] : []));
       return [
         documents,
-        createAgentsGateway([literalHistoricalProvider], (context, signal) => requireKnowledge(context, graphRead, signal)),
+        createAgentsGateway(
+          agentExtensions.map(extension => extension.provider),
+          grant => shell.host.authenticate(grant)?.definition === 'mutable/research-agent@1',
+        ),
         createIdentificationGateway(transport, themes, palette,
           grant => shell.host.authenticate(grant)?.definition === graphGatewayKey),
         createGraphGateway(transport, () => resources.knowledgeActivation, context => {
@@ -67,6 +82,7 @@ async function startBundledDesktop() {
           const readers = new WeakMap();
           return {
             themes,
+            approvedCaptureEffects,
             typography: context.service(localIdentification)?.typography,
             readKnowledge(source, target, inspection) {
               if (context.signal.aborted || inspection.aborted) return { status: 'unavailable' };
@@ -90,10 +106,11 @@ async function startBundledDesktop() {
         createMinimapDefinition(),
         researchAgentDefinition(
           requireAgentExecution,
-          context => requireKnowledge(context, graphRead, context.sourceSignal),
+          agentExtensions,
           context => {
             const reviewer = context.service(localIdentification);
-            return reviewer && { name: reviewer.declaredActor()?.name, signal: reviewer.participationSignal() };
+            if (!reviewer) return;
+            return { name: reviewer.declaredActor()?.name, signal: reviewer.participationSignal() };
           },
         ),
         createCardexDefinition(context => requireKnowledge(context, graphWrite)),
@@ -107,4 +124,3 @@ async function startBundledDesktop() {
   });
   return desktop;
 }
-startBundledDesktop().catch(report);

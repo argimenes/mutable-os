@@ -385,7 +385,12 @@ try {
   // The shell replaces the navigation nodes when a publication is selected.
   if (!await restoredLER.count()) await launcher(reopened, 'LER').evaluate(button => button.click());
   try {
-    await panel(reopened, 'LER').getByRole('button', { name: 'Florence · ' + expandedCount, exact: true }).waitFor({ timeout: 10000 });
+    // The cold oracle addresses the exact heading under the instrument. The
+    // earlier gestures already exercise its public button role. On large
+    // snapshots the accessible-name lookup could time out even when the
+    // diagnostic immediately found the intended heading in the DOM.
+    await restoredLER.locator('button.group-title')
+      .filter({ hasText: new RegExp('^Florence · ' + expandedCount + '$') }).waitFor({ timeout: 10000 });
   } catch (error) {
     const rows = await panel(reopened, 'LER').locator('.group-title').allTextContents();
     const panes = await reopened.locator('.titlebar strong').allTextContents();

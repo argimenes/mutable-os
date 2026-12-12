@@ -1345,4 +1345,29 @@
     <observed>The qualifying and adverse witnesses distinguished each state. Exact source and receipt queries used applicable indexes.</observed>
     <limitations>Direct relational control in disposable databases complements Chrome. The outbox and audit writes occur in separate database transactions.</limitations>
   </record>
+
+  <record id="EmergenceIIID1StyleTaskBaseline" revision="9301d6c7c7f581b825beb100c953eacad16c0222" kind="reported-execution" producer="Emergence III-D.1 qualification" locator="../verification/emergence-iii-d1/evidence/schema-baseline.tap" result="fail">
+    <contradicts ref="scenario:Agent.RegisteredSchemaAndApproval" />
+    <procedure>Supply a deterministic style provider and a distinct declaration with no eligible Graph acquisition.</procedure>
+    <expected>The registered style proposal can complete without Graph.</expected>
+    <observed>The baseline unconditionally borrowed Graph and refused before decoding.</observed>
+    <limitations>Registered host baseline. Actual native style authoring is covered by the Chrome result.</limitations>
+  </record>
+  <record id="EmergenceIIID1InkApproval" revision="380554c5b16ec117dfad8a8c6399b6aed2a9742a" kind="reported-execution" producer="Emergence III-D.1 qualification" locator="../verification/emergence-iii-d1/evidence/research.json" result="pass">
+    <supports ref="scenario:Agent.ProposalIsNotAuthorship" />
+    <supports ref="scenario:Agent.AcceptAndPersist" />
+    <supports ref="scenario:Agent.RegisteredSchemaAndApproval" />
+    <procedure>Run both registered production schemas in actual Ink over a disposable Research Cabinet clone. Refuse a stale selection and expired approving participation, repeat the valid gesture and inspect the manually saved native Property and its range.</procedure>
+    <expected>Only the admitted proposal authors once. Undo, Redo and Save preserve the named effect. A local style proposal uses no Graph read or mutation.</expected>
+    <observed>Chrome observed both real effects before manual Save and after reopen. SQLite Knowledge operations were absent from the style approval.</observed>
+    <limitations>The native file persists authored annotations without a durable contribution provenance or approval journal.</limitations>
+  </record>
+  <record id="EmergenceIIID1IndependentTaskRetirement" revision="380554c5b16ec117dfad8a8c6399b6aed2a9742a" kind="reported-execution" producer="Emergence III-D.1 qualification" locator="../verification/emergence-iii-d1/evidence/agent-controls.tap" result="pass">
+    <supports ref="scenario:Agent.CancelBeforeDelivery" />
+    <supports ref="scenario:Agent.ExecutionVersusReviewLifetime" />
+    <procedure>Hold two independently admitted local provider tasks and retire one, complete the peer and then release the cancelled result.</procedure>
+    <expected>One retirement leaves the peer eligible and only its detached result survives task termination.</expected>
+    <observed>The cancelled call rejects, the peer returns detached evidence and its per-task provider signal retires after delivery.</observed>
+    <limitations>A headless independent control complements the ordinary Ink review. It does not imply a durable cross-restart review lifetime.</limitations>
+  </record>
 </evidence>

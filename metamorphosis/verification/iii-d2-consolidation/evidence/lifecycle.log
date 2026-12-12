@@ -1,0 +1,42 @@
+shipping-research
+{"stage":"Chrome close started","at":"2026-12-12T08:44:21.452Z"}
+2026-12-12T08:44:51.456Z pw:browser [pid=98003] exception while trying to kill process: Error: kill ESRCH
+
+repeat-shipping-research
+{"stage":"Chrome close started","at":"2026-12-12T08:45:40.584Z"}
+2026-12-12T08:46:06.397Z pw:browser [pid=98268] <gracefully close end>
+{"stage":"Chrome close finished","at":"2026-12-12T08:46:06.397Z"}
+
+qualification-research
+{"stage":"initial Research Cabinet membership","rows":11,"status":["","Cabinet Knowledge unavailable. Cabinet Knowledge identity is already active; a copy requires an explicit identity decision"],"operations":["identity-read","choices","activate","system-read","system-read","list","list","list","inspect","knowledge-status","knowledge-acquire"],"pageErrors":[]}
+{"stage":"Chrome close started","at":"2026-12-12T08:46:22.329Z"}
+2026-12-12T08:46:22.448Z pw:browser [pid=98615] <gracefully close end>
+{"stage":"Chrome close finished","at":"2026-12-12T08:46:22.448Z"}
+locator.waitFor: Timeout 12000ms exceeded.
+
+repeat-qualification-research
+{"stage":"initial Research Cabinet membership","rows":11,"status":["","Cabinet Knowledge unavailable. Cabinet Knowledge identity is already active; a copy requires an explicit identity decision"],"operations":["identity-read","choices","activate","system-read","system-read","list","list","list","inspect","knowledge-status","knowledge-acquire"],"pageErrors":[]}
+{"stage":"Chrome close started","at":"2026-12-12T08:46:38.317Z"}
+2026-12-12T08:46:38.404Z pw:browser [pid=98674] <gracefully close end>
+{"stage":"Chrome close finished","at":"2026-12-12T08:46:38.404Z"}
+locator.waitFor: Timeout 12000ms exceeded.
+
+isolated-qualification
+{"stage":"Chrome close started","at":"2026-12-12T08:48:16.225Z"}
+2026-12-12T08:48:30.244Z pw:browser [pid=98900] <gracefully close end>
+{"stage":"Chrome close finished","at":"2026-12-12T08:48:30.244Z"}
+locator.waitFor: Timeout 12000ms exceeded.
+
+final-qualification
+{"stage":"Chrome close started","at":"2026-12-12T08:49:36.930Z"}
+2026-12-12T08:50:02.629Z pw:browser [pid=99476] <gracefully close end>
+{"stage":"Chrome close finished","at":"2026-12-12T08:50:02.629Z"}
+
+ler-512
+{"notice":"Cabinet open · cabinet","panes":["Flint","LER"],"instrument":["FrequencyName Same-entity Resonanceadd92e01-cefe-4f13-94dd-f00eb82155b0 · 94🔗︎🖌︎⌕Unresolved referenceadd92e01-cefe-4f13-94dd-f00eb82155b0 · b6850bc3-715c-4317-a0be-3da0cd37c024d760a49f-ce11-415d-a7e"],"reopenErrors":[],"rows":566,"sample":["add92e01-cefe-4f13-94dd-f00eb82155b0 · 94","d760a49f-ce11-415d-a7e8-43305a563a0e · 28","Florence · 12","b550dd36-e67b-4a8e-ac47-cc74dbacdf5e · 10","7d2b05e7-5651-496c-9d2b-0d2a30125c8c · 9","a4393234-2745-42ec-ba3e-42e4c52edb0c · 8","501a8a32-2c8a-4934-9060-8c7e36339f0f · 7","069086b6-cf3f-4ea9-a6a4-ff98e33240f8 · 5","1532813c-9589-4019-898f-f87bd42cea57 · 4","1f8ee3c6-b08d-4c11-aea4-24ca9f187305 · 3"],"expected":12,"evidence":{"linkAfterFocusTransfer":true,"membership":{"qualified":true,"additional":512,"initialReferenceBatches":[1,100,100,100,100,100,66],"buckets":565,"recreated":0,"batches":[1,1,1,1],"identities":["671ee7e7-ae1b-4a5a-9591-b40203d5108f"],"rowInsertions":12,"rowRemovals":12,"unrelatedContentChanges":0},"brush":{"refined":"me ","independentUndoAndRedo":3,"imeDelegated":true,"repeatedKeySuppressed":true},"typingWithBrush":{"additional":512,"edits":12,"fileRequests":0,"rowChanges":0,"retainedRows":566,"totalRows":566},"changedSelectionRefused":true,"cancelDuringValidationAndOrdinaryEnter":true,"qualifiedCardex":"671ee7e7-ae1b-4a5a-9591-b40203d5108f","scrySelectedCurrentTerm":true,"savedQualifiedReferences":6,"retiredOccurrence":true}}
+2026-12-12T08:47:32.901Z pw:browser [pid=98855] <gracefully close end>
+locator.waitFor: Timeout 10000ms exceeded.
+  - waiting for locator('.pane').filter({ has: locator('.titlebar strong').filter({ hasText: /^LER$/ }) }).getByRole('button', { name: 'Florence · 12', exact: true }) to be visible
+
+repeat-ler-512
+2026-12-12T08:49:03.494Z pw:browser [pid=99401] <gracefully close end>

@@ -16,6 +16,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { interpretDocument } from '@metamorphosis/chrysalis-i1/media';
 import { openFoundation, restoreSnapshot } from '../../../../src/knowledge-sqlite/foundation.mjs';
+import { buildAgentQualificationBrowser } from '../agent-proposals/build.mjs';
 
 const pkg = fileURLToPath(new URL('../../', import.meta.url));
 const { chromium } = createRequire(path.join(pkg, '../../atlas-viewer/package.json'))('playwright-core');
@@ -26,6 +27,12 @@ const id = '671ee7e7-ae1b-4a5a-9591-b40203d5108f';
 const filename = '1510-10-03-[31a3f553].ink';
 const relative = path.join('documents', 'michelangelo-letters', filename);
 const evidence = {};
+const qualifyStyles = process.env.MUTABLE_AGENT_QUALIFICATION_COMPOSITION === '1';
+const qualificationAsset = path.join(temp, 'agent-qualification.js');
+const diagnostic = stage => {
+  if (process.env.MUTABLE_CLOSE_DIAGNOSTICS === '1')
+    console.error(JSON.stringify({ stage, at: new Date().toISOString(), host: child?.pid }));
+};
 let child, page, browser;
 let sequence = 0;
 
@@ -46,6 +53,12 @@ async function start(cabinet) {
   child.stdout.resume();
   page = await browser.newPage({viewport:{width:1540,height:950}});
   page.setDefaultTimeout(12000);
+  if (qualifyStyles) {
+    await page.route('**/app.js', route => route.fulfill({
+      path: qualificationAsset,
+      contentType: 'application/javascript',
+    }));
+  }
   page.errors = [];
   page.requests = [];
   page.on('pageerror', error => page.errors.push(error.message));
@@ -59,13 +72,17 @@ async function start(cabinet) {
 async function stop() {
   const errors = page?.errors ?? [];
   if (page) {
+    diagnostic('page close started');
     await page.close();
+    diagnostic('page close finished');
     page = undefined;
   }
   if (child?.exitCode === null && child.signalCode === null) {
     const closed = once(child,'close');
+    diagnostic('host close started');
     process.kill(-child.pid,'SIGTERM');
     await closed;
+    diagnostic('host close finished');
   }
   child = undefined;
   assert.deepEqual(errors, []);
@@ -154,6 +171,7 @@ function setRetirement(cabinet, op) {
 }
 
 try {
+  if (qualifyStyles) await buildAgentQualificationBrowser(qualificationAsset);
   browser = await chromium.launch({channel:'chrome'});
   const originalFile = path.join(research,relative);
   const original = await fs.readFile(originalFile);
@@ -163,7 +181,16 @@ try {
   await file(filename).click();
   await flow().waitFor();
   await launch('LER');
-  await count('Florence',2);
+  try {
+    await count('Florence',2);
+  } catch (error) {
+    console.error(JSON.stringify({ stage: 'initial Research Cabinet membership',
+      rows: await ler().locator('.mention-group').count(),
+      status: await ler().getByRole('status').allTextContents(),
+      operations: page.requests.slice(-24).map(request => request.op),
+      pageErrors: page.errors }));
+    throw error;
+  }
   assert.equal(page.requests.some(request => request.op === 'knowledge-historical-references'),false);
   assert.deepEqual(await fs.readFile(originalFile),original);
   evidence.research = {original:relative,mentions:2,ordinaryHistoricalFileRequests:0,preservedBytes:original.length};
@@ -326,10 +353,22 @@ try {
   async function proposeFlorence() {
     await selectText('Florence witness', true);
     await launch('Research Agent');
-    await agent.getByText('Historical reference assistant suggests Florence witness.', { exact:true }).waitFor();
+    try {
+      await agent.getByText('Historical reference assistant suggests Florence witness.', { exact:true }).waitFor();
+    } catch (error) {
+      console.error(JSON.stringify({ status: await agent.getByRole('status').allTextContents(),
+        notices: await page.locator('#notice').allTextContents(), errors: page.errors,
+        requestOperations: page.requests.slice(-12).map(request => request.op) }));
+      throw error;
+    }
   }
 
   await proposeFlorence();
+  const discovered = await agent.getByLabel('Research provider').locator('option').allTextContents();
+  assert.deepEqual(discovered, qualifyStyles
+    ? ['Historical reference assistant', 'Scholarly emphasis assistant', 'Structural emphasis assistant']
+    : ['Historical reference assistant']);
+  evidence.providerDiscovery = { composition: qualifyStyles ? 'qualification' : 'shipping', labels: discovered };
   await agent.getByRole('button',{name:'Reject suggestion',exact:true}).click();
   await agent.waitFor({state:'hidden'});
   assert.equal(await dirty().count(),0);
@@ -352,6 +391,20 @@ try {
   await flow().focus();
   await page.keyboard.press('Control+z');
   await dirty().waitFor({state:'hidden'});
+
+  await proposeFlorence();
+  await profiles.locator('summary').click();
+  await activeProfile.selectOption({ label: 'No Profile' });
+  await profiles.locator('small').filter({ hasText: /Locally declared Actor · Human Reviewer/ }).waitFor({ state: 'hidden' });
+  await profiles.locator('summary').click();
+  await agent.getByRole('button', { name: 'Accept reference', exact: true }).click();
+  await agent.getByText(/Participation changed/).waitFor();
+  assert.equal(await dirty().count(), 0);
+  await agent.getByRole('button', { name: 'Close Research Agent' }).click();
+  await profiles.locator('summary').click();
+  await activeProfile.selectOption({ label: 'Agent witness · Human Reviewer' });
+  await profiles.locator('small').filter({ hasText: /Locally declared Actor · Human Reviewer/ }).waitFor();
+  await profiles.locator('summary').click();
 
   await proposeFlorence();
   // Exercise a repeat gesture on the same control before the graph recheck returns.
@@ -382,7 +435,60 @@ try {
   await count('Florence witness',3);
   evidence.agent = { origin:'local exact-label provider', approver:'Human Reviewer',
     rejectedWithoutDirtyingOrUndoEntry:true,
-    staleRefused:true, undoRedo:true, persistedOnlyAfterSave:true, acceptedOnce:true, reopened:true };
+    staleRefused:true, retiredParticipationRefused:true, undoRedo:true, persistedOnlyAfterSave:true, acceptedOnce:true, reopened:true };
+
+  let lastSaved = withProposal;
+  const styleCases = qualifyStyles ? [
+    { key: 'italic', provider: 'Scholarly emphasis assistant', name: 'Italic', type: 'core/italic@1' },
+    { key: 'bold', provider: 'Structural emphasis assistant', name: 'Bold', type: 'core/bold@1' },
+  ] : [];
+  for (const style of styleCases) {
+    await selectText('Florence witness');
+    await launch('Research Agent');
+    const styleReview = panel('Research Agent');
+    const styledStart = page.requests.length;
+    await styleReview.getByLabel('Research provider').selectOption({ label: style.provider });
+    const apply = styleReview.getByRole('button', { name: 'Apply ' + style.key + ' emphasis' });
+    try {
+      await apply.waitFor();
+    } catch (error) {
+      console.error(JSON.stringify({ stage: 'style review ready', provider: style.provider,
+        status: await styleReview.getByRole('status').allTextContents(),
+        operations: page.requests.slice(styledStart).map(request => request.op), pageErrors: page.errors }));
+      throw error;
+    }
+    assert.equal(await dirty().count(), 0);
+    await apply.evaluate(button => { button.click(); button.click(); });
+    await styleReview.getByText(style.name + ' emphasis added.', { exact: false }).waitFor();
+    await dirty().waitFor();
+    assert.deepEqual(JSON.parse(await fs.readFile(agentFile, 'utf8')), lastSaved);
+    await flow().focus();
+    await page.keyboard.press('Control+z');
+    await dirty().waitFor({ state: 'detached' });
+    await page.keyboard.press('Control+Shift+z');
+    await dirty().waitFor();
+    const styled = await saveDraft(agentFile);
+    const originallyStyled = new Set(lastSaved.standoff.filter(row => row.type === style.type).map(row => row.id));
+    const newStyles = styled.standoff.filter(row => row.type === style.type && !originallyStyled.has(row.id));
+    assert.equal(newStyles.length, 1);
+    assert.equal(newStyles[0].value, true);
+    assert.equal(newStyles[0].segments.length, 1);
+    const segment = newStyles[0].segments[0];
+    const block = styled.blocks.find(row => row.id === segment.block);
+    assert.equal(Array.from(block.data.text).slice(segment.anchor.start, segment.anchor.end).join(''), 'Florence witness');
+    assert.equal(page.requests.slice(styledStart).filter(request => request.op.startsWith('knowledge-')).length, 0);
+    // The completed review has its own Window disposition. Close it
+    // explicitly before opening the next capture, independently of Flint.
+    await styleReview.getByRole('button', { name: 'Close Research Agent', exact: true }).press('Enter');
+    await styleReview.waitFor({ state: 'detached' });
+    await panel('Flint').getByRole('button', { name: 'Close tab', exact: true }).click();
+    await file('Agent witness.ink').click();
+    await flow().waitFor();
+    assert.deepEqual(JSON.parse(await fs.readFile(agentFile, 'utf8')), styled);
+    lastSaved = styled;
+    evidence.agent[style.key] = { type: style.type, value: true, extent: segment.anchor,
+      acceptedOnce: true, undoRedo: true, persistedOnlyAfterSave: true, reopened: true, knowledgeRequests: 0 };
+  }
   await stop();
 
   assert.deepEqual(await fs.readFile(originalFile),original);
@@ -391,7 +497,9 @@ try {
   try {
     await stop();
   } finally {
+    diagnostic('Chrome close started');
     await browser?.close();
+    diagnostic('Chrome close finished');
     await fs.rm(temp,{recursive:true,force:true});
   }
 }
