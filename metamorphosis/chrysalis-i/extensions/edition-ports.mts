@@ -118,8 +118,8 @@ export interface PassageCapture {
     /** Block-local half-open scalar interval. */ extent: Passage;
     /** Text at that captured extent. */ quote: string;
   };
-  /** Existing local italic annotation operation on this exact writable capture. */
-  applyItalicEmphasis?(): void;
+  /** Existing local italic annotation on this capture under the live approval. */
+  applyItalicEmphasis?(approval?: AbortSignal): void;
   /** Text of the source selection at invocation. */
   initial: string;
   /** Count distinct authored Entity-reference Properties intersecting the captured selection. */
@@ -147,6 +147,8 @@ export interface PassageCapture {
       temporary?: boolean;
     },
     hits: readonly Passage[],
+    /** Optional approval scope checked again at native installation. */
+    approval?: AbortSignal,
   ): void;
 }
 export interface PassageSource {

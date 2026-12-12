@@ -1,4 +1,4 @@
-/** Let a researcher review one agent-originated Entity suggestion in ordinary Ink.
+/** Let a researcher review one agent-originated proposal in ordinary Ink.
  * Transient preview uses the edition's existing range decoration. The captured
  * edition remains the only participant able to dispatch the authored change.
  * Glossary
@@ -57,16 +57,17 @@ const reviewEffects: readonly ReviewEffect[] = [
       if (!proposal.record || !capture.link || !capture.selection) throw Error('Entity reference not available for this capture.');
       const confirmed = await resolveAuthoringEntity(read(), proposal.record, signal);
       const { link, selection } = capture;
-      return () => link(confirmed, [selection]);
+      return () => link(confirmed, [selection], signal);
     },
   },
   {
     provider: scholarlyEmphasisProvider, schema: italicProposalSchema.id,
     button: 'Apply italic emphasis', installed: 'Italic emphasis added.',
     describe: () => 'italic emphasis',
-    async prepare(proposal, capture) {
+    async prepare(proposal, capture, _read, signal) {
       if (proposal.value !== true || !capture.applyItalicEmphasis) throw Error('Italic authoring unavailable for this capture.');
-      return capture.applyItalicEmphasis;
+      const apply = capture.applyItalicEmphasis;
+      return () => apply(signal);
     },
   },
 ];
@@ -112,7 +113,7 @@ export function researchAgentDefinition(
         const selection = capture.selection;
         const evidence = capture.sourceEvidence;
         const openedUnder = currentReviewer(context);
-        if (!selection || !evidence || !capture.entityReferences) {
+        if (!selection || !evidence || !capture.link || !capture.entityReferences) {
           status.textContent = 'Select a passage in an editable Ink Document and reopen Research Agent.';
           return;
         }

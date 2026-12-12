@@ -235,10 +235,15 @@ function passageSource(source: EditionSource): PassageSource {
           document: lease.owner, revision: rev,
           extent: Object.freeze({ block: surface.editor.target.id, start, end }), quote: selectedText,
         }) : undefined,
-        applyItalicEmphasis: source.authoring && start < end ? () => {
+        applyItalicEmphasis: source.authoring && start < end ? approval => {
           checkCapture();
+          const authoring = approval ? AbortSignal.any([scope, approval]) : scope;
+          const block = surface.editor.target.id;
           /* <site id="edition.author-italic-proposal" contributes="assertion:AgentSchemaAdmissionIntegrity assertion:AgentProposalFaithfulAdmission"/> */
-          surface.editor.dispatch({ kind: 'annotate', type: foundationTypes.italic, start, end }, rev);
+          lease.semantics.dispatch({
+            kind: 'createProperty', owner: { kind: 'block', block }, type: foundationTypes.italic, value: true,
+            segments: [{ block, anchor: { kind: 'range', start, end } }],
+          }, rev, authoring);
         } : undefined,
         current(requireFocus = false) {
           if (scope.aborted || lease.closed || lease.revision !== rev ||
@@ -315,8 +320,9 @@ function passageSource(source: EditionSource): PassageSource {
             surface.restore(directed.anchor, directed.head);
         },
         link: source.authoring
-          ? (target, hits) => {
+          ? (target, hits, approval) => {
               checkCapture();
+              const authoring = approval ? AbortSignal.any([scope, approval]) : scope;
               if (target.temporary && !source.demonstration)
                 throw Error('Session-only targets can be linked only in a demonstration Document.');
               if (target.cabinet || target.target) {
@@ -337,7 +343,7 @@ function passageSource(source: EditionSource): PassageSource {
                   })),
                 },
                 rev,
-                scope,
+                authoring,
               );
               restoreRevision = lease.revision;
             }
