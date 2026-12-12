@@ -90,6 +90,8 @@
   ],
   "candidateScenarios": [
     "Document.KnowledgeOffline",
+    "Economy.LocalDeltaPlacement",
+    "Economy.MaskedEffectAndDemand",
     "Graph.CacheScopeIsolation",
     "Graph.UnavailableNotMissing",
     "LER.BoundedMembership",

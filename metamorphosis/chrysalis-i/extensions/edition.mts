@@ -14,6 +14,7 @@ import type { InstalledVocabulary, Ref } from '../sdk.ts';
 import type { Resource } from '../application/public.mts';
 import { editionCapabilities, type EditionSource } from './edition-context.mts';
 export * from './edition-ports.mts';
+export { approveCapturedProperty } from './edition-proposal-authoring.mts';
 import {
   createTypographyThemes,
   mountReadingTypography,
@@ -66,6 +67,8 @@ export interface ScholarlyReaders {
 /** Services supplied by the Application that mounts the edition. Flint passes them
  * through to each occurrence without inspecting or resolving any scholarly type. */
 export interface EditionPresentationServices extends ScholarlyReaders {
+  /** Explicit native review effects this publisher allows under a fresh approval. */
+  approvedCaptureEffects?: readonly import('./edition-ports.mts').CapturedPropertyEffect[];
   /** Context supplies optional scope defaults and a replaceable personal preference reader. */
   typography?: TypographyDefaults;
   /** An independent publisher may supply its own registered typography themes. */
@@ -143,6 +146,7 @@ export function mountEditionOccurrence(
     savedReferenceSource: context.savedReferenceSource,
     demonstration: !!context.demo,
     authoring: !context.readOnly,
+    approvedCaptureEffects: context.approvedCaptureEffects,
     get resonance() { return resonance; },
     set resonance(enabled) {
       if (resonance === enabled) return;

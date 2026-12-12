@@ -1,0 +1,35 @@
+(node:81018) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:81019) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: agent execution only reads eligible choices and rejects late or ungranted proposals
+ok 1 - agent execution only reads eligible choices and rejects late or ungranted proposals
+  ---
+  duration_ms: 12.307625
+  ...
+# Subtest: Agent.RegisteredSchemaAndApproval accepts an independent native-style proposal without Graph
+not ok 2 - Agent.RegisteredSchemaAndApproval accepts an independent native-style proposal without Graph
+  ---
+  duration_ms: 1.575958
+  location: '/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/qualification/resident-services/agents.test.mjs:75:1'
+  failureType: 'testCodeFailure'
+  error: 'Graph unavailable'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    portableFailure (file:///Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/desktop/capabilities.mts:30:19)
+    refuse (file:///Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/desktop/capabilities.mts:142:19)
+    file:///Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/desktop/capabilities.mts:127:21
+    async TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/qualification/resident-services/agents.test.mjs:98:20)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 310.653625

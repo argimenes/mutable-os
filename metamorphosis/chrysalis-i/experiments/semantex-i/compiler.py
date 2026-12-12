@@ -84,8 +84,8 @@ def read_architecture():
     proposed_revisions = {
         'semantex-i-candidate.experimental.xml': 'SemantexIInstrumentRealisation',
         'semantex-ia-iia-candidate.experimental.xml': 'SemantexIAIIAConstructiveArchitecture',
-        'emergence-iii-d1-reference.experimental.xml': 'EmergenceIIID1AgentIntentIntegrity',
         'semantex-iib-convergence-i.experimental.xml': 'SemantexIIBConstructiveEconomy',
+        'semantex-iic-collections.experimental.xml': 'SemantexIICIncrementalKeyedCollection',
     }
     declarations = []
     scenarios = list(ET.parse(REGISTERS / 'scenarios.xml').getroot())

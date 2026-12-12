@@ -1,0 +1,3 @@
+shipping bytes 1083418
+sha256 8235da212a1c15ec219b681c2fe7f2fbff88e78efc025a4786c826cef0dfd43a
+Entity registration present, both demonstration registrations absent.

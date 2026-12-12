@@ -12,6 +12,7 @@
   "roles": [],
   "dependencies": [],
   "candidateScenarios": [
+    "Economy.MaskedEffectAndDemand",
     "MentionProjection.CardexLERAgreement",
     "MentionProjection.ResonanceWithoutLER",
     "MentionProjection.RetireAndReacquireDemand",

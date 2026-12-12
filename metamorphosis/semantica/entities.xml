@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Glossary: Retirement disposition is the private membership intent for one release. See ../ontology/glossary.md#concept-retirement-disposition. -->
 <entities version="0.2" status="provisional" domain="Mutable-Chrysalis">
+  <principle id="ConservationOfSemanticGranularity" definition="Preserve useful qualified knowledge of the exact change across boundaries unless loss of granularity is justified by contract, correctness and measured total cost." />
+  <principle id="NonRediscovery" definition="Retain economical access to established information when validity, reuse and total maintenance cost justify it; a corollary of existing nexus and work conservation disciplines." />
+  <principle id="DemandProportionalComputation" definition="Discretionary derived work follows eligible demand, required fidelity and provider disposition, without weakening unconditional authoritative obligations." />
+  <principle id="ConservationOfIdentity" definition="Retain meaningful identity of surviving things across transformation while assigning fresh identity to distinct replacements and retired generations." />
+  <principle id="EffectiveChange" definition="Downstream work follows meaningful change or invalidation in the receiving contract; preserve authored changes even when their observable effect is masked." />
+  <principle id="IndependenceOfLifetimes" definition="Cooperation and visual containment do not couple independent governing lifetimes or dispositions; join only actual eligibility dependencies." />
+  <principle id="TemporalOpportunity" definition="Bring forward safe representative use and learning; defer irreversible architectural investment until evidence justifies it and account for the opportunity cost of waiting." />
+  <principle id="ProvisionalRealisation" definition="A specifically human-architect-authorised provisional implementation or simulated capability accelerates bounded representative learning without misrepresenting its maturity, weakening invariants or acquiring unapproved production status." />
+  <principle id="ContingentDebt" definition="Distinguish present engineering liabilities from forecast rework conditional on future requirements; review, change or retire conditional obligations as their assumptions change." />
   <principle id="ApplicationSovereignty" definition="Applications have identities and lifetimes independent of their presentations; their operations pass through the appropriate authority boundaries." />
   <principle id="NexusOrientedEngineering" definition="Establish responsibilities and their associated invariants at designated canonical points rather than duplicating enforcement across consumers." />
   <concern id="ResourceOwnership" definition="The authority, identity, admission, and relinquishment of acquired resources and their enduring membership." />

@@ -424,7 +424,10 @@ try {
   // The shell replaces the navigation nodes when a publication is selected.
   if (!await restoredLER.count()) await launcher(reopened, lerTitle).evaluate(button => button.click());
   try {
-    await panel(reopened, lerTitle).getByRole('button', { name: 'Florence · ' + expandedCount, exact: true }).waitFor({ timeout: 10000 });
+    // Address the exact heading during cold reopen. The earlier workload
+    // already verifies its public button role.
+    await restoredLER.locator('button.group-title')
+      .filter({ hasText: new RegExp('^Florence · ' + expandedCount + '$') }).waitFor({ timeout: 10000 });
   } catch (error) {
     const rows = await panel(reopened, lerTitle).locator('.group-title').allTextContents();
     const panes = await reopened.locator('.titlebar strong').allTextContents();

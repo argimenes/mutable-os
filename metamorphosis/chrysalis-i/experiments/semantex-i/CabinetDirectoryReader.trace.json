@@ -23,6 +23,7 @@
     }
   ],
   "candidateScenarios": [
+    "Semantex.CollectionIndependentRealisation",
     "Semantex.CrossDomainAdapterReuse",
     "Semantex.ReaderRetiresAfterDelivery"
   ],

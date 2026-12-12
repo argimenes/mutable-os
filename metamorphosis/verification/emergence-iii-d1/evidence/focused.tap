@@ -1,0 +1,468 @@
+TAP version 13
+# (node:83586) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: ordinary Codex UUID and qualified target share one incremental mention group
+ok 1 - ordinary Codex UUID and qualified target share one incremental mention group
+  ---
+  duration_ms: 2.533875
+  ...
+# Subtest: the pinned reader resolves ordinary UUIDs directly and deduplicates qualified equivalents
+ok 2 - the pinned reader resolves ordinary UUIDs directly and deduplicates qualified equivalents
+  ---
+  duration_ms: 0.962292
+  ...
+# Subtest: Scry refuses an in-flight confirmation after a replacement candidate
+ok 3 - Scry refuses an in-flight confirmation after a replacement candidate
+  ---
+  duration_ms: 66.166333
+  ...
+# Subtest: a recorded interpretation is separate evidence after the ordinary Entity becomes available
+ok 4 - a recorded interpretation is separate evidence after the ordinary Entity becomes available
+  ---
+  duration_ms: 88.952209
+  ...
+# Subtest: one derived LER row follows a retirement event without looking up unrelated groups
+ok 5 - one derived LER row follows a retirement event without looking up unrelated groups
+  ---
+  duration_ms: 26.563791
+  ...
+# Subtest: initial scope refusal keeps an explicitly unavailable lexical projection for the mount
+ok 6 - initial scope refusal keeps an explicitly unavailable lexical projection for the mount
+  ---
+  duration_ms: 7.268667
+  ...
+# Subtest: Document authority can reassign a reference and Undo, Redo and Save without a reader
+ok 7 - Document authority can reassign a reference and Undo, Redo and Save without a reader
+  ---
+  duration_ms: 65.196042
+  ...
+# Subtest: recorded interpretation evidence remains attached to the inspected saved generation
+ok 8 - recorded interpretation evidence remains attached to the inspected saved generation
+  ---
+  duration_ms: 8.293
+  ...
+# (node:83592) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Knowledge availability exposes absence, establishment, population and retirement
+ok 9 - Knowledge availability exposes absence, establishment, population and retirement
+  ---
+  duration_ms: 194.771166
+  ...
+# (node:83593) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: new mentions in the same Block reuse its existing excerpt subscription
+ok 10 - new mentions in the same Block reuse its existing excerpt subscription
+  ---
+  duration_ms: 69.054083
+  ...
+# {"sameBlockExtraRegistrations":0,"addedBlockRegistrations":1,"retiredBlockReleases":1,"resolutionRequestsAfterPopulation":0}
+# (node:83594) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: reference confirmation is independently attributed, conditional and recoverable
+ok 11 - reference confirmation is independently attributed, conditional and recoverable
+  ---
+  duration_ms: 98.798083
+  ...
+# Subtest: an adverse source predicate admits an association from another Document
+ok 12 - an adverse source predicate admits an association from another Document
+  ---
+  duration_ms: 55.36575
+  ...
+# {"canonical":["SEARCH ReferenceReconciliation USING INDEX IX_ReferenceReconciliation_Source (documentGuid=? AND propertyId=? AND sourceFingerprint=?)","USE TEMP B-TREE FOR ORDER BY"],"adverse":["SCAN ReferenceReconciliation USING INDEX sqlite_autoindex_ReferenceReconciliation_1"],"unrelated":4097,"falseMatches":4097}
+# Subtest: canonical resolution read work follows the requested identities
+ok 13 - canonical resolution read work follows the requested identities
+  ---
+  duration_ms: 144.66975
+  ...
+# {"unrelated":4096,"submittedIdentities":1,"reads":4,"rows":3}
+# (node:83596) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: snapshot admission refuses missing audit and uncheckpointed main-file-only substitution
+ok 14 - snapshot admission refuses missing audit and uncheckpointed main-file-only substitution
+  ---
+  duration_ms: 790.881917
+  ...
+# (node:83606) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Service.IndependentLifecycleAxes
+ok 15 - Service.IndependentLifecycleAxes
+  ---
+  duration_ms: 12.007792
+  ...
+# Subtest: Service.ReadinessBeforeAcquisition
+ok 16 - Service.ReadinessBeforeAcquisition
+  ---
+  duration_ms: 5.833792
+  ...
+# Subtest: Service.OptionalDependencyAbsence
+ok 17 - Service.OptionalDependencyAbsence
+  ---
+  duration_ms: 1.785375
+  ...
+# Subtest: Service.ReplacedActivationLateDelivery
+ok 18 - Service.ReplacedActivationLateDelivery
+  ---
+  duration_ms: 2.844125
+  ...
+# Subtest: Service.AcquisitionGrantWithdrawal
+ok 19 - Service.AcquisitionGrantWithdrawal
+  ---
+  duration_ms: 3.891583
+  ...
+# Subtest: Service.RequiredDependencyRetirement
+ok 20 - Service.RequiredDependencyRetirement
+  ---
+  duration_ms: 4.818
+  ...
+# Subtest: a starter with a retired required generation cannot publish a late capability
+ok 21 - a starter with a retired required generation cannot publish a late capability
+  ---
+  duration_ms: 3.939917
+  ...
+# Subtest: withdrawing an individual operation or borrow leaves eligible peers in the same Application
+ok 22 - withdrawing an individual operation or borrow leaves eligible peers in the same Application
+  ---
+  duration_ms: 2.131083
+  ...
+# Subtest: Service.IndependentConsumerRetirement
+ok 23 - Service.IndependentConsumerRetirement
+  ---
+  duration_ms: 2.65
+  ...
+# Subtest: a Workspace round trip expires a contextual borrow of a runtime identity
+ok 24 - a Workspace round trip expires a contextual borrow of a runtime identity
+  ---
+  duration_ms: 7.81375
+  ...
+# Subtest: withdrawing a composed required grant blocks dependent exports while the provider stays ready
+ok 25 - withdrawing a composed required grant blocks dependent exports while the provider stays ready
+  ---
+  duration_ms: 3.868708
+  ...
+# Subtest: a grant-backed requirement must be acquired before its dependant publishes
+ok 26 - a grant-backed requirement must be acquired before its dependant publishes
+  ---
+  duration_ms: 2.5345
+  ...
+# Subtest: a failed required port opening does not enrol a grant
+ok 27 - a failed required port opening does not enrol a grant
+  ---
+  duration_ms: 1.356542
+  ...
+# (node:83607) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Service.RawFactoryBoundary
+ok 28 - Service.RawFactoryBoundary
+  ---
+  duration_ms: 16.248
+  ...
+# Subtest: collection arguments gate callback delivery and opaque request objects are refused
+ok 29 - collection arguments gate callback delivery and opaque request objects are refused
+  ---
+  duration_ms: 1.347708
+  ...
+# Subtest: diagnostic property traps cannot throw private values through the borrow
+ok 30 - diagnostic property traps cannot throw private values through the borrow
+  ---
+  duration_ms: 0.963708
+  ...
+# Subtest: Service.RequiredNonGrantPortFailure
+ok 31 - Service.RequiredNonGrantPortFailure
+  ---
+  duration_ms: 6.921333
+  ...
+# Subtest: Service.RequiredAcquisitionLifetimeLoss
+ok 32 - Service.RequiredAcquisitionLifetimeLoss
+  ---
+  duration_ms: 2.364375
+  ...
+# Subtest: Service.ReadinessAdmissionRace
+ok 33 - Service.ReadinessAdmissionRace
+  ---
+  duration_ms: 3.969084
+  ...
+# Subtest: Service.NonCooperativeBootCancellation
+ok 34 - Service.NonCooperativeBootCancellation
+  ---
+  duration_ms: 16.498083
+  ...
+# Subtest: Service.VetoedBootCancellation
+ok 35 - Service.VetoedBootCancellation
+  ---
+  duration_ms: 1.056083
+  ...
+# Subtest: Service.ComposedRetirementAndOutcome
+ok 36 - Service.ComposedRetirementAndOutcome
+  ---
+  duration_ms: 5.274084
+  ...
+# Subtest: published lifetime signals carry detached diagnoses
+ok 37 - published lifetime signals carry detached diagnoses
+  ---
+  duration_ms: 1.847083
+  ...
+# Subtest: a checked factory is admitted only under its declared capability key
+ok 38 - a checked factory is admitted only under its declared capability key
+  ---
+  duration_ms: 1.708333
+  ...
+# (node:83612) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Service.AuthorityManagedAdapterIdentity preserves native Document ownership across Gateway retirement
+ok 39 - Service.AuthorityManagedAdapterIdentity preserves native Document ownership across Gateway retirement
+  ---
+  duration_ms: 130.912542
+  ...
+# (node:83614) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: DocumentGateway.AdoptionRetirementAcrossCommit observes real HTTP cancellation before install
+ok 40 - DocumentGateway.AdoptionRetirementAcrossCommit observes real HTTP cancellation before install
+  ---
+  duration_ms: 709.948541
+  ...
+# (node:83618) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: DocumentGateway.NarrowNegotiationRetirement
+ok 41 - DocumentGateway.NarrowNegotiationRetirement
+  ---
+  duration_ms: 131.953
+  ...
+# Subtest: DocumentGateway.AdoptionRetirementAcrossCommit before
+ok 42 - DocumentGateway.AdoptionRetirementAcrossCommit before
+  ---
+  duration_ms: 142.413875
+  ...
+# Subtest: DocumentGateway.AdoptionRetirementAcrossCommit after
+ok 43 - DocumentGateway.AdoptionRetirementAcrossCommit after
+  ---
+  duration_ms: 111.017375
+  ...
+# (node:83619) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Graph.SameCabinetReactivationLateRead, shared peer and foreign Cabinet isolation
+ok 44 - Graph.SameCabinetReactivationLateRead, shared peer and foreign Cabinet isolation
+  ---
+  duration_ms: 302.141417
+  ...
+# Subtest: Graph.InterestRetirementAcrossObservedCommit and exactly-once acknowledged outcome
+ok 45 - Graph.InterestRetirementAcrossObservedCommit and exactly-once acknowledged outcome
+  ---
+  duration_ms: 133.260709
+  ...
+# Subtest: Graph.UnavailableNotMissing and fresh observation of retired and restored identity
+ok 46 - Graph.UnavailableNotMissing and fresh observation of retired and restored identity
+  ---
+  duration_ms: 137.086667
+  ...
+# Subtest: Graph.CacheFillAfterMutation supersedes direct search after an observed SQLite commit
+ok 47 - Graph.CacheFillAfterMutation supersedes direct search after an observed SQLite commit
+  ---
+  duration_ms: 126.151583
+  ...
+# Subtest: Graph.CacheFillAfterMutation can invalidate work until detached delivery
+ok 48 - Graph.CacheFillAfterMutation can invalidate work until detached delivery
+  ---
+  duration_ms: 0.92275
+  ...
+# (node:83625) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: MentionProjection.RetireAndReacquireDemand uses current authored identities
+ok 49 - MentionProjection.RetireAndReacquireDemand uses current authored identities
+  ---
+  duration_ms: 45.439791
+  ...
+# Subtest: MentionProjection.RetireAndReacquireDemand refuses retirement during Cabinet establishment
+ok 50 - MentionProjection.RetireAndReacquireDemand refuses retirement during Cabinet establishment
+  ---
+  duration_ms: 8.2385
+  ...
+# (node:83628) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: VerticalAttribution.RecoverAcrossParticipation renders current Entity after an older receipt
+ok 51 - VerticalAttribution.RecoverAcrossParticipation renders current Entity after an older receipt
+  ---
+  duration_ms: 376.529125
+  ...
+# (node:83641) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: VerticalAttribution.RelationalRealisation verifies pending, delivered and exact-source SQLite predicates
+ok 52 - VerticalAttribution.RelationalRealisation verifies pending, delivered and exact-source SQLite predicates
+  ---
+  duration_ms: 158.889833
+  ...
+# {"exactSource":["SEARCH ReferenceReconciliation USING INDEX IX_ReferenceReconciliation_Source (documentGuid=? AND propertyId=? AND sourceFingerprint=?)","USE TEMP B-TREE FOR ORDER BY"],"pendingReceipt":["SEARCH PendingAuditMutation USING INDEX sqlite_autoindex_PendingAuditMutation_1 (guid=?)"],"deliveredReceipt":["SEARCH AuditMutation USING INDEX sqlite_autoindex_AuditMutation_1 (guid=?)"],"returned":{"matchingSource":1,"differentGeneration":0,"deliveredReceipt":1}}
+# Subtest: VerticalAttribution.RelationalRealisation detects a SQL site suppressing receipt installation
+ok 53 - VerticalAttribution.RelationalRealisation detects a SQL site suppressing receipt installation
+  ---
+  duration_ms: 89.480583
+  ...
+# (node:83642) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Actor.ProfileRename preserves the Actor across durable preference changes and restart
+ok 54 - Actor.ProfileRename preserves the Actor across durable preference changes and restart
+  ---
+  duration_ms: 86.737583
+  ...
+# Subtest: Profile.NoGrantEscalation, Participation.Reselection and Attribution boundaries at real SQLite commit
+ok 55 - Profile.NoGrantEscalation, Participation.Reselection and Attribution boundaries at real SQLite commit
+  ---
+  duration_ms: 195.865417
+  ...
+# Subtest: Historical lookup preserves existing non-v4 IDs and creation still requires v4
+ok 56 - Historical lookup preserves existing non-v4 IDs and creation still requires v4
+  ---
+  duration_ms: 67.301709
+  ...
+# Subtest: Commit-time retirement rolls back the staged Actor, Entity and durable receipt
+ok 57 - Commit-time retirement rolls back the staged Actor, Entity and durable receipt
+  ---
+  duration_ms: 76.638083
+  ...
+# Subtest: A colliding local declaration preserves the historical Cabinet Actor and its Entity
+ok 58 - A colliding local declaration preserves the historical Cabinet Actor and its Entity
+  ---
+  duration_ms: 86.060458
+  ...
+# (node:83643) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: KnowledgeObservation.ForeignIdentity leaves selected detail and catalogue untouched
+ok 59 - KnowledgeObservation.ForeignIdentity leaves selected detail and catalogue untouched
+  ---
+  duration_ms: 63.783459
+  ...
+# (node:83644) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: record, revision, operation receipt and interrupted audit survive retirement
+ok 60 - record, revision, operation receipt and interrupted audit survive retirement
+  ---
+  duration_ms: 96.782209
+  ...
+# Subtest: migration rollback, accepted upgrade, identity move, collision and database-only restore
+ok 61 - migration rollback, accepted upgrade, identity move, collision and database-only restore
+  ---
+  duration_ms: 130.253417
+  ...
+# Subtest: damaged, incompatible, mismatched and missing stores are refused in place
+ok 62 - damaged, incompatible, mismatched and missing stores are refused in place
+  ---
+  duration_ms: 67.793583
+  ...
+# Subtest: replacing a store cannot publish from a detached database or retire an audit receipt
+ok 63 - replacing a store cannot publish from a detached database or retire an audit receipt
+  ---
+  duration_ms: 65.126542
+  ...
+# Subtest: retirement during asynchronous host verification refuses pending reads, writes and acquisitions
+ok 64 - retirement during asynchronous host verification refuses pending reads, writes and acquisitions
+  ---
+  duration_ms: 443.39425
+  ...
+# (node:83654) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: between copies, canonical mutation, audit delivery and other database writers are excluded
+ok 65 - between copies, canonical mutation, audit delivery and other database writers are excluded
+  ---
+  duration_ms: 141.019
+  ...
+# Subtest: refused retirement during backup retains the durable Cabinet identity lease
+ok 66 - refused retirement during backup retains the durable Cabinet identity lease
+  ---
+  duration_ms: 161.78975
+  ...
+# Subtest: same prepared Cabinet cannot revive an old capability while blocked at knowledge-acquire
+ok 67 - same prepared Cabinet cannot revive an old capability while blocked at knowledge-acquire
+  ---
+  duration_ms: 2.349417
+  ...
+# Subtest: same prepared Cabinet cannot revive an old capability while blocked at knowledge-resolve
+ok 68 - same prepared Cabinet cannot revive an old capability while blocked at knowledge-resolve
+  ---
+  duration_ms: 0.848958
+  ...
+# Subtest: same prepared Cabinet cannot revive an old capability while blocked at knowledge-write
+ok 69 - same prepared Cabinet cannot revive an old capability while blocked at knowledge-write
+  ---
+  duration_ms: 0.768584
+  ...
+# Subtest: notice delivery uses the grant admission sequence even when the acknowledgement arrives late
+ok 70 - notice delivery uses the grant admission sequence even when the acknowledgement arrives late
+  ---
+  duration_ms: 0.546875
+  ...
+# (node:83655) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: agent execution only reads eligible choices and rejects late or ungranted proposals
+ok 71 - agent execution only reads eligible choices and rejects late or ungranted proposals
+  ---
+  duration_ms: 10.586625
+  ...
+# Subtest: Agent.RegisteredSchemaAndApproval accepts an independent native-style proposal without Graph
+ok 72 - Agent.RegisteredSchemaAndApproval accepts an independent native-style proposal without Graph
+  ---
+  duration_ms: 2.805708
+  ...
+# (node:83656) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: equal read requests share one backend call and cancel independently
+ok 73 - equal read requests share one backend call and cancel independently
+  ---
+  duration_ms: 10.877667
+  ...
+# Subtest: overlapping qualified Entity requests share eligible identities in bounded batches
+ok 74 - overlapping qualified Entity requests share eligible identities in bounded batches
+  ---
+  duration_ms: 11.127458
+  ...
+# Subtest: a commit invalidates an already resolved identity in an undelivered compound result
+ok 75 - a commit invalidates an already resolved identity in an undelivered compound result
+  ---
+  duration_ms: 2.447542
+  ...
+# Subtest: commits invalidate matching work and reactivation never joins an older scope
+ok 76 - commits invalidate matching work and reactivation never joins an older scope
+  ---
+  duration_ms: 3.075375
+  ...
+# Subtest: committed events ignore a failing subscriber, withdrawal and duplicate delivery
+ok 77 - committed events ignore a failing subscriber, withdrawal and duplicate delivery
+  ---
+  duration_ms: 1.976875
+  ...
+# Subtest: native Document leases share authored work without Graph or Identity and keep dirty decisions
+ok 78 - native Document leases share authored work without Graph or Identity and keep dirty decisions
+  ---
+  duration_ms: 43.76425
+  ...
+# (node:83657) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: resonance maintains scoped membership after LER and a same-Block peer retire
+ok 79 - resonance maintains scoped membership after LER and a same-Block peer retire
+  ---
+  duration_ms: 10.205333
+  ...
+# (node:83658) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: ready service capabilities are independent of Workspace and consumer life
+ok 80 - ready service capabilities are independent of Workspace and consumer life
+  ---
+  duration_ms: 7.999167
+  ...
+# Subtest: dependency cycle and failed startup do not enlist healthy services
+ok 81 - dependency cycle and failed startup do not enlist healthy services
+  ---
+  duration_ms: 1.341167
+  ...
+# Subtest: runtime shutdown cancels a boot pass with a late provider
+ok 82 - runtime shutdown cancels a boot pass with a late provider
+  ---
+  duration_ms: 0.621791
+  ...
+1..82
+# tests 82
+# suites 0
+# pass 82
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 16104.344584

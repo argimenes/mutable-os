@@ -113,6 +113,10 @@ A composite declares what each participant must provide. A Block can also declar
 
 An authoritative entity exists independently of its runtime and visual representations. Each client raises only the content and resources its current work requires. A representation may be partial, incremental, replaceable or disposable. Geometry has its own lifetime: a presentation may retain a measured footprint after releasing Cells and DOM nodes, qualify it as provisional on invalidation, and measure it again when exact placement is needed. These principles refine Representational Independence, Locality and Latent Complexity for Chrysalis I. [Refinement and qualification](../specifications/chrysalis-i/refinement.md)
 
+### Conservation, independence and temporal opportunity
+
+The architect adopted the conservation and independence corollaries, Temporal Opportunity, Contingent Debt and the restriction on Provisional Realisation on 12 December 2026. They clarify the existing principles and cadence doctrine. [Adopted supplement](conservation-and-temporal-opportunity.md)
+
 ## Glossary
 
 - [Nexus](../ontology/glossary.md#term-nexus) — An operation whose simplicity, correctness or cost disproportionately affects surrounding code.
