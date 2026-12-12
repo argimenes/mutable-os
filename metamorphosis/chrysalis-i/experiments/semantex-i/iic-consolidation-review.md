@@ -1,0 +1,52 @@
+# Consolidation I · Semantex II-C review
+
+The experimental review retains the original II-C checkpoint `8c64f5f07325d5911426f0968eb2de7dd6c68eb0` and incorporates `main` at `6f40caf81ca2e2199086d1cb190d5a932f11d661`. Semantic Foundations I is accepted at `milestone/semantic-foundations-i`, which resolves to the exact PR #14 merge `b79e05e06b44a1792adc3b1f1d269653e8106526`. This submission is the II-C acceptance gate. It makes no production or experimental adoption decision. [Semantic Foundations I](https://github.com/argimenes/mutable-os/pull/14) · [II-C review](https://github.com/argimenes/mutable-os/pull/12) · [Previous II-C proof](iic-review.md)
+
+## Delivery and collection correctness
+
+Both actual publishers settle authority upstream. LER applies the edition's affected keys and rechecks each asynchronous Graph resolution before making a synchronous placement call. The Cabinet Directory delivers explicit snapshots after its latest eligible Directory read. Neither publisher supplies a remote event stream to the collection. The breakpoint for an invalid future delta is `apply`, before inspecting its edits. It throws without advancing the installed ordinal, moving rows or buffering the refused batch. A caller can still submit the next exact delta, and an explicitly supplied newer snapshot can replace the installed state. LER never requests replay and does not need it. Retaining this admission rule resolves the comment mismatch without adding state or recovery machinery. A throw during application of an otherwise admitted publication has a separate boundary and retires the collection. [LER publisher](ler-controller.ts) · [Placement owner](ordered-placement.ts) · [Directory publisher](directory-result.tsx)
+
+The discriminating tests passed when applied to the pre-change reconciled behavior at `0511c55046fb2c1eb91cc410aca85660ab6f23d2`, which shows the gap discrepancy was documentary. The expanded independent DOM oracle exercises multi-key crossovers, equal ranks, removal, reveal, content-only updates, duplicate and stale deliveries, and exact disposal at retirement. It checks full resulting order and actual structural events and directly retains mounted identities. Two disposable mutations prove that the mixed-case oracle rejects an omitted exact-key tie-breaker and a missing root disposer. [Pre-change checks](evidence/consolidation-i/matched-baseline.txt) · [Tie-order control](evidence/consolidation-i/tie-without-key.tap) · [Disposal control](evidence/consolidation-i/drop-disposal.tap)
+
+## Retained presentation resources
+
+The Chrome witness expands Florence, records weak references to the actual instrument rows, filters out all rows, clears the filter and retires the instrument through its normal source closure. Separate renderer metrics are sampled after a requested GC. Excerpt observations follow visible demand, while the collection's membership and Knowledge borrow remain eligible for the instrument. Clearing the filter restores the same row elements without remounting or disposal. The LER domain projection owns each qualified row identity. The native authoring authorities still govern edits. Retaining a detached Solid root and its DOM is the view's separate lifetime choice.
+
+| Unrelated groups | Retained roots while hidden | Whole renderer heap visible / hidden (MiB) | DOM nodes visible / hidden | Excerpt registrations visible / hidden / revealed | Inspectable roots after retirement |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 64 | 118 | 10.61 / 10.59 | 4,045 / 4,020 | 2 / 0 / 2 | 0 |
+| 512 | 566 | 19.13 / 19.06 | 12,241 / 12,216 | 2 / 0 / 2 | 0 |
+| 1,024 | 1,078 | 28.72 / 28.64 | 21,613 / 21,588 | 2 / 0 / 2 | 0 |
+
+The renderer heap and node gauges include the Deck and Flint as well as LER. The retired sample also includes a different Ink document and cannot be subtracted to obtain per-row bytes. The weak references and mount/disposal counts identify the actual row lifetime independently of those gauges. Keeping current hide and reveal semantics avoids recreating previously presented rows when they reappear. The observed residency is bounded by the previously materialised groups of this occurrence. It is a real memory trade-off, even when the panes show no rows. This review retains the current policy. It supplies no evidence for a virtualisation policy or a claim about long-running workloads across populations larger than the witness.
+
+## Local work and production boundary
+
+| Unrelated groups | II-C local edit records / index visits | II-C moves of the affected row | II-C full reference copies / unrelated DOM events | Stock unrelated DOM events |
+| ---: | ---: | ---: | ---: | ---: |
+| 64 | 12 / 259 | 12 | 0 / 0 | 0 |
+| 512 | 12 / 331 | 12 | 0 / 0 | 0 |
+| 1,024 | 12 / 331 | 12 | 0 / 0 | 0 |
+
+[64-group browser witness](evidence/consolidation-i/ii-c-64.json) · [512](evidence/consolidation-i/ii-c-512.json) · [1,024](evidence/consolidation-i/ii-c-1024.json) · [Largest stock control](evidence/consolidation-i/stock-1024.json)
+
+The identical fixed native gestures include real CARDex renames in both directions, exact target/range authoring, Semantic Brush, the 12-edit typing run and Save/reopen. The browser uses complete-order and actual DOM-mutation oracles independent of the placer. The Directory reuses placement for actual snapshots. Independent occurrences and Ink resonance, absent Graph, late reply exclusion, Cabinet rekey and reactivation, interpretation retry and explicit abandonment have separate witnesses. [Online and Directory](evidence/consolidation-i/online-directory.json) · [Cabinet reactivation](evidence/consolidation-i/reactivation.json) · [Qualification rekey](evidence/consolidation-i/rekey.json) · [Recovery](evidence/consolidation-i/recovery-retry.json) · [Abandonment](evidence/consolidation-i/recovery-abandon.json)
+
+**Green flag.** A fixed local change charges only the edited keys and their search paths. Ordinary typing leaves the native file, Knowledge, row and placement counters untouched. Explicit filter and sort incur collection-sized work. The tests measure structural work and renderer observations. They do not establish a user-perceived latency advantage over stock LER. The prior II-B full-order copying and unrelated DOM moves still disqualify that historical path. [Historical adverse proof](evidence/ii-c/iib-baseline-1024.json) · [Qualified change granularity](../../../semantica/revisions/conservation-and-temporal-opportunity.xml#QualifiedChangeGranularity)
+
+**Red flag corrected.** The historical experimental branch also carried native changes to the LER checkbox subscription and the shared Knowledge observer. Including those changes in the consolidation would alter stock behavior beyond this mandate. The reconciled tree restores `mutable/ler.mjs` and `mutable/ui.mjs` byte-for-byte from the trunk. The lab comparison tests the stock control at its own mount, and verifies the shared Ink resonance after both views close. The only active shared Mutable source difference against the trunk is the already qualified opt-in interpretation recovery path. It defaults to the existing stock policy and is explicitly selected in the lab. Stock browser recovery, independent Document editing and typing were exercised in a separate clean source checkout with the stock entry asset. That asset contains the exact-label Entity provider and excludes both qualification emphasis providers, Semantex registrations and its instrumentation. [Stock bundle](evidence/consolidation-i/stock-bundle.txt) · [Stock recovery](evidence/consolidation-i/stock-recovery.json) · [Independent Document editing](evidence/consolidation-i/stock-document.json)
+
+## Verification and next gate
+
+The executable checkpoint is `b57342535e7424911b9f2e5289c729cbc744a135`. Its new commit after `9c7edd1690d93cc1d90285859b71657ac9a2678b` changes only generated trace JSON. The trace regeneration links the adopted foreign-key counterexample to the existing LER declarations. No compiler branch, grammar or SDK boundary was added. All 24 Semantica tests, the compiler checks, both scoped TypeScript checks, eight placement and primitive tests, 406 serial Chrysalis tests, and 147 SQLite tests passed. The first browser batch crossed documented host sleep. A 1,024-group awake replay separately timed out on clearing the filter. An independent replay completed the same journey at the same executable and interaction budget. Its earlier timeout remains unexplained. Earlier evidence remains at its original checkpoints. [Suite and register totals](evidence/consolidation-i/suites.txt) · [First browser attempts and replays](evidence/consolidation-i/browser-attempts.txt) · [Research source preservation](evidence/consolidation-i/preservation.txt)
+
+For reproduction, use Node 22 and the existing native Knowledge worker and relocation builds. Run the compiler checks and the lab's browser-conditioned Solid tests, then build the isolated lab asset from the executable checkpoint. Run the current historical instrument journey with `INSTRUMENT_LER_NAME='LER · Semantex II-C'`, `INSTRUMENT_QUALIFIED_GROUPS=1`, `INSTRUMENT_DIRECTED_PLACEMENT=1`, `INSTRUMENT_FAR_MOVES=1` and `INSTRUMENT_HIDDEN_ROOTS=1`, varying `INSTRUMENT_UNRELATED_MENTIONS` across 64, 512 and 1,024. Supply the existing historical Knowledge source on the command line and use a disposable Cabinet and temporary namespace. The independent stock control uses `mutable/build.mjs` and title `LER`, with the same qualified groups and far moves.
+
+Convergence I reconciliation starts after the architect accepts and integrates II-C. Its eventual acceptance covers the live workflow. Durable approval replay, cross-restart idempotence and archival contribution provenance are outside those acceptance criteria. Lightweight authorship requires a separate mandate. Final trunk qualification and the Consolidation I tag follow the architect's later acceptance.
+
+## Glossary
+
+- [Occurrence](../../../ontology/glossary.md#term-occurrence) — An independently mounted instrument or one of its owned row presentations.
+- [Bounded work](../../../ontology/glossary.md#term-bounded-work) — Work measured while the affected identities stay fixed and unrelated population grows.
+- [Coherence cadence](../../../ontology/glossary.md#coherence-cadence) — A fully settled batch's publication boundary.
+- [Architectural Mandate](../../../ontology/glossary.md#principle-architectural-mandate) — The human architect's disposition of substantial inferred work.

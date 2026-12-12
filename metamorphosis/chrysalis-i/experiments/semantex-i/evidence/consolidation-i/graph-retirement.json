@@ -1,0 +1,22 @@
+[
+  {
+    "readerWithdrawn": true,
+    "statusesAtWithdrawal": [
+      "",
+      "Cabinet Knowledge is available",
+      "Current Entity · Florence",
+      "Entity reader retired",
+      "Cabinet open · cabinet"
+    ]
+  },
+  {
+    "chrome": "158.0.8127.108",
+    "twoRealConsumers": true,
+    "explicitLocalState": true,
+    "supersededReadExcluded": true,
+    "closedReadExcluded": true,
+    "reopenedFresh": true,
+    "sourcePreserved": true,
+    "exactRequests": 7
+  }
+]

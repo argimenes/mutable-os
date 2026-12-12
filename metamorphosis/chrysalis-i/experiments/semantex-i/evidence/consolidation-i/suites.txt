@@ -1,0 +1,44 @@
+Checked revision b57342535e7424911b9f2e5289c729cbc744a135
+
+Node 22.12.0. Chrysalis TypeScript and isolated TSX checks passed.
+
+Generated registers agree with their sources
+141 concepts, 122 assertions, 197 anchors, 118 scenarios, 244 canonical edges, 151 evidence records; 2004 references checked.
+PASS: XML inventory, typed references, canonical edge uniqueness, site locators and source fingerprints.
+This check does not validate architectural behaviour, complete coverage or evidence truth.
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.029s
+
+OK
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.034s
+
+OK
+........................
+----------------------------------------------------------------------
+Ran 24 tests in 0.551s
+
+OK
+
+placement
+# tests 8
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+
+chrysalis
+# tests 406
+# pass 406
+# fail 0
+# cancelled 0
+# skipped 0
+
+sqlite
+# tests 147
+# pass 147
+# fail 0
+# cancelled 0
+# skipped 0
