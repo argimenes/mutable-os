@@ -171,7 +171,16 @@ try {
   await file(filename).click();
   await flow().waitFor();
   await launch('LER');
-  await count('Florence',2);
+  try {
+    await count('Florence',2);
+  } catch (error) {
+    console.error(JSON.stringify({ stage: 'initial Research Cabinet membership',
+      rows: await ler().locator('.mention-group').count(),
+      status: await ler().getByRole('status').allTextContents(),
+      operations: page.requests.slice(-24).map(request => request.op),
+      pageErrors: page.errors }));
+    throw error;
+  }
   assert.equal(page.requests.some(request => request.op === 'knowledge-historical-references'),false);
   assert.deepEqual(await fs.readFile(originalFile),original);
   evidence.research = {original:relative,mentions:2,ordinaryHistoricalFileRequests:0,preservedBytes:original.length};
