@@ -204,6 +204,34 @@
     <witness template="ReplaceDuringPendingWork" scenario="scenario:VerticalAttribution.RetireBeforeCommit" extent="Profile switch and same-Actor reselection; preserve independent writer admission"/>
     <refinement>A new participation interval cannot perform a retired original mutation. Recovering an already established receipt is a separate eligible operation, not a resurrection of the original interval. A durable Actor may appear in more than one Profile.</refinement>
   </specialisation>
+  <specialisation id="AgentTaskEligibility" pattern="ConjunctiveEligibility" status="proposed" phases="admission invocation delivery">
+    <bind role="Subject" concept="concept:AgentTaskInvocation"/>
+    <bind role="GoverningCondition" concept="concept:AgentExecutionLifetime" aspect="exact task scope"/>
+    <bind role="GoverningCondition" concept="concept:ApplicationGrant" aspect="applicable invoking Application and explicit agent grant"/>
+    <bind role="GoverningCondition" concept="concept:ContinuousCabinetActivation" aspect="applicable Knowledge activation"/>
+    <bind role="ExecutingAuthority" concept="concept:AgentsGateway" aspect="task admission; Knowledge and Document authorities retain their own policy"/>
+    <realises obligation="PhaseEligibility" assertion="assertion:AgentCapabilityConfinement"/>
+    <realises obligation="RetiredEligibility" assertion="assertion:AgentTaskLifetimeIndependence"/>
+    <witness template="RetireOneCondition" scenario="scenario:Agent.CancelBeforeDelivery" extent="task delivery; independently qualify each applicable grant and source condition"/>
+    <refinement>Proposal delivery is not canonical commitment; subsequent approval has a separate authority and lifetime.</refinement>
+  </specialisation>
+  <specialisation id="AgentTaskIndependentConsumers" pattern="IndependentConsumerLifetime" status="proposed">
+    <bind role="Provider" concept="concept:AgentsGateway" aspect="resident task broker"/>
+    <bind role="Consumer" concept="concept:Application" aspect="one independently eligible requesting participant"/>
+    <bind role="Acquisition" concept="concept:AgentTaskInvocation" aspect="one scoped execution"/>
+    <realises obligation="RetirementIsolation" assertion="assertion:AgentTaskLifetimeIndependence"/>
+    <realises obligation="LateDeliveryExclusion" assertion="assertion:AgentExecutionAndReviewSeparation"/>
+    <witness template="RetireOneOfTwo" scenario="scenario:Agent.ExecutionVersusReviewLifetime" extent="independent invocations and task-to-review boundary; not a shared physical provider request"/>
+    <refinement>Independent tasks need not share physical work. Final task completion does not retire the resident Gateway.</refinement>
+  </specialisation>
+  <specialisation id="AgentTaskGeneration" pattern="GenerationScopedAuthority" status="proposed">
+    <bind role="StableIdentity" concept="concept:AgentProvider" aspect="registered provider identity"/>
+    <bind role="Generation" concept="concept:AgentExecutionLifetime" aspect="exact admitted execution, not provider registration"/>
+    <bind role="Acquisition" concept="concept:AgentTaskInvocation"/>
+    <realises obligation="ExactGenerationAdmission" assertion="assertion:AgentCapabilityConfinement"/>
+    <realises obligation="NoGenerationResurrection" assertion="assertion:AgentTaskLifetimeIndependence"/>
+    <witness template="ReplaceDuringPendingWork" scenario="scenario:Agent.CancelBeforeDelivery" extent="candidate; add explicit same-provider superseding execution control"/>
+  </specialisation>
   <composition id="RequiredServiceRetirementAcrossCommit" status="architect-proposed">
     <include specialisation="ServiceConjunctiveEligibility" alias="eligibility"/>
     <include specialisation="ServiceIndependentConsumers" alias="independence"/>
@@ -337,6 +365,34 @@
     <witness scenario="scenario:VerticalAttribution.RecoverAcrossParticipation" extent="actual receipt, original attribution, audit and subsequent observation"/>
     <witness scenario="scenario:VerticalAttribution.SubstitutedIntent" extent="exact intent equivalence and foreign authority isolation"/>
     <witness scenario="scenario:VerticalAttribution.RelationalRealisation" extent="actual SQL schema, statements, rollback, and bounded access-path evidence"/>
+  </composition>
+
+  <composition id="AgentTaskToIndependentReview" status="architect-proposed">
+    <include specialisation="AgentTaskEligibility" alias="eligibility"/>
+    <include specialisation="AgentTaskIndependentConsumers" alias="independence"/>
+    <include specialisation="AgentTaskGeneration" alias="generation"/>
+    <requires concept="concept:AgentAnnotationProposal"/>
+    <requires concept="concept:CommittedOutcomeIntegrity"/>
+    <requires assertion="assertion:AgentProposalFaithfulAdmission"/>
+    <join left="eligibility.Subject" right="independence.Acquisition" relation="same selected acquisition"/>
+    <join left="eligibility.Subject" right="generation.Acquisition" relation="same selected acquisition"/>
+    <applicability>A task has a separately revocable execution and may deliver detached evidence for a separately governed review. An independently admitted human approval may subsequently commit an authored effect.</applicability>
+    <derived-obligation id="ExactTaskDelivery" derivation="architect-authored composition rule">
+      <from specialisation="AgentTaskEligibility" obligation="PhaseEligibility"/>
+      <from specialisation="AgentTaskGeneration" obligation="NoGenerationResurrection"/>
+      <from specialisation="AgentTaskIndependentConsumers" obligation="RetirementIsolation"/>
+      <ensures>Retired or superseded executions cannot supply ordinary proposal delivery or invalidate an independently eligible peer. Task choice numbers and evidence belong to their exact execution.</ensures>
+    </derived-obligation>
+    <derived-obligation id="DetachedReviewNotAuthority" derivation="architect-authored composition rule">
+      <from specialisation="AgentTaskEligibility" obligation="RetiredEligibility"/>
+      <from concept="concept:AgentAnnotationProposal"/>
+      <from concept="concept:CommittedOutcomeIntegrity"/>
+      <ensures>Successful delivery can establish separately scoped reviewable evidence, never continuing execution authority or canonical authorship. Approval uses the independently governed AgentProposalFaithfulAdmission contract. An established authored outcome is not reversed by task or presentation retirement.</ensures>
+      <preserves aspect="independently established review evidence and authoritative outcomes" condition="Their own governing authority and disposition policies remain applicable."/>
+    </derived-obligation>
+    <realises assertion="assertion:AgentExecutionAndReviewSeparation"/>
+    <witness scenario="scenario:Agent.ExecutionVersusReviewLifetime" extent="actual task delivery and review lifetime distinctions"/>
+    <witness scenario="scenario:Agent.RegisteredSchemaAndApproval" extent="independent approval; no inherited authority"/>
   </composition>
 
   <experiment id="ArchitecturalGenericsUtility">

@@ -71,3 +71,34 @@ test('agent execution only reads eligible choices and rejects late or ungranted 
   assert.throws(() => agent.run(request), { name: 'AbortError' });
   await host.shutdown();
 });
+
+test('Agent.RegisteredSchemaAndApproval accepts an independent native-style proposal without Graph', async t => {
+  const host = createApplicationHost();
+  t.after(() => host.shutdown());
+  const id = 'witness/italic@1';
+  let context;
+  let graphBorrows = 0;
+  host.register(createAgentsGateway([{
+    id: 'witness',
+    name: 'Deterministic local witness',
+    schema: id,
+    async execute({ text }) { return { value: text === 'Latin', explanation: 'Selected scholarly emphasis' }; },
+  }], () => { graphBorrows++; throw Error('Graph unavailable'); }, [{
+    id,
+    decode(result) {
+      if (result.value !== true) throw Error('Unrecognised style result');
+      return { value: true };
+    },
+  }]));
+  host.register({ key: 'reviewer', title: 'Reviewer', start(ctx) { context = ctx; return {}; } });
+  await host.startServices();
+  await host.launch('reviewer');
+  const agent = context.service(agentExecution);
+  const passage = { text: 'Latin', existingEntityReferences: 0 };
+  const proposal = await agent.run({ provider: 'witness', passage, signal: new AbortController().signal });
+  assert.equal(proposal.schema, id);
+  assert.equal(proposal.value, true);
+  assert.equal(graphBorrows, 0);
+  await assert.rejects(agent.run({ provider: 'witness', passage: { ...passage, text: 'other' },
+    signal: new AbortController().signal }), /Unrecognised style result/);
+});
