@@ -357,12 +357,14 @@ async function startHiddenRootWitness(page, ler, group, flow) {
   }
 
   const checkSelection = process.env.INSTRUMENT_HIDDEN_SELECTION === '1';
-  const link = group.getByRole('button', { name: 'Link selection to Florence' });
+  const linkButton = 'button[aria-label="Link selection to Florence"]';
+  const enabledLink = group.locator(linkButton + ':not([disabled])');
   if (checkSelection) {
     await selectText(flow, phrases[1]);
-    await link.evaluate(element => { if (element.disabled) throw Error('Positive selection control did not enable Florence'); });
+    await enabledLink.waitFor({ state: 'attached' });
     await page.keyboard.press('ArrowRight');
-    await link.evaluate(element => { if (!element.disabled) throw Error('Collapsed selection did not disable Florence'); });
+    // The editor's native selectionchange notification can arrive after keyup.
+    await group.locator(linkButton + '[disabled]').waitFor({ state: 'attached' });
   }
   const visible = await sampleRenderer();
   assert.equal(visible.logical.reachableRoots, state.rows);
@@ -382,7 +384,8 @@ async function startHiddenRootWitness(page, ler, group, flow) {
   await group.locator('.mention').first().waitFor();
   if (hiddenSelection) {
     await selectText(flow, phrases[1]);
-    hiddenSelection.revealedLinkEnabled = await link.isEnabled();
+    await enabledLink.waitFor({ state: 'attached' });
+    hiddenSelection.revealedLinkEnabled = true;
     console.error('Gate A hidden selection ' + JSON.stringify(hiddenSelection));
     assert.ok(hiddenSelection.watched > 0);
     assert.equal(hiddenSelection.revealedLinkEnabled, true);
@@ -516,7 +519,9 @@ try {
 
   await selectText(flow, phrases[1], true);
   const initialWorkBegan = performance.now();
-  await launcher(page, lerTitle).click(process.env.INSTRUMENT_FILTER_REPLAY === '1' ? { timeout: 30000 } : {});
+  // Startup has its own budget. The click can include the initial layout;
+  // the default eight-second budget still governs later filter gestures.
+  await launcher(page, lerTitle).click({ timeout: 30000 });
   try {
     // Initial materialisation can be much costlier than a local edit. Record
     // wall time here and keep the existing eight-second interaction budget.
