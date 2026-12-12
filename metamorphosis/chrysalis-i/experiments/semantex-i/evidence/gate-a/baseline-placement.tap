@@ -1,0 +1,64 @@
+(node:26055) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:26059) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: fixed local operations retain nodes and exact order at 64, 512 and 1,024 peers
+ok 1 - fixed local operations retain nodes and exact order at 64, 512 and 1,024 peers
+  ---
+  duration_ms: 514.588167
+  ...
+# Subtest: retirement during a row mount releases both the installed roots and the unfinished root
+ok 2 - retirement during a row mount releases both the installed roots and the unfinished root
+  ---
+  duration_ms: 12.213
+  ...
+# Subtest: presenter disposal failure still releases every other mounted row
+ok 3 - presenter disposal failure still releases every other mounted row
+  ---
+  duration_ms: 13.25325
+  ...
+# Subtest: a refused collection gap changes nothing, and admission resumes at a contiguous delta or a newer snapshot
+ok 4 - a refused collection gap changes nothing, and admission resumes at a contiguous delta or a newer snapshot
+  ---
+  duration_ms: 9.327583
+  ...
+# Subtest: snapshot preparation cannot publish a nested delta or reinstall a retired collection
+not ok 5 - snapshot preparation cannot publish a nested delta or reinstall a retired collection
+  ---
+  duration_ms: 8.587334
+  location: 'metamorphosis/chrysalis-i/experiments/semantex-i/ordered-placement.test.mjs:182:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file://metamorphosis/chrysalis-i/experiments/semantex-i/ordered-placement.test.mjs:202:12)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:934:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:633:18)
+    Test.postRun (node:internal/test_runner/test:1045:19)
+    Test.run (node:internal/test_runner/test:973:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# Subtest: an admitted content failure retires every root and refuses any later delivery
+ok 6 - an admitted content failure retires every root and refuses any later delivery
+  ---
+  duration_ms: 13.582666
+  ...
+# Subtest: mixed multi-key deltas settle final neighbours and dispose only removed roots
+ok 7 - mixed multi-key deltas settle final neighbours and dispose only removed roots
+  ---
+  duration_ms: 45.056709
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 6
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1977.397416

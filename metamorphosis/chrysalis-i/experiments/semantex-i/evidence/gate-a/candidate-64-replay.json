@@ -1,0 +1,460 @@
+{
+  "chrome": "158.0.8127.108",
+  "initialMaterialisationMs": 1618,
+  "linkAfterFocusTransfer": true,
+  "membership": {
+    "qualified": true,
+    "additional": 64,
+    "initialReferenceBatches": [
+      1,
+      100,
+      18
+    ],
+    "controllerWork": {
+      "rowVisits": 0,
+      "orderComparisons": 0,
+      "affectedPlacements": 0,
+      "copiedRowReferences": 0,
+      "directed": {
+        "bulkRows": 0,
+        "localRows": 12,
+        "comparisons": 268,
+        "indexVisits": 259,
+        "indexRotations": 8,
+        "indexAllocations": 12,
+        "mounts": 0,
+        "disposals": 0,
+        "inserts": 0,
+        "moves": 12,
+        "removals": 0
+      },
+      "membershipScopeChange": 0,
+      "knowledgeScopeChange": 0
+    },
+    "buckets": 117,
+    "recreated": 0,
+    "batches": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "identities": [
+      "671ee7e7-ae1b-4a5a-9591-b40203d5108f"
+    ],
+    "rowInsertions": 12,
+    "rowRemovals": 12,
+    "unrelatedRowMoves": 0,
+    "unrelatedContentChanges": 0
+  },
+  "brush": {
+    "refined": "me ",
+    "independentUndoAndRedo": 3,
+    "imeDelegated": true,
+    "repeatedKeySuppressed": true
+  },
+  "typingWithBrush": {
+    "additional": 64,
+    "edits": 12,
+    "fileRequests": 0,
+    "rowChanges": 0,
+    "controllerRowVisits": 0,
+    "controllerComparisons": 0,
+    "directed": {
+      "bulkRows": 0,
+      "localRows": 0,
+      "comparisons": 0,
+      "indexVisits": 0,
+      "indexRotations": 0,
+      "indexAllocations": 0,
+      "mounts": 0,
+      "disposals": 0,
+      "inserts": 0,
+      "moves": 0,
+      "removals": 0
+    },
+    "retainedRows": 118,
+    "totalRows": 118
+  },
+  "changedSelectionRefused": true,
+  "cancelDuringValidationAndOrdinaryEnter": true,
+  "qualifiedCardex": "671ee7e7-ae1b-4a5a-9591-b40203d5108f",
+  "scrySelectedCurrentTerm": true,
+  "savedQualifiedReferences": 6,
+  "nativeFarMoves": {
+    "explicitNameSort": {
+      "bulkRows": 236,
+      "localRows": 0,
+      "comparisons": 3019,
+      "indexVisits": 2524,
+      "indexRotations": 184,
+      "indexAllocations": 118,
+      "mounts": 0,
+      "disposals": 0,
+      "inserts": 0,
+      "moves": 24,
+      "removals": 0
+    },
+    "moves": [
+      {
+        "from": 53,
+        "to": 117,
+        "count": 118,
+        "completeOrder": true,
+        "retained": true,
+        "affectedOnly": true,
+        "unrelatedContent": 0,
+        "adds": 1,
+        "removals": 1,
+        "elapsedThroughTwoFramesMs": 96.90000000596046,
+        "index": {
+          "bulkRows": 0,
+          "localRows": 1,
+          "comparisons": 24,
+          "indexVisits": 24,
+          "indexRotations": 1,
+          "indexAllocations": 1,
+          "mounts": 0,
+          "disposals": 0,
+          "inserts": 0,
+          "moves": 1,
+          "removals": 0
+        },
+        "copied": 0,
+        "qualifiedReads": [
+          "671ee7e7-ae1b-4a5a-9591-b40203d5108f"
+        ],
+        "rendererMetrics": {
+          "before": {
+            "Nodes": 4872,
+            "LayoutCount": 2,
+            "RecalcStyleCount": 6,
+            "LayoutDuration": 0.000184,
+            "RecalcStyleDuration": 0.000852,
+            "JSHeapUsedSize": 28250704
+          },
+          "after": {
+            "Nodes": 4916,
+            "LayoutCount": 5,
+            "RecalcStyleCount": 21,
+            "LayoutDuration": 0.007107,
+            "RecalcStyleDuration": 0.004334,
+            "JSHeapUsedSize": 29526572
+          }
+        }
+      },
+      {
+        "from": 117,
+        "to": 53,
+        "count": 118,
+        "completeOrder": true,
+        "retained": true,
+        "affectedOnly": true,
+        "unrelatedContent": 0,
+        "adds": 1,
+        "removals": 1,
+        "elapsedThroughTwoFramesMs": 117.30000001192093,
+        "index": {
+          "bulkRows": 0,
+          "localRows": 1,
+          "comparisons": 25,
+          "indexVisits": 24,
+          "indexRotations": 2,
+          "indexAllocations": 1,
+          "mounts": 0,
+          "disposals": 0,
+          "inserts": 0,
+          "moves": 1,
+          "removals": 0
+        },
+        "copied": 0,
+        "qualifiedReads": [
+          "671ee7e7-ae1b-4a5a-9591-b40203d5108f"
+        ],
+        "rendererMetrics": {
+          "before": {
+            "Nodes": 4918,
+            "LayoutCount": 6,
+            "RecalcStyleCount": 25,
+            "LayoutDuration": 0.007222,
+            "RecalcStyleDuration": 0.004849,
+            "JSHeapUsedSize": 16968916
+          },
+          "after": {
+            "Nodes": 4962,
+            "LayoutCount": 9,
+            "RecalcStyleCount": 39,
+            "LayoutDuration": 0.014266,
+            "RecalcStyleDuration": 0.007434,
+            "JSHeapUsedSize": 18215652
+          }
+        }
+      }
+    ],
+    "filterCrossing": {
+      "visible": 2,
+      "hidden": 0,
+      "revealed": 2
+    }
+  },
+  "filterReplay": {
+    "population": 118,
+    "samples": [
+      {
+        "repetition": 1,
+        "action": "hide",
+        "expected": 0,
+        "fillMs": 28.402374999999665,
+        "rendererDelta": {
+          "LayoutCount": 3,
+          "RecalcStyleCount": 6,
+          "LayoutDuration": 0.000235,
+          "RecalcStyleDuration": 0.000638,
+          "ScriptDuration": 0.021172,
+          "TaskDuration": 0.029366
+        },
+        "events": 1,
+        "directChanges": 121,
+        "inputThroughTwoFramesMs": 27.5,
+        "visibleRows": 0,
+        "value": "exclude every witnessed label",
+        "connected": true,
+        "disabled": false,
+        "readOnly": false
+      },
+      {
+        "repetition": 1,
+        "action": "reveal",
+        "expected": 118,
+        "fillMs": 718.9187500000007,
+        "rendererDelta": {
+          "LayoutCount": 4,
+          "RecalcStyleCount": 6,
+          "LayoutDuration": 0.704041,
+          "RecalcStyleDuration": 0.002718,
+          "ScriptDuration": 0.003491000000000001,
+          "TaskDuration": 0.7186199999999999
+        },
+        "events": 1,
+        "directChanges": 132,
+        "inputThroughTwoFramesMs": 738.7999999970198,
+        "visibleRows": 118,
+        "value": "",
+        "connected": true,
+        "disabled": false,
+        "readOnly": false
+      },
+      {
+        "repetition": 2,
+        "action": "hide",
+        "expected": 0,
+        "fillMs": 27.315957999999227,
+        "rendererDelta": {
+          "LayoutCount": 3,
+          "RecalcStyleCount": 6,
+          "LayoutDuration": 0.00021399999999993646,
+          "RecalcStyleDuration": 0.0006429999999999999,
+          "ScriptDuration": 0.021048,
+          "TaskDuration": 0.02806900000000001
+        },
+        "events": 1,
+        "directChanges": 121,
+        "inputThroughTwoFramesMs": 28.5,
+        "visibleRows": 0,
+        "value": "exclude every witnessed label",
+        "connected": true,
+        "disabled": false,
+        "readOnly": false
+      },
+      {
+        "repetition": 2,
+        "action": "reveal",
+        "expected": 118,
+        "fillMs": 744.3943330000002,
+        "rendererDelta": {
+          "LayoutCount": 4,
+          "RecalcStyleCount": 6,
+          "LayoutDuration": 0.7042860000000001,
+          "RecalcStyleDuration": 0.002737,
+          "ScriptDuration": 0.0036230000000000012,
+          "TaskDuration": 0.7290729999999999
+        },
+        "events": 1,
+        "directChanges": 132,
+        "inputThroughTwoFramesMs": 739.4000000059605,
+        "visibleRows": 118,
+        "value": "",
+        "connected": true,
+        "disabled": false,
+        "readOnly": false
+      },
+      {
+        "repetition": 3,
+        "action": "hide",
+        "expected": 0,
+        "fillMs": 8.502416999999696,
+        "rendererDelta": {
+          "LayoutCount": 3,
+          "RecalcStyleCount": 5,
+          "LayoutDuration": 0.00024299999999999322,
+          "RecalcStyleDuration": 0.00047900000000000026,
+          "ScriptDuration": 0.002897999999999998,
+          "TaskDuration": 0.009534000000000153
+        },
+        "events": 1,
+        "directChanges": 121,
+        "inputThroughTwoFramesMs": 33.79999999701977,
+        "visibleRows": 0,
+        "value": "exclude every witnessed label",
+        "connected": true,
+        "disabled": false,
+        "readOnly": false
+      },
+      {
+        "repetition": 3,
+        "action": "reveal",
+        "expected": 118,
+        "fillMs": 744.5005419999998,
+        "rendererDelta": {
+          "LayoutCount": 4,
+          "RecalcStyleCount": 6,
+          "LayoutDuration": 0.7063379999999999,
+          "RecalcStyleDuration": 0.0024670000000000004,
+          "ScriptDuration": 0.002917999999999997,
+          "TaskDuration": 0.719714
+        },
+        "events": 1,
+        "directChanges": 132,
+        "inputThroughTwoFramesMs": 740.3000000119209,
+        "visibleRows": 118,
+        "value": "",
+        "connected": true,
+        "disabled": false,
+        "readOnly": false
+      }
+    ],
+    "completed": true
+  },
+  "retiredOccurrence": true,
+  "hiddenPresentation": {
+    "admittedRows": 118,
+    "filteredFileRequests": 0,
+    "visible": {
+      "workingHeapBytes": 11411980,
+      "documents": 2,
+      "nodes": 4053,
+      "jsEventListeners": 894,
+      "logical": {
+        "bulkRows": 2479,
+        "localRows": 426,
+        "comparisons": 23406,
+        "indexVisits": 18092,
+        "indexRotations": 1437,
+        "indexAllocations": 961,
+        "mounts": 172,
+        "disposals": 54,
+        "inserts": 644,
+        "moves": 153,
+        "removals": 526,
+        "membership": 1,
+        "excerpts": 2,
+        "knowledge": 1,
+        "fileCalls": 71,
+        "reachableRoots": 118
+      }
+    },
+    "hidden": {
+      "workingHeapBytes": 11344892,
+      "documents": 2,
+      "nodes": 4020,
+      "jsEventListeners": 887,
+      "logical": {
+        "bulkRows": 2715,
+        "localRows": 426,
+        "comparisons": 24375,
+        "indexVisits": 18711,
+        "indexRotations": 1496,
+        "indexAllocations": 961,
+        "mounts": 172,
+        "disposals": 54,
+        "inserts": 644,
+        "moves": 153,
+        "removals": 644,
+        "membership": 1,
+        "excerpts": 0,
+        "knowledge": 1,
+        "fileCalls": 71,
+        "reachableRoots": 118
+      }
+    },
+    "hiddenSelection": {
+      "watched": 118,
+      "disabledWrites": 0,
+      "enabledWhileHidden": 0,
+      "placement": {
+        "bulkRows": 0,
+        "localRows": 0,
+        "comparisons": 0,
+        "indexVisits": 0,
+        "indexRotations": 0,
+        "indexAllocations": 0,
+        "mounts": 0,
+        "disposals": 0,
+        "inserts": 0,
+        "moves": 0,
+        "removals": 0
+      },
+      "revealedLinkEnabled": true
+    },
+    "revealed": {
+      "workingHeapBytes": 11421712,
+      "documents": 2,
+      "nodes": 4053,
+      "jsEventListeners": 894,
+      "logical": {
+        "bulkRows": 2951,
+        "localRows": 426,
+        "comparisons": 26484,
+        "indexVisits": 20265,
+        "indexRotations": 1621,
+        "indexAllocations": 1079,
+        "mounts": 172,
+        "disposals": 54,
+        "inserts": 762,
+        "moves": 153,
+        "removals": 644,
+        "membership": 1,
+        "excerpts": 2,
+        "knowledge": 1,
+        "fileCalls": 71,
+        "reachableRoots": 118
+      }
+    },
+    "retired": {
+      "workingHeapBytes": 13413480,
+      "documents": 2,
+      "nodes": 7628,
+      "jsEventListeners": 8161,
+      "logical": {
+        "bulkRows": 2951,
+        "localRows": 426,
+        "comparisons": 26484,
+        "indexVisits": 20265,
+        "indexRotations": 1621,
+        "indexAllocations": 1079,
+        "mounts": 172,
+        "disposals": 172,
+        "inserts": 762,
+        "moves": 153,
+        "removals": 762,
+        "membership": 0,
+        "excerpts": 0,
+        "knowledge": 0,
+        "fileCalls": 77,
+        "reachableRoots": 0
+      }
+    }
+  },
+  "coldMaterialisationMs": 1622,
+  "coldReopen": true
+}
