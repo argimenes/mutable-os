@@ -19,6 +19,7 @@ import {
 } from './edition-ports.mts';
 import { createMentionProjection, entityTypes } from './edition-mentions.mjs';
 import { entityReferenceFromKey, entityReferenceKey, isCabinetKnowledgeTarget } from '../media/knowledge-reference.mjs';
+import { types as foundationTypes } from './foundation.ts';
 import { editionProperties } from '../media/vocabulary.mjs';
 
 export interface EditionSource {
@@ -228,7 +229,17 @@ function passageSource(source: EditionSource): PassageSource {
         if (lease.closed || lease.revision !== rev)
           throw Error('Source changed. Select the passage again.');
       }
+      const selectedText = surface.editor.readRange(start, end);
       return {
+        sourceEvidence: start < end ? Object.freeze({
+          document: lease.owner, revision: rev,
+          extent: Object.freeze({ block: surface.editor.target.id, start, end }), quote: selectedText,
+        }) : undefined,
+        applyItalicEmphasis: source.authoring && start < end ? () => {
+          checkCapture();
+          /* <site id="edition.author-italic-proposal" contributes="assertion:AgentSchemaAdmissionIntegrity assertion:AgentProposalFaithfulAdmission"/> */
+          surface.editor.dispatch({ kind: 'annotate', type: foundationTypes.italic, start, end }, rev);
+        } : undefined,
         current(requireFocus = false) {
           if (scope.aborted || lease.closed || lease.revision !== rev ||
               source.selected() !== surface || surface.composing() ||
@@ -236,7 +247,7 @@ function passageSource(source: EditionSource): PassageSource {
           const now = surface.selection();
           return now?.anchor === directed.anchor && now?.head === directed.head;
         },
-        initial: surface.editor.readRange(start, end),
+        initial: selectedText,
         entityReferences() {
           checkCapture();
           const hits = lease.semantics.query(surface.editor.target.id, { kind: 'intersect', start, end });

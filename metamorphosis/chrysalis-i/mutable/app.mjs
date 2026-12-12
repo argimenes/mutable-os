@@ -21,6 +21,7 @@ import { cabinetDefinition } from './providers/cabinet.mjs';
 import { migrateBundledArrangement } from './providers/ib-migration.mjs';
 import { createAgentsGateway, requireAgentExecution } from './agents-gateway.mts';
 import { literalHistoricalProvider, researchAgentDefinition } from './providers/research-agent.mts';
+import { entityReferenceProposalSchema, italicProposalSchema, scholarlyEmphasisProvider } from './providers/agent-proposal-schemas.mts';
 import { report } from './ui.mjs';
 /** Borrow a required role only for the requesting Application and its optional source. */
 function requireKnowledge(context, role, source) {
@@ -47,7 +48,12 @@ async function startBundledDesktop() {
     definitions: (shell) => {
       return [
         documents,
-        createAgentsGateway([literalHistoricalProvider], (context, signal) => requireKnowledge(context, graphRead, signal)),
+        createAgentsGateway(
+          [literalHistoricalProvider, scholarlyEmphasisProvider],
+          (context, signal) => requireKnowledge(context, graphRead, signal),
+          [entityReferenceProposalSchema, italicProposalSchema],
+          grant => shell.host.authenticate(grant)?.definition === 'mutable/research-agent@1',
+        ),
         createIdentificationGateway(transport, themes, palette,
           grant => shell.host.authenticate(grant)?.definition === graphGatewayKey),
         createGraphGateway(transport, () => resources.knowledgeActivation, context => {

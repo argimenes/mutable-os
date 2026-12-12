@@ -6,18 +6,20 @@
  * [Passage](../../../ontology/glossary.md#term-text-gap) — half-open selection in one Block's scalar coordinates.
  */
 import type { ApplicationContext, ApplicationDefinition } from '@metamorphosis/chrysalis-i1/desktop';
-import { editionPorts } from '@metamorphosis/chrysalis-i1/edition';
+import { editionPorts, type PassageCapture } from '@metamorphosis/chrysalis-i1/edition';
 import { action, el } from '../ui.mjs';
-import type { AgentExecution, AgentProvider } from '../agents-gateway.mts';
+import type { AgentExecution, AgentProposal, AgentProvider } from '../agents-gateway.mts';
 import { instrumentPanel } from './instruments.mts';
 import type { KnowledgeReader } from '../knowledge-contracts.mts';
 import { resolveAuthoringEntity } from '../semantic-authoring.mjs';
+import { entityReferenceProposalSchema, italicProposalSchema, scholarlyEmphasisProvider } from './agent-proposal-schemas.mts';
 
 /** Offer an exact canonical label match for an unannotated selected passage.
  * It uses the local reader only and makes no claim of autonomous research. */
 export const literalHistoricalProvider: AgentProvider = {
   id: 'mutable/historical-exact-label@1',
   name: 'Historical reference assistant',
+  schema: entityReferenceProposalSchema.id,
   async execute({ text, existingEntityReferences, searchEntities }) {
     if (existingEntityReferences || text.length > 120) return;
     const matches = (await searchEntities(text)).filter(row => row.name.toLowerCase() === text.toLowerCase());
@@ -36,8 +38,41 @@ interface ReviewerParticipation {
   signal: AbortSignal;
 }
 
-/** Review one currently selected passage. Launching and closing this ordinary
- * Application establish and withdraw the user's research interaction. */
+interface ReviewEffect {
+  /** Local provider that produces the corresponding result contract. */ provider: AgentProvider;
+  /** Registered Gateway result identity. */ schema: string;
+  /** Explicit action presented for current human approval. */ button: string;
+  /** What an installed result means in the current Document. */ installed: string;
+  /** Describe the detached result before any authority is acquired. */ describe(proposal: AgentProposal): string;
+  /** Return one synchronous effect after independently checking any domain inputs. */
+  prepare(proposal: AgentProposal, capture: PassageCapture, read: () => KnowledgeReader, signal: AbortSignal): Promise<() => void>;
+}
+
+const reviewEffects: readonly ReviewEffect[] = [
+  {
+    provider: literalHistoricalProvider, schema: entityReferenceProposalSchema.id,
+    button: 'Accept reference', installed: 'Reference added.',
+    describe: proposal => proposal.record?.name ?? '',
+    async prepare(proposal, capture, read, signal) {
+      if (!proposal.record || !capture.link || !capture.selection) throw Error('Entity reference not available for this capture.');
+      const confirmed = await resolveAuthoringEntity(read(), proposal.record, signal);
+      const { link, selection } = capture;
+      return () => link(confirmed, [selection]);
+    },
+  },
+  {
+    provider: scholarlyEmphasisProvider, schema: italicProposalSchema.id,
+    button: 'Apply italic emphasis', installed: 'Italic emphasis added.',
+    describe: () => 'italic emphasis',
+    async prepare(proposal, capture) {
+      if (proposal.value !== true || !capture.applyItalicEmphasis) throw Error('Italic authoring unavailable for this capture.');
+      return capture.applyItalicEmphasis;
+    },
+  },
+];
+
+/** Keep one detached proposal in the mounted review. Its task scope can end
+ * first. The approving Actor and exact authoring capture are checked anew. */
 export function researchAgentDefinition(
   executionFrom: (context: ApplicationContext) => AgentExecution,
   knowledgeFrom: (context: ApplicationContext) => KnowledgeReader,
@@ -53,80 +88,99 @@ export function researchAgentDefinition(
     start(context) {
       const source = editionPorts.passages.read(context);
       if (!source) throw Error('Select text in an Ink Document first');
-      const review = new AbortController();
-      const run = executionFrom(context);
-      const knowledge = knowledgeFrom(context);
-      const lifetime = AbortSignal.any([context.sourceSignal, review.signal, run.lifetime,
-        ...(knowledge.lifetime ? [knowledge.lifetime] : [])]);
-      const capture = source.capture(lifetime);
-      const selection = capture.selection;
-      const body = instrumentPanel(context, 375, 110);
-      const status = el('p', '', 'Investigating the selected passage…');
+      const execution = executionFrom(context);
+      const owner = AbortSignal.any([context.signal, context.sourceSignal]);
+      const mount = instrumentPanel(context, 375, 110);
+      const picker = el('select');
+      picker.setAttribute('aria-label', 'Research provider');
+      for (const effect of reviewEffects) picker.add(new Option(effect.provider.name, effect.provider.id));
+      const status = el('p');
       status.setAttribute('role', 'status');
-      body.append(status);
-      const closeReview = () => { review.abort(); return context.close(); };
-      const reject = action('Reject suggestion', closeReview);
-      const cancel = action('Cancel investigation', closeReview);
-      body.append(cancel);
-      if (!selection || !capture.link || !capture.entityReferences) {
-        status.textContent = 'Select a passage in an editable Ink Document and reopen Research Agent.';
-        return {};
-      }
-      const existingEntityReferences = capture.entityReferences();
-      void run.run({
-        provider: literalHistoricalProvider.id,
-        passage: { text: capture.initial, existingEntityReferences },
-        signal: lifetime,
-      }).then(proposal => {
-        if (lifetime.aborted) return;
-        if (!capture.current?.()) {
-          status.textContent = 'The passage changed. Select it and start a new investigation.';
-          return;
-        }
-        if (!proposal) {
-          status.textContent = 'No suggestion for this passage.';
-          return;
-        }
+      const details = el('div');
+      mount.append(picker, status, details);
+      let currentReview: AbortController | undefined;
 
-        status.textContent = proposal.origin.name + ' suggests ' + proposal.record.name + '.';
-        /* <site id="agents.preview-detached-proposal" represents="concept:AgentProposalAvailable" contributes="assertion:AgentProposalCanonicalIndependence"/> */
-        const clearPreview = capture.preview([selection]);
-        const accept = action('Accept reference', async () => {
-          // The click helper queues operations. A second queued click may have
-          // entered before the first disabled the control.
-          if (accept.disabled) return;
-          accept.disabled = true;
-          let participant: ReviewerParticipation | undefined;
-          try {
-            if (!capture.current?.()) throw Error('The passage changed. Select it and start a new investigation.');
-            participant = currentReviewer(context);
-            const approval = participant ? AbortSignal.any([lifetime, participant.signal]) : lifetime;
-            const confirmed = await resolveAuthoringEntity(knowledge, proposal.record, approval);
-            approval.throwIfAborted();
-            if (!capture.current?.()) throw Error('The passage changed. Select it and start a new investigation.');
-            /* <site id="agents.accept-captured-entity-proposal" contributes="assertion:AgentProposalFaithfulAdmission assertion:FaithfulReferenceAuthorship"/> */
-            capture.link!(confirmed, [selection]);
-            clearPreview();
-            accept.remove();
-            reject.remove();
-            status.textContent = 'Reference added. Approved by ' + (participant?.name ?? 'the local reviewer') + '. Save the Document to persist it.';
-          } catch (error) {
-            if (!lifetime.aborted) {
-              status.textContent = participant?.signal.aborted
-                ? 'Participation changed. Start a new review.'
-                : error instanceof Error ? error.message : String(error);
+      /** Replace the independent review and its pending task only on an explicit
+       * provider choice, or on the initial instrument launch. */
+      async function requestReview(effect: ReviewEffect) {
+        currentReview?.abort();
+        const review = new AbortController();
+        currentReview = review;
+        const lifetime = AbortSignal.any([owner, review.signal]);
+        details.replaceChildren();
+        const capture = source!.capture(lifetime);
+        const selection = capture.selection;
+        const evidence = capture.sourceEvidence;
+        const openedUnder = currentReviewer(context);
+        if (!selection || !evidence || !capture.entityReferences) {
+          status.textContent = 'Select a passage in an editable Ink Document and reopen Research Agent.';
+          return;
+        }
+        const cancel = action('Cancel investigation', () => context.close());
+        details.append(cancel);
+        status.textContent = 'Investigating the selected passage…';
+        try {
+          const proposal = await execution.run({
+            provider: effect.provider.id, schema: effect.schema, source: evidence,
+            passage: { text: evidence.quote, existingEntityReferences: capture.entityReferences() },
+            signal: lifetime,
+          });
+          if (lifetime.aborted) return;
+          if (!capture.current?.()) throw Error('The passage changed. Select it and start a new investigation.');
+          if (!proposal) { status.textContent = 'No suggestion for this passage.'; return; }
+          if (proposal.origin.id !== effect.provider.id || proposal.schema !== effect.schema ||
+              JSON.stringify(proposal.source) !== JSON.stringify(evidence)) throw Error('The proposal does not match the captured intent.');
+          status.textContent = proposal.origin.name + ' suggests ' + effect.describe(proposal) + '.';
+          /* <site id="agents.preview-detached-proposal" represents="concept:AgentProposalAvailable" contributes="assertion:AgentProposalCanonicalIndependence assertion:AgentExecutionAndReviewSeparation"/> */
+          const clearPreview = capture.preview([selection]);
+          // This review has one effect. Its button is disabled synchronously
+          // before approval I/O, so a repeated gesture never enters the writer.
+          const reject = action('Reject suggestion', () => context.close());
+          const accept = action(effect.button, async () => {
+            if (accept.disabled || lifetime.aborted) return;
+            accept.disabled = true;
+            picker.disabled = true;
+            const participant = currentReviewer(context);
+            try {
+              const approval = AbortSignal.any([lifetime,
+                ...(participant ? [participant.signal] : []),
+                ...(openedUnder ? [openedUnder.signal] : []),
+              ]);
+              if (openedUnder?.signal.aborted || participant?.signal.aborted)
+                throw Error('Participation changed. Start a new review.');
+              approval.throwIfAborted();
+              if (!capture.current?.()) throw Error('The passage changed. Select it and start a new investigation.');
+              const install = await effect.prepare(proposal, capture, () => knowledgeFrom(context), approval);
+              if (openedUnder?.signal.aborted || participant?.signal.aborted)
+                throw Error('Participation changed. Start a new review.');
+              approval.throwIfAborted();
+              if (!capture.current?.()) throw Error('The passage changed. Select it and start a new investigation.');
+              /* <site id="agents.accept-captured-entity-proposal" contributes="assertion:AgentProposalFaithfulAdmission assertion:FaithfulReferenceAuthorship assertion:AgentExecutionAndReviewSeparation"/> */
+              install();
+              if (!lifetime.aborted)
+                status.textContent = effect.installed + ' Approved by ' + (participant?.name ?? 'the local reviewer') + '. Save the Document to persist it.';
+            } catch (error) {
+              if (!lifetime.aborted) status.textContent = error instanceof Error ? error.message : String(error);
+            } finally {
               clearPreview();
               accept.remove();
+              reject.remove();
+              picker.disabled = false;
             }
-          }
+          });
+          details.replaceChildren(el('p', '', proposal.explanation), accept, reject);
+        } catch (error) {
+          if (!lifetime.aborted) status.textContent = error instanceof Error ? error.message : String(error);
+        } finally { cancel.remove(); }
+      }
+      picker.onchange = () => {
+        const effect = reviewEffects.find(entry => entry.provider.id === picker.value);
+        if (effect) void requestReview(effect).catch(error => {
+          if (!owner.aborted) status.textContent = error.message;
         });
-        body.append(el('p', '', proposal.explanation), accept, reject);
-      }).catch(error => {
-        if (!lifetime.aborted) status.textContent = error instanceof Error ? error.message : String(error);
-      }).finally(() => {
-        if (!lifetime.aborted) cancel.remove();
-      });
-      return { dispose: () => review.abort() };
+      };
+      void requestReview(reviewEffects[0]).catch(error => { if (!owner.aborted) status.textContent = error.message; });
+      return { dispose: () => currentReview?.abort() };
     },
   };
 }

@@ -383,6 +383,37 @@ try {
   evidence.agent = { origin:'local exact-label provider', approver:'Human Reviewer',
     rejectedWithoutDirtyingOrUndoEntry:true,
     staleRefused:true, undoRedo:true, persistedOnlyAfterSave:true, acceptedOnce:true, reopened:true };
+
+  await selectText('Florence witness');
+  await launch('Research Agent');
+  const styleReview = panel('Research Agent');
+  await styleReview.getByLabel('Research provider').selectOption({ label: 'Scholarly emphasis assistant' });
+  const applyItalic = styleReview.getByRole('button', { name: 'Apply italic emphasis' });
+  await applyItalic.waitFor();
+  assert.equal(await dirty().count(), 0);
+  const styledStart = page.requests.length;
+  await applyItalic.evaluate(button => { button.click(); button.click(); });
+  await styleReview.getByText(/Italic emphasis added/).waitFor();
+  await dirty().waitFor();
+  await flow().focus();
+  await page.keyboard.press('Control+z');
+  await dirty().waitFor({ state: 'detached' });
+  await page.keyboard.press('Control+Shift+z');
+  await dirty().waitFor();
+  const styled = await saveDraft(agentFile);
+  const italics = record => record.standoff.filter(row => row.type === 'core/italic@1');
+  const originallyStyled = new Set(italics(withProposal).map(row => row.id));
+  const newStyles = italics(styled).filter(row => !originallyStyled.has(row.id));
+  assert.equal(newStyles.length, 1);
+  const styleSegment = newStyles[0].segments[0];
+  const styledBlock = styled.blocks.find(block => block.id === styleSegment.block);
+  assert.equal(Array.from(styledBlock.data.text).slice(styleSegment.anchor.start, styleSegment.anchor.end).join(''), 'Florence witness');
+  assert.equal(page.requests.slice(styledStart).filter(request => request.op.startsWith('knowledge-')).length, 0);
+  await panel('Flint').getByRole('button',{name:'Close tab',exact:true}).click();
+  await file('Agent witness.ink').click();
+  await flow().waitFor();
+  assert.deepEqual(JSON.parse(await fs.readFile(agentFile,'utf8')), styled);
+  evidence.agent.italic = { actualRegisteredAnnotation: true, acceptedOnce: true, undoRedo: true, reopened: true, knowledgeRequests: 0 };
   await stop();
 
   assert.deepEqual(await fs.readFile(originalFile),original);

@@ -111,6 +111,15 @@ export interface PassageCapture {
   /** Whether the original directed selection and owner revision are still current.
    * Requiring focus is appropriate for a confirmation made in the text itself. */
   current?(requireFocus?: boolean): boolean;
+  /** Exact native source evidence for detached proposals, if the publisher exposes it. */
+  sourceEvidence?: {
+    /** Persisted Document owner. */ document: string;
+    /** Captured owner revision. */ revision: number;
+    /** Block-local half-open scalar interval. */ extent: Passage;
+    /** Text at that captured extent. */ quote: string;
+  };
+  /** Existing local italic annotation operation on this exact writable capture. */
+  applyItalicEmphasis?(): void;
   /** Text of the source selection at invocation. */
   initial: string;
   /** Count distinct authored Entity-reference Properties intersecting the captured selection. */
