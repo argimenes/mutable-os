@@ -114,7 +114,8 @@
     "Semantex.LocalCollectionPlacement",
     "Semantex.PrimitiveReuseAndRetirement",
     "Semantex.ReaderRetiresAfterDelivery",
-    "Semantex.StaticBindingsAndTrace"
+    "Semantex.StaticBindingsAndTrace",
+    "Triangulation.ForeignKeyCounterexample"
   ],
   "sites": [
     {
