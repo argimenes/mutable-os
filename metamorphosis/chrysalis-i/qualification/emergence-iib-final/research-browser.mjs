@@ -112,7 +112,7 @@ const count = (name,n) => group(name).getByRole('button',{name:name+' · '+n,exa
 /** Select visible text through native DOM UTF-16 boundaries, including spans
  * split by existing standoff renderers. The ensuing gesture uses real Flint. */
 async function selectText(text, last = false) {
-  await flow().evaluate((element, { term, last }) => {
+  const selected = await flow().evaluate(async (element, { term, last }) => {
     element.focus();
     const offset = last ? element.textContent.lastIndexOf(term) : element.textContent.indexOf(term);
     if (offset < 0) throw Error('Cannot select ' + term);
@@ -127,7 +127,11 @@ async function selectText(text, last = false) {
       throw Error('Selection outside the passage');
     }
     getSelection().setBaseAndExtent(...at(offset), ...at(offset + term.length));
+    // Let Flint's native selection notification settle before the next gesture.
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    return getSelection().toString();
   }, { term: text, last });
+  assert.equal(selected, text, 'Flint should retain the intended passage before Research opens');
 }
 
 async function saveDraft(location) {
@@ -214,6 +218,10 @@ try {
   } else {
     await exerciseResearchAuthoring(original, originalFile);
   }
+} catch (error) {
+  diagnostic('Research journey failed before cleanup');
+  console.error(error.stack ?? error);
+  throw error;
 } finally {
   try {
     await stop();
@@ -485,6 +493,7 @@ async function exerciseResearchAuthoring(original, originalFile) {
     await launch('Research Agent');
     await holdResearchResponse('knowledge-search', async held => {
       await investigate();
+      diagnostic('waiting for native response before explicit task cancellation');
       await held.reached();
       await agent.getByRole('button', { name: 'Cancel investigation' }).click();
       await agent.waitFor({ state: 'detached' });
@@ -588,6 +597,7 @@ async function exerciseResearchAuthoring(original, originalFile) {
     await proposeFlorence();
     await holdResearchResponse('knowledge-references', async held => {
       await agent.getByRole('button', { name: 'Accept reference' }).click();
+      diagnostic('waiting for native response before occurrence retirement');
       await held.reached();
       await agent.getByRole('button', { name: 'Close Research Agent' }).press('Enter');
       await agent.waitFor({ state: 'detached' });
