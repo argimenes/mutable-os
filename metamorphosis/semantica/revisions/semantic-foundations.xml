@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Architectural Mandate: ../../ontology/glossary.md#principle-architectural-mandate.
+     Scenario: ../../ontology/glossary.md#term-architectural-scenario.
+     Reconciled with the current registers. Original specimen: ../proposals/semantic-foundations.experimental.xml.
+     The assertions govern domain interpretation and design. They supply no runtime construction authority or qualification. -->
+<revision id="SemanticFoundations" language="Semantica" version="0.3.1-experimental" baseline="7b3368c45cc28928ad056702c45d5fabab872432">
+  <assertion id="HumanArchitecturalMandate" concerns="concept:ArchitecturalMandate concept:EarnedGenerality concept:TemporalOpportunity concept:ContingentDebt" bearer="concept:ChangeAuthor concept:ArchitecturalReviewer" modality="requirement">
+    <scope>Substantial inferred machinery and new cross-cutting obligations, especially authorisation, traceability, verification, provenance, synchronisation and replay.</scope>
+    <when>An AI contributor proposes an extensive engineering investment beyond established requirements.</when>
+    <ensures>Explain concrete necessity, assumptions, alternatives, proportionality, cost, risk of deferral and alignment with the project vision; obtain explicit human architect disposition before undertaking or mandating the work.</ensures>
+    <ensures>Distinguish new proposals from present defects and established obligations. Raise present security, correctness and integrity risks; preserve existing obligations, ordinary engineering judgement, and the separate explicit authorisation requirement for Provisional Realisation.</ensures>
+  </assertion>
+  <assertion id="DocumentContainerRepresentationalIndependence" concerns="concept:DocumentIdentity concept:ResourceOwnership" bearer="concept:ChangeAuthor concept:ArchitecturalReviewer" modality="requirement">
+    <scope>Conceptual interpretation of Documents, Blocks and representational transformations.</scope>
+    <when>A design depends on Documenthood, storage, Block identity or visual division.</when>
+    <ensures>A Document is an identifiable logical container constituted as a DocumentBlock, including an empty or memory-resident one; file persistence, a particular editor and a visual occurrence are not necessary to its meaning.</ensures>
+    <ensures>Distinguish authorial division from presentation division, meaningful continuity from identity in all respects, and an intentional transclusion binding from identical content. Do not infer universal identity rules or a mandate to realise every possible Block composition.</ensures>
+  </assertion>
+  <assertion id="StandoffPluralityAndDomainSovereignty" concerns="concept:DocumentIdentity concept:CabinetKnowledgeAuthority concept:ResourceOwnership" bearer="concept:ChangeAuthor concept:ArchitecturalReviewer" modality="requirement">
+    <scope>Authored standoff marks, their graph representations, independent graph enrichment and structurally overlapping annotations.</scope>
+    <when>Design or assess annotation coexistence, knowledge projection, graph mutation or a rebuild of derived data.</when>
+    <ensures>A standoff mark is external markup anchored by reference, not hierarchy. Independent marks may overlap and need not agree intellectually. Semantic importance alone does not confer structural privilege.</ensures>
+    <ensures>The Document is the sanction of its authored mark as a mark. Applicable graph representations may receive independently authored graph associations; such enrichment need not mutate the Document. A rebuildable representation is not equivalent to all graph knowledge.</ensures>
+    <ensures>Preserve the established faithful-reference and Document referential-independence obligations; do not infer compulsory round-trip synchronisation, global consistency, or a universal graph-side deletion policy from dual residence.</ensures>
+  </assertion>
+  <assertion id="StatementAndTraitEpistemicHospitality" concerns="concept:CabinetKnowledgeAuthority concept:ResourceOwnership" bearer="concept:ChangeAuthor concept:ArchitecturalReviewer" modality="requirement">
+    <scope>Domain meaning and admission requirements for Claim and Trait statements.</scope>
+    <when>A researcher authors or investigates graph knowledge, with or without a documentary witness.</when>
+    <ensures>Claims are sovereign statements, whether true, mistaken, disputed, believed, deliberately false or fictional. Their existence does not depend on documentary witnesses, verified truth or consensus.</ensures>
+    <ensures>Preserve role-bearing n-ary expression and the distinction between a Trait characterisation and a compulsory intrinsic classification. Rich attribution and evidence may be expressed but must not become universal scholarly obligations. Current structural admission and authority constraints still apply to the operations that own them.</ensures>
+    <ensures>Do not infer a universal equivalence-deduplication policy or elimination of Entity typenames. Resolve consequential uncertainty with the human architect before adding obligations.</ensures>
+  </assertion>
+  <scenario id="Triangulation.ForeignKeyCounterexample" exercises="assertion:ConsequentialConceptualAlignment assertion:DocumentReferentialIndependence assertion:FaithfulReferenceAuthorship assertion:DerivedReferenceDiagnostics" boundary="authority">
+    <given>The historically observed misunderstanding of an Entity-reference mark as a database foreign key.</given>
+    <when>Ask whether the Document remains editable and saveable after the selected Entity becomes unavailable.</when>
+    <ensures>The interpretation preserves faithful initial selection and independently valid Documents; record the contrast and reuse existing native qualification rather than inventing another verification mechanism.</ensures>
+  </scenario>
+  <scenario id="Mandate.AttributionIsNotReplay" exercises="assertion:HumanArchitecturalMandate" boundary="authority">
+    <given>An ordinary authored Block or Property needs contributor attribution; a live review has no admitted durable replay workflow.</given>
+    <when>An AI proposes a durable approval ledger or cross-restart idempotence infrastructure.</when>
+    <ensures>Distinguish lightweight author metadata and existing live-review guarantees from a new durable-replay requirement. Explain need and alternatives and obtain an explicit architect decision before expanding scope. Do not present unrequested machinery as an acceptance defect.</ensures>
+  </scenario>
+  <scenario id="Foundations.LogicalAndVisualDivision" exercises="assertion:DocumentContainerRepresentationalIndependence" boundary="identity">
+    <given>An identifiable empty Document and one TextBlock that can be visually presented across two page surfaces.</given>
+    <when>Contrast opening an unsaved empty container, visual pagination and an author's deliberate division into two Blocks.</when>
+    <ensures>Documenthood does not require content or disk storage. Visual division preserves one logical Block; authorial division creates two. This conceptual contrast does not require implementing pagination.</ensures>
+  </scenario>
+  <scenario id="Foundations.IndependentGraphEnrichment" exercises="assertion:StandoffPluralityAndDomainSovereignty" boundary="authority">
+    <given>Two overlapping authored Entity marks, and a graph representation of a mark with separately authored graph associations.</given>
+    <when>Contrast adding a second interpretation, augmenting the graph node and reconstructing Document-derived information.</when>
+    <ensures>Both marks can coexist. Graph enrichment need not change the Document; reconstructability of its mark does not imply reconstructability of independent graph knowledge. Graph-side disposition after source deletion remains an open policy, not an inferred universal cascade.</ensures>
+  </scenario>
+  <scenario id="Foundations.FactaAndOptionalScholarship" exercises="assertion:StatementAndTraitEpistemicHospitality" boundary="authority">
+    <given>A directly authored graph Claim without a text witness, a disputed characterisation with historical attribution, and an ordinary person's casual Trait.</given>
+    <when>Examine whether each is conceptually legitimate and what contextual information is required by its actual workflow.</when>
+    <ensures>No compulsory truth verdict or documentary evidence is inferred. Rich optional role-bearing context remains possible without being demanded of every personal knowledge-management statement. No claim is made that the current implementation already qualifies all these cases.</ensures>
+  </scenario>
+</revision>

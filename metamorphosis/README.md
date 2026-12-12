@@ -1,5 +1,7 @@
 # Project Metamorphosis
 
+**Mutable's semantic foundations.** Start with the [confirmed domain meanings](ontology/domain-foundations.md), [Semantic Triangulation and Architectural Mandate](constitution/semantic-triangulation.md), and the [intellectual history and source witnesses](history/intellectual-history.md).
+
 **Current review on 10 December 2026.** The I-B authority, coherence and core consolidation candidate is ready for human acceptance review. I-C remains suspended. [Delivery report and evidence](verification/authority-coherence/report.md)
 
 **Current milestone · Emergence I-B, 9 December 2026.** Mutable II now runs a local Cabinet Desktop with Flint, LER, Scry, a Document Minimap and Cardex. [Launch the Desktop and read the implementation report](verification/emergence-ib/report.md) · [Qualification and recording](verification/emergence-ib/qualification.md) · [Earlier I-A specimens](verification/emergence-ia/report.md) · [Roadmap](specifications/chrysalis-i/roadmap.md)

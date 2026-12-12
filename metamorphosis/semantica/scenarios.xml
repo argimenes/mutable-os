@@ -908,4 +908,34 @@
     <when>Review evidence under a materialised, partially changed or withdrawn requirement, using a real decision record and bounded counterfactuals explicitly identified as such.</when>
     <ensures>Retain or revise necessary rework when justified; retire obsolete contingent liabilities without misrepresenting historical costs or current defects. The chosen disposition preserves current obligations and records its rationale, owner and evidence.</ensures>
   </scenario>
+  <scenario id="SemanticTriangulation.SharedTermDifferentMeaning" exercises="assertion:ConsequentialConceptualAlignment" boundary="identity" origin="revisions/semantic-triangulation.xml#SemanticTriangulation.SharedTermDifferentMeaning">
+    <given>Contributors use the same term, Document identity, while one reading identifies a Document by its filename and another identifies it independently of that locator.</given>
+    <when>The contributors compare what must survive a rename, examine the existing identity contract and ask the human architect to clarify the consequential difference before formalising any new guarantee.</when>
+    <ensures>The intended identity and the consequence for references are explicit. The significant misunderstanding and its remedy are preserved in the existing shared semantic record, with the inquiry proportionate to the decision.</ensures>
+  </scenario>
+  <scenario id="Triangulation.ForeignKeyCounterexample" exercises="assertion:ConsequentialConceptualAlignment assertion:DocumentReferentialIndependence assertion:FaithfulReferenceAuthorship assertion:DerivedReferenceDiagnostics" boundary="authority" origin="revisions/semantic-foundations.xml#Triangulation.ForeignKeyCounterexample">
+    <given>The historically observed misunderstanding of an Entity-reference mark as a database foreign key.</given>
+    <when>Ask whether the Document remains editable and saveable after the selected Entity becomes unavailable.</when>
+    <ensures>The interpretation preserves faithful initial selection and independently valid Documents; record the contrast and reuse existing native qualification rather than inventing another verification mechanism.</ensures>
+  </scenario>
+  <scenario id="Mandate.AttributionIsNotReplay" exercises="assertion:HumanArchitecturalMandate" boundary="authority" origin="revisions/semantic-foundations.xml#Mandate.AttributionIsNotReplay">
+    <given>An ordinary authored Block or Property needs contributor attribution; a live review has no admitted durable replay workflow.</given>
+    <when>An AI proposes a durable approval ledger or cross-restart idempotence infrastructure.</when>
+    <ensures>Distinguish lightweight author metadata and existing live-review guarantees from a new durable-replay requirement. Explain need and alternatives and obtain an explicit architect decision before expanding scope. Do not present unrequested machinery as an acceptance defect.</ensures>
+  </scenario>
+  <scenario id="Foundations.LogicalAndVisualDivision" exercises="assertion:DocumentContainerRepresentationalIndependence" boundary="identity" origin="revisions/semantic-foundations.xml#Foundations.LogicalAndVisualDivision">
+    <given>An identifiable empty Document and one TextBlock that can be visually presented across two page surfaces.</given>
+    <when>Contrast opening an unsaved empty container, visual pagination and an author's deliberate division into two Blocks.</when>
+    <ensures>Documenthood does not require content or disk storage. Visual division preserves one logical Block; authorial division creates two. This conceptual contrast does not require implementing pagination.</ensures>
+  </scenario>
+  <scenario id="Foundations.IndependentGraphEnrichment" exercises="assertion:StandoffPluralityAndDomainSovereignty" boundary="authority" origin="revisions/semantic-foundations.xml#Foundations.IndependentGraphEnrichment">
+    <given>Two overlapping authored Entity marks, and a graph representation of a mark with separately authored graph associations.</given>
+    <when>Contrast adding a second interpretation, augmenting the graph node and reconstructing Document-derived information.</when>
+    <ensures>Both marks can coexist. Graph enrichment need not change the Document; reconstructability of its mark does not imply reconstructability of independent graph knowledge. Graph-side disposition after source deletion remains an open policy, not an inferred universal cascade.</ensures>
+  </scenario>
+  <scenario id="Foundations.FactaAndOptionalScholarship" exercises="assertion:StatementAndTraitEpistemicHospitality" boundary="authority" origin="revisions/semantic-foundations.xml#Foundations.FactaAndOptionalScholarship">
+    <given>A directly authored graph Claim without a text witness, a disputed characterisation with historical attribution, and an ordinary person's casual Trait.</given>
+    <when>Examine whether each is conceptually legitimate and what contextual information is required by its actual workflow.</when>
+    <ensures>No compulsory truth verdict or documentary evidence is inferred. Rich optional role-bearing context remains possible without being demanded of every personal knowledge-management statement. No claim is made that the current implementation already qualifies all these cases.</ensures>
+  </scenario>
 </scenarios>

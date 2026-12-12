@@ -2,6 +2,32 @@
 
 **01 · Mutability. Same Thing. Many Forms.** A researcher may rename a person, rearrange a publication or reinterpret a passage while retaining what still identifies it. A quotation, an exchanged contribution or a preserved historical state can owe its meaning to being immutable. The choice of what survives each transformation belongs in the resource's passport. [Phase III directive](phase-iii-directive.md) · [Transformation witnesses](../atlas/mutability.md)
 
+## Principle of Semantic Triangulation
+
+**No single perspective upon a concept exhausts its meaning, and agreement upon terminology does not establish agreement upon understanding.**
+
+Human and AI contributors must recognise that their interpretations are informed by prior experience, intellectual traditions, established practices, metaphors and often unexamined assumptions.
+
+Where the interpretation of a fundamental concept has consequential architectural implications, contributors should explore that concept through multiple lines of inquiry, including its purpose, behaviour, relationships, boundaries, history, analogies and counterexamples.
+
+AI contributors must actively seek to expose consequential differences between their understanding and that of the human architect, rather than treating apparent agreement or familiar terminology as sufficient evidence of conceptual alignment.
+
+Questioning is reciprocal. The human architect should endeavour to communicate the rationale and historical experience underlying architectural decisions. AI contributors should question their own presuppositions, articulate alternative interpretations and seek clarification before formalising consequential assumptions.
+
+Particular attention should be paid to familiar concepts whose meaning within Mutable may differ from their conventional meaning elsewhere.
+
+The exercise must remain proportionate to the consequences of misunderstanding. It is an intellectual practice, not a compulsory bureaucratic procedure.
+
+Where a significant misunderstanding is discovered, its nature and remedy should be preserved in the project's shared semantic knowledge so that subsequent contributors may benefit from that discovery.
+
+Inspired by I. A. Richards' practice of Multiple Definition and his conception of rhetoric as the study of misunderstanding and its remedies.
+
+The [practical directive](semantic-triangulation.md) connects this principle to the architect-confirmed domain meanings and to Architectural Mandate.
+
+## Principle of Architectural Mandate
+
+**The ability to justify an architectural mechanism does not, by itself, confer authority to introduce it.** Before undertaking substantial inferred machinery or making it a requirement, bring the concrete use, alternatives, cost and risk of deferral to the human architect. Ordinary engineering judgement and established security, correctness and integrity obligations continue to apply. [Scope and examples](semantic-triangulation.md#2-principle-of-architectural-mandate)
+
 ## Authority and coordination
 
 **Identity, ownership, authority, presentation and activation must never be implicitly conflated.** A saved identifier names a participant across launches. Its current grant admits an operation for one lifetime. A Window, an active Application and a contextual publisher can have different owners. Record the relationships and test the refusal when only identity is shared.
@@ -19,6 +45,7 @@ Extension-first construction, Application and Block Sovereignty, platform indepe
 | 02 · Semantic Independence | Hide a style or replace its renderer. The authored meaning and endpoints survive. |
 | 03 · Resource Independence | A second host opens the same resource and declares its own available workflows. |
 | 04 · Provenance | A reader can distinguish the source's author, the person making an assertion and the person accepting an import. Record consequential transformations. |
+| [Semantic Triangulation](#principle-of-semantic-triangulation) | Explain consequential differences in how contributors understand a concept and preserve the remedy where a significant misunderstanding is found. |
 | **Architectural** | |
 | 05 · Block Sovereignty | A compatible host can use a Spread's intrinsic rendering and behaviour. Specialised editorial tools may belong to an application. |
 | 06 · Representational Independence | Different occurrences may maintain different editing machinery and agree on resource identity and revision. |
@@ -119,6 +146,8 @@ The architect adopted the conservation and independence corollaries, Temporal Op
 
 ## Glossary
 
+- [Semantic Triangulation](../ontology/glossary.md#concept-semantic-triangulation) — Reciprocal inquiry into the meaning of a consequential concept through multiple perspectives.
+- [Architectural Mandate](../ontology/glossary.md#principle-architectural-mandate) — The human architect's decision on a substantial inferred architectural obligation or investment.
 - [Nexus](../ontology/glossary.md#term-nexus) — An operation whose simplicity, correctness or cost disproportionately affects surrounding code.
 - [Authored publication](../ontology/glossary.md#term-folio-publication) — An authored work or edition read through Folio.
 - [Publication](../ontology/glossary.md#term-publication) — The point at which consumers can observe an installed change.
