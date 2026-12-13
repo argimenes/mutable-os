@@ -18,7 +18,7 @@ import type {
   ApplicationInstance,
 } from '@metamorphosis/chrysalis-i1/desktop';
 import {
-  mountEditionOccurrence,
+  mountEditionOccurrence, blockCopyReaderForLease, captureBlockCopy, commitBlockCopy,
   type MountedEdition,
   type EditionPresentationServices,
 } from '@metamorphosis/chrysalis-i1/edition';
@@ -148,6 +148,9 @@ export function createFlintTabs(
               observe: (address, mount, unavailable) =>
                 bindings.observe(address, client?.blockBindingScope, mount, unavailable),
               unlink: binding => unlinkFlintBlockBinding(lease, binding),
+              detach(binding, source, root) {
+                return commitBlockCopy(lease, captureBlockCopy(blockCopyReaderForLease(source), root), binding);
+              },
             } : undefined,
           });
           view = mounted;
@@ -354,6 +357,7 @@ export function createFlintTabs(
       bindings.select(file.client, view.activeTarget(), composed);
     },
     insertBinding: () => bindings.insert(current().file.client),
+    duplicateBlock: () => bindings.duplicate(current().file.client),
     currentFile: () => current().file,
     currentEdition: () => active?.view,
     currentTarget: () => current().view.activeTarget(),

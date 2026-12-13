@@ -5,13 +5,14 @@
  * [Block](../../ontology/glossary.md#concept-block) — an authored unit with its own identity.
  * [Occurrence](../../ontology/glossary.md#term-occurrence) — a separately mounted view of a Block.
  */
-import type { Registry } from '../sdk.ts';
+import type { Assembly, Registry } from '../sdk.ts';
 import type { CommandRegistry } from '../application/command-contracts.mts';
 import { owned } from './topology.ts';
 
 export const blockBindingType = 'mutable/block-binding@1';
 export const insertBlockBinding = 'mutable/insert-block-binding@1';
 export const unlinkBlockBinding = 'mutable/unlink-block-binding@1';
+export const copyBlockContent = 'mutable/copy-block-content@1';
 
 /** The Cabinet scope identifies its verified local directory and marker. Document and Block
  * IDs are interpreted only within that scope. A filename is never a source key. */
@@ -73,6 +74,32 @@ export function installBlockBinding(registry: Registry, commands: CommandRegistr
       const target = { owner: state.root.owner, id };
       if (state.type(target) !== blockBindingType) throw Error('Choose a live Block binding.');
       return { kind: 'assemble', place: [], retire: [id] };
+    },
+  });
+  /* <site id="realignment.copy-authored-blocks" contributes="assertion:RealignmentUnlinkDetachDistinct assertion:RealignmentIndependentDomainExistence"/> */
+  commands.register<Pick<Assembly, 'place' | 'standoff'> & {
+    create: NonNullable<Assembly['create']>; replace: string | null;
+  }>({
+    key: copyBlockContent, action: 'structure', contextual: true,
+    args: {
+      type: 'object', additionalProperties: false, required: ['create', 'place', 'standoff', 'replace'],
+      properties: {
+        create: { type: 'array', minItems: 1, maxItems: 9, items: { type: 'object' } },
+        place: { type: 'array', maxItems: 8, items: { type: 'object' } },
+        standoff: { type: 'array', items: { type: 'object' } },
+        replace: { anyOf: [identifier, { type: 'null' }] },
+      },
+    },
+    prepare({ create, place, standoff, replace }, state) {
+      const members = state.targets(state.root, 'content');
+      const index = replace === null ? members.length : members.findIndex(ref => ref.id === replace);
+      if (index < 0 || (replace !== null && state.type(members[index]) !== blockBindingType))
+        throw Error('Choose an active receiving binding to detach');
+      return {
+        kind: 'assemble', create, standoff,
+        place: [{ child: create[0].id, parent: state.root.id, role: 'content', index }, ...place],
+        retire: replace === null ? [] : [replace],
+      };
     },
   });
 }

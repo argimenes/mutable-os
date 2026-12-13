@@ -9,31 +9,17 @@
 import type { Ref } from '@metamorphosis/chrysalis-i1';
 import type { Resource } from '@metamorphosis/chrysalis-i1/application';
 import type { ResourceClient } from '@metamorphosis/chrysalis-i1/desktop/resources';
-import { types } from '@metamorphosis/chrysalis-i1/foundation';
-import { composite } from '@metamorphosis/chrysalis-i1/topology';
 import {
   insertBlockBinding, unlinkBlockBinding, type BlockBindingAddress,
+  blockCopyReaderForLease, captureBlockCopy, commitBlockCopy, readCopySourceBlocks,
 } from '@metamorphosis/chrysalis-i1/edition';
 
 const sourceKey = ({ scope, owner }: Pick<BlockBindingAddress, 'scope' | 'owner'>) =>
   JSON.stringify([scope, owner]);
 
-/** Limit a composed source to eight direct Text Blocks. This is the admitted
- * first-slice profile, so revalidating its shape needs no descendant walk. */
-const composedChildLimit = 8;
-
 function isEligibleSource(lease: Resource, source: Ref) {
-  if (lease.closed) return false;
-  try {
-    const type = lease.type(source);
-    if (type === types.text) return true;
-    if (type !== composite.container) return false;
-    const children = lease.targets(source, 'content');
-    return children.length > 0 && children.length <= composedChildLimit &&
-      children.every(child => lease.type(child) === types.text);
-  } catch {
-    return false;
-  }
+  try { return readCopySourceBlocks(lease, source).length > 0; }
+  catch { return false; }
 }
 
 /** Each receiving occurrence borrows a view of one eligible source. The disposer
@@ -172,7 +158,18 @@ export function createFlintBlockBindings() {
       { epoch: lease.epoch, revision: lease.revision });
   }
 
-  return { register, observe, select, insert };
+  /** Make independent content in the selected receiving Document. Source
+   * selection and the canonical source revision remain explicit. */
+  function duplicate(client: ResourceClient) {
+    const source = selected;
+    if (!source || client.blockBindingScope !== source.scope) throw Error('Choose a source in this Cabinet');
+    const openSource = [...(clients.get(sourceKey(source)) ?? [])].find(candidate => !candidate.lease.closed);
+    if (!openSource) throw Error('The selected source is unavailable');
+    const capture = captureBlockCopy(blockCopyReaderForLease(openSource.lease), { owner: source.owner, id: source.block });
+    return commitBlockCopy(client.lease, capture);
+  }
+
+  return { register, observe, select, insert, duplicate };
 }
 
 /** Unlink exactly this receiving Block. Source and peer placements never

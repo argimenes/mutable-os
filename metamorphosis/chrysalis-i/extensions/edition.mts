@@ -47,6 +47,7 @@ import { createMentionProjection, entityTypes } from './edition-mentions.mjs';
 import { installContainerView } from './container-html.ts';
 import { blockBindingType, isBlockBindingAddress, type BlockBindingAddress } from './block-binding.mts';
 export { insertBlockBinding, unlinkBlockBinding, type BlockBindingAddress } from './block-binding.mts';
+export { blockCopyReaderForLease, captureBlockCopy, commitBlockCopy, readCopySourceBlocks } from './block-copy.mts';
 /** Readers a publisher can lend to its edition for explicit inspection. The publisher
  * owns catalogue access. Each mounted occurrence owns delivery of its reading results. */
 export interface ScholarlyReaders {
@@ -91,6 +92,8 @@ export interface EditionOptions extends EditionPresentationServices {
     observe(address: BlockBindingAddress, mount: (source: Resource, root: Ref) => () => void,
       unavailable: () => void): () => void;
     unlink(binding: Ref): unknown;
+    /** Copy the selected live source into this receiving placement. */
+    detach(binding: Ref, source: Resource, root: Ref): unknown;
   };
   /** Installed Document vocabulary. */
   registry: InstalledVocabulary;
@@ -346,13 +349,26 @@ export function mountEditionOccurrence(
       try { context.blockBinding?.unlink(port.ref); }
       catch (error) { status.textContent = error instanceof Error ? error.message : String(error); }
     };
-    port.host.append(unlink);
+    const detach = port.host.ownerDocument.createElement('button');
+    detach.type = 'button';
+    detach.textContent = 'Detach Block';
+    detach.disabled = true;
+    port.host.append(unlink, detach);
     port.onClose(context.blockBinding.observe(address, (source, root) => {
       const borrowing = mountEditionOccurrence(source, body, {
         ...context, root, blockBinding: undefined, savedReferenceSource: undefined,
       });
+      detach.disabled = false;
+      detach.onclick = () => {
+        try { context.blockBinding?.detach(port.ref, source, root); }
+        catch (error) { status.textContent = error instanceof Error ? error.message : String(error); }
+      };
       status.textContent = 'Bound Block';
-      return borrowing.close;
+      return () => {
+        detach.disabled = true;
+        detach.onclick = null;
+        borrowing.close();
+      };
     }, unavailable));
   });
   installLegacyMediaViews(views, ink);

@@ -131,6 +131,7 @@ export function flintDefinition(
         action('Select source Block', () => announceBinding(() => tabs.selectBindingSource(false), 'Source Block selected.')),
         action('Select source container', () => announceBinding(() => tabs.selectBindingSource(true), 'Source container selected.')),
         action('Insert live binding', () => announceBinding(tabs.insertBinding, 'Live binding inserted.')),
+        action('Duplicate source Block', () => announceBinding(tabs.duplicateBlock, 'Independent copy inserted.')),
         bindingStatus);
       toolbar.append(bindingControls);
       const inspect = action('Inspect annotation', () => ctx.execute('edition.inspect'));

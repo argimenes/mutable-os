@@ -625,6 +625,20 @@ export class DocumentWriter {
       return { revision: this.#revision, changed: !!component };
     });
   }
+  /** Stage authored extents for detached new editors in this writer. Existing
+   * live Text Blocks cannot receive extents through structural seed admission. */
+  prepareAssemblyStandoff(
+    drafts: readonly import('../sdk.ts').AssemblyPropertySeed[],
+    findNewEditor: (block: string) => Editor | undefined,
+  ) {
+    if (!this.#semanticAuthoring && drafts.length) throw Error('Semantic authoring disabled');
+    return this.#catalogue.prepareAssemblyStandoff(drafts, block => {
+      const editor = findNewEditor(block);
+      const state = editor && this.#byEditor.get(editor);
+      if (!state || state.lifetime !== 'retained') throw Error('Standoff seed requires a new Text Block');
+      return state;
+    });
+  }
   /** Admit a graph-owned relationship edit against the owner revision. A split may also truncate a Text Block. Plan both halves before installing either. */
   commitStructuralEdit(
     revision: number,
@@ -632,12 +646,15 @@ export class DocumentWriter {
     prepareTruncation?: () => TextTruncation | undefined,
     origin?: EditOrigin,
     validateAdmission?: () => void,
+    prepareAuthoredStandoff?: () => ReturnType<StandoffCatalogue['prepareAssemblyStandoff']>,
   ) {
     return this.#atRevision(revision, () => {
       const captured = this.#captureOrigin(origin);
       const truncate = prepareTruncation?.();
+      if (truncate && prepareAuthoredStandoff) throw Error('Cannot seed authored Standoff during a split');
       const relationship = prepareRelationshipEdit();
-      let edit: Edit | undefined;
+      const authored = relationship && prepareAuthoredStandoff?.();
+      let edit: Edit | undefined = authored && relationship ? { ...authored, relationship } : undefined;
       let prepared: PlannedTextEdit['prepared'] | undefined;
       if (truncate) {
         const source = this.#byEditor.get(truncate.editor);

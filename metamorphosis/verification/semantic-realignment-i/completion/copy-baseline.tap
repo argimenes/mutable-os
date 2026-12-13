@@ -1,0 +1,47 @@
+(node:62048) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:62049) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: one native assembly copies contained multi-Block Standoff and replays the same identities
+not ok 1 - one native assembly copies contained multi-Block Standoff and replays the same identities
+  ---
+  duration_ms: 26.640459
+  location: '<workspace>/metamorphosis/chrysalis-i/test/semantic-realignment-completion.test.mjs:12:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /new Text Block/. Input:
+    
+    'Error: Author Block Properties through the Document edit authority after creation'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+  error: 'Author Block Properties through the Document edit authority after creation'
+  stack: |-
+    refusal (file://<workspace>/metamorphosis/chrysalis-i/application/commands.mts:182:24)
+    Object.dispatch (file://<workspace>/metamorphosis/chrysalis-i/application/commands.mts:466:15)
+    Object.dispatchLeaseCommand [as dispatch] (file://<workspace>/metamorphosis/chrysalis-i/application/lease.mts:330:14)
+    invoke (file://<workspace>/metamorphosis/chrysalis-i/test/semantic-realignment-completion.test.mjs:41:42)
+    file://<workspace>/metamorphosis/chrysalis-i/test/semantic-realignment-completion.test.mjs:51:25
+    getActual (node:assert:498:5)
+    Function.throws (node:assert:644:24)
+    TestContext.<anonymous> (file://<workspace>/metamorphosis/chrysalis-i/test/semantic-realignment-completion.test.mjs:51:12)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file://<workspace>/metamorphosis/chrysalis-i/test/semantic-realignment-completion.test.mjs:51:12)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 366.846709
