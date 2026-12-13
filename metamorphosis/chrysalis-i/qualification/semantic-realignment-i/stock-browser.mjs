@@ -42,6 +42,12 @@ let server, browser;
 const pageErrors = [], requests = [];
 const report = {};
 const experimental = process.env.REALIGNMENT_SEMANTEX === '1';
+const growing = process.env.REALIGNMENT_BINDING_WORK === '1';
+const unrelatedBlocks = growing ? Number(process.env.REALIGNMENT_UNRELATED_BLOCKS ?? 0) : 0;
+const affectedBindings = growing ? Number(process.env.REALIGNMENT_AFFECTED_BINDINGS ?? 2) : 0;
+if (growing && (![0, 64].includes(unrelatedBlocks) || ![2, 8].includes(affectedBindings)))
+  throw Error('Use the recorded binding-work populations.');
+
 try {
   await mkdir(path.join(cabinet, '.mutable'), { recursive: true });
   const store = openCabinetKnowledge(cabinet);
@@ -69,6 +75,12 @@ try {
     for (const id of [firstAssociation, secondAssociation]) insert.run(id, 'sibling-of', entity, other);
   } finally { maintenance.close(); }
   const saveFixture = (filename, file) => writeFile(path.join(cabinet, filename), JSON.stringify(file));
+  for (let index = 0; index < unrelatedBlocks; index++) {
+    const id = crypto.randomUUID();
+    receiving.blocks.push(makeBlock(id, 'core/text@1', { text: 'Unrelated authored paragraph ' + index }));
+    receiving.relations.push(relation(crypto.randomUUID(), 'owned', 'content', receiving.root,
+      receiving.owner, id, index + 1));
+  }
   await saveFixture('source.ink', source);
   await saveFixture('receiving.ink', receiving);
   server = spawn(process.execPath, ['--experimental-strip-types', path.join(packageRoot, 'mutable/server.mjs'), '--cabinet', cabinet],
@@ -237,6 +249,47 @@ try {
     report.generatedBlockBinding = { bind: true, detach: true, duplicate: true, unlink: true };
     assert.deepEqual(pageErrors, []);
     console.log(JSON.stringify(report, null, 2));
+  } else if (growing) {
+    // Hold the edit and source membership fixed while varying unrelated
+    // receiving paragraphs, then vary the number of eligible occurrences.
+    await openDocument('source.ink');
+    await ownFlows().first().focus();
+    const bindings = flint.locator('details').filter({ hasText: 'Block binding' });
+    await bindings.locator('summary').click();
+    await control(bindings, 'Select source Block').click();
+    await bindings.getByText('Source Block selected.', { exact: true }).waitFor();
+    await openDocument('receiving.ink');
+    for (let i = 0; i < affectedBindings; i++) await control(bindings, 'Insert live binding').click();
+    await borrowed().nth(affectedBindings - 1).waitFor();
+    assert.equal(await borrowed().count(), affectedBindings);
+    const receiverWrites = await flint.locator('.folio:visible').evaluateHandle(folio => {
+      const notes = folio.querySelectorAll('.flow:not(.block-binding-body *)');
+      const events = [];
+      const observer = new MutationObserver(records => events.push(...records));
+      for (const node of notes)
+        observer.observe(node, { subtree: true, childList: true, characterData: true, attributes: true });
+      return { read() { events.push(...observer.takeRecords()); observer.disconnect(); return events.length; } };
+    });
+    const firstBorrower = borrowed().first();
+    await firstBorrower.focus();
+    await page.keyboard.press('Home');
+    const baselineRequests = requests.length;
+    await page.keyboard.insertText('S ');
+    await borrowed().nth(affectedBindings - 1).filter({ hasText: 'S A source' }).waitFor();
+    const changedOccurrences = await borrowed().filter({ hasText: 'S A source' }).count();
+    assert.equal(changedOccurrences, affectedBindings);
+    assert.equal(requests.length - baselineRequests, 0);
+    const unrelatedMutations = await receiverWrites.evaluate(witness => witness.read());
+    assert.equal(unrelatedMutations, 0);
+    await receiverWrites.dispose();
+    await flint.locator('.tabbar button').filter({ hasText: 'source.ink' }).click();
+    const savedEdit = await saveCurrent('source.ink', file => file.blocks.some(block => block.data.text?.startsWith('S A source')));
+    assert.equal(savedEdit.rev - source.rev, 1);
+    await control(flint, 'Undo').click();
+    await ownFlows().first().filter({ hasText: /^A source/ }).waitFor();
+    console.log(JSON.stringify({ browser: browser.version(), unrelatedBlocks, affectedBindings, changedOccurrences,
+      sourceRevisions: savedEdit.rev - source.rev, typingFileRequests: 0, typingGraphRequests: 0,
+      unrelatedReceivingTextMutations: unrelatedMutations, oneUndoRestoredSource: true }, null, 2));
   } else {
     await openDocument('source.ink');
     await ownFlows().first().waitFor();

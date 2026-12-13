@@ -133,3 +133,23 @@ test('a separate evidence amendment is attributable, revision checked and option
   assert.deepEqual(inspect().evidence, []);
   assert.equal(inspect().id, draft.id);
 });
+
+test('a final writer discard retires live and pending readers without preserving unsaved text', async () => {
+  const storage = memoryStorage();
+  const resolver = createResolver({ ...mediaServices(), storage });
+  const source = newDocument(crypto.randomUUID(), 'Saved source');
+  await storage.replace('source.ink', null, JSON.stringify(source));
+  const target = { owner: source.owner, id: source.blocks[1].id };
+  const writer = await resolver.open('source.ink');
+  const reader = await resolver.openReadOnlyResource('source.ink', target);
+  writer.editor(target).dispatch({ kind: 'replace', text: 'Unsaved ', start: 0, end: 0 }, writer.revision);
+  const pending = resolver.openReadOnlyResource('source.ink', target);
+  writer.close({ discard: true });
+  assert.equal(reader.closed, true);
+  await assert.rejects(pending, /discarded/);
+  const reopened = await resolver.openReadOnlyResource('source.ink', target);
+  try {
+    assert.equal(reopened.editor(target).read(), 'Saved source');
+    assert.notEqual(reopened.epoch, reader.epoch);
+  } finally { reopened.close(); }
+});
