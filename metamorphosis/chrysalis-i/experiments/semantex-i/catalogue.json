@@ -23,7 +23,24 @@
         "ProposalReview",
         "ApprovalControls",
         "ContributionOrigin",
-        "AuthorshipOutcome"
+        "AuthorshipOutcome",
+        "QueryCriteria",
+        "ClaimQueryResults",
+        "ClaimInspection",
+        "CommandButton",
+        "ClaimDraftFields",
+        "IncidenceEditor",
+        "EvidenceFields",
+        "CommitControls",
+        "AssociationSearch",
+        "AssociationResults",
+        "AssociationInspection",
+        "CaptureStatus",
+        "CitationControls",
+        "BindingSource",
+        "BindingContext",
+        "BindingInspection",
+        "BindingCommands"
       ]
     },
     "InstrumentToolbar": {
@@ -202,6 +219,183 @@
       "module": "./agent-review-components",
       "props": {
         "authored": "accessor:boolean"
+      },
+      "children": []
+    },
+    "QueryCriteria": {
+      "module": "./realignment-components",
+      "props": {
+        "draft": "accessor:claim-query-draft",
+        "onChange": "callback:claim-query-edit",
+        "onRun": "callback:void",
+        "onClear": "callback:void",
+        "canRun": "accessor:boolean"
+      },
+      "children": []
+    },
+    "ClaimQueryResults": {
+      "module": "./realignment-components",
+      "props": {
+        "state": "accessor:claim-query-state",
+        "onSelect": "callback:knowledge-target",
+        "onNext": "callback:void",
+        "onPrevious": "callback:void",
+        "onRefresh": "callback:void"
+      },
+      "children": []
+    },
+    "ClaimInspection": {
+      "module": "./realignment-components",
+      "props": {
+        "state": "accessor:claim-inspection-state",
+        "onNavigate": "callback:knowledge-target",
+        "onEdit": "callback:knowledge-target",
+        "canEdit": "accessor:boolean"
+      },
+      "children": []
+    },
+    "CommandButton": {
+      "module": "./realignment-components",
+      "props": {
+        "label": "string",
+        "enabled": "accessor:boolean",
+        "onRun": "callback:void"
+      },
+      "children": []
+    },
+    "ClaimDraftFields": {
+      "module": "./realignment-components",
+      "props": {
+        "draft": "accessor:claim-draft",
+        "onChange": "callback:claim-header-edit",
+        "enabled": "accessor:boolean"
+      },
+      "children": []
+    },
+    "IncidenceEditor": {
+      "module": "./realignment-components",
+      "props": {
+        "title": "string",
+        "rows": "accessor:incidence-rows",
+        "onChange": "callback:incidence-edit",
+        "onAdd": "callback:void",
+        "enabled": "accessor:boolean"
+      },
+      "children": []
+    },
+    "EvidenceFields": {
+      "module": "./realignment-components",
+      "props": {
+        "state": "accessor:evidence-draft",
+        "onChange": "callback:evidence-edit",
+        "enabled": "accessor:boolean"
+      },
+      "children": []
+    },
+    "CommitControls": {
+      "module": "./realignment-components",
+      "props": {
+        "state": "accessor:commit-state",
+        "canCommit": "accessor:boolean",
+        "canRecover": "accessor:boolean",
+        "onCommit": "callback:void",
+        "onCancel": "callback:void",
+        "onRecover": "callback:void"
+      },
+      "children": []
+    },
+    "AssociationSearch": {
+      "module": "./realignment-components",
+      "props": {
+        "draft": "accessor:association-query-draft",
+        "onChange": "callback:association-query-edit",
+        "onRun": "callback:void",
+        "canRun": "accessor:boolean"
+      },
+      "children": []
+    },
+    "AssociationResults": {
+      "module": "./realignment-components",
+      "props": {
+        "state": "accessor:association-page-state",
+        "onSelect": "callback:association-target",
+        "onNext": "callback:void",
+        "onPrevious": "callback:void"
+      },
+      "children": []
+    },
+    "AssociationInspection": {
+      "module": "./realignment-components",
+      "props": {
+        "state": "accessor:association-inspection-state",
+        "onNavigate": "callback:knowledge-target",
+        "onWitness": "callback:witness-target"
+      },
+      "children": []
+    },
+    "CaptureStatus": {
+      "module": "./realignment-components",
+      "props": {
+        "capture": "accessor:capture-view",
+        "onCapture": "callback:void",
+        "onClear": "callback:void",
+        "canCapture": "accessor:boolean"
+      },
+      "children": []
+    },
+    "CitationControls": {
+      "module": "./realignment-components",
+      "props": {
+        "state": "accessor:citation-command-state",
+        "canLink": "accessor:boolean",
+        "canReassign": "accessor:boolean",
+        "onLink": "callback:void",
+        "onReassign": "callback:void",
+        "onCancel": "callback:void"
+      },
+      "children": []
+    },
+    "BindingSource": {
+      "module": "./realignment-components",
+      "props": {
+        "state": "accessor:binding-source-state",
+        "onSelectSource": "callback:void",
+        "onClear": "callback:void",
+        "canSelectSource": "accessor:boolean"
+      },
+      "children": []
+    },
+    "BindingContext": {
+      "module": "./realignment-components",
+      "props": {
+        "state": "accessor:binding-context",
+        "onSelectDestination": "callback:void",
+        "canSelectDestination": "accessor:boolean"
+      },
+      "children": []
+    },
+    "BindingInspection": {
+      "module": "./realignment-components",
+      "props": {
+        "state": "accessor:binding-inspection-state",
+        "onNavigateSource": "callback:void",
+        "onRefresh": "callback:void"
+      },
+      "children": []
+    },
+    "BindingCommands": {
+      "module": "./realignment-components",
+      "props": {
+        "state": "accessor:binding-command-state",
+        "canBind": "accessor:boolean",
+        "canUnlink": "accessor:boolean",
+        "canDetach": "accessor:boolean",
+        "canDuplicate": "accessor:boolean",
+        "onBind": "callback:void",
+        "onUnlink": "callback:void",
+        "onDetach": "callback:void",
+        "onDuplicate": "callback:void",
+        "onCancel": "callback:void"
       },
       "children": []
     }
@@ -481,6 +675,155 @@
       },
       "declarationModule": "./agent-review-view",
       "declarationType": "AgentReviewDeclarations"
+    },
+    "ClaimInquiryController": {
+      "module": "./realignment-contracts",
+      "bindings": {
+        "panelStatus": "accessor:string",
+        "queryDraft": "accessor:claim-query-draft",
+        "changeQuery": "callback:claim-query-edit",
+        "runQuery": "callback:void",
+        "clearQuery": "callback:void",
+        "canRun": "accessor:boolean",
+        "selectClaim": "callback:knowledge-target",
+        "nextPage": "callback:void",
+        "previousPage": "callback:void",
+        "refreshQuery": "callback:void",
+        "navigateEntity": "callback:knowledge-target",
+        "editClaim": "callback:knowledge-target",
+        "canEdit": "accessor:boolean",
+        "newClaim": "callback:void",
+        "canCreate": "accessor:boolean"
+      },
+      "roles": {},
+      "requiredUses": [],
+      "requiredDependencies": [],
+      "ports": {
+        "claimReader": "claim-inquiry-reader",
+        "knowledgeReader": "knowledge-reader"
+      },
+      "primitiveBindings": {
+        "queryIntent": "accessor:claim-query-intent",
+        "inspectionIntent": "accessor:claim-inspection-intent",
+        "knowledgeChanged": "callback:knowledge-commit"
+      },
+      "declarations": {
+        "knowledgeChanges": "observe",
+        "page": "resource",
+        "inspection": "resource"
+      },
+      "declarationModule": "./realignment-contracts",
+      "declarationType": "ClaimInquiryDeclarationContext"
+    },
+    "ClaimAuthoringController": {
+      "module": "./realignment-contracts",
+      "bindings": {
+        "panelStatus": "accessor:string",
+        "draft": "accessor:claim-draft",
+        "changeHeader": "callback:claim-header-edit",
+        "canEditDraft": "accessor:boolean",
+        "participants": "accessor:incidence-rows",
+        "qualifiers": "accessor:incidence-rows",
+        "editParticipant": "callback:incidence-edit",
+        "editQualifier": "callback:incidence-edit",
+        "addParticipant": "callback:void",
+        "addQualifier": "callback:void",
+        "evidence": "accessor:evidence-draft",
+        "changeEvidence": "callback:evidence-edit",
+        "canEditEvidence": "accessor:boolean",
+        "commitState": "accessor:commit-state",
+        "canCommit": "accessor:boolean",
+        "canRecover": "accessor:boolean",
+        "commit": "callback:void",
+        "cancel": "callback:void",
+        "recover": "callback:void"
+      },
+      "roles": {},
+      "requiredUses": [],
+      "requiredDependencies": []
+    },
+    "RelationshipCitationController": {
+      "module": "./realignment-contracts",
+      "bindings": {
+        "panelStatus": "accessor:string",
+        "queryDraft": "accessor:association-query-draft",
+        "changeQuery": "callback:association-query-edit",
+        "runQuery": "callback:void",
+        "canRun": "accessor:boolean",
+        "selectAssociation": "callback:association-target",
+        "nextPage": "callback:void",
+        "previousPage": "callback:void",
+        "navigateEntity": "callback:knowledge-target",
+        "navigateWitness": "callback:witness-target",
+        "capture": "accessor:capture-view",
+        "captureSelection": "callback:void",
+        "clearCapture": "callback:void",
+        "canCapture": "accessor:boolean",
+        "commandState": "accessor:citation-command-state",
+        "canLink": "accessor:boolean",
+        "canReassign": "accessor:boolean",
+        "link": "callback:void",
+        "reassign": "callback:void",
+        "cancel": "callback:void"
+      },
+      "roles": {},
+      "requiredUses": [],
+      "requiredDependencies": [],
+      "ports": {
+        "associationReader": "association-reader",
+        "knowledgeReader": "knowledge-reader"
+      },
+      "primitiveBindings": {
+        "queryIntent": "accessor:association-query-intent",
+        "inspectionIntent": "accessor:association-inspection-intent",
+        "knowledgeChanged": "callback:knowledge-commit"
+      },
+      "declarations": {
+        "knowledgeChanges": "observe",
+        "page": "resource",
+        "inspection": "resource"
+      },
+      "declarationModule": "./realignment-contracts",
+      "declarationType": "RelationshipCitationDeclarationContext"
+    },
+    "BlockBindingController": {
+      "module": "./realignment-contracts",
+      "bindings": {
+        "panelStatus": "accessor:string",
+        "sourceState": "accessor:binding-source-state",
+        "selectSource": "callback:void",
+        "clearSource": "callback:void",
+        "canSelectSource": "accessor:boolean",
+        "destination": "accessor:binding-context",
+        "selectDestination": "callback:void",
+        "canSelectDestination": "accessor:boolean",
+        "navigateSource": "callback:void",
+        "refreshInspection": "callback:void",
+        "commandState": "accessor:binding-command-state",
+        "canBind": "accessor:boolean",
+        "canUnlink": "accessor:boolean",
+        "canDetach": "accessor:boolean",
+        "canDuplicate": "accessor:boolean",
+        "bind": "callback:void",
+        "unlink": "callback:void",
+        "detach": "callback:void",
+        "duplicate": "callback:void",
+        "cancel": "callback:void"
+      },
+      "roles": {},
+      "requiredUses": [],
+      "requiredDependencies": [],
+      "ports": {
+        "bindingReader": "block-binding-reader"
+      },
+      "primitiveBindings": {
+        "inspectionIntent": "accessor:binding-inspection-intent"
+      },
+      "declarations": {
+        "inspection": "resource"
+      },
+      "declarationModule": "./realignment-contracts",
+      "declarationType": "BlockBindingDeclarationContext"
     }
   },
   "rows": {
@@ -542,6 +885,56 @@
       "input": "callback:edition-membership",
       "policy": "IndependentConsumerLifetime",
       "anchor": "anchor:edition.admit-mention-observer"
+    },
+    "RoleAwareClaimRead": {
+      "kind": "resource",
+      "module": "./realignment-adapters",
+      "symbol": "readClaimPage",
+      "port": "claim-inquiry-reader",
+      "input": "accessor:claim-query-intent",
+      "output": "accessor:claim-query-state",
+      "policy": "LatestEligibleIntent",
+      "anchor": "anchor:realignment.claim-inquiry-read"
+    },
+    "ExactClaimRead": {
+      "kind": "resource",
+      "module": "./realignment-adapters",
+      "symbol": "readClaimInspection",
+      "port": "claim-inquiry-reader",
+      "input": "accessor:claim-inspection-intent",
+      "output": "accessor:claim-inspection-state",
+      "policy": "LatestEligibleIntent",
+      "anchor": "anchor:realignment.claim-inspection-read"
+    },
+    "AssociationDiscoveryRead": {
+      "kind": "resource",
+      "module": "./realignment-adapters",
+      "symbol": "readAssociationPage",
+      "port": "association-reader",
+      "input": "accessor:association-query-intent",
+      "output": "accessor:association-page-state",
+      "policy": "LatestEligibleIntent",
+      "anchor": "anchor:realignment.association-discovery-read"
+    },
+    "ExactAssociationRead": {
+      "kind": "resource",
+      "module": "./realignment-adapters",
+      "symbol": "readAssociationInspection",
+      "port": "association-reader",
+      "input": "accessor:association-inspection-intent",
+      "output": "accessor:association-inspection-state",
+      "policy": "LatestEligibleIntent",
+      "anchor": "anchor:realignment.association-inspection-read"
+    },
+    "ExactBindingRead": {
+      "kind": "resource",
+      "module": "./realignment-adapters",
+      "symbol": "readBindingInspection",
+      "port": "block-binding-reader",
+      "input": "accessor:binding-inspection-intent",
+      "output": "accessor:binding-inspection-state",
+      "policy": "LatestEligibleIntent",
+      "anchor": "anchor:realignment.binding-inspection-read"
     }
   }
 }

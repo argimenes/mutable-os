@@ -22,6 +22,7 @@ import { migrateBundledArrangement } from '../../mutable/providers/ib-migration.
 import { report } from '../../mutable/ui.mjs';
 import { cabinetDirectoryDefinition, exactRecordDefinition, mentionSummaryDefinition, semantexLERDefinition, semantexLERKey, semantexIIALERKey, semantexIIBLERKey, semantexIICLERKey } from './definitions.mts';
 
+import { realignmentClaimInquiryDefinition } from './claim-inquiry-view';
 import { newPlacementWork } from './ordered-placement.ts';
 
 function borrowGraphRole(context, role, scope) {
@@ -97,6 +98,7 @@ async function startSemantexLaboratory() {
         : undefined),
       mentionSummaryDefinition(),
       cabinetDirectoryDefinition(() => resources.knowledgeActivation),
+      ...(options.has('realignment') ? [realignmentClaimInquiryDefinition()] : []),
     ],
   });
   window.addEventListener('pagehide', event => { if (!event.persisted) palette.close(); });

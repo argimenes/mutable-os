@@ -1,0 +1,108 @@
+{
+  "instrument": "BlockBinding",
+  "source": "BlockBinding.stx",
+  "status": "candidate",
+  "assertions": [
+    {
+      "id": "assertion:RealignmentIntentionalBlockBinding",
+      "line": 4,
+      "column": 3
+    },
+    {
+      "id": "assertion:RealignmentSharedBlockEditAuthority",
+      "line": 5,
+      "column": 3
+    },
+    {
+      "id": "assertion:RealignmentBindingPersistenceContinuity",
+      "line": 6,
+      "column": 3
+    },
+    {
+      "id": "assertion:RealignmentUnlinkDetachDistinct",
+      "line": 7,
+      "column": 3
+    },
+    {
+      "id": "assertion:RealignmentInstrumentScopedDelivery",
+      "line": 8,
+      "column": 3
+    },
+    {
+      "id": "assertion:RealignmentSemantexAuthorityFidelity",
+      "line": 9,
+      "column": 3
+    },
+    {
+      "id": "assertion:RealignmentBoundedWorkPreservation",
+      "line": 10,
+      "column": 3
+    }
+  ],
+  "roles": [],
+  "dependencies": [],
+  "candidateScenarios": [
+    "Realignment.BindingCycleRefusal",
+    "Realignment.BindingSaveRenameReopen",
+    "Realignment.BoundedQueryPage",
+    "Realignment.DetachIndependence",
+    "Realignment.DetachStaleOrUnavailable",
+    "Realignment.FlintOrdinaryWork",
+    "Realignment.LatestQueryAndCitation",
+    "Realignment.LiveBindingIdentity",
+    "Realignment.LocalSourcePropagationWork",
+    "Realignment.ReadOnlyBinding",
+    "Realignment.SameGuidDifferentCabinet",
+    "Realignment.SemantexStockIsolation",
+    "Realignment.SemantexTypedComposition",
+    "Realignment.SourceAndBoundEditing",
+    "Realignment.UnavailableSourceSave",
+    "Realignment.UnlinkUndoRedo",
+    "Realignment.ViewRetirementIsNotUnlink"
+  ],
+  "sites": [
+    {
+      "element": "InstrumentPanel",
+      "line": 15,
+      "column": 5,
+      "generatedLine": 21
+    },
+    {
+      "element": "BindingSource",
+      "line": 16,
+      "column": 7,
+      "generatedLine": 22
+    },
+    {
+      "element": "BindingContext",
+      "line": 17,
+      "column": 7,
+      "generatedLine": 23
+    },
+    {
+      "element": "BindingInspection",
+      "line": 18,
+      "column": 7,
+      "generatedLine": 24
+    },
+    {
+      "element": "BindingCommands",
+      "line": 19,
+      "column": 7,
+      "generatedLine": 25
+    }
+  ],
+  "declarations": [
+    {
+      "id": "inspection",
+      "kind": "resource",
+      "line": 12,
+      "column": 5,
+      "adapter": "ExactBindingRead",
+      "anchor": "anchor:realignment.binding-inspection-read",
+      "scope": "InstrumentInstance",
+      "policy": "LatestEligibleIntent",
+      "generatedLine": 13
+    }
+  ]
+}
