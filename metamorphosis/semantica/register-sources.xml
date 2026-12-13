@@ -19,6 +19,7 @@
   <adopt path="revisions/semantic-realignment-i.xml" />
   <adopt path="revisions/semantic-realignment-i-completion.xml" />
   <adopt path="revisions/cardex-standoff-i.xml" />
+  <adopt path="revisions/cardex-standoff-i-final-qualification.xml" />
   <siteScope path="metamorphosis/chrysalis-i" />
   <siteScope path="src/knowledge-sqlite" />
 </registerSources>

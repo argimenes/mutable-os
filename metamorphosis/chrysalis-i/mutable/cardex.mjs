@@ -54,7 +54,7 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
   let claimDraft;
   let standoffPanel;
   let standoffScope;
-  /** Open a scoped consumer without starting any work in the background. */
+  /** Open the scoped consumer and check recovery for its pinned Cabinet. */
   function exploreStandoff(start) {
     if (!service.editionStandoff || !reader.standoff || !mayNavigate()) return;
     closeStandoff();
@@ -78,14 +78,16 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
     const dispose = (service.presentStandoff ?? mountStandoffPanel)(detail, controller, lifetime);
     lifetime.addEventListener('abort', dispose, { once: true });
     if (start) controller.selectInverseTarget(start);
+    void controller.enter();
   }
   function closeStandoff() {
     standoffScope?.abort();
     standoffScope = standoffPanel = undefined;
   }
 
-  function mayNavigate() {
-    if (!busy && !attempt && (!claimDraft || claimDraft.canLeave()) && (!standoffPanel || standoffPanel.canLeave())) return true;
+  function mayNavigate(retainStandoffRequest = false) {
+    if (!busy && !attempt && (!claimDraft || claimDraft.canLeave()) &&
+        (retainStandoffRequest || !standoffPanel || standoffPanel.canLeave())) return true;
     notice.textContent = busy ? 'Wait for the submitted operation' : 'Retry or abandon the unconfirmed operation first';
     return false;
   }
@@ -440,7 +442,10 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
   }).catch(error => { if (!signal.aborted) notice.textContent = error.message; });
   refresh();
   return {
-    canClose: mayNavigate,
+    // Workspace retirement uses the host shutdown reason. Standoff has already
+    // retained the immutable request by Cabinet. Ordinary close and navigation
+    // still leave the recovery command in reach, and other drafts keep their guards.
+    canClose: (_closing, reason) => mayNavigate(reason === 'shutdown'),
     closeRevision: () => closeRevision,
     /** Admit an exact navigation request only through the receiver's reader. */
     inspectEntity(target) {

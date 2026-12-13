@@ -6,10 +6,18 @@
   <stx:realises assertion="assertion:CardexStandoffWitnessMaintenance"/>
   <stx:realises assertion="assertion:CardexStandoffInverseInquiry"/>
   <stx:realises assertion="assertion:CardexStandoffInstrumentBoundary"/>
+  <stx:realises assertion="assertion:CardexStandoffConstructivePresentationFidelity"/>
   <stx:presentation>
     <InstrumentPanel title="Standoff exploration" stx:bind-status="controller.panelStatus">
       <CommandButton label="Inspect selected Ink annotation" stx:bind-enabled="controller.canCapture" stx:bind-onRun="controller.capture"/>
-      <StandoffSourceCard stx:bind-source="controller.source"/>
+      <stx:when test="controller.hasMultipleCaptureChoices">
+        <StandoffCaptureChoiceList>
+          <stx:each source="controller.captureChoiceRows" as="choice" key="identity">
+            <StandoffCaptureChoiceButton stx:bind-label="choice.label" stx:bind-enabled="choice.enabled" stx:bind-onRun="choice.select"/>
+          </stx:each>
+        </StandoffCaptureChoiceList>
+      </stx:when>
+      <StandoffSourceCard stx:bind-source="controller.source" stx:bind-onTarget="controller.openKnowledge"/>
       <CommandButton label="Make available in Graph" stx:bind-enabled="controller.canEnrol" stx:bind-onRun="controller.enrol"/>
       <StandoffInverseQuery stx:bind-query="controller.inverseQuery" stx:bind-onMode="controller.setInverseMode" stx:bind-onRun="controller.runInverse" stx:bind-canRun="controller.canRunInverse"/>
       <StandoffResultList stx:bind-page="controller.page" stx:bind-onSelect="controller.inspectMark" stx:bind-onNext="controller.nextPage" stx:bind-onPrevious="controller.previousPage"/>

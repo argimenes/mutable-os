@@ -9,10 +9,12 @@ import { action, el, input } from './ui.mjs';
 /** Render exact capture choices for overlapping marks in the stock view. */
 function mountStandoffCaptureChoices(host, controller) {
   function render() {
-    const choices = controller.candidates();
-    host.replaceChildren(...(choices.length > 1 ? choices.map(mark =>
-      action('Select annotation ' + mark.property + ' · ' + mark.target.id,
-        () => controller.selectCaptured(mark.property))) : []));
+    const choices = controller.hasMultipleCaptureChoices() ? controller.captureChoiceRows() : [];
+    host.replaceChildren(...choices.map(choice => {
+      const select = action(choice.label(), choice.select);
+      select.disabled = !choice.enabled();
+      return select;
+    }));
   }
   const stop = controller.observe(render);
   render();
@@ -42,6 +44,7 @@ export function mountStandoffPanel(host, controller) {
   }
   mode.onchange = () => controller.setInverseMode(mode.value);
   const inverseTarget = el('p');
+  inverseTarget.setAttribute('role', 'status');
   const capture = action('Inspect selected Ink annotation', controller.capture);
   const enrol = action('Make available in Graph', controller.enrol);
   const query = action('Find enrolled annotations', controller.runInverse);
@@ -72,7 +75,7 @@ export function mountStandoffPanel(host, controller) {
       source.append(
         el('p', '', observation.status + ' · ' + observation.observation),
         el('p', '', observation.document + ' · ' + observation.property));
-      if (observation.excerpt) source.append(el('q', '', observation.excerpt));
+      if (observation.excerpt) source.append(el('p', '', 'Excerpt at capture: ' + observation.excerpt));
       if (observation.authoredTarget) source.append(action('Open authored referent ' + observation.authoredTarget.label,
         () => controller.openKnowledge(observation.authoredTarget.target)));
     }

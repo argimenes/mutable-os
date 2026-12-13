@@ -10,7 +10,7 @@ import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { createInterface } from 'node:readline';
 import { createRequire } from 'node:module';
-import { mkdtemp, mkdir, readFile, rm } from 'node:fs/promises';
+import { mkdtemp, mkdir, readFile, rename, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -19,12 +19,14 @@ import { createResolver } from '../../application/index.mjs';
 import { mediaServices } from '../../media/convert.mjs';
 import { localFolder } from '../../host/folder.mjs';
 import { openCabinetKnowledge } from '../../host/cabinet-knowledge.mjs';
+import { prepareInverseBrowserSource, qualifyMountedInverse } from './inverse-browser.mjs';
 
 const { chromium } = createRequire(new URL('../../../../atlas-viewer/package.json', import.meta.url))('playwright-core');
 const workspace = await mkdtemp(path.join(tmpdir(), 'cardex-standoff-browser-'));
 const cabinet = path.join(workspace, 'Cabinet');
 const laboratory = process.env.CARDEX_STANDOFF_LAB === '1';
 const unrelated = process.env.CARDEX_STANDOFF_GROWTH === '1' ? 4 : 0;
+const fidelity = process.env.CARDEX_STANDOFF_FIDELITY === '1';
 let server, browser, page, inspect;
 try {
   await mkdir(path.join(cabinet, '.mutable'), { recursive: true });
@@ -36,7 +38,7 @@ try {
     const create = name => graph.write({ id: crypto.randomUUID(), operationId: crypto.randomUUID(), expected: null,
       fields: { name, type: 'Concept' } }, () => {}, participation).record;
     subject = create('A designated referent');
-    peer = create('A second referent');
+    peer = create('A designated referent');
     const writeClaim = expression => graph.commitClaim({
       cabinet: graph.cabinet, id: crypto.randomUUID(), operationId: crypto.randomUUID(),
       expected: null, expression, kind: null, participants: [], qualifiers: [],
@@ -45,8 +47,11 @@ try {
     contrary = writeClaim('A competing reading');
     graph.deliverAudit();
   } finally { graph.close(); }
-  const repository = createResolver({ ...mediaServices(), storage: await localFolder(cabinet) });
-  const source = await repository.create('Witness.ink', { text: 'The authored passage.' });
+  const storage = await localFolder(cabinet);
+  const repository = createResolver({ ...mediaServices(), storage });
+  const source = await repository.create('Witness.ink', {
+    text: 'The authored passage.\n' + 'Reading material for the representative scroll.\n'.repeat(65),
+  });
   for (const [end, target] of [[12, subject.target], [17, peer.target]])
     source.semantics.dispatch({ kind: 'createProperty', type: 'mutable/entity-reference@1',
       owner: { kind: 'document' }, value: target,
@@ -61,6 +66,9 @@ try {
     await extra.save();
     extra.close();
   }
+  const pagingSource = process.env.CARDEX_STANDOFF_PAGING === '1'
+    ? await prepareInverseBrowserSource(repository, subject.target, peer.target) : undefined;
+  if (pagingSource) pagingSource.binding.token = (await storage.read(pagingSource.binding.key)).token;
   const storedSource = path.join(cabinet, 'Witness.ink');
   const bytes = await readFile(storedSource);
   const authored = JSON.parse(bytes).standoff;
@@ -77,9 +85,13 @@ try {
   page = await browser.newPage({ viewport: { width: 1620, height: 1020 } });
   page.setDefaultTimeout(8000);
   const errors = [], operations = [];
+  let writerRequest;
   page.on('pageerror', error => errors.push(error.message));
   page.on('request', request => {
-    if (request.url().endsWith('/file') && request.postData()) operations.push(request.postDataJSON().op);
+    if (!request.url().endsWith('/file') || !request.postData()) return;
+    const { op } = request.postDataJSON();
+    operations.push(op);
+    if (op === 'knowledge-standoff-write') writerRequest = request;
   });
   if (laboratory) await page.addInitScript(() => history.replaceState(null, '', '/?standoff=1' + location.hash));
   await page.goto(line.match(/http:\/\/\S+/)[0]);
@@ -107,13 +119,32 @@ try {
   const cardex = panel('Cardex');
   await control(cardex, 'Standoff').click();
   await control(cardex, 'Inspect selected Ink annotation').click();
-  await control(cardex, new RegExp('Select annotation ' + authored[0].id + ' ·')).click();
+  const choiceList = laboratory && fidelity ? cardex.getByRole('group', { name: 'Overlapping Ink annotations' }) : cardex;
+  const peerChoice = control(choiceList, 'Select annotation ' + authored[1].id + ' · ' + peer.id);
+  const exactChoice = control(choiceList, 'Select annotation ' + authored[0].id + ' · ' + subject.id);
+  await peerChoice.waitFor();
+  if (laboratory && fidelity) {
+    const previousButton = await exactChoice.elementHandle();
+    await peerChoice.click();
+    await cardex.getByText('Annotation has no Graph enrolment.', { exact: true }).waitFor();
+    assert.equal(await exactChoice.evaluate((button, previous) => button === previous, previousButton), true);
+    await previousButton.dispose();
+  }
+  await exactChoice.click();
   assert.equal(inspect.prepare('SELECT count(*) AS n FROM CardexStandoffMark').get().n, 0);
   await control(cardex, 'Make available in Graph').click();
   await cardex.getByText('Annotation enrolled.', { exact: true }).waitFor();
   const enrolled = inspect.prepare('SELECT guid,propertyId FROM CardexStandoffMark').all();
   assert.equal(enrolled.length, 1);
   assert.equal(enrolled[0].propertyId, authored[0].id);
+  if (fidelity) {
+    await control(cardex, 'Open authored referent ' + subject.id).click();
+    await cardex.locator('.record-form small').getByText(subject.id, { exact: true }).waitFor();
+    assert.equal(await cardex.locator('.record-form small').getByText(peer.id, { exact: true }).count(), 0);
+    await control(cardex, 'Explore enrolled annotations').click();
+    await control(cardex, laboratory ? 'Find marks' : 'Find enrolled annotations').click();
+    await control(cardex, new RegExp(enrolled[0].guid)).click();
+  }
   /** Drive the two presentations' explicit draft controls through one witness. */
   async function attach(label, role) {
     await control(cardex, 'Add enrichment').click();
@@ -129,21 +160,24 @@ try {
   assert.equal(relation.markGuid, enrolled[0].guid);
   assert.equal(relation.targetClaimGuid, claim.id);
   assert.equal(relation.role, 'interprets');
-  if (!laboratory) {
+  if (!laboratory || fidelity) {
     await attach('A competing reading', 'qualifies');
     const second = inspect.prepare('SELECT * FROM CardexStandoffRelation WHERE targetClaimGuid=?').get(contrary.id);
-    const edit = () => control(cardex, 'Edit enrichment ' + second.guid).click();
+    const draftRole = cardex.getByLabel(laboratory ? 'Association role' : 'Enrichment role');
+    const edit = () => laboratory
+      ? control(cardex.getByRole('listitem').filter({ has: control(page, 'A competing reading') }), 'Edit association').click()
+      : control(cardex, 'Edit enrichment ' + second.guid).click();
     await edit();
-    await cardex.getByLabel('Enrichment role').fill('Abandoned draft');
-    await control(cardex, 'Cancel enrichment draft').click();
+    await draftRole.fill('Abandoned draft');
+    await control(cardex, laboratory ? 'Cancel' : 'Cancel enrichment draft').click();
     assert.equal(inspect.prepare('SELECT role FROM CardexStandoffRelation WHERE guid=?').pluck().get(second.guid), 'qualifies');
     await edit();
-    await cardex.getByLabel('Enrichment role').fill('disputes');
-    await control(cardex, 'Commit enrichment').click();
+    await draftRole.fill('disputes');
+    await control(cardex, laboratory ? 'Commit association' : 'Commit enrichment').click();
     await cardex.getByText('Enrichment committed.', { exact: true }).waitFor();
     assert.equal(inspect.prepare('SELECT role FROM CardexStandoffRelation WHERE guid=?').pluck().get(second.guid), 'disputes');
     await edit();
-    await control(cardex, 'Withdraw selected enrichment').click();
+    await control(cardex, laboratory ? 'Withdraw association' : 'Withdraw selected enrichment').click();
     await cardex.getByText('Enrichment committed.', { exact: true }).waitFor();
     assert.deepEqual(inspect.prepare('SELECT guid FROM CardexStandoffRelation').pluck().all(), [relation.guid]);
     assert.equal(inspect.prepare('SELECT expression FROM Claim WHERE guid=?').pluck().get(contrary.id), 'A competing reading');
@@ -162,24 +196,102 @@ try {
   const result = control(cardex, new RegExp(enrolled[0].guid));
   await result.waitFor();
   await result.click();
+  const countOperation = (op) => operations.filter(item => item === op).length;
+  const refreshBefore = countOperation('knowledge-standoff-refresh');
+  const readsBefore = countOperation('knowledge-standoff-read');
   await control(cardex, 'Refresh source observation').click();
   await cardex.getByText('Saved observation refreshed.', { exact: true }).waitFor();
+  const explicitRefresh = { nativeRefreshes: countOperation('knowledge-standoff-refresh') - refreshBefore,
+    dependentStandoffReads: countOperation('knowledge-standoff-read') - readsBefore };
+  assert.deepEqual(explicitRefresh, { nativeRefreshes: 1, dependentStandoffReads: 1 });
 
-  const before = operations.filter(op => op.startsWith('knowledge-')).length;
-  const domWork = await cardex.locator('.record-form').evaluateHandle(node => {
-    let writes = 0;
-    const observer = new MutationObserver(records => { writes += records.length; });
-    observer.observe(node, { subtree: true, childList: true, attributes: true, characterData: true });
-    return () => { writes += observer.takeRecords().length; observer.disconnect(); return writes; };
+  /** Count explicit Knowledge transport and all mutations scoped to the detail
+   * subtree. Also observe elapsed browser time through two frames. */
+  async function measureUnrelatedAction(run) {
+    const knowledgeCount = () => operations.filter(op => op.startsWith('knowledge-')).length;
+    const before = knowledgeCount();
+    const readsBefore = countOperation('read');
+    const domWork = await cardex.locator('.record-form').evaluateHandle(node => {
+      const start = performance.now();
+      let writes = 0;
+      const observer = new MutationObserver(records => { writes += records.length; });
+      observer.observe(node, { subtree: true, childList: true, attributes: true, characterData: true });
+      return async () => {
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        writes += observer.takeRecords().length;
+        observer.disconnect();
+        return { detailMutations: writes, elapsedMs: performance.now() - start };
+      };
+    });
+    await run();
+    const observation = await domWork.evaluate(read => read());
+    await domWork.dispose();
+    const knowledgeRequests = knowledgeCount() - before;
+    assert.equal(knowledgeRequests, 0);
+    assert.equal(observation.detailMutations, 0);
+    const nativeFileReads = countOperation('read') - readsBefore;
+    assert.equal(nativeFileReads, 0);
+    return { knowledgeRequests, nativeFileReads, ...observation };
+  }
+  const typing = await measureUnrelatedAction(async () => {
+    await flow.focus();
+    await page.keyboard.press('End');
+    await page.keyboard.insertText(' Unrelated.');
+    await flow.filter({ hasText: /Unrelated/ }).waitFor();
   });
-  await flow.focus();
-  await page.keyboard.press('End');
-  await page.keyboard.insertText(' Unrelated.');
-  await flow.filter({ hasText: /Unrelated/ }).waitFor();
-  assert.equal(operations.filter(op => op.startsWith('knowledge-')).length, before);
-  const unrelatedCardexMutations = await domWork.evaluate(read => read());
-  await domWork.dispose();
-  assert.equal(unrelatedCardexMutations, 0);
+  await flint.dispatchEvent('pointerdown');
+  const scrollPort = await flow.evaluateHandle(node => {
+    for (let parent = node.parentElement; parent; parent = parent.parentElement) {
+      if (/auto|scroll/.test(getComputedStyle(parent).overflowY) && parent.scrollHeight > parent.clientHeight)
+        return parent;
+    }
+  });
+  assert.ok(await scrollPort.evaluate(node => !!node), 'the mounted Flint flow must have a scrollable ancestor');
+  await scrollPort.evaluate(node => { node.scrollTop = 0; });
+  const scrolling = await measureUnrelatedAction(() => scrollPort.evaluate(node => node.scrollBy(0, 600)));
+  Object.assign(scrolling, await scrollPort.evaluate(node => ({
+    container: node.className, scrollTopChange: node.scrollTop, scrollHeight: node.scrollHeight,
+  })));
+  assert.ok(scrolling.scrollTopChange > 0, 'the mounted Flint flow must actually scroll');
+  await scrollPort.evaluate(node => { node.scrollTop = 0; });
+  await scrollPort.dispose();
+
+  if (fidelity) {
+    await cardex.dispatchEvent('pointerdown');
+    const parked = storedSource + '.parked';
+    await rename(storedSource, parked);
+    await control(cardex, 'Refresh source observation').click();
+    await cardex.getByText(/unavailable · Source unavailable/).first().waitFor();
+    assert.deepEqual(inspect.prepare('SELECT * FROM CardexStandoffRelation').all(), [relation]);
+    await rename(parked, storedSource);
+    await control(cardex, 'Refresh source observation').click();
+    await cardex.getByText('Saved observation refreshed.', { exact: true }).waitFor();
+    const received = Promise.withResolvers(), release = Promise.withResolvers(), completed = Promise.withResolvers();
+    const holdDetail = async route => {
+      const request = route.request().postDataJSON();
+      if (request.op !== 'knowledge-standoff-read' || request.query.kind !== 'record') return route.fallback();
+      try {
+        const response = await route.fetch();
+        assert.equal((await response.json()).id, enrolled[0].guid);
+        received.resolve();
+        await release.promise;
+        await route.fulfill({ response }).catch(() => {});
+        completed.resolve();
+      } catch (error) { received.reject(error); completed.reject(error); }
+    };
+    await page.route('**/file', holdDetail);
+    await control(cardex, 'Refresh source observation').click();
+    await received.promise;
+    await control(cardex, 'Claims').click();
+    release.resolve();
+    await completed.promise;
+    await page.unroute('**/file', holdDetail);
+    assert.equal(await control(cardex, 'Refresh source observation').count(), 0);
+    assert.equal(await cardex.getByText('Saved observation refreshed.', { exact: true }).count(), 0);
+    assert.deepEqual(await readFile(storedSource), bytes);
+  }
+  const paging = pagingSource && await qualifyMountedInverse({ page, cardex, source: pagingSource,
+    writerRequest, subject: subject.target, originalMark: enrolled[0].guid });
   if (!laboratory) {
     await cardex.dispatchEvent('pointerdown');
     await control(cardex, 'Close Cardex').click();
@@ -202,15 +314,19 @@ try {
     await control(cardex, 'Inspect selected Ink annotation').click();
     await control(cardex, new RegExp('Select annotation ' + authored[0].id + ' ·')).click();
     await cardex.getByText('Graph annotation ' + enrolled[0].guid, { exact: true }).waitFor();
-    assert.equal(inspect.prepare('SELECT count(*) AS n FROM CardexStandoffMark').get().n, 1);
+    assert.equal(inspect.prepare('SELECT count(*) AS n FROM CardexStandoffMark WHERE documentGuid=?')
+      .get(JSON.parse(bytes).owner).n, 1);
   }
   assert.deepEqual(errors, []);
   console.log(JSON.stringify({ browser: browser.version(), laboratory, exactOverlappingMark: true,
     inspectionLeavesGraphEmpty: true, attributedExistingClaimEnrichment: true, documentBytesIndependent: true,
     exactLiveNavigation: true, boundedInverse: true, savedRefresh: true,
-    ...(laboratory ? {} : { transcludedOccurrenceResolvesSameGraphMark: true, distinctClaimRelations: true,
+    ...(!laboratory && { transcludedOccurrenceResolvesSameGraphMark: true }),
+    ...((!laboratory || fidelity) && { distinctClaimRelations: true,
       canceledDraftAndAmendment: true, withdrawalPreservesClaimAndPeer: true }),
-    unrelatedOpenDocuments: unrelated, typingKnowledgeRequests: 0, unrelatedCardexMutations }, null, 2));
+    ...(fidelity && { exactAuthoredReferent: subject.id, sameLabelPeer: peer.id, sourceUnavailableThenRestored: true,
+      retiredDependentRead: true }),
+    unrelatedOpenDocuments: unrelated, typing, scrolling, explicitRefresh, paging }, null, 2));
 } catch (error) {
   if (page) console.error(await page.locator('body').innerText().catch(() => ''));
   throw error;

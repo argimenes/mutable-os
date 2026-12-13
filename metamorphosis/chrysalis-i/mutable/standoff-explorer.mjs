@@ -20,6 +20,8 @@ export function createStandoffExplorer({ reader, writer, edition, openKnowledge,
   const scope = reader.lifetime ? AbortSignal.any([lifetime, reader.lifetime]) : lifetime;
   const currentRead = latestQuery(scope);
   const currentSearch = latestQuery(scope);
+  const currentRefresh = latestQuery(scope);
+  const currentInverse = latestQuery(scope);
   /** Keep scoped failures in this panel's status instead of the Desktop notice. */
   function readWithinIntent(schedule, load, show, failure = showError) {
     return schedule(async signal => {
@@ -30,26 +32,44 @@ export function createStandoffExplorer({ reader, writer, edition, openKnowledge,
   const read = (load, show, failure) => readWithinIntent(currentRead, load, show, failure);
   const search = (load, show) => readWithinIntent(currentSearch, load, show);
   const observers = new Set();
-  /** The selected mark identity invalidates late detail and command publication. */
+  /** This presentation turn owns publication for the selected mark. An explicit
+   * mutation takes a new turn so an earlier detail read cannot hide its result. */
   let selection = 0;
-  let cabinet, live, record, selectedAddress, lastObservation, selectedGraphTarget, pageReceipt;
-  let mode = 'authored-target', page = emptyPage(), cursors = [undefined];
-  let draft, pending, busy = false, panelStatus = '', inverseStatus = '', candidates = [];
+  let cabinet, live, record, selectedAddress, lastObservation, selectedGraphTarget;
+  let mode = 'authored-target', page = emptyPage();
+  /** The current inverse session owns an opaque revision and a keyset cursor
+   * per zero-based page. Its first cursor is undefined, including on return.
+   * Replacing the session retires every cursor together. */
+  let pageSession;
+  /** The active capture owns detached rows in Edition order, keyed by qualified source address. */
+  let captureChoices = new Map();
+  let draft, busy = false, panelStatus = '', inverseStatus = '';
+  /** One unsettled logical request for this Cabinet. A newly mounted receiver
+   * may look up its receipt but cannot submit the previous receiver's effect. */
+  let pending, receiptOnly = false;
   function changed() { for (const receive of observers) receive(); }
   function showError(error) { if (!scope.aborted) { panelStatus = error.message; changed(); } }
   scope.addEventListener('abort', () => {
-    candidates = []; live = record = selectedAddress = lastObservation = draft = undefined;
+    replaceCaptureChoices([]); live = record = selectedAddress = lastObservation = draft = undefined;
+    pageSession = undefined;
     page = emptyPage();
     panelStatus = 'Reopen CARDex to acquire the current Cabinet.';
     changed();
     observers.clear();
   }, { once: true });
 
+  /** Resolve the pinned reader's durable scope. Re-entry may discover exactly
+   * one retained request without reading source bytes or granting a mutation. */
   async function identity(signal) {
     const id = await reader.referenceCabinet(signal);
     signal?.throwIfAborted();
     cabinet = id;
-    pending ??= recovery.get(id);
+    if (!pending && recovery.has(id)) {
+      pending = recovery.get(id);
+      receiptOnly = true;
+      panelStatus = 'Outcome unconfirmed. Retry the unchanged request.';
+      changed();
+    }
     return id;
   }
   function liveFromEdition(address = selectedAddress) {
@@ -65,6 +85,30 @@ export function createStandoffExplorer({ reader, writer, edition, openKnowledge,
       live = liveFromEdition();
     }
   }
+  /** Keep one detached choice per qualified source address while it survives
+   * recapture. Each row resolves its current capture at dispatch, so reordering
+   * or changing the referent label preserves both handle and exact selection. */
+  /* <site id="standoff.retain-capture-choice-rows" contributes="assertion:CardexStandoffConstructivePresentationFidelity"/> */
+  function replaceCaptureChoices(captures) {
+    const previous = captureChoices;
+    captureChoices = new Map(captures.map(capture => {
+      const identity = JSON.stringify([cabinet, capture.document, capture.property]);
+      const retained = previous.get(identity);
+      if (retained) {
+        retained.capture = capture;
+        return [identity, retained];
+      }
+      // The row remains stable while its detached capture fields can be replaced.
+      const choice = { capture, row: {
+        identity,
+        label: () => 'Select annotation ' + choice.capture.property + ' · ' + choice.capture.target.id,
+        enabled: () => !scope.aborted && !busy && captureChoices.get(identity) === choice,
+        select() { if (choice.row.enabled()) return selectLive(choice.capture); },
+      } };
+      return [identity, choice];
+    }));
+  }
+
   function selectLive(choice) {
     if (busy || scope.aborted) return;
     const version = ++selection;
@@ -83,7 +127,7 @@ export function createStandoffExplorer({ reader, writer, edition, openKnowledge,
   function selectMark(target) {
     if (busy || scope.aborted || target.cabinet !== cabinet || target.namespace !== markNamespace) return;
     const version = ++selection;
-    candidates = [];
+    replaceCaptureChoices([]);
     live = record = selectedAddress = lastObservation = draft = undefined;
     panelStatus = 'Reading Graph annotation.';
     changed();
@@ -94,93 +138,117 @@ export function createStandoffExplorer({ reader, writer, edition, openKnowledge,
       changed();
     }).catch(showError);
   }
+  /** Describe the last explicit saved observation alongside any live capture.
+   * The excerpt is detached and no display render resolves Ink geometry. */
   function currentSource() {
     if (!selectedAddress) return;
-    // Recompute local eligibility only on actions. The detached display may
-    // show a captured excerpt, but navigation and writing never use its extent.
-    if (live) return { ...selectedAddress, scope: 'Exact in the lending Ink Edition at capture',
+    if (live && !lastObservation) return { ...selectedAddress, scope: 'Exact in the lending Ink Edition at capture',
       status: 'verified-live', observation: live.binding ? 'Acknowledged at capture · Navigation rechecks the mark' : 'Observed at capture · Save before enrolment',
       excerpt: live.excerpt, authoredTarget: named(live.target) };
     if (!record) return;
     const { source } = record;
     const status = lastObservation?.status ?? (source.observed === 'withdrawn' ? 'withdrawn' : 'stale');
-    const note = status === 'verified-saved' ? 'Observed exact saved source' :
+    const note = lastObservation?.note ?? (status === 'verified-saved' ? 'Observed exact saved source' :
       status === 'withdrawn' ? 'Absent in the last verified saved image' :
-      status === 'unavailable' ? 'Source was unavailable on explicit refresh' : 'Last saved observation, current location unverified';
+      status === 'unavailable' ? 'Source unavailable · Last verified observation retained' :
+      'Last saved observation, current location unverified');
     return { document: source.document, property: source.property, scope: source.key,
-      status, observation: note,
+      status, observation: note, excerpt: live?.excerpt,
       ...(source.authoredEntity && { authoredTarget: named(cabinetKnowledgeTarget(cabinet, 'entities', source.authoredEntity)) }) };
   }
   function graphMark(id) { return { cabinet, namespace: markNamespace, id }; }
+
+  /** Read a page of the selected query using its session revision, even when
+   * returning to the first page without a cursor. Failed reads retain the
+   * currently qualified page. A stale response retires the whole session. */
+  /* <site id="standoff.read-inverse-page" contributes="assertion:CardexStandoffInverseSessionCoherence"/> */
   function readPage(index) {
-    if (!selectedGraphTarget || busy || scope.aborted) return;
-    const target = selectedGraphTarget.target, queryMode = mode, after = cursors[index];
-    const version = ++selection;
+    const session = pageSession;
+    if (!session || busy || scope.aborted) return;
+    const { target, mode, revision, cursors } = session;
+    const after = cursors[index];
+    function showUnavailable(message) {
+      if (pageSession !== session) return;
+      inverseStatus = message;
+      changed();
+    }
     inverseStatus = 'Reading enrolled annotations.';
     changed();
-    return read(async signal => {
+    return readWithinIntent(currentInverse, async signal => {
       if (target.cabinet !== await identity(signal)) throw Error('Select a record in this Cabinet.');
-      return readMark({ kind: 'inverse', mode: queryMode, target, limit: 12,
-        ...(after && { after, revision: pageReceipt?.revision }) }, signal);
+      return readMark({ kind: 'inverse', mode, target, limit: 12,
+        ...(after !== undefined && { after }), ...(revision !== undefined && { revision }) }, signal);
     }, result => {
-      if (version !== selection) return;
-      pageReceipt = result;
-      cursors.length = index + 1;
-      if (result.next) cursors.push(result.next);
-      const rows = result.rows.map(row => ({ target: graphMark(row.id),
-        label: row.label + ' · ' + row.id, status: row.observed === 'withdrawn' ? 'withdrawn' : 'stale' }));
-      inverseStatus = result.status === 'stale' ? 'Graph changed. Run the inverse query again.' :
-        rows.length ? 'Enrolled marks only' : 'No enrolled marks match.';
-      page = { rows, status: inverseStatus, hasNext: !!result.next, hasPrevious: index > 0 };
-      pageIndex = index;
+      if (pageSession !== session) return;
+      if (result?.status !== 'stale' && (result?.status !== 'available' || result.revision === undefined))
+        return showUnavailable('Enrolled annotations unavailable.');
+      if (result.status === 'stale' || (revision !== undefined && result.revision !== revision)) {
+        clearInverseSession('Graph changed. Run the inverse query again.');
+      } else {
+        session.revision = result.revision;
+        session.index = index;
+        cursors.length = index + 1;
+        if (result.next) cursors.push(result.next);
+        const rows = result.rows.map(row => ({ target: graphMark(row.id),
+          label: row.label + ' · ' + row.id, status: row.observed === 'withdrawn' ? 'withdrawn' : 'stale' }));
+        inverseStatus = rows.length ? 'Enrolled marks only' : 'No enrolled marks match.';
+        page = { rows, status: inverseStatus, hasNext: !!result.next, hasPrevious: index > 0 };
+      }
       changed();
-    }, error => { if (!scope.aborted) { inverseStatus = error.message; changed(); } });
+    }, error => showUnavailable('Enrolled annotations unavailable · ' + error.message));
   }
-  let pageIndex = 0;
-  function resetPage() {
-    ++selection;
-    cursors = [undefined]; pageIndex = 0;
-    pageReceipt = undefined;
-    page = emptyPage();
-    inverseStatus = 'Enrolled marks only';
-  }
-  function selectInverseTarget(target) { selectedGraphTarget = target; resetPage(); changed(); }
 
-  /** Keep the exact immutable operation before dispatch. A late acknowledgement
-   * may establish an outcome while the panel is gone; the next acquisition can
-   * recover it without rereading a physical source. */
+  /** Clear revision, rows and navigation together, retaining the query criteria. */
+  function clearInverseSession(status = 'Enrolled marks only') {
+    pageSession = undefined;
+    page = emptyPage();
+    inverseStatus = status;
+  }
+  function selectInverseTarget(target) { selectedGraphTarget = target; clearInverseSession(); changed(); }
+
+  /** Retain the exact request and origin before dispatch. Only a still-eligible
+   * receiver may consume its acknowledgement or publish the subsequent detail. */
+  /* <site id="standoff.retain-writer-outcome" contributes="assertion:CardexStandoffActivationAndReceiptContinuity"/> */
   async function submit(change) {
     if (!writer || !cabinet || busy || scope.aborted) return;
+    const recovering = !change;
     if (change) {
       if (pending) return;
-      pending = { change: Object.freeze(structuredClone(change)), origin: writer.captureOrigin() };
+      const image = structuredClone(change);
+      if (image.kind === 'enrol') Object.freeze(image.binding);
+      if (image.kind === 'associate') Object.freeze(image.target);
+      pending = Object.freeze({ change: Object.freeze(image), origin: writer.captureOrigin() });
+      receiptOnly = false;
       recovery.set(cabinet, pending);
     }
     if (!pending) return;
-    const held = pending, version = selection, address = selectedAddress;
+    const held = pending, version = ++selection, address = selectedAddress;
+    function clearPending() {
+      if (recovery.get(cabinet) === held) recovery.delete(cabinet);
+      pending = undefined;
+      receiptOnly = false;
+    }
     busy = true;
     panelStatus = 'Awaiting the Graph writer.';
     changed();
     try {
-      const result = await writer.write(held.change, held.origin);
+      const result = await writer.write(held.change, held.origin, receiptOnly);
       if (scope.aborted) return;
-      if (recovery.get(cabinet) === held) recovery.delete(cabinet);
-      pending = undefined;
+      clearPending();
       if (version !== selection) return;
       draft = undefined;
+      const acknowledgement = recovering ? 'Original Standoff outcome confirmed.' :
+        held.change.kind === 'enrol' ? 'Annotation enrolled.' : 'Enrichment committed.';
+      panelStatus = acknowledgement;
       const markId = held.change.kind === 'enrol' ? result.id : held.change.markId;
       await read(signal => readMark({ kind: 'record', id: markId }, signal), value => {
-        if (version !== selection || selectedAddress !== address) return;
-        useRecord(value);
-        panelStatus = held.change.kind === 'enrol' ? 'Annotation enrolled.' : 'Enrichment committed.';
-      });
+        if (version === selection && selectedAddress === address) useRecord(value);
+      }, error => { panelStatus = acknowledgement + ' · ' + error.message; });
     } catch (error) {
       if (scope.aborted) return;
-      if (error.code !== 'uncertain') {
-        if (recovery.get(cabinet) === held) recovery.delete(cabinet);
-        pending = undefined;
-      }
-      panelStatus = error.code === 'uncertain' ? 'Outcome unconfirmed. Retry the unchanged request.' : error.message;
+      if (error.code === 'not-committed' || (!recovering && error.code !== 'uncertain')) clearPending();
+      panelStatus = error.code === 'uncertain' ? 'Outcome unconfirmed. Retry the unchanged request.' :
+        pending ? 'Outcome unconfirmed. ' + error.message : error.message;
     } finally { busy = false; if (!scope.aborted) changed(); }
   }
   function changeDraft(fields) {
@@ -195,11 +263,10 @@ export function createStandoffExplorer({ reader, writer, edition, openKnowledge,
   const controller = {
     observe(receive) { observers.add(receive); return () => observers.delete(receive); },
     selectInverseTarget,
-    candidates: () => candidates,
-    selectCaptured: property => {
-      const candidate = candidates.find(candidate => candidate.property === property);
-      if (candidate) return selectLive(candidate);
-    },
+    /** Explicit tab or inverse-inquiry entry discovers recovery under this acquisition. */
+    enter() { return identity(scope).catch(showError); },
+    hasMultipleCaptureChoices: () => captureChoices.size > 1,
+    captureChoiceRows: () => Array.from(captureChoices.values(), choice => choice.row),
     canLeave: () => !busy && !pending,
     panelStatus: () => panelStatus,
     source: currentSource,
@@ -211,10 +278,11 @@ export function createStandoffExplorer({ reader, writer, edition, openKnowledge,
       try {
         const key = await identity(scope);
         if (version !== selection) return;
-        candidates = lending?.capture(key) ?? [];
-        if (candidates.length === 1) return selectLive(candidates[0]);
+        const selected = lending?.capture(key) ?? [];
+        replaceCaptureChoices(selected);
+        if (selected.length === 1) return selectLive(selected[0]);
         selectedAddress = record = live = lastObservation = draft = undefined;
-        panelStatus = candidates.length ? 'Choose the exact overlapping annotation.' : 'Select a native Entity-reference annotation in Ink.';
+        panelStatus = selected.length ? 'Choose the exact overlapping annotation.' : 'Select a native Entity-reference annotation in Ink.';
         changed();
       } catch (error) { showError(error); }
     },
@@ -230,13 +298,19 @@ export function createStandoffExplorer({ reader, writer, edition, openKnowledge,
       return submit({ kind: 'enrol', operationId: crypto.randomUUID(), binding: current.binding, property: current.property });
     },
     inverseQuery: () => ({ target: selectedGraphTarget, mode, status: inverseStatus }),
-    setInverseMode(next) { if (next !== mode && !busy) { mode = next; resetPage(); changed(); } },
+    setInverseMode(next) { if (next !== mode && !busy) { mode = next; clearInverseSession(); changed(); } },
     canRunInverse: () => !!selectedGraphTarget && !busy && !scope.aborted,
-    runInverse() { resetPage(); return readPage(0); },
+    /** Start a new first page with no prior revision or cursor history. */
+    runInverse() {
+      if (!controller.canRunInverse()) return;
+      clearInverseSession();
+      pageSession = { target: selectedGraphTarget.target, mode, revision: undefined, index: 0, cursors: [undefined] };
+      return readPage(0);
+    },
     page: () => page,
     inspectMark: selectMark,
-    nextPage: () => { if (page.hasNext) return readPage(pageIndex + 1); },
-    previousPage: () => { if (page.hasPrevious) return readPage(pageIndex - 1); },
+    nextPage: () => { if (page.hasNext) return readPage(pageSession.index + 1); },
+    previousPage: () => { if (page.hasPrevious) return readPage(pageSession.index - 1); },
     record: () => record && { target: graphMark(record.id), source: currentSource(),
       associationsComplete: record.associationsComplete,
       associations: record.associations.map(relation => ({ id: relation.id, role: relation.role,
@@ -250,21 +324,35 @@ export function createStandoffExplorer({ reader, writer, edition, openKnowledge,
       changed();
     },
     canRefresh: () => !!record && editable(),
-    async refreshSource() {
+    /** Admit one refresh and its dependent detail read as a single latest intent.
+     * The host can finish an older explicit verification. Only the eligible
+     * intent may settle the presentation, including a refusal from either read. */
+    /* <site id="standoff.refresh-observation-intent" contributes="assertion:CardexStandoffObservationIntentCoherence"/> */
+    refreshSource() {
       if (!controller.canRefresh()) return;
       const id = record.id, version = selection, local = liveFromEdition();
-      try {
+      panelStatus = 'Verifying saved source.';
+      changed();
+      return readWithinIntent(currentRefresh, async signal => {
         const observation = await writer.refresh(id, local?.binding);
-        if (version !== selection || scope.aborted) return;
+        signal.throwIfAborted();
+        if (version !== selection) return;
+        const updated = await readMark({ kind: 'record', id }, signal);
+        if (!updated) throw Error('Enrolled annotation details are unavailable.');
+        return { observation, updated };
+      }, reply => {
+        if (!reply || version !== selection) return;
+        const { observation, updated } = reply;
+        useRecord(updated);
         lastObservation = observation;
-        live = liveFromEdition();
-        await read(signal => readMark({ kind: 'record', id }, signal), value => {
-          if (version !== selection) return;
-          useRecord(value);
-          panelStatus = observation.message ?? (observation.status === 'withdrawn' ? 'Saved withdrawal verified.' : 'Saved observation refreshed.');
-          changed();
-        });
-      } catch (error) { showError(error); }
+        panelStatus = observation.message ?? (observation.status === 'withdrawn' ? 'Saved withdrawal verified.' :
+          observation.status === 'unavailable' ? 'Saved source unavailable.' : 'Saved observation refreshed.');
+        changed();
+      }, error => {
+        if (version !== selection) return;
+        lastObservation = { status: 'stale', note: 'Refresh unconfirmed · Last verified observation retained' };
+        showError(error);
+      });
     },
     canNavigate: () => !!selectedAddress && !scope.aborted,
     navigateSource() {
@@ -309,7 +397,7 @@ export function createStandoffExplorer({ reader, writer, edition, openKnowledge,
       if (canWithdraw()) return submit({ kind: 'withdraw', operationId: crypto.randomUUID(), markId: record.id,
         associationId: draft.id, expected: draft.revision });
     },
-    canRecover: () => !!pending && !busy && !scope.aborted,
+    canRecover: () => !!writer && !!pending && !busy && !scope.aborted,
     recover: () => submit(),
     cancel() { if (editable()) { draft = undefined; changed(); } },
   };

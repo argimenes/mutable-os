@@ -72,7 +72,8 @@ export async function connectDesktop() {
       // A 400 can also mean the file was installed and its acknowledgement failed.
       if (response?.status === 409)
         throw Object.assign(Error('Destination changed on disk', { cause }), { code: 'conflict' });
-      if (['knowledge-write', 'knowledge-confirm-reference', 'knowledge-commit-claim'].includes(op) && response?.status !== 403)
+      if (['knowledge-write', 'knowledge-confirm-reference', 'knowledge-commit-claim', 'knowledge-standoff-write'].includes(op) &&
+          response?.status !== 403)
         throw Object.assign(Error('Knowledge acknowledgement lost. Retry the same unchanged operation.', { cause }), {
           code: 'uncertain',
         });

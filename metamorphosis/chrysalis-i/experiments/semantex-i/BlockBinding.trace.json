@@ -45,6 +45,7 @@
     "CardexStandoff.CopyAndTransclusion",
     "CardexStandoff.ExactEnrolment",
     "CardexStandoff.RealisedInstrumentEconomy",
+    "CardexStandoffFinal.PreserveIntegratedEconomy",
     "Realignment.BindingCycleRefusal",
     "Realignment.BindingSaveRenameReopen",
     "Realignment.BoundedQueryPage",

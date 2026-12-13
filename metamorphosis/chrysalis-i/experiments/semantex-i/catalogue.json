@@ -1,7 +1,8 @@
 {
   "__glossary": {
     "occurrence": "../../../ontology/glossary.md#term-occurrence",
-    "capability": "../../../ontology/glossary.md#term-capability"
+    "capability": "../../../ontology/glossary.md#term-capability",
+    "standoffProperty": "../../../ontology/glossary.md#concept-standoff-property"
   },
   "roots": [
     "InstrumentPanel"
@@ -41,6 +42,7 @@
         "BindingContext",
         "BindingInspection",
         "BindingCommands",
+        "StandoffCaptureChoiceList",
         "StandoffSourceCard",
         "StandoffInverseQuery",
         "StandoffResultList",
@@ -404,10 +406,25 @@
       },
       "children": []
     },
+    "StandoffCaptureChoiceList": {
+      "module": "./standoff-components",
+      "props": {},
+      "children": ["StandoffCaptureChoiceButton"]
+    },
+    "StandoffCaptureChoiceButton": {
+      "module": "./standoff-components",
+      "props": {
+        "label": "accessor:string",
+        "enabled": "accessor:boolean",
+        "onRun": "callback:void"
+      },
+      "children": []
+    },
     "StandoffSourceCard": {
       "module": "./standoff-components",
       "props": {
-        "source": "accessor:standoff-source-view"
+        "source": "accessor:standoff-source-view",
+        "onTarget": "callback:knowledge-target"
       },
       "children": []
     },
@@ -888,6 +905,8 @@
       "module": "./standoff-contracts",
       "bindings": {
         "panelStatus": "accessor:string",
+        "hasMultipleCaptureChoices": "accessor:boolean",
+        "captureChoiceRows": "accessor:StandoffCaptureChoice",
         "source": "accessor:standoff-source-view",
         "inverseQuery": "accessor:standoff-inverse-query",
         "setInverseMode": "callback:standoff-inverse-mode",
@@ -930,6 +949,15 @@
     }
   },
   "rows": {
+    "accessor:StandoffCaptureChoice": {
+      "identity": "identity",
+      "bindings": {
+        "identity": "string",
+        "label": "accessor:string",
+        "enabled": "accessor:boolean",
+        "select": "callback:void"
+      }
+    },
     "accessor:EntityRow": {
       "identity": "identity",
       "bindings": {

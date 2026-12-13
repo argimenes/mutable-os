@@ -59,7 +59,22 @@ export interface EnrichmentDraft {
   readonly canCancel: boolean;
   readonly canSearch: boolean;
 }
+/** Detached selection command for one exact captured mark in this occurrence. */
+export interface StandoffCaptureChoice {
+  /** Cabinet, Document and Property identity retained while the capture survives. */
+  readonly identity: string;
+  /** Describes the local Property and its currently captured exact referent. */
+  readonly label: Accessor<string>;
+  /** False when the choice or its receiver retires, or a write is pending. */
+  readonly enabled: Accessor<boolean>;
+  /** Select the current capture of this identity through the shared controller. */
+  select(): void;
+}
 export interface StandoffExplorerController {
+  /** Only overlapping captures require a chooser. */
+  hasMultipleCaptureChoices: Accessor<boolean>;
+  /** Iterate stable handles in this explicit capture's order. */
+  captureChoiceRows: Accessor<readonly StandoffCaptureChoice[]>;
   panelStatus: Accessor<string>;
   source: Accessor<StandoffSourceView | undefined>;
   canCapture: Accessor<boolean>; capture(): void;

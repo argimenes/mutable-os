@@ -1,0 +1,119 @@
+(node:21734) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:21735) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Mutable II
+Desktop
+Cabinet
+Save Workspace
+Profile
+Appearance
+System
+Slate
+Cabinet
+Flint
+Cabinet
+LER
+Cardex
+Scry
+LER · Semantex
+LER · Semantex II-A
+LER · Semantex II-B
+LER · Semantex II-C
+Exact Entity · Semantex
+Mention Summary · Semantex
+Cabinet Directory · Semantex
+Flint
+×
+Witness.inkRoute assigned
+New
+Open external
+Save
+Copy to Cabinet
+Block binding
+Inspect annotation
+Venetian
+Contemporary
+125% text
+Reading defaults
+Undo
+Redo
+LER
+Scry
+LER · Semantex
+LER · Semantex II-A
+LER · Semantex II-B
+LER · Semantex II-C
+Mention Summary · Semantex
+New Window
+Close tab
+Cabinet files
+↻
+▤ Receiver.ink
+▤ Witness.ink
+Witness.ink
+The authored passage.
+Cardex
+×
+Entities
+Claims
+Relationships
+Document
+Standoff
+Select annotation p1 · 19b1282c-9842-4d91-8db4-20d160d34441Select annotation p2 · c42edb5e-4e71-4466-adc1-6b7e8bf1aa3a
+Standoff exploration
+
+Annotation enrolled.
+
+Inspect selected Ink annotation
+Authored source
+
+verified-live · Acknowledged at capture · Navigation rechecks the mark
+
+Document cd4ff222-b9c8-4802-8df2-65cbff3c0ded · Property p1 · Exact in the lending Ink Edition at capture
+
+Excerpt at capture: The authored
+
+Observed authored target: 19b1282c-9842-4d91-8db4-20d160d34441 · 19b1282c-9842-4d91-8db4-20d160d34441
+
+Make available in Graph
+Enrolled marks only
+
+Select Knowledge in CARDex to start inquiry
+
+Find Marks By
+Authored reference
+Independent enrichment
+Find marks
+
+PreviousNext
+Graph-side mark
+mutable/enrolled-standoff@1 · 30311bd6-11f4-45fe-906d-c7d10d053f72
+
+verified-live · Acknowledged at capture · Navigation rechecks the mark
+
+Document cd4ff222-b9c8-4802-8df2-65cbff3c0ded · Property p1 · Exact in the lending Ink Edition at capture
+
+Excerpt at capture: The authored
+
+Observed authored target: 19b1282c-9842-4d91-8db4-20d160d34441 · 19b1282c-9842-4d91-8db4-20d160d34441
+
+Independently authored Graph associations (outgoing)
+Refresh source observationNavigate to exact current markAdd enrichment
+
+Cabinet Knowledge is available.
+Check Knowledge availability
+Cabinet open · Cabinet
+node:internal/modules/run_main:122
+    triggerUncaughtException(
+    ^
+
+locator.click: Timeout 8000ms exceeded.
+Call log:
+[2m  - waiting for locator('.pane').filter({ has: locator('.titlebar strong').filter({ hasText: /^Cardex$/ }) }).getByRole('button', { name: 'Open authored referent 19b1282c-9842-4d91-8db4-20d160d34441', exact: true })[22m
+
+    at /Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/qualification/cardex-standoff-i/browser.mjs:119:67 {
+  name: 'TimeoutError'
+}
+
+Node.js v22.12.0

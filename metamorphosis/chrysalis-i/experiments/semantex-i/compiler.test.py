@@ -89,6 +89,24 @@ class SemantexStaticBindings(unittest.TestCase):
         with self.assertRaisesRegex(CompileError, r'StandoffExplorer\.stx:[0-9]+:[0-9]+: .*Binding type'):
             compile_instrument(name, adverse)
 
+    def test_standoff_compiles_exact_capture_choices_and_referent_navigation(self):
+        name = 'StandoffExplorer.stx'
+        source = (HERE / name).read_text()
+        generated, trace = compile_instrument(name, source)
+        self.assertEqual((generated, trace), compile_instrument(name, source))
+        self.assertIn('<For each={controller.captureChoiceRows()}>', generated)
+        self.assertIn('<Show when={controller.hasMultipleCaptureChoices()}>', generated)
+        self.assertIn('onTarget={controller.openKnowledge}', generated.split('<StandoffSourceCard', 1)[1].split('/>', 1)[0])
+        for valid, invalid, diagnostic in [
+            ('key="identity"', 'key="label"', 'identity key'),
+            ('choice.label"', 'choice.select"', 'Binding type'),
+            ('stx:bind-onTarget="controller.openKnowledge"', 'stx:bind-onTarget="controller.enrol"', 'Binding type'),
+        ]:
+            with self.subTest(invalid=invalid):
+                self.assertIn(valid, source)
+                with self.assertRaisesRegex(CompileError, rf'{name}:[0-9]+:[0-9]+: .*{diagnostic}'):
+                    compile_instrument(name, source.replace(valid, invalid, 1))
+
 
 if __name__ == '__main__':
     unittest.main()

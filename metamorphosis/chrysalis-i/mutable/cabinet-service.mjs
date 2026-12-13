@@ -156,16 +156,19 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
       }
       if (!change || Object.hasOwn(change, 'actorGuid')) throw Error('Supply an attributed Standoff command');
       const participation = identity?.captureWrite(request.participation, request.origin);
-      const staged = {};
-      if (change.kind === 'enrol') {
+      const staged = { receiptOnly: request.receiptOnly === true };
+      if (change.kind === 'enrol' && !staged.receiptOnly) {
         if (!change.binding) throw Error('Select the acknowledged saved source');
         try {
           staged.observation = await observeCardexSavedMark({ ...inputs, binding: change.binding, property: change.property });
         } catch (error) { staged.error = error; }
       }
       try {
+        // The source read may have yielded to Cabinet or writer retirement.
+        // Refuse before touching a released store and recheck inside the ledger.
+        eligible();
         const result = root.knowledge.commitStandoff(change, eligible, participation, staged);
-        recoverKnowledgeAudit(root.knowledge);
+        if (!staged.receiptOnly) recoverKnowledgeAudit(root.knowledge);
         return result;
       } catch (error) {
         if (/^SQLITE_(IOERR|FULL|CORRUPT|CANTOPEN)/.test(error.code ?? ''))

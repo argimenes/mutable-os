@@ -79,8 +79,9 @@ export type StandoffWrite =
 export interface StandoffWriter {
   /** Origin captured before entering native asynchronous authority. */
   captureOrigin(): string | undefined;
-  /** Submit or recover one immutable request under its durable receipt. */
-  write(change: StandoffWrite, origin?: string): Promise<{ readonly id: string }>;
+  /** Submit an immutable request. Receipt-only recovery can retrieve an established
+   * outcome under this acquisition and refuses fresh mutation admission. */
+  write(change: StandoffWrite, origin?: string, receiptOnly?: boolean): Promise<{ readonly id: string }>;
   /** Verify one saved source and replace only its derived observation. */
   refresh(markId: string, binding?: SavedReferenceBinding): Promise<{
     readonly status: 'verified-saved' | 'withdrawn' | 'unavailable'; readonly message?: string;

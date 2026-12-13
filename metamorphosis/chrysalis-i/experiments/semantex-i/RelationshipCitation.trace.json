@@ -42,6 +42,7 @@
     "CardexStandoff.InverseMeaning",
     "CardexStandoff.RealisedInstrumentEconomy",
     "CardexStandoff.UnknownIsNotWithdrawn",
+    "CardexStandoffFinal.PreserveIntegratedEconomy",
     "Realignment.AnnotationOriginNotOwnership",
     "Realignment.AssociationWitnessNavigation",
     "Realignment.DistinctAssociationSameEndpoints",

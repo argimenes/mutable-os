@@ -227,12 +227,15 @@ export function openCabinetKnowledge(root) {
       },
       /** Reuse the canonical ledger and declared participation. A retry checks
        * the original request and does not require the earlier file to survive. */
+      /* <site id="standoff.qualify-writer-receipt" contributes="assertion:CardexStandoffActivationAndReceiptContinuity"/> */
       commitStandoff(change, eligible, participation, staged) {
         verifyCurrentStore();
         const { kind, operationId } = change;
         const prior = foundation.operationOutcome(operationId);
         if (prior.status === 'unavailable') throw authorityError('uncertain', prior.diagnostics.join(' · '));
         const retry = prior.status === 'committed';
+        if (staged?.receiptOnly && !retry)
+          throw authorityError('not-committed', 'No committed Standoff outcome was found for this request.');
         const actor = retry ? undefined : participation?.actor;
         if (!retry && !actor) throw Error('Select a Profile with a declared Actor before committing.');
         const request = { kind, operationId, actorGuid: retry ? prior.actorGuid : actor.id };

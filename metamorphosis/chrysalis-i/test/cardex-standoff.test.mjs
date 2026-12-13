@@ -36,12 +36,12 @@ async function standoffFixture(t) {
   const acquire = role => call('knowledge-acquire', { root: activation, role });
   const reader = await acquire('reader');
   const graphArgs = { root: activation, cabinet: reader.cabinet };
-  const read = query => call('knowledge-standoff-read', { ...graphArgs, ticket: reader.ticket, query });
+  const read = (query, ticket = reader.ticket) => call('knowledge-standoff-read', { ...graphArgs, ticket, query });
   const writer = await acquire('standoff-writer');
-  const write = (change, ticket = writer.ticket) => call('knowledge-standoff-write',
-    { ...graphArgs, ticket, participation, origin: participation, change });
-  const refresh = (id, binding) => call('knowledge-standoff-refresh',
-    { ...graphArgs, ticket: writer.ticket, markId: id, binding });
+  const write = (change, ticket = writer.ticket, receiptOnly = false) => call('knowledge-standoff-write',
+    { ...graphArgs, ticket, participation, origin: participation, change, receiptOnly });
+  const refresh = (id, binding, ticket = writer.ticket) => call('knowledge-standoff-refresh',
+    { ...graphArgs, ticket, markId: id, binding });
   const entities = await acquire('writer');
   const claims = await acquire('claim-writer');
   const entity = name => call('knowledge-write', { ...graphArgs, ticket: entities.ticket, participation,
@@ -55,14 +55,15 @@ async function standoffFixture(t) {
     return { binding: { key: lease.key, activation, document: lease.owner, token: file.token },
       file: JSON.parse(file.bytes) };
   };
-  const retireWriter = () => call('knowledge-release', { root: activation, ticket: writer.ticket });
-  return { resolver, root, storage, read, write, refresh, entity, claim, reader, save,
-    retireWriter, freshWriter: () => acquire('standoff-writer') };
+  const release = ticket => call('knowledge-release', { root: activation, ticket });
+  return { resolver, root, storage, read, write, refresh, entity, claim, reader, save, release,
+    retireWriter: () => release(writer.ticket), freshWriter: () => acquire('standoff-writer'),
+    freshReader: () => acquire('reader') };
 }
 
 test('stock authorities conserve the enrolled mark and its distinct interpretations when the occurrence is withdrawn', async t => {
   const f = await standoffFixture(t);
-  const source = await f.resolver.create('Source.ink', { text: 'One authored witness.' });
+  let source = await f.resolver.create('Source.ink', { text: 'One authored witness.' });
   t.after(() => source.close({ discard: true }));
   const original = await f.entity('Original meaning');
   const other = await f.entity('Other meaning');
@@ -72,8 +73,9 @@ test('stock authorities conserve the enrolled mark and its distinct interpretati
   }, source.revision);
   const first = addMark(original.target);
   addMark(other.target);
+  addMark(other.target);
   const saved = await f.save(source);
-  const [firstWire, secondWire] = saved.file.standoff;
+  const [firstWire, secondWire, unadornedWire] = saved.file.standoff;
   const bySource = property => f.read({ kind: 'source', document: source.owner, property });
   assert.equal(await bySource(firstWire.id), null);
   const enrol = { kind: 'enrol', operationId: randomUUID(), binding: saved.binding, property: firstWire.id };
@@ -88,6 +90,9 @@ test('stock authorities conserve the enrolled mark and its distinct interpretati
   assert.equal(enrolled.source.property, firstWire.id);
 
   const peerMark = await f.write({ ...enrol, operationId: randomUUID(), property: secondWire.id });
+  const unadorned = await f.write({ ...enrol, operationId: randomUUID(), property: unadornedWire.id });
+  const unadornedBefore = await bySource(unadornedWire.id);
+  assert.deepEqual(unadornedBefore.associations, []);
   const [a, b] = [await f.claim('Interpretation A'), await f.claim('Contrary interpretation B')];
   const add = (markId, target) => f.write({ kind: 'associate', operationId: randomUUID(), markId, target, role: 'interprets', expected: null });
   const aLink = await add(id, a.target);
@@ -119,13 +124,20 @@ test('stock authorities conserve the enrolled mark and its distinct interpretati
   await fs.rename(parked, path.join(f.root, source.key));
   assert.equal((await f.refresh(id)).status, 'verified-saved');
 
-  source.semantics.dispatch({ kind: 'removeProperty', property: first.property }, source.revision);
+  const changedExtent = rebased.file.standoff.find(mark => mark.id === firstWire.id).segments;
+  assert.notDeepEqual(changedExtent, firstWire.segments);
+  source.close();
+  source = await f.resolver.open('Source.ink');
+  const reopenedProperty = source.semantics.handleForAuthoredId(firstWire.id);
+  assert.notEqual(reopenedProperty, undefined);
+  assert.equal((await bySource(firstWire.id)).id, id);
+  source.semantics.dispatch({ kind: 'removeProperty', property: reopenedProperty }, source.revision);
   const withdrawn = await f.save(source);
   assert.equal((await f.refresh(id, withdrawn.binding)).status, 'withdrawn');
   source.close();
   await fs.rename(path.join(f.root, source.key), path.join(f.root, 'Renamed.ink'));
   const reopened = await f.resolver.open('Renamed.ink');
-  assert.equal(reopened.semantics.properties().length, 1);
+  assert.equal(reopened.semantics.properties().length, 2);
   const renamedBinding = { ...withdrawn.binding, key: 'Renamed.ink' };
   assert.equal((await f.refresh(id, renamedBinding)).status, 'withdrawn');
   reopened.close();
@@ -135,6 +147,8 @@ test('stock authorities conserve the enrolled mark and its distinct interpretati
   assert.equal(surviving.source.key, 'Renamed.ink');
   assert.deepEqual(surviving.associations, beforeWithdrawal.associations);
   assert.equal((await bySource(secondWire.id)).associations[0].id, peerLink.id);
+  assert.equal(unadornedBefore.id, unadorned.id);
+  assert.deepEqual(await bySource(unadornedWire.id), unadornedBefore);
   await f.write({ kind: 'withdraw', operationId: randomUUID(), markId: id, associationId: aLink.id, expected: 1 });
   assert.deepEqual((await bySource(firstWire.id)).associations.map(row => row.id), [bLink.id]);
   assert.deepEqual((await f.read({ kind: 'inverse', mode: 'enrichment-target', target: a.target, limit: 1 })).rows, []);
@@ -144,6 +158,9 @@ test('stock authorities conserve the enrolled mark and its distinct interpretati
   await assert.rejects(f.write(amend), /capability retired/);
   const recovered = await f.freshWriter();
   assert.deepEqual(await f.write(amend, recovered.ticket), { id: aLink.id });
+  // The original enrolment file no longer exists at its acknowledged path.
+  // A fresh receipt lookup consumes that original request without source admission.
+  assert.deepEqual(await f.write(enrol, recovered.ticket, true), { id });
   assert.deepEqual((await bySource(firstWire.id)).associations.map(row => row.id), [bLink.id]);
 });
 
@@ -277,4 +294,368 @@ test('retired Standoff detail delivery cannot supersede an independent reader', 
   assert.deepEqual(left.page().rows, []);
   assert.equal(right.record().target.id, id);
   assert.equal(right.canEnrol(), false);
+});
+
+/** Capture actual native outcomes before delaying their delivery to the controller.
+ * The test can release a result or a refusal after another command settles. */
+function holdNextNativeOutcome() {
+  const entered = Promise.withResolvers(), release = Promise.withResolvers();
+  return {
+    entered: entered.promise,
+    release: release.resolve,
+    async deliver(load) {
+      try {
+        const result = await load();
+        entered.resolve({ result });
+        await release.promise;
+        return result;
+      } catch (error) {
+        entered.resolve({ error });
+        await release.promise;
+        throw error;
+      }
+    },
+  };
+}
+
+/** Enrol exact persisted properties, retaining the writer-returned UUIDs as
+ * the independent oracle for later inverse results. */
+async function enrolFixtureMarks(f, source, targets) {
+  const properties = targets.map(target => source.semantics.dispatch({
+    kind: 'createProperty', type: 'mutable/entity-reference@1', owner: { kind: 'document' },
+    value: target, segments: [{ block: source.first.id, anchor: { kind: 'range', start: 0, end: 1 } }],
+  }, source.revision).property);
+  const { binding } = await f.save(source);
+  const ids = await Promise.all(properties.map(property => f.write({
+    kind: 'enrol', operationId: randomUUID(), binding, property: source.semantics.authoredId(property),
+  })));
+  return { properties, ids: ids.map(row => row.id), binding };
+}
+
+test('Standoff refresh qualifies late native outcomes and dependent reads independently of the selected mark', { timeout: 10000 }, async t => {
+  const f = await standoffFixture(t);
+  const { createStandoffExplorer } = await import('../mutable/standoff-explorer.mjs');
+  const target = (await f.entity('Authored referent')).target;
+  const claim = (await f.claim('Independent reading')).target;
+  const source = await f.resolver.create('Refresh.ink', { text: 'Exact source.' });
+  t.after(() => source.close({ discard: true }));
+  const { ids: [id], properties: [property] } = await enrolFixtureMarks(f, source, [target]);
+  await f.write({ kind: 'associate', operationId: randomUUID(), markId: id, target: claim, role: 'interprets', expected: null });
+  const recordQuery = { kind: 'record', id };
+  const independent = (await f.read(recordQuery)).associations;
+  const stored = path.join(f.root, source.key);
+  const parked = path.join(f.root, 'Parked.ink');
+  const expiredWriter = await f.freshWriter();
+  await f.release(expiredWriter.ticket);
+  let holdRefresh, holdRecord, obsoleteBinding, refusedTicket, local, observations = 0, navigations = 0;
+  const scope = new AbortController();
+  t.after(() => scope.abort());
+  const controller = createStandoffExplorer({
+    reader: {
+      referenceCabinet: async () => target.cabinet,
+      standoff(query) {
+        const barrier = query.kind === 'record' ? holdRecord : undefined;
+        if (barrier) { holdRecord = undefined; return barrier.deliver(() => f.read(query)); }
+        return f.read(query);
+      },
+    },
+    writer: {
+      async refresh(mark, binding) {
+        observations++;
+        const barrier = holdRefresh;
+        const staged = obsoleteBinding, ticket = refusedTicket;
+        holdRefresh = obsoleteBinding = refusedTicket = undefined;
+        const load = () => f.refresh(mark, staged ?? binding, ticket);
+        return barrier ? barrier.deliver(load) : load();
+      },
+    },
+    edition: () => ({
+      capture: () => [local],
+      resolve: address => local?.property === address.property ? local : undefined,
+      navigate() { navigations++; },
+    }),
+    lifetime: scope.signal, recovery: new Map(),
+  });
+  local = { document: source.owner, property: source.semantics.authoredId(property), target, excerpt: 'E' };
+  await controller.capture();
+  assert.equal(controller.record().target.id, id);
+  controller.navigateSource();
+  assert.equal(navigations, 1);
+  local = undefined;
+
+  const oldSuccess = holdRefresh = holdNextNativeOutcome();
+  t.after(oldSuccess.release);
+  const first = controller.refreshSource();
+  assert.equal((await oldSuccess.entered).result.status, 'verified-saved');
+  await fs.rename(stored, parked);
+  await controller.refreshSource();
+  assert.equal(controller.source().status, 'unavailable');
+  const statusUnavailable = controller.panelStatus();
+  oldSuccess.release();
+  await first;
+  assert.equal(controller.source().status, 'unavailable', 'an older successful observation republished');
+  assert.equal(controller.panelStatus(), statusUnavailable);
+  assert.equal((await f.read(recordQuery)).source.observed, 'verified-saved');
+  controller.navigateSource();
+  assert.equal(navigations, 1);
+
+  const oldUnavailable = holdRefresh = holdNextNativeOutcome();
+  t.after(oldUnavailable.release);
+  const second = controller.refreshSource();
+  assert.equal((await oldUnavailable.entered).result.status, 'unavailable');
+  await fs.rename(parked, stored);
+  await controller.refreshSource();
+  oldUnavailable.release();
+  await second;
+  assert.equal(controller.source().status, 'verified-saved', 'an older unavailable observation republished');
+
+  const oldFailure = holdRefresh = holdNextNativeOutcome();
+  t.after(oldFailure.release);
+  refusedTicket = expiredWriter.ticket;
+  const refused = controller.refreshSource();
+  assert.match((await oldFailure.entered).error.message, /capability retired/);
+  await controller.refreshSource();
+  oldFailure.release();
+  await refused;
+  assert.equal(controller.panelStatus(), 'Saved observation refreshed.');
+
+  const savedBeforeWithdrawal = await f.save(source);
+  const oldRead = holdRecord = holdNextNativeOutcome();
+  t.after(oldRead.release);
+  const third = controller.refreshSource();
+  assert.equal((await oldRead.entered).result.source.observed, 'verified-saved');
+  source.semantics.dispatch({ kind: 'removeProperty', property }, source.revision);
+  const withdrawn = await f.save(source);
+  await controller.refreshSource();
+  assert.equal(controller.source().status, 'withdrawn');
+  oldRead.release();
+  await third;
+  assert.equal(controller.source().status, 'withdrawn');
+  assert.equal(controller.panelStatus(), 'Saved withdrawal verified.');
+
+  obsoleteBinding = savedBeforeWithdrawal.binding;
+  await controller.refreshSource();
+  assert.equal(controller.source().status, 'unavailable');
+  assert.equal((await f.read(recordQuery)).source.generation, withdrawn.binding.token);
+  assert.deepEqual((await f.read(recordQuery)).associations, independent);
+  assert.equal((await f.storage.read(source.key)).token, withdrawn.binding.token);
+  const replaced = holdRefresh = holdNextNativeOutcome();
+  t.after(replaced.release);
+  const oldSelection = controller.refreshSource();
+  await replaced.entered;
+  local = { document: source.owner, property: 'unenrolled-selection', target, excerpt: 'E' };
+  await controller.capture();
+  replaced.release();
+  await oldSelection;
+  assert.equal(controller.source().property, 'unenrolled-selection');
+  assert.equal(controller.panelStatus(), 'Annotation has no Graph enrolment.');
+  await controller.inspectMark({ cabinet: target.cabinet, namespace: 'mutable/enrolled-standoff@1', id });
+  local = undefined;
+  const retired = holdRefresh = holdNextNativeOutcome();
+  t.after(retired.release);
+  const fourth = controller.refreshSource();
+  await retired.entered;
+  scope.abort();
+  retired.release();
+  await fourth;
+  assert.equal(controller.record(), undefined);
+  assert.equal(observations, 11);
+  t.diagnostic(JSON.stringify({ nativeRefreshes: observations, exactEditionNavigations: navigations }));
+});
+
+test('Standoff controller keeps all inverse cursors in one native revision and discards a stale session', { timeout: 15000 }, async t => {
+  const f = await standoffFixture(t);
+  const { createStandoffExplorer } = await import('../mutable/standoff-explorer.mjs');
+  const wanted = (await f.entity('Same label')).target;
+  const other = (await f.entity('Same label')).target;
+  const source = await f.resolver.create('Pages.ink', { text: 'Scope.' });
+  t.after(() => source.close({ discard: true }));
+  const { ids } = await enrolFixtureMarks(f, source, [...Array(25).fill(wanted), other]);
+  const matching = ids.slice(0, 25).sort();
+  source.semantics.dispatch({
+    kind: 'createProperty', type: 'mutable/entity-reference@1', owner: { kind: 'document' },
+    value: wanted, segments: [{ block: source.first.id, anchor: { kind: 'range', start: 0, end: 1 } }],
+  }, source.revision);
+  await f.save(source);
+  const add = markId => f.write({ kind: 'associate', operationId: randomUUID(), markId, target: wanted, role: 'related', expected: null });
+  const enrichments = [matching[0], ids.at(-1)].sort();
+  for (const id of enrichments) await add(id);
+  const requests = [];
+  const unavailableReader = await f.freshReader();
+  await f.release(unavailableReader.ticket);
+  let holdPage, refuse;
+  const scope = new AbortController();
+  t.after(() => scope.abort());
+  const controller = createStandoffExplorer({
+    reader: {
+      referenceCabinet: async () => wanted.cabinet,
+      standoff(query) {
+        requests.push(query);
+        if (refuse) return f.read(query, unavailableReader.ticket);
+        const barrier = holdPage;
+        holdPage = undefined;
+        return barrier ? barrier.deliver(() => f.read(query)) : f.read(query);
+      },
+    },
+    edition: () => undefined, lifetime: scope.signal, recovery: new Map(),
+  });
+  const choose = target => controller.selectInverseTarget({ target, label: 'Same label' });
+  const displayed = () => controller.page().rows.map(row => row.target.id);
+  const expectPage = (set, index) => assert.deepEqual(displayed(), set.slice(index * 12, (index + 1) * 12));
+  choose(wanted);
+  await controller.runInverse();
+  expectPage(matching, 0);
+  await controller.nextPage();
+  const revision = requests.at(-1).revision;
+  assert.notEqual(revision, undefined);
+  expectPage(matching, 1);
+  await controller.nextPage();
+  expectPage(matching, 2);
+  await controller.previousPage();
+  expectPage(matching, 1);
+  await controller.previousPage();
+  expectPage(matching, 0);
+  assert.equal(requests.at(-1).after, undefined);
+  const firstPageReturnRevision = requests.at(-1).revision;
+
+  await controller.nextPage();
+  const beforeUnavailable = controller.page();
+  refuse = true;
+  await controller.nextPage();
+  refuse = false;
+  assert.deepEqual(controller.page(), beforeUnavailable);
+  assert.match(controller.inverseQuery().status, /unavailable.*capability retired/i);
+
+  await add(matching[1]);
+  await controller.nextPage();
+  assert.match(controller.inverseQuery().status, /Graph changed/);
+  assert.deepEqual(displayed(), []);
+  const staleControls = { previous: controller.page().hasPrevious, next: controller.page().hasNext };
+  const count = requests.length;
+  await controller.previousPage();
+  await controller.nextPage();
+  t.diagnostic(JSON.stringify({ firstPageReturnRevision, revision, staleControls, requestsAfterStale: requests.slice(count) }));
+  assert.deepEqual({ firstPageReturnRevision, staleControls, requestsAfterStale: requests.slice(count) }, {
+    firstPageReturnRevision: revision, staleControls: { previous: false, next: false }, requestsAfterStale: [],
+  });
+  await controller.runInverse();
+  assert.equal(requests.at(-1).revision, undefined);
+  expectPage(matching, 0);
+  await controller.nextPage();
+  const newRevision = requests.at(-1).revision;
+  assert.notEqual(newRevision, revision);
+  await add(matching[2]);
+  await controller.previousPage();
+  assert.equal(requests.at(-1).revision, newRevision);
+  assert.match(controller.inverseQuery().status, /Graph changed/);
+
+  const old = holdPage = holdNextNativeOutcome();
+  t.after(old.release);
+  const pending = controller.runInverse();
+  assert.equal((await old.entered).result.rows.length, 12);
+  choose(other);
+  await controller.runInverse();
+  assert.deepEqual(displayed(), [ids.at(-1)]);
+  old.release();
+  await pending;
+  assert.deepEqual(displayed(), [ids.at(-1)]);
+  choose(wanted);
+  controller.setInverseMode('enrichment-target');
+  await controller.runInverse();
+  assert.deepEqual(displayed(), [...enrichments, matching[1], matching[2]].sort());
+  assert.deepEqual(requests.at(-1).target, wanted);
+  const enrichmentMatches = displayed().length;
+  choose(other);
+  await controller.runInverse();
+  assert.deepEqual(displayed(), []);
+  assert.equal(controller.inverseQuery().status, 'No enrolled marks match.');
+  t.diagnostic(JSON.stringify({ nativePages: requests.length, authoredMatches: matching.length, enrichmentMatches }));
+});
+
+test('retiring one Standoff writer leaves an independently acquired peer eligible', async t => {
+  const f = await standoffFixture(t);
+  const entity = (await f.entity('Same eligible target')).target;
+  const source = await f.resolver.create('Peer.ink', { text: 'A peer source.' });
+  t.after(() => source.close({ discard: true }));
+  const { ids: [markId], binding } = await enrolFixtureMarks(f, source, [entity]);
+  const peer = await f.freshWriter();
+  await f.retireWriter();
+  const refused = { kind: 'associate', operationId: randomUUID(), target: entity, markId, role: 'retired', expected: null };
+  await assert.rejects(f.write(refused), /capability retired/);
+  assert.deepEqual((await f.read({ kind: 'record', id: markId })).associations, []);
+  const live = await f.write({ ...refused, operationId: randomUUID(), role: 'eligible peer' }, peer.ticket);
+  assert.deepEqual((await f.read({ kind: 'record', id: markId })).associations.map(row => row.id), [live.id]);
+  assert.equal((await f.storage.read(source.key)).token, binding.token);
+});
+
+test('Standoff verification at canonical installation rejects a saved generation held across Save', async t => {
+  const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'cardex-observation-generation-'));
+  t.after(() => fs.rm(temp, { recursive: true, force: true }));
+  const { openCabinetKnowledge } = await import('../host/cabinet-knowledge.mjs');
+  const { observeCardexSavedMark } = await import('../host/cardex-standoff.mjs');
+  const { openCabinetDirectory } = await import('../host/cabinet-files.mjs');
+  await fs.mkdir(path.join(temp, '.mutable'));
+  const storage = await localFolder(temp);
+  const folder = await openCabinetDirectory(temp);
+  const graph = openCabinetKnowledge(temp);
+  t.after(() => graph.close());
+  const actor = { id: randomUUID(), name: 'Original Actor', createdUtc: new Date().toISOString() };
+  const declared = { actor, check() {}, checkOrigin() {} };
+  const insert = name => graph.write({ id: randomUUID(), operationId: randomUUID(), expected: null,
+    fields: { name, type: 'Concept' } }, () => {}, declared).record;
+  const first = insert('Original referent'), second = insert('New saved referent');
+  const source = await createResolver({ ...mediaServices(), storage }).create('Generation.ink', { text: 'Observed twice.' });
+  t.after(() => source.close({ discard: true }));
+  const { property } = source.semantics.dispatch({
+    kind: 'createProperty', type: 'mutable/entity-reference@1', owner: { kind: 'document' },
+    value: first.target, segments: [{ block: source.first.id, anchor: { kind: 'range', start: 0, end: 1 } }],
+  }, source.revision);
+  await source.save();
+  const propertyId = source.semantics.authoredId(property), activation = randomUUID();
+  const binding = { activation, key: source.key, document: source.owner, token: (await storage.read(source.key)).token };
+  const savedInputs = { cabinet: graph.cabinet, folder, activation, property: propertyId };
+  const held = await observeCardexSavedMark({ ...savedInputs, binding });
+  const { id } = graph.commitStandoff({ kind: 'enrol', operationId: randomUUID(), property: propertyId, binding },
+    () => {}, declared, { observation: held });
+  graph.commitStandoff({ kind: 'associate', operationId: randomUUID(), markId: id,
+    target: first.target, role: 'independent', expected: null }, () => {}, declared);
+  const read = () => graph.readStandoff({ kind: 'record', id });
+  const independent = read().associations;
+  source.semantics.dispatch({ kind: 'updateProperty', property, value: second.target }, source.revision);
+  await source.save();
+  const newer = await observeCardexSavedMark({ ...savedInputs, known: read().source });
+  graph.refreshStandoff(id, newer, () => {});
+  assert.throws(() => graph.refreshStandoff(id, held, () => {}), /Source Document changed/);
+  assert.equal(read().source.generation, newer.token);
+  assert.equal(read().source.authoredEntity, second.id);
+  assert.deepEqual(read().associations, independent);
+  assert.equal((await storage.read(source.key)).token, newer.token);
+});
+
+test('Standoff capture keeps exact choice handles when overlapping identities survive recapture', async () => {
+  const { createStandoffExplorer } = await import('../mutable/standoff-explorer.mjs');
+  const scope = new AbortController();
+  const target = { id: 'first-target' };
+  const first = { document: 'first-doc', property: 'p1', target };
+  const second = { document: 'second-doc', property: 'p1', target };
+  let captures = [first, second];
+  const requests = [];
+  const controller = createStandoffExplorer({
+    reader: { referenceCabinet: async () => 'cabinet', async standoff(query) { requests.push(query); return null; } },
+    edition: () => ({ capture: () => captures }), lifetime: scope.signal, recovery: new Map(),
+  });
+  await controller.capture();
+  const [firstRow, secondRow] = controller.captureChoiceRows();
+  assert.notEqual(firstRow.identity, secondRow.identity);
+  captures = [second, { ...first, target: { id: 'replacement-target' } }];
+  await controller.capture();
+  const [secondAgain, firstAgain] = controller.captureChoiceRows();
+  assert.equal(firstAgain, firstRow);
+  assert.equal(secondAgain, secondRow);
+  assert.match(firstAgain.label(), /replacement-target/);
+  await secondAgain.select();
+  assert.deepEqual(requests, [{ kind: 'source', document: second.document, property: 'p1' }]);
+  scope.abort();
+  await firstAgain.select();
+  assert.equal(requests.length, 1);
 });

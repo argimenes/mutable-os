@@ -199,10 +199,13 @@ export function createCabinetKnowledgeAccess(
     if (role === 'standoff-writer') return {
       lifetime: owner,
       captureOrigin: readParticipation,
-      async write(change, origin) {
+      /** Forward a Standoff request under a fresh ticket when needed. Receipt
+       * lookup for a retired receiver cannot admit a new canonical effect. */
+      async write(change, origin, receiptOnly = false) {
         const participation = readParticipation();
         const { cabinet } = await acquireTicket();
-        return invoke('knowledge-standoff-write', { cabinet, change, participation, origin: origin ?? participation });
+        return invoke('knowledge-standoff-write', { cabinet, change, participation, origin: origin ?? participation,
+          ...(receiptOnly && { receiptOnly: true }) });
       },
       async refresh(markId, binding) {
         const { cabinet } = await acquireTicket();

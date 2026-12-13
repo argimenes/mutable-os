@@ -1,0 +1,123 @@
+(node:21382) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:21383) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Standoff refresh qualifies late native outcomes and dependent reads independently of the selected mark
+not ok 1 - Standoff refresh qualifies late native outcomes and dependent reads independently of the selected mark
+  ---
+  duration_ms: 280.471333
+  location: '/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/test/cardex-standoff.test.mjs:318:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    an older successful observation republished
+    + actual - expected
+
+    + 'verified-saved'
+    - 'unavailable'
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'unavailable'
+  actual: 'verified-saved'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/test/cardex-standoff.test.mjs:375:10)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: Standoff controller keeps all inverse cursors in one native revision and discards a stale session
+not ok 2 - Standoff controller keeps all inverse cursors in one native revision and discards a stale session
+  ---
+  duration_ms: 461.380125
+  location: '/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/test/cardex-standoff.test.mjs:423:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+
+      {
+    +   firstPageReturnRevision: undefined,
+    +   requestsAfterStale: [
+    +     {
+    +       after: '65731719-7d5f-4199-8fc0-f78e69b2c080',
+    +       kind: 'inverse',
+    +       limit: 12,
+    +       mode: 'authored-target',
+    +       revision: undefined,
+    +       target: {
+    +         cabinet: '947160b5-dd36-4eaf-aebf-1c45b7af499f',
+    +         family: 'entities',
+    +         id: '073f904c-dc46-440c-9229-1676f93518a4',
+    +         namespace: 'mutable/cabinet-knowledge@1'
+    +       }
+    +     },
+    +     {
+    +       after: 'e60cac57-0a02-41fe-b5ed-a1df8925a85f',
+    +       kind: 'inverse',
+    +       limit: 12,
+    +       mode: 'authored-target',
+    +       revision: '2:132',
+    +       target: {
+    +         cabinet: '947160b5-dd36-4eaf-aebf-1c45b7af499f',
+    +         family: 'entities',
+    +         id: '073f904c-dc46-440c-9229-1676f93518a4',
+    +         namespace: 'mutable/cabinet-knowledge@1'
+    +       }
+    +     }
+    +   ],
+    -   firstPageReturnRevision: '2:129',
+    -   requestsAfterStale: [],
+        staleControls: {
+          next: false,
+    +     previous: true
+    -     previous: false
+        }
+      }
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    firstPageReturnRevision: '2:129'
+    staleControls:
+      previous: false
+      next: false
+    requestsAfterStale:
+  actual:
+    staleControls:
+      previous: true
+      next: false
+    requestsAfterStale:
+      0:
+        kind: 'inverse'
+        mode: 'authored-target'
+        target:
+          cabinet: '947160b5-dd36-4eaf-aebf-1c45b7af499f'
+          namespace: 'mutable/cabinet-knowledge@1'
+          family: 'entities'
+          id: '073f904c-dc46-440c-9229-1676f93518a4'
+        limit: 12
+        after: '65731719-7d5f-4199-8fc0-f78e69b2c080'
+      1:
+        kind: 'inverse'
+        mode: 'authored-target'
+        target: <Circular>
+        limit: 12
+        after: 'e60cac57-0a02-41fe-b5ed-a1df8925a85f'
+        revision: '2:132'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/test/cardex-standoff.test.mjs:493:10)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+# {"revision":"2:129","staleControls":{"previous":true,"next":false},"requestsAfterStale":[{"kind":"inverse","mode":"authored-target","target":{"cabinet":"947160b5-dd36-4eaf-aebf-1c45b7af499f","namespace":"mutable/cabinet-knowledge@1","family":"entities","id":"073f904c-dc46-440c-9229-1676f93518a4"},"limit":12,"after":"65731719-7d5f-4199-8fc0-f78e69b2c080"},{"kind":"inverse","mode":"authored-target","target":{"cabinet":"947160b5-dd36-4eaf-aebf-1c45b7af499f","namespace":"mutable/cabinet-knowledge@1","family":"entities","id":"073f904c-dc46-440c-9229-1676f93518a4"},"limit":12,"after":"e60cac57-0a02-41fe-b5ed-a1df8925a85f","revision":"2:132"}]}
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1213.609583

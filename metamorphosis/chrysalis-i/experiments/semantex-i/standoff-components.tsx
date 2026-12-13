@@ -2,21 +2,36 @@
  * All domain reads, commands, freshness decisions and receipts belong to the controller.
  * Glossary. [Standoff Property](../../../ontology/glossary.md#concept-standoff-property).
  */
-import { For, Show, type Accessor } from 'solid-js';
+import { For, Show, type Accessor, type ParentProps } from 'solid-js';
 import type { KnowledgeTarget } from '../../mutable/knowledge-contracts.mts';
 import type { StandoffSourceView, InverseMode, InverseQueryView, MarkPage, MarkTarget, StandoffRecordView, EnrichmentDraft } from './standoff-contracts';
 
-function Witness(props: { source: StandoffSourceView }) {
+/** Supply layout and an accessible name for the choices composed by Semantex. */
+export function StandoffCaptureChoiceList(props: ParentProps) {
+  return <div role="group" aria-label="Overlapping Ink annotations">{props.children}</div>;
+}
+
+/** Present one exact controller command with the label of its current capture. */
+export function StandoffCaptureChoiceButton(props: { label: Accessor<string>; enabled: Accessor<boolean>; onRun: () => void }) {
+  return <button type="button" disabled={!props.enabled()} onClick={props.onRun}>{props.label()}</button>;
+}
+
+function Witness(props: { source: StandoffSourceView; onTarget?: (target: KnowledgeTarget) => void }) {
   return <div>
     <p>{props.source.status} · {props.source.observation}</p>
     <small>Document {props.source.document} · Property {props.source.property} · {props.source.scope}</small>
-    <Show when={props.source.excerpt}><p>{props.source.status === 'verified-live' ? 'Excerpt at capture' : 'Observed excerpt (see source status)'}: {props.source.excerpt}</p></Show>
-    <Show when={props.source.authoredTarget}>{target => <p>Observed authored target: {target().label} · {target().target.id}</p>}</Show>
+    <Show when={props.source.excerpt}><p>Excerpt at capture: {props.source.excerpt}</p></Show>
+    <Show when={props.source.authoredTarget}>{target =>
+      <Show when={props.onTarget} fallback={<p>Observed authored target: {target().label}</p>}>{open =>
+        <button type="button" onClick={() => open()(target().target)}>Open authored referent {target().label}</button>
+      }</Show>
+    }</Show>
   </div>;
 }
-export function StandoffSourceCard(props: { source: Accessor<StandoffSourceView | undefined> }) {
+/** Display detached source evidence and delegate the exact authored referent command. */
+export function StandoffSourceCard(props: { source: Accessor<StandoffSourceView | undefined>; onTarget: (target: KnowledgeTarget) => void }) {
   return <section aria-label="Selected authored mark"><h4>Authored source</h4>
-    <Show when={props.source()} fallback={<p>No exact mark selected.</p>}>{source => <Witness source={source()}/>}</Show>
+    <Show when={props.source()} fallback={<p>No exact mark selected.</p>}>{source => <Witness source={source()} onTarget={props.onTarget}/>}</Show>
   </section>;
 }
 export function StandoffInverseQuery(props: { query: Accessor<InverseQueryView>; onMode: (mode: InverseMode) => void; onRun: () => void; canRun: Accessor<boolean> }) {

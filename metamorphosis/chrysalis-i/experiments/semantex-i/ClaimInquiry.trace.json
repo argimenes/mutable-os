@@ -34,6 +34,7 @@
   "candidateScenarios": [
     "CardexStandoff.ExactEnrolment",
     "CardexStandoff.RealisedInstrumentEconomy",
+    "CardexStandoffFinal.PreserveIntegratedEconomy",
     "Realignment.BoundedQueryPage",
     "Realignment.CardinalFiveRoles",
     "Realignment.FlintOrdinaryWork",
