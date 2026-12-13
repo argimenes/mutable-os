@@ -44,7 +44,7 @@ import {
 import { createOccurrenceInputModes } from './occurrence-input.mts';
 import { entityReferenceKey } from '../media/knowledge-reference.mjs';
 import { createMentionProjection, entityTypes } from './edition-mentions.mjs';
-import { installContainerView } from './topology-html.ts';
+import { installContainerView } from './container-html.ts';
 import { blockBindingType, isBlockBindingAddress, type BlockBindingAddress } from './block-binding.mts';
 export { insertBlockBinding, unlinkBlockBinding, type BlockBindingAddress } from './block-binding.mts';
 /** Readers a publisher can lend to its edition for explicit inspection. The publisher

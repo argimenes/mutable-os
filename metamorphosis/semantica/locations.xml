@@ -77,7 +77,7 @@
     <locator ref="anchor:realignment.inspect-relationship-mark" annotationLine="78" followingLine="79" />
     <locator ref="anchor:edition.inspect-canonical-claim" annotationLine="108" followingLine="109" />
   </file>
-  <file path="chrysalis-i/extensions/edition.mts" baselineBlob="f000354c695bdfbbba23d05a3de5f1b5c314bdcd" realisationBlob="9ac52a9225be1efb97ca7c34b0b6095001613841" executableSourceSha256="6cfd5c22b7e9d720e40301facd271b52a6d00bf5138c929d568bedbfbabfdaf3">
+  <file path="chrysalis-i/extensions/edition.mts" baselineBlob="f000354c695bdfbbba23d05a3de5f1b5c314bdcd" realisationBlob="9e85d2c143e60695605237122a9071e732085404" executableSourceSha256="792d27c72b92036e1554d6340c6d76a4ec8b9767a36cd83ef0109b80c1003778">
     <locator ref="anchor:edition.ink-lifetime" annotationLine="130" followingLine="131" />
     <locator ref="anchor:edition.own-resonance-demand" annotationLine="187" followingLine="188" />
   </file>
