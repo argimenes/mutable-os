@@ -97,13 +97,13 @@
     <locator ref="anchor:themes.discover-packages" annotationLine="57" followingLine="58" />
     <locator ref="anchor:themes.select-interface" annotationLine="90" followingLine="91" />
   </file>
-  <file path="chrysalis-i/host/cabinet-knowledge.mjs" realisationBlob="a765fc6b1094169db8199a7ad070c6080fb51a99" executableSourceSha256="a0f02f5d29c336c0a3f95f3e1b4dcc54b1802c7256670200ee7132d991f3a21f">
-    <locator ref="anchor:persistence.open-cabinet-knowledge" annotationLine="45" followingLine="46" />
-    <locator ref="anchor:realignment.cabinet-claim-commit" annotationLine="149" followingLine="150" />
-    <locator ref="anchor:standoff.qualify-writer-receipt" annotationLine="258" followingLine="259" />
-    <locator ref="anchor:persistence.commit-entity" annotationLine="310" followingLine="311" />
-    <locator ref="anchor:reconciliation.inspect-recorded-interpretations" annotationLine="349" followingLine="350" />
-    <locator ref="anchor:reconciliation.confirm-property" annotationLine="369" followingLine="370" />
+  <file path="chrysalis-i/host/cabinet-knowledge.mjs" realisationBlob="16489b8708b280c4178dda7d88bfda305a7fe31b" executableSourceSha256="316037c777f0c0f4ebfcd057d2fa7b781b100e2e71078d101b5bd07170470322">
+    <locator ref="anchor:persistence.open-cabinet-knowledge" annotationLine="44" followingLine="45" />
+    <locator ref="anchor:realignment.cabinet-claim-commit" annotationLine="148" followingLine="149" />
+    <locator ref="anchor:standoff.qualify-writer-receipt" annotationLine="256" followingLine="257" />
+    <locator ref="anchor:persistence.commit-entity" annotationLine="308" followingLine="309" />
+    <locator ref="anchor:reconciliation.inspect-recorded-interpretations" annotationLine="347" followingLine="348" />
+    <locator ref="anchor:reconciliation.confirm-property" annotationLine="367" followingLine="368" />
   </file>
   <file path="chrysalis-i/host/cabinet-semantic-read.mjs" realisationBlob="68d832fbb9da6602a39fe418c1b9ea1eefad035f" executableSourceSha256="df81a8b6268407cac22731840c412855e8451fc3aa6f0fd8dff492b3bc1f26fd">
     <locator ref="anchor:realignment.inquire-cabinet-claims" annotationLine="46" followingLine="47" />
@@ -350,9 +350,9 @@
     <locator ref="anchor:cardex-standoff.commit-independent-knowledge" annotationLine="143" followingLine="144" />
     <locator ref="anchor:cardex-standoff.refresh-derived-membership" annotationLine="166" followingLine="167" />
   </file>
-  <file path="../src/knowledge-sqlite/foundation.mjs" baselineBlob="3ed44433af20487cae0e379460e6a045dd03144f" realisationBlob="085871e855a42d6ada2356e550013761fc3cd823" executableSourceSha256="93b84709cd18cdc00cf8e6ac88684fea9255fa5ce6ad46888fd5ac8b6cb2375f">
-    <locator ref="anchor:persistence.snapshot-knowledge-pair" annotationLine="194" followingLine="195" />
-    <locator ref="anchor:persistence.admit-knowledge-recovery" annotationLine="268" followingLine="269" />
+  <file path="../src/knowledge-sqlite/foundation.mjs" baselineBlob="3ed44433af20487cae0e379460e6a045dd03144f" realisationBlob="0c445369e40edc764241217dac408d064bd3702e" executableSourceSha256="f8875cb211cf31e94ded71f61353f64341689651147ce01d16222a8303d7742c">
+    <locator ref="anchor:persistence.snapshot-knowledge-pair" annotationLine="196" followingLine="197" />
+    <locator ref="anchor:persistence.admit-knowledge-recovery" annotationLine="270" followingLine="271" />
   </file>
   <file path="../src/knowledge-sqlite/migrations/mutable/0014-reference-reconciliation.sql" realisationBlob="0c0e1a59d386c7805d85f2e933ba2b7fd5616dd1" executableSourceSha256="42cfc9322032a3b79c56f9efa0c8bb9222990e847a6454e1bfe070a07b1fa4c4">
     <locator ref="anchor:reconciliation.association-integrity" annotationLine="4" followingLine="5" language="sql" statementSha256="23f3359ff805525bf151a15cb99b72f6580201f9c114e42341d7edd077a49e41" />

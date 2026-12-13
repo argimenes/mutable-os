@@ -16,7 +16,6 @@ import { compileNativeEntitySearch } from '../../../src/knowledge-sqlite/cardex-
 import { cabinetKnowledgeTarget, isCabinetKnowledgeTarget, historicalRelationshipSource } from '@metamorphosis/chrysalis-i1/knowledge/identity';
 import { discoverSemanticRecords, inquireCabinetClaims, inspectSemanticRecord } from './cabinet-semantic-read.mjs';
 import { qualifyStandoffRead } from './cardex-standoff.mjs';
-import { qualifyInquiryCommand } from '../../../src/knowledge-sqlite/persistent-inquiry.mjs';
 import { guid, historicalGuid } from '../../../src/knowledge-sqlite/canonical-ledger.mjs';
 
 function authorityError(code, message, cause) {
@@ -233,8 +232,7 @@ export function openCabinetKnowledge(root) {
        * additionally requires the capture's original participation interval. */
       commitInquiry(change, eligible, participation) {
         verifyCurrentStore();
-        const request = qualifyInquiryCommand(change);
-        const prior = foundation.operationOutcome(request.operationId);
+        const prior = foundation.operationOutcome(change?.operationId);
         if (prior.status === 'unavailable') throw authorityError('uncertain', prior.diagnostics.join(' · '));
         const replay = prior.status === 'committed';
         const actor = participation.actor;
@@ -246,7 +244,7 @@ export function openCabinetKnowledge(root) {
           if (replay) participation.check();
           else participation.checkOrigin();
         }
-        return foundation.commitInquiry({ ...request, actorGuid }, { check, actor: replay ? undefined : actor });
+        return foundation.commitInquiry(change, { check, actorGuid, actor: replay ? undefined : actor });
       },
       /** Admit exact reads and indexed inverse queries in this Cabinet. */
       readStandoff(request) {
