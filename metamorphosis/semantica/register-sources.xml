@@ -17,6 +17,7 @@
   <adopt path="revisions/semantic-triangulation.xml" />
   <adopt path="revisions/semantic-foundations.xml" />
   <adopt path="revisions/semantic-realignment-i.xml" />
+  <adopt path="revisions/semantic-realignment-i-completion.xml" />
   <siteScope path="metamorphosis/chrysalis-i" />
   <siteScope path="src/knowledge-sqlite" />
 </registerSources>

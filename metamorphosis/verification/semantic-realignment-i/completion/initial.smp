@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Architectural mandate, ../../../ontology/glossary.md#principle-architectural-mandate. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1" protocol="Semanticate-I-draft"
+  id="SRIC-Initial" from="CodexAgent" to="Architect" inResponseTo="SR-I-Completion-001" phase="initial">
+  <semanticate:acknowledgement id="SRIC-Ack-Initial" inResponseTo="SRIC-Mandate">
+    <semanticate:baseline actualHead="c89a79add3453a9ce6cb1449a8cc895705de4623"
+      actualBase="8f8a37bb56a5cc6ce5ef0c1eabdb95bfdd831d08" branch="realignment/semantic-realignment-i" pr="16"/>
+    <semanticate:understood>The architect's submitted workstream mandates govern translation. Adopt six scenario IDs alongside the original 34 and 17 assertions. Preserve the Consolidation I tag and the pending independent review.</semanticate:understood>
+  </semanticate:acknowledgement>
+  <semanticate:interpretation id="SRIC-Interpretation-Initial" inResponseTo="SRIC-Interpretation-Required">
+    <semanticate:meaning ref="assertion:RealignmentUnlinkDetachDistinct">Unlink affects a placement. Detach replaces that placement with independent authored content in one receiving transaction. Duplicate creates independent content directly.</semanticate:meaning>
+    <semanticate:meaning ref="assertion:RealignmentSharedBlockEditAuthority">An eligible read grants access to an exact source revision. Source writes require separately admitted writer authority. Occurrence lifetime and placement lifetime differ.</semanticate:meaning>
+    <semanticate:meaning ref="assertion:RealignmentIndependentDomainExistence">The authored citation, independently owned fact and derived occurrence have separate authority and lifetime.</semanticate:meaning>
+    <semanticate:meaning ref="assertion:RealignmentSemantexAuthorityFidelity">The isolated lab presents qualified contracts through typed ports. The stock build is its own composition.</semanticate:meaning>
+  </semanticate:interpretation>
+  <semanticate:commitment id="SRIC-Commit-A" inResponseTo="SRIC-A" status="committed">
+    <semanticate:bind ref="scenario:RealignmentCompletion.AtomicAnnotatedCopy"/>
+    <semanticate:plan>The native assembly and Document writer own one prepared reversible change. Test source freshness, eligible copy policy, target revision, atomicity, history and persistence.</semanticate:plan>
+  </semanticate:commitment>
+  <semanticate:commitment id="SRIC-Commit-B" inResponseTo="SRIC-B" status="committed">
+    <semanticate:bind ref="scenario:RealignmentCompletion.NonPresentedSource"/>
+    <semanticate:plan>Inspect Flint's tab directory and the Document Gateway. Qualify exact non-presented source reads through available resource routes, and refer any need for persistent discovery to the architect.</semanticate:plan>
+  </semanticate:commitment>
+  <semanticate:commitment id="SRIC-Commit-C" inResponseTo="SRIC-C" status="committed">
+    <semanticate:bind ref="scenario:RealignmentCompletion.OptionalEvidenceEdit"/>
+    <semanticate:plan>Exercise Trait and ClaimEvidence at the canonical Graph writer. Trace exact association navigation through admitted occurrence projection.</semanticate:plan>
+  </semanticate:commitment>
+  <semanticate:commitment id="SRIC-Commit-D" inResponseTo="SRIC-D" status="committed">
+    <semanticate:bind ref="scenario:Realignment.SemantexTypedComposition"/>
+    <semanticate:plan>Connect existing generated panels to admitted native commands and qualify actual lifetime and result boundaries separately from the stock build.</semanticate:plan>
+  </semanticate:commitment>
+  <semanticate:commitment id="SRIC-Commit-E" inResponseTo="SRIC-E" status="committed">
+    <semanticate:bind ref="scenario:RealignmentCompletion.ClosePaneAcknowledgement"/>
+    <semanticate:plan>Record all 40 dispositions and exact outcomes. Compare the matched close journey by Save acknowledgement and actual disposal.</semanticate:plan>
+  </semanticate:commitment>
+</semanticate:response>
