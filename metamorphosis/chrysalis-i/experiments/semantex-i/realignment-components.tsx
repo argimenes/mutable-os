@@ -134,11 +134,11 @@ export function ClaimDraftFields(props: ClaimDraftFieldsProps) {
 }
 export function IncidenceEditor(props: IncidenceEditorProps) {
   return <section aria-label={props.title}><h4>{props.title}</h4>
-    <For each={props.rows()}>{row => <PredicateFields row={row} enabled={props.enabled()}
-      onRole={value => props.onChange({kind:'role',key:row.key,value})}
-      onLookup={value => props.onChange({kind:'lookup',key:row.key,value})}
-      onTarget={value => props.onChange({kind:'target',key:row.key,value})}
-      onRemove={() => props.onChange({kind:'remove',key:row.key})}/> }</For>
+    <For each={props.rows().map(row => row.key)}>{key => <PredicateFields row={props.rows().find(row => row.key === key)!} enabled={props.enabled()}
+      onRole={value => props.onChange({kind:'role',key,value})}
+      onLookup={value => props.onChange({kind:'lookup',key,value})}
+      onTarget={value => props.onChange({kind:'target',key,value})}
+      onRemove={() => props.onChange({kind:'remove',key})}/> }</For>
     <button type="button" disabled={!props.enabled()} onClick={props.onAdd}>Add incidence</button>
   </section>;
 }

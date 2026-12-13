@@ -11,7 +11,7 @@ import type { DesktopShell } from '@metamorphosis/chrysalis-i1/desktop/browser';
 import type { ApplicationDefinition, ApplicationContext } from '@metamorphosis/chrysalis-i1/desktop';
 import type {
   EditionOptions,
-  EditionPresentationServices,
+  EditionPresentationServices, BlockBindingPanelPort,
 } from '@metamorphosis/chrysalis-i1/edition';
 import { editionThemes } from '@metamorphosis/chrysalis-i1/edition';
 import { commandKey } from '@metamorphosis/chrysalis-i1/application';
@@ -29,6 +29,7 @@ export function flintDefinition(
   shell: Pick<DesktopShell, 'saveLayout' | 'notice'>,
   readers: Omit<EditionPresentationServices, 'environment'> |
     ((context: ApplicationContext) => Omit<EditionPresentationServices, 'environment'>) = {},
+  presentBindingPanel?: (host: HTMLElement, port: BlockBindingPanelPort, lifetime: AbortSignal) => () => void,
 ): ApplicationDefinition {
   return {
     key: definition,
@@ -134,6 +135,15 @@ export function flintDefinition(
         action('Duplicate source Block', () => announceBinding(tabs.duplicateBlock, 'Independent copy inserted.')),
         bindingStatus);
       toolbar.append(bindingControls);
+      if (presentBindingPanel) {
+        const panel = toolbar.ownerDocument.createElement('details');
+        const label = toolbar.ownerDocument.createElement('summary');
+        label.textContent = 'Block Binding · Semantex';
+        const body = toolbar.ownerDocument.createElement('div');
+        panel.append(label, body);
+        toolbar.append(panel);
+        ctx.own(presentBindingPanel(body, tabs.bindingControls, ctx.signal));
+      }
       const inspect = action('Inspect annotation', () => ctx.execute('edition.inspect'));
       ctx.bind({
         key: 'edition.inspect',

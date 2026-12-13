@@ -46,7 +46,8 @@ import { entityReferenceKey } from '../media/knowledge-reference.mjs';
 import { createMentionProjection, entityTypes } from './edition-mentions.mjs';
 import { installContainerView } from './container-html.ts';
 import { blockBindingType, isBlockBindingAddress, type BlockBindingAddress } from './block-binding.mts';
-export { insertBlockBinding, unlinkBlockBinding, type BlockBindingAddress } from './block-binding.mts';
+export { insertBlockBinding, unlinkBlockBinding, blockBindingType, isBlockBindingAddress,
+  type BlockBindingAddress, type BlockBindingPanelPort } from './block-binding.mts';
 export { blockCopyReaderForLease, captureBlockCopy, commitBlockCopy, readCopySourceBlocks } from './block-copy.mts';
 /** Readers a publisher can lend to its edition for explicit inspection. The publisher
  * owns catalogue access. Each mounted occurrence owns delivery of its reading results. */
@@ -123,6 +124,8 @@ export interface MountedEdition {
   inspectSelection(): boolean;
   /** Last focused text Block for owner-authorised commands. */
   activeTarget(): Ref | undefined;
+  /** Focus one exact mounted source Block at its first scalar gap. */
+  focusBlock(target: Ref): boolean;
 }
 /** Mount the edition into an application's own scrolling surface and issue its
  * public cooperation contracts. Failed mount and close retire owned scopes. */
@@ -426,6 +429,13 @@ export function mountEditionOccurrence(
     canInspect,
     inspectSelection: () => !!selected && inspectAt(selected, selected.selection()?.head),
     activeTarget: () => selected?.editor.target,
+    focusBlock(target) {
+      if (target.owner !== lease.owner) return false;
+      const surface = surfaces.get(target.id);
+      if (!surface) return false;
+      surface.restore(0, 0);
+      return true;
+    },
     close: closeOccurrence,
   };
 }

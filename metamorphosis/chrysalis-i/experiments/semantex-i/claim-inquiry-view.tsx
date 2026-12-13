@@ -11,6 +11,7 @@ import { render } from 'solid-js/web';
 import type { ApplicationDefinition } from '@metamorphosis/chrysalis-i1/desktop';
 import { graphRead } from '@metamorphosis/chrysalis-i1/desktop/graph-access';
 import { isCabinetKnowledgeTarget } from '@metamorphosis/chrysalis-i1/knowledge/identity';
+import { experimentalClaimAuthoring } from './claim-authoring-view';
 import { ClaimInquiry, bindClaimInquiryReads, createClaimInquiryState } from './ClaimInquiry.generated';
 import { claimInquiryPort } from './realignment-adapters';
 import type {
@@ -151,7 +152,10 @@ export function realignmentClaimInquiryDefinition(): ApplicationDefinition {
             setQuery({ ...previous, offset: previous.offset - limit, after: pages.at(-1) });
           },
           navigateEntity(target) { void context.open({ kind: 'mutable/knowledge-entity@1', value: target }); },
-          canEdit: () => false, editClaim() {}, canCreate: () => false, newClaim() {},
+          canEdit: () => context.discover().some(definition => definition.key === experimentalClaimAuthoring),
+          editClaim(target) { void context.open({ kind: experimentalClaimAuthoring, value: target }); },
+          canCreate: () => context.discover().some(definition => definition.key === experimentalClaimAuthoring),
+          newClaim() { void context.launch(experimentalClaimAuthoring); },
           queryIntent: query, inspectionIntent: inspection, knowledgeChanged() {},
         };
         return <ClaimInquiry controller={controller} local={{ ...createClaimInquiryState(), ...reads }} />;

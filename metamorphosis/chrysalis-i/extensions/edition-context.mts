@@ -23,7 +23,7 @@ import { createMentionProjection, entityTypes } from './edition-mentions.mjs';
 import { entityReferenceFromKey, entityReferenceKey, isCabinetKnowledgeTarget } from '../media/knowledge-reference.mjs';
 import { consumeCapturedPropertyApproval } from './edition-proposal-authoring.mts';
 import { editionProperties } from '../media/vocabulary.mjs';
-import { importedRelationshipNamespace, isImportedRelationshipTarget } from '@metamorphosis/chrysalis-i1/knowledge/identity';
+import { isImportedRelationshipTarget } from '@metamorphosis/chrysalis-i1/knowledge/identity';
 
 export interface EditionSource {
   /** Browser owner of canonical resource access, retained for the mounted edition only. */
@@ -205,7 +205,7 @@ function passageSource(source: EditionSource): PassageSource {
   /** The selected imported association authorises its lexical convention only
    * inside this publishing Edition. Qualified native targets must match all fields. */
   function citesAssociation(value: unknown, target: RelationshipWitness['association']) {
-    if (typeof value === 'string') return target.namespace === importedRelationshipNamespace && value === target.id;
+    if (typeof value === 'string') return isImportedRelationshipTarget(target) && value === target.id;
     if (!isCabinetKnowledgeTarget(value, 'relationships') && !isImportedRelationshipTarget(value)) return false;
     const qualified = value as RelationshipWitness['association'];
     return qualified.id === target.id && qualified.namespace === target.namespace && qualified.cabinet === target.cabinet;

@@ -19,6 +19,8 @@ import type {
 } from '@metamorphosis/chrysalis-i1/desktop';
 import {
   mountEditionOccurrence, blockCopyReaderForLease, captureBlockCopy, commitBlockCopy,
+  blockBindingType, isBlockBindingAddress, readCopySourceBlocks,
+  type BlockBindingPanelPort,
   type MountedEdition,
   type EditionPresentationServices,
 } from '@metamorphosis/chrysalis-i1/edition';
@@ -349,8 +351,75 @@ export function createFlintTabs(
     const tab = [...tabs].find((t) => t.file === file);
     if (tab) await closeTab(tab, true);
   }
+  /** Resolve a local ID against the active receiving composition before
+   * lending any command to its alternate presenter. */
+  function selectedPlacement(placement: string) {
+    const client = current().file.client;
+    const lease = client.lease, ref = { owner: lease.owner, id: placement };
+    if (lease.type(ref) !== blockBindingType) throw Error('Choose an active receiving binding');
+    const address = lease.settings(ref);
+    if (!isBlockBindingAddress(address)) throw Error('Invalid source address');
+    return { client, lease, ref, address };
+  }
+  const bindingControls: BlockBindingPanelPort = {
+    selectSource() {
+      const { file, view } = current();
+      return bindings.select(file.client, view.activeTarget(), false);
+    },
+    receiving() {
+      const { client } = current().file;
+      const { lease } = client;
+      const placements = lease.targets(lease.root, 'content')
+        .filter(ref => lease.type(ref) === blockBindingType).map(ref => ref.id);
+      return { owner: lease.owner, label: client.name, placements };
+    },
+    placementSource(placement) { return selectedPlacement(placement).address; },
+    async inspectSource(source, lifetime) {
+      const ref = { owner: source.owner, id: source.block };
+      const opened = [...tabs].find(tab =>
+        tab.file.client.blockBindingScope === source.scope && tab.file.client.lease.owner === source.owner);
+      if (opened) {
+        readCopySourceBlocks(opened.file.client.lease, ref);
+        return { readOnly: false };
+      }
+      if (!resources.borrowBlockSource) throw Error('Source reader unavailable');
+      const reader = await resources.borrowBlockSource(current().file.client, source, lifetime);
+      try { readCopySourceBlocks(reader, ref); return { readOnly: true }; }
+      finally { reader.close(); }
+    },
+    navigateSource(source) {
+      const tab = [...tabs].find(tab =>
+        tab.file.client.blockBindingScope === source.scope && tab.file.client.lease.owner === source.owner);
+      if (!tab) throw Error('Open the source Document to navigate to its authoring surface');
+      const sourceRef = { owner: source.owner, id: source.block };
+      const [root, leaf] = readCopySourceBlocks(tab.file.client.lease, sourceRef);
+      select(tab);
+      if (!tab.view.focusBlock(leaf ?? root)) throw Error('Source Block has no current surface');
+    },
+    bind() { return bindings.insert(current().file.client); },
+    duplicate() { return bindings.duplicate(current().file.client); },
+    unlink(placement) {
+      const { lease, ref } = selectedPlacement(placement);
+      return unlinkFlintBlockBinding(lease, ref);
+    },
+    async detach(placement, lifetime) {
+      const { client, lease, ref, address } = selectedPlacement(placement);
+      if (!resources.borrowBlockSource) throw Error('Source reader unavailable');
+      const revision = lease.revision, epoch = lease.epoch;
+      const reader = await resources.borrowBlockSource(client, address, lifetime);
+      try {
+        lifetime.throwIfAborted();
+        if (current().file.client !== client || lease.epoch !== epoch || lease.revision !== revision)
+          throw Error('Receiving placement changed before copying');
+        return commitBlockCopy(lease, captureBlockCopy(blockCopyReaderForLease(reader),
+          { owner: address.owner, id: address.block }), ref);
+      } finally { reader.close(); }
+    },
+  };
+
   return {
     instance,
+    bindingControls,
     restoreTabs,
     openTab,
     performFileWork,

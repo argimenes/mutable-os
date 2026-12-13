@@ -107,3 +107,26 @@ export function installBlockBinding(registry: Registry, commands: CommandRegistr
     },
   });
 }
+
+/** Presentation-neutral commands lent by a Window to its own binding controls.
+ * Callers may inspect only the supplied source and active receiving composition. */
+export interface BlockBindingPanelPort {
+  /** Capture the explicitly focused Text Block as a qualified source. */
+  selectSource(): BlockBindingAddress;
+  /** Read this Window's active receiving Document and its authored binding IDs. */
+  receiving(): { readonly owner: string; readonly label: string; readonly placements: readonly string[] };
+  /** The authored address of one exact placement in the active receiving Document. */
+  placementSource(placement: string): BlockBindingAddress;
+  /** Inspect the supplied captured source through the Cabinet reader. */
+  inspectSource(source: BlockBindingAddress, lifetime: AbortSignal): Promise<{ readonly readOnly: boolean }>;
+  /** Focus the matching source if it has an open presentation in this Window. */
+  navigateSource(source: BlockBindingAddress): void;
+  /** Insert a live binding from this Window's captured source. */
+  bind(): unknown;
+  /** Copy the captured source independently into the active composition. */
+  duplicate(): unknown;
+  /** Remove exactly one current receiving placement. */
+  unlink(placement: string): unknown;
+  /** Atomically replace one receiving binding with independently authored content. */
+  detach(placement: string, lifetime: AbortSignal): Promise<unknown>;
+}

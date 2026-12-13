@@ -169,6 +169,7 @@ export function createFlintBlockBindings() {
     if (!choice || !isEligibleSource(lease, choice)) throw Error('Choose a Text Block or a small container of Text Blocks.');
     selected = { scope, owner: choice.owner, block: choice.id,
       ...(client.key ? { hint: client.key } : {}) };
+    return selected;
   }
 
   /** Insert just the captured source address in the current receiving Document.

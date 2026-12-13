@@ -3,6 +3,7 @@
  * presentation contracts to already admitted Graph readers. The application
  * that mounts an instrument remains responsible for supplying its borrowed port. */
 import type { Accessor } from 'solid-js';
+import type { PassageSource } from '@metamorphosis/chrysalis-i1/edition';
 import { historicalRelationshipSource, isCabinetKnowledgeTarget, matchesRelationshipInspection, relationshipInspection } from '@metamorphosis/chrysalis-i1/knowledge/identity';
 import { bindScopedRead } from './scoped-primitives.ts';
 import type { ClaimInquiryReader, ClaimQueryIntent, ClaimInspectionIntent,
@@ -62,7 +63,7 @@ export function claimInquiryPort(reader: KnowledgeReader, owner: AbortSignal): C
 
 /** Adapt Relationship discovery and inspection without adding a second
  * resolver or witness index. Both shapes remain qualified by the borrowed graph. */
-export function associationCitationPort(reader: KnowledgeReader, owner: AbortSignal): AssociationReader {
+export function associationCitationPort(reader: KnowledgeReader, owner: AbortSignal, source?: PassageSource): AssociationReader {
   const lifetime = reader.lifetime ? AbortSignal.any([owner, reader.lifetime]) : owner;
   return {
     lifetime,
@@ -88,9 +89,16 @@ export function associationCitationPort(reader: KnowledgeReader, owner: AbortSig
       const base = { association, witnesses: [], witnessAvailability: 'not-admitted' as const };
       if (!key || key.source !== convention) return { ...base, status: 'unqualified', endpoints: [], complete: false };
       const result = await reader.inspect?.('relationships', key.target, signal, convention);
-      if (result?.status === 'resolved' && matchesRelationshipInspection(key, result.record?.target))
+      if (result?.status === 'resolved' && matchesRelationshipInspection(key, result.record?.target)) {
+        const witnesses = source?.relationshipWitnesses?.(association.target);
         return { ...base, status: 'resolved', label: result.record?.name,
-          endpoints: result.record?.endpoints ?? [], complete: result.complete !== false };
+          endpoints: result.record?.endpoints ?? [], complete: result.complete !== false && !witnesses?.more,
+          witnessAvailability: witnesses ? 'available' : 'not-admitted',
+          witnesses: witnesses?.rows.map(row => ({
+            target: { document: { owner: row.document, id: row.block }, propertyId: String(row.property), segmentId: String(row.segment) },
+            label: 'Open citation ' + row.property,
+          })) ?? [] };
+      }
       return { ...base, status: result?.status === 'resolved' ? 'unqualified' : result?.status ?? 'unavailable',
         endpoints: [], complete: false };
     },

@@ -22,6 +22,9 @@ import { migrateBundledArrangement } from '../../mutable/providers/ib-migration.
 import { report } from '../../mutable/ui.mjs';
 import { cabinetDirectoryDefinition, exactRecordDefinition, mentionSummaryDefinition, semantexLERDefinition, semantexLERKey, semantexIIALERKey, semantexIIBLERKey, semantexIICLERKey } from './definitions.mts';
 
+import { mountExperimentalBlockBindings } from './block-binding-view';
+import { experimentalClaimAuthoring, realignmentClaimAuthoringDefinition } from './claim-authoring-view';
+import { realignmentRelationshipCitationDefinition } from './relationship-citation-view';
 import { realignmentClaimInquiryDefinition } from './claim-inquiry-view';
 import { newPlacementWork } from './ordered-placement.ts';
 
@@ -76,11 +79,13 @@ async function startSemantexLaboratory() {
         context => context.service(writeParticipation)(),
         (grant, role) => {
           const consumer = shell.host.authenticate(grant)?.definition;
+          if (role === 'claim-writer') return consumer === experimentalClaimAuthoring;
           return role === 'writer' ? consumer === 'mutable/cardex@1' :
             consumer === 'mutable/ler@1' || consumer === semantexLERKey || consumer === semantexIIALERKey || consumer === semantexIIBLERKey || consumer === semantexIICLERKey;
         })] : []),
       flintDefinition(requireDocumentGateway, environment, { saveLayout: shell.saveLayout, notice: shell.notice },
-        context => ({ themes, typography: context.service(localIdentification)?.typography })),
+        context => ({ themes, typography: context.service(localIdentification)?.typography }),
+        options.has('realignment') ? mountExperimentalBlockBindings : undefined),
       cabinetDefinition(requireDocumentGateway, { activate: shell.activate }, environment),
       createLERDefinition(context => borrowGraphRole(context, graphReconcile, context.sourceSignal), {
         environment,
@@ -98,7 +103,7 @@ async function startSemantexLaboratory() {
         : undefined),
       mentionSummaryDefinition(),
       cabinetDirectoryDefinition(() => resources.knowledgeActivation),
-      ...(options.has('realignment') ? [realignmentClaimInquiryDefinition()] : []),
+      ...(options.has('realignment') ? [realignmentClaimInquiryDefinition(), realignmentClaimAuthoringDefinition(), realignmentRelationshipCitationDefinition()] : []),
     ],
   });
   window.addEventListener('pagehide', event => { if (!event.persisted) palette.close(); });
