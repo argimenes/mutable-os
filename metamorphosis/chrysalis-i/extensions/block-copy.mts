@@ -12,7 +12,7 @@ import type { Resource } from '../application/public.mts';
 import { types } from './foundation.ts';
 import { composite } from './topology.ts';
 import { editionProperties } from '../media/vocabulary.mjs';
-import { copyBlockContent } from './block-binding.mts';
+import { blockBindingType, copyBlockContent, isBlockBindingAddress } from './block-binding.mts';
 
 /** Source reads needed by the copied profile. Its lifetime exposes no edit operation. */
 export type BlockCopyReader = Pick<Resource, 'owner' | 'epoch' | 'revision' | 'closed' |
@@ -63,6 +63,8 @@ export function blockCopyReaderForLease(lease: Resource): BlockCopyReader {
 /** A captured source read and its encoded receiving plan. The UUIDs are new
  * Block and descriptor IDs. The writer assigns new header and segment IDs. */
 interface CapturedBlockCopy {
+  /** Exact owner-local source root. The acquisition caller supplies Cabinet admission. */
+  readonly sourceRoot: Ref;
   /** Verify source identity, acquisition and revision at admission. */
   requireCurrent(): void;
   /** New Block seeds in authored subtree order. */
@@ -132,7 +134,8 @@ export function captureBlockCopy(source: BlockCopyReader, root: Ref): CapturedBl
     child: ids.get(child.id)!, parent: ids.get(root.id)!, role: 'content', index,
   }));
   requireCurrent();
-  return Object.freeze({ requireCurrent, create: Object.freeze(create),
+  return Object.freeze({ sourceRoot: Object.freeze({ owner, id: root.id }),
+    requireCurrent, create: Object.freeze(create),
     place: Object.freeze(place), standoff: Object.freeze(standoff) });
 }
 
@@ -145,11 +148,23 @@ function qualifyCopyMetadata(meta: AssemblyPropertySeed['meta']): AssemblyProper
   return meta;
 }
 
-/** Execute the receiving writer boundary. Undo and Redo use its admitted
- * images, so they have no dependency on the source lease or the original capture. */
+/** Submit the captured copy to the receiving writer. For detach, the selected
+ * placement must still bind the captured owner-local root. Cabinet admission
+ * belongs to the source acquisition. This check runs at native assembly
+ * admission before publication. Undo and Redo use the receiving history image. */
 export function commitBlockCopy(receiver: Resource, copy: CapturedBlockCopy, replace?: Ref) {
-  if (replace && replace.owner !== receiver.owner) throw Error('Binding belongs to a different Document');
+  const expected = { epoch: receiver.epoch, revision: receiver.revision };
+  const binding = replace && { owner: replace.owner, id: replace.id };
+  if (binding && binding.owner !== receiver.owner) throw Error('Binding belongs to a different Document');
+  function requireCurrentCopyAdmission() {
+    copy.requireCurrent();
+    if (!binding) return;
+    const address = receiver.settings(binding);
+    if (receiver.type(binding) !== blockBindingType || !isBlockBindingAddress(address) ||
+        address.owner !== copy.sourceRoot.owner || address.block !== copy.sourceRoot.id)
+      throw Error('Captured Block does not match the binding source');
+  }
   return receiver.dispatch(receiver.root, copyBlockContent, {
-    create: copy.create, place: copy.place, standoff: copy.standoff, replace: replace?.id ?? null,
-  }, { epoch: receiver.epoch, revision: receiver.revision }, undefined, undefined, copy.requireCurrent);
+    create: copy.create, place: copy.place, standoff: copy.standoff, replace: binding?.id ?? null,
+  }, expected, undefined, undefined, requireCurrentCopyAdmission);
 }

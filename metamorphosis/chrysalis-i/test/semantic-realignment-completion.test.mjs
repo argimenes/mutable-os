@@ -81,6 +81,10 @@ test('non-presented read lease shares current source revisions while refusing al
   try {
     assert.equal(reader.editor(target).read(), 'Source with no Window');
     assert.throws(() => reader.editor(target).dispatch({ kind: 'replace', text: 'No', start: 0, end: 0 }, 0), { code: 'forbidden' });
+    assert.throws(() => reader.dispatch(reader.root, 'core/undo@1', {},
+      { epoch: reader.epoch, revision: reader.revision }), { code: 'forbidden' });
+    assert.throws(() => reader.dispatch(reader.root, 'core/redo@1', {},
+      { epoch: reader.epoch, revision: reader.revision }), { code: 'forbidden' });
     assert.throws(() => reader.save(), { code: 'forbidden' });
     const writer = await resolver.open('source.ink');
     try {
@@ -152,4 +156,168 @@ test('a final writer discard retires live and pending readers without preserving
     assert.equal(reopened.editor(target).read(), 'Saved source');
     assert.notEqual(reopened.epoch, reader.epoch);
   } finally { reopened.close(); }
+});
+
+/** Qualify actual Edition detach with an exact persisted citation, two
+ * placements and a non-presented reader. An unrelated valid capture must
+ * refuse before publishing a replacement or changing receiving history. */
+test('detach preserves qualified reference identity and never substitutes a different source capture', async () => {
+  const { blockCopyReaderForLease, captureBlockCopy, commitBlockCopy } = await import('../extensions/edition.mts');
+  const storage = memoryStorage();
+  const resolver = createResolver({ ...mediaServices(), storage });
+  const source = await resolver.open('source.ink', { seed: newDocument(crypto.randomUUID(), 'Citation source.') });
+  const other = await resolver.open('other.ink', { seed: newDocument(crypto.randomUUID(), 'Different source.') });
+  const receiver = await resolver.open('receiver.ink', { seed: newDocument(crypto.randomUUID(), 'Receiving edition.') });
+  const scope = crypto.randomUUID();
+  const target = { cabinet: crypto.randomUUID(), namespace: 'claim', id: crypto.randomUUID() };
+  const nameBinding = id => ({ owner: receiver.owner, id });
+  const address = { scope, owner: source.owner, block: source.first.id, hint: 'source.ink' };
+  const dispatch = (lease, key, args = {}) => lease.dispatch(lease.root, key, args,
+    { epoch: lease.epoch, revision: lease.revision });
+  let reader;
+  try {
+    const overlap = {
+      owner: { kind: 'document' }, meta: { review: 'copied editorial note' },
+      segments: [{ block: source.first.id, anchor: { kind: 'range', start: 0, end: 8 } }],
+    };
+    source.semantics.dispatch({ ...overlap, kind: 'createProperty', type: 'mutable/claim-reference@1', value: target }, source.revision);
+    source.semantics.dispatch({ ...overlap, kind: 'createProperty', type: 'mutable/bold@1', value: true,
+      segments: [{ block: source.first.id, anchor: { kind: 'range', start: 4, end: 12 } }] }, source.revision);
+    await source.save();
+    const sourceBytes = await storage.read('source.ink');
+    const beforeSource = JSON.parse(sourceBytes.bytes);
+    const first = nameBinding(crypto.randomUUID()), peer = nameBinding(crypto.randomUUID());
+    for (const binding of [first, peer])
+      dispatch(receiver, 'mutable/insert-block-binding@1', { id: binding.id, source: address });
+    await receiver.save();
+    const revision = receiver.revision;
+    const before = receiver.targets(receiver.root, 'content');
+    let publications = 0;
+    const stop = receiver.subscribeStructure(receiver.root, () => publications++);
+    const substituted = captureBlockCopy(blockCopyReaderForLease(other), other.first);
+    assert.throws(() => commitBlockCopy(receiver, substituted, first), /binding source/i);
+    assert.equal(receiver.revision, revision);
+    assert.equal(receiver.dirty, false);
+    assert.equal(publications, 0);
+    assert.deepEqual(receiver.targets(receiver.root, 'content'), before);
+    assert.deepEqual(receiver.semantics.properties(), []);
+
+    reader = await resolver.openReadOnlyResource('source.ink', source.first);
+    const stale = captureBlockCopy(blockCopyReaderForLease(reader), source.first);
+    source.editor(source.first).dispatch({ kind: 'replace', start: 0, end: 0, text: 'New ' }, source.revision);
+    assert.throws(() => commitBlockCopy(receiver, stale, first), /source changed or retired/i);
+    dispatch(source, 'core/undo@1');
+    assert.equal(publications, 0);
+    assert.equal(receiver.dirty, false);
+    const exact = captureBlockCopy(blockCopyReaderForLease(reader), source.first);
+    commitBlockCopy(receiver, exact, first);
+    stop();
+
+    const after = receiver.targets(receiver.root, 'content');
+    const copy = after[1];
+    assert.notEqual(copy.id, source.first.id);
+    assert.deepEqual(after, [before[0], copy, peer]);
+    assert.deepEqual(receiver.settings(peer), address);
+    assert.equal(receiver.editor(copy).read(), 'Citation source.');
+    const readFromStorage = async () => JSON.parse((await storage.read('receiver.ink')).bytes);
+    await receiver.save();
+    const persisted = await readFromStorage();
+    assert.deepEqual(persisted.standoff.map(({ type, value, meta, segments }) =>
+      ({ type, value, meta, anchors: segments.map(({ anchor }) => anchor) })),
+    beforeSource.standoff.map(({ type, value, meta, segments }) =>
+      ({ type, value, meta, anchors: segments.map(({ anchor }) => anchor) })));
+    // Persisted header and segment IDs are local to their Document. Separate
+    // new owners can legitimately allocate the same numeric local IDs.
+    assert.notEqual(persisted.owner, beforeSource.owner);
+    assert.equal(new Set(persisted.standoff.map(mark => mark.id)).size, 2);
+    assert.equal(new Set(persisted.standoff.flatMap(mark => mark.segments.map(segment => segment.id))).size, 2);
+    assert.ok(persisted.standoff.every(mark => mark.segments.every(segment => segment.block === copy.id)));
+    receiver.editor(copy).dispatch({ kind: 'replace', start: 0, end: 0, text: 'Independent ' }, receiver.revision);
+    assert.equal(source.editor(source.first).read(), 'Citation source.');
+    dispatch(receiver, 'core/undo@1');
+    reader.close();
+    source.close({ discard: true });
+    assert.throws(() => commitBlockCopy(receiver, exact), /source changed or retired/i);
+    dispatch(receiver, 'core/undo@1');
+    assert.deepEqual(receiver.settings(first), address);
+    dispatch(receiver, 'core/redo@1');
+    assert.deepEqual(receiver.targets(receiver.root, 'content'), after);
+    await receiver.save();
+    assert.deepEqual((await readFromStorage()).standoff, persisted.standoff);
+    receiver.close();
+    const reopened = await resolver.open('receiver.ink');
+    try {
+      assert.equal(reopened.editor(copy).read(), 'Citation source.');
+      assert.deepEqual(reopened.settings(peer), address);
+      assert.deepEqual(await storage.read('source.ink'), sourceBytes);
+    } finally { reopened.close(); }
+  } finally {
+    reader?.close();
+    source.close({ discard: true });
+    other.close({ discard: true });
+    receiver.close({ discard: true });
+  }
+});
+
+/** Delay one real resolver acquisition after the provider returns its source.
+ * Retiring that request must leave an independent acquisition eligible. A
+ * later live Block withdrawal is visible to the peer without closing its lease. */
+test('retired delayed source read cannot publish or retire an eligible peer', async () => {
+  let hold = false;
+  const reachedRead = Promise.withResolvers();
+  const finishRead = Promise.withResolvers();
+  const storage = memoryStorage(async (stage, key) => {
+    if (stage === 'read' && key === 'source.ink' && hold) {
+      reachedRead.resolve();
+      await finishRead.promise;
+    }
+  });
+  const { registry, commands } = mediaServices();
+  const { makeBlock, relation } = await import('../application/index.mjs');
+  const document = newDocument(crypto.randomUUID(), 'Independent peer.');
+  const id = crypto.randomUUID();
+  document.blocks.push(makeBlock(id, 'core/text@1', { text: 'Selected source.' }));
+  document.relations.push(relation(crypto.randomUUID(), 'owned', 'content', document.root, document.owner, id, 1));
+  commands.register({ key: 'test/retire-source@1', action: 'structure',
+    args: { type: 'object', additionalProperties: false },
+    prepare: () => ({ kind: 'assemble', place: [], retire: [id] }) });
+  await storage.replace('source.ink', null, JSON.stringify(document));
+  const resolver = createResolver({ registry, commands, storage });
+  const target = { owner: document.owner, id };
+  const lifetime = new AbortController();
+  hold = true;
+  const retiring = resolver.openReadOnlyResource('source.ink', target, lifetime.signal);
+  const peer = resolver.openReadOnlyResource('source.ink', target);
+  await reachedRead.promise;
+  lifetime.abort();
+  hold = false;
+  finishRead.resolve();
+  await assert.rejects(retiring, { name: 'AbortError' });
+  const eligible = await peer;
+  const writer = await resolver.open('source.ink');
+  try {
+    assert.equal(eligible.epoch, writer.epoch);
+    assert.equal(eligible.editor(target).read(), 'Selected source.');
+    const removed = [];
+    eligible.subscribeStructure(eligible.root, change => {
+      if (change.phase === 'mount')
+        removed.push(!eligible.targets(eligible.root, 'content').some(ref => ref.id === target.id));
+    });
+    writer.dispatch(writer.root, 'test/retire-source@1', {}, { epoch: writer.epoch, revision: writer.revision });
+    assert.deepEqual(removed, [true]);
+    assert.throws(() => eligible.type(target));
+    assert.equal(eligible.closed, false);
+    assert.equal(eligible.editor(eligible.first).read(), 'Independent peer.');
+    writer.dispatch(writer.root, 'core/undo@1', {}, { epoch: writer.epoch, revision: writer.revision });
+    assert.equal(eligible.editor(target).read(), 'Selected source.');
+    writer.dispatch(writer.root, 'core/redo@1', {}, { epoch: writer.epoch, revision: writer.revision });
+    await writer.save();
+    writer.close();
+    assert.equal(eligible.closed, false);
+    assert.equal(eligible.editor(eligible.first).read(), 'Independent peer.');
+    await assert.rejects(resolver.openReadOnlyResource('source.ink', target), /unavailable|unknown|inactive|missing/i);
+  } finally {
+    writer.close({ discard: true });
+    eligible.close();
+  }
 });
