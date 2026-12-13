@@ -7,13 +7,13 @@ TAP version 13
 not ok 1 - qualified Claim inquiry matches independent roles and qualifiers, without lexical or textual evidence requirements
   ---
   duration_ms: 110.362542
-  location: '/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/test/semantic-realignment.test.mjs:25:1'
+  location: '<workspace>/metamorphosis/chrysalis-i/test/semantic-realignment.test.mjs:25:1'
   failureType: 'testCodeFailure'
   error: 'store.commitClaim is not a function'
   code: 'ERR_TEST_FAILURE'
   name: 'TypeError'
   stack: |-
-    TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/test/semantic-realignment.test.mjs:35:9)
+    TestContext.<anonymous> (file://<workspace>/metamorphosis/chrysalis-i/test/semantic-realignment.test.mjs:35:9)
     Test.runInAsyncScope (node:async_hooks:211:14)
     Test.run (node:internal/test_runner/test:934:25)
     Test.start (node:internal/test_runner/test:833:17)
@@ -23,13 +23,13 @@ not ok 1 - qualified Claim inquiry matches independent roles and qualifiers, wit
 not ok 2 - attributed graph-first Claim edits retain identity, reject stale drafts and recover only equivalent receipts
   ---
   duration_ms: 54.779459
-  location: '/Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/test/semantic-realignment.test.mjs:45:1'
+  location: '<workspace>/metamorphosis/chrysalis-i/test/semantic-realignment.test.mjs:45:1'
   failureType: 'testCodeFailure'
   error: 'store.commitClaim is not a function'
   code: 'ERR_TEST_FAILURE'
   name: 'TypeError'
   stack: |-
-    TestContext.<anonymous> (file:///Users/iianneill/Documents/GitHub/speedy-ts-reactive/metamorphosis/chrysalis-i/test/semantic-realignment.test.mjs:51:22)
+    TestContext.<anonymous> (file://<workspace>/metamorphosis/chrysalis-i/test/semantic-realignment.test.mjs:51:22)
     Test.runInAsyncScope (node:async_hooks:211:14)
     Test.run (node:internal/test_runner/test:934:25)
     Test.processPendingSubtests (node:internal/test_runner/test:633:18)
