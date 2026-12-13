@@ -114,7 +114,8 @@ try {
   /** Wait for both native bytes and the presentation's acknowledged Save.
    * Close and a second Save may be refused while the first file operation is live. */
   async function saveCurrent(filename, condition) {
-    const written = await saveCurrent(filename, condition);
+    await control(flint, 'Save').click();
+    const written = await waitForSave(filename, condition);
     await flint.locator('.tabbar button.current').filter({ hasNotText: '•' }).waitFor();
     await page.getByText('Saved ' + filename, { exact: true }).waitFor();
     return written;
