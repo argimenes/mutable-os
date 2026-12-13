@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Agent proposal means a detached offer to the current reviewer.
+     ../../../ontology/glossary.md#concept-agent-proposal -->
+<stx:instrument xmlns:stx="urn:mutable:semantex:1" id="AgentReview" controller="AgentReviewController" lifetime="InstrumentInstance">
+  <stx:realises assertion="assertion:SemantexAgentReviewConvergence"/>
+  <stx:realises assertion="assertion:AgentExecutionAndReviewSeparation"/>
+  <stx:realises assertion="assertion:AgentExtensionRegistrationContinuity"/>
+  <stx:realises assertion="assertion:AgentRegisteredApprovalAuthority"/>
+  <stx:depends specialisation="AgentTaskEligibility"/>
+  <stx:depends specialisation="AgentTaskIndependentConsumers"/>
+  <stx:depends specialisation="AgentTaskGeneration"/>
+  <stx:depends specialisation="RegisteredAgentApprovalEligibility"/>
+  <stx:depends specialisation="RegisteredAgentApprovalGeneration"/>
+  <stx:declarations>
+    <stx:state name="selectedProvider" type="string" initial="" owner="InstrumentInstance"/>
+  </stx:declarations>
+  <stx:presentation>
+    <InstrumentPanel title="Research Agent" stx:bind-status="controller.panelStatus">
+      <InstrumentToolbar>
+        <SortPicker label="Research provider" stx:bind-options="controller.providers"
+          stx:bind-value="local.selectedProvider" stx:bind-onSelect="local.setSelectedProvider"/>
+        <InvestigationControls stx:bind-selected="local.selectedProvider"
+          stx:bind-canInvestigate="controller.canInvestigate" stx:bind-running="controller.running"
+          stx:bind-investigate="controller.investigate" stx:bind-cancel="controller.close"/>
+      </InstrumentToolbar>
+      <SourcePassage stx:bind-quote="controller.quote"/>
+      <stx:when test="controller.hasReview">
+        <ProposalReview stx:bind-explanation="controller.explanation"/>
+        <ApprovalControls stx:bind-command="controller.approval" stx:bind-reject="controller.close"/>
+      </stx:when>
+      <ContributionOrigin stx:bind-origin="controller.origin" stx:bind-reviewer="controller.reviewer"/>
+      <AuthorshipOutcome stx:bind-authored="controller.authored"/>
+    </InstrumentPanel>
+  </stx:presentation>
+</stx:instrument>

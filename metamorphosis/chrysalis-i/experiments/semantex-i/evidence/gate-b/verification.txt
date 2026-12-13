@@ -1,0 +1,76 @@
+Qualified executable 2649237aef99c6d04e86cc08971c0f39af4c5c59
+
+[semantica]
+Generated registers agree with their sources
+141 concepts, 122 assertions, 197 anchors, 118 scenarios, 244 canonical edges, 151 evidence records; 2004 references checked.
+PASS: XML inventory, typed references, canonical edge uniqueness, site locators and source fingerprints.
+This check does not validate architectural behaviour, complete coverage or evidence truth.
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.013s
+
+OK
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.013s
+
+OK
+........................
+----------------------------------------------------------------------
+Ran 24 tests in 0.233s
+
+OK
+
+[types]
+
+> check
+> tsc -p tsconfig.json
+
+
+[placement]
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 806.598417
+
+[chrysalis]
+# tests 406
+# suites 0
+# pass 406
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 21566.4525
+
+[authority]
+# tests 30
+# suites 0
+# pass 30
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2901.390083
+
+[sqlite]
+# tests 147
+# suites 0
+# pass 147
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 19360.254541
+
+Chrome generated (final) exit 0
+4 source files fingerprinted before and after. SHA-256 fingerprints and file presence matched.
+Chrome legacy (awake) exit 0
+4 source files fingerprinted before and after. SHA-256 fingerprints and file presence matched.
+Chrome shipping (final) exit 0
+4 source files fingerprinted before and after. SHA-256 fingerprints and file presence matched.
+Chrome stock independent Document exit 0

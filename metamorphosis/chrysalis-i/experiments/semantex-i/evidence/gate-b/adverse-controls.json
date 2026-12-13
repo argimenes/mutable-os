@@ -1,0 +1,29 @@
+{
+  "candidate": "2649237aef99c6d04e86cc08971c0f39af4c5c59",
+  "probes": [
+    {
+      "decision": "Accept settled task output after the consumer has retired",
+      "source": "mutable/agents-gateway.mts",
+      "witness": "Agent.ExecutionVersusReviewLifetime keeps an independent peer after task retirement",
+      "control": "pass",
+      "mutated": "failed",
+      "diagnostic": "'Missing expected rejection (AbortError).'"
+    },
+    {
+      "decision": "Skip the exact approval lifetime recheck after edit authorisation",
+      "source": "application/lease.mts",
+      "witness": "Agent.ApprovalAtNativeBoundary refuses retirement inside the real Document writer admission",
+      "control": "pass",
+      "mutated": "failed",
+      "diagnostic": "'Missing expected exception (AbortError).'"
+    },
+    {
+      "decision": "Give the generated Research presentation a source dependency on the concrete review controller",
+      "source": "experiments/semantex-i/agent-review-view.tsx",
+      "witness": "Semantex composition and consumers use explicit isolated experiment dependencies",
+      "control": "pass",
+      "mutated": "failed",
+      "diagnostic": "'experiments/semantex-i/agent-review-view.tsx \u2192 ../../mutable/providers/research-review-controller.mts'"
+    }
+  ]
+}

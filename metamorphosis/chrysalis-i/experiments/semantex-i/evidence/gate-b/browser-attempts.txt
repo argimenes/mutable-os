@@ -1,0 +1,94 @@
+Convergence Gate B browser attempts
+Reconciled executable 00e919e6a329210725ea7606c59a2ad777ec937b
+Corrected executable 2649237aef99c6d04e86cc08971c0f39af4c5c59
+Driver timestamps are UTC. Launch credentials and request headers are omitted.
+Host power log (Australia/Brisbane): maintenance sleep began at 08:31:40 and woke at 08:46:41
+during the legacy retry; Chrome missed a button action deadline immediately after wake.
+
+[incoming generated witness on reconciled executable]
+exit 1. The structural emphasis step refused because the captured selection was missing.
+{"stage":"style review ready","provider":"Structural emphasis assistant","status":["Select a passage in an editable Ink Document and reopen Research Agent."],"operations":[],"pageErrors":[]}
+{"stage":"Chrome close started","at":"2026-12-12T22:13:23.163Z"}
+{"stage":"Chrome close finished","at":"2026-12-12T22:13:37.521Z"}
+locator.waitFor: Timeout 12000ms exceeded.
+
+[legacy qualification on reconciled executable]
+exit 0.
+{"stage":"Chrome close started","at":"2026-12-12T22:14:03.200Z"}
+{"stage":"Chrome close finished","at":"2026-12-12T22:14:28.637Z"}
+
+[stock Research on reconciled executable]
+exit 0.
+{"stage":"Chrome close started","at":"2026-12-12T22:15:13.029Z"}
+2026-12-12T22:15:43.033Z pw:browser [pid=28888] exception while trying to kill process: Error: kill ESRCH
+{"stage":"Chrome close finished","at":"2026-12-12T22:15:53.404Z"}
+
+[generated attempt with cancellation and close-during-approval checks]
+exit 124. The final host closed, then Chrome cleanup did not return within the process budget.
+{"stage":"Chrome close started","at":"2026-12-12T22:15:08.457Z"}
+2026-12-12T22:15:38.459Z pw:browser [pid=28920] exception while trying to kill process: Error: kill ESRCH
+
+[generated regression against reconciled executable with native selection settlement]
+exit 1. The held approval returned after occurrence close. Source bytes and dirty state were preserved. The eventual page error check found one expired-capability error.
+{"stage":"waiting for native response before explicit task cancellation","at":"2026-12-12T22:17:55.304Z","host":29931}
+{"stage":"waiting for native response before occurrence retirement","at":"2026-12-12T22:17:57.136Z","host":29931}
+{"stage":"Research journey failed before cleanup","at":"2026-12-12T22:17:58.449Z"}
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++   'Context capability expired'
+{"stage":"Chrome close started","at":"2026-12-12T22:17:58.449Z"}
+{"stage":"Chrome close finished","at":"2026-12-12T22:18:11.237Z"}
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++   'Context capability expired'
+
+[corrected generated qualification]
+
+exit 0
+{"stage":"waiting for native response before explicit task cancellation","at":"2026-12-12T22:19:39.926Z","host":30468}
+{"stage":"waiting for native response before occurrence retirement","at":"2026-12-12T22:19:41.708Z","host":30468}
+{"stage":"Chrome close started","at":"2026-12-12T22:19:43.039Z"}
+{"stage":"Chrome close finished","at":"2026-12-12T22:19:56.850Z"}
+
+[corrected legacy qualification]
+
+exit 1
+{"stage":"Research journey failed before cleanup","at":"2026-12-12T22:20:26.791Z","host":30876}
+AssertionError [ERR_ASSERTION]: Flint should retain the intended passage before Research opens
++ ''
+{"stage":"Chrome close started","at":"2026-12-12T22:20:26.809Z"}
+{"stage":"Chrome close finished","at":"2026-12-12T22:20:48.772Z"}
+AssertionError [ERR_ASSERTION]: Flint should retain the intended passage before Research opens
++ ''
+
+[corrected stock Research qualification]
+
+exit 0
+{"stage":"Chrome close started","at":"2026-12-12T22:21:12.228Z"}
+{"stage":"Chrome close finished","at":"2026-12-12T22:21:15.804Z"}
+
+[legacy retry after explicitly settling the reopened Flint caret]
+
+exit 1
+{"stage":"Research journey failed before cleanup","at":"2026-12-12T22:46:40.932Z","host":31464}
+locator.click: Timeout 12000ms exceeded.
+{"stage":"Chrome close started","at":"2026-12-12T22:46:40.956Z"}
+2026-12-12T22:47:10.978Z pw:browser [pid=31286] exception while trying to kill process: Error: kill ESRCH
+
+[stock retry using the settled selection witness]
+
+exit 0
+{"stage":"Chrome close started","at":"2026-12-12T22:49:31.100Z"}
+{"stage":"Chrome close finished","at":"2026-12-12T22:49:31.169Z"}
+
+[generated retry using the settled selection witness]
+
+exit 0
+{"stage":"waiting for native response before explicit task cancellation","at":"2026-12-12T22:49:56.606Z","host":32307}
+{"stage":"waiting for native response before occurrence retirement","at":"2026-12-12T22:49:58.619Z","host":32307}
+{"stage":"Chrome close started","at":"2026-12-12T22:50:00.012Z"}
+{"stage":"Chrome close finished","at":"2026-12-12T22:50:23.859Z"}
+
+[legacy retry in a fresh Cabinet with display and system sleep inhibited]
+
+exit 0
+{"stage":"Chrome close started","at":"2026-12-12T22:49:27.070Z"}
+{"stage":"Chrome close finished","at":"2026-12-12T22:49:27.239Z"}

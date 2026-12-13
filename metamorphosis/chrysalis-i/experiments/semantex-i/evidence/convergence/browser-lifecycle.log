@@ -1,0 +1,108 @@
+shipping — exit 0
+{"stage":"page close started","at":"2026-12-12T09:42:10.698Z","host":7945}
+{"stage":"page close finished","at":"2026-12-12T09:42:10.723Z","host":7945}
+{"stage":"host close started","at":"2026-12-12T09:42:10.723Z","host":7945}
+{"stage":"host close finished","at":"2026-12-12T09:42:10.735Z","host":7945}
+{"stage":"page close started","at":"2026-12-12T09:42:16.789Z","host":7988}
+{"stage":"page close finished","at":"2026-12-12T09:42:16.807Z","host":7988}
+{"stage":"host close started","at":"2026-12-12T09:42:16.807Z","host":7988}
+{"stage":"host close finished","at":"2026-12-12T09:42:16.815Z","host":7988}
+{"stage":"page close started","at":"2026-12-12T09:42:21.750Z","host":8042}
+{"stage":"page close finished","at":"2026-12-12T09:42:21.772Z","host":8042}
+{"stage":"host close started","at":"2026-12-12T09:42:21.772Z","host":8042}
+{"stage":"host close finished","at":"2026-12-12T09:42:21.781Z","host":8042}
+{"stage":"page close started","at":"2026-12-12T09:42:24.074Z","host":8072}
+{"stage":"page close finished","at":"2026-12-12T09:42:24.094Z","host":8072}
+{"stage":"host close started","at":"2026-12-12T09:42:24.094Z","host":8072}
+{"stage":"host close finished","at":"2026-12-12T09:42:24.103Z","host":8072}
+{"stage":"page close started","at":"2026-12-12T09:42:25.564Z","host":8096}
+{"stage":"page close finished","at":"2026-12-12T09:42:25.576Z","host":8096}
+{"stage":"host close started","at":"2026-12-12T09:42:25.577Z","host":8096}
+{"stage":"host close finished","at":"2026-12-12T09:42:25.589Z","host":8096}
+{"stage":"page close started","at":"2026-12-12T09:42:26.829Z","host":8156}
+{"stage":"page close finished","at":"2026-12-12T09:42:26.834Z","host":8156}
+{"stage":"host close started","at":"2026-12-12T09:42:26.834Z","host":8156}
+{"stage":"host close finished","at":"2026-12-12T09:42:26.841Z","host":8156}
+{"stage":"page close started","at":"2026-12-12T09:42:34.807Z","host":8182}
+{"stage":"page close finished","at":"2026-12-12T09:42:34.833Z","host":8182}
+{"stage":"host close started","at":"2026-12-12T09:42:34.833Z","host":8182}
+{"stage":"host close finished","at":"2026-12-12T09:42:34.840Z","host":8182}
+{"stage":"Chrome close started","at":"2026-12-12T09:42:34.843Z"}
+2026-12-12T09:43:17.077Z pw:browser [pid=7937] <process did exit: exitCode=0, signal=null>
+{"stage":"Chrome close finished","at":"2026-12-12T09:43:17.105Z"}
+
+legacy — exit 0
+{"stage":"page close started","at":"2026-12-12T09:41:16.742Z","host":7685}
+{"stage":"page close finished","at":"2026-12-12T09:41:16.860Z","host":7685}
+{"stage":"host close started","at":"2026-12-12T09:41:16.860Z","host":7685}
+{"stage":"host close finished","at":"2026-12-12T09:41:16.866Z","host":7685}
+{"stage":"page close started","at":"2026-12-12T09:41:24.265Z","host":7733}
+{"stage":"page close finished","at":"2026-12-12T09:41:24.274Z","host":7733}
+{"stage":"host close started","at":"2026-12-12T09:41:24.274Z","host":7733}
+{"stage":"host close finished","at":"2026-12-12T09:41:24.281Z","host":7733}
+{"stage":"page close started","at":"2026-12-12T09:41:26.136Z","host":7757}
+{"stage":"page close finished","at":"2026-12-12T09:41:26.149Z","host":7757}
+{"stage":"host close started","at":"2026-12-12T09:41:26.149Z","host":7757}
+{"stage":"host close finished","at":"2026-12-12T09:41:26.158Z","host":7757}
+{"stage":"page close started","at":"2026-12-12T09:41:27.834Z","host":7782}
+{"stage":"page close finished","at":"2026-12-12T09:41:27.843Z","host":7782}
+{"stage":"host close started","at":"2026-12-12T09:41:27.843Z","host":7782}
+{"stage":"host close finished","at":"2026-12-12T09:41:27.848Z","host":7782}
+{"stage":"page close started","at":"2026-12-12T09:41:29.279Z","host":7806}
+{"stage":"page close finished","at":"2026-12-12T09:41:29.294Z","host":7806}
+{"stage":"host close started","at":"2026-12-12T09:41:29.294Z","host":7806}
+{"stage":"host close finished","at":"2026-12-12T09:41:29.302Z","host":7806}
+{"stage":"page close started","at":"2026-12-12T09:41:30.494Z","host":7830}
+{"stage":"page close finished","at":"2026-12-12T09:41:30.500Z","host":7830}
+{"stage":"host close started","at":"2026-12-12T09:41:30.500Z","host":7830}
+{"stage":"host close finished","at":"2026-12-12T09:41:30.504Z","host":7830}
+{"stage":"page close started","at":"2026-12-12T09:41:34.086Z","host":7854}
+{"stage":"page close finished","at":"2026-12-12T09:41:34.092Z","host":7854}
+{"stage":"host close started","at":"2026-12-12T09:41:34.092Z","host":7854}
+{"stage":"host close finished","at":"2026-12-12T09:41:34.101Z","host":7854}
+{"stage":"Chrome close started","at":"2026-12-12T09:41:34.102Z"}
+2026-12-12T09:42:01.733Z pw:browser [pid=7669] <process did exit: exitCode=0, signal=null>
+{"stage":"Chrome close finished","at":"2026-12-12T09:42:01.743Z"}
+
+generated — exit 0
+{"stage":"page close started","at":"2026-12-12T09:42:21.734Z","host":8023}
+{"stage":"page close finished","at":"2026-12-12T09:42:21.748Z","host":8023}
+{"stage":"host close started","at":"2026-12-12T09:42:21.748Z","host":8023}
+{"stage":"host close finished","at":"2026-12-12T09:42:21.788Z","host":8023}
+{"stage":"page close started","at":"2026-12-12T09:42:29.685Z","host":8117}
+{"stage":"page close finished","at":"2026-12-12T09:42:29.700Z","host":8117}
+{"stage":"host close started","at":"2026-12-12T09:42:29.700Z","host":8117}
+{"stage":"host close finished","at":"2026-12-12T09:42:29.706Z","host":8117}
+{"stage":"page close started","at":"2026-12-12T09:42:37.151Z","host":8215}
+{"stage":"page close finished","at":"2026-12-12T09:42:37.164Z","host":8215}
+{"stage":"host close started","at":"2026-12-12T09:42:37.164Z","host":8215}
+{"stage":"host close finished","at":"2026-12-12T09:42:37.173Z","host":8215}
+{"stage":"page close started","at":"2026-12-12T09:42:39.053Z","host":8263}
+{"stage":"page close finished","at":"2026-12-12T09:42:39.060Z","host":8263}
+{"stage":"host close started","at":"2026-12-12T09:42:39.060Z","host":8263}
+{"stage":"host close finished","at":"2026-12-12T09:42:39.065Z","host":8263}
+{"stage":"page close started","at":"2026-12-12T09:42:40.507Z","host":8287}
+{"stage":"page close finished","at":"2026-12-12T09:42:40.514Z","host":8287}
+{"stage":"host close started","at":"2026-12-12T09:42:40.514Z","host":8287}
+{"stage":"host close finished","at":"2026-12-12T09:42:40.518Z","host":8287}
+{"stage":"page close started","at":"2026-12-12T09:42:41.992Z","host":8311}
+{"stage":"page close finished","at":"2026-12-12T09:42:41.999Z","host":8311}
+{"stage":"host close started","at":"2026-12-12T09:42:41.999Z","host":8311}
+{"stage":"host close finished","at":"2026-12-12T09:42:42.005Z","host":8311}
+{"stage":"page close started","at":"2026-12-12T09:42:46.341Z","host":8348}
+{"stage":"page close finished","at":"2026-12-12T09:42:46.348Z","host":8348}
+{"stage":"host close started","at":"2026-12-12T09:42:46.349Z","host":8348}
+{"stage":"host close finished","at":"2026-12-12T09:42:46.356Z","host":8348}
+{"stage":"Chrome close started","at":"2026-12-12T09:42:46.357Z"}
+2026-12-12T09:43:07.072Z pw:browser [pid=8015] <process did exit: exitCode=0, signal=null>
+{"stage":"Chrome close finished","at":"2026-12-12T09:43:07.090Z"}
+
+first generated attempt at the same executable — initial membership timeout, exit 1
+{"stage":"Chrome close started","at":"2026-12-12T09:41:04.617Z"}
+{"stage":"Chrome close finished","at":"2026-12-12T09:41:05.064Z"}
+locator.waitFor: Timeout 12000ms exceeded.
+[2m  - waiting for locator('.pane').filter({ has: locator('.titlebar strong').filter({ hasText: /^LER$/ }) }).locator('.mention-group').filter({ has: getByRole('button', { name: /^Florence · \d+$/ }) }).getByRole('button', { name: 'Florence · 2', exact: true }) to be visible[22m
+    at count (metamorphosis/chrysalis-i/qualification/emergence-iib-final/research-browser.mjs:110:90)
+    at exerciseResearchAuthoring (metamorphosis/chrysalis-i/qualification/emergence-iib-final/research-browser.mjs:243:9)
+    at async file://metamorphosis/chrysalis-i/qualification/emergence-iib-final/research-browser.mjs:215:5 {
+  name: 'TimeoutError'
