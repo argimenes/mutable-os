@@ -4,7 +4,9 @@
 
 **Candidate executable** `3b39867ee791b0d1dacb40e958a088c0563c4a3a`
 
-The candidate uses the existing Graph Gateway acquisition, local participation authority, scoped latest-query admission, Cabinet receipt ledger, Ink lending Edition, and indexed SQLite query. The adopted supplement sharpened four obligations at these existing sites. The original revision, earlier contradictory evidence and original qualification overlays remain versioned. The evidence register records prior failures and candidate observations at their own revisions. [Change-focused candidate output](candidate-change-review.txt) · [Evidence register](../../../semantica/evidence.xml)
+The candidate uses the existing Graph Gateway acquisition, local participation authority, scoped latest-query admission, Cabinet receipt ledger, Ink lending Edition, and indexed SQLite query. The adopted supplement sharpened four obligations at these existing sites. The original revision, earlier contradictory evidence and original qualification overlays remain versioned. The evidence register records prior failures and candidate observations at their own revisions. [Candidate comparison](candidate-change-review.txt) · [Comparison after evidence registration](registered-change-review.txt) · [Evidence register](../../../semantica/evidence.xml)
+
+The registered comparison runs against evidence commit `592a0aba5752fdd6af09e23d4fe821e9522d9e2a`. Only this commentary and the generated review output follow that commit. All six supplement scenarios have an applicable candidate evidence binding. The generated report also lists earlier and adjacent obligations whose older evidence cannot qualify against the changed file-level fingerprints. The full executable suites and scoped reruns show preserved behaviour at their covered boundaries. The wider register was not relabelled as fully requalified.
 
 ## Design inspectability
 
