@@ -113,7 +113,7 @@ export interface KnowledgeReader {
   historicalReferences?(binding: SavedReferenceBinding, lexical: string, signal?: AbortSignal): Promise<readonly HistoricalReferenceView[]>;
   /** Exact inspection under a durable target or an explicitly bound historical convention. */
   inspect?(kind: RecordFamily, target: string | KnowledgeTarget, signal?: AbortSignal,
-    source?: 'codex/claim-reference' | 'codex/trait-reference'): Promise<KnowledgeInspection>;
+    source?: 'codex/claim-reference' | 'codex/trait-reference' | 'codex/meta-relation-reference'): Promise<KnowledgeInspection>;
   /** Resolve authored Entity references with this provider's scope and qualification policy. */
   resolveReferences?(targets: Iterable<string | KnowledgeTarget>, signal?: AbortSignal): Promise<readonly KnowledgeInspection[]>;
   /** Return detached entity snapshots by identifier. Unresolved IDs have undefined values. */

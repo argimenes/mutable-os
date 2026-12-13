@@ -13,7 +13,7 @@ import { openCabinetFoundation } from '../../../src/knowledge-sqlite/foundation.
 import { regularFile } from '../../../src/knowledge-sqlite/paths.mjs';
 import { lockCabinetIdentity, lockVaultEstablishment, inspectVaultScope } from '../../../src/knowledge-sqlite/vault-scope.mjs';
 import { compileEntityQuery } from '../../../src/knowledge-sqlite/cardex-query.mjs';
-import { cabinetKnowledgeTarget, isCabinetKnowledgeTarget } from '@metamorphosis/chrysalis-i1/knowledge/identity';
+import { cabinetKnowledgeTarget, isCabinetKnowledgeTarget, historicalRelationshipSource } from '@metamorphosis/chrysalis-i1/knowledge/identity'; '@metamorphosis/chrysalis-i1/knowledge/identity';
 import { discoverSemanticRecords, inquireCabinetClaims, inspectSemanticRecord } from './cabinet-semantic-read.mjs';
 import { guid, historicalGuid } from '../../../src/knowledge-sqlite/canonical-ledger.mjs';
 
@@ -110,7 +110,9 @@ export function openCabinetKnowledge(root) {
       inspect(kind, id, source) {
         verifyCurrentStore();
         historicalGuid(id);
-        if (source && (kind !== 'claims' || !['codex/claim-reference', 'codex/trait-reference'].includes(source)))
+        const historicalClaim = kind === 'claims' && ['codex/claim-reference', 'codex/trait-reference'].includes(source);
+        const historicalAssociation = kind === 'relationships' && source === historicalRelationshipSource;
+        if (source && !historicalClaim && !historicalAssociation)
           throw Error('Unsupported historical Knowledge namespace');
         if (kind === 'entities') {
           const { entity, revision: consistency } = foundation.entities({ op: 'get', id });

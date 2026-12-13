@@ -146,7 +146,7 @@ export function createCabinetKnowledgeAccess(
         if (typeof target === 'string')
           return invoke('knowledge-inspect', { kind, recordId: target, source }, signal);
         if (!isCabinetKnowledgeTarget(target, kind)) return { status: 'unqualified' };
-        return invoke('knowledge-inspect', { kind, recordId: target.id, cabinet: target.cabinet }, signal);
+        return invoke('knowledge-inspect', { kind, recordId: target.id, cabinet: target.cabinet, source }, signal);
       },
       async resolve(ids, signal) {
         const result = new Map([...ids].map(id => [id, undefined]));

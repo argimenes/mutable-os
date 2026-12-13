@@ -22,6 +22,7 @@ import { createMentionProjection, entityTypes } from './edition-mentions.mjs';
 import { entityReferenceFromKey, entityReferenceKey, isCabinetKnowledgeTarget } from '../media/knowledge-reference.mjs';
 import { consumeCapturedPropertyApproval } from './edition-proposal-authoring.mts';
 import { editionProperties } from '../media/vocabulary.mjs';
+import { isImportedRelationshipTarget } from '@metamorphosis/chrysalis-i1/knowledge/identity';
 
 export interface EditionSource {
   /** Browser owner of canonical resource access, retained for the mounted edition only. */
@@ -251,8 +252,39 @@ function passageSource(source: EditionSource): PassageSource {
         identity: Symbol('captured passage'), document: lease.owner, revision: rev,
         extent: Object.freeze({ block, start, end }), quote: selectedText,
       }) : undefined;
+      const relationshipMarks = start < end
+        ? [...new Map(lease.semantics.query(block, { kind: 'intersect', start, end })
+          .filter(hit => hit.header.type === editionProperties.relationshipReference)
+          .map(hit => [hit.header.id, { id: hit.header.id, value: hit.header.value }])).values()]
+        : [];
       return {
         sourceEvidence,
+        relationshipMarks,
+        citeClaim: source.authoring && sourceEvidence ? (target, lifetime) => {
+          if (!captureIsCurrent()) throw Error('Source changed. Select the passage again.');
+          if (!isCabinetKnowledgeTarget(target, 'claims')) throw Error('Choose a committed Claim.');
+          const authoring = AbortSignal.any([scope, lifetime]);
+          /* <site id="realignment.cite-independent-claim" contributes="assertion:RealignmentIndependentDomainExistence"/> */
+          lease.semantics.dispatch({
+            kind: 'createProperty', owner: { kind: 'document' }, type: editionProperties.claimReference,
+            value: { ...target }, segments: [{ block, anchor: { kind: 'range', start, end } }],
+          }, rev, authoring);
+          restoreRevision = lease.revision;
+        } : undefined,
+        citeRelationship: source.authoring && sourceEvidence ? (target, lifetime, property) => {
+          if (!captureIsCurrent()) throw Error('Source changed. Select the passage again.');
+          if (!isCabinetKnowledgeTarget(target, 'relationships') && !isImportedRelationshipTarget(target))
+            throw Error('Choose an identified association.');
+          if (property !== undefined && !relationshipMarks.some(mark => mark.id === property))
+            throw Error('Choose a relationship mark in the captured passage.');
+          const authoring = AbortSignal.any([scope, lifetime]);
+          /* <site id="realignment.author-relationship-reference" contributes="assertion:RealignmentRelationshipMarkAuthorship assertion:RealignmentIndependentDomainExistence"/> */
+          lease.semantics.dispatch(property === undefined ? {
+            kind: 'createProperty', owner: { kind: 'document' }, type: editionProperties.relationshipReference,
+            value: { ...target }, segments: [{ block, anchor: { kind: 'range', start, end } }],
+          } : { kind: 'updateProperty', property, value: { ...target } }, rev, authoring);
+          restoreRevision = lease.revision;
+        } : undefined,
         installApprovedProperty: source.authoring && sourceEvidence && source.approvedCaptureEffects?.length ? approval => {
           if (!captureIsCurrent()) throw Error('Source changed. Select the passage again.');
           const { effect, value, lifetime } = consumeCapturedPropertyApproval(

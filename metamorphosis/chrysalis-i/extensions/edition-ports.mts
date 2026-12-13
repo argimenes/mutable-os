@@ -147,6 +147,15 @@ export interface PassageCapture {
   preview(hits: readonly Passage[]): () => void;
   /** Restore focus and directed selection if the original occurrence and revision survive. */
   restore(): void;
+  /** Existing relationship marks intersecting this captured passage. */
+  relationshipMarks?: readonly { id: number; value: unknown }[];
+  /** Cite a previously committed Claim without modifying Graph Knowledge. */
+  citeClaim?(target: import('../mutable/knowledge-contracts.mts').KnowledgeTarget,
+    lifetime: AbortSignal): void;
+  /** Create a citation, or update only the specified captured mark. The
+   * caller supplies a selected association and a live exact-read lifetime. */
+  citeRelationship?(target: import('../mutable/knowledge-contracts.mts').KnowledgeTarget,
+    lifetime: AbortSignal, property?: number): void;
   /** Optional authoring grant creates one collective reference after checking captured revision and target lifetime. */
   link?(
     target: {

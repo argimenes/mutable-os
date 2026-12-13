@@ -51,8 +51,12 @@ export interface ScholarlyReaders {
   readDate?: typeof import('../media/tei-date.mjs').readTeiDate;
   /** Canonical reader for one explicit historical inspection. The dialog owns
    * the result lifetime and stops delivery when it closes. */
-  readKnowledge?: (source: 'codex/claim-reference' | 'codex/trait-reference', target: string,
+  readKnowledge?: (source: 'codex/claim-reference' | 'codex/trait-reference' | undefined,
+    target: string | import('../mutable/knowledge-contracts.mts').KnowledgeTarget,
     lifetime: AbortSignal) => Promise<import('../mutable/knowledge-contracts.mts').KnowledgeInspection>;
+  /** Resolve one explicit directional citation within the borrowed Cabinet lifetime. */
+  readRelationship?: (target: unknown, lifetime: AbortSignal) =>
+    Promise<import('../mutable/knowledge-contracts.mts').KnowledgeInspection>;
   /** Independent historical label catalogue for publishers without a canonical
    * reader. A catalogue label supplies no joined record or attribution. */
   readTrait?: (id: string) => Promise<
@@ -212,6 +216,7 @@ export function mountEditionOccurrence(
       context.readTrait,
       context.readDate,
       context.readKnowledge,
+      context.readRelationship,
     );
   }
   function canInspect(fromInspectionControl = false) {

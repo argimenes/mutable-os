@@ -141,13 +141,13 @@ export function mountClaimInquiry(panel, reader, lifetime, inspect) {
 
 /** Start an explicit Claim draft in a mounted panel. Ordinary edits never reach
  * the writer. An indeterminate submission retains its immutable request and origin. */
-export function mountClaimDraft(panel, { reader, writer, inspection, recovery, lifetime, finished, changed }) {
+export function mountClaimDraft(panel, { reader, writer, inspection, recovery, lifetime, finished, changed, passage }) {
   const draftScope = new AbortController();
   const signal = AbortSignal.any([lifetime, draftScope.signal]);
   const record = inspection?.record;
   const kind = input('Claim kind', record?.type ?? '');
-  const expression = input('Claim expression', record?.expression ?? '');
-  let changedExpression = false;
+  const expression = input('Claim expression', record?.expression ?? passage?.initial ?? '');
+  let changedExpression = !!passage;
   expression.oninput = () => { changedExpression = true; };
   const withIdentity = rows => (rows ?? []).map(row => ({ ...row, id: row.incidence?.guid, role: row.role }));
   const members = incidenceRows(signal, reader, withIdentity(record?.participants), 'Participant');
@@ -156,6 +156,7 @@ export function mountClaimDraft(panel, { reader, writer, inspection, recovery, l
   status.setAttribute('role', 'status');
   let pending;
   let busy = false;
+  let belongsToDraft = false;
   let cabinet;
   function controls(enabled) {
     commit.disabled = cancel.disabled = !enabled;
@@ -174,6 +175,7 @@ export function mountClaimDraft(panel, { reader, writer, inspection, recovery, l
           participants: members.values(), qualifiers: qualifiers.values(),
         };
         pending = { change, origin: writer.captureOrigin() };
+        belongsToDraft = true;
         recovery.set(cabinet, pending);
       }
       status.textContent = 'Commit pending';
@@ -182,7 +184,7 @@ export function mountClaimDraft(panel, { reader, writer, inspection, recovery, l
       pending = undefined;
       if (!signal.aborted) {
         draftScope.abort();
-        finished(result);
+        finished(result, belongsToDraft);
       }
     } catch (error) {
       if (error.code === 'uncertain') {

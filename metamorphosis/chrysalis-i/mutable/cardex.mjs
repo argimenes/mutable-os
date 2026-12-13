@@ -47,6 +47,7 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
   // invalidates the old decision, even if the panel returns to an idle state.
   let closeRevision = 0;
   const claimInquiry = el('section');
+  claimInquiry.setAttribute('aria-label', 'Qualified Claim inquiry');
   let inquiry;
   let claimDraft;
 
@@ -326,18 +327,32 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
   for (const family of [...families, 'document'])
     tabs.append(action(family[0].toUpperCase() + family.slice(1), () => selectFamily(family)));
   const create = action('New record', () => { if (mayNavigate()) renderForm(); });
-  function beginClaimDraft(inspection) {
+  function beginClaimDraft(inspection, fromPassage = false) {
     if (kind !== 'claims' || !claimWriter || !mayNavigate()) return;
+    let passage;
+    try { if (fromPassage) passage = service.captureClaimPassage(signal); }
+    catch (error) { notice.textContent = error.message; return; }
     form = undefined;
     claimDraft?.close();
     claimDraft = mountClaimDraft(detail, {
-      reader, writer: claimWriter, inspection, recovery: claimRecovery, lifetime: signal,
+      reader, writer: claimWriter, inspection, recovery: claimRecovery, lifetime: signal, passage,
       changed() { closeRevision++; },
-      finished(record) {
+      async finished(record, belongsToDraft) {
         claimDraft = undefined;
         detail.replaceChildren();
         if (record) {
           refresh();
+          if (passage && belongsToDraft) {
+            const cite = action('Cite committed Claim in captured passage', () => {
+              try {
+                passage.citeClaim(record.target, signal);
+                cite.remove();
+                notice.textContent = 'Claim cited in the Document. Save to persist the citation.';
+              } catch (error) { notice.textContent = error.message; }
+            });
+            detail.append(el('p', '', 'Claim committed in the Graph.'), cite);
+            return;
+          }
           return inspectRecord('claims', record.target, 'Claim committed');
         }
       },
@@ -345,6 +360,7 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
   }
   if (reader.inquireClaims) inquiry = mountClaimInquiry(claimInquiry, reader, signal, target => inspectRecord('claims', target));
   if (claimWriter) claimInquiry.prepend(action('New Claim', () => beginClaimDraft()));
+  if (service.captureClaimPassage) claimInquiry.prepend(action('Draft Claim from passage', () => beginClaimDraft(undefined, true)));
   tools.append(term, filter, sort, create);
   panel.append(tabs, tools, claimInquiry, rows, pager, detail, recover, notice);
   mountKnowledgeAvailability(panel, reader, signal);

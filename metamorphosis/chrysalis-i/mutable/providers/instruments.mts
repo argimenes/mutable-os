@@ -15,6 +15,7 @@ import { editionPorts } from '@metamorphosis/chrysalis-i1/edition';
 import { mountLER, mountScry, mountMinimap } from '../instruments.mjs';
 import { lerStylesheet } from '../ler.mjs';
 import { mountCardex } from '../cardex.mjs';
+import { mountRelationshipCitation } from '../relationship-citation.mjs';
 import { createKnowledgeService } from '../knowledge.mjs';
 export { createKnowledgeService };
 import type { KnowledgeReader, KnowledgeService, CardexCapabilities } from '../knowledge-contracts.mts';
@@ -143,6 +144,24 @@ export function createMinimapDefinition(): ApplicationDefinition {
     },
   };
 }
+/** Borrow a source occurrence and a query-only Graph reader for explicit citation. */
+export function createRelationshipCitationDefinition(reader: Supplied<KnowledgeReader>): ApplicationDefinition {
+  return {
+    key: 'mutable/relationship-citation@1',
+    title: 'Relationship Citation',
+    icon: 'search',
+    singleton: true,
+    persistent: false,
+    requires: [editionPorts.passages.key],
+    start(context) {
+      const source = editionPorts.passages.read(context);
+      if (!source) throw Error('Passage selection unavailable');
+      mountRelationshipCitation(instrumentPanel(context, 415), source,
+        acquireInstrumentRole(reader, context), context.sourceSignal);
+      return {};
+    },
+  };
+}
 /** Cardex's own reader and writer support record administration without a Document.
  * Only an explicit inspection resolves the current optional source. */
 export function createCardexDefinition(knowledge: Supplied<CardexCapabilities>): ApplicationDefinition {
@@ -158,7 +177,15 @@ export function createCardexDefinition(knowledge: Supplied<CardexCapabilities>):
     handles: [entityInspectionKind],
     start(context) {
       const port = acquireInstrumentRole(knowledge, context);
-      const catalogue = mountCardex(instrumentPanel(context), port, context.signal, async (signal: AbortSignal) => {
+      const catalogue = mountCardex(instrumentPanel(context), {
+        ...port,
+        captureClaimPassage: port.claimWriter ? (lifetime: AbortSignal) => {
+          const source = editionPorts.passages.read(context);
+          const passage = source?.capture(lifetime);
+          if (!passage?.citeClaim) throw Error('Select an editable passage in the source edition.');
+          return passage;
+        } : undefined,
+      }, context.signal, async (signal: AbortSignal) => {
         const source = editionPorts.summary.read(context);
         if (!source) return;
         // Resolve the graph scope only on Document inspection. When Knowledge

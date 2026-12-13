@@ -61,3 +61,58 @@ test('attributed graph-first Claim edits retain identity, reject stale drafts an
   assert.throws(() => store.commitClaim({ ...change, id: randomUUID(), operationId: randomUUID(), kind: 'Trait' },
     () => {}, participation), /subject.*characteristic/i);
 });
+
+test('W09 keeps the exact historical association mark and neighbouring authored extents', async t => {
+  const { interpretDocument } = await import('../media/convert.mjs');
+  const source = new URL('../../../vaults/imported/documents/luca-landucci_diary/1462-09-04-[a9d8331f].ink', import.meta.url);
+  // The established imported copy is read-only input. Qualification can supply a disposable copy.
+  if (!fs.existsSync(source)) return t.skip('The read-only historical W09 fixture is not present.');
+  const bytes = fs.readFileSync(source);
+  const { report, file } = await interpretDocument(bytes);
+  assert.equal(report.status, 'editable', report.uncertainties.join('; '));
+  const citation = file.standoff.find(header => header.id === '7da03c91-4acf-4a47-b93d-012abff2247e');
+  assert.equal(citation.value, '5f38040c-5607-447b-af2b-ef62db6cc9bc');
+  assert.equal(citation.type, 'mutable/relationship-reference@1');
+  assert.deepEqual(citation.segments[0].anchor, { kind: 'range', start: 33, end: 49 });
+  assert.deepEqual(fs.readFileSync(source), bytes);
+});
+
+test('a native last-witness removal and an explicit derived clear conserve graph and Document ownership', async t => {
+  const { mediaServices } = await import('../media/convert.mjs');
+  const { createResolver, memoryStorage, newDocument } = await import('../application/index.mjs');
+  const { openFoundation } = await import('../../../src/knowledge-sqlite/foundation.mjs');
+  const cabinet = fs.mkdtempSync(path.join(os.tmpdir(), 'realignment-sovereignty-'));
+  t.after(() => fs.rmSync(cabinet, { recursive: true, force: true }));
+  const graph = openCabinetKnowledge(cabinet);
+  const storage = memoryStorage(), resolver = createResolver({ ...mediaServices(), storage });
+  const file = newDocument(randomUUID(), 'The witness is removable.');
+  const lease = await resolver.open('witness.ink', { seed: file });
+  let record, id;
+  try {
+    id = randomUUID();
+    const change = { cabinet: graph.cabinet, id, operationId: randomUUID(), expected: null, kind: null,
+      expression: 'The statement is independently authored.', participants: [], qualifiers: [] };
+    graph.commitClaim(change, () => {}, participation);
+    record = graph.inspect('claims', id).record;
+    assert.equal(lease.revision, 0);
+    const receipt = lease.semantics.dispatch({ kind: 'createProperty', owner: { kind: 'document' },
+      type: 'mutable/claim-reference@1', value: record.target,
+      segments: [{ block: lease.first.id, anchor: { kind: 'range', start: 0, end: 11 } }] }, lease.revision);
+    await lease.save();
+    assert.deepEqual(JSON.parse((await storage.read('witness.ink')).bytes).standoff[0].value, record.target);
+    lease.semantics.dispatch({ kind: 'removeProperty', property: receipt.property }, lease.revision);
+    await lease.save();
+    assert.deepEqual(graph.inspect('claims', id).record, record);
+  } finally { lease.close({ discard: true }); graph.close(); }
+  const beforeClear = await storage.read('witness.ink');
+  const maintenance = openFoundation({ vault: cabinet });
+  try { assert.equal(maintenance.clearDerived().cleared, true); } finally { maintenance.close(); }
+  const readBack = openCabinetKnowledge(cabinet);
+  const reopened = await resolver.open('witness.ink');
+  try {
+    assert.deepEqual(readBack.inspect('claims', id).record, record);
+    assert.deepEqual(await storage.read('witness.ink'), beforeClear);
+    assert.equal(reopened.editor(reopened.first).read(), 'The witness is removable.');
+    assert.deepEqual(JSON.parse(beforeClear.bytes).standoff, []);
+  } finally { reopened.close(); readBack.close(); }
+});
