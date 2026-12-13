@@ -308,3 +308,49 @@ test('historical ClaimEvidence survives saved mark withdrawal and source removal
     assert.deepEqual(graph.inspect('claims', claim.id).record, historic);
   } finally { lease.close({ discard: true }); }
 });
+
+/** Deliver a real Claim's qualified notice after its stock detail is displayed.
+ * The reader adapter records the requested family so the test distinguishes
+ * a harmless list refresh from reinterpreting a selected Claim as an Entity. */
+test('a late Claim commit notice leaves the exact CARDex Claim detail eligible', async t => {
+  const { JSDOM } = await import('jsdom');
+  const { mountCardex } = await import('../mutable/cardex.mjs');
+  const graph = openDisposableCabinet(t);
+  const lifetime = new AbortController();
+  const dom = new JSDOM('<body><main></main></body>');
+  const previous = { document: globalThis.document, Option: globalThis.Option };
+  Object.assign(globalThis, { document: dom.window.document, Option: dom.window.Option });
+  t.after(() => {
+    lifetime.abort();
+    dom.window.close();
+    Object.assign(globalThis, previous);
+  });
+  const draft = { cabinet: graph.cabinet, id: randomUUID(), operationId: randomUUID(), expected: null,
+    kind: null, expression: 'An exact Claim', participants: [], qualifiers: [] };
+  const { record } = graph.commitClaim(draft, () => {}, participation);
+  const families = [];
+  let deliver;
+  const reader = {
+    families: ['entities', 'claims'],
+    search: async (family, query) => graph.search(query, family),
+    inspect: async (family, target) => {
+      families.push(family);
+      return family === target.family ? graph.inspect(family, target.id) : { status: 'unqualified' };
+    },
+    observe(callback) { deliver = callback; return () => {}; },
+  };
+  const panel = dom.window.document.querySelector('main');
+  mountCardex(panel, { reader, entityWriter: { identify: async () => graph.cabinet },
+    claimWriter: {} }, lifetime.signal);
+  const clickLabel = name => [...panel.querySelectorAll('button')].find(node => node.textContent === name).click();
+  const turn = () => new Promise(resolve => setImmediate(resolve));
+  clickLabel('Claims');
+  await turn();
+  clickLabel(draft.expression);
+  await turn();
+  assert.match(panel.querySelector('.record-form').textContent, /An exact Claim.*Edit Claim/s);
+  deliver({ kind: 'claims', id: record.id, target: record.target });
+  await turn();
+  assert.deepEqual(families, ['claims']);
+  assert.match(panel.querySelector('.record-form').textContent, /An exact Claim.*Edit Claim/s);
+});

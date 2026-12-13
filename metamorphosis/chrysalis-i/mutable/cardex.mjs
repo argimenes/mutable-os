@@ -383,7 +383,9 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
           inspected.id !== incoming.id) return;
     }
     refresh();
-    if (entityWriter && sameId && !busy && !attempt) {
+    // Entity notices can invalidate an editable Entity form. A Claim notice
+    // refreshes discovery and leaves the Claim inspection and draft in their family.
+    if (kind === 'entities' && entityWriter && sameId && !busy && !attempt) {
       if (form.dirty) notice.textContent = 'Entity changed. Reopen it before applying edits.';
       else return inspectRecord('entities', event.target ?? event.id);
     }

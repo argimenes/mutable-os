@@ -180,7 +180,7 @@
     <locator ref="anchor:service.publish-established-knowledge-commit" annotationLine="212" followingLine="213" />
     <locator ref="anchor:service.admit-adoption-installation" annotationLine="360" followingLine="361" />
   </file>
-  <file path="chrysalis-i/mutable/cardex.mjs" baselineBlob="a2146e8e6571c2e8b262f6b6d86cf5219de7bf00" realisationBlob="16a3484f8c7c34982e381d385587c5e4b67686d2" executableSourceSha256="460bbb4ecc1c2a4316d95d23831e0f2f6bd658b381087a7ad99b43c6f4fbd56c">
+  <file path="chrysalis-i/mutable/cardex.mjs" baselineBlob="a2146e8e6571c2e8b262f6b6d86cf5219de7bf00" realisationBlob="2e93d60b8f7ff2d1d29c8db802322b8d5c5dcf60" executableSourceSha256="78d698411289eb1493d13b0c4a2f9aa2c4bc48d82541c783e1206470236119a1">
     <locator ref="anchor:cardex.retain-uncertain-operation" annotationLine="81" followingLine="82" />
     <locator ref="anchor:cardex.inspect-current-record" annotationLine="126" followingLine="127" />
     <locator ref="anchor:cardex.observe-record" annotationLine="374" followingLine="375" />
