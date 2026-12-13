@@ -375,8 +375,12 @@ try {
     await flint.locator('.folio:visible').getByRole('button', { name: 'Unlink Block', exact: true }).first().click();
     assert.equal(await borrowed().count(), affectedBindings - 1);
     await editAtStart(borrowed().first(), 'Peer ');
-    await borrowed().last().filter({ hasText: /^Peer A source/ }).waitFor();
-    assert.equal(await borrowed().filter({ hasText: /^Peer A source/ }).count(), affectedBindings - 1);
+    // The physical Home key can land on either wrapped line. Peer propagation
+    // requires the exact changed string to agree, independently of the caret gap.
+    await borrowed().last().filter({ hasText: /Peer / }).waitFor();
+    const survivingText = await borrowed().allTextContents();
+    assert.equal(new Set(survivingText).size, 1);
+    assert.ok(survivingText[0].includes('Peer '));
     console.log(JSON.stringify({ browser: browser.version(), unrelatedBlocks, unrelatedDocuments,
       additionalWindows: unrelatedDocuments ? 1 : 0, affectedBindings, changedOccurrences,
       sourceRevisions: savedEdit.rev - source.rev, typingFileRequests: 0, typingGraphRequests: 0,
