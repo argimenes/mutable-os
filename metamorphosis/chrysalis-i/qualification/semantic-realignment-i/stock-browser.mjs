@@ -111,6 +111,15 @@ try {
     throw Error('Expected native Save did not complete for ' + filename);
   }
 
+  /** Wait for both native bytes and the presentation's acknowledged Save.
+   * Close and a second Save may be refused while the first file operation is live. */
+  async function saveCurrent(filename, condition) {
+    const written = await saveCurrent(filename, condition);
+    await flint.locator('.tabbar button.current').filter({ hasNotText: '•' }).waitFor();
+    await page.getByText('Saved ' + filename, { exact: true }).waitFor();
+    return written;
+  }
+
   if (experimental) {
     const title = 'Claim Inquiry · Semantex';
     await control(page.locator('#launcher'), title).click();
@@ -146,13 +155,22 @@ try {
     await borrowed().nth(3).waitFor();
     assert.equal(await borrowed().count(), 4);
     const noGraphBefore = requests.filter(op => op.startsWith('knowledge-')).length;
+    const requestsBefore = requests.length;
+    const unrelated = await ownFlows().first().evaluateHandle(node => {
+      const changes = [];
+      const observer = new MutationObserver(records => changes.push(...records));
+      observer.observe(node, { subtree: true, childList: true, characterData: true, attributes: true });
+      return { collect() { changes.push(...observer.takeRecords()); observer.disconnect(); return changes.length; } };
+    });
     await editAtStart(borrowed().nth(0), 'Prefix ');
     await borrowed().nth(2).filter({ hasText: 'Prefix A source with an authored mark.' }).waitFor();
     assert.equal(requests.filter(op => op.startsWith('knowledge-')).length, noGraphBefore);
+    assert.equal(requests.length, requestsBefore);
+    assert.equal(await unrelated.evaluate(witness => witness.collect()), 0);
+    await unrelated.dispose();
     assert.equal(await borrowed().nth(0).evaluate(node => [...node.querySelectorAll('span')].some(span =>
       span.textContent.includes('A source') && span.style.fontWeight === 'bold')), true);
-    await control(flint, 'Save').click();
-    const receiverOnDisk = await waitForSave('receiving.ink', file =>
+    const receiverOnDisk = await saveCurrent('receiving.ink', file =>
       file.blocks.filter(block => block.type === 'mutable/block-binding@1').length === 2);
     const placements = receiverOnDisk.blocks.filter(block => block.type === 'mutable/block-binding@1');
     assert.notEqual(placements[0].id, placements[1].id);
@@ -165,13 +183,11 @@ try {
     await control(flint, 'Undo').click();
     await ownFlows().first().filter({ hasText: /^A source with an authored mark\.$/ }).waitFor();
     await control(flint, 'Redo').click();
-    await control(flint, 'Save').click();
-    await waitForSave('source.ink', file => file.blocks.some(block => block.data.text?.startsWith('Prefix ')));
+    await saveCurrent('source.ink', file => file.blocks.some(block => block.data.text?.startsWith('Prefix ')));
     await control(flint, 'Close tab').click();
     await flint.getByText('Bound Block unavailable. Open its source Document in this Flint Window.', { exact: true }).first().waitFor();
     await editAtStart(ownFlows().first(), 'Still editable. ');
-    await control(flint, 'Save').click();
-    await waitForSave('receiving.ink', file => file.blocks.some(block => block.data.text?.startsWith('Still editable. ')));
+    await saveCurrent('receiving.ink', file => file.blocks.some(block => block.data.text?.startsWith('Still editable. ')));
     await flint.locator('.folio:visible').getByRole('button', { name: 'Unlink Block', exact: true }).first().click();
     assert.equal(await flint.locator('.folio:visible').getByRole('button', { name: 'Unlink Block' }).count(), 1);
     await control(flint, 'Undo').click();
@@ -179,8 +195,7 @@ try {
     await control(flint, 'Redo').click();
     assert.equal(await flint.locator('.folio:visible').getByRole('button', { name: 'Unlink Block' }).count(), 1);
     await control(flint, 'Undo').click();
-    await control(flint, 'Save').click();
-    await waitForSave('receiving.ink', file => placements.every(placement => file.blocks.some(block => block.id === placement.id)));
+    await saveCurrent('receiving.ink', file => placements.every(placement => file.blocks.some(block => block.id === placement.id)));
     const receiverTab = flint.locator('.tabbar button').filter({ hasText: 'receiving.ink' }).last();
     await flint.locator('.tabbar button.current').filter({ hasNotText: '•' }).waitFor();
     await rename(path.join(cabinet, 'source.ink'), path.join(cabinet, 'renamed-source.ink'));
@@ -193,7 +208,8 @@ try {
     await receiverTab.click();
     await borrowed().nth(3).waitFor();
     report.bindings = { distinctAddresses: placements.length, sourceAndPeerUpdated: true,
-      sourceUndoRedo: true, hostSaveWhileSourceClosed: true, unlinkUndoRedo: true, readAddressesAfterReopen: true, resolvedAfterSourceRename: true, typingGraphRequests: 0 };
+      sourceUndoRedo: true, hostSaveWhileSourceClosed: true, unlinkUndoRedo: true, readAddressesAfterReopen: true, resolvedAfterSourceRename: true, typingGraphRequests: 0,
+      typingFileRequests: 0, unrelatedReceivingTextMutations: 0 };
 
     // Admitted Relationship reader and receiving Document writer, with another
     // canonical association that has the same endpoints, direction, and type.
@@ -211,15 +227,12 @@ try {
     await control(citation, 'Cite relationship').click();
     await citation.getByText('Relationship cited', { exact: true }).waitFor();
     await control(citation, 'Close Relationship Citation').click();
-    await control(flint, 'Save').click();
-    const citationFile = await waitForSave('receiving.ink', file => file.standoff.some(mark => mark.value?.id === secondAssociation));
+    const citationFile = await saveCurrent('receiving.ink', file => file.standoff.some(mark => mark.value?.id === secondAssociation));
     assert.ok(citationFile.standoff.every(mark => mark.value?.id !== firstAssociation));
     await control(flint, 'Undo').click();
-    await control(flint, 'Save').click();
-    await waitForSave('receiving.ink', file => file.standoff.every(mark => mark.value?.id !== secondAssociation));
+    await saveCurrent('receiving.ink', file => file.standoff.every(mark => mark.value?.id !== secondAssociation));
     await control(flint, 'Redo').click();
-    await control(flint, 'Save').click();
-    await waitForSave('receiving.ink', file => file.standoff.some(mark => mark.value?.id === secondAssociation));
+    await saveCurrent('receiving.ink', file => file.standoff.some(mark => mark.value?.id === secondAssociation));
     report.citation = { nativeSave: true, undoRedo: true, resolvedTheSelectedAssociation: true,
       distinctIdenticalEndpointControl: true };
 
@@ -265,13 +278,11 @@ try {
     await control(draft, 'Cite committed Claim in captured passage').click();
     await cardex.getByText('Claim cited in the Document. Save to persist the citation.', { exact: true }).waitFor();
     await control(cardex, 'Close Cardex').click();
-    await control(flint, 'Save').click();
-    const passageFile = await waitForSave('receiving.ink', file =>
+    const passageFile = await saveCurrent('receiving.ink', file =>
       file.standoff.some(mark => mark.type === 'mutable/claim-reference@1'));
     const passageClaim = passageFile.standoff.find(mark => mark.type === 'mutable/claim-reference@1');
     await control(flint, 'Undo').click();
-    await control(flint, 'Save').click();
-    await waitForSave('receiving.ink', file => file.standoff.every(mark => mark.id !== passageClaim.id));
+    await saveCurrent('receiving.ink', file => file.standoff.every(mark => mark.id !== passageClaim.id));
     const independentRead = new Database(graph, { readonly: true });
     try {
       const persisted = independentRead.prepare('SELECT expression FROM Claim WHERE guid=?').get(passageClaim.value.id);
