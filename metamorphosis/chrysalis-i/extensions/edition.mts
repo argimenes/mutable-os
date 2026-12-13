@@ -89,8 +89,8 @@ export interface EditionOptions extends EditionPresentationServices {
   root?: Ref;
   /** Borrow one live source presentation under the publisher life and Cabinet scope. */
   blockBinding?: {
-    observe(address: BlockBindingAddress, mount: (source: Resource, root: Ref) => () => void,
-      unavailable: () => void): () => void;
+    observe(address: BlockBindingAddress, mount: (source: Resource, root: Ref, readOnly: boolean) => () => void,
+      unavailable: (diagnostic?: string) => void): () => void;
     unlink(binding: Ref): unknown;
     /** Copy the selected live source into this receiving placement. */
     detach(binding: Ref, source: Resource, root: Ref): unknown;
@@ -101,6 +101,8 @@ export interface EditionOptions extends EditionPresentationServices {
   demo?: boolean;
   /** Withhold the passage annotation capability from instrument borrowers. */
   readOnly?: boolean;
+  /** Read live native text through a scoped lease without activating the editing gateway. */
+  nativeReadOnly?: boolean;
   /** Name presented by the optional document-summary capability. */
   title?: string;
   /** Saved Cabinet binding supplied by the publishing Application. */
@@ -256,6 +258,7 @@ export function mountEditionOccurrence(
   );
   installFoundationViews(views, context.registry, {
     showOwnerStatus: false,
+    readOnly: context.nativeReadOnly,
     rememberSelectionOnBlur: !context.readOnly,
     navigationScrollport: scroll,
     clipboard: navigator.clipboard,
@@ -334,9 +337,10 @@ export function mountEditionOccurrence(
     const body = port.host.ownerDocument.createElement('div');
     body.className = 'block-binding-body';
     port.host.append(status, body);
-    function unavailable() {
+    function unavailable(diagnostic?: string) {
       body.replaceChildren();
-      status.textContent = 'Bound Block unavailable. Open its source Document in this Flint Window.';
+      status.textContent = 'Bound Block unavailable. ' +
+        (diagnostic ?? 'Open its source Document in this Flint Window.');
     }
     if (!context.blockBinding || !isBlockBindingAddress(address)) {
       unavailable();
@@ -354,16 +358,17 @@ export function mountEditionOccurrence(
     detach.textContent = 'Detach Block';
     detach.disabled = true;
     port.host.append(unlink, detach);
-    port.onClose(context.blockBinding.observe(address, (source, root) => {
+    port.onClose(context.blockBinding.observe(address, (source, root, readOnly) => {
       const borrowing = mountEditionOccurrence(source, body, {
         ...context, root, blockBinding: undefined, savedReferenceSource: undefined,
+        readOnly, nativeReadOnly: readOnly,
       });
       detach.disabled = false;
       detach.onclick = () => {
         try { context.blockBinding?.detach(port.ref, source, root); }
         catch (error) { status.textContent = error instanceof Error ? error.message : String(error); }
       };
-      status.textContent = 'Bound Block';
+      status.textContent = readOnly ? 'Bound Block · read only' : 'Bound Block';
       return () => {
         detach.disabled = true;
         detach.onclick = null;

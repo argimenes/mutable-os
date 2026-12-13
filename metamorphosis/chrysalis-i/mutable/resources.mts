@@ -26,6 +26,7 @@ import type {
 import { createRouteOwnership } from './route-ownership.mts';
 import { createWorkingImages } from './working-images.mts';
 import { createCabinetPersistence } from './cabinet-persistence.mts';
+import type { BlockBindingAddress } from '@metamorphosis/chrysalis-i1/edition';
 import { createAdmissionObservations } from './admission-observation.mts';
 export type * from './resource-contracts.mts';
 /** Return Cabinet, publication and resource-session capabilities for any registered participant. */
@@ -51,6 +52,42 @@ export function createResourceService(
   );
   // Current accepted Save and Adoption operations. Reads, mounts and background queries do not change this count.
   let operations = 0;
+  /** Reuse the existing resolver and acknowledged Workspace hints on explicit
+   * binding demand. Exact owner and Block are verified at native acquisition.
+   * This creates no Workspace route, Application or file scan. */
+  /* <site id="realignment.borrow-qualified-document-source" contributes="assertion:RealignmentBindingPersistenceContinuity assertion:RealignmentInstrumentScopedDelivery"/> */
+  async function borrowBlockSource(receiver: ResourceClient, source: BlockBindingAddress, lifetime: AbortSignal) {
+    const cabinet = cabinets.current;
+    const activation = cabinets.knowledgeActivation;
+    if (!cabinet || !activation || !clients.has(receiver) || receiver.blockBindingScope !== source.scope ||
+      receiver.lease.owner === source.owner) throw Error('Source belongs to a different Cabinet or Document scope');
+    const signal = AbortSignal.any([lifetime, activation.signal]);
+    signal.throwIfAborted();
+    const ref = { owner: source.owner, id: source.block };
+    const resident = cabinet.resolver.currentResidentLocation(source.owner);
+    const hints = resident ? [resident] : [...new Set([
+      ...cabinet.workspace.routes.filter(route => route.document.owner === source.owner).map(route => route.key),
+      source.hint,
+    ].filter((key): key is string => typeof key === 'string'))];
+    if (!hints.length) throw Error('Source location unavailable');
+    for (const key of hints) {
+      try {
+        const lease = await cabinet.resolver.openReadOnlyResource(key, ref, signal);
+        if (signal.aborted || !clients.has(receiver)) {
+          lease.close();
+          throw Error('Source request retired');
+        }
+        const retire = () => lease.close();
+        signal.addEventListener('abort', retire, { once: true });
+        lease.onClose(() => signal.removeEventListener('abort', retire));
+        return lease;
+      } catch (error) {
+        signal.throwIfAborted();
+        if (resident || hints.length === 1) throw error;
+      }
+    }
+    throw Error('Exact source unavailable at the admitted locations');
+  }
   async function resolveModel(
     request: ResourceRequest,
     cabinet?: PreparedCabinet,
@@ -292,6 +329,7 @@ export function createResourceService(
       ownership.abandonRoute(grant, cabinets.root(), routeId);
     },
     acquire,
+    borrowBlockSource,
     isClient,
     wouldDiscard,
     save,

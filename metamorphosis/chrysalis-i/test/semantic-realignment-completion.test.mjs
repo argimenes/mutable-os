@@ -70,3 +70,29 @@ test('one native assembly copies contained multi-Block Standoff and replays the 
     assert.equal(saved.blocks.find(block => block.id === 'left').properties[0].id, style.id);
   } finally { lease.close({ discard: true }); }
 });
+
+test('non-presented read lease shares current source revisions while refusing all native writes', async () => {
+  const storage = memoryStorage();
+  const resolver = createResolver({ ...mediaServices(), storage });
+  const source = newDocument(crypto.randomUUID(), 'Source with no Window');
+  await storage.replace('source.ink', null, JSON.stringify(source));
+  const target = { owner: source.owner, id: source.blocks[1].id };
+  const reader = await resolver.openReadOnlyResource('source.ink', target);
+  try {
+    assert.equal(reader.editor(target).read(), 'Source with no Window');
+    assert.throws(() => reader.editor(target).dispatch({ kind: 'replace', text: 'No', start: 0, end: 0 }, 0), { code: 'forbidden' });
+    assert.throws(() => reader.save(), { code: 'forbidden' });
+    const writer = await resolver.open('source.ink');
+    try {
+      const revised = writer.editor(target);
+      revised.dispatch({ kind: 'replace', text: 'Shared ', start: 0, end: 0 }, writer.revision);
+      assert.equal(reader.editor(target).read(), 'Shared Source with no Window');
+      assert.equal(reader.epoch, writer.epoch);
+      assert.equal(writer.needsCloseDecision, true);
+      assert.equal(reader.needsCloseDecision, false);
+      await writer.save();
+    } finally { writer.close({ discard: true }); }
+    assert.equal(reader.closed, false);
+    assert.equal(reader.editor(target).read(), 'Shared Source with no Window');
+  } finally { reader.close(); }
+});

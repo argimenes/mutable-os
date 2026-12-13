@@ -171,6 +171,9 @@ export interface ParticipantResources
     ResourceService,
     'busy' | 'isClient' | 'acquire' | 'wouldDiscard' | 'save' | 'adopt' | 'list'
   > {
+  /** Borrow a non-presented read lease for a qualified source from a delivered receiving client. */
+  borrowBlockSource?(receiver: ResourceClient, source: import('../extensions/block-binding.mts').BlockBindingAddress,
+    lifetime: AbortSignal): Promise<Resource>;
   /** Resolve installed types for rendering and navigation. Installers keep their own registry. */
   readonly media: {
     /** Live resolution of installed Block, property and annotation types for a participant. */

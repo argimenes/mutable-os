@@ -16,26 +16,30 @@ export const copyBlockContent = 'mutable/copy-block-content@1';
 
 /** The Cabinet scope identifies its verified local directory and marker. Document and Block
  * IDs are interpreted only within that scope. A filename is never a source key. */
-export interface BlockBindingAddress extends Record<string, string> {
+export interface BlockBindingAddress {
   /** Opaque local scope of the source Cabinet. */
   scope: string;
   /** Source Document owner within the Cabinet. */
   owner: string;
   /** Local Block ID within the source Document. */
   block: string;
+  /** Optional Cabinet-relative location hint. Exact authority and IDs still determine resolution. */
+  hint?: string;
 }
 
 const identifier = { type: 'string', minLength: 1, maxLength: 512 };
 const addressFields = ['scope', 'owner', 'block'] as const;
 const addressSchema = {
   type: 'object', additionalProperties: false, required: addressFields,
-  properties: { scope: identifier, owner: identifier, block: identifier },
+  properties: { scope: identifier, owner: identifier, block: identifier, hint: identifier },
 };
 /** Validate the durable address without requiring the source to be available. */
-export function isBlockBindingAddress(data: Readonly<Record<string, unknown>>): data is BlockBindingAddress {
-  return Object.keys(data).length === addressFields.length &&
-    addressFields.every(field => typeof data[field] === 'string' &&
-      data[field].length > 0 && data[field].length <= identifier.maxLength);
+export function isBlockBindingAddress(data: Readonly<Record<string, unknown>>): data is Readonly<Record<string, unknown>> & BlockBindingAddress {
+  const isIdentifier = (value: unknown) =>
+    typeof value === 'string' && value.length > 0 && value.length <= identifier.maxLength;
+  return Object.keys(data).every(key => key === 'hint' || addressFields.some(field => field === key)) &&
+    addressFields.every(field => isIdentifier(data[field])) &&
+    (!Object.hasOwn(data, 'hint') || isIdentifier(data.hint));
 }
 
 /** Install the native Block and two independent receiving operations. The SDK
@@ -58,7 +62,7 @@ export function installBlockBinding(registry: Registry, commands: CommandRegistr
       if (source.owner === state.root.owner) throw Error('Choose the source in another Document.');
       return {
         kind: 'assemble',
-        create: [{ id, type: blockBindingType, settings: source }],
+        create: [{ id, type: blockBindingType, settings: { ...source } }],
         place: [{ child: id, parent: state.root.id, role: 'content',
           index: state.targets(state.root, 'content').length }],
       };

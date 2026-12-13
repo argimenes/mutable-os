@@ -145,8 +145,12 @@ export function createFlintTabs(
             title: client.name,
             savedReferenceSource: () => client?.savedSource,
             blockBinding: client.blockBindingScope ? {
-              observe: (address, mount, unavailable) =>
-                bindings.observe(address, client?.blockBindingScope, mount, unavailable),
+              observe: (address, mount, unavailable) => bindings.observe(address, {
+                receivingScope: client?.blockBindingScope,
+                borrow: client && resources.borrowBlockSource
+                  ? lifetime => resources.borrowBlockSource!(client!, address, lifetime) : undefined,
+                mount, unavailable,
+              }),
               unlink: binding => unlinkFlintBlockBinding(lease, binding),
               detach(binding, source, root) {
                 return commitBlockCopy(lease, captureBlockCopy(blockCopyReaderForLease(source), root), binding);

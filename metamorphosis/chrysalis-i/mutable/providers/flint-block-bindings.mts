@@ -50,78 +50,104 @@ export function createFlintBlockBindings() {
     return withdraw;
   }
 
-  /** Keep a binding's presentation in step with its one source lease and
-   * supported shape. Reusing a compatible mount preserves occurrence state.
-   * The unavailable view retains the authored binding and can be unlinked. */
+  /** Present the eligible writer from this Window when one exists. Otherwise
+   * borrow a non-presented read through the Document Gateway. Each receiving
+   * occurrence owns its pending admission, mount and structure observations. */
   /* <site id="realignment.borrow-live-source-block" contributes="assertion:RealignmentSharedBlockEditAuthority assertion:RealignmentBoundedWorkPreservation"/> */
-  function observe(
-    address: BlockBindingAddress,
-    receivingScope: string | undefined,
-    mount: (lease: Resource, target: Ref) => () => void,
-    showUnavailable: () => void,
-  ) {
-    if (receivingScope !== address.scope) {
-      showUnavailable();
+  function observe(address: BlockBindingAddress, options: {
+    readonly receivingScope?: string;
+    borrow?(lifetime: AbortSignal): Promise<Resource>;
+    mount(lease: Resource, target: Ref, readOnly: boolean): () => void;
+    unavailable(diagnostic?: string): void;
+  }) {
+    if (options.receivingScope !== address.scope) {
+      options.unavailable('Source belongs to a different Cabinet');
       return () => {};
     }
     const key = sourceKey(address), target = { owner: address.owner, id: address.block };
     const listeners = observers.get(key) ?? new Set<() => void>();
-    let chosen: ResourceClient | undefined;
+    let writer: Resource | undefined, reader: Resource | undefined, active: Resource | undefined;
+    let request: AbortController | undefined;
     let mounted: (() => void) | undefined;
     let stopStructure: (() => void) | undefined;
-    let stopRootStructure: (() => void) | undefined;
-    function releaseSource() {
-      mounted?.();
-      mounted = undefined;
-      stopStructure?.();
-      stopStructure = undefined;
-      stopRootStructure?.();
-      stopRootStructure = undefined;
-      chosen = undefined;
+    let stopRoot: (() => void) | undefined;
+    let stopParent: (() => void) | undefined;
+    let stopClose: (() => void) | undefined;
+    /** Release only this occurrence and any headless reader it acquired. */
+    function releasePresentation() {
+      mounted?.(); mounted = undefined;
+      stopStructure?.(); stopStructure = undefined;
+      stopRoot?.(); stopRoot = undefined;
+      stopParent?.(); stopParent = undefined;
+      stopClose?.(); stopClose = undefined;
+      active = undefined;
     }
     function refreshPresentation() {
-      const lease = chosen?.lease;
-      if (lease && isEligibleSource(lease, target)) {
+      if (active && isEligibleSource(active, target)) {
         if (mounted) return;
-        try {
-          mounted = mount(lease, target);
-          return;
-        } catch {
-          // A refused view leaves the durable binding in place.
+        try { mounted = options.mount(active, target, active === reader); return; }
+        catch (error) { options.unavailable(error instanceof Error ? error.message : String(error)); return; }
+      }
+      mounted?.(); mounted = undefined;
+      options.unavailable('Source Block retired or unsupported');
+    }
+    function refreshStructure() {
+      if (active && !active.closed && !stopStructure) {
+        try { active.type(target); }
+        catch { refreshPresentation(); return; }
+        const parent = active.parent(target)?.parent;
+        if (parent && parent.id !== active.root.id) {
+          stopParent?.();
+          stopParent = active.subscribeStructure(parent, refreshPresentation);
         }
-      }
-      mounted?.();
-      mounted = undefined;
-      showUnavailable();
-    }
-    function reconcileClient() {
-      const next = [...(clients.get(key) ?? [])].find(client =>
-        client.lease.stored && !client.lease.closed && client.blockBindingScope === address.scope);
-      if (next === chosen) {
-        refreshPresentation();
-        return;
-      }
-      releaseSource();
-      chosen = next;
-      if (next) {
-        const lease = next.lease;
-        // Root changes can reactivate a retired source through Undo. The
-        // target's own structural channel covers a composed source and its retirement.
-        stopRootStructure = lease.subscribeStructure(lease.root, refreshSource);
-      }
-      refreshSource();
-    }
-    function refreshSource() {
-      const lease = chosen?.lease;
-      if (lease && !lease.closed && !stopStructure) {
-        let active = false;
-        try { lease.type(target); active = true; } catch { /* Retired source remains unavailable. */ }
-        if (active) stopStructure = lease.subscribeStructure(target, refreshPresentation, undefined, () => {
+        stopStructure = active.subscribeStructure(target, refreshPresentation, undefined, () => {
           stopStructure = undefined;
           refreshPresentation();
         });
       }
       refreshPresentation();
+    }
+    function followLease(lease: Resource) {
+      active = lease;
+      stopRoot = active.subscribeStructure(active.root, refreshStructure);
+      stopClose = active.onClose(() => {
+        releasePresentation();
+        options.unavailable('Source acquisition retired');
+      });
+      refreshStructure();
+    }
+    function closeReader() {
+      request?.abort();
+      request = undefined;
+      const closing = reader;
+      reader = undefined;
+      if (closing && !closing.closed) closing.close();
+    }
+    function reconcileClient() {
+      const next = [...(clients.get(key) ?? [])].find(client =>
+        client.lease.stored && !client.lease.closed && client.blockBindingScope === address.scope)?.lease;
+      if (next && next === writer && active === next) return;
+      if (!next && (request || active === reader && reader && !reader.closed)) return;
+      releasePresentation();
+      closeReader();
+      writer = next;
+      if (next) { followLease(next); return; }
+      if (!options.borrow) { options.unavailable(); return; }
+      const pending = new AbortController();
+      request = pending;
+      void options.borrow(pending.signal).then(lease => {
+        if (request !== pending || pending.signal.aborted) {
+          if (!lease.closed) lease.close();
+          return;
+        }
+        request = undefined;
+        reader = lease;
+        followLease(lease);
+      }).catch(error => {
+        if (request !== pending || pending.signal.aborted) return;
+        request = undefined;
+        options.unavailable(error instanceof Error ? error.message : String(error));
+      });
     }
     listeners.add(reconcileClient);
     observers.set(key, listeners);
@@ -129,7 +155,8 @@ export function createFlintBlockBindings() {
     return () => {
       listeners.delete(reconcileClient);
       if (!listeners.size) observers.delete(key);
-      releaseSource();
+      releasePresentation();
+      closeReader();
     };
   }
 
@@ -140,7 +167,8 @@ export function createFlintBlockBindings() {
     if (!scope || !lease.stored || !target) throw Error('Save and select a source Block in this Cabinet first.');
     const choice = composed ? lease.parent(target)?.parent : target;
     if (!choice || !isEligibleSource(lease, choice)) throw Error('Choose a Text Block or a small container of Text Blocks.');
-    selected = { scope, owner: choice.owner, block: choice.id };
+    selected = { scope, owner: choice.owner, block: choice.id,
+      ...(client.key ? { hint: client.key } : {}) };
   }
 
   /** Insert just the captured source address in the current receiving Document.

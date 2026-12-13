@@ -11,9 +11,9 @@ not ok 1 - one native assembly copies contained multi-Block Standoff and replays
   failureType: 'testCodeFailure'
   error: |-
     The input did not match the regular expression /new Text Block/. Input:
-    
+
     'Error: Author Block Properties through the Document edit authority after creation'
-    
+
   code: 'ERR_ASSERTION'
   name: 'AssertionError'
   expected:
