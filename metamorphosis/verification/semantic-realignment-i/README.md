@@ -1,5 +1,9 @@
 # Semantic Realignment I
 
+The completion candidate supersedes the implementation gaps described in the initial review boundary below. Native copy and non-presented read-only acquisition, optional saved Claim evidence and exact current-Edition navigation, and all four isolated generated journeys are submitted for independent review. [Completion report](completion/report.md) · [Scenario dispositions](completion/scenarios.md) · [Protocol evaluation](completion/semanticate-evaluation.md)
+
+## Initial submission
+
 Mutable now recovers three research operations from the evolutionary record. CARDex can find a Claim by the identities and roles of its participants and qualifiers, and commit a new Claim independently of a passage. An edition can cite a particular directional association. Flint can place a live source Block in another Document, share edits through the source writer, and unlink the receiving placement through native history.
 
 The last human-code SPEEdy checkpoint is an architectural witness for authored composition and placement apart from presentation, and for typed references with independent targets and extents. The first Solid reconstruction demonstrated live subtree binding, unlink and detach. Chrysalis contributes scoped leases, one resident writer per Document, independent occurrences and conditional Save. The implementation combines these contributions. [Triangulation across the witnesses](../semantic-audit-i/realignment-rerun.md) · [Historical authority register](../semantic-audit-i/authority-register.md)

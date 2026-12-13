@@ -1,5 +1,9 @@
 # Qualification and performance
 
+The revised commission replay and exact executable are recorded separately. The previous qualification below preserves the initial executable and its observations. [Completion qualification and reproduction](completion/qualification.md) · [Verbatim completion specimens](completion/specimens.md)
+
+## Initial submission
+
 The executable comparison is `consolidation-i` at `5613cff91a39534545c60eeeef02db4536e1fe2a`. The candidate executable is `0bdecd10283e5bbc191ef2c6345cfbcd57666a6e`. The review includes a documentary overlay that does not change these executables or their fixtures. [Executable specimens](specimens.md)
 
 ## Reproduce

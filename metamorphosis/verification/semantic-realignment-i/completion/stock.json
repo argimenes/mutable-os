@@ -1,0 +1,43 @@
+{
+  "browser": "158.0.8127.108",
+  "bindings": {
+    "distinctAddresses": 2,
+    "sourceAndPeerUpdated": true,
+    "sourceUndoRedo": true,
+    "hostSaveWhileSourceClosed": true,
+    "unlinkUndoRedo": true,
+    "readAddressesAfterReopen": true,
+    "actualTabCloseAfterAcknowledgement": true,
+    "readWithoutSourceTab": true,
+    "deniedReadOnlyInput": true,
+    "resolvedAfterSourceRename": true,
+    "typingGraphRequests": 0,
+    "typingFileRequests": 0,
+    "unrelatedReceivingTextMutations": 0
+  },
+  "copy": {
+    "detach": true,
+    "duplicate": true,
+    "authoredStandoffRetained": true,
+    "exactRedo": true
+  },
+  "citation": {
+    "nativeSave": true,
+    "undoRedo": true,
+    "navigateExactAuthoredWitness": true,
+    "resolvedTheSelectedAssociation": true,
+    "distinctIdenticalEndpointControl": true
+  },
+  "claim": {
+    "graphFirst": true,
+    "roleInquiry": true,
+    "passageAuthorship": true,
+    "optionalSavedEvidence": true,
+    "lastCitationRemovedWithoutErasingClaim": true
+  },
+  "independentViews": {
+    "windows": 2,
+    "sharedDocumentEdit": true,
+    "typingGraphRequests": 0
+  }
+}

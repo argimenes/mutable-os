@@ -1,5 +1,9 @@
 # Semantic Realignment Register
 
+The completion update keeps the original 17 assertions and 34 scenarios, adds six scenarios, and records a disposition for each of the 40. The original register below describes the reviewed starting point. [Completion dispositions](completion/scenarios.md) · [Completion qualification](completion/qualification.md)
+
+## Initial submission
+
 PR #15 was integrated after verifying its documentation-only head `51b0eeb5e6311eaacb3777bddc387c4fbfb66d39`. The reviewed tree is at merge `8f8a37bb56a5cc6ce5ef0c1eabdb95bfdd831d08`. The executable comparison remains `5613cff91a39534545c60eeeef02db4536e1fe2a`, the peeled `consolidation-i` tag. The commissioned revision was adopted before translation and preserves all 17 assertion IDs and 34 scenario IDs. [Adopted revision](../../semantica/revisions/semantic-realignment-i.xml) · [Architectural decision](../../decisions/register.md)
 
 | Stable obligation and mandate | Triangulation and first contemporary discrepancy | Translation and disposition |

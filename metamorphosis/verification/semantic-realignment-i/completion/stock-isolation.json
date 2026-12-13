@@ -1,0 +1,8 @@
+{
+  "entry": "mutable/bootstrap.mjs",
+  "inputs": 253,
+  "prohibitedInputs": [],
+  "installedOutputIdentical": true,
+  "bytes": 1156306,
+  "sha256": "62d0be358746e8497bdabadb025ed65961f48d507a89f4fd96aad12bf0d6d8ea"
+}

@@ -1424,4 +1424,150 @@
     <observed>All three counted values were zero. Forty status reads were observed and text was restored.</observed>
     <limitations>This is the existing Flint workload. The stock Chrysalis browser fixture separately counts Graph requests in the new binding path.</limitations>
   </record>
+
+  <record id="RealignmentCompletionCopyBaseline" revision="b620f29b0e8a045deed5b7ba633c39f49221937a" kind="reported-execution" producer="Semantic Realignment I completion" locator="../verification/semantic-realignment-i/completion/copy-baseline.tap" result="fail">
+    <addresses ref="assertion:RealignmentUnlinkDetachDistinct" />
+    <procedure>Use the assembly command with new authored segments and an outside-extent control.</procedure>
+    <expected>The registered writer recognises staged authored Standoff and distinguishes unsupported extent.</expected>
+    <observed>The baseline rejects the authored field before the outside-extent decision.</observed>
+    <limitations>New test fixture over the pre-copy executable.</limitations>
+  </record>
+
+  <record id="RealignmentCompletionReadBaseline" revision="fdc88afaac54feed1201f2fb4b3c38d6aa402365" kind="reported-execution" producer="Semantic Realignment I completion" locator="../verification/semantic-realignment-i/completion/read-baseline.tap" result="fail">
+    <addresses ref="assertion:RealignmentSharedBlockEditAuthority" />
+    <procedure>Open an exact saved source for read under the shared resolver without a presentation.</procedure>
+    <expected>The reader may borrow the exact source with writer commands withheld.</expected>
+    <observed>The specific non-presented read-only resolver route was absent.</observed>
+    <limitations>New test fixture over the pre-read executable.</limitations>
+  </record>
+
+  <record id="RealignmentCompletionEvidenceBaseline" revision="4cab820096da5ad7e9ca35a5fbb9a7f51173e32d" kind="reported-execution" producer="Semantic Realignment I completion" locator="../verification/semantic-realignment-i/completion/evidence-baseline.tap" result="fail">
+    <addresses ref="assertion:RealignmentClaimTraitAuthorship" />
+    <procedure>Commit a Claim with a distinct optional evidence addition through the native Cabinet writer.</procedure>
+    <expected>The exact selected evidence would become an attributed canonical child.</expected>
+    <observed>The baseline committed the Claim with no evidence child.</observed>
+    <limitations>New test fixture over the pre-evidence executable.</limitations>
+  </record>
+
+  <record id="RealignmentCompletionNativeControls" revision="905e659f2d777c0384ed76846fcef4c5c1245e86" kind="reported-execution" producer="Semantic Realignment I completion" locator="../verification/semantic-realignment-i/completion/native.tap" result="pass">
+    <addresses ref="assertion:RealignmentUnlinkDetachDistinct" />
+    <addresses ref="assertion:RealignmentBindingPersistenceContinuity" />
+    <addresses ref="assertion:RealignmentEvidenceDiscipline" />
+    <addresses ref="assertion:RealignmentIntentionalBlockBinding" />
+    <addresses ref="assertion:RealignmentSharedBlockEditAuthority" />
+    <addresses ref="assertion:RealignmentInstrumentScopedDelivery" />
+    <addresses ref="assertion:RealignmentClaimTraitAuthorship" />
+    <addresses ref="assertion:RealignmentDraftCommandBoundary" />
+    <addresses ref="assertion:RealignmentIndependentDomainExistence" />
+    <addresses ref="assertion:RealignmentProjectionEnrichmentConservation" />
+    <addresses ref="assertion:RealignmentAssociationCitationIdentity" />
+    <addresses ref="assertion:RealignmentRelationshipMarkAdmission" />
+    <procedure>Invoke the native Document writer, read resolver and canonical Graph writer. Open the historical W09 media through the public interpreter.</procedure>
+    <expected>Atomic native copy, stale and outside-extent refusal, shared readers without write authority, child edit revision checking and exact historical identity.</expected>
+    <observed>Ten focused controls passed with zero skips. Native identity and refusal checks appear in the TAP subtests and their assertions.</observed>
+    <limitations>Test inputs and the evidence verification callback in the focused Graph test are controlled. Stock independently qualifies actual saved file verification.</limitations>
+  </record>
+
+  <record id="RealignmentCompletionStock" revision="905e659f2d777c0384ed76846fcef4c5c1245e86" kind="reported-execution" producer="Semantic Realignment I completion" locator="../verification/semantic-realignment-i/completion/stock.json" result="pass">
+    <supports ref="scenario:Realignment.AnnotationOriginNotOwnership" />
+    <addresses ref="assertion:RealignmentRelationshipMarkAuthorship" />
+    <addresses ref="assertion:RealignmentProjectionEnrichmentConservation" />
+    <addresses ref="assertion:RealignmentUnlinkDetachDistinct" />
+    <addresses ref="assertion:RealignmentSharedBlockEditAuthority" />
+    <addresses ref="assertion:RealignmentIndependentDomainExistence" />
+    <addresses ref="assertion:RealignmentIntentionalBlockBinding" />
+    <addresses ref="assertion:RealignmentBindingPersistenceContinuity" />
+    <addresses ref="assertion:RealignmentInstrumentScopedDelivery" />
+    <addresses ref="assertion:RealignmentClaimTraitAuthorship" />
+    <addresses ref="assertion:RealignmentDraftCommandBoundary" />
+    <procedure>Exercise manual Save, real source tab closure, annotated detach, duplicate, exact association navigation, Graph-first and passage-origin authoring and evidence attachment.</procedure>
+    <expected>Current read-only source survives closure, independently copied content is native, association selection remains exact and Claim survives removing its citation.</expected>
+    <observed>Chrome observed managed close and native read-only input refusal, authored Standoff and exact Redo, exact navigation, an attached saved quotation and Claim retention.</observed>
+    <limitations>Each observation covers the named current fixture. See the scenario dispositions for untested adverse and cross-lifetime sequences.</limitations>
+  </record>
+
+  <record id="RealignmentCompletionLaboratory" revision="905e659f2d777c0384ed76846fcef4c5c1245e86" kind="reported-execution" producer="Semantic Realignment I completion" locator="../verification/semantic-realignment-i/completion/lab.json" result="pass">
+    <addresses ref="assertion:RealignmentSemantexAuthorityFidelity" />
+    <addresses ref="assertion:RealignmentEvidenceDiscipline" />
+    <procedure>Compile and typecheck the current declarations, run isolated generated inquiry, Trait write, association capture/reassign and binding operations over real authorities.</procedure>
+    <expected>Generated controls cause the same bounded native operations.</expected>
+    <observed>All four browser journeys reached the actual owner. A separate metafile inspection found no Solid or experiment in stock.</observed>
+    <limitations>Current generated paths only. Full cancellation, receipts and stale delivery parity are unqualified.</limitations>
+  </record>
+
+  <record id="RealignmentCompletionClaimGrowth" revision="905e659f2d777c0384ed76846fcef4c5c1245e86" kind="reported-execution" producer="Semantic Realignment I completion" locator="../verification/semantic-realignment-i/completion/claim-work.json" result="pass">
+    <addresses ref="assertion:RealignmentRoleAwareInquiry" />
+    <addresses ref="assertion:RealignmentBoundedWorkPreservation" />
+    <procedure>Hold 24 exact matches and page size eight while inserting 0, 2,000 and 20,000 unrelated Claims.</procedure>
+    <expected>Indexed incidence matches and keyed Claim access continue at each population.</expected>
+    <observed>The statement used the same indexed plan and continuation control in every population.</observed>
+    <limitations>No mutated snapshot, empty/unavailable control or high-selectivity stress test in this driver.</limitations>
+  </record>
+
+  <record id="RealignmentCompletionBindingGrowth" revision="905e659f2d777c0384ed76846fcef4c5c1245e86" kind="reported-execution" producer="Semantic Realignment I completion" locator="../verification/semantic-realignment-i/completion/binding-64-8.json" result="pass">
+    <addresses ref="assertion:RealignmentInstrumentScopedDelivery" />
+    <addresses ref="assertion:RealignmentBoundedWorkPreservation" />
+    <addresses ref="assertion:RealignmentSharedBlockEditAuthority" />
+    <procedure>Hold two bindings fixed at 0 and 64 unrelated Blocks, then grow affected occurrences from two to eight with 64 unrelated Blocks.</procedure>
+    <expected>One native source revision and updates to affected views without unrelated requests or receiving text writes.</expected>
+    <observed>All three runs recorded one revision, one restorative Undo and zero unrelated DOM mutations or file/Graph requests. Two and eight affected presentations changed as expected.</observed>
+    <limitations>Only receiving Blocks vary. Includes neither additional Documents and Windows nor measurements of snapshots, subscriptions, frame and geometry work.</limitations>
+  </record>
+
+  <record id="RealignmentCompletionFlint" revision="905e659f2d777c0384ed76846fcef4c5c1245e86" kind="reported-execution" producer="Semantic Realignment I completion" locator="../verification/semantic-realignment-i/completion/flint.json" result="pass">
+    <addresses ref="assertion:RealignmentBoundedWorkPreservation" />
+    <procedure>Run 40 trusted edits and native Undo in the matched real-Flint ordinary workload.</procedure>
+    <expected>Zero ancillary service, snapshot or worker activity with original text restored.</expected>
+    <observed>Forty status reads and 1,001 vault rows, zero snapshots, service requests and worker starts, and original text restored.</observed>
+    <limitations>Native stock binding growth takes a separate path. Headless frame timings describe this measured run.</limitations>
+  </record>
+
+  <record id="RealignmentCompletionCloseOriginal" revision="5613cff91a39534545c60eeeef02db4536e1fe2a" kind="reported-execution" producer="Semantic Realignment I completion" locator="../verification/semantic-realignment-i/completion/close-original-adverse.log" result="fail">
+    <addresses ref="assertion:RealignmentEvidenceDiscipline" />
+    <addresses ref="assertion:RealignmentInstrumentScopedDelivery" />
+    <procedure>Run the unmodified comparison stock driver.</procedure>
+    <expected>A requested peer Window close disposes the actual pane within the original deadline.</expected>
+    <observed>The peer locator stayed visible until the 12-second deadline.</observed>
+    <limitations>Save acknowledgement and actual guard internals were not independently traced in this original run.</limitations>
+  </record>
+
+  <record id="RealignmentCompletionCloseComparison" revision="5613cff91a39534545c60eeeef02db4536e1fe2a" kind="reported-execution" producer="Semantic Realignment I completion" locator="../verification/semantic-realignment-i/completion/close-baseline.json" result="pass">
+    <addresses ref="assertion:RealignmentEvidenceDiscipline" />
+    <addresses ref="assertion:RealignmentInstrumentScopedDelivery" />
+    <procedure>Run the same diagnostic driver as the candidate against the unmodified comparison product and observe acknowledgement before close.</procedure>
+    <expected>Save acknowledgement, peer Window disposal, surviving tab disposal and Explorer reopen each appear.</expected>
+    <observed>File replace returned 200, visible Save acknowledgement preceded close, and both lifetime disposals and reopen occurred.</observed>
+    <limitations>Acknowledged sequence only. Original cause remains undetermined.</limitations>
+  </record>
+
+  <record id="RealignmentCompletionCloseCandidate" revision="905e659f2d777c0384ed76846fcef4c5c1245e86" kind="reported-execution" producer="Semantic Realignment I completion" locator="../verification/semantic-realignment-i/completion/close-candidate.json" result="pass">
+    <addresses ref="assertion:RealignmentEvidenceDiscipline" />
+    <addresses ref="assertion:RealignmentInstrumentScopedDelivery" />
+    <procedure>Record file response and visible native Save acknowledgement, request peer Window and remaining tab close, then reopen through Explorer.</procedure>
+    <expected>Both actual closes dispose their presentation under the same deadline as comparison.</expected>
+    <observed>The peer and final tab disposed after explicit close and the reopened text matched.</observed>
+    <limitations>Diagnostic replay does not observe all internal busy, guard and recovery state.</limitations>
+  </record>
+
+  <record id="RealignmentCompletionHistorical" revision="905e659f2d777c0384ed76846fcef4c5c1245e86" kind="reported-execution" producer="Semantic Realignment I completion" locator="../verification/semantic-realignment-i/completion/historical.json" result="pass">
+    <addresses ref="assertion:RealignmentRoleAwareInquiry" />
+    <addresses ref="assertion:RealignmentInquiryInstrumentAccess" />
+    <addresses ref="assertion:RealignmentClaimTraitAuthorship" />
+    <addresses ref="assertion:StatementAndTraitEpistemicHospitality" />
+    <addresses ref="assertion:RealignmentAssociationCitationIdentity" />
+    <addresses ref="assertion:RealignmentRelationshipMarkAdmission" />
+    <procedure>Use an isolated SQLite online backup to query exact historical role-bearing Claims and imported association identities.</procedure>
+    <expected>Distinct historical Speakers, all five W02 roles and W09 directional incidences survive independently.</expected>
+    <observed>The historical records resolved and the source digest was unchanged.</observed>
+    <limitations>Historical Cabinet read is separate from the current browser and native W09 fixtures.</limitations>
+  </record>
+
+  <record id="RealignmentCompletionPreservation" revision="905e659f2d777c0384ed76846fcef4c5c1245e86" kind="reported-execution" producer="Semantic Realignment I completion" locator="../verification/semantic-realignment-i/completion/suites.txt" result="pass">
+    <supports ref="scenario:Realignment.RealignmentBaselineAndMandate" />
+    <addresses ref="assertion:RealignmentEvidenceDiscipline" />
+    <procedure>Preserve the previous pinned evidence, adopt the supplement before translation, then replay full serial suites, native adverse controls and deterministic registers.</procedure>
+    <expected>Implemented slices can be checked against exact executable revisions and preserved prior authorisation.</expected>
+    <observed>The final suites passed, the evidence overlay adds direct observations and current inspection, and the 40 dispositions retain both old and supplemental IDs.</observed>
+    <limitations>Full scenario satisfaction is explicitly limited by the disposition matrix. Independent acceptance is pending.</limitations>
+  </record>
 </evidence>

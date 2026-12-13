@@ -1,0 +1,66 @@
+(node:64649) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:64651) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: one native assembly copies contained multi-Block Standoff and replays the same identities
+ok 1 - one native assembly copies contained multi-Block Standoff and replays the same identities
+  ---
+  duration_ms: 29.218709
+  ...
+# Subtest: non-presented read lease shares current source revisions while refusing all native writes
+ok 2 - non-presented read lease shares current source revisions while refusing all native writes
+  ---
+  duration_ms: 6.064125
+  ...
+# Subtest: a separate evidence amendment is attributable, revision checked and optional
+ok 3 - a separate evidence amendment is attributable, revision checked and optional
+  ---
+  duration_ms: 96.445125
+  ...
+# Subtest: a final writer discard retires live and pending readers without preserving unsaved text
+ok 4 - a final writer discard retires live and pending readers without preserving unsaved text
+  ---
+  duration_ms: 6.341708
+  ...
+# (node:64652) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: qualified Claim inquiry matches independent roles and qualifiers, without lexical or textual evidence requirements
+ok 5 - qualified Claim inquiry matches independent roles and qualifiers, without lexical or textual evidence requirements
+  ---
+  duration_ms: 63.547791
+  ...
+# Subtest: attributed graph-first Claim edits retain identity, reject stale drafts and recover only equivalent receipts
+ok 6 - attributed graph-first Claim edits retain identity, reject stale drafts and recover only equivalent receipts
+  ---
+  duration_ms: 50.637083
+  ...
+# Subtest: W09 keeps the exact historical association mark and neighbouring authored extents
+ok 7 - W09 keeps the exact historical association mark and neighbouring authored extents
+  ---
+  duration_ms: 192.720334
+  ...
+# Subtest: a native Block binding persists only an owner-qualified address and unlinks reversibly
+ok 8 - a native Block binding persists only an owner-qualified address and unlinks reversibly
+  ---
+  duration_ms: 8.120792
+  ...
+# Subtest: a native last-witness removal and an explicit derived clear conserve graph and Document ownership
+ok 9 - a native last-witness removal and an explicit derived clear conserve graph and Document ownership
+  ---
+  duration_ms: 62.19375
+  ...
+# Subtest: a Claim ticket admits one Cabinet and retires without leaking its authority
+ok 10 - a Claim ticket admits one Cabinet and retires without leaking its authority
+  ---
+  duration_ms: 131.273292
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 986.592292

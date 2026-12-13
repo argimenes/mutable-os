@@ -1,0 +1,86 @@
+# Initial full-integration adverse controls
+
+Revision 0974318f7384286b6bfbf008b901ea03c5c4962e. The first full serial Chrysalis replay ended with 412 passes and 3 failed controls. Selected TAP failures follow. The final run is recorded in suites.txt. Absolute workspace paths were shortened.
+
+not ok 186 - application registration serves a headless caller and two disposable surfaces during Save
+  ---
+  duration_ms: 3.343958
+  location: '<workspace>/metamorphosis/chrysalis-i/test/i2.test.mjs:510:1'
+  failureType: 'testCodeFailure'
+  error: 'Document file is missing'
+  code: 'missing'
+  stack: |-
+    refusal (file://<workspace>/metamorphosis/chrysalis-i/application/commands.mts:182:24)
+    loadAndRegisterResident (file://<workspace>/metamorphosis/chrysalis-i/application/resolver.mts:158:13)
+    async Object.acquireLease [as open] (file://<workspace>/metamorphosis/chrysalis-i/application/resolver.mts:245:39)
+    async TestContext.<anonymous> (file://<workspace>/metamorphosis/chrysalis-i/test/i2.test.mjs:563:17)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+
+not ok 357 - the shipping Desktop and its dependencies are Application-independent
+  ---
+  duration_ms: 554.662125
+  location: '<workspace>/metamorphosis/chrysalis-i/test/sovereignty-boundaries.test.mjs:20:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+
+    + [
+    +   'experiments/semantex-i/claim-authoring-view.tsx:11 imports application mutable/providers/instruments.mts',
+    +   'experiments/semantex-i/relationship-citation-view.tsx:9 imports application mutable/providers/instruments.mts',
+    +   'extensions/edition.mts:346 owns application-specific code: Open its source Document in this Flint Window.',
+    +   'mutable/knowledge-contracts.mts:248 owns application-specific code: CardexCapabilities'
+    + ]
+    - []
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'experiments/semantex-i/claim-authoring-view.tsx:11 imports application mutable/providers/instruments.mts'
+    1: 'experiments/semantex-i/relationship-citation-view.tsx:9 imports application mutable/providers/instruments.mts'
+    2: 'extensions/edition.mts:346 owns application-specific code: Open its source Document in this Flint Window.'
+    3: 'mutable/knowledge-contracts.mts:248 owns application-specific code: CardexCapabilities'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<workspace>/metamorphosis/chrysalis-i/test/sovereignty-boundaries.test.mjs:34:10)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:934:25)
+    Test.start (node:internal/test_runner/test:833:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+
+not ok 360 - retained passage link loses authority inside the final grant without retiring the owning resource
+  ---
+  duration_ms: 22.674458
+  location: '<workspace>/metamorphosis/chrysalis-i/test/sovereignty-edition.test.mjs:109:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+
+      [
+    +   'relationshipWitnesses',
+    +   'navigateRelationshipWitness',
+        'capture'
+      ]
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'capture'
+  actual:
+    0: 'relationshipWitnesses'
+    1: 'navigateRelationshipWitness'
+    2: 'capture'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<workspace>/metamorphosis/chrysalis-i/test/sovereignty-edition.test.mjs:140:12)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+
+Glossary
+Lease (../../../ontology/glossary.md#term-lease) — scoped resource access.

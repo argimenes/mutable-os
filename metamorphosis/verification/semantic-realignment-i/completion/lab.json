@@ -1,0 +1,20 @@
+{
+  "browser": "158.0.8127.108",
+  "generatedClaimInquiry": {
+    "exactReads": 2
+  },
+  "generatedClaimAuthoring": {
+    "traitCreatedAndEdited": true,
+    "canonicalRevision": 1
+  },
+  "generatedRelationshipCitation": {
+    "exactLink": true,
+    "exactReassignment": true
+  },
+  "generatedBlockBinding": {
+    "bind": true,
+    "detach": true,
+    "duplicate": true,
+    "unlink": true
+  }
+}
