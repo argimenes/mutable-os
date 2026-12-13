@@ -44,7 +44,10 @@
     "Realignment.SameGuidDifferentCabinet",
     "Realignment.SemantexStockIsolation",
     "Realignment.SemantexTypedComposition",
-    "Realignment.ViewRetirementIsNotUnlink"
+    "Realignment.ViewRetirementIsNotUnlink",
+    "RealignmentCompletion.BindingPopulationEconomy",
+    "RealignmentCompletion.ClosePaneAcknowledgement",
+    "RealignmentCompletion.NonPresentedSource"
   ],
   "sites": [
     {

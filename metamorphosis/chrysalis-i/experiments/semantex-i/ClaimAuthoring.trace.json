@@ -36,7 +36,9 @@
     "Realignment.SemantexStockIsolation",
     "Realignment.SemantexTypedComposition",
     "Realignment.StaleDraftAndReceipt",
-    "Realignment.TraitPlurality"
+    "Realignment.TraitPlurality",
+    "RealignmentCompletion.AtomicAnnotatedCopy",
+    "RealignmentCompletion.OptionalEvidenceEdit"
   ],
   "sites": [
     {

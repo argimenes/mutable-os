@@ -50,7 +50,12 @@
     "Realignment.SemantexStockIsolation",
     "Realignment.SemantexTypedComposition",
     "Realignment.ViewRetirementIsNotUnlink",
-    "Realignment.W09NativeAdoption"
+    "Realignment.W09NativeAdoption",
+    "RealignmentCompletion.AtomicAnnotatedCopy",
+    "RealignmentCompletion.BindingPopulationEconomy",
+    "RealignmentCompletion.ClosePaneAcknowledgement",
+    "RealignmentCompletion.NonPresentedSource",
+    "RealignmentCompletion.OptionalEvidenceEdit"
   ],
   "sites": [
     {

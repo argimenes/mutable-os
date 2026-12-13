@@ -58,7 +58,12 @@
     "Realignment.SourceAndBoundEditing",
     "Realignment.UnavailableSourceSave",
     "Realignment.UnlinkUndoRedo",
-    "Realignment.ViewRetirementIsNotUnlink"
+    "Realignment.ViewRetirementIsNotUnlink",
+    "RealignmentCompletion.AtomicAnnotatedCopy",
+    "RealignmentCompletion.BindingPopulationEconomy",
+    "RealignmentCompletion.ClosePaneAcknowledgement",
+    "RealignmentCompletion.CopyBoundaryRefusal",
+    "RealignmentCompletion.NonPresentedSource"
   ],
   "sites": [
     {
