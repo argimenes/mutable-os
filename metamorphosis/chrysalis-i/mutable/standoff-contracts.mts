@@ -1,0 +1,88 @@
+/** Detached CARDex Standoff capabilities. Document selection lends only
+ * identity, saved-file evidence and exact navigation. Graph writes remain a
+ * separate Cabinet grant.
+ *
+ * Glossary
+ * [Standoff Property](../../ontology/glossary.md#concept-standoff-property) — a mark with a persisted owner-local identity.
+ * [Receipt](../../ontology/glossary.md#term-acknowledgement) — acknowledgement of an established writer outcome.
+ */
+import type { KnowledgeTarget, SavedReferenceBinding } from './knowledge-contracts.mts';
+
+/** Persisted source identity within an already pinned Cabinet. */
+export interface StandoffAddress {
+  /** Enduring native Document owner. */ readonly document: string;
+  /** Wire Property ID within that Document. */ readonly property: string;
+}
+export interface LiveStandoff extends StandoffAddress {
+  /** Exact authored Entity referent for the current supported source. */ readonly target: KnowledgeTarget;
+  /** Bounded live text from the first presented segment. */ readonly excerpt: string;
+  /** Acknowledged currently matching native generation when one exists. */ readonly binding?: SavedReferenceBinding;
+}
+export interface StandoffEditionSource {
+  /** Capture supported marks intersecting the current selection or caret. */
+  capture(cabinet: string): readonly LiveStandoff[];
+  /** Re-read the exact current address in this lending Edition, without a file scan. */
+  resolve(address: StandoffAddress, cabinet: string): LiveStandoff | undefined;
+  /** Re-read anchors and navigate one eligible present segment. */
+  navigate(address: StandoffAddress, cabinet: string): void;
+}
+export type StandoffMode = 'authored-target' | 'enrichment-target';
+
+export interface EnrolledStandoff {
+  /** Stable Cabinet Graph identity. */ readonly id: string;
+  /** Durable Actor recording enrolment. */ readonly createdByActorGuid: string;
+  /** Most recently verified saved observation. It supplies no current live location. */
+  readonly source: StandoffAddress & {
+    readonly key: string;
+    readonly generation: string;
+    readonly observed: 'verified-saved' | 'withdrawn';
+    readonly authoredEntity?: string | null;
+  };
+  /** First bounded page of outgoing relations in stable Graph order. */
+  readonly associations: readonly StandoffAssociation[];
+  /** False when more relations exist than are shown. */
+  readonly associationsComplete: boolean;
+}
+export interface StandoffAssociation {
+  /** Stable identified outgoing relation. */ readonly id: string;
+  /** Explicit relation role from mark to target. */ readonly role: string;
+  /** Canonical row revision used for edits or withdrawal. */ readonly revision: number;
+  /** The target's canonical family. */ readonly family: 'claims' | 'entities';
+  /** Graph identity, resolved in the same Cabinet as the mark. */ readonly targetId: string;
+  /** Current target label for display only. */ readonly label: string;
+}
+
+export type StandoffRead =
+  | ({ readonly kind: 'source' } & StandoffAddress)
+  | { readonly kind: 'record'; readonly id: string }
+  | { readonly kind: 'inverse'; readonly mode: StandoffMode; readonly target: KnowledgeTarget;
+      readonly limit: number; readonly after?: string; readonly revision?: string };
+
+export interface StandoffPage {
+  /** A continuation may stop after the underlying SQLite revision changes. */
+  readonly status: 'available' | 'stale';
+  /** Only explicitly enrolled marks participate. */ readonly coverage: 'enrolled-only';
+  /** Rows are in stable Graph ID order. */ readonly rows: readonly {
+    readonly id: string; readonly label: string; readonly observed: 'verified-saved' | 'withdrawn';
+  }[];
+  /** Graph snapshot revision and next mark key, if available. */
+  readonly revision?: string;
+  readonly next?: string;
+}
+
+export type StandoffWrite =
+  | { readonly kind: 'enrol'; readonly operationId: string; readonly binding: SavedReferenceBinding; readonly property: string }
+  | { readonly kind: 'associate'; readonly operationId: string; readonly markId: string; readonly associationId?: string;
+      readonly expected: number | null; readonly role: string; readonly target: KnowledgeTarget }
+  | { readonly kind: 'withdraw'; readonly operationId: string; readonly markId: string; readonly associationId: string; readonly expected: number };
+
+export interface StandoffWriter {
+  /** Origin captured before entering native asynchronous authority. */
+  captureOrigin(): string | undefined;
+  /** Submit or recover one immutable request under its durable receipt. */
+  write(change: StandoffWrite, origin?: string): Promise<{ readonly id: string }>;
+  /** Verify one saved source and replace only its derived observation. */
+  refresh(markId: string, binding?: SavedReferenceBinding): Promise<{
+    readonly status: 'verified-saved' | 'withdrawn' | 'unavailable'; readonly message?: string;
+  }>;
+}

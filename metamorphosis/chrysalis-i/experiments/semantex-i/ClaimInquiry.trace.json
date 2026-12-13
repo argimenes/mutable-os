@@ -32,6 +32,8 @@
   "roles": [],
   "dependencies": [],
   "candidateScenarios": [
+    "CardexStandoff.ExactEnrolment",
+    "CardexStandoff.RealisedInstrumentEconomy",
     "Realignment.BoundedQueryPage",
     "Realignment.CardinalFiveRoles",
     "Realignment.FlintOrdinaryWork",

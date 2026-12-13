@@ -168,6 +168,15 @@ export function createResidentLease(
   // Keep this allow-list independent of the owner writer. A future authority method gains
   // actor access only after its grant and lifetime semantics have been defined here.
   const semantics = Object.freeze<LeasedStandoff>({
+    authoredId(handle) {
+      requireLiveLease();
+      if (resident.authority.semantics.property(handle)) return resident.wire!.standoffId(handle);
+    },
+    handleForAuthoredId(id) {
+      requireLiveLease();
+      const handle = resident.wire!.standoffHandle(id);
+      if (handle !== undefined && resident.authority.semantics.property(handle)) return handle;
+    },
     headers(type) {
       requireLiveLease();
       return resident.authority.semantics.headers(type);

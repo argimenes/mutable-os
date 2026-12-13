@@ -63,6 +63,11 @@ export interface StorageProvider {
  * writer determines which Blocks participate. The lease rechecks a grant on each one. */
 export interface LeasedStandoff
   extends Pick<StandoffAuthority, 'property' | 'properties' | 'headers' | 'segment' | 'query'> {
+  /** Read the authored ID for a live local handle. For unsaved marks this is
+   * the ID the current writer would persist, without capturing file bytes. */
+  authoredId(handle: number): string | undefined;
+  /** Read a live handle by exact authored ID within this Document. */
+  handleForAuthoredId(id: string): number | undefined;
   /** Submit a detached semantic candidate against this live load at the stated revision.
    * Expiry of the lease or optional borrowing interaction during a target grant refuses the complete command. */
   dispatch(

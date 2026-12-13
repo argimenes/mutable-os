@@ -47,6 +47,8 @@ import { entityReferenceKey } from '../media/knowledge-reference.mjs';
 import { createMentionProjection, entityTypes } from './edition-mentions.mjs';
 import { installContainerView } from './container-html.ts';
 import { blockBindingType, isBlockBindingAddress, type BlockBindingAddress } from './block-binding.mts';
+import { createEditionStandoffSource } from './edition-standoff.mts';
+import type { StandoffEditionSource } from '../mutable/standoff-contracts.mts';
 export { insertBlockBinding, unlinkBlockBinding, blockBindingType, isBlockBindingAddress,
   type BlockBindingAddress, type BlockBindingPanelPort } from './block-binding.mts';
 export { blockCopyReaderForLease, captureBlockCopy, commitBlockCopy, readCopySourceBlocks } from './block-copy.mts';
@@ -91,7 +93,8 @@ export interface EditionOptions extends EditionPresentationServices {
   root?: Ref;
   /** Borrow one live source presentation under the publisher life and Cabinet scope. */
   blockBinding?: {
-    observe(address: BlockBindingAddress, mount: (source: Resource, root: Ref, readOnly: boolean) => () => void,
+    observe(address: BlockBindingAddress, mount: (source: Resource, root: Ref, readOnly: boolean,
+      savedReferenceSource?: EditionOptions['savedReferenceSource']) => () => void,
       unavailable: (diagnostic?: string) => void): () => void;
     unlink(binding: Ref): unknown;
     /** Copy the selected live source into this receiving placement. */
@@ -113,6 +116,8 @@ export interface EditionOptions extends EditionPresentationServices {
 export interface MountedEdition {
   /** Contracts offered by this source to independent applications. */
   capabilities: ReadonlyMap<string, unknown>;
+  /** Direct Standoff reader for this mounted source, lent only by an owning Edition. */
+  standoff: StandoffEditionSource;
   /** Release the projection, geometry and all derived capabilities. The caller still owns its lease. */
   close(): void;
   /** Change the reading policy of this mount only. Undefined selects its contextual fallback. */
@@ -153,6 +158,10 @@ export function mountEditionOccurrence(
   // Preference observers are independent from membership and excerpt demand.
   const resonanceObservers = new Set<(enabled: boolean) => void>();
   let selected: TextSurface | undefined;
+  /** Borrowed readers indexed by source Document while their placements mount. */
+  const boundStandoff = new Map<string, Set<StandoffEditionSource>>();
+  /** Reader owning the last text focus if it was inside a borrowed placement. */
+  let focusedBoundStandoff: StandoffEditionSource | undefined;
   const view: EditionSource = {
     lease,
     scroll,
@@ -164,6 +173,8 @@ export function mountEditionOccurrence(
     },
     signal: lifetime.signal,
     selected: () => selected ?? surfaces.values().next().value,
+    focusedBoundStandoff: () => focusedBoundStandoff,
+    boundStandoffFor: owner => boundStandoff.get(owner) ?? [],
     borrowInput: createOccurrenceInputModes(scroll, () => selected),
     environment: context.environment,
     title: context.title ?? lease.key,
@@ -289,6 +300,7 @@ export function mountEditionOccurrence(
       }
       on('focus', () => {
         selected = s;
+        focusedBoundStandoff = undefined;
       });
       s.element.setAttribute('aria-keyshortcuts', 'Alt+Enter');
       on('click', (e) => {
@@ -362,11 +374,16 @@ export function mountEditionOccurrence(
     detach.textContent = 'Detach Block';
     detach.disabled = true;
     port.host.append(unlink, detach);
-    port.onClose(context.blockBinding.observe(address, (source, root, readOnly) => {
+    port.onClose(context.blockBinding.observe(address, (source, root, readOnly, savedReferenceSource) => {
       const borrowing = mountEditionOccurrence(source, body, {
-        ...context, root, blockBinding: undefined, savedReferenceSource: undefined,
+        ...context, root, blockBinding: undefined, savedReferenceSource,
         readOnly, nativeReadOnly: readOnly,
       });
+      const peers = boundStandoff.get(source.owner) ?? new Set();
+      boundStandoff.set(source.owner, peers);
+      peers.add(borrowing.standoff);
+      const selectBorrowedStandoff = () => { focusedBoundStandoff = borrowing.standoff; };
+      body.addEventListener('focusin', selectBorrowedStandoff);
       detach.disabled = false;
       detach.onclick = () => {
         try { context.blockBinding?.detach(port.ref, source, root); }
@@ -374,6 +391,10 @@ export function mountEditionOccurrence(
       };
       status.textContent = readOnly ? 'Bound Block · read only' : 'Bound Block';
       return () => {
+        body.removeEventListener('focusin', selectBorrowedStandoff);
+        if (focusedBoundStandoff === borrowing.standoff) focusedBoundStandoff = undefined;
+        peers.delete(borrowing.standoff);
+        if (!peers.size) boundStandoff.delete(source.owner);
         detach.disabled = true;
         detach.onclick = null;
         borrowing.close();
@@ -425,6 +446,7 @@ export function mountEditionOccurrence(
   }
   return {
     capabilities: editionCapabilities(view),
+    standoff: createEditionStandoffSource(view),
     setTypography: typography.select,
     setReadingScale: typography.setScale,
     canInspect,

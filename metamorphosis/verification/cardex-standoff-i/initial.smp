@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Architectural mandate: ../../ontology/glossary.md#principle-architectural-mandate. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1" id="CSI-Initial"
+    protocol="Semanticate-III-draft" from="CodexAgent" to="Architect"
+    inResponseTo="CARDex-Standoff-I-001" phase="initial">
+  <semanticate:acknowledgement id="CSI-Receipt" actor="CodexAgent" state="acknowledged" inResponseTo="AcceptRealignment">
+    <semanticate:record>The architect accepted the bounded review at 62a4f2a572d65464a4e0c5a1da1c6acb9d1a001f. The commission's reviewed-executable, comparison and pinned authorities retain their stated roles.</semanticate:record>
+  </semanticate:acknowledgement>
+  <semanticate:commitment id="CSI-Integrate" actor="CodexAgent" state="committed" inResponseTo="Consolidate">Preserve both accepted parents and qualify the integrated tree before publishing the milestone.</semanticate:commitment>
+  <semanticate:interpretation id="CSI-Scope" actor="CodexAgent" state="interpreted" inResponseTo="StandoffExplorer">
+    <semanticate:bind ref="assertion:CardexStandoffDualIdentity"/>
+    <semanticate:bind ref="assertion:CardexStandoffWitnessMaintenance"/>
+    <semanticate:record>Use a native saved Property identity for enrolment, a separate Graph identity and outgoing relations for enrichment, and a replaceable saved observation for inverse membership. Current navigation belongs to the lending Edition.</semanticate:record>
+  </semanticate:interpretation>
+  <semanticate:commitment id="CSI-Translate" actor="CodexAgent" state="committed" inResponseTo="StandoffExplorer">Adopt CardexStandoffI on the qualified descendant of main. Exercise stock authority first and lend its controller to the isolated Semantex composition.</semanticate:commitment>
+</semanticate:response>

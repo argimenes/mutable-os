@@ -42,6 +42,9 @@
   "roles": [],
   "dependencies": [],
   "candidateScenarios": [
+    "CardexStandoff.CopyAndTransclusion",
+    "CardexStandoff.ExactEnrolment",
+    "CardexStandoff.RealisedInstrumentEconomy",
     "Realignment.BindingCycleRefusal",
     "Realignment.BindingSaveRenameReopen",
     "Realignment.BoundedQueryPage",

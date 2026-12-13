@@ -7,6 +7,7 @@
  * [Segment](../../ontology/glossary.md#term-segment) — an identified anchored extent of a Property.
  * [Scalar gap](../../ontology/glossary.md#term-text-gap) — boundary counted in Unicode scalars from one Block's beginning.
  */
+import type { StandoffEditionSource } from '../mutable/standoff-contracts.mts';
 import type { Disposition } from '../application/input.ts';
 import type { BlockScalarGap, JsonValue } from '../sdk.ts';
 import type { PresentationInspection } from '../html.ts';
@@ -33,6 +34,10 @@ export const editionPorts = Object.freeze({
   /** Selection, literal search and optional authorship. */ passages: defineScopedCapability(
     'mutable/passage-selection@1',
     (v): v is PassageSource => hasMethods(v, ['capture']),
+  ),
+  /** Explicit identity and exact navigation for native Entity-reference marks. */
+  standoff: defineScopedCapability('mutable/standoff-selection@1',
+    (v): v is StandoffEditionSource => hasMethods(v, ['capture', 'resolve', 'navigate']),
   ),
   /** Native occurrence geometry and navigation. */ overview: defineScopedCapability(
     'mutable/occurrence-overview@1',

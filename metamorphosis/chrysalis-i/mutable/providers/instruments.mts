@@ -164,11 +164,13 @@ export function createRelationshipCitationDefinition(reader: Supplied<KnowledgeR
 }
 /** Cardex's own reader and writer support record administration without a Document.
  * Only an explicit inspection resolves the current optional source. */
-export function createCardexDefinition(knowledge: Supplied<ClaimAuthoringCapabilities>): ApplicationDefinition {
+export function createCardexDefinition(knowledge: Supplied<ClaimAuthoringCapabilities>,
+  presentStandoff?: Parameters<typeof mountCardex>[1]['presentStandoff']): ApplicationDefinition {
   // Application definition owns unconfirmed operations across forced remounts
   // during this Desktop session. Each key is the writer's durable Cabinet ID.
   const recovery = new Map();
   const claimRecovery = new Map();
+  const standoffRecovery = new Map();
   return {
     key: 'mutable/cardex@1',
     title: 'Cardex',
@@ -178,7 +180,8 @@ export function createCardexDefinition(knowledge: Supplied<ClaimAuthoringCapabil
     start(context) {
       const port = acquireInstrumentRole(knowledge, context);
       const catalogue = mountCardex(instrumentPanel(context), {
-        ...port,
+        ...port, presentStandoff, standoffRecovery,
+        editionStandoff: () => editionPorts.standoff.read(context),
         captureClaimPassage: port.claimWriter ? (lifetime: AbortSignal) => {
           const source = editionPorts.passages.read(context);
           const passage = source?.capture(lifetime);

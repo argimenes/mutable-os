@@ -112,7 +112,7 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
       } catch (error) { return { status: 'unavailable', message: error.message }; }
     }
     if (op === 'knowledge-acquire') {
-      if (!['writer', 'reader', 'reconciler', 'claim-writer'].includes(role)) throw Error('Choose a Knowledge capability role');
+      if (!['writer', 'reader', 'reconciler', 'claim-writer', 'standoff-writer'].includes(role)) throw Error('Choose a Knowledge capability role');
       const { openCabinetKnowledge } = await import('../host/cabinet-knowledge.mjs');
       eligible();
       if (!root.knowledge) {
@@ -133,6 +133,45 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
     if (op === 'knowledge-inspect') {
       if (cabinet !== undefined && cabinet !== root.knowledge.cabinet) return { status: 'unavailable' };
       return root.knowledge.inspect(kind, recordId, source);
+    }
+    if (op === 'knowledge-standoff-read' || op === 'knowledge-standoff-write' || op === 'knowledge-standoff-refresh') {
+      if (cabinet !== root.knowledge.cabinet) throw Error('Choose the active Cabinet');
+      if (op === 'knowledge-standoff-read') return root.knowledge.readStandoff(query);
+      if (root.knowledgeTickets.get(ticket) !== 'standoff-writer') throw Error('Standoff writer capability required');
+      const { observeCardexSavedMark } = await import('../host/cardex-standoff.mjs');
+      const inputs = { folder: root.folder, activation: id, cabinet };
+      if (op === 'knowledge-standoff-refresh') {
+        const mark = root.knowledge.readStandoff({ kind: 'record', id: request.markId });
+        if (!mark) throw Error('Enrolled Standoff source unavailable');
+        let observation;
+        try {
+          observation = await observeCardexSavedMark({ ...inputs, binding: request.binding,
+            known: mark.source, property: mark.source.property });
+        } catch (error) {
+          eligible();
+          return { status: 'unavailable', message: error.message };
+        }
+        root.knowledge.refreshStandoff(mark.id, observation, eligible);
+        return { status: observation.status };
+      }
+      if (!change || Object.hasOwn(change, 'actorGuid')) throw Error('Supply an attributed Standoff command');
+      const participation = identity?.captureWrite(request.participation, request.origin);
+      const staged = {};
+      if (change.kind === 'enrol') {
+        if (!change.binding) throw Error('Select the acknowledged saved source');
+        try {
+          staged.observation = await observeCardexSavedMark({ ...inputs, binding: change.binding, property: change.property });
+        } catch (error) { staged.error = error; }
+      }
+      try {
+        const result = root.knowledge.commitStandoff(change, eligible, participation, staged);
+        recoverKnowledgeAudit(root.knowledge);
+        return result;
+      } catch (error) {
+        if (/^SQLITE_(IOERR|FULL|CORRUPT|CANTOPEN)/.test(error.code ?? ''))
+          throw Object.assign(Error('Standoff commitment could not be confirmed'), { code: 'uncertain', cause: error });
+        throw error;
+      }
     }
     if (op === 'knowledge-references') {
       if (!Array.isArray(ids) || ids.length > 100) throw Error('Invalid Knowledge reference batch');

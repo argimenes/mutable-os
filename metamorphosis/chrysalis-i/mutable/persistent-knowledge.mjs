@@ -65,7 +65,8 @@ export function createCabinetKnowledgeAccess(
       check();
       signal?.throwIfAborted();
       /* <site id="knowledge.dispatch-pinned-mutation" contributes="assertion:VerticalArchitecturalRealisationTrace"/> */
-      const writes = ['knowledge-write', 'knowledge-confirm-reference', 'knowledge-commit-claim'].includes(op);
+      const writes = ['knowledge-write', 'knowledge-confirm-reference', 'knowledge-commit-claim',
+        'knowledge-standoff-write', 'knowledge-standoff-refresh'].includes(op);
       const readScope = signal ? AbortSignal.any([owner, signal]) : owner;
       const result = await transport.call(op, { root: activation.root, ticket, ...request }, writes ? undefined : readScope);
       // A committed operation can acknowledge after acquisition retirement.
@@ -96,6 +97,10 @@ export function createCabinetKnowledgeAccess(
     const reader = {
       families,
       async referenceCabinet(signal) { return (await acquireTicket(signal)).cabinet; },
+      standoff(query, signal) {
+        return acquireTicket(signal).then(({ cabinet }) =>
+          invoke('knowledge-standoff-read', { cabinet, query }, signal));
+      },
       historicalReferences(binding, lexical, signal) {
         return invoke('knowledge-historical-references', { binding, lexical }, signal);
       },
@@ -189,6 +194,19 @@ export function createCabinetKnowledgeAccess(
         return invoke('knowledge-commit-claim', {
           change, origin: origin ?? readParticipation(), participation: readParticipation(),
         });
+      },
+    };
+    if (role === 'standoff-writer') return {
+      lifetime: owner,
+      captureOrigin: readParticipation,
+      async write(change, origin) {
+        const participation = readParticipation();
+        const { cabinet } = await acquireTicket();
+        return invoke('knowledge-standoff-write', { cabinet, change, participation, origin: origin ?? participation });
+      },
+      async refresh(markId, binding) {
+        const { cabinet } = await acquireTicket();
+        return invoke('knowledge-standoff-refresh', { cabinet, markId, binding });
       },
     };
     if (role === 'reconciler') return {

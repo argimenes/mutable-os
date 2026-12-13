@@ -15,6 +15,7 @@ import { lockCabinetIdentity, lockVaultEstablishment, inspectVaultScope } from '
 import { compileEntityQuery } from '../../../src/knowledge-sqlite/cardex-query.mjs';
 import { cabinetKnowledgeTarget, isCabinetKnowledgeTarget, historicalRelationshipSource } from '@metamorphosis/chrysalis-i1/knowledge/identity';
 import { discoverSemanticRecords, inquireCabinetClaims, inspectSemanticRecord } from './cabinet-semantic-read.mjs';
+import { qualifyStandoffRead } from './cardex-standoff.mjs';
 import { guid, historicalGuid } from '../../../src/knowledge-sqlite/canonical-ledger.mjs';
 
 function authorityError(code, message, cause) {
@@ -218,6 +219,59 @@ export function openCabinetKnowledge(root) {
           id: record.guid, target: cabinetKnowledgeTarget(cabinet, 'claims', record.guid),
           expression: record.expression, revision: record.revision,
         } };
+      },
+      /** Admit exact reads and indexed inverse queries in this Cabinet. */
+      readStandoff(request) {
+        verifyCurrentStore();
+        return foundation.readStandoff(qualifyStandoffRead(request, cabinet, isCabinetKnowledgeTarget));
+      },
+      /** Reuse the canonical ledger and declared participation. A retry checks
+       * the original request and does not require the earlier file to survive. */
+      commitStandoff(change, eligible, participation, staged) {
+        verifyCurrentStore();
+        const { kind, operationId } = change;
+        const prior = foundation.operationOutcome(operationId);
+        if (prior.status === 'unavailable') throw authorityError('uncertain', prior.diagnostics.join(' · '));
+        const retry = prior.status === 'committed';
+        const actor = retry ? undefined : participation?.actor;
+        if (!retry && !actor) throw Error('Select a Profile with a declared Actor before committing.');
+        const request = { kind, operationId, actorGuid: retry ? prior.actorGuid : actor.id };
+        if (kind === 'enrol') {
+          const { document, token } = change.binding ?? {};
+          Object.assign(request, { document, property: change.property, savedGeneration: token });
+        } else if (kind === 'associate' || kind === 'withdraw') {
+          const { markId, associationId, expected } = change;
+          Object.assign(request, { markId, associationId, expected });
+          if (kind === 'associate') {
+            if (!isCabinetKnowledgeTarget(change.target, change.target?.family) || change.target.cabinet !== cabinet)
+              throw Error('Choose an exact enrichment target in this Cabinet');
+            const { family, id } = change.target;
+            Object.assign(request, { target: { family, id }, role: change.role });
+          }
+        } else throw Error('Unknown Standoff write');
+        function check() {
+          eligible();
+          verifyCurrentStore();
+          participation?.check();
+          if (retry) return;
+          participation.checkOrigin();
+          if (kind === 'enrol') {
+            if (staged?.error) throw staged.error;
+            if (staged?.observation?.status !== 'verified-saved')
+              throw Error('The exact saved source mark is unavailable');
+            staged.observation.verify();
+          }
+        }
+        return foundation.commitStandoff(request, { check, actor, observation: staged?.observation });
+      },
+      /** Publish only the explicit saved observation after Cabinet and file
+       * admission. This refresh does not alter independently owned Graph data. */
+      refreshStandoff(id, observation, eligible) {
+        return foundation.refreshStandoff(id, observation, () => {
+          eligible();
+          verifyCurrentStore();
+          observation.verify();
+        });
       },
       /** Admit the opted-in plain fields through canonicalEntities. The ledger
        * checks activation in the transaction and commits the receipt with the

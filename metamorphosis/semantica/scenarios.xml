@@ -1138,4 +1138,44 @@
     <when>Run the actual close journey against the accepted comparison and current candidate; distinguish Save acknowledgement, close intent, guard/receipt state, disposal, outstanding work and any deadline or harness failure. If a scoped cause is established, fix and replay the exact adverse case.</when>
     <ensures>Evidence distinguishes a successful actual close from successful Save or a browser reload. Failed and successful runs, exact revisions and limitations remain visible. Any demonstrated correction preserves native persistence, independent source/receiver lifetimes and close authority. If a cause remains unestablished, record that unresolved observation, rather than asserting a pass or hiding it by weakening a deadline. This scenario qualifies the diagnostic procedure and any separately demonstrated repair, not a universal close-time guarantee.</ensures>
   </scenario>
+  <scenario id="CardexStandoff.ExactEnrolment" exercises="assertion:CardexStandoffDualIdentity assertion:RealignmentInstrumentScopedDelivery" boundary="identity" origin="revisions/cardex-standoff-i.xml#CardexStandoff.ExactEnrolment">
+    <given>Two overlapping Entity-reference marks with different persisted IDs, a second presentation of the source and a different Cabinet or Document with an equal local mark ID.</given>
+    <when>Inspect one mark, enrol it explicitly, retry equivalently, edit its extent, Save and reopen, then attempt stale or wrong-source enrolment.</when>
+    <ensures>Only the intended exact source maps to the stable Graph object; inspection creates nothing, the other marks remain distinct, and stale or mismatched identity cannot substitute. Reopen resolves the same object, not a fresh ID.</ensures>
+  </scenario>
+  <scenario id="CardexStandoff.IndependentInterpretations" exercises="assertion:CardexStandoffEnrichmentAuthority assertion:RealignmentIndependentDomainExistence assertion:StatementAndTraitEpistemicHospitality" boundary="authority" origin="revisions/cardex-standoff-i.xml#CardexStandoff.IndependentInterpretations">
+    <given>A saved mark references one historical Entity; two distinct Claims offer interpretations of that mark.</given>
+    <when>Use stock CARDex to attach the two independently identified Claims, add or amend one permitted relationship, cancel a draft and withdraw just one association.</when>
+    <ensures>Only authorised Graph changes persist; both interpretations are distinct and direction is retained. Original mark, Document bytes and revision are unchanged; withdrawing one association does not destroy its Claim or peer.</ensures>
+  </scenario>
+  <scenario id="CardexStandoff.EnrichedRebuild" exercises="assertion:CardexStandoffWitnessMaintenance assertion:RealignmentProjectionEnrichmentConservation" boundary="persistence" origin="revisions/cardex-standoff-i.xml#CardexStandoff.EnrichedRebuild">
+    <given>A real enrolled mark has two independently committed Graph enrichments and a peer enrolled mark without enrichment.</given>
+    <when>Change its authored extent or target, Save, refresh the admitted projection, withdraw the mark, Save and rebuild; reopen CARDex and inspect both Graph associations and exact current navigation.</when>
+    <ensures>Reconstructable membership reflects verified observations; the withdrawn occurrence is not advertised current. The same enriched Graph object, association IDs, content and attribution survive, with no independently authored data silently rewritten. The peer and ordinary Document Save remain intact. This witness may support the corresponding actually exercised part of Realignment.EnrichmentRebuild.</ensures>
+  </scenario>
+  <scenario id="CardexStandoff.UnknownIsNotWithdrawn" exercises="assertion:CardexStandoffWitnessMaintenance assertion:RealignmentIndependentDomainExistence" boundary="coherence" origin="revisions/cardex-standoff-i.xml#CardexStandoff.UnknownIsNotWithdrawn">
+    <given>An enrolled mark with a previously verified saved observation, its own enrichment, and two independent readers.</given>
+    <when>Lose source access, try current navigation, restore a valid exact source, then explicitly verify the mark has been removed.</when>
+    <ensures>Unavailability is uncertainty rather than deletion; no current excerpt or navigation is fabricated. Verified withdrawal is distinguished from unknown. Independent Graph data and eligible peers survive.</ensures>
+  </scenario>
+  <scenario id="CardexStandoff.InverseMeaning" exercises="assertion:CardexStandoffInverseInquiry assertion:RealignmentAssociationCitationIdentity" boundary="identity" origin="revisions/cardex-standoff-i.xml#CardexStandoff.InverseMeaning">
+    <given>One enrolled mark denotes Entity A, another denotes Entity B but has an independent association to A, and a third is unenrolled. A same-name different Entity also exists.</given>
+    <when>From A in CARDex run authored-target and enrichment-target queries separately, paginate and select an exact result.</when>
+    <ensures>Each query returns its appropriate marked identity and scope, without conflating interpretation with the authored referent or including a same-label peer. Coverage is explicitly enrolled-only. Results enable exact graph inspection and authorised witness navigation.</ensures>
+  </scenario>
+  <scenario id="CardexStandoff.CopyAndTransclusion" exercises="assertion:CardexStandoffDualIdentity assertion:RealignmentUnlinkDetachDistinct" boundary="identity" origin="revisions/cardex-standoff-i.xml#CardexStandoff.CopyAndTransclusion">
+    <given>Two presentations of a supported saved source mark and an independent native duplicate with a new authored Property identity.</given>
+    <when>Inspect both presentations, enrol the original, then inspect and explicitly enrol the duplicate.</when>
+    <ensures>Presentations address one logical mark; the independent duplicate maps to a separate Graph identity. Its semantic referent is conserved but the original mark's independently authored enrichment is not automatically inherited or copied.</ensures>
+  </scenario>
+  <scenario id="CardexStandoff.StaleIntentAndWriter" exercises="assertion:CardexStandoffEnrichmentAuthority assertion:CardexStandoffInstrumentBoundary assertion:RealignmentDraftCommandBoundary" boundary="lifetime" origin="revisions/cardex-standoff-i.xml#CardexStandoff.StaleIntentAndWriter">
+    <given>A selected enrolled mark, two CARDex consumers, a pending read or write and exact qualified targets under one Cabinet activation.</given>
+    <when>Supersede selection, retire the receiving scope or switch Cabinet during delivery, attempt an obsolete revision and recover an already committed receipt under the existing contract.</when>
+    <ensures>Retired or stale actions cannot publish current results or commit new mutations. Established outcomes are not duplicated; unrelated peers remain eligible. A fresh activation requires fresh acquisition.</ensures>
+  </scenario>
+  <scenario id="CardexStandoff.RealisedInstrumentEconomy" exercises="assertion:CardexStandoffInstrumentBoundary assertion:RealignmentBoundedWorkPreservation assertion:RealignmentSemantexAuthorityFidelity" boundary="coherence" origin="revisions/cardex-standoff-i.xml#CardexStandoff.RealisedInstrumentEconomy">
+    <given>Stock CARDex and a separately registered generated view, both exercising actual Graph/Document authority; a fixed matching result set with increasing unrelated data and Documents.</given>
+    <when>Inspect, explicitly query, commit one enrichment, retire a view and type unrelated text in Flint; compile twice and refuse an invalid typed binding.</when>
+    <ensures>Equivalent scoped native operations are observed, no second writer or duplicate read orchestration, deterministic generation and isolated stock bundle. Unrelated typing performs no new Graph reads or rebuilds; measure page and unrelated work separately. Record uncovered clauses rather than claiming universal parity.</ensures>
+  </scenario>
 </scenarios>

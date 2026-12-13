@@ -37,6 +37,11 @@
   "roles": [],
   "dependencies": [],
   "candidateScenarios": [
+    "CardexStandoff.ExactEnrolment",
+    "CardexStandoff.IndependentInterpretations",
+    "CardexStandoff.InverseMeaning",
+    "CardexStandoff.RealisedInstrumentEconomy",
+    "CardexStandoff.UnknownIsNotWithdrawn",
     "Realignment.AnnotationOriginNotOwnership",
     "Realignment.AssociationWitnessNavigation",
     "Realignment.DistinctAssociationSameEndpoints",

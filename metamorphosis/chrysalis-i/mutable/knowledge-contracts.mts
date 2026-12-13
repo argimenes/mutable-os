@@ -92,6 +92,9 @@ export interface HistoricalReferenceView {
   }[];
 }
 export interface KnowledgeReader {
+  /** Explicit enrolled mark inspection or bounded inverse discovery. */
+  standoff?(query: import('./standoff-contracts.mts').StandoffRead, signal?: AbortSignal):
+    Promise<import('./standoff-contracts.mts').EnrolledStandoff | import('./standoff-contracts.mts').StandoffPage | null>;
   /** Optional explicit Claim query. All predicates use exact Cabinet Entity targets. */
   inquireClaims?(query: ClaimInquiry, signal?: AbortSignal): Promise<ClaimInquiryPage>;
   /** Retirement of the pinned acquisition, if the provider has a continuous scope. */
@@ -249,6 +252,8 @@ export interface ClaimAuthoringCapabilities {
   /** Query role. */ reader: KnowledgeReader;
   /** Optional revision-checked Entity writer. */ entityWriter?: EntityWriter;
   /** Optional independently acquired Claim writer. */ claimWriter?: ClaimWriter;
+  /** Optional dedicated authority for explicit Standoff Graph operations. */
+  standoffWriter?: import('./standoff-contracts.mts').StandoffWriter;
   /** Optional session record editor with deletion and restoration. */ write?: KnowledgeService['write'];
 }
 /** Cabinet service keeps the previously published write entry point alongside capability discovery. */

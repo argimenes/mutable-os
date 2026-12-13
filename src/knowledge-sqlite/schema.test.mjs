@@ -162,3 +162,20 @@ test('audit constraints and rollback are isolated from current state', t => {
   assert.equal(audit.prepare('SELECT count(*) n FROM AuditEvent').get().n,1);
   assert.ok(verifyDatabase(audit,'audit').ok); assert.ok(verifyDatabase(db,'mutable').ok);
 });
+
+test('Standoff migration preserves every released checksum and independent Graph rows after derived clear', t => {
+  const db = new Database(':memory:');
+  t.after(() => db.close());
+  const before = migrate(db, 'mutable', { fresh: true, steps: migrations.mutable.slice(0, 14) });
+  db.exec("INSERT INTO Entity(guid,name,nameKey) VALUES('existing','Prior record','prior record')");
+  const prior = db.prepare('SELECT * FROM Entity WHERE guid=?').get('existing');
+  const after = migrate(db, 'mutable');
+  for (let version = 1; version <= 14; version++)
+    assert.equal(after['migration:' + version], before['migration:' + version]);
+  assert.equal(after.vaultGuid, before.vaultGuid);
+  assert.deepEqual(db.prepare('SELECT * FROM Entity WHERE guid=?').get('existing'), prior);
+  clearDerived(db);
+  assert.deepEqual(db.prepare('SELECT * FROM Entity WHERE guid=?').get('existing'), prior);
+  assert.equal(db.prepare('SELECT count(*) AS n FROM CardexStandoffMark').get().n, 0);
+  assert.ok(verifyDatabase(db, 'mutable').ok);
+});

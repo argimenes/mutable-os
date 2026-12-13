@@ -6,6 +6,8 @@
 import { isCabinetKnowledgeTarget } from '@metamorphosis/chrysalis-i1/knowledge/identity';
 import { action, el, input, latestQuery, mountKnowledgeAvailability, observeKnowledgeCommits } from './ui.mjs';
 import { mountClaimDraft, mountClaimInquiry } from './claim-instrument.mjs';
+import { createStandoffExplorer } from './standoff-explorer.mjs';
+import { mountStandoffPanel } from './standoff-panel.mjs';
 
 const legacyFamilies = ['entities', 'relationships', 'claims'];
 
@@ -50,9 +52,40 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
   claimInquiry.setAttribute('aria-label', 'Qualified Claim inquiry');
   let inquiry;
   let claimDraft;
+  let standoffPanel;
+  let standoffScope;
+  /** Open a scoped consumer without starting any work in the background. */
+  function exploreStandoff(start) {
+    if (!service.editionStandoff || !reader.standoff || !mayNavigate()) return;
+    closeStandoff();
+    claimDraft?.close();
+    claimDraft = undefined;
+    kind = 'standoff';
+    form = undefined;
+    detail.replaceChildren();
+    notice.textContent = '';
+    tools.hidden = claimInquiry.hidden = rows.hidden = pager.hidden = true;
+    standoffScope = new AbortController();
+    const lifetime = AbortSignal.any([signal, standoffScope.signal]);
+    const controller = createStandoffExplorer({ reader, writer: service.standoffWriter,
+      edition: service.editionStandoff, lifetime, recovery: service.standoffRecovery ?? new Map(),
+      openKnowledge(target) {
+        selectFamily(target.family);
+        if (kind === target.family) return inspectRecord(target.family, target);
+      },
+    });
+    standoffPanel = controller;
+    const dispose = (service.presentStandoff ?? mountStandoffPanel)(detail, controller, lifetime);
+    lifetime.addEventListener('abort', dispose, { once: true });
+    if (start) controller.selectInverseTarget(start);
+  }
+  function closeStandoff() {
+    standoffScope?.abort();
+    standoffScope = standoffPanel = undefined;
+  }
 
   function mayNavigate() {
-    if (!busy && !attempt && (!claimDraft || claimDraft.canLeave())) return true;
+    if (!busy && !attempt && (!claimDraft || claimDraft.canLeave()) && (!standoffPanel || standoffPanel.canLeave())) return true;
     notice.textContent = busy ? 'Wait for the submitted operation' : 'Retry or abandon the unconfirmed operation first';
     return false;
   }
@@ -160,6 +193,9 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
       else renderInspection(family, result);
       if (claimWriter && family === 'claims' && status === 'resolved' && result.complete !== false)
         detail.append(action('Edit Claim', () => beginClaimDraft(result)));
+      if (service.editionStandoff && reader.standoff && status === 'resolved' && record.target &&
+          (family === 'claims' || family === 'entities'))
+        detail.append(action('Explore enrolled annotations', () => exploreStandoff({ target: record.target, label: record.name })));
       if (inquiry && family === 'entities' && record.target) {
         detail.append(action('Use as Claim participant', () => {
           selectFamily('claims');
@@ -314,6 +350,8 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
 
   function selectFamily(family) {
     if (!mayNavigate()) return;
+    closeStandoff();
+    tools.hidden = claimInquiry.hidden = rows.hidden = pager.hidden = false;
     claimDraft?.close();
     claimDraft = undefined;
     kind = family;
@@ -327,6 +365,7 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
   }
   for (const family of [...families, 'document'])
     tabs.append(action(family[0].toUpperCase() + family.slice(1), () => selectFamily(family)));
+  if (service.editionStandoff && reader.standoff) tabs.append(action('Standoff', () => exploreStandoff()));
   const create = action('New record', () => { if (mayNavigate()) renderForm(); });
   function beginClaimDraft(inspection, fromPassage = false) {
     if (kind !== 'claims' || !claimWriter || !mayNavigate()) return;

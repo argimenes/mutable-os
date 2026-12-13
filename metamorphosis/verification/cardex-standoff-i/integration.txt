@@ -1,0 +1,55 @@
+# Integrated Semantic Realignment I
+
+Exact executable 48e19840de43982fbd3f3491e6271afdd5c553b2, tagged semantic-realignment-i.
+Parents 8f8a37bb56a5cc6ce5ef0c1eabdb95bfdd831d08 and 62a4f2a572d65464a4e0c5a1da1c6acb9d1a001f.
+Integrated tree equals the reviewed second parent. The merge body records AcceptRealignment.
+Node 22.12.0 and Chrome 158.0.8127.108 on macOS arm64.
+
+Chrysalis
+
+1..421
+# tests 421
+# suites 0
+# pass 421
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 47922.212708
+
+SQLite
+
+1..147
+# tests 147
+# suites 0
+# pass 147
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 25537.082875
+
+Focused native authority
+
+1..34
+# tests 34
+# suites 0
+# pass 34
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3094.782667
+
+Stock build, strict types, stock Chrome, independent consumer and Close/Save/readback exited zero.
+
+Semantica
+
+Generated registers agree with their sources
+Generated registers agree with their sources
+141 concepts, 139 assertions, 216 anchors, 158 scenarios, 244 canonical edges, 180 evidence records; 2310 references checked.
+PASS: XML inventory, typed references, canonical edge uniqueness, site locators and source fingerprints.
+This check does not validate architectural behaviour, complete coverage or evidence truth.
+
+Glossary
+Qualification (../../ontology/glossary.md#term-qualification) — evidence at the named executable.

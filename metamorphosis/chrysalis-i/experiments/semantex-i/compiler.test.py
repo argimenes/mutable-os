@@ -79,6 +79,16 @@ class SemantexStaticBindings(unittest.TestCase):
                 with self.assertRaisesRegex(CompileError, rf'{name}:[0-9]+:[0-9]+:'):
                     compile_instrument(name, source.replace(valid, invalid, 1))
 
+    def test_standoff_selection_cannot_bind_to_the_write_callback(self):
+        name = 'StandoffExplorer.stx'
+        source = (HERE / name).read_text()
+        self.assertEqual(compile_instrument(name, source), compile_instrument(name, source))
+        adverse = source.replace('stx:bind-onSelect="controller.inspectMark"',
+                                 'stx:bind-onSelect="controller.commit"', 1)
+        self.assertNotEqual(source, adverse)
+        with self.assertRaisesRegex(CompileError, r'StandoffExplorer\.stx:[0-9]+:[0-9]+: .*Binding type'):
+            compile_instrument(name, adverse)
+
 
 if __name__ == '__main__':
     unittest.main()
