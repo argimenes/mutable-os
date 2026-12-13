@@ -2,8 +2,13 @@
 
 Start with the feature below, then find its stable observation ID in the linked Semantica asset. In the [source-location overlay](evidence.xml), each evidence ID has a full revision or content digest, an owning symbol, span or saved-file locator, and a link back to the observation. The source versions, limitations and recovery recommendation are in the [reciprocal Semanticate review](review.smp).
 
+The revised first-tranche recommendation is the tabbed *Masque of the Red Death* with the separate linear Masque as a control. The assessment `SEI-RevisedFirstRecoveryTranche` supersedes the Leonardo recommendation. Vincent Price and Medieval remain follow-on exemplars. [Reciprocal review](review.smp)
+
 | Feature | Observation | Historical overlay IDs | Chrysalis overlay IDs |
 | --- | --- | --- | --- |
+| General-purpose Masque reading and commentary | [Repertoire](repertoire.xml) · `SEI.PoeGeneralInk` | `SEI.PoeTabbed`, `SEI.PoeLinear`, `SEI.PoeTextPresentation` | `SEI.Media`, `SEI.Topology`, `SEI.Standoff` |
+| Vincent Price composite Page | [Repertoire](repertoire.xml) · `SEI.VincentComposedReading` | `SEI.VincentPrice`, `SEI.VincentInteractions` | `SEI.Topology`, `SEI.Standoff` |
+| Medieval positioned image composition | [Repertoire](repertoire.xml) · `SEI.MedievalImageOverlay` | `SEI.Medieval`, `SEI.PoeTextPresentation` | `SEI.Media`, `SEI.Topology` |
 | Rich Document admission and persistence | [Repertoire](repertoire.xml) · `SEI.RichDocumentAdmission` | `SEI.Keats`, `SEI.Consciousness`, `SEI.Leonardo`, `SEI.LeonardoLinear`, `SEI.Folio`, `SEI.Save` | `SEI.Media`, `SEI.Topology` |
 | Marginalia | [Repertoire](repertoire.xml) · `SEI.Marginalia` | `SEI.Compound`, `SEI.Gloss`, `SEI.Liminal`, `SEI.Sticky` | `SEI.Topology` |
 | Inline tabs and Pages | [Repertoire](repertoire.xml) · `SEI.InlineTabsAndPages` | `SEI.HandComposition`, `SEI.HandSavedComposition`, `SEI.Keats`, `SEI.Compound` | `SEI.Flint`, `SEI.Topology` |

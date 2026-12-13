@@ -35,6 +35,56 @@
     <addresses ref="assertion:SEI.GridAndTable" />
   </record>
 
+  <record id="SEI.PoeTabbed" kind="source-observation" revision="sha256:2b8f2d68e44165080060c27f8f1e6c5b886d2f450c3710dc2b6c6c6188d508bd" producer="CodexAgent" locator="vaults/imported/documents/edgar-allan-poe/masque-of-the-red-death-[1c48f303].ink#document.blocks[22] root, [21] tab row, [6] and [23] tabs, [25] and [47] Pages, [41] Grid, [46] row, [32] and [37] cells, [20] image, [5] heading and indent, [7] Initialis, [13] saved highlights">
+    <observed>Mutable Document v1 root 5de5c3e7-983d-4467-829e-46cbdbe52b53 retains the earlier reading's root and compound Block identities. Its document-tab-row-block owns Default with active=false and Wikipedia with active=true. Their Pages own 32 Text children and six Text children plus one Grid respectively. The Grid cells are each 48% wide. One owns Text, and the other owns Text followed by a URL-image. The root saves a focus block/caret bookmark. The 40 Text Blocks carry 138 codex/entity-reference, nine style/character-surface, three autocomplete/highlight, two text/colour and one style/italics records. The Initialis marks carry a renderer and asset version and 48 by 48 pixel presentation settings. Block Properties cover six instances of the trailing-space block/alignment/left tag, block/alignment, block/font/size and block/font/size/h2, block/indent and block/alignment/center. At Text Block 09e0fe09-a956-407d-a25c-70f99294ae79 the h2 and indent value -3 coexist with red foreground over inclusive Cells 0–7.</observed>
+    <limitations>The bytes prove authored membership and saved values. Exact glyph rendering, asset availability and present resolvability of Entity targets were not exercised. The earlier hand-coded save is pinned at SEI.HandSavedComposition.</limitations>
+    <addresses ref="assertion:SEI.RichDocumentAdmission" />
+    <addresses ref="assertion:SEI.InlineTabsAndPages" />
+    <addresses ref="assertion:SEI.GridAndTable" />
+    <addresses ref="assertion:SEI.PoeGeneralInk" />
+  </record>
+
+  <record id="SEI.PoeLinear" kind="source-observation" revision="sha256:fd53ec2dccd36089a7c05705bd3d8446f1953a9959160cd555fbc54849f54879" producer="CodexAgent" locator="vaults/imported/documents/misc/poe_masque-of-the-red-death.ink#document.blocks[1] main list and [6] Text with autocomplete/highlight">
+    <observed>Mutable Document v1 root 1c48f303-09a5-433e-a4f9-f329ac3fb0ac owns 32 Text Blocks and saves a focus bookmark. Its marks are 117 codex/entity-reference, three autocomplete/highlight and one style/italics. It has block/font/size/h2 and block/alignment/center. Text Block 340c1351-c422-4b15-a8d4-3de71d614fb2 carries the same three highlight ranges as the richer save's Text Block 2a3c5217-b299-4bd2-8fb7-0a6b8e97c9aa. The files share 16 of the linear save's 18 distinct Text payloads and have no Text Block IDs in common.</observed>
+    <limitations>Independent linear control for source values and order. No identity mapping, plain-text flattening equivalence or proof of admission by stock Chrysalis.</limitations>
+    <addresses ref="assertion:SEI.RichDocumentAdmission" />
+    <addresses ref="assertion:SEI.PoeGeneralInk" />
+  </record>
+
+  <record id="SEI.VincentPrice" kind="source-observation" revision="sha256:ff9f3b54465a346d46583ead2e482970dd974f9ac7d51612429bd77da02177f9" producer="CodexAgent" locator="vaults/imported/documents/misc/Vincent Price/vincent-price.mutable.json#document.blocks[29] root, [51] tab row, [16] tab, [17] Page, [19] Surface, [5] front, [0] back, [33] player, [38] Resource Information, [24] Table, [9] row, [21]/[30]/[49] cells, [28]/[34]/[50] Text, [42] retained fragment">
+    <observed>Mutable Document v1 root 8c53c863-ab68-4c64-954b-d5653885c27d owns Page 60a29db7-e95c-4323-acc8-e153d9711b5a through a tab row and one tab. Its 30 Text Blocks appear among six Containers, four Lists, one Table with three cells, and a reversible Surface. The front owns a versioned YouTube player and the back owns a Container with a Resource Information Block whose codex/block-reference Block Property targets that player. Text Block Properties additionally contain two block/font/size/h3 entries. Saved marks total 19 codex/entity-reference, four text/colour, two text/background-colour, two reference/url, four liminal/note-anchor and one text/ghost. Two list descendants retain checked=false and checked=true respectively.</observed>
+    <observed>The Page has owned liminal:north, liminal:south, liminal:west and liminal:east relations to distinct Containers. Source Block 8bb33c3e-ae86-4673-ba25-c14a2e14d1e8 has an east/Right note at Cell 16. Block f05fa895-964c-4437-8d2d-99055373a27e has north/Head at 141, south/Foot at 300 and west/Left at 713. The anchors are zero-width and target separate note paragraphs. Its zero-width point at Cell 337 targets the Text fragment cca46eb4-3110-4d05-8ec9-edf6541946e0 in the Document's owned mutable:ghosts container. The fragment retains source and retirement metadata.</observed>
+    <limitations>The saved relations establish actual use of all four note edges and coexisting authored features. There is no fresh evidence of playback, restoration or legacy-to-Chrysalis conversion.</limitations>
+    <addresses ref="assertion:SEI.RichDocumentAdmission" />
+    <addresses ref="assertion:SEI.InlineTabsAndPages" />
+    <addresses ref="assertion:SEI.GridAndTable" />
+    <addresses ref="assertion:SEI.ReversibleSurface" />
+    <addresses ref="assertion:SEI.FourNoteEdges" />
+    <addresses ref="assertion:SEI.VincentComposedReading" />
+  </record>
+
+  <record id="SEI.Medieval" kind="source-observation" revision="sha256:3b75f9536625247767155685a827cec7e178e779b580b970bf270b6b4548f425" producer="CodexAgent" locator="vaults/imported/documents/uploads/medieval.ink#document.blocks[7] root, [1] background image, [11] positioned Container, [3] heading, [5] second Image">
+    <observed>Mutable Document v1 root ba8bd5ee-8f98-4c54-bd46-d88f36863042 owns Image 0e297ffb-98c3-488f-8fdc-5a87c09eb12b sized 914 by 1252. It owns Container fc9155c1-c902-40cc-a0bc-25fe086e2f4f with authored absolute x=190, y=210 and size 560 by 800. The Container owns eight Text Blocks and an Image. Text has block/alignment and block/font/size values including h4. The save has a root focus bookmark and no Standoff marks.</observed>
+    <limitations>The named saved layout is evidence of image containment and positioning. Exact image availability and editing history remain unknown.</limitations>
+    <addresses ref="assertion:SEI.RichDocumentAdmission" />
+    <addresses ref="assertion:SEI.MedievalImageOverlay" />
+  </record>
+
+  <record id="SEI.PoeTextPresentation" kind="source-observation" revision="3a6e3a7f3cb9d3f13da5476737db5930755f35ba" producer="CodexAgent" locator="src/rendering/core-block-views.tsx#PageView,TabRowView,TabPanelView; src/rendering/appearance.ts#blockAppearance; src/rendering/standoff-styles.ts#standoffStyleSchemas; src/rendering/static-character-surface.ts#characterSurfaceDefinition; src/features/initialis/controller.ts#InitialisController; src/features/autocomplete/source-highlight.ts">
+    <observed>V1 resolves the visible Page through the Document-local tab, interprets whole-Block typography and CSS position values, and dispatches persisted Initialis metadata into the character-surface renderer when supported. Occurrence-local Scry decoration has a separate source highlight path.</observed>
+    <limitations>Source distinguishes the mechanisms. The two files' saved historical autocomplete/highlight records remain values with unresolved intent. The existence of today's transient V1 Scry decorator cannot determine why those records were saved.</limitations>
+    <addresses ref="assertion:SEI.InlineTabsAndPages" />
+    <addresses ref="assertion:SEI.PoeGeneralInk" />
+    <addresses ref="assertion:SEI.MedievalImageOverlay" />
+  </record>
+
+  <record id="SEI.VincentInteractions" kind="source-observation" revision="3a6e3a7f3cb9d3f13da5476737db5930755f35ba" producer="CodexAgent" locator="src/rendering/reversible-surface.tsx#ReversibleSurfaceView,ResourceInformationView; src/rendering/video-block-view.tsx#VideoBlockView; src/runtime/tasks.ts#taskState,toggleTask; src/runtime/tables.ts#TableOperations; src/features/liminal/commands.ts#writeAnchors,associateNote; src/features/ghosts/commands.ts#unwrite,restore; src/features/ghosts/model.ts#ghostSlot">
+    <observed>The retained V1 owner paths implement face selection, referenced video information, list task state, separately owned edge-note source associations and retained-fragment restoration.</observed>
+    <limitations>Implementation and saved composition were inspected independently. These sources do not establish a previously exercised end-to-end sequence for this saved Document.</limitations>
+    <addresses ref="assertion:SEI.FourNoteEdges" />
+    <addresses ref="assertion:SEI.VincentComposedReading" />
+  </record>
+
   <record id="SEI.Folio" kind="source-observation" revision="sha256:df13fb7b0ec4a93e309d8b433484d32d4aa583e931b09a94db392462c22835dd" producer="CodexAgent" locator="vaults/imported/documents/Stand-off-Annotation-English.ink#document.blocks[72] Spread; [1] verso Leaf; [3] Publication; [39] Image; [71] original PDF">
     <observed>Spread owns two Leaves. Original Leaf has placement=verso and collapsedByDefault=true. Publication metadata records pages and pagination. Image and original carry asset references with assetId/cavernId/kind. One original annotation is codex/entity-reference with inclusive start=0/end=19 in blocks[4].</observed>
     <limitations>Inspection does not identify which elements were edited manually after import or verify asset resolution.</limitations>
@@ -147,7 +197,7 @@
     <addresses ref="assertion:SEI.Spotlights" />
   </record>
 
-  <record id="SEI.Media" kind="source-observation" revision="3a6e3a7f3cb9d3f13da5476737db5930755f35ba" producer="CodexAgent" locator="metamorphosis/chrysalis-i/media/convert.mjs#mapPortableDocument,convertLegacyAnchor,interpretDocument; metamorphosis/chrysalis-i/media/legacy-providers.mjs#installLegacyMediaProviders,installLegacyMediaViews; metamorphosis/chrysalis-i/mutable/app.mjs#startBundledDesktop">
+  <record id="SEI.Media" kind="source-observation" revision="3a6e3a7f3cb9d3f13da5476737db5930755f35ba" producer="CodexAgent" locator="metamorphosis/chrysalis-i/media/convert.mjs#mapPortableDocument,convertLegacyAnchor,interpretDocument; metamorphosis/chrysalis-i/media/legacy-providers.mjs#installLegacyMediaProviders,installLegacyMediaViews; metamorphosis/chrysalis-i/media/scholarly.mjs#mapScholarlyBlockProperties; metamorphosis/chrysalis-i/mutable/app.mjs#startBundledDesktop">
     <observed>The portable mapping requires owned flat Text or URL-image Blocks and constrained root values. Admission refusal protects the source. Current registrations include selected styles, qualified scholarly marks and specialised Applications.</observed>
     <limitations>Read dispatch and accepted field sets. Unsupported combinations are source-level findings, with no mounted inspection or attempted conversion of originals.</limitations>
     <addresses ref="assertion:SEI.RichDocumentAdmission" />
@@ -157,9 +207,11 @@
     <addresses ref="assertion:SEI.CarouselGallerySlideshow" />
     <addresses ref="assertion:SEI.PortalAndTransclusion" />
     <addresses ref="assertion:SEI.ScholarlyCompositions" />
+    <addresses ref="assertion:SEI.PoeGeneralInk" />
+    <addresses ref="assertion:SEI.MedievalImageOverlay" />
   </record>
 
-  <record id="SEI.Topology" kind="source-observation" revision="3a6e3a7f3cb9d3f13da5476737db5930755f35ba" producer="CodexAgent" locator="metamorphosis/chrysalis-i/I3.md#capability-report-and-bilateral-obligations; metamorphosis/chrysalis-i/I4.md; metamorphosis/chrysalis-i/extensions/topology.ts; metamorphosis/chrysalis-i/host/topology-lab.mjs; metamorphosis/chrysalis-i/host/interaction-lab.mjs; metamorphosis/chrysalis-i/core/document.ts">
+  <record id="SEI.Topology" kind="source-observation" revision="3a6e3a7f3cb9d3f13da5476737db5930755f35ba" producer="CodexAgent" locator="metamorphosis/chrysalis-i/I3.md#capability-report-and-bilateral-obligations; metamorphosis/chrysalis-i/I4.md; metamorphosis/chrysalis-i/extensions/topology.ts; metamorphosis/chrysalis-i/extensions/topology-html.ts#installTopologyViews; metamorphosis/chrysalis-i/host/topology-lab.mjs; metamorphosis/chrysalis-i/host/interaction-lab.mjs; metamorphosis/chrysalis-i/core/document.ts">
     <observed>Source and existing reports identify isolated ownership, bounded navigation, saved relationship identity, TabRow activation and I4 slash Grid creation.</observed>
     <limitations>Baseline locates present code and historical reports. I3/I4 browser reports pertain to their test journeys and do not qualify legacy Documents or stock Ink recovery.</limitations>
     <addresses ref="assertion:SEI.RichDocumentAdmission" />
@@ -173,6 +225,9 @@
     <addresses ref="assertion:SEI.Concertina" />
     <addresses ref="assertion:SEI.ScholarlyCompositions" />
     <addresses ref="assertion:SEI.ContextMenu" />
+    <addresses ref="assertion:SEI.PoeGeneralInk" />
+    <addresses ref="assertion:SEI.VincentComposedReading" />
+    <addresses ref="assertion:SEI.MedievalImageOverlay" />
   </record>
 
   <record id="SEI.Flint" kind="source-observation" revision="3a6e3a7f3cb9d3f13da5476737db5930755f35ba" producer="CodexAgent" locator="metamorphosis/chrysalis-i/mutable/providers/flint-tabs.mts#createFlintTabs; metamorphosis/chrysalis-i/mutable/providers/flint-block-bindings.mts#createFlintBlockBindings,unlinkFlintBlockBinding; metamorphosis/chrysalis-i/mutable/providers/flint.mts:124-170">
@@ -220,6 +275,8 @@
     <addresses ref="assertion:SEI.Spotlights" />
     <addresses ref="assertion:SEI.ScholarlyCompositions" />
     <addresses ref="assertion:SEI.Scry" />
+    <addresses ref="assertion:SEI.PoeGeneralInk" />
+    <addresses ref="assertion:SEI.VincentComposedReading" />
   </record>
 
   <record id="SEI.ScryV1" kind="source-observation" revision="3a6e3a7f3cb9d3f13da5476737db5930755f35ba" producer="CodexAgent" locator="src/features/autocomplete/model.ts#invocation,parseInput,rank; src/features/autocomplete/session.ts#CompletionSession; src/features/autocomplete/index.tsx:48-88,163-190; src/features/autocomplete/commands.ts#scryCommands; src/features/entity-references/entity-candidates.ts#bindEntityCandidates; src/features/entity-references/ler-view.tsx:130-149,330-356; src/features/entity-references/candidates-view.tsx:13-26; src/application/scry-passage-navigation.test.tsx">

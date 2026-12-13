@@ -125,4 +125,41 @@
   <semanticate:review-request id="SEI-ReviewRequest" inResponseTo="SEMANTIC-EXCAVATION-I-002" authority="Architect">
     <semanticate:status>Both commissions submitted together on docs/semantic-excavation-i for architectural review.</semanticate:status>
   </semanticate:review-request>
+  <semanticate:acknowledgement id="SEI-ExemplarCorrection-Ack" inResponseTo="SEI-ExemplarCorrection">
+    <semanticate:authority>The Human Architect requested general-purpose rich Ink exemplars and authorised read-only source and saved-Document inspection in SEI-ExemplarCorrection.</semanticate:authority>
+  </semanticate:acknowledgement>
+  <semanticate:interpretation id="SEI-ExemplarCorrection-Reading" inResponseTo="SEI-ExemplarCorrection">
+    <semanticate:meaning>Keep the Leonardo findings as historical evidence. Supersede their recommended first tranche and the related Dialectic-editing question. Use actual rich Ink compositions to identify reusable product capabilities and material fidelity choices before another commission.</semanticate:meaning>
+  </semanticate:interpretation>
+  <semanticate:assessment id="SEI-RevisedFirstRecoveryTranche" inResponseTo="SEI-ReconsiderExemplars" disposition="change-needed">
+    <semanticate:obligation>Replace the original exemplar recommendation with the tabbed Masque of the Red Death as the primary Ink specimen and the separately saved linear Masque as its companion control.</semanticate:obligation>
+    <semanticate:basis>The pair covers ordered Text, authored Page tabs, a two-cell Grid, a URL-image, heading size, alignment and indentation, and standard Standoff styling and Entity marks. The linear file isolates the legacy Text and mark representation from nested composition. Both contain only general Ink features and locally available file evidence. This assessment changes the recommendation only. The Basic Recovery lifecycle remains a requirement for any future approved product tranche.</semanticate:basis>
+    <semanticate:bind ref="assertion:SEI.PoeGeneralInk"/>
+    <semanticate:witness ref="evidence:SEI.PoeTabbed" revision="sha256:2b8f2d68e44165080060c27f8f1e6c5b886d2f450c3710dc2b6c6c6188d508bd" locator="evidence.xml#SEI.PoeTabbed"/>
+    <semanticate:witness ref="evidence:SEI.PoeLinear" revision="sha256:fd53ec2dccd36089a7c05705bd3d8446f1953a9959160cd555fbc54849f54879" locator="evidence.xml#SEI.PoeLinear"/>
+  </semanticate:assessment>
+  <semanticate:assessment id="SEI-PoeCapabilityFit" inResponseTo="SEI-AlternativeExemplars" disposition="investigate">
+    <semanticate:obligation>Use the existing Text and Standoff authorities and the laboratory ownership, tab and Grid capabilities when later assessing the complete Masque lifecycle.</semanticate:obligation>
+    <semanticate:basis>I3/I4 demonstrate tab activation, role-local Grid navigation and Grid creation. Stock has typed marks and Entity-reference surfaces, plus some typography adapters. The gaps are compound legacy admission and whole-file fidelity, per-cell sizing, image rendering and basic editing, unmapped typography, and the Initialis and saved autocomplete/highlight representations. These gaps are recovery scope candidates. Runtime correctness and a supported recovery profile await a separate commission.</semanticate:basis>
+    <semanticate:bind ref="assertion:SEI.PoeGeneralInk"/>
+    <semanticate:witness ref="evidence:SEI.Topology" revision="3a6e3a7f3cb9d3f13da5476737db5930755f35ba" locator="evidence.xml#SEI.Topology"/>
+    <semanticate:witness ref="evidence:SEI.Media" revision="3a6e3a7f3cb9d3f13da5476737db5930755f35ba" locator="evidence.xml#SEI.Media"/>
+  </semanticate:assessment>
+  <semanticate:assessment id="SEI-FollowOnInkExemplars" inResponseTo="SEI-AlternativeExemplars" disposition="deferred">
+    <semanticate:obligation>Use Vincent Price for a later narrow recovery slice covering note or media compositions, and Medieval when positioned image content is in scope.</semanticate:obligation>
+    <semanticate:basis>Vincent Price has four genuine note edges and combines a Table, checkbox state, reversible media and a retained fragment. Medieval removes Knowledge dependencies but requires image-as-container and precise absolute positioning. Each exposes meaningful capabilities beyond the coherent first tranche.</semanticate:basis>
+    <semanticate:bind ref="assertion:SEI.VincentComposedReading"/>
+    <semanticate:bind ref="assertion:SEI.MedievalImageOverlay"/>
+    <semanticate:witness ref="evidence:SEI.VincentPrice" revision="sha256:ff9f3b54465a346d46583ead2e482970dd974f9ac7d51612429bd77da02177f9" locator="evidence.xml#SEI.VincentPrice"/>
+    <semanticate:witness ref="evidence:SEI.Medieval" revision="sha256:3b75f9536625247767155685a827cec7e178e779b580b970bf270b6b4548f425" locator="evidence.xml#SEI.Medieval"/>
+  </semanticate:assessment>
+  <semanticate:question id="SEI-PoeFidelityDecision" inResponseTo="SEI-ExemplarCorrection">
+    <semanticate:meaning>Should first-tranche completion require the original Initialis appearance, or may a readable glyph with retained Initialis metadata be the approved fallback? The saved autocomplete/highlight values need a disposition on visibility and preservation. The earlier file-format question remains applicable: may faithful reopening use an explicitly adopted Chrysalis file, or is v1-readable output required? Confirm also whether the stored active tab is an initial default while live views keep independent selections.</semanticate:meaning>
+  </semanticate:question>
+  <semanticate:fulfilment id="SEI-ExemplarCorrection-Delivery" inResponseTo="SEI-ExemplarCorrection" state="delivered">
+    <semanticate:outcome>The existing comparison and overlay now bind two Masque saves, Vincent Price and Medieval. The source-inspection recommendation supersedes SEI-FirstRecoveryTranche. No implementation, conversion or qualification was commissioned.</semanticate:outcome>
+    <semanticate:artifact path="metamorphosis/verification/semantic-excavation-i/README.md"/>
+    <semanticate:artifact path="metamorphosis/verification/semantic-excavation-i/repertoire.xml"/>
+    <semanticate:artifact path="metamorphosis/verification/semantic-excavation-i/evidence.xml"/>
+  </semanticate:fulfilment>
 </semanticate:response>
