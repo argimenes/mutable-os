@@ -19,7 +19,7 @@ import { mountRelationshipCitation } from '../relationship-citation.mjs';
 export { commitCapturedRelationship } from '../relationship-citation.mjs';
 import { createKnowledgeService } from '../knowledge.mjs';
 export { createKnowledgeService };
-import type { KnowledgeReader, KnowledgeService, CardexCapabilities } from '../knowledge-contracts.mts';
+import type { KnowledgeReader, KnowledgeService, ClaimAuthoringCapabilities } from '../knowledge-contracts.mts';
 export type * from '../knowledge-contracts.mts';
 
 /** Mount a right-aligned panel in CSS pixels. Restored placement belongs to the host. */
@@ -165,7 +165,7 @@ export function createRelationshipCitationDefinition(reader: Supplied<KnowledgeR
 }
 /** Cardex's own reader and writer support record administration without a Document.
  * Only an explicit inspection resolves the current optional source. */
-export function createCardexDefinition(knowledge: Supplied<CardexCapabilities>): ApplicationDefinition {
+export function createCardexDefinition(knowledge: Supplied<ClaimAuthoringCapabilities>): ApplicationDefinition {
   // Application definition owns unconfirmed operations across forced remounts
   // during this Desktop session. Each key is the writer's durable Cabinet ID.
   const recovery = new Map();

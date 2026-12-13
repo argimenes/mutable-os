@@ -245,7 +245,7 @@ export interface ClaimWriter {
   }>;
 }
 /** Independent read and mutation capabilities accepted by CARDex. */
-export interface CardexCapabilities {
+export interface ClaimAuthoringCapabilities {
   /** Query role. */ reader: KnowledgeReader;
   /** Optional revision-checked Entity writer. */ entityWriter?: EntityWriter;
   /** Optional independently acquired Claim writer. */ claimWriter?: ClaimWriter;

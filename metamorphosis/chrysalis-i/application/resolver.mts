@@ -65,6 +65,8 @@ interface ResidentSlot {
   /** Live readers of this resident. A final writer's confirmed discard also
    * retires these reads so unsaved content cannot outlive its writer. */
   readers: Set<() => void>;
+  /** Acquisitions awaiting admission as read-only leases. Excludes writer and Save pins. */
+  pendingReaders: number;
   /** A final writer explicitly discarded this resident, including pending reads. */
   discarded?: boolean;
   /** Bind resident and lifecycle together after successful admission. */
@@ -192,7 +194,7 @@ export function createResolver({
           cleanup();
         } finally {
           try {
-            if (!slot.clients && slot.pins > 1) {
+            if (!slot.clients && (slot.readers.size || slot.pendingReaders)) {
               let discard = true;
               try { discard = resident.authority.dirty; } catch { /* Sealed content is not readable. */ }
               if (discard) {
@@ -233,6 +235,7 @@ export function createResolver({
         /** Number of live caller leases, excluding loads and save pins. */
         clients: 0,
         readers: new Set(),
+        pendingReaders: 0,
       };
       slotsByFile.set(key, slot);
       /** Shared load promise joined by concurrent opens of this filename. */
@@ -240,6 +243,7 @@ export function createResolver({
     } else {
       slot.pins++;
     }
+    if (readOnly) slot.pendingReaders++;
     let abort: (() => void) | undefined;
     try {
       const { resident, residency } = await (signal
@@ -278,6 +282,7 @@ export function createResolver({
       releaseResidentPin(slot);
       throw e;
     } finally {
+      if (readOnly) slot.pendingReaders--;
       if (abort) {
         signal?.removeEventListener('abort', abort);
       }
@@ -297,7 +302,7 @@ export function createResolver({
       requireValue(wire, 'Adoption requires a resident source');
       return wire.capture().bytes;
     },
-    open: acquireLease,
+    open: (key: string, options?: OpenOptions) => acquireLease(key, options),
     create: (key: string, options: NonNullable<Parameters<Resolver['create']>[1]> = {}) =>
       acquireLease(key, { ...options, seed: options.seed ?? newDocument(undefined, options.text) }),
   });

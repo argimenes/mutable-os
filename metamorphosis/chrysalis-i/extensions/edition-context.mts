@@ -211,34 +211,36 @@ function passageSource(source: EditionSource): PassageSource {
     return qualified.id === target.id && qualified.namespace === target.namespace && qualified.cabinet === target.cabinet;
   }
   return {
-    /* <site id="realignment.read-exact-relationship-witnesses" contributes="assertion:RealignmentAssociationCitationIdentity assertion:RealignmentRelationshipMarkAuthorship"/> */
-    relationshipWitnesses(association) {
-      source.signal.throwIfAborted();
-      const rows: RelationshipWitness[] = [];
-      for (const header of lease.semantics.headers(editionProperties.relationshipReference)) {
-        if (!citesAssociation(header.value, association)) continue;
-        for (const placement of lease.semantics.property(header.id)?.segments ?? []) {
-          if (!surfaces.has(placement.block)) continue;
-          if (rows.length === 32) return { rows, more: true };
-          const { anchor, block } = placement;
-          rows.push({ document: lease.owner, association, block, property: header.id, segment: placement.id,
-            start: anchor.kind === 'range' ? anchor.start : anchor.at,
-            end: anchor.kind === 'range' ? anchor.end : anchor.at });
+    ...(source.scroll && {
+      /* <site id="realignment.read-exact-relationship-witnesses" contributes="assertion:RealignmentAssociationCitationIdentity assertion:RealignmentRelationshipMarkAuthorship"/> */
+      relationshipWitnesses(association) {
+        source.signal.throwIfAborted();
+        const rows: RelationshipWitness[] = [];
+        for (const header of lease.semantics.headers(editionProperties.relationshipReference)) {
+          if (!citesAssociation(header.value, association)) continue;
+          for (const placement of lease.semantics.property(header.id)?.segments ?? []) {
+            if (!surfaces.has(placement.block)) continue;
+            if (rows.length === 32) return { rows, more: true };
+            const { anchor, block } = placement;
+            rows.push({ document: lease.owner, association, block, property: header.id, segment: placement.id,
+              start: anchor.kind === 'range' ? anchor.start : anchor.at,
+              end: anchor.kind === 'range' ? anchor.end : anchor.at });
+          }
         }
-      }
-      return { rows, more: false };
-    },
-    navigateRelationshipWitness(witness) {
-      source.signal.throwIfAborted();
-      const found = lease.semantics.segment(witness.segment);
-      if (witness.document !== lease.owner || found?.header.id !== witness.property ||
-          found.header.type !== editionProperties.relationshipReference ||
-          !citesAssociation(found.header.value, witness.association)) throw Error('Relationship citation is no longer present.');
-      const surface = surfaces.get(found.segment.block);
-      if (!surface) throw Error('The cited passage is no longer presented.');
-      const { anchor } = found.segment;
-      surface.restore(anchor.kind === 'range' ? anchor.start : anchor.at, anchor.kind === 'range' ? anchor.end : anchor.at);
-    },
+        return { rows, more: false };
+      },
+      navigateRelationshipWitness(witness) {
+        source.signal.throwIfAborted();
+        const found = lease.semantics.segment(witness.segment);
+        if (witness.document !== lease.owner || found?.header.id !== witness.property ||
+            found.header.type !== editionProperties.relationshipReference ||
+            !citesAssociation(found.header.value, witness.association)) throw Error('Relationship citation is no longer present.');
+        const surface = surfaces.get(found.segment.block);
+        if (!surface) throw Error('The cited passage is no longer presented.');
+        const { anchor } = found.segment;
+        surface.restore(anchor.kind === 'range' ? anchor.start : anchor.at, anchor.kind === 'range' ? anchor.end : anchor.at);
+      },
+    }),
     ...(source.authoring && typeof source.borrowInput === 'function' && {
       borrowInput(mode: OccurrenceInputMode, lifetime: AbortSignal) {
         return source.borrowInput(mode, scopeToOccurrence(source, lifetime));

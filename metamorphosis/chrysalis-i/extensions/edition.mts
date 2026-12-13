@@ -343,7 +343,7 @@ export function mountEditionOccurrence(
     function unavailable(diagnostic?: string) {
       body.replaceChildren();
       status.textContent = 'Bound Block unavailable. ' +
-        (diagnostic ?? 'Open its source Document in this Flint Window.');
+        (diagnostic ?? 'Open its source Document in this Window.');
     }
     if (!context.blockBinding || !isBlockBindingAddress(address)) {
       unavailable();

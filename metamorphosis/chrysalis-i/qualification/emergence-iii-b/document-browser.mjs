@@ -157,8 +157,7 @@ try {
       dialogs: [...document.querySelectorAll('dialog[open]')].map(dialog => dialog.textContent),
       tabs: [...document.querySelectorAll('.tabbar .current')].map(tab => tab.textContent),
     })).catch(() => undefined);
-    console.log(JSON.stringify({ outcome: 'failed', closeTrace, state, error: String(error).split('
-')[0] }, null, 2));
+    console.log(JSON.stringify({ outcome: 'failed', closeTrace, state, error: String(error).split('\n')[0] }, null, 2));
   }
   throw error;
 } finally {

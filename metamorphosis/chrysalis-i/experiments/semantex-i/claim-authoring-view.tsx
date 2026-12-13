@@ -8,7 +8,7 @@ import type { ApplicationDefinition, ApplicationContext } from '@metamorphosis/c
 import { graphClaimWrite, graphRead } from '@metamorphosis/chrysalis-i1/desktop/graph-access';
 import { editionPorts } from '@metamorphosis/chrysalis-i1/edition';
 import { isCabinetKnowledgeTarget } from '@metamorphosis/chrysalis-i1/knowledge/identity';
-import type { ClaimDraftCommit, ClaimEvidenceEdit, ClaimWriter, KnowledgeReader, KnowledgeTarget } from '@metamorphosis/chrysalis-i1/instruments';
+import type { ClaimDraftCommit, ClaimEvidenceEdit, ClaimWriter, KnowledgeReader, KnowledgeTarget } from '../../mutable/knowledge-contracts.mts';
 import { ClaimAuthoring } from './ClaimAuthoring.generated';
 import type { ClaimAuthoringController, ClaimDraft, CommitState, EvidenceDraft, IncidenceDraft, IncidenceEdit } from './realignment-contracts';
 
