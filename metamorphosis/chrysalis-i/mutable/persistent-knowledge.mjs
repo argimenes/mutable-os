@@ -66,7 +66,7 @@ export function createCabinetKnowledgeAccess(
       signal?.throwIfAborted();
       /* <site id="knowledge.dispatch-pinned-mutation" contributes="assertion:VerticalArchitecturalRealisationTrace"/> */
       const writes = ['knowledge-write', 'knowledge-confirm-reference', 'knowledge-commit-claim',
-        'knowledge-standoff-write', 'knowledge-standoff-refresh'].includes(op);
+        'knowledge-standoff-write', 'knowledge-standoff-refresh', 'knowledge-inquiry-write'].includes(op);
       const readScope = signal ? AbortSignal.any([owner, signal]) : owner;
       const result = await transport.call(op, { root: activation.root, ticket, ...request }, writes ? undefined : readScope);
       // A committed operation can acknowledge after acquisition retirement.
@@ -194,6 +194,27 @@ export function createCabinetKnowledgeAccess(
         return invoke('knowledge-commit-claim', {
           change, origin: origin ?? readParticipation(), participation: readParticipation(),
         });
+      },
+    };
+    if (role === 'inquiry-reader') return {
+      lifetime: owner,
+      async read(query, signal) {
+        const participation = readParticipation();
+        const { cabinet } = await acquireTicket(signal);
+        const result = await invoke('knowledge-inquiry-read', { cabinet, query, participation }, signal);
+        if (participation !== readParticipation()) throw Error('Inquiry participation retired.');
+        return result && { cabinet, ...result };
+      },
+    };
+    if (role === 'inquiry-writer') return {
+      lifetime: owner,
+      captureOrigin: readParticipation,
+      async write(change, origin) {
+        const participation = readParticipation();
+        const { cabinet } = await acquireTicket();
+        const result = await invoke('knowledge-inquiry-write', { cabinet, change, participation, origin: origin ?? participation });
+        if (participation !== readParticipation()) throw Error('Inquiry participation retired.');
+        return result;
       },
     };
     if (role === 'standoff-writer') return {

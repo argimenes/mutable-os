@@ -12,10 +12,11 @@ import { randomUUID } from 'node:crypto';
 import { openCabinetFoundation } from '../../../src/knowledge-sqlite/foundation.mjs';
 import { regularFile } from '../../../src/knowledge-sqlite/paths.mjs';
 import { lockCabinetIdentity, lockVaultEstablishment, inspectVaultScope } from '../../../src/knowledge-sqlite/vault-scope.mjs';
-import { compileEntityQuery } from '../../../src/knowledge-sqlite/cardex-query.mjs';
+import { compileNativeEntitySearch } from '../../../src/knowledge-sqlite/cardex-query.mjs';
 import { cabinetKnowledgeTarget, isCabinetKnowledgeTarget, historicalRelationshipSource } from '@metamorphosis/chrysalis-i1/knowledge/identity';
 import { discoverSemanticRecords, inquireCabinetClaims, inspectSemanticRecord } from './cabinet-semantic-read.mjs';
 import { qualifyStandoffRead } from './cardex-standoff.mjs';
+import { qualifyInquiryCommand } from '../../../src/knowledge-sqlite/persistent-inquiry.mjs';
 import { guid, historicalGuid } from '../../../src/knowledge-sqlite/canonical-ledger.mjs';
 
 function authorityError(code, message, cause) {
@@ -131,12 +132,7 @@ export function openCabinetKnowledge(root) {
         if (!Object.hasOwn(order, sort) || !Number.isInteger(limit) || limit < 1 || limit > 100 ||
           !Number.isInteger(offset) || offset < 0 || offset > 1000000 || typeof deleted !== 'boolean')
           throw Error('Invalid Knowledge page');
-        const { where, args } = compileEntityQuery({ query: term, status: deleted ? 'deleted' : 'active' }, { omitText: true });
-        const match = compileEntityQuery({ query: term, status: 'all' });
-        const pattern = '%' + term.normalize('NFKC').toLowerCase().replace(/[\\%_]/g, '\\$&') + '%';
-        const filter = term ? where + " AND (" + match.where +
-          " OR lower(e.typename) LIKE ? ESCAPE '\\' OR lower(e.guid) LIKE ? ESCAPE '\\')" : where;
-        if (term) args.push(...match.args, pattern, pattern);
+        const { where: filter, args } = compileNativeEntitySearch({ term, deleted });
         return foundation.readKnowledge(db => db.transaction(() => ({
           total: db.prepare('SELECT count(*) AS n FROM Entity e WHERE ' + filter).get(...args).n,
           rows: db.prepare('SELECT guid AS id,name,typename,revision,deletedUtc FROM Entity e WHERE ' +
@@ -219,6 +215,38 @@ export function openCabinetKnowledge(root) {
           id: record.guid, target: cabinetKnowledgeTarget(cabinet, 'claims', record.guid),
           expression: record.expression, revision: record.revision,
         } };
+      },
+      /** Read existing records for the currently admitted Actor or guest. */
+      readInquiry(query, participation) {
+        verifyCurrentStore();
+        participation.check();
+        if (query.kind === 'inverse') {
+          if (!isCabinetKnowledgeTarget(query.target, 'entities') || query.target.cabinet !== cabinet)
+            throw Error('Choose an exact Entity in this Cabinet');
+          query = { ...query, entityId: query.target.id };
+        }
+        const result = foundation.readInquiry(query, participation.actor?.id ?? null);
+        participation.check();
+        return result;
+      },
+      /** Match a durable receipt under the same Actor scope. A new effect
+       * additionally requires the capture's original participation interval. */
+      commitInquiry(change, eligible, participation) {
+        verifyCurrentStore();
+        const request = qualifyInquiryCommand(change);
+        const prior = foundation.operationOutcome(request.operationId);
+        if (prior.status === 'unavailable') throw authorityError('uncertain', prior.diagnostics.join(' · '));
+        const replay = prior.status === 'committed';
+        const actor = participation.actor;
+        const actorGuid = actor?.id ?? null;
+        if (replay && prior.actorGuid !== actorGuid) throw Error('Query receipt unavailable in the current Actor scope');
+        function check() {
+          eligible();
+          verifyCurrentStore();
+          if (replay) participation.check();
+          else participation.checkOrigin();
+        }
+        return foundation.commitInquiry({ ...request, actorGuid }, { check, actor: replay ? undefined : actor });
       },
       /** Admit exact reads and indexed inverse queries in this Cabinet. */
       readStandoff(request) {

@@ -254,6 +254,11 @@ export interface ClaimAuthoringCapabilities {
   /** Optional independently acquired Claim writer. */ claimWriter?: ClaimWriter;
   /** Optional dedicated authority for explicit Standoff Graph operations. */
   standoffWriter?: import('./standoff-contracts.mts').StandoffWriter;
+  /** Optional independent Query read and writer grants. */
+  inquiryReader?: import('./inquiry-contracts.mts').InquiryReader;
+  inquiryWriter?: import('./inquiry-contracts.mts').InquiryWriter;
+  /** Current Profile lifetime for Query presentation. It changes on selection. */
+  inquiryParticipation?: () => AbortSignal | undefined;
   /** Optional session record editor with deletion and restoration. */ write?: KnowledgeService['write'];
 }
 /** Cabinet service keeps the previously published write entry point alongside capability discovery. */

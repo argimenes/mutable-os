@@ -17,6 +17,7 @@ import { canonicalLedger } from './canonical-ledger.mjs';
 import { canonicalSemantics, semanticMutation } from './semantics.mjs';
 import { confirmReferenceInterpretation, prepareReferenceInterpretationLookup } from './reference-reconciliation.mjs';
 import * as indexing from './reconcile.mjs';
+import { readPersistentInquiry, commitPersistentInquiry } from './persistent-inquiry.mjs';
 import { readCardexStandoff, commitCardexStandoff, refreshCardexStandoff } from './cardex-standoff.mjs';
 function checkFiles(home, kind = 'mutable') {
   for (const suffix of ['', '-wal', '-shm', '-journal']) regularFile(path.join(home, `${kind}.db${suffix}`), true);
@@ -146,6 +147,13 @@ function openValidatedFoundation({ vault, readOnly = false, initialize: create =
         active();
         writable();
         return confirmReferenceInterpretation(mutable, ledger, request, admission);
+      },
+      /** Read a detached, Actor-scoped Query snapshot with no write permission. */
+      readInquiry(request, actorGuid) { active(); return readPersistentInquiry(mutable, request, actorGuid); },
+      /** Admit the Inquiry through the same write reservation and receipt ledger. */
+      commitInquiry(request, admission) {
+        active(); writable();
+        return commitPersistentInquiry(mutable, ledger, request, admission);
       },
       readStandoff(request) { active(); return readCardexStandoff(mutable, request); },
       commitStandoff(request, admission) { active(); writable(); return commitCardexStandoff(mutable, ledger, request, admission); },

@@ -18,9 +18,9 @@ const identity=t=>t==='Time'?'entityGuid':'guid';
 const fingerprint=s=>createHash('sha256').update(s).digest('hex');
 function state(db,table,id){
  const aggregate = table === 'Block' || table === 'StandoffProperty';
- // Scoped interpretation and Standoff IDs belong to their own tables.
+ // Scoped interpretation, Standoff and Inquiry IDs belong to their own tables.
  // Global Knowledge ID checks still work on older schema versions.
- const scoped = table==='ReferenceReconciliation' || table==='CardexStandoffMark' || table==='CardexStandoffRelation';
+ const scoped = table==='ReferenceReconciliation' || table==='CardexStandoffMark' || table==='CardexStandoffRelation' || table==='Query' || table==='QueryExecution';
  if(!aggregate && table!=='Actor' && !scoped && !canonicalTables.includes(table))throw Error('Unsupported canonical table');
  const row=db.prepare(`SELECT * FROM ${table} WHERE ${identity(table)}=?`).get(id);if(!row)return null;
  if(aggregate && row.resourceGuid !== null) throw Error('File-derived rows are not canonical');

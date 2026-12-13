@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Semantica candidate requirements. Supersedes the unadopted earlier PersistentInquiryI draft.
+     Baseline identifies the inspected Semanticate IV trunk. Actual translation base follows
+     CARDex Standoff I consolidation; record it on adoption without changing these source bytes.
+     Scenarios describe meanings to exercise, not a separate test or report for each clause. -->
+<revision id="PersistentInquiryI" language="Semantica" version="0.3.1-experimental"
+          baseline="89fed4d4a1a93c61f59b422bea1dc78365f75d5a">
+  <assertion id="IndependentInquirySurvival"
+             concerns="concept:ConservationOfIdentity concept:CabinetKnowledgeAuthority concept:ResourceOwnership concept:ActorIdentity"
+             bearer="concept:CabinetKnowledgeAuthority" modality="requirement">
+    <scope>Named, durable Cabinet-local Queries, their definitions, issuance, attribution and independent execution history.</scope>
+    <when>An explicit supported Entity Search is submitted, repeated, renamed, revised, reopened or refreshed; an Entity or presentation retires.</when>
+    <ensures>Record or reuse a Query automatically on a committed Search in the admitted native Entity-search path, initially stock CARDex. No naming or Save prompt. Generate a human-readable timestamp-based name on creation; the user may rename it in CARDex. Typing, typeahead, opening recorded results, paging and selection are not new Query issuance. Preserve the normal search interaction and report any history-recording failure separately from search success.</ensures>
+    <ensures>A Query is an enduring, independently addressable research question, not an execution, transient search panel, Entity, Claim or collection of owned Entities. Persist a canonical typed and versioned definition of the supported native Entity search/filter; not executable user SQL, UI state or a display label. A name is not identity. Preserve Query identity across renaming, definition revision, execution and closure.</ensures>
+    <ensures>Deduplicate equivalent definitions within one durable Cabinet and current Actor scope (including one null-Actor scope). Canonicalisation preserves admitted search semantics and definition/profile version, excluding display name, issuance time, cursor and page size. A deterministic fingerprint may index lookup; verify canonical equality rather than equating hash collisions. Make find-or-create atomic, with NULL-aware uniqueness if enforced by SQLite. On a repeated submission reuse the existing GUID, preserve its name and first-issued time, and update its latest-issued time. Do not create a second Query row or transfer another Actor's attribution. If an explicit definition revision would collide with another existing Query in that scope, report the conflict and preserve both histories; no automatic destructive merge.</ensures>
+    <ensures>Use the current admitted Actor's stable identity if the existing authentication/authority facilities provide one. Otherwise attribution is null. No fabricated identity, forced login, new authentication system or relaxation of existing authorisation. Reuse existing Actor referential constraints where applicable; do not silently reattribute historical records. Persist issuance timestamps independently of evaluation success, preserve first and most recent issue times, and use a consistent persisted time representation.</ensures>
+    <ensures>Use exactly three new domain tables in one additive migration: Query (GUID, generated or edited name, canonical typed definition, definition revision, deduplication key, firstIssuedAt, lastIssuedAt, nullable Actor reference); QueryExecution (GUID, Query GUID, exact evaluated definition and revision, evaluation timestamp, Knowledge revision/basis and existing commitment/attribution metadata as applicable); QueryResultMember (execution GUID, Entity GUID). Physical column names and types are delegated. Keep all released migration bytes; use existing authority metadata/ledger as needed. Enforce Query-to-execution integrity and unique membership per execution. Historical Entity GUID references must not block legitimate Entity retirement, cascade away or be rebound by label. Provide an Entity GUID plus execution identity reverse index.</ensures>
+    <ensures>Unexecuted Queries and successfully executed empty Queries are legitimate and distinct. Support explicit rename, definition revision and Run/Refresh. Cabinet-local independent reuse is required; export/import, Ink embedding and destructive Query/history deletion are deferred.</ensures>
+  </assertion>
+
+  <assertion id="InquiryExecutionCoherence"
+             concerns="concept:ComputationalCoherence concept:CabinetKnowledgeAuthority concept:CommittedOutcomeIntegrity"
+             bearer="concept:CabinetKnowledgeAuthority concept:GraphGateway" modality="requirement">
+    <scope>Explicit evaluation of a saved Query, including the first committed Search and repeated explicit issuance.</scope>
+    <when>Evaluate a supported definition; return multiple pages or duplicate match paths; fail, cancel, supersede the basis or retry a request.</when>
+    <ensures>Reuse existing parameterised native search semantics in the smallest deterministic Entity-returning profile. Record complete distinct exact GUID membership at one coherent Knowledge and definition basis, with deterministic traversal order. Neither an ordinary paged response nor an unsupported, timed-out or over-budget result counts as a complete recorded execution. Preserve the ordinary search result even when recording the complete execution fails; disclose recording status without fabricating zero results.</ensures>
+    <ensures>Publish each successful execution and all its members atomically via the Cabinet authority. Retain immutable execution GUID, exact evaluated definition and profile version, definition revision, evaluation timestamp and durable Knowledge basis when available. If a changed basis invalidates coherence, refuse or retry explicitly. A failed evaluation, pre-commit cancellation or refusal leaves the previous successful execution and its membership intact; the Query and its issuance time may persist without a new successful execution.</ensures>
+    <ensures>Each distinct successful explicit search or refresh of the same Query creates a new immutable execution even when membership is identical. Duplicate transmission or established receipt retry of the same logical issuance returns its original canonical outcome and creates neither a new Query nor another execution. Latest successful selection follows deterministic authority commit order. Historical executions remain unchanged and are not a reconstruction of all historical Knowledge or display labels.</ensures>
+  </assertion>
+
+  <assertion id="InquiryDurableFreshness"
+             concerns="concept:ComputationalCoherence concept:CabinetKnowledgeAuthority concept:CabinetPersistence"
+             bearer="concept:CabinetKnowledgeAuthority concept:GraphGateway" modality="requirement">
+    <scope>Time of issuance, recorded evaluation age, definition revision and durable Knowledge basis in the admitted Cabinet lineage.</scope>
+    <when>Knowledge commits, a Query is repeated, renamed or revised, a result is read, a notice is missed, or the Cabinet reopens.</when>
+    <ensures>Display relative issuance age from persisted Query timestamps and result age from the selected execution's timestamp. Age is not proof of freshness: a newly issued but failed refresh does not make an old result current. Preserve the first-issued time, distinguish latest-issued from latest-successful and show the recorded basis. Rename alone changes neither definition meaning nor issuance/evaluation time.</ensures>
+    <ensures>Reuse a suitable durable monotonically advancing Knowledge revision if one exists; otherwise add minimal existing authority/schema metadata with transactional updates for covered canonical Knowledge mutations. Inspect Entity/alias, Claim/participant/qualifier, Trait, Relationship and any dependencies of the admitted search profile and the supported writer routes. No-op, replay, rollback, Query-only writes and unrelated projection bookkeeping must not advance Knowledge. Do not claim current where writer or lineage coverage is not established; disclose unknown and seek a decision if wider machinery is needed.</ensures>
+    <ensures>Preserve the existing short-lived knowledgeRevision/sqlRevision consistency contract; its connection-relative SQLite data_version and total_changes values, process-local counters and wall-clock timestamps are not durable Knowledge revisions. Keep the durable basis across supported reopen/restart, without asserting correctness across unsupported external edits or restorations.</ensures>
+    <ensures>Derive current, possibly stale or unknown when retrieving recorded results: current requires matching durable Knowledge and effective definition revisions and established coverage; changed known basis is possibly stale; absent or unqualified basis is unknown. Mark historical and unexecuted separately. No Knowledge commit scans Queries, updates their individual freshness, automatically re-executes them or broadcasts one notice per Query.</ensures>
+  </assertion>
+
+  <assertion id="InquiryReciprocalMembership"
+             concerns="concept:ConservationOfIdentity concept:ReadKnowledgeRecords concept:SemanticCohesion"
+             bearer="concept:CabinetKnowledgeAuthority concept:GraphGateway" modality="requirement">
+    <scope>Forward membership from a recorded execution and inverse membership from an exact Entity within the same Cabinet and admitted read scope.</scope>
+    <when>Browse a Query's recorded results/history, inspect an Entity in CARDex, refresh a Query, or rename or retire an Entity.</when>
+    <ensures>Both directions read the same QueryResultMember rows. Distinguish latest successful versus historical membership, including results of a superseded definition, and show basis, age and freshness. No independently maintained inverse table; membership alone does not assert a Claim, Trait, Relationship, provenance dependency or truth.</ensures>
+    <ensures>Use indexed bounded pages, exact identities and truthful counts or disclosed incompleteness. Inverse lookup must not execute definitions, enumerate unrelated Queries, hydrate unrelated results or match labels. Resolve current display metadata on demand; preserve unresolved historical GUID references and their availability status. Respect existing Cabinet and Actor/read authority; same-label peers and foreign Cabinets do not substitute for an exact reference.</ensures>
+  </assertion>
+
+  <assertion id="InquirySovereignCapability"
+             concerns="concept:ApplicationSovereignty concept:ExtensionFirstConstruction concept:ServiceCapabilityAcquisition concept:LifetimeScopedObservation concept:ActorIdentity"
+             bearer="concept:Application concept:GraphGateway concept:CabinetKnowledgeAuthority" modality="requirement">
+    <scope>Native Query capability and stock CARDex, with independent eligible consumers and existing Cabinet activation and admission rules.</scope>
+    <when>Explicitly submit Search, rename, revise or refresh; list, inspect or page stored results; supersede selection, retire a consumer or replace Cabinet activation.</when>
+    <ensures>Canonical persistence and evaluation belong to the Cabinet authority, through a narrow registered lifetime-scoped capability using the existing Graph Gateway/host. No global active-CARDex dependency, core coupling, direct UI SQL or parallel database authority. Another eligible Application may acquire reads without mounting CARDex.</ensures>
+    <ensures>Separate read-only search/peeking from authorised automatic recording on an explicit committed Search and from explicit authored Query edits or refresh. Existing reads and read grants do not acquire write authority. Apply existing Actor, admission, revision, receipt and scoped-delivery guarantees as applicable; preserve independent eligible peers. A retired unadmitted operation cannot commit, established canonical outcomes survive presentation retirement, and late deliveries cannot install under a superseded intent or foreign activation. Reuse established mechanisms, not speculative new recovery systems.</ensures>
+    <ensures>Stock CARDex provides automatic recording of supported submitted searches, a saved Query list, rename/edit controls, explicit Run/Refresh, recorded count and page, issuance/evaluation age, basis/freshness, history selection, exact Entity navigation and an Entity-detail reverse Query section with latest versus historical scope. Read prior stored membership without evaluation; leave it accessible while a refresh is pending or fails. No separate Application, new UI framework or Semantex promotion.</ensures>
+  </assertion>
+
+  <assertion id="InquiryBoundedWork"
+             concerns="concept:DemandProportionalComputation concept:ComputationalCoherence concept:ApplicationSovereignty"
+             bearer="concept:CabinetKnowledgeAuthority concept:GraphGateway concept:Application" modality="requirement">
+    <scope>Ordinary authoring, explicit search, duplicate lookup, Knowledge commits and result browsing.</scope>
+    <when>Unrelated Knowledge, Query histories or open Documents grow; ordinary Ink typing occurs; a supported search is issued or a recorded page is requested.</when>
+    <ensures>Ordinary unrelated Ink typing introduces zero Query-store I/O, Query evaluation, new Knowledge requests or unrelated CARDex result mutations in the comparable existing workload. Query lookup by canonical key is indexed and Knowledge commits perform only bounded revision bookkeeping for this feature, independent of saved Query count. No full-store deduplication, corpus crawl, background refresh, eager hydration or unindexed inverse membership scan.</ensures>
+    <ensures>Use bounded pages and explicit evaluation/resource budgets, preserving the normal native search path. Complete materialisation may scale with actual search work and matching membership; a refused recording must not obstruct ordinary search. Reuse the same admitted evaluation where possible without confusing partial and complete results or introducing a new evaluator. Check indexed plans and existing bounded-work counters; do not infer constant latency from an index. Keep verification within the authorised focused budget.</ensures>
+  </assertion>
+
+  <scenario id="PersistentInquiry.IdentityAndHistory" exercises="assertion:IndependentInquirySurvival assertion:InquiryExecutionCoherence" boundary="identity">
+    <given>A supported explicit Entity Search with an admitted Actor or null attribution, plus equivalent and different canonical filters.</given>
+    <when>Submit without naming, rename in CARDex, repeat the equivalent filter, retry one request, submit a different filter and an empty search, and reopen.</when>
+    <ensures>Timestamp-based initial name, nullable correct Actor link, stable GUID and custom name on deduplication, first/latest issuance times and immutable execution timestamps. A separate successful issuance adds an execution, retry does not. Different definitions remain distinct; no accidental cross-Actor reuse. Read-only peeking and typeahead do not issue Queries.</ensures>
+  </scenario>
+  <scenario id="PersistentInquiry.CompleteAtomicExecution" exercises="assertion:InquiryExecutionCoherence assertion:InquiryReciprocalMembership" boundary="coherence">
+    <given>A supported search with more matches than one page, overlapping match paths and an existing successful result.</given>
+    <when>Record complete results; exercise a representative native failure or changed-basis refusal using existing test facilities.</when>
+    <ensures>The materialised distinct exact GUID set equals the expected set; no partial success or duplicated membership. Refusal or failure preserves the earlier result and does not misrepresent ordinary Search or refresh as empty success.</ensures>
+  </scenario>
+  <scenario id="PersistentInquiry.RevisionAcrossRestart" exercises="assertion:InquiryDurableFreshness assertion:InquiryExecutionCoherence" boundary="persistence">
+    <given>A successful recorded execution in an admitted Cabinet.</given>
+    <when>Commit a covered Knowledge change, reopen through a fresh authority, rename or revise the Query, and refresh explicitly.</when>
+    <ensures>Persisted age and freshness are distinct; a stale basis survives missed notices/reopen, rename does not invalidate meaning, Query-only bookkeeping does not advance Knowledge, and refresh establishes a new result. Unknown remains explicit for uncovered conditions.</ensures>
+  </scenario>
+  <scenario id="PersistentInquiry.ReciprocalExactMembership" exercises="assertion:InquiryReciprocalMembership assertion:IndependentInquirySurvival" boundary="identity">
+    <given>Exact Entity GUIDs including same-label peers, overlapping Query membership and recorded history.</given>
+    <when>Read forward and inverse pages and select latest versus historical membership.</when>
+    <ensures>The same exact membership rows answer both directions; inverse navigation executes no Query and history survives current metadata changes. No label substitution or cross-scope leakage.</ensures>
+  </scenario>
+  <scenario id="PersistentInquiry.StalePresentationAndReceipt" exercises="assertion:InquirySovereignCapability assertion:RealignmentInstrumentScopedDelivery assertion:RealignmentDraftCommandBoundary" boundary="lifetime">
+    <given>Existing Cabinet authority and scoped reader/writer and delivery contracts.</given>
+    <when>Reuse applicable existing admission/receipt/retirement witnesses and exercise changed Query endpoints in the focused native tests where needed.</when>
+    <ensures>Read access cannot implicitly publish, retry does not duplicate execution and late delivery cannot replace an ineligible presentation. Report applicability and unexercised boundaries; do not build a new multi-Cabinet qualification harness.</ensures>
+  </scenario>
+  <scenario id="PersistentInquiry.NativeReuseAndPeeking" exercises="assertion:InquirySovereignCapability assertion:InquiryReciprocalMembership assertion:InquiryDurableFreshness" boundary="authority">
+    <given>Stock CARDex with a supported native Entity search.</given>
+    <when>Submit, view the automatically named Query and recorded result, rename and repeat the Search, open an exact Entity and navigate back by inverse membership, peek at stored history and refresh.</when>
+    <ensures>One representative native browser journey demonstrates no naming interruption, reusable identity, exact round trip, truthful age/freshness and recorded reads without re-execution.</ensures>
+  </scenario>
+  <scenario id="PersistentInquiry.AdditiveMigrationAndReopen" exercises="assertion:IndependentInquirySurvival assertion:InquiryDurableFreshness" boundary="persistence">
+    <given>An existing migration baseline and disposable Cabinet fixture.</given>
+    <when>Apply the additive migration, store Queries and executions, reopen and inspect integrity and preserved existing data.</when>
+    <ensures>Exactly three new domain tables plus admitted indexes/metadata, released migrations unchanged, durable records and basis, original research Cabinet untouched.</ensures>
+  </scenario>
+  <scenario id="PersistentInquiry.DemandEconomy" exercises="assertion:InquiryBoundedWork assertion:RealignmentBoundedWorkPreservation" boundary="coherence">
+    <given>Recorded results, indexed canonical keys and existing comparable bounded-work typing workload.</given>
+    <when>Read stored pages and inverse membership, inspect duplicate lookup and revision update plans, explicitly refresh and run the existing unrelated-edit preservation check.</when>
+    <ensures>Indexed, demand-scoped reads and duplicate lookup; no automatic re-execution or per-Query invalidation, no additional Query-related ordinary typing work. Report plans, counts and limits concisely.</ensures>
+  </scenario>
+</revision>
