@@ -77,6 +77,42 @@ test('W09 keeps the exact historical association mark and neighbouring authored 
   assert.deepEqual(fs.readFileSync(source), bytes);
 });
 
+test('a native Block binding persists only an owner-qualified address and unlinks reversibly', async () => {
+  const { mediaServices } = await import('../media/convert.mjs');
+  const { createResolver, memoryStorage, newDocument } = await import('../application/index.mjs');
+  const storage = memoryStorage();
+  const resolver = createResolver({ ...mediaServices(), storage });
+  const seed = newDocument(randomUUID(), 'Receiving edition.');
+  const source = { scope: randomUUID(), owner: randomUUID(), block: randomUUID() };
+  const id = randomUUID();
+  const lease = await resolver.open('receiving.ink', { seed });
+  const dispatch = (target, key, args = {}) =>
+    lease.dispatch(target, key, args, { epoch: lease.epoch, revision: lease.revision });
+  dispatch(lease.root, 'mutable/insert-block-binding@1', { id, source });
+  const binding = { owner: seed.owner, id };
+  assert.equal(lease.type(binding), 'mutable/block-binding@1');
+  assert.deepEqual(lease.settings(binding), source);
+  await lease.save();
+  lease.close();
+  const read = await storage.read('receiving.ink');
+  const file = JSON.parse(read.bytes);
+  const authoredPlacement = file.blocks.find(block => block.id === id);
+  assert.deepEqual(authoredPlacement.data, source);
+  assert.equal(authoredPlacement.text, undefined);
+  assert.equal(file.standoff.length, 0);
+  const reopened = await resolver.open('receiving.ink');
+  assert.deepEqual(reopened.settings(binding), source);
+  const invoke = (key, args = {}) => reopened.dispatch(reopened.root, key, args,
+    { epoch: reopened.epoch, revision: reopened.revision });
+  invoke('mutable/unlink-block-binding@1', { id });
+  assert.throws(() => reopened.type(binding));
+  invoke('core/undo@1');
+  assert.deepEqual(reopened.settings(binding), source);
+  invoke('core/redo@1');
+  assert.throws(() => reopened.type(binding));
+  reopened.close({ discard: true });
+});
+
 test('a native last-witness removal and an explicit derived clear conserve graph and Document ownership', async t => {
   const { mediaServices } = await import('../media/convert.mjs');
   const { createResolver, memoryStorage, newDocument } = await import('../application/index.mjs');

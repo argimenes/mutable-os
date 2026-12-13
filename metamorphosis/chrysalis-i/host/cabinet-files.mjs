@@ -148,6 +148,10 @@ export async function openCabinetDirectory(directory, mode = 'open') {
     marker,
     identity: identity.dev + ':' + identity.ino,
     markerIdentity: system.dev + ':' + system.ino,
+    // Local binding provenance adds the captured creation times to distinguish
+    // a later object that reuses an inode. Paths are not part of this identity.
+    bindingIdentity: [identity.dev, identity.ino, identity.birthtimeMs,
+      system.dev, system.ino, system.birthtimeMs].join(':'),
     verifyRoot,
     verifyRootAtCommit,
     resolve,

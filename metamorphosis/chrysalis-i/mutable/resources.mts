@@ -153,6 +153,10 @@ export function createResourceService(
           return claim.id;
         },
         key: model.key,
+        get blockBindingScope() {
+          if (!draft && cabinet && cabinets.current === cabinet && clients.has(client) && !lease.closed)
+            return cabinet.blockBindingScope;
+        },
         get savedSource() {
           if (!cabinet || !clients.has(client)) return;
           if (draft?.savedSource) return { ...draft.savedSource, activation: cabinet.id };

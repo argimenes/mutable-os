@@ -36,9 +36,8 @@ function appendActionButton(parent: HTMLElement, label: string, run: () => void)
   control.onclick = run;
   return control;
 }
-/** Install container, margin, grid and tab-row views; each reads only its declared roles
- * and routes editing or entry requests back through its port. */
-export function installTopologyViews(views: ReturnType<typeof createViews>) {
+/** Install the shared single-role Container presenter. Commands act through the native port. */
+export function installContainerView(views: ReturnType<typeof createViews>) {
   /** A container presents its current content role. Only a structural notification can change
    * whether there are enough children to offer a reorder. */
   views.register(composite.container, (port) => {
@@ -61,6 +60,10 @@ export function installTopologyViews(views: ReturnType<typeof createViews>) {
     refreshMoveButton();
     port.onStructure(refreshMoveButton);
   });
+}
+/** Install the remaining laboratory compositions and the shared container presenter. */
+export function installTopologyViews(views: ReturnType<typeof createViews>) {
+  installContainerView(views);
   /** Each lane exposes its own children and an explicit entry control. Labels select the lane’s
    * first child without altering its membership. */
   views.register(composite.margin, (port) => {

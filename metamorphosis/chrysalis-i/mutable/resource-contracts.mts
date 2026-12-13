@@ -34,6 +34,8 @@ interface RootGrant {
   /** Revocable authority for this activation only. */ id: string;
   /** Repeatable selection used on a later launch. */ choice: string;
   /** Directory label. */ name: string;
+  /** Opaque identity of the verified local Cabinet and marker, stable across pathname changes. */
+  blockBindingScope?: string;
 }
 export interface SelectedFile {
   /** Original user-authorised selection, when obtained externally. */ choice?: string;
@@ -125,6 +127,8 @@ export interface ResourceClient {
   };
   /* <site id="sdk.optional-route" declares="assertion:FirstSaveAdmission"/> */
   /** Optional canonical Workspace route ID. */ route?: string;
+  /** Local scope for this live native Cabinet client. External copies receive no scope. */
+  readonly blockBindingScope?: string;
   /** Relative key of the Cabinet file, absent for external resources. */ key?: string;
   /** Acknowledged Cabinet file binding for historical inspection, when available. */
   readonly savedSource?: {

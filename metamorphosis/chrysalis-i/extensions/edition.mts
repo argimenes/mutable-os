@@ -44,6 +44,9 @@ import {
 import { createOccurrenceInputModes } from './occurrence-input.mts';
 import { entityReferenceKey } from '../media/knowledge-reference.mjs';
 import { createMentionProjection, entityTypes } from './edition-mentions.mjs';
+import { installContainerView } from './topology-html.ts';
+import { blockBindingType, isBlockBindingAddress, type BlockBindingAddress } from './block-binding.mts';
+export { insertBlockBinding, unlinkBlockBinding, type BlockBindingAddress } from './block-binding.mts';
 /** Readers a publisher can lend to its edition for explicit inspection. The publisher
  * owns catalogue access. Each mounted occurrence owns delivery of its reading results. */
 export interface ScholarlyReaders {
@@ -81,6 +84,14 @@ export interface EditionPresentationServices extends ScholarlyReaders {
   environment: ReturnType<typeof createRenderingEnvironments>;
 }
 export interface EditionOptions extends EditionPresentationServices {
+  /** Optional subtree root for a separately mounted source occurrence. */
+  root?: Ref;
+  /** Borrow one live source presentation under the publisher life and Cabinet scope. */
+  blockBinding?: {
+    observe(address: BlockBindingAddress, mount: (source: Resource, root: Ref) => () => void,
+      unavailable: () => void): () => void;
+    unlink(binding: Ref): unknown;
+  };
   /** Installed Document vocabulary. */
   registry: InstalledVocabulary;
   /** Permit session-local entity targets in this unsavable demonstration. */
@@ -311,6 +322,39 @@ export function mountEditionOccurrence(
       );
     },
   });
+  installContainerView(views);
+  views.register(blockBindingType, port => {
+    const address = port.settings();
+    const status = port.host.ownerDocument.createElement('p');
+    status.setAttribute('role', 'status');
+    status.textContent = 'Bound Block';
+    const body = port.host.ownerDocument.createElement('div');
+    body.className = 'block-binding-body';
+    port.host.append(status, body);
+    function unavailable() {
+      body.replaceChildren();
+      status.textContent = 'Bound Block unavailable. Open its source Document in this Flint Window.';
+    }
+    if (!context.blockBinding || !isBlockBindingAddress(address)) {
+      unavailable();
+      return;
+    }
+    const unlink = port.host.ownerDocument.createElement('button');
+    unlink.type = 'button';
+    unlink.textContent = 'Unlink Block';
+    unlink.onclick = () => {
+      try { context.blockBinding?.unlink(port.ref); }
+      catch (error) { status.textContent = error instanceof Error ? error.message : String(error); }
+    };
+    port.host.append(unlink);
+    port.onClose(context.blockBinding.observe(address, (source, root) => {
+      const borrowing = mountEditionOccurrence(source, body, {
+        ...context, root, blockBinding: undefined, savedReferenceSource: undefined,
+      });
+      status.textContent = 'Bound Block';
+      return borrowing.close;
+    }, unavailable));
+  });
   installLegacyMediaViews(views, ink);
   installScholarlyBlockViews(views, context.registry);
   installEditionInk(views, ink);
@@ -325,7 +369,7 @@ export function mountEditionOccurrence(
   );
   let release: () => void;
   try {
-    release = views.mount(lease, lease.root, scroll);
+    release = views.mount(lease, context.root ?? lease.root, scroll);
   } catch (error) {
     lifetime.abort();
     typography.close();

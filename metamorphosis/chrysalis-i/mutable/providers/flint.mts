@@ -118,6 +118,21 @@ export function flintDefinition(
         undefined,
         () => tabs.hasSelection(),
       );
+      const bindingStatus = toolbar.ownerDocument.createElement('output');
+      bindingStatus.setAttribute('aria-live', 'polite');
+      function announceBinding(run: () => void, message: string) {
+        try { run(); bindingStatus.textContent = message; }
+        catch (error) { bindingStatus.textContent = error instanceof Error ? error.message : String(error); }
+      }
+      const bindingControls = toolbar.ownerDocument.createElement('details');
+      const bindingMenu = toolbar.ownerDocument.createElement('summary');
+      bindingMenu.textContent = 'Block binding';
+      bindingControls.append(bindingMenu,
+        action('Select source Block', () => announceBinding(() => tabs.selectBindingSource(false), 'Source Block selected.')),
+        action('Select source container', () => announceBinding(() => tabs.selectBindingSource(true), 'Source container selected.')),
+        action('Insert live binding', () => announceBinding(tabs.insertBinding, 'Live binding inserted.')),
+        bindingStatus);
+      toolbar.append(bindingControls);
       const inspect = action('Inspect annotation', () => ctx.execute('edition.inspect'));
       ctx.bind({
         key: 'edition.inspect',

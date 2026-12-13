@@ -1,0 +1,78 @@
+/** Define a persistent, root-level receiving Block whose settings contain just
+ * a qualified source. The receiving Document owns insertion, order and history.
+ *
+ * Glossary
+ * [Block](../../ontology/glossary.md#concept-block) — an authored unit with its own identity.
+ * [Occurrence](../../ontology/glossary.md#term-occurrence) — a separately mounted view of a Block.
+ */
+import type { Registry } from '../sdk.ts';
+import type { CommandRegistry } from '../application/command-contracts.mts';
+import { owned } from './topology.ts';
+
+export const blockBindingType = 'mutable/block-binding@1';
+export const insertBlockBinding = 'mutable/insert-block-binding@1';
+export const unlinkBlockBinding = 'mutable/unlink-block-binding@1';
+
+/** The Cabinet scope identifies its verified local directory and marker. Document and Block
+ * IDs are interpreted only within that scope. A filename is never a source key. */
+export interface BlockBindingAddress extends Record<string, string> {
+  /** Opaque local scope of the source Cabinet. */
+  scope: string;
+  /** Source Document owner within the Cabinet. */
+  owner: string;
+  /** Local Block ID within the source Document. */
+  block: string;
+}
+
+const identifier = { type: 'string', minLength: 1, maxLength: 512 };
+const addressFields = ['scope', 'owner', 'block'] as const;
+const addressSchema = {
+  type: 'object', additionalProperties: false, required: addressFields,
+  properties: { scope: identifier, owner: identifier, block: identifier },
+};
+/** Validate the durable address without requiring the source to be available. */
+export function isBlockBindingAddress(data: Readonly<Record<string, unknown>>): data is BlockBindingAddress {
+  return Object.keys(data).length === addressFields.length &&
+    addressFields.every(field => typeof data[field] === 'string' &&
+      data[field].length > 0 && data[field].length <= identifier.maxLength);
+}
+
+/** Install the native Block and two independent receiving operations. The SDK
+ * prepares and authorises each assembly and owns its atomic publication and inverse. */
+export function installBlockBinding(registry: Registry, commands: CommandRegistry) {
+  registry.install({ blocks: [{
+    key: blockBindingType,
+    capabilities: ['document.content', 'visual.surface'],
+    roles: [owned('content', 'document', 'object')],
+    validateData: isBlockBindingAddress,
+  }] });
+  /* <site id="realignment.place-native-block-binding" contributes="assertion:RealignmentIntentionalBlockBinding assertion:RealignmentBindingPersistenceContinuity"/> */
+  commands.register<{ id: string; source: BlockBindingAddress }>({
+    key: insertBlockBinding,
+    action: 'structure',
+    contextual: true,
+    args: { type: 'object', additionalProperties: false, required: ['id', 'source'],
+      properties: { id: identifier, source: addressSchema } },
+    prepare({ id, source }, state) {
+      if (source.owner === state.root.owner) throw Error('Choose the source in another Document.');
+      return {
+        kind: 'assemble',
+        create: [{ id, type: blockBindingType, settings: source }],
+        place: [{ child: id, parent: state.root.id, role: 'content',
+          index: state.targets(state.root, 'content').length }],
+      };
+    },
+  });
+  /* <site id="realignment.unlink-native-block-binding" contributes="assertion:RealignmentUnlinkDetachDistinct"/> */
+  commands.register<{ id: string }>({
+    key: unlinkBlockBinding,
+    action: 'structure',
+    contextual: true,
+    args: { type: 'object', additionalProperties: false, required: ['id'], properties: { id: identifier } },
+    prepare({ id }, state) {
+      const target = { owner: state.root.owner, id };
+      if (state.type(target) !== blockBindingType) throw Error('Choose a live Block binding.');
+      return { kind: 'assemble', place: [], retire: [id] };
+    },
+  });
+}

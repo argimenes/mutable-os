@@ -129,8 +129,8 @@ const grid: NavigationPolicy = {
 /** Register four composite definitions together. Grid admission limits columns to integers
  * from 1 through 64, the supported trial layout range; containers alone expose movable
  * content. */
-export function installTopology(registry: Registry) {
-  const blocks = Object.entries(composite).map(([kind, key]) => {
+export function installTopology(registry: Registry, kinds: readonly (keyof typeof composite)[] = Object.keys(composite) as (keyof typeof composite)[]) {
+  const blocks = kinds.map((kind) => [kind, composite[kind]] as const).map(([kind, key]) => {
     const isMargin = kind === 'margin';
     return {
       key,

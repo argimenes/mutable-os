@@ -25,6 +25,7 @@ import {
 import { dialog } from '../../host/window-controls.mjs';
 import { action, el, report } from '../ui.mjs';
 import type { FlintWindow } from './flint-window.mts';
+import { createFlintBlockBindings, unlinkFlintBlockBinding } from './flint-block-bindings.mts';
 import { readFlintState, readResourceOffer } from './flint-state.mts';
 /** One bound file operation. Save/Adoption can borrow this handle without access to
  * the tab collection, DOM projection or public context publication. */
@@ -41,6 +42,8 @@ interface FlintTab {
   /** Per-occurrence scrolling container. */ pane: HTMLElement;
   /** The public presentation and its current logical caret. */ view: MountedEdition;
   /** Revokes this tab's admission callback before its client retires. */ cancelAdmission?: () => void;
+  /** Releases this source's availability to borrowers before the tab lease closes. */
+  withdrawBindingSource?: () => void;
   /** This tab's selectable title. */ button: HTMLButtonElement;
 }
 /** Build an empty tab owner. Subsequent restore or open attempts enrol cleanup before
@@ -55,6 +58,7 @@ export function createFlintTabs(
   const { tabbar, reading, title, fidelity } = window;
   const tabs = new Set<FlintTab>(),
     unresolved = new Set(initialRoutes ?? []);
+  const bindings = createFlintBlockBindings();
   let active: FlintTab | undefined;
   // Only explicit tab choices and open requests advance this sequence. A late
   // acquisition can supply a background tab without reversing a newer user choice.
@@ -140,6 +144,11 @@ export function createFlintTabs(
             demo: !!client.draft && !client.draft.adoptable,
             title: client.name,
             savedReferenceSource: () => client?.savedSource,
+            blockBinding: client.blockBindingScope ? {
+              observe: (address, mount, unavailable) =>
+                bindings.observe(address, client?.blockBindingScope, mount, unavailable),
+              unlink: binding => unlinkFlintBlockBinding(lease, binding),
+            } : undefined,
           });
           view = mounted;
           return mounted.close;
@@ -179,6 +188,7 @@ export function createFlintTabs(
       }
       tabbar.append(tab.button);
       tabs.add(tab);
+      tab.withdrawBindingSource = bindings.register(client);
       const showDirty = () => {
         label.textContent = tab.file.client.name + (tab.file.client.lease.dirty ? ' •' : '');
       };
@@ -191,6 +201,7 @@ export function createFlintTabs(
       return tab;
     } catch (error) {
       constructing?.cancelAdmission?.();
+      constructing?.withdrawBindingSource?.();
       if (constructing) {
         if (active === constructing) {
           active = priorSelection;
@@ -219,6 +230,7 @@ export function createFlintTabs(
       active = undefined;
     }
     t.cancelAdmission?.();
+    t.withdrawBindingSource?.();
     tabs.delete(t);
     t.file.client.release(keep);
     t.button.remove();
@@ -337,6 +349,11 @@ export function createFlintTabs(
     performFileWork,
     selectStoredBinding,
     finishAdoption,
+    selectBindingSource(composed: boolean) {
+      const { file, view } = current();
+      bindings.select(file.client, view.activeTarget(), composed);
+    },
+    insertBinding: () => bindings.insert(current().file.client),
     currentFile: () => current().file,
     currentEdition: () => active?.view,
     currentTarget: () => current().view.activeTarget(),

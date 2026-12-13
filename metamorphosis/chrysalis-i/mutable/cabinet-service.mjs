@@ -252,7 +252,8 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
       });
       let restoreChoice = choice;
       if (g.kind !== 'cabinet' || dir !== g.location) restoreChoice = addChoice('cabinet', dir);
-      return { id, name: path.basename(dir), choice: restoreChoice };
+      const blockBindingScope = createHash('sha256').update('mutable/block-binding@1:' + folder.bindingIdentity).digest('hex');
+      return { id, name: path.basename(dir), choice: restoreChoice, blockBindingScope };
     }
     if (op === 'external') {
       if (g?.kind !== 'external') throw Error('Choose an external file');
