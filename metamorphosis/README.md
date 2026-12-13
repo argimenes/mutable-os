@@ -41,6 +41,7 @@ Follow an editing selection into Scry and back, a Document between Flint and Scr
 | [Nexus-Oriented Engineering](constitution/nexus-oriented-engineering.md) | Read the human architect’s coding praxis for Mutable OS |
 | [Constitution](constitution/principles.md), [intent records](constitution/design-intents.md) and [decisions](decisions/register.md) | Check which commitments have human approval and which contracts remain open |
 | [Text–graph authority](specifications/text-graph-authority.md) and [exchange](specifications/workspace-exchange.md) | Inspect stale citations, unsaved edits and competing external assertions |
+| [Semantic Audit I-A](verification/semantic-audit-i/README.md) | Review the historical authorities, original ontology, instruments and research witnesses |
 | [Source anchors](archaeology/reference-anchors/INDEX.md), [coverage](progress/specification-matrix.md) and [questions](progress/open-questions.md) | Verify witnesses and identify decisions that require a researcher or architect |
 | [Investigation programme](progress/investigation-programme.md) | Locate the Phase V review gate and the proposed scope of Phase VI |
 

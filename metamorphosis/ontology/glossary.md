@@ -776,7 +776,7 @@ These identifiers resolve the short definitions beside the code. The component n
 | <a id="term-preimage"></a>Preimage | Old text or range state needed to reconstruct an edit’s inverse. |
 | <a id="term-preparation-lifetime"></a>Preparation lifetime | Optional expiry of a lookup result. |
 | <a id="term-presentation-role"></a>Presentation role | Relationship a view follows to mount children. |
-| <a id="term-preview"></a>Preview | Caller-owned temporary ranges. |
+| <a id="term-preview"></a>Preview | A temporary effect requested for inspection. In the qualified Research–Edition pairing, Research supplies the request intent and can ask for early withdrawal while its capability is live. The admitting Edition owns the installed temporary ranges and releases them on terminal cleanup. [Qualified pairing](../verification/consolidation-i/semantic-inspection.md#retirement-cleanup-ownership) |
 | <a id="term-preview-bounds"></a>Preview bounds | Temporary rectangle in desktop CSS pixels. |
 | <a id="term-primitive"></a>Primitive | Concrete writer or storage operation returned by a command provider. |
 | <a id="term-profile"></a>Profile | Admitted version of the Mutable JSON file format. |
