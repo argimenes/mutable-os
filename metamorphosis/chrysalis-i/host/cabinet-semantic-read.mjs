@@ -3,7 +3,7 @@
  * [Claim](../../ontology/glossary.md#concept-claim) — authored statement with separately identified incidences.
  * [Trait](../../ontology/glossary.md#concept-trait) — a Claim whose characteristic is recorded by the type-of qualifier.
  */
-import { cabinetKnowledgeTarget } from '@metamorphosis/chrysalis-i1/knowledge/identity';
+import { cabinetKnowledgeTarget, isCabinetKnowledgeTarget } from '@metamorphosis/chrysalis-i1/knowledge/identity';
 
 function attribution(row) {
   return {
@@ -40,6 +40,37 @@ const discoveryFamilies = Object.freeze({
   claims: { table: 'Claim', label: "coalesce(expression, '')" },
   relationships: { table: 'Relationship', label: 'typename' },
 });
+
+/** Translate qualified predicates into the existing canonical Claim query.
+ * The cursor and revision describe the same Cabinet page sequence. */
+/* <site id="realignment.inquire-cabinet-claims" contributes="assertion:RealignmentRoleAwareInquiry"/> */
+export function inquireCabinetClaims(foundation, query) {
+  const cabinet = foundation.vaultGuid;
+  if (query?.cabinet !== cabinet) throw Error('Choose the active Cabinet');
+  function predicates(entries = []) {
+    if (!Array.isArray(entries) || entries.length > 32) throw Error('Too many Claim predicates');
+    return entries.map(({ role, entity }) => {
+      if (!isCabinetKnowledgeTarget(entity, 'entities') || entity.cabinet !== cabinet)
+        throw Error('Choose an Entity in this Cabinet');
+      if (typeof role !== 'string' || !role.trim() || role.length > 256) throw Error('Specify an exact role');
+      return { role, entityGuid: entity.id };
+    });
+  }
+  const { typename, limit = 30, after, revision } = query;
+  const result = foundation.semantics({
+    op: 'query', recordType: 'Claim', limit, after, revision,
+    filters: typename ? { typename } : {},
+    participants: predicates(query.participants), qualifiers: predicates(query.qualifiers),
+  });
+  return {
+    cabinet, complete: result.complete, hasMore: !result.complete,
+    nextAfter: result.nextAfter, revision: result.revision,
+    rows: result.items.map(row => ({
+      id: row.guid, target: cabinetKnowledgeTarget(cabinet, 'claims', row.guid),
+      name: row.expression || row.typename || row.guid, type: row.typename, revision: row.revision,
+    })),
+  };
+}
 
 /** Enforce a common byte limit after joining a detached exact-read result. */
 function limitInspectionResponse(result) {

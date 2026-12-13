@@ -92,6 +92,8 @@ export interface HistoricalReferenceView {
   }[];
 }
 export interface KnowledgeReader {
+  /** Optional explicit Claim query. All predicates use exact Cabinet Entity targets. */
+  inquireClaims?(query: ClaimInquiry, signal?: AbortSignal): Promise<ClaimInquiryPage>;
   /** Retirement of the pinned acquisition, if the provider has a continuous scope. */
   readonly lifetime?: AbortSignal;
   /** Families this provider can discover. Legacy readers expose their existing catalogue. */
@@ -178,10 +180,56 @@ export interface EntityWriter {
     origin?: string;
   }): Promise<KnowledgeRecord>;
 }
+/** A role predicate belongs to its named incidence family and exact Cabinet Entity. */
+export interface ClaimPredicate {
+  readonly role: string;
+  readonly entity: KnowledgeTarget;
+}
+export interface ClaimInquiry {
+  /** Durable scope reused on every page. */ readonly cabinet: string;
+  /** Optional canonical statement kind. */ readonly typename?: string;
+  /** Independent conjunctive participation predicates. */ readonly participants: readonly ClaimPredicate[];
+  /** Independent conjunctive applicability predicates. */ readonly qualifiers: readonly ClaimPredicate[];
+  /** Maximum number of statements in this page, from 1 to 100. */ readonly limit: number;
+  /** Keyset continuation tied to the server revision. */ readonly after?: string;
+  /** Graph revision returned by the previous page. Omit for a new sequence. */ readonly revision?: number;
+}
+export interface ClaimInquiryPage {
+  /** Actual Cabinet inspected by the writer-owned reader. */ readonly cabinet: string;
+  /** Bounded detached statements in GUID order. */ readonly rows: readonly KnowledgeRecord[];
+  /** True if this page has no unseen continuation. */ readonly complete: boolean;
+  /** Whether the next page can be requested at this revision. */ readonly hasMore: boolean;
+  /** Opaque continuation for the same query. */ readonly nextAfter?: string;
+  /** Store revision for the page. */ readonly revision: number;
+}
+export interface ClaimDraftIncidence {
+  /** Stable incidence identity retained on edit and exact retry. */ readonly id: string;
+  /** Participant or qualifier role in its enclosing array. */ readonly role: string | null;
+  /** Exact qualified Entity endpoint. */ readonly target: KnowledgeTarget;
+}
+export interface ClaimDraftCommit {
+  /** Durable Cabinet governing the Claim and every incidence. */ readonly cabinet: string;
+  /** Identified Claim, preassigned before creation. */ readonly id: string;
+  /** Logical write identity retained on equivalent retry. */ readonly operationId: string;
+  /** Observed Claim revision, or null for creation. */ readonly expected: number | null;
+  /** Authored canonical kind, including absence. */ readonly kind: string | null;
+  /** Authored expression, including absence. */ readonly expression: string | null;
+  /** Ordered participants. */ readonly participants: readonly ClaimDraftIncidence[];
+  /** Ordered qualifiers. */ readonly qualifiers: readonly ClaimDraftIncidence[];
+}
+export interface ClaimWriter {
+  /** Resolve the current Cabinet through this acquired writer. */ identify(): Promise<string>;
+  /** Capture the originating local participation before dispatch. */ captureOrigin(): string | undefined;
+  /** Submit or recover this unchanged command through the durable ledger. */
+  commitClaim(change: ClaimDraftCommit, origin: string | undefined): Promise<{
+    readonly id: string; readonly revision: number; readonly target: KnowledgeTarget;
+  }>;
+}
 /** Independent read and mutation capabilities accepted by CARDex. */
 export interface CardexCapabilities {
   /** Query role. */ reader: KnowledgeReader;
   /** Optional revision-checked Entity writer. */ entityWriter?: EntityWriter;
+  /** Optional independently acquired Claim writer. */ claimWriter?: ClaimWriter;
   /** Optional session record editor with deletion and restoration. */ write?: KnowledgeService['write'];
 }
 /** Cabinet service keeps the previously published write entry point alongside capability discovery. */

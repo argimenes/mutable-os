@@ -65,7 +65,7 @@ export function createCabinetKnowledgeAccess(
       check();
       signal?.throwIfAborted();
       /* <site id="knowledge.dispatch-pinned-mutation" contributes="assertion:VerticalArchitecturalRealisationTrace"/> */
-      const writes = op === 'knowledge-write' || op === 'knowledge-confirm-reference';
+      const writes = ['knowledge-write', 'knowledge-confirm-reference', 'knowledge-commit-claim'].includes(op);
       const readScope = signal ? AbortSignal.any([owner, signal]) : owner;
       const result = await transport.call(op, { root: activation.root, ticket, ...request }, writes ? undefined : readScope);
       // A committed operation can acknowledge after acquisition retirement.
@@ -161,6 +161,9 @@ export function createCabinetKnowledgeAccess(
         if (!families.includes(kind)) throw Error('Unsupported Knowledge family');
         return invoke('knowledge-search', { query, kind }, signal);
       },
+      inquireClaims(query, signal) {
+        return invoke('knowledge-inquire-claims', { query }, signal);
+      },
       observe(changed, signal) {
         if (!eligible()) return () => {};
         const registration = new AbortController();
@@ -179,6 +182,15 @@ export function createCabinetKnowledgeAccess(
       },
     };
     if (role === 'reader') return reader;
+    if (role === 'claim-writer') return {
+      async identify() { return (await acquireTicket()).cabinet; },
+      captureOrigin: readParticipation,
+      commitClaim(change, origin) {
+        return invoke('knowledge-commit-claim', {
+          change, origin: origin ?? readParticipation(), participation: readParticipation(),
+        });
+      },
+    };
     if (role === 'reconciler') return {
       ...reader,
       captureOrigin: readParticipation,

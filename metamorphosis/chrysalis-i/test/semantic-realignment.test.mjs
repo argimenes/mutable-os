@@ -19,7 +19,7 @@ function openDisposableCabinet(t) {
   return store;
 }
 
-const actor = { id: randomUUID(), name: 'Researcher', kind: 'Human' };
+const actor = { id: randomUUID(), name: 'Researcher', createdUtc: '2026-12-13T00:00:00.000Z' };
 const participation = { actor, check() {}, checkOrigin() {} };
 
 test('qualified Claim inquiry matches independent roles and qualifiers, without lexical or textual evidence requirements', t => {

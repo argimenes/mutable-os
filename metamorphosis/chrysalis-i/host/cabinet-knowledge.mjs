@@ -14,7 +14,7 @@ import { regularFile } from '../../../src/knowledge-sqlite/paths.mjs';
 import { lockCabinetIdentity, lockVaultEstablishment, inspectVaultScope } from '../../../src/knowledge-sqlite/vault-scope.mjs';
 import { compileEntityQuery } from '../../../src/knowledge-sqlite/cardex-query.mjs';
 import { cabinetKnowledgeTarget, isCabinetKnowledgeTarget } from '@metamorphosis/chrysalis-i1/knowledge/identity';
-import { discoverSemanticRecords, inspectSemanticRecord } from './cabinet-semantic-read.mjs';
+import { discoverSemanticRecords, inquireCabinetClaims, inspectSemanticRecord } from './cabinet-semantic-read.mjs';
 import { guid, historicalGuid } from '../../../src/knowledge-sqlite/canonical-ledger.mjs';
 
 function authorityError(code, message, cause) {
@@ -139,6 +139,55 @@ export function openCabinetKnowledge(root) {
           rows: db.prepare('SELECT guid AS id,name,typename,revision,deletedUtc FROM Entity e WHERE ' +
             filter + ' ORDER BY ' + order[sort] + ',e.guid LIMIT ? OFFSET ?').all(...args, limit, offset).map(asRecord),
         }))());
+      },
+      /** Read a bounded semantic page in this Cabinet. The lexical reader stays independent. */
+      inquireClaims(query) {
+        verifyCurrentStore();
+        return inquireCabinetClaims(foundation, query);
+      },
+      /** Commit one explicit draft through the existing canonical ledger.
+       * The captured participation supplies attribution, distinct from Subject or AccordingTo. */
+      /* <site id="realignment.cabinet-claim-commit" contributes="assertion:RealignmentClaimTraitAuthorship assertion:RealignmentIndependentDomainExistence"/> */
+      commitClaim(change, eligible, participation) {
+        verifyCurrentStore();
+        if (change?.cabinet !== cabinet) throw Error('Choose the active Cabinet');
+        const { id, operationId, expected, kind, expression } = change;
+        guid(id);
+        guid(operationId);
+        if (kind !== null && typeof kind !== 'string' || expression !== null && typeof expression !== 'string')
+          throw Error('Supply a Claim kind and expression, or null');
+        if (expected !== null && (!Number.isSafeInteger(expected) || expected < 0))
+          throw Error('Expected Claim revision required');
+        const incidences = rows => {
+          if (!Array.isArray(rows) || rows.length > 100) throw Error('Claim incidence budget exceeded');
+          return rows.map(row => {
+            if (!isCabinetKnowledgeTarget(row.target, 'entities') || row.target.cabinet !== cabinet)
+              throw Error('Choose an Entity in this Cabinet');
+            return { guid: guid(row.id), role: row.role, entityGuid: row.target.id };
+          });
+        };
+        const prior = foundation.operationOutcome(operationId);
+        if (prior.status === 'unavailable') throw authorityError('uncertain', prior.diagnostics.join(' · '));
+        const retry = prior.status === 'committed';
+        const actor = retry ? undefined : participation?.actor;
+        if (!retry && !actor) throw Error('Select a Profile with a declared Actor before committing.');
+        const check = () => {
+          eligible();
+          verifyCurrentStore();
+          participation?.check();
+          if (!retry) participation.checkOrigin();
+        };
+        const result = foundation.semantics({
+          op: 'commit-claim', recordType: 'Claim', guid: id, operationId,
+          actorGuid: retry ? prior.actorGuid : actor.id,
+          expectedRevision: expected, kind, expression,
+          participants: incidences(change.participants), qualifiers: incidences(change.qualifiers),
+        }, check, actor);
+        const record = result.record;
+        return { committed: !retry, record: {
+          id: record.guid, target: cabinetKnowledgeTarget(cabinet, 'claims', record.guid),
+          expression: record.expression, revision: record.revision,
+        } };
       },
       /** Admit the opted-in plain fields through canonicalEntities. The ledger
        * checks activation in the transaction and commits the receipt with the

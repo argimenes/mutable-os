@@ -178,8 +178,26 @@ function query(db,request,check){
  const incidences=t==='Claim'?[['participants','ClaimParticipant','claimGuid'],['qualifiers','ClaimQualifier','claimGuid']]:t==='DataPoint'?[['dimensions','DataPointDimension','dataPointGuid']]:[];
  for(const [key,child,parent]of incidences){
   const rows=request[key]??[];if(!Array.isArray(rows)||rows.length>32)throw Error('Invalid incidence query');
-  for(const row of rows){check();if(!row||typeof row!=='object'||Array.isArray(row)||Object.keys(row).some(k=>!['role','entityGuid'].includes(k)))throw Error('Invalid incidence filter');const terms=[`x.${parent}=r.guid`];for(const f of ['role','entityGuid'])if(own(row,f)){if(f==='entityGuid')guid(row[f]);else text(row[f],child==='ClaimParticipant',256);if(row[f]===null)terms.push(`x.${f} IS NULL`);else{terms.push(`x.${f}=?`);args.push(row[f]);}}
-   where.push(`EXISTS(SELECT 1 FROM ${child} x WHERE ${terms.join(' AND ')})`);
+  for (const row of rows) {
+   check();
+   if (!row || typeof row !== 'object' || Array.isArray(row) ||
+       Object.keys(row).some(k => !['role', 'entityGuid'].includes(k))) throw Error('Invalid incidence filter');
+   const terms = [];
+   for (const field of ['role', 'entityGuid']) {
+    if (!own(row, field)) continue;
+    if (field === 'entityGuid') historicalGuid(row[field]);
+    else text(row[field], child === 'ClaimParticipant', 256);
+    if (row[field] === null) terms.push(`x.${field} IS NULL`);
+    else {
+     terms.push(`x.${field}=?`);
+     args.push(row[field]);
+    }
+   }
+   // An exact Entity predicate can begin at its incidence index instead
+   // of enumerating unrelated Claims. Each predicate keeps its own role.
+   if (t === 'Claim' && own(row, 'entityGuid'))
+    where.push(`r.guid IN (SELECT x.${parent} FROM ${child} x WHERE ${terms.join(' AND ')})`);
+   else where.push(`EXISTS(SELECT 1 FROM ${child} x WHERE ${[`x.${parent}=r.guid`, ...terms].join(' AND ')})`);
   }
  }
  if(t==='DataPoint'&&request.dataSetGuids!==undefined){
@@ -193,12 +211,64 @@ function query(db,request,check){
  const rows=db.prepare(`SELECT r.* FROM ${t} ${alias}${clause} ORDER BY ${orderedParent?'r.ordinal,r.guid':`r.${identity(t)}`} LIMIT ?`).all(...args,limit+1),complete=rows.length<=limit;
  return {items:rows.slice(0,limit).map(wire),complete,nextAfter:complete?undefined:orderedParent?JSON.stringify([rows[limit-1].ordinal,rows[limit-1].guid]):rows[limit-1][identity(t)],diagnostics:[]};
 }
-export const semanticMutation=r=>r?.op==='identity-commit'||r?.op==='batch'||['create','add','update','remove'].includes(r?.op);
+/** Save a Claim draft and its ordered incidences as one canonical revision.
+ * The ledger calls this inside its write transaction. It preserves unedited
+ * evidence and incidence attributes, and rolls back on any stale or invalid row. */
+/* <site id="canonical.commit-claim-draft" contributes="assertion:RealignmentClaimTraitAuthorship assertion:RealignmentDraftCommandBoundary"/> */
+function commitClaimDraft(db, ctx, input) {
+ const { guid: id, expectedRevision, kind, expression, participants, qualifiers } = input;
+ guid(id);
+ const source = read(db, 'Claim', id);
+ if (expectedRevision === null ? !!source : source?.revision !== expected(expectedRevision))
+  throw Error('Claim revision changed or missing');
+ const groups = [[participants, 'ClaimParticipant'], [qualifiers, 'ClaimQualifier']];
+ const ids = new Set();
+ const plans = groups.map(([draft, table]) => {
+  if (!Array.isArray(draft) || draft.length > 100) throw Error('Claim incidence budget exceeded');
+  const existing = db.prepare(`SELECT * FROM ${table} WHERE claimGuid=? LIMIT 101`).all(id);
+  if (existing.length > 100) throw Error('Claim has incidences outside the editable window');
+  const before = new Map(existing.map(row => [row.guid, row]));
+  const next = draft.map(({ guid: child, role, entityGuid }, ordinal) => {
+   guid(child);
+   if (ids.has(child)) throw Error('An incidence must have its own identity');
+   ids.add(child);
+   const old = before.get(child);
+   if (!old && read(db, table, child)) throw Error('Incidence belongs to a different Claim');
+   if ((!old || old.entityGuid !== entityGuid || old.role !== role) &&
+       present(db, 'Entity', entityGuid).deletedUtc) throw Error('Choose an available Entity');
+   return { guid: child, role, entityGuid, ordinal, old };
+  });
+  return { table, existing, next };
+ });
+ if (kind === 'Trait' && (!participants.some(item => item.role === 'Subject') ||
+     !qualifiers.some(item => item.role === 'type-of')))
+  throw Error('Trait requires a subject and a characteristic Concept');
+
+ const header = write(db, ctx, 'Claim', {
+  op: source ? 'update' : 'create', guid: id, kind, expression, expectedRevision,
+ });
+ for (const { table, existing, next } of plans) {
+  for (const row of existing)
+   if (!ids.has(row.guid)) write(db, ctx, table, {
+    op: 'remove', guid: row.guid, expectedRevision: row.revision,
+   }, { aggregate: true });
+  for (const { old, ...row } of next) {
+   if (old && old.role === row.role && old.entityGuid === row.entityGuid && old.ordinal === row.ordinal) continue;
+   write(db, ctx, table, {
+    ...row, claimGuid: id, op: old ? 'update' : 'add', expectedRevision: old?.revision,
+   }, { aggregate: true });
+  }
+ }
+ return header;
+}
+
+export const semanticMutation=r=>r?.op==='identity-commit'||r?.op==='batch'||r?.op==='commit-claim'||['create','add','update','remove'].includes(r?.op);
 /** Typed canonical operations; shared transaction ledger owns audit and revisions. */
-export function canonicalSemantics(db,ledger,request,check=()=>{}){
+export function canonicalSemantics(db,ledger,request,check=()=>{},declaredActor){
  check();if(!request||typeof request!=='object'||Buffer.byteLength(JSON.stringify(request))>32768)throw Error('Semantic request budget exceeded');
  if(['identity-preview','identity-commit'].includes(request.op))return resolveDocumentEntity(db,ledger,request,check);
  if(semanticMutation(request))return ledger.mutate(request,ctx=>{
+  if(request.op==='commit-claim')return commitClaimDraft(db,ctx,request);
   if(request.op==='batch'){
    if(!Array.isArray(request.commands)||!request.commands.length||request.commands.length>100)throw Error('Canonical batch budget exceeded');
    const results=[];for(const command of request.commands){check();if(own(command,'operationId')||own(command,'actorGuid'))throw Error('Batch operation identity/Actor belong to the outer mutation');if(command.recordType==='Entity'||command.recordType==='Relationship'){
@@ -210,7 +280,7 @@ export function canonicalSemantics(db,ledger,request,check=()=>{}){
    return {results};
   }
   return write(db,ctx,request.recordType,request);
- },check);
+ },check,declaredActor);
  return db.transaction(()=>{
   check();const revision=sqlRevision(db);if(request.revision!==undefined&&request.revision!==revision)throw Error('Canonical query snapshot expired');let result;
   if(request.op==='current')result={};

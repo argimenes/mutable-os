@@ -138,7 +138,7 @@ function openValidatedFoundation({ vault, readOnly = false, initialize: create =
       cache(request, check) { active(); check?.(); if(request.op!=='get')writable(); return sharedCache(mutable,request); },
       cardex(request, check) { active(); if(request.op==='semantic')semanticActive(); if(['save','delete','restore','bulk-state'].includes(request.op)||request.op==='semantic'&&request.command?.op!=='get')writable(); return canonicalCardex(mutable,ledger,request,check); },
       propositions(request, check) { active(); if(!thesisEnabled)throw Error('Thesis is disabled'); if(propositionMutation(request.op))writable(); return canonicalPropositions(mutable,ledger,request,check); },
-      semantics(request, check) { semanticActive(); if(semanticMutation(request))writable(); return canonicalSemantics(mutable,ledger,request,check); },
+      semantics(request, check, actor) { semanticActive(); if(semanticMutation(request))writable(); return canonicalSemantics(mutable,ledger,request,check,actor); },
       /** Borrow the existing ledger for an attributed interpretation. This
        * port never grants the caller direct write access to the statements. */
       confirmReference(request, admission) {

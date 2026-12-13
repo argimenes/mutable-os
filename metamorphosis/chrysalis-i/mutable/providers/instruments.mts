@@ -149,6 +149,7 @@ export function createCardexDefinition(knowledge: Supplied<CardexCapabilities>):
   // Application definition owns unconfirmed operations across forced remounts
   // during this Desktop session. Each key is the writer's durable Cabinet ID.
   const recovery = new Map();
+  const claimRecovery = new Map();
   return {
     key: 'mutable/cardex@1',
     title: 'Cardex',
@@ -165,7 +166,7 @@ export function createCardexDefinition(knowledge: Supplied<CardexCapabilities>):
         const cabinet = await port.reader.referenceCabinet?.(signal).catch(() => undefined);
         signal.throwIfAborted();
         return source.inspect(cabinet);
-      }, recovery);
+      }, recovery, claimRecovery);
       /* <site id="cardex.receive-entity-inspection" contributes="assertion:IndependentKnowledgeNavigation"/> */
       return { ...catalogue, open: request => catalogue.inspectEntity(request.value) };
     },

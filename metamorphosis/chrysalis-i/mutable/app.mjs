@@ -12,7 +12,7 @@ import { mediaServices } from '@metamorphosis/chrysalis-i1/media';
 import { startDesktop } from '@metamorphosis/chrysalis-i1/desktop/browser';
 import { createResourceService } from './resources.mjs';
 import { connectDesktop } from './transport.mjs';
-import { createGraphGateway, graphGatewayKey, graphRead, graphReconcile, graphWrite } from './graph-gateway.mjs';
+import { createGraphGateway, graphGatewayKey, graphRead, graphReconcile, graphWrite, graphClaimWrite } from './graph-gateway.mjs';
 import { createDocumentGateway, requireDocumentGateway } from './document-gateway.mts';
 import { createIdentificationGateway, localIdentification, writeParticipation } from './identification-gateway.mjs';
 import { createLERDefinition, createScryDefinition, createMinimapDefinition, createCardexDefinition } from './providers/instruments.mts';
@@ -72,7 +72,7 @@ export async function startBundledDesktop(additionalAgents = [], researchPresent
           return token();
         }, (grant, role) => {
           const consumer = shell.host.authenticate(grant)?.definition;
-          return consumer === (role === 'writer' ? 'mutable/cardex@1' : 'mutable/ler@1');
+          return consumer === (role === 'reconciler' ? 'mutable/ler@1' : 'mutable/cardex@1');
         }),
         flintDefinition(requireDocumentGateway, environment, {
           saveLayout: shell.saveLayout,
@@ -115,7 +115,9 @@ export async function startBundledDesktop(additionalAgents = [], researchPresent
           },
           researchPresenter,
         ),
-        createCardexDefinition(context => requireKnowledge(context, graphWrite)),
+        createCardexDefinition(context => ({
+          ...requireKnowledge(context, graphWrite), claimWriter: context.service(graphClaimWrite),
+        })),
       ];
     },
   });
