@@ -1,6 +1,6 @@
 # Proposed priorities for I-B through I-E
 
-**TO-BE investigation proposals.** Each phase needs its own architectural decision. The sequences below name evidence to seek and observations that would discriminate the proposed readings.
+**TO-BE investigation proposals.** Each phase needs its own architectural decision. Carry each case across the relevant evolutionary stages, test it against the architect’s explanation of the intended activity, and locate the first meaningful change in contemporary Mutable. The sequences below name evidence and discriminating observations for the eventual realignment.
 
 | Phase | First investigation | Evidence to carry forward and comparison criterion |
 | --- | --- | --- |
@@ -9,7 +9,11 @@
 | **I-D · Conjunction of Text and Knowledge** | Trace the May 1471 time/Claim/Entity/footnote overlaps and the Savonarola annotations as independently addressable Text and graph witnesses. Recover graph-side comment and intertext evidence if supplied. | Test exact retrieval and an edit in both directions with changed extents, missing target, surviving Claim without evidence, and a preserved mark after an unrelated graph mutation. Retain source date disagreement and historical line endings through coordinate conversion. Keep Flint's no-unrelated-work criterion in any later executable qualification. [Q3 and Q5](findings.md#questions-for-architectural-disposition) · [Consolidation I qualification](../consolidation-i/acceptance.md#trunk-qualification-and-milestone-report) |
 | **I-E · Atlas of Semantic Instruments** | Start with three research tasks spanning tools, then expand to the complete [inventory](instruments.md). Recover a role-filtered dated source passage, an attributed Trait alongside an opposing assessment, and a curation task with a named transfer boundary. | Compare actual required inputs, joins, result grain, source return and mutation effects across contemporary instruments. Single-purpose UI and more than one application can each preserve an intellectual workflow. Ask for screenshots or recordings only where they add evidence about interaction. |
 
-Record discrepancies with their first proven boundary and original witness before proposing reconciliation in I-F.
+## From concordance to authorised realignment
+
+Bring the comparisons to I-F with the recovered distinction, the intended experience, the first proven change and its consequence. Ask the architect to resolve material ambiguities, confirm intentional evolution and determine which discrepancies warrant changes to the ontology, architecture and implementation. A deliberate evolution or an enrichment can call for a preservation duty. Where a confirmed meaning has drifted, the architect decides the scope and order of realignment. [Architectural Mandate](../../constitution/semantic-triangulation.md#2-principle-of-architectural-mandate)
+
+For each authorised change, reconcile the confirmed meaning with the existing ontology and Semantica obligations. Specify the intended outcome and preservation duties. Use Semantica TDD to derive discriminating tests before implementation, preserve reproducible baseline failures, translate the authorised change, qualify it through the normal entry point, then update the registers and evidence. This sequence conserves the clarified meaning and leaves an account of why it changed. The current commission ends with I-A's submission for review. [Semantica development lifecycle](../../constitution/semantica.md#development-lifecycle)
 
 ## Glossary
 

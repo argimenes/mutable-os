@@ -1,6 +1,6 @@
 # Historical Authority Register
 
-**AS-IS · I-A · 13 December 2026.** Repository names identify sources. Authority attaches to the historical practice each source witnesses. Git author metadata and adjacent records support attribution. They do not certify the provenance of every line, dependency or accrued feature.
+**AS-IS · I-A · 13 December 2026.** Each source has evidential authority for the historical practices it witnesses. The graph can show what could be represented and queried, the interface can show what a researcher could express, and the Block-tree can show how a composition was constituted. Their scopes overlap and no single historical manifestation exhausts the project's intellectual identity. The architect's testimony and decisions govern intended meaning where the witnesses diverge. Git author metadata and adjacent records support source attribution. [Programme objective](README.md)
 
 | Register | Revision, location and period | Provenance and domain | Primary material and limits |
 | --- | --- | --- | --- |
