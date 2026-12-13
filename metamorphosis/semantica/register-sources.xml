@@ -16,6 +16,7 @@
   <adopt path="revisions/conservation-and-temporal-opportunity.xml" />
   <adopt path="revisions/semantic-triangulation.xml" />
   <adopt path="revisions/semantic-foundations.xml" />
+  <adopt path="revisions/semantic-realignment-i.xml" />
   <siteScope path="metamorphosis/chrysalis-i" />
   <siteScope path="src/knowledge-sqlite" />
 </registerSources>

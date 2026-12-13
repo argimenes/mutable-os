@@ -938,4 +938,174 @@
     <when>Examine whether each is conceptually legitimate and what contextual information is required by its actual workflow.</when>
     <ensures>No compulsory truth verdict or documentary evidence is inferred. Rich optional role-bearing context remains possible without being demanded of every personal knowledge-management statement. No claim is made that the current implementation already qualifies all these cases.</ensures>
   </scenario>
+  <scenario id="Realignment.GraphFirstLastWitness" exercises="assertion:RealignmentIndependentDomainExistence assertion:StatementAndTraitEpistemicHospitality" boundary="authority" origin="revisions/semantic-realignment-i.xml#Realignment.GraphFirstLastWitness">
+    <given>An independently authored Claim with no witness and a native Document with a later reference to it.</given>
+    <when>Add a first reference, save, change its extent, remove it, then delete a disposable Document by its admitted operation.</when>
+    <ensures>The Claim exists before the witness and survives its last removal and Document deletion, with unchanged graph-owned identity/content/revision unless separately authorised. The derived witness membership reflects withdrawal; no implicit graph mutation.</ensures>
+  </scenario>
+  <scenario id="Realignment.AnnotationOriginNotOwnership" exercises="assertion:RealignmentIndependentDomainExistence assertion:RealignmentClaimTraitAuthorship" boundary="authority" origin="revisions/semantic-realignment-i.xml#Realignment.AnnotationOriginNotOwnership">
+    <given>An admitted annotation workflow that creates a Claim or Trait via the Graph writer and links it via the Document writer.</given>
+    <when>Create it, remove the authored annotation, reopen the Document and inspect the record independently.</when>
+    <ensures>The new record has independent graph identity, not Document ownership. Removing the annotation does not erase it. If no integrated creation path exists, exercise the two real independent operations and disclose the missing workflow rather than fabricate it.</ensures>
+  </scenario>
+  <scenario id="Realignment.EnrichmentRebuild" exercises="assertion:RealignmentProjectionEnrichmentConservation assertion:StandoffPluralityAndDomainSovereignty" boundary="persistence" origin="revisions/semantic-realignment-i.xml#Realignment.EnrichmentRebuild">
+    <given>An actually admitted mark projection with a separately authorised graph association; an unrelated independent Graph record.</given>
+    <when>Change the source extent, rebuild the derived projection, withdraw the source mark and exercise the existing cleanup path.</when>
+    <ensures>Independent enrichment and unrelated Knowledge survive; obsolete occurrence is not presented as current. A policy-blocked cleanup is explicitly deferred without preventing native Document Save. Use an actual admitted projection, or record the unimplemented boundary; no synthetic success.</ensures>
+  </scenario>
+  <scenario id="Realignment.GraphTargetRetirement" exercises="assertion:RealignmentIndependentDomainExistence assertion:DocumentReferentialIndependence" boundary="authority" origin="revisions/semantic-realignment-i.xml#Realignment.GraphTargetRetirement">
+    <given>A native Document with recognised Entity, Claim or Relationship reference and a corresponding live Graph record.</given>
+    <when>Retire the target in Graph, disconnect reader, edit unrelated text and Save/reopen; restore availability if supported.</when>
+    <ensures>Document marks retain exact values, are independently editable and saveable, and diagnostics distinguish retired, missing and unavailable. No Graph operation silently authors a Document change.</ensures>
+  </scenario>
+  <scenario id="Realignment.CardinalFiveRoles" exercises="assertion:RealignmentRoleAwareInquiry assertion:RealignmentInquiryInstrumentAccess" boundary="identity" origin="revisions/semantic-realignment-i.xml#Realignment.CardinalFiveRoles">
+    <given>W02 historical Cardinal Claim with five recorded role/Agent pairs, type, Time and optional witness.</given>
+    <when>Use the normal instrument to query each role by selected qualified Entity, inspect exact Claim, then swap one role and query a same-name other Entity.</when>
+    <ensures>All recorded pairs and qualifiers survive. Only correct role/identity combinations return the intended Claim; wrong-role and wrong-target controls exclude it unless independently matching. No lexical name fallback.</ensures>
+  </scenario>
+  <scenario id="Realignment.LexicalVersusSemantic" exercises="assertion:RealignmentRoleAwareInquiry assertion:RealignmentInquiryInstrumentAccess" boundary="coherence" origin="revisions/semantic-realignment-i.xml#Realignment.LexicalVersusSemantic">
+    <given>A Claim whose expression omits its Subject name and a second Claim whose expression contains that name but has a different Subject.</given>
+    <when>Search literal text and independently request Claims for the first Subject.</when>
+    <ensures>Results differ correctly by query kind; exact participant search returns the first and excludes the second. Navigation preserves target identity and no read mutates data.</ensures>
+  </scenario>
+  <scenario id="Realignment.RoleQualifierIndependence" exercises="assertion:RealignmentRoleAwareInquiry" boundary="identity" origin="revisions/semantic-realignment-i.xml#Realignment.RoleQualifierIndependence">
+    <given>Three Claims with Florence as a participant in the destination role, a geographical applicability qualifier, or both.</given>
+    <when>Query destination, qualifier and their conjunction using the exact Florence identity.</when>
+    <ensures>Each filter traverses the appropriate incidence; conjunction selects only both. A swapped role, unrelated Cabinet or same-label Entity cannot satisfy the constraint.</ensures>
+  </scenario>
+  <scenario id="Realignment.OptionalEvidenceInquiry" exercises="assertion:RealignmentRoleAwareInquiry assertion:StatementAndTraitEpistemicHospitality" boundary="coherence" origin="revisions/semantic-realignment-i.xml#Realignment.OptionalEvidenceInquiry">
+    <given>A Claim with no witness or date, W03 goldsmith attribution, and a dated source-linked Claim.</given>
+    <when>Run general role inquiry and exact inspection; separately run a source-linked timeline where available.</when>
+    <ensures>General inquiry includes the appropriate no-witness record; timeline-specific filters remain local to its question. Distinct characteristic Concept, Trait, speaker, Actor and optional Time are visible.</ensures>
+  </scenario>
+  <scenario id="Realignment.BoundedQueryPage" exercises="assertion:RealignmentRoleAwareInquiry assertion:RealignmentBoundedWorkPreservation" boundary="coherence" origin="revisions/semantic-realignment-i.xml#Realignment.BoundedQueryPage">
+    <given>Enough exact matching and nonmatching Claims to fill several pages, with a stable snapshot or existing revision policy.</given>
+    <when>Request consecutive pages, alter a relevant record, refresh, then exercise empty, unavailable and stale results.</when>
+    <ensures>Ordering and continuation are explicit; no duplicate or silently omitted matches under the stated snapshot policy. Changes invalidate/refresh correctly or report changed scope; empty is not failure. Count query work with unrelated data growth.</ensures>
+  </scenario>
+  <scenario id="Realignment.GraphFirstAuthoring" exercises="assertion:RealignmentClaimTraitAuthorship assertion:RealignmentDraftCommandBoundary" boundary="authority" origin="revisions/semantic-realignment-i.xml#Realignment.GraphFirstAuthoring">
+    <given>Eligible Graph writer and independent Document with no selected text.</given>
+    <when>Create a Claim with multiple roles, no witness, and optional absent Time; cancel a second draft; inspect saved record.</when>
+    <ensures>Exactly one explicit accepted graph mutation; roles and qualifiers persist and no Document/evidence is fabricated. Cancel and inspection author nothing.</ensures>
+  </scenario>
+  <scenario id="Realignment.TraitPlurality" exercises="assertion:RealignmentClaimTraitAuthorship assertion:StatementAndTraitEpistemicHospitality" boundary="identity" origin="revisions/semantic-realignment-i.xml#Realignment.TraitPlurality">
+    <given>W03 divergent Savonarola Traits and two new same-label Traits with distinct attribution or Time.</given>
+    <when>Inspect the historical statements, author the new Traits and query by subject, characteristic and speaker.</when>
+    <ensures>All identities and independent context remain distinct, historical date discrepancy remains visible as data, no automatic truth verdict or classification overwrite, and no evidence requirement is invented.</ensures>
+  </scenario>
+  <scenario id="Realignment.StaleDraftAndReceipt" exercises="assertion:RealignmentDraftCommandBoundary assertion:AttributedKnowledgeCommit" boundary="lifetime" origin="revisions/semantic-realignment-i.xml#Realignment.StaleDraftAndReceipt">
+    <given>Two editors with one record revision, one stale writer, and a delayed acknowledgement from a live admitted write.</given>
+    <when>Commit A; attempt stale B; retire the instrument before A acknowledgement; recover the operation via the existing receipt path.</when>
+    <ensures>Stale B refuses without loss of A. A is acknowledged only through its established outcome; no second mutation or authority renewal, no fabricated success. Independent peer survives.</ensures>
+  </scenario>
+  <scenario id="Realignment.SameGuidDifferentCabinet" exercises="assertion:RealignmentDraftCommandBoundary assertion:RealignmentInstrumentScopedDelivery" boundary="identity" origin="revisions/semantic-realignment-i.xml#Realignment.SameGuidDifferentCabinet">
+    <given>Two Cabinets have the same record GUID and different content, with pending reads and a captured draft.</given>
+    <when>Switch Cabinet before old delivery/commit; reacquire the first Cabinet under a new activation.</when>
+    <ensures>The old scope cannot deliver or write into the other Cabinet or new activation; a fresh eligible acquisition is required. Draft cannot silently retarget.</ensures>
+  </scenario>
+  <scenario id="Realignment.W09NativeAdoption" exercises="assertion:RealignmentAssociationCitationIdentity assertion:RealignmentRelationshipMarkAdmission" boundary="persistence" origin="revisions/semantic-realignment-i.xml#Realignment.W09NativeAdoption">
+    <given>W09 imported .ink with historical father/son citation and surrounding properties.</given>
+    <when>Open through the public media path, adopt, edit nearby text, Save/reopen and inspect the exact association.</when>
+    <ensures>Document is editable; mark ID, target, direction, metadata and rebased extent survive; other marks and source preservation policy remain intact. Exact import mapping reaches the intended association, not a fabricated simple edge.</ensures>
+  </scenario>
+  <scenario id="Realignment.DistinctAssociationSameEndpoints" exercises="assertion:RealignmentAssociationCitationIdentity assertion:RealignmentRelationshipMarkAuthorship" boundary="identity" origin="revisions/semantic-realignment-i.xml#Realignment.DistinctAssociationSameEndpoints">
+    <given>Two independently identified directional associations of the same type and endpoints, one native citation to the second, and an unrelated Entity with an equal-looking label.</given>
+    <when>Resolve, rename an endpoint, select/reassign explicitly, and attempt wrong-family or reverse-direction substitution.</when>
+    <ensures>Original citation stays on the exact selected association through rename; explicit reassignment changes only intended mark; rejected controls never conflate IDs or endpoint roles.</ensures>
+  </scenario>
+  <scenario id="Realignment.RelationshipUnknownVersusMissing" exercises="assertion:RealignmentRelationshipMarkAdmission assertion:RealignmentIndependentDomainExistence" boundary="authority" origin="revisions/semantic-realignment-i.xml#Realignment.RelationshipUnknownVersusMissing">
+    <given>One known Relationship-reference extension whose target is unavailable, and one genuinely unsupported legacy annotation type.</given>
+    <when>Open/edit/save known reference; separately interpret the unsupported representation.</when>
+    <ensures>Known mark remains valid with diagnostic; unsupported representation follows safe refusal and preserves bytes. No blanket guard relaxation.</ensures>
+  </scenario>
+  <scenario id="Realignment.RelationshipExplicitCapture" exercises="assertion:RealignmentRelationshipMarkAuthorship assertion:FaithfulReferenceAuthorship" boundary="authority" origin="revisions/semantic-realignment-i.xml#Realignment.RelationshipExplicitCapture">
+    <given>Two eligible text occurrences, chosen exact association and captured selection in one, plus a second stale selection.</given>
+    <when>Inspect, preview, cancel, commit the first exact capture, attempt stale commit, then Undo/Redo and reopen.</when>
+    <ensures>Only explicit eligible commit writes the intended mark/range. Undo/Redo affects it alone, graph association and peer remain unchanged; stale capture cannot write.</ensures>
+  </scenario>
+  <scenario id="Realignment.AssociationWitnessNavigation" exercises="assertion:RealignmentRelationshipMarkAuthorship assertion:RealignmentProjectionEnrichmentConservation" boundary="coherence" origin="revisions/semantic-realignment-i.xml#Realignment.AssociationWitnessNavigation">
+    <given>An association with one admitted textual witness projection and an independent association without witnesses.</given>
+    <when>Navigate mark-to-graph and graph-to-text where available, withdraw the first mark, repeat lookup.</when>
+    <ensures>Exact identity and current occurrence are returned through actual authority. Withdrawn occurrence is not claimed current; no fabricated witness. Missing route is recorded, no new index is implied.</ensures>
+  </scenario>
+  <scenario id="Realignment.LiveBindingIdentity" exercises="assertion:RealignmentIntentionalBlockBinding assertion:DocumentContainerRepresentationalIndependence" boundary="identity" origin="revisions/semantic-realignment-i.xml#Realignment.LiveBindingIdentity">
+    <given>A supported source TextBlock/subtree, two receiving placements, a distinct duplicate and another view of its source Document.</given>
+    <when>Create intentional bindings and inspect source, placement, occurrence and duplicate identities.</when>
+    <ensures>Each placement is independently identified and binds the same source; duplicate has independent content; another view is not an authored binding. No same-path or equal-content substitution.</ensures>
+  </scenario>
+  <scenario id="Realignment.SourceAndBoundEditing" exercises="assertion:RealignmentSharedBlockEditAuthority assertion:RealignmentIntentionalBlockBinding" boundary="coherence" origin="revisions/semantic-realignment-i.xml#Realignment.SourceAndBoundEditing">
+    <given>Two live receiving occurrences of one source with standoff marks, separate Cells/caret and eligible source writer.</given>
+    <when>Edit source, edit through one binding, modify an authored annotation, change a receiving context, and Undo/Redo the source edit.</when>
+    <ensures>Both occurrences show current source content after cadence; exactly one canonical source command per shared mutation; context and transient UI state remain local. Source marks and targets persist, peers and unrelated work unaffected.</ensures>
+  </scenario>
+  <scenario id="Realignment.ReadOnlyBinding" exercises="assertion:RealignmentSharedBlockEditAuthority assertion:RealignmentInstrumentScopedDelivery" boundary="authority" origin="revisions/semantic-realignment-i.xml#Realignment.ReadOnlyBinding">
+    <given>A receiving placement with source read capability but no source write capability; another eligible source writer.</given>
+    <when>Attempt edit through read-only placement, change source via eligible writer, retire only one reader.</when>
+    <ensures>Unauthorized edit refuses; legitimate source change can be displayed by eligible reader; retiring one does not mutate source or peer; no implicit grant escalation.</ensures>
+  </scenario>
+  <scenario id="Realignment.BindingCycleRefusal" exercises="assertion:RealignmentIntentionalBlockBinding" boundary="authority" origin="revisions/semantic-realignment-i.xml#Realignment.BindingCycleRefusal">
+    <given>An admitted composed subtree whose receiving position would create a composition cycle.</given>
+    <when>Attempt binding into that position and a separate legal position.</when>
+    <ensures>Cycle refuses without partial placement or source mutation; legitimate binding succeeds under existing composition rules. No global coordinator is introduced.</ensures>
+  </scenario>
+  <scenario id="Realignment.BindingSaveRenameReopen" exercises="assertion:RealignmentBindingPersistenceContinuity assertion:RealignmentIntentionalBlockBinding" boundary="persistence" origin="revisions/semantic-realignment-i.xml#Realignment.BindingSaveRenameReopen">
+    <given>Two saved receiving Documents containing binding identities to one saved source Block.</given>
+    <when>Save, close, rename/rekey source by supported mechanism and reopen source and receivers.</when>
+    <ensures>Exact source and placement identities survive, content is obtained from source, not a second competing copy; unsupported rename cases are explicit rather than guessed.</ensures>
+  </scenario>
+  <scenario id="Realignment.UnavailableSourceSave" exercises="assertion:RealignmentBindingPersistenceContinuity assertion:RealignmentSharedBlockEditAuthority" boundary="lifetime" origin="revisions/semantic-realignment-i.xml#Realignment.UnavailableSourceSave">
+    <given>A saved receiving Document with a valid binding and a temporarily unavailable or retired source.</given>
+    <when>Lose source acquisition, reopen receiver, edit unrelated content and Save; reacquire eligible source if supported.</when>
+    <ensures>Retain binding and diagnostic; no implicit unlink, detach, fabricated content, write or unrelated Save refusal. Fresh acquisition required; no resurrection of retired scope.</ensures>
+  </scenario>
+  <scenario id="Realignment.UnlinkUndoRedo" exercises="assertion:RealignmentUnlinkDetachDistinct assertion:RealignmentBindingPersistenceContinuity" boundary="persistence" origin="revisions/semantic-realignment-i.xml#Realignment.UnlinkUndoRedo">
+    <given>Two receiving placements bound to one source and an eligible receiving writer.</given>
+    <when>Unlink A, Undo, Redo, Save/reopen.</when>
+    <ensures>Only A placement changes; source and B unchanged. Undo restores A binding identity, redo removes it; persistence matches native history.</ensures>
+  </scenario>
+  <scenario id="Realignment.DetachIndependence" exercises="assertion:RealignmentUnlinkDetachDistinct assertion:RealignmentSharedBlockEditAuthority" boundary="identity" origin="revisions/semantic-realignment-i.xml#Realignment.DetachIndependence">
+    <given>A source subtree with authored marks and semantic target GUIDs, two bindings, an eligible receiving writer and a captured source revision.</given>
+    <when>Detach A, edit source and detached copy separately, Undo/Redo detach, Save/reopen.</when>
+    <ensures>Independent copy obtains appropriate fresh logical IDs and retains targets; no later shared editing between copy/source. Undo/Redo restores binding/copy coherently without a new source command; other binding remains live.</ensures>
+  </scenario>
+  <scenario id="Realignment.DetachStaleOrUnavailable" exercises="assertion:RealignmentUnlinkDetachDistinct assertion:RealignmentBindingPersistenceContinuity" boundary="authority" origin="revisions/semantic-realignment-i.xml#Realignment.DetachStaleOrUnavailable">
+    <given>A detach draft with obsolete source revision or retired source scope and an existing receiving binding.</given>
+    <when>Change or retire source before detach commit; separately restore an unlinked binding while source is unavailable.</when>
+    <ensures>Stale or unavailable detach refuses without partial mutation or invented content. Undo can restore the diagnostic binding where admitted; unrelated receiving edits survive.</ensures>
+  </scenario>
+  <scenario id="Realignment.ViewRetirementIsNotUnlink" exercises="assertion:RealignmentSharedBlockEditAuthority assertion:RealignmentInstrumentScopedDelivery" boundary="lifetime" origin="revisions/semantic-realignment-i.xml#Realignment.ViewRetirementIsNotUnlink">
+    <given>Two mounted occurrences of one bound subtree and an unrelated view.</given>
+    <when>Close one surface, deliver held update, reopen under new lifetime.</when>
+    <ensures>Disposal releases only its own view/observations. Binding and source persist; late delivery refused; fresh occurrence acquires current source; peer unaffected.</ensures>
+  </scenario>
+  <scenario id="Realignment.LatestQueryAndCitation" exercises="assertion:RealignmentInstrumentScopedDelivery assertion:GraphGenerationScopedReadCoherence" boundary="lifetime" origin="revisions/semantic-realignment-i.xml#Realignment.LatestQueryAndCitation">
+    <given>Two admitted readers, one displayed query/relationship result and a pending response.</given>
+    <when>Supersede query, retire reader while view open, deliver old result, switch and reactivate Cabinet, leave peer eligible.</when>
+    <ensures>No stale current display or implicit mutation; scope retirement clears/marks data, fresh query under fresh acquisition succeeds; independent peer and observation survive.</ensures>
+  </scenario>
+  <scenario id="Realignment.SemantexTypedComposition" exercises="assertion:RealignmentSemantexAuthorityFidelity" boundary="coherence" origin="revisions/semantic-realignment-i.xml#Realignment.SemantexTypedComposition">
+    <given>Four supplied STX instruments, actual typed component and controller modules, current compiler, catalogue and real adapters.</given>
+    <when>Compile twice, typecheck, remove a required binding, provide a wrong callback/port and mismatch a component child; run normal read and explicit write controls.</when>
+    <ensures>Byte-deterministic readable TSX and candidate traces; invalid declarations refuse. Runtime normal path confirms real owner; no new grammar or fictional anchor, no authority from markup.</ensures>
+  </scenario>
+  <scenario id="Realignment.SemantexStockIsolation" exercises="assertion:RealignmentSemantexAuthorityFidelity assertion:RealignmentEvidenceDiscipline" boundary="authority" origin="revisions/semantic-realignment-i.xml#Realignment.SemantexStockIsolation">
+    <given>Production normal routes and isolated generated instruments using the same actual contracts.</given>
+    <when>Exercise equivalent explicit queries, authoring, citation and binding; build stock and experimental bundles and retire an experimental view.</when>
+    <ensures>Normal product restores authorised behaviour; experimental evidence remains scoped. No duplicated domain logic, experimental promotion or stock dependency leak; equivalent outcomes and isolation documented.</ensures>
+  </scenario>
+  <scenario id="Realignment.FlintOrdinaryWork" exercises="assertion:RealignmentBoundedWorkPreservation" boundary="coherence" origin="revisions/semantic-realignment-i.xml#Realignment.FlintOrdinaryWork">
+    <given>Matched Consolidation I Flint ordinary-edit workload, plus independently mounted instrument and binding occurrences.</given>
+    <when>Type unrelated text using the same benchmark, vary unrelated Documents or graph size; record ordinary work.</when>
+    <ensures>Preserve zero unrelated Knowledge requests, snapshots and unrelated row mutations on the matched workload; measure actual DOM/geometry and latency, disclose parity failures and pre-existing close-pane observation.</ensures>
+  </scenario>
+  <scenario id="Realignment.LocalSourcePropagationWork" exercises="assertion:RealignmentBoundedWorkPreservation assertion:RealignmentSharedBlockEditAuthority" boundary="coherence" origin="revisions/semantic-realignment-i.xml#Realignment.LocalSourcePropagationWork">
+    <given>One shared source with a fixed affected set of bindings and growing unrelated content or peers.</given>
+    <when>Edit one source extent and one receiving context, retire one occurrence; run an explicit role query separately.</when>
+    <ensures>Source work follows affected occurrences and explicit query demand; unrelated Document snapshot/graph work not induced by local edit; context and disposal remain scoped. Record counters and environment.</ensures>
+  </scenario>
+  <scenario id="Realignment.RealignmentBaselineAndMandate" exercises="assertion:RealignmentEvidenceDiscipline assertion:HumanArchitecturalMandate" boundary="authority" origin="revisions/semantic-realignment-i.xml#Realignment.RealignmentBaselineAndMandate">
+    <given>Accepted I-A dossier, specified scoped obligations and unmodified current baseline.</given>
+    <when>Capture discriminating baseline failures or preservation observations, implement an authorised slice, run normal entry and adverse controls, then regenerate registers.</when>
+    <ensures>Witnesses bind exact exercised revisions, not documentary ancestry; preserve historical results. Escalate substantive new machinery and genuine ambiguous decisions; never report a mock, structural validation or missing route as completed restoration.</ensures>
+  </scenario>
 </scenarios>
