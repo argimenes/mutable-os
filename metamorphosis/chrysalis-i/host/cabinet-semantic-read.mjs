@@ -3,7 +3,7 @@
  * [Claim](../../ontology/glossary.md#concept-claim) — authored statement with separately identified incidences.
  * [Trait](../../ontology/glossary.md#concept-trait) — a Claim whose characteristic is recorded by the type-of qualifier.
  */
-import { cabinetKnowledgeTarget, isCabinetKnowledgeTarget, historicalRelationshipSource, importedRelationshipNamespace } from '@metamorphosis/chrysalis-i1/knowledge/identity'; '@metamorphosis/chrysalis-i1/knowledge/identity';
+import { cabinetKnowledgeTarget, isCabinetKnowledgeTarget, historicalRelationshipSource, importedRelationshipNamespace } from '@metamorphosis/chrysalis-i1/knowledge/identity';
 
 function attribution(row) {
   return {

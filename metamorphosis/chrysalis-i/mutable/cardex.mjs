@@ -146,9 +146,10 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
       const diagnostic = message ?? (status && status !== 'resolved' ? 'Record ' + status : '');
       notice.textContent = [acknowledgement, diagnostic].filter(Boolean).join(' · ');
       if (!record) return;
-      if (typeof key === 'object' && key?.family === 'entities' &&
-          entityReferenceKey(record.target) !== entityReferenceKey(key)) {
-        notice.textContent = 'Qualified Entity unavailable';
+      if (typeof key === 'object' && key?.family &&
+          (!record.target || record.target.family !== key.family || record.target.namespace !== key.namespace ||
+            record.target.cabinet !== key.cabinet || record.target.id !== key.id)) {
+        notice.textContent = 'The selected record is unavailable in this Cabinet.';
         return;
       }
       const editable = family === 'entities' && status !== 'retired' && entityWriter &&

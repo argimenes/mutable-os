@@ -159,7 +159,11 @@ export function mountClaimDraft(panel, { reader, writer, inspection, recovery, l
   let belongsToDraft = false;
   let cabinet;
   function controls(enabled) {
-    commit.disabled = cancel.disabled = !enabled;
+    commit.disabled = !enabled;
+    cancel.disabled = !enabled || !!pending;
+    fields.disabled = !enabled || !!pending;
+    commit.textContent = pending && enabled ? 'Retry unchanged Claim commit' : 'Commit Claim';
+    abandon.hidden = !pending || !enabled;
   }
   async function submit() {
     if (busy || signal.aborted || !cabinet) return;
@@ -207,8 +211,17 @@ export function mountClaimDraft(panel, { reader, writer, inspection, recovery, l
     draftScope.abort();
     finished();
   });
-  panel.replaceChildren(el('h3', '', record ? 'Edit Claim' : 'New Claim'), kind, expression,
-    members.rows, qualifiers.rows, el('p', '', 'Existing evidence is retained.'), commit, cancel, status);
+  const abandon = action('Abandon Claim retry', () => {
+    if (busy || !pending || !globalThis.confirm('Abandon recovery? This Claim may already have committed.')) return;
+    recovery.delete(cabinet);
+    pending = undefined;
+    draftScope.abort();
+    finished();
+  });
+  const fields = el('fieldset');
+  fields.append(kind, expression, members.rows, qualifiers.rows, el('p', '', 'Existing evidence is retained.'));
+  panel.replaceChildren(el('h3', '', record ? 'Edit Claim' : 'New Claim'), fields,
+    commit, cancel, abandon, status);
   controls(false);
   writer.identify().then(id => {
     if (signal.aborted) return;
