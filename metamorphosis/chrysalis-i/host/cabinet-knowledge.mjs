@@ -150,7 +150,7 @@ export function openCabinetKnowledge(root) {
       /** Commit one explicit draft through the existing canonical ledger.
        * The captured participation supplies attribution, distinct from Subject or AccordingTo. */
       /* <site id="realignment.cabinet-claim-commit" contributes="assertion:RealignmentClaimTraitAuthorship assertion:RealignmentIndependentDomainExistence"/> */
-      commitClaim(change, eligible, participation) {
+      commitClaim(change, eligible, participation, verifyEvidence) {
         verifyCurrentStore();
         if (change?.cabinet !== cabinet) throw Error('Choose the active Cabinet');
         const { id, operationId, expected, kind, expression } = change;
@@ -168,6 +168,27 @@ export function openCabinetKnowledge(root) {
             return { guid: guid(row.id), role: row.role, entityGuid: row.target.id };
           });
         };
+        const evidence = change.evidenceEdits;
+        if (evidence !== undefined && (!Array.isArray(evidence) || evidence.length > 12))
+          throw Error('Claim evidence amendment limit exceeded');
+        const evidenceEdits = evidence?.map(entry => {
+          const { id, op, expected, passage } = entry;
+          guid(id);
+          if (!['add', 'update', 'remove'].includes(op) ||
+              (op === 'add' ? expected !== null : !Number.isSafeInteger(expected) || expected < 0))
+            throw Error('Invalid Claim evidence amendment or revision');
+          if (op === 'remove') return { guid: id, op, expectedRevision: expected };
+          if (!passage?.binding || !/^[a-f0-9]{64}$/.test(passage.binding.token) ||
+              typeof passage.quote !== 'string' || passage.quote.length > 16384 ||
+              !Number.isSafeInteger(passage.startIndex) || !Number.isSafeInteger(passage.endIndex) ||
+              passage.startIndex < 0 || passage.endIndex <= passage.startIndex ||
+              passage.quote.length !== passage.endIndex - passage.startIndex)
+            throw Error('Choose an exact nonempty saved passage');
+          return { guid: id, op, expectedRevision: expected, resourceGuid: passage.binding.document,
+            blockGuid: passage.block, sourceContentHash: passage.binding.token,
+            startIndex: passage.startIndex, endIndex: passage.endIndex, coordinate: 'utf16',
+            authoredPropertyId: null, excerpt: passage.quote, ...(op === 'add' ? { evidenceKind: 'quotation' } : {}) };
+        });
         const prior = foundation.operationOutcome(operationId);
         if (prior.status === 'unavailable') throw authorityError('uncertain', prior.diagnostics.join(' · '));
         const retry = prior.status === 'committed';
@@ -177,13 +198,20 @@ export function openCabinetKnowledge(root) {
           eligible();
           verifyCurrentStore();
           participation?.check();
-          if (!retry) participation.checkOrigin();
+          if (!retry) {
+            participation.checkOrigin();
+            if (evidenceEdits?.some(edit => edit.op !== 'remove')) {
+              if (!verifyEvidence) throw Error('A verified saved passage is required');
+              verifyEvidence();
+            }
+          }
         };
         const result = foundation.semantics({
           op: 'commit-claim', recordType: 'Claim', guid: id, operationId,
           actorGuid: retry ? prior.actorGuid : actor.id,
           expectedRevision: expected, kind, expression,
           participants: incidences(change.participants), qualifiers: incidences(change.qualifiers),
+          ...(evidenceEdits?.length ? { evidenceEdits } : {}),
         }, check, actor);
         const record = result.record;
         return { committed: !retry, record: {

@@ -96,3 +96,40 @@ test('non-presented read lease shares current source revisions while refusing al
     assert.equal(reader.editor(target).read(), 'Shared Source with no Window');
   } finally { reader.close(); }
 });
+
+test('a separate evidence amendment is attributable, revision checked and optional', async t => {
+  const { mkdtemp, rm } = await import('node:fs/promises');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const { openCabinetKnowledge } = await import('../host/cabinet-knowledge.mjs');
+  const root = await mkdtemp(join(tmpdir(), 'completion-evidence-'));
+  const writer = openCabinetKnowledge(root);
+  t.after(async () => { writer.close(); await rm(root, { recursive: true, force: true }); });
+  const actor = { id: crypto.randomUUID(), name: 'Recording Actor', createdUtc: new Date().toISOString() };
+  const participant = { actor, check() {}, checkOrigin() {} };
+  const evidence = { id: crypto.randomUUID(), op: 'add', expected: null, passage: {
+    binding: { key: 'saved.ink', activation: crypto.randomUUID(), token: '1'.repeat(64), document: crypto.randomUUID() },
+    block: crypto.randomUUID(), startIndex: 0, endIndex: 1, quote: 'A',
+  } };
+  const draft = { cabinet: writer.cabinet, id: crypto.randomUUID(), operationId: crypto.randomUUID(), expected: null,
+    kind: 'Event', expression: 'An independent statement', participants: [], qualifiers: [], evidenceEdits: [evidence] };
+  writer.commitClaim(draft, () => {}, participant, () => {});
+  const inspect = () => writer.inspect('claims', draft.id).record;
+  const original = inspect().evidence;
+  assert.equal(original.length, 1);
+  assert.equal(original[0].guid, evidence.id);
+  assert.equal(original[0].createdByActorGuid, actor.id);
+  const { evidenceEdits, ...plain } = draft;
+  writer.commitClaim({ ...plain, expected: 0, operationId: crypto.randomUUID(), expression: 'A revised statement' },
+    () => {}, participant);
+  assert.deepEqual(inspect().evidence, original);
+  const withdraw = { ...plain, expected: 1, operationId: crypto.randomUUID(),
+    evidenceEdits: [{ op: 'remove', id: evidence.id, expected: 0 }] };
+  assert.throws(() => writer.commitClaim({ ...withdraw, evidenceEdits: [{ op: 'remove', id: evidence.id, expected: 1 }] },
+    () => {}, participant), /revision/i);
+  assert.deepEqual(inspect().evidence, original);
+  writer.commitClaim(withdraw, () => {}, participant);
+  assert.equal(writer.commitClaim(withdraw, () => {}, participant).committed, false);
+  assert.deepEqual(inspect().evidence, []);
+  assert.equal(inspect().id, draft.id);
+});

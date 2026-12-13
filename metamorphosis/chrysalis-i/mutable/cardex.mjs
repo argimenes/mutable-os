@@ -337,6 +337,11 @@ export function mountCardex(panel, service, signal, inspectDocument, recovery = 
     claimDraft?.close();
     claimDraft = mountClaimDraft(detail, {
       reader, writer: claimWriter, inspection, recovery: claimRecovery, lifetime: signal, passage,
+      captureEvidence: service.captureClaimPassage ? () => {
+        const selected = service.captureClaimPassage(signal);
+        if (!selected.savedClaimEvidence) throw Error('Select an exact saved passage.');
+        return selected.savedClaimEvidence();
+      } : undefined,
       changed() { closeRevision++; },
       async finished(record, belongsToDraft) {
         claimDraft = undefined;

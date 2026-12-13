@@ -141,7 +141,7 @@ export function mountClaimInquiry(panel, reader, lifetime, inspect) {
 
 /** Start an explicit Claim draft in a mounted panel. Ordinary edits never reach
  * the writer. An indeterminate submission retains its immutable request and origin. */
-export function mountClaimDraft(panel, { reader, writer, inspection, recovery, lifetime, finished, changed, passage }) {
+export function mountClaimDraft(panel, { reader, writer, inspection, recovery, lifetime, finished, changed, passage, captureEvidence }) {
   const draftScope = new AbortController();
   const signal = AbortSignal.any([lifetime, draftScope.signal]);
   const record = inspection?.record;
@@ -154,6 +154,49 @@ export function mountClaimDraft(panel, { reader, writer, inspection, recovery, l
   const qualifiers = incidenceRows(signal, reader, withIdentity(record?.qualifiers), 'Qualifier');
   const status = el('p');
   status.setAttribute('role', 'status');
+  const evidence = el('section');
+  evidence.setAttribute('aria-label', 'Optional Claim evidence');
+  const evidenceChanges = new Map();
+  /** Capture a separate saved passage for the intended evidence row. Draft
+   * operations remain local until the same explicit Claim command commits. */
+  function captureEvidenceEdit(old) {
+    if (!captureEvidence) return;
+    try {
+      const passage = captureEvidence();
+      const id = old?.guid ?? crypto.randomUUID();
+      evidenceChanges.set(id, { op: old ? 'update' : 'add', id, expected: old?.revision ?? null, passage });
+      renderEvidence();
+    } catch (error) { status.textContent = error.message; }
+  }
+  function renderEvidence() {
+    evidence.replaceChildren(el('h4', '', 'Optional evidence'));
+    for (const old of record?.evidence ?? []) {
+      const patch = evidenceChanges.get(old.guid);
+      const row = el('div', '', (old.excerpt ?? old.resourceGuid) +
+        (patch?.op === 'remove' ? ' · marked for withdrawal' : patch ? ' · replacement captured' : ''));
+      if (Number.isSafeInteger(old.revision)) {
+        if (captureEvidence) row.append(action('Replace evidence with saved passage', () => captureEvidenceEdit(old)));
+        row.append(action('Withdraw evidence', () => {
+          evidenceChanges.set(old.guid, { op: 'remove', id: old.guid, expected: old.revision });
+          renderEvidence();
+        }));
+        if (patch) row.append(action('Keep original evidence', () => {
+          evidenceChanges.delete(old.guid); renderEvidence();
+        }));
+      }
+      evidence.append(row);
+    }
+    for (const patch of evidenceChanges.values())
+      if (patch.op === 'add') {
+        const row = el('div', '', patch.passage.quote);
+        row.append(action('Discard captured evidence', () => {
+          evidenceChanges.delete(patch.id); renderEvidence();
+        }));
+        evidence.append(row);
+      }
+    if (captureEvidence) evidence.append(action('Attach saved passage as evidence', () => captureEvidenceEdit()));
+  }
+  renderEvidence();
   let pending;
   let busy = false;
   let belongsToDraft = false;
@@ -177,6 +220,7 @@ export function mountClaimDraft(panel, { reader, writer, inspection, recovery, l
           expected: record?.revision ?? null, kind: kind.value || null,
           expression: changedExpression ? expression.value : (record?.expression ?? null),
           participants: members.values(), qualifiers: qualifiers.values(),
+          ...(evidenceChanges.size && { evidenceEdits: [...evidenceChanges.values()] }),
         };
         pending = { change, origin: writer.captureOrigin() };
         belongsToDraft = true;
@@ -219,7 +263,7 @@ export function mountClaimDraft(panel, { reader, writer, inspection, recovery, l
     finished();
   });
   const fields = el('fieldset');
-  fields.append(kind, expression, members.rows, qualifiers.rows, el('p', '', 'Existing evidence is retained.'));
+  fields.append(kind, expression, members.rows, qualifiers.rows, evidence);
   panel.replaceChildren(el('h3', '', record ? 'Edit Claim' : 'New Claim'), fields,
     commit, cancel, abandon, status);
   controls(false);

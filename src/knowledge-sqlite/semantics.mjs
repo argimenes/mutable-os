@@ -216,7 +216,7 @@ function query(db,request,check){
  * evidence and incidence attributes, and rolls back on any stale or invalid row. */
 /* <site id="canonical.commit-claim-draft" contributes="assertion:RealignmentClaimTraitAuthorship assertion:RealignmentDraftCommandBoundary"/> */
 function commitClaimDraft(db, ctx, input) {
- const { guid: id, expectedRevision, kind, expression, participants, qualifiers } = input;
+ const { guid: id, expectedRevision, kind, expression, participants, qualifiers, evidenceEdits = [] } = input;
  guid(id);
  const source = read(db, 'Claim', id);
  if (expectedRevision === null ? !!source : source?.revision !== expected(expectedRevision))
@@ -258,6 +258,15 @@ function commitClaimDraft(db, ctx, input) {
     ...row, claimGuid: id, op: old ? 'update' : 'add', expectedRevision: old?.revision,
    }, { aggregate: true });
   }
+ }
+ if (!Array.isArray(evidenceEdits) || evidenceEdits.length > 12) throw Error('Claim evidence amendment limit exceeded');
+ const amended = new Set();
+ for (const edit of evidenceEdits) {
+  const old = read(db, 'ClaimEvidence', guid(edit.guid));
+  if (amended.has(edit.guid) || (edit.op === 'add' ? !!old : old?.claimGuid !== id))
+   throw Error('Evidence amendment must address one distinct record of this Claim');
+  amended.add(edit.guid);
+  write(db, ctx, 'ClaimEvidence', { ...edit, claimGuid: id }, { aggregate: true });
  }
  return header;
 }

@@ -188,8 +188,21 @@ export function createDesktopFileService(choices = [], publishKnowledge = () => 
       // independent writer ticket. The submitted patch carries no Actor identity.
       if (Object.hasOwn(change ?? {}, 'actorGuid')) throw Error('Actor attribution belongs to the local identity authority');
       const participation = identity?.captureWrite(request.participation, request.origin);
+      let verifyEvidence;
+      if (claim && Array.isArray(change?.evidenceEdits) && change.evidenceEdits.length <= 12 &&
+          change.evidenceEdits.some(edit => edit?.op === 'add' || edit?.op === 'update')) {
+        let checks, sourceFailure;
+        try {
+          const { stageClaimEvidenceSources } = await import('../host/claim-evidence-source.mjs');
+          checks = await stageClaimEvidenceSources(root.folder, id, change.evidenceEdits);
+        } catch (error) { sourceFailure = error; }
+        verifyEvidence = () => {
+          if (sourceFailure) throw sourceFailure;
+          for (const check of checks) check();
+        };
+      }
       result = claim
-        ? root.knowledge.commitClaim(change, eligible, participation)
+        ? root.knowledge.commitClaim(change, eligible, participation, verifyEvidence)
         : root.knowledge.write(change, eligible, participation);
     } catch (error) {
       if (/^SQLITE_(IOERR|FULL|CORRUPT|CANTOPEN)/.test(error.code ?? ''))

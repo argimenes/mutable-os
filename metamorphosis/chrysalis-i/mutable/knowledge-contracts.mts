@@ -207,6 +207,23 @@ export interface ClaimDraftIncidence {
   /** Participant or qualifier role in its enclosing array. */ readonly role: string | null;
   /** Exact qualified Entity endpoint. */ readonly target: KnowledgeTarget;
 }
+/** An explicitly selected saved quotation. Gaps use native UTF-16 units
+ * and are half-open in the acknowledged Block text at this generation. */
+export interface ClaimEvidencePassage {
+  /** Cabinet file token, activation and durable Document identity. */
+  readonly binding: SavedReferenceBinding;
+  /** Local Text Block ID within the acknowledged Document. */
+  readonly block: string;
+  /** Inclusive lower UTF-16 boundary in the Block. */ readonly startIndex: number;
+  /** Exclusive upper UTF-16 boundary in the Block. */ readonly endIndex: number;
+  /** Captured quotation to compare against the acknowledged source. */ readonly quote: string;
+}
+/** Amend exactly one independently owned canonical ClaimEvidence record. */
+export type ClaimEvidenceEdit =
+  | { readonly op: 'add'; readonly id: string; readonly expected: null; readonly passage: ClaimEvidencePassage }
+  | { readonly op: 'update'; readonly id: string; readonly expected: number; readonly passage: ClaimEvidencePassage }
+  | { readonly op: 'remove'; readonly id: string; readonly expected: number };
+
 export interface ClaimDraftCommit {
   /** Durable Cabinet governing the Claim and every incidence. */ readonly cabinet: string;
   /** Identified Claim, preassigned before creation. */ readonly id: string;
@@ -216,6 +233,8 @@ export interface ClaimDraftCommit {
   /** Authored expression, including absence. */ readonly expression: string | null;
   /** Ordered participants. */ readonly participants: readonly ClaimDraftIncidence[];
   /** Ordered qualifiers. */ readonly qualifiers: readonly ClaimDraftIncidence[];
+  /** Explicit evidence amendments. Omission leaves every evidence association intact. */
+  readonly evidenceEdits?: readonly ClaimEvidenceEdit[];
 }
 export interface ClaimWriter {
   /** Resolve the current Cabinet through this acquired writer. */ identify(): Promise<string>;

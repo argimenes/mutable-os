@@ -5,6 +5,19 @@
 import { action, el, input, latestQuery } from './ui.mjs';
 import { historicalRelationshipSource, matchesRelationshipInspection, relationshipInspection } from '@metamorphosis/chrysalis-i1/knowledge/identity';
 
+/** Admit the selected exact association again immediately before invoking
+ * the captured native writer. Callers retain their own selection generation. */
+export async function commitCapturedRelationship({ reader, mark, target, lifetime, stillCurrent, property }) {
+  const request = relationshipInspection(target);
+  if (!request || !mark?.citeRelationship) throw Error('Choose an identified association and editable passage.');
+  const answer = await reader.inspect('relationships', request.target, lifetime, request.source);
+  lifetime.throwIfAborted();
+  if (!stillCurrent() || !mark.current?.()) throw Error('Selection changed. Capture the passage again.');
+  if (answer.status !== 'resolved' || !matchesRelationshipInspection(request, answer.record?.target))
+    throw Error('The selected association is no longer available.');
+  mark.citeRelationship(target, lifetime, property);
+}
+
 /** Explore relationship identities and cite one selected record.
  * The panel never writes to the Graph and does no work during ordinary typing. */
 export function mountRelationshipCitation(panel, source, reader, lifetime) {
@@ -49,7 +62,28 @@ export function mountRelationshipCitation(panel, source, reader, lifetime) {
       for (const member of record.endpoints ?? [])
         detail.append(el('p', '', [member.role, member.name, member.target.id, member.status].filter(Boolean).join(' · ')));
       status.textContent = 'Exact association selected';
+      if (source.relationshipWitnesses && source.navigateRelationshipWitness) {
+        detail.append(action('Find citations in this edition', () => showWitnesses(record.target)));
+      }
     });
+  }
+  /** Re-read the live authored extent when moving focus. The instrument
+   * reports only the borrowing Edition's explicitly presented witnesses. */
+  function showWitnesses(target) {
+    if (lifetime.aborted || target !== selected) return;
+    detail.querySelector('[aria-label="Relationship citations in this edition"]')?.remove();
+    const group = el('section');
+    group.setAttribute('aria-label', 'Relationship citations in this edition');
+    try {
+      const { rows, more } = source.relationshipWitnesses(target);
+      if (!rows.length) group.append(el('p', '', 'No current citations in this edition'));
+      for (const row of rows) group.append(action('Open citation ' + row.property + ' · ' + row.block, () => {
+        try { source.navigateRelationshipWitness(row); }
+        catch (error) { status.textContent = error.message; }
+      }));
+      if (more) group.append(el('p', '', 'Showing the first 32 extents in this edition'));
+    } catch (error) { group.append(el('p', '', error.message)); }
+    detail.append(group);
   }
   async function page(requestedOffset) {
     selectionGeneration++;
@@ -93,14 +127,10 @@ export function mountRelationshipCitation(panel, source, reader, lifetime) {
     }
     const property = reassign ? Number(existing.value) : undefined;
     try {
-      const request = relationshipInspection(target);
-      const answer = await reader.inspect('relationships', request.target, lifetime, request.source);
-      lifetime.throwIfAborted();
-      if (selected !== target || captured !== mark || !mark.current?.())
-        throw Error('Selection changed. Capture the passage again.');
-      if (answer.status !== 'resolved' || !matchesRelationshipInspection(request, answer.record?.target))
-        throw Error('The selected association is no longer available.');
-      mark.citeRelationship(target, lifetime, property);
+      await commitCapturedRelationship({
+        reader, mark, target, lifetime, property,
+        stillCurrent: () => selected === target && captured === mark,
+      });
       cancelCapture();
       status.textContent = reassign ? 'Relationship citation reassigned' : 'Relationship cited';
     } catch (error) {
