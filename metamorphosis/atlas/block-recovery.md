@@ -7,6 +7,8 @@ status: preliminary
 
 **TRANSITION · source snapshot `f677da79b7d0dd06a594de09bc704cf6e25f58af`.** The current Mutable sources, historical class builders, native vocabulary survey and concept-film scripts answer different questions. A working native constructor establishes a historical capability. A film can specify an interaction worth testing. Chrysalis qualification requires an independent consumer on its own SDK. Entries are grouped where the same capability would do the recovery work. [Native vocabulary and authoring routes](../../docs/development/DCP_CANONICAL_VOCABULARY.md#complete-parity-matrix) · [Capability Ledger](capability-ledger.md)
 
+[Semantic Excavation I](../verification/semantic-excavation-i/README.md) indexes saved rich Documents, source-pinned historical decision sites and the corresponding Chrysalis observations by feature.
+
 | Block or family and evidence | What is observed | Architectural contribution and recovery priority |
 |---|---|---|
 | Workspace, Window, Application, Document, Standoff Text | I1 installFoundation registers five types. The same Text editor works in a native or Solid host. [Foundation](../chrysalis-i/extensions/foundation.ts) · [I1-D](../chrysalis-i/DELTA-AND-ANCHORAGE.md) | Already qualified at I1 scope. I2 adds lifetime, file binding and cold restart. Plain Text and other presentation variants can reuse the text capability. |
