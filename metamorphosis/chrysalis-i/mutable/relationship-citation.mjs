@@ -5,18 +5,7 @@
 import { action, el, input, latestQuery } from './ui.mjs';
 import { historicalRelationshipSource, matchesRelationshipInspection, relationshipInspection } from '@metamorphosis/chrysalis-i1/knowledge/identity';
 
-/** Admit the selected exact association again immediately before invoking
- * the captured native writer. Callers retain their own selection generation. */
-export async function commitCapturedRelationship({ reader, mark, target, lifetime, stillCurrent, property }) {
-  const request = relationshipInspection(target);
-  if (!request || !mark?.citeRelationship) throw Error('Choose an identified association and editable passage.');
-  const answer = await reader.inspect('relationships', request.target, lifetime, request.source);
-  lifetime.throwIfAborted();
-  if (!stillCurrent() || !mark.current?.()) throw Error('Selection changed. Capture the passage again.');
-  if (answer.status !== 'resolved' || !matchesRelationshipInspection(request, answer.record?.target))
-    throw Error('The selected association is no longer available.');
-  mark.citeRelationship(target, lifetime, property);
-}
+import { commitCapturedRelationship } from '@metamorphosis/chrysalis-i1/edition';
 
 /** Explore relationship identities and cite one selected record.
  * The panel never writes to the Graph and does no work during ordinary typing. */

@@ -16,7 +16,6 @@ import { mountLER, mountScry, mountMinimap } from '../instruments.mjs';
 import { lerStylesheet } from '../ler.mjs';
 import { mountCardex } from '../cardex.mjs';
 import { mountRelationshipCitation } from '../relationship-citation.mjs';
-export { commitCapturedRelationship } from '../relationship-citation.mjs';
 import { createKnowledgeService } from '../knowledge.mjs';
 export { createKnowledgeService };
 import type { KnowledgeReader, KnowledgeService, ClaimAuthoringCapabilities } from '../knowledge-contracts.mts';

@@ -14,6 +14,7 @@ import type { InstalledVocabulary, Ref } from '../sdk.ts';
 import type { Resource } from '../application/public.mts';
 import { editionCapabilities, type EditionSource } from './edition-context.mts';
 export * from './edition-ports.mts';
+export { commitCapturedRelationship } from './edition-relationship-authoring.mts';
 export { approveCapturedProperty } from './edition-proposal-authoring.mts';
 import {
   createTypographyThemes,
