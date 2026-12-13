@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Candidate recorded under Consolidation I. The six profile rules below are
+     unchanged from semantica-v-architectural-generics.experimental.xml.
+     Glossary: capability ../../ontology/glossary.md#concept-capability.
+     Preview means the temporary range in one edition, glossary.md#term-preview. -->
+<architectural-generics id="RetirementCleanupOwnershipProposal" language="Semantica" status="experimental-proposal" baseline="6c5d96296fe780f214b72488167f664691ca685a">
+  <semantics>
+    <rule id="BindingCompleteness">Each required role has an explicit binding of compatible cardinality. A binding identifies a registered concept and, where necessary, a locally described aspect of that concept. Distinct roles may share a concept anchor without implying identical operational identity.</rule>
+    <rule id="ObligationIdentity">An instantiated obligation has a stable identity derived from the specialisation and pattern obligation identities. Reuse an existing matching assertion by explicit binding; otherwise create a traceable candidate obligation for review.</rule>
+    <rule id="QualificationLocality">Qualification is specific to a specialisation, scenario, implementation revision and evidence. It does not transfer from a pattern or another specialisation. Generated scenarios start unqualified.</rule>
+    <rule id="ExplicitComposition">Only explicitly declared composition rules may produce deterministic structural obligations. Agent-proposed consequences are review candidates, not formal entailments. Preserve source-pattern and binding provenance.</rule>
+    <rule id="PreservationScope">A preservation condition identifies named observations or architectural facts and is subject to its stated preconditions, independent policy and allowed concurrent changes. It does not assert that all implementation state is invariant.</rule>
+    <rule id="ImpactProjection">Follow declared pattern instantiation, composition, assertion, scenario, anchor and evidence edges in a bounded, deterministic traversal. Distinguish direct from potential impacts. A changed dependency is not itself proof of regression.</rule>
+  </semantics>
+  <pattern id="RetirementCleanupOwnership">
+    <purpose>Keep terminal cleanup within the lifetime and authority that owns the temporary effect.</purpose>
+    <role name="Owner" cardinality="1"/>
+    <role name="Borrower" cardinality="1"/>
+    <role name="Effect" cardinality="1"/>
+    <applicability>The ${Owner} keeps a temporary ${Effect} for a scoped ${Borrower}. The borrower can request early release through a live capability and can retire while work is still pending.</applicability>
+    <obligation id="OwnerReleasesOnRetirement" phases="retirement">
+      <when>The scope that admitted the ${Effect} ends, including when either endpoint retires.</when>
+      <ensures>The ${Owner} releases that exact ${Effect} through its own retirement path. Release is harmless if the effect has already been withdrawn.</ensures>
+      <preserves role="Owner" aspect="independently eligible sibling effects and established authored results" condition="Their separate scopes and authorities remain eligible."/>
+    </obligation>
+    <obligation id="LateCompletionDoesNotBorrowForCleanup" phases="invocation delivery">
+      <when>Work started by the ${Borrower} completes after the ${Effect} scope retires.</when>
+      <ensures>The ${Borrower} leaves the retired effect to the ${Owner} and issues no release through its expired capability. Completion conveys no authority to publish or author an outcome.</ensures>
+    </obligation>
+    <scenario-template id="RetireBetweenAdmissionAndDelivery" exercises="OwnerReleasesOnRetirement LateCompletionDoesNotBorrowForCleanup" boundary="lifetime">
+      <given>A live ${Borrower}, a visible ${Effect} held by the ${Owner} and a response that can be held after the provider settles it.</given>
+      <when>Admit the pending operation. Retire the borrower before delivering its response. In a separate run finish while the scope remains live.</when>
+      <ensures>The owner removes the exact effect on retirement. Late completion causes neither an expired invocation nor an ineligible mutation. Completion in the live case can still explicitly release the effect under its admitted scope.</ensures>
+    </scenario-template>
+  </pattern>
+  <specialisation id="EditionResearchPreviewCleanup" pattern="RetirementCleanupOwnership" status="proposed">
+    <bind role="Owner" concept="concept:OccurrencePresentation" aspect="the edition that installs and removes the temporary highlighted range"/>
+    <bind role="Borrower" concept="concept:Application" aspect="the Research occurrence and its scoped captured passage"/>
+    <bind role="Effect" concept="concept:OccurrencePresentation" aspect="the particular preview range enrolled under the captured passage lifetime"/>
+    <refinement>The authority owns the effect even though Research supplies the intent. Gate B observed one removed native highlight, unchanged saved bytes and dirty state, and no page error after the correction. The adverse browser result remains historical evidence. The canonical task and approval scenarios cover late authority separately and do not directly establish terminal cleanup ownership.</refinement>
+  </specialisation>
+  <experiment id="RetirementCleanupOwnershipUtility">
+    <procedure>Read the Edition and Research implementation and replay the paired Gate B browser witness. Compare a second independently owned temporary effect before proposing wider adoption.</procedure>
+    <success>The proposed vocabulary distinguishes authority to request live release from responsibility to release an expired effect, and yields a discriminating lifecycle test.</success>
+    <failure>A further example needs an unrelated contract, or the candidate implies that a borrower can extend its capability or reclaim a native outcome.</failure>
+  </experiment>
+</architectural-generics>
