@@ -63,6 +63,22 @@ class SemantexStaticBindings(unittest.TestCase):
         self.assertNotIn('<EntityGroup', typescript)
         self.assertEqual(trace['status'], 'candidate')
 
+    def test_realignment_rejects_mismatched_ports_callbacks_and_policies(self):
+        """Each replacement changes one authority-facing name or typed binding."""
+        controls = [
+            ('ClaimInquiry.stx', 'reader="ports.claimReader"', 'reader="ports.knowledgeReader"'),
+            ('ClaimAuthoring.stx', 'controller.commit"', 'controller.canCommit"'),
+            ('RelationshipCitation.stx', 'adapter="ExactAssociationRead"', 'adapter="AssociationDiscoveryRead"'),
+            ('BlockBinding.stx', 'policy="LatestEligibleIntent"', 'policy="IndependentConsumerLifetime"'),
+        ]
+        for name, valid, invalid in controls:
+            with self.subTest(instrument=name):
+                source = (HERE / name).read_text()
+                self.assertIn(valid, source)
+                compile_instrument(name, source)
+                with self.assertRaisesRegex(CompileError, rf'{name}:[0-9]+:[0-9]+:'):
+                    compile_instrument(name, source.replace(valid, invalid, 1))
+
 
 if __name__ == '__main__':
     unittest.main()

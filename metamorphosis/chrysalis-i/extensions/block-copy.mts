@@ -152,6 +152,7 @@ function qualifyCopyMetadata(meta: AssemblyPropertySeed['meta']): AssemblyProper
  * placement must still bind the captured owner-local root. Cabinet admission
  * belongs to the source acquisition. This check runs at native assembly
  * admission before publication. Undo and Redo use the receiving history image. */
+/* <site id="realignment.admit-exact-detach-source" contributes="assertion:RealignmentUnlinkDetachDistinct assertion:RealignmentSharedBlockEditAuthority"/> */
 export function commitBlockCopy(receiver: Resource, copy: CapturedBlockCopy, replace?: Ref) {
   const expected = { epoch: receiver.epoch, revision: receiver.revision };
   const binding = replace && { owner: replace.owner, id: replace.id };

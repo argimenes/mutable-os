@@ -202,7 +202,17 @@ test('a Claim ticket admits one Cabinet and retires without leaking its authorit
   await assert.rejects(commit({ ticket: read.ticket }), /writer capability/);
   await assert.rejects(commit({ ticket: entity.ticket }), /writer capability/);
   await assert.rejects(commit({ root: second, ticket: other.ticket }), /active Cabinet/);
-  const firstRecord = await commit({});
+  const committed = Promise.withResolvers(), deliver = Promise.withResolvers();
+  const heldAcknowledgement = commit({}).then(async receipt => {
+    committed.resolve(receipt);
+    await deliver.promise;
+    return receipt;
+  }, error => {
+    committed.reject(error);
+    throw error;
+  });
+  t.after(() => deliver.resolve());
+  const firstRecord = await committed.promise;
   const secondRecord = await commit({ root: second, ticket: other.ticket,
     change: { ...request.change, cabinet: other.cabinet, operationId: randomUUID(), expression: 'Second Cabinet' } });
   assert.equal(firstRecord.id, secondRecord.id);
@@ -214,4 +224,87 @@ test('a Claim ticket admits one Cabinet and retires without leaking its authorit
   assert.equal(notices.filter(notice => notice.kind === 'claims').length, 2);
   await call('knowledge-release', { root: first, ticket: admitted.ticket });
   await assert.rejects(commit({}), /capability retired/);
+  const fresh = await acquire(first, 'claim-writer');
+  assert.notEqual(fresh.ticket, admitted.ticket);
+  assert.deepEqual(await commit({ ticket: fresh.ticket }), firstRecord);
+  assert.equal(notices.filter(notice => notice.kind === 'claims').length, 2);
+  deliver.resolve();
+  assert.deepEqual(await heldAcknowledgement, firstRecord);
+});
+
+/** Compare durable Graph records across native mark withdrawal, separate
+ * target retirement and physical removal of a disposable file. The quotation
+ * was verified before Graph commit and retains that historical generation. */
+test('historical ClaimEvidence survives saved mark withdrawal and source removal without authoring the Document', async t => {
+  const { mediaServices } = await import('../media/convert.mjs');
+  const { createResolver, newDocument } = await import('../application/index.mjs');
+  const { localFolder } = await import('../host/folder.mjs');
+  const { openCabinetDirectory } = await import('../host/cabinet-files.mjs');
+  const { stageClaimEvidenceSources } = await import('../host/claim-evidence-source.mjs');
+  const { openFoundation } = await import('../../../src/knowledge-sqlite/foundation.mjs');
+  const cabinet = fs.mkdtempSync(path.join(os.tmpdir(), 'realignment-survival-'));
+  const storage = await localFolder(cabinet);
+  const folder = await openCabinetDirectory(cabinet, 'initialise');
+  let graph = openCabinetKnowledge(cabinet);
+  t.after(() => { graph.close(); fs.rmSync(cabinet, { recursive: true, force: true }); });
+  const resolver = createResolver({ ...mediaServices(), storage });
+  const key = 'witness.ink';
+  const lease = await resolver.open(key, { seed: newDocument(randomUUID(), 'The witness remains historical.') });
+  const entity = graph.write({ id: randomUUID(), operationId: randomUUID(), expected: null,
+    fields: { name: 'An independent target', type: 'Concept' } }, () => {}, participation).record;
+  const claim = { cabinet: graph.cabinet, id: randomUUID(), operationId: randomUUID(), expected: null,
+    kind: null, expression: 'An independently recorded assertion', participants: [], qualifiers: [] };
+  graph.commitClaim(claim, () => {}, participation);
+  const target = graph.inspect('claims', claim.id).record.target;
+  const addReference = (type, value, end) => lease.semantics.dispatch({
+    kind: 'createProperty', owner: { kind: 'document' }, type, value,
+    segments: [{ block: lease.first.id, anchor: { kind: 'range', start: 0, end } }],
+  }, lease.revision);
+  const citation = addReference('mutable/claim-reference@1', target, 11);
+  addReference('mutable/entity-reference@1', entity.target, 3);
+  await lease.save();
+  const saved = await storage.read(key);
+  const activation = randomUUID();
+  const evidenceEdits = [{ op: 'add', id: randomUUID(), expected: null, passage: {
+    binding: { key, activation, document: lease.owner, token: saved.token },
+    block: lease.first.id, startIndex: 0, endIndex: 11, quote: 'The witness',
+  } }];
+  const verify = await stageClaimEvidenceSources(folder, activation, evidenceEdits);
+  graph.commitClaim({ ...claim, expected: 0, operationId: randomUUID(), evidenceEdits },
+    () => {}, participation, () => verify.forEach(check => check()));
+  const historic = graph.inspect('claims', claim.id).record;
+  assert.equal(historic.evidence[0].excerpt, 'The witness');
+  assert.equal(historic.evidence[0].createdByActorGuid, actor.id);
+  try {
+    lease.editor(lease.first).dispatch({ kind: 'replace', start: 4, end: 4, text: 'only ' }, lease.revision);
+    assert.equal(lease.semantics.property(citation.property).segments[0].anchor.end, 16);
+    await lease.save();
+    await assert.rejects(stageClaimEvidenceSources(folder, activation, evidenceEdits), /changed|saved/i);
+    lease.semantics.dispatch({ kind: 'removeProperty', property: citation.property }, lease.revision);
+    await lease.save();
+    const beforeRetirement = await storage.read(key);
+    // The canonical SQLite Cardex authority admits retirement independently of
+    // the stock Document UI and reports it on the normal Cabinet reader.
+    graph.close();
+    const maintenance = openFoundation({ vault: cabinet });
+    try {
+      maintenance.cardex({ op: 'delete', id: entity.id, expected: entity.revision,
+        confirmation: entity.id, operationId: randomUUID() });
+    } finally { maintenance.close(); }
+    graph = openCabinetKnowledge(cabinet);
+    assert.equal(graph.inspect('entities', entity.id).status, 'retired');
+    assert.equal(graph.inspect('entities', randomUUID()).status, 'missing');
+    assert.deepEqual(await storage.read(key), beforeRetirement);
+    lease.editor(lease.first).dispatch({ kind: 'replace', start: 18, end: 18, text: 'still ' }, lease.revision);
+    await lease.save();
+    lease.close();
+    const reopened = await resolver.open(key);
+    try {
+      assert.deepEqual(reopened.semantics.properties().map(header => header.value), [entity.target]);
+      assert.match(reopened.editor(reopened.first).read(), /still /);
+    } finally { reopened.close(); }
+    await fs.promises.unlink(path.join(cabinet, key));
+    assert.equal(await storage.read(key), undefined);
+    assert.deepEqual(graph.inspect('claims', claim.id).record, historic);
+  } finally { lease.close({ discard: true }); }
 });

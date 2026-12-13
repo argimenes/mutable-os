@@ -55,6 +55,9 @@
     <locator ref="anchor:realignment.unlink-native-block-binding" annotationLine="71" followingLine="72" />
     <locator ref="anchor:realignment.copy-authored-blocks" annotationLine="83" followingLine="84" />
   </file>
+  <file path="chrysalis-i/extensions/block-copy.mts" realisationBlob="0e8bb0845be7fa4f58d00c7f6c44366c5b387aa6" executableSourceSha256="237fcb081c51dbfea6202ca16ba2f9318adc994dc5b2f1bb02d01f2d768f892e">
+    <locator ref="anchor:realignment.admit-exact-detach-source" annotationLine="155" followingLine="156" />
+  </file>
   <file path="chrysalis-i/extensions/edition-context.mts" baselineBlob="51cf391ac45f4d24aa2ffa18a5c3c18215ef91d9" realisationBlob="0f4c3246ea56a6ba505855d03ed883d741a7a9e5" executableSourceSha256="5c69d094f1f7d3bd77941383d8aaa7b8f91dcd7d450dacb7f57ec0b06aa55dd7">
     <locator ref="anchor:realignment.read-exact-relationship-witnesses" annotationLine="215" followingLine="216" />
     <locator ref="anchor:realignment.cite-independent-claim" annotationLine="315" followingLine="316" />

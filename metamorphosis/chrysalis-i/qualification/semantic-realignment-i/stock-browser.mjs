@@ -44,9 +44,15 @@ const report = {};
 const experimental = process.env.REALIGNMENT_SEMANTEX === '1';
 const growing = process.env.REALIGNMENT_BINDING_WORK === '1';
 const unrelatedBlocks = growing ? Number(process.env.REALIGNMENT_UNRELATED_BLOCKS ?? 0) : 0;
+const unrelatedDocuments = growing ? Number(process.env.REALIGNMENT_UNRELATED_DOCUMENTS ?? 0) : 0;
 const affectedBindings = growing ? Number(process.env.REALIGNMENT_AFFECTED_BINDINGS ?? 2) : 0;
-if (growing && (![0, 64].includes(unrelatedBlocks) || ![2, 8].includes(affectedBindings)))
+if (growing && (![0, 64].includes(unrelatedBlocks) || ![0, 4].includes(unrelatedDocuments) ||
+    ![2, 8].includes(affectedBindings)))
   throw Error('Use the recorded binding-work populations.');
+if (growing) source.standoff.push({
+  id: crypto.randomUUID(), type: 'core/underline-red@1', owner: { kind: 'document' }, value: true, meta: {},
+  segments: [{ id: crypto.randomUUID(), block: leaf, anchor: { kind: 'range', start: 1, end: 10 } }],
+});
 
 try {
   await mkdir(path.join(cabinet, '.mutable'), { recursive: true });
@@ -83,6 +89,8 @@ try {
   }
   await saveFixture('source.ink', source);
   await saveFixture('receiving.ink', receiving);
+  for (let index = 0; index < unrelatedDocuments; index++)
+    await saveFixture('unrelated-' + index + '.ink', newDocument(crypto.randomUUID(), 'Independent text ' + index));
   server = spawn(process.execPath, ['--experimental-strip-types', path.join(packageRoot, 'mutable/server.mjs'), '--cabinet', cabinet],
     { env: { ...process.env, MUTABLE_PORT: '0', MUTABLE_SETTINGS_DIR: path.join(root, 'settings') }, stdio: ['ignore', 'pipe', 'inherit'] });
   const stdout = createInterface({ input: server.stdout });
@@ -206,6 +214,39 @@ try {
     await control(associationSearch, 'Find associations').click();
     await control(relationship, 'sibling-of').click();
     await control(relationship, 'Capture selected passage or mark').click();
+    // Hold an actual Cabinet reply after the Graph read. Cancelling the
+    // captured mark must still refuse when the valid reply is delivered.
+    const held = Promise.withResolvers(), release = Promise.withResolvers();
+    let checked = false;
+    const holdInspection = async route => {
+      const request = route.request().postDataJSON();
+      if (checked || request.op !== 'knowledge-inspect' || request.recordId !== secondAssociation)
+        return route.fallback();
+      checked = true;
+      const native = await route.fetch();
+      held.resolve();
+      await release.promise;
+      await route.fulfill({ response: native });
+    };
+    await page.route('**/file', holdInspection);
+    try {
+      await control(relationship, 'Link selected passage').click();
+      await Promise.race([held.promise, relationship.getByText(/refused:|committed:/).waitFor().then(() => {
+        throw Error('No delayed native association verification was observed');
+      })]);
+      await control(relationship, 'Cancel').click();
+      release.resolve();
+      await relationship.getByText(/refused: .*Selection changed/).waitFor();
+      assert.deepEqual((await saved('receiving.ink')).standoff, []);
+    } finally {
+      release.resolve();
+      await page.unroute('**/file', holdInspection);
+    }
+    await edition.focus();
+    await page.keyboard.press('Home');
+    await page.keyboard.press('Shift+End');
+    await relationship.dispatchEvent('pointerdown');
+    await control(relationship, 'Capture selected passage or mark').click();
     await control(relationship, 'Link selected passage').click();
     await relationship.getByText(/committed: Native citation changed/).waitFor();
     await edition.focus();
@@ -221,7 +262,7 @@ try {
     await control(relationship, 'Close ' + relationTitle).click();
     const reassignFile = await saveCurrent('receiving.ink', file => file.standoff.some(mark => mark.value?.id === firstAssociation));
     assert.ok(reassignFile.standoff.every(mark => mark.value?.id !== secondAssociation));
-    report.generatedRelationshipCitation = { exactLink: true, exactReassignment: true };
+    report.generatedRelationshipCitation = { exactLink: true, exactReassignment: true, delayedGraphReplyAfterCancellationRefused: true };
 
     await openDocument('source.ink');
     await ownFlows().filter({ hasText: 'A source with an authored mark.' }).first().focus();
@@ -252,44 +293,95 @@ try {
   } else if (growing) {
     // Hold the edit and source membership fixed while varying unrelated
     // receiving paragraphs, then vary the number of eligible occurrences.
+    for (let index = 0; index < unrelatedDocuments; index++)
+      await openDocument('unrelated-' + index + '.ink');
+    if (unrelatedDocuments) {
+      await control(flint, 'New Window').click();
+      await panel('Flint').nth(1).locator('.folio:visible .flow').filter({ hasText: 'Independent text' }).waitFor();
+      await flint.dispatchEvent('pointerdown');
+    }
     await openDocument('source.ink');
-    await ownFlows().first().focus();
+    await ownFlows().filter({ hasText: /^A source with an authored mark\.$/ }).click();
     const bindings = flint.locator('details').filter({ hasText: 'Block binding' });
     await bindings.locator('summary').click();
     await control(bindings, 'Select source Block').click();
     await bindings.getByText('Source Block selected.', { exact: true }).waitFor();
     await openDocument('receiving.ink');
+    await ownFlows().filter({ hasText: /^The receiving edition\.$/ }).waitFor();
     for (let i = 0; i < affectedBindings; i++) await control(bindings, 'Insert live binding').click();
     await borrowed().nth(affectedBindings - 1).waitFor();
     assert.equal(await borrowed().count(), affectedBindings);
+    const firstBorrower = borrowed().first();
+    await firstBorrower.focus();
+    await page.keyboard.press('Home');
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
     const receiverWrites = await flint.locator('.folio:visible').evaluateHandle(folio => {
-      const notes = folio.querySelectorAll('.flow:not(.block-binding-body *)');
+      const notes = [...folio.querySelectorAll('.flow:not(.block-binding-body *)'),
+        ...[...document.querySelectorAll('.folio .flow')].filter(node => node.textContent.startsWith('Independent text '))];
+      const unrelated = new Set(notes);
+      const originalFrame = window.requestAnimationFrame;
+      const originalRange = Range.prototype.getClientRects;
+      const counts = { frameRequests: 0, frameCallbacks: 0, rangeReads: 0, unrelatedRangeReads: 0 };
+      // Count native geometry reads and actual callback entries only during
+      // the edit. The two drain frames bypass the instrumented request.
+      window.requestAnimationFrame = callback => {
+        counts.frameRequests++;
+        return originalFrame.call(window, time => {
+          counts.frameCallbacks++;
+          callback(time);
+        });
+      };
+      Range.prototype.getClientRects = function () {
+        counts.rangeReads++;
+        const node = this.startContainer;
+        const flow = (node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement)?.closest('.flow');
+        if (unrelated.has(flow)) counts.unrelatedRangeReads++;
+        return originalRange.call(this);
+      };
       const events = [];
       const observer = new MutationObserver(records => events.push(...records));
       for (const node of notes)
         observer.observe(node, { subtree: true, childList: true, characterData: true, attributes: true });
-      return { read() { events.push(...observer.takeRecords()); observer.disconnect(); return events.length; } };
+      return async () => {
+        await new Promise(resolve => originalFrame.call(window, () => originalFrame.call(window, resolve)));
+        events.push(...observer.takeRecords());
+        observer.disconnect();
+        window.requestAnimationFrame = originalFrame;
+        Range.prototype.getClientRects = originalRange;
+        return { ...counts, unrelatedTextMutations: events.length, observedUnrelatedFlows: notes.length };
+      };
     });
-    const firstBorrower = borrowed().first();
-    await firstBorrower.focus();
-    await page.keyboard.press('Home');
     const baselineRequests = requests.length;
     await page.keyboard.insertText('S ');
     await borrowed().nth(affectedBindings - 1).filter({ hasText: 'S A source' }).waitFor();
     const changedOccurrences = await borrowed().filter({ hasText: 'S A source' }).count();
     assert.equal(changedOccurrences, affectedBindings);
     assert.equal(requests.length - baselineRequests, 0);
-    const unrelatedMutations = await receiverWrites.evaluate(witness => witness.read());
-    assert.equal(unrelatedMutations, 0);
+    const work = await receiverWrites.evaluate(witness => witness());
+    assert.equal(work.unrelatedTextMutations, 0);
+    assert.equal(work.unrelatedRangeReads, 0);
     await receiverWrites.dispose();
     await flint.locator('.tabbar button').filter({ hasText: 'source.ink' }).click();
     const savedEdit = await saveCurrent('source.ink', file => file.blocks.some(block => block.data.text?.startsWith('S A source')));
     assert.equal(savedEdit.rev - source.rev, 1);
     await control(flint, 'Undo').click();
     await ownFlows().first().filter({ hasText: /^A source/ }).waitFor();
-    console.log(JSON.stringify({ browser: browser.version(), unrelatedBlocks, affectedBindings, changedOccurrences,
+    await flint.locator('.tabbar button').filter({ hasText: 'receiving.ink' }).click();
+    const beforeOrdinary = requests.length;
+    await editAtStart(ownFlows().first(), 'Local ');
+    assert.equal(await borrowed().filter({ hasText: /^A source/ }).count(), affectedBindings);
+    assert.equal(requests.length, beforeOrdinary);
+    await control(flint, 'Undo').click();
+    await flint.locator('.folio:visible').getByRole('button', { name: 'Unlink Block', exact: true }).first().click();
+    assert.equal(await borrowed().count(), affectedBindings - 1);
+    await editAtStart(borrowed().first(), 'Peer ');
+    await borrowed().last().filter({ hasText: /^Peer A source/ }).waitFor();
+    assert.equal(await borrowed().filter({ hasText: /^Peer A source/ }).count(), affectedBindings - 1);
+    console.log(JSON.stringify({ browser: browser.version(), unrelatedBlocks, unrelatedDocuments,
+      additionalWindows: unrelatedDocuments ? 1 : 0, affectedBindings, changedOccurrences,
       sourceRevisions: savedEdit.rev - source.rev, typingFileRequests: 0, typingGraphRequests: 0,
-      unrelatedReceivingTextMutations: unrelatedMutations, oneUndoRestoredSource: true }, null, 2));
+      work, oneUndoRestoredSource: true, ordinaryReceivingEditRequests: 0,
+      eligibleOccurrencesAfterUnlink: affectedBindings - 1 }, null, 2));
   } else {
     await openDocument('source.ink');
     await ownFlows().first().waitFor();
@@ -357,7 +449,15 @@ try {
     await rename(path.join(cabinet, 'source.ink'), path.join(cabinet, 'renamed-source.ink'));
     await page.reload();
     await openDocument('receiving.ink');
-    await flint.getByText(/^Bound Block unavailable\./).first().waitFor();
+    await receiverTab.click();
+    await flint.locator('.folio:visible').getByText(/^Bound Block unavailable\./).first().waitFor();
+    await ownFlows().first().focus();
+    await page.keyboard.press('Home');
+    await page.keyboard.insertText('Unavailable Save. ');
+    const coldSaved = await saveCurrent('receiving.ink', file =>
+      file.blocks.some(block => block.data.text?.startsWith('Unavailable Save. ')));
+    assert.deepEqual(coldSaved.blocks.filter(block => block.type === 'mutable/block-binding@1')
+      .map(({ id, data }) => ({ id, data })), placements.map(({ id, data }) => ({ id, data })));
     await control(flint, '↻').click();
     await openDocument('renamed-source.ink');
     await ownFlows().first().filter({ hasText: 'Prefix A source with an authored mark.' }).waitFor();
@@ -365,7 +465,8 @@ try {
     await borrowed().nth(3).waitFor();
     report.bindings = { distinctAddresses: placements.length, sourceAndPeerUpdated: true,
       sourceUndoRedo: true, hostSaveWhileSourceClosed: true, unlinkUndoRedo: true, readAddressesAfterReopen: true,
-      actualTabCloseAfterAcknowledgement: true, readWithoutSourceTab: true, deniedReadOnlyInput: true, resolvedAfterSourceRename: true, typingGraphRequests: 0,
+      actualTabCloseAfterAcknowledgement: true, readWithoutSourceTab: true, deniedReadOnlyInput: true,
+      savedExactBindingsWhileColdSourceUnavailable: true, resolvedAfterSourceRename: true, typingGraphRequests: 0,
       typingFileRequests: 0, unrelatedReceivingTextMutations: 0 };
 
 
@@ -421,8 +522,42 @@ try {
     await saveCurrent('receiving.ink', file => file.standoff.every(mark => mark.value?.id !== secondAssociation));
     await control(flint, 'Redo').click();
     await saveCurrent('receiving.ink', file => file.standoff.some(mark => mark.value?.id === secondAssociation));
-    report.citation = { nativeSave: true, undoRedo: true, navigateExactAuthoredWitness: true, resolvedTheSelectedAssociation: true,
-      distinctIdenticalEndpointControl: true };
+    await control(flint, 'Relationship Citation').click();
+    await citation.getByLabel('Find a relationship').fill(firstAssociation);
+    await control(citation, 'Search relationships').click();
+    await control(citation, 'sibling-of · ' + firstAssociation).click();
+    await control(citation, 'Find citations in this edition').click();
+    await citation.getByText('No current citations in this edition', { exact: true }).waitFor();
+    await text.focus();
+    await page.keyboard.press('Home');
+    await page.keyboard.press('Shift+End');
+    await control(citation, 'Capture passage').click();
+    await control(citation, 'Clear capture').click();
+    await control(citation, 'Reassign relationship mark').click();
+    await citation.getByText('Select an association and capture an editable passage.', { exact: true }).waitFor();
+    await control(citation, 'Capture passage').click();
+    await citation.locator('select').selectOption({ index: 0 });
+    await control(citation, 'Reassign relationship mark').click();
+    await citation.getByText('Relationship citation reassigned', { exact: true }).waitFor();
+    await control(citation, 'Find citations in this edition').click();
+    await citation.getByRole('button', { name: /^Open citation / }).click();
+    const reassigned = await saveCurrent('receiving.ink', file => file.standoff.some(mark => mark.value?.id === firstAssociation));
+    assert.equal(reassigned.standoff.find(mark => mark.value?.id === firstAssociation).id,
+      citationFile.standoff.find(mark => mark.value?.id === secondAssociation).id);
+    await control(citation, 'Close Relationship Citation').click();
+    await control(flint, 'Undo').click(); // Revert reassignment, then withdraw the authored citation.
+    await control(flint, 'Undo').click();
+    await saveCurrent('receiving.ink', file => file.standoff.every(mark => mark.type !== 'mutable/relationship-reference@1'));
+    await control(flint, 'Relationship Citation').click();
+    await citation.getByLabel('Find a relationship').fill(secondAssociation);
+    await control(citation, 'Search relationships').click();
+    await control(citation, 'sibling-of · ' + secondAssociation).click();
+    await control(citation, 'Find citations in this edition').click();
+    await citation.getByText('No current citations in this edition', { exact: true }).waitFor();
+    await control(citation, 'Close Relationship Citation').click();
+    report.citation = { nativeSave: true, undoRedo: true, navigateExactAuthoredWitness: true,
+      distinctIdenticalEndpointControl: true, cancellation: true, sameMarkReassigned: true,
+      withdrawnWitnessExcludedOnRequery: true };
 
     // Exercise the stock Profile, CARDex writer and scoped passage cooperation.
     const profiles = page.locator('#local-profile');
@@ -474,15 +609,88 @@ try {
     await control(flint, 'Undo').click();
     await saveCurrent('receiving.ink', file => file.standoff.every(mark => mark.id !== passageClaim.id));
     const independentRead = new Database(graph, { readonly: true });
+    const evidenceForClaim = () => independentRead.prepare(
+      'SELECT guid, excerpt, coordinate, revision, createdByActorGuid FROM ClaimEvidence WHERE claimGuid=?',
+    ).all(passageClaim.value.id);
     try {
       const persisted = independentRead.prepare('SELECT expression FROM Claim WHERE guid=?').get(passageClaim.value.id);
       assert.equal(persisted.expression, 'A distinct statement originating in the selected passage');
-      const evidence = independentRead.prepare('SELECT excerpt, coordinate FROM ClaimEvidence WHERE claimGuid=?').get(passageClaim.value.id);
+      const [evidence] = evidenceForClaim();
       assert.match(evidence.excerpt, /receiving edition/);
       assert.equal(evidence.coordinate, 'utf16');
+      await page.locator('#launcher').getByRole('button', { name: 'Cardex', exact: true }).click();
+      await control(cardex, 'Claims').click();
+      const title = 'A distinct statement originating in the selected passage';
+      await cardex.getByLabel('Search records').fill(title);
+      await control(cardex, title).click();
+      await control(cardex, 'Edit Claim').click();
+      await draft.getByLabel('Claim expression').fill(title + ' revised');
+      await control(draft, 'Commit Claim').click();
+      await cardex.getByText('Claim committed', { exact: true }).waitFor();
+      assert.deepEqual(evidenceForClaim(), [evidence]);
+
+      await text.focus();
+      await page.keyboard.press('Home');
+      await page.keyboard.press('Shift+End');
+      await control(cardex, 'Edit Claim').click();
+      await control(draft, 'Replace evidence with saved passage').click();
+      await control(draft, 'Keep original evidence').click();
+      assert.deepEqual(evidenceForClaim(), [evidence]);
+      await control(draft, 'Replace evidence with saved passage').click();
+      await control(draft, 'Commit Claim').click();
+      await control(cardex, 'Edit Claim').waitFor();
+      const [revised] = evidenceForClaim();
+      assert.equal(revised.guid, evidence.guid);
+      assert.equal(revised.createdByActorGuid, evidence.createdByActorGuid);
+      assert.equal(revised.revision, evidence.revision + 1);
+
+      await control(cardex, 'Edit Claim').click();
+      await control(draft, 'Withdraw evidence').click();
+      await control(draft, 'Commit Claim').click();
+      await control(cardex, 'Edit Claim').waitFor();
+      assert.deepEqual(evidenceForClaim(), []);
+      assert.equal(independentRead.prepare('SELECT expression FROM Claim WHERE guid=?').get(passageClaim.value.id).expression, title + ' revised');
+
+      const commonTrait = 'A shared description with distinct contexts';
+      for (const [contextTerm, contextName] of [
+        ['A person absent', 'A person absent from the expression'],
+        ['Another named', 'Another named endpoint'],
+      ]) {
+        await control(cardex, 'New Claim').click();
+        await draft.getByLabel('Claim kind').fill('Trait');
+        await draft.getByLabel('Claim expression').fill(commonTrait);
+        await control(draft, 'Add Participant').click();
+        await draft.getByLabel('Participant role').fill('Subject');
+        await draft.getByLabel('Participant Entity').fill('A person absent');
+        await control(draft, 'Find Entity').first().click();
+        await control(draft, 'A person absent from the expression').click();
+        await control(draft, 'Add Qualifier').click();
+        await draft.getByLabel('Qualifier role').first().fill('type-of');
+        await draft.getByLabel('Qualifier Entity').first().fill('Another named');
+        await control(draft, 'Find Entity').nth(1).click();
+        await control(draft, 'Another named endpoint').click();
+        await control(draft, 'Add Qualifier').click();
+        await draft.getByLabel('Qualifier role').last().fill('context');
+        await draft.getByLabel('Qualifier Entity').last().fill(contextTerm);
+        await control(draft, 'Find Entity').last().click();
+        await control(draft, contextName).click();
+        await control(draft, 'Commit Claim').click();
+        await control(cardex, 'Edit Claim').waitFor();
+      }
+      const traits = independentRead.prepare(`
+        SELECT c.guid, c.createdByActorGuid, q.entityGuid AS context
+        FROM Claim c JOIN ClaimQualifier q ON q.claimGuid = c.guid
+        WHERE c.expression = ? AND c.typename = 'Trait' AND q.role = 'context'
+      `).all(commonTrait);
+      assert.equal(new Set(traits.map(row => row.guid)).size, 2);
+      assert.deepEqual(new Set(traits.map(row => row.context)), new Set([entity, other]));
+      assert.ok(traits.every(row => row.createdByActorGuid));
+      await control(cardex, 'Close Cardex').click();
     } finally { independentRead.close(); }
     report.claim = { graphFirst: true, roleInquiry: true, passageAuthorship: true, optionalSavedEvidence: true,
-      lastCitationRemovedWithoutErasingClaim: true };
+      lastCitationRemovedWithoutErasingClaim: true, plainEditPreservedEvidence: true,
+      evidenceCancellation: true, persistedEvidenceRevision: true, selectedEvidenceWithdrawal: true,
+      sameLabelTraitsWithIndependentContexts: true };
     await control(flint, 'New Window').click();
     const peerWindow = panel('Flint').nth(1);
     await peerWindow.locator('.folio:visible .flow[contenteditable]').first().waitFor();

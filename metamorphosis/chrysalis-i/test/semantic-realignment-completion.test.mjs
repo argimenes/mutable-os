@@ -259,7 +259,7 @@ test('detach preserves qualified reference identity and never substitutes a diff
   }
 });
 
-/** Delay one real resolver acquisition after the provider returns its source.
+/** Delay real resolver acquisition at the provider's read boundary.
  * Retiring that request must leave an independent acquisition eligible. A
  * later live Block withdrawal is visible to the peer without closing its lease. */
 test('retired delayed source read cannot publish or retire an eligible peer', async () => {
