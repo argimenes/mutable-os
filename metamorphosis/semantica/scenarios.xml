@@ -951,7 +951,7 @@
   <scenario id="Realignment.EnrichmentRebuild" exercises="assertion:RealignmentProjectionEnrichmentConservation assertion:StandoffPluralityAndDomainSovereignty" boundary="persistence" origin="revisions/semantic-realignment-i.xml#Realignment.EnrichmentRebuild">
     <given>An actually admitted mark projection with a separately authorised graph association; an unrelated independent Graph record.</given>
     <when>Change the source extent, rebuild the derived projection, withdraw the source mark and exercise the existing cleanup path.</when>
-    <ensures>Independent enrichment and unrelated Knowledge survive; obsolete occurrence is not presented as current. A policy-blocked cleanup is explicitly deferred without preventing native Document Save. Use an actual admitted projection, or record the unimplemented boundary; no synthetic success.</ensures>
+    <ensures>Independent enrichment and unrelated Knowledge survive; obsolete occurrence is not presented as current. Retain the enriched graph-side identity and distinguish its withdrawn or unresolved textual association from a current authored occurrence. A scope without admitted non-destructive cleanup leaves ordinary Document Save independent. Use an actual admitted projection and enrichment path, or record the missing execution boundary; no synthetic success.</ensures>
   </scenario>
   <scenario id="Realignment.GraphTargetRetirement" exercises="assertion:RealignmentIndependentDomainExistence assertion:DocumentReferentialIndependence" boundary="authority" origin="revisions/semantic-realignment-i.xml#Realignment.GraphTargetRetirement">
     <given>A native Document with recognised Entity, Claim or Relationship reference and a corresponding live Graph record.</given>
