@@ -1370,4 +1370,58 @@
     <observed>The cancelled call rejects, the peer returns detached evidence and its per-task provider signal retires after delivery.</observed>
     <limitations>A headless independent control complements the ordinary Ink review. It does not imply a durable cross-restart review lifetime.</limitations>
   </record>
+
+  <record id="RealignmentClaimRoleAndTicket" revision="0bdecd10283e5bbc191ef2c6345cfbcd57666a6e" kind="reported-execution" producer="Semantic Realignment I qualification" locator="../verification/semantic-realignment-i/native-targeted.tap" result="pass">
+    <supports ref="assertion:RealignmentRoleAwareInquiry" />
+    <supports ref="assertion:RealignmentDraftCommandBoundary" />
+    <procedure>Run the canonical reader and writer in separate scoped Cabinets, checking qualified incidence requests and alternative authority tickets.</procedure>
+    <expected>A wrong role is excluded. Equivalent retries preserve the receipt and wrong-family, foreign and retired capabilities refuse.</expected>
+    <observed>Six focused native tests passed, including the distinct same-GUID Cabinets and notice cardinality.</observed>
+    <limitations>Includes host dispatch and native SDK operations. Does not cover retirement with delivery already in flight.</limitations>
+  </record>
+
+  <record id="RealignmentIndependentPassageOrigin" revision="0bdecd10283e5bbc191ef2c6345cfbcd57666a6e" kind="reported-execution" producer="Semantic Realignment I qualification" locator="../verification/semantic-realignment-i/stock-browser.json" result="pass">
+    <supports ref="scenario:Realignment.AnnotationOriginNotOwnership" />
+    <supports ref="assertion:RealignmentIndependentDomainExistence" />
+    <procedure>Run stock CARDex and Flint on one Cabinet. Commit a Claim from a captured passage, cite it, remove the mark and save the Document.</procedure>
+    <expected>A separate SQLite read after native removal finds the same independently authored Claim.</expected>
+    <observed>The created Claim persisted after the tracked Document citation was removed. A separate resolver test reopened after last-witness removal.</observed>
+    <limitations>No independently enriched graph-side projection was removed. The warranty concerns the creation and the native last-witness path.</limitations>
+  </record>
+
+  <record id="RealignmentHistoricalIdentities" revision="0bdecd10283e5bbc191ef2c6345cfbcd57666a6e" kind="reported-execution" producer="Semantic Realignment I qualification" locator="../verification/semantic-realignment-i/historical.json" result="pass">
+    <supports ref="assertion:RealignmentRoleAwareInquiry" />
+    <supports ref="assertion:RealignmentAssociationCitationIdentity" />
+    <procedure>Read W02, W03 and W09 via the actual Cabinet Graph reader using a disposable SQLite backup.</procedure>
+    <expected>Exact Claims preserve roles. The imported association retains direction, namespace and endpoint roles.</expected>
+    <observed>W02 had five roles, both Savonarola statements retained separate speakers, and W09 resolved only in the imported association namespace.</observed>
+    <limitations>Historical Graph qualification is separate from the native browser fixture.</limitations>
+  </record>
+
+  <record id="RealignmentLocalBindings" revision="0bdecd10283e5bbc191ef2c6345cfbcd57666a6e" kind="reported-execution" producer="Semantic Realignment I qualification" locator="../verification/semantic-realignment-i/stock-browser.json" result="pass">
+    <supports ref="assertion:RealignmentIntentionalBlockBinding" />
+    <supports ref="assertion:RealignmentSharedBlockEditAuthority" />
+    <supports ref="assertion:RealignmentBindingPersistenceContinuity" />
+    <procedure>Insert two bindings in Flint. Edit through one, save, retire the source tab, unlink with native history, reopen and restore access after a source rename.</procedure>
+    <expected>Shared updates go through the source. The receiving owner retains its authored identities and may save when the source cannot be acquired.</expected>
+    <observed>Both native source presentations updated. The receiver persisted independently and resolved the same source after rename and reload.</observed>
+    <limitations>Two bindings in one receiver. No detach, no read-only materialisation, and no general subtree or large-population presentation claim.</limitations>
+  </record>
+
+  <record id="RealignmentClaimInquiryGenerated" revision="0bdecd10283e5bbc191ef2c6345cfbcd57666a6e" kind="reported-execution" producer="Semantic Realignment I qualification" locator="../verification/semantic-realignment-i/semantex-browser.json" result="pass">
+    <supports ref="assertion:RealignmentInstrumentScopedDelivery" />
+    <supports ref="assertion:RealignmentSemantexAuthorityFidelity" />
+    <procedure>Run generated Claim inquiry in the opt-in laboratory and inspect its selected result from the real Graph Gateway.</procedure>
+    <expected>The instrument owns read intent and the admitted Graph owns page and exact record semantics.</expected>
+    <observed>One semantic page request and one exact record request reached the production service contract.</observed>
+    <limitations>Only the read-only Claim workflow was mounted. Full four-panel runtime equivalence is unqualified.</limitations>
+  </record>
+
+  <record id="RealignmentOrdinaryFlintWork" revision="0bdecd10283e5bbc191ef2c6345cfbcd57666a6e" kind="reported-execution" producer="Semantic Realignment I qualification" locator="../verification/semantic-realignment-i/flint.json" result="pass">
+    <supports ref="assertion:RealignmentBoundedWorkPreservation" />
+    <procedure>Repeat the matched Consolidation I trusted real-Flint typing workload with 40 inputs and 1001 vault rows.</procedure>
+    <expected>No full snapshots, service requests or worker starts. Trusted undo restores text.</expected>
+    <observed>All three counted values were zero. Forty status reads were observed and text was restored.</observed>
+    <limitations>This is the existing Flint workload. The stock Chrysalis browser fixture separately counts Graph requests in the new binding path.</limitations>
+  </record>
 </evidence>
