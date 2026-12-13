@@ -163,13 +163,14 @@ test('a final writer discard retires live and pending readers without preserving
  * refuse before publishing a replacement or changing receiving history. */
 test('detach preserves qualified reference identity and never substitutes a different source capture', async () => {
   const { blockCopyReaderForLease, captureBlockCopy, commitBlockCopy } = await import('../extensions/edition.mts');
+  const { cabinetKnowledgeTarget } = await import('../media/knowledge-reference.mjs');
   const storage = memoryStorage();
   const resolver = createResolver({ ...mediaServices(), storage });
   const source = await resolver.open('source.ink', { seed: newDocument(crypto.randomUUID(), 'Citation source.') });
   const other = await resolver.open('other.ink', { seed: newDocument(crypto.randomUUID(), 'Different source.') });
   const receiver = await resolver.open('receiver.ink', { seed: newDocument(crypto.randomUUID(), 'Receiving edition.') });
   const scope = crypto.randomUUID();
-  const target = { cabinet: crypto.randomUUID(), namespace: 'claim', id: crypto.randomUUID() };
+  const target = cabinetKnowledgeTarget(crypto.randomUUID(), 'claims', crypto.randomUUID());
   const nameBinding = id => ({ owner: receiver.owner, id });
   const address = { scope, owner: source.owner, block: source.first.id, hint: 'source.ink' };
   const dispatch = (lease, key, args = {}) => lease.dispatch(lease.root, key, args,

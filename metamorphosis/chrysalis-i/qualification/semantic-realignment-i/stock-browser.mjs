@@ -57,12 +57,18 @@ if (growing) source.standoff.push({
 try {
   await mkdir(path.join(cabinet, '.mutable'), { recursive: true });
   const store = openCabinetKnowledge(cabinet);
-  let entity, other;
+  let entity, other, linkedEntity;
   try {
     const createEntity = name => store.write({ id: crypto.randomUUID(), operationId: crypto.randomUUID(),
       expected: null, fields: { name, type: 'Concept' } }).record.id;
     entity = createEntity('A person absent from the expression');
     other = createEntity('Another named endpoint');
+    linkedEntity = store.inspect('entities', entity).record.target;
+    if (!experimental && !growing) source.standoff.push({
+      id: crypto.randomUUID(), type: 'mutable/entity-reference@1', owner: { kind: 'document' },
+      value: linkedEntity, meta: {},
+      segments: [{ id: crypto.randomUUID(), block: leaf, anchor: { kind: 'range', start: 3, end: 12 } }],
+    });
     if (experimental) {
       const actor = { id: crypto.randomUUID(), name: 'Fixture author', createdUtc: new Date().toISOString() };
       store.commitClaim({ cabinet: store.cabinet, id: crypto.randomUUID(), operationId: crypto.randomUUID(),
@@ -475,6 +481,12 @@ try {
 
 
     const detach = flint.locator('.folio:visible').getByRole('button', { name: 'Detach Block', exact: true });
+    const readGraphEntity = () => {
+      const db = new Database(graph, { readonly: true });
+      try { return db.prepare('SELECT * FROM Entity WHERE guid=?').get(entity); }
+      finally { db.close(); }
+    };
+    const entityBeforeCopy = readGraphEntity();
     await detach.first().click();
     const afterDetach = await saveCurrent('receiving.ink', file =>
       file.blocks.filter(block => block.type === 'mutable/block-binding@1').length === 1);
@@ -482,6 +494,9 @@ try {
     assert.ok(copy && copy.id !== leaf);
     const copiedMark = afterDetach.standoff.find(mark => mark.segments.some(segment => segment.block === copy.id));
     assert.ok(copiedMark && copiedMark.id !== source.standoff[0].id);
+    const copiedReference = afterDetach.standoff.find(mark => mark.type === 'mutable/entity-reference@1');
+    assert.deepEqual(copiedReference.value, linkedEntity);
+    assert.ok(copiedReference.segments.every(segment => segment.block === copy.id));
     await control(flint, 'Undo').click();
     await detach.nth(1).waitFor();
     await control(flint, 'Redo').click();
@@ -498,7 +513,11 @@ try {
       file.blocks.filter(block => block.data.text?.startsWith('Prefix A source')).length === 2);
     assert.notEqual(duplicated.blocks.filter(block => block.data.text?.startsWith('Prefix A source'))[0].id,
       duplicated.blocks.filter(block => block.data.text?.startsWith('Prefix A source'))[1].id);
-    report.copy = { detach: true, duplicate: true, authoredStandoffRetained: true, exactRedo: true };
+    assert.deepEqual(duplicated.standoff.filter(mark => mark.type === 'mutable/entity-reference@1')
+      .map(mark => mark.value), [linkedEntity, linkedEntity]);
+    assert.deepEqual(readGraphEntity(), entityBeforeCopy);
+    report.copy = { detach: true, duplicate: true, authoredStandoffRetained: true, exactRedo: true,
+      exactExternalEntityPreservedAndGraphUnchanged: true };
 
     // Admitted Relationship reader and receiving Document writer, with another
     // canonical association that has the same endpoints, direction, and type.
