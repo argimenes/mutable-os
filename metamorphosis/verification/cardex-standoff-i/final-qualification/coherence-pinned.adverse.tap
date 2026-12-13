@@ -1,0 +1,58 @@
+(node:23052) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:23054) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Standoff refresh qualifies late native outcomes and dependent reads independently of the selected mark
+not ok 1 - Standoff refresh qualifies late native outcomes and dependent reads independently of the selected mark
+  ---
+  duration_ms: 279.020917
+  location: '/private/tmp/cardex-fq-evidence.ZIPtNP/baseline/metamorphosis/chrysalis-i/test/cardex-standoff.test.mjs:335:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    an older successful observation republished
+    + actual - expected
+
+    + 'verified-saved'
+    - 'unavailable'
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'unavailable'
+  actual: 'verified-saved'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/cardex-fq-evidence.ZIPtNP/baseline/metamorphosis/chrysalis-i/test/cardex-standoff.test.mjs:396:10)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: Standoff controller keeps all inverse cursors in one native revision and discards a stale session
+not ok 2 - Standoff controller keeps all inverse cursors in one native revision and discards a stale session
+  ---
+  duration_ms: 453.128792
+  location: '/private/tmp/cardex-fq-evidence.ZIPtNP/baseline/metamorphosis/chrysalis-i/test/cardex-standoff.test.mjs:466:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /unavailable.*capability retired/i. Input:
+
+    'Cabinet Knowledge capability retired'
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'Cabinet Knowledge capability retired'
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/cardex-fq-evidence.ZIPtNP/baseline/metamorphosis/chrysalis-i/test/cardex-standoff.test.mjs:527:10)
+    async Test.run (node:internal/test_runner/test:935:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:633:7)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1121.919083

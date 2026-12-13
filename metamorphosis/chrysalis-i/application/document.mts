@@ -46,6 +46,10 @@ export interface ResidentDocument {
     requireAvailablePropertyGroup(block: string, type: string): void;
     /** Current edge for a surviving authored or generated membership. */
     route(id: string): WireRelation | undefined;
+    /** String identity used by the native writer for this authored Standoff handle. */
+    standoffId(handle: number): string;
+    /** Candidate session handle for an exact persisted Standoff ID. */
+    standoffHandle(id: string): number | undefined;
     /** Capture the version, complete bytes and matching save acknowledgement together. */
     capture(): {
       /** Owner revision serialized in these bytes, before subsequent edits. */
@@ -291,6 +295,13 @@ export function reconstruct(
   }
   const wire = {
     capture: captureDocumentForSave,
+    standoffId(handle: number) {
+      return wireIdentity.headers.get(handle)?.id ?? 'p' + handle;
+    },
+    standoffHandle(id: string) {
+      const handle = wireIdentity.headerHandles.get(id) ?? Number(id.slice(1));
+      if (Number.isSafeInteger(handle) && handle > 0 && wire.standoffId(handle) === id) return handle;
+    },
     requireAvailablePropertyGroup(block: string, type: string) {
       const opaque = opaqueTypesByBlock.get(block);
       if (!opaque) return;

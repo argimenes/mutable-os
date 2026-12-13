@@ -1,0 +1,106 @@
+{
+  "algorithm": "SHA-256 over exact Git blob bytes",
+  "predecessor": "48e19840de43982fbd3f3491e6271afdd5c553b2",
+  "original": "a357c23159adfea00a0e1219d3c993b84d3da0a6",
+  "candidate": "3b39867ee791b0d1dacb40e958a088c0563c4a3a",
+  "releasedMutableMigrations": 14,
+  "existingAuditMigrations": 1,
+  "migrations": [
+    {
+      "path": "src/knowledge-sqlite/migrations/audit/0001-foundation.sql",
+      "predecessorSha256": "7553871fcf5de85d6b8696581676089e289dac9005573849b3904f30a0635bd8",
+      "originalSha256": "7553871fcf5de85d6b8696581676089e289dac9005573849b3904f30a0635bd8",
+      "candidateSha256": "7553871fcf5de85d6b8696581676089e289dac9005573849b3904f30a0635bd8"
+    },
+    {
+      "path": "src/knowledge-sqlite/migrations/mutable/0001-foundation.sql",
+      "predecessorSha256": "fc74d6f07b6f655976e20ed08c9e5a01877d5a3787716124d0822213e0d0fb77",
+      "originalSha256": "fc74d6f07b6f655976e20ed08c9e5a01877d5a3787716124d0822213e0d0fb77",
+      "candidateSha256": "fc74d6f07b6f655976e20ed08c9e5a01877d5a3787716124d0822213e0d0fb77"
+    },
+    {
+      "path": "src/knowledge-sqlite/migrations/mutable/0002-semantic-knowledge.sql",
+      "predecessorSha256": "4a20ea2f79d2f0425d6c200edc1e3bfce4aab95a69ae9d43822948a9c662dcd0",
+      "originalSha256": "4a20ea2f79d2f0425d6c200edc1e3bfce4aab95a69ae9d43822948a9c662dcd0",
+      "candidateSha256": "4a20ea2f79d2f0425d6c200edc1e3bfce4aab95a69ae9d43822948a9c662dcd0"
+    },
+    {
+      "path": "src/knowledge-sqlite/migrations/mutable/0003-scholarly-identities.sql",
+      "predecessorSha256": "bfb1bb77bf885b35805af3be268a5f19f5c19da78bebd83edd3a1eb67aeb2b6f",
+      "originalSha256": "bfb1bb77bf885b35805af3be268a5f19f5c19da78bebd83edd3a1eb67aeb2b6f",
+      "candidateSha256": "bfb1bb77bf885b35805af3be268a5f19f5c19da78bebd83edd3a1eb67aeb2b6f"
+    },
+    {
+      "path": "src/knowledge-sqlite/migrations/mutable/0004-encyclopedia.sql",
+      "predecessorSha256": "d8fe65137dffe725f2f0f57e232ea485bd0daa5adb14ddde6218eab0b54efeaa",
+      "originalSha256": "d8fe65137dffe725f2f0f57e232ea485bd0daa5adb14ddde6218eab0b54efeaa",
+      "candidateSha256": "d8fe65137dffe725f2f0f57e232ea485bd0daa5adb14ddde6218eab0b54efeaa"
+    },
+    {
+      "path": "src/knowledge-sqlite/migrations/mutable/0005-iiif.sql",
+      "predecessorSha256": "dc06d434ac400c5af0180d6789e20708308477a9ff06f48812c0d379e04d34f1",
+      "originalSha256": "dc06d434ac400c5af0180d6789e20708308477a9ff06f48812c0d379e04d34f1",
+      "candidateSha256": "dc06d434ac400c5af0180d6789e20708308477a9ff06f48812c0d379e04d34f1"
+    },
+    {
+      "path": "src/knowledge-sqlite/migrations/mutable/0006-resources.sql",
+      "predecessorSha256": "46613f6d2178e843e4a9d91057b7b11c633718490146ba514b3035af9cb237ed",
+      "originalSha256": "46613f6d2178e843e4a9d91057b7b11c633718490146ba514b3035af9cb237ed",
+      "candidateSha256": "46613f6d2178e843e4a9d91057b7b11c633718490146ba514b3035af9cb237ed"
+    },
+    {
+      "path": "src/knowledge-sqlite/migrations/mutable/0007-deterministic-academic.sql",
+      "predecessorSha256": "e5c24f43256573ba33774a6072c10f1e3ede5ea6285c18467a5c5cc0966b6f36",
+      "originalSha256": "e5c24f43256573ba33774a6072c10f1e3ede5ea6285c18467a5c5cc0966b6f36",
+      "candidateSha256": "e5c24f43256573ba33774a6072c10f1e3ede5ea6285c18467a5c5cc0966b6f36"
+    },
+    {
+      "path": "src/knowledge-sqlite/migrations/mutable/0008-propositions.sql",
+      "predecessorSha256": "e98715fa360c52270cf6cea27670929385bbd84ab33068f02cae167b0aba9299",
+      "originalSha256": "e98715fa360c52270cf6cea27670929385bbd84ab33068f02cae167b0aba9299",
+      "candidateSha256": "e98715fa360c52270cf6cea27670929385bbd84ab33068f02cae167b0aba9299"
+    },
+    {
+      "path": "src/knowledge-sqlite/migrations/mutable/0009-cardex.sql",
+      "predecessorSha256": "cd93fcf7bcd8f80297b9b7789d1818741be0e77f8fe1271511c49defb108607e",
+      "originalSha256": "cd93fcf7bcd8f80297b9b7789d1818741be0e77f8fe1271511c49defb108607e",
+      "candidateSha256": "cd93fcf7bcd8f80297b9b7789d1818741be0e77f8fe1271511c49defb108607e"
+    },
+    {
+      "path": "src/knowledge-sqlite/migrations/mutable/0010-cardex-soft-delete.sql",
+      "predecessorSha256": "14161c04df60637f85330b76282680ac7c391b4b7c82daac893df90bb094221f",
+      "originalSha256": "14161c04df60637f85330b76282680ac7c391b4b7c82daac893df90bb094221f",
+      "candidateSha256": "14161c04df60637f85330b76282680ac7c391b4b7c82daac893df90bb094221f"
+    },
+    {
+      "path": "src/knowledge-sqlite/migrations/mutable/0011-shared-cache.sql",
+      "predecessorSha256": "9240eb0e4c5d5d2ea031122cd442e9835695181e1753e53960c65f0d3ba927ad",
+      "originalSha256": "9240eb0e4c5d5d2ea031122cd442e9835695181e1753e53960c65f0d3ba927ad",
+      "candidateSha256": "9240eb0e4c5d5d2ea031122cd442e9835695181e1753e53960c65f0d3ba927ad"
+    },
+    {
+      "path": "src/knowledge-sqlite/migrations/mutable/0012-document-entity-associations.sql",
+      "predecessorSha256": "94dc3b031dafba77b64420c1a99fafb7cd1582f22263b35441a85858b9bf7a11",
+      "originalSha256": "94dc3b031dafba77b64420c1a99fafb7cd1582f22263b35441a85858b9bf7a11",
+      "candidateSha256": "94dc3b031dafba77b64420c1a99fafb7cd1582f22263b35441a85858b9bf7a11"
+    },
+    {
+      "path": "src/knowledge-sqlite/migrations/mutable/0013-retired-mentions.sql",
+      "predecessorSha256": "a099fef4f430f9aacf5481bb997b4205359cf230ac34d656480319c0babc3ae9",
+      "originalSha256": "a099fef4f430f9aacf5481bb997b4205359cf230ac34d656480319c0babc3ae9",
+      "candidateSha256": "a099fef4f430f9aacf5481bb997b4205359cf230ac34d656480319c0babc3ae9"
+    },
+    {
+      "path": "src/knowledge-sqlite/migrations/mutable/0014-reference-reconciliation.sql",
+      "predecessorSha256": "13530000b6ce90035966431de19eb83f234ed8a3f2a4c3addd2b02e53e097d7d",
+      "originalSha256": "13530000b6ce90035966431de19eb83f234ed8a3f2a4c3addd2b02e53e097d7d",
+      "candidateSha256": "13530000b6ce90035966431de19eb83f234ed8a3f2a4c3addd2b02e53e097d7d"
+    },
+    {
+      "path": "src/knowledge-sqlite/migrations/mutable/0015-cardex-standoff.sql",
+      "predecessorSha256": null,
+      "originalSha256": "f711fd10c47f81bba4114fd0356c8a07f93ca850bea102ee1923d26374b6f31d",
+      "candidateSha256": "f711fd10c47f81bba4114fd0356c8a07f93ca850bea102ee1923d26374b6f31d"
+    }
+  ]
+}

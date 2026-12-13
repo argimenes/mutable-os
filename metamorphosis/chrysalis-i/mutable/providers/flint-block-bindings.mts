@@ -57,7 +57,7 @@ export function createFlintBlockBindings() {
   function observe(address: BlockBindingAddress, options: {
     readonly receivingScope?: string;
     borrow?(lifetime: AbortSignal): Promise<Resource>;
-    mount(lease: Resource, target: Ref, readOnly: boolean): () => void;
+    mount(lease: Resource, target: Ref, readOnly: boolean, savedSource?: () => ResourceClient['savedSource']): () => void;
     unavailable(diagnostic?: string): void;
   }) {
     if (options.receivingScope !== address.scope) {
@@ -85,7 +85,14 @@ export function createFlintBlockBindings() {
     function refreshPresentation() {
       if (active && isEligibleSource(active, target)) {
         if (mounted) return;
-        try { mounted = options.mount(active, target, active === reader); return; }
+        try {
+          const displayed = active;
+          const savedSource = displayed === writer
+            ? () => [...(clients.get(key) ?? [])].find(client => client.lease === displayed)?.savedSource
+            : undefined;
+          mounted = options.mount(displayed, target, displayed === reader, savedSource);
+          return;
+        }
         catch (error) { options.unavailable(error instanceof Error ? error.message : String(error)); return; }
       }
       mounted?.(); mounted = undefined;

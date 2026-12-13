@@ -24,6 +24,7 @@ import { scholarlyTypes, installLegacyMediaProviders } from './legacy-providers.
 
 import { readTeiDate } from './tei-date.mjs';
 import { editionProperties } from './vocabulary.mjs';
+export { editionProperties };
 import { isHistoricalTraitId } from './trait-reference.mjs';
 import { mapScholarlyBlockProperties } from './scholarly.mjs';
 export { documentAssetReferences } from './asset-references.mjs';

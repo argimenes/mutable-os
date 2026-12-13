@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Qualification: ../../../ontology/glossary.md#term-qualification.
+     Architectural mandate: ../../../ontology/glossary.md#principle-architectural-mandate. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1" id="CSIFQ-Review"
+    protocol="Semanticate-III-draft" from="CodexAgent" to="Architect"
+    inResponseTo="CARDex-Standoff-I-FQ-001" phase="review">
+  <semanticate:baseline role="integrated-predecessor" revision="48e19840de43982fbd3f3491e6271afdd5c553b2" tag="semantic-realignment-i"/>
+  <semanticate:baseline role="original-feature-executable" revision="a357c23159adfea00a0e1219d3c993b84d3da0a6"/>
+  <semanticate:baseline role="reviewed-head" revision="adc16ff0d5c9d094b83c6d88ca799e06cf716c48"/>
+  <semanticate:baseline role="corrected-executable" revision="3b39867ee791b0d1dacb40e958a088c0563c4a3a"/>
+  <semanticate:acknowledgement id="CSIFQ-Ack" actor="CodexAgent" state="acknowledged" inResponseTo="CARDex-Standoff-I-FQ-001">
+    <semanticate:authority>The user's commission adopts the two architect-authored attachments as the brief and supplemental requirements for the existing draft PR 17.</semanticate:authority>
+    <semanticate:observation>The clean feature branch and draft PR matched the reviewed head. The five original assertions and eight scenarios retain their authority. The supplement was registered without changing its bytes.</semanticate:observation>
+  </semanticate:acknowledgement>
+  <semanticate:interpretation id="CSIFQ-Scope" actor="CodexAgent" state="interpreted" inResponseTo="CARDex-Standoff-I-FQ-001">
+    <semanticate:meaning>Ink governs authored source and eligible current navigation. Graph governs independent enrichments, durable outcomes and attribution. The CARDex receiver owns whether an asynchronous delivery may publish. Activation retirement and receiver retirement have distinct scopes.</semanticate:meaning>
+    <semanticate:meaning>A fresh receiver can recover a retained immutable request as a receipt lookup without authoring a fresh effect from a retired occurrence. Source observations and inverse pages require independent eligible publication and retain their existing native admission rules.</semanticate:meaning>
+    <semanticate:meaning>Constructive acceptance concerns the admitted isolated Semantex path and the stated bounded profile. A running candidate and a recorded scope observation do not confer architectural acceptance.</semanticate:meaning>
+  </semanticate:interpretation>
+  <semanticate:fulfilment id="CSIFQ-Activation" actor="CodexAgent" state="delivered-in-admitted-profile" inResponseTo="CARDex-Standoff-I-FQ-001">
+    <semanticate:bind ref="assertion:CardexStandoffActivationAndReceiptContinuity"/>
+    <semanticate:bind ref="scenario:CardexStandoffFinal.SwitchBeforeAdmission"/>
+    <semanticate:bind ref="scenario:CardexStandoffFinal.SwitchAfterCommitBeforeAcknowledgement"/>
+    <semanticate:outcome>Mounted A and B exercise retirement before ingress and after canonical commitment. The fresh A receiver discovers the original request through the tab or inverse entry, recovers the established relation and original attribution, and refuses a fresh effect where there is no receipt.</semanticate:outcome>
+    <semanticate:qualification>The native enrolment replay with a missing old path and independent same-Cabinet consumer retirement are separate controls.</semanticate:qualification>
+  </semanticate:fulfilment>
+  <semanticate:fulfilment id="CSIFQ-Coherence" actor="CodexAgent" state="delivered-in-admitted-profile" inResponseTo="CARDex-Standoff-I-FQ-001">
+    <semanticate:bind ref="assertion:CardexStandoffObservationIntentCoherence"/>
+    <semanticate:bind ref="assertion:CardexStandoffInverseSessionCoherence"/>
+    <semanticate:bind ref="scenario:CardexStandoffFinal.OverlappingObservationDelivery"/>
+    <semanticate:bind ref="scenario:CardexStandoffFinal.StalePaginationRetirement"/>
+    <semanticate:outcome>Only the eligible refresh owns its dependent publication. The native generation fence rejects the old saved image. Inverse pages retain one revision, stale invalidates the cursor session, and a new inquiry starts at a fresh first page.</semanticate:outcome>
+  </semanticate:fulfilment>
+  <semanticate:fulfilment id="CSIFQ-Presentation" actor="CodexAgent" state="delivered-in-admitted-profile" inResponseTo="CARDex-Standoff-I-FQ-001">
+    <semanticate:bind ref="revision:CardexStandoffI"/>
+    <semanticate:bind ref="revision:CardexStandoffIFinalQualification"/>
+    <semanticate:bind ref="assertion:CardexStandoffConstructivePresentationFidelity"/>
+    <semanticate:bind ref="scenario:CardexStandoffFinal.GeneratedOverlapAndReferentParity"/>
+    <semanticate:bind ref="scenario:CardexStandoffFinal.PreserveIntegratedEconomy"/>
+    <semanticate:outcome>Semantex declares the overlapping-mark chooser and the authored-referent command while consuming the shared native controller. The qualified stock and isolated browser workloads conserve the measured typing and scrolling work.</semanticate:outcome>
+    <semanticate:qualification>The ledger distinguishes individual original and new clauses, permitted limits, and uncovered mounted combinations.</semanticate:qualification>
+  </semanticate:fulfilment>
+  <semanticate:evidence id="CSIFQ-Adverse" actor="CodexAgent" state="observed" inResponseTo="CSIFQ-Scope"
+      revisionRole="reviewed-head" locator="README.md">
+    <semanticate:record>The reviewed executable reproduced the two Cabinet-switch vetoes, old refresh publication, tokenless inverse continuation and missing constructive bindings. The candidate witnesses were overlaid as test-only changes for the pinned baseline reruns.</semanticate:record>
+  </semanticate:evidence>
+  <semanticate:evidence id="CSIFQ-Executed" actor="CodexAgent" state="observed" inResponseTo="CSIFQ-Presentation"
+      revisionRole="corrected-executable" locator="scenarios.md">
+    <semanticate:environment>Node 22.12.0, Chrome 158.0.8127.108 and macOS 27.2.1 arm64. Disposable Cabinets, actual browser paths and serial native suites.</semanticate:environment>
+    <semanticate:record>The ledger links canonical and mounted observations, 430 Chrysalis and 148 SQLite passes with zero skips, work counts, structural checks, negative controls and verbatim specimens. Review commits do not change the candidate executable.</semanticate:record>
+  </semanticate:evidence>
+  <semanticate:review-request id="CSIFQ-Request" actor="CodexAgent" state="independent-acceptance-pending" inResponseTo="CARDex-Standoff-I-FQ-001">
+    <semanticate:scope>Review the bounded profile in draft PR 17, the receipt-only re-entry policy, the stated host shutdown scope, and the partial original EnrichedRebuild sequence. Determine whether the recorded scoped evidence warrants acceptance.</semanticate:scope>
+    <semanticate:owner>Architect</semanticate:owner>
+  </semanticate:review-request>
+</semanticate:response>

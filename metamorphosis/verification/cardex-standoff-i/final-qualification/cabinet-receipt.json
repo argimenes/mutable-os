@@ -1,0 +1,53 @@
+{
+  "browser": "158.0.8127.108",
+  "equalProperty": "p1",
+  "targets": [
+    {
+      "cabinet": "aeeeb842-37a6-481e-8b44-1e3094dc870c",
+      "namespace": "mutable/cabinet-knowledge@1",
+      "family": "entities",
+      "id": "a387b593-d625-4ceb-85de-0decb6a6c03d"
+    },
+    {
+      "cabinet": "4503526a-e9fa-4c30-a961-2b8699b95cc2",
+      "namespace": "mutable/cabinet-knowledge@1",
+      "family": "entities",
+      "id": "4a004d7d-1894-48ba-8117-ec1bfed027f4"
+    }
+  ],
+  "nativeBytesPreserved": true,
+  "journeys": [
+    {
+      "boundary": "pre-admission",
+      "operationId": "05226ea0-607e-4252-ba13-7db42754f51f",
+      "originalActivation": "94524bd1-6139-4a9b-a8c2-eb297d02d14d",
+      "freshActivation": "6883335a-fbe7-4b27-a15c-6cda9ae87552",
+      "refused": {
+        "error": "Choose an active Cabinet",
+        "code": "unavailable"
+      },
+      "recovered": {
+        "error": "No committed Standoff outcome was found for this request.",
+        "code": "not-committed"
+      }
+    },
+    {
+      "boundary": "post-commit before acknowledgement",
+      "operationId": "ea441f69-b9d4-43a8-85f2-b3676b5437e1",
+      "originalActivation": "6883335a-fbe7-4b27-a15c-6cda9ae87552",
+      "freshActivation": "2f41bfe6-53b3-4436-938f-66e1cc22b49e",
+      "relation": "d9631cd3-16a4-40c5-878c-bdd27a84b1c6",
+      "originalActor": "aacd17b7-dad3-4ece-9006-116f6d1f097b",
+      "independentBRelation": "02e161cf-cb47-44d2-b86d-709de8e4c1a9",
+      "recoveryEntry": "inverse",
+      "repeatReturnedSameReceipt": true,
+      "lateOriginalSuccessDelivered": true
+    },
+    {
+      "boundary": "lost acknowledgement in live occurrence",
+      "operationId": "288c0be8-578c-4998-9401-35298fa7911e",
+      "relation": "4d249dbf-ffdf-4522-ba8f-1f66826d9457",
+      "recoveredWithoutDuplication": true
+    }
+  ]
+}

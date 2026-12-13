@@ -1,7 +1,8 @@
 {
   "__glossary": {
     "occurrence": "../../../ontology/glossary.md#term-occurrence",
-    "capability": "../../../ontology/glossary.md#term-capability"
+    "capability": "../../../ontology/glossary.md#term-capability",
+    "standoffProperty": "../../../ontology/glossary.md#concept-standoff-property"
   },
   "roots": [
     "InstrumentPanel"
@@ -40,7 +41,13 @@
         "BindingSource",
         "BindingContext",
         "BindingInspection",
-        "BindingCommands"
+        "BindingCommands",
+        "StandoffCaptureChoiceList",
+        "StandoffSourceCard",
+        "StandoffInverseQuery",
+        "StandoffResultList",
+        "StandoffRecordCard",
+        "StandoffEnrichmentEditor"
       ]
     },
     "InstrumentToolbar": {
@@ -396,6 +403,75 @@
         "onDetach": "callback:void",
         "onDuplicate": "callback:void",
         "onCancel": "callback:void"
+      },
+      "children": []
+    },
+    "StandoffCaptureChoiceList": {
+      "module": "./standoff-components",
+      "props": {},
+      "children": ["StandoffCaptureChoiceButton"]
+    },
+    "StandoffCaptureChoiceButton": {
+      "module": "./standoff-components",
+      "props": {
+        "label": "accessor:string",
+        "enabled": "accessor:boolean",
+        "onRun": "callback:void"
+      },
+      "children": []
+    },
+    "StandoffSourceCard": {
+      "module": "./standoff-components",
+      "props": {
+        "source": "accessor:standoff-source-view",
+        "onTarget": "callback:knowledge-target"
+      },
+      "children": []
+    },
+    "StandoffInverseQuery": {
+      "module": "./standoff-components",
+      "props": {
+        "query": "accessor:standoff-inverse-query",
+        "onMode": "callback:standoff-inverse-mode",
+        "onRun": "callback:void",
+        "canRun": "accessor:boolean"
+      },
+      "children": []
+    },
+    "StandoffResultList": {
+      "module": "./standoff-components",
+      "props": {
+        "page": "accessor:standoff-page",
+        "onSelect": "callback:standoff-mark-target",
+        "onNext": "callback:void",
+        "onPrevious": "callback:void"
+      },
+      "children": []
+    },
+    "StandoffRecordCard": {
+      "module": "./standoff-components",
+      "props": {
+        "record": "accessor:standoff-record-view",
+        "onTarget": "callback:knowledge-target",
+        "onEdit": "callback:string"
+      },
+      "children": []
+    },
+    "StandoffEnrichmentEditor": {
+      "module": "./standoff-components",
+      "props": {
+        "draft": "accessor:standoff-enrichment-draft",
+        "onRole": "callback:string",
+        "onTerm": "callback:string",
+        "onSearch": "callback:void",
+        "onTarget": "callback:knowledge-target",
+        "canCommit": "accessor:boolean",
+        "canWithdraw": "accessor:boolean",
+        "canRecover": "accessor:boolean",
+        "onCommit": "callback:void",
+        "onWithdraw": "callback:void",
+        "onCancel": "callback:void",
+        "onRecover": "callback:void"
       },
       "children": []
     }
@@ -824,9 +900,64 @@
       },
       "declarationModule": "./realignment-contracts",
       "declarationType": "BlockBindingDeclarationContext"
+    },
+    "StandoffExplorerController": {
+      "module": "./standoff-contracts",
+      "bindings": {
+        "panelStatus": "accessor:string",
+        "hasMultipleCaptureChoices": "accessor:boolean",
+        "captureChoiceRows": "accessor:StandoffCaptureChoice",
+        "source": "accessor:standoff-source-view",
+        "inverseQuery": "accessor:standoff-inverse-query",
+        "setInverseMode": "callback:standoff-inverse-mode",
+        "page": "accessor:standoff-page",
+        "inspectMark": "callback:standoff-mark-target",
+        "record": "accessor:standoff-record-view",
+        "openKnowledge": "callback:knowledge-target",
+        "editAssociation": "callback:string",
+        "draft": "accessor:standoff-enrichment-draft",
+        "setRole": "callback:string",
+        "setTargetTerm": "callback:string",
+        "selectTarget": "callback:knowledge-target",
+        "hasDraft": "accessor:boolean",
+        "canCapture": "accessor:boolean",
+        "canEnrol": "accessor:boolean",
+        "canRunInverse": "accessor:boolean",
+        "canRefresh": "accessor:boolean",
+        "canNavigate": "accessor:boolean",
+        "canAdd": "accessor:boolean",
+        "canCommit": "accessor:boolean",
+        "canWithdraw": "accessor:boolean",
+        "canRecover": "accessor:boolean",
+        "capture": "callback:void",
+        "enrol": "callback:void",
+        "runInverse": "callback:void",
+        "nextPage": "callback:void",
+        "previousPage": "callback:void",
+        "refreshSource": "callback:void",
+        "navigateSource": "callback:void",
+        "newAssociation": "callback:void",
+        "searchTargets": "callback:void",
+        "commit": "callback:void",
+        "withdraw": "callback:void",
+        "cancel": "callback:void",
+        "recover": "callback:void"
+      },
+      "roles": {},
+      "requiredUses": [],
+      "requiredDependencies": []
     }
   },
   "rows": {
+    "accessor:StandoffCaptureChoice": {
+      "identity": "identity",
+      "bindings": {
+        "identity": "string",
+        "label": "accessor:string",
+        "enabled": "accessor:boolean",
+        "select": "callback:void"
+      }
+    },
     "accessor:EntityRow": {
       "identity": "identity",
       "bindings": {

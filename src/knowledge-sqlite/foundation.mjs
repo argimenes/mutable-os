@@ -17,6 +17,7 @@ import { canonicalLedger } from './canonical-ledger.mjs';
 import { canonicalSemantics, semanticMutation } from './semantics.mjs';
 import { confirmReferenceInterpretation, prepareReferenceInterpretationLookup } from './reference-reconciliation.mjs';
 import * as indexing from './reconcile.mjs';
+import { readCardexStandoff, commitCardexStandoff, refreshCardexStandoff } from './cardex-standoff.mjs';
 function checkFiles(home, kind = 'mutable') {
   for (const suffix of ['', '-wal', '-shm', '-journal']) regularFile(path.join(home, `${kind}.db${suffix}`), true);
 }
@@ -146,6 +147,9 @@ function openValidatedFoundation({ vault, readOnly = false, initialize: create =
         writable();
         return confirmReferenceInterpretation(mutable, ledger, request, admission);
       },
+      readStandoff(request) { active(); return readCardexStandoff(mutable, request); },
+      commitStandoff(request, admission) { active(); writable(); return commitCardexStandoff(mutable, ledger, request, admission); },
+      refreshStandoff(id, source, check) { active(); writable(); return refreshCardexStandoff(mutable, id, source, check); },
       auditStatus() { active(); return ledger.status(); },
       operationOutcome(id) { active(); return ledger.outcome(id); },
       deliverAudit(options, check, afterAuditCommit) { active(); writable(); return ledger.deliver(options, cabinet ? () => {

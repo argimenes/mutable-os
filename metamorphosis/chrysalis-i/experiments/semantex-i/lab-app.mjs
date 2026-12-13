@@ -12,7 +12,7 @@ import { startDesktop } from '@metamorphosis/chrysalis-i1/desktop/browser';
 import { slate } from '../../extensions/typography/slate.mts';
 import { createResourceService } from '@metamorphosis/chrysalis-i1/desktop/resources';
 import { connectDesktop } from '../../mutable/transport.mjs';
-import { createGraphGateway, graphGatewayKey, graphRead, graphReconcile, graphWrite } from '@metamorphosis/chrysalis-i1/desktop/graph-access';
+import { createGraphGateway, graphGatewayKey, graphRead, graphReconcile, graphWrite, graphStandoffWrite } from '@metamorphosis/chrysalis-i1/desktop/graph-access';
 import { createDocumentGateway, requireDocumentGateway } from '@metamorphosis/chrysalis-i1/desktop/document-access';
 import { createIdentificationGateway, localIdentification, writeParticipation } from '@metamorphosis/chrysalis-i1/desktop/identification';
 import { createLERDefinition, createScryDefinition, createCardexDefinition } from '../../mutable/providers/instruments.mts';
@@ -26,6 +26,7 @@ import { mountExperimentalBlockBindings } from './block-binding-view';
 import { experimentalClaimAuthoring, realignmentClaimAuthoringDefinition } from './claim-authoring-view';
 import { realignmentRelationshipCitationDefinition } from './relationship-citation-view';
 import { realignmentClaimInquiryDefinition } from './claim-inquiry-view';
+import { presentGeneratedStandoff } from './standoff-view';
 import { newPlacementWork } from './ordered-placement.ts';
 
 function borrowGraphRole(context, role, scope) {
@@ -80,6 +81,7 @@ async function startSemantexLaboratory() {
         (grant, role) => {
           const consumer = shell.host.authenticate(grant)?.definition;
           if (role === 'claim-writer') return consumer === experimentalClaimAuthoring;
+          if (role === 'standoff-writer') return options.has('standoff') && consumer === 'mutable/cardex@1';
           return role === 'writer' ? consumer === 'mutable/cardex@1' :
             consumer === 'mutable/ler@1' || consumer === semantexLERKey || consumer === semantexIIALERKey || consumer === semantexIIBLERKey || consumer === semantexIICLERKey;
         })] : []),
@@ -92,7 +94,10 @@ async function startSemantexLaboratory() {
         declaredActor: context => context.service(localIdentification)?.declaredActor(),
         authoringLifetime: context => context.service(localIdentification)?.participationSignal() ?? AbortSignal.abort(),
       }),
-      createCardexDefinition(context => borrowGraphRole(context, graphWrite)),
+      createCardexDefinition(context => ({
+        ...borrowGraphRole(context, graphWrite),
+        standoffWriter: options.has('standoff') ? context.service(graphStandoffWrite) : undefined,
+      }), options.has('standoff') ? presentGeneratedStandoff : undefined),
       createScryDefinition(context => borrowGraphRole(context, graphRead, context.sourceSignal)),
       semantexLERDefinition(environment, options.has('compare'), counters),
       semantexLERDefinition(environment, options.has('compare'), counters, true),

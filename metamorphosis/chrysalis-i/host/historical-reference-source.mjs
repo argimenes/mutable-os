@@ -12,11 +12,13 @@ const sameVersion = (left, right) => left.dev === right.dev && left.ino === righ
   left.size === right.size && left.mtimeNs === right.mtimeNs && left.ctimeNs === right.ctimeNs;
 
 /** Observe an exact saved generation and normalise its reference selectors
- * through the same media interpreter as Flint. Read this Document only. */
-export async function captureSavedDocumentImage(folder, binding, interpret) {
+ * through the same media interpreter as Flint. Read this Document only.
+ * For an explicit re-observation at an already admitted location and identity,
+ * observeCurrent selects the saved generation now at that location. */
+export async function captureSavedDocumentImage(folder, binding, interpret, { observeCurrent = false } = {}) {
   const { key, document, token } = binding ?? {};
   if (typeof document !== 'string' || typeof key !== 'string' ||
-      typeof token !== 'string' || !/^[a-f0-9]{64}$/.test(token))
+      (!observeCurrent && (typeof token !== 'string' || !/^[a-f0-9]{64}$/.test(token))))
     throw Error('An acknowledged Cabinet Document generation is required');
   const location = await folder.resolve(key);
   const before = fs.lstatSync(location, { bigint: true });
@@ -29,7 +31,7 @@ export async function captureSavedDocumentImage(folder, binding, interpret) {
       throw Error('Source Document changed. Reopen it and inspect the reference again.');
   }
   verifyCurrentSource();
-  if (token !== image.token) throw Error('The opened Document differs from the saved source. Reopen it.');
+  if (!observeCurrent && token !== image.token) throw Error('The opened Document differs from the saved source. Reopen it.');
   const decoded = await interpret(image.bytes);
   verifyCurrentSource();
   if (decoded?.owner !== document) throw Error('Saved Document identity or format changed');

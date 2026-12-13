@@ -20,6 +20,8 @@ interface WireIdentity {
   schema: DocumentFile['schema'];
   /** Original header by runtime ID. Used for its wire string and opaque extension fields. */
   headers: Map<number, WireProperty>;
+  /** Reverse map from a cold-open persisted ID to its assigned session handle. */
+  headerHandles: ReadonlyMap<string, number>;
   /** Original string by segment handle, independent of which Block currently contains it. */
   segments: Map<number, string>;
 }
@@ -84,6 +86,7 @@ export function decodeWireStandoff(file: DocumentFile) {
   const identity: WireIdentity = {
     schema: file.schema,
     headers: new Map(),
+    headerHandles: headerIds,
     segments: new Map(Array.from(segmentIds, ([wire, handle]) => [handle, wire])),
   };
   const properties = file.standoff.map((header, index): StandoffProperty => {

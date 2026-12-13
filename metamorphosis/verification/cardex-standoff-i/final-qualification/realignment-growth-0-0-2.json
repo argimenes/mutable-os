@@ -1,0 +1,22 @@
+{
+  "browser": "158.0.8127.108",
+  "unrelatedBlocks": 0,
+  "unrelatedDocuments": 0,
+  "additionalWindows": 0,
+  "affectedBindings": 2,
+  "changedOccurrences": 2,
+  "sourceRevisions": 1,
+  "typingFileRequests": 0,
+  "typingGraphRequests": 0,
+  "work": {
+    "frameRequests": 1,
+    "frameCallbacks": 1,
+    "rangeReads": 18,
+    "unrelatedRangeReads": 0,
+    "unrelatedTextMutations": 0,
+    "observedUnrelatedFlows": 1
+  },
+  "oneUndoRestoredSource": true,
+  "ordinaryReceivingEditRequests": 0,
+  "eligibleOccurrencesAfterUnlink": 1
+}

@@ -296,13 +296,17 @@ test('lease grants cover every header target and both sides of reassignment befo
   const peer = await resolver.open('edition.ink');
   const { semantics } = lease;
   assert.deepEqual(Object.keys(semantics).sort(), [
+    'authoredId',
     'dispatch',
+    'handleForAuthoredId',
     'headers',
     'properties',
     'property',
     'query',
     'segment',
   ]);
+  assert.equal(semantics.handleForAuthoredId(semantics.authoredId(52)), 52);
+  assert.equal(semantics.handleForAuthoredId('not-authored'), undefined);
   const original = semantics.property(52);
   assert.deepEqual(
     semantics.headers(types.red).map((header) => header.id),

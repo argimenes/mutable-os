@@ -27,6 +27,11 @@
   "roles": [],
   "dependencies": [],
   "candidateScenarios": [
+    "CardexStandoff.IndependentInterpretations",
+    "CardexStandoff.RealisedInstrumentEconomy",
+    "CardexStandoff.StaleIntentAndWriter",
+    "CardexStandoff.UnknownIsNotWithdrawn",
+    "CardexStandoffFinal.PreserveIntegratedEconomy",
     "Realignment.AnnotationOriginNotOwnership",
     "Realignment.GraphFirstAuthoring",
     "Realignment.GraphFirstLastWitness",

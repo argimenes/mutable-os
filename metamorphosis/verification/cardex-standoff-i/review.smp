@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Glossary. Qualification: ../../ontology/glossary.md#term-qualification. -->
+<semanticate:response xmlns:semanticate="urn:mutable:semanticate:1" id="CSI-Review"
+    protocol="Semanticate-III-draft" from="CodexAgent" to="Architect"
+    inResponseTo="CARDex-Standoff-I-001" phase="review">
+  <semanticate:baseline role="integrated-base" revision="48e19840de43982fbd3f3491e6271afdd5c553b2" tag="semantic-realignment-i"/>
+  <semanticate:baseline role="feature-executable" revision="a357c23159adfea00a0e1219d3c993b84d3da0a6"/>
+  <semanticate:fulfilment id="CSI-Consolidated" actor="CodexAgent" state="qualified" inResponseTo="Consolidate">
+    <semanticate:outcome>PR 16 preserves both reviewed parents. Its integrated tree is the qualified annotated milestone.</semanticate:outcome>
+  </semanticate:fulfilment>
+  <semanticate:evidence id="CSI-IntegratedEvidence" actor="CodexAgent" state="observed" inResponseTo="CSI-Consolidated"
+    revisionRole="integrated-base" locator="integration.txt"/>
+  <semanticate:fulfilment id="CSI-ExplorerDelivered" actor="CodexAgent" state="delivered-in-admitted-profile" inResponseTo="StandoffExplorer">
+    <semanticate:bind ref="revision:CardexStandoffI"/>
+    <semanticate:outcome>Stock CARDex enrols exact saved Ink Entity-reference Properties, uses a separate Graph writer for outgoing enrichments, verifies saved source changes, and queries and navigates the explicitly enrolled profile.</semanticate:outcome>
+    <semanticate:qualification>Scoped native, stock and isolated generated observations are recorded by scenario in the review ledger. The generated view consumes the stock controller and shares its native operations.</semanticate:qualification>
+  </semanticate:fulfilment>
+  <semanticate:evidence id="CSI-ExplorerWitnesses" actor="CodexAgent" state="observed" inResponseTo="CSI-ExplorerDelivered"
+    revisionRole="feature-executable" locator="README.md">
+    <semanticate:environment>Node 22.12.0, Chrome 158.0.8127.108 where applicable, on macOS arm64. Disposable Cabinets and exact current Ink presentations.</semanticate:environment>
+    <semanticate:record>The ledger links the native failure discriminator, implemented witnesses, migration, stock and laboratory journeys, bounded work and source inspection once each.</semanticate:record>
+  </semanticate:evidence>
+  <semanticate:review-request id="CSI-Request" actor="CodexAgent" state="independent-acceptance-pending" inResponseTo="StandoffExplorer">
+    <semanticate:scope>Accept the explicitly enrolled local profile, exact navigation through a lending Edition, and bounded displayed associations. The combined mounted Cabinet switch and uncertain live acknowledgement remains uncovered; direct stale delivery and recovered canonical outcome have separate witnesses.</semanticate:scope>
+    <semanticate:owner>Architect</semanticate:owner>
+  </semanticate:review-request>
+</semanticate:response>

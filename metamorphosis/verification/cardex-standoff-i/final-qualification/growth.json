@@ -1,0 +1,39 @@
+{
+  "browser": "158.0.8127.108",
+  "laboratory": false,
+  "exactOverlappingMark": true,
+  "inspectionLeavesGraphEmpty": true,
+  "attributedExistingClaimEnrichment": true,
+  "documentBytesIndependent": true,
+  "exactLiveNavigation": true,
+  "boundedInverse": true,
+  "savedRefresh": true,
+  "transcludedOccurrenceResolvesSameGraphMark": true,
+  "distinctClaimRelations": true,
+  "canceledDraftAndAmendment": true,
+  "withdrawalPreservesClaimAndPeer": true,
+  "exactAuthoredReferent": "e03606ab-1e06-4965-b055-c7bf1e25343b",
+  "sameLabelPeer": "2de93de8-af18-4ecb-9739-b83daf4fe735",
+  "sourceUnavailableThenRestored": true,
+  "retiredDependentRead": true,
+  "unrelatedOpenDocuments": 4,
+  "typing": {
+    "knowledgeRequests": 0,
+    "nativeFileReads": 0,
+    "detailMutations": 0,
+    "elapsedMs": 29.90000000037253
+  },
+  "scrolling": {
+    "knowledgeRequests": 0,
+    "nativeFileReads": 0,
+    "detailMutations": 0,
+    "elapsedMs": 20.199999999254942,
+    "container": "pane-body",
+    "scrollTopChange": 932,
+    "scrollHeight": 2194
+  },
+  "explicitRefresh": {
+    "nativeRefreshes": 1,
+    "dependentStandoffReads": 1
+  }
+}

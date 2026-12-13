@@ -1,0 +1,153 @@
+{
+  "instrument": "StandoffExplorer",
+  "source": "StandoffExplorer.stx",
+  "status": "candidate",
+  "assertions": [
+    {
+      "id": "assertion:CardexStandoffDualIdentity",
+      "line": 4,
+      "column": 3
+    },
+    {
+      "id": "assertion:CardexStandoffEnrichmentAuthority",
+      "line": 5,
+      "column": 3
+    },
+    {
+      "id": "assertion:CardexStandoffWitnessMaintenance",
+      "line": 6,
+      "column": 3
+    },
+    {
+      "id": "assertion:CardexStandoffInverseInquiry",
+      "line": 7,
+      "column": 3
+    },
+    {
+      "id": "assertion:CardexStandoffInstrumentBoundary",
+      "line": 8,
+      "column": 3
+    },
+    {
+      "id": "assertion:CardexStandoffConstructivePresentationFidelity",
+      "line": 9,
+      "column": 3
+    }
+  ],
+  "roles": [],
+  "dependencies": [],
+  "candidateScenarios": [
+    "CardexStandoff.CopyAndTransclusion",
+    "CardexStandoff.EnrichedRebuild",
+    "CardexStandoff.ExactEnrolment",
+    "CardexStandoff.IndependentInterpretations",
+    "CardexStandoff.InverseMeaning",
+    "CardexStandoff.RealisedInstrumentEconomy",
+    "CardexStandoff.StaleIntentAndWriter",
+    "CardexStandoff.UnknownIsNotWithdrawn",
+    "CardexStandoffFinal.GeneratedOverlapAndReferentParity",
+    "CardexStandoffFinal.OverlappingObservationDelivery",
+    "CardexStandoffFinal.PreserveIntegratedEconomy",
+    "CardexStandoffFinal.StalePaginationRetirement",
+    "CardexStandoffFinal.SwitchAfterCommitBeforeAcknowledgement",
+    "CardexStandoffFinal.SwitchBeforeAdmission"
+  ],
+  "sites": [
+    {
+      "element": "InstrumentPanel",
+      "line": 11,
+      "column": 5,
+      "generatedLine": 11
+    },
+    {
+      "element": "CommandButton",
+      "line": 12,
+      "column": 7,
+      "generatedLine": 12
+    },
+    {
+      "element": "when",
+      "line": 13,
+      "column": 7,
+      "generatedLine": 13
+    },
+    {
+      "element": "StandoffCaptureChoiceList",
+      "line": 14,
+      "column": 9,
+      "generatedLine": 14
+    },
+    {
+      "element": "each",
+      "line": 15,
+      "column": 11,
+      "generatedLine": 15
+    },
+    {
+      "element": "StandoffCaptureChoiceButton",
+      "line": 16,
+      "column": 13,
+      "generatedLine": 17
+    },
+    {
+      "element": "StandoffSourceCard",
+      "line": 20,
+      "column": 7,
+      "generatedLine": 22
+    },
+    {
+      "element": "CommandButton",
+      "line": 21,
+      "column": 7,
+      "generatedLine": 23
+    },
+    {
+      "element": "StandoffInverseQuery",
+      "line": 22,
+      "column": 7,
+      "generatedLine": 24
+    },
+    {
+      "element": "StandoffResultList",
+      "line": 23,
+      "column": 7,
+      "generatedLine": 25
+    },
+    {
+      "element": "StandoffRecordCard",
+      "line": 24,
+      "column": 7,
+      "generatedLine": 26
+    },
+    {
+      "element": "CommandButton",
+      "line": 25,
+      "column": 7,
+      "generatedLine": 27
+    },
+    {
+      "element": "CommandButton",
+      "line": 26,
+      "column": 7,
+      "generatedLine": 28
+    },
+    {
+      "element": "CommandButton",
+      "line": 27,
+      "column": 7,
+      "generatedLine": 29
+    },
+    {
+      "element": "when",
+      "line": 28,
+      "column": 7,
+      "generatedLine": 30
+    },
+    {
+      "element": "StandoffEnrichmentEditor",
+      "line": 29,
+      "column": 9,
+      "generatedLine": 31
+    }
+  ]
+}

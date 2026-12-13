@@ -1,0 +1,3 @@
+
+> speedy-ts-reactive@0.0.0 pretest:sqlite
+> node scripts/build-sqlite-foundation.mjs

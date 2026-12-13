@@ -19,6 +19,7 @@ import {
   type OverviewSource,
   type DocumentSummarySource,
 } from './edition-ports.mts';
+import { createEditionStandoffSource } from './edition-standoff.mts';
 import { createMentionProjection, entityTypes } from './edition-mentions.mjs';
 import { entityReferenceFromKey, entityReferenceKey, isCabinetKnowledgeTarget } from '../media/knowledge-reference.mjs';
 import { consumeCapturedPropertyApproval } from './edition-proposal-authoring.mts';
@@ -38,6 +39,10 @@ export interface EditionSource {
   order: Map<string, number>;
   /** Return the focused surface or the initial text target. */
   selected(): TextSurface | undefined;
+  /** Source reader of the most recently focused bound occurrence, if any. */
+  focusedBoundStandoff?(): import('../mutable/standoff-contracts.mts').StandoffEditionSource | undefined;
+  /** Mounted borrowers for one exact source Document. */
+  boundStandoffFor?(owner: string): Iterable<import('../mutable/standoff-contracts.mts').StandoffEditionSource>;
   /** Enter a scoped input frame through the publisher's existing gateway. */
   borrowInput(mode: OccurrenceInputMode, lifetime: AbortSignal): () => void;
   /** Scroller in the publisher's DOM, never shared with an inspecting application. */
@@ -537,7 +542,7 @@ function overviewSource(source: EditionSource): OverviewSource {
   };
 }
 
-/** Publish four independent contracts. Cardex reads counts on explicit inspection;
+/** Publish independent contracts. Cardex reads counts on explicit inspection;
  * it allocates no index or observer during ordinary typing. */
 export function editionCapabilities(source: EditionSource): ReadonlyMap<string, unknown> {
   /** The mount keeps its lease through tab changes. Every borrowed operation also
@@ -589,6 +594,7 @@ export function editionCapabilities(source: EditionSource): ReadonlyMap<string, 
   return new Map<string, unknown>([
     editionPorts.mentions.provide((scope) => mentionSource(borrow(scope)), source.signal),
     editionPorts.passages.provide((scope) => passageSource(borrow(scope)), source.signal),
+    editionPorts.standoff.provide((scope) => createEditionStandoffSource(borrow(scope)), source.signal),
     editionPorts.overview.provide((scope) => overviewSource(borrow(scope)), source.signal),
     editionPorts.summary.provide((scope) => readSummary(borrow(scope)), source.signal),
   ]);
