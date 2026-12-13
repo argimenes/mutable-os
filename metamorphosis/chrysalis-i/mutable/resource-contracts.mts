@@ -171,7 +171,8 @@ export interface ParticipantResources
     ResourceService,
     'busy' | 'isClient' | 'acquire' | 'wouldDiscard' | 'save' | 'adopt' | 'list'
   > {
-  /** Borrow a non-presented read lease for a qualified source from a delivered receiving client. */
+  /** Borrow a qualified non-presented reader while the receiving client,
+   * Cabinet activation and caller lifetime all remain eligible. */
   borrowBlockSource?(receiver: ResourceClient, source: import('../extensions/block-binding.mts').BlockBindingAddress,
     lifetime: AbortSignal): Promise<Resource>;
   /** Resolve installed types for rendering and navigation. Installers keep their own registry. */

@@ -52,17 +52,18 @@ export function createResourceService(
   );
   // Current accepted Save and Adoption operations. Reads, mounts and background queries do not change this count.
   let operations = 0;
-  /** Reuse the existing resolver and acknowledged Workspace hints on explicit
-   * binding demand. Exact owner and Block are verified at native acquisition.
-   * This creates no Workspace route, Application or file scan. */
+  /** Borrow an exact source from the existing resolver on explicit demand.
+   * Native acquisition verifies its owner and Block at the resident or a known
+   * location. The receiving client, Cabinet activation and caller each bound
+   * the borrow. Retiring any one releases only this read lease and its callbacks. */
   /* <site id="realignment.borrow-qualified-document-source" contributes="assertion:RealignmentBindingPersistenceContinuity assertion:RealignmentInstrumentScopedDelivery"/> */
   async function borrowBlockSource(receiver: ResourceClient, source: BlockBindingAddress, lifetime: AbortSignal) {
     const cabinet = cabinets.current;
     const activation = cabinets.knowledgeActivation;
     if (!cabinet || !activation || !clients.has(receiver) || receiver.blockBindingScope !== source.scope ||
       receiver.lease.owner === source.owner) throw Error('Source belongs to a different Cabinet or Document scope');
-    const signal = AbortSignal.any([lifetime, activation.signal]);
-    signal.throwIfAborted();
+    lifetime.throwIfAborted();
+    activation.signal.throwIfAborted();
     const ref = { owner: source.owner, id: source.block };
     const resident = cabinet.resolver.currentResidentLocation(source.owner);
     const hints = resident ? [resident] : [...new Set([
@@ -70,23 +71,35 @@ export function createResourceService(
       source.hint,
     ].filter((key): key is string => typeof key === 'string'))];
     if (!hints.length) throw Error('Source location unavailable');
-    for (const key of hints) {
-      try {
-        const lease = await cabinet.resolver.openReadOnlyResource(key, ref, signal);
-        if (signal.aborted || !clients.has(receiver)) {
-          lease.close();
-          throw Error('Source request retired');
+    const receivingLifetime = new AbortController();
+    const stopReceiver = receiver.lease.onClose(() => receivingLifetime.abort());
+    const signal = AbortSignal.any([lifetime, activation.signal, receivingLifetime.signal]);
+    let delivered = false;
+    try {
+      for (const key of hints) {
+        try {
+          const lease = await cabinet.resolver.openReadOnlyResource(key, ref, signal);
+          if (signal.aborted || !clients.has(receiver)) {
+            lease.close();
+            throw Error('Source request retired');
+          }
+          const retire = () => lease.close();
+          signal.addEventListener('abort', retire, { once: true });
+          lease.onClose(() => {
+            signal.removeEventListener('abort', retire);
+            stopReceiver();
+          });
+          delivered = true;
+          return lease;
+        } catch (error) {
+          signal.throwIfAborted();
+          if (resident || hints.length === 1) throw error;
         }
-        const retire = () => lease.close();
-        signal.addEventListener('abort', retire, { once: true });
-        lease.onClose(() => signal.removeEventListener('abort', retire));
-        return lease;
-      } catch (error) {
-        signal.throwIfAborted();
-        if (resident || hints.length === 1) throw error;
       }
+      throw Error('Exact source unavailable at the admitted locations');
+    } finally {
+      if (!delivered) stopReceiver();
     }
-    throw Error('Exact source unavailable at the admitted locations');
   }
   async function resolveModel(
     request: ResourceRequest,

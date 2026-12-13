@@ -247,40 +247,40 @@
   <file path="chrysalis-i/mutable/reference-interpretation-ui.mjs" realisationBlob="97d5c7aca823616e1b3390ac6d7a59f2ff9fd3d8" executableSourceSha256="8805579fcb9b1d823b756f8087f101dc3987931a1778dc65a805d7fb97f5f779">
     <locator ref="anchor:ler.propose-reference-interpretation" annotationLine="89" followingLine="90" />
   </file>
-  <file path="chrysalis-i/mutable/resource-contracts.mts" baselineBlob="6bb8628f2cf897a59ccde472afed2b75f11cedec" realisationBlob="1cc430acf1763cd87ec40815aa422ff866a38c12" executableSourceSha256="8f6ecc0359c0f2c7ab83233375a30fcef9f9836e61ea00775f6c9f6aa2625da8">
+  <file path="chrysalis-i/mutable/resource-contracts.mts" baselineBlob="6bb8628f2cf897a59ccde472afed2b75f11cedec" realisationBlob="b2014d9b122a316379fa6f3a9bda187cb8308041" executableSourceSha256="a6d0c78be13ae1e8ec5af0e9a6dff30512ddfd192af78ed988f926cd7e07a870">
     <locator ref="anchor:sdk.client" annotationLine="112" followingLine="113" />
     <locator ref="anchor:sdk.observe-admission" annotationLine="120" followingLine="121" />
     <locator ref="anchor:sdk.optional-route" annotationLine="128" followingLine="129" />
     <locator ref="anchor:sdk.release" annotationLine="141" followingLine="142" />
-    <locator ref="anchor:sdk.abandon-one" annotationLine="182" followingLine="183" />
-    <locator ref="anchor:sdk.abandon-host" annotationLine="198" followingLine="199" />
-    <locator ref="anchor:sdk.acquire" annotationLine="216" followingLine="217" />
+    <locator ref="anchor:sdk.abandon-one" annotationLine="183" followingLine="184" />
+    <locator ref="anchor:sdk.abandon-host" annotationLine="199" followingLine="200" />
+    <locator ref="anchor:sdk.acquire" annotationLine="217" followingLine="218" />
   </file>
-  <file path="chrysalis-i/mutable/resources.mts" baselineBlob="acfc76464f07f743bdab8268014a211368c18668" realisationBlob="53eef67cfb5e32f9254fbb33ad6e7d4aa2b9aff9" executableSourceSha256="939c0cb7918a88f03f1496400db61d10b04829d9da8d35e4a9547147ad366617">
+  <file path="chrysalis-i/mutable/resources.mts" baselineBlob="acfc76464f07f743bdab8268014a211368c18668" realisationBlob="f482bc0b05a32c412efb1f48bf3f11ab2ac8d8ca" executableSourceSha256="ec6bd6c5fd07006ccbda5f5f1df22d908f017a1ac5cc92496517388eced290f6">
     <locator ref="anchor:resources.admit-pending" annotationLine="48" followingLine="49" />
-    <locator ref="anchor:realignment.borrow-qualified-document-source" annotationLine="58" followingLine="59" />
-    <locator ref="anchor:resources.acquire" annotationLine="112" followingLine="113" />
-    <locator ref="anchor:resources.reserve-before-open" annotationLine="119" followingLine="120" />
-    <locator ref="anchor:resources.resolve-model" annotationLine="125" followingLine="126" />
-    <locator ref="anchor:resources.after-model-io" annotationLine="132" followingLine="133" />
-    <locator ref="anchor:resources.open-session" annotationLine="146" followingLine="147" />
-    <locator ref="anchor:resources.after-session-io" annotationLine="152" followingLine="153" />
-    <locator ref="anchor:resources.admit-stored" annotationLine="155" followingLine="156" />
-    <locator ref="anchor:resources.retire-live" annotationLine="157" followingLine="158" />
-    <locator ref="anchor:resources.pending-first-save" annotationLine="173" followingLine="174" />
-    <locator ref="anchor:resources.release-client" annotationLine="206" followingLine="207" />
-    <locator ref="anchor:resources.release-polarity" annotationLine="214" followingLine="215" />
-    <locator ref="anchor:resources.close-session" annotationLine="217" followingLine="218" />
-    <locator ref="anchor:resources.register-client" annotationLine="229" followingLine="230" />
-    <locator ref="anchor:resources.install-live-abort" annotationLine="231" followingLine="232" />
-    <locator ref="anchor:resources.install-lease-close" annotationLine="233" followingLine="234" />
-    <locator ref="anchor:resources.deliver-client" annotationLine="236" followingLine="237" />
-    <locator ref="anchor:resources.failed-acquire" annotationLine="239" followingLine="240" />
-    <locator ref="anchor:resources.save-lease" annotationLine="268" followingLine="269" />
-    <locator ref="anchor:resources.save-admit" annotationLine="270" followingLine="271" />
-    <locator ref="anchor:resources.relay-adoption-negotiation" annotationLine="308" followingLine="309" />
-    <locator ref="anchor:resources.abandon-one" annotationLine="327" followingLine="328" />
-    <locator ref="anchor:resources.abandon-host" annotationLine="358" followingLine="359" />
+    <locator ref="anchor:realignment.borrow-qualified-document-source" annotationLine="59" followingLine="60" />
+    <locator ref="anchor:resources.acquire" annotationLine="125" followingLine="126" />
+    <locator ref="anchor:resources.reserve-before-open" annotationLine="132" followingLine="133" />
+    <locator ref="anchor:resources.resolve-model" annotationLine="138" followingLine="139" />
+    <locator ref="anchor:resources.after-model-io" annotationLine="145" followingLine="146" />
+    <locator ref="anchor:resources.open-session" annotationLine="159" followingLine="160" />
+    <locator ref="anchor:resources.after-session-io" annotationLine="165" followingLine="166" />
+    <locator ref="anchor:resources.admit-stored" annotationLine="168" followingLine="169" />
+    <locator ref="anchor:resources.retire-live" annotationLine="170" followingLine="171" />
+    <locator ref="anchor:resources.pending-first-save" annotationLine="186" followingLine="187" />
+    <locator ref="anchor:resources.release-client" annotationLine="219" followingLine="220" />
+    <locator ref="anchor:resources.release-polarity" annotationLine="227" followingLine="228" />
+    <locator ref="anchor:resources.close-session" annotationLine="230" followingLine="231" />
+    <locator ref="anchor:resources.register-client" annotationLine="242" followingLine="243" />
+    <locator ref="anchor:resources.install-live-abort" annotationLine="244" followingLine="245" />
+    <locator ref="anchor:resources.install-lease-close" annotationLine="246" followingLine="247" />
+    <locator ref="anchor:resources.deliver-client" annotationLine="249" followingLine="250" />
+    <locator ref="anchor:resources.failed-acquire" annotationLine="252" followingLine="253" />
+    <locator ref="anchor:resources.save-lease" annotationLine="281" followingLine="282" />
+    <locator ref="anchor:resources.save-admit" annotationLine="283" followingLine="284" />
+    <locator ref="anchor:resources.relay-adoption-negotiation" annotationLine="321" followingLine="322" />
+    <locator ref="anchor:resources.abandon-one" annotationLine="340" followingLine="341" />
+    <locator ref="anchor:resources.abandon-host" annotationLine="371" followingLine="372" />
   </file>
   <file path="chrysalis-i/mutable/route-ownership.mts" baselineBlob="0286e82ae5616af7b66210180ba1b9ecead32766" realisationBlob="aafb89653a8ad17ceb7269e671bcac499c85f351" executableSourceSha256="5d8bcf501c15abecafbf34b6cb6d39badb30e2243845bdf2e0314c030ea6c20c">
     <locator ref="anchor:route.retirement-disposition" annotationLine="17" followingLine="18" />
